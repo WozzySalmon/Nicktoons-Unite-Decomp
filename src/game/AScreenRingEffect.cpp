@@ -116,7 +116,7 @@ TFLOAT AScreenRingEffect::GetScreenWidth()
     vNormal.Negate3();
     vNormal.w = 1.0f;
     TPlane oPlane(vNormal.AsVector3(), m_pParticle->m_vUnk10.AsVector3());
-    TFLOAT fFar = pRender->m_fUnk14;
+    TFLOAT fFar = pRender->m_fFogEnd;
     TVector3 vEnd1;
     TVector3 vHit1 = vDir1 * fFar;
     vEnd1.Add(vOrigin1, vHit1);

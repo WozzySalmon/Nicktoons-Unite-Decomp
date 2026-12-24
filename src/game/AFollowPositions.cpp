@@ -17,7 +17,7 @@ extern const TFLOAT lbl_80195A40 __asm__("lbl_80195A40");
 static TFLOAT s_fFanAngle = lbl_801984C8 * 0.8f;
 
 AFollowPositions::AFollowPositions(APlayerEntity *a_pPlayer)
-    : m_iUnk00(0)
+    : m_iCount(0)
 {
     m_pPlayer = a_pPlayer;
 }
@@ -121,7 +121,7 @@ void AFollowPositions::UpdatePositions()
 
 AFollowPosition *AFollowPositions::PushBack()
 {
-    return &m_aEntries[m_iUnk00++];
+    return &m_aEntries[m_iCount++];
 }
 
 AFollowPositionsIterator AFollowPositions::GetIterator(TINT a_iIndex)
@@ -137,12 +137,12 @@ struct TUnk7F0A8644Entry : public AFollowPosition {};
 AFollowPositionsIterator AFollowPositions::EraseEntry(const AFollowPositionsIterator &a_rcIterator)
 {
     TINT i = a_rcIterator.m_iIndex;
-    while (i < m_iUnk00 - 1) {
+    while (i < m_iCount - 1) {
         m_aEntries[i] = m_aEntries[i + 1];
         i++;
     }
-    m_aEntries[m_iUnk00 - 1] = TUnk7F0A8644Entry();
-    m_iUnk00--;
+    m_aEntries[m_iCount - 1] = TUnk7F0A8644Entry();
+    m_iCount--;
     return AFollowPositionsIterator(this, a_rcIterator.m_iIndex);
 }
 

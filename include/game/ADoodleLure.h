@@ -24,22 +24,22 @@ class TUnk7F12AAE0;
 class ADoodleLure {
 public:
     AProjectileDoodleBob *m_pOwner; // 0x00: the projectile holding this state
-    AAnimatableObject *m_pUnk04; // 0x4: the model holder
-    TINT m_iUnk08;            // 0x8: activated
-    ANamedAnimation *m_pUnk0C;   // 0xC: the named animation sets
+    AAnimatableObject *m_pModel; // 0x4: the model holder
+    TINT m_iActive;            // 0x8: activated
+    ANamedAnimation *m_pAnimations;   // 0xC: the named animation sets
     ANamedAnimation *m_pUnk10;   // 0x10
     TUINT8 m_aUnk14[0xC];     // 0x14..0x1F
     TMatrix44 m_oMatrix20 __attribute__((aligned(16))); // 0x20..0x5F (the original's matrix is 16-aligned, so the class is 0x90 bytes); its translation row is at 0x50
-    APlayerData *m_pUnk60; // 0x60: the level settings
-    TFLOAT m_fUnk64;          // 0x64: time left before the enemies are gathered
-    TFLOAT m_fUnk68;          // 0x68: time since the last gathering
+    APlayerData *m_pData; // 0x60: the level settings
+    TFLOAT m_fTimeLeft;          // 0x64: time left before the enemies are gathered
+    TFLOAT m_fGatherTime;          // 0x68: time since the last gathering
     TINT m_iUnk6C;            // 0x6C
     TINT m_iUnk70;            // 0x70
-    TINT m_iUnk74;            // 0x74: state (2, 3 or 4)
-    TINT m_iUnk78;            // 0x78: the fading-to-black phase
-    TFLOAT m_fUnk7C;          // 0x7C: the brightness to fade
-    TFLOAT m_fUnk80;          // 0x80: the model's scale
-    TINT m_iUnk84;            // 0x84: how many reactions to run
+    TINT m_iState;            // 0x74: state (2, 3 or 4)
+    TINT m_iFadePhase;            // 0x78: the fading-to-black phase
+    TFLOAT m_fBrightness;          // 0x7C: the brightness to fade
+    TFLOAT m_fScale;          // 0x80: the model's scale
+    TINT m_iReactions;            // 0x84: how many reactions to run
 
     ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec);
     virtual ~ADoodleLure(); // the deleting destructor (fn_7F12999C)

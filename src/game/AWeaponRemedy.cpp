@@ -220,13 +220,13 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                         APowerupEffectManager::ms_pSingleton->StartEffect(5, pPlayer);
                         switch (iLevel) {
                         case 0:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk6C * m_fUnkC4));
                             break;
                         case 1:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk70 * m_fUnkC4));
                             break;
                         case 2:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk74 * m_fUnkC4));
                             break;
                         }
                     }

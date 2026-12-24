@@ -56,7 +56,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 
     m_fUnk8C += m_fUnk90 * a_fDeltaTime;
     TMath::Clip(m_fUnk8C, 0.15f, 2.0f);
-    m_pUnk40->m_vUnk20.Set(m_fUnk8C, m_fUnk8C, m_fUnk8C, 1.0f);
+    m_pUnk40->m_vScale.Set(m_fUnk8C, m_fUnk8C, m_fUnk8C, 1.0f);
     m_fUnk90 += m_fUnk90 * -m_fUnk94 * a_fDeltaTime;
 
     TVector4 oQuery(m_vUnk10);
@@ -66,7 +66,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     ACollisionObject *pFound = ACollisionManager2::ms_pSingleton->CollideSphere(
         &oQuery, &fDist, &oUnk, m_pUnk44->m_pUnk20, TNULL, 0x22, 0xC1, 0x27);
     if (pFound) {
-        TObject &rObject = *pFound->m_pUnk34;
+        TObject &rObject = *pFound->m_pOwner;
         ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
         switch (m_iUnk9C) {
         case 0:

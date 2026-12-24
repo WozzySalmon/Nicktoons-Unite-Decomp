@@ -44,7 +44,7 @@ public:
 class TUnk7F1B9338 {
 public:
     TUINT8 m_aUnk00[0x8];     // 0x0
-    ANTWorldEntity *m_pUnk08; // 0x8: the entity this target link points to
+    ANTWorldEntity *m_pTarget; // 0x8: the entity this target link points to
     TFLOAT m_fUnk8;           // 0xC: read by the other behaviour units' sources
     TUINT8 m_aUnk10[0xC8];    // 0x10..0xD7
     TUnk7F1B9338 *m_pUnkD8;   // 0xD8
@@ -74,7 +74,7 @@ public:
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual TBOOL CheckLure(); // slot 13
     virtual void SelectSchedule(); // slot 14
-    virtual void SetPathNode(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pUnkC8 (stw r4, 0xc8(r3))
+    virtual void SetPathNode(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pNextEscortTarget (stw r4, 0xc8(r3))
     virtual TVector4 GetPathNodePosition(); // slot 16: APatrick reads a vector
     virtual ANTWorldEntity *GetPathNode(); // slot 17: APatrick reads an entity
     virtual void AdvancePathNode(); // slot 18
@@ -135,7 +135,7 @@ public:
     // Slot 37: slot 36 asks it about each entity it finds near the owner
     // (r4) and stops looking when it returns non-zero.
     virtual TINT Unk7F1B9C30(ANTWorldEntity *a_pEntity); // slot 37
-    // Slot 38: refreshes the enemy list (m_pUnk24) with the time since the
+    // Slot 38: refreshes the enemy list (m_oEnemies) with the time since the
     // last refresh (Tick passes its m_fUnkC0 timer in f1).
     virtual void UpdateMemory(TFLOAT a_fDeltaTime); // slot 38
     virtual TBOOL NeedsNewEnemy(); // slot 39
@@ -172,13 +172,13 @@ public:
     TBitField<32> m_oFlags1C;         // 0x1C
     // AFleabotBossBehaviour's slot 14 tests bit 0 of this word.
     TBitField<32> m_oFlags20;         // 0x20
-    AAIEnemyList m_pUnk24;    // 0x24: list of the nearby characters
+    AAIEnemyList m_oEnemies;    // 0x24: list of the nearby characters
     TUINT8 m_aUnk2C[0x4];             // 0x2C..0x2F
     T2ObjectPool<AAIBehaviourEnemy, 5> m_oEnemyPool; // 0x30..0xBF: the enemy list's nodes (16-aligned objects)
     TFLOAT m_fUnkC0;                  // 0xC0
     AAIEnemyNode *m_pUnkC4;       // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
-    ANTWorldEntity *m_pUnkC8;        // 0xC8
+    ANTWorldEntity *m_pNextEscortTarget;        // 0xC8
     TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
     TFLOAT m_fUnkD0;         // 0xD0
     TINT m_iUnkD4;           // 0xD4

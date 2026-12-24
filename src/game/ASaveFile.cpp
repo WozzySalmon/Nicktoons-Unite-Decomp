@@ -34,7 +34,7 @@ ASaveFile::~ASaveFile()
 
 void ASaveFileData::Init()
 {
-    m_oUnkC0.SetDefaults();
+    m_oSettings.SetDefaults();
 }
 
 void ASaveFile::InitData()
@@ -66,7 +66,7 @@ TBOOL ASaveFile::IsValid()
     if (m_pUnkC->m_uiUnk8 != CalculateChecksum()) {
         return TFALSE;
     }
-    if (!m_pUnkC->m_oUnkC0.IsValid()) {
+    if (!m_pUnkC->m_oSettings.IsValid()) {
         return TFALSE;
     }
     return TTRUE;

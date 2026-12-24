@@ -28,17 +28,17 @@ void ACrockerBehaviour::DeinitialiseClass() {}
 
 ACrockerBehaviour::ACrockerBehaviour()
 {
-    m_iUnk120 = -1;
-    m_iUnk124 = 0;
-    m_pUnk128 = TNULL;
-    m_vUnk130.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    m_iStage = -1;
+    m_iSearchState = 0;
+    m_pStages = TNULL;
+    m_vTargetPosition.Set(0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 ACrockerBehaviour::~ACrockerBehaviour()
 {
-    if (m_pUnk128) {
-        TFree(m_pUnk128);
-        m_pUnk128 = TNULL;
+    if (m_pStages) {
+        TFree(m_pStages);
+        m_pStages = TNULL;
     }
 }
 
@@ -54,14 +54,14 @@ void ACrockerBehaviour::SelectSchedule()
 {
     TINT iSchedule = 1;
     TBOOL bLowHealth = TFALSE;
-    TINT iState = m_iUnk120;
+    TINT iState = m_iStage;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
     ACrocker *pBoss = (ACrocker *)((TUINT8 *)pEntity - 0x10);
 
     switch (iState) {
     case -1:
         iState = 0;
-        pBoss->SetStageTime(GetStageTime(pBoss->m_iUnk410));
+        pBoss->SetStageTime(GetStageTime(pBoss->m_iStage));
         break;
     case 0:
         if (pBoss->IsStageTimeUp()) {
@@ -76,7 +76,7 @@ void ACrockerBehaviour::SelectSchedule()
         iState = 0;
         break;
     case 2:
-        switch (pBoss->m_iUnk410) {
+        switch (pBoss->m_iStage) {
         case 0:
             iState = 0;
             break;
@@ -91,21 +91,21 @@ void ACrockerBehaviour::SelectSchedule()
     if (bLowHealth == TTRUE) {
         iSchedule = 0x91;
     } else {
-        if (iState != m_iUnk120) {
-            m_iUnk120 = iState;
+        if (iState != m_iStage) {
+            m_iStage = iState;
             if (iState == 0) {
-                pBoss->SetStageTime(GetStageTime(pBoss->m_iUnk410));
-                m_iUnk124 = iState;
+                pBoss->SetStageTime(GetStageTime(pBoss->m_iStage));
+                m_iSearchState = iState;
             } else {
-                m_iUnk124 = 0;
+                m_iSearchState = 0;
             }
         }
-        switch (m_iUnk120) {
+        switch (m_iStage) {
         case 0: iSchedule = 0x94; break;
         case 1: iSchedule = 0x95; break;
         case 2: iSchedule = 0x96; break;
         }
-        if (iSchedule == 0x96 && pBoss->m_iUnk410 == 0)
+        if (iSchedule == 0x96 && pBoss->m_iStage == 0)
             iSchedule = 0x93;
     }
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(iSchedule);
@@ -115,11 +115,11 @@ void ACrockerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVec
 {
     if (((ANTCharEntity *)m_pUnk0C)->m_iUnk180 == 0) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x90);
-        m_iUnk124 = 0;
+        m_iSearchState = 0;
         ((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->SetStageTime(0.0f);
     } else {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x97);
-        m_iUnk124 = 1;
+        m_iSearchState = 1;
     }
 }
 
@@ -129,10 +129,10 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
     TINT iWaypoint = 0;
     TINT iTry = 0;
     while (TTRUE) {
-        iWaypoint = m_pUnk128->PickNeighbour();
-        ACrockerStageWaypoint *pWaypoint = m_pUnk128->GetWaypoint(iWaypoint);
+        iWaypoint = m_pStages->PickNeighbour();
+        ACrockerStageWaypoint *pWaypoint = m_pStages->GetWaypoint(iWaypoint);
         if (TVector4::DistanceSq(ACameraController::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
-            if (((ACameraView *)ACameraController::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
+            if (((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
                 bFound = TTRUE;
         }
         iTry++;
@@ -142,11 +142,11 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
             break;
     }
     if (bFound) {
-        m_pUnk128->SetCurrentWaypoint(iWaypoint);
-        m_vUnk130 = *a_pUnk;
-        if (m_iUnk124 > 0) {
-            m_iUnk124--;
-            m_vUnk130.y -= 1.0f;
+        m_pStages->SetCurrentWaypoint(iWaypoint);
+        m_vTargetPosition = *a_pUnk;
+        if (m_iSearchState > 0) {
+            m_iSearchState--;
+            m_vTargetPosition.y -= 1.0f;
         }
     }
 }
@@ -154,14 +154,14 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
 void ACrockerBehaviour::GoToNearestWaypoint(TVector4 *a_pUnk)
 {
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-    m_pUnk128->SetCurrentWaypoint(m_pUnk128->FindNearestWaypoint(pEntity->m_vTranslation));
-    m_vUnk130 = *a_pUnk;
+    m_pStages->SetCurrentWaypoint(m_pStages->FindNearestWaypoint(pEntity->m_vTranslation));
+    m_vTargetPosition = *a_pUnk;
 }
 
 void ACrockerBehaviour::GetWaypointPosition(TVector4 &a_rOut)
 {
-    ACrockerStageWaypoint *pWaypoint = m_pUnk128->GetWaypoint(m_pUnk128->GetCurrentWaypoint());
-    TVector4 vResult = pWaypoint->m_vecPosition + m_vUnk130;
+    ACrockerStageWaypoint *pWaypoint = m_pStages->GetWaypoint(m_pStages->GetCurrentWaypoint());
+    TVector4 vResult = pWaypoint->m_vecPosition + m_vTargetPosition;
     a_rOut = vResult;
 }
 
@@ -169,10 +169,10 @@ void ACrockerBehaviour::GetWaypointPosition(TVector4 &a_rOut)
 // restarts the schedule.
 void ACrockerBehaviour::SetStage(TINT a_iStage)
 {
-    m_iUnk120 = -1;
-    m_iUnk124 = 0;
-    m_pUnk128->SetStage(a_iStage);
-    m_pUnk128->SetCurrentWaypoint(0);
+    m_iStage = -1;
+    m_iSearchState = 0;
+    m_pStages->SetStage(a_iStage);
+    m_pStages->SetCurrentWaypoint(0);
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->FailCurrentTask();
 }
 
@@ -190,9 +190,9 @@ TBOOL ACrockerBehaviour::IsAtWaypoint()
 
 void ACrockerBehaviour::CreateWaypoints()
 {
-    m_pUnk128 = new ACrockerStages;
-    m_pUnk128->LoadStages();
-    m_pUnk128->SetStage(0);
+    m_pStages = new ACrockerStages;
+    m_pStages->LoadStages();
+    m_pStages->SetStage(0);
 }
 
 TFLOAT ACrockerBehaviour::GetStageTime(TINT a_iStage)
@@ -216,7 +216,7 @@ void ACrockerStages::LoadStages()
     m_iUnk490 = 0;
     for (TINT i = 0; i <= 2; i++)
         LoadStage(i);
-    m_iUnk6EC = 0xCCCCCCCC;
+    m_iStage = 0xCCCCCCCC;
     m_iNumWaypoints = 0xDDDDDDDD;
     m_iUnk490 = 0xDDDDDDDD;
     m_iUnk0 = 1;
@@ -262,20 +262,20 @@ void ACrockerStages::LoadStage(TINT a_iStage)
 
 void ACrockerStages::SetStage(TINT a_iStage)
 {
-    m_iUnk6EC = a_iStage;
-    m_iUnk6F0 = 0;
+    m_iStage = a_iStage;
+    m_iWaypoint = 0;
 }
 
 TINT ACrockerStages::PickNeighbour()
 {
-    ACrockerStage *pStage = &m_aStages[m_iUnk6EC];
-    ACrockerStageWaypoint *pWaypoint = &pStage->m_pWaypoints[m_iUnk6F0];
+    ACrockerStage *pStage = &m_aStages[m_iStage];
+    ACrockerStageWaypoint *pWaypoint = &pStage->m_pWaypoints[m_iWaypoint];
     return pWaypoint->m_piNeighbours[ARandom::GetSingleton()->m_oRandom.GetInt(pWaypoint->m_iNumNeighbours)];
 }
 
 TINT ACrockerStages::FindNearestWaypoint(const TVector4 &a_rcPosition)
 {
-    ACrockerStage *pStage = &m_aStages[m_iUnk6EC];
+    ACrockerStage *pStage = &m_aStages[m_iStage];
     TINT iBest = -1;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
@@ -297,16 +297,16 @@ static TSTRIPPED TFLOAT StrippedZero() { return 0.0f; }
 
 void ACrockerStages::SetCurrentWaypoint(TINT a_iIndex)
 {
-    m_iUnk6F0 = a_iIndex;
+    m_iWaypoint = a_iIndex;
 }
 
 ACrockerStageWaypoint *ACrockerStages::GetWaypoint(TINT a_iIndex)
 {
-    ACrockerStage *pStage = &m_aStages[m_iUnk6EC];
+    ACrockerStage *pStage = &m_aStages[m_iStage];
     return &pStage->m_pWaypoints[a_iIndex];
 }
 
 TINT ACrockerStages::GetCurrentWaypoint()
 {
-    return m_iUnk6F0;
+    return m_iWaypoint;
 }

@@ -21,7 +21,7 @@ ABoneGlow::~ABoneGlow()
 void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
 {
     m_pUnk04 = a_pUnk;
-    m_iUnk08 = a_iBone;
+    m_iBone = a_iBone;
     m_fUnk0C = a_fUnk;
     m_refModel = lbl_801958A0->CreateInstance(a_rName);
     m_refModel->SetVisible(1);
@@ -33,7 +33,7 @@ void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_
 void ABoneGlow::FollowBone()
 {
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iUnk08, oMatrix);
+    m_pUnk04->GetBoneMatrix(m_iBone, oMatrix);
     m_refModel->SetMatrix(oMatrix);
 }
 

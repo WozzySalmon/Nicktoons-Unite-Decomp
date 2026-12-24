@@ -40,11 +40,11 @@ TUnk800B82B4 lbl_800B82B4[2] = {
 AExplosionEffect::AExplosionEffect()
     : m_vec00(TVector4::VEC_ZERO)
 {
-    m_fUnkA0 = 0.0f;
+    m_fTime = 0.0f;
     m_fUnkA8 = 10.0f;
     m_fUnkAC = 1.0f;
-    m_pUnkA4 = TNULL;
-    m_pUnkB0 = TNULL;
+    m_pShadowParticle = TNULL;
+    m_pFollowed = TNULL;
     m_aModels[0] = TNULL;
     m_aModels[1] = TNULL;
     m_aModels[2] = TNULL;
@@ -71,7 +71,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[0]->SetBlendModeAlpha();
         m_aModels[0]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[0]->m_uiUnk14 |= 0x10;
-        m_aModels[0]->m_vUnk20 = TVector4(0.5f, 0.5f, 1.0f, 1.0f);
+        m_aModels[0]->m_vScale = TVector4(0.5f, 0.5f, 1.0f, 1.0f);
         m_aModels[0]->SetPosition(a_rPosition);
         m_aModels[0]->SetOpacity(0.0f);
         m_aModels[0]->SetVisible(1);
@@ -82,7 +82,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[1]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[1]->m_uiUnk14 |= 0x10;
         m_aModels[1]->SetPosition(a_rPosition);
-        m_aModels[1]->m_vUnk20 = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
+        m_aModels[1]->m_vScale = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
         m_aModels[1]->SetPosition(a_rPosition);
         m_aModels[1]->SetOpacity(0.0f);
         m_aModels[1]->SetVisible(1);
@@ -93,7 +93,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[2]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[2]->m_uiUnk14 |= 0x10;
         m_aModels[2]->SetPosition(a_rPosition);
-        m_aModels[2]->m_vUnk20 = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
+        m_aModels[2]->m_vScale = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
         m_aModels[2]->SetPosition(a_rPosition);
         m_aModels[2]->SetOpacity(0.0f);
         m_aModels[2]->SetVisible(1);
@@ -109,19 +109,19 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
     }
     if (lbl_80195DB0) {
         lbl_80195DB4++;
-        m_pUnkA4 = lbl_80195DB0->EmitOne();
-        if (m_pUnkA4) {
-            m_pUnkA4->m_fUnk5C = a_fUnk * 0.5f;
-            m_oUnk30.SetParticle(m_pUnkA4);
+        m_pShadowParticle = lbl_80195DB0->EmitOne();
+        if (m_pShadowParticle) {
+            m_pShadowParticle->m_fUnk5C = a_fUnk * 0.5f;
+            m_oUnk30.SetParticle(m_pShadowParticle);
         }
     }
     m_oUnk30.Init(25.0f, 0.0f, a_rColour);
     m_fUnkAC = a_fUnk;
     m_vec00 = a_rPosition;
-    m_fUnkA0 = 0.0f;
+    m_fTime = 0.0f;
     m_fUnkA8 = a_fUnk * 10.0f;
     m_oUnk30.SetAlpha(1.0f);
-    m_pUnkB0 = TNULL;
+    m_pFollowed = TNULL;
     ThrowDebris();
 }
 
@@ -130,8 +130,8 @@ void AExplosionEffect::Update(TFLOAT a_fDeltaTime)
     if (IsDone() == TTRUE)
         return;
 
-    if (m_pUnkB0) {
-        m_vec00 = m_pUnkB0->GetCentre();
+    if (m_pFollowed) {
+        m_vec00 = m_pFollowed->GetCentre();
         if (m_aModels[0])
             m_aModels[0]->SetPosition(m_vec00);
         if (m_aModels[1])
@@ -141,10 +141,10 @@ void AExplosionEffect::Update(TFLOAT a_fDeltaTime)
     }
 
     // The two effects start when the time passes 0.165 and 0.66 seconds.
-    m_fUnkA0 += a_fDeltaTime;
-    if (m_fUnkA0 - a_fDeltaTime < 0.165f && m_fUnkA0 >= 0.165f && m_pName1C)
+    m_fTime += a_fDeltaTime;
+    if (m_fTime - a_fDeltaTime < 0.165f && m_fTime >= 0.165f && m_pName1C)
         AParticleManager::ms_pSingleton->StartEffect(*m_pName1C, m_vec00, TVector4::VEC_NEGY, TTRUE);
-    if (m_fUnkA0 - a_fDeltaTime < 0.66f && m_fUnkA0 >= 0.66f && m_pName20)
+    if (m_fTime - a_fDeltaTime < 0.66f && m_fTime >= 0.66f && m_pName20)
         AParticleManager::ms_pSingleton->StartEffect(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
 
     AGroundParticle *pShadow = &m_oUnk30;
@@ -195,13 +195,13 @@ void AExplosionEffect::Stop()
         lbl_80195DB0->m_pUnkC->m_pUnk0->Kill();
         lbl_80195DB0 = TNULL;
     }
-    m_pUnkA4 = TNULL;
-    m_pUnkB0 = TNULL;
+    m_pShadowParticle = TNULL;
+    m_pFollowed = TNULL;
 }
 
 void AExplosionEffect::SetFollowed(void *a_pUnk)
 {
-    m_pUnkB0 = static_cast<ANTWorldEntity *>(a_pUnk);
+    m_pFollowed = static_cast<ANTWorldEntity *>(a_pUnk);
 }
 
 // The first model's squash and stretch: it widens over 0.132 seconds, then
@@ -210,23 +210,23 @@ void AExplosionEffect::UpdateFlash()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
-    if (m_fUnkA0 >= 0.0f) {
-        if (m_fUnkA0 <= 0.132f) {
-            TFLOAT fT = m_fUnkA0 * (1.0f / 0.132f);
+    if (m_fTime >= 0.0f) {
+        if (m_fTime <= 0.132f) {
+            TFLOAT fT = m_fTime * (1.0f / 0.132f);
             vScale.x = fT * (1.0f - 0.5f) + 0.5f;
             vScale.z = fT * (1.4f - 0.5f) + 0.5f;
-        } else if (m_fUnkA0 <= 0.462f) {
-            TFLOAT fT = (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
+        } else if (m_fTime <= 0.462f) {
+            TFLOAT fT = (m_fTime - 0.132f) * (1.0f / 0.33f);
             vScale.x = fT * (2.5f - 1.0f) + 1.0f;
             vScale.z = fT * (1.8f - 1.4f) + 1.4f;
         } else {
             vScale.x = 2.5f;
             vScale.z = 1.8f;
         }
-        if (m_fUnkA0 <= 0.132f) {
+        if (m_fTime <= 0.132f) {
             fAlpha = 1.0f;
-        } else if (m_fUnkA0 <= 0.462f) {
-            fAlpha = 1.0f - (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
+        } else if (m_fTime <= 0.462f) {
+            fAlpha = 1.0f - (m_fTime - 0.132f) * (1.0f / 0.33f);
         } else {
             m_aModels[0]->SetVisible(0);
             return;
@@ -235,7 +235,7 @@ void AExplosionEffect::UpdateFlash()
         vScale *= m_fUnkAC;
     }
     m_aModels[0]->SetOpacity(fAlpha);
-    m_aModels[0]->m_vUnk20 = vScale;
+    m_aModels[0]->m_vScale = vScale;
 }
 
 // The second model: it appears at 0.165 seconds, grows until 0.33, then
@@ -244,31 +244,31 @@ void AExplosionEffect::UpdateFireball()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
-    if (m_fUnkA0 >= 0.165f) {
-        if (m_fUnkA0 <= 0.33f) {
-            TFLOAT fT = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
+    if (m_fTime >= 0.165f) {
+        if (m_fTime <= 0.33f) {
+            TFLOAT fT = (m_fTime - 0.165f) * (1.0f / (0.33f - 0.165f));
             vScale.x = fT * (1.05f - 0.8f) + 0.8f;
             vScale.z = fT * (0.975f - 0.8f) + 0.8f;
-        } else if (m_fUnkA0 <= 0.825f) {
-            TFLOAT fT = (m_fUnkA0 - 0.33f) * (1.0f / (0.825f - 0.33f));
+        } else if (m_fTime <= 0.825f) {
+            TFLOAT fT = (m_fTime - 0.33f) * (1.0f / (0.825f - 0.33f));
             vScale.x = fT * (1.8f - 1.05f) + 1.05f;
             vScale.z = fT * (1.5f - 0.975f) + 0.975f;
         } else {
             vScale.x = 1.8f;
             vScale.z = 1.5f;
         }
-        if (m_fUnkA0 <= 0.33f) {
-            fAlpha = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
-        } else if (m_fUnkA0 > 0.825f) {
+        if (m_fTime <= 0.33f) {
+            fAlpha = (m_fTime - 0.165f) * (1.0f / (0.33f - 0.165f));
+        } else if (m_fTime > 0.825f) {
             m_aModels[1]->SetVisible(0);
             return;
         } else {
-            fAlpha = 1.0f - (m_fUnkA0 - 0.33f) * (1.0f / (0.825f - 0.33f));
+            fAlpha = 1.0f - (m_fTime - 0.33f) * (1.0f / (0.825f - 0.33f));
         }
         vScale *= m_fUnkAC;
     }
     m_aModels[1]->SetOpacity(fAlpha);
-    m_aModels[1]->m_vUnk20 = vScale;
+    m_aModels[1]->m_vScale = vScale;
 }
 
 // The third model: it appears at 0.33 seconds, grows until 0.495, keeps
@@ -277,29 +277,29 @@ void AExplosionEffect::UpdateRing()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
-    if (m_fUnkA0 >= 0.33f) {
-        if (m_fUnkA0 <= 0.495f)
+    if (m_fTime >= 0.33f) {
+        if (m_fTime <= 0.495f)
 {
-            TFLOAT fT = (m_fUnkA0 - 0.33f) / (0.495f - 0.33f);
+            TFLOAT fT = (m_fTime - 0.33f) / (0.495f - 0.33f);
             vScale.z = vScale.x = fT * (0.875f - 0.5f) + 0.5f;
-        } else if (m_fUnkA0 <= 1.495f)
-            vScale.z = vScale.x = (m_fUnkA0 - 0.495f) * (2.0f - 0.875f) + 0.875f;
+        } else if (m_fTime <= 1.495f)
+            vScale.z = vScale.x = (m_fTime - 0.495f) * (2.0f - 0.875f) + 0.875f;
         else
             vScale.z = vScale.x = 2.0f;
-        if (m_fUnkA0 <= 0.495f) {
-            TFLOAT fT = (m_fUnkA0 - 0.33f) / (0.495f - 0.33f);
+        if (m_fTime <= 0.495f) {
+            TFLOAT fT = (m_fTime - 0.33f) / (0.495f - 0.33f);
             fAlpha = fT * 0.8f;
-        } else if (m_fUnkA0 > 1.495f) {
+        } else if (m_fTime > 1.495f) {
             m_aModels[2]->SetVisible(0);
             Stop();
             return;
         } else {
-            fAlpha = (m_fUnkA0 - 0.495f) * (0.0f - 0.8f) + 0.8f;
+            fAlpha = (m_fTime - 0.495f) * (0.0f - 0.8f) + 0.8f;
         }
         vScale *= m_fUnkAC;
     }
     m_aModels[2]->SetOpacity(fAlpha);
-    m_aModels[2]->m_vUnk20 = vScale;
+    m_aModels[2]->m_vScale = vScale;
 }
 
 void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
@@ -307,12 +307,12 @@ void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
     TFLOAT f = m_oUnk30.m_vColour.w;
     if (f == 0.0f)
         return;
-    if (m_pUnkA4 != TNULL) {
-        TFLOAT f2 = m_pUnkA4->m_fUnk5C;
+    if (m_pShadowParticle != TNULL) {
+        TFLOAT f2 = m_pShadowParticle->m_fUnk5C;
         f2 += a_fDeltaTime * m_fUnkA8;
         if (f2 < 0.0f)
             f2 = 0.0f;
-        m_pUnkA4->m_fUnk5C = f2;
+        m_pShadowParticle->m_fUnk5C = f2;
         TFLOAT fSpeed = m_fUnkAC * -10.0f;
     m_fUnkA8 += a_fDeltaTime * fSpeed;
     }

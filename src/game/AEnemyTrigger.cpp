@@ -62,17 +62,17 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 20; i++) {
             if (m_aPairs[i].m_pEnemy != TNULL) {
                 if (m_aPairs[i].m_pEnemy->IsSpawned() != 1) {
-                    m_aPairs[i].m_pWave->m_iUnk3C = 2;
+                    m_aPairs[i].m_pWave->m_iState = 2;
                     AEnemyManager::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
-                    m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
+                    m_aPairs[i].m_pEnemy->m_pTrigger = TNULL;
                     m_aPairs[i].m_pEnemy = TNULL;
                 } else {
                     bAllDead = 0;
                 }
             } else if (m_aPairs[i].m_pWave != TNULL) {
-                if (m_aPairs[i].m_pWave->m_iUnk3C == 3) {
+                if (m_aPairs[i].m_pWave->m_iState == 3) {
                     bAllDead = 0;
-                } else if (m_aPairs[i].m_pWave->m_iUnk3C == 4) {
+                } else if (m_aPairs[i].m_pWave->m_iState == 4) {
                     SpawnEnemy(&m_aPairs[i], m_aPairs[i].m_pWave);
                     bAllDead = 0;
                 }
@@ -102,7 +102,7 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
         m_fUnk114 = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
         m_iUnk118 = iCount + 1;
         AEnemyTriggerEntry *pWave = &m_oWaves[m_iUnk11C];
-        TINT iState = pWave->m_iUnk3C;
+        TINT iState = pWave->m_iState;
         if (iState == 0 || iState == 4 || iState == 3 ||
             (iState == 2 && (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104))) {
             SpawnEnemy(&m_aPairs[m_iUnk11C], pWave);
@@ -150,7 +150,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void AEnemyTrigger::SpawnEnemy(AEnemyTriggerPair *a_pPair, AEnemyTriggerEntry *a_pWave)
 {
     AEnemy *pEnemy = (AEnemy *)AEnemyManager::ms_pSingleton->SpawnEnemy(
-        a_pWave->m_iUnk00, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
+        a_pWave->m_iEnemy, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
         a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pUnk40,
         a_pWave->m_ucUnk32, a_pWave->m_pUnk38, 1);
     AEnemyTriggerPair *pPair = a_pPair;
@@ -158,10 +158,10 @@ void AEnemyTrigger::SpawnEnemy(AEnemyTriggerPair *a_pPair, AEnemyTriggerEntry *a
     if (pPair->m_pWave == TNULL)
         pPair->m_pWave = a_pWave;
     if (pPair->m_pEnemy != TNULL) {
-        pPair->m_pWave->m_iUnk3C = 1;
-        pPair->m_pEnemy->m_pUnk3F0 = this;
+        pPair->m_pWave->m_iState = 1;
+        pPair->m_pEnemy->m_pTrigger = this;
     } else {
-        pPair->m_pWave->m_iUnk3C = 4;
+        pPair->m_pWave->m_iState = 4;
     }
 }
 
@@ -169,9 +169,9 @@ void AEnemyTrigger::RemoveEnemy(AEnemy *a_pEnemy)
 {
     for (TINT i = 0; i < 20; i++) {
         if (m_aPairs[i].m_pEnemy == a_pEnemy) {
-            m_aPairs[i].m_pWave->m_iUnk3C = 3;
+            m_aPairs[i].m_pWave->m_iState = 3;
             AEnemyManager::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
-            m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
+            m_aPairs[i].m_pEnemy->m_pTrigger = TNULL;
             m_aPairs[i].m_pEnemy = TNULL;
             return;
         }
@@ -197,7 +197,7 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
             continue;
 
         AEnemyTriggerEntry oEntry;
-        oEntry.m_iUnk00 = GetEnemyType(pClass);
+        oEntry.m_iEnemy = GetEnemyType(pClass);
         oEntry.m_qUnk20.MatToQuat(*pDesc->m_pMatrix);
         oEntry.m_vUnk10 = *pDesc->m_pVector;
         oEntry.m_ucUnk30 = 1;
@@ -257,7 +257,7 @@ void AEnemyTrigger::ReserveEnemies()
 {
     AEnemyTypeCounts oCounts;
     for (TINT i = 0; i < m_oWaves.Size(); i++)
-        oCounts[m_oWaves.At(i).m_iUnk00]++;
+        oCounts[m_oWaves.At(i).m_iEnemy]++;
 
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     for (TINT i = 0; i < 27; i++) {

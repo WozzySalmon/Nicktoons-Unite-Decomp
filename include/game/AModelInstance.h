@@ -45,7 +45,7 @@ public:
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     // The original's TVector4 members are 16-aligned: the class is 0xC0
     // bytes (AModel::CreateInstance allocates 0xC0), not 0xBC.
-    TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
+    TVector4 m_vScale __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
     TFLOAT m_fUnk30;       // 0x30: AProjectileVlad's charge spread
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
     // APropDoorElectric's electric beams reflect this position.
@@ -169,7 +169,7 @@ inline void AModelInstance::Delete()
 
 inline void AModelInstance::SetUnk20(const TVector4 &a_rVec)
 {
-    m_vUnk20 = a_rVec;
+    m_vScale = a_rVec;
 }
 
 inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
@@ -199,7 +199,7 @@ inline void AModelInstance::SetUnk80(const TVector4 &a_rVec)
 // and no trailing 1.0f.
 inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
 {
-    a_pModel->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+    a_pModel->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
 // Compares the first word of a TRef's pointer with a_iUnk (defined in game/ADoomsdayTrooper.cpp).

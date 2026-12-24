@@ -9,7 +9,7 @@
 
 TDEFINE_CLASS(ADamageBarrier, ANTWorldEntity, 0x10000, 16);
 
-ADamageBarrier::ADamageBarrier() : m_iUnkD0(0)
+ADamageBarrier::ADamageBarrier() : m_iEnabled(0)
 {
 }
 
@@ -66,12 +66,12 @@ void ADamageBarrier::PostCreate()
     TMatrix44 oMatrix = GetTransform();
     pModel->SetMatrix(oMatrix);
     m_pModel.Get()->SetPosition(m_vTranslation);
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
 }
 
 void ADamageBarrier::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (m_iUnkD0 == 1)
+    if (m_iEnabled == 1)
         ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, TNULL);
 }
 
@@ -82,12 +82,12 @@ void ADamageBarrier::Tick(TFLOAT a_fDeltaTime)
 
 void ADamageBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnkD0 == 1) {
+    if (m_iEnabled == 1) {
         SetInHash(TTRUE);
-        m_iUnkD0 = 0;
+        m_iEnabled = 0;
     } else {
         SetInHash(TFALSE);
-        m_iUnkD0 = 1;
+        m_iEnabled = 1;
     }
 }
 
@@ -95,12 +95,12 @@ void ADamageBarrier::SetEnabled(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         SetInHash(TTRUE);
-        m_iUnkD0 = a_iUnk;
+        m_iEnabled = a_iUnk;
         TouchEntitiesInside();
         return;
     }
     SetInHash(TFALSE);
-    m_iUnkD0 = 0;
+    m_iEnabled = 0;
 }
 
 void ADamageBarrier::TouchEntitiesInside()
@@ -123,7 +123,7 @@ void ADamageBarrier::TouchEntitiesInside()
 static inline void ADamageBarrier_Moved(ADamageBarrier *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
     TVector4 oVec = a_pThis->GetCentre();
-    a_pThis->m_pUnk20->m_vUnk10 = oVec;
+    a_pThis->m_pUnk20->m_vCentre = oVec;
     if ((a_pThis->m_ucUnkB8 & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);

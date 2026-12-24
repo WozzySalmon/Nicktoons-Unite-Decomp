@@ -45,7 +45,7 @@ public:
 
     TUnkAttackId ChooseAttack(TFLOAT a_fUnk);
 
-    TINT m_iUnk120;                 // 0x120: the last chosen attack id
+    TINT m_iLastAttack;                 // 0x120: the last chosen attack id
     TUINT8 m_aUnk124[0x130 - 0x124]; // 0x124..0x12F
 };
 

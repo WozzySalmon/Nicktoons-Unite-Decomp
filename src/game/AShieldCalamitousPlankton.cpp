@@ -40,7 +40,7 @@ AShieldCalamitousPlankton::~AShieldCalamitousPlankton()
 void AShieldCalamitousPlankton::Raise()
 {
     AShield::Raise();
-    m_pUnk20->m_iUnk38 = 0x80;
+    m_pUnk20->m_iFlags = 0x80;
 }
 
 void AShieldCalamitousPlankton::Lower()

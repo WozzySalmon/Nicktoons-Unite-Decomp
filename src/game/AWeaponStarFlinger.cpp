@@ -103,8 +103,8 @@ void AWeaponStarFlinger::UpdateAttachments()
 
 void AWeaponStarFlinger::SetFairyScale(TFLOAT a_fValue)
 {
-    m_pUnk18->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
-    m_pUnk1C->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+    m_pUnk18->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+    m_pUnk1C->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
 void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
@@ -115,7 +115,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TMatrix44 oMatrix;
     m_pUnk1C->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
     oPos = oMatrix.GetTranslation();
-    TFLOAT fSpeed = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk6C;
+    TFLOAT fSpeed = AGameplayData::ms_pSingleton->m_pUnk34->m_fStarSpeed;
     TVector4 oDirection = a_rVec * fSpeed;
     oDirection.w = 1.0f;
 
@@ -147,7 +147,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     }
 
     if ((a_bUnk != 0 && iType == 1) || (iType == 2 && a_bUnk == 0)) {
-        TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk70;
+        TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pUnk34->m_fStarSpin;
         fAngle *= 0.017453294f;
         TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->GetTransform();
         oMatrix2.LookAtDirection(a_rVec, TVector4::VEC_NEGY);

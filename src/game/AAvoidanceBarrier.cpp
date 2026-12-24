@@ -27,19 +27,19 @@ void AAvoidanceBarrier::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     ANTWorldEntity::SetMatrix(a_rcTransform);
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vUnk10 = oVec;
+    m_pUnk20->m_vCentre = oVec;
 }
 
 void AAvoidanceBarrier::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntity::SetPosition(a_rcPosition);
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vUnk10 = oVec;
+    m_pUnk20->m_vCentre = oVec;
 }
 
 void AAvoidanceBarrier::SetHalfSize(const TVector4 &a_rcColour)
 {
     ANTWorldEntity::SetHalfSize(a_rcColour);
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     UpdateRadius();
 }

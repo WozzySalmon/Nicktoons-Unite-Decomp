@@ -74,7 +74,7 @@ void AQuestionDialogState::OnInsertion()
     m_pSelf = this;
 
     TFLOAT fMenuWidth, fMenuHeight;
-    m_pMenu->m_pUnkC->GetDimensions(fMenuWidth, fMenuHeight);
+    m_pMenu->m_pHighlightBar->GetDimensions(fMenuWidth, fMenuHeight);
     m_strText.Copy(T2Locale::ms_pSingleton->GetString(m_iText));
     m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, AMenuFont::ms_pSingleton, -1.0f,
                          fMenuWidth * 0.6f);

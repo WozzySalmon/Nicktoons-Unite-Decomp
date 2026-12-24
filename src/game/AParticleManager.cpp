@@ -237,12 +237,12 @@ TINT AParticleManager::GetEffectKind(const TPString8 &a_rName)
 AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
 {
     m_fUnk150 = 0.0f;
-    m_avUnk80[0] = TVector4::VEC_POSX;
-    m_avUnk80[1] = TVector4::VEC_NEGX;
-    m_avUnk80[2] = TVector4::VEC_POSY;
-    m_avUnk80[3] = TVector4::VEC_NEGY;
-    m_avUnk80[4] = TVector4::VEC_POSZ;
-    m_avUnk80[5] = TVector4::VEC_NEGZ;
+    m_avDirections[0] = TVector4::VEC_POSX;
+    m_avDirections[1] = TVector4::VEC_NEGX;
+    m_avDirections[2] = TVector4::VEC_POSY;
+    m_avDirections[3] = TVector4::VEC_NEGY;
+    m_avDirections[4] = TVector4::VEC_POSZ;
+    m_avDirections[5] = TVector4::VEC_NEGZ;
     lbl_80195E70 = this;
 }
 
@@ -352,7 +352,7 @@ ATextureLibrary *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMate
     (*a_ppMaterial)->m_iNumTex = 1;
     (*a_ppMaterial)->m_pTextures[0] = (TTexture *)iTexture;
     if (pTexture)
-        pTexture->m_iUnk18++;
+        pTexture->m_iUseCount++;
     return pTexture;
 }
 
@@ -401,15 +401,15 @@ void AParticleManager::ReturnEffect(AParticleDefinitionNode *a_pNode)
 void AParticleManager::UpdateView()
 {
     ACameraManager::ms_pSingleton->GetUnk4();
-    m_vUnk130.Set(0.5f, 0.0f, 0.0f, 1.0f);
-    m_vUnk140.Set(0.0f, 0.5f, 0.0f, 1.0f);
+    m_vHalfSize.Set(0.5f, 0.0f, 0.0f, 1.0f);
+    m_vViewDirection.Set(0.0f, 0.5f, 0.0f, 1.0f);
     const TMatrix44 &rMatrix = TRenderInterface::ms_pSingleton->GetCurrentContext()->GetViewWorldMatrix();
-    TMatrix44::RotateVector(m_vUnk130, rMatrix, m_vUnk130);
-    TMatrix44::RotateVector(m_vUnk140, rMatrix, m_vUnk140);
-    m_vUnk110 = m_vUnk140 - m_vUnk130;
-    m_vUnk120 = m_vUnk140 + m_vUnk130;
-    m_vUnkF0 = TVector4::VEC_ZERO - m_vUnk140 - m_vUnk130;
-    m_vUnk100 = m_vUnk130 - m_vUnk140;
+    TMatrix44::RotateVector(m_vHalfSize, rMatrix, m_vHalfSize);
+    TMatrix44::RotateVector(m_vViewDirection, rMatrix, m_vViewDirection);
+    m_vUnk110 = m_vViewDirection - m_vHalfSize;
+    m_vUnk120 = m_vViewDirection + m_vHalfSize;
+    m_vCorners = TVector4::VEC_ZERO - m_vViewDirection - m_vHalfSize;
+    m_vUnk100 = m_vHalfSize - m_vViewDirection;
 }
 
 // Narrows a count for CreatePools. TGUIFont::BreakStringEuropean needs the same
@@ -789,9 +789,9 @@ void AParticleManager::Update()
     UpdateView();
     TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
     m_iPlaneCount = 6;
-    pContext->GetWorldPlanes((TPlane *)m_avUnk80, 6);
+    pContext->GetWorldPlanes((TPlane *)m_avDirections, 6);
     for (TINT i = 0; i < m_iPlaneCount; i++) {
-        TVector4 &rPlane = m_avUnk80[i];
+        TVector4 &rPlane = m_avDirections[i];
         rPlane.x = -rPlane.x;
         rPlane.y = -rPlane.y;
         rPlane.z = -rPlane.z;

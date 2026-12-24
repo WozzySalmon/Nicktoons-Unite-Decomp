@@ -60,10 +60,10 @@ public:
     AGUIMenuButton *m_pUnk88;    // 0x88
     TFLOAT m_fUnk8C;           // 0x8C
     TFLOAT m_fUnk90;           // 0x90
-    TINT m_iUnk94;             // 0x94: selected
+    TINT m_iSelected;             // 0x94: selected
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
     T2GUIRectangle *m_pUnk9C;    // 0x9C
-    AGUIFrame *m_pUnkA0;    // 0xA0: the frame
+    AGUIFrame *m_pFrame;    // 0xA0: the frame
     TWCHAR *m_wszUnkA4;        // 0xA4: text copies
     TWCHAR *m_wszUnkA8;        // 0xA8
     TFLOAT m_fScale;           // 0xAC: the pulse's scale
@@ -122,18 +122,18 @@ public:
     // Stops the picture turning and puts it back upright.
     void StopSpin();
 
-    T2GUIRectangle *m_pUnk58;   // 0x58: holds the rest
-    T2GUIRectangle *m_pUnk5C;   // 0x5C: the picture
-    T2GUIRectangle *m_pUnk60;   // 0x60: a clear box of its size
-    AGUIMenuButton *m_pUnk64;   // 0x64: the first text
-    AGUIMenuButton *m_pUnk68;   // 0x68: the second
+    T2GUIRectangle *m_pHolder;   // 0x58: holds the rest
+    T2GUIRectangle *m_pPicture;   // 0x5C: the picture
+    T2GUIRectangle *m_pPictureBox;   // 0x60: a clear box of its size
+    AGUIMenuButton *m_pText1;   // 0x64: the first text
+    AGUIMenuButton *m_pText2;   // 0x68: the second
     TFLOAT m_fUnk6C;          // 0x6C
-    TINT m_iUnk70;            // 0x70: selected
+    TINT m_iSelected;            // 0x70: selected
     TFLOAT m_fAlpha;          // 0x74: the alpha when not selected
     TUINT32 m_uiColour;       // 0x78: the picture's colour when not selected
     TWCHAR *m_wszText;        // 0x7C: copies of the texts
     TWCHAR *m_wszText2;       // 0x80
-    TINT m_iUnk84;            // 0x84: the picture is turning
+    TINT m_iTurning;            // 0x84: the picture is turning
 };
 
 // The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
@@ -165,27 +165,27 @@ public:
     // Writes the value as a percentage into the value text.
     void UpdateValueText();
 
-    T2GUIRectangle *m_pUnk64;    // 0x64: holds 0x68 and 0x6C
-    T2GUIRectangle *m_pUnk68;    // 0x68: holds the label
-    T2GUIRectangle *m_pUnk6C;    // 0x6C: holds the track and the value
-    AGUIMenuButton *m_pUnk70;    // 0x70: the label
-    AGUIMenuButton *m_pUnk74;    // 0x74: the value text
-    T2GUIRectangle *m_pUnk78;    // 0x78: holds the track
-    AGUIPicture *m_pUnk7C;    // 0x7C: the knob
-    AGUIPicture *m_pUnk80;    // 0x80: the track
-    AGUIPicture *m_pUnk84;    // 0x84: the track's ends
+    T2GUIRectangle *m_pHolder;    // 0x64: holds 0x68 and 0x6C
+    T2GUIRectangle *m_pLabelHolder;    // 0x68: holds the label
+    T2GUIRectangle *m_pValueHolder;    // 0x6C: holds the track and the value
+    AGUIMenuButton *m_pLabel;    // 0x70: the label
+    AGUIMenuButton *m_pValueText;    // 0x74: the value text
+    T2GUIRectangle *m_pTrackHolder;    // 0x78: holds the track
+    AGUIPicture *m_pKnob;    // 0x7C: the knob
+    AGUIPicture *m_pTrack;    // 0x80: the track
+    AGUIPicture *m_pTrackEnds;    // 0x84: the track's ends
     AGUIPicture *m_pUnk88;    // 0x88
     TFLOAT m_fUnk8C; // 0x8C
-    TINT m_iUnk90;             // 0x90: selected
-    TFLOAT m_fUnk94;           // 0x94: the track's length
+    TINT m_iSelected;             // 0x90: selected
+    TFLOAT m_fTrackLength;           // 0x94: the track's length
     TFLOAT m_fUnk98;           // 0x98
-    TFLOAT m_fUnk9C;           // 0x9C: the knob's left end
-    TFLOAT m_fUnkA0;           // 0xA0: its right end
+    TFLOAT m_fKnobMin;           // 0x9C: the knob's left end
+    TFLOAT m_fKnobMax;           // 0xA0: its right end
     TFLOAT m_fValue;           // 0xA4
     AMenuFont *m_pFont;     // 0xA8
-    TINT m_iUnkAC;             // 0xAC: the knob's colour when selected
-    TINT m_iUnkB0;             // 0xB0: and when not
-    TWCHAR *m_pUnkB4;          // 0xB4: the label (a copy)
+    TINT m_iKnobSelectedColour;             // 0xAC: the knob's colour when selected
+    TINT m_iKnobColour;             // 0xB0: and when not
+    TWCHAR *m_wszLabel;          // 0xB4: the label (a copy)
     TWCHAR m_wszValue[0x40];   // 0xB8
 };
 
@@ -217,10 +217,10 @@ public:
     T2GUIRectangle *m_apKnob[2];        // 0x5C
     T2GUITextBox m_oText;             // 0x64
     AGUIAnimatedPicture *m_pFrame;           // 0xC8
-    TINT m_iUnkCC;                    // 0xCC: selected
+    TINT m_iSelected;                    // 0xCC: selected
     TFLOAT m_fUnkD0;                  // 0xD0
     TWCHAR *m_pwszCopy;               // 0xD4
-    TINT m_iUnkD8;                    // 0xD8: the colour is fixed
+    TINT m_iFixedColour;                    // 0xD8: the colour is fixed
     TFLOAT m_fUnkDC;                  // 0xDC
     TFLOAT m_fUnkE0;                  // 0xE0
     TFLOAT m_fUnkE4;                  // 0xE4

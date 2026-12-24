@@ -58,7 +58,7 @@ void APropBall::CreateCollision()
             pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
-            m_pUnk20->m_vUnk20 = *GetHalfSize();
+            m_pUnk20->m_vHalfSize = *GetHalfSize();
         }
     }
 }

@@ -89,11 +89,11 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB4->Show();
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1C4, pBlock->m_fUnk1C8, pBlock->m_fUnk1CC, 1.0f);
     m_uiUnkD0 = uiColour;
-    m_pUnkB4->m_uiUnk5C = uiColour;
-    m_pUnkB4->m_uiUnk58 = m_uiUnkD0;
-    m_pUnkB4->m_fUnk54 = pBlock->m_fUnkF8;
+    m_pUnkB4->m_uiBaseColour = uiColour;
+    m_pUnkB4->m_uiColourNow = m_uiUnkD0;
+    m_pUnkB4->m_fColourSpeed = pBlock->m_fUnkF8;
     m_pUnkB4->m_fUnk68 = pBlock->m_fUnk1D0;
-    m_pUnkB4->m_fUnk80 = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD8;
+    m_pUnkB4->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD8;
     m_pUnkB4->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD4;
 
     m_pUnkB8 = new AGUIFadingPicture();
@@ -103,7 +103,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnkB8->SetPicture(pKeyEntry);
     m_pUnkB8->m_uiFlags &= ~1;
-    m_pUnkB8->m_fUnk80 = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD8;
+    m_pUnkB8->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD8;
     m_pUnkB8->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD4;
     AddChildTail(m_pUnkB4);
     AddChildTail(m_pUnkB8);
@@ -112,7 +112,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB8->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
     Unk7F2AF2A4(&m_oTransform, a_fUnk);
-    m_pUnkB4->m_pUnkB0 = this;
+    m_pUnkB4->m_pOwner = this;
 }
 
 // ---- AHudWeaponIcon: a HUD icon of two animated pictures ----

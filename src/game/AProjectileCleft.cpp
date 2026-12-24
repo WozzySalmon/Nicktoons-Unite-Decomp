@@ -56,7 +56,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(
         vStart, vDelta, fMag, m_pUnk40->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
-        if (pHit->m_iUnk3C - 1 <= 1U) {
+        if (pHit->m_iOwnerKind - 1 <= 1U) {
             TVector4 vHit = vStart + vDelta * fMag;
             GetHitEntity(pHit)->HandleMessage(
                 m_pUnk40 != TNULL ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x15, &vHit);
@@ -67,7 +67,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 
     TVector4 vHit;
     TVector4 vNormal;
-    TFLOAT fRange = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD8;
+    TFLOAT fRange = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftHitDistance;
     TBOOL bHit = TFALSE;
     if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
         bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);

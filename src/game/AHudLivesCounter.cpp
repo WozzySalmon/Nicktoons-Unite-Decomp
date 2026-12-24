@@ -84,11 +84,11 @@ AHudLivesCounter::AHudLivesCounter()
     m_pUnkB8->SetFlag(1, TTRUE);
     m_pUnkB8->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
     m_pUnkB8->m_fUnk84 = pBlock->m_fUnk174;
-    m_pUnkB8->m_fUnk80 = pBlock->m_fUnk16C;
+    m_pUnkB8->m_fAlphaSpeed = pBlock->m_fUnk16C;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1A4, pBlock->m_fUnk1A8, pBlock->m_fUnk1AC, 1.0f);
-    m_pUnkB8->m_uiUnk5C = uiColour;
-    m_pUnkB8->m_uiUnk58 = uiColour;
-    m_pUnkB8->m_fUnk54 = pBlock->m_fUnk1B0;
+    m_pUnkB8->m_uiBaseColour = uiColour;
+    m_pUnkB8->m_uiColourNow = uiColour;
+    m_pUnkB8->m_fColourSpeed = pBlock->m_fUnk1B0;
     TFLOAT fUnusedW, fUnusedH;
     m_pUnkB8->GetDimensions(fUnusedW, fUnusedH);
     m_pUnkB8->SetPulseLimits(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
@@ -103,7 +103,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pUnkBC->SetPicture(pEntry);
     m_pUnkBC->SetFlag(1, TTRUE);
     m_pUnkBC->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk00->m_fUnk174;
-    m_pUnkBC->m_fUnk80 = AHudData::ms_pSingleton->m_pUnk00->m_fUnk16C;
+    m_pUnkBC->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pUnk00->m_fUnk16C;
     TFLOAT fW, fH;
     m_pUnkBC->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
@@ -116,7 +116,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pUnkC0->AddChildTail(m_pUnkB8);
     AddChildTail(m_pUnkBC);
     AddChildTail(m_pUnkC0);
-    m_pUnkB8->m_pUnkB0 = this;
+    m_pUnkB8->m_pOwner = this;
 }
 
 AHudLivesCounter::~AHudLivesCounter()

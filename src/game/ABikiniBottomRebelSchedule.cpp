@@ -40,8 +40,8 @@ ABikiniBottomRebelSchedule::~ABikiniBottomRebelSchedule() {}
 TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x93) {
-        AAIScheduleManager *pManager = m_pUnk18;
-        return m_pUnk20->HandleTaskStart(pManager->m_pUnk4 != TNULL ? pManager->m_iUnk8 : -1, 0x93);
+        AAIScheduleManager *pManager = m_pManager;
+        return m_pBehaviour->HandleTaskStart(pManager->m_ppTasks != TNULL ? pManager->m_iUnk8 : -1, 0x93);
     }
     return AAISchedule::StartTask(a_iUnk);
 }
@@ -49,12 +49,12 @@ TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iUnk)
 void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x93) {
-        TFLOAT fUnk = (m_pUnk18->m_pUnk4 != TNULL) ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
+        TFLOAT fUnk = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
         TFLOAT fZero = 0.0f;
         if (fUnk <= fZero)
             return;
-        TFLOAT fTime = m_pUnk18->m_fUnkC;
-        TFLOAT fLimit = (m_pUnk18->m_pUnk4 != TNULL) ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : fZero;
+        TFLOAT fTime = m_pManager->m_fUnkC;
+        TFLOAT fLimit = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : fZero;
         if (fTime <= fLimit)
             return;
         OnTaskFinished(a_iUnk, 0);

@@ -92,7 +92,7 @@ AGoddardISD::AGoddardISD()
 
     SetImmuneShield(1);
 
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
@@ -275,7 +275,7 @@ void AGoddardISD::FireAtTarget()
         TFLOAT fDistance = 5.0f;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vTarget, TVector4::VEC_POSY, fDistance,
                     rSelf.m_pUnk20, TNULL, 1, -0xB1, 0x27);
-        if (pHit && pHit->m_iUnk3C == 0)
+        if (pHit && pHit->m_iOwnerKind == 0)
             vTarget.y += fDistance;
     }
     m_vUnk420 = vTarget - vStart;
@@ -292,8 +292,8 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
                                                                     0, -0xB1, 0x27);
     if (pHit != TNULL) {
-        if ((TUINT32)(pHit->m_iUnk3C - 1) <= 1U) {
-            TObject &rObject = *pHit->m_pUnk34;
+        if ((TUINT32)(pHit->m_iOwnerKind - 1) <= 1U) {
+            TObject &rObject = *pHit->m_pOwner;
             ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
             rEntity.HandleMessage(static_cast<TObject *>(this), 0x48, const_cast<TVector4 *>(&a_rFrom));
         }

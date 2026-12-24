@@ -19,7 +19,7 @@ TFLOAT Unk7F0873E0Stripped() { return 0.0f; }
 
 ACharacterVoice::ACharacterVoice(ANTCharEntity *a_pEntity)
 {
-    m_pUnk00 = a_pEntity;
+    m_pOwner = a_pEntity;
     m_iUnk04 = -1;
     m_iUnk08 = -1;
     m_fUnk0C = 0.0f;
@@ -53,7 +53,7 @@ void ACharacterVoice::Say(TINT a_iUnk)
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
     if (pSound->IsCueActive(m_iUnk08) == 0) {
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass)) {
-            m_iUnk08 = pSound->PlayCue3D(a_iUnk, ((ANTWorldEntity *)m_pUnk00)->m_vTranslation.AsVector3(), -1.0f);
+            m_iUnk08 = pSound->PlayCue3D(a_iUnk, ((ANTWorldEntity *)m_pOwner)->m_vTranslation.AsVector3(), -1.0f);
             pSound->SetCueCallback(m_iUnk08, 1, SoundEndedCallback, this);
         }
     }

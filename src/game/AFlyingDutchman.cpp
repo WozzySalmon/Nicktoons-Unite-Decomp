@@ -24,8 +24,8 @@ TDEFINE_CLASS(AFlyingDutchman, AActorTokenMiniGame, 0x10000, 16);
 AFlyingDutchman::AFlyingDutchman()
     : AActorTokenMiniGame(s_strActorDutchman.m_oString)
 {
-    m_iUnk4C0 = 0;
-    m_iUnk4C4 = m_pAnimD0->GetModelRef()->FindBone(TString8("c_spine"));
+    m_iEffectState = 0;
+    m_iSpineBone = m_pAnimD0->GetModelRef()->FindBone(TString8("c_spine"));
     m_pAnimD0->GetModelRef()->Unk7F05D180();
 }
 
@@ -35,7 +35,7 @@ void AFlyingDutchman::PostCreate()
 
     SetHalfSize(TVector4(1.0f, 1.7f, 1.0f, 1.0f));
     ACollisionObject *pFilter = m_pUnk20;
-    pFilter->m_vUnk20 = *GetHalfSize();
+    pFilter->m_vHalfSize = *GetHalfSize();
     UpdateRadius();
 }
 
@@ -44,13 +44,13 @@ void AFlyingDutchman::Tick(TFLOAT a_fDeltaTime)
     AActorTokenMiniGame::Tick(a_fDeltaTime);
     TBOOL bLit = (m_ucUnkB8 & 0x10) >> 4;
     if (bLit) {
-        if (m_iUnk4C0 == 0) {
+        if (m_iEffectState == 0) {
             AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 3.0f);
-            m_iUnk4C0 = 1;
+            m_iEffectState = 1;
         }
-    } else if (m_iUnk4C0 == 1) {
+    } else if (m_iEffectState == 1) {
         AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
-        m_iUnk4C0 = bLit;
+        m_iEffectState = bLit;
     }
 }
 
@@ -64,11 +64,11 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
 
 void AFlyingDutchman::GetTargetPosition(TVector4 &a_rOut)
 {
-    if (m_iUnk4C4 == -1) {
+    if (m_iSpineBone == -1) {
         CopyVector(a_rOut, GetCentre());
     } else {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk4C4, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
         a_rOut = oMatrix.GetTranslation();
     }
 }

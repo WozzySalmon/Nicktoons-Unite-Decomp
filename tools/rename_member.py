@@ -92,7 +92,7 @@ class Renamer:
                 code = blank(self.files[f])
                 if re.search(rf"\b{new}\b", code[a:b]):
                     self.problems.append(f"{cls} already uses {new}")
-                hits += [(f, m.start()) for m in re.finditer(rf"\b{old}\b(?=\s*(?:\[[^;\]]*\]\s*)*(?::\s*\d+\s*)?[;,])", code[a:b])
+                hits += [(f, m.start()) for m in re.finditer(rf"\b{old}\b(?=\s*(?:\[[^;\]]*\]\s*)*(?:__attribute__\s*\(\([^;]*\)\)\s*)?(?::\s*\d+\s*)?[;,])", code[a:b])
                          for m in [re.compile(rf"\b{old}\b").search(code, a + m.start())]
                          if re.fullmatch(r"\s*(?:\w+:(?!:)\s*)?(?!return\b)\w[\w:<>, *&]*",
                                          re.split(r"[;{}]", code[a:m.start()])[-1])]

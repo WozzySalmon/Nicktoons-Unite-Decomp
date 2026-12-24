@@ -55,7 +55,7 @@ static inline void *GetCharTeam(TObject &a_rObject)
 // the entity: it reads the owner at 0x34.
 TBOOL ATeamFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
-    TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pUnk34;
+    TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pOwner;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (!rEntity.IsVisible() || rObject.IsA(&APropPlatform::ms_oClass))
@@ -69,7 +69,7 @@ TBOOL ATeamFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 TBOOL ATeamFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TObject *pObject;
-    if (a_pHit != TNULL && (pObject = a_pHit->m_pUnk34, pObject->IsA(&ANTCharEntity::ms_oClass)) &&
+    if (a_pHit != TNULL && (pObject = a_pHit->m_pOwner, pObject->IsA(&ANTCharEntity::ms_oClass)) &&
         GetCharTeam(*pObject) == m_pTeam)
         return TTRUE;
     return TFALSE;

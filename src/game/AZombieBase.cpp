@@ -70,10 +70,10 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     SetPlayerControlled(0);
     ANTCharEntity::SetHalfSize(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
     m_oUnk84.SetBit(2, TFALSE);
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 2;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 2;
     m_fUnk158 = AZombieData::ms_pSingleton->m_fUnk00;
     m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk04;
-    m_pUnk20->m_iUnk38 = lbl_80197CF8;
+    m_pUnk20->m_iFlags = lbl_80197CF8;
     m_iUnk24 = lbl_80197CFC | 0xC1;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -277,7 +277,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
 
 TBOOL AZombieBase::StartStun(TINT a_iType)
 {
-    APlayerData *pTimes = AGameplayData::ms_pSingleton->m_pUnk3C;
+    APlayerData *pTimes = AGameplayData::ms_pSingleton->m_pStunTimes;
     switch (a_iType) {
     case 0x28:
     case 0x29:
@@ -350,14 +350,14 @@ void AZombieBase::SummonGhosts()
     AGhost *pGhost = (AGhost *)AEnemyManager::GetSingleton()->SpawnEnemy(
         0x10, GetTranslation() + vForward + vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
     if (pGhost != TNULL) {
-        pGhost->m_pUnk42C = this;
+        pGhost->m_pPossessed = this;
         AddGhost(pGhost);
     }
     if (HasRoomForGhosts()) {
         pGhost = (AGhost *)AEnemyManager::GetSingleton()->SpawnEnemy(
             0x10, GetTranslation() + vForward - vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
         if (pGhost != TNULL) {
-            pGhost->m_pUnk42C = this;
+            pGhost->m_pPossessed = this;
             AddGhost(pGhost);
         }
     }
@@ -410,12 +410,12 @@ void AZombieBase::SetStunned(TBOOL a_bStunned)
             m_fUnk330 = m_fUnk32C;
             m_fUnk32C = 0.0f;
         }
-        if (m_pUnk334->m_iUnk18 == 0)
+        if (m_pUnk334->m_iShown == 0)
             m_pUnk334->Start();
     } else {
         m_fUnk32C = 0.0f;
         m_fUnk330 = 0.0f;
-        if (m_pUnk334->m_iUnk18 == 1)
+        if (m_pUnk334->m_iShown == 1)
             m_pUnk334->Stop();
     }
 }

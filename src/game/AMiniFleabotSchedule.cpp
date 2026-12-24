@@ -104,7 +104,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
-        if (m_pUnk18->m_fUnkC > g_pUnk80195B58->m_pUnk0->m_fUnk20)
+        if (m_pManager->m_fUnkC > g_pUnk80195B58->m_pUnk0->m_fUnk20)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
@@ -112,10 +112,10 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0xF: {
-        AAIScheduleManager *pManager = m_pUnk18;
+        AAIScheduleManager *pManager = m_pManager;
         if (pManager->m_fUnkC > m_fUnk58) {
-            OnTaskFinished(pManager->m_pUnk4 != TNULL
-                            ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
+            OnTaskFinished(pManager->m_ppTasks != TNULL
+                            ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
         }
         return;
     }

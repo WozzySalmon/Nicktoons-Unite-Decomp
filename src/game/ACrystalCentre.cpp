@@ -65,7 +65,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
 void ACrystalCentre::Hide()
 {
     SetVisible(0);
-    m_iUnk188 = 0;
+    m_iActive = 0;
     m_iUnk1E0 = 0;
     if (m_pUnk1E4 != 0) {
         m_pUnk1E4->m_pUnkC->m_pUnk0->Kill();
@@ -75,13 +75,13 @@ void ACrystalCentre::Hide()
 
 void ACrystalCentre::Tick(TFLOAT a_fTime)
 {
-    if (m_iUnk188 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_iUnk1E0 == 2) {
         if (m_pUnk1E4 != 0 && m_pUnk1E4->GetNumParticles() != 0)
             return;
-        m_iUnk188 = 0;
+        m_iActive = 0;
         m_iUnk1E0 = 0;
         if (m_pUnk1E4 != 0) {
             m_pUnk1E4->m_pUnkC->m_pUnk0->StopEmitting(0, 1);

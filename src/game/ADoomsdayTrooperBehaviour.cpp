@@ -17,7 +17,7 @@ TObject *ADoomsdayTrooperBehaviour::CreateTObjectInPlace(void *a_pPtr) { return 
 void ADoomsdayTrooperBehaviour::InitialiseClass() { g_oUnk801283F8.CreatePool(); }
 void ADoomsdayTrooperBehaviour::DeinitialiseClass() { g_oUnk801283F8.DestroyPool(); }
 
-ADoomsdayTrooperBehaviour::ADoomsdayTrooperBehaviour() : m_iUnk120(0) {}
+ADoomsdayTrooperBehaviour::ADoomsdayTrooperBehaviour() : m_iLastAttack(0) {}
 ADoomsdayTrooperBehaviour::~ADoomsdayTrooperBehaviour() {}
 
 void ADoomsdayTrooperBehaviour::SelectSchedule()
@@ -89,7 +89,7 @@ AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
 {
     TFLOAT fBest = lbl_801984EC;
     AAIEnemyNode *pBest = TNULL;
-    for (AAIEnemyList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+    for (AAIEnemyList::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
         if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pUnk08)) {
             pBest = it;
@@ -110,7 +110,7 @@ TBOOL ADoomsdayTrooperBehaviour::NeedsNewEnemy()
     if (pEnemy->HasShield() != 0) {
         AAIEnemyNode *pTarget = (AAIEnemyNode *)FindBestEnemy();
         if (pTarget == TNULL)
-            return m_pUnk24.IsEmpty() ^ 1;
+            return m_oEnemies.IsEmpty() ^ 1;
         void *pId = GetSelectedEnemy();
         return pTarget->m_pUnk08 != pId;
     } else {
@@ -203,7 +203,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
             iResult = 8;
     }
     if ((TUINT)(iResult - 9) <= 1U)
-        m_iUnk120 = 0;
+        m_iLastAttack = 0;
     pEnemy->SetWeapon(iResult);
     return (TUnkAttackId)iResult;
 }
@@ -237,7 +237,7 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
 void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x19 && a_pUnk == (void *)1) {
-        m_iUnk120 = (TINT)a_pUnk;
+        m_iLastAttack = (TINT)a_pUnk;
         m_fUnk18 = 1.0f;
     }
 }

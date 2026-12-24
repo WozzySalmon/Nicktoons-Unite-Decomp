@@ -137,8 +137,8 @@ void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
         vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pUnk44->m_pUnk20,
         bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
     if (pResult) {
-        if ((TUINT32)(pResult->m_iUnk3C - 1) <= 1U) {
-            TObject &rObject = *pResult->m_pUnk34;
+        if ((TUINT32)(pResult->m_iOwnerKind - 1) <= 1U) {
+            TObject &rObject = *pResult->m_pOwner;
             ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
             if (rObject.IsA(&APlayerEntity::ms_oClass))
                 return;

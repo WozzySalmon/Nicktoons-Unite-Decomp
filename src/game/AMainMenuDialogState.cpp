@@ -84,7 +84,7 @@ void AMainMenuDialogState::OnInsertion()
     m_pSelf = this;
 
     TFLOAT fMenuWidth, fMenuHeight;
-    m_pMenu->m_pUnkC->GetDimensions(fMenuWidth, fMenuHeight);
+    m_pMenu->m_pHighlightBar->GetDimensions(fMenuWidth, fMenuHeight);
     m_strText.Copy(T2Locale::ms_pSingleton->GetString(m_iText));
     m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, AMenuFont::ms_pSingleton, -1.0f,
                          fMenuWidth * 0.6f);
@@ -131,13 +131,13 @@ TBOOL AMainMenuDialogState::OnUpdate(TFLOAT a_fDeltaTime)
     TINT iAnswer = m_iAnswer;
     switch (iAnswer) {
     case 0:
-        ARenderer::ms_pSingleton->m_iUnk58 = 1;
+        ARenderer::ms_pSingleton->m_iDialogAnswered = 1;
         if (m_pAnswer)
             *m_pAnswer = iAnswer;
         RemoveSelf();
         return TTRUE;
     case 1:
-        ARenderer::ms_pSingleton->m_iUnk58 = 1;
+        ARenderer::ms_pSingleton->m_iDialogAnswered = 1;
         if (m_pAnswer)
             *m_pAnswer = iAnswer;
         RemoveSelf();

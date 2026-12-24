@@ -109,8 +109,8 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
     TFLOAT fFriendDist = fPlayerDist;
     TVector4 vPos = GetOwner()->m_vTranslation;
     void *pOwnerUnk = GetOwner()->GetPhasedOut();
-    AAIEnemyList::Iterator it = m_pUnk24.Begin();
-    for (; it != m_pUnk24.End(); it++) {
+    AAIEnemyList::Iterator it = m_oEnemies.Begin();
+    for (; it != m_oEnemies.End(); it++) {
         ANTCharEntity *pChar = it->m_pUnk08;
         TObject &rObject = *pChar;
         void *pUnk = pChar->GetPhasedOut();
@@ -166,8 +166,8 @@ AAIEnemyNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iId));
-    AAIEnemyList::Iterator it = m_pUnk24.Begin();
-    AAIEnemyList::Iterator end = m_pUnk24.End();
+    AAIEnemyList::Iterator it = m_oEnemies.Begin();
+    AAIEnemyList::Iterator end = m_oEnemies.End();
     for (; it != end; ++it) {
         if (it->m_pUnk08 == (ANTCharEntity *)pPlayer)
             return it;
@@ -189,7 +189,7 @@ ANTCharEntity *AEnemyBehaviour::FindPlayerEntity(TINT a_iId)
 inline TBOOL AEnemyBehaviour::NeedsNewTarget()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_pUnk24.IsEmpty())
+    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -197,7 +197,7 @@ inline TBOOL AEnemyBehaviour::NeedsNewTarget()
 TBOOL AEnemyBehaviour::NeedsNewEnemy()
 {
     TBOOL bResult = TFALSE;
-    if ((!m_pUnk24.IsEmpty() && GetSelectedEnemy() != TNULL && m_fUnkE0 <= 0.0f) || NeedsNewTarget())
+    if ((!m_oEnemies.IsEmpty() && GetSelectedEnemy() != TNULL && m_fUnkE0 <= 0.0f) || NeedsNewTarget())
         bResult = TTRUE;
     return bResult;
 }
@@ -245,7 +245,7 @@ void AEnemyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 void AEnemyBehaviour::ResetTaskHistory()
 {
-    if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->m_iUnk1C == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->m_iRunning == 0) {
         for (TINT i = 0; i < 4; i++)
             m_aTasks[i].Reset();
         m_iNumTasks = 0;
@@ -472,7 +472,7 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TI
                 -0x93, 0x27);
         else
             pHit = TNULL;
-        if (pHit == TNULL || (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass) && pHit->m_pUnk34 == pTarget)) {
+        if (pHit == TNULL || (pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass) && pHit->m_pOwner == pTarget)) {
             if (!a_bUnk1) {
                 Unk7F0C2D54(a_pOut, &vPoint, 1, 0);
                 *a_pOut = vPoint;
@@ -500,7 +500,7 @@ TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoi
     vStart.y -= fDown;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vStart, TVector4::VEC_POSY, fDist,
                                                                   GetOwner()->m_pUnk20, TNULL, 0, -0xB1, 0x27);
-    if (pHit == TNULL || pHit->m_iUnk3C != 0)
+    if (pHit == TNULL || pHit->m_iOwnerKind != 0)
         return TFALSE;
     a_pPoint->y = vStart.y + fDist;
     TVector4 vFrom = *a_pPoint;
@@ -544,7 +544,7 @@ TVector4 AEnemyBehaviour::GetGroundPosition(ANTWorldEntity *a_pTarget)
         TFLOAT fDist = 6.0f;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vPos, TVector4::VEC_POSY, fDist,
                                                                       GetOwner()->m_pUnk20, TNULL, 1, -0xB1, 0x27);
-        if (pHit != TNULL && pHit->m_iUnk3C == 0)
+        if (pHit != TNULL && pHit->m_iOwnerKind == 0)
             vPos.y += fDist;
     }
     return vPos;

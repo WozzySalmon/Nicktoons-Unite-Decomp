@@ -37,9 +37,9 @@ void AAITargetRegistry::CreatePool()
 {
     for (TINT i = 0; i < 8; i++) {
         AAITargetRegistryNode *pNode = new AAITargetRegistryNode;
-        pNode->m_pUnk8 = TNULL;
-        pNode->m_iUnkC = 0;
-        pNode->m_iUnk10 = 0;
+        pNode->m_pTarget = TNULL;
+        pNode->m_iCount = 0;
+        pNode->m_iAttackState = 0;
         m_oSpare.PushBack(pNode);
     }
 }
@@ -55,7 +55,7 @@ TBOOL AAITargetRegistry::IsTaken(ANTCharEntity *a_pEntity)
     T2DList<AAITargetRegistryNode>::Iterator it = m_oUsed.Begin();
     T2DList<AAITargetRegistryNode>::Iterator itEnd = m_oUsed.End();
     for (; it != itEnd; ++it) {
-        if (it->m_pUnk8 == a_pEntity)
+        if (it->m_pTarget == a_pEntity)
             return TTRUE;
     }
     return TFALSE;
@@ -66,8 +66,8 @@ TINT AAITargetRegistry::GetCount(ANTCharEntity *a_pEntity)
     T2DList<AAITargetRegistryNode>::Iterator it = m_oUsed.Begin();
     T2DList<AAITargetRegistryNode>::Iterator itEnd = m_oUsed.End();
     for (; it != itEnd; ++it) {
-        if (it->m_pUnk8 == a_pEntity)
-            return it->m_iUnkC;
+        if (it->m_pTarget == a_pEntity)
+            return it->m_iCount;
     }
     return 0;
 }
@@ -77,8 +77,8 @@ TINT AAITargetRegistry::GetAttackState(ANTCharEntity *a_pEntity)
     T2DList<AAITargetRegistryNode>::Iterator it = m_oUsed.Begin();
     T2DList<AAITargetRegistryNode>::Iterator itEnd = m_oUsed.End();
     for (; it != itEnd; ++it) {
-        if (it->m_pUnk8 == a_pEntity)
-            return it->m_iUnk10;
+        if (it->m_pTarget == a_pEntity)
+            return it->m_iAttackState;
     }
     return 0;
 }
@@ -88,8 +88,8 @@ void AAITargetRegistry::SetAttackState(ANTCharEntity *a_pEntity, TINT a_iState)
     T2DList<AAITargetRegistryNode>::Iterator it = m_oUsed.Begin();
     T2DList<AAITargetRegistryNode>::Iterator itEnd = m_oUsed.End();
     for (; it != itEnd; ++it) {
-        if (it->m_pUnk8 == a_pEntity) {
-            it->m_iUnk10 = a_iState;
+        if (it->m_pTarget == a_pEntity) {
+            it->m_iAttackState = a_iState;
             return;
         }
     }
@@ -101,15 +101,15 @@ void AAITargetRegistry::AddRef(ANTCharEntity *a_pEntity)
         return;
     if (!IsTaken(a_pEntity)) {
         AAITargetRegistryNode *pNode = m_oSpare.PopBack();
-        pNode->m_pUnk8 = a_pEntity;
-        pNode->m_iUnkC = 1;
+        pNode->m_pTarget = a_pEntity;
+        pNode->m_iCount = 1;
         m_oUsed.PushBack(pNode);
     } else {
         T2DList<AAITargetRegistryNode>::Iterator it = m_oUsed.Begin();
         T2DList<AAITargetRegistryNode>::Iterator itEnd = m_oUsed.End();
         for (; it != itEnd; ++it) {
-            if (it->m_pUnk8 == a_pEntity)
-                it->m_iUnkC++;
+            if (it->m_pTarget == a_pEntity)
+                it->m_iCount++;
         }
     }
 }
@@ -119,11 +119,11 @@ void AAITargetRegistry::RemoveRef(ANTCharEntity *a_pEntity)
     T2DList<AAITargetRegistryNode>::Iterator it = m_oUsed.Begin();
     T2DList<AAITargetRegistryNode>::Iterator itEnd = m_oUsed.End();
     for (; it != itEnd; ++it) {
-        if (it->m_pUnk8 == a_pEntity) {
-            it->m_iUnkC--;
-            if (it->m_iUnkC <= 0) {
-                it->m_iUnkC = 0;
-                it->m_iUnk10 = 0;
+        if (it->m_pTarget == a_pEntity) {
+            it->m_iCount--;
+            if (it->m_iCount <= 0) {
+                it->m_iCount = 0;
+                it->m_iAttackState = 0;
                 T2DList<AAITargetRegistryNode>::Iterator itErase = it;
                 m_oUsed.Erase(itErase);
                 m_oSpare.PushBack(it);

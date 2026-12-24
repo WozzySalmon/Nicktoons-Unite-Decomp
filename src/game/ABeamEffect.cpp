@@ -84,7 +84,7 @@ void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
-            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk98));
+            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98));
         }
     }
     m_pOwner = TNULL;
@@ -229,7 +229,7 @@ void ABeamEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT i = 0; i < m_iCount; i++) {
             for (TINT j = 0; j < 2; j++)
-                m_aoModels[i][j]->m_vUnk20 = vScale;
+                m_aoModels[i][j]->m_vScale = vScale;
         }
         return;
     }

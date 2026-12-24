@@ -32,7 +32,7 @@ template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::Clear();
 
 AAnimatableObjectType::AAnimatableObjectType()
 {
-    m_pUnk20 = TNULL;
+    m_pModel = TNULL;
 }
 
 AAnimatableObjectType::~AAnimatableObjectType()
@@ -67,7 +67,7 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
             strPath.Format("%s", strModel.GetString8().m_pBuffer);
             TPString8 strPooled;
             strPooled = TPString8::Create(TStringPools::GetTPString8Pool(), strPath, 0);
-            m_pUnk20 = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));
+            m_pModel = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));
         }
         TBOOL bFound = TFALSE;
         PProperties *pSet;
@@ -99,7 +99,7 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
         strPath.Format("%s%s", g_szUnk80195688, m_strName.GetString8().m_pBuffer);
         TPString8 strPooled;
         strPooled = TPString8::Create(TStringPools::GetTPString8Pool(), strPath, 0);
-        m_pUnk20 = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));
+        m_pModel = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));
         CreateSet(TNULL);
     }
     return TTRUE;
@@ -119,7 +119,7 @@ static TSTRIPPED TFLOAT Unk7F021D50_StrippedZero()
 
 TBOOL AAnimatableObjectType::CreateSet(PProperties *a_pProperties)
 {
-    TSkeleton *pSkeleton = m_pUnk20->m_pModel->GetModel()->m_pSkeleton;
+    TSkeleton *pSkeleton = m_pModel->m_pModel->GetModel()->m_pSkeleton;
     TRef<ANamedAnimationSet> oSet;
 
     if (a_pProperties != TNULL) {

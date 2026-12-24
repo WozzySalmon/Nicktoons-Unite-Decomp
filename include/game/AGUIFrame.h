@@ -54,12 +54,12 @@ public:
     T2GUIPolygon *m_pUnk90;      // 0x90: the glow
     T2GUIPolygon *m_pUnk94;      // 0x94
     TINT m_iUnk98;               // 0x98
-    T2GUIElement *m_pUnk9C; // 0x9C: this picture's children
+    T2GUIElement *m_pContent; // 0x9C: this picture's children
     TINT m_iUnkA0;
     // The callers pass the style as its name table (lbl_800A5004).
     const AGUIFrameStyle *GetStyle() const TSTRIPPED;
 
-    const TCHAR **m_ppUnkA4;     // 0xA4: the style
+    const TCHAR **m_ppStyle;     // 0xA4: the style
     TFLOAT m_fUnkA8;           // 0xA8
     TINT m_iUnkAC;
     TINT m_iUnkB0;
@@ -67,7 +67,7 @@ public:
 
 inline const AGUIFrameStyle *AGUIFrame::GetStyle() const
 {
-    return reinterpret_cast<const AGUIFrameStyle *>(m_ppUnkA4);
+    return reinterpret_cast<const AGUIFrameStyle *>(m_ppStyle);
 }
 
 #endif

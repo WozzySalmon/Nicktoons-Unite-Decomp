@@ -28,14 +28,14 @@ public:
     static void UpdateScrollCurve(TFLOAT a_fDeltaTime);
 
     TRef<AModelInstance> m_aModels[4]; // 0x00
-    TFLOAT m_fUnk10;                   // 0x10: the ring's age
-    TFLOAT m_fUnk14;                   // 0x14: the radius' growth speed
-    TFLOAT m_fUnk18;                   // 0x18: the radius
+    TFLOAT m_fAge;                   // 0x10: the ring's age
+    TFLOAT m_fGrowth;                   // 0x14: the radius' growth speed
+    TFLOAT m_fRadius;                   // 0x18: the radius
     ALinearPair m_oUnk1C;             // 0x1C
-    TINT m_iUnk30;                     // 0x30: 0 or 1, the ring's kind
+    TINT m_iKind;                     // 0x30: 0 or 1, the ring's kind
     TUINT8 m_aUnk34[0xC];              // 0x34..0x3F
-    TVector4 m_vUnk40;                 // 0x40: where the ring is
-    void *m_pUnk50;                    // 0x50: the entity that made it
+    TVector4 m_vPosition;                 // 0x40: where the ring is
+    void *m_pOwner;                    // 0x50: the entity that made it
     TUINT8 m_aUnk54[0xC];              // 0x54..0x5F
 };
 

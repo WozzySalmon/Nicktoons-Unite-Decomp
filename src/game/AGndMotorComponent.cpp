@@ -145,7 +145,7 @@ void AGndMotorComponent::PushOutOfEntity()
     ACollisionObject *pHit =
         ACollisionManager2::ms_pSingleton->CollideAABB(vCentre, &vBox, pOwner->m_pUnk20, TNULL, 2, pOwner->m_iUnk24, 0x27);
     if (pHit != TNULL && pHit->m_pList == TNULL) {
-        TObject &rObject = *pHit->m_pUnk34;
+        TObject &rObject = *pHit->m_pOwner;
         ANTWorldEntity *pOther = &static_cast<ANTWorldEntity &>(rObject);
         TVector4 vMine = GetOwner()->GetCentre();
         TVector4 vTheirs = pOther->GetCentre();
@@ -235,10 +235,10 @@ void AGndMotorComponent::CheckGround()
         TUnkGroundHit oHit;
         if (FindGroundContact(g_fUnk80195AA0, &oHit)) {
             m_fUnk84 = oHit.m_fDistance;
-            if ((TUINT)(oHit.m_pHit->m_iUnk3C - 1) <= 1) {
+            if ((TUINT)(oHit.m_pHit->m_iOwnerKind - 1) <= 1) {
                 TVector4 vCentre = GetOwner()->GetCentre();
                 vCentre.y += GetOwner()->GetHalfSize()->y;
-                TObject &rObject = *oHit.m_pHit->m_pUnk34;
+                TObject &rObject = *oHit.m_pHit->m_pOwner;
                 ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
                 pEntity->OnTouched(*(TObject *)GetOwner(), &vCentre, &oHit.m_vNormal, &oHit.m_strGroup);
                 m_pUnk8C = pEntity;
@@ -396,8 +396,8 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             GetOwner()->GetCentre(), *GetOwner()->GetHalfSize(), vDirection, &fDistance, &vNormal, 0.0f, &iUnk,
             GetOwner()->m_pUnk20, pHit, 2, -0xB1, 0x27);
     }
-    if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1 && pHit->m_pUnk34 != (TObject *)m_pUnk8C) {
-        TVector4 vAway = GetOwner()->GetCentre() - pHit->m_vUnk10;
+    if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1 && pHit->m_pOwner != (TObject *)m_pUnk8C) {
+        TVector4 vAway = GetOwner()->GetCentre() - pHit->m_vCentre;
         vAway.NormaliseXZ();
         TVector4 vPush = GetHitEntity(pHit)->GetReactionForce(vAway, this);
         if (vPush.MagnitudeSq() > 0.0f &&
@@ -427,8 +427,8 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
         // oHits[i] adds it to a copy of the array's address.
         ACharCollisionHit *pHits = &oHits[0];
         for (TINT i = 0; i < oHits.GetCount(); i++) {
-            if ((TUINT)(pHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
-                TObject &rObject = *pHits[i].m_pHit->m_pUnk34;
+            if ((TUINT)(pHits[i].m_pHit->m_iOwnerKind - 1) <= 1) {
+                TObject &rObject = *pHits[i].m_pHit->m_pOwner;
                 ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
                 pEntity->OnTouched(*(TObject *)GetOwner(), &vPosition, &pHits[i].m_vNormal, &pHits[i].m_strGroup);
                 TINT iUnk = GetOwner()->GetTouchAttack(GetOwner()->GetState());
@@ -442,8 +442,8 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             if (m_vVelocity.y < 0.0f && fUp < 0.0f)
                 m_vVelocity.y = 0.0f;
             ACollisionObject *pRecordHit = pHits[i].m_pHit;
-            if ((pRecordHit->m_iUnk3C == 0 ||
-                 ((TUINT)(pRecordHit->m_iUnk3C - 1) <= 1 && pRecordHit->TestUnk38(-1) &&
+            if ((pRecordHit->m_iOwnerKind == 0 ||
+                 ((TUINT)(pRecordHit->m_iOwnerKind - 1) <= 1 && pRecordHit->TestUnk38(-1) &&
                   !GetHitEntity(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
                 fUp < g_fUnk801981D0) {
                 m_iUnk16C = 1;
@@ -544,8 +544,8 @@ void AGndMotorComponent::MoveOwner(TFLOAT a_fDeltaTime)
     TVector4 vMove = pOwner->MoveAndCollide(m_vVelocity * a_fDeltaTime, vPosition, &oHits);
     if (vMove.MagnitudeSq() > 0.0f) {
         for (TINT i = 0; i < oHits.GetCount(); i++) {
-            if ((TUINT)(oHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
-                TObject &rObject = *oHits[i].m_pHit->m_pUnk34;
+            if ((TUINT)(oHits[i].m_pHit->m_iOwnerKind - 1) <= 1) {
+                TObject &rObject = *oHits[i].m_pHit->m_pOwner;
                 ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
                 pEntity->OnTouched(*(TObject *)GetOwner(), &vPosition, &oHits[i].m_vNormal, &oHits[i].m_strGroup);
                 TINT iUnk = GetOwner()->GetTouchAttack(GetOwner()->GetState());
@@ -736,14 +736,14 @@ TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
     case 1:
     case 2:
         if (m_pMoveProbe->m_oObstruction.m_pObject != TNULL) {
-            TObject &rObject = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
+            TObject &rObject = *m_pMoveProbe->m_oObstruction.m_pObject->m_pOwner;
             if (!static_cast<ANTWorldEntity &>(rObject).IsCollidable()) {
                 iResult = 3;
                 break;
             }
             if (rObject.IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pOwner = GetOwner();
-                TObject &rOther = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
+                TObject &rOther = *m_pMoveProbe->m_oObstruction.m_pObject->m_pOwner;
                 ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rOther);
                 if (rChar.GetPhasedOut() != pOwner->GetPhasedOut()) {
                     iResult = 3;
@@ -993,7 +993,7 @@ inline TBOOL AGndMotorEntityFilter::HitIgnorableObject(ANTWorldEntity *a_pEntity
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     TBOOL bIgnore = TFALSE;
-    if ((TUINT)(pHit->m_iUnk3C - 1) > 1 || !GetHitEntity(pHit)->PushesCharacters())
+    if ((TUINT)(pHit->m_iOwnerKind - 1) > 1 || !GetHitEntity(pHit)->PushesCharacters())
         bIgnore = TTRUE;
     return bIgnore;
 }

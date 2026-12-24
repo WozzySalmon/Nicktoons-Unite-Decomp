@@ -54,7 +54,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     TVector4 oColour(0.1f, 0.1f, 0.1f, 1.0f);
     SetHalfSize(oColour);
     UpdateRadius();
-    m_pUnk20->m_vUnk20 = oColour;
+    m_pUnk20->m_vHalfSize = oColour;
 
     TPString8 strType;
     a_pProperties->GetValue(strType, "PrismType");

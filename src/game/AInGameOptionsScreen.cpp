@@ -101,7 +101,7 @@ void AInGameOptionsScreen::Open()
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
         oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x170);
         oEntry.m_fUnk20 = pLook->m_fUnk3C;
-        oEntry.m_fUnk24 = pLook->m_fUnk50;
+        oEntry.m_fWidth = pLook->m_fUnk50;
         oEntry.m_fUnk28 = pLook->m_fUnk4C;
         oEntry.m_fUnk18 = pLook->m_fUnk44;
         oEntry.m_fUnk1C = pLook->m_fUnk48;
@@ -117,7 +117,7 @@ void AInGameOptionsScreen::Open()
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
         oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x16D);
         oEntry.m_fUnk20 = pLook->m_fUnk3C;
-        oEntry.m_fUnk24 = pLook->m_fUnk40;
+        oEntry.m_fWidth = pLook->m_fUnk40;
         oEntry.m_fUnk28 = pLook->m_fUnk4C;
         oEntry.m_fUnk18 = pLook->m_fUnk44;
         oEntry.m_fUnk1C = pLook->m_fUnk48;
@@ -240,7 +240,7 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
     // The music plays only while its slider is not selected.
     if (m_iUnk144 == 1) {
         AMusicManager *pMusic = AMusicManager::ms_pSingleton;
-        if (m_pUnk128 == m_pMenu->m_pUnkC->m_pUnkB8) {
+        if (m_pUnk128 == m_pMenu->m_pHighlightBar->m_pSelected) {
             if (m_iUnk140 == 1) {
                 ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
                 m_iUnk140 = 0;
@@ -263,8 +263,8 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
                                                   GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"),
                                                   GetMusicVolume(), 0.0f);
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetSoundVolume(GetSoundVolume());
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetMusicVolume(GetMusicVolume());
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetSoundVolume(GetSoundVolume());
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetMusicVolume(GetMusicVolume());
         if (m_iUnk144 == 1) {
             AInGamePauseScreen *pScreen = new AInGamePauseScreen(m_pState);
             pScreen->SetDevice(m_pDevice);
@@ -365,7 +365,7 @@ TFLOAT AInGameOptionsScreen::GetMusicVolume()
 
 void AInGameOptionsScreen::PlayVolumeSound()
 {
-    AGUIMenuSlider *pSelected = (AGUIMenuSlider *)m_pMenu->m_pUnkC->m_pUnkB8;
+    AGUIMenuSlider *pSelected = (AGUIMenuSlider *)m_pMenu->m_pHighlightBar->m_pSelected;
     if (pSelected == m_pUnk124) {
         ASoundManager::ms_pSingleton->PlayCueEx(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
     }
@@ -432,7 +432,7 @@ void AInGameOptionsScreen::SetControllerVibration(TINT a_bOff)
             TINT iIndex = AInputDeviceManager::ms_pSingleton->GetPort(oCommand);
             if (a_bOff != AInputDeviceManager::ms_pSingleton->IsVibrationOn(iIndex)) {
                 if (pDevice == AInputDeviceManager::ms_pSingleton->GetFirstDevice())
-                    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetFlag(a_bOff);
+                    g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetFlag(a_bOff);
                 AInputDeviceManager::ms_pSingleton->SetVibration(a_bOff, iIndex);
                 TINT iController = APlayerManager::ms_pSingleton->GetPlayerIndex(pDevice);
                 if (iController != 5 && a_bOff == 1)

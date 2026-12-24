@@ -203,7 +203,7 @@ void ASyndicateGruntBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pNode)
 
 AAIEnemyNode *ASyndicateGruntBehaviour::ChooseEnemy()
 {
-    for (T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+    for (T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
         if (g_oUnk80128060.IsTaken(it->m_pUnk08) == 1) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                                     it->m_pUnk08->m_vTranslation);

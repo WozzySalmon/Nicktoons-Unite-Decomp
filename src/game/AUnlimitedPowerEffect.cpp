@@ -65,7 +65,7 @@ void AUnlimitedPowerEffect::Create(const TString8 &a_rName1, const TString8 &a_r
             m_aUnk0[i]->SetVisible(1);
             m_aUnk0[i]->SetBlendModeAlpha();
             m_aUnk0[i]->SetFXMaterialFlag(1);
-            m_aUnk0[i]->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+            m_aUnk0[i]->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
 }

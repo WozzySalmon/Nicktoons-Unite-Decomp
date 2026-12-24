@@ -38,14 +38,14 @@ public:
     void ShowBumpMessage();
 
     TINT m_iUnk2F0;                  // 0x2F0
-    TPString8 m_strUnk2F4;           // 0x2F4: name of the target path entity
-    ANTWorldEntity *m_pUnk2F8;       // 0x2F8: the entity found by its name
-    ANTWorldEntity *m_apUnk2FC[16];   // 0x2FC: the entities found by name
-    T2Array<TString8, 16> m_aUnk33C; // 0x33C: 16 animation names
-    TFLOAT m_fUnk3FC;                // 0x3FC: time left in the current animation
+    TPString8 m_strPathName;           // 0x2F4: name of the target path entity
+    ANTWorldEntity *m_pPathStart;       // 0x2F8: the entity found by its name
+    ANTWorldEntity *m_apTargets[16];   // 0x2FC: the entities found by name
+    T2Array<TString8, 16> m_aAnimationNames; // 0x33C: 16 animation names
+    TFLOAT m_fAnimationTime;                // 0x3FC: time left in the current animation
     TINT m_iUnk400;                  // 0x400
-    TINT m_iUnk404;                  // 0x404: BumpLineJustFound
-    TINT m_iUnk408;                  // 0x408: BumpLineMoveOn
+    TINT m_iBumpLineJustFound;                  // 0x404: BumpLineJustFound
+    TINT m_iBumpLineMoveOn;                  // 0x408: BumpLineMoveOn
     TUINT8 m_aUnk40C[4];             // 0x40C: alignment padding
 };
 

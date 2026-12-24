@@ -86,7 +86,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
             AModelInstance *pModel = oRef;
-            TVector4 *pVec = &pModel->m_vUnk20;
+            TVector4 *pVec = &pModel->m_vScale;
             pVec->x = 0.25f;
             pVec->y = 0.25f;
             pVec->z = 0.25f;
@@ -107,7 +107,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
     if (m_pUnk44) {
         TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
         AModelInstance *pModel = oRef;
-        TVector4 *pVec = &pModel->m_vUnk20;
+        TVector4 *pVec = &pModel->m_vScale;
         pVec->x = 1.0f;
         pVec->y = 1.0f;
         pVec->z = 1.0f;
@@ -171,7 +171,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         if (m_fUnk58 > 1.0f)
             m_fUnk58 = 1.0f;
         if (m_pUnk44)
-            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vUnk20, m_fUnk58);
+            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vScale, m_fUnk58);
 
         TMatrix44 oMatrix;
         m_pUnk48->GetModelRef()->GetBoneMatrix(m_iUnk54, oMatrix);
@@ -181,7 +181,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         m_fUnk70 += a_fDeltaTime;
         if (m_pUnk44) {
             TFLOAT fScale = Unk7F312390(m_fUnk70 * lbl_801984D0 * 3.0f);
-            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vUnk20, fScale * 0.25f + 1.0f);
+            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
         }
 
         m_vUnk20.y += a_fDeltaTime * 13.0f;

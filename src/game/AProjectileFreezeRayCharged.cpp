@@ -98,7 +98,7 @@ void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
 {
     m_pUnk64->Tick(a_fDeltaTime);
     m_oUnk70.Update(a_fDeltaTime);
-    if (m_pUnk64->m_iUnk188 == 0)
+    if (m_pUnk64->m_iActive == 0)
         Finish();
 }
 
@@ -112,7 +112,7 @@ void AProjectileFreezeRayCharged::Finish()
 void AProjectileFreezeRayCharged::OnLifeTimeEnd()
 {
     Finish();
-    if (m_pUnk64->m_iUnk188 != 0)
+    if (m_pUnk64->m_iActive != 0)
         m_pUnk64->Hide();
     if (m_oUnk70.GetTimeLeft() != -1.0f)
         m_oUnk70.Cancel();
@@ -152,10 +152,10 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     TFLOAT fCharge = m_oUnk4C.GetValue() + 1.0f;
     TFLOAT fFirst = (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD0 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC8) * fHalf * fCharge +
                     AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC8;
-    m_aSnowflakes[0]->m_vUnk20.Set(fFirst, fFirst, fFirst, 1.0f);
+    m_aSnowflakes[0]->m_vScale.Set(fFirst, fFirst, fFirst, 1.0f);
     TFLOAT fSecond = (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD4 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkCC) * (1.0f - fCharge * fHalf) +
                      AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkCC;
-    m_aSnowflakes[1]->m_vUnk20.Set(fSecond, fSecond, fSecond, 1.0f);
+    m_aSnowflakes[1]->m_vScale.Set(fSecond, fSecond, fSecond, 1.0f);
 
     TVector4 vDirection(m_vUnk10);
     vDirection -= vStart;
@@ -171,7 +171,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
         if (oCur != oHits.End()) {
             TVector4 vHit = vStart + vDirection * fDistance;
             TVector4 vNormal;
-            if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
+            if ((TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
                 ANTWorldEntity *pEntity = GetHitEntity(pHit);
                 if (pEntity->CanBeFrozen())
                     AIceCubeManager::ms_pSingleton->FreezeEntity(pEntity);

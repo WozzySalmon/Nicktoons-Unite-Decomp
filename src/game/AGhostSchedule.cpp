@@ -108,7 +108,7 @@ AGhost *AGhostSchedule::GetGhost()
 
 AAIBehaviour *AGhostSchedule::GetBehaviour()
 {
-    return m_pUnk20;
+    return m_pBehaviour;
 }
 
 void AGhostSchedule::InitialiseClass()
@@ -130,44 +130,44 @@ void AGhostSchedule::DeinitialiseClass() {}
 
 TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x4C:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, TNULL)) {
             static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->StopImmediate();
-            return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
+            return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
         }
         return TFALSE;
     case 0x4D: {
         m_vUnk70 = TVector4::VEC_ZERO;
-        m_pUnk20->GetEnemyPosition(&m_vUnk70);
+        m_pBehaviour->GetEnemyPosition(&m_vUnk70);
         TVector4 vDirection = m_vUnk70 - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
         vDirection.NormaliseXZ();
-        return !m_pUnk24->FaceDirection(vDirection);
+        return !m_pNavigator->FaceDirection(vDirection);
     }
     case 0x4F:
         GetGhost()->SetFloating(1);
-        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x4F);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x4F);
     case 0x46: {
         if (static_cast<AGhostBehaviour *>(GetBehaviour())
-                ->IsWithinAttackRange(1.0f, (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)) {
+                ->IsWithinAttackRange(1.0f, (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)) {
             OnTaskFinished(0x46, TFALSE);
             return TTRUE;
         }
         TVector4 vPoint;
         if (static_cast<AGhostBehaviour *>(GetBehaviour())
                 ->FindPointAroundTarget(&vPoint, -1.0f, -1,
-                              (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124, TTRUE, TTRUE,
+                              (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget, TTRUE, TTRUE,
                               TTRUE))
-            return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x46);
+            return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x46);
         return TFALSE;
     }
     case 0x47:
         return AEnemySchedule::StartTask(4);
     case 0x48: {
-        APossessionTargetView *pTarget = (APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124;
+        APossessionTargetView *pTarget = (APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget;
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) {
-            if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 0) {
+            if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 0) {
                 if (pTarget->HasUnk2F0())
                     return TFALSE;
                 static_cast<AMotorComponent *>(pTarget->m_oComponents.m_pMotor)->SetMovementLocked(1);
@@ -176,8 +176,8 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
                 TVector4::Distance(pTarget->m_vTranslation, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation);
             static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->SetMaxSpeed(fDistance / 1.2f);
             GetGhost()->SetGhostState(2);
-            if (!m_pUnk24->BuildPath(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
-                GetBehaviour()->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
+            if (!m_pNavigator->BuildPath(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
+                GetBehaviour()->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
                 return TTRUE;
             }
         }
@@ -192,21 +192,21 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x52:
         GetGhost()->SetGhostState(6);
-        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 1)
-            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->Unk94(GetGhost());
+        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 1)
+            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->Unk94(GetGhost());
         return TTRUE;
     case 0x53:
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Push(GetGhost()->m_vUnk450, 0.5f, -15.0f);
         GetGhost()->Unk7F0D9464(0);
         GetGhost()->SetGhostState(0);
-        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
     case 0x54: {
         TVector4 vGoal = static_cast<AGhostBehaviour *>(GetBehaviour())->FindDashPosition();
         TVector4 vFacing = GetGhost()->GetFacing();
-        return !m_pUnk24->BuildPath(vGoal, TNULL, 0.01f, &vFacing);
+        return !m_pNavigator->BuildPath(vGoal, TNULL, 0.01f, &vFacing);
     }
     case 0x55:
-        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x55);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x55);
     }
     return AEnemySchedule::StartTask(a_iUnk);
 }
@@ -215,9 +215,9 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x0F:
-        if (m_pUnk20->m_oFlags1C.IsSet(4)) {
-            if (m_pUnk20->GetSelectedEnemy() == TNULL || m_pUnk20->GetPathNode() != TNULL)
-                OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+        if (m_pBehaviour->m_oFlags1C.IsSet(4)) {
+            if (m_pBehaviour->GetSelectedEnemy() == TNULL || m_pBehaviour->GetPathNode() != TNULL)
+                OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         }
     case 9:
     case 0x4C:
@@ -232,7 +232,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFailed(0x4F);
             return;
         case 0:
-            static_cast<AGhostBehaviour *>(m_pUnk20)->FaceSelectedEnemy(0);
+            static_cast<AGhostBehaviour *>(m_pBehaviour)->FaceSelectedEnemy(0);
             return;
         case 1:
         case 2:
@@ -246,7 +246,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x46: {
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124;
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget;
         if (pTarget == TNULL)
             OnTaskFailed(0x46);
         if ((IsTaskTimeUp() && static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) ||
@@ -264,17 +264,17 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x51:
     case 0x52:
-        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124 == TNULL)
+        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget == TNULL)
             OnTaskFinished(a_iUnk, TFALSE);
         return;
     case 0x48:
-        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124 == TNULL ||
-            ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->IsVisible() == 0) {
+        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget == TNULL ||
+            ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->IsVisible() == 0) {
             OnTaskFailed(0x48);
             return;
         }
-        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 0 &&
-            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->HasUnk2F0()) {
+        if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 0 &&
+            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->HasUnk2F0()) {
             OnTaskFailed(a_iUnk);
             return;
         }
@@ -282,12 +282,12 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, TFALSE);
             return;
         }
-        if (m_pUnk18->m_fUnkC > 0.5f)
-            GetGhost()->UpdateDeathFade(m_pUnk18->m_fUnkC - 0.5f, m_pUnk18->GetTaskTimeLimit() - 0.4f);
+        if (m_pManager->m_fUnkC > 0.5f)
+            GetGhost()->UpdateDeathFade(m_pManager->m_fUnkC - 0.5f, m_pManager->GetTaskTimeLimit() - 0.4f);
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x47: {
-        TVector4 vTarget = ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->m_vTranslation;
+        TVector4 vTarget = ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->m_vTranslation;
         if (TVector4::DistanceSqXZ(vTarget, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) <= m_fUnk60)
             OnTaskFinished(0x47, TFALSE);
         else
@@ -306,11 +306,11 @@ void AGhostSchedule::OnTaskFailed(TINT a_iUnk)
         static_cast<AGhost *>(GetGhost())->SetGhostState(3);
         m_vUnk70 = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
-        ((AAINavigator *)m_pUnk24)->Stop(1);
+        ((AAINavigator *)m_pNavigator)->Stop(1);
         AEnemySchedule::OnTaskFailed(0x4F);
         break;
     case 0x48:
-        ((AAINavigator *)m_pUnk24)->Stop(1);
+        ((AAINavigator *)m_pNavigator)->Stop(1);
         static_cast<AGhostBehaviour *>(GetBehaviour())->CancelPossession();
         AEnemySchedule::OnTaskFailed(0x48);
         break;

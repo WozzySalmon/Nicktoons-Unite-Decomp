@@ -17,9 +17,9 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TINT m_iUnkD0;        // 0xD0: the pulse is active
-    TFLOAT m_fUnkD4;      // 0xD4: the current overlay value
-    TINT m_iUnkD8;        // 0xD8: rising (1) or falling (0)
+    TINT m_iPulsing;        // 0xD0: the pulse is active
+    TFLOAT m_fOverlay;      // 0xD4: the current overlay value
+    TINT m_iRising;        // 0xD8: rising (1) or falling (0)
     TUINT8 m_aUnkDC[4];   // 0xDC
 };
 

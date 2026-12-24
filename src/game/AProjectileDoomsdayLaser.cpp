@@ -211,9 +211,9 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
                 pHit = CheckHit(-1);
             }
             if (pHit) {
-                if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
+                if ((TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
                     TVector4 vPos = m_vUnk10 + vDir * fMag;
-                    TObject &rObject = *pHit->m_pUnk34;
+                    TObject &rObject = *pHit->m_pOwner;
                     ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
                     rTarget.HandleMessage(static_cast<TObject *>(this), iUnk, &vPos);
                 }
@@ -239,13 +239,13 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         if (m_pUnk40) {
             m_pUnk40->SetPosition(m_vUnk10);
             m_pUnk40->SetOpacity(fAlpha);
-            m_pUnk40->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            m_pUnk40->m_vScale.Set(fScale, fScale, fScale, 1.0f);
         }
 
         if (m_pUnk44) {
             m_pUnk44->GetModelRef()->SetPosition(m_vUnk10);
             m_pUnk44->GetModelRef()->SetOpacity(fAlpha);
-            m_pUnk44->GetModelRef()->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            m_pUnk44->GetModelRef()->m_vScale.Set(fScale, fScale, fScale, 1.0f);
         }
     }
 }

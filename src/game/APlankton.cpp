@@ -131,10 +131,10 @@ APlankton::APlankton()
     pChar->ResetComponents();
     pChar->SetPlayerControlled(0);
     pChar->ANTCharEntity::SetHalfSize(TVector4(1.4f, 1.0f, 1.4f, 1.0f));
-    pChar->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    pChar->FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     pChar->m_fUnk158 = 5.5f;
     pChar->m_fUnk15C = 5.5f;
-    TINT iHealth = ABossData::ms_pUnk80195B1C->m_piUnk0[4];
+    TINT iHealth = ABossData::ms_pUnk80195B1C->m_piHealth[4];
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 5.0f);
@@ -145,7 +145,7 @@ APlankton::APlankton()
     m_iUnk41C = GetModelRef(this)->GetBone(TString8("ch_r_eye"));
     m_aiUnk420[0] = GetModelRef(this)->GetBone(TString8("mouthl"));
     m_aiUnk420[1] = GetModelRef(this)->GetBone(TString8("mouthr"));
-    m_pUnk3B4 = new ADizzyStars(pChar, 1.8f);
+    m_pDizzyStars = new ADizzyStars(pChar, 1.8f);
     for (TINT i = 0; i < 4; i++)
         m_apUnk4E8[i] = TNULL;
     for (TINT i = 0; i < 2; i++) {
@@ -205,7 +205,7 @@ void APlankton::PreRenderUpdate()
 
 APlankton::~APlankton()
 {
-    delete m_pUnk3B4;
+    delete m_pDizzyStars;
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk754[i]) {
             m_apUnk754[i]->Kill();
@@ -335,7 +335,7 @@ TFLOAT APlankton::GetChargeTime()
 
 TFLOAT APlankton::GetMinionTime() const
 {
-    return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkFC;
+    return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fPlanktonMinionTime;
 }
 
 void APlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -617,7 +617,7 @@ void APlankton::OnDeath()
     m_pAnimD0->GetModelRef()->GetMatrix(oMatrix);
     vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.Multiply(-1.0f);
-    m_vUnk3C0 = vForward;
+    m_vKnockDirection = vForward;
     StopBeams();
     if (!ASSeqController::ms_pSingleton->FindScript(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bUnk3C)
         AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
@@ -687,7 +687,7 @@ void APlankton::StartEyeBeams()
         m_vUnk690 = m_oComponents.m_pMotor->GetFacing();
         m_vUnk690.Normalise();
         m_vUnk690.RotateY(lbl_801984CC * -0.3f);
-        m_vUnk690.Multiply(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk78);
+        m_vUnk690.Multiply(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fBeamLength);
         const TVector4 &rcPosition = m_vTranslation;
         TVector4 vEnd = rcPosition;
         vEnd.Add(m_vUnk690);
@@ -815,7 +815,7 @@ void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
             m_iUnk4E4 = 0;
         }
     } else if (pFrame->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
-        m_iUnk3BC = -1;
+        m_iLastAttack = -1;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         PlayLoopingAnimation(s_strPlanktonStunnedLoop.m_oString);
     }

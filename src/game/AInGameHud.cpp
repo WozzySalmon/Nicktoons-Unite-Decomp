@@ -367,7 +367,7 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
                 AHudWeaponIcon *pBar = (AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iUnk310);
                 pPicture = pBar->m_pUnkB4;
                 if ((TFLOAT)pPlayer->m_iUnk180 < (TFLOAT)pPlayer->m_iUnk17C * AHudData::ms_pSingleton->m_pUnk00->m_fUnk218) {
-                    if (pPicture->m_iUnk4C == 0) {
+                    if (pPicture->m_iColourRunning == 0) {
                         m_aiUnk30[i] = 1;
                         pBar->SetCharacterMode(1);
                     }

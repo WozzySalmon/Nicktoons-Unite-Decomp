@@ -85,7 +85,7 @@ AMiniFleabot::AMiniFleabot()
     ResetComponents();
     SetPlayerControlled(0);
     ANTCharEntity::SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = 6.0f;
     pChar->m_fUnk15C = 6.0f;
@@ -482,7 +482,7 @@ void AMiniFleabot::PlanJump()
                 ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRay(
                     vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
                 if (pHit != TNULL) {
-                    TObject *pObject = pHit->m_pUnk34;
+                    TObject *pObject = pHit->m_pOwner;
                     if (pObject != static_cast<TObject *>(this)) {
                         m_iUnk40C = 0;
                         break;
@@ -623,8 +623,8 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     vScale.x = m_fUnk48C;
     vScale.z = m_fUnk48C;
     vScale.y = 0.8f;
-    m_oModelRefs[0]->m_vUnk20.Set(m_fUnk48C, m_fUnk48C, m_fUnk48C, 1.0f);
-    m_oModelRefs[1]->m_vUnk20 = vScale;
+    m_oModelRefs[0]->m_vScale.Set(m_fUnk48C, m_fUnk48C, m_fUnk48C, 1.0f);
+    m_oModelRefs[1]->m_vScale = vScale;
 
     TVector4 vSphere = m_vTranslation;
     TFLOAT fRadius = m_fUnk48C * 0.44f;

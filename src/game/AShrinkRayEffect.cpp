@@ -27,7 +27,7 @@ void AShrinkRayEffect::Start(const TVector4 &a_rTarget)
     if (m_iState != 1) {
         m_iCount = 0;
         m_fUnk2CC = 0.0f;
-        m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fUnk11C;
+        m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fShrinkRayStart;
         m_vTarget = a_rTarget;
         m_iState = 1;
     }
@@ -65,8 +65,8 @@ void AShrinkRayEffect::UpdateSpread(TFLOAT a_fDeltaTime)
     if (m_fUnk2CC <= 0.0f) {
         m_fUnk2CC = 0.0f;
         if (SpreadBeams(m_iCount == 0 ? 1 : 2) == TTRUE) {
-            m_fUnk2CC = g_pUnk80195B1C->m_pUnkC->m_fUnk120;
-            m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fUnk11C;
+            m_fUnk2CC = g_pUnk80195B1C->m_pUnkC->m_fShrinkRaySearchTime;
+            m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fShrinkRayStart;
         }
     }
 }
@@ -119,7 +119,7 @@ TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
                 APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(k);
                 TVector4 vDelta = pPlayer->m_vTranslation - aoCandidates[e].m_vPos;
                 TFLOAT fDistanceSq = vDelta.MagnitudeSq();
-                TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk30;
+                TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fWaterCannonRadius;
                 if (fDistanceSq <= fRadius * fRadius) {
                     iPlayers &= ~(1 << k);
                     AShrinkRayBeam *pBeam = &m_aoBeams[m_iCount];

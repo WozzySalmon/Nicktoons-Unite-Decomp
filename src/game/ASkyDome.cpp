@@ -126,7 +126,7 @@ ASkyDome::~ASkyDome()
     delete pShader;
     for (TINT i = 0; i < 4; i++) {
         if (m_apUnk13C[i] != TNULL) {
-            m_apUnk13C[i]->m_iUnk18--;
+            m_apUnk13C[i]->m_iUseCount--;
             m_apUnk13C[i] = TNULL;
         }
     }
@@ -207,14 +207,14 @@ void ASkyDome::Init(const TCHAR *a_szPath)
         TString8 oName(m_pUnk1A4->m_szName0, TNULL);
         oName.Concat(".tga", -1);
         m_apUnk13C[2] = pTextures->FindTexture(oName);
-        m_apUnk13C[2]->m_iUnk18++;
+        m_apUnk13C[2]->m_iUseCount++;
         m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
     }
     {
         TString8 oName(m_pUnk1A4->m_szName1, TNULL);
         oName.Concat(".tga", -1);
         m_apUnk13C[0] = pTextures->FindTexture(oName);
-        m_apUnk13C[0]->m_iUnk18++;
+        m_apUnk13C[0]->m_iUseCount++;
         m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
     }
     m_apUnk12C[2]->m_pTextures[0] = (TTexture *)m_aiUnk14C[2];

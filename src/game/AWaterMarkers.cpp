@@ -32,7 +32,7 @@ AWaterMarkers::~AWaterMarkers() {}
 // True while the third player is soaked or holds something.
 static inline TBOOL IsBusy(ABob *a_pBob)
 {
-    return a_pBob->m_iUnk564 != 0 || a_pBob->m_iUnk568 != 0 || a_pBob->m_iUnk55C == 1;
+    return a_pBob->m_iUnk564 != 0 || a_pBob->m_iUnk568 != 0 || a_pBob->m_iSoaked == 1;
 }
 
 TFLOAT AWaterMarkers::GetRange()

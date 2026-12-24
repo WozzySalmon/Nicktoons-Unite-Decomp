@@ -395,8 +395,8 @@ void AWeaponManager::StoreToSave()
     if (m_iUnk514 != 0 || g_oTheApp.m_pUnk6C == TNULL)
         return;
     TINT i = 0;
-    TUINT8 *pState = g_oTheApp.m_pUnk6C->m_aUnk8;
-    TUINT16 *pTimes = g_oTheApp.m_pUnk6C->m_aiUnk18;
+    TUINT8 *pState = g_oTheApp.m_pUnk6C->m_auiWeapons;
+    TUINT16 *pTimes = g_oTheApp.m_pUnk6C->m_auiWeaponTimers;
     while (i <= 0xF) {
         if (IsUnlocked(GetWeaponOwner(i), i) != 0)
             pState[i] = GetLevel(GetWeaponOwner(i), i);
@@ -413,15 +413,15 @@ void AWeaponManager::LoadFromSave(const AGameProgress *a_pSave)
     for (TINT i = 0; i <= 0xF; i++) {
         AWeaponSlot *p = GetWeapons(GetWeaponOwner(i));
         TUINT8 value;
-        if (a_pSave->m_aUnk8[i] == 3) {
+        if (a_pSave->m_auiWeapons[i] == 3) {
             p[GetWeaponSlotOf(i)].m_iUnk0 = 0;
             value = 0;
         } else {
             p[GetWeaponSlotOf(i)].m_iUnk0 = 1;
-            value = a_pSave->m_aUnk8[i];
+            value = a_pSave->m_auiWeapons[i];
         }
         UpgradeWeapon(i, value);
-        SetUses(GetWeaponOwner(i), i, a_pSave->m_aiUnk18[i]);
+        SetUses(GetWeaponOwner(i), i, a_pSave->m_auiWeaponTimers[i]);
     }
     m_iUnk514 = 0;
 }

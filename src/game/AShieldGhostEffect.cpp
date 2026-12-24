@@ -46,7 +46,7 @@ void AShieldGhostEffect::SetUp(const TMatrix44 &a_rcMatrix, TFLOAT a_fUnk1, TFLO
     m_pModel0->SetMatrix(a_rcMatrix);
     m_fUnk4 = a_fUnk1 * 1.6f;
     TVector4 v(a_fUnk2, a_fUnk2, a_fUnk2, 1.0f);
-    m_pModel0->m_vUnk20 = v;
+    m_pModel0->m_vScale = v;
 }
 
 void AShieldGhostEffect::Start(const TVector4 &a_rcVec)

@@ -39,7 +39,7 @@ public:
 
     TPString8 m_strName;               // 0x8
     TUnk7F021D50Sets m_oSets;          // 0xC..0x1F
-    AModel *m_pUnk20;           // 0x20: the loaded model (AModelManager::FindModel)
+    AModel *m_pModel;           // 0x20: the loaded model (AModelManager::FindModel)
 };
 
 #endif

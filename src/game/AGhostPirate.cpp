@@ -54,19 +54,19 @@ AGhostPirate::AGhostPirate()
     CreateComponents();
     ResetGhost();
 
-    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    m_pUnk400 = new AWeaponGhostCutlass();
-    m_pUnk400->SetOwner(pChar);
+    m_pWeapon = new AWeaponGhostCutlass();
+    m_pWeapon->SetOwner(pChar);
 
-    m_pUnk400->SetGhostly(m_iUnk430 != 3);
+    m_pWeapon->SetGhostly(m_iUnk430 != 3);
     UpdateAttachments();
 
-    AModelInstance *pModel = m_pUnk400->GetModel();
+    AModelInstance *pModel = m_pWeapon->GetModel();
     {
         TString8 sSecondLocator("locator_01");
-        m_iUnk41C = pModel->GetBone(sSecondLocator);
+        m_iWeaponBone2 = pModel->GetBone(sSecondLocator);
     }
 
     m_iUnk410 = 0;
@@ -85,7 +85,7 @@ AGhostPirate::AGhostPirate()
 
 AGhostPirate::~AGhostPirate()
 {
-    delete m_pUnk400;
+    delete m_pWeapon;
 }
 
 void AGhostPirate::CreateComponents()
@@ -255,12 +255,12 @@ void AGhostPirate::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk404, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
     static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 
-    m_pUnk400->GetModel()->SetMatrix(mOut);
+    m_pWeapon->GetModel()->SetMatrix(mOut);
 }
 
 void AGhostPirate::UpdateAttachmentsCallback(void *a_pArg)
@@ -274,7 +274,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
         pChar->m_iUnk164 = 0xF;
-        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_pUnk20->m_iFlags = 0x10;
         pChar->m_iUnk24 = 0x50;
         return;
     }
@@ -283,7 +283,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
         pChar->m_iUnk164 = 7;
-        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_pUnk20->m_iFlags = 0x10;
         pChar->m_iUnk24 = 0x50;
         return;
     }
@@ -291,7 +291,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
     pChar->m_iUnk164 = 1;
-    pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+    pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
     pChar->m_iUnk24 = lbl_80197CFC | 8;
 }
 

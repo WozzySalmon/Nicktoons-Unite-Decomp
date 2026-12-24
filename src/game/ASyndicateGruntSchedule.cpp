@@ -69,14 +69,14 @@ void ASyndicateGruntSchedule::DeinitialiseClass() {}
 
 TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x38:
         if (!IsEnemyInMeleeRange()) {
             TVector4 oPoint;
-            ((ASyndicateGruntBehaviour *)m_pUnk20)->GetRetreatPosition(&oPoint, 0);
-            if (!m_pUnk24->BuildPath(oPoint, TNULL, 0.01f, 0)) {
-                m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x38);
+            ((ASyndicateGruntBehaviour *)m_pBehaviour)->GetRetreatPosition(&oPoint, 0);
+            if (!m_pNavigator->BuildPath(oPoint, TNULL, 0.01f, 0)) {
+                m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x38);
                 ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;
                 return TTRUE;
             }
@@ -85,7 +85,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
     case 0x39: {
         TBOOL bResult = AEnemySchedule::StartTask(5);
         if (bResult == TTRUE)
-            m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x39);
+            m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x39);
         return bResult;
     }
     case 0x3A:
@@ -93,7 +93,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x3B:
     case 0x3C:
-        m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
+        m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iUnk);
@@ -113,7 +113,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (IsTaskTimeUp())
             OnTaskFinished(a_iUnk, TFALSE);
         else
-            ((AEnemyBehaviour *)m_pUnk20)->FaceSelectedEnemy(0);
+            ((AEnemyBehaviour *)m_pBehaviour)->FaceSelectedEnemy(0);
         break;
     case 0x3B: {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
@@ -129,13 +129,13 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AAISchedule::UpdateMoveTask(a_fDeltaTime);
         break;
     case 0xF: {
-        TFLOAT fDistance = ((AEnemyBehaviour *)m_pUnk20)->GetSelectedEnemyDistanceSq();
+        TFLOAT fDistance = ((AEnemyBehaviour *)m_pBehaviour)->GetSelectedEnemyDistanceSq();
         TFLOAT fRange = g_pUnk80195B7C->m_pUnkC->m_fUnk4;
         TBOOL bInRange = TFALSE;
         if (fDistance <= fRange * fRange)
             bInRange = fDistance >= 0.0f;
-        if (bInRange || (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()))
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+        if (bInRange || (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit()))
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     }
     default:
@@ -156,7 +156,7 @@ TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
     ASyndicateGruntData *pData = g_pUnk80195B7C;
     TFLOAT fRadius = pData->m_pUnk10->m_fUnk8;
     TVector4 oPoint;
-    if (((AAIBehaviour *)m_pUnk20)->GetEnemyPosition(&oPoint)) {
+    if (((AAIBehaviour *)m_pBehaviour)->GetEnemyPosition(&oPoint)) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         TFLOAT fDx = oPoint.x - pEntity->m_vTranslation.x;
         TFLOAT fDz = oPoint.z - pEntity->m_vTranslation.z;

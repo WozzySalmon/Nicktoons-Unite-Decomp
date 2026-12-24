@@ -93,12 +93,12 @@ void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, 
     m_pUnk48 = a_pUnk48;
     m_oRef40->SetOpacity(1.0f);
     m_oRef44->SetOpacity(1.0f);
-    TVector4 &vSphere = m_oRef40->m_vUnk20;
+    TVector4 &vSphere = m_oRef40->m_vScale;
     vSphere.x = 1.0f;
     vSphere.y = 1.0f;
     vSphere.z = 1.0f;
     vSphere.w = 1.0f;
-    TVector4 &vGlow = m_oRef44->m_vUnk20;
+    TVector4 &vGlow = m_oRef44->m_vScale;
     vGlow.x = 1.0f;
     vGlow.y = 1.0f;
     vGlow.z = 1.0f;
@@ -162,7 +162,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
         if (oCur != oHits.End()) {
             TVector4 vHit = vPrev + vDelta * fDistance;
             TVector4 vNormal;
-            if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
+            if ((TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(GetHitEntity(pHit));
                 if ((pChar->IsHostile() && pChar->GetPhasedOut()) || !pChar->IsHostile()) {
                     pChar->HandleMessage(static_cast<TObject *>(this), m_iUnkC8, &vHit);
@@ -223,8 +223,8 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
 
     TFLOAT fSize = m_fUnk4C / lbl_8019599C->m_pUnk34->m_fUnk4C;
     fSize = (m_fUnkCC - 1.0f) * (1.0f - fSize) + 1.0f;
-    m_oRef40->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
-    m_oRef44->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
+    m_oRef40->m_vScale.Set(fSize, fSize, fSize, 1.0f);
+    m_oRef44->m_vScale.Set(fSize, fSize, fSize, 1.0f);
     TMatrix44 oMatrix;
     m_oRef40->GetMatrix(oMatrix);
     oMatrix.RotateZ2(-lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime);

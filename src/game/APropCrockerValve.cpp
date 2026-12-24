@@ -55,7 +55,7 @@ void APropCrockerValve::SetMatrix(const TMatrix44 &a_rcTransform)
     TVector4 *pTranslation = &m_vTranslation;
     AWorldPropAnimated::SetMatrix(a_rcTransform);
     TVector4 v = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
-    m_pUnk20->m_vUnk10 = v;
+    m_pUnk20->m_vCentre = v;
 }
 
 void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)

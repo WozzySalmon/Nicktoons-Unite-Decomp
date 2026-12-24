@@ -218,19 +218,19 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
             ATextureLibrary *pRef3 = TNULL;
             ATextureLibrary *pRef2 = TNULL;
             if (pMain) {
-                pMain->m_iUnk18++;
+                pMain->m_iUseCount++;
                 pTex = (TTexture *)pMain->m_pTexture;
             }
             if (TStringManager::String8Length(szTex2) != 0) {
                 pRef2 = pTextures->FindTexture(szTex2);
                 iNumTextures = 2;
-                pRef2->m_iUnk18++;
+                pRef2->m_iUseCount++;
                 pTex2 = pRef2->m_pTexture;
             }
             if (TStringManager::String8Length(szTex3) != 0) {
                 pRef3 = pTextures->FindTexture(szTex3);
                 iNumTextures++;
-                pRef3->m_iUnk18++;
+                pRef3->m_iUseCount++;
                 pTex3 = pRef3->m_pTexture;
             }
             if (pTex == TNULL)
@@ -358,15 +358,15 @@ void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
             AModelLoader::TUnk7F05EBC4 *pNode = it;
             if (pNode->m_iUseCount <= 0) {
                 if (it->m_aRefs[0])
-                    it->m_aRefs[0]->m_iUnk18--;
+                    it->m_aRefs[0]->m_iUseCount--;
                 if (it->m_aRefs[3])
-                    it->m_aRefs[3]->m_iUnk18--;
+                    it->m_aRefs[3]->m_iUseCount--;
                 if (it->m_aRefs[4])
-                    it->m_aRefs[4]->m_iUnk18--;
+                    it->m_aRefs[4]->m_iUseCount--;
                 if (it->m_aRefs[1])
-                    it->m_aRefs[1]->m_iUnk18--;
+                    it->m_aRefs[1]->m_iUseCount--;
                 if (it->m_aRefs[2])
-                    it->m_aRefs[2]->m_iUnk18--;
+                    it->m_aRefs[2]->m_iUseCount--;
                 it->m_aRefs[0] = TNULL;
                 it->m_aRefs[3] = TNULL;
                 it->m_aRefs[4] = TNULL;

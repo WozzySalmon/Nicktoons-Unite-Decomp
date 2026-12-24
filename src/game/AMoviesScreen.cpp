@@ -48,7 +48,7 @@ void AMoviesScreen::Open()
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TFLOAT fScale = 0.82f;
-    TFLOAT *pTransform = (TFLOAT *)&m_pMenu->m_pUnkC->m_oTransform;
+    TFLOAT *pTransform = (TFLOAT *)&m_pMenu->m_pHighlightBar->m_oTransform;
     Unk7F2AF1E8((TVector4 *)af);
     af[0] = fScale;
     af[1] = 0.0f;
@@ -83,7 +83,7 @@ void AMoviesScreen::Update(TFLOAT a_fDeltaTime)
         break;
     case 1: {
         SetMenuMusic(0);
-        ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
+        ARenderer::ms_pSingleton->m_bRenderWorld = TFALSE;
         const TCHAR *szRegion = "_NTSC";
         TString8 strName;
         strName.Format("%s%s", s_apszMovies[m_iMovie], szRegion);
@@ -93,7 +93,7 @@ void AMoviesScreen::Update(TFLOAT a_fDeltaTime)
     }
     case 2:
         if (!AMoviePlayer::ms_pSingleton->IsMoviePlaying()) {
-            ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
+            ARenderer::ms_pSingleton->m_bRenderWorld = TTRUE;
             m_iUnk08 = 3;
             SetMenuMusic(1);
         }

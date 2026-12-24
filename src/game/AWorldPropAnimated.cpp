@@ -71,25 +71,25 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
             pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
-            m_pUnk20->m_vUnk20 = oVec;
+            m_pUnk20->m_vHalfSize = oVec;
         }
     }
 
     m_bPhaseable = TFALSE;
     if (a_pProperties->GetIntAsBool(m_bPhaseable, "Phaseable")) {
-        TINT iFlags = m_pUnk20->m_iUnk38;
+        TINT iFlags = m_pUnk20->m_iFlags;
         if (m_bPhaseable == TFALSE)
             iFlags |= 0x10;
         else
             iFlags &= ~0x10;
-        m_pUnk20->m_iUnk38 = iFlags;
+        m_pUnk20->m_iFlags = iFlags;
     }
 
-    m_pUnk20->m_iUnk38 |= 0x200;
+    m_pUnk20->m_iFlags |= 0x200;
     TBOOL bSolid = TTRUE;
     a_pProperties->GetIntAsBool(bSolid, "Solid");
     if (bSolid == TFALSE)
-        m_pUnk20->m_iUnk38 = bSolid;
+        m_pUnk20->m_iFlags = bSolid;
 }
 
 void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName)
@@ -121,11 +121,11 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
             pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
-            m_pUnk20->m_vUnk20 = *a_pAABB;
+            m_pUnk20->m_vHalfSize = *a_pAABB;
         }
     }
 
-    m_pUnk20->m_iUnk38 &= ~0x10;
+    m_pUnk20->m_iFlags &= ~0x10;
     SetMatrix(*a_pTransform);
 }
 

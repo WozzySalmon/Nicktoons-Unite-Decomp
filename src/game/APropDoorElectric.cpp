@@ -77,7 +77,7 @@ void APropDoorElectric::SetMatrix(const TMatrix44 &a_rcTransform)
 
     SetHalfSize(v);
     UpdateRadius();
-    m_pUnk20->m_vUnk20 = v;
+    m_pUnk20->m_vHalfSize = v;
 }
 
 void APropDoorElectric::SetPosition(const TVector4 &a_rcPosition)

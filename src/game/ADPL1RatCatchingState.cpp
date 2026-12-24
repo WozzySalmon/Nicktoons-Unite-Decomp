@@ -34,16 +34,16 @@ TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
 ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
 {
     m_iState5C = 0;
-    m_pUnk64 = TNULL;
-    m_pUnk68 = TNULL;
-    m_pUnk6C = TNULL;
-    m_pUnk64 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "RatRoomDoor"));
-    if (m_pUnk64 != TNULL)
-        m_pUnk64->OnTriggered(TNULL, TNULL);
-    m_pUnk68 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "OvershadowBoxDoor"));
+    m_pRatRoomDoor = TNULL;
+    m_pBoxDoor = TNULL;
+    m_pBoxGhost = TNULL;
+    m_pRatRoomDoor = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "RatRoomDoor"));
+    if (m_pRatRoomDoor != TNULL)
+        m_pRatRoomDoor->OnTriggered(TNULL, TNULL);
+    m_pBoxDoor = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "OvershadowBoxDoor"));
     AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "BoxGhost")));
     if (pBoxGhost != TNULL)
-        m_pUnk6C = pBoxGhost;
+        m_pBoxGhost = pBoxGhost;
     ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0;
     ASubquestItemManager::ms_pSingleton->ClearTokens();
 }
@@ -66,21 +66,21 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
         if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
             {
                 PPropertyValue value(10);
-                void *pVec = &m_vecUnk70;
+                void *pVec = &m_wszMessage;
                 Unk7F0124B0(pVec, 0x80, 0xAF, &value);
             }
-            ShowMessage((const TWCHAR *)&m_vecUnk70, AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+            ShowMessage((const TWCHAR *)&m_wszMessage, AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
             m_iState5C = 1;
             m_fTimer60 = 4.0f;
-            if (m_pUnk68 != TNULL)
-                m_pUnk68->OnTriggered(TNULL, TNULL);
+            if (m_pBoxDoor != TNULL)
+                m_pBoxDoor->OnTriggered(TNULL, TNULL);
         }
         return TTRUE;
     case 1:
         m_fTimer60 -= a_fDeltaTime;
         if (m_fTimer60 <= 0.0f) {
-            if (m_pUnk6C != TNULL)
-                m_pUnk6C->OnGameWon();
+            if (m_pBoxGhost != TNULL)
+                m_pBoxGhost->OnGameWon();
             AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(0);
             ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0xB;
             ASubquestItemManager::ms_pSingleton->ClearTokens();

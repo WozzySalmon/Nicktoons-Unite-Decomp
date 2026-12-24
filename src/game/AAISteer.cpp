@@ -77,8 +77,8 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
 
     ACollisionObject *pObject = rObstruction.m_pObject;
 
-    if (pObject != TNULL && (pObject->m_iUnk3C == 1 || pObject->m_iUnk3C == 2)) {
-        ANTWorldEntity *pBlocker = static_cast<ANTWorldEntity *>(pObject->m_pUnk34);
+    if (pObject != TNULL && (pObject->m_iOwnerKind == 1 || pObject->m_iOwnerKind == 2)) {
+        ANTWorldEntity *pBlocker = static_cast<ANTWorldEntity *>(pObject->m_pOwner);
 
         if (!IsSolveable(pBlocker, a_rcGoal)) {
             ResetComponent();
@@ -311,7 +311,7 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
     TUINT8 uiSide = 0;
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
     ACollisionObject *pObject = pEntity->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject;
-    TObject &rOwner = *pObject->m_pUnk34;
+    TObject &rOwner = *pObject->m_pOwner;
     ANTWorldEntity &rBlocker = static_cast<ANTWorldEntity &>(rOwner);
     ANTWorldEntity *pBlocker = &rBlocker;
 
@@ -328,7 +328,7 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
     m_oSolver.AddConstraint(oConstraint);
 
     // Remember the ones that move (AdjustSuggestions).
-    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject->m_iUnk3C == 2 &&
+    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject->m_iOwnerKind == 2 &&
         !m_lMovingBlockers.IsFull())
         m_lMovingBlockers.Push(pBlocker);
 }

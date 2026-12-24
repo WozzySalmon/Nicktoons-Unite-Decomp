@@ -52,7 +52,7 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     m_iUnk30 = 1;
     m_fUnk40 = 0.0f;
     m_iUnk4C = a_iUnk2;
-    m_fUnk50 = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk154 : 1.0f;
+    m_fUnk50 = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fGhostFistSpeed : 1.0f;
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
     ((ANTWorldEntity *)m_pUnk44)->GetPosition(m_vUnkC0);
 

@@ -35,15 +35,15 @@ AGUIMessagePrompt::AGUIMessagePrompt()
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pUnk30->m_fUnk28;
-    m_pUnkB8 = new AGUIText();
-    m_pUnkB8->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
-    m_pUnkB8->SetEnabled(1);
-    m_pUnkB8->SetAttachment(4, 4);
-    m_pUnk9C->AddChildTail(m_pUnkB8);
+    m_pTextBox = new AGUIText();
+    m_pTextBox->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
+    m_pTextBox->SetEnabled(1);
+    m_pTextBox->SetAttachment(4, 4);
+    m_pContent->AddChildTail(m_pTextBox);
     m_pText = new T2GUITextBox();
     m_pText->SetAttachment(8, 2);
     m_pText->m_iUnk58 = 2;
-    m_pUnkB8->AddChildTail(m_pText);
+    m_pTextBox->AddChildTail(m_pText);
 }
 
 AGUIMessagePrompt::~AGUIMessagePrompt()
@@ -52,19 +52,19 @@ AGUIMessagePrompt::~AGUIMessagePrompt()
         m_pText->RemoveFromParent();
         delete m_pText;
     }
-    if (m_pUnkB8) {
-        m_pUnkB8->RemoveFromParent();
-        delete m_pUnkB8;
+    if (m_pTextBox) {
+        m_pTextBox->RemoveFromParent();
+        delete m_pTextBox;
     }
 }
 
 void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
 {
-    T2GUITextBox *pBoxText = &m_pUnkB8->m_oText;
+    T2GUITextBox *pBoxText = &m_pTextBox->m_oText;
     pBoxText->m_pUnk4C = (void *)a_wszText;
     pBoxText->m_iUnk5C = 1;
     TFLOAT fBoxWidth, fBoxHeight;
-    m_pUnkB8->GetDimensions(fBoxWidth, fBoxHeight);
+    m_pTextBox->GetDimensions(fBoxWidth, fBoxHeight);
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fTextWidth, fTextHeight;
     m_iUnkBC = a_iBlink;
@@ -88,7 +88,7 @@ void AGUIMessagePrompt::UpdatePrompt()
 {
     m_pText->RemoveFromParent();
     m_pText->m_oTransform.SetIdentity();
-    m_pUnkB8->AddChildTail(m_pText);
+    m_pTextBox->AddChildTail(m_pText);
 
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));

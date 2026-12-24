@@ -41,8 +41,8 @@ extern T2GUIFont *lbl_801956C4 __asm__("lbl_801956C4");
 extern T2GUIFont *lbl_801956C8 __asm__("lbl_801956C8");
 
 AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount)
-    : m_pUnkB4(TNULL), m_pUnkB8(TNULL), m_pUnkBC(TNULL), m_pUnkC0(TNULL), m_pUnkC4(TNULL), m_pUnkC8(TNULL),
-      m_pUnkCC(TNULL), m_pUnkD0(TNULL), m_pUnkD4(TNULL)
+    : m_pName(TNULL), m_pFrame(TNULL), m_pCharacter(TNULL), m_pFrameAfterCharacter(TNULL), m_pFrameAfterCounter(TNULL), m_pCounter(TNULL),
+      m_pToken(TNULL), m_pStar(TNULL), m_pFrameAfterStar(TNULL)
 {
     m_pPlayer = a_pPlayer;
     m_oCounter.SetTarget(a_iCount);
@@ -57,154 +57,154 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     TUINT32 uiColour = Unk7F211480Colour(pData->m_afUnkE8[0], pData->m_afUnkE8[1], pData->m_afUnkE8[2], 1.0f);
 
     // The name.
-    m_pUnkB4 = new AGUIFadingText();
+    m_pName = new AGUIFadingText();
     const TWCHAR *wszName = GetPlayerName(a_pPlayer->m_iUnk314);
-    m_pUnkB4->SetUpText((TINT)pFont, wszName, pData->m_fUnk110);
-    m_pUnkB4->SetAttachment(3, 3);
-    m_pUnkB4->m_oText.SetAttachment(3, 3);
-    m_pUnkB4->m_oText.m_iUnk3C = uiColour;
-    m_pUnkB4->m_oText.SetUnk58(0);
-    m_pUnkB4->Show();
+    m_pName->SetUpText((TINT)pFont, wszName, pData->m_fUnk110);
+    m_pName->SetAttachment(3, 3);
+    m_pName->m_oText.SetAttachment(3, 3);
+    m_pName->m_oText.m_iUnk3C = uiColour;
+    m_pName->m_oText.SetUnk58(0);
+    m_pName->Show();
     TFLOAT fNameWidth, fNameHeight;
-    m_pUnkB4->GetDimensions(fNameWidth, fNameHeight);
+    m_pName->GetDimensions(fNameWidth, fNameHeight);
 
-    m_pUnkB8 = new T2GUIRectangle();
-    m_pUnkB8->Create(pData->m_fUnk110, pFont->GetLineHeight());
-    m_pUnkB8->SetAttachment(3, 3);
-    m_pUnkB8->Show();
-    m_pUnkB8->m_iUnk3C = 0;
+    m_pFrame = new T2GUIRectangle();
+    m_pFrame->Create(pData->m_fUnk110, pFont->GetLineHeight());
+    m_pFrame->SetAttachment(3, 3);
+    m_pFrame->Show();
+    m_pFrame->m_iUnk3C = 0;
 
     // The character's picture.
     T2GUITextureSection *pSection = AInGameHud::ms_pSingleton->GetCharacterIcon(m_pPlayer->m_pUnk318);
-    m_pUnkBC = new AGUIFadingPicture();
-    m_pUnkBC->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pCharacter = new AGUIFadingPicture();
+    m_pCharacter->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnkBC->SetAttachment(4, 4);
-    m_pUnkBC->SetPicture(pSection);
-    m_pUnkBC->Show();
-    m_pUnkBC->m_oTransform.Scale(a_fScale, a_fScale);
+    m_pCharacter->SetAttachment(4, 4);
+    m_pCharacter->SetPicture(pSection);
+    m_pCharacter->Show();
+    m_pCharacter->m_oTransform.Scale(a_fScale, a_fScale);
     TFLOAT fPictureWidth, fPictureHeight;
-    m_pUnkBC->GetDimensions(fPictureWidth, fPictureHeight);
+    m_pCharacter->GetDimensions(fPictureWidth, fPictureHeight);
 
-    m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Create(pData->m_fUnk170, fPictureHeight);
-    m_pUnkC0->SetAttachment(5, 3);
-    m_pUnkC0->Show();
-    m_pUnkC0->m_iUnk3C = 0;
+    m_pFrameAfterCharacter = new T2GUIRectangle();
+    m_pFrameAfterCharacter->Create(pData->m_fUnk170, fPictureHeight);
+    m_pFrameAfterCharacter->SetAttachment(5, 3);
+    m_pFrameAfterCharacter->Show();
+    m_pFrameAfterCharacter->m_iUnk3C = 0;
 
     // The counter.
     Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = lbl_801956C4;
     TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afUnkF4[0], pData->m_afUnkF4[1], pData->m_afUnkF4[2], 1.0f);
-    m_pUnkC8 = new AGUIFadingText();
-    m_pUnkC8->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
-    m_pUnkC8->SetAttachment(3, 5);
-    m_pUnkC8->Show();
-    m_pUnkC8->m_oText.m_iUnk3C = uiCounterColour;
-    m_pUnkC8->m_oText.SetUnk58(0);
+    m_pCounter = new AGUIFadingText();
+    m_pCounter->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
+    m_pCounter->SetAttachment(3, 5);
+    m_pCounter->Show();
+    m_pCounter->m_oText.m_iUnk3C = uiCounterColour;
+    m_pCounter->m_oText.SetUnk58(0);
 
     pSection = T2GUITextureSectionManager::GetTextureSection("NickTokenBit");
-    m_pUnkCC = new AGUIFadingPicture();
-    m_pUnkCC->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pToken = new AGUIFadingPicture();
+    m_pToken->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnkCC->SetAttachment(5, 5);
-    m_pUnkCC->SetPicture(pSection);
-    m_pUnkCC->Show();
-    m_pUnkCC->m_oTransform.Scale(pData->m_fUnk118, pData->m_fUnk118);
+    m_pToken->SetAttachment(5, 5);
+    m_pToken->SetPicture(pSection);
+    m_pToken->Show();
+    m_pToken->m_oTransform.Scale(pData->m_fUnk118, pData->m_fUnk118);
     TFLOAT fCounterWidth, fCounterHeight;
-    m_pUnkC8->GetDimensions(fCounterWidth, fCounterHeight);
+    m_pCounter->GetDimensions(fCounterWidth, fCounterHeight);
     TFLOAT fTokenWidth, fTokenHeight;
-    m_pUnkCC->GetDimensions(fTokenWidth, fTokenHeight);
+    m_pToken->GetDimensions(fTokenWidth, fTokenHeight);
 
-    m_pUnkC4 = new T2GUIRectangle();
-    m_pUnkC4->Create(pData->m_fUnk114, TMath::Max(fCounterHeight, fTokenHeight));
-    m_pUnkC4->SetAttachment(5, 3);
-    m_pUnkC4->Show();
-    m_pUnkC4->m_iUnk3C = 0;
+    m_pFrameAfterCounter = new T2GUIRectangle();
+    m_pFrameAfterCounter->Create(pData->m_fUnk114, TMath::Max(fCounterHeight, fTokenHeight));
+    m_pFrameAfterCounter->SetAttachment(5, 3);
+    m_pFrameAfterCounter->Show();
+    m_pFrameAfterCounter->m_iUnk3C = 0;
 
     pSection = T2GUITextureSectionManager::GetTextureSection("StarBit");
-    m_pUnkD0 = new AGUIFadingPicture();
-    m_pUnkD0->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pStar = new AGUIFadingPicture();
+    m_pStar->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnkD0->SetAttachment(4, 4);
-    m_pUnkD0->SetPicture(pSection);
-    m_pUnkD0->Show();
-    m_pUnkD0->m_oTransform.Scale(pData->m_fUnk11C, pData->m_fUnk11C);
+    m_pStar->SetAttachment(4, 4);
+    m_pStar->SetPicture(pSection);
+    m_pStar->Show();
+    m_pStar->m_oTransform.Scale(pData->m_fUnk11C, pData->m_fUnk11C);
     TFLOAT fStarWidth, fStarHeight;
-    m_pUnkD0->GetDimensions(fStarWidth, fStarHeight);
+    m_pStar->GetDimensions(fStarWidth, fStarHeight);
 
-    m_pUnkD4 = new T2GUIRectangle();
-    m_pUnkD4->Create(pData->m_fUnk168, fStarHeight);
-    m_pUnkD4->SetAttachment(5, 3);
-    m_pUnkD4->Show();
-    m_pUnkD4->m_iUnk3C = 0;
+    m_pFrameAfterStar = new T2GUIRectangle();
+    m_pFrameAfterStar->Create(pData->m_fUnk168, fStarHeight);
+    m_pFrameAfterStar->SetAttachment(5, 3);
+    m_pFrameAfterStar->Show();
+    m_pFrameAfterStar->m_iUnk3C = 0;
 
-    m_pUnkC0->AddChildTail(m_pUnkBC);
-    m_pUnkB8->AddChildTail(m_pUnkB4);
-    m_pUnkB8->AddChildTail(m_pUnkC0);
-    m_pUnkCC->AddChildTail(m_pUnkC8);
-    m_pUnkC4->AddChildTail(m_pUnkCC);
-    m_pUnkC0->AddChildTail(m_pUnkC4);
-    AddChildTail(m_pUnkB8);
+    m_pFrameAfterCharacter->AddChildTail(m_pCharacter);
+    m_pFrame->AddChildTail(m_pName);
+    m_pFrame->AddChildTail(m_pFrameAfterCharacter);
+    m_pToken->AddChildTail(m_pCounter);
+    m_pFrameAfterCounter->AddChildTail(m_pToken);
+    m_pFrameAfterCharacter->AddChildTail(m_pFrameAfterCounter);
+    AddChildTail(m_pFrame);
 
     TFLOAT fWidth = 0.0f;
     TFLOAT fW, fH;
-    m_pUnkB8->GetDimensions(fW, fH);
+    m_pFrame->GetDimensions(fW, fH);
     if (fH > fWidth)
         fWidth = fW;
-    m_pUnkC0->GetDimensions(fW, fH);
+    m_pFrameAfterCharacter->GetDimensions(fW, fH);
     fWidth += fW;
-    m_pUnkC4->GetDimensions(fW, fH);
+    m_pFrameAfterCounter->GetDimensions(fW, fH);
     SetDimensions(fWidth + fW, pData->m_fUnk198);
     Show();
 }
 
 AEndLevelScoreRow::~AEndLevelScoreRow()
 {
-    if (m_pUnkD0) {
-        m_pUnkD0->RemoveFromParent();
-        delete m_pUnkD0;
-        m_pUnkD0 = TNULL;
+    if (m_pStar) {
+        m_pStar->RemoveFromParent();
+        delete m_pStar;
+        m_pStar = TNULL;
     }
-    if (m_pUnkD4) {
-        m_pUnkD4->RemoveFromParent();
-        delete m_pUnkD4;
-        m_pUnkD4 = TNULL;
+    if (m_pFrameAfterStar) {
+        m_pFrameAfterStar->RemoveFromParent();
+        delete m_pFrameAfterStar;
+        m_pFrameAfterStar = TNULL;
     }
-    if (m_pUnkC8) {
-        m_pUnkC8->RemoveFromParent();
-        delete m_pUnkC8;
-        m_pUnkC8 = TNULL;
+    if (m_pCounter) {
+        m_pCounter->RemoveFromParent();
+        delete m_pCounter;
+        m_pCounter = TNULL;
     }
-    if (m_pUnkCC) {
-        m_pUnkCC->RemoveFromParent();
-        delete m_pUnkCC;
-        m_pUnkCC = TNULL;
+    if (m_pToken) {
+        m_pToken->RemoveFromParent();
+        delete m_pToken;
+        m_pToken = TNULL;
     }
-    if (m_pUnkC4) {
-        m_pUnkC4->RemoveFromParent();
-        delete m_pUnkC4;
-        m_pUnkC4 = TNULL;
+    if (m_pFrameAfterCounter) {
+        m_pFrameAfterCounter->RemoveFromParent();
+        delete m_pFrameAfterCounter;
+        m_pFrameAfterCounter = TNULL;
     }
-    if (m_pUnkBC) {
-        m_pUnkBC->RemoveFromParent();
-        delete m_pUnkBC;
-        m_pUnkBC = TNULL;
+    if (m_pCharacter) {
+        m_pCharacter->RemoveFromParent();
+        delete m_pCharacter;
+        m_pCharacter = TNULL;
     }
-    if (m_pUnkC0) {
-        m_pUnkC0->RemoveFromParent();
-        delete m_pUnkC0;
-        m_pUnkC0 = TNULL;
+    if (m_pFrameAfterCharacter) {
+        m_pFrameAfterCharacter->RemoveFromParent();
+        delete m_pFrameAfterCharacter;
+        m_pFrameAfterCharacter = TNULL;
     }
-    if (m_pUnkB4) {
-        m_pUnkB4->RemoveFromParent();
-        delete m_pUnkB4;
-        m_pUnkB4 = TNULL;
+    if (m_pName) {
+        m_pName->RemoveFromParent();
+        delete m_pName;
+        m_pName = TNULL;
     }
-    if (m_pUnkB8) {
-        m_pUnkB8->RemoveFromParent();
-        delete m_pUnkB8;
-        m_pUnkB8 = TNULL;
+    if (m_pFrame) {
+        m_pFrame->RemoveFromParent();
+        delete m_pFrame;
+        m_pFrame = TNULL;
     }
 }
 
@@ -215,15 +215,15 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
         m_oCounter.m_fShown = a_fDeltaTime * (TFLOAT)AHudData::ms_pSingleton->m_pUnk2C->m_iUnk124 + m_oCounter.m_fShown;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
-        T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pUnkC8 + 0xB8);
+        T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
         pText->m_pUnk4C = m_oCounter.m_awszText;
         pText->m_iUnk5C = 1;
         if (m_oCounter.m_pFont) {
             TFLOAT fUnused, fHeight;
-            T2GUITextBox *pBoxText = (T2GUITextBox *)((TUINT8 *)m_pUnkC8 + 0xB8);
+            T2GUITextBox *pBoxText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
             pBoxText->GetDimensions(fUnused, fHeight);
-            m_pUnkC8->SetDimensions(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
-            T2GUITextBox *pText2 = (T2GUITextBox *)((TUINT8 *)m_pUnkC8 + 0xB8);
+            m_pCounter->SetDimensions(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
+            T2GUITextBox *pText2 = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
             pText2->m_fUnk34 = m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f);
             pText2->m_iUnk5C = 1;
         }

@@ -57,9 +57,9 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
             m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState = 1;
 
             // Take the slots, but keep the options.
-            AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+            AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings;
             g_oTheApp.m_pUnk68->CopyFrom(m_pMemory);
-            g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
+            g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings = oOptions;
 
             TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
             ATokenManager::ms_pSingleton->LoadFromSave();

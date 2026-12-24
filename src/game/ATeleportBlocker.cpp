@@ -51,6 +51,6 @@ TFLOAT ATeleportBlocker::UnkStrippedNegOne()
 void ATeleportBlocker::PostCreate()
 {
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vUnk10 = oVec;
-    m_pUnk20->m_vUnk20 = *GetHalfSize();
+    m_pUnk20->m_vCentre = oVec;
+    m_pUnk20->m_vHalfSize = *GetHalfSize();
 }

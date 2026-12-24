@@ -177,7 +177,7 @@ void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
     // Calamitous's current character (m_pUnk88 is his ANTCharEntity part):
     // this element's pictures have characters 1 and 3 the other way round.
     TINT iCharacter;
-    switch (((ACalamitous *)((TUINT8 *)m_pUnk88 - 0x10))->m_iUnk41C) {
+    switch (((ACalamitous *)((TUINT8 *)m_pUnk88 - 0x10))->m_iCharacter) {
     case 3:
         iCharacter = 1;
         break;

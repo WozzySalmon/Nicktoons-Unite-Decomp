@@ -132,16 +132,16 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i < 2; i++) {
         m_aModels[i]->SetOpacity(fValue);
-        m_aModels[i]->m_vUnk20 = oColour;
+        m_aModels[i]->m_vScale = oColour;
         m_aModels[i]->GetMatrix(oMatrix);
-        oMatrix.RotateY2(AGameplayData::ms_pSingleton->m_pUnk34->m_afUnk54[i] * a_fDeltaTime);
+        oMatrix.RotateY2(AGameplayData::ms_pSingleton->m_pUnk34->m_afVortexSpins[i] * a_fDeltaTime);
         oMatrix.SetTranslation(oPosition);
         m_aModels[i]->SetMatrix(oMatrix);
     }
 
     if (m_pUnk160) {
         m_pUnk160->m_pUnkC->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        oPosition.y -= AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk64;
+        oPosition.y -= AGameplayData::ms_pSingleton->m_pUnk34->m_fLives;
         m_pUnk160->m_pUnkC->m_pUnk0->SetPosition(oPosition);
     }
 }

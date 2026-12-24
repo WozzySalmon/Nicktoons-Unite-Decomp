@@ -56,11 +56,11 @@ public:
     // Registers the enemy's task ids 0x0D-0x17 with the given table.
     void SetKnockbackInterrupts(const void *a_pUnk);
 
-    TFLOAT m_fUnk40;   // 0x40: task override / random delay
-    TFLOAT m_fUnk44;   // 0x44: the current attack's remaining time
+    TFLOAT m_fTaskTime;   // 0x40: task override / random delay
+    TFLOAT m_fAttackTimeLeft;   // 0x44: the current attack's remaining time
     TFLOAT m_fUnk48;   // 0x48
     TUINT8 m_aUnk4C[0x8]; // 0x4C..0x53
-    TINT m_iUnk54;     // 0x54: the task chosen by StartKnockbackTask
+    TINT m_iKnockbackTask;     // 0x54: the task chosen by StartKnockbackTask
 };
 
 inline TFLOAT AEnemySchedule::GetAttackWaitTime() { return 0.5f; }
@@ -74,7 +74,7 @@ inline TFLOAT AEnemySchedule::GetTask29Time() { return 0.97f; }
 inline TBOOL AEnemySchedule::IsTaskTimeUp()
 {
     TBOOL bResult = 0;
-    if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
+    if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
         bResult = 1;
     return bResult;
 }

@@ -21,10 +21,10 @@ public:
 inline TBOOL AEnemyLOSCollisionFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
-    if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
-        if (pHit->m_pUnk34->IsA(&ANTCharEntity::ms_oClass))
+    if (pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass)) {
+        if (pHit->m_pOwner->IsA(&ANTCharEntity::ms_oClass))
             return TTRUE;
-        if (!(pHit->m_iUnk38 & 0x10))
+        if (!(pHit->m_iFlags & 0x10))
             return TTRUE;
     }
     return TFALSE;

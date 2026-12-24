@@ -93,7 +93,7 @@ void AWaterSplash::Update(TFLOAT a_fDeltaTime)
     }
     vScale.w = 1.0f;
     vScale.Multiply(m_fScale);
-    m_oModel->m_vUnk20 = vScale;
+    m_oModel->m_vScale = vScale;
 }
 
 TINT GetDripKind(const char *a_szName)

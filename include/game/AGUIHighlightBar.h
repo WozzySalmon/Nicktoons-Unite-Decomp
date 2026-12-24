@@ -33,9 +33,9 @@ public:
     void SetGlowAlpha(TFLOAT a_fUnk) __asm__("SetGlowAlpha__9AGUIFramef");
     void SetTextAlpha(TFLOAT a_fUnk) __asm__("SetTextAlpha__9AGUIFramef");
 
-    AGUIMenuEntry *m_pUnkB4; // 0xB4: the first entry
-    AGUIMenuEntry *m_pUnkB8; // 0xB8: the selected entry
-    TINT m_iUnkBC;          // 0xBC: 1: the selected entry is moved to the top
+    AGUIMenuEntry *m_pFirst; // 0xB4: the first entry
+    AGUIMenuEntry *m_pSelected; // 0xB8: the selected entry
+    TINT m_iMoveToTop;          // 0xBC: 1: the selected entry is moved to the top
 };
 
 #endif

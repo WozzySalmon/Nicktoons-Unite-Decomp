@@ -66,14 +66,14 @@ void APropTramp::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::SetMatrix(a_rcTransform);
     TVector4 v = GetCentre();
-    m_pUnk20->m_vUnk10 = v;
+    m_pUnk20->m_vCentre = v;
 }
 
 void APropTramp::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::SetPosition(a_rcPosition);
     TVector4 v = GetCentre();
-    m_pUnk20->m_vUnk10 = v;
+    m_pUnk20->m_vCentre = v;
 }
 
 void APropTramp::Tick(TFLOAT a_fDeltaTime)
@@ -177,7 +177,7 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     AEntityParams *pProps = a_pProperties;
     pProps->GetValue(v, szDims);
     SetHalfSize(v);
-    m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
+    m_pUnk20->m_iFlags = lbl_80197CF8 | 0x10;
 }
 
 void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
@@ -186,7 +186,7 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
     TMatrix44 oMatrix = *a_pTransform;
     TVector4 oVec = *a_pAABB;
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
-    m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
+    m_pUnk20->m_iFlags = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
     CreateAnimations();
 }
@@ -208,7 +208,7 @@ void APropTramp::CreateAnimations()
 void APropTramp::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20 != TNULL)
-        m_pUnk20->m_vUnk20 = a_rcColour;
+        m_pUnk20->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }

@@ -83,7 +83,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
         m_vecUnk70.x += 1.0f;
         m_vecUnk70.z += 1.0f;
 
-        ((ACameraView *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
+        ((ACameraView *)pController->m_pCamera)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
 
         m_vecUnk80 = m_pUnk5C->m_vTranslation - m_vecUnk70;
         m_vecUnk80.Normalise();
@@ -103,7 +103,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 
         if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) < 10.0f) {
             m_vecUnk70 -= m_vecUnk80 * a_fDeltaTime;
-            ((ACameraView *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
+            ((ACameraView *)pController->m_pCamera)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
         }
 
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);

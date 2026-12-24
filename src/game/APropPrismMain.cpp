@@ -74,7 +74,7 @@ void APropPrismMain::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(vUnk);
     UpdateRadius();
     if (m_pUnk20)
-        m_pUnk20->m_vUnk20 = vUnk;
+        m_pUnk20->m_vHalfSize = vUnk;
 
     AStaticMesh *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->SetBlendModeAlpha();

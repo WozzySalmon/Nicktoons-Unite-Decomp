@@ -225,7 +225,7 @@ void ATimmy::Tick(TFLOAT a_fDeltaTime)
             m_fUnk574 = -1.0f;
         } else if (m_fUnk574 >= 0.0f) {
             m_fUnk574 += a_fDeltaTime;
-            if (m_fUnk574 >= AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk64)
+            if (m_fUnk574 >= AGameplayData::ms_pSingleton->m_pWeapons->m_fRemedyDelay)
                 StartRemedy();
         }
     }
@@ -288,7 +288,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             m_iUnk568 = bHandled;
             m_iUnk56C = 1;
             bHandled = TTRUE;
-            m_fUnk570 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk10;
+            m_fUnk570 = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk10;
         } else if (pFrame->m_strName == g_strComboEnd.m_oString) {
             bHandled = TTRUE;
         } else if (pFrame->m_strName == g_strSlamFireAnim.m_oString) {
@@ -825,7 +825,7 @@ TINT ATimmy::GetTouchAttack(TINT a_iState)
 
 TFLOAT ATimmy::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk174;
+    return AGameplayData::ms_pSingleton->m_pUnk34->m_fTimmyEffectHeight;
 }
 
 void ATimmy::UpdateScale(TFLOAT a_fDeltaTime)
@@ -834,12 +834,12 @@ void ATimmy::UpdateScale(TFLOAT a_fDeltaTime)
     m_pWeapon554->SetFairyScale(m_fUnk240);
     {
         TRef<AModelInstance> oModel(((AAnimatableObject *)m_pWeapon558->GetWeaponModel())->GetModelRef());
-        oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+        oModel->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
     }
     m_pWeapon55C->SetChargeScale(m_fUnk240);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+        oModel->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
     }
 }
 

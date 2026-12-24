@@ -27,7 +27,7 @@ TINT GetAttackKnockback(TINT a_iState);
 
 TINT GetAttackDamage(TINT a_iState)
 {
-    TINT *aiTable = AGameplayData::ms_pSingleton->m_piUnk04;
+    TINT *aiTable = AGameplayData::ms_pSingleton->m_piAttackDamage;
     switch (a_iState) {
     case 0x1:
         return aiTable[0x8 / 4];

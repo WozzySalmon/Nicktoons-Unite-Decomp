@@ -373,7 +373,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
     if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "changeFOV", -1) == 0) {
         TFLOAT fValue = TStringManager::String8ToFloat(pInst->m_szArg1);
         if (!(fValue >= 180.0f || fValue <= 0.0f))
-            ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98 = fValue * 0.017453294f;
+            ACameraController::ms_pSingleton->m_pCamera->m_fUnk98 = fValue * 0.017453294f;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "endLevel", -1) == 0) {
         m_bUnk48 = TTRUE;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "camShake", -1) == 0) {

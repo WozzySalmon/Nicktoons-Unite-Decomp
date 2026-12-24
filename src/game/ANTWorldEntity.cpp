@@ -486,7 +486,7 @@ void ANTWorldEntity::PreRenderUpdate()
 
 TBOOL ANTWorldEntity::IsCollidable()
 {
-    return m_pUnk20->m_iUnk38 ? TTRUE : TFALSE;
+    return m_pUnk20->m_iFlags ? TTRUE : TFALSE;
 }
 
 void ANTWorldEntity::UpdateAttachmentsCallback(void *a_pArg) { static_cast<ANTWorldEntity *>(a_pArg)->UpdateAttachments(); }

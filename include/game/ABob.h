@@ -68,7 +68,7 @@ public:
     virtual const TCHAR *GetCharacterName(); // slot 195: pure in the parent
     virtual TINT GetNumIdleAnimations(); // slot 196
     virtual TINT PlayIdleAnimation(TINT); // slot 197
-    virtual void SetSoaked(TINT a_iSoaked); // slot 199: new in ABob; sets m_iUnk55C
+    virtual void SetSoaked(TINT a_iSoaked); // slot 199: new in ABob; sets m_iSoaked
 
     // Other members of this unit (address names).
     void FireWeapon();
@@ -86,24 +86,24 @@ public:
 
     // ABob's own data starts at 0x540; the fields below 0x540 are in
     // ANTCharEntity.h and APlayerEntity.h.
-    TINT m_iUnk540;    // 0x540: the head joint
-    TINT m_iUnk544;    // 0x544: the emitter joint
-    void *m_pUnk548;   // 0x548: the wand
-    void *m_pUnk54C;   // 0x54C: the water spray
-    void *m_pUnk550;   // 0x550: the foam gloves
-    void *m_pUnk554;   // 0x554: the spatula
-    class ASoakSlamShockwave *m_pUnk558; // 0x558: the soak-slam shockwave (its bomb hit)
-    TINT m_iUnk55C;    // 0x55C: 0 or 1 (soaked)
-    AAnimatableObject *m_pUnk560; // 0x560: the soaked model
+    TINT m_iHeadBone;    // 0x540: the head joint
+    TINT m_iEmitterBone;    // 0x544: the emitter joint
+    void *m_pBubbleWand;   // 0x548: the wand
+    void *m_pWaterSpray;   // 0x54C: the water spray
+    void *m_pFoamGloves;   // 0x550: the foam gloves
+    void *m_pFlareGun;   // 0x554: the spatula
+    class ASoakSlamShockwave *m_pSlamShockwave; // 0x558: the soak-slam shockwave (its bomb hit)
+    TINT m_iSoaked;    // 0x55C: 0 or 1 (soaked)
+    AAnimatableObject *m_pSoakedModel; // 0x560: the soaked model
     TINT m_iUnk564;    // 0x564
     TINT m_iUnk568;    // 0x568
     TINT m_iUnk56C;    // 0x56C
-    TINT m_iUnk570[8]; // 0x570..0x58F: drip joint names
-    TFLOAT m_fUnk590;  // 0x590: the soak timer
-    AParticleEmitter *m_pUnk594; // 0x594: the drip emitter (DripWater takes a particle from it)
+    TINT m_aiDripBones[8]; // 0x570..0x58F: drip joint names
+    TFLOAT m_fSoakTimer;  // 0x590: the soak timer
+    AParticleEmitter *m_pDripEmitter; // 0x594: the drip emitter (DripWater takes a particle from it)
     TINT m_iUnk598;    // 0x598
-    TFLOAT m_fUnk59C;  // 0x59C: the soak level
-    TINT m_iUnk5A0;    // 0x5A0: the last random karate animation
+    TFLOAT m_fSoakLevel;  // 0x59C: the soak level
+    TINT m_iLastKarate;    // 0x5A0: the last random karate animation
     TINT m_iUnk5A4;    // 0x5A4
     TINT m_iUnk5A8;    // 0x5A8
     TINT m_iUnk5AC;    // 0x5AC

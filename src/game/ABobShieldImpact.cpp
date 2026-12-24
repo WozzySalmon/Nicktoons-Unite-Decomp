@@ -17,23 +17,23 @@
 ABobShieldImpact::ABobShieldImpact()
     : AShieldEffect(TString8("fx_sbshieldimpact", TNULL), 1.0f)
 {
-    m_pUnk40 = TNULL;
+    m_pEmitter = TNULL;
     m_iUnk48 = 0;
     // The 15 records the particle effect's particles point into.
-    m_pUnk44 = new ABobShieldImpactRecord[15];
+    m_pRecords = new ABobShieldImpactRecord[15];
 }
 
 ABobShieldImpact::~ABobShieldImpact()
 {
-    if (m_pUnk40 != TNULL) {
-        TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
+    if (m_pEmitter != TNULL) {
+        TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
         TNodeList<AParticle>::Iterator it;
         for (it = pList->Begin(); it != pList->End(); it++)
             it->m_iUnk6C = 0;
     }
-    if (m_pUnk44) {
-        delete[] m_pUnk44;
-        m_pUnk44 = TNULL;
+    if (m_pRecords) {
+        delete[] m_pRecords;
+        m_pRecords = TNULL;
     }
 }
 
@@ -48,36 +48,36 @@ void ABobShieldImpact::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void
     TVector4 vPos = a_rPosition + vDir * lbl_80198388;
     AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_8019724C, vPos, vDir, 1);
     if (pEffect != TNULL) {
-        m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
-        m_pUnk40->EmitCount(0xF);
-        TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
+        m_pEmitter = pEffect->GetEmitter(lbl_8019724C);
+        m_pEmitter->EmitCount(0xF);
+        TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
         TINT j = 0;
         TNodeList<AParticle>::Iterator it;
         for (it = pList->Begin(); it != pList->End(); it++, j++)
-            it->m_iUnk6C = j * sizeof(ABobShieldImpactRecord) + (TINT)m_pUnk44;
-        m_pUnk40->FaceCamera();
+            it->m_iUnk6C = j * sizeof(ABobShieldImpactRecord) + (TINT)m_pRecords;
+        m_pEmitter->FaceCamera();
     }
 }
 
 void ABobShieldImpact::Update(TFLOAT a_fDeltaTime)
 {
     AShieldEffect::Update(a_fDeltaTime);
-    if (m_pUnk40 != TNULL) {
-        AParticleSystemGeneric *pEffect = m_pUnk40->m_pUnkC->m_pUnk0;
+    if (m_pEmitter != TNULL) {
+        AParticleSystemGeneric *pEffect = m_pEmitter->m_pUnkC->m_pUnk0;
         if (m_iUnk48 == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {
-            TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
+            TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;
             for (it = pList->Begin(); it != pList->End(); it++)
                 it->m_iUnk6C = 0;
             pEffect->Kill();
-            m_pUnk40 = TNULL;
+            m_pEmitter = TNULL;
         } else {
-            TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
+            TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
             TINT j = 0;
             TNodeList<AParticle>::Iterator it;
             for (it = pList->Begin(); it != pList->End(); it++, j++)
-                it->m_iUnk6C = j * sizeof(ABobShieldImpactRecord) + (TINT)m_pUnk44;
-            m_pUnk40->FaceCamera();
+                it->m_iUnk6C = j * sizeof(ABobShieldImpactRecord) + (TINT)m_pRecords;
+            m_pEmitter->FaceCamera();
         }
     }
     m_iUnk48 = 0;

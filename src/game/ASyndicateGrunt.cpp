@@ -109,7 +109,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     ResetComponents();
     SetPlayerControlled(0);
     ANTCharEntity::SetHalfSize(TVector4(0.2f, 0.45f, 0.2f, 1.0f));
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = g_pUnk80195B7C->m_pUnk10->m_fUnk0;
     pChar->m_fUnk15C = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
@@ -125,14 +125,14 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
         oModel->BlendToState(m_iUnk400, 0.0f);
     }
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
-    m_pUnk3B4 = new ADizzyStars(pChar, -0.4f);
-    m_pUnk3B8 = TNULL;
+    m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
+    m_pToy = TNULL;
 }
 
 ASyndicateGrunt::~ASyndicateGrunt()
 {
-    if (m_pUnk3B4 != TNULL)
-        delete m_pUnk3B4;
+    if (m_pDizzyStars != TNULL)
+        delete m_pDizzyStars;
 }
 
 // The model of the entity's animation object (an inline the original's
@@ -187,7 +187,7 @@ void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
             CheckShockContact();
         break;
     }
-    m_pUnk3B4->Update(a_fDeltaTime);
+    m_pDizzyStars->Update(a_fDeltaTime);
 }
 
 void ASyndicateGrunt::CheckShockContact()
@@ -203,9 +203,9 @@ void ASyndicateGrunt::CheckShockContact()
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
         -0x93, 0x27);
-    if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)
+    if (pHit == TNULL || (TUINT)(pHit->m_iOwnerKind - 1) > 1)
         return;
-    TObject &rObject = *pHit->m_pUnk34;
+    TObject &rObject = *pHit->m_pOwner;
     ANTCharEntity &rTarget = static_cast<ANTCharEntity &>(rObject);
     if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0) ||
         (pChar->m_iUnk2B4 == 1 &&

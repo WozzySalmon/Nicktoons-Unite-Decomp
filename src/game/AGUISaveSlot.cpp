@@ -64,7 +64,7 @@ extern TCHAR lbl_800A5004[];
 AGUISaveSlot::AGUISaveSlot()
     : m_pUnk64(TNULL), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL), m_pUnk74(TNULL), m_pUnk78(TNULL),
       m_pUnk7C(TNULL), m_pUnk80(TNULL), m_pUnk84(TNULL), m_pUnk88(TNULL), m_fUnk8C(0.0f), m_fUnk90(0.0f),
-      m_iUnk94(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pUnkA0(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
+      m_iSelected(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pFrame(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
       m_iUnkB8(1)
 {
 }
@@ -73,11 +73,11 @@ AGUISaveSlot::~AGUISaveSlot()
 {
     TFree(m_wszUnkA4);
     TFree(m_wszUnkA8);
-    if (m_pUnkA0) {
-        m_pUnkA0->RemoveFromParent();
-        if (m_pUnkA0)
-            delete m_pUnkA0;
-        m_pUnkA0 = TNULL;
+    if (m_pFrame) {
+        m_pFrame->RemoveFromParent();
+        if (m_pFrame)
+            delete m_pFrame;
+        m_pFrame = TNULL;
     }
     if (m_pUnk9C) {
         m_pUnk9C->RemoveFromParent();
@@ -174,14 +174,14 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     AGUIMenuButtonRecord oText;
     oText.m_pFont = a_pRecord->m_p08;
     oText.m_wszText = m_wszUnkA4;
-    oText.m_fUnk24 = a_pRecord->m_p08->GetWidth(a_pRecord->m_wsz30, 1.0f);
+    oText.m_fWidth = a_pRecord->m_p08->GetWidth(a_pRecord->m_wsz30, 1.0f);
     TFLOAT fHalf = fHeight * 0.5f;
     oText.m_uiUnk20 = a_pRecord->m_ui28;
     oText.m_uiUnk14 = a_pRecord->m_ui20;
     oText.m_uiUnk18 = a_pRecord->m_ui1C;
     oText.m_uiUnk1C = a_pRecord->m_ui1C;
-    oText.m_fUnk0C = a_pRecord->m_f5C;
-    oText.m_fUnk10 = a_pRecord->m_f60;
+    oText.m_fScale = a_pRecord->m_f5C;
+    oText.m_fSelectedScale = a_pRecord->m_f60;
     m_pUnk84->Create(&oText);
     m_pUnk84->SetAttachment(3, 3);
     m_pUnk84->SetEnabled(TTRUE);
@@ -217,13 +217,13 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     AGUIMenuButtonRecord oText2;
     oText2.m_pFont = a_pRecord->m_p04;
     oText2.m_wszText = m_wszUnkA8;
-    oText2.m_fUnk24 = a_pRecord->m_p04->GetWidth(a_pRecord->m_wsz34, 1.0f);
+    oText2.m_fWidth = a_pRecord->m_p04->GetWidth(a_pRecord->m_wsz34, 1.0f);
     oText2.m_uiUnk20 = a_pRecord->m_ui28;
     oText2.m_uiUnk14 = a_pRecord->m_ui20;
     oText2.m_uiUnk18 = a_pRecord->m_ui1C;
     oText2.m_uiUnk1C = a_pRecord->m_ui1C;
-    oText2.m_fUnk0C = a_pRecord->m_f5C;
-    oText2.m_fUnk10 = a_pRecord->m_f60;
+    oText2.m_fScale = a_pRecord->m_f5C;
+    oText2.m_fSelectedScale = a_pRecord->m_f60;
     m_pUnk88->Create(&oText2);
     m_pUnk88->SetAttachment(0, 0);
     m_pUnk88->SetEnabled(TTRUE);
@@ -280,11 +280,11 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk9C->m_iUnk3C = 0;
     m_pUnk9C->m_uiFlags |= 1;
 
-    m_pUnkA0 = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
-    m_pUnkA0->m_fUnkA8 = AHudData::ms_pSingleton->m_pUnk3C->m_fUnk84;
+    m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pFrame->m_fUnkA8 = AHudData::ms_pSingleton->m_pUnk3C->m_fUnk84;
     TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
-    m_pUnkA0->SetColourB(Unk7F211480Colour(pColours->m_afUnk88[0], pColours->m_afUnk88[1], pColours->m_afUnk88[2], 1.0f));
-    m_pUnk9C->AddChildTail(m_pUnkA0);
+    m_pFrame->SetColourB(Unk7F211480Colour(pColours->m_afSaveSlotGlow[0], pColours->m_afSaveSlotGlow[1], pColours->m_afSaveSlotGlow[2], 1.0f));
+    m_pUnk9C->AddChildTail(m_pFrame);
     m_pUnk64->AddChildTail(m_pUnk68);
     m_pUnk64->AddChildTail(m_pUnk70);
     AddChildTail(m_pUnk9C);
@@ -306,13 +306,13 @@ void AGUISaveSlot::Highlight()
     AGUIPictureEntry::Highlight();
     m_pUnk64->RemoveFromParent();
     AddChildTail(m_pUnk64);
-    m_iUnk94 = 1;
+    m_iSelected = 1;
     m_pUnk84->Highlight();
     m_pUnk88->Highlight();
     m_pUnk7C->Highlight();
     m_pUnk80->Highlight();
-    m_pUnkA0->SetColourA(0xFFFFFFFF);
-    m_pUnkA0->SetGlowAlpha(1.0f);
+    m_pFrame->SetColourA(0xFFFFFFFF);
+    m_pFrame->SetGlowAlpha(1.0f);
     m_pUnk84->SetAlpha(1.0f);
     m_pUnk6C->SetAlpha(1.0f);
     m_pUnk88->SetAlpha(1.0f);
@@ -324,14 +324,14 @@ void AGUISaveSlot::Highlight()
 void AGUISaveSlot::Unhighlight()
 {
     AGUIPictureEntry::Unhighlight();
-    m_iUnk94 = 0;
+    m_iSelected = 0;
     m_pUnk84->Unhighlight();
     m_pUnk88->Unhighlight();
     m_pUnk7C->Unhighlight();
     m_pUnk80->Unhighlight();
     TFLOAT fFrameAlpha = 0.5f;
-    m_pUnkA0->SetColourA(0xFFFFFF7F);
-    m_pUnkA0->SetGlowAlpha(fFrameAlpha);
+    m_pFrame->SetColourA(0xFFFFFF7F);
+    m_pFrame->SetGlowAlpha(fFrameAlpha);
     m_pUnk84->SetAlpha(m_fAlpha);
     m_pUnk6C->SetAlpha(m_fAlpha);
     m_pUnk88->SetAlpha(m_fAlpha);
@@ -432,8 +432,8 @@ void AGUISaveSlot::SetEntryScale(TFLOAT a_fScale)
 // ---- three more menu entries: the small functions ----
 
 AGUISpinEntry::AGUISpinEntry()
-    : m_pUnk58(TNULL), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_pUnk64(TNULL), m_pUnk68(TNULL), m_fUnk6C(0.0f), m_iUnk70(0),
-      m_fAlpha(0.0f), m_uiColour(0xFF), m_iUnk84(0)
+    : m_pHolder(TNULL), m_pPicture(TNULL), m_pPictureBox(TNULL), m_pText1(TNULL), m_pText2(TNULL), m_fUnk6C(0.0f), m_iSelected(0),
+      m_fAlpha(0.0f), m_uiColour(0xFF), m_iTurning(0)
 {
 }
 
@@ -441,35 +441,35 @@ AGUISpinEntry::~AGUISpinEntry()
 {
     TFree(m_wszText);
     TFree(m_wszText2);
-    if (m_pUnk5C) {
-        m_pUnk5C->RemoveFromParent();
-        if (m_pUnk5C)
-            delete m_pUnk5C;
-        m_pUnk5C = TNULL;
+    if (m_pPicture) {
+        m_pPicture->RemoveFromParent();
+        if (m_pPicture)
+            delete m_pPicture;
+        m_pPicture = TNULL;
     }
-    if (m_pUnk60) {
-        m_pUnk60->RemoveFromParent();
-        if (m_pUnk60)
-            delete m_pUnk60;
-        m_pUnk60 = TNULL;
+    if (m_pPictureBox) {
+        m_pPictureBox->RemoveFromParent();
+        if (m_pPictureBox)
+            delete m_pPictureBox;
+        m_pPictureBox = TNULL;
     }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        if (m_pUnk68)
-            delete m_pUnk68;
-        m_pUnk68 = TNULL;
+    if (m_pText2) {
+        m_pText2->RemoveFromParent();
+        if (m_pText2)
+            delete m_pText2;
+        m_pText2 = TNULL;
     }
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        if (m_pUnk64)
-            delete m_pUnk64;
-        m_pUnk64 = TNULL;
+    if (m_pText1) {
+        m_pText1->RemoveFromParent();
+        if (m_pText1)
+            delete m_pText1;
+        m_pText1 = TNULL;
     }
-    if (m_pUnk58) {
-        m_pUnk58->RemoveFromParent();
-        if (m_pUnk58)
-            delete m_pUnk58;
-        m_pUnk58 = TNULL;
+    if (m_pHolder) {
+        m_pHolder->RemoveFromParent();
+        if (m_pHolder)
+            delete m_pHolder;
+        m_pHolder = TNULL;
     }
 }
 
@@ -489,95 +489,95 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
     TFLOAT fWidth = a_pRecord->m_fWidth;
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight();
 
-    m_pUnk64 = new AGUIMenuButton();
+    m_pText1 = new AGUIMenuButton();
     AGUIMenuButtonRecord oText;
     oText.m_pFont = a_pRecord->m_pFont;
     oText.m_wszText = m_wszText;
-    oText.m_fUnk24 = a_pRecord->m_pFont->GetWidth(a_pRecord->m_wszText, 1.0f);
+    oText.m_fWidth = a_pRecord->m_pFont->GetWidth(a_pRecord->m_wszText, 1.0f);
     oText.m_uiUnk14 = a_pRecord->m_uiUnk10;
     oText.m_uiUnk18 = a_pRecord->m_uiUnk0C;
     oText.m_uiUnk1C = m_uiColour;
     oText.m_uiUnk20 = uiSelected;
-    oText.m_fUnk0C = a_pRecord->m_fScale;
-    oText.m_fUnk10 = a_pRecord->m_fScaleSelected;
-    m_pUnk64->Create(&oText);
-    m_pUnk64->SetAttachment(3, 3);
-    m_pUnk64->SetDimensions(oText.m_fUnk24, oText.m_pFont->GetLineHeight());
-    m_pUnk64->SetEnabled(TTRUE);
-    m_pUnk64->m_iUnkEC = 1;
+    oText.m_fScale = a_pRecord->m_fScale;
+    oText.m_fSelectedScale = a_pRecord->m_fScaleSelected;
+    m_pText1->Create(&oText);
+    m_pText1->SetAttachment(3, 3);
+    m_pText1->SetDimensions(oText.m_fWidth, oText.m_pFont->GetLineHeight());
+    m_pText1->SetEnabled(TTRUE);
+    m_pText1->m_iUnkEC = 1;
 
-    m_pUnk68 = new AGUIMenuButton();
+    m_pText2 = new AGUIMenuButton();
     AGUIMenuButtonRecord oText2;
     oText2.m_pFont = a_pRecord->m_pFont2;
     oText2.m_wszText = m_wszText2;
-    oText2.m_fUnk24 = a_pRecord->m_pFont2->GetWidth(a_pRecord->m_wszText2, 1.0f);
+    oText2.m_fWidth = a_pRecord->m_pFont2->GetWidth(a_pRecord->m_wszText2, 1.0f);
     oText2.m_uiUnk14 = a_pRecord->m_uiUnk10;
     oText2.m_uiUnk18 = a_pRecord->m_uiUnk0C;
     oText2.m_uiUnk1C = m_uiColour;
     oText2.m_uiUnk20 = uiSelected;
-    oText2.m_fUnk0C = a_pRecord->m_fScale;
-    oText2.m_fUnk10 = a_pRecord->m_fScaleSelected;
-    m_pUnk68->Create(&oText2);
-    m_pUnk68->SetAttachment(8, 6);
-    m_pUnk68->SetDimensions(oText2.m_fUnk24, oText2.m_pFont->GetLineHeight());
-    m_pUnk68->SetEnabled(TTRUE);
-    m_pUnk68->m_iUnkEC = 1;
+    oText2.m_fScale = a_pRecord->m_fScale;
+    oText2.m_fSelectedScale = a_pRecord->m_fScaleSelected;
+    m_pText2->Create(&oText2);
+    m_pText2->SetAttachment(8, 6);
+    m_pText2->SetDimensions(oText2.m_fWidth, oText2.m_pFont->GetLineHeight());
+    m_pText2->SetEnabled(TTRUE);
+    m_pText2->m_iUnkEC = 1;
 
     if (a_pRecord->m_pSection) {
-        m_pUnk5C = new T2GUIRectangle();
-        m_pUnk5C->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
-        m_pUnk5C->SetMaterial(a_pRecord->m_pSection);
-        m_pUnk5C->SetAttachment(4, 4);
-        m_pUnk5C->m_uiFlags |= 1;
-        m_pUnk5C->m_oTransform.Scale(0.75f, 0.75f);
-        m_pUnk60 = new T2GUIRectangle();
-        m_pUnk60->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
-        m_pUnk60->SetAttachment(8, 6);
-        m_pUnk60->m_iUnk3C = 0;
-        m_pUnk60->m_uiFlags |= 1;
-        m_pUnk60->m_oTransform.Scale(0.75f, 0.75f);
+        m_pPicture = new T2GUIRectangle();
+        m_pPicture->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
+        m_pPicture->SetMaterial(a_pRecord->m_pSection);
+        m_pPicture->SetAttachment(4, 4);
+        m_pPicture->m_uiFlags |= 1;
+        m_pPicture->m_oTransform.Scale(0.75f, 0.75f);
+        m_pPictureBox = new T2GUIRectangle();
+        m_pPictureBox->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
+        m_pPictureBox->SetAttachment(8, 6);
+        m_pPictureBox->m_iUnk3C = 0;
+        m_pPictureBox->m_uiFlags |= 1;
+        m_pPictureBox->m_oTransform.Scale(0.75f, 0.75f);
     }
 
-    m_pUnk58 = new T2GUIRectangle();
-    m_pUnk58->Create(fWidth, fHeight);
-    m_pUnk58->SetAttachment(4, 4);
-    m_pUnk58->m_iUnk3C = 0;
-    m_pUnk58->m_uiFlags |= 1;
-    if (m_pUnk60) {
-        m_pUnk60->AddChildTail(m_pUnk5C);
-        m_pUnk68->AddChildTail(m_pUnk60);
+    m_pHolder = new T2GUIRectangle();
+    m_pHolder->Create(fWidth, fHeight);
+    m_pHolder->SetAttachment(4, 4);
+    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->m_uiFlags |= 1;
+    if (m_pPictureBox) {
+        m_pPictureBox->AddChildTail(m_pPicture);
+        m_pText2->AddChildTail(m_pPictureBox);
     }
-    m_pUnk64->AddChildTail(m_pUnk68);
-    m_pUnk58->AddChildTail(m_pUnk64);
-    AddChildTail(m_pUnk58);
+    m_pText1->AddChildTail(m_pText2);
+    m_pHolder->AddChildTail(m_pText1);
+    AddChildTail(m_pHolder);
 }
 
 void AGUISpinEntry::Highlight()
 {
     AGUIMenuEntry::Highlight();
-    m_iUnk70 = 1;
-    m_pUnk64->Highlight();
-    m_pUnk68->Highlight();
-    m_pUnk64->SetAlpha(1.0f);
-    m_pUnk68->SetAlpha(1.0f);
-    if (m_pUnk5C) {
-        m_pUnk5C->m_iUnk3C = -1;
-        m_pUnk5C->SetAlpha(1.0f);
-        m_iUnk84 = 1;
+    m_iSelected = 1;
+    m_pText1->Highlight();
+    m_pText2->Highlight();
+    m_pText1->SetAlpha(1.0f);
+    m_pText2->SetAlpha(1.0f);
+    if (m_pPicture) {
+        m_pPicture->m_iUnk3C = -1;
+        m_pPicture->SetAlpha(1.0f);
+        m_iTurning = 1;
     }
 }
 
 void AGUISpinEntry::Unhighlight()
 {
     AGUIMenuEntry::Unhighlight();
-    m_iUnk70 = 0;
-    m_pUnk64->Unhighlight();
-    m_pUnk68->Unhighlight();
-    m_pUnk64->SetAlpha(m_fAlpha);
-    m_pUnk68->SetAlpha(m_fAlpha);
-    if (m_pUnk5C) {
-        m_pUnk5C->m_iUnk3C = m_uiColour;
-        m_pUnk5C->SetAlpha(m_fAlpha);
+    m_iSelected = 0;
+    m_pText1->Unhighlight();
+    m_pText2->Unhighlight();
+    m_pText1->SetAlpha(m_fAlpha);
+    m_pText2->SetAlpha(m_fAlpha);
+    if (m_pPicture) {
+        m_pPicture->m_iUnk3C = m_uiColour;
+        m_pPicture->SetAlpha(m_fAlpha);
         StopSpin();
     }
 }
@@ -585,8 +585,8 @@ void AGUISpinEntry::Unhighlight()
 void AGUISpinEntry::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
-    m_pUnk64->SetEnabled(a_bEnabled);
-    m_pUnk68->SetEnabled(a_bEnabled);
+    m_pText1->SetEnabled(a_bEnabled);
+    m_pText2->SetEnabled(a_bEnabled);
 }
 
 void AGUISpinEntry::Render() { T2GUIElement::Render(); }
@@ -597,13 +597,13 @@ TFLOAT AGUISpinEntry::Unk18() { return m_fUnk6C; }
 
 void AGUISpinEntry::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    m_pUnk58->GetDimensions(a_rfWidth, a_rfHeight);
+    m_pHolder->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
 void AGUISpinEntry::UpdateEntry(TFLOAT a_fDeltaTime)
 {
     AGUIMenuEntry::UpdateEntry(a_fDeltaTime);
-    if (m_pUnk5C && m_iUnk84 == 1)
+    if (m_pPicture && m_iTurning == 1)
         UpdateSpin(a_fDeltaTime);
 }
 
@@ -611,12 +611,12 @@ TINT AGUISpinEntry::Unk14(const TUINT32 *a_puiFlags) { return AGUIMenuEntry::Unk
 
 void AGUISpinEntry::UpdateSpin(TFLOAT a_fDeltaTime)
 {
-    m_pUnk5C->m_oTransform.Rotate(AHudData::ms_pSingleton->m_pUnk3C->m_fUnk7C * a_fDeltaTime * 0.017453294f);
+    m_pPicture->m_oTransform.Rotate(AHudData::ms_pSingleton->m_pUnk3C->m_fSaveSlotSpin * a_fDeltaTime * 0.017453294f);
 }
 
 void AGUISpinEntry::StopSpin()
 {
-    m_iUnk84 = 0;
-    m_pUnk5C->m_oTransform.SetIdentity();
-    m_pUnk5C->m_oTransform.Scale(0.75f, 0.75f);
+    m_iTurning = 0;
+    m_pPicture->m_oTransform.SetIdentity();
+    m_pPicture->m_oTransform.Scale(0.75f, 0.75f);
 }

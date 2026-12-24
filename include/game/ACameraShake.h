@@ -16,7 +16,7 @@ public:
     TFLOAT m_fStart;     // 0x10
     TFLOAT m_fUnk14;     // 0x14
     TFLOAT m_fUnk18;     // 0x18
-    TFLOAT m_fUnk1C;     // 0x1C: m_fUnk18 squared
+    TFLOAT m_fDurationSq;     // 0x1C: m_fUnk18 squared
     TFLOAT m_fDuration;  // 0x20
     TINT m_iMode;        // 0x24
     TFLOAT m_fValue;     // 0x28

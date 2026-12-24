@@ -67,7 +67,7 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
         if (iNumEvents > 0) {
             for (TINT i = 0; i < iNumEvents; i++) {
                 if (pEvent[i].m_iKind == 2)
-                    ((AAnimationBreakpoint *)pEvent[i].m_iUnkC)->Execute(this, pEvent[i].m_fTime);
+                    ((AAnimationBreakpoint *)pEvent[i].m_iBreakpoint)->Execute(this, pEvent[i].m_fTime);
             }
             m_oEmitter44.Throw(pEvents);
         }
@@ -103,7 +103,7 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
 {
     m_iUnk10 = a_iUnk10;
     m_pType = a_pType;
-    m_refModelInstance = lbl_801958A0->CreateInstanceOf((AModel *)a_pType->m_pUnk20);
+    m_refModelInstance = lbl_801958A0->CreateInstanceOf((AModel *)a_pType->m_pModel);
     if (m_refModelInstance) {
         TModelSceneObjectView *pTransform = m_refModelInstance->m_pUnk04;
         pTransform->m_uiFlags70 |= 4;
@@ -190,7 +190,7 @@ void AAnimatableObject::KillAllAnimations()
     if (iNumEvents > 0) {
         for (TINT i = 0; i < iNumEvents; i++) {
             if (pEvent[i].m_iKind == 2)
-                ((AAnimationBreakpoint *)pEvent[i].m_iUnkC)->Execute(this, pEvent[i].m_fTime);
+                ((AAnimationBreakpoint *)pEvent[i].m_iBreakpoint)->Execute(this, pEvent[i].m_fTime);
         }
         m_oEmitter44.Throw(pEvents);
     }

@@ -119,7 +119,7 @@ APropBomb::~APropBomb()
 void APropBomb::StartFuse(TINT a_iUnk)
 {
     m_iUnk278 = a_iUnk;
-    m_fUnk258 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk4C;
+    m_fUnk258 = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombPickupTime;
     if (a_iUnk == 1) {
         m_iUnk254 = 2;
         m_fUnk258 += 2.0f;
@@ -131,14 +131,14 @@ void APropBomb::StartFuse(TINT a_iUnk)
     m_iUnk198 = 1;
     SetInHash(TTRUE);
     SetHalfSize(m_vUnk280);
-    m_pUnk20->m_vUnk20 = m_vUnk280;
+    m_pUnk20->m_vHalfSize = m_vUnk280;
 }
 
 void APropBomb::Deactivate()
 {
     m_iUnk254 = 0;
     SetVisible(0);
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
     m_oRef260->SetVisible(0);
     m_oRef264->SetVisible(0);
     SetInHash(TFALSE);
@@ -150,7 +150,7 @@ void APropBomb::PickUp()
         m_iUnk278 = 0;
     m_iUnk254 = 4;
     m_iUnk198 = 0;
-    m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags;
+    m_pUnk20->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
 }
 
 // The bomb's update. States 1 and 2 grow the bomb (2 is the big bomb, 1.8
@@ -180,9 +180,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 m_oRef260->SetVisible(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
                 m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
-                m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                m_oRef260->m_vScale = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
                 SetHalfSize(m_vUnk280 * m_fUnk270);
-                m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
+                m_pUnk20->m_vHalfSize = m_vUnk280 * m_fUnk270;
             } else {
                 SetVisible(0);
             }
@@ -190,8 +190,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             SetVisible(1);
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
             m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
-            m_oRef260->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-            m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags;
+            m_oRef260->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+            m_pUnk20->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
             m_iUnk254 = 4;
             m_iUnk198 = 0;
             m_fUnk270 = 1.0f;
@@ -213,9 +213,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 m_oRef260->SetVisible(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
                 m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
-                m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                m_oRef260->m_vScale = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
                 SetHalfSize(m_vUnk280 * m_fUnk270);
-                m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
+                m_pUnk20->m_vHalfSize = m_vUnk280 * m_fUnk270;
             } else {
                 SetVisible(0);
             }
@@ -223,9 +223,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             SetVisible(1);
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
             m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
-            m_oRef260->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
+            m_oRef260->m_vScale = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
             SetHalfSize(m_vUnk280 * 1.8f);
-            m_pUnk20->m_vUnk20 = m_vUnk280 * 1.8f;
+            m_pUnk20->m_vHalfSize = m_vUnk280 * 1.8f;
             m_iUnk254 = 3;
             m_fUnk270 = 1.8f;
         }
@@ -252,7 +252,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 fScale *= 1.8f;
             if (fScale > 0.0f) {
                 m_oRef264->SetVisible(1);
-                m_oRef264->m_vUnk20 = TVector4(fScale, 0.13f, fScale, 1.0f);
+                m_oRef264->m_vScale = TVector4(fScale, 0.13f, fScale, 1.0f);
                 m_oRef264->SetOpacity(fAnim);
             } else {
                 m_oRef264->SetVisible(0);
@@ -303,7 +303,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_aRefs268[1]->SetVisible(0);
         }
         SetVisible(0);
-        m_pUnk20->m_iUnk38 = 0;
+        m_pUnk20->m_iFlags = 0;
         m_oRef264->SetVisible(0);
         m_oRef260->SetVisible(0);
         m_iUnk198 = 0;
@@ -343,7 +343,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fScale = (1.0f - fRatio) * 2.9f + 0.1f;
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
-            m_aRefs268[0]->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+            m_aRefs268[0]->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
             if (m_iUnk278 != 0 && m_fUnk258 < fStart2) {
                 if (m_fUnk258 < fEnd2)
                     m_aRefs268[1]->SetOpacity(fTime / (fEnd2 - fStart) * m_fUnk274);
@@ -353,7 +353,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 TFLOAT fScale2 = (1.0f - fRatio) * 2.9f + 0.1f;
                 if (m_iUnk278 == 1)
                     fScale2 *= 1.8f;
-                m_aRefs268[1]->m_vUnk20 = TVector4(fScale2, fScale2, fScale2, 1.0f);
+                m_aRefs268[1]->m_vScale = TVector4(fScale2, fScale2, fScale2, 1.0f);
             }
         } else {
             m_aRefs268[0]->SetVisible(0);
@@ -376,7 +376,7 @@ void APropBomb::HitEntitiesInFlight()
     if (m_vUnk170.MagnitudeSq() <= 0.01f)
         return;
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk60,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk60,
             &iCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
@@ -401,10 +401,10 @@ void APropBomb::CreateCollision()
             pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
-            m_pUnk20->m_vUnk20 = *GetHalfSize();
+            m_pUnk20->m_vHalfSize = *GetHalfSize();
         }
     }
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
 }
 
 void APropBomb::CreateModel(TPString8 &a_rName)
@@ -470,11 +470,11 @@ void APropBomb::HitEntitiesInBlast()
     if (m_iUnk278 == 0) {
         iUnk = 0x20;
         iType = 0x6B;
-        fRadius = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk58;
+        fRadius = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombSearchRadius;
     } else {
         iUnk = 0x21;
         iType = 0x6C;
-        fRadius = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk5C;
+        fRadius = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombThrownRadius;
     }
     TUnk7F127678 oCallback(this);
     TUINT32 iCount;
@@ -504,9 +504,9 @@ void APropBomb::HitEntitiesInBlast()
 void APropBomb::SetCollisionEnabled(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
+        m_pUnk20->m_iFlags = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     } else {
-        m_pUnk20->m_iUnk38 = 0;
+        m_pUnk20->m_iFlags = 0;
     }
 }
 
@@ -570,7 +570,7 @@ void APropBomb::StartExplosion()
 {
     m_fUnk258 = 0.0f;
     m_iUnk254 = 6;
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
 }
 
 TVector4 APropBomb::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)

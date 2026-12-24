@@ -109,7 +109,7 @@ void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
                         pUnk3->Reset();
                 } else {
                     pRing->Start(a_iKey, pUnk1, pUnk2, pUnk3,
-                                       a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fUnk0C : 1.0f);
+                                       a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fEscortDistance : 1.0f);
                 }
             }
         }

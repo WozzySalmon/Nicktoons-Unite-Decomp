@@ -78,14 +78,14 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkB8->SetPicture(pEntry);
     m_pUnkB8->Show();
     m_pUnkB8->m_fUnk84 = pBlock->m_fUnkB0;
-    m_pUnkB8->m_fUnk80 = pBlock->m_fUnkB4;
+    m_pUnkB8->m_fAlphaSpeed = pBlock->m_fUnkB4;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
-    m_pUnkB8->m_uiUnk5C = uiColour;
-    m_pUnkB8->m_uiUnk58 = uiColour;
+    m_pUnkB8->m_uiBaseColour = uiColour;
+    m_pUnkB8->m_uiColourNow = uiColour;
     m_pUnkB8->m_uiUnk60 = 0xFF;
-    m_pUnkB8->m_fUnk54 = pBlock->m_fUnkD0;
+    m_pUnkB8->m_fColourSpeed = pBlock->m_fUnkD0;
     m_pUnkB8->m_fUnk68 = pBlock->m_fUnkCC;
-    m_pUnkB8->m_pUnkB0 = this;
+    m_pUnkB8->m_pOwner = this;
 
     m_pUnkBC = new AGUIFadingPicture();
     m_pUnkBC->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
@@ -93,11 +93,11 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkBC->SetPicture(pEntry);
     m_pUnkBC->Show();
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkB0;
-    m_pUnkBC->m_fUnk80 = pBlock->m_fUnkB4;
+    m_pUnkBC->m_fAlphaSpeed = pBlock->m_fUnkB4;
     uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
-    m_pUnkBC->m_uiUnk5C = uiColour;
-    m_pUnkBC->m_uiUnk58 = uiColour;
-    m_pUnkBC->m_fUnk54 = pBlock->m_fUnkD0;
+    m_pUnkBC->m_uiBaseColour = uiColour;
+    m_pUnkBC->m_uiColourNow = uiColour;
+    m_pUnkBC->m_fColourSpeed = pBlock->m_fUnkD0;
     m_pUnkBC->m_fUnk68 = pBlock->m_fUnkCC;
 
     m_pUnkC4 = new T2GUIRectangle();
@@ -218,9 +218,9 @@ void AHudIcon::SetFraction(TINT a_iUnk, TFLOAT a_fUnk)
 
 void AHudIcon::StartColourAnimations(TINT a_iActive)
 {
-    if (m_pUnkB8->m_iUnk4C == 0)
+    if (m_pUnkB8->m_iColourRunning == 0)
         m_pUnkB8->StartColourAnimation(a_iActive, 1);
-    if (m_pUnkBC->m_iUnk4C == 0)
+    if (m_pUnkBC->m_iColourRunning == 0)
         m_pUnkBC->StartColourAnimation(a_iActive, 1);
     if (a_iActive == 0) {
         m_pUnkB8->StartColourAnimation(0, 0);

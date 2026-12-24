@@ -82,7 +82,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkBC->SetPicture(pSection);
     m_pUnkBC->Show();
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkD4;
-    m_pUnkBC->m_fUnk80 = pBlock->m_fUnkD8;
+    m_pUnkBC->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     m_pUnkC0 = new T2GUIRectangle();
     m_pUnkC0->Create(fW * pBlock->m_fUnk150, fH);
@@ -101,11 +101,11 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_uiUnkD4 = Unk7F211480Colour(pBlock->m_fUnk124, pBlock->m_fUnk128, pBlock->m_fUnk12C, 1.0f);
     m_pUnkC4->m_oPicture.m_iUnk3C = m_uiUnkD4;
     m_pUnkC4->m_uiUnk60 = m_uiUnkD4;
-    m_pUnkC4->m_fUnk54 = pBlock->m_fUnk130;
+    m_pUnkC4->m_fColourSpeed = pBlock->m_fUnk130;
     m_pUnkC4->m_fUnk68 = pBlock->m_fUnk134;
-    m_pUnkC4->m_pUnkB0 = this;
+    m_pUnkC4->m_pOwner = this;
     m_pUnkC4->m_fUnk84 = pBlock->m_fUnkD4;
-    m_pUnkC4->m_fUnk80 = pBlock->m_fUnkD8;
+    m_pUnkC4->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     T2GUITextureSection *pBar = T2GUITextureSectionManager::GetTextureSection("BarBack");
     fW = pBar->GetWidth();
@@ -117,7 +117,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkC8->Show();
     m_pUnkC8->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk64, pBlock->m_fUnk68, pBlock->m_fUnk6C, 1.0f));
     m_pUnkC8->m_fUnk84 = pBlock->m_fUnkD4;
-    m_pUnkC8->m_fUnk80 = pBlock->m_fUnkD8;
+    m_pUnkC8->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     m_pUnkCC = new T2GUIRectangle();
     m_pUnkCC->Create(fW * pBlock->m_fUnk154, fH);
@@ -138,7 +138,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkD0->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
     m_pUnkD0->m_oTransform.Scale(pBlock->m_fUnk164, pBlock->m_fUnk164);
     m_pUnkD0->m_fUnk84 = pBlock->m_fUnkD4;
-    m_pUnkD0->m_fUnk80 = pBlock->m_fUnkD8;
+    m_pUnkD0->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     AddChildTail(m_pUnkC4);
     AddChildTail(m_pUnkC0);
@@ -201,7 +201,7 @@ void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnkB8 != iCharacter) {
                 TUINT32 uiColour = APlayerManager::ms_pSingleton->GetColour(iCharacter);
                 SetPictureColour(uiColour);
-                if (m_pUnkC4->m_iUnk4C == 0)
+                if (m_pUnkC4->m_iColourRunning == 0)
                     m_pUnkC4->StartColourAnimationFrom(1, uiColour, 0);
             }
             if (!m_pUnkD0->IsVisible())

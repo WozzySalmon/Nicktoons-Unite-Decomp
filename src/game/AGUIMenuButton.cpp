@@ -77,13 +77,13 @@ AGUIMenuButtonStyle AGUIMenuButtonStyle::operator=(const AGUIMenuButtonRecord &a
     TFree(m_wszText);
     m_wszText = TStringManager::String16Duplicate(a_rRecord.m_wszText, -1);
     m_fUnk08 = a_rRecord.m_fUnk08;
-    m_fUnk0C = a_rRecord.m_fUnk0C;
-    m_fUnk10 = a_rRecord.m_fUnk10;
+    m_fScale = a_rRecord.m_fScale;
+    m_fSelectedScale = a_rRecord.m_fSelectedScale;
     m_uiUnk14 = a_rRecord.m_uiUnk14;
     m_uiUnk18 = a_rRecord.m_uiUnk18;
     m_uiUnk1C = a_rRecord.m_uiUnk1C;
     m_uiUnk20 = a_rRecord.m_uiUnk20;
-    m_fUnk24 = a_rRecord.m_fUnk24;
+    m_fWidth = a_rRecord.m_fWidth;
     return *this;
 }
 
@@ -91,11 +91,11 @@ void AGUIMenuButton::Create(const AGUIMenuButtonRecord *a_pRecord)
 {
     m_oStyle = *a_pRecord;
     T2GUITextBox *pText = &m_oText;
-    m_oStyle.m_fUnk24 = a_pRecord->m_fUnk24;
-    pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fUnk24);
+    m_oStyle.m_fWidth = a_pRecord->m_fWidth;
+    pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fWidth);
     pText->SetText(a_pRecord->m_wszText);
     pText->SetColour(a_pRecord->m_uiUnk14);
-    pText->SetScale(a_pRecord->m_fUnk0C);
+    pText->SetScale(a_pRecord->m_fScale);
 }
 
 void AGUIMenuButton::SetText(const TWCHAR *a_wszText)
@@ -111,13 +111,13 @@ void AGUIMenuButton::Highlight()
 {
     if (m_bEnabled != 0) {
         T2GUITextBox *pText = &m_oText;
-        pText->SetScale(m_oStyle.m_fUnk10);
+        pText->SetScale(m_oStyle.m_fSelectedScale);
         if (m_iUnkC0 == 1) {
             m_oText.SetColour(m_oStyle.m_uiUnk20);
         } else {
             m_oText.SetColour(m_oStyle.m_uiUnk14);
         }
-        m_oText.SetLayoutWidth(m_oStyle.m_fUnk24 * m_oStyle.m_fUnk10);
+        m_oText.SetLayoutWidth(m_oStyle.m_fWidth * m_oStyle.m_fSelectedScale);
         m_iUnkBC = 1;
     }
 }
@@ -125,8 +125,8 @@ void AGUIMenuButton::Highlight()
 void AGUIMenuButton::Unhighlight()
 {
     T2GUITextBox *pText = &m_oText;
-    pText->SetScale(m_oStyle.m_fUnk0C);
-    pText->SetLayoutWidth(m_oStyle.m_fUnk24);
+    pText->SetScale(m_oStyle.m_fScale);
+    pText->SetLayoutWidth(m_oStyle.m_fWidth);
     pText->m_iUnk3C = m_bEnabled == 1 ? m_oStyle.m_uiUnk18 : m_oStyle.m_uiUnk1C;
     m_iUnkBC = 0;
     m_iUnkC0 = 0;
@@ -171,12 +171,12 @@ TFLOAT AGUIMenuButton::Unk18()
 void AGUIMenuButton::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oText.GetDimensions(a_rfWidth, a_rfHeight);
-    a_rfWidth *= m_oStyle.m_fUnk10;
+    a_rfWidth *= m_oStyle.m_fSelectedScale;
 }
 
 void AGUIMenuButton::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oText.SetLayoutWidth(a_fWidth * m_oStyle.m_fUnk10);
+    m_oText.SetLayoutWidth(a_fWidth * m_oStyle.m_fSelectedScale);
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 

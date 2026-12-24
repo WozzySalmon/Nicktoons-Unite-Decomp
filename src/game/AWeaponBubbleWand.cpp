@@ -54,7 +54,7 @@ void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
     TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
     vForward.Normalise();
     vForward.w = 1.0f;
-    vForward.Multiply(AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk50);
+    vForward.Multiply(AGameplayData::ms_pSingleton->m_pWeapons->m_fBubbleSpeed);
     TVector4 vPosition = oMatrix.GetTranslation() + vForward;
     vPosition.w = 1.0f;
     TVector4 vGround = vPosition;
@@ -137,11 +137,11 @@ void AWeaponBubbleWand::SetWandMatrix(const TMatrix44 &a_rcTransform)
 
 TBOOL AWeaponBubbleWand::IsBlocked(TVector4 &a_rOut)
 {
-    a_rOut.w = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk54;
+    a_rOut.w = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk54;
     TVector4 oNegY = TVector4::VEC_NEGY;
     return ACollisionManager2::ms_pSingleton->CollideSphere(
         &a_rOut,
-        &AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk54,
+        &AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk54,
         &oNegY,
         static_cast<ANTWorldEntity *>(m_pEntity)->m_pUnk20,
         TNULL, 0, 0xC1, 0x27) != TNULL;

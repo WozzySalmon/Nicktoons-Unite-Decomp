@@ -83,8 +83,8 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
             }
         }
 
-        if ((TUINT)(pResult->m_iUnk3C - 1) <= 1) {
-            TObject &rObject = *pResult->m_pUnk34;
+        if ((TUINT)(pResult->m_iOwnerKind - 1) <= 1) {
+            TObject &rObject = *pResult->m_pOwner;
             ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x22, &vHit);
         }
@@ -133,12 +133,12 @@ void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
 
 inline TBOOL TUnk8008C780Obj::HitNonSolidObject(ACollisionObject *a_pHit)
 {
-    if (a_pHit->m_pUnk34->IsA(&APropTrigger::ms_oClass)) {
-        TObject &rObject = *a_pHit->m_pUnk34;
+    if (a_pHit->m_pOwner->IsA(&APropTrigger::ms_oClass)) {
+        TObject &rObject = *a_pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         rEntity.OnTouched(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
-    } else if (a_pHit->m_pUnk34->IsA(&APropWater::ms_oClass)) {
-        TObject &rObject = *a_pHit->m_pUnk34;
+    } else if (a_pHit->m_pOwner->IsA(&APropWater::ms_oClass)) {
+        TObject &rObject = *a_pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         rEntity.OnTouched(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
     }

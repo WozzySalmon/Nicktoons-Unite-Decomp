@@ -77,7 +77,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
                 ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
                 AEnemyInRangeCallback oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
                 TUINT32 uiCount;
-                AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnkA0,
+                AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnkA0,
                         &uiCount, &oFilter, 0, 0x1F4, 0);
                 ANTWorldEntity *pBest = TNULL;
                 TFLOAT fBest = lbl_801984EC;
@@ -141,7 +141,7 @@ void AWeaponShrinkGun::GetMaxTargets()
     TINT iValue = 5;
     if (bValue)
         iValue = 4;
-    TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)AGameplayData::ms_pSingleton->m_pUnk08;
+    TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)AGameplayData::ms_pSingleton->m_pWeapons;
     AShockwaveManager::ms_pSingleton->StartShockwave(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
                 0, pArg08->m_fUnk90, 16.0f, -90.0f, 0.35f);
     GetShotCost(TTRUE, TTRUE);

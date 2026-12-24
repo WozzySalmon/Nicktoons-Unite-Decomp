@@ -91,7 +91,7 @@ APhaseSoldier::APhaseSoldier()
     ResetComponents();
 
     AAIPathFinder *pPath = FindComponent<AAIPathFinder>();
-    pPath->m_iUnk1C = 4;
+    pPath->m_iMoveMask = 4;
 
     AGndMotorComponent *pMotor = FindComponent<AGndMotorComponent>();
     pMotor->SetGroundFriction(1.0f);
@@ -332,7 +332,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         ANTCharEntity *pChar = this;
         pChar->m_iUnk164 = 3;
         ShowPhased(1);
-        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_pUnk20->m_iFlags = 0x10;
         pChar->m_iUnk24 = 0x50;
         SetPhasedOut(1);
         break;
@@ -341,7 +341,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         ANTCharEntity *pChar = this;
         pChar->m_iUnk164 = 1;
         ShowPhased(0);
-        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 8;
         SetPhasedOut(0);
         break;

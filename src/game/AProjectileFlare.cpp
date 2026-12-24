@@ -261,8 +261,8 @@ TFLOAT AProjectileFlare::GetShadowHeight()
 inline TBOOL TUnk7F1808E0::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
-    if (a_pHit->m_pUnk34->GetClass()->IsA(pTriggerClass)) {
-        TObject &rObject = *a_pHit->m_pUnk34;
+    if (a_pHit->m_pOwner->GetClass()->IsA(pTriggerClass)) {
+        TObject &rObject = *a_pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         rEntity.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
     }

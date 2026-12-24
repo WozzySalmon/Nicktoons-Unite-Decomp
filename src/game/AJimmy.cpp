@@ -311,7 +311,7 @@ void AJimmy::UpdateJumpStates(TFLOAT a_fDeltaTime)
 TBOOL AJimmy::SetWeapon(TINT a_iState)
 {
     if (a_iState == 1)
-        m_fUnk564 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk8C + 5.0f;
+        m_fUnk564 = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkGunCharge + 5.0f;
     else
         m_fUnk564 = 0.0f;
     ClearQueuedVoice();
@@ -597,7 +597,7 @@ void AJimmy::OnWeaponCharged()
         m_pUnk54C->m_iUnk10 = 1;
         break;
     case 1:
-        m_fUnk55C = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk8C;
+        m_fUnk55C = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkGunCharge;
         m_pAnimD0->PlayAnimation(g_strShrinkerCharged.m_oString);
         if (m_iUnk558 == 2)
             StartGear();
@@ -1189,12 +1189,12 @@ void AJimmy::UpdateAttackButton(TINT a_iUnk)
 void AJimmy::UpdateScale(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity::UpdateScale(a_fDeltaTime);
-    m_pUnk548->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
-    m_pUnk54C->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
-    m_pUnk54C->m_pUnk18->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
-    m_pUnk550->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
-    m_pUnk554->m_pUnk30->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
-    m_pUnk554->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    m_pUnk548->GetModel()->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    m_pUnk54C->GetModel()->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    m_pUnk54C->m_pUnk18->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    m_pUnk550->GetModel()->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    m_pUnk554->m_pUnk30->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    m_pUnk554->GetModel()->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }
 
 void AJimmy::OnKilledEnemy()
@@ -1204,7 +1204,7 @@ void AJimmy::OnKilledEnemy()
 
 TFLOAT AJimmy::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk170;
+    return AGameplayData::ms_pSingleton->m_pUnk34->m_fJimmyEffectHeight;
 }
 
 void AJimmy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
@@ -1313,8 +1313,8 @@ void AJimmy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
         APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk20;
         TFLOAT fX = pInner->m_fUnk4C;
         TFLOAT fY = pInner->m_fUnk50;
-        TFLOAT fZ = pInner->m_afUnk54[0];
-        TFLOAT fW = pInner->m_afUnk54[1];
+        TFLOAT fZ = pInner->m_afVortexSpins[0];
+        TFLOAT fW = pInner->m_afVortexSpins[1];
         static TJimmyColour s_oColour = { fX, fY, fZ, fW };
         a_rOut = *(const TVector4 *)&s_oColour;
         return;

@@ -132,17 +132,17 @@ TSTRIPPED void Unk80056B5CStripped(TFLOAT *a_pfOut)
 ADanny::ADanny()
     : APlayerEntity(3, lbl_80195920 != 0 ? lbl_80196F10 : lbl_80196F0C)
     , m_iUnk540(0)
-    , m_iUnk544(-1)
-    , m_iUnk548(-1)
-    , m_iUnk54C(-1)
-    , m_iUnk550(-1)
+    , m_iRightHandBone(-1)
+    , m_iLeftHandBone(-1)
+    , m_iOverlayHandBone(-1)
+    , m_iHeadBone(-1)
     , m_iUnk560(0)
     , m_iUnk564(0)
     , m_iUnk568(0)
     , m_iUnk56C(0)
     , m_iUnk570(0)
     , m_fUnk574(0.0f)
-    , m_pUnk578(TNULL)
+    , m_pSpecialTarget(TNULL)
     , m_fUnk57C(0.0f)
     , m_iUnk580(0)
     , m_pUnk584(TNULL)
@@ -171,10 +171,10 @@ ADanny::ADanny()
     m_pUnk584 = new AMissileEffect(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk3B4 = new ADizzyStars(this, -0.4f);
     m_pUnk3A8 = new AShieldDanny(this);
-    m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
-    m_iUnk548 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_l_locator"));
-    m_iUnk54C = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator01"));
-    m_iUnk550 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
+    m_iRightHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iLeftHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_l_locator"));
+    m_iOverlayHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator01"));
+    m_iHeadBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
     m_iUnk588 = 0;
     ADanny::SetWeapon(0);
     m_iUnk588 = 1;
@@ -247,12 +247,12 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
         TVector4 vLeft;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk544, oMatrix);
+            oModel->GetBoneMatrix(m_iRightHandBone, oMatrix);
         }
         oMatrix.GetTranslation(vRight);
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk548, oMatrix);
+            oModel->GetBoneMatrix(m_iLeftHandBone, oMatrix);
         }
         oMatrix.GetTranslation(vLeft);
         m_pUnk554->MoveFistEffects(vRight, vLeft);
@@ -274,31 +274,31 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
         break;
     }
 
-    if (GetState() == 0x13 && m_pUnk578 != TNULL) {
+    if (GetState() == 0x13 && m_pSpecialTarget != TNULL) {
         // Overshadowing: Danny flies into the enemy at m_pUnk578.
         m_fUnk57C += a_fDeltaTime;
         if (m_fUnk57C >= lbl_80198190)
             ShowPhased(1);
         if (m_iUnk580 == 1) {
-            if (m_fUnk57C > 3.0f || m_pUnk578->IsDead() == 1) {
-                m_pUnk578 = TNULL;
+            if (m_fUnk57C > 3.0f || m_pSpecialTarget->IsDead() == 1) {
+                m_pSpecialTarget = TNULL;
                 m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
                 SetState(2, -1.0f);
                 FindComponent<APlayerInputComponent>()->SetUnk10(1);
-            } else if (!(TVector4::DistanceXZ(m_vTranslation, m_pUnk578->m_vTranslation) >=
-                         m_fUnk80 + m_pUnk578->m_fUnk80)) {
+            } else if (!(TVector4::DistanceXZ(m_vTranslation, m_pSpecialTarget->m_vTranslation) >=
+                         m_fUnk80 + m_pSpecialTarget->m_fUnk80)) {
                 FindComponent<APlayerInputComponent>()->SetUnk10(1);
-                TINT iResult = TryPossess(m_pUnk578);
-                m_pUnk578 = TNULL;
+                TINT iResult = TryPossess(m_pSpecialTarget);
+                m_pSpecialTarget = TNULL;
                 m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
                 if (iResult == 0)
                     SetState(2, -1.0f);
             } else {
-                TVector4 vDirection = m_pUnk578->m_vTranslation - m_vTranslation;
+                TVector4 vDirection = m_pSpecialTarget->m_vTranslation - m_vTranslation;
                 TFLOAT fDistance = vDirection.NormaliseXZ();
                 SetState(1, -1.0f);
                 m_oComponents.m_pMotor->SetStick(TVector2(vDirection.x, vDirection.z) * 40.0f, a_fDeltaTime);
-                TFLOAT fScale = fDistance * 0.5f / (m_fUnk80 + m_pUnk578->m_fUnk80);
+                TFLOAT fScale = fDistance * 0.5f / (m_fUnk80 + m_pSpecialTarget->m_fUnk80);
                 TMath::Clip(fScale, 0.0f, 1.0f);
                 m_pAnimD0->GetModelRef()->SetOpacity(fScale);
             }
@@ -339,19 +339,19 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             TVector4 vFist;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->GetBoneMatrix(m_iUnk54C, oMatrix);
+                oModel->GetBoneMatrix(m_iOverlayHandBone, oMatrix);
             }
             oMatrix.GetTranslation(vFist);
             TVector4 vRight;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->GetBoneMatrix(m_iUnk544, oMatrix);
+                oModel->GetBoneMatrix(m_iRightHandBone, oMatrix);
             }
             oMatrix.GetTranslation(vRight);
             TVector4 vLeft;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->GetBoneMatrix(m_iUnk548, oMatrix);
+                oModel->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             }
             oMatrix.GetTranslation(vLeft);
             m_pUnk554->MoveFistEffectsFrom(vFist, vRight, vLeft);
@@ -564,12 +564,12 @@ void ADanny::PlayChargeAnimation()
         TVector4 vLeft;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk544, oMatrix);
+            oModel->GetBoneMatrix(m_iRightHandBone, oMatrix);
         }
         oMatrix.GetTranslation(vRight);
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk548, oMatrix);
+            oModel->GetBoneMatrix(m_iLeftHandBone, oMatrix);
         }
         oMatrix.GetTranslation(vLeft);
         m_pUnk554->StartFistEffects(vRight, vLeft);
@@ -976,10 +976,10 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         return;
 
     if (GetState() == 0x13) {
-        if (m_pUnk578 != TNULL)
+        if (m_pSpecialTarget != TNULL)
             return;
         ShowPhased(0);
-        m_pUnk20->m_iUnk38 = lbl_80197CF8;
+        m_pUnk20->m_iFlags = lbl_80197CF8;
         m_iUnk24 = lbl_80197CFC | 8;
         SetPhasedOut(0);
         m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
@@ -989,11 +989,11 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
 
     if (a_iState == 0x13) {
         FindComponent<APlayerInputComponent>()->SetUnk10(0);
-        m_pUnk20->m_iUnk38 = 0x10;
+        m_pUnk20->m_iFlags = 0x10;
         m_iUnk24 = 0x50;
         SetPhasedOut(1);
         m_oComponents.m_pMotor->SetMaxSpeed(lbl_801959F0);
-        TVector4 vDirection = m_pUnk578->m_vTranslation - m_vTranslation;
+        TVector4 vDirection = m_pSpecialTarget->m_vTranslation - m_vTranslation;
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->StopImmediate();
         FindComponent<AGndMotorComponent>()->SetSkiddingDisabled(1);
@@ -1089,7 +1089,7 @@ TINT ADanny::GetTouchAttack(TINT a_iMode)
 
 TFLOAT ADanny::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk178;
+    return AGameplayData::ms_pSingleton->m_pUnk34->m_fDannyEffectHeight;
 }
 
 void ADanny::OnKilledEnemy() {}
@@ -1151,7 +1151,7 @@ void ADanny::UseSpecial(TINT a_iUnk)
     }
     if (TVector4::Distance(m_vTranslation, pClosest->m_vTranslation) > m_fUnk80 + pClosest->m_fUnk80 + 0.75f)
         return;
-    m_pUnk578 = pClosest;
+    m_pSpecialTarget = pClosest;
     SetState(0x13, -1.0f);
 }
 
@@ -1159,7 +1159,7 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0 && m_pUnk44C != TNULL) {
         // Let go of the possessed entity: put Danny back beside it.
-        m_pUnk20->m_iUnk38 = lbl_80197CFC;
+        m_pUnk20->m_iFlags = lbl_80197CFC;
         {
             ANTCharEntity *pPossessed = m_pUnk44C;
             const TVector4 &rPosition = pPossessed->m_vTranslation;
@@ -1188,8 +1188,8 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         SetHumanControlled(IsPlayerControlled());
     }
 
-    if (m_pUnk578 != TNULL) {
-        m_pUnk578 = TNULL;
+    if (m_pSpecialTarget != TNULL) {
+        m_pSpecialTarget = TNULL;
         m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
         FindComponent<APlayerInputComponent>()->SetUnk10(1);
     }

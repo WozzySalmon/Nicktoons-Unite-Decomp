@@ -17,7 +17,7 @@ public:
         TFLOAT m_fUnk08;
         TINT m_iUnk08;
     };
-    TFLOAT m_fUnk0C;       // 0xC: the escort distance threshold
+    TFLOAT m_fEscortDistance;       // 0xC: the escort distance threshold
     TFLOAT m_fUnk10;       // 0x10
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
@@ -34,20 +34,20 @@ public:
     TFLOAT m_fUnk38;       // 0x38: scales AProjectileAirBlast's cone direction
     TFLOAT m_fUnk3C;       // 0x3C: divides the air-blast grenade's scale step
     TFLOAT m_fUnk40;       // 0x40: its acceleration
-    TFLOAT m_fUnk44;       // 0x44: AWeaponQuarterBackGear passes it to motor slot 20
-    TFLOAT m_fUnk48;       // 0x48: AWeaponQuarterBackGear's attack duration
+    TFLOAT m_fGearTraction;       // 0x44: AWeaponQuarterBackGear passes it to motor slot 20
+    TFLOAT m_fGearAttackTime;       // 0x48: AWeaponQuarterBackGear's attack duration
     TFLOAT m_fUnk4C;       // 0x4C: its life after a hit
     TFLOAT m_fUnk50;       // 0x50: its initial effect scale
-    TFLOAT m_afUnk54[2];   // 0x54: the vortex models' rotation speeds
+    TFLOAT m_afVortexSpins[2];   // 0x54: the vortex models' rotation speeds
     TFLOAT m_fUnk5C;       // 0x5C: bounds the vortex's first keyframed value
     TFLOAT m_fUnk60;       // 0x60
     union {                // 0x64: subtracted from the vortex effect's y;
-        TFLOAT m_fUnk64;   // ALivesManager reads it as an int (the lives)
+        TFLOAT m_fLives;   // ALivesManager reads it as an int (the lives)
         TINT m_iUnk64;
     };
     TFLOAT m_fUnk68;       // 0x68
-    TFLOAT m_fUnk6C;       // 0x6C: AWeaponStarFlinger's projectile speed
-    TFLOAT m_fUnk70;       // 0x70: its second projectile's spin
+    TFLOAT m_fStarSpeed;       // 0x6C: AWeaponStarFlinger's projectile speed
+    TFLOAT m_fStarSpin;       // 0x70: its second projectile's spin
     TFLOAT m_fUnk74;       // 0x74: AProjectilePocketPoofer divides its time step by this
     TFLOAT m_fUnk78;       // 0x78: the freeze ray's wide-beam speed
     TFLOAT m_fUnk7C;       // 0x7C: the freeze ray's narrow-beam speed
@@ -57,7 +57,7 @@ public:
     TFLOAT m_fUnk8C;       // 0x8C: the glow model's velocity
     TFLOAT m_fUnk90;       // 0x90
     TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
-    TFLOAT m_fUnk98;       // 0x98: AProjectileDoodleBob's maximum turn angle
+    TFLOAT m_fDoodleTurnAngle;       // 0x98: AProjectileDoodleBob's maximum turn angle
     TFLOAT m_fUnk9C;       // 0x9C: AGiantClamBehaviour's bearing limit
     TFLOAT m_fUnkA0;       // 0xA0: AGiantClamBehaviour's search cone
     TFLOAT m_fUnkA4;       // 0xA4
@@ -76,15 +76,15 @@ public:
     TFLOAT m_fUnkCC;       // 0xCC: the second lower bound
     TFLOAT m_fUnkD0;       // 0xD0: the first upper bound
     TFLOAT m_fUnkD4;       // 0xD4: the second upper bound
-    TFLOAT m_fUnkD8;       // 0xD8: AProjectileCleft's enemy collision distance
+    TFLOAT m_fCleftHitDistance;       // 0xD8: AProjectileCleft's enemy collision distance
     TUINT8 m_aUnkDC[4];    // 0xDC
     TFLOAT m_fUnkE0;       // 0xE0: the bounds of its random projectile lifetime
     TFLOAT m_fUnkE4;       // 0xE4
-    TFLOAT m_fUnkE8;       // 0xE8: AWeaponCleftBoyWonder's shot speed
+    TFLOAT m_fCleftShotSpeed;       // 0xE8: AWeaponCleftBoyWonder's shot speed
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
-    TFLOAT m_fUnkF4;       // 0xF4: AWeaponCleftBoyWonder's shot height
-    TFLOAT m_fUnkF8;       // 0xF8: its ground search distance
+    TFLOAT m_fCleftShotHeight;       // 0xF4: AWeaponCleftBoyWonder's shot height
+    TFLOAT m_fCleftGroundDistance;       // 0xF8: its ground search distance
     TFLOAT m_fUnkFC;       // 0xFC: the shot's height above the ground
     TFLOAT m_fUnk100;      // 0x100
     TFLOAT m_fUnk104;      // 0x104
@@ -103,15 +103,15 @@ public:
     union { TUINT8 m_aUnk138[4]; TFLOAT m_fUnk138; }; // 0x138..0x13B
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
-    TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
+    TFLOAT m_fGhostFistSpeed;      // 0x154: the ghost fist's speed when flag 4 is set
     TUINT8 m_aUnk158[0x15C - 0x158]; // 0x158..0x15B
-    TFLOAT m_afUnk15C[2];  // 0x15C: AWeaponGhostWail's starting values (negated)
-    TFLOAT m_afUnk164[2];  // 0x164: AWeaponGhostWail's firing intervals
+    TFLOAT m_afWailDelays[2];  // 0x15C: AWeaponGhostWail's starting values (negated)
+    TFLOAT m_afWailIntervals[2];  // 0x164: AWeaponGhostWail's firing intervals
     TUINT8 m_aUnk16C[0x170 - 0x16C]; // 0x16C..0x16F
-    TFLOAT m_fUnk170;      // 0x170: AJimmy's slot 158 (fn_7F0997C4) returns it
-    TFLOAT m_fUnk174;      // 0x174: ATimmy's slot 158 reads it
-    TFLOAT m_fUnk178;      // 0x178: Danny's slot 158
-    TFLOAT m_fUnk17C;      // 0x17C: ABob's slot 158 reads it through the singleton
+    TFLOAT m_fJimmyEffectHeight;      // 0x170: AJimmy's slot 158 (fn_7F0997C4) returns it
+    TFLOAT m_fTimmyEffectHeight;      // 0x174: ATimmy's slot 158 reads it
+    TFLOAT m_fDannyEffectHeight;      // 0x178: Danny's slot 158
+    TFLOAT m_fBobEffectHeight;      // 0x17C: ABob's slot 158 reads it through the singleton
     TFLOAT m_fUnk180;      // 0x180: phase-soldier charge timing (read by APhaseSoldierSummon)
     TFLOAT m_fUnk184;      // 0x184
     TFLOAT m_fUnk188;      // 0x188
@@ -123,15 +123,15 @@ public:
 class TUnk8019599CEntry {
 public:
     union {                // 0x0: APickup2 scales its acceleration by this;
-        TFLOAT m_fUnk00;   // AJimmy's constructor copies it as an int
+        TFLOAT m_fJimmyHealth;   // AJimmy's constructor copies it as an int
         TINT m_iUnk00;
     };
     union {                // 0x4: its square is the players' search radius;
-        TFLOAT m_fUnk04;   // ADanny's constructor copies it as an int
+        TFLOAT m_fDannyHealth;   // ADanny's constructor copies it as an int
         TINT m_iUnk04;
     };
     union {                // 0x8: APickupSolid's fn_7F147E90 copies it;
-        TFLOAT m_fUnk08;   // ATimmy's constructor copies it as an int
+        TFLOAT m_fTimmyHealth;   // ATimmy's constructor copies it as an int
         TINT m_iUnk08;
     };
     TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
@@ -150,32 +150,32 @@ public:
     TFLOAT m_fUnk1C;       // 0x1C: AWeaponDoodleBob reads these three
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24
-    TFLOAT m_fUnk28;       // 0x28: AProjectileDoodleBob's bounce timer
-    TFLOAT m_fUnk2C;       // 0x2C: its falling acceleration
-    TFLOAT m_fUnk30;       // 0x30: its forward impulse
-    TFLOAT m_fUnk34;       // 0x34: its random spread
-    TFLOAT m_fUnk38;       // 0x38: its maximum switch angle
-    TFLOAT m_fUnk3C;       // 0x3C: its switch search radius
-    TFLOAT m_fUnk40;       // 0x40: its bounce impulse
+    TFLOAT m_fDoodleBounceTime;       // 0x28: AProjectileDoodleBob's bounce timer
+    TFLOAT m_fDoodleGravity;       // 0x2C: its falling acceleration
+    TFLOAT m_fDoodleImpulse;       // 0x30: its forward impulse
+    TFLOAT m_fDoodleSpread;       // 0x34: its random spread
+    TFLOAT m_fDoodleSwitchAngle;       // 0x38: its maximum switch angle
+    TFLOAT m_fDoodleSwitchRadius;       // 0x3C: its switch search radius
+    TFLOAT m_fDoodleBounceImpulse;       // 0x40: its bounce impulse
     TFLOAT m_fUnk44;       // 0x44: the scale APropEndLevel uses when the flag is set
     TUINT8 m_aUnk48[0x4];  // 0x48..0x4B
-    TFLOAT m_fUnk4C;       // 0x4C: the bomb's pickup timer
-    TFLOAT m_fUnk50;       // 0x50: AWeaponBubbleWand's bubble speed
+    TFLOAT m_fBombPickupTime;       // 0x4C: the bomb's pickup timer
+    TFLOAT m_fBubbleSpeed;       // 0x50: AWeaponBubbleWand's bubble speed
     TFLOAT m_fUnk54;       // 0x54: AWeaponBubbleWand reads it
-    TFLOAT m_fUnk58;       // 0x58: the bomb's search radius
-    TFLOAT m_fUnk5C;       // 0x5C: its radius when thrown
+    TFLOAT m_fBombSearchRadius;       // 0x58: the bomb's search radius
+    TFLOAT m_fBombThrownRadius;       // 0x5C: its radius when thrown
     TFLOAT m_fUnk60;       // 0x60: the plankton search radius
-    TFLOAT m_fUnk64;       // 0x64: ATimmy's remedy-box delay
+    TFLOAT m_fRemedyDelay;       // 0x64: ATimmy's remedy-box delay
     TUINT8 m_aUnk68[0x4];  // 0x68..0x6B
     TINT m_iUnk6C;         // 0x6C: AWeaponRemedy reads these three
     TINT m_iUnk70;         // 0x70
     TINT m_iUnk74;         // 0x74
-    TFLOAT m_fUnk78;       // 0x78: AWeaponFoamGloves' glove effect speed
+    TFLOAT m_fGloveEffectSpeed;       // 0x78: AWeaponFoamGloves' glove effect speed
     TFLOAT m_fUnk7C;       // 0x7C
     TFLOAT m_fUnk80;       // 0x80: AEnemy's slot-33 scale times (attack kind 4)
     TFLOAT m_fUnk84;       // 0x84: (attack kind 5)
-    TFLOAT m_fUnk88;       // 0x88: the scale AEnemy shrinks to
-    TFLOAT m_fUnk8C;       // 0x8C: AJimmy's shrink-gun charge time
+    TFLOAT m_fShrinkScale;       // 0x88: the scale AEnemy shrinks to
+    TFLOAT m_fShrinkGunCharge;       // 0x8C: AJimmy's shrink-gun charge time
     TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
     TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it
@@ -200,8 +200,8 @@ public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
     // 0x4: a table of ints: GetAttackDamage reads a hit's damage from it, and
     // AEnemy scales the damage by its first word (a percentage).
-    TINT *m_piUnk04;
-    TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
+    TINT *m_piAttackDamage;
+    TUnk8019599CEntry *m_pWeapons; // 0x8: AJimmyBehaviour's slot 25 reads it
     APlayerData *m_pUnk0C; // 0xC: ABob copies the pointer into its 0x17C
     TUINT8 m_aUnk10[0x4];        // 0x10..0x13
     APlayerData *m_pUnk14; // 0x14: APlankton's slot 180 divides its 0x0 by m_pUnk18's
@@ -218,7 +218,7 @@ public:
     APlayerData *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4
     APlayerData *m_pUnk34; // 0x34
     TUnk8019599CObject38 *m_pUnk38; // 0x38
-    APlayerData *m_pUnk3C; // 0x3C: AZombieBase's stun times (0x4..0x30)
+    APlayerData *m_pStunTimes; // 0x3C: AZombieBase's stun times (0x4..0x30)
     APlayerData *m_pUnk40; // 0x40: AGiantClamBehaviour's slot 29 reads its 0x4
     APlayerData *m_pUnk44; // 0x44: AGiantClamBehaviour's slot 14 reads its 0x4
     APlayerData *m_pUnk48; // 0x48

@@ -19,7 +19,7 @@ const AGUIFrameStyle g_oDebugButtonStyle = {
 ADebugButton::ADebugButton(const void *a_pStyle, void *a_pFont)
     : AGUIFrame(-1, 0x77000000, 0, 0, (const TCHAR **)a_pStyle), m_pText(TNULL), m_pfnCallback(TNULL), m_pUserData(TNULL), m_pFont(a_pFont)
 {
-    m_bUnkD0 = 0;
+    m_bClicked = 0;
     m_bPressed = 0;
     m_bUnkD4 = 1;
     m_pText = new T2GUITextBox();
@@ -78,13 +78,13 @@ void ADebugButton::Tick(TFLOAT a_fDeltaTime)
     vPoint.Set(fX, fY);
     m_bPressed = IsPointInside(&vPoint.x);
     if (m_bUnkD4) {
-        switch (m_bUnkD0) {
+        switch (m_bClicked) {
         case 0:
             if (m_bPressed) {
                 TInputDeviceMouse *pMouse = (TInputDeviceMouse *)TInputInterface::GetSingleton()->GetDeviceByIndex(
                     &TInputDeviceMouse::ms_oClass, 0);
                 if (pMouse && pMouse->IsDown(TInputDeviceMouse::BUTTON_1)) {
-                    m_bUnkD0 = 1;
+                    m_bClicked = 1;
                     if (m_pfnCallback)
                         m_pfnCallback(this, m_pUserData);
                 }
@@ -94,7 +94,7 @@ void ADebugButton::Tick(TFLOAT a_fDeltaTime)
             TInputDeviceMouse *pMouse = (TInputDeviceMouse *)TInputInterface::GetSingleton()->GetDeviceByIndex(
                 &TInputDeviceMouse::ms_oClass, 0);
             if (pMouse && !pMouse->IsDown(TInputDeviceMouse::BUTTON_1))
-                m_bUnkD0 = 0;
+                m_bClicked = 0;
             break;
         }
         }

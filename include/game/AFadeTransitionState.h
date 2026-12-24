@@ -32,8 +32,8 @@ public:
     // with this alpha, from 0 to 1.
     void SetFadeAlpha(TFLOAT a_fAlpha);
 
-    TINT m_iUnk58;   // 0x58: the state number
-    TFLOAT m_fUnk5C; // 0x5C: the time in this state
+    TINT m_iStep;   // 0x58: the state number
+    TFLOAT m_fStepTime; // 0x5C: the time in this state
     TINT m_iUnk60;   // 0x60
 };
 

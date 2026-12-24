@@ -223,8 +223,8 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     switch (a_iDoodad) {
     case 0xF: {
         if (m_iUnk68 == 1) {
-            m_vUnk70 = ((ACameraView *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk30;
-            m_vUnk80 = ((ACameraView *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk10;
+            m_vUnk70 = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecUnk30;
+            m_vUnk80 = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecUnk10;
             m_vUnk70.y = 0.0f;
             m_vUnk80.y = 0.0f;
             m_vUnk70.Normalize();

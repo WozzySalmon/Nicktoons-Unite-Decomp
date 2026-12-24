@@ -26,13 +26,13 @@ TDEFINE_CLASS(ACrystal, ANTWorldEntityStaticMesh, 0x10000, 16);
 ACrystal::ACrystal()
     : m_oUnk100(0.0f), m_oUnk144(1.0f)
 {
-    m_iUnk188 = 0;
+    m_iActive = 0;
 }
 
 ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
     : m_oUnk100(a_fUnk1), m_oUnk144(a_fUnk2)
 {
-    m_iUnk188 = 0;
+    m_iActive = 0;
 }
 
 // Slot 72: loads the model named a_rModelName into the crystal's mesh.
@@ -54,17 +54,17 @@ void ACrystal::StartGrowing()
     SetVisible(1);
     m_oUnk100.Reset();
     m_oUnk144.Reset();
-    m_iUnk188 = 1;
+    m_iActive = 1;
 }
 
 void ACrystal::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk188) {
+    if (m_iActive) {
         AKeyframedValue *pUnk144 = &m_oUnk144;
         pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
-            m_iUnk188 = 0;
+            m_iActive = 0;
             SetVisible(0);
         } else {
             AKeyframedValue *pUnk100 = &m_oUnk100;

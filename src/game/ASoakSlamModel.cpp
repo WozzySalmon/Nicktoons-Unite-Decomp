@@ -82,5 +82,5 @@ void ASoakSlamModel::Update(TFLOAT a_fTime)
     else
         fScale = m_fScaleMiddle + (m_fScaleEnd - m_fScaleMiddle) * ((a_fTime - m_fFadeOutStart) / (m_fEnd - m_fFadeOutStart));
     fScale *= m_fScale;
-    m_oModel->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+    m_oModel->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
 }

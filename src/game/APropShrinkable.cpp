@@ -162,13 +162,13 @@ void APropShrinkable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APropShrinkable::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     AWorldPropStatic::SetMatrix(a_rcTransform);
-    m_pFilter->m_vUnk10 = m_vTranslation;
+    m_pFilter->m_vCentre = m_vTranslation;
 }
 
 void APropShrinkable::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropStatic::SetPosition(a_rcPosition);
-    m_pFilter->m_vUnk10 = m_vTranslation;
+    m_pFilter->m_vCentre = m_vTranslation;
 }
 
 TBOOL APropShrinkable::HasRoomToGrow()

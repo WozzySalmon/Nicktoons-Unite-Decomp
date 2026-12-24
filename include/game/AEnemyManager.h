@@ -70,8 +70,8 @@ public:
     TINT GetNumOut(TINT a_iId);
 
 
-    T2DList<AEnemyManagerNode> m_aoUnk04[27]; // 0x04: enemies waiting, for each type
-    T2DList<AEnemyManagerNode> m_aoUnkDC[27]; // 0xDC: enemies out in the level
+    T2DList<AEnemyManagerNode> m_aoWaiting[27]; // 0x04: enemies waiting, for each type
+    T2DList<AEnemyManagerNode> m_aoOut[27]; // 0xDC: enemies out in the level
     TINT m_iUnk1B4;                      // 0x1B4
 };
 

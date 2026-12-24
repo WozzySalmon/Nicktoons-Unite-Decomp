@@ -48,7 +48,7 @@ void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
 
 void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk188) {
+    if (m_iActive) {
         AKeyframedValue *pUnk144 = &m_oUnk144;
         AKeyframedValue *pUnk100 = &m_oUnk100;
 
@@ -58,7 +58,7 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
         pUnk100->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk100->m_fUnk38;
         if (fValue <= 0.0f) {
-            m_iUnk188 = 0;
+            m_iActive = 0;
             SetVisible(0);
         } else {
             m_oUnkD0.m_vUnk10.Set(fValue, 1.0f, 1.0f, 1.0f);

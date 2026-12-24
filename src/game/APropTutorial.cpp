@@ -205,7 +205,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(szLocale, "Locale");
     m_iUnk174 = ALocaleEnumMap::ms_pSingleton->FindName(szLocale);
 
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
 
     m_pAnimD0->GetModelRef()->SetBlendModeByClass();
 }

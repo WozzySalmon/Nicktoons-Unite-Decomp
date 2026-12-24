@@ -26,8 +26,8 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::ProcessParams(a_pProperties);
 
-    if (m_pUnk20->m_iUnk38 != 0)
-        m_pUnk20->m_iUnk38 |= 0x10;
+    if (m_pUnk20->m_iFlags != 0)
+        m_pUnk20->m_iFlags |= 0x10;
 
     TFLOAT fMin;
     TFLOAT fMax;

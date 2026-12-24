@@ -69,7 +69,7 @@ TBOOL AModelViewState::OnUpdate(TFLOAT a_fDeltaTime)
 
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, 1, -0xB1, 0x27);
-    if (pResult && pResult->m_iUnk3C == 0) {
+    if (pResult && pResult->m_iOwnerKind == 0) {
         TVector4 vHit = vStart + vDirection * fDistance;
     }
     return AGameState::OnUpdate(a_fDeltaTime);

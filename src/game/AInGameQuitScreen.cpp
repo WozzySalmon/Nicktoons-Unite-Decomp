@@ -89,25 +89,25 @@ void AInGameQuitScreen::Open()
     fY = TMath::Max(fMin, fY);
     m_pMenu->LayOut(0, fMin, fY, AHudData::ms_pSingleton->m_pUnk2C->m_fUnkE4, pColours->m_fUnk164);
     TFLOAT fMenuW, fMenuH;
-    m_pMenu->m_pUnkC->GetDimensions(fMenuW, fMenuH);
+    m_pMenu->m_pHighlightBar->GetDimensions(fMenuW, fMenuH);
     m_pUnk128->SetDimensions(fMenuW * pColours->m_fUnk144, fEntryH);
     pEntry->AddChildHead(m_pUnk128);
-    m_pMenu->m_pUnkC->AddChildTail(m_pUnk124);
+    m_pMenu->m_pHighlightBar->AddChildTail(m_pUnk124);
     T2GUITransform &rRow = m_pUnk124->m_oTransform;
     rRow.SetTranslation(rRow.m_aVectors[2].x, rRow.m_aVectors[2].y + pColours->m_fUnk16C);
     SetMenuMusic(1);
     SetMenuPaused(1);
     m_iUnk118 = 3;
-    T2GUITransform &rMenu = m_pMenu->m_pUnkC->m_oTransform;
+    T2GUITransform &rMenu = m_pMenu->m_pHighlightBar->m_oTransform;
     rMenu.SetTranslation(rMenu.m_aVectors[2].x, rMenu.m_aVectors[2].y + pColours->m_fUnk148);
     m_pMenu->MoveHint(-pColours->m_fUnk15C);
     TUINT32 uiTitle = (TINT)(pColours->m_afUnk150[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk150[1] * 255.0f) << 16 |
                       (TINT)(pColours->m_afUnk150[2] * 255.0f) << 8 | 0xFF;
     m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fUnk160);
-    m_pMenu->m_pUnkC->m_iUnkB0 = 1;
+    m_pMenu->m_pHighlightBar->m_iUnkB0 = 1;
     AInGameMenuScreen::Open();
-    if (m_pMenu->m_pUnk68)
-        m_pMenu->m_pUnk68->SetAttachment(5, 2);
+    if (m_pMenu->m_pHintRow)
+        m_pMenu->m_pHintRow->SetAttachment(5, 2);
 }
 
 void AInGameQuitScreen::Close()

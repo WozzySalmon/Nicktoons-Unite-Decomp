@@ -23,14 +23,14 @@ public:
     // Called for each c_r_hand breakpoint event (the middle argument is the
     // emitter's owner and is not read here).
     void OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint);
-    // Starts/stops the sound held in m_iUnk164.
+    // Starts/stops the sound held in m_iSound.
     void SetSoundPlaying(TINT a_iEnable, TINT a_iSound);
 
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
     static TBOOL HandleAnimationEvents(void *a_pCaller, void *a_pOwner, void *a_pData);
 
     TGenericListener m_oListener; // 0x150
-    TINT m_iUnk164;               // 0x164: the current sound id
+    TINT m_iSound;               // 0x164: the current sound id
     TUINT8 m_aUnk168[8];          // 0x168..0x16F
 };
 

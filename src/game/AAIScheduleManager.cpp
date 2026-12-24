@@ -5,7 +5,7 @@
 AAIScheduleManager::AAIScheduleManager()
 {
     m_iUnk0 = 0;
-    m_pUnk4 = TNULL;
+    m_ppTasks = TNULL;
     m_iUnk8 = -1;
     m_fUnkC = 0.0f;
 }
@@ -31,7 +31,7 @@ void AAIScheduleManager::AdvanceTask()
 
 void AAIScheduleManager::SetScheduleList(const AAITask **a_ppUnk4, TINT a_iUnk8)
 {
-    m_pUnk4 = a_ppUnk4;
+    m_ppTasks = a_ppUnk4;
     m_iUnk8 = a_iUnk8;
     Reset();
 }
@@ -40,6 +40,6 @@ void AAIScheduleManager::SetScheduleList(const AAITask **a_ppUnk4, TINT a_iUnk8)
 // AAIScheduleManager::GetTaskTimeLimit) plus 0.01f.
 void AAIScheduleManager::ExpireTask()
 {
-    TFLOAT fTime = m_pUnk4 != TNULL ? (*m_pUnk4)[m_iUnk0].m_fUnk4 : 0.0f;
+    TFLOAT fTime = m_ppTasks != TNULL ? (*m_ppTasks)[m_iUnk0].m_fUnk4 : 0.0f;
     m_fUnkC = fTime + 0.01f;
 }

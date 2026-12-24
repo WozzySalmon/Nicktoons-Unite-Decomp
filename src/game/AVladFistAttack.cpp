@@ -48,7 +48,7 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
         m_aFists[i]->SetBlendModeByClass();
         m_aFists[i]->SetFXMaterialFlag(1);
         m_aFists[i]->SetUVWrap(0, 0);
-        m_aScales[i].Set(ABossData::ms_pUnk80195B1C->m_pUnk10->m_afUnk10[i], 0.0f);
+        m_aScales[i].Set(ABossData::ms_pUnk80195B1C->m_pUnk10->m_afFistScaleSpeeds[i], 0.0f);
     }
     {
         AModelManager *pManager = lbl_801958A0;
@@ -124,10 +124,10 @@ void AVladFistAttack::Start()
     }
     SetModelsPosition(vPosition);
     ShowModels(1);
-    TFLOAT fScale = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
-    m_oGlow->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+    TFLOAT fScale = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fFistGlowLow;
+    m_oGlow->m_vScale.Set(fScale, fScale, fScale, 1.0f);
     m_fGlowTime = 0.0f;
-    m_fMissileTime = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk24;
+    m_fMissileTime = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fFirstMissileDelay;
 }
 
 void AVladFistAttack::Cancel()
@@ -140,7 +140,7 @@ void AVladFistAttack::Stop()
 {
     if (m_iUnk3C == 1) {
         m_iUnk3C = 0;
-        m_fUnk48 = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkA4;
+        m_fUnk48 = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fDelayAfterFist;
         ShowModels(0);
     }
 }
@@ -158,28 +158,28 @@ void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
     }
     // The glow grows and shrinks once per period.
     m_fGlowTime += a_fDeltaTime;
-    TFLOAT fPeriod = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk20;
+    TFLOAT fPeriod = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fFistPulseTime;
     if (fPeriod <= m_fGlowTime) {
         do
             m_fGlowTime -= fPeriod;
         while (fPeriod <= m_fGlowTime);
     }
     TFLOAT fHalf = fPeriod * 0.5f;
-    TFLOAT fLow = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
-    TFLOAT fHigh = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk1C;
+    TFLOAT fLow = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fFistGlowLow;
+    TFLOAT fHigh = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fFistGlowHigh;
     TFLOAT fScale;
     if (fHalf >= m_fGlowTime)
         fScale = (fHigh - fLow) * (m_fGlowTime / fHalf) + fLow;
     else
         fScale = (fHigh - fLow) * (1.0f - (m_fGlowTime / fHalf - 1.0f)) + fLow;
-    m_oGlow->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+    m_oGlow->m_vScale.Set(fScale, fScale, fScale, 1.0f);
 
     m_fMissileTime -= a_fDeltaTime;
     if (m_fMissileTime > 0.0f)
         return;
 
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-    m_fMissileTime = pRandom->GetFloatMinMax(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk28,
+    m_fMissileTime = pRandom->GetFloatMinMax(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fMissileDelays,
                                              ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk2C);
 
     TVector4 vPosition = m_pOwner->m_vTranslation;
@@ -216,11 +216,11 @@ void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
             vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
             vPosition = vOffset;
         }
-        TVector4 vCamera = ACameraController::ms_pSingleton->m_vUnk1A0;
+        TVector4 vCamera = ACameraController::ms_pSingleton->m_vLookAt;
         vPosition.Add(vCamera);
     } else {
         // In front of the owner.
-        TFLOAT fRangeX = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk30;
+        TFLOAT fRangeX = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fWaterCannonRadius;
         TVector4 vOffset;
         TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
         TUnk80195B1CObject *pValues = ABossData::ms_pUnk80195B1C->m_pUnk10;
@@ -231,7 +231,7 @@ void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
         TMatrix44::TransformVector(vPosition, m_pOwner->GetTransform(), vPosition);
     }
 
-    TVector4 vVelocity = TVector4::VEC_POSY * ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk40;
+    TVector4 vVelocity = TVector4::VEC_POSY * ABossData::ms_pUnk80195B1C->m_pUnk10->m_fFistMissileSpeed;
     AProjectileVladFastAttackMissile *pMissile =
         (AProjectileVladFastAttackMissile *)AProjectileManager::ms_pSingleton->Fire(0x14, vPosition, vVelocity);
     if (pMissile) {

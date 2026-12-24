@@ -81,7 +81,7 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetVector(vDimensions, "AABBDimensions");
     SetHalfSize(vDimensions);
     UpdateRadius();
-    m_pUnk20->m_vUnk20 = vDimensions;
+    m_pUnk20->m_vHalfSize = vDimensions;
     pProperties->GetValue(m_vUnkD0, "RespawnPoint");
     a_pProperties->GetIntAsBool(m_iUnk128, "TriggerOnce");
     a_pProperties->GetFloat(m_fUnk130, "Delay");
@@ -106,8 +106,8 @@ TVector4 APropPlayerTeleport::GetPlayerSpot(TINT a_iIndex) const
 void APropPlayerTeleport::PostCreate()
 {
     TVector4 vDirection = GetCentre();
-    m_pUnk20->m_vUnk10 = vDirection;
-    m_pUnk20->m_vUnk20 = *GetHalfSize();
+    m_pUnk20->m_vCentre = vDirection;
+    m_pUnk20->m_vHalfSize = *GetHalfSize();
 }
 
 void APropPlayerTeleport::AddPlayers()
@@ -175,7 +175,7 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
             pMotor->SetMovementLocked(0);
 
             m_oPlayers.Erase(m_oPlayers.GetIterator(i));
-            ACameraController::ms_pSingleton->m_iUnk178 = 1;
+            ACameraController::ms_pSingleton->m_iTeleported = 1;
         } else {
             i++;
         }

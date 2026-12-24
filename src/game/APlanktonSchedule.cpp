@@ -62,7 +62,7 @@ APlanktonSchedule::APlanktonSchedule() {}
 
 TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0xB2:
     case 0xB3:
@@ -74,14 +74,14 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
     case 0xB9:
     case 0xBA:
     case 0xBB:
-        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk);
     case 0x21:
         // Aim at the behaviour's target, or at the singleton's pick when
         // the enemy behaviour refuses it.
-        if (GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pUnk20->GetSelectedEnemy(), 0))
-            return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
+        if (GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pBehaviour->GetSelectedEnemy(), 0))
+            return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x21);
         GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)APlayerManager::ms_pSingleton->GetFirstControlled(), 0);
-        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x21);
     }
     return AEnemySchedule::StartTask(a_iUnk);
 }
@@ -106,7 +106,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         break;
     case 0x26: {
-        TFLOAT fLimit = m_pUnk18->m_fUnkC;
+        TFLOAT fLimit = m_pManager->m_fUnkC;
         ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
         APlankton &rBoss = static_cast<APlankton &>(rOwner);
         if (fLimit <= rBoss.GetMinionTime())
@@ -117,7 +117,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 0xB8: {
-        TFLOAT fLimit = m_pUnk18->m_fUnkC;
+        TFLOAT fLimit = m_pManager->m_fUnkC;
         if (fLimit <= ((ANTCharEntity *)m_pUnk0C)->GetChargeTime())
             return;
         OnTaskFinished(0xB8, 0);

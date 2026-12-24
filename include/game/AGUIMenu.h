@@ -34,10 +34,10 @@ public:
     TFLOAT m_fUnk40, m_fUnk44, m_fUnk48, m_fUnk4C;
     TFLOAT m_fUnk50, m_fUnk54, m_fUnk58, m_fUnk5C, m_fUnk60;
     TFLOAT m_fUnk64, m_fUnk68, m_fUnk6C, m_fUnk70, m_fUnk74, m_fUnk78;
-    TFLOAT m_fUnk7C; // 0x7C: the save slot entry's picture's turning speed
+    TFLOAT m_fSaveSlotSpin; // 0x7C: the save slot entry's picture's turning speed
     TFLOAT m_fUnk80;
     TFLOAT m_fUnk84;             // 0x84: the save slot entry's frame's 0xA8
-    TFLOAT m_afUnk88[3];         // 0x88: its glow colour (red, green, blue, 0 to 1)
+    TFLOAT m_afSaveSlotGlow[3];         // 0x88: its glow colour (red, green, blue, 0 to 1)
 };
 
 class AGUIHighlightBar;
@@ -68,7 +68,7 @@ struct AGUIMenuToggleRecord {
         m_fUnk18 = 1.0f;
         m_fUnk1C = 1.25f;
         m_fUnk20 = 0.0f;
-        m_fUnk24 = 0.0f;
+        m_fWidth = 0.0f;
         m_fUnk28 = 0.0f;
         m_iUnk2C = 0;
     }
@@ -82,7 +82,7 @@ struct AGUIMenuToggleRecord {
     TFLOAT m_fUnk18;           // 0x18
     TFLOAT m_fUnk1C;           // 0x1C
     TFLOAT m_fUnk20;           // 0x20
-    TFLOAT m_fUnk24;           // 0x24
+    TFLOAT m_fWidth;           // 0x24
     TFLOAT m_fUnk28;           // 0x28
     TINT m_iUnk2C;             // 0x2C
 };
@@ -109,11 +109,11 @@ public:
     // Sets the value (0 or 1).
     void SetValue(TINT a_iValue, TINT a_iUnk);
 
-    T2GUIRectangle *m_pUnk64;    // 0x64: the frame of the title and values
-    T2GUIRectangle *m_pUnk68;    // 0x68: the frame of the two values
-    AGUIMenuButton *m_pUnk6C;    // 0x6C: the title text
-    AGUIMenuButton *m_pUnk70;    // 0x70: the text of the 0 value
-    AGUIMenuButton *m_pUnk74;    // 0x74: the text of the 1 value
+    T2GUIRectangle *m_pFrame;    // 0x64: the frame of the title and values
+    T2GUIRectangle *m_pValueFrame;    // 0x68: the frame of the two values
+    AGUIMenuButton *m_pTitle;    // 0x6C: the title text
+    AGUIMenuButton *m_pValue0;    // 0x70: the text of the 0 value
+    AGUIMenuButton *m_pValue1;    // 0x74: the text of the 1 value
     TFLOAT m_fUnk78;           // 0x78
     TINT m_iValue;             // 0x7C
     TINT m_iUnk80;             // 0x80
@@ -221,7 +221,7 @@ public:
     TUnk7F20EFA4Slot *m_pSlots; // 0x0
     TINT m_iCount;              // 0x4: the entries added
     TINT m_iCapacity;           // 0x8
-    AGUIHighlightBar *m_pUnkC;      // 0xC: the highlight bar
+    AGUIHighlightBar *m_pHighlightBar;      // 0xC: the highlight bar
     AMenuFont *m_pFont;      // 0x10
     TINT m_iUnk14;              // 0x14
     TUnk7F20EFA4Unk18 m_oUnk18; // 0x18
@@ -231,13 +231,13 @@ public:
     T2GUITextBox *m_pUnk2C;     // 0x2C
     T2GUITextBox *m_pUnk30;     // 0x30
     T2GUIRectangle *m_pUnk34;     // 0x34
-    AGUIFrame *m_pUnk38;     // 0x38: the title
+    AGUIFrame *m_pTitle;     // 0x38: the title
     TString16 m_oUnk3C;         // 0x3C
     TString16 m_oUnk48;         // 0x48
     T2GUITextBox *m_pUnk54;     // 0x54
     T2GUIRectangle *m_pUnk58;     // 0x58
     TString16 m_oUnk5C;         // 0x5C
-    T2GUIElement *m_pUnk68;   // 0x68: the text record (AButtonHintRow)
+    T2GUIElement *m_pHintRow;   // 0x68: the text record (AButtonHintRow)
     TINT m_iUnk6C;              // 0x6C
 };
 

@@ -21,7 +21,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
 {
     m_iUnk98 = a_iUnk98;
     m_iUnkA0 = a_iUnkA0;
-    m_ppUnkA4 = a_ppNames;
+    m_ppStyle = a_ppNames;
     m_fUnkA8 = 1.0f;
     m_iUnkB0 = 0;
     m_iUnkAC = 1;
@@ -55,8 +55,8 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
         AddChildTail(m_apIcon[i]);
     }
 
-    m_pUnk9C = new T2GUIElement();
-    AddChildTail(m_pUnk9C);
+    m_pContent = new T2GUIElement();
+    AddChildTail(m_pContent);
 }
 
 AGUIFrame::~AGUIFrame()
@@ -65,8 +65,8 @@ AGUIFrame::~AGUIFrame()
     delete m_pUnk90;
     m_pUnk94->RemoveFromParent();
     delete m_pUnk94;
-    m_pUnk9C->RemoveFromParent();
-    delete m_pUnk9C;
+    m_pContent->RemoveFromParent();
+    delete m_pContent;
     for (TINT i = 0; i < 8; i++) {
         m_apIcon[i]->RemoveFromParent();
         delete m_apIcon[i];
@@ -80,8 +80,8 @@ void AGUIFrame::SetShown(TINT a_iShown)
         m_pUnk90->SetFlag(1, a_iShown);
     if (m_pUnk94)
         m_pUnk94->SetFlag(1, a_iShown);
-    if (m_pUnk9C)
-        m_pUnk9C->SetFlag(1, a_iShown);
+    if (m_pContent)
+        m_pContent->SetFlag(1, a_iShown);
     for (TINT i = 0; i < 8; i++)
         if (m_apIcon[i])
             m_apIcon[i]->SetFlag(1, a_iShown);
@@ -254,7 +254,7 @@ void AGUIFrame::Render()
     TFLOAT fCornerW;
     TFLOAT fCornerH;
     GetMinimumSize(fCornerW, fCornerH);
-    m_pUnk9C->SetDimensions(fWidth - 2.0f * fCornerW, fHeight - 2.0f * fCornerH);
+    m_pContent->SetDimensions(fWidth - 2.0f * fCornerW, fHeight - 2.0f * fCornerH);
     T2GUITextureSection *pEntry = m_apEntry[4];
     TFLOAT fIconW = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
     TFLOAT fIconH = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);

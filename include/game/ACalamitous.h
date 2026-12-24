@@ -97,39 +97,39 @@ public:
     TFLOAT m_fUnk410; // 0x410
     TFLOAT m_fUnk414; // 0x414
     TFLOAT m_fUnk418; // 0x418
-    TINT m_iUnk41C;   // 0x41C: the current character (0..3)
-    TINT m_aiUnk420[4]; // 0x420..0x42F: model bone indices
-    TINT m_aiUnk430[4]; // 0x430..0x43F: second set of bone indices
+    TINT m_iCharacter;   // 0x41C: the current character (0..3)
+    TINT m_aiTurretBones[4]; // 0x420..0x42F: model bone indices
+    TINT m_aiMuzzleBones[4]; // 0x430..0x43F: second set of bone indices
     TVector4 m_vecUnk440; // 0x440..0x44F
-    TINT m_aiUnk450[3];  // 0x450..0x45B: players already shot at by the homing gun
+    TINT m_aiShotAt[3];  // 0x450..0x45B: players already shot at by the homing gun
     TINT m_iUnk45C;      // 0x45C
     TINT m_iUnk460;      // 0x460
     TFLOAT m_fUnk464;    // 0x464
-    TINT m_iUnk468;      // 0x468: the player PickTargetPlayer picked last time
-    TFLOAT m_afUnk46C[4]; // 0x46C..0x47B: per-shield time before it can come back
+    TINT m_iLastTarget;      // 0x468: the player PickTargetPlayer picked last time
+    TFLOAT m_afShieldTimes[4]; // 0x46C..0x47B: per-shield time before it can come back
     TINT m_aiUnk47C[4]; // 0x47C..0x48B
-    TFLOAT m_afUnk48C[4]; // 0x48C..0x49B: turret activation timers
-    TFLOAT m_fUnk49C; // 0x49C: the time to the next enemy spawn
-    TFLOAT m_fUnk4A0; // 0x4A0: the time in the current move state
-    TFLOAT m_fUnk4A4; // 0x4A4: the delay before the move back
-    TINT m_iUnk4A8;   // 0x4A8: the row of the spawn table
-    TINT m_iUnk4AC;   // 0x4AC: the next entry of that row
-    TVector4 m_vecUnk4B0; // 0x4B0..0x4BF: the boss's old position
-    TVector4 m_vecUnk4C0; // 0x4C0..0x4CF: the player's position
+    TFLOAT m_afTurretTimes[4]; // 0x48C..0x49B: turret activation timers
+    TFLOAT m_fSpawnTime; // 0x49C: the time to the next enemy spawn
+    TFLOAT m_fMoveTime; // 0x4A0: the time in the current move state
+    TFLOAT m_fMoveBackDelay; // 0x4A4: the delay before the move back
+    TINT m_iSpawnRow;   // 0x4A8: the row of the spawn table
+    TINT m_iSpawnEntry;   // 0x4AC: the next entry of that row
+    TVector4 m_vOldPosition; // 0x4B0..0x4BF: the boss's old position
+    TVector4 m_vPlayerPosition; // 0x4C0..0x4CF: the player's position
     ACalamitousTurret *m_apTurret[4]; // 0x4D0..0x4DF
     AShield *m_apShield[4]; // 0x4E0..0x4EF: one shield per character
-    TINT m_aiUnk4F0[4]; // 0x4F0..0x4FF: spawn offsets
-    AVladFistAttack m_oUnk500; // 0x500..0x557: the Vlad fists attack
+    TINT m_aiSpawnOffsets[4]; // 0x4F0..0x4FF: spawn offsets
+    AVladFistAttack m_oFistAttack; // 0x500..0x557: the Vlad fists attack
     TUINT8 m_aUnk558[0x8]; // 0x558..0x55F
-    AShrinkRayEffect m_oUnk560; // 0x560..0x847: the shrink ray
+    AShrinkRayEffect m_oShrinkRay; // 0x560..0x847: the shrink ray
     TUINT8 m_aUnk848[0x8]; // 0x848..0x84F
-    APropDoorManual *m_pUnk850; // 0x850: the arena door
+    APropDoorManual *m_pArenaDoor; // 0x850: the arena door
     ACalamitousCollisionEntity *m_pCollision854; // 0x854
     TFLOAT m_fUnk858; // 0x858
     TFLOAT m_fUnk85C; // 0x85C
     TINT m_iUnk860; // 0x860
     TFLOAT m_fUnk864; // 0x864
-    TFLOAT m_fUnk868; // 0x868: the distance to the target
+    TFLOAT m_fTargetDistance; // 0x868: the distance to the target
     TINT m_iUnk86C; // 0x86C
     TFLOAT m_fUnk870; // 0x870
     TINT m_iUnk874; // 0x874

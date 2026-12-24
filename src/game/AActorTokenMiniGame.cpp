@@ -44,8 +44,8 @@ AActorTokenMiniGame::AActorTokenMiniGame(const TPString8 &a_rName)
 
 void AActorTokenMiniGame::ResetTalk()
 {
-    m_fUnk288 = -1.0f;
-    m_iUnk284 = 0;
+    m_fDelay = -1.0f;
+    m_iTalkState = 0;
     m_fUnk28C = 0.0f;
     m_fUnk290 = 0.0f;
     m_pUnk4A4 = TNULL;
@@ -86,7 +86,7 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
 
 void AActorTokenMiniGame::PostCreate()
 {
-    ANTWorldEntity **ppEntity = m_apUnk420;
+    ANTWorldEntity **ppEntity = m_apTokens;
     TString8 *pStr = m_aStr294.GetArray();
     for (TINT i = 0; i < 0x21; i++) {
         if (*pStr && pStr->Length()) {
@@ -113,19 +113,19 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
         if (HasTalkFinished(a_fDeltaTime))
             PlayIdleAnimation();
 
-        if (m_fUnk288 >= 0.0f) {
-            m_fUnk288 -= a_fDeltaTime;
-            if (m_fUnk288 < 0.0f) {
-                if (m_iUnk284 == 0)
+        if (m_fDelay >= 0.0f) {
+            m_fDelay -= a_fDeltaTime;
+            if (m_fDelay < 0.0f) {
+                if (m_iTalkState == 0)
                     TriggerStartTargets();
-                else if (m_iUnk284 == 3)
+                else if (m_iTalkState == 3)
                     TriggerCompleteTargets();
             }
         }
 
-        if (m_pUnk4A8 && m_iUnk4B0 == 1) {
+        if (m_pTalkingPlayer && m_iUnk4B0 == 1) {
             m_fUnk4AC -= a_fDeltaTime;
-            if (TVector4::DistanceSq(m_vTranslation, m_pUnk4A8->m_vTranslation) > 25.0f) {
+            if (TVector4::DistanceSq(m_vTranslation, m_pTalkingPlayer->m_vTranslation) > 25.0f) {
                 AWorldStateView::ms_pSingleton->HideMessage();
                 ClearTalkingPlayer();
             } else if (m_fUnk4AC <= 0.0f) {
@@ -162,7 +162,7 @@ void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
         return;
 
     SetTalkingPlayer((TObject *)a_pUnk);
-    switch (m_iUnk284) {
+    switch (m_iTalkState) {
     case 0:
         OnTalkIntro(a_pUnk, a_iUnk, a_pOut);
         break;
@@ -185,7 +185,7 @@ void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
 void AActorTokenMiniGame::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk270, 1);
-    m_fUnk288 = m_fUnk28C;
+    m_fDelay = m_fUnk28C;
 }
 
 void AActorTokenMiniGame::OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -196,13 +196,13 @@ void AActorTokenMiniGame::OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *
 void AActorTokenMiniGame::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk278, 0);
-    m_iUnk284 = 3;
+    m_iTalkState = 3;
 }
 
 void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk27C, 1);
-    m_fUnk288 = m_fUnk290;
+    m_fDelay = m_fUnk290;
     if (m_pUnk4A4)
         m_pUnk4A4->ShowCounterHud(0);
 }
@@ -220,12 +220,12 @@ void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             SetPosition(pArg->m_pUnk4->m_vTranslation);
             ResetComponents();
         }
-    } else if (m_iUnk284 == 0) {
+    } else if (m_iTalkState == 0) {
         Unk7F1A2284(a_pUnk, a_pUnk2);
         TriggerStartTargets();
         SetTalkingPlayer(TNULL);
         OnTalkIntro(TNULL, -1, TNULL);
-    } else if (m_iUnk284 == 1) {
+    } else if (m_iTalkState == 1) {
         Unk7F1A2288(a_pUnk, a_pUnk2);
         SetTalkingPlayer(TNULL);
         OnTalkComplete(TNULL, -1, TNULL);
@@ -235,19 +235,19 @@ void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void AActorTokenMiniGame::TriggerStartTargets()
 {
     for (TINT i = 0; i < 0x21; i++) {
-        if (!m_apUnk420[i])
+        if (!m_apTokens[i])
             break;
-        if (!m_pUnk4A4 && m_apUnk420[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
-            m_pUnk4A4 = static_cast<ATriggerCounter *>(m_apUnk420[i]);
-        m_apUnk420[i]->OnTriggered(this, TNULL);
+        if (!m_pUnk4A4 && m_apTokens[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
+            m_pUnk4A4 = static_cast<ATriggerCounter *>(m_apTokens[i]);
+        m_apTokens[i]->OnTriggered(this, TNULL);
     }
-    m_iUnk284 = 1;
+    m_iTalkState = 1;
 }
 
 void AActorTokenMiniGame::TriggerCompleteTargets()
 {
     TriggerAllTargets(this);
-    m_iUnk284 = 4;
+    m_iTalkState = 4;
 }
 
 TVector4 AActorTokenMiniGame::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
@@ -281,7 +281,7 @@ void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (a_pObject->GetClass()->IsA(pClass)) {
             TFLOAT fTime = AHudData::ms_pSingleton->m_pUnk30->m_fUnk58;
-            m_pUnk4A8 = static_cast<ANTWorldEntity *>(a_pObject);
+            m_pTalkingPlayer = static_cast<ANTWorldEntity *>(a_pObject);
             m_fUnk4AC = fTime;
             return;
         }
@@ -291,7 +291,7 @@ void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)
 
 void AActorTokenMiniGame::ClearTalkingPlayer()
 {
-    m_pUnk4A8 = TNULL;
+    m_pTalkingPlayer = TNULL;
     m_fUnk4AC = 0.0f;
     m_iUnk4B0 = -1;
 }

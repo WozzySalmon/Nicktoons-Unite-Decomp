@@ -12,9 +12,9 @@ class AAITargetRegistryNode : public T2DList<AAITargetRegistryNode>::Node {
 public:
     ~AAITargetRegistryNode() {}
 
-    ANTCharEntity *m_pUnk8; // 0x8: the key
-    TINT m_iUnkC;           // 0xC: how many times it was added
-    TINT m_iUnk10;          // 0x10: the state set by SetAttackState
+    ANTCharEntity *m_pTarget; // 0x8: the key
+    TINT m_iCount;           // 0xC: how many times it was added
+    TINT m_iAttackState;          // 0x10: the state set by SetAttackState
 };
 
 // The 0x10-byte target registry built by fn_7F1C2928 and used by the

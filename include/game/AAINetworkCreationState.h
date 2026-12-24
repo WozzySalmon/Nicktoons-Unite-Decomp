@@ -40,7 +40,7 @@ public:
     void *m_pUserData;          // 0xBC
     void *m_pFont;              // 0xC0
     TString16 m_strText;        // 0xC4
-    TBOOL m_bUnkD0;             // 0xD0: set when the callback is called
+    TBOOL m_bClicked;             // 0xD0: set when the callback is called
     TBOOL m_bUnkD4;             // 0xD4
     TBOOL m_bPressed;           // 0xD8: the pointer holds the button down
 };
@@ -184,7 +184,7 @@ public:
     ADebugButton *m_apButtons[NUM_BUTTONS];    // 0xA0
     TBOOL m_bEntitiesHidden;                   // 0xE8
     T2DynamicVector<HiddenEntity> m_oHiddenEntities; // 0xEC
-    TBOOL m_bUnk104;                           // 0x104: cleared by the build buttons
+    TBOOL m_bBuildAll;                           // 0x104: cleared by the build buttons
     TBOOL m_bQuit;                             // 0x108
     TUINT8 m_aUnk10C[0x4];                     // 0x10C
 };

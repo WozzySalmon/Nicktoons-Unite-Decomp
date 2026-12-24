@@ -132,7 +132,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x82: {
         ((ANTWorldEntity *)m_pUnk0C)->SetState(0x58, -1.0f);
-        ((AWalkerBehaviour *)m_pUnk20)->m_fUnk124 = 4.0f;
+        ((AWalkerBehaviour *)m_pBehaviour)->m_fUnk124 = 4.0f;
         return TTRUE;
     }
     case 0x83:
@@ -142,7 +142,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pUnk0C)->SetState(0x5A, -1.0f);
         return TTRUE;
     case 0x1B: {
-        if (m_pUnk20->GetSelectedEnemy()) {
+        if (m_pBehaviour->GetSelectedEnemy()) {
             TVector4 oTarget;
             TVector4 oPos;
             ((AAIBehaviour *)GetEnemyBehaviour())->GetEnemyPosition(&oTarget);
@@ -185,7 +185,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         goto check;
     case 0xF: {
         TFLOAT fTime = m_fUnk58;
-        if (fTime > 0.0f && m_pUnk18->m_fUnkC > fTime)
+        if (fTime > 0.0f && m_pManager->m_fUnkC > fTime)
             goto change;
         if (fTime >= 0.0f)
             return;

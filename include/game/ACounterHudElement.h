@@ -37,11 +37,11 @@ public:
     void GetSize(TFLOAT &a_rfX, TFLOAT &a_rfY);
 
     TINT m_iUnk18;                     // 0x18
-    T2GUIRectangle *m_pUnk1C;           // 0x1C: the frame, parent of the others
-    T2GUIRectangle *m_pUnk20;           // 0x20: the background
-    AGUIFadingPicture *m_pUnk24;           // 0x24: the icon
-    T2GUITextBox *m_pUnk28;            // 0x28: the count
-    T2GUITextBox *m_pUnk2C;            // 0x2C: its shadow (colour 0xFF)
+    T2GUIRectangle *m_pFrame;           // 0x1C: the frame, parent of the others
+    T2GUIRectangle *m_pBackground;           // 0x20: the background
+    AGUIFadingPicture *m_pIcon;           // 0x24: the icon
+    T2GUITextBox *m_pCount;            // 0x28: the count
+    T2GUITextBox *m_pCountShadow;            // 0x2C: its shadow (colour 0xFF)
     // 0x30: the count's look (0x28 bytes). Its inline constructor sets the
     // members through its own pointer.
     struct TextStyle {
@@ -68,10 +68,10 @@ public:
     } m_oStyle;
     TUINT8 m_aUnk58[0x4];              // 0x58
     TINT m_iUnk5C;                     // 0x5C
-    TFLOAT m_fUnk60;                   // 0x60: a timer
+    TFLOAT m_fFadeTime;                   // 0x60: a timer
     TWCHAR m_wszText[0x40];            // 0x64: the count's text
     TINT m_iUnkE4;                     // 0xE4
-    TVector2 m_vUnkE8;                 // 0xE8: the frame's position (OnAttach)
+    TVector2 m_vFramePosition;                 // 0xE8: the frame's position (OnAttach)
     TINT m_iUnkF0;                     // 0xF0
 };
 

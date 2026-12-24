@@ -355,7 +355,7 @@ public:
     TINT m_iUnk30;                // 0x30
     TINT m_iUnk34;                // 0x34
     TINT m_iUnk38;                // 0x38
-    TUnk7F01DBCCRect *m_pUnk3C;   // 0x3C: set by the owner
+    TUnk7F01DBCCRect *m_pArrowRect;   // 0x3C: set by the owner
     TUnk7F01DBCCRect *m_pUnk40;   // 0x40
     AGUIPicture *m_pElement44;  // 0x44
     AGUIPicture *m_pElement48;  // 0x48

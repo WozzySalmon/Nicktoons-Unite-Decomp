@@ -8,11 +8,11 @@
 
 AGUIMenuToggle::AGUIMenuToggle()
 {
-    m_pUnk64 = TNULL;
-    m_pUnk68 = TNULL;
-    m_pUnk6C = TNULL;
-    m_pUnk70 = TNULL;
-    m_pUnk74 = TNULL;
+    m_pFrame = TNULL;
+    m_pValueFrame = TNULL;
+    m_pTitle = TNULL;
+    m_pValue0 = TNULL;
+    m_pValue1 = TNULL;
     m_fUnk78 = 0.0f;
     m_iValue = 0;
     m_iUnk80 = 0;
@@ -21,35 +21,35 @@ AGUIMenuToggle::AGUIMenuToggle()
 
 AGUIMenuToggle::~AGUIMenuToggle()
 {
-    if (m_pUnk6C) {
-        m_pUnk6C->RemoveFromParent();
-        if (m_pUnk6C)
-            delete m_pUnk6C;
-        m_pUnk6C = TNULL;
+    if (m_pTitle) {
+        m_pTitle->RemoveFromParent();
+        if (m_pTitle)
+            delete m_pTitle;
+        m_pTitle = TNULL;
     }
-    if (m_pUnk70) {
-        m_pUnk70->RemoveFromParent();
-        if (m_pUnk70)
-            delete m_pUnk70;
-        m_pUnk70 = TNULL;
+    if (m_pValue0) {
+        m_pValue0->RemoveFromParent();
+        if (m_pValue0)
+            delete m_pValue0;
+        m_pValue0 = TNULL;
     }
-    if (m_pUnk74) {
-        m_pUnk74->RemoveFromParent();
-        if (m_pUnk74)
-            delete m_pUnk74;
-        m_pUnk74 = TNULL;
+    if (m_pValue1) {
+        m_pValue1->RemoveFromParent();
+        if (m_pValue1)
+            delete m_pValue1;
+        m_pValue1 = TNULL;
     }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        if (m_pUnk68)
-            delete m_pUnk68;
-        m_pUnk68 = TNULL;
+    if (m_pValueFrame) {
+        m_pValueFrame->RemoveFromParent();
+        if (m_pValueFrame)
+            delete m_pValueFrame;
+        m_pValueFrame = TNULL;
     }
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        if (m_pUnk64)
-            delete m_pUnk64;
-        m_pUnk64 = TNULL;
+    if (m_pFrame) {
+        m_pFrame->RemoveFromParent();
+        if (m_pFrame)
+            delete m_pFrame;
+        m_pFrame = TNULL;
     }
 }
 
@@ -70,90 +70,90 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     TUINT32 uiColour1C = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
     m_fUnk78 = a_rEntry.m_fUnk28;
 
-    m_pUnk70 = new AGUIMenuButton();
+    m_pValue0 = new AGUIMenuButton();
     {
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOn;
-        oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
-        oText.m_fUnk0C = a_rEntry.m_fUnk18;
-        oText.m_fUnk10 = a_rEntry.m_fUnk1C;
+        oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fScale = a_rEntry.m_fUnk18;
+        oText.m_fSelectedScale = a_rEntry.m_fUnk1C;
         oText.m_uiUnk20 = uiColour20;
         oText.m_uiUnk14 = uiColour14;
         oText.m_uiUnk18 = uiColour18;
         oText.m_uiUnk1C = uiColour1C;
-        m_pUnk70->Create(&oText);
+        m_pValue0->Create(&oText);
     }
-    m_pUnk70->SetAttachment(3, 3);
+    m_pValue0->SetAttachment(3, 3);
 
-    m_pUnk74 = new AGUIMenuButton();
+    m_pValue1 = new AGUIMenuButton();
     {
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOff;
-        oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
-        oText.m_fUnk0C = a_rEntry.m_fUnk18;
-        oText.m_fUnk10 = a_rEntry.m_fUnk1C;
+        oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fScale = a_rEntry.m_fUnk18;
+        oText.m_fSelectedScale = a_rEntry.m_fUnk1C;
         oText.m_uiUnk20 = uiColour20;
         oText.m_uiUnk14 = uiColour14;
         oText.m_uiUnk18 = uiColour18;
         oText.m_uiUnk1C = uiColour1C;
-        m_pUnk74->Create(&oText);
+        m_pValue1->Create(&oText);
     }
-    m_pUnk74->SetAttachment(5, 5);
+    m_pValue1->SetAttachment(5, 5);
 
-    m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Create(a_rEntry.m_fUnk24, a_rEntry.m_pFont->GetLineHeight());
-    m_pUnk68->SetAttachment(5, 5);
-    m_pUnk68->m_iUnk3C = 0;
-    m_pUnk68->AddChildTail(m_pUnk70);
-    m_pUnk68->AddChildTail(m_pUnk74);
+    m_pValueFrame = new T2GUIRectangle();
+    m_pValueFrame->Create(a_rEntry.m_fWidth, a_rEntry.m_pFont->GetLineHeight());
+    m_pValueFrame->SetAttachment(5, 5);
+    m_pValueFrame->m_iUnk3C = 0;
+    m_pValueFrame->AddChildTail(m_pValue0);
+    m_pValueFrame->AddChildTail(m_pValue1);
 
-    m_pUnk6C = new AGUIMenuButton();
+    m_pTitle = new AGUIMenuButton();
     {
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszTitle;
-        oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
         oText.m_uiUnk20 = uiColour20;
         oText.m_uiUnk14 = uiColour14;
         oText.m_uiUnk18 = uiColour18;
         oText.m_uiUnk1C = uiColour1C;
-        oText.m_fUnk0C = a_rEntry.m_fUnk18;
-        oText.m_fUnk10 = a_rEntry.m_fUnk1C;
-        m_pUnk6C->Create(&oText);
+        oText.m_fScale = a_rEntry.m_fUnk18;
+        oText.m_fSelectedScale = a_rEntry.m_fUnk1C;
+        m_pTitle->Create(&oText);
     }
-    m_pUnk6C->SetAttachment(3, 3);
-    m_pUnk6C->m_oText.SetUnk58(0);
+    m_pTitle->SetAttachment(3, 3);
+    m_pTitle->m_oText.SetUnk58(0);
 
-    m_pUnk64 = new T2GUIRectangle();
-    m_pUnk64->Create(a_rEntry.m_fUnk20, a_rEntry.m_pFont->GetLineHeight());
-    m_pUnk64->SetAttachment(4, 4);
-    m_pUnk64->m_iUnk3C = 0;
-    m_pUnk64->AddChildTail(m_pUnk6C);
-    m_pUnk64->AddChildTail(m_pUnk68);
-    AddChildTail(m_pUnk64);
+    m_pFrame = new T2GUIRectangle();
+    m_pFrame->Create(a_rEntry.m_fUnk20, a_rEntry.m_pFont->GetLineHeight());
+    m_pFrame->SetAttachment(4, 4);
+    m_pFrame->m_iUnk3C = 0;
+    m_pFrame->AddChildTail(m_pTitle);
+    m_pFrame->AddChildTail(m_pValueFrame);
+    AddChildTail(m_pFrame);
     SetValue(a_rEntry.m_iUnk2C, 0);
-    m_pUnk6C->SetEnabled(TTRUE);
+    m_pTitle->SetEnabled(TTRUE);
 }
 
 
 void AGUIMenuToggle::Highlight()
 {
     AGUIPictureEntry::Highlight();
-    T2GUIElement *pPicture = m_pUnk64;
+    T2GUIElement *pPicture = m_pFrame;
     pPicture->RemoveFromParent();
-    AddChildTail(m_pUnk64);
+    AddChildTail(m_pFrame);
     m_iUnk80 = 1;
-    m_pUnk6C->Highlight();
+    m_pTitle->Highlight();
     if (m_iValue == 0) {
-        m_pUnk70->SetChosen(1);
-        m_pUnk70->Highlight();
-        m_pUnk74->Unhighlight();
+        m_pValue0->SetChosen(1);
+        m_pValue0->Highlight();
+        m_pValue1->Unhighlight();
     } else if (m_iValue == 1) {
-        m_pUnk74->SetChosen(1);
-        m_pUnk70->Unhighlight();
-        m_pUnk74->Highlight();
+        m_pValue1->SetChosen(1);
+        m_pValue0->Unhighlight();
+        m_pValue1->Highlight();
     }
 }
 
@@ -162,9 +162,9 @@ void AGUIMenuToggle::Unhighlight()
 {
     AGUIPictureEntry::Unhighlight();
     m_iUnk80 = 0;
-    m_pUnk6C->Unhighlight();
-    m_pUnk70->Unhighlight();
-    m_pUnk74->Unhighlight();
+    m_pTitle->Unhighlight();
+    m_pValue0->Unhighlight();
+    m_pValue1->Unhighlight();
 }
 
 
@@ -172,13 +172,13 @@ void AGUIMenuToggle::SetEnabled(TBOOL a_bEnabled)
 {
     AGUIPictureEntry::SetEnabled(a_bEnabled);
     if (a_bEnabled == 1) {
-        m_pUnk6C->SetEnabled(1);
-        m_pUnk70->SetEnabled(1);
-        m_pUnk74->SetEnabled(0);
+        m_pTitle->SetEnabled(1);
+        m_pValue0->SetEnabled(1);
+        m_pValue1->SetEnabled(0);
     } else {
-        m_pUnk6C->SetEnabled(0);
-        m_pUnk70->SetEnabled(0);
-        m_pUnk74->SetEnabled(0);
+        m_pTitle->SetEnabled(0);
+        m_pValue0->SetEnabled(0);
+        m_pValue1->SetEnabled(0);
     }
 }
 
@@ -204,7 +204,7 @@ TFLOAT AGUIMenuToggle::Unk18()
 // The size of the entry is the size of its first element.
 void AGUIMenuToggle::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    m_pUnk64->GetDimensions(a_rfWidth, a_rfHeight);
+    m_pFrame->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
 
@@ -239,22 +239,22 @@ void AGUIMenuToggle::SetValue(TINT a_iValue, TINT a_iUnk)
 {
     m_iValue = a_iValue;
     if (a_iValue == 0) {
-        m_pUnk70->SetEnabled(1);
-        m_pUnk74->SetEnabled(0);
+        m_pValue0->SetEnabled(1);
+        m_pValue1->SetEnabled(0);
         if (m_iUnk80 == 1)
-            m_pUnk70->SetChosen(1);
+            m_pValue0->SetChosen(1);
         if (a_iUnk == 1) {
-            m_pUnk70->Highlight();
-            m_pUnk74->Unhighlight();
+            m_pValue0->Highlight();
+            m_pValue1->Unhighlight();
         }
     } else if (a_iValue == 1) {
-        m_pUnk70->SetEnabled(0);
-        m_pUnk74->SetEnabled(1);
+        m_pValue0->SetEnabled(0);
+        m_pValue1->SetEnabled(1);
         if (m_iUnk80 == 1)
-            m_pUnk74->SetChosen(1);
+            m_pValue1->SetChosen(1);
         if (a_iUnk == 1) {
-            m_pUnk70->Unhighlight();
-            m_pUnk74->Highlight();
+            m_pValue0->Unhighlight();
+            m_pValue1->Highlight();
         }
     }
 }

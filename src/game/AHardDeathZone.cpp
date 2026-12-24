@@ -47,10 +47,10 @@ void AHardDeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
         TINT iCompare = TPString8(static_cast<ANTWorldEntity &>(a_rObject).m_strUnkB4).GetString8().CompareNoCase(
             TPString8(it.m_pNode->m_pUnk08->m_strUnkB4).GetString8().m_pBuffer, -1);
         if (iCompare == 0) {
-            if (it.m_pNode->m_iUnk14 == 2)
+            if (it.m_pNode->m_iState == 2)
                 bFound = TTRUE;
             else {
-                it.m_pNode->m_iUnk14 = 2;
+                it.m_pNode->m_iState = 2;
                 it.m_pNode->m_pUnk08->m_iUnk24 = 0;
             }
         }

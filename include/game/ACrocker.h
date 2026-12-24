@@ -86,59 +86,59 @@ public:
     void StartNextStage();
     void Unk7F111010();
 
-    TINT m_iUnk410;                        // 0x410: stage
-    TINT m_iUnk414;                        // 0x414: action
-    TINT m_iUnk418;                        // 0x418: left-hand bone
-    TINT m_iUnk41C;                        // 0x41C: right-hand bone
-    TINT m_iUnk420;                        // 0x420: left wand bone
-    TINT m_iUnk424;                        // 0x424: right wand bone
-    TINT m_iUnk428;                        // 0x428: the wand's missile locator bone
+    TINT m_iStage;                        // 0x410: stage
+    TINT m_iAction;                        // 0x414: action
+    TINT m_iLeftHandBone;                        // 0x418: left-hand bone
+    TINT m_iRightHandBone;                        // 0x41C: right-hand bone
+    TINT m_iLeftWandBone;                        // 0x420: left wand bone
+    TINT m_iRightWandBone;                        // 0x424: right wand bone
+    TINT m_iMissileBone;                        // 0x428: the wand's missile locator bone
     TINT m_iUnk42C;                        // 0x42C
     TUINT8 m_aUnk430[0x10];                // 0x430..0x43F
-    TINT m_aiUnk440[3];                    // 0x440..0x44B: player slots
+    TINT m_aiPlayerSlots[3];                    // 0x440..0x44B: player slots
     TINT m_iUnk44C;                        // 0x44C: -1 at first
-    TINT m_iUnk450;                        // 0x450: spawn counts
+    TINT m_iNumSpawns;                        // 0x450: spawn counts
     TINT m_iUnk454;
     TINT m_iUnk458;
     TUINT8 m_aUnk45C[0x4];
     // 0x460..0x54F: the spawn points of each stage (5, 5 and 4 are used).
     // The constructor's empty 3x5 loop is this array's TVector4 constructor.
-    TVector4 m_aavUnk460[3][5];
+    TVector4 m_aavSpawnPoints[3][5];
     TFLOAT m_fUnk550;                      // 0x550
-    AParticleSystemGeneric *m_pUnk554;            // 0x554: the active effect
-    TINT m_iUnk558;                        // 0x558: its kind
+    AParticleSystemGeneric *m_pEffect;            // 0x554: the active effect
+    TINT m_iEffectKind;                        // 0x558: its kind
     TRef<AModelInstance> m_oWand560;       // 0x55C: wand model
     TRef<AModelInstance> m_oWand55C;       // 0x560: wand model
     TRef<AModelInstance> m_oRecharge564;   // 0x564: recharge effect model
     TFLOAT m_fUnk568;                      // 0x568
-    TINT m_iUnk56C;                        // 0x56C: pelvis bone
+    TINT m_iPelvisBone;                        // 0x56C: pelvis bone
     ALinearPair m_oUnk570;                // 0x570
-    TINT m_iUnk584;                        // 0x584: right-foot bone
-    TINT m_iUnk588;                        // 0x588: left-foot bone
-    AParticleSystemGeneric *m_pUnk58C;            // 0x58C: shield effect
-    AParticleSystemGeneric *m_pUnk590;            // 0x590: shield effect
+    TINT m_iRightFootBone;                        // 0x584: right-foot bone
+    TINT m_iLeftFootBone;                        // 0x588: left-foot bone
+    AParticleSystemGeneric *m_pShieldEffectA;            // 0x58C: shield effect
+    AParticleSystemGeneric *m_pShieldEffectB;            // 0x590: shield effect
     TUINT8 m_aUnk594[0xC];                // 0x594..0x5AF
     TVector4 m_vUnk5A0;                    // 0x5A0
     TUnk7F1E2298 m_oUnk5B0;                // 0x5B0
     TUINT8 m_aUnk5F4[0xC];                 // 0x5F4..0x5FF
     TVector4 m_vUnk600;                    // 0x600
-    TVector4 m_vUnk610;                    // 0x610: aim point
-    TVector4 m_vUnk620;                    // 0x620: aim direction
+    TVector4 m_vAimPoint;                    // 0x610: aim point
+    TVector4 m_vAimDirection;                    // 0x620: aim direction
     TBOOL m_bUnk630;                       // 0x630
     TINT m_iUnk634;                        // 0x634
     TINT m_iUnk638;                        // 0x638
     TFLOAT m_fUnk63C;                      // 0x63C
-    TVector4 m_vUnk640;                    // 0x640: strafe point
-    TVector4 m_vUnk650;                    // 0x650: strafe direction
+    TVector4 m_vStrafePoint;                    // 0x640: strafe point
+    TVector4 m_vStrafeDirection;                    // 0x650: strafe direction
     TFLOAT m_fUnk660;                      // 0x660
     TINT m_iUnk664;                        // 0x664
     TBOOL m_bUnk668;                       // 0x668
     TFLOAT m_fUnk66C;                      // 0x66C
     TFLOAT m_fUnk670;                      // 0x670
     AHoverOffset *m_pUnk674;               // 0x674
-    ACrockerWaypoints *m_pUnk678;               // 0x678: waypoint records
-    AWaypointSearch *m_pUnk67C;               // 0x67C: the waypoint chooser
-    TINT m_iUnk680;                        // 0x680: sound
+    ACrockerWaypoints *m_pWaypoints;               // 0x678: waypoint records
+    AWaypointSearch *m_pWaypointSearch;               // 0x67C: the waypoint chooser
+    TINT m_iSoundCue;                        // 0x680: sound
     TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F
 
 };

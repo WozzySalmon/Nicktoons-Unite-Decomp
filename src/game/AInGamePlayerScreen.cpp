@@ -100,7 +100,7 @@ void AInGamePlayerScreen::Open()
         m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkBC, 50.0f);
     m_pMenu->Show(0);
     {
-        T2GUITransform &rTransform = m_pMenu->m_pUnkC->m_oTransform;
+        T2GUITransform &rTransform = m_pMenu->m_pHighlightBar->m_oTransform;
         rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y + pColours->m_fUnkA4);
     }
     m_iUnk118 = 3;
@@ -111,7 +111,7 @@ void AInGamePlayerScreen::Open()
     m_pUnk128 = new AGUIFadingText();
     m_pUnk128->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
     m_pUnk128->SetBaseColour(Unk7F211480Colour(pColours->m_afUnk84[0], pColours->m_afUnk84[1], pColours->m_afUnk84[2], 1.0f));
-    m_pUnk128->m_fUnk80 = pColours->m_fUnkAC;
+    m_pUnk128->m_fAlphaSpeed = pColours->m_fUnkAC;
     m_pUnk128->m_fUnk84 = pColours->m_fUnkB0;
     m_pUnk128->m_fUnk74 = 1.0f;
     m_pUnk128->m_iUnk98 = 1;
@@ -171,14 +171,14 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
             }
             break;
         case 1:
-            if (m_pUnk128->m_iUnk78 == 0)
+            if (m_pUnk128->m_iAlphaRunning == 0)
                 m_iUnk124 = 3;
             break;
         case 3:
             m_pMenu->ShowEntries(1);
             UpdateScrollText();
             {
-                T2GUITransform &rTransform = m_pMenu->m_pUnk68->m_oTransform;
+                T2GUITransform &rTransform = m_pMenu->m_pHintRow->m_oTransform;
                 rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - AHudData::ms_pSingleton->m_pUnk2C->m_fUnkA4);
             }
             m_iUnk124 = 4;

@@ -19,8 +19,8 @@ public:
     // TTRUE once the line has risen far enough for the next one to start.
     TBOOL IsNextLineDue();
 
-    TFLOAT m_fUnk64; // 0x64: the line leaves the screen when it is this far above it
-    TFLOAT m_fUnk68; // 0x68: how far the line still is below the top of the screen
+    TFLOAT m_fTopLimit; // 0x64: the line leaves the screen when it is this far above it
+    TFLOAT m_fDistanceLeft; // 0x68: how far the line still is below the top of the screen
 };
 
 #endif

@@ -17,9 +17,9 @@ class ADeathZoneEntry : public T2DList<ADeathZoneEntry>::Node {
 public:
     ADeathZoneEntry *NextEntry() const { return static_cast<ADeathZoneEntry *>(m_pNext); }
     ANTCharEntity *m_pUnk08; // 0x8
-    TFLOAT m_fUnk0C;         // 0xC: remaining time in the zone
+    TFLOAT m_fTimeLeft;         // 0xC: remaining time in the zone
     TFLOAT m_fUnk10;         // 0x10
-    TINT m_iUnk14;           // 0x14: state
+    TINT m_iState;           // 0x14: state
 };
 
 // The list is returned in a register pair: the original passes the result's
@@ -77,8 +77,8 @@ public:
     void UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime);
     void Unk7F15F814();
 
-    TString8 m_astrUnkD0[15];         // 0xD0..0x183: respawn point names
-    ANTWorldEntity *m_apUnk184[15];   // 0x184..0x1BF: entities found by name
+    TString8 m_astrRespawnPoints[15];         // 0xD0..0x183: respawn point names
+    ANTWorldEntity *m_apRespawnPoints[15];   // 0x184..0x1BF: entities found by name
     TDeathZoneList m_oList;           // 0x1C0
     TINT m_iState1C8;                 // 0x1C8
     TFLOAT m_fUnk1CC;                 // 0x1CC

@@ -9,7 +9,7 @@
 
 ACreditsLine::ACreditsLine(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_fUnk64 = a_fHeight * 0.5f;
+    m_fTopLimit = a_fHeight * 0.5f;
     Unk7F2AE9D0(this, TNULL, a_fWidth);
     m_iUnk30 = m_iUnk2C = 7;
     m_uiFlags &= ~1;
@@ -24,8 +24,8 @@ void ACreditsLine::SetText(const TWCHAR *a_wszText, AMenuFont *a_pFont, TFLOAT a
     GetDimensions(fWidth, fHeight);
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
     SetDimensions(fWidth, Unk7F2AD1B8(pFont));
-    m_fUnk68 = Unk7F2AD1B8(pFont) + a_fSpacing;
-    SetTransform(0.0f, m_fUnk68, 0.0f);
+    m_fDistanceLeft = Unk7F2AD1B8(pFont) + a_fSpacing;
+    SetTransform(0.0f, m_fDistanceLeft, 0.0f);
     m_uiFlags |= 1;
 }
 
@@ -37,15 +37,15 @@ ACreditsLine::~ACreditsLine()
 void ACreditsLine::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
-        m_fUnk68 -= a_fDeltaTime * 25.0f;
-        if (-m_fUnk68 > m_fUnk64)
+        m_fDistanceLeft -= a_fDeltaTime * 25.0f;
+        if (-m_fDistanceLeft > m_fTopLimit)
             m_uiFlags &= ~1;
-        SetTransform(0.0f, m_fUnk68, 0.0f);
+        SetTransform(0.0f, m_fDistanceLeft, 0.0f);
         T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
 TBOOL ACreditsLine::IsNextLineDue()
 {
-    return m_fUnk68 <= 0.0f;
+    return m_fDistanceLeft <= 0.0f;
 }

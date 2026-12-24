@@ -41,9 +41,9 @@ AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
     m_pUnk58 = TNULL;
     m_iUnk5C = 0;
     m_pPicture = TNULL;
-    m_pUnk6C = TNULL;
-    m_iUnk60 = -1;
-    m_fUnk68 = 0.0f;
+    m_pPlasma = TNULL;
+    m_iLevel = -1;
+    m_fIdleTime = 0.0f;
     m_iUnk74 = 1;
     AGameLoader::Unk7F00FCF4();
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
@@ -111,8 +111,8 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk58 != TNULL) {
         if (m_pUnk58->HasIdleTimeout() != TFALSE) {
-            m_fUnk68 += a_fDeltaTime;
-            if (m_fUnk68 > 30.0f) {
+            m_fIdleTime += a_fDeltaTime;
+            if (m_fIdleTime > 30.0f) {
                 AGameStateController::ms_pSingleton->Shutdown();
                 AGameStateController *pController = AGameStateController::ms_pSingleton;
                 AFrontEndSplashState *pSplash = new AFrontEndSplashState();
@@ -127,15 +127,15 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_iUnk5C != TFALSE) {
         AJoinManager::ms_pSingleton->ClearJoined();
-        if (m_iUnk60 == 14 || m_iUnk60 == 4 || m_iUnk60 == 17) {
+        if (m_iLevel == 14 || m_iLevel == 4 || m_iLevel == 17) {
             AFrontEndPreLevelMovieState *pPre = new AFrontEndPreLevelMovieState(TFALSE);
-            pPre->SetLevel(m_iUnk60);
+            pPre->SetLevel(m_iLevel);
             AGameStateController::ms_pSingleton->Shutdown();
             AGameStateController::ms_pSingleton->Unk7F011918(pPre);
             return TTRUE;
         }
 
-        LoadLevel(m_iUnk60);
+        LoadLevel(m_iLevel);
         return TTRUE;
     }
 
@@ -158,10 +158,10 @@ void AFrontEndMainMenuState::OnActivate()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pUnk6C = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
-    m_pUnk6C->SetDimensions(fWidth, fHeight);
-    pRoot->AddChildHead(m_pUnk6C);
-    m_pUnk6C->Tick(0.0f);
+    m_pPlasma = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
+    m_pPlasma->SetDimensions(fWidth, fHeight);
+    pRoot->AddChildHead(m_pPlasma);
+    m_pPlasma->Tick(0.0f);
     AGUISystemView::ms_pSingleton->m_uiUnkD0 = 0xF;
     PrintMemInfo("FE", TNULL);
     m_iUnk74 = 1;
@@ -175,10 +175,10 @@ void AFrontEndMainMenuState::OnDeactivate()
         m_pPicture = TNULL;
     }
 
-    if (m_pUnk6C) {
-        m_pUnk6C->RemoveFromParent();
-        delete m_pUnk6C;
-        m_pUnk6C = TNULL;
+    if (m_pPlasma) {
+        m_pPlasma->RemoveFromParent();
+        delete m_pPlasma;
+        m_pPlasma = TNULL;
     }
 
     TBOOL bSound = (ASoundManagerView::ms_pSingleton != TNULL);
@@ -216,13 +216,13 @@ void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
         m_pPicture->DestroyPictures();
     }
     m_pPicture->SetTexture(a_szName);
-    m_pUnk6C->m_uiFlags &= ~1;
+    m_pPlasma->m_uiFlags &= ~1;
 }
 
 void AFrontEndMainMenuState::HideBackground()
 {
     SetPicture(TNULL);
-    m_pUnk6C->m_uiFlags |= 1;
+    m_pPlasma->m_uiFlags |= 1;
 }
 
 void AFrontEndMainMenuState::OnSuspend() {}
@@ -233,7 +233,7 @@ TBOOL AFrontEndMainMenuState::ProcessCommand(TINT a_iCommand, const TInputInterf
 {
     if ((m_bUnk50 & 1) == 0)
         return TFALSE;
-    m_fUnk68 = 0.0f;
+    m_fIdleTime = 0.0f;
     return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->ProcessCommand(a_iCommand, a_pInputEvent);
 }
 
@@ -259,7 +259,7 @@ void AFrontEndMainMenuState::SetMenu(AMainMenuScreen *a_pMenu)
 
 void AFrontEndMainMenuState::StartLevel(TINT a_iUnk)
 {
-    m_iUnk60 = a_iUnk;
+    m_iLevel = a_iUnk;
     m_iUnk5C = 1;
 }
 

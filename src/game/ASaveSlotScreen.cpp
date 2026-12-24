@@ -125,9 +125,9 @@ void ASaveSlotScreen::Open()
         m_pMenu->AddSaveSlotEntry(&oRecord, SaveSlotChosenCallback, &m_aEntries[i]);
     }
 
-    m_pMenu->m_pUnkC->m_iUnkBC = 1;
+    m_pMenu->m_pHighlightBar->m_iMoveToTop = 1;
     MarkEmptySlots();
-    m_pMenu->m_pUnkC->Unk7F21A84C(0);
+    m_pMenu->m_pHighlightBar->Unk7F21A84C(0);
 
     m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
                          (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |

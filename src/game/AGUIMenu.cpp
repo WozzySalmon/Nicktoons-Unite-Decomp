@@ -79,22 +79,22 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
     : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk20(a_fUnk6), m_fUnk24(0.9f), m_fUnk28(1.0f),
-      m_pUnk30(TNULL), m_pUnk38(TNULL), m_pUnk68(TNULL), m_iUnk6C(1)
+      m_pUnk30(TNULL), m_pTitle(TNULL), m_pHintRow(TNULL), m_iUnk6C(1)
 {
     m_pFont = AMenuFont::ms_pUnk801956C4;
     TINT iR, iG, iB, iA;
     GetComponents(a_uiColour, iR, iG, iB, iA);
     iA = iA * 0.75f;
-    m_pUnkC = new AGUIHighlightBar(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
+    m_pHighlightBar = new AGUIHighlightBar(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
     m_pSlots = new TUnk7F20EFA4Slot[a_iCapacity];
-    m_pUnkC->SetAttachment(a_iUnk2, a_iUnk3);
-    m_pUnkC->SetDimensions(a_fWidth, a_fHeight);
+    m_pHighlightBar->SetAttachment(a_iUnk2, a_iUnk3);
+    m_pHighlightBar->SetDimensions(a_fWidth, a_fHeight);
     // White and opaque black as float colours: their 0.0f stays in f31 for
     // the fonts' widths below.
-    m_pUnk38 = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+    m_pTitle = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
                                 1, 0, (const TCHAR **)lbl_800A5004);
-    m_pUnk38->HideText();
-    m_pUnk38->m_fUnkA8 = 0.2f;
+    m_pTitle->HideText();
+    m_pTitle->m_fUnkA8 = 0.2f;
     m_pUnk2C = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk2C, AMenuFont::ms_pUnk801956CC, 0.0f);
     m_pUnk30 = new T2GUITextBox();
@@ -103,8 +103,8 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     m_pUnk58 = new T2GUIRectangle();
     m_pUnk54 = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk54, AMenuFont::ms_pSingleton, 0.0f);
-    a_pParent->AddChildTail(m_pUnkC);
-    a_pParent->AddChildTail(m_pUnk38);
+    a_pParent->AddChildTail(m_pHighlightBar);
+    a_pParent->AddChildTail(m_pTitle);
 }
 
 AGUIMenu::~AGUIMenu()
@@ -117,11 +117,11 @@ AGUIMenu::~AGUIMenu()
                 delete m_pSlots[i].m_pEntry;
         }
     }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        if (m_pUnk68)
-            delete m_pUnk68;
-        m_pUnk68 = TNULL;
+    if (m_pHintRow) {
+        m_pHintRow->RemoveFromParent();
+        if (m_pHintRow)
+            delete m_pHintRow;
+        m_pHintRow = TNULL;
     }
     if (m_pUnk54) {
         m_pUnk54->RemoveFromParent();
@@ -149,13 +149,13 @@ AGUIMenu::~AGUIMenu()
     }
     m_pUnk2C->RemoveFromParent();
     delete m_pUnk2C;
-    m_pUnk38->RemoveFromParent();
-    delete m_pUnk38;
+    m_pTitle->RemoveFromParent();
+    delete m_pTitle;
     if (m_pSlots)
         TFree(m_pSlots);
-    m_pUnkC->RemoveFromParent();
-    if (m_pUnkC)
-        delete m_pUnkC;
+    m_pHighlightBar->RemoveFromParent();
+    if (m_pHighlightBar)
+        delete m_pHighlightBar;
 }
 
 void AGUIMenu::SetMargins(TFLOAT a_f0, TFLOAT a_f1)
@@ -174,7 +174,7 @@ AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallbac
     else
         pFont = a_pFont;
     TFLOAT fWidth, fHeight;
-    m_pUnkC->GetDimensions(fWidth, fHeight);
+    m_pHighlightBar->GetDimensions(fWidth, fHeight);
     TFLOAT fUnk1 = m_fUnk20;
     if (a_fUnk1 != -1.0f)
         fUnk1 = a_fUnk1;
@@ -189,7 +189,7 @@ AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallbac
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->AddEntry(pEntry);
+    m_pHighlightBar->AddEntry(pEntry);
     m_iCount++;
     if (a_fUnk1 != -1.0f)
         pEntry->m_iUnkE8 = 1;
@@ -203,7 +203,7 @@ AGUIMenuSlider *AGUIMenu::AddSliderEntry(const AGUIMenuSliderRecord *a_pRecord, 
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->AddEntry(pEntry);
+    m_pHighlightBar->AddEntry(pEntry);
     m_iCount++;
     return pEntry;
 }
@@ -215,7 +215,7 @@ AGUIMenuToggle *AGUIMenu::AddToggleEntry(const AGUIMenuToggleRecord &a_rEntry, v
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->AddEntry(pEntry);
+    m_pHighlightBar->AddEntry(pEntry);
     m_iCount++;
     return pEntry;
 }
@@ -227,7 +227,7 @@ class AGUISaveSlot *AGUIMenu::AddSaveSlotEntry(const AGUISaveSlotRecord *a_pReco
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->AddEntry(pEntry);
+    m_pHighlightBar->AddEntry(pEntry);
     m_iCount++;
     return pEntry;
 }
@@ -236,7 +236,7 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
 {
     if (m_iUnk6C == 1)
         ASoundManager::ms_pSingleton->PlayCue(0);
-    m_pUnkC->LayOut(a_f1, a_f2, a_f3);
+    m_pHighlightBar->LayOut(a_f1, a_f2, a_f3);
     TFLOAT fTotal = a_f2;
     TFLOAT fWidthA = 0.0f;
     TFLOAT fWidthB = 0.0f;
@@ -261,7 +261,7 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
             pEntry->SetEntryWidth(fWidthB);
     }
     TFLOAT fBarWidth, fBarHeight;
-    m_pUnkC->GetMinimumSize(fBarWidth, fBarHeight);
+    m_pHighlightBar->GetMinimumSize(fBarWidth, fBarHeight);
     fWidthA += 120.0f;
     fTotal += fBarHeight + a_f1;
     TFLOAT fTitleWidth = 0.0f;
@@ -272,18 +272,18 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
     }
     if (a_f3 != -1.0f)
         fWidthA = a_f3;
-    m_pUnkC->SetDimensions(fWidthA, fTotal);
+    m_pHighlightBar->SetDimensions(fWidthA, fTotal);
     TFLOAT fTitleHeight = Unk7F2AD1B8(AMenuFont::ms_pUnk801956CC) * 1.25f + lbl_80195DE8;
     TFLOAT fTitleW, fTitleH;
-    m_pUnk38->GetMinimumSize(fTitleW, fTitleH);
+    m_pTitle->GetMinimumSize(fTitleW, fTitleH);
     fTitleHeight += fTitleH + fTitleH;
-    m_pUnk38->SetDimensions(fTitleWidth, fTitleHeight);
+    m_pTitle->SetDimensions(fTitleWidth, fTitleHeight);
     fTitleHeight = fTitleHeight * 0.5f;
-    m_pUnk38->SetTransform(0.0f, -fTotal * 0.5f - fTitleHeight + fTitleH, 0.0f);
+    m_pTitle->SetTransform(0.0f, -fTotal * 0.5f - fTitleHeight + fTitleH, 0.0f);
     if (!m_oUnk3C.Length())
-        m_pUnk38->m_uiFlags &= ~1;
+        m_pTitle->m_uiFlags &= ~1;
     if (a_iUnk != -1 && m_pSlots[a_iUnk].m_pEntry->m_bEnabled != 0) {
-        m_pUnkC->SelectEntry(m_pSlots[a_iUnk].m_pEntry);
+        m_pHighlightBar->SelectEntry(m_pSlots[a_iUnk].m_pEntry);
         for (TINT i = 0; i < m_iCapacity; i++) {
             if (i != a_iUnk)
                 m_pSlots[i].m_pEntry->Unhighlight();
@@ -292,7 +292,7 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
         TBOOL bFound = TFALSE;
         for (TINT i = 0; i < m_iCapacity; i++) {
             if (m_pSlots[i].m_pEntry->m_bEnabled != 0) {
-                m_pUnkC->SelectEntry(m_pSlots[i].m_pEntry);
+                m_pHighlightBar->SelectEntry(m_pSlots[i].m_pEntry);
                 bFound = TTRUE;
                 break;
             }
@@ -306,10 +306,10 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
 
 TINT AGUIMenu::Update(TFLOAT a_fDeltaTime)
 {
-    TINT iResult = m_pUnkC->Update(a_fDeltaTime, &m_iUnk14);
+    TINT iResult = m_pHighlightBar->Update(a_fDeltaTime, &m_iUnk14);
     m_iUnk14 = 0;
     TUnk7F20EFA4Slot *pFound = TNULL;
-    void *pSelected = m_pUnkC->m_pUnkB8;
+    void *pSelected = m_pHighlightBar->m_pSelected;
     for (TINT i = 0; i < m_iCapacity; i++) {
         if (m_pSlots[i].m_pEntry == pSelected)
             pFound = &m_pSlots[i];
@@ -410,35 +410,35 @@ AGUIMenuEntry *AGUIMenu::GetEntry(TINT a_iIndex)
 
 void AGUIMenu::Show(TINT a_bOn)
 {
-    if (m_pUnkC) {
+    if (m_pHighlightBar) {
         if (a_bOn == 1)
-            m_pUnkC->m_uiFlags |= 1;
+            m_pHighlightBar->m_uiFlags |= 1;
         else
-            m_pUnkC->m_uiFlags &= ~1;
+            m_pHighlightBar->m_uiFlags &= ~1;
     }
-    if (m_pUnk38) {
+    if (m_pTitle) {
         if (a_bOn) {
             if (m_oUnk3C.Length())
-                m_pUnk38->m_uiFlags |= 1;
+                m_pTitle->m_uiFlags |= 1;
         } else {
-            m_pUnk38->m_uiFlags &= ~1;
+            m_pTitle->m_uiFlags &= ~1;
         }
     }
-    if (m_pUnk68) {
+    if (m_pHintRow) {
         if (a_bOn == 1)
-            m_pUnk68->m_uiFlags |= 1;
+            m_pHintRow->m_uiFlags |= 1;
         else
-            m_pUnk68->m_uiFlags &= ~1;
+            m_pHintRow->m_uiFlags &= ~1;
     }
 }
 
 void AGUIMenu::ShowEntries(TINT a_bOn)
 {
-    if (m_pUnkC) {
+    if (m_pHighlightBar) {
         if (a_bOn == 1)
-            m_pUnkC->m_uiFlags |= 1;
+            m_pHighlightBar->m_uiFlags |= 1;
         else
-            m_pUnkC->m_uiFlags &= ~1;
+            m_pHighlightBar->m_uiFlags &= ~1;
     }
 }
 
@@ -454,7 +454,7 @@ void AGUIMenu::SetHint(const TWCHAR *a_wszText)
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
     m_pUnk2C->m_iUnk30 = m_pUnk2C->m_iUnk2C = 4;
-    m_pUnk38->m_pUnk9C->AddChildTail(m_pUnk2C);
+    m_pTitle->m_pContent->AddChildTail(m_pUnk2C);
 }
 
 void AGUIMenu::MoveHint(TFLOAT a_fUnk)
@@ -466,14 +466,14 @@ void AGUIMenu::MoveHint(TFLOAT a_fUnk)
 void AGUIMenu::SetScrollText(const AButtonHintTexts *a_pData)
 {
     AButtonHintRow *pText = new AButtonHintRow(*a_pData, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk1C);
-    m_pUnk68 = pText;
+    m_pHintRow = pText;
     pText->SetAttachment(4, 1);
-    m_pUnkC->AddChildTail(m_pUnk68);
+    m_pHighlightBar->AddChildTail(m_pHintRow);
     TFLOAT fWidth, fHeight;
-    m_pUnkC->GetDimensions(fWidth, fHeight);
+    m_pHighlightBar->GetDimensions(fWidth, fHeight);
     TFLOAT fX, fY;
-    m_pUnkC->m_oTransform.GetTranslation(fX, fY);
-    m_pUnk68->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + AHudData::ms_pSingleton->m_pUnk2C->m_fUnk14 +
+    m_pHighlightBar->m_oTransform.GetTranslation(fX, fY);
+    m_pHintRow->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + AHudData::ms_pSingleton->m_pUnk2C->m_fUnk14 +
                                                   AHudData::ms_pSingleton->m_pUnk2C->m_fUnk18);
 }
 
@@ -499,13 +499,13 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     pPicture->m_iUnk2C = 7;
     pPicture->m_iUnk30 = 1;
     m_pUnk58->m_uiFlags |= 1;
-    m_pUnk38->AddChildTail(m_pUnk58);
-    TFLOAT *pfPos = &m_pUnkC->m_oTransform.m_aVectors[0].x;
+    m_pTitle->AddChildTail(m_pUnk58);
+    TFLOAT *pfPos = &m_pHighlightBar->m_oTransform.m_aVectors[0].x;
     TFLOAT fX = pfPos[4];
     TFLOAT fY = pfPos[5];
     TFLOAT fPicWidth, fPicHeight;
     m_pUnk58->GetDimensions(fPicWidth, fPicHeight);
-    TFLOAT *pfPos2 = &m_pUnkC->m_oTransform.m_aVectors[0].x;
+    TFLOAT *pfPos2 = &m_pHighlightBar->m_oTransform.m_aVectors[0].x;
     fY += fPicHeight;
     pfPos2[4] = fX;
     pfPos2[5] = fY;
@@ -540,6 +540,6 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     m_pUnk34->m_iUnk3C = 0;
     m_pUnk34->m_iUnk30 = m_pUnk34->m_iUnk2C = 7;
     m_pUnk34->m_uiFlags |= 1;
-    m_pUnk38->AddChildTail(m_pUnk34);
+    m_pTitle->AddChildTail(m_pUnk34);
 }
 

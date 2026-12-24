@@ -21,12 +21,12 @@ extern const TFLOAT lbl_80198388;
 static ALinearPair s_oUnk7F1E3E68(0.0f, -0.5f);
 
 AFleabotShockwave::AFleabotShockwave()
-    : m_fUnk10(0.0f)
-    , m_fUnk14(0.0f)
-    , m_fUnk18(0.0f)
+    : m_fAge(0.0f)
+    , m_fGrowth(0.0f)
+    , m_fRadius(0.0f)
     , m_oUnk1C(0.25f, 0.0f)
 {
-    m_iUnk30 = 0;
+    m_iKind = 0;
 }
 
 AFleabotShockwave::~AFleabotShockwave()
@@ -36,9 +36,9 @@ AFleabotShockwave::~AFleabotShockwave()
 
 void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
 {
-    m_iUnk30 = a_iMode;
-    m_vUnk40 = a_rPosition;
-    m_pUnk50 = a_pOwner;
+    m_iKind = a_iMode;
+    m_vPosition = a_rPosition;
+    m_pOwner = a_pOwner;
 
     if (!m_aModels[0]) {
         AModelManager *pManager = lbl_801958A0;
@@ -67,7 +67,7 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT
         m_aModels[0]->SetOpacity(0.0f);
         m_aModels[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
-        switch (m_iUnk30) {
+        switch (m_iKind) {
         case 0:
             m_aModels[1]->SetVisible(1);
             break;
@@ -135,16 +135,16 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT
         }
     }
 
-    m_fUnk10 = 0.0f;
-    switch (m_iUnk30) {
+    m_fAge = 0.0f;
+    switch (m_iKind) {
     case 0:
-        m_fUnk14 = g_pUnk80195B1C->m_pUnk10->m_fUnk54;
+        m_fGrowth = g_pUnk80195B1C->m_pUnk10->m_fFleabotShockwaveSpeed;
         break;
     case 1:
-        m_fUnk14 = 3.0f;
+        m_fGrowth = 3.0f;
         break;
     }
-    m_fUnk18 = 0.1f;
+    m_fRadius = 0.1f;
     m_oUnk1C.Set(0.25f, 0.0f);
 }
 
@@ -153,28 +153,28 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     if (!HasModels())
         return;
 
-    TBOOL bStart = (m_fUnk18 == 0.1f);
-    m_fUnk10 += a_fDeltaTime;
-    switch (m_iUnk30) {
+    TBOOL bStart = (m_fRadius == 0.1f);
+    m_fAge += a_fDeltaTime;
+    switch (m_iKind) {
     case 0:
-        m_fUnk14 += a_fDeltaTime * g_pUnk80195B1C->m_pUnk10->m_fUnk58;
+        m_fGrowth += a_fDeltaTime * g_pUnk80195B1C->m_pUnk10->m_fUnk58;
         break;
     case 1:
-        m_fUnk14 += a_fDeltaTime * -1.5f;
+        m_fGrowth += a_fDeltaTime * -1.5f;
         break;
     }
 
-    if (m_fUnk10 > 2.0f) {
+    if (m_fAge > 2.0f) {
         DestroyModels();
         return;
     }
 
     TFLOAT fAlpha = 0.0f;
-    if (m_fUnk10 < 0.5f)
-        fAlpha = m_fUnk10 + m_fUnk10;
+    if (m_fAge < 0.5f)
+        fAlpha = m_fAge + m_fAge;
     else
-        fAlpha = 1.0f - (m_fUnk10 - 0.5f) * 0.6666667f;
-    if (m_iUnk30 == 1)
+        fAlpha = 1.0f - (m_fAge - 0.5f) * 0.6666667f;
+    if (m_iKind == 1)
         fAlpha *= 0.25f;
 
     m_aModels[0]->SetOpacity(fAlpha);
@@ -182,16 +182,16 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     m_aModels[2]->SetOpacity(fAlpha);
     m_aModels[3]->SetOpacity(fAlpha);
 
-    m_fUnk18 = m_fUnk14 * a_fDeltaTime + m_fUnk18;
-    SetModelUnk20(m_aModels[0], m_fUnk18);
-    m_aModels[2]->m_vUnk20.Set(m_fUnk18, m_fUnk18, m_fUnk18, 1.0f);
-    m_aModels[3]->m_vUnk20.Set(m_fUnk18, m_fUnk18, m_fUnk18, 1.0f);
+    m_fRadius = m_fGrowth * a_fDeltaTime + m_fRadius;
+    SetModelUnk20(m_aModels[0], m_fRadius);
+    m_aModels[2]->m_vScale.Set(m_fRadius, m_fRadius, m_fRadius, 1.0f);
+    m_aModels[3]->m_vScale.Set(m_fRadius, m_fRadius, m_fRadius, 1.0f);
     TVector4 vScale = TVector4::VEC_ZERO;
-    vScale.z = vScale.x = m_fUnk18 * 1.65f;
+    vScale.z = vScale.x = m_fRadius * 1.65f;
     vScale.y = 1.5f;
-    m_aModels[1]->m_vUnk20 = vScale;
+    m_aModels[1]->m_vScale = vScale;
 
-    if (m_iUnk30 != 1) {
+    if (m_iKind != 1) {
         TFLOAT fValue = m_oUnk1C.GetUnkC() + a_fDeltaTime * -0.125f;
         if (fValue < 0.0f)
             fValue = 0.0f;
@@ -202,7 +202,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 
     TFLOAT fRadius = g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f;
-        TFLOAT fMax = m_fUnk18 * fRadius;
+        TFLOAT fMax = m_fRadius * fRadius;
     TFLOAT fMin;
     if (bStart)
         fMin = 0.0f;
@@ -214,7 +214,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
         if (!pPlayer->m_oComponents.m_pMotor->IsOnGround())
             continue;
 
-        TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk40);
+        TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vPosition);
         if (fMax < fDist || fMin > fDist)
             continue;
 
@@ -222,15 +222,15 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
         if (pShield->IsUp()) {
             if (pShield->GetPhase() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;
-                TVector4 vDirection = m_vUnk40;
+                TVector4 vDirection = m_vPosition;
                 vDirection -= vShield;
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
                 TVector4 vTarget = vShield + vDirection * lbl_80198388;
-                pShield->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pUnk50)), 0x57, &vTarget);
+                pShield->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pOwner)), 0x57, &vTarget);
             }
         } else if (!pPlayer->GetPhasedOut()) {
-            pPlayer->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pUnk50)), 0x57, &m_vUnk40);
+            pPlayer->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pOwner)), 0x57, &m_vPosition);
         }
     }
 }

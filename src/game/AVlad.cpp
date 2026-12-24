@@ -93,7 +93,7 @@ AVlad::AVlad()
         pChar->SetPlayerControlled(0);
         pChar->ANTCharEntity::SetHalfSize(TVector4(0.5f, 1.2f, 0.5f, 1.0f));
 
-        TINT iHealth = *g_pUnk80195B1C->m_piUnk0;
+        TINT iHealth = *g_pUnk80195B1C->m_piHealth;
         pChar->m_iUnk17C = iHealth;
         m_iUnk180 = iHealth;
         m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
@@ -154,7 +154,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
     void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->GetSelectedEnemy();
     if (IsDead() != 0 && GetState() != 0x83) {
         OnDeath();
-        if (m_pUnk4AC->m_iUnk18 != 0)
+        if (m_pUnk4AC->m_iShown != 0)
             m_pUnk4AC->Stop();
         FindComponent<AVladSchedule>()->StartSchedule(0x10);
     }
@@ -165,10 +165,10 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
         m_fUnk434 -= a_fDeltaTime;
     if (m_fUnk438 > 0.0f)
         m_fUnk438 -= a_fDeltaTime;
-    if (!IsKnockedDown() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC &&
+    if (!IsKnockedDown() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage &&
         m_fUnk438 < 0.0f) {
         m_iUnk42C--;
-        m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fUnkD0;
+        m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fVladStunRecovery;
     }
 
     m_pUnk4AC->Update(a_fDeltaTime);
@@ -263,7 +263,7 @@ void AVlad::SetPhase(TINT a_iState)
         m_fUnk434 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fUnkB0, pValues->m_fUnkB4);
         if (m_pShield410->IsUp() == 0)
             m_pShield410->Raise();
-        if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iUnkCC)
+        if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage)
             m_iUnk42C = 0;
         break;
     }
@@ -283,13 +283,13 @@ void AVlad::SetPhase(TINT a_iState)
         m_fUnk434 = g_pUnk80195B1C->m_pUnkC->m_fUnkC8;
         if (m_pShield410->IsUp() != 0)
             m_pShield410->Lower();
-        if (m_pUnk4AC->m_iUnk18 == 0)
+        if (m_pUnk4AC->m_iShown == 0)
             m_pUnk4AC->Start();
         break;
     case 1:
     case 3:
     case 5:
-        if (m_pUnk4AC->m_iUnk18 != 0)
+        if (m_pUnk4AC->m_iShown != 0)
             m_pUnk4AC->Stop();
         m_iUnk414 = 1;
         break;
@@ -300,8 +300,8 @@ void AVlad::SetPhase(TINT a_iState)
 TFLOAT AVlad::GetBossHealthFraction()
 {
     AWalkerData *p = g_pUnk80195B1C->m_pUnkC;
-    if (m_iUnk42C < p->m_iUnkCC)
-        return (TFLOAT)(p->m_iUnkCC - m_iUnk42C) / (TFLOAT)p->m_iUnkCC;
+    if (m_iUnk42C < p->m_iVladStunDamage)
+        return (TFLOAT)(p->m_iVladStunDamage - m_iUnk42C) / (TFLOAT)p->m_iVladStunDamage;
     return 0.0f;
 }
 
@@ -408,9 +408,9 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     if (m_iUnk498 == 2) {
         m_pShield410->HandleMessage(a_pUnk, a_iUnk, a_pOut);
-        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC) {
+        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage) {
             m_iUnk42C += GetAttackDamage(a_iUnk);
-            if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iUnkCC) {
+            if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage) {
                 SetPhase(8);
                 return;
             }
@@ -429,7 +429,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iUnk414 = 1;
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
             ShowPhased(1);
-            pChar->m_pUnk20->m_iUnk38 = 0x10;
+            pChar->m_pUnk20->m_iFlags = 0x10;
             pChar->m_iUnk24 = 0x50;
             SetPhasedOut(1);
             FindComponent<AVladSchedule>()->StartSchedule(4);
@@ -456,7 +456,7 @@ void AVlad::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_iUnk414 = 1;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
-        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_pUnk20->m_iFlags = 0x10;
         pChar->m_iUnk24 = 0x50;
         SetPhasedOut(1);
     } else {
@@ -481,7 +481,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             }
             ShowPhased(0);
             SetPhasedOut(0);
-            pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+            pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
             pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
             if (m_iUnk498 == 1)
                 SetPhase(2);
@@ -495,7 +495,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         } else if (GetState() == 0x53) {
             ShowPhased(0);
             SetPhasedOut(0);
-            pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+            pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
             pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
             TVector4 vDestination = m_vUnk450;
             if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
@@ -565,7 +565,7 @@ void AVlad::PlayStateAnimation(TINT a_iState)
             m_pAnimD0->PlayAnimation(AVladStrings::ms_strPhaseOut);
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
-        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_pUnk20->m_iFlags = 0x10;
         pChar->m_iUnk24 = 0x50;
         SetPhasedOut(1);
         break;
@@ -700,12 +700,12 @@ void AVlad::StopHelperEffect()
 TFLOAT AVlad::GetAttackDelay()
 {
     if (m_iUnk180 >= m_iUnk17C)
-        return g_pUnk80195B1C->m_pUnkC->m_fUnkA8;
+        return g_pUnk80195B1C->m_pUnkC->m_fVladBarSpeed;
     TFLOAT fCurrent = (TFLOAT)m_iUnk180;
     TFLOAT fMax = (TFLOAT)m_iUnk17C;
     if (fCurrent < fMax * 0.1f)
         return g_pUnk80195B1C->m_pUnkC->m_fUnkAC;
-    TFLOAT fLow = g_pUnk80195B1C->m_pUnkC->m_fUnkA8;
+    TFLOAT fLow = g_pUnk80195B1C->m_pUnkC->m_fVladBarSpeed;
     TFLOAT fHigh = g_pUnk80195B1C->m_pUnkC->m_fUnkAC;
     return (fHigh - fLow) * (1.0f - (fCurrent - 0.1f) / fMax + 0.1f) + fLow;
 }
@@ -727,7 +727,7 @@ void AVlad::SetFrozen(TINT a_iUnk)
     if (m_pShield410->IsUp() != 0)
         m_pShield410->Lower();
     ADizzyStars *pEffect = m_pUnk4AC;
-    if (pEffect->m_iUnk18 != 0)
+    if (pEffect->m_iShown != 0)
         pEffect->Stop();
     AEnemy::SetFrozen(a_iUnk);
 }

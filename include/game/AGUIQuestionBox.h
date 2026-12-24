@@ -25,14 +25,14 @@ public:
     // 1.0f, 0.0f, -5.0f and 5.0f are the first constants in the .rodata.
     static TFLOAT UnkStripped(TFLOAT a_fValue, TFLOAT a_fOther) TSTRIPPED;
 
-    TINT m_iUnk4C;             // 0x4C: 1 while waiting
-    TINT m_iUnk50;             // 0x50: the choice
-    AGUIFrame *m_pUnk54;    // 0x54: the frame
-    T2GUITextBox *m_pUnk58;    // 0x58: the text
+    TINT m_iWaiting;             // 0x4C: 1 while waiting
+    TINT m_iChoice;             // 0x50: the choice
+    AGUIFrame *m_pFrame;    // 0x54: the frame
+    T2GUITextBox *m_pText;    // 0x58: the text
     T2GUIElement *m_pUnk5C;  // 0x5C
     T2GUIElement *m_pUnk60;  // 0x60
-    TINT m_iUnk64;             // 0x64: the key for choice 2
-    TINT m_iUnk68;             // 0x68: the key for choice 1
+    TINT m_iKeyForChoice2;             // 0x64: the key for choice 2
+    TINT m_iKeyForChoice1;             // 0x68: the key for choice 1
 };
 
 #endif

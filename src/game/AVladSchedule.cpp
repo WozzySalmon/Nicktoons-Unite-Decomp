@@ -144,10 +144,10 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x7A: {
-        AAIScheduleManager *pManager = m_pUnk18;
+        AAIScheduleManager *pManager = m_pManager;
         TFLOAT fTime = pManager->m_fUnkC;
-        TFLOAT fDelta = pManager->m_pUnk4 != TNULL
-            ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
+        TFLOAT fDelta = pManager->m_ppTasks != TNULL
+            ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
         if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->GetAttackDelay())
             OnTaskFinished(a_iUnk, 0);
     }

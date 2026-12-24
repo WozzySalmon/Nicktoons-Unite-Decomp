@@ -142,8 +142,8 @@ void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = 0.0f;
         TUINT8 aUnk[0x10];
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSphere(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
-        if (pHit && pHit->m_pUnk34->IsA(&AEnemy::ms_oClass)) {
-            TObject &oObject = *pHit->m_pUnk34;
+        if (pHit && pHit->m_pOwner->IsA(&AEnemy::ms_oClass)) {
+            TObject &oObject = *pHit->m_pOwner;
             static_cast<ANTWorldEntity &>(oObject).HandleMessage(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);
         }
     }

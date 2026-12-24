@@ -16,7 +16,7 @@ ACalamitousCollisionEntity::ACalamitousCollisionEntity()
     TVector4 oVector(3.5f, 10.0f, 3.0f, 1.0f);
     ACalamitousCollisionEntity::SetHalfSize(oVector);
 
-    m_pUnk20->m_iUnk38 = 0x211;
+    m_pUnk20->m_iFlags = 0x211;
     m_iUnk24 = lbl_80197CFC | 0xA;
 }
 
@@ -29,12 +29,12 @@ void ACalamitousCollisionEntity::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntity::SetPosition(a_rcPosition);
     TVector4 oVector = GetCentre();
-    m_pUnk20->m_vUnk10 = oVector;
+    m_pUnk20->m_vCentre = oVector;
 }
 
 void ACalamitousCollisionEntity::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
     UpdateRadius();
 }

@@ -33,7 +33,7 @@ void AGorillaSchedule::DeinitialiseClass() {}
 TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
 {
     TINT iId = a_iUnk;
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
 
     switch (iId) {
     case 4:
@@ -41,8 +41,8 @@ TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
     case 9:
     case 0xF:
     case 0x99: {
-        AAIBehaviour *pBehaviour = (AAIBehaviour *)m_pUnk20;
-        return pBehaviour->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, iId);
+        AAIBehaviour *pBehaviour = (AAIBehaviour *)m_pBehaviour;
+        return pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, iId);
     }
     default:
         return AAISchedule::StartTask(iId);
@@ -74,11 +74,11 @@ void AGorillaSchedule::OnTaskFailed(TINT a_iUnk)
 TBOOL AGorillaSchedule::HasTaskTimedOut()
 {
     TBOOL bResult = 0;
-    TFLOAT fValue = m_pUnk18->m_pUnk4 ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
+    TFLOAT fValue = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
 
     if (fValue > 0.0f) {
-        TFLOAT fLimit = m_pUnk18->m_fUnkC;
-        TFLOAT fCurrent = m_pUnk18->m_pUnk4 ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
+        TFLOAT fLimit = m_pManager->m_fUnkC;
+        TFLOAT fCurrent = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
         if (fLimit > fCurrent)
             bResult = 1;
     }

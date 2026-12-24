@@ -103,7 +103,7 @@ void ASkinShaderHAL::StartFlush()
     TFLOAT fStart = pContext->m_fFogDistanceStart;
     TFLOAT fEnd = pContext->m_fFogDistanceEnd;
     TFLOAT fNear = 1.0f;
-    TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
+    TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
     GXColor colour = { 0, 0, 0, 0 };
     colour.r = (TUINT8)(TINT)(oFog.x * 255.0f);
     colour.g = (TUINT8)(TINT)(oFog.y * 255.0f);

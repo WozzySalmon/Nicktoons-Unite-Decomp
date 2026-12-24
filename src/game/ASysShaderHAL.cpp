@@ -135,7 +135,7 @@ void ASysShaderHAL::StartFlush()
     TVector4 oFogColour = pContext->m_FogColor;
     TFLOAT fStart = pContext->m_fFogDistanceStart;
     TFLOAT fEnd = pContext->m_fFogDistanceEnd;
-    TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
+    TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
     GXColor oColour = { (TUINT8)(oFogColour.x * 255.0f), (TUINT8)(oFogColour.y * 255.0f),
                         (TUINT8)(oFogColour.z * 255.0f), 0xFF };
 

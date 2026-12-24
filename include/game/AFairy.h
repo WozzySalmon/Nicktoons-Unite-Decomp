@@ -29,11 +29,11 @@ public:
 
     TINT m_iUnk170;                    // 0x170
     ANamedAnimation *m_pAnim174;          // 0x174: the "anim_dest" animation
-    TRef<AModelInstance> m_pUnk178;    // 0x178: the counted "fx_fairyglow" model
-    TINT m_iUnk17C;                    // 0x17C: the "c_spine" bone
-    TFLOAT m_fUnk180;                  // 0x180: the fairy's animation time
-    TFLOAT m_fUnk184;                  // 0x184: the glow's timer
-    AParticleEmitter *m_pUnk188;        // 0x188: the glow effect
+    TRef<AModelInstance> m_pGlowModel;    // 0x178: the counted "fx_fairyglow" model
+    TINT m_iSpineBone;                    // 0x17C: the "c_spine" bone
+    TFLOAT m_fAnimationTime;                  // 0x180: the fairy's animation time
+    TFLOAT m_fGlowTime;                  // 0x184: the glow's timer
+    AParticleEmitter *m_pGlowEffect;        // 0x188: the glow effect
     TUINT8 m_aUnk18C[0x4];             // 0x18C..0x18F
 };
 

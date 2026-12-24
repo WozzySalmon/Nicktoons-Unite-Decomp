@@ -40,7 +40,7 @@ AShieldCalamitousVlad::~AShieldCalamitousVlad()
 void AShieldCalamitousVlad::Raise()
 {
     AShield::Raise();
-    m_pUnk20->m_iUnk38 = 0x80;
+    m_pUnk20->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
     v.Add(m_vecUnk1A0);
     for (TINT i = 0; i < 3; i++)

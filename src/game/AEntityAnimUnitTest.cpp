@@ -31,7 +31,7 @@ AEntityAnimUnitTest::AEntityAnimUnitTest()
     TFLOAT fHalf = 0.5f;
     SetHalfSize(TVector4(fOne, fHalf, fOne, fOne));
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
-    m_pUnk20->m_vUnk20 = TVector4(fOne, fHalf, fOne, fOne);
+    m_pUnk20->m_vHalfSize = TVector4(fOne, fHalf, fOne, fOne);
 }
 
 AEntityAnimUnitTest::~AEntityAnimUnitTest()
@@ -48,13 +48,13 @@ void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
     TINT iOut4C;
     TFLOAT fDistance = fDelta;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
-        m_pUnk20->m_vUnk10, m_pUnk20->m_vUnk20, TVector4::VEC_NEGY,
+        m_pUnk20->m_vCentre, m_pUnk20->m_vHalfSize, TVector4::VEC_NEGY,
         &fDistance, &oOut18, 0.0f, &iOut4C, m_pUnk20, 0, 0, -0xB1, 0x27);
 
-    if (pHit && pHit->m_iUnk3C == 2) {
+    if (pHit && pHit->m_iOwnerKind == 2) {
         // m_pUnk34 is the entity's TObject part at +0x18. GCC knows the
         // address of a reference is not null, so this adds no null test.
-        TObject &rObject = *pHit->m_pUnk34;
+        TObject &rObject = *pHit->m_pOwner;
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(&rObject);
         TVector4 oHit = pEntity->m_vTranslation;
         oHit.y -= fDelta;

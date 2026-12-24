@@ -218,7 +218,7 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
         }
         if (m_aoModels[0]) {
             if (fSize > 0.0f)
-                m_aoModels[0]->m_vUnk20 = TVector4(1.0f, fSize, 1.0f, 1.0f);
+                m_aoModels[0]->m_vScale = TVector4(1.0f, fSize, 1.0f, 1.0f);
             else
                 fAlpha = 0.0f;
             m_aoModels[0]->SetOpacity(fAlpha);

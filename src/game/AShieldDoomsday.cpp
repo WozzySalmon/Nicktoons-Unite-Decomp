@@ -39,7 +39,7 @@ void AShieldDoomsday::Raise()
     AShield::Raise();
     m_iUnk15C = 1;
     SetVisible(1);
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
 
     {
         TRef<AModelInstance> refModel(m_pAnimD0->GetModelRef());

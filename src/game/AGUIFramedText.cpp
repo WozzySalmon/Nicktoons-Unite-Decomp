@@ -69,9 +69,9 @@ AGUIFramedText::AGUIFramedText()
     m_fUnkD0 = 0.0f;
     m_fUnkE0 = 0.5f;
     m_fUnkE4 = 0.75f;
-    m_iUnkCC = 0;
+    m_iSelected = 0;
     m_pwszCopy = TNULL;
-    m_iUnkD8 = 0;
+    m_iFixedColour = 0;
     m_iUnkE8 = 0;
 }
 
@@ -131,7 +131,7 @@ void AGUIFramedText::Highlight()
     T2GUITextBox *pText = &m_oText;
     pText->m_fUnk54 = m_fUnkE4;
     pText->m_iUnk5C = 1;
-    if (m_iUnkD8 == 0)
+    if (m_iFixedColour == 0)
         pText->m_iUnk3C = -1;
     pText->m_fUnk34 = m_fUnkDC * m_fUnkE4;
     pText->m_iUnk5C = 1;
@@ -149,7 +149,7 @@ void AGUIFramedText::Highlight()
     pKnob1->m_iUnk2C = 5;
     pKnob1->m_iUnk30 = 4;
     AddChildTail(m_apKnob[1]);
-    m_iUnkCC = 1;
+    m_iSelected = 1;
 }
 
 void AGUIFramedText::Unhighlight()
@@ -161,33 +161,33 @@ void AGUIFramedText::Unhighlight()
     pText->m_fUnk54 = m_fUnkE0;
     pText->m_iUnk5C = 1;
     pText->m_fUnk34 = m_fUnkDC;
-    if (m_iUnkD8 == 0) {
+    if (m_iFixedColour == 0) {
         if (m_bEnabled != 0)
             pText->m_iUnk3C = 0xFF00FF;
         else
             pText->m_iUnk3C = 0x7F00FF;
     }
-    m_iUnkCC = 0;
+    m_iSelected = 0;
 }
 
 void AGUIFramedText::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
-    if (m_iUnkD8 == 0)
+    if (m_iFixedColour == 0)
         m_oText.m_iUnk3C = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
 }
 
 void AGUIFramedText::SetTextColour(TUINT32 a_uiColour, TINT a_iFixed)
 {
     m_oText.m_iUnk3C = a_uiColour;
-    m_iUnkD8 = a_iFixed;
+    m_iFixedColour = a_iFixed;
     m_bEnabled = a_iFixed ^ 1;
 }
 
 void AGUIFramedText::Render()
 {
     T2GUIElement::Render();
-    if (m_iUnkCC != 0)
+    if (m_iSelected != 0)
         m_oText.RenderWithCallback((void *)ShakeTextCallback);
     else
         m_oText.RenderWithCallback(TNULL);

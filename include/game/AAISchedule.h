@@ -7,8 +7,8 @@
 
 inline TFLOAT AAIScheduleManager::GetTaskTimeLimit() const
 {
-    if (m_pUnk4 != TNULL)
-        return (*m_pUnk4)[m_iUnk0].m_fUnk4;
+    if (m_ppTasks != TNULL)
+        return (*m_ppTasks)[m_iUnk0].m_fUnk4;
     return 0.0f;
 }
 
@@ -102,10 +102,10 @@ public:
     // the owner's 0x84), else 1.
     TINT GetMoveState();
 
-    AAIScheduleManager *m_pUnk18; // 0x18: the schedule manager (fn_7F1C2810)
-    TINT m_iUnk1C;          // 0x1C: TTRUE while a schedule runs
-    class AAIBehaviour *m_pUnk20; // 0x20: the behaviour that runs this schedule
-    class AAINavigator *m_pUnk24; // 0x24: the owner's navigator
+    AAIScheduleManager *m_pManager; // 0x18: the schedule manager (fn_7F1C2810)
+    TINT m_iRunning;          // 0x1C: TTRUE while a schedule runs
+    class AAIBehaviour *m_pBehaviour; // 0x20: the behaviour that runs this schedule
+    class AAINavigator *m_pNavigator; // 0x24: the owner's navigator
     CustomInterruptMap m_oCustomInterrupts; // 0x28
 };
 

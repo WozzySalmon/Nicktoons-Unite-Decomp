@@ -26,16 +26,16 @@
 #include "game/AFreeCamera.h"
 
 ACounterHudElement::ACounterHudElement()
-    : AHudElement(0x100), m_iUnk18(0), m_pUnk1C(TNULL), m_pUnk20(TNULL), m_pUnk24(TNULL)
+    : AHudElement(0x100), m_iUnk18(0), m_pFrame(TNULL), m_pBackground(TNULL), m_pIcon(TNULL)
 {
     m_iUnk5C = 0;
-    m_fUnk60 = 0.0f;
+    m_fFadeTime = 0.0f;
     m_iUnkE4 = 0;
-    m_vUnkE8.x = 0.0f;
-    m_vUnkE8.y = 0.0f;
+    m_vFramePosition.x = 0.0f;
+    m_vFramePosition.y = 0.0f;
     m_iUnkF0 = 0;
-    m_pUnk28 = TNULL;
-    m_pUnk2C = TNULL;
+    m_pCount = TNULL;
+    m_pCountShadow = TNULL;
     Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(0));
 }
 
@@ -47,33 +47,33 @@ TBOOL ACounterHudElement::OnAttach()
 {
     m_oStyle.m_pFont = (T2GUIFont *)ATitleFont::ms_pValue;
 
-    m_pUnk28 = new T2GUITextBox();
-    m_pUnk28->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
-    m_pUnk28->SetText(m_wszText);
-    m_pUnk28->SetFlag(1, TFALSE);
+    m_pCount = new T2GUITextBox();
+    m_pCount->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
+    m_pCount->SetText(m_wszText);
+    m_pCount->SetFlag(1, TFALSE);
 
-    m_pUnk2C = new T2GUITextBox();
-    m_pUnk2C->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
-    m_pUnk2C->SetText(m_wszText);
-    m_pUnk2C->m_iUnk3C = 0xFF;
+    m_pCountShadow = new T2GUITextBox();
+    m_pCountShadow->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
+    m_pCountShadow->SetText(m_wszText);
+    m_pCountShadow->m_iUnk3C = 0xFF;
     TFLOAT fZero = 0.0f;
-    m_pUnk2C->SetFlag(1, TFALSE);
+    m_pCountShadow->SetFlag(1, TFALSE);
 
-    m_pUnk20 = new T2GUIRectangle();
-    m_pUnk20->Create(1.0f, 1.0f);
-    m_pUnk20->SetFlag(1, TFALSE);
+    m_pBackground = new T2GUIRectangle();
+    m_pBackground->Create(1.0f, 1.0f);
+    m_pBackground->SetFlag(1, TFALSE);
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("TickBit");
-    m_pUnk24 = new AGUIFadingPicture();
-    m_pUnk24->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pIcon = new AGUIFadingPicture();
+    m_pIcon->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnk24->SetAttachment(3, 5);
-    m_pUnk24->SetPicture(pSection);
+    m_pIcon->SetAttachment(3, 5);
+    m_pIcon->SetPicture(pSection);
     TFLOAT fScale = 1.75f;
-    m_pUnk24->SetFlag(1, TFALSE);
-    m_pUnk24->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk24->m_fUnk00;
-    m_pUnk24->m_fUnk80 = AHudData::ms_pSingleton->m_pUnk24->m_fUnk04;
-    T2GUITransform &rTransform = m_pUnk24->m_oTransform;
+    m_pIcon->SetFlag(1, TFALSE);
+    m_pIcon->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk24->m_fUnk00;
+    m_pIcon->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pUnk24->m_fUnk04;
+    T2GUITransform &rTransform = m_pIcon->m_oTransform;
     T2GUITransform oScale;
     oScale.m_aVectors[0].x = fScale;
     oScale.m_aVectors[0].y = fZero;
@@ -83,58 +83,58 @@ TBOOL ACounterHudElement::OnAttach()
     oScale.m_aVectors[2].y = fZero;
     rTransform.PreMultiply(oScale);
 
-    m_pUnk2C->RemoveFromParent();
-    m_pUnk2C->SetAttachment(3, 3);
-    m_pUnk28->RemoveFromParent();
+    m_pCountShadow->RemoveFromParent();
+    m_pCountShadow->SetAttachment(3, 3);
+    m_pCount->RemoveFromParent();
     T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk28;
-    m_pUnk28->SetAttachment(3, 3);
-    m_pUnk20->RemoveFromParent();
-    m_pUnk20->SetAttachment(2, 2);
+    m_pCount->SetAttachment(3, 3);
+    m_pBackground->RemoveFromParent();
+    m_pBackground->SetAttachment(2, 2);
 
-    m_pUnk1C = new T2GUIRectangle();
+    m_pFrame = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
     GetSize(fWidth, fHeight);
-    m_pUnk1C->Create(fWidth, fHeight);
-    m_pUnk1C->Show();
-    m_pUnk1C->SetAttachment(2, 2);
-    m_pUnk1C->m_iUnk3C = 0;
-    m_pUnk1C->AddChildTail(m_pUnk20);
-    m_pUnk1C->AddChildTail(m_pUnk2C);
-    m_pUnk1C->AddChildTail(m_pUnk28);
-    m_pUnk20->AddChildTail(m_pUnk24);
-    pRoot->AddChildTail(m_pUnk1C);
-    m_pUnk2C->SetTransform((TFLOAT)m_oStyle.m_iX, (TFLOAT)m_oStyle.m_iY, fZero);
+    m_pFrame->Create(fWidth, fHeight);
+    m_pFrame->Show();
+    m_pFrame->SetAttachment(2, 2);
+    m_pFrame->m_iUnk3C = 0;
+    m_pFrame->AddChildTail(m_pBackground);
+    m_pFrame->AddChildTail(m_pCountShadow);
+    m_pFrame->AddChildTail(m_pCount);
+    m_pBackground->AddChildTail(m_pIcon);
+    pRoot->AddChildTail(m_pFrame);
+    m_pCountShadow->SetTransform((TFLOAT)m_oStyle.m_iX, (TFLOAT)m_oStyle.m_iY, fZero);
 
-    m_pUnk1C->m_oTransform.GetTranslation(m_vUnkE8);
+    m_pFrame->m_oTransform.GetTranslation(m_vFramePosition);
     return TTRUE;
 }
 
 void ACounterHudElement::OnDetach()
 {
-    if (m_pUnk24) {
-        m_pUnk24->RemoveFromParent();
-        delete m_pUnk24;
-        m_pUnk24 = TNULL;
+    if (m_pIcon) {
+        m_pIcon->RemoveFromParent();
+        delete m_pIcon;
+        m_pIcon = TNULL;
     }
-    if (m_pUnk20) {
-        m_pUnk20->RemoveFromParent();
-        delete m_pUnk20;
-        m_pUnk20 = TNULL;
+    if (m_pBackground) {
+        m_pBackground->RemoveFromParent();
+        delete m_pBackground;
+        m_pBackground = TNULL;
     }
-    if (m_pUnk28) {
-        m_pUnk28->RemoveFromParent();
-        delete m_pUnk28;
-        m_pUnk28 = TNULL;
+    if (m_pCount) {
+        m_pCount->RemoveFromParent();
+        delete m_pCount;
+        m_pCount = TNULL;
     }
-    if (m_pUnk2C) {
-        m_pUnk2C->RemoveFromParent();
-        delete m_pUnk2C;
-        m_pUnk2C = TNULL;
+    if (m_pCountShadow) {
+        m_pCountShadow->RemoveFromParent();
+        delete m_pCountShadow;
+        m_pCountShadow = TNULL;
     }
-    if (m_pUnk1C) {
-        m_pUnk1C->RemoveFromParent();
-        delete m_pUnk1C;
-        m_pUnk1C = TNULL;
+    if (m_pFrame) {
+        m_pFrame->RemoveFromParent();
+        delete m_pFrame;
+        m_pFrame = TNULL;
     }
 }
 
@@ -153,7 +153,7 @@ void ACounterHudElement::Hide()
     ShowCounter(0);
     TUnk7F015928::ms_pSingleton->m_iUnk8 = 0;
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
-    if (m_pUnk24 != TNULL) {
+    if (m_pIcon != TNULL) {
         TINT iSaved = m_iUnkF0;
         ShowComplete(0);
         m_iUnkF0 = iSaved;
@@ -163,19 +163,19 @@ void ACounterHudElement::Hide()
 
 void ACounterHudElement::ShowCounter(TINT a_iValue)
 {
-    if (m_pUnk28 && m_pUnk2C && m_pUnk20) {
+    if (m_pCount && m_pCountShadow && m_pBackground) {
         m_iUnk18 = a_iValue;
         if (a_iValue == 1) {
-            m_pUnk20->Show();
-            m_pUnk28->Show();
-            m_pUnk2C->Show();
+            m_pBackground->Show();
+            m_pCount->Show();
+            m_pCountShadow->Show();
         } else {
-            if (m_pUnk20->IsVisible() == TTRUE)
-                m_pUnk20->SetFlag(1, TFALSE);
-            if (m_pUnk28->IsVisible() == TTRUE)
-                m_pUnk28->SetFlag(1, TFALSE);
-            if (m_pUnk2C->IsVisible() == TTRUE)
-                m_pUnk2C->SetFlag(1, TFALSE);
+            if (m_pBackground->IsVisible() == TTRUE)
+                m_pBackground->SetFlag(1, TFALSE);
+            if (m_pCount->IsVisible() == TTRUE)
+                m_pCount->SetFlag(1, TFALSE);
+            if (m_pCountShadow->IsVisible() == TTRUE)
+                m_pCountShadow->SetFlag(1, TFALSE);
         }
     }
 }
@@ -184,28 +184,28 @@ void ACounterHudElement::ShowComplete(TINT a_iValue)
 {
     m_iUnkF0 = a_iValue;
     if (a_iValue == 1) {
-        m_pUnk28->SetFlag(1, TFALSE);
-        m_pUnk2C->SetFlag(1, TFALSE);
-    } else if (m_pUnk20 && m_pUnk20->IsVisible() == TTRUE) {
-        m_pUnk28->Show();
-        m_pUnk2C->Show();
+        m_pCount->SetFlag(1, TFALSE);
+        m_pCountShadow->SetFlag(1, TFALSE);
+    } else if (m_pBackground && m_pBackground->IsVisible() == TTRUE) {
+        m_pCount->Show();
+        m_pCountShadow->Show();
     }
-    m_pUnk24->SetFlag(1, a_iValue);
+    m_pIcon->SetFlag(1, a_iValue);
 }
 
 void ACounterHudElement::StartFadeOut(TINT a_iValue)
 {
     m_iUnk5C = a_iValue;
-    m_fUnk60 = AHudData::ms_pSingleton->m_pUnk24->m_fUnk00;
-    if (m_pUnk24)
-        m_pUnk24->SetAlphaAnimation(a_iValue, 0, 1);
+    m_fFadeTime = AHudData::ms_pSingleton->m_pUnk24->m_fUnk00;
+    if (m_pIcon)
+        m_pIcon->SetAlphaAnimation(a_iValue, 0, 1);
 }
 
 void ACounterHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
-    TUINT32 uiCountColour = m_pUnk28->m_iUnk3C;
-    TUINT32 uiShadowColour = m_pUnk2C->m_iUnk3C;
-    TUINT32 uiBackColour = m_pUnk20->m_iUnk3C;
+    TUINT32 uiCountColour = m_pCount->m_iUnk3C;
+    TUINT32 uiShadowColour = m_pCountShadow->m_iUnk3C;
+    TUINT32 uiBackColour = m_pBackground->m_iUnk3C;
     TINT iMax = 0xFF;
     TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF) / (TFLOAT)iMax;
     TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / (TFLOAT)iMax;
@@ -226,17 +226,17 @@ void ACounterHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     uiCountColour = (iCountRed << 24) | (iCountRed << 16) | (iCountRed << 8) | iAlpha;
     uiShadowColour = (iShadowRed << 24) | (iShadowRed << 16) | (iShadowRed << 8) | iAlpha;
     uiBackColour = (iBackRed << 24) | (iBackRed << 16) | (iBackRed << 8) | iAlpha;
-    m_pUnk20->m_iUnk3C = uiBackColour;
-    m_pUnk28->m_iUnk3C = uiCountColour;
-    m_pUnk2C->m_iUnk3C = uiShadowColour;
+    m_pBackground->m_iUnk3C = uiBackColour;
+    m_pCount->m_iUnk3C = uiCountColour;
+    m_pCountShadow->m_iUnk3C = uiShadowColour;
 }
 
 void ACounterHudElement::SetCounterText(const TWCHAR *a_wszText)
 {
-    m_pUnk28->SetText(a_wszText);
-    m_pUnk2C->SetText(a_wszText);
-    m_pUnk28->SetLayoutWidth(m_oStyle.m_pFont->GetTextWidth(a_wszText, 1.0f));
-    m_pUnk2C->SetLayoutWidth(m_oStyle.m_pFont->GetTextWidth(a_wszText, 1.0f));
+    m_pCount->SetText(a_wszText);
+    m_pCountShadow->SetText(a_wszText);
+    m_pCount->SetLayoutWidth(m_oStyle.m_pFont->GetTextWidth(a_wszText, 1.0f));
+    m_pCountShadow->SetLayoutWidth(m_oStyle.m_pFont->GetTextWidth(a_wszText, 1.0f));
 }
 
 void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
@@ -245,14 +245,14 @@ void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
         return;
     TBOOL bRaised = TUnk7F015928::ms_pSingleton->m_iUnk4 == 1 && TUnk7F015928::ms_pSingleton->m_iUnk8 == 1;
     if (bRaised == TTRUE) {
-        T2GUITransform &rTransform = m_pUnk1C->m_oTransform;
-        rTransform.SetTranslation(m_vUnkE8.x, m_vUnkE8.y + AHudData::ms_pSingleton->m_pUnk24->m_fUnk08);
+        T2GUITransform &rTransform = m_pFrame->m_oTransform;
+        rTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y + AHudData::ms_pSingleton->m_pUnk24->m_fUnk08);
     } else {
-        m_pUnk1C->m_oTransform.SetTranslation(m_vUnkE8.x, m_vUnkE8.y);
+        m_pFrame->m_oTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y);
     }
-    if (m_fUnk60 >= 0.0f) {
-        m_fUnk60 -= a_fDeltaTime;
-        if (m_fUnk60 >= 0.0f)
+    if (m_fFadeTime >= 0.0f) {
+        m_fFadeTime -= a_fDeltaTime;
+        if (m_fFadeTime >= 0.0f)
             return;
     }
     if (m_iUnk5C == 1)
@@ -269,20 +269,20 @@ void ACounterHudElement::UpdateCounter()
         m_oStyle.m_pUnk08 = ASubquestItemManager::ms_pSingleton->GetIcon();
         m_oStyle.m_uiColour = ASubquestItemManager::ms_pSingleton->GetIconColour();
         if (m_oStyle.m_pUnk08) {
-            m_pUnk20->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
+            m_pBackground->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
                                   (TFLOAT)(m_oStyle.m_pUnk08->m_iUnk14 - m_oStyle.m_pUnk08->m_iUnk0C));
-            m_pUnk20->SetMaterial(m_oStyle.m_pUnk08);
+            m_pBackground->SetMaterial(m_oStyle.m_pUnk08);
         }
-        if (m_pUnk28 && m_pUnk2C)
-            m_pUnk28->m_iUnk3C = m_oStyle.m_uiColour;
+        if (m_pCount && m_pCountShadow)
+            m_pCount->m_iUnk3C = m_oStyle.m_uiColour;
         UpdateSize();
-        m_pUnk20->SetAlpha(1.0f);
-        m_pUnk28->SetAlpha(1.0f);
-        m_pUnk2C->SetAlpha(1.0f);
-        if (m_pUnk24)
-            m_pUnk24->m_oPicture.SetAlpha(1.0f);
+        m_pBackground->SetAlpha(1.0f);
+        m_pCount->SetAlpha(1.0f);
+        m_pCountShadow->SetAlpha(1.0f);
+        if (m_pIcon)
+            m_pIcon->m_oPicture.SetAlpha(1.0f);
         m_iUnk5C = 0;
-        m_fUnk60 = 0.0f;
+        m_fFadeTime = 0.0f;
     }
 }
 
@@ -290,14 +290,14 @@ void ACounterHudElement::UpdateSize()
 {
     TFLOAT fWidth, fHeight;
     GetSize(fWidth, fHeight);
-    m_pUnk1C->SetDimensions(fWidth, fHeight);
+    m_pFrame->SetDimensions(fWidth, fHeight);
 }
 
 void ACounterHudElement::GetSize(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fX1, fY1, fX2, fY2;
-    m_pUnk28->GetDimensions(fX1, fY1);
-    ((T2GUITextBox *)m_pUnk20)->GetDimensions(fX2, fY2);
+    m_pCount->GetDimensions(fX1, fY1);
+    ((T2GUITextBox *)m_pBackground)->GetDimensions(fX2, fY2);
     a_rfX = fX1 + fX2 + 4.0f;
     a_rfY = fY2;
 }

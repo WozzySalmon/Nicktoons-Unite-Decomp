@@ -14,35 +14,35 @@ struct AGUIMenuButtonRecord {
         m_pFont = TNULL;
         m_wszText = TNULL;
         m_fUnk08 = 0.0f;
-        m_fUnk0C = 1.0f;
-        m_fUnk10 = 1.25f;
+        m_fScale = 1.0f;
+        m_fSelectedScale = 1.25f;
         m_uiUnk14 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
         m_uiUnk18 = Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f);
         m_uiUnk1C = Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f);
         m_uiUnk20 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
-        m_fUnk24 = 0.0f;
+        m_fWidth = 0.0f;
     }
 
     AMenuFont *m_pFont; // 0x00
     const TWCHAR *m_wszText; // 0x04
     TFLOAT m_fUnk08;      // 0x08
-    TFLOAT m_fUnk0C;      // 0x0C: the text's scale
-    TFLOAT m_fUnk10;      // 0x10: its scale when selected
+    TFLOAT m_fScale;      // 0x0C: the text's scale
+    TFLOAT m_fSelectedScale;      // 0x10: its scale when selected
     TUINT32 m_uiUnk14;   // 0x14: colours
     TUINT32 m_uiUnk18;   // 0x18
     TUINT32 m_uiUnk1C;   // 0x1C
     TUINT32 m_uiUnk20;   // 0x20
-    TFLOAT m_fUnk24;      // 0x24: the width
+    TFLOAT m_fWidth;      // 0x24: the width
 };
 
 // A text entry's look (0x28 bytes, at its 0xC4): the record's fields, with
 // its own copy of the text.
 struct AGUIMenuButtonStyle {
     AGUIMenuButtonStyle()
-        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f),
+        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fScale(1.0f), m_fSelectedScale(1.25f),
           m_uiUnk14(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f)), m_uiUnk18(Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f)),
           m_uiUnk1C(Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f)), m_uiUnk20(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f)),
-          m_fUnk24(0.0f)
+          m_fWidth(0.0f)
     {
     }
     // Copies a record and its text; returns a copy (defined in
@@ -52,13 +52,13 @@ struct AGUIMenuButtonStyle {
     AMenuFont *m_pFont; // 0x00
     TWCHAR *m_wszText;    // 0x04: a copy
     TFLOAT m_fUnk08;      // 0x08
-    TFLOAT m_fUnk0C;      // 0x0C: the text's scale
-    TFLOAT m_fUnk10;      // 0x10: its scale when selected
+    TFLOAT m_fScale;      // 0x0C: the text's scale
+    TFLOAT m_fSelectedScale;      // 0x10: its scale when selected
     TUINT32 m_uiUnk14;    // 0x14: colours
     TUINT32 m_uiUnk18;    // 0x18
     TUINT32 m_uiUnk1C;    // 0x1C
     TUINT32 m_uiUnk20;    // 0x20
-    TFLOAT m_fUnk24;      // 0x24: the width
+    TFLOAT m_fWidth;      // 0x24: the width
 };
 
 // A menu entry with a text (0xF0 bytes, code in

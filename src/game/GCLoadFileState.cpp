@@ -99,7 +99,7 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
             } else if (m_pSKU->m_pSaveData->IsValid()) {
                 m_pSKU->m_iResult = 1;
                 if (m_pSKU->GetMode() == 0 || m_pSKU->GetMode() == 1)
-                    ApplyVolumes(&m_pSKU->m_pSaveData->m_pUnkC->m_oUnkC0);
+                    ApplyVolumes(&m_pSKU->m_pSaveData->m_pUnkC->m_oSettings);
                 delete this;
                 return new GCFinishedState(1);
             }

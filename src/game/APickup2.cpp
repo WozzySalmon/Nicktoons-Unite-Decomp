@@ -40,10 +40,10 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_iUnk160 = a_iUnk160;
 
     TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk2C;
-    TFLOAT fRadius = pInner->m_fUnk04;
+    TFLOAT fRadius = pInner->m_fDannyHealth;
     lbl_80195BC0 = fRadius * fRadius;
 
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
     AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
 
     if (a_iUnk != 0)
@@ -94,7 +94,7 @@ void APickup2::PostCreate()
 
 void APickup2::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     m_fUnk80 = 2.0f;
     ANTWorldEntity::SetHalfSize(a_rcColour);
 }
@@ -153,7 +153,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
                 APickup2::SetPosition(vNew);
-                m_fUnk168 += AGameplayData::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
+                m_fUnk168 += AGameplayData::ms_pSingleton->m_pUnk2C->m_fJimmyHealth * a_fDeltaTime;
             }
         }
     }

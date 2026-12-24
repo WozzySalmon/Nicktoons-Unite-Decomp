@@ -170,12 +170,12 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
     ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->CollideSphere(
         &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
-        if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {
+        if ((TUINT)(pEntity->m_iOwnerKind - 1) <= 1U) {
             TVector4 vSum = vPos + vDirection * fDist;
             // The original writes 1 to the trace start's w here (nothing
             // reads it afterwards); vSum keeps the radius as its w.
             vPos.w = 1.0f;
-            TObject &oObject = *pEntity->m_pUnk34;
+            TObject &oObject = *pEntity->m_pOwner;
             ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
             pTarget->HandleMessage(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
         }

@@ -85,8 +85,8 @@ static TPString8Static s_strLogoJN = "AbilityPickUpLogoJN";
 TVector4 s_avAbilityPodColours[4] __attribute__((aligned(16)));
 
 AAbilityPod::AAbilityPod()
-    : m_iUnk170(0), m_oHints(10, 0), m_iUnk188(0), m_fUnk18C(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
-      m_iUnk1B8(0), m_oUnk200(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oUnk27C(0.1f, 0.0f)
+    : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fUnk18C(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
+      m_iHintID(0), m_oUnk200(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oUnk27C(0.1f, 0.0f)
 {
     AddHint(9, 0x83);
     AddHint(10, 0x84);
@@ -133,7 +133,7 @@ void AAbilityPod::InitColours()
 
 void AAbilityPod::CreateModels()
 {
-    switch (m_iUnk190) {
+    switch (m_iAbilityOwner) {
     case 3:
         SetAnimatable(CreateAnimatedModel(&s_strPickUpDP.m_oString));
         m_pModel1C8 = CreatePlainModel(&s_strLogoDP.m_oString);
@@ -205,7 +205,7 @@ void AAbilityPod::CreateModels()
     m_pAnim1BC->GetModelRef()->SetFXMaterialFlag(1);
     m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
     AddPodAnimation(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
-    TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+    TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
     m_oUnk1D0.SetColour((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
                           (TINT)(vColour.z * 255.0f) << 8);
     m_oUnk1D0.SetSize(3.0f);
@@ -243,7 +243,7 @@ AModelInstance *AAbilityPod::CreatePlainModel(TPString8 *a_pName)
 
 void AAbilityPod::SetPodState(TINT a_iState)
 {
-    TINT iOld = m_iUnk170;
+    TINT iOld = m_iPickupState;
     if (a_iState != iOld) {
         switch (a_iState) {
         case 1:
@@ -277,7 +277,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
             m_iUnk1B4 = a_iState;
             break;
         }
-        m_iUnk170 = a_iState;
+        m_iPickupState = a_iState;
         m_fUnk18C = 0.0f;
     }
 }
@@ -285,16 +285,16 @@ void AAbilityPod::SetPodState(TINT a_iState)
 void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 {
     if (a_iId == 0x75) {
-        if (m_iUnk188 == 0) {
+        if (m_iForAnyPlayer == 0) {
             TClass *pClass = &APlayerEntity::ms_oClass;
             if (((TObject *)a_pUnk)->GetClass()->IsA(pClass) != 0) {
                 TObject &oObject = *static_cast<TObject *>(a_pUnk);
                 APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(oObject));
-                if (pPlayer->m_pUnk318 == m_iUnk190) {
+                if (pPlayer->m_pUnk318 == m_iAbilityOwner) {
                     m_pPlayer194 = pPlayer;
-                    if (m_iUnk170 == 0)
+                    if (m_iPickupState == 0)
                         SetPodState(1);
-                    else if (m_iUnk170 == 1)
+                    else if (m_iPickupState == 1)
                         SetPodState(2);
                 }
             }
@@ -306,7 +306,7 @@ void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 
 void AAbilityPod::ShowPodMessage()
 {
-    if (m_pPlayer194 == TNULL || m_iUnk1B8 < 0)
+    if (m_pPlayer194 == TNULL || m_iHintID < 0)
         return;
 
     AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(7);
@@ -314,9 +314,9 @@ void AAbilityPod::ShowPodMessage()
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
 
     AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
-    const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
+    const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iHintID);
 
-    AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iUnk174);
+    AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iAbility);
     pUnk5C->ShowMessageWithHint(pText, it->m_Value);
 }
 
@@ -324,12 +324,12 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 {
     const char *pAbility;
     a_pProperties->GetValue(pAbility, "Ability");
-    m_iUnk174 = GetWeaponByName(pAbility);
-    m_iUnk190 = AWeaponManager::GetWeaponOwner(m_iUnk174);
+    m_iAbility = GetWeaponByName(pAbility);
+    m_iAbilityOwner = AWeaponManager::GetWeaponOwner(m_iAbility);
 
     const char *pHint;
     a_pProperties->GetString(pHint, "HintID");
-    m_iUnk1B8 = ALocaleEnumMap::ms_pSingleton->FindName(pHint);
+    m_iHintID = ALocaleEnumMap::ms_pSingleton->FindName(pHint);
 
     CreateModels();
     AWorldPropAnimated::ProcessParams(a_pProperties);
@@ -376,7 +376,7 @@ void AAbilityPod::PreRenderUpdate()
 void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
-    if ((m_ucUnkB8 & 0x10) || m_iUnk170 == 0) {
+    if ((m_ucUnkB8 & 0x10) || m_iPickupState == 0) {
         m_oUnk268.Update(a_fDeltaTime);
         m_oUnk27C.Update(a_fDeltaTime);
         m_fUnk18C += a_fDeltaTime;
@@ -399,14 +399,14 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 
         m_pModel1C4->SetFXMeshValues(m_oUnk268.GetUnk0(), 0, m_oUnk268.GetUnk4(), 0);
 
-        switch (m_iUnk170) {
+        switch (m_iPickupState) {
         case 1:
-            if (vDiff.y > -1.9896696f && vDiff.y < -0.13831878f && m_iUnk188 == 0) {
+            if (vDiff.y > -1.9896696f && vDiff.y < -0.13831878f && m_iForAnyPlayer == 0) {
                 m_pModel1C0->SetVisible(1);
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 m_pModel1C4->SetOpacity(1.0f - fScale);
-                TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+                TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
                 m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
 
@@ -420,7 +420,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 
             if (m_fUnk18C > 10.0f && !IsPlayerNear())
                 SetPodState(0);
-            else if (m_iUnk188 == 1 && !IsPlayerNear())
+            else if (m_iForAnyPlayer == 1 && !IsPlayerNear())
                 SetPodState(0);
 
             m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
@@ -429,7 +429,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
             if (!m_pPlayer194->IsPlayerControlled()) {
                 SetPodState(1);
             } else if (m_fUnk18C > 3.0f) {
-                m_iUnk188 = 1;
+                m_iForAnyPlayer = 1;
                 // Every target but the first (the original advances the
                 // iterator once before the loop's first test).
                 List::Iterator it = m_oList.Begin();
@@ -439,7 +439,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                         it->m_pUnk4->OnTriggered(this, TNULL);
                 }
                 ShowPodMessage();
-                AWeaponManager::ms_pSingleton->SetUnlocked(m_iUnk174, m_iUnk190, 1);
+                AWeaponManager::ms_pSingleton->SetUnlocked(m_iAbility, m_iAbilityOwner, 1);
                 SetPodState(1);
             }
             m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
@@ -448,13 +448,13 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
             if (vDiff.y < -0.13831878f && vDiff.y >= -1.9896696f) {
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
-                TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+                TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
                 m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
                 m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
-                if (m_iUnk188 == 0)
+                if (m_iForAnyPlayer == 0)
                     m_pModel1C4->SetOpacity(1.0f - fScale);
             } else {
-                m_pModel1C8->SetVisible(m_iUnk188 ^ 1);
+                m_pModel1C8->SetVisible(m_iForAnyPlayer ^ 1);
                 m_pModel1C0->SetVisible(0);
                 m_oUnk1D0.Stop();
             }
@@ -474,7 +474,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 TBOOL AAbilityPod::CanInteract()
 {
     TBOOL bResult = 0;
-    if (m_iUnk170 == 0)
+    if (m_iPickupState == 0)
         bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0);
     return bResult;
 }
@@ -482,7 +482,7 @@ TBOOL AAbilityPod::CanInteract()
 TBOOL AAbilityPod::IsOpen()
 {
     TBOOL bResult = 0;
-    if (m_iUnk170 == 1)
+    if (m_iPickupState == 1)
         bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimOpen.m_oString) == 0);
     return bResult;
 }
@@ -490,14 +490,14 @@ TBOOL AAbilityPod::IsOpen()
 TBOOL AAbilityPod::IsLoopDone()
 {
     TBOOL bResult = 0;
-    if (m_iUnk170 == 1)
+    if (m_iPickupState == 1)
         bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimLoop.m_oString) == 0);
     return bResult;
 }
 
 TINT AAbilityPod::IsForAnyPlayer()
 {
-    return m_iUnk188;
+    return m_iForAnyPlayer;
 }
 
 TBOOL AAbilityPod::IsPlayerNear()
@@ -507,7 +507,7 @@ TBOOL AAbilityPod::IsPlayerNear()
 
 TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if ((m_iUnk170 == 0 && m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
+    if ((m_iPickupState == 0 && m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
         (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     if (a_rcVec.y > 0.95f) {

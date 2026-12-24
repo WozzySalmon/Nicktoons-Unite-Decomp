@@ -30,7 +30,7 @@ APlayerMarkerHudElement::APlayerMarkerHudElement(TINT a_iUnk)
     m_iUnk34 = 0;
     m_iUnk38 = 1;
     m_iUnk54 = 0;
-    m_pUnk3C = TNULL;
+    m_pArrowRect = TNULL;
     m_pUnk40 = TNULL;
     m_pElement44 = TNULL;
     m_iUnk50 = 1;
@@ -184,9 +184,9 @@ void APlayerMarkerHudElement::Update(TFLOAT a_fDeltaTime)
             fX = AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
         TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraDistance();
         TMath::Clip(fPlayer, ((APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C())->m_fUnk08,
-                    ((APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C())->m_fUnk0C);
+                    ((APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C())->m_fEscortDistance);
         APlayerData *pInner = (APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C();
-        m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fUnk0C) + pInner->m_fUnk18 + fX) * 0.5f;
+        m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fEscortDistance) + pInner->m_fUnk18 + fX) * 0.5f;
         if (m_iUnk30 == 1) {
             SetTextX((TINT)GetHeadScreenPosition().x);
             SetTextY((TINT)GetHeadScreenPosition().y);
@@ -269,11 +269,11 @@ void APlayerMarkerHudElement::PlaceArrow(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDel
 {
     TINT iX = (TINT)a_fX;
     TINT iY = (TINT)a_fY;
-    if (m_pElement44 != TNULL && m_pUnk3C != TNULL) {
+    if (m_pElement44 != TNULL && m_pArrowRect != TNULL) {
         iY -= m_piUnk4C[0];
-        if (ClampToScreenX(&iX, m_pUnk3C->GetWidth()) == TTRUE)
+        if (ClampToScreenX(&iX, m_pArrowRect->GetWidth()) == TTRUE)
             m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
-        if (ClampToScreenY(&iY, m_pUnk3C->GetHeight()) == TTRUE)
+        if (ClampToScreenY(&iY, m_pArrowRect->GetHeight()) == TTRUE)
             m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
     if (m_pElement48 != TNULL && m_pUnk40 != TNULL) {

@@ -130,7 +130,7 @@ void AColourMarkers::Update()
             ACollisionHitList oHits;
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
-            if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
+            if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f) {
                 if (GetHitEntity(pHit)->TestUnkB8(0x80)) {
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;

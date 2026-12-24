@@ -160,7 +160,7 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale;
     vScale.Set(fFirst, 1.0f, fSecond, 1.0f);
-    m_apModels[0]->m_vUnk20 = vScale;
+    m_apModels[0]->m_vScale = vScale;
     TFLOAT fAlpha = 1.0f;
     if (m_fTimer < 0.225f) {
         fAlpha = m_fTimer * (1.0f / 0.225f);
@@ -176,7 +176,7 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
         TFLOAT fThird = pThird->m_fUnk38;
         TMath::Clip(fThird, 0.5f, 1.5f);
         vScale.Set(fThird, 0.9f, fThird, 1.0f);
-        m_apModels[1]->m_vUnk20 = vScale;
+        m_apModels[1]->m_vScale = vScale;
         pFourth->Update(a_fDeltaTime);
         TFLOAT fFourth = pFourth->m_fUnk38;
         TMath::Clip(fFourth, 0.0f, 1.0f);

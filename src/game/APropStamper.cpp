@@ -245,7 +245,7 @@ void APropStamper::UpdateStampBox()
     TVector4 vCentre;
     TVector4 vExtents;
     vExtents = *GetHalfSize();
-    vCentre = m_pUnk20->m_vUnk10;
+    vCentre = m_pUnk20->m_vCentre;
     vExtents.Abs4();
 
     ACollisionManager2BoxQuery oQuery;
@@ -260,11 +260,11 @@ void APropStamper::UpdateStampBox()
 
     for (TINT i = 0; i < m_oUnk1D0.m_oInUse.Count(); i++) {
         ACollisionObject *pObject = (ACollisionObject *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
-        if (pObject && (TUINT32)(pObject->m_iUnk3C - 1) <= 1U) {
-            ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pUnk34 - 0x18);
+        if (pObject && (TUINT32)(pObject->m_iOwnerKind - 1) <= 1U) {
+            ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pOwner - 0x18);
             if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {
                 m_oUnk1A0.PushBack(pEntity);
-                const TVector4 &rPosition = m_pUnk20->m_vUnk10;
+                const TVector4 &rPosition = m_pUnk20->m_vCentre;
                 TVector4 vHit = rPosition - TVector4::VEC_NEGY * GetHalfSize()->y;
                 pEntity->HandleMessage(static_cast<TObject *>(this), 0x59, &vHit);
             }
@@ -275,7 +275,7 @@ void APropStamper::UpdateStampBox()
 void APropStamper::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20) {
-        m_pUnk20->m_vUnk20 = a_rcColour;
+        m_pUnk20->m_vHalfSize = a_rcColour;
     }
     ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();

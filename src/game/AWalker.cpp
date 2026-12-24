@@ -94,12 +94,12 @@ AWalker::AWalker()
     ResetComponents();
     SetPlayerControlled(0);
     ANTCharEntity::SetHalfSize(TVector4(0.4f, 1.2f, 0.4f, 1.0f));
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     {
         ANTCharEntity *pChar = this;
         pChar->m_fUnk158 = 3.0f;
         pChar->m_fUnk15C = 6.0f;
-        pChar->m_iUnk17C = g_pUnk80195B1C->m_piUnk0[1];
+        pChar->m_iUnk17C = g_pUnk80195B1C->m_piHealth[1];
         m_iUnk180 = pChar->m_iUnk17C;
         pChar->m_iUnk164 = 5;
     }
@@ -137,7 +137,7 @@ AWalker::AWalker()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->SetCallback(Unk7F5A44, this);
     }
-    pChar->m_pUnk20->m_iUnk38 = 3;
+    pChar->m_pUnk20->m_iFlags = 3;
     pChar->m_iUnk24 = lbl_80197CFC | 2;
     SetHudElement((AHarvesterWalkBar *)new AWalkerBossBar(pChar));
 }
@@ -259,15 +259,15 @@ void AWalker::SetPhase(TINT a_iState)
         TurnTowardsSelectedEnemy();
         break;
     case 3: {
-        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pUnk80195B1C->m_pUnkC->m_fUnk10,
-                                                                        g_pUnk80195B1C->m_pUnkC->m_fUnk14);
+        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pUnk80195B1C->m_pUnkC->m_fState3TimeLow,
+                                                                        g_pUnk80195B1C->m_pUnkC->m_fState3TimeHigh);
         m_fUnkA7C = -1.0f;
         m_fUnkA78 = fTime;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         SetPhasedOut(1);
         ShowPhased(1);
         pChar->m_iUnk164 = 7;
-        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_pUnk20->m_iFlags = 0x10;
         pChar->m_iUnk24 = 0x50;
         TurnTowardsSelectedEnemy();
         TVector4 vDirection = m_pUnk16C->GetTranslation() - GetTranslation();
@@ -281,7 +281,7 @@ void AWalker::SetPhase(TINT a_iState)
         SetPhasedOut(0);
         ShowPhased(0);
         pChar->m_iUnk164 = a_iState;
-        pChar->m_pUnk20->m_iUnk38 = 3;
+        pChar->m_pUnk20->m_iFlags = 3;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         PickFarthestPoint();
         TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
@@ -454,7 +454,7 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     const void *iId = pFrame->m_strName.GetPtr();
     if (iId == lbl_801972D4.GetPtr()) {
-        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         m_aFlagsAB8[m_iUnkA74] = 1;
         PickFarthestPoint();
@@ -467,7 +467,7 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             SetPhase(6);
     } else if (iId == lbl_80197160.GetPtr()) {
-        pChar->m_pUnk20->m_iUnk38 = 0;
+        pChar->m_pUnk20->m_iFlags = 0;
         pChar->m_iUnk24 = 0x40;
         ShowPhased(0);
         SetVisible(0);
@@ -526,7 +526,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         m_oComponents.m_pMotor->Push(vDirection, 0.5f, -15.0f);
         ANTCharEntity *pChar = this;
         pChar->m_iUnk24 = 0x40;
-        pChar->m_pUnk20->m_iUnk38 = 0x40;
+        pChar->m_pUnk20->m_iFlags = 0x40;
         m_oUnkAD0.Start(pChar->GetFacing());
         break;
     }

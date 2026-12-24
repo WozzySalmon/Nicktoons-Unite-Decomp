@@ -124,7 +124,7 @@ TBOOL ALevelSelectScreen::HandleCommand(TINT a_iCommand, const TInputInterface::
 
     if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_GONE_DOWN ||
         a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_REPEAT) {
-        m_iSelected = m_pMenu->m_pUnkC->GetSelectedIndex();
+        m_iSelected = m_pMenu->m_pHighlightBar->GetSelectedIndex();
         switch (a_iCommand) {
         case 0x10:
             bResult = IsPreviousLevelOnPage();
@@ -168,9 +168,9 @@ void ALevelSelectScreen::BuildPage()
 
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
-    m_pMenu->m_pUnkC->SetGlowAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
-    m_pMenu->m_pUnkC->SetTextAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
-    m_pMenu->m_pUnkC->m_iUnkB0 = 1;
+    m_pMenu->m_pHighlightBar->SetGlowAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pHighlightBar->SetTextAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pHighlightBar->m_iUnkB0 = 1;
     CreateArrows();
     AMainMenuScreen::Open();
 }
@@ -256,7 +256,7 @@ void ALevelSelectScreen::CreateArrows()
     m_apArrows[0]->SetPicture(pMaterial);
     m_apArrows[0]->SetAttachment(4, 4);
     m_apArrows[0]->m_oPicture.m_iUnk3C = uiColour;
-    m_pMenu->m_pUnkC->AddChildTail(m_apArrows[0]);
+    m_pMenu->m_pHighlightBar->AddChildTail(m_apArrows[0]);
 
     m_apArrows[0]->m_oPicture.GetUV(&oUV0, &oUV1, &oUV2, &oUV3);
     m_apArrows[0]->m_oPicture.SetUV(&oUV2, &oUV3, &oUV0, &oUV1);
@@ -268,9 +268,9 @@ void ALevelSelectScreen::CreateArrows()
     m_apArrows[1]->SetPicture(pMaterial);
     m_apArrows[1]->SetAttachment(4, 4);
     m_apArrows[1]->m_oPicture.m_iUnk3C = uiColour;
-    m_pMenu->m_pUnkC->AddChildTail(m_apArrows[1]);
+    m_pMenu->m_pHighlightBar->AddChildTail(m_apArrows[1]);
 
-    m_pMenu->m_pUnkC->GetDimensions(fWidth, fHeight);
+    m_pMenu->m_pHighlightBar->GetDimensions(fWidth, fHeight);
 
     // Up while earlier levels are hidden, down while later ones the save has
     // reached are.

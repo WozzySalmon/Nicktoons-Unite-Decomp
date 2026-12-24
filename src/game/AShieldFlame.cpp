@@ -66,7 +66,7 @@ void AShieldFlame::UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond)
         fTime -= 0.5f;
     TFLOAT fScale = (fTime + fTime) * 0.65f + 1.0f;
     TVector4 vScale(fScale, fScale, 1.0f, 1.0f);
-    m_pModel->m_vUnk20 = vScale;
+    m_pModel->m_vScale = vScale;
     TFLOAT fAlpha;
     if (fTime < 0.33f)
         fAlpha = fTime * 3.0303030014f;

@@ -107,9 +107,9 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnk350 = m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState;
             m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = 1;
             // Take the slots, but keep the options.
-            AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+            AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings;
             g_oTheApp.m_pUnk68->CopyFrom(m_pUnk60);
-            g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
+            g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
             ASavePrompt *pMenu = new ASavePrompt(&m_iAnswer5C, g_oTheApp.m_pUnk68);
             pMenu->SaveGame();
@@ -217,9 +217,9 @@ void AGoddardSlotSelect::OnInsertion()
         AddSaveSlotEntry(m_pMenu148, &oRecord, &SlotChosenCallback, &m_aCallback[i]);
     }
 
-    m_pMenu148->m_pUnkC->m_iUnkBC = 1;
+    m_pMenu148->m_pHighlightBar->m_iMoveToTop = 1;
     UpdateEmptySlots();
-    m_pMenu148->m_pUnkC->Unk7F21A84C(0);
+    m_pMenu148->m_pHighlightBar->Unk7F21A84C(0);
 
     m_pMenu148->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
                             (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |

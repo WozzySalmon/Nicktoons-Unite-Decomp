@@ -101,7 +101,7 @@ void AShield::CreateAnimations()
 
 void AShield::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
 }
 
@@ -110,7 +110,7 @@ void AShield::Raise()
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     m_iUnk15C = 1;
     SetVisible(1);
-    m_pUnk20->m_iUnk38 = 0x20;
+    m_pUnk20->m_iFlags = 0x20;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->SetOpacity(lbl_80198398);
@@ -127,7 +127,7 @@ void AShield::Lower()
     SetInHash(0);
     m_iUnk15C = 0;
     SetVisible(0);
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
     m_pModel168->SetVisible(0);
     AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
@@ -236,7 +236,7 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     TVector4 v(a_rcPosition);
     v.y += m_fUnk174 * -0.65f;
-    m_pUnk20->m_vUnk10 = v;
+    m_pUnk20->m_vCentre = v;
     m_pModel168->SetPosition(v);
     AShieldEffect **pp = m_apUnk150;
     TINT i = 3;

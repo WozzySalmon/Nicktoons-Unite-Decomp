@@ -113,22 +113,22 @@ void ADiscErrorScreen::Show()
 
 void ADiscErrorScreen::ResetLanguage()
 {
-    m_iUnk04 = 0;
+    m_iMessageRow = 0;
 }
 
 const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
         case 5:
-            return lbl_800B6F40[m_iUnk04][0];
+            return lbl_800B6F40[m_iMessageRow][0];
         case 4:
-            return lbl_800B6F40[m_iUnk04][1];
+            return lbl_800B6F40[m_iMessageRow][1];
         case 6:
-            return lbl_800B6F40[m_iUnk04][2];
+            return lbl_800B6F40[m_iMessageRow][2];
         case 11:
-            return lbl_800B6F40[m_iUnk04][3];
+            return lbl_800B6F40[m_iMessageRow][3];
         case -1:
-            return lbl_800B6F40[m_iUnk04][4];
+            return lbl_800B6F40[m_iMessageRow][4];
         default:
             return TNULL;
     }

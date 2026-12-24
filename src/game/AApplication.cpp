@@ -256,7 +256,7 @@ AApplication::AApplication()
       m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_pUnk68(0), m_pUnk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
-      m_strUnkA4(), m_strUnkB0(), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
+      m_strScriptPath(), m_strScriptName(), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
 {
     m_unk94 = 1;
 }
@@ -338,14 +338,14 @@ void AApplication::InitApp()
     LoadEntityData();
     m_pUnk6C = new AGameProgress;
     m_pUnk68 = new ASaveFile(0x2000, 0x20, 0x2040, 0);
-    m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.GetSpeakerMode());
+    m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.GetSpeakerMode());
     m_pUnk48->SetMasterVolume(0xFF);
     {
         ASoundManagerStartView *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
-        pUnk->SetCategoryVolume(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
+        pUnk->SetCategoryVolume(oName, m_pUnk68->m_pUnkC->m_oSettings.m_fUnk4, 0.0f);
     }
-    TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
+    TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oSettings.m_fUnk0;
     {
         ASoundManagerStartView *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");
@@ -579,8 +579,8 @@ TBOOL AApplication::OnDestroy()
     m_unk7C = 0;
     if (TApplication::OnDestroy()) {
         if (m_unk9C) {
-            m_strUnkA4.Remove(0, m_strUnkA4.Length());
-            m_strUnkB0.Remove(0, m_strUnkB0.Length());
+            m_strScriptPath.Remove(0, m_strScriptPath.Length());
+            m_strScriptName.Remove(0, m_strScriptName.Length());
         }
         m_unkD4.Disconnect();
         delete AMusicManager::ms_pSingleton;
@@ -842,12 +842,12 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-LAB"))
                 m_unkA0 = 14;
 
-            m_strUnkA4.Copy(argv[i + 2]);
-            m_strUnkA4.Remove(0, 1);
-            TINT iSlash = m_strUnkA4.FindReverse('\\');
-            m_strUnkB0.Copy(m_strUnkA4);
-            m_strUnkB0.Remove(0, iSlash + 1);
-            m_strUnkB0.Remove(m_strUnkB0.Length() - 4, 4);
+            m_strScriptPath.Copy(argv[i + 2]);
+            m_strScriptPath.Remove(0, 1);
+            TINT iSlash = m_strScriptPath.FindReverse('\\');
+            m_strScriptName.Copy(m_strScriptPath);
+            m_strScriptName.Remove(0, iSlash + 1);
+            m_strScriptName.Remove(m_strScriptName.Length() - 4, 4);
         }
     }
 }

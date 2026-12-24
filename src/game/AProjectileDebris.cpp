@@ -37,14 +37,14 @@ AProjectileDebris::AProjectileDebris()
 void AProjectileDebris::SetModel(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir)
 {
     if (m_pUnk44 != TNULL) {
-        m_pUnk44->m_vUnk20 = a_rVec;
+        m_pUnk44->m_vScale = a_rVec;
         m_vUnk50 = a_rVec;
         return;
     }
 
     AModelInstance *pModel = lbl_801958A0->CreateInstance(a_rName);
     m_pUnk44 = pModel;
-    m_pUnk44->m_vUnk20 = a_rVec;
+    m_pUnk44->m_vScale = a_rVec;
     m_vUnk50 = a_rVec;
     m_pUnk44->SetVisible(1);
     m_pUnk44->SetBlendModeAlpha();
@@ -85,7 +85,7 @@ void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
 
     AModelInstance *pModel = lbl_801958A0->CreateInstance(sName);
     m_pUnk44 = pModel;
-    m_pUnk44->m_vUnk20 = a_vScale;
+    m_pUnk44->m_vScale = a_vScale;
     m_vUnk50 = a_vScale;
     m_pUnk44->SetVisible(1);
     m_pUnk44->SetBlendModeAlpha();

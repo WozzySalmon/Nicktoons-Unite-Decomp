@@ -412,9 +412,9 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
             if (pObject->m_pList)
                 bHit = TestBox((ACollisionModelInstance *)pObject->m_pList, a_rcUnk, pBox, a_iUnk3, pFilter);
             else
-                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vUnk10, &pObject->m_vUnk20, 0);
+                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
             if (bHit) {
-                TBOOL bMatch = (pNode->m_iUnk38 & a_iUnk2) != 0;
+                TBOOL bMatch = (pNode->m_iFlags & a_iUnk2) != 0;
                 if (bMatch || (pFilter && pFilter->HitNonSolidObject(pNode)))
                     return pNode;
             }
@@ -453,9 +453,9 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
             if (pObject->m_pList)
                 bHit = TestBox((ACollisionModelInstance *)pObject->m_pList, a_rcUnk, pBox, a_iUnk3, pFilter);
             else
-                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vUnk10, &pObject->m_vUnk20, 0);
+                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
             if (bHit) {
-                TBOOL bMatch = (pObject->m_iUnk38 & a_iUnk2) != 0;
+                TBOOL bMatch = (pObject->m_iFlags & a_iUnk2) != 0;
                 if (bMatch || (pFilter && pFilter->HitNonSolidObject(pObject)))
                     return pObject;
             }
@@ -506,7 +506,7 @@ void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVect
             *a_pfDelta = fBest;
             if (pObject->CollideSweptBox(a_rStart, (void *)&a_rvFilter, a_rvDirection, a_pfDelta, *a_pvOut,
                                      a_fDistance, a_piOut, a_iUnk, (TINT)pFilter)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDelta >= fBest)
                         continue;
@@ -537,7 +537,7 @@ void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVect
             *a_pfDelta = fBest;
             if (pObject->CollideSweptBox(a_rStart, (void *)&a_rvFilter, a_rvDirection, a_pfDelta, *a_pvOut,
                                      a_fDistance, a_piOut, a_iUnk, (TINT)pFilter)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDelta >= fBest)
                         continue;
@@ -591,7 +591,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
                 continue;
             *pfDistance = fInitial;
             if (::CollideRay(pObject, a_rStart, a_rDirection, pfDistance, a_pHits, a_iUnk5)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk4) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iUnk4) != 0;
                 if (bMask || (pFilter && pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
                         return pResults[i].m_pEntity->m_pUnk20;
@@ -616,7 +616,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
             if (pIgnored == pObject)
                 continue;
             if (::CollideRay(pObject, a_rStart, a_rDirection, pfDistance, a_pHits, a_iUnk5)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk4) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iUnk4) != 0;
                 if (bMask || (pFilter && pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
                         return pObject;
@@ -648,7 +648,7 @@ TBOOL ACollisionManager2::CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilte
         TUnk7F063950Hits oHits;
         ACollisionObject *pHit = ms_pSingleton->CollideRay(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          10, -0xB1, 0x27);
-        if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && *pfDistance >= 0.0f) {
+        if (pHit && (TUINT32)(pHit->m_iOwnerKind - 1) <= 1U && *pfDistance >= 0.0f) {
             ANTWorldEntity *pEntity = GetHitEntity(pHit);
             TBOOL bGround = pEntity->TestUnkB8(0x80);
             if (bGround) {
@@ -714,7 +714,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
                 continue;
             a_rDistance = fBest;
             if (::CollideRay(pObject, a_rStart, a_rDirection, &a_rDistance, a_iUnk)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (a_rDistance >= fBest)
                         continue;
@@ -739,7 +739,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
             if (pIgnored == pObject)
                 continue;
             if (::CollideRay(pObject, a_rStart, a_rDirection, &a_rDistance, a_iUnk)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (a_rDistance >= fBest)
                         continue;
@@ -785,7 +785,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
                 continue;
             *a_pfDistance = fBest;
             if (::CollideSweptSphere(pObject, a_rStart, a_fRadius, a_pUnk, a_pfDistance, a_pUnk2, a_fExtra, a_pUnk3, pFilter, a_iType)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDistance >= fBest)
                         continue;
@@ -815,7 +815,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
                 continue;
             *a_pfDistance = fBest;
             if (::CollideSweptSphere(pObject, a_rStart, a_fRadius, a_pUnk, a_pfDistance, a_pUnk2, a_fExtra, a_pUnk3, pFilter, a_iType)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDistance >= fBest)
                         continue;
@@ -864,7 +864,7 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
                 continue;
             *a_pfValue = fValue;
             if (::CollideSphere(pObject, a_pQuery, a_pfValue, a_pUnk, a_iUnk3, pFilter)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk2) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iUnk2) != 0;
                 if (bMask)
                     return pObject;
                 if (pFilter) {
@@ -888,7 +888,7 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
                 continue;
             *a_pfValue = fValue;
             if (::CollideSphere(pObject, a_pQuery, a_pfValue, a_pUnk, a_iUnk3, pFilter)) {
-                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk2) != 0;
+                TBOOL bMask = (pObject->m_iFlags & a_iUnk2) != 0;
                 if (bMask)
                     return pObject;
                 if (pFilter) {
@@ -921,7 +921,7 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
             if (pQuery->m_pUnk3C == pObject)
                 continue;
             TINT iMask = pQuery->m_iUnk34;
-            TBOOL bMask = (pObject->m_iUnk38 & iMask) != 0;
+            TBOOL bMask = (pObject->m_iFlags & iMask) != 0;
             if (!bMask)
                 continue;
             ACollisionCacheEntry *pEntry = pCache->NewOwner(pObject);
@@ -957,7 +957,7 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
             if (pQuery->m_pUnk3C == pObject || pObject == TNULL)
                 continue;
             TINT iMask = pQuery->m_iUnk34;
-            TBOOL bMask = (pObject->m_iUnk38 & iMask) != 0;
+            TBOOL bMask = (pObject->m_iFlags & iMask) != 0;
             if (!bMask)
                 continue;
             ACollisionCacheEntry *pEntry = pCache->NewOwner(pObject);

@@ -77,9 +77,9 @@ TBOOL AMainMenuScreen::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 
 void AMainMenuScreen::Open()
 {
-    if (m_pMenu->m_pUnk38 != TNULL) {
+    if (m_pMenu->m_pTitle != TNULL) {
         AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
-        m_pMenu->m_pUnk38->SetColourB((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
+        m_pMenu->m_pTitle->SetColourB((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
                                      (TINT)(pColours->m_afUnk2C[1] * 255.0f) << 16 |
                                      (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
     }

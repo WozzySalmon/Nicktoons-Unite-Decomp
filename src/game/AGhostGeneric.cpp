@@ -23,19 +23,19 @@ AGhostGeneric::AGhostGeneric()
     CreateComponents();
     ResetGhost();
 
-    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    m_pUnk400 = new AWeaponGhostMace();
-    m_pUnk400->SetOwner(pChar);
+    m_pWeapon = new AWeaponGhostMace();
+    m_pWeapon->SetOwner(pChar);
 
-    m_pUnk400->SetGhostly(m_iUnk430 != 3);
+    m_pWeapon->SetGhostly(m_iUnk430 != 3);
     this->AGhostGeneric::UpdateAttachments();
 
-    AModelInstance *pModel = m_pUnk400->GetModel();
+    AModelInstance *pModel = m_pWeapon->GetModel();
     {
         TString8 sSecondLocator("locator_01");
-        m_iUnk41C = pModel->GetBone(sSecondLocator);
+        m_iWeaponBone2 = pModel->GetBone(sSecondLocator);
     }
 
     m_uiUnk420 = 0x30E62EFF;
@@ -48,7 +48,7 @@ AGhostGeneric::AGhostGeneric()
 
 AGhostGeneric::~AGhostGeneric()
 {
-    delete m_pUnk400;
+    delete m_pWeapon;
 }
 
 // The product comes back by value: the original copies it to a temporary
@@ -64,12 +64,12 @@ void AGhostGeneric::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk404, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
     static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 
-    m_pUnk400->GetModel()->SetMatrix(mOut);
+    m_pWeapon->GetModel()->SetMatrix(mOut);
 }
 
 // The model's callback (registered in the constructor): a_pArg is the ghost.

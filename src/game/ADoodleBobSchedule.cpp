@@ -36,7 +36,7 @@ ADoodleBobSchedule::~ADoodleBobSchedule() {}
 TBOOL ADoodleBobSchedule::StartTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x94) {
-        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x94);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x94);
     } else {
         return AAISchedule::StartTask(a_iUnk);
     }
@@ -45,11 +45,11 @@ TBOOL ADoodleBobSchedule::StartTask(TINT a_iUnk)
 void ADoodleBobSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x94) {
-        TFLOAT f = m_pUnk18->GetTaskTimeLimit();
+        TFLOAT f = m_pManager->GetTaskTimeLimit();
 
         if (f > 0.0f) {
-            TFLOAT fTime = m_pUnk18->GetTaskTime();
-            TFLOAT fLimit = m_pUnk18->GetTaskTimeLimit();
+            TFLOAT fTime = m_pManager->GetTaskTime();
+            TFLOAT fLimit = m_pManager->GetTaskTimeLimit();
 
             if (fTime > fLimit)
                 OnTaskFinished(a_iUnk, 0);

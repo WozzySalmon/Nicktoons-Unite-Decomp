@@ -99,7 +99,7 @@ APopper::APopper()
     ResetComponents();
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.65f, 1.2f, 0.65f, 1.0f));
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
     pChar->m_iUnk17C = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
@@ -107,15 +107,15 @@ APopper::APopper()
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     m_oUnk84.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
-    m_pUnk3B4 = new ADizzyStars(pSelf, -0.5f);
+    m_pDizzyStars = new ADizzyStars(pSelf, -0.5f);
     AShadowManagerView::ms_pSingleton->AddShadow(pSelf, 2.5f);
     FindGunBones();
 }
 
 APopper::~APopper()
 {
-    if (m_pUnk3B4 != TNULL)
-        delete m_pUnk3B4;
+    if (m_pDizzyStars != TNULL)
+        delete m_pDizzyStars;
     if (m_pUnk41C != TNULL) {
         if (m_pUnk41C->IsUp() != 0)
             m_pUnk41C->Lower();
@@ -166,7 +166,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     }
     // The shield follows the gun centre while the popper is free to act.
     if (m_pUnk41C != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
-        && IsResizing() == 0 && IsKnockedDown() == 0 && m_pUnk3B8 == TNULL) {
+        && IsResizing() == 0 && IsKnockedDown() == 0 && m_pToy == TNULL) {
         if (m_pUnk41C->IsUp()) {
             m_pUnk41C->Tick(a_fDeltaTime);
             TMatrix44 mGun;
@@ -184,7 +184,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     } else if (m_pUnk41C != TNULL && m_pUnk41C->IsUp()) {
         m_pUnk41C->Lower();
     }
-    if (m_pUnk3B8 != TNULL)
+    if (m_pToy != TNULL)
         SetStunEffect(0);
     if (m_fUnk404 > 0.0f)
         m_fUnk404 -= a_fDeltaTime;
@@ -467,7 +467,7 @@ void APopper::OnDeath()
         GetCentre(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
         TString8("fx_ddaytrooperexplosionadd", TNULL), 0,
         TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
     pChar->m_iUnk24 = 0;
     SetStunEffect(0);
     AEnemy::OnDeath();
@@ -490,8 +490,8 @@ void APopper::Reset(TINT a_iUnk)
         m_pUnk41C = TNULL;
     }
     APopperSchedule *pSchedule2 = FindComponent<APopperSchedule>();
-    pSchedule2->m_iUnk1C = 0;
-    pSchedule2->m_pUnk18->Reset();
+    pSchedule2->m_iRunning = 0;
+    pSchedule2->m_pManager->Reset();
 }
 
 void APopper::PossessedAttack()

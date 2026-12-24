@@ -100,7 +100,7 @@ void ACrystalPool::Update(TFLOAT a_fDeltaTime)
         TBOOL bActive = TFALSE;
         ACrystalFire **ppFires = m_apUnk184;
         for (TINT i = 0; i < 0x20; i++) {
-            if (ppFires[i]->m_iUnk188) {
+            if (ppFires[i]->m_iActive) {
                 bActive = TTRUE;
                 break;
             }
@@ -117,7 +117,7 @@ ACrystalIce *ACrystalPool::FindFreeIce()
 {
     TINT iFree = 0;
     for (TINT i = 0; i < 0x60; i++) {
-        if (!m_apUnk04[i]->m_iUnk188)
+        if (!m_apUnk04[i]->m_iActive)
             iFree++;
     }
     if (!iFree)
@@ -126,7 +126,7 @@ ACrystalIce *ACrystalPool::FindFreeIce()
     TINT iFreeIndex = 0;
     TINT iIndex = ARandom::GetSingleton()->m_oRandom.GetInt(iFree);
     for (TINT i = 0; i < 0x60; i++) {
-        if (!m_apUnk04[i]->m_iUnk188) {
+        if (!m_apUnk04[i]->m_iActive) {
             if (iIndex == iFreeIndex)
                 return m_apUnk04[i];
             iFreeIndex++;
@@ -138,7 +138,7 @@ ACrystalIce *ACrystalPool::FindFreeIce()
 ACrystalFire *ACrystalPool::FindFreeFire()
 {
     for (TINT i = 0; i < 0x20; i++) {
-        if (!m_apUnk184[i]->m_iUnk188)
+        if (!m_apUnk184[i]->m_iActive)
             return m_apUnk184[i];
     }
     return TNULL;
@@ -147,7 +147,7 @@ ACrystalFire *ACrystalPool::FindFreeFire()
 ACrystalFireCrack *ACrystalPool::FindFreeFireCrack()
 {
     for (TINT i = 0; i < 0x20; i++) {
-        if (!m_apUnk204[i]->m_iUnk188)
+        if (!m_apUnk204[i]->m_iActive)
             return m_apUnk204[i];
     }
     return TNULL;

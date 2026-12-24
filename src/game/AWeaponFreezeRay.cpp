@@ -43,7 +43,7 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_oUnk14->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     {
         APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-        m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
+        m_oUnk14->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
     }
 }
 
@@ -113,10 +113,10 @@ void AWeaponFreezeRay::Update(TFLOAT a_fDeltaTime)
 void AWeaponFreezeRay::SetChargeScale(TFLOAT a_fValue)
 {
     APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-    m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
+    m_oUnk14->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
     TFLOAT fValue = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88 * a_fValue;
-    m_oUnk10->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
-    m_pUnk18->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+    m_oUnk10->m_vScale.Set(fValue, fValue, fValue, 1.0f);
+    m_pUnk18->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
 void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)

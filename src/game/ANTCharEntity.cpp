@@ -141,7 +141,7 @@ const TFLOAT g_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
 // storing it: a by-value setter.
 static inline void SetRespawn(ANTCharEntity *a_pChar, TVector4 a_vPosition) { a_pChar->m_vUnk2D0 = a_vPosition; }
 
-static inline void SetCentre(ACollisionObject *a_pCollision, TVector4 a_vCentre) { a_pCollision->m_vUnk10 = a_vCentre; }
+static inline void SetCentre(ACollisionObject *a_pCollision, TVector4 a_vCentre) { a_pCollision->m_vCentre = a_vCentre; }
 
 // The entity whose TObject (at 0x18) a_pUnk points to.
 static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntity *)((TUINT8 *)a_pUnk - 0x18); }
@@ -449,7 +449,7 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
     }
     if (IsPlayerControlled()) {
         ACameraController *pCamera = ACameraController::ms_pSingleton;
-        if (pCamera->m_iUnk160 == 2) {
+        if (pCamera->m_iMode == 2) {
             const TVector4 *pCentre = pCamera->GetLookAtPoint();
             TFLOAT fRadius = pCamera->GetFarViewRadius();
             TFLOAT fOld = TVector4::DistanceXZ(*pCentre, vOld);
@@ -504,7 +504,7 @@ void ANTCharEntity::UpdateScale(TFLOAT a_fDeltaTime)
         if (m_fUnk23C < m_fUnk238) {
             {
                 TVector4 vScaled = m_vUnk250 * m_fUnk240;
-                m_pUnk20->m_vUnk20 = vScaled;
+                m_pUnk20->m_vHalfSize = vScaled;
             }
             {
                 TVector4 vScaled = m_vUnk250 * m_fUnk240;
@@ -513,7 +513,7 @@ void ANTCharEntity::UpdateScale(TFLOAT a_fDeltaTime)
             UpdateRadius();
         }
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+        oModel->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
     }
     if (IsResized() != 0) {
         if (m_fUnk230 < 0.0f) {
@@ -558,7 +558,7 @@ void ANTCharEntity::SetPlayerControlled(TINT a_iMode)
 
 void ANTCharEntity::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
     UpdateRadius();
     m_vUnk250 = a_rcColour;
@@ -1011,7 +1011,7 @@ void ANTCharEntity::SetScale(TFLOAT a_fScale)
         if (bGrow) {
             {
                 TVector4 vScaled = m_vUnk250 * m_fUnk23C;
-                m_pUnk20->m_vUnk20 = vScaled;
+                m_pUnk20->m_vHalfSize = vScaled;
             }
             {
                 TVector4 vScaled = m_vUnk250 * m_fUnk23C;
@@ -1516,9 +1516,9 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
         m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
         break;
     case 4:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk0C / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk0C);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fEscortDistance / AGameplayData::ms_pSingleton->m_pUnk18->m_fEscortDistance);
         vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk28;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk0C, -15.0f);
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fEscortDistance, -15.0f);
         break;
     case 5:
         vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk10 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk10);

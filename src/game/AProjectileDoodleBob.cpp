@@ -108,7 +108,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk08;
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     if (m_oFlagsB4.IsSet(0) == TTRUE) {
         ResetLifeTime();
         if (m_pUnk88 == TNULL) {
@@ -126,7 +126,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
         }
         if (m_pUnk88) {
             if (m_oFlagsB4.IsSet(4) == TTRUE) {
-                m_pUnk88->m_iUnk78 = 1;
+                m_pUnk88->m_iFadePhase = 1;
                 m_oFlagsB4.Set(4, TFALSE);
             }
             if (m_pUnk88->m_iUnk6C == 1) {
@@ -140,20 +140,20 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
         if (m_oFlagsB4.IsSet(6) == TTRUE) {
             ApplyGravity(a_fDeltaTime);
         } else {
-            AddGravity(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
+            AddGravity(m_vUnk20, pInner->m_fDoodleGravity, a_fDeltaTime);
             TVector4 vDirection = m_vUnk60;
             vDirection.RotateY(m_fUnk80);
-            AddForwardVelocity(m_vUnk20, vDirection, pInner->m_fUnk30, a_fDeltaTime);
-            AddRandomVelocity(m_vUnk20, pInner->m_fUnk34, a_fDeltaTime);
+            AddForwardVelocity(m_vUnk20, vDirection, pInner->m_fDoodleImpulse, a_fDeltaTime);
+            AddRandomVelocity(m_vUnk20, pInner->m_fDoodleSpread, a_fDeltaTime);
             m_fUnkB0 += a_fDeltaTime;
             if (m_fUnkB0 > 0.2f) {
                 m_fUnkB0 = 0.0f;
-                if (FindSwitchBelow(m_vUnkA0, pInner->m_fUnk3C))
+                if (FindSwitchBelow(m_vUnkA0, pInner->m_fDoodleSwitchRadius))
                     m_oFlagsB4.Set(3, TTRUE);
                 else
                     m_oFlagsB4.Set(3, TFALSE);
             }
-            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vUnk20.y > -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk98)
+            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vUnk20.y > -AGameplayData::ms_pSingleton->m_pUnk20->m_fDoodleTurnAngle)
                 AimVelocityAt(m_vUnk20, m_vUnkA0);
         }
 
@@ -187,7 +187,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                                                         0x27);
         if (pHit) {
             m_vUnk90 = vPrev + vDirection * fDistance;
-            if (pHit->m_iUnk3C == 0 || pHit->m_pUnk34->IsA(&APropSwitchPressure::ms_oClass)) {
+            if (pHit->m_iOwnerKind == 0 || pHit->m_pOwner->IsA(&APropSwitchPressure::ms_oClass)) {
                 if (m_oFlagsB4.IsSet(6) == TTRUE) {
                     m_oFlagsB4.Set(6, TFALSE);
                     StartUnfold();
@@ -201,11 +201,11 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 vRotated.y = 0.0f;
                 m_vUnk20.x = 0.0f;
                 m_vUnk20.z = 0.0f;
-                AddForwardVelocity(m_vUnk20, vRotated, pInner->m_fUnk40, a_fDeltaTime);
+                AddForwardVelocity(m_vUnk20, vRotated, pInner->m_fDoodleBounceImpulse, a_fDeltaTime);
                 m_oFlagsB4.Set(6, TTRUE);
                 return;
             }
-            if (!pHit->m_pUnk34->IsA(&ANTCharEntity::ms_oClass))
+            if (!pHit->m_pOwner->IsA(&ANTCharEntity::ms_oClass))
                 Finish();
         }
     }
@@ -232,7 +232,7 @@ void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
-    m_oFlagsB4.Set(3, FindSwitchBelow(m_vUnkA0, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk3C));
+    m_oFlagsB4.Set(3, FindSwitchBelow(m_vUnkA0, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius));
     m_oFlagsB4.Set(4, TFALSE);
     m_oFlagsB4.Set(5, TFALSE);
     m_oFlagsB4.Set(6, TFALSE);
@@ -302,7 +302,7 @@ void AProjectileDoodleBob::AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &
 TBOOL AProjectileDoodleBob::FindSwitchBelow(TVector4 &a_rOut, TFLOAT a_fUnk)
 {
     TUINT32 iCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk3C,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius,
             &iCount, TNULL, 0, 0x1E, 0);
     TArray<ANTWorldEntity *> oEntities(iCount, iCount);
     oEntities.SetNumElements(iCount);
@@ -357,7 +357,7 @@ ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEnt
             pBest = it.Value();
         fBestAngle = fAngle;
     }
-    if (fBestAngle <= AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk38)
+    if (fBestAngle <= AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchAngle)
         return pBest;
     return TNULL;
 }
@@ -365,8 +365,8 @@ ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEnt
 void AProjectileDoodleBob::StartUnfold()
 {
     m_oFlagsB4.Set(0, TTRUE);
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk08;
-    m_fUnk54 = pInner->m_fUnk28;
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
+    m_fUnk54 = pInner->m_fDoodleBounceTime;
     m_pAnim40->PlayAnimation(lbl_80197144);
 
     TMatrix44 oMatrix;
@@ -398,8 +398,8 @@ void AProjectileDoodleBob::RequestEnd()
 
 void AProjectileDoodleBob::ApplyGravity(TFLOAT a_fDeltaTime)
 {
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk08;
-    AddGravity(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
+    AddGravity(m_vUnk20, pInner->m_fDoodleGravity, a_fDeltaTime);
 }
 
 // An unread -1.0f at the end of the original constants.

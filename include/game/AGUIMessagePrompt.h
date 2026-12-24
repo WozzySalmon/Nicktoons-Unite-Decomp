@@ -25,7 +25,7 @@ public:
     void UpdatePrompt();
 
     void *m_pFont;               // 0xB4
-    AGUIText *m_pUnkB8;      // 0xB8: the text box
+    AGUIText *m_pTextBox;      // 0xB8: the text box
     TINT m_iUnkBC;               // 0xBC
     TINT m_iEnabled;             // 0xC0
     TFLOAT m_fTime;              // 0xC4

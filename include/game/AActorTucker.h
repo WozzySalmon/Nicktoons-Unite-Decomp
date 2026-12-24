@@ -23,7 +23,7 @@ public:
 // order.
 inline AActorTucker::~AActorTucker() {}
 inline TINT AActorTucker::GetPortrait() { return 0x1d; }
-inline void AActorTucker::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_fUnk288 = m_fUnk28C; }
-inline void AActorTucker::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_iUnk284 = 3; }
+inline void AActorTucker::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_fDelay = m_fUnk28C; }
+inline void AActorTucker::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_iTalkState = 3; }
 
 #endif

@@ -127,7 +127,7 @@ void AWeaponFoamGloves::SetGloveScale(TFLOAT a_fScale)
 {
     AModelInstance *pModel = m_pUnk28;
     if (pModel) {
-        TVector4 *pVec = &pModel->m_vUnk20;
+        TVector4 *pVec = &pModel->m_vScale;
         TFLOAT fValue = m_fUnk4C * a_fScale;
         pVec->x = fValue;
         pVec->y = fValue;
@@ -136,7 +136,7 @@ void AWeaponFoamGloves::SetGloveScale(TFLOAT a_fScale)
     }
     pModel = m_pUnk2C;
     if (pModel) {
-        TVector4 *pVec = &pModel->m_vUnk20;
+        TVector4 *pVec = &pModel->m_vScale;
         TFLOAT fValue = m_fUnk50 * a_fScale;
         pVec->x = fValue;
         pVec->y = fValue;
@@ -184,17 +184,17 @@ void AWeaponFoamGloves::Update(TFLOAT a_fDeltaTime)
         m_fUnk20 += a_fDeltaTime;
         if (m_fUnk20 > 2.0f)
             m_fUnk20 = 2.0f;
-        m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
-        m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
+        m_pUnk28->m_vScale = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
+        m_pUnk2C->m_vScale = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
     } else if (m_fUnk20 != 1.0f) {
         m_fUnk20 -= a_fDeltaTime * 3.0f;
         if (m_fUnk20 < 1.0f)
             m_fUnk20 = 1.0f;
-        m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
-        m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
+        m_pUnk28->m_vScale = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
+        m_pUnk2C->m_vScale = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
     } else {
-        m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk4C;
-        m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk50;
+        m_pUnk28->m_vScale = s_oFoamGloveScale * m_fUnk4C;
+        m_pUnk2C->m_vScale = s_oFoamGloveScale * m_fUnk50;
     }
     m_pUnk40->Update(a_fDeltaTime);
     m_pUnk44->Update(a_fDeltaTime);
@@ -320,10 +320,10 @@ void AWeaponFoamGloves::ReleaseGloves()
     TFLOAT fSpeed;
     if (pWeapons->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) == 2) {
         iType = 0x27;
-        fSpeed = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk7C;
+        fSpeed = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk7C;
     } else {
         iType = 0x26;
-        fSpeed = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk78;
+        fSpeed = AGameplayData::ms_pSingleton->m_pWeapons->m_fGloveEffectSpeed;
     }
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect)

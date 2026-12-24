@@ -66,7 +66,7 @@ public:
     // index to it (kept in a register) and reads the position at +0x10.
     AFollowPosition *GetEntries() { return m_aEntries; }
 
-    TINT m_iUnk00;                 // 0x0: the number of entries
+    TINT m_iCount;                 // 0x0: the number of entries
     TUINT8 m_aUnk04[0xC];          // 0x4..0xF
     AFollowPosition m_aEntries[4]; // 0x10
     APlayerEntity *m_pPlayer;      // 0x90

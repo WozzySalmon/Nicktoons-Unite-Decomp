@@ -38,10 +38,10 @@ public:
 
     AMainMenuScreen *m_pUnk58;   // 0x58
     TINT m_iUnk5C;            // 0x5C
-    TINT m_iUnk60;            // 0x60: level
+    TINT m_iLevel;            // 0x60: level
     AGUIBackdrop *m_pPicture; // 0x64
-    TFLOAT m_fUnk68;          // 0x68: time
-    APlasmaBackground *m_pUnk6C;   // 0x6C: plasma background
+    TFLOAT m_fIdleTime;          // 0x68: time
+    APlasmaBackground *m_pPlasma;   // 0x6C: plasma background
     TBOOL m_bUnk70;           // 0x70
     TINT m_iUnk74;            // 0x74
 };

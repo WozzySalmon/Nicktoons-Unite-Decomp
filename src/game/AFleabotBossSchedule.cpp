@@ -68,7 +68,7 @@ void AFleabotBossSchedule::DeinitialiseClass() {}
 
 AFleabotBossSchedule::AFleabotBossSchedule()
 {
-    m_iUnk58 = 0;
+    m_iSequencePushed = 0;
     AppendCustomInterruptToSchedule(0, s_aiInterruptTasks, 5);
     AppendCustomInterruptToSchedule(1, s_aiInterruptTasks, 5);
     AppendCustomInterruptToSchedule(4, &lbl_80197E50, 1);
@@ -95,11 +95,11 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         // check the original doesn't have, so the step back is written out.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         pEnemy->NotifyRemoved();
-        if (m_iUnk58 == 0) {
+        if (m_iSequencePushed == 0) {
             AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
             ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strL13CS2.m_oString), 1);
             pSingleton->Unk7F011918(pState);
-            m_iUnk58 = 1;
+            m_iSequencePushed = 1;
         }
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
@@ -129,11 +129,11 @@ TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
     case 0x9:
     case 0xA:
     case 0xB:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(3, -1.0f);
         return TTRUE;
     case 0x10:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x10))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x10))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         return TTRUE;
     default:

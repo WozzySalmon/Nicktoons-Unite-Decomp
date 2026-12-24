@@ -49,7 +49,7 @@ TINT AShrinkMarkers::GetMaxTargets()
 
 TFLOAT AShrinkMarkers::GetRange()
 {
-    TFLOAT fUnk = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk98;
+    TFLOAT fUnk = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98;
     return fUnk + GetOwner()->m_fUnk80;
 }
 

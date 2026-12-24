@@ -652,9 +652,9 @@ void APropGeneratorMain::UpdateBeam(TFLOAT a_fDeltaTime)
             TFLOAT f1 = fRand * 0.25f + 0.75f;
             TFLOAT f2 = (1.05f - 1.0f) * fRand + 1.0f;
             m_pModel1BC->SetOpacity(f1);
-            m_pModel1BC->m_vUnk20.Set(f2, f2, f2, 1.0f);
+            m_pModel1BC->m_vScale.Set(f2, f2, f2, 1.0f);
             m_pModel1C0->SetOpacity(f1);
-            m_pModel1C0->m_vUnk20.Set(f2, f2, f2, 1.0f);
+            m_pModel1C0->m_vScale.Set(f2, f2, f2, 1.0f);
             m_fTimer1EC = 0.0f;
         }
     }

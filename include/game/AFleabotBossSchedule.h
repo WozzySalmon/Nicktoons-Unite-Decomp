@@ -22,7 +22,7 @@ public:
     // Stand-in for an inline member removed by the linker (TSTRIPPED).
     static TSTRIPPED TFLOAT StrippedNegOne();
 
-    TINT m_iUnk58; // 0x58: set once the "L13_CS2" sequence has been pushed
+    TINT m_iSequencePushed; // 0x58: set once the "L13_CS2" sequence has been pushed
 };
 
 // The schedule's own definition table.

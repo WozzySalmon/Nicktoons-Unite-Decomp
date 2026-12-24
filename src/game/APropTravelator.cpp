@@ -235,7 +235,7 @@ TBOOL APropTravelator::IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &
     ACollisionObject *pResult = (ACollisionObject *)pWorld->CollideSweptAABB(
         a_pEntity->GetCentre(), *a_pEntity->GetHalfSize(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
         0, 2, -0xB1, 0x27);
-    if (pResult != TNULL && (TUINT)(pResult->m_iUnk3C - 1) <= 1)
+    if (pResult != TNULL && (TUINT)(pResult->m_iOwnerKind - 1) <= 1)
         return TFALSE;
     return TTRUE;
 }

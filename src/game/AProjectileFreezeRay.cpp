@@ -48,8 +48,8 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOldPosition, vDirection, fDistance,
                                  m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
         if (pHit != TNULL || m_iUnk478) {
-            if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
-                TObject &rObject = *pHit->m_pUnk34;
+            if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
+                TObject &rObject = *pHit->m_pOwner;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 if (rEntity.CanBeFrozen())
                     AIceCubeManager::ms_pSingleton->FreezeEntity(GetHitEntity(pHit));
@@ -121,7 +121,7 @@ void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
     m_pUnk40 = a_pUnk40;
     m_iUnk474 = a_bUnk474;
     if (a_bUnk474) {
-        m_fUnk60 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk98;
+        m_fUnk60 = AGameplayData::ms_pSingleton->m_pUnk34->m_fDoodleTurnAngle;
     } else {
         m_fUnk60 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk94;
     }
@@ -156,7 +156,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                                  m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
-        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f &&
+        if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f &&
             GetHitEntity(pHit)->TestUnkB8(0x80)) {
             a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
             a_rNormal = TVector4::VEC_NEGY;
@@ -189,14 +189,14 @@ static TSTRIPPED TFLOAT AProjectileFreezeRay_StrippedNegOne() { return -1.0f; }
 
 inline TBOOL AFreezeRayFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
-    if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
-        TObject &rObject = *a_pHit->m_pUnk34;
+    if ((TUINT)(a_pHit->m_iOwnerKind - 1) <= 1U) {
+        TObject &rObject = *a_pHit->m_pOwner;
         TClass *pClass = &APropTrigger::ms_oClass;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (rObject.GetClass()->IsA(pClass)) {
             // A fresh read of the hit object after the class test; the
             // casts go through named references, so there is no null test.
-            TObject &rTriggerObject = *a_pHit->m_pUnk34;
+            TObject &rTriggerObject = *a_pHit->m_pOwner;
             ANTWorldEntity &rTrigger = static_cast<ANTWorldEntity &>(rTriggerObject);
             rTrigger.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
         } else if (rEntity.CanBeFrozen()) {

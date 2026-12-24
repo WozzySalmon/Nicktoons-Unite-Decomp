@@ -34,7 +34,7 @@ public:
     // The sound-ended callback (fn_7F087738): forgets the playing sound.
     static void SoundEndedCallback(void *a_pUnk, TINT a_iUnk, void *a_pData);
 
-    ANTCharEntity *m_pUnk00; // 0x00: passed to the constructor
+    ANTCharEntity *m_pOwner; // 0x00: passed to the constructor
     TINT m_iUnk04;    // 0x04
     TINT m_iUnk08;    // 0x08
     TFLOAT m_fUnk0C;  // 0x0C

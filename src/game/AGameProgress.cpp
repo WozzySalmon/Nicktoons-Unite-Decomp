@@ -22,11 +22,11 @@ void AGameProgress::Init()
     m_aUnk00[1] = (TUINT16)AGameplayData::ms_pSingleton->m_pUnk20->m_iUnk64;
     m_aUnk00[2] = 0;
     for (TINT i = 0; i < 16; i++) {
-        m_aUnk8[i] = 3;
-        m_aiUnk18[i] = 0;
+        m_auiWeapons[i] = 3;
+        m_auiWeaponTimers[i] = 0;
     }
-    m_aUnk8[0] = 0;
-    m_aUnk8[7] = 0;
-    m_aUnk8[8] = 0;
-    m_aUnk8[12] = 0;
+    m_auiWeapons[0] = 0;
+    m_auiWeapons[7] = 0;
+    m_auiWeapons[8] = 0;
+    m_auiWeapons[12] = 0;
 }

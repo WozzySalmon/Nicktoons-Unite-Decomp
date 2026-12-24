@@ -34,8 +34,8 @@ AJellyFishSchedule::AJellyFishSchedule()
 
 void AJellyFishSchedule::ResetComponent()
 {
-    m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
-    m_iUnk1C = 0;
+    m_pBehaviour = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
+    m_iRunning = 0;
 }
 
 void AJellyFishSchedule::InitialiseClass()
@@ -72,7 +72,7 @@ AJellyFish *AJellyFishSchedule::GetJellyFish() const
 
 TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
 
     switch (a_iUnk) {
     case 0x3D:
@@ -110,7 +110,7 @@ TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
         TVector4 oFrom = ((AJellyFish *)m_pUnk0C)->m_vTranslation;
         TVector4 oTo = GetJellyFish()->m_oUnk1C0;
         GetJellyFish()->StartMove(oFrom, oTo, oOut);
-        if (m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x43) == TFALSE)
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x43) == TFALSE)
             ((AJellyFish *)m_pUnk0C)->SetState(0x31, -1.0f);
         return TTRUE;
     }
@@ -136,14 +136,14 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x41:
     case 0x44:
     case 0x45:
-        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
+        if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x42:
         OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x0F:
-        if (m_pUnk18->m_fUnkC >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94)
+        if (m_pManager->m_fUnkC >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94)
             OnTaskFinished(0x0F, TFALSE);
         break;
     case 0x43:

@@ -47,18 +47,18 @@ TBOOL APopperSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x8e:
-        if (m_pUnk20->HandleTaskStart(
-                m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8e) == 0)
+        if (m_pBehaviour->HandleTaskStart(
+                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8e) == 0)
             static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x67, -1.0f);
         return TTRUE;
     case 0x8f:
-        if (m_pUnk20->HandleTaskStart(
-                m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8f) == 0)
+        if (m_pBehaviour->HandleTaskStart(
+                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8f) == 0)
             static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x68, -1.0f);
         return TTRUE;
     case 0x8d:
-        if (m_pUnk20->HandleTaskStart(
-                m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8d) == 0)
+        if (m_pBehaviour->HandleTaskStart(
+                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8d) == 0)
             static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x69, -1.0f);
         return TTRUE;
     case 9:
@@ -98,8 +98,8 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         if (pEnemy->IsKnockedDown() != 0) {
-            if (m_pUnk18->m_fUnkC > 0.67f) {
-                OnTaskFinished(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
+            if (m_pManager->m_fUnkC > 0.67f) {
+                OnTaskFinished(m_pManager->m_ppTasks != TNULL ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_iUnk0 : -1, 0);
             }
         } else {
             AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);

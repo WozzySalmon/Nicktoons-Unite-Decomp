@@ -9,19 +9,19 @@
 
 AGUIMenuSlider::AGUIMenuSlider()
 {
-    m_pUnk64 = TNULL;
-    m_pUnk68 = TNULL;
-    m_pUnk6C = TNULL;
-    m_pUnk70 = TNULL;
-    m_pUnk74 = TNULL;
-    m_pUnk78 = TNULL;
-    m_pUnk7C = TNULL;
-    m_pUnk80 = TNULL;
-    m_pUnk84 = TNULL;
+    m_pHolder = TNULL;
+    m_pLabelHolder = TNULL;
+    m_pValueHolder = TNULL;
+    m_pLabel = TNULL;
+    m_pValueText = TNULL;
+    m_pTrackHolder = TNULL;
+    m_pKnob = TNULL;
+    m_pTrack = TNULL;
+    m_pTrackEnds = TNULL;
     m_pUnk88 = TNULL;
     m_fUnk8C = 0.0f;
-    m_iUnk90 = 0;
-    m_fUnk94 = 0.0f;
+    m_iSelected = 0;
+    m_fTrackLength = 0.0f;
     m_fUnk98 = 0.0f;
     m_fValue = 0.0f;
 }
@@ -29,11 +29,11 @@ AGUIMenuSlider::AGUIMenuSlider()
 
 AGUIMenuSlider::~AGUIMenuSlider()
 {
-    if (m_pUnk84) {
-        m_pUnk84->RemoveFromParent();
-        if (m_pUnk84)
-            delete m_pUnk84;
-        m_pUnk84 = TNULL;
+    if (m_pTrackEnds) {
+        m_pTrackEnds->RemoveFromParent();
+        if (m_pTrackEnds)
+            delete m_pTrackEnds;
+        m_pTrackEnds = TNULL;
     }
     if (m_pUnk88) {
         m_pUnk88->RemoveFromParent();
@@ -41,55 +41,55 @@ AGUIMenuSlider::~AGUIMenuSlider()
             delete m_pUnk88;
         m_pUnk88 = TNULL;
     }
-    if (m_pUnk7C) {
-        m_pUnk7C->RemoveFromParent();
-        if (m_pUnk7C)
-            delete m_pUnk7C;
-        m_pUnk7C = TNULL;
+    if (m_pKnob) {
+        m_pKnob->RemoveFromParent();
+        if (m_pKnob)
+            delete m_pKnob;
+        m_pKnob = TNULL;
     }
-    if (m_pUnk80) {
-        m_pUnk80->RemoveFromParent();
-        if (m_pUnk80)
-            delete m_pUnk80;
-        m_pUnk80 = TNULL;
+    if (m_pTrack) {
+        m_pTrack->RemoveFromParent();
+        if (m_pTrack)
+            delete m_pTrack;
+        m_pTrack = TNULL;
     }
-    if (m_pUnk78) {
-        m_pUnk78->RemoveFromParent();
-        if (m_pUnk78)
-            delete m_pUnk78;
-        m_pUnk78 = TNULL;
+    if (m_pTrackHolder) {
+        m_pTrackHolder->RemoveFromParent();
+        if (m_pTrackHolder)
+            delete m_pTrackHolder;
+        m_pTrackHolder = TNULL;
     }
-    if (m_pUnk70) {
-        m_pUnk70->RemoveFromParent();
-        if (m_pUnk70)
-            delete m_pUnk70;
-        m_pUnk70 = TNULL;
+    if (m_pLabel) {
+        m_pLabel->RemoveFromParent();
+        if (m_pLabel)
+            delete m_pLabel;
+        m_pLabel = TNULL;
     }
-    if (m_pUnk74) {
-        m_pUnk74->RemoveFromParent();
-        if (m_pUnk74)
-            delete m_pUnk74;
-        m_pUnk74 = TNULL;
+    if (m_pValueText) {
+        m_pValueText->RemoveFromParent();
+        if (m_pValueText)
+            delete m_pValueText;
+        m_pValueText = TNULL;
     }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        if (m_pUnk68)
-            delete m_pUnk68;
-        m_pUnk68 = TNULL;
+    if (m_pLabelHolder) {
+        m_pLabelHolder->RemoveFromParent();
+        if (m_pLabelHolder)
+            delete m_pLabelHolder;
+        m_pLabelHolder = TNULL;
     }
-    if (m_pUnk6C) {
-        m_pUnk6C->RemoveFromParent();
-        if (m_pUnk6C)
-            delete m_pUnk6C;
-        m_pUnk6C = TNULL;
+    if (m_pValueHolder) {
+        m_pValueHolder->RemoveFromParent();
+        if (m_pValueHolder)
+            delete m_pValueHolder;
+        m_pValueHolder = TNULL;
     }
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        if (m_pUnk64)
-            delete m_pUnk64;
-        m_pUnk64 = TNULL;
+    if (m_pHolder) {
+        m_pHolder->RemoveFromParent();
+        if (m_pHolder)
+            delete m_pHolder;
+        m_pHolder = TNULL;
     }
-    TFree(m_pUnkB4);
+    TFree(m_wszLabel);
 }
 
 
@@ -97,137 +97,137 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
 {
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight() * a_pRecord->m_fScale;
     m_pFont = a_pRecord->m_pFont;
-    m_iUnkAC = a_pRecord->m_uiUnk24;
-    m_iUnkB0 = a_pRecord->m_uiUnk1C;
+    m_iKnobSelectedColour = a_pRecord->m_uiUnk24;
+    m_iKnobColour = a_pRecord->m_uiUnk1C;
     AGUIPictureEntryRecord oBar;
     oBar.m_pMaterial = a_pRecord->m_pSection00;
     oBar.m_uiColour = a_pRecord->m_uiUnk28;
     oBar.m_fWidth = a_pRecord->m_fUnk30;
     oBar.m_fHeight = fHeight;
     CreatePicture(&oBar);
-    m_pUnkB4 = TStringManager::String16Duplicate(a_pRecord->m_wszLabel, -1);
+    m_wszLabel = TStringManager::String16Duplicate(a_pRecord->m_wszLabel, -1);
     m_fUnk8C = a_pRecord->m_fUnk14;
 
-    m_pUnk80 = new AGUIPicture();
-    m_pUnk80->SetSize(a_pRecord->m_pSection08->GetWidth(), a_pRecord->m_pSection08->GetHeight());
-    m_pUnk80->SetSection(a_pRecord->m_pSection08);
-    m_pUnk80->SetEnabled(TTRUE);
-    m_pUnk80->RemoveFromParent();
-    m_pUnk80->SetAttachment(4, 4);
+    m_pTrack = new AGUIPicture();
+    m_pTrack->SetSize(a_pRecord->m_pSection08->GetWidth(), a_pRecord->m_pSection08->GetHeight());
+    m_pTrack->SetSection(a_pRecord->m_pSection08);
+    m_pTrack->SetEnabled(TTRUE);
+    m_pTrack->RemoveFromParent();
+    m_pTrack->SetAttachment(4, 4);
 
     if (a_pRecord->m_pSection0C && a_pRecord->m_pSection10) {
-        m_pUnk84 = new AGUIPicture();
-        m_pUnk84->SetSize(a_pRecord->m_pSection0C->GetWidth(), a_pRecord->m_pSection0C->GetHeight());
-        m_pUnk84->SetSection(a_pRecord->m_pSection0C);
-        m_pUnk84->SetEnabled(TTRUE);
+        m_pTrackEnds = new AGUIPicture();
+        m_pTrackEnds->SetSize(a_pRecord->m_pSection0C->GetWidth(), a_pRecord->m_pSection0C->GetHeight());
+        m_pTrackEnds->SetSection(a_pRecord->m_pSection0C);
+        m_pTrackEnds->SetEnabled(TTRUE);
         m_pUnk88 = new AGUIPicture();
         m_pUnk88->SetSize(a_pRecord->m_pSection10->GetWidth(), a_pRecord->m_pSection10->GetHeight());
         m_pUnk88->SetSection(a_pRecord->m_pSection10);
         m_pUnk88->SetEnabled(TTRUE);
-        m_pUnk84->RemoveFromParent();
-        m_pUnk84->SetAttachment(3, 5);
+        m_pTrackEnds->RemoveFromParent();
+        m_pTrackEnds->SetAttachment(3, 5);
         m_pUnk88->RemoveFromParent();
         m_pUnk88->SetAttachment(5, 3);
-        m_pUnk80->AddChildTail(m_pUnk84);
-        m_pUnk80->AddChildTail(m_pUnk88);
+        m_pTrack->AddChildTail(m_pTrackEnds);
+        m_pTrack->AddChildTail(m_pUnk88);
     }
 
-    m_pUnk7C = new AGUIPicture();
-    m_pUnk7C->SetSize(a_pRecord->m_pSection04->GetWidth(), a_pRecord->m_pSection04->GetHeight());
-    m_pUnk7C->SetSection(a_pRecord->m_pSection04);
-    m_pUnk7C->SetEnabled(TTRUE);
-    m_pUnk7C->RemoveFromParent();
-    m_pUnk7C->SetAttachment(3, 4);
+    m_pKnob = new AGUIPicture();
+    m_pKnob->SetSize(a_pRecord->m_pSection04->GetWidth(), a_pRecord->m_pSection04->GetHeight());
+    m_pKnob->SetSection(a_pRecord->m_pSection04);
+    m_pKnob->SetEnabled(TTRUE);
+    m_pKnob->RemoveFromParent();
+    m_pKnob->SetAttachment(3, 4);
 
     TFLOAT fTrackWidth, fTrackHeight;
-    m_pUnk80->GetPicture()->GetDimensions(fTrackWidth, fTrackHeight);
+    m_pTrack->GetPicture()->GetDimensions(fTrackWidth, fTrackHeight);
     TFLOAT fKnobWidth, fKnobHeight;
-    m_pUnk7C->GetPicture()->GetDimensions(fKnobWidth, fKnobHeight);
-    m_fUnk94 = fTrackWidth;
+    m_pKnob->GetPicture()->GetDimensions(fKnobWidth, fKnobHeight);
+    m_fTrackLength = fTrackWidth;
     m_fUnk98 = fKnobHeight;
     if (a_pRecord->m_fUnk30 != -1.0f) {
-        m_pUnk80->GetPicture()->SetDimensions(a_pRecord->m_fUnk2C, fTrackHeight);
-        m_fUnk94 = a_pRecord->m_fUnk2C;
+        m_pTrack->GetPicture()->SetDimensions(a_pRecord->m_fUnk2C, fTrackHeight);
+        m_fTrackLength = a_pRecord->m_fUnk2C;
     }
 
     TFLOAT fLeftWidth, fLeftHeight;
-    m_pUnk84->GetDimensions(fLeftWidth, fLeftHeight);
+    m_pTrackEnds->GetDimensions(fLeftWidth, fLeftHeight);
     TFLOAT fRightWidth, fRightHeight;
     m_pUnk88->GetDimensions(fRightWidth, fRightHeight);
     TFLOAT fWidth, fBarHeight;
-    m_pUnk80->GetDimensions(fWidth, fBarHeight);
+    m_pTrack->GetDimensions(fWidth, fBarHeight);
 
-    m_pUnk78 = new T2GUIRectangle();
-    m_pUnk78->Create(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
+    m_pTrackHolder = new T2GUIRectangle();
+    m_pTrackHolder->Create(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
     TFLOAT fKnobStart = 0.0f;
-    m_pUnk78->SetAttachment(3, 3);
-    m_pUnk78->m_uiFlags |= 1;
-    m_pUnk78->m_iUnk3C = 0;
-    m_pUnk78->AddChildTail(m_pUnk80);
-    m_pUnk80->AddChildTail(m_pUnk7C);
-    m_fUnk9C = fKnobStart;
-    m_fUnkA0 = fWidth;
+    m_pTrackHolder->SetAttachment(3, 3);
+    m_pTrackHolder->m_uiFlags |= 1;
+    m_pTrackHolder->m_iUnk3C = 0;
+    m_pTrackHolder->AddChildTail(m_pTrack);
+    m_pTrack->AddChildTail(m_pKnob);
+    m_fKnobMin = fKnobStart;
+    m_fKnobMax = fWidth;
 
     TFLOAT fLabelWidth = a_pRecord->m_fUnk30 * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08;
-    m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Create(fLabelWidth, fHeight);
-    m_pUnk68->m_iUnk3C = 0;
-    m_pUnk68->SetAttachment(3, 3);
-    m_pUnk68->m_uiFlags |= 1;
+    m_pLabelHolder = new T2GUIRectangle();
+    m_pLabelHolder->Create(fLabelWidth, fHeight);
+    m_pLabelHolder->m_iUnk3C = 0;
+    m_pLabelHolder->SetAttachment(3, 3);
+    m_pLabelHolder->m_uiFlags |= 1;
 
-    m_pUnk70 = new AGUIMenuButton();
+    m_pLabel = new AGUIMenuButton();
     {
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_pRecord->m_pFont;
-        oText.m_wszText = m_pUnkB4;
-        oText.m_fUnk24 = a_pRecord->m_pFont->GetWidth(m_pUnkB4, 1.0f);
+        oText.m_wszText = m_wszLabel;
+        oText.m_fWidth = a_pRecord->m_pFont->GetWidth(m_wszLabel, 1.0f);
         oText.m_uiUnk20 = a_pRecord->m_uiUnk24;
         oText.m_uiUnk14 = a_pRecord->m_uiUnk18;
         oText.m_uiUnk18 = a_pRecord->m_uiUnk1C;
         oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
-        oText.m_fUnk0C = a_pRecord->m_fUnk44;
-        oText.m_fUnk10 = a_pRecord->m_fScale;
-        m_pUnk70->Create(&oText);
-        m_pUnk70->SetAttachment(3, 3);
-        m_pUnk70->SetDimensions(oText.m_fUnk24 * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
+        oText.m_fScale = a_pRecord->m_fUnk44;
+        oText.m_fSelectedScale = a_pRecord->m_fScale;
+        m_pLabel->Create(&oText);
+        m_pLabel->SetAttachment(3, 3);
+        m_pLabel->SetDimensions(oText.m_fWidth * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
     }
-    m_pUnk70->m_oText.SetUnk58(0);
-    m_pUnk68->AddChildTail(m_pUnk70);
+    m_pLabel->m_oText.SetUnk58(0);
+    m_pLabelHolder->AddChildTail(m_pLabel);
 
-    m_pUnk6C = new T2GUIRectangle();
-    m_pUnk6C->Create(a_pRecord->m_fUnk30 * (1.0f - AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08), fHeight);
-    m_pUnk6C->m_iUnk3C = 0;
-    m_pUnk6C->SetAttachment(5, 5);
-    m_pUnk6C->m_uiFlags |= 1;
+    m_pValueHolder = new T2GUIRectangle();
+    m_pValueHolder->Create(a_pRecord->m_fUnk30 * (1.0f - AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08), fHeight);
+    m_pValueHolder->m_iUnk3C = 0;
+    m_pValueHolder->SetAttachment(5, 5);
+    m_pValueHolder->m_uiFlags |= 1;
     Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
 
-    m_pUnk74 = new AGUIMenuButton();
+    m_pValueText = new AGUIMenuButton();
     {
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_wszValue;
-        oText.m_fUnk24 = a_pRecord->m_fUnk34;
+        oText.m_fWidth = a_pRecord->m_fUnk34;
         oText.m_uiUnk20 = a_pRecord->m_uiUnk24;
         oText.m_uiUnk14 = a_pRecord->m_uiUnk18;
         oText.m_uiUnk18 = a_pRecord->m_uiUnk1C;
         oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
-        oText.m_fUnk0C = a_pRecord->m_fUnk44;
-        oText.m_fUnk10 = a_pRecord->m_fScale;
-        m_pUnk74->Create(&oText);
-        m_pUnk74->SetAttachment(5, 5);
-        m_pUnk74->SetDimensions(oText.m_fUnk24 * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
+        oText.m_fScale = a_pRecord->m_fUnk44;
+        oText.m_fSelectedScale = a_pRecord->m_fScale;
+        m_pValueText->Create(&oText);
+        m_pValueText->SetAttachment(5, 5);
+        m_pValueText->SetDimensions(oText.m_fWidth * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
     }
-    m_pUnk6C->AddChildTail(m_pUnk78);
-    m_pUnk6C->AddChildTail(m_pUnk74);
+    m_pValueHolder->AddChildTail(m_pTrackHolder);
+    m_pValueHolder->AddChildTail(m_pValueText);
 
-    m_pUnk64 = new T2GUIRectangle();
-    m_pUnk64->Create(a_pRecord->m_fUnk30, fHeight);
-    m_pUnk64->SetAttachment(4, 4);
-    m_pUnk64->m_uiFlags |= 1;
-    m_pUnk64->m_iUnk3C = 0;
-    m_pUnk64->AddChildTail(m_pUnk68);
-    m_pUnk64->AddChildTail(m_pUnk6C);
-    AddChildTail(m_pUnk64);
+    m_pHolder = new T2GUIRectangle();
+    m_pHolder->Create(a_pRecord->m_fUnk30, fHeight);
+    m_pHolder->SetAttachment(4, 4);
+    m_pHolder->m_uiFlags |= 1;
+    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->AddChildTail(m_pLabelHolder);
+    m_pHolder->AddChildTail(m_pValueHolder);
+    AddChildTail(m_pHolder);
     Unhighlight();
 }
 
@@ -235,24 +235,24 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
 void AGUIMenuSlider::Highlight()
 {
     AGUIPictureEntry::Highlight();
-    T2GUIElement *pPicture = m_pUnk64;
-    m_iUnk90 = 1;
+    T2GUIElement *pPicture = m_pHolder;
+    m_iSelected = 1;
     pPicture->RemoveFromParent();
-    AddChildTail(m_pUnk64);
-    m_pUnk70->Highlight();
-    m_pUnk74->Highlight();
-    m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkAC;
-    m_pUnk74->SetChosen(1);
+    AddChildTail(m_pHolder);
+    m_pLabel->Highlight();
+    m_pValueText->Highlight();
+    m_pKnob->m_oPicture.m_iUnk3C = m_iKnobSelectedColour;
+    m_pValueText->SetChosen(1);
 }
 
 
 void AGUIMenuSlider::Unhighlight()
 {
-    m_iUnk90 = 0;
-    m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkB0;
-    m_pUnk74->SetChosen(0);
-    m_pUnk70->Unhighlight();
-    m_pUnk74->Unhighlight();
+    m_iSelected = 0;
+    m_pKnob->m_oPicture.m_iUnk3C = m_iKnobColour;
+    m_pValueText->SetChosen(0);
+    m_pLabel->Unhighlight();
+    m_pValueText->Unhighlight();
     AGUIPictureEntry::Unhighlight();
 }
 
@@ -271,7 +271,7 @@ TFLOAT AGUIMenuSlider::Unk18() { return m_fUnk8C; }
 
 void AGUIMenuSlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    m_pUnk64->GetDimensions(a_rfWidth, a_rfHeight);
+    m_pHolder->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
 
@@ -294,25 +294,25 @@ TINT AGUIMenuSlider::Unk14(const TUINT32 *a_puiFlags)
 
 void AGUIMenuSlider::Step(TINT a_iDirection)
 {
-    if (m_pUnk7C) {
-        TFLOAT *pfPos = &m_pUnk7C->m_oTransform.m_aVectors[0].x;
+    if (m_pKnob) {
+        TFLOAT *pfPos = &m_pKnob->m_oTransform.m_aVectors[0].x;
         TFLOAT fStep = 0.05f;
         TFLOAT fX = pfPos[4];
         TFLOAT fY = pfPos[5];
         TFLOAT fNewX;
         switch (a_iDirection) {
         case 0:
-            fNewX = fX - m_fUnk94 * fStep;
+            fNewX = fX - m_fTrackLength * fStep;
             m_fValue = m_fValue - fStep;
             break;
         case 1:
             m_fValue = m_fValue + fStep;
-            fNewX = m_fUnk94 * fStep + fX;
+            fNewX = m_fTrackLength * fStep + fX;
             break;
         }
-        TMath::Clip(fNewX, m_fUnk9C, m_fUnkA0);
+        TMath::Clip(fNewX, m_fKnobMin, m_fKnobMax);
         TMath::Clip(m_fValue, 0.0f, 1.0f);
-        m_pUnk7C->SetTransform(fNewX, fY, 0.0f);
+        m_pKnob->SetTransform(fNewX, fY, 0.0f);
         UpdateValueText();
     }
 }
@@ -320,7 +320,7 @@ void AGUIMenuSlider::Step(TINT a_iDirection)
 
 void AGUIMenuSlider::PlaceKnob(TFLOAT a_fValue)
 {
-    m_pUnk7C->SetTransform(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_oTransform.m_aVectors[2].y, 0.0f);
+    m_pKnob->SetTransform(a_fValue * m_fTrackLength + m_fKnobMin, m_pKnob->m_oTransform.m_aVectors[2].y, 0.0f);
 }
 
 
@@ -337,7 +337,7 @@ void AGUIMenuSlider::SetValue(TFLOAT a_fValue)
 void AGUIMenuSlider::UpdateValueText()
 {
     Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
-    m_pUnk74->SetText(m_wszValue);
+    m_pValueText->SetText(m_wszValue);
     TFLOAT fWidth = m_pFont->GetWidth(m_wszValue, 1.0f);
-    m_pUnk74->SetDimensions(fWidth, Unk7F2AD1B8(m_pFont));
+    m_pValueText->SetDimensions(fWidth, Unk7F2AD1B8(m_pFont));
 }

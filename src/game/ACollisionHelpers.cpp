@@ -26,8 +26,8 @@ TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rCenter, const TVec
 {
     TBOOL bResult;
     if (m_pList == TNULL) {
-        TVector4 vHalf = m_vUnk20;
-        bResult = SweptSphereVsBox(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf);
+        TVector4 vHalf = m_vHalfSize;
+        bResult = SweptSphereVsBox(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vCentre, vHalf);
     } else
         bResult = m_pList->CollideSweptSphere((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
                                        (TINT)a_pOut, a_fUnk2, a_iUnk5, a_iUnk7, a_iUnk6);
@@ -71,7 +71,7 @@ TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT
 {
     TBOOL bResult;
     if (m_pList == TNULL)
-        bResult = SphereIntersectsAABB(a_rSphere, m_vUnk10, m_vUnk20);
+        bResult = SphereIntersectsAABB(a_rSphere, m_vCentre, m_vHalfSize);
     else
         bResult = m_pList->CollideSphere((TINT)&a_rSphere, a_i2, a_i3, a_i4, a_i5);
     return bResult;
@@ -91,18 +91,18 @@ void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_r
         m_pList->CollideBox((TINT)&a_rCenter, (TINT)&a_rHalf, (TINT)a_pHits, a_iUnk);
         return;
     }
-    if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vUnk10, m_vUnk20, TNULL)) {
+    if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vCentre, m_vHalfSize, TNULL)) {
         TUnk7F0627ACRecord *pRecord = NewBlock(a_pHits, 1);
         TVector4 *pCenter = &pRecord->m_avBox[0];
-        *pCenter = m_vUnk10;
+        *pCenter = m_vCentre;
         TVector4 *pHalf = pCenter + 1;
-        *pHalf = m_vUnk20;
+        *pHalf = m_vHalfSize;
     }
 }
 
 ANTWorldEntity *GetHitEntity(void *a_pResult)
 {
-    TObject &rObject = *((ACollisionObject *)a_pResult)->m_pUnk34;
+    TObject &rObject = *((ACollisionObject *)a_pResult)->m_pOwner;
     return &static_cast<ANTWorldEntity &>(rObject);
 }
 ACollisionHitRecord *ACollisionHitList::Back()

@@ -83,16 +83,16 @@ public:
     TINT GetStartHealth();
     void SetShieldUp(TINT a_iUnk);
 
-    ADashEffect m_oUnk400;     // 0x400..0x417: the dash effect
+    ADashEffect m_oDashEffect;     // 0x400..0x417: the dash effect
     TINT m_iUnk418;             // 0x418
-    TINT m_iUnk41C;             // 0x41C: 1 between ImpactStart and ImpactEnd
+    TINT m_iImpacting;             // 0x41C: 1 between ImpactStart and ImpactEnd
     TINT m_iUnk420;             // 0x420
-    void *m_pUnk424;            // 0x424: the missile effect (AParticleSystemGeneric)
+    void *m_pMissileEffect;            // 0x424: the missile effect (AParticleSystemGeneric)
     TRef<AModelInstance> m_pModel428; // 0x428
     TFLOAT m_fUnk42C;           // 0x42C
-    TINT m_iUnk430;             // 0x430: "ch_weapon_tip_locator" bone
-    TINT m_iUnk434;             // 0x434: "ch_weapon_butt_locator" bone
-    TINT m_iUnk438;             // 0x438: "c_r_forearm" bone
+    TINT m_iWeaponTipBone;             // 0x430: "ch_weapon_tip_locator" bone
+    TINT m_iWeaponButtBone;             // 0x434: "ch_weapon_butt_locator" bone
+    TINT m_iForearmBone;             // 0x438: "c_r_forearm" bone
     // 0x43C: the behaviour's timed stun value and its counter (owner
     // pointer +0x430). The original clears both through the pair's address
     // (`addi rN,this,0x43C; ...; stw 0,4(rN)`), as an inline on the pair.
@@ -124,10 +124,10 @@ public:
     TUINT8 m_aUnk454[0xC];      // 0x454..0x45F
     AShieldDoomsday m_oShield;  // 0x460..0x5DF
     TUINT8 m_aUnk5E0[0x10];     // 0x5E0..0x5EF
-    TFLOAT m_fUnk5F0;           // 0x5F0: the recoil distance
+    TFLOAT m_fRecoil;           // 0x5F0: the recoil distance
     TINT m_iUnk5F4;             // 0x5F4
     TINT m_iUnk5F8;             // 0x5F8
-    TINT m_iUnk5FC;             // 0x5FC: "c_spine" bone
+    TINT m_iSpineBone;             // 0x5FC: "c_spine" bone
     TINT m_iUnk600;             // 0x600
     TUINT8 m_aUnk604[0xC];      // 0x604..0x60F
 };

@@ -205,7 +205,7 @@ TINT APlayerBehaviour::CheckOffScreen()
         return 0;
     if (((ANTWorldEntity *)m_pUnk0C)->TestUnkB8(0x10) || m_fUnk120 > 0.0f)
         return 0;
-    const TVector4 *pPlanes = ACameraController::ms_pSingleton->m_pUnk164->m_aBoxes;
+    const TVector4 *pPlanes = ACameraController::ms_pSingleton->m_pCamera->m_aBoxes;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < 4; i++) {
         const TVector4 &rPlane = pPlanes[i];
@@ -410,8 +410,8 @@ void APlayerBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 AAIEnemyNode *APlayerBehaviour::ChooseEnemy()
 {
     if (m_iUnkF0 == 0) {
-        T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
-        while (it != m_pUnk24.End()) {
+        T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
+        while (it != m_oEnemies.End()) {
             AAIEnemyNode *pItem = it;
             ++it;
             if (pItem == TNULL)
@@ -482,7 +482,7 @@ TINT APlayerBehaviour::ShouldFollow(TBOOL a_bUnk)
 {
     if (a_bUnk != 0)
         UpdateEnvironment();
-    if (m_oFlags1C.IsSet(4) && m_pUnk24.IsEmpty())
+    if (m_oFlags1C.IsSet(4) && m_oEnemies.IsEmpty())
         return 1;
     TBOOL bFree = TFALSE;
     if (!m_oFlags1C.IsSet(0) && (!m_oFlags1C.IsSet(5) || !m_oFlags1C.IsSet(3)))
@@ -576,7 +576,7 @@ TINT APlayerBehaviour::ChooseNearbySchedule()
     TBOOL bUnk = TTRUE;
     if (!(m_oFlags1C.m_Values[0] & 0x10))
         bUnk = TFALSE;
-    if (bUnk == TTRUE && m_pUnk24.IsEmpty() == 0)
+    if (bUnk == TTRUE && m_oEnemies.IsEmpty() == 0)
         return 1;
     if (m_iUnk124 != 0) {
         m_iUnk124 = 0;
@@ -749,7 +749,7 @@ TBOOL ATeleportSearch::UpdateSearch()
     TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);
-    TINT iStaleFlags = ((ANTWorldEntity *)m_pUnkFB4)->FindComponent<AAIPathFinder>()->m_iUnk1C;
+    TINT iStaleFlags = ((ANTWorldEntity *)m_pUnkFB4)->FindComponent<AAIPathFinder>()->m_iMoveMask;
     TVector4 vDir = ((ANTCharEntity *)m_pUnkFB0)->m_apUnk298[0]->m_vUnk20;
     vDir.NormaliseXZ();
     TINT iCount = 0;
@@ -802,9 +802,9 @@ AAITargetRegistry s_aAPlayerBehaviourList;
 // initialiser, as in the original unit.
 inline TBOOL TUnk7F0B2760::HitNonSolidObject(ACollisionObject *a_pHit)
 {
-    if (a_pHit->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
+    if (a_pHit->m_pOwner->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(
-            static_cast<ANTWorldEntity *>(a_pHit->m_pUnk34));
+            static_cast<ANTWorldEntity *>(a_pHit->m_pOwner));
         if ((pBlocker->m_iUnkD0 != 0 && m_iUnk08 == 0) ||
             (pBlocker->m_iUnkD4 != 0 && m_iUnk0C == 0)) {
             m_bUnk04 = 1;

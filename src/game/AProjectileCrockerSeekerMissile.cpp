@@ -99,10 +99,10 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
             oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pUnk20,
             TNULL, 0, iMask, lbl_80198068);
         if (pRayHit) {
-            if (!pRayHit->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
-                if (pRayHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {
+            if (!pRayHit->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
+                if (pRayHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
                     TVector4 oHit = oPrevious + oDirection * fDistance;
-                    AsPlayer(*pRayHit->m_pUnk34).HandleMessage(static_cast<TObject *>(m_pUnk50), 0x5A, &oHit);
+                    AsPlayer(*pRayHit->m_pOwner).HandleMessage(static_cast<TObject *>(m_pUnk50), 0x5A, &oHit);
                 }
                 Finish();
             }

@@ -218,8 +218,8 @@ public:
     }
 
     TUINT16 m_aUnk00[4];
-    TUINT8 m_aUnk8[0x10];    // 0x08..0x17: weapon state bytes
-    TUINT16 m_aiUnk18[0x10]; // 0x18..0x37: weapon timers
+    TUINT8 m_auiWeapons[0x10];    // 0x08..0x17: weapon state bytes
+    TUINT16 m_auiWeaponTimers[0x10]; // 0x18..0x37: weapon timers
 };
 
 // One save-slot record, 0x3C bytes. The state word is at 0x0 (0xC in
@@ -242,8 +242,8 @@ public:
     TUINT m_uiUnk4;                 // 0x4
     TUINT m_uiUnk8;                 // 0x8
     ASaveSlot m_aSlots[3]; // 0xC..0xBF
-    AGameSettings m_oUnkC0;        // 0xC0 (0xC bytes: AFB8's screen copies it)
-    TUINT8 m_uiUnkCC;                // 0xCC: bits 0 to 2 (the main menu's AUnlocksScreen counts them)
+    AGameSettings m_oSettings;        // 0xC0 (0xC bytes: AFB8's screen copies it)
+    TUINT8 m_uiUnlocks;                // 0xCC: bits 0 to 2 (the main menu's AUnlocksScreen counts them)
 };
 class ASaveFile { // 0x10 bytes, at AApplication+0x68
 public:
@@ -320,7 +320,7 @@ public:
     TViewport *m_pUnk8;     // 0x08
     TCameraObject *m_pUnkC; // 0x0C
     TViewport *m_pUnk10; // 0x10
-    TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
+    TFLOAT m_fFogEnd; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
     TINT m_iUnk18;
     TINT m_iUnk1C;
     TINT m_iUnk20;
@@ -330,10 +330,10 @@ public:
     TGenericEmitter m_oEmitter; // 0x34
     TGenericDList m_oList;      // 0x40
     void *m_pUnk48; // 0x48: a block freed at shutdown
-    ASkyDome *m_pUnk4C; // 0x4C: the 0x1B0-byte object
-    TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays (the front end's movie states)
+    ASkyDome *m_pSky; // 0x4C: the 0x1B0-byte object
+    TBOOL m_bRenderWorld; // 0x50: TFALSE while a movie plays (the front end's movie states)
     TINT m_iUnk54;
-    TINT m_iUnk58; // 0x58: the front end's question dialog sets it to 1 when answered
+    TINT m_iDialogAnswered; // 0x58: the front end's question dialog sets it to 1 when answered
     virtual ~ARenderer();
 };
 
@@ -351,7 +351,7 @@ public:
     T2GUIRectangle *m_pBackground; // 0x0
     T2GUIRectangle *m_pIcon;       // 0x4
     TINT m_iFrame;               // 0x8: Update's frame count
-    TINT m_iUnk0C;               // 0xC: the "LoadIcon.ttl" texture library
+    TINT m_iLibrary;               // 0xC: the "LoadIcon.ttl" texture library
     void *m_pMaterial;           // 0x10: the "LoadIcon.tga" material
     virtual ~ALoadingIcon();
 };
@@ -410,8 +410,8 @@ public:
     TFLOAT m_unk80;  // the longest frame time OnUpdate passes on
     TFLOAT m_fUnk84; // not set by the constructor
     TINT m_unk88, m_unk8C, m_unk90, m_unk94, m_unk98, m_unk9C, m_unkA0;
-    TString8 m_strUnkA4; // set by -script: the script path without its first character
-    TString8 m_strUnkB0; // set by -script: the script's file name without folder and extension
+    TString8 m_strScriptPath; // set by -script: the script path without its first character
+    TString8 m_strScriptName; // set by -script: the script's file name without folder and extension
     TINT m_unkBC, m_unkC0, m_unkC4, m_unkC8, m_unkCC;
     ADebugDisplay *m_pUnkD0;
     TGenericListener m_unkD4;

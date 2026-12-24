@@ -5,7 +5,7 @@
 #include "game/AAnimationRequest.h"
 
 AAnimationRequest::AAnimationRequest()
-    : m_iKind(3), m_iUnk4(0), m_iUnkC(0), m_fTime(0.0f)
+    : m_iKind(3), m_iUnk4(0), m_iBreakpoint(0), m_fTime(0.0f)
 {
 }
 
@@ -14,7 +14,7 @@ void AAnimationRequest::Set(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rName
     m_iKind = a_iKind;
     m_iUnk4 = a_iUnk4;
     m_oName = a_rName;
-    m_iUnkC = 0;
+    m_iBreakpoint = 0;
     m_fTime = a_fTime;
 }
 
@@ -23,6 +23,6 @@ void AAnimationRequest::SetBreakpoint(TINT a_iUnkC, TINT a_iUnk4, const TPString
     m_iKind = 2;
     m_iUnk4 = a_iUnk4;
     m_oName = a_rName;
-    m_iUnkC = a_iUnkC;
+    m_iBreakpoint = a_iUnkC;
     m_fTime = a_fTime;
 }

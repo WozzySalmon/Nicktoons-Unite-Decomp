@@ -180,14 +180,14 @@ extern const TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
 extern const TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
 
 ARenderer::ARenderer()
-    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
+    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fFogEnd(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
-    m_bUnk50 = TTRUE;
+    m_bRenderWorld = TTRUE;
     m_pUnk48 = TNULL;
-    m_pUnk4C = TNULL;
+    m_pSky = TNULL;
     m_iUnk54 = 0;
-    m_iUnk58 = 0;
+    m_iDialogAnswered = 0;
 }
 
 ARenderer::~ARenderer()
@@ -226,8 +226,8 @@ void ARenderer::UpdateFrustumPlanes()
 // split-screen viewports) and the GUI.
 void ARenderer::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk58 != 0) {
-        m_iUnk58 = 0;
+    if (m_iDialogAnswered != 0) {
+        m_iDialogAnswered = 0;
         return;
     }
     TINT iUnk74 = g_oTheApp.m_unk74;
@@ -270,7 +270,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             RenderMainScene(a_fDeltaTime);
         }
     }
-    if (m_bUnk50 != 0) {
+    if (m_bRenderWorld != 0) {
         TBOOL bGUI = TTRUE;
         if (AGUISystemView::ms_pSingleton == TNULL)
             bGUI = TFALSE;
@@ -320,7 +320,7 @@ TBOOL ARenderer::CreateShaders()
     TINT iB = pLight->m_aucUnk18[2];
     TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
     SetFogColour(pContext, iR, iG, iB);
-    pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
+    pContext->SetFogDistance(m_fFogEnd * pLight->m_fUnk10, m_fFogEnd * pLight->m_fUnk14);
     TBOOL bFog = TTRUE;
     if (pLight->m_ucUnk30 == 0)
         bFog = TFALSE;
@@ -334,15 +334,15 @@ TBOOL ARenderer::CreateShaders()
 
 void ARenderer::CreateLoadingScreen(const TCHAR *a_szUnk)
 {
-    m_pUnk4C = new ASkyDome;
-    m_pUnk4C->Init(a_szUnk);
+    m_pSky = new ASkyDome;
+    m_pSky->Init(a_szUnk);
 }
 
 void ARenderer::DestroyLoadingScreen()
 {
-    if (m_pUnk4C)
-        delete m_pUnk4C;
-    m_pUnk4C = TNULL;
+    if (m_pSky)
+        delete m_pSky;
+    m_pSky = TNULL;
 }
 
 // Frees everything the render manager owns: the viewports, the camera
@@ -350,9 +350,9 @@ void ARenderer::DestroyLoadingScreen()
 void ARenderer::Shutdown()
 {
     TFree(m_pUnk48);
-    if (m_pUnk4C)
-        delete m_pUnk4C;
-    m_pUnk4C = TNULL;
+    if (m_pSky)
+        delete m_pSky;
+    m_pSky = TNULL;
     if (m_pUnk8)
         delete m_pUnk8;
     if (m_pUnkC)
@@ -432,7 +432,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         rFog.w = 0.0f;
         rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
         rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
-        pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
+        pContext->SetFogDistance(m_fFogEnd * pLight->m_fUnk10, m_fFogEnd * pLight->m_fUnk14);
         TBOOL bFog = TTRUE;
         if (pLight->m_ucUnk30 == 0)
             bFog = TFALSE;
@@ -444,8 +444,8 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (ASSeqController::ms_pSingleton == TNULL)
             bSeq = TFALSE;
         if (bSeq && ASSeqController::ms_pSingleton->m_iUnk7C != 0)
-            pContext->SetFogDistance(m_fUnk14 * ASSeqController::ms_pSingleton->m_fUnk80,
-                                     m_fUnk14 * ASSeqController::ms_pSingleton->m_fUnk84);
+            pContext->SetFogDistance(m_fFogEnd * ASSeqController::ms_pSingleton->m_fUnk80,
+                                     m_fFogEnd * ASSeqController::ms_pSingleton->m_fUnk84);
         m_pUnk8->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
         UpdateFrustumPlanes();
         TBOOL bUnk1 = TTRUE;
@@ -465,9 +465,9 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bModels)
             UpdateMeshes(AStaticMeshManager::ms_pSingleton);
         ATerrainInterface::ms_pSingleton->UpdateSections();
-        if (m_pUnk4C != TNULL && lbl_80195864->m_ucUnk31 != 0) {
-            m_pUnk4C->Update(a_fDeltaTime);
-            Render(m_pUnk4C);
+        if (m_pSky != TNULL && lbl_80195864->m_ucUnk31 != 0) {
+            m_pSky->Update(a_fDeltaTime);
+            Render(m_pSky);
         }
     }
     if (lbl_8019585C == 0) {
@@ -526,7 +526,7 @@ void ARenderer::SetCameraObject(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
     m_pUnkC->SetProjectionCentreY(a_pCamera->m_oMatrix.m_fProjectionCentreY);
     m_pUnkC->SetFOV(a_pCamera->m_oMatrix.m_fFOV);
     m_pUnkC->GetTransformObject().SetMatrix(*a_pMatrix);
-    m_pUnkC->SetFar(m_fUnk14);
+    m_pUnkC->SetFar(m_fFogEnd);
     m_pUnkC->SetNear(a_pCamera->m_oMatrix.m_fNear);
 }
 

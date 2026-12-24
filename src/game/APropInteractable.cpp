@@ -588,7 +588,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fProgress = m_fUnk240;
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
             TVector4 vScale = lbl_8012B340 - (lbl_8012B340 - m_vUnk230) * fT;
-            m_pAnimD0->GetModelRef()->m_vUnk20 = vScale;
+            m_pAnimD0->GetModelRef()->m_vScale = vScale;
             if (*m_pAnimD0->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
                 if (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
@@ -612,7 +612,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fProgress = m_fUnk240 + m_fUnk240;
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
             TVector4 vScale = m_vUnk230 + (lbl_8012B340 - m_vUnk230) * fT;
-            m_pAnimD0->GetModelRef()->m_vUnk20 = vScale;
+            m_pAnimD0->GetModelRef()->m_vScale = vScale;
         } else {
             m_iUnk200 = 0;
         }
@@ -724,16 +724,16 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
             }
             m_oFlags1D0.Set(28, TFALSE);
         }
-        if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
-            TObject &rObject = *pHit->m_pUnk34;
+        if (pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass)) {
+            TObject &rObject = *pHit->m_pOwner;
             TPString8 strName;
             ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-            rEntity.OnTouched(*static_cast<TObject *>(this), &pHit->m_vUnk10, &vNormal, &strName);
+            rEntity.OnTouched(*static_cast<TObject *>(this), &pHit->m_vCentre, &vNormal, &strName);
         }
         if (m_vUnk170.Magnitude() < a_fDeltaTime * 18.0f) {
             m_vUnk170 = TVector4::VEC_ZERO;
-            if (m_iUnk1A0 != 1 && pHit->m_iUnk3C == 0)
-                m_iUnk1A0 = pHit->m_iUnk3C;
+            if (m_iUnk1A0 != 1 && pHit->m_iOwnerKind == 0)
+                m_iUnk1A0 = pHit->m_iOwnerKind;
             m_oFlags1D0.Set(30, TTRUE);
         } else {
             TFLOAT fDot = TVector4::DotProduct3(m_vUnk170, vNormal);
@@ -1101,10 +1101,10 @@ void APropInteractable::SetHeldLook(TINT a_iUnk)
             pModel->m_uiUnk14 &= ~8;
     }
     if (a_iUnk == 1) {
-        m_pUnk20->m_iUnk38 = 0x10;
+        m_pUnk20->m_iFlags = 0x10;
         m_iUnk24 = 0x50;
     } else {
-        m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
         m_iUnk24 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }
@@ -1307,7 +1307,7 @@ void APropInteractable::FinishBreaking()
     SetVisible(0);
     if (m_pFilter1F4)
         m_pFilter1F4->SetVisible(0);
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
     if (m_oFlags1D0.IsBitSet(3)) {
         m_iUnk1A0 = 1;
         m_fUnk1A8 = m_fUnk1A4;
@@ -1470,7 +1470,7 @@ void APropInteractable::SetMatrix(const TMatrix44 &a_rcTransform)
     AWorldPropAnimated::SetMatrix(a_rcTransform);
     if (m_pFilter1F4)
         m_pFilter1F4->SetMatrix(a_rcTransform);
-    m_pFilter1F8->m_vUnk10 = m_vTranslation;
+    m_pFilter1F8->m_vCentre = m_vTranslation;
 }
 
 void APropInteractable::SetPosition(const TVector4 &a_rcPosition)
@@ -1478,7 +1478,7 @@ void APropInteractable::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(a_rcPosition);
     if (m_pFilter1F4)
         m_pFilter1F4->SetPosition(m_vTranslation);
-    m_pFilter1F8->m_vUnk10 = m_vTranslation;
+    m_pFilter1F8->m_vCentre = m_vTranslation;
 }
 
 // (Not matched: the original's "found" jumps to the empty list's
@@ -1609,7 +1609,7 @@ TFLOAT APropInteractable::GetMarkerHeight()
 inline TBOOL AThrownPropFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
-    if (pHit->m_pUnk34 == m_pUnk8) {
+    if (pHit->m_pOwner == m_pUnk8) {
         m_iUnkC = 1;
         return TTRUE;
     }
@@ -1620,12 +1620,12 @@ inline TBOOL AThrownPropFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 // that the prop touched it.
 inline TBOOL AThrownPropFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
-    if (a_pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
+    if (a_pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass)) {
         TVector4 vZero = TVector4::VEC_ZERO;
         TPString8 strName;
-        TObject &rObject = *a_pHit->m_pUnk34;
+        TObject &rObject = *a_pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.OnTouched(*(TObject *)m_pOwner, &a_pHit->m_vUnk10, &vZero, &strName);
+        rEntity.OnTouched(*(TObject *)m_pOwner, &a_pHit->m_vCentre, &vZero, &strName);
     }
     return TFALSE;
 }

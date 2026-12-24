@@ -63,10 +63,10 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
     if (fScale != 1.0f) {
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            ref->m_vScale.Set(fScale, fScale, fScale, 1.0f);
         }
         if (m_refUnk18C.Get())
-            m_refUnk18C->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            m_refUnk18C->m_vScale.Set(fScale, fScale, fScale, 1.0f);
     }
 
     TPString8 strType;
@@ -84,7 +84,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
         }
     }
 
-    m_pUnk20->m_vUnk20 = vScale;
+    m_pUnk20->m_vHalfSize = vScale;
 }
 
 void APropPortal::PostCreate()

@@ -62,8 +62,8 @@ public:
     static TSTRIPPED TFLOAT StrippedThreeAndAHalf();
     static TSTRIPPED TFLOAT StrippedNegOne();
 
-    TINT m_iUnk120;       // 0x120: pursuit state (0, 1 or 2)
-    void *m_pUnk124;      // 0x124: the target entity
+    TINT m_iPursuitState;       // 0x120: pursuit state (0, 1 or 2)
+    void *m_pPossessTarget;      // 0x124: the target entity
     TUINT8 m_aUnk128[0x8]; // 0x128..0x12F
 };
 

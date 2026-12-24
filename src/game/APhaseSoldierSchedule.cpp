@@ -56,7 +56,7 @@ APhaseSoldier *APhaseSoldierSchedule::GetSoldier()
 
 APhaseSoldierBehaviour *APhaseSoldierSchedule::GetSoldierBehaviour()
 {
-    return static_cast<APhaseSoldierBehaviour *>(m_pUnk20);
+    return static_cast<APhaseSoldierBehaviour *>(m_pBehaviour);
 }
 
 void APhaseSoldierSchedule::InitialiseClass()
@@ -74,7 +74,7 @@ void APhaseSoldierSchedule::DeinitialiseClass() {}
 
 TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x68: {
         TVector4 vec;
@@ -83,7 +83,7 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
             GetSoldier()->SetPosition(*pVec);
             GetSoldierBehaviour()->FaceSelectedEnemy(0);
-            ((AAINavigator *)m_pUnk24)->Stop(1);
+            ((AAINavigator *)m_pNavigator)->Stop(1);
             return 1;
         }
         return 0;
@@ -108,7 +108,7 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
     case 0x6A:
     case 0x6B:
     case 0x10:
-        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
     default:
         return AEnemySchedule::StartTask(a_iUnk);
     }

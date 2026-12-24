@@ -24,21 +24,21 @@ AGUIQuestionBox::~AGUIQuestionBox()
         delete m_pUnk5C;
         m_pUnk5C = TNULL;
     }
-    m_pUnk58->RemoveFromParent();
-    delete m_pUnk58;
-    m_pUnk54->RemoveFromParent();
-    delete m_pUnk54;
+    m_pText->RemoveFromParent();
+    delete m_pText;
+    m_pFrame->RemoveFromParent();
+    delete m_pFrame;
 }
 
 void AGUIQuestionBox::Layout()
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
-    m_pUnk54->SetDimensions(fWidth, fHeight);
+    m_pFrame->SetDimensions(fWidth, fHeight);
     TFLOAT fBorderWidth, fBorderHeight;
-    m_pUnk54->GetMinimumSize(fBorderWidth, fBorderHeight);
+    m_pFrame->GetMinimumSize(fBorderWidth, fBorderHeight);
     fWidth -= fBorderWidth * 2.0f;
-    m_pUnk58->SetLayoutWidth(fWidth);
+    m_pText->SetLayoutWidth(fWidth);
 }
 
 void AGUIQuestionBox::Tick(TFLOAT a_fDeltaTime)
@@ -47,13 +47,13 @@ void AGUIQuestionBox::Tick(TFLOAT a_fDeltaTime)
 
 TBOOL AGUIQuestionBox::OnKey(TINT a_iKey)
 {
-    if (m_iUnk4C == 1 && m_iUnk50 == 0) {
-        if (m_iUnk64 == a_iKey) {
-            m_iUnk50 = 2;
+    if (m_iWaiting == 1 && m_iChoice == 0) {
+        if (m_iKeyForChoice2 == a_iKey) {
+            m_iChoice = 2;
             return TTRUE;
         }
-        if (m_iUnk68 == a_iKey) {
-            m_iUnk50 = 1;
+        if (m_iKeyForChoice1 == a_iKey) {
+            m_iChoice = 1;
             return TTRUE;
         }
         return TFALSE;
@@ -63,5 +63,5 @@ TBOOL AGUIQuestionBox::OnKey(TINT a_iKey)
 
 TINT AGUIQuestionBox::GetChoice()
 {
-    return m_iUnk50;
+    return m_iChoice;
 }

@@ -43,11 +43,11 @@ public:
     ~ACrockerWaypoints();
 
     TINT m_iUnk0;                   // 0x0
-    AWaypointTest *m_pUnk4;      // 0x4: the nodes tested by the random search
-    AWaypointIndexList *m_pUnk8;          // 0x8: the indices
+    AWaypointTest *m_pTest;      // 0x4: the nodes tested by the random search
+    AWaypointIndexList *m_pIndices;          // 0x8: the indices
     TUINT8 m_aUnkC[0x4];            // 0xC..0xF
-    TVector4 m_avUnk10[12];         // 0x10..0xCF: the positions
-    TINT m_iUnkD0;                  // 0xD0: number of waypoints
+    TVector4 m_avPositions[12];         // 0x10..0xCF: the positions
+    TINT m_iCount;                  // 0xD0: number of waypoints
     TUINT8 m_aUnkD4[0x8];            // 0xD4..0xDB
     TUINT8 m_aUnkDC[0x4];            // 0xDC..0xDF
 };
@@ -57,9 +57,9 @@ class AWaypointSearch {
 public:
     AWaypointSearch();
 
-    ACrockerWaypoints *m_pUnk0;          // 0x0: the waypoint record
-    AWaypointTest *m_pUnk4;      // 0x4: the nodes to test
-    AWaypointIndexList m_oUnk8;           // 0x8: the indices
+    ACrockerWaypoints *m_pWaypoints;          // 0x0: the waypoint record
+    AWaypointTest *m_pTest;      // 0x4: the nodes to test
+    AWaypointIndexList m_oIndices;           // 0x8: the indices
 };
 
 // The strafe-point test built at fn_7F110C64 (vtable lbl_80070448).

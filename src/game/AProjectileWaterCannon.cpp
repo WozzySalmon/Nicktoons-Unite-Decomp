@@ -65,8 +65,8 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
         ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
         if (pResult) {
-            if (!pResult->m_pUnk34->IsA(&AJellyFishHarvester::ms_oClass)) {
-                if (!pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
+            if (!pResult->m_pOwner->IsA(&AJellyFishHarvester::ms_oClass)) {
+                if (!pResult->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
                     TVector4 vHit = vStart + vDirection * fDistance;
                     m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
                     HitPlayersNearby(vHit);
@@ -84,7 +84,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
 void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnkC->m_fUnk30,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnkC->m_fWaterCannonRadius,
             &uiCount, TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; ++i) {
@@ -194,7 +194,7 @@ void AProjectileWaterCannon::UpdateSplash(TFLOAT a_fDeltaTime)
         TFLOAT fScale = (1.0f - fValue / -fMin) * 2.9f + 0.1f;
         TVector4 vScale;
         vScale.Set(fScale, fScale, fScale, 1.0f);
-        m_pUnk48->m_vUnk20 = vScale;
+        m_pUnk48->m_vScale = vScale;
     }
     else {
         m_pUnk48->SetVisible(0);

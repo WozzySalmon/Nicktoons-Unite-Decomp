@@ -74,8 +74,8 @@ void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         // fall through
     case 0x62:
     case 0x63: {
-        TFLOAT fValue = m_pUnk18->GetTaskTimeLimit();
-        if (fValue > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
+        TFLOAT fValue = m_pManager->GetTaskTimeLimit();
+        if (fValue > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
             FinishTask(a_iUnk);
         return;
     }

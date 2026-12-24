@@ -70,10 +70,10 @@ void ASpawnRingEffect::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
 
     m_afScale[0] = 1.0f;
     m_afLife[5] = 1.5f;
-    m_aModels[5]->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_aModels[5]->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
     m_afScale[1] = 1.0f;
     m_afLife[6] = 1.5f;
-    m_aModels[6]->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_aModels[6]->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
     m_iUnk10 = 1;
     m_fTime = 0.0f;
@@ -104,7 +104,7 @@ void ASpawnRingEffect::Update(TFLOAT a_fDeltaTime)
         }
         if (fHeight > 0.0f) {
             TVector4 vScale(2.0f, fHeight, 2.0f, 1.0f);
-            m_aModels[7]->m_vUnk20 = vScale;
+            m_aModels[7]->m_vScale = vScale;
         } else {
             fAlpha = 0.0f;
         }

@@ -21,7 +21,7 @@ ABoxGhost::ABoxGhost()
 {
     m_iUnk4C0 = 0;
 
-    m_iUnk4C4 = m_pAnimD0->GetModelRef()->FindBone(TString8("c__spine"));
+    m_iSpineBone = m_pAnimD0->GetModelRef()->FindBone(TString8("c__spine"));
 }
 
 void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
@@ -49,11 +49,11 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
 
 void ABoxGhost::GetTargetPosition(TVector4 &a_rOut)
 {
-    if (m_iUnk4C4 == -1) {
+    if (m_iSpineBone == -1) {
         CopyVector(a_rOut, GetCentre());
     } else {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk4C4, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
         a_rOut = oMatrix.GetTranslation();
     }
 }

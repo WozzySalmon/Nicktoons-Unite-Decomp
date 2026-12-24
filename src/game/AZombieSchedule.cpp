@@ -56,7 +56,7 @@ AZombieSchedule::AZombieSchedule()
 
 void *AZombieSchedule::GetZombie() { return m_pUnk0C; }
 
-AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pUnk20; }
+AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pBehaviour; }
 
 void AZombieSchedule::InitialiseClass()
 {
@@ -75,16 +75,16 @@ void AZombieSchedule::DeinitialiseClass() {}
 
 TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x95:
     case 0x96:
     case 0x97: {
-        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk);
     }
     case 0x26: {
         ((AZombieBase *)GetZombie())->SetStunned(1);
-        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x26);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x26);
     }
     case 0x21: {
         if (GetBehaviour()->GetSelectedEnemy() != TNULL) {
@@ -97,28 +97,28 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
     }
     case 0x98: {
         if (((AZombieBase *)GetZombie())->IsSummonSpaceFree())
-            return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
+            return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x98);
         return 0;
     }
     case 0xF: {
         TFLOAT fMin = 2.0f;
         TFLOAT fMax = 5.0f;
         m_fUnk40 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk);
     }
     case 0: {
         // DEADLOCAL: the original's goal is at 0x18 in the frame and nothing
         // touches the 16 bytes at 0x8 here; the type and name are guesses.
         TVector4 vUnused;
-        TVector4 vGoal = m_pUnk20->GetWanderPosition(3.5f);
-        return !((AAINavigator *)m_pUnk24)->BuildPath(vGoal, 0, 0.01f, 0);
+        TVector4 vGoal = m_pBehaviour->GetWanderPosition(3.5f);
+        return !((AAINavigator *)m_pNavigator)->BuildPath(vGoal, 0, 0.01f, 0);
     }
     case 4: {
-        if (m_pUnk18->GetSchedule() == 0x80) {
+        if (m_pManager->GetSchedule() == 0x80) {
             ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
             return TTRUE;
         }
-        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 4);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 4);
     }
     default:
         return AAISchedule::StartTask(a_iUnk);
@@ -129,7 +129,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xF:
-        if (m_fUnk40 < m_pUnk18->m_fUnkC)
+        if (m_fUnk40 < m_pManager->m_fUnkC)
             FinishTask(0xF);
         return;
     case 9:
@@ -137,11 +137,11 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x96:
     case 0x97:
     case 0x98: {
-        TFLOAT fTask = m_pUnk18->GetTaskTimeLimit();
+        TFLOAT fTask = m_pManager->GetTaskTimeLimit();
         TFLOAT fZero = 0.0f;
         if (fTask > fZero) {
-            TFLOAT fTime = m_pUnk18->m_fUnkC;
-            if (fTime > m_pUnk18->GetTaskTimeLimit())
+            TFLOAT fTime = m_pManager->m_fUnkC;
+            if (fTime > m_pManager->GetTaskTimeLimit())
                 FinishTask(a_iUnk);
         }
         return;

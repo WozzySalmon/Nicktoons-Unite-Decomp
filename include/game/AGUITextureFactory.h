@@ -14,7 +14,7 @@ class TTexture;
 class ATextureLibrary : public TRefCounted {
 public:
     TUINT8 m_aUnk04[0x14];      // 0x4..0x17
-    TINT m_iUnk18;              // 0x18: the loading world counts its uses
+    TINT m_iUseCount;              // 0x18: the loading world counts its uses
     ASpriteTexture *m_pTexture; // 0x1C
 
     // TRef calls Delete when the count reaches zero; fn_7F05AB6C is the

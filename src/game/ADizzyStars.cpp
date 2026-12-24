@@ -59,7 +59,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
 
 ADizzyStars::ADizzyStars(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
     : m_pOwner(a_pOwner)
-    , m_iUnk18(0)
+    , m_iShown(0)
     , m_fHeight(a_fHeight)
 {
     for (TINT i = 0; i < 5; i++)
@@ -101,7 +101,7 @@ ADizzyStars::~ADizzyStars()
 
 void ADizzyStars::Start()
 {
-    m_iUnk18 = 1;
+    m_iShown = 1;
     lbl_80195D78++;
     if (lbl_80195D70 == TNULL) {
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
@@ -118,12 +118,12 @@ void ADizzyStars::Start()
                     lbl_80195D70 = TNULL;
                 }
                 lbl_80195D78 = 0;
-                m_iUnk18 = 0;
+                m_iShown = 0;
                 return;
             }
         } else {
             lbl_80195D78 = 0;
-            m_iUnk18 = 0;
+            m_iShown = 0;
             return;
         }
     }
@@ -142,7 +142,7 @@ void ADizzyStars::Start()
 
 void ADizzyStars::Stop()
 {
-    m_iUnk18 = 0;
+    m_iShown = 0;
     for (TINT i = 0; i < 5; i++) {
         if (m_apStars[i]) {
             m_apStars[i]->Reset();
@@ -169,7 +169,7 @@ void ADizzyStars::Stop()
 
 void ADizzyStars::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk18 == 0)
+    if (m_iShown == 0)
         return;
 
     TMatrix44 oHead;

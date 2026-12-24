@@ -30,7 +30,7 @@ public:
 
     ANTWorldEntity *m_pOwner;     // 0x00
     T2Array<AParticle *, 5> m_apStars; // 0x04: rings of 3 and 2
-    TINT m_iUnk18;                // 0x18: 1 while showing
+    TINT m_iShown;                // 0x18: 1 while showing
     TUINT8 m_aUnk1C[0x4];         // 0x1C
     TMatrix44 m_aRings[2];        // 0x20: the orbit particles' transforms
     TINT m_iHeadBone;             // 0xA0: "c_head"

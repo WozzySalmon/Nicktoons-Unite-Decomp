@@ -19,7 +19,7 @@ void MainMenuEntryCallback(void *a_pData);
 void AUnlocksScreen::Open()
 {
     TINT iNumEnabled = 0;
-    TUINT8 uiBits = g_oTheApp.m_pUnk68->m_pUnkC->m_uiUnkCC;
+    TUINT8 uiBits = g_oTheApp.m_pUnk68->m_pUnkC->m_uiUnlocks;
 
     for (TINT i = 0; i < 3; i++) {
         if ((uiBits >> i) & 1)

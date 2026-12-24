@@ -21,7 +21,7 @@ AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
     m_refModel0->SetVisible(0);
     m_refModel0->SetBlendModeAlpha();
-    m_refModel0->m_vUnk20 = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
+    m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
     m_refModel10 = lbl_801958A0->CreateInstance(TString8("fx_shieldflash", 0));
     m_refModel10->SetMatrix(TMatrix44::IDENTITY);
     m_refModel10->SetVisible(0);
@@ -107,7 +107,7 @@ void AShieldEffect::Update(TFLOAT a_fDeltaTime)
         else
             fScale = m_fUnk4 * 1.7910447f + 1.6f;
         fScale *= m_fUnk30;
-        m_refModel10->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+        m_refModel10->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
         TMatrix44 mTransform;
         m_refModel10->GetMatrix(mTransform);
         TFLOAT fTurn = a_fDeltaTime * 0.25f;
@@ -131,5 +131,5 @@ TFLOAT AShieldEffect::GetOpacity()
 void AShieldEffect::SetScale(TFLOAT a_fUnk)
 {
     m_fUnk30 = a_fUnk;
-    m_refModel0->m_vUnk20 = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
+    m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
 }

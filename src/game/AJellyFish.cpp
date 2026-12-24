@@ -58,7 +58,7 @@ AJellyFish::AJellyFish()
     m_pTramp->m_fUnk190 = 3.5f;
     m_pTramp->SetVisible(0);
     m_pTramp->SetInHash(0);
-    m_pTramp->m_pUnk20->m_iUnk38 = lbl_80197CF8;
+    m_pTramp->m_pUnk20->m_iFlags = lbl_80197CF8;
     m_pTramp->m_iUnk24 = lbl_80197CF8;
     m_pUnk260 = TNULL;
     AShadowManagerView::ms_pSingleton->AddShadow(this, 1.85f);
@@ -160,11 +160,11 @@ void AJellyFish::CheckContact()
     if (pResult == TNULL)
         return;
 
-    if ((TUINT32)(pResult->m_iUnk3C - 1) > 1)
+    if ((TUINT32)(pResult->m_iOwnerKind - 1) > 1)
         return;
 
     // The hit stores the entity's TObject; the entity starts 0x18 before it.
-    TObject &rObject = *pResult->m_pUnk34;
+    TObject &rObject = *pResult->m_pOwner;
     ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
     if (m_oComponents.m_pBehaviour->IsTargetValid(static_cast<ANTCharEntity *>(&rEntity)) != 0)
         rEntity.HandleMessage(static_cast<TObject *>(this), 0x41, &m_vTranslation);

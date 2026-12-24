@@ -69,14 +69,14 @@ public:
     TINT m_iUnk278;          // 0x278
     TINT m_iUnk27C;          // 0x27C
     TINT m_iUnk280;          // 0x280
-    TINT m_iUnk284;          // 0x284: the current target state
-    TFLOAT m_fUnk288;        // 0x288: the delay timer
+    TINT m_iTalkState;          // 0x284: the current target state
+    TFLOAT m_fDelay;        // 0x288: the delay timer
     TFLOAT m_fUnk28C;        // 0x28C
     TFLOAT m_fUnk290;        // 0x290
     T2Array<TString8, 0x21> m_aStr294; // 0x294..0x41F: the target names
-    ANTWorldEntity *m_apUnk420[0x21]; // 0x420..0x4A3: the named entities
+    ANTWorldEntity *m_apTokens[0x21]; // 0x420..0x4A3: the named entities
     ATriggerCounter *m_pUnk4A4; // 0x4A4
-    ANTWorldEntity *m_pUnk4A8; // 0x4A8: the player being followed
+    ANTWorldEntity *m_pTalkingPlayer; // 0x4A8: the player being followed
     TFLOAT m_fUnk4AC;        // 0x4AC
     TINT m_iUnk4B0;          // 0x4B0
     TUINT8 m_aUnk4B4[0xC];   // 0x4B4..0x4BF

@@ -112,7 +112,7 @@ TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk
 void AGhostPirateBehaviour::SwitchEnemy()
 {
     // The players list at 0x24, as ADannyBehaviour's slot 22 reads it.
-    T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)&m_pUnk24;
+    T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)&m_oEnemies;
     AAIEnemyNode *pBest = TNULL;
     T2DList<AAIEnemyNode>::Iterator it;
     TFLOAT fBest = lbl_801984EC;

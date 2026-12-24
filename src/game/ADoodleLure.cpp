@@ -34,71 +34,71 @@ TSTRIPPED const TCHAR *ADoodleLure::UnkStripped() { return "centreway"; }
 ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec)
 {
     m_pOwner = a_pOwner;
-    m_pUnk04 = TNULL;
-    m_iUnk08 = 0;
-    m_pUnk0C = TNULL;
+    m_pModel = TNULL;
+    m_iActive = 0;
+    m_pAnimations = TNULL;
     m_pUnk10 = TNULL;
-    m_fUnk64 = 0.0f;
-    m_fUnk68 = 0.0f;
+    m_fTimeLeft = 0.0f;
+    m_fGatherTime = 0.0f;
     m_iUnk6C = 1;
     m_iUnk70 = 0;
-    m_iUnk74 = 2;
-    m_iUnk78 = 0;
-    m_fUnk7C = 1.0f;
-    m_fUnk80 = 1.0f;
-    m_iUnk84 = 0;
+    m_iState = 2;
+    m_iFadePhase = 0;
+    m_fBrightness = 1.0f;
+    m_fScale = 1.0f;
+    m_iReactions = 0;
 
     AAnimatableObjectManager *pSingleton = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pSingleton->FindType(a_pName);
     if (pFound == TNULL) {
-        m_pUnk04 = pSingleton->CreateObjectFromModel(a_pName->GetString(), 0, 0);
+        m_pModel = pSingleton->CreateObjectFromModel(a_pName->GetString(), 0, 0);
     } else {
-        m_pUnk04 = pSingleton->CreateObjectFromType(pFound, 0, 0);
+        m_pModel = pSingleton->CreateObjectFromType(pFound, 0, 0);
     }
 
     {
-        TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+        TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         oRef.Get()->SetBlendModeAlpha();
     }
     {
-        TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+        TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         oRef.Get()->m_uiUnk14 |= 0x10;
     }
 
     CreateAnimations();
-    AAnimatableObjectManagerView::ms_pSingleton->AddBreakpoints(m_pUnk04);
-    m_pUnk60 = AGameplayData::ms_pSingleton->m_pUnk20;
+    AAnimatableObjectManagerView::ms_pSingleton->AddBreakpoints(m_pModel);
+    m_pData = AGameplayData::ms_pSingleton->m_pUnk20;
     SetDoodlePosition(a_rVec);
 }
 
 ADoodleLure::~ADoodleLure()
 {
-    AAnimatableObject *pModel = m_pUnk04;
+    AAnimatableObject *pModel = m_pModel;
     if (pModel != TNULL) {
         AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(pModel);
-        m_pUnk04 = TNULL;
+        m_pModel = TNULL;
     }
 }
 
 void ADoodleLure::CreateAnimations()
 {
-    ANamedAnimationSet *pNamedSet = m_pUnk04->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk0C = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSet *pNamedSet = m_pModel->m_oUnk18.GetNamedAnimationSet();
+    m_pAnimations = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
-    ANamedAnimation *pFirst = m_pUnk0C;
+    ANamedAnimation *pFirst = m_pAnimations;
     oVec.m_iUnk10 = 0;
 
     {
-        TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+        TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         pFirst->Create(&lbl_80197298, oRef.Get()->GetSkeleton(), oVec);
     }
-    pNamedSet->AddAnimation(m_pUnk0C);
+    pNamedSet->AddAnimation(m_pAnimations);
 
     ANamedAnimation *pAnim = new ANamedAnimation(&lbl_80197624);
     m_pUnk10 = pAnim;
     oVec.m_iUnk10 = 1;
     {
-        TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+        TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         pAnim->Create(&lbl_80197124, oRef.Get()->GetSkeleton(), oVec);
     }
     pNamedSet->AddAnimation(m_pUnk10);
@@ -106,76 +106,76 @@ void ADoodleLure::CreateAnimations()
 
 void ADoodleLure::Start()
 {
-    if (m_iUnk08 == 0) {
-        m_iUnk08 = 1;
+    if (m_iActive == 0) {
+        m_iActive = 1;
         SetDoodlePosition(GetDoodlePosition());
         {
-            TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+            TRef<AModelInstance> oRef = m_pModel->GetModelRef();
             oRef.Get()->UpdateBillboard();
         }
         ShowModel(1);
-        m_fUnk64 = m_pUnk60->m_fUnk90;
-        m_iUnk74 = 2;
-        m_fUnk7C = 1.0f;
+        m_fTimeLeft = m_pData->m_fUnk90;
+        m_iState = 2;
+        m_fBrightness = 1.0f;
         m_iUnk6C = 0;
-        m_iUnk84 = 0;
-        m_iUnk78 = 0;
+        m_iReactions = 0;
+        m_iFadePhase = 0;
         {
-            TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->SetOpacity(m_fUnk7C);
+            TRef<AModelInstance> oRef = m_pModel->GetModelRef();
+            oRef.Get()->SetOpacity(m_fBrightness);
         }
     }
 }
 
 void ADoodleLure::Stop()
 {
-    if (m_iUnk08 == 1) {
+    if (m_iActive == 1) {
         m_iUnk6C = 1;
-        m_iUnk08 = 0;
+        m_iActive = 0;
         m_pOwner = TNULL;
         m_iUnk70 = 0;
-        m_pUnk04->StopAnimation(lbl_80197124);
+        m_pModel->StopAnimation(lbl_80197124);
         ShowModel(0);
-        m_fUnk80 = 1.0f;
+        m_fScale = 1.0f;
     }
 }
 
 void ADoodleLure::Update(TFLOAT a_fDelta)
 {
-    if (m_pOwner == TNULL || m_iUnk08 != 1)
+    if (m_pOwner == TNULL || m_iActive != 1)
         return;
 
-    if (m_iUnk78 == 1) {
-        m_fUnk7C -= a_fDelta / AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk40;
-        if (m_fUnk7C >= 0.0f) {
-            TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->SetOpacity(m_fUnk7C);
+    if (m_iFadePhase == 1) {
+        m_fBrightness -= a_fDelta / AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleBounceImpulse;
+        if (m_fBrightness >= 0.0f) {
+            TRef<AModelInstance> oRef = m_pModel->GetModelRef();
+            oRef.Get()->SetOpacity(m_fBrightness);
         } else {
-            m_iUnk6C = m_iUnk78;
+            m_iUnk6C = m_iFadePhase;
         }
     }
 
-    switch (m_iUnk74) {
+    switch (m_iState) {
     case 2:
-        m_pUnk04->PlayAnimation(lbl_80197298);
-        m_iUnk74 = 3;
+        m_pModel->PlayAnimation(lbl_80197298);
+        m_iState = 3;
         return;
     case 3:
-        if (!m_pUnk04->IsPlayingAnimation(lbl_80197298) || m_pUnk04->IsAnimationDone(lbl_80197298)) {
-            m_pUnk04->PlayAnimation(lbl_80197124);
-            m_iUnk74 = 4;
+        if (!m_pModel->IsPlayingAnimation(lbl_80197298) || m_pModel->IsAnimationDone(lbl_80197298)) {
+            m_pModel->PlayAnimation(lbl_80197124);
+            m_iState = 4;
             return;
         }
         break;
     case 4:
-        if (m_fUnk64 > 0.0f)
-            m_fUnk64 -= a_fDelta;
+        if (m_fTimeLeft > 0.0f)
+            m_fTimeLeft -= a_fDelta;
         else
             m_iUnk6C = 1;
-        m_fUnk68 += a_fDelta;
-        if (m_fUnk68 >= 0.2f && m_iUnk70 == 0) {
+        m_fGatherTime += a_fDelta;
+        if (m_fGatherTime >= 0.2f && m_iUnk70 == 0) {
             LureNearby();
-            m_fUnk68 = 0.0f;
+            m_fGatherTime = 0.0f;
         }
         break;
     }
@@ -183,9 +183,9 @@ void ADoodleLure::Update(TFLOAT a_fDelta)
 
 void ADoodleLure::UpdateModel()
 {
-    if (m_pUnk04 != TNULL) {
-        TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        TVector4 v(m_fUnk80, m_fUnk80, m_fUnk80, 1.0f);
+    if (m_pModel != TNULL) {
+        TRef<AModelInstance> oRef = m_pModel->GetModelRef();
+        TVector4 v(m_fScale, m_fScale, m_fScale, 1.0f);
         oRef.Get()->SetUnk20(v);
         oRef.Get()->UpdateBillboard();
     }
@@ -202,13 +202,13 @@ TVector4 ADoodleLure::GetDoodlePosition() const
 void ADoodleLure::SetDoodlePosition(const TVector4 &a_rVec)
 {
     TVector4 v = a_rVec + TVector4(0.0f, -0.0f, 0.0f);
-    if (m_pUnk04 != TNULL) {
+    if (m_pModel != TNULL) {
         {
-            TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+            TRef<AModelInstance> oRef = m_pModel->GetModelRef();
             oRef.Get()->SetPositionAndDirection(v, TVector4::VEC_POSX);
         }
         {
-            TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
+            TRef<AModelInstance> oRef = m_pModel->GetModelRef();
             oRef.Get()->GetMatrix(m_oMatrix20);
         }
     }
@@ -216,8 +216,8 @@ void ADoodleLure::SetDoodlePosition(const TVector4 &a_rVec)
 
 void ADoodleLure::ShowModel(TINT a_iUnk)
 {
-    if (m_pUnk04 != TNULL)
-        m_pUnk04->SetVisible(a_iUnk);
+    if (m_pModel != TNULL)
+        m_pModel->SetVisible(a_iUnk);
 }
 
 void ADoodleLure::LureNearby()
@@ -227,7 +227,7 @@ void ADoodleLure::LureNearby()
     AEntityHashResult *apFound;
     {
         TVector4 oPos = GetDoodlePosition();
-        apFound = pSingleton->FindInRadius(&oPos, m_pUnk60->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
+        apFound = pSingleton->FindInRadius(&oPos, m_pData->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
     }
 
     TArray<ANTWorldEntity *> oResults((TINT)uiCount, (TINT)uiCount);
@@ -249,7 +249,7 @@ void ADoodleLure::LureNearby()
         }
 
         TINT iReactions = 1;
-        if (m_iUnk84 == 1)
+        if (m_iReactions == 1)
             iReactions = 3;
         for (TINT i = 0; i < iReactions; i++) {
             ANTWorldEntity *pFoundEntity = GetClosestTo(&oCandidates);
@@ -295,11 +295,11 @@ ANTWorldEntity *ADoodleLure::GetClosestTo(ADoodleTargetList *a_pList)
 
 void ADoodleLure::SetBig(TINT a_iFlag)
 {
-    m_iUnk84 = a_iFlag;
+    m_iReactions = a_iFlag;
     if (a_iFlag == 1)
-        m_fUnk80 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk44;
+        m_fScale = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk44;
     else
-        m_fUnk80 = 1.0f;
+        m_fScale = 1.0f;
 }
 
 void ADoodleTargetList::PushItem(ANTWorldEntity *const *a_ppItem)

@@ -34,8 +34,8 @@ TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 static TPString8Static s_strAnimDestAFairy = "anim_dest";
 
 AFairy::AFairy()
-    : m_iUnk170(1), m_pAnim174(TNULL), m_pUnk178(TNULL), m_iUnk17C(-1),
-      m_fUnk180(0.0f), m_fUnk184(0.0f), m_pUnk188(TNULL)
+    : m_iUnk170(1), m_pAnim174(TNULL), m_pGlowModel(TNULL), m_iSpineBone(-1),
+      m_fAnimationTime(0.0f), m_fGlowTime(0.0f), m_pGlowEffect(TNULL)
 {
     SetVisible(1);
 }
@@ -48,15 +48,15 @@ AFairy::~AFairy()
             delete m_pAnim174;
     }
 
-    if (m_pUnk178) {
-        AModelInstance *pModel = m_pUnk178;
-        m_pUnk178 = TNULL;
+    if (m_pGlowModel) {
+        AModelInstance *pModel = m_pGlowModel;
+        m_pGlowModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 
-    if (m_pUnk188) {
-        m_pUnk188->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
-        m_pUnk188 = TNULL;
+    if (m_pGlowEffect) {
+        m_pGlowEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+        m_pGlowEffect = TNULL;
     }
 }
 
@@ -64,14 +64,14 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_iUnk17C = m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine"));
+    m_iSpineBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine"));
 
-    if (!m_pUnk178) {
-        m_pUnk178 = lbl_801958A0->CreateInstance(TString8("fx_fairyglow"));
-        m_pUnk178->SetVisible(0);
-        m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk178->SetBlendModeByClass();
-        m_pUnk178->m_uiUnk14 |= 0x10;
+    if (!m_pGlowModel) {
+        m_pGlowModel = lbl_801958A0->CreateInstance(TString8("fx_fairyglow"));
+        m_pGlowModel->SetVisible(0);
+        m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
+        m_pGlowModel->SetBlendModeByClass();
+        m_pGlowModel->m_uiUnk14 |= 0x10;
     }
 
     m_pAnim174 = CreateNamedAnimation(s_strAnimDestAFairy.m_oString, 1.0f, 0);
@@ -93,21 +93,21 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_fUnk180 += a_fDeltaTime;
-    if (m_pUnk178) {
+    m_fAnimationTime += a_fDeltaTime;
+    if (m_pGlowModel) {
         TFLOAT fAngle = lbl_801984D0 * 0.5f;
-        TFLOAT fValue = (Unk7F312518(m_fUnk180 * fAngle) + 1.0f) * 0.5f;
-        m_pUnk178->SetOpacity(LERP(0.8f, 1.0f, 1.0f - fValue));
+        TFLOAT fValue = (Unk7F312518(m_fAnimationTime * fAngle) + 1.0f) * 0.5f;
+        m_pGlowModel->SetOpacity(LERP(0.8f, 1.0f, 1.0f - fValue));
         TFLOAT fScale = LERP(1.0f, 1.2f, fValue);
-        m_pUnk178->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+        m_pGlowModel->m_vScale.Set(fScale, fScale, fScale, 1.0f);
     }
 
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk17C, oMatrix);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
 
     if (m_iUnk170 == 0 && HasArrived(a_fDeltaTime)) {
-        if (m_pUnk178)
-            m_pUnk178->SetVisible(0);
+        if (m_pGlowModel)
+            m_pGlowModel->SetVisible(0);
         SetVisible(0);
         ATriggerUtil::TriggerAllTargets(this);
         SetInHash(TFALSE);
@@ -116,17 +116,17 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         AParticleManager::ms_pSingleton->StartEffect(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         ASoundManager::ms_pSingleton->PlayCue3D(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
 
-        if (m_pUnk188) {
-            m_pUnk188->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
-            m_pUnk188 = TNULL;
+        if (m_pGlowEffect) {
+            m_pGlowEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pGlowEffect = TNULL;
         }
     }
 
-    if (m_pUnk188) {
-        m_fUnk184 += a_fDeltaTime;
-        if (m_fUnk184 > 0.2f) {
+    if (m_pGlowEffect) {
+        m_fGlowTime += a_fDeltaTime;
+        if (m_fGlowTime > 0.2f) {
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-            AParticle *pParticle = m_pUnk188->EmitOne();
+            AParticle *pParticle = m_pGlowEffect->EmitOne();
             if (pParticle) {
                 TVector4 oDirection(pRandom->GetFloatMinMax(-1.0f, 1.0f),
                                     pRandom->GetFloatMinMax(-1.0f, 1.0f),
@@ -135,7 +135,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vOffset = oDirection * 0.5f;
                 ::SetPosition(pParticle, oMatrix.GetTranslation() + vOffset);
             }
-            m_fUnk184 = 0.0f;
+            m_fGlowTime = 0.0f;
         }
     }
 }
@@ -144,12 +144,12 @@ void AFairy::PreRenderUpdate()
 {
     AWorldPropAnimated::PreRenderUpdate();
 
-    if (m_pUnk178) {
+    if (m_pGlowModel) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk17C, oMatrix);
-        m_pUnk178->SetPosition(oMatrix.GetTranslation());
-        m_pUnk178->SetVisible(1);
-        m_pUnk178->UpdateBillboard();
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
+        m_pGlowModel->SetPosition(oMatrix.GetTranslation());
+        m_pGlowModel->SetVisible(1);
+        m_pGlowModel->UpdateBillboard();
     }
 }
 
@@ -167,17 +167,17 @@ void AFairy::OnVisibilityChanged(TBOOL a_bOn)
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
     if (a_bOn == 1) {
-        if (!m_pUnk188) {
+        if (!m_pGlowEffect) {
             void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                 lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             if (pEffect) {
-                m_pUnk188 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
+                m_pGlowEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
             }
         }
     } else {
-        if (m_pUnk188) {
-            m_pUnk188->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
-            m_pUnk188 = TNULL;
+        if (m_pGlowEffect) {
+            m_pGlowEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pGlowEffect = TNULL;
         }
     }
 }

@@ -831,9 +831,9 @@ void ALevelWorld::CreatePhaseMaterials()
         ASpriteTexture *pSkinTexture = m_aPhases[i].m_pTexture08->m_pTexture;
         ASpriteTexture *pTableTexture = m_aPhases[i].m_pTexture0C->m_pTexture;
         ASpriteTexture *pMaskTexture = m_aPhases[i].m_pTexture10->m_pTexture;
-        m_aPhases[i].m_pTexture08->m_iUnk18++;
-        m_aPhases[i].m_pTexture0C->m_iUnk18++;
-        m_aPhases[i].m_pTexture10->m_iUnk18++;
+        m_aPhases[i].m_pTexture08->m_iUseCount++;
+        m_aPhases[i].m_pTexture0C->m_iUseCount++;
+        m_aPhases[i].m_pTexture10->m_iUseCount++;
         ASkinShader *pShader = ASkinShader::GetSingleton();
         m_aPhases[i].m_pMaterialA = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
         m_aPhases[i].m_pMaterialA->Create(7);
@@ -867,13 +867,13 @@ void ALevelWorld::DestroyPhaseMaterials()
         }
         ATextureLibrary *pTexture08 = m_aPhases[i].m_pTexture08;
         if (pTexture08 != TNULL)
-            pTexture08->m_iUnk18--;
+            pTexture08->m_iUseCount--;
         ATextureLibrary *pTexture0C = m_aPhases[i].m_pTexture0C;
         if (pTexture0C != TNULL)
-            pTexture0C->m_iUnk18--;
+            pTexture0C->m_iUseCount--;
         ATextureLibrary *pTexture10 = m_aPhases[i].m_pTexture10;
         if (pTexture10 != TNULL)
-            pTexture10->m_iUnk18--;
+            pTexture10->m_iUseCount--;
         m_aPhases[i].m_pTexture08 = TNULL;
         m_aPhases[i].m_pTexture0C = TNULL;
         m_aPhases[i].m_pTexture10 = TNULL;

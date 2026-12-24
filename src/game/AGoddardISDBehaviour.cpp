@@ -117,7 +117,7 @@ void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 {
     AGoddardISDData *pFloats;
-    if (m_pUnk24.IsEmpty())
+    if (m_oEnemies.IsEmpty())
         return 0;
     if (GetSelectedEnemy() != 0) {
         AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();

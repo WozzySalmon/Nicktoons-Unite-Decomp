@@ -75,7 +75,7 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(fWaterScaleY, "WaterScaleY");
     a_pProperties->GetValue(m_fUnk114, "WaterOffset");
 
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
 }
 
 void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour,
@@ -107,9 +107,9 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
         pList->Create(pSet, (AModelInstanceView *)m_oUnkD0.GetModel()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
-        m_pUnk20->m_vUnk20 = a_rColour;
+        m_pUnk20->m_vHalfSize = a_rColour;
     }
-    m_pUnk20->m_iUnk38 = lbl_80197CFC;
+    m_pUnk20->m_iFlags = lbl_80197CFC;
 
     m_iUnk118 = m_oUnkD0.m_pUnk2C->GetBone(TString8("ch_nozzle"));
 }

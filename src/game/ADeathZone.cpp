@@ -40,7 +40,7 @@ ADeathZone::ADeathZone()
 {
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
     for (TINT i = 14; i >= 0; i--)
-        m_apUnk184[i] = TNULL;
+        m_apRespawnPoints[i] = TNULL;
 }
 
 ADeathZone::~ADeathZone()
@@ -74,7 +74,7 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(oVector, szDimensions);
     SetHalfSize(oVector);
     UpdateRadius();
-    m_pUnk20->m_vUnk20 = oVector;
+    m_pUnk20->m_vHalfSize = oVector;
 
     const char *szRespawn = "RespawnPoints";
     AEntityParam *pProperty = a_pProperties->FindParam(szRespawn);
@@ -84,7 +84,7 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
             TINT i = 0;
             if (i < pProperty->m_iUnk0C) {
                 const char **p = pString;
-                TString8 *pDest = m_astrUnkD0;
+                TString8 *pDest = m_astrRespawnPoints;
                 do {
                     *pDest = *p;
                     p++;
@@ -95,7 +95,7 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
                 } while (TTRUE);
             }
         } else {
-            m_astrUnkD0[0] = (const char *)pProperty->m_pUnk10;
+            m_astrRespawnPoints[0] = (const char *)pProperty->m_pUnk10;
         }
     }
 }
@@ -103,18 +103,18 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
 void ADeathZone::PostCreate()
 {
     for (TINT i = 0; i < 15; i++) {
-        TString8 &rString = m_astrUnkD0[i];
+        TString8 &rString = m_astrRespawnPoints[i];
         if (rString.Length() == 0)
             break;
         ANTWorldEntity *pFound;
         {
-            TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), m_astrUnkD0[i], 0);
+            TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), m_astrRespawnPoints[i], 0);
             pFound = ANTWorldEntity::FindEntity(oName);
         }
         if (pFound)
-            m_apUnk184[i] = pFound;
+            m_apRespawnPoints[i] = pFound;
         else
-            m_apUnk184[i] = TNULL;
+            m_apRespawnPoints[i] = TNULL;
     }
 }
 
@@ -136,9 +136,9 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
             TINT iCompare = TPString8(pChar->m_strUnkB4).GetString8().CompareNoCase(
                 TPString8(oIt.m_pNode->m_pUnk08->m_strUnkB4).GetString8().m_pBuffer, -1);
             if (iCompare == 0) {
-                if (oIt.m_pNode->m_iUnk14 != 2) {
-                    oIt.m_pNode->m_fUnk0C = m_fUnk1CC;
-                    oIt.m_pNode->m_iUnk14 = 0;
+                if (oIt.m_pNode->m_iState != 2) {
+                    oIt.m_pNode->m_fTimeLeft = m_fUnk1CC;
+                    oIt.m_pNode->m_iState = 0;
                     oIt.m_pNode->m_fUnk10 = 0.0f;
                     if (pChar->IsA(&APlayerEntity::ms_oClass)) {
                         pChar->m_iUnk24 = 0;
@@ -160,9 +160,9 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
         ADeathZoneEntry *pEntry = s_aADeathZoneFreeList80197404.PopFront();
         ANTCharEntity *pNew = &static_cast<ANTCharEntity &>(a_rObject);
         pEntry->m_pUnk08 = pNew;
-        pEntry->m_fUnk0C = m_fUnk1CC;
+        pEntry->m_fTimeLeft = m_fUnk1CC;
         pEntry->m_fUnk10 = 0.0f;
-        pEntry->m_iUnk14 = 0;
+        pEntry->m_iState = 0;
         if (a_rObject.IsA(&APlayerEntity::ms_oClass)) {
             pNew->m_iUnk24 = 0;
             (static_cast<APlayerEntity *>(pNew))->m_uiFlags528 = 1;
@@ -182,12 +182,12 @@ TVector4 ADeathZone::GetClosestRespawnPoint() const
     TVector4 oBest(0.0f, 0.0f, 0.0f, 1.0f);
     TFLOAT fBestSq = lbl_801984EC;
     for (TINT i = 0; i < 15; i++) {
-        if (m_apUnk184[i]) {
-            TVector4 vRef = ACameraController::ms_pSingleton->m_vUnk1A0;
-            TFLOAT fDistSq = TVector4::DistanceSq(vRef, m_apUnk184[i]->m_vTranslation);
+        if (m_apRespawnPoints[i]) {
+            TVector4 vRef = ACameraController::ms_pSingleton->m_vLookAt;
+            TFLOAT fDistSq = TVector4::DistanceSq(vRef, m_apRespawnPoints[i]->m_vTranslation);
             if (fDistSq < fBestSq) {
                 fBestSq = fDistSq;
-                oBest = m_apUnk184[i]->m_vTranslation;
+                oBest = m_apRespawnPoints[i]->m_vTranslation;
             }
         }
     }
@@ -240,7 +240,7 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
     while (oIt != m_oList.End()) {
         ADeathZoneEntry *pEntry = oIt.m_pNode;
         oIt.m_pNode = pEntry->NextEntry();
-        if (pEntry->m_iUnk14 == 2)
+        if (pEntry->m_iState == 2)
             return;
         if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass)) {
             ANTCharEntity *pChar = pEntry->m_pUnk08;
@@ -249,9 +249,9 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
             pEntry->Remove();
             s_aADeathZoneFreeList80197404.PushBack(pEntry);
         }
-        if (pEntry->m_iUnk14 == 0) {
-            pEntry->m_fUnk0C -= a_fDeltaTime;
-            if (pEntry->m_fUnk0C <= 0.0f) {
+        if (pEntry->m_iState == 0) {
+            pEntry->m_fTimeLeft -= a_fDeltaTime;
+            if (pEntry->m_fTimeLeft <= 0.0f) {
                 pEntry->m_pUnk08->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
                 if (pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
                     pEntry->m_pUnk08->ReturnToSafePosition();
@@ -269,11 +269,11 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
                     if (pInput != TNULL)
                         pInput->m_fUnk98 = 0.2f;
                 }
-                pEntry->m_iUnk14 = 1;
+                pEntry->m_iState = 1;
                 pEntry->m_pUnk08->m_iUnk22C = 1;
                 pEntry->m_pUnk08->m_iUnk2CC = 1;
             }
-        } else if (pEntry->m_iUnk14 == 1) {
+        } else if (pEntry->m_iState == 1) {
             UpdateVictim(pEntry, a_fDeltaTime);
         }
     }
@@ -306,14 +306,14 @@ void ADeathZone::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     ANTWorldEntity::SetMatrix(a_rcTransform);
     TVector4 oPos = GetCentre();
-    m_pUnk20->m_vUnk10 = oPos;
+    m_pUnk20->m_vCentre = oPos;
 }
 
 void ADeathZone::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntity::SetPosition(a_rcPosition);
     TVector4 oPos = GetCentre();
-    m_pUnk20->m_vUnk10 = oPos;
+    m_pUnk20->m_vCentre = oPos;
 }
 
 TBOOL TDeathZoneList::IsEmpty() const

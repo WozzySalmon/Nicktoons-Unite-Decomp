@@ -248,10 +248,10 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
                 NotifyNearby();
         }
 
-        if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
-            ANTWorldEntity &rEntity = AsWorldEntity(*pHit->m_pUnk34);
+        if (pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass)) {
+            ANTWorldEntity &rEntity = AsWorldEntity(*pHit->m_pOwner);
             TPString8 oName;
-            rEntity.OnTouched(*this, &pHit->m_vUnk10, &oHitNormal, &oName);
+            rEntity.OnTouched(*this, &pHit->m_vCentre, &oHitNormal, &oName);
         }
 
         if (m_vUnk170.Magnitude() <= m_fUnk184 * a_fDeltaTime) {
@@ -389,10 +389,10 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
             pModel->m_uiUnk14 &= ~8;
     }
     if (a_iUnk == 1) {
-        m_pUnk20->m_iUnk38 = 0x10;
+        m_pUnk20->m_iFlags = 0x10;
         m_iUnk24 = 0x50;
     } else {
-        m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
         m_iUnk24 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }
@@ -455,7 +455,7 @@ TBOOL APropPickupable::IsInsideBox(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_p
 
 void APropPickupable::PickUpBy(TObject &a_rObject)
 {
-    SetHolder(*((ACollisionObject *)&a_rObject)->m_pUnk34);
+    SetHolder(*((ACollisionObject *)&a_rObject)->m_pOwner);
     HandleMessage(static_cast<TObject *>(this), 0x6E, TNULL);
     m_pUnk208 = TNULL;
 }

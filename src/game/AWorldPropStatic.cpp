@@ -17,7 +17,7 @@ TDEFINE_CLASS(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
 static inline void AWorldPropStatic_Moved(AWorldPropStatic *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
     TVector4 oVec = a_pThis->GetCentre();
-    a_pThis->m_pUnk20->m_vUnk10 = oVec;
+    a_pThis->m_pUnk20->m_vCentre = oVec;
     if ((a_pThis->m_ucUnkB8 & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
@@ -67,14 +67,14 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
         pList->Create(pSet, (AModelInstanceView *)pMesh->m_pUnk2C->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
-        m_pUnk20->m_vUnk20 = oVec;
+        m_pUnk20->m_vHalfSize = oVec;
     }
 
-    m_pUnk20->m_iUnk38 |= 0x200;
+    m_pUnk20->m_iFlags |= 0x200;
     TBOOL bSolid = TTRUE;
     a_pProperties->GetIntAsBool(bSolid, "Solid");
     if (bSolid == TFALSE)
-        m_pUnk20->m_iUnk38 = bSolid;
+        m_pUnk20->m_iFlags = bSolid;
 }
 
 void AWorldPropStatic::SetMatrix(const TMatrix44 &a_rcTransform)

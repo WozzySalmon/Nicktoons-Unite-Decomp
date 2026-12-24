@@ -207,7 +207,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pUnk6C->GetDimensions(fTextWidth, fTextHeight);
     m_pUnk6C->SetColour(0x0BD87BFF);
     m_pUnk6C->m_iUnk30 = m_pUnk6C->m_iUnk2C = 1;
-    m_pUnk68->m_pUnk9C->AddChildTail(m_pUnk6C);
+    m_pUnk68->m_pContent->AddChildTail(m_pUnk6C);
     TFLOAT fHeight = AMenuFont::ms_pUnk801956CC->GetLineHeight() * 1.3f;
     m_oStack.Push((T2GUIElement *const *)&m_pUnk6C);
 
@@ -221,7 +221,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pUnk70->GetDimensions(fTextWidth, fTextHeight);
     m_pUnk70->SetColour(0x0BD87BFF);
     m_pUnk70->m_iUnk30 = m_pUnk70->m_iUnk2C = 7;
-    m_pUnk68->m_pUnk9C->AddChildTail(m_pUnk70);
+    m_pUnk68->m_pContent->AddChildTail(m_pUnk70);
     fHeight += AMenuFont::ms_pUnk801956C4->GetLineHeight() * 0.75f;
     m_oStack.Push((T2GUIElement *const *)&m_pUnk70);
 
@@ -330,7 +330,7 @@ void TUnk7F1D06E4::Layout()
         m_ppUnk58[i]->SetAttachment(1, 1);
         m_ppUnk58[i]->SetTransform(0.0f, fY, 0.0f);
         m_ppUnk58[i]->SetDimensions(fWidth, fStep);
-        m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
+        m_pUnk50->m_pContent->AddChildTail(m_ppUnk58[i]);
         m_ppUnk54[i] = new T2GUITextBox();
         m_ppUnk54[i]->SetFont(pFont, fWidth);
         m_ppUnk54[i]->SetText(wszText);
@@ -386,7 +386,7 @@ void TUnk7F1D0704::Layout()
         m_ppUnk58[i]->SetAttachment(1, 1);
         m_ppUnk58[i]->SetTransform(0.0f, fY, 0.0f);
         m_ppUnk58[i]->SetDimensions(fWidth, fStep);
-        m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
+        m_pUnk50->m_pContent->AddChildTail(m_ppUnk58[i]);
         m_ppUnk54[i] = new T2GUITextBox();
         m_ppUnk54[i]->SetFont(pFont, fWidth);
         m_ppUnk54[i]->SetText(wszText);

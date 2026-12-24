@@ -47,21 +47,21 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iUnk)
 {
-    m_vUnk10 = TVector4::VEC_ZERO;
-    m_vUnk20 = TVector4::VEC_ZERO;
-    m_iUnk38 = a_iUnk;
-    m_pUnk34 = a_pOwner;
+    m_vCentre = TVector4::VEC_ZERO;
+    m_vHalfSize = TVector4::VEC_ZERO;
+    m_iFlags = a_iUnk;
+    m_pOwner = a_pOwner;
     m_pList = TNULL;
-    if (a_pOwner->IsA(&ATerrainSection::ms_oClass) || m_pUnk34->IsA(&ACameraCollisionEdge::ms_oClass)) {
-        m_iUnk3C = 0;
-    } else if (m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
-        m_iUnk3C = 2;
+    if (a_pOwner->IsA(&ATerrainSection::ms_oClass) || m_pOwner->IsA(&ACameraCollisionEdge::ms_oClass)) {
+        m_iOwnerKind = 0;
+    } else if (m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
+        m_iOwnerKind = 2;
     } else {
-        TBOOL bWorld = m_pUnk34->IsA(&ANTWorldEntity::ms_oClass);
+        TBOOL bWorld = m_pOwner->IsA(&ANTWorldEntity::ms_oClass);
         if (bWorld)
-            m_iUnk3C = 1;
+            m_iOwnerKind = 1;
         else
-            m_iUnk3C = bWorld;
+            m_iOwnerKind = bWorld;
     }
 }
 
@@ -77,7 +77,7 @@ TINT ACollisionObject::CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk, con
 {
     TINT iResult;
     if (m_pList == TNULL) {
-        iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vUnk10, m_vUnk20,
+        iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vCentre, m_vHalfSize,
                                          *(TFLOAT *)a_pDistance, 0.0f, (TVector4 *)&a_rVelocity);
     } else {
         iResult = m_pList->CollideSweptBox((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
@@ -90,7 +90,7 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
 {
     TBOOL bResult;
     if (m_pList == TNULL)
-        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
+        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vCentre, m_vHalfSize, a_rDistance);
     else
         bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, a_iUnk);
     return bResult;
@@ -103,12 +103,12 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
     TBOOL bResult;
     if (m_pList != TNULL) {
         bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
-        if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
-            ((ACollisionHitList *)a_pHits)->Back()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+        if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
+            ((ACollisionHitList *)a_pHits)->Back()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pOwner;
     } else {
-        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
-        if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
-            ((ACollisionHitList *)a_pHits)->PushBack()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vCentre, m_vHalfSize, a_rDistance);
+        if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
+            ((ACollisionHitList *)a_pHits)->PushBack()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pOwner;
     }
     return bResult;
 }

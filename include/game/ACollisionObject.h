@@ -22,18 +22,18 @@ public:
 
     T2DList<ACollisionObject>::Node m_oNode; // 0x0
     TUINT8 m_aUnk08[0x8];               // 0x8
-    TVector4 m_vUnk10;     // 0x10: ACalamitousCollisionEntity copies slot 29 here
-    TVector4 m_vUnk20;     // 0x20: AActorJorgen writes its colour vector here
+    TVector4 m_vCentre;     // 0x10: ACalamitousCollisionEntity copies slot 29 here
+    TVector4 m_vHalfSize;     // 0x20: AActorJorgen writes its colour vector here
     ACollisionModelInstance *m_pList; // 0x30
     // The owner given to the constructor: the TObject part of the entity
     // (or terrain section) this collision object belongs to. The ray casts
     // (ACollisionManager2) return collision objects, so their callers read the
     // entity hit here.
-    TObject *m_pUnk34;     // 0x34
-    TINT m_iUnk38;         // 0x38: flags (the constructor's second argument; APropGlowStatic sets 0x10)
+    TObject *m_pOwner;     // 0x34
+    TINT m_iFlags;         // 0x38: flags (the constructor's second argument; APropGlowStatic sets 0x10)
     // The owner's kind, set by the constructor from IsA tests on the owner
     // (ATerrainSection, ACameraCollisionEdge, ...).
-    TINT m_iUnk3C;         // 0x3C
+    TINT m_iOwnerKind;         // 0x3C
 
     // TTRUE if any of a_iMask's flags are set (AEnemy's area attack).
     // TSTRIPPED and defined after the class: ACollisionObject.cpp emits the
@@ -73,8 +73,8 @@ TBOOL SweptSphereVsBox(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVecto
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf);
 
 inline void *ACollisionObject::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
-inline void ACollisionObject::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
-inline void ACollisionObject::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-inline TBOOL ACollisionObject::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }
+inline void ACollisionObject::SetUnk10(const TVector4 &a_rVec) { m_vCentre = a_rVec; }
+inline void ACollisionObject::SetUnk20(const TVector4 &a_rVec) { m_vHalfSize = a_rVec; }
+inline TBOOL ACollisionObject::TestUnk38(TINT a_iMask) const { return (m_iFlags & a_iMask) ? TTRUE : TFALSE; }
 
 #endif

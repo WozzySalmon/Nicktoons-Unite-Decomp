@@ -127,7 +127,7 @@ void AGiantClamBehaviour::SelectSchedule()
 
 AAIEnemyNode *AGiantClamBehaviour::ChooseEnemy()
 {
-    if (m_pUnk24.IsEmpty() == 1)
+    if (m_oEnemies.IsEmpty() == 1)
         return TNULL;
     return (AAIEnemyNode *)FindBestEnemy();
 }
@@ -139,8 +139,8 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
     TVector4 vFacing;
     TVector4 vDirection;
 
-    T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
-    T2DList<AAIEnemyNode>::Iterator end = m_pUnk24.End();
+    T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
+    T2DList<AAIEnemyNode>::Iterator end = m_oEnemies.End();
     while (it != end) {
         TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                                 it->m_pUnk08->m_vTranslation);

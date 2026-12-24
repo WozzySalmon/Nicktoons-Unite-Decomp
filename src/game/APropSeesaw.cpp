@@ -105,7 +105,7 @@ void APropSeesaw::SetMatrix(const TMatrix44 &a_rcTransform)
     AWorldPropAnimated::SetMatrix(a_rcTransform);
 
     TVector4 oPos = GetTranslation() + TVector4::VEC_NEGY * 0.67f;
-    m_pUnk20->m_vUnk10 = oPos;
+    m_pUnk20->m_vCentre = oPos;
     m_pUnk188->SetPosition(m_vTranslation);
 }
 
@@ -114,7 +114,7 @@ void APropSeesaw::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
     TVector4 oPos = a_rcPosition + TVector4::VEC_NEGY * 0.67f;
-    m_pUnk20->m_vUnk10 = oPos;
+    m_pUnk20->m_vCentre = oPos;
     m_pUnk188->SetPosition(m_vTranslation);
 }
 
@@ -255,7 +255,7 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
 void APropSeesaw::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20)
-        m_pUnk20->m_vUnk20 = a_rcColour;
+        m_pUnk20->m_vHalfSize = a_rcColour;
     AWorldPropAnimated::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }

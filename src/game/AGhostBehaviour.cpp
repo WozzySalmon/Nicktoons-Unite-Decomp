@@ -33,8 +33,8 @@ TObject *AGhostBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 
 AGhostBehaviour::AGhostBehaviour()
 {
-    m_iUnk120 = 2;
-    m_pUnk124 = TNULL;
+    m_iPursuitState = 2;
+    m_pPossessTarget = TNULL;
     m_fUnkCC = 4.0f;
     m_fUnk18 = 0.0f;
 }
@@ -74,9 +74,9 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     if (a_iUnk == 0x34 && a_pUnk != TNULL)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
     if (a_iUnk == 0x33 && a_pUnk != TNULL) {
-        if (m_pUnk124 != TNULL) {
-            if (static_cast<TObject *>((ANTWorldEntity *)m_pUnk124)->IsA(&AZombieBase::ms_oClass))
-                ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
+        if (m_pPossessTarget != TNULL) {
+            if (static_cast<TObject *>((ANTWorldEntity *)m_pPossessTarget)->IsA(&AZombieBase::ms_oClass))
+                ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pUnk0C);
         }
         {
             TRef<AModelInstance> oModel = GetGhostEnemy()->m_pAnimD0->GetModelRef();
@@ -251,7 +251,7 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
-    AGhostTuning *pOffsets = AGhostData::ms_pSingleton->m_pUnk8;
+    AGhostTuning *pOffsets = AGhostData::ms_pSingleton->m_pAttackRanges;
     switch (a_iUnk) {
     case 0xD:
         *a_pf1 = pOffsets->m_fUnk0;
@@ -268,8 +268,8 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
         TFLOAT fBase = static_cast<AGhost &>(rOwner).m_fUnk418;
         // The target's larger x or z extent (slot 28's vector) is added.
         TFLOAT fOffset = 0.0f;
-        if (m_pUnk124 != TNULL) {
-            TVector4 v = *((ANTWorldEntity *)m_pUnk124)->GetHalfSize();
+        if (m_pPossessTarget != TNULL) {
+            TVector4 v = *((ANTWorldEntity *)m_pPossessTarget)->GetHalfSize();
             fOffset = v.z;
             if (v.z < v.x)
                 fOffset = v.x;
@@ -337,7 +337,7 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
     // becomes 0xD, or 5 in 60% of cases.
     TINT i;
-    AGhostTuning *pRanges = AGhostData::ms_pSingleton->m_pUnk8;
+    AGhostTuning *pRanges = AGhostData::ms_pSingleton->m_pAttackRanges;
     if (a_fDistance <= pRanges->m_fUnk10 * pRanges->m_fUnk10) {
         if (a_fDistance <= pRanges->m_fUnk20 * pRanges->m_fUnk20)
             i = 0xD;
@@ -389,33 +389,33 @@ TINT AGhostBehaviour::FindPossessTarget()
     }
     if (iBest != -1) {
         ANTWorldEntity *pBest = pResults[iBest].m_pEntity;
-        m_pUnk124 = pBest;
+        m_pPossessTarget = pBest;
         if (pBest->IsA(&AZombieBase::ms_oClass)) {
-            m_iUnk120 = 0;
+            m_iPursuitState = 0;
             return 0;
         }
     }
-    m_iUnk120 = 2;
+    m_iPursuitState = 2;
     return 2;
 }
 
 void AGhostBehaviour::CancelPossession()
 {
-    if (m_iUnk120 == 0) {
-        ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
-        static_cast<AGhost *>(GetGhostEnemy())->m_pUnk42C = m_pUnk124;
-        ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->SetMovementLocked(0);
+    if (m_iPursuitState == 0) {
+        ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pUnk0C);
+        static_cast<AGhost *>(GetGhostEnemy())->m_pPossessed = m_pPossessTarget;
+        ((ANTWorldEntity *)m_pPossessTarget)->m_oComponents.m_pMotor->SetMovementLocked(0);
     }
-    m_pUnk124 = TNULL;
-    m_iUnk120 = 2;
+    m_pPossessTarget = TNULL;
+    m_iPursuitState = 2;
 }
 
 TBOOL AGhostBehaviour::SetPossessTarget(void *a_pEntity)
 {
-    m_pUnk124 = a_pEntity;
+    m_pPossessTarget = a_pEntity;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pEntity;
     if (pEntity->IsA(&AZombieBase::ms_oClass)) {
-        m_iUnk120 = 0;
+        m_iPursuitState = 0;
         ((AZombieBase *)pEntity)->SetGhost((ANTCharEntity *)m_pUnk0C);
         return TTRUE;
     }

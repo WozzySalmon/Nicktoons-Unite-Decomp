@@ -128,8 +128,8 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
             m_pUnk7C->m_pUnk20, TNULL, 0, iMask, 0x27);
         if (pHit) {
             TFLOAT fHeight = m_vUnk20.y + 0.25f;
-            if (pHit->m_pUnk34->IsA(&AShield::ms_oClass) &&
-                !pHit->m_pUnk34->IsA(&AShieldPopper::ms_oClass)) {
+            if (pHit->m_pOwner->IsA(&AShield::ms_oClass) &&
+                !pHit->m_pOwner->IsA(&AShieldPopper::ms_oClass)) {
                 HitCharactersNearby();
             } else {
                 TVector4 vHit;

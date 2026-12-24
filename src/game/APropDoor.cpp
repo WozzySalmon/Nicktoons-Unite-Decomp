@@ -65,7 +65,7 @@ void APropDoor::SetMatrix(const TMatrix44 &a_rcTransform)
 
     const TVector4 &rcPosition = m_vTranslation;
     TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vUnk10 = oPosition;
+    m_pUnk20->m_vCentre = oPosition;
 }
 
 void APropDoor::SetPosition(const TVector4 &a_rcPosition)
@@ -74,7 +74,7 @@ void APropDoor::SetPosition(const TVector4 &a_rcPosition)
 
     const TVector4 &rcPosition = m_vTranslation;
     TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vUnk10 = oPosition;
+    m_pUnk20->m_vCentre = oPosition;
 }
 
 void APropDoor::Tick(TFLOAT a_fDeltaTime)
@@ -176,7 +176,7 @@ void APropDoor::FinishDoorAnimation()
 void APropDoor::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20)
-        m_pUnk20->m_vUnk20 = a_rcColour;
+        m_pUnk20->m_vHalfSize = a_rcColour;
     AWorldPropAnimated::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }

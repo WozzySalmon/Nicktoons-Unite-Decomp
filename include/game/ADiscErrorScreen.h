@@ -31,7 +31,7 @@ public:
     // Resumes them.
     void ResumeEverything();
 
-    TINT m_iUnk04;          // 0x04: the message table's row
+    TINT m_iMessageRow;          // 0x04: the message table's row
     TINT m_iUnk08;          // 0x08
     TINT m_iRumblePaused;   // 0x0C: whether the rumble was paused before
     TBOOL m_bMoviePlaying;  // 0x10: whether a movie was playing

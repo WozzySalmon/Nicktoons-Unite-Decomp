@@ -78,8 +78,8 @@ public:
     TINT GetUnk430() const TSTRIPPED;
 
     // The ghost's weapon: AGhostGeneric has a mace, AGhostGuard a baton.
-    AWeaponGhostPhaseable *m_pUnk400; // 0x400
-    TINT m_iUnk404;            // 0x404: bone index of the mace locator
+    AWeaponGhostPhaseable *m_pWeapon; // 0x400
+    TINT m_iWeaponBone;            // 0x404: bone index of the mace locator
     // The constructor stores 0 here as an integer; AGhostBehaviour reads
     // the word as a float through its own view of the owner.
     TINT m_iUnk408;            // 0x408
@@ -87,11 +87,11 @@ public:
     TINT m_iUnk410;            // 0x410
     TINT m_iUnk414;            // 0x414
     TFLOAT m_fUnk418;          // 0x418
-    TINT m_iUnk41C;            // 0x41C: bone index of the second locator
+    TINT m_iWeaponBone2;            // 0x41C: bone index of the second locator
     TUINT m_uiUnk420;          // 0x420
     TFLOAT m_fUnk424;          // 0x424
     TINT m_iUnk428;            // 0x428
-    void *m_pUnk42C;           // 0x42C: the possessed target
+    void *m_pPossessed;           // 0x42C: the possessed target
     TINT m_iUnk430;            // 0x430
     TINT m_iUnk434;            // 0x434: slot 107's result
     TFLOAT m_fUnk438;          // 0x438
@@ -100,7 +100,7 @@ public:
     TFLOAT m_fUnk444;          // 0x444
     TUINT8 m_aUnk448[0x8];     // 0x448..0x44F
     TVector4 m_vUnk450;        // 0x450
-    class ARibbonParticlesEffectView *m_pUnk460; // 0x460: the ribbon effect
+    class ARibbonParticlesEffectView *m_pRibbon; // 0x460: the ribbon effect
     TFLOAT m_fUnk464;          // 0x464
     TFLOAT m_fUnk468;          // 0x468
     TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F

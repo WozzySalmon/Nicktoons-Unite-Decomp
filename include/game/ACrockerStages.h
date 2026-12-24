@@ -41,8 +41,8 @@ public:
     TINT m_iUnk490;            // 0x490
     TINT m_aiNeighbours[0x90]; // 0x494
     ACrockerStage m_aStages[3]; // 0x6D4
-    TINT m_iUnk6EC;            // 0x6EC: the stage
-    TINT m_iUnk6F0;            // 0x6F0: the waypoint
+    TINT m_iStage;            // 0x6EC: the stage
+    TINT m_iWaypoint;            // 0x6F0: the waypoint
     TUINT8 m_aUnk6F4[0xC];     // 0x6F4..0x6FF
 };
 

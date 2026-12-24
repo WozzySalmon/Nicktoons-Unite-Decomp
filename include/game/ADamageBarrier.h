@@ -37,7 +37,7 @@ public:
     // "bad_alloc": the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TINT m_iUnkD0;                  // 0xD0: enabled state
+    TINT m_iEnabled;                  // 0xD0: enabled state
     TRef<AModelInstance> m_pModel;  // 0xD4: reference-counted model
     TUINT8 m_aUnkD8[0x8];           // 0xD8..0xDF
 };

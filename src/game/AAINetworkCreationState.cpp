@@ -59,7 +59,7 @@ AAINetworkCreationState::AAINetworkCreationState()
     : m_iMode(MODE_SELECT), m_pCamera(TNULL), m_vCameraForward(TVector4::VEC_POSZ), m_pHoverNode(TNULL),
       m_pHoverLink(TNULL), m_pSelectedNode(TNULL), m_pSelectedLink(TNULL), m_iOldNetworkShow(0),
       m_bSnapToGrid(TFALSE), m_bFreeCamera(TFALSE), m_bEntitiesHidden(TFALSE), m_oHiddenEntities(&lbl_80197624, 0x40, 0x40),
-      m_bUnk104(TFALSE), m_bQuit(TFALSE)
+      m_bBuildAll(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "ANetworkEditState"));
@@ -449,7 +449,7 @@ TBOOL AAINetworkCreationState::OnDeleteLink(ADebugButton *a_pButton, CallbackDat
         AAINetwork::GetSingleton()->DeleteLink(m_pSelectedLink);
         m_pSelectedLink = TNULL;
         m_apButtons[BUTTON_DELETE_LINK]->SetVisible(TFALSE);
-        m_bUnk104 = TTRUE;
+        m_bBuildAll = TTRUE;
     }
     return TTRUE;
 }
@@ -466,7 +466,7 @@ TBOOL AAINetworkCreationState::OnDeleteNode(ADebugButton *a_pButton, CallbackDat
         m_pSelectedNode = TNULL;
         m_apButtons[BUTTON_DELETE_NODE]->SetVisible(TFALSE);
         m_apButtons[BUTTON_FLOOD_CHECK]->SetVisible(TFALSE);
-        m_bUnk104 = TTRUE;
+        m_bBuildAll = TTRUE;
     }
     return TTRUE;
 }
@@ -509,31 +509,31 @@ TBOOL AAINetworkCreationState::OnSave(ADebugButton *a_pButton, CallbackData *a_p
 void AAINetworkCreationState::OnAutoBuildButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->AutoBuildLinks();
-    (*a_pData)->m_bUnk104 = TFALSE;
+    (*a_pData)->m_bBuildAll = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearAutoLinksButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAutoLinks();
-    (*a_pData)->m_bUnk104 = TFALSE;
+    (*a_pData)->m_bBuildAll = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearLinksButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAllLinks();
-    (*a_pData)->m_bUnk104 = TFALSE;
+    (*a_pData)->m_bBuildAll = TFALSE;
 }
 
 void AAINetworkCreationState::OnDeleteAllNodesButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->Clear();
-    (*a_pData)->m_bUnk104 = TFALSE;
+    (*a_pData)->m_bBuildAll = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearAutoNodesButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAutoNodes();
-    (*a_pData)->m_bUnk104 = TFALSE;
+    (*a_pData)->m_bBuildAll = TFALSE;
 }
 
 void AAINetworkCreationState::OnSnapToGridButton(ADebugButton *a_pButton, CallbackData *a_pData)
@@ -564,7 +564,7 @@ void AAINetworkCreationState::OnAutoBuiltButton(ADebugButton *a_pButton, Callbac
 void AAINetworkCreationState::OnAutoPlaceNodesButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->AutoPlaceNodes();
-    (*a_pData)->m_bUnk104 = TTRUE;
+    (*a_pData)->m_bBuildAll = TTRUE;
 }
 
 void AAINetworkCreationState::OnWalkableLinkButton(ADebugButton *a_pButton, CallbackData *a_pData)
@@ -680,7 +680,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
     TFLOAT fDistance = 100.0f;
     ACollisionHitList oHits;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
-    if (pHit && pHit->m_iUnk3C == 0) {
+    if (pHit && pHit->m_iOwnerKind == 0) {
         a_rOut = vStart + vDirection * fDistance;
         if (m_bSnapToGrid)
             SnapToGrid(a_rOut);
@@ -731,7 +731,7 @@ void AAINetworkCreationState::OnPointerButtonDown(TINT a_iButton)
             AAINode *pNode = AAINetwork::GetSingleton()->CreateNode();
             pNode->m_vPosition = vPosition;
             AAINodeHash::GetSingleton()->Hash(pNode);
-            m_bUnk104 = TTRUE;
+            m_bBuildAll = TTRUE;
         }
         break;
     }
@@ -791,7 +791,7 @@ void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
                 !m_pSelectedNode->GetLinkTo(m_pHoverNode) && m_pHoverNode != m_pSelectedNode) {
                 AAILink *pLink = AAINetwork::GetSingleton()->CreateLink(m_pSelectedNode, m_pHoverNode);
                 pLink->SetFlag(2);
-                m_bUnk104 = TTRUE;
+                m_bBuildAll = TTRUE;
             }
             break;
         }

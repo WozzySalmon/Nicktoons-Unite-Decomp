@@ -60,7 +60,7 @@ void AGhostRatSchedule::DeinitialiseClass() {}
 TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
 {
     TFLOAT fZero = 0.0f;
-    m_pUnk18->m_fUnkC = fZero;
+    m_pManager->m_fUnkC = fZero;
     switch (a_iUnk) {
     case 0x6C: {
         TVector4 oDir = ((ANTCharEntity *)m_pUnk0C)->GetFacing();
@@ -68,10 +68,10 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
         oDir.y = fZero;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
-        return !((AAINavigator *)m_pUnk24)->BuildPath(oTarget, 0, 0.01f, 0);
+        return !((AAINavigator *)m_pNavigator)->BuildPath(oTarget, 0, 0.01f, 0);
     }
     case 0x6D:
-        return !((AAINavigator *)m_pUnk24)->BuildPath(((AGhostRat *)GetRat())->m_pUnk400->m_vTranslation, 0,
+        return !((AAINavigator *)m_pNavigator)->BuildPath(((AGhostRat *)GetRat())->m_pUnk400->m_vTranslation, 0,
                                                         ((AGhostRat *)GetRat())->m_pUnk400->m_fUnk80, 0);
     case 0x6E:
         ((AGhostRat *)GetRat())->Disappear();
@@ -79,8 +79,8 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
     case 0x6F: {
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
         ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
-        return !((AAINavigator *)m_pUnk24)
-                    ->BuildPath(((AAIBehaviour *)m_pUnk20)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
+        return !((AAINavigator *)m_pNavigator)
+                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
     }
     case 0x0F: {
         m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pUnk80195B40->m_fUnk1C, g_pUnk80195B40->m_fUnk20);
@@ -99,8 +99,8 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x6F:
         m_fUnk5C -= a_fDeltaTime;
         if (m_fUnk5C <= 0.0f) {
-            if (((AAINavigator *)m_pUnk24)
-                    ->BuildPath(((AAIBehaviour *)m_pUnk20)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
+            if (((AAINavigator *)m_pNavigator)
+                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
                 OnTaskFinished(0x6F, TFALSE);
             else
                 m_fUnk5C = g_pUnk80195B40->m_fUnk10;
@@ -114,7 +114,7 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, TFALSE);
         return;
     case 0x0F:
-        if (m_pUnk18->GetTaskTimeLimit() == 0.0f) {
+        if (m_pManager->GetTaskTimeLimit() == 0.0f) {
             m_fUnk58 -= a_fDeltaTime;
             if (m_fUnk58 > 0.0f)
                 return;

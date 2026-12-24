@@ -34,19 +34,19 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
     m_pUnk5C->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
     m_pUnk5C->SetText(a_wszText);
-    m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk5C);
+    m_pUnk58->m_pContent->AddChildTail(m_pUnk5C);
     AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pUnk4C->m_pInputMap);
 
     if (m_iUnk50 == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
         m_pUnk60 = new AButtonHint(a_iUnk2, pName, 1.0f);
         m_pUnk60->UpdateIcon();
-        m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk60);
+        m_pUnk58->m_pContent->AddChildTail(m_pUnk60);
 
         pName = T2Locale::ms_pSingleton->GetString(0x157);
         m_pUnk64 = new AButtonHint(a_iUnk1, pName, 1.0f);
         m_pUnk64->UpdateIcon();
-        m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk64);
+        m_pUnk58->m_pContent->AddChildTail(m_pUnk64);
     }
 
     switch (m_iUnk50) {

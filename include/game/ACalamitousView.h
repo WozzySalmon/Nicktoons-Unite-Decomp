@@ -15,7 +15,7 @@ public:
     void PlayTurretDestroyed() __asm__("PlayTurretDestroyed__11ACalamitous");
 
     TUINT8 m_aUnkD0[0x41C - 0xD0];   // 0xD0..0x41B
-    TINT m_iUnk41C;                  // 0x41C: the current attack index
+    TINT m_iCharacter;                  // 0x41C: the current attack index
     TUINT8 m_aUnk420[0x850 - 0x420]; // 0x420..0x84F
     void *m_pUnk850;                 // 0x850
     TUINT8 m_aUnk854[0x4];           // 0x854..0x857

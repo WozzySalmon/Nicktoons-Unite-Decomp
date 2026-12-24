@@ -76,9 +76,9 @@ void AInGamePauseScreen::Open()
 
     m_pUnk124 = new AHudPlayerIconRow(AHudData::ms_pSingleton->m_pUnk38->m_fSpacing);
     m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
-    m_pMenu->m_pUnkC->AddChildTail(m_pUnk124);
+    m_pMenu->m_pHighlightBar->AddChildTail(m_pUnk124);
     TFLOAT fWidth, fHeight;
-    m_pMenu->m_pUnkC->GetDimensions(fWidth, fHeight);
+    m_pMenu->m_pHighlightBar->GetDimensions(fWidth, fHeight);
     m_pUnk124->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pUnk38->m_fUnk28, 0.0f);
 
     SetMenuMusic(1);

@@ -58,9 +58,9 @@ TDEFINE_CLASS(AAIBehaviour, ANTEntityComponent, 0x10000, 16);
 // the bodies are first compiled).
 inline void AAIBehaviour::OnScheduleStarted(TINT a_iUnk) {}
 
-inline void AAIBehaviour::SetPathNode(ANTWorldEntity *a_pEntity) { m_pUnkC8 = a_pEntity; }
+inline void AAIBehaviour::SetPathNode(ANTWorldEntity *a_pEntity) { m_pNextEscortTarget = a_pEntity; }
 
-inline ANTWorldEntity *AAIBehaviour::GetPathNode() { return m_pUnkC8; }
+inline ANTWorldEntity *AAIBehaviour::GetPathNode() { return m_pNextEscortTarget; }
 
 inline TFLOAT AAIBehaviour::GetSightRange() { return 5.0f; }
 
@@ -85,7 +85,7 @@ inline AAIEnemyNode *AAIBehaviour::ChooseEnemy() { return (AAIEnemyNode *)FindBe
 inline TBOOL AAIBehaviour::NeedsNewEnemy()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_pUnk24.IsEmpty())
+    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -95,15 +95,15 @@ inline TBOOL AAIBehaviour::NeedsNewEnemy()
 typedef T2SortedList<AAIEnemyNode, T2DList<AAIEnemyNode>, AAIBehaviourEnemy::SortResults> AAIBehaviourEnemyList;
 
 AAIBehaviour::AAIBehaviour()
-    : m_fUnk18(0.0f), m_fUnkC0(0.0f), m_pUnkC4(TNULL), m_pUnkC8(TNULL), m_fUnkCC(2.0f), m_fUnkD0(6.0f),
+    : m_fUnk18(0.0f), m_fUnkC0(0.0f), m_pUnkC4(TNULL), m_pNextEscortTarget(TNULL), m_fUnkCC(2.0f), m_fUnkD0(6.0f),
       m_iUnkD4(-1), m_fAttackedTimer(0.0f), m_fUnkDC(0.0f)
 {
 }
 
 AAIBehaviour::~AAIBehaviour()
 {
-    while (m_pUnk24.IsEmpty() == 0) {
-        AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
+    while (m_oEnemies.IsEmpty() == 0) {
+        AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_oEnemies.Back();
         pEnemy->Remove();
         m_oEnemyPool.Delete(pEnemy);
     }
@@ -207,7 +207,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
                 vDir *= *a_pfDistance;
                 return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
             }
-            if (m_pUnk24.IsEmpty() == 0)
+            if (m_oEnemies.IsEmpty() == 0)
                 return ((ANTWorldEntity *)pPlayer)->GetTranslation() + vDir * GetCombatFollowDistance();
             return ((ANTWorldEntity *)pPlayer)->GetTranslation() + vDir * GetFollowDistance();
         }
@@ -221,7 +221,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
 TBOOL AAIBehaviour::GetPositionBesideEnemy(TVector4 *a_pOut)
 {
     TVector4 vOffset;
-    if (m_pUnk24.IsEmpty() != 0)
+    if (m_oEnemies.IsEmpty() != 0)
         return TFALSE;
     ANTWorldEntity *pTarget = (ANTWorldEntity *)GetSelectedEnemy();
     if (pTarget == TNULL)
@@ -247,7 +247,7 @@ TBOOL AAIBehaviour::GetAttackRange(TFLOAT *a_pfMin, TFLOAT *a_pfMax)
 
 TBOOL AAIBehaviour::GetEnemyPosition(TVector4 *a_pOut)
 {
-    if (!m_pUnk24.IsEmpty() && GetSelectedEnemy() != TNULL) {
+    if (!m_oEnemies.IsEmpty() && GetSelectedEnemy() != TNULL) {
         *a_pOut = ((ANTWorldEntity *)GetSelectedEnemy())->m_vTranslation;
         return TTRUE;
     }
@@ -320,8 +320,8 @@ TINT AAIBehaviour::IsTargetValid(ANTCharEntity *a_pEntity) { return 0; }
 
 TBOOL AAIBehaviour::IsInEnemyList(ANTWorldEntity *a_pEntity)
 {
-    T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
-    T2DList<AAIEnemyNode>::Iterator itEnd = m_pUnk24.End();
+    T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
+    T2DList<AAIEnemyNode>::Iterator itEnd = m_oEnemies.End();
     for (; it != itEnd; ++it) {
         if (((AAIBehaviourEnemy *)(AAIEnemyNode *)it)->m_pEnemy == a_pEntity)
             return TTRUE;
@@ -332,8 +332,8 @@ TBOOL AAIBehaviour::IsInEnemyList(ANTWorldEntity *a_pEntity)
 void AAIBehaviour::AddEnemy(ANTWorldEntity *a_pEntity)
 {
     AAIBehaviourEnemy *pEnemy = TNULL;
-    if (m_pUnk24.Size() == 5) {
-        pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
+    if (m_oEnemies.Size() == 5) {
+        pEnemy = (AAIBehaviourEnemy *)m_oEnemies.Back();
         pEnemy->Remove();
     } else {
         pEnemy = m_oEnemyPool.New<AAIBehaviourEnemy>();
@@ -343,7 +343,7 @@ void AAIBehaviour::AddEnemy(ANTWorldEntity *a_pEntity)
     pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, a_pEntity->m_vTranslation);
     pEnemy->m_fThreatRating = 0.0f;
 
-    ((AAIBehaviourEnemyList &)m_pUnk24).Push((AAIEnemyNode *)pEnemy);
+    ((AAIBehaviourEnemyList &)m_oEnemies).Push((AAIEnemyNode *)pEnemy);
 }
 
 TBOOL AAIBehaviour::StepAside(const TVector4 &a_rDirection, TFLOAT a_fRadius)
@@ -351,7 +351,7 @@ TBOOL AAIBehaviour::StepAside(const TVector4 &a_rDirection, TFLOAT a_fRadius)
     if (m_iUnk10 == 0 || m_oFlags20.IsSet(1))
         return TFALSE;
     AAISchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();
-    if (pSchedule->m_iUnk1C != 0 && !pSchedule->CanScheduleInterrupt(3))
+    if (pSchedule->m_iRunning != 0 && !pSchedule->CanScheduleInterrupt(3))
         return TFALSE;
     m_oFlags20.Set(1, TTRUE);
     AAINavigator *pNavigator = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAINavigator>();
@@ -397,7 +397,7 @@ void AAIBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 
 
 void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
 {
-    T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
+    T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TVector4 vEye = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     vEye.y -= ((ANTWorldEntity *)m_pUnk0C)->GetHalfSize()->y;
@@ -406,7 +406,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
     TVector4 vTarget;
     AAIEnemyList oSorted;
 
-    while (it != m_pUnk24.End()) {
+    while (it != m_oEnemies.End()) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)(AAIEnemyNode *)it;
         ++it;
         if (pEnemy->m_pEnemy->IsDead() != 0 || pEnemy->m_pEnemy->IsVisible() == 0 ||
@@ -423,7 +423,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
         TFLOAT fRange = vDir.Magnitude();
         vDir.Divide(fRange);
         ACollisionObject *pHit = pWorld->CollideRaySolidFast(vEye, vDir, fRange, pIgnore, GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
-        if (fRange > GetSightRange() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
+        if (fRange > GetSightRange() || (pHit != TNULL && pHit->m_pOwner != pEnemy->m_pEnemy)) {
             pEnemy->m_fLostTime += a_fDeltaTime;
             if (pEnemy->m_fLostTime > 10.0f) {
                 pEnemy->Remove();
@@ -460,14 +460,14 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
     }
 
     while (!oSorted.IsEmpty())
-        ((AAIBehaviourEnemyList &)m_pUnk24).Push(oSorted.PopBack());
+        ((AAIBehaviourEnemyList &)m_oEnemies).Push(oSorted.PopBack());
 
     m_oFlags20.SetBit(0, TFALSE);
-    for (it = m_pUnk24.Begin(); it != m_pUnk24.End(); ++it) {
+    for (it = m_oEnemies.Begin(); it != m_oEnemies.End(); ++it) {
         if (((AAIBehaviourEnemy *)(AAIEnemyNode *)it)->m_fLostTime <= 20.0f)
             m_oFlags20.Set(0, TTRUE);
     }
-    m_oFlags1C.SetBit(5, !m_pUnk24.IsEmpty());
+    m_oFlags1C.SetBit(5, !m_oEnemies.IsEmpty());
     if (NeedsNewEnemy())
         SetSelectedEnemy(ChooseEnemy());
 }
@@ -486,8 +486,8 @@ T2GenericDList::Node *AAIBehaviour::FindBestEnemy()
 {
     TFLOAT fMin = lbl_801984EC;
     AAIEnemyNode *pBest = TNULL;
-    T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
-    T2DList<AAIEnemyNode>::Iterator itEnd = m_pUnk24.End();
+    T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
+    T2DList<AAIEnemyNode>::Iterator itEnd = m_oEnemies.End();
     for (; it != itEnd; ++it) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                             ((AAIBehaviourEnemy *)(AAIEnemyNode *)it)->m_pEnemy->m_vTranslation);
@@ -520,21 +520,21 @@ TBOOL AAIBehaviour::IsInAttackRange(TINT a_iUnk, TFLOAT a_fDistSq)
 
 TVector4 AAIBehaviour::GetPathNodePosition()
 {
-    if (m_pUnkC8 == TNULL)
+    if (m_pNextEscortTarget == TNULL)
         return TVector4::VEC_ZERO;
-    return m_pUnkC8->m_vTranslation;
+    return m_pNextEscortTarget->m_vTranslation;
 }
 
 void AAIBehaviour::AdvancePathNode()
 {
-    if (m_pUnkC8 != TNULL)
-        m_pUnkC8 = static_cast<AEscortWaypointView *>(m_pUnkC8)->m_pUnkD8;
+    if (m_pNextEscortTarget != TNULL)
+        m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkD8;
 }
 
 void AAIBehaviour::ResetComponent()
 {
-    while (m_pUnk24.IsEmpty() == 0) {
-        AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
+    while (m_oEnemies.IsEmpty() == 0) {
+        AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_oEnemies.Back();
         pEnemy->Remove();
         m_oEnemyPool.Delete(pEnemy);
     }
@@ -564,7 +564,7 @@ void AAIBehaviour::GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_r
 
 TBOOL AAIBehaviour::GetPositionNearEnemy(TVector4 *a_pOut)
 {
-    if (m_pUnk24.IsEmpty() == TFALSE) {
+    if (m_oEnemies.IsEmpty() == TFALSE) {
         ANTWorldEntity *pTarget = (ANTWorldEntity *)GetSelectedEnemy();
         if (pTarget != TNULL) {
             TVector4 *pSize = pTarget->GetHalfSize();

@@ -26,8 +26,8 @@ public:
     static TFLOAT UnkStripped() TSTRIPPED;   // stand-in for the original's -1.0f
     const TCHAR *UnkStripped2() TSTRIPPED; // stand-in for the original's ""
 
-    TINT m_iUnk4C0;         // 0x4C0: effect state, 0 or 1
-    TINT m_iUnk4C4;         // 0x4C4: index of the "c_spine" bone
+    TINT m_iEffectState;         // 0x4C0: effect state, 0 or 1
+    TINT m_iSpineBone;         // 0x4C4: index of the "c_spine" bone
     TUINT8 m_aUnk4C8[0x8]; // 0x4C8..0x4CF: unused here, TClass size is 0x4D0
 };
 

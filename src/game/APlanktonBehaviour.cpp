@@ -113,7 +113,7 @@ AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
     TFLOAT fBest = -1.0f;
     TFLOAT fAlternate = fBest;
 
-    for (T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+    for (T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
         ANTCharEntity *pEntity = it->m_pUnk08;
         if (pEntity->IsDead())
             continue;

@@ -36,9 +36,9 @@ void ACalamitousBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->SetState(0xAA, -1.0f);
     ACalamitousView *pEntity = (ACalamitousView *)((TUINT8 *)m_pUnk0C - 0x10);
     if (pEntity->m_fUnk858 == 0.0f) {
-        TINT iMask = 1 << pEntity->m_iUnk41C;
+        TINT iMask = 1 << pEntity->m_iCharacter;
         TBOOL bUsed = TTRUE;
-        if (!(m_oUnk124.m_Values[0] & iMask))
+        if (!(m_oUsedAttacks.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE) {
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA5);
@@ -90,11 +90,11 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
     if (pChar->m_iUnk180 + pChar->m_iUnk294 > 0)
         return;
 
-    if (m_oUnk124.IsBitSet(pEntity->m_iUnk41C))
+    if (m_oUsedAttacks.IsBitSet(pEntity->m_iCharacter))
         return;
-    m_oUnk124.SetBit(pEntity->m_iUnk41C, TTRUE);
+    m_oUsedAttacks.SetBit(pEntity->m_iCharacter, TTRUE);
     TINT iIndex = -1;
-    switch (pEntity->m_iUnk41C) {
+    switch (pEntity->m_iCharacter) {
     case 0:
         iIndex = 3;
         break;
@@ -115,7 +115,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
     }
 
     iIndex = -1;
-    switch (pEntity->m_iUnk41C) {
+    switch (pEntity->m_iCharacter) {
     case 0:
         iIndex = 3;
         break;
@@ -152,27 +152,27 @@ TINT ACalamitousBehaviour::PickNextCharacter()
 {
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pUnk0C - 0x10);
     TINT iTries = 0;
-    TINT iCandidate = pEntity->m_iUnk41C;
+    TINT iCandidate = pEntity->m_iCharacter;
 
     // Pick a random attack other than the current one that hasn't been used
     // yet (up to 10 tries for used ones).
-    while (iCandidate == pEntity->m_iUnk41C || (m_oUnk124.IsBitSet(iCandidate) && iTries <= 9)) {
+    while (iCandidate == pEntity->m_iCharacter || (m_oUsedAttacks.IsBitSet(iCandidate) && iTries <= 9)) {
         iTries++;
         iCandidate = ARandom::GetSingleton()->m_oRandom.GetInt(4);
     }
     // Otherwise take the first unused one.
-    if (iCandidate == pEntity->m_iUnk41C || m_oUnk124.IsBitSet(iCandidate)) {
+    if (iCandidate == pEntity->m_iCharacter || m_oUsedAttacks.IsBitSet(iCandidate)) {
         for (TINT i = 0; i < 4; i++) {
             iCandidate = i;
-            if (i == pEntity->m_iUnk41C)
+            if (i == pEntity->m_iCharacter)
                 continue;
-            if (!m_oUnk124.IsBitSet(i))
+            if (!m_oUsedAttacks.IsBitSet(i))
                 break;
         }
     }
     // All used: keep the current one.
-    if (m_oUnk124.IsBitSet(iCandidate))
-        iCandidate = pEntity->m_iUnk41C;
+    if (m_oUsedAttacks.IsBitSet(iCandidate))
+        iCandidate = pEntity->m_iCharacter;
     return iCandidate;
 }
 
@@ -183,7 +183,7 @@ TINT ACalamitousBehaviour::CountUnusedCharacters()
     for (i = 0, iUnused = 0; i < 4; i++) {
         TINT iMask = 1 << i;
         TBOOL bUsed = TTRUE;
-        if (!(m_oUnk124.m_Values[0] & iMask))
+        if (!(m_oUsedAttacks.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE)
             iUnused++;

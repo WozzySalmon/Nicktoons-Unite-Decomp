@@ -100,7 +100,7 @@ AFleabotBoss::AFleabotBoss()
         ANTCharEntity *pChar = this;
         pChar->m_fUnk158 = 2.0f;
         pChar->m_fUnk15C = 2.0f;
-        pChar->m_iUnk17C = g_pUnk80195B1C->m_piUnk0[3];
+        pChar->m_iUnk17C = g_pUnk80195B1C->m_piHealth[3];
         m_iUnk180 = pChar->m_iUnk17C;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
@@ -114,9 +114,9 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk424 = oModel->GetBone(TString8("ch_main_locator", TNULL));
     }
-    m_oUnk530.Init(g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f, TVector4::VEC_ZERO);
+    m_oUnk530.Init(g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
     m_oUnk530.SetAlpha(1.0f);
-    m_pUnk3B4 = new ADizzyStars(pChar, -0.4f);
+    m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
     m_pUnk510 = TNULL;
     SetPhase(0);
     m_iUnk414 = 0;
@@ -141,8 +141,8 @@ AFleabotBoss::AFleabotBoss()
 
 AFleabotBoss::~AFleabotBoss()
 {
-    if (m_pUnk3B4 != TNULL)
-        delete m_pUnk3B4;
+    if (m_pDizzyStars != TNULL)
+        delete m_pDizzyStars;
 
     if (m_oUnk5A0) {
         AModelInstance *pModel = m_oUnk5A0.Get();
@@ -231,8 +231,8 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 
     if (IsDead() && GetState() != 0x83) {
         OnDeath();
-        if (m_pUnk3B4->m_iUnk18 != 0)
-            m_pUnk3B4->Stop();
+        if (m_pDizzyStars->m_iShown != 0)
+            m_pDizzyStars->Stop();
         FindComponent<AFleabotBossSchedule>()->StartSchedule(0x10);
     }
 
@@ -279,14 +279,14 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 
     if (GetState() == 0x61) {
         // Jumping up: once above the tuning height, come down.
-        if (m_vTranslation.y < -g_pUnk80195B1C->m_pUnkC->m_fUnk54) {
+        if (m_vTranslation.y < -g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour) {
             SetState(0x62, -1.0f);
             m_fUnk444 = g_pUnk80195B1C->m_pUnkC->m_fUnk50;
         }
     } else if (GetState() == 0x62) {
         if (m_fUnk444 < 0.0f) {
             TVector4 vPosition = m_vTranslation;
-            vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
+            vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour;
             SetPosition(vPosition);
         } else if (m_oComponents.GetMotor()->IsOnGround() || m_oComponents.GetMotor()->m_iUnk80 == 2) {
             // Landed: stomp.
@@ -475,7 +475,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
         oShake.RotateX2(-TMath::Abs(fAngle) * g_pUnk80195B1C->m_pUnkC->m_fUnk94);
         oShake.RotateY2(fAngle * g_pUnk80195B1C->m_pUnkC->m_fUnk90);
         oShake.RotateZ2(fAngle);
-        ACameraController::ms_pSingleton->m_pUnk164->Unk7F01F8B4(oShake);
+        ACameraController::ms_pSingleton->m_pCamera->Unk7F01F8B4(oShake);
         m_fUnk44C += a_fDeltaTime;
     } else {
         m_iUnk414 = 0;
@@ -590,10 +590,10 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
         TFLOAT fSpeed;
-        if (vVelocity.Magnitude() > g_pUnk80195B1C->m_pUnk8->m_afUnk10[0])
+        if (vVelocity.Magnitude() > g_pUnk80195B1C->m_pUnk8->m_afFistScaleSpeeds[0])
             fSpeed = vVelocity.Magnitude();
         else
-            fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
+            fSpeed = g_pUnk80195B1C->m_pUnk8->m_afFistScaleSpeeds[0];
         vVelocity.Normalise();
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
@@ -715,7 +715,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         AEntityComponentList &rComponents = pChar->m_oComponents;
         TVector4 vPosition = GetWantedPosition();
         rComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
-        vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
+        vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = 50.0f;
@@ -731,7 +731,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
             m_pAnimD0->PlayAnimation(lbl_801970D8);
         ANTCharEntity *pChar = this;
         m_oComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
-        m_iUnk3BC = -1;
+        m_iLastAttack = -1;
         pChar->m_iUnk280 = 0;
         break;
     }

@@ -162,7 +162,7 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 // the hook it leaves in the transform object.
 AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk)
     : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pModel),
-      m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
+      m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
       m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk60(0.0f, 0.0f, 0.0f, 1.0f),
       m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
 {
@@ -176,7 +176,7 @@ AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTrans
     m_uiUnk14 |= 1;
     m_fUnkB4 = 0.0f;
     SetVisible(a_iUnk);
-    m_pUnk90 = &m_vUnk20;
+    m_pUnk90 = &m_vScale;
     m_pUnk94 = this;
     TModelInstance *pInstance = m_pUnk04->m_pModelInstance;
     pInstance->m_fnCustomRenderCb = (TModelInstance::t_CustomRenderCB)RenderModelCallback;
@@ -333,7 +333,7 @@ TINT AModelInstance::GetBone(const TString8 &a_rName)
 void AModelInstance::GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     ((TModelSceneObject *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
-    a_rMatrix.GetTranslation().Multiply(m_vUnk20);
+    a_rMatrix.GetTranslation().Multiply(m_vScale);
 }
 
 // The bone's transform in the world: the model's own matrix times the
@@ -342,7 +342,7 @@ void AModelInstance::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     TMatrix44 mBone;
     ((TModelSceneObject *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
-    mBone.GetTranslation().Multiply(m_vUnk20);
+    mBone.GetTranslation().Multiply(m_vScale);
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
     a_rMatrix.Multiply(mBone);
 }

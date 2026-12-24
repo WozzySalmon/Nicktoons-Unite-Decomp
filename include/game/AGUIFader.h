@@ -44,32 +44,32 @@ public:
     void SetPulseLimits(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC);
     void SetPulsing(TINT a_iUnk);
 
-    TINT m_iUnk4C;             // 0x4C: the colour animation is running
-    TINT m_iUnk50;             // 0x50: it loops
-    TFLOAT m_fUnk54;           // 0x54: its speed
-    TUINT32 m_uiUnk58;         // 0x58: the colour now
-    TUINT32 m_uiUnk5C;         // 0x5C: the base colour
+    TINT m_iColourRunning;             // 0x4C: the colour animation is running
+    TINT m_iColourLoops;             // 0x50: it loops
+    TFLOAT m_fColourSpeed;           // 0x54: its speed
+    TUINT32 m_uiColourNow;         // 0x58: the colour now
+    TUINT32 m_uiBaseColour;         // 0x5C: the base colour
     TUINT32 m_uiUnk60;         // 0x60
     TFLOAT m_fUnk64;           // 0x64
     TFLOAT m_fUnk68;           // 0x68
     TINT m_iUnk6C;             // 0x6C
-    TINT m_iUnk70;             // 0x70: 1 when the alpha is faded as well
+    TINT m_iFadesAlpha;             // 0x70: 1 when the alpha is faded as well
     TFLOAT m_fUnk74;           // 0x74
-    TINT m_iUnk78;             // 0x78: the alpha animation is running
+    TINT m_iAlphaRunning;             // 0x78: the alpha animation is running
     TFLOAT m_fUnk7C;           // 0x7C
-    TFLOAT m_fUnk80;           // 0x80: its speed
+    TFLOAT m_fAlphaSpeed;           // 0x80: its speed
     TFLOAT m_fUnk84;           // 0x84
-    TINT m_iUnk88;             // 0x88: 1 fades down
+    TINT m_iFadesDown;             // 0x88: 1 fades down
     TFLOAT m_fUnk8C;           // 0x8C
     TINT m_iUnk90;             // 0x90
-    TINT m_iUnk94;             // 0x94: the second animation is running
+    TINT m_iPulsing;             // 0x94: the second animation is running
     TINT m_iUnk98;             // 0x98
     TFLOAT m_fUnk9C;           // 0x9C
     TFLOAT m_fUnkA0;           // 0xA0
     TFLOAT m_fUnkA4;           // 0xA4
     TFLOAT m_fUnkA8;           // 0xA8
     TFLOAT m_fUnkAC;           // 0xAC
-    AGUIFader *m_pUnkB0;    // 0xB0: the owner
+    AGUIFader *m_pOwner;    // 0xB0: the owner
 };
 
 // The counter at the end of two HUD elements (AHudCountIcon at 0xCC,
@@ -104,15 +104,15 @@ public:
     // Starts (1) or stops the front-end sound this element plays.
     void SetSound(TINT a_iOn);
 
-    AGUIFadingText *m_pUnkB4; // 0xB4: the name
-    T2GUIRectangle *m_pUnkB8; // 0xB8: a frame around the name and the rest
-    AGUIFadingPicture *m_pUnkBC; // 0xBC: the character picture
-    T2GUIRectangle *m_pUnkC0; // 0xC0: a frame after the picture
-    T2GUIRectangle *m_pUnkC4; // 0xC4: a frame after the counter
-    AGUIFadingText *m_pUnkC8; // 0xC8: the counter
-    AGUIFadingPicture *m_pUnkCC; // 0xCC: the token picture
-    AGUIFadingPicture *m_pUnkD0; // 0xD0: the star picture
-    T2GUIRectangle *m_pUnkD4; // 0xD4: a frame after the star
+    AGUIFadingText *m_pName; // 0xB4: the name
+    T2GUIRectangle *m_pFrame; // 0xB8: a frame around the name and the rest
+    AGUIFadingPicture *m_pCharacter; // 0xBC: the character picture
+    T2GUIRectangle *m_pFrameAfterCharacter; // 0xC0: a frame after the picture
+    T2GUIRectangle *m_pFrameAfterCounter; // 0xC4: a frame after the counter
+    AGUIFadingText *m_pCounter; // 0xC8: the counter
+    AGUIFadingPicture *m_pToken; // 0xCC: the token picture
+    AGUIFadingPicture *m_pStar; // 0xD0: the star picture
+    T2GUIRectangle *m_pFrameAfterStar; // 0xD4: a frame after the star
     APlayerEntity *m_pPlayer;  // 0xD8
     TUnk7F20E668Counter m_oCounter; // 0xDC
 };

@@ -104,9 +104,9 @@ ASandy::ASandy(const TCHAR *a_szName)
     TUINT32 uiColour = ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk2C * 255.0f) << 24) |
                        ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk30 * 255.0f) << 16) |
                        ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk34 * 255.0f) << 8) | 0xFF;
-    pHud->m_pUnk20->m_uiUnk5C = uiColour;
-    pHud->m_pUnk20->m_uiUnk58 = uiColour;
-    m_pHudElement->m_pUnk20->m_fUnk54 = AHudData::ms_pSingleton->m_pUnk20->m_fUnk28;
+    pHud->m_pUnk20->m_uiBaseColour = uiColour;
+    pHud->m_pUnk20->m_uiColourNow = uiColour;
+    m_pHudElement->m_pUnk20->m_fColourSpeed = AHudData::ms_pSingleton->m_pUnk20->m_fUnk28;
 
     m_pUnk300 = new ADizzyStars(this, -0.6f);
     m_strUnk8 = "sandy";
@@ -279,7 +279,7 @@ void ASandy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 
 void ASandy::OnDeath()
 {
-    if (m_pUnk300->m_iUnk18 == 0)
+    if (m_pUnk300->m_iShown == 0)
         m_pUnk300->Start();
     AFriendEntity::OnDeath();
     ((ANickToonsWorldState *)AWorldStateView::ms_pSingleton)->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());

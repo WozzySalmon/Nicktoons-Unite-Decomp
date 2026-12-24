@@ -47,7 +47,7 @@ void APropSprinkler::SetMatrix(const TMatrix44 &a_rcTransform)
     AWorldPropAnimated::SetMatrix(a_rcTransform);
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vUnk10 = vPos;
+    m_pUnk20->m_vCentre = vPos;
 }
 
 void APropSprinkler::SetPosition(const TVector4 &a_rcPosition)
@@ -56,7 +56,7 @@ void APropSprinkler::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vUnk10 = vPos;
+    m_pUnk20->m_vCentre = vPos;
 }
 
 void APropSprinkler::Tick(TFLOAT a_fDeltaTime)
@@ -67,7 +67,7 @@ void APropSprinkler::Tick(TFLOAT a_fDeltaTime)
 
 void APropSprinkler::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     AWorldPropAnimated::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }

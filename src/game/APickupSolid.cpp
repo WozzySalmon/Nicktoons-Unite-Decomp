@@ -97,7 +97,7 @@ void APickupSolid::StartBlink()
     TUnk8019599CEntry *pUnk2C = AGameplayData::ms_pSingleton->m_pUnk2C;
     TINT iUnk184 = 1;
     m_iUnk184 = iUnk184;
-    TFLOAT fUnk08 = pUnk2C->m_fUnk08;
+    TFLOAT fUnk08 = pUnk2C->m_fTimmyHealth;
     m_fUnk18C = fUnk08;
     m_fUnk190 = fUnk08;
     m_iUnk198 = pUnk2C->m_iUnk0C;

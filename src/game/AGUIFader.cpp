@@ -59,32 +59,32 @@
 
 AGUIFader::AGUIFader()
 {
-    m_iUnk4C = 0;
-    m_iUnk50 = 0;
-    m_fUnk54 = 1.0f;
-    m_uiUnk58 = 0xFF;
-    m_uiUnk5C = 0xFF;
+    m_iColourRunning = 0;
+    m_iColourLoops = 0;
+    m_fColourSpeed = 1.0f;
+    m_uiColourNow = 0xFF;
+    m_uiBaseColour = 0xFF;
     m_uiUnk60 = -1;
     m_fUnk64 = 0.0f;
     m_fUnk68 = 0.0f;
     m_iUnk6C = 0;
-    m_iUnk70 = 0;
+    m_iFadesAlpha = 0;
     m_fUnk74 = 0.0f;
-    m_iUnk78 = 0;
+    m_iAlphaRunning = 0;
     m_fUnk7C = 0.0f;
-    m_fUnk80 = 1.0f;
+    m_fAlphaSpeed = 1.0f;
     m_fUnk84 = 0.0f;
-    m_iUnk88 = 1;
+    m_iFadesDown = 1;
     m_fUnk8C = 1.0f;
     m_iUnk90 = 1;
-    m_iUnk94 = 0;
+    m_iPulsing = 0;
     m_iUnk98 = 0;
     m_fUnk9C = 1.0f;
     m_fUnkA0 = 1.0f;
     m_fUnkA4 = 1.0f;
     m_fUnkA8 = 0.0f;
     m_fUnkAC = 1.0f;
-    m_pUnkB0 = TNULL;
+    m_pOwner = TNULL;
 }
 
 AGUIFader::~AGUIFader()
@@ -94,7 +94,7 @@ AGUIFader::~AGUIFader()
 void AGUIFader::Tick(TFLOAT a_fDeltaTime)
 {
     T2GUIElement::Tick(a_fDeltaTime);
-    if (m_iUnk4C == 1) {
+    if (m_iColourRunning == 1) {
         if (m_iUnk6C == 1) {
             if (m_fUnk64 < m_fUnk68)
                 m_fUnk64 += a_fDeltaTime;
@@ -105,21 +105,21 @@ void AGUIFader::Tick(TFLOAT a_fDeltaTime)
         }
     }
     if (m_fUnk7C < 0.0f || (m_fUnk7C -= a_fDeltaTime, (m_fUnk7C < 0.0f))) {
-        if (m_iUnk78 == 1)
+        if (m_iAlphaRunning == 1)
             UpdateAlphaAnimation(a_fDeltaTime);
     }
-    if (m_iUnk94 == 1)
+    if (m_iPulsing == 1)
         UpdatePulse(a_fDeltaTime);
 }
 
 void AGUIFader::StartColourAnimation(TINT a_iActive, TINT a_iLoop)
 {
     TINT iLoop = 0;
-    m_iUnk4C = a_iActive;
-    m_uiUnk58 = m_uiUnk5C;
+    m_iColourRunning = a_iActive;
+    m_uiColourNow = m_uiBaseColour;
     if (a_iLoop != 0 && a_iActive != 0)
         iLoop = 1;
-    m_iUnk50 = iLoop;
+    m_iColourLoops = iLoop;
     if (a_iActive == 0) {
         m_iUnk6C = a_iActive;
         OnColourAnimationEnd();
@@ -128,12 +128,12 @@ void AGUIFader::StartColourAnimation(TINT a_iActive, TINT a_iLoop)
 
 void AGUIFader::StartColourAnimationFrom(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop)
 {
-    m_uiUnk58 = a_uiColour;
+    m_uiColourNow = a_uiColour;
     TINT iLoop = 0;
-    m_iUnk4C = a_iActive;
+    m_iColourRunning = a_iActive;
     if (a_iLoop != 0 && a_iActive != 0)
         iLoop = 1;
-    m_iUnk50 = iLoop;
+    m_iColourLoops = iLoop;
     if (a_iActive == 0) {
         m_iUnk6C = a_iActive;
         OnColourAnimationEnd();
@@ -143,28 +143,28 @@ void AGUIFader::StartColourAnimationFrom(TINT a_iActive, TUINT32 a_uiColour, TIN
 static inline void StartColourDelay(AGUIFader *pThis, TINT iSame)
 {
     pThis->m_iUnk6C = iSame;
-    pThis->m_uiUnk58 = pThis->m_uiUnk60;
+    pThis->m_uiColourNow = pThis->m_uiUnk60;
     pThis->m_fUnk64 = 0.0f;
 }
 
 void AGUIFader::UpdateColourAnimation(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiColour;
-    TINT iDone = BlendColour(GetBaseColour(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
+    TINT iDone = BlendColour(GetBaseColour(), m_uiColourNow, &uiColour, m_iFadesAlpha, a_fDeltaTime * m_fColourSpeed);
     SetBaseColour(uiColour);
     if (iDone == 1) {
-        if (IsSameColour(m_uiUnk60, m_uiUnk58, m_iUnk70) != 1) {
-            TINT iSame = IsSameColour(uiColour, m_uiUnk58, m_iUnk70);
+        if (IsSameColour(m_uiUnk60, m_uiColourNow, m_iFadesAlpha) != 1) {
+            TINT iSame = IsSameColour(uiColour, m_uiColourNow, m_iFadesAlpha);
             if (iSame == 1) {
                 StartColourDelay(this, iSame);
                 return;
             }
         }
-        if (m_iUnk50 == 0) {
-            m_iUnk4C = m_iUnk50;
+        if (m_iColourLoops == 0) {
+            m_iColourRunning = m_iColourLoops;
             OnColourAnimationEnd();
         }
-        m_uiUnk58 = m_uiUnk5C;
+        m_uiColourNow = m_uiBaseColour;
     }
 }
 
@@ -175,14 +175,14 @@ void AGUIFader::SetBaseColour(TUINT32 a_uiColour)
 
 void AGUIFader::OnColourAnimationEnd()
 {
-    if (m_pUnkB0)
-        m_pUnkB0->OnColourAnimationEnd();
+    if (m_pOwner)
+        m_pOwner->OnColourAnimationEnd();
 }
 
 void AGUIFader::SetAlphaAnimation(TINT a_iRunning, TINT a_iInstant, TINT a_iDown)
 {
-    m_iUnk78 = a_iRunning;
-    m_iUnk88 = a_iDown;
+    m_iAlphaRunning = a_iRunning;
+    m_iFadesDown = a_iDown;
     if (a_iInstant == 0) {
         m_fUnk7C = m_fUnk84;
         return;
@@ -199,12 +199,12 @@ void AGUIFader::UpdateAlphaAnimation(TFLOAT a_fDeltaTime)
 {
     TINT iRunning = 0;
     TFLOAT fAlpha = 0.0f;
-    if (m_iUnk88 == 1)
-        fAlpha = GetAnimatedAlpha() - a_fDeltaTime * m_fUnk80;
+    if (m_iFadesDown == 1)
+        fAlpha = GetAnimatedAlpha() - a_fDeltaTime * m_fAlphaSpeed;
     else
-        fAlpha = a_fDeltaTime * m_fUnk80 + GetAnimatedAlpha();
+        fAlpha = a_fDeltaTime * m_fAlphaSpeed + GetAnimatedAlpha();
     TMath::Clip(fAlpha, 0.0f, 1.0f);
-    if (m_iUnk88 == 1) {
+    if (m_iFadesDown == 1) {
         if (fAlpha >= m_fUnk74) {
             SetAnimatedAlpha(fAlpha);
             if (fAlpha >= m_fUnk74 && fAlpha != 0.0f)
@@ -215,7 +215,7 @@ void AGUIFader::UpdateAlphaAnimation(TFLOAT a_fDeltaTime)
         if (fAlpha <= m_fUnk74 && fAlpha != 1.0f)
             iRunning = 1;
     }
-    m_iUnk78 = iRunning;
+    m_iAlphaRunning = iRunning;
 }
 
 void AGUIFader::SetAnimatedAlpha(TFLOAT a_fAlpha)
@@ -248,7 +248,7 @@ void AGUIFader::UpdatePulse(TFLOAT a_fDeltaTime)
 
 void AGUIFader::StopPulse()
 {
-    m_iUnk94 = 0;
+    m_iPulsing = 0;
     m_iUnk90 = 1;
     m_fUnk8C = m_fUnkAC;
     SetPulseScale(m_fUnkAC);
@@ -286,7 +286,7 @@ void AGUIFader::SetPulseLimits(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
 
 void AGUIFader::SetPulsing(TINT a_iUnk)
 {
-    m_iUnk94 = a_iUnk;
+    m_iPulsing = a_iUnk;
     if (a_iUnk == 0)
         StopPulse();
 }

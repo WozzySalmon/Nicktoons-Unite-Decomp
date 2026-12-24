@@ -237,8 +237,8 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
         GetCentre(), *GetHalfSize(), vDirection, &fDistance, &vHit, 0.0f, &iHitCount,
         m_pUnk20, TNULL, 2, -1, 0x27);
-    if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1) {
-        TObject &rObject = *pHit->m_pUnk34;
+    if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1) {
+        TObject &rObject = *pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (rObject.IsA(&APropDoor::ms_oClass)) {
             m_iUnk198 = 2;
@@ -449,7 +449,7 @@ TUnk7F15039CGroup::TUnk7F15039CGroup() : m_iUnk1D4(0), m_iUnk1D8(0), m_iUnk1DC(0
 void APropPlatform::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20)
-        m_pUnk20->m_vUnk20 = a_rcColour;
+        m_pUnk20->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }

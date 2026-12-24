@@ -39,7 +39,7 @@ void AUnlockOptionScreen::Open()
     oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x106);
     oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x105);
     oEntry.m_fUnk20 = 450.0f;
-    oEntry.m_fUnk24 = pLook->m_fUnk40;
+    oEntry.m_fWidth = pLook->m_fUnk40;
     oEntry.m_fUnk28 = pLook->m_fUnk4C;
     oEntry.m_fUnk18 = pLook->m_fUnk44;
     oEntry.m_fUnk1C = pLook->m_fUnk48;

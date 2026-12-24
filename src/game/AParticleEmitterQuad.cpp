@@ -222,7 +222,7 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
                         a_pParticle->m_fUnk5C;
         AParticleManager *pManager = AParticleManager::ms_pSingleton;
         TVector4 v0, v1, v2, v3;
-        v0.Multiply(pManager->m_vUnkF0, fScale);
+        v0.Multiply(pManager->m_vCorners, fScale);
         v2.Multiply(pManager->m_vUnk110, fScale);
         v1.Multiply(pManager->m_vUnk100, fScale);
         v3.Multiply(pManager->m_vUnk120, fScale);

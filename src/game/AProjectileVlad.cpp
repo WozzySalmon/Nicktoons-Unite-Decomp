@@ -125,10 +125,10 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 0, -0x294, 0x27);
         if (pHit != TNULL) {
-            if ((!pHit->m_pUnk34->IsA(&AEnemy::ms_oClass) ||
-                 (pHit->m_pUnk34->IsA(&AEnemy::ms_oClass) &&
-                  AsCharEntity(*pHit->m_pUnk34).m_iUnk2B4 != 0)) &&
-                !pHit->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
+            if ((!pHit->m_pOwner->IsA(&AEnemy::ms_oClass) ||
+                 (pHit->m_pOwner->IsA(&AEnemy::ms_oClass) &&
+                  AsCharEntity(*pHit->m_pOwner).m_iUnk2B4 != 0)) &&
+                !pHit->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
                 StartImpactEffects(vStart + vDirection * fDistance);
                 m_iUnk44 = 2;
                 return;
@@ -303,7 +303,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
-            oModel->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
+            oModel->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
         m_pUnk48->SetVisible(1);
     }
@@ -315,7 +315,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
             m_aModel50[i]->m_uiUnk14 |= 0x10;
             m_aModel50[i]->SetVisible(1);
             m_aModel50[i]->SetPosition(a_rUnk10);
-            m_aModel50[i]->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
+            m_aModel50[i]->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
     }
     for (TINT i = 0; i < 2; ++i) {

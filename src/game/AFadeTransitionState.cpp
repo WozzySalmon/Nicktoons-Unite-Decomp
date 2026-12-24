@@ -14,8 +14,8 @@ TDEFINE_CLASS_NORUNTIME(AFadeTransitionState, ANTGameState, 0x10000, 1);
 
 AFadeTransitionState::AFadeTransitionState()
 {
-    m_iUnk58 = 0;
-    m_fUnk5C = 0.0f;
+    m_iStep = 0;
+    m_fStepTime = 0.0f;
 }
 
 AFadeTransitionState::~AFadeTransitionState() {}
@@ -32,38 +32,38 @@ public:
 TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TBOOL bDone = TFALSE;
-    m_fUnk5C = m_fUnk5C + a_fDeltaTime;
-    switch (m_iUnk58) {
+    m_fStepTime = m_fStepTime + a_fDeltaTime;
+    switch (m_iStep) {
     case 0:
         m_iUnk60 = 0;
         break;
     case 1:
         m_iUnk60 = 0;
-        SetFadeAlpha(m_fUnk5C * 1.4285715f);
-        if (m_fUnk5C >= 0.7f) {
+        SetFadeAlpha(m_fStepTime * 1.4285715f);
+        if (m_fStepTime >= 0.7f) {
             OnFadeOutDone();
-            m_iUnk58 = 2;
-            m_fUnk5C = 0.0f;
+            m_iStep = 2;
+            m_fStepTime = 0.0f;
             g_oTheApp.SetUnk78(0);
         }
         break;
     case 2:
         m_iUnk60 = 0;
-        m_fUnk5C = 0.0f;
+        m_fStepTime = 0.0f;
         g_oTheApp.SetUnk78(1);
         ((TUnk80195918World *)ALevelWorldView::ms_pSingleton)->Unk2(a_fDeltaTime);
         ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
-        m_iUnk58 = 3;
+        m_iStep = 3;
         break;
     case 3:
         if (m_iUnk60 == 0) {
             OnFadeInStart();
             m_iUnk60 = 1;
         }
-        SetFadeAlpha(1.0f - m_fUnk5C * 1.4285715f);
-        if (m_fUnk5C >= 0.7f) {
-            m_iUnk58 = 0;
-            m_fUnk5C = 0.0f;
+        SetFadeAlpha(1.0f - m_fStepTime * 1.4285715f);
+        if (m_fStepTime >= 0.7f) {
+            m_iStep = 0;
+            m_fStepTime = 0.0f;
             bDone = TTRUE;
         }
         break;
@@ -77,8 +77,8 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AFadeTransitionState::OnInsertion()
 {
-    m_iUnk58 = 1;
-    m_fUnk5C = 0.0f;
+    m_iStep = 1;
+    m_fStepTime = 0.0f;
     g_oTheApp.SetUnk78(1);
     AGameState::OnInsertion();
     AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);

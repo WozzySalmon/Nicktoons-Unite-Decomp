@@ -52,30 +52,30 @@ void AGhostPirateSchedule::DeinitialiseClass() {}
 
 TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
 {
-    (m_pUnk18)->m_fUnkC = 0.0f;
+    (m_pManager)->m_fUnkC = 0.0f;
 
     // The schedule is a component; its owner's AEnemy subobject is at -0x10.
     switch (a_iUnk) {
     case 0x56:
     case 0x5A:
-        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), a_iUnk);
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1), a_iUnk);
     case 0x58: {
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         AZombieMotorView *pMotor = static_cast<AZombieMotorView *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor));
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
-        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x58);
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1), 0x58);
     }
     case 0x59:
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetStunned(1);
-        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x59);
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1), 0x59);
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetGhostly(1);
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_fUnk15C = AGhostPirateData::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
-        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
-            m_fUnk44 = GetRepathTime();
-            return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
+        if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
+            m_fAttackTimeLeft = GetRepathTime();
+            return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
         }
         return 0;
     }
@@ -103,17 +103,17 @@ void AGhostPirateSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(0x57, 0);
             break;
         }
-        m_fUnk44 -= a_fDeltaTime;
-        if (m_fUnk44 <= 0.0f) {
-            m_fUnk44 = GetRepathTime();
+        m_fAttackTimeLeft -= a_fDeltaTime;
+        if (m_fAttackTimeLeft <= 0.0f) {
+            m_fAttackTimeLeft = GetRepathTime();
             TVector4 vPoint;
-            if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
-                static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart(m_pUnk18->GetSchedule(), 0x57);
+            if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
+                static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), 0x57);
             else
                 OnTaskFailed(0x57);
             break;
         }
-        AGhostPirateBehaviour *pBehaviour = static_cast<AGhostPirateBehaviour *>(m_pUnk20);
+        AGhostPirateBehaviour *pBehaviour = static_cast<AGhostPirateBehaviour *>(m_pBehaviour);
         if (!pBehaviour->IsInAttackRange(0xF, pBehaviour->GetSelectedEnemyDistanceSq()))
             UpdateMoveTask(a_fDeltaTime);
         break;
@@ -151,7 +151,7 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     case 0x57:
         if (IsTaskTimeUp() == 0)
             return;
-        static_cast<AAINavigator *>(m_pUnk24)->Stop(1);
+        static_cast<AAINavigator *>(m_pNavigator)->Stop(1);
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetGhostly(0);
         break;
     case 0x2A:

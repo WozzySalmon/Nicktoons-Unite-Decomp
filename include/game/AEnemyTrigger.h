@@ -22,19 +22,19 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 class AEnemyTriggerEntry {
 public:
     AEnemyTriggerEntry()
-        : m_iUnk00(-1)
+        : m_iEnemy(-1)
         , m_vUnk10(TVector4::VEC_ZERO)
         , m_qUnk20(lbl_8012EEC0)
         , m_ucUnk30(1)
         , m_ucUnk31(1)
         , m_ucUnk32(2)
         , m_pUnk38(TNULL)
-        , m_iUnk3C(0)
+        , m_iState(0)
         , m_pUnk40(TNULL)
     {
     }
 
-    TINT m_iUnk00; // 0x00: enemy type number, then the spawned AEnemy
+    TINT m_iEnemy; // 0x00: enemy type number, then the spawned AEnemy
     TVector4 m_vUnk10 __attribute__((aligned(16))); // 0x10
     TQuaternion m_qUnk20; // 0x20
     TINT8 m_ucUnk30; // 0x30
@@ -42,7 +42,7 @@ public:
     TINT8 m_ucUnk32; // 0x32
     TPString8 m_strUnk34; // 0x34
     ANTWorldEntity *m_pUnk38; // 0x38: entity pointer, or type number when m_strUnk34 gives an id
-    TINT m_iUnk3C; // 0x3C: state (1 requested, 2 alive, 3 dead, 4 failed)
+    TINT m_iState; // 0x3C: state (1 requested, 2 alive, 3 dead, 4 failed)
     void *m_pUnk40; // 0x40: name, then the entity it names
 };
 

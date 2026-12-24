@@ -14,9 +14,9 @@ TDEFINE_CLASS(AAlarmLight, ANTWorldEntity, 0x10000, 16);
 
 AAlarmLight::AAlarmLight()
 {
-    m_iUnkD0 = 0;
-    m_fUnkD4 = 0.0f;
-    m_iUnkD8 = 1;
+    m_iPulsing = 0;
+    m_fOverlay = 0.0f;
+    m_iRising = 1;
 }
 
 AAlarmLight::~AAlarmLight()
@@ -25,11 +25,11 @@ AAlarmLight::~AAlarmLight()
 
 void AAlarmLight::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnkD0 == 0) {
-        m_iUnkD0 = 1;
+    if (m_iPulsing == 0) {
+        m_iPulsing = 1;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     } else {
-        m_iUnkD0 = 0;
+        m_iPulsing = 0;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
     }
 }
@@ -38,24 +38,24 @@ void AAlarmLight::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity::Tick(a_fDeltaTime);
 
-    if (m_iUnkD0 != 0) {
-        if (m_iUnkD8 != 0) {
-            if (m_fUnkD4 <= 0.2f) {
-                m_fUnkD4 += a_fDeltaTime;
-                if (m_fUnkD4 >= 0.2f) {
-                    m_fUnkD4 = 0.2f;
-                    m_iUnkD8 = 0;
+    if (m_iPulsing != 0) {
+        if (m_iRising != 0) {
+            if (m_fOverlay <= 0.2f) {
+                m_fOverlay += a_fDeltaTime;
+                if (m_fOverlay >= 0.2f) {
+                    m_fOverlay = 0.2f;
+                    m_iRising = 0;
                 }
             }
         } else {
-            if (m_fUnkD4 >= 0.0f) {
-                m_fUnkD4 -= a_fDeltaTime;
-                if (m_fUnkD4 <= 0.0f) {
-                    m_fUnkD4 = 0.0f;
-                    m_iUnkD8 = 1;
+            if (m_fOverlay >= 0.0f) {
+                m_fOverlay -= a_fDeltaTime;
+                if (m_fOverlay <= 0.0f) {
+                    m_fOverlay = 0.0f;
+                    m_iRising = 1;
                 }
             }
         }
-        AGameState::SetColour(1, (TUINT32)(TINT)(m_fUnkD4 * 255.0f) | 0xFF000000);
+        AGameState::SetColour(1, (TUINT32)(TINT)(m_fOverlay * 255.0f) | 0xFF000000);
     }
 }

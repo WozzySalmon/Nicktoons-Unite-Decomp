@@ -51,7 +51,7 @@ void AInGameHintScreen::ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHA
         TFLOAT fWidth, fHeight;
         m_pUnk138->GetDimensions(fWidth, fHeight);
         m_pUnk138->AddChildTail(m_pUnk13C);
-        m_pUnk138->m_iUnkCC = 1;
+        m_pUnk138->m_iSelected = 1;
         m_pUnk13C->SetDimensions(fWidth * 1.25f, fHeight + fHeight);
         m_pUnk13C->GetDimensions(fWidth, fHeight);
         m_pUnk140->Create(fWidth, fHeight);

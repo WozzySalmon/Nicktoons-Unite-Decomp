@@ -88,5 +88,5 @@ void ASyndicateGruntW::UpdateScale(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity::UpdateScale(a_fDeltaTime);
     AModelInstance *pModel = m_pModel430;
-    pModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    pModel->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }

@@ -115,17 +115,17 @@ AEnemyManager::AEnemyManager()
 AEnemyManager::~AEnemyManager()
 {
     for (TINT i = 0; i < 27; i++)
-        m_aoUnkDC[i].DeleteAll();
+        m_aoOut[i].DeleteAll();
 
     for (TINT i = 0; i <= 26; i++) {
-        T2DList<AEnemyManagerNode>::Iterator it = m_aoUnk04[i].Begin();
-        T2DList<AEnemyManagerNode>::Iterator itEnd = m_aoUnk04[i].End();
+        T2DList<AEnemyManagerNode>::Iterator it = m_aoWaiting[i].Begin();
+        T2DList<AEnemyManagerNode>::Iterator itEnd = m_aoWaiting[i].End();
         for (; it != itEnd; ++it) {
             AEnemy *pEnemy = it->m_pUnk08;
             if (pEnemy)
                 delete pEnemy;
         }
-        m_aoUnk04[i].DeleteAll();
+        m_aoWaiting[i].DeleteAll();
     }
 
     UnloadEnemyData(-1);
@@ -240,7 +240,7 @@ void AEnemyManager::CreateEnemies(TINT a_iKey, TINT a_iCount)
             pNode->m_pUnk08->SetInHash(0);
             pNode->m_pUnk08->m_oUnk3D4.Set(7, TTRUE);
             ANTEntityManager::ms_pSingleton->RemoveEntity(pNode->m_pUnk08);
-            m_aoUnk04[a_iKey].PushBack(pNode);
+            m_aoWaiting[a_iKey].PushBack(pNode);
         }
     }
 }
@@ -252,23 +252,23 @@ ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVe
                                         void *a_pUnk38, TINT a_iUnk)
 {
     AEnemy *pEnemy = TNULL;
-    if (!m_aoUnk04[a_iType].IsEmpty()) {
-        AEnemyManagerNode *pNode = m_aoUnk04[a_iType].PopBack();
+    if (!m_aoWaiting[a_iType].IsEmpty()) {
+        AEnemyManagerNode *pNode = m_aoWaiting[a_iType].PopBack();
         ANTEntityManager::ms_pSingleton->AddEntity(pNode->m_pUnk08);
-        m_aoUnkDC[a_iType].PushBack(pNode);
+        m_aoOut[a_iType].PushBack(pNode);
         pEnemy = pNode->m_pUnk08;
     }
 
     if (pEnemy == TNULL) {
-        T2DList<AEnemyManagerNode>::Iterator it = m_aoUnkDC[a_iType].Begin(), itEnd = m_aoUnkDC[a_iType].End();
+        T2DList<AEnemyManagerNode>::Iterator it = m_aoOut[a_iType].Begin(), itEnd = m_aoOut[a_iType].End();
         for (; it != itEnd; ++it) {
             AEnemyManagerNode *pNode = it;
-            if (pNode->m_pUnk08->m_oUnk3D4.IsSet(6) && pNode->m_pUnk08->m_pUnk3F0 != TNULL) {
-                pNode->m_pUnk08->m_pUnk3F0->RemoveEnemy(pNode->m_pUnk08);
+            if (pNode->m_pUnk08->m_oUnk3D4.IsSet(6) && pNode->m_pUnk08->m_pTrigger != TNULL) {
+                pNode->m_pUnk08->m_pTrigger->RemoveEnemy(pNode->m_pUnk08);
                 pNode->Remove();
                 pEnemy = pNode->m_pUnk08;
                 ANTEntityManager::ms_pSingleton->AddEntity(pEnemy);
-                m_aoUnkDC[a_iType].PushBack(pNode);
+                m_aoOut[a_iType].PushBack(pNode);
                 break;
             }
         }
@@ -280,9 +280,9 @@ ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVe
         ANTEntityManager::Unk7F081A60(oMatrix);
         pEnemy->SetMatrix(oMatrix);
         pEnemy->SetPosition(a_rVec);
-        pEnemy->m_iUnk3D8 = a_iUnk30;
-        pEnemy->m_iUnk3DC = a_iUnk31;
-        pEnemy->m_uiUnk3E0 = a_iUnk32;
+        pEnemy->m_iMinPickups = a_iUnk30;
+        pEnemy->m_iMaxPickups = a_iUnk31;
+        pEnemy->m_uiPickupKind = a_iUnk32;
         pEnemy->AddTarget(static_cast<ANTWorldEntity *>(a_pUnk38));
         if (a_pUnk40 != TNULL)
             pEnemy->m_oComponents.GetBehaviour()->SetPathNode(static_cast<ANTWorldEntity *>(a_pUnk40));
@@ -304,7 +304,7 @@ void AEnemyManager::ReturnEnemy(AEnemy *a_pEnemy)
     for (TINT i = 0; i <= 26; i++) {
         // The iterators are declared before the inner loop: with them in
         // its init, ProDG drops the pFound test after the outer loop.
-        T2DList<AEnemyManagerNode>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End();
+        T2DList<AEnemyManagerNode>::Iterator it = m_aoOut[i].Begin(), itEnd = m_aoOut[i].End();
         for (; it != itEnd; ++it) {
             if (it->m_pUnk08 == a_pEnemy) {
                 pFound = it;
@@ -321,18 +321,18 @@ void AEnemyManager::ReturnEnemy(AEnemy *a_pEnemy)
         a_pEnemy->SetInHash(0);
         a_pEnemy->ClearUnkB8Bit6();
         ANTEntityManager::ms_pSingleton->RemoveEntity(a_pEnemy);
-        m_aoUnk04[a_pEnemy->GetEnemyType()].PushBack(pFound);
+        m_aoWaiting[a_pEnemy->GetEnemyType()].PushBack(pFound);
     }
 }
 
 TINT AEnemyManager::GetNumOut(TINT a_iId)
 {
-    return m_aoUnkDC[a_iId].Size();
+    return m_aoOut[a_iId].Size();
 }
 
 TINT AEnemyManager::GetNumWaiting(TINT a_iId)
 {
-    return m_aoUnk04[a_iId].Size();
+    return m_aoWaiting[a_iId].Size();
 }
 
 // BLOCKED(header): slot 156 takes the value in the original (r4 = a_iValue);
@@ -341,7 +341,7 @@ void AEnemyManager::SetAllFrozen(TINT a_iValue)
 {
     if (m_iUnk1B4 != a_iValue) {
         for (TINT i = 0; i <= 26; i++) {
-            for (T2DList<AEnemyManagerNode>::Iterator it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
+            for (T2DList<AEnemyManagerNode>::Iterator it = ms_pSingleton->m_aoOut[i].Begin(); it != ms_pSingleton->m_aoOut[i].End(); ++it)
                 it->m_pUnk08->SetFrozen(a_iValue);
         }
         m_iUnk1B4 = a_iValue;
@@ -351,7 +351,7 @@ void AEnemyManager::SetAllFrozen(TINT a_iValue)
 // Tells every enemy of a type out in the level to go.
 void AEnemyManager::RemoveAllOfType(TINT a_iIndex)
 {
-    T2DList<AEnemyManagerNode> *pList = &m_aoUnkDC[a_iIndex];
+    T2DList<AEnemyManagerNode> *pList = &m_aoOut[a_iIndex];
     while (!pList->IsEmpty())
         pList->Back()->m_pUnk08->NotifyRemoved();
 }
@@ -386,7 +386,7 @@ ANTWorldEntity *AEnemyManager::FindWaitingEnemy(TINT a_iId)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
-        for (T2DList<AEnemyManagerNode>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
+        for (T2DList<AEnemyManagerNode>::Iterator it = m_aoWaiting[i].Begin(), itEnd = m_aoWaiting[i].End(); it != itEnd; ++it) {
             ANTWorldEntity &rEntity = *it->m_pUnk08;
             if (rEntity.m_iUnk04 == a_iId) {
                 pFound = it->m_pUnk08;
@@ -403,7 +403,7 @@ ANTWorldEntity *AEnemyManager::FindWaitingEnemy(const TString8 &a_rName)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
-        for (T2DList<AEnemyManagerNode>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
+        for (T2DList<AEnemyManagerNode>::Iterator it = m_aoWaiting[i].Begin(), itEnd = m_aoWaiting[i].End(); it != itEnd; ++it) {
             if (it->m_pUnk08->GetActorName()->CompareNoCase(a_rName, -1) == 0) {
                 pFound = it->m_pUnk08;
                 break;

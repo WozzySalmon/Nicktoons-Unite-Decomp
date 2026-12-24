@@ -45,7 +45,7 @@ public:
     TBOOL IsBlocked(TINT a_eProbeResult);
 
     AAIMoveProbe *m_pProbe;               // 0x18: found by ResetComponent
-    TINT m_iUnk1C;                        // 0x1C: 0xFF at construction
+    TINT m_iMoveMask;                        // 0x1C: 0xFF at construction
     TUnk7F1BF6C0 m_oStartCache;           // 0x20
     TUnk7F1BF6C0 m_oEndCache;             // 0x50
     T2DynamicVector<AAINode *> m_oNodes; // 0x80

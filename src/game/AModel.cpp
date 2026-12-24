@@ -191,7 +191,7 @@ TRef<AModelInstance> AModel::CreateInstance()
     TModelSceneObject *pScene = Unk7F2A498C(pModel, MakeInstanceName(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, (TModelSceneObjectView *)pScene, 0));
     m_oRefs.PushBack(oRef);
-    TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
+    TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
     pScene->SetFadeDistances(fFar * 0.7f, fFar * 0.8f);
     pScene->EnableDistanceCulling();
     return oRef;

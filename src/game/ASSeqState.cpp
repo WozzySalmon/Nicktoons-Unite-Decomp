@@ -127,7 +127,7 @@ void ASSeqState::OnInsertion()
     if (m_pUnkC4 && m_iUnk388)
         m_pUnkC4->m_bUnk48 = m_iUnk388;
 
-    m_fUnkC8 = ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98;
+    m_fUnkC8 = ACameraController::ms_pSingleton->m_pCamera->m_fUnk98;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(lbl_80196C1C);
     m_fUnkCC = 0.0f;
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
@@ -185,7 +185,7 @@ void ASSeqState::OnRemoval()
     pOverlay->Unk7F2AC218();
     pOverlay->m_pParent = TNULL;
     AEnemyManager::ms_pSingleton->SetAllFrozen(0);
-    ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
+    ACameraController::ms_pSingleton->m_pCamera->m_fUnk98 = m_fUnkC8;
     AHudElementManager::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
     AMusicManager::ms_pSingleton->SetPausedOverTime(0, 1.0f);
     SetVibrationDisabled(0);
@@ -378,7 +378,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         if (m_pUnk130 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
-            m_pUnk38C->m_pUnk9C->AddChildTail(pIcon);
+            m_pUnk38C->m_pContent->AddChildTail(pIcon);
             pIcon->m_uiUnk44 = 9;
         } else {
             pIcon->m_iUnk2C = 5;
@@ -397,7 +397,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         if (m_pUnk134 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
-            m_pUnk38C->m_pUnk9C->AddChildTail(pIcon);
+            m_pUnk38C->m_pContent->AddChildTail(pIcon);
             pIcon->m_uiUnk44 = 9;
         } else {
             pIcon->m_iUnk2C = 3;

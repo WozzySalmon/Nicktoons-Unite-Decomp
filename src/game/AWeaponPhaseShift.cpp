@@ -66,10 +66,10 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk1C == 1) {
         m_fUnk24 += a_fDeltaTime;
-        if (m_fUnk24 > AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk04)
+        if (m_fUnk24 > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth)
             SetHovering(0);
         m_fUnk20 += a_fDeltaTime;
-        TFLOAT fAmount = m_fUnk20 * -(TFLOAT)AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk0C;
+        TFLOAT fAmount = m_fUnk20 * -(TFLOAT)AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk0C;
         if (fAmount < -1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy((TINT)fAmount);
             m_fUnk20 = 0.0f;
@@ -88,7 +88,7 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
         SetPhasedCollision(1);
         SetPhasedFist(1);
         m_fUnk18 = 0.0f;
-        m_fUnk28 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk08;
+        m_fUnk28 = AGameplayData::ms_pSingleton->m_pWeapons->m_fTimmyHealth;
         ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
         SetPhasedCollision(0);
@@ -104,11 +104,11 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
 void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
 {
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = 0x10;
+        ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iFlags = 0x10;
         ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = 0x50;
         return;
     }
-    ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+    ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
     ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0x188;
 }
 
@@ -122,7 +122,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
     m_iUnk1C = a_iMode;
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk00);
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fJimmyHealth);
     } else {
         ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(1.0f);
         m_fUnk20 = 0.0f;
@@ -131,7 +131,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 
 TBOOL AWeaponPhaseShift::HasHoveredLongEnough()
 {
-    return m_fUnk24 > AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk04;
+    return m_fUnk24 > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth;
 }
 
 void AWeaponPhaseShift::ResetHoverTime()

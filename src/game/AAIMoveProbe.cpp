@@ -227,14 +227,14 @@ static TBOOL TriangleIntersectsBox(const TVector3 *const *a_ppTriangle, const TV
 // The entity a collision object belongs to.
 static inline ANTWorldEntity *GetEntity(const ACollisionObject *a_pObject)
 {
-    TObject &rOwner = *a_pObject->m_pUnk34;
+    TObject &rOwner = *a_pObject->m_pOwner;
     return &static_cast<ANTWorldEntity &>(rOwner);
 }
 
 // TTRUE for an entity's collision object (a static or a moving one).
 static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 {
-    return a_pObject->m_iUnk3C == 1 || a_pObject->m_iUnk3C == 2;
+    return a_pObject->m_iOwnerKind == 1 || a_pObject->m_iOwnerKind == 2;
 }
 
 void AAIMoveProbe::InitialiseClass()
@@ -516,9 +516,9 @@ void AAIMoveProbe::ResetObstruction()
 
 TINT AAIMoveProbe::ProbeResult(ACollisionObject *a_pObject)
 {
-    if (a_pObject->m_iUnk3C == 0)
+    if (a_pObject->m_iOwnerKind == 0)
         return 0;
-    if (a_pObject->m_iUnk3C == 2)
+    if (a_pObject->m_iOwnerKind == 2)
         return PROBERESULT_PushableObject;
     if (IsEntityObject(a_pObject))
         return PROBERESULT_Object;
@@ -699,7 +699,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     m_oObstruction.m_pObject = pHit;
     m_oObstruction.m_vNormal = vNormal;
     m_oObstruction.m_fUnk24 = 0.0f;
-    TINT iKind = pHit->m_iUnk3C;
+    TINT iKind = pHit->m_iOwnerKind;
     if (iKind == 0)
         return 0;
     return iKind == 2 ? PROBERESULT_PushableObject : PROBERESULT_Object;

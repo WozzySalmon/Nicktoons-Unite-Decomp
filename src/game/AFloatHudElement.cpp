@@ -159,7 +159,7 @@ void AFloatHudElement::UpdateItems()
         fDeltaTime = 0.0f;
 
     ARenderer *pViewport = ARenderer::ms_pSingleton;
-    TFLOAT fMaxDistanceSq = pViewport->m_fUnk14 * pViewport->m_fUnk14;
+    TFLOAT fMaxDistanceSq = pViewport->m_fFogEnd * pViewport->m_fFogEnd;
     AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
     TVector3 vCameraPos = GetRow3(pCamera->GetMatrix(), BASISVECTOR_TRANSLATION);
     TVector3 vCameraDir = GetRow3(pCamera->GetMatrix(), BASISVECTOR_FORWARD);
@@ -172,9 +172,9 @@ void AFloatHudElement::UpdateItems()
     while (it != itEnd) {
         AFloatHudEntry *pEntry = it;
         it++;
-        pEntry->m_vPosition.y += fDeltaTime * pEntry->m_fUnk34;
-        pEntry->m_fUnk30 -= fDeltaTime;
-        if (pEntry->m_fUnk30 <= 0.0f) {
+        pEntry->m_vPosition.y += fDeltaTime * pEntry->m_fRiseSpeed;
+        pEntry->m_fTimeLeft -= fDeltaTime;
+        if (pEntry->m_fTimeLeft <= 0.0f) {
             m_oShown.Remove(pEntry);
             m_oFree.InsertHead(pEntry);
             continue;

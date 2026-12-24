@@ -322,7 +322,7 @@ TBOOL AVibratorManager::CreateVibrators()
     m_pEntries = new TVibrator[4];
     m_iCount = 4;
     m_iFlags = 1;
-    SetEnabled(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.m_bUnk9 == 1);
+    SetEnabled(g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.m_bUnk9 == 1);
     return TTRUE;
 }
 
@@ -352,7 +352,7 @@ void AVibratorManager::SetPaused(TINT a_iValue)
 
 void AVibratorManager::SetEnabled(TINT a_iValue)
 {
-    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetFlag(a_iValue);
+    g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetFlag(a_iValue);
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController != TNULL)
             m_pEntries[i].Enable(a_iValue);

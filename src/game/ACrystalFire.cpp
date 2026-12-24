@@ -63,13 +63,13 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
 
 void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk188) {
+    if (m_iActive) {
         AKeyframedValue *pUnk144 = &m_oUnk144;
 
         pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
-            m_iUnk188 = 0;
+            m_iActive = 0;
             SetVisible(0);
             AParticle *pParticle = m_pUnk1D0;
             pParticle->Reset();

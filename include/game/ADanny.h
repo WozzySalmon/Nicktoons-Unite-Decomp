@@ -75,10 +75,10 @@ public:
     virtual TFLOAT GetWalkSpeed(); // slot 200
 
     TINT m_iUnk540;
-    TINT m_iUnk544;   // the right-hand locator bone
-    TINT m_iUnk548;   // the left-hand locator bone
-    TINT m_iUnk54C;   // the right-hand locator bone (overlay)
-    TINT m_iUnk550;   // the head bone
+    TINT m_iRightHandBone;   // the right-hand locator bone
+    TINT m_iLeftHandBone;   // the left-hand locator bone
+    TINT m_iOverlayHandBone;   // the right-hand locator bone (overlay)
+    TINT m_iHeadBone;   // the head bone
     AWeaponGhostFist *m_pUnk554;
     AWeaponPhaseShift *m_pUnk558;
     AWeaponGhostWail *m_pUnk55C;
@@ -88,7 +88,7 @@ public:
     TINT m_iUnk56C;
     TINT m_iUnk570;
     TFLOAT m_fUnk574;
-    ANTWorldEntity *m_pUnk578; // 0x578: the enemy Danny goes for (UseSpecial)
+    ANTWorldEntity *m_pSpecialTarget; // 0x578: the enemy Danny goes for (UseSpecial)
     TFLOAT m_fUnk57C;
     TINT m_iUnk580;
     AMissileEffect *m_pUnk584;

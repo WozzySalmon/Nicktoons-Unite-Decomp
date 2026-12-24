@@ -102,7 +102,7 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
         m_afRingScales[i] = 2.0f;
         m_afRingTimes[i] = 1.5f;
         // (The original reads the first ring's scale for both.)
-        m_aRings[i]->m_vUnk20.Set(m_afRingScales[0], m_afRingScales[0], m_afRingScales[0], 1.0f);
+        m_aRings[i]->m_vScale.Set(m_afRingScales[0], m_afRingScales[0], m_afRingScales[0], 1.0f);
     }
 }
 
@@ -134,9 +134,9 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
 
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pUnk20, TNULL, 0, -0x294, lbl_80198068);
-        if (m_fTime > 3.0f || (pHit && !pHit->m_pUnk34->IsA(&ACalamitous::ms_oClass))) {
-            if (pHit && pHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {
-                TObject &rObject = *pHit->m_pUnk34;
+        if (m_fTime > 3.0f || (pHit && !pHit->m_pOwner->IsA(&ACalamitous::ms_oClass))) {
+            if (pHit && pHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
+                TObject &rObject = *pHit->m_pOwner;
                 m_pHitPlayer = &static_cast<APlayerEntity &>(rObject);
             }
             m_fTime = 0.0f;

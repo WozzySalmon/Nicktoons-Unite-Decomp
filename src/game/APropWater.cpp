@@ -41,7 +41,7 @@ APropWater::APropWater()
     m_fUnk14C = pSettings->m_fUnk00;
     m_fUnk150 = pSettings->m_fUnk04;
     m_iUnk154 = pSettings->m_iUnk08;
-    m_fUnk158 = pSettings->m_fUnk0C;
+    m_fUnk158 = pSettings->m_fEscortDistance;
     m_fUnk110 = m_fUnk14C;
     for (TINT i = 0; i < 3; i++)
         m_aRef178[i] = TNULL;
@@ -72,8 +72,8 @@ void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour
     m_fUnk128 = a_f1;
     m_fUnk114 = m_fUnk118;
     m_iUnk148 = a_iInfinite;
-    m_pUnk20->m_vUnk20 = a_rcColour;
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_vHalfSize = a_rcColour;
+    m_pUnk20->m_iFlags = 0;
     m_oUnk164.Set(a_f2, a_f3);
     SetPosition(a_rcPosition);
     SetVisible(0);
@@ -214,7 +214,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     m_fUnk114 = m_fUnk118;
     a_pProperties->GetValue(m_fUnk128, "WaterDepth");
     a_pProperties->GetFlag(m_iUnk148, "InfiniteWater");
-    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iFlags = 0;
     m_oUnkD0.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
 }
 

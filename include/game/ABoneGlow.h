@@ -18,7 +18,7 @@ class ABoneGlow {
 public:
     TRef<AModelInstance> m_refModel; // 0x00
     AStaticMesh *m_pUnk04;         // 0x04
-    TINT m_iUnk08;                 // 0x08: the bone index
+    TINT m_iBone;                 // 0x08: the bone index
     TFLOAT m_fUnk0C;                // 0x0C
 
     ABoneGlow();

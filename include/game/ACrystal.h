@@ -30,7 +30,7 @@ public:
 
     AKeyframedValue m_oUnk100; // 0x100
     AKeyframedValue m_oUnk144; // 0x144
-    TINT m_iUnk188;         // 0x188: whether the crystal is active
+    TINT m_iActive;         // 0x188: whether the crystal is active
     TUINT8 m_aUnk18C[0x4];  // 0x18C
 };
 

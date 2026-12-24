@@ -65,7 +65,7 @@ AGhostRat::AGhostRat()
     pChar->ANTCharEntity::SetHalfSize(TVector4(0.35f, 0.25f, 0.35f, 1.0f));
     pChar->m_iUnk164 |= 2;
 
-    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
     GetChar().m_fUnk158 = g_pUnk80195B40->m_fUnk4;
     GetChar().m_fUnk15C = g_pUnk80195B40->m_fUnk8;
@@ -162,8 +162,8 @@ void AGhostRat::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AGhostRat::OnDeath()
 {
-    m_iUnk3D8 = 0;
-    m_iUnk3DC = 0;
+    m_iMinPickups = 0;
+    m_iMaxPickups = 0;
     ShowPhased(0);
     SetPhasedOut(0);
     AEnemy::OnDeath();
@@ -177,7 +177,7 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
     ShowPhased(a_iUnk);
 
     if (a_iUnk != 0) {
-        pChar->m_pUnk20->m_iUnk38 = 0;
+        pChar->m_pUnk20->m_iFlags = 0;
         pChar->m_iUnk24 = 0x40;
         return;
     }
@@ -186,7 +186,7 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
     if (bHasSoundManager == 1)
         ASoundManager::ms_pSingleton->PlayCue3D(0x3B, m_vTranslation.AsVector3(), -1.0f);
 
-    pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+    pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
     pChar->m_iUnk24 = lbl_80197CFC | 8;
 }
 

@@ -66,7 +66,7 @@ AIceCube::AIceCube()
 
     m_pUnk238 = lbl_801958A0->CreateInstance(TString8("fx_waterpool"));
     m_pUnk238->SetVisible(0);
-    m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
+    m_pUnk238->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->SetBlendModeAlpha();
 }
 
@@ -83,9 +83,9 @@ AIceCube::~AIceCube()
 void AIceCube::SetHalfSize(const TVector4 &a_rcColour)
 {
     ANTWorldEntityStaticMesh::SetHalfSize(a_rcColour);
-    m_pUnk20->m_vUnk20 = a_rcColour;
+    m_pUnk20->m_vHalfSize = a_rcColour;
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vUnk10 = oVec;
+    m_pUnk20->m_vCentre = oVec;
     UpdateRadius();
 }
 
@@ -99,9 +99,9 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     SetMatrix(a_pEntity->GetTransform());
 
     if (a_pEntity->IsHostile())
-        m_pUnk20->m_iUnk38 = 0x80;
+        m_pUnk20->m_iFlags = 0x80;
     else
-        m_pUnk20->m_iUnk38 = -1;
+        m_pUnk20->m_iFlags = -1;
 
     a_pEntity->GetIceCubeSize(m_vUnk220);
     TVector4 oColour = m_vUnk220 * 0.001f;
@@ -120,7 +120,7 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     m_oUnk1CC.Reset();
 
     m_pUnk238->SetMatrix(m_pUnk210->GetTransform());
-    m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
+    m_pUnk238->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->SetOpacity(1.0f);
     if (m_pUnk210->ShowsIceCube())
         m_pUnk238->SetVisible(1);
@@ -249,7 +249,7 @@ void AIceCube::ReleaseEntity()
         m_pUnk210->OnFrozen(0);
         SetInHash(TFALSE);
         m_pUnk210 = TNULL;
-        m_pUnk20->m_iUnk38 = 0;
+        m_pUnk20->m_iFlags = 0;
     }
 }
 

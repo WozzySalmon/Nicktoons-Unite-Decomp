@@ -56,26 +56,26 @@ TDEFINE_CLASS_NORUNTIME(AAISchedulePure, ANTEntityComponent, 0x10000, 1);
 TBOOL g_bUnk80195D04 __asm__("lbl_80195D04") = TFALSE;
 
 AAISchedule::AAISchedule()
-    : m_pUnk18(TNULL), m_iUnk1C(TFALSE), m_pUnk20(TNULL), m_pUnk24(TNULL), m_oCustomInterrupts(&lbl_80197624)
+    : m_pManager(TNULL), m_iRunning(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL), m_oCustomInterrupts(&lbl_80197624)
 {
-    m_pUnk18 = new AAIScheduleManager();
+    m_pManager = new AAIScheduleManager();
 }
 
 AAISchedule::~AAISchedule()
 {
     m_oCustomInterrupts.Clear();
-    delete m_pUnk18;
+    delete m_pManager;
 }
 
 void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 6: {
-        TBOOL bTimedOut = (m_pUnk18->GetTaskTimeLimit() > 0.0f) && (m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit());
-        TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
+        TBOOL bTimedOut = (m_pManager->GetTaskTimeLimit() > 0.0f) && (m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit());
+        TBOOL bNear = m_pNavigator->IsNearEndGoal(0.5f);
         if (bTimedOut || bNear) {
-            if (!StartTask(m_pUnk18->GetCurrentTask())) {
-                OnTaskFailed(m_pUnk18->GetCurrentTask());
+            if (!StartTask(m_pManager->GetCurrentTask())) {
+                OnTaskFailed(m_pManager->GetCurrentTask());
                 return;
             }
         }
@@ -83,34 +83,34 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 5:
-        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()) {
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+        if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit()) {
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
             return;
         }
     case 4:
         UpdateMoveTask(a_fDeltaTime);
         break;
     case 15:
-        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+        if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 9:
         if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || ((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 10:
         if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || ((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x81)
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 11:
         if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || ((ANTWorldEntity *)m_pUnk0C)->GetState() != 0xB)
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 12:
     case 13:
     case 14: {
         TBOOL bDone = TTRUE;
-        if (m_pUnk18->GetTaskTimeLimit() == 0.0f || m_pUnk18->GetTaskTime() <= m_pUnk18->GetTaskTimeLimit())
+        if (m_pManager->GetTaskTimeLimit() == 0.0f || m_pManager->GetTaskTime() <= m_pManager->GetTaskTimeLimit())
             bDone = TFALSE;
         ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
         if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->IsOnGround())
@@ -122,10 +122,10 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0xC)
             bDone = TFALSE;
-        if (m_pUnk18->m_fUnkC > 5.0f)
+        if (m_pManager->m_fUnkC > 5.0f)
             bDone = TTRUE;
         if (bDone) {
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
             ((AMotorComponent *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor)->SetSteeringEnabled(1);
         }
         break;
@@ -134,19 +134,19 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 1:
     case 2:
     case 7:
-        OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+        OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     }
 }
 
 void AAISchedule::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk1C) {
+    if (m_iRunning) {
         if (!g_bUnk80195D04) {
-            m_pUnk18->Update(a_fDeltaTime);
-            UpdateTask(m_pUnk18->GetCurrentTask(), a_fDeltaTime);
+            m_pManager->Update(a_fDeltaTime);
+            UpdateTask(m_pManager->GetCurrentTask(), a_fDeltaTime);
         }
-    } else if (!m_pUnk20->CheckLure()) {
+    } else if (!m_pBehaviour->CheckLure()) {
         if (((ANTWorldEntity *)m_pUnk0C)->IsA(&AEnemy::ms_oClass) &&
             !((ANTWorldEntity *)m_pUnk0C)->IsA(&AJellyFishHarvester::ms_oClass) &&
             ((ANTWorldEntity *)m_pUnk0C)->IsResized()) {
@@ -158,54 +158,54 @@ void AAISchedule::Tick(TFLOAT a_fDeltaTime)
             StartSchedule(2);
             return;
         }
-        m_pUnk20->SelectSchedule();
+        m_pBehaviour->SelectSchedule();
     }
 }
 
 void AAISchedule::OnTaskFailed(TINT a_iUnk)
 {
-    m_iUnk1C = TFALSE;
-    m_pUnk20->OnScheduleFinished(m_pUnk18->GetSchedule(), (void *)TTRUE);
-    if (!m_pUnk20->HandleTaskEnd(m_pUnk18->GetSchedule(), a_iUnk, TTRUE))
+    m_iRunning = TFALSE;
+    m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+    if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iUnk, TTRUE))
         ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
 }
 
 void AAISchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
-    if (m_pUnk18->IsLastTask() || a_bUnk == TTRUE) {
-        if (!m_pUnk20->HandleTaskEnd(m_pUnk18->GetSchedule(), a_iUnk, TFALSE))
+    if (m_pManager->IsLastTask() || a_bUnk == TTRUE) {
+        if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iUnk, TFALSE))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
-        m_iUnk1C = TFALSE;
-        m_pUnk20->OnScheduleFinished(m_pUnk18->GetSchedule(), TNULL);
+        m_iRunning = TFALSE;
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TNULL);
         return;
     }
-    m_pUnk18->AdvanceTask();
-    if (!StartTask(m_pUnk18->GetCurrentTask())) {
-        OnTaskFailed(m_pUnk18->GetCurrentTask());
-        m_pUnk20->OnScheduleFinished(m_pUnk18->GetSchedule(), (void *)TTRUE);
-        if (!m_pUnk20->HandleTaskEnd(m_pUnk18->GetSchedule(), a_iUnk, TTRUE))
+    m_pManager->AdvanceTask();
+    if (!StartTask(m_pManager->GetCurrentTask())) {
+        OnTaskFailed(m_pManager->GetCurrentTask());
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+        if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iUnk, TTRUE))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
     }
 }
 
 TBOOL AAISchedule::StartTask(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.0f;
+    m_pManager->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0: {
-        AAINavigator *pNavigator = m_pUnk24;
-        TVector4 vGoal = m_pUnk20->GetWanderPosition(3.0f);
+        AAINavigator *pNavigator = m_pNavigator;
+        TVector4 vGoal = m_pBehaviour->GetWanderPosition(3.0f);
         return !pNavigator->BuildPath(vGoal, TNULL, 0.01f, TNULL);
     }
     case 1: {
-        AAINavigator *pNavigator = m_pUnk24;
-        TVector4 vGoal = m_pUnk20->GetWanderPosition(3.0f);
+        AAINavigator *pNavigator = m_pNavigator;
+        TVector4 vGoal = m_pBehaviour->GetWanderPosition(3.0f);
         return !pNavigator->BuildPath(vGoal, TNULL, 0.01f, TNULL);
     }
     case 2:
     case 6: {
         const TFLOAT fMinDistance = 1.0f;
-        TVector4 vGoal = m_pUnk20->GetFollowPosition(TNULL, TNULL);
+        TVector4 vGoal = m_pBehaviour->GetFollowPosition(TNULL, TNULL);
         TVector4 &rGoal = vGoal;
         const TVector4 &rOwner = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
         TFLOAT fX = vGoal.x - rOwner.x;
@@ -215,56 +215,56 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
             return TTRUE;
         }
         TBOOL bMoving;
-        if (m_pUnk24->BuildPath(rGoal, TNULL, 0.01f, TNULL)) {
+        if (m_pNavigator->BuildPath(rGoal, TNULL, 0.01f, TNULL)) {
             TFLOAT fDistance = 1.0f;
-            rGoal = m_pUnk20->GetFollowPosition(TNULL, &fDistance);
-            bMoving = !m_pUnk24->BuildPath(rGoal, TNULL, 0.01f, TNULL);
+            rGoal = m_pBehaviour->GetFollowPosition(TNULL, &fDistance);
+            bMoving = !m_pNavigator->BuildPath(rGoal, TNULL, 0.01f, TNULL);
         } else {
             bMoving = TTRUE;
         }
         if (bMoving) {
-            if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+            if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
                 ((ANTWorldEntity *)m_pUnk0C)->SetState(GetMoveState(), -1.0f);
         }
         return bMoving;
     }
     case 4:
     case 5:
-        if ((TUINT)(m_pUnk24->GetStateUnk18() - 1) > 1U) {
+        if ((TUINT)(m_pNavigator->GetStateUnk18() - 1) > 1U) {
             OnTaskFinished(a_iUnk, TFALSE);
             return TTRUE;
         }
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(GetMoveState(), -1.0f);
         return TTRUE;
     case 15:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xF))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xF))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
     case 7:
-        m_pUnk24->Stop(TTRUE);
+        m_pNavigator->Stop(TTRUE);
         return TTRUE;
     case 9:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 9))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 9))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(3, -1.0f);
         return TTRUE;
     case 10:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(0x81, -1.0f);
         return TTRUE;
     case 11:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(0xB, -1.0f);
         return TTRUE;
     case 12:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xC))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xC))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(0xC, -1.0f);
         return TTRUE;
     case 13:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(0xD, -1.0f);
         return TTRUE;
     case 14:
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xE))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xE))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(0xD, -1.0f);
         return TTRUE;
     }
@@ -273,31 +273,31 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
 
 TBOOL AAISchedule::StartSchedule(TINT a_iUnk)
 {
-    if (m_iUnk1C && !CanScheduleInterrupt(a_iUnk))
+    if (m_iRunning && !CanScheduleInterrupt(a_iUnk))
         return TFALSE;
     const AAITask **pTasks = (const AAITask **)GetScheduleData(a_iUnk);
-    m_pUnk18->SetScheduleList(pTasks, a_iUnk);
-    m_iUnk1C = TTRUE;
-    m_pUnk20->OnScheduleStarted(a_iUnk);
-    if (!StartTask(m_pUnk18->GetCurrentTask())) {
-        m_pUnk20->OnScheduleFinished(m_pUnk18->GetSchedule(), (void *)TTRUE);
-        m_iUnk1C = TFALSE;
+    m_pManager->SetScheduleList(pTasks, a_iUnk);
+    m_iRunning = TTRUE;
+    m_pBehaviour->OnScheduleStarted(a_iUnk);
+    if (!StartTask(m_pManager->GetCurrentTask())) {
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+        m_iRunning = TFALSE;
     }
-    return m_iUnk1C;
+    return m_iRunning;
 }
 
 TBOOL AAISchedule::CanScheduleInterrupt(TINT a_iUnk)
 {
-    if (!m_iUnk1C)
+    if (!m_iRunning)
         return TTRUE;
 
-    const TINT *pRecord = m_pUnk18->GetRecord();
+    const TINT *pRecord = m_pManager->GetRecord();
     for (TINT i = 0; i < pRecord[4]; i++) {
         if (((const TINT *)pRecord[3])[i] == a_iUnk)
             return TTRUE;
     }
 
-    CustomInterruptMap::Iterator it = m_oCustomInterrupts.Find(m_pUnk18->GetSchedule());
+    CustomInterruptMap::Iterator it = m_oCustomInterrupts.Find(m_pManager->GetSchedule());
     if (it != m_oCustomInterrupts.End()) {
         CustomInterruptList &rList = it->m_Second;
         for (TINT j = 0; j < rList.Size(); j++) {
@@ -328,31 +328,31 @@ void AAISchedule::AppendCustomInterruptToSchedule(TINT a_eSchedule, const TINT *
 
 void AAISchedule::ResetComponent()
 {
-    m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
-    m_pUnk24 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAINavigator>();
-    m_iUnk1C = TFALSE;
-    m_pUnk18->Reset();
+    m_pBehaviour = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
+    m_pNavigator = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAINavigator>();
+    m_iRunning = TFALSE;
+    m_pManager->Reset();
 }
 
 void AAISchedule::UpdateMoveTask(TFLOAT a_fDeltaTime)
 {
-    AAINavigator *pNavigator = m_pUnk24;
+    AAINavigator *pNavigator = m_pNavigator;
     TINT iState = pNavigator->GetStateUnk18();
     if ((TUINT)(iState - 1) > 1U) {
         if (pNavigator->GetResult() != AAINavigator::RESULT_Reached)
-            OnTaskFailed(m_pUnk18->GetCurrentTask());
+            OnTaskFailed(m_pManager->GetCurrentTask());
         else
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
-        m_pUnk24->Stop(TTRUE);
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
+        m_pNavigator->Stop(TTRUE);
         return;
     }
     if (iState == 2) {
         TINT iResult = pNavigator->GetResult();
         pNavigator->Stop(TTRUE);
         if (iResult != AAINavigator::RESULT_Reached)
-            OnTaskFailed(m_pUnk18->GetCurrentTask());
+            OnTaskFailed(m_pManager->GetCurrentTask());
         else
-            OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
+            OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         return;
     }
 
@@ -365,14 +365,14 @@ void AAISchedule::UpdateMoveTask(TFLOAT a_fDeltaTime)
     if (!bWasMoving)
         bStopped = IsJumpState(((ANTWorldEntity *)m_pUnk0C)->GetState()) == TTRUE;
     if (bStarted || bStopped) {
-        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), m_pUnk18->GetCurrentTask()))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), m_pManager->GetCurrentTask()))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(iMoveState, -1.0f);
     }
 }
 
 TINT AAISchedule::GetMoveState()
 {
-    switch (m_pUnk24->GetMoveType()) {
+    switch (m_pNavigator->GetMoveType()) {
     case 0:
         break;
     case 1:

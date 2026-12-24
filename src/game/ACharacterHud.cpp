@@ -63,13 +63,13 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
                            TFLOAT a_fHeight, TFLOAT a_fAngle, TINT a_iNameAnchor,
                            TINT a_iNamePivot, TINT a_iIndex)
 {
-    m_pUnk50 = TNULL;
+    m_pRoot = TNULL;
     m_pUnk54 = TNULL;
     m_pUnk58 = TNULL;
     m_pUnk5C = TNULL;
-    m_pUnk60 = TNULL;
+    m_pBarHolder = TNULL;
     m_pUnk64 = TNULL;
-    m_pUnk68 = TNULL;
+    m_pWeaponHolder = TNULL;
     m_pName = TNULL;
     m_pFont = TNULL;
     m_fUnk74 = 0.0f;
@@ -85,18 +85,18 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     TFLOAT fW, fH;
     m_pUnk54->GetDimensions(fW, fH);
 
-    m_pUnk50 = new T2GUIRectangle();
-    m_pUnk50->Create(fW, fH);
-    m_pUnk50->SetAttachment(4, 4);
-    m_pUnk50->Show();
-    m_pUnk50->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pRoot = new T2GUIRectangle();
+    m_pRoot->Create(fW, fH);
+    m_pRoot->SetAttachment(4, 4);
+    m_pRoot->Show();
+    m_pRoot->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
 
     const TCHAR *szBar = "Bar";
-    m_pUnk60 = new T2GUIRectangle();
-    m_pUnk60->Create(fW * pBlock->m_fUnk70, fH);
-    m_pUnk60->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
-    m_pUnk60->SetAttachment(5, 5);
-    m_pUnk60->Show();
+    m_pBarHolder = new T2GUIRectangle();
+    m_pBarHolder->Create(fW * pBlock->m_fUnk70, fH);
+    m_pBarHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pBarHolder->SetAttachment(5, 5);
+    m_pBarHolder->Show();
 
     m_pUnk58 = new AHudHealthIcon(a_pOwner, szBar, a_iIndex);
     m_pUnk58->SetAttachment(3, 3);
@@ -107,23 +107,23 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pUnk5C->SetAttachment(5, 5);
     m_pUnk5C->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk4C, pBlock->m_fUnk50, pBlock->m_fUnk54, 1.0f));
     m_pUnk5C->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
-    m_pUnk60->AddChildTail(m_pUnk58);
-    m_pUnk60->AddChildTail(m_pUnk5C);
+    m_pBarHolder->AddChildTail(m_pUnk58);
+    m_pBarHolder->AddChildTail(m_pUnk5C);
 
-    m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Create(fW * pBlock->m_fUnk78, fH);
-    m_pUnk68->SetAttachment(3, 3);
-    m_pUnk68->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
-    m_pUnk68->Show();
+    m_pWeaponHolder = new T2GUIRectangle();
+    m_pWeaponHolder->Create(fW * pBlock->m_fUnk78, fH);
+    m_pWeaponHolder->SetAttachment(3, 3);
+    m_pWeaponHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pWeaponHolder->Show();
     m_pUnk64 = new AHudWeaponIcon(m_pOwner, -a_fAngle);
     m_pUnk64->SetAttachment(4, 4);
-    m_pUnk68->AddChildTail(m_pUnk64);
+    m_pWeaponHolder->AddChildTail(m_pUnk64);
 
-    m_pUnk50->AddChildTail(m_pUnk54);
-    m_pUnk50->AddChildTail(m_pUnk60);
-    m_pUnk50->AddChildTail(m_pUnk68);
-    m_pUnk50->m_oTransform.Rotate(a_fAngle);
-    AddChildTail(m_pUnk50);
+    m_pRoot->AddChildTail(m_pUnk54);
+    m_pRoot->AddChildTail(m_pBarHolder);
+    m_pRoot->AddChildTail(m_pWeaponHolder);
+    m_pRoot->m_oTransform.Rotate(a_fAngle);
+    AddChildTail(m_pRoot);
 
     TINT iPlayer = a_pOwner->m_iUnk314;
     const TWCHAR *wszName = GetCharacterName(iPlayer);
@@ -133,7 +133,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pName->SetAttachment(a_iNameAnchor, a_iNamePivot);
     m_pName->Show();
     m_pName->m_fUnk84 = pBlock->m_fUnk228;
-    m_pName->m_fUnk80 = pBlock->m_fUnk22C;
+    m_pName->m_fAlphaSpeed = pBlock->m_fUnk22C;
     TBOOL bCreated = APlayerManager::IsSingletonCreated();
     if (bCreated == TTRUE && iPlayer != 4)
         m_pName->SetBaseColour(APlayerManager::ms_pSingleton->GetColour(iPlayer));
@@ -159,11 +159,11 @@ ACharacterHud::~ACharacterHud()
             delete m_pUnk58;
         m_pUnk58 = TNULL;
     }
-    if (m_pUnk60) {
-        m_pUnk60->RemoveFromParent();
-        if (m_pUnk60)
-            delete m_pUnk60;
-        m_pUnk60 = TNULL;
+    if (m_pBarHolder) {
+        m_pBarHolder->RemoveFromParent();
+        if (m_pBarHolder)
+            delete m_pBarHolder;
+        m_pBarHolder = TNULL;
     }
     if (m_pUnk64) {
         m_pUnk64->RemoveFromParent();
@@ -171,11 +171,11 @@ ACharacterHud::~ACharacterHud()
             delete m_pUnk64;
         m_pUnk64 = TNULL;
     }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        if (m_pUnk68)
-            delete m_pUnk68;
-        m_pUnk68 = TNULL;
+    if (m_pWeaponHolder) {
+        m_pWeaponHolder->RemoveFromParent();
+        if (m_pWeaponHolder)
+            delete m_pWeaponHolder;
+        m_pWeaponHolder = TNULL;
     }
     if (m_pUnk54) {
         m_pUnk54->RemoveFromParent();
@@ -183,11 +183,11 @@ ACharacterHud::~ACharacterHud()
             delete m_pUnk54;
         m_pUnk54 = TNULL;
     }
-    if (m_pUnk50) {
-        m_pUnk50->RemoveFromParent();
-        if (m_pUnk50)
-            delete m_pUnk50;
-        m_pUnk50 = TNULL;
+    if (m_pRoot) {
+        m_pRoot->RemoveFromParent();
+        if (m_pRoot)
+            delete m_pRoot;
+        m_pRoot = TNULL;
     }
     if (m_pName) {
         m_pName->RemoveFromParent();

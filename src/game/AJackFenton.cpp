@@ -69,7 +69,7 @@ AJackFenton::AJackFenton()
     AAIPathFinder *pPath = FindComponent<AAIPathFinder>();
     ANTWorldEntity *pEntity = this;
     ANTCharEntity *pChar = this;
-    pPath->m_iUnk1C = 4;
+    pPath->m_iMoveMask = 4;
     pChar->m_fUnk158 = 1.0f;
     pChar->m_fUnk15C = 1.0f;
 
@@ -80,7 +80,7 @@ AJackFenton::AJackFenton()
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     pChar->m_iUnk22C = 1;
 
-    m_pUnk3B4 = new ADizzyStars(pEntity, -1.0f);
+    m_pDizzyStars = new ADizzyStars(pEntity, -1.0f);
 
     ANTWorldEntity *pJack = ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
@@ -122,8 +122,8 @@ AJackFenton::~AJackFenton()
             lbl_801958A0->DestroyInstance(pGlove);
         }
     }
-    if (m_pUnk3B4 != TNULL)
-        delete m_pUnk3B4;
+    if (m_pDizzyStars != TNULL)
+        delete m_pDizzyStars;
 }
 
 void *AJackFenton::CreateBehaviour()
@@ -198,11 +198,11 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
         }
         TurnTowardsTarget();
     }
-    if (IsKnockedDown() != 0 && m_pUnk3B4->m_iUnk18 == 0)
-        m_pUnk3B4->Start();
-    else if (IsKnockedDown() == 0 && m_pUnk3B4->m_iUnk18 != 0)
-        m_pUnk3B4->Stop();
-    m_pUnk3B4->Update(a_fDeltaTime);
+    if (IsKnockedDown() != 0 && m_pDizzyStars->m_iShown == 0)
+        m_pDizzyStars->Start();
+    else if (IsKnockedDown() == 0 && m_pDizzyStars->m_iShown != 0)
+        m_pDizzyStars->Stop();
+    m_pDizzyStars->Update(a_fDeltaTime);
 }
 
 void AJackFenton::PreRenderUpdate()
@@ -375,7 +375,7 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
             if (pEvent->m_strName == lbl_801971D8) {
                 if (pChar->m_iUnk2B4 != 0)
                     m_oComponents.m_pMotor->ResetComponent();
-                m_iUnk3BC = -1;
+                m_iLastAttack = -1;
                 pChar->m_iUnk280 = 0;
             }
         }
@@ -389,8 +389,8 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
 void AJackFenton::SetFrozen(TINT a_iUnk)
 {
     AEnemy::SetFrozen(a_iUnk);
-    ADizzyStars *pEffect = m_pUnk3B4;
-    if (pEffect->m_iUnk18 != 0)
+    ADizzyStars *pEffect = m_pDizzyStars;
+    if (pEffect->m_iShown != 0)
         pEffect->Stop();
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
 }

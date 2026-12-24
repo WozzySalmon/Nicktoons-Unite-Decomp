@@ -24,7 +24,7 @@ public:
     ~ACameraTargetNode() {}
     ANTWorldEntity *m_pEntity; // 0x08: the entity (a pointer to this node is at its 0xBC)
     TFLOAT m_fValue; // 0x0C: the entity's slot 23 gets it
-    TINT m_iUnk10; // 0x10: set while the entity is touched
+    TINT m_iTouched; // 0x10: set while the entity is touched
 
     // ACameraController::UpdateSeeThroughEntities reads and writes the node through these. They
     // give the same instructions as the fields, but each call adds notes to
@@ -35,8 +35,8 @@ public:
     void SetValue(TFLOAT a_fValue) { m_fValue = a_fValue; }
     ANTWorldEntity *GetEntity() const { return m_pEntity; }
     void SetEntity(ANTWorldEntity *a_pEntity) { m_pEntity = a_pEntity; }
-    TINT GetUnk10() const { return m_iUnk10; }
-    void SetUnk10(TINT a_iUnk10) { m_iUnk10 = a_iUnk10; }
+    TINT GetUnk10() const { return m_iTouched; }
+    void SetUnk10(TINT a_iUnk10) { m_iTouched = a_iUnk10; }
 };
 class AAnimatableObject;
 
@@ -61,7 +61,7 @@ public:
 // calls it the state controller). It is an animated world entity: its
 // constructor (fn_7F06FB78) starts with ANTWorldEntityAnimated's, and its code
 // is in game/ACameraController.cpp. It follows the players with the game camera
-// (m_pUnk164) in one of five modes (m_iUnk160). Functions keep their
+// (m_pCamera) in one of five modes (m_iMode). Functions keep their
 // addresses' names.
 // The camera world (the constructor's argument, kept at 0x168): the scripted
 // camera nodes and the areas that choose between them.
@@ -140,9 +140,9 @@ public:
     void SetMode(TINT a_iUnk);
     void AddShake(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2);
     void SetPan(const class TVector2 &a_rAxes);
-    // The address of m_vUnk1A0.
+    // The address of m_vLookAt.
     const TVector4 *GetLookAt();
-    // A copy of m_vUnk1A0 (ACalamitous::UpdateFacing inlines it). TSTRIPPED:
+    // A copy of m_vLookAt (ACalamitous::UpdateFacing inlines it). TSTRIPPED:
     // game/ACameraController.cpp writes every inline member, and the original has
     // no copy.
     TVector4 GetUnk1A0() const TSTRIPPED;
@@ -200,30 +200,30 @@ public:
     void UpdatePathSpeed(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_fDistance);
 
     TUINT8 m_aUnk154[0x160 - 0x154];
-    TINT m_iUnk160; // 0x160: the mode (0 to 4)
-    ACameraView *m_pUnk164; // 0x164: the camera (ACamera)
-    ACameraWorldView *m_pUnk168; // 0x168: the constructor's argument
+    TINT m_iMode; // 0x160: the mode (0 to 4)
+    ACameraView *m_pCamera; // 0x164: the camera (ACamera)
+    ACameraWorldView *m_pWorld; // 0x168: the constructor's argument
     TINT m_iUnk16C; // 0x16C
     TINT m_iUnk170; // 0x170
-    TINT m_iUnk174; // 0x174: the bone "ss_cam" of the model at 0xD0
-    TINT m_iUnk178; // 0x178: APropPlayerTeleport sets this when it teleports
+    TINT m_iSequenceBone; // 0x174: the bone "ss_cam" of the model at 0xD0
+    TINT m_iTeleported; // 0x178: APropPlayerTeleport sets this when it teleports
     TFLOAT m_fUnk17C; // 0x17C
     TFLOAT m_fUnk180; // 0x180
     TFLOAT m_fUnk184; // 0x184
     TUINT8 m_aUnk188[0x190 - 0x188];
     TVector4 m_vUnk190; // 0x190
-    TVector4 m_vUnk1A0; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
+    TVector4 m_vLookAt; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
     TVector2 m_vUnk1B0; // 0x1B0
     TINT m_iUnk1B8; // 0x1B8
     ANTWorldEntity *m_pUnk1BC; // 0x1BC
     TGenericListener m_oListener1C0; // 0x1C0: the animation events (AnimationEventCallback)
     TUINT8 m_aUnk1D4[0x1E0 - 0x1D4];
-    ACameraShake m_aUnk1E0[10]; // 0x1E0: shakes
-    TINT m_iUnk3C0; // 0x3C0: how many of m_aUnk1E0 are in use
+    ACameraShake m_aShakes[10]; // 0x1E0: shakes
+    TINT m_iNumShakes; // 0x3C0: how many of m_aShakes are in use
     T2DList<ACameraTargetNode> m_oUnk3C4; // 0x3C4
     T2DList<ACameraTargetNode> m_oUnk3CC; // 0x3CC
     T2DList<ACameraTargetNode> m_oUnk3D4; // 0x3D4
-    T2DList<ACameraTargetNode> m_oUnk3DC; // 0x3DC: the free nodes
+    T2DList<ACameraTargetNode> m_oFreeNodes; // 0x3DC: the free nodes
     TUINT8 m_aUnk3E4[0x3F0 - 0x3E4];
     TVector4 m_aUnk3F0[8]; // 0x3F0
     TINT m_iUnk470; // 0x470: how many of m_aUnk3F0 are in use
@@ -250,7 +250,7 @@ public:
     TINT m_iUnk514; // 0x514
     TINT m_iUnk518; // 0x518
     AAnimatableObject *m_pUnk51C; // 0x51C
-    ANamedAnimation *m_pUnk520; // 0x520: the named animation
+    ANamedAnimation *m_pFlyThroughAnimation; // 0x520: the named animation
     TFLOAT m_fUnk524; // 0x524
     TINT m_iUnk528; // 0x528
     TUINT8 m_aUnk52C[0x530 - 0x52C];
@@ -264,6 +264,6 @@ public:
 
 inline ACameraControllerSingleton::ACameraControllerSingleton() { ACameraController::ms_pSingleton = static_cast<ACameraController *>(this); }
 inline ACameraControllerSingleton::~ACameraControllerSingleton() { ACameraController::ms_pSingleton = TNULL; }
-inline TVector4 ACameraController::GetUnk1A0() const { return m_vUnk1A0; }
+inline TVector4 ACameraController::GetUnk1A0() const { return m_vLookAt; }
 
 #endif

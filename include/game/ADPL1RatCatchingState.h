@@ -22,10 +22,10 @@ public:
 
     TINT m_iState5C;          // 0x5C: 0, 1
     TFLOAT m_fTimer60;        // 0x60
-    ANTWorldEntity *m_pUnk64; // 0x64: "RatRoomDoor"
-    ANTWorldEntity *m_pUnk68; // 0x68: "OvershadowBoxDoor"
-    AActorBoxGhost *m_pUnk6C; // 0x6C: "BoxGhost"
-    TWCHAR m_vecUnk70[8];    // 0x70: the property-receiver buffer
+    ANTWorldEntity *m_pRatRoomDoor; // 0x64: "RatRoomDoor"
+    ANTWorldEntity *m_pBoxDoor; // 0x68: "OvershadowBoxDoor"
+    AActorBoxGhost *m_pBoxGhost; // 0x6C: "BoxGhost"
+    TWCHAR m_wszMessage[8];    // 0x70: the property-receiver buffer
     TUINT8 m_aUnk80[0xF0];    // 0x80..0x16F
 };
 

@@ -64,17 +64,17 @@ void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
 TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
 {
     TVector4 vec;
-    AAIBehaviour *pUnk20 = m_pUnk20;
+    AAIBehaviour *pUnk20 = m_pBehaviour;
     TBOOL bFound = 0;
     switch (a_iUnk) {
     case 0x90:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->GetEscortGoal(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->BuildPath(vec, 0, 0.01f, 0) == 0)
+        if (bFound != 0 && ((AAINavigator *)m_pNavigator)->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x91:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->GetPointOnPath(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->BuildPath(vec, 0, 0.01f, 0) == 0)
+        if (bFound != 0 && ((AAINavigator *)m_pNavigator)->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x92:
@@ -82,7 +82,7 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x0F:
         ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
-        ((AAINavigator *)m_pUnk24)->Stop(1);
+        ((AAINavigator *)m_pNavigator)->Stop(1);
         return TTRUE;
     case 0x10:
         ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
@@ -94,7 +94,7 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
 
 void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    AAIBehaviour *pUnk20 = m_pUnk20;
+    AAIBehaviour *pUnk20 = m_pBehaviour;
     AFriendEntity *pFriend = 0;
 
     if (((TObject *)((TUINT8 *)m_pUnk0C + 0x18))->IsA(&AFriendEntity::ms_oClass) == TTRUE)
@@ -114,8 +114,8 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     case 4: {
         TINT id = -1;
-        if (m_pUnk18->m_pUnk4 != TNULL)
-            id = m_pUnk18->m_iUnk8;
+        if (m_pManager->m_ppTasks != TNULL)
+            id = m_pManager->m_iUnk8;
         if (id == 0x77) {
             if (((ASandyBehaviourEscort *)pUnk20)->IsPlayerTooFar() != 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 1) {
@@ -132,8 +132,8 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
     case 0xF: {
         TINT id = -1;
-        if (m_pUnk18->m_pUnk4 != TNULL)
-            id = m_pUnk18->m_iUnk8;
+        if (m_pManager->m_ppTasks != TNULL)
+            id = m_pManager->m_iUnk8;
         if (id == 0x78) {
             if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->GetEscortFlag() == 0)
@@ -154,7 +154,7 @@ void ASanyEscortSchedule::OnTaskFailed(TINT a_iUnk)
     if (a_iUnk == 4) {
         OnTaskFinished(4, 0);
         StartSchedule(0x78);
-        static_cast<ASandyBehaviourEscort *>(m_pUnk20)->m_fUnkE8 = 2.0f;
+        static_cast<ASandyBehaviourEscort *>(m_pBehaviour)->m_fUnkE8 = 2.0f;
     }
     AAISchedule::OnTaskFailed(a_iUnk);
 }

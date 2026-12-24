@@ -23,7 +23,7 @@ TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
 
 
 AAIPathFinder::AAIPathFinder()
-    : ANTEntityComponent(), m_pProbe(TNULL), m_iUnk1C(0xFF), m_oNodes(&lbl_80197624, 0x10, 0x10)
+    : ANTEntityComponent(), m_pProbe(TNULL), m_iMoveMask(0xFF), m_oNodes(&lbl_80197624, 0x10, 0x10)
 {
 }
 
@@ -148,8 +148,8 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     }
 
     if (IsBlocked(iResult) && a_eMoveKind == 0 && m_pProbe->m_oObstruction.m_pObject != TNULL &&
-        m_pProbe->m_oObstruction.m_pObject->m_iUnk3C == 2) {
-        ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_oObstruction.m_pObject->m_pUnk34);
+        m_pProbe->m_oObstruction.m_pObject->m_iOwnerKind == 2) {
+        ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_oObstruction.m_pObject->m_pOwner);
         AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
         if (pTheirMotor != TNULL) {
             // Through a reference: the original reads vStart.z through the
@@ -165,7 +165,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
                         pTheirMotor->GetCurrentSpeed() > pOurMotor->GetCurrentSpeed())) {
                 vGoal = a_rvGoal;
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
-            } else if (AskToStepAside(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
+            } else if (AskToStepAside(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pOwner)) {
                 vGoal = a_rvGoal;
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
             }
@@ -195,7 +195,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
         if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
             ((ANTCharEntity *)m_pUnk0C)->OnPathObstructed(m_pProbe->m_oObstruction.m_pObject);
-            TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iUnk3C;
+            TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iOwnerKind;
             if ((uiType - 1) <= 1)
                 return -2;
             if (uiType == 0)
@@ -234,7 +234,7 @@ TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, 
 {
     m_oNodes.Clear();
     if (AAINetwork::GetSingleton()->FindPath(a_pStartNode, a_pEndNode, &m_oNodes,
-                                             (ANTCharEntity *)m_pUnk0C, m_iUnk1C, 0, TNULL)) {
+                                             (ANTCharEntity *)m_pUnk0C, m_iMoveMask, 0, TNULL)) {
         a_pPath->ClearPath();
         T2DynamicVector<AAINode *>::Iterator it = m_oNodes.End();
         AAIWaypoint *pPrevious = TNULL;

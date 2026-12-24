@@ -21,7 +21,7 @@ ALoadingIcon::ALoadingIcon()
 {
     m_iFrame = 0;
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-    m_iUnk0C = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
+    m_iLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
     m_pMaterial = ((T2GUIRenderer *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
 
     m_pBackground = new T2GUIRectangle();
@@ -51,7 +51,7 @@ ALoadingIcon::~ALoadingIcon()
     if (m_pBackground)
         delete m_pBackground;
     ((T2GUIRenderer *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
-    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk0C);
+    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLibrary);
 }
 
 TBOOL ALoadingIcon::Update(TFLOAT a_fDeltaTime)

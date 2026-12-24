@@ -263,22 +263,22 @@ void AWeaponCleftBoyWonder::FireChinShot()
         vDirection.Normalise();
     }
     vDirection.w = 1.0f;
-    vStart.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkF4;
+    vStart.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftShotHeight;
     TVector4 vPos;
     FindGround(vStart, vPos);
     m_pShot->StartShot(vPos, 0, 1.0f);
     vPos.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkFC;
-    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkE8);
+    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftShotSpeed);
     TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x16, vPos, vDirection);
     if (pShot) {
         AWeaponManager *pUpgrades = AWeaponManager::ms_pSingleton;
         TINT iWeapon = GetWeaponType();
         TFLOAT fRange;
         if (pUpgrades->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) == 1)
-            fRange = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk14;
+            fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk14;
         else
-            fRange = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk18;
-        ((AProjectileCleft *)pShot)->SetUp(fRange / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkE8, m_pEntity);
+            fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk18;
+        ((AProjectileCleft *)pShot)->SetUp(fRange / AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftShotSpeed, m_pEntity);
         ShowTrail(3);
         Rumble(1, 2, 4);
     }
@@ -289,11 +289,11 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
     // Two ground probes, each in its own block: the second probe's hits
     // buffer reuses the first one's frame slot once that block ends.
     {
-        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkF8;
+        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftGroundDistance;
         ACollisionHitList oHits;
         ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance,
                                                                            &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
-        if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && fDistance >= 0.0f) {
+        if (pResult && (TUINT)(pResult->m_iOwnerKind - 1) <= 1 && fDistance >= 0.0f) {
             ANTWorldEntity *pGround = GetHitEntity(pResult);
             TBOOL bGround = TTRUE;
             if (!(pGround->m_ucUnkB8 & 0x80))
@@ -307,7 +307,7 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
         }
     }
     {
-        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkF8;
+        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftGroundDistance;
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
                                                      1, -0xB1, 0x27)) {

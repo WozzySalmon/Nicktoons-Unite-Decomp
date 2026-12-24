@@ -65,19 +65,19 @@ public:
     TINT IsForAnyPlayer();
     TBOOL IsPlayerNear();
 
-    TINT m_iUnk170;                  // 0x170: the pickup's state (0, 1 or 2)
-    TINT m_iUnk174;                  // 0x174: the ability id from "Ability"
+    TINT m_iPickupState;                  // 0x170: the pickup's state (0, 1 or 2)
+    TINT m_iAbility;                  // 0x174: the ability id from "Ability"
     AAbilityPodHints m_oHints;       // 0x178
-    TINT m_iUnk188;                  // 0x188: the pickup's activation state
+    TINT m_iForAnyPlayer;                  // 0x188: the pickup's activation state
     TFLOAT m_fUnk18C;                // 0x18C
-    TINT m_iUnk190;                  // 0x190: the ability group
+    TINT m_iAbilityOwner;                  // 0x190: the ability group
     APlayerEntity *m_pPlayer194;     // 0x194
     TFLOAT m_fUnk198;                // 0x198
     TINT m_iUnk19C;                  // 0x19C
     TVector4 m_vUnk1A0;              // 0x1A0
     TINT m_iUnk1B0;                  // 0x1B0
     TINT m_iUnk1B4;                  // 0x1B4
-    TINT m_iUnk1B8;                  // 0x1B8: the "HintID" index
+    TINT m_iHintID;                  // 0x1B8: the "HintID" index
     AAnimatableObject *m_pAnim1BC;   // 0x1BC
     AModelInstance *m_pModel1C0;     // 0x1C0
     AModelInstance *m_pModel1C4;     // 0x1C4
@@ -94,7 +94,7 @@ public:
 };
 
 inline TINT AAbilityPod::PushesCharacters() { return 1; }
-inline TFLOAT AAbilityPod::GetMarkerHeight() { return (m_iUnk188 != 0) ? -1.4f : -0.4f; }
+inline TFLOAT AAbilityPod::GetMarkerHeight() { return (m_iForAnyPlayer != 0) ? -1.4f : -0.4f; }
 
 inline void AAbilityPod::AddHint(TINT a_iAbility, TINT a_iString)
 {

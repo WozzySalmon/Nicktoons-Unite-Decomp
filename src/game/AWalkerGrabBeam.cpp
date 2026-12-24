@@ -87,7 +87,7 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
     m_oEnd->m_uiUnk14 |= 0x10;
     m_oEnd->SetBlendModeAlpha();
     m_oEnd->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
-    m_oEnd->m_vUnk20 = TVector4(1.0f, 0.4f, 1.0f, 1.0f);
+    m_oEnd->m_vScale = TVector4(1.0f, 0.4f, 1.0f, 1.0f);
 }
 
 AWalkerGrabBeam::~AWalkerGrabBeam()

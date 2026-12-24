@@ -45,7 +45,7 @@ void AParticleMarker::UpdateModel()
 {
     m_pUnk64->SetPosition(m_vPos);
     TFLOAT fScale = GetDistanceScale() * m_fUnk60;
-    m_pUnk64->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+    m_pUnk64->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
     m_pUnk64->SetOpacity(m_fUnk10);
     m_pUnk64->SetFXMeshValues(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);
     m_pUnk64->UpdateBillboard();

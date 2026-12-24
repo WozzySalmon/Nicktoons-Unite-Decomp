@@ -117,8 +117,8 @@ public:
     TVector3 GetPosition() const { return m_vPosition; }
 
     TVector3 m_vPosition;  // 0x24
-    TFLOAT m_fUnk30;       // 0x30: the time left
-    TFLOAT m_fUnk34;       // 0x34: the rise speed
+    TFLOAT m_fTimeLeft;       // 0x30: the time left
+    TFLOAT m_fRiseSpeed;       // 0x34: the rise speed
 };
 
 // The order of the shown numbers: nearest first (a difference within 1e-6

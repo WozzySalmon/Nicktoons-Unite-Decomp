@@ -18,7 +18,7 @@ extern TPString8 g_strUnk80197220 __asm__("lbl_80197220");
 
 TDEFINE_CLASS(AActor, ANTWorldEntityAnimated, 0x10000, 16);
 
-AActor::AActor() : m_iUnk164(-1)
+AActor::AActor() : m_iSound(-1)
 {
 }
 
@@ -107,19 +107,19 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
 
 void AActor::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk164 != -1)
-        ASoundManager::ms_pSingleton->SetCuePosition(m_iUnk164, m_vTranslation, 0.0f);
+    if (m_iSound != -1)
+        ASoundManager::ms_pSingleton->SetCuePosition(m_iSound, m_vTranslation, 0.0f);
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
 }
 
 void AActor::SetSoundPlaying(TINT a_iEnable, TINT a_iSound)
 {
     if (a_iEnable == 1) {
-        if (m_iUnk164 == -1)
-            m_iUnk164 = ASoundManager::ms_pSingleton->PlayCue3D(
+        if (m_iSound == -1)
+            m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(
                 a_iSound, m_vTranslation.AsVector3(), -1.0f);
-    } else if (m_iUnk164 != -1) {
-        ASoundManager::ms_pSingleton->StopCue(m_iUnk164);
-        m_iUnk164 = -1;
+    } else if (m_iSound != -1) {
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
+        m_iSound = -1;
     }
 }

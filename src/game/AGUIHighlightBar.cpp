@@ -6,7 +6,7 @@
 extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
 
 AGUIHighlightBar::AGUIHighlightBar(TUINT32 a_uiColour, TINT a_iUnk)
-    : AGUIFrame(a_iUnk, a_uiColour, 1, 0, lbl_800A5004), m_pUnkB4(TNULL), m_pUnkB8(TNULL), m_iUnkBC(0)
+    : AGUIFrame(a_iUnk, a_uiColour, 1, 0, lbl_800A5004), m_pFirst(TNULL), m_pSelected(TNULL), m_iMoveToTop(0)
 {
 }
 
@@ -16,10 +16,10 @@ AGUIHighlightBar::~AGUIHighlightBar()
 
 void AGUIHighlightBar::AddEntry(AGUIMenuEntry *a_pEntry)
 {
-    if (m_pUnkB4 != TNULL)
-        a_pEntry->LinkAfter(m_pUnkB4);
+    if (m_pFirst != TNULL)
+        a_pEntry->LinkAfter(m_pFirst);
     else
-        m_pUnkB4 = a_pEntry;
+        m_pFirst = a_pEntry;
     AddChildTail(a_pEntry);
 }
 
@@ -27,7 +27,7 @@ void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
 {
     TFLOAT fY = a_fTop;
     m_fUnk34 = 0.0f;
-    AGUIMenuEntry *pEntry = m_pUnkB4;
+    AGUIMenuEntry *pEntry = m_pFirst;
     m_fUnk38 = 0.0f;
     if (pEntry != TNULL) {
         do {
@@ -43,7 +43,7 @@ void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
             m_fUnk34 = fMax;
             fY += fHeight * 0.5f + pEntry->Unk18();
             pEntry = pEntry->m_pUnk50;
-        } while (pEntry != m_pUnkB4);
+        } while (pEntry != m_pFirst);
         SelectEntry(pEntry);
     }
     if (a_fWidth != -1.0f)
@@ -53,18 +53,18 @@ void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
 
 TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
 {
-    AGUIMenuEntry *pEntry = m_pUnkB4;
+    AGUIMenuEntry *pEntry = m_pFirst;
     if (pEntry != TNULL) {
         do {
             pEntry->UpdateEntry(a_fDeltaTime);
             pEntry = pEntry->m_pUnk50;
-        } while (pEntry != m_pUnkB4);
+        } while (pEntry != m_pFirst);
         TINT iResult;
-        if (m_pUnkB8 != TNULL && a_piButtons != TNULL) {
+        if (m_pSelected != TNULL && a_piButtons != TNULL) {
             if (*a_piButtons & 0x40) {
                 T2GUITransform oTransform;
                 TVector2 vPoint;
-                pEntry = m_pUnkB4;
+                pEntry = m_pFirst;
                 do {
                     pEntry->GetInvScreenTransform(oTransform);
                     oTransform.Transform(vPoint, *(const TVector2 *)(a_piButtons + 1));
@@ -73,12 +73,12 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                         break;
                     }
                     pEntry = pEntry->m_pUnk50;
-                } while (pEntry != m_pUnkB4);
+                } while (pEntry != m_pFirst);
             }
-            iResult = m_pUnkB8->Unk14((const TUINT32 *)a_piButtons);
+            iResult = m_pSelected->Unk14((const TUINT32 *)a_piButtons);
             if (iResult == 0) {
                 if (*a_piButtons & 1) {
-                    AGUIMenuEntry *pSelected = m_pUnkB8;
+                    AGUIMenuEntry *pSelected = m_pSelected;
                     AGUIMenuEntry *pNext = pSelected->m_pUnk4C;
                     while (pNext->m_pUnk4C != TNULL && !pNext->m_bEnabled) {
                         pNext = pNext->m_pUnk4C;
@@ -88,7 +88,7 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                     if (pSelected != pNext)
                         SelectEntry(pNext);
                 } else if (*a_piButtons & 2) {
-                    AGUIMenuEntry *pSelected = m_pUnkB8;
+                    AGUIMenuEntry *pSelected = m_pSelected;
                     AGUIMenuEntry *pNext = pSelected->m_pUnk50;
                     while (pNext->m_pUnk50 != TNULL && !pNext->m_bEnabled) {
                         pNext = pNext->m_pUnk50;
@@ -109,29 +109,29 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
 
 void AGUIHighlightBar::SelectEntry(AGUIMenuEntry *a_pEntry)
 {
-    if (m_pUnkB8 != TNULL)
-        m_pUnkB8->Unhighlight();
-    m_pUnkB8 = a_pEntry;
+    if (m_pSelected != TNULL)
+        m_pSelected->Unhighlight();
+    m_pSelected = a_pEntry;
     if (a_pEntry != TNULL) {
-        if (m_iUnkBC == 1) {
+        if (m_iMoveToTop == 1) {
             a_pEntry->RemoveFromParent();
-            AddChildTail(m_pUnkB8);
+            AddChildTail(m_pSelected);
         }
-        m_pUnkB8->Highlight();
+        m_pSelected->Highlight();
     }
 }
 
 TINT AGUIHighlightBar::GetSelectedIndex()
 {
-    if (m_pUnkB8 == TNULL)
+    if (m_pSelected == TNULL)
         return -1;
     TINT i = 0;
-    AGUIMenuEntry *pEntry = m_pUnkB4;
+    AGUIMenuEntry *pEntry = m_pFirst;
     do {
-        if (m_pUnkB8 == pEntry)
+        if (m_pSelected == pEntry)
             break;
         pEntry = pEntry->m_pUnk50;
         i++;
-    } while (pEntry != m_pUnkB4);
+    } while (pEntry != m_pFirst);
     return i;
 }

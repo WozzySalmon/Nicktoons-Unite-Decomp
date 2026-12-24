@@ -86,7 +86,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);
-            if (!pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass))
+            if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))
                 AEnemyManager::ms_pSingleton->SpawnEnemy(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
                                                          1, TNULL, 1);
             // The hit point and the surface normal: the original computes

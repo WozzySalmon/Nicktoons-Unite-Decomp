@@ -39,7 +39,7 @@ void AShieldPopper::Raise()
     AShield::Raise();
     m_iUnk15C = 1;
     SetVisible(1);
-    m_pUnk20->m_iUnk38 = 0x80;
+    m_pUnk20->m_iFlags = 0x80;
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());

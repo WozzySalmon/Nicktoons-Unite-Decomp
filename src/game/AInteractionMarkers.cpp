@@ -47,7 +47,7 @@ TINT AInteractionMarkers::RateTarget(ANTWorldEntity &a_rTarget)
         if (a_rTarget.GetClass()->IsA(pAbilityPod)) {
             if (a_rTarget.CanInteract()) {
                 if (((AAbilityPod &)a_rTarget).IsForAnyPlayer() == 0)
-                    return (((APlayerEntity *)GetOwner())->m_pUnk318 == ((AAbilityPod &)a_rTarget).m_iUnk190) ? 2 : 1;
+                    return (((APlayerEntity *)GetOwner())->m_pUnk318 == ((AAbilityPod &)a_rTarget).m_iAbilityOwner) ? 2 : 1;
                 return 2;
             }
         }
