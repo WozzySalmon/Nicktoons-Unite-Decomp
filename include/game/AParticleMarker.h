@@ -2,7 +2,7 @@
 #define GAME_APARTICLEMARKER_H
 
 #include "game/ATargetMarker.h"
-#include "game/TUnk7F1F6A24.h"
+#include "game/AKeyframedPair.h"
 #include "toshi/TPString8.h"
 
 class AModelInstance;
@@ -24,7 +24,7 @@ public:
     // AParticleMarker::CreateIconModel: creates the model.
     void CreateIconModel(TPString8 a_oName);
 
-    TUnk7F1F6A24 m_oCurve;     // 0x30..0x5F
+    AKeyframedPair m_oCurve;     // 0x30..0x5F
     TFLOAT m_fUnk60;           // 0x60
     AModelInstance *m_pUnk64;  // 0x64
 };

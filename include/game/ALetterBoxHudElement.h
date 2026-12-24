@@ -2,7 +2,7 @@
 #define GAME_ALETTERBOXHUDELEMENT_H
 
 #include "game/AHudElement.h"
-#include "game/TUnk24.h"
+#include "game/AHudRecord.h"
 #include "game/APictureHudElement.h"
 #include "game/T2GUIElement.h"
 #include "game/AHudData.h"
@@ -48,7 +48,7 @@ inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGU
 
 // The object at lbl_801956D8+4: the screen dimensions at 0x6C/0x6E
 // and the letterbox event emitter at 0xC0.
-class TUnk801956D8_4 {
+class AGUIScreenView {
 public:
     // The screen's width as a float (the message box's constructor).
     TFLOAT GetWidth() const { return m_iUnk6C; }
@@ -61,18 +61,18 @@ public:
 };
 
 // The object in lbl_801956D8: the GUI manager (as in AGameState.cpp).
-// TUnk801956D8.h declares the same object with TUINT32 m_uiUnkD0 when it is
+// AGUISystemView.h declares the same object with TUINT32 m_uiUnkD0 when it is
 // included first; only one definition is active in a translation unit.
-#ifndef GAME_TUNK801956D8_H
+#ifndef GAME_AGUISYSTEMVIEW_H
 class AGUITextureFactory;
 class AGUIRenderObject;
 
-class TUnk801956D8 {
+class AGUISystemView {
 public:
     void Shutdown() __asm__("Shutdown__10AGUISystem");
 
     TUINT8 m_aUnk00[0x4];
-    TUnk801956D8_4 *m_pUnk4;
+    AGUIScreenView *m_pUnk4;
     TUINT8 m_aUnk08[0x30];
     AGUITextureFactory *m_pUnk38; // 0x38
     TUINT8 m_aUnk3C[0x30];
@@ -87,11 +87,11 @@ public:
     T2GUIElement *GetRootElement() const { return (T2GUIElement *)m_pUnkCC; }
     TINT m_iUnkD0;                 // 0xD0
 
-    static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
+    static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
 #endif
 
-class TUnk801956C4 {
+class ATitleFont {
 public:
     static void *ms_pValue __asm__("lbl_801956C4");
 };

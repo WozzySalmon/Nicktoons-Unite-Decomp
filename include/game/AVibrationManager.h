@@ -1,7 +1,7 @@
 #ifndef GAME_AVIBRATIONMANAGER_H
 #define GAME_AVIBRATIONMANAGER_H
 
-#include "game/TUnk7F02F74CEntry.h"
+#include "game/AVibrationEffect.h"
 #include "game/TUnk800B7048.h"
 #include "toshi/T2Array.h"
 #include "toshi/TSingleton.h"
@@ -21,14 +21,14 @@ public:
     void Stop(TINT a_iIndex);
     TINT Play(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3);
     TBOOL CheckHigherPriority(TINT a_i0, TINT a_i1);
-    TINT AddRequest(const TUnk7F02F74CEntry &a_rEntry);
+    TINT AddRequest(const AVibrationEffect &a_rEntry);
     TINT FindFreeRequest();
     TINT ChooseEffect(TINT a_i0, TINT a_i1);
     TFLOAT GetEffectLength(TINT a_iIndex);
     TBOOL GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
     // 0x000: the empty TSingleton base still takes 4 bytes
-    T2Array<TUnk7F02F74CEntry, 32> m_aEntries; // 0x004
+    T2Array<AVibrationEffect, 32> m_aEntries; // 0x004
     TINT m_i404;                      // 0x404
     TINT m_iUnk408;                   // 0x408: toggled by AFlyThroughState
 };

@@ -251,7 +251,7 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
-    TUnk80195B28Inner *pOffsets = AGhostData::ms_pSingleton->m_pUnk8;
+    AGhostTuning *pOffsets = AGhostData::ms_pSingleton->m_pUnk8;
     switch (a_iUnk) {
     case 0xD:
         *a_pf1 = pOffsets->m_fUnk0;
@@ -337,7 +337,7 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
     // becomes 0xD, or 5 in 60% of cases.
     TINT i;
-    TUnk80195B28Inner *pRanges = AGhostData::ms_pSingleton->m_pUnk8;
+    AGhostTuning *pRanges = AGhostData::ms_pSingleton->m_pUnk8;
     if (a_fDistance <= pRanges->m_fUnk10 * pRanges->m_fUnk10) {
         if (a_fDistance <= pRanges->m_fUnk20 * pRanges->m_fUnk20)
             i = 0xD;

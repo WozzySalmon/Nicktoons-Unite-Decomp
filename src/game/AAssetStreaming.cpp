@@ -230,8 +230,8 @@ void AAssetStreaming::PushPendingBack(T2GenericDList *a_pList, T2GenericDList::N
 // step's vtable with the others and its destructor first of the inline
 // functions, so an out-of-line function used that vtable; the inlined
 // destructor call does.
-static void UnkStripped(TUnk7F23F844 *a_pStep) TSTRIPPED;
-static void UnkStripped(TUnk7F23F844 *a_pStep)
+static void UnkStripped(ASaveLoadJob *a_pStep) TSTRIPPED;
+static void UnkStripped(ASaveLoadJob *a_pStep)
 {
-    a_pStep->TUnk7F23F844::~TUnk7F23F844();
+    a_pStep->ASaveLoadJob::~ASaveLoadJob();
 }

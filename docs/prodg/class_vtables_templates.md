@@ -129,7 +129,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   template, give the symbols the template names (so `prodg_cc.py` emits
   them), and define the members after their callers in the `.cpp` if the
   original calls them rather than inlining them (APlayerSchedule's
-  `TUnk7F0B475CList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
+  `ASeeSawPartnerList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
 
 <!-- archive: L351-L356 -->
 - **A unit calling its own unnamed copy of a template function means another
@@ -162,14 +162,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   after the class), or the unit also writes it out of line. It lands
   among the unit's vtables in the reverse order of class definition, so
   include the header after the classes whose vtables come after it
-  (`TUnk7F0A7C68.h` in game/Unk7F1617F0.cpp, `TUnk7F0A7CCC.h` in
+  (`ASnapToCallback.h` in game/Unk7F1617F0.cpp, `AEnemyInRangeCallback.h` in
   game/AWeaponShrinkGun.cpp).
   If the class has inline virtual functions (a destructor), the second
   unit also writes them, but the original linker left that copy out
   (nothing calls it): declare them with a macro that is `TSTRIPPED` only
   when the unit defines `HEADER_SECOND_COPY` before its includes, and
   define them `inline` after the class (game/APropPickupable.cpp,
-  `TUnk7F168064.h`). `tools/prodg_cc.py` turns a `.stripped` function the
+  `ACarryableProp.h`). `tools/prodg_cc.py` turns a `.stripped` function the
   vtable still points at into an undefined symbol, so the link sends the
   slot to the first copy.
   The same pragmas give an abstract base's vtable (`{0, 0, 0,
@@ -208,7 +208,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   every unit including the header sets up the static. When the original
   units each set up only the statics they use, the classes with those inline
   members were templates too (Nicktoons Unite, the particle page arrays in
-  `include/game/ASplashParticles.h`: three classes became `TUnkPages<T, Size>`).
+  `include/game/ASplashParticles.h`: three classes became `TPagedArray<T, Size>`).
 
 ## Out-of-line inline members and vtables of a unit's classes (Unk7F1D3A94)
 
@@ -257,17 +257,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   inline) come out in the order their bodies were first compiled. When the
   original writes `TNodeTree<TResource>::DeleteRecurse` after
   `TRenderInterface`'s inline virtuals, the first inline body that uses it
-  (`~TUnk7F046A64`, through `~TNodeTree` and `DeleteAll`) was compiled after
+  (`~TResourceTree`, through `~TNodeTree` and `DeleteAll`) was compiled after
   the `TRenderInterface` class: declare that destructor in its class and
   define it `inline` after `TRenderInterface`. Defined in its own class
   (parsed first), it puts `DeleteRecurse` ahead of the virtuals. Leaving the
   destructor implicit also moves `DeleteRecurse`, but writes an
-  out-of-line `_._12TUnk7F046A64` the original lacks.
+  out-of-line `_._13TResourceTree` the original lacks.
 
 ## Duplicate entity-search callback vtables
 
-- APlayerEntity's search callbacks (`_vt.12TUnk7F0A7C68`,
-  `_vt.12TUnk7F0A7CCC`, 0x18 bytes, one `Unk1` slot) have unreferenced
+- APlayerEntity's search callbacks (`_vt.15ASnapToCallback`,
+  `_vt.21AEnemyInRangeCallback`, 0x18 bytes, one `Unk1` slot) have unreferenced
   second copies in other units' `.rodata`: APropPickupable (+0x138),
   Unk7F1617F0 (+0x760) and AWeaponShrinkGun (0x8008E198, merged by dtk into
   `lbl_8008E190`). AWeaponShrinkGun's own code loads APlayerEntity's copy,
@@ -280,7 +280,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Declaring `Unk1` `inline` in the shared header without a body (so the
   class has no key function) does put a copy at APropPickupable+0x138, but
   as a local symbol that the unit's own code then loads, and the slot of
-  APropInteractable's callback copy (`TUnk7F168320`, next to it in the same
+  APropInteractable's callback copy (`AThrownPropFunctor`, next to it in the same
   pool) still points at Unk7F1617F0's destructor although callers inline it.
   Only a template instance (repository-chosen vtable, inline members kept
   external by `-fno-implicit-inline-templates`) gives both. The units
@@ -339,7 +339,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`TUnk7F1537D0Vector`, `TUnk7F1538B0Vector`, members defined in the
   `.cpp`) gave every instruction but put their functions in source order
   and the `const TClass *` instance's after them, so the unit couldn't
-  link. Declaring the members `T2DynamicVector<TUnk7F153668Entry>` and
+  link. Declaring the members `T2DynamicVector<ATravelatorEntry>` and
   the local `T2DynamicVector<TVector4>` (the entry got a copy constructor
   for `PushBack`'s placement new) gave the original's function order and
   vtable order at once, and the unit linked. When `tools/fnorder.py` shows
@@ -349,7 +349,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   unit calls** is a template instance too: `-frepo` gave it to the first
   unit and the others call that copy. TGUIScreen's focus path and
   TGUIWidget's two ancestor stacks are one class template
-  (`TUnk8012DFF4<TGUIWidget *, 32>`, members defined outside the class):
+  (`TCountedStack<TGUIWidget *, 32>`, members defined outside the class):
   `Push`, `IsEmpty` and `Pop` sit before TGUIScreen's initialiser,
   `Count`, `At` and `Top` before TGUIWidget's, and TGUIWidget's `Top`
   calls TGUIScreen's `IsEmpty`. Written as free functions and a struct
@@ -369,4 +369,4 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **To move a class's inline members before another class's destructor at the end
   of a unit,** define them (`inline T C::F() {...}` in the .cpp) before the
   `#include` of the other class's header: saved inlines are written in the order
-  they are read (APropInteractable's before TUnk7F168320's).
+  they are read (APropInteractable's before AThrownPropFunctor's).

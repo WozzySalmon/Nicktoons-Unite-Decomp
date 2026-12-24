@@ -17,13 +17,13 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APropValve.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/AWeaponManager.h"
 #include "game/AGameplayData.h"
 #include "game/AVoiceData.h"
 #include "game/AModelManager.h"
 #include "game/AMissileEffect.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AActorComponent.h"
 #include "game/ACamera.h"
 
@@ -138,7 +138,7 @@ ATimmy::ATimmy()
     ATimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "timmy";
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_aModel598[0] = AModelManager::ms_pSingleton->CreateInstance(TString8("Timmy_Balloon"));
     m_aModel598[0]->SetVisible(0);
     m_aModel598[1] = AModelManager::ms_pSingleton->CreateInstance(TString8("Timmy_Comic"));

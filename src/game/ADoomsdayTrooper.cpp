@@ -29,8 +29,8 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ADizzyStars.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AShadowManagerView.h"
+#include "game/AExplosionManager.h"
 #include "game/TUnk7F16D5C4.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAISchedule.h"
@@ -192,7 +192,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
         m_iUnk438 = oModel->GetBone(TString8("c_r_forearm"));
     }
     m_oUnk84.Set(2, TFALSE);
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 1.0f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 1.0f);
     m_pUnk3B4 = new ADizzyStars(pChar, -0.4f);
 }
 
@@ -465,7 +465,7 @@ void ADoomsdayTrooper::OnDeath()
     pChar->m_iUnk294 = 0;
     m_iUnk180 = 0;
     SetStunEffect(0);
-    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                                              TString8("fx_ddaytrooperexplosion"),
                                              TString8("fx_ddaytrooperexplosionadd"), 0,
                                              TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

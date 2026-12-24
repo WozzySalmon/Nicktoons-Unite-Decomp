@@ -5,7 +5,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## Functions named from their vtable slots (2026-12-05)
 
 <!-- archive: L15297-L15297 -->
-- `tools/vtcheck.py` now also compares a compiled vtable whose original still has a `lbl_` name: it finds a function of the unit that loads the table, and reads the label the original loads at the same offset. Run over every unit, it lists slots where our source has a named function and the original slot holds an unnamed `fn_`. The ones fncmp matched (0 differ) were renamed: `_._18ACollisionModelSet` (Unk7F064A8C); in Unk7F1CAEC0 TUnk7F1CD46C's ProcessCommand, Unk09, Unk10, TUnk7F1CDE44's Unk05, Unk09, Unk10, AInGameMessageScreen's ProcessCommand, Unk01, Unk02, Unk08, Unk09, Unk10, and the destructors of TUnk7F1CBA30 and AUpgradeMenuPanel; `_._15AIceCubeManager` (Unk7F1FD52C, now 6/6); `_._11TUnkFxNodeE` and `V2__11TUnkFxNodeE` (GetEffectKind).
+- `tools/vtcheck.py` now also compares a compiled vtable whose original still has a `lbl_` name: it finds a function of the unit that loads the table, and reads the label the original loads at the same offset. Run over every unit, it lists slots where our source has a named function and the original slot holds an unnamed `fn_`. The ones fncmp matched (0 differ) were renamed: `_._18ACollisionModelSet` (Unk7F064A8C); in Unk7F1CAEC0 AInGamePlayerScreen's ProcessCommand, Unk09, Unk10, AInGamePauseScreen's Unk05, Unk09, Unk10, AInGameMessageScreen's ProcessCommand, Unk01, Unk02, Unk08, Unk09, Unk10, and the destructors of AOptionsSave and AUpgradeMenuPanel; `_._15AIceCubeManager` (Unk7F1FD52C, now 6/6); `_._21AParticleSettingsNode` and `V2__21AParticleSettingsNode` (GetEffectKind).
 
 ## APropInteractable (game/Unk7F1617F0.cpp): statics, debris spawner, two more matches
 
@@ -33,7 +33,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `li r0,32` at run time (one variable assigned five times stays in r31;
   a literal is folded). Left: the original gives each kind's float its
   own stack slot. Shutdown uses TArray's `FreeData` (now also in
-  `TUnkBlockArray`); left: the particle loop keeps the head it read for
+  `TBlockPointerArray`); left: the particle loop keeps the head it read for
   the empty test (a head-first `TNodeList::RemoveHead` makes three other
   units worse).
 
@@ -45,7 +45,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L16812-L16820 -->
 - Particle manager `GetBatch` (the batch hand-out the particle systems
   call) matches. The node at 0x4/0x14 holds an `ASysMesh` (its destructor's
-  slots 4 and 7 are `Invalidate` and `OnDestroy`); `TUnkFxNodeD::m_pObj`
+  slots 4 and 7 are `Invalidate` and `OnDestroy`); `AParticleMaterialNode::m_pObj`
   is the effect's material. Shapes: one `return TNULL` at the end with the
   main path inside `if (!HasMesh() && Count() > 0)`; the found mesh is
   handled inside the loop with its own copy of the tail (`InsertTail`,
@@ -127,10 +127,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L16880-L16893 -->
 - Player manager destructor (`_._14APlayerManager`, was `fn_7F1C5968`) and
   `JoinPlayer` match. Layout facts behind them: `APlayerManager` derives
-  from `TUnkSingletonBaseD` (the singleton is cleared after the members'
+  from `TStaticSingletonCleared` (the singleton is cleared after the members'
   destructors) and has a virtual destructor, vtable pointer at 0x310, size
   0x320; 0x300 is a `TArray<TINT>` (the characters' colours, was
-  `m_piUnk30C`); 0x2B0 is a real `TUnk7F1DF694` (moved to its own header,
+  `m_piUnk30C`); 0x2B0 is a real `AColourMarkers` (moved to its own header,
   inline empty destructor, slot id typed as the `ANTWorldEntity *` it holds,
   `ShowFor` renamed to take the entity); 0x2DC is a `T2Array<TUINT8, 4>`
   searched by the inline `FindUnk2DC` (the original truncates its result
@@ -147,10 +147,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `m_vecUnk2F0(TVector4::VEC_ZERO)` initialiser). The four colours are four
   statements (a loop gives indexed loads), and the two fill loops at the end
   are plain forward loops (GCC reverses them). New members: `m_aiUnk44`
-  (0x44, cleared by the constructor) and `TUnk8019565C00::m_aafPlayerColours`
+  (0x44, cleared by the constructor) and `AHudBarData::m_aafPlayerColours`
   (0x7C, the four player colours). `fn_7F1C5104`/`fn_7F1C5268`: the original
   builds both of `Find`'s results in one return slot; a key temporary
-  (`Find(TUnk80195D08Entry(m_iUnk14))`) and an iterator assigned after its
+  (`Find(ASubquestItem(m_iUnk14))`) and an iterator assigned after its
   declaration don't do it.
 
 <!-- archive: L16905-L16916 -->
@@ -185,22 +185,22 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   loops: first the leading "ParticleMaterial" entries (only when the second
   argument is set): each makes an `ASysMaterial`, from "TextureFileName"
   with "BlendMode" and "DoubleSided" when there is one, else a plain one,
-  and goes at the head of the list at 0x68 (a new `TUnkFxNodeD`). Then it
-  builds a `TUnk7F21C30C` on the stack and, for each entry whose name is a
+  and goes at the head of the list at 0x68 (a new `AParticleMaterialNode`). Then it
+  builds a `AParticleSystemTypes` on the stack and, for each entry whose name is a
   particle-system type, makes the type's entry in the list at 0x24 (a
-  `TUnkFxNodeB` with `GetType()` objects from `Create()`) if needed, and
+  `AParticleLibraryNode` with `GetType()` objects from `Create()`) if needed, and
   the type's settings node (slot 19, `Unk7F2220EC`, now `void *`) named by
   the entry's "Name", which reads the entry's properties (`V1`).
 
 <!-- archive: L19867-L19870 -->
-- `TUnkFxNodeD`'s `m_pObj`/`m_pRef` are really the `ASysMaterial` and the
+- `AParticleMaterialNode`'s `m_pObj`/`m_pRef` are really the `ASysMaterial` and the
   `ATextureLibrary` texture record (the loader casts; the destructor's calls
-  fit both). `TUnkFxNodeE::V1` takes the properties (as in
+  fit both). `AParticleSettingsNode::V1` takes the properties (as in
   Unk7F21FFD0.cpp's copy of the class).
 
 <!-- archive: L19871-L19877 -->
-- New inline constructors: `TUnkFxNodeB` (`m_iObjects` starts at 1),
-  `TUnkFxNodeD`, `AParticleQuadBatch` (now a `TNodeList` node: its first
+- New inline constructors: `AParticleLibraryNode` (`m_iObjects` starts at 1),
+  `AParticleMaterialNode`, `AParticleQuadBatch` (now a `TNodeList` node: its first
   0xC bytes are a self-linked node) and `ASysMesh::LockBuffer` (the
   pointer loop, then `pBuffer` before `uiOffset`, as in
   `ASpriteMeshLockBuffer`). The sky dome fill in Unk7F055728 now uses that
@@ -223,7 +223,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   game/Unk7F21FFD0.cpp, which pools it the same way).
 
 <!-- archive: L21392-L21395 -->
-- `TUnkFxNodeE` moved to `include/game/TUnkFxNodeE.h` with `#pragma interface`;
+- `AParticleSettingsNode` moved to `include/game/AParticleSettingsNode.h` with `#pragma interface`;
   its destructor and `V2` are inline and written here (`#pragma
   implementation`) after the static initialiser, as in the original.
   game/Unk7F21FFD0.cpp only inlines the destructor.

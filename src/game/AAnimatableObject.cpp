@@ -10,7 +10,7 @@
 #include "game/AAnimatableObjectType.h"
 #include "game/ANamedAnimation.h"
 #include "game/AModelManager.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "toshi/TStringManager.h"
 
 // The model manager (AApplication+0x40).
@@ -62,7 +62,7 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
         m_oUnk18.Update(a_fDeltaTime, oEvents.m_oList);
         UpdateAnimControllers(a_fDeltaTime);
         AAnimationEventList *pEvents = &oEvents.m_oList;
-        TUnk7F022DFC *pEvent = pEvents->m_aEvents;
+        AAnimationRequest *pEvent = pEvents->m_aEvents;
         TINT iNumEvents = pEvents->Size();
         if (iNumEvents > 0) {
             for (TINT i = 0; i < iNumEvents; i++) {
@@ -86,7 +86,7 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
     AModelManager *pManager = lbl_801958A0;
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
-        TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
+        TModelSceneObjectView *pTransform = m_refModelInstance->m_pUnk04;
         pTransform->m_uiFlags70 |= 4;
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
@@ -105,7 +105,7 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
     m_pType = a_pType;
     m_refModelInstance = lbl_801958A0->CreateInstanceOf((AModel *)a_pType->m_pUnk20);
     if (m_refModelInstance) {
-        TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
+        TModelSceneObjectView *pTransform = m_refModelInstance->m_pUnk04;
         pTransform->m_uiFlags70 |= 4;
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
@@ -185,7 +185,7 @@ void AAnimatableObject::KillAllAnimations()
     TUnk7F0206E8Events oEvents;
     m_oUnk18.KillAllAnimations(oEvents.m_oList);
     AAnimationEventList *pEvents = &oEvents.m_oList;
-    TUnk7F022DFC *pEvent = pEvents->m_aEvents;
+    AAnimationRequest *pEvent = pEvents->m_aEvents;
     TINT iNumEvents = pEvents->Size();
     if (iNumEvents > 0) {
         for (TINT i = 0; i < iNumEvents; i++) {

@@ -1,15 +1,15 @@
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1F5F20.h"
+#include "game/ASoakSlamModel.h"
 #include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 
-TUnk7F1F5F20::TUnk7F1F5F20()
+ASoakSlamModel::ASoakSlamModel()
 {
     m_fAlpha = 1.0f;
 }
 
-TUnk7F1F5F20::~TUnk7F1F5F20()
+ASoakSlamModel::~ASoakSlamModel()
 {
     if (m_oModel) {
         AModelInstance *pModel = m_oModel;
@@ -18,7 +18,7 @@ TUnk7F1F5F20::~TUnk7F1F5F20()
     }
 }
 
-void TUnk7F1F5F20::SetModel(const TString8 &a_rName)
+void ASoakSlamModel::SetModel(const TString8 &a_rName)
 {
     m_oModel = AModelManager::ms_pSingleton->CreateInstance(a_rName);
     m_oModel->SetMatrix(TMatrix44::IDENTITY);
@@ -26,7 +26,7 @@ void TUnk7F1F5F20::SetModel(const TString8 &a_rName)
     m_oModel->SetBlendModeAlpha();
 }
 
-void TUnk7F1F5F20::SetTimes(TFLOAT a_fStart, TFLOAT a_fFadeInEnd, TFLOAT a_fFadeOutStart, TFLOAT a_fEnd)
+void ASoakSlamModel::SetTimes(TFLOAT a_fStart, TFLOAT a_fFadeInEnd, TFLOAT a_fFadeOutStart, TFLOAT a_fEnd)
 {
     m_fStart = a_fStart;
     m_fFadeInEnd = a_fFadeInEnd;
@@ -34,30 +34,30 @@ void TUnk7F1F5F20::SetTimes(TFLOAT a_fStart, TFLOAT a_fFadeInEnd, TFLOAT a_fFade
     m_fEnd = a_fEnd;
 }
 
-void TUnk7F1F5F20::SetScales(TFLOAT a_fStart, TFLOAT a_fMiddle, TFLOAT a_fEnd)
+void ASoakSlamModel::SetScales(TFLOAT a_fStart, TFLOAT a_fMiddle, TFLOAT a_fEnd)
 {
     m_fScaleStart = a_fStart;
     m_fScaleMiddle = a_fMiddle;
     m_fScaleEnd = a_fEnd;
 }
 
-void TUnk7F1F5F20::SetAlpha(TFLOAT a_fAlpha)
+void ASoakSlamModel::SetAlpha(TFLOAT a_fAlpha)
 {
     m_fAlpha = a_fAlpha;
 }
 
-void TUnk7F1F5F20::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
+void ASoakSlamModel::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
 {
     m_oModel->SetPosition(a_rPosition);
     m_fScale = a_fScale;
 }
 
-void TUnk7F1F5F20::Hide()
+void ASoakSlamModel::Hide()
 {
     m_oModel->SetVisible(0);
 }
 
-void TUnk7F1F5F20::Update(TFLOAT a_fTime)
+void ASoakSlamModel::Update(TFLOAT a_fTime)
 {
     if (m_fStart >= a_fTime)
         return;

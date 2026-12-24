@@ -10,7 +10,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F028174.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class ATerrainInterface;
 struct TUnk7F23FA40;
@@ -40,9 +40,9 @@ public:
 // A camera of the level (0x30 bytes: the vtable pointer is at 0x2C). The
 // destructors are out of line (fn_7F06D2B0 and, in the camera below,
 // fn_7F06D2E4).
-class TUnk7F06A114CameraBase {
+class ALevelCameraBase {
 public:
-    virtual ~TUnk7F06A114CameraBase() {}
+    virtual ~ALevelCameraBase() {}
 
     TVector4 m_vTarget; // 0x00: the "target" property
     TVector4 m_vEye;    // 0x10: the "eye" property
@@ -52,23 +52,23 @@ public:
 };
 
 // The camera with the one it hands over to (0x40 bytes).
-class TUnk7F06A114Camera : public TUnk7F06A114CameraBase {
+class ALevelCamera : public ALevelCameraBase {
 public:
-    TUnk7F06A114Camera() { m_pChild = TNULL; }
-    virtual ~TUnk7F06A114Camera();
+    ALevelCamera() { m_pChild = TNULL; }
+    virtual ~ALevelCamera();
 
-    TUnk7F06A114CameraBase *m_pChild; // 0x30
+    ALevelCameraBase *m_pChild; // 0x30
     TUINT8 m_aUnk34[0xC];             // 0x34: the class is padded to 0x40
 };
 
 // One camera region of the level, an oriented box (0x160 bytes). The
 // camera that views it is m_iCamera, -1 until the cameras are read.
-class TUnk7F06A114Region {
+class ACameraRegion {
 public:
-    TUnk7F06A114Region() : m_iCamera(-1) {}
+    ACameraRegion() : m_iCamera(-1) {}
 
-    // TTRUE if the two boxes overlap (TUnk7F06A114Region::Overlaps).
-    TBOOL Overlaps(const TUnk7F06A114Region &a_rOther) const;
+    // TTRUE if the two boxes overlap (ACameraRegion::Overlaps).
+    TBOOL Overlaps(const ACameraRegion &a_rOther) const;
     // TTRUE if the point is inside the box.
     TBOOL ContainsPoint(const TVector4 &a_rPoint) const;
 
@@ -83,7 +83,7 @@ public:
 
 // The 0x50 bytes the loading screen hands to the world (its copy of the
 // state's request).
-struct TUnk7F06A114Params {
+struct ALevelLoadParams {
     TINT m_iUnk00;              // 0x00: passed to AWeatherManager::SetWeather
     const TCHAR *m_szUnk04;     // 0x04: the level's directory ("%slevelnfo.trb")
     const TCHAR *m_szUnk08;     // 0x08: a texture file
@@ -161,9 +161,9 @@ struct TUnk7F06A114Step {
 
 // The world a level is loaded into (0x568 bytes, the object in lbl_80195918).
 // Its loader runs one step per call (UpdateLoading) and times each step.
-class ALevelWorld : public TUnkSingletonBaseD<ALevelWorld> {
+class ALevelWorld : public TStaticSingletonCleared<ALevelWorld> {
 public:
-    ALevelWorld(const TUnk7F06A114Params *a_pParams, TINT a_iUnk);
+    ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk);
     virtual ~ALevelWorld();
     // The per-frame update of the world's systems (fn_7F06ADE0).
     virtual void Update(TFLOAT a_fDeltaTime);
@@ -180,7 +180,7 @@ public:
     void FindNeighbours();
     // Rebuilds the terrain from the names in the parameters (fn_7F06AE7C);
     // a_pNames is the second list, or TNULL.
-    void RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames);
+    void RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVector<TString8> *a_pNames);
     // Prints the time of each loading step (fn_7F06C644).
     void PrintLoadingTimes();
     // Reads the cameras of levelnfo.trb's "cameras" block (fn_7F06B158).
@@ -197,16 +197,16 @@ public:
     TUnk7F06A114Phase *GetPhase(TINT a_iIndex);
     // The camera of an index: with a_iMode 1 the one it hands over to, if any
     // (fn_7F06CDB0).
-    TUnk7F06A114CameraBase *GetCamera(TINT a_iIndex, TINT a_iMode);
+    ALevelCameraBase *GetCamera(TINT a_iIndex, TINT a_iMode);
 
     ATerrainInterface *m_pTerrain;     // 0x4
-    TUnk7F06A114Params m_oParams;      // 0x8
+    ALevelLoadParams m_oParams;      // 0x8
     void *m_pUnk58;                    // 0x58: the "Main" symbol of levelnfo.trb
     TTRB *m_pTRB;                      // 0x5C
     TUINT32 m_uiNumCameras;            // 0x60
-    TUnk7F06A114Camera *m_pCameras;    // 0x64
+    ALevelCamera *m_pCameras;    // 0x64
     TUINT32 m_uiNumRegions;            // 0x68
-    TUnk7F06A114Region *m_pRegions;    // 0x6C
+    ACameraRegion *m_pRegions;    // 0x6C
     TUINT8 m_aUnk70[4];                // 0x70
     TUnk7F06A114Lists m_oLists;        // 0x74
     TINT m_iUnkD4;                     // 0xD4: the step the loader is at

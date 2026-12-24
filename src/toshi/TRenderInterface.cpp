@@ -147,7 +147,7 @@ void TRenderInterface::DumpStats()
 {
 }
 
-TUnk7F046A64 *TRenderInterface::GetResources()
+TResourceTree *TRenderInterface::GetResources()
 {
     return &m_Resources;
 }

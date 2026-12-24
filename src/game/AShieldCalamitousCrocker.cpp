@@ -6,7 +6,7 @@
 // header that does.
 #include "toshi/TRenderName.h"
 #include "game/AShieldCalamitousCrocker.h"
-#include "game/TUnk7F1F4734.h"
+#include "game/ACrockerShieldEffect.h"
 #include "game/ACalamitous.h"
 #include "game/ACameraCollisionEdge.h"
 
@@ -23,7 +23,7 @@ AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 
     AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        *pp = new TUnk7F1F4734();
+        *pp = new ACrockerShieldEffect();
         pp++;
     } while (--i);
     m_vUnk180 = a_rUnk;

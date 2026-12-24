@@ -4,7 +4,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AMiniGameState.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ACameraController.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TPString8Static.h"
@@ -15,7 +15,7 @@
 // are ACamera's inline ones, which the original calls out of line; the first
 // writes its vector at +0x40. APlayerInputComponent reads its camera directions at
 // 0x10 and 0x30 (fn_7F0BBD40).
-class TUnk7F01F518 {
+class ACameraView {
 public:
     void Unk7F01F518(const TVector4 &a_rFrom, const TVector4 &a_rTo) __asm__("LookAtPoint__7ACameraRC8TVector4T1");
     // ACrockerBehaviour's waypoint search calls this on the object at

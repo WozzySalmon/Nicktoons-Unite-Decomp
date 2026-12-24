@@ -1,13 +1,13 @@
-// Unit 0x7F1C8B04-0x7F1C9628: AControllerMessageScreen (include/game/TUnk7F1C84DC.h),
+// Unit 0x7F1C8B04-0x7F1C9628: AControllerMessageScreen (include/game/AInGameTwoEntryScreen.h),
 // the in-game menu's message screen.
 
 #include <new>
 #include "game/AGUIMenu.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "toshi/TSkeleton.h"
 #include "game/AApplication.h"
 #include "game/AGUISystem.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AJoinManager.h"
 #include "game/AMusicManager.h"
@@ -36,7 +36,7 @@ void AControllerMessageScreen::Open()
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScreenWidth, fScreenHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     m_pText = new AGUIText();
     m_pText->SetUpText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f));
     m_pText->GetText()->SetLayoutWidth(fWidth * 0.7f);

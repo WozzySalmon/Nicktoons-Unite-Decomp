@@ -11,7 +11,7 @@
 #include "game/ASyndicateGrunt.h"
 #include "game/ASyndicateGruntBehaviour.h"
 #include "game/ASyndicateGruntSchedule.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 
 // The follow schedule uses a task list built by another unit.
 extern const AAITask lbl_80197DE0[] __asm__("lbl_80197DE0");
@@ -153,7 +153,7 @@ void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iUnk)
 
 TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
 {
-    TUnk80195B7C *pData = g_pUnk80195B7C;
+    ASyndicateGruntData *pData = g_pUnk80195B7C;
     TFLOAT fRadius = pData->m_pUnk10->m_fUnk8;
     TVector4 oPoint;
     if (((AAIBehaviour *)m_pUnk20)->GetEnemyPosition(&oPoint)) {

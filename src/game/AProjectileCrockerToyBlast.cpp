@@ -229,7 +229,7 @@ void AProjectileCrockerToyBlast::HitCharactersInBlast()
         iNext = i + 1;
         if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-            TUnk7F074AB4 *pMotor = pEntity->m_oComponents.m_pMotor;
+            AMotorComponentView *pMotor = pEntity->m_oComponents.m_pMotor;
             if (pMotor->IsA(&AGndMotorComponent::ms_oClass)) {
                 if (pMotor->IsOnGround()) {
                     TBOOL bFound = TFALSE;

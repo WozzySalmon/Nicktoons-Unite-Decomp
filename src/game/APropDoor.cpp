@@ -11,7 +11,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"

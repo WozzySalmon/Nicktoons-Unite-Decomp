@@ -12,13 +12,13 @@ extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call; open, create, write and close a file; read and set its status.
 TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CFile *a_pFile);
-TINT fn_80034EF8(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, TUnk7F24187CFile *a_pFile,
+TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile);
+TINT fn_80034EF8(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, CARDFileInfo *a_pFile,
                  void *a_pCallback);
-TINT fn_80035764(TUnk7F24187CFile *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
-TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
-TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CStat *a_pStat);
-TINT fn_80035D54(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CStat *a_pStat, void *a_pCallback);
+TINT fn_80035764(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
+TINT fn_80034D6C(CARDFileInfo *a_pFile);
+TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat);
+TINT fn_80035D54(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat, void *a_pCallback);
 }
 
 // The memory-card library's status setters (macros in Nintendo's card.h).

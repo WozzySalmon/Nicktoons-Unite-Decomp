@@ -4,7 +4,7 @@
 #include "game/AEnemyBehaviour.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F111F98;
+class ACrockerStages;
 
 // Crocker's enemy behaviour (0x140 bytes). Its slot 14 watches the boss's
 // state and starts one of the schedules 0x91/0x93..0x96; slot 35 starts
@@ -31,7 +31,7 @@ public:
 
     TINT m_iUnk120;          // 0x120: stage (-1, 0, 1, 2)
     TINT m_iUnk124;          // 0x124: search state
-    TUnk7F111F98 *m_pUnk128; // 0x128: the waypoint table
+    ACrockerStages *m_pUnk128; // 0x128: the waypoint table
     TINT m_iUnk12C;          // 0x12C: not written by this unit
     TVector4 m_vUnk130;      // 0x130: the target position
 };

@@ -20,7 +20,7 @@ extern TUnk7F221854View *g_pUnk7F221854View __asm__("lbl_80195E70");
 
 // One index of the batch's mesh: the position, colour and UV indices of a
 // vertex (all the same).
-struct TUnk7F221854Index {
+struct AParticleQuadIndex {
     TUINT16 m_uiPosition; // 0x0
     TUINT16 m_uiColour;   // 0x2
     TUINT16 m_uiUV;       // 0x4
@@ -34,7 +34,7 @@ struct TUnk7F221854Index {
 // A block of quad vertices in a locked ASysMesh (OpenBarnyard's particle mesh
 // lock), handed out by fn_7F21E884, filled in and handed back with
 // fn_7F21BF6C. Four vertices per quad. The code is in game/Unk7F21BEE4.cpp.
-// The particle manager's material entries (TUnkFxNodeD) hold one at 0x18;
+// The particle manager's material entries (AParticleMaterialNode) hold one at 0x18;
 // it starts as an unlinked list node with everything else cleared.
 struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {
     AParticleQuadBatch()
@@ -86,7 +86,7 @@ struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {
     TUINT m_uiNumVertices;             // 0x10
     TUINT m_uiNumIndices;              // 0x14
     ASysMesh::LockBuffer m_oLockBuffer; // 0x18
-    TUnk7F221854Index *m_pIndices;     // 0x48
+    AParticleQuadIndex *m_pIndices;     // 0x48
     TVector3 *m_pPositions;            // 0x4C: four vertices per quad
     TUINT *m_pColours;                 // 0x50
     TVector2 *m_pUVs;                  // 0x54

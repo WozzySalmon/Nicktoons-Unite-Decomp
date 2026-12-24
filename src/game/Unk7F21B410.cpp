@@ -16,7 +16,7 @@
 #include "game/TUnk7F219FDC.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -66,7 +66,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_iUnk2C = iZero;
     m_iUnk30 = 4;
     SetArrowAngle(0.0f);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(this);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(this);
     m_uiFlags &= ~1u;
 }
 
@@ -153,7 +153,7 @@ void ALocationIcon::PlaceAtScreenEdge()
     }
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)((TINT *)pMode)[0];
     TFLOAT fScaleY = fHeight / (TFLOAT)((TINT *)pMode)[1];
     vScreen.x *= fScaleX;

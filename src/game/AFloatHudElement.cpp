@@ -1,6 +1,6 @@
 // Unit 0x7F01B5AC-0x7F01C4FC: AFloatHudElement, the floating score HUD
 // (include/game/AFloatHudElement.h). The elements it shows are their own
-// units before it (APictureHudElement.cpp to TUnk7F01B398.cpp).
+// units before it (APictureHudElement.cpp to AFleabotBossBar.cpp).
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
@@ -8,7 +8,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk7F015928.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIManager.h"
@@ -64,7 +64,7 @@ void AFloatHudElement::OnDetach() {}
 
 TBOOL AFloatHudElement::Show()
 {
-    m_oListener.Connect(&((TUnk801956D8 *)TUnk801956D8::ms_pSingleton)->m_pUnk4->m_oUnkC0,
+    m_oListener.Connect(&((AGUISystemView *)AGUISystemView::ms_pSingleton)->m_pUnk4->m_oUnkC0,
                         this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;

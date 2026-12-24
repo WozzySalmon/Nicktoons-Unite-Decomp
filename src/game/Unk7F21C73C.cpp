@@ -1,6 +1,6 @@
 // Unit 0x7F21C73C-0x7F21FFD0: the particle effect manager.
 #include <new>
-#pragma implementation "TUnkFxNodeE.h"
+#pragma implementation "AParticleSettingsNode.h"
 #include "game/ASysShader.h"
 #include "game/ASysMaterial.h"
 #include "game/AGUITextureFactory.h"
@@ -14,7 +14,7 @@
 #include "game/AGUIMessagePrompt.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/AInputMapManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -26,7 +26,7 @@
 #include "toshi/TRenderContext.h"
 #include "game/AFreeCamera.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F21C30C.h"
+#include "game/AParticleSystemTypes.h"
 #include "game/AGenericParticles.h"
 
 // ---- The particle effect manager (AParticleManager) ----
@@ -54,28 +54,28 @@ extern TPString8 lbl_80196C28 __asm__("lbl_80196C28"); // "DoubleSided"
 // Node types of the manager's lists. The payloads' classes are not known;
 // only what their destructors call is.
 // A particle mesh in the manager's free list (0x14) or used list (0x4).
-class TUnkFxNodeA : public TNodeList<TUnkFxNodeA>::TNode {
+class AParticleMeshNode : public TNodeList<AParticleMeshNode>::TNode {
 public:
-    TUnkFxNodeA() : m_pMesh(TNULL) {}
-    ~TUnkFxNodeA();
+    AParticleMeshNode() : m_pMesh(TNULL) {}
+    ~AParticleMeshNode();
     ASysMesh *m_pMesh; // 0xC
 };
 
-class TUnkFxNodeC;
+class AParticleDefinitionNode;
 
 
 class TUnkFxObjC;
 
-class TUnkFxNodeB : public TNodeList<TUnkFxNodeB>::TNode {
+class AParticleLibraryNode : public TNodeList<AParticleLibraryNode>::TNode {
 public:
-    inline TUnkFxNodeB();
-    ~TUnkFxNodeB();
-    TUnkFxNodeE *FindE(const TCHAR *a_szName);
+    inline AParticleLibraryNode();
+    ~AParticleLibraryNode();
+    AParticleSettingsNode *FindE(const TCHAR *a_szName);
     TString8 m_strName;           // 0xC
     TUnkFxObjC **m_ppObjects;     // 0x18: the effects
     TINT m_iObjects;              // 0x1C
-    TNodeList<TUnkFxNodeC> m_oListC; // 0x20
-    TNodeList<TUnkFxNodeE> m_oListE; // 0x30
+    TNodeList<AParticleDefinitionNode> m_oListC; // 0x20
+    TNodeList<AParticleSettingsNode> m_oListE; // 0x30
 };
 
 class TUnkFxObjD;
@@ -111,14 +111,14 @@ public:
     virtual void V16();
     virtual void V17();
     virtual void V18();
-    virtual void V19(TUnkFxNodeE *a_pNode);
+    virtual void V19(AParticleSettingsNode *a_pNode);
 };
 
-class TUnkFxNodeC : public TNodeList<TUnkFxNodeC>::TNode {
+class AParticleDefinitionNode : public TNodeList<AParticleDefinitionNode>::TNode {
 public:
-    TUnkFxNodeC() : m_pHome(TNULL), m_pObj(TNULL) {}
-    ~TUnkFxNodeC();
-    TNodeList<TUnkFxNodeC> *m_pHome; // 0xC
+    AParticleDefinitionNode() : m_pHome(TNULL), m_pObj(TNULL) {}
+    ~AParticleDefinitionNode();
+    TNodeList<AParticleDefinitionNode> *m_pHome; // 0xC
     TUnkFxObjC *m_pObj;              // 0x10
 };
 
@@ -135,14 +135,14 @@ struct TUnkFxRef {
     TINT m_iCount; // 0x18
 };
 
-inline TUnkFxNodeB::TUnkFxNodeB() : m_ppObjects(TNULL), m_iObjects(1) {}
+inline AParticleLibraryNode::AParticleLibraryNode() : m_ppObjects(TNULL), m_iObjects(1) {}
 
 // A material of the effect library: its name, a batch, the material
 // (an ASysMaterial) and the texture record it holds a count on.
-class TUnkFxNodeD : public TNodeList<TUnkFxNodeD>::TNode {
+class AParticleMaterialNode : public TNodeList<AParticleMaterialNode>::TNode {
 public:
-    TUnkFxNodeD() : m_pObj(TNULL), m_pRef(TNULL) {}
-    ~TUnkFxNodeD();
+    AParticleMaterialNode() : m_pObj(TNULL), m_pRef(TNULL) {}
+    ~AParticleMaterialNode();
     TString8 m_strName;   // 0xC
     AParticleQuadBatch m_oBatch; // 0x18
     TUnkFxObjD *m_pObj;   // 0x70
@@ -246,9 +246,9 @@ AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
     lbl_80195E70 = this;
 }
 
-TUnkFxNodeC::~TUnkFxNodeC() {}
+AParticleDefinitionNode::~AParticleDefinitionNode() {}
 
-TUnkFxNodeB::~TUnkFxNodeB()
+AParticleLibraryNode::~AParticleLibraryNode()
 {
     for (TINT i = 0; i < m_iObjects; i++) {
         if (m_ppObjects[i])
@@ -262,7 +262,7 @@ TUnkFxNodeB::~TUnkFxNodeB()
     m_oListE.DeleteAll();
 }
 
-TUnkFxNodeD::~TUnkFxNodeD()
+AParticleMaterialNode::~AParticleMaterialNode()
 {
     TUnkFxObjD *pObj = m_pObj;
     if (pObj) {
@@ -276,7 +276,7 @@ TUnkFxNodeD::~TUnkFxNodeD()
     }
 }
 
-TUnkFxNodeA::~TUnkFxNodeA()
+AParticleMeshNode::~AParticleMeshNode()
 {
     ASysMesh *pMesh = m_pMesh;
     if (pMesh) {
@@ -293,9 +293,9 @@ AParticleManager::~AParticleManager()
     Shutdown();
 }
 
-TUnkFxNodeE *TUnkFxNodeB::FindE(const TCHAR *a_szName)
+AParticleSettingsNode *AParticleLibraryNode::FindE(const TCHAR *a_szName)
 {
-    TNodeList<TUnkFxNodeE>::Iterator it;
+    TNodeList<AParticleSettingsNode>::Iterator it;
     for (it = m_oListE.Begin(); it != m_oListE.End(); it++) {
         if (it->m_strName.CompareNoCase(a_szName, -1) == 0)
             return it;
@@ -305,15 +305,15 @@ TUnkFxNodeE *TUnkFxNodeB::FindE(const TCHAR *a_szName)
 
 TUnkFxObjD *AParticleManager::GetDefinitionAt(TINT a_iIndex)
 {
-    TNodeList<TUnkFxNodeD>::Iterator it = m_oListD68.Begin();
+    TNodeList<AParticleMaterialNode>::Iterator it = m_oListD68.Begin();
     for (TINT i = 0; i < a_iIndex; i++)
         it++;
     return it->m_pObj;
 }
 
-TUnkFxNodeB *AParticleManager::FindLibraryEntry(const TCHAR *a_szName)
+AParticleLibraryNode *AParticleManager::FindLibraryEntry(const TCHAR *a_szName)
 {
-    TNodeList<TUnkFxNodeB>::Iterator it;
+    TNodeList<AParticleLibraryNode>::Iterator it;
     for (it = m_oListB24.Begin(); it != m_oListB24.End(); it++) {
         if (it->m_strName.CompareNoCase(a_szName, -1) == 0)
             return it;
@@ -321,9 +321,9 @@ TUnkFxNodeB *AParticleManager::FindLibraryEntry(const TCHAR *a_szName)
     return TNULL;
 }
 
-TUnkFxNodeB *AParticleManager::GetLibraryEntryAt(TINT a_iIndex)
+AParticleLibraryNode *AParticleManager::GetLibraryEntryAt(TINT a_iIndex)
 {
-    TNodeList<TUnkFxNodeB>::Iterator it = m_oListB24.Begin();
+    TNodeList<AParticleLibraryNode>::Iterator it = m_oListB24.Begin();
     for (TINT i = 0; i < a_iIndex; i++)
         it++;
     return it;
@@ -331,7 +331,7 @@ TUnkFxNodeB *AParticleManager::GetLibraryEntryAt(TINT a_iIndex)
 
 TINT AParticleManager::FindDefinition(const TCHAR *a_szName)
 {
-    TNodeList<TUnkFxNodeD>::Iterator it;
+    TNodeList<AParticleMaterialNode>::Iterator it;
     for (it = m_oListD68.Begin(); it != m_oListD68.End(); it++) {
         if (it->m_strName.CompareNoCase(a_szName, -1) == 0)
             return (TINT)it->m_pObj;
@@ -348,7 +348,7 @@ ATextureLibrary *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMate
     ATextureLibrary *pTexture = ATextureLibraryManager::ms_pSingleton->FindTexture((const TCHAR *)oName);
     TINT iTexture = (TINT)pTexture->m_pTexture;
     if (iTexture == 0)
-        iTexture = TUnk80196130::ms_pSingleton->m_iUnk8;
+        iTexture = TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
     (*a_ppMaterial)->m_iNumTex = 1;
     (*a_ppMaterial)->m_pTextures[0] = (TTexture *)iTexture;
     if (pTexture)
@@ -358,14 +358,14 @@ ATextureLibrary *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMate
 
 TUnkFxObjC *AParticleManager::TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart)
 {
-    TUnkFxNodeB *pB = FindLibraryEntry(a_szName);
+    AParticleLibraryNode *pB = FindLibraryEntry(a_szName);
     if (pB && pB->m_oListC.Count() > 0) {
-        TUnkFxNodeC *pC = pB->m_oListC.RemoveHead();
+        AParticleDefinitionNode *pC = pB->m_oListC.RemoveHead();
         if (!pC)
             return TNULL;
         pC->m_pObj->V11();
         if (a_szPart) {
-            TUnkFxNodeE *pE = pB->FindE(a_szPart);
+            AParticleSettingsNode *pE = pB->FindE(a_szPart);
             if (pE)
                 pC->m_pObj->V19(pE);
         }
@@ -389,7 +389,7 @@ AParticleSystemGeneric *AParticleManager::StartEffect(const TPString8 &a_rName, 
     return pSystem;
 }
 
-void AParticleManager::ReturnEffect(TUnkFxNodeC *a_pNode)
+void AParticleManager::ReturnEffect(AParticleDefinitionNode *a_pNode)
 {
     a_pNode->m_pObj->V12();
     if (a_pNode->m_pHome)
@@ -425,7 +425,7 @@ void AParticleManager::CreateMeshes()
     ASysShader *pShader = ASysShader::ms_pSingleton;
     if (m_oListA14.Count() > lbl_80195E00) {
         while (m_oListA14.Count() > lbl_80195E00) {
-            TUnkFxNodeA *pNode = m_oListA14.RemoveHead();
+            AParticleMeshNode *pNode = m_oListA14.RemoveHead();
             if (pNode)
                 delete pNode;
         }
@@ -436,7 +436,7 @@ void AParticleManager::CreateMeshes()
         TINT iMaxVerts = 64;
         TINT iMaxIndices = 96;
         for (i = m_oListA14.Count(); i < lbl_80195E00; i++) {
-            TUnkFxNodeA *pNode = new TUnkFxNodeA;
+            AParticleMeshNode *pNode = new AParticleMeshNode;
             pNode->m_pMesh = pShader->CreateMesh(TNULL);
             if (pNode->m_pMesh) {
                 if (pNode->m_pMesh->CreatePools((ASysMesh::FLAGS)0x64, MeshSize(iMaxVerts), MeshSize(iMaxIndices)) == TTRUE) {
@@ -464,12 +464,12 @@ void AParticleManager::CreateMeshes()
         TINT iNode = 0;
         for (i = 0; i < m_oListB24.Count(); i++)
             iTotal += GetLibraryEntryAt(i)->m_iObjects;
-        m_oUnk78.m_pValue = new TUnkFxNodeC[iTotal];
+        m_oUnk78.m_pValue = new AParticleDefinitionNode[iTotal];
         for (i = 0; i < m_oListB24.Count(); i++) {
-            TUnkFxNodeB *pEntry = GetLibraryEntryAt(i);
+            AParticleLibraryNode *pEntry = GetLibraryEntryAt(i);
             if (pEntry->m_iObjects != 0) {
                 for (TINT j = 0; j < pEntry->m_iObjects; j++) {
-                    TUnkFxNodeC *pNode = &((TUnkFxNodeC *)m_oUnk78.m_pValue)[iNode++];
+                    AParticleDefinitionNode *pNode = &((AParticleDefinitionNode *)m_oUnk78.m_pValue)[iNode++];
                     pNode->m_pObj = pEntry->m_ppObjects[j];
                     pNode->m_pObj->V12();
                     pEntry->m_oListC.InsertHead(pNode);
@@ -484,19 +484,19 @@ void AParticleManager::CreateMeshes()
 // the lists of the definitions.
 void AParticleManager::ClearLibrary()
 {
-    TNodeList<TUnkFxNodeC>::Iterator it;
-    TNodeList<TUnkFxNodeC>::Iterator next;
+    TNodeList<AParticleDefinitionNode>::Iterator it;
+    TNodeList<AParticleDefinitionNode>::Iterator next;
     for (it = m_oListC34.Begin(); it != m_oListC34.End(); it = next) {
         next = it;
         next++;
-        TUnkFxNodeC *pNode = it;
+        AParticleDefinitionNode *pNode = it;
         m_oListC34.Remove(pNode);
         ReturnEffect(pNode);
     }
     for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
         next = it;
         next++;
-        TUnkFxNodeC *pNode = it;
+        AParticleDefinitionNode *pNode = it;
         m_oListC44.Remove(pNode);
         ReturnEffect(pNode);
     }
@@ -504,7 +504,7 @@ void AParticleManager::ClearLibrary()
         for (TINT i = 0; i < m_oListB24.Count(); i++)
             GetLibraryEntryAt(i)->m_oListC.RemoveAll();
         if (m_oUnk78.m_pValue)
-            delete[] (TUnkFxNodeC *)m_oUnk78.m_pValue;
+            delete[] (AParticleDefinitionNode *)m_oUnk78.m_pValue;
         m_oUnk78.m_pValue = TNULL;
     }
     m_oListA14.DeleteAll();
@@ -561,23 +561,23 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
             pMaterial = ASysShader::ms_pSingleton->CreateMaterial(TNULL);
             pMaterial->Create(0);
         }
-        TUnkFxNodeD *pNode = new TUnkFxNodeD;
+        AParticleMaterialNode *pNode = new AParticleMaterialNode;
         pNode->m_pObj = (TUnkFxObjD *)pMaterial;
         pNode->m_strName.Copy(*(const TString8 *)strName);
         pNode->m_pRef = (TUnkFxRef *)pTexture;
         m_oListD68.InsertHead(pNode);
     }
 
-    TUnk7F21C30C oTypes;
+    AParticleSystemTypes oTypes;
     for (; it != a_rProperties.m_llProperties.End(); ++it) {
         pProperty = it;
         TPString8 strType = pProperty->GetName().GetName();
         AParticleSystemBase *pType = oTypes.Find(strType.GetString8());
         if (!pType)
             continue;
-        TUnkFxNodeB *pEntry = FindLibraryEntry(strType.GetString8());
+        AParticleLibraryNode *pEntry = FindLibraryEntry(strType.GetString8());
         if (!pEntry) {
-            pEntry = new TUnkFxNodeB;
+            pEntry = new AParticleLibraryNode;
             pEntry->m_strName.Copy(strType.GetString8());
             pEntry->m_iObjects = pType->GetType();
             pEntry->m_ppObjects = new TUnkFxObjC *[pEntry->m_iObjects];
@@ -585,7 +585,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
                 pEntry->m_ppObjects[i] = (TUnkFxObjC *)pType->Create();
             m_oListB24.InsertTail(pEntry);
         }
-        TUnkFxNodeE *pSettings = (TUnkFxNodeE *)pType->CreateSettings();
+        AParticleSettingsNode *pSettings = (AParticleSettingsNode *)pType->CreateSettings();
         if (pSettings) {
             PProperties *pEffectProperties = pProperty->GetValue().GetProperties();
             TPString8 strName;
@@ -621,8 +621,8 @@ AParticleQuadBatch *AParticleManager::GetBatch(TUINT a_uiMinVertices, TUINT a_ui
         pBatch->End();
     }
     if (!pBatch->HasMesh() && m_oListA14.Count() > 0) {
-        TUnkFxNodeA *pNode;
-        TNodeList<TUnkFxNodeA>::Iterator it = m_oListA14.Begin();
+        AParticleMeshNode *pNode;
+        TNodeList<AParticleMeshNode>::Iterator it = m_oListA14.Begin();
         for (; it != m_oListA14.End(); it++) {
             if (it->m_pMesh->m_uiMaxVertices >= a_uiMinVertices) {
                 pNode = m_oListA14.Remove(it);
@@ -639,9 +639,9 @@ AParticleQuadBatch *AParticleManager::GetBatch(TUINT a_uiMinVertices, TUINT a_ui
     return TNULL;
 }
 
-TUnkFxNodeD *AParticleManager::FindDefinitionNode(TUnkFxObjD *a_pObj)
+AParticleMaterialNode *AParticleManager::FindDefinitionNode(TUnkFxObjD *a_pObj)
 {
-    TNodeList<TUnkFxNodeD>::Iterator it;
+    TNodeList<AParticleMaterialNode>::Iterator it;
     for (it = m_oListD68.Begin(); it != m_oListD68.End(); it++) {
         if (it->m_pObj == a_pObj)
             return it;
@@ -745,13 +745,13 @@ TINT AParticleManager::UpdateEffects()
         m_fUnk150 = 0.0f;
         return 1;
     }
-    TNodeList<TUnkFxNodeC>::Iterator it = m_oListC34.Begin();
-    TNodeList<TUnkFxNodeC>::Iterator next;
+    TNodeList<AParticleDefinitionNode>::Iterator it = m_oListC34.Begin();
+    TNodeList<AParticleDefinitionNode>::Iterator next;
     for (; it != m_oListC34.End(); it = next) {
         next = it;
         next++;
         if (!it->m_pObj->V13(m_fUnk150)) {
-            TUnkFxNodeC *pNode = it;
+            AParticleDefinitionNode *pNode = it;
             m_oListC34.Remove(pNode);
             ReturnEffect(pNode);
         }
@@ -760,7 +760,7 @@ TINT AParticleManager::UpdateEffects()
         next = it;
         next++;
         if (!it->m_pObj->V13(m_fUnk150)) {
-            TUnkFxNodeC *pNode = it;
+            AParticleDefinitionNode *pNode = it;
             m_oListC44.Remove(pNode);
             ReturnEffect(pNode);
         }
@@ -800,7 +800,7 @@ void AParticleManager::Update()
     TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
     TFLOAT fFull = lbl_80195DF8;
     TFLOAT fScale = 1.0f / fFull;
-    TNodeList<TUnkFxNodeC>::Iterator it;
+    TNodeList<AParticleDefinitionNode>::Iterator it;
     for (it = m_oListC34.Begin(); it != m_oListC34.End(); it++) {
         TUnkFxObjC *pObj = it->m_pObj;
         if (!pObj->V8()) {
@@ -825,8 +825,8 @@ void AParticleManager::Update()
         if (it->m_pObj->m_pOwner)
             pObj->V1(uiCount);
     }
-    TNodeList<TUnkFxNodeD>::Iterator itD;
-    TNodeList<TUnkFxNodeC>::Iterator itC;
+    TNodeList<AParticleMaterialNode>::Iterator itD;
+    TNodeList<AParticleDefinitionNode>::Iterator itC;
     for (itD = m_oListD68.Begin(); itD != m_oListD68.End(); itD++) {
         for (itC = m_oListC34.Begin(); itC != m_oListC34.End(); itC++) {
             if (itD->m_pObj == itC->m_pObj->m_pOwner)

@@ -11,8 +11,8 @@ class T2GUIRectangle;
 // colour is built with the colour helper (opaque black, 0xFF): it names
 // 1.0 and 255.0 in the constant pool, and fn_7F2109F4 keeps that 255.0 load
 // for its own colours.
-struct TUnk7F211560Record {
-    TUnk7F211560Record()
+struct AGUIPictureEntryRecord {
+    AGUIPictureEntryRecord()
     {
         m_pMaterial = TNULL;
         m_fWidth = 0.0f;
@@ -46,7 +46,7 @@ public:
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
-    void CreatePicture(const TUnk7F211560Record *a_pRecord);
+    void CreatePicture(const AGUIPictureEntryRecord *a_pRecord);
 
     T2GUIRectangle *m_pPicture; // 0x58
     TINT m_iUnk5C;            // 0x5C

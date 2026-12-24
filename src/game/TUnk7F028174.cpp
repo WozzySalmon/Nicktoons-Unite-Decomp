@@ -8,7 +8,7 @@
 #include "game/ACheatManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AVibratorManager.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AWeaponManager.h"
 #include "game/ALivesManager.h"
 #include "game/ATokenManager.h"

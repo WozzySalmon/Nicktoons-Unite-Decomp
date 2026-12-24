@@ -20,7 +20,7 @@
 #include "game/AAIEnemyNode.h"
 #include "game/AAITargetRegistry.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 #include "toshi/T2DList.h"
 
 
@@ -304,7 +304,7 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 void ASyndicateGruntBehaviour::GetUnstuck()
 {
-    TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
+    AMotorComponentView *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
     if (pMotor->IsOnGround())
         return;
 

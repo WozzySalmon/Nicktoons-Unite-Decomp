@@ -6,7 +6,7 @@
 
 // The entity at AAISchedule::m_pUnk0C. Only the members the schedule reads
 // are described beyond ANTWorldEntity's 0xD0 bytes.
-class TUnk7F0D2468Entity : public ANTWorldEntity {
+class ADoomsdayTrooperView : public ANTWorldEntity {
 public:
     // A timer and how many times it was restarted (ADoomsdayTrooper's
     // m_fUnk43C/m_iUnk440, seen from 0x10 into the trooper).

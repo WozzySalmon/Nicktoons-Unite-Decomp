@@ -5,11 +5,11 @@
 #include "game/T2GUITextBox.h"
 #include "toshi/TColor.h"
 
-class TUnk801956C0;
+class AMenuFont;
 
 // What fn_7F211828 sets a text entry up from (0x28 bytes).
-struct TUnk7F21171CRecord {
-    TUnk7F21171CRecord()
+struct AGUIMenuButtonRecord {
+    AGUIMenuButtonRecord()
     {
         m_pFont = TNULL;
         m_wszText = TNULL;
@@ -23,7 +23,7 @@ struct TUnk7F21171CRecord {
         m_fUnk24 = 0.0f;
     }
 
-    TUnk801956C0 *m_pFont; // 0x00
+    AMenuFont *m_pFont; // 0x00
     const TWCHAR *m_wszText; // 0x04
     TFLOAT m_fUnk08;      // 0x08
     TFLOAT m_fUnk0C;      // 0x0C: the text's scale
@@ -37,8 +37,8 @@ struct TUnk7F21171CRecord {
 
 // A text entry's look (0x28 bytes, at its 0xC4): the record's fields, with
 // its own copy of the text.
-struct TUnk7F21171CStyle {
-    TUnk7F21171CStyle()
+struct AGUIMenuButtonStyle {
+    AGUIMenuButtonStyle()
         : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f),
           m_uiUnk14(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f)), m_uiUnk18(Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f)),
           m_uiUnk1C(Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f)), m_uiUnk20(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f)),
@@ -47,9 +47,9 @@ struct TUnk7F21171CStyle {
     }
     // Copies a record and its text; returns a copy (defined in
     // game/AGUIMenuButton.cpp, inline there).
-    inline TUnk7F21171CStyle operator=(const TUnk7F21171CRecord &a_rRecord);
+    inline AGUIMenuButtonStyle operator=(const AGUIMenuButtonRecord &a_rRecord);
 
-    TUnk801956C0 *m_pFont; // 0x00
+    AMenuFont *m_pFont; // 0x00
     TWCHAR *m_wszText;    // 0x04: a copy
     TFLOAT m_fUnk08;      // 0x08
     TFLOAT m_fUnk0C;      // 0x0C: the text's scale
@@ -80,7 +80,7 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a style.
-    void Create(const TUnk7F21171CRecord *a_pRecord);
+    void Create(const AGUIMenuButtonRecord *a_pRecord);
     // Sets the text and keeps a copy of it.
     void SetText(const TWCHAR *a_wszText);
     void SetChosen(TINT a_iUnk);
@@ -88,7 +88,7 @@ public:
     T2GUITextBox m_oText;    // 0x58
     TINT m_iUnkBC;           // 0xBC
     TINT m_iUnkC0;           // 0xC0
-    TUnk7F21171CStyle m_oStyle; // 0xC4: the text is a copy
+    AGUIMenuButtonStyle m_oStyle; // 0xC4: the text is a copy
     TINT m_iUnkEC;           // 0xEC
 };
 

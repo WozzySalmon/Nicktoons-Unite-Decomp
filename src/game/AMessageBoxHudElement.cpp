@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -70,9 +70,9 @@ AMessageBoxHudElement::AMessageBoxHudElement()
     FindSections();
     m_pTitle = TNULL;
     m_pText = TNULL;
-    m_pFont2C4 = TUnk801956C0::ms_pSingleton;
-    m_pFont2C8 = TUnk801956C0::ms_pUnk801956C4;
-    m_fWidth = TUnk801956D8::ms_pSingleton->m_pUnk4->GetWidth() * AHudData::ms_pSingleton->m_pUnk30->m_fUnk28;
+    m_pFont2C4 = AMenuFont::ms_pSingleton;
+    m_pFont2C8 = AMenuFont::ms_pUnk801956C4;
+    m_fWidth = AGUISystemView::ms_pSingleton->m_pUnk4->GetWidth() * AHudData::ms_pSingleton->m_pUnk30->m_fUnk28;
 }
 
 AMessageBoxHudElement::~AMessageBoxHudElement()
@@ -94,7 +94,7 @@ void AMessageBoxHudElement::FindSections()
 
 void AMessageBoxHudElement::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fWidth = fWidth * AHudData::ms_pSingleton->m_pUnk30->m_fUnk28;
@@ -150,12 +150,12 @@ void AMessageBoxHudElement::SetVisible(TBOOL a_bVisible)
 
     if (a_bVisible == TTRUE) {
         if (ANickToonsWorldState::IsSingletonCreated() == TTRUE) {
-            TUnk7F034AE8 &rParams = ANickToonsWorldState::ms_pSingleton->m_HUDParams;
+            AHUDParams &rParams = ANickToonsWorldState::ms_pSingleton->m_HUDParams;
             rParams.SetFlags(rParams.m_uiFlags & ~2);
         }
     } else {
         if (ANickToonsWorldState::IsSingletonCreated() == TTRUE) {
-            TUnk7F034AE8 &rParams = ANickToonsWorldState::ms_pSingleton->m_HUDParams;
+            AHUDParams &rParams = ANickToonsWorldState::ms_pSingleton->m_HUDParams;
             rParams.SetFlags(rParams.m_uiFlags | 2);
         }
     }
@@ -205,7 +205,7 @@ void AMessageBoxHudElement::CreatePiece(AMessageBoxPiece *a_pPiece)
     }
 }
 
-void AMessageBoxHudElement::CreateBack(TUnk7F215A70Back *a_pBack)
+void AMessageBoxHudElement::CreateBack(AMessageBoxBack *a_pBack)
 {
     if (a_pBack->m_pElement == TNULL) {
         a_pBack->m_pElement = new T2GUIPolygon();
@@ -344,16 +344,16 @@ void AMessageBoxHudElement::ScalePiece(AMessageBoxPiece *a_pPiece, TFLOAT a_fSca
 
 void AMessageBoxHudElement::AttachPiece(AMessageBoxPiece a_oPiece)
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     a_oPiece.m_pElement->RemoveFromParent();
     a_oPiece.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oPiece.m_pElement);
     a_oPiece.m_pElement->m_uiUnk44 = 9;
 }
 
-void AMessageBoxHudElement::AttachBack(TUnk7F215A70Back a_oBack)
+void AMessageBoxHudElement::AttachBack(AMessageBoxBack a_oBack)
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     a_oBack.m_pElement->RemoveFromParent();
     a_oBack.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oBack.m_pElement);
@@ -369,7 +369,7 @@ void AMessageBoxHudElement::PlacePiece(AMessageBoxPiece a_oPiece)
     }
 }
 
-void AMessageBoxHudElement::PlaceBack(TUnk7F215A70Back a_oBack)
+void AMessageBoxHudElement::PlaceBack(AMessageBoxBack a_oBack)
 {
     if (a_oBack.m_pElement)
         a_oBack.m_pElement->SetTransform(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
@@ -394,7 +394,7 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
 
     TUnk8019565C30 *pHud = AHudData::ms_pSingleton->m_pUnk30;
     TFLOAT fScreenWidth, fScreenHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     m_fUnk2F4 = 50.0f;
 
     switch (a_iPriority) {
@@ -453,7 +453,7 @@ void AMessageBoxHudElement::UpdateTitleSize()
     m_fTitleWidth = fWidth;
 
     TFLOAT fScreenWidth, fScreenHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     m_fTitleX = fScreenWidth * 0.5f;
     m_fTitleY = fScreenHeight - fHeight - m_fUnk2F4 - AHudData::ms_pSingleton->m_pUnk30->m_fUnk1C;
     m_pTitle->SetTransform(m_fTitleX, m_fTitleY, 0.0f);
@@ -498,7 +498,7 @@ void AMessageBoxHudElement::OnDetach()
 
 TBOOL AMessageBoxHudElement::Show()
 {
-    TUnk801956D8_4 *pScreen = TUnk801956D8::ms_pSingleton->m_pUnk4;
+    AGUIScreenView *pScreen = AGUISystemView::ms_pSingleton->m_pUnk4;
     m_oListener.Connect(&pScreen->m_oUnkC0, this, EventCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -528,7 +528,7 @@ void AMessageBoxHudElement::AttachToCorner(T2GUIElement *a_pElement)
 
 // Defined after its users, so they call it and it is written out of line
 // after the static initialiser (0x7F2180E8).
-inline TUnk7F215A70Back::TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther)
+inline AMessageBoxBack::AMessageBoxBack(const AMessageBoxBack &a_rOther)
 {
     *this = a_rOther;
 }

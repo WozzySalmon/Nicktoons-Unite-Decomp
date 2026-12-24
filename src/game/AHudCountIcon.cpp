@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -74,10 +74,10 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_oCounter.m_iUnk50 = 1;
     m_oCounter.m_fShown = 0.0f;
     m_oCounter.m_pFont = TNULL;
-    TUnk8019565C2C *pBlock = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pUnk2C;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk174, pBlock->m_fUnk178, pBlock->m_fUnk17C, 1.0f);
 
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
     m_pUnkB4 = new AGUIFadingText();
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x161);
     m_pUnkB4->SetUpText((TINT)pFont, wszTitle, pBlock->m_fUnk180);
@@ -96,9 +96,9 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkB8->m_iUnk3C = 0;
 
     Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
-    m_oCounter.m_pFont = (T2GUIFont *)TUnk801956C0::ms_pUnk801956C4;
+    m_oCounter.m_pFont = (T2GUIFont *)AMenuFont::ms_pUnk801956C4;
     m_pUnkBC = new AGUIFadingText();
-    m_pUnkBC->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+    m_pUnkBC->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
     m_pUnkBC->SetAttachment(5, 5);
     m_pUnkBC->SetFlag(1, TTRUE);
     m_pUnkBC->m_oText.m_iUnk3C = uiColour;
@@ -191,8 +191,8 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;
             m_pUnkBC->GetText()->GetDimensions(fWidth, fHeight);
-            m_pUnkBC->SetDimensions(((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f), fHeight);
-            m_pUnkBC->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+            m_pUnkBC->SetDimensions(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f), fHeight);
+            m_pUnkBC->GetText()->SetLayoutWidth(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
         }
     } else {
         SetCountSound(0);

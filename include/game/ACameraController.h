@@ -2,7 +2,7 @@
 #define GAME_ACAMERACONTROLLER_H
 
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk7F06FAC0.h"
+#include "game/ACameraShake.h"
 #include "game/TUnk7F19D954.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector2.h"
@@ -10,7 +10,7 @@
 #include "toshi/TEvent.h"
 #include "game/AConsoleVar.h"
 
-class TUnk7F01F518;
+class ACameraView;
 class ANTWorldEntity;
 class ACamera;
 class ANamedAnimation;
@@ -18,10 +18,10 @@ class ANamedAnimation;
 // A 0x14-byte node of the four lists at 0x3C4 (one of them is a pool of free
 // nodes that the constructor fills with 20 of them). The word at 0x10 is
 // cleared while the controller scans the lists.
-class TUnk7F06FAC0Node : public T2DList<TUnk7F06FAC0Node>::Node {
+class ACameraTargetNode : public T2DList<ACameraTargetNode>::Node {
 public:
-    TUnk7F06FAC0Node() : m_pEntity(TNULL) {}
-    ~TUnk7F06FAC0Node() {}
+    ACameraTargetNode() : m_pEntity(TNULL) {}
+    ~ACameraTargetNode() {}
     ANTWorldEntity *m_pEntity; // 0x08: the entity (a pointer to this node is at its 0xBC)
     TFLOAT m_fValue; // 0x0C: the entity's slot 23 gets it
     TINT m_iUnk10; // 0x10: set while the entity is touched
@@ -93,9 +93,9 @@ TINT TUnk7F06BDA4Neighbours<N>::GetCount() const
     return m_iCount;
 }
 
-class TUnk7F06BDA4Area {
+class ACameraArea {
 public:
-    TBOOL ContainsPoint(const TVector4 *a_pPosition) __asm__("ContainsPoint__C18TUnk7F06A114RegionRC8TVector4");
+    TBOOL ContainsPoint(const TVector4 *a_pPosition) __asm__("ContainsPoint__C13ACameraRegionRC8TVector4");
 
     TINT m_iUnk00; // 0x00: matched against the nodes' 0x28
     TINT m_iId; // 0x04
@@ -109,7 +109,7 @@ public:
     TUINT8 m_aUnk34[0x40 - 0x34];
 };
 
-class TUnk7F06BDA4World {
+class ACameraWorldView {
 public:
     TUnk7F06BDA4Node *GetCamera(TINT a_iIndex, TINT a_iUnk) __asm__("GetCamera__11ALevelWorldii");
 
@@ -117,7 +117,7 @@ public:
     TINT m_iNodeCount; // 0x60
     TUnk7F06BDA4Link *m_pLinks; // 0x64: 0x40-byte records
     TUINT m_uiAreaCount; // 0x68
-    TUnk7F06BDA4Area *m_pAreas; // 0x6C
+    ACameraArea *m_pAreas; // 0x6C
 };
 
 class ACameraController;
@@ -150,7 +150,7 @@ public:
 
     // The animation event callback connected to the listener at 0x1C0.
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL HandleAnimationEvents(void *a_pOwner, TUnk7F19D954Data *a_pData);
+    TBOOL HandleAnimationEvents(void *a_pOwner, AAnimationEventsView *a_pData);
 
     // The first virtual functions of this class (slots 81..84 of lbl_80052D98;
     // the three events call 82..84, and the original defines them empty).
@@ -164,7 +164,7 @@ public:
     virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand) __asm__("fn_7F0729AC");
 
     // Not called outside the unit.
-    ACameraController(TUnk7F06BDA4World *a_pWorld);
+    ACameraController(ACameraWorldView *a_pWorld);
     virtual ~ACameraController(); // slot 1: fn_7F070468
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the per-frame update
     virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: starts and ends the fly-through mode
@@ -201,8 +201,8 @@ public:
 
     TUINT8 m_aUnk154[0x160 - 0x154];
     TINT m_iUnk160; // 0x160: the mode (0 to 4)
-    TUnk7F01F518 *m_pUnk164; // 0x164: the camera (ACamera)
-    TUnk7F06BDA4World *m_pUnk168; // 0x168: the constructor's argument
+    ACameraView *m_pUnk164; // 0x164: the camera (ACamera)
+    ACameraWorldView *m_pUnk168; // 0x168: the constructor's argument
     TINT m_iUnk16C; // 0x16C
     TINT m_iUnk170; // 0x170
     TINT m_iUnk174; // 0x174: the bone "ss_cam" of the model at 0xD0
@@ -218,12 +218,12 @@ public:
     ANTWorldEntity *m_pUnk1BC; // 0x1BC
     TGenericListener m_oListener1C0; // 0x1C0: the animation events (AnimationEventCallback)
     TUINT8 m_aUnk1D4[0x1E0 - 0x1D4];
-    TUnk7F06FAC0 m_aUnk1E0[10]; // 0x1E0: shakes
+    ACameraShake m_aUnk1E0[10]; // 0x1E0: shakes
     TINT m_iUnk3C0; // 0x3C0: how many of m_aUnk1E0 are in use
-    T2DList<TUnk7F06FAC0Node> m_oUnk3C4; // 0x3C4
-    T2DList<TUnk7F06FAC0Node> m_oUnk3CC; // 0x3CC
-    T2DList<TUnk7F06FAC0Node> m_oUnk3D4; // 0x3D4
-    T2DList<TUnk7F06FAC0Node> m_oUnk3DC; // 0x3DC: the free nodes
+    T2DList<ACameraTargetNode> m_oUnk3C4; // 0x3C4
+    T2DList<ACameraTargetNode> m_oUnk3CC; // 0x3CC
+    T2DList<ACameraTargetNode> m_oUnk3D4; // 0x3D4
+    T2DList<ACameraTargetNode> m_oUnk3DC; // 0x3DC: the free nodes
     TUINT8 m_aUnk3E4[0x3F0 - 0x3E4];
     TVector4 m_aUnk3F0[8]; // 0x3F0
     TINT m_iUnk470; // 0x470: how many of m_aUnk3F0 are in use

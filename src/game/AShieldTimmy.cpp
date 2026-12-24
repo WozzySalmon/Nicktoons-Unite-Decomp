@@ -10,7 +10,7 @@
 
 TDEFINE_CLASS_NORUNTIME(AShieldTimmy, AShield, 0x10000, 1);
 
-TUnk7F1EF680List g_oShieldTimmyFreeList;
+ATimmySparkList g_oShieldTimmyFreeList;
 
 AShieldTimmy::AShieldTimmy(void *a_pOwner)
     : AShield(lbl_80197028, TString8("fx_ttshieldglow"), a_pOwner, 1.0f),
@@ -19,7 +19,7 @@ AShieldTimmy::AShieldTimmy(void *a_pOwner)
     AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        *pp = new TUnk7F1EE95C;
+        *pp = new ATimmyShieldGlow;
         ++pp;
     } while (--i);
     m_iUnk170 = 0x66;
@@ -53,11 +53,11 @@ void AShieldTimmy::Raise()
 void AShieldTimmy::ClearBolts()
 {
     while (!m_oList.IsEmpty()) {
-        TUnk7F1EF680List::Iterator it = m_oList.Begin();
+        ATimmySparkList::Iterator it = m_oList.Begin();
         T2GenericDList::Node *pNode = it.m_pNode;
-        TUnk7F1EF680List::Iterator itCopy(pNode);
-        TUnk7F1EF680List::Iterator itNext = m_oList.Erase(itCopy);
-        g_oShieldTimmyFreeList.PushBack((TUnk7F1EFFE8 *)pNode);
+        ATimmySparkList::Iterator itCopy(pNode);
+        ATimmySparkList::Iterator itNext = m_oList.Erase(itCopy);
+        g_oShieldTimmyFreeList.PushBack((ATimmyImpactSpark *)pNode);
     }
 }
 
@@ -100,7 +100,7 @@ void AShieldTimmy::Tick(TFLOAT a_fDeltaTime)
                     TVector4 vOffset = vDirection * lbl_80198388;
                     pParticle->SetPosition(vPosition + vOffset);
 
-                    TUnk7F1EFFE8 *pEntry = g_oShieldTimmyFreeList.PopBack();
+                    ATimmyImpactSpark *pEntry = g_oShieldTimmyFreeList.PopBack();
                     pEntry->m_pUnk8 = pParticle;
                     pEntry->m_vUnk10 = vOffset;
                     m_oList.PushBack(pEntry);
@@ -116,16 +116,16 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
 
     TVector4 vPosition = a_rcPosition;
     vPosition.y += lbl_80198384;
-    TUnk7F1EF680List::Iterator it = m_oList.Begin();
+    ATimmySparkList::Iterator it = m_oList.Begin();
     while (it != m_oList.End()) {
         AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
         if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk180) {
             T2GenericDList::Node *pNode = it.m_pNode;
-            TUnk7F1EF680List::Iterator itCopy(pNode);
+            ATimmySparkList::Iterator itCopy(pNode);
             it = m_oList.Erase(itCopy);
-            g_oShieldTimmyFreeList.PushBack((TUnk7F1EFFE8 *)pNode);
+            g_oShieldTimmyFreeList.PushBack((ATimmyImpactSpark *)pNode);
         } else {
             pParticle->SetPosition(vPosition + it->m_vUnk10);
             ++it;
@@ -142,15 +142,15 @@ void AShieldTimmy::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a
     pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
 }
 
-void TUnk7F1EF680List::CreatePool()
+void ATimmySparkList::CreatePool()
 {
     for (TINT i = 4; i != 0; i--) {
-        TUnk7F1EFFE8 *p = new TUnk7F1EFFE8;
+        ATimmyImpactSpark *p = new ATimmyImpactSpark;
         g_oShieldTimmyFreeList.PushBack(p);
     }
 }
 
-void TUnk7F1EF680List::DestroyPool()
+void ATimmySparkList::DestroyPool()
 {
     g_oShieldTimmyFreeList.DeleteAll();
 }

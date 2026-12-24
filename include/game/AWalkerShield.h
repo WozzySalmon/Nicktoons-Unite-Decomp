@@ -5,8 +5,8 @@
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F1F6E64.h"
-#include "game/TUnk7F1F8024.h"
+#include "game/ALinearPair.h"
+#include "game/AShieldFlame.h"
 #include "toshi/TRef.h"
 
 // The walker's shield (0x1C0 bytes), a world entity with two models, three
@@ -34,10 +34,10 @@ public:
     ANamedAnimation *m_pAnimation154;   // 0x154
     TFLOAT m_fUnk158;                // 0x158
     TRef<AModelInstance> m_oModel15C; // 0x15C
-    TUnk7F1F6E64 m_oValue160;        // 0x160
+    ALinearPair m_oValue160;        // 0x160
     TFLOAT m_fUnk174;                // 0x174
     TRef<AModelInstance> m_oModel178; // 0x178
-    TUnk7F1F8024 m_aObjects17C[3];   // 0x17C..0x19F
+    AShieldFlame m_aObjects17C[3];   // 0x17C..0x19F
     TINT m_aiIndices1A0[3];          // 0x1A0
     TFLOAT m_fUnk1AC;                // 0x1AC
     TINT m_iSound1B0;                // 0x1B0

@@ -28,7 +28,7 @@
 #include "game/AFleabotBossSchedule.h"
 #include "game/APlayerBehaviour.h"
 #include "game/ADizzyStars.h"
-#include "game/TUnk7F01B398.h"
+#include "game/AFleabotBossBar.h"
 #include "game/AEnemyManager.h"
 #include "game/AProjectileFleabotBossBomb.h"
 #include "game/ABossData.h"
@@ -134,7 +134,7 @@ AFleabotBoss::AFleabotBoss()
     m_oUnk5A4->SetBlendModeAlpha();
     m_oUnk5A4->SetVisible(0);
 
-    SetHudElement((AHarvesterWalkBar *)new TUnk7F01B398(pChar));
+    SetHudElement((AHarvesterWalkBar *)new AFleabotBossBar(pChar));
     FindWaypoints();
     Reset(0);
 }
@@ -244,7 +244,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i < 2; i++)
         m_aLegs[i].Update(a_fDeltaTime);
-    TUnk7F1E3E68::UpdateScrollCurve(a_fDeltaTime);
+    AFleabotShockwave::UpdateScrollCurve(a_fDeltaTime);
 
     if (m_pUnk510 != TNULL) {
         // A bomb is held: drop it after 2.2 seconds or once the target is
@@ -295,7 +295,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
             if (GetUnk410() != 4 && GetUnk410() != 3 && m_iUnk414 == 0) {
                 ANTCharEntity *pChar = this;
                 for (TINT i = 0; i <= 1; i++) {
-                    TUnk7F1E3E68 *pLeg = &m_aLegs[i];
+                    AFleabotShockwave *pLeg = &m_aLegs[i];
                     if (!pLeg->HasModels()) {
                         pLeg->Start(m_vTranslation, pChar->m_pUnk20, 0, pChar);
                         break;
@@ -337,7 +337,7 @@ void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
             }
         } else if (m_fUnk448 < 0.0f && m_iUnk41C != 0) {
             ((ANTCharEntity *)this)->AddLife(1);
-            TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+            AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
             m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iUnk17C);
         }
     } else if (m_iUnk410 == 6 && m_iUnk430 > 4) {
@@ -352,7 +352,7 @@ void AFleabotBoss::SetPhase(TINT a_iState)
     m_iUnk410 = a_iState;
     switch (a_iState) {
     case 2: {
-        TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+        AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
         if ((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C * pTuning->m_fUnk68)
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk60, pTuning->m_fUnk64);
         else
@@ -376,7 +376,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
     // positive. Each phase waits for the tuning's start time (0x8C), then
     // swings the angle over the tuning's duration (0x88) and moves on.
     if (m_fUnk440 > 0.0f) {
-        TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+        AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
         TFLOAT fTime = (m_fUnk44C - pTuning->m_fUnk8C) / pTuning->m_fUnk88;
         TFLOAT fAngle;
         switch (m_iUnk414) {

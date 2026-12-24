@@ -2,8 +2,8 @@
 #define GAME_ASHIELDJIMMY_H
 
 #include "game/AShield.h"
-#include "game/TUnk7F1EDF54.h"
-#include "game/TUnk7F1EE708.h"
+#include "game/AJimmyShieldImpact.h"
+#include "game/AShieldTurningEffect.h"
 
 // Jimmy's shield (0x1B0 bytes, TClass parent AShield), the parent of
 // AShieldCalamitous. The six slots that differ from AShield's are 1, 11, 14,
@@ -21,7 +21,7 @@ public:
     virtual void Lower(); // slot 82
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
 
-    TUnk7F1EE708 m_aUnk180[3]; // 0x180, 0x190, 0x1A0
+    AShieldTurningEffect m_aUnk180[3]; // 0x180, 0x190, 0x1A0
 };
 
 #endif

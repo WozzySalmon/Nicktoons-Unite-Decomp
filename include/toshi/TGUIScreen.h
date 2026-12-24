@@ -9,7 +9,7 @@
 #include "toshi/TArray.h"
 #include "toshi/TClass.h"
 
-#include "toshi/TUnk8012DFF4.h"
+#include "toshi/TCountedStack.h"
 
 class TGUIInputContext;
 class TGUIDisplayContext;

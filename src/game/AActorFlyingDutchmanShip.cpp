@@ -40,7 +40,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     m_iUnk160 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator03"));
     m_iUnk164 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator04"));
 
-    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&s_strDMAnchor.m_oString);
     if (pFound == TNULL)
         m_pUnk16C = (AAnimatableObject *)pManager->CreateObjectFromModel(s_strDMAnchor.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
@@ -74,10 +74,10 @@ AActorFlyingDutchmanShip::~AActorFlyingDutchmanShip()
 {
     if (m_pUnk16C) {
         m_pUnk16C->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk178);
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk16C);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk16C);
     }
     if (m_pUnk170)
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk170);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk170);
     if (m_pUnk178)
         delete m_pUnk178;
 }

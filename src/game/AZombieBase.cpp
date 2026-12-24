@@ -19,8 +19,8 @@
 #include "game/TUnk7F16C240.h"
 #include "game/ADizzyStars.h"
 #include "game/AEnemyManager.h"
-#include "game/TUnk80195B88.h"
-#include "game/TUnk80195D40.h"
+#include "game/AZombieData.h"
+#include "game/AShadowManagerView.h"
 #include "game/AFollowerEffectManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
@@ -71,15 +71,15 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     ANTCharEntity::SetHalfSize(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
     m_oUnk84.SetBit(2, TFALSE);
     FindComponent<AAIPathFinder>()->m_iUnk1C = 2;
-    m_fUnk158 = TUnk80195B88::ms_pSingleton->m_fUnk00;
-    m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk04;
+    m_fUnk158 = AZombieData::ms_pSingleton->m_fUnk00;
+    m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk04;
     m_pUnk20->m_iUnk38 = lbl_80197CF8;
     m_iUnk24 = lbl_80197CFC | 0xC1;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(0, 0.0f);
     }
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     for (TINT i = 3; i >= 0; i--)
         m_apGhosts[i] = TNULL;
     m_pUnk334 = new ADizzyStars(this, -0.7f);
@@ -92,12 +92,12 @@ AZombieBase::~AZombieBase()
 
 void AZombieBase::InitialiseClass()
 {
-    LoadTRB(&lbl_80195B84, (void **)&TUnk80195B88::ms_pSingleton, lbl_80195B8C);
+    LoadTRB(&lbl_80195B84, (void **)&AZombieData::ms_pSingleton, lbl_80195B8C);
 }
 
 void AZombieBase::DeinitialiseClass()
 {
-    UnloadTRB(&lbl_80195B84, (void **)&TUnk80195B88::ms_pSingleton);
+    UnloadTRB(&lbl_80195B84, (void **)&AZombieData::ms_pSingleton);
 }
 
 void *AZombieBase::CreateBehaviour()
@@ -127,7 +127,7 @@ void AZombieBase::ProcessParams(AEntityParams *a_pProperties)
 
 void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
 {
-    TUnk7F069A64List *pList = a_pProperties->GetList();
+    AEntityParamList *pList = a_pProperties->GetList();
     if (pList == TNULL)
         return;
 
@@ -243,7 +243,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetGhost(TNULL);
         }
         ResetComponents();
-        m_fUnk2EC = TUnk80195B88::ms_pSingleton->m_fUnk10;
+        m_fUnk2EC = AZombieData::ms_pSingleton->m_fUnk10;
         SetStunned(TFALSE);
         FindComponent<AZombieSchedule>()->StartSchedule(0x80);
     } else if (StartStun(a_iUnk)) {
@@ -257,7 +257,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
 {
     m_pGhost = a_pGhost;
     if (a_pGhost != TNULL) {
-        m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk04;
+        m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk04;
         m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -267,7 +267,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
         AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
         return;
     }
-    m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk08;
+    m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk08;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(1, 0.0f);
@@ -338,7 +338,7 @@ TBOOL AZombieBase::HasRoomForGhosts()
 
 void AZombieBase::SummonGhosts()
 {
-    m_fUnk2E8 = TUnk80195B88::ms_pSingleton->m_fUnk0C;
+    m_fUnk2E8 = AZombieData::ms_pSingleton->m_fUnk0C;
     TVector4 vForward = GetFacing();
     vForward.NormaliseXZ();
     vForward.y = 0.0f;

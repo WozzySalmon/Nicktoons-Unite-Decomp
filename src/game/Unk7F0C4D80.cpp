@@ -1,10 +1,10 @@
-// Unit 0x7F0C4D80-0x7F0C5534: TUnk7F0C4D80 (include/game/TUnk7F0C4D80.h), the
+// Unit 0x7F0C4D80-0x7F0C5534: AHitAnimations (include/game/AHitAnimations.h), the
 // knock-back and knock-down animations of an enemy, and the animation names
 // it uses. The old game/Unk7F0C3DA8.cpp held this and the enemy pool
 // (game/Unk7F0C3DA8.cpp); each has its own "bad_alloc" in .rodata.
 
 #include <new>
-#include "game/TUnk7F0C4D80.h"
+#include "game/AHitAnimations.h"
 #include "game/AAnimatableObject.h"
 #include "game/AEnemy.h"
 #include "game/AMotorComponent.h"
@@ -30,9 +30,9 @@ TPString8Static g_strKnockForwardStand("knock_forward_stand");
 // The set of animation lists for each side and kind (lbl_80195AE4).
 extern TUnk7F0C4D80Set **lbl_80195AE4[2] __asm__("lbl_80195AE4");
 // The marker Select leaves in a slot it has looked at and found nothing for.
-extern TUnk7F0C4D80Anims lbl_8005DAF0 __asm__("lbl_8005DAF0");
+extern AHitAnimationNames lbl_8005DAF0 __asm__("lbl_8005DAF0");
 
-TUnk7F0C4D80::TUnk7F0C4D80(AEnemy *a_pOwner)
+AHitAnimations::AHitAnimations(AEnemy *a_pOwner)
 {
     m_pOwner = a_pOwner;
     m_iUnk20 = -1;
@@ -42,7 +42,7 @@ TUnk7F0C4D80::TUnk7F0C4D80(AEnemy *a_pOwner)
     TUtil::MemClear(m_apAnims, 0x18);
 }
 
-void TUnk7F0C4D80::Start(TINT a_iKind, TINT a_iSide)
+void AHitAnimations::Start(TINT a_iKind, TINT a_iSide)
 {
     if (m_pOwner->m_oComponents.m_pMotor->IsOnGround()) {
         m_iUnk20 = a_iKind;
@@ -62,12 +62,12 @@ void TUnk7F0C4D80::Start(TINT a_iKind, TINT a_iSide)
     }
 }
 
-void TUnk7F0C4D80::Stop()
+void AHitAnimations::Stop()
 {
     m_iUnk28 = 0;
 }
 
-void TUnk7F0C4D80::Update(TFLOAT a_fDeltaTime)
+void AHitAnimations::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk28 == 0)
         return;
@@ -90,7 +90,7 @@ void TUnk7F0C4D80::Update(TFLOAT a_fDeltaTime)
     rChar.m_iUnk280 = 0;
 }
 
-TBOOL TUnk7F0C4D80::IsDone()
+TBOOL AHitAnimations::IsDone()
 {
     TBOOL bDone = TFALSE;
     if (m_iUnk28 != 0)
@@ -98,7 +98,7 @@ TBOOL TUnk7F0C4D80::IsDone()
     return bDone;
 }
 
-TBOOL TUnk7F0C4D80::Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored)
+TBOOL AHitAnimations::Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored)
 {
     if (Select(a_iKind, a_iSide)) {
         *a_piMirrored = 0;
@@ -109,7 +109,7 @@ TBOOL TUnk7F0C4D80::Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored)
     }
 }
 
-TBOOL TUnk7F0C4D80::Select(TINT a_iKind, TINT a_iSide)
+TBOOL AHitAnimations::Select(TINT a_iKind, TINT a_iSide)
 {
     if (m_apAnims[a_iSide][a_iKind] != TNULL)
         return TTRUE;
@@ -120,7 +120,7 @@ TBOOL TUnk7F0C4D80::Select(TINT a_iKind, TINT a_iSide)
         TINT iFound = -1;
         if (pSet != TNULL) {
             for (TINT i = 0; i < pSet->m_iCount; i++) {
-                TUnk7F0C4D80Anims *pAnims = pSet->m_ppAnims[i];
+                AHitAnimationNames *pAnims = pSet->m_ppAnims[i];
                 TBOOL bAll = TTRUE;
                 for (TINT j = 0; j < pAnims->m_iCount; j++) {
                     TPString8Static **ppName = &pAnims->m_ppNames[j];
@@ -139,21 +139,21 @@ TBOOL TUnk7F0C4D80::Select(TINT a_iKind, TINT a_iSide)
     return TFALSE;
 }
 
-void TUnk7F0C4D80::Play()
+void AHitAnimations::Play()
 {
-    TUnk7F0C4D80Anims *pAnims = m_apAnims[m_iUnk24][m_iUnk20];
+    AHitAnimationNames *pAnims = m_apAnims[m_iUnk24][m_iUnk20];
     if (pAnims->m_iCount > m_iUnk1C) {
         m_pOwner->m_pAnimD0->PlayAnimation(pAnims->m_ppNames[m_iUnk1C]->m_oString);
         m_iUnk2C = 0;
     }
 }
 
-TINT TUnk7F0C4D80::GetEnded()
+TINT AHitAnimations::GetEnded()
 {
     return m_iUnk2C;
 }
 
-void TUnk7F0C4D80::OnAnimationEnded(const TPString8 &a_rName)
+void AHitAnimations::OnAnimationEnded(const TPString8 &a_rName)
 {
     if (m_iUnk28 == 0)
         return;

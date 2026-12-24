@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -70,7 +70,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkCC = TNULL;
     m_pUnkD0 = TNULL;
     m_uiUnkD4 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     T2GUITextureSection *pBack = T2GUITextureSectionManager::GetTextureSection("SelectArrowBack");
     TFLOAT fW = pSection->GetWidth();
@@ -211,7 +211,7 @@ void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
             if (!m_pUnkC8->IsVisible())
                 m_pUnkC8->Show();
         } else {
-            TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+            AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
             m_pUnkBC->m_oPicture.SetRGB(pBlock->m_fUnk108, pBlock->m_fUnk10C, pBlock->m_fUnk110);
             if (m_pUnkD0->IsVisible() == TTRUE)
                 m_pUnkD0->SetFlag(1, TFALSE);

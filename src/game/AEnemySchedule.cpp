@@ -497,7 +497,7 @@ TBOOL AEnemySchedule::StartKnockbackTask()
 }
 
 // The owner's motor component.
-static inline TUnk7F074AB4 *OwnerMotor(const AEnemySchedule *a_pSchedule)
+static inline AMotorComponentView *OwnerMotor(const AEnemySchedule *a_pSchedule)
 {
     return static_cast<ANTWorldEntity *>(a_pSchedule->m_pUnk0C)->m_oComponents.GetMotor();
 }

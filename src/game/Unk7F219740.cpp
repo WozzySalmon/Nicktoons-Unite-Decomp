@@ -23,7 +23,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -52,7 +52,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_oCounter.m_pFont = TNULL;
 
     const TFLOAT fTextScale = 1.0f;
-    TUnk8019565C2C *pData = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pData = AHudData::ms_pSingleton->m_pUnk2C;
     T2GUIFont *pFont = lbl_801956C8;
     TUINT32 uiColour = Unk7F211480Colour(pData->m_afUnkE8[0], pData->m_afUnkE8[1], pData->m_afUnkE8[2], 1.0f);
 

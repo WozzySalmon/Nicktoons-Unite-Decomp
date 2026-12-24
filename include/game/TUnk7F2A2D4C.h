@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-class TUnk7F0674F8;
+class AModelInstanceView;
 class TModelInstance;
 
 class TUnk7F04601C {
@@ -22,7 +22,7 @@ public:
     void UpdateState() __asm__("UpdateState__17TSkeletonInstance");
 
     TUnk7F04601C *m_pUnk00;                 // 0x0
-    TUnk7F0674F8 *m_pUnk04;                // 0x4
+    AModelInstanceView *m_pUnk04;                // 0x4
     typedef void (*t_Callback)(TModelInstance *);
     t_Callback m_pfnUnk08;                            // 0x8
     void (*m_pfnUnk0C)();                   // 0xC

@@ -57,7 +57,7 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
         ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         }
         SetVisible(1);
@@ -80,7 +80,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(vDimensions, "AABBDimensions");
     SetHalfSize(vDimensions);
 
-    TUnk7F0699C0 *pPath = a_pProperties->FindParam("Path");
+    AEntityParam *pPath = a_pProperties->FindParam("Path");
     if (pPath != TNULL && pPath->m_iUnk08 == 7) {
         const TFLOAT *pData = (const TFLOAT *)pPath->m_pUnk10;
         for (TINT i = 0; i < pPath->m_iUnk0C; i += 7) {
@@ -334,7 +334,7 @@ void APropPlatform::ReverseRotations()
     }
 }
 
-void APropPlatform::GetStep(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
+void APropPlatform::GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
                                 TVector4 *a_pOut, TFLOAT a_fStep)
 {
     if (m_iUnk1F0 != 1) {

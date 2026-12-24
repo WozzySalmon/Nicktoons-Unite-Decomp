@@ -36,7 +36,7 @@ public:
     ALevelWorld *m_pUnk58; // 0x58
 };
 
-// The GUI system is ALetterBoxHudElement.h's TUnk801956D8.
+// The GUI system is ALetterBoxHudElement.h's AGUISystemView.
 
 // The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the
@@ -64,12 +64,12 @@ public:
 };
 
 // The font used for the loading messages.
-class TUnk801956CC {
+class ALargeFont {
 public:
     TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
     void SetUpText(const void *a_pUnk, TFLOAT a_fUnk) __asm__("SetUpText__14AGUIFadingTextiPCUsf");
 
-    static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
+    static ALargeFont *ms_pSingleton __asm__("lbl_801956CC");
 };
 
 // The text table is T2Locale.h's T2Locale.

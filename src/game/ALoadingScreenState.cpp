@@ -7,7 +7,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/AGUISystem.h"
 #include "game/ALevelWorld.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 
 TDEFINE_CLASS(ALoadingScreenState, ANTGameState, 0x10000, 4);
 
@@ -61,7 +61,7 @@ void ALoadingScreenState::OnInsertion()
     m_iUnkD8 = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
-    m_pUnk58 = new ALevelWorld((const TUnk7F06A114Params *)&m_oUnk5C, m_iUnkAC);
+    m_pUnk58 = new ALevelWorld((const ALevelLoadParams *)&m_oUnk5C, m_iUnkAC);
     AAssetStreaming::ms_pSingleton->m_iUnk414 = iZero;
 
     pRoot = lbl_80196140->m_pRootElement;
@@ -149,7 +149,7 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pIconB8);
 
     void *pName = GetLevelName(*((TINT *)&m_oUnk5C));
-    TUnk801956CC *pFontCC = TUnk801956CC::ms_pSingleton;
+    ALargeFont *pFontCC = ALargeFont::ms_pSingleton;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pTextD0 = pText;
     Unk7F2AE9D0(pText, pFontCC, Unk7F2AD250(pFontCC, pName, fOne));
@@ -162,7 +162,7 @@ void ALoadingScreenState::OnInsertion()
     TFLOAT fScale = Unk7F2AD1B8(pFontCC);
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
     T2GUITextBox *pText2 = new T2GUITextBox();
-    TUnk801956C0 *pFontC0 = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFontC0 = AMenuFont::ms_pSingleton;
     m_pTextD4 = pText2;
     Unk7F2AE9D0(pText2, pFontC0, Unk7F2AD250(pFontC0, pString, fOne));
     m_pTextD4->SetText((const TWCHAR *)pString);

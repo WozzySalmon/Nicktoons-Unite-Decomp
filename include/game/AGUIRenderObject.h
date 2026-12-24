@@ -4,7 +4,7 @@
 #include "toshi/TResource.h"
 #include "toshi/TViewport.h"
 
-class TUnk7F035288;
+class TGUIScreenView;
 class TUnk7F035CA8;
 
 class TGUIWidget;
@@ -13,7 +13,7 @@ class TGUIWidget;
 // TGUIScreen::m_pPaintContinuation, is passed to TGUIScreen::Paint):
 // its shorts at 0x6c/0x6e divide the two floats written at 0x21c/0x220 of
 // the object at its 0xcc.
-class TUnk7F035288 {
+class TGUIScreenView {
 public:
     void Paint(TGUIWidget *a_pWidget)
         __asm__("Paint__10TGUIScreenP10TGUIWidget");
@@ -60,7 +60,7 @@ class AGUIRenderObject;
 
 // The 8-byte object at AGUIRenderObject+0x2c: its 0x4 points back to the
 // render object. Its functions are in this unit.
-class TUnk7F03534C {
+class AGUIRenderHandler {
 public:
     void SetRenderObject(AGUIRenderObject *a_pUnk4);
     AGUIRenderObject *GetRenderObject();
@@ -90,12 +90,12 @@ public:
 
     TViewport *GetViewport();
     TViewport *SetViewport(TViewport *a_pUnk34);
-    TUnk7F035288 *SetGUISystem(TUnk7F035288 *a_pUnk38);
-    TUnk7F035288 *GetGUISystem();
+    TGUIScreenView *SetGUISystem(TGUIScreenView *a_pUnk38);
+    TGUIScreenView *GetGUISystem();
 
-    TUnk7F03534C m_oUnk2C;          // 0x2c
+    AGUIRenderHandler m_oUnk2C;          // 0x2c
     TViewport *m_pUnk34;      // 0x34
-    TUnk7F035288 *m_pUnk38;       // 0x38
+    TGUIScreenView *m_pUnk38;       // 0x38
     TUINT32 m_uiUnk3C;             // 0x3c
 };
 

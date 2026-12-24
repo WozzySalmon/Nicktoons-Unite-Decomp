@@ -209,9 +209,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   with `template <class P, class C, class T> inline void TSetMem(P *p,
   T C::*m, const T &v) { p->*m = v; }` compiles like the member setter
   (ProDG rejects `&__typeof__(*p)::m_vX` without the typedef). Real
-  setters found this way: the TUnk7F16DD94 constructor's four rows,
+  setters found this way: the AAxisFrame constructor's four rows,
   AModelInstance::SetUnk60/70/80, AGoddardISD::SetUnk4D0,
-  TUnk7F1DC898Beam::SetUnkA0 (APlankton::Tick: with the setter, CSE
+  ABeamEffect::SetUnkA0 (APlankton::Tick: with the setter, CSE
   also takes the copied w word from the register that copied it into the
   local, so the original's late `lwz` of the source's w appears).
   A by-value parameter gives yet another copy. In a class whose unit emits
@@ -1323,7 +1323,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## A loop writing vertices: `for`, a colour setter, one count helper
 
 What finally matched the particle batch writers (APagedParticles::Unk15,
-369 instructions; TUnk7F2204E4::Unk14, 478), each found from one clue:
+369 instructions; AMilkParticles::Unk14, 478), each found from one clue:
 
 - **One element's address isn't strength-reduced (`slwi r8,counter,2` in
   the loop) while its +1/+2/+3 neighbours are:** the stores go through an

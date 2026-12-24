@@ -23,7 +23,7 @@ inline ANTWorldEntity *EntityFromObject(TObject &a_rObject)
 }
 
 // The data the manager keeps per entity id: a count and a total.
-struct TUnk7F0805A8Data {
+struct AEntityTypeCount {
     TINT m_iCount;
     TINT m_iTotal;
 };
@@ -33,7 +33,7 @@ struct TUnk7F0805A8Comparator {
 };
 
 // Entity id to its data.
-typedef T2Map<TINT, TUnk7F0805A8Data, TUnk7F0805A8Comparator> TUnk7F0805A8Tree;
+typedef T2Map<TINT, AEntityTypeCount, TUnk7F0805A8Comparator> TUnk7F0805A8Tree;
 
 // Owns the world entities loaded from a level's TRB and indexes their ids.
 // 0x24 bytes: vtable, the empty TSingleton base (4 bytes), entity list,

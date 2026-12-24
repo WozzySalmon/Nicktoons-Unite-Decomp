@@ -21,15 +21,15 @@
 #include "game/AAIPathFinder.h"
 #include "game/AShield.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AExcludeEntityCallback.h"
 #include "game/ABossData.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk80195D48.h"
+#include "game/AShadowManagerView.h"
+#include "game/AGlowManagerView.h"
 #include "game/TUnk80195F00.h"
 #include "game/AEnemyManager.h"
-#include "game/TUnk7F01F154.h"
-#include "game/TUnk7F0C4380.h"
+#include "game/AWalkerBossBar.h"
+#include "game/ASpawnedEnemyView.h"
 #include "game/TUnk7F0F5A7C.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
@@ -128,7 +128,7 @@ AWalker::AWalker()
     }
     FindPoints();
     m_iStateAC8 = 0;
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 1.5f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 1.5f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->SetPhase1();
@@ -139,7 +139,7 @@ AWalker::AWalker()
     }
     pChar->m_pUnk20->m_iUnk38 = 3;
     pChar->m_iUnk24 = lbl_80197CFC | 2;
-    SetHudElement((AHarvesterWalkBar *)new TUnk7F01F154(pChar));
+    SetHudElement((AHarvesterWalkBar *)new AWalkerBossBar(pChar));
 }
 
 AWalker::~AWalker()
@@ -438,7 +438,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         m_oUnkAD0.Stop();
     } else if (pFrame->m_strName == lbl_80196BE0) {
         if (GetState() == 0x5A) {
-            TUnk80195D48::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
+            AGlowManagerView::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
         } else if (GetState() == 0x55) {
             m_iUnkA6C = 0;
             m_iUnkA54 = 1;

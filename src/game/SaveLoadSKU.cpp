@@ -14,7 +14,7 @@
 #include "game/ATPLFile.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextBox.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/T2GUIElement.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TFile.h"
@@ -64,7 +64,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextScale = fWidth * 0.9f;
-    m_pFont = TUnk801956C0::ms_pSingleton;
+    m_pFont = AMenuFont::ms_pSingleton;
     m_pText = new T2GUITextBox();
     m_pText->SetFont(m_pFont, m_fTextScale);
     m_pText->m_uiFlags &= ~1;

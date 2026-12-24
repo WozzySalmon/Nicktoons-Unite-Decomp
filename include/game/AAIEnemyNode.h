@@ -15,8 +15,8 @@ public:
 };
 
 // The doubly linked player list at 0x24 of an AI behaviour. Its IsEmpty
-// copy is TUnk7F0AEBDCNodeList::IsEmpty, which tests the root node in place.
-class TUnk7F0AEBDCNodeList : public T2DList<AAIEnemyNode> {
+// copy is AAIEnemyList::IsEmpty, which tests the root node in place.
+class AAIEnemyList : public T2DList<AAIEnemyNode> {
 public:
     bool IsEmpty() const;
 };

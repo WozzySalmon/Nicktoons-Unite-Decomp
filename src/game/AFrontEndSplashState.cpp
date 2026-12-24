@@ -10,7 +10,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndSplashState.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 
 // The classes AFrontEndSplashState uses, named after their constructors or
 // their instance pointers, with only what it uses.
@@ -19,18 +19,18 @@
 class AGUIFramedText : public AGUIMenuEntry {
 public:
     AGUIFramedText() __asm__("__14AGUIFramedText");
-    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("SetText__14AGUIFramedTextP12TUnk801956C0fPCUsfff");
+    void SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("SetText__14AGUIFramedTextP9AMenuFontfPCUsfff");
 
     TUINT8 m_aUnk58[0xEC - 0x58];
 };
 
 // The GUI system (as in AGameState.cpp).
-class TUnk801956D8 {
+class AGUISystemView {
 public:
     TUINT8 m_aUnk00[0xCC];
     T2GUIElement *m_pUnkCC; // 0xCC
 
-    static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
+    static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
 
 // The movie player (see src/game/AFrontEndMovieState.cpp).
@@ -61,12 +61,12 @@ public:
     static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
-// The input map manager (AApplication.cpp's TUnk801956AC).
-class TUnk801956AC {
+// The input map manager (AApplication.cpp's AInputMapManagerView).
+class AInputMapManagerView {
 public:
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
 
-    static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
+    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
 // The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
@@ -95,7 +95,7 @@ AFrontEndSplashState::AFrontEndSplashState()
     : m_pText(TNULL), m_iStep(0), m_fTimer(0.0f)
 {
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -131,7 +131,7 @@ void AFrontEndSplashState::OnInsertion()
 {
     AFrontEndState::OnInsertion();
 
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
 
     m_pText = new AGUIFramedText();
@@ -203,7 +203,7 @@ void AFrontEndSplashState::OnActivate()
 
     m_pText->RemoveFromParent();
     // The parent is read before the stores: a local.
-    T2GUIElement *pParent = TUnk801956D8::ms_pSingleton->m_pUnkCC;
+    T2GUIElement *pParent = AGUISystemView::ms_pSingleton->m_pUnkCC;
     m_pText->m_iUnk30 = m_pText->m_iUnk2C = 7;
     pParent->AddChildTail(m_pText);
 }

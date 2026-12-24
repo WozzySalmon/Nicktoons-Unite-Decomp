@@ -33,7 +33,7 @@ public:
     virtual void OnFrozen(TINT a_iUnk);                         // slot 58
     virtual void SetHalfSize(const TVector4 &a_rcColour);          // slot 66
 
-    TINT HandleAnimationEvents(void *a_pUnk, TUnk7F19D954Data *a_pData);
+    TINT HandleAnimationEvents(void *a_pUnk, AAnimationEventsView *a_pData);
     void OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
     void Start();
     void Stop();

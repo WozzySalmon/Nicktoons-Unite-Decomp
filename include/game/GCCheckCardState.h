@@ -82,7 +82,7 @@ public:
 };
 
 // A memory-card file's handle (Nintendo's CARDFileInfo, 0x14 bytes).
-struct TUnk7F24187CFile {
+struct CARDFileInfo {
     TINT m_iChannel;   // 0x0
     TINT m_iFileNo;    // 0x4
     TINT m_iOffset;    // 0x8
@@ -91,7 +91,7 @@ struct TUnk7F24187CFile {
 };
 
 // A memory-card file's status (Nintendo's CARDStat, 0x6C bytes).
-struct TUnk7F24187CStat {
+struct CARDStat {
     TCHAR m_szFileName[32];    // 0x00
     TUINT m_uiLength;          // 0x20
     TUINT m_uiTime;            // 0x24
@@ -117,7 +117,7 @@ public:
     virtual void Cancel();
 
     TINT m_iStep;             // 0x78: 3 when the reset button was pressed
-    TUnk7F24187CFile m_oFile; // 0x7C
+    CARDFileInfo m_oFile; // 0x7C
     TBOOL m_bWrongGame;       // 0x90: the file is another game's
 };
 
@@ -149,8 +149,8 @@ public:
 
     TINT m_iStep;             // 0x78: 7 when the reset button was pressed
     TINT m_iFileNo;           // 0x7C
-    TUnk7F24187CFile m_oFile; // 0x80
-    TUnk7F24187CStat m_oStat; // 0x94
+    CARDFileInfo m_oFile; // 0x80
+    CARDStat m_oStat; // 0x94
     TINT m_iUnk100;           // 0x100: a_iUnk
     TFLOAT m_fTime;           // 0x104: the time since the save began
 };

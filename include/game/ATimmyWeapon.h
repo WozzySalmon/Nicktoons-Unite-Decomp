@@ -19,7 +19,7 @@ class AAnimationBreakpointSound;
 // AApplication's animation-breakpoint database, whose singleton pointer is
 // lbl_80195678. The four methods below are the string-table calls made by
 // the powerup helpers.
-typedef AAnimatableObjectManager TUnk80195678;
+typedef AAnimatableObjectManager AAnimatableObjectManagerView;
 
 // Timmy's weapon (0x10 bytes, no data of its own): the base of the other
 // Timmy weapons, such as AWeaponFreezeRay. Its unit also holds the loading

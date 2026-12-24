@@ -43,7 +43,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection.Multiply(1.0f / fDistance);
 
-        TUnk7F182EBC oQuery;
+        AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOldPosition, vDirection, fDistance,
                                  m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
@@ -151,7 +151,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
     {
         TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk9C;
         ACollisionHitList oHits;
-        TUnk7F182EBC oQuery;
+        AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
@@ -166,7 +166,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
     {
         TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk9C;
         ACollisionHitList oHits;
-        TUnk7F182EBC oQuery;
+        AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         if (ACollisionManager2::ms_pSingleton->CollideRay(a_rUnk10, TVector4::VEC_POSY, fDistance,
                         &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
@@ -187,7 +187,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT AProjectileFreezeRay_StrippedNegOne() { return -1.0f; }
 
-inline TBOOL TUnk7F182EBC::HitNonSolidObject(ACollisionObject *a_pHit)
+inline TBOOL AFreezeRayFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
         TObject &rObject = *a_pHit->m_pUnk34;

@@ -16,7 +16,7 @@
 #include "game/AActorComponent.h"
 #include "game/AMotorComponent.h"
 #include "game/AEntityAnimUnitTest.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 

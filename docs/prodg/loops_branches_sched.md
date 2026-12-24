@@ -281,7 +281,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   inline function don't count in the lifetime. So when the original keeps
   byte offsets for `a[i + 1]`, `a[i + 2]` in their own registers or stack
   slots and yours shifts the index at each use, the original's products
-  lived longer (or its loop was smaller) (TUnk7F2204E4::Unk14, still open).
+  lived longer (or its loop was smaller) (AMilkParticles::Unk14, still open).
 - **Two strength-reduced pointers into a member array set up in the other
   order** (`mr r31,r27` before `mr r29,r27` in the original): reading the
   array through an inline accessor (`T2Array<T, N>::operator[]`) instead of
@@ -289,7 +289,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (AStaticMesh `fn_7F05A23C`, after pointer locals, walks and loop forms
   had all failed). Try it when the givs of a member-array loop swap.
   It also merged a struct copy's destination giv into the element's
-  pointer (Unk7F1E28BC `fn_7F1E29F0`: `TUnk7F1DE9D0 &rBeam =
+  pointer (Unk7F1E28BC `fn_7F1E29F0`: `ALineEffect &rBeam =
   m_aoBeams[i].m_oBeam; rBeam.m_vUnk40 = GetBeamStart(i);`), which with a
   plain array stayed a second loop pointer whatever the spelling.
   When the T2Array member fixes one function but makes another much worse,
@@ -414,7 +414,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; blt; cmpwi 2; beq ...`; a `TINT` selector gives `cmpwi 1; beq; bgt; ...`. When the original has `cmplwi rN, 1; blt`, the selector is unsigned.
 
 <!-- archive: L1101-L1101 -->
-- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TUnkBlockArray`).
+- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TBlockPointerArray`).
 
 ## Findings from AEnemy
 
@@ -607,7 +607,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instruction right after the top copy (`jump_back_p`). An invariant that
   the loop pass hoists lands there (after the copy, before the loop's
   start), so the loop keeps `lwz; cmpwi; beq EXIT; mr rA,rB; BODY` instead
-  of the original's `b TEST`. In `TUnk7F046A64::Remove`
+  of the original's `b TEST`. In `TResourceTree::Remove`
   (game/ATerrainInterface.cpp) `T *pAttached = node.Child();` as the body's
   first statement left such a copy of the node's base address (`mr
   r26,r27`); reading the child after the other statement that uses the base
@@ -1080,7 +1080,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   constructor that computes its default colours into locals first
   (`TUINT32 uiRed = Colour(1, 0, 0, 1); ... m_ui1C = uiRed;`) gives the
   longer lifetime, the hoist, and the original's frame size
-  (TUnk7F1D7E78's constructor in ASaveSlotScreen::Unk01 and
+  (AGUISaveSlotRecord's constructor in ASaveSlotScreen::Unk01 and
   AGoddardSlotSelect::OnInsertion).
 - **The same for a global read in a loop** (`lwz r18, g@sda21` before
   the loop in the original, `lwz r0, g` before each store here): a
@@ -1251,7 +1251,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   or reference local, or `&m_oMember` passed to a real call: an
   `ADDR_EXPR` in a register is flagged). Fixes (ProDG 3.7):
   ASSeqState::OnInsertion `m_oUnkD0.SetAttachment(7, 7);` with no pointer
-  local (9 -> 0); TUnk7F1DC898Beam::StretchModels `if (m_vUnkA0 == a_rStart)`
+  local (9 -> 0); ABeamEffect::StretchModels `if (m_vUnkA0 == a_rStart)`
   with an inline `TVector4::operator==` that calls `IsEqual`, so the
   `m_vUnkA0 - a_rStart` temporary is stored component by component
   before each next `m_vUnkA0` load (26 -> 0); the same `==` brought

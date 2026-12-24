@@ -1,0 +1,242 @@
+// Unit 0x7F019BD4-0x7F01A1A0: ACalamitousWalkBar, a HUD element
+// (include/game/AFloatHudElement.h).
+#include <new>
+#include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
+#include "game/AFloatHudElement.h"
+#include "game/ALoadingScreenState.h"
+#include "toshi/T2Locale.h"
+#include "game/TUnk7F015928.h"
+#include "game/AWorldStateView.h"
+#include "toshi/TMath.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TGUIManager.h"
+#include "toshi/TGUIScreen.h"
+#include "toshi/TScheduler.h"
+#include "game/ASSeqState.h"
+#include "toshi/TMemory.h"
+#include "game/AGUIFadingPicture.h"
+#include "game/AGUIText.h"
+#include "game/T2GUITextBox.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
+#include "game/ASubquestItemManager.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/T2GUIFont.h"
+#include "game/ACalamitous.h"
+#include "game/AFreeCamera.h"
+
+ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
+    : AWalkBarHudElement(a_pUnk)
+{
+    m_iUnkD0 = 1;
+    m_iUnkD4 = 1;
+    m_iUnkD8 = -1;
+
+    // The record is passed on before its members are set, so OnAttach makes
+    // nothing: the loops below make the four pictures and texts.
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk18;
+    AHudRecord oRecord;
+    oRecord.m_p1C = TNULL;
+    oRecord.m_p20 = TNULL;
+    oRecord.m_p04 = TNULL;
+    oRecord.m_p0C = TNULL;
+    oRecord.m_p10 = TNULL;
+    oRecord.m_p14 = TNULL;
+    oRecord.m_p18 = TNULL;
+    oRecord.m_p08 = TNULL;
+    oRecord.m_p00 = TNULL;
+    m_p8C = pBlock->m_pUnk00;
+    m_p90 = pBlock->m_pUnk04;
+    SetHudRecord(oRecord);
+    oRecord.m_p0C = pBlock->m_pUnk08;
+    oRecord.m_p10 = pBlock->m_pUnk0C;
+    oRecord.m_p14 = oRecord.m_p18 = pBlock->m_pUnk14;
+    oRecord.m_p08 = ATitleFont::ms_pValue;
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEF);
+
+    AHudBarData *pCrocker = AHudData::ms_pSingleton->m_pUnk14;
+    AHudBarData *pVlad = AHudData::ms_pSingleton->m_pUnk08;
+    AHudBarData *pPlankton = AHudData::ms_pSingleton->m_pUnk10;
+    for (TINT i = 0; i <= 3; i++) {
+        const TCHAR *szName = TNULL;
+        TINT iX = 0;
+        TINT iY = 0;
+        switch (i) {
+        case 0:
+            szName = "Vlad";
+            iX = (TINT)pBlock->m_pUnk20;
+            iY = (TINT)pVlad->m_pUnk24;
+            break;
+        case 1:
+            szName = "Calamidus";
+            iX = (TINT)pBlock->m_pUnk20;
+            iY = (TINT)pBlock->m_pUnk24;
+            break;
+        case 2:
+            szName = "Crocker";
+            iX = (TINT)pBlock->m_pUnk20;
+            iY = (TINT)pCrocker->m_pUnk24;
+            break;
+        case 3:
+            szName = "Plankton";
+            iX = (TINT)pBlock->m_pUnk20;
+            iY = (TINT)pPlankton->m_pUnk24;
+            break;
+        }
+        if (szName)
+            AddPicture(szName, iX, iY);
+    }
+
+    T2GUIFont *pFont = (T2GUIFont *)ATitleFont::ms_pValue;
+    TINT iTextX = (TINT)pBlock->m_pUnk08 - (TINT)pFont->GetTextWidth(T2Locale::ms_pSingleton->GetString(0xEF), 1.0f);
+    for (TINT j = 0; j <= 3; j++) {
+        const TWCHAR *wszText = TNULL;
+        T2GUIFont *pTextFont = TNULL;
+        TINT iX = 0;
+        TINT iY = 0;
+        TINT iShadowX = 0;
+        TINT iShadowY = 0;
+        switch (j) {
+        case 0:
+            wszText = T2Locale::ms_pSingleton->GetString(0xEA);
+            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            iX = iTextX;
+            iY = (TINT)pBlock->m_pUnk0C;
+            iShadowX = (TINT)pBlock->m_pUnk10;
+            iShadowY = (TINT)pBlock->m_pUnk14;
+            break;
+        case 1:
+            wszText = T2Locale::ms_pSingleton->GetString(0xEF);
+            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            iX = iTextX;
+            iY = (TINT)pBlock->m_pUnk0C;
+            iShadowX = (TINT)pBlock->m_pUnk10;
+            iShadowY = (TINT)pBlock->m_pUnk14;
+            break;
+        case 2:
+            wszText = T2Locale::ms_pSingleton->GetString(0xED);
+            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            iX = iTextX;
+            iY = (TINT)pBlock->m_pUnk0C;
+            iShadowX = (TINT)pBlock->m_pUnk10;
+            iShadowY = (TINT)pBlock->m_pUnk14;
+            break;
+        case 3:
+            wszText = T2Locale::ms_pSingleton->GetString(0xEC);
+            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            iX = iTextX;
+            iY = (TINT)pBlock->m_pUnk0C;
+            iShadowX = (TINT)pBlock->m_pUnk10;
+            iShadowY = (TINT)pBlock->m_pUnk14;
+            break;
+        }
+        if (wszText)
+            AddText(wszText, pTextFont, iX, iY, iShadowX, iShadowY);
+    }
+}
+
+ACalamitousWalkBar::~ACalamitousWalkBar()
+{
+}
+
+void ACalamitousWalkBar::SetFrame(TINT a_iIndex)
+{
+    if (a_iIndex == -1)
+        return;
+    if (a_iIndex >= -1) {
+        if (a_iIndex < 4) {
+            SetPicture(a_iIndex);
+            SetText(a_iIndex);
+        }
+    }
+}
+
+void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fSpeed = 6.0f;
+    TFLOAT fMinSpeed = 1.5f;
+    TFLOAT fSpeedUpTime = 1.0f;
+    TFLOAT fSlowDownTime = 2.5f;
+    if (m_iUnkD0 != m_iUnkD4) {
+        // The empty case 1 gives the original's compare order.
+        switch (m_iUnkD0) {
+        case 1:
+            break;
+        case 2:
+            m_fUnkC4 = (TFLOAT)m_iUnkD8;
+            m_fUnkC8 = 0.0f;
+            m_fUnkCC = 0.0f;
+            break;
+        case 3:
+            m_fUnkCC = 0.0f;
+            break;
+        }
+        m_iUnkD4 = m_iUnkD0;
+    }
+
+    // Calamitous's current character (m_pUnk88 is his ANTCharEntity part):
+    // this element's pictures have characters 1 and 3 the other way round.
+    TINT iCharacter;
+    switch (((ACalamitous *)((TUINT8 *)m_pUnk88 - 0x10))->m_iUnk41C) {
+    case 3:
+        iCharacter = 1;
+        break;
+    case 1:
+        iCharacter = 3;
+        break;
+    case 0:
+        iCharacter = 0;
+        break;
+    case 2:
+        iCharacter = 2;
+        break;
+    default:
+        iCharacter = -1;
+        break;
+    }
+
+    switch (m_iUnkD0) {
+    case 1:
+        m_iUnkD8 = iCharacter;
+        break;
+    case 2:
+        m_fUnkC8 += a_fDeltaTime * fSpeed / fSpeedUpTime;
+        if (m_fUnkC8 > fSpeed)
+            m_fUnkC8 = fSpeed;
+        UpdateFrame(a_fDeltaTime);
+        break;
+    case 3:
+        m_fUnkC8 -= a_fDeltaTime * fSpeed / fSlowDownTime;
+        if (m_fUnkC8 < fMinSpeed)
+            m_fUnkC8 = fMinSpeed;
+        UpdateFrame(a_fDeltaTime);
+        if (m_fUnkC8 == fMinSpeed && m_iUnkD8 == iCharacter)
+            m_iUnkD0 = 1;
+        break;
+    }
+    SetFrame(m_iUnkD8);
+    AWalkBarHudElement::Update(a_fDeltaTime);
+}
+
+void ACalamitousWalkBar::Unk7F01A118()
+{
+    if (m_iUnkD0 == 1)
+        m_iUnkD0 = 2;
+}
+
+void ACalamitousWalkBar::Unk7F01A130()
+{
+    if (m_iUnkD0 == 2)
+        m_iUnkD0 = 3;
+}
+
+void ACalamitousWalkBar::UpdateFrame(TFLOAT a_fDeltaTime)
+{
+    m_fUnkC4 += m_fUnkC8 * a_fDeltaTime;
+    if (m_fUnkC4 >= 4.0f) {
+        do {
+            m_fUnkC4 -= 4.0f;
+        } while (m_fUnkC4 >= 4.0f);
+    }
+    m_iUnkD8 = (TINT)m_fUnkC4;
+}

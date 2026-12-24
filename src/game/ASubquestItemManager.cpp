@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
-#include "game/TUnk80195918.h"
+#include "game/ALevelWorldView.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F1C27E4.h"
@@ -27,7 +27,7 @@
 #include "toshi/TMath.h"
 
 // The entry at a_rIterator (null for the end).
-static inline TUnk80195D08Entry *Get(const ASubquestItemManager::Iterator &a_rIterator)
+static inline ASubquestItem *Get(const ASubquestItemManager::Iterator &a_rIterator)
 {
     if (a_rIterator.m_iIndex < 0)
         return TNULL;
@@ -38,7 +38,7 @@ static inline TUnk80195D08Entry *Get(const ASubquestItemManager::Iterator &a_rIt
 static inline void AddEntry(TUnk80195D08Table &a_rTable, TINT a_iNumber, const TUnk80195D08Info &a_rcInfo)
 {
     TBOOL bNotUnique = TFALSE;
-    TUnk80195D08Entry oEntry(a_iNumber, a_rcInfo);
+    ASubquestItem oEntry(a_iNumber, a_rcInfo);
     a_rTable.Insert(a_rTable.FindInsertionPoint(oEntry, bNotUnique), oEntry);
 }
 
@@ -104,7 +104,7 @@ void ASubquestItemManager::ClearTokens()
 T2GUITextureSection *ASubquestItemManager::GetIcon()
 {
     if (m_iUnk14 != 11) {
-        Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));
+        Iterator it = m_oUnk4.Find(ASubquestItem(m_iUnk14));
         return Unk7F2AECAC(Get(it)->m_oUnk4.m_pUnk0);
     }
     return TNULL;
@@ -113,7 +113,7 @@ T2GUITextureSection *ASubquestItemManager::GetIcon()
 TINT ASubquestItemManager::GetIconColour()
 {
     if (m_iUnk14 != 11) {
-        Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));
+        Iterator it = m_oUnk4.Find(ASubquestItem(m_iUnk14));
         return Get(it)->m_oUnk4.m_uiUnk4;
     }
     return 0;

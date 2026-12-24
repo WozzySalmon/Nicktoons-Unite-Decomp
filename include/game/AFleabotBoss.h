@@ -2,7 +2,7 @@
 #define GAME_AFLEABOTBOSS_H
 
 #include "game/AEnemyBoss.h"
-#include "game/TUnk7F1E3E68.h"
+#include "game/AFleabotShockwave.h"
 #include "game/AGroundParticle.h"
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
@@ -73,7 +73,7 @@ public:
     TFLOAT m_fUnk444;    // 0x444
     TFLOAT m_fUnk448;    // 0x448
     TFLOAT m_fUnk44C;    // 0x44C
-    TUnk7F1E3E68 m_aLegs[2]; // 0x450, 0x4B0
+    AFleabotShockwave m_aLegs[2]; // 0x450, 0x4B0
     AProjectileFleabotBossBomb *m_pUnk510; // 0x510
     ANTWorldEntity *m_apWaypoints[5]; // 0x514..0x527
     ANTWorldEntity *m_apUnk528[2];    // 0x528, 0x52C

@@ -5,7 +5,7 @@
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F14934C.h"
+#include "game/AUnlimitedPowerEffect.h"
 #include "game/AWeaponWaterSprayImpl.h"
 
 // A 0x340-byte mega pickup that turns into any of six small pickups. Its
@@ -28,7 +28,7 @@ public:
     virtual void Deactivate();
     virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
 
-    TUnk7F14934C m_aHelpers[3];       // 0x2E0..0x327
+    AUnlimitedPowerEffect m_aHelpers[3];       // 0x2E0..0x327
     TINT m_aiBones[3];                // 0x328..0x333
     AParticleSystemGeneric *m_apEffects[2];  // 0x334..0x33B
     TUINT8 m_aUnk33C[0x340 - 0x33C];  // 0x33C..0x33F

@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropStatic.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 
 class AEntityParams;
@@ -34,8 +34,8 @@ public:
     TRef<AModelInstance> m_refUnk13C;      // 0x13C
     TFLOAT m_fUnk140;                      // 0x140
     TFLOAT m_fUnk144;                      // 0x144
-    TUnk7F1F6E64 m_oUnk148;                // 0x148
-    TUnk7F1F6E64 m_oUnk15C;                // 0x15C
+    ALinearPair m_oUnk148;                // 0x148
+    ALinearPair m_oUnk15C;                // 0x15C
     TINT m_iUnk170;                        // 0x170
     TINT m_iUnk174;                        // 0x174: sound
     TUINT8 m_aUnk178[8];                   // 0x178..0x17F

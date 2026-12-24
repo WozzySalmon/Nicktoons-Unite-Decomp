@@ -2,7 +2,7 @@
 #define GAME_APPROPGLOWSTATIC_H
 
 #include "game/AWorldPropStatic.h"
-#include "game/TUnk7F1E6CA0.h"
+#include "game/AGlowController.h"
 
 class AEntityParams;
 
@@ -24,7 +24,7 @@ public:
 
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    TUnk7F1E6CA0 m_oUnk110; // 0x110
+    AGlowController m_oUnk110; // 0x110
     TFLOAT m_fUnk128;       // 0x128
     TUINT8 m_aUnk12C[4];    // 0x12C
 };

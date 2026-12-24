@@ -3,7 +3,7 @@
 
 #include "game/T2GUITextBox.h"
 
-class TUnk801956C0;
+class AMenuFont;
 
 // A line of text that scrolls up the screen (0x6C bytes, code in
 // game/ACreditsLine.cpp); the credits use 20 of them.
@@ -15,7 +15,7 @@ public:
 
     // Shows a_wszText in a_pFont and makes the line visible; a_fSpacing is
     // added to the font's height.
-    void SetText(const TWCHAR *a_wszText, TUnk801956C0 *a_pFont, TFLOAT a_fSpacing);
+    void SetText(const TWCHAR *a_wszText, AMenuFont *a_pFont, TFLOAT a_fSpacing);
     // TTRUE once the line has risen far enough for the next one to start.
     TBOOL IsNextLineDue();
 

@@ -1,4 +1,4 @@
-// Unit 0x7F14152C-0x7F141A64: the electric door's beams (TUnk7F1415D0,
+// Unit 0x7F14152C-0x7F141A64: the electric door's beams (AElectricBeam,
 // include/game/TUnk7F14152C.h). A file of its own: its .rodata starts with
 // its own "bad_alloc" at 0x8007BCF8, before APropDoorElectric's.
 
@@ -13,18 +13,18 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 
 // The beam state's destructor is inline here (out of line in
-// game/TUnk7F1F6C94.cpp, which has its vtable); TUnk7F1F6A24's is inline in
+// game/ARandomKeyframedPair.cpp, which has its vtable); AKeyframedPair's is inline in
 // its header.
-inline TUnk7F1F6C94::~TUnk7F1F6C94() {}
+inline ARandomKeyframedPair::~ARandomKeyframedPair() {}
 
 
-TUnk7F1415D0::TUnk7F1415D0() : m_oState(1.0f / 15.0f)
+AElectricBeam::AElectricBeam() : m_oState(1.0f / 15.0f)
 {
     for (TINT i = 0; i < 3; i++)
         m_oState.Add(0.0f, (TFLOAT)i * (1.0f / 3.0f));
 }
 
-TUnk7F1415D0::~TUnk7F1415D0()
+AElectricBeam::~AElectricBeam()
 {
     AModelInstance *pModel = m_oModel;
     if (pModel) {
@@ -37,7 +37,7 @@ TUnk7F1415D0::~TUnk7F1415D0()
 // The three beams' model names.
 static const TCHAR *s_apszDoorBeamModels[3] = {"fx_doorbeam", "fx_doorbeam2", "fx_doorbeam3"};
 
-void TUnk7F1415D0::CreateBeam(TINT a_iIndex)
+void AElectricBeam::CreateBeam(TINT a_iIndex)
 {
     AModelManager *pManager = lbl_801958A0;
     {
@@ -50,12 +50,12 @@ void TUnk7F1415D0::CreateBeam(TINT a_iIndex)
     m_oModel->m_uiUnk14 |= 0x10;
     m_oModel->SetUVWrap(0, 0);
     m_oModel->SetVisible(1);
-    TUnk7F1F6C94 *pState = &m_oState;
+    ARandomKeyframedPair *pState = &m_oState;
     pState->SetIndex(a_iIndex);
     pState->SetElapsed((TFLOAT)a_iIndex * 0.0222222246f);
 }
 
-void TUnk7F1415D0::SetBeamMatrix(TMatrix44 &a_rMatrix)
+void AElectricBeam::SetBeamMatrix(TMatrix44 &a_rMatrix)
 {
     m_oModel->SetMatrix(a_rMatrix);
 
@@ -65,22 +65,22 @@ void TUnk7F1415D0::SetBeamMatrix(TMatrix44 &a_rMatrix)
     m_oModel->SetBillboardUp(oVec);
 }
 
-void TUnk7F1415D0::SetBeamPosition(TVector4 &a_rOut)
+void AElectricBeam::SetBeamPosition(TVector4 &a_rOut)
 {
     m_oModel->SetPosition(a_rOut);
 }
 
-void TUnk7F1415D0::GetBeamPosition(TVector4 &a_rVector)
+void AElectricBeam::GetBeamPosition(TVector4 &a_rVector)
 {
     m_oModel->GetModelPosition();
 }
 
-void TUnk7F1415D0::UpdateBeam(TFLOAT a_fUnk)
+void AElectricBeam::UpdateBeam(TFLOAT a_fUnk)
 {
     if (m_oModel->m_uiUnk14 & 1) {
-        TUnk7F1F6C94 *pState = &m_oState;
+        ARandomKeyframedPair *pState = &m_oState;
         TINT iOldIndex = pState->m_iIndex;
-        pState->TUnk7F1F6C94::Update(a_fUnk);
+        pState->ARandomKeyframedPair::Update(a_fUnk);
         m_oModel->SetFXMeshValues(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
 
         if (iOldIndex != pState->m_iIndex && ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0) {
@@ -94,12 +94,12 @@ void TUnk7F1415D0::UpdateBeam(TFLOAT a_fUnk)
     }
 }
 
-void TUnk7F1415D0::UpdateBeamBillboard()
+void AElectricBeam::UpdateBeamBillboard()
 {
     m_oModel->UpdateBillboard();
 }
 
-void TUnk7F1415D0::HideBeam()
+void AElectricBeam::HideBeam()
 {
     m_oModel->SetVisible(0);
 }

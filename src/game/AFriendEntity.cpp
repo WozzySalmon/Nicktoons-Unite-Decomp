@@ -52,7 +52,7 @@ void AFriendEntity::Tick(TFLOAT a_fDeltaTime)
         m_pHelper->Update(a_fDeltaTime);
 }
 
-void AFriendEntity::SetHudElement(TUnk7F01D9B8 *a_pHudElement)
+void AFriendEntity::SetHudElement(ASandyHudBar *a_pHudElement)
 {
     m_pHudElement = a_pHudElement;
     AHudElementManager::ms_pSingleton->AddMessageBox(a_pHudElement);

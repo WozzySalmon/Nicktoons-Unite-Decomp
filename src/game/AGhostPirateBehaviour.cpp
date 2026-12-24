@@ -12,9 +12,9 @@
 #include "game/AMotorComponent.h"
 #include "game/APlayerEntity.h"
 #include "game/AGhost.h"
-#include "game/TUnk7F0DE3C8.h"
+#include "game/AGhostPirateView.h"
 #include "game/AGhostData.h"
-#include "game/TUnk80195B34.h"
+#include "game/AGhostPirateData.h"
 #include "game/AAIEnemyNode.h"
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
@@ -30,8 +30,8 @@ void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, void *)
     if (a_iUnk != 0x3A)
         return;
 
-    ((TUnk7F0DE3C8 *)m_pUnk0C)->m_fUnk15C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
-    TUnk7F0DE3C8 *pEntity = (TUnk7F0DE3C8 *)m_pUnk0C;
+    ((AGhostPirateView *)m_pUnk0C)->m_fUnk15C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
+    AGhostPirateView *pEntity = (AGhostPirateView *)m_pUnk0C;
     pEntity->m_oComponents.m_pMotor->SetMaxSpeed(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
 }
 
@@ -48,7 +48,7 @@ void AGhostPirateBehaviour::SelectSchedule()
         return;
     }
 
-    if (((TUnk7F0DE3C8 *)m_pUnk0C)->m_iUnk420 == 1) {
+    if (((AGhostPirateView *)m_pUnk0C)->m_iUnk420 == 1) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
         return;
     }
@@ -56,7 +56,7 @@ void AGhostPirateBehaviour::SelectSchedule()
     UpdateEnvironment();
     iSchedule = 1;
     if (GetSelectedEnemy() != 0 && IsUnkC4AtZero()) {
-        ((TUnk7F0DE3C8 *)m_pUnk0C)->SetWeapon(0xF);
+        ((AGhostPirateView *)m_pUnk0C)->SetWeapon(0xF);
         iSchedule = 0x3A;
     }
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
@@ -99,11 +99,11 @@ TFLOAT AGhostPirateBehaviour::UnkStripped() { return -1.0f; }
 TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TFLOAT *a_pfUnk3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
-        a_iUnk = ((TUnk7F0DE3C8 *)m_pUnk0C)->m_iUnk174;
+        a_iUnk = ((AGhostPirateView *)m_pUnk0C)->m_iUnk174;
     if (a_iUnk == 0xF) {
-        *a_pfUnk1 = TUnk80195B34::ms_pSingleton->m_fUnk24;
-        *a_pfUnk2 = TUnk80195B34::ms_pSingleton->m_fUnk28;
-        *a_pfUnk3 = TUnk80195B34::ms_pSingleton->m_fUnk20;
+        *a_pfUnk1 = AGhostPirateData::ms_pSingleton->m_fUnk24;
+        *a_pfUnk2 = AGhostPirateData::ms_pSingleton->m_fUnk28;
+        *a_pfUnk3 = AGhostPirateData::ms_pSingleton->m_fUnk20;
         return 1;
     }
     return AGhostBehaviour::GetPreferredRange(a_pfUnk1, a_pfUnk2, a_pfUnk3, -1);

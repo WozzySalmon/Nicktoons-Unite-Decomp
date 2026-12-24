@@ -54,10 +54,10 @@ inline TBOOL TResource::IsDying() const
 // that moves the children to the parent) is a real call, written in
 // game/ATerrainInterface.cpp. Insert adds the node as the last child, through
 // InsertBefore when the parent has children (as OpenToshi's InsertBefore).
-class TUnk7F046A64 : public TNodeTree<TResource> {
+class TResourceTree : public TNodeTree<TResource> {
 public:
     // Defined in toshi/TRenderInterface.h after TRenderInterface (see there).
-    ~TUnk7F046A64();
+    ~TResourceTree();
 
     TResource *Remove(TResource *a_pNode, TBOOL a_bFlag);
 

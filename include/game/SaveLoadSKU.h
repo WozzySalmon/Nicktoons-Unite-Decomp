@@ -8,7 +8,7 @@ class AButtonHint;
 class ASaveFile;
 class T2GUIRectangle;
 class T2GUITextBox;
-class TUnk801956C0;
+class AMenuFont;
 
 // The GameCube's save/load state (0xAC bytes): it loads the memory card's
 // icon and banner pictures, shows the save messages in a text box and runs
@@ -66,7 +66,7 @@ public:
     TINT m_iMode;                  // 0x58: 7 when idle
     GCSaveLoadState *m_pJob;       // 0x5C
     T2GUITextBox *m_pText;         // 0x60
-    TUnk801956C0 *m_pFont;         // 0x64
+    AMenuFont *m_pFont;         // 0x64
     TFLOAT m_fTextScale;           // 0x68
     TFLOAT m_fTextTime;            // 0x6C
     ASaveFile *m_pSaveData;     // 0x70

@@ -6,14 +6,14 @@
 #include "game/T2GUIElement.h"
 #include "game/AGUIPictureEntry.h"
 #include "game/AGUIMenuButton.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/TLevelEntry.h"
 #include "game/T2GUITextBox.h"
 #include "game/AGUIFrame.h"
 #include "toshi/TString16.h"
 #include "toshi/T2Vector.h"
 #include "game/AButtonHintTexts.h"
-#include "game/TUnk7F038698.h"
+#include "game/AGUIHighlightBar.h"
 
 // The front end's menu (AGUIMenu), its entries and the records they are
 // built from, with the functions that fill them. Split from
@@ -40,7 +40,7 @@ public:
     TFLOAT m_afUnk88[3];         // 0x88: its glow colour (red, green, blue, 0 to 1)
 };
 
-class TUnk7F038698;
+class AGUIHighlightBar;
 class AGUIMenuEntry;
 
 // One slot of the menu's entry array (12 bytes).
@@ -57,8 +57,8 @@ class T2GUIRectangle;
 // What fn_7F20F818 builds a menu's on/off entry from (0x30 bytes). The
 // empty texts are a 4-byte L"" in the original's .rodata (GCC's wchar_t),
 // first in the string pool of the unit that builds one.
-struct TUnk7F20F818 {
-    TUnk7F20F818()
+struct AGUIMenuToggleRecord {
+    AGUIMenuToggleRecord()
     {
         m_pFont = TNULL;
         m_pMaterial = TNULL;
@@ -73,7 +73,7 @@ struct TUnk7F20F818 {
         m_iUnk2C = 0;
     }
 
-    TUnk801956C0 *m_pFont;     // 0x0
+    AMenuFont *m_pFont;     // 0x0
     T2GUITextureSection *m_pMaterial; // 0x4
     TUINT32 m_uiColour;        // 0x8
     const TWCHAR *m_wszTitle;  // 0xC
@@ -105,7 +105,7 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a record.
-    void Create(const struct TUnk7F20F818 &a_rEntry);
+    void Create(const struct AGUIMenuToggleRecord &a_rEntry);
     // Sets the value (0 or 1).
     void SetValue(TINT a_iValue, TINT a_iUnk);
 
@@ -123,8 +123,8 @@ class AGUIMenuSlider;
 
 // What fn_7F20F76C builds a slider entry (AGUIMenuSlider, in
 // game/AGUISpinEntry.h) from (0x4C bytes; read by its Init).
-struct TUnk7F213EE8Record {
-    TUnk7F213EE8Record()
+struct AGUIMenuSliderRecord {
+    AGUIMenuSliderRecord()
     {
         m_pSection00 = TNULL;
         m_pSection04 = TNULL;
@@ -142,7 +142,7 @@ struct TUnk7F213EE8Record {
         m_fUnk34 = 0.0f;
         m_fUnk38 = 0.0f;
         m_wszLabel = (const TWCHAR *)L"";
-        m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        m_pFont = AMenuFont::ms_pUnk801956C4;
         m_fUnk44 = 1.0f;
         m_fScale = 1.2f;
     }
@@ -163,7 +163,7 @@ struct TUnk7F213EE8Record {
     TFLOAT m_fUnk34;            // 0x34
     TFLOAT m_fUnk38;            // 0x38
     const TWCHAR *m_wszLabel;   // 0x3C
-    TUnk801956C0 *m_pFont;      // 0x40
+    AMenuFont *m_pFont;      // 0x40
     TFLOAT m_fUnk44;            // 0x44
     TFLOAT m_fScale;            // 0x48: of the font's line height
 };
@@ -193,17 +193,17 @@ public:
 
     void SetMargins(TFLOAT a_f0, TFLOAT a_f1);
     // Adds a slider entry; choosing it calls a_pCallback(a_pData).
-    AGUIMenuSlider *AddSliderEntry(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
+    AGUIMenuSlider *AddSliderEntry(const AGUIMenuSliderRecord *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
     void ShowEntries(TINT a_bOn);
     void MoveHint(TFLOAT a_fUnk);
     // The command a button event stands for.
     static TINT GetCommand(const TInputInterface::InputEvent *a_pEvent);
     // Adds an on/off entry; choosing it calls a_pCallback(a_pData).
-    AGUIMenuToggle *AddToggleEntry(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData);
+    AGUIMenuToggle *AddToggleEntry(const AGUIMenuToggleRecord &a_rEntry, void (*a_pCallback)(void *), void *a_pData);
     // Adds an entry (a text box, AGUIFramedText) showing a_wszText; choosing
     // it calls a_pCallback(a_pData). a_pFont TNULL: the menu's own.
     AGUIMenuEntry *AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
-                              TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+                              AMenuFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     // The question dialog calls it (0, -1, 1) after adding its text.
     void SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
     TINT Update(TFLOAT a_fDeltaTime);
@@ -216,13 +216,13 @@ public:
     void SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour);
     void LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
-    class AGUISaveSlot *AddSaveSlotEntry(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
+    class AGUISaveSlot *AddSaveSlotEntry(const struct AGUISaveSlotRecord *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
 
     TUnk7F20EFA4Slot *m_pSlots; // 0x0
     TINT m_iCount;              // 0x4: the entries added
     TINT m_iCapacity;           // 0x8
-    TUnk7F038698 *m_pUnkC;      // 0xC: the highlight bar
-    TUnk801956C0 *m_pFont;      // 0x10
+    AGUIHighlightBar *m_pUnkC;      // 0xC: the highlight bar
+    AMenuFont *m_pFont;      // 0x10
     TINT m_iUnk14;              // 0x14
     TUnk7F20EFA4Unk18 m_oUnk18; // 0x18
     TFLOAT m_fUnk20;            // 0x20
@@ -242,17 +242,17 @@ public:
 };
 
 // The 0x68-byte record a save slot's menu entry is built from
-// (fn_7F20F8C4). The empty texts are the 4-byte L"" (as in TUnk7F20F818).
-struct TUnk7F1D7E78 {
-    TUnk7F1D7E78()
+// (fn_7F20F8C4). The empty texts are the 4-byte L"" (as in AGUIMenuToggleRecord).
+struct AGUISaveSlotRecord {
+    AGUISaveSlotRecord()
     {
         TUINT32 uiRed = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
         TUINT32 uiWhite = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
         TUINT32 uiGreen = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_p00 = TUnk801956C0::ms_pUnk801956C4;
-        m_p04 = TUnk801956C0::ms_pUnk801956C4;
-        m_p08 = TUnk801956C0::ms_pUnk801956C4;
-        m_p0C = TUnk801956C0::ms_pSingleton;
+        m_p00 = AMenuFont::ms_pUnk801956C4;
+        m_p04 = AMenuFont::ms_pUnk801956C4;
+        m_p08 = AMenuFont::ms_pUnk801956C4;
+        m_p0C = AMenuFont::ms_pSingleton;
         m_p10 = TNULL;
         m_p14 = TNULL;
         m_p18 = TNULL;
@@ -276,7 +276,7 @@ struct TUnk7F1D7E78 {
         m_f64 = 0.0f;
     }
 
-    TUnk801956C0 *m_p00, *m_p04, *m_p08, *m_p0C; // fonts
+    AMenuFont *m_p00, *m_p04, *m_p08, *m_p0C; // fonts
     T2GUITextureSection *m_p10, *m_p14, *m_p18;         // materials
     TUINT32 m_ui1C, m_ui20, m_ui24, m_ui28, m_ui2C;
     const TWCHAR *m_wsz30, *m_wsz34, *m_wsz38, *m_wsz3C, *m_wsz40, *m_wsz44;

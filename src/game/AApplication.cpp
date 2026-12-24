@@ -58,12 +58,12 @@ TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
 }
 extern TBOOL (*g_pfnIsVisible)(ADebugDisplay *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
-class TUnk80195678 {
+class AAnimatableObjectManagerView {
 public:
     TINT m_unk00[5];
     TINT m_unk14;
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195678 *ms_pSingleton __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
+    static AAnimatableObjectManagerView *ms_pSingleton __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 };
 
 // Globals from other files, not identified yet.
@@ -138,11 +138,11 @@ public:
     UNK_SINGLETON_STATICS(AAssetStreaming, "_t10TSingleton1Z15AAssetStreaming.ms_pSingleton");
     TINT m_unk00[0x418 / 4];
 };
-class TUnk801958A0 {
+class AModelManagerView {
 public:
     void UnloadAll() __asm__("UnloadAll__13AModelManager"); // fn_7F05F45C
     void Update() __asm__("UpdateLoading__13AModelManager");      // fn_7F05F9DC
-    UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
+    UNK_SINGLETON_STATICS(AModelManagerView, "lbl_801958A0");
 };
 class AMusicManager {
 public:
@@ -179,18 +179,18 @@ extern TINT lbl_80195B18;
 extern TINT lbl_80195B1C;
 
 // Used by AApplication::InitApp.
-class TUnk7F043640 { // vtable at 0x30
+class ASoundBankView { // vtable at 0x30
 public:
-    static TUnk7F043640 *Find(const TPString8 &a_rName) __asm__("Find__10ASoundBankRC9TPString8"); // fn_7F043640
+    static ASoundBankView *Find(const TPString8 &a_rName) __asm__("Find__10ASoundBankRC9TPString8"); // fn_7F043640
     TINT m_unk00[0x30 / 4];
     virtual TBOOL Unk1();
 };
-// TUnk80195730 (the sound manager's singleton) is declared in
+// ASoundManagerView (the sound manager's singleton) is declared in
 // game/ANickToonsWorldState.h, for the same reason.
-class TUnk801956AC {
+class AInputMapManagerView {
 public:
     void Unk7F028C7C() __asm__("ReadControlsData__16AInputMapManager"); // fn_7F028C7C
-    UNK_SINGLETON_STATICS(TUnk801956AC, "_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
+    UNK_SINGLETON_STATICS(AInputMapManagerView, "_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 // game/AEntityAnimUnitTest.cpp's two free functions.
 void LoadEntityData();
@@ -324,13 +324,13 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 void AApplication::InitApp()
 {
     CreatePool(1);
-    m_pUnk48 = new TUnk7F03AE80;
+    m_pUnk48 = new ASoundManagerStartView;
     if (!m_pUnk48->Init())
         return;
 
     PrintMemInfo("sound_pre_load", TNULL);
     m_pUnk20->Update(0.0f);
-    TUnk80195730::GetSingleton()->Load("Data/Sound/Sound.trb");
+    ASoundManagerView::GetSingleton()->Load("Data/Sound/Sound.trb");
     PrintMemInfo("sound_post_load", TNULL);
     m_pUnk20->Update(0.0f);
     m_pUnk4C = new TUnk7F039648;
@@ -341,23 +341,23 @@ void AApplication::InitApp()
     m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.GetSpeakerMode());
     m_pUnk48->SetMasterVolume(0xFF);
     {
-        TUnk7F03AE80 *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
         pUnk->SetCategoryVolume(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
     }
     TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
     {
-        TUnk7F03AE80 *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
-        TUnk7F03AE80 *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "VO");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
-        TUnk7F03AE80 *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "InGame");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
@@ -428,7 +428,7 @@ void AApplication::InitApp()
     m_pRandom = new ARandom;
     m_pUnk40 = new AModelManager;
     m_pUnk44 = new AEntityHash;
-    TUnk801956AC::GetSingleton()->Unk7F028C7C();
+    AInputMapManagerView::GetSingleton()->Unk7F028C7C();
     PrintMemInfo("23", TNULL);
     m_pUnk50 = new AAnimatableObjectManager;
     if (!m_pUnk50->Init("data/animBPs.trb"))
@@ -439,20 +439,20 @@ void AApplication::InitApp()
     if (!m_pUnk64 || !m_pUnk64->Init())
         return;
 
-    TUnk7F043640 *pGui;
+    ASoundBankView *pGui;
     {
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "gui");
-        pGui = TUnk7F043640::Find(oName);
+        pGui = ASoundBankView::Find(oName);
     }
     bool bGui = !pGui->Unk1();
-    TUnk7F043640 *pMusic;
+    ASoundBankView *pMusic;
     {
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "music");
-        pMusic = TUnk7F043640::Find(oName);
+        pMusic = ASoundBankView::Find(oName);
     }
     bool bMusic = !pMusic->Unk1();
     if (bGui == TTRUE && bMusic == TTRUE)
-        TUnk80195730::GetSingleton()->UpdateSampleFrequencies(pGui);
+        ASoundManagerView::GetSingleton()->UpdateSampleFrequencies(pGui);
 
     lbl_8019606C->m_pUnk10->Unk7F295DE0();
     new AMusicManager;
@@ -520,8 +520,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         } else {
             if (AAssetStreaming::IsSingletonCreated())
                 AAssetStreaming::GetSingleton()->Update();
-            if (TUnk801958A0::IsSingletonCreated())
-                TUnk801958A0::GetSingleton()->Update();
+            if (AModelManagerView::IsSingletonCreated())
+                AModelManagerView::GetSingleton()->Update();
             if (m_pUnk60)
                 m_pUnk60->Update(a_fDeltaTime);
             if (m_pUnk5C)
@@ -584,8 +584,8 @@ TBOOL AApplication::OnDestroy()
         }
         m_unkD4.Disconnect();
         delete AMusicManager::ms_pSingleton;
-        if (TUnk801958A0::ms_pSingleton)
-            TUnk801958A0::ms_pSingleton->UnloadAll();
+        if (AModelManagerView::ms_pSingleton)
+            AModelManagerView::ms_pSingleton->UnloadAll();
         if (TRenderInterface::GetSingleton())
             TRenderInterface::GetSingleton()->FlushDyingResources();
         delete m_pUnkD0;
@@ -722,8 +722,8 @@ void AApplication::SetUnk74(TINT a_iUnk)
 void AApplication::SetUnk78(TINT a_iUnk)
 {
     m_unk78 = a_iUnk;
-    if (TUnk80195678::IsSingletonCreated())
-        TUnk80195678::ms_pSingleton->m_unk14 = a_iUnk;
+    if (AAnimatableObjectManagerView::IsSingletonCreated())
+        AAnimatableObjectManagerView::ms_pSingleton->m_unk14 = a_iUnk;
 }
 
 // fn_7F0059C4: loads data\strpool.dat
@@ -986,7 +986,7 @@ template <> TINT T2DataVector<AAnimationBreakpoint *>::Size() const
 }
 
 // The animation events of an animated object (game/Unk7F024610.cpp calls them).
-TUnk7F022DFC &AAnimationEventList::Push()
+AAnimationRequest &AAnimationEventList::Push()
 {
     return m_aEvents[m_iNumEvents++];
 }
@@ -1003,12 +1003,12 @@ template <> TINT T2Vector<TRef<ANamedAnimationSet>, 4>::Size() const
 }
 
 // The command array of the input manager (game/Unk7F1C8B04.cpp calls them).
-template <> TBOOL T2Vector<TUnk7F02E34CEntry, 4>::IsEmpty() const
+template <> TBOOL T2Vector<AVibrationEntry, 4>::IsEmpty() const
 {
     return m_iNumElements == 0;
 }
 
-template <> TUnk7F02E34CEntry &T2Vector<TUnk7F02E34CEntry, 4>::Back()
+template <> AVibrationEntry &T2Vector<AVibrationEntry, 4>::Back()
 {
     return m_aItems[m_iNumElements - 1];
 }

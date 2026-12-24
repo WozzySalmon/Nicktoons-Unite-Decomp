@@ -10,7 +10,7 @@
 // the property lists (AEntityParams) at 4. APropShakable reads their class
 // name, matrix and vector members and their "MinPickups", "MaxPickups" and
 // "Target" properties.
-class TUnk7F069A64List {
+class AEntityParamList {
 public:
     AEntityParams *m_pEntries; // 0x0
     TINT m_iCount;            // 0x4

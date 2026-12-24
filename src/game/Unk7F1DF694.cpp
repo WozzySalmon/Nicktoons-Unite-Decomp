@@ -1,7 +1,7 @@
-// Unit 0x7F1DF694-0x7F1DFF10: TUnk7F1DF694, the four-slot particle holder (include/game/AShadowManager.h).
+// Unit 0x7F1DF694-0x7F1DFF10: AColourMarkers, the four-slot particle holder (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
-#pragma implementation "TUnk7F1DF694.h"
+#pragma implementation "AColourMarkers.h"
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -57,18 +57,18 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 
 static const TFLOAT s_fMaxTilt7F1D9410 = DegreesToRadians(50.0f);
 
-TUnk7F1DF694::TUnk7F1DF694()
+AColourMarkers::AColourMarkers()
 {
     m_pEmitter = TNULL;
     m_iOn = 1;
     for (TINT i = 0; i < 4; i++) {
-        TUnk7F1DF694Slot *pSlot = &m_aSlots[i];
+        AColourMarkerSlot *pSlot = &m_aSlots[i];
         pSlot->m_pEntity = TNULL;
         pSlot->m_pParticle = TNULL;
     }
 }
 
-void TUnk7F1DF694::SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacter)
+void AColourMarkers::SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacter)
 {
     if (a_iCharacter == 0) {
         a_pParticle->m_uiColour = 0xFFFFFF00;
@@ -78,9 +78,9 @@ void TUnk7F1DF694::SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacte
     a_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
 }
 
-void TUnk7F1DF694::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter)
+void AColourMarkers::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter)
 {
-    TUnk7F1DF694Slot *pSlot = &m_aSlots[a_iSlot];
+    AColourMarkerSlot *pSlot = &m_aSlots[a_iSlot];
     AParticle *pParticle = pSlot->m_pParticle;
     if (pParticle == TNULL) {
         if (m_pEmitter == TNULL) {
@@ -100,9 +100,9 @@ void TUnk7F1DF694::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
     m_aSlots[a_iSlot].m_pEntity = a_pEntity;
 }
 
-void TUnk7F1DF694::ClearSlot(TINT a_iSlot)
+void AColourMarkers::ClearSlot(TINT a_iSlot)
 {
-    TUnk7F1DF694Slot *pSlot = &m_aSlots[a_iSlot];
+    AColourMarkerSlot *pSlot = &m_aSlots[a_iSlot];
     if (pSlot->m_pEntity != TNULL) {
         pSlot->m_pEntity = TNULL;
         if (pSlot->m_pParticle != TNULL)
@@ -110,10 +110,10 @@ void TUnk7F1DF694::ClearSlot(TINT a_iSlot)
     }
 }
 
-void TUnk7F1DF694::Update()
+void AColourMarkers::Update()
 {
     for (TINT i = 0; i < 4; i++) {
-        TUnk7F1DF694Slot *pSlot = &m_aSlots[i];
+        AColourMarkerSlot *pSlot = &m_aSlots[i];
         ANTWorldEntity *pEntity = pSlot->m_pEntity;
         if (pEntity == TNULL)
             continue;
@@ -170,7 +170,7 @@ void TUnk7F1DF694::Update()
     }
 }
 
-void TUnk7F1DF694::ShowAll(TINT a_iOn)
+void AColourMarkers::ShowAll(TINT a_iOn)
 {
     if (a_iOn != m_iOn) {
         m_iOn = a_iOn;
@@ -182,7 +182,7 @@ void TUnk7F1DF694::ShowAll(TINT a_iOn)
     }
 }
 
-void TUnk7F1DF694::ShowFor(ANTWorldEntity *a_pEntity, TINT a_iOn)
+void AColourMarkers::ShowFor(ANTWorldEntity *a_pEntity, TINT a_iOn)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aSlots[i].m_pEntity != TNULL && m_aSlots[i].m_pEntity == a_pEntity)

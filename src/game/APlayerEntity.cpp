@@ -1,6 +1,6 @@
 // APlayerEntity: the player character base class (ADanny, ATimmy, ABob, ...
 // derive from it). Its constructor is __13APlayerEntityiRC9TPString8.
-#pragma implementation "TUnk7F0A7C68.h"
+#pragma implementation "ASnapToCallback.h"
 #pragma implementation "TUnk7F0A7CCCPlayer.h"
 #include <new>
 #include "toshi/TRenderName.h"
@@ -22,7 +22,7 @@
 #include "game/AJellyFishHarvester.h"
 #include "game/AWeapon.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/APropBomb.h"
 #include "game/APlayerManager.h"
 #include "game/AAbilityPod.h"
@@ -55,8 +55,8 @@
 #include "game/ALocationIcon.h"
 #include "game/APowerupData.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F076240Elem.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ASortedRef.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ACharCollisionHits.h"
 #include "game/Unk7F1AA84C.h"
 #include "game/ANTEntityManager.h"
@@ -76,11 +76,11 @@
 #include "game/ALivesManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/APlayerSchedule.h"
-#include "toshi/TUnk7F28DF4C.h"
+#include "toshi/TBoundingBox.h"
 #include "game/ATokenManager.h"
-#include "game/TUnk80195D48.h"
-#include "game/TUnk80195DB8.h"
-#include "game/TUnk80195958.h"
+#include "game/AGlowManagerView.h"
+#include "game/AExplosionManager.h"
+#include "game/AWorldStateView.h"
 #include "game/APowerupEffectManager.h"
 #include "game/AWalkerChains.h"
 #include "game/APickup2.h"
@@ -213,7 +213,7 @@ static inline AToshiAnimationRef *FindAnimation(AAnimatableObject *a_pAnim, cons
 // The query record slot 173 fills in: the best target so far (0x8) is
 // the result of the finder. m_fUnk0 is the best facing (the motor's facing
 // dotted with the direction to it), m_fRadius the best distance.
-struct TUnk7F09D4ECQuery {
+struct ATargetQuery {
     TFLOAT m_fUnk0;
     TFLOAT m_fRadius;
     ANTWorldEntity *m_pBest;
@@ -501,7 +501,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     pComponent->CreateMarkers();
     AddComponent(pComponent);
     m_pUnk20->m_iUnk38 = (lbl_80197CF8 & ~0x10) | 0x100;
-    m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
+    m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0x108;
     m_pUnk51C = new AFollowPositions(this);
     SetWeapon(0);
 }
@@ -1069,7 +1069,7 @@ void APlayerEntity::PickTarget(TINT a_iUnk)
 // r25); everything else matches. decomp-permuter only matched it by wrapping
 // `bIgnored = TTRUE` in a do-while(0), which makes GCC weight that variable
 // higher; no natural form found yet.
-void APlayerEntity::ConsiderTarget(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag)
+void APlayerEntity::ConsiderTarget(ANTWorldEntity *a_pEntity, ATargetQuery *a_pQuery, TINT a_iMode, TINT a_iFlag)
 {
     if (IsIgnored(a_pEntity) == TFALSE && a_iMode != 1)
         return;
@@ -1164,8 +1164,8 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (IsDead() && GetState() != 0x83) {
         if (m_iUnk310 != 0)
             ((ACharacterHudElement *)m_iUnk310)->ShowCharacterPicture();
-        TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
-        TUnk80195958::ms_pSingleton->ShowHUD();
+        AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+        AWorldStateView::ms_pSingleton->ShowHUD();
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
         FindComponent<AAINavigator>()->SetUnk10(1);
@@ -1614,9 +1614,9 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         SetShielding(0);
     }
     if (a_iUnk == 1) {
-        if (TUnk80195958::IsSingletonCreated() == TTRUE) {
-            TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
-            TUnk80195958::ms_pSingleton->ShowHUD();
+        if (AWorldStateView::IsSingletonCreated() == TTRUE) {
+            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+            AWorldStateView::ms_pSingleton->ShowHUD();
         }
         if ((TINT)GetPhasedOut() == 1) {
             m_pUnk20->m_iUnk38 = 0x10;
@@ -1631,7 +1631,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         if (m_pUnk4FC != TNULL) {
             m_pUnk4FC->SetFrameColour(s_iIconColour);
         }
-        if (TUnk80195958::IsSingletonCreated() == TTRUE && m_iUnk310 != 0) {
+        if (AWorldStateView::IsSingletonCreated() == TTRUE && m_iUnk310 != 0) {
             ((ACharacterHudElement *)m_iUnk310)->ShowCharacterPicture();
         }
         m_iUnk24 = lbl_80197CFC | 0x88;
@@ -2005,7 +2005,7 @@ public:
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-#include "game/TUnk7F0A7C68.h"
+#include "game/ASnapToCallback.h"
 #include "game/TUnk7F0A7CCCPlayer.h"
 
 // The inline callback functions.
@@ -2119,7 +2119,7 @@ inline TBOOL TUnk7F0A7BC0::Accept(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
-inline TBOOL TUnk7F0A7C68::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL ASnapToCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (a_pEntity == m_pPlayer) {
@@ -2134,7 +2134,7 @@ inline TBOOL TUnk7F0A7C68::Accept(ANTWorldEntity *a_pEntity)
 // The enemies the player's search ability may pick (kind 7 of the target
 // finder): in range, alive and not a boss, or a jellyfish harvester that
 // is open.
-inline TBOOL TUnk7F0A7CCC::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AEnemyInRangeCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TFLOAT fZ = m_pPlayer->m_vTranslation.z - a_pEntity->m_vTranslation.z;
     TFLOAT fX = m_pPlayer->m_vTranslation.x - a_pEntity->m_vTranslation.x;
@@ -2203,7 +2203,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         TUnk7F0A7A64 oFirst(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
-            TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
+            ATargetQuery oQuery = { 0.5f, fRadius };
             for (TUINT32 i = 0; i < uiCount; i++) {
                 ConsiderTarget(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
             }
@@ -2225,7 +2225,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         TUnk7F0A7B3C oFirst(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
-            TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
+            ATargetQuery oQuery = { 0.5f, fRadius };
             for (TUINT32 i = 0; i < uiCount; i++) {
                 ConsiderTarget(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
             }
@@ -2245,7 +2245,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 7) {
-        TUnk7F0A7CCC oCallback(this);
+        AEnemyInRangeCallback oCallback(this);
         TUnk8019599CEntry *pTuning = AGameplayData::ms_pSingleton->m_pUnk08;
         iFlag = 1;
         fRadius = pTuning->m_fUnk98 + pTuning->m_fUnk9C;
@@ -2257,14 +2257,14 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
     }
     if (a_iKind == 9) {
         fRadius = 20.0f;
-        TUnk7F0A7C68 oCallback(this);
+        ASnapToCallback oCallback(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (uiCount != 0) {
-        TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
+        ATargetQuery oQuery = { 0.5f, fRadius };
         if (uiCount > 1) {
             TUnk7F076240List oResults(&lbl_80197624, uiCount, 0);
-            PushRefs((TUnk7F076240Elem *)pFound, uiCount, &oResults);
+            PushRefs((ASortedRef *)pFound, uiCount, &oResults);
             for (TINT i = 0; i < oResults.Size(); i++)
                 ConsiderTarget((ANTWorldEntity *)oResults.At(i)->m_pUnk0, &oQuery, a_iMode, iFlag);
         } else {
@@ -2377,7 +2377,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         pLives->AddLives(pPickup->GetAmount());
         AExplosionEffect *pEffect;
         {
-            TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+            AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
             TVector4 vPosition = GetCentre();
             TString8 strEmpty("");
             TString8 strEffect("fx_lifepickupeffect");
@@ -2398,7 +2398,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iUnk440 = 0;
         }
         m_iUnk440 = (TINT)APowerupEffectManager::ms_pSingleton->StartEffect(3, this);
-        TUnk80195D48::ms_pSingleton->StartRing(this, 3, 0);
+        AGlowManagerView::ms_pSingleton->StartRing(this, 3, 0);
         break;
     case 0x7F:
         SetInfiniteEnergy(1);
@@ -2409,7 +2409,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iUnk440 = 0;
         }
         m_iUnk440 = (TINT)APowerupEffectManager::ms_pSingleton->StartEffect(2, this);
-        TUnk80195D48::ms_pSingleton->StartRing(this, 3, 0);
+        AGlowManagerView::ms_pSingleton->StartRing(this, 3, 0);
         break;
     case 0x81:
         SetDamageBoost(1);
@@ -2419,7 +2419,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iUnk440 = 0;
         }
         m_iUnk440 = (TINT)APowerupEffectManager::ms_pSingleton->StartEffect(1, this);
-        TUnk80195D48::ms_pSingleton->StartRing(this, 3, 0);
+        AGlowManagerView::ms_pSingleton->StartRing(this, 3, 0);
         break;
     case 0x5D:
         if (m_iUnk340 == 0 || m_pUnk320 != TNULL) {
@@ -2428,8 +2428,8 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     }
     if (Unk7F0777D0Event(a_iUnk) != 0) {
-        TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
-        TUnk80195958::ms_pSingleton->ShowHUD();
+        AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+        AWorldStateView::ms_pSingleton->ShowHUD();
     }
     if (Unk7F077700Event(a_iUnk) != 0) {
         if (m_pUnk4E0 != TNULL) {
@@ -2484,7 +2484,7 @@ void APlayerEntity::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
 
 void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+    AMotorComponentView *pMotor = m_oComponents.m_pMotor;
     switch (GetState()) {
     case 1: {
         AToshiAnimationRef *pAnim;
@@ -2562,11 +2562,11 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     } else if (pEntry->m_strName == s_strAPlayerEntityDeathStart.m_oString) {
         pAnim->PlayAnimation(s_strAPlayerEntityDeathIdle.m_oString);
         if (APlayerManager::ms_pSingleton->AreAllDead()) {
-            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)TUnk80195958::ms_pSingleton;
+            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)AWorldStateView::ms_pSingleton;
             pWorld->m_iUnk124 = m_pUnk318;
             pWorld->OnAllPlayersDead((TInputDevice *)APlayerManager::ms_pSingleton->m_aiControllers[m_pUnk318]);
         } else if (ALivesManager::ms_pSingleton->IsOut() == 1) {
-            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)TUnk80195958::ms_pSingleton;
+            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)AWorldStateView::ms_pSingleton;
             pWorld->m_iUnk124 = m_pUnk318;
             pWorld->OnOutOfLives((TInputDevice *)APlayerManager::ms_pSingleton->m_aiControllers[m_pUnk318]);
         }
@@ -2641,7 +2641,7 @@ void APlayerEntity::StopActions(TINT, TINT, TINT)
         if (!bPickup) {
             m_pUnk320->OnReleased();
             m_pUnk320->SetHeldLook(0);
-            m_pUnk320->m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+            m_pUnk320->m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags;
             m_pUnk320 = TNULL;
             SetWeaponVisible(1);
         }
@@ -2668,12 +2668,12 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
         m_pUnk3B4->Stop();
     TINT iHealth = m_iUnk17C * AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk68;
     AddLife(iHealth - (m_iUnk180 + m_iUnk294));
-    TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
-    TUnk80195958::ms_pSingleton->ShowHUD();
+    AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+    AWorldStateView::ms_pSingleton->ShowHUD();
     m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     AExplosionEffect *pEffect;
     {
-        TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+        AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
         TVector4 vPosition = GetCentre();
         TString8 strEmpty("");
         TString8 strEffect("fx_lifepickupeffect");
@@ -2906,7 +2906,7 @@ TINT APlayerEntity::IsInsideObstacle()
                 bHit = TestBox(pObject->m_pList, rPosition, pHalf, 0xFF, TNULL);
             else
                 bHit = TMath::AABBVsAABB(rPosition, *pHalf, pObject->m_vUnk10, pObject->m_vUnk20, TNULL);
-            if (bHit == TTRUE && pObject->TestUnk38(TUnk80197CFC::ms_iFlags | 0x188))
+            if (bHit == TTRUE && pObject->TestUnk38(ADefaultCollisionFlags::ms_iFlags | 0x188))
                 return 1;
         }
     }
@@ -3310,7 +3310,7 @@ void APlayerEntity::ReleaseBomb(TINT a_iUnk)
         m_pUnk320->SetHeldLook(0);
         m_pUnk320->HandleMessage(static_cast<TObject *>(this), 0x89, TNULL);
     }
-    m_pUnk320->m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+    m_pUnk320->m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags;
     SetHalfSize(m_vUnk330);
     UpdateRadius();
     m_pUnk20->m_vUnk20 = m_vUnk330;
@@ -3353,7 +3353,7 @@ TBOOL APlayerEntity::CanSwapPlayer()
 // extents) is wholly behind one of the a_iCount planes.
 TBOOL APlayerEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 {
-    TUnk7F28DF4C oBox(GetCentre().AsVector3(), GetHalfSize()->AsVector3());
+    TBoundingBox oBox(GetCentre().AsVector3(), GetHalfSize()->AsVector3());
     for (TINT i = 0; i < a_iCount; i++) {
         if (oBox.ClassifyPlane(*(const TPlane *)&a_pPlanes[i]) == -1) {
             return 0;

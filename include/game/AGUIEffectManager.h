@@ -8,13 +8,13 @@
 // An effect on the manager's list: the two list links, a mode (1 fades in,
 // 2 fades out), the time left and the whole time. Its vtable pointer follows
 // its data, at 0x14. The two callbacks have no name in this unit.
-class TUnk7F034800Effect : public T2GenericDList::Node {
+class AGUIEffect : public T2GenericDList::Node {
 public:
     TUINT32 m_uiMode;     // 0x8
     TFLOAT m_fTime;       // 0xC
     TFLOAT m_fDuration;   // 0x10
 
-    virtual ~TUnk7F034800Effect() {}
+    virtual ~AGUIEffect() {}
 
     virtual TBOOL Unk1(TFLOAT a_fValue) = 0;
     virtual void Unk2(TINT a_iValue) = 0;
@@ -22,7 +22,7 @@ public:
 
 // The list of effects. Begin and End are out of line (their names are the
 // original's, from the template copies in this unit).
-class TUnk7F0349AC {
+class AGUIEffectList {
 public:
     class Iterator {
     public:
@@ -55,9 +55,9 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TBOOL UpdateEffect(TUnk7F034800Effect *a_pEffect);
+    TBOOL UpdateEffect(AGUIEffect *a_pEffect);
 
-    TUnk7F0349AC m_List; // 0x24
+    AGUIEffectList m_List; // 0x24
 };
 
 #endif

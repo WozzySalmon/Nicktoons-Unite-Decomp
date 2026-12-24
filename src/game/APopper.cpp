@@ -11,12 +11,12 @@
 #include "game/AProjectilePopperMine.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/TUnk80195B70.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AExplosionManager.h"
 #include "game/ADizzyStars.h"
 #include "game/TUnk7F0A0CE8.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AToshiAnimationRef.h"
 #include "game/AAnimatableObject.h"
@@ -108,7 +108,7 @@ APopper::APopper()
     m_oUnk84.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
     m_pUnk3B4 = new ADizzyStars(pSelf, -0.5f);
-    TUnk80195D40::ms_pSingleton->AddShadow(pSelf, 2.5f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pSelf, 2.5f);
     FindGunBones();
 }
 
@@ -462,7 +462,7 @@ void APopper::OnDeath()
     m_fUnk3A4 = -1.0f;
     m_iUnk3A0 = 0;
     SetVisible(0);
-    TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+    AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
     pEffects->StartExplosion(
         GetCentre(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
         TString8("fx_ddaytrooperexplosionadd", TNULL), 0,

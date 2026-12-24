@@ -61,7 +61,7 @@ void AGameLoader::LoadLevel(const void *a_pLevel)
     CreateLevelPools();
     AWeaponManager::ms_pSingleton->LoadFromSave(g_oTheApp.m_pUnk6C);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
-    TUnk801956D8::ms_pSingleton->m_pUnk38->ValidateAll();
+    AGUISystemView::ms_pSingleton->m_pUnk38->ValidateAll();
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
 }
 
@@ -70,7 +70,7 @@ void AGameLoader::CreateLevelPools()
     ADeathZone::CreateVictims();
     InitNodePool();
     CreateSparkPool();
-    TUnk7F1EF680List::CreatePool();
+    ATimmySparkList::CreatePool();
     CreateRefPool();
     CreateStreamPools();
 }
@@ -81,7 +81,7 @@ void AGameLoader::DestroyLevelPools()
     TUnk80195CD4::ms_pSingleton->Clear();
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
-    TUnk7F1EF680List::DestroyPool();
+    ATimmySparkList::DestroyPool();
     DestroySparkPool();
     TGCBuffer::Unk7F2B3964();
     DestroyRefPool();
@@ -105,7 +105,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
 
     AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
-    TUnk801956D8::ms_pSingleton->Shutdown();
+    AGUISystemView::ms_pSingleton->Shutdown();
 
     while (AMusicManager::ms_pSingleton->IsBusy())
         AMusicManager::ms_pSingleton->Update(1.0f);
@@ -117,7 +117,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
 
     DestroyLevelPools();
     ARenderer::ms_pSingleton->Unk7F057484();
-    TUnk801956D8::ms_pSingleton->m_pUnk38->ValidateAll();
+    AGUISystemView::ms_pSingleton->m_pUnk38->ValidateAll();
 
     if (a_bUnk) {
         g_oTheApp.m_pUnk6C->m_aUnk00[3] |= 1;

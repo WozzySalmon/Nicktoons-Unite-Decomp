@@ -9,15 +9,15 @@
 class ANTWorldEntity;
 class AShrinkRayEffect;
 
-// One beam of the shrink ray: a line effect (TUnk7F1DE9D0) with the index
+// One beam of the shrink ray: a line effect (ALineEffect) with the index
 // of the beam it starts from (-1: the ray's own target) at 0xA0 and the
 // character it hits at 0xA4 (0xB0 bytes). The constructor sets the effect up
 // with the "fx_shrinkray" models.
-class TUnk7F1E30B4 {
+class AShrinkRayBeam {
 public:
-    TUnk7F1E30B4();
+    AShrinkRayBeam();
 
-    TUnk7F1DE9D0 m_oBeam;     // 0x00
+    ALineEffect m_oBeam;     // 0x00
 
     TINT m_iUnkA0;            // 0xA0: the beam it starts from, or -1
     ANTWorldEntity *m_pUnkA4; // 0xA4: the character it hits
@@ -52,7 +52,7 @@ public:
     // Where beam a_iBeam starts (its character's position, lowered).
     TVector4 GetBeamStart(TINT a_iBeam);
 
-    T2Array<TUnk7F1E30B4, 4> m_aoBeams; // 0x000
+    T2Array<AShrinkRayBeam, 4> m_aoBeams; // 0x000
     TINT m_iCount;             // 0x2C0: the beams in use
     TINT m_iState;             // 0x2C4: 0 off, 1 on
     TFLOAT m_fUnk2C8;          // 0x2C8: the time the ray has left

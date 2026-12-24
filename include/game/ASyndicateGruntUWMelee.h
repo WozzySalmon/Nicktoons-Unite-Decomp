@@ -2,7 +2,7 @@
 #define GAME_ASYNDICATEGRUNTUWMELEE_H
 
 #include "game/ASyndicateGruntW.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 
 // The "melee" grunt. Its class object is 0x440 bytes, like its parent's.
 // tools/vtdiff.py lbl_800604E0 lbl_80060B50 shows only three changed slots:

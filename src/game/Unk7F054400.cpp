@@ -4,10 +4,10 @@
 #include "game/AMultiViewportManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/AModelLighting.h"
-#include "game/TUnk7F054400.h"
+#include "game/ASkinRenderData.h"
 #include "game/AModelInstance.h"
 #include "game/AModel.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/ASkinMeshHAL.h"
@@ -67,7 +67,7 @@ static inline TINT BlendChannel(TUINT32 a_uiFrom, TUINT32 a_uiTo, TINT a_iShift,
 // material set to lbl_801958B4, then with the model's (AModelInstance 0x98),
 // each under the model-view matrix scaled by the instance's scale; then
 // gives the meshes their materials back.
-void RenderSkinInTwoPasses(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
@@ -134,7 +134,7 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 // second one's texture (0xAC) by m_fUnkB0.
 
 
-void RenderWithSkin(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;

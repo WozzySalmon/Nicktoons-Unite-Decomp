@@ -29,14 +29,14 @@ AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
 AModelMarker::~AModelMarker()
 {
     if (m_pUnk34) {
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk34);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk34);
         m_pUnk34 = TNULL;
     }
 }
 
 void AModelMarker::CreateModel(TPString8 a_oName)
 {
-    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&a_oName);
     if (pFound == TNULL) {
         const TCHAR *szName = a_oName.GetString8().m_pBuffer;

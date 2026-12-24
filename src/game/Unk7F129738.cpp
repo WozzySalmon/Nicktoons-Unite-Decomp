@@ -11,7 +11,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ADoodleLure.h"
 #include "game/ADoodleBobPool.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk7F12A46C.h"
@@ -48,7 +48,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     m_fUnk80 = 1.0f;
     m_iUnk84 = 0;
 
-    AAnimatableObjectManager *pSingleton = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManager *pSingleton = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pSingleton->FindType(a_pName);
     if (pFound == TNULL) {
         m_pUnk04 = pSingleton->CreateObjectFromModel(a_pName->GetString(), 0, 0);
@@ -66,7 +66,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     }
 
     CreateAnimations();
-    TUnk80195678::ms_pSingleton->AddBreakpoints(m_pUnk04);
+    AAnimatableObjectManagerView::ms_pSingleton->AddBreakpoints(m_pUnk04);
     m_pUnk60 = AGameplayData::ms_pSingleton->m_pUnk20;
     SetDoodlePosition(a_rVec);
 }
@@ -75,7 +75,7 @@ ADoodleLure::~ADoodleLure()
 {
     AAnimatableObject *pModel = m_pUnk04;
     if (pModel != TNULL) {
-        TUnk80195678::ms_pSingleton->DestroyObject(pModel);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(pModel);
         m_pUnk04 = TNULL;
     }
 }
@@ -236,7 +236,7 @@ void ADoodleLure::LureNearby()
         oResults[i] = apFound[i].m_pEntity;
 
     if (uiCount != 0) {
-        TUnk7F12AA80 oCandidates;
+        ADoodleTargetList oCandidates;
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (oResults[i]->IsVisible() == 1
                 && ((oResults[i]->IsA(&AEnemy::ms_oClass) && !oResults[i]->IsA(&APlankton::ms_oClass))
@@ -275,12 +275,12 @@ TVector4 ADoodleLure::GetLurePoint() const
     return GetDoodlePosition() + TVector4(0.0f, -0.5f, 0.0f);
 }
 
-ANTWorldEntity *ADoodleLure::GetClosestTo(TUnk7F12AA80 *a_pList)
+ANTWorldEntity *ADoodleLure::GetClosestTo(ADoodleTargetList *a_pList)
 {
     ANTWorldEntity *pResult = TNULL;
     TFLOAT fBest = 3.402823466e+38f;
-    TUnk7F12AA80::Iterator itBest;
-    for (TUnk7F12AA80::Iterator it = a_pList->Begin(); it != a_pList->End(); ++it) {
+    ADoodleTargetList::Iterator itBest;
+    for (ADoodleTargetList::Iterator it = a_pList->Begin(); it != a_pList->End(); ++it) {
         TFLOAT fDist = TVector4::Distance((*it)->m_vTranslation, GetDoodlePosition());
         if (fDist < fBest) {
             pResult = *it;
@@ -302,30 +302,30 @@ void ADoodleLure::SetBig(TINT a_iFlag)
         m_fUnk80 = 1.0f;
 }
 
-void TUnk7F12AA80::PushItem(ANTWorldEntity *const *a_ppItem)
+void ADoodleTargetList::PushItem(ANTWorldEntity *const *a_ppItem)
 {
     m_apItems[m_iCount] = *a_ppItem;
     m_iCount++;
 }
 
-void TUnk7F12AA80::ClearItems()
+void ADoodleTargetList::ClearItems()
 {
     for (TINT i = 0; i < m_iCount; i++)
         m_apItems[i] = TNULL;
     m_iCount = 0;
 }
 
-TUnk7F12AA80::Iterator TUnk7F12AA80::Begin()
+ADoodleTargetList::Iterator ADoodleTargetList::Begin()
 {
     return Iterator(0, this);
 }
 
-TUnk7F12AA80::Iterator TUnk7F12AA80::End()
+ADoodleTargetList::Iterator ADoodleTargetList::End()
 {
     return Iterator(m_iCount, this);
 }
 
-TUnk7F12AA80::Iterator TUnk7F12AA80::Remove(Iterator a_oIt)
+ADoodleTargetList::Iterator ADoodleTargetList::Remove(Iterator a_oIt)
 {
     TINT iIndex = a_oIt.m_iIndex;
     for (TINT i = iIndex; i < m_iCount - 1; i++)

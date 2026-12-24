@@ -37,7 +37,7 @@ void AInGameMessageScreen::CreateBackground()
     m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
     m_pUnk124->m_iUnk3C = 0x3F;
     m_pUnk124->m_uiFlags |= 1;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk124);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk124);
 }
 
 void AInGameMessageScreen::CreateTextBox()

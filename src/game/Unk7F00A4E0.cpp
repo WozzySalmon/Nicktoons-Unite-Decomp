@@ -4,8 +4,8 @@
 #include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/ACreditsLine.h"
-#include "game/TUnk801956C0.h"
-#include "game/TUnk801956D8.h"
+#include "game/AMenuFont.h"
+#include "game/AGUISystemView.h"
 #include "game/AMusicManager.h"
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
@@ -13,7 +13,7 @@
 
 // The style (ACreditsScreen::m_aStyles) of each of the 251 credit lines. It
 // is global: as a file static it would come after the vtable in .rodata.
-const TINT TUnk7F00A4E0::ms_aiStyles[TUnk7F00A4E0::NUM_LINES] = {
+const TINT ACreditsStyles::ms_aiStyles[ACreditsStyles::NUM_LINES] = {
     0, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1,
     2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 1, 2,
     1, 2, 2, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2,
@@ -27,17 +27,17 @@ const TINT TUnk7F00A4E0::ms_aiStyles[TUnk7F00A4E0::NUM_LINES] = {
     2,
 };
 
-TUnk7F00A4E0::TUnk7F00A4E0()
+ACreditsStyles::ACreditsStyles()
 {
     m_iIndex = 0;
 }
 
-const TINT *TUnk7F00A4E0::Next()
+const TINT *ACreditsStyles::Next()
 {
     return &ms_aiStyles[m_iIndex++];
 }
 
-TBOOL TUnk7F00A4E0::IsDone()
+TBOOL ACreditsStyles::IsDone()
 {
     return m_iIndex == NUM_LINES;
 }
@@ -52,11 +52,11 @@ ACreditsScreen::ACreditsScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirs
     for (TINT i = 19; i >= 0; i--)
         m_apLines[i] = TNULL;
 
-    m_aStyles[0].m_pFont = TUnk801956C0::ms_pUnk801956CC;
+    m_aStyles[0].m_pFont = AMenuFont::ms_pUnk801956CC;
     m_aStyles[0].m_fSpacing = 30.0f;
-    m_aStyles[1].m_pFont = TUnk801956C0::ms_pUnk801956C4;
+    m_aStyles[1].m_pFont = AMenuFont::ms_pUnk801956C4;
     m_aStyles[1].m_fSpacing = 15.0f;
-    m_aStyles[2].m_pFont = TUnk801956C0::ms_pSingleton;
+    m_aStyles[2].m_pFont = AMenuFont::ms_pSingleton;
     m_aStyles[2].m_fSpacing = 0.0f;
 }
 
@@ -69,7 +69,7 @@ void ACreditsScreen::Open()
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fRootWidth, fRootHeight;
     pRoot->GetDimensions(fRootWidth, fRootHeight);
 
@@ -122,7 +122,7 @@ void ACreditsScreen::Leave()
     if (m_bToFirst)
         SwitchTo(new AMainMenuStartScreen(m_pState));
     else
-        SwitchTo(new TUnk7F00ACE8(m_pState));
+        SwitchTo(new AExtrasScreen(m_pState));
 }
 
 void ACreditsScreen::Update(TFLOAT a_fDeltaTime)

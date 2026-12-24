@@ -28,14 +28,14 @@
 #include "game/APlayerInputComponent.h"
 #include "game/AAnimatableObject.h"
 #include "game/AWeaponManager.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AShadowManagerView.h"
+#include "game/AMotorComponentView.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
 #include "game/AVoiceData.h"
 #include "game/AToshiAnimationRef.h"
 #include "game/TUnk7F1DDAA8.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 extern TPString8 lbl_80196BC8 __asm__("lbl_80196BC8"); // "BlasterAttach"
@@ -162,7 +162,7 @@ AJimmy::AJimmy()
     AJimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "jimmy";
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3BC = -1;
     m_iUnk3CC = 0x82;
     m_iUnk3D0 = 0x8B;

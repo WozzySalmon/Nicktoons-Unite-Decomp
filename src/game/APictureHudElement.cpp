@@ -6,7 +6,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk7F015928.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIManager.h"
@@ -41,9 +41,9 @@ APictureHudElement::~APictureHudElement()
 {
 }
 
-void APictureHudElement::SetHudRecord(TUnk24 a_oRecord)
+void APictureHudElement::SetHudRecord(AHudRecord a_oRecord)
 {
-    *(TUnk24 *)&m_oRecord = a_oRecord;
+    *(AHudRecord *)&m_oRecord = a_oRecord;
 }
 
 TBOOL APictureHudElement::OnAttach()

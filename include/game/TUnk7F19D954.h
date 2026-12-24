@@ -18,7 +18,7 @@ public:
 
 // The list passed as the third argument of the TGenericListener callback.
 // AAnimationEventList::Size reads its count; the records follow it at 0x14-byte strides.
-class TUnk7F19D954Data {
+class AAnimationEventsView {
 public:
     TINT m_iCount; // 0x0
     TUnk7F19D954Entry m_aEntries[1]; // 0x4..

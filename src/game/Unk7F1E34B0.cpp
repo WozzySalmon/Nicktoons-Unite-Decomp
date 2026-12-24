@@ -1,10 +1,10 @@
-// Unit 0x7F1E34B0-0x7F1E37D8: TUnk7F1E34B0 (include/game/TUnk7F1E34B0.h), the
+// Unit 0x7F1E34B0-0x7F1E37D8: ADashEffect (include/game/ADashEffect.h), the
 // dash effect of the Doomsday trooper. It owns the .ctors entry for the two
 // colours at the end.
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E34B0.h"
+#include "game/ADashEffect.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
@@ -27,7 +27,7 @@ const TFLOAT s_afScale[2] = { 2.5f, 0.9375f };
 const TUINT32 g_uiUnk801974E4 __asm__("lbl_801974E4") = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
 const TUINT32 g_uiUnk801974E8 __asm__("lbl_801974E8") = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
 
-TUnk7F1E34B0::TUnk7F1E34B0()
+ADashEffect::ADashEffect()
 {
     m_iState = 0;
     m_fSize = 0.0f;
@@ -37,11 +37,11 @@ TUnk7F1E34B0::TUnk7F1E34B0()
     }
 }
 
-TUnk7F1E34B0::~TUnk7F1E34B0()
+ADashEffect::~ADashEffect()
 {
 }
 
-void TUnk7F1E34B0::Start()
+void ADashEffect::Start()
 {
     m_iState = 1;
     m_fSize = 0.0f;
@@ -58,7 +58,7 @@ void TUnk7F1E34B0::Start()
     }
 }
 
-void TUnk7F1E34B0::Stop()
+void ADashEffect::Stop()
 {
     if (m_iState == 1) {
         m_iState = 0;
@@ -76,7 +76,7 @@ void TUnk7F1E34B0::Stop()
     }
 }
 
-void TUnk7F1E34B0::Update(void *a_pUnk, TFLOAT a_fDeltaTime)
+void ADashEffect::Update(void *a_pUnk, TFLOAT a_fDeltaTime)
 {
     if (m_iState != 0) {
         m_fSize += a_fDeltaTime * 0.65f;

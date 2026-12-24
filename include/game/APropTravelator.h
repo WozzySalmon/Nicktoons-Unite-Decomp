@@ -9,11 +9,11 @@
 // the travelator, an offset and the seven floats the "Direction" property
 // gives each entry. The class is not in the Toshi decomps; its size comes from
 // the vector's 0x40-byte stride and the fields from the code that copies it.
-class TUnk7F153668Entry {
+class ATravelatorEntry {
 public:
-    TUnk7F153668Entry() {}
+    ATravelatorEntry() {}
     // Six separate clears, not a loop: the original stores each in turn.
-    TUnk7F153668Entry(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity)
+    ATravelatorEntry(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity)
     {
         m_afUnk20[0] = 0.0f;
         m_vecUnk10 = TVector4::VEC_ZERO;
@@ -26,7 +26,7 @@ public:
         m_fUnk04 = 0.0f;
     }
     // The vector's PushBack copies these fields only.
-    TUnk7F153668Entry(const TUnk7F153668Entry &a_rOther)
+    ATravelatorEntry(const ATravelatorEntry &a_rOther)
         : m_pEntity(a_rOther.m_pEntity), m_fUnk04(a_rOther.m_fUnk04), m_vecUnk10(a_rOther.m_vecUnk10)
     {
         m_afUnk20[0] = a_rOther.m_afUnk20[0];
@@ -37,7 +37,7 @@ public:
         m_afUnk20[5] = a_rOther.m_afUnk20[5];
         m_afUnk20[6] = a_rOther.m_afUnk20[6];
     }
-    TBOOL operator==(const TUnk7F153668Entry &a_rOther) const
+    TBOOL operator==(const ATravelatorEntry &a_rOther) const
     {
         return m_pEntity == a_rOther.m_pEntity;
     }
@@ -79,7 +79,7 @@ public:
     TVector4 m_vecUnk120;              // 0x120: direction times speed
     TINT m_iUnk130;                    // 0x130: "TriggerBy" mode
     TINT m_iUnk134;                    // 0x134: "CanTrigger" mode
-    T2DynamicVector<TUnk7F153668Entry> m_oEntries; // 0x138
+    T2DynamicVector<ATravelatorEntry> m_oEntries; // 0x138
     TClassVector m_oClasses;     // 0x150
     TUINT8 m_aUnk168[8];               // 0x168..0x16F
 };

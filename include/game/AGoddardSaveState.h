@@ -10,11 +10,11 @@
 
 class AGoddardSaveState;
 
-// The input-map manager (AApplication.cpp's TUnk801956AC); GetInputMap takes
+// The input-map manager (AApplication.cpp's AInputMapManagerView); GetInputMap takes
 // the pooled string by value (a pointer to the caller's TPString8).
-class TUnk801956AC {
+class AInputMapManagerView {
 public:
-    static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
+    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
     // Pushes and pops the input map around a game state.
     void Unk7F02D464(void *a_pUnk) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
@@ -25,10 +25,10 @@ public:
 };
 
 // The slot list the save state pushes while it is saving (0xB4 bytes).
-class TUnk7F1D7108 : public SaveLoadSKU {
+class ASlotSave : public SaveLoadSKU {
 public:
-    TUnk7F1D7108(AGoddardSaveState *a_pState, ASaveFile *a_pMemory);
-    virtual ~TUnk7F1D7108();
+    ASlotSave(AGoddardSaveState *a_pState, ASaveFile *a_pMemory);
+    virtual ~ASlotSave();
     virtual void OnRemoval();
 
     AGoddardSaveState *m_pUnkAC;
@@ -56,11 +56,11 @@ class ASaveLoadScreen;
 // its save entry (0xB4 bytes, game/Unk7F00F598.cpp): when the base is
 // done, the screen goes to the step for its result, or (result 1) to the
 // save screen ASaveGameScreen.
-class TUnk7F00F598 : public SaveLoadSKU {
+class AFrontEndSaveCheck : public SaveLoadSKU {
 public:
-    TUnk7F00F598(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory);
+    AFrontEndSaveCheck(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory);
     virtual void OnRemoval();
-    virtual ~TUnk7F00F598();
+    virtual ~AFrontEndSaveCheck();
 
     ASaveLoadScreen *m_pScreen;   // 0xAC
     ASaveFile *m_pMemory;   // 0xB0

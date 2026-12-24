@@ -63,7 +63,7 @@ public:
 // A particle system (0x1A0 bytes): the object the particle manager makes for
 // an effect (AParticleManager::StartEffect). It holds one emitter of each kind
 // and uses the one its type's emitter type names; the emitter's shared data
-// (TUnk7F2346A0) points back here at its 0x0.
+// (AParticleEmitterData) points back here at its 0x0.
 class AParticleSystemGeneric : public TObject, public T2DList<AParticleSystemGeneric>::Node {
     TDECLARE_CLASS();
 
@@ -111,7 +111,7 @@ public:
     TUINT8 m_aUnk14[0xC];                  // 0x14
     TVector4 m_vPosition;                  // 0x20
     TVector4 m_vDirection;                 // 0x30: the quad emitter turns it into Euler angles
-    TUnk7F2346A0 m_oEmitterData;           // 0x40
+    AParticleEmitterData m_oEmitterData;           // 0x40
     TUINT8 m_aUnk10C[0x4];                 // 0x10C
     AParticleEmitter *m_pEmitter;          // 0x110: the emitter in use
     AParticleEmitterQuad m_oQuadEmitter;   // 0x114

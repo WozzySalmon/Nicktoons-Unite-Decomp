@@ -15,8 +15,8 @@
 #include "game/AWorldMaterial.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F054400.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/ASkinRenderData.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -85,11 +85,11 @@ TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject);
+void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject);
 
 // The custom render callback the model instance sets on its TModelInstance:
 // which of the two render functions takes it depends on a flag of the model.
-void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
+void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject)
 {
     TBOOL bFlag = TTRUE;
     if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
@@ -130,10 +130,10 @@ TMatrix44 lbl_8010DAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -
 TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 // Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
-class TUnk80195918 {
+class ALevelWorldView {
 public:
     TINT *GetPhase(TINT a_iIndex) __asm__("GetPhase__11ALevelWorldi");
-    static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
+    static ALevelWorldView *ms_pSingleton __asm__("lbl_80195918");
 };
 
 // The same plus the texture stages and alphas, and an opacity (the header's
@@ -160,7 +160,7 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 
 // The model instance's constructor: the defaults of its transform state and
 // the hook it leaves in the transform object.
-AModelInstance::AModelInstance(AModel *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
+AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk)
     : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pModel),
       m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
       m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk60(0.0f, 0.0f, 0.0f, 1.0f),
@@ -192,9 +192,9 @@ AModelInstance::~AModelInstance()
 }
 
 // The transform object's skeleton data, two and three pointers deep.
-TUnk7F05BBAC *AModelInstance::GetSkeleton()
+TSkeletonView *AModelInstance::GetSkeleton()
 {
-    return *(TUnk7F05BBAC **)(*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4) + 8);
+    return *(TSkeletonView **)(*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4) + 8);
 }
 
 TSkeletonInstance *AModelInstance::GetSkeletonInstance()
@@ -745,14 +745,14 @@ void AModelInstance::FaceCamera()
 
 void AModelInstance::SetPhase0()
 {
-    TINT *pEntry = TUnk80195918::ms_pSingleton->GetPhase(0);
+    TINT *pEntry = ALevelWorldView::ms_pSingleton->GetPhase(0);
     m_aiUnk98[0] = pEntry[0];
     m_aiUnk98[1] = pEntry[1];
 }
 
 void AModelInstance::SetPhase1()
 {
-    TINT *pEntry = TUnk80195918::ms_pSingleton->GetPhase(1);
+    TINT *pEntry = ALevelWorldView::ms_pSingleton->GetPhase(1);
     m_aiUnk98[0] = pEntry[0];
     m_aiUnk98[1] = pEntry[1];
 }

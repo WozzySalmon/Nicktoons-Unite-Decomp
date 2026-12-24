@@ -151,7 +151,7 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
     ACollisionHitList oHits;
 
-    TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
     if (pResult != TNULL && !pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
         TVector4 vSound = vStart + vDirection * fDistance;

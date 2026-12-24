@@ -52,12 +52,12 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
         TINT iState = 0;
         TINT iValid = 0;
         for (TINT i = 0; i < m_oRecords.Size(); i++) {
-            if (static_cast<TUnk7F013FCC *>(m_oRecords.At(i))->m_iUnk04 != 0)
+            if (static_cast<AControllerRecord *>(m_oRecords.At(i))->m_iUnk04 != 0)
                 iValid++;
         }
         for (TINT i = 0; i < m_oRecords.Size(); i++) {
-            pDevice = static_cast<TUnk7F013FCC *>(m_oRecords.At(i))->m_pDevice;
-            iState = static_cast<TUnk7F013FCC *>(m_oRecords.At(i))->m_iUnk04;
+            pDevice = static_cast<AControllerRecord *>(m_oRecords.At(i))->m_pDevice;
+            iState = static_cast<AControllerRecord *>(m_oRecords.At(i))->m_iUnk04;
             if (pDevice != TNULL) {
                 TBOOL bUnk = TFALSE;
                 if (iState != 0)
@@ -94,7 +94,7 @@ void AControllerRemovedState::OnControllersBack()
 {
     if (m_iUnk2C0 != 0) {
         AGameState::RemoveSelf();
-        TUnk7F1C9FA4 *pUnk = new TUnk7F1C9FA4(1);
+        AInGameMainMenuStateView *pUnk = new AInGameMainMenuStateView(1);
         Unk7F1CAAEC(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
         g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
     } else {
@@ -173,7 +173,7 @@ void AControllerRemovedState::ShowContinueMessage()
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)
 {
     TINT iValue = Unk7F013E50(a_pDevice);
-    m_oRecords.PushBack(new TUnk7F013FCC(a_pDevice, iValue));
+    m_oRecords.PushBack(new AControllerRecord(a_pDevice, iValue));
     Unk7F013E48(a_pDevice);
 }
 

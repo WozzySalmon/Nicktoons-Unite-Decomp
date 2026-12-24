@@ -2,11 +2,11 @@
 // The original's .rodata has second copies of these three headers' vtables
 // (game/Unk7F1617F0.cpp has the first) but not of their destructors, which
 // the linker left out: compile those TSTRIPPED here.
-#pragma implementation "TUnk7F168064.h"
-#pragma implementation "TUnk7F168320.h"
-#pragma implementation "TUnk7F0A7C68.h"
-#define TUNK7F168064_SECOND_COPY
-#define TUNK7F168320_SECOND_COPY
+#pragma implementation "ACarryableProp.h"
+#pragma implementation "AThrownPropFunctor.h"
+#pragma implementation "ASnapToCallback.h"
+#define ACARRYABLEPROP_SECOND_COPY
+#define ATHROWNPROPFUNCTOR_SECOND_COPY
 #include <new>
 // Nothing here calls them, but the original's .rodata has TRenderName.h's
 // "[ERROR] %s is to long..." and TTextureFactory.h's two HAL names after
@@ -17,12 +17,12 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TUnk7F168320.h"
+#include "game/AThrownPropFunctor.h"
 #include "game/APropSnapTo.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0A7C68.h"
+#include "game/ASnapToCallback.h"
 #include "game/ANTEntityManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACollisionManager2.h"
@@ -42,7 +42,7 @@ extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
 static TVector4 s_vAPropPickupable(4.0f, -8.0f, 4.0f, 1.0f);
 
 APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
-    : TUnk7F168064()
+    : ACarryableProp()
 {
     m_vUnk170 = TVector4::VEC_ZERO;
     m_fUnk184 = 18.0f;
@@ -73,7 +73,7 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
 }
 
 APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT a_f1F8, TFLOAT a_f200)
-    : TUnk7F168064()
+    : ACarryableProp()
 {
     m_vUnk170 = TVector4::VEC_ZERO;
     m_fUnk184 = 18.0f;
@@ -208,7 +208,7 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = oDir.Magnitude();
     oDir.Divide(fDistance);
 
-    TUnk7F168320 oCallback(this);
+    AThrownPropFunctor oCallback(this);
     if (m_iUnk19C)
         oCallback.m_pUnk8 = m_pUnk194;
 
@@ -393,7 +393,7 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
         m_iUnk24 = 0x50;
     } else {
         m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-        m_iUnk24 = TUnk80197CFC::ms_iFlags & ~0x10;
+        m_iUnk24 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }
 
@@ -424,7 +424,7 @@ void APropPickupable::SetHolder(TObject &a_rObject)
 
 ANTWorldEntity *APropPickupable::FindSnapTo()
 {
-    TUnk7F0A7C68 oFilter;
+    ASnapToCallback oFilter;
     TUINT32 uiCount;
     AEntityHashResult *pResults =
         AEntityHash::ms_pSingleton->FindNearEntity(this, &uiCount, &oFilter, 1, 0x1F4);

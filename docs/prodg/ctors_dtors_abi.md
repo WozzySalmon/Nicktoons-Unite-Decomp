@@ -26,7 +26,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   array's address; `T m_a[4][4]` gives one flat loop over all sixteen. Four
   loops of four in the original (and four construction loops counting down
   from 3) mean four separate array members (AWeaponPhaseShift's
-  `TUnk7F194918`).
+  `AWeaponSet`).
 
 <!-- archive: L126-L127 -->
 - **Member initialisation order:** Members are initialised in declaration order;
@@ -48,7 +48,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   destructor: it stores the *base's* vtables and calls the grandparent's
   destructor. A function in class D's vtable that writes another class's
   vtables is this case: give D a data-less base with an inline destructor
-  (APropPickupable and APropInteractable share `TUnk7F168064`).
+  (APropPickupable and APropInteractable share `ACarryableProp`).
 
 <!-- archive: L142-L147 -->
 - **Member arrays of a class with a destructor:** the outer loop that builds a
@@ -112,9 +112,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L180-L186 -->
 - **Implicit destructor of a member's class is called, not inlined:** a member
   whose class derives from a template with an inline destructor
-  (`class TUnk7F046A64 : public TNodeTree<TResource> {}`) gets an implicit
-  destructor that GCC writes out of line (`_._12TUnk7F046A64`) and calls from
-  the owner's destructor. Writing `~TUnk7F046A64() {}` inlines the whole
+  (`class TResourceTree : public TNodeTree<TResource> {}`) gets an implicit
+  destructor that GCC writes out of line (`_._13TResourceTree`) and calls from
+  the owner's destructor. Writing `~TResourceTree() {}` inlines the whole
   `DeleteAll` loop into the owner's destructor, as the original does
   (`TRenderInterface::~TRenderInterface`).
 
@@ -247,7 +247,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`Unk7F087F70.cpp`, `Unk7F08ADB0.cpp`).
 
 <!-- archive: L1016-L1017 -->
-- **A member destructor inlined into another** (`~TUnk7F1DB0E0` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
+- **A member destructor inlined into another** (`~APulsingTwinEffect` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
 
 ## A float constant used several times in a constructor
 
@@ -258,7 +258,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A class with an explicit `__asm__` label on its destructor breaks array destruction:** `AFleabotBoss`'s `m_aLegs[2]` failed with "no matching function for call to `__dt (int)`". Declare the destructor plainly and rename the symbol afterwards.
 
 <!-- archive: L1043-L1043 -->
-- **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`TUnk7F1E30B4::m_oBeam`) passes 2, as the original does.
+- **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`AShrinkRayBeam::m_oBeam`) passes 2, as the original does.
 
 ## Findings from the walk-bar and TGUIElement units
 

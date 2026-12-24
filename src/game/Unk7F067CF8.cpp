@@ -11,7 +11,7 @@
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
-#define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
+#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
 // OpenBarnyard's one-argument TMatrix44::Multiply: a_rMatrix = a_rMatrix *
@@ -69,7 +69,7 @@ void ACollisionModelInstance::Destruct(TINT a_iMode)
         TFree(this);
 }
 
-void ACollisionModelInstance::Create(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity)
+void ACollisionModelInstance::Create(ACollisionModelSet *a_pSet, AModelInstanceView *a_pEntity)
 {
     m_pSet = a_pSet;
     m_pEntity = a_pEntity;
@@ -77,7 +77,7 @@ void ACollisionModelInstance::Create(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a
 
 TModelCollisionData *ACollisionModelInstance::GetCollisionData(TINT a_iIndex)
 {
-    TUnk7F06741C *pMesh = *(TUnk7F06741C **)(a_iIndex * 4 + (TUINT)m_pSet->GetMeshes());
+    ACollisionModelView *pMesh = *(ACollisionModelView **)(a_iIndex * 4 + (TUINT)m_pSet->GetMeshes());
     return pMesh->GetCollisionData();
 }
 

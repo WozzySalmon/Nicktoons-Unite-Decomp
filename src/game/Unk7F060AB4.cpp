@@ -38,18 +38,18 @@ struct TUnkWorldMeshData {
     const TCHAR *m_szMaterial; // 0x28
 };
 
-void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo)
 {
     TINT iMesh = 0;
     AWorldShader *pShader = AWorldShader::ms_pSingleton;
     TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
-    TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
+    TTextureFactoryHALView *pDefault = TTextureFactoryHALView::ms_pSingleton;
     for (; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
         TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
         AWorldMesh *pMesh = pShader->CreateMesh(0);
-        static_cast<AWorldMeshHAL *>(pMesh)->Create(reinterpret_cast<TUnk7F04E78C *>(pData));
+        static_cast<AWorldMeshHAL *>(pMesh)->Create(reinterpret_cast<AWorldMeshData *>(pData));
         TMaterial *pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, TNULL);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);

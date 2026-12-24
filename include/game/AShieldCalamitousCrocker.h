@@ -3,7 +3,7 @@
 
 #include "game/AShield.h"
 
-class TUnk7F1F4734;
+class ACrockerShieldEffect;
 
 // A shield (0x190 bytes) with three small effects at 0x150 and a vector at
 // 0x180. Its primary vtable is lbl_8009F598 and its TObject vtable

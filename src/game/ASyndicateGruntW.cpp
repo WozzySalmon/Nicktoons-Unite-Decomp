@@ -9,7 +9,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ASyndicateGruntW.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 
 
 TDEFINE_CLASS(ASyndicateGruntW, ASyndicateGrunt, 0x10000, 16);

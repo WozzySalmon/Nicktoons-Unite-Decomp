@@ -13,7 +13,7 @@ class ACollisionObject;
 // 16-byte aligned: the original's copies (the array's Clear and Add) copy
 // only the three fields, and fn_7F077F10 builds one with a brace
 // initialiser (GCC clears all 0x30 bytes with memset, then stores them).
-class TUnkRecord {
+class ACharCollisionHit {
 public:
     ACollisionObject *m_pHit;                         // 0x0
     TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
@@ -40,14 +40,14 @@ public:
     ~ACharCollisionHits();
     void Clear();
     TINT GetCount();
-    TUnkRecord &operator[](TINT a_iIndex) { TUnkRecord *pRecords = m_aRecords; return pRecords[a_iIndex]; }
+    ACharCollisionHit &operator[](TINT a_iIndex) { ACharCollisionHit *pRecords = m_aRecords; return pRecords[a_iIndex]; }
     TINT GetCapacity();
-    void Add(const TUnkRecord &a_rcRecord);
+    void Add(const ACharCollisionHit &a_rcRecord);
     // Adds a record for a_pHit unless the array is full or already holds it.
     void AddHit(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup);
 
     TINT m_iCount; // 0x0
-    TUnkRecord m_aRecords[5]; // 0x10
+    ACharCollisionHit m_aRecords[5]; // 0x10
 };
 
 #endif

@@ -5,8 +5,8 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2Array.h"
 #include "game/AAttackSlots.h"
-#include "game/TUnkSingletonBase.h"
-#include "game/TUnk7F1DF694.h"
+#include "game/TStaticSingleton.h"
+#include "game/AColourMarkers.h"
 #include "toshi/TArray.h"
 
 class APlayerEntity;
@@ -21,7 +21,7 @@ struct TUnk80195D14Device {
 
 // 0x320 bytes (16-aligned); its vtable pointer, at 0x310, holds only the
 // destructor.
-class APlayerManager : public TUnkSingletonBaseD<APlayerManager> {
+class APlayerManager : public TStaticSingletonCleared<APlayerManager> {
 public:
     APlayerManager();
     virtual ~APlayerManager();
@@ -125,7 +125,7 @@ public:
     // (AAIBehaviour::GetFollowPosition).
     T2Array<AAttackSlots, 4> m_aUnk60;
     T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots TakeColourSlot has given out
-    TUnk7F1DF694 m_Unk2B0;        // 0x2B0
+    AColourMarkers m_Unk2B0;        // 0x2B0
     T2Array<TUINT8, 4> m_aUnk2DC;  // 0x2DC: JoinPlayer stores the player index here
     TINT m_iUnk2E0;                // 0x2E0: the player whose nearby AI nodes Update marks next
     TFLOAT m_fUnk2E4;              // 0x2E4: time left before the next marking

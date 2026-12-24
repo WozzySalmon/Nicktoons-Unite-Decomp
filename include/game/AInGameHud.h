@@ -10,9 +10,9 @@
 class T2GUITextureSection;
 
 // A character's two texture section names (the second is its "bad" look).
-struct TUnk80195DE0Names {
-    TUnk80195DE0Names() {}
-    TUnk80195DE0Names(const TCHAR *a_szName, const TCHAR *a_szName2) : m_szName(a_szName), m_szName2(a_szName2) {}
+struct ACharacterIconNames {
+    ACharacterIconNames() {}
+    ACharacterIconNames(const TCHAR *a_szName, const TCHAR *a_szName2) : m_szName(a_szName), m_szName2(a_szName2) {}
 
     const TCHAR *m_szName;  // 0x0
     const TCHAR *m_szName2; // 0x4
@@ -20,7 +20,7 @@ struct TUnk80195DE0Names {
 
 // The HUD's icon tables: texture section names by key.
 typedef TKeyedArray<TINT, const TCHAR *> TUnk80195DE0Icons;
-typedef TKeyedArray<TINT, TUnk80195DE0Names> TUnk80195DE0Icons2;
+typedef TKeyedArray<TINT, ACharacterIconNames> TUnk80195DE0Icons2;
 
 // The in-game HUD's manager (0x44 bytes, constructor fn_7F205A24, code in
 // game/AInGameHud.cpp; vtable lbl_800A37E8 after its data). AApplication

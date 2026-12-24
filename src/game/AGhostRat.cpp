@@ -21,7 +21,7 @@
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195B40.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 
 // The pooled strings are this unit's TPString8Statics at 0x801292A8,
 // 0x801292B4, 0x801292C0, 0x801292CC, 0x801292D8, 0x801292E4 and
@@ -71,7 +71,7 @@ AGhostRat::AGhostRat()
     GetChar().m_fUnk15C = g_pUnk80195B40->m_fUnk8;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar2, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar2, 0.85f);
     m_iUnk180 = pChar2->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
 }
 
@@ -117,7 +117,7 @@ AGhostRatBehaviour *AGhostRat::CreateBehaviour()
     pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
+    // The six component pointers start at m_pMotor (AMotorComponentView.h).
     pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
@@ -130,7 +130,7 @@ void AGhostRat::CreateSchedule()
     pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
+    // The six component pointers start at m_pMotor (AMotorComponentView.h).
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 

@@ -5,7 +5,7 @@
 #include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AHudData.h"
 #include "game/AWeaponManager.h"
 #include "game/ALivesManager.h"
@@ -24,9 +24,9 @@ void CheatScreenLeaveCallback(void *a_pData);
 
 void AOptionsScreen::Open()
 {
-    TUnk8019565C34 *pLook = AHudData::ms_pSingleton->m_pUnk34;
-    TUnk7F20F818 oEntry;
-    oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pUnk34;
+    AGUIMenuToggleRecord oEntry;
+    oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
     oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
@@ -117,10 +117,10 @@ void AOptionsScreen::Update(TFLOAT a_fDeltaTime)
         m_apToggles[2]->SetValue(m_aiOldValues[2], 0);
         m_apToggles[3]->SetValue(m_aiOldValues[3], 0);
         StoreValues();
-        SwitchTo(new TUnk7F00A9AC(m_pState));
+        SwitchTo(new AUnlocksScreen(m_pState));
         break;
     case 1:
-        SwitchTo(new TUnk7F00A9AC(m_pState));
+        SwitchTo(new AUnlocksScreen(m_pState));
         break;
     }
 }

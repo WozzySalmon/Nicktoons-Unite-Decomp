@@ -1,8 +1,8 @@
-// Unit 0x7F1C9628-0x7F1C976C: AControllerLostScreen (include/game/TUnk7F1C84DC.h),
+// Unit 0x7F1C9628-0x7F1C976C: AControllerLostScreen (include/game/AInGameTwoEntryScreen.h),
 // the in-game menu's message screen for a command.
 
 #include <new>
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/AGUIMenu.h"
 #include "toshi/PPropertyReader.h"
 

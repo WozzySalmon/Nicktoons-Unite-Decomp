@@ -20,5 +20,5 @@ AGUIAudioContext::~AGUIAudioContext()
 void AGUIAudioContext::PlaySound(TINT16 a_iSoundID)
 {
     if (a_iSoundID >= 0)
-        TUnk80195730::ms_pSingleton->PlayCue(a_iSoundID);
+        ASoundManagerView::ms_pSingleton->PlayCue(a_iSoundID);
 }

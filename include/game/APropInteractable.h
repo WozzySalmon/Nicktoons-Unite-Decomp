@@ -1,7 +1,7 @@
 #ifndef GAME_APROPINTERACTABLE_H
 #define GAME_APROPINTERACTABLE_H
 
-#include "game/TUnk7F168064.h"
+#include "game/ACarryableProp.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
@@ -16,7 +16,7 @@ class ANamedAnimation;
 class AEntityParams;
 class ACollisionObject;
 class AModelInstance;
-class TUnk7F1610D0;
+class APropHitListener;
 
 enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
 
@@ -60,7 +60,7 @@ struct TUnk7F161D0 {
 // "properties" object: weight, hit points, destruction delays, animation and
 // trigger names, lists of classes it interacts with and shrink behaviour.
 // 0x370 bytes, 16-aligned. Its unit is game/APropInteractable.cpp.
-class APropInteractable : public TUnk7F168064 {
+class APropInteractable : public ACarryableProp {
     TDECLARE_CLASS();
 
 public:
@@ -102,7 +102,7 @@ public:
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
     virtual void Unk92(TUnk7F16810C a_eUnk); // slot 92, inline
-    virtual TUnk7F1610D0 *GetHitListener(); // slot 93, inline: m_iUnk2D8
+    virtual APropHitListener *GetHitListener(); // slot 93, inline: m_iUnk2D8
     virtual TBOOL SetHitListener(TINT a_iUnk); // slot 94: sets m_iUnk2D8 if it's 0
     virtual void Unk95(TUnk7F16810C a_eUnk); // slot 95, inline
     // Tells the entities in the splash radius (m_fUnk1B8) that it hit them.
@@ -197,7 +197,7 @@ public:
     TFLOAT m_fUnk2CC; // 0x2CC, "MaxRandomAnimTime"
     TFLOAT m_fUnk2D0; // 0x2D0, "MinRandomAnimTime"
     TFLOAT m_fUnk2D4; // 0x2D4, "InitialDelayRandomAnim"
-    // 0x2D8: a TUnk7F1610D0 told about slot-33 events (its slot 179). An
+    // 0x2D8: a APropHitListener told about slot-33 events (its slot 179). An
     // integer, not a pointer: with a pointer member the constructor's code
     // differs (the flag stores lose their base register).
     TINT m_iUnk2D8;

@@ -1,0 +1,24 @@
+#ifndef GAME_AGLOWCONTROLLER_H
+#define GAME_AGLOWCONTROLLER_H
+
+#include "toshi/Defines.h"
+
+// The glow controller APropGlowStatic holds at 0x110 (0x18 bytes). Its
+// functions keep their addresses' names; fn_7F1E6CB4 and fn_7F1E6DA4 are
+// called from the property setter and the update; fn_7F1E6CA0 is its
+// constructor, invoked by the member at APropGlowStatic+0x110.
+class AGlowController {
+public:
+    AGlowController();
+    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
+    void Update(TFLOAT a_fDelta);
+
+    TFLOAT m_fUnk0;  // 0x0
+    TFLOAT m_fUnk4;  // 0x4
+    TFLOAT m_fUnk8;  // 0x8: current glow, read by the owner at 0x128
+    TFLOAT m_fUnkC;  // 0xC
+    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fUnk14; // 0x14
+};
+
+#endif

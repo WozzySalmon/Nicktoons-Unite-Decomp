@@ -61,7 +61,7 @@ public:
     TINT m_iUnk420;                     // 0x420: locator index of "c_r_hand"
     TINT m_iUnk424;                     // 0x424: locator index of "c_l_hand"
     TINT m_iUnk428;                     // 0x428: the next shot of a volley, 1..5
-    TINT m_iUnk42C;                     // 0x42C: the damage taken in state 2 (at TUnk7F0F5E48Object::m_iUnkCC Vlad is stunned)
+    TINT m_iUnk42C;                     // 0x42C: the damage taken in state 2 (at AWalkerData::m_iUnkCC Vlad is stunned)
     TINT m_iUnk430;                     // 0x430: the next target's index in m_oVec480
     TFLOAT m_fUnk434;                   // 0x434
     TFLOAT m_fUnk438;                   // 0x438

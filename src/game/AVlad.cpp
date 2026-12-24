@@ -15,7 +15,7 @@
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACamera.h"
 #include "game/AEnemyManager.h"
@@ -23,16 +23,16 @@
 #include "game/AProjectileManager.h"
 #include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk7F0C4380.h"
+#include "game/AShadowManagerView.h"
+#include "game/ASpawnedEnemyView.h"
 #include "game/AVoiceData.h"
 #include "game/AEntityParams.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAIBehaviour.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1F6A24.h"
-#include "game/TUnk7F0EE51CStrings.h"
-#include "game/TUnk80197CFC.h"
+#include "game/AKeyframedPair.h"
+#include "game/AVladStrings.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/AProjectileVlad.h"
 
 extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
@@ -65,7 +65,7 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 }
 
 AVlad::AVlad()
-    : AEnemyBoss(TUnk7F0EE51CStrings::ms_strVlad)
+    : AEnemyBoss(AVladStrings::ms_strVlad)
     , m_iUnk414(0)
     , m_iUnk418(0)
     , m_iUnk41C(-1)
@@ -78,7 +78,7 @@ AVlad::AVlad()
     , m_fUnk438(-1.0f)
     , m_fUnk43C(0.0f)
     , m_oVec480(&lbl_80197624, 4, 4)
-    , m_oUnk49C(&TUnk7F0EE51CStrings::ms_strVladFistFire, &TUnk7F0EE51CStrings::ms_strVladFistChargeup)
+    , m_oUnk49C(&AVladStrings::ms_strVladFistFire, &AVladStrings::ms_strVladFistChargeup)
     , m_oUnk4B0(static_cast<ANTCharEntity *>(this))
 {
     // The first steps go through a pointer to the ANTCharEntity base; the
@@ -102,11 +102,11 @@ AVlad::AVlad()
         GetModel(pChar)->SetPhase1();
     }
     ANTCharEntity::ShowPhased(0);
-    TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
+    AShadowManagerView::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
     m_iUnk420 = GetModel(this)->GetBone(TString8("c_r_hand"));
     m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
     m_pUnk4AC = new ADizzyStars(this, -1.2f);
-    SetHudElement((AHarvesterWalkBar *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
+    SetHudElement((AHarvesterWalkBar *)new AVladWalkBar(static_cast<ANTCharEntity *>(this)));
     FindPoints();
     if (AEnemyManager::ms_pSingleton->GetNumWaiting(0xF) <= 3)
         AEnemyManager::ms_pSingleton->CreateEnemies(0xF, 4);
@@ -259,7 +259,7 @@ void AVlad::SetPhase(TINT a_iState)
 
     switch (a_iState) {
     case 2: {
-        TUnk7F0F5E48Object *pValues = g_pUnk80195B1C->m_pUnkC;
+        AWalkerData *pValues = g_pUnk80195B1C->m_pUnkC;
         m_fUnk434 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fUnkB0, pValues->m_fUnkB4);
         if (m_pShield410->IsUp() == 0)
             m_pShield410->Raise();
@@ -268,12 +268,12 @@ void AVlad::SetPhase(TINT a_iState)
         break;
     }
     case 4: {
-        TUnk7F0F5E48Object *pValues = g_pUnk80195B1C->m_pUnkC;
+        AWalkerData *pValues = g_pUnk80195B1C->m_pUnkC;
         m_fUnk434 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fUnkB8, pValues->m_fUnkBC);
         break;
     }
     case 6: {
-        TUnk7F0F5E48Object *pValues = g_pUnk80195B1C->m_pUnkC;
+        AWalkerData *pValues = g_pUnk80195B1C->m_pUnkC;
         m_fUnk434 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fUnkC0, pValues->m_fUnkC4);
     }
     case 7:
@@ -299,7 +299,7 @@ void AVlad::SetPhase(TINT a_iState)
 
 TFLOAT AVlad::GetBossHealthFraction()
 {
-    TUnk7F0F5E48Object *p = g_pUnk80195B1C->m_pUnkC;
+    AWalkerData *p = g_pUnk80195B1C->m_pUnkC;
     if (m_iUnk42C < p->m_iUnkCC)
         return (TFLOAT)(p->m_iUnkCC - m_iUnk42C) / (TFLOAT)p->m_iUnkCC;
     return 0.0f;
@@ -452,7 +452,7 @@ ANTCharEntity *AVlad::GetCurrentTarget()
 void AVlad::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strVladCluster) {
+    if (pFrame->m_strName == AVladStrings::ms_strVladCluster) {
         m_iUnk414 = 1;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
@@ -471,7 +471,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     if (pFrame->GetClass() != pClass)
         return;
 
-    if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strBreakpoint) {
+    if (pFrame->m_strName == AVladStrings::ms_strBreakpoint) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         if (GetState() == 0x52) {
             m_iUnk414 = 0;
@@ -482,7 +482,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             ShowPhased(0);
             SetPhasedOut(0);
             pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
             if (m_iUnk498 == 1)
                 SetPhase(2);
             else if (m_iUnk498 == 3)
@@ -496,14 +496,14 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             ShowPhased(0);
             SetPhasedOut(0);
             pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
             TVector4 vDestination = m_vUnk450;
             if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
                 SetPhase(2);
             else
                 SetPhase(3);
         }
-    } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strMode) {
+    } else if (pFrame->m_strName == AVladStrings::ms_strMode) {
         if (GetState() == 0x52) {
             SetVisible(1);
             ShowPhased(1);
@@ -511,7 +511,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             SetVisible(0);
             ShowPhased(0);
         }
-    } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strShoot) {
+    } else if (pFrame->m_strName == AVladStrings::ms_strShoot) {
         FireAtTarget();
     } else if (pFrame->m_strName == s_strVladFastMissileFire.m_oString) {
         m_oUnk4B0.Start();
@@ -527,16 +527,16 @@ void AVlad::PlayStateAnimation(TINT a_iState)
 
     switch (a_iState) {
     case 0x53:
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strVladShield) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strVladShield);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strVladShield) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strVladShield);
         break;
     case 0x4E:
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strSummon) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strSummon);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strSummon) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strSummon);
         break;
     case 0x4F: {
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strVladMissile) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strVladMissile);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strVladMissile) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strVladMissile);
         TMatrix44 oHand;
         TVector4 vHand;
         {
@@ -548,21 +548,21 @@ void AVlad::PlayStateAnimation(TINT a_iState)
         break;
     }
     case 0x50: {
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strVladCluster) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strVladCluster);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strVladCluster) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strVladCluster);
         m_iUnk418 = 0;
         AAnimatableObject *pAnim = m_pAnimD0;
-        pAnim->SetAnimationSpeed(TUnk7F0EE51CStrings::ms_strVladCluster, GetAttackDelay());
+        pAnim->SetAnimationSpeed(AVladStrings::ms_strVladCluster, GetAttackDelay());
         break;
     }
     case 0x52:
         ChoosePosition();
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strPhaseIn) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strPhaseIn);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strPhaseIn) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strPhaseIn);
         break;
     case 0x51: {
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strPhaseOut) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strPhaseOut);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strPhaseOut) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strPhaseOut);
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
         pChar->m_pUnk20->m_iUnk38 = 0x10;
@@ -575,15 +575,15 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     case 0x81:
         if (IsKnockedDown()) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            if (pChar->m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strStunnedFlinch) == 0) {
-                pChar->m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strStunnedFlinch);
-                SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(TUnk7F0EE51CStrings::ms_strStunnedFlinch));
+            if (pChar->m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strStunnedFlinch) == 0) {
+                pChar->m_pAnimD0->PlayAnimation(AVladStrings::ms_strStunnedFlinch);
+                SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(AVladStrings::ms_strStunnedFlinch));
             }
         } else {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            if (pChar->m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strRecoil) == 0) {
-                pChar->m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strRecoil);
-                SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(TUnk7F0EE51CStrings::ms_strRecoil));
+            if (pChar->m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strRecoil) == 0) {
+                pChar->m_pAnimD0->PlayAnimation(AVladStrings::ms_strRecoil);
+                SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(AVladStrings::ms_strRecoil));
             }
         }
         break;
@@ -601,8 +601,8 @@ void AVlad::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (m_pAnimD0->IsPlayingAnimation(s_strVladCapeLp.m_oString) == 0)
         m_pAnimD0->PlayAnimation(s_strVladCapeLp.m_oString);
     if (m_iUnk498 == 8 && GetState() != 3) {
-        if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strStunnedLp) == 0)
-            m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strStunnedLp);
+        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strStunnedLp) == 0)
+            m_pAnimD0->PlayAnimation(AVladStrings::ms_strStunnedLp);
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }
@@ -640,7 +640,7 @@ void AVlad::SummonMinions()
         TINT iOne = 1;
         ANTWorldEntity *pJack = ANTWorldEntity::FindEntity(
             TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack04")));
-        TUnk7F0C4380 *pSummoned = AEnemyManager::ms_pSingleton->Unk7F0C4380Default(
+        ASpawnedEnemyView *pSummoned = AEnemyManager::ms_pSingleton->Unk7F0C4380Default(
             0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack, iOne);
         pSummoned->m_oComponents.m_pUnk14->StartAlert();
     }

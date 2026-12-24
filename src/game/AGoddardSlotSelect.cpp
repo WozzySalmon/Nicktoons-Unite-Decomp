@@ -27,13 +27,13 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     m_iUnk350 = 0;
     m_iUnk58 = 2;
 
-    void *pMap = TUnk801956AC::ms_pSingleton->GetInputMap(
+    void *pMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pMap;
 
     TFLOAT fWidth, fHeight;
     const TFLOAT fScale = 1.0f;
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
 
     T2GUIElement *pElement = new T2GUIElement();
@@ -145,7 +145,7 @@ void AGoddardSlotSelect::OnInsertion()
     m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(0x151));
 
     TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
-    TUnk7F1D7E78 oRecord;
+    AGUISaveSlotRecord oRecord;
 
     // The same code as the main menu's save-slot screens' (ASaveSlotScreen::Open).
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
@@ -173,11 +173,11 @@ void AGoddardSlotSelect::OnInsertion()
         if (iLevel > 13)
             iLevel = 12;
 
-        oRecord = TUnk7F1D7E78();
-        oRecord.m_p00 = TUnk801956C0::ms_pUnk801956CC;
-        oRecord.m_p04 = TUnk801956C0::ms_pUnk801956C4;
-        oRecord.m_p08 = TUnk801956C0::ms_pUnk801956C4;
-        oRecord.m_p0C = TUnk801956C0::ms_pSingleton;
+        oRecord = AGUISaveSlotRecord();
+        oRecord.m_p00 = AMenuFont::ms_pUnk801956CC;
+        oRecord.m_p04 = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_p08 = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_p0C = AMenuFont::ms_pSingleton;
         oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
         oRecord.m_p14 = Unk7F2AECAC(GetLevelIcon(iLevel));
         oRecord.m_p18 = Unk7F2AECAC("LivesBg");

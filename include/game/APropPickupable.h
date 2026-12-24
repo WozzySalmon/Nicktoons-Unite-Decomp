@@ -1,7 +1,7 @@
 #ifndef GAME_APROPPICKUPABLE_H
 #define GAME_APROPPICKUPABLE_H
 
-#include "game/TUnk7F168064.h"
+#include "game/ACarryableProp.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
@@ -10,8 +10,8 @@
 // decompiled as game/APropPickupable.cpp; the constructor is fn_7F16877C and
 // the destructor fn_7F168968. The main vtable is lbl_80088D08;
 // tools/vtdiff.py against AWorldPropAnimated's gives the overrides below and
-// the eight new slots, 84-91 (84-87 are TUnk7F168064's pure virtuals).
-class APropPickupable : public TUnk7F168064 {
+// the eight new slots, 84-91 (84-87 are ACarryableProp's pure virtuals).
+class APropPickupable : public ACarryableProp {
     TDECLARE_CLASS();
 
 public:

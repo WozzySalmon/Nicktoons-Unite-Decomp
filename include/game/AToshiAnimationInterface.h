@@ -7,13 +7,13 @@
 #include "game/AToshiAnimationRef.h"
 #include "toshi/TRef.h"
 #include "game/ANamedAnimationSet.h"
-#include "game/TUnk7F022DFC.h"
+#include "game/AAnimationRequest.h"
 #include "toshi/T2GlobalAllocator.h"
 
 extern T2GlobalAllocator lbl_80197624;
 
 class ANamedAnimationSet;
-class TUnk7F022DFC;
+class AAnimationRequest;
 class ANamedAnimation;
 class TPString8;
 class TAnimation;
@@ -29,12 +29,12 @@ public:
     ~AAnimationEventList();
 
     // Returns the next free event (a template copy in AApplication's unit).
-    TUnk7F022DFC &Push();
+    AAnimationRequest &Push();
     // The number of events (a template copy in AApplication's unit).
     TINT Size();
 
     TINT m_iNumEvents;           // 0x0
-    TUnk7F022DFC m_aEvents[20];  // 0x4
+    AAnimationRequest m_aEvents[20];  // 0x4
 };
 
 // The animations of an animated object (0x24 bytes), as in OpenBarnyard's

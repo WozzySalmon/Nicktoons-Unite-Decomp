@@ -9,7 +9,7 @@
 #include "game/ACalamitousTurret.h"
 #include "game/ACalamitousCollisionEntity.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
 #include "game/AShield.h"
@@ -31,7 +31,7 @@
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F0C4380.h"
+#include "game/ASpawnedEnemyView.h"
 #include "game/TUnk7F11A3C0.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRandom.h"
@@ -237,7 +237,7 @@ ACalamitous::ACalamitous()
         }
     }
 
-    SetHudElement((AHarvesterWalkBar *)new TUnk7F019BD4(static_cast<ANTCharEntity *>(this)));
+    SetHudElement((AHarvesterWalkBar *)new ACalamitousWalkBar(static_cast<ANTCharEntity *>(this)));
     m_oComponents.m_pMotor->SetUnk10(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     ANTCharEntity *pChar = this;
@@ -548,7 +548,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         s_strACalamitousCrockerOut.m_oString == pFrame->m_strName ||
         s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
         s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName)
-        ((TUnk7F019BD4 *)m_pUnk404)->Unk7F01A130();
+        ((ACalamitousWalkBar *)m_pUnk404)->Unk7F01A130();
 }
 
 // Enters a state: resets the timers and counters of the attack or move it
@@ -570,7 +570,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0xA1:
-        ((TUnk7F019BD4 *)m_pUnk404)->Unk7F01A118();
+        ((ACalamitousWalkBar *)m_pUnk404)->Unk7F01A118();
         break;
     case 0xA3:
         m_iUnk860 = 0;
@@ -821,7 +821,7 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                     m_iUnk45C++;
                     m_fUnk464 = 0.2f;
                     FireStraightShot();
-                    TUnk7F0F5E48Object *pSettings = g_pUnk80195B1C->m_pUnkC;
+                    AWalkerData *pSettings = g_pUnk80195B1C->m_pUnkC;
                     if (pSettings->m_iUnk104 > 1)
                         m_fUnk864 += pSettings->m_fUnk100 * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iUnk104 - 1);
                 }
@@ -858,7 +858,7 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                     m_fUnk464 = 0.4f;
                     FireArcShot();
                     m_iUnk45C++;
-                    TUnk7F0F5E48Object *pSettings = g_pUnk80195B1C->m_pUnkC;
+                    AWalkerData *pSettings = g_pUnk80195B1C->m_pUnkC;
                     if (pSettings->m_iUnk10C > 1)
                         m_fUnk864 += pSettings->m_fUnk108 * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iUnk10C - 1);
                 }

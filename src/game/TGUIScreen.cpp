@@ -223,7 +223,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     if (pWidget == pOldFocus)
         return;
 
-    static TUnk8012DFF4<TGUIWidget *, 32> s_oFocusPath;
+    static TCountedStack<TGUIWidget *, 32> s_oFocusPath;
     TGUIWidget *pCommonAncestor;
     TGUIWidget *pLoop;
     if (m_pFocusedWidget) {

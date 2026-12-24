@@ -9,9 +9,9 @@
 #include "game/APropGoddard.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/TUnk80195F00.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8Static.h"
@@ -38,7 +38,7 @@ APropGoddard::APropGoddard()
     SetVisible(1);
 
     m_strUnk8 = "Goddard";
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 }
 
 APropGoddard::~APropGoddard()
@@ -88,7 +88,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 4:
         if (m_fTimer18C > 0.0f)
             break;
-        TUnk80195958::ms_pSingleton->m_iUnk98--;
+        AWorldStateView::ms_pSingleton->m_iUnk98--;
         SetGoddardState(5);
         break;
     case 1:
@@ -127,7 +127,7 @@ void APropGoddard::SetGoddardState(TINT a_iState)
         m_fTimer18C = 0.2f;
         break;
     case 3:
-        TUnk80195958::ms_pSingleton->m_iUnk98++;
+        AWorldStateView::ms_pSingleton->m_iUnk98++;
         m_pAnimD0->PlayAnimation(m_apAnimation170[3]->m_oName);
         m_fTimer18C = m_apAnimation170[3]->m_fUnk28;
         break;

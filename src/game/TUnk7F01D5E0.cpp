@@ -20,7 +20,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight)
     : AHudElement(2), m_pElement(TNULL)
 {
-    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk00;
     T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
     AHudLivesCounter *pElement = new AHudLivesCounter();
     m_pElement = pElement;
@@ -55,7 +55,7 @@ void TUnk7F01D5E0::OnDetach()
 
 TBOOL TUnk7F01D5E0::Show()
 {
-    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01D5E0::Unk7F01D908, 0);
+    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01D5E0::Unk7F01D908, 0);
     m_pElement->m_uiFlags |= 1;
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;

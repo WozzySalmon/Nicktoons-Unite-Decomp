@@ -19,7 +19,7 @@ AShieldPopper::AShieldPopper(void *a_pOwner)
     : AShield(lbl_80197030, "fx_vladshieldglow", a_pOwner, 1.4f)
 {
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new TUnk7F1F4810();
+        m_apUnk150[i] = new APopperShieldEffect();
     m_iUnk170 = 0xA0;
 }
 

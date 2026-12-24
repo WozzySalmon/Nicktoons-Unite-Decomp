@@ -7,7 +7,7 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AHudData.h"
 #include "game/AMusicManager.h"
 #include "game/T2GUIElement.h"
@@ -23,7 +23,7 @@ AMainMenuScreen::AMainMenuScreen(AFrontEndMainMenuState *a_pState, TINT a_iNumIt
     if (a_iNumItems != 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -56,7 +56,7 @@ void AMainMenuScreen::RebuildMenu(TINT a_iNumItems)
 
     TFLOAT fWidth, fHeight;
     const TFLOAT fScale = 1.0f;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
 
     m_pMenu = new AGUIMenu(a_iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
     m_pMenu->SetMargins(0.9f, fScale);
@@ -78,7 +78,7 @@ TBOOL AMainMenuScreen::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 void AMainMenuScreen::Open()
 {
     if (m_pMenu->m_pUnk38 != TNULL) {
-        TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
+        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
         m_pMenu->m_pUnk38->SetColourB((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
                                      (TINT)(pColours->m_afUnk2C[1] * 255.0f) << 16 |
                                      (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
@@ -86,20 +86,20 @@ void AMainMenuScreen::Open()
 
     T2GUIElement *pBar = m_pMenu->m_pUnk2C;
     if (pBar != TNULL) {
-        TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
+        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
         pBar->m_iUnk3C = (TINT)(pColours->m_afUnk38[0] * 255.0f) << 24 |
                          (TINT)(pColours->m_afUnk38[1] * 255.0f) << 16 |
                          (TINT)(pColours->m_afUnk38[2] * 255.0f) << 8 | 0xFF;
     }
 
     if (HasScrollText()) {
-        TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
+        AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         AButtonHintTexts oData;
         AButtonHintTexts *pData = &oData;
         GetMenuText(m_iUnk10, pData);
         AButtonHintTexts oCopy = *pData;
         m_pMenu->SetScrollText(&oCopy);
-        TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
+        AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
     }
 }
 

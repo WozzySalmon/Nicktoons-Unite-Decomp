@@ -20,7 +20,7 @@
 #include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACharCollisionHits.h"
 #include "game/ACollisionManager2.h"
 
@@ -60,7 +60,7 @@ extern TFLOAT g_fUnk801973AC __asm__("lbl_801973AC");
 // AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable lbl_8005BEA0, a function-local
 // static): slot 7 ignores everything but the entities whose slot 54
 // returns 0.
-class AGndMotorEntityFilter : public TUnk7F1808E0Base {
+class AGndMotorEntityFilter : public ACollisionFunctor {
 public:
     virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
 };
@@ -68,7 +68,7 @@ public:
 // Slot 14's collision callback (vtable lbl_8005BE58): its four polygon
 // filters reject the polygons that are too steep to stand on, and it keeps
 // the group hit.
-class AGndMotorGroundFilter : public TUnk7F1808E0Base {
+class AGndMotorGroundFilter : public ACollisionFunctor {
 public:
     AGndMotorGroundFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
@@ -425,7 +425,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
         // The hits are read through a pointer to the first one: the
         // original adds the index offset to it (offset first), where
         // oHits[i] adds it to a copy of the array's address.
-        TUnkRecord *pHits = &oHits[0];
+        ACharCollisionHit *pHits = &oHits[0];
         for (TINT i = 0; i < oHits.GetCount(); i++) {
             if ((TUINT)(pHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
                 TObject &rObject = *pHits[i].m_pHit->m_pUnk34;

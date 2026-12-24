@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropAnimated.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 
 class AEntityParams;
@@ -36,7 +36,7 @@ public:
 
     TFLOAT m_fUnk170;            // 0x170: accumulated animation time
     TINT m_iUnk174;              // 0x174: the ghost variant (1)
-    TUnk7F1F6E64 m_oUnk178;      // 0x178..0x18B: the portal's effect state
+    ALinearPair m_oUnk178;      // 0x178..0x18B: the portal's effect state
     TRef<AModelInstance> m_refUnk18C; // 0x18C: counted "fx_portal_02" model
     TFLOAT m_fUnk190;            // 0x190: the current state's time
     TINT m_iUnk194;              // 0x194: the animation state

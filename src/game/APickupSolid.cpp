@@ -9,14 +9,14 @@
 #include "toshi/TMath.h"
 #include "game/APickupSolid.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk800A6170.h"
+#include "game/ARibbonParticlesView.h"
 
-inline const TCHAR *TUnk800A6170::UnkStripped1() { return "ribbon_particles"; }
-inline const TCHAR *TUnk800A6170::UnkStripped2() { return "interp_ribbon_particles"; }
+inline const TCHAR *ARibbonParticlesView::UnkStripped1() { return "ribbon_particles"; }
+inline const TCHAR *ARibbonParticlesView::UnkStripped2() { return "interp_ribbon_particles"; }
 
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 
 TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
 
@@ -30,7 +30,7 @@ APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUn
     , m_fUnk194(0.0f)
     , m_iUnk198(5)
 {
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.5f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.5f);
 }
 
 void APickupSolid::Activate()
@@ -147,7 +147,7 @@ void APickupSolid::UpdateTrail()
 
 void APickupSolid::CreateTrail()
 {
-    TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)AParticleManager::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
+    ARibbonParticlesEffectView *pEffect = (ARibbonParticlesEffectView *)AParticleManager::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
     if (pEffect == TNULL)
         return;
 

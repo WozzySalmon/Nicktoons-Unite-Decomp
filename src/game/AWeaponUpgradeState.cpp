@@ -24,7 +24,7 @@ AWeaponUpgradeState::AWeaponUpgradeState()
     if (bCreated == TTRUE)
         APlayerManager::ms_pSingleton->ReleaseAllButtons();
 
-    TUnk801956AC *pInput = TUnk801956AC::ms_pSingleton;
+    AInputMapManagerView *pInput = AInputMapManagerView::ms_pSingleton;
     void *pMap;
     {
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap");
@@ -65,7 +65,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 void AWeaponUpgradeState::OnInsertion()
 {
     AGameState::OnInsertion();
-    TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
 
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
@@ -80,22 +80,22 @@ void AWeaponUpgradeState::OnInsertion()
 
     m_pUnk60 = new TUnk7F1D06E4(this);
 
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
 
-    m_iUnk74 = (TINT)TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags;
-    TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(0);
+    m_iUnk74 = (TINT)AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags;
+    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(0);
 
     AMusicManager::ms_pSingleton->m_iUnk44 = 0;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 1);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 1);
 
-    if (TUnk80195678::IsSingletonCreated())
-        TUnk80195678::ms_pSingleton->m_iUnk14 = 1;
+    if (AAnimatableObjectManagerView::IsSingletonCreated())
+        AAnimatableObjectManagerView::ms_pSingleton->m_iUnk14 = 1;
 
-    TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
     AWeaponManager::ms_pSingleton->SaveState();
 
     ATokenManager::ms_pSingleton->m_aiNew = ATokenManager::ms_pSingleton->m_aiOld;
@@ -121,21 +121,21 @@ void AWeaponUpgradeState::OnRemoval()
         m_pUnk60 = TNULL;
     }
 
-    TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk74);
+    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk74);
 
     AMusicManager::ms_pSingleton->m_iUnk44 = 1;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 0);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
 
-    if (TUnk80195678::IsSingletonCreated())
-        TUnk80195678::ms_pSingleton->m_iUnk14 = 0;
+    if (AAnimatableObjectManagerView::IsSingletonCreated())
+        AAnimatableObjectManagerView::ms_pSingleton->m_iUnk14 = 0;
 
     AGameState::OnRemoval();
 }
 
 void AWeaponUpgradeState::OnActivate()
 {
-    TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
+    AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
     AGameState::OnActivate();
     g_oTheApp.SetUnk74(0);
 }
@@ -155,8 +155,8 @@ void AWeaponUpgradeState::ShowUpgradePage()
     m_pUnk60 = new AUpgradeListsPanel(this);
 
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
@@ -173,8 +173,8 @@ void AWeaponUpgradeState::ShowUndoQuestion()
     m_pUnk60 = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
     m_pUnk60->Layout();
     m_iUnk70 = 0;
@@ -190,8 +190,8 @@ void AWeaponUpgradeState::ShowKeepQuestion()
     m_pUnk60 = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
     m_pUnk60->Layout();
     m_iUnk70 = 1;
@@ -207,8 +207,8 @@ void AWeaponUpgradeState::ShowSavingPage()
     m_pUnk60 = new TUnk7F1D0704(this);
 
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
@@ -224,8 +224,8 @@ void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
     m_pUnk60 = new AUpgradeSavePanel(this, a_iUnk);
 
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;

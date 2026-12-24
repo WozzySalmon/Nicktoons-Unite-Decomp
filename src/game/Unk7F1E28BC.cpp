@@ -50,7 +50,7 @@ void AShrinkRayEffect::Update(TFLOAT a_fDeltaTime)
         break;
     }
     for (TINT i = 0; i < 4; i++) {
-        TUnk7F1DE9D0 &rBeam = m_aoBeams[i].m_oBeam;
+        ALineEffect &rBeam = m_aoBeams[i].m_oBeam;
         TBOOL bActive = rBeam.m_iUnk78 != 0;
         if (bActive == TTRUE) {
             rBeam.m_vUnk40 = GetBeamStart(i);
@@ -122,7 +122,7 @@ TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
                 TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk30;
                 if (fDistanceSq <= fRadius * fRadius) {
                     iPlayers &= ~(1 << k);
-                    TUnk7F1E30B4 *pBeam = &m_aoBeams[m_iCount];
+                    AShrinkRayBeam *pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_iUnkA0 = aoCandidates[e].m_iIndex;
                     pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_pUnkA4 = pPlayer;
@@ -148,27 +148,27 @@ void AShrinkRayEffect::ClearBeams()
 
 TVector4 AShrinkRayEffect::GetBeamEnd(TINT a_iBeam)
 {
-    TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
+    AShrinkRayBeam *pBeam = &m_aoBeams[a_iBeam];
     if (pBeam->m_iUnkA0 == -1)
         return m_vTarget;
-    TUnk7F1E30B4 *pFrom = &m_aoBeams[pBeam->m_iUnkA0];
+    AShrinkRayBeam *pFrom = &m_aoBeams[pBeam->m_iUnkA0];
     ANTWorldEntity *pEntity = pFrom->m_pUnkA4;
     TVector4 vPosition = pEntity->m_vTranslation;
     vPosition.y -= pEntity->GetHalfSize()->y * 0.5f;
-    TUnk7F1E30B4 *pTo = &m_aoBeams[pBeam->m_iUnkA0];
+    AShrinkRayBeam *pTo = &m_aoBeams[pBeam->m_iUnkA0];
     return pTo->m_pUnkA4->m_vTranslation;
 }
 
 TVector4 AShrinkRayEffect::GetBeamStart(TINT a_iBeam)
 {
-    TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
+    AShrinkRayBeam *pBeam = &m_aoBeams[a_iBeam];
     ANTWorldEntity *pEntity = pBeam->m_pUnkA4;
     TVector4 vPosition = pEntity->m_vTranslation;
     vPosition.y -= pEntity->GetHalfSize()->y * 0.5f;
     return vPosition;
 }
 
-TUnk7F1E30B4::TUnk7F1E30B4()
+AShrinkRayBeam::AShrinkRayBeam()
 {
     TString8 oName1("fx_shrinkray", 0);
     TString8 oName2("fx_shrinkrayadd", 0);

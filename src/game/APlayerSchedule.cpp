@@ -12,7 +12,7 @@
 #include "game/ARandom.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk7F0B475CList.h"
+#include "game/ASeeSawPartnerList.h"
 #include "game/TUnk7F2913C4.h"
 #include "game/ANTCharEntity.h"
 #include "game/AConsoleVar.h"
@@ -70,7 +70,7 @@ const AAITask s_aAPlayerScheduleChainedStruggleTasks[1] = {{0x15, 1.5f}};
 const AAITask s_aAPlayerScheduleShieldTasks[1] = {{0x17, 1.0f}};
 
 template <class T, TINT N>
-void TUnk7F0B475CList<T, N>::Add(const T &a_rItem)
+void ASeeSawPartnerList<T, N>::Add(const T &a_rItem)
 {
     TINT iCount = ++m_iCount;
     if (iCount <= N)
@@ -78,10 +78,10 @@ void TUnk7F0B475CList<T, N>::Add(const T &a_rItem)
 }
 
 template <class T, TINT N>
-TINT TUnk7F0B475CList<T, N>::Count() const { return m_iCount + 1; }
+TINT ASeeSawPartnerList<T, N>::Count() const { return m_iCount + 1; }
 
 template <class T, TINT N>
-T *TUnk7F0B475CList<T, N>::Get(TINT a_iIndex) { return &m_aItems[a_iIndex]; }
+T *ASeeSawPartnerList<T, N>::Get(TINT a_iIndex) { return &m_aItems[a_iIndex]; }
 
 TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass,
                                   APlayerSchedule::CreateTObject,
@@ -491,7 +491,7 @@ TBOOL APlayerSchedule::FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_p
     TVector4 vForward;
     TVector4 vTest;
     TBOOL bFound = TFALSE;
-    TUnk7F0B475CList<ANTWorldEntity *, 4> oItems;
+    ASeeSawPartnerList<ANTWorldEntity *, 4> oItems;
     APlayerManager *pGame = APlayerManager::ms_pSingleton;
     oItems.m_iCount = -1;
     for (TINT iPlayer = 0; iPlayer < 4; iPlayer++) {

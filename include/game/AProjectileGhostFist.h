@@ -6,7 +6,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
-#include "game/TUnk800A6170.h"
+#include "game/ARibbonParticlesView.h"
 #include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
@@ -47,7 +47,7 @@ public:
     TUINT8 m_aUnkA4[0xC];         // 0xA4
     TVector4 m_vUnkB0;            // 0xB0
     TVector4 m_vUnkC0;            // 0xC0
-    TUnk800A6170Effect *m_pUnkD0; // 0xD0: the ribbon effect
+    ARibbonParticlesEffectView *m_pUnkD0; // 0xD0: the ribbon effect
     AParticleEmitter *m_pUnkD4;    // 0xD4: the particle effect
     TINT m_iUnkD8;                // 0xD8
     TFLOAT m_fUnkDC;              // 0xDC

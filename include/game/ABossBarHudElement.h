@@ -12,9 +12,9 @@ class AGUIPicture;
 
 // The rectangle the bar sits in (16 bytes): TGUIRectangle's fields, but the
 // original copies it as a plain structure.
-struct TUnk7F016E88Rect {
-    TUnk7F016E88Rect() {}
-    TUnk7F016E88Rect(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight)
+struct ABossBarRect {
+    ABossBarRect() {}
+    ABossBarRect(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight)
         : m_iX(a_iX), m_iY(a_iY), m_iWidth(a_iWidth), m_iHeight(a_iHeight)
     {
     }
@@ -50,12 +50,12 @@ public:
     virtual void ShowElement(TINT a_iUnk);
     // Slot 13 is the parent's IsElementShown.
     // Slot 14: the parent's record setter, by value.
-    virtual void SetRecord(TUnk24 a_oRecord);
+    virtual void SetRecord(AHudRecord a_oRecord);
     // Slots 15 and 16 set the colour index of the bar and the background.
     virtual void SetBarColour(TINT a_iColour);
     virtual void SetBackgroundColour(TINT a_iColour);
     // Slot 17 sets the rectangle the bar sits in.
-    virtual void SetBarRect(const TUnk7F016E88Rect &a_rRect);
+    virtual void SetBarRect(const ABossBarRect &a_rRect);
 
     // The old name of slot 12 (AFriendEntity calls it).
     void Unk7F017438(TINT a_iUnk) TSTRIPPED;
@@ -73,7 +73,7 @@ public:
     TFLOAT m_fUnk9C;             // 0x9C
     TFLOAT m_fUnkA0;             // 0xA0
     TINT m_iUnkA4;               // 0xA4: not used here
-    TUnk7F016E88Rect m_oRectA8;     // 0xA8
+    ABossBarRect m_oRectA8;     // 0xA8
 };
 
 inline void ABossBarHudElement::Unk7F017438(TINT a_iUnk) { ShowElement(a_iUnk); }
@@ -81,12 +81,12 @@ inline void ABossBarHudElement::Unk7F017438(TINT a_iUnk) { ShowElement(a_iUnk); 
 // The child walk-bars' constructors pass the record and the rectangle through
 // by-value copies, as if through inline setters (game/AFloatHudElement.cpp,
 // game/ACamera.cpp).
-inline void SetRecord(ABossBarHudElement *a_pBar, TUnk24 a_oRecord)
+inline void SetRecord(ABossBarHudElement *a_pBar, AHudRecord a_oRecord)
 {
     a_pBar->SetHudRecord(a_oRecord);
 }
 
-inline void SetRect(ABossBarHudElement *a_pBar, TUnk7F016E88Rect a_oRect)
+inline void SetRect(ABossBarHudElement *a_pBar, ABossBarRect a_oRect)
 {
     a_pBar->m_oRectA8 = a_oRect;
 }

@@ -21,7 +21,7 @@ class TModel;
 struct TModelLOD;
 
 // The "Header" symbol of a model's TRB: its levels of detail.
-struct TUnk7F0605D0Lod {
+struct AModelFileHeader {
     TUINT32 m_uiNumMeshes;   // 0x0: the meshes that are skinned (or all of them)
     TUINT32 m_uiNumMeshes2;  // 0x4: the meshes added to the count
     TUINT8 m_aUnk08[2];      // 0x8
@@ -33,7 +33,7 @@ struct TUnk7F0605D0Lod {
 struct TUnk7F0605D0Header {
     TUINT32 m_uiNumLODs;     // 0x0
     TFLOAT m_fUnk04;         // 0x4
-    TUnk7F0605D0Lod *m_pLODs; // 0x8
+    AModelFileHeader *m_pLODs; // 0x8
 };
 
 // The "Materials" symbol: a header of four words and then the material
@@ -83,16 +83,16 @@ public:
     static void AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser);
     static TBOOL AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel);
     TBOOL LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser);
-    static void Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo, void *a_pUser);
+    static void Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo, void *a_pUser);
     static void CreateMaterials();
     static void CreateSkinMaterial();
     static void DestroyTextures();
     TBOOL LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel);
     // The meshes of one level of detail: a skin, a world and an effect
     // version (their model type is 0, 2 and 7).
-    static void LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo);
-    static void LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo);
-    static void LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo);
+    static void LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo);
+    static void LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo);
+    static void LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo);
 
     // GetMaterial is OpenToshi's name; the outer function also asks for the
     // two named texture variants, so it keeps its address name.

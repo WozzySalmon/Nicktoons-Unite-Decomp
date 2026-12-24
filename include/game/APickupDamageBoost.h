@@ -3,7 +3,7 @@
 
 #include "game/APickupSmall.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F149AF8.h"
+#include "game/ADamageBoostEffect.h"
 #include "toshi/TMatrix44.h"
 
 // A small damage-boost pickup (0x420 bytes, 16-byte aligned): an APickupSmall
@@ -30,7 +30,7 @@ public:
     virtual void Deactivate(); // slot 78
     virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
 
-    TUnk7F149AF8 m_aUnk250[3]; // 0x250..0x3CF: three 0x80-byte helpers
+    ADamageBoostEffect m_aUnk250[3]; // 0x250..0x3CF: three 0x80-byte helpers
     TMatrix44 m_mUnk3D0;           // 0x3D0 (translation row at 0x400)
     AParticleSystemGeneric *m_pUnk410;   // 0x410
     TUINT8 m_aUnk414[0xC];         // 0x414..0x41F

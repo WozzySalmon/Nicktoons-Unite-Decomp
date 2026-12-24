@@ -20,7 +20,7 @@
 #include "game/TUnk7F063540.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195B70.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AExplosionManager.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_80196F44;
@@ -276,7 +276,7 @@ void AProjectilePopperMine::Finish()
 
     AParticleManager::ms_pSingleton->StartEffect(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
-    TUnk80195DB8 *pExplosions = TUnk80195DB8::ms_pSingleton;
+    AExplosionManager *pExplosions = AExplosionManager::ms_pSingleton;
     pExplosions->StartExplosion(
         m_vUnk10, lbl_801971C0, lbl_801971BC, TString8("fx_ddaytrooperexplosion"),
         TString8("fx_ddaytrooperexplosionadd"), -1,

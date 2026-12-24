@@ -3,7 +3,7 @@
 
 #include "game/AModelInstance.h"
 #include "game/ASyndicateGrunt.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 #include "toshi/TRef.h"
 
 // ASyndicateGruntW (0x440 bytes) is registered in game/ASyndicateGruntW.cpp. Its

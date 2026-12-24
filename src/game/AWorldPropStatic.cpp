@@ -64,7 +64,7 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
     ACollisionModelSet *pSet = pMesh->m_pUnk2C->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (TUnk7F0674F8 *)pMesh->m_pUnk2C->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)pMesh->m_pUnk2C->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
         m_pUnk20->m_vUnk20 = oVec;

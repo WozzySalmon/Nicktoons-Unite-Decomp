@@ -10,8 +10,8 @@
 
 class TString8;
 class TVector4;
-class TUnk7F05BBAC;
-class TUnk7F2A7624;
+class TSkeletonView;
+class TModelSceneObjectView;
 class AModel; // the model cache that made the instance
 class TSkeletonInstance;
 
@@ -24,7 +24,7 @@ class TSkeletonInstance;
 // there with no offset (the constructor stores it at 0xB8).
 class AModelInstance : public TRefCounted {
 public:
-    AModelInstance(AModel *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk);
+    AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk);
     virtual ~AModelInstance();
 
     // What TRef<AModelInstance> calls when the count reaches 0.
@@ -33,7 +33,7 @@ public:
     // OpenBarnyard's; inlined everywhere.
     class TModelSceneObject *GetSceneObject() const TSTRIPPED;
 
-    TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
+    TModelSceneObjectView *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
     // 0x14: flag bits. A signed byte: clearing a bit (`&= ~8`) then gives the
     // original's `rlwinm` (an unsigned byte gives `andi.`).
@@ -115,7 +115,7 @@ public:
     // Sets the owner's transform from a matrix built with a_rMatrix.
     // fn_7F05BBAC reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
-    TUnk7F05BBAC *GetSkeleton();
+    TSkeletonView *GetSkeleton();
     // The model's name (Toshi's name for the object at model+0x20).
     TString8 *GetModelName();
     // Registers a callback and its argument on the model.

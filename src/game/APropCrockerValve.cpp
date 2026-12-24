@@ -11,7 +11,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AExplosionManager.h"
 #include "game/APlayerEntity.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
@@ -138,7 +138,7 @@ void APropCrockerValve::OnIceCubeBroken()
         return;
     }
 
-    TUnk80195DB8 *pMgr = TUnk80195DB8::ms_pSingleton;
+    AExplosionManager *pMgr = AExplosionManager::ms_pSingleton;
     TVector4 vUnk = GetCentre();
     {
         TString8 strExplosion("fx_ddaytrooperexplosion");

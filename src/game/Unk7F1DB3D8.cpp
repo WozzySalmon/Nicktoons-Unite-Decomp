@@ -52,7 +52,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-static inline TBOOL HitIsCharacter(TUnk7F063540WaterBombResult *a_pHit)
+static inline TBOOL HitIsCharacter(ACollisionHitView *a_pHit)
 {
     if (a_pHit == TNULL)
         return 0;
@@ -124,7 +124,7 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
         pFilter = m_pOwner->m_pUnk20;
     // DEADLOCAL: 16 bytes of the original's frame that no instruction touches;
     // the function matches only with an unused local here. The type and name
-    // are guesses, from TUnk7F1DC898Beam::Update, which declares and
+    // are guesses, from ABeamEffect::Update, which declares and
     // uses this vector in the same place.
     TVector4 vHitPosition;
     ACollisionHitList oHits;
@@ -205,7 +205,7 @@ void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         TVector4 vDirection = a_rVec - m_vUnk40;
         vDirection.Multiply(1.0f / vDirection.Magnitude());
         m_oEffect.SetDirection(vDirection);
-        m_oEffect.TUnk7F1DB0E0::Update(a_fDeltaTime);
+        m_oEffect.APulsingTwinEffect::Update(a_fDeltaTime);
         break;
     }
     default: {
@@ -240,13 +240,13 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
     if (m_pOwner != TNULL)
         pFilter = m_pOwner->m_pUnk20;
     ACollisionHitList oHits;
-    TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionHitView *pHitA = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    TUnk7F063540WaterBombResult *pHitB = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionHitView *pHitB = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         vLeft, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    TUnk7F063540WaterBombResult *pHitC = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionHitView *pHitC = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         vRight, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
 
     if (pHitA != TNULL) {
@@ -303,7 +303,7 @@ void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTi
     }
     TFLOAT fMin = 0.0001f;
     TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
-    TUnk7F1F6E64 *pValue = m_aoValues;
+    ALinearPair *pValue = m_aoValues;
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetUnk20(vScale);
         m_aoModels[i]->SetBillboardUp(vDirection);

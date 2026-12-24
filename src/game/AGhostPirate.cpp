@@ -18,12 +18,12 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AProjectileGhostRageVortex.h"
 #include "game/AShield.h"
 #include "game/ATriggerCounter.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195B34.h"
+#include "game/AGhostPirateData.h"
 #include "game/AProjectileManager.h"
 #include "game/ACameraCollisionEdge.h"
 
@@ -74,7 +74,7 @@ AGhostPirate::AGhostPirate()
     m_iUnk414 = 1;
     m_fUnk424 = 0.4f;
 
-    TINT iTuning = TUnk80195B34::ms_pSingleton->m_iUnk00;
+    TINT iTuning = AGhostPirateData::ms_pSingleton->m_iUnk00;
     pChar->m_iUnk180 = iTuning;
     m_iUnk17C = iTuning;
 
@@ -189,21 +189,21 @@ void AGhostPirate::MeleeSwing()
     m_iUnk4A0 = 0;
 
     TBOOL bHit = MeleeAttack(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
-                             TUnk80195B34::ms_pSingleton->m_fUnk08, Unk7F312390(DegreesToRadians(180.0f)),
+                             AGhostPirateData::ms_pSingleton->m_fUnk08, Unk7F312390(DegreesToRadians(180.0f)),
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
         if (m_iUnk4A0 != 0)
             ((AGhostPirateBehaviour *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pBehaviour)->SwitchEnemy();
 
         if (m_vUnk490.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
-            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetVelocity(TVector4::VEC_ZERO);
+            ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetVelocity(TVector4::VEC_ZERO);
             TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetTranslation() - m_vUnk490;
             vDelta.NormaliseXZ();
-            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
-                ->Push(vDelta * TUnk80195B34::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);
+            ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
+                ->Push(vDelta * AGhostPirateData::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);
             TVector2 vScale(0.2f, 0.2f);
-            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetStick(vScale, 0.7f);
-            TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
+            ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetStick(vScale, 0.7f);
+            AZombieMotorView *pMotor = (AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
             pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         }
     }
@@ -389,7 +389,7 @@ void AGhostPirate::SetStunned(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
     if (a_iUnk != 0) {
-        m_fUnk474 = TUnk80195B34::ms_pSingleton->m_fUnk0C;
+        m_fUnk474 = AGhostPirateData::ms_pSingleton->m_fUnk0C;
         ((AEnemy *)this)->SetStunEffect(1);
         return;
     }
@@ -429,7 +429,7 @@ inline TINT AGhostPirate::CanBeControlled() { return 0; }
 inline void AGhostPirate::StartHitCooldown()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    pChar->m_fUnk178 = TUnk80195B34::ms_pSingleton->m_fUnk4;
+    pChar->m_fUnk178 = AGhostPirateData::ms_pSingleton->m_fUnk4;
 }
 
 // A stripped function's constant (-1.0) after SetStunned's.

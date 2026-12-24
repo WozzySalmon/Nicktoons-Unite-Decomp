@@ -1,5 +1,5 @@
 #include <new>
-#include "game/TUnk7F16DD94.h"
+#include "game/AAxisFrame.h"
 #include "toshi/TMath.h"
 
 
@@ -9,9 +9,9 @@ extern const TFLOAT lbl_801984D0; // 2 PI
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
 
 // The frames round x (pitch) and y (yaw).
-static TUnk7F16DD94 s_aFrames[2] = {
-    TUnk7F16DD94(TVector4(1.0f, 0.0f, 0.0f, 1.0f)),
-    TUnk7F16DD94(TVector4(0.0f, 1.0f, 0.0f, 1.0f)),
+static AAxisFrame s_aFrames[2] = {
+    AAxisFrame(TVector4(1.0f, 0.0f, 0.0f, 1.0f)),
+    AAxisFrame(TVector4(0.0f, 1.0f, 0.0f, 1.0f)),
 };
 
 void GetPitchAndYaw(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirection,
@@ -70,7 +70,7 @@ void SteerTo(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
         a_rVelocity.y = 0.0f;
 }
 
-TUnk7F16DD94::TUnk7F16DD94(const TVector4 &a_rAxis)
+AAxisFrame::AAxisFrame(const TVector4 &a_rAxis)
 {
     TVector4 vAxis = a_rAxis;
     vAxis.Normalise();
@@ -97,13 +97,13 @@ TUnk7F16DD94::TUnk7F16DD94(const TVector4 &a_rAxis)
     SetOrigin(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
-TFLOAT TUnk7F16DD94::GetAngle(const TVector4 &a_rVec) const
+TFLOAT AAxisFrame::GetAngle(const TVector4 &a_rVec) const
 {
     TFLOAT fX = m_vSide.DotProduct3(a_rVec);
     return Unk7F3115AC(m_vUp.DotProduct3(a_rVec), fX);
 }
 
-void TUnk7F16DD94::Rotate(TFLOAT a_fAngle, TVector4 &a_rVec) const
+void AAxisFrame::Rotate(TFLOAT a_fAngle, TVector4 &a_rVec) const
 {
     TVector4 vAxis = m_vAxis;
     vAxis.w = 1.0f;

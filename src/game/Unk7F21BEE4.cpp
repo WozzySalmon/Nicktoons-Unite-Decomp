@@ -10,7 +10,7 @@ void AParticleQuadBatch::Begin(ASysMesh *a_pMesh, TMaterial *a_pMaterial)
     TUINT8 **apStreams = m_oLockBuffer.VertexLock.apStreams;
     m_uiNumVertices = 0;
     m_uiNumIndices = 0;
-    m_pIndices = (TUnk7F221854Index *)m_oLockBuffer.IndexLock.pBuffer;
+    m_pIndices = (AParticleQuadIndex *)m_oLockBuffer.IndexLock.pBuffer;
     m_pPositions = (TVector3 *)apStreams[0];
     m_pColours = (TUINT *)apStreams[1];
     m_pUVs = (TVector2 *)apStreams[2];

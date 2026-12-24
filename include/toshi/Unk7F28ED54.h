@@ -8,10 +8,10 @@
 // (TMath::HermitePosition, fn_7F29015C, with a basis matrix) are in
 // game/Unk7F28F5D8.cpp. Not in the other Toshi games: the names are made up.
 // The code is in src/toshi/Unk7F28ED54.cpp.
-class TUnk7F28ED54 {
+class ACurve {
 public:
-    TUnk7F28ED54();
-    virtual ~TUnk7F28ED54();
+    ACurve();
+    virtual ~ACurve();
 
     // Sets the four points and works out the length again.
     void Set(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2, const TVector4 &a_rP3);

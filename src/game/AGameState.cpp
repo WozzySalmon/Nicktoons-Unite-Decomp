@@ -20,12 +20,12 @@
 // The classes AGameState uses, named after their constructors or their
 // instance pointers, with only what it uses.
 
-// The input map manager (AApplication.cpp's TUnk801956AC).
-class TUnk801956AC {
+// The input map manager (AApplication.cpp's AInputMapManagerView).
+class AInputMapManagerView {
 public:
     void PushInputMap(void *a_pInputMap) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
     void PopInputMap() __asm__("PopInputMap__16AInputMapManager");
-    static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
+    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
 // The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
@@ -94,9 +94,9 @@ TBOOL AGameState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        TUnk801956AC::ms_pSingleton->PushInputMap(it->m_pInputMap);
+        AInputMapManagerView::ms_pSingleton->PushInputMap(it->m_pInputMap);
         TBOOL bResult = it->ProcessCommand(a_iCommand, a_pInputEvent);
-        TUnk801956AC::ms_pSingleton->PopInputMap();
+        AInputMapManagerView::ms_pSingleton->PopInputMap();
 
         if (bResult == TTRUE)
             return TTRUE;
@@ -240,7 +240,7 @@ void AGameState::OnInsertion()
     m_pRectangle->m_oPicture.m_iUnk3C = 0;
     m_pRectangle->SetEnabled(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);
 
     if (AHudElementManager::IsSingletonCreated()) {
         m_pMessageBox = new AMessageBoxHudElement();

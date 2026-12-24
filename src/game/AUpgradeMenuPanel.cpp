@@ -12,7 +12,7 @@
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALivesManager.h"
@@ -20,9 +20,9 @@
 #include "game/AHudPlayerIconRow.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AHudData.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ACheatManager.h"
 #include "toshi/TMath.h"
 #include "game/AGoddardSaveState.h"
@@ -32,7 +32,7 @@
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
 #include "game/T2GUITextureSection.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AVibratorManager.h"
@@ -190,17 +190,17 @@ TBOOL AUpgradeMenuPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::
 
 void AUpgradeMenuPanel::CreateNameBar()
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     m_pUnk68 = new AGUIFrame(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
     pRoot->AddChildTail(m_pUnk68);
     m_pUnk68->m_iUnk30 = m_pUnk68->m_iUnk2C = 4;
 
     TFLOAT fMaxWidth = 0.0f;
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x14B);
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956CC->GetWidth(wszText, 1.3f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956CC->GetWidth(wszText, 1.3f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pUnk6C = new T2GUITextBox();
-    m_pUnk6C->SetFont(TUnk801956C0::ms_pUnk801956CC, fWidth);
+    m_pUnk6C->SetFont(AMenuFont::ms_pUnk801956CC, fWidth);
     m_pUnk6C->SetText(wszText);
     m_pUnk6C->SetScale(1.3f);
     TFLOAT fTextWidth, fTextHeight;
@@ -208,21 +208,21 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pUnk6C->SetColour(0x0BD87BFF);
     m_pUnk6C->m_iUnk30 = m_pUnk6C->m_iUnk2C = 1;
     m_pUnk68->m_pUnk9C->AddChildTail(m_pUnk6C);
-    TFLOAT fHeight = TUnk801956C0::ms_pUnk801956CC->GetLineHeight() * 1.3f;
+    TFLOAT fHeight = AMenuFont::ms_pUnk801956CC->GetLineHeight() * 1.3f;
     m_oStack.Push((T2GUIElement *const *)&m_pUnk6C);
 
     wszText = T2Locale::ms_pSingleton->GetString(0x14C);
-    fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(wszText, 0.75f);
+    fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(wszText, 0.75f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pUnk70 = new T2GUITextBox();
-    m_pUnk70->SetFont(TUnk801956C0::ms_pUnk801956C4, fWidth);
+    m_pUnk70->SetFont(AMenuFont::ms_pUnk801956C4, fWidth);
     m_pUnk70->SetText(wszText);
     m_pUnk70->SetScale(0.75f);
     m_pUnk70->GetDimensions(fTextWidth, fTextHeight);
     m_pUnk70->SetColour(0x0BD87BFF);
     m_pUnk70->m_iUnk30 = m_pUnk70->m_iUnk2C = 7;
     m_pUnk68->m_pUnk9C->AddChildTail(m_pUnk70);
-    fHeight += TUnk801956C0::ms_pUnk801956C4->GetLineHeight() * 0.75f;
+    fHeight += AMenuFont::ms_pUnk801956C4->GetLineHeight() * 0.75f;
     m_oStack.Push((T2GUIElement *const *)&m_pUnk70);
 
     m_pUnk68->SetDimensions(fMaxWidth * 1.25f, fHeight * 2.3f);
@@ -230,7 +230,7 @@ void AUpgradeMenuPanel::CreateNameBar()
 
 void AUpgradeMenuPanel::CreateFrames()
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fX = 0.0f;
     m_pUnk50 = new AGUIFrame(0x646464FF, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
     pRoot->AddChildTail(m_pUnk50);
@@ -317,7 +317,7 @@ void TUnk7F1D06E4::Layout()
     m_iUnk5C = 4;
     m_ppUnk54 = new T2GUITextBox *[4];
     m_ppUnk58 = new T2GUIElement *[4];
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
     TFLOAT fWidth = 0.0f;
     const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;
@@ -373,7 +373,7 @@ void TUnk7F1D0704::Layout()
     m_iUnk5C = 4;
     m_ppUnk54 = new T2GUITextBox *[4];
     m_ppUnk58 = new T2GUIElement *[4];
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
     TFLOAT fWidth = 0.0f;
     const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;

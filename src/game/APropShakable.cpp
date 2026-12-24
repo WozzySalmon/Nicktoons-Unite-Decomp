@@ -17,7 +17,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0C4380.h"
+#include "game/ASpawnedEnemyView.h"
 #include "game/ARewardPickups.h"
 #include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
@@ -116,7 +116,7 @@ void APropShakable::ProcessParams(AEntityParams *a_pProperties)
 
 void APropShakable::LoadTargets(AEntityParams *a_pProperties)
 {
-    TUnk7F069A64List *pTargets = a_pProperties->GetList();
+    AEntityParamList *pTargets = a_pProperties->GetList();
     if (!pTargets)
         return;
     for (TINT i = 0; i < pTargets->m_iCount; i++) {

@@ -33,7 +33,7 @@ AEnemyTrigger::AEnemyTrigger()
     , m_iUnk118(1)
     , m_iUnk11C(0)
 {
-    TUnk7F0C7D64Pair *pPair = m_aPairs.GetArray();
+    AEnemyTriggerPair *pPair = m_aPairs.GetArray();
     for (TINT i = 0; i < 20; i++) {
         pPair->m_pEnemy = TNULL;
         pPair->m_pWave = TNULL;
@@ -101,7 +101,7 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
         TFLOAT fDenom = (TFLOAT)(double)iCount;
         m_fUnk114 = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
         m_iUnk118 = iCount + 1;
-        TUnk7F0C84BC *pWave = &m_oWaves[m_iUnk11C];
+        AEnemyTriggerEntry *pWave = &m_oWaves[m_iUnk11C];
         TINT iState = pWave->m_iUnk3C;
         if (iState == 0 || iState == 4 || iState == 3 ||
             (iState == 2 && (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104))) {
@@ -147,13 +147,13 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void AEnemyTrigger::SpawnEnemy(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave)
+void AEnemyTrigger::SpawnEnemy(AEnemyTriggerPair *a_pPair, AEnemyTriggerEntry *a_pWave)
 {
     AEnemy *pEnemy = (AEnemy *)AEnemyManager::ms_pSingleton->SpawnEnemy(
         a_pWave->m_iUnk00, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
         a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pUnk40,
         a_pWave->m_ucUnk32, a_pWave->m_pUnk38, 1);
-    TUnk7F0C7D64Pair *pPair = a_pPair;
+    AEnemyTriggerPair *pPair = a_pPair;
     pPair->m_pEnemy = pEnemy;
     if (pPair->m_pWave == TNULL)
         pPair->m_pWave = a_pWave;
@@ -181,7 +181,7 @@ void AEnemyTrigger::RemoveEnemy(AEnemy *a_pEnemy)
 void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     ATriggerUtil::ProcessParams(a_pProperties);
-    TUnk7F069A64List *pList = a_pProperties->GetList();
+    AEntityParamList *pList = a_pProperties->GetList();
     if (pList == TNULL)
         return;
 
@@ -196,7 +196,7 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
         if (pClass == TNULL)
             continue;
 
-        TUnk7F0C84BC oEntry;
+        AEnemyTriggerEntry oEntry;
         oEntry.m_iUnk00 = GetEnemyType(pClass);
         oEntry.m_qUnk20.MatToQuat(*pDesc->m_pMatrix);
         oEntry.m_vUnk10 = *pDesc->m_pVector;

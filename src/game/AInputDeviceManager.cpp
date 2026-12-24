@@ -9,7 +9,7 @@
 #include "game/ACheatManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AVibratorManager.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AWeaponManager.h"
 #include "game/ALivesManager.h"
 #include "game/ATokenManager.h"
@@ -165,7 +165,7 @@ TBOOL AInputDeviceManager::InputCallback(AInputDeviceManager *a_pCaller, void *a
         !pThis->IsActive(pEvent->m_pSource)) {
         return AGameStateController::ms_pSingleton->ProcessInactiveDeviceInput(pEvent);
     }
-    if (TUnk801956D8::ms_pSingleton->Unk7F0365DC(pEvent) != 1)
+    if (AGUISystemView::ms_pSingleton->Unk7F0365DC(pEvent) != 1)
         AGameStateController::ms_pSingleton->Unk7F011E78(pEvent);
     return TTRUE;
 }

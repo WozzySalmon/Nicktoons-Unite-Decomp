@@ -14,17 +14,17 @@ class TKeyframeLibrary;
 // stream jobs that aren't OpenBarnyard's have no counterparts in the
 // available Toshi sources; they are named after their Process functions. Each is a
 // TTRBStreamJob that, once its file is read on the stream thread, queues one
-// or two steps (TUnk7F23F844) to run on the main thread. A step points back
+// or two steps (ASaveLoadJob) to run on the main thread. A step points back
 // at its job. All their destructors are inline: the original emits them at
 // the end of the unit, and a job's destructor inlines its steps' and its
 // bases' (the derived vtable stores are dead and dropped). The jobs declare
 // no destructor: with a declared empty one the register numbers differ.
 
 // A main-thread step: a list node, a flag, then the vtable pointer at 0xC,
-// with one pure virtual. Its vtable is _vt.12TUnk7F23F844 (lbl_800A85C8).
-class TUnk7F23F844 : public T2GenericDList::Node {
+// with one pure virtual. Its vtable is _vt.12ASaveLoadJob (lbl_800A85C8).
+class ASaveLoadJob : public T2GenericDList::Node {
 public:
-    virtual ~TUnk7F23F844() {}
+    virtual ~ASaveLoadJob() {}
     virtual void Process() = 0;
 
     TBOOL m_bUnk8; // 0x8
@@ -56,7 +56,7 @@ public:
 };
 
 // Builds the job's object from its TRB (fn_7F23F294).
-class TUnk7F23F294 : public TUnk7F23F844 {
+class TUnk7F23F294 : public ASaveLoadJob {
 public:
     virtual ~TUnk7F23F294() {}
     virtual void Process();
@@ -73,7 +73,7 @@ public:
 };
 
 // Loads the job's model from its TRB (fn_7F23F340).
-class TUnk7F23F340 : public TUnk7F23F844 {
+class TUnk7F23F340 : public ASaveLoadJob {
 public:
     virtual ~TUnk7F23F340() {}
     virtual void Process();
@@ -91,7 +91,7 @@ public:
 
 // Gives the loaded model to the job's managed model and marks the job done
 // (fn_7F23F3BC).
-class TUnk7F23F3BC : public TUnk7F23F844 {
+class TUnk7F23F3BC : public ASaveLoadJob {
 public:
     virtual ~TUnk7F23F3BC() {}
     virtual void Process();

@@ -115,7 +115,7 @@ When replacing a stub with real source:
   base, not a body statement (a body store comes after the members). A
   4-byte "unknown" member at the base's offset (0x0, or 0x4 after
   `TObject`) is the empty base. Converted so far: ANTEntityManager,
-  AAssetStreaming, AWeaponManager, TUnk7F1FE320, TUnk80195DB8, AAnimatableObjectManager,
+  AAssetStreaming, AWeaponManager, ASpawnRingManager, AExplosionManager, AAnimatableObjectManager,
   APowerupEffectManager, AJoinManager/B8, APowerupData, AWeatherManager, ACrystalPool,
   AToyPool, AInputDeviceManager, ANickToonsWorldState, AInGameHud. Rename the pointer's label to
   `_t10TSingleton1Z<len><Class>.ms_pSingleton` and update every
@@ -318,7 +318,7 @@ the twelve hint inserts of AAbilityPod's constructor.
 
 - A `T2Vector` whose items start at 0x10 instead of 0x4 holds a 16-aligned
   element (one with a `TVector4 __attribute__((aligned(16)))` member). The
-  collision unit's `T2Vector<TUnk7F065644Hit, 100>` (0x12D0 bytes, sorted
+  collision unit's `T2Vector<ASphereHit, 100>` (0x12D0 bytes, sorted
   by a `T2SortedVector`) is one.
 - A unit's out-of-line T2Vector members can be written as explicit
   specialisations (`template <> TINT T2Vector<T, N>::Size() const { ... }`);
@@ -369,7 +369,7 @@ same order, most of them the same code (proof per class in Volcano Island's
 | `ACollisionManager2`, `ACollisionObject`, `ACollisionModel`, `ACollisionModelSet`, `ACollisionModelInstance` | `TUnk801958E8`, `TUnk7F068444`, `TUnk7F064C68`, `TUnk7F067434`, `TUnk7F067DE0` |
 | `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `T2GUIRenderer`, `T2GUITextureSection`, `A2GUIRenderer` | `TUnkGUIElement`, `TUnkGUIElementNode`, `TUnk7F2AE338`, `TUnk7F2AE5C0`, `TUnk7F2AE940`, `TUnk7F2AE894`, `TUnk7F2AECAC`, `TUnk7F038FFC` |
 | `TVibrator` | `TUnk7F2ABEBCEntry` |
-| `ACollisionFunctor` | `TUnk7F1808E0Base` |
+| `ACollisionFunctor` | `ACollisionFunctor` |
 | `ACollisionHitPool`, `ACollisionManager2BoxQuery`, `AFollowPositions`, `ATeleportSearch` | `TUnk7F0628F4`, `TUnk801958E8BoxQuery`, `TUnk7F0A8010`, `TUnk7F0B2034` |
 | `AGUIFrame`, `AGUIFrameStyle`, `ALocationIcon`, `ALocaleEnumMap`, `ADiscErrorScreen` | `TUnk7F21A4EC`, `TUnk7F21A4ECStyle`, `TUnk7F21B410`, `TUnk80195F28`, `TUnk80195F48` |
 | `AMaterialLibrary`, `AMaterialLibraryManagerList`, `ATextureLibraryManager`, `ATPLFile` | `TUnk7F060FA4`, `TUnk7F060BF0`, `TUnk7F05A498`, `TUnk7F24547C` |

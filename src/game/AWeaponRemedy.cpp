@@ -65,7 +65,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     , m_fUnkC8(0.0f)
 {
 
-    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pObj = pManager->FindType(a_pString);
     if (pObj == TNULL) {
         m_pUnkA8 = (AAnimatableObject *)pManager->CreateObjectFromModel(a_pString->GetString(), 0, 0);
@@ -111,7 +111,7 @@ AWeaponRemedy::~AWeaponRemedy()
     }
 
     if (m_pUnkA8 != TNULL) {
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnkA8);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnkA8);
         m_pUnkA8 = TNULL;
     }
 }

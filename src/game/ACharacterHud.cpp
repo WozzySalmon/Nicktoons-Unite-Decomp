@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -76,7 +76,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_iUnk78 = 0;
     m_fUnk7C = 0.0f;
     m_pOwner = a_pOwner;
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
     Unk7F2AC9D8(a_fWidth, a_fHeight);
 
     const TCHAR *szArrow = "SelectArrow";
@@ -127,7 +127,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
 
     TINT iPlayer = a_pOwner->m_iUnk314;
     const TWCHAR *wszName = GetCharacterName(iPlayer);
-    m_pFont = TUnk801956C0::ms_pSingleton;
+    m_pFont = AMenuFont::ms_pSingleton;
     m_pName = new AGUIFadingText();
     m_pName->SetUpText((TINT)m_pFont, wszName, m_pFont->GetWidth(wszName, 1.0f));
     m_pName->SetAttachment(a_iNameAnchor, a_iNamePivot);
@@ -240,7 +240,7 @@ void ACharacterHud::SetFadesRunning(TINT a_iRunning)
 
 void ACharacterHud::SetFadeSpeeds(TFLOAT a_fUnk)
 {
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
     m_pUnk54->SetFaceFadeSpeed(pBlock->m_fUnk118);
     m_pUnk54->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnk11C);
     m_pUnk54->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnk120);

@@ -15,7 +15,7 @@
 #include "game/AGhostBehaviour.h"
 #include "game/AGhostGuard.h"
 #include "game/AGhostPirateSchedule.h"
-#include "game/TUnk7F0DB188Target.h"
+#include "game/APossessionTargetView.h"
 #include "game/TUnk7F0EDF34.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -165,7 +165,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     case 0x47:
         return AEnemySchedule::StartTask(4);
     case 0x48: {
-        TUnk7F0DB188Target *pTarget = (TUnk7F0DB188Target *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124;
+        APossessionTargetView *pTarget = (APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124;
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) {
             if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 0) {
                 if (pTarget->HasUnk2F0())
@@ -193,7 +193,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     case 0x52:
         GetGhost()->SetGhostState(6);
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 1)
-            ((TUnk7F0DB188Target *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->Unk94(GetGhost());
+            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->Unk94(GetGhost());
         return TTRUE;
     case 0x53:
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Push(GetGhost()->m_vUnk450, 0.5f, -15.0f);
@@ -274,7 +274,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         }
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 0 &&
-            ((TUnk7F0DB188Target *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->HasUnk2F0()) {
+            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->HasUnk2F0()) {
             OnTaskFailed(a_iUnk);
             return;
         }

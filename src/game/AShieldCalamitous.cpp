@@ -34,7 +34,7 @@ void AShieldCalamitous::Raise()
     m_pUnk20->m_iUnk38 = 0x80;
     TVector4 v = m_vTranslation;
     v.Add(m_vUnk1B0);
-    TUnk7F1EE708 *pUnk = m_aUnk180;
+    AShieldTurningEffect *pUnk = m_aUnk180;
     TINT i = 3;
     do {
         pUnk->Start(v);
@@ -58,7 +58,7 @@ void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
     v.Add(m_vUnk1B0);
     AShield::SetPosition(v);
     v.y += m_fUnk174 * lbl_80198384;
-    TUnk7F1EE708 *pUnk = m_aUnk180;
+    AShieldTurningEffect *pUnk = m_aUnk180;
     TINT i = 3;
     do {
         pUnk->SetPosition(v);

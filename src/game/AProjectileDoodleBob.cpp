@@ -48,7 +48,7 @@ AProjectileDoodleBob::AProjectileDoodleBob()
 {
     m_oFlagsB4.Clear();
 
-    TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pTable->FindType(&lbl_80196E88);
     if (!pFound) {
         m_pAnim40 = (AAnimatableObject *)pTable->CreateObjectFromModel(lbl_80196E88.GetString(), 0, 0);
@@ -63,7 +63,7 @@ AProjectileDoodleBob::AProjectileDoodleBob()
 AProjectileDoodleBob::~AProjectileDoodleBob()
 {
     if (m_pAnim40) {
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pAnim40);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnim40);
         m_pAnim40 = TNULL;
     }
     if (m_pUnk88) {

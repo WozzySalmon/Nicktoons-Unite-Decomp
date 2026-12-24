@@ -4,7 +4,7 @@
 #include "game/APropSprinkler.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/TUnk7F19D954.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
@@ -24,7 +24,7 @@ APropSprinkler::APropSprinkler()
     pList = TNULL;
     if (pSet) {
         pList = new ACollisionModelInstance();
-        pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
 
@@ -87,10 +87,10 @@ void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
 
 TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<TUnk7F19D954Data *>(a_pData));
+    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventsView *>(a_pData));
 }
 
-TINT APropSprinkler::HandleAnimationEvents(void *a_pUnk, TUnk7F19D954Data *a_pData)
+TINT APropSprinkler::HandleAnimationEvents(void *a_pUnk, AAnimationEventsView *a_pData)
 {
     TINT iCount = a_pData->GetCount();
     for (TINT i = 0; i < iCount; i++) {

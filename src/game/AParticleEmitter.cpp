@@ -94,7 +94,7 @@ AParticleEmitterType::~AParticleEmitterType()
     }
 
     while (!m_oUnkD0.IsEmpty()) {
-        TUnk7F234350 *pEntry = m_oUnkD0.PopBack();
+        ATextureFrame *pEntry = m_oUnkD0.PopBack();
         if (pEntry)
             TFree(pEntry);
     }
@@ -264,7 +264,7 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
             m_oAffectors.PushBack(pAffector);
         } else if (it->m_oName.m_strName.GetPtr() == g_strUV.GetPtr()) {
             PPropertyValueArray *pUV = it->m_oValue.GetArray();
-            TUnk7F234350 *pEntry = new (g_pUnk800E86D0[0]) TUnk7F234350;
+            ATextureFrame *pEntry = new (g_pUnk800E86D0[0]) ATextureFrame;
             pEntry->m_vUV.x = pUV->GetValue(0)->GetFloat();
             pEntry->m_vUV.y = pUV->GetValue(1)->GetFloat();
             pEntry->m_fWidth = pUV->GetValue(2)->GetFloat();
@@ -334,7 +334,7 @@ void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
         it.Value()->Tint(a_uiColour);
 }
 
-TUnk7F2346A0::TUnk7F2346A0()
+AParticleEmitterData::AParticleEmitterData()
     : m_pUnk4(TNULL), m_iUnk8(0), m_iUnk10(1), m_iUnk14(0), m_fUnk78(0.0f), m_fUnk7C(0.0f), m_fUnk80(0.0f),
       m_iUnk84(0), m_iUnk88(0), m_iUnk8C(1), m_iUnkA0(0), m_iUnkC0(0), m_iUnkC4(0), m_iUnkC8(0)
 {
@@ -342,7 +342,7 @@ TUnk7F2346A0::TUnk7F2346A0()
         m_afUnk70[i] = -1.0f;
 }
 
-void TUnk7F2346A0::Reset()
+void AParticleEmitterData::Reset()
 {
     m_pUnk4 = TNULL;
     m_iUnk8 = 0;
@@ -656,13 +656,13 @@ void AParticleEmitter::Render()
             pBatch->m_pColours[iVertex2] = uiColour;
             pBatch->m_pColours[iVertex3] = uiColour;
 
-            TUnk7F234350 oUV;
+            ATextureFrame oUV;
             if (!m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty()) {
                 TINT n = pParticle->m_iUnk60;
-                T2DList<TUnk7F234350>::Iterator itUV = m_pUnkC->m_pUnk4->m_oUnkD0.Begin();
+                T2DList<ATextureFrame>::Iterator itUV = m_pUnkC->m_pUnk4->m_oUnkD0.Begin();
                 for (TINT j = 0; j < n; j++)
                     ++itUV;
-                TUnk7F234350 *pUV = itUV;
+                ATextureFrame *pUV = itUV;
                 oUV = *pUV;
             } else {
                 oUV.m_vUV.Set(0.0f, 0.0f);

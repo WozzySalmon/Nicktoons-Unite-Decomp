@@ -14,12 +14,12 @@
 #include "game/AGndMotorComponent.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AGameplayData.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEntityHash.h"
 #include "game/AExcludeEntityCallback.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/ADizzyStars.h"
 #include "game/AWeaponGhostFist.h"
 #include "toshi/TPString8.h"
@@ -50,7 +50,7 @@ extern TFLOAT lbl_801973D8 __asm__("lbl_801973D8");
 
 extern TINT lbl_801973DC __asm__("lbl_801973DC");
 
-extern void *lbl_800A06E0 __asm__("_vt.12TUnk7F1F69B8");
+extern void *lbl_800A06E0 __asm__("_vt.13AAnimatedPair");
 
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 
@@ -86,7 +86,7 @@ AJackFenton::AJackFenton()
         TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
     ((AAIBehaviour *)m_oComponents.GetBehaviour())->SetPathNode(pJack);
 
-    TUnk80195D40::ms_pSingleton->AddShadow(pEntity, 1.5f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pEntity, 1.5f);
 
     m_aGloves[0] = lbl_801958A0->CreateInstance(TString8("fx_jackfentongloveleft", TNULL));
     m_aGloves[0]->SetVisible(0);

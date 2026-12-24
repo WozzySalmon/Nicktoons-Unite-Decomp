@@ -21,7 +21,7 @@
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F069A64.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TDebug.h"
@@ -35,7 +35,7 @@
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
-#define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
+#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
 extern const TFLOAT lbl_80050090[];

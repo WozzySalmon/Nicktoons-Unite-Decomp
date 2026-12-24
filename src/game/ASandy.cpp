@@ -15,18 +15,18 @@
 #include "game/AMotorComponent.h"
 #include "game/ASandyBehaviourEscort.h"
 #include "game/ASanyEscortSchedule.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AEntityParams.h"
 #include "game/AHudElementManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk80195958.h"
+#include "game/AShadowManagerView.h"
+#include "game/AWorldStateView.h"
 #include "game/AAINetwork.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AGameplayData.h"
 #include "game/AHudData.h"
-#include "game/TUnk7F01D9B8.h"
+#include "game/ASandyHudBar.h"
 #include "game/ADizzyStars.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALocationIcon.h"
@@ -91,16 +91,16 @@ ASandy::ASandy(const TCHAR *a_szName)
     m_fUnk80 = 0.4f;
     SetHalfSize(TVector4(0.25f, 0.6f, 0.25f, 1.0f));
     SetVisible(1);
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_fUnk15C = 2.5f;
     m_fUnk158 = 1.2f;
 
     m_iUnk17C = m_iUnk180 = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk18;
 
-    SetHudElement(new TUnk7F01D9B8(this));
+    SetHudElement(new ASandyHudBar(this));
     m_pHudElement->ShowElement(0);
 
-    TUnk7F01D9B8 *pHud = m_pHudElement;
+    ASandyHudBar *pHud = m_pHudElement;
     TUINT32 uiColour = ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk2C * 255.0f) << 24) |
                        ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk30 * 255.0f) << 16) |
                        ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk34 * 255.0f) << 8) | 0xFF;
@@ -282,7 +282,7 @@ void ASandy::OnDeath()
     if (m_pUnk300->m_iUnk18 == 0)
         m_pUnk300->Start();
     AFriendEntity::OnDeath();
-    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
+    ((ANickToonsWorldState *)AWorldStateView::ms_pSingleton)->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
 }
 
 TBOOL ASandy::IsPlayingFollowMe()

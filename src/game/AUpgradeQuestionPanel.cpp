@@ -31,11 +31,11 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     AddChildTail(m_pUnk58);
 
     m_pUnk5C = new T2GUITextBox();
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     m_pUnk5C->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
     m_pUnk5C->SetText(a_wszText);
     m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk5C);
-    TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pUnk4C->m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pUnk4C->m_pInputMap);
 
     if (m_iUnk50 == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
@@ -61,7 +61,7 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
         m_pUnk5C->SetAttachment(4, 4);
         break;
     }
-    TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
 }
 
 AUpgradeQuestionPanel::~AUpgradeQuestionPanel()

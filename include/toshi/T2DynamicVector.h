@@ -22,7 +22,7 @@ class AJellyFishHarvester;
 class TString8;
 
 class T2GenericDynamicVector {
-    friend class TUnk7F1F6A24;
+    friend class AKeyframedPair;
     friend class AJellyFishHarvester;
 
 public:

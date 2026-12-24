@@ -141,7 +141,7 @@ TINT AEndLevelScores::GetTokens(TINT a_iCharacter)
 
 TFLOAT AEndLevelScores::GetScale(TINT a_iIndex)
 {
-    TUnk8019565C2C *pData = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pData = AHudData::ms_pSingleton->m_pUnk2C;
     TFLOAT fValue = 1.0f;
     switch (a_iIndex) {
     case 0:

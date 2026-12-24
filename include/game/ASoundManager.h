@@ -87,7 +87,7 @@ typedef T2DataVector<ASoundSample> ASoundSampleVector;
 
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
 // links it into the list of the group it belongs to.
-extern TUnk800AEA30 g_aPoolAllocators[3] __asm__("lbl_800E86DC");
+extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("lbl_800E86DC");
 
 struct ASoundDef {
     ASoundDef()

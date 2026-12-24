@@ -15,7 +15,7 @@
 #include "game/ASSeqFade.h"
 #include "game/TUnk80195670.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEnemyManager.h"
@@ -110,10 +110,10 @@ TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
 void ASSeqState::OnInsertion()
 {
     SetVibrationDisabled(1);
-    TUnk80195958::ms_pSingleton->HideMessage();
+    AWorldStateView::ms_pSingleton->HideMessage();
     m_iUnk3A0 = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
     m_oUnkD0.SetAttachment(7, 7);
     m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
@@ -128,7 +128,7 @@ void ASSeqState::OnInsertion()
         m_pUnkC4->m_bUnk48 = m_iUnk388;
 
     m_fUnkC8 = ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98;
-    m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(lbl_80196C1C);
+    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(lbl_80196C1C);
     m_fUnkCC = 0.0f;
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
     m_iUnkC0 = 1;
@@ -136,7 +136,7 @@ void ASSeqState::OnInsertion()
     AGameState::OnInsertion();
 
     m_pUnk38C = new AGUIMessagePrompt;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk38C);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk38C);
     m_pUnk38C->m_uiFlags &= ~1u;
     m_pUnk38C->GetTransform().SetTranslation(0.0f, 64.0f);
     APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(0);
@@ -162,7 +162,7 @@ void ASSeqState::OnRemoval()
     if (m_oUnk5C.CompareNoCase("L1_CS1", -1) == 0) {
         SetColourIndex(1);
         SetColour(1, 0xFF);
-        TUnk80195958::ms_pSingleton->SetColourIndex(1);
+        AWorldStateView::ms_pSingleton->SetColourIndex(1);
         SetColour(1, 0xFF);
     }
     m_HUDParams.SetFlags(m_iUnk3A0);
@@ -196,7 +196,7 @@ void ASSeqState::OnActivate()
 {
     AGameState::OnActivate();
     m_HUDParams.SetFlags(0x20);
-    TUnk801956D8::ms_pSingleton->m_iUnkD0 = 8;
+    AGUISystemView::ms_pSingleton->m_iUnkD0 = 8;
     SetVibrationDisabled(1);
 }
 
@@ -253,11 +253,11 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         if (bFadingIn == TTRUE || g_oTheApp.m_unkBC) {
             const TCHAR *szName = m_oUnk5C.m_pBuffer;
             if (m_oUnk5C.CompareNoCase("L1_CS1", -1) == 0) {
-                TUnk80195958::ms_pSingleton->SetColourIndex(1);
+                AWorldStateView::ms_pSingleton->SetColourIndex(1);
                 SetColour(1, 0xFF);
             }
             if (m_oUnk5C.CompareNoCase("L1_CS_TXT1", -1) == 0) {
-                TUnk80195958::ms_pSingleton->SetColourIndex(0);
+                AWorldStateView::ms_pSingleton->SetColourIndex(0);
                 SetColour(1, 0);
             }
             m_iUnkC0 = 0;

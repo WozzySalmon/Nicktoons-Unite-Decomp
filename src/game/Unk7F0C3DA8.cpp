@@ -8,9 +8,9 @@
 #include "game/AEnemy.h"
 #include "game/AEnemyTrigger.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F0C4380.h"
+#include "game/ASpawnedEnemyView.h"
 #include "game/AToyPool.h"
-#include "game/TUnk7F1FE320.h"
+#include "game/ASpawnRingManager.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ASyndicateGrunt.h"
 #include "game/ASyndicateGruntMelee.h"
@@ -247,7 +247,7 @@ void AEnemyManager::CreateEnemies(TINT a_iKey, TINT a_iCount)
 
 // Spawns an enemy of a type (the first waiting one, or else the one that has
 // been out the longest and can be taken from its trigger).
-TUnk7F0C4380 *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                                         TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                                         void *a_pUnk38, TINT a_iUnk)
 {
@@ -292,9 +292,9 @@ TUnk7F0C4380 *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, co
         pEnemy->SetFrozen(m_iUnk1B4);
         pEnemy->SetUnkB8Bit6();
         if (a_iUnk == 1)
-            TUnk7F1FE320::ms_pSingleton->Spawn(static_cast<ANTWorldEntity *>(pEnemy));
+            ASpawnRingManager::ms_pSingleton->Spawn(static_cast<ANTWorldEntity *>(pEnemy));
     }
-    return reinterpret_cast<TUnk7F0C4380 *>(pEnemy);
+    return reinterpret_cast<ASpawnedEnemyView *>(pEnemy);
 }
 
 // Takes an enemy that was out in the level back into the waiting list of its type.

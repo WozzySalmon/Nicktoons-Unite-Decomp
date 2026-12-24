@@ -9,7 +9,7 @@ class AEntityParams;
 class APlayerEntity;
 
 // One entry of the teleport list: a player and its remaining delay.
-class TUnk7F132398Entry {
+class ATeleportEntry {
 public:
     APlayerEntity *m_pPlayer; // 0x0
     TFLOAT m_fDelay;          // 0x4
@@ -47,7 +47,7 @@ public:
     static TFLOAT UnkStrippedZero() TSTRIPPED;
 
     TVector4 m_vUnkD0;                            // 0xD0, "RespawnPoint"
-    T2Vector<TUnk7F132398Entry, 8> m_oPlayers;    // 0xE0..0x123
+    T2Vector<ATeleportEntry, 8> m_oPlayers;    // 0xE0..0x123
     TINT m_iUnk124;                               // 0x124
     TINT m_iUnk128;                               // 0x128, "ForceUnshadow"
     TINT m_iUnk12C;                               // 0x12C, "TriggerOnce"

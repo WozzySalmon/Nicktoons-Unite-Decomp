@@ -50,8 +50,8 @@ typedef TUnk7F23C050::Pair TUnk7F23B224;
 // One of the controller's 16 slots (0x60 bytes). Each takes the next id.
 // An entity's slot 6 saves its transform (0x10) and a bit per component
 // (0x50: was the component's 0x10 set) here while a sequence runs.
-struct TUnk7F23BF28 {
-    inline TUnk7F23BF28();
+struct ASSeqActorSlot {
+    inline ASSeqActorSlot();
 
     TUINT8 m_cUnk00;
     TINT m_iUnk04;
@@ -98,8 +98,8 @@ public:
     void FindActors();
     void LoadList(const TCHAR *a_szFileName);
     void RemoveUnusedActors();
-    TUnk7F23BF28 *TakeSlot();
-    void FreeSlot(TUnk7F23BF28 *a_pSlot);
+    ASSeqActorSlot *TakeSlot();
+    void FreeSlot(ASSeqActorSlot *a_pSlot);
 
     static TUINT8 ms_iNextSlotId __asm__("lbl_80195F04");
 
@@ -119,13 +119,13 @@ public:
     TFLOAT m_fUnk80;                             // 0x80
     TFLOAT m_fUnk84;                             // 0x84
     TUnk7F23C050 m_oTree;                        // 0x88
-    TUnk7F23BF28 m_aUnkA0[16];               // 0xA0
+    ASSeqActorSlot m_aUnkA0[16];               // 0xA0
 };
 
 // The original clears m_apUnk50 with a counter and a pointer that walks
 // down from the first element (subic. / bge); an indexed loop compares the
 // pointer instead.
-inline TUnk7F23BF28::TUnk7F23BF28()
+inline ASSeqActorSlot::ASSeqActorSlot()
 {
     m_cUnk00 = ASSeqController::ms_iNextSlotId++;
     m_iUnk04 = 0;

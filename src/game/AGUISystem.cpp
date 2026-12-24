@@ -143,7 +143,7 @@ TBOOL AGUISystem::Init()
             pClass, szName, TNULL);
         m_apRenderObjects[i]->CreateWithIndex(i);
         m_apRenderObjects[i]->SetViewport(pViewport);
-        m_apRenderObjects[i]->SetGUISystem((TUnk7F035288 *)m_pScreen);
+        m_apRenderObjects[i]->SetGUISystem((TGUIScreenView *)m_pScreen);
     }
 
     m_pRootElement = new T2GUIElement;

@@ -2,7 +2,7 @@
 #define GAME_APICTUREHUDELEMENT_H
 
 #include "game/AHudElement.h"
-#include "game/TUnk24.h"
+#include "game/AHudRecord.h"
 #include "game/T2GUIElement.h"
 
 class ANTCharEntity;
@@ -31,7 +31,7 @@ public:
     // Shared with AWalkBarHudElement and ABossBarHudElement, which call it by label.
     virtual void *IsElementShown();
 
-    void SetHudRecord(TUnk24 a_oRecord);
+    void SetHudRecord(AHudRecord a_oRecord);
     void SetPicture(TINT a_iIndex);
     void AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
                      TINT a_iShadowX, TINT a_iShadowY);
@@ -51,7 +51,7 @@ public:
     TextPair *m_pPair34;              // 0x34: the text shown (&m_oVector38[m_iUnk78])
     TArray<TextPair> m_oVector38;     // 0x38: the texts (AddText), grows by 10
     TINT m_iUnk48;                    // 0x48
-    // 0x4C: what SetHudRecord copies in (a TUnk24 record).
+    // 0x4C: what SetHudRecord copies in (a AHudRecord record).
     struct Record {
         const TWCHAR *m_wszText;  // 0x0 (0x4C)
         const TCHAR *m_szPicture; // 0x4 (0x50): a texture section name

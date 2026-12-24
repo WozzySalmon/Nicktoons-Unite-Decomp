@@ -10,7 +10,7 @@
 #include "game/ANTWorldEntityStaticMesh.h"
 #include "game/AEntityParams.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/TUnk80195670.h"
 #include "game/AStaticMeshManager.h"
 

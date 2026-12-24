@@ -64,7 +64,7 @@ TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser
     a_pModel->m_iNumLODs = oHeader.m_uiNumLODs;
     a_pModel->m_fUnk0C = oHeader.m_fUnk04;
     for (; uiLOD < oHeader.m_uiNumLODs; uiLOD++) {
-        TUnk7F0605D0Lod oInfo;
+        AModelFileHeader oInfo;
         TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];
         a_pFile->Read(&oInfo, 0x20);
         TINT iNumMeshes = oInfo.m_uiNumMeshes + oInfo.m_uiNumMeshes2;
@@ -89,7 +89,7 @@ TBOOL AModelLoader::LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel)
     lbl_8017FE10 = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
     a_pModel->m_fUnk0C = pHeader->m_fUnk04;
-    TUnk7F0605D0Lod *pInfo = pHeader->m_pLODs;
+    AModelFileHeader *pInfo = pHeader->m_pLODs;
     for (; uiLOD < pHeader->m_uiNumLODs; uiLOD++, pInfo++) {
         TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];
         pLOD->iNumMeshes = pInfo->m_uiNumMeshes;

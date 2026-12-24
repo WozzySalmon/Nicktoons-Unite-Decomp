@@ -41,11 +41,11 @@ struct TUnkSkinMeshData {
     const TCHAR *m_szMaterial; // 0x14
 };
 
-void AModelLoader::LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+void AModelLoader::LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo)
 {
     TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
     ASkinShader *pShader = ASkinShader::ms_pSingleton;
-    TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
+    TTextureFactoryHALView *pDefault = TTextureFactoryHALView::ms_pSingleton;
     for (TINT iMesh = 0; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TMaterial *apVariants[2];

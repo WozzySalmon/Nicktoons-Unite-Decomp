@@ -11,7 +11,7 @@
 #include "game/AIceCubeManager.h"
 #include "game/ACrystalPool.h"
 #include "game/TUnk7F180558.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRandom.h"
 
@@ -66,16 +66,16 @@ public:
 // The collision-query callback (defined after AProjectileFreezeRay: ProDG
 // writes the vtables in the reverse order of class definition, and the
 // original has this one first). Slots 1-4, 6 and 7 come from main's
-// TUnk7F1808E0Base; slot 5 and the destructor (slot 8) are this unit's. All
+// ACollisionFunctor; slot 5 and the destructor (slot 8) are this unit's. All
 // its virtual functions are inline: the trace helper inlines the
 // destructor, and ProDG writes the vtable and both functions as local
 // copies after the static initialiser, as in the original. The data
 // follows the inherited vtable pointer at +4, so ProDG keeps that pointer
 // at 0.
-class TUnk7F182EBC : public TUnk7F1808E0Base {
+class AFreezeRayFunctor : public ACollisionFunctor {
 public:
     inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
-    virtual ~TUnk7F182EBC() {}
+    virtual ~AFreezeRayFunctor() {}
 
     AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query
 };

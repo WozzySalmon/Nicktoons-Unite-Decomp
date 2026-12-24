@@ -32,7 +32,7 @@ void AAIWaypointFreeList::DeleteAll()
         delete static_cast<AAIWaypoint *>(PopFront());
 }
 
-bool TUnk7F0AEBDCNodeList::IsEmpty() const
+bool AAIEnemyList::IsEmpty() const
 {
     return m_oRoot.m_pNext == &m_oRoot;
 }

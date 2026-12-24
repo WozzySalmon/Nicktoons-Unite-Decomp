@@ -34,17 +34,17 @@ TBOOL ALevelArea::TouchesPoint(const TVector3 *a_pPoint)
     return bResult;
 }
 
-TUnk7F1ACBStack *ALevelArea::GetNames()
+AStringStack *ALevelArea::GetNames()
 {
     return &m_oNames;
 }
 
-void *TUnk7F1ACBStack::Back()
+void *AStringStack::Back()
 {
     return (TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize;
 }
 
-void TUnk7F1ACBStack::PushBack(const TString8 &a_rString)
+void AStringStack::PushBack(const TString8 &a_rString)
 {
     Push();
     void *pSlot = Back();

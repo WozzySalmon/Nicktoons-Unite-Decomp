@@ -12,7 +12,7 @@
 #include "game/AVladSchedule.h"
 #include "game/AEntityHash.h"
 #include "game/AExcludeEntityCallback.h"
-#include "game/TUnk80195D48.h"
+#include "game/AGlowManagerView.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the initialise
 // functions before the constructor and destructor.
@@ -91,7 +91,7 @@ void AVladBehaviour::HandleMessage(TObject *, TINT, const TVector4 &)
         }
     } else if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(4);
-        TUnk80195D48::ms_pSingleton->StartStunRing(m_pUnk0C);
+        AGlowManagerView::ms_pSingleton->StartStunRing(m_pUnk0C);
     }
 }
 

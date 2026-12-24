@@ -1,8 +1,8 @@
-// Unit 0x7F1E3E68-0x7F1E4F50: TUnk7F1E3E68 (include/game/TUnk7F1E3E68.h), the
+// Unit 0x7F1E3E68-0x7F1E4F50: AFleabotShockwave (include/game/AFleabotShockwave.h), the
 // fleabot boss's shockwave ring, and the static animated value it shares.
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1E3E68.h"
+#include "game/AFleabotShockwave.h"
 #include "game/AShield.h"
 #include "game/APlayerEntity.h"
 #include "game/AMotorComponent.h"
@@ -18,9 +18,9 @@
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80198388;
 
-static TUnk7F1F6E64 s_oUnk7F1E3E68(0.0f, -0.5f);
+static ALinearPair s_oUnk7F1E3E68(0.0f, -0.5f);
 
-TUnk7F1E3E68::TUnk7F1E3E68()
+AFleabotShockwave::AFleabotShockwave()
     : m_fUnk10(0.0f)
     , m_fUnk14(0.0f)
     , m_fUnk18(0.0f)
@@ -29,12 +29,12 @@ TUnk7F1E3E68::TUnk7F1E3E68()
     m_iUnk30 = 0;
 }
 
-TUnk7F1E3E68::~TUnk7F1E3E68()
+AFleabotShockwave::~AFleabotShockwave()
 {
     DestroyModels();
 }
 
-void TUnk7F1E3E68::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
+void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
 {
     m_iUnk30 = a_iMode;
     m_vUnk40 = a_rPosition;
@@ -148,7 +148,7 @@ void TUnk7F1E3E68::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iM
     m_oUnk1C.Set(0.25f, 0.0f);
 }
 
-void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
+void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
 {
     if (!HasModels())
         return;
@@ -235,7 +235,7 @@ void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E3E68::DestroyModels()
+void AFleabotShockwave::DestroyModels()
 {
     for (TINT i = 0; i <= 3; i++) {
         AModelInstance *pModel = m_aModels[i];
@@ -246,12 +246,12 @@ void TUnk7F1E3E68::DestroyModels()
     }
 }
 
-TBOOL TUnk7F1E3E68::HasModels()
+TBOOL AFleabotShockwave::HasModels()
 {
     return m_aModels[0] && m_aModels[1] && m_aModels[2] && m_aModels[3];
 }
 
-void TUnk7F1E3E68::UpdateScrollCurve(TFLOAT a_fDeltaTime)
+void AFleabotShockwave::UpdateScrollCurve(TFLOAT a_fDeltaTime)
 {
     s_oUnk7F1E3E68.Update(a_fDeltaTime);
 }

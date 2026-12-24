@@ -39,7 +39,7 @@ void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
         m_oList.PushBack(pNode);
     }
 
-    TUnk7F0699C0 *pExtra = a_pProperties->FindParam("ExtraTargets");
+    AEntityParam *pExtra = a_pProperties->FindParam("ExtraTargets");
     if (pExtra) {
         if (pExtra->m_iUnk08 == 7) {
             const TCHAR **ppNames = pExtra->m_pUnk10;

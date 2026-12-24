@@ -18,7 +18,7 @@ extern const TFLOAT lbl_801984CC;
 class ACameraCollisionEdge;
 class TUnk7F2A2D4C;
 class TResource;
-class TUnk7F0674F8;
+class AModelInstanceView;
 class TModelCollisionData;
 class TMatrix44;
 class TModel;
@@ -26,13 +26,13 @@ class TModel;
 class TUnk7F05F25C {
 public:
     TUINT8 m_aUnk00[0x4];
-    TUnk7F0674F8 *m_pEntity; // 0x4
+    AModelInstanceView *m_pEntity; // 0x4
     TUINT8 m_aUnk08[0xC];    // 0x8..0x13
     TUINT8 m_uiFlags14;      // 0x14
 };
 
 // The entity behind the "camera_collision" lookup; its transform is at +0x10.
-class TUnk7F0674F8 {
+class AModelInstanceView {
 public:
     void EnableSkeletonUpdate() { m_iFlags70 |= 1; }
     void EnableOpacity() { m_iFlags70 |= 4; }
@@ -51,17 +51,17 @@ public:
 };
 
 // The singleton's lookup and unregister functions.
-class TUnk801958A0 {
+class AModelManagerView {
 public:
     TUnk7F05F25C *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
     void DestroyInstance(TUnk7F05F25C *a_pObject) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
-    static TUnk801958A0 *ms_pSingleton __asm__("lbl_801958A0");
+    static AModelManagerView *ms_pSingleton __asm__("lbl_801958A0");
 };
 
 // An entry of the collision set: one collision mesh of a model.
 class ACollisionModelInstance;
-class TUnk7F06741C {
+class ACollisionModelView {
 public:
     // The model's collision mesh (fn_7F06741C).
     TModelCollisionData *GetCollisionData() __asm__("GetCollisionData__15ACollisionModel");
@@ -69,9 +69,9 @@ public:
     // searched, then the caller's arguments.
     TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2PfP17ACollisionHitListi");
     TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pfi");
-    TBOOL CollideSphere(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4PfT2iP18TUnk7F065644Filter");
-    TBOOL CollideSweptBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("CollideSweptBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4N22PfT2fT5iP18TUnk7F065644Filter");
-    TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("CollideSweptSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4fT2PfT2fT5iP18TUnk7F065644Filter");
+    TBOOL CollideSphere(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4PfT2iP20ATriangleFunctorView");
+    TBOOL CollideSweptBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("CollideSweptBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4N22PfT2fT5iP20ATriangleFunctorView");
+    TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("CollideSweptSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4fT2PfT2fT5iP20ATriangleFunctorView");
     TBOOL TestBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("TestBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2iPv");
     void CollideBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("CollideBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pvi");
 };
@@ -86,9 +86,9 @@ public:
     virtual ~ACollisionModelSet(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
-    TUnk7F06741C **GetMeshes() { return m_apMeshes04; }
+    ACollisionModelView **GetMeshes() { return m_apMeshes04; }
     TINT m_iCount;                     // 0x0: ACollisionModelSet::Size returns it
-    TUnk7F06741C *m_apMeshes04[0x21]; // 0x4
+    ACollisionModelView *m_apMeshes04[0x21]; // 0x4
     TINT m_iNumMeshes88;               // 0x88
     TINT m_iFirstMesh8C;               // 0x8C
 };
@@ -99,7 +99,7 @@ public:
 class ACollisionModelInstance : public T2GenericDList::Node {
 public:
     ACollisionModelInstance();
-    void Create(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity);
+    void Create(ACollisionModelSet *a_pSet, AModelInstanceView *a_pEntity);
     void Destruct(TINT a_iMode);
     // The set's collision mesh a_iIndex.
     TModelCollisionData *GetCollisionData(TINT a_iIndex);
@@ -114,7 +114,7 @@ public:
     TBOOL TestBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     void CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     ACollisionModelSet *m_pSet;       // 0x8: set by Create
-    TUnk7F0674F8 *m_pEntity;    // 0xC: set by Create
+    AModelInstanceView *m_pEntity;    // 0xC: set by Create
 };
 
 

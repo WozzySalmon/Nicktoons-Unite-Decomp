@@ -18,7 +18,7 @@ AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
       m_pAnswer(a_pAnswer), m_iText(a_iText), m_pPanel(TNULL), m_bNoFirst(a_bNoFirst)
 {
 
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 
@@ -27,7 +27,7 @@ AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
     if (iNumItems > 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -86,7 +86,7 @@ void AMainMenuDialogState::OnInsertion()
     TFLOAT fMenuWidth, fMenuHeight;
     m_pMenu->m_pUnkC->GetDimensions(fMenuWidth, fMenuHeight);
     m_strText.Copy(T2Locale::ms_pSingleton->GetString(m_iText));
-    m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, -1.0f,
+    m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, AMenuFont::ms_pSingleton, -1.0f,
                          fMenuWidth * 0.6f);
     m_pMenu->SetEntryColour(0, -1, 1);
 
@@ -109,13 +109,13 @@ void AMainMenuDialogState::OnInsertion()
 
     m_pMenu->LayOut(-1, fOffset, fOffset, -1.0f, 50.0f);
 
-    TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
     AButtonHintTexts oStyle;
     AButtonHintTexts *pStyle = &oStyle;
     GetMenuText(m_iStyle, pStyle);
     AButtonHintTexts oCopy = *pStyle;
     m_pMenu->SetScrollText(&oCopy);
-    TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
 }
 
 void AMainMenuDialogState::OnRemoval()
@@ -157,7 +157,7 @@ void AMainMenuDialogState::OnActivate()
 {
     m_pPanel->RemoveFromParent();
     m_pElement->RemoveFromParent();
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->AddChildTail(m_pPanel);
     pRoot->AddChildTail(m_pElement);
     AFrontEndState::OnActivate();

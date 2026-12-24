@@ -1,4 +1,4 @@
-// Unit 0x7F1CBA30-0x7F1CD46C: TUnk7F1CBA30 and the options screen AInGameOptionsScreen.
+// Unit 0x7F1CBA30-0x7F1CD46C: AOptionsSave and the options screen AInGameOptionsScreen.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/PPropertyReader.h"
@@ -13,7 +13,7 @@
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALivesManager.h"
@@ -21,9 +21,9 @@
 #include "game/AHudPlayerIconRow.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AHudData.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ACheatManager.h"
 #include "toshi/TMath.h"
 #include "game/AGoddardSaveState.h"
@@ -33,22 +33,22 @@
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
 #include "game/T2GUITextureSection.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 #include "toshi/TColor.h"
 
-// --- TUnk7F1CBA30 and the options screen AInGameOptionsScreen ---
+// --- AOptionsSave and the options screen AInGameOptionsScreen ---
 
-TUnk7F1CBA30::TUnk7F1CBA30(AInGameOptionsScreen *a_pScreen)
+AOptionsSave::AOptionsSave(AInGameOptionsScreen *a_pScreen)
     : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
 {
     m_pScreen = a_pScreen;
 }
 
-void TUnk7F1CBA30::OnRemoval()
+void AOptionsSave::OnRemoval()
 {
     m_pScreen->OnQuestionDone(m_iResult == 1);
     SaveLoadSKU::OnRemoval();
@@ -83,7 +83,7 @@ AInGameOptionsScreen::~AInGameOptionsScreen()
 
 void AInGameOptionsScreen::Open()
 {
-    TUnk8019565C34 *pLook = AHudData::ms_pSingleton->m_pUnk34;
+    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pUnk34;
     TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
     TUINT32 uiColour0C = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
     TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
@@ -93,8 +93,8 @@ void AInGameOptionsScreen::Open()
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x163));
 
     if (m_iUnk144 == 1) {
-        TUnk7F20F818 oEntry;
-        oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        AGUIMenuToggleRecord oEntry;
+        oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
         oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
@@ -109,8 +109,8 @@ void AInGameOptionsScreen::Open()
     }
 
     {
-        TUnk7F20F818 oEntry;
-        oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        AGUIMenuToggleRecord oEntry;
+        oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
         oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
@@ -123,7 +123,7 @@ void AInGameOptionsScreen::Open()
         oEntry.m_fUnk1C = pLook->m_fUnk48;
         m_pUnk12C = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
 
-        TUnk7F213EE8Record oRecord;
+        AGUIMenuSliderRecord oRecord;
         oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
         oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
         oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
@@ -140,14 +140,14 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fUnk34 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk10;
         oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
-        oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
         oRecord.m_fUnk44 = pLook->m_fUnk44;
         oRecord.m_fScale = pLook->m_fUnk48;
         m_pUnk124 = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
     {
-        TUnk7F213EE8Record oRecord;
+        AGUIMenuSliderRecord oRecord;
         oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
         oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
         oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
@@ -164,7 +164,7 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fUnk34 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk10;
         oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
-        oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
         oRecord.m_fUnk44 = pLook->m_fUnk44;
         oRecord.m_fScale = pLook->m_fUnk48;
         m_pUnk128 = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
@@ -266,14 +266,14 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
         g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetSoundVolume(GetSoundVolume());
         g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetMusicVolume(GetMusicVolume());
         if (m_iUnk144 == 1) {
-            TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
+            AInGamePauseScreen *pScreen = new AInGamePauseScreen(m_pState);
             pScreen->SetDevice(m_pDevice);
             SwitchTo(pScreen);
             return;
         }
         if (m_iUnk144 == 0) {
             ShowEntries(0);
-            TUnk7F1CBA30 *pSave = new TUnk7F1CBA30(this);
+            AOptionsSave *pSave = new AOptionsSave(this);
             pSave->SaveOptions();
             AGameStateController::ms_pSingleton->Unk7F011918(pSave);
             return;
@@ -297,7 +297,7 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"),
                                                   GetMusicVolume(), 0.0f);
         if (m_iUnk144 == 1) {
-            TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
+            AInGamePauseScreen *pScreen = new AInGamePauseScreen(m_pState);
             pScreen->SetDevice(m_pDevice);
             SwitchTo(pScreen);
             return;
@@ -348,7 +348,7 @@ void AInGameOptionsScreen::OnDeactivate()
 {
 }
 
-void AInGameOptionsScreen::BackCallback(TUnk7F1CBB30Entry *a_pEntry)
+void AInGameOptionsScreen::BackCallback(AInGameOptionsEntry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 2;
 }
@@ -460,6 +460,6 @@ void AInGameOptionsScreen::UpdateVibrationOption()
     }
 }
 
-TUnk7F1CBA30::~TUnk7F1CBA30()
+AOptionsSave::~AOptionsSave()
 {
 }

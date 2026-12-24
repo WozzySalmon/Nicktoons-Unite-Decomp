@@ -3,7 +3,7 @@
 
 #include "game/AEnemy.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 
 class AAIBehaviour;
@@ -54,8 +54,8 @@ public:
     TFLOAT m_afGloveTimes[2]; // 0x40C: how long each glove has been out (see Tick)
     TINT m_iUnk414; // 0x414: the left glove's hand bone
     TINT m_iUnk418; // 0x418: the right glove's hand bone
-    TUnk7F1F6E64 m_oUnk41C; // 0x41C
-    TUnk7F1F6E64 m_oUnk430; // 0x430
+    ALinearPair m_oUnk41C; // 0x41C
+    ALinearPair m_oUnk430; // 0x430
     TUINT8 m_aUnk444[0xC]; // 0x444..0x44F
 };
 

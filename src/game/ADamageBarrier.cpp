@@ -18,7 +18,7 @@ ADamageBarrier::~ADamageBarrier()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel != TNULL) {
         m_pModel = TNULL;
-        TUnk801958A0::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
+        AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
     }
 
     if (m_pUnk20 != TNULL) {
@@ -35,7 +35,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     TPString8 oName;
     if (a_pProperties->GetString(oName, "Model")) {
         if (((const TString8 *)oName)->Length() > 0) {
-            TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
+            AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
             const TString8 *pName = oName;
             AModelInstance *pNew = (AModelInstance *)pManager->CreateInstance(*pName);
             m_pModel = pNew;
@@ -53,7 +53,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     ACollisionModelSet *pSet = (ACollisionModelSet *)(TUINT)iUnk44;
     if (pSet != TNULL) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (TUnk7F0674F8 *)m_pModel.Get()->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)m_pModel.Get()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
         m_pUnk20->SetUnk20(oVec);

@@ -15,8 +15,8 @@
 #include "game/AWorldMaterial.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F054400.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/ASkinRenderData.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -135,22 +135,22 @@ public:
     TViewport *GetViewport() __asm__("GetViewport__16AGUIRenderObject");
 };
 
-class TUnk7F03534C {
+class AGUIRenderHandler {
 public:
-    void SetRenderObject(AGUIRenderObject *a_pUnk4) __asm__("SetRenderObject__12TUnk7F03534CP16AGUIRenderObject");
+    void SetRenderObject(AGUIRenderObject *a_pUnk4) __asm__("SetRenderObject__17AGUIRenderHandlerP16AGUIRenderObject");
     // Declared (empty): with it a local is an ordinary stack object and
     // each call forms its address again (addi r3,r1,8); without it the
     // 8-byte local is a DImode candidate whose address GCC keeps in a
     // saved register.
-    ~TUnk7F03534C() {}
+    ~AGUIRenderHandler() {}
     TUINT8 m_aUnk00[8];
 };
 
-void BeginGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("BeginGUI__12TUnk7F03534C");
+void BeginGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("BeginGUI__17AGUIRenderHandler");
 
-void PaintGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("PaintGUI__12TUnk7F03534C");
+void PaintGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("PaintGUI__17AGUIRenderHandler");
 
-void EndGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("EndGUI__12TUnk7F03534C");
+void EndGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("EndGUI__17AGUIRenderHandler");
 
 void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__15AEffectManagers");
 
@@ -272,14 +272,14 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
     }
     if (m_bUnk50 != 0) {
         TBOOL bGUI = TTRUE;
-        if (TUnk801956D8::ms_pSingleton == TNULL)
+        if (AGUISystemView::ms_pSingleton == TNULL)
             bGUI = TFALSE;
         if (bGUI) {
             RenderGUIObject(0, a_fDeltaTime);
             if (iMovie == 0)
                 Unk7F056808(a_fDeltaTime);
             TBOOL bUnk = TTRUE;
-            if (*(TINT *)((TUINT8 *)TUnk801956D8::ms_pSingleton->m_pUnk4 + 0x144) == 0)
+            if (*(TINT *)((TUINT8 *)AGUISystemView::ms_pSingleton->m_pUnk4 + 0x144) == 0)
                 bUnk = TFALSE;
             if (bUnk)
                 RenderGUIObject(1, a_fDeltaTime);
@@ -490,14 +490,14 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
 // Draws one of the GUI manager's render objects (a_iIndex picks it).
 void ARenderer::RenderGUIObject(TINT a_iIndex, TFLOAT)
 {
-    AGUIRenderObject *pObject = TUnk801956D8::ms_pSingleton->m_apUnkC4[a_iIndex];
+    AGUIRenderObject *pObject = AGUISystemView::ms_pSingleton->m_apUnkC4[a_iIndex];
     TViewport *pViewport = pObject->GetViewport();
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TRenderContext *pOld = pRenderer->GetCurrentContext();
     pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
     pViewport->m_pRenderCtx->SetAmbientColour(1.0f, 1.0f, 1.0f);
     pViewport->Begin();
-    TUnk7F03534C oUnk;
+    AGUIRenderHandler oUnk;
     oUnk.SetRenderObject(pObject);
     BeginGUI(&oUnk, pViewport);
     PaintGUI(&oUnk, pViewport);

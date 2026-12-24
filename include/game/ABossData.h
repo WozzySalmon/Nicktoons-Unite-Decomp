@@ -64,7 +64,7 @@ struct TUnk80195B1CObject {
 // +0x4/+0x8/+0x10: fn_7F0F5E48 loads its first word with `lwz` and compares
 // it with a pointer, so that word is an integer here. The rest of the fields
 // are the ones the other units read through this pointer, at their offsets.
-struct TUnk7F0F5E48Object {
+struct AWalkerData {
     TINT m_iUnk00;        // 0x00
     TINT m_iUnk04;        // 0x04: read with lwz by AWalker
     TFLOAT m_fUnk8;       // 0x08
@@ -157,7 +157,7 @@ struct ABossData {
     TUnk80195B1CObject *m_pUnk4; // 0x04
     // AFleabotBossBehaviour's slot 14 reads this object's float at +0xC.
     TUnk80195B1CObject *m_pUnk8; // 0x08
-    TUnk7F0F5E48Object *m_pUnkC; // 0x0C
+    AWalkerData *m_pUnkC; // 0x0C
     TUnk80195B1CObject *m_pUnk10; // 0x10: the aiming values read by the pulse grenade
 };
 

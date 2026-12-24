@@ -5,7 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/APhaseSoldier.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ARandom.h"
 #include "game/TUnk80195B64.h"
 #include "game/APhaseSoldierBehaviour.h"
@@ -19,8 +19,8 @@
 #include "game/AAnimatableObject.h"
 #include "game/AEntityParams.h"
 #include "game/AEnemyManager.h"
-#include "game/TUnk80195DB8.h"
-#include "game/TUnk80195D40.h"
+#include "game/AExplosionManager.h"
+#include "game/AShadowManagerView.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "toshi/TPString8Static.h"
@@ -29,7 +29,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TINT lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSingleton");
+extern TINT lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 
 extern TPString8 lbl_8019714C __asm__("lbl_8019714C");
 
@@ -108,7 +108,7 @@ APhaseSoldier::APhaseSoldier()
     oModelRef->SetPhase1();
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
@@ -194,7 +194,7 @@ void APhaseSoldier::OnDeath()
     SetIdleMode(3);
     static_cast<AEnemy *>(this)->SetVisible(0);
     {
-        TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+        AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
         TVector4 vTransform = static_cast<AEnemy *>(this)->GetCentre();
         TString8 sEffect1("fx_phasesoldierexplosion");
         TString8 sEffect2("fx_phasesoldierexplosionadd");
@@ -217,7 +217,7 @@ void APhaseSoldier::StartSummon()
     oQuat.MatToQuat(pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
-    TUnk7F0C4380 *pSummoned = AEnemyManager::GetSingleton()->SpawnEnemy(
+    ASpawnedEnemyView *pSummoned = AEnemyManager::GetSingleton()->SpawnEnemy(
         iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->AddClone(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
@@ -342,7 +342,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         pChar->m_iUnk164 = 1;
         ShowPhased(0);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-        pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
+        pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 8;
         SetPhasedOut(0);
         break;
     }

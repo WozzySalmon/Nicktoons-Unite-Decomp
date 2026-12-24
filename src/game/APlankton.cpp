@@ -23,18 +23,18 @@
 #include "game/ASSeqState.h"
 #include "game/AApplication.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F0C4380.h"
+#include "game/ASpawnedEnemyView.h"
 #include "game/TUnk7F16D5C4.h"
 #include "game/AEnemyManager.h"
 #include "game/ABossData.h"
 #include "game/ACamera.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/AVoiceData.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
@@ -137,8 +137,8 @@ APlankton::APlankton()
     TINT iHealth = ABossData::ms_pUnk80195B1C->m_piUnk0[4];
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 5.0f);
-    SetHudElement((AHarvesterWalkBar *)new TUnk7F01CAE0(pChar));
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 5.0f);
+    SetHudElement((AHarvesterWalkBar *)new APlanktonWalkBar(pChar));
     m_iUnk410 = GetModelRef(this)->GetBone(TString8("ch_l_locator"));
     m_iUnk414 = GetModelRef(this)->GetBone(TString8("ch_r_locator"));
     m_iUnk418 = GetModelRef(this)->GetBone(TString8("ch_l_eye"));

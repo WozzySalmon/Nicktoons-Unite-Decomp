@@ -1,13 +1,13 @@
 // Unit 0x7F111658-0x7F1125A0 (was game/Unk7F111658.cpp): ACrockerBehaviour
 // (include/game/ACrockerBehaviour.h) and the waypoint table it allocates
-// (include/game/TUnk7F111F98.h).
+// (include/game/ACrockerStages.h).
 
 #include <new>
 // The original's .rodata has this header's "[ERROR] %s is to long..." message
 // between "bad_alloc" and the constructor's floats.
 #include "toshi/TRenderName.h"
 #include "game/ACrockerBehaviour.h"
-#include "game/TUnk7F111F98.h"
+#include "game/ACrockerStages.h"
 #include "game/ACrockerSchedule.h"
 #include "game/ACrocker.h"
 #include "game/ANTWorldEntity.h"
@@ -130,9 +130,9 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
     TINT iTry = 0;
     while (TTRUE) {
         iWaypoint = m_pUnk128->PickNeighbour();
-        TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->GetWaypoint(iWaypoint);
+        ACrockerStageWaypoint *pWaypoint = m_pUnk128->GetWaypoint(iWaypoint);
         if (TVector4::DistanceSq(ACameraController::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
-            if (((TUnk7F01F518 *)ACameraController::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
+            if (((ACameraView *)ACameraController::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
                 bFound = TTRUE;
         }
         iTry++;
@@ -160,7 +160,7 @@ void ACrockerBehaviour::GoToNearestWaypoint(TVector4 *a_pUnk)
 
 void ACrockerBehaviour::GetWaypointPosition(TVector4 &a_rOut)
 {
-    TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->GetWaypoint(m_pUnk128->GetCurrentWaypoint());
+    ACrockerStageWaypoint *pWaypoint = m_pUnk128->GetWaypoint(m_pUnk128->GetCurrentWaypoint());
     TVector4 vResult = pWaypoint->m_vecPosition + m_vUnk130;
     a_rOut = vResult;
 }
@@ -190,7 +190,7 @@ TBOOL ACrockerBehaviour::IsAtWaypoint()
 
 void ACrockerBehaviour::CreateWaypoints()
 {
-    m_pUnk128 = new TUnk7F111F98;
+    m_pUnk128 = new ACrockerStages;
     m_pUnk128->LoadStages();
     m_pUnk128->SetStage(0);
 }
@@ -205,12 +205,12 @@ TFLOAT ACrockerBehaviour::GetStageTime(TINT a_iStage)
     }
 }
 
-TUnk7F111F98::TUnk7F111F98()
+ACrockerStages::ACrockerStages()
     : m_iUnk0(0)
 {
 }
 
-void TUnk7F111F98::LoadStages()
+void ACrockerStages::LoadStages()
 {
     m_iNumWaypoints = 0;
     m_iUnk490 = 0;
@@ -222,9 +222,9 @@ void TUnk7F111F98::LoadStages()
     m_iUnk0 = 1;
 }
 
-void TUnk7F111F98::LoadStage(TINT a_iStage)
+void ACrockerStages::LoadStage(TINT a_iStage)
 {
-    TUnk7F111F98Stage *pStage = &m_aStages[a_iStage];
+    ACrockerStage *pStage = &m_aStages[a_iStage];
     pStage->m_iNumWaypoints = 0;
     pStage->m_pWaypoints = &m_aWaypoints[m_iNumWaypoints];
     TString8 sName((T2Allocator *)TNULL);
@@ -241,12 +241,12 @@ void TUnk7F111F98::LoadStage(TINT a_iStage)
         if (pEntity == TNULL)
             break;
         m_iNumWaypoints++;
-        TUnk7F111F98Waypoint *pWaypoint = &pStage->m_pWaypoints[pStage->m_iNumWaypoints++];
+        ACrockerStageWaypoint *pWaypoint = &pStage->m_pWaypoints[pStage->m_iNumWaypoints++];
         pWaypoint->m_vecPosition = pEntity->m_vTranslation;
     }
 
     for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
-        TUnk7F111F98Waypoint *pCurrent = &pStage->m_pWaypoints[i];
+        ACrockerStageWaypoint *pCurrent = &pStage->m_pWaypoints[i];
         pCurrent->m_iNumNeighbours = 0;
         pCurrent->m_piNeighbours = &m_aiNeighbours[m_iUnk490];
         for (TINT iOffset = -2; iOffset <= 2; iOffset++) {
@@ -260,26 +260,26 @@ void TUnk7F111F98::LoadStage(TINT a_iStage)
     }
 }
 
-void TUnk7F111F98::SetStage(TINT a_iStage)
+void ACrockerStages::SetStage(TINT a_iStage)
 {
     m_iUnk6EC = a_iStage;
     m_iUnk6F0 = 0;
 }
 
-TINT TUnk7F111F98::PickNeighbour()
+TINT ACrockerStages::PickNeighbour()
 {
-    TUnk7F111F98Stage *pStage = &m_aStages[m_iUnk6EC];
-    TUnk7F111F98Waypoint *pWaypoint = &pStage->m_pWaypoints[m_iUnk6F0];
+    ACrockerStage *pStage = &m_aStages[m_iUnk6EC];
+    ACrockerStageWaypoint *pWaypoint = &pStage->m_pWaypoints[m_iUnk6F0];
     return pWaypoint->m_piNeighbours[ARandom::GetSingleton()->m_oRandom.GetInt(pWaypoint->m_iNumNeighbours)];
 }
 
-TINT TUnk7F111F98::FindNearestWaypoint(const TVector4 &a_rcPosition)
+TINT ACrockerStages::FindNearestWaypoint(const TVector4 &a_rcPosition)
 {
-    TUnk7F111F98Stage *pStage = &m_aStages[m_iUnk6EC];
+    ACrockerStage *pStage = &m_aStages[m_iUnk6EC];
     TINT iBest = -1;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
-        TUnk7F111F98Waypoint *pWaypoint = &pStage->m_pWaypoints[i];
+        ACrockerStageWaypoint *pWaypoint = &pStage->m_pWaypoints[i];
         TVector4 vDelta = pWaypoint->m_vecPosition - a_rcPosition;
         TFLOAT fDistance = vDelta.Magnitude();
         if (fDistance < fBest || iBest == -1) {
@@ -295,18 +295,18 @@ TINT TUnk7F111F98::FindNearestWaypoint(const TVector4 &a_rcPosition)
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 static TSTRIPPED TFLOAT StrippedZero() { return 0.0f; }
 
-void TUnk7F111F98::SetCurrentWaypoint(TINT a_iIndex)
+void ACrockerStages::SetCurrentWaypoint(TINT a_iIndex)
 {
     m_iUnk6F0 = a_iIndex;
 }
 
-TUnk7F111F98Waypoint *TUnk7F111F98::GetWaypoint(TINT a_iIndex)
+ACrockerStageWaypoint *ACrockerStages::GetWaypoint(TINT a_iIndex)
 {
-    TUnk7F111F98Stage *pStage = &m_aStages[m_iUnk6EC];
+    ACrockerStage *pStage = &m_aStages[m_iUnk6EC];
     return &pStage->m_pWaypoints[a_iIndex];
 }
 
-TINT TUnk7F111F98::GetCurrentWaypoint()
+TINT ACrockerStages::GetCurrentWaypoint()
 {
     return m_iUnk6F0;
 }

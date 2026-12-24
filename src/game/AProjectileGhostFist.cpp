@@ -34,13 +34,13 @@ AProjectileGhostFist::AProjectileGhostFist()
 AProjectileGhostFist::~AProjectileGhostFist() {}
 
 // Creates the particle effect named a_szName (the name is a guess).
-static inline TUnk800A6170Effect *CreateEffect(const TCHAR *a_szName)
+static inline ARibbonParticlesEffectView *CreateEffect(const TCHAR *a_szName)
 {
-    return (TUnk800A6170Effect *)AParticleManager::ms_pSingleton->TakeEffect(a_szName, TFALSE);
+    return (ARibbonParticlesEffectView *)AParticleManager::ms_pSingleton->TakeEffect(a_szName, TFALSE);
 }
 
 // Sets an effect's rate from its duration (the name is a guess).
-static inline void SetDuration(TUnk800A6170Effect *a_pEffect, TFLOAT a_fDuration)
+static inline void SetDuration(ARibbonParticlesEffectView *a_pEffect, TFLOAT a_fDuration)
 {
     a_pEffect->m_fUnk60 = 1.0f / a_fDuration;
 }

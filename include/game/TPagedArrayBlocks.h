@@ -13,9 +13,9 @@
 // A growable array of block pointers (0x10 bytes, laid out like TArray).
 // Push stores the new count before it reads the element.
 template <class T>
-class TUnkBlockArray {
+class TBlockPointerArray {
 public:
-    TUnkBlockArray(TINT a_iGrowSize, TINT a_iSize)
+    TBlockPointerArray(TINT a_iGrowSize, TINT a_iSize)
     {
         m_iNumElements = 0;
         m_iGrowSize = a_iGrowSize;
@@ -25,7 +25,7 @@ public:
         else
             m_pData = TNULL;
     }
-    ~TUnkBlockArray()
+    ~TBlockPointerArray()
     {
         if (m_pData)
             delete[] m_pData;
@@ -177,12 +177,12 @@ public:
         return TTRUE;
     }
 
-    TUnkBlockArray<T *> m_oBlocks; // 0x0
-    static TUnkBlockArray<T *> sm_oPool;
+    TBlockPointerArray<T *> m_oBlocks; // 0x0
+    static TBlockPointerArray<T *> sm_oPool;
 };
 
 template <class T>
-TUnkBlockArray<T *> TPagedArrayBlocks<T>::sm_oPool(10, 0);
+TBlockPointerArray<T *> TPagedArrayBlocks<T>::sm_oPool(10, 0);
 
 // The kinds of paged array. The block size (a shift and a mask) is set
 // when the particle manager starts (Unk7F21863C.cpp's unit), one pair for
@@ -208,10 +208,10 @@ struct TUnkBytePageSize {
 };
 
 template <class T, class Size>
-class TUnkPages : public TPagedArrayBlocks<T> {
+class TPagedArray : public TPagedArrayBlocks<T> {
 public:
-    TUnkPages(TINT a_iGrowSize, TINT a_iSize) : TPagedArrayBlocks<T>(a_iGrowSize, a_iSize) {}
-    ~TUnkPages() {}
+    TPagedArray(TINT a_iGrowSize, TINT a_iSize) : TPagedArrayBlocks<T>(a_iGrowSize, a_iSize) {}
+    ~TPagedArray() {}
 
     // Makes the table long enough for a_uiCount elements; TFALSE when it
     // can't (the table then holds as many blocks as it got).
@@ -236,9 +236,9 @@ public:
     }
 };
 
-typedef TUnkPages<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
-typedef TUnkPages<TUINT32, TUnkColourPageSize> TUnkColourPages;
-typedef TUnkPages<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
-typedef TUnkPages<TUINT8, TUnkBytePageSize> TUnkBytePages;
+typedef TPagedArray<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
+typedef TPagedArray<TUINT32, TUnkColourPageSize> TUnkColourPages;
+typedef TPagedArray<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
+typedef TPagedArray<TUINT8, TUnkBytePageSize> TUnkBytePages;
 
 #endif

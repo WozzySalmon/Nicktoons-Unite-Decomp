@@ -10,7 +10,7 @@
 #include "toshi/TVector2.h"
 
 class T2GUITextureSection;
-class TUnk801956C0;
+class AMenuFont;
 
 // One of the eight metal pieces of the message box's frame (0x48 bytes):
 // a picture made from a texture section, its offset in the box, and the
@@ -68,8 +68,8 @@ struct AMessageBoxPiece {
 // GUI element ("textboxback"), and two more. Its copy constructor is
 // defined after its users, so they call it (0x7F2180E8, written out of line
 // after the unit's static initialiser).
-struct TUnk7F215A70Back {
-    TUnk7F215A70Back() : m_pElement(TNULL), m_pSection(TNULL), m_fUnk08(0.0f)
+struct AMessageBoxBack {
+    AMessageBoxBack() : m_pElement(TNULL), m_pSection(TNULL), m_fUnk08(0.0f)
     {
         m_vUnk0C = TVector2::VEC_ZERO;
         m_iUnk14 = 1;
@@ -82,7 +82,7 @@ struct TUnk7F215A70Back {
         m_vUnk48 = TVector2::VEC_ZERO;
         m_fUnk50 = 0.0f;
     }
-    TUnk7F215A70Back &operator=(const TUnk7F215A70Back &a_rOther)
+    AMessageBoxBack &operator=(const AMessageBoxBack &a_rOther)
     {
         m_pElement = a_rOther.m_pElement;
         m_pSection = a_rOther.m_pSection;
@@ -101,7 +101,7 @@ struct TUnk7F215A70Back {
         return *this;
     }
     // Defined at the end of game/AMessageBoxHudElement.cpp, after its users.
-    TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther);
+    AMessageBoxBack(const AMessageBoxBack &a_rOther);
 
     T2GUIPolygon *m_pElement;  // 0x00
     T2GUITextureSection *m_pSection;  // 0x04
@@ -127,7 +127,7 @@ struct TUnk7F215A70Frame {
     // written out of line after that copy constructor (0x7F218198).
     TUnk7F215A70Frame();
 
-    TUnk7F215A70Back m_oBack;      // 0x000
+    AMessageBoxBack m_oBack;      // 0x000
     AMessageBoxPiece m_oBar0;     // 0x054
     AMessageBoxPiece m_oBar1;     // 0x09C
     AMessageBoxPiece m_oBar2;     // 0x0E4
@@ -162,13 +162,13 @@ public:
     void SetVisible(TBOOL a_bVisible);
     void ShowBox(TBOOL a_bVisible);
     void CreatePiece(AMessageBoxPiece *a_pPiece);
-    void CreateBack(TUnk7F215A70Back *a_pBack);
+    void CreateBack(AMessageBoxBack *a_pBack);
     void LayOutFrame();
     void ScalePiece(AMessageBoxPiece *a_pPiece, TFLOAT a_fScale);
     void AttachPiece(AMessageBoxPiece a_oPiece);
-    void AttachBack(TUnk7F215A70Back a_oBack);
+    void AttachBack(AMessageBoxBack a_oBack);
     void PlacePiece(AMessageBoxPiece a_oPiece);
-    void PlaceBack(TUnk7F215A70Back a_oBack);
+    void PlaceBack(AMessageBoxBack a_oBack);
     void SetBoxText(const TWCHAR *a_wszText);
     void SetText(const TWCHAR *a_wszText, TINT a_iPriority);
     void SetPieceUVs(AMessageBoxPiece &a_rPiece);
@@ -183,8 +183,8 @@ public:
     TGenericListener m_oListener;   // 0x18
     TINT m_iUnk2C;                  // 0x2C: what SetVisible was last given
     TUnk7F215A70Frame m_oFrame;     // 0x30
-    TUnk801956C0 *m_pFont2C4;       // 0x2C4: the title's font
-    TUnk801956C0 *m_pFont2C8;       // 0x2C8: the text's font
+    AMenuFont *m_pFont2C4;       // 0x2C4: the title's font
+    AMenuFont *m_pFont2C8;       // 0x2C8: the text's font
     TINT m_iUnk2CC;                 // 0x2CC
     AGUIText *m_pTitle;         // 0x2D0
     AGUIText *m_pText;          // 0x2D4

@@ -26,7 +26,7 @@ extern TPString8 lbl_80197018 __asm__("lbl_80197018");
 extern TPString8 lbl_80197178 __asm__("lbl_80197178");
 extern TPString8 lbl_8019717C __asm__("lbl_8019717C");
 extern TPString8 lbl_80197180 __asm__("lbl_80197180");
-extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
+extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -57,7 +57,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
-    TUnk80195678 *pTable = lbl_80195678;
+    AAnimatableObjectManagerView *pTable = lbl_80195678;
     void *pFound = pTable->FindType(&lbl_80197018);
     if (pFound == TNULL)
         m_pUnk44 = (TUnk7F021524 *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
@@ -197,7 +197,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         TINT iMask = -0x294;
         ACollisionHitList oHits;
 
-        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
+        ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;

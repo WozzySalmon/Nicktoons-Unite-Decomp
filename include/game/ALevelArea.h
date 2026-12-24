@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TString8.h"
-#include "toshi/TUnk7F28DF4C.h"
+#include "toshi/TBoundingBox.h"
 #include "toshi/TVector3.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/T2DynamicVector.h"
@@ -32,10 +32,10 @@ public:
 // A block stack (game/Unk7F299EC0.cpp's class, 0x24 bytes) of TString8s.
 // fn_7F1ACB80 and fn_7F1ACBB4 are this unit's copies of the two functions
 // that look at its last item and push a string.
-class TUnk7F1ACBStack {
+class AStringStack {
 public:
-    TUnk7F1ACBStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
-    ~TUnk7F1ACBStack() { Clear(); }
+    AStringStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
+    ~AStringStack() { Clear(); }
 
     void Push() __asm__("Push__21T2GenericDynamicStack");
     void Pop() __asm__("Pop__21T2GenericDynamicStack");
@@ -57,18 +57,18 @@ public:
     void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };
 
-// A box (TUnk7F28DF4C: centre and half extents) with a list of names after
+// A box (TBoundingBox: centre and half extents) with a list of names after
 // it (code in game/Unk7F1ACA78.cpp).
-class ALevelArea : public TUnk7F28DF4C {
+class ALevelArea : public TBoundingBox {
 public:
     ALevelArea() : m_oNames(&lbl_80197624, 0x40, 0xC) {}
 
     void Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
               TINT a_iNumNames);
     TBOOL TouchesPoint(const TVector3 *a_pPoint);
-    TUnk7F1ACBStack *GetNames();
+    AStringStack *GetNames();
 
-    TUnk7F1ACBStack m_oNames; // 0x18
+    AStringStack m_oNames; // 0x18
 };
 
 // A block stack of items (game/Unk7F299EC0.cpp's class T2GenericDynamicStack, 0x24

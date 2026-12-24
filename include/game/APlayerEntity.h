@@ -12,7 +12,7 @@ class ADizzyStars;
 class AMissileEffect;
 class APropBomb;
 class AAbilityPod;
-struct TUnk7F09D4ECQuery;
+struct ATargetQuery;
 class AAnimationBreakpoint;
 class APlayerMarkerHudElement;
 class AFollowPositions;
@@ -195,7 +195,7 @@ public:
     // slot 173: scores a_pEntity against the target-finder query (the 16-byte
     // record in game/APlayerEntity.cpp); APlayerEntity::FindTarget passes the entity, the
     // query, its mode and a flag. No other unit overrides or calls it.
-    virtual void ConsiderTarget(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag); // slot 173
+    virtual void ConsiderTarget(ANTWorldEntity *a_pEntity, ATargetQuery *a_pQuery, TINT a_iMode, TINT a_iFlag); // slot 173
     virtual void ResetCharge(); // slot 174
     virtual TBOOL CanCharge(); // slot 175
     virtual void StopAttack(); // slot 176: AFlyThroughState::OnInsertion calls it

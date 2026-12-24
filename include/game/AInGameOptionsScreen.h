@@ -12,7 +12,7 @@ class AGUIMenuToggle;
 // lbl_80099180; the name is its constructor's address.
 class AInGameOptionsScreen;
 class AGUIFadingText;
-struct TUnk7F1CBB30Entry {
+struct AInGameOptionsEntry {
     AInGameOptionsScreen *m_pScreen;
 };
 
@@ -29,7 +29,7 @@ public:
     virtual void OnDeactivate();
 
     // Callbacks of the entries (r3 is the screen, as the entry's data).
-    static void BackCallback(TUnk7F1CBB30Entry *a_pEntry);
+    static void BackCallback(AInGameOptionsEntry *a_pEntry);
     TFLOAT GetSoundVolume();
     TFLOAT GetMusicVolume();
     void PlayVolumeSound();
@@ -61,10 +61,10 @@ public:
 
 // The save/load object the options screen opens (0xB0 bytes, vtable
 // lbl_80099050).
-class TUnk7F1CBA30 : public SaveLoadSKU {
+class AOptionsSave : public SaveLoadSKU {
 public:
-    TUnk7F1CBA30(AInGameOptionsScreen *a_pScreen);
-    virtual ~TUnk7F1CBA30();
+    AOptionsSave(AInGameOptionsScreen *a_pScreen);
+    virtual ~AOptionsSave();
     virtual void OnRemoval();
 
     AInGameOptionsScreen *m_pScreen; // 0xAC
@@ -72,10 +72,10 @@ public:
 
 // The in-game menu's second screen (0x1BC bytes, vtable lbl_80099278;
 // named after its constructor, fn_7F1CD46C).
-class TUnk7F1CD46C : public AInGameMenuScreen {
+class AInGamePlayerScreen : public AInGameMenuScreen {
 public:
-    TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag);
-    virtual ~TUnk7F1CD46C();
+    AInGamePlayerScreen(AInGameMainMenuState *a_pState, TINT a_iFlag);
+    virtual ~AInGamePlayerScreen();
     virtual void Open();
     virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
@@ -85,10 +85,10 @@ public:
     virtual TBOOL Unk12();
 
     // Callbacks (the screen is the entry's data).
-    static void OnEntry0(TUnk7F1CBB30Entry *a_pEntry);
-    static void OnEntry1(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry0(AInGameOptionsEntry *a_pEntry);
+    static void OnEntry1(AInGameOptionsEntry *a_pEntry);
 
-    TUnk7F1CD46C *m_pSelf;       // 0x120
+    AInGamePlayerScreen *m_pSelf;       // 0x120
     TINT m_iUnk124;              // 0x124
     AGUIFadingText *m_pUnk128;     // 0x128: the message
     TFLOAT m_fUnk12C;            // 0x12C
@@ -100,10 +100,10 @@ public:
 
 // The in-game menu's third screen (vtable lbl_80099358; named after its
 // constructor, fn_7F1CDE44).
-class TUnk7F1CDE44 : public AInGameMenuScreen {
+class AInGamePauseScreen : public AInGameMenuScreen {
 public:
-    TUnk7F1CDE44(AInGameMainMenuState *a_pState);
-    virtual ~TUnk7F1CDE44();
+    AInGamePauseScreen(AInGameMainMenuState *a_pState);
+    virtual ~AInGamePauseScreen();
     virtual void Open();
     virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
@@ -112,14 +112,14 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    static void OnEntry0(TUnk7F1CBB30Entry *a_pEntry);
-    static void OnEntry1(TUnk7F1CBB30Entry *a_pEntry);
-    static void OnEntry2(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry0(AInGameOptionsEntry *a_pEntry);
+    static void OnEntry1(AInGameOptionsEntry *a_pEntry);
+    static void OnEntry2(AInGameOptionsEntry *a_pEntry);
     // A stand-in for a function the original linker removed: its 1.0f and
-    // 0.0f are the last constants in TUnk7F1CDE44.cpp's .rodata.
+    // 0.0f are the last constants in AInGamePauseScreen.cpp's .rodata.
     static TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;
 
-    TUnk7F1CDE44 *m_pSelf;       // 0x120
+    AInGamePauseScreen *m_pSelf;       // 0x120
     T2GUIElement *m_pUnk124;   // 0x124
 };
 

@@ -9,7 +9,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
-#include "game/TUnk7F16DD94.h"
+#include "game/AAxisFrame.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_80196EF4;
@@ -139,17 +139,17 @@ void AProjectileCrockerSeekerMissile::OnLifeTimeEnd()
     Finish();
 }
 
-TUnk7F1700B4::TUnk7F1700B4()
+AHomingMissile::AHomingMissile()
 {
     m_iUnk08 = 0;
 }
 
-AProjectileCrockerSeekerMissile *TUnk7F1700B4::GetMissile()
+AProjectileCrockerSeekerMissile *AHomingMissile::GetMissile()
 {
     return static_cast<AProjectileCrockerSeekerMissile *>(this);
 }
 
-void TUnk7F1700B4::StartHoming(const TVector4 &a_rVector)
+void AHomingMissile::StartHoming(const TVector4 &a_rVector)
 {
     if (m_iUnk08 == 0) {
         GetPitchAndYaw(&m_fUnk00, &m_fUnk04, GetMissile()->m_vUnk20, a_rVector,
@@ -158,7 +158,7 @@ void TUnk7F1700B4::StartHoming(const TVector4 &a_rVector)
     }
 }
 
-void TUnk7F1700B4::UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4)
+void AHomingMissile::UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4)
 {
     if (m_iUnk08 != 0) {
         TVector4 oVector(GetMissile()->m_vUnk20);

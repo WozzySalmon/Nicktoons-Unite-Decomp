@@ -79,7 +79,7 @@ void AMoviesScreen::Update(TFLOAT a_fDeltaTime)
     case 0:
         if (AMoviePlayer::ms_pSingleton->IsMoviePlaying())
             AMoviePlayer::ms_pSingleton->StopMovie();
-        SwitchTo(new TUnk7F00ACE8(m_pState));
+        SwitchTo(new AExtrasScreen(m_pState));
         break;
     case 1: {
         SetMenuMusic(0);

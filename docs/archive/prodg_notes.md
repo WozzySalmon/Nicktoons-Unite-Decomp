@@ -122,7 +122,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   array's address; `T m_a[4][4]` gives one flat loop over all sixteen. Four
   loops of four in the original (and four construction loops counting down
   from 3) mean four separate array members (AWeaponPhaseShift's
-  `TUnk7F194918`).
+  `AWeaponSet`).
 - **Member initialisation order:** Members are initialised in declaration order;
   write them in the initialiser list (one member per word, not as an array loop).
 - **Stores through `this+N` mean a sub-object with its own constructor:** when a
@@ -138,7 +138,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   destructor: it stores the *base's* vtables and calls the grandparent's
   destructor. A function in class D's vtable that writes another class's
   vtables is this case: give D a data-less base with an inline destructor
-  (APropPickupable and APropInteractable share `TUnk7F168064`).
+  (APropPickupable and APropInteractable share `ACarryableProp`).
 - **Member arrays of a class with a destructor:** the outer loop that builds a
   2-D member array ends with `cmpwi rN, -1; bne` when the element class has a
   destructor as well as a constructor (with only a constructor it ends
@@ -179,9 +179,9 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   destructor still stores the base's).
 - **Implicit destructor of a member's class is called, not inlined:** a member
   whose class derives from a template with an inline destructor
-  (`class TUnk7F046A64 : public TNodeTree<TResource> {}`) gets an implicit
-  destructor that GCC writes out of line (`_._12TUnk7F046A64`) and calls from
-  the owner's destructor. Writing `~TUnk7F046A64() {}` inlines the whole
+  (`class TResourceTree : public TNodeTree<TResource> {}`) gets an implicit
+  destructor that GCC writes out of line (`_._13TResourceTree`) and calls from
+  the owner's destructor. Writing `~TResourceTree() {}` inlines the whole
   `DeleteAll` loop into the owner's destructor, as the original does
   (`TRenderInterface::~TRenderInterface`).
 - **Copy constructors with default arguments:** `T(const T &, T2Allocator * = TNULL)`
@@ -347,7 +347,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   template, give the symbols the template names (so `prodg_cc.py` emits
   them), and define the members after their callers in the `.cpp` if the
   original calls them rather than inlining them (APlayerSchedule's
-  `TUnk7F0B475CList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
+  `ASeeSawPartnerList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
 - **A unit calling its own unnamed copy of a template function means another
   template argument.** Under `-frepo` there is one copy per instance, so when a
   unit calls a local `fn_` that is byte-identical to an already-named
@@ -853,7 +853,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
-  `include/game/TUnk7F21C30C.h` crashed `Unk7F21C30C.cpp` by including
+  `include/game/AParticleSystemTypes.h` crashed `Unk7F21C30C.cpp` by including
   `game/AParticleSystemBase.h` next to `game/ASplashParticles.h`, which declares the
   same class.
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
@@ -921,7 +921,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   every unit including the header sets up the static. When the original
   units each set up only the statics they use, the classes with those inline
   members were templates too (Nicktoons Unite, the particle page arrays in
-  `include/game/ASplashParticles.h`: three classes became `TUnkPages<T, Size>`).
+  `include/game/ASplashParticles.h`: three classes became `TPagedArray<T, Size>`).
 - **A helper that must not be emitted:** a private inline member of a class whose
   vtable is in the unit is emitted out of line (`-fno-weak`) even when every call
   is inlined; declare it `TSTRIPPED` in the class and define it `inline` before
@@ -1013,7 +1013,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **An array base kept in a register:** `T &operator[](int i) { T *p = m_aItems; return p[i]; }` makes ProDG keep `&array.m_aItems[0]` (from the constructor loop) in a saved register and index it with `mulli; lwzx base,off`; `return m_aItems[i];` folds the member offset into the index instead (`addi off,off,0x10; lwzx this,off`).
 - **A negated vector with `w` copied through** (`lfs f11,0xc(r9) ... stfs f11,0xc(r9)`) is `v.Set(-v.x, -v.y, -v.z, v.w)`; `Negate3()` leaves `w` alone and gives different code.
 - **Float static initialisers that must stay run-time:** `static TFLOAT s = 50.0f * 0.0174532942f;` is folded. `static inline TFLOAT DegreesToRadians(TFLOAT d) { return d * 0.0174532942f; }` and `static TFLOAT s = DegreesToRadians(50.0f);` gives the original's `lfs; lfs; fmuls; stfs` in the `__static_initialization_and_destruction_0`.
-- **A member destructor inlined into another** (`~TUnk7F1DB0E0` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
+- **A member destructor inlined into another** (`~APulsingTwinEffect` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
 
 ## A float constant used several times in a constructor
 
@@ -1037,10 +1037,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **An explicit empty virtual destructor stores the vtable:** a derived class without a written destructor gets an implicit one that doesn't set the vtable pointer before calling the base destructor; `virtual ~X() {}` does (the original's `fn_7F0446C4` and its siblings).
 - **`#include <new>` in a unit that only has data:** without it the object has no "bad_alloc" at the start of `.rodata`, and the linked rodata is 8 bytes short (the unit's `.rodata` range starts at the string).
 - **Several "bad_alloc" strings in one unit's `.rodata` mean several source files; none before the first function means the first file has no `<new>`.** A unit whose floats come before "bad_alloc" (0x7F1E37D8's first five functions) is a file without `<new>` followed by one with it: split `splits.txt` at the first function of the second file and move `.ctors`/`.dtors` with it.
-- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (TUnk7F1E1E94's stop, AEntityFollowParticle's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
+- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (APlacedParticle's stop, AEntityFollowParticle's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
 - **A class with an explicit `__asm__` label on its destructor breaks array destruction:** `AFleabotBoss`'s `m_aLegs[2]` failed with "no matching function for call to `__dt (int)`". Declare the destructor plainly and rename the symbol afterwards.
 
-- **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`TUnk7F1E30B4::m_oBeam`) passes 2, as the original does.
+- **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`AShrinkRayBeam::m_oBeam`) passes 2, as the original does.
 - **`!(a < b)` in an early return gives the `blt`-to-the-next-test form** (`if (!(-lim < pos)) return GetFloat();`), which `a >= b` does not: the second form branches the other way with a `cror`. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` is the `fadds f0,f0,f0` doubling plus a -1.0f loaded in each branch; `GetFloat() + fMinusOne` hoists the constant into a register.
 - **A pointer variable per lookup stops GCC from folding the field offset into the base** (`pTo = &m_aoBeams[pBeam->m_iUnkA0]; pTo->m_pUnkA4` gives `add; lwz 0xA4(rX)`, where `m_aoBeams[idx].m_pUnkA4` gives `addi base,0xA4; lwzx`). Two induction pointers in a loop (`pFollower` returned, `pCheck` tested) come from keeping both variables in the source.
 - **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`AShrinkRayEffect::SpreadBeams`).
@@ -1070,7 +1070,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - A unit whose `.rodata` has several `"bad_alloc"` strings is several source files; the code boundaries are found from what the rodata between two `"bad_alloc"`s holds: the float constants are in function order, the vtables come after them (a vtable for a class with all-inline virtuals comes before the constants of its inline members), and a file's own static-initialiser strings come last. A file with only a `"bad_alloc"` has code that needs no data.
 - **Every included header can add to `.rodata`**: the `[ERROR] %s is to long...` text and the `TTextureFactoryHAL`/`TTextureResourceHAL` strings come from the stripped inline members of headers (`TSkeleton.h`, `TRenderName.h`, `ANTEntityManager.h`, `TTexture*`...). A linked unit has to include exactly the headers the original file did; check with `build/binutils/powerpc-eabi-objdump -s -j .rodata` on a manual `ngccc` compile before linking. The `[ERROR]` text starts 8-aligned after an empty `""` (one byte at +0xC after `"bad_alloc"`) and 4-aligned (+0xC) otherwise.
 - **A second base's vtable**: ProDG reuses the base's own vtable when the derived class overrides nothing from it, and a fresh copy has the subobject offset (e.g. `-0x18`) in slot 0. A local vtable with the base's exact slots and a 0 in slot 0 is an intermediate class; give it one `inline virtual` slot redeclared with the base function's `__asm__` name and no body (game/AAIMoveProbe.cpp, `TUnk80097BC0`). Local vtables of classes with only inline virtuals come out in the reverse order of the class declarations.
-- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `TUnk7F182EBC`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
+- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `AFreezeRayFunctor`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
 - **A class with only inline virtual functions** (`#pragma interface` header + `#pragma implementation "NAME.h"` in one unit): the unit emits the vtable, then the inline members in declaration order. Definitions with `__asm__` labels have to be `inline` outside the class body.
 - **A base class that must not emit its own vtable**: don't define its virtuals as `Base::Fn` (that makes the base's vtable appear in `.rodata`). Declare the slots in the derived class (same asm labels) and define them `inline` after it: they are emitted with the derived vtable, in declaration order.
 - **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`TUnk801958E8Singleton`).
@@ -1098,7 +1098,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; blt; cmpwi 2; beq ...`; a `TINT` selector gives `cmpwi 1; beq; bgt; ...`. When the original has `cmplwi rN, 1; blt`, the selector is unsigned.
 - A local `TVector2 v = *p;` (the user-declared copy constructor, float loads and stores through the stack slot) keeps the local's address out of a register; `TVector2 v; v = *p;` (implicit `operator=`, word copies) makes GCC hoist `&v` into a register used by every later call. Which one the original used shows in whether the second store goes to `4(rN)` or to `0x14(r1)`. Even with identical copies, the choice moves the floating-point registers of the arithmetic that follows (`TMath::LineVsLine2D`: `TVector2 vLine1 = a_rcEnd1; vLine1 -= a_rcStart1;` matches, declare-then-assign is 14 instructions off in register numbers only).
-- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TUnkBlockArray`).
+- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TBlockPointerArray`).
 - A run of independent member stores in a reset function (28 default values in `ASplashParticles::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
 - A block of independent local computations (positions from a rectangle and margins) has one source order whose register allocation matches: the scheduler hides the order, but the register numbers follow it (which value gets the volatile `r12` and which a saved register). Write every permutation as a whole file and run `tools/fncmp.py SRC SYM SYM --sweep FILES...` (720 orders of 6 statements compile in about 5 s; split more than ~2000 files into chunks, or the argument list is too long). Five GUI `Paint` functions went from about 40 to 2 differing instructions this way.
 - A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`lwz r0, 0x8(r30)`, `this` of the accessor); the plain field read (`oOffset.m_iWidth`) addresses the stack directly (`lwz r0, 0x10(r1)`).
@@ -1493,7 +1493,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `<new>`; through `toshi/TSkeleton.h` first it is only 4-aligned.
 - **Inline members defined in a header leak their strings into every unit
   that includes it.** Define a stripped inline whose strings belong to one
-  unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
+  unit in that unit's `.cpp` (ARibbonParticlesView's two ribbon strings live in
   APickupSolid.cpp).
   This includes a constructor's member initialisers: `ASSeqActor()
   : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
@@ -1517,7 +1517,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect
-  TUnk7F1F2734 is game/Unk7F1F2734.cpp. Like the other effect units
+  AInvulnerabilityImpact is game/Unk7F1F2734.cpp. Like the other effect units
   (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
   own string, after the `"bad_alloc"` and padding.
 - **An unowned `"bad_alloc"` + `"[ERROR]"` + TTexture block right before a
@@ -1610,7 +1610,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A unit's zero-initialised pointer that sits among the template statics
   at the end of `.sbss`** (with `_t14TGlobalEmitter...` and `__sn_` guards,
   not in the unit's own `.sbss` range) is a common symbol: a static class
-  member defined without an initialiser (`TUnk8005D1E8
+  member defined without an initialiser (`AEnemyLOSCollisionFunctor
   *AEnemyBehaviour::ms_pLOSCallback;`, `nm` shows `C`). A file-scope
   `static` goes into the unit's `.sbss`, and a plain global without
   `static` is `B` (C++ has no tentative definitions), so both move the
@@ -2405,7 +2405,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   assignment.** `a16 = 0; b32 = 0; c16 = 0;` loads 0 into one register for
   the halfword stores and another for the word store; `b32 = 0; a16 = c16
   = 0;` (or any chain mixing them) stores all three from one `li r0,0`
-  (Nicktoons Unite!'s TUnk7F2204E4::Unk11; three different chain orders
+  (Nicktoons Unite!'s AMilkParticles::Unk11; three different chain orders
   give the same code).
 - **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
   when a loop calls a method on the same object at its top, the original's
@@ -2662,7 +2662,7 @@ look at what is missing, extra, or in another order:
   also fixes the alignment: a unit whose 8-aligned vtable sits 4 bytes
   after the start begins 4 bytes before its first referenced constant.
 - **A second `"bad_alloc"` inside one unit's range** means two source
-  files: AShieldBob's impact effect (`game/TUnk7F1F1AF4.cpp`) ends with
+  files: AShieldBob's impact effect (`game/ABobShieldImpact.cpp`) ends with
   its vtable before AShieldVlad's own `"bad_alloc"`.
 - **An out-of-line copy the original lacks**, such as an inline `const`
   member used only by other units, is declared `TSTRIPPED` and defined
@@ -2692,7 +2692,7 @@ look at what is missing, extra, or in another order:
   `t.SetTranslation(t.m_aVectors[2].x, t.m_aVectors[2].y + d)`: the store of
   the unchanged x is dropped, and the register choice and store order of a
   preceding `SetIdentity` follow the original (GCSaveLoadState,
-  AInGameQuitScreen, TUnk7F1CD46C).
+  AInGameQuitScreen, AInGamePlayerScreen).
 - **dtk can miss a relocation**: a `lis` whose paired `lfs` sits after a
   branch is left without one, and fncmp shows `~~` on an identical
   instruction. Add it under `add_relocations` in `config.yml` (APropPortal).

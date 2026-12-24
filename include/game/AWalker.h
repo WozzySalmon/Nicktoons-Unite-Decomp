@@ -7,7 +7,7 @@
 #include "game/AWalkerShockwave.h"
 #include "game/AWalkerGrabBeam.h"
 #include "game/AWalkerChains.h"
-#include "game/TUnk7F1E37D8.h"
+#include "game/AParticleTrail.h"
 #include "toshi/TVector4.h"
 
 class AAnimationBreakpointFrame;
@@ -77,7 +77,7 @@ public:
     TINT m_aFlagsAB8[4];                     // 0xAB8: one flag per point
     TINT m_iStateAC8;                        // 0xAC8
     TUINT8 m_aUnkACC[0x4];                   // 0xACC..0xACF
-    TUnk7F1E37D8 m_oUnkAD0;                  // 0xAD0..0xB13: the effect block
+    AParticleTrail m_oUnkAD0;                  // 0xAD0..0xB13: the effect block
     TUINT8 m_aUnkB14[0xC];                   // 0xB14..0xB1F
 };
 

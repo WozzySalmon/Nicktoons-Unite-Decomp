@@ -2,7 +2,7 @@
 #define GAME_AREWARDPICKUPS_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class ANTWorldEntity;
 
@@ -13,7 +13,7 @@ extern const TINT lbl_8007FB74[9];
 // power pickup can turn into. The functions that build and use it are static
 // functions in game/APickupUnlimitedPower.cpp; those the code cannot name
 // keep their addresses.
-class ARewardPickups : public TUnkSingletonBaseD<ARewardPickups> {
+class ARewardPickups : public TStaticSingletonCleared<ARewardPickups> {
 public:
     ARewardPickups();
     ~ARewardPickups();

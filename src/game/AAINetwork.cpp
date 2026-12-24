@@ -12,7 +12,7 @@
 #include "game/ATerrainInterface.h"
 #include "game/AAIMoveProbe.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
 #include "game/TResetMonitor.h"
 #include "game/Unk7F28E5DC.h"
@@ -771,7 +771,7 @@ extern const TFLOAT g_fProbeGroundCos __asm__("lbl_801981D0");
 
 // The link builder's ground search: only floors flatter than 50 degrees.
 // The original's vtable (lbl_80096588) has a null destructor slot.
-class AAINetworkGroundFilter : public TUnk8004FF50 {
+class AAINetworkGroundFilter : public AGroundSearchFunctor {
 public:
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
 };

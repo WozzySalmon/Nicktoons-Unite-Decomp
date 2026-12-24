@@ -1,5 +1,5 @@
 // Unit 0x7F1EE95C-0x7F1EF3F8: the glow effect Timmy's shield makes three of
-// (TUnk7F1EE95C), and the pool of spark entries it takes from.
+// (ATimmyShieldGlow), and the pool of spark entries it takes from.
 
 #include <new>
 #include "toshi/TTextureFactory.h" // its inline functions write this unit's first strings
@@ -13,20 +13,20 @@ extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
 // The entries the sparks use (lbl_801974F0): all sixteen made at the level's start.
-T2DList<TUnk7F1EF36C> g_oShieldTimmySparkPool;
+T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
 
-TUnk7F1EE95C::TUnk7F1EE95C()
+ATimmyShieldGlow::ATimmyShieldGlow()
     : AShieldEffect(TString8("fx_ttshieldimpact", TNULL), 1.0f), m_fUnk40(0.0f), m_pUnk44(TNULL)
 {
     m_iUnkC = 0x3E;
 }
 
-TUnk7F1EE95C::~TUnk7F1EE95C()
+ATimmyShieldGlow::~ATimmyShieldGlow()
 {
     ClearSparks();
 }
 
-void TUnk7F1EE95C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
     m_fUnk40 = 3.0f;
@@ -39,29 +39,29 @@ void TUnk7F1EE95C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a
         m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_8019725C);
 }
 
-void TUnk7F1EE95C::Stop()
+void ATimmyShieldGlow::Stop()
 {
     AShieldEffect::Stop();
     m_fUnk40 = 0.0f;
     ClearSparks();
 }
 
-void TUnk7F1EE95C::ClearSparks()
+void ATimmyShieldGlow::ClearSparks()
 {
     if (m_pUnk44) {
         m_pUnk44->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
         m_pUnk44 = TNULL;
     }
     while (!m_oSparks.IsEmpty()) {
-        T2DList<TUnk7F1EF36C>::Iterator it = m_oSparks.Begin();
+        T2DList<ATimmyShieldSpark>::Iterator it = m_oSparks.Begin();
         T2GenericDList::Node *pNode = it.m_pNode;
-        T2DList<TUnk7F1EF36C>::Iterator itCopy(pNode);
-        T2DList<TUnk7F1EF36C>::Iterator itNext = m_oSparks.Erase(itCopy);
-        g_oShieldTimmySparkPool.PushBack((TUnk7F1EF36C *)pNode);
+        T2DList<ATimmyShieldSpark>::Iterator itCopy(pNode);
+        T2DList<ATimmyShieldSpark>::Iterator itNext = m_oSparks.Erase(itCopy);
+        g_oShieldTimmySparkPool.PushBack((ATimmyShieldSpark *)pNode);
     }
 }
 
-void TUnk7F1EE95C::Update(TFLOAT a_fDeltaTime)
+void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk8 == 0)
         return;
@@ -96,7 +96,7 @@ void TUnk7F1EE95C::Update(TFLOAT a_fDeltaTime)
                 vDirection.Normalise();
                 TVector4 vOffset = vDirection * lbl_80198388;
                 pParticle->SetPosition(vBase + vOffset);
-                TUnk7F1EF36C *pEntry = g_oShieldTimmySparkPool.PopBack();
+                ATimmyShieldSpark *pEntry = g_oShieldTimmySparkPool.PopBack();
                 pEntry->m_pUnk8 = pParticle;
                 pEntry->m_vUnk10 = vOffset;
                 m_oSparks.PushBack(pEntry);
@@ -105,21 +105,21 @@ void TUnk7F1EE95C::Update(TFLOAT a_fDeltaTime)
     } while (fInterval <= m_fUnk60);
 }
 
-void TUnk7F1EE95C::SetPosition(const TVector4 &a_rcPosition)
+void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
 {
     AShieldEffect::SetPosition(a_rcPosition);
     TVector4 vBase;
     GetModelPosition(m_refModel0, vBase);
-    T2DList<TUnk7F1EF36C>::Iterator it = m_oSparks.Begin();
+    T2DList<ATimmyShieldSpark>::Iterator it = m_oSparks.Begin();
     while (it != m_oSparks.End()) {
         AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
         if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk44) {
             T2GenericDList::Node *pNode = it.m_pNode;
-            T2DList<TUnk7F1EF36C>::Iterator itCopy(pNode);
+            T2DList<ATimmyShieldSpark>::Iterator itCopy(pNode);
             it = m_oSparks.Erase(itCopy);
-            g_oShieldTimmySparkPool.PushBack((TUnk7F1EF36C *)pNode);
+            g_oShieldTimmySparkPool.PushBack((ATimmyShieldSpark *)pNode);
         } else {
             pParticle->SetPosition(vBase + it->m_vUnk10);
             ++it;
@@ -131,7 +131,7 @@ void TUnk7F1EE95C::SetPosition(const TVector4 &a_rcPosition)
 void CreateSparkPool()
 {
     for (TINT i = 16; i != 0; i--) {
-        TUnk7F1EF36C *p = new TUnk7F1EF36C;
+        ATimmyShieldSpark *p = new ATimmyShieldSpark;
         g_oShieldTimmySparkPool.PushBack(p);
     }
 }

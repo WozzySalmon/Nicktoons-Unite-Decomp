@@ -170,12 +170,12 @@ void ABossBarHudElement::SetBarFraction(TFLOAT a_fFraction)
     m_pUnk80->GetPicture()->SetDimensions(fWidth, fPictureH);
 }
 
-void ABossBarHudElement::SetRecord(TUnk24 a_oRecord)
+void ABossBarHudElement::SetRecord(AHudRecord a_oRecord)
 {
     SetHudRecord(a_oRecord);
 }
 
-void ABossBarHudElement::SetBarRect(const TUnk7F016E88Rect &a_rRect)
+void ABossBarHudElement::SetBarRect(const ABossBarRect &a_rRect)
 {
     m_oRectA8 = a_rRect;
 }

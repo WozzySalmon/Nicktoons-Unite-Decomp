@@ -1,7 +1,7 @@
 // Unit 0x7F1F1F3C-0x7F1F2734: AShieldVlad (include/game/AShieldVlad.h).
 // The other three shield-glow handles and the impact effect AShieldVlad
 // allocates are in game/Unk7F1F0768.cpp; AShieldBob's impact effect is the
-// unit before this one (game/TUnk7F1F1AF4.cpp).
+// unit before this one (game/ABobShieldImpact.cpp).
 
 #include <new>
 // AShieldVlad.h's stripped inline writes the empty string just after
@@ -13,8 +13,8 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
 #include "game/AShieldEffect.h"
-#include "game/TUnk7F1F0CBC.h"
-#include "game/TUnk7F1F1AF4.h"
+#include "game/AShieldImpactEffect.h"
+#include "game/ABobShieldImpact.h"
 
 TDEFINE_CLASS_NORUNTIME(AShieldVlad, AShield, 0x10000, 1);
 
@@ -27,7 +27,7 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     AShieldEffect **pp = m_apUnk150;
     AShieldEffect **ppEnd = m_apUnk150 + 2;
     do {
-        *pp = new TUnk7F1F0CBC(a_fUnk);
+        *pp = new AShieldImpactEffect(a_fUnk);
         pp++;
     } while ((TINT)pp <= (TINT)ppEnd);
 

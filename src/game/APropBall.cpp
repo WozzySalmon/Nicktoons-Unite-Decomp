@@ -14,7 +14,7 @@
 #include "game/AModelManager.h"
 
 extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
-extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
+extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
@@ -55,7 +55,7 @@ void APropBall::CreateCollision()
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *GetHalfSize();
@@ -65,7 +65,7 @@ void APropBall::CreateCollision()
 
 void APropBall::CreateModel(TPString8 &a_rName)
 {
-    TUnk80195678 *pTable = lbl_80195678;
+    AAnimatableObjectManagerView *pTable = lbl_80195678;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
         m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);

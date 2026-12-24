@@ -7,8 +7,8 @@
 #include "game/AActorBoxGhost.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ADPL1RatCatchingState.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk80195958.h"
+#include "game/AShadowManagerView.h"
+#include "game/AWorldStateView.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
@@ -41,7 +41,7 @@ AActorBoxGhost::AActorBoxGhost()
     SetVisible(1);
 
     m_strUnk8 = "boxGhost";
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_pUnk178 = CreateNamedAnimation(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
 }
@@ -59,16 +59,16 @@ void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk170 == 0) {
         if (m_iUnk174 == 0) {
-            TUnk80195958::ms_pSingleton->AddChildState(new ADPL1RatCatchingState());
+            AWorldStateView::ms_pSingleton->AddChildState(new ADPL1RatCatchingState());
             m_iUnk174 = 1;
         } else {
-            TUnk80195958::ms_pSingleton->ShowMessage(
+            AWorldStateView::ms_pSingleton->ShowMessage(
                 T2Locale::ms_pSingleton->GetString(0xAE),
                 AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
         }
     } else {
         m_pAnimD0->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
-        TUnk80195958::ms_pSingleton->ShowMessage(
+        AWorldStateView::ms_pSingleton->ShowMessage(
             T2Locale::ms_pSingleton->GetString(0xB0),
             AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
     }

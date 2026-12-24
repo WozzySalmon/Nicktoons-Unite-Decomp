@@ -9,8 +9,8 @@
 extern "C" {
 // The memory-card library (Nintendo's SDK): open and close a file, and read
 // the free bytes and file entries.
-TINT fn_80034C50(TINT a_iChannel, const TCHAR *a_szFileName, TUnk7F24187CFile *a_pFile);
-TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
+TINT fn_80034C50(TINT a_iChannel, const TCHAR *a_szFileName, CARDFileInfo *a_pFile);
+TINT fn_80034D6C(CARDFileInfo *a_pFile);
 TINT fn_80031E28(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree);
 }
 
@@ -26,7 +26,7 @@ GCFindFileState::GCFindFileState()
 
 GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
 {
-    TUnk7F24187CFile oFile;
+    CARDFileInfo oFile;
 
     GCSaveLoadState::RunStep(a_fDeltaTime);
 

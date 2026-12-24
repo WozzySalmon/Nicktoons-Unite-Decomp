@@ -5,10 +5,10 @@
 #include "game/T2GUIElement.h"
 #include "game/APlayerManager.h"
 #include "game/AVibratorManager.h"
-#include "game/TUnk7F1C9FA4.h"
+#include "game/AInGameMainMenuStateView.h"
 #include "game/AGUIMessagePrompt.h"
 #include "game/AInGameMainMenuState.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/APlayerEntity.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALoadingScreenState.h"
@@ -41,8 +41,8 @@ struct TUnk7F013228Node {
 
 
 // The two-word controller records in the state's list at 0x2C8.
-struct TUnk7F013FCC {
-    TUnk7F013FCC(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iUnk04(a_iUnk) {}
+struct AControllerRecord {
+    AControllerRecord(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iUnk04(a_iUnk) {}
 
     TInputDeviceController *m_pDevice; // 0x0
     TINT m_iUnk04;                     // 0x4

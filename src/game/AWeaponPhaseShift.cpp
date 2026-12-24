@@ -1,7 +1,7 @@
 // Unit 0x7F196DB0-0x7F1974E8: AWeaponPhaseShift (include/game/AWeaponPhaseShift.h).
 #include <new>
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "toshi/TString8.h"
 #include "toshi/T2RedBlackTree.h"
 #include "game/AWeaponPhaseShift.h"
@@ -9,7 +9,7 @@
 #include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"
@@ -60,8 +60,8 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
             AWeaponManager::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
-            TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
-            TUnk80195958::ms_pSingleton->ShowHUD();
+            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+            AWorldStateView::ms_pSingleton->ShowHUD();
         }
     }
     if (m_iUnk1C == 1) {
@@ -109,7 +109,7 @@ void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
         return;
     }
     ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-    ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x188;
+    ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0x188;
 }
 
 void AWeaponPhaseShift::SetPhasedFist(TINT a_iMode)

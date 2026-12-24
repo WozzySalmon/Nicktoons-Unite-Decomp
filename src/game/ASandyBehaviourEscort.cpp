@@ -9,10 +9,10 @@
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
 #include "game/ASandy.h"
-#include "game/TUnk7F1B93D4.h"
+#include "game/AEscortWaypointView.h"
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D48.h"
+#include "game/AGlowManagerView.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
 
@@ -72,15 +72,15 @@ void ASandyBehaviourEscort::SelectSchedule()
     if (fDX * fDX + fDZ * fDZ <= lbl_80195A90 * lbl_80195A90) {
         if (m_iUnkEC != TNULL)
             return;
-        if (static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC != TNULL) {
+        if (static_cast<AEscortWaypointView *>(m_pUnkC8)->m_pUnkDC != TNULL) {
             TINT iZero = 0;
             TINT aiUnk[2];
             aiUnk[0] = iZero;
             aiUnk[1] = iZero;
-            static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC->OnTriggered(m_pUnkC8, aiUnk);
+            static_cast<AEscortWaypointView *>(m_pUnkC8)->m_pUnkDC->OnTriggered(m_pUnkC8, aiUnk);
         }
         m_pUnkE0 = m_pUnkC8;
-        m_pUnkC8 = static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkD8;
+        m_pUnkC8 = static_cast<AEscortWaypointView *>(m_pUnkC8)->m_pUnkD8;
         if (m_pUnkC8 == TNULL) {
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
@@ -124,7 +124,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
-            TUnk80195D48::ms_pSingleton->StartStunRing(pOwner);
+            AGlowManagerView::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iId));
         }
         if (((ANTCharEntity *)m_pUnk0C)->IsDead() && ((ANTCharEntity *)m_pUnk0C)->GetState() != 0x83) {

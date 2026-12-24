@@ -10,7 +10,7 @@
 extern const TCHAR *g_szSoundPath __asm__("lbl_80195740");
 // The memory pools' allocators (game/Unk7F00668C.cpp); the banks use the
 // sound pool's.
-extern TUnk800AEA30 g_aPoolAllocators[3] __asm__("lbl_800E86DC");
+extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("lbl_800E86DC");
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 extern T2GlobalAllocator lbl_80197624;
 

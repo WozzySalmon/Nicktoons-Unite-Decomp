@@ -15,13 +15,13 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
-extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
+extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 
 AAnimatableObject *ATimmyWeapon::CreateModel(TPString8 *a_pString)
 {
-    TUnk80195678 *pUnk = s_pUnk;
+    AAnimatableObjectManagerView *pUnk = s_pUnk;
     void *pFound = pUnk->FindType(a_pString);
     if (pFound == TNULL) {
         const TCHAR *szName = a_pString->GetString8().m_pBuffer;

@@ -10,10 +10,10 @@ class TTextureResourceHAL;
 // One texture of a loaded graphics file (the base of AMaterialLibraryTexture, 8
 // bytes): the renderer's texture object. Its code is in
 // src/game/Unk7F05EF50.cpp.
-class TUnk7F060D94 {
+class ATexture {
 public:
-    TUnk7F060D94();
-    ~TUnk7F060D94();
+    ATexture();
+    ~ATexture();
 
     // Frees the texture object.
     void Destroy();
@@ -29,7 +29,7 @@ public:
 // a member, then its name. (The array destructor passes flag 2 to both.)
 class AMaterialLibraryTexture {
 public:
-    TUnk7F060D94 m_oUnk00; // 0x0
+    ATexture m_oUnk00; // 0x0
     TString8 m_oName;      // 0x8
 };
 

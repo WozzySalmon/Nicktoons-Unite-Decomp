@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -72,12 +72,12 @@ AHudLivesCounter::AHudLivesCounter()
     m_uiUnk10C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_iUnk110 = 0;
     m_fUnk114 = 0.0f;
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
     m_iUnk108 = ALivesManager::ms_pSingleton->GetLives();
     Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
 
     m_pUnkB8 = new AGUIFadingText();
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
     m_iUnkB4 = (TINT)pFont;
     m_pUnkB8->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, 1.0f));
     m_pUnkB8->SetAttachment(4, 4);
@@ -198,7 +198,7 @@ void AHudLivesCounter::UpdateLives()
         m_iUnk108 = 0;
     Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
     m_pUnkB8->GetText()->SetText(m_awszUnkC4);
-    m_pUnkB8->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_iUnkB4)->GetWidth(m_awszUnkC4, 1.0f));
+    m_pUnkB8->GetText()->SetLayoutWidth(((AMenuFont *)m_iUnkB4)->GetWidth(m_awszUnkC4, 1.0f));
 }
 
 void AHudLivesCounter::Render()

@@ -143,7 +143,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     trb.SetMemoryFunctions(MallocPool2, FreePool2, TNULL);
     trb.Load(a_rName, 0);
     AModelLighting::ms_pSingleton->ClearLights();
-    TUnk7F069A64List *pTable = (TUnk7F069A64List *)trb.GetSymbolAddress("Main");
+    AEntityParamList *pTable = (AEntityParamList *)trb.GetSymbolAddress("Main");
 
     {
         TPString8 strUnk;
@@ -166,7 +166,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 TVector4 vDimensions;
                 TVector4 vPosition = *rEntry.m_pVector;
                 rEntry.GetValue(vDimensions, "AABBDimensions");
-                TUnk7F0699C0 *pSections = rEntry.FindParam("Sections");
+                AEntityParam *pSections = rEntry.FindParam("Sections");
                 const char **ppNames;
                 TINT iCount;
                 if (pSections->m_iUnk08 == 7) {
@@ -322,17 +322,17 @@ void ANTEntityManager::ReserveEnemyType(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd
     it = m_oTree.Find(a_iKey);
     if (it != m_oTree.End()) {
         if (a_bAdd) {
-            TUnk7F0805A8Data &rData = it->m_Second;
+            AEntityTypeCount &rData = it->m_Second;
             rData.m_iCount += a_iCount;
         } else {
-            TUnk7F0805A8Data &rData = it->m_Second;
+            AEntityTypeCount &rData = it->m_Second;
             if (rData.m_iCount < a_iCount)
                 rData.m_iCount = a_iCount;
         }
-        TUnk7F0805A8Data &rData = it->m_Second;
+        AEntityTypeCount &rData = it->m_Second;
         rData.m_iTotal += a_iCount;
     } else {
-        TUnk7F0805A8Data data;
+        AEntityTypeCount data;
         data.m_iCount = a_iCount;
         data.m_iTotal = a_iCount;
         m_oTree.Insert(a_iKey, data);

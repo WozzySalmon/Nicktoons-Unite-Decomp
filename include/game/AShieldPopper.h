@@ -3,7 +3,7 @@
 
 #include "game/AShield.h"
 #include "game/TUnk7F0A7658.h"
-#include "game/TUnk7F1F4810.h"
+#include "game/APopperShieldEffect.h"
 
 // A shield with three small impact effects at 0x150. Its main vtable is
 // lbl_800A0150 and its TObject vtable lbl_800A0410. Only the virtual

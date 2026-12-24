@@ -12,7 +12,7 @@
 #include "game/ACrocker.h"
 #include "game/ACrockerBehaviour.h"
 #include "game/ACrockerSchedule.h"
-#include "game/TUnk7F1FE320.h"
+#include "game/ASpawnRingManager.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -25,9 +25,9 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/APlayerManager.h"
 #include "game/ACameraController.h"
-#include "game/TUnk7F111F98.h"
+#include "game/ACrockerStages.h"
 #include "game/TUnk7F16D5C4.h"
-#include "game/TUnk7F10F500.h"
+#include "game/AHoverOffset.h"
 #include "game/ACrockerWaypoints.h"
 #include "game/AApplication.h"
 #include "game/AAISteer.h"
@@ -37,7 +37,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ALetterBoxHudElement.h"
@@ -131,7 +131,7 @@ static TUnk80129B00 s_aStrafeLines[3] = {
 // TMath::PI, read from memory.
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
-// The two turn speeds of TUnk7F10F500 (radians per second), set by the
+// The two turn speeds of AHoverOffset (radians per second), set by the
 // static initialiser. As const, Update reads them in the original's
 // order.
 extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
@@ -182,12 +182,12 @@ extern ACameraController *lbl_80195960 __asm__("lbl_80195960");
 
 
 void InitPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName);
-void SetPickerTest(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue);
-TBOOL PickRandomPoint(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut);
+void SetPickerTest(AWaypointSearch *a_pRecord, AWaypointTest *a_pValue);
+TBOOL PickRandomPoint(AWaypointSearch *a_pRecord, TVector4 &a_rOut);
 
-void SetPickerList(TUnk7F110AD4 *a_pRecord, ACrockerWaypoints *a_pValue);
+void SetPickerList(AWaypointSearch *a_pRecord, ACrockerWaypoints *a_pValue);
 
-void ResetPicker(TUnk7F110AD4 *a_pRecord);
+void ResetPicker(AWaypointSearch *a_pRecord);
 
 // ---- waypoint-list helpers -----------------------------------------------
 
@@ -195,13 +195,13 @@ static void ResetPointList(ACrockerWaypoints *a_pRecord);
 
 static void FillPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName);
 
-static void FillIndexList(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast);
+static void FillIndexList(AWaypointIndexList *a_pList, TINT a_iFirst, TINT a_iLast);
 
-static TINT GetIndexCount(const TUnk7F111074 *a_pList);
+static TINT GetIndexCount(const AWaypointIndexList *a_pList);
 
-static TINT GetIndex(const TUnk7F111074 *a_pList, TINT a_iIndex);
+static TINT GetIndex(const AWaypointIndexList *a_pList, TINT a_iIndex);
 
-static void RemoveIndex(TUnk7F111074 *a_pList, TINT a_iIndex);
+static void RemoveIndex(AWaypointIndexList *a_pList, TINT a_iIndex);
 
 static void StartNextStage(ACrocker *a_pBoss);
 
@@ -245,7 +245,7 @@ ACrocker::ACrocker()
     , m_pUnk67C(TNULL)
     , m_iUnk680(-1)
 {
-    m_pUnk674 = new TUnk7F10F500;
+    m_pUnk674 = new AHoverOffset;
     ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::SetVisible(1);
     pChar->CreateBaseComponents();
@@ -276,7 +276,7 @@ ACrocker::ACrocker()
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
     m_strUnk8 = "crocker";
-    SetHudElement((AHarvesterWalkBar *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
+    SetHudElement((AHarvesterWalkBar *)new ACrockerBossBar(static_cast<ANTCharEntity *>(this)));
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
     m_pUnk404->ShowElement(0);
@@ -380,7 +380,7 @@ void ACrocker::PostCreate()
         oFormat.Format("Stage%dspawn_%%.2d", i + 1);
         InitPointList(&m_pUnk678[i], oFormat);
     }
-    m_pUnk67C = new TUnk7F110AD4;
+    m_pUnk67C = new AWaypointSearch;
     SetPickerList(m_pUnk67C, m_pUnk678);
     ANTWorldEntityAnimated::PostCreate();
 }
@@ -699,7 +699,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             GetModelRef(this)->GetBoneMatrix(m_iUnk418, oMatrix);
             vPosition = oMatrix.GetTranslation();
             TUnk80070460 oAnyPoint;
-            TUnk7F110C64 oPastLine(vPosition, TVector4(0.0f, -42.0f, 0.0f, 1.0f), TVector4(3.5f, 6.5f, 2.0f, 1.0f));
+            AStrafePointTest oPastLine(vPosition, TVector4(0.0f, -42.0f, 0.0f, 1.0f), TVector4(3.5f, 6.5f, 2.0f, 1.0f));
             switch (m_iUnk410) {
             case 0:
             case 1:
@@ -1026,7 +1026,7 @@ void ACrocker::CheckStageComplete()
     case 0:
     case 1:
         AGameStateController::ms_pSingleton->Unk7F011918(
-            new TUnk7F110EBC(this));
+            new ACrockerCutSceneState(this));
         break;
     case 2:
         if (m_iUnk638 == 0) {
@@ -1262,7 +1262,7 @@ void ACrocker::MoveBelowRechargePoint()
     m_vUnk610 = rcRecharge - vUp * 20.0f;
 }
 
-TUnk7F10F500::TUnk7F10F500()
+AHoverOffset::AHoverOffset()
 {
     m_fUnk0 = 0.0f;
     m_fUnk4 = 0.0f;
@@ -1270,7 +1270,7 @@ TUnk7F10F500::TUnk7F10F500()
     m_iUnkC = 0;
 }
 
-void TUnk7F10F500::Update(TFLOAT a_fDeltaTime)
+void AHoverOffset::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnkC) {
     case 0:
@@ -1293,7 +1293,7 @@ void TUnk7F10F500::Update(TFLOAT a_fDeltaTime)
         m_fUnk4 -= fTwoPi;
 }
 
-void TUnk7F10F500::GetOffset(TVector4 &a_rOut)
+void AHoverOffset::GetOffset(TVector4 &a_rOut)
 {
     Unk7F312518(m_fUnk0);
     a_rOut.x = 0.0f;
@@ -1303,9 +1303,9 @@ void TUnk7F10F500::GetOffset(TVector4 &a_rOut)
 }
 
 // Helpers built from the object's state flags.
-void TUnk7F10F500::Start() { m_iUnkC = 1; }
+void AHoverOffset::Start() { m_iUnkC = 1; }
 
-void TUnk7F10F500::Stop() { m_iUnkC = 0; }
+void AHoverOffset::Stop() { m_iUnkC = 0; }
 
 // Slot 6, as ACalamitous's: a scripted sequence takes (a_iUnk1 != 0) or
 // gives back control. Taking it saves the transform and which components
@@ -1372,8 +1372,8 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
     if (m_oRecharge564 && (m_oRecharge564->m_uiUnk14 & 1)) {
         // A direct (not virtual) call through a reference keeps the
         // member's address in a register, as the original does.
-        TUnk7F1F6E64 &rFade = m_oUnk570;
-        rFade.TUnk7F1F6E64::Update(a_fDeltaTime);
+        ALinearPair &rFade = m_oUnk570;
+        rFade.ALinearPair::Update(a_fDeltaTime);
         m_oRecharge564->SetFXMeshValues(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
         m_fUnk568 += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
@@ -1571,25 +1571,25 @@ void FillPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szFormat)
     }
 }
 
-TUnk7F110AD4::TUnk7F110AD4()
+AWaypointSearch::AWaypointSearch()
     : m_pUnk0(TNULL), m_pUnk4(TNULL)
 {
 }
 
-void SetPickerList(TUnk7F110AD4 *a_pRecord, ACrockerWaypoints *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
+void SetPickerList(AWaypointSearch *a_pRecord, ACrockerWaypoints *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
 
-void SetPickerTest(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue) { a_pRecord->m_pUnk4 = a_pValue; }
+void SetPickerTest(AWaypointSearch *a_pRecord, AWaypointTest *a_pValue) { a_pRecord->m_pUnk4 = a_pValue; }
 
-void ResetPicker(TUnk7F110AD4 *a_pRecord)
+void ResetPicker(AWaypointSearch *a_pRecord)
 {
     FillIndexList(&a_pRecord->m_oUnk8, 0, GetNumPoints(a_pRecord->m_pUnk0));
 }
 
 // Takes random waypoints out of the list until one passes the record's test
 // and returns its position; TFALSE once the list is empty.
-TBOOL PickRandomPoint(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut)
+TBOOL PickRandomPoint(AWaypointSearch *a_pRecord, TVector4 &a_rOut)
 {
-    TUnk7F111074 *pList = &a_pRecord->m_oUnk8;
+    AWaypointIndexList *pList = &a_pRecord->m_oUnk8;
     for (;;) {
         if (!GetIndexCount(pList))
             return TFALSE;
@@ -1603,7 +1603,7 @@ TBOOL PickRandomPoint(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut)
     }
 }
 
-TUnk7F110C64::TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3)
+AStrafePointTest::AStrafePointTest(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3)
 {
     m_vUnk10 = a_r1;
     m_vUnk20 = a_r2;
@@ -1612,7 +1612,7 @@ TUnk7F110C64::TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVe
 
 // Accepts a position unless the vertical plane through m_vUnk10 and it
 // separates m_vUnk10 from m_vUnk20 by more than the box m_vUnk30 allows.
-TBOOL TUnk7F110C64::IsPositionAllowed(const TVector4 &a_rcPosition)
+TBOOL AStrafePointTest::IsPositionAllowed(const TVector4 &a_rcPosition)
 {
     TVector4 vDiff = a_rcPosition - m_vUnk10;
     TVector4 vNormal;
@@ -1641,54 +1641,54 @@ TBOOL TUnk7F110C64::IsPositionAllowed(const TVector4 &a_rcPosition)
 
 // ---- the state that plays the stage's cut scene --------------------------
 
-TUnk7F110EBC::TUnk7F110EBC(ACrocker *a_pBoss)
+ACrockerCutSceneState::ACrockerCutSceneState(ACrocker *a_pBoss)
 {
     m_pUnk64 = a_pBoss;
 }
 
-TUnk7F110EBC::~TUnk7F110EBC() {}
+ACrockerCutSceneState::~ACrockerCutSceneState() {}
 
-void TUnk7F110EBC::OnFadeOutDone()
+void ACrockerCutSceneState::OnFadeOutDone()
 {
     StartNextStage(m_pUnk64);
 }
 
-void TUnk7F110EBC::OnFadeInStart()
+void ACrockerCutSceneState::OnFadeInStart()
 {
     for (TINT i = 0; i < 4; ++i)
-        TUnk7F1FE320::ms_pSingleton->Spawn(APlayerManager::ms_pSingleton->GetPlayer(i));
+        ASpawnRingManager::ms_pSingleton->Spawn(APlayerManager::ms_pSingleton->GetPlayer(i));
 }
 
-void TUnk7F110EBC::OnInsertion()
+void ACrockerCutSceneState::OnInsertion()
 {
     TINT i = 0;
     AFadeTransitionState::OnInsertion();
     for (; i < 4; ++i)
-        TUnk7F1FE320::ms_pSingleton->Spawn(APlayerManager::ms_pSingleton->GetPlayer(i));
+        ASpawnRingManager::ms_pSingleton->Spawn(APlayerManager::ms_pSingleton->GetPlayer(i));
 }
 
-TBOOL TUnk7F110EBC::OnUpdate(TFLOAT a_fDeltaTime)
+TBOOL ACrockerCutSceneState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = AFadeTransitionState::OnUpdate(a_fDeltaTime);
     g_oTheApp.m_pUnk30->AddTime(a_fDeltaTime);
-    TUnk7F1FE320::ms_pSingleton->Update(a_fDeltaTime);
+    ASpawnRingManager::ms_pSingleton->Update(a_fDeltaTime);
     return bResult;
 }
 
-TUnk7F111074::TUnk7F111074() { SetCount(0); }
+AWaypointIndexList::AWaypointIndexList() { SetCount(0); }
 
-void FillIndexList(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast)
+void FillIndexList(AWaypointIndexList *a_pList, TINT a_iFirst, TINT a_iLast)
 {
     for (TINT i = 0; i < a_iLast - a_iFirst; ++i)
         *a_pList->At(i) = a_iFirst + i;
     a_pList->SetCount(a_iLast - a_iFirst);
 }
 
-TINT GetIndexCount(const TUnk7F111074 *a_pList) { return a_pList->Count(); }
+TINT GetIndexCount(const AWaypointIndexList *a_pList) { return a_pList->Count(); }
 
-TINT GetIndex(const TUnk7F111074 *a_pList, TINT a_iIndex) { return *a_pList->At(a_iIndex); }
+TINT GetIndex(const AWaypointIndexList *a_pList, TINT a_iIndex) { return *a_pList->At(a_iIndex); }
 
-void RemoveIndex(TUnk7F111074 *a_pList, TINT a_iIndex)
+void RemoveIndex(AWaypointIndexList *a_pList, TINT a_iIndex)
 {
     *a_pList->At(a_iIndex) = *a_pList->At(a_pList->Count() - 1);
     a_pList->SetCount(a_pList->Count() - 1);

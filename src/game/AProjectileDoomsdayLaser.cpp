@@ -73,7 +73,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     m_pUnk40->m_uiUnk14 |= 0x10;
 
     {
-        TUnk80195678 *pUnk = TUnk80195678::ms_pSingleton;
+        AAnimatableObjectManagerView *pUnk = AAnimatableObjectManagerView::ms_pSingleton;
         void *pFound = pUnk->FindType(&lbl_80197004);
         if (pFound == TNULL) {
             m_pUnk44 = pUnk->CreateObjectFromModel("fx_ddaytroopermissile", 0, 0);
@@ -295,7 +295,7 @@ void AProjectileDoomsdayLaser::Finish()
             delete m_pUnk48;
             m_pUnk48 = TNULL;
         }
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk44);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk44);
         m_pUnk44 = TNULL;
     }
     if (m_pUnk4C) {

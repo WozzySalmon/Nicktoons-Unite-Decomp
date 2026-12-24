@@ -48,9 +48,9 @@ TViewport *AGUIRenderObject::SetViewport(TViewport *a_pUnk34)
     return m_pUnk34;
 }
 
-TUnk7F035288 *AGUIRenderObject::SetGUISystem(TUnk7F035288 *a_pUnk38)
+TGUIScreenView *AGUIRenderObject::SetGUISystem(TGUIScreenView *a_pUnk38)
 {
-    TUnk7F035288 *pOld = m_pUnk38;
+    TGUIScreenView *pOld = m_pUnk38;
     m_pUnk38 = a_pUnk38;
     if (m_pUnk34 != TNULL && a_pUnk38 != TNULL) {
         TUnk7F035CA8 *pUnkCC = m_pUnk38->m_pUnkCC;
@@ -61,33 +61,33 @@ TUnk7F035288 *AGUIRenderObject::SetGUISystem(TUnk7F035288 *a_pUnk38)
     return pOld;
 }
 
-TUnk7F035288 *AGUIRenderObject::GetGUISystem()
+TGUIScreenView *AGUIRenderObject::GetGUISystem()
 {
     return m_pUnk38;
 }
 
-void TUnk7F03534C::SetRenderObject(AGUIRenderObject *a_pUnk4)
+void AGUIRenderHandler::SetRenderObject(AGUIRenderObject *a_pUnk4)
 {
     m_pUnk4 = a_pUnk4;
 }
 
-AGUIRenderObject *TUnk7F03534C::GetRenderObject()
+AGUIRenderObject *AGUIRenderHandler::GetRenderObject()
 {
     return m_pUnk4;
 }
 
-TINT TUnk7F03534C::BeginGUI()
+TINT AGUIRenderHandler::BeginGUI()
 {
-    TUnk7F035288 *pUnk38 = GetRenderObject()->GetGUISystem();
+    TGUIScreenView *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
         pUnk38->m_pUnkCC->Unk13();
     return 1;
 }
 
-TINT TUnk7F03534C::PaintGUI()
+TINT AGUIRenderHandler::PaintGUI()
 {
     AGUIRenderObject *pUnk4 = GetRenderObject();
-    TUnk7F035288 *pUnk38 = pUnk4->GetGUISystem();
+    TGUIScreenView *pUnk38 = pUnk4->GetGUISystem();
     if (pUnk38 != TNULL) {
         if (pUnk4->m_uiUnk3C == 0)
             pUnk38->Paint(TNULL);
@@ -97,9 +97,9 @@ TINT TUnk7F03534C::PaintGUI()
     return 1;
 }
 
-TINT TUnk7F03534C::EndGUI()
+TINT AGUIRenderHandler::EndGUI()
 {
-    TUnk7F035288 *pUnk38 = GetRenderObject()->GetGUISystem();
+    TGUIScreenView *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
         pUnk38->m_pUnkCC->Unk14();
     return 1;

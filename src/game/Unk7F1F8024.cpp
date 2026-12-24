@@ -1,8 +1,8 @@
-// Unit 0x7F1F8024-0x7F1F8380: the walker shield's flame model (TUnk7F1F8024,
-// include/game/TUnk7F1F8024.h).
+// Unit 0x7F1F8024-0x7F1F8380: the walker shield's flame model (AShieldFlame,
+// include/game/AShieldFlame.h).
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1F8024.h"
+#include "game/AShieldFlame.h"
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
@@ -15,7 +15,7 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 // Three colour words the constructor stores each time it runs.
 extern TUINT32 lbl_800B82A8[3] __asm__("lbl_800B82A8");
 
-TUnk7F1F8024::TUnk7F1F8024()
+AShieldFlame::AShieldFlame()
     : m_pModel(TNULL)
 {
     {
@@ -29,7 +29,7 @@ TUnk7F1F8024::TUnk7F1F8024()
     lbl_800B82A8[2] = 0x0000FFFF;
 }
 
-TUnk7F1F8024::~TUnk7F1F8024()
+AShieldFlame::~AShieldFlame()
 {
     AModelInstance *pModel = m_pModel;
     if (pModel) {
@@ -38,28 +38,28 @@ TUnk7F1F8024::~TUnk7F1F8024()
     }
 }
 
-void TUnk7F1F8024::Set(TINT a_iIndex, TFLOAT a_fValue)
+void AShieldFlame::Set(TINT a_iIndex, TFLOAT a_fValue)
 {
     m_fValue = a_fValue;
     m_iIndex = a_iIndex;
 }
 
-void TUnk7F1F8024::SetVisible(TINT a_iUnk)
+void AShieldFlame::SetVisible(TINT a_iUnk)
 {
     m_pModel->SetVisible(a_iUnk);
 }
 
-void TUnk7F1F8024::SetMatrix(const TMatrix44 &a_rMatrix)
+void AShieldFlame::SetMatrix(const TMatrix44 &a_rMatrix)
 {
     m_pModel->SetMatrix(a_rMatrix);
 }
 
-void TUnk7F1F8024::SetPosition(const TVector4 &a_rPosition)
+void AShieldFlame::SetPosition(const TVector4 &a_rPosition)
 {
     m_pModel->SetPosition(a_rPosition);
 }
 
-void TUnk7F1F8024::UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond)
+void AShieldFlame::UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond)
 {
     TFLOAT fTime = a_fFirst + m_fValue;
     if (fTime >= 0.5f)

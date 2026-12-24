@@ -5,7 +5,7 @@
 
 // The object in lbl_8019565C (the "Main" symbol of huddata.trb, built in
 // game/Unk7F015224.cpp). Only the members the decompiled units read.
-class TUnk8019565C00;
+class AHudBarData;
 class TUnk8019565C20;
 
 // The counter HUD's huddata block (AHudData+0x24, read by
@@ -19,20 +19,20 @@ public:
 
 class AHudData {
 public:
-    TUnk8019565C00 *m_pUnk00; // 0x0: the walk-bar record block
-    TUnk8019565C00 *m_pUnk04; // 0x4
-    TUnk8019565C00 *m_pUnk08; // 0x8: Vlad's HUD block
-    TUnk8019565C00 *m_pUnk0C; // 0xC
-    TUnk8019565C00 *m_pUnk10; // 0x10: Plankton's HUD block
-    TUnk8019565C00 *m_pUnk14; // 0x14: Crocker's HUD block
-    TUnk8019565C00 *m_pUnk18; // 0x18: Calamitous's HUD block
-    TUnk8019565C00 *m_pUnk1C; // 0x1C: the JellyFishHarvester walk-bar's block
+    AHudBarData *m_pUnk00; // 0x0: the walk-bar record block
+    AHudBarData *m_pUnk04; // 0x4
+    AHudBarData *m_pUnk08; // 0x8: Vlad's HUD block
+    AHudBarData *m_pUnk0C; // 0xC
+    AHudBarData *m_pUnk10; // 0x10: Plankton's HUD block
+    AHudBarData *m_pUnk14; // 0x14: Crocker's HUD block
+    AHudBarData *m_pUnk18; // 0x18: Calamitous's HUD block
+    AHudBarData *m_pUnk1C; // 0x1C: the JellyFishHarvester walk-bar's block
     TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
     TUnk8019565C24 *m_pUnk24; // 0x24: the counter HUD's block
-    TUnk8019565C00 *m_pUnk28; // 0x28
-    class TUnk8019565C2C *m_pUnk2C; // 0x2C: the front-end menu colours
+    AHudBarData *m_pUnk28; // 0x28
+    class AHudMenuData *m_pUnk2C; // 0x2C: the front-end menu colours
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
-    class TUnk8019565C34 *m_pUnk34; // 0x34: the option toggles' look
+    class AHudMenuColours *m_pUnk34; // 0x34: the option toggles' look
     class TUnk8019565C38 *m_pUnk38; // 0x38: the player icons' spacing and scales
     class TUnk8019565C3C *m_pUnk3C; // 0x3C: colour arrays read by the save-slot state
     TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
@@ -70,7 +70,7 @@ public:
     TFLOAT m_fWidth;       // 0x20: an icon's size
     TFLOAT m_fHeight;      // 0x24
     TFLOAT m_fUnk28;       // 0x28: the pause menu's icon row height (share of the menu's)
-    TFLOAT m_fUnk2C;       // 0x2C: TUnk7F1CDE44's menu layout
+    TFLOAT m_fUnk2C;       // 0x2C: AInGamePauseScreen's menu layout
     TFLOAT m_fUnk30;       // 0x30
     TFLOAT m_fUnk34;       // 0x34
     TFLOAT m_fNameR;       // 0x38: the name's colour, 0 to 1
@@ -89,7 +89,7 @@ public:
 // reads it).
 // The in-game options screen (AInGameOptionsScreen::Open) reads all of it: five
 // colours (red, green and blue, 0 to 1) and the entries' layout.
-class TUnk8019565C34 {
+class AHudMenuColours {
 public:
     TFLOAT m_afColour[3]; // 0x0: the entries'
     TFLOAT m_afUnk0C[3];  // 0xC: the sliders' five colours
@@ -104,7 +104,7 @@ public:
     TFLOAT m_fUnk50;      // 0x50
 };
 
-class TUnk8019565C2C {
+class AHudMenuData {
 public:
     TFLOAT m_fUnk00;     // 0x0: the in-game options screen's sliders
     TFLOAT m_fUnk04;     // 0x4
@@ -184,7 +184,7 @@ public:
 
 // The huddata block at AHudData+0, read by the boss HUD elements. Only
 // the members this unit reads are declared.
-class TUnk8019565C00 {
+class AHudBarData {
 public:
     // Each word is a float in the block at AHudData+0x0 (the players'
     // HUD positions: x, y and a third value for Jimmy, Timmy, Danny and

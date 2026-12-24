@@ -6,7 +6,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
 #include "game/AFadeTransitionState.h"
-#include "game/TUnk80195918.h"
+#include "game/ALevelWorldView.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
 
@@ -51,7 +51,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk60 = 0;
         m_fUnk5C = 0.0f;
         g_oTheApp.SetUnk78(1);
-        ((TUnk80195918World *)TUnk80195918::ms_pSingleton)->Unk2(a_fDeltaTime);
+        ((TUnk80195918World *)ALevelWorldView::ms_pSingleton)->Unk2(a_fDeltaTime);
         ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
         m_iUnk58 = 3;
         break;

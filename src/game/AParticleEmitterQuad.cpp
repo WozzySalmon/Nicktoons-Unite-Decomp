@@ -136,7 +136,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
         iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
     pParticle->m_iUnk60 = iIndex;
 
-    TUnk7F2346A0 *pData = m_pUnkC;
+    AParticleEmitterData *pData = m_pUnkC;
     TVector2 vAngleRangeX(&pData->m_pUnk4->m_afInitAngularSpeed[0]);
     TVector2 vAngleRangeY(&pData->m_pUnk4->m_afInitAngularSpeed[2]);
     TVector2 vAngleRangeZ(&pData->m_pUnk4->m_afInitAngularSpeed[4]);

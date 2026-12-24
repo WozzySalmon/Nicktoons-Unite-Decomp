@@ -8,7 +8,7 @@
 #include "game/AProjectileManager.h"
 #include "game/APropTransporter.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/APlayerEntity.h"
 #include "game/ATimmyWeapon.h"

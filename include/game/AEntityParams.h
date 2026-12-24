@@ -10,7 +10,7 @@
 // Its float getter takes the property name as a plain C string (fn_7F069C10
 // compares it case-insensitively), so it is not PProperties.
 class TPString8;
-class TUnk7F069A64List;
+class AEntityParamList;
 
 class AEntityParams {
 public:
@@ -33,13 +33,13 @@ public:
     // Copies the vector of a four-float property (AParticleEffectTrigger's
     // "AABBDimensions") into a_rValue; returns whether it was found.
     // Finds a property by name; entries are 0x14 bytes each.
-    class TUnk7F0699C0 *FindParam(const char *a_pName) const;
+    class AEntityParam *FindParam(const char *a_pName) const;
     TBOOL GetString(TPString8 &a_rString, const char *a_pName) const;
     // Looks up a pooled-string property by name (fn_7F069F8C).
     TBOOL GetValue(TPString8 &a_rValue, const TCHAR *a_pName) const;
     TBOOL GetFlag(TINT &a_rValue, const char *a_pName) const;
     // Returns the list behind a type-8 property (fn_7F069A64).
-    TUnk7F069A64List *GetList() const;
+    AEntityParamList *GetList() const;
     // These three read an int, a TBOOL and a byte out of a property entry.
     TBOOL GetBool(TBOOL &a_rValue, const char *a_pName) const;
 
@@ -60,7 +60,7 @@ public:
 
 // One entry returned by AEntityParams::FindParam. Type 7 holds an array of
 // string pointers at 0x10, counted at 0xC; the other types hold one string.
-class TUnk7F0699C0 {
+class AEntityParam {
 public:
     TUINT8 m_aUnk00[0x8];
     TINT m_iUnk08;

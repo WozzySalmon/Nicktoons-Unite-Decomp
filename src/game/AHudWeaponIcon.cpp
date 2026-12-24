@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -57,7 +57,7 @@
 #include "game/A2GUIRenderer.h"
 
 // The weapon icon's owner: its weapon at 0x174 and its character at 0x318.
-class TUnk7F20CD9COwner {
+class AHudWeaponIconOwner {
 public:
     TUINT8 m_aUnk00[0x174];
     TINT m_iUnk174;
@@ -79,10 +79,10 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_iUnkCC = 0;
     m_pUnkBC = a_pOwner;
     m_uiUnkD0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
 
     m_pUnkB4 = new AGUIFadingPicture();
-    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk318);
     m_pUnkB4->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkB4->SetAttachment(4, 4);
     m_pUnkB4->SetPicture(pEntry);
@@ -97,7 +97,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB4->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk00->m_fUnkD4;
 
     m_pUnkB8 = new AGUIFadingPicture();
-    TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
+    TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk174);
     T2GUITextureSection *pKeyEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(iKey);
     m_pUnkB8->SetSize((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
     m_pUnkB8->SetAttachment(4, 4);
@@ -137,7 +137,7 @@ void AHudWeaponIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_pUnkBC)
         AGUIFader::Tick(a_fDeltaTime);
-    if (m_iUnkC0 == ((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174) {
+    if (m_iUnkC0 == ((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk174) {
         if (m_iUnkC8 == 0)
             m_fUnkC4 += a_fDeltaTime;
     } else {
@@ -150,7 +150,7 @@ void AHudWeaponIcon::Tick(TFLOAT a_fDeltaTime)
 
 void AHudWeaponIcon::SetWarningColour(TINT a_iMode)
 {
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
     if (a_iMode == 1)
         m_pUnkB4->m_oPicture.m_iUnk3C = (TINT)(pBlock->m_fUnkFC * 255.0f) << 24 | (TINT)(pBlock->m_fUnk100 * 255.0f) << 16 |
                                         (TINT)(pBlock->m_fUnk104 * 255.0f) << 8 | (TINT)(m_pUnkB8->GetAnimatedAlpha() * 255.0f);
@@ -177,9 +177,9 @@ void AHudWeaponIcon::ShowCharacter()
 
 void AHudWeaponIcon::ShowWeapon()
 {
-    m_iUnkC0 = AWeaponManager::ms_pSingleton->GetCurrentSlot(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    m_iUnkC0 = AWeaponManager::ms_pSingleton->GetCurrentSlot(((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk318);
     T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(
-        AWeaponManager::ms_pSingleton->GetWeaponInSlot(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
+        AWeaponManager::ms_pSingleton->GetWeaponInSlot(((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
     m_pUnkB8->SetPicture(pEntry);
     ShowCharacterPicture(0);
     ShowWeaponPicture(1);
@@ -253,9 +253,9 @@ void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)
     if (m_iUnkCC != a_iMode) {
         T2GUITextureSection *pEntry;
         if (a_iMode == 0)
-            pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+            pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk318);
         else
-            pEntry = AInGameHud::ms_pSingleton->GetCharacterBadIcon(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+            pEntry = AInGameHud::ms_pSingleton->GetCharacterBadIcon(((AHudWeaponIconOwner *)m_pUnkBC)->m_iUnk318);
         if (pEntry) {
             m_pUnkB4->SetPicture(pEntry);
             m_iUnkCC = a_iMode;

@@ -77,7 +77,7 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
     m_pUnk20->m_vUnk20 = oVector;
 
     const char *szRespawn = "RespawnPoints";
-    TUnk7F0699C0 *pProperty = a_pProperties->FindParam(szRespawn);
+    AEntityParam *pProperty = a_pProperties->FindParam(szRespawn);
     if (pProperty != TNULL) {
         if (pProperty->m_iUnk08 == 7) {
             const char **pString = pProperty->m_pUnk10;

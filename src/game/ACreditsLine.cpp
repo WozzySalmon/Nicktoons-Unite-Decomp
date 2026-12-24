@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ACreditsLine.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 
 // ---- ACreditsLine: a line of the credits ----
 
@@ -15,14 +15,14 @@ ACreditsLine::ACreditsLine(TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_uiFlags &= ~1;
 }
 
-void ACreditsLine::SetText(const TWCHAR *a_wszText, TUnk801956C0 *a_pFont, TFLOAT a_fSpacing)
+void ACreditsLine::SetText(const TWCHAR *a_wszText, AMenuFont *a_pFont, TFLOAT a_fSpacing)
 {
     m_iUnk50 = (TINT)a_pFont;
     m_pUnk4C = (void *)a_wszText;
     m_iUnk5C = 1;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     SetDimensions(fWidth, Unk7F2AD1B8(pFont));
     m_fUnk68 = Unk7F2AD1B8(pFont) + a_fSpacing;
     SetTransform(0.0f, m_fUnk68, 0.0f);

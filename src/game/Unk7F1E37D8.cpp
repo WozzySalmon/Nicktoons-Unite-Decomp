@@ -1,10 +1,10 @@
-// Unit 0x7F1E37D8-0x7F1E3E68: TUnk7F1E37D8 (include/game/TUnk7F1E37D8.h),
+// Unit 0x7F1E37D8-0x7F1E3E68: AParticleTrail (include/game/AParticleTrail.h),
 // the particle trail AWalker keeps. Its .rodata starts with "bad_alloc",
 // the "[ERROR]" text and the two TTexture strings, as in Unk7F1E34B0. The two T2Vector functions at the end are the
 // instantiations for the particle type's list of affectors that it uses.
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1E37D8.h"
+#include "game/AParticleTrail.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleScale.h"
@@ -19,7 +19,7 @@ AffectorVector::Iterator AffectorVector::Begin();
 template <>
 AffectorVector::Iterator AffectorVector::End();
 
-TUnk7F1E37D8::TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep)
+AParticleTrail::AParticleTrail(const TPString8 &a_rName, TFLOAT a_fStep)
     : m_pEmitter(TNULL)
     , m_strName(a_rName)
 {
@@ -28,7 +28,7 @@ TUnk7F1E37D8::TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep)
     m_fUnk3C = -1.0f;
 }
 
-void TUnk7F1E37D8::Start(const TVector4 &a_rVec)
+void AParticleTrail::Start(const TVector4 &a_rVec)
 {
     m_iUnk34 = 1;
     AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
@@ -49,7 +49,7 @@ void TUnk7F1E37D8::Start(const TVector4 &a_rVec)
     }
 }
 
-void TUnk7F1E37D8::Stop()
+void AParticleTrail::Stop()
 {
     m_iUnk34 = 0;
     if (m_pEmitter) {
@@ -58,7 +58,7 @@ void TUnk7F1E37D8::Stop()
     }
 }
 
-void TUnk7F1E37D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
+void AParticleTrail::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk34 == 0)
         return;
@@ -110,7 +110,7 @@ static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E37D8::EmitAt(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
+void AParticleTrail::EmitAt(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
 {
     if (m_pEmitter) {
         AParticle *pParticle = m_pEmitter->EmitOne();

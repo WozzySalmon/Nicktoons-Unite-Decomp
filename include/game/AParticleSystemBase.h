@@ -37,7 +37,7 @@ public:
     virtual TBOOL IsType(const TString8 &a_rName) = 0; // slot 16: the type's name
     virtual AParticleSystemBase *Create() = 0;           // slot 17: a new system of the type
     virtual TINT GetType() = 0;                   // slot 18
-    // Slot 19: a new TUnkFxNodeE of the type's settings (the effect loader
+    // Slot 19: a new AParticleSettingsNode of the type's settings (the effect loader
     // fills it in; TNULL here).
     virtual void *CreateSettings();
     virtual void ApplySettings();                   // slot 20

@@ -1,4 +1,4 @@
-// Unit 0x7F1DE9D0-0x7F1DF694: TUnk7F1DE9D0, an aiming effect (include/game/AShadowManager.h).
+// Unit 0x7F1DE9D0-0x7F1DF694: ALineEffect, an aiming effect (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -52,13 +52,13 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1DE9D0::TUnk7F1DE9D0()
+ALineEffect::ALineEffect()
 {
     m_iUnk78 = 0;
     m_fUnk7C = -1.0f;
 }
 
-void TUnk7F1DE9D0::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+void ALineEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
@@ -76,7 +76,7 @@ void TUnk7F1DE9D0::Create(const TString8 &a_rName1, const TString8 &a_rName2, co
     }
 }
 
-TUnk7F1DE9D0::~TUnk7F1DE9D0()
+ALineEffect::~ALineEffect()
 {
     for (TINT i = 0; i < 3; i++) {
         for (TINT j = 0; j < 2; j++) {
@@ -89,7 +89,7 @@ TUnk7F1DE9D0::~TUnk7F1DE9D0()
     }
 }
 
-void TUnk7F1DE9D0::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
+void ALineEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
     m_vUnk40 = a_rEnd;
     m_iUnk78 = 1;
@@ -98,7 +98,7 @@ void TUnk7F1DE9D0::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
     PlaceModels();
 }
 
-void TUnk7F1DE9D0::PlaceModels()
+void ALineEffect::PlaceModels()
 {
     TVector4 vDirection = m_vUnk40 - m_vUnk90;
     TFLOAT fLength = vDirection.Magnitude();
@@ -123,7 +123,7 @@ void TUnk7F1DE9D0::PlaceModels()
     }
 }
 
-void TUnk7F1DE9D0::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk78 == 0)
         return;
@@ -188,7 +188,7 @@ void TUnk7F1DE9D0::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DE9D0Weights[2] = {0.5f, 1.0f};
 
-void TUnk7F1DE9D0::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     TVector4 vDirection = m_vUnk40 - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
@@ -203,7 +203,7 @@ void TUnk7F1DE9D0::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
         TVector4 vPosition;
         vPosition.Lerp4(a_rStart, m_vUnk40, (TFLOAT)i / (TFLOAT)m_iCount);
-        TUnk7F1F6E64 *pValue = m_aoValues;
+        ALinearPair *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);

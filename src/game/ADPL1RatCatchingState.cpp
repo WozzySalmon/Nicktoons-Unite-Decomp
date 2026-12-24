@@ -4,7 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "game/ADPL1RatCatchingState.h"
 #include "game/AHudData.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AExplosionManager.h"
 #include "game/ACounterHudElement.h"
 #include "game/ANTEntityManager.h"
 #include "game/ASubquestItemManager.h"
@@ -52,9 +52,9 @@ ADPL1RatCatchingState::~ADPL1RatCatchingState() {}
 
 void ADPL1RatCatchingState::OnInsertion()
 {
-    TUnk80195958::ms_pSingleton->m_pUnk60->Show();
-    TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
-    TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(1);
+    AWorldStateView::ms_pSingleton->m_pUnk60->Show();
+    AWorldStateView::ms_pSingleton->m_pUnk60->UpdateCounter();
+    AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(1);
     AMiniGameState::OnInsertion();
 }
 
@@ -62,7 +62,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     switch (m_iState5C) {
     case 0:
-        TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
+        AWorldStateView::ms_pSingleton->m_pUnk60->UpdateCounter();
         if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
             {
                 PPropertyValue value(10);
@@ -81,7 +81,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
         if (m_fTimer60 <= 0.0f) {
             if (m_pUnk6C != TNULL)
                 m_pUnk6C->OnGameWon();
-            TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(0);
+            AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(0);
             ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0xB;
             ASubquestItemManager::ms_pSingleton->ClearTokens();
             m_pOwnerState->RemoveChildState(this);

@@ -1,4 +1,4 @@
-// Unit 0x7F00ACE8-0x7F00AFB8: TUnk7F00ACE8, a two-entry screen of the main
+// Unit 0x7F00ACE8-0x7F00AFB8: AExtrasScreen, a two-entry screen of the main
 // menu (include/game/AMainMenuScreen.h).
 #include <new>
 #include "toshi/TRenderName.h"
@@ -7,7 +7,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F00ACE8::TUnk7F00ACE8(AFrontEndMainMenuState *a_pState)
+AExtrasScreen::AExtrasScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 2)
 {
     m_iUnk08 = 5;
@@ -15,7 +15,7 @@ TUnk7F00ACE8::TUnk7F00ACE8(AFrontEndMainMenuState *a_pState)
 
 void ExtrasEntryCallback(void *a_pData);
 
-void TUnk7F00ACE8::Open()
+void AExtrasScreen::Open()
 {
     for (TINT i = 0; i < 3; i++) {
         m_aEntries[i].m_pScreen = this;
@@ -32,15 +32,15 @@ void TUnk7F00ACE8::Open()
     AMainMenuScreen::Open();
 }
 
-TUnk7F00ACE8::~TUnk7F00ACE8()
+AExtrasScreen::~AExtrasScreen()
 {
 }
 
-void TUnk7F00ACE8::Close()
+void AExtrasScreen::Close()
 {
 }
 
-void TUnk7F00ACE8::Update(TFLOAT a_fDeltaTime)
+void AExtrasScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -58,15 +58,15 @@ void TUnk7F00ACE8::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00ACE8::OnDeactivate()
+void AExtrasScreen::OnDeactivate()
 {
 }
 
-void TUnk7F00ACE8::OnActivate()
+void AExtrasScreen::OnActivate()
 {
 }
 
-TBOOL TUnk7F00ACE8::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AExtrasScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }

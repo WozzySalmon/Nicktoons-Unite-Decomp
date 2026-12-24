@@ -11,14 +11,14 @@
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "toshi/T2Locale.h"
 
 AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iUnk84)
     : m_iAnswer(2), m_pMenu(TNULL), m_pElement(TNULL), m_iStyle(3), m_iNumAnswers(a_iNumAnswers),
       m_pAnswer(a_pAnswer), m_iText(a_iText), m_iUnk84(a_iUnk84)
 {
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 
@@ -27,7 +27,7 @@ AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
     if (iNumItems > 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -76,7 +76,7 @@ void AQuestionDialogState::OnInsertion()
     TFLOAT fMenuWidth, fMenuHeight;
     m_pMenu->m_pUnkC->GetDimensions(fMenuWidth, fMenuHeight);
     m_strText.Copy(T2Locale::ms_pSingleton->GetString(m_iText));
-    m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, -1.0f,
+    m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, AMenuFont::ms_pSingleton, -1.0f,
                          fMenuWidth * 0.6f);
     m_pMenu->SetEntryColour(0, -1, 1);
 
@@ -92,13 +92,13 @@ void AQuestionDialogState::OnInsertion()
 
     m_pMenu->LayOut(m_iUnk84 + 1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
     AButtonHintTexts oStyle;
     AButtonHintTexts *pStyle = &oStyle;
     GetMenuText(m_iStyle, pStyle);
     AButtonHintTexts oCopy = *pStyle;
     m_pMenu->SetScrollText(&oCopy);
-    TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
 }
 
 void AQuestionDialogState::OnRemoval()
@@ -136,7 +136,7 @@ void AQuestionDialogState::OnDeactivate()
 void AQuestionDialogState::OnActivate()
 {
     m_pElement->RemoveFromParent();
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
     AGameState::OnActivate();
 }
 

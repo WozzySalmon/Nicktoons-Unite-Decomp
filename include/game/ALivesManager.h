@@ -2,9 +2,9 @@
 #define GAME_ALIVESMANAGER_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
-class ALivesManager : public TUnkSingletonBase<ALivesManager> { // 0xC bytes, vtable at 0x8
+class ALivesManager : public TStaticSingleton<ALivesManager> { // 0xC bytes, vtable at 0x8
 public:
     ALivesManager(); // fn_7F1C5420
     virtual ~ALivesManager();

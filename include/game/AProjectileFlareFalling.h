@@ -37,7 +37,7 @@ public:
     TINT m_iUnk40;              // 0x40: 0 until FireFrom, cleared by Finish
     AParticle *m_pUnk44;        // 0x44: the particle whose colour/size is set
     AParticleSystemGeneric *m_pUnk48;     // 0x48: the effect the particle comes from
-    TUnk7F1F6318 m_oUnk4C;      // 0x4C
+    ADoubleRingEffect m_oUnk4C;      // 0x4C
     TFLOAT m_fUnk58;            // 0x58: 4 at FireFrom, counts down in Update
     AProjectileShadow m_oUnk5C;      // 0x5C
     TINT m_iUnk6C;              // 0x6C: toggled on each Update

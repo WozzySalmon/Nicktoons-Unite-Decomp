@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -156,10 +156,10 @@ void AInGameHud::InitWeaponIcons()
 // the names are set before the key, as the original stores them).
 void AInGameHud::InitCharacterIcons()
 {
-    m_oUnk14.Add(0, TUnk80195DE0Names("Jimmy", "JimmyBad"));
-    m_oUnk14.Add(1, TUnk80195DE0Names("Timmy", "TimmyBad"));
-    m_oUnk14.Add(3, TUnk80195DE0Names("Danny", "DannyBad"));
-    m_oUnk14.Add(2, TUnk80195DE0Names("Bob", "BobBad"));
+    m_oUnk14.Add(0, ACharacterIconNames("Jimmy", "JimmyBad"));
+    m_oUnk14.Add(1, ACharacterIconNames("Timmy", "TimmyBad"));
+    m_oUnk14.Add(3, ACharacterIconNames("Danny", "DannyBad"));
+    m_oUnk14.Add(2, ACharacterIconNames("Bob", "BobBad"));
 }
 
 T2GUITextureSection *AInGameHud::GetWeaponIcon(TINT a_iKey)

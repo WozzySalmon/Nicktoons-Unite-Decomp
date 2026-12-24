@@ -3,16 +3,16 @@
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 
 // Accepts the collision objects of the characters of one team (fn_7F069724
 // builds it, fn_7F069904 deletes it). The base's slots it doesn't override
 // (the trivial ones the ground search below shares, lbl_8004FF50) are
 // emitted here with the filter's vtable (lbl_8004FEF0), as inline members of
 // the class that emits it; the base class's own vtable isn't in the game.
-class TUnk7F069724Filter : public TUnk7F1808E0Base {
+class ATeamFunctor : public ACollisionFunctor {
 public:
-    TUnk7F069724Filter();
+    ATeamFunctor();
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
@@ -20,7 +20,7 @@ public:
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
     virtual void HitGroup(const TPString8 &a_rName);
     virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
-    virtual ~TUnk7F069724Filter();
+    virtual ~ATeamFunctor();
 
     // Stand-ins for inline members the original linker removed: an empty
     // string, the error text of a name that is too long and a -1.0f stay in
@@ -32,14 +32,14 @@ public:
     void *m_pTeam; // 0x4
 };
 
-inline TBOOL TUnk7F069724Filter::PreFilterSweptAABBPoly(const TVector4 &, const TVector4 *) { return TFALSE; }
-inline TBOOL TUnk7F069724Filter::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
-inline TBOOL TUnk7F069724Filter::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
-inline TBOOL TUnk7F069724Filter::PreFilterAABBPoly(const TVector4 &) { return TFALSE; }
-inline void TUnk7F069724Filter::HitGroup(const TPString8 &) {}
-inline TUnk7F069724Filter::~TUnk7F069724Filter() {}
+inline TBOOL ATeamFunctor::PreFilterSweptAABBPoly(const TVector4 &, const TVector4 *) { return TFALSE; }
+inline TBOOL ATeamFunctor::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+inline TBOOL ATeamFunctor::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+inline TBOOL ATeamFunctor::PreFilterAABBPoly(const TVector4 &) { return TFALSE; }
+inline void ATeamFunctor::HitGroup(const TPString8 &) {}
+inline ATeamFunctor::~ATeamFunctor() {}
 
-TUnk7F069724Filter::TUnk7F069724Filter()
+ATeamFunctor::ATeamFunctor()
 {
     m_pTeam = TNULL;
 }
@@ -53,7 +53,7 @@ static inline void *GetCharTeam(TObject &a_rObject)
 
 // Takes the collision object (ACollisionObject) where the base's declaration has
 // the entity: it reads the owner at 0x34.
-TBOOL TUnk7F069724Filter::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+TBOOL ATeamFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pUnk34;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
@@ -66,7 +66,7 @@ TBOOL TUnk7F069724Filter::HitIgnorableObject(ANTWorldEntity *a_pEntity)
     return TFALSE;
 }
 
-TBOOL TUnk7F069724Filter::HitNonSolidObject(ACollisionObject *a_pHit)
+TBOOL ATeamFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TObject *pObject;
     if (a_pHit != TNULL && (pObject = a_pHit->m_pUnk34, pObject->IsA(&ANTCharEntity::ms_oClass)) &&
@@ -75,9 +75,9 @@ TBOOL TUnk7F069724Filter::HitNonSolidObject(ACollisionObject *a_pHit)
     return TFALSE;
 }
 
-const TCHAR *TUnk7F069724Filter::UnkStripped() { return ""; }
-const TCHAR *TUnk7F069724Filter::UnkStrippedError()
+const TCHAR *ATeamFunctor::UnkStripped() { return ""; }
+const TCHAR *ATeamFunctor::UnkStrippedError()
 {
     return "[ERROR] %s is to long, needs to be less then %d characters\n";
 }
-TFLOAT TUnk7F069724Filter::UnkStrippedMinusOne() { return -1.0f; }
+TFLOAT ATeamFunctor::UnkStrippedMinusOne() { return -1.0f; }

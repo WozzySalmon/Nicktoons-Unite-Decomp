@@ -108,10 +108,10 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
 
     // Each kind of hit counts once while its timer runs.
-    TUnk7F1615ECEntry oEntry;
+    ADamageTimer oEntry;
     oEntry.m_iUnk0 = a_iUnk;
     oEntry.m_fUnk4 = 0.75f;
-    T2DynamicVector<TUnk7F1615ECEntry>::Iterator itFound = m_oVec270.Find(oEntry);
+    T2DynamicVector<ADamageTimer>::Iterator itFound = m_oVec270.Find(oEntry);
     if (m_oVec270.End() == itFound) {
         m_oVec270.PushBack(oEntry);
         m_iUnk268 -= GetAttackDamage(a_iUnk);
@@ -200,7 +200,7 @@ void APropBreakable::DropPickup()
     }
 }
 
-TBOOL APropBreakable::SetHitListener(TUnk7F1610D0 *a_pTarget)
+TBOOL APropBreakable::SetHitListener(APropHitListener *a_pTarget)
 {
     if (m_pUnk26C != TNULL)
         return TFALSE;

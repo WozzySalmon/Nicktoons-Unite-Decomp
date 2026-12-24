@@ -1,4 +1,4 @@
-// Unit 0x7F1DA5E4-0x7F1DAB10: TUnk7F1DA5E4, a ring (include/game/AShadowManager.h).
+// Unit 0x7F1DA5E4-0x7F1DAB10: ARingEffect, a ring (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -68,7 +68,7 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
     }
 }
 
-TUnk7F1DA5E4::TUnk7F1DA5E4()
+ARingEffect::ARingEffect()
     : m_fTimer(0.0f)
     , m_oUnk1C(0.0f)
     , m_oUnk60(0.0f)
@@ -82,7 +82,7 @@ TUnk7F1DA5E4::TUnk7F1DA5E4()
     m_oUnk60.AddKey(-20.0f, 0.0f);
 }
 
-void TUnk7F1DA5E4::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
+void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
 {
     m_apUnk04[1] = a_pUnk2;
     m_apUnk04[2] = a_pUnk3;
@@ -105,7 +105,7 @@ void TUnk7F1DA5E4::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AP
     m_oUnk60.Reset();
 }
 
-void TUnk7F1DA5E4::Restart()
+void ARingEffect::Restart()
 {
     m_fTimer = 0.175f;
     m_fUnk18 = 2.3f;
@@ -113,7 +113,7 @@ void TUnk7F1DA5E4::Restart()
     m_oUnk60.Reset();
 }
 
-TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
+TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fTimer <= 0.0f)
         return 0;
@@ -159,7 +159,7 @@ TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
     return 1;
 }
 
-void TUnk7F1DA5E4::FollowEntity()
+void ARingEffect::FollowEntity()
 {
     if (m_fTimer > 0.0f) {
         TVector4 vColour;

@@ -19,9 +19,9 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 // One 0x50-byte entry of the waves vector. The first word holds the enemy
 // type number (fn_7F0C877C) until the enemy is spawned, then its AEnemy
 // pointer. The copy constructor is fn_7F0C84BC.
-class TUnk7F0C84BC {
+class AEnemyTriggerEntry {
 public:
-    TUnk7F0C84BC()
+    AEnemyTriggerEntry()
         : m_iUnk00(-1)
         , m_vUnk10(TVector4::VEC_ZERO)
         , m_qUnk20(lbl_8012EEC0)
@@ -46,12 +46,12 @@ public:
     void *m_pUnk40; // 0x40: name, then the entity it names
 };
 
-typedef T2DynamicVector<TUnk7F0C84BC> AEnemyTriggerWaveVector;
+typedef T2DynamicVector<AEnemyTriggerEntry> AEnemyTriggerWaveVector;
 
-class TUnk7F0C7D64Pair {
+class AEnemyTriggerPair {
 public:
     AEnemy *m_pEnemy; // 0x0
-    TUnk7F0C84BC *m_pWave; // 0x4
+    AEnemyTriggerEntry *m_pWave; // 0x4
 };
 
 // A world entity that spawns enemy waves from its properties. Its main
@@ -70,7 +70,7 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     void UpdateSpawning(TFLOAT a_fDeltaTime);
-    void SpawnEnemy(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave);
+    void SpawnEnemy(AEnemyTriggerPair *a_pPair, AEnemyTriggerEntry *a_pWave);
     void RemoveEnemy(AEnemy *a_pEnemy);
     void ReserveEnemies();
 
@@ -86,7 +86,7 @@ public:
     TFLOAT m_fUnk114; // 0x114
     TINT m_iUnk118; // 0x118
     TINT m_iUnk11C; // 0x11C
-    T2Array<TUnk7F0C7D64Pair, 20> m_aPairs; // 0x120
+    T2Array<AEnemyTriggerPair, 20> m_aPairs; // 0x120
     const char *m_szUnk1C0; // 0x1C0
     TUINT8 m_aUnk1C4[0xC]; // 0x1C4
 };

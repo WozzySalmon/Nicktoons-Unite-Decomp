@@ -16,7 +16,7 @@
 #include "game/TUnk7F219FDC.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -31,9 +31,9 @@ AGUIMessagePrompt::AGUIMessagePrompt()
     : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, lbl_800A5004),
       m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
 {
-    m_pFont = TUnk801956C0::ms_pSingleton;
+    m_pFont = AMenuFont::ms_pSingleton;
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pUnk30->m_fUnk28;
     m_pUnkB8 = new AGUIText();
     m_pUnkB8->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
@@ -65,7 +65,7 @@ void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
     pBoxText->m_iUnk5C = 1;
     TFLOAT fBoxWidth, fBoxHeight;
     m_pUnkB8->GetDimensions(fBoxWidth, fBoxHeight);
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fTextWidth, fTextHeight;
     m_iUnkBC = a_iBlink;
     fTextWidth = 0.0f;
@@ -102,8 +102,8 @@ void AGUIMessagePrompt::UpdatePrompt()
         m_strUnkC8 = TS16_LITERAL("\000 \000");
         m_strUnkC8 += (const TWCHAR *)iAction;
     }
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(m_strUnkC8.GetString(0), 1.0f);
-    Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, fWidth);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strUnkC8.GetString(0), 1.0f);
+    Unk7F2AE9D0(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
     m_pText->SetText(m_strUnkC8.GetString(0));
 }
 

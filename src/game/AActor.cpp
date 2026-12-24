@@ -41,7 +41,7 @@ TBOOL AActor::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
 {
     TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_rString);
-    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&strName);
 
     if (pFound == TNULL) {
@@ -70,7 +70,7 @@ TBOOL AActor::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pD
 
 TBOOL AActor::HandleAnimationEvents(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    TUnk7F19D954Data *pData = (TUnk7F19D954Data *)a_pData;
+    AAnimationEventsView *pData = (AAnimationEventsView *)a_pData;
     TINT iCount = pData->GetCount();
     for (TINT i = 0; i < iCount; i++) {
         if (pData->m_aEntries[i].m_iType == 2)

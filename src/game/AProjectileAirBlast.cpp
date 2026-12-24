@@ -27,14 +27,14 @@ extern T2GlobalAllocator lbl_80197624;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
-extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
+extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
 AProjectileAirBlast::AProjectileAirBlast()
     : AProjectile(8)
 {
-    TUnk80195678 *pUnk = s_pUnk;
+    AAnimatableObjectManagerView *pUnk = s_pUnk;
     m_iUnk48 = 0;
     m_fUnk54 = -1.0f;
     void *pFound = pUnk->FindType(&lbl_801970C4);

@@ -6,18 +6,18 @@
 #include "game/AInputDeviceManager.h"
 
 // A command plus the three fields the manager adds to it.
-struct TUnk7F02E34CEntry : public ADeviceCommand {
+struct AVibrationEntry : public ADeviceCommand {
     // By value: the copy is made before the assignment's.
     void SetCommand(ADeviceCommand a_oCommand) { ADeviceCommand::operator=(a_oCommand); }
     // The defaults: a command from no device, then 5, 4 and 0.
-    TUnk7F02E34CEntry()
+    AVibrationEntry()
     {
         ClearCommand(this);
         m_i10 = 5;
         m_i14 = 4;
         m_i18 = 0;
     }
-    ~TUnk7F02E34CEntry() {}
+    ~AVibrationEntry() {}
     TBOOL IsSet() const { return m_i10 != 5 && m_i14 != 4; }
     void Reset()
     {
@@ -32,6 +32,6 @@ struct TUnk7F02E34CEntry : public ADeviceCommand {
 
 // The command queue's arrays. Clear, PushBack, Begin, End and Erase are
 // game/AJoinManager.cpp's copies; IsEmpty and Back are game/AApplication.cpp's.
-typedef T2Vector<TUnk7F02E34CEntry, 4> TUnk7F02F0BCArray;
+typedef T2Vector<AVibrationEntry, 4> TUnk7F02F0BCArray;
 
 #endif

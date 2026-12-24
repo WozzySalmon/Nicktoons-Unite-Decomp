@@ -18,7 +18,7 @@
 #include "game/AEntityHash.h"
 #include "game/ANTCharEntity.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AShield.h"
 #include "game/APropInteractable.h"
 #include "game/APropBreakable.h"
@@ -146,7 +146,7 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
             if (aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
                 if ((TINT)pChar->GetPhasedOut() == m_iUnk18) {
-                    TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
+                    AMotorComponentView *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                         pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                            &m_pParticle->m_vUnk10);

@@ -21,7 +21,7 @@ const char *Unk7F08A78CStripped() { return ""; }
 #include "toshi/TMemory.h"
 
 // ADanny::ms_oClass. Not through game/ADanny.h: its headers leave the
-// TUnk800A6170 effect names in this unit's .rodata, which the original's
+// ARibbonParticlesView effect names in this unit's .rodata, which the original's
 // doesn't have.
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 

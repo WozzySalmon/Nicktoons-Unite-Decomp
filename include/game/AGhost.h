@@ -100,7 +100,7 @@ public:
     TFLOAT m_fUnk444;          // 0x444
     TUINT8 m_aUnk448[0x8];     // 0x448..0x44F
     TVector4 m_vUnk450;        // 0x450
-    class TUnk800A6170Effect *m_pUnk460; // 0x460: the ribbon effect
+    class ARibbonParticlesEffectView *m_pUnk460; // 0x460: the ribbon effect
     TFLOAT m_fUnk464;          // 0x464
     TFLOAT m_fUnk468;          // 0x468
     TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F

@@ -18,14 +18,14 @@
 #include "game/AWeaponPhaseShift.h"
 #include "game/AGameplayData.h"
 #include "game/AWeaponManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TMath.h"
 #include "game/AEntityHash.h"
 #include "game/ACollisionManager2.h"
 #include "game/ADannyBehaviour.h"
 #include "game/APlayerSchedule.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "toshi/T2SList.h"
 #include "game/AVoiceData.h"
 #include "game/AConsoleVar.h"
@@ -184,7 +184,7 @@ ADanny::ADanny()
     m_strUnk8 = "danny";
     m_pAnimD0->GetModelRef()->SetPhase0();
     m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3CC = 0x83;
     m_iUnk3D0 = 0x8C;
 }

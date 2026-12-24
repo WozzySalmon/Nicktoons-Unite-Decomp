@@ -2,7 +2,7 @@
 #define GAME_APICKUPSOLID_H
 
 #include "game/APickup2.h"
-class TUnk800A6170Effect;
+class ARibbonParticlesEffectView;
 
 class TString8;
 
@@ -41,7 +41,7 @@ public:
     void CreateTrail();
     void DestroyTrail();
 
-    TUnk800A6170Effect *m_pUnk180;  // 0x180
+    ARibbonParticlesEffectView *m_pUnk180;  // 0x180
     TINT m_iUnk184;           // 0x184
     TINT m_iUnk188;           // 0x188
     TFLOAT m_fUnk18C;         // 0x18C

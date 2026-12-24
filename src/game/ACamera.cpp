@@ -1,6 +1,6 @@
 // Unit 0x7F01F368-0x7F01FB44: ACamera (include/game/ACamera.h). The HUD
 // elements that were in this file before are their own units now
-// (TUnk7F01CAE0.cpp to TUnk7F01F154.cpp), each with its own "bad_alloc".
+// (APlanktonWalkBar.cpp to AWalkerBossBar.cpp), each with its own "bad_alloc".
 
 #include <new>
 #include "game/ACamera.h"

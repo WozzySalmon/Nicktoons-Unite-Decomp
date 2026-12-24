@@ -7,22 +7,22 @@
 #include "game/AVibratorManager.h"
 #include "game/AGUIAudioContext.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk801956C8.h"
+#include "game/AElektronFont.h"
 #include "game/APlayerEntity.h"
 #include "game/AApplication.h"
 #include "game/TUnk800B7048.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/TInputDeviceController.h"
 
-template <> void T2Vector<TUnk7F02E34CEntry, 4>::Clear();
-template <> void T2Vector<TUnk7F02E34CEntry, 4>::PushBack(const TUnk7F02E34CEntry &a_rItem);
-template <> T2Vector<TUnk7F02E34CEntry, 4>::Iterator T2Vector<TUnk7F02E34CEntry, 4>::Begin();
-template <> T2Vector<TUnk7F02E34CEntry, 4>::Iterator T2Vector<TUnk7F02E34CEntry, 4>::End();
+template <> void T2Vector<AVibrationEntry, 4>::Clear();
+template <> void T2Vector<AVibrationEntry, 4>::PushBack(const AVibrationEntry &a_rItem);
+template <> T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::Begin();
+template <> T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::End();
 template <>
-T2Vector<TUnk7F02E34CEntry, 4>::Iterator T2Vector<TUnk7F02E34CEntry, 4>::Erase(const Iterator &a_rIterator);
+T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::Erase(const Iterator &a_rIterator);
 
 AJoinManager::AJoinManager()
 {
@@ -38,7 +38,7 @@ AJoinManager::~AJoinManager()
 void AJoinManager::AddLost(ADeviceCommand a_oCommand, TINT a_iValue)
 {
     if (IsLost(a_oCommand) == TFALSE) {
-        TUnk7F02E34CEntry oEntry;
+        AVibrationEntry oEntry;
         oEntry.SetCommand(a_oCommand);
         oEntry.m_i10 = a_iValue;
         m_oUnk04.PushBack(oEntry);
@@ -67,7 +67,7 @@ TBOOL AJoinManager::TakeLost(ADeviceCommand a_oCommand, TINT *a_pOut)
 void AJoinManager::AddJoined(const ADeviceCommand *a_pCommand)
 {
     if (HasJoined(*a_pCommand) == TFALSE) {
-        TUnk7F02E34CEntry oEntry;
+        AVibrationEntry oEntry;
         oEntry.SetCommand(*a_pCommand);
         m_oUnk78.PushBack(oEntry);
     }
@@ -180,37 +180,37 @@ void AJoinManager::ClearJoined()
     m_oUnk78.Clear();
 }
 
-template <> void T2Vector<TUnk7F02E34CEntry, 4>::Clear()
+template <> void T2Vector<AVibrationEntry, 4>::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
-        m_aItems[i] = TUnk7F02E34CEntry();
+        m_aItems[i] = AVibrationEntry();
     m_iNumElements = 0;
 }
 
-template <> void T2Vector<TUnk7F02E34CEntry, 4>::PushBack(const TUnk7F02E34CEntry &a_rItem)
+template <> void T2Vector<AVibrationEntry, 4>::PushBack(const AVibrationEntry &a_rItem)
 {
     m_aItems[m_iNumElements] = a_rItem;
     m_iNumElements++;
 }
 
-template <> T2Vector<TUnk7F02E34CEntry, 4>::Iterator T2Vector<TUnk7F02E34CEntry, 4>::Begin()
+template <> T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::Begin()
 {
     return Iterator(0, this);
 }
 
-template <> T2Vector<TUnk7F02E34CEntry, 4>::Iterator T2Vector<TUnk7F02E34CEntry, 4>::End()
+template <> T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::End()
 {
     return Iterator(m_iNumElements, this);
 }
 
 template <>
-T2Vector<TUnk7F02E34CEntry, 4>::Iterator T2Vector<TUnk7F02E34CEntry, 4>::Erase(const Iterator &a_rIterator)
+T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::Erase(const Iterator &a_rIterator)
 {
     TINT i = a_rIterator.Index();
     for (; i < m_iNumElements - 1; i++)
         m_aItems[i] = m_aItems[i + 1];
 
-    m_aItems[m_iNumElements - 1] = TUnk7F02E34CEntry();
+    m_aItems[m_iNumElements - 1] = AVibrationEntry();
     m_iNumElements--;
 
     return Iterator(a_rIterator.m_iIndex, this);

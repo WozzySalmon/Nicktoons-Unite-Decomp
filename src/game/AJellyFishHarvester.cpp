@@ -33,8 +33,8 @@
 #include "game/AStaticMotor.h"
 #include "game/AModelManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AShadowManagerView.h"
+#include "game/AExplosionManager.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AGameplayData.h"
 #include "game/AShield.h"
@@ -155,7 +155,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     oMatrix.RotateX(lbl_801984C8);
     m_pModel558->SetMatrix(oMatrix);
     m_vec460 = pChar->GetFacing();
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pCrater = (APropWaterCrater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWaterCrater::ms_oClass);
     m_pCrater->Create(TVector4(m_vTranslation), TVector4(1.3f, 0.3f, 1.3f, 1.0f), "sb_creator",
                            TVector4(0.85f, 0.1f, 0.85f, 1.0f), "sb_watersprop", 3, 1, 2.0f, 0.0f, -0.375f);
@@ -332,7 +332,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
                 if (!pChar->GetPhasedOut() &&
                     ((rObject.IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
                      (rObject.IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
-                    TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
+                    AMotorComponentView *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround() &&
                         !IsHolding(pChar))
                         HoldCharacter(pChar);
@@ -489,7 +489,7 @@ void AJellyFishHarvester::AimCannon()
         }
         m_vec460 = vFacing;
         if (m_iUnk410 == 3) {
-            TUnk7F0F5E48Object *pSettings = ABossData::ms_pUnk80195B1C->m_pUnkC;
+            AWalkerData *pSettings = ABossData::ms_pUnk80195B1C->m_pUnkC;
             if (m_fUnk434 > pSettings->m_fUnk40)
                 vFacing.RotateY((m_fUnk434 - pSettings->m_fUnk40) / (pSettings->m_fUnk48 - pSettings->m_fUnk40) *
                                 lbl_801984D0);
@@ -835,7 +835,7 @@ void AJellyFishHarvester::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
 void AJellyFishHarvester::OnDeath()
 {
-    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

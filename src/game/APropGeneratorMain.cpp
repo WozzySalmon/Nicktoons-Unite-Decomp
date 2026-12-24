@@ -14,11 +14,11 @@
 #include "game/ASoundManager.h"
 #include "game/AModelManager.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "game/ACameraController.h"
 #include "game/AGameplayData.h"
 #include "game/TUnk8019599CObject4C.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AExplosionManager.h"
 #include "game/APlayerManager.h"
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -150,7 +150,7 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
     m_fUnk244 = 3.0f;
     a_pProperties->GetFloat(m_fUnk244, "MaxUnChargeTimeSingle");
 
-    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("GenMiniTargets");
+    AEntityParam *pProperty = a_pProperties->FindParam("GenMiniTargets");
     if (pProperty) {
         if (pProperty->m_iUnk08 == 7) {
             const TCHAR **ppNames = pProperty->m_pUnk10;
@@ -196,7 +196,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     SetInHash(TFALSE);
     m_pUnk38->Explode();
 
-    TUnk80195DB8 *pMgr = TUnk80195DB8::ms_pSingleton;
+    AExplosionManager *pMgr = AExplosionManager::ms_pSingleton;
     TVector4 oPos = GetCentre();
     {
         TString8 str1("fx_ddaytrooperexplosion");

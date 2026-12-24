@@ -16,7 +16,7 @@
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/ACameraController.h"
 #include "game/AEntityHash.h"
 #include "game/AGorillaBehaviour.h"
@@ -66,7 +66,7 @@ AGorilla::AGorilla()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_iUnk2F8 = oModel->GetBone(TString8("c_r_hand"));
     }
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 1.0f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 1.0f);
 }
 
 AGorilla::~AGorilla() {}
@@ -254,7 +254,7 @@ void *AGorilla::CreateBehaviour()
     pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
+    // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
@@ -265,6 +265,6 @@ void AGorilla::CreateSchedule()
     pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
+    // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pSchedule);
 }

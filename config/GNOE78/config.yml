@@ -64,7 +64,7 @@ add_relocations:
   target: lbl_800A62CC
 - source: .vmtext:0x7F182DF4
   type: ha
-  target: _vt.12TUnk7F182EBC
+  target: _vt.17AFreezeRayFunctor
 - source: .vmtext:0x7F078388
   type: ha
   target: g_cvCollisionOscillateDot

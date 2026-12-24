@@ -15,14 +15,14 @@
 #include "game/ADizzyStars.h"
 #include "game/AAnimatableObject.h"
 #include "game/AShadowManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/AMissileEffect.h"
-#include "game/TUnk7F1F53C4.h"
+#include "game/ASoakSlamShockwave.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"
 #include "game/AGameplayData.h"
 #include "game/AVoiceData.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/APropWater.h"
 #include "game/AWeaponBubbleWand.h"
 #include "toshi/TRef.h"
@@ -36,7 +36,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TPString8.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AAIMoveProbe.h"
 #include "game/ACollisionObject.h"
 #include "game/ACameraController.h"
@@ -211,7 +211,7 @@ ABob::ABob()
     ((AWeapon *)m_pUnk554)->SetOwner(this);
     m_pUnk550 = new AWeaponFoamGloves;
     ((AWeapon *)m_pUnk550)->SetOwner(this);
-    m_pUnk558 = new TUnk7F1F53C4(this);
+    m_pUnk558 = new ASoakSlamShockwave(this);
     m_pUnk3B0 = new AMissileEffect(this, 0x2B, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk3B4 = new ADizzyStars(this, -0.3f);
     m_pUnk3A8 = new AShieldBob(this);
@@ -223,7 +223,7 @@ ABob::ABob()
         oModel->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     }
     m_strUnk8 = "bob";
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3BC = -1;
     m_iUnk3CC = 0x85;
     m_iUnk3D0 = 0x8E;

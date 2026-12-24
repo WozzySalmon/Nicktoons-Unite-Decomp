@@ -18,7 +18,7 @@ TDEFINE_CLASS(ASBL1BoulderChaseState, AMiniGameState, 0, 4);
 // The vector's Clear destroys the curve through its virtual destructor
 // (defined at the end of the file, where the original has it).
 template <>
-void T2DynamicVector<TUnk7F2015DC>::Clear();
+void T2DynamicVector<ACurveElement>::Clear();
 
 ASBL1BoulderChaseState::ASBL1BoulderChaseState()
     : m_vecCameras(&lbl_80197624, 0x20, 0x20), m_vecTargets(&lbl_80197624, 0x20, 0x20),
@@ -30,7 +30,7 @@ ASBL1BoulderChaseState::~ASBL1BoulderChaseState()
 {
 }
 
-void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves)
+void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector<ACurveElement> *a_pCurves)
 {
     TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), a_szName);
     AWaypointEntity *pEntity = (AWaypointEntity *)ANTWorldEntity::FindEntity(oName);
@@ -137,7 +137,7 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     static TFLOAT s_fUnkSpeed = 0.005f;
     TFLOAT fLimit = s_fUnkLimit * a_fDeltaTime;
     TFLOAT fDistance = 0.0f;
-    TUnk7F28ED54 *pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
+    ACurve *pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
     TVector4 vStart;
     TVector4 vEnd;
     TVector4 vInitial = pCurve->GetPoint(m_fUnk90);
@@ -160,7 +160,7 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     } while (fDistance < fLimit);
 
     TVector4 vFinal = m_vecTargets[m_iUnk8C].m_oCurve.GetPoint(m_fUnk90);
-    ((TUnk7F01F518 *)TUnk80195670::ms_pSingleton->GetUnk4())->Unk7F01F518(vEnd, vFinal);
+    ((ACameraView *)TUnk80195670::ms_pSingleton->GetUnk4())->Unk7F01F518(vEnd, vFinal);
 
     m_fUnk94 -= a_fDeltaTime;
     if (m_fUnk94 > 0.0f) {
@@ -173,9 +173,9 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
 
 // The vector's Clear destroys the curve through its virtual destructor.
 template <>
-void T2DynamicVector<TUnk7F2015DC>::Clear()
+void T2DynamicVector<ACurveElement>::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
-        ((TUnk7F2015DC *)m_poElements + i)->m_oCurve.~TUnk7F28ED54();
+        ((ACurveElement *)m_poElements + i)->m_oCurve.~ACurve();
     m_iNumElements = 0;
 }

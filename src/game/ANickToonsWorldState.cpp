@@ -34,13 +34,13 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ANTEntityManager.h"
 #include "game/AWeaponManager.h"
 #include "game/ALevelPieceManager.h"
 #include "game/APlayerManager.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195918.h"
+#include "game/ALevelWorldView.h"
 #include "toshi/T2Locale.h"
 #include "game/TLevelEntry.h"
 
@@ -60,7 +60,7 @@ void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__(
 void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__21AMessageBoxHudElementP12T2GUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP17TUnk7F06BDA4World");
+TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP16ACameraWorldView");
 void SetCamera(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__17ACameraControllerP7ACamera");
 void SetFreeMode(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__17ACameraControlleri");
 void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
@@ -68,7 +68,7 @@ void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__17ACameraControllerf");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 
-// The singleton pointer is lbl_80195958 (TUnk80195958 in other units).
+// The singleton pointer is lbl_80195958 (AWorldStateView in other units).
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()
@@ -77,7 +77,7 @@ ANickToonsWorldState::ANickToonsWorldState()
       m_iUnk98(0), m_fUnk9C(0.0f), m_iUnkA0(0), m_iUnkA4(0), m_iUnkA8(0xC2), m_pUnkAC(TNULL), m_pUnkB0(TNULL)
 {
     m_iUnk124 = 5;
-    m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
+    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
     if (g_oTheApp.m_unk70 == -1)
         g_oTheApp.m_unk70 = 0;
 }
@@ -92,12 +92,12 @@ void ANickToonsWorldState::OnActivate()
     SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     if (m_iUnk88 == 0 && m_iUnk8C == 0) {
         m_HUDParams.SetFlags(m_iUnkA8);
-        TUnk801956D8::ms_pSingleton->m_iUnkD0 = 1;
+        AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
     } else {
         m_HUDParams.SetFlags(0);
-        TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
+        AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
     }
-    ((TGUIScreen *)TUnk801956D8::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
+    ((TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
     m_iUnk78 = 0;
     if (AJoinManager::ms_pSingleton->m_oUnk04.IsEmpty() == TTRUE)
         AJoinManager::ms_pSingleton->JoinAllDevices(0);
@@ -111,7 +111,7 @@ void ANickToonsWorldState::OnDeactivate()
             pUnk->ShowCharacterPicture();
     }
 
-    TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
+    AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
     AVibrationManager::ms_pSingleton->Reset();
     AGameState *pState = AGameStateController::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
@@ -168,7 +168,7 @@ void ANickToonsWorldState::OnInsertion()
     AHudElementManager::ms_pSingleton->AddMessageBox(m_pUnk60);
     m_pUnk60->Hide();
     FadeOutHUD();
-    ((TUnk80195958 *)this)->ShowHUD();
+    ((AWorldStateView *)this)->ShowHUD();
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
     lbl_80195F34 = 1;
@@ -215,10 +215,10 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
     AGameState::OnResume(a_pPreviousState);
     if (m_iUnk88 == 0) {
         m_HUDParams.SetFlags(m_iUnkA8);
-        TUnk801956D8::ms_pSingleton->m_iUnkD0 = 1;
+        AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
     } else {
         m_HUDParams.SetFlags(0);
-        TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
+        AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
     }
     if (m_pUnk64 != TNULL)
         m_pUnk64->m_iUnk178 = 1;
@@ -343,7 +343,7 @@ TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pI
     return TTRUE;
 }
 
-TBOOL TUnk80195958::OpenPauseMenu(TInputDevice *a_pDevice)
+TBOOL AWorldStateView::OpenPauseMenu(TInputDevice *a_pDevice)
 {
     AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
     pMenu->SetInputEvent(a_pDevice);
@@ -399,7 +399,7 @@ TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-void TUnk80195958::StartPlayerHudFades(TINT a_iPlayer)
+void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
 {
     if (a_iPlayer == 5) {
         for (TUINT i = 0; i <= 3; ++i) {
@@ -428,7 +428,7 @@ void TUnk80195958::StartPlayerHudFades(TINT a_iPlayer)
         ((AScrewHudElement *)m_pUnkB0)->StartFades();
 }
 
-void TUnk80195958::ShowHUD()
+void AWorldStateView::ShowHUD()
 {
     TUINT i = 0;
     TUINT j = 0;
@@ -488,16 +488,16 @@ void ANickToonsWorldState::UpdateFadeFromBlack(TFLOAT a_fDeltaTime)
 
 TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
 {
-    if (TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08 == 0xC)
-        TUnk80195958::ms_pSingleton->m_fUnk9C = 0.001f;
+    if (AWorldStateView::ms_pSingleton->m_pUnk58->m_uiUnk08 == 0xC)
+        AWorldStateView::ms_pSingleton->m_fUnk9C = 0.001f;
     else
-        TUnk80195958::ms_pSingleton->FinishLevel(1);
+        AWorldStateView::ms_pSingleton->FinishLevel(1);
     return TTRUE;
 }
 
 void ANickToonsWorldState::CreateTokenHUD()
 {
-    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk00;
     TVector2 vPosition(pUnk->m_fUnk180, pUnk->m_fUnk184);
     m_pUnkAC = new TUnk7F01D5E0(vPosition, pUnk->m_fUnk178, pUnk->m_fUnk17C);
     AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkAC);
@@ -560,7 +560,7 @@ void ANickToonsWorldState::TriggerEntitiesNamed(const TCHAR *a_szName)
 
 void ANickToonsWorldState::TriggerRoomEntities()
 {
-    TINT iValue = TUnk80195918::ms_pSingleton->m_iUnk08;
+    TINT iValue = ALevelWorldView::ms_pSingleton->m_iUnk08;
     switch (iValue) {
     case 16: TriggerEntitiesNamed("NTroom_1"); break;
     case 17: TriggerEntitiesNamed("NTroom_2"); break;
@@ -574,7 +574,7 @@ void ANickToonsWorldState::HideMessage()
     AGameState::HideMessage();
 }
 
-void TUnk80195958::FinishLevel(TINT a_iValue)
+void AWorldStateView::FinishLevel(TINT a_iValue)
 {
     m_iUnk90 = a_iValue;
     m_iUnk88 = 1;

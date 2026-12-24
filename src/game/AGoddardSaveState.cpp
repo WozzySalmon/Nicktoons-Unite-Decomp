@@ -1,5 +1,5 @@
 // Unit 0x7F1D7268-0x7F1D78B4: AGoddardSaveState
-// (include/game/AGoddardSaveState.h). Its slot list is TUnk7F1D7108.cpp.
+// (include/game/AGoddardSaveState.h). Its slot list is ASlotSave.cpp.
 
 #include <new>
 #include "game/AGoddardSaveState.h"
@@ -18,7 +18,7 @@ AGoddardSaveState::AGoddardSaveState()
     m_iUnk64 = 0;
     m_iUnk68 = 2;
 
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
@@ -76,7 +76,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iStep) {
     case 0: {
         m_pUnk5C = new ASaveFile(0x2000, 0x20, 0x2040, 0);
-        TUnk7F1D7108 *pList = new TUnk7F1D7108(this, m_pUnk5C);
+        ASlotSave *pList = new ASlotSave(this, m_pUnk5C);
         pList->Unk32();
         AGameStateController::ms_pSingleton->Unk7F011918(pList);
         m_iStep = 1;

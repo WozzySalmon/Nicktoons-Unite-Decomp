@@ -87,7 +87,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`fDistance`, `oHits`) declared in its own block it matched: the second
   buffer reuses the first one's slot, and the original's empty slot
   before the reference temporary appears. The same fix matched
-  TUnk7F1DF694 `fn_7F1DF8B0` and AEntityShadow `fn_7F1D8D90` (the second
+  AColourMarkers `fn_7F1DF8B0` and AEntityShadow `fn_7F1D8D90` (the second
   probe in an `if (!bPlaced)` block), whose frames were also 0x10 short.
 
 ## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
@@ -129,7 +129,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   no instruction touches it; it stays busy through the body's first
   statement, so a vector declared there gets a fresh slot and the next
   local reuses the busy one. That is the layout of AWalkerGrabBeam
-  `fn_7F1DBA54` and TUnk7F1DC898Beam `Update` (`vHit` after the hits
+  `fn_7F1DBA54` and ABeamEffect `Update` (`vHit` after the hits
   buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
   the next local). The wrapper form itself changes those functions'
   register allocation (152 differ), so their real source is still open.

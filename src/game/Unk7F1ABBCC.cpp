@@ -28,9 +28,9 @@ void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderG
 extern ALevelWorld *lbl_80195918 __asm__("lbl_80195918");
 
 // A terrain piece that is in (0x18 bytes).
-class TUnk7F1ABBCCLoaded : public T2SList<TUnk7F1ABBCCLoaded>::Node {
+class ALoadedPiece : public T2SList<ALoadedPiece>::Node {
 public:
-    TUnk7F1ABBCCLoaded() : m_pSection(TNULL), m_iMatLib(0) {}
+    ALoadedPiece() : m_pSection(TNULL), m_iMatLib(0) {}
 
     ATerrainSection *m_pSection; // 0x4
     TString8 m_oName;            // 0x8
@@ -39,9 +39,9 @@ public:
 
 // A terrain piece that is loading (0x98 bytes): the material library's job
 // and the model's entry.
-class TUnk7F1ABBCCLoading : public T2SList<TUnk7F1ABBCCLoading>::Node {
+class ALoadingPiece : public T2SList<ALoadingPiece>::Node {
 public:
-    TUnk7F1ABBCCLoading() : m_pTRB(TNULL), m_pEntry(TNULL) {}
+    ALoadingPiece() : m_pTRB(TNULL), m_pEntry(TNULL) {}
 
     AMatLibLoaderJob m_oJob;      // 0x4
     TTRB *m_pTRB;                 // 0x78
@@ -51,8 +51,8 @@ public:
 };
 
 // The two pools (lbl_80197468 and lbl_8019746C).
-static T2SList<TUnk7F1ABBCCLoaded> s_oFreeLoaded;
-static T2SList<TUnk7F1ABBCCLoading> s_oFreeLoading;
+static T2SList<ALoadedPiece> s_oFreeLoaded;
+static T2SList<ALoadingPiece> s_oFreeLoading;
 
 ALevelPieceManager::ALevelPieceManager() : m_oAreas(&lbl_80197624, 0x40, 0x3C), m_pCurrent(TNULL), m_iUnk48(0), m_iUnk50(1)
 {
@@ -77,8 +77,8 @@ void ALevelPieceManager::AddArea(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
 // material library stay with the list).
 void ALevelPieceManager::UnloadPieces()
 {
-    T2SList<TUnk7F1ABBCCLoaded>::Iterator it(m_oLoaded.Begin());
-    T2SList<TUnk7F1ABBCCLoaded>::Iterator end(m_oLoaded.End());
+    T2SList<ALoadedPiece>::Iterator it(m_oLoaded.Begin());
+    T2SList<ALoadedPiece>::Iterator end(m_oLoaded.End());
     for (; it != end; it++) {
         ATerrainInterface::ms_pSingleton->RemoveSection(it->m_pSection);
         AModelManager::ms_pSingleton->UnloadModel(it->m_oName);
@@ -87,8 +87,8 @@ void ALevelPieceManager::UnloadPieces()
 
 void ALevelPieceManager::UnloadPieceLibraries()
 {
-    T2SList<TUnk7F1ABBCCLoaded>::Iterator it(m_oLoaded.Begin());
-    T2SList<TUnk7F1ABBCCLoaded>::Iterator end(m_oLoaded.End());
+    T2SList<ALoadedPiece>::Iterator it(m_oLoaded.Begin());
+    T2SList<ALoadedPiece>::Iterator end(m_oLoaded.End());
     for (; it != end; it++)
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(it->m_iMatLib);
 }
@@ -97,9 +97,9 @@ void ALevelPieceManager::UnloadPieceLibraries()
 void CreateStreamPools()
 {
     for (TINT i = 0; i < 16; i++)
-        s_oFreeLoaded.PushBack(new TUnk7F1ABBCCLoaded);
+        s_oFreeLoaded.PushBack(new ALoadedPiece);
     for (TINT j = 0; j < 16; j++)
-        s_oFreeLoading.PushBack(new TUnk7F1ABBCCLoading);
+        s_oFreeLoading.PushBack(new ALoadingPiece);
 }
 
 void DestroyStreamPools()
@@ -114,16 +114,16 @@ void DestroyStreamPools()
 // the list of pieces that are in.
 TBOOL ALevelPieceManager::UpdateLoading()
 {
-    T2SList<TUnk7F1ABBCCLoading>::Iterator oNext(m_oLoading.Begin());
-    T2SList<TUnk7F1ABBCCLoading>::Iterator oCur(TNULL);
+    T2SList<ALoadingPiece>::Iterator oNext(m_oLoading.Begin());
+    T2SList<ALoadingPiece>::Iterator oCur(TNULL);
     while (oNext != m_oLoading.End()) {
         oCur = oNext;
         oNext++;
-        TUnk7F1ABBCCLoading *pNode = oCur;
+        ALoadingPiece *pNode = oCur;
         if (pNode->m_pEntry->m_iUnk4C == 0) {
             m_oLoading.Erase(oCur);
             s_oFreeLoading.PushBack(oCur);
-            TUnk7F1ABBCCLoaded *pLoaded = static_cast<TUnk7F1ABBCCLoaded *>(s_oFreeLoaded.PopBack());
+            ALoadedPiece *pLoaded = static_cast<ALoadedPiece *>(s_oFreeLoaded.PopBack());
             m_oLoaded.PushBack(pLoaded);
             pLoaded->m_pSection = ATerrainInterface::ms_pSingleton->AddModel(oCur->m_oName);
             pLoaded->m_oName = oCur->m_oName;
@@ -160,12 +160,12 @@ void ALevelPieceManager::Update(void *a_pUnk)
     if (m_oVisible.Size() != 1)
         return;
     ALevelArea *pNew = m_oVisible[0];
-    TUnk7F1ACBStack *pOldNames = pNew->GetNames();
+    AStringStack *pOldNames = pNew->GetNames();
 
     // Lets go of the pieces the new area doesn't list.
     {
-        T2SList<TUnk7F1ABBCCLoaded>::Iterator oNext;
-        T2SList<TUnk7F1ABBCCLoaded>::Iterator oCur;
+        T2SList<ALoadedPiece>::Iterator oNext;
+        T2SList<ALoadedPiece>::Iterator oCur;
         oNext = m_oLoaded.Begin();
         while (oNext != m_oLoaded.End()) {
             oCur = oNext;
@@ -178,7 +178,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
                 }
             }
             if (!bFound) {
-                TUnk7F1ABBCCLoaded *pLoaded = oCur;
+                ALoadedPiece *pLoaded = oCur;
                 Unk7F2BA138(TRenderInterface::ms_pSingleton);
                 ATerrainInterface::ms_pSingleton->RemoveSection(pLoaded->m_pSection);
                 AModelManager::ms_pSingleton->UnloadModel(pLoaded->m_oName);
@@ -190,13 +190,13 @@ void ALevelPieceManager::Update(void *a_pUnk)
     }
     m_pCurrent = pNew;
     m_iUnk48 = 2;
-    TUnk7F1ACBStack *pNames = pNew->GetNames();
+    AStringStack *pNames = pNew->GetNames();
 
     // Starts loading the ones it lists that aren't in yet.
     for (TINT j = 0; j < pNames->Size(); j++) {
         TBOOL bFound = TFALSE;
-        T2SList<TUnk7F1ABBCCLoaded>::Iterator oIt(m_oLoaded.Begin());
-        T2SList<TUnk7F1ABBCCLoaded>::Iterator oEnd(m_oLoaded.End());
+        T2SList<ALoadedPiece>::Iterator oIt(m_oLoaded.Begin());
+        T2SList<ALoadedPiece>::Iterator oEnd(m_oLoaded.End());
         for (; oIt != oEnd; oIt++) {
             if (oIt->m_oName.CompareNoCase(*pNames->At(j), -1) == 0) {
                 bFound = TTRUE;
@@ -204,7 +204,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
             }
         }
         if (!bFound) {
-            TUnk7F1ABBCCLoading *pNode = static_cast<TUnk7F1ABBCCLoading *>(s_oFreeLoading.PopBack());
+            ALoadingPiece *pNode = static_cast<ALoadingPiece *>(s_oFreeLoading.PopBack());
             TString8 oTtl(lbl_80195918->m_oParams.m_szUnk04, TNULL);
             oTtl += pNames->At(j)->m_pBuffer;
             oTtl += ".ttl";
@@ -225,7 +225,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
 }
 
 // Lists the areas the point is in.
-void ALevelPieceManager::FindVisibleAreas(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk)
+void ALevelPieceManager::FindVisibleAreas(AVisibleAreas *a_pVisible, const void *a_pUnk)
 {
     a_pVisible->Clear();
     const TSphere &rSrc = *(const TSphere *)((const TUINT8 *)a_pUnk + 0x40);
@@ -249,7 +249,7 @@ void ALevelPieceManager::LoadPieceNow(const TCHAR *a_szName)
     TString8 oTrb(lbl_80195918->m_oParams.m_szUnk04, TNULL);
     oTrb += a_szName;
     oTrb += ".trb";
-    TUnk7F1ABBCCLoaded *pNode = static_cast<TUnk7F1ABBCCLoaded *>(s_oFreeLoaded.PopBack());
+    ALoadedPiece *pNode = static_cast<ALoadedPiece *>(s_oFreeLoaded.PopBack());
     m_oLoaded.PushBack(pNode);
     TString8 oTtl(lbl_80195918->m_oParams.m_szUnk04, TNULL);
     oTtl += a_szName;
@@ -260,9 +260,9 @@ void ALevelPieceManager::LoadPieceNow(const TCHAR *a_szName)
     pNode->m_oName = a_szName;
 }
 
-// The block stack's functions for the names (TUnk7F1ACBStack), for the
+// The block stack's functions for the names (AStringStack), for the
 // areas and for the list of visible areas, as this unit has them.
-void TUnk7F1ACBStack::PopBack()
+void AStringStack::PopBack()
 {
     TString8 *pString = (TString8 *)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems]
                                      + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
@@ -270,13 +270,13 @@ void TUnk7F1ACBStack::PopBack()
     Pop();
 }
 
-void TUnk7F1ACBStack::Clear()
+void AStringStack::Clear()
 {
     while (m_iCount != 0)
         PopBack();
 }
 
-void TUnk7F1ABBCCAreas::Pop()
+void ALevelAreaStack::Pop()
 {
     ALevelArea *pArea = (ALevelArea *)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems]
                                            + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
@@ -284,26 +284,26 @@ void TUnk7F1ABBCCAreas::Pop()
     PopRaw();
 }
 
-void TUnk7F1ABBCCAreas::Clear()
+void ALevelAreaStack::Clear()
 {
     while (m_iCount != 0)
         Pop();
 }
 
-void TUnk7F1ABBCCVisible::Clear()
+void AVisibleAreas::Clear()
 {
     for (TINT i = 0; i < m_iCount; i++)
         m_apItems[i] = TNULL;
     m_iCount = 0;
 }
 
-ALevelArea *TUnk7F1ABBCCAreas::Back()
+ALevelArea *ALevelAreaStack::Back()
 {
     return (ALevelArea *)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems]
                             + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
 }
 
-ALevelArea *TUnk7F1ABBCCAreas::Push()
+ALevelArea *ALevelAreaStack::Push()
 {
     PushRaw();
     ALevelArea *pArea = Back();
@@ -312,32 +312,32 @@ ALevelArea *TUnk7F1ABBCCAreas::Push()
     return pArea;
 }
 
-TINT TUnk7F1ABBCCAreas::Size() const
+TINT ALevelAreaStack::Size() const
 {
     return m_iCount;
 }
 
-TINT TUnk7F1ABBCCVisible::Size() const
+TINT AVisibleAreas::Size() const
 {
     return m_iCount;
 }
 
-TINT TUnk7F1ACBStack::Size() const
+TINT AStringStack::Size() const
 {
     return m_iCount;
 }
 
-TString8 *TUnk7F1ACBStack::At(TINT a_iIndex)
+TString8 *AStringStack::At(TINT a_iIndex)
 {
     return (TString8 *)((TUINT8 *)Blocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }
 
-ALevelArea *TUnk7F1ABBCCAreas::At(TINT a_iIndex)
+ALevelArea *ALevelAreaStack::At(TINT a_iIndex)
 {
     return (ALevelArea *)((TUINT8 *)Blocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }
 
-void TUnk7F1ABBCCVisible::Push(ALevelArea *const &a_rpArea)
+void AVisibleAreas::Push(ALevelArea *const &a_rpArea)
 {
     m_apItems[m_iCount] = a_rpArea;
     m_iCount++;

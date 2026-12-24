@@ -1,4 +1,4 @@
-// Unit 0x7F1DC898-0x7F1DDAA8: TUnk7F1DC898Beam, the beam effect (include/game/AShadowManager.h).
+// Unit 0x7F1DC898-0x7F1DDAA8: ABeamEffect, the beam effect (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -52,7 +52,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1DC898Beam::TUnk7F1DC898Beam()
+ABeamEffect::ABeamEffect()
     : m_pOwner(TNULL)
 {
     m_fUnk70 = -1.0f;
@@ -62,7 +62,7 @@ TUnk7F1DC898Beam::TUnk7F1DC898Beam()
     m_iUnkB0 = 1;
 }
 
-void TUnk7F1DC898Beam::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
+void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(lbl_8019718C, lbl_80197188, 1.0f, 2.0f);
     m_fUnk7C = a_f1;
@@ -91,7 +91,7 @@ void TUnk7F1DC898Beam::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3
     m_iUnkB0 = a_iUnk;
 }
 
-TUnk7F1DC898Beam::~TUnk7F1DC898Beam()
+ABeamEffect::~ABeamEffect()
 {
     for (TINT i = 0; i < 3; i++) {
         for (TINT j = 0; j < 2; j++) {
@@ -105,7 +105,7 @@ TUnk7F1DC898Beam::~TUnk7F1DC898Beam()
     StopHitEffects();
 }
 
-void TUnk7F1DC898Beam::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
+void ABeamEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
     m_vUnkA0 = a_rEnd;
     m_iUnk6C = 1;
@@ -134,7 +134,7 @@ void TUnk7F1DC898Beam::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
     }
 }
 
-void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 0)
         return;
@@ -149,7 +149,7 @@ void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
     TVector4 vHitPosition;
     ACollisionHitList oHits;
-    TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionHitView *pHit = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
@@ -223,7 +223,7 @@ void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DC898Weights[2] = {1.0f, 2.0f};
 
-void TUnk7F1DC898Beam::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void ABeamEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_vUnkA0 == a_rStart) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
@@ -246,7 +246,7 @@ void TUnk7F1DC898Beam::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTi
         TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
         TVector4 vPosition;
         vPosition.Lerp4(a_rStart, m_vUnkA0, (TFLOAT)i / (TFLOAT)m_iCount);
-        TUnk7F1F6E64 *pValue = m_aoValues;
+        ALinearPair *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
@@ -257,7 +257,7 @@ void TUnk7F1DC898Beam::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTi
     }
 }
 
-void TUnk7F1DC898Beam::UpdateBillboards()
+void ABeamEffect::UpdateBillboards()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         for (TINT j = 0; j < 2; j++)
@@ -265,7 +265,7 @@ void TUnk7F1DC898Beam::UpdateBillboards()
     }
 }
 
-void TUnk7F1DC898Beam::StopHitEffects()
+void ABeamEffect::StopHitEffects()
 {
     m_oEffect.Stop();
     if (m_pSystem74 != TNULL) {
@@ -278,7 +278,7 @@ void TUnk7F1DC898Beam::StopHitEffects()
     }
 }
 
-void TUnk7F1DC898Beam::MoveHitEffects()
+void ABeamEffect::MoveHitEffects()
 {
     m_oEffect.SetPosition(m_vUnkA0);
     TVector4 vPosition = m_vUnkA0;
@@ -290,7 +290,7 @@ void TUnk7F1DC898Beam::MoveHitEffects()
         m_pSystem78->m_vPosition = vPosition;
 }
 
-void TUnk7F1DC898Beam::Stop()
+void ABeamEffect::Stop()
 {
     m_iUnk6C = 0;
     m_fUnk70 = 0.0f;

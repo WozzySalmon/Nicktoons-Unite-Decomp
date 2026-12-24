@@ -2,7 +2,7 @@
 #define GAME_AFRIENDENTITY_H
 
 #include "game/ANTCharEntity.h"
-#include "game/TUnk7F01D9B8.h"
+#include "game/ASandyHudBar.h"
 #include "game/ACharacterVoice.h"
 
 class TPString8;
@@ -49,13 +49,13 @@ public:
     virtual void Unk149();                          // slot 149
 
     void CreateHelper();
-    void SetHudElement(TUnk7F01D9B8 *a_pHudElement);
+    void SetHudElement(ASandyHudBar *a_pHudElement);
     void ShowHudElement(TINT a_iUnk);
     void SayMaybe(TINT a_iUnk, TINT a_iRange);
     void Unk7F07678C(TINT a_iUnk);
     void SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
 
-    TUnk7F01D9B8 *m_pHudElement;  // 0x2E0
+    ASandyHudBar *m_pHudElement;  // 0x2E0
     TINT m_iUnk2E4;               // 0x2E4
     ACharacterVoice *m_pHelper;      // 0x2E8
     TUINT8 m_aUnk2EC[0x4];        // 0x2EC..0x2EF

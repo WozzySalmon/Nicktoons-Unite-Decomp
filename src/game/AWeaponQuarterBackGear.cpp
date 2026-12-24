@@ -7,7 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTransformObject.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponQuarterBackGear.h"
 #include "game/AJimmy.h"

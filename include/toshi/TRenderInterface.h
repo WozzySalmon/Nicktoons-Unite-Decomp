@@ -149,7 +149,7 @@ public:
     TBOOL IsCreated();
     TBOOL IsDisplayCreated();
     // The renderer's resource tree.
-    TUnk7F046A64 *GetResources();
+    TResourceTree *GetResources();
     // Makes a resource of a class, gives it a name and attaches it to a
     // parent (the root if a_pParent is TNULL).
     TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent);
@@ -194,7 +194,7 @@ public:
     TUnk7F2B0E04 *m_pUnk124;                           // 0x124
     void *m_pInvalidTexture;                           // 0x128
     TNodeList<TRenderAdapter> m_AdapterList;           // 0x12C
-    TUnk7F046A64 m_Resources;                          // 0x13C
+    TResourceTree m_Resources;                          // 0x13C
     TUINT32 m_uiResourceCount;                         // 0x154
     TUINT32 m_uiFrameCount;                            // 0x158
     TBOOL m_bHasDyingResources;                        // 0x15C
@@ -213,7 +213,7 @@ public:
 // TRenderInterface.cpp writes DeleteRecurse after the class's inline
 // virtual functions, as the original does: GCC keeps out-of-line copies of
 // inline functions in the order their bodies were first compiled.
-inline TUnk7F046A64::~TUnk7F046A64()
+inline TResourceTree::~TResourceTree()
 {
 }
 

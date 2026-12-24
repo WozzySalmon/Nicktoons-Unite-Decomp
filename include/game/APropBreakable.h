@@ -13,14 +13,14 @@ class AEntityParams;
 
 // One 8-byte entry of the damage-timer vector at APropBreakable+0x270: an
 // attack kind and its remaining lifetime.
-struct TUnk7F1615ECEntry {
-    TUnk7F1615ECEntry() : m_fUnk4(0.0f) {}
-    TUnk7F1615ECEntry(TINT a_iKey, TFLOAT a_fTime)
+struct ADamageTimer {
+    ADamageTimer() : m_fUnk4(0.0f) {}
+    ADamageTimer(TINT a_iKey, TFLOAT a_fTime)
         : m_iUnk0(a_iKey), m_fUnk4(a_fTime)
     {
     }
 
-    TBOOL operator==(const TUnk7F1615ECEntry &a_rOther) const { return m_iUnk0 == a_rOther.m_iUnk0; }
+    TBOOL operator==(const ADamageTimer &a_rOther) const { return m_iUnk0 == a_rOther.m_iUnk0; }
 
     TINT m_iUnk0;  // 0x0
     TFLOAT m_fUnk4; // 0x4
@@ -30,9 +30,9 @@ struct TUnk7F1615ECEntry {
 // interactable props call (each keeps one, slots 93 and 94); named after
 // Unk94's address (the function that stores it). Slot 179 gets the props'
 // slot-33 arguments (APropInteractable passes them on unchanged).
-class TUnk7F1610D0 : public AEnemy {
+class APropHitListener : public AEnemy {
 public:
-    TUnk7F1610D0();
+    APropHitListener();
     virtual void OnPropHit(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
 };
 
@@ -57,8 +57,8 @@ public:
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
     virtual void ResetPickupState(); // slot 91
     virtual void CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk); // slot 92
-    virtual TUnk7F1610D0 *GetHitListener(); // slot 93
-    virtual TBOOL SetHitListener(TUnk7F1610D0 *a_pTarget); // slot 94
+    virtual APropHitListener *GetHitListener(); // slot 93
+    virtual TBOOL SetHitListener(APropHitListener *a_pTarget); // slot 94
     virtual void RestoreHealth(); // slot 95
     virtual void Break(); // slot 96
 
@@ -77,8 +77,8 @@ public:
     TINT m_iUnk260; // 0x260
     TINT m_iUnk264; // 0x264
     TINT m_iUnk268; // 0x268
-    TUnk7F1610D0 *m_pUnk26C; // 0x26C
-    T2DynamicVector<TUnk7F1615ECEntry> m_oVec270; // 0x270
+    APropHitListener *m_pUnk26C; // 0x26C
+    T2DynamicVector<ADamageTimer> m_oVec270; // 0x270
     ANamedAnimation *m_pUnk288; // 0x288
     TINT m_iUnk28C; // 0x28C
     TINT m_iUnk290; // 0x290
@@ -89,7 +89,7 @@ public:
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
 inline TINT APropBreakable::IsAttackableProp() { return 1; }
-inline TUnk7F1610D0 *APropBreakable::GetHitListener() { return m_pUnk26C; }
+inline APropHitListener *APropBreakable::GetHitListener() { return m_pUnk26C; }
 inline void APropBreakable::RestoreHealth() { m_iUnk268 = m_iUnk264; }
 inline TINT APropBreakable::IsDead() { return m_iUnk268 <= 0 ? 1 : 0; }
 

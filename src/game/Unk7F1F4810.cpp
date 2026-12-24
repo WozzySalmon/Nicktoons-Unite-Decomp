@@ -1,5 +1,5 @@
-// Unit 0x7F1F4810-0x7F1F4EA0: TUnk7F1F4810, the "fx_dpshieldimpact" effect of
-// AShieldPopper (include/game/TUnk7F1F4810.h): a burst of star particles.
+// Unit 0x7F1F4810-0x7F1F4EA0: APopperShieldEffect, the "fx_dpshieldimpact" effect of
+// AShieldPopper (include/game/APopperShieldEffect.h): a burst of star particles.
 #include <new>
 // The original has TRenderName's "" and "[ERROR] ..." and the two HAL names
 // from TTextureFactory.h after "bad_alloc".
@@ -7,7 +7,7 @@
 #include "toshi/TPString8Static.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F1F4810.h"
+#include "game/APopperShieldEffect.h"
 
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
@@ -17,19 +17,19 @@ extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
 static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";
 
-TUnk7F1F4810::TUnk7F1F4810()
+APopperShieldEffect::APopperShieldEffect()
     : AShieldEffect(TString8("fx_dpshieldimpact", TNULL), 1.4f)
 {
     m_fUnk40 = 0.0f;
     m_pUnk44 = TNULL;
 }
 
-TUnk7F1F4810::~TUnk7F1F4810()
+APopperShieldEffect::~APopperShieldEffect()
 {
     StopStars();
 }
 
-void TUnk7F1F4810::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void APopperShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
     m_fUnk40 = 3.0f;
@@ -43,13 +43,13 @@ void TUnk7F1F4810::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a
         m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);
 }
 
-void TUnk7F1F4810::Stop()
+void APopperShieldEffect::Stop()
 {
     AShieldEffect::Stop();
     StopStars();
 }
 
-void TUnk7F1F4810::StopStars()
+void APopperShieldEffect::StopStars()
 {
     if (m_pUnk44) {
         m_pUnk44->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
@@ -57,7 +57,7 @@ void TUnk7F1F4810::StopStars()
     }
 }
 
-void TUnk7F1F4810::Update(TFLOAT a_fDeltaTime)
+void APopperShieldEffect::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk8 == 0)
         return;
@@ -94,7 +94,7 @@ void TUnk7F1F4810::Update(TFLOAT a_fDeltaTime)
     } while (fInterval <= m_fUnk60);
 }
 
-void TUnk7F1F4810::SetPosition(const TVector4 &a_rcPosition)
+void APopperShieldEffect::SetPosition(const TVector4 &a_rcPosition)
 {
     AShieldEffect::SetPosition(a_rcPosition);
     TVector4 vBase;

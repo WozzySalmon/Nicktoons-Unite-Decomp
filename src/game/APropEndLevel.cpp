@@ -7,7 +7,7 @@
 // "bad_alloc", as in game/AGameState.cpp.
 #include "toshi/TRenderName.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/APropEndLevel.h"
 
 TDEFINE_CLASS(APropEndLevel, AWorldPropStatic, 0x10000, 16);
@@ -24,7 +24,7 @@ APropEndLevel::~APropEndLevel()
 void APropEndLevel::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x8E)
-        TUnk80195958::ms_pSingleton->FinishLevel(m_iUnk110);
+        AWorldStateView::ms_pSingleton->FinishLevel(m_iUnk110);
 }
 
 void APropEndLevel::ProcessParams(AEntityParams *a_pProperties)

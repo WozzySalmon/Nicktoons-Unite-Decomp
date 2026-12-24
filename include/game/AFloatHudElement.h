@@ -11,7 +11,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/APictureHudElement.h"
 #include "game/ABossBarHudElement.h"
-#include "game/TUnk7F01B398.h"
+#include "game/AFleabotBossBar.h"
 #include "game/ACounterHudElement.h"
 #include "game/T2GUIElement.h"
 #include "game/AInGameHud.h"
@@ -25,7 +25,7 @@
 
 // A floating score record (0x38 bytes). The first 0x18 bytes are screen-space
 // data, then an intrusive list node and the world position.
-class TUnk7F01B880Float {
+class AFloatingScore {
 public:
     TFLOAT m_fUnk00;          // 0x0
     TFLOAT m_fUnk04;          // 0x4
@@ -37,9 +37,9 @@ public:
     };
     Screen m_oScreen;         // 0x10
     TFLOAT m_fUnk14;          // 0x14
-    TUnk7F01B880Float *m_pUnk18; // 0x18: owning list
-    TUnk7F01B880Float *m_pNext;  // 0x1C
-    TUnk7F01B880Float *m_pPrev;  // 0x20
+    AFloatingScore *m_pUnk18; // 0x18: owning list
+    AFloatingScore *m_pNext;  // 0x1C
+    AFloatingScore *m_pPrev;  // 0x20
     TFLOAT m_fUnk24;         // 0x24
     TFLOAT m_fUnk28;         // 0x28
     TFLOAT m_fUnk2C;         // 0x2C
@@ -48,9 +48,9 @@ public:
 
     // The node's owner is 0x18 bytes before it; the list owns nodes embedded
     // in a larger record.
-    TUnk7F01B880Float *GetOwner()
+    AFloatingScore *GetOwner()
     {
-        return (TUnk7F01B880Float *)((TUINT32)this - 0x18);
+        return (AFloatingScore *)((TUINT32)this - 0x18);
     }
 };
 
@@ -60,10 +60,10 @@ void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue) __asm__("ProjectToScreen__
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
 // (fn_7F019BD4, vtable lbl_80046810).
-class TUnk7F019BD4 : public AWalkBarHudElement {
+class ACalamitousWalkBar : public AWalkBarHudElement {
 public:
-    TUnk7F019BD4(void *a_pUnk);
-    virtual ~TUnk7F019BD4();
+    ACalamitousWalkBar(void *a_pUnk);
+    virtual ~ACalamitousWalkBar();
 
     virtual void Update(TFLOAT a_fDeltaTime);
 
@@ -89,10 +89,10 @@ void Unk7F2AF228(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransf
 
 // Crocker's and FleeBot's walk bars (fn_7F01B184 and fn_7F01B398). They
 // only override the destructor of ABossBarHudElement.
-class TUnk7F01B184 : public ABossBarHudElement {
+class ACrockerBossBar : public ABossBarHudElement {
 public:
-    TUnk7F01B184(ANTWorldEntity *a_pOwner);
-    virtual ~TUnk7F01B184();
+    ACrockerBossBar(ANTWorldEntity *a_pOwner);
+    virtual ~ACrockerBossBar();
 };
 
 // One floating number as drawn (0x18 bytes): its colour, the text handed to

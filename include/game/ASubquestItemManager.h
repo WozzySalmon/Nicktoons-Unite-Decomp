@@ -15,14 +15,14 @@ struct TUnk80195D08Info {
 };
 
 // An entry of the table (0xC bytes), sorted by its number.
-struct TUnk80195D08Entry {
-    TUnk80195D08Entry() {}
-    TUnk80195D08Entry(TINT a_iNumber) : m_iUnk0(a_iNumber) {}
-    TUnk80195D08Entry(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
-    ~TUnk80195D08Entry() {}
+struct ASubquestItem {
+    ASubquestItem() {}
+    ASubquestItem(TINT a_iNumber) : m_iUnk0(a_iNumber) {}
+    ASubquestItem(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
+    ~ASubquestItem() {}
     // Member by member: the info's two words are then copied after the
     // number is stored (ASubquestItemManager::InitItems's inserts).
-    TUnk80195D08Entry &operator=(const TUnk80195D08Entry &a_rcOther)
+    ASubquestItem &operator=(const ASubquestItem &a_rcOther)
     {
         m_iUnk0 = a_rcOther.m_iUnk0;
         m_oUnk4 = a_rcOther.m_oUnk4;
@@ -35,17 +35,17 @@ struct TUnk80195D08Entry {
 
 // Orders the entries by their numbers.
 struct TUnk80195D08EntrySort {
-    TINT operator()(const TUnk80195D08Entry &a_rcA, const TUnk80195D08Entry &a_rcB) const
+    TINT operator()(const ASubquestItem &a_rcA, const ASubquestItem &a_rcB) const
     {
         return a_rcA.m_iUnk0 - a_rcB.m_iUnk0;
     }
 };
 
 // The table: an array kept sorted by the entries' numbers.
-class TUnk80195D08Table : public TSortedArray<TUnk80195D08Entry, TUnk80195D08EntrySort> {
+class TUnk80195D08Table : public TSortedArray<ASubquestItem, TUnk80195D08EntrySort> {
 public:
     TUnk80195D08Table(TINT a_iGrowSize, TINT a_iSize)
-        : TSortedArray<TUnk80195D08Entry, TUnk80195D08EntrySort>(a_iGrowSize, a_iSize)
+        : TSortedArray<ASubquestItem, TUnk80195D08EntrySort>(a_iGrowSize, a_iSize)
     {
     }
 };

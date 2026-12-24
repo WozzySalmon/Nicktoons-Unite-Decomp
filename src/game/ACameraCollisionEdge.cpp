@@ -32,7 +32,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
 {
     m_iUnk08 = -1;
 
-    TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
+    AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
     {
         TString8 oName("camera_collision", TNULL);
         m_pObject = pManager->CreateInstance(oName);
@@ -80,7 +80,7 @@ ACameraCollisionEdge::~ACameraCollisionEdge()
     if (m_pList)
         m_pList->Destruct(3);
     delete m_pSet;
-    TUnk801958A0::ms_pSingleton->DestroyInstance(m_pObject);
+    AModelManagerView::ms_pSingleton->DestroyInstance(m_pObject);
 }
 
 TClass ACameraCollisionEdge::ms_oClass("ACameraCollisionEdge", &TObject::ms_oClass, ACameraCollisionEdge::CreateTObject, ACameraCollisionEdge::CreateTObjectInPlace,

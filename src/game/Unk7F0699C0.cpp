@@ -18,7 +18,7 @@ struct TUnk7F069E78Entry {
         TFLOAT m_fValue;
         const TCHAR *m_szValue;
         const TVector4 *m_pVector;
-        TUnk7F069A64List *m_pList;
+        AEntityParamList *m_pList;
         TUINT8 m_ucValue13[4]; // the byte at 0x13 is the last
     };
 };
@@ -33,17 +33,17 @@ struct TUnk7F069E78Entry {
     (ENTRY(a_i).m_szName != TNULL && iLength == ENTRY(a_i).m_iLength && \
      TStringManager::String8CompareNoCase(ENTRY(a_i).m_szName, a_pName, iLength) == 0)
 
-TUnk7F0699C0 *AEntityParams::FindParam(const char *a_pName) const
+AEntityParam *AEntityParams::FindParam(const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
     for (TINT i = 0; i < m_iUnk4; i++) {
         if (MATCHES(i))
-            return (TUnk7F0699C0 *)&((TUnk7F069E78Entry *)m_pUnk8)[i];
+            return (AEntityParam *)&((TUnk7F069E78Entry *)m_pUnk8)[i];
     }
     return TNULL;
 }
 
-TUnk7F069A64List *AEntityParams::GetList() const
+AEntityParamList *AEntityParams::GetList() const
 {
     for (TINT i = 0; i < m_iUnk4; i++) {
         if (ENTRY(i).m_iType == 8)

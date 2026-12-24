@@ -4,7 +4,7 @@
 #include "game/AEnemyBoss.h"
 #include "game/AShadowManager.h"
 #include "game/ADizzyStars.h"
-#include "game/TUnk7F1E7DC8.h"
+#include "game/APlanktonShockwave.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
 
@@ -105,11 +105,11 @@ public:
     TFLOAT m_fUnk4FC;               // 0x4FC: time until the next grenade
     TINT m_iUnk500;                 // 0x500: next grenade slot
     TUINT8 m_aUnk504[0xC];          // 0x504..0x50F
-    TUnk7F1DC898Beam m_aUnk510[2];  // 0x510, 0x5D0: the beams
+    ABeamEffect m_aUnk510[2];  // 0x510, 0x5D0: the beams
     TVector4 m_vUnk690;             // 0x690: zero at first; turned with RotateY
     TFLOAT m_fUnk6A0;               // 0x6A0
     TUINT8 m_aUnk6A4[0xC];          // 0x6A4..0x6AF
-    TUnk7F1E7DC8 m_aUnk6B0[2];      // 0x6B0, 0x700: the shockwave rings
+    APlanktonShockwave m_aUnk6B0[2];      // 0x6B0, 0x700: the shockwave rings
     class APropBomb *m_pUnk750;     // 0x750
     AParticleSystemGeneric *m_apUnk754[2]; // 0x754: active bubble effects
     TFLOAT m_fUnk75C;               // 0x75C: beam charge

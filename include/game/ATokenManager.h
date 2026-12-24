@@ -2,10 +2,10 @@
 #define GAME_ATOKENMANAGER_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 
-class ATokenManager : public TUnkSingletonBase<ATokenManager> { // 0x28 bytes, vtable at 0x24
+class ATokenManager : public TStaticSingleton<ATokenManager> { // 0x28 bytes, vtable at 0x24
 public:
     ATokenManager();
     virtual ~ATokenManager();

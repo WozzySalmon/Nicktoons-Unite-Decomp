@@ -15,8 +15,8 @@
 #include "game/AWorldMaterial.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F054400.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/ASkinRenderData.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -82,12 +82,12 @@ public:
 };
 
 // The wrapper a texture record owns at 0x8 (8 bytes).
-class TUnk7F060D94 {
+class ATexture {
 public:
-    TUnk7F060D94();
-    ~TUnk7F060D94();
-    void Init(const void *a_pEntry) __asm__("Init__12TUnk7F060D94Pv");
-    void Destroy() __asm__("Destroy__12TUnk7F060D94");
+    ATexture();
+    ~ATexture();
+    void Init(const void *a_pEntry) __asm__("Init__8ATexturePv");
+    void Destroy() __asm__("Destroy__8ATexture");
 
     TINT m_iUnk0;
     TINT m_iUnk4;
@@ -205,19 +205,19 @@ void ATextureLibraryManager::DeleteFreeRecords()
 
 inline void AT2TextureNode::SetUp(const void *a_pEntry)
 {
-    TUnk7F060D94 *pWrapper = new TUnk7F060D94;
+    ATexture *pWrapper = new ATexture;
     m_pUnk08 = pWrapper;
     pWrapper->Init(a_pEntry);
     m_oName = ((const TTextureEntry *)a_pEntry)->m_szName;
-    m_iUnk1C = ((TUnk7F060D94 *)m_pUnk08)->m_iUnk4;
+    m_iUnk1C = ((ATexture *)m_pUnk08)->m_iUnk4;
 }
 
 inline void AT2TextureNode::Release()
 {
     m_iUnk1C = 0;
-    ((TUnk7F060D94 *)m_pUnk08)->Destroy();
+    ((ATexture *)m_pUnk08)->Destroy();
     if (m_pUnk08)
-        delete (TUnk7F060D94 *)m_pUnk08;
+        delete (ATexture *)m_pUnk08;
     m_pUnk08 = TNULL;
     m_oName.Remove(0, m_oName.Length());
 }

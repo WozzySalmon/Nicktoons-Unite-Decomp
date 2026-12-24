@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F14FDE4_H
 #define GAME_TUNK7F14FDE4_H
 
-#include "game/TUnk7F15000C.h"
+#include "game/APlatformPosition.h"
 #include "toshi/Defines.h"
 
 // The 0x34-byte header of an entry, copied into the by-value argument of
@@ -10,7 +10,7 @@
 struct TUnk7F14FDE4 {
     TINT m_i00;               // 0x00
     TUINT8 m_aUnk04[0xC];     // 0x04
-    TUnk7F15000C m_oUnk10;    // 0x10
+    APlatformPosition m_oUnk10;    // 0x10
     TFLOAT m_af20[5];         // 0x20..0x30
 
     TUnk7F14FDE4() {}

@@ -15,9 +15,9 @@ class AProjectileCrockerSeekerMissile;
 // computed from the projectile's last and current positions and a flag that
 // says whether they have been computed. Its functions keep their addresses'
 // names; its unit is game/AProjectileCrockerSeekerMissile.cpp.
-class TUnk7F1700B4 {
+class AHomingMissile {
 public:
-    TUnk7F1700B4();
+    AHomingMissile();
     AProjectileCrockerSeekerMissile *GetMissile();
     void StartHoming(const TVector4 &a_rVector);
     void UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4);
@@ -32,7 +32,7 @@ public:
 // small distance helper base, two lifetimes at 0x58 and 0x5C, and the effects
 // it starts at 0x60, 0x64 and 0x68. Its slot 3 steers it towards a target and
 // collides with the entities in its path.
-class AProjectileCrockerSeekerMissile : public AProjectile, public TUnk7F1700B4 {
+class AProjectileCrockerSeekerMissile : public AProjectile, public AHomingMissile {
     TDECLARE_CLASS();
 
 public:

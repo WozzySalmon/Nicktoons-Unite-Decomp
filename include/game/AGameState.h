@@ -14,10 +14,10 @@ class AGUIPicture;
 // AGUIGameHudChange's, so it is likely a class of its own here: the name is
 // its constructor's address. Apply calls a function of the GUI system
 // (fn_7F03682C) without using the parameters; Remove does nothing.
-class TUnk7F034AE8 {
+class AHUDParams {
 public:
-    TUnk7F034AE8();
-    ~TUnk7F034AE8();
+    AHUDParams();
+    ~AHUDParams();
 
     void Apply();
     void Remove();
@@ -93,7 +93,7 @@ public:
     // Callers pass the state, but it isn't used.
     void RemoveSelf();
 
-    TUnk7F034AE8 m_HUDParams;             // 0xC
+    AHUDParams m_HUDParams;             // 0xC
     T2DList<AGameState> m_ChildStates;    // 0x30
     AMessageBoxHudElement *m_pMessageBox;          // 0x38
     TFLOAT m_fMessageTime;                // 0x3C

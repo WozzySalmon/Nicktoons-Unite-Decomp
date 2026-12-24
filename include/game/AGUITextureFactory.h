@@ -42,12 +42,12 @@ public:
     virtual void Unk12(TINT); // slot 13
 };
 
-class TUnk80196130 {
+class TTextureFactoryHALView {
 public:
     TUINT8 m_aUnk00[8]; // 0x0
     TINT m_iUnk8; // 0x8: default texture
 
-    static TUnk80196130 *ms_pSingleton __asm__("lbl_80196130");
+    static TTextureFactoryHALView *ms_pSingleton __asm__("lbl_80196130");
 };
 
 class TUnk801957D0 {

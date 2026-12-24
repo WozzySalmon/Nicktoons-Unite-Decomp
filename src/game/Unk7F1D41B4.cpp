@@ -8,11 +8,11 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/TUnk7F1D4124.h"
 #include "game/AJimmyUpgradeList.h"
-#include "game/TUnk7F1E20F8.h"
+#include "game/AWanderingValue.h"
 #include "game/T2GUITextBox.h"
 #include "game/ARandom.h"
-#include "game/TUnk801956C0.h"
-#include "game/TUnk801956D8.h"
+#include "game/AMenuFont.h"
+#include "game/AGUISystemView.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/T2Locale.h"
 
@@ -20,7 +20,7 @@
 
 // The wobble the hint is drawn with: every frame it moves the two offsets
 // (lbl_80195D28 and lbl_80195D2C).
-TUnk7F1E20F8 g_oUnk8012CEF4(8.0f, 2.0f, 2.0f, 30.0f);
+AWanderingValue g_oUnk8012CEF4(8.0f, 2.0f, 2.0f, 30.0f);
 TFLOAT g_fUnk80195D28 __asm__("lbl_80195D28") = 0.0f;
 TFLOAT g_fUnk80195D2C __asm__("lbl_80195D2C") = 0.0f;
 
@@ -61,7 +61,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_iUnk78 = 13;
     m_iUnk7C = 0;
 
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     // The margin comes from the screen height before scaling (0.05f is the
@@ -150,7 +150,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pUnk74->GetDimensions(fWidth, fHeight);
 
     m_pUnk70 = new TUnk7F1D4F50();
-    Unk7F2AE9D0(m_pUnk70, TUnk801956C0::ms_pSingleton, fWidth);
+    Unk7F2AE9D0(m_pUnk70, AMenuFont::ms_pSingleton, fWidth);
     m_pUnk70->SetAttachment(3, 0);
     m_pUnk70->SetText(T2Locale::ms_pSingleton->GetString(0x407));
     m_pUnk70->SetScale(fScale);
@@ -158,7 +158,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pUnk70->SetTransform(0.0f, 15.0f, 0.0f);
     m_pUnk74->AddChildTail(m_pUnk70);
 
-    TUnk80195730::ms_pSingleton->PlayCue(0);
+    ASoundManagerView::ms_pSingleton->PlayCue(0);
 }
 
 AUpgradeListsPanel::~AUpgradeListsPanel()

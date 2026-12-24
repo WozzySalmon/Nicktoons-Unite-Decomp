@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 
 class ANTCharEntity;
 class AModelInstance;
@@ -36,7 +36,7 @@ public:
     TRef<AModelInstance> m_aFists[2]; // 0x00
     TRef<AModelInstance> m_oGlow;     // 0x08
     TRef<AModelInstance> m_oGlowAdd;  // 0x0C
-    TUnk7F1F6E64 m_aScales[2];        // 0x10: the fists' scales
+    ALinearPair m_aScales[2];        // 0x10: the fists' scales
     ANTCharEntity *m_pOwner;          // 0x38
     TINT m_iUnk3C;                    // 0x3C: 1 while running
     TINT m_iRightHand;                // 0x40: bones

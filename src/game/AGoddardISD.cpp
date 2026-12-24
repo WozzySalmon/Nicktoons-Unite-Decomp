@@ -13,8 +13,8 @@
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk80195B4C.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk80195DB8.h"
-#include "game/TUnk80195D48.h"
+#include "game/AExplosionManager.h"
+#include "game/AGlowManagerView.h"
 #include "game/ACollisionManager2.h"
 #include "game/ASoundManager.h"
 #include "game/AModelInstance.h"
@@ -105,7 +105,7 @@ AGoddardISD::AGoddardISD()
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
     SetImmuneShield(0);
-    TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
 }
 
 AGoddardISD::~AGoddardISD()
@@ -151,7 +151,7 @@ void AGoddardISD::OnDeath()
 {
     SetHoverSound(0);
     SetStunEffect(0);
-    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(),
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(),
         lbl_80196F18, lbl_80196F14,
         TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.75f);
@@ -204,7 +204,7 @@ void AGoddardISD::SetHoverSound(TBOOL a_bOn)
 void AGoddardISD::PreRenderUpdate()
 {
     ANTCharEntity::PreRenderUpdate();
-    TUnk80195D40 *pUnk = &m_oUnk430;
+    AShadowManagerView *pUnk = &m_oUnk430;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0)
         pUnk->UpdateBillboards();
@@ -305,7 +305,7 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
 
 void AGoddardISD::StopBeam()
 {
-    TUnk80195D40 *pUnk = &m_oUnk430;
+    AShadowManagerView *pUnk = &m_oUnk430;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0) {
         m_iUnk418 = -1;
@@ -387,10 +387,10 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || IsResized() != 0) {
             StopBeam();
             AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
-            TUnk80195D48::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
+            AGlowManagerView::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
         }
     } else {
-        TUnk80195D48::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
+        AGlowManagerView::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
     }
 }
 

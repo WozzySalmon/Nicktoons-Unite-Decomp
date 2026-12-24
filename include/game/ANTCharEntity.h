@@ -18,7 +18,7 @@ struct TUnkTrailState {
     TVector4 m_vUnk10;   // 0x10: the weighted mean of the steps between the samples
     TVector4 m_vUnk20;   // 0x20: the last one long enough, flattened
 };
-class TUnkTrailNode;
+class AWeaponTrail;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
 // the other characters derive from it. Its unit, game/ANTCharEntity.cpp, is
@@ -163,7 +163,7 @@ public:
     void ReturnToIdle(TINT a_iForce);
     // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, class TUnk7F19D954Data *a_pList);
+    TBOOL HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, class AAnimationEventsView *a_pList);
 
     // Component setup helpers (their code is in game/ANTCharEntity.cpp).
     void CreateBaseComponents();
@@ -245,7 +245,7 @@ public:
     // match only through operator[].
     // APropPlayerTeleport and AProjectileVlad test the second state.
     T2Array<TUnkTrailState *, 2> m_apUnk298; // 0x298
-    T2Array<T2SList<TUnkTrailNode> *, 2> m_apUnk2A0; // 0x2A0
+    T2Array<T2SList<AWeaponTrail> *, 2> m_apUnk2A0; // 0x2A0
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0

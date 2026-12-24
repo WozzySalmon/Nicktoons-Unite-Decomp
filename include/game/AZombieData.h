@@ -1,0 +1,22 @@
+#ifndef GAME_AZOMBIEDATA_H
+#define GAME_AZOMBIEDATA_H
+
+#include "toshi/Defines.h"
+
+// The zombies' tuning data (the "Main" symbol of
+// data/Enemies/ZombieData.trb, which AZombieBase::InitialiseClass loads; the
+// pointer is lbl_80195B88 in .sdata). Its class is unknown, so it is named
+// after the pointer.
+class AZombieData {
+public:
+    TFLOAT m_fUnk00; // 0x0: AZombieBase's speed at 0x158
+    TFLOAT m_fUnk04; // 0x4: its speed (0x15C) while possessed
+    TFLOAT m_fUnk08; // 0x8: its speed (0x15C) otherwise
+    TFLOAT m_fUnk0C; // 0xC: the time before the next summon
+    TFLOAT m_fUnk10; // 0x10: the time after a stun
+    TFLOAT m_fUnk14; // 0x14: AZombieBehaviour's range
+
+    static AZombieData *ms_pSingleton __asm__("lbl_80195B88");
+};
+
+#endif

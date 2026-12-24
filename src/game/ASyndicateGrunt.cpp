@@ -17,7 +17,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AIceCube.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/APropBreakable.h"
 #include "game/ASyndicateGrunt.h"
@@ -47,12 +47,12 @@
 #include "game/ASyndicateGruntBehaviour.h"
 #include "game/ASyndicateGruntSchedule.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/ANTEntityManager.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/AToyPool.h"
 #include "game/AProjectile.h"
 #include "game/AWalkerBehaviour.h"
@@ -124,7 +124,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->BlendToState(m_iUnk400, 0.0f);
     }
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pUnk3B4 = new ADizzyStars(pChar, -0.4f);
     m_pUnk3B8 = TNULL;
 }

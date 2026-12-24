@@ -2,7 +2,7 @@
 #define GAME_AAIMOVEPROBE_H
 
 #include "game/ANavigatingComponent.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "toshi/TClass.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
@@ -40,14 +40,14 @@ struct AAIObstruction {
 };
 
 // The collision-callback base of AAIMoveProbe. Its vtable (0x80097BC0) is
-// this unit's own copy of TUnk7F1808E0Base's slots, entry 0 included (the
+// this unit's own copy of ACollisionFunctor's slots, entry 0 included (the
 // offset is 0, so it is a class of its own and not AAIMoveProbe's second
 // vtable). A class whose virtual functions are all inline has its vtable
 // written in every unit that uses it, so slot 5 is redeclared inline
 // with the base's function.
-class TUnk80097BC0 : public TUnk7F1808E0Base {
+class TUnk80097BC0 : public ACollisionFunctor {
 public:
-    inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__19TUnk8004FF50DeleterP16ACollisionObject");
+    inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__24AGroundSearchFunctorBaseP16ACollisionObject");
 };
 
 // AAIMoveProbe (OpenToshi's class of the same name, 0x50 bytes): tests

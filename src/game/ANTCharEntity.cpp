@@ -8,10 +8,10 @@
 #include "game/TUnk7F19D954.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACharCollisionHits.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk80195D48.h"
+#include "game/AGlowManagerView.h"
 #include "game/AFollowerEffectManager.h"
 #include "game/AHudElement.h"
 #include "toshi/TKernelInterface.h"
@@ -21,7 +21,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AHudElementManager.h"
 #include "game/APowerupData.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TUtil.h"
 #include "game/APropTramp.h"
@@ -49,7 +49,7 @@
 #include "game/ACameraController.h"
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk8004FF50Deleter.h"
+#include "game/AGroundSearchFunctorBase.h"
 
 // The AI state tests and maps (game/Unk7F0768D4.cpp).
 TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
@@ -124,7 +124,7 @@ extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 
 // A trail kept per weapon swing: two lists of position nodes (0x2A0) and two
 // state blocks (0x298), all freed by the destructor.
-class TUnkTrailNode : public T2GenericSList::Node {
+class AWeaponTrail : public T2GenericSList::Node {
 public:
     TUINT8 m_aUnk04[0xC];
     TVector4 m_vUnk10;
@@ -217,7 +217,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
-            pList->Create((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)oModel2->m_pUnk04);
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)oModel2->m_pUnk04);
         }
         m_pUnk20->m_pList = pList;
     }
@@ -229,7 +229,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     m_oUnk84.Set(4, TTRUE);
     m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     ANTCharEntity::PlayStateAnimation(m_iUnk88);
-    m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
+    m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 8;
     TBOOL bTuning = APowerupData::ms_pSingleton != TNULL;
     if (bTuning == 1)
         m_fUnk2A8 = APowerupData::ms_pSingleton->GetValue(6);
@@ -475,7 +475,7 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    TUnk7F074AB4 *pMotor = m_oComponents.GetMotor();
+    AMotorComponentView *pMotor = m_oComponents.GetMotor();
     if (pMotor->IsOnGround() && pMotor->IsOnTerrain()) {
         if (m_oComponents.GetMoveProbe()->IsStandablePosition(GetCentre(), g_fUnk80195A9C, 0, 2.0f)) {
             GetPosition(m_vUnk2D0);
@@ -568,7 +568,7 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_iState != GetState()) {
         ANTWorldEntity::SetState(a_iState, a_fTime);
-        TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+        AMotorComponentView *pMotor = m_oComponents.m_pMotor;
         switch (a_iState) {
         case 0:
             pMotor->SetMaxSpeed(m_fUnk158 * m_fUnk160 + m_fUnk158);
@@ -652,10 +652,10 @@ void ANTCharEntity::TurnTowardsTarget()
 TBOOL ANTCharEntity::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
     return static_cast<ANTCharEntity *>(a_pCaller)->HandleAnimationEvents(static_cast<AAnimationBreakpoint *>(a_pOwner),
-                                                                static_cast<TUnk7F19D954Data *>(a_pData));
+                                                                static_cast<AAnimationEventsView *>(a_pData));
 }
 
-TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, TUnk7F19D954Data *a_pList)
+TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, AAnimationEventsView *a_pList)
 {
     for (TINT i = 0, iCount = a_pList->GetCount(); i < iCount; i++) {
         TUnk7F19D954Entry *pEntry = &a_pList->m_aEntries[i];
@@ -707,7 +707,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         TVector4 vDir = *a_pOut - GetTranslation();
         vDir.NormaliseXZ();
         AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, GetCentre(), vDir, TTRUE);
-        TUnk80195D48::ms_pSingleton->StartStunRing(this);
+        AGlowManagerView::ms_pSingleton->StartStunRing(this);
         if (a_pOut != TNULL) {
             if (a_iId == 0x69) {
                 if (SenderEntity(a_pUnk)->m_iUnkC4 != 0)
@@ -965,7 +965,7 @@ void ANTCharEntity::OnStateTimedOut()
 
 void ANTCharEntity::UpdateStateAnimation(TFLOAT)
 {
-    TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+    AMotorComponentView *pMotor = m_oComponents.m_pMotor;
     switch (GetState()) {
     case 1:
     case 14: {
@@ -1026,7 +1026,7 @@ TINT ANTCharEntity::CanGrow()
 {
     TVector4 vStart = m_vTranslation;
     TVector4 *pExtent = &m_vUnk250;
-    TUnk8004FF50Deleter oFilter;
+    AGroundSearchFunctorBase oFilter;
     vStart.y -= pExtent->y;
     return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, pExtent, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
 }
@@ -1437,13 +1437,13 @@ void ANTCharEntity::UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     pState->m_fTimer = g_aTrailTimes[a_iIndex][0];
     TINT iCount = 0;
-    TUnkTrailNode *pNode = static_cast<TUnkTrailNode *>(m_apUnk2A0[a_iIndex]->PopBack());
+    AWeaponTrail *pNode = static_cast<AWeaponTrail *>(m_apUnk2A0[a_iIndex]->PopBack());
     pNode->m_vUnk10 = m_vTranslation;
     pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
     pNode->InsertAfter(&m_apUnk2A0[a_iIndex]->m_oRoot);
-    T2SList<TUnkTrailNode>::Iterator it = m_apUnk2A0[a_iIndex]->Begin();
-    T2SList<TUnkTrailNode>::Iterator itPrev = it;
-    T2SList<TUnkTrailNode>::Iterator itEnd = m_apUnk2A0[a_iIndex]->End();
+    T2SList<AWeaponTrail>::Iterator it = m_apUnk2A0[a_iIndex]->Begin();
+    T2SList<AWeaponTrail>::Iterator itPrev = it;
+    T2SList<AWeaponTrail>::Iterator itEnd = m_apUnk2A0[a_iIndex]->End();
     it++;
     pState->m_vUnk10 = TVector4::VEC_ZERO;
     TFLOAT fWeight = 1.0f;
@@ -1474,9 +1474,9 @@ void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
         TUINT8 *pState = new TUINT8[0x30];
         TUtil::MemClear(pState, 0x30);
         m_apUnk298[a_iIndex] = (TUnkTrailState *)pState;
-        m_apUnk2A0[a_iIndex] = new T2SList<TUnkTrailNode>;
+        m_apUnk2A0[a_iIndex] = new T2SList<AWeaponTrail>;
         for (TINT i = 0; i < 0x14; i++) {
-            TUnkTrailNode *pNode = new TUnkTrailNode;
+            AWeaponTrail *pNode = new AWeaponTrail;
             pNode->m_vUnk10 = m_vTranslation;
             pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
             m_apUnk2A0[a_iIndex]->PushBack(pNode);
@@ -1486,7 +1486,7 @@ void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
     }
     TUnkTrailState *pState = m_apUnk298[a_iIndex];
     if (pState != TNULL && pState->m_iOn != 0 && a_iOn == 0) {
-        T2SList<TUnkTrailNode> *pList = m_apUnk2A0[a_iIndex];
+        T2SList<AWeaponTrail> *pList = m_apUnk2A0[a_iIndex];
         pList->DeleteAll();
         if (m_apUnk2A0[a_iIndex] != TNULL)
             delete m_apUnk2A0[a_iIndex];
@@ -1563,7 +1563,7 @@ void ANTCharEntity::SetPhasedOut(TINT a_iUnk)
 {
     if (m_pUnk224 != (void *)a_iUnk) {
         if (IsVisible() != 0)
-            TUnk80195D48::ms_pSingleton->StartGlow(this);
+            AGlowManagerView::ms_pSingleton->StartGlow(this);
     }
     m_pUnk224 = (void *)a_iUnk;
 }

@@ -4,10 +4,10 @@
 #include "game/AGhostSchedule.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/AGhostPirateBehaviour.h"
 #include "game/AEnemy.h"
-#include "game/TUnk80195B34.h"
+#include "game/AGhostPirateData.h"
 #include "game/AAINavigator.h"
 #include "game/AAIDefaultSchedules.h"
 
@@ -18,7 +18,7 @@
 // The motor of the entity in the slot at 0x0C. AMotorComponent (0x18 bytes)
 // declares the virtual functions; the data is read in AGhostSchedule's and
 // AGhostPirateSchedule's units (0x30 and 0x64).
-class TUnk7F0DB188Motor : public AMotorComponent {
+class AZombieMotorView : public AMotorComponent {
 public:
     TUINT8 m_aUnk18[0x18]; // 0x18..0x2F
     TVector4 m_vUnk30;     // 0x30

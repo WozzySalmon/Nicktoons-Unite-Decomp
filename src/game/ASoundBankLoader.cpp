@@ -50,7 +50,7 @@ void ASoundBankLoader::LoadCommonBanks(const TCHAR **a_ppNames, TINT a_iCount)
 
 void ASoundBankLoader::AddLevelBank(void *a_pBank, TINT a_iFlag)
 {
-    TUnk8019570CEntry oEntry(a_pBank, a_iFlag);
+    APreloadedSound oEntry(a_pBank, a_iFlag);
     Vector::Iterator itEnd = m_oUnk4.End();
     Vector::Iterator it = m_oUnk4.Find(oEntry);
     if (itEnd == it)
@@ -59,7 +59,7 @@ void ASoundBankLoader::AddLevelBank(void *a_pBank, TINT a_iFlag)
 
 void ASoundBankLoader::AddCommonBank(void *a_pBank)
 {
-    TUnk8019570CEntry oEntry(a_pBank, 0);
+    APreloadedSound oEntry(a_pBank, 0);
     Vector::Iterator itEnd = m_oUnk1C.End();
     Vector::Iterator it = m_oUnk1C.Find(oEntry);
     if (itEnd == it)

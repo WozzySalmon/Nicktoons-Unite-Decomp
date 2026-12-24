@@ -1,4 +1,4 @@
-// Unit 0x7F00A9AC-0x7F00ACE8: TUnk7F00A9AC, a three-entry screen of the
+// Unit 0x7F00A9AC-0x7F00ACE8: AUnlocksScreen, a three-entry screen of the
 // main menu (include/game/AMainMenuScreen.h).
 #include <new>
 #include "toshi/TRenderName.h"
@@ -8,7 +8,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F00A9AC::TUnk7F00A9AC(AFrontEndMainMenuState *a_pState)
+AUnlocksScreen::AUnlocksScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 3)
 {
     m_iUnk08 = 4;
@@ -16,7 +16,7 @@ TUnk7F00A9AC::TUnk7F00A9AC(AFrontEndMainMenuState *a_pState)
 
 void MainMenuEntryCallback(void *a_pData);
 
-void TUnk7F00A9AC::Open()
+void AUnlocksScreen::Open()
 {
     TINT iNumEnabled = 0;
     TUINT8 uiBits = g_oTheApp.m_pUnk68->m_pUnkC->m_uiUnkCC;
@@ -44,28 +44,28 @@ void TUnk7F00A9AC::Open()
     AMainMenuScreen::Open();
 }
 
-TUnk7F00A9AC::~TUnk7F00A9AC()
+AUnlocksScreen::~AUnlocksScreen()
 {
 }
 
-void TUnk7F00A9AC::Close()
+void AUnlocksScreen::Close()
 {
 }
 
-void TUnk7F00A9AC::Update(TFLOAT a_fDeltaTime)
+void AUnlocksScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
     case 0:
-        SwitchTo(new TUnk7F00ACE8(m_pState));
+        SwitchTo(new AExtrasScreen(m_pState));
         break;
     case 1:
-        SwitchTo(new TUnk7F00DD40(m_pState));
+        SwitchTo(new AUnlockOptionScreen(m_pState));
         break;
     case 2:
-        SwitchTo(new TUnk7F00E174(m_pState));
+        SwitchTo(new AConceptArtScreen(m_pState));
         break;
     case 3:
         SwitchTo(new AOptionsScreen(m_pState));
@@ -73,15 +73,15 @@ void TUnk7F00A9AC::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00A9AC::OnDeactivate()
+void AUnlocksScreen::OnDeactivate()
 {
 }
 
-void TUnk7F00A9AC::OnActivate()
+void AUnlocksScreen::OnActivate()
 {
 }
 
-TBOOL TUnk7F00A9AC::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AUnlocksScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }

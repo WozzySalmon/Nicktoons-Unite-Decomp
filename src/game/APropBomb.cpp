@@ -24,7 +24,7 @@
 #include "game/AEntityHash.h"
 #include "game/APlayerManager.h"
 #include "game/ABombManager.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/TUnk7F127678.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/APlayerEntity.h"
@@ -91,7 +91,7 @@ APropBomb::APropBomb()
 APropBomb::~APropBomb()
 {
     if (m_pAnimD0) {
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pAnimD0);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimD0);
         m_pAnimD0 = TNULL;
     }
     if (m_oRef260) {
@@ -150,7 +150,7 @@ void APropBomb::PickUp()
         m_iUnk278 = 0;
     m_iUnk254 = 4;
     m_iUnk198 = 0;
-    m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+    m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags;
 }
 
 // The bomb's update. States 1 and 2 grow the bomb (2 is the big bomb, 1.8
@@ -191,7 +191,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
             m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-            m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+            m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags;
             m_iUnk254 = 4;
             m_iUnk198 = 0;
             m_fUnk270 = 1.0f;
@@ -394,11 +394,11 @@ void APropBomb::HitEntitiesInFlight()
 void APropBomb::CreateCollision()
 {
     if (!m_pUnk20) {
-        m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), TUnk80197CFC::ms_iFlags);
+        m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), ADefaultCollisionFlags::ms_iFlags);
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *GetHalfSize();
@@ -409,7 +409,7 @@ void APropBomb::CreateCollision()
 
 void APropBomb::CreateModel(TPString8 &a_rName)
 {
-    TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
         m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
@@ -504,7 +504,7 @@ void APropBomb::HitEntitiesInBlast()
 void APropBomb::SetCollisionEnabled(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags & ~0x10;
+        m_pUnk20->m_iUnk38 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     } else {
         m_pUnk20->m_iUnk38 = 0;
     }

@@ -19,7 +19,7 @@
 #include "game/ASSeq.h"
 #include "game/ANamedAnimation.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
@@ -209,7 +209,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     AModelInstance *pModel = m_pAnimD0->GetModelRef();
     GetModelPosition(pModel, vCentre);
     TBOOL bVisible = TTRUE;
-    TUnk7F2A7624 *pTransform = pModel->m_pUnk04;
+    TModelSceneObjectView *pTransform = pModel->m_pUnk04;
     // The model's bounding sphere, turned from the file's z-up axes.
     TSphere oSphere;
     oSphere = pTransform->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;

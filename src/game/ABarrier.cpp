@@ -27,7 +27,7 @@ void ABarrier::ProcessParams(AEntityParams *a_pProperties)
 
     m_pUnk20->m_vUnk20 = *pVec;
 
-    TUnk7F0699C0 *pMask = a_pProperties->FindParam("CollisionMask");
+    AEntityParam *pMask = a_pProperties->FindParam("CollisionMask");
     if (pMask) {
         TINT iMask = 0;
         if (pMask->m_iUnk08 == 7) {

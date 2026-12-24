@@ -9,7 +9,7 @@ class ANTWorldEntity;
 
 // One entry of a component's list of targets: an entity and its rating (the
 // distance from the owner less the entity's own radius).
-struct TUnk7F08861CEntry {
+struct ATargetMarkerEntry {
     ANTWorldEntity *m_pEntity; // 0x0
     TFLOAT m_fDistance;        // 0x4
 };
@@ -112,7 +112,7 @@ public:
     void ReturnMarker(ATargetMarker *a_pMarker);
     // fn_7F0891AC: inserts an entry into the list, which is sorted by its
     // distance.
-    void InsertTarget(TUnk7F08861CEntry a_oEntry);
+    void InsertTarget(ATargetMarkerEntry a_oEntry);
 
     // The four functions fn_7F0892CC, fn_7F0892D8, fn_7F0892E4 and
     // fn_7F0892F0 ignore this: they return the second, first, third and
@@ -123,7 +123,7 @@ public:
     ANTWorldEntity *GetDanny();
 
     ANTWorldEntity *m_pOwner;                       // 0x00
-    T2DynamicVector<TUnk7F08861CEntry> m_oTargets;  // 0x04..0x1B: vtable at 0x18 (lbl_80055B08)
+    T2DynamicVector<ATargetMarkerEntry> m_oTargets;  // 0x04..0x1B: vtable at 0x18 (lbl_80055B08)
     T2FixedStack<ATargetMarker *, 5> m_oMarkers;     // 0x1C..0x33
     TINT m_iUnk34;                                  // 0x34
 };

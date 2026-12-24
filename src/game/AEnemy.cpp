@@ -23,8 +23,8 @@
 #include "game/AShield.h"
 #include "game/ASoundManager.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F0C4D80.h"
+#include "game/AMotorComponentView.h"
+#include "game/AHitAnimations.h"
 #include "game/AToyPool.h"
 #include "game/APropBreakable.h"
 #include "game/ADoodleLure.h"
@@ -33,7 +33,7 @@
 #include "game/AEnemyManager.h"
 #include "game/APlayerManager.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ACollisionObject.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
@@ -90,7 +90,7 @@ AEnemy::AEnemy(const TPString8 &a_rName)
     , m_fUnk3F8(0.0f)
     , m_iUnk3FC(0)
 {
-    m_pUnk3F4 = new TUnk7F0C4D80(this);
+    m_pUnk3F4 = new AHitAnimations(this);
     m_oUnk300.Clear();
     m_oUnk300.Set(1, TTRUE);
     m_oUnk300.Set(2, TTRUE);
@@ -98,7 +98,7 @@ AEnemy::AEnemy(const TPString8 &a_rName)
     m_oUnk84.Set(2, TFALSE);
     ANTCharEntity *pChar = this;
     pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-    pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+    pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
 }
 
 AEnemy::~AEnemy()
@@ -148,7 +148,7 @@ void AEnemy::Reset(TINT a_iUnk)
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         SetEnemyOpacity(1.0f);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-        pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+        pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
         m_oComponents.m_pMotor->SetFacing(pChar->GetFacing());
         pChar->ResetComponents();
         FindComponent<AAISchedule>()->StartSchedule(0x13);
@@ -709,7 +709,7 @@ void AEnemy::PutInPoofer()
         m_pUnk3B8->SetVisible(1);
         m_pUnk3B8->SetInHash(1);
         m_pUnk3B8->m_pUnk20->m_iUnk38 = lbl_80197CF8;
-        m_pUnk3B8->m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
+        m_pUnk3B8->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 8;
         FindComponent<AEnemySchedule>()->SetUnk10(0);
         ANTCharEntity *pChar = this;
         pChar->m_pUnk20->m_iUnk38 = 0;
@@ -734,7 +734,7 @@ void AEnemy::ReleaseFromPoofer()
         FindComponent<AAISchedule>()->SetUnk10(1);
         ANTCharEntity *pChar = this;
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-        pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+        pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
         AToyPool::ms_pSingleton->ReturnToy(m_pUnk3B8);
         m_pUnk3B8 = TNULL;
     }
@@ -776,7 +776,7 @@ void AEnemy::OnFrozen(TINT a_iUnk)
         return;
     }
     ANTCharEntity *pChar = this;
-    pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 2;
+    pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 2;
     pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 | 2;
 }
 

@@ -7,7 +7,7 @@
 // fields APatrick and ADanny read are declared (its unit is still original
 // code). Danny reads m_pUnk0, Patrick m_pUnk4: the inner type is assumed to
 // be the same.
-class TUnk80195718Inner {
+class ACharacterVoiceData {
 public:
     TINT m_iUnk00;                  // 0x0
     TFLOAT m_fUnk04;                // 0x4
@@ -30,12 +30,12 @@ public:
 
 class AVoiceData {
 public:
-    TUnk80195718Inner *m_pUnk0;     // 0x0
-    TUnk80195718Inner *m_pUnk4;     // 0x4
-    TUnk80195718Inner *m_pUnk8;     // 0x8
-    TUnk80195718Inner *m_pUnkC;     // 0xC
-    TUnk80195718Inner *m_pUnk10;    // 0x10: APlankton reads it
-    TUnk80195718Inner *m_pUnk14;    // 0x14: AVlad reads it
+    ACharacterVoiceData *m_pUnk0;     // 0x0
+    ACharacterVoiceData *m_pUnk4;     // 0x4
+    ACharacterVoiceData *m_pUnk8;     // 0x8
+    ACharacterVoiceData *m_pUnkC;     // 0xC
+    ACharacterVoiceData *m_pUnk10;    // 0x10: APlankton reads it
+    ACharacterVoiceData *m_pUnk14;    // 0x14: AVlad reads it
 
     static AVoiceData *ms_pSingleton __asm__("lbl_80195718");
 };

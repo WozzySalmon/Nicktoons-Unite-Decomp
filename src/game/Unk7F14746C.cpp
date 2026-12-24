@@ -1,15 +1,15 @@
-// Unit 0x7F14746C-0x7F14777C: the small model helper TUnk7F14746C
-// (include/game/TUnk7F14746C.h) that APickupMega's orbiting models use.
+// Unit 0x7F14746C-0x7F14777C: the small model helper ABoneGlow
+// (include/game/ABoneGlow.h) that APickupMega's orbiting models use.
 // Its .rodata starts with the "bad_alloc" at 0x8007EB00.
 
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
-#include "game/TUnk7F14746C.h"
+#include "game/ABoneGlow.h"
 
-TUnk7F14746C::TUnk7F14746C() { m_refModel = TNULL; }
+ABoneGlow::ABoneGlow() { m_refModel = TNULL; }
 
-TUnk7F14746C::~TUnk7F14746C()
+ABoneGlow::~ABoneGlow()
 {
     AModelInstance *pModel = m_refModel;
     if (pModel) {
@@ -18,7 +18,7 @@ TUnk7F14746C::~TUnk7F14746C()
     }
 }
 
-void TUnk7F14746C::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
+void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
 {
     m_pUnk04 = a_pUnk;
     m_iUnk08 = a_iBone;
@@ -30,19 +30,19 @@ void TUnk7F14746C::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT
     FollowBone();
 }
 
-void TUnk7F14746C::FollowBone()
+void ABoneGlow::FollowBone()
 {
     TMatrix44 oMatrix;
     m_pUnk04->GetBoneMatrix(m_iUnk08, oMatrix);
     m_refModel->SetMatrix(oMatrix);
 }
 
-void TUnk7F14746C::SetVisible(TINT a_iShow)
+void ABoneGlow::SetVisible(TINT a_iShow)
 {
     m_refModel->SetVisible(a_iShow);
 }
 
-void TUnk7F14746C::UpdateGlow(TFLOAT a_fUnk)
+void ABoneGlow::UpdateGlow(TFLOAT a_fUnk)
 {
     FollowBone();
     TFLOAT fValue = a_fUnk + m_fUnk0C;

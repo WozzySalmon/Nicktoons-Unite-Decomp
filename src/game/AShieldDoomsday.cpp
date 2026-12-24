@@ -15,7 +15,7 @@ AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
 {
     AShieldEffect **pp = m_apUnk150;
     for (TINT i = 3; i != 0; i--) {
-        *pp = new TUnk7F1F31EC;
+        *pp = new ADoomsdayShieldEffect;
         pp++;
     }
     m_iUnk170 = 0xA0;

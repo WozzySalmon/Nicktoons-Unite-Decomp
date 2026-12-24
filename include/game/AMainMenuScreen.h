@@ -75,14 +75,14 @@ public:
 };
 
 class ACreditsLine;
-class TUnk801956C0;
+class AMenuFont;
 
 // Steps through the credits' line styles (game/Unk7F00A4E0.cpp's table).
-class TUnk7F00A4E0 {
+class ACreditsStyles {
 public:
     enum { NUM_LINES = 251 };
 
-    TUnk7F00A4E0();
+    ACreditsStyles();
     // The next line's style (0 to 2).
     const TINT *Next();
     TBOOL IsDone();
@@ -94,11 +94,11 @@ public:
 
 // The credits (0x90 bytes, game/Unk7F00A4E0.cpp): 20 lines reused as they
 // scroll up, text 0x425 onwards. When they end (or on command 1 or 7) it
-// goes back to the first screen if a_bToFirst, else to TUnk7F00ACE8.
+// goes back to the first screen if a_bToFirst, else to AExtrasScreen.
 class ACreditsScreen : public AMainMenuScreen {
 public:
     struct Style {
-        TUnk801956C0 *m_pFont;
+        AMenuFont *m_pFont;
         TFLOAT m_fSpacing;
     };
 
@@ -115,7 +115,7 @@ public:
 
     ACreditsLine *m_apLines[20]; // 0x18
     TINT m_iLine;                // 0x68: the newest line
-    TUnk7F00A4E0 m_oStyles;      // 0x6C
+    ACreditsStyles m_oStyles;      // 0x6C
     Style m_aStyles[3];          // 0x70
     TINT m_iText;                // 0x88: the newest line's text
     TBOOL m_bToFirst;            // 0x8C
@@ -124,10 +124,10 @@ public:
 // A screen with two entries (0x30 bytes, game/Unk7F00ACE8.cpp): text 0x103
 // opens AMoviesScreen, text 0x101 the credits; it goes back to the first
 // screen when the menu closes.
-class TUnk7F00ACE8 : public AMainMenuScreen {
+class AExtrasScreen : public AMainMenuScreen {
 public:
-    TUnk7F00ACE8(AFrontEndMainMenuState *a_pState);
-    virtual ~TUnk7F00ACE8();
+    AExtrasScreen(AFrontEndMainMenuState *a_pState);
+    virtual ~AExtrasScreen();
     virtual void Open();
     virtual void Close();
     virtual void Update(TFLOAT a_fDeltaTime);
@@ -141,11 +141,11 @@ public:
 // A screen with three entries (0x30 bytes, game/Unk7F00A9AC.cpp): texts
 // 0x104, 0x107 and 0x108; as many are enabled as the save data has bits
 // set in ASaveFileData::m_uiUnkCC. It goes back to
-// TUnk7F00ACE8 when the menu closes.
-class TUnk7F00A9AC : public AMainMenuScreen {
+// AExtrasScreen when the menu closes.
+class AUnlocksScreen : public AMainMenuScreen {
 public:
-    TUnk7F00A9AC(AFrontEndMainMenuState *a_pState);
-    virtual ~TUnk7F00A9AC();
+    AUnlocksScreen(AFrontEndMainMenuState *a_pState);
+    virtual ~AUnlocksScreen();
     virtual void Open();
     virtual void Close();
     virtual void Update(TFLOAT a_fDeltaTime);
@@ -183,10 +183,10 @@ public:
 
 // The concept-art gallery (0x2C bytes, game/Unk7F00E174.cpp): 50 pictures
 // and a caption (text record 5).
-class TUnk7F00E174 : public AGalleryScreen {
+class AConceptArtScreen : public AGalleryScreen {
 public:
-    TUnk7F00E174(AFrontEndMainMenuState *a_pState);
-    virtual ~TUnk7F00E174();
+    AConceptArtScreen(AFrontEndMainMenuState *a_pState);
+    virtual ~AConceptArtScreen();
     virtual void Update(TFLOAT a_fDeltaTime);
     // Makes the caption.
     void CreateCaption(AButtonHintTexts a_oText);
@@ -199,10 +199,10 @@ class AGUIMenuToggle;
 // An on/off option screen (0x30 bytes, game/Unk7F00DD40.cpp): texts 0x104
 // (0x106 and 0x105 for its two values) and 0x167 (leave). The value is
 // lbl_80195920, which the playable characters read to pick their model.
-class TUnk7F00DD40 : public AMainMenuScreen {
+class AUnlockOptionScreen : public AMainMenuScreen {
 public:
-    TUnk7F00DD40(AFrontEndMainMenuState *a_pState);
-    virtual ~TUnk7F00DD40();
+    AUnlockOptionScreen(AFrontEndMainMenuState *a_pState);
+    virtual ~AUnlockOptionScreen();
     virtual void Open();
     // Shows the stored value.
     void ShowValue();
@@ -216,7 +216,7 @@ public:
 
     AGUIMenuToggle *m_pToggle;   // 0x18
     Entry m_aEntries[1];       // 0x1C: the toggle's callback data
-    TUnk7F00DD40 *m_pSelf;     // 0x24: the leave entry's callback data
+    AUnlockOptionScreen *m_pSelf;     // 0x24: the leave entry's callback data
     TINT m_iUnk28;             // 0x28
     TINT m_iOldValue;          // 0x2C: the toggle's value when the screen opened
 };
@@ -242,7 +242,7 @@ public:
 // The options screen (0x60 bytes, game/Unk7F009F24.cpp): four on/off
 // options (texts 0x109, 0x10A, 0x10C and 0x10D; 0x156 and 0x157 for their
 // values) and leave (0x167). The options change as the toggles do; closing
-// the menu puts the old values back. Both go back to TUnk7F00A9AC.
+// the menu puts the old values back. Both go back to AUnlocksScreen.
 class AOptionsScreen : public AMainMenuScreen {
 public:
     AOptionsScreen(AFrontEndMainMenuState *a_pState);

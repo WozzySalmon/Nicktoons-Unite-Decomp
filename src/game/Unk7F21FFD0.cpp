@@ -14,19 +14,19 @@
 
 void TUnk7F2203C0::Unused() { this->TUnk7F2203C0::~TUnk7F2203C0(); }
 
-void TUnk7F220354::V1(const PProperties *a_pProperties)
+void AGenericParticleSettings::V1(const PProperties *a_pProperties)
 {
     m_oType.Create(a_pProperties);
 }
 
-void TUnk7F220354::V2(TUINT32 a_uiColour)
+void AGenericParticleSettings::V2(TUINT32 a_uiColour)
 {
     m_oType.m_oEmitterType.TintColours(a_uiColour);
 }
 
 void AGenericParticles::ApplySettings(void *a_pNode)
 {
-    TUnk7F220354 *pNode = (TUnk7F220354 *)a_pNode;
+    AGenericParticleSettings *pNode = (AGenericParticleSettings *)a_pNode;
     TVector4 vA = TVector4::VEC_ZERO;
     TVector4 vB = TVector4::VEC_POSX;
     AParticleSystemCreateData oData(vA, vB, 0);

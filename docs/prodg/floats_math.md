@@ -33,7 +33,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   operands of every simple `a * b` and `a + b` with `tools/sweep.py` (a
   regex with `\2 * \1` / `\2 + \1` as the replacement) improved nine
   functions, among them `fStep * m_vUnk1E0.x` in APropCurvePlatform and
-  `vDirection * fLength + a_rStart` in TUnk7F1DC898Beam. Keep the swaps
+  `vDirection * fLength + a_rStart` in ABeamEffect. Keep the swaps
   consistent inside one function, and check that a swapped vector sum still
   gives the `w` the code needs.
 
@@ -115,7 +115,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::BlendWithGlobal outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
 
 <!-- archive: L1040-L1040 -->
-- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (TUnk7F1E1E94's stop, AEntityFollowParticle's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
+- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (APlacedParticle's stop, AEntityFollowParticle's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
 
 <!-- archive: L1044-L1044 -->
 - **`!(a < b)` in an early return gives the `blt`-to-the-next-test form** (`if (!(-lim < pos)) return GetFloat();`), which `a >= b` does not: the second form branches the other way with a `cror`. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` is the `fadds f0,f0,f0` doubling plus a -1.0f loaded in each branch; `GetFloat() + fMinusOne` hoists the constant into a register.

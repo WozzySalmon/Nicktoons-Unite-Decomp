@@ -4,7 +4,7 @@
 #include "game/ANTGameState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/ALetterBoxHudElement.h"
 #include "toshi/T2Locale.h"
 #include "game/ALoadingScreenState.h"
@@ -28,7 +28,7 @@ public:
 };
 
 typedef void (*TUnk7F1D8838CallbackFn)(TUnk7F1D8838Data *);
-void AddSaveSlotEntry(AGUIMenu *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, TUnk7F1D8838Data *a_pData) __asm__("AddSaveSlotEntry__8AGUIMenuPC12TUnk7F1D7E78PFPv_vPv");
+void AddSaveSlotEntry(AGUIMenu *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, TUnk7F1D8838Data *a_pData) __asm__("AddSaveSlotEntry__8AGUIMenuPC18AGUISaveSlotRecordPFPv_vPv");
 
 // The save-slot selection state of a Goddard game (0x354 bytes). Its code is
 // in src/game/AGoddardSlotSelect.cpp. The overrides take their names from

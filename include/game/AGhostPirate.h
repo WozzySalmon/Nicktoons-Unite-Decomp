@@ -5,7 +5,7 @@
 #include "game/AGhostPirateBehaviour.h"
 #include "game/AGhostPirateSchedule.h"
 #include "game/AWeaponGhostCutlass.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 
 class AProjectile;
 class AGhostPirateBehaviour;

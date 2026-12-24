@@ -8,7 +8,7 @@
 #include "game/ABossData.h"
 #include "game/AProjectileShadow.h"
 #include "game/AOscillatingValue.h"
-#include "game/TUnk7F1E6CA0.h"
+#include "game/AGlowController.h"
 #include "toshi/TPString8.h"
 #include "game/AMissileEffect.h"
 

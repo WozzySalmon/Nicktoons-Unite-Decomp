@@ -49,8 +49,8 @@ TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState)
 
     if (HasFreePlayer(a_pDevice) == 1) {
         bResult = TTRUE;
-        if (TUnk80195958::IsSingletonCreated() == 1)
-            TUnk80195958::ms_pSingleton->m_iUnk94 = bResult;
+        if (AWorldStateView::IsSingletonCreated() == 1)
+            AWorldStateView::ms_pSingleton->m_iUnk94 = bResult;
         a_pState->OnPlayerDeviceRemoved(static_cast<TInputDevice *>(a_pDevice));
         if (pDevice != TNULL) {
             APlayerManager *pPlayers = APlayerManager::ms_pSingleton;

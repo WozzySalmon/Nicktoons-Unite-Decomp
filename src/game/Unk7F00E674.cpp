@@ -8,7 +8,7 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/AApplication.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUISpinEntry.h"
@@ -55,7 +55,7 @@ void SaveSlotChosenCallback(void *a_pData);
 void ASaveSlotScreen::Open()
 {
     TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
-    TUnk7F1D7E78 oRecord;
+    AGUISaveSlotRecord oRecord;
 
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk38 * 255.0f) << 16 |
@@ -81,11 +81,11 @@ void ASaveSlotScreen::Open()
         if (iLevel > 13)
             iLevel = 12;
 
-        oRecord = TUnk7F1D7E78();
-        oRecord.m_p00 = TUnk801956C0::ms_pUnk801956CC;
-        oRecord.m_p04 = TUnk801956C0::ms_pUnk801956C4;
-        oRecord.m_p08 = TUnk801956C0::ms_pUnk801956C4;
-        oRecord.m_p0C = TUnk801956C0::ms_pSingleton;
+        oRecord = AGUISaveSlotRecord();
+        oRecord.m_p00 = AMenuFont::ms_pUnk801956CC;
+        oRecord.m_p04 = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_p08 = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_p0C = AMenuFont::ms_pSingleton;
         oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
         oRecord.m_p14 = Unk7F2AECAC(GetLevelIcon(iLevel));
         oRecord.m_p18 = Unk7F2AECAC("LivesBg");

@@ -55,7 +55,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
 
 TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_oUnk42C.Restart();
+    static_cast<ADoomsdayTrooperView *>(m_pUnk0C)->m_oUnk42C.Restart();
     GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
@@ -89,7 +89,7 @@ AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
 {
     TFLOAT fBest = lbl_801984EC;
     AAIEnemyNode *pBest = TNULL;
-    for (TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+    for (AAIEnemyList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
         if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pUnk08)) {
             pBest = it;

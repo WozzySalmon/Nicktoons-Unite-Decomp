@@ -9,18 +9,18 @@ class APlayerEntity;
 
 // The enemy filter of the player's search ability, as game/APlayerEntity.cpp
 // has it: 8 bytes. game/AWeaponShrinkGun.cpp's class of the same name is 12
-// (TUnk7F0A7CCC.h, with the holder's behaviour at 8), so the original seems to
+// (AEnemyInRangeCallback.h, with the holder's behaviour at 8), so the original seems to
 // have defined it twice. A header of its own with #pragma interface, so that
 // the function is written as a global copy: the shrink gun's vtable uses it.
-class TUnk7F0A7CCC : public AEntityHashCallback {
+class AEnemyInRangeCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A7CCC(APlayerEntity *a_pPlayer) TSTRIPPED;
+    AEnemyInRangeCallback(APlayerEntity *a_pPlayer) TSTRIPPED;
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-inline TUnk7F0A7CCC::TUnk7F0A7CCC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer)
+inline AEnemyInRangeCallback::AEnemyInRangeCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer)
 {
 }
 

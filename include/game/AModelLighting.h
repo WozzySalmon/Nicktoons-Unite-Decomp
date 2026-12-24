@@ -5,7 +5,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F054400;
+class ASkinRenderData;
 class TUnk7F054460;
 
 // The 0x20-byte camera description filled by fn_7F053E48.

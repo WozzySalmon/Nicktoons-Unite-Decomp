@@ -21,7 +21,7 @@
 #include "game/AAINavigator.h"
 #include "game/APropTramp.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/ACollisionManager2.h"
 
 // Pooled strings built by this unit's static initialiser (in this order).
@@ -61,7 +61,7 @@ AJellyFish::AJellyFish()
     m_pTramp->m_pUnk20->m_iUnk38 = lbl_80197CF8;
     m_pTramp->m_iUnk24 = lbl_80197CF8;
     m_pUnk260 = TNULL;
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 1.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 1.85f);
 }
 
 AJellyFish::~AJellyFish()

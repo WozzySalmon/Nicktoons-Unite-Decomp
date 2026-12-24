@@ -41,12 +41,12 @@ class ATerrainSection : public T2SList<ATerrainSection>::Node, public TObject {
 public:
     void DisableFade();
 
-    TUnk7F0674F8 *m_pUnk08; // 0x8
+    AModelInstanceView *m_pUnk08; // 0x8
     TDECLARE_CLASS();
 
 public:
     TSTRIPPED ATerrainSection(TINT a_iMode = -1);
-    TSTRIPPED ATerrainSection(TUnk7F0674F8 *a_pEntity, TINT a_iMode);
+    TSTRIPPED ATerrainSection(AModelInstanceView *a_pEntity, TINT a_iMode);
     virtual ~ATerrainSection();
 
     TUnk7F2A7E70 m_oUnkC;              // 0xC
@@ -80,11 +80,11 @@ public:
     void RemoveSection(T2GenericSList::Node *a_pNode);
     void LoadSections(TUnk7F04616C *a_pArg);
     void RemoveModel(T2GenericSList::Node *a_pNode);
-    ATerrainSection *CreateSection(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName);
+    ATerrainSection *CreateSection(AModelInstanceView *a_pEntity, const TCHAR *a_szName);
     void UpdateSections();
 
     TBOOL m_bUnk30;                // 0x30
-    TUnk800AEA30 m_oAllocator34;   // 0x34: vtable at 0x34, memory block at 0x38
+    AMemoryPoolAllocator m_oAllocator34;   // 0x34: vtable at 0x34, memory block at 0x38
     T2SList<ATerrainSection> m_llSections3C; // 0x3C
     TINT m_iUnk40;                 // 0x40
     TINT m_iUnk44;                 // 0x44

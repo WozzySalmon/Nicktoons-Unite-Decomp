@@ -14,7 +14,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/AToshiAnimationInterface.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/TUnk7F022DFC.h"
+#include "game/AAnimationRequest.h"
 #include "game/ANamedAnimation.h"
 #include "game/ANamedAnimationSet.h"
 

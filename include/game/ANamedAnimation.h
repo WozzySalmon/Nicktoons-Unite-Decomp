@@ -14,7 +14,7 @@ class TString8;
 
 // The model's skeleton as AModelInstance::GetSkeleton hands it out (a
 // TSkeleton; the named animations only pass it on).
-class TUnk7F05BBAC {
+class TSkeletonView {
 public:
     TINT m_aUnk[0x40 / 4];
 };
@@ -55,7 +55,7 @@ public:
     ~ANamedAnimation();
     // Fills in the animation of the sequence a_pString names (the exported
     // name) in the skeleton, with the settings a_rVec; returns 1 on success.
-    TBOOL Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const ANamedAnimationSettings &a_rVec);
+    TBOOL Create(TPString8 *a_pString, TSkeletonView *a_pObj, const ANamedAnimationSettings &a_rVec);
     // AWalkerShockwave passes its animation to this function when it is placed.
     void SetSpeed(TFLOAT a_fUnk) __asm__("SetSpeed__18AToshiAnimationReff");
     // Gives the animation the name "null" and no sequence (fn_7F02312C).

@@ -104,13 +104,13 @@ public:
 };
 
 // The 0x288-byte block built by fn_7F194918, twice inside the manager.
-class TUnk7F194918 {
+class AWeaponSet {
 public:
-    TUnk7F194918();
+    AWeaponSet();
     // Out of line (fn_7F196C60): the tree, the groups, then the four slot
     // arrays, each destroyed by its own loop.
-    ~TUnk7F194918();
-    TUnk7F194918 &CopyFrom(const TUnk7F194918 &a_rOther);
+    ~AWeaponSet();
+    AWeaponSet &CopyFrom(const AWeaponSet &a_rOther);
 
     // Four groups of four slots (separate fixed arrays: the destructor has a
     // loop for each; as T2Array members, the extra class layer is what gives

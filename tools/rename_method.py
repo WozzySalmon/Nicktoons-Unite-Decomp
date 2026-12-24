@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MANGLED = ["config/GNOE78/symbols.txt", "config/GNOE78/attempts.tsv"]
+MANGLED = ["config/GNOE78/symbols.txt", "config/GNOE78/attempts.tsv", "config/GNOE78/config.yml"]
 
 
 def main():

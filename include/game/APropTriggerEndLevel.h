@@ -2,7 +2,7 @@
 #define GAME_APROPTRIGGERENDLEVEL_H
 
 #include "game/APropTrigger.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 
 // APropTrigger that ends the level: slot 32 checks the trigger's slot-72
 // test against the players and sets the end-of-level flag when it succeeds;

@@ -28,10 +28,10 @@
 #include "game/AZombieBase.h"
 #include "game/AGhostData.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/AToshiAnimationInterface.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk800A6170.h"
+#include "game/ARibbonParticlesView.h"
 #include "game/APlayerBehaviour.h"
 #include "game/ADizzyStars.h"
 #include "game/ACameraCollisionEdge.h"
@@ -44,7 +44,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AAISchedule.h"
 #include "game/AGhostPirateSchedule.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ACollisionObject.h"
 
 // The three ribbon effect names follow the HAL names in the original's
@@ -133,7 +133,7 @@ void AGhost::ResetGhost()
         oModel->SetPhase1();
     }
     GHOST_CHAR->ShowPhased(1);
-    TUnk80195D40::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
 }
 
@@ -383,13 +383,13 @@ void AGhost::SetFloating(TINT a_iUnk)
         // only after scheduling, so the motor load after them is free to
         // go first in its block.
         if (pChar->m_iUnk2B4 != 0)
-            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
+            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0x108;
         else
-            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
         ANTCharEntity *pOwner = GHOST_CHAR;
         GHOST_CHAR->m_oComponents.m_pMotor->SetMaxSpeed(pOwner->m_fUnk15C * pOwner->m_fUnk160 + pOwner->m_fUnk15C);
         GHOST_CHAR->m_oComponents.m_pMotor->StopImmediate();
-        TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
+        AZombieMotorView *pMotor = (AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
     }
 }
@@ -411,7 +411,7 @@ TFLOAT AGhost::GetFreeDistanceAhead()
     TFLOAT fDistance = 0.0f;
     TVector4 vDirection = GHOST_CHAR->GetFacing();
     vDirection.NormaliseXZ();
-    TUnk80195B28Inner *pTable = AGhostData::ms_pSingleton->m_pUnk4;
+    AGhostTuning *pTable = AGhostData::ms_pSingleton->m_pUnk4;
     TINT iCount = pTable->m_iUnk1C;
     TFLOAT fStart = pTable->m_fUnk24;
     TFLOAT fStep = pTable->m_fUnk20;
@@ -446,9 +446,9 @@ void AGhost::SetPhased(TINT a_iUnk)
         GHOST_CHAR->ShowPhased(0);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         if (pChar->m_iUnk2B4 != 0)
-            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
+            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0x108;
         else
-            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
     }
 }
 
@@ -706,9 +706,9 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         SetGhostState(2);
         m_iUnk428 = 1;
         TFLOAT fSpeed = GetFreeDistanceAhead();
-        TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
+        AZombieMotorView *pMotor = (AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
-        ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 1;
+        ((AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 1;
         fSpeed *= 1.1764705f;
         TFLOAT fMax = AGhostData::ms_pSingleton->m_pUnk4->m_fUnk28;
         TFLOAT fCharge;
@@ -722,7 +722,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         m_iUnk428 = 2;
         TVector4 vDirection = GHOST_CHAR->GetFacing();
         vDirection.NormaliseXZ();
-        ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 0;
+        ((AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 0;
         m_fUnk468 = GHOST_CHAR->m_oComponents.m_pMotor->GetCurrentSpeed() * 5.0f;
     } else if (pFrame->m_strName == s_strAGhostTrailStart.m_oString) {
         StartRibbon();
@@ -826,7 +826,7 @@ void AGhost::StartRibbon()
 {
     if (m_pUnk460 == TNULL) {
         const TCHAR *szType = "bone_ribbon_particles";
-        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)AParticleManager::ms_pSingleton->TakeEffect(szType, TNULL);
+        ARibbonParticlesEffectView *pEffect = (ARibbonParticlesEffectView *)AParticleManager::ms_pSingleton->TakeEffect(szType, TNULL);
         pEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghost_guard_batton"));
         m_pUnk460 = pEffect;
         pEffect->Unk7F22A928(0x64);

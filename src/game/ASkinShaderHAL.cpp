@@ -246,7 +246,7 @@ void ASkinMaterialHAL::PreRender()
         }
     }
     else {
-        pTexture = (TTexture *)TUnk80196130::ms_pSingleton->m_iUnk8;
+        pTexture = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
     }
 
     if (bLit) {

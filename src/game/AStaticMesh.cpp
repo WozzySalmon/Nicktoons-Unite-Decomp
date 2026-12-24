@@ -14,8 +14,8 @@
 #include "game/AWorldMaterial.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F054400.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/ASkinRenderData.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -164,7 +164,7 @@ void AStaticMeshManager::RemoveMesh(AStaticMesh *a_pNode)
         if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
             AStaticMeshEntry *pEntry = FindEntry((TINT)a_pNode->m_pUnk2C);
             if (--pEntry->m_sUsers == 0) {
-                TUnk801958A0::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pEntry->m_iKey);
+                AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pEntry->m_iKey);
                 pEntry->m_iKey = 0;
             }
             a_pNode->m_pUnk2C = TNULL;
@@ -233,7 +233,7 @@ AStaticMeshEntry *AStaticMeshManager::FindOrLoadModel(const TString8 &a_rName)
         }
     }
     AStaticMeshEntry *pEntry = &m_aEntries[iFree];
-    pEntry->m_iKey = (TINT)TUnk801958A0::ms_pSingleton->CreateInstance(a_rName);
+    pEntry->m_iKey = (TINT)AModelManagerView::ms_pSingleton->CreateInstance(a_rName);
     return pEntry;
 }
 

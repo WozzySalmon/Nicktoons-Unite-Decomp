@@ -92,7 +92,7 @@ public:
     void *m_pUnk54C;   // 0x54C: the water spray
     void *m_pUnk550;   // 0x550: the foam gloves
     void *m_pUnk554;   // 0x554: the spatula
-    class TUnk7F1F53C4 *m_pUnk558; // 0x558: the soak-slam shockwave (its bomb hit)
+    class ASoakSlamShockwave *m_pUnk558; // 0x558: the soak-slam shockwave (its bomb hit)
     TINT m_iUnk55C;    // 0x55C: 0 or 1 (soaked)
     AAnimatableObject *m_pUnk560; // 0x560: the soaked model
     TINT m_iUnk564;    // 0x564

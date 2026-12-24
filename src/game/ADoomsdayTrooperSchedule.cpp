@@ -124,7 +124,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
 {
     switch (a_iUnk) {
     case 0x2C: {
-        TUnk7F0D2468Entity *pEntity = static_cast<TUnk7F0D2468Entity *>(m_pUnk0C);
+        ADoomsdayTrooperView *pEntity = static_cast<ADoomsdayTrooperView *>(m_pUnk0C);
         switch (pEntity->m_iUnk440) {
         case -1: {
             AEnemySchedule *pBase = this;
@@ -185,8 +185,8 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
     case 0x35:
         if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->HasShield() != 0)
             return;
-        static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk3AC();
-        static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk42C();
+        static_cast<ADoomsdayTrooperView *>(m_pUnk0C)->ClearUnk3AC();
+        static_cast<ADoomsdayTrooperView *>(m_pUnk0C)->ClearUnk42C();
         OnTaskFinished(0x35, 0);
         return;
     case 0x1D: {

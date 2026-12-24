@@ -8,20 +8,20 @@
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F1C9FA4.h"
+#include "game/AInGameMainMenuStateView.h"
 #include "toshi/T2Locale.h"
 
 // The save/load menu object the third step opens (0xB0 bytes, vtable
 // 0x80044700). Its code is inline: only its destructor and Unk17 are out
 // of line, after the screen's code.
-class TUnk7F00BC4C : public SaveLoadSKU {
+class AFrontEndCardCheck : public SaveLoadSKU {
 public:
-    TUnk7F00BC4C(AMainMenuStartScreen *a_pScreen)
+    AFrontEndCardCheck(AMainMenuStartScreen *a_pScreen)
         : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
     {
         m_pScreen = a_pScreen;
     }
-    virtual ~TUnk7F00BC4C() {}
+    virtual ~AFrontEndCardCheck() {}
 
     // When the base is done: the screen goes to step 6, and unless the
     // result is an error other than -1, -2, -3 or -7, the in-game menu
@@ -46,7 +46,7 @@ public:
         }
 
         m_pScreen->SetStep(6);
-        TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(0);
+        AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(0);
         AGameStateController::ms_pSingleton->Unk7F011918(pState);
     }
 
@@ -103,7 +103,7 @@ void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
         SwitchTo(new ASaveLoadScreen(m_pState, 0));
         break;
     case 3: {
-        TUnk7F00BC4C *pSaveLoad = new TUnk7F00BC4C(this);
+        AFrontEndCardCheck *pSaveLoad = new AFrontEndCardCheck(this);
         pSaveLoad->CheckCard();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
@@ -113,7 +113,7 @@ void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
     case 4:
         break;
     case 5:
-        SwitchTo(new TUnk7F00ACE8(m_pState));
+        SwitchTo(new AExtrasScreen(m_pState));
         break;
     }
 }

@@ -17,7 +17,7 @@ class AExplosionEffect {
 public:
     AExplosionEffect();
     ~AExplosionEffect();
-    // Starts the rat (TUnk80195DB8::StartExplosion passes its arguments on):
+    // Starts the rat (AExplosionManager::StartExplosion passes its arguments on):
     // the two names are kept at 0x1C and 0x20, the model is loaded by
     // a_rModel1's name.
     void Start(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,

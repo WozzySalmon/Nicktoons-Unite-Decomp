@@ -15,8 +15,8 @@
 #include "game/AWorldMaterial.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F054400.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/ASkinRenderData.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -189,7 +189,7 @@ TRef<AModelInstance> AModel::CreateInstance()
 {
     TManagedModel *pModel = m_pModel;
     TModelSceneObject *pScene = Unk7F2A498C(pModel, MakeInstanceName(m_oName));
-    TRef<AModelInstance> oRef(new AModelInstance(this, (TUnk7F2A7624 *)pScene, 0));
+    TRef<AModelInstance> oRef(new AModelInstance(this, (TModelSceneObjectView *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
     pScene->SetFadeDistances(fFar * 0.7f, fFar * 0.8f);

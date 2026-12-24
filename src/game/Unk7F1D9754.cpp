@@ -76,7 +76,7 @@ void AGlowManager::StartStunRing(TINT a_iKey)
 
 void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
 {
-    TUnk7F1DA5E4 *pRing = FindRing(a_iKey, a_iRow);
+    ARingEffect *pRing = FindRing(a_iKey, a_iRow);
     if (pRing == TNULL) {
         pRing = FindFreeRing(a_iRow);
         if (pRing != TNULL) {
@@ -168,7 +168,7 @@ APhaseGlow *AGlowManager::FindFreeGlow()
     return TNULL;
 }
 
-TUnk7F1DA5E4 *AGlowManager::FindFreeRing(TINT a_iRow)
+ARingEffect *AGlowManager::FindFreeRing(TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aRings[a_iRow][i].GetTimer() <= 0.0f)
@@ -187,7 +187,7 @@ APhaseGlow *AGlowManager::FindGlow(TINT a_iKey)
     return TNULL;
 }
 
-TUnk7F1DA5E4 *AGlowManager::FindRing(TINT a_iKey, TINT a_iRow)
+ARingEffect *AGlowManager::FindRing(TINT a_iKey, TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_iKey == m_aRings[a_iRow][i].m_iKey)

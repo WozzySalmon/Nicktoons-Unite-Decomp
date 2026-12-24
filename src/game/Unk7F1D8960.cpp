@@ -64,8 +64,8 @@ extern TUnkFxMgr48 *lbl_80195D88 __asm__("lbl_80195D88");
 extern TUnkFxMgr1170 *lbl_80195D48 __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
 extern TUnkFxMgr1C *lbl_80195D40 __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
 extern TUnkFxMgr1210 *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");
-extern TUnkFxMgr5F4 *lbl_80195DA8 __asm__("_t10TSingleton1Z12TUnk7F1FE320.ms_pSingleton");
-extern TUnkFxMgr610 *lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSingleton");
+extern TUnkFxMgr5F4 *lbl_80195DA8 __asm__("_t10TSingleton1Z17ASpawnRingManager.ms_pSingleton");
+extern TUnkFxMgr610 *lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 extern AWeatherManager *lbl_80195DC0 __asm__("_t10TSingleton1Z15AWeatherManager.ms_pSingleton");
 
 void *Unk7F1D9410Ctor(void *) __asm__("__14AShadowManager");
@@ -75,8 +75,8 @@ void *Unk7F1E14E0Ctor(void *) __asm__("__19AWaterSplashManager");
 void *Unk7F1FBFBCCtor(void *) __asm__("__12ACrystalPool");
 void *Unk7F1FD52CCtor(void *) __asm__("__15AIceCubeManager");
 void *Unk7F1F9CB0Ctor(void *) __asm__("__21APowerupEffectManager");
-void *Unk7F1FE320Ctor(void *) __asm__("__12TUnk7F1FE320");
-void *Unk80195DB8Ctor(void *) __asm__("__12TUnk80195DB8");
+void *Unk7F1FE320Ctor(void *) __asm__("__17ASpawnRingManager");
+void *Unk80195DB8Ctor(void *) __asm__("__17AExplosionManager");
 void *Unk7F1FFB9CCtor(void *) __asm__("__15AWeatherManager");
 
 void Update(void *) __asm__("Update__14AShadowManager");
@@ -85,12 +85,12 @@ void Unk7F1E15E8(void *, TFLOAT) __asm__("Update__19AWaterSplashManagerf");
 void UpdateCrystals(void *, TFLOAT) __asm__("Update__12ACrystalPoolf");
 void Unk7F1FD618(void *, TFLOAT) __asm__("Update__15AIceCubeManagerf");
 void Update(void *, TFLOAT) __asm__("Update__21APowerupEffectManagerf");
-void UpdateRats(void *, TFLOAT) __asm__("Update__12TUnk7F1FE320f");
-void UpdateExplosions(void *, TFLOAT) __asm__("Update__12TUnk80195DB8f");
+void UpdateRats(void *, TFLOAT) __asm__("Update__17ASpawnRingManagerf");
+void UpdateExplosions(void *, TFLOAT) __asm__("Update__17AExplosionManagerf");
 void UpdateWeather(void *, TFLOAT) __asm__("Update__15AWeatherManagerf");
 void UpdateFollowers(void *) __asm__("UpdateFollowers__22AFollowerEffectManager");
 void UpdateGlowBillboards(void *) __asm__("UpdateBillboards__12AGlowManager");
-void UpdateExplosionBillboards(void *) __asm__("UpdateBillboards__12TUnk80195DB8");
+void UpdateExplosionBillboards(void *) __asm__("UpdateBillboards__17AExplosionManager");
 
 AEffectManagers::AEffectManagers()
 {

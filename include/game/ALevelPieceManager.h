@@ -13,8 +13,8 @@
 // camera moves into an area that lists them, and let go when it leaves.
 
 // The nodes of the three lists (in the .cpp).
-class TUnk7F1ABBCCLoaded;
-class TUnk7F1ABBCCLoading;
+class ALoadedPiece;
+class ALoadingPiece;
 
 // An empty base like TSingleton, whose static keeps the name lbl_80195C50.
 class ALevelPieceManager;
@@ -25,9 +25,9 @@ public:
 };
 
 // The areas the point is in (at most five): a count, then the pointers.
-class TUnk7F1ABBCCVisible {
+class AVisibleAreas {
 public:
-    TUnk7F1ABBCCVisible() : m_iCount(0) {}
+    AVisibleAreas() : m_iCount(0) {}
 
     void Clear();
     TINT Size() const;
@@ -38,11 +38,11 @@ public:
     ALevelArea *m_apItems[5];     // 0x4
 };
 
-// The block stack of areas (0x24 bytes, like TUnk7F1ACBStack's).
-class TUnk7F1ABBCCAreas {
+// The block stack of areas (0x24 bytes, like AStringStack's).
+class ALevelAreaStack {
 public:
-    TUnk7F1ABBCCAreas(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
-    ~TUnk7F1ABBCCAreas() { Clear(); }
+    ALevelAreaStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
+    ~ALevelAreaStack() { Clear(); }
 
     void PushRaw() __asm__("Push__21T2GenericDynamicStack");
     void PopRaw() __asm__("Pop__21T2GenericDynamicStack");
@@ -75,16 +75,16 @@ public:
     // TTRUE while it still has work; AGameLoader calls it until it is done.
     TBOOL UpdateLoading();
     void Update(void *a_pUnk);
-    void FindVisibleAreas(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk);
+    void FindVisibleAreas(AVisibleAreas *a_pVisible, const void *a_pUnk);
     void Unk7F1AC5B8();
     void LoadPieceNow(const TCHAR *a_szName);
 
-    TUnk7F1ABBCCVisible m_oVisible;           // 0x4
-    T2SList<TUnk7F1ABBCCLoaded> m_oLoaded;    // 0x1C: the pieces that are in
-    TUnk7F1ABBCCAreas m_oAreas;               // 0x20
+    AVisibleAreas m_oVisible;           // 0x4
+    T2SList<ALoadedPiece> m_oLoaded;    // 0x1C: the pieces that are in
+    ALevelAreaStack m_oAreas;               // 0x20
     ALevelArea *m_pCurrent;                 // 0x44
     TINT m_iUnk48;                            // 0x48: 0 before the first update, 2 just after a change
-    T2SList<TUnk7F1ABBCCLoading> m_oLoading;  // 0x4C: the pieces that are loading
+    T2SList<ALoadingPiece> m_oLoading;  // 0x4C: the pieces that are loading
     TINT m_iUnk50;                            // 0x50
 
     static ALevelPieceManager *ms_pSingleton __asm__("lbl_80195C50");

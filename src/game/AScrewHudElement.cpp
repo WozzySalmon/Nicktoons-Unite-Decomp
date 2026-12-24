@@ -13,7 +13,7 @@
 AScrewHudElement::AScrewHudElement()
     : AHudElement(2)
 {
-    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk00;
     for (TINT i = 0; i < 6; i++) {
         m_apElements[i] = new AGUIMaterialPicture("ScrewBit");
         m_apElements[i]->m_uiFlags &= ~1;
@@ -57,7 +57,7 @@ void AScrewHudElement::OnDetach()
 
 TBOOL AScrewHudElement::Show()
 {
-    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&AScrewHudElement::Unk7F01D064, 0);
+    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&AScrewHudElement::Unk7F01D064, 0);
     for (TINT i = 0; i < 6; i++)
         m_apElements[i]->m_uiFlags |= 1;
     m_pElement->m_uiFlags |= 1;

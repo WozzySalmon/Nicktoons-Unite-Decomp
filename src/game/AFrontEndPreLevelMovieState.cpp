@@ -62,12 +62,12 @@ public:
     static ARenderer *ms_pSingleton __asm__("lbl_80195858");
 };
 
-// The input map manager (AApplication.cpp's TUnk801956AC).
-class TUnk801956AC {
+// The input map manager (AApplication.cpp's AInputMapManagerView).
+class AInputMapManagerView {
 public:
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
 
-    static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
+    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
 // The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
@@ -140,7 +140,7 @@ AFrontEndPreLevelMovieState::AFrontEndPreLevelMovieState(TBOOL a_bAskFirst)
         m_bAskFirst = TFALSE;
     m_pBackground = TNULL;
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 

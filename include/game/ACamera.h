@@ -2,8 +2,8 @@
 #define GAME_ACAMERA_H
 
 #include "game/AHudElement.h"
-#include "game/TUnk7F01D9B8.h"
-#include "game/TUnk7F01F154.h"
+#include "game/ASandyHudBar.h"
+#include "game/AWalkerBossBar.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
@@ -211,10 +211,10 @@ public:
 
 // "Plankton" (the string in this unit): the walk-bar derived class whose
 // constructor is fn_7F01CAE0. It changes only its destructor.
-class TUnk7F01CAE0 : public AWalkBarHudElement {
+class APlanktonWalkBar : public AWalkBarHudElement {
 public:
-    TUnk7F01CAE0(void *a_pUnk);
-    virtual ~TUnk7F01CAE0();
+    APlanktonWalkBar(void *a_pUnk);
+    virtual ~APlanktonWalkBar();
 };
 
 // "ScrewBit"/"WireBit": the HUD element with seven GUI elements and a
@@ -362,14 +362,14 @@ public:
     const TINT *m_piUnk4C;        // 0x4C: [0] an offset, [2] the scroll limit
     TINT m_iUnk50;                // 0x50
     TINT m_iUnk54;                // 0x54
-    class TUnk801956CC *m_pUnk58; // 0x58
+    class ALargeFont *m_pUnk58; // 0x58
 };
 
 // "Vlad": the walk-bar derived class built by fn_7F01F00C.
-class TUnk7F01F00C : public AWalkBarHudElement {
+class AVladWalkBar : public AWalkBarHudElement {
 public:
-    TUnk7F01F00C(void *a_pUnk);
-    virtual ~TUnk7F01F00C();
+    AVladWalkBar(void *a_pUnk);
+    virtual ~AVladWalkBar();
 };
 
 

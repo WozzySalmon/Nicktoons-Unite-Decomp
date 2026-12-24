@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/T2SList.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class AMusicManager;
 class AMusicCommand;
@@ -48,7 +48,7 @@ struct AMusicPosition {
 
 // The manager at lbl_80195710 (0x48 bytes): it plays one music track at a
 // time through the sound manager and runs a queue of fade commands.
-class AMusicManager : public TUnkSingletonBaseD<AMusicManager> {
+class AMusicManager : public TStaticSingletonCleared<AMusicManager> {
 public:
     AMusicManager();
     ~AMusicManager();

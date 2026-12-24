@@ -1,6 +1,6 @@
 // Unit 0x7F1C9F80-0x7F1CAEC0: AInGameMainMenuState
 // (include/game/AInGameMainMenuState.h), the in-game (pause) menu state.
-// Its screens are in the files before it (include/game/TUnk7F1C84DC.h) and
+// Its screens are in the files before it (include/game/AInGameTwoEntryScreen.h) and
 // in game/Unk7F1CAEC0.cpp.
 
 #include <new>
@@ -10,12 +10,12 @@
 #include "game/AInGameMenuScreen.h"
 #include "game/AInGameOptionsScreen.h"
 #include "game/AInGameMessageScreen.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/APlasmaBackground.h"
 #include "game/T2GUIPolygon.h"
 #include "game/AHudData.h"
 #include "game/AJoinManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/AGUISystem.h"
 #include "game/AGameLoader.h"
 #include "game/AGoddardSaveState.h"
@@ -45,7 +45,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
     m_pUnk9C = TNULL;
     m_fUnk94 = 0.0f;
     m_fUnkA0 = 0.0f;
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -54,7 +54,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_o
       m_iKind(a_iKind), m_oCommand(a_oCommand), m_iUnk88(0), m_iUnk8C(0), m_fUnk94(0.0f),
       m_pUnk98(TNULL), m_pUnk9C(TNULL), m_fUnkA0(0.0f)
 {
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -73,15 +73,15 @@ void AInGameMainMenuState::OnInsertion()
         break;
     case 2:
         StartBackgroundFade(1);
-        m_pMenu = new TUnk7F1CD46C(this, 1);
+        m_pMenu = new AInGamePlayerScreen(this, 1);
         break;
     case 3:
         StartBackgroundFade(1);
-        m_pMenu = new TUnk7F1CD46C(this, 0);
+        m_pMenu = new AInGamePlayerScreen(this, 0);
         break;
     case 4:
         StartBackgroundFade(1);
-        m_pMenu = new TUnk7F1CD46C(this, 2);
+        m_pMenu = new AInGamePlayerScreen(this, 2);
         break;
     case 5:
         m_pMenu = new AControllerLostScreen(this, m_oCommand);
@@ -98,7 +98,7 @@ void AInGameMainMenuState::OnInsertion()
         break;
     case 1:
     default:
-        m_pMenu = new TUnk7F1CDE44(this);
+        m_pMenu = new AInGamePauseScreen(this);
         break;
     }
     if (m_pDevice)
@@ -232,8 +232,8 @@ TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
         return m_pMenu->OnDeviceRemoved(a_pUnk);
     if (m_iKind != 0) {
         TryJoin(static_cast<TObject *>(a_pUnk), this);
-        if (TUnk80195958::IsSingletonCreated())
-            TUnk80195958::ms_pSingleton->m_iUnk94 = 0;
+        if (AWorldStateView::IsSingletonCreated())
+            AWorldStateView::ms_pSingleton->m_iUnk94 = 0;
     } else {
         return AGameState::OnDeviceRemoved(a_pUnk);
     }

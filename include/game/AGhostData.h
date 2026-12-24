@@ -6,7 +6,7 @@
 // The object whose pointer is at lbl_80195B28 (a pooled table of movement
 // offsets, to judge by the neighbouring unit fn_7F0DA1E4). Only the fields
 // read here are declared.
-class TUnk80195B28Inner {
+class AGhostTuning {
 public:
     union {
         TFLOAT m_fUnk0;   // 0x0
@@ -32,9 +32,9 @@ public:
 
 class AGhostData {
 public:
-    TUnk80195B28Inner *m_pUnk0; // 0x0
-    TUnk80195B28Inner *m_pUnk4; // 0x4
-    TUnk80195B28Inner *m_pUnk8; // 0x8: AGhostBehaviour's attack ranges
+    AGhostTuning *m_pUnk0; // 0x0
+    AGhostTuning *m_pUnk4; // 0x4
+    AGhostTuning *m_pUnk8; // 0x8: AGhostBehaviour's attack ranges
     TFLOAT m_fUnkC;             // 0xC
 
     static AGhostData *ms_pSingleton __asm__("lbl_80195B28");

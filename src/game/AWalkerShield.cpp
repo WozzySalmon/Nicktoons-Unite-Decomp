@@ -6,7 +6,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F1F6A24.h"
+#include "game/AKeyframedPair.h"
 #include "game/AToshiAnimationRef.h"
 #include "toshi/TStringManager.h"
 

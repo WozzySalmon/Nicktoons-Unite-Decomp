@@ -3,7 +3,7 @@
 
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1F6A24.h"
+#include "game/AKeyframedPair.h"
 
 class TMatrix44;
 class TVector4;
@@ -14,10 +14,10 @@ class AEntityParams;
 // counted model instance and the indexed state at +0x4. The constructor,
 // destructor and the other functions below are in
 // src/game/Unk7F14152C.cpp.
-class TUnk7F1415D0 {
+class AElectricBeam {
 public:
-    TUnk7F1415D0();
-    ~TUnk7F1415D0();
+    AElectricBeam();
+    ~AElectricBeam();
 
     void CreateBeam(TINT a_iIndex);
     void SetBeamMatrix(TMatrix44 &a_rMatrix);
@@ -28,7 +28,7 @@ public:
     void HideBeam();
 
     TRef<AModelInstance> m_oModel; // 0x0: the counted model instance
-    TUnk7F1F6C94 m_oState;         // 0x4..0x33
+    ARandomKeyframedPair m_oState;         // 0x4..0x33
 
 private:
     // The unit's .rodata has an empty string after "bad_alloc" that no code
@@ -36,6 +36,6 @@ private:
     const TCHAR *UnkStripped() TSTRIPPED;
 };
 
-inline const TCHAR *TUnk7F1415D0::UnkStripped() { return ""; }
+inline const TCHAR *AElectricBeam::UnkStripped() { return ""; }
 
 #endif

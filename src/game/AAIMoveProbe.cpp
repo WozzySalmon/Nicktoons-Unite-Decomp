@@ -79,7 +79,7 @@ typedef TStack<TUnk7F062758 *, 5> AAIProbeEntries;
 // 6).
 
 // The step test's box: walls only; it keeps the group hit.
-class AAIStepFilter : public TUnk7F1808E0Base {
+class AAIStepFilter : public ACollisionFunctor {
 public:
     AAIStepFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
@@ -89,7 +89,7 @@ public:
 };
 
 // The jump test's sweep: walls steeper than 0.2; it keeps the group hit.
-class AAIJumpFilter : public TUnk7F1808E0Base {
+class AAIJumpFilter : public ACollisionFunctor {
 public:
     AAIJumpFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
@@ -99,7 +99,7 @@ public:
 };
 
 // ProbeGround's sweep: only ground polygons.
-class AAIGroundProbeFilter : public TUnk7F1808E0Base {
+class AAIGroundProbeFilter : public ACollisionFunctor {
 public:
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
 };
@@ -133,7 +133,7 @@ inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNo
 // The ray against the polygons of one cache entry: the nearest hit
 // distance is stored (game/Unk7F062D44.cpp).
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  AAIProbeEntry *a_pEntry, TUnk7F1808E0Base *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP15TUnk7F0672DCSetP18TUnk7F062DA0Filter");
+                  AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP15TUnk7F0672DCSetP21ACollisionFunctorView");
 
 // The three axes (x, y and z) of the box tests, read as TVector4s (the
 // original's TVector4 is 16-aligned).
@@ -274,7 +274,7 @@ TINT AAIMoveProbe::CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal
 // Flag 0x20 skips the entities whose slot 30 is set; flag 8 is set when
 // the object found is one of them.
 static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_rvExtents, ACollisionHitPool *a_pCache,
-                                 TUnk7F1808E0Base *a_pFilter, TVector4 &a_rvNormal, TUINT &a_ruiFlags)
+                                 ACollisionFunctor *a_pFilter, TVector4 &a_rvNormal, TUINT &a_ruiFlags)
 {
     ACollisionObject *pBlocker = TNULL;
     a_ruiFlags &= ~8;

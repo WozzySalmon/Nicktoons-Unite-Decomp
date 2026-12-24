@@ -1,23 +1,23 @@
 // game/Unk7F1E6C70.cpp (0x7F1E6C70-0x7F1E6E18): the value animators
-// AOscillatingValue and TUnk7F1E6CA0 (include/game/AOscillatingValue.h,
-// include/game/TUnk7F1E6CA0.h): a spring that pulls a value back to rest,
+// AOscillatingValue and AGlowController (include/game/AOscillatingValue.h,
+// include/game/AGlowController.h): a spring that pulls a value back to rest,
 // advanced in fixed steps.
 
 #include <new>
 #include "game/AOscillatingValue.h"
-#include "game/TUnk7F1E6CA0.h"
+#include "game/AGlowController.h"
 
 AOscillatingValue::AOscillatingValue(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
 {
     Init(a_fMin, a_fChangeAcc, a_fDuration);
 }
 
-TUnk7F1E6CA0::TUnk7F1E6CA0()
+AGlowController::AGlowController()
 {
     m_fUnk10 = -1.0f;
 }
 
-void TUnk7F1E6CA0::Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
+void AGlowController::Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
 {
     m_fUnk4 = a_fChangeAcc;
     m_fUnk0 = a_fMinMax;
@@ -48,7 +48,7 @@ void AOscillatingValue::StartAt(TINT a_iMode, TFLOAT a_fValue)
     }
 }
 
-void TUnk7F1E6CA0::Update(TFLOAT a_fDelta)
+void AGlowController::Update(TFLOAT a_fDelta)
 {
     if (m_fUnk0 <= 0.0f)
         return;

@@ -10,9 +10,9 @@
 #include "game/ACalamitousSchedule.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk7F11BAB0.h"
+#include "game/ACalamitousView.h"
 #include "game/ACalamitous.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/APropShieldGenerator.h"
 #include "toshi/TStringManager.h"
 
@@ -34,7 +34,7 @@ ACalamitousBehaviour::~ACalamitousBehaviour() {}
 void ACalamitousBehaviour::SelectSchedule()
 {
     ((ANTWorldEntity *)m_pUnk0C)->SetState(0xAA, -1.0f);
-    TUnk7F11BAB0 *pEntity = (TUnk7F11BAB0 *)((TUINT8 *)m_pUnk0C - 0x10);
+    ACalamitousView *pEntity = (ACalamitousView *)((TUINT8 *)m_pUnk0C - 0x10);
     if (pEntity->m_fUnk858 == 0.0f) {
         TINT iMask = 1 << pEntity->m_iUnk41C;
         TBOOL bUsed = TTRUE;
@@ -138,7 +138,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
     }
 
     if (CountUnusedCharacters() == 0) {
-        TUnk80195958::ms_pSingleton->m_fUnk9C = 1.0f;
+        AWorldStateView::ms_pSingleton->m_fUnk9C = 1.0f;
         m_iUnk128 = 1;
     }
     pEntity->PlayTurretDestroyed();

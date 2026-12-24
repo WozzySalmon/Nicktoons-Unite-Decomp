@@ -10,7 +10,7 @@
 #include "game/AMotorComponent.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ACameraController.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
@@ -223,8 +223,8 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     switch (a_iDoodad) {
     case 0xF: {
         if (m_iUnk68 == 1) {
-            m_vUnk70 = ((TUnk7F01F518 *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk30;
-            m_vUnk80 = ((TUnk7F01F518 *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk10;
+            m_vUnk70 = ((ACameraView *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk30;
+            m_vUnk80 = ((ACameraView *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk10;
             m_vUnk70.y = 0.0f;
             m_vUnk80.y = 0.0f;
             m_vUnk70.Normalize();
@@ -255,7 +255,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     }
 
     case 0x39:
-        TUnk80195958::ms_pSingleton->OpenPauseMenu(a_pEvent->m_pSource);
+        AWorldStateView::ms_pSingleton->OpenPauseMenu(a_pEvent->m_pSource);
         ReleaseAllButtons();
         break;
 
@@ -275,13 +275,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
-            TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
+            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk40 = 0;
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
-            TUnk80195958::ms_pSingleton->ShowHUD();
+            AWorldStateView::ms_pSingleton->ShowHUD();
         }
         break;
 
@@ -292,13 +292,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
-            TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
+            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk44 = 0;
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
-            TUnk80195958::ms_pSingleton->ShowHUD();
+            AWorldStateView::ms_pSingleton->ShowHUD();
         }
         break;
 

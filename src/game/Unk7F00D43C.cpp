@@ -17,24 +17,24 @@
 // The object the load entry opens (0xB4 bytes). When the base is done:
 // with result 1, the load screen if a slot holds a game (else the screen
 // says so, step 8); otherwise the screen goes back to its menu.
-class TUnk7F00D43C : public SaveLoadSKU {
+class AFrontEndLoad : public SaveLoadSKU {
 public:
-    TUnk7F00D43C(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory);
-    virtual ~TUnk7F00D43C() {}
+    AFrontEndLoad(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory);
+    virtual ~AFrontEndLoad() {}
     virtual void OnRemoval();
 
     ASaveLoadScreen *m_pScreen;   // 0xAC
     ASaveFile *m_pMemory;   // 0xB0
 };
 
-TUnk7F00D43C::TUnk7F00D43C(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory)
+AFrontEndLoad::AFrontEndLoad(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;
     m_pMemory = a_pMemory;
 }
 
-void TUnk7F00D43C::OnRemoval()
+void AFrontEndLoad::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
 
@@ -192,7 +192,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         break;
     case 2: {
         m_pMemory = new ASaveFile(0x2000, 0x20, 0x2040, 0);
-        TUnk7F00F598 *pSaveLoad = new TUnk7F00F598(this, m_pMemory);
+        AFrontEndSaveCheck *pSaveLoad = new AFrontEndSaveCheck(this, m_pMemory);
         pSaveLoad->LoadForNewGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
@@ -201,7 +201,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
     }
     case 4: {
         m_pMemory = new ASaveFile(0x2000, 0x20, 0x2040, 0);
-        TUnk7F00D43C *pLoad = new TUnk7F00D43C(this, m_pMemory);
+        AFrontEndLoad *pLoad = new AFrontEndLoad(this, m_pMemory);
         pLoad->LoadGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pLoad);

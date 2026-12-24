@@ -16,7 +16,7 @@ AWeaponUpgradeInfoState::AWeaponUpgradeInfoState()
     : m_iUnk58(0), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_pUnk68(TNULL)
 {
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -63,12 +63,12 @@ void AWeaponUpgradeInfoState::OnInsertion()
     AGameState::OnInsertion();
 
     TFLOAT fWidth, fHeight;
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
 
     m_pUnk5C = new T2GUITextBox();
     TINT iIndex = m_iUnk2C4;
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     TINT iId, iName;
     if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iIndex), iIndex) == 1) {

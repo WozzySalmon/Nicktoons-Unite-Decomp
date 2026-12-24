@@ -7,7 +7,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "game/AShadowManager.h"
 
 class ANTWorldEntity;
@@ -35,11 +35,11 @@ public:
     TBOOL IsActive() const { return m_iUnk7C != 0; }
 
     TRef<AModelInstance> m_aoModels[2];  // 0x0
-    TUnk7F1F6E64 m_aoValues[2];          // 0x8
+    ALinearPair m_aoValues[2];          // 0x8
     ANTWorldEntity *m_pOwner;            // 0x30
     TUINT8 m_aUnk34[0xC];                // 0x34..0x3F
     TVector4 m_vUnk40;                   // 0x40
-    TUnk7F1DB0E0 m_oEffect;              // 0x50
+    APulsingTwinEffect m_oEffect;              // 0x50
     TINT m_iUnk7C;                       // 0x7C
     TFLOAT m_fUnk80;                     // 0x80
     TINT m_iUnk84;                       // 0x84

@@ -10,7 +10,7 @@
 #include "toshi/TPString8Static.h"
 #include "game/AShrinkMarker.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModelManager.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"

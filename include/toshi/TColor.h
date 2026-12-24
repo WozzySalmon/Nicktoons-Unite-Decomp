@@ -16,7 +16,7 @@ struct TColor {
 // The parts of Unk7F211480Colour. Their names are made up, but not that there
 // are this many: CSE starts again after 1,000 instructions, and where it does
 // in six functions (AGUISaveSlot's two setups, AGoddardSlotSelect's
-// OnInsertion, TUnk7F1CD46C's Unk01, AAbilityPod's and AWalkerChains's
+// OnInsertion, AInGamePlayerScreen's Unk01, AAbilityPod's and AWalkerChains's
 // updates) gives the weight of one colour.
 inline TFLOAT Unk7F211480Scale(TFLOAT a_fValue) { return a_fValue * 255.0f; }
 

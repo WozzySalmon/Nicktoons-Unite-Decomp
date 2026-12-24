@@ -13,11 +13,11 @@
 #include "game/APlayerEntity.h"
 #include "game/ATriggerCounter.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1C9FA4.h"
+#include "game/AInGameMainMenuStateView.h"
 #include "game/AHudData.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/TUnk80195F00.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
@@ -51,7 +51,7 @@ void AActorTokenMiniGame::ResetTalk()
     m_pUnk4A4 = TNULL;
     ClearTalkingPlayer();
     SetVisible(1);
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 }
 AActorTokenMiniGame::~AActorTokenMiniGame()
 {
@@ -61,7 +61,7 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    TUnk7F0699C0 *pTargets = a_pProperties->FindParam("StartTargets");
+    AEntityParam *pTargets = a_pProperties->FindParam("StartTargets");
     if (pTargets && pTargets->m_iUnk08 == 7) {
         const char **ppNames = pTargets->m_pUnk10;
         for (TINT i = 0; i < pTargets->m_iUnk0C && i + 1 <= 0x20; i++)
@@ -126,7 +126,7 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
         if (m_pUnk4A8 && m_iUnk4B0 == 1) {
             m_fUnk4AC -= a_fDeltaTime;
             if (TVector4::DistanceSq(m_vTranslation, m_pUnk4A8->m_vTranslation) > 25.0f) {
-                TUnk80195958::ms_pSingleton->HideMessage();
+                AWorldStateView::ms_pSingleton->HideMessage();
                 ClearTalkingPlayer();
             } else if (m_fUnk4AC <= 0.0f) {
                 ClearTalkingPlayer();
@@ -267,9 +267,9 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
         return;
 
     m_iUnk4B0 = 0;
-    TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(8);
+    AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(8);
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
-    TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
+    AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? GetPortrait() : 0;
     pUnk5C->ShowCharacterMessage(pText, iUnk);

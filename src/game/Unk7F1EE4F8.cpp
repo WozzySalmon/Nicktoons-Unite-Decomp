@@ -1,5 +1,5 @@
 // Unit 0x7F1EE4F8-0x7F1EE95C: the glow Jimmy's shield keeps three of
-// (TUnk7F1EE708): a model that is turned to face one of six directions in
+// (AShieldTurningEffect): a model that is turned to face one of six directions in
 // turn. The original's source file ends here; the effect class that follows
 // is in game/Unk7F1EE95C.cpp.
 
@@ -10,20 +10,20 @@
 #include "toshi/TString8.h"
 #include "game/AModelInstance.h"
 #include "game/AModelManager.h"
-#include "game/TUnk7F1EE708.h"
+#include "game/AShieldTurningEffect.h"
 
-const TCHAR *TUnk7F1EE708::UnkStripped()
+const TCHAR *AShieldTurningEffect::UnkStripped()
 {
     return "";
 }
 
-const TFLOAT TUnk7F1EE708::ms_aafDirections[3][2][4] = {
+const TFLOAT AShieldTurningEffect::ms_aafDirections[3][2][4] = {
     { { 1.0f, 0.0f, 0.0f, 1.0f }, { -1.0f, 0.0f, 0.0f, 1.0f } },
     { { 0.0f, -1.0f, 0.0f, 1.0f }, { 0.0f, 1.0f, 0.0f, 1.0f } },
     { { 0.0f, 0.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f } },
 };
 
-TUnk7F1EE708::TUnk7F1EE708() : m_iUnk8(0)
+AShieldTurningEffect::AShieldTurningEffect() : m_iUnk8(0)
 {
     AModelManager *pModels = AModelManager::ms_pSingleton;
     m_refModel = TNULL;
@@ -33,7 +33,7 @@ TUnk7F1EE708::TUnk7F1EE708() : m_iUnk8(0)
     m_refModel->SetBlendModeAlpha();
 }
 
-TUnk7F1EE708::~TUnk7F1EE708()
+AShieldTurningEffect::~AShieldTurningEffect()
 {
     AModelInstance *pModel = m_refModel;
     if (pModel != TNULL) {
@@ -42,12 +42,12 @@ TUnk7F1EE708::~TUnk7F1EE708()
     }
 }
 
-void TUnk7F1EE708::SetPhase(TINT a_iUnk)
+void AShieldTurningEffect::SetPhase(TINT a_iUnk)
 {
     m_uiUnk4 = a_iUnk;
 }
 
-void TUnk7F1EE708::Start(const TVector4 &a_rcVec)
+void AShieldTurningEffect::Start(const TVector4 &a_rcVec)
 {
     m_fUnkC = (TFLOAT)m_uiUnk4 * -0.53333336f;
     m_refModel->SetPosition(a_rcVec);
@@ -56,12 +56,12 @@ void TUnk7F1EE708::Start(const TVector4 &a_rcVec)
     m_refModel->SetVisible(1);
 }
 
-void TUnk7F1EE708::Stop()
+void AShieldTurningEffect::Stop()
 {
     m_refModel->SetVisible(0);
 }
 
-void TUnk7F1EE708::Update(TFLOAT a_fUnk)
+void AShieldTurningEffect::Update(TFLOAT a_fUnk)
 {
     m_fUnkC += a_fUnk;
     if (m_fUnkC >= 1.6f) {
@@ -71,7 +71,7 @@ void TUnk7F1EE708::Update(TFLOAT a_fUnk)
     m_refModel->SetOpacity(GetOpacity());
 }
 
-void TUnk7F1EE708::TurnToNextDirection()
+void AShieldTurningEffect::TurnToNextDirection()
 {
     TVector4 vDirection;
     TVector4 *pDirection = &vDirection;
@@ -89,7 +89,7 @@ void TUnk7F1EE708::TurnToNextDirection()
     m_refModel->SetMatrix(oMatrix);
 }
 
-TFLOAT TUnk7F1EE708::GetOpacity()
+TFLOAT AShieldTurningEffect::GetOpacity()
 {
     TFLOAT fAlpha = m_fUnkC;
     if (fAlpha <= 0.0f)
@@ -99,7 +99,7 @@ TFLOAT TUnk7F1EE708::GetOpacity()
     return fAlpha;
 }
 
-void TUnk7F1EE708::SetPosition(const TVector4 &a_rcVec)
+void AShieldTurningEffect::SetPosition(const TVector4 &a_rcVec)
 {
     m_refModel->SetPosition(a_rcVec);
 }

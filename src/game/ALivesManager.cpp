@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
-#include "game/TUnk80195918.h"
+#include "game/ALevelWorldView.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F1C27E4.h"

@@ -156,7 +156,7 @@ void ALevelSelectScreen::BuildPage()
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
         AGUIMenuEntry *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
-                                                   LevelChosenCallback, pEntry, TUnk801956C0::ms_pUnk801956C4,
+                                                   LevelChosenCallback, pEntry, AMenuFont::ms_pUnk801956C4,
                                                    AHudData::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
             pItem->SetEnabled(TTRUE);
@@ -166,7 +166,7 @@ void ALevelSelectScreen::BuildPage()
         }
     }
 
-    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
     m_pMenu->m_pUnkC->SetGlowAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->SetTextAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
@@ -244,7 +244,7 @@ void ALevelSelectScreen::CreateArrows()
     TFLOAT fWidth, fHeight;
     TVector2 oUV0, oUV1, oUV2, oUV3;
 
-    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afUnk48[0], pColours->m_afUnk48[1], pColours->m_afUnk48[2], 1.0f);
 
     T2GUITextureSection *pMaterial = Unk7F2AECAC("LocationIcon");

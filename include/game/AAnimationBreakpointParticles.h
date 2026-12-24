@@ -16,10 +16,10 @@ class AParticle;
 extern TPString8 lbl_80197168 __asm__("lbl_80197168");
 
 // The node types of the manager's lists (defined in game/Unk7F21863C.cpp).
-class TUnkFxNodeA;
-class TUnkFxNodeB;
-class TUnkFxNodeC;
-class TUnkFxNodeD;
+class AParticleMeshNode;
+class AParticleLibraryNode;
+class AParticleDefinitionNode;
+class AParticleMaterialNode;
 class TUnkFxObjD;
 class TUnkFxObjC;
 class AParticleManager;
@@ -50,11 +50,11 @@ public:
     AParticleManager();
     ~AParticleManager();
     // Look a list's entry up by name (TNULL: none).
-    TUnkFxNodeB *FindLibraryEntry(const TCHAR *a_szName);
+    AParticleLibraryNode *FindLibraryEntry(const TCHAR *a_szName);
     // The object of the a_iIndex-th entry of the list at 0x68.
     TUnkFxObjD *GetDefinitionAt(TINT a_iIndex);
     // The a_iIndex-th entry of the list at 0x24.
-    TUnkFxNodeB *GetLibraryEntryAt(TINT a_iIndex);
+    AParticleLibraryNode *GetLibraryEntryAt(TINT a_iIndex);
     // The object of the entry with this name in the list at 0x68, as a number.
     TINT FindDefinition(const TCHAR *a_szName);
     // Makes the material of a texture "NAME.tga" and returns the texture's
@@ -91,9 +91,9 @@ public:
     // APickupSolid looks up an effect by name and then a bone inside it.
     TUnkFxObjC *TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart);
     // The entry of the list at 0x68 that holds this object.
-    TUnkFxNodeD *FindDefinitionNode(TUnkFxObjD *a_pObj);
+    AParticleMaterialNode *FindDefinitionNode(TUnkFxObjD *a_pObj);
     // Puts a finished effect back in its home list.
-    void ReturnEffect(TUnkFxNodeC *a_pNode);
+    void ReturnEffect(AParticleDefinitionNode *a_pNode);
     // Takes back a particle (AParticleEmitter's destructor passes each of
     // its particles to it).
     // Hands out a free particle, or TNULL (AParticleEmitter::NewParticle).
@@ -102,14 +102,14 @@ public:
     // Which kind of effect a type name is (0 to 4, 1 when unknown).
     TINT GetEffectKind(const TPString8 &a_rName);
 
-    TNodeList<TUnkFxNodeA> m_oListA4;      // 0x04
-    TNodeList<TUnkFxNodeA> m_oListA14;     // 0x14
-    TNodeList<TUnkFxNodeB> m_oListB24;     // 0x24
-    TNodeList<TUnkFxNodeC> m_oListC34;     // 0x34
-    TNodeList<TUnkFxNodeC> m_oListC44;     // 0x44
+    TNodeList<AParticleMeshNode> m_oListA4;      // 0x04
+    TNodeList<AParticleMeshNode> m_oListA14;     // 0x14
+    TNodeList<AParticleLibraryNode> m_oListB24;     // 0x24
+    TNodeList<AParticleDefinitionNode> m_oListC34;     // 0x34
+    TNodeList<AParticleDefinitionNode> m_oListC44;     // 0x44
     TUnkFxZero m_oUnk54;                   // 0x54
     TNodeList<AParticle> m_oFreeParticles; // 0x58
-    TNodeList<TUnkFxNodeD> m_oListD68;     // 0x68
+    TNodeList<AParticleMaterialNode> m_oListD68;     // 0x68
     TUnkFxZero m_oUnk78;                   // 0x78
     TUINT8 m_aUnk7C[4];
     // 0x80: the six axis directions, then each frame the view's planes

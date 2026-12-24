@@ -104,7 +104,7 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     ACollisionModelSet *pSet = m_oUnkD0.GetModel()->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (TUnk7F0674F8 *)m_oUnkD0.GetModel()->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)m_oUnkD0.GetModel()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
         m_pUnk20->m_vUnk20 = a_rColour;

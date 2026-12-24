@@ -1,13 +1,13 @@
 // Unit 0x7F1F0D68-0x7F1F1AF4: AShieldBob (include/game/AShieldBob.h). The
 // shields' helper objects before it are their own units (AShieldGhostEffect.cpp,
-// TUnk7F1F0CBC.cpp), each with its own "bad_alloc".
+// AShieldImpactEffect.cpp), each with its own "bad_alloc".
 #include <new>
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "toshi/TTextureFactory.h"
 #include "game/AShieldGhostEffect.h"
-#include "game/TUnk7F1F0CBC.h"
+#include "game/AShieldImpactEffect.h"
 #include "toshi/TPString8.h"
-#include "game/TUnk7F1F1AF4.h"
+#include "game/ABobShieldImpact.h"
 #include "game/AShieldBob.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACameraCollisionEdge.h"
@@ -32,7 +32,7 @@ AShieldBob::AShieldBob(void *a_pUnk)
 {
     m_pUnk18C = TNULL;
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new TUnk7F1F1AF4();
+        m_apUnk150[i] = new ABobShieldImpact();
     m_aModel[0] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd"));
     m_aModel[1] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd2"));
     for (TINT i = 0; i < 2; i++) {

@@ -65,7 +65,7 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
     m_oUnk110.m_iUnk20 = 0;
     ACollisionModelSet *pSet = m_oUnk110.GetModel()->m_pUnk18->m_pCollision;
     ACollisionModelInstance *pList = new ACollisionModelInstance();
-    pList->Create(pSet, (TUnk7F0674F8 *)m_oUnk110.GetModel()->m_pUnk04);
+    pList->Create(pSet, (AModelInstanceView *)m_oUnk110.GetModel()->m_pUnk04);
     m_pFilter->m_pList = pList;
 
     a_pProperties->GetValue(m_fUnk168, "ShrinkTime");

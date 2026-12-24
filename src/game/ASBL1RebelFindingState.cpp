@@ -11,7 +11,7 @@
 #include "game/ABikiniBottomRebelEntity.h"
 #include "game/ANTEntityManager.h"
 #include "game/ASubquestItemManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/ACounterHudElement.h"
 #include "game/AHudData.h"
 
@@ -37,9 +37,9 @@ void ASBL1RebelFindingState::OnInsertion()
 {
     ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0;
     ASubquestItemManager::ms_pSingleton->ClearTokens();
-    TUnk80195958::ms_pSingleton->m_pUnk60->Show();
-    TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
-    TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(1);
+    AWorldStateView::ms_pSingleton->m_pUnk60->Show();
+    AWorldStateView::ms_pSingleton->m_pUnk60->UpdateCounter();
+    AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(1);
 
     T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
@@ -116,7 +116,7 @@ void ASBL1RebelFindingState::UpdateEndTimer(TFLOAT a_fDeltaTime)
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
         m_vecRebels.Clear();
-        TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(0);
+        AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(0);
         m_bUnk58 = TFALSE;
     }
 }

@@ -1,12 +1,12 @@
 // Unit 0x7F1E8A5C-0x7F1E8EDC: the invulnerability pickup's ripples,
-// TUnk7F1E8A5C (include/game/TUnk7F1E8A5C.h).
+// AInvulnerabilityRipples (include/game/AInvulnerabilityRipples.h).
 
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 #include "toshi/TMatrix44.h"
-#include "game/TUnk7F1E8A5C.h"
+#include "game/AInvulnerabilityRipples.h"
 #include "game/AModelManager.h"
 
 // The model manager (AApplication+0x40).
@@ -14,12 +14,12 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 // Left out by the original linker: only its "" (before the model's name)
 // is left.
-TSTRIPPED const TCHAR *TUnk7F1E8A5C_UnkStripped()
+TSTRIPPED const TCHAR *AInvulnerabilityRipples_UnkStripped()
 {
     return "";
 }
 
-TUnk7F1E8A5C::TUnk7F1E8A5C()
+AInvulnerabilityRipples::AInvulnerabilityRipples()
     : m_oAlpha(0.0f, 15.0f)
     , m_oScale(0.6f, 4.74f)
     , m_iUnk6C(0)
@@ -38,7 +38,7 @@ TUnk7F1E8A5C::TUnk7F1E8A5C()
     m_oScale.AddKey(-6.48f, 2.34f);
 }
 
-TUnk7F1E8A5C::~TUnk7F1E8A5C()
+AInvulnerabilityRipples::~AInvulnerabilityRipples()
 {
     AModelInstance *pModel = m_oModel;
     if (pModel) {
@@ -47,7 +47,7 @@ TUnk7F1E8A5C::~TUnk7F1E8A5C()
     }
 }
 
-void TUnk7F1E8A5C::Start(const TVector4 &a_rPosition)
+void AInvulnerabilityRipples::Start(const TVector4 &a_rPosition)
 {
     m_iUnk6C = 1;
     m_oModel->SetPosition(a_rPosition);
@@ -58,7 +58,7 @@ void TUnk7F1E8A5C::Start(const TVector4 &a_rPosition)
     m_oScale.Reset();
 }
 
-void TUnk7F1E8A5C::Update(TFLOAT a_fDeltaTime)
+void AInvulnerabilityRipples::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 1) {
         AKeyframedSpeed *pAlpha = &m_oAlpha;
@@ -79,7 +79,7 @@ void TUnk7F1E8A5C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E8A5C::Stop()
+void AInvulnerabilityRipples::Stop()
 {
     m_iUnk6C = 0;
     m_oModel->SetVisible(0);

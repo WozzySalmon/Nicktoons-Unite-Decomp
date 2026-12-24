@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -64,7 +64,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
       m_iUnkCC(0), m_pPlayer(a_pPlayer), m_iUnkD4(4)
 {
     TUnk8019565C38 *pBlock = AHudData::ms_pSingleton->m_pUnk38;
-    m_pFont = TUnk801956C0::ms_pUnk801956C4;
+    m_pFont = AMenuFont::ms_pUnk801956C4;
     UpdateCount(a_pPlayer);
     Unk7F0124B0(m_awszUnkD8, 0x20, 0x5D, PPropertyValue(m_iUnkCC));
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);

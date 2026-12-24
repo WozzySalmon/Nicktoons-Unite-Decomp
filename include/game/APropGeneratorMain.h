@@ -5,7 +5,7 @@
 #include "game/AModelInstance.h"
 #include "game/AEntityParams.h"
 #include "toshi/TString8.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 #include "toshi/T2Array.h"
 
@@ -13,7 +13,7 @@ class ADamageBarrier;
 class AIceCube;
 class APlayerEntity;
 class APropInteractable;
-class TUnk7F0699C0;
+class AEntityParam;
 class AParticleSystemGeneric;
 
 // The generator prop (0x260 bytes, 16-aligned). It holds four target entities
@@ -82,9 +82,9 @@ public:
     TFLOAT m_fTimer1F0;                    // 0x1F0
     TFLOAT m_fTimer1F4;                    // 0x1F4
     TINT m_iIndex1F8;                      // 0x1F8
-    TUnk7F1F6E64 m_oValue1FC;              // 0x1FC
-    TUnk7F1F6E64 m_oValue210;              // 0x210
-    TUnk7F1F6E64 m_oValue224;              // 0x224
+    ALinearPair m_oValue1FC;              // 0x1FC
+    ALinearPair m_oValue210;              // 0x210
+    ALinearPair m_oValue224;              // 0x224
     TFLOAT m_fUnk238;                      // 0x238: charge angle
     TFLOAT m_fUnk23C;                      // 0x23C
     TFLOAT m_fUnk240;                      // 0x240

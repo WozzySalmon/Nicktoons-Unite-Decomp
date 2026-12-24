@@ -4,7 +4,7 @@
 
 #include <new>
 #include "game/AShieldDanny.h"
-#include "game/TUnk7F1F0CBC.h"
+#include "game/AShieldImpactEffect.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 // The original unit has the two inline TRenderName strings from this header.
@@ -29,7 +29,7 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
     AShieldEffect **pp = m_apUnk150;
     AShieldEffect **ppEnd = pp + 2;
     do {
-        *pp = new TUnk7F1F0CBC(1.0f);
+        *pp = new AShieldImpactEffect(1.0f);
         pp++;
     } while ((TINT)pp <= (TINT)ppEnd);
 

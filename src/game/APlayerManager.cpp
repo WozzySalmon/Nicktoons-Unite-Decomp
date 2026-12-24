@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
-#include "game/TUnk80195918.h"
+#include "game/ALevelWorldView.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F1C27E4.h"
@@ -38,7 +38,7 @@ APlayerManager::APlayerManager()
     , m_vecUnk2F0(TVector4::VEC_ZERO)
     , m_aColours(0, 4)
 {
-    TUnk8019565C00 *pHud = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pHud = AHudData::ms_pSingleton->m_pUnk00;
     m_aColours.SetNumElements(4);
     m_aColours[0] = Unk7F211480Colour(pHud->m_aafPlayerColours[0][0], pHud->m_aafPlayerColours[0][1],
                                       pHud->m_aafPlayerColours[0][2], 1.0f);

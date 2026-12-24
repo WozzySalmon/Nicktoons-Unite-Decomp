@@ -8,10 +8,10 @@
 #include "game/TUnk7F19D954.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACharCollisionHits.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk80195D48.h"
+#include "game/AGlowManagerView.h"
 #include "game/AFollowerEffectManager.h"
 #include "game/AHudElement.h"
 #include "toshi/TKernelInterface.h"
@@ -21,7 +21,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AHudElementManager.h"
 #include "game/APowerupData.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TUtil.h"
 #include "game/APropTramp.h"
@@ -49,7 +49,7 @@
 #include "game/ACameraController.h"
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk8004FF50Deleter.h"
+#include "game/AGroundSearchFunctorBase.h"
 
 void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale);
 
@@ -131,7 +131,7 @@ public:
 //
 // Vtable lbl_800543D8: slot 1 accepts the polygons whose normal points
 // down less than lbl_801981D0, slot 6 keeps the group hit.
-class TUnk800543D8 : public TUnk7F1808E0Base {
+class TUnk800543D8 : public ACollisionFunctor {
 public:
     virtual ~TUnk800543D8() {}
     virtual void HitGroup(const TPString8 &a_rName) { m_strGroup = a_rName; }
@@ -151,7 +151,7 @@ public:
 };
 
 // Vtable lbl_80054388: only collects the hits.
-class TUnk80054388 : public TUnk7F1808E0Base {
+class TUnk80054388 : public ACollisionFunctor {
 public:
     virtual ~TUnk80054388() {}
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit)
@@ -259,7 +259,7 @@ inline void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, T
 
 // Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
 // 10), slot 6 the group.
-class TUnk80054338 : public TUnk7F1808E0Base {
+class TUnk80054338 : public ACollisionFunctor {
 public:
     virtual ~TUnk80054338() {}
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
@@ -288,7 +288,7 @@ void ACharCollisionHits::AddHit(ACollisionObject *a_pHit, const TVector4 &a_rcNo
             if (m_aRecords[i].m_pHit == a_pHit)
                 return;
         }
-        TUnkRecord oRecord = { a_pHit, a_rcNormal, a_rcGroup };
+        ACharCollisionHit oRecord = { a_pHit, a_rcNormal, a_rcGroup };
         Add(oRecord);
     }
 }
@@ -377,7 +377,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
 void ACharCollisionHits::Clear()
 {
     for (TINT i = 0; i < m_iCount; i++) {
-        TUnkRecord oEmpty;
+        ACharCollisionHit oEmpty;
         m_aRecords[i] = oEmpty;
     }
     m_iCount = 0;
@@ -387,7 +387,7 @@ TINT ACharCollisionHits::GetCount() { return m_iCount; }
 
 TINT ACharCollisionHits::GetCapacity() { return 5; }
 
-void ACharCollisionHits::Add(const TUnkRecord &a_rcRecord)
+void ACharCollisionHits::Add(const ACharCollisionHit &a_rcRecord)
 {
     m_aRecords[m_iCount] = a_rcRecord;
     m_iCount++;

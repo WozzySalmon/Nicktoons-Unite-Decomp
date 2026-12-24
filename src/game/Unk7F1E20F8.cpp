@@ -1,15 +1,15 @@
-// Unit 0x7F1E20F8-0x7F1E2298: TUnk7F1E20F8 (include/game/TUnk7F1E20F8.h), a
+// Unit 0x7F1E20F8-0x7F1E2298: AWanderingValue (include/game/AWanderingValue.h), a
 // random-walk value.
 #include <new>
-#include "game/TUnk7F1E20F8.h"
+#include "game/AWanderingValue.h"
 #include "game/ARandom.h"
 
-TUnk7F1E20F8::TUnk7F1E20F8(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
+AWanderingValue::AWanderingValue(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
 {
     Init(a_fLimit, a_fMaxSpeed, a_fStep, a_fRate);
 }
 
-void TUnk7F1E20F8::Init(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
+void AWanderingValue::Init(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
 {
     m_fUnk00 = a_fLimit;
     m_fUnk04 = a_fMaxSpeed;
@@ -18,14 +18,14 @@ void TUnk7F1E20F8::Init(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFL
     Reset();
 }
 
-void TUnk7F1E20F8::Reset()
+void AWanderingValue::Reset()
 {
     m_fUnk18 = 0.0f;
     m_fUnk10 = 0.0f;
     m_fUnk14 = 0.0f;
 }
 
-void TUnk7F1E20F8::Update(TFLOAT a_fDeltaTime)
+void AWanderingValue::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk18 += a_fDeltaTime;
     while (m_fUnk0C < m_fUnk18) {

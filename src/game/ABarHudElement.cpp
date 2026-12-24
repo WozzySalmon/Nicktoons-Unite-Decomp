@@ -162,7 +162,7 @@ void ABarHudElement::OnDetach()
 
 TBOOL ABarHudElement::Show()
 {
-    TUnk801956D8_4 *pUnk = TUnk801956D8::ms_pSingleton->m_pUnk4;
+    AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
     m_oListener.Connect(&pUnk->m_oUnkC0, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -183,7 +183,7 @@ TBOOL ABarHudElement::Draw(void *a_pOwner, TINT *a_pData)
 {
     if (*a_pData != 0)
         return TTRUE;
-    TGUIDisplayContext *pContext = ((TUnk801956D8 *)a_pOwner)->m_pUnkCC;
+    TGUIDisplayContext *pContext = ((AGUISystemView *)a_pOwner)->m_pUnkCC;
     if (m_iUnk20 == 1 && m_iUnkA8 == 1)
         UpdateFlash();
     if (m_iUnk9C == 1)

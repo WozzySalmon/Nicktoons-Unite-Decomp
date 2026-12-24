@@ -2,7 +2,7 @@
 #define GAME_APICKUPMEGA_H
 
 #include "game/APickupSphere.h"
-#include "game/TUnk7F14746C.h"
+#include "game/ABoneGlow.h"
 #include "game/AAnimatableObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
@@ -44,7 +44,7 @@ public:
     // then lwz 0x3C): a pointer, not an embedded object.
     AAnimatableObject *m_pUnk240;    // 0x240
     ANamedAnimation *m_pUnk244; // 0x244: its named animation
-    TUnk7F14746C m_aUnk248[7]; // 0x248..0x2D3
+    ABoneGlow m_aUnk248[7]; // 0x248..0x2D3
     TFLOAT m_fUnk2D4;          // 0x2D4
     TUINT8 m_aUnk2D8[8];       // 0x2D8..0x2DF
 };

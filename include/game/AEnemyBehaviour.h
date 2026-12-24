@@ -7,18 +7,18 @@ class AEnemy;
 #include "toshi/T2Array.h"
 #include "game/ANTCharEntity.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 
 // The line-of-sight collision callback (vtable lbl_8005D1E8, 4 bytes; like
 // OpenToshi's AEnemyLOSCollisionFunctor). Slot 7 ignores the hits on world
 // entities that aren't characters unless their flags have 0x10.
-class TUnk8005D1E8 : public TUnk7F1808E0Base {
+class AEnemyLOSCollisionFunctor : public ACollisionFunctor {
 public:
     virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
-    virtual ~TUnk8005D1E8() {}
+    virtual ~AEnemyLOSCollisionFunctor() {}
 };
 
-inline TBOOL TUnk8005D1E8::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+inline TBOOL AEnemyLOSCollisionFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
@@ -54,7 +54,7 @@ class AEnemyBehaviour : public AAIBehaviour {
     TDECLARE_CLASS();
     // The line-of-sight callback InitialiseClass makes (a common symbol in
     // .sbss, no initialiser).
-    static TUnk8005D1E8 *ms_pLOSCallback;
+    static AEnemyLOSCollisionFunctor *ms_pLOSCallback;
 
 public:
     AEnemyBehaviour();

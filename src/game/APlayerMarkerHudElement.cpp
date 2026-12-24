@@ -43,7 +43,7 @@ APlayerMarkerHudElement::~APlayerMarkerHudElement()
 
 TBOOL APlayerMarkerHudElement::OnAttach()
 {
-    m_pUnk58 = TUnk801956CC::ms_pSingleton;
+    m_pUnk58 = ALargeFont::ms_pSingleton;
     m_pElement28 = new AGUIFadingText();
     m_pElement28->SetUpText((TINT)m_pUnk58, (const TWCHAR *)L"", 0.0f);
     m_pElement28->SetAttachment(0, 4);
@@ -57,7 +57,7 @@ TBOOL APlayerMarkerHudElement::OnAttach()
     m_pElement48 = new AGUIPicture();
     m_pElement44->SetEnabled(TTRUE);
     m_pElement48->SetEnabled(TTRUE);
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     m_pElement44->RemoveFromParent();
     m_pElement44->SetAttachment(0, 0);
     m_pElement48->RemoveFromParent();
@@ -209,7 +209,7 @@ AHudPair APlayerMarkerHudElement::GetHeadScreenPosition()
         ShowText(0);
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / pMode->m_iWidth;
     TFLOAT fScaleY = fHeight / pMode->m_iHeight;
     vScreen.x *= fScaleX;
@@ -315,7 +315,7 @@ void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)
 
 TBOOL APlayerMarkerHudElement::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     TINT iValue = *a_pValue;
@@ -336,7 +336,7 @@ TBOOL APlayerMarkerHudElement::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)
 
 TBOOL APlayerMarkerHudElement::ClampToScreenY(TINT *a_pValue, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     TINT iHeight = (TINT)f1;

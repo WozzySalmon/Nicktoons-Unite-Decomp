@@ -10,10 +10,10 @@
 class AOscillatingValue {
 public:
     AOscillatingValue(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
-    // The setter TUnk7F1E6CA0 also has (the same function, fn_7F1E6CB4).
-    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Init__12TUnk7F1E6CA0fff");
+    // The setter AGlowController also has (the same function, fn_7F1E6CB4).
+    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Init__15AGlowControllerfff");
     void StartAtMaximum();
-    void Update(TFLOAT a_fDelta) __asm__("Update__12TUnk7F1E6CA0f");
+    void Update(TFLOAT a_fDelta) __asm__("Update__15AGlowControllerf");
     // Sets a mode (0 or 1) and the current value read through m_fUnk8.
     void StartAt(TINT a_iMode, TFLOAT a_fValue);
     // The current value (an inline read: the charged freeze ray keeps the

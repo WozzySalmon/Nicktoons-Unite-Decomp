@@ -1,4 +1,4 @@
-// Unit 0x7F1DDAA8-0x7F1DE9D0: TUnk7F1DDAA8Aim, an aiming effect (include/game/AShadowManager.h).
+// Unit 0x7F1DDAA8-0x7F1DE9D0: AShrinkAimEffect, an aiming effect (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -52,14 +52,14 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1DDAA8Aim::TUnk7F1DDAA8Aim()
+AShrinkAimEffect::AShrinkAimEffect()
     : m_pTarget(TNULL)
 {
     m_iUnk6C = 0;
     m_fUnk70 = -1.0f;
 }
 
-void TUnk7F1DDAA8Aim::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+void AShrinkAimEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                                   TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
@@ -77,7 +77,7 @@ void TUnk7F1DDAA8Aim::Create(const TString8 &a_rName1, const TString8 &a_rName2,
     }
 }
 
-TUnk7F1DDAA8Aim::~TUnk7F1DDAA8Aim()
+AShrinkAimEffect::~AShrinkAimEffect()
 {
     for (TINT i = 0; i < 3; i++) {
         for (TINT j = 0; j < 2; j++) {
@@ -90,7 +90,7 @@ TUnk7F1DDAA8Aim::~TUnk7F1DDAA8Aim()
     }
 }
 
-void TUnk7F1DDAA8Aim::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
+void AShrinkAimEffect::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
 {
     m_pTarget = a_pTarget;
     m_fUnk70 = 0.25f;
@@ -123,7 +123,7 @@ void TUnk7F1DDAA8Aim::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
     }
 }
 
-void TUnk7F1DDAA8Aim::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
+void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 0)
         return;
@@ -197,7 +197,7 @@ void TUnk7F1DDAA8Aim::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DDAA8Weights[2] = {0.5f, 1.0f};
 
-void TUnk7F1DDAA8Aim::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
+void AShrinkAimEffect::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 {
     TVector4 vTarget = m_pTarget->m_vTranslation;
     TFLOAT fHeight = a_rPos.y;
@@ -216,7 +216,7 @@ void TUnk7F1DDAA8Aim::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
         TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
         TVector4 vPosition;
         vPosition.Lerp4(a_rPos, vTarget, (TFLOAT)i / (TFLOAT)m_iCount);
-        TUnk7F1F6E64 *pValue = m_aoValues;
+        ALinearPair *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
@@ -227,7 +227,7 @@ void TUnk7F1DDAA8Aim::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1DDAA8Aim::UpdateBillboards()
+void AShrinkAimEffect::UpdateBillboards()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         for (TINT j = 0; j < 2; j++)

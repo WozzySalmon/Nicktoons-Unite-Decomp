@@ -2,7 +2,7 @@
 #define GAME_ASHIELDDOOMSDAY_H
 
 #include "game/AShield.h"
-#include "game/TUnk7F1F31EC.h"
+#include "game/ADoomsdayShieldEffect.h"
 
 // The Vlad shield: AShield with three small shield-impact effects at 0x150.
 // Its main vtable is lbl_8009EAF0 and its TObject vtable lbl_8009EDB0.

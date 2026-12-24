@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TRef.h"
 #include "game/AParticleBurst.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 
 class TVector4;
 class AModelInstance;
@@ -42,7 +42,7 @@ public:
     TUINT8 m_aUnk0C[0x4];            // 0x0C
     AParticleBurst m_oBurst;           // 0x10..0x63
     TUINT8 m_aUnk64[0xC];            // 0x64
-    TUnk7F1F6E64 m_aScales[2];       // 0x70: the two models' scales
+    ALinearPair m_aScales[2];       // 0x70: the two models' scales
     TRef<AModelInstance> m_pModel1;  // 0x98
     TRef<AModelInstance> m_pModel2;  // 0x9C
 };

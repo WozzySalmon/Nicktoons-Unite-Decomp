@@ -4,13 +4,13 @@
 
 #include <new>
 #include "game/AGameState.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AGUIGameHudChange.h"
 
 // The HUD parameters (a class of its own here: it has its own source file
 // and no TClass). OpenBarnyard's AGameState::HUDParams has ten words, this
 // one nine. The constructor clears all nine.
-TUnk7F034AE8::TUnk7F034AE8()
+AHUDParams::AHUDParams()
 {
     m_uiFlags = 0;
     for (TINT i = 0; i < 4; i++) {
@@ -19,20 +19,20 @@ TUnk7F034AE8::TUnk7F034AE8()
     }
 }
 
-TUnk7F034AE8::~TUnk7F034AE8()
+AHUDParams::~AHUDParams()
 {
 }
 
-void TUnk7F034AE8::Apply()
+void AHUDParams::Apply()
 {
-    TUnk801956D8::ms_pSingleton->ApplyHUDParams();
+    AGUISystemView::ms_pSingleton->ApplyHUDParams();
 }
 
-void TUnk7F034AE8::Remove()
+void AHUDParams::Remove()
 {
 }
 
-void TUnk7F034AE8::SetFlags(TUINT32 a_uiFlags)
+void AHUDParams::SetFlags(TUINT32 a_uiFlags)
 {
     if (m_uiFlags != a_uiFlags)
         m_uiFlags = a_uiFlags;

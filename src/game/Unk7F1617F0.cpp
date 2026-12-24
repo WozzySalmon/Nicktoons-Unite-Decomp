@@ -1,8 +1,8 @@
 // Unit 0x7F1617F0-0x7F1684F4: APropInteractable. It also emits the inline
-// destructor and vtables of its abstract base, TUnk7F168064.
-#pragma implementation "TUnk7F168064.h"
-#pragma implementation "TUnk7F168320.h"
-#pragma implementation "TUnk7F0A7C68.h"
+// destructor and vtables of its abstract base, ACarryableProp.
+#pragma implementation "ACarryableProp.h"
+#pragma implementation "AThrownPropFunctor.h"
+#pragma implementation "ASnapToCallback.h"
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
@@ -18,9 +18,9 @@
 #include "game/APropSnapTo.h"
 #include "game/APickup2.h"
 #include "game/ARewardPickups.h"
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AExplosionManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEntityParams.h"
 #include "game/AModelManager.h"
@@ -28,7 +28,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/AProjectileManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk7F1FE320.h"
+#include "game/ASpawnRingManager.h"
 #include "game/AEntityHash.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8Static.h"
@@ -111,18 +111,18 @@ static TPString8Static s_strEntityInstance111("NToons Entity Instance111");
 
 // Entity-hash callback used by the interactable's searches (UpdatePhysics,
 // Unk96). Its vtable is lbl_80088438 (slot 1 is fn_7F168248, Unk1).
-// The other callback, TUnk7F168320 (include/game/TUnk7F168320.h, vtable
+// The other callback, AThrownPropFunctor (include/game/AThrownPropFunctor.h, vtable
 // lbl_800883E8), filters the sweep tests.
-class TUnk7F168248 : public AEntityHashCallback {
+class ASplashDamageCallback : public AEntityHashCallback {
 public:
-    TUnk7F168248(ANTWorldEntity *a_pEntity) : m_pEntity4(a_pEntity) {}
+    ASplashDamageCallback(ANTWorldEntity *a_pEntity) : m_pEntity4(a_pEntity) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity4; // 0x4
 };
 
 // The functions below are inline members in the original: GCC emits them
-// after the static initialiser, in the order it reads them (TUnk7F168320's
+// after the static initialiser, in the order it reads them (AThrownPropFunctor's
 // destructor, in its header, comes after them).
 inline TBOOL APropInteractable::CanBeThrown()
 {
@@ -151,7 +151,7 @@ inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_
 
 inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
-inline TUnk7F1610D0 *APropInteractable::GetHitListener() { return (TUnk7F1610D0 *)m_iUnk2D8; }
+inline APropHitListener *APropInteractable::GetHitListener() { return (APropHitListener *)m_iUnk2D8; }
 
 inline TINT APropInteractable::CanBeFrozen()
 {
@@ -182,7 +182,7 @@ inline TINT APropInteractable::IsVisible()
 inline TFLOAT APropInteractable::GetEyeHeight() { return GetHalfSize()->y * 0.5f; }
 
 // Accepts the other interactable and breakable props.
-inline TBOOL TUnk7F168248::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL ASplashDamageCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pEntity4 != a_pEntity) {
         if (a_pEntity->IsA(&APropInteractable::ms_oClass) ||
@@ -194,16 +194,16 @@ inline TBOOL TUnk7F168248::Accept(ANTWorldEntity *a_pEntity)
     return TFALSE;
 }
 
-// After TUnk7F168248: the original writes these classes' vtables first (the
-// last class defined comes first: TUnk7F0A7C68, TUnk7F168320, TUnk7F168248).
-#include "game/TUnk7F168320.h"
-#include "game/TUnk7F0A7C68.h"
+// After ASplashDamageCallback: the original writes these classes' vtables first (the
+// last class defined comes first: ASnapToCallback, AThrownPropFunctor, ASplashDamageCallback).
+#include "game/AThrownPropFunctor.h"
+#include "game/ASnapToCallback.h"
 
 // The entity whose TObject part (at 0x18) a slot-33 event names.
 static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntity *)((TUINT8 *)a_pUnk - 0x18); }
 
 APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
-    : TUnk7F168064(),
+    : ACarryableProp(),
       m_vUnk170(TVector4::VEC_ZERO),
       m_fUnk180(1.0f),
       m_pUnk184(TNULL),
@@ -384,7 +384,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_iUnk2B4, "CauseDamageOnTouch");
     // One property pointer for the five lists below (the original keeps it
     // in one register throughout).
-    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("CanTriggerOnTouch");
+    AEntityParam *pProperty = a_pProperties->FindParam("CanTriggerOnTouch");
     if (pProperty) {
         if (pProperty->m_iUnk08 == 7) {
             const char **pNames = pProperty->m_pUnk10;
@@ -453,7 +453,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
         m_pFilter1F4->SetVisible(0);
         ACollisionModelSet *pSet = m_pFilter1F4->m_pUnk18->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pFilter1F8->m_pList = pList;
         TFLOAT fScale;
         if (a_pProperties->GetFloat(fScale, "ShrinkScale") == TTRUE && fScale > 0.0f) {
@@ -499,7 +499,7 @@ void APropInteractable::RespawnProp()
 {
     SetVisible(1);
     SetPosition(m_vUnk190);
-    TUnk7F1FE320::ms_pSingleton->Spawn(this);
+    ASpawnRingManager::ms_pSingleton->Spawn(this);
     m_iUnk1A0 = 0;
     m_oFlags1D0.Set(29, TFALSE);
     SetHeldLook(0);
@@ -643,7 +643,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
 
 void APropInteractable::ApplySplashDamage()
 {
-    TUnk7F168248 oCallback(this);
+    ASplashDamageCallback oCallback(this);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, m_fUnk1B8, &uiCount,
                                                                           &oCallback, 1, 0x1F4, 0);
@@ -688,7 +688,7 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
     TVector4 vDir = m_vUnk170 * a_fDeltaTime;
     TFLOAT fDistance = vDir.Magnitude();
     vDir.Divide(fDistance);
-    TUnk7F168320 oCallback(this);
+    AThrownPropFunctor oCallback(this);
     if (m_oFlags1D0.IsBitSet(27))
         oCallback.m_pUnk8 = m_pUnk184;
     TINT iOut;
@@ -715,7 +715,7 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
             if (m_oFlags1D0.IsBitSet(25))
                 HandleMessage(static_cast<TObject *>(this), 0x6E, TNULL);
             if (m_oFlags1D0.IsBitSet(24)) {
-                TUnk7F168248 oFinder(this);
+                ASplashDamageCallback oFinder(this);
                 TUINT32 uiCount = 0;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.0f, &uiCount,
                                                                                       &oFinder, 1, 0x1F4, 0);
@@ -1105,7 +1105,7 @@ void APropInteractable::SetHeldLook(TINT a_iUnk)
         m_iUnk24 = 0x50;
     } else {
         m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-        m_iUnk24 = TUnk80197CFC::ms_iFlags & ~0x10;
+        m_iUnk24 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }
 
@@ -1356,7 +1356,7 @@ void APropInteractable::StartBreakEffects()
             break;
         case 8:
             {
-                TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+                AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
                 pEffects->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                     TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
                     TVector4(0.992157f, 0.55686f, 0.298039f, 1.0f), 1, 0.75f);
@@ -1555,7 +1555,7 @@ void APropInteractable::OnIceCubeBroken()
 
 ANTWorldEntity *APropInteractable::FindSnapTo()
 {
-    TUnk7F0A7C68 oFilter;
+    ASnapToCallback oFilter;
     TUINT32 uiCount;
     AEntityHashResult *pResults =
         AEntityHash::ms_pSingleton->FindNearEntity(this, &uiCount, &oFilter, 1, 0x1F4);
@@ -1606,7 +1606,7 @@ TFLOAT APropInteractable::GetMarkerHeight()
 }
 
 // The collision callback's slot 7: a_pEntity is the collision object hit.
-inline TBOOL TUnk7F168320::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+inline TBOOL AThrownPropFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     if (pHit->m_pUnk34 == m_pUnk8) {
@@ -1618,7 +1618,7 @@ inline TBOOL TUnk7F168320::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 
 // The collision callback's slot 5: tells the entity that owns the object hit
 // that the prop touched it.
-inline TBOOL TUnk7F168320::HitNonSolidObject(ACollisionObject *a_pHit)
+inline TBOOL AThrownPropFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
         TVector4 vZero = TVector4::VEC_ZERO;

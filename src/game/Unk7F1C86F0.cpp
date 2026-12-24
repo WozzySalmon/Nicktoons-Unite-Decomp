@@ -1,10 +1,10 @@
-// Unit 0x7F1C86F0-0x7F1C8B04: ADropOutScreen (include/game/TUnk7F1C84DC.h), a
+// Unit 0x7F1C86F0-0x7F1C8B04: ADropOutScreen (include/game/AInGameTwoEntryScreen.h), a
 // screen of the in-game menu.
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AGUIMenu.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/AInGameOptionsScreen.h"
 #include "game/AApplication.h"
 #include "game/AFloatHudElement.h"
@@ -81,7 +81,7 @@ void ADropOutScreen::Update(TFLOAT a_fDeltaTime)
         }
         break;
     case 1: {
-        TUnk7F1CDE44 *pNext = new TUnk7F1CDE44(m_pState);
+        AInGamePauseScreen *pNext = new AInGamePauseScreen(m_pState);
         pNext->SetDevice(m_pDevice);
         SwitchTo(pNext);
         break;

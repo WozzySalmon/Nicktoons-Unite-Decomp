@@ -1,4 +1,4 @@
-// Unit 0x7F1DB0E0-0x7F1DB2C4: TUnk7F1DB0E0, the pulsing particle effect (include/game/AShadowManager.h).
+// Unit 0x7F1DB0E0-0x7F1DB2C4: APulsingTwinEffect, the pulsing particle effect (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -71,20 +71,20 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1DB0E0::TUnk7F1DB0E0(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod)
+APulsingTwinEffect::APulsingTwinEffect(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod)
     : ATwinEffect(a_fMin, a_fMax, a_rName)
 {
     m_fPeriod = a_fPeriod * 0.5f;
     m_fPhase = a_fPeriod * 0.25f;
 }
 
-void TUnk7F1DB0E0::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
+void APulsingTwinEffect::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
     ATwinEffect::Init(a_rPosition, a_rDirection, 0);
     m_fPhase = m_fPeriod * 0.5f;
 }
 
-void TUnk7F1DB0E0::Update(TFLOAT a_fDeltaTime)
+void APulsingTwinEffect::Update(TFLOAT a_fDeltaTime)
 {
     m_fPhase += a_fDeltaTime;
     while (2.0f * m_fPeriod <= m_fPhase) {

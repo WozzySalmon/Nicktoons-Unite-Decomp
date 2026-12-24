@@ -3,7 +3,7 @@
 class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 
 // Goddard as a boss enemy (0x500 bytes, 16-aligned). The schedule reaches
 // its ANTCharEntity part at 0x10 and calls StopBeam.
@@ -53,7 +53,7 @@ public:
     TINT m_iUnk418; // 0x418
     TUINT8 m_aUnk41C[0x4]; // 0x41C
     TVector4 m_vUnk420; // 0x420
-    TUnk80195D40 m_oUnk430; // 0x430..0x4CF
+    AShadowManagerView m_oUnk430; // 0x430..0x4CF
     TVector4 m_vUnk4D0; // 0x4D0
     TUINT8 m_aUnk4E0[0x10]; // 0x4E0..0x4EF
     ANTWorldEntityAnimated *m_pModel4F0; // 0x4F0

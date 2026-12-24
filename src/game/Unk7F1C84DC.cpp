@@ -1,19 +1,19 @@
-// Unit 0x7F1C84DC-0x7F1C86F0: TUnk7F1C84DC (include/game/TUnk7F1C84DC.h),
+// Unit 0x7F1C84DC-0x7F1C86F0: AInGameTwoEntryScreen (include/game/AInGameTwoEntryScreen.h),
 // the first of the in-game menu's screens before AInGameMainMenuState.
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AGUIMenu.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/AApplication.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F1C84DC::~TUnk7F1C84DC() {}
+AInGameTwoEntryScreen::~AInGameTwoEntryScreen() {}
 
-void TUnk7F1C84DC::Open()
+void AInGameTwoEntryScreen::Open()
 {
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956CC;
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0, -1, 1);
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))ResumeCallback, &m_pSelf, TNULL,
@@ -25,16 +25,16 @@ void TUnk7F1C84DC::Open()
     AInGameMenuScreen::Open();
 }
 
-void TUnk7F1C84DC::Close()
+void AInGameTwoEntryScreen::Close()
 {
 }
 
-TBOOL TUnk7F1C84DC::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AInGameTwoEntryScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F1C84DC::Update(TFLOAT a_fDeltaTime)
+void AInGameTwoEntryScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -45,16 +45,16 @@ void TUnk7F1C84DC::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1C84DC::OnActivate()
+void AInGameTwoEntryScreen::OnActivate()
 {
     g_oTheApp.SetUnk78(1);
 }
 
-void TUnk7F1C84DC::OnDeactivate()
+void AInGameTwoEntryScreen::OnDeactivate()
 {
 }
 
-void TUnk7F1C84DC::ResumeCallback(TUnk7F1C84DC **a_ppScreen)
+void AInGameTwoEntryScreen::ResumeCallback(AInGameTwoEntryScreen **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 0;
 }

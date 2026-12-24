@@ -6,7 +6,7 @@
 #include "game/AWorldMesh.h"
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderContext.h"
-#include "game/TUnk7F04E78C.h"
+#include "game/AWorldMeshData.h"
 
 // The GameCube/HAL world shader, its material and its mesh (the same three
 // classes as in OpenBarnyard's platform ports). The code is in
@@ -71,9 +71,9 @@ public:
     virtual TBOOL Render();
     virtual void OnDestroy();
 
-    TBOOL Create(TUnk7F04E78C *a_pUnk);
+    TBOOL Create(AWorldMeshData *a_pUnk);
 
-    TUnk7F04E78C *m_pUnk14; // 0x14
+    AWorldMeshData *m_pUnk14; // 0x14
     TUINT8 m_bUnk18; // 0x18
 };
 

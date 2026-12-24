@@ -154,7 +154,7 @@ public:
     TFLOAT m_fUnk3EC;         // 0x3EC
     // The trigger that spawned this enemy (AEnemyTrigger's slot 11).
     AEnemyTrigger *m_pUnk3F0; // 0x3F0
-    class TUnk7F0C4D80 *m_pUnk3F4; // 0x3F4: the hit animations
+    class AHitAnimations *m_pUnk3F4; // 0x3F4: the hit animations
     TFLOAT m_fUnk3F8;         // 0x3F8
     TINT m_iUnk3FC;           // 0x3FC
 };

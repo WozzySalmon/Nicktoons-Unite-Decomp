@@ -4,7 +4,7 @@
 #include "game/AGUIPictureEntry.h"
 #include "game/AGUIPicture.h"
 #include "game/T2GUITextBox.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AGUIMenuButton.h"
 #include "game/AGUIAnimatedPicture.h"
 
@@ -25,7 +25,7 @@ public:
     AGUISaveSlot();
     virtual ~AGUISaveSlot();
     // Sets the entry up from a save slot's record.
-    void Create(const struct TUnk7F1D7E78 *a_pRecord);
+    void Create(const struct AGUISaveSlotRecord *a_pRecord);
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void Highlight();
@@ -76,8 +76,8 @@ public:
 // entry fills two).
 // Its constructor's colour default is a guess: the set-up that fills two
 // records loads 255.0f there (see docs/unit_notes.md).
-struct TUnk7F2132F0Record {
-    TUnk7F2132F0Record()
+struct AGUISpinEntryRecord {
+    AGUISpinEntryRecord()
     {
         m_pSection = TNULL;
         m_uiUnk0C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
@@ -87,8 +87,8 @@ struct TUnk7F2132F0Record {
     }
 
     const T2GUITextureSection *m_pSection; // 0x00: a picture beside the texts (or none)
-    TUnk801956C0 *m_pFont;          // 0x04: the first text's font
-    TUnk801956C0 *m_pFont2;         // 0x08: the second text's
+    AMenuFont *m_pFont;          // 0x04: the first text's font
+    AMenuFont *m_pFont2;         // 0x08: the second text's
     TUINT32 m_uiUnk0C;              // 0x0C: the texts' colours
     TUINT32 m_uiUnk10;              // 0x10
     const TWCHAR *m_wszText;        // 0x14
@@ -116,7 +116,7 @@ public:
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
-    void Init(const TUnk7F2132F0Record *a_pRecord);
+    void Init(const AGUISpinEntryRecord *a_pRecord);
     // Turns the picture by its speed (huddata) times a_fDeltaTime.
     void UpdateSpin(TFLOAT a_fDeltaTime);
     // Stops the picture turning and puts it back upright.
@@ -139,7 +139,7 @@ public:
 // The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
 // fn_7F213EE8, constructor fn_7F213E64; AGUIMenu::AddSliderEntry makes one):
 // a label, a knob on a track, and the value as a percentage.
-struct TUnk7F213EE8Record;
+struct AGUIMenuSliderRecord;
 class AGUIMenuSlider : public AGUIPictureEntry {
 public:
     AGUIMenuSlider();
@@ -155,7 +155,7 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a record.
-    void Init(const TUnk7F213EE8Record *a_pRecord);
+    void Init(const AGUIMenuSliderRecord *a_pRecord);
     // Moves the value one step down (0) or up (1).
     void Step(TINT a_iDirection);
     // Puts the knob where a_fValue (0 to 1) is.
@@ -182,7 +182,7 @@ public:
     TFLOAT m_fUnk9C;           // 0x9C: the knob's left end
     TFLOAT m_fUnkA0;           // 0xA0: its right end
     TFLOAT m_fValue;           // 0xA4
-    TUnk801956C0 *m_pFont;     // 0xA8
+    AMenuFont *m_pFont;     // 0xA8
     TINT m_iUnkAC;             // 0xAC: the knob's colour when selected
     TINT m_iUnkB0;             // 0xB0: and when not
     TWCHAR *m_pUnkB4;          // 0xB4: the label (a copy)
@@ -208,12 +208,12 @@ public:
     virtual void SetEntryWidth(TFLOAT a_fWidth);
 
     // Sets the font and the text, and builds the frame and knobs.
-    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
+    void SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                  TFLOAT a_fScale, TFLOAT a_fScaleSelected);
     // Sets the colour and whether it is fixed (then it is not dimmed).
     void SetTextColour(TUINT32 a_uiColour, TINT a_iFixed);
 
-    TUnk801956C0 *m_pFont;            // 0x58
+    AMenuFont *m_pFont;            // 0x58
     T2GUIRectangle *m_apKnob[2];        // 0x5C
     T2GUITextBox m_oText;             // 0x64
     AGUIAnimatedPicture *m_pFrame;           // 0xC8

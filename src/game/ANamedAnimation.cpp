@@ -58,7 +58,7 @@ TBOOL ANamedAnimation::CreateNull()
     return TTRUE;
 }
 
-TBOOL ANamedAnimation::Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const ANamedAnimationSettings &a_rVec)
+TBOOL ANamedAnimation::Create(TPString8 *a_pString, TSkeletonView *a_pObj, const ANamedAnimationSettings &a_rVec)
 {
     TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
     m_oName = *a_pString;

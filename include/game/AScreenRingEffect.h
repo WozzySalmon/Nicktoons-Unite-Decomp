@@ -40,10 +40,10 @@ private:
 
 // The ring with a second effect at its start (0xC bytes). Address names; the
 // code is in src/game/Unk7F1F6318.cpp.
-class TUnk7F1F6318 {
+class ADoubleRingEffect {
 public:
-    TUnk7F1F6318();
-    ~TUnk7F1F6318();
+    ADoubleRingEffect();
+    ~ADoubleRingEffect();
 
     void Start(const TVector4 &a_rPosition);
     void Stop();

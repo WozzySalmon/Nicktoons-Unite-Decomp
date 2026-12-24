@@ -4,16 +4,16 @@
 // The "ParticleSystemType" effect (game/Unk7F21FFD0.cpp). The particle
 // manager (game/Unk7F21C73C.cpp) includes it too: both pool the inline
 // IsType's "ParticleSystemType" right after the header strings.
-#include "game/TUnkFxNodeE.h"
+#include "game/AParticleSettingsNode.h"
 #include "game/ASplashParticles.h"
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TString8.h"
 
 // The node of the "ParticleSystemType" effects (vtable lbl_800A56B8, 0x140
 // bytes).
-class TUnk7F220354 : public TUnkFxNodeE {
+class AGenericParticleSettings : public AParticleSettingsNode {
 public:
-    virtual ~TUnk7F220354() {}
+    virtual ~AGenericParticleSettings() {}
     virtual void V1(const PProperties *a_pProperties);
     virtual void V2(TUINT32 a_uiColour);
 
@@ -48,7 +48,7 @@ public:
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("ParticleSystemType") == 0; } // slot 15
     virtual AParticleSystemBase *Create() { return new AGenericParticles(); }          // slot 16
     virtual TINT GetType() { return 0x64; }                                // slot 17
-    virtual void *CreateSettings() { return new TUnk7F220354(); }                   // slot 18
+    virtual void *CreateSettings() { return new AGenericParticleSettings(); }                   // slot 18
     virtual void ApplySettings(void *a_pNode);         // slot 19
 
     AParticleSystemGeneric m_oSystem;      // 0x30

@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AInGameMessageScreen.h"
 #include "game/T2GUIRectangle.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 
 extern TCHAR lbl_800A5004[];
 
@@ -46,7 +46,7 @@ AInGameHintScreen::~AInGameHintScreen()
 void AInGameHintScreen::ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
 {
     if (m_pUnk138 && m_pUnk13C && m_pUnk140 && a_wszHint) {
-        TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
+        AMenuFont *pFont = AMenuFont::ms_pUnk801956CC;
         m_pUnk138->SetText(pFont, pFont->GetWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
         TFLOAT fWidth, fHeight;
         m_pUnk138->GetDimensions(fWidth, fHeight);

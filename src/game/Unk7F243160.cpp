@@ -13,10 +13,10 @@ extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call, a file's status, open a file by number, read it, and close it.
 TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CStat *a_pStat);
-TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CFile *a_pFile);
-TINT fn_80035400(TUnk7F24187CFile *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
-TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
+TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat);
+TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile);
+TINT fn_80035400(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
+TINT fn_80034D6C(CARDFileInfo *a_pFile);
 }
 
 // game/SaveLoad.cpp.
@@ -47,7 +47,7 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 0: {
-        TUnk7F24187CStat oStat;
+        CARDStat oStat;
         m_pSKU->m_iUnmountResult = fn_80035C40(0, m_pSKU->m_iUnk98, &oStat);
         if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 2;

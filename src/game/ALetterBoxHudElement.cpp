@@ -18,7 +18,7 @@ ALetterBoxHudElement::~ALetterBoxHudElement()
 
 TBOOL ALetterBoxHudElement::OnAttach()
 {
-    TUnk801956D8_4 *pUnk = TUnk801956D8::ms_pSingleton->m_pUnk4;
+    AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
     TINT iWidth = pUnk->m_iUnk6C;
     TINT iHeight = pUnk->m_iUnk6E;
     TINT iSize = (TINT)((TFLOAT)iWidth * m_fUnk50);
@@ -37,7 +37,7 @@ void ALetterBoxHudElement::OnDetach()
 
 TBOOL ALetterBoxHudElement::Show()
 {
-    TUnk801956D8_4 *pUnk = TUnk801956D8::ms_pSingleton->m_pUnk4;
+    AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
     m_oListener.Connect(&pUnk->m_oUnkC0, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -59,7 +59,7 @@ TBOOL ALetterBoxHudElement::Draw(void *a_pOwner, TINT *a_pData)
     if (*a_pData == 0)
     {
         TGUIColour oColour(0, 0, 0, 0xFF);
-        TGUIDisplayContext *pContext = ((TUnk801956D8 *)a_pOwner)->m_pUnkCC;
+        TGUIDisplayContext *pContext = ((AGUISystemView *)a_pOwner)->m_pUnkCC;
 
         Unk0(pContext, m_oUnk30, oColour);
         Unk0(pContext, m_oUnk40, oColour);

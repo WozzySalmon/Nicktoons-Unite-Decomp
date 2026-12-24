@@ -6,10 +6,10 @@
 #include "toshi/TMath.h"
 
 // The effect (constructor fn_7F2204E4, vtable lbl_800A57A8, 0x1C0 bytes).
-class TUnk7F2204E4 : public ASplashParticles {
+class AMilkParticles : public ASplashParticles {
 public:
-    TUnk7F2204E4();
-    virtual ~TUnk7F2204E4();
+    AMilkParticles();
+    virtual ~AMilkParticles();
 
     virtual void SetCapacity(TINT a_iCount);       // slot 5
     virtual void InitParticles();                          // slot 11
@@ -17,7 +17,7 @@ public:
     virtual TBOOL Update(TFLOAT a_fDelta);          // slot 13
     virtual void Render();                          // slot 14
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("milk_particles") == 0; } // slot 15
-    virtual AParticleSystemBase *Create() { return new TUnk7F2204E4(); }          // slot 16
+    virtual AParticleSystemBase *Create() { return new AMilkParticles(); }          // slot 16
     virtual TINT GetType() { return 10; }                                  // slot 17
 
     // Copies the view's four corner vectors and normalises them.
@@ -42,11 +42,11 @@ public:
     TUINT8 m_aUnk1B4[0xC];   // 0x1B4
 };
 
-TUnk7F2204E4::TUnk7F2204E4() : m_iUnk14C(0), m_iUnk150(0), m_fUnk1A0(-1.0f), m_oUnk1A4(4, 10) {}
+AMilkParticles::AMilkParticles() : m_iUnk14C(0), m_iUnk150(0), m_fUnk1A0(-1.0f), m_oUnk1A4(4, 10) {}
 
-TUnk7F2204E4::~TUnk7F2204E4() {}
+AMilkParticles::~AMilkParticles() {}
 
-void TUnk7F2204E4::InitParticles()
+void AMilkParticles::InitParticles()
 {
     m_iUnk150 = 0;
     m_usUnkCC = m_usCount = 0;
@@ -54,12 +54,12 @@ void TUnk7F2204E4::InitParticles()
     ASplashParticles::InitParticles();
 }
 
-void TUnk7F2204E4::Reset()
+void AMilkParticles::Reset()
 {
     ASplashParticles::Reset();
 }
 
-void TUnk7F2204E4::CopyViewCorners()
+void AMilkParticles::CopyViewCorners()
 {
     m_vUnk160 = g_pUnk7F221854View->m_aCorners[2];
     m_vUnk170 = g_pUnk7F221854View->m_aCorners[0];
@@ -71,7 +71,7 @@ void TUnk7F2204E4::CopyViewCorners()
     m_vUnk190.Normalise();
 }
 
-TVector4 TUnk7F2204E4::GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase)
+TVector4 AMilkParticles::GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase)
 {
     if (a_fTime > m_fUnk140)
         a_fTime = m_fUnk140;
@@ -86,7 +86,7 @@ TVector4 TUnk7F2204E4::GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis,
     return vResult;
 }
 
-void TUnk7F2204E4::SetCapacity(TINT a_iCount)
+void AMilkParticles::SetCapacity(TINT a_iCount)
 {
     if (!m_oUnk1A4.SetCount(a_iCount))
         m_usCount = m_oUnk1A4.GetCapacity();
@@ -97,7 +97,7 @@ void TUnk7F2204E4::SetCapacity(TINT a_iCount)
     m_usUnkCC = usCount;
 }
 
-TBOOL TUnk7F2204E4::Update(TFLOAT a_fDelta)
+TBOOL AMilkParticles::Update(TFLOAT a_fDelta)
 {
     TBOOL bResult = ASplashParticles::Update(a_fDelta);
     TINT iCount = m_usCount - m_iUnk150;
@@ -109,7 +109,7 @@ TBOOL TUnk7F2204E4::Update(TFLOAT a_fDelta)
 
 
 // APagedParticles::Unk15 with the corners moved along the curve.
-void TUnk7F2204E4::Render()
+void AMilkParticles::Render()
 {
     if (m_usUnk2 == 0)
         return;

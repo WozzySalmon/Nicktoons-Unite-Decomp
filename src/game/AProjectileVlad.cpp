@@ -230,7 +230,7 @@ void AProjectileVlad::Finish()
         delete m_pUnk4C;
         m_pUnk4C = TNULL;
         m_pUnk48->SetVisible(0);
-        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk48);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk48);
         m_pUnk48 = TNULL;
     }
     for (TINT i = 0; i < 2; ++i) {
@@ -275,7 +275,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     m_pUnk74 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801972BC, m_vUnk10, vDirection, TTRUE);
 
-    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&lbl_8019702C);
     if (pFound == TNULL)
         m_pUnk48 = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);

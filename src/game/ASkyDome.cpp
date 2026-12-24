@@ -15,8 +15,8 @@
 #include "game/AWorldMaterial.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F054400.h"
-#include "game/TUnk7F2A7624.h"
+#include "game/ASkinRenderData.h"
+#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -325,7 +325,7 @@ void ASkyDome::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const 
     TVertexPoolResourceInterface::LockBuffer &rVertex = oLock.VertexLock;
     TIndexPoolResourceInterface::LockBuffer &rIndex = oLock.IndexLock;
     TUINT8 **apStreams = rVertex.apStreams;
-    TUnk7F221854Index *pIndices = (TUnk7F221854Index *)rIndex.pBuffer;
+    AParticleQuadIndex *pIndices = (AParticleQuadIndex *)rIndex.pBuffer;
     TVector3 *pPositions = (TVector3 *)apStreams[0];
     TUINT32 *pColours = (TUINT32 *)apStreams[1];
     TVector2 *pUVs = (TVector2 *)apStreams[2];
@@ -479,7 +479,7 @@ void ASkyDome::SetSkyMaterial(TINT a_iMaterial)
     TVertexPoolResourceInterface::LockBuffer &rVertex = oLock.VertexLock;
     TIndexPoolResourceInterface::LockBuffer &rIndex = oLock.IndexLock;
     TUINT8 **apStreams = rVertex.apStreams;
-    TUnk7F221854Index *pIndices = (TUnk7F221854Index *)rIndex.pBuffer;
+    AParticleQuadIndex *pIndices = (AParticleQuadIndex *)rIndex.pBuffer;
     TVector3 *pPositions = (TVector3 *)apStreams[0];
     TUINT32 *pColours = (TUINT32 *)apStreams[1];
     TVector2 *pUVs = (TVector2 *)apStreams[2];

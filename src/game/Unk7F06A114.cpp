@@ -43,7 +43,7 @@
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F069A64.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TDebug.h"
@@ -57,7 +57,7 @@
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
-#define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
+#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
 extern const TFLOAT lbl_801984F0;
@@ -137,7 +137,7 @@ struct TUnk7F06A114PhaseNames {
 
 extern const TUnk7F06A114PhaseNames lbl_800504A0[2] __asm__("lbl_800504A0");
 
-ALevelWorld::ALevelWorld(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
+ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pUnk58(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
       m_uiNumRegions(0), m_pRegions(TNULL), m_iUnkD4(0), m_iUnk1E0(a_iUnk), m_iUnk20C(0),
       m_iUnk210(0), m_pLoader(TNULL)
@@ -199,7 +199,7 @@ void ALevelWorld::CreatePlayers()
         pDanny->SetPosition(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
     }
     APlayerManager::ms_pSingleton->SetPlayers(pJimmy, pTimmy, pBob, pDanny);
-    TUnk8019565C00 *pHud = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pHud = AHudData::ms_pSingleton->m_pUnk00;
     pJimmy->CreateMessageBox();
     pTimmy->CreateMessageBox();
     pDanny->CreateMessageBox();
@@ -309,7 +309,7 @@ void ALevelWorld::Update(TFLOAT a_fDeltaTime)
     ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
 }
 
-void ALevelWorld::RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
+void ALevelWorld::RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVector<TString8> *a_pNames)
 {
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
@@ -340,10 +340,10 @@ TBOOL ALevelWorld::LoadLevelInfo(const TString8 &a_rcFileName)
     }
     PProperties *pControlPoints = oProperties.GetPropertiesNamed(s_strCameraControlPoints.m_oString);
     pControlPoints->GetOptionalPropertyValue(m_uiNumCameras, s_strCameraCount.m_oString);
-    m_pCameras = new TUnk7F06A114Camera[m_uiNumCameras];
+    m_pCameras = new ALevelCamera[m_uiNumCameras];
     LoadCameras(pControlPoints->GetProperty(s_strCameras.m_oString)->GetProperties());
     pControlPoints->GetOptionalPropertyValue(m_uiNumRegions, s_strRegionCount.m_oString);
-    m_pRegions = new TUnk7F06A114Region[m_uiNumRegions];
+    m_pRegions = new ACameraRegion[m_uiNumRegions];
     LoadRegions(pControlPoints->GetProperty(s_strRegions.m_oString)->GetProperties());
     if (pReader != TNULL)
         delete pReader;
@@ -387,7 +387,7 @@ void ALevelWorld::LoadCameras(const PProperties *a_pCameras)
         else
             m_pCameras[i].m_iType = 1;
         if (pProperties->GetProperty(s_strMulticam.m_oString) != TNULL) {
-            TUnk7F06A114CameraBase *pChild = new TUnk7F06A114CameraBase();
+            ALevelCameraBase *pChild = new ALevelCameraBase();
             const PProperties *pChildProperties = pProperties->GetProperty(s_strMulticam.m_oString)->GetProperties();
             pChildProperties->GetOptionalPropertyValue(*(TQuaternion *)&pChild->m_vTarget, s_strTarget.m_oString);
             pChildProperties->GetOptionalPropertyValue(*(TQuaternion *)&pChild->m_vEye, s_strEye.m_oString);
@@ -458,7 +458,7 @@ void ALevelWorld::LoadRegions(const PProperties *a_pRegions)
 // parallel makes the cross products useless, so the test stops after the
 // six face axes (the boxes then overlap). The dot products go through
 // DotProduct3: its reference parameters keep &D in one saved register.
-TBOOL TUnk7F06A114Region::Overlaps(const TUnk7F06A114Region &a_rOther) const
+TBOOL ACameraRegion::Overlaps(const ACameraRegion &a_rOther) const
 {
     const TFLOAT fCutoff = 1.0f - lbl_801984F0;
     TBOOL bExistsParallelPair = TFALSE;
@@ -600,7 +600,7 @@ TBOOL TUnk7F06A114Region::Overlaps(const TUnk7F06A114Region &a_rOther) const
     return r <= r01;
 }
 
-TBOOL TUnk7F06A114Region::ContainsPoint(const TVector4 &a_rPoint) const
+TBOOL ACameraRegion::ContainsPoint(const TVector4 &a_rPoint) const
 {
     TVector4 vDelta = a_rPoint - m_vCenter;
     TINT i = 0;
@@ -885,7 +885,7 @@ TUnk7F06A114Phase *ALevelWorld::GetPhase(TINT a_iIndex)
     return &m_aPhases[a_iIndex];
 }
 
-TUnk7F06A114CameraBase *ALevelWorld::GetCamera(TINT a_iIndex, TINT a_iMode)
+ALevelCameraBase *ALevelWorld::GetCamera(TINT a_iIndex, TINT a_iMode)
 {
     if (a_iMode == 1 && m_pCameras[a_iIndex].m_pChild != TNULL)
         return m_pCameras[a_iIndex].m_pChild;
@@ -895,7 +895,7 @@ TUnk7F06A114CameraBase *ALevelWorld::GetCamera(TINT a_iIndex, TINT a_iMode)
 // The ptr list's size, which the world's destructor loops over (fn_7F06CDE4).
 template TINT T2DynamicVector<ATextureLibrary *>::Size() const;
 
-inline TUnk7F06A114Camera::~TUnk7F06A114Camera()
+inline ALevelCamera::~ALevelCamera()
 {
     delete m_pChild;
     m_pChild = TNULL;

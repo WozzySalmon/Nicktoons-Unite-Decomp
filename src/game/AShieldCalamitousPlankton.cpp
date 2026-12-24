@@ -8,7 +8,7 @@
 #include "game/AShieldCalamitousPlankton.h"
 #include "game/ACalamitous.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F1F4734.h"
+#include "game/ACrockerShieldEffect.h"
 #include "game/AShieldEffect.h"
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousPlankton, AShield, 0x10000, 1);
@@ -21,7 +21,7 @@ AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector
 {
     UpdateRadius();
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new TUnk7F1F4734();
+        m_apUnk150[i] = new ACrockerShieldEffect();
     m_vUnk180 = a_rcUnk;
     m_iUnk170 = -1;
 }

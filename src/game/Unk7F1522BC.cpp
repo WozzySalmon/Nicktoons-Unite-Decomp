@@ -9,7 +9,7 @@
 #include "game/APropTravelator.h"
 #include "game/ANTCharEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
@@ -41,7 +41,7 @@ APropTravelator::~APropTravelator()
 
 void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
 {
-    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("Direction");
+    AEntityParam *pProperty = a_pProperties->FindParam("Direction");
     if (pProperty != TNULL) {
         T2DynamicVector<TVector4> oPoints(&lbl_80197624, 2, 0);
         const TFLOAT *pData = (const TFLOAT *)pProperty->m_pUnk10;
@@ -110,8 +110,8 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
         }
     }
 
-    T2DynamicVector<TUnk7F153668Entry>::Iterator it = m_oEntries.Begin();
-    T2DynamicVector<TUnk7F153668Entry>::Iterator oEnd = m_oEntries.End();
+    T2DynamicVector<ATravelatorEntry>::Iterator it = m_oEntries.Begin();
+    T2DynamicVector<ATravelatorEntry>::Iterator oEnd = m_oEntries.End();
     while (it != oEnd) {
         it.Value().m_fUnk04 += a_fDeltaTime;
         it.Value().m_vecUnk10 = m_vecUnk120 * it.Value().m_fUnk04;
@@ -135,8 +135,8 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
     if (m_iUnk130 == 2)
         m_iUnk134 = 1;
 
-    T2DynamicVector<TUnk7F153668Entry>::Iterator it = m_oEntries.Begin();
-    T2DynamicVector<TUnk7F153668Entry>::Iterator oEnd = m_oEntries.End();
+    T2DynamicVector<ATravelatorEntry>::Iterator it = m_oEntries.Begin();
+    T2DynamicVector<ATravelatorEntry>::Iterator oEnd = m_oEntries.End();
     while (it != oEnd) {
         if (*a_rObject.GetClass() == *it.Value().m_pEntity->GetClass())
             return;
@@ -147,7 +147,7 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
         return;
 
     // The constructor already clears these two; the original sets them again.
-    TUnk7F153668Entry oEntry(static_cast<ANTWorldEntity *>(&a_rObject));
+    ATravelatorEntry oEntry(static_cast<ANTWorldEntity *>(&a_rObject));
     oEntry.m_vecUnk10 = TVector4::VEC_ZERO;
     oEntry.m_afUnk20[0] = 0.0f;
     if (oEntry.m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
@@ -182,7 +182,7 @@ void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
         TVector4 oPosition = m_oEntries.At(i).m_pEntity->m_vTranslation + m_oEntries.At(i).m_vecUnk10;
 
         if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-            TUnk7F074AB4 *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
+            AMotorComponentView *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vecUnk10 / m_oEntries.At(i).m_fUnk04;
             pMotor->Push(m_oEntries[i].m_vecUnk10, m_oEntries[i].m_fUnk04, -15.0f);
             if (m_oEntries.At(i).m_afUnk20[0] > 0.0f) {

@@ -11,8 +11,8 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
-#include "game/TUnk7F1F6E64.h"
-#include "game/TUnk7F1DF694.h"
+#include "game/ALinearPair.h"
+#include "game/AColourMarkers.h"
 
 class ANTWorldEntity;
 class TString8;
@@ -78,9 +78,9 @@ public:
 // One of the sixteen 0xA8-byte ring effects (four rows of four) of
 // AGlowManager (constructor fn_7F1DA5E4). It is free when its timer at 0x14
 // has run out.
-class TUnk7F1DA5E4 {
+class ARingEffect {
 public:
-    TUnk7F1DA5E4();
+    ARingEffect();
     TINT Update(TFLOAT a_fDeltaTime);
     void Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
     void Restart();
@@ -111,14 +111,14 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     void UpdateBillboards();
     APhaseGlow *FindFreeGlow();
-    TUnk7F1DA5E4 *FindFreeRing(TINT a_iRow);
+    ARingEffect *FindFreeRing(TINT a_iRow);
     APhaseGlow *FindGlow(TINT a_iKey);
-    TUnk7F1DA5E4 *FindRing(TINT a_iKey, TINT a_iRow);
+    ARingEffect *FindRing(TINT a_iKey, TINT a_iRow);
 
     AParticleEmitter *m_apUnk04[4]; // 0x4
     AParticleEmitter *m_pUnk14;   // 0x14
     APhaseGlow m_aGlows[6];     // 0x18
-    TUnk7F1DA5E4 m_aRings[4][4];  // 0x6F0
+    ARingEffect m_aRings[4][4];  // 0x6F0
 };
 
 // The base of the 0x24-byte particle effects (an emitter system and a second
@@ -150,10 +150,10 @@ public:
 };
 
 // A pulsing version (vtable lbl_8009AFB8): its size swings over a period.
-class TUnk7F1DB0E0 : public ATwinEffect {
+class APulsingTwinEffect : public ATwinEffect {
 public:
-    TUnk7F1DB0E0(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod);
-    virtual ~TUnk7F1DB0E0() {}
+    APulsingTwinEffect(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod);
+    virtual ~APulsingTwinEffect() {}
     // Not a virtual: the vtable lbl_8009AFB8 keeps the base's Init (fn_7F1DAD54).
     void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection);
     virtual void Update(TFLOAT a_fDeltaTime);
@@ -163,13 +163,13 @@ public:
 };
 
 // The 0xC0-byte beam effect (AGoddardISD embeds one at 0x430 and APlankton two;
-// include/game/TUnk80195D40.h describes the same object under another
+// include/game/AShadowManagerView.h describes the same object under another
 // name). Three rows of two models, two animated values, a
 // particle effect at 0x44 and two particle systems at 0x74 and 0x78.
-class TUnk7F1DC898Beam {
+class ABeamEffect {
 public:
-    TUnk7F1DC898Beam();
-    ~TUnk7F1DC898Beam();
+    ABeamEffect();
+    ~ABeamEffect();
     void Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     void Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd);
     void Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
@@ -185,7 +185,7 @@ public:
 
     void *m_pOwner;                      // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4
-    TUnk7F1F6E64 m_aoValues[2];          // 0x1C
+    ALinearPair m_aoValues[2];          // 0x1C
     ATwinEffect m_oEffect;              // 0x44
     TINT m_iCount;                       // 0x68: the rows in use
     TINT m_iUnk6C;                       // 0x6C
@@ -202,14 +202,14 @@ public:
     TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF
 };
 
-// One of the four slots of TUnk7F1DF694: an id (0 when free) and the particle.
+// One of the four slots of AColourMarkers: an id (0 when free) and the particle.
 // The aiming effect AWeaponShrinkGun keeps five of (include/game/TUnk7F1DDAA8.h
 // describes it by offsets): three rows of two models, two animated values, a
 // target at 0x40 and a particle effect at 0x44.
-class TUnk7F1DDAA8Aim {
+class AShrinkAimEffect {
 public:
-    TUnk7F1DDAA8Aim();
-    ~TUnk7F1DDAA8Aim();
+    AShrinkAimEffect();
+    ~AShrinkAimEffect();
     void Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     void Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget);
@@ -219,7 +219,7 @@ public:
     TBOOL IsAiming() const { return m_iUnk6C != 0; }
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
-    TUnk7F1F6E64 m_aoValues[2];            // 0x18
+    ALinearPair m_aoValues[2];            // 0x18
     ANTWorldEntity *m_pTarget;             // 0x40
     ATwinEffect m_oEffect;                // 0x44
     TINT m_iCount;                         // 0x68
@@ -233,10 +233,10 @@ public:
 
 // The effect of the same shape with its particle effect at 0x50 (constructor
 // fn_7F1DE9D0).
-class TUnk7F1DE9D0 {
+class ALineEffect {
 public:
-    TUnk7F1DE9D0();
-    ~TUnk7F1DE9D0();
+    ALineEffect();
+    ~ALineEffect();
     void Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     void Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd);
@@ -245,7 +245,7 @@ public:
     void StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
-    TUnk7F1F6E64 m_aoValues[2];            // 0x18
+    ALinearPair m_aoValues[2];            // 0x18
     TVector4 m_vUnk40;                     // 0x40
     ATwinEffect m_oEffect;                // 0x50
     TINT m_iCount;                         // 0x74

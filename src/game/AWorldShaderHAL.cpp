@@ -15,7 +15,7 @@
 #include "game/AApplication.h"
 #include "game/ASysMesh.h"
 #include "game/AWorldShaderHAL.h"
-#include "game/TUnk7F04E78C.h"
+#include "game/AWorldMeshData.h"
 #include "toshi/TRenderPacket.h"
 
 TPlane lbl_800EF4D0[6] __asm__("lbl_800EF4D0");
@@ -386,7 +386,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
             Unk8003E870(0);
     }
 
-    TUnk7F04E78C *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pUnk14;
+    AWorldMeshData *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pUnk14;
     TBOOL bFlag = TTRUE;
     if ((pPacket->m_pUnk54->m_Flags & 8) == 0)
         bFlag = TFALSE;
@@ -416,7 +416,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     ((AWorldShaderHAL *)pUnk)->ApplyLight();
 }
 
-TBOOL AWorldMeshHAL::Create(TUnk7F04E78C *a_pUnk)
+TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pUnk)
 {
     m_bUnk18 = 0;
     Validate();

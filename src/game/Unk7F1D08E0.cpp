@@ -179,7 +179,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(0x65);
 
     m_pUnk88 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk88, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    Unk7F2AE9D0(m_pUnk88, AMenuFont::ms_pUnk801956C8, 10.0f);
     m_pUnk88->SetScale(0.6f);
     m_pUnk88->m_iUnk30 = m_pUnk88->m_iUnk2C = 0;
     m_pUnk88->SetTransform(0.0f, fOffset, 0.0f);
@@ -189,7 +189,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(0x174);
 
     m_pUnk8C = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk8C, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    Unk7F2AE9D0(m_pUnk8C, AMenuFont::ms_pUnk801956C8, 10.0f);
     m_pUnk8C->SetScale(0.6f);
     m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 6;
     m_pUnk8C->SetTransform(0.0f, -10.0f, 0.0f);
@@ -202,7 +202,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), 200);
 
     m_pUnkA0 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnkA0, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    Unk7F2AE9D0(m_pUnkA0, AMenuFont::ms_pUnk801956C8, 10.0f);
     m_pUnkA0->SetScale(0.6f);
     m_pUnkA0->m_iUnk30 = m_pUnkA0->m_iUnk2C = 8;
     m_pUnkA0->SetTransform(0.0f, -10.0f, 0.0f);
@@ -238,7 +238,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_oStack.Push((T2GUIElement *const *)&m_apUnk90[1]);
 
     m_pUnk98 = new T2GUITextBox();
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
     Unk7F2AE9D0(m_pUnk98, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
     m_pUnk98->SetText(lbl_80198208);
     m_pUnk98->SetAttachment(iAnchorA, iAnchorB);
@@ -258,7 +258,7 @@ void AWeaponUpgradeList::SetTitle(const TWCHAR *a_wszText)
     T2GUITextBox *pText = m_pUnk88;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
     T2GUITextBox *pText2 = m_pUnk88;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
@@ -269,7 +269,7 @@ void AWeaponUpgradeList::SetHint(const TWCHAR *a_wszText)
     T2GUITextBox *pText = m_pUnk8C;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
     T2GUITextBox *pText2 = m_pUnk8C;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
@@ -280,7 +280,7 @@ void AWeaponUpgradeList::SetCaption(const TWCHAR *a_wszText)
     T2GUITextBox *pText = m_pUnkA0;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
     T2GUITextBox *pText2 = m_pUnkA0;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
@@ -738,7 +738,7 @@ static inline void UpdateLevelText(AWeaponUpgradeItem *a_pThis)
     T2GUITextBox *pLabel = a_pThis->m_pUnk50;
     pLabel->m_pUnk4C = (void *)pText;
     pLabel->m_iUnk5C = 1;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_pThis->m_strUnk90.GetString(0), 0.75f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_pThis->m_strUnk90.GetString(0), 0.75f);
     pLabel = a_pThis->m_pUnk50;
     pLabel->m_fUnk34 = fWidth;
     pLabel->m_iUnk5C = 1;
@@ -759,7 +759,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
 
     const TWCHAR *wszName = T2Locale::ms_pSingleton->GetString(a_iText);
     m_pUnk4C = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk4C, TUnk801956C0::ms_pSingleton, 10.0f);
+    Unk7F2AE9D0(m_pUnk4C, AMenuFont::ms_pSingleton, 10.0f);
     m_pUnk4C->SetScale(0.75f);
     m_pUnk4C->SetAttachment(3, 6);
     m_pUnk4C->SetTransform((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.5f, 0.0f, 0.0f);
@@ -769,8 +769,8 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     else
         m_pUnk4C->SetText(g_pwszUnk80195D24);
     m_pUnk4C->m_iUnk58 = 0;
-    TFLOAT fWidth = TUnk801956C0::ms_pSingleton->GetWidth(wszName, 0.75f);
-    m_pUnk4C->SetLayoutWidth(TMath::Min(fWidth, TUnk801956C0::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f)));
+    TFLOAT fWidth = AMenuFont::ms_pSingleton->GetWidth(wszName, 0.75f);
+    m_pUnk4C->SetLayoutWidth(TMath::Min(fWidth, AMenuFont::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f)));
     AddChildTail(m_pUnk4C);
 
     T2GUITextureSection *pBar = Unk7F2AECAC("WeaponProgressBar");
@@ -802,7 +802,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     m_strUnk90.Format(TS16_LITERAL("\000-\000"));
 
     m_pUnk50 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk50, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    Unk7F2AE9D0(m_pUnk50, AMenuFont::ms_pUnk801956C8, 10.0f);
     m_pUnk50->SetScale(0.75f);
     m_pUnk50->SetAttachment(5, 5);
     m_pUnk50->m_iUnk3C = -1;

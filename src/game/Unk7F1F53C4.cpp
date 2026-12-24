@@ -1,6 +1,6 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1F53C4.h"
+#include "game/ASoakSlamShockwave.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEnemy.h"
 #include "game/APlayerEntity.h"
@@ -15,7 +15,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-TUnk7F1F53C4::TUnk7F1F53C4(APlayerEntity *a_pOwner)
+ASoakSlamShockwave::ASoakSlamShockwave(APlayerEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     m_pSplashEmitter = TNULL;
@@ -42,7 +42,7 @@ TUnk7F1F53C4::TUnk7F1F53C4(APlayerEntity *a_pOwner)
     m_pMatrices = new TMatrix44[25];
 }
 
-TUnk7F1F53C4::~TUnk7F1F53C4()
+ASoakSlamShockwave::~ASoakSlamShockwave()
 {
     if (m_pRingEmitter) {
         TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;
@@ -56,7 +56,7 @@ TUnk7F1F53C4::~TUnk7F1F53C4()
     }
 }
 
-void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
+void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
 {
     m_fRadius = a_fScale * 1.3f;
     m_fTime = 0.0f;
@@ -99,7 +99,7 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
     AVibrationManager::ms_pSingleton->PlayByStrength(m_pOwner->m_pUnk318, 0, 2, 2, 0);
 }
 
-void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
+void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fTime < 0.0f)
         return;
@@ -169,7 +169,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
 }
 
 // A guess at the stripped function whose constants close the .rodata.
-void TUnk7F1F53C4::Stop()
+void ASoakSlamShockwave::Stop()
 {
     m_fTime = -1.0f;
     m_fSpawnTime = 0.0f;

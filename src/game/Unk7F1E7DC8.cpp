@@ -1,10 +1,10 @@
 // game/Unk7F1E7DC8.cpp (0x7F1E7DC8-0x7F1E8A5C): the plankton boss's
-// shockwave (include/game/TUnk7F1E7DC8.h).
+// shockwave (include/game/APlanktonShockwave.h).
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names between "bad_alloc" and this unit's first float.
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1E7DC8.h"
+#include "game/APlanktonShockwave.h"
 #include "game/ANTCharEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
@@ -23,19 +23,19 @@ extern const TFLOAT lbl_80198388;
 
 // The animated value every wave's update reads in one place (a static of
 // this unit).
-static TUnk7F1F6E64 s_oUnk7F1E8978(0.0f, -0.5f);
+static ALinearPair s_oUnk7F1E8978(0.0f, -0.5f);
 
-TUnk7F1E7DC8::TUnk7F1E7DC8()
+APlanktonShockwave::APlanktonShockwave()
     : m_fUnk08(0.0f), m_fUnk0C(0.0f), m_fUnk10(0.0f), m_oUnk14(0.25f, 0.0f)
 {
 }
 
-TUnk7F1E7DC8::~TUnk7F1E7DC8()
+APlanktonShockwave::~APlanktonShockwave()
 {
     Release();
 }
 
-void TUnk7F1E7DC8::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
+void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
 {
     m_vUnk30 = a_rPosition;
     m_pUnk40 = a_pEntity;
@@ -95,7 +95,7 @@ void TUnk7F1E7DC8::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEn
     m_oUnk14.Set(0.25f, 0.0f);
 }
 
-void TUnk7F1E7DC8::Update(TFLOAT a_fDeltaTime)
+void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
 {
     if (!IsActive())
         return;
@@ -155,7 +155,7 @@ void TUnk7F1E7DC8::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E7DC8::Release()
+void APlanktonShockwave::Release()
 {
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aoRefs[i].Get();
@@ -166,7 +166,7 @@ void TUnk7F1E7DC8::Release()
     }
 }
 
-TBOOL TUnk7F1E7DC8::IsActive()
+TBOOL APlanktonShockwave::IsActive()
 {
     TBOOL bResult = TFALSE;
     if (m_aoRefs[0] && m_aoRefs[1])

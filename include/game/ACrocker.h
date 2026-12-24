@@ -5,7 +5,7 @@
 #include "game/AModelInstance.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/TUnk7F1E2298.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
@@ -13,9 +13,9 @@ class AAnimationBreakpoint;
 class ACrockerBehaviour;
 class ACrockerSchedule;
 class APlayerEntity;
-class TUnk7F10F500;
+class AHoverOffset;
 class ACrockerWaypoints;
-class TUnk7F110AD4;
+class AWaypointSearch;
 
 // A boss with a wand, whose stages switch between power drain, rapid
 // missiles, toy blasts and grunt spawning. It is 0x690 bytes, aligned to 16,
@@ -112,7 +112,7 @@ public:
     TRef<AModelInstance> m_oRecharge564;   // 0x564: recharge effect model
     TFLOAT m_fUnk568;                      // 0x568
     TINT m_iUnk56C;                        // 0x56C: pelvis bone
-    TUnk7F1F6E64 m_oUnk570;                // 0x570
+    ALinearPair m_oUnk570;                // 0x570
     TINT m_iUnk584;                        // 0x584: right-foot bone
     TINT m_iUnk588;                        // 0x588: left-foot bone
     AParticleSystemGeneric *m_pUnk58C;            // 0x58C: shield effect
@@ -135,9 +135,9 @@ public:
     TBOOL m_bUnk668;                       // 0x668
     TFLOAT m_fUnk66C;                      // 0x66C
     TFLOAT m_fUnk670;                      // 0x670
-    TUnk7F10F500 *m_pUnk674;               // 0x674
+    AHoverOffset *m_pUnk674;               // 0x674
     ACrockerWaypoints *m_pUnk678;               // 0x678: waypoint records
-    TUnk7F110AD4 *m_pUnk67C;               // 0x67C: the waypoint chooser
+    AWaypointSearch *m_pUnk67C;               // 0x67C: the waypoint chooser
     TINT m_iUnk680;                        // 0x680: sound
     TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F
 

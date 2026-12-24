@@ -75,9 +75,9 @@ public:
 // calls (AInputDeviceManager is in its own header).
 
 class TPString8;
-class TUnk7F043640;
+class ASoundBankView;
 
-class TUnk80195730 {
+class ASoundManagerView {
 public:
     // The vtable slots the front end calls. Declared pure so this unit's
     // users don't emit a second copy of the manager's vtable.
@@ -94,11 +94,11 @@ public:
     TINT IsPaused() __asm__("IsPaused__13ASoundManager");
     // Used by AApplication.
     TBOOL Load(const TCHAR *a_szFile) __asm__("Load__13ASoundManagerPCc");
-    void UpdateSampleFrequencies(TUnk7F043640 *a_pUnk) __asm__("UpdateSampleFrequencies__13ASoundManagerP10ASoundBank");
+    void UpdateSampleFrequencies(ASoundBankView *a_pUnk) __asm__("UpdateSampleFrequencies__13ASoundManagerP10ASoundBank");
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195730 *GetSingleton() { return ms_pSingleton; }
-    static TUnk80195730 *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
+    static ASoundManagerView *GetSingleton() { return ms_pSingleton; }
+    static ASoundManagerView *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
 // ANickToonsWorldState is 0x12C bytes; the fields the functions in
@@ -130,9 +130,9 @@ public:
     virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
 
     // Non-virtual members, named after their addresses.
-    TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("OpenPauseMenu__12TUnk80195958P12TInputDevice");
-    void StartPlayerHudFades(TINT a_iValue) __asm__("StartPlayerHudFades__12TUnk80195958i");
-    void ShowHUD() __asm__("ShowHUD__12TUnk80195958");
+    TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("OpenPauseMenu__15AWorldStateViewP12TInputDevice");
+    void StartPlayerHudFades(TINT a_iValue) __asm__("StartPlayerHudFades__15AWorldStateViewi");
+    void ShowHUD() __asm__("ShowHUD__15AWorldStateView");
     TBOOL HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent);
     TBOOL HandleCameraCommand(TINT a_iCommand);
     void UpdateCamera(TFLOAT a_fDeltaTime);

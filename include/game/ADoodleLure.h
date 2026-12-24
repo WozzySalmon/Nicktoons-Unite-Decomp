@@ -12,7 +12,7 @@ class AProjectileDoodleBob;
 class TUnk7F021524;
 class ANamedAnimation;
 class APlayerData;
-class TUnk7F12AA80;
+class ADoodleTargetList;
 class TUnk7F12AAF4;
 class TUnk7F12AAE0;
 
@@ -58,21 +58,21 @@ public:
 
     TVector4 GetDoodlePosition() const;
     TVector4 GetLurePoint() const;
-    ANTWorldEntity *GetClosestTo(TUnk7F12AA80 *a_pList);
+    ANTWorldEntity *GetClosestTo(ADoodleTargetList *a_pList);
 
 };
 
 // The small list the search results are collected in (count followed by the
 // pointers), and the cursor used while walking it.
 // fn_7F12AA80 is not a constructor: it reads the list count before writing.
-class TUnk7F12AA80 {
+class ADoodleTargetList {
 public:
     // A position: the index and the list. The copy and assignment are
     // member by member (pointer first); assignment skips a self-copy.
     class Iterator {
     public:
         Iterator() : m_iIndex(0), m_pList(TNULL) {}
-        Iterator(TINT a_iIndex, TUnk7F12AA80 *a_pList) : m_iIndex(a_iIndex), m_pList(a_pList) {}
+        Iterator(TINT a_iIndex, ADoodleTargetList *a_pList) : m_iIndex(a_iIndex), m_pList(a_pList) {}
         Iterator(const Iterator &a_rOther)
         {
             m_pList = a_rOther.m_pList;
@@ -99,10 +99,10 @@ public:
         ANTWorldEntity *const &operator*() const { return m_pList->m_apItems[m_iIndex]; }
 
         TINT m_iIndex;            // 0
-        TUnk7F12AA80 *m_pList;    // 4
+        ADoodleTargetList *m_pList;    // 4
     };
 
-    TUnk7F12AA80() : m_iCount(0) {}
+    ADoodleTargetList() : m_iCount(0) {}
     void PushItem(ANTWorldEntity *const *a_ppItem);
     void ClearItems();
     // The three functions after them return an iterator by value.

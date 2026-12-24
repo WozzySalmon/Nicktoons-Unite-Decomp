@@ -7,7 +7,7 @@
 #include "game/AModelManager.h"
 #include "game/AStaticMeshManager.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -74,9 +74,9 @@ public:
     TFLOAT m_fUnk158;                  // 0x158: rise/fall speed per level
     TINT m_iUnk15C;                    // 0x15C: toggle
     TINT m_iUnk160;                    // 0x160: frozen
-    TUnk7F1F6E64 m_oUnk164;             // 0x164
+    ALinearPair m_oUnk164;             // 0x164
     TRef<AModelInstance> m_aRef178[3];  // 0x178
-    TUnk7F1F6E64 m_aUnk184[3];          // 0x184
+    ALinearPair m_aUnk184[3];          // 0x184
 }; // 0x1C0
 
 #endif

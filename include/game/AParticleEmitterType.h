@@ -17,9 +17,9 @@ class PProperties;
 // An entry of AParticleEmitterType's list at 0xD0 (0x18 bytes, allocated
 // with TMalloc and freed with TFree): the list node, then four floats read
 // from a four-value property array (AParticleEmitterType::Create).
-struct TUnk7F234350 : public T2DList<TUnk7F234350>::Node {
+struct ATextureFrame : public T2DList<ATextureFrame>::Node {
     // Copies the rectangle, not the list links.
-    TUnk7F234350 &operator=(const TUnk7F234350 &a_rOther)
+    ATextureFrame &operator=(const ATextureFrame &a_rOther)
     {
         m_vUV = a_rOther.m_vUV;
         m_fWidth = a_rOther.m_fWidth;
@@ -85,7 +85,7 @@ public:
     TINT m_iUnkB0;     // 0xB0: "MaxEmitCount", the most live particles (no limit if not above 0)
     TUINT8 m_aUnkB4[0xC0 - 0xB4];
     TVector4 m_vUnkC0; // 0xC0: the "Axis" of a "Billboard" type (w 1.0f), copied into new particles
-    T2DList<TUnk7F234350> m_oUnkD0; // 0xD0: the "UV" entries the quad and sprite emitters pick from
+    T2DList<ATextureFrame> m_oUnkD0; // 0xD0: the "UV" entries the quad and sprite emitters pick from
     TFLOAT m_fUnkD8;   // 0xD8: "UVFramesPerSecond", 30.0f at first
     // Flags: 1 "CanBeCulled", 2 "AnimateUVs", 4 "LoopUVs", 8 "Billboard",
     // 0x10 "SyncToEmitterPos" (AParticleAttractor's position follows the

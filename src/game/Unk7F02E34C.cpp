@@ -7,10 +7,10 @@
 #include "game/AVibratorManager.h"
 #include "game/AGUIAudioContext.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk801956C8.h"
+#include "game/AElektronFont.h"
 #include "game/APlayerEntity.h"
 #include "game/AApplication.h"
 #include "game/TUnk800B7048.h"
@@ -98,7 +98,7 @@ void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIF
 
 AVibrationManager::AVibrationManager()
 {
-    TUnk7F02F74CEntry *p = m_aEntries.GetArray();
+    AVibrationEffect *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         p->m_i00 = 5;
         p->m_f04 = -1.0f;
@@ -126,9 +126,9 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
         ai00[i] = -1;
         ai18[i] = -1;
     }
-    TUnk7F02F74CEntry *pEntries = m_aEntries.GetArray();
+    AVibrationEffect *pEntries = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
-        TUnk7F02F74CEntry *p = &pEntries[i];
+        AVibrationEffect *p = &pEntries[i];
         if (p->m_f04 < 0.0f) {
             if (p->m_i10 == 1)
                 p->m_f04 = p->m_f08;
@@ -162,7 +162,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
                     TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
                     TVibrator *pMap = pInput->GetVibrator(pDevice);
                     if (pMap != TNULL && m_iUnk408 == 0) {
-                        TUnk7F02F74CEntry *p = &pEntries[iIndex];
+                        AVibrationEffect *p = &pEntries[iIndex];
                         reinterpret_cast<TVibrator *>(pMap)->RunScript(
                             (TInputGCDeviceController::MotorCommand *)p->m_pSounds, p->m_iNumSounds);
                     }
@@ -171,7 +171,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
         }
     }
     for (TINT i = 0; i < 32; i++) {
-        TUnk7F02F74CEntry *p = &pEntries[i];
+        AVibrationEffect *p = &pEntries[i];
         if (p->m_i14 != -1 && p->m_f04 >= 0.0f)
             p->m_f04 -= a_fDeltaTime;
     }
@@ -179,7 +179,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
 
 void AVibrationManager::Reset()
 {
-    TUnk7F02F74CEntry *p = m_aEntries.GetArray();
+    AVibrationEffect *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         p->m_i00 = 5;
         p->m_f04 = -1.0f;
@@ -195,8 +195,8 @@ void AVibrationManager::Reset()
 
 void AVibrationManager::Stop(TINT a_iIndex)
 {
-    TUnk7F02F74CEntry *pEntries = m_aEntries.GetArray();
-    TUnk7F02F74CEntry *pEntry = &pEntries[a_iIndex];
+    AVibrationEffect *pEntries = m_aEntries.GetArray();
+    AVibrationEffect *pEntry = &pEntries[a_iIndex];
     pEntry->Reset();
 }
 
@@ -207,7 +207,7 @@ TINT AVibrationManager::PlayByStrength(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i
 
 TINT AVibrationManager::Play(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
 {
-    TUnk7F02F74CEntry entry;
+    AVibrationEffect entry;
     entry.Reset();
     entry.m_i00 = a_i0;
     entry.m_i0C = a_i2;
@@ -227,7 +227,7 @@ TBOOL AVibrationManager::CheckHigherPriority(TINT a_i0, TINT a_i1)
     return a_i1 > a_i0;
 }
 
-TINT AVibrationManager::AddRequest(const TUnk7F02F74CEntry &a_rEntry)
+TINT AVibrationManager::AddRequest(const AVibrationEffect &a_rEntry)
 {
     TINT i = FindFreeRequest();
     if (i == -1)
@@ -247,7 +247,7 @@ TINT AVibrationManager::FindFreeRequest()
             i = -1;
             break;
         }
-        TUnk7F02F74CEntry *pEntry = &m_aEntries[i];
+        AVibrationEffect *pEntry = &m_aEntries[i];
         if (pEntry->m_f04 < 0.0f)
             break;
         i++;

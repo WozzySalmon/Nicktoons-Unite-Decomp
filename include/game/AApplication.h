@@ -18,7 +18,7 @@ class AApplication;
 class AGameState;
 
 // Classes not identified yet are named after their constructor's address
-// (TUnk7F03AE80), or after their instance pointer for singletons. A comment
+// (ASoundManagerStartView), or after their instance pointer for singletons. A comment
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
 
 
@@ -39,9 +39,9 @@ public:
     virtual void Unk9();
     virtual void Shutdown();
 };
-class TUnk7F03AE80 : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication+0x48
+class ASoundManagerStartView : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication+0x48
 public:
-    TUnk7F03AE80() __asm__("__13ASoundManager");
+    ASoundManagerStartView() __asm__("__13ASoundManager");
     void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
     void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__13ASoundManageri"); // fn_7F03FD24
     void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__13ASoundManageri"); // fn_7F040F0C
@@ -243,7 +243,7 @@ public:
     TUINT m_uiUnk8;                 // 0x8
     ASaveSlot m_aSlots[3]; // 0xC..0xBF
     AGameSettings m_oUnkC0;        // 0xC0 (0xC bytes: AFB8's screen copies it)
-    TUINT8 m_uiUnkCC;                // 0xCC: bits 0 to 2 (the main menu's TUnk7F00A9AC counts them)
+    TUINT8 m_uiUnkCC;                // 0xCC: bits 0 to 2 (the main menu's AUnlocksScreen counts them)
 };
 class ASaveFile { // 0x10 bytes, at AApplication+0x68
 public:
@@ -395,7 +395,7 @@ public:
     TUnk7F028A38 *m_pUnk3C;
     AModelManager *m_pUnk40;
     AEntityHash *m_pUnk44;
-    TUnk7F03AE80 *m_pUnk48;
+    ASoundManagerStartView *m_pUnk48;
     TUnk7F039648 *m_pUnk4C;
     AAnimatableObjectManager *m_pUnk50;
     AHudElementManager *m_pUnk54;

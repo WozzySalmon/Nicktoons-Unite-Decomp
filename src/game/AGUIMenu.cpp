@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -81,11 +81,11 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk20(a_fUnk6), m_fUnk24(0.9f), m_fUnk28(1.0f),
       m_pUnk30(TNULL), m_pUnk38(TNULL), m_pUnk68(TNULL), m_iUnk6C(1)
 {
-    m_pFont = TUnk801956C0::ms_pUnk801956C4;
+    m_pFont = AMenuFont::ms_pUnk801956C4;
     TINT iR, iG, iB, iA;
     GetComponents(a_uiColour, iR, iG, iB, iA);
     iA = iA * 0.75f;
-    m_pUnkC = new TUnk7F038698(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
+    m_pUnkC = new AGUIHighlightBar(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
     m_pSlots = new TUnk7F20EFA4Slot[a_iCapacity];
     m_pUnkC->SetAttachment(a_iUnk2, a_iUnk3);
     m_pUnkC->SetDimensions(a_fWidth, a_fHeight);
@@ -96,13 +96,13 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     m_pUnk38->HideText();
     m_pUnk38->m_fUnkA8 = 0.2f;
     m_pUnk2C = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk2C, TUnk801956C0::ms_pUnk801956CC, 0.0f);
+    Unk7F2AE9D0(m_pUnk2C, AMenuFont::ms_pUnk801956CC, 0.0f);
     m_pUnk30 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk30, TUnk801956C0::ms_pSingleton, 0.0f);
+    Unk7F2AE9D0(m_pUnk30, AMenuFont::ms_pSingleton, 0.0f);
     m_pUnk34 = new T2GUIRectangle();
     m_pUnk58 = new T2GUIRectangle();
     m_pUnk54 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk54, TUnk801956C0::ms_pSingleton, 0.0f);
+    Unk7F2AE9D0(m_pUnk54, AMenuFont::ms_pSingleton, 0.0f);
     a_pParent->AddChildTail(m_pUnkC);
     a_pParent->AddChildTail(m_pUnk38);
 }
@@ -165,10 +165,10 @@ void AGUIMenu::SetMargins(TFLOAT a_f0, TFLOAT a_f1)
 }
 
 AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
-                                        TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+                                        AMenuFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     AGUIFramedText *pEntry = new AGUIFramedText();
-    TUnk801956C0 *pFont;
+    AMenuFont *pFont;
     if (!a_pFont)
         pFont = m_pFont;
     else
@@ -196,7 +196,7 @@ AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallbac
     return pEntry;
 }
 
-AGUIMenuSlider *AGUIMenu::AddSliderEntry(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
+AGUIMenuSlider *AGUIMenu::AddSliderEntry(const AGUIMenuSliderRecord *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
 {
     AGUIMenuSlider *pEntry = new AGUIMenuSlider();
     pEntry->Init(a_pRecord);
@@ -208,7 +208,7 @@ AGUIMenuSlider *AGUIMenu::AddSliderEntry(const TUnk7F213EE8Record *a_pRecord, vo
     return pEntry;
 }
 
-AGUIMenuToggle *AGUIMenu::AddToggleEntry(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData)
+AGUIMenuToggle *AGUIMenu::AddToggleEntry(const AGUIMenuToggleRecord &a_rEntry, void (*a_pCallback)(void *), void *a_pData)
 {
     AGUIMenuToggle *pEntry = new AGUIMenuToggle();
     pEntry->Create(a_rEntry);
@@ -220,7 +220,7 @@ AGUIMenuToggle *AGUIMenu::AddToggleEntry(const TUnk7F20F818 &a_rEntry, void (*a_
     return pEntry;
 }
 
-class AGUISaveSlot *AGUIMenu::AddSaveSlotEntry(const TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
+class AGUISaveSlot *AGUIMenu::AddSaveSlotEntry(const AGUISaveSlotRecord *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
 {
     AGUISaveSlot *pEntry = new AGUISaveSlot();
     pEntry->Create(a_pRecord);
@@ -266,14 +266,14 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
     fTotal += fBarHeight + a_f1;
     TFLOAT fTitleWidth = 0.0f;
     if (m_oUnk3C.Length()) {
-        fTitleWidth = TUnk801956C0::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f) + a_f4;
+        fTitleWidth = AMenuFont::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f) + a_f4;
         if (fTitleWidth > fWidthA)
             fWidthA = fTitleWidth + a_f4;
     }
     if (a_f3 != -1.0f)
         fWidthA = a_f3;
     m_pUnkC->SetDimensions(fWidthA, fTotal);
-    TFLOAT fTitleHeight = Unk7F2AD1B8(TUnk801956C0::ms_pUnk801956CC) * 1.25f + lbl_80195DE8;
+    TFLOAT fTitleHeight = Unk7F2AD1B8(AMenuFont::ms_pUnk801956CC) * 1.25f + lbl_80195DE8;
     TFLOAT fTitleW, fTitleH;
     m_pUnk38->GetMinimumSize(fTitleW, fTitleH);
     fTitleHeight += fTitleH + fTitleH;
@@ -449,7 +449,7 @@ void AGUIMenu::SetHint(const TWCHAR *a_wszText)
     T2GUITextBox *pText = m_pUnk2C;
     pText->m_pUnk4C = (void *)wszString;
     pText->m_iUnk5C = 1;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk2C;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
@@ -484,7 +484,7 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     T2GUITextBox *pText = m_pUnk54;
     pText->m_pUnk4C = (void *)wszString;
     pText->m_iUnk5C = 1;
-    TFLOAT fTextWidth = TUnk801956C0::ms_pSingleton->GetWidth(m_oUnk5C.GetString(0), 1.0f);
+    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk5C.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk54;
     pText2->m_fUnk34 = fTextWidth;
     pText2->m_iUnk5C = 1;
@@ -518,7 +518,7 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     T2GUITextBox *pText = m_pUnk30;
     pText->m_pUnk4C = (void *)wszString;
     pText->m_iUnk5C = 1;
-    TFLOAT fTextWidth = TUnk801956C0::ms_pSingleton->GetWidth(m_oUnk48.GetString(0), 1.0f);
+    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk48.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk30;
     pText2->m_fUnk34 = fTextWidth;
     pText2->m_iUnk5C = 1;

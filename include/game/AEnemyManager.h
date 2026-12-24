@@ -8,7 +8,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TPString8.h"
 
-class TUnk7F0C4380;
+class ASpawnedEnemyView;
 class AEnemy;
 class ANTWorldEntity;
 class TClass;
@@ -50,7 +50,7 @@ public:
     // AEnemyManager::SpawnEnemy reads r3-r10 and two stack arguments (10 total). APropShakable,
     // AProjectileCrockerSpawnGrunt, APhaseSoldier and AEnemyTrigger all call it.
     // The three small values are words in the original (stored with stw).
-    TUnk7F0C4380 *SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+    ASpawnedEnemyView *SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                              TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                              void *a_pUnk38, TINT a_iUnk);
     // An inline form of it with the usual flags as default arguments and no
@@ -60,7 +60,7 @@ public:
     // the TNULL, as in the original (AEnemyTrigger and AProjectileCrockerSpawnGrunt call
     // SpawnEnemy itself). TSTRIPPED and defined after the class: the
     // class's unit would write out a copy the original doesn't have.
-    TSTRIPPED TUnk7F0C4380 *Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
+    TSTRIPPED ASpawnedEnemyView *Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
                                               const TQuaternion &a_rQuat, void *a_pUnk40,
                                               TINT a_iUnk30 = 1, TINT a_iUnk31 = 1,
                                               TINT a_iUnk32 = 1, TINT a_iUnk = 1);
@@ -75,7 +75,7 @@ public:
     TINT m_iUnk1B4;                      // 0x1B4
 };
 
-inline TUnk7F0C4380 *AEnemyManager::Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
+inline ASpawnedEnemyView *AEnemyManager::Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
                                                       const TQuaternion &a_rQuat, void *a_pUnk40,
                                                       TINT a_iUnk30, TINT a_iUnk31, TINT a_iUnk32,
                                                       TINT a_iUnk)

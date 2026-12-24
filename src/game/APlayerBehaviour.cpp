@@ -40,9 +40,9 @@
 #include "game/AAINetwork.h"
 #include "game/AFreeCamera.h"
 #include "game/AApplication.h"
-#include "game/TUnk80195D48.h"
+#include "game/AGlowManagerView.h"
 #include "game/AAINode.h"
-#include "game/TUnk7F1F6A24.h"
+#include "game/AKeyframedPair.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
@@ -370,7 +370,7 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
     vDir.NormaliseXZ();
     AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pChar->GetCentre(), vDir, TTRUE);
-    TUnk80195D48::ms_pSingleton->StartStunRing(pChar);
+    AGlowManagerView::ms_pSingleton->StartStunRing(pChar);
     if (!((ANTCharEntity *)m_pUnk0C)->IsInvulnerable()) {
         switch (GetHitEffectKind(a_iId)) {
         case 0:

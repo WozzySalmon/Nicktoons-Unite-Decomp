@@ -116,7 +116,7 @@ void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 {
-    TUnk80195B4CFloats *pFloats;
+    AGoddardISDData *pFloats;
     if (m_pUnk24.IsEmpty())
         return 0;
     if (GetSelectedEnemy() != 0) {
@@ -137,7 +137,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 
 TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
 {
-    TUnk80195B4CFloats *pFloats = g_pUnk80195B4C->m_pUnk8;
+    AGoddardISDData *pFloats = g_pUnk80195B4C->m_pUnk8;
     TINT iState;
     if (a_fDistSq <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4]) {
         iState = 0x19;
@@ -163,7 +163,7 @@ TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLO
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
         a_iUnk = pOwner->m_iUnk174;
     }
-    TUnk80195B4CFloats *pFloats = g_pUnk80195B4C->m_pUnk8;
+    AGoddardISDData *pFloats = g_pUnk80195B4C->m_pUnk8;
     switch (a_iUnk) {
     case 0x19:
         *a_pf1 = pFloats->m_afUnk0[0];

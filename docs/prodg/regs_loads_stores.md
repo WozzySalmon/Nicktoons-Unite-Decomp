@@ -436,7 +436,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `DeclareParameter`). The same holds for a stack array of records read
   through an inline `operator[]`: AGndMotorComponent's 4.8 KB
   fn_7F0B7290 had every `add`/`lwzx` of its hit loop base first until the
-  loop read `pHits[i]` through `TUnkRecord *pHits = &oHits[0];` (4 -> 0;
+  loop read `pHits[i]` through `ACharCollisionHit *pHits = &oHits[0];` (4 -> 0;
   its sibling MoveOwner, strength-reduced, matches with `oHits[i]`).
 
 <!-- archive: L1288-L1290 -->
@@ -511,7 +511,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A unit's zero-initialised pointer that sits among the template statics
   at the end of `.sbss`** (with `_t14TGlobalEmitter...` and `__sn_` guards,
   not in the unit's own `.sbss` range) is a common symbol: a static class
-  member defined without an initialiser (`TUnk8005D1E8
+  member defined without an initialiser (`AEnemyLOSCollisionFunctor
   *AEnemyBehaviour::ms_pLOSCallback;`, `nm` shows `C`). A file-scope
   `static` goes into the unit's `.sbss`, and a plain global without
   `static` is `B` (C++ has no tentative definitions), so both move the
@@ -860,7 +860,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   assignment.** `a16 = 0; b32 = 0; c16 = 0;` loads 0 into one register for
   the halfword stores and another for the word store; `b32 = 0; a16 = c16
   = 0;` (or any chain mixing them) stores all three from one `li r0,0`
-  (Nicktoons Unite!'s TUnk7F2204E4::Unk11; three different chain orders
+  (Nicktoons Unite!'s AMilkParticles::Unk11; three different chain orders
   give the same code).
 
 ## Findings from APhaseSoldier and ACamera's HUD elements
@@ -1111,7 +1111,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   expression" in the `-dG` dump), and that copy lives in a saved register
   until the loop. When the original's `lis r22, K@ha` sits in a block
   before any use of `K` in this source, the original computed `K` there
-  in code that later died: in `TUnk7F1E7DC8::Update`,
+  in code that later died: in `APlanktonShockwave::Update`,
   `TFLOAT fAlpha = 0.0f;` before an `if`/`else` that assigns `fAlpha` on
   both paths (flow deletes the dead load later; the `lis` copy stays).
 

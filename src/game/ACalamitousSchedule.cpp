@@ -8,7 +8,7 @@
 #include "game/ACalamitousSchedule.h"
 #include "game/AAIBehaviour.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F11BAB0.h"
+#include "game/ACalamitousView.h"
 #include "game/ABossData.h"
 
 // The task pairs of the schedules, in emission order.
@@ -124,7 +124,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 0xAB:
     case 0xAC: {
-        if (((TUnk7F11BAB0 *)m_pUnk0C)->m_pUnk850 == TNULL) {
+        if (((ACalamitousView *)m_pUnk0C)->m_pUnk850 == TNULL) {
             TFLOAT f = m_pUnk18->GetTaskTimeLimit();
             if (f > 0.0f) {
                 TFLOAT fTime = m_pUnk18->GetTaskTime();
@@ -139,7 +139,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0xAE:
-        if (((TUnk7F11BAB0 *)m_pUnk0C)->m_pUnk850 == TNULL)
+        if (((ACalamitousView *)m_pUnk0C)->m_pUnk850 == TNULL)
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
@@ -162,7 +162,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0xB1:
-        if (((TUnk7F11BAB0 *)((TUINT8 *)m_pUnk0C - 0x10))->HasReachedMoveStart() != 0)
+        if (((ACalamitousView *)((TUINT8 *)m_pUnk0C - 0x10))->HasReachedMoveStart() != 0)
             OnTaskFinished(0xB1, 0);
         return;
     default:

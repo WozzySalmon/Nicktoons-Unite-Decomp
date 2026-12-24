@@ -1,8 +1,8 @@
-// Unit 0x7F1E3154-0x7F1E34B0: TUnk7F1E3154 (include/game/TUnk7F1E3154.h), the
+// Unit 0x7F1E3154-0x7F1E34B0: AVladAttackEffect (include/game/AVladAttackEffect.h), the
 // Vlad attack effect. Only its destructor was left by the linker.
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F1E3154.h"
+#include "game/AVladAttackEffect.h"
 #include "game/AModelManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
@@ -10,7 +10,7 @@
 
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
-TUnk7F1E3154::~TUnk7F1E3154()
+AVladAttackEffect::~AVladAttackEffect()
 {
     if (m_oGlowAdd != TNULL) {
         AModelInstance *pModel = m_oGlowAdd;

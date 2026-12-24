@@ -1,7 +1,7 @@
 // Unit 0x7F1948BC-0x7F196DB0: the weapon-state manager (the singleton at
 // lbl_80195C40, include/game/AWeaponManager.h) and its helper classes.
 #include <new>
-#include "game/TUnk80197CFC.h"
+#include "game/ADefaultCollisionFlags.h"
 #include "toshi/TString8.h"
 #include "toshi/T2RedBlackTree.h"
 #include "game/AWeaponPhaseShift.h"
@@ -9,7 +9,7 @@
 #include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"
@@ -41,7 +41,7 @@ void AWeaponSlot::SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT
     m_iUnk20 = a_iUnk20;
 }
 
-TUnk7F194918::TUnk7F194918()
+AWeaponSet::AWeaponSet()
     : m_oGroups(0xA, 0)
     , m_oUnk260(&lbl_80197624)
 {
@@ -71,7 +71,7 @@ TUnk7F194918::TUnk7F194918()
     m_aiUnk278[3] = 0;
 }
 
-TUnk7F194918 &TUnk7F194918::CopyFrom(const TUnk7F194918 &a_rOther)
+AWeaponSet &AWeaponSet::CopyFrom(const AWeaponSet &a_rOther)
 {
     for (TINT i = 0; i < 4; i++) {
         m_aGroup0[i] = a_rOther.m_aGroup0[i];
@@ -518,6 +518,6 @@ TUnk7F196928::Iterator TUnk7F196928::Insert(TCHAR *const &a_rpzName, const TINT 
     return InsertValue(TUnk7F196C18(a_rpzName, a_riIndex));
 }
 
-TUnk7F194918::~TUnk7F194918()
+AWeaponSet::~AWeaponSet()
 {
 }

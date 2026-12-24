@@ -10,14 +10,14 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AAINavigator.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80195D40.h"
+#include "game/AShadowManagerView.h"
 #include "game/ALocaleEnumMap.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "game/AHudData.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
@@ -55,7 +55,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     SetHalfSize(oUnk);
 
     SetVisible(1);
-    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_fUnk15C = 2.0f;
     m_fUnk158 = 0.8f;
@@ -76,7 +76,7 @@ void *ABikiniBottomRebelEntity::CreateBehaviour()
     pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
+    // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
@@ -89,7 +89,7 @@ void ABikiniBottomRebelEntity::CreateSchedule()
     pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
+    // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pSchedule);
 }
 
@@ -101,7 +101,7 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
 
     pProps->GetString(m_strUnk2F4, "TargetPath");
 
-    TUnk7F0699C0 *pFound = pProps->FindParam("Targets");
+    AEntityParam *pFound = pProps->FindParam("Targets");
     if (pFound != TNULL && pFound->m_iUnk08 == 7) {
         const char **p = pFound->m_pUnk10;
         for (TINT i = 0; i < pFound->m_iUnk0C; i++) {
@@ -263,7 +263,7 @@ void ABikiniBottomRebelEntity::ShowBumpMessage()
     if (iUnk < 0)
         return;
 
-    TUnk80195958::ms_pSingleton->ShowMessage(
+    AWorldStateView::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(iUnk),
         AHudData::ms_pSingleton->m_pUnk30->m_fUnk58,
         400);

@@ -6,7 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/AParticle.h"
-#include "game/TUnk7F1E20F8.h"
+#include "game/AWanderingValue.h"
 #include "game/AShadowManager.h"
 
 class TUnk7F1DB2C4 : public ATwinEffect {
@@ -15,7 +15,7 @@ public:
     virtual ~TUnk7F1DB2C4() {}
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    TUnk7F1E20F8 m_oWander; // 0x24
+    AWanderingValue m_oWander; // 0x24
 };
 
 // Stand-in for the constructor the linker removed: its constants (0.5f,
@@ -27,7 +27,7 @@ TUnk7F1DB2C4::TUnk7F1DB2C4()
 
 void TUnk7F1DB2C4::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1E20F8 *pWander = &m_oWander;
+    AWanderingValue *pWander = &m_oWander;
     pWander->Update(a_fDeltaTime);
     TFLOAT fValue = pWander->m_fUnk10;
     TFLOAT fSize = (m_fMin + m_fMax) * 0.5f + fValue;

@@ -23,7 +23,7 @@ AGUIPictureEntry::~AGUIPictureEntry()
     }
 }
 
-void AGUIPictureEntry::CreatePicture(const TUnk7F211560Record *a_pRecord)
+void AGUIPictureEntry::CreatePicture(const AGUIPictureEntryRecord *a_pRecord)
 {
     m_fUnk60 = a_pRecord->m_fUnkC;
     m_pPicture = new T2GUIRectangle();

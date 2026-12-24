@@ -51,7 +51,7 @@ void ATargetMarkers::CreateMarkers()
 
 void ATargetMarkers::UpdateTargets()
 {
-    typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
+    typedef T2DynamicVector<ATargetMarkerEntry> Vector;
     TVector4 vPosition = GetOwner()->m_vTranslation;
     TINT iMode;
     if (((ANTCharEntity *)GetOwner())->IsPlayerControlled() && !ASSeqController::ms_pSingleton->IsPlaying())
@@ -67,7 +67,7 @@ void ATargetMarkers::UpdateTargets()
             }
         }
         for (Vector::Iterator it = m_oTargets.Begin(); it != m_oTargets.End(); ++it) {
-            TUnk7F08861CEntry oEntry = it.Value();
+            ATargetMarkerEntry oEntry = it.Value();
             ATargetMarker *pMarker = oEntry.m_pEntity->RemoveMarker(GetMarkerSlot());
             ReturnMarker(pMarker);
         }
@@ -80,7 +80,7 @@ void ATargetMarkers::UpdateTargets()
     TFLOAT fRadius = GetRange();
     Vector::Iterator it = m_oTargets.Begin();
     while (it != m_oTargets.End()) {
-        TUnk7F08861CEntry oEntry = it.Value();
+        ATargetMarkerEntry oEntry = it.Value();
         ANTWorldEntity *pEntity = oEntry.m_pEntity;
         oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
         if (oEntry.m_fDistance > fRadius || !RateTarget(*pEntity) || !oEntry.m_pEntity->IsVisible()) {
@@ -118,12 +118,12 @@ void ATargetMarkers::UpdateTargets()
             GetOwner()->AddMarker(pMarker);
             break;
         }
-        TUnk7F08861CEntry oNew = {TNULL, 0};
+        ATargetMarkerEntry oNew = {TNULL, 0};
         oNew.m_pEntity = pEntity;
         oNew.m_fDistance = fDistance;
         if (m_oTargets.Size() == GetMaxTargets()) {
             Vector::Iterator itLast = m_oTargets.End();
-            TUnk7F08861CEntry oLast = (--itLast).Value();
+            ATargetMarkerEntry oLast = (--itLast).Value();
             m_oTargets.PopBack();
             if (oLast.m_fDistance < oNew.m_fDistance) {
                 m_oTargets.PushBack(oLast);
@@ -166,16 +166,16 @@ void ATargetMarkers::ReturnMarker(ATargetMarker *a_pMarker)
     m_oMarkers.Push(a_pMarker);
 }
 
-void ATargetMarkers::InsertTarget(TUnk7F08861CEntry a_oEntry)
+void ATargetMarkers::InsertTarget(ATargetMarkerEntry a_oEntry)
 {
-    typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
+    typedef T2DynamicVector<ATargetMarkerEntry> Vector;
     if (m_oTargets.Size() == 0) {
         m_oTargets.PushBack(a_oEntry);
         return;
     }
     Vector::Iterator it = m_oTargets.Begin();
     for (; it != m_oTargets.End(); ++it) {
-        TUnk7F08861CEntry oElement = it.Value();
+        ATargetMarkerEntry oElement = it.Value();
         if (a_oEntry.m_fDistance < oElement.m_fDistance) {
             m_oTargets.InsertBefore(Vector::Iterator(it), a_oEntry);
             return;

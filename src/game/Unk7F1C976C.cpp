@@ -1,10 +1,10 @@
-// Unit 0x7F1C976C-0x7F1C9F80: AInGameQuitScreen (include/game/TUnk7F1C84DC.h),
+// Unit 0x7F1C976C-0x7F1C9F80: AInGameQuitScreen (include/game/AInGameTwoEntryScreen.h),
 // the in-game menu's quit screen.
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AGUIMenu.h"
-#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameTwoEntryScreen.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/T2GUITextureSectionManager.h"
@@ -15,7 +15,7 @@
 #include "game/AMusicManager.h"
 #include "game/ALivesManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMath.h"
@@ -50,9 +50,9 @@ AInGameQuitScreen::~AInGameQuitScreen()
 
 void AInGameQuitScreen::Open()
 {
-    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x173));
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
     AGUIMenuEntry *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162),
                                                 (void (*)(void *))MessageOkCallback, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0,

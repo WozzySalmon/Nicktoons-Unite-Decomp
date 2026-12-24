@@ -6,7 +6,7 @@ class ANTCharEntity;
 #include "game/AAIEnemyNode.h"
 #include "game/ATeleportSearch.h"
 
-class TUnk80195B28Inner;
+class AGhostTuning;
 class APropSeesaw;
 
 // The base of the player behaviours (0x1110 bytes), still an un-decompiled

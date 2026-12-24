@@ -42,7 +42,7 @@ public:
     TFLOAT m_fUnk54;                  // 0x54
     TUINT8 m_aUnk58[8];               // 0x58..0x5F
     TVector4 m_vUnk60;                // 0x60
-    TUnk7F1F6318 m_oUnk70;            // 0x70
+    ADoubleRingEffect m_oUnk70;            // 0x70
     TINT m_iUnk7C;                    // 0x7C
     TFLOAT m_fUnk80;                  // 0x80
     TINT m_iUnk84;                    // 0x84

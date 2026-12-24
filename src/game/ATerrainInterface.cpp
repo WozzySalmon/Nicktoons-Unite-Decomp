@@ -20,7 +20,7 @@ static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 extern const TFLOAT lbl_801984CC;
 void CreateStaticCache();
 void DestroyStaticCache() __asm__("DestroyStaticCache__Fv");
-static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP12TUnk7F054400");
+static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP15ASkinRenderData");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
@@ -31,7 +31,7 @@ inline ATerrainSection::ATerrainSection(TINT a_iMode)
     : m_oUnkC(), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode)
 {
 }
-inline ATerrainSection::ATerrainSection(TUnk7F0674F8 *a_pEntity, TINT a_iMode)
+inline ATerrainSection::ATerrainSection(AModelInstanceView *a_pEntity, TINT a_iMode)
     : m_pUnk08(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode), m_pNode2950(TNULL)
 {
     m_sName28D0[0] = '\0';
@@ -78,13 +78,13 @@ ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
     TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
     pNode->m_pNext = pNode;
     pNode->InsertAfter(&m_llModels50.m_oRoot);
-    TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
+    AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
     {
         TString8 sName(a_szName, 0);
         pNode->m_pModel = pManager->CreateInstance(sName);
     }
     pNode->m_pModel->m_uiFlags14 |= 4;
-    TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
+    AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
     TUnk7F2A2D4C *pB = pEntity->m_pSkeleton04;
     if (pB->m_pUnk00->m_iUnk8 > 0 && pB->m_pUnk00->m_iUnk30 > 0) {
         pB->m_pUnk10 = TNULL;
@@ -145,10 +145,10 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         pNode->InsertAfter(&m_llModels50.m_oRoot);
         {
             TString8 sModelName(szName, 0);
-            pNode->m_pModel = TUnk801958A0::ms_pSingleton->CreateInstance(TString8(sModelName.m_pBuffer, 0));
+            pNode->m_pModel = AModelManagerView::ms_pSingleton->CreateInstance(TString8(sModelName.m_pBuffer, 0));
             pNode->m_pModel->m_uiFlags14 |= 4;
         }
-        TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
+        AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
         TUnk7F2A2D4C *pSkeleton = pEntity->m_pSkeleton04;
         if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
             pSkeleton->m_pfnUnk0C = RenderModelCallback;
@@ -177,7 +177,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
     // Moves the interface to the end of the renderer's top-level resources.
     if (Tree() != TNULL)
         Tree()->Remove(this);
-    TUnk7F046A64 *pTree = pRenderer->GetResources();
+    TResourceTree *pTree = pRenderer->GetResources();
     pTree->Insert(pTree->GetRoot(), this);
 }
 
@@ -201,7 +201,7 @@ void ATerrainInterface::DestroyResource()
     }
     while (!m_llModels50.IsEmpty()) {
         TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
-        TUnk801958A0::ms_pSingleton->DestroyInstance(pNode->m_pModel);
+        AModelManagerView::ms_pSingleton->DestroyInstance(pNode->m_pModel);
         TFree(pNode);
     }
     pRenderer->FlushDyingResources();
@@ -217,7 +217,7 @@ void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
         if (pNode == a_pNode) {
             TUnk7F045FB4 *pFound = it;
             m_llModels50.Erase(it);
-            TUnk801958A0::ms_pSingleton->DestroyInstance(pFound->m_pModel);
+            AModelManagerView::ms_pSingleton->DestroyInstance(pFound->m_pModel);
             TFree(pFound);
             return;
         }
@@ -225,7 +225,7 @@ void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
     }
 }
 
-ATerrainSection *ATerrainInterface::CreateSection(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName2)
+ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity, const TCHAR *a_szName2)
 {
     ATerrainSection *pSection = new (g_pUnk800E86D0[0]) ATerrainSection(a_pEntity, 0x40);
     TTransformObject *pTransform = &a_pEntity->m_oTransform;
@@ -273,10 +273,10 @@ static TSTRIPPED TFLOAT ATerrainInterface_StrippedC(TBOOL a_bFlag) { return a_bF
 void ATerrainSection::DisableFade()
 {
     m_pUnk08->EnableSkeletonUpdate();
-    TUnk7F0674F8 *pEntity = m_pUnk08;
+    AModelInstanceView *pEntity = m_pUnk08;
     pEntity->GetFadeDistances().y = 1.0f;
     pEntity->EnableOpacity();
-    TUnk7F0674F8 *pEntity2 = m_pUnk08;
+    AModelInstanceView *pEntity2 = m_pUnk08;
     pEntity2->GetFadeParams().x = 10000000.0f;
     pEntity2->GetFadeParams().y = 10000001.0f;
     pEntity2->GetFadeDistances().x = 1.0f;
@@ -292,7 +292,7 @@ ATerrainSection::~ATerrainSection()
 // read and the root compared first). GCC writes this inline function after
 // the static initialiser, as in the original. The first argument is the tree
 // (renderer+0x13C).
-inline TResource *TUnk7F046A64::Remove(TResource *a_pNode, TBOOL a_bFlag)
+inline TResource *TResourceTree::Remove(TResource *a_pNode, TBOOL a_bFlag)
 {
     TResource &node = *a_pNode;
     TNodeTree<TResource> *nodeRoot = node.Tree();

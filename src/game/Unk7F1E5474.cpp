@@ -119,8 +119,8 @@ void APopperVacuum::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 
                                const TVector4 &a_rTarget)
 {
     if (m_iUnk00 == 1) {
-        TUnk7F1F6E64 *pScale1 = &m_aScales[0];
-        TUnk7F1F6E64 *pScale2 = &m_aScales[1];
+        ALinearPair *pScale1 = &m_aScales[0];
+        ALinearPair *pScale2 = &m_aScales[1];
         m_aScales[0].Update(a_fDeltaTime);
         m_aScales[1].Update(a_fDeltaTime);
         m_pModel1->SetFXMeshValues(0.0f, 0, pScale1->m_fUnk4, 0);

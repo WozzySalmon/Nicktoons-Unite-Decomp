@@ -467,7 +467,7 @@ void ASSeqController::RemoveUnusedActors()
     }
 }
 
-TUnk7F23BF28 *ASSeqController::TakeSlot()
+ASSeqActorSlot *ASSeqController::TakeSlot()
 {
     for (TINT i = 0; i < 16; i++) {
         if (m_aUnkA0[i].m_iUnk04 == 0) {
@@ -478,7 +478,7 @@ TUnk7F23BF28 *ASSeqController::TakeSlot()
     return TNULL;
 }
 
-void ASSeqController::FreeSlot(TUnk7F23BF28 *a_pSlot)
+void ASSeqController::FreeSlot(ASSeqActorSlot *a_pSlot)
 {
     for (TINT i = 0; i < 16; i++) {
         if (m_aUnkA0[i].m_cUnk00 == a_pSlot->m_cUnk00) {

@@ -4,7 +4,7 @@
 #include "game/AWorldPropAnimated.h"
 #include "toshi/T2DynamicVector.h"
 #include "game/TUnk7F14E150.h"
-#include "game/TUnk7F15000C.h"
+#include "game/APlatformPosition.h"
 #include "game/TUnk7F14FDE4.h"
 
 // The 0xC-byte scalar group at APropPlatform's 0x1D4. Its out-of-line
@@ -52,7 +52,7 @@ public:
     virtual TBOOL StepTowards(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
                               TVector4 &a_rPos, TVector4 &a_rOffset); // slot 87
     // Both positions are passed by value (the callers copy them).
-    virtual void GetStep(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
+    virtual void GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
                              TVector4 *a_pOut, TFLOAT a_fStep) __asm__("GetStep__13APropPlatform"); // slot 88
     // fn_7F0D43AC reads the other entity in r4.
     virtual void OnSteppedOn(ANTWorldEntity *a_pEntity) {} // slot 89

@@ -3,7 +3,7 @@
 
 #include "toshi/T2SList.h"
 #include "game/ANTEntityComponent.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
@@ -182,7 +182,7 @@ public:
     virtual void UpdateNetworkEdit(TFLOAT a_fDeltaTime) {} // slot 38
     virtual void AddNetworkNodes() {} // slot 39
     virtual TINT CanBeShrunk() { return 0; } // slot 40
-    // Slot 41 returns a real bool: the player's target filter (TUnk7F0A7CCC::Accept)
+    // Slot 41 returns a real bool: the player's target filter (AEnemyInRangeCallback::Accept)
     // negates it with xori. AProjectileFlareFalling tests the result.
     virtual bool IsResizing() { return 0; } // slot 41
     virtual TINT IsResized() { return 0; } // slot 42: AProjectileFlare tests the result
@@ -278,7 +278,7 @@ public:
     T2SList<ANTEntityComponent> m_oComponentList; // 0x28: the components
     // 0x2C: the ASSeqController slot that keeps the entity's state while a
     // scripted sequence runs (slot 6).
-    struct TUnk7F23BF28 *m_pUnk2C;
+    struct ASSeqActorSlot *m_pUnk2C;
     // 0x30: the running sequence instruction (0 none, 1 move, 2 turn).
     TINT m_iUnk30;
     TFLOAT m_fUnk34;               // 0x34: the squared distance to the camera

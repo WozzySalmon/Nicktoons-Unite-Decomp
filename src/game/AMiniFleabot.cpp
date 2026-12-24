@@ -22,17 +22,17 @@
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F074AB4.h"
+#include "game/AMotorComponentView.h"
 #include "game/TUnk7F16D5C4.h"
 #include "game/AModelManager.h"
 #include "game/AAIJumpTrajectory.h"
 #include "game/AParticleBurst.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "game/TUnk80195B58.h"
 #include "game/AProjectileManager.h"
 #include "game/AAINetwork.h"
-#include "game/TUnk80195D40.h"
-#include "game/TUnk80195DB8.h"
+#include "game/AShadowManagerView.h"
+#include "game/AExplosionManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
 #include "game/AProjectileFleabotBomb.h"
@@ -103,7 +103,7 @@ AMiniFleabot::AMiniFleabot()
     }
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
-    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
 }
 
 AMiniFleabot::~AMiniFleabot()
@@ -520,7 +520,7 @@ void AMiniFleabot::PlanJump()
 
 void AMiniFleabot::OnDeath()
 {
-    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

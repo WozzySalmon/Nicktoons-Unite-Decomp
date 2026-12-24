@@ -4,7 +4,7 @@ class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
 #include "game/AShieldDoomsday.h"
-#include "game/TUnk7F1E34B0.h"
+#include "game/ADashEffect.h"
 #include "toshi/TRef.h"
 
 class AAnimationBreakpoint;
@@ -83,7 +83,7 @@ public:
     TINT GetStartHealth();
     void SetShieldUp(TINT a_iUnk);
 
-    TUnk7F1E34B0 m_oUnk400;     // 0x400..0x417: the dash effect
+    ADashEffect m_oUnk400;     // 0x400..0x417: the dash effect
     TINT m_iUnk418;             // 0x418
     TINT m_iUnk41C;             // 0x41C: 1 between ImpactStart and ImpactEnd
     TINT m_iUnk420;             // 0x420

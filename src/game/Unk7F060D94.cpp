@@ -19,17 +19,17 @@ struct TUnk7F061178Textures {
     TUnk7F061178Description *m_pItems; // 0x4
 };
 
-TUnk7F060D94::TUnk7F060D94()
+ATexture::ATexture()
 {
     m_iUnk00 = 0;
     m_pTexture = TNULL;
 }
 
-TUnk7F060D94::~TUnk7F060D94()
+ATexture::~ATexture()
 {
 }
 
-TBOOL TUnk7F060D94::Init(void *a_pDescription)
+TBOOL ATexture::Init(void *a_pDescription)
 {
     struct TDescription {
         TUINT m_uiFormat;    // 0x0
@@ -70,7 +70,7 @@ TBOOL TUnk7F060D94::Init(void *a_pDescription)
     return TTRUE;
 }
 
-void TUnk7F060D94::Destroy()
+void ATexture::Destroy()
 {
     if (m_pTexture != TNULL) {
         m_pTexture->DestroySelf();

@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -147,7 +147,7 @@ AGUISaveSlot::~AGUISaveSlot()
     }
 }
 
-void AGUISaveSlot::Create(const TUnk7F1D7E78 *a_pRecord)
+void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
 {
     m_wszUnkA4 = TStringManager::String16Duplicate(a_pRecord->m_wsz30, -1);
     m_wszUnkA8 = TStringManager::String16Duplicate(a_pRecord->m_wsz34, -1);
@@ -155,7 +155,7 @@ void AGUISaveSlot::Create(const TUnk7F1D7E78 *a_pRecord)
     TFLOAT fWidth = a_pRecord->m_f48;
     TFLOAT fHeight = a_pRecord->m_p08->GetLineHeight() * a_pRecord->m_f54 + a_pRecord->m_f64;
 
-    TUnk7F211560Record oBar;
+    AGUIPictureEntryRecord oBar;
     oBar.m_pMaterial = a_pRecord->m_p10;
     oBar.m_uiColour = a_pRecord->m_ui2C;
     oBar.m_fWidth = fWidth;
@@ -171,7 +171,7 @@ void AGUISaveSlot::Create(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk68->m_uiFlags |= 1;
 
     m_pUnk84 = new AGUIMenuButton();
-    TUnk7F21171CRecord oText;
+    AGUIMenuButtonRecord oText;
     oText.m_pFont = a_pRecord->m_p08;
     oText.m_wszText = m_wszUnkA4;
     oText.m_fUnk24 = a_pRecord->m_p08->GetWidth(a_pRecord->m_wsz30, 1.0f);
@@ -214,7 +214,7 @@ void AGUISaveSlot::Create(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk78->m_uiFlags |= 1;
 
     m_pUnk88 = new AGUIMenuButton();
-    TUnk7F21171CRecord oText2;
+    AGUIMenuButtonRecord oText2;
     oText2.m_pFont = a_pRecord->m_p04;
     oText2.m_wszText = m_wszUnkA8;
     oText2.m_fUnk24 = a_pRecord->m_p04->GetWidth(a_pRecord->m_wsz34, 1.0f);
@@ -231,7 +231,7 @@ void AGUISaveSlot::Create(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk88->m_iUnkEC = 1;
 
     m_pUnk7C = new AGUISpinEntry();
-    TUnk7F2132F0Record oSub;
+    AGUISpinEntryRecord oSub;
     oSub.m_pSection = a_pRecord->m_p18;
     oSub.m_pFont = a_pRecord->m_p08;
     oSub.m_pFont2 = a_pRecord->m_p0C;
@@ -247,7 +247,7 @@ void AGUISaveSlot::Create(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk7C->m_uiFlags |= 1;
 
     m_pUnk80 = new AGUISpinEntry();
-    TUnk7F2132F0Record oSub2;
+    AGUISpinEntryRecord oSub2;
     oSub2.m_pFont = a_pRecord->m_p08;
     oSub2.m_pFont2 = a_pRecord->m_p0C;
     oSub2.m_uiUnk0C = a_pRecord->m_ui1C;
@@ -477,7 +477,7 @@ AGUISpinEntry::~AGUISpinEntry()
 // through the record's address register, like plain TUINT32 fields, and the
 // second record's through the stack pointer, like TColor fields (one record of
 // each kind matches).
-void AGUISpinEntry::Init(const TUnk7F2132F0Record *a_pRecord)
+void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
 {
     m_wszText = TStringManager::String16Duplicate(a_pRecord->m_wszText, -1);
     m_wszText2 = TStringManager::String16Duplicate(a_pRecord->m_wszText2, -1);
@@ -490,7 +490,7 @@ void AGUISpinEntry::Init(const TUnk7F2132F0Record *a_pRecord)
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight();
 
     m_pUnk64 = new AGUIMenuButton();
-    TUnk7F21171CRecord oText;
+    AGUIMenuButtonRecord oText;
     oText.m_pFont = a_pRecord->m_pFont;
     oText.m_wszText = m_wszText;
     oText.m_fUnk24 = a_pRecord->m_pFont->GetWidth(a_pRecord->m_wszText, 1.0f);
@@ -507,7 +507,7 @@ void AGUISpinEntry::Init(const TUnk7F2132F0Record *a_pRecord)
     m_pUnk64->m_iUnkEC = 1;
 
     m_pUnk68 = new AGUIMenuButton();
-    TUnk7F21171CRecord oText2;
+    AGUIMenuButtonRecord oText2;
     oText2.m_pFont = a_pRecord->m_pFont2;
     oText2.m_wszText = m_wszText2;
     oText2.m_fUnk24 = a_pRecord->m_pFont2->GetWidth(a_pRecord->m_wszText2, 1.0f);

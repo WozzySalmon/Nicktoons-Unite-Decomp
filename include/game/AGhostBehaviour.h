@@ -9,8 +9,8 @@ class AEnemy;
 class AGhostSchedule;
 class TVector4;
 class AZombieBehaviour;
-class TUnk80195B28Inner;
-class TUnk7F0DB188Target;
+class AGhostTuning;
+class APossessionTargetView;
 class AAIEnemyNode;
 
 // The behaviour of the ghosts (0x130 bytes), in

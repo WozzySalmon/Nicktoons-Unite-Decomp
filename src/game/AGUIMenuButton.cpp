@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -71,7 +71,7 @@ AGUIMenuButton::~AGUIMenuButton()
 
 // The style's assignment returns a copy (the original's stack copy of all
 // 0x28 bytes, never used).
-TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CRecord &a_rRecord)
+AGUIMenuButtonStyle AGUIMenuButtonStyle::operator=(const AGUIMenuButtonRecord &a_rRecord)
 {
     m_pFont = a_rRecord.m_pFont;
     TFree(m_wszText);
@@ -87,7 +87,7 @@ TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CRecord &a_rReco
     return *this;
 }
 
-void AGUIMenuButton::Create(const TUnk7F21171CRecord *a_pRecord)
+void AGUIMenuButton::Create(const AGUIMenuButtonRecord *a_pRecord)
 {
     m_oStyle = *a_pRecord;
     T2GUITextBox *pText = &m_oText;

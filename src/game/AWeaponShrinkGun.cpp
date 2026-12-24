@@ -1,7 +1,7 @@
 // Unit 0x7F19A674-0x7F19B2BC (was game/Unk7F19A674.cpp): AWeaponShrinkGun
 // (include/game/AWeaponShrinkGun.h).
 
-#pragma implementation "TUnk7F0A7CCC.h"
+#pragma implementation "AEnemyInRangeCallback.h"
 #include <new>
 // The original's .rodata has TRenderName's message between "bad_alloc" and
 // this unit's strings, so the file includes its header.
@@ -9,7 +9,7 @@
 #include "toshi/TRef.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponShrinkGun.h"
-#include "game/TUnk7F0A7CCC.h"
+#include "game/AEnemyInRangeCallback.h"
 
 TDEFINE_CLASS(AWeaponShrinkGun, AWeapon, 0x10000, 16);
 
@@ -75,7 +75,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) == 2) {
                 ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
                 ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
-                TUnk7F0A7CCC oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
+                AEnemyInRangeCallback oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
                 TUINT32 uiCount;
                 AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnkA0,
                         &uiCount, &oFilter, 0, 0x1F4, 0);

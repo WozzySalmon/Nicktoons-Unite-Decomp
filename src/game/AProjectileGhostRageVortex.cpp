@@ -20,8 +20,8 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
     m_fUnk60 = 0.0f;
     m_iUnk5C = -1;
     m_iUnk64 = -1;
-    m_aRefUnk40[0] = ((AModelManager *)TUnk801958A0::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart01", 0));
-    m_aRefUnk40[1] = ((AModelManager *)TUnk801958A0::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart02", 0));
+    m_aRefUnk40[0] = ((AModelManager *)AModelManagerView::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart01", 0));
+    m_aRefUnk40[1] = ((AModelManager *)AModelManagerView::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart02", 0));
 
     for (TINT i = 0; i < 2; i++) {
         m_aRefUnk40[i]->SetVisible(0);
@@ -40,7 +40,7 @@ AProjectileGhostRageVortex::~AProjectileGhostRageVortex()
         if (m_aRefUnk40[i]) {
             AModelInstance *pModel = m_aRefUnk40[i].Get();
             m_aRefUnk40[i] = TNULL;
-            ((AModelManager *)TUnk801958A0::ms_pSingleton)->DestroyInstance(pModel);
+            ((AModelManager *)AModelManagerView::ms_pSingleton)->DestroyInstance(pModel);
         }
     }
 }

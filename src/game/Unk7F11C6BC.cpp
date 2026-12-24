@@ -17,10 +17,10 @@
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1C9FA4.h"
+#include "game/AInGameMainMenuStateView.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AParticleBurst.h"
-#include "game/TUnk7F1F6E64.h"
+#include "game/ALinearPair.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
 #include "game/ALocaleEnumMap.h"
@@ -182,7 +182,7 @@ void AAbilityPod::CreateModels()
     ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
     {
@@ -309,11 +309,11 @@ void AAbilityPod::ShowPodMessage()
     if (m_pPlayer194 == TNULL || m_iUnk1B8 < 0)
         return;
 
-    TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(7);
+    AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(7);
     pState->Unk7F1CAAEC(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_pUnk318]);
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
 
-    TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
+    AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
 
     AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iUnk174);

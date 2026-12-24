@@ -67,7 +67,7 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(oDimensions, "AABBDimensions");
     SetHalfSize(oDimensions);
 
-    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("CanTrigger");
+    AEntityParam *pProperty = a_pProperties->FindParam("CanTrigger");
     if (pProperty != TNULL) {
         if (pProperty->m_iUnk08 == 7) {
             pName = pProperty->m_pUnk10;

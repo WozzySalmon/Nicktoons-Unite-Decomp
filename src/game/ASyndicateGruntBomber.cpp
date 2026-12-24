@@ -6,7 +6,7 @@
 // "bad_alloc" and TRenderName.h's message (checked byte for byte).
 #include "toshi/TRenderName.h"
 #include "game/ASyndicateGruntBomber.h"
-#include "game/TUnk80195B7C.h"
+#include "game/ASyndicateGruntData.h"
 
 TDEFINE_CLASS(ASyndicateGruntBomber, ASyndicateGrunt, 0x10000, 16);
 

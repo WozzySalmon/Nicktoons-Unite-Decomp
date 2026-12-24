@@ -93,13 +93,13 @@ AGUIMenuSlider::~AGUIMenuSlider()
 }
 
 
-void AGUIMenuSlider::Init(const TUnk7F213EE8Record *a_pRecord)
+void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
 {
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight() * a_pRecord->m_fScale;
     m_pFont = a_pRecord->m_pFont;
     m_iUnkAC = a_pRecord->m_uiUnk24;
     m_iUnkB0 = a_pRecord->m_uiUnk1C;
-    TUnk7F211560Record oBar;
+    AGUIPictureEntryRecord oBar;
     oBar.m_pMaterial = a_pRecord->m_pSection00;
     oBar.m_uiColour = a_pRecord->m_uiUnk28;
     oBar.m_fWidth = a_pRecord->m_fUnk30;
@@ -177,7 +177,7 @@ void AGUIMenuSlider::Init(const TUnk7F213EE8Record *a_pRecord)
 
     m_pUnk70 = new AGUIMenuButton();
     {
-        TUnk7F21171CRecord oText;
+        AGUIMenuButtonRecord oText;
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_pUnkB4;
         oText.m_fUnk24 = a_pRecord->m_pFont->GetWidth(m_pUnkB4, 1.0f);
@@ -203,7 +203,7 @@ void AGUIMenuSlider::Init(const TUnk7F213EE8Record *a_pRecord)
 
     m_pUnk74 = new AGUIMenuButton();
     {
-        TUnk7F21171CRecord oText;
+        AGUIMenuButtonRecord oText;
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_wszValue;
         oText.m_fUnk24 = a_pRecord->m_fUnk34;

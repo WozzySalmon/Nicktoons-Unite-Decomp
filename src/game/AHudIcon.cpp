@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -69,7 +69,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_uiUnkC0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
-    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
     m_pUnkB8 = new AGUIFadingPicture();

@@ -6,7 +6,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk7F015928.h"
-#include "game/TUnk80195958.h"
+#include "game/AWorldStateView.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIManager.h"
@@ -45,7 +45,7 @@ ACounterHudElement::~ACounterHudElement()
 
 TBOOL ACounterHudElement::OnAttach()
 {
-    m_oStyle.m_pFont = (T2GUIFont *)TUnk801956C4::ms_pValue;
+    m_oStyle.m_pFont = (T2GUIFont *)ATitleFont::ms_pValue;
 
     m_pUnk28 = new T2GUITextBox();
     m_pUnk28->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
@@ -152,7 +152,7 @@ void ACounterHudElement::Hide()
 {
     ShowCounter(0);
     TUnk7F015928::ms_pSingleton->m_iUnk8 = 0;
-    TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
+    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
     if (m_pUnk24 != TNULL) {
         TINT iSaved = m_iUnkF0;
         ShowComplete(0);
@@ -261,7 +261,7 @@ void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
 
 void ACounterHudElement::UpdateCounter()
 {
-    TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
+    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (ASubquestItemManager::IsSingletonCreated() == TTRUE) {
         m_iUnkE4 = ASubquestItemManager::ms_pSingleton->GetTokenTotal();
         Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(m_iUnkE4));

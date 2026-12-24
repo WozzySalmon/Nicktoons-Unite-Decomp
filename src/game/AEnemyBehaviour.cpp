@@ -15,11 +15,11 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195D48.h"
+#include "game/AGlowManagerView.h"
 
 // The player index an event id belongs to (GetAttackPlayer), and the hit kind
 // the entity's slot 98 takes (GetAttackKnockback).
@@ -35,7 +35,7 @@ extern TFLOAT g_fUnk80195ADC __asm__("lbl_80195ADC");
 extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
-TUnk8005D1E8 *AEnemyBehaviour::ms_pLOSCallback;
+AEnemyLOSCollisionFunctor *AEnemyBehaviour::ms_pLOSCallback;
 
 TClass *AEnemyBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AEnemyBehaviour::CreateTObject() { return new AEnemyBehaviour(); }
@@ -43,7 +43,7 @@ TObject *AEnemyBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 
 void AEnemyBehaviour::InitialiseClass()
 {
-    ms_pLOSCallback = new TUnk8005D1E8();
+    ms_pLOSCallback = new AEnemyLOSCollisionFunctor();
 }
 
 void AEnemyBehaviour::DeinitialiseClass()
@@ -109,7 +109,7 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
     TFLOAT fFriendDist = fPlayerDist;
     TVector4 vPos = GetOwner()->m_vTranslation;
     void *pOwnerUnk = GetOwner()->GetPhasedOut();
-    TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin();
+    AAIEnemyList::Iterator it = m_pUnk24.Begin();
     for (; it != m_pUnk24.End(); it++) {
         ANTCharEntity *pChar = it->m_pUnk08;
         TObject &rObject = *pChar;
@@ -166,8 +166,8 @@ AAIEnemyNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iId));
-    TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin();
-    TUnk7F0AEBDCNodeList::Iterator end = m_pUnk24.End();
+    AAIEnemyList::Iterator it = m_pUnk24.Begin();
+    AAIEnemyList::Iterator end = m_pUnk24.End();
     for (; it != end; ++it) {
         if (it->m_pUnk08 == (ANTCharEntity *)pPlayer)
             return it;
@@ -318,7 +318,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
             GetOwner()->m_oComponents.m_pNavigator->FaceDirection(vDir);
         }
     }
-    TUnk80195D48::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(pEnemy));
+    AGlowManagerView::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(pEnemy));
     if (pEnemy->IsDead() == 1) {
         if (pEnemy->GetState() == 0x83)
             return;
@@ -536,7 +536,7 @@ TBOOL AEnemyBehaviour::IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_p
 TVector4 AEnemyBehaviour::GetGroundPosition(ANTWorldEntity *a_pTarget)
 {
     TVector4 vPos = a_pTarget->m_vTranslation;
-    TUnk7F074AB4 *pMotor = a_pTarget->m_oComponents.m_pMotor;
+    AMotorComponentView *pMotor = a_pTarget->m_oComponents.m_pMotor;
     TBOOL bOnGround = pMotor->IsOnGround();
     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && !bOnGround)
         bOnGround = a_pTarget->m_oComponents.m_pMotor->m_iUnk80 == 2;

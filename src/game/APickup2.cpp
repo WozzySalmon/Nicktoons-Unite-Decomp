@@ -183,7 +183,7 @@ void APickup2::OnCollected()
     if (m_uiUnk15C == 0xFFFFFFFF)
         SetPickupCue(1);
     else
-        TUnk80195730::ms_pSingleton->PlayCue(m_uiUnk15C);
+        ASoundManagerView::ms_pSingleton->PlayCue(m_uiUnk15C);
 
     pBase = static_cast<ATriggerUtil *>(this);
     if (pBase->GetFirstTarget() != TNULL) {

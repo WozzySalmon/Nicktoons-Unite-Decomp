@@ -14,7 +14,7 @@
 #include "game/AFrontEndPreLevelMovieState.h"
 #include "game/AFrontEndSplashState.h"
 #include "game/AGoddardSaveState.h"
-#include "game/TUnk801956D8.h"
+#include "game/AGUISystemView.h"
 #include "game/AJoinManager.h"
 #include "game/AMusicManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -46,7 +46,7 @@ AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
     m_fUnk68 = 0.0f;
     m_iUnk74 = 1;
     AGameLoader::Unk7F00FCF4();
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
+    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -162,7 +162,7 @@ void AFrontEndMainMenuState::OnActivate()
     m_pUnk6C->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pUnk6C);
     m_pUnk6C->Tick(0.0f);
-    TUnk801956D8::ms_pSingleton->m_uiUnkD0 = 0xF;
+    AGUISystemView::ms_pSingleton->m_uiUnkD0 = 0xF;
     PrintMemInfo("FE", TNULL);
     m_iUnk74 = 1;
 }
@@ -181,9 +181,9 @@ void AFrontEndMainMenuState::OnDeactivate()
         m_pUnk6C = TNULL;
     }
 
-    TBOOL bSound = (TUnk80195730::ms_pSingleton != TNULL);
+    TBOOL bSound = (ASoundManagerView::ms_pSingleton != TNULL);
     if (bSound == TTRUE && m_iUnk74 == 1)
-        TUnk80195730::ms_pSingleton->Unk05();
+        ASoundManagerView::ms_pSingleton->Unk05();
 
     AFrontEndState::OnDeactivate();
     g_oTheApp.SetUnk74(0);

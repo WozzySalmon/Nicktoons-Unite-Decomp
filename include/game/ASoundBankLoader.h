@@ -2,17 +2,17 @@
 #define GAME_ASOUNDBANKLOADER_H
 
 #include "toshi/T2DynamicVector.h"
-#include "game/TUnkSingletonBase.h"
+#include "game/TStaticSingleton.h"
 
 class TStringPools;
 
 // A sound the preloader keeps: the sound bank (as the sound manager
 // returns it) and 1 when it is a wave bank, 0 when it is a sound bank.
-struct TUnk8019570CEntry {
-    TUnk8019570CEntry() {}
-    TUnk8019570CEntry(void *a_pBank, TINT a_iFlag) : m_pBank(a_pBank), m_iFlag(a_iFlag) {}
+struct APreloadedSound {
+    APreloadedSound() {}
+    APreloadedSound(void *a_pBank, TINT a_iFlag) : m_pBank(a_pBank), m_iFlag(a_iFlag) {}
     // Two entries are equal when they hold the same bank.
-    TBOOL operator==(const TUnk8019570CEntry &a_rOther) const { return m_pBank == a_rOther.m_pBank; }
+    TBOOL operator==(const APreloadedSound &a_rOther) const { return m_pBank == a_rOther.m_pBank; }
 
     void *m_pBank; // 0x0
     TINT m_iFlag;  // 0x4
@@ -21,9 +21,9 @@ struct TUnk8019570CEntry {
 // The sound loader at lbl_8019570C (0x38 bytes): it loads the sound banks
 // a level asks for and remembers them, so that they can be freed together.
 // The code is in game/Unk7F037D6C.cpp.
-class ASoundBankLoader : public TUnkSingletonBaseD<ASoundBankLoader> {
+class ASoundBankLoader : public TStaticSingletonCleared<ASoundBankLoader> {
 public:
-    typedef T2DynamicVector<TUnk8019570CEntry> Vector;
+    typedef T2DynamicVector<APreloadedSound> Vector;
 
     ASoundBankLoader();
     virtual ~ASoundBankLoader();

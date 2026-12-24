@@ -29,7 +29,7 @@ public:
     static const TFLOAT ms_afBeamOffsets[3]; // the beams' heights
     static const TVector4 ms_vUnk;
 
-    TUnk7F1415D0 m_aUnk110[3]; // 0x110
+    AElectricBeam m_aUnk110[3]; // 0x110
     TINT m_iUnk1AC;            // 0x1AC
 };
 

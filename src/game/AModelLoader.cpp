@@ -110,7 +110,7 @@ AModelLoader::AModelLoader()
         ASkinMaterial *pMaterial = ASkinShader::ms_pSingleton->CreateMaterial(0);
         pMaterial->Create(9);
         pMaterial->SetFlags(1, 0);
-        pMaterial->m_pTextures[0] = (TTexture *)(TUINT)TUnk80196130::ms_pSingleton->m_iUnk8;
+        pMaterial->m_pTextures[0] = (TTexture *)(TUINT)TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
         pMaterial->m_iNumTex = 1;
         s_pDefaultMaterial = pMaterial;
     }
@@ -234,7 +234,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 pTex3 = pRef3->m_pTexture;
             }
             if (pTex == TNULL)
-                pTex = (TTexture *)TUnk80196130::ms_pSingleton->m_iUnk8;
+                pTex = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
 
             TBOOL bAlpha = TFALSE;
             if (pTex->GetGXFormat() == 5 || pTex->GetGXFormat() == 6 ||

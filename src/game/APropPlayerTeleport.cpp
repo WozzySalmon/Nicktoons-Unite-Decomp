@@ -16,16 +16,16 @@
 
 extern const TINT lbl_80197CFC;
 
-typedef T2Vector<TUnk7F132398Entry, 8> APropPlayerTeleportList;
+typedef T2Vector<ATeleportEntry, 8> APropPlayerTeleportList;
 
 template <>
 TINT APropPlayerTeleportList::Size() const;
 template <>
-TUnk7F132398Entry *APropPlayerTeleportList::PushBack();
+ATeleportEntry *APropPlayerTeleportList::PushBack();
 template <>
-T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::GetIterator(TINT a_iIndex);
+T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::GetIterator(TINT a_iIndex);
 template <>
-T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator);
+T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator);
 
 
 
@@ -113,7 +113,7 @@ void APropPlayerTeleport::PostCreate()
 void APropPlayerTeleport::AddPlayers()
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-    TUnk7F132398Entry *pEntries = m_oPlayers.m_aItems;
+    ATeleportEntry *pEntries = m_oPlayers.m_aItems;
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
@@ -130,7 +130,7 @@ void APropPlayerTeleport::AddPlayers()
         if (bFound)
             continue;
 
-        TUnk7F132398Entry *pEntry = m_oPlayers.PushBack();
+        ATeleportEntry *pEntry = m_oPlayers.PushBack();
         if (pEntry == TNULL)
             continue;
 
@@ -150,7 +150,7 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
     TINT i = 0;
 
     while (i < m_oPlayers.Size()) {
-        TUnk7F132398Entry *pEntry = &m_oPlayers.At(i);
+        ATeleportEntry *pEntry = &m_oPlayers.At(i);
         TFLOAT fDelay = pEntry->m_fDelay - a_fDelta;
         pEntry->m_fDelay = fDelay;
         if (a_iArg == 1 || fDelay <= 0.0f) {
@@ -159,7 +159,7 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
 
             TVector4 vDestination = GetPlayerSpot(pPlayer->m_pUnk318);
 
-            TUnk7F074AB4 *pMotor;
+            AMotorComponentView *pMotor;
             if (pPlayer->m_pUnk44C != TNULL) {
                 pPlayer->m_pUnk44C->SetPosition(vDestination);
                 ANTCharEntity *pChar = pPlayer->m_pUnk44C;
@@ -206,25 +206,25 @@ TINT APropPlayerTeleportList::Size() const
 }
 
 template <>
-TUnk7F132398Entry *APropPlayerTeleportList::PushBack()
+ATeleportEntry *APropPlayerTeleportList::PushBack()
 {
     return &m_aItems[m_iNumElements++];
 }
 
 template <>
-T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::GetIterator(TINT a_iIndex)
+T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::GetIterator(TINT a_iIndex)
 {
     return Iterator(a_iIndex, this);
 }
 
 template <>
-T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator)
+T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator)
 {
     TINT i = a_rIterator.Index();
     for (; i < m_iNumElements - 1; i++)
         m_aItems[i] = m_aItems[i + 1];
 
-    m_aItems[m_iNumElements - 1] = TUnk7F132398Entry();
+    m_aItems[m_iNumElements - 1] = ATeleportEntry();
     m_iNumElements--;
 
     return Iterator(a_rIterator.m_iIndex, this);

@@ -19,9 +19,9 @@ extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 // The object the particle system passes to AParticleEmitStrategy::PickDirectionAndPosition as
 // its first argument. Only the offsets the emit strategies and the mesh
 // emitter read are known.
-class TUnk7F2346A0 {
+class AParticleEmitterData {
 public:
-    TUnk7F2346A0();
+    AParticleEmitterData();
     // Sets the fields back to their starting values.
     void Reset();
 
@@ -106,7 +106,7 @@ public:
     // The CreateTObject functions of AParticleEmitterMesh, Quad and Sprite
     // all pass lbl_800E86D0[0] to TMalloc, so the block comes from here.
 
-    TUnk7F2346A0 *m_pUnkC; // 0xC
+    AParticleEmitterData *m_pUnkC; // 0xC
     TNodeList<AParticle> m_oParticleList; // 0x10: the emitter's particles
 };
 

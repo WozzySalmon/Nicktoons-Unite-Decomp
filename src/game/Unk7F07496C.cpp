@@ -5,28 +5,28 @@
 #include "toshi/TMemory.h"
 #include "toshi/TTRB.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk80195998.h"
+#include "game/AGameplayDataFile.h"
 
-TTRB *TUnk80195998::ms_pTRB = TNULL;
+TTRB *AGameplayDataFile::ms_pTRB = TNULL;
 
 void LoadEntityData();
 void LoadEntityData()
 {
-    TUnk80195998::ms_pTRB = new TTRB;
-    if (TUnk80195998::ms_pTRB->Load("data/EntityData.trb", 0) != TTRB::ERROR_OK) {
-        if (TUnk80195998::ms_pTRB)
-            delete TUnk80195998::ms_pTRB;
-        TUnk80195998::ms_pTRB = TNULL;
+    AGameplayDataFile::ms_pTRB = new TTRB;
+    if (AGameplayDataFile::ms_pTRB->Load("data/EntityData.trb", 0) != TTRB::ERROR_OK) {
+        if (AGameplayDataFile::ms_pTRB)
+            delete AGameplayDataFile::ms_pTRB;
+        AGameplayDataFile::ms_pTRB = TNULL;
     } else {
-        AGameplayData::ms_pSingleton = (AGameplayData *)TUnk80195998::ms_pTRB->GetSymbolAddress("Main");
+        AGameplayData::ms_pSingleton = (AGameplayData *)AGameplayDataFile::ms_pTRB->GetSymbolAddress("Main");
     }
 }
 
 void UnloadEntityData();
 void UnloadEntityData()
 {
-    if (TUnk80195998::ms_pTRB)
-        delete TUnk80195998::ms_pTRB;
-    TUnk80195998::ms_pTRB = TNULL;
+    if (AGameplayDataFile::ms_pTRB)
+        delete AGameplayDataFile::ms_pTRB;
+    AGameplayDataFile::ms_pTRB = TNULL;
     AGameplayData::ms_pSingleton = TNULL;
 }

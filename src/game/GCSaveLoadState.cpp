@@ -9,7 +9,7 @@
 #include "game/AInputMapManager.h"
 #include "game/AGUIMenu.h"
 #include "game/AButtonHint.h"
-#include "game/TUnk801956C0.h"
+#include "game/AMenuFont.h"
 #include "game/TResetMonitor.h"
 #include "toshi/T2Locale.h"
 
@@ -55,7 +55,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pMenu = new AGUIMenu(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
         m_pMenu->AddTextEntry(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
@@ -64,7 +64,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     }
     m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(iRow, -1, 1);
-    TUnk801956C0 *pAnswerFont = TUnk801956C0::ms_pUnk801956C4;
+    AMenuFont *pAnswerFont = AMenuFont::ms_pUnk801956C4;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
@@ -109,7 +109,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pMenu = new AGUIMenu(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
         m_pMenu->AddTextEntry(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
@@ -118,7 +118,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     }
     m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(iRow, -1, 1);
-    TUnk801956C0 *pAnswerFont = TUnk801956C0::ms_pUnk801956C4;
+    AMenuFont *pAnswerFont = AMenuFont::ms_pUnk801956C4;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
@@ -175,7 +175,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pMenu = new AGUIMenu(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    AMenuFont *pFont = AMenuFont::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
         m_pMenu->AddTextEntry(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
@@ -184,7 +184,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     }
     m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(iRow, -1, 1);
-    TUnk801956C0 *pAnswerFont = TUnk801956C0::ms_pUnk801956C4;
+    AMenuFont *pAnswerFont = AMenuFont::ms_pUnk801956C4;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);

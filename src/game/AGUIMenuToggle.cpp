@@ -54,10 +54,10 @@ AGUIMenuToggle::~AGUIMenuToggle()
 }
 
 
-void AGUIMenuToggle::Create(const TUnk7F20F818 &a_rEntry)
+void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
 {
-    TUnk8019565C34 *pLook = AHudData::ms_pSingleton->m_pUnk34;
-    TUnk7F211560Record oPicture;
+    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pUnk34;
+    AGUIPictureEntryRecord oPicture;
     oPicture.m_pMaterial = a_rEntry.m_pMaterial;
     oPicture.m_fWidth = a_rEntry.m_fUnk20;
     oPicture.m_fHeight = a_rEntry.m_pFont->GetLineHeight() * a_rEntry.m_fUnk1C;
@@ -72,7 +72,7 @@ void AGUIMenuToggle::Create(const TUnk7F20F818 &a_rEntry)
 
     m_pUnk70 = new AGUIMenuButton();
     {
-        TUnk7F21171CRecord oText;
+        AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOn;
         oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
@@ -88,7 +88,7 @@ void AGUIMenuToggle::Create(const TUnk7F20F818 &a_rEntry)
 
     m_pUnk74 = new AGUIMenuButton();
     {
-        TUnk7F21171CRecord oText;
+        AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOff;
         oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
@@ -111,7 +111,7 @@ void AGUIMenuToggle::Create(const TUnk7F20F818 &a_rEntry)
 
     m_pUnk6C = new AGUIMenuButton();
     {
-        TUnk7F21171CRecord oText;
+        AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszTitle;
         oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);

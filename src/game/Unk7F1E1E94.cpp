@@ -1,6 +1,6 @@
-// Unit 0x7F1E1E94-0x7F1E20F8: TUnk7F1E1E94 (include/game/TUnk7F1E1E94.h), a
+// Unit 0x7F1E1E94-0x7F1E20F8: APlacedParticle (include/game/APlacedParticle.h), a
 // particle placed by hand each time it is updated.
-#include "game/TUnk7F1E1E94.h"
+#include "game/APlacedParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
@@ -8,7 +8,7 @@
 
 extern TPString8 lbl_80196E1C __asm__("lbl_80196E1C");
 
-TUnk7F1E1E94::TUnk7F1E1E94()
+APlacedParticle::APlacedParticle()
     : m_pUnk04(TNULL)
     , m_pUnk00(TNULL)
     , m_vUnk10(TVector4::VEC_ZERO)
@@ -17,30 +17,30 @@ TUnk7F1E1E94::TUnk7F1E1E94()
     m_fUnk24 = 1.0f;
 }
 
-TUnk7F1E1E94::~TUnk7F1E1E94()
+APlacedParticle::~APlacedParticle()
 {
     Stop();
 }
 
-void TUnk7F1E1E94::SetSize(TFLOAT a_fUnk)
+void APlacedParticle::SetSize(TFLOAT a_fUnk)
 {
     m_fUnk24 = a_fUnk;
     UpdateParticle();
 }
 
-void TUnk7F1E1E94::SetColour(TINT a_iUnk)
+void APlacedParticle::SetColour(TINT a_iUnk)
 {
     m_iUnk20 = a_iUnk;
     UpdateParticle();
 }
 
-void TUnk7F1E1E94::SetPosition(TVector4 &a_rVec)
+void APlacedParticle::SetPosition(TVector4 &a_rVec)
 {
     m_vUnk10 = a_rVec;
     UpdateParticle();
 }
 
-void TUnk7F1E1E94::Start()
+void APlacedParticle::Start()
 {
     AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80196E1C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
@@ -48,7 +48,7 @@ void TUnk7F1E1E94::Start()
     UpdateParticle();
 }
 
-void TUnk7F1E1E94::Stop()
+void APlacedParticle::Stop()
 {
     if (m_pUnk04)
         m_pUnk04->Reset();
@@ -56,7 +56,7 @@ void TUnk7F1E1E94::Stop()
     m_pUnk00 = TNULL;
 }
 
-void TUnk7F1E1E94::UpdateParticle()
+void APlacedParticle::UpdateParticle()
 {
     if (m_pUnk00) {
         if (m_pUnk04)

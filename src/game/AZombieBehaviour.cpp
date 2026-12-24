@@ -13,7 +13,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/AZombieBase.h"
-#include "game/TUnk80195B88.h"
+#include "game/AZombieData.h"
 #include "toshi/TVector4.h"
 
 TDEFINE_CLASS(AZombieBehaviour, AAIBehaviour, 0x10000, 16);
@@ -61,7 +61,7 @@ TINT AZombieBehaviour::ChooseFreeSchedule()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL) {
         TFLOAT fDistance = GetSelectedEnemyDistanceSq();
-        TFLOAT fRange = TUnk80195B88::ms_pSingleton->m_fUnk14;
+        TFLOAT fRange = AZombieData::ms_pSingleton->m_fUnk14;
         if (fDistance <= fRange * fRange)
             return 0x84;
     }
@@ -110,7 +110,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
             TFLOAT fDistance = GetSelectedEnemyDistanceSq();
             iState = 0;
             if (fDistance != -1.0f) {
-                TFLOAT fRange = TUnk80195B88::ms_pSingleton->m_fUnk14;
+                TFLOAT fRange = AZombieData::ms_pSingleton->m_fUnk14;
                 iState = fDistance <= fRange * fRange;
             }
         }

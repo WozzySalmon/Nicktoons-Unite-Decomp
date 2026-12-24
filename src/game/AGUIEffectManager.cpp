@@ -37,15 +37,15 @@ TBOOL AGUIEffectManager::OnCreate()
 
 TBOOL AGUIEffectManager::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TUnk7F0349AC::Iterator it = m_List.Begin();
+    AGUIEffectList::Iterator it = m_List.Begin();
 
     for (;;) {
-        TUnk7F0349AC::Iterator end = m_List.End();
+        AGUIEffectList::Iterator end = m_List.End();
         if (!(it != end))
             break;
 
-        TUnk7F034800Effect *pEffect = static_cast<TUnk7F034800Effect *>(it.m_pNode);
-        it = TUnk7F0349AC::Iterator(pEffect->m_pNext);
+        AGUIEffect *pEffect = static_cast<AGUIEffect *>(it.m_pNode);
+        it = AGUIEffectList::Iterator(pEffect->m_pNext);
         pEffect->m_fTime -= a_fDeltaTime;
         if (UpdateEffect(pEffect) == TFALSE) {
             pEffect->m_uiMode = 0;
@@ -57,7 +57,7 @@ TBOOL AGUIEffectManager::OnUpdate(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-TBOOL AGUIEffectManager::UpdateEffect(TUnk7F034800Effect *a_pEffect)
+TBOOL AGUIEffectManager::UpdateEffect(AGUIEffect *a_pEffect)
 {
     switch (a_pEffect->m_uiMode) {
     case 1: {
@@ -104,12 +104,12 @@ static TSTRIPPED TFLOAT AGUIEffectManager_StrippedConstants3(TFLOAT a_fValue)
     return a_fValue <= 1.0f ? 0.0f : a_fValue;
 }
 
-TUnk7F0349AC::Iterator TUnk7F0349AC::Begin() const
+AGUIEffectList::Iterator AGUIEffectList::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
 }
 
-TUnk7F0349AC::Iterator TUnk7F0349AC::End() const
+AGUIEffectList::Iterator AGUIEffectList::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
@@ -119,7 +119,7 @@ TUnk7F0349AC::Iterator TUnk7F0349AC::End() const
 // original linker did): a direct, non-virtual call of the effect's
 // destructor is what makes the compiler write the effect's vtable and its
 // inline destructor in this unit.
-static TSTRIPPED void AGUIEffectManager_StrippedEffectDestructor(TUnk7F034800Effect *a_pEffect)
+static TSTRIPPED void AGUIEffectManager_StrippedEffectDestructor(AGUIEffect *a_pEffect)
 {
-    a_pEffect->TUnk7F034800Effect::~TUnk7F034800Effect();
+    a_pEffect->AGUIEffect::~AGUIEffect();
 }

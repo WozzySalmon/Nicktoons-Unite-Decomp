@@ -24,7 +24,7 @@
 #include "game/TUnk7F063540.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
-#include "game/TUnk7F1B93D4.h"
+#include "game/AEscortWaypointView.h"
 #include "game/TUnk7F1B8028Callback.h"
 
 extern const TFLOAT lbl_80195CC8;
@@ -404,7 +404,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
     ACollisionObject *pIgnore = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
     TVector4 vDir;
     TVector4 vTarget;
-    TUnk7F0AEBDCNodeList oSorted;
+    AAIEnemyList oSorted;
 
     while (it != m_pUnk24.End()) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)(AAIEnemyNode *)it;
@@ -528,7 +528,7 @@ TVector4 AAIBehaviour::GetPathNodePosition()
 void AAIBehaviour::AdvancePathNode()
 {
     if (m_pUnkC8 != TNULL)
-        m_pUnkC8 = static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkD8;
+        m_pUnkC8 = static_cast<AEscortWaypointView *>(m_pUnkC8)->m_pUnkD8;
 }
 
 void AAIBehaviour::ResetComponent()

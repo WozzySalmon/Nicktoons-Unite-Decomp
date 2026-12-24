@@ -25,7 +25,7 @@ class T2GUIElement;
 // keeps the pooled strings "ParkManager" and "Start", as in OpenBarnyard.
 // Not a TTask here: the application calls Init, Update and Shutdown. The
 // code is in src/game/AGUISystem.cpp; the other units still see it through
-// TUnk801956D8 (game/TUnk801956D8.h, game/ALetterBoxHudElement.h).
+// AGUISystemView (game/AGUISystemView.h, game/ALetterBoxHudElement.h).
 class AGUISystem : public TSingleton<AGUISystem> {
 public:
     // Two arrays of 8-byte items that nothing in this unit fills.

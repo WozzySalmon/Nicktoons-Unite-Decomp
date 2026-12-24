@@ -43,7 +43,7 @@ void AFlyThroughState::OnInsertion()
     m_Unk58.m_fUnk58 = 0.5f;
     m_HUDParams.SetFlags(0x20);
     AHudElementManager::ms_pSingleton->AddMessageBox(&m_Hud);
-    m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
+    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
 
     for (TINT i = 0; i < 4; i++)

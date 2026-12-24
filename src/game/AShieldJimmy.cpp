@@ -28,7 +28,7 @@ AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
     : AShield(lbl_80197014, TString8("fx_jnshieldglow", TNULL), a_pUnk, a_fUnk)
 {
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new TUnk7F1EDF54();
+        m_apUnk150[i] = new AJimmyShieldImpact();
 
     for (TINT i = 0; i < 3; i++)
         m_aUnk180[i].SetPhase(i);

@@ -141,7 +141,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
-  `include/game/TUnk7F21C30C.h` crashed `Unk7F21C30C.cpp` by including
+  `include/game/AParticleSystemTypes.h` crashed `Unk7F21C30C.cpp` by including
   `game/AParticleSystemBase.h` next to `game/ASplashParticles.h`, which declares the
   same class.
 
@@ -216,7 +216,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A second base's vtable**: ProDG reuses the base's own vtable when the derived class overrides nothing from it, and a fresh copy has the subobject offset (e.g. `-0x18`) in slot 0. A local vtable with the base's exact slots and a 0 in slot 0 is an intermediate class; give it one `inline virtual` slot redeclared with the base function's `__asm__` name and no body (game/AAIMoveProbe.cpp, `TUnk80097BC0`). Local vtables of classes with only inline virtuals come out in the reverse order of the class declarations.
 
 <!-- archive: L1073-L1073 -->
-- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `TUnk7F182EBC`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
+- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `AFreezeRayFunctor`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
 
 <!-- archive: L1074-L1074 -->
 - **A class with only inline virtual functions** (`#pragma interface` header + `#pragma implementation "NAME.h"` in one unit): the unit emits the vtable, then the inline members in declaration order. Definitions with `__asm__` labels have to be `inline` outside the class body.
@@ -296,7 +296,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1494-L1502 -->
 - **Inline members defined in a header leak their strings into every unit
   that includes it.** Define a stripped inline whose strings belong to one
-  unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
+  unit in that unit's `.cpp` (ARibbonParticlesView's two ribbon strings live in
   APickupSolid.cpp).
   This includes a constructor's member initialisers: `ASSeqActor()
   : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
@@ -326,7 +326,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect
-  TUnk7F1F2734 is game/Unk7F1F2734.cpp. Like the other effect units
+  AInvulnerabilityImpact is game/Unk7F1F2734.cpp. Like the other effect units
   (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
   own string, after the `"bad_alloc"` and padding.
 
@@ -535,7 +535,7 @@ look at what is missing, extra, or in another order:
 
 <!-- archive: L2664-L2666 -->
 - **A second `"bad_alloc"` inside one unit's range** means two source
-  files: AShieldBob's impact effect (`game/TUnk7F1F1AF4.cpp`) ends with
+  files: AShieldBob's impact effect (`game/ABobShieldImpact.cpp`) ends with
   its vtable before AShieldVlad's own `"bad_alloc"`.
 
 <!-- archive: L2667-L2674 -->
@@ -575,7 +575,7 @@ look at what is missing, extra, or in another order:
   `t.SetTranslation(t.m_aVectors[2].x, t.m_aVectors[2].y + d)`: the store of
   the unchanged x is dropped, and the register choice and store order of a
   preceding `SetIdentity` follow the original (GCSaveLoadState,
-  AInGameQuitScreen, TUnk7F1CD46C).
+  AInGameQuitScreen, AInGamePlayerScreen).
 
 <!-- archive: L2696-L2698 -->
 - **dtk can miss a relocation**: a `lis` whose paired `lfs` sits after a
