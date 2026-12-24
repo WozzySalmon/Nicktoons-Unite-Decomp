@@ -9,7 +9,7 @@
 #include "game/AAIBehaviour.h"
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195B40.h"
+#include "game/AGhostRatData.h"
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
 
@@ -77,13 +77,13 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
         ((AGhostRat *)GetRat())->Disappear();
         return TTRUE;
     case 0x6F: {
-        m_fUnk5C = g_pUnk80195B40->m_fUnk10;
+        m_fUnk5C = g_pGhostRatData->m_fUnk10;
         ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         return !((AAINavigator *)m_pNavigator)
-                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
+                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fUnk14), 0, 0.01f, 0);
     }
     case 0x0F: {
-        m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pUnk80195B40->m_fUnk1C, g_pUnk80195B40->m_fUnk20);
+        m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fUnk1C, g_pGhostRatData->m_fUnk20);
         ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->SetPhasedOut(0);
         break;
     }
@@ -100,10 +100,10 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         m_fUnk5C -= a_fDeltaTime;
         if (m_fUnk5C <= 0.0f) {
             if (((AAINavigator *)m_pNavigator)
-                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
+                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fUnk14), 0, 0.01f, 0))
                 OnTaskFinished(0x6F, TFALSE);
             else
-                m_fUnk5C = g_pUnk80195B40->m_fUnk10;
+                m_fUnk5C = g_pGhostRatData->m_fUnk10;
         } else {
             UpdateMoveTask(a_fDeltaTime);
         }

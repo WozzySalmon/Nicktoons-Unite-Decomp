@@ -38,7 +38,7 @@
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
 // The angle where the element is fully open (pi - 0.9, set up when the game
 // starts; defined at the end of the unit).
@@ -61,7 +61,7 @@ static inline void AUpgradeMenuPanel_Resize(AUpgradeMenuPanel *a_pThis)
 }
 
 // Built when the game starts (fn_7F1D06AC).
-TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = lbl_801984C8 - 0.9f;
+TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = g_fPi - 0.9f;
 
 AUpgradeMenuPanel::AUpgradeMenuPanel(AWeaponUpgradeState *a_pState)
     : AUpgradePanel(a_pState), m_iUnk64(13), m_pUnk8C(TNULL), m_fUnkE8(0.0f), m_pFrame(TNULL),
@@ -191,7 +191,7 @@ TBOOL AUpgradeMenuPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::
 void AUpgradeMenuPanel::CreateNameBar()
 {
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
-    m_pTitleBox = new AGUIFrame(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pTitleBox = new AGUIFrame(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)g_apszFrameStyle);
     pRoot->AddChildTail(m_pTitleBox);
     m_pTitleBox->m_iPivot = m_pTitleBox->m_iAnchor = 4;
 
@@ -232,7 +232,7 @@ void AUpgradeMenuPanel::CreateFrames()
 {
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fX = 0.0f;
-    m_pFrame = new AGUIFrame(0x646464FF, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pFrame = new AGUIFrame(0x646464FF, 0xFF, 1, 0, (const TCHAR **)g_apszFrameStyle);
     pRoot->AddChildTail(m_pFrame);
     m_pFrame->m_iPivot = m_pFrame->m_iAnchor = 4;
     TFLOAT fWidth, fHeight;

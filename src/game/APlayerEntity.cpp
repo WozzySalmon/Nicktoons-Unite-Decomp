@@ -104,7 +104,7 @@ TINT lbl_801959FC = 0;
 const TCHAR *lbl_80195A00 = "SelectArrow";
 TINT lbl_80195A04 = 0;
 TINT lbl_80195A08 = 0;
-TINT lbl_80195A0C = 0; // the infinite ability power toggle (Unk7F009F24's menu)
+TINT g_iInfinitePower = 0; // the infinite ability power toggle (Unk7F009F24's menu)
 TINT lbl_80195A10 = 0;
 TINT lbl_80195A14 = 0;
 TINT lbl_80195A18 = 0;
@@ -177,7 +177,7 @@ extern const TINT lbl_80197CF8;
 
 extern const TINT lbl_80197CFC;
 
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 // The pooled animation names "run", "walk" and "idle" (game/APooledStrings.cpp's
 // table), and the slowest a walk or run animation plays.
@@ -232,9 +232,9 @@ TINT ToggleInfiniteEnergy();
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 // The entity-state tests (the original's small functions in ANTCharEntity's
 // unit).
@@ -255,13 +255,13 @@ static inline APropSeesaw *SeesawOf(TObject *a_pObject)
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 // The largest float (the first path's cost always wins in fn_7F0A6A28).
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
                   void *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceiiii");
 
-extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
+extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // The original has these small virtuals after the static initialiser, as
 // inline functions (written out with the vtable), so they are defined inline.
@@ -483,7 +483,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     }
     m_fUnk3C4 = GetIdleDelay();
     m_iMoveProbeFlags = 1;
-    m_pTargetMarkers = new T2DynamicVector<ATargetMarkers *>(&lbl_80197624, 4, 1);
+    m_pTargetMarkers = new T2DynamicVector<ATargetMarkers *>(&g_oGlobalAllocator, 4, 1);
     ATargetMarkers *pComponent;
     pComponent = new AInteractionMarkers(this);
     pComponent->CreateMarkers();
@@ -724,7 +724,7 @@ TINT APlayerEntity::UseTarget(void *a_pTargetVoid)
                 TVector4 vFace = a_pTarget->GetTranslation() - m_vPodPosition;
                 vFace.NormaliseXZ();
                 WalkTo(&m_vPodPosition, &vFace);
-                vStep.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A1C);
+                vStep.RotateY(g_fTwoPi / (TFLOAT)lbl_80195A1C);
             }
             if (i == lbl_80195A1C && m_iUnk400 == 1) {
                 m_iUnk40C = 0;
@@ -1669,7 +1669,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
                     SetState(9, -1.0f);
                     break;
                 }
-                vDirection.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A24);
+                vDirection.RotateY(g_fTwoPi / (TFLOAT)lbl_80195A24);
             }
             if (!bPlaced) {
                 APropBomb *pProp = m_pHeldProp;
@@ -1698,7 +1698,7 @@ void APlayerEntity::CreateHUD(AHudPair a_oPos, AHudPair a_oSize, TFLOAT a_f0, TF
 void APlayerEntity::AddEnergy(TINT a_iUnk)
 {
     TINT bBusy = 0;
-    if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || lbl_80195A0C != 0) {
+    if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || g_iInfinitePower != 0) {
         bBusy = 1;
     }
     if (bBusy != 1 || a_iUnk >= 0) {
@@ -1712,7 +1712,7 @@ void APlayerEntity::AddEnergy(TINT a_iUnk)
 void APlayerEntity::UpdatePendingEnergy(TFLOAT a_fDeltaTime)
 {
     TINT bBusy = 0;
-    if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || lbl_80195A0C != 0) {
+    if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || g_iInfinitePower != 0) {
         bBusy = 1;
     }
     if (bBusy == 1 && m_iUnk2F4 < 0) {
@@ -1940,7 +1940,7 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 TBOOL APlayerEntity::HasEnergy(TINT a_iCost)
 {
     TBOOL bResult = 0;
-    if (m_iUnk2E8 != 0 || m_iUnk2F8 != 0 || lbl_80195A0C != 0 || m_iEnergy >= a_iCost) {
+    if (m_iUnk2E8 != 0 || m_iUnk2F8 != 0 || g_iInfinitePower != 0 || m_iEnergy >= a_iCost) {
         bResult = 1;
     }
     return bResult;
@@ -1948,7 +1948,7 @@ TBOOL APlayerEntity::HasEnergy(TINT a_iCost)
 
 TINT ToggleInfiniteEnergy()
 {
-    lbl_80195A0C ^= 1;
+    g_iInfinitePower ^= 1;
     return 1;
 }
 
@@ -2263,7 +2263,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
     if (uiCount != 0) {
         ATargetQuery oQuery = { 0.5f, fRadius };
         if (uiCount > 1) {
-            TUnk7F076240List oResults(&lbl_80197624, uiCount, 0);
+            TUnk7F076240List oResults(&g_oGlobalAllocator, uiCount, 0);
             PushRefs((ASortedRef *)pFound, uiCount, &oResults);
             for (TINT i = 0; i < oResults.Size(); i++)
                 ConsiderTarget((ANTWorldEntity *)oResults.At(i)->m_pUnk0, &oQuery, a_iMode, iFlag);
@@ -3678,7 +3678,7 @@ TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
         AAINetwork::ClosestNodes::Iterator it;
         AAINetwork::ClosestNodes::Iterator itEnd;
         itEnd = rNodes.End();
-        TFLOAT fBestCost = lbl_801984EC;
+        TFLOAT fBestCost = g_fMaxFloat;
         AAINode *pBest = TNULL;
         AAINode *pLeaderNode = AAINetwork::GetSingleton()->GetClosestNode(pLeader->m_vTranslation, 20.0f, TNULL, 0);
         if (pLeaderNode == TNULL) {
@@ -3687,7 +3687,7 @@ TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
         AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
         TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-        T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);
+        T2DynamicVector<AAINode *> oPath(&g_oGlobalAllocator, 0x20, 0x20);
         TINT iStaleFlags = FindComponent<AAIPathFinder>()->m_iMoveMask;
         for (it = rNodes.Begin(); it != itEnd; ++it) {
             AAINode *pNode = it.Value().pNode;

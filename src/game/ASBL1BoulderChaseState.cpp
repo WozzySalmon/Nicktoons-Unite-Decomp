@@ -11,7 +11,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/APlayerBehaviour.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
 TDEFINE_CLASS(ASBL1BoulderChaseState, AMiniGameState, 0, 4);
 
@@ -21,7 +21,7 @@ template <>
 void T2DynamicVector<ACurveElement>::Clear();
 
 ASBL1BoulderChaseState::ASBL1BoulderChaseState()
-    : m_vecCameras(&lbl_80197624, 0x20, 0x20), m_vecTargets(&lbl_80197624, 0x20, 0x20),
+    : m_vecCameras(&g_oGlobalAllocator, 0x20, 0x20), m_vecTargets(&g_oGlobalAllocator, 0x20, 0x20),
       m_iCamera(0), m_fCurvePosition(0.0f), m_fCameraTime(0.0f)
 {
 }

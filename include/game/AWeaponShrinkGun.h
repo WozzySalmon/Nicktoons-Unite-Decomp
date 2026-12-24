@@ -38,7 +38,7 @@ inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aRays[0].IsAiming(); 
 // Defined inline: the original emits this copy after the static initialiser.
 inline TINT AWeaponShrinkGun::GetWeaponType() { return 9; }
 
-// lbl_801958A0 is a pointer to the model manager at AApplication+0x40.
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+// g_pModelManager is a pointer to the model manager at AApplication+0x40.
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 #endif

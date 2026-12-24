@@ -14,7 +14,7 @@
 #include "game/ASoundManager.h"
 #include "toshi/TMath.h"
 
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
 // The easing function the lists slide with (the cosine?).
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
@@ -31,7 +31,7 @@ TUINT32 g_uiUnk801974B8 __asm__("lbl_801974B8") = MakeColour(0x80, 0x80, 0x80, 0
 
 TUINT32 g_uiUnk801974BC __asm__("lbl_801974BC") = MakeColour(0x04, 0x3B, 0x3E, 0xBF);
 
-TFLOAT g_fUnk801974C0 __asm__("lbl_801974C0") = lbl_801984C8 - 0.9f;
+TFLOAT g_fUnk801974C0 __asm__("lbl_801974C0") = g_fPi - 0.9f;
 
 const TUINT32 g_uiUnk801974C4 __asm__("lbl_801974C4") = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
 
@@ -149,7 +149,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pHolder->SetDimensions(m_fWidth, m_fHeight);
     m_pHolder->SetAttachment(m_iUnk6C, m_iUnk70);
 
-    m_pFrame = new AGUIFrame(iColourA, iColourB, 0, 1, (const TCHAR **)lbl_800A5004);
+    m_pFrame = new AGUIFrame(iColourA, iColourB, 0, 1, (const TCHAR **)g_apszFrameStyle);
     m_pHolder->AddChildTail(m_pFrame);
 
     T2GUITextureSection *pEntry = Unk7F2AECAC(GetPictureName());

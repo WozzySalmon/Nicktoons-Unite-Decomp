@@ -92,7 +92,7 @@ void A2GUIRenderer::ScaleCoords(TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = (TFLOAT)pMode->m_iWidth / fWidth;
     TFLOAT fScaleY = (TFLOAT)pMode->m_iHeight / fHeight;
     *a_pfX /= fScaleX;
@@ -105,7 +105,7 @@ void A2GUIRenderer::BeginScene()
     m_fScaleY = m_pDisplayContext->m_fScaleY;
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = (TFLOAT)pMode->m_iWidth / fWidth;
     TFLOAT fScaleY = (TFLOAT)pMode->m_iHeight / fHeight;
     m_pDisplayContext->m_fScaleX = fScaleX;

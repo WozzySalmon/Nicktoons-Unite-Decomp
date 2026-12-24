@@ -25,7 +25,7 @@ extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
 extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 extern TPString8 g_strPhaseSoldierSummon __asm__("g_strPhaseSoldierSummon");
 extern TPString8 g_strPhaseSoldierSummonChargeup __asm__("g_strPhaseSoldierSummonChargeup");
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1);
 
@@ -66,7 +66,7 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
 void APhaseSoldierSummon::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
-    m_pSummonAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pSummonAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pSummonAnimation->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);

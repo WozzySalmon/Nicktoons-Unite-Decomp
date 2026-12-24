@@ -21,7 +21,7 @@
 TDEFINE_CLASS_NORUNTIME(AInputMap, TObject, 0x10000, 1);
 
 AInputMap::AInputMap(const TPString8 &a_rName)
-    : m_Name(a_rName), m_DoodadToCommandMap(&lbl_80197624)
+    : m_Name(a_rName), m_DoodadToCommandMap(&g_oGlobalAllocator)
 {
 }
 

@@ -38,17 +38,17 @@ AWeaponFoamGloves::AWeaponFoamGloves()
     for (TINT i = 0; i < 32; i++)
         new (&((TMatrix44 *)pBuffer)[i]) TMatrix44();
     m_pMatrixBuffer = pBuffer;
-    m_pRightGlove = lbl_801958A0->CreateInstance(TString8("bob_glove_R", 0));
+    m_pRightGlove = g_pModelManager->CreateInstance(TString8("bob_glove_R", 0));
     m_pRightGlove->SetVisible(0);
     m_pRightGlove->Unk7F05D0AC();
-    m_pLeftGlove = lbl_801958A0->CreateInstance(TString8("bob_glove_L", 0));
+    m_pLeftGlove = g_pModelManager->CreateInstance(TString8("bob_glove_L", 0));
     m_pLeftGlove->SetVisible(0);
     m_pLeftGlove->Unk7F05D0AC();
     TFLOAT *pTimers = m_afTrailTimes;
     m_iRightBone = m_pRightGlove->GetBone(TString8("trail", 0));
     m_iLeftBone = m_pLeftGlove->GetBone(TString8("trail", 0));
     for (TINT i = 0; i < 2; i++) {
-        m_apTrailModels[i] = lbl_801958A0->CreateInstance(TString8("fx_sbtrail", 0));
+        m_apTrailModels[i] = g_pModelManager->CreateInstance(TString8("fx_sbtrail", 0));
         if (m_apTrailModels[i] != TNULL) {
             m_apTrailModels[i]->SetBlendModeAlpha();
             m_apTrailModels[i]->SetFXMaterialFlag(0);
@@ -68,12 +68,12 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
     {
         AModelInstance *pModel = m_pRightGlove.Get();
         m_pRightGlove = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     {
         AModelInstance *pModel = m_pLeftGlove.Get();
         m_pLeftGlove = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pEmitter) {
         TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
@@ -89,7 +89,7 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         if (m_apTrailModels[i]) {
             AModelInstance *pModel = m_apTrailModels[i].Get();
             m_apTrailModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }

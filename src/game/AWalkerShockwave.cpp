@@ -39,7 +39,7 @@ AWalkerShockwave::AWalkerShockwave()
 
     CreateAnimations();
 
-    m_pModel = lbl_801958A0->CreateInstance(TString8("fx_walkershockwaveadd", TNULL));
+    m_pModel = g_pModelManager->CreateInstance(TString8("fx_walkershockwaveadd", TNULL));
 
     m_pModel->SetBlendModeByClass();
     SetMatrix(TMatrix44::IDENTITY);
@@ -51,7 +51,7 @@ AWalkerShockwave::~AWalkerShockwave()
     AModelInstance *pOldModel = m_pModel.Get();
     if (pOldModel) {
         m_pModel = TNULL;
-        lbl_801958A0->DestroyInstance(pOldModel);
+        g_pModelManager->DestroyInstance(pOldModel);
     }
 
     {
@@ -66,7 +66,7 @@ void AWalkerShockwave::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pAnim = new ANamedAnimation(&lbl_80197624);
+    m_pAnim = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     oVec.m_oVec.x = 0.0f;

@@ -19,7 +19,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195B70.h"
+#include "game/APopperData.h"
 #include "game/AExplosionManager.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
@@ -28,7 +28,7 @@ extern TPString8 g_strPopperMineExplodeDark;
 extern TPString8 g_strPopperMineExplodeLight;
 extern TPString8 g_strPopperMineShockwave;
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 // Degrees to radians. An inline, because the original multiplies the two
 // constants at run time (each function has its own copy of pi / 180 in its
@@ -52,17 +52,17 @@ AProjectilePopperMine::~AProjectilePopperMine()
     if (m_pBody) {
         AModelInstance *pModel = m_pBody.Get();
         m_pBody = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pPulse) {
         AModelInstance *pModel = m_pPulse.Get();
         m_pPulse = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pGlow) {
         AModelInstance *pModel = m_pGlow.Get();
         m_pGlow = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -95,7 +95,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         break;
     case 1: {
         if (m_iUnk58 == 1)
-            m_vVelocity.y += a_fDeltaTime * TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk20;
+            m_vVelocity.y += a_fDeltaTime * APopperData::ms_pSingleton->m_pUnk0->m_fUnk20;
         else
             m_vVelocity.y += a_fDeltaTime * 17.0f;
 
@@ -219,7 +219,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                     m_pPulse->SetOpacity(fAlpha);
             }
         }
-        TFLOAT fLimit = TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk4;
+        TFLOAT fLimit = APopperData::ms_pSingleton->m_pUnk0->m_fUnk4;
         if (m_fMineTime >= fLimit) {
             StartFalling();
         } else {
@@ -228,7 +228,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                 TFLOAT fElapsed = 3.0f - fLeft;
                 TFLOAT fRatio = fElapsed * 0.33333334f;
                 TFLOAT fSin, fCos;
-                TMath::SinCos(lbl_801984D0 * (fRatio * 3.0f + 3.0f) * fElapsed, fSin, fCos);
+                TMath::SinCos(g_fTwoPi * (fRatio * 3.0f + 3.0f) * fElapsed, fSin, fCos);
                 fSin = (fSin + 1.0f) * 0.5f;
                 TFLOAT fMin = fRatio * 0.3f + 0.2f;
                 TFLOAT fMax = fRatio * 0.39999998f + 0.6f;
@@ -285,17 +285,17 @@ void AProjectilePopperMine::Finish()
     if (m_pBody) {
         AModelInstance *pModel = m_pBody.Get();
         m_pBody = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pPulse) {
         AModelInstance *pModel = m_pPulse.Get();
         m_pPulse = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pGlow) {
         AModelInstance *pModel = m_pGlow.Get();
         m_pGlow = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 
     m_iMineState = 0;
@@ -304,8 +304,8 @@ void AProjectilePopperMine::Finish()
 
 void AProjectilePopperMine::CheckTargetsNear()
 {
-    TFLOAT fRange = m_iUnk58 == 0 ? TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk8
-                                  : TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnkC;
+    TFLOAT fRange = m_iUnk58 == 0 ? APopperData::ms_pSingleton->m_pUnk0->m_fUnk8
+                                  : APopperData::ms_pSingleton->m_pUnk0->m_fUnkC;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, fRange, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -347,7 +347,7 @@ void AProjectilePopperMine::HitCharactersNearby()
     TINT iType = static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed ? 0x33 : 0x4F;
     TVector4 v(m_vPosition);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, APopperData::ms_pSingleton->m_pUnk0->m_fUnk10,
             &uiCount, 0, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -382,17 +382,17 @@ void AProjectilePopperMine::StartFalling()
 void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     if (!m_pBody) {
-        m_pBody = lbl_801958A0->CreateInstance(TString8("planktonpoppermine"));
+        m_pBody = g_pModelManager->CreateInstance(TString8("planktonpoppermine"));
         SetModelUnk20(m_pBody, 0.5f);
         m_pBody->SetVisible(1);
     }
     if (!m_pPulse) {
-        m_pPulse = lbl_801958A0->CreateInstance(TString8("planktonpopperminepulse"));
+        m_pPulse = g_pModelManager->CreateInstance(TString8("planktonpopperminepulse"));
         m_pPulse->SetBlendModeAlpha();
         m_pPulse->SetVisible(0);
     }
     if (!m_pGlow) {
-        m_pGlow = lbl_801958A0->CreateInstance(TString8("planktonpoppermineglow"));
+        m_pGlow = g_pModelManager->CreateInstance(TString8("planktonpoppermineglow"));
         m_pGlow->SetBlendModeAlpha();
         m_pGlow->m_iFlags |= 0x10;
         m_pGlow->SetVisible(0);

@@ -17,7 +17,7 @@ TClass AKeyFrameLibraryManager::ms_oClass("AKeyFrameLibraryManager", &TObject::m
                        AKeyFrameLibraryManager::InitialiseClass, AKeyFrameLibraryManager::DeinitialiseClass, 0x10000,
                        sizeof(AKeyFrameLibraryManager), 4);
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // GCC writes the map's members out of line in this unit, as in the original.
 // Only the copies the original emits are instantiated here.
@@ -66,7 +66,7 @@ static inline AKeyFrameLibraryManager::LibraryMap::Iterator FindLibrary(AKeyFram
 }
 
 AKeyFrameLibraryManager::AKeyFrameLibraryManager()
-    : m_oLibraries(&lbl_80197624)
+    : m_oLibraries(&g_oGlobalAllocator)
 {
     m_oMutex.Create();
 }

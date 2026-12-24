@@ -37,14 +37,14 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     pGhost0->SetUp(m, 0.0f, a_fUnk);
 
     m = TMatrix44::IDENTITY;
-    m.RotateZ2(lbl_801984C8 * 0.33333334f);
-    m.RotateX2(2.0f * lbl_801984C8 * 0.33333334f);
+    m.RotateZ2(g_fPi * 0.33333334f);
+    m.RotateX2(2.0f * g_fPi * 0.33333334f);
     pGhost1->SetModel(TString8("fx_vladshieldghost", TNULL));
     pGhost1->SetUp(m, 0.33333334f, a_fUnk);
 
     m = TMatrix44::IDENTITY;
-    m.RotateZ2(2.0f * lbl_801984C8 * 0.33333334f);
-    m.RotateX2(lbl_801984C8 * -0.66666669f);
+    m.RotateZ2(2.0f * g_fPi * 0.33333334f);
+    m.RotateX2(g_fPi * -0.66666669f);
     pGhost2->SetModel(TString8("fx_vladshieldghost", TNULL));
     pGhost2->SetUp(m, 0.66666669f, a_fUnk);
     m_iUnk170 = 0x43;

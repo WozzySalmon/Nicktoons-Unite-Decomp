@@ -28,7 +28,7 @@
 #include "game/AAIJumpTrajectory.h"
 #include "game/AParticleBurst.h"
 #include "game/ALinearPair.h"
-#include "game/TUnk80195B58.h"
+#include "game/AMiniFleabotData.h"
 #include "game/AProjectileManager.h"
 #include "game/AAINetwork.h"
 #include "game/AShadowManagerView.h"
@@ -59,10 +59,10 @@ extern TPString8 g_strFleabotMissile __asm__("g_strFleabotMissile");
 extern TPString8 g_strDustRing;
 extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern TPooledString8 *g_strShoot __asm__("g_strShoot");
 extern TPooledString8 *g_strSpawn __asm__("g_strSpawn");
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 extern TINT lbl_80195B08 __asm__("lbl_80195B08");
 
 TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
@@ -89,7 +89,7 @@ AMiniFleabot::AMiniFleabot()
     ANTCharEntity *pChar = this;
     pChar->m_fSpeed = 6.0f;
     pChar->m_fMoveSpeed = 6.0f;
-    pChar->m_iMaxHealth = g_pUnk80195B58->m_pUnk0->m_iUnk0;
+    pChar->m_iMaxHealth = g_pMiniFleabotData->m_pUnk0->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(6.0f);
     m_oEntityFlags.Set(2, TFALSE);
@@ -144,7 +144,7 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
         TVector4 vForward;
         vForward = GetFacing();
         vForward.NormaliseXZ();
-        if (vForward.GetAngleBetweenVector(vTarget) > lbl_801984C8 * 0.2f) {
+        if (vForward.GetAngleBetweenVector(vTarget) > g_fPi * 0.2f) {
             StopJumpEffect();
             ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x64);
         }
@@ -250,7 +250,7 @@ void AMiniFleabot::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
     struct Values {
         TFLOAT x, y, z, w;
     };
-    static Values s_oValues = { lbl_801984C8, 0.5f, 3.5f, 9.0f };
+    static Values s_oValues = { g_fPi, 0.5f, 3.5f, 9.0f };
     a_rOut = reinterpret_cast<TVector4 &>(s_oValues);
 }
 
@@ -376,7 +376,7 @@ void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 0x65:
         if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 1) {
             AAnimatableObject *pAnim = m_pAnimD0;
-            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pUnk80195B58->m_pUnk0->m_fUnk20);
+            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pMiniFleabotData->m_pUnk0->m_fUnk20);
         }
         break;
     }
@@ -416,19 +416,19 @@ void AMiniFleabot::PlanJump()
         else
             fSide = 1.0f;
 
-        if (fDistance < g_pUnk80195B58->m_pUnk4->m_fUnk4) {
+        if (fDistance < g_pMiniFleabotData->m_pUnk4->m_fUnk4) {
             vSearch = m_vTranslation -
-                      vDirection * (g_pUnk80195B58->m_pUnk4->m_fUnk8 * 0.5f - fDistance) * fSide;
-        } else if (fDistance < g_pUnk80195B58->m_pUnk0->m_fUnk4) {
+                      vDirection * (g_pMiniFleabotData->m_pUnk4->m_fUnk8 * 0.5f - fDistance) * fSide;
+        } else if (fDistance < g_pMiniFleabotData->m_pUnk0->m_fUnk4) {
             vSearch = m_vTranslation + vDirection * fDistance * fSide;
         } else {
-            vSearch = m_vTranslation + vDirection * g_pUnk80195B58->m_pUnk0->m_fUnk4 * fSide;
+            vSearch = m_vTranslation + vDirection * g_pMiniFleabotData->m_pUnk0->m_fUnk4 * fSide;
         }
 
         AAINetwork::ClosestNodes::Iterator it;
         AAINetwork::ClosestNodes::Iterator itEnd;
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(
-            vSearch, lbl_80195B08, g_pUnk80195B58->m_pUnk0->m_fUnk4, 0xFF);
+            vSearch, lbl_80195B08, g_pMiniFleabotData->m_pUnk0->m_fUnk4, 0xFF);
         itEnd = rNodes.End();
         it = rNodes.Begin();
         for (; it != itEnd; ++it) {
@@ -459,7 +459,7 @@ void AMiniFleabot::PlanJump()
             if (bOccupied || !bGround)
                 continue;
             if (TVector4::DistanceXZ(pNode->m_vPosition, m_vTranslation) >=
-                g_pUnk80195B58->m_pUnk0->m_fUnk4 * 1.5f)
+                g_pMiniFleabotData->m_pUnk0->m_fUnk4 * 1.5f)
                 continue;
 
             TVector4 vStart;
@@ -467,9 +467,9 @@ void AMiniFleabot::PlanJump()
             TVector4 vNode;
             vNode = pNode->m_vPosition;
             m_iLineOfSight = 1;
-            TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
+            TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
             TFLOAT fHeight =
-                TVector4::DistanceXZ(vNode, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
+                TVector4::DistanceXZ(vNode, m_vTranslation) / g_pMiniFleabotData->m_pUnk0->m_fUnk4 + 2.0f;
             m_oJump.SetTimeScale(0.7f);
             m_oJump.Create(vGravity, m_vTranslation, vNode,
                                   TMath::Min(m_vTranslation.y, vNode.y) - fHeight);
@@ -506,8 +506,8 @@ void AMiniFleabot::PlanJump()
         }
     }
 
-    TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
-    TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
+    TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
+    TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pMiniFleabotData->m_pUnk0->m_fUnk4 + 2.0f;
     m_oJump.SetTimeScale(0.7f);
     TFLOAT fApex = (GetTranslation().y + vTarget.y) * 0.5f - fHeight;
     const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
@@ -538,9 +538,9 @@ void AMiniFleabot::Reset(TINT a_iUnk)
 void AMiniFleabot::StartShockwave()
 {
     if (m_oModelRefs[0].Get() == TNULL)
-        m_oModelRefs[0] = lbl_801958A0->CreateInstance(TString8("fx_flearobotshockwave"));
+        m_oModelRefs[0] = g_pModelManager->CreateInstance(TString8("fx_flearobotshockwave"));
     if (m_oModelRefs[1].Get() == TNULL)
-        m_oModelRefs[1] = lbl_801958A0->CreateInstance(TString8("fx_flearobotvolumelight"));
+        m_oModelRefs[1] = g_pModelManager->CreateInstance(TString8("fx_flearobotvolumelight"));
 
     if (m_oModelRefs[0].Get() != TNULL && m_oModelRefs[1].Get() != TNULL) {
         m_oModelRefs[0]->SetVisible(1);
@@ -663,12 +663,12 @@ void AMiniFleabot::StopShockwave()
     AModelInstance *pShock = m_oModelRefs[0].Get();
     if (pShock) {
         m_oModelRefs[0] = TNULL;
-        lbl_801958A0->DestroyInstance(pShock);
+        g_pModelManager->DestroyInstance(pShock);
     }
     AModelInstance *pLight = m_oModelRefs[1].Get();
     if (pLight) {
         m_oModelRefs[1] = TNULL;
-        lbl_801958A0->DestroyInstance(pLight);
+        g_pModelManager->DestroyInstance(pLight);
     }
 }
 

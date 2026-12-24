@@ -13,7 +13,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The travelator's three "TriggerBy" names (the table after
 // APropMiniGameTrigger's), defined below ProcessParams: its strings follow
@@ -28,8 +28,8 @@ TDEFINE_CLASS(APropTravelator, APropTrigger, 0x10000, 16);
 
 APropTravelator::APropTravelator()
     : m_vDirection(TVector4::VEC_ZERO), m_fSpeed(0.0f), m_vVelocity(TVector4::VEC_ZERO),
-      m_iTriggerBy(0), m_iCanTrigger(0), m_oEntries(&lbl_80197624, 8, 8),
-      m_oClasses(&lbl_80197624, 8, 8)
+      m_iTriggerBy(0), m_iCanTrigger(0), m_oEntries(&g_oGlobalAllocator, 8, 8),
+      m_oClasses(&g_oGlobalAllocator, 8, 8)
 {
 }
 
@@ -43,7 +43,7 @@ void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
 {
     AEntityParam *pProperty = a_pProperties->FindParam("Direction");
     if (pProperty != TNULL) {
-        T2DynamicVector<TVector4> oPoints(&lbl_80197624, 2, 0);
+        T2DynamicVector<TVector4> oPoints(&g_oGlobalAllocator, 2, 0);
         const TFLOAT *pData = (const TFLOAT *)pProperty->m_pUnk10;
         for (TINT i = 0; i < pProperty->m_iUnk0C; i += 7) {
             TVector4 oValue;

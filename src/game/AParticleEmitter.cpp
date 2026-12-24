@@ -55,7 +55,7 @@ extern TPString8 g_strAxis __asm__("g_strAxis");
 
 // The shortest particle life (a frame at 30 frames a second); the variable
 // is in another unit's .sdata.
-extern TFLOAT g_fMinParticleLifeTime __asm__("lbl_80195EF0");
+extern TFLOAT g_fMinParticleLifeTime __asm__("g_fMinParticleLifeTime");
 
 // The scales of the initial colour's red, green, blue and alpha (all 1.0f;
 // defined at the end of the file so they are loaded from .sdata2).
@@ -64,7 +64,7 @@ extern const TFLOAT lbl_801984B0;
 extern const TFLOAT lbl_801984B4;
 extern const TFLOAT lbl_801984B8;
 // 2 pi (in another unit's .sdata2).
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS_NORUNTIME(AParticleEmitter, TObject, 0x10000, 1);
 TDEFINE_CLASS(AParticleEmitterType, TObject, 0x10000, 16);
@@ -264,7 +264,7 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
             m_oAffectors.PushBack(pAffector);
         } else if (it->m_oName.m_strName.GetPtr() == g_strUV.GetPtr()) {
             PPropertyValueArray *pUV = it->m_oValue.GetArray();
-            ATextureFrame *pEntry = new (g_pUnk800E86D0[0]) ATextureFrame;
+            ATextureFrame *pEntry = new (g_apPoolBlocks[0]) ATextureFrame;
             pEntry->m_vUV.x = pUV->GetValue(0)->GetFloat();
             pEntry->m_vUV.y = pUV->GetValue(1)->GetFloat();
             pEntry->m_fWidth = pUV->GetValue(2)->GetFloat();
@@ -514,18 +514,18 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
         if (pParticle->m_uiFlags & 1) {
             vSpin.z *= a_fDeltaTime;
             vAngle.z += vSpin.z;
-            if (TMath::Abs(vAngle.z) >= lbl_801984D0)
+            if (TMath::Abs(vAngle.z) >= g_fTwoPi)
                 vAngle.z = 0.0f;
         } else {
             vSpin.x *= a_fDeltaTime;
             vSpin.y *= a_fDeltaTime;
             vSpin.z *= a_fDeltaTime;
             vAngle += vSpin;
-            if (TMath::Abs(vAngle.x) >= lbl_801984D0)
+            if (TMath::Abs(vAngle.x) >= g_fTwoPi)
                 vAngle.x = 0.0f;
-            if (TMath::Abs(vAngle.y) >= lbl_801984D0)
+            if (TMath::Abs(vAngle.y) >= g_fTwoPi)
                 vAngle.y = 0.0f;
-            if (TMath::Abs(vAngle.z) >= lbl_801984D0)
+            if (TMath::Abs(vAngle.z) >= g_fTwoPi)
                 vAngle.z = 0.0f;
         }
 

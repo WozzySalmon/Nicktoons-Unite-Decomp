@@ -35,14 +35,14 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Stand-in for code the original's linker removed: its -1.0f stays in the
 // unit's .rodata, after TRenderName.h's two strings.
 static TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
 AProjectileManager::AProjectileManager(const TINT *a_piCounts)
-    : m_oFinished(&lbl_80197624, 32, 32)
+    : m_oFinished(&g_oGlobalAllocator, 32, 32)
 {
     for (TINT i = 0; i < NUM_TYPES; i++)
         AddProjectiles(i, a_piCounts[i]);

@@ -129,18 +129,17 @@ static TUnk80129B00 s_aStrafeLines[3] = {
 };
 
 // TMath::PI, read from memory.
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 // The two turn speeds of AHoverOffset (radians per second), set by the
 // static initialiser. As const, Update reads them in the original's
 // order.
 extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
-const TFLOAT lbl_801973F8 = lbl_801984C8 * 0.9f;
+const TFLOAT lbl_801973F8 = g_fPi * 0.9f;
 
 extern const TFLOAT lbl_801973FC __asm__("lbl_801973FC");
-const TFLOAT lbl_801973FC = lbl_801984C8 * 0.5f;
+const TFLOAT lbl_801973FC = g_fPi * 0.5f;
 
-extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 
 extern TPString8 g_strCrockerstarseekerFiringglow __asm__("g_strCrockerstarseekerFiringglow");
 
@@ -259,11 +258,11 @@ ACrocker::ACrocker()
     m_iRightWandBone = GetModelRef(this)->GetBone(TString8("ch_locator_wandr"));
     m_iPelvisBone = GetModelRef(this)->GetBone(TString8("c_pelvis"));
 
-    m_oWand55C = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("crocker_wand"));
-    m_oWand560 = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("crocker_wand"));
+    m_oWand55C = (AModelInstance *)g_pModelManager->CreateInstance(TString8("crocker_wand"));
+    m_oWand560 = (AModelInstance *)g_pModelManager->CreateInstance(TString8("crocker_wand"));
     m_oWand55C->SetVisible(1);
     m_oWand560->SetVisible(1);
-    m_oRecharge564 = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("fx_crockerrecharge"));
+    m_oRecharge564 = (AModelInstance *)g_pModelManager->CreateInstance(TString8("fx_crockerrecharge"));
     m_oRecharge564->SetVisible(0);
     m_oRecharge564->SetBlendModeAlpha();
     m_oRecharge564->m_iFlags |= 0x10;
@@ -300,17 +299,17 @@ ACrocker::~ACrocker()
     {
         AModelInstance *pModel = m_oWand560;
         m_oWand560 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     {
         AModelInstance *pModel = m_oWand55C;
         m_oWand55C = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_oRecharge564 != TNULL) {
         AModelInstance *pModel = m_oRecharge564;
         m_oRecharge564 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pShieldEffectA) {
         m_pShieldEffectA->Kill();
@@ -975,7 +974,7 @@ void ACrocker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
 APlayerEntity *ACrocker::FindClosestFreePlayer()
 {
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     TINT iClosest = -1;
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i <= 3; i++) {
@@ -1285,7 +1284,7 @@ void AHoverOffset::Update(TFLOAT a_fDeltaTime)
         break;
     }
     m_fUnk0 += a_fDeltaTime * lbl_801973F8;
-    TFLOAT fTwoPi = lbl_801984C8 * 2.0f;
+    TFLOAT fTwoPi = g_fPi * 2.0f;
     if (m_fUnk0 > fTwoPi)
         m_fUnk0 -= fTwoPi;
     m_fUnk4 += a_fDeltaTime * lbl_801973FC;

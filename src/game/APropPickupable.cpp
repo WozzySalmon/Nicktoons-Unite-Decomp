@@ -33,10 +33,10 @@
 
 TDEFINE_CLASS(APropPickupable, AWorldPropAnimated, 0x10000, 16);
 
-extern TQuaternion lbl_8012EEC0;
+extern TQuaternion g_oIdentityQuat;
 
 extern TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
-extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // The static initialiser builds this search volume from (4, -8, 4, 1).
 static TVector4 s_vAPropPickupable(4.0f, -8.0f, 4.0f, 1.0f);
@@ -65,8 +65,8 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
     m_fUnk200 = 0.1f;
     m_pHitEntity = TNULL;
     m_iPullingTarget = 0;
-    m_qUnk220 = lbl_8012EEC0;
-    m_qUnk230 = lbl_8012EEC0;
+    m_qUnk220 = g_oIdentityQuat;
+    m_qUnk230 = g_oIdentityQuat;
     m_fPullRate = 1.0f;
     m_fPullTime = 0.0f;
     m_iUnk248 = 0;
@@ -96,8 +96,8 @@ APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT
     m_iUnk204 = 1;
     m_pHitEntity = TNULL;
     m_iPullingTarget = 0;
-    m_qUnk220 = lbl_8012EEC0;
-    m_qUnk230 = lbl_8012EEC0;
+    m_qUnk220 = g_oIdentityQuat;
+    m_qUnk230 = g_oIdentityQuat;
     m_fPullRate = 1.0f;
     m_fPullTime = 0.0f;
     m_iUnk248 = 0;
@@ -429,7 +429,7 @@ ANTWorldEntity *APropPickupable::FindSnapTo()
     AEntityHashResult *pResults =
         AEntityHash::ms_pSingleton->FindNearEntity(this, &uiCount, &oFilter, 1, 0x1F4);
     ANTWorldEntity *pFound = TNULL;
-    TFLOAT fMaxDistSq = lbl_801984EC;
+    TFLOAT fMaxDistSq = g_fMaxFloat;
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (static_cast<APropSnapTo *>(pResults[i].m_pEntity)->CanSnap() != TTRUE)
             continue;

@@ -9,8 +9,8 @@
 #include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 TDEFINE_CLASS(ACrystalIce, ACrystal, 0x10000, 16);
 

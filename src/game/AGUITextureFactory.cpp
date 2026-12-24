@@ -9,7 +9,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TFile.h"
 
-extern const TUINT8 lbl_800B6591[] __asm__("lbl_800B6591");
+extern const TUINT8 g_acCharTypes[] __asm__("g_acCharTypes");
 
 TINT Unk80009374(const TCHAR *a_szString) __asm__("fn_80009374");
 
@@ -284,7 +284,7 @@ const TCHAR *ReadNumber(const TCHAR *a_szString, TINT *a_pOut)
     TCHAR a_szNumber[10];
     TINT i = 0;
     TCHAR zero = 0;
-    const TUINT8 *const pTable = lbl_800B6591;
+    const TUINT8 *const pTable = g_acCharTypes;
     for (; i <= 9; i++) {
         a_szNumber[i] = *a_szString++;
         if (pTable[(TINT8)a_szNumber[i]] & 8) {

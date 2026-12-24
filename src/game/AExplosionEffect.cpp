@@ -17,12 +17,12 @@
 void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 // The rats' shared particle emitter and how many rats use it.
-extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");
+extern AParticleEmitter *g_pExplosionGlowEmitter __asm__("g_pExplosionGlowEmitter");
 
-extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
+extern TINT g_iNumExplosionEffects __asm__("g_iNumExplosionEffects");
 
 // 2 pi, a constant in .sdata2 that several units read.
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 // The name of the bubbles effect.
 extern TPString8 g_strAmbientBubbles;
@@ -53,8 +53,8 @@ AExplosionEffect::AExplosionEffect()
 
 AExplosionEffect::~AExplosionEffect()
 {
-    lbl_80195DB0 = TNULL;
-    lbl_80195DB4 = 0;
+    g_pExplosionGlowEmitter = TNULL;
+    g_iNumExplosionEffects = 0;
     Stop();
 }
 
@@ -97,19 +97,19 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[2]->SetPosition(a_rPosition);
         m_aModels[2]->SetOpacity(0.0f);
         m_aModels[2]->SetVisible(1);
-        m_aModels[2]->m_fTurn = lbl_801984D0;
+        m_aModels[2]->m_fTurn = g_fTwoPi;
     }
 
     // The rats share one emitter for their shadows.
-    if (!lbl_80195DB0) {
+    if (!g_pExplosionGlowEmitter) {
         AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
             g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
-            lbl_80195DB0 = pEffect->GetEmitter(g_strDropglowMegahealth);
+            g_pExplosionGlowEmitter = pEffect->GetEmitter(g_strDropglowMegahealth);
     }
-    if (lbl_80195DB0) {
-        lbl_80195DB4++;
-        m_pShadowParticle = lbl_80195DB0->EmitOne();
+    if (g_pExplosionGlowEmitter) {
+        g_iNumExplosionEffects++;
+        m_pShadowParticle = g_pExplosionGlowEmitter->EmitOne();
         if (m_pShadowParticle) {
             m_pShadowParticle->m_fSize = a_fUnk * 0.5f;
             m_oShadow.SetParticle(m_pShadowParticle);
@@ -191,9 +191,9 @@ void AExplosionEffect::Stop()
         bActive = TFALSE;
     if (bActive)
         pShadow->ReleaseParticle();
-    if (--lbl_80195DB4 == 0 && lbl_80195DB0) {
-        lbl_80195DB0->m_pData->m_pSystem->Kill();
-        lbl_80195DB0 = TNULL;
+    if (--g_iNumExplosionEffects == 0 && g_pExplosionGlowEmitter) {
+        g_pExplosionGlowEmitter->m_pData->m_pSystem->Kill();
+        g_pExplosionGlowEmitter = TNULL;
     }
     m_pShadowParticle = TNULL;
     m_pFollowed = TNULL;

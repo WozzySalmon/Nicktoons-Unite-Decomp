@@ -58,11 +58,11 @@ extern const TFLOAT lbl_80197CDC;
 
 extern const TINT lbl_80197CF8;
 
-extern const TFLOAT lbl_801984EC;
+extern const TFLOAT g_fMaxFloat;
 
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
@@ -130,7 +130,7 @@ public:
 // original doesn't have).
 //
 // Vtable lbl_800543D8: slot 1 accepts the polygons whose normal points
-// down less than lbl_801981D0, slot 6 keeps the group hit.
+// down less than g_fProbeGroundCos, slot 6 keeps the group hit.
 class TUnk800543D8 : public ACollisionFunctor {
 public:
     virtual ~TUnk800543D8() {}
@@ -143,7 +143,7 @@ public:
     }
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
-        return -a_rcNormal.y < g_fUnk801981D0;
+        return -a_rcNormal.y < g_fProbeGroundCos;
     }
 
     TPString8 m_strGroup;     // 0x4
@@ -165,9 +165,9 @@ public:
 };
 
 // The collision's skin and step constants.
-extern const TFLOAT g_fUnk801981D4 __asm__("lbl_801981D4");
+extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 
-extern const TFLOAT g_fUnk801984E0 __asm__("lbl_801984E0");
+extern const TFLOAT g_fSqrt2 __asm__("g_fSqrt2");
 
 extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
 
@@ -201,16 +201,16 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
     } else {
         TVector4 vSavedStart = vStart;
         TVector4 vSavedEnd = vEnd;
-        if (vNormal.y <= -g_fUnk801981D0) {
+        if (vNormal.y <= -g_fProbeGroundCos) {
             TFLOAT fUp = -vNormal.y;
             TFLOAT fSlope = 0.0f;
             if (fUp < 1.0f)
-                fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
-            fRadius = GetGroundCheckRadius() + fSlope * g_fUnk801984E0;
+                fSlope = (1.0f - fUp) / (1.0f - g_fProbeGroundCos);
+            fRadius = GetGroundCheckRadius() + fSlope * g_fSqrt2;
         } else {
             fRadius = GetGroundCheckRadius();
         }
-        fRadius += g_fUnk801981D4;
+        fRadius += g_fProbeSkin;
         vStart.y -= fRadius;
         vEnd.y -= fRadius;
         fDist = fLength;
@@ -301,7 +301,7 @@ void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
     TVector4 vDir = a_rvMove;
     vDir.Normalise();
     TFLOAT fPush = -TVector4::DotProduct3(a_vNormal, vDir);
-    if (-a_vNormal.y < g_fUnk801981D0) {
+    if (-a_vNormal.y < g_fProbeGroundCos) {
         if (a_vNormal.y < 0.0f) {
             a_vNormal.y = 0.0f;
             a_vNormal.Normalise();
@@ -339,7 +339,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
             TBOOL bAllUp = TTRUE;
             vMoveDir.Normalise();
             for (TINT j = 0; j < oFilter.m_oNormals.GetCount(); j++) {
-                if (-oFilter.m_oNormals.GetVectors()[j].y < g_fUnk801981D0
+                if (-oFilter.m_oNormals.GetVectors()[j].y < g_fProbeGroundCos
                     && TVector4::DotProduct3(oFilter.m_oNormals.GetVectors()[j], vMoveDir) < 0.0f) {
                     bAllUp = TFALSE;
                     break;
@@ -351,7 +351,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
             } else {
                 for (TINT k = 0; k < oFilter.m_oNormals.GetCount(); k++) {
                     TVector4 &rNormal = oFilter.m_oNormals.GetVectors()[k];
-                    if (-rNormal.y <= g_fUnk801981D0 && TVector4::DotProduct3(rNormal, vMoveDir) < 0.0f)
+                    if (-rNormal.y <= g_fProbeGroundCos && TVector4::DotProduct3(rNormal, vMoveDir) < 0.0f)
                         PushOutOfSurface(a_rvMove, rNormal, fLength - fDist);
                 }
             }

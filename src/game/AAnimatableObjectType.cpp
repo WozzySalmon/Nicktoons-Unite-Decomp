@@ -128,7 +128,7 @@ TBOOL AAnimatableObjectType::CreateSet(PProperties *a_pProperties)
         oSet = FindSet(&strName);
     }
     if (IsSameSet(TNULL, oSet)) {
-        oSet = new ANamedAnimationSet(&lbl_80197624);
+        oSet = new ANamedAnimationSet(&g_oGlobalAllocator);
         m_oSets.PushBack(oSet);
     }
     if (a_pProperties != TNULL)

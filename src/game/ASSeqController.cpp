@@ -53,9 +53,9 @@ TPString8Static s_strASSeqControllerMesh = s_strASSeqControllerMeshText;
 TPString8Static s_strASSeqControllerId = s_strASSeqControllerIdText;
 
 ASSeqController::ASSeqController()
-    : m_vecScripts(&lbl_80197624, 8, 8), m_vecPlaying(&lbl_80197624, 2, 2), m_iNumActors(0),
-      m_apActors(TNULL), m_puiActorBits(TNULL), m_vecActors(&lbl_80197624, 4, 4), m_pFade(TNULL),
-      m_bUnk60(TFALSE), m_iUnk70(0), m_iUnk74(-1), m_iUnk78(-1), m_iUnk7C(0), m_oTree(&lbl_80197624)
+    : m_vecScripts(&g_oGlobalAllocator, 8, 8), m_vecPlaying(&g_oGlobalAllocator, 2, 2), m_iNumActors(0),
+      m_apActors(TNULL), m_puiActorBits(TNULL), m_vecActors(&g_oGlobalAllocator, 4, 4), m_pFade(TNULL),
+      m_bUnk60(TFALSE), m_iUnk70(0), m_iUnk74(-1), m_iUnk78(-1), m_iUnk7C(0), m_oTree(&g_oGlobalAllocator)
 {
     m_vecScripts.Clear();
     m_vecPlaying.Clear();

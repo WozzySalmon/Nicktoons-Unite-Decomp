@@ -31,8 +31,8 @@ extern TPString8 g_strIceRing __asm__("g_strIceRing");
 extern TPString8 g_strAirPuffFreezeHit __asm__("g_strAirPuffFreezeHit");
 extern const TFLOAT lbl_8019806C __asm__("lbl_8019806C");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TDEFINE_CLASS(AProjectileFreezeRayCharged, AProjectile, 0x10000, 16);
 
@@ -45,7 +45,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
       m_pChargeEffect(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aSnowflakes[i] = lbl_801958A0->CreateInstance(TString8("fx_snowflake", 0));
+        m_aSnowflakes[i] = g_pModelManager->CreateInstance(TString8("fx_snowflake", 0));
         m_aSnowflakes[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aSnowflakes[i]->SetVisible(0);
         m_aSnowflakes[i]->SetBlendModeAlpha();
@@ -67,7 +67,7 @@ AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
         if (m_aSnowflakes[i]) {
             AModelInstance *pModel = m_aSnowflakes[i].Get();
             m_aSnowflakes[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }
@@ -200,7 +200,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                 TQuaternion oRotation;
                 oRotation.MatToQuat(TMatrix44::IDENTITY);
                 TINT iShards = AGameplayData::ms_pSingleton->m_pEffects->m_iFreezeShards;
-                TFLOAT fTwoPi = lbl_801984D0;
+                TFLOAT fTwoPi = g_fTwoPi;
                 TFLOAT fStep = fTwoPi / iShards;
                 // A [0, 1) range: the folded 0.0f still takes its .rodata entry here.
         oRotation.RotateAroundAxis(TVector4::VEC_POSY, fStep * ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 1.0f));

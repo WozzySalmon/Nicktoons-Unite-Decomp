@@ -28,7 +28,7 @@
 
 extern TPString8 g_strJackfenton __asm__("g_strJackfenton");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern TPString8 g_strFentonpunch1 __asm__("g_strFentonpunch1");
 
@@ -88,7 +88,7 @@ AJackFenton::AJackFenton()
 
     AShadowManagerView::ms_pSingleton->AddShadow(pEntity, 1.5f);
 
-    m_aGloves[0] = lbl_801958A0->CreateInstance(TString8("fx_jackfentongloveleft", TNULL));
+    m_aGloves[0] = g_pModelManager->CreateInstance(TString8("fx_jackfentongloveleft", TNULL));
     m_aGloves[0]->SetVisible(0);
     m_aGloves[0]->SetMatrix(TMatrix44::IDENTITY);
     m_aGloves[0]->SetBlendModeAlpha();
@@ -99,7 +99,7 @@ AJackFenton::AJackFenton()
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
         m_iLeftGloveBone = ref->GetBone(TString8("c_l_hand", TNULL));
     }
-    m_aGloves[1] = lbl_801958A0->CreateInstance(TString8("fx_jackfentongloveright", TNULL));
+    m_aGloves[1] = g_pModelManager->CreateInstance(TString8("fx_jackfentongloveright", TNULL));
     m_aGloves[1]->SetVisible(0);
     m_aGloves[1]->SetMatrix(TMatrix44::IDENTITY);
     m_aGloves[1]->SetBlendModeAlpha();
@@ -119,7 +119,7 @@ AJackFenton::~AJackFenton()
         if (m_aGloves[i]) {
             AModelInstance *pGlove = m_aGloves[i].Get();
             m_aGloves[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pGlove);
+            g_pModelManager->DestroyInstance(pGlove);
         }
     }
     if (m_pDizzyStars != TNULL)

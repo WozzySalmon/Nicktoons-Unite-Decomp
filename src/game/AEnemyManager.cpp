@@ -45,59 +45,59 @@
 
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
-extern TTRB *lbl_80195B78 __asm__("lbl_80195B78");
+extern TTRB *g_pGruntDataTRB __asm__("g_pGruntDataTRB");
 
-extern void *lbl_80195B7C __asm__("lbl_80195B7C");
+extern void *g_pvGruntData __asm__("g_pGruntData");
 
-extern const TCHAR *lbl_80195B80 __asm__("lbl_80195B80");
+extern const TCHAR *g_szGruntDataFile __asm__("g_szGruntDataFile");
 
-extern TTRB *lbl_80195B30 __asm__("lbl_80195B30");
+extern TTRB *g_pGhostPirateDataTRB __asm__("g_pGhostPirateDataTRB");
 
-extern void *lbl_80195B34 __asm__("lbl_80195B34");
+extern void *g_pvGhostPirateData __asm__("g_pGhostPirateData");
 
-extern const TCHAR *lbl_80195B38 __asm__("lbl_80195B38");
+extern const TCHAR *g_szGhostPirateDataFile __asm__("g_szGhostPirateDataFile");
 
-extern TTRB *lbl_80195B24 __asm__("lbl_80195B24");
+extern TTRB *g_pGhostDataTRB __asm__("g_pGhostDataTRB");
 
-extern void *lbl_80195B28 __asm__("lbl_80195B28");
+extern void *g_pvGhostData __asm__("g_pGhostData");
 
-extern const TCHAR *lbl_80195B2C __asm__("lbl_80195B2C");
+extern const TCHAR *g_szGhostDataFile __asm__("g_szGhostDataFile");
 
-extern TTRB *lbl_80195B60 __asm__("lbl_80195B60");
+extern TTRB *g_pPhaseSoldierDataTRB __asm__("g_pPhaseSoldierDataTRB");
 
-extern void *lbl_80195B64 __asm__("lbl_80195B64");
+extern void *g_pvPhaseSoldierData __asm__("g_pPhaseSoldierData");
 
-extern const TCHAR *lbl_80195B68 __asm__("lbl_80195B68");
+extern const TCHAR *g_szPhaseSoldierDataFile __asm__("g_szPhaseSoldierDataFile");
 
-extern TTRB *lbl_80195B48 __asm__("lbl_80195B48");
+extern TTRB *g_pGoddardISDDataTRB __asm__("g_pGoddardISDDataTRB");
 
-extern void *lbl_80195B4C __asm__("lbl_80195B4C");
+extern void *g_pvGoddardISDData __asm__("g_pGoddardISDData");
 
-extern const TCHAR *lbl_80195B50 __asm__("lbl_80195B50");
+extern const TCHAR *g_szGoddardISDDataFile __asm__("g_szGoddardISDDataFile");
 
-extern TTRB *lbl_80195B3C __asm__("lbl_80195B3C");
+extern TTRB *g_pGhostRatDataTRB __asm__("g_pGhostRatDataTRB");
 
-extern void *lbl_80195B40 __asm__("lbl_80195B40");
+extern void *g_pvGhostRatData __asm__("g_pGhostRatData");
 
-extern const TCHAR *lbl_80195B44 __asm__("lbl_80195B44");
+extern const TCHAR *g_szGhostRatDataFile __asm__("g_szGhostRatDataFile");
 
-extern TTRB *lbl_80195AF8 __asm__("lbl_80195AF8");
+extern TTRB *g_pDoomsdayTrooperDataTRB __asm__("g_pDoomsdayTrooperDataTRB");
 
-extern void *lbl_80195AFC __asm__("lbl_80195AFC");
+extern void *g_pvDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");
 
-extern const TCHAR *lbl_80195B00 __asm__("lbl_80195B00");
+extern const TCHAR *g_szDoomsdayTrooperDataFile __asm__("g_szDoomsdayTrooperDataFile");
 
-extern TTRB *lbl_80195B54 __asm__("lbl_80195B54");
+extern TTRB *g_pMiniFleabotDataTRB __asm__("g_pMiniFleabotDataTRB");
 
-extern void *lbl_80195B58 __asm__("lbl_80195B58");
+extern void *g_pvMiniFleabotData __asm__("g_pMiniFleabotData");
 
-extern const TCHAR *lbl_80195B5C __asm__("lbl_80195B5C");
+extern const TCHAR *g_szMiniFleabotDataFile __asm__("g_szMiniFleabotDataFile");
 
-extern TTRB *lbl_80195B6C __asm__("lbl_80195B6C");
+extern TTRB *g_pPopperDataTRB __asm__("g_pPopperDataTRB");
 
-extern void *lbl_80195B70 __asm__("lbl_80195B70");
+extern void *g_pvPopperData __asm__("g_pPopperData");
 
-extern const TCHAR *lbl_80195B74 __asm__("lbl_80195B74");
+extern const TCHAR *g_szPopperDataFile __asm__("g_szPopperDataFile");
 
 // The TRB file helpers (game/ATRBLoad.cpp).
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
@@ -358,28 +358,28 @@ void AEnemyManager::RemoveAllOfType(TINT a_iIndex)
 
 void AEnemyManager::LoadEnemyData(TINT a_iUnk)
 {
-    LoadTRB(&lbl_80195B78, &lbl_80195B7C, lbl_80195B80);
-    LoadTRB(&lbl_80195B30, &lbl_80195B34, lbl_80195B38);
-    LoadTRB(&lbl_80195B24, &lbl_80195B28, lbl_80195B2C);
-    LoadTRB(&lbl_80195B60, &lbl_80195B64, lbl_80195B68);
-    LoadTRB(&lbl_80195B48, &lbl_80195B4C, lbl_80195B50);
-    LoadTRB(&lbl_80195B3C, &lbl_80195B40, lbl_80195B44);
-    LoadTRB(&lbl_80195AF8, &lbl_80195AFC, lbl_80195B00);
-    LoadTRB(&lbl_80195B54, &lbl_80195B58, lbl_80195B5C);
-    LoadTRB(&lbl_80195B6C, &lbl_80195B70, lbl_80195B74);
+    LoadTRB(&g_pGruntDataTRB, &g_pvGruntData, g_szGruntDataFile);
+    LoadTRB(&g_pGhostPirateDataTRB, &g_pvGhostPirateData, g_szGhostPirateDataFile);
+    LoadTRB(&g_pGhostDataTRB, &g_pvGhostData, g_szGhostDataFile);
+    LoadTRB(&g_pPhaseSoldierDataTRB, &g_pvPhaseSoldierData, g_szPhaseSoldierDataFile);
+    LoadTRB(&g_pGoddardISDDataTRB, &g_pvGoddardISDData, g_szGoddardISDDataFile);
+    LoadTRB(&g_pGhostRatDataTRB, &g_pvGhostRatData, g_szGhostRatDataFile);
+    LoadTRB(&g_pDoomsdayTrooperDataTRB, &g_pvDoomsdayTrooperData, g_szDoomsdayTrooperDataFile);
+    LoadTRB(&g_pMiniFleabotDataTRB, &g_pvMiniFleabotData, g_szMiniFleabotDataFile);
+    LoadTRB(&g_pPopperDataTRB, &g_pvPopperData, g_szPopperDataFile);
 }
 
 void AEnemyManager::UnloadEnemyData(TINT a_iUnk)
 {
-    UnloadTRB(&lbl_80195B78, &lbl_80195B7C);
-    UnloadTRB(&lbl_80195B30, &lbl_80195B34);
-    UnloadTRB(&lbl_80195B24, &lbl_80195B28);
-    UnloadTRB(&lbl_80195B60, &lbl_80195B64);
-    UnloadTRB(&lbl_80195B48, &lbl_80195B4C);
-    UnloadTRB(&lbl_80195B3C, &lbl_80195B40);
-    UnloadTRB(&lbl_80195AF8, &lbl_80195AFC);
-    UnloadTRB(&lbl_80195B54, &lbl_80195B58);
-    UnloadTRB(&lbl_80195B6C, &lbl_80195B70);
+    UnloadTRB(&g_pGruntDataTRB, &g_pvGruntData);
+    UnloadTRB(&g_pGhostPirateDataTRB, &g_pvGhostPirateData);
+    UnloadTRB(&g_pGhostDataTRB, &g_pvGhostData);
+    UnloadTRB(&g_pPhaseSoldierDataTRB, &g_pvPhaseSoldierData);
+    UnloadTRB(&g_pGoddardISDDataTRB, &g_pvGoddardISDData);
+    UnloadTRB(&g_pGhostRatDataTRB, &g_pvGhostRatData);
+    UnloadTRB(&g_pDoomsdayTrooperDataTRB, &g_pvDoomsdayTrooperData);
+    UnloadTRB(&g_pMiniFleabotDataTRB, &g_pvMiniFleabotData);
+    UnloadTRB(&g_pPopperDataTRB, &g_pvPopperData);
 }
 
 ANTWorldEntity *AEnemyManager::FindWaitingEnemy(TINT a_iId)

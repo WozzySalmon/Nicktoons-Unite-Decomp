@@ -20,7 +20,7 @@ AFadeTransitionState::AFadeTransitionState()
 
 AFadeTransitionState::~AFadeTransitionState() {}
 
-// The world in lbl_80195918 (ALevelWorld): its vptr is at 0x560.
+// The world in g_pLevelWorld (ALevelWorld): its vptr is at 0x560.
 class TUnk80195918World {
 public:
     virtual ~TUnk80195918World();

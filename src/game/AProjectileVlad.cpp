@@ -31,15 +31,15 @@
 
 // Pooled names, filled in by a TPString8Initialiser table.
 extern TPString8 g_strAnimLoop;
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 extern TPString8 g_strFxVladchargemissile;
 extern TPString8 g_strVladMissileExplosionSparks;
 extern TPString8 g_strVladMissileImpact;
 extern TPString8 g_strVladMissileTrail;
 
 // The model manager.
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern T2GlobalAllocator lbl_80197624;
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(AProjectileVlad, AProjectile, 0x10000, 16);
 
@@ -98,7 +98,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
             SetModelUnk20(m_pChargeAnimatable->GetModelRef(), fScale);
         }
 
-        TFLOAT fTwoPi = lbl_801984D0;
+        TFLOAT fTwoPi = g_fTwoPi;
         TFLOAT fSin, fCos;
         TMath::SinCos(m_fChargeTime * fTwoPi * 0.333f, fSin, fCos);
         TFLOAT fSpread = m_fChargeTime * 0.2f * fTwoPi;
@@ -237,14 +237,14 @@ void AProjectileVlad::Finish()
         if (m_aModel50[i]) {
             AModelInstance *pModel = m_aModel50[i].Get();
             m_aModel50[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
         if (m_aModel5C[i]) {
             AModelInstance *pModel = m_aModel5C[i].Get();
             m_aModel5C[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
     if (m_pSpawnEffect) {
@@ -310,7 +310,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
 
     for (TINT i = 0; i < 2; ++i) {
         if (!m_aModel50[i]) {
-            m_aModel50[i] = lbl_801958A0->CreateInstance(TString8("fx_vladchargemissileadd"));
+            m_aModel50[i] = g_pModelManager->CreateInstance(TString8("fx_vladchargemissileadd"));
             m_aModel50[i]->SetBlendModeByClass();
             m_aModel50[i]->m_iFlags |= 0x10;
             m_aModel50[i]->SetVisible(1);
@@ -320,7 +320,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     }
     for (TINT i = 0; i < 2; ++i) {
         if (!m_aModel5C[i]) {
-            m_aModel5C[i] = lbl_801958A0->CreateInstance(TString8("fx_spawnring"));
+            m_aModel5C[i] = g_pModelManager->CreateInstance(TString8("fx_spawnring"));
             m_aModel5C[i]->SetVisible(0);
             m_aModel5C[i]->SetBlendModeAlpha();
             m_aModel5C[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -353,7 +353,7 @@ void AProjectileVlad::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pChargeAnimatable->m_oAnimations.GetNamedAnimationSet();
 
-    m_pChargeAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pChargeAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;

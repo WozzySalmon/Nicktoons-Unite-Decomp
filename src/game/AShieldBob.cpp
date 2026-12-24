@@ -33,8 +33,8 @@ AShieldBob::AShieldBob(void *a_pUnk)
     m_pParticleEmitter = TNULL;
     for (TINT i = 0; i < 3; i++)
         m_apEffects[i] = new ABobShieldImpact();
-    m_aModel[0] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd"));
-    m_aModel[1] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd2"));
+    m_aModel[0] = g_pModelManager->CreateInstance(TString8("fx_sbshieldadd"));
+    m_aModel[1] = g_pModelManager->CreateInstance(TString8("fx_sbshieldadd2"));
     for (TINT i = 0; i < 2; i++) {
         m_aModel[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aModel[i]->SetVisible(0);
@@ -57,7 +57,7 @@ AShieldBob::~AShieldBob()
         if (m_aModel[i]) {
             AModelInstance *pModel = m_aModel[i].Get();
             m_aModel[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }

@@ -11,7 +11,7 @@ void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__
 
 // TMath::ONEOVER_SQRT_TWO (0.70710677f), with the other math constants in
 // .sdata2.
-extern const TFLOAT lbl_801984E4;
+extern const TFLOAT g_fSqrtHalf;
 
 const TVector3 TVector3::VEC_ZERO(0, 0, 0);
 const TVector3 TVector3::VEC_POSX(1, 0, 0);
@@ -20,10 +20,10 @@ const TVector3 TVector3::VEC_POSZ(0, 0, 1);
 const TVector3 TVector3::VEC_NEGX(-1, 0, 0);
 const TVector3 TVector3::VEC_NEGY(0, -1, 0);
 const TVector3 TVector3::VEC_NEGZ(0, 0, -1);
-const TVector3 TVector3::VEC_POSXPOSZ(lbl_801984E4, 0, lbl_801984E4);
-const TVector3 TVector3::VEC_POSXNEGZ(lbl_801984E4, 0, -lbl_801984E4);
-const TVector3 TVector3::VEC_NEGXPOSZ(-lbl_801984E4, 0, lbl_801984E4);
-const TVector3 TVector3::VEC_NEGXNEGZ(-lbl_801984E4, 0, -lbl_801984E4);
+const TVector3 TVector3::VEC_POSXPOSZ(g_fSqrtHalf, 0, g_fSqrtHalf);
+const TVector3 TVector3::VEC_POSXNEGZ(g_fSqrtHalf, 0, -g_fSqrtHalf);
+const TVector3 TVector3::VEC_NEGXPOSZ(-g_fSqrtHalf, 0, g_fSqrtHalf);
+const TVector3 TVector3::VEC_NEGXNEGZ(-g_fSqrtHalf, 0, -g_fSqrtHalf);
 
 void TVector3::Abs(const TVector3 &a_rcVec)
 {

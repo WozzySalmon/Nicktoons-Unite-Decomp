@@ -10,7 +10,7 @@ typedef TStack<TUnk7F062634Block *, 0x80> BlockStack;
 
 typedef TStack<TUnk7F062758 *, 5> OwnerStack;
 
-TUnk7F062634Pool lbl_80125800(-1);
+TUnk7F062634Pool g_oCollisionHitPool(-1);
 
 // Defined at the end, in the original's order.
 template<> void TUnk7F062634Pool::Push(TUnk7F062634Block *const &a_rItem);
@@ -34,7 +34,7 @@ void CreateHitBlocks()
         TINT *piBlock = static_cast<TINT *>(TMalloc(0x50, TNULL, TNULL, -1));
         *piBlock = 2;
         TUnk7F062634Block *pBlock = reinterpret_cast<TUnk7F062634Block *>(piBlock);
-        lbl_80125800.Push(pBlock);
+        g_oCollisionHitPool.Push(pBlock);
     }
 }
 
@@ -54,9 +54,9 @@ const TUnk7F0626F4Entry lbl_8004FAB4[] = {
 
 void DestroyHitBlocks()
 {
-    while (!lbl_80125800.IsEmpty()) {
-        TFree(lbl_80125800.Top());
-        lbl_80125800.Pop();
+    while (!g_oCollisionHitPool.IsEmpty()) {
+        TFree(g_oCollisionHitPool.Top());
+        g_oCollisionHitPool.Pop();
     }
 }
 
@@ -82,11 +82,11 @@ TUnk7F062758::~TUnk7F062758()
 
 TUnk7F062634Block *TUnk7F062758::NewBlock(TINT a_iValue)
 {
-    if (lbl_80125800.IsEmpty() || m_oFree.IsFull())
+    if (g_oCollisionHitPool.IsEmpty() || m_oFree.IsFull())
         return TNULL;
     TUnk7F062634Block *pBlock = TNULL;
-    pBlock = lbl_80125800.Top();
-    lbl_80125800.Pop();
+    pBlock = g_oCollisionHitPool.Top();
+    g_oCollisionHitPool.Pop();
     pBlock->m_iUnk00 = a_iValue;
     m_oFree.Push(pBlock);
     return pBlock;
@@ -95,7 +95,7 @@ TUnk7F062634Block *TUnk7F062758::NewBlock(TINT a_iValue)
 void TUnk7F062758::ReturnBlocks()
 {
     while (!m_oFree.IsEmpty()) {
-        lbl_80125800.Push(m_oFree.Top());
+        g_oCollisionHitPool.Push(m_oFree.Top());
         m_oFree.Pop();
     }
 }
@@ -103,7 +103,7 @@ void TUnk7F062758::ReturnBlocks()
 void TUnk7F062758::ReturnAllBlocks()
 {
     while (!m_oFree.IsEmpty()) {
-        lbl_80125800.Push(m_oFree.Top());
+        g_oCollisionHitPool.Push(m_oFree.Top());
         m_oFree.Pop();
     }
 }

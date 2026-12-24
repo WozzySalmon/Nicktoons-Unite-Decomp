@@ -16,7 +16,7 @@
 #include "toshi/TMemory.h"
 
 // The largest distance returned when the search finds no other character.
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 TDEFINE_CLASS_NORUNTIME(AEnemyBoss, AEnemy, 0x10000, 1);
 
@@ -42,7 +42,7 @@ void AEnemyBoss::CreateVoice()
 
 TFLOAT AEnemyBoss::GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius)
 {
-    TFLOAT fMin = lbl_801984EC;
+    TFLOAT fMin = g_fMaxFloat;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&a_rPosition, a_fRadius, &uiCount,
                                                                          TNULL, 0, 0x1F4, 0);

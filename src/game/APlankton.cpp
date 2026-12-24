@@ -75,13 +75,13 @@ TPString8Static s_strL8CS2 = "L8_CS2";
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
 extern AGameStateController *lbl_80195650 __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
 extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
 extern TPString8 g_strHarvesterCraterBubbles __asm__("g_strHarvesterCraterBubbles");
 extern TFLOAT lbl_801973EC __asm__("lbl_801973EC");
 extern TINT lbl_801973F0 __asm__("lbl_801973F0");
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 extern void *lbl_80195B10 __asm__("lbl_80195B10");
 
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
@@ -686,7 +686,7 @@ void APlankton::StartEyeBeams()
         TVector4 vStart = aMatrices[i].GetTranslation();
         m_vBeamDirection = m_oComponents.m_pMotor->GetFacing();
         m_vBeamDirection.Normalise();
-        m_vBeamDirection.RotateY(lbl_801984CC * -0.3f);
+        m_vBeamDirection.RotateY(g_fHalfPi * -0.3f);
         m_vBeamDirection.Multiply(ABossData::ms_pSingleton->m_pEffects->m_fBeamLength);
         const TVector4 &rcPosition = m_vTranslation;
         TVector4 vEnd = rcPosition;
@@ -782,10 +782,10 @@ void APlankton::UpdateMinionSpawning(TFLOAT a_fDeltaTime)
         m_fMinionTime = 1.5f / (TFLOAT)m_iMinionCount++;
         TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(2);
         if ((m_iNextSpawnPoint & 1) == 0)
-            AEnemyManager::ms_pSingleton->SpawnEnemy(4, m_aFloorways[m_iNextSpawnPoint].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
+            AEnemyManager::ms_pSingleton->SpawnEnemy(4, m_aFloorways[m_iNextSpawnPoint].m_vPosition, g_oIdentityQuat, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         else
-            AEnemyManager::ms_pSingleton->SpawnEnemy(5, m_aFloorways[m_iNextSpawnPoint].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
+            AEnemyManager::ms_pSingleton->SpawnEnemy(5, m_aFloorways[m_iNextSpawnPoint].m_vPosition, g_oIdentityQuat, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         m_iNextSpawnPoint++;
         if (--m_iMinionsToSpawn <= 0) {

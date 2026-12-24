@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK80195B58_H
-#define GAME_TUNK80195B58_H
+#ifndef GAME_AMINIFLEABOTDATA_H
+#define GAME_AMINIFLEABOTDATA_H
 
 #include "toshi/Defines.h"
 
@@ -21,11 +21,11 @@ struct TUnk80195B58Data {
     TFLOAT m_fUnk20;     // 0x20
 };
 
-struct TUnk80195B58 {
+struct AMiniFleabotData {
     TUnk80195B58Data *m_pUnk0; // 0x00
     TUnk80195B58Data *m_pUnk4; // 0x04: the table AMiniFleabotBehaviour reads
 };
 
-extern TUnk80195B58 *g_pUnk80195B58 __asm__("lbl_80195B58");
+extern AMiniFleabotData *g_pMiniFleabotData __asm__("g_pMiniFleabotData");
 
 #endif

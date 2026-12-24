@@ -10,7 +10,7 @@
 #include "game/ADoomsdayTrooper.h"
 #include "game/AAINavigator.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk80195AFC.h"
+#include "game/ADoomsdayTrooperData.h"
 #include "game/TUnk80197DE8.h"
 
 // The task tables, in the original's .rodata order.
@@ -154,7 +154,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
             return;
         }
         if (!((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() >
-              g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38))
+              g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38 * g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38))
             (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
         if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetStateUnk18() - 1) <= 1U)
             UpdateMoveTask(a_fUnk);
@@ -191,7 +191,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
         return;
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() <=
-                g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38 ||
+                g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38 * g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38 ||
             IsTaskTimeUp() != 0)
             OnTaskFinished(0x1D, 0);
         return;
@@ -242,11 +242,11 @@ TFLOAT ADoomsdayTrooperSchedule::GetAttackWaitTime()
     ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
     switch (pEnemy->m_iWeapon) {
     case 9:
-        return g_pUnk80195AFC->m_pUnk8->m_afUnk0[0];
+        return g_pDoomsdayTrooperData->m_pUnk8->m_afUnk0[0];
     case 8:
-        return g_pUnk80195AFC->m_pUnk8->m_afUnk0[2];
+        return g_pDoomsdayTrooperData->m_pUnk8->m_afUnk0[2];
     case 10:
-        return g_pUnk80195AFC->m_pUnk8->m_afUnk0[1];
+        return g_pDoomsdayTrooperData->m_pUnk8->m_afUnk0[1];
     default:
         return 0.5f;
     }

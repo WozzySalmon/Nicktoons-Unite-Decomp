@@ -67,7 +67,7 @@ ACreditsScreen::~ACreditsScreen()
 void ACreditsScreen::Open()
 {
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fRootWidth, fRootHeight;

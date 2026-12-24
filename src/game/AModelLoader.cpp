@@ -29,7 +29,7 @@
 // Data outside this unit.
 // The used entries of the TRB material table (the second word is unused here).
 extern TINT lbl_8017FE18[] __asm__("lbl_8017FE18");
-extern TMutex *lbl_80197BF4 __asm__("lbl_80197BF4");
+extern TMutex *g_pModelLoaderMutex __asm__("g_pModelLoaderMutex");
 extern void (*lbl_801960D4)(void *, void *, void *) __asm__("lbl_801960D4");
 extern TBOOL (*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
 
@@ -67,14 +67,14 @@ TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) 
 
 void AModelLoader::InitialiseClass()
 {
-    lbl_80197BF4 = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
-    lbl_80197BF4->Create();
+    g_pModelLoaderMutex = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
+    g_pModelLoaderMutex->Create();
 }
 
 void AModelLoader::DeinitialiseClass()
 {
-    lbl_80197BF4->Destroy();
-    TFree(lbl_80197BF4);
+    g_pModelLoaderMutex->Destroy();
+    TFree(g_pModelLoaderMutex);
 }
 
 void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser)
@@ -144,7 +144,7 @@ TMaterial *AModelLoader::GetMaterialWithVariants(TShader *a_pShader, const TCHAR
 
 TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, const TCHAR *a_szSuffix, TINT a_iType)
 {
-    TMutexLock oLock(lbl_80197BF4);
+    TMutexLock oLock(g_pModelLoaderMutex);
     TCHAR szPrefix[0x20];
 
     if (a_pShader->IsA(&ASkinShader::ms_oClass))
@@ -349,7 +349,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 
 void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
 {
-    TMutexLock oLock(lbl_80197BF4);
+    TMutexLock oLock(g_pModelLoaderMutex);
     T2DList<AModelLoader::TUnk7F05EBC4>::Iterator it = s_oMaterialList.Begin();
     T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itEnd = s_oMaterialList.End();
     while (it != itEnd) {

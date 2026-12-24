@@ -63,11 +63,11 @@ extern TPString8 g_strVoice;
 extern "C" TBOOL fn_7F2D8F24(TINT);
 
 // The sound manager's memory blocks (the sound block is the second).
-extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
 
 inline ASoundVoiceBuffer::ASoundVoiceBuffer()
 {
-    m_pCommands = new (g_pUnk800E86D0[1]) ASoundCommandList();
+    m_pCommands = new (g_apPoolBlocks[1]) ASoundCommandList();
 }
 
 // FMOD: pauses (1) or unpauses (0) a channel.
@@ -84,7 +84,7 @@ extern "C" TINT fn_7F2D9CFC(TINT a_iChannel);
 
 // INT_MAX in .sdata2, read as a small-data word (AAIBehaviour declares the
 // eight words there as an array).
-extern const TINT lbl_801984F8;
+extern const TINT g_iMaxInt;
 
 // A position as FMOD takes it: FMOD's z axis points the other way.
 static inline void ToFMODVector(TVector3 &a_rOut, const TVector4 &a_rcVec)
@@ -135,7 +135,7 @@ template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
 TINT ASoundManager::ms_iUnk80195738 = 0;
 const TCHAR *g_szUnk8019573C __asm__("lbl_8019573C") = "local";
-const TCHAR *g_szSoundPath __asm__("lbl_80195740") = "Data/Sound/";
+const TCHAR *g_szSoundPath __asm__("g_szSoundPath") = "Data/Sound/";
 
 inline ASoundManager::CommandHandlers::CommandHandlers()
 {
@@ -368,27 +368,27 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedConstant()
 }
 
 // The sound definition file's block and key names (.sdata pointers).
-const TCHAR *g_szSoundKeySounds __asm__("lbl_80195744") = "Sounds";
-const TCHAR *g_szSoundKeySound __asm__("lbl_80195748") = "Sound";
-const TCHAR *g_szSoundKeyVersion __asm__("lbl_8019574C") = "version";
-const TCHAR *g_szSoundKeyCategory __asm__("lbl_80195750") = "category";
-const TCHAR *g_szSoundKeyFlags __asm__("lbl_80195754") = "flags";
-const TCHAR *g_szSoundKeyBanks __asm__("lbl_80195758") = "banks";
-const TCHAR *g_szSoundKeyWaves __asm__("lbl_8019575C") = "waves";
-const TCHAR *g_szSoundKeyVolumes __asm__("lbl_80195760") = "volumes";
-const TCHAR *g_szSoundKeyPitches __asm__("lbl_80195764") = "pitches";
-const TCHAR *g_szSoundKeyStarts __asm__("lbl_80195768") = "starts";
-const TCHAR *g_szSoundKeyMinDist __asm__("lbl_8019576C") = "mindist";
-const TCHAR *g_szSoundKeyPriority __asm__("lbl_80195770") = "priority";
-const TCHAR *g_szSoundKeyVolRand __asm__("lbl_80195774") = "volrand";
-const TCHAR *g_szSoundKeyPitchRand __asm__("lbl_80195778") = "pitchrand";
-const TCHAR *g_szSoundKeyPlaylistType __asm__("lbl_8019577C") = "playlisttype";
-const TCHAR *g_szSoundKeyVarDelays __asm__("lbl_80195780") = "vardelays";
-const TCHAR *g_szSoundKeyTracks __asm__("lbl_80195784") = "tracks";
-const TCHAR *g_szSoundKeyWeights __asm__("lbl_80195788") = "weights";
-const TCHAR *g_szSoundKeyTrackLoop __asm__("lbl_8019578C") = "trackloop";
-const TCHAR *g_szSoundKeyLoopStarts __asm__("lbl_80195790") = "loopstarts";
-const TCHAR *g_szSoundKeyId __asm__("lbl_80195794") = "id";
+const TCHAR *g_szSoundKeySounds __asm__("g_szSoundKeySounds") = "Sounds";
+const TCHAR *g_szSoundKeySound __asm__("g_szSoundKeySound") = "Sound";
+const TCHAR *g_szSoundKeyVersion __asm__("g_szSoundKeyVersion") = "version";
+const TCHAR *g_szSoundKeyCategory __asm__("g_szSoundKeyCategory") = "category";
+const TCHAR *g_szSoundKeyFlags __asm__("g_szSoundKeyFlags") = "flags";
+const TCHAR *g_szSoundKeyBanks __asm__("g_szSoundKeyBanks") = "banks";
+const TCHAR *g_szSoundKeyWaves __asm__("g_szSoundKeyWaves") = "waves";
+const TCHAR *g_szSoundKeyVolumes __asm__("g_szSoundKeyVolumes") = "volumes";
+const TCHAR *g_szSoundKeyPitches __asm__("g_szSoundKeyPitches") = "pitches";
+const TCHAR *g_szSoundKeyStarts __asm__("g_szSoundKeyStarts") = "starts";
+const TCHAR *g_szSoundKeyMinDist __asm__("g_szSoundKeyMinDist") = "mindist";
+const TCHAR *g_szSoundKeyPriority __asm__("g_szSoundKeyPriority") = "priority";
+const TCHAR *g_szSoundKeyVolRand __asm__("g_szSoundKeyVolRand") = "volrand";
+const TCHAR *g_szSoundKeyPitchRand __asm__("g_szSoundKeyPitchRand") = "pitchrand";
+const TCHAR *g_szSoundKeyPlaylistType __asm__("g_szSoundKeyPlaylistType") = "playlisttype";
+const TCHAR *g_szSoundKeyVarDelays __asm__("g_szSoundKeyVarDelays") = "vardelays";
+const TCHAR *g_szSoundKeyTracks __asm__("g_szSoundKeyTracks") = "tracks";
+const TCHAR *g_szSoundKeyWeights __asm__("g_szSoundKeyWeights") = "weights";
+const TCHAR *g_szSoundKeyTrackLoop __asm__("g_szSoundKeyTrackLoop") = "trackloop";
+const TCHAR *g_szSoundKeyLoopStarts __asm__("g_szSoundKeyLoopStarts") = "loopstarts";
+const TCHAR *g_szSoundKeyId __asm__("g_szSoundKeyId") = "id";
 
 // Reads every "Sound" block of the TRB file's properties into the next
 // sound definition (OpenBarnyard's LoadSoundBank, which looks the keys up
@@ -1402,7 +1402,7 @@ TINT ASoundManager::FreeChannel()
 {
     TINT iChannel = -1;
     ASoundVoice *pBest = TNULL;
-    TINT iBestPriority = lbl_801984F8;
+    TINT iBestPriority = g_iMaxInt;
     ASoundVoice *pVoices = m_oVoices.m_aVoices;
     for (TINT i = 0; i < 128; i++) {
         for (T2DList<ASoundVoicePart>::Iterator it = pVoices[i].m_oParts.Begin(); it != pVoices[i].m_oParts.End(); ++it) {
@@ -1736,7 +1736,7 @@ void ASoundManager::SetCommandValues(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT
 TINT ASoundManager::PickSampleByWeight(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd)
 {
     TINT *pCounts = a_pSound->m_oUnk30.m_aItems;
-    TINT *pWeights = (TINT *)TMalloc(pCounts[a_iTrack] * sizeof(TINT), g_pUnk800E86D0[0], TNULL, -1);
+    TINT *pWeights = (TINT *)TMalloc(pCounts[a_iTrack] * sizeof(TINT), g_apPoolBlocks[0], TNULL, -1);
     TINT iTotal = 0;
     TINT n = 0;
     for (TINT i = a_iStart; i < a_iEnd; i++) {
@@ -1744,7 +1744,7 @@ TINT ASoundManager::PickSampleByWeight(ASoundDef *a_pSound, TINT a_iTrack, TINT 
         iTotal += pWeights[n];
         n++;
     }
-    TINT *pTable = (TINT *)TMalloc(iTotal * sizeof(TINT), g_pUnk800E86D0[0], TNULL, -1);
+    TINT *pTable = (TINT *)TMalloc(iTotal * sizeof(TINT), g_apPoolBlocks[0], TNULL, -1);
     TINT iEntry = 0;
     TINT j = 0;
     for (TINT i = a_iStart; i < a_iEnd; i++, j++) {

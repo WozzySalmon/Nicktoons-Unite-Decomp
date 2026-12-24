@@ -71,10 +71,10 @@ extern TPString8 g_strStart;
 template <> AGUISystem *TSingleton<AGUISystem>::ms_pSingleton = TNULL;
 
 // The screen's margins: the HUD's root element is the screen less them.
-TINT lbl_801956DC = 16;
-TINT lbl_801956E0 = 16;
-TINT lbl_801956E4 = 16;
-TINT lbl_801956E8 = 16;
+TINT g_iGUIMarginTop = 16;
+TINT g_iGUIMarginLeft = 16;
+TINT g_iGUIMarginRight = 16;
+TINT g_iGUIMarginBottom = 16;
 const TCHAR *lbl_801956EC = "Data/GUI/MngrMenu.ini";
 const TCHAR *lbl_801956F0 = "Data/GUI/StrtMenu.ini";
 
@@ -149,9 +149,9 @@ TBOOL AGUISystem::Init()
     m_pRootElement = new T2GUIElement;
     m_pRootElement->SetAttachment(4, 4);
     TFLOAT fWidth, fHeight;
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pRootElement->SetDimensions(fWidth - lbl_801956E0 - lbl_801956E4, fHeight - lbl_801956DC - lbl_801956E8);
+    m_pRootElement->SetDimensions(fWidth - g_iGUIMarginLeft - g_iGUIMarginRight, fHeight - g_iGUIMarginTop - g_iGUIMarginBottom);
     pRoot->AddChildTail(m_pRootElement);
     T2GUIElement::ms_pfnIsVisible = IsElementVisible;
     return TTRUE;
@@ -283,10 +283,10 @@ TBOOL AGUISystem::IsElementVisible(T2GUIElement *a_pElement)
 }
 
 // Copies of the margins.
-TINT lbl_80196B70 = lbl_801956DC;
-TINT lbl_80196B74 = lbl_801956E0;
-TINT lbl_80196B78 = lbl_801956E4;
-TINT lbl_80196B7C = lbl_801956E8;
+TINT lbl_80196B70 = g_iGUIMarginTop;
+TINT lbl_80196B74 = g_iGUIMarginLeft;
+TINT lbl_80196B78 = g_iGUIMarginRight;
+TINT lbl_80196B7C = g_iGUIMarginBottom;
 
 TMatrix44 lbl_800E8E30(0.47f, -0.74f, 0.47f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 0.0f);

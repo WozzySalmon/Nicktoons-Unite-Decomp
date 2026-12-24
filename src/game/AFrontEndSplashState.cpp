@@ -172,7 +172,7 @@ TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iStep = 2;
             m_pText->m_uiFlags |= 1;
             m_fTimer = 30.0f;
-            lbl_80196140->m_pRootElement->AddChildHead(&m_oPicture);
+            g_pT2GUI->m_pRootElement->AddChildHead(&m_oPicture);
             m_oPicture.SetTexture("bkg_NTU_startscreen_NTSC");
         }
         break;

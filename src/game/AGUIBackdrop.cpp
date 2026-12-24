@@ -42,7 +42,7 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
     TINT iTile = 0;
     TString8 strName;
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);
     TFLOAT fTotalHeight = 0.0f;
     TFLOAT fTotalWidth = 0.0f;
@@ -60,7 +60,7 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
             m_apPictures[iTile]->CreateBuffers(4);
             m_apPictures[iTile]->SetAttachment(0, 0);
             ASpriteMaterial *pMaterial =
-                (ASpriteMaterial *)lbl_80196140->GetUnk00()->CreateMaterialFromName(strName.m_pBuffer);
+                (ASpriteMaterial *)g_pT2GUI->GetUnk00()->CreateMaterialFromName(strName.m_pBuffer);
             pMaterial->SetBlendMode(6);
             m_apPictures[iTile]->m_pMaterial = pMaterial;
             TFLOAT fV = 1.0f;
@@ -94,7 +94,7 @@ void AGUIBackdrop::DestroyPictures()
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apPictures[i] != TNULL) {
-            lbl_80196140->GetUnk00()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
+            g_pT2GUI->GetUnk00()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
             m_apPictures[i]->RemoveFromParent();
             delete m_apPictures[i];
             m_apPictures[i] = TNULL;

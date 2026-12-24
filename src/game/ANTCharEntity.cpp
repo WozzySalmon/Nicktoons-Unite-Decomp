@@ -70,11 +70,11 @@ TDEFINE_CLASS_NORUNTIME(ANTCharEntity, ANTWorldEntityAnimated, 0x10000, 1);
 
 extern const TINT lbl_80197CF8;
 
-extern const TFLOAT lbl_801984EC;
+extern const TFLOAT g_fMaxFloat;
 
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
@@ -134,7 +134,7 @@ public:
 
 // Per trail: the time between two samples and the weight lost per step
 // (external: the original writes it where it is defined, not at the end).
-extern const TFLOAT g_aTrailTimes[2][2] __asm__("lbl_8005449C");
+extern const TFLOAT g_aTrailTimes[2][2] __asm__("g_aTrailTimes");
 const TFLOAT g_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
 
 // The original copies the position into a parameter on the stack before
@@ -170,7 +170,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_fMoveSpeed(3.0f)
     , m_fSpeedBoost(0.0f)
     , m_iMoveProbeFlags(1)
-    , m_fTimeSinceAttack(lbl_801984EC)
+    , m_fTimeSinceAttack(g_fMaxFloat)
     , m_pAttackTarget(TNULL)
     , m_pUnk170(TNULL)
     , m_iWeapon(-1)
@@ -819,11 +819,11 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
 
 void ANTCharEntity::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
-    static const TFLOAT s_fScale = lbl_801984C8 * 4.0f;
+    static const TFLOAT s_fScale = g_fPi * 4.0f;
     static TUnkStateParams s_aParams[3] = {
-        { lbl_801984D0, 0.1f, 18.0f, 18.0f },
+        { g_fTwoPi, 0.1f, 18.0f, 18.0f },
         { s_fScale, 0.1f, 18.0f, 18.0f },
-        { lbl_801984C8, 0.1f, 21.0f, 19.0f },
+        { g_fPi, 0.1f, 21.0f, 19.0f },
     };
     switch (a_iState) {
     case 0x84:

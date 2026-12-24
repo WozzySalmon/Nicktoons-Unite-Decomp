@@ -39,7 +39,7 @@
 #include "game/AGameplayData.h"
 #include "game/AShield.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
 extern TPString8 g_strJellyfishharvester __asm__("g_strJellyfishharvester");
 
@@ -63,11 +63,11 @@ extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
 extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
-extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 
@@ -111,7 +111,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     , m_fUnk440(11.0f)
     , m_fUnk444(10.0f)
     , m_fNetScale(0.0f)
-    , m_vec480(&lbl_80197624, 4, 4)
+    , m_vec480(&g_oGlobalAllocator, 4, 4)
     , m_pCrater(TNULL)
     , m_iSound(-1)
 {
@@ -150,9 +150,9 @@ AJellyFishHarvester::AJellyFishHarvester()
     m_iUnk42C = m_pModel554->GetBone(TString8("ch_nozzle", TNULL));
     TMatrix44 oMatrix;
     m_pModel554->GetMatrix(oMatrix);
-    oMatrix.RotateX(lbl_801984CC);
+    oMatrix.RotateX(g_fHalfPi);
     m_pModel554->SetMatrix(oMatrix);
-    oMatrix.RotateX(lbl_801984C8);
+    oMatrix.RotateX(g_fPi);
     m_pModel558->SetMatrix(oMatrix);
     m_vec460 = pChar->GetFacing();
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
@@ -243,7 +243,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
                 fScale = (m_fUnk434 - ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeTime) /
                          (ABossData::ms_pSingleton->m_pTuning->m_fUnk48 -
                           ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeTime);
-                vDir.RotateY(fScale * lbl_801984D0);
+                vDir.RotateY(fScale * g_fTwoPi);
                 SetFacingDirection(vDir);
                 m_fHealthFraction = 1.0f;
             } else {
@@ -443,13 +443,13 @@ void AJellyFishHarvester::AimCannon()
         AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing);
         TFLOAT fBlend;
         if (vCross.y <= 0.0f) {
-            if (fAngle < lbl_801984CC)
-                fBlend = fHalf - fAngle / lbl_801984C8;
+            if (fAngle < g_fHalfPi)
+                fBlend = fHalf - fAngle / g_fPi;
             else
                 fBlend = 0.0f;
         } else {
-            if (fAngle < lbl_801984CC)
-                fBlend = fAngle / lbl_801984C8 + fHalf;
+            if (fAngle < g_fHalfPi)
+                fBlend = fAngle / g_fPi + fHalf;
             else
                 fBlend = 1.0f;
         }
@@ -492,12 +492,12 @@ void AJellyFishHarvester::AimCannon()
             ABossTuning *pSettings = ABossData::ms_pSingleton->m_pTuning;
             if (m_fUnk434 > pSettings->m_fHarvesterRechargeTime)
                 vFacing.RotateY((m_fUnk434 - pSettings->m_fHarvesterRechargeTime) / (pSettings->m_fUnk48 - pSettings->m_fHarvesterRechargeTime) *
-                                lbl_801984D0);
+                                g_fTwoPi);
         }
         vDelta = (vTarget + pTarget->GetEyePosition()) * 0.5f - vPos;
         vFacing.y = vDelta.y;
         vFacing.Normalise();
-        while (vFacing.y > lbl_801984CC * 0.5f) {
+        while (vFacing.y > g_fHalfPi * 0.5f) {
             vFacing.y = 0.75f;
             vFacing.Normalise();
         }

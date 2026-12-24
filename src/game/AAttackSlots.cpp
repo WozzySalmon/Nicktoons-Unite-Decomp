@@ -6,12 +6,12 @@
 #include "toshi/TMemory.h"
 #include "game/AAttackSlots.h"
 
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 AAttackSlots::AAttackSlots()
 {
     TVector4 vDirection = TVector4::VEC_POSX;
-    TFLOAT fAngle = lbl_801984C8 * 0.33333334f;
+    TFLOAT fAngle = g_fPi * 0.33333334f;
     for (TINT i = 0; i < 4; i++) {
         m_aEntries[i].m_vUnk00 = vDirection * 1.0f;
         vDirection.RotateY(fAngle);

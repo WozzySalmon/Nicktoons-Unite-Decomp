@@ -8,7 +8,7 @@
 #include "toshi/TMemory.h"
 
 // The character flags table used by isalpha/isalnum in this Toshi version.
-extern const TUINT8 lbl_800B6591[];
+extern const TUINT8 g_acCharTypes[];
 
 TDEFINE_CLASS(PPropertyWriter, TObject, 0x10000, 4);
 
@@ -122,7 +122,7 @@ TBOOL PPropertyWriter::PutNewLine()
 // index the character table as character + table.
 TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLength) const
 {
-    if ((a_iLength == -1 && *a_szString == '\0') || a_iLength == 0 || !(lbl_800B6591[(TINT8)*a_szString] & 3))
+    if ((a_iLength == -1 && *a_szString == '\0') || a_iLength == 0 || !(g_acCharTypes[(TINT8)*a_szString] & 3))
         return TTRUE;
 
     if (TStringManager::String8Compare(a_szString, "true", -1) == 0)
@@ -134,7 +134,7 @@ TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLeng
     if (a_iLength == -1) {
         const TCHAR *pcChar = a_szString;
         for (; *pcChar != '\0'; pcChar++) {
-            if (TINT8(*pcChar) < 0 || (!(*((TINT8)*pcChar + lbl_800B6591) & 7) && *pcChar != '_'))
+            if (TINT8(*pcChar) < 0 || (!(*((TINT8)*pcChar + g_acCharTypes) & 7) && *pcChar != '_'))
                 return TTRUE;
         }
 
@@ -143,7 +143,7 @@ TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLeng
 
     const TCHAR *pcChar = a_szString;
     while (a_iLength > 0) {
-        if (TINT8(*pcChar) < 0 || (!(*((TINT8)*pcChar + lbl_800B6591) & 7) && *pcChar != '_'))
+        if (TINT8(*pcChar) < 0 || (!(*((TINT8)*pcChar + g_acCharTypes) & 7) && *pcChar != '_'))
             return TTRUE;
 
         pcChar++;

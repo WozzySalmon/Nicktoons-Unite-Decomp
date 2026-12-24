@@ -18,9 +18,9 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AAnimationBreakpointParticles.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 // The pooled "head_stars" and "head_stars_orbit" (game/APooledStrings.cpp).
 extern TPString8 g_strHeadStars;
@@ -39,9 +39,9 @@ const TFLOAT ADizzyStars::ms_afStarDirections[5 * 4] = {
 };
 
 // The emitters all instances share and the number of instances showing.
-AParticleEmitter *lbl_80195D70 = TNULL;
-AParticleEmitter *lbl_80195D74 = TNULL;
-TINT lbl_80195D78 = 0;
+AParticleEmitter *g_pHeadStarsEmitter = TNULL;
+AParticleEmitter *g_pHeadStarsOrbitEmitter = TNULL;
+TINT g_iNumDizzyStars = 0;
 
 // The rings' spin and twist speeds.
 static const TFLOAT s_afSpinSpeed[2] = { 2.5f, 3.125f };
@@ -94,44 +94,44 @@ ADizzyStars::ADizzyStars(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
 
 ADizzyStars::~ADizzyStars()
 {
-    lbl_80195D78 = 0;
-    lbl_80195D74 = TNULL;
-    lbl_80195D70 = TNULL;
+    g_iNumDizzyStars = 0;
+    g_pHeadStarsOrbitEmitter = TNULL;
+    g_pHeadStarsEmitter = TNULL;
 }
 
 void ADizzyStars::Start()
 {
     m_iShown = 1;
-    lbl_80195D78++;
-    if (lbl_80195D70 == TNULL) {
+    g_iNumDizzyStars++;
+    if (g_pHeadStarsEmitter == TNULL) {
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             g_strHeadStars, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem) {
-            lbl_80195D70 = pSystem->GetEmitter(g_strHeadStars);
+            g_pHeadStarsEmitter = pSystem->GetEmitter(g_strHeadStars);
             pSystem = AParticleManager::ms_pSingleton->StartEffect(
                 g_strHeadStarsOrbit, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             if (pSystem) {
-                lbl_80195D74 = pSystem->GetEmitter(g_strHeadStarsOrbit);
+                g_pHeadStarsOrbitEmitter = pSystem->GetEmitter(g_strHeadStarsOrbit);
             } else {
-                if (lbl_80195D70) {
-                    lbl_80195D70->m_pData->m_pSystem->Kill();
-                    lbl_80195D70 = TNULL;
+                if (g_pHeadStarsEmitter) {
+                    g_pHeadStarsEmitter->m_pData->m_pSystem->Kill();
+                    g_pHeadStarsEmitter = TNULL;
                 }
-                lbl_80195D78 = 0;
+                g_iNumDizzyStars = 0;
                 m_iShown = 0;
                 return;
             }
         } else {
-            lbl_80195D78 = 0;
+            g_iNumDizzyStars = 0;
             m_iShown = 0;
             return;
         }
     }
 
     for (TINT i = 0; i < 5; i++)
-        m_apStars[i] = lbl_80195D70->EmitOne();
+        m_apStars[i] = g_pHeadStarsEmitter->EmitOne();
     for (TINT j = 0; j < 2; j++) {
-        m_apOrbits[j] = lbl_80195D74->EmitOne();
+        m_apOrbits[j] = g_pHeadStarsOrbitEmitter->EmitOne();
         if (m_apOrbits[j]) {
             // The constant is one bit above 0.96f (0x3F75C290).
             m_apOrbits[j]->m_fSize = 0.96000004f;
@@ -155,14 +155,14 @@ void ADizzyStars::Stop()
             m_apOrbits[j] = TNULL;
         }
     }
-    if (--lbl_80195D78 == 0) {
-        if (lbl_80195D70) {
-            lbl_80195D70->m_pData->m_pSystem->Kill();
-            lbl_80195D70 = TNULL;
+    if (--g_iNumDizzyStars == 0) {
+        if (g_pHeadStarsEmitter) {
+            g_pHeadStarsEmitter->m_pData->m_pSystem->Kill();
+            g_pHeadStarsEmitter = TNULL;
         }
-        if (lbl_80195D74) {
-            lbl_80195D74->m_pData->m_pSystem->Kill();
-            lbl_80195D74 = TNULL;
+        if (g_pHeadStarsOrbitEmitter) {
+            g_pHeadStarsOrbitEmitter->m_pData->m_pSystem->Kill();
+            g_pHeadStarsOrbitEmitter = TNULL;
         }
     }
 }

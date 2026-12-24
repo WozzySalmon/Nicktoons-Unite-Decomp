@@ -119,11 +119,11 @@ TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
     TINT iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
     case 0x19:
-        return g_pUnk80195B4C->m_pUnk4->m_afUnk0[0];
+        return g_pGoddardISDData->m_pUnk4->m_afUnk0[0];
     case 0x17:
-        return g_pUnk80195B4C->m_pUnk4->m_afUnk0[1];
+        return g_pGoddardISDData->m_pUnk4->m_afUnk0[1];
     case 0x18:
-        return g_pUnk80195B4C->m_pUnk4->m_afUnk0[2];
+        return g_pGoddardISDData->m_pUnk4->m_afUnk0[2];
     default:
         return 0.5f;
     }

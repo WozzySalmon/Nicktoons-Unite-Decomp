@@ -13,12 +13,12 @@
 void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 // The rats' shared particle emitter and how many rats use it.
-extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");
+extern AParticleEmitter *g_pExplosionGlowEmitter __asm__("g_pExplosionGlowEmitter");
 
-extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
+extern TINT g_iNumExplosionEffects __asm__("g_iNumExplosionEffects");
 
 // 2 pi, a constant in .sdata2 that several units read.
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 
 // The name of the bubbles effect.
 extern TPString8 g_strAmbientBubbles;

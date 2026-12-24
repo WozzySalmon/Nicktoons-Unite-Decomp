@@ -44,19 +44,19 @@
 #include "game/AProjectileDebris.h"
 #include "game/AIceCube.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
-extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0"); // 2 pi
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi"); // 2 pi
 
-extern const TVector4 lbl_8012A6D0 __asm__("lbl_8012A6D0"); // the glow colour
+extern const TVector4 g_vPropPulseColour __asm__("g_vPropPulseColour"); // the glow colour
 
 TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
 
@@ -234,10 +234,10 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iPickupType(-1),
       m_iBroken(0),
       m_pPickupTarget(TNULL),
-      m_oClasses254(&lbl_80197624, 0, 8),
-      m_oClasses26C(&lbl_80197624, 0, 4),
-      m_oClasses284(&lbl_80197624, 0, 4),
-      m_oClasses29C(&lbl_80197624, 0, 4),
+      m_oClasses254(&g_oGlobalAllocator, 0, 8),
+      m_oClasses26C(&g_oGlobalAllocator, 0, 4),
+      m_oClasses284(&g_oGlobalAllocator, 0, 4),
+      m_oClasses29C(&g_oGlobalAllocator, 0, 4),
       m_iCauseDamageOnTouch(0),
       m_fUnk2B8(0.0f),
       m_iNumRandomAnimations(0),
@@ -248,8 +248,8 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iHitListener(0),
       m_pAnimation304(TNULL),
       m_fGhostAlphaTime(0.0f),
-      m_qUnk310(lbl_8012EEC0),
-      m_qUnk320(lbl_8012EEC0),
+      m_qUnk310(g_oIdentityQuat),
+      m_qUnk320(g_oIdentityQuat),
       m_fPullRate(1.0f),
       m_fPullTime(0.0f),
       m_pAnimation33C(TNULL),
@@ -275,7 +275,7 @@ APropInteractable::~APropInteractable()
     AModelInstance *pModel = m_pFilter1F4;
     if (pModel) {
         m_pFilter1F4 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pFilter1F8->m_pList)
         m_pFilter1F8->m_pList->Destruct(3);
@@ -449,7 +449,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     if (rFlags.IsBitSet(0)) {
         TPString8 strModel;
         a_pProperties->GetValue(strModel, "ShrukenModel");
-        m_pFilter1F4 = lbl_801958A0->CreateInstance(TString8(strModel.GetString()));
+        m_pFilter1F4 = g_pModelManager->CreateInstance(TString8(strModel.GetString()));
         m_pFilter1F4->SetVisible(0);
         ACollisionModelSet *pSet = m_pFilter1F4->m_pModel->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();
@@ -527,15 +527,15 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         }
         if (bNear == TTRUE) {
             m_fGhostAlphaTime += a_fDeltaTime;
-            TVector4 vColour = lbl_8012A6D0 * ((1.0f - Unk7F312390(m_fGhostAlphaTime * lbl_801984D0)) * 0.5f);
+            TVector4 vColour = g_vPropPulseColour * ((1.0f - Unk7F312390(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f);
             m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
         } else if (m_fGhostAlphaTime != 0.0f) {
             m_fGhostAlphaTime += a_fDeltaTime;
-            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGhostAlphaTime * lbl_801984D0)) * 0.5f;
+            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f;
             if (fGlow <= 0.1f) {
                 m_fGhostAlphaTime = 0.0f;
             } else {
-                TVector4 vColour = lbl_8012A6D0 * fGlow;
+                TVector4 vColour = g_vPropPulseColour * fGlow;
                 m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
             }
         } else {
@@ -743,7 +743,7 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
             m_vPropVelocity.Multiply(m_fUnk1AC);
             TVector4 vDown = TVector4::VEC_NEGY;
             TFLOAT fUp = TMath::Abs(TVector4::DotProduct3(vNormal, vDown));
-            if (fUp > lbl_801984F0) {
+            if (fUp > g_fEpsilon) {
                 m_vPropVelocity.x -= m_vPropVelocity.x * m_fUnk1B0 * fUp;
                 m_vPropVelocity.z -= m_vPropVelocity.z * m_fUnk1B0 * fUp;
             }
@@ -1137,7 +1137,7 @@ void APropInteractable::PostCreate()
     m_vUnk190 = m_vTranslation;
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
     for (TINT i = 0; i < m_iNumRandomAnimations; i++) {
-        m_apAnimations2F0[i] = new ANamedAnimation(&lbl_80197624);
+        m_apAnimations2F0[i] = new ANamedAnimation(&g_oGlobalAllocator);
         ANamedAnimationSettings oVec;
         TBOOL bResult = m_apAnimations2F0[i]->Create(&m_aAnimations2DC[i],
                                                          m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
@@ -1560,7 +1560,7 @@ ANTWorldEntity *APropInteractable::FindSnapTo()
     AEntityHashResult *pResults =
         AEntityHash::ms_pSingleton->FindNearEntity(this, &uiCount, &oFilter, 1, 0x1F4);
     ANTWorldEntity *pFound = TNULL;
-    TFLOAT fMaxDistSq = lbl_801984EC;
+    TFLOAT fMaxDistSq = g_fMaxFloat;
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (static_cast<APropSnapTo *>(pResults[i].m_pEntity)->CanSnap() != TTRUE)
             continue;

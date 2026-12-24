@@ -130,7 +130,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     case 0xF: {
         TFLOAT fDistance = ((AEnemyBehaviour *)m_pBehaviour)->GetSelectedEnemyDistanceSq();
-        TFLOAT fRange = g_pUnk80195B7C->m_pUnkC->m_fUnk4;
+        TFLOAT fRange = g_pGruntData->m_pUnkC->m_fUnk4;
         TBOOL bInRange = TFALSE;
         if (fDistance <= fRange * fRange)
             bInRange = fDistance >= 0.0f;
@@ -153,7 +153,7 @@ void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iUnk)
 
 TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
 {
-    ASyndicateGruntData *pData = g_pUnk80195B7C;
+    ASyndicateGruntData *pData = g_pGruntData;
     TFLOAT fRadius = pData->m_pUnk10->m_fUnk8;
     TVector4 oPoint;
     if (((AAIBehaviour *)m_pBehaviour)->GetEnemyPosition(&oPoint)) {
@@ -173,27 +173,27 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
     case 0:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pUnk80195B7C->m_pUnk8->m_fUnk4;
+            return g_pGruntData->m_pUnk8->m_fUnk4;
         case 7:
-            return g_pUnk80195B7C->m_pUnk8->m_fUnk0;
+            return g_pGruntData->m_pUnk8->m_fUnk0;
         default:
             return 0.5f;
         }
     case 1:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pUnk80195B7C->m_pUnk8->m_fUnk14;
+            return g_pGruntData->m_pUnk8->m_fUnk14;
         case 7:
-            return g_pUnk80195B7C->m_pUnk8->m_fUnk0;
+            return g_pGruntData->m_pUnk8->m_fUnk0;
         default:
             return 0.5f;
         }
     case 2:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pUnk80195B7C->m_pUnk8->m_fUnk4;
+            return g_pGruntData->m_pUnk8->m_fUnk4;
         case 7:
-            return g_pUnk80195B7C->m_pUnk8->m_fUnk8;
+            return g_pGruntData->m_pUnk8->m_fUnk8;
         default:
             return 0.5f;
         }

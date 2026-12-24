@@ -7,7 +7,7 @@
 // fn_7F1C27E4, which ignores its first argument (the id). Each table starts
 // with a base id (-1 before the class's InitialiseClass sets it), then its
 // records, indexed relative to that id. AAIDefaultSchedules has 12 records
-// (lbl_8012CD70), AEnemySchedule's derived schedules their own tables
+// (g_oDefaultSchedules), AEnemySchedule's derived schedules their own tables
 // (AGiantClamSchedule: 4 at 0x80128BBC).
 struct AAIScheduleRecord {
     TINT m_aiUnk[5];

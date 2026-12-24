@@ -24,7 +24,7 @@ TObject *AParticleEmitterMesh::CreateTObjectInPlace(void *a_pPtr) { return new (
 void AParticleEmitterMesh::InitialiseClass() {}
 void AParticleEmitterMesh::DeinitialiseClass() {}
 
-TObject *AParticleEmitterMesh::CreateTObject() { return new (g_pUnk800E86D0[0]) AParticleEmitterMesh(); }
+TObject *AParticleEmitterMesh::CreateTObject() { return new (g_apPoolBlocks[0]) AParticleEmitterMesh(); }
 
 AParticleEmitterMesh::AParticleEmitterMesh() {}
 

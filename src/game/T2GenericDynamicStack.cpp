@@ -7,7 +7,7 @@
 #include "toshi/T2GlobalAllocator.h"
 
 // The global allocator object, in toshi/TMemory.cpp.
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The block stack: Push takes a new block of a_iBlockItems items of
 // a_iItemSize bytes from the allocator every a_iBlockItems pushes, Pop frees
@@ -43,7 +43,7 @@ public:
 
 T2GenericDynamicStack::T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
     : m_pAllocator(a_pAllocator), m_iItemSize(0), m_iBlockItems(0), m_iCount(0),
-      m_vBlocks(&lbl_80197624, 0x40, 0x40)
+      m_vBlocks(&g_oGlobalAllocator, 0x40, 0x40)
 {
     Init(a_pAllocator, a_iBlockItems, a_iItemSize);
 }

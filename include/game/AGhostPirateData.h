@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The object whose pointer is at lbl_80195B34. Only the three floats read by
+// The object whose pointer is at g_pGhostPirateData. Only the three floats read by
 // fn_7F0DE790 are declared.
 class AGhostPirateData {
 public:
@@ -19,7 +19,7 @@ public:
     TFLOAT m_fUnk24;       // 0x24
     TFLOAT m_fUnk28;       // 0x28
 
-    static AGhostPirateData *ms_pSingleton __asm__("lbl_80195B34");
+    static AGhostPirateData *ms_pSingleton __asm__("g_pGhostPirateData");
 };
 
 #endif

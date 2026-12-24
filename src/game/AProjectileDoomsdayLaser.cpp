@@ -22,7 +22,7 @@ extern TPString8 g_strDdtrooperTrail __asm__("g_strDdtrooperTrail");
 
 extern TPString8 g_strFxDdaytroopermissile __asm__("g_strFxDdaytroopermissile");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 TDEFINE_CLASS_NORUNTIME(AProjectileDoomsdayLaser, AProjectile, 0x10000, 1);
 
@@ -64,7 +64,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     m_vUnkB0 = a_rUnk10;
 
     {
-        AModelManager *pMgr = lbl_801958A0;
+        AModelManager *pMgr = g_pModelManager;
         TString8 sName("fx_ddaytroopermissileadd");
         m_pModel = pMgr->CreateInstance(sName);
     }
@@ -120,7 +120,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
         m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
     }
     {
-        TFLOAT fTwoPi = lbl_801984D0;
+        TFLOAT fTwoPi = g_fTwoPi;
         m_fUnk54 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         m_fSpiralAngle = 0.0f;
     }
@@ -148,7 +148,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             TFLOAT fMin = 0.05f;
             TFLOAT fMax = 0.1f;
             m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-            TFLOAT fTwoPi = lbl_801984D0;
+            TFLOAT fTwoPi = g_fTwoPi;
             m_pModel->m_fTurn = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         }
     }
@@ -169,8 +169,8 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         m_oUnkCC.UpdateBelowOwner();
 
         {
-            TFLOAT fStep = lbl_801984D0 * 0.1f;
-            TINT iCount = (TINT)((lbl_801984D0 * 4.0f * m_fTime - m_fSpiralAngle) / fStep);
+            TFLOAT fStep = g_fTwoPi * 0.1f;
+            TINT iCount = (TINT)((g_fTwoPi * 4.0f * m_fTime - m_fSpiralAngle) / fStep);
             TFLOAT fDistStep = (TVector4::Distance(m_mStart.GetTranslation(), m_vPosition) - m_fSpiralDistance) / (TFLOAT)iCount;
             for (TINT i = 0; i < iCount; i++) {
                 TFLOAT fScale = 0.25f;
@@ -287,7 +287,7 @@ void AProjectileDoomsdayLaser::Finish()
     if (m_pModel) {
         AModelInstance *pOld = m_pModel.Get();
         m_pModel = TNULL;
-        lbl_801958A0->DestroyInstance(pOld);
+        g_pModelManager->DestroyInstance(pOld);
     }
     if (m_pMissile) {
         if (m_pMissileAnimation) {
@@ -308,7 +308,7 @@ void AProjectileDoomsdayLaser::Finish()
 
 void AProjectileDoomsdayLaser::CreateAnimations()
 {
-    m_pMissileAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pMissileAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pMissileAnimation->Create(&g_strAnimLoop, m_pMissile->GetModelRef()->GetSkeleton(), oVec);

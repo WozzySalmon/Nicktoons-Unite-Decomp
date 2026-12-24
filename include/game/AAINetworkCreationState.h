@@ -15,7 +15,7 @@ class AAILink;
 class ANTWorldEntity;
 
 // The debug buttons' frame style (game/ADebugButton.cpp).
-extern const AGUIFrameStyle g_oDebugButtonStyle __asm__("lbl_800A3048");
+extern const AGUIFrameStyle g_oDebugButtonStyle __asm__("g_oDebugButtonStyle");
 
 // The debug button of the AI network editor (0xDC bytes, code in
 // game/ADebugButton.cpp): a GUI element with a

@@ -9,7 +9,7 @@
 #include "game/APickupSphere.h"
 #include "game/APickupSmall.h"
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 static const TFLOAT s_aAPickupSmallInterpTable[] = { 0.25f, 0.2f };
 
 TDEFINE_CLASS_NORUNTIME(APickupSmall, APickupSphere, 0x10000, 1);
@@ -18,8 +18,8 @@ APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 
                            const TString8 &a_rName3, const TVector4 &a_rVector,
                            TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
     : APickupSphere(a_iUnk, a_rName, a_rName2, a_rName3, a_rVector, a_f1, a_f2, a_f3, 0.67f,
-                    0.125f * lbl_801984D0, -0.125f * lbl_801984D0,
-                    0.1f * lbl_801984D0, -0.12f * lbl_801984D0)
+                    0.125f * g_fTwoPi, -0.125f * g_fTwoPi,
+                    0.1f * g_fTwoPi, -0.12f * g_fTwoPi)
 {
     m_fPulseTime = 0.0f;
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);

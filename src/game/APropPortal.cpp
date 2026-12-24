@@ -14,8 +14,8 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TFLOAT lbl_801984D0;
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(APropPortal, AWorldPropAnimated, 0x10000, 16);
 
@@ -28,7 +28,7 @@ APropPortal::APropPortal()
     m_fPortalStateTime = 0.0f;
     m_iPortalState = 2;
 
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     {
         TString8 strModel("fx_portal_02");
         m_pPortalModel = pManager->CreateInstance(strModel);
@@ -46,7 +46,7 @@ APropPortal::~APropPortal()
     if (m_pPortalModel) {
         AModelInstance *pModel = m_pPortalModel.Get();
         m_pPortalModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -131,7 +131,7 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
         }
         if (m_pPortalModel.Get()) {
             TMatrix44 m = GetTransform();
-            m.RotateZ2(-m_fSpinTime * lbl_801984D0 * 0.25f);
+            m.RotateZ2(-m_fSpinTime * g_fTwoPi * 0.25f);
             m_pPortalModel->SetMatrix(m);
         }
     }

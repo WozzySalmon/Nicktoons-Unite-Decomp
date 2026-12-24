@@ -42,7 +42,7 @@ extern TFLOAT g_fUnk80195C10 __asm__("lbl_80195C10");
 
 extern const TFLOAT g_fUnk80195C14 __asm__("lbl_80195C14");
 
-extern const TFLOAT g_fUnk801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 extern TPString8 g_strPlank;
 
@@ -333,7 +333,7 @@ void APropSeesaw::PostCreate()
 void APropSeesaw::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
-    m_pSeesawAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pSeesawAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oParams;
 
     if (m_pSeesawAnimation->Create(&g_strAnimMove, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
@@ -376,7 +376,7 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
     TFLOAT fUnk174 = m_fSeesawPosition;
     bool bPositive = (oVec.x >= 0.0f && fUnk174 > 0.0f) || (oVec.x < 0.0f && fUnk174 < 1.0f);
     if (bPositive && !bNegative) {
-        if (fabs(m_fTurnSpeed) <= g_fUnk801984F0)
+        if (fabs(m_fTurnSpeed) <= g_fEpsilon)
             fFactor = g_fUnk80195C0C;
         else
             fFactor = g_fUnk80195C10;

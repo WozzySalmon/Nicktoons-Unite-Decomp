@@ -48,7 +48,7 @@
 // Other units' functions, with their addresses as names.
 extern TPString8 s_strUnk80196B8C __asm__("g_strANickToonsIngameState");
 extern TINT lbl_80195F34;
-extern TINT lbl_80195DE4;
+extern TINT g_pMenuInputDevice;
 
 // ACounterHudElement's constructor (game/AFloatHudElement.cpp).
 void *Unk7F01A1A0(void) __asm__("__18ACounterHudElement");
@@ -583,8 +583,8 @@ void AWorldStateView::FinishLevel(TINT a_iValue)
 void ANickToonsWorldState::AssignFirstDevice()
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-    if (pPlayers->IsAnyControlled() == 0 && lbl_80195DE4 != 0)
-        pPlayers->AssignDevice((TInputDevice *)lbl_80195DE4);
+    if (pPlayers->IsAnyControlled() == 0 && g_pMenuInputDevice != 0)
+        pPlayers->AssignDevice((TInputDevice *)g_pMenuInputDevice);
 }
 
 inline TBOOL ANickToonsWorldState::CheckForControllerRemoval() { return TTRUE; }

@@ -1,7 +1,7 @@
 #ifndef GAME_AFOLLOWEREFFECTMANAGER_H
 #define GAME_AFOLLOWEREFFECTMANAGER_H
 
-// Placeholder for the object whose pointer is at lbl_80195D88 (its own unit,
+// Placeholder for the object whose pointer is at g_pFollowerEffectManager (its own unit,
 // game/AShieldFlame.cpp, is still the original's code). ABoxGhost registers
 // itself with it when bit 4 of its 0xB8 byte is set and takes it out again
 // when that bit is cleared. Only the two functions it calls are declared,
@@ -47,7 +47,7 @@ public:
     AParticleEmitter *m_pEmitter;      // 0x04: the effect's emitter, 0 when stopped
     AEntityFollowParticle m_aoFollowers[8];     // 0x08
 
-    static AFollowerEffectManager *ms_pSingleton __asm__("lbl_80195D88");
+    static AFollowerEffectManager *ms_pSingleton __asm__("g_pFollowerEffectManager");
 };
 
 inline AFollowerEffectManagerSingleton::AFollowerEffectManagerSingleton(AFollowerEffectManager *a_pManager)

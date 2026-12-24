@@ -15,7 +15,7 @@
 #include "game/APropSwitchSlam.h"
 
 extern TPString8 g_strHit;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropSwitchSlam, APropSwitch, 0x10000, 16);
 
@@ -59,7 +59,7 @@ void APropSwitchSlam::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pSlamAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pSlamAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     if (m_pSlamAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {

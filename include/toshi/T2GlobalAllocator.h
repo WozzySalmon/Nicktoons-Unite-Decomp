@@ -27,7 +27,7 @@ public:
 };
 
 // Allocates from one memory block (vtable lbl_800AEA30), like OpenBarnyard's
-// AMemoryPoolAllocator; the game keeps three at lbl_800E86DC.
+// AMemoryPoolAllocator; the game keeps three at g_aPoolAllocators.
 class AMemoryPoolAllocator : public T2Allocator {
 public:
     // TSTRIPPED: toshi/TMemory.cpp writes every inline member of this header;

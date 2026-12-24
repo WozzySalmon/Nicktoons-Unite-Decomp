@@ -27,9 +27,9 @@ extern TPString8 g_strPlanktonBallImpact __asm__("g_strPlanktonBallImpact");
 extern TPString8 g_strPlanktonBallTrail __asm__("g_strPlanktonBallTrail");
 extern TPString8 g_strPlanktonExplosionSparks __asm__("g_strPlanktonExplosionSparks");
 extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 TDEFINE_CLASS(AProjectilePlanktonPulseGrenade, AProjectile, 0x10000, 16);
@@ -180,7 +180,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
     } else {
         m_fUnk70 += a_fDeltaTime;
         if (m_pPulse) {
-            TFLOAT fScale = Unk7F312390(m_fUnk70 * lbl_801984D0 * 3.0f);
+            TFLOAT fScale = Unk7F312390(m_fUnk70 * g_fTwoPi * 3.0f);
             SetScale(((AAnimatableObject *)m_pPulse)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
         }
 
@@ -253,7 +253,7 @@ void AProjectilePlanktonPulseGrenade::UpdateBillboards()
 void AProjectilePlanktonPulseGrenade::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pPulse->GetNamedRef();
-    m_pPulseAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pPulseAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pPulseAnimation->Create(&g_strAnimLoop, ((AAnimatableObject *)m_pPulse)->GetModelRef()->GetSkeleton(), oVec);

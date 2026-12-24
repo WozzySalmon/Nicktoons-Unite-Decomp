@@ -17,7 +17,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern const TFLOAT lbl_80198388;
 
@@ -40,12 +40,12 @@ void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANT
     m_vOrigin = a_rPosition;
     m_pOwner = a_pEntity;
     if (!m_aoRefs[0]) {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_planktonbossshockwave", 0);
         m_aoRefs[0] = pManager->CreateInstance(oName);
     }
     if (!m_aoRefs[1]) {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_planktonbossshockwaveadd", 0);
         m_aoRefs[1] = pManager->CreateInstance(oName);
     }
@@ -161,7 +161,7 @@ void APlanktonShockwave::Release()
         AModelInstance *pModel = m_aoRefs[i].Get();
         if (pModel) {
             m_aoRefs[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }

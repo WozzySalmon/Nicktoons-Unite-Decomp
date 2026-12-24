@@ -71,7 +71,7 @@ TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
 
 TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("BlendMatrices__FP9TMatrix44PC9TMatrix44T1f");
 
@@ -164,13 +164,13 @@ void ASkyDome::Init(const TCHAR *a_szPath)
     // One counter for the vertex index and the material loops below (the
     // original keeps all three in one register).
     TINT i = 0;
-    TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iColumns;
+    TFLOAT fStep = g_fTwoPi / (TFLOAT)(TUINT)m_iColumns;
     for (TINT iRow = 0; iRow < m_iRows; iRow++) {
         TFLOAT fRow = (TFLOAT)(iRow - 1) / (TFLOAT)(TUINT)(m_iRows - 2);
         TFLOAT fHeight = fRow * m_fUnk10;
         if (iRow == 0)
             fHeight = -35.0f;
-        TFLOAT fRadius = Unk7F312390(fRow * lbl_801984CC) * m_fUnk14;
+        TFLOAT fRadius = Unk7F312390(fRow * g_fHalfPi) * m_fUnk14;
         TFLOAT fAngle = 0.0f;
         for (TINT iColumn = 0; iColumn < m_iColumns; iColumn++) {
             m_pVertices[i].x = Unk7F312518(fAngle) * fRadius;

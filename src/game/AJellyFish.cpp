@@ -247,7 +247,7 @@ void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
     vDir.NormaliseXZ();
 
     TFLOAT fOut = 0.5f;
-    this->TurnToDirection(vDir, a_fDeltaTime, fOut, 0.05f, lbl_801984C8, 0.1f, 1.0f, 18.0f);
+    this->TurnToDirection(vDir, a_fDeltaTime, fOut, 0.05f, g_fPi, 0.1f, 1.0f, 18.0f);
 
     m_pAnimD0->GetModelRef()->SetPositionAndDirection(m_vTranslation, GetFacing());
 }

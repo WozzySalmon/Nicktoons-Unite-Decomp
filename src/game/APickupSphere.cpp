@@ -15,8 +15,8 @@
 TDEFINE_CLASS_NORUNTIME(APickupSphere, APickup2, 0x10000, 1);
 
 // The effect and its users are shared by all the spheres in the game.
-extern AParticleEmitter *lbl_80195BC8 __asm__("lbl_80195BC8");
-extern TINT lbl_80195BCC __asm__("lbl_80195BCC");
+extern AParticleEmitter *g_pPickupGlowEmitter __asm__("g_pPickupGlowEmitter");
+extern TINT g_iNumPickupGlows __asm__("g_iNumPickupGlows");
 extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 // A free helper in game/Unk7F0CDF68.cpp: the word at a_pUnk differs from
@@ -36,11 +36,11 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
     , m_fTurnSpeed2(a_fUnk8)
     , m_iEffectRunning(1)
 {
-    m_aModels[0] = lbl_801958A0->CreateInstance(a_rName2);
+    m_aModels[0] = g_pModelManager->CreateInstance(a_rName2);
     if (a_rName3.Length() == 0)
         m_aModels[1] = TNULL;
     else
-        m_aModels[1] = lbl_801958A0->CreateInstance(a_rName3);
+        m_aModels[1] = g_pModelManager->CreateInstance(a_rName3);
 
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_aModels[i])) {
@@ -57,13 +57,13 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
 
 APickupSphere::~APickupSphere()
 {
-    lbl_80195BC8 = TNULL;
-    lbl_80195BCC = 0;
+    g_pPickupGlowEmitter = TNULL;
+    g_iNumPickupGlows = 0;
     for (TINT i = 0; i < 2; i++) {
         if (m_aModels[i]) {
             AModelInstance *pModel = m_aModels[i].Get();
             m_aModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }
@@ -83,17 +83,17 @@ void APickupSphere::Activate()
     if ((m_ucEntityBits & 0x10) != 0) {
         TBOOL bUnk = (m_oGroundParticle.m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
-            if (lbl_80195BC8 == TNULL) {
+            if (g_pPickupGlowEmitter == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL) {
                     m_iEffectRunning = 0;
                     return;
                 }
-                lbl_80195BC8 = pEffect->GetEmitter(g_strDropglowMegahealth);
+                g_pPickupGlowEmitter = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
-            lbl_80195BCC++;
-            AParticle *pParticle = lbl_80195BC8->EmitOne();
+            g_iNumPickupGlows++;
+            AParticle *pParticle = g_pPickupGlowEmitter->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fSize = m_fParticleScale;
                 m_oGroundParticle.SetParticle(pParticle);
@@ -121,11 +121,11 @@ void APickupSphere::Deactivate()
     if (bUnk != 0)
         pObj->ReleaseParticle();
 
-    if (lbl_80195BC8 != TNULL && (m_ucEntityBits & 0x10) != 0 && m_iUnk158 == 0) {
-        lbl_80195BCC--;
-        if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pData->m_pSystem->Kill();
-            lbl_80195BC8 = TNULL;
+    if (g_pPickupGlowEmitter != TNULL && (m_ucEntityBits & 0x10) != 0 && m_iUnk158 == 0) {
+        g_iNumPickupGlows--;
+        if (g_iNumPickupGlows == 0) {
+            g_pPickupGlowEmitter->m_pData->m_pSystem->Kill();
+            g_pPickupGlowEmitter = TNULL;
         }
     }
 }
@@ -205,15 +205,15 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
         AGroundParticle *pObj = &m_oGroundParticle;
         TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
-            if (lbl_80195BC8 == TNULL) {
+            if (g_pPickupGlowEmitter == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->GetEmitter(g_strDropglowMegahealth);
+                g_pPickupGlowEmitter = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
-            lbl_80195BCC++;
-            AParticle *pParticle = lbl_80195BC8->EmitOne();
+            g_iNumPickupGlows++;
+            AParticle *pParticle = g_pPickupGlowEmitter->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fSize = m_fParticleScale;
                 pObj->SetParticle(pParticle);
@@ -223,15 +223,15 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
         return;
     }
 
-    if (lbl_80195BC8 != TNULL) {
+    if (g_pPickupGlowEmitter != TNULL) {
         AGroundParticle *pObj = &m_oGroundParticle;
         TBOOL bUnk2 = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk2 != 0)
             pObj->ReleaseParticle();
-        lbl_80195BCC--;
-        if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pData->m_pSystem->Kill();
-            lbl_80195BC8 = TNULL;
+        g_iNumPickupGlows--;
+        if (g_iNumPickupGlows == 0) {
+            g_pPickupGlowEmitter->m_pData->m_pSystem->Kill();
+            g_pPickupGlowEmitter = TNULL;
         }
     }
 }
@@ -245,15 +245,15 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
         return;
 
     if (a_iUnk != 0) {
-        if ((m_ucEntityBits & 0x10) != 0 && lbl_80195BC8 != TNULL) {
+        if ((m_ucEntityBits & 0x10) != 0 && g_pPickupGlowEmitter != TNULL) {
             AGroundParticle *pObj = &m_oGroundParticle;
             TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
             if (bUnk != 0) {
                 pObj->ReleaseParticle();
-                lbl_80195BCC--;
-                if (lbl_80195BCC == 0) {
-                    lbl_80195BC8->m_pData->m_pSystem->Kill();
-                    lbl_80195BC8 = TNULL;
+                g_iNumPickupGlows--;
+                if (g_iNumPickupGlows == 0) {
+                    g_pPickupGlowEmitter->m_pData->m_pSystem->Kill();
+                    g_pPickupGlowEmitter = TNULL;
                 }
             }
         }
@@ -268,15 +268,15 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
         AGroundParticle *pObj = &m_oGroundParticle;
         TBOOL bUnk2 = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk2 == 0) {
-            if (lbl_80195BC8 == TNULL) {
+            if (g_pPickupGlowEmitter == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->GetEmitter(g_strDropglowMegahealth);
+                g_pPickupGlowEmitter = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
-            lbl_80195BCC++;
-            AParticle *pParticle = lbl_80195BC8->EmitOne();
+            g_iNumPickupGlows++;
+            AParticle *pParticle = g_pPickupGlowEmitter->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fSize = m_fParticleScale;
                 pObj->SetParticle(pParticle);

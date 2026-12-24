@@ -10,7 +10,7 @@
 #include "game/AMiniFleabotSchedule.h"
 #include "game/AMiniFleabot.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk80195B58.h"
+#include "game/AMiniFleabotData.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAITargetRegistry.h"
 
@@ -69,8 +69,8 @@ void AMiniFleabotBehaviour::SelectSchedule()
             vForward = ((ANTWorldEntity *)m_pOwner)->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
-            TUnk80195B58Data *pData = g_pUnk80195B58->m_pUnk4;
-            if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || fAngle > 0.3f * lbl_801984C8)
+            TUnk80195B58Data *pData = g_pMiniFleabotData->m_pUnk4;
+            if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || fAngle > 0.3f * g_fPi)
                 iSchedule = 0x64;
             else
                 iSchedule = 0x63;
@@ -89,7 +89,7 @@ void AMiniFleabotBehaviour::OnLureStarted()
 
 inline TFLOAT AMiniFleabotBehaviour::GetSightRange()
 {
-    return g_pUnk80195B58->m_pUnk4->m_fUnk0;
+    return g_pMiniFleabotData->m_pUnk4->m_fUnk0;
 }
 
 TFLOAT AMiniFleabotBehaviour::StrippedNegOne() { return -1.0f; }

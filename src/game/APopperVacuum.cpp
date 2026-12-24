@@ -13,7 +13,7 @@
 #include "game/AShockwave.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 // Left out by the original linker: only its constant (0.0f, before the
 // model names) is left.
@@ -30,7 +30,7 @@ APopperVacuum::APopperVacuum()
                AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_ppoppervacuum", 0);
         m_pModel1 = pManager->CreateInstance(oName);
     }
@@ -42,7 +42,7 @@ APopperVacuum::APopperVacuum()
     m_pModel1->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_ppoppervacuumadd", 0);
         m_pModel2 = pManager->CreateInstance(oName);
     }
@@ -63,12 +63,12 @@ APopperVacuum::~APopperVacuum()
     AModelInstance *pModel = m_pModel1;
     if (pModel) {
         m_pModel1 = (AModelInstance *)TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     pModel = m_pModel2;
     if (pModel) {
         m_pModel2 = (AModelInstance *)TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 

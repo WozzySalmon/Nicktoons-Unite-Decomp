@@ -18,7 +18,7 @@
 #include "game/AControllerRemovedState.h"
 #include "toshi/TInputGCDeviceController.h"
 
-extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
+extern const TCHAR *g_apszFrameStyle[] __asm__("g_apszFrameStyle");
 
 AControllerMessageScreen::AControllerMessageScreen(AInGameMainMenuState *a_pState, ADeviceCommand a_oCommand)
     : AInGameMenuScreen(a_pState, 0), m_oCommand(a_oCommand), m_pText(TNULL), m_pGlow(TNULL), m_pBox(TNULL),
@@ -35,7 +35,7 @@ void AControllerMessageScreen::Open()
     TFLOAT fWidth, fHeight;
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScreenWidth, fScreenHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
     m_pText = new AGUIText();
     m_pText->SetUpText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f));
@@ -52,7 +52,7 @@ void AControllerMessageScreen::Open()
     m_pBox->m_iUnk94 = uiBoxColour;
     m_pBox->SetEnabled(1);
     m_pBox->m_uiFlags |= 1;
-    m_pGlow = new AGUIFrame(-1, 0xFF, 1, 1, lbl_800A5004);
+    m_pGlow = new AGUIFrame(-1, 0xFF, 1, 1, g_apszFrameStyle);
     m_pBackground = new AGUIPicture();
     m_pBackground->SetSize(fScreenWidth, fScreenHeight);
     m_pBackground->m_iPivot = m_pBackground->m_iAnchor = 4;

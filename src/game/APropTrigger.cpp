@@ -11,14 +11,14 @@
 #include "game/ASSeqController.h"
 #include "game/ANTCharEntity.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropTrigger, ANTWorldEntity, 0x10000, 16);
 
 APropTrigger::APropTrigger()
     : m_iHasFired(0)
     , m_bTriggerOnce(TFALSE)
-    , m_oClasses(&lbl_80197624, 8, 8)
+    , m_oClasses(&g_oGlobalAllocator, 8, 8)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
     SetMatrix(TMatrix44::IDENTITY);

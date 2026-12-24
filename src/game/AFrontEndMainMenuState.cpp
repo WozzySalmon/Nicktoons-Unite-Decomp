@@ -154,7 +154,7 @@ void AFrontEndMainMenuState::OnActivate()
     if (m_pScreen)
         m_pScreen->OnActivate();
 
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
@@ -206,7 +206,7 @@ void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
     }
 
     if (m_pPicture == TNULL) {
-        T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+        T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
         m_pPicture = new AGUIBackdrop();
         pRoot->AddChildHead(m_pPicture);
         TFLOAT fWidth, fHeight;

@@ -83,7 +83,7 @@ TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
 
 TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject);
 
@@ -129,11 +129,11 @@ TMatrix44 lbl_8010DAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -
 
 TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
-// Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
+// Sets the two words at 0x98 from the entry the manager at g_pLevelWorld gives.
 class ALevelWorldView {
 public:
     TINT *GetPhase(TINT a_iIndex) __asm__("GetPhase__11ALevelWorldi");
-    static ALevelWorldView *ms_pSingleton __asm__("lbl_80195918");
+    static ALevelWorldView *ms_pSingleton __asm__("g_pLevelWorld");
 };
 
 // The same plus the texture stages and alphas, and an opacity (the header's
@@ -677,15 +677,15 @@ void AModelInstance::SetObjectOpacity(TFLOAT a_fUnk)
 void AModelInstance::AddTurn(TFLOAT a_fUnk)
 {
     m_fTurn += a_fUnk;
-    if (lbl_801984D0 < m_fTurn) {
+    if (g_fTwoPi < m_fTurn) {
         do {
-            m_fTurn -= lbl_801984D0;
-        } while (lbl_801984D0 < m_fTurn);
+            m_fTurn -= g_fTwoPi;
+        } while (g_fTwoPi < m_fTurn);
     }
     TFLOAT fAngle = m_fTurn;
     if (fAngle < 0.0f) {
         do {
-            fAngle += lbl_801984D0;
+            fAngle += g_fTwoPi;
             m_fTurn = fAngle;
         } while (fAngle < 0.0f);
     }

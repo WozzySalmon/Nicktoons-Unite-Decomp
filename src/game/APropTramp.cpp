@@ -17,7 +17,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
 
@@ -29,13 +29,13 @@ extern TPString8 g_strMat __asm__("g_strMat");
 TDEFINE_CLASS(APropTramp, AWorldPropAnimated, 0x10000, 16);
 
 APropTramp::APropTramp()
-    : AWorldPropAnimated(), m_iBouncing(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
+    : AWorldPropAnimated(), m_iBouncing(0), m_aCharacters(&g_oGlobalAllocator, 4, 4), m_fUnk190(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
-    : AWorldPropAnimated(a_rName), m_iBouncing(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
+    : AWorldPropAnimated(a_rName), m_iBouncing(0), m_aCharacters(&g_oGlobalAllocator, 4, 4), m_fUnk190(3.5f),
       m_pBounceAnimation(TNULL), m_pPlatform(a_pOwner), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
@@ -195,7 +195,7 @@ void APropTramp::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pBounceAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pBounceAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings vec;
     if (m_pBounceAnimation->Create(&g_strAnimBounce, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
         pSet->AddAnimation(m_pBounceAnimation);

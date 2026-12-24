@@ -17,9 +17,9 @@
 // The effect base's vtable also doubles as its empty model name.
 extern TPString8 g_strFxJnshield __asm__("g_strFxJnshield");
 extern TPString8 g_strShieldBreakJimmy __asm__("g_strShieldBreakJimmy");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 
 TDEFINE_CLASS_NORUNTIME(AShieldJimmy, AShield, 0x10000, 1);

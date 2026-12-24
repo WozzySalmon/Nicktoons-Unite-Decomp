@@ -285,7 +285,7 @@ void AInGameMainMenuState::StartBackgroundFade(TINT a_iFadeIn)
 
 void AInGameMainMenuState::CreateBackground()
 {
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pPlasma = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
@@ -299,10 +299,10 @@ void AInGameMainMenuState::CreateQuitPictures()
 {
     m_pMetalBackground = new T2GUIPolygon();
     m_pMetalBackground->CreateMetalBackground();
-    lbl_80196140->m_pRootElement->AddChildHead(m_pMetalBackground);
+    g_pT2GUI->m_pRootElement->AddChildHead(m_pMetalBackground);
     m_pPulse = new T2GUIPolygon();
     m_pPulse->CreateMetalOverlay(&m_fPulseAngle);
-    lbl_80196140->m_pRootElement->InsertChildAfter(m_pPulse, m_pMetalBackground);
+    g_pT2GUI->m_pRootElement->InsertChildAfter(m_pPulse, m_pMetalBackground);
     m_pMetalBackground->m_uiFlags |= 1;
     m_pPulse->m_uiFlags |= 1;
 }

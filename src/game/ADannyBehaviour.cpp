@@ -13,7 +13,7 @@
 #include "game/AGameplayData.h"
 
 // The largest distance accepted by the search in slot 22.
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 TDEFINE_CLASS(ADannyBehaviour, APlayerBehaviour, 0x10000, 16);
 
@@ -65,7 +65,7 @@ T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
 {
     T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)((TUINT8 *)this + 0x24);
     AAIEnemyNode *pBest = TNULL;
-    TFLOAT fMin = lbl_801984EC;
+    TFLOAT fMin = g_fMaxFloat;
 
     T2DList<AAIEnemyNode>::Iterator it = pList->Begin();
     T2DList<AAIEnemyNode>::Iterator end = pList->End();

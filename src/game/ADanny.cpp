@@ -36,7 +36,7 @@ extern TBOOL IsMoveState(TINT);
 // initialiser (their addresses are in config/GNOE78/symbols.txt).
 
 
-extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
 extern TPString8 g_strDanny __asm__("g_strDanny");
 extern TPString8 g_strDannycs __asm__("g_strDannycs");
 extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
@@ -51,7 +51,7 @@ extern TFLOAT lbl_801959F0 __asm__("lbl_801959F0");
 extern const TFLOAT lbl_80198190 __asm__("lbl_80198190");
 extern const TUINT32 lbl_80197CF8 __asm__("lbl_80197CF8");
 extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // A .bss object whose first float OnActionButton reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
 
@@ -130,7 +130,7 @@ TSTRIPPED void Unk80056B5CStripped(TFLOAT *a_pfOut)
 }
 
 ADanny::ADanny()
-    : APlayerEntity(3, lbl_80195920 != 0 ? g_strDannycs : g_strDanny)
+    : APlayerEntity(3, g_iUseCutsceneModels != 0 ? g_strDannycs : g_strDanny)
     , m_iUnk540(0)
     , m_iRightHandBone(-1)
     , m_iLeftHandBone(-1)
@@ -1141,7 +1141,7 @@ void ADanny::UseSpecial(TINT a_iUnk)
     if (uiCount == 0)
         return;
     ANTWorldEntity *pClosest = TNULL;
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     for (TUINT32 i = 0; i < uiCount; i++) {
         TFLOAT fDistSq = TVector4::DistanceSq(m_vTranslation, pResults[i].m_pEntity->m_vTranslation);
         if (fDistSq < fClosest) {

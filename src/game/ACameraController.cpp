@@ -40,15 +40,15 @@ extern TUnk801956D8Local *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_
 
 void TeleportAIPlayers(APlayerManager *a_pPlayers) __asm__("TeleportAIPlayers__14APlayerManager");
 
-extern TUnk80195858Local *lbl_80195858;
+extern TUnk80195858Local *g_pRenderer;
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern TFLOAT lbl_80195984;
 
-extern const TFLOAT lbl_801984F0;
+extern const TFLOAT g_fEpsilon;
 
 // The object in lbl_80195C50: only the word at 0x50 is written.
 class TUnk80195C50Local {
@@ -71,7 +71,7 @@ public:
     const TUINT8 *const *m_ppNames; // 0x3C
 };
 
-extern const TFLOAT lbl_801984EC;
+extern const TFLOAT g_fMaxFloat;
 
 extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
 
@@ -87,12 +87,12 @@ extern TFLOAT lbl_80195990;
 
 extern TFLOAT lbl_8019596C;
 
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 
-// Set by the static initialiser: two camera values from lbl_801984CC, and
+// Set by the static initialiser: two camera values from g_fHalfPi, and
 // the "flythru" name.
-TFLOAT g_fUnk80197380 __asm__("lbl_80197380") = lbl_801984CC;
-TFLOAT g_fUnk80197384 __asm__("lbl_80197384") = lbl_801984CC * 0.75f;
+TFLOAT g_fUnk80197380 __asm__("lbl_80197380") = g_fHalfPi;
+TFLOAT g_fUnk80197384 __asm__("lbl_80197384") = g_fHalfPi * 0.75f;
 TPString8Static s_strUnk80126A80 __asm__("lbl_80126A80") = "flythru";
 
 static inline TFLOAT Dot3(const TVector4 &a_rcA, const TVector4 &a_rcB)
@@ -113,7 +113,7 @@ static inline TBOOL IsNotId4(APlayerEntity *a_pPlayer)
     return bResult;
 }
 
-extern TUINT8 lbl_800E8B40[] __asm__("lbl_800E8B40");
+extern TUINT8 g_oDefaultAnimationSettings[] __asm__("g_oDefaultAnimationSettings");
 
 static inline TBOOL IsLinked(ACameraWorldView *a_pWorld, TINT a_iIndex)
 {
@@ -210,7 +210,7 @@ ACameraController::ACameraController(ACameraWorldView *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->m_pSceneObject->SetEuler(TVector3(lbl_801984CC, 0.0f, 0.0f));
+        oModel->m_pSceneObject->SetEuler(TVector3(g_fHalfPi, 0.0f, 0.0f));
     }
     m_oListener1C0.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     for (TINT i = 0; i < 20; i++) {
@@ -239,12 +239,12 @@ ACameraController::ACameraController(ACameraWorldView *a_pWorld)
         TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
         oModel->GetMatrix(oMatrix);
     }
-    oMatrix.RotateX2(-lbl_801984CC);
+    oMatrix.RotateX2(-g_fHalfPi);
     {
         TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
         oModel->SetMatrix(oMatrix);
     }
-    m_pFlyThroughAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pFlyThroughAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     m_fUnk524 = 0.0f;
     m_iUnk528 = 0;
     m_vUnk530.Set(TVector3::VEC_ZERO);
@@ -285,7 +285,7 @@ void ACameraController::Tick(TFLOAT a_fDeltaTime)
         UpdateFollowMode(a_fDeltaTime);
         if (m_iMode == 2) {
             TVector4 vMove = m_vLookAt - vOldPosition;
-            if (vMove.MagnitudeSq() >= lbl_801984F0) {
+            if (vMove.MagnitudeSq() >= g_fEpsilon) {
                 for (TINT i = 0; i < m_iUnk470; i++) {
                     TFLOAT fDot = TVector4::DotProduct3(vMove, m_aUnk3F0[i]);
                     if (fDot <= 0.0f) {
@@ -544,11 +544,11 @@ TBOOL ACameraController::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk
         SetMatrix(oMatrix);
         SetVisible(0);
         ACamera *pCamera = (ACamera *)m_pCamera;
-        lbl_80195984 = lbl_80195858->m_fUnk14;
+        lbl_80195984 = g_pRenderer->m_fUnk14;
         s_fSavedFOV = pCamera->m_oMatrix.m_fFOV;
         pCamera->m_oMatrix.m_fFOV = DegToRad(60.0f);
     } else {
-        lbl_80195858->m_fUnk14 = lbl_80195984;
+        g_pRenderer->m_fUnk14 = lbl_80195984;
         ((ACamera *)m_pCamera)->m_oMatrix.m_fNear = 1.0f;
         SetMode(2);
         m_iTeleported = 1;
@@ -592,9 +592,9 @@ void ACameraController::Unk7F071974(void *, void *) {}
 TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut)
 {
     TFLOAT afBest[2];
-    afBest[0] = lbl_801984EC;
+    afBest[0] = g_fMaxFloat;
     TINT iResult = 0;
-    afBest[1] = lbl_801984EC;
+    afBest[1] = g_fMaxFloat;
     TUINT uiArea = 0;
     TUINT uiAreas = m_pWorld->m_uiAreaCount;
     while (uiArea < uiAreas) {
@@ -852,7 +852,7 @@ TBOOL ACameraController::StartInstruction(TINT a_iType, void *a_pCommand)
         }
         if (TStringManager::String8CompareNoCase(pCommand->m_szName, "clip", -1) == 0) {
             TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szValue1);
-            lbl_80195858->m_fUnk14 = TStringManager::String8ToFloat(pCommand->m_szValue2);
+            g_pRenderer->m_fUnk14 = TStringManager::String8ToFloat(pCommand->m_szValue2);
             ((ACamera *)m_pCamera)->m_oMatrix.m_fNear = fNear;
         }
     }
@@ -976,7 +976,7 @@ TINT ACameraController::PlayFlyThrough(const TPString8 &a_rName)
         ANamedAnimation *pAnimation = m_pFlyThroughAnimation;
         {
             TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-            pAnimation->Create((TPString8 *)&a_rName, oModel->GetSkeleton(), *(const ANamedAnimationSettings *)&lbl_800E8B40);
+            pAnimation->Create((TPString8 *)&a_rName, oModel->GetSkeleton(), *(const ANamedAnimationSettings *)&g_oDefaultAnimationSettings);
         }
         pSet->AddAnimation(m_pFlyThroughAnimation);
     }

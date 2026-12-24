@@ -19,7 +19,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pooled name passed to the parent's constructor.
 extern TPString8Static s_strAPropGoddard;
@@ -160,7 +160,7 @@ void APropGoddard::PostCreate()
     ANamedAnimationSettings oVec;
 
     for (TINT i = 0; i < 6; i++) {
-        m_apAnimation170[i] = new ANamedAnimation(&lbl_80197624);
+        m_apAnimation170[i] = new ANamedAnimation(&g_oGlobalAllocator);
         oVec.m_iUnk10 = (i == 0 || i == 2);
 
         ANamedAnimation *pAnimation = m_apAnimation170[i];

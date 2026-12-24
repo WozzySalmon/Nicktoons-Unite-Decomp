@@ -14,7 +14,7 @@ class AParticleSystemGeneric;
 class AParticleSystemCreateData;
 
 // The game's three memory blocks (the particle block is the first).
-extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
 
 // The object the particle system passes to AParticleEmitStrategy::PickDirectionAndPosition as
 // its first argument. Only the offsets the emit strategies and the mesh
@@ -104,7 +104,7 @@ public:
     TINT IsInView(const TVector4 *a_pCentre, TFLOAT a_fRadius);
 
     // The CreateTObject functions of AParticleEmitterMesh, Quad and Sprite
-    // all pass lbl_800E86D0[0] to TMalloc, so the block comes from here.
+    // all pass g_apPoolBlocks[0] to TMalloc, so the block comes from here.
 
     AParticleEmitterData *m_pData; // 0xC
     TNodeList<AParticle> m_oParticleList; // 0x10: the emitter's particles

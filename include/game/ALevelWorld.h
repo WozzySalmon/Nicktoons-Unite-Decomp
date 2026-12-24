@@ -15,7 +15,7 @@
 class ATerrainInterface;
 struct TUnk7F23FA40;
 class ATextureLibrary;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The camera data of a level (levelnfo.trb) and the loading world that
 // reads it. The objects of this unit have no names in the Toshi decomps, so
@@ -26,8 +26,8 @@ extern T2GlobalAllocator lbl_80197624;
 class TUnk7F06A114Lists {
 public:
     TUnk7F06A114Lists()
-        : m_oUnk00(&lbl_80197624, 0x40, 0x40), m_oUnk18(&lbl_80197624, 0x20, 0x20),
-          m_oUnk30(&lbl_80197624, 4, 4), m_oUnk48(&lbl_80197624, 4, 4)
+        : m_oUnk00(&g_oGlobalAllocator, 0x40, 0x40), m_oUnk18(&g_oGlobalAllocator, 0x20, 0x20),
+          m_oUnk30(&g_oGlobalAllocator, 4, 4), m_oUnk48(&g_oGlobalAllocator, 4, 4)
     {
     }
 
@@ -159,7 +159,7 @@ struct TUnk7F06A114Step {
     TUINT m_uiMem;  // 0x4
 };
 
-// The world a level is loaded into (0x568 bytes, the object in lbl_80195918).
+// The world a level is loaded into (0x568 bytes, the object in g_pLevelWorld).
 // Its loader runs one step per call (UpdateLoading) and times each step.
 class ALevelWorld : public TStaticSingletonCleared<ALevelWorld> {
 public:
@@ -225,7 +225,7 @@ public:
     TUINT8 m_aUnk550[0x10];            // 0x550
     // 0x560: the vptr.
 
-    static ALevelWorld *ms_pSingleton __asm__("lbl_80195918");
+    static ALevelWorld *ms_pSingleton __asm__("g_pLevelWorld");
 };
 
 #endif

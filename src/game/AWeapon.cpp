@@ -64,7 +64,7 @@ TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
         TBOOL bUnk = TFALSE;
         APlayerEntity *pEntity = (APlayerEntity *)m_pEntity;
-        if (pEntity->m_iUnk2F8 != 0 || pEntity->m_iUnk2E8 != 0 || lbl_80195A0C != 0)
+        if (pEntity->m_iUnk2F8 != 0 || pEntity->m_iUnk2E8 != 0 || g_iInfinitePower != 0)
             bUnk = TTRUE;
         if (bUnk != 1) {
             void *pModel;

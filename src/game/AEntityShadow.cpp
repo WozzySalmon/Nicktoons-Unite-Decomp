@@ -21,10 +21,10 @@
 #include "toshi/TMatrix44.h"
 
 // The marker's shared particle emitter (kept by the first marker made).
-extern AParticleEmitter *lbl_80195D38 __asm__("lbl_80195D38");
+extern AParticleEmitter *g_pEntityShadowEmitter __asm__("g_pEntityShadowEmitter");
 extern TPString8 g_strPooledShadow __asm__("g_strPooledShadow");
-extern const TFLOAT lbl_801984CC;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fPi;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
@@ -39,16 +39,16 @@ AEntityShadow::AEntityShadow(void *a_pOwner, TFLOAT a_fUnk)
     m_oLink.m_pUnk0 = TNULL;
     m_pParticle = TNULL;
     m_fSize = a_fUnk;
-    if (lbl_80195D38 == TNULL) {
+    if (g_pEntityShadowEmitter == TNULL) {
         AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             g_strPooledShadow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-        lbl_80195D38 = pSystem->GetEmitter(g_strPooledShadow);
+        g_pEntityShadowEmitter = pSystem->GetEmitter(g_strPooledShadow);
     }
 }
 
 void AEntityShadow::ClearSharedModel()
 {
-    lbl_80195D38 = TNULL;
+    g_pEntityShadowEmitter = TNULL;
 }
 
 static inline TINT GetGroundAlpha(TFLOAT a_fDistance)
@@ -82,7 +82,7 @@ void AEntityShadow::Update()
                     if (GetHitEntity(pHit)->TestEntityBits(0x80)) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
-                            m_pParticle = lbl_80195D38->EmitOne();
+                            m_pParticle = g_pEntityShadowEmitter->EmitOne();
                             if (m_pParticle != TNULL)
                                 m_pParticle->m_fSize = m_fSize;
                         }
@@ -90,7 +90,7 @@ void AEntityShadow::Update()
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                             vGround.y += -0.02f;
                             m_pParticle->SetPositionRef(vGround);
-                            m_pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
+                            m_pParticle->SetAngles(-g_fHalfPi, 0.0f, 0.0f);
                             m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
                             bPlaced = TTRUE;
                         }
@@ -108,7 +108,7 @@ void AEntityShadow::Update()
                     if (oCur != oEnd) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
-                            m_pParticle = lbl_80195D38->EmitOne();
+                            m_pParticle = g_pEntityShadowEmitter->EmitOne();
                             if (m_pParticle != TNULL)
                                 m_pParticle->m_fSize = m_fSize;
                         }
@@ -122,7 +122,7 @@ void AEntityShadow::Update()
                             TMath::Clip(fAngleX, -s_fMaxTilt, s_fMaxTilt);
                             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                             TMath::Clip(fAngleZ, -s_fMaxTilt, s_fMaxTilt);
-                            m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
+                            m_pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
                             m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
                         }
                     }

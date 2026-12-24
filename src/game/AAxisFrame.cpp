@@ -3,8 +3,8 @@
 #include "toshi/TMath.h"
 
 
-extern const TFLOAT lbl_801984C8; // PI
-extern const TFLOAT lbl_801984D0; // 2 PI
+extern const TFLOAT g_fPi; // PI
+extern const TFLOAT g_fTwoPi; // 2 PI
 
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
 
@@ -21,14 +21,14 @@ void GetPitchAndYaw(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirec
     *a_pfYaw = s_aFrames[1].GetAngle(vDirection);
     s_aFrames[1].Rotate(-*a_pfYaw, vDirection);
     *a_pfPitch = s_aFrames[0].GetAngle(vDirection);
-    while (*a_pfPitch > lbl_801984C8)
-        *a_pfPitch -= lbl_801984D0;
-    while (*a_pfPitch < -lbl_801984C8)
-        *a_pfPitch += lbl_801984D0;
-    while (*a_pfYaw > lbl_801984C8)
-        *a_pfYaw -= lbl_801984D0;
-    while (*a_pfYaw < -lbl_801984C8)
-        *a_pfYaw += lbl_801984D0;
+    while (*a_pfPitch > g_fPi)
+        *a_pfPitch -= g_fTwoPi;
+    while (*a_pfPitch < -g_fPi)
+        *a_pfPitch += g_fTwoPi;
+    while (*a_pfYaw > g_fPi)
+        *a_pfYaw -= g_fTwoPi;
+    while (*a_pfYaw < -g_fPi)
+        *a_pfYaw += g_fTwoPi;
 }
 
 void SteerTo(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
@@ -42,20 +42,20 @@ void SteerTo(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
     TFLOAT fPitch = s_aFrames[0].GetAngle(vDirection);
 
     TFLOAT fTurn = fPitch - *a_pfPitch;
-    while (fTurn > lbl_801984C8)
-        fTurn -= lbl_801984D0;
-    while (fTurn < -lbl_801984C8)
-        fTurn += lbl_801984D0;
+    while (fTurn > g_fPi)
+        fTurn -= g_fTwoPi;
+    while (fTurn < -g_fPi)
+        fTurn += g_fTwoPi;
     if (TMath::Abs(fTurn) < fMaxTurn)
         *a_pfPitch = fPitch;
     else
         *a_pfPitch += fMaxTurn * TMath::Sign(fTurn);
 
     fTurn = fYaw - *a_pfYaw;
-    while (fTurn > lbl_801984C8)
-        fTurn -= lbl_801984D0;
-    while (fTurn < -lbl_801984C8)
-        fTurn += lbl_801984D0;
+    while (fTurn > g_fPi)
+        fTurn -= g_fTwoPi;
+    while (fTurn < -g_fPi)
+        fTurn += g_fTwoPi;
     if (TMath::Abs(fTurn) < fMaxTurn)
         *a_pfYaw = fYaw;
     else

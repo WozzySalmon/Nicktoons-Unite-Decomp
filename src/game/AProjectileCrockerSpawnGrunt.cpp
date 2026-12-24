@@ -14,7 +14,7 @@
 #include "toshi/TString8.h"
 
 // The manager singleton, and the two globals the collision call uses.
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 extern const TINT lbl_80198068 __asm__("lbl_80198068");
 
 TDEFINE_CLASS(AProjectileCrockerSpawnGrunt, AProjectile, 0x10000, 16);
@@ -36,7 +36,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     ResetLifeTime();
 
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 sName("fx_crockerspawngrenade");
         m_pModel1 = pManager->CreateInstance(sName);
     }
@@ -46,7 +46,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_pModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 sName("fx_crockerspawngrenadeglow");
         m_pModel2 = pManager->CreateInstance(sName);
     }
@@ -73,7 +73,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
     pPlanner->GetPosition(vPredict, 0.0f);
 
     if (pPlanner->m_fUnk30 > pPlanner->m_fDuration) {
-        AEnemyManager::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
+        AEnemyManager::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, g_oIdentityQuat, 1, 1, TNULL, 1,
                                                  TNULL, 1);
         Finish();
     } else {
@@ -87,7 +87,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);
             if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))
-                AEnemyManager::ms_pSingleton->SpawnEnemy(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
+                AEnemyManager::ms_pSingleton->SpawnEnemy(iType, vPredict, g_oIdentityQuat, 1, 1, TNULL,
                                                          1, TNULL, 1);
             // The hit point and the surface normal: the original computes
             // both and uses neither.
@@ -114,12 +114,12 @@ void AProjectileCrockerSpawnGrunt::Finish()
     if (m_pModel1) {
         AModelInstance *pOld = m_pModel1.Get();
         m_pModel1 = TNULL;
-        lbl_801958A0->DestroyInstance(pOld);
+        g_pModelManager->DestroyInstance(pOld);
     }
     if (m_pModel2) {
         AModelInstance *pOld = m_pModel2.Get();
         m_pModel2 = TNULL;
-        lbl_801958A0->DestroyInstance(pOld);
+        g_pModelManager->DestroyInstance(pOld);
     }
     AProjectile::Finish();
 }

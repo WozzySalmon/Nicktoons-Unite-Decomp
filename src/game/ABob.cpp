@@ -51,13 +51,13 @@ extern TPString8 g_strBobcs __asm__("g_strBobcs");
 // The two ribbon-effect names the karate trail is built with.
 extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
 
-extern TINT lbl_80195920;
+extern TINT g_iUseCutsceneModels;
 
 extern TINT lbl_801959E8;
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 // The pooled "drip_water" (game/APooledStrings.cpp).
 extern TPString8 g_strDripWater;
@@ -163,7 +163,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
 }
 
 ABob::ABob()
-    : APlayerEntity(2, lbl_80195920 != 0 ? g_strBobcs : g_strBob)
+    : APlayerEntity(2, g_iUseCutsceneModels != 0 ? g_strBobcs : g_strBob)
     , m_iHandBone(-1)
     , m_iEmitterBone(-1)
     , m_iSoaked(0)
@@ -858,7 +858,7 @@ void ABob::CreateSoakedModel()
     // the original's assignments reread the source, as they do when CSE
     // doesn't see the null.
     TPString8 strName(TNULL);
-    if (lbl_80195920 != 0)
+    if (g_iUseCutsceneModels != 0)
         strName = s_strBobSquirtcs.m_oString;
     else
         strName = s_strBobSquirt.m_oString;

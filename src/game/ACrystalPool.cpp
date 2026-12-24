@@ -26,7 +26,7 @@
 extern TPString8 g_strCleftDecal __asm__("g_strCleftDecal");
 extern TPString8 g_strFxIcecube __asm__("g_strFxIcecube");
 extern TPString8 g_strIceShredsFreeze __asm__("g_strIceShredsFreeze");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");

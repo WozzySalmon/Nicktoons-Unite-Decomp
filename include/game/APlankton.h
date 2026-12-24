@@ -28,7 +28,7 @@ public:
     virtual ~APlankton(); // slot 1: inline
 
     // In this class's unit; ignores its receiver and reads a float from
-    // lbl_80195B1C's object (APlanktonSchedule calls it on the boss).
+    // g_pBossData's object (APlanktonSchedule calls it on the boss).
     TFLOAT GetMinionTime() const;
 
     virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6

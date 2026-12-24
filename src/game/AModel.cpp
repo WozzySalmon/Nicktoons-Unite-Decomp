@@ -66,7 +66,7 @@
 #include "game/ALevelArea.h"
 
 // The game's running number for these models.
-extern TINT lbl_80195878 __asm__("lbl_80195878");
+extern TINT g_iNextModelNumber __asm__("g_iNextModelNumber");
 
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
@@ -86,7 +86,7 @@ inline TModelSceneObject *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a
 
 // The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
 AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName)
-    : m_iNumber(lbl_80195878), m_pModel(TNULL), m_oName(a_rName, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
+    : m_iNumber(g_iNextModelNumber), m_pModel(TNULL), m_oName(a_rName, TNULL), m_oRefs(&g_oGlobalAllocator, 0x20, 0x20)
 {
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
@@ -101,7 +101,7 @@ AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rNam
         GetShortName(a_rPath, oShort);
         m_pModel = new TManagedModel;
     }
-    lbl_80195878++;
+    g_iNextModelNumber++;
     if (a_iFromFile == 0)
         CreateCollision();
 }
@@ -109,7 +109,7 @@ AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rNam
 // Another constructor: the name is the path and the model comes from
 // AModel::LoadModel.
 AModel::AModel(TFile *a_pFile, const TString8 &a_rPath)
-    : m_iNumber(lbl_80195878), m_pModel(TNULL), m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
+    : m_iNumber(g_iNextModelNumber), m_pModel(TNULL), m_oName(a_rPath, TNULL), m_oRefs(&g_oGlobalAllocator, 0x20, 0x20)
 {
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
@@ -118,7 +118,7 @@ AModel::AModel(TFile *a_pFile, const TString8 &a_rPath)
     m_iUnk4C = 0;
     m_iUnk50 = 0;
     m_pModel = LoadModel(a_pFile, a_rPath);
-    lbl_80195878++;
+    g_iNextModelNumber++;
     CreateCollision();
 }
 

@@ -10,7 +10,7 @@
 static TSTRIPPED TFLOAT AKeyframedPair_StrippedConstants(TBOOL a_bUnk) { return a_bUnk ? 1.0f / 30.0f : 0.0f; }
 
 AKeyframedPair::AKeyframedPair(TFLOAT a_fDuration)
-    : AAnimatedPair(), m_oVector(&lbl_80197624, 4, 4),
+    : AAnimatedPair(), m_oVector(&g_oGlobalAllocator, 4, 4),
       m_fDuration(a_fDuration), m_fElapsed(0.0f), m_iIndex(0)
 {
 }

@@ -7,7 +7,7 @@
 #include "game/APhaseSoldier.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195B64.h"
+#include "game/APhaseSoldierData.h"
 #include "game/APhaseSoldierBehaviour.h"
 #include "game/APhaseSoldierSchedule.h"
 #include "game/APhaseSoldierSummon.h"
@@ -73,7 +73,7 @@ TDEFINE_CLASS(APhaseSoldier, AEnemy, 0x10000, 16);
 
 // The characters CanSummon tries as targets, in order (external: the
 // original writes it here, before the functions' constants).
-extern const TINT g_aiPhaseSoldierTargets[4] __asm__("lbl_8006906C");
+extern const TINT g_aiPhaseSoldierTargets[4] __asm__("g_aiPhaseSoldierTargets");
 const TINT g_aiPhaseSoldierTargets[4] = {0, 2, 1, 3};
 
 // The model of the entity's animation object (an inline the original's
@@ -99,8 +99,8 @@ APhaseSoldier::APhaseSoldier()
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
-    pChar->m_fSpeed = g_pUnk80195B64->m_pUnk0->m_fUnk8;
-    pChar->m_fMoveSpeed = g_pUnk80195B64->m_pUnk0->m_fUnkC;
+    pChar->m_fSpeed = g_pPhaseSoldierData->m_pUnk0->m_fUnk8;
+    pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pUnk0->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
     m_iUnk404 = oModelRef->GetBone(TString8("ch_l_locator"));
@@ -109,7 +109,7 @@ APhaseSoldier::APhaseSoldier()
     m_oEnemyFlags.Set(1, TFALSE);
     m_oEnemyFlags.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
-    m_iHealth = pChar->m_iMaxHealth = g_pUnk80195B64->m_pUnk0->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pUnk0->m_iUnk0;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
 }
@@ -158,7 +158,7 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
     if (pEnemy->GetState() == 0x41) {
-        pEnemy->MeleeAttack(GetFacing(), g_pUnk80195B64->m_pUnk8->m_fUnk0, Unk7F311134(g_pUnk80195B64->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
+        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pUnk8->m_fUnk0, Unk7F311134(g_pPhaseSoldierData->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iPhase != 0;
@@ -413,7 +413,7 @@ inline TBOOL APhaseSoldier::CanBeLaunched() { return TTRUE; }
 
 inline void APhaseSoldier::StartHitCooldown()
 {
-    m_fHitCooldown = g_pUnk80195B64->m_pUnk0->m_fUnk10;
+    m_fHitCooldown = g_pPhaseSoldierData->m_pUnk0->m_fUnk10;
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

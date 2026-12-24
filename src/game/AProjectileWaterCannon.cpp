@@ -32,7 +32,7 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
         if (m_pModel) {
             AModelInstance *pModel = m_pModel.Get();
             m_pModel = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }
@@ -143,7 +143,7 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
         AParticleManager::ms_pSingleton->StartEffect(g_strHarvesterWaterCannon, m_vPosition, vDirection, TTRUE));
 
     AModelInstance *pModel;
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     {
         TString8 oName("fx_bubblebombwave", 0);
         pModel = pManager->CreateInstance(oName);
@@ -171,7 +171,7 @@ void AProjectileWaterCannon::Finish()
     if (m_pModel) {
         AModelInstance *pModel = m_pModel.Get();
         m_pModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     AProjectile::Finish();
     m_iStage = 0;

@@ -21,7 +21,7 @@ public:
 
 // The play settings of a named animation (0x14 bytes): the blend-in and
 // blend-out times (0.3 each), the weight and the speed (1.0 each) and the
-// loop flag. The game keeps a default one in lbl_800E8B40 (this unit's
+// loop flag. The game keeps a default one in g_oDefaultAnimationSettings (this unit's
 // static initialiser makes it); the powerup maker sets the fourth float and
 // the trailing word.
 class ANamedAnimationSettings {

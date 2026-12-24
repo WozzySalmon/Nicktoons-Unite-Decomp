@@ -17,7 +17,7 @@
 extern TPString8 g_strAwaken;
 extern TPString8 g_strAnimBounce;
 extern TPString8 g_strPooledIdle;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 TDEFINE_CLASS(APropAnemone, APropTramp, 0x10000, 16);
 
 // Read as a 16-aligned TVector4. A class static is written where it is
@@ -159,8 +159,8 @@ void APropAnemone::CreateAnimations()
     APropTramp::CreateAnimations();
 
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
-    m_pAnimation1 = new ANamedAnimation(&lbl_80197624);
-    m_pAnimation2 = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation1 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pAnimation2 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
 
     if (m_pAnimation1->Create(&g_strAwaken, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {

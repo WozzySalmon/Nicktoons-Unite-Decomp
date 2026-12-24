@@ -20,7 +20,7 @@ TWCHAR *fn_8000B234(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength);  
 }
 
 // newlib's ctype table (_ctype_ + 1).
-extern const TCHAR lbl_800B6591[];
+extern const TCHAR g_acCharTypes[];
 
 // In src/toshi/TWideString.cpp: the case-insensitive wcsncmp and wcscmp, and the
 // integer to text conversion.
@@ -143,7 +143,7 @@ TINT TStringManager::String8Hash(const TCHAR *a_szString)
 
 TCHAR TStringManager::CharToLower(TINT a_iChar)
 {
-    if (*(lbl_800B6591 + (TUINT)a_iChar) & 1)
+    if (*(g_acCharTypes + (TUINT)a_iChar) & 1)
         a_iChar += 0x20;
     return a_iChar;
 }

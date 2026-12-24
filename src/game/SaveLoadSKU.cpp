@@ -37,7 +37,7 @@ TDEFINE_CLASS(SaveLoadSKU, SaveLoad, 0x10000, 4);
 
 SaveLoadSKU *SaveLoadSKU::ms_pSingleton = TNULL;
 // The memory card file's name (game/GCCheckCardState.cpp reads it).
-const TCHAR *g_szSaveFileName __asm__("lbl_80195F24") = "NToons05";
+const TCHAR *g_szSaveFileName __asm__("g_szSaveFileName") = "NToons05";
 
 SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad(a_pSaveData, a_bBackground)
 {
@@ -73,7 +73,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
 
     if (a_bBackground) {
         m_pBackground = new T2GUIRectangle();
-        T2GUIElement *pScreen = lbl_80196140->m_pRootElement;
+        T2GUIElement *pScreen = g_pT2GUI->m_pRootElement;
         TFLOAT fScreenWidth, fScreenHeight;
         pScreen->GetDimensions(fScreenWidth, fScreenHeight);
         m_pBackground->SetDimensions(fScreenWidth, fScreenHeight);

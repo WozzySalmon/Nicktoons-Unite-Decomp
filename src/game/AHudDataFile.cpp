@@ -7,25 +7,25 @@
 #include "toshi/TTRB.h"
 #include "toshi/TMemory.h"
 
-TTRB *lbl_80195658 = TNULL;
+TTRB *g_pHudDataTRB = TNULL;
 void *lbl_8019565C = TNULL;
 
 extern "C" void LoadHudData()
 {
-    lbl_80195658 = new TTRB;
-    if (lbl_80195658->Load("data/huddata.trb", 0) != TTRB::ERROR_OK) {
-        if (lbl_80195658)
-            delete lbl_80195658;
-        lbl_80195658 = TNULL;
+    g_pHudDataTRB = new TTRB;
+    if (g_pHudDataTRB->Load("data/huddata.trb", 0) != TTRB::ERROR_OK) {
+        if (g_pHudDataTRB)
+            delete g_pHudDataTRB;
+        g_pHudDataTRB = TNULL;
     } else {
-        lbl_8019565C = lbl_80195658->GetSymbolAddress("Main");
+        lbl_8019565C = g_pHudDataTRB->GetSymbolAddress("Main");
     }
 }
 
 extern "C" void FreeHudData()
 {
-    if (lbl_80195658)
-        delete lbl_80195658;
-    lbl_80195658 = TNULL;
+    if (g_pHudDataTRB)
+        delete g_pHudDataTRB;
+    g_pHudDataTRB = TNULL;
     lbl_8019565C = TNULL;
 }

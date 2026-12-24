@@ -26,7 +26,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     : m_fUnk10(0.0f), m_bUnk14(TFALSE), m_fUnk18(0.0f), m_bUnk1C(TFALSE),
       m_fUnk20(0.0f), m_fUnk28(0.0f), m_pHelmet(TNULL), m_fUnk44(0.0f)
 {
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     {
         TString8 oName("Jimmy_Helm", 0);
         m_pHelmet = pManager->CreateInstance(oName);
@@ -34,7 +34,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     m_pHelmet->SetVisible(0);
     m_pHelmet->Unk7F05D0AC();
 
-    pManager = lbl_801958A0;
+    pManager = g_pModelManager;
     {
         TString8 oName("Jimmy_Pads", 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
@@ -47,10 +47,10 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 {
     AModelInstance *pModel = m_pWeaponModel;
     m_pWeaponModel = TNULL;
-    lbl_801958A0->DestroyInstance(pModel);
+    g_pModelManager->DestroyInstance(pModel);
     pModel = m_pHelmet;
     m_pHelmet = TNULL;
-    lbl_801958A0->DestroyInstance(pModel);
+    g_pModelManager->DestroyInstance(pModel);
 }
 
 void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
@@ -295,7 +295,7 @@ TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
     if (m_pEntity != TNULL && ((APlayerEntity *)m_pEntity)->m_iWeapon == 2) {
         TBOOL bUnk = TFALSE;
         if (((APlayerEntity *)m_pEntity)->m_iUnk2F8 != 0 ||
-            ((APlayerEntity *)m_pEntity)->m_iUnk2E8 != 0 || lbl_80195A0C != 0)
+            ((APlayerEntity *)m_pEntity)->m_iUnk2E8 != 0 || g_iInfinitePower != 0)
             bUnk = TTRUE;
         if (bUnk == TFALSE) {
             TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iEnergy + ((APlayerEntity *)m_pEntity)->m_iUnk2F4 <= 0;

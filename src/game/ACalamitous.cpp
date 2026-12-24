@@ -88,13 +88,13 @@ TPString8Static s_strACalamitousB4("calamitousb4");
 
 TPString8Static s_strACalamitousInteraction("Interaction");
 
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
@@ -185,7 +185,7 @@ void RotateY2(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix
 
 TFLOAT Unk7F3115AC(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F3115AC");
 
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 
 // Written out rather than TDEFINE_CLASS: the constructor and destructor sit
@@ -446,7 +446,7 @@ void ACalamitous::UpdateAttachments()
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->GetBoneMatrix(m_aiTurretBones[i], oMatrix);
         }
-        RotateY2(oMatrix, lbl_801984C8);
+        RotateY2(oMatrix, g_fPi);
         m_apTurret[i]->SetMatrix(oMatrix);
     }
 }
@@ -712,7 +712,7 @@ APlayerEntity *ACalamitous::FindClosestFreePlayer()
 {
     APlayerEntity *pClosest = TNULL;
     TINT iClosest = -1;
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
@@ -1263,7 +1263,7 @@ void ACalamitous::UpdateMoveStates(TFLOAT a_fDeltaTime)
                 TINT iType = s_aiCalamitousSpawns[m_iSpawnRow][m_iSpawnEntry++];
                 if (AEnemyManager::ms_pSingleton->GetNumWaiting(iType) > 0 && iCount + GetSpawnGroupSize(iType) <= 7) {
                     iCount += GetSpawnGroupSize(iType);
-                    AEnemyManager::GetSingleton()->SpawnEnemy(iType, GetRandomSpawnPosition(), lbl_8012EEC0, 1, 1, TNULL, 1,
+                    AEnemyManager::GetSingleton()->SpawnEnemy(iType, GetRandomSpawnPosition(), g_oIdentityQuat, 1, 1, TNULL, 1,
                                                               TNULL, 1);
                     break;
                 }

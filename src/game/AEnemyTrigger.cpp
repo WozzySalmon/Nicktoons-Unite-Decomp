@@ -12,7 +12,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 static TPString8Static s_strAEnemyTrigger = "";
@@ -21,7 +21,7 @@ TDEFINE_CLASS(AEnemyTrigger, ANTWorldEntity, 0x10000, 16);
 
 AEnemyTrigger::AEnemyTrigger()
     : ATriggerUtil()
-    , m_oWaves(&lbl_80197624, 0xA, 0xA)
+    , m_oWaves(&g_oGlobalAllocator, 0xA, 0xA)
     , m_bTriggerOnce(1)
     , m_strStopper()
     , m_iTriggerState(0)

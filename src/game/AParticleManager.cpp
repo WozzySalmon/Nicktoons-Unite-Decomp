@@ -157,9 +157,9 @@ extern TINT lbl_80195DF4 __asm__("lbl_80195DF4");
 
 extern TFLOAT lbl_80195DF8 __asm__("lbl_80195DF8");
 
-extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
+extern TINT g_iMaxParticlesPerEmitter __asm__("g_iMaxParticlesPerEmitter");
 
-extern TINT lbl_80195E00 __asm__("lbl_80195E00");
+extern TINT g_iMaxFreeParticleMeshes __asm__("g_iMaxFreeParticleMeshes");
 
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
 
@@ -416,15 +416,15 @@ void AParticleManager::UpdateView()
 // inline for its segments' sizes; the name is a guess.
 static inline TUINT16 MeshSize(TINT a_iSize) { return (TUINT16)a_iSize; }
 
-// Makes the free list of meshes lbl_80195E00 long (one mesh for each
+// Makes the free list of meshes g_iMaxFreeParticleMeshes long (one mesh for each
 // definition, with its material), then, the first time, the nodes of the
 // effects: one for each effect of each library entry, in the entry's list.
 void AParticleManager::CreateMeshes()
 {
     TINT i;
     ASysShader *pShader = ASysShader::ms_pSingleton;
-    if (m_oListA14.Count() > lbl_80195E00) {
-        while (m_oListA14.Count() > lbl_80195E00) {
+    if (m_oListA14.Count() > g_iMaxFreeParticleMeshes) {
+        while (m_oListA14.Count() > g_iMaxFreeParticleMeshes) {
             AParticleMeshNode *pNode = m_oListA14.RemoveHead();
             if (pNode)
                 delete pNode;
@@ -435,7 +435,7 @@ void AParticleManager::CreateMeshes()
         // Island's (TParticleSystem::CreateMeshes).
         TINT iMaxVerts = 64;
         TINT iMaxIndices = 96;
-        for (i = m_oListA14.Count(); i < lbl_80195E00; i++) {
+        for (i = m_oListA14.Count(); i < g_iMaxFreeParticleMeshes; i++) {
             AParticleMeshNode *pNode = new AParticleMeshNode;
             pNode->m_pMesh = pShader->CreateMesh(TNULL);
             if (pNode->m_pMesh) {
@@ -771,13 +771,13 @@ TINT AParticleManager::UpdateEffects()
 
 void AParticleManager::SetLimits(TINT a_iUnk)
 {
-    // DUMMYLOCAL: matches when lbl_80195E00 or lbl_80195DFC is also set once
+    // DUMMYLOCAL: matches when g_iMaxFreeParticleMeshes or g_iMaxParticlesPerEmitter is also set once
     // before (to any constant: the store is dropped, but it takes r0). Nothing
     // shows which one the original had, or to what.
     lbl_80195DF4 = a_iUnk;
-    lbl_80195E00 = m_oListD68.Count();
+    g_iMaxFreeParticleMeshes = m_oListD68.Count();
     lbl_80195DF8 = 0.7f;
-    lbl_80195DFC = 2000;
+    g_iMaxParticlesPerEmitter = 2000;
 }
 
 // The update: steps the effects, turns the view's planes around, sets each

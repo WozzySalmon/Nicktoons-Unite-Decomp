@@ -154,8 +154,8 @@ TVector4 AWalkerBehaviour::GetWanderPosition(TFLOAT a_fDeltaTime)
     oStep = ((ANTWorldEntity *)m_pOwner)->GetFacing();
     oStep.NormaliseXZ();
     oStep.Multiply(a_fDeltaTime * ARandom::GetSingleton()->m_oRandom.GetFloat());
-    oStep.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984CC * 0.5f,
-                                                                    lbl_801984CC * 0.5f));
+    oStep.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-g_fHalfPi * 0.5f,
+                                                                    g_fHalfPi * 0.5f));
     return ((ANTWorldEntity *)m_pOwner)->m_vTranslation + oStep;
 }
 
@@ -170,8 +170,8 @@ void AWalkerBehaviour::MoveAwayFromEnemy(TFLOAT a_fMin, TFLOAT a_fMax)
     oDirection.NormaliseXZ();
     oDirection.y = 0.0f;
     oDirection.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(a_fMin, a_fMax));
-    oDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984CC * 0.5f,
-                                                                         lbl_801984CC * 0.5f));
+    oDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-g_fHalfPi * 0.5f,
+                                                                         g_fHalfPi * 0.5f));
     // Walk to a point away from the target.
     ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pNavigator->BuildPath(
         ((ANTWorldEntity *)m_pOwner)->m_vTranslation - oDirection, 0, 0.01f, 0);

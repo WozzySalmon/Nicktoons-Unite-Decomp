@@ -131,32 +131,32 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
         oColour.Set(0.0f, 0.75f, 0.5f, 1.0f);
         m_pHit->SetHand(0);
         m_pHit->SetOffset(oColour);
-        m_pHit->RollMatrix(lbl_801984C8 * 0.125f);
-        m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
+        m_pHit->RollMatrix(g_fPi * 0.125f);
+        m_pHit->SetSpiral(g_fPi * 0.25f, g_fPi * 1.75f);
         break;
     }
     case 1: {
         oColour.Set(0.0f, 0.74f, 0.5f, 1.0f);
         m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
-        m_pHit->RollMatrix(-lbl_801984C8 * 0.125f);
-        m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
+        m_pHit->RollMatrix(-g_fPi * 0.125f);
+        m_pHit->SetSpiral(g_fPi * 0.25f, g_fPi * 1.75f);
         break;
     }
     case 2: {
         oColour.Set(0.0f, 0.7f, 0.5f, 1.0f);
         m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
-        m_pHit->SetSpiral(lbl_801984C8 * 1.75f, lbl_801984C8 * 4.0f);
-        m_pHit->Unk7F184CE4(lbl_801984D0 + lbl_801984D0);
+        m_pHit->SetSpiral(g_fPi * 1.75f, g_fPi * 4.0f);
+        m_pHit->Unk7F184CE4(g_fTwoPi + g_fTwoPi);
         break;
     }
     case 3: {
         oColour.Set(0.0f, 0.7f, 0.5f, 1.0f);
         m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
-        m_pHit->RollMatrix(-lbl_801984CC);
-        m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
+        m_pHit->RollMatrix(-g_fHalfPi);
+        m_pHit->SetSpiral(g_fPi * 0.25f, g_fPi * 1.75f);
         break;
     }
     }

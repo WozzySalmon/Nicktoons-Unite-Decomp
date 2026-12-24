@@ -68,7 +68,7 @@ void AOptionsScreen::ShowValues()
         m_apToggles[0]->SetValue(1, 0);
         m_aiOldValues[0] = 1;
     }
-    if (lbl_80195A0C) {
+    if (g_iInfinitePower) {
         m_apToggles[1]->SetValue(0, 0);
         m_aiOldValues[1] = 0;
     } else {
@@ -94,7 +94,7 @@ void AOptionsScreen::ShowValues()
 void AOptionsScreen::StoreValues()
 {
     ALivesManager::SetInfiniteLives(m_apToggles[0]->m_iValue == 0);
-    lbl_80195A0C = m_apToggles[1]->m_iValue == 0;
+    g_iInfinitePower = m_apToggles[1]->m_iValue == 0;
     AWeaponManager::ms_pSingleton->SetUnlockAllCheat(m_apToggles[2]->m_iValue == 0);
     lbl_80195A14 = m_apToggles[3]->m_iValue == 0;
 }

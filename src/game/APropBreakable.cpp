@@ -20,7 +20,7 @@
 #include "toshi/TUtil.h"
 #include "game/APickup2.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 extern TPString8 g_strAnimShake __asm__("g_strAnimShake");
 extern TPString8 g_strExplosionBarrel __asm__("g_strExplosionBarrel");
 
@@ -41,7 +41,7 @@ APropBreakable::APropBreakable()
       m_str258(),
       m_iHitPoints(1),
       m_pHitListener(TNULL),
-      m_oVec270(&lbl_80197624, 4, 4),
+      m_oVec270(&g_oGlobalAllocator, 4, 4),
       m_pBreakAnimation(TNULL),
       m_iUnk28C(0),
       m_iUnk290(0),
@@ -249,7 +249,7 @@ void APropBreakable::ResetPickupState()
 void APropBreakable::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
-    m_pBreakAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pBreakAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     if (m_pBreakAnimation->Create(&g_strAnimShake, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pBreakAnimation);

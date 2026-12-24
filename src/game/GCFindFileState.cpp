@@ -15,7 +15,7 @@ TINT fn_80031E28(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree);
 }
 
 // The memory card file's name (game/SaveLoadSKU.cpp).
-extern const TCHAR *g_szSaveFileName __asm__("lbl_80195F24");
+extern const TCHAR *g_szSaveFileName __asm__("g_szSaveFileName");
 // The free bytes a new save file needs (defined at the end of the file, so
 // the compiler loads it instead of using the number).
 extern const TINT g_iSaveFileBytes;

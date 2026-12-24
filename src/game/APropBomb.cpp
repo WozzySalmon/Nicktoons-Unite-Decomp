@@ -36,9 +36,9 @@
 
 extern TPString8 g_strUnk80196BE4 __asm__("g_strBubbleBomb");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
 
@@ -67,21 +67,21 @@ APropBomb::APropBomb()
     CreateModel(g_strUnk80196BE4);
     CreateCollision();
 
-    m_oRef260 = lbl_801958A0->CreateInstance(TString8("bubblebombglow", 0));
+    m_oRef260 = g_pModelManager->CreateInstance(TString8("bubblebombglow", 0));
     m_oRef260->SetMatrix(TMatrix44::IDENTITY);
     m_oRef260->SetVisible(0);
     m_oRef260->SetBlendModeAlpha();
     m_oRef260->m_iFlags |= 0x10;
-    m_oRef264 = lbl_801958A0->CreateInstance(TString8("bubblebomboff", 0));
+    m_oRef264 = g_pModelManager->CreateInstance(TString8("bubblebomboff", 0));
     m_oRef264->SetMatrix(TMatrix44::IDENTITY);
     m_oRef264->SetVisible(0);
     m_oRef264->SetBlendModeAlpha();
     m_oRef264->m_iFlags |= 0x10;
-    m_aRefs268[0] = lbl_801958A0->CreateInstance(TString8("fx_bubblebombwave", 0));
+    m_aRefs268[0] = g_pModelManager->CreateInstance(TString8("fx_bubblebombwave", 0));
     m_aRefs268[0]->SetMatrix(TMatrix44::IDENTITY);
     m_aRefs268[0]->SetVisible(0);
     m_aRefs268[0]->SetBlendModeAlpha();
-    m_aRefs268[1] = lbl_801958A0->CreateInstance(TString8("fx_bubblebombwave", 0));
+    m_aRefs268[1] = g_pModelManager->CreateInstance(TString8("fx_bubblebombwave", 0));
     m_aRefs268[1]->SetMatrix(TMatrix44::IDENTITY);
     m_aRefs268[1]->SetVisible(0);
     m_aRefs268[1]->SetBlendModeAlpha();
@@ -97,22 +97,22 @@ APropBomb::~APropBomb()
     if (m_oRef260) {
         AModelInstance *pModel = m_oRef260.Get();
         m_oRef260 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_oRef264) {
         AModelInstance *pModel = m_oRef264.Get();
         m_oRef264 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_aRefs268[0]) {
         AModelInstance *pModel = m_aRefs268[0].Get();
         m_aRefs268[0] = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_aRefs268[1]) {
         AModelInstance *pModel = m_aRefs268[1].Get();
         m_aRefs268[1] = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -246,7 +246,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 fScale = fAnim * 0.39999998f + 0.5f;
             } else {
                 TFLOAT fPulse = 0.9f;
-                fScale = (Unk7F312518(m_fFuseTime * 4.0f * lbl_801984D0) * 0.1f + fPulse) * fPulse;
+                fScale = (Unk7F312518(m_fFuseTime * 4.0f * g_fTwoPi) * 0.1f + fPulse) * fPulse;
             }
             if (m_iFuseKind == 1)
                 fScale *= 1.8f;

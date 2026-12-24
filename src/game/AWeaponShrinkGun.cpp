@@ -23,7 +23,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
         m_aRays[i].Create(oRay, oAdd, g_strLaserFlash, 1.0f, 2.5f, 0.5f);
     }
 
-    m_pWeaponModel = lbl_801958A0->CreateInstance(TString8("jimmy_shrinker", 0));
+    m_pWeaponModel = g_pModelManager->CreateInstance(TString8("jimmy_shrinker", 0));
     m_pWeaponModel->SetVisible(0);
     m_pWeaponModel->Unk7F05D0AC();
     m_iNozzleBone = m_pWeaponModel->GetBone(TString8("nozzle", 0));
@@ -35,7 +35,7 @@ AWeaponShrinkGun::~AWeaponShrinkGun()
 {
     AModelInstance *pModel = m_pWeaponModel.Get();
     m_pWeaponModel = TNULL;
-    lbl_801958A0->DestroyInstance(pModel);
+    g_pModelManager->DestroyInstance(pModel);
 }
 
 void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
@@ -80,7 +80,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
                 AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkJumpRadius,
                         &uiCount, &oFilter, 0, 0x1F4, 0);
                 ANTWorldEntity *pBest = TNULL;
-                TFLOAT fBest = lbl_801984EC;
+                TFLOAT fBest = g_fMaxFloat;
                 TVector4 oBase = ppTargets[m_iCurrentTarget]->m_vTranslation;
                 oBase.y -= ppTargets[m_iCurrentTarget]->GetHalfSize()->y;
                 for (TUINT32 i = 0; i < uiCount; i++) {

@@ -246,7 +246,7 @@ public:
     };
 };
 
-// Kept in lbl_80196140 (as in AApplication.cpp): the root GUI element is at 0x4.
+// Kept in g_pT2GUI (as in AApplication.cpp): the root GUI element is at 0x4.
 class A2GUIRenderer;
 class TUnk7F2BA68C {
 public:
@@ -262,12 +262,12 @@ public:
     void PopTransform() __asm__("fn_7F2BAA34");
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA838");
 };
-extern TUnk7F2BA68C *lbl_80196140;
+extern TUnk7F2BA68C *g_pT2GUI;
 
-// Screen bounds in lbl_801956DC/E0/E4/E8, used by the GUI's scroll helpers.
-extern TINT lbl_801956DC;
-extern TINT lbl_801956E0;
-extern TINT lbl_801956E4;
-extern TINT lbl_801956E8;
+// Screen bounds in g_iGUIMarginTop/E0/E4/E8, used by the GUI's scroll helpers.
+extern TINT g_iGUIMarginTop;
+extern TINT g_iGUIMarginLeft;
+extern TINT g_iGUIMarginRight;
+extern TINT g_iGUIMarginBottom;
 
 #endif

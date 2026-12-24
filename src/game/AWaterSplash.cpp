@@ -17,9 +17,9 @@
 #include "game/ARandom.h"
 
 // The model manager at AApplication+0x40.
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TFLOAT lbl_801984CC;
-extern const TFLOAT lbl_801984D0;
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
 AWaterSplash::AWaterSplash()
 {
@@ -32,7 +32,7 @@ AWaterSplash::~AWaterSplash()
     AModelInstance *pModel = m_oModel;
     if (pModel) {
         m_oModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -41,13 +41,13 @@ void AWaterSplash::Init(TINT a_iKind)
     m_iKind = a_iKind;
     switch (a_iKind) {
     case KIND_WATER:
-        m_oModel = lbl_801958A0->CreateInstance(TString8("fx_watersplash"));
+        m_oModel = g_pModelManager->CreateInstance(TString8("fx_watersplash"));
         break;
     case KIND_TOXIC:
-        m_oModel = lbl_801958A0->CreateInstance(TString8("fx_watersplashtoxic"));
+        m_oModel = g_pModelManager->CreateInstance(TString8("fx_watersplashtoxic"));
         break;
     default:
-        m_oModel = lbl_801958A0->CreateInstance(TString8("fx_watersplash"));
+        m_oModel = g_pModelManager->CreateInstance(TString8("fx_watersplash"));
         break;
     }
     m_oModel->SetVisible(0);
@@ -61,9 +61,9 @@ void AWaterSplash::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal,
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rPosition;
     oMatrix.LookAtDirection(a_rNormal, TVector4::VEC_POSX);
-    oMatrix.RotateX2(-lbl_801984CC);
+    oMatrix.RotateX2(-g_fHalfPi);
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    TFLOAT fTwoPi = lbl_801984D0;
+    TFLOAT fTwoPi = g_fTwoPi;
     oMatrix.RotateY2(fTwoPi * pRandom->GetFloat());
     m_oModel->SetMatrix(oMatrix);
 }

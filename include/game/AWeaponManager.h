@@ -57,6 +57,6 @@ public:
 };
 
 // The global flag read by AWeapon's entity checks.
-extern TINT lbl_80195A0C __asm__("lbl_80195A0C");
+extern TINT g_iInfinitePower __asm__("g_iInfinitePower");
 
 #endif

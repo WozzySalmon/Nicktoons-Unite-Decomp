@@ -19,7 +19,7 @@ Make these functions compile to `VERIFIED` (exact instruction and data match):
 - Edit only `src/{UNIT}.cpp`, headers in `include/`, `config/GNOE78/symbols.txt` (renames via `tools/rename.py OLD NEW`), and optionally `docs/units/{UNIT}.md`.
 - Header changes must be additive: a new method, member in padding/unknown bytes, new class, or missing `__asm__` label. Never rename, remove, or retype existing declarations or change a virtual's signature.
 - No codegen hacks: no `volatile`, `register ... asm("rN")`, `noinline`, `__attribute__`, `#pragma`, inline asm, `goto`, `do { } while (0)`, leftover `#if VARIANT` blocks, dummy temporaries, unused stack-padding locals, constants copied into locals (`TINT iFour = 4;`), or local pointer aliases to members (`T *p = &m_oX;` -> use an inline getter/setter on that class instead). Write natural 2005 C++. If a function only matches with a hack, leave it as it was.
-- Keep address names (`TUnk7F055728`, `lbl_800E86DC`) unless code, strings, or a reference decomp proves the real name.
+- Keep address names (`TUnk7F055728`, `g_aPoolAllocators`) unless code, strings, or a reference decomp proves the real name.
 - Call unverified functions/globals via `__asm__("fn_...")` / `__asm__("lbl_...")` (never on destructors). Check `grep` in `include/` before defining any class.
 - Never commit, push, or stash.
 

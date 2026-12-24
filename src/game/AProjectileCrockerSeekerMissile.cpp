@@ -22,7 +22,7 @@ extern TPString8 g_strCrockerstarseekerTrail;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
-extern const TFLOAT lbl_801984F0;
+extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS(AProjectileCrockerSeekerMissile, AProjectile, 0x10000, 16);
 
@@ -92,7 +92,7 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
     // CONSTLOCAL: the function matches only with this constant in a local; the
     // name is a guess.
     TINT iMask = ~0x293;
-    if (lbl_801984F0 < fDistance) {
+    if (g_fEpsilon < fDistance) {
         ACollisionHitList oHits;
 
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(

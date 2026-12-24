@@ -79,7 +79,7 @@ static TPString8Static s_strAGhostTrigger = "Trigger";
 TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 
 // Functions of still-undecompiled units; their names are their addresses.
-extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
+extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 
 TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
@@ -758,7 +758,7 @@ void AGhost::MeleeSwing()
             GHOST_CHAR->GetCentre(), pChar->GetFacing(), fDistance, pChar->m_pCollision, TNULL, 0x28, -0xB1, 0x27);
         if (pHit == TNULL) {
             TVector4 vEnd = GHOST_CHAR->GetCentre() + pChar->GetFacing() * fDistance;
-            TFLOAT fHeight = 2.0f * (GHOST_CHAR->GetHalfSize()->y + lbl_801981D4);
+            TFLOAT fHeight = 2.0f * (GHOST_CHAR->GetHalfSize()->y + g_fProbeSkin);
             if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pCollision,
                                                          TNULL, 0, -0xB1, 0x27) != TNULL)
                 return;

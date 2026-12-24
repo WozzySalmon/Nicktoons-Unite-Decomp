@@ -11,6 +11,6 @@
 
 class TTRB;
 
-TTRB *lbl_80195A50 __asm__("lbl_80195A50") = TNULL;
-void *lbl_80195A54 __asm__("lbl_80195A54") = TNULL;
-const TCHAR *lbl_80195A58 __asm__("lbl_80195A58") = "data/Common/playerAIParams.trb";
+TTRB *g_pPlayerAIParamsTRB __asm__("g_pPlayerAIParamsTRB") = TNULL;
+void *g_piPlayerAIParams __asm__("g_piPlayerAIParams") = TNULL;
+const TCHAR *g_szPlayerAIParamsFile __asm__("g_szPlayerAIParamsFile") = "data/Common/playerAIParams.trb";

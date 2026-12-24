@@ -38,7 +38,7 @@ const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
 // Two of the game's fonts.
 extern T2GUIFont *lbl_801956C4 __asm__("lbl_801956C4");
 
-extern T2GUIFont *lbl_801956C8 __asm__("lbl_801956C8");
+extern T2GUIFont *g_pElektronFont __asm__("g_pElektronFont");
 
 AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount)
     : m_pName(TNULL), m_pFrame(TNULL), m_pCharacter(TNULL), m_pFrameAfterCharacter(TNULL), m_pFrameAfterCounter(TNULL), m_pCounter(TNULL),
@@ -53,7 +53,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
 
     const TFLOAT fTextScale = 1.0f;
     AHudMenuData *pData = AHudData::ms_pSingleton->m_pMenu;
-    T2GUIFont *pFont = lbl_801956C8;
+    T2GUIFont *pFont = g_pElektronFont;
     TUINT32 uiColour = Unk7F211480Colour(pData->m_afScoreNameColour[0], pData->m_afScoreNameColour[1], pData->m_afScoreNameColour[2], 1.0f);
 
     // The name.

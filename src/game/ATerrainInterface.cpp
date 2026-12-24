@@ -17,12 +17,12 @@
 #include "toshi/TStringManager.h"
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 void CreateStaticCache();
 void DestroyStaticCache() __asm__("DestroyStaticCache__Fv");
 static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP15ASkinRenderData");
 
-extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
 
 
 
@@ -75,7 +75,7 @@ ATerrainInterface::~ATerrainInterface()
 
 ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
 {
-    TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
+    TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
     pNode->m_pNext = pNode;
     pNode->InsertAfter(&m_llModels50.m_oRoot);
     AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
@@ -140,7 +140,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         else
             szName = a_pArg->m_pNameVector08->At(it.Index()).m_pBuffer;
         sName.Format("Terrain_%d", it.Index());
-        TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
+        TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
         pNode->m_pNext = pNode;
         pNode->InsertAfter(&m_llModels50.m_oRoot);
         {
@@ -227,9 +227,9 @@ void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
 
 ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity, const TCHAR *a_szName2)
 {
-    ATerrainSection *pSection = new (g_pUnk800E86D0[0]) ATerrainSection(a_pEntity, 0x40);
+    ATerrainSection *pSection = new (g_apPoolBlocks[0]) ATerrainSection(a_pEntity, 0x40);
     TTransformObject *pTransform = &a_pEntity->m_oTransform;
-    TVector3 vEuler(lbl_801984CC, 0.0f, 0.0f);
+    TVector3 vEuler(g_fHalfPi, 0.0f, 0.0f);
     pTransform->SetEuler(vEuler);
     pTransform->SetTranslate(TVector3::VEC_ZERO);
     TUnk7F2A2D4C *pSkeleton = a_pEntity->m_pSkeleton04;

@@ -26,7 +26,7 @@ TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWea
 AWeaponDoodleBob::AWeaponDoodleBob()
     : m_fUnk10(0.0f), m_iUnk18(-1), m_pPlane(TNULL), m_iThrowState(0)
 {
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     {
         TString8 oName("bob_paperplane", TNULL);
         m_pWeaponModel = pManager->CreateInstance(oName);
@@ -40,7 +40,7 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
 {
     AModelInstance *pModel = m_pWeaponModel;
     m_pWeaponModel = TNULL;
-    lbl_801958A0->DestroyInstance(pModel);
+    g_pModelManager->DestroyInstance(pModel);
     if (ADoodleBobPool::ms_pSingleton)
         delete ADoodleBobPool::ms_pSingleton;
 }

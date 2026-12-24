@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/AAIScheduleManager.h"
 
-extern AAIScheduleTable<12> lbl_8012CD70 __asm__("lbl_8012CD70");
+extern AAIScheduleTable<12> g_oDefaultSchedules __asm__("g_oDefaultSchedules");
 
 class AAIDefaultSchedules : public TObject {
     TDECLARE_CLASS();

@@ -17,7 +17,7 @@ class TTRB;
 struct TTMD;
 
 // The global allocator object, in toshi/TMemory.cpp.
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 // A model's collision mesh (0x28 bytes), as in OpenBarnyard. Its vectors
@@ -36,7 +36,7 @@ public:
 
     class S1Vector : public T2GenericDynamicVector {
     public:
-        S1Vector() : T2GenericDynamicVector(&lbl_80197624, 0x40, 0x40, sizeof(S1)) {}
+        S1Vector() : T2GenericDynamicVector(&g_oGlobalAllocator, 0x40, 0x40, sizeof(S1)) {}
         ~S1Vector()
         {
             Clear();
@@ -74,7 +74,7 @@ public:
 
     class CollGroupVector : public T2GenericDynamicVector {
     public:
-        CollGroupVector() : T2GenericDynamicVector(&lbl_80197624, 0x40, 0x40, sizeof(CollGroup)) {}
+        CollGroupVector() : T2GenericDynamicVector(&g_oGlobalAllocator, 0x40, 0x40, sizeof(CollGroup)) {}
         ~CollGroupVector()
         {
             Clear();

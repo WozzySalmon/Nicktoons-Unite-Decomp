@@ -25,7 +25,7 @@
 extern TPString8 g_strExplosionFairy __asm__("g_strExplosionFairy");
 extern TPString8 g_strPooferStarExplosion __asm__("g_strPooferStarExplosion");
 extern TPString8 g_strStarsShield __asm__("g_strStarsShield");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 
@@ -51,7 +51,7 @@ AFairy::~AFairy()
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel;
         m_pGlowModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 
     if (m_pGlowEffect) {
@@ -67,7 +67,7 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
     m_iSpineBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine"));
 
     if (!m_pGlowModel) {
-        m_pGlowModel = lbl_801958A0->CreateInstance(TString8("fx_fairyglow"));
+        m_pGlowModel = g_pModelManager->CreateInstance(TString8("fx_fairyglow"));
         m_pGlowModel->SetVisible(0);
         m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
         m_pGlowModel->SetBlendModeByClass();
@@ -95,7 +95,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
 
     m_fAnimationTime += a_fDeltaTime;
     if (m_pGlowModel) {
-        TFLOAT fAngle = lbl_801984D0 * 0.5f;
+        TFLOAT fAngle = g_fTwoPi * 0.5f;
         TFLOAT fValue = (Unk7F312518(m_fAnimationTime * fAngle) + 1.0f) * 0.5f;
         m_pGlowModel->SetOpacity(LERP(0.8f, 1.0f, 1.0f - fValue));
         TFLOAT fScale = LERP(1.0f, 1.2f, fValue);

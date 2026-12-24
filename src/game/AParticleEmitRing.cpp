@@ -17,7 +17,7 @@
 extern TPString8 g_strRadius __asm__("g_strRadius");
 
 // 2 * PI, in .sdata2.
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 
 TDEFINE_CLASS(AParticleEmitRing, AParticleEmitStrategy, 0x10000, 4);

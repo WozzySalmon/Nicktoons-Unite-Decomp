@@ -20,7 +20,7 @@
 // The pooled animation names, filled in by TPString8Initialiser.
 extern TPString8 g_strAnimClose;
 extern TPString8 g_strAnimOpen;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 TDEFINE_CLASS_NORUNTIME(APropDoor, AWorldPropAnimated, 0x10000, 1);
@@ -220,8 +220,8 @@ void APropDoor::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pOpenAnimation = new ANamedAnimation(&lbl_80197624);
-    m_pCloseAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pOpenAnimation = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pCloseAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
 

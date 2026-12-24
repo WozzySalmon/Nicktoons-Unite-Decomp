@@ -69,7 +69,7 @@ void AShieldGhostEffect::Update(TFLOAT a_fUnk)
     m_pModel0->SetOpacity(GetOpacity());
     TMatrix44 matrix;
     m_pModel0->GetMatrix(matrix);
-    matrix.RotateX2(lbl_801984CC * a_fUnk);
+    matrix.RotateX2(g_fHalfPi * a_fUnk);
     m_pModel0->SetMatrix(matrix);
 }
 TFLOAT AShieldGhostEffect::GetOpacity()

@@ -25,7 +25,7 @@
 #include "game/ACollisionManager2.h"
 
 // A small float (.sdata2); AAIMoveProbe.cpp names it the same way.
-extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // Tuning values in .sdata: how far below the owner slot 14 looks (0.2), and
 // the height of its box (0.05).
@@ -54,7 +54,7 @@ extern TFLOAT g_fUnk80195AB4 __asm__("lbl_80195AB4");
 extern TFLOAT g_fUnk80195AB8 __asm__("lbl_80195AB8");
 
 // The steepest ground the filter below accepts (.sdata, set from
-// g_fUnk801981D0 by the static initialiser; defined at the end).
+// g_fProbeGroundCos by the static initialiser; defined at the end).
 extern TFLOAT g_fUnk801973AC __asm__("lbl_801973AC");
 
 // AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable lbl_8005BEA0, a function-local
@@ -84,14 +84,14 @@ public:
 TBOOL IsMoveState(TINT a_iState);
 
 // The largest float (.sdata2).
-extern const TFLOAT g_fUnk801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 
 TDEFINE_CLASS(AGndMotorComponent, AMotorComponent, 0x10000, 16);
 
 // cos 50 degrees: the steepest ground the probes accept (the collision
 // callbacks read this copy).
-TFLOAT g_fUnk801973AC = g_fUnk801981D0;
+TFLOAT g_fUnk801973AC = g_fProbeGroundCos;
 
 AGndMotorComponent::AGndMotorComponent()
     : m_vFacing(TVector4::VEC_POSX), m_vVelocity(TVector4::VEC_POSX), m_vAcceleration(TVector4::VEC_POSX),
@@ -152,7 +152,7 @@ void AGndMotorComponent::PushOutOfEntity()
         const TVector4 *pTheirBox = pOther->GetHalfSize();
         TINT iAxis = -1;
         TINT iSign = 0;
-        TFLOAT fBest = g_fUnk801984EC;
+        TFLOAT fBest = g_fMaxFloat;
         for (TINT i = 0; i < 3; i++) {
             TFLOAT fGap = TMath::Abs(vMine.AsArray()[i] + vBox.AsArray()[i] -
                                      (vTheirs.AsArray()[i] - pTheirBox->AsArray()[i]));
@@ -250,7 +250,7 @@ void AGndMotorComponent::CheckGround()
             m_vGroundNormal = oHit.m_vNormal;
             TFLOAT fUp = -oHit.m_vNormal.y;
             if (fUp < 1.0f)
-                m_fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
+                m_fSlope = (1.0f - fUp) / (1.0f - g_fProbeGroundCos);
             else
                 m_fSlope = 0.0f;
         } else {
@@ -298,7 +298,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
     if (m_vVelocity.y >= 0.0f && m_fGroundDistance >= 0.0f) {
         if (m_iGroundState == 1) {
-            if (m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C)
+            if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled) {
@@ -307,7 +307,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             } else if (fPushSq <= g_fUnk80195AA4 * g_fUnk80195AA4) {
                 bStop = TTRUE;
             }
-        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C) {
+        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C) {
             TVector4 vPlatform = m_pGroundEntity->GetReactionForce(TVector4::VEC_POSY, this);
             if (vPlatform.w < -0.95f) {
                 m_vVelocity.y += vPlatform.y;
@@ -445,7 +445,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             if ((pRecordHit->m_iOwnerKind == 0 ||
                  ((TUINT)(pRecordHit->m_iOwnerKind - 1) <= 1 && pRecordHit->HasCollisionFlags(-1) &&
                   !GetHitEntity(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
-                fUp < g_fUnk801981D0) {
+                fUp < g_fProbeGroundCos) {
                 m_iUnk16C = 1;
                 m_vUnk170 = pHits[i].m_vNormal;
             }
@@ -478,12 +478,12 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
     if (m_vVelocity.y >= 0.0f && m_fGroundDistance >= 0.0f) {
         if (m_iGroundState == 1) {
-            if (m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C)
+            if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled && (TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                 bStop = TTRUE;
-        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C) {
+        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C) {
             {
                 TVector4 vPlatform = m_pGroundEntity->GetReactionForce(m_vVelocity, this);
                 vCarry = vPlatform;
@@ -943,7 +943,7 @@ TINT AGndMotorComponent::FindGroundContact(TFLOAT a_fDistance, void *a_pResult)
             pResult->m_vNormal = vNormal;
             pResult->m_fDistance = TMath::Max(fDistance, 0.0f);
         }
-        return vNormal.y <= -g_fUnk801981D0;
+        return vNormal.y <= -g_fProbeGroundCos;
     }
     return 0;
 }

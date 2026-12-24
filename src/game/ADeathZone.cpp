@@ -180,7 +180,7 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
 TVector4 ADeathZone::GetClosestRespawnPoint() const
 {
     TVector4 oBest(0.0f, 0.0f, 0.0f, 1.0f);
-    TFLOAT fBestSq = lbl_801984EC;
+    TFLOAT fBestSq = g_fMaxFloat;
     for (TINT i = 0; i < 15; i++) {
         if (m_apRespawnPoints[i]) {
             TVector4 vRef = ACameraController::ms_pSingleton->m_vLookAt;
@@ -283,7 +283,7 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
 void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
 {
     a_pEntry->m_fUnk10 += a_fDeltaTime + a_fDeltaTime;
-    TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * lbl_801984D0);
+    TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * g_fTwoPi);
     TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
     a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = oVector;
     if (a_pEntry->m_fUnk10 >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {

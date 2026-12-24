@@ -5,7 +5,7 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // A pair in the animated value's vector. Its T2DynamicVector copy is
 // compiled in another unit; the template copies this unit needs are

@@ -11,7 +11,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 // Three colour words the constructor stores each time it runs.
 extern TUINT32 lbl_800B82A8[3] __asm__("lbl_800B82A8");
 
@@ -19,7 +19,7 @@ AShieldFlame::AShieldFlame()
     : m_pModel(TNULL)
 {
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_walkershieldflame", 0);
         m_pModel = pManager->CreateInstance(oName);
     }
@@ -34,7 +34,7 @@ AShieldFlame::~AShieldFlame()
     AModelInstance *pModel = m_pModel;
     if (pModel) {
         m_pModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 

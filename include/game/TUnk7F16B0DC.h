@@ -10,7 +10,7 @@
 // two vectors, three flag bytes, a pooled name and the entity found by that
 // name.
 // The quaternion a new record starts with (in .bss).
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 class TUnk7F16B0DC {
 public:
@@ -18,7 +18,7 @@ public:
     // pointer, folded away, keeps the destructor's null apart from this one
     // (see TPString8(TPooledString8 *)).
     TUnk7F16B0DC()
-        : m_iUnk0(-1), m_vUnk10(TVector4::VEC_ZERO), m_qUnk20(lbl_8012EEC0), m_ucUnk30(1), m_ucUnk31(1), m_ucUnk32(2),
+        : m_iUnk0(-1), m_vUnk10(TVector4::VEC_ZERO), m_qUnk20(g_oIdentityQuat), m_ucUnk30(1), m_ucUnk31(1), m_ucUnk32(2),
           m_strUnk34(TNULL), m_pUnk38(TNULL)
     {
     }

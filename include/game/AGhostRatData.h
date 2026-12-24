@@ -1,12 +1,12 @@
-#ifndef GAME_TUNK80195B40_H
-#define GAME_TUNK80195B40_H
+#ifndef GAME_AGHOSTRATDATA_H
+#define GAME_AGHOSTRATDATA_H
 
 #include "toshi/Defines.h"
 
-// Placeholder for the global object behind lbl_80195B40. The ghost-rat
+// Placeholder for the global object behind g_pGhostRatData. The ghost-rat
 // schedule copies its float at +0x10 into its own timer, passes +0x14 to
 // its behaviour, and interpolates between +0x1C and +0x20.
-struct TUnk80195B40 {
+struct AGhostRatData {
     TINT m_iUnk0;          // 0x00: copied to the rat's 0x17C and 0x190
     TFLOAT m_fUnk4;        // 0x04
     TFLOAT m_fUnk8;        // 0x08
@@ -18,6 +18,6 @@ struct TUnk80195B40 {
     TFLOAT m_fUnk20;       // 0x20
 };
 
-extern TUnk80195B40 *g_pUnk80195B40 __asm__("lbl_80195B40");
+extern AGhostRatData *g_pGhostRatData __asm__("g_pGhostRatData");
 
 #endif

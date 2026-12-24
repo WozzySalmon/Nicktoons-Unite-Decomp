@@ -21,17 +21,17 @@
 TDEFINE_CLASS(AGUIDisplayContext, TGUIDisplayContext, 0x10000, 16);
 
 // TMath::PI, read from memory (not folded into the constants).
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 // The side of the square (0 right, 1 bottom, 2 left, 3 top) the direction
 // a_fAngle (0 to 2 PI) crosses. As in OpenBarnyard's PGUITRDisplayContext.
 static inline TINT GetPieSide(TFLOAT a_fAngle)
 {
-    if (a_fAngle >= lbl_801984C8 * 1.75f || a_fAngle <= lbl_801984C8 * 0.25f)
+    if (a_fAngle >= g_fPi * 1.75f || a_fAngle <= g_fPi * 0.25f)
         return 0;
-    if (a_fAngle <= lbl_801984C8 * 0.75f)
+    if (a_fAngle <= g_fPi * 0.75f)
         return 1;
-    if (a_fAngle <= lbl_801984C8 * 1.25f)
+    if (a_fAngle <= g_fPi * 1.25f)
         return 2;
     return 3;
 }
@@ -68,9 +68,9 @@ static inline void GetPieTriangle(TINT a_iSide, TFLOAT a_fFrom, TFLOAT a_fTo, TF
                                   TFLOAT &a_rX1, TFLOAT &a_rY1, TFLOAT &a_rX2, TFLOAT &a_rY2)
 {
     if (a_fFrom < 0.0f)
-        a_fFrom += 2.0f * lbl_801984C8;
+        a_fFrom += 2.0f * g_fPi;
     if (a_fTo < 0.0f)
-        a_fTo += 2.0f * lbl_801984C8;
+        a_fTo += 2.0f * g_fPi;
 
     switch (a_iSide) {
         case 0:
@@ -84,25 +84,25 @@ static inline void GetPieTriangle(TINT a_iSide, TFLOAT a_fFrom, TFLOAT a_fTo, TF
         case 1:
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
-            a_rX1 = -fn_7F3125F4(a_fTo - lbl_801984C8 * 0.5f);
+            a_rX1 = -fn_7F3125F4(a_fTo - g_fPi * 0.5f);
             a_rY1 = 1.0f;
-            a_rX2 = -fn_7F3125F4(a_fFrom - lbl_801984C8 * 0.5f);
+            a_rX2 = -fn_7F3125F4(a_fFrom - g_fPi * 0.5f);
             a_rY2 = 1.0f;
             break;
         case 2:
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
             a_rX1 = -1.0f;
-            a_rY1 = -fn_7F3125F4(a_fTo - lbl_801984C8);
+            a_rY1 = -fn_7F3125F4(a_fTo - g_fPi);
             a_rX2 = -1.0f;
-            a_rY2 = -fn_7F3125F4(a_fFrom - lbl_801984C8);
+            a_rY2 = -fn_7F3125F4(a_fFrom - g_fPi);
             break;
         default:
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
-            a_rX1 = fn_7F3125F4(a_fTo - lbl_801984C8 * 1.5f);
+            a_rX1 = fn_7F3125F4(a_fTo - g_fPi * 1.5f);
             a_rY1 = -1.0f;
-            a_rX2 = fn_7F3125F4(a_fFrom - lbl_801984C8 * 1.5f);
+            a_rX2 = fn_7F3125F4(a_fFrom - g_fPi * 1.5f);
             a_rY2 = -1.0f;
             break;
     }
@@ -276,9 +276,9 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     TMath::NormaliseAngle(a_fEndAngle);
 
     if (a_fStartAngle < 0.0f)
-        a_fStartAngle += 2.0f * lbl_801984C8;
+        a_fStartAngle += 2.0f * g_fPi;
     if (a_fEndAngle < 0.0f)
-        a_fEndAngle += 2.0f * lbl_801984C8;
+        a_fEndAngle += 2.0f * g_fPi;
 
     TINT iStartSide = GetPieSide(a_fStartAngle);
     TINT iEndSide = GetPieSide(a_fEndAngle);
@@ -324,14 +324,14 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
 
     if (iEndSide != iStartSide) {
         // From the start to the corner that ends its side
-        GetPieTriangle(iStartSide, a_fStartAngle, lbl_801984C8 * (fStartSide + fStartSide + 1.0f) * 0.25f,
+        GetPieTriangle(iStartSide, a_fStartAngle, g_fPi * (fStartSide + fStartSide + 1.0f) * 0.25f,
                        fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
                           fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
 
         // From the corner that starts the side of the end to the end
         GetPieTriangle(iEndSide & 3,
-                       lbl_801984C8 * (fEndSideFirstTurn + fEndSideFirstTurn + -1.0f) * 0.25f,
+                       g_fPi * (fEndSideFirstTurn + fEndSideFirstTurn + -1.0f) * 0.25f,
                        a_fEndAngle, fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
                           fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
@@ -339,8 +339,8 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
         // The whole sides between them
         for (TINT i = iStartSide + 1; i < iEndSide; i++) {
             TINT iSide = i & 3;
-            GetPieTriangle(iSide, lbl_801984C8 * ((TFLOAT)iSide + (TFLOAT)iSide + 1.0f) * 0.25f,
-                           lbl_801984C8 * ((TFLOAT)iSide + (TFLOAT)iSide + 3.0f) * 0.25f, fX0, fY0, fX1, fY1, fX2,
+            GetPieTriangle(iSide, g_fPi * ((TFLOAT)iSide + (TFLOAT)iSide + 1.0f) * 0.25f,
+                           g_fPi * ((TFLOAT)iSide + (TFLOAT)iSide + 3.0f) * 0.25f, fX0, fY0, fX1, fY1, fX2,
                            fY2);
             RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth,
                               fTexHeight, fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
@@ -348,7 +348,7 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     } else if (iStartSide == 0) {
         // Both on the right side, which the angle 0 crosses: one triangle
         // to the end a turn later
-        GetPieTriangle(0, a_fStartAngle, a_fEndAngle + 2.0f * lbl_801984C8, fX0, fY0, fX1, fY1, fX2, fY2);
+        GetPieTriangle(0, a_fStartAngle, a_fEndAngle + 2.0f * g_fPi, fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
                           fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
     } else {
@@ -433,7 +433,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
 {
     if (a_wszLabel) {
-        A2GUIRenderer *pFactory = lbl_80196140->GetUnk00();
+        A2GUIRenderer *pFactory = g_pT2GUI->GetUnk00();
         TINT iY = a_pRect->m_iY;
         // Filled (opaque black) and never used, as in the original.
         TGUIColour oShadow(0, 0, 0, 255);
@@ -481,7 +481,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel,
                                    const TGUIRectangle *a_pOffset)
 {
-    A2GUIRenderer *pFactory = lbl_80196140->GetUnk00();
+    A2GUIRenderer *pFactory = g_pT2GUI->GetUnk00();
     TINT iX = a_pRect->m_iX;
     TINT iY = a_pRect->m_iY;
     TGUIColour oShadow(0, 0, 0, 255);

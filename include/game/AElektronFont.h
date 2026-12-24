@@ -6,7 +6,7 @@
 // The two GUI fonts that have no header in main yet.
 class AElektronFont {
 public:
-    static void *ms_pSingleton __asm__("lbl_801956C8");
+    static void *ms_pSingleton __asm__("g_pElektronFont");
 };
 
 class TUnk801956D0 {

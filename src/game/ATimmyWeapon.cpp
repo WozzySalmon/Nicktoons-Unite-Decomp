@@ -13,7 +13,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AToshiAnimationInterface.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
@@ -40,7 +40,7 @@ void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pN
 {
     ANamedAnimationSet *pSet = a_pData->m_oAnimations.GetNamedAnimationSet();
 
-    ANamedAnimation *pObj = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimation *pObj = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = 1.0f;

@@ -181,7 +181,7 @@ void APlayerManager::ClearController(TINT a_iValue)
 void Respawn(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("Respawn__13APlayerEntityP14ANTWorldEntity");
 
 // The largest float (FLT_MAX), shared by many units.
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
 {
@@ -260,7 +260,7 @@ TBOOL APlayerManager::ProcessInput(TINT a_iCommand, const TInputInterface::Input
 // the players whose IsPlayerControlled holds.
 APlayerEntity *APlayerManager::GetClosestPlayer(const TVector4 &a_rPos, TBOOL a_bActive)
 {
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < 4; i++) {
         if (m_apPlayers[i] == TNULL)
@@ -279,7 +279,7 @@ APlayerEntity *APlayerManager::GetClosestPlayer(const TVector4 &a_rPos, TBOOL a_
 // The squared ground distance from a_rcPos to the nearest player.
 TFLOAT APlayerManager::GetClosestPlayerDistanceSq(const TVector4 &a_rcPos, TBOOL a_bActive)
 {
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     for (TINT i = 0; i < 4; i++) {
         if (m_apPlayers[i] == TNULL)
             continue;
@@ -297,7 +297,7 @@ TFLOAT APlayerManager::GetClosestPlayerDistanceSq(const TVector4 &a_rcPos, TBOOL
 APlayerEntity *APlayerManager::GetClosestPlayerWithin(const TVector4 &a_rPosition, TBOOL a_bCheck81, TBOOL a_bCheck45,
                                          TFLOAT a_fMaxDistance)
 {
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < 4; i++) {
         if (m_apPlayers[i] == TNULL)
@@ -575,7 +575,7 @@ TINT APlayerManager::GetClosestSlot(TINT a_iPlayer, const TVector4 &a_rcPos)
     if (m_apPlayers[a_iPlayer] == TNULL)
         return -1;
     const TMatrix44 &mWorld = m_apPlayers[a_iPlayer]->GetTransform();
-    TFLOAT fClosest = lbl_801984EC;
+    TFLOAT fClosest = g_fMaxFloat;
     TINT iClosest = -1;
     TVector4 vSlot;
     for (TINT i = 0; i <= 3; i++) {

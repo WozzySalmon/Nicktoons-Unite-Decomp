@@ -14,7 +14,7 @@
 #include "game/ABossData.h"
 #include "game/AEntityHash.h"
 
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 TClass *AFleabotBossBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AFleabotBossBehaviour::CreateTObject() { return new AFleabotBossBehaviour(); }
@@ -76,7 +76,7 @@ void AFleabotBossBehaviour::SelectSchedule()
             TFLOAT fRadius = g_pBossData->m_pAttackRanges->m_fFleabotRadius;
             if (fDistSq >= fRadius * fRadius) {
                 iSchedule = 0x67;
-                if (fAngle > lbl_801984C8 * 0.25f)
+                if (fAngle > g_fPi * 0.25f)
                     iSchedule = 0x66;
             } else {
                 iSchedule = 0x68;

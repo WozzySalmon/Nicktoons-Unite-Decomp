@@ -23,7 +23,7 @@ extern TPString8 g_strAirPuffMoving;
 
 extern TPString8 g_strAirPuffMovingBig;
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
@@ -198,7 +198,7 @@ void AProjectileAirBlast::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
-    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;

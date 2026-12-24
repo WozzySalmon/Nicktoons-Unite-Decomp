@@ -9,7 +9,7 @@
 
 extern TPString8 g_strStarsShieldImpact __asm__("g_strStarsShieldImpact");
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
-extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
 // The entries the sparks use (lbl_801974F0): all sixteen made at the level's start.
@@ -34,7 +34,7 @@ void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, voi
     m_vSparkDirection.Normalise();
     m_vSparkDirection.w = 1.0f;
     m_fSparkTime = 0.0f;
-    void *pEffect = lbl_80195DF0->StartEffect(g_strStarsShieldImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    void *pEffect = g_pParticleManager->StartEffect(g_strStarsShieldImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
         m_pSparkEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strStarsShieldImpact);
 }

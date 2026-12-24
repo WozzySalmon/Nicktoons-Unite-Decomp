@@ -8,8 +8,8 @@
 #include "game/AModelManager.h"
 
 
-// lbl_801958A0 is a pointer to the model manager at AApplication+0x40.
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+// g_pModelManager is a pointer to the model manager at AApplication+0x40.
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 // The vtable slots of the 8-byte object the weapon creates for its ghost
 // form: seven functions, then the deleting destructor (fn_7F069904) in slot 7.

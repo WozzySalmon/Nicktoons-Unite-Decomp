@@ -59,7 +59,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L21439-L21446 -->
 - The hand-written static initialiser (`fn_7F0748A0` with the `_GLOBAL_.I/D`
   callers `fn_7F074914`/`fn_7F074940`) is now three real globals
-  (`lbl_80197380 = lbl_801984CC`, `lbl_80197384 = lbl_801984CC * 0.75f`,
+  (`lbl_80197380 = g_fHalfPi`, `lbl_80197384 = g_fHalfPi * 0.75f`,
   `TPString8Static lbl_80126A80 = "flythru"`); the compiler writes the
   static initialiser after the templates and the vtables, as the original
   does, with "flythru" and 0.75 at the end of the pool. Symbols renamed to

@@ -23,7 +23,7 @@ void fn_7F2D7C44(TFLOAT);
 }
 
 // The sound manager's memory blocks (the sound block is the second).
-extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
 
 // The music commands (their create functions are the manager's
 // Play, FadeOut and SetPausedOverTime, the constructors inline).
@@ -332,25 +332,25 @@ void AMusicManager::Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iTrack = a_iUnk;
-    QueueCommand(new (g_pUnk800E86D0[0]) AMusicPlayCommand(this, a_iUnk, a_fUnk1));
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iUnk, a_fUnk1));
 }
 
 void AMusicManager::UnkStripped0(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
 {
-    QueueCommand(new (g_pUnk800E86D0[0]) AMusicStreamCommand(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fDuration));
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicStreamCommand(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fDuration));
 }
 
 void AMusicManager::FadeOut(TFLOAT a_fUnk)
 {
-    QueueCommand(new (g_pUnk800E86D0[0]) AMusicFadeOutCommand(this, a_fUnk));
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicFadeOutCommand(this, a_fUnk));
 }
 
 void AMusicManager::SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk)
 {
     if (a_iUnk != 0)
-        QueueCommand(new (g_pUnk800E86D0[0]) AMusicPauseCommand(this, a_fUnk));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicPauseCommand(this, a_fUnk));
     else
-        QueueCommand(new (g_pUnk800E86D0[0]) AMusicResumeCommand(this, a_fUnk));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicResumeCommand(this, a_fUnk));
 }
 
 TINT AMusicManager::IsPaused()

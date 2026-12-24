@@ -23,6 +23,6 @@ struct TUnk80195B4C {
     AGoddardISDData *m_pUnk8;   // 0x08
 };
 
-extern TUnk80195B4C *g_pUnk80195B4C __asm__("lbl_80195B4C");
+extern TUnk80195B4C *g_pGoddardISDData __asm__("g_pGoddardISDData");
 
 #endif

@@ -18,9 +18,9 @@ extern TPString8 g_strConeHalfAngle __asm__("g_strConeHalfAngle");
 
 // Globals built by other units.
 extern const TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");
-extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 // The constants the original holds in this unit's .rodata.
 

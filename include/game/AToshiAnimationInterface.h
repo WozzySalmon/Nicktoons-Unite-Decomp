@@ -10,7 +10,7 @@
 #include "game/AAnimationRequest.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 class ANamedAnimationSet;
 class AAnimationRequest;
@@ -47,7 +47,7 @@ public:
     typedef T2DList<AToshiAnimationRef> RefList;
 
     // The allocator isn't used.
-    AToshiAnimationInterface(T2Allocator *a_pAllocator = &lbl_80197624);
+    AToshiAnimationInterface(T2Allocator *a_pAllocator = &g_oGlobalAllocator);
     ~AToshiAnimationInterface();
 
     void Update(TFLOAT a_fDeltaTime, AAnimationEventList &a_rEvents);

@@ -111,9 +111,9 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     ANTCharEntity::SetHalfSize(TVector4(0.2f, 0.45f, 0.2f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
-    pChar->m_fSpeed = g_pUnk80195B7C->m_pUnk10->m_fUnk0;
-    pChar->m_fMoveSpeed = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
-    pChar->m_iMaxHealth = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
+    pChar->m_fSpeed = g_pGruntData->m_pUnk10->m_fUnk0;
+    pChar->m_fMoveSpeed = g_pGruntData->m_pUnk10->m_fUnk4;
+    pChar->m_iMaxHealth = g_pGruntData->m_pUnk0->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     {
@@ -251,9 +251,9 @@ void ASyndicateGrunt::StartHitCooldown()
 {
     TFLOAT *pf = &static_cast<ANTCharEntity *>(this)->m_fHitCooldown;
     switch (m_iUnk400) {
-    case 0: *pf = g_pUnk80195B7C->m_pUnk10->m_fHitCooldown; return;
-    case 2: *pf = g_pUnk80195B7C->m_pUnk10->m_fUnk10; return;
-    case 1: *pf = g_pUnk80195B7C->m_pUnk10->m_fUnk14; return;
+    case 0: *pf = g_pGruntData->m_pUnk10->m_fHitCooldown; return;
+    case 2: *pf = g_pGruntData->m_pUnk10->m_fUnk10; return;
+    case 1: *pf = g_pGruntData->m_pUnk10->m_fUnk14; return;
     }
 }
 
@@ -466,7 +466,7 @@ void ASyndicateGrunt::PossessedChargeAttack(TINT /* a_iUnk */)
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TINT ASyndicateGrunt::GetEnemyType() { return 0; }
-inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pUnk80195B7C->m_pUnk4->m_fUnk0; }
+inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pGruntData->m_pUnk4->m_fUnk0; }
 // Its 1.0f comes after the class name in .rodata: deferred inline
 // functions are compiled after the static initialiser.
 inline TFLOAT ASyndicateGrunt::GetChargeTime() { return 1.0f; }

@@ -25,7 +25,7 @@ struct Unk7F05EF50Comparator {
 };
 
 // The 4 bytes at 0 are a singleton base like TSingleton, but its pointer is
-// the main program's lbl_801958A0, not a template static.
+// the main program's g_pModelManager, not a template static.
 class AModelManager;
 class AModelManagerBase {
 public:
@@ -40,7 +40,7 @@ public:
     AModelManager();
     ~AModelManager(); // fn_7F05EFD4
 
-    static AModelManager *ms_pUnk801958A0 __asm__("lbl_801958A0");
+    static AModelManager *ms_pUnk801958A0 __asm__("g_pModelManager");
     // Finds a model by its name; the caller passes the result's slot in r3.
     // The loaded model with this name (TNULL: none).
     AModel *FindModel(const TString8 &a_rName);
@@ -66,7 +66,7 @@ public:
     TBOOL LoadModel(TFile *a_pFile, const TString8 &a_rName);
     static void DestroyMaterials();
 
-    static AModelManager *ms_pSingleton __asm__("lbl_801958A0");
+    static AModelManager *ms_pSingleton __asm__("g_pModelManager");
 
     // A node of the two job lists: a list link, a model loader job and the
     // entry the job loads (0x80 bytes).

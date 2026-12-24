@@ -1,9 +1,9 @@
-#ifndef GAME_TUNK80195AFC_H
-#define GAME_TUNK80195AFC_H
+#ifndef GAME_ADOOMSDAYTROOPERDATA_H
+#define GAME_ADOOMSDAYTROOPERDATA_H
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object whose pointer is at lbl_80195AFC. Only the
+// Placeholder for the object whose pointer is at g_pDoomsdayTrooperData. Only the
 // members the Doomsday trooper's code reads are described here.
 struct TUnk80195AFCEntry {
     TFLOAT m_afUnk0[4]; // 0x00..0x0F: three axis values read by slot 19
@@ -24,13 +24,13 @@ struct TUnk80195AFCObject {
     TFLOAT m_fUnk38;      // 0x38: squared radius used by slot 17
 };
 
-struct TUnk80195AFC {
+struct ADoomsdayTrooperData {
     TINT *m_pUnk0; // 0x00
     TINT m_iUnk4;               // 0x04
     TUnk80195AFCEntry *m_pUnk8; // 0x08
     TUnk80195AFCObject *m_pUnkC; // 0x0C
 };
 
-extern TUnk80195AFC *g_pUnk80195AFC __asm__("lbl_80195AFC");
+extern ADoomsdayTrooperData *g_pDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");
 
 #endif

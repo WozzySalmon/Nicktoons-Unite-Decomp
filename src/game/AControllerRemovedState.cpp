@@ -104,7 +104,7 @@ void AControllerRemovedState::OnControllersBack()
 
 void AControllerRemovedState::OnInsertion()
 {
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     m_pPrompt = new AGUIMessagePrompt();
     m_pPrompt->SetMessage((const TWCHAR *)L"", 0);
     m_pPrompt->SetFlag(1, TFALSE);

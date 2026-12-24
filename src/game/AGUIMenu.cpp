@@ -59,9 +59,9 @@
 
 // ---- AGUIMenu: the front-end menu ----
 
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
-extern void *lbl_80195DE4;
+extern void *g_pMenuInputDevice;
 
 extern TFLOAT lbl_80195DE8;
 
@@ -92,7 +92,7 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     // White and opaque black as float colours: their 0.0f stays in f31 for
     // the fonts' widths below.
     m_pTitle = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
-                                1, 0, (const TCHAR **)lbl_800A5004);
+                                1, 0, (const TCHAR **)g_apszFrameStyle);
     m_pTitle->HideText();
     m_pTitle->m_fBorderScale = 0.2f;
     m_pTitleText = new T2GUITextBox();
@@ -346,7 +346,7 @@ TBOOL AGUIMenu::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEven
             return TTRUE;
         case 1:
             m_iUnk14 |= 0x10;
-            lbl_80195DE4 = a_pEvent->m_pSource;
+            g_pMenuInputDevice = a_pEvent->m_pSource;
             ASoundManager::ms_pSingleton->PlayCue(5);
             return TTRUE;
         case 2:

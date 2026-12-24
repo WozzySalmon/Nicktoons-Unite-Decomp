@@ -10,7 +10,7 @@
 #include "toshi/T2GlobalAllocator.h"
 
 // The global allocator (OpenToshi's GetGlobalAllocator()).
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // sinf and cosf of the game's maths library.
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
@@ -31,7 +31,7 @@ struct SolveBucket {
 };
 
 AAIMoveSolver::AAIMoveSolver()
-    : m_lConstraints(&lbl_80197624, 0x20, 0x20), m_lTempConstraints(&lbl_80197624, 0x20, 0x20)
+    : m_lConstraints(&g_oGlobalAllocator, 0x20, 0x20), m_lTempConstraints(&g_oGlobalAllocator, 0x20, 0x20)
 {
 }
 

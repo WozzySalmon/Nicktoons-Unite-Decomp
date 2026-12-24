@@ -31,7 +31,7 @@ static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "
 #include "toshi/TString8.h"
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 // Pooled names (AApplication's table in game/APooledStrings.cpp).
 extern TPString8 g_strTimmychin __asm__("g_strTimmychin"); // "timmychin"
@@ -61,7 +61,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     m_pUnk44 = new TUnk7F069724();
     m_pShot = new AMissileEffect(TNULL, 0x15, &g_strJumpSlamCleft, &g_strDustRing, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
-        m_aTrails[i] = lbl_801958A0->CreateInstance(TString8("fx_ttchintrail", 0));
+        m_aTrails[i] = g_pModelManager->CreateInstance(TString8("fx_ttchintrail", 0));
         if (m_aTrails[i]) {
             m_aTrails[i]->SetBlendModeAlpha();
             m_aTrails[i]->SetFXMaterialFlag(0);
@@ -90,7 +90,7 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
         if (m_aTrails[i]) {
             AModelInstance *pTrail = m_aTrails[i];
             m_aTrails[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pTrail);
+            g_pModelManager->DestroyInstance(pTrail);
         }
     }
 }
@@ -221,14 +221,14 @@ void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
     if (m_aTrails[a_iIndex]) {
         switch (a_iIndex) {
         case 0:
-            oMatrix.RotateZ2(lbl_801984C8 * 0.125f);
+            oMatrix.RotateZ2(g_fPi * 0.125f);
             break;
         case 1:
-            oMatrix.RotateZ2(lbl_801984C8 * 0.875f);
+            oMatrix.RotateZ2(g_fPi * 0.875f);
             vPos.y -= 0.4f;
             break;
         case 2:
-            oMatrix.RotateZ2(lbl_801984C8 * 0.5f);
+            oMatrix.RotateZ2(g_fPi * 0.5f);
         {
             TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
             vOffset.Multiply(-0.75f);
@@ -236,7 +236,7 @@ void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
             break;
         }
         case 3:
-            oMatrix.RotateZ2(lbl_801984C8 * 0.5f);
+            oMatrix.RotateZ2(g_fPi * 0.5f);
         {
             TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
             vOffset.Multiply(-0.25f);

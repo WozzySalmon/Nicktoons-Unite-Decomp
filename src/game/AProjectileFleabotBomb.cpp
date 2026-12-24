@@ -87,14 +87,14 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
 
             m_apParticles[i]->m_vPosition = a_rUnk10;
             m_apParticles[i]->m_fSize = m_fSize;
-            SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
+            SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * g_fPi);
         }
     }
 
     if (m_apParticles[0])
-        SetUnk30(m_apParticles[0], 0.0f, 0.0f, lbl_801984C8);
+        SetUnk30(m_apParticles[0], 0.0f, 0.0f, g_fPi);
     if (m_apParticles[1])
-        SetUnk30(m_apParticles[1], 0.0f, 0.0f, -lbl_801984C8);
+        SetUnk30(m_apParticles[1], 0.0f, 0.0f, -g_fPi);
 
     m_oShadow.Start();
 }

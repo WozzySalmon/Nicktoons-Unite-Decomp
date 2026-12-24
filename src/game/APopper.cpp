@@ -12,7 +12,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AProjectileManager.h"
 #include "game/AShadowManagerView.h"
-#include "game/TUnk80195B70.h"
+#include "game/APopperData.h"
 #include "game/AExplosionManager.h"
 #include "game/ADizzyStars.h"
 #include "game/TUnk7F0A0CE8.h"
@@ -59,7 +59,7 @@ extern TPooledString8 *g_strShootLeft __asm__("g_strShootLeft");
 
 extern TPooledString8 *g_strShootRight __asm__("g_strShootRight");
 
-extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
 static TPString8Static s_strSoundImpact __asm__("lbl_8012965C") = "SoundImpact";
 
@@ -102,7 +102,7 @@ APopper::APopper()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
-    pChar->m_iMaxHealth = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
+    pChar->m_iMaxHealth = APopperData::ms_pSingleton->m_pUnk0->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     m_oEntityFlags.Set(2, TFALSE);
@@ -217,17 +217,17 @@ void APopper::UpdateTurnAnimation()
     if (pNode == TNULL)
         pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, g_strFacing);
     if (vCross.y <= 0.0f) {
-        if (m_fFacingAngle < lbl_801984CC * 0.5f) {
+        if (m_fFacingAngle < g_fHalfPi * 0.5f) {
             if (pNode != TNULL)
-                pNode->SetTime(m_fFacingAngle / lbl_801984CC + 0.5f);
+                pNode->SetTime(m_fFacingAngle / g_fHalfPi + 0.5f);
         } else {
             if (pNode != TNULL)
                 pNode->SetTime(1.0f);
         }
     } else {
-        if (m_fFacingAngle < lbl_801984CC * 0.5f) {
+        if (m_fFacingAngle < g_fHalfPi * 0.5f) {
             if (pNode != TNULL)
-                pNode->SetTime(0.5f - m_fFacingAngle / lbl_801984CC);
+                pNode->SetTime(0.5f - m_fFacingAngle / g_fHalfPi);
         } else {
             if (pNode != TNULL)
                 pNode->SetTime(0.0f);
@@ -306,8 +306,8 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             }
         }
         vVelocity.Normalise();
-        vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk1C;
-        vVelocity.y -= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
+        vVelocity *= APopperData::ms_pSingleton->m_pUnk0->m_fUnk1C;
+        vVelocity.y -= APopperData::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
             (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
@@ -327,9 +327,9 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             vVelocity.NormaliseXZ();
             m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
             if (pFrame->m_strName.GetPtr() == g_strShootRight)
-                vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
+                vVelocity *= APopperData::ms_pSingleton->m_pUnk0->m_fUnk14;
             else if (pFrame->m_strName.GetPtr() == g_strShootLeft)
-                vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
+                vVelocity *= APopperData::ms_pSingleton->m_pUnk0->m_fUnk14 + APopperData::ms_pSingleton->m_pUnk0->m_fUnk14;
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
             if (pMine != TNULL) {

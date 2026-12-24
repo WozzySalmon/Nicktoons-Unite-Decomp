@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object whose pointer is at lbl_80195918. Only its
+// Placeholder for the object whose pointer is at g_pLevelWorld. Only its
 // first word, used by ANickToonsWorldState's trigger cleanup, is known.
 class ALevelWorldView {
 public:
@@ -12,7 +12,7 @@ public:
     TUINT8 m_aUnk0C[0x48];
     TINT m_iToxicWater; // 0x54: the water splashes make toxic ones when set
 
-    static ALevelWorldView *ms_pSingleton __asm__("lbl_80195918");
+    static ALevelWorldView *ms_pSingleton __asm__("g_pLevelWorld");
 };
 
 #endif

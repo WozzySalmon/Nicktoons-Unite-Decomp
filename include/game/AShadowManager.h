@@ -24,7 +24,7 @@ class AEntityShadow {
 public:
     AEntityShadow(void *a_pOwner, TFLOAT a_fUnk);
     void Update();
-    // Clears the shared model pointer (lbl_80195D38).
+    // Clears the shared model pointer (g_pEntityShadowEmitter).
     static void ClearSharedModel();
 
     struct Link {

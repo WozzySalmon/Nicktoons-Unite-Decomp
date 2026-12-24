@@ -20,9 +20,9 @@
 ALoadingIcon::ALoadingIcon()
 {
     m_iFrame = 0;
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     m_iLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
-    m_pMaterial = ((T2GUIRenderer *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
+    m_pMaterial = ((T2GUIRenderer *)g_pT2GUI->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
 
     m_pBackground = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
@@ -50,7 +50,7 @@ ALoadingIcon::~ALoadingIcon()
     m_pBackground->RemoveFromParent();
     if (m_pBackground)
         delete m_pBackground;
-    ((T2GUIRenderer *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
+    ((T2GUIRenderer *)g_pT2GUI->GetUnk00())->DestroyMaterial(m_pMaterial);
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLibrary);
 }
 
@@ -71,8 +71,8 @@ TBOOL ALoadingIcon::Update(TFLOAT a_fDeltaTime)
         TVector2 vecUV3;
         m_pIcon->GetUV(&vecUV0, &vecUV1, &vecUV2, &vecUV3);
         m_pIcon->SetUV(&vecUV3, &vecUV0, &vecUV1, &vecUV2);
-        if (lbl_80196140 != TNULL)
-            lbl_80196140->Update(a_fDeltaTime);
+        if (g_pT2GUI != TNULL)
+            g_pT2GUI->Update(a_fDeltaTime);
         pApp->Update(a_fDeltaTime);
         return TFALSE;
     }

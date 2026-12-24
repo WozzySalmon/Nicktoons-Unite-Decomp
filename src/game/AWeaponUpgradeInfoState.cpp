@@ -33,7 +33,7 @@ extern const TUpgradeText ms_aUpgradeText[16] = {
     { 0x406, 0x77, 0x149, 0x76 }, { 0x405, 0x78, 0x14A, 0x77 },
 };
 
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
 // The format of the wide text: "%s\n%s" as 16-bit characters.
 extern const TWCHAR ms_wszFormat[] = { '%', 's', '\n', '%', 's', 0 };
@@ -96,7 +96,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pTextHolder->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
     m_pTextHolder->m_uiFlags |= 1;
 
-    m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)g_apszFrameStyle);
     T2GUITextureSection *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
     m_pPicture = new T2GUIRectangle();
     Create(m_pPicture, 48.0f, 48.0f);

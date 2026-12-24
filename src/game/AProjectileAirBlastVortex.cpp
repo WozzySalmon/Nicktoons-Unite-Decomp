@@ -13,7 +13,7 @@
 
 // Pooled names, filled in by another unit's TPString8Initialiser table.
 extern TPString8 g_strAirVortex __asm__("g_strAirVortex");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
 
@@ -27,12 +27,12 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     m_pEffect = TNULL;
 
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_vortexblowerpart01");
         m_aModels[0] = pManager->CreateInstance(oName);
     }
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_vortexblowerpart02");
         m_aModels[1] = pManager->CreateInstance(oName);
     }
@@ -55,7 +55,7 @@ AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
         if (m_aModels[i]) {
             AModelInstance *pModel = m_aModels[i].Get();
             m_aModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }

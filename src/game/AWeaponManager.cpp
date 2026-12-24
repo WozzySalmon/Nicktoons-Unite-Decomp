@@ -43,7 +43,7 @@ void AWeaponSlot::SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT
 
 AWeaponSet::AWeaponSet()
     : m_oGroups(0xA, 0)
-    , m_oWeaponNames(&lbl_80197624)
+    , m_oWeaponNames(&g_oGlobalAllocator)
 {
     m_aGroup0[0].SetUp(1, "VortexBlower", 8, 0, 1);
     m_aGroup0[1].SetUp(0, "ShrinkAScope", 9, 1, 0);

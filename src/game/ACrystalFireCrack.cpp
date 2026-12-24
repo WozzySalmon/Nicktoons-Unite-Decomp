@@ -11,7 +11,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AModelInstance.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
 TDEFINE_CLASS(ACrystalFireCrack, ACrystal, 0x10000, 16);
 

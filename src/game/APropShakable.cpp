@@ -51,7 +51,7 @@ public:
 // the spawn records and the global allocator.
 extern TPString8 g_strAnimShake;
 extern TPString8 g_strEmpty;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Helpers in other units (names from their addresses).
 TINT PickRandomPickup(TINT a_iType) __asm__("PickRandomPickup__Fi");
@@ -69,7 +69,7 @@ APropShakable::APropShakable()
       m_iNoOfPickups(0),
       m_iUnk17C(0),
       m_pListener(TNULL),
-      m_oVector(&lbl_80197624, 4, 4),
+      m_oVector(&g_oGlobalAllocator, 4, 4),
       m_fShakeTime(0.0f),
       m_iNumSpawned(0),
       m_iNumToSpawn(0)
@@ -231,7 +231,7 @@ void APropShakable::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pShakeAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pShakeAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     if (m_pShakeAnimation->Create(&g_strAnimShake, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {

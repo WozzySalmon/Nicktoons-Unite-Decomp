@@ -17,7 +17,7 @@
 extern TPString8 g_strGruntBall;
 extern TPString8 g_strGruntBallTrail;
 extern const TUINT32 lbl_80198068;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(AProjectileWaterBomb, AProjectile, 0x10000, 16);
 
@@ -76,14 +76,14 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
                 continue;
 
             m_apSprayParticles[i]->m_vPosition = a_rUnk10;
-            SetRotation(m_apSprayParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
+            SetRotation(m_apSprayParticles[i], 0.0f, 0.0f, (TFLOAT)i * g_fPi);
         }
     }
 
     if (m_apSprayParticles[0])
-        SetUnk30(m_apSprayParticles[0], 0.0f, 0.0f, lbl_801984C8);
+        SetUnk30(m_apSprayParticles[0], 0.0f, 0.0f, g_fPi);
     if (m_apSprayParticles[1])
-        SetUnk30(m_apSprayParticles[1], 0.0f, 0.0f, -lbl_801984C8);
+        SetUnk30(m_apSprayParticles[1], 0.0f, 0.0f, -g_fPi);
 
     m_oShadow.Start();
     m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);

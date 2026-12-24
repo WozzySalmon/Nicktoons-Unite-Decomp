@@ -23,7 +23,7 @@
 
 // A pooled name used by the player's state check, and the input dead zone.
 extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
-extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 TDEFINE_CLASS(APlayerInputComponent, ANTEntityComponent, 0x10000, 16);
 
@@ -86,7 +86,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (m_vMovement.MagnitudeSq() >= lbl_801984F0) {
+    if (m_vMovement.MagnitudeSq() >= g_fEpsilon) {
         TFLOAT fScale = 40.0f;
         if (m_iNumMovements != 0)
             m_vMovement.Multiply(1.0f / (TFLOAT)m_iNumMovements);

@@ -18,10 +18,10 @@
 extern TPString8 g_strWidth __asm__("g_strWidth");
 extern TPString8 g_strHalfAngle __asm__("g_strHalfAngle");
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 // The vector the angle is measured against (an up vector kept in .bss).
 extern TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");
-extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
+extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
 

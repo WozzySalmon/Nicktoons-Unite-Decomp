@@ -33,7 +33,7 @@ APropPlatform::APropPlatform()
       m_fWaypointDelay(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
       m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
-      m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
+      m_oEntries(&g_oGlobalAllocator, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
       m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
     m_ucEntityBits |= 0x80;
@@ -48,7 +48,7 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
       m_fWaypointDelay(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
       m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
-      m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
+      m_oEntries(&g_oGlobalAllocator, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
       m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
     m_ucEntityBits |= 0x80;
@@ -71,7 +71,7 @@ APropPlatform::~APropPlatform()
     StopMoveSound();
 }
 
-extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
 {

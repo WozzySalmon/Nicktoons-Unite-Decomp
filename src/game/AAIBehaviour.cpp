@@ -31,7 +31,7 @@ extern const TFLOAT lbl_80195CC8;
 
 extern const TFLOAT lbl_80195CCC;
 
-extern const TINT lbl_801984F8;
+extern const TINT g_iMaxInt;
 
 TBOOL IsAttack(TINT a_iId) __asm__("IsAttack__Fi");
 
@@ -173,7 +173,7 @@ static inline TINT ClaimSlot(APlayerManager *a_pPlayers, TINT a_iPlayer, TVector
 TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-    TINT iCandidate = lbl_801984F8;
+    TINT iCandidate = g_iMaxInt;
     if (m_iUnkD4 != -1) {
         iCandidate = pPlayers->m_aAttackSlots[m_iUnkD4].GetNumTaken();
         if (iCandidate <= 1)
@@ -187,7 +187,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
             pPlayer = pPlayers->m_apPlayers[iLast];
         iFound = iLast;
         if (!((ANTCharEntity *)pPlayer)->IsPlayerControlled())
-            pPlayer = GetLeastFollowedPlayer(pPlayers, 1, &iFound, lbl_801984F8);
+            pPlayer = GetLeastFollowedPlayer(pPlayers, 1, &iFound, g_iMaxInt);
     }
     if (m_iUnkD4 != -1)
         pPlayers->m_aAttackSlots[m_iUnkD4].ReleaseOwner(m_pOwner);
@@ -233,7 +233,7 @@ TBOOL AAIBehaviour::GetPositionBesideEnemy(TVector4 *a_pOut)
     pTarget->GetPosition(*a_pOut);
     vOffset.NormaliseXZ();
     vOffset.Multiply(fDistance);
-    vOffset.RotateY(ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-lbl_801984C8, lbl_801984C8));
+    vOffset.RotateY(ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-g_fPi, g_fPi));
     *a_pOut -= vOffset;
     return TTRUE;
 }
@@ -484,7 +484,7 @@ TINT AAIBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
 
 T2GenericDList::Node *AAIBehaviour::FindBestEnemy()
 {
-    TFLOAT fMin = lbl_801984EC;
+    TFLOAT fMin = g_fMaxFloat;
     AAIEnemyNode *pBest = TNULL;
     T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
     T2DList<AAIEnemyNode>::Iterator itEnd = m_oEnemies.End();

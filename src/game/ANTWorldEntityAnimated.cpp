@@ -29,11 +29,11 @@
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 // The default parameters of a named animation (game/ANamedAnimation.h).
-extern ANamedAnimationSettings lbl_800E8B40;
+extern ANamedAnimationSettings g_oDefaultAnimationSettings;
 // The animation played when a sequence animation ends ("idle", pooled).
 extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
 TClass *ANTWorldEntityAnimated::GetClass() const { return &ms_oClass; }
 TObject *ANTWorldEntityAnimated::CreateTObject() { return new ANTWorldEntityAnimated(); }
@@ -57,7 +57,7 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
-    m_pSequenceAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pSequenceAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_iBone = -1;
         m_aAttachments[i].m_pEntity = TNULL;
@@ -66,13 +66,13 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
         m_aParticles[j].m_iBone = -1;
         m_aParticles[j].m_pSystem = TNULL;
     }
-    m_pDefaultAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pDefaultAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 }
 
 ANTWorldEntityAnimated::ANTWorldEntityAnimated()
     : m_pAnimD0(TNULL), m_pDefaultAnimation(TNULL), m_iSequenceEndless(0), m_iSequenceLoops(0), m_iNumAttachments(0), m_iNumParticles(0)
 {
-    m_pSequenceAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pSequenceAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_iBone = -1;
         m_aAttachments[i].m_pEntity = TNULL;
@@ -81,7 +81,7 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated()
         m_aParticles[j].m_iBone = -1;
         m_aParticles[j].m_pSystem = TNULL;
     }
-    m_pDefaultAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pDefaultAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 }
 
 ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
@@ -285,7 +285,7 @@ TBOOL ANTWorldEntityAnimated::StartInstruction(TINT a_iEvent, void *a_pEvent)
         }
         if (!bFound) {
             pSet->RemoveAnimation(m_pSequenceAnimation);
-            m_pSequenceAnimation->Create(&strName, m_pAnimD0->GetModelRef()->GetSkeleton(), lbl_800E8B40);
+            m_pSequenceAnimation->Create(&strName, m_pAnimD0->GetModelRef()->GetSkeleton(), g_oDefaultAnimationSettings);
             m_pSequenceAnimation->m_iLoop = pAnim->m_iLoops == -1;
             pSet->AddAnimation(m_pSequenceAnimation);
         }

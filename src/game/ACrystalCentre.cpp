@@ -15,7 +15,7 @@
 // Pooled string (a TPString8Initialiser table fills it in).
 extern TPString8 g_strFreezeDecalCentre __asm__("g_strFreezeDecalCentre");
 extern const TFLOAT lbl_80198460 __asm__("lbl_80198460");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 TDEFINE_CLASS(ACrystalCentre, ACrystalIce, 0x10000, 16);
 
@@ -53,7 +53,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
             pObj->m_vPosition = v;
 
             m_mtx1A0.LookAtDirection(a_rUnk2, TVector4::VEC_POSX);
-            TFLOAT fScale = lbl_801984D0;
+            TFLOAT fScale = g_fTwoPi;
             m_mtx1A0.RotateZ2(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
             m_mtx1A0.SetTranslation(v);
             pObj->m_pMatrix = &m_mtx1A0;

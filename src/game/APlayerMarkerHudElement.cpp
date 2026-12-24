@@ -178,7 +178,7 @@ void APlayerMarkerHudElement::Update(TFLOAT a_fDeltaTime)
         TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraOffset();
         TVector4 vFlat(vDir.x, 0.0f, vDir.z, 1.0f);
         TFLOAT fAngle = vDir.GetAngleBetweenVector(vFlat);
-        TFLOAT fScale = TMath::Abs(fAngle * (180.0f / lbl_801984C8)) * 0.011111111f + 1.0f;
+        TFLOAT fScale = TMath::Abs(fAngle * (180.0f / g_fPi)) * 0.011111111f + 1.0f;
         TFLOAT fX = AGameplayData::ms_pSingleton->GetHud()->m_fMarkerOffset * fScale;
         if (m_iUnk34 == 1)
             fX = AGameplayData::ms_pSingleton->GetHud()->m_fMarkerOffset2 * fScale;
@@ -323,12 +323,12 @@ TBOOL APlayerMarkerHudElement::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)
     if (iValue < 0 || iValue > iWidth)
         return TFALSE;
     TINT iStep = (TINT)((TFLOAT)a_iUnk * 0.5f);
-    if (iValue + iStep > iWidth - lbl_801956E4) {
-        *a_pValue = iWidth - lbl_801956E4 - iStep;
+    if (iValue + iStep > iWidth - g_iGUIMarginRight) {
+        *a_pValue = iWidth - g_iGUIMarginRight - iStep;
         return TTRUE;
     }
-    if (iValue - iStep < lbl_801956E0) {
-        *a_pValue = lbl_801956E0 + iStep;
+    if (iValue - iStep < g_iGUIMarginLeft) {
+        *a_pValue = g_iGUIMarginLeft + iStep;
         return TTRUE;
     }
     return TTRUE;
@@ -346,8 +346,8 @@ TBOOL APlayerMarkerHudElement::ClampToScreenY(TINT *a_pValue, TINT a_iUnk)
     if (iValue < 0 || iValue > iHeight)
         return TFALSE;
     if (iTop < 0) {
-        *a_pValue = lbl_801956DC + iStep;
+        *a_pValue = g_iGUIMarginTop + iStep;
         return TTRUE;
     }
-    return iTop + a_iUnk <= iHeight - lbl_801956E8;
+    return iTop + a_iUnk <= iHeight - g_iGUIMarginBottom;
 }

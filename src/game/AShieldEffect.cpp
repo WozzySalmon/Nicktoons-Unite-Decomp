@@ -11,18 +11,18 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
     : m_fEffectTime(0.0f), m_iRunning(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
 {
-    m_refModel0 = lbl_801958A0->CreateInstance(a_rName);
+    m_refModel0 = g_pModelManager->CreateInstance(a_rName);
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
     m_refModel0->SetVisible(0);
     m_refModel0->SetBlendModeAlpha();
     m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
-    m_refModel10 = lbl_801958A0->CreateInstance(TString8("fx_shieldflash", 0));
+    m_refModel10 = g_pModelManager->CreateInstance(TString8("fx_shieldflash", 0));
     m_refModel10->SetMatrix(TMatrix44::IDENTITY);
     m_refModel10->SetVisible(0);
     m_refModel10->SetBlendModeAlpha();
@@ -33,12 +33,12 @@ AShieldEffect::~AShieldEffect()
     AModelInstance *pModel10 = m_refModel10.Get();
     if (pModel10) {
         m_refModel10 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel10);
+        g_pModelManager->DestroyInstance(pModel10);
     }
     AModelInstance *pModel0 = m_refModel0.Get();
     if (pModel0) {
         m_refModel0 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel0);
+        g_pModelManager->DestroyInstance(pModel0);
     }
 }
 
@@ -111,7 +111,7 @@ void AShieldEffect::Update(TFLOAT a_fDeltaTime)
         TMatrix44 mTransform;
         m_refModel10->GetMatrix(mTransform);
         TFLOAT fTurn = a_fDeltaTime * 0.25f;
-        mTransform.RotateZ2(lbl_801984C8 * fTurn);
+        mTransform.RotateZ2(g_fPi * fTurn);
         m_refModel10->SetMatrix(mTransform);
     }
 }

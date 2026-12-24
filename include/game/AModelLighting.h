@@ -15,7 +15,7 @@ public:
     void SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
                      TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16);
     // Blends the record's colour (0x14) with the global colour at
-    // lbl_80195864 + 0x1C by the distance a_fDistance: all the record's
+    // g_pLightingData + 0x1C by the distance a_fDistance: all the record's
     // colour up to half its range (0x10), fading to the global colour at
     // the full range. a_rPos isn't used.
     void GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,

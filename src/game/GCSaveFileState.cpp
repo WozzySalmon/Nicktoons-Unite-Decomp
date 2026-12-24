@@ -34,7 +34,7 @@ TINT fn_80035D54(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat, void *a_pCa
     ((stat)->m_uiIconSpeed = (TUINT16)(((stat)->m_uiIconSpeed & ~(3 << (2 * (n)))) | ((f) << (2 * (n)))))
 
 // The memory card file's name (game/SaveLoadSKU.cpp).
-extern const TCHAR *g_szSaveFileName __asm__("lbl_80195F24");
+extern const TCHAR *g_szSaveFileName __asm__("g_szSaveFileName");
 
 GCSaveFileState::GCSaveFileState(TINT a_iUnk)
 {

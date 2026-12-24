@@ -7,8 +7,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 
-extern const TFLOAT lbl_801984E8 __asm__("lbl_801984E8");
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMinFloat __asm__("g_fMinFloat");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 T2GUIPolygon::T2GUIPolygon()
 {
@@ -42,10 +42,10 @@ TBOOL T2GUIPolygon::IsPointInside(const TFLOAT *a_pfPoint)
 void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (m_iSizeValid == 0) {
-        TFLOAT fMinX = lbl_801984EC;
-        TFLOAT fMaxX = lbl_801984E8;
-        TFLOAT fMinY = lbl_801984EC;
-        TFLOAT fMaxY = lbl_801984E8;
+        TFLOAT fMinX = g_fMaxFloat;
+        TFLOAT fMaxX = g_fMinFloat;
+        TFLOAT fMinY = g_fMaxFloat;
+        TFLOAT fMaxY = g_fMinFloat;
         TFLOAT *pf = m_pFloats54;
         for (TINT i = 0; i < m_iMaxPoints; i++) {
             if (fMinX > pf[0])
@@ -70,7 +70,7 @@ void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void T2GUIPolygon::Render()
 {
-    T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
+    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetUnk00();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_iColour);
     pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iMaxPoints);

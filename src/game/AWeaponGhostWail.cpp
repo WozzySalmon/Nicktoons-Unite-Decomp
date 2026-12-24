@@ -15,7 +15,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"
 
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 
 // The four keyframe values of each wail's projectile.
 struct AWeaponGhostWailKeys {
@@ -99,7 +99,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                     TRef<AModelInstance> ref = ((APlayerEntity *)m_pEntity)->m_pAnimD0->GetModelRef();
                     ref->GetBoneMatrix(m_iHeadBone, oMatrix);
                 }
-                oMatrix.RotateX2(-lbl_801984CC);
+                oMatrix.RotateX2(-g_fHalfPi);
                 const TVector4 &rPosition = oMatrix.GetTranslation();
 
                 TINT iUpgraded = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(3), 3);

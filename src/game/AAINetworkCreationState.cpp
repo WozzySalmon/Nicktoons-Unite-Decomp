@@ -30,7 +30,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
@@ -58,7 +58,7 @@ extern const AAIMoveTypeName s_aAINetworkMoveTypes[] = {
 AAINetworkCreationState::AAINetworkCreationState()
     : m_iMode(MODE_SELECT), m_pCamera(TNULL), m_vCameraForward(TVector4::VEC_POSZ), m_pHoverNode(TNULL),
       m_pHoverLink(TNULL), m_pSelectedNode(TNULL), m_pSelectedLink(TNULL), m_iOldNetworkShow(0),
-      m_bSnapToGrid(TFALSE), m_bFreeCamera(TFALSE), m_bEntitiesHidden(TFALSE), m_oHiddenEntities(&lbl_80197624, 0x40, 0x40),
+      m_bSnapToGrid(TFALSE), m_bFreeCamera(TFALSE), m_bEntitiesHidden(TFALSE), m_oHiddenEntities(&g_oGlobalAllocator, 0x40, 0x40),
       m_bBuildAll(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
@@ -290,7 +290,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
 }
 
 // The identity quaternion (in .bss, set by the quaternion unit).
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // Unless the free camera has the input, the commands move the camera
 // (repeated while the key is held) and the selected node up and down.
@@ -337,7 +337,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
         break;
     }
     case 0x1C: {
-        TQuaternion qRotation = lbl_8012EEC0;
+        TQuaternion qRotation = g_oIdentityQuat;
         qRotation.RotateAroundAxis(TVector4::VEC_POSY, -fDeltaTime * s_fCameraTurnSpeed);
         TMatrix44 mCamera = m_pCamera->GetMatrix();
         TVector4 vTranslation;
@@ -354,7 +354,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
         break;
     }
     case 0x1D: {
-        TQuaternion qRotation = lbl_8012EEC0;
+        TQuaternion qRotation = g_oIdentityQuat;
         qRotation.RotateAroundAxis(TVector4::VEC_POSY, fDeltaTime * s_fCameraTurnSpeed);
         TMatrix44 mCamera = m_pCamera->GetMatrix();
         TMatrix44 mRotation;
@@ -738,7 +738,7 @@ void AAINetworkCreationState::OnPointerButtonDown(TINT a_iButton)
     case MODE_FLOOD_CHECK: {
         TVector4 vPosition;
         if (PickGround(vPosition, TNULL, TNULL)) {
-            T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x40, 0x40);
+            T2DynamicVector<AAINode *> oPath(&g_oGlobalAllocator, 0x40, 0x40);
             AAINode *pGoal = AAINetwork::GetSingleton()->GetClosestNode(vPosition, 10.0f, TNULL, 0);
             AAINetwork::GetSingleton()->FindPath(m_pSelectedNode, pGoal, &oPath, TNULL, -1, 1, TNULL);
         }
@@ -812,7 +812,7 @@ void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
 
 // The grid size, 4.0f, a constant in .sdata2 that the code reads (the
 // division isn't folded); this compile can't place it there.
-extern const TFLOAT g_fNetworkGridSize __asm__("lbl_801981BC");
+extern const TFLOAT g_fNetworkGridSize __asm__("g_fNetworkGridSize");
 
 void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
 {

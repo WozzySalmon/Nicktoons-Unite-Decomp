@@ -25,10 +25,10 @@
 
 // ---- AGUIMessagePrompt: the button prompt ----
 
-extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
+extern const TCHAR *g_apszFrameStyle[] __asm__("g_apszFrameStyle");
 
 AGUIMessagePrompt::AGUIMessagePrompt()
-    : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, lbl_800A5004),
+    : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, g_apszFrameStyle),
       m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
 {
     m_pFont = AMenuFont::ms_pSingleton;

@@ -56,7 +56,7 @@ public:
     TINT m_iUnk98;               // 0x98
     T2GUIElement *m_pContent; // 0x9C: this picture's children
     TINT m_iUnkA0;
-    // The callers pass the style as its name table (lbl_800A5004).
+    // The callers pass the style as its name table (g_apszFrameStyle).
     const AGUIFrameStyle *GetStyle() const TSTRIPPED;
 
     const TCHAR **m_ppStyle;     // 0xA4: the style

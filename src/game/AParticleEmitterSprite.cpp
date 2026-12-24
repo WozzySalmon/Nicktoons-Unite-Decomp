@@ -23,7 +23,7 @@ TObject *AParticleEmitterSprite::CreateTObjectInPlace(void *a_pPtr) { return new
 void AParticleEmitterSprite::InitialiseClass() {}
 void AParticleEmitterSprite::DeinitialiseClass() {}
 
-TObject *AParticleEmitterSprite::CreateTObject() { return new (g_pUnk800E86D0[0]) AParticleEmitterSprite(); }
+TObject *AParticleEmitterSprite::CreateTObject() { return new (g_apPoolBlocks[0]) AParticleEmitterSprite(); }
 
 AParticleEmitterSprite::AParticleEmitterSprite() {}
 

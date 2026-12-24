@@ -26,19 +26,19 @@
 #include "toshi/TModel.h"
 
 // Other units' functions and data, kept under the original's names.
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
-extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 extern TINT lbl_80197304 __asm__("lbl_80197304");
 
 extern TINT lbl_80197308 __asm__("lbl_80197308");
 
-extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
-extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
 extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
 
@@ -46,7 +46,7 @@ extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
 
 extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 
-extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
+extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
@@ -99,7 +99,7 @@ void AModelLighting::ClearLights()
 
 void AModelLighting::UpdateModels()
 {
-    ForEachModel(lbl_801958A0, LightModelCallback);
+    ForEachModel(g_pModelManager, LightModelCallback);
 }
 
 // Stand-ins for the constants of two functions stripped from the retail build.
@@ -119,7 +119,7 @@ static TSTRIPPED void AModelLighting_StrippedHalf(TFLOAT *a_pValues)
 
 void AModelLighting::LightInstance(AModelInstance *a_pObject)
 {
-    TFLOAT fBestSun = lbl_801984EC;
+    TFLOAT fBestSun = g_fMaxFloat;
     TVector4 vPos;
     TINT i = 0;
     a_pObject->Unk7F05BF24Out(vPos);
@@ -220,9 +220,9 @@ void TUnk7F053E80::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT
         fBlend = (m_fUnk10 - a_fDistance) / fRange;
     }
     TFLOAT fInvBlend = 1.0f - fBlend;
-    a_ruRed = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[0]);
-    a_ruGreen = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[1]);
-    a_ruBlue = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[2]);
+    a_ruRed = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucSource0[0]);
+    a_ruGreen = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucSource0[1]);
+    a_ruBlue = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucSource0[2]);
 }
 
 void TUnk7F053E80::BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
@@ -231,13 +231,13 @@ void TUnk7F053E80::BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8
     TFLOAT fBlend = 1.0f - (a_fUnk / m_fUnk10 - 0.5f) * 2.0f;
     TMath::Clip(fBlend, 0.0f, 1.0f);
     TFLOAT fInvBlend = 1.0f - fBlend;
-    a_ruc0 = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[0]);
-    a_ruc1 = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[1]);
-    a_ruc2 = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[2]);
+    a_ruc0 = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucDest0[0]);
+    a_ruc1 = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucDest0[1]);
+    a_ruc2 = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucDest0[2]);
 
     TVector4 vDir = m_vec00 - a_rVec;
     vDir /= a_fUnk;
-    TVector4 vSun = lbl_80195864->m_vNormal;
+    TVector4 vSun = g_pLightingData->m_vNormal;
     vSun.Normalise();
     a_rOut = vDir * fBlend + vSun * (1.0f - fBlend);
     a_rOut.Normalise();

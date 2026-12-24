@@ -73,7 +73,7 @@ void AMainMenuDialogState::OnInsertion()
 
     const TFLOAT fOffset = 0.0f;
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pPanel = new T2GUIRectangle();
     m_pPanel->Create(fWidth, fHeight);

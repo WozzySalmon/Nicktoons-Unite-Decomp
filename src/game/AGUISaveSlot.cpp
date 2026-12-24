@@ -59,7 +59,7 @@
 
 // ---- AGUIMenu: the front-end menu ----
 
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
 AGUISaveSlot::AGUISaveSlot()
     : m_pUnk64(TNULL), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL), m_pUnk74(TNULL), m_pUnk78(TNULL),
@@ -280,7 +280,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk9C->m_iColour = 0;
     m_pUnk9C->m_uiFlags |= 1;
 
-    m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)g_apszFrameStyle);
     m_pFrame->m_fBorderScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk84;
     TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_pFrame->SetColourB(Unk7F211480Colour(pColours->m_afSaveSlotGlow[0], pColours->m_afSaveSlotGlow[1], pColours->m_afSaveSlotGlow[2], 1.0f));

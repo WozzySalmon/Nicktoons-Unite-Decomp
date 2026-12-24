@@ -10,7 +10,7 @@
 #include "toshi/T2GlobalAllocator.h"
 
 // The global allocator object, in toshi/TMemory.cpp.
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The vector of block pointers inside a block stack (0x14 bytes). Its
 // destructor is not virtual and is inline in every function that destroys a
@@ -61,7 +61,7 @@ public:
 // it (code in game/AAIJumpTrajectory.cpp).
 class ALevelArea : public TBoundingBox {
 public:
-    ALevelArea() : m_oNames(&lbl_80197624, 0x40, 0xC) {}
+    ALevelArea() : m_oNames(&g_oGlobalAllocator, 0x40, 0xC) {}
 
     void Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
               TINT a_iNumNames);

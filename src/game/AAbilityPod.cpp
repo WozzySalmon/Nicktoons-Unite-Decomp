@@ -34,7 +34,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TINT GetWeaponByName(const char *a_szName) __asm__("GetWeaponByName__FPCc");
 extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
@@ -214,7 +214,7 @@ void AAbilityPod::CreateModels()
 void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
 {
     ANamedAnimationSet *pSet = a_pAnim->m_oAnimations.GetNamedAnimationSet();
-    ANamedAnimation *pAnimation = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimation *pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = 1.0f;
@@ -357,7 +357,7 @@ void AAbilityPod::PostCreate()
     TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
     TMatrix44 m;
     m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, m);
-    m.RotateX(-lbl_801984CC);
+    m.RotateX(-g_fHalfPi);
     m_pModel1C4->SetMatrix(m);
     m_pModel1C8->SetMatrix(m);
     AWorldPropAnimated::PostCreate();
@@ -368,7 +368,7 @@ void AAbilityPod::PreRenderUpdate()
     m_pModel1C8->UpdateBillboard();
     TMatrix44 m;
     m_pModel1C8->GetMatrix(m);
-    m.RotateY(-lbl_801984CC);
+    m.RotateY(-g_fHalfPi);
     m_pModel1C8->SetMatrix(m);
     AWorldPropAnimated::PreRenderUpdate();
 }
@@ -385,7 +385,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
         TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
         TMatrix44 mBone;
         m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
-        mBone.RotateX(-lbl_801984CC);
+        mBone.RotateX(-g_fHalfPi);
         m_pModel1C4->SetMatrix(mBone);
 
         TVector4 vDiff = mBone.GetTranslation();

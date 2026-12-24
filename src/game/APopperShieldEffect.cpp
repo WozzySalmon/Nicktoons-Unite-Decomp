@@ -11,7 +11,7 @@
 
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
-extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
@@ -37,7 +37,7 @@ void APopperShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, 
     m_vBurstDirection.Normalise();
     m_vBurstDirection.w = 1.0f;
     m_fStarTime = 0.0f;
-    void *pEffect = lbl_80195DF0->StartEffect(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
+    void *pEffect = g_pParticleManager->StartEffect(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
                                               TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
         m_pStarEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);

@@ -12,7 +12,7 @@
 #include "toshi/PPropertyReader.h"
 
 // The particle manager's particle limit (game/AParticleManager.cpp sets it).
-extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
+extern TINT g_iMaxParticlesPerEmitter __asm__("g_iMaxParticlesPerEmitter");
 
 // Property names (game/APooledStrings.cpp).
 extern TPString8 g_strName; // "Name"
@@ -115,7 +115,7 @@ void AParticleSystemGeneric::Init(AParticleSystemCreateData *a_pData)
         m_pEmitter = &m_oMeshEmitter;
 
     m_oEmitterData.Reset();
-    TINT iLimit = lbl_80195DFC; // the particles each emitter may use
+    TINT iLimit = g_iMaxParticlesPerEmitter; // the particles each emitter may use
     AParticleEmitter *pEmitter = m_pEmitter;
     pEmitter->m_pData = &m_oEmitterData;
     pEmitter->m_pData->m_iLimit = iLimit / pEmitter->GetEmitterType();

@@ -198,7 +198,7 @@ class AGUIMenuToggle;
 
 // An on/off option screen (0x30 bytes, game/AUnlockOptionScreen.cpp): texts 0x104
 // (0x106 and 0x105 for its two values) and 0x167 (leave). The value is
-// lbl_80195920, which the playable characters read to pick their model.
+// g_iUseCutsceneModels, which the playable characters read to pick their model.
 class AUnlockOptionScreen : public AMainMenuScreen {
 public:
     AUnlockOptionScreen(AFrontEndMainMenuState *a_pState);

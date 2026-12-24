@@ -13,11 +13,11 @@
 extern TPString8 g_strName __asm__("g_strName");
 extern TPString8 g_strPooledNamedAnimation;
 extern TPString8 g_strNull;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 static inline T2Allocator *DefaultAllocator()
 {
-    T2Allocator *pAllocator = &lbl_80197624;
+    T2Allocator *pAllocator = &g_oGlobalAllocator;
     return pAllocator;
 }
 

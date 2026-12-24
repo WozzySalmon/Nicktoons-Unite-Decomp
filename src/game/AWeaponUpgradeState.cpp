@@ -68,15 +68,15 @@ void AWeaponUpgradeState::OnInsertion()
     AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
 
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pMetalBackground = new T2GUIPolygon();
     m_pMetalBackground->CreateMetalBackground();
-    lbl_80196140->m_pRootElement->AddChildHead(m_pMetalBackground);
+    g_pT2GUI->m_pRootElement->AddChildHead(m_pMetalBackground);
 
     m_pUnk5C = new T2GUIPolygon();
     m_pUnk5C->CreateMetalOverlay(&m_fUpgradeMeter);
-    lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pMetalBackground);
+    g_pT2GUI->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pMetalBackground);
 
     m_pPanel = new TUnk7F1D06E4(this);
 
@@ -295,7 +295,7 @@ TBOOL AWeaponUpgradeState::ProcessCommand(TINT a_iCommand, const TInputInterface
 
 void T2GUIPolygon::CreateMetalBackground()
 {
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
@@ -322,7 +322,7 @@ void T2GUIPolygon::CreateMetalBackground()
 void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
 {
     T2GUITextureSection *pEntry;
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 

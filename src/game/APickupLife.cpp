@@ -98,7 +98,7 @@ void APickupLife::CreateModel(const TString8 &a_rName)
 void APickupLife::CreateAnimations()
 {
     ANamedAnimationSet *pAnim = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
-    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pAnimation->Create(&g_strUnk80196E60, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);

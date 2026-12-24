@@ -29,7 +29,7 @@ const TCHAR *lbl_8019607C = "#MB_uID";
 template <> TMemory *TSingleton<TMemory>::ms_pSingleton = TNULL;
 TMutex *TMemory::ms_pGlobalMutex = TNULL;
 
-T2GlobalAllocator lbl_80197624;
+T2GlobalAllocator g_oGlobalAllocator;
 
 TMemory::TMemory()
 {

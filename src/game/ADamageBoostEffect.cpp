@@ -14,13 +14,13 @@
 // argument; the code here passes 0 and the address of a model reference.
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 ADamageBoostEffect::ADamageBoostEffect()
     : m_oSwing(1.0f, 0.05f, 30.0f)
 {
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     {
         TString8 oName("DamageBoost", TNULL);
         m_pGlowModel = pManager->CreateInstance(oName);
@@ -39,13 +39,13 @@ ADamageBoostEffect::~ADamageBoostEffect()
         if (m_apModels[i]) {
             AModelInstance *pModel = m_apModels[i].Get();
             m_apModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel.Get();
         m_pGlowModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -53,11 +53,11 @@ void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rNam
 {
     m_fTurnSpeed = a_fUnk1;
     m_fUnk6C = a_fUnk2;
-    m_apModels[0] = lbl_801958A0->CreateInstance(a_rName1);
+    m_apModels[0] = g_pModelManager->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
         m_apModels[1] = (AModelInstance *)TNULL;
     else
-        m_apModels[1] = lbl_801958A0->CreateInstance(a_rName2);
+        m_apModels[1] = g_pModelManager->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_apModels[i])) {
@@ -70,7 +70,7 @@ void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rNam
         }
     }
 
-    m_oMatrix.RotateY2(-a_fUnk3 * lbl_801984D0);
+    m_oMatrix.RotateY2(-a_fUnk3 * g_fTwoPi);
     if (a_fUnk3 <= 0.5f) {
         TFLOAT fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
         m_oMatrix.RotateX2(fValue);

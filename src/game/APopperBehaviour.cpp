@@ -9,7 +9,7 @@
 #include "game/AEnemy.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195B70.h"
+#include "game/APopperData.h"
 
 TClass *APopperBehaviour::GetClass() const { return &ms_oClass; }
 TObject *APopperBehaviour::CreateTObject() { return new APopperBehaviour(); }
@@ -59,7 +59,7 @@ void APopperBehaviour::SelectSchedule()
         if (vForward.GetAngleBetweenVector(vDir) > 0.785f) {
             iSchedule = 0x6C;
         } else {
-            TUnk80195B70 *pTable = TUnk80195B70::ms_pSingleton;
+            APopperData *pTable = APopperData::ms_pSingleton;
             if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
                 iSchedule = 0x6E;
                 m_fCountdown = pTable->m_pUnk0->m_fUnk24;
@@ -113,5 +113,5 @@ TClass APopperBehaviour::ms_oClass("APopperBehaviour", &AEnemyBehaviour::ms_oCla
 // Inline: emitted after the static initialiser.
 inline TFLOAT APopperBehaviour::GetSightRange()
 {
-    return TUnk80195B70::ms_pSingleton->m_pUnk4->m_fUnk0;
+    return APopperData::ms_pSingleton->m_pUnk4->m_fUnk0;
 }

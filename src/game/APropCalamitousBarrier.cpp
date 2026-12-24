@@ -18,9 +18,9 @@
 
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TDEFINE_CLASS(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
 
@@ -37,7 +37,7 @@ APropCalamitousBarrier::~APropCalamitousBarrier()
         if (m_aModels19C[i]) {
             AModelInstance *pModel = m_aModels19C[i].Get();
             m_aModels19C[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }
@@ -71,7 +71,7 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
         oFormat.Format("Model%d", i + 2);
         if (a_pProperties->GetString(oName, oFormat) && oName.GetString8().Length() > 0 &&
             m_aModels19C[i] == TNULL) {
-            m_aModels19C[i] = lbl_801958A0->CreateInstance(oName.GetString8());
+            m_aModels19C[i] = g_pModelManager->CreateInstance(oName.GetString8());
             m_aModels19C[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aModels19C[i]->SetBlendModeAlpha();
             m_aModels19C[i]->SetVisible(1);
@@ -137,7 +137,7 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
 
     if (m_ucEntityBits & 0x10) {
         m_fCycleTime += a_fDeltaTime;
-        TFLOAT fAlpha = Unk7F312518(m_fCycleTime * lbl_801984D0 * m_fFadeCycleTime) + 1.0f;
+        TFLOAT fAlpha = Unk7F312518(m_fCycleTime * g_fTwoPi * m_fFadeCycleTime) + 1.0f;
         fAlpha *= 0.5f;
         fAlpha = fAlpha * (m_fAlphaRangeMax - m_fAlphaRangeMin) + m_fAlphaRangeMin;
         if (fAlpha > fMaxAlpha)

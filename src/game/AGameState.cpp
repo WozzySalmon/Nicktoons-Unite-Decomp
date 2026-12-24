@@ -231,7 +231,7 @@ void AGameState::OnInsertion()
 
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pRectangle = new AGUIPicture();
     m_pRectangle->SetSize(fWidth, fHeight);

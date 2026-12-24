@@ -27,11 +27,11 @@
 #include "game/AActorComponent.h"
 #include "game/ACamera.h"
 
-extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
 extern TPString8 g_strTimmy __asm__("g_strTimmy");
 extern TPString8 g_strTimmycs __asm__("g_strTimmycs");
-extern const TFLOAT lbl_801984C8; // pi
-extern const TFLOAT lbl_801984CC; // pi / 2
+extern const TFLOAT g_fPi; // pi
+extern const TFLOAT g_fHalfPi; // pi / 2
 extern TPString8 g_strTimmyHealBox __asm__("g_strTimmyHealBox");
 extern TPString8 g_strDustRing __asm__("g_strDustRing");
 extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
@@ -95,7 +95,7 @@ extern TPString8Static g_strRunSS;
 TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
 
 ATimmy::ATimmy()
-    : APlayerEntity(1, lbl_80195920 ? g_strTimmycs : g_strTimmy)
+    : APlayerEntity(1, g_iUseCutsceneModels ? g_strTimmycs : g_strTimmy)
     , m_iUnk540(0)
     , m_iHandBone(-1)
     , m_iForearmBone(-1)
@@ -859,8 +859,8 @@ void ATimmy::UpdateAttachments()
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->GetBoneMatrix(m_iBone590, oMatrix);
         }
-        oMatrix.RotateX2(-lbl_801984CC);
-        oMatrix.RotateY2(lbl_801984C8);
+        oMatrix.RotateX2(-g_fHalfPi);
+        oMatrix.RotateY2(g_fPi);
         m_aModel598[m_iShownModel]->SetMatrix(oMatrix);
     }
     APlayerEntity::UpdateAttachments();

@@ -11,7 +11,7 @@ class ANTWorldEntity;
 class AAIMoveProbe;
 
 // cos 50 degrees (0.6427876), and a tuning value (0.05) in .sdata.
-extern const TFLOAT g_fUnk801981D0 __asm__("lbl_801981D0");
+extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
 extern TFLOAT g_fUnk80195A9C __asm__("lbl_80195A9C");
 
 // The motor component at AActor::m_pMotor, and the component the owner's
@@ -177,7 +177,7 @@ inline TBOOL AGndMotorComponent::IsOnGround()
 {
     TBOOL bResult = TFALSE;
     if (m_iGroundState > 0)
-        bResult = m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C;
+        bResult = m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C;
     return bResult;
 }
 inline TBOOL AGndMotorComponent::IsOnTerrain() { return m_iGroundState == 1; }

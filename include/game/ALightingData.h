@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
-// The object whose pointer is at lbl_80195864 (its unit is not decompiled
+// The object whose pointer is at g_pLightingData (its unit is not decompiled
 // yet). The viewfinder reads a normal and two packed RGB triples from it.
 class ALightingData {
 public:

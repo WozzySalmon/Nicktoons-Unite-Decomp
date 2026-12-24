@@ -10,8 +10,8 @@
 #include "game/ACollisionObject.h"
 
 extern TMatrix44 lbl_80126A10;
-extern const TFLOAT lbl_801984C8;
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
 
 // The objects of this unit have no constructors in Toshi decomps, so they
 // are named after the functions that make or use them.
@@ -56,7 +56,7 @@ public:
     TUnk7F05F25C *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
     void DestroyInstance(TUnk7F05F25C *a_pObject) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
-    static AModelManagerView *ms_pSingleton __asm__("lbl_801958A0");
+    static AModelManagerView *ms_pSingleton __asm__("g_pModelManager");
 };
 
 // An entry of the collision set: one collision mesh of a model.

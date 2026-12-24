@@ -10,7 +10,7 @@
 #include "game/ASanyEscortSchedule.h"
 
 // Tables in other units.
-extern AAIScheduleTable<12> lbl_8012CD70 __asm__("lbl_8012CD70");
+extern AAIScheduleTable<12> g_oDefaultSchedules __asm__("g_oDefaultSchedules");
 extern AAIScheduleTable<1> g_oUnk80127AB4;
 extern const AAITask lbl_80197D70[1] __asm__("lbl_80197D70");
 extern const TINT lbl_80197D68[2] __asm__("lbl_80197D68");
@@ -48,9 +48,9 @@ void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x77:
-        return lbl_8012CD70.Get(3);
+        return g_oDefaultSchedules.Get(3);
     case 0x78:
-        return lbl_8012CD70.Get(1);
+        return g_oDefaultSchedules.Get(1);
     }
 
     TBOOL bInRange = 0;

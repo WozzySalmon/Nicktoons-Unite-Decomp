@@ -16,7 +16,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 extern TPString8 g_strAnimDefault __asm__("g_strAnimDefault");
 
 AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
@@ -54,7 +54,7 @@ void AModelMarker::CreateModel(TPString8 a_oName)
 void AModelMarker::CreateAnimation()
 {
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
-    m_pUnk38 = new ANamedAnimation(&lbl_80197624);
+    m_pUnk38 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk38->Create(&g_strAnimDefault, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);

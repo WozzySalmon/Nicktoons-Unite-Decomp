@@ -16,7 +16,7 @@
 #include "game/APlayerEntity.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // TTRUE if the owner's state a_iState is a moving one (in
 // game/Unk7F074AB4.cpp).
@@ -56,7 +56,7 @@ TDEFINE_CLASS_NORUNTIME(AAISchedulePure, ANTEntityComponent, 0x10000, 1);
 TBOOL g_bUnk80195D04 __asm__("lbl_80195D04") = TFALSE;
 
 AAISchedule::AAISchedule()
-    : m_pManager(TNULL), m_iRunning(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL), m_oCustomInterrupts(&lbl_80197624)
+    : m_pManager(TNULL), m_iRunning(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL), m_oCustomInterrupts(&g_oGlobalAllocator)
 {
     m_pManager = new AAIScheduleManager();
 }
@@ -385,7 +385,7 @@ TINT AAISchedule::GetMoveState()
 
 void *AAISchedule::GetScheduleData(TINT a_iUnk)
 {
-    return lbl_8012CD70.Get(a_iUnk);
+    return g_oDefaultSchedules.Get(a_iUnk);
 }
 
 template <> InterruptTree::T2RedBlackTree(T2Allocator *a_pAllocator) : T2GenericRedBlackTree(a_pAllocator)

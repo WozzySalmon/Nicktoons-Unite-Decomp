@@ -59,7 +59,7 @@ public:
     TUINT8 m_aUnk00[0x50];
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
 
-    static ARenderer *ms_pSingleton __asm__("lbl_80195858");
+    static ARenderer *ms_pSingleton __asm__("g_pRenderer");
 };
 
 // The input map manager (AApplication.cpp's AInputMapManagerView).
@@ -235,7 +235,7 @@ void AFrontEndPreLevelMovieState::OnActivate()
 
     AddChildState(new AQuestionDialogState(0x125, &m_iAnswer, 2, 0));
 
-    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 

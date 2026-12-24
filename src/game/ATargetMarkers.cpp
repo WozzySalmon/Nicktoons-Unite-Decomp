@@ -17,7 +17,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // A 0.0f comes first in the original's constants, and no code reads it: a
 // constant of a function the linker removed (TSTRIPPED,
@@ -29,7 +29,7 @@ static TSTRIPPED TFLOAT Unk7F08861C_StrippedConstant()
 }
 
 ATargetMarkers::ATargetMarkers(ANTWorldEntity *a_pOwner)
-    : m_pOwner(a_pOwner), m_oTargets(&lbl_80197624, 5, 1), m_iUnk34(0)
+    : m_pOwner(a_pOwner), m_oTargets(&g_oGlobalAllocator, 5, 1), m_iUnk34(0)
 {
 }
 

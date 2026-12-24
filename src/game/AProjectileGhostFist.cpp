@@ -10,9 +10,9 @@
 // The two 4-byte objects the effect creators take as TPString8 names.
 extern TPString8 g_strGhostfistStartrail __asm__("g_strGhostfistStartrail");
 extern TPString8 g_strGhostfistStartrailcharged __asm__("g_strGhostfistStartrailcharged");
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 TDEFINE_CLASS(AProjectileGhostFist, AProjectile, 0x10000, 16);
 
@@ -27,7 +27,7 @@ AProjectileGhostFist::AProjectileGhostFist()
     , m_pRibbonEffect(TNULL)
     , m_pEffect(TNULL)
     , m_iUnkD8(0)
-    , m_fUnkE4(lbl_801984D0)
+    , m_fUnkE4(g_fTwoPi)
 {
 }
 
@@ -84,9 +84,9 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
         m_mtx60 = TMatrix44::IDENTITY;
         m_mtx60.LookAtDirection(oDir, TVector4::VEC_POSY);
 
-        m_fSpiralAngle = m_fUnkDC = lbl_801984C8 * 0.25f;
-        m_fUnkE0 = lbl_801984C8 * 1.75f;
-        m_fUnkE4 = lbl_801984D0;
+        m_fSpiralAngle = m_fUnkDC = g_fPi * 0.25f;
+        m_fUnkE0 = g_fPi * 1.75f;
+        m_fUnkE4 = g_fTwoPi;
     }
     AParticleSystemGeneric *pSystem;
     if (a_iUnk2 == 0)
@@ -133,7 +133,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
     m_pRibbonEffect->m_vUnk10 = oPos;
     ((AParticle *)m_pEffect->m_pData->m_pSystem)->m_vVelocity = oPos;
 
-    TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
+    TFLOAT fStep = g_fPi * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fTime * 2.5f + m_fUnkDC;
     TINT iMax = (TINT)((fEnd - m_fSpiralAngle) / (fStep * 6.0f)) + 1;
     TINT iStep = 0;
@@ -151,7 +151,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             TQuaternion oQuat;
             TVector4 vUnused2;
             m_mtx60.GetBasisVector4(BASISVECTOR_UP, vAxis);
-            oQuat = lbl_8012EEC0;
+            oQuat = g_oIdentityQuat;
             TFLOAT fAngle = m_fSpiralAngle;
             if (m_iUnkD8 == 1)
                 oQuat.RotateAroundAxis(vAxis, -fAngle);

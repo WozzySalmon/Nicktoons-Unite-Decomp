@@ -26,7 +26,7 @@ TPString8Static s_strCollisionPathonly("collision_pathonly");
 TPString8Static s_strCollisionCameraonly("collision_cameraonly");
 TPString8Static s_strCollisionNoocclude("collision_noocclude");
 
-// The collision query object the game keeps in lbl_80195910 (0x24c bytes).
+// The collision query object the game keeps in g_pCollisionQuery (0x24c bytes).
 // Its members are classes of the collision library that are still the
 // original's code, so they are raw storage here and their constructors and
 // destructors are called by address.
@@ -142,7 +142,7 @@ struct TUnk80195910Collider {
     TUINT GetContactStatus() const { return m_uiFlags & 4; }
     // As in OPCODE, through the Container's own accessors: with the field
     // read directly, CSE reuses the count test's load for the list's test,
-    // where the original reloads lbl_80195910.
+    // where the original reloads g_pCollisionQuery.
     TINT GetNbTouchedPrimitives() const { return m_pTouched ? m_pTouched->GetNbEntries() : 0; }
     const TINT *GetTouchedPrimitives() const { return m_pTouched ? m_pTouched->GetEntries() : TNULL; }
 
@@ -291,10 +291,10 @@ public:
     TINT m_iUnk8C;                  // 0x8C
 };
 
-extern ACollisionQuery *lbl_80195910 __asm__("lbl_80195910");
+extern ACollisionQuery *g_pCollisionQuery __asm__("g_pCollisionQuery");
 
 // FLT_MAX (in .sdata2).
-extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 // A reference count whose reader adds one (called by the section loops).
 struct TUnk7F064A34 {
@@ -524,7 +524,7 @@ struct TUnk7F063950Hits {
     ACollisionHitRecord m_aHits[0x100];
 };
 
-// How ACollisionModel::CollideRay sees the collision query object in lbl_80195910: the ray
+// How ACollisionModel::CollideRay sees the collision query object in g_pCollisionQuery: the ray
 // it fills in, the result flags and the list of triangle hits.
 struct ACollisionQueryHit {
     TINT m_iUnk0;       // the triangle
@@ -568,7 +568,7 @@ void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscale
 
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
-extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // A triangle of a collision mesh as the ray test sees it: three vertices
 // at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
@@ -647,14 +647,14 @@ ACollisionModel::~ACollisionModel()
 
 void CreateStaticCache()
 {
-    lbl_80195910 = new ACollisionQuery();
+    g_pCollisionQuery = new ACollisionQuery();
 }
 
 void DestroyStaticCache()
 {
-    if (lbl_80195910 != TNULL)
-        delete lbl_80195910;
-    lbl_80195910 = TNULL;
+    if (g_pCollisionQuery != TNULL)
+        delete g_pCollisionQuery;
+    g_pCollisionQuery = TNULL;
 }
 
 TBOOL ACollisionModel::Create(TINT a_iIndex, TModel *a_pModel)
@@ -755,24 +755,24 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
     aRay[3] = a_pDirection->x;
     aRay[4] = a_pDirection->y;
     aRay[5] = a_pDirection->z;
-    ACollisionQueryData *pQuery = (ACollisionQueryData *)lbl_80195910;
+    ACollisionQueryData *pQuery = (ACollisionQueryData *)g_pCollisionQuery;
     pQuery->m_iUnk88 = 0;
     pQuery->m_iUnk8C = 0;
     pQuery->m_fUnk84 = *a_pfDistance;
-    pQuery->m_pUnk5C = (TUINT8 *)lbl_80195910 + 0x90;
+    pQuery->m_pUnk5C = (TUINT8 *)g_pCollisionQuery + 0x90;
     bFound = TTRUE;
     TUnk7F251EE0 *pMesh = GetTree();
-    Unk7F2546E8(lbl_80195910, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
-    if (!(((ACollisionQueryData *)lbl_80195910)->m_iUnk0 & 4))
+    Unk7F2546E8(g_pCollisionQuery, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)g_pCollisionQuery + 0xA0));
+    if (!(((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk0 & 4))
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pGroupData = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        TINT iHits = ((ACollisionQueryData *)lbl_80195910)->m_iUnk94 >> 2;
+        TINT iHits = ((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk94 >> 2;
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
         TINT i;
         for (i = 0; i < iHits; i++) {
-            ACollisionQueryHit *pHit = &((ACollisionQueryData *)lbl_80195910)->m_pUnk98[i];
+            ACollisionQueryHit *pHit = &((ACollisionQueryData *)g_pCollisionQuery)->m_pUnk98[i];
             TFLOAT fHit = pHit->m_fUnk4;
             if (fHit < fBest) {
                 TINT iFace = pHit->m_iUnk0;
@@ -799,7 +799,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
         }
         if (a_pHits) {
             for (i = 0; i < iHits; i++) {
-                ACollisionQueryHit *pHit = &((ACollisionQueryData *)lbl_80195910)->m_pUnk98[i];
+                ACollisionQueryHit *pHit = &((ACollisionQueryData *)g_pCollisionQuery)->m_pUnk98[i];
                 TFLOAT fHit = pHit->m_fUnk4;
                 TINT iGroup = pGroupData->GetGroupForTriangleImp(pHit->m_iUnk0);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
@@ -849,23 +849,23 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
     aRay[3] = a_pDirection->x;
     aRay[4] = a_pDirection->y;
     aRay[5] = a_pDirection->z;
-    ACollisionQueryData *pQuery = (ACollisionQueryData *)lbl_80195910;
+    ACollisionQueryData *pQuery = (ACollisionQueryData *)g_pCollisionQuery;
     pQuery->m_iUnk88 = 1;
     pQuery->m_iUnk8C = 0;
     pQuery->m_fUnk84 = *a_pfDistance;
-    pQuery->m_pUnk5C = (TUINT8 *)lbl_80195910 + 0x90;
+    pQuery->m_pUnk5C = (TUINT8 *)g_pCollisionQuery + 0x90;
     bFound = TTRUE;
     TUnk7F251EE0 *pMesh = GetTree();
-    Unk7F2546E8(lbl_80195910, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
-    if (!(((ACollisionQueryData *)lbl_80195910)->m_iUnk0 & 4))
+    Unk7F2546E8(g_pCollisionQuery, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)g_pCollisionQuery + 0xA0));
+    if (!(((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk0 & 4))
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pGroupData = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        TINT iHits = ((ACollisionQueryData *)lbl_80195910)->m_iUnk94 >> 2;
+        TINT iHits = ((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk94 >> 2;
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
         for (TINT k = 0; k < iHits; k++) {
-            ACollisionQueryHit *pHit = &((ACollisionQueryData *)lbl_80195910)->m_pUnk98[k];
+            ACollisionQueryHit *pHit = &((ACollisionQueryData *)g_pCollisionQuery)->m_pUnk98[k];
             TFLOAT fHit = pHit->m_fUnk4;
             if (fHit < fBest) {
                 TINT iFace = pHit->m_iUnk0;
@@ -914,15 +914,15 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
     oSphere.m_aCentre[1] = vCentre.y;
     oSphere.m_aCentre[2] = vCentre.z;
     oSphere.m_fRadius = a_pSphere->w;
-    lbl_80195910->m_oUnkA4.m_uiFlags &= ~0x13;
+    g_pCollisionQuery->m_oUnkA4.m_uiFlags &= ~0x13;
     TUnk7F251EE0 *pModel = GetTree();
-    lbl_80195910->m_oUnkA4.Collide(&lbl_80195910->m_oUnkE8, oSphere, pModel, TNULL, TNULL);
-    if (!lbl_80195910->m_oUnkA4.GetContactStatus())
+    g_pCollisionQuery->m_oUnkA4.Collide(&g_pCollisionQuery->m_oUnkE8, oSphere, pModel, TNULL, TNULL);
+    if (!g_pCollisionQuery->m_oUnkA4.GetContactStatus())
         return TFALSE;
 
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    TINT iCount = lbl_80195910->m_oUnkA4.GetNbTouchedPrimitives();
-    const TINT *pFaces = lbl_80195910->m_oUnkA4.GetTouchedPrimitives();
+    TINT iCount = g_pCollisionQuery->m_oUnkA4.GetNbTouchedPrimitives();
+    const TINT *pFaces = g_pCollisionQuery->m_oUnkA4.GetTouchedPrimitives();
     if (iCount > 100)
         iCount = 100;
 
@@ -1001,17 +1001,17 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    ((TUnk80195910Box *)lbl_80195910)->m_iUnk110 &= ~3;
+    ((TUnk80195910Box *)g_pCollisionQuery)->m_iUnk110 &= ~3;
     TUnk80195910BoxData oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
     TUnk7F251EE0 *pMesh = GetTree();
-    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
-    AABBColliderView *pBox = &lbl_80195910->m_oUnk110;
+    Unk7F2468BC(&g_pCollisionQuery->m_oUnk110, &g_pCollisionQuery->m_oUnk198, &oData, pMesh);
+    AABBColliderView *pBox = &g_pCollisionQuery->m_oUnk110;
     if (!pBox->GetContactStatus())
         return;
     TINT iCount = pBox->GetNbTouchedPrimitives();
-    const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+    const TINT *pFaces = g_pCollisionQuery->m_oUnk110.GetTouchedPrimitives();
     // DEADLOCAL: 32 bytes of the original's frame that no instruction
     // touches; the function matches only with an unused local here. Its type
     // and name are guesses.
@@ -1056,17 +1056,17 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oUnk110.m_uiFlags &= ~3;
     TUnk80195910BoxData oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
     TUnk7F251EE0 *pMesh = GetTree();
-    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
-    AABBColliderView *pBox = &lbl_80195910->m_oUnk110;
+    Unk7F2468BC(&g_pCollisionQuery->m_oUnk110, &g_pCollisionQuery->m_oUnk198, &oData, pMesh);
+    AABBColliderView *pBox = &g_pCollisionQuery->m_oUnk110;
     if (pBox->GetContactStatus()) {
         TINT iHits = 0;
         TINT iCount = pBox->GetNbTouchedPrimitives();
-        const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+        const TINT *pFaces = g_pCollisionQuery->m_oUnk110.GetTouchedPrimitives();
         TVector4 vWorld;
         // DEADLOCAL: 16 bytes of the original's frame that no instruction
         // touches; the function matches only with an unused local here. Its
@@ -1133,7 +1133,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
     vExtents.Abs4();
 
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oUnk110.m_uiFlags &= ~3;
     const TVector4 &rcDirection = vDirection;
     const TVector4 &rcCentre = vCentre;
     const TVector4 &rcExtents = vExtents;
@@ -1149,13 +1149,13 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
     oBox.m_vCentre = vMiddle.AsVector3();
     oBox.m_vExtents = vSize.AsVector3();
     TUnk7F251EE0 *pModel = GetTree();
-    lbl_80195910->m_oUnk110.Collide(&lbl_80195910->m_oUnk198, oBox, pModel);
+    g_pCollisionQuery->m_oUnk110.Collide(&g_pCollisionQuery->m_oUnk198, oBox, pModel);
 
     TUnk7F065644Hits oHits;
-    if (lbl_80195910->m_oUnk110.GetContactStatus()) {
+    if (g_pCollisionQuery->m_oUnk110.GetContactStatus()) {
         TFLOAT fStep = -1.0f;
-        TINT iCount = lbl_80195910->m_oUnk110.GetNbTouchedPrimitives();
-        const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+        TINT iCount = g_pCollisionQuery->m_oUnk110.GetNbTouchedPrimitives();
+        const TINT *pFaces = g_pCollisionQuery->m_oUnk110.GetTouchedPrimitives();
         if (iCount > 100)
             iCount = 100;
 
@@ -1273,7 +1273,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
     TMatrix44::RotateVector(vDirection, oInverse, *a_pDirection);
 
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    lbl_80195910->m_oUnk1C8.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oUnk1C8.m_uiFlags &= ~3;
     TUnk80195910Capsule oCapsule;
     oCapsule.m_vStart = vStart.AsVector3();
     TVector4 vNormal = vStart + vDirection * *a_pfTime;
@@ -1282,16 +1282,16 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
     TVector4 vWorld;
     TVector4 vPlaneNormal;
     TUnk7F251EE0 *pModel = GetTree();
-    lbl_80195910->m_oUnk1C8.Collide(&lbl_80195910->m_oUnk218, oCapsule, pModel, TNULL, TNULL);
+    g_pCollisionQuery->m_oUnk1C8.Collide(&g_pCollisionQuery->m_oUnk218, oCapsule, pModel, TNULL, TNULL);
 
     const TVector4 &rcStart = vStart;
     const TVector4 &rcDirection = vDirection;
     TUnk7F066A50Hits oHits;
-    if (lbl_80195910->m_oUnk1C8.GetContactStatus()) {
+    if (g_pCollisionQuery->m_oUnk1C8.GetContactStatus()) {
         vNormal.Set(0.0f, 0.0f, 0.0f, 1.0f);
         TFLOAT fStep = -1.0f;
-        TINT iCount = lbl_80195910->m_oUnk1C8.GetNbTouchedPrimitives();
-        const TINT *pFaces = lbl_80195910->m_oUnk1C8.GetTouchedPrimitives();
+        TINT iCount = g_pCollisionQuery->m_oUnk1C8.GetNbTouchedPrimitives();
+        const TINT *pFaces = g_pCollisionQuery->m_oUnk1C8.GetTouchedPrimitives();
         if (iCount > 100)
             iCount = 100;
 

@@ -69,7 +69,7 @@ void AQuestionDialogState::OnInsertion()
     Unk7F014A7C();
 
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pSelf = this;
 

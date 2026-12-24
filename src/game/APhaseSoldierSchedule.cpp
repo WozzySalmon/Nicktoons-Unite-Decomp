@@ -11,7 +11,7 @@
 #include "game/AAIScheduleManager.h"
 #include "game/TUnk7F0EDF34.h"
 #include "game/APhaseSoldierBehaviour.h"
-#include "game/TUnk80195B64.h"
+#include "game/APhaseSoldierData.h"
 #include "toshi/TVector4.h"
 
 // Globals built by other units.
@@ -130,7 +130,7 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x68: {
         APhaseSoldierBehaviour *pUnk = GetSoldierBehaviour();
-        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iUnk130 <= g_pUnk80195B64->m_pUnk4->m_iUnk0) {
+        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iUnk130 <= g_pPhaseSoldierData->m_pUnk4->m_iUnk0) {
             OnTaskFailed(0x68);
             return;
         }

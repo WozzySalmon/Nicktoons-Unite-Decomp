@@ -16,8 +16,8 @@
 #include "game/ANTCharEntity.h"
 #include "game/AModelManager.h"
 
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern TPString8 g_strDropglowMegahealth;
 extern TPString8 g_strMegahealthPickupGround;
@@ -129,14 +129,14 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
             TMatrix44 oMatrix = TMatrix44::IDENTITY;
             if (m_aoModels[0]) {
                 oMatrix.RotateY(m_fTime);
-                oMatrix.RotateZ(lbl_801984C8 * 0.16666667f);
+                oMatrix.RotateZ(g_fPi * 0.16666667f);
                 oMatrix.RotateY(m_fTime * 5.0f);
                 m_aoModels[0]->SetMatrix(oMatrix);
             }
             if (m_aoModels[1]) {
                 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.RotateY(-m_fTime);
-                oMatrix.RotateZ(-lbl_801984C8 * 0.16666667f);
+                oMatrix.RotateZ(-g_fPi * 0.16666667f);
                 oMatrix.RotateY(m_fTime * 5.0f);
                 m_aoModels[1]->SetMatrix(oMatrix);
             }
@@ -174,10 +174,10 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
                 Stop();
         } else {
             if (m_fTime < 1.0f) {
-                TFLOAT fTarget = lbl_801984D0 * 3.0f * m_fTime;
-                TFLOAT fStep = lbl_801984D0 * 0.05f;
+                TFLOAT fTarget = g_fTwoPi * 3.0f * m_fTime;
+                TFLOAT fStep = g_fTwoPi * 0.05f;
                 TINT iCount = (TINT)((fTarget - m_fSpiralAngle) / fStep);
-                TFLOAT fScale = 1.0f / (18.0f * lbl_801984C8 * lbl_801984C8);
+                TFLOAT fScale = 1.0f / (18.0f * g_fPi * g_fPi);
                 for (TINT j = 0; j < iCount; j++) {
                     AParticle *pParticle1 = m_pEmitter->EmitOne();
                     AParticle *pParticle2 = m_pEmitter->EmitOne();

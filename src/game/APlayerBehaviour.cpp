@@ -51,9 +51,9 @@
 
 
 // FLT_MAX, in .sdata2 (another unit's constant).
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // 0x7FFFFFFF, in .sdata2 (another unit's constant, next to FLT_MAX).
-extern const TINT lbl_801984F8 __asm__("lbl_801984F8");
+extern const TINT g_iMaxInt __asm__("g_iMaxInt");
 
 // Functions of other units, named after their addresses.
 
@@ -88,7 +88,7 @@ TINT GetHitEffectKind(TINT a_iId) __asm__("GetHitEffectKind__Fi");
 TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("DotProduct3__C8TVector4RC8TVector4");
 
 // Globals read by this unit (sdata).
-extern TINT *lbl_80195A54 __asm__("lbl_80195A54");
+extern TINT *g_piPlayerAIParams __asm__("g_piPlayerAIParams");
 extern TINT lbl_80195CC0 __asm__("lbl_80195CC0");
 
 
@@ -129,7 +129,7 @@ TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
 TINT lbl_80195A70 = 100;
 TFLOAT lbl_80195A74 = 0.5f;
 TFLOAT lbl_80195A78 = 1.0f;
-ATeleportSearch *lbl_80195A7C __asm__("lbl_80195A7C") = TNULL;
+ATeleportSearch *g_pTeleportSearch __asm__("g_pTeleportSearch") = TNULL;
 TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
 TFLOAT lbl_80195A84 = 40.0f;
 TINT s_iAPlayerBehaviourMaxNodes = 20;
@@ -315,24 +315,24 @@ TINT APlayerBehaviour::GetHealChance()
 {
     TINT iValue = ((ANTCharEntity *)m_pOwner)->m_iHealth;
     if (iValue > 0x59)
-        return lbl_80195A54[0];
+        return g_piPlayerAIParams[0];
     if (iValue > 0x4F)
-        return lbl_80195A54[1];
+        return g_piPlayerAIParams[1];
     if (iValue > 0x45)
-        return lbl_80195A54[2];
+        return g_piPlayerAIParams[2];
     if (iValue > 0x3B)
-        return lbl_80195A54[3];
+        return g_piPlayerAIParams[3];
     if (iValue > 0x31)
-        return lbl_80195A54[4];
+        return g_piPlayerAIParams[4];
     if (iValue > 0x27)
-        return lbl_80195A54[5];
+        return g_piPlayerAIParams[5];
     if (iValue > 0x1D)
-        return lbl_80195A54[6];
+        return g_piPlayerAIParams[6];
     if (iValue > 0x13)
-        return lbl_80195A54[7];
+        return g_piPlayerAIParams[7];
     if (iValue > 9)
-        return lbl_80195A54[8];
-    return lbl_80195A54[9];
+        return g_piPlayerAIParams[8];
+    return g_piPlayerAIParams[9];
 }
 
 TBOOL APlayerBehaviour::ShouldSeekHealth()
@@ -642,7 +642,7 @@ TINT APlayerBehaviour::StartReturnSearch()
 TVector4 APlayerBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
 {
     APlayerEntity *pBest = TNULL;
-    TINT iBest = lbl_801984F8;
+    TINT iBest = g_iMaxInt;
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
@@ -697,14 +697,14 @@ void APlayerBehaviour::SetEnabled(TINT a_iUnk)
 
 ATeleportSearch::ATeleportSearch()
     : m_pClosestNode(TNULL), m_pUnkFB0(TNULL), m_pUnkFB4(TNULL), m_bSearching(0), m_bUnkFBC(0), m_pUnkFD0(TNULL),
-      m_fUnkFD4(lbl_801984EC)
+      m_fUnkFD4(g_fMaxFloat)
 {
 }
 
 ATeleportSearch::~ATeleportSearch()
 {
-    if (lbl_80195A7C == this)
-        lbl_80195A7C = TNULL;
+    if (g_pTeleportSearch == this)
+        g_pTeleportSearch = TNULL;
 }
 
 void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
@@ -720,7 +720,7 @@ void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes,
     }
     m_pUnkFB4 = a_pBehaviour;
     m_pUnkFB0 = a_pOwner;
-    m_fUnkFD4 = lbl_801984EC;
+    m_fUnkFD4 = g_fMaxFloat;
     m_pUnkFD0 = TNULL;
     m_bUnkFBC = 0;
     m_bSearching = 1;
@@ -730,14 +730,14 @@ void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes,
 void ATeleportSearch::EndSearch()
 {
     m_bSearching = 0;
-    if (lbl_80195A7C == this)
-        lbl_80195A7C = TNULL;
+    if (g_pTeleportSearch == this)
+        g_pTeleportSearch = TNULL;
 }
 TBOOL ATeleportSearch::UpdateSearch()
 {
-    if (lbl_80195A7C == TNULL)
-        lbl_80195A7C = this;
-    else if (this != lbl_80195A7C)
+    if (g_pTeleportSearch == TNULL)
+        g_pTeleportSearch = this;
+    else if (this != g_pTeleportSearch)
         return TFALSE;
     if (m_pClosestNode == TNULL) {
         m_bUnkFBC = 0;
@@ -748,7 +748,7 @@ TBOOL ATeleportSearch::UpdateSearch()
     AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);
+    T2DynamicVector<AAINode *> oPath(&g_oGlobalAllocator, 0x20, 0x20);
     TINT iStaleFlags = ((ANTWorldEntity *)m_pUnkFB4)->FindComponent<AAIPathFinder>()->m_iMoveMask;
     TVector4 vDir = ((ANTCharEntity *)m_pUnkFB0)->m_apTrails[0]->m_vLastStep;
     vDir.NormaliseXZ();

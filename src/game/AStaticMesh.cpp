@@ -62,7 +62,7 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 
 void DestroyInstance(AModelManager *a_pManager, TINT a_iKey) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
@@ -137,7 +137,7 @@ void AStaticMeshManager::ClearItems()
     for (it = pSingleton->m_oList328.Begin(), itEnd = pSingleton->m_oList328.End(); it != itEnd; it++) {
         AStaticMeshEntry *pEntry = pSingleton->FindEntry(it->m_iKey);
         if (--pEntry->m_sUsers == 0) {
-            DestroyInstance(lbl_801958A0, pEntry->m_iKey);
+            DestroyInstance(g_pModelManager, pEntry->m_iKey);
             pEntry->m_iKey = 0;
         }
         it->m_iKey = 0;

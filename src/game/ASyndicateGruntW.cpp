@@ -17,9 +17,9 @@ TDEFINE_CLASS(ASyndicateGruntW, ASyndicateGrunt, 0x10000, 16);
 ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
     : ASyndicateGrunt(1, a_iUnk)
 {
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
-    m_iHealth = m_iMaxHealth = g_pUnk80195B7C->m_pUnk0->m_iUnkC;
+    m_iHealth = m_iMaxHealth = g_pGruntData->m_pUnk0->m_iUnkC;
     {
         TString8 oName("gruntwhlmt", TNULL);
         m_pModel430 = pManager->CreateInstance(oName);
@@ -37,7 +37,7 @@ ASyndicateGruntW::~ASyndicateGruntW()
     if (m_pModel430) {
         AModelInstance *pModel = m_pModel430.Get();
         m_pModel430 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 

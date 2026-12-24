@@ -19,16 +19,16 @@
 
 // The steepest ground a character can stand on (cos 50 degrees), shared
 // with AAINetwork.
-extern const TFLOAT g_fProbeGroundCos __asm__("lbl_801981D0");
+extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
 // How far the probe boxes reach past the character's box.
-extern const TFLOAT g_fProbeSkin __asm__("lbl_801981D4");
+extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 // The square root of 2.
-extern const TFLOAT g_fSqrt2 __asm__("lbl_801984E0");
+extern const TFLOAT g_fSqrt2 __asm__("g_fSqrt2");
 
 // The collision cache the walk tests fill (ACollisionHitPool, made by
 // InitialiseClass).
 // Not static: AGameLoader calls it too.
-ACollisionHitPool *g_pCollisionCache __asm__("lbl_80195CD4") = TNULL;
+ACollisionHitPool *g_pCollisionCache __asm__("g_pCollisionCache") = TNULL;
 // How far below the start the walk test looks for the ground.
 static TFLOAT s_fGroundProbe __asm__("lbl_80195CD8") = 0.2f;
 // TTRUE: a clear walk's goal is lowered by the box's half height.
@@ -38,7 +38,7 @@ static TFLOAT s_fJumpTimeStep __asm__("lbl_80195CE0") = 0.05f;
 // A jump may land on the ground only in its last part.
 static TFLOAT s_fJumpLandTime __asm__("lbl_80195CE4") = 0.98f;
 // Toshi's FLT_EPSILON.
-extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // A polygon of a collision object as the cache keeps it (0x50 bytes): a
 // triangle, or a box (type 1) whose centre is at 0x10 and half extents at

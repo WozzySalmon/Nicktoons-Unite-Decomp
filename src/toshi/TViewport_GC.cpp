@@ -17,7 +17,7 @@ struct GXRenderModeObj {
     TUINT16 xfbHeight;   // 0x8
     TUINT8 m_aUnkA[0x36]; // 0xA
 };
-extern GXRenderModeObj lbl_800E8564 __asm__("lbl_800E8564");
+extern GXRenderModeObj g_oRenderMode __asm__("g_oRenderMode");
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (toshi/TRenderGCInterface.cpp).
@@ -61,7 +61,7 @@ void TViewport::BeginSKU()
     if (m_aUnk14 != TTRUE)
         return;
 
-    TFLOAT fScale = (TFLOAT)lbl_800E8564.efbHeight / (TFLOAT)lbl_800E8564.xfbHeight;
+    TFLOAT fScale = (TFLOAT)g_oRenderMode.efbHeight / (TFLOAT)g_oRenderMode.xfbHeight;
     TINT iX = (TINT)GetX();
     TINT iY = (TINT)GetY();
     TINT iWidth = (TINT)GetWidth();

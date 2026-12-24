@@ -30,7 +30,7 @@ static TGXMatrix s_aUnk800FE8D0[0x500];
 
 extern TINT lbl_80195820 __asm__("lbl_80195820");
 
-extern TUINT8 lbl_80195858[] __asm__("lbl_80195858");
+extern TUINT8 g_pRenderer[] __asm__("g_pRenderer");
 
 extern TFLOAT lbl_80195824 __asm__("lbl_80195824");
 

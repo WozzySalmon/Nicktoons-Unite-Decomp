@@ -15,7 +15,7 @@
 #include "game/ATimmy.h"
 #include "game/APropValve.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pooled animation name. Its definition is after TDEFINE_CLASS so GCC
 // writes the class name before it in .rodata and in .bss.
@@ -77,7 +77,7 @@ void APropValve::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pValveAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pValveAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     if (m_pValveAnimation->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {

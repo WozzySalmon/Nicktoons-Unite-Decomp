@@ -85,7 +85,7 @@ public:
     static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
 // The renderer's slots as the update uses them (slot 5 takes the frame time).
 class TRenderInterfaceSlots {
@@ -114,7 +114,7 @@ void Update(AModelManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__13A
 // The viewport manager's update, which the original calls with the frame time in f1.
 void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Render__21AMultiViewportManager");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 
@@ -162,9 +162,9 @@ void UpdateMeshes(AStaticMeshManager *a_pThis) __asm__("UpdateMeshes__18AStaticM
 
 void Render(ASkyDome *a_pThis) __asm__("Render__8ASkyDome");
 
-extern void *lbl_80195D30 __asm__("lbl_80195D30");
+extern void *g_pEffectManagers __asm__("g_pEffectManagers");
 
-extern void *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern void *g_pParticleManager __asm__("g_pParticleManager");
 
 extern TINT lbl_8019585C __asm__("lbl_8019585C");
 
@@ -258,7 +258,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             if (g_oTheApp.m_unk78 == 0) {
                 TINT iData;
                 m_oEmitter.Throw(&iData);
-                ::Update(lbl_801958A0, a_fDeltaTime);
+                ::Update(g_pModelManager, a_fDeltaTime);
             }
             Render(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
         } else {
@@ -284,7 +284,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             if (bUnk)
                 RenderGUIObject(1, a_fDeltaTime);
         }
-        Unk7F2BA864(lbl_80196140);
+        Unk7F2BA864(g_pT2GUI);
     }
     pRenderer->Unk07();
 }
@@ -314,7 +314,7 @@ TBOOL ARenderer::CreateShaders()
     new AModelLoader;
     AModelLoader::CreateMaterials();
     new AKeyFrameLibraryManager;
-    ALightingData *pLight = lbl_80195864;
+    ALightingData *pLight = g_pLightingData;
     TINT iR = pLight->m_aucFogColour[0];
     TINT iG = pLight->m_aucFogColour[1];
     TINT iB = pLight->m_aucFogColour[2];
@@ -401,7 +401,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     if (g_oTheApp.m_unk78 == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
-        ::Update(lbl_801958A0, a_fDeltaTime);
+        ::Update(g_pModelManager, a_fDeltaTime);
     }
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TViewport *pViewport = m_pViewport;
@@ -423,7 +423,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     pContext->GetWorldPlanes(aPlanes, 6);
     ACameraManager::ms_pSingleton->GetCurrentCamera()->SetViewPlanes(aPlanes, 6);
     if (iUnk74 != 0) {
-        ALightingData *pLight = lbl_80195864;
+        ALightingData *pLight = g_pLightingData;
         TINT iR = pLight->m_aucFogColour[0];
         TINT iG = pLight->m_aucFogColour[1];
         TINT iB = pLight->m_aucFogColour[2];
@@ -454,18 +454,18 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bUnk1)
             AProjectileManager::ms_pSingleton->UpdateBillboards();
         TBOOL bUnk2 = TTRUE;
-        if (lbl_80195D30 == TNULL)
+        if (g_pEffectManagers == TNULL)
             bUnk2 = TFALSE;
         if (bUnk2)
-            UpdateManagerBillboards(lbl_80195D30);
-        Render(lbl_801958A0);
+            UpdateManagerBillboards(g_pEffectManagers);
+        Render(g_pModelManager);
         TBOOL bModels = TTRUE;
         if (AStaticMeshManager::ms_pSingleton == TNULL)
             bModels = TFALSE;
         if (bModels)
             UpdateMeshes(AStaticMeshManager::ms_pSingleton);
         ATerrainInterface::ms_pSingleton->UpdateSections();
-        if (m_pSky != TNULL && lbl_80195864->m_ucUnk31 != 0) {
+        if (m_pSky != TNULL && g_pLightingData->m_ucUnk31 != 0) {
             m_pSky->Update(a_fDeltaTime);
             Render(m_pSky);
         }
@@ -477,7 +477,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bTerrain == TTRUE)
             ATerrainInterface::ms_pSingleton->UpdateSections();
     }
-    ::Update(lbl_80195DF0);
+    ::Update(g_pParticleManager);
     pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
     pStack->Pop();
     pViewport->End();
@@ -752,8 +752,8 @@ void ARenderer::CreateMainViewport()
     m_pViewport->SetMaxZ(fMaxZ);
     m_pViewport->AllowBackgroundClear(TTRUE);
     m_pViewport->AllowDepthClear(TTRUE);
-    m_pViewport->SetBackgroundColor(lbl_80195864->m_aucSource1[0], lbl_80195864->m_aucSource1[1],
-                                lbl_80195864->m_aucSource1[2], lbl_80195864->m_aucSource1[3]);
+    m_pViewport->SetBackgroundColor(g_pLightingData->m_aucSource1[0], g_pLightingData->m_aucSource1[1],
+                                g_pLightingData->m_aucSource1[2], g_pLightingData->m_aucSource1[3]);
     m_pViewport->m_aUnk18 = TTRUE;
     m_pViewport->EnableDefaultBeginRender(TTRUE);
     m_pCameraObject = new TCameraObject;

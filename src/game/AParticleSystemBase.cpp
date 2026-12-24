@@ -122,10 +122,10 @@ void AParticleSystemBase::GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVecto
     }
 }
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
-extern const TFLOAT g_fOneOverPi __asm__("lbl_801984D4");
-extern const TFLOAT g_fOneOverTwoPi __asm__("lbl_801984D8");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fOneOverPi __asm__("g_fOneOverPi");
+extern const TFLOAT g_fOneOverTwoPi __asm__("g_fOneOverTwoPi");
 
 void SplitAngle(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
 {

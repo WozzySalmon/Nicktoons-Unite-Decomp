@@ -25,10 +25,10 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/TUnk7F16D5C4.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
-extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern TPString8 g_strAnimIdle __asm__("g_strAnimIdle");
 extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
@@ -37,7 +37,7 @@ extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 extern TPString8 g_strRemedyRain __asm__("g_strRemedyRain");
 extern TPString8 g_strRemedySparks __asm__("g_strRemedySparks");
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TClass *AWeaponRemedy::GetClass() const { return &ms_oClass; }
 TObject *AWeaponRemedy::CreateTObject() { return TNULL; }
@@ -80,7 +80,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
         pModel->Unk7F05D0AC();
     }
 
-    AModelManager *pModelManager = lbl_801958A0;
+    AModelManager *pModelManager = g_pModelManager;
     {
         TString8 oName("fx_glowremedy", 0);
         m_pGlowModel = pModelManager->CreateInstance(oName);
@@ -107,7 +107,7 @@ AWeaponRemedy::~AWeaponRemedy()
     AModelInstance *pOld = m_pGlowModel;
     if (pOld != TNULL) {
         m_pGlowModel = TNULL;
-        lbl_801958A0->DestroyInstance(pOld);
+        g_pModelManager->DestroyInstance(pOld);
     }
 
     if (m_pAnimatable != TNULL) {
@@ -169,8 +169,8 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             oModel->GetBoneMatrix(m_iUnkBC, oMat);
         }
 
-        oMat.RotateZ2(lbl_801984C8);
-        oMat.RotateY2(lbl_801984CC);
+        oMat.RotateZ2(g_fPi);
+        oMat.RotateY2(g_fHalfPi);
 
         {
             TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
@@ -256,7 +256,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                                                      AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMaxSpeed);
                 TFLOAT fSpread = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedySpread;
                 vVelocity.RotateX(pRandom->GetFloatMinMax(-fSpread, fSpread));
-                TFLOAT fTwoPi = lbl_801984D0;
+                TFLOAT fTwoPi = g_fTwoPi;
                 vVelocity.RotateY(fTwoPi * pRandom->GetFloat());
 
                 AProjectileManager::ms_pSingleton->Fire(1, vStart, vVelocity);
@@ -353,18 +353,18 @@ void AWeaponRemedy::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
-    m_pUnkB4 = new ANamedAnimation(&lbl_80197624);
+    m_pUnkB4 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oUnk;
     oUnk.m_iUnk10 = 0;
     m_pUnkB4->Create(&g_strAnimIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB4);
 
-    m_pUnkB0 = new ANamedAnimation(&lbl_80197624);
+    m_pUnkB0 = new ANamedAnimation(&g_oGlobalAllocator);
     oUnk.m_iUnk10 = 0;
     m_pUnkB0->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB0);
 
-    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     oUnk.m_iUnk10 = 0;
     m_pAnimation->Create(&g_strAnimOpen, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pAnimation);

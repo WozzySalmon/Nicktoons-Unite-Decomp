@@ -59,7 +59,7 @@ public:
     static TPString8 ms_strUnk80196EB8;
     static TPString8 ms_strUnk80196EBC;
     static const TFLOAT ms_fUnk80198384 __asm__("lbl_80198384");
-    static const TFLOAT ms_fTwoPi __asm__("lbl_801984D0");
+    static const TFLOAT ms_fTwoPi __asm__("g_fTwoPi");
 };
 
 #endif

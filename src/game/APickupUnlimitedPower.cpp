@@ -21,7 +21,7 @@
 extern TPString8 g_str801971D0 __asm__("g_strPowerupunlimitedorbits");
 extern TPString8 g_str8019716C __asm__("g_strPickupUnlimitedPower");
 extern TPString8 g_str80197170 __asm__("g_strPickupUnlimitedPowerDown");
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 void ClearTargets(T2GenericSList *a_pList) __asm__("ClearTargets__12ATriggerUtil");
 

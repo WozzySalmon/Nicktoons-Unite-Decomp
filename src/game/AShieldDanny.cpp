@@ -12,7 +12,7 @@
 #include "toshi/TMatrix44.h"
 
 extern const TFLOAT lbl_80198384;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 // The shield's pooled name, passed to AShield's constructor.
 extern TPString8 g_strFxDpshield __asm__("g_strFxDpshield");
 // The pooled name of the effect OnShieldBroken starts.
@@ -37,12 +37,12 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     p0->SetUp(oMatrix, 0.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;
-    oMatrix.RotateZ2(lbl_801984C8 * (1.0f / 3.0f));
-    oMatrix.RotateX2(2.0f * lbl_801984C8 * (1.0f / 3.0f));
+    oMatrix.RotateZ2(g_fPi * (1.0f / 3.0f));
+    oMatrix.RotateX2(2.0f * g_fPi * (1.0f / 3.0f));
     p1->SetUp(oMatrix, 1.0f / 3.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;
-    oMatrix.RotateZ2(2.0f * lbl_801984C8 * (1.0f / 3.0f));
-    oMatrix.RotateX2(lbl_801984C8 * (-2.0f / 3.0f));
+    oMatrix.RotateZ2(2.0f * g_fPi * (1.0f / 3.0f));
+    oMatrix.RotateX2(g_fPi * (-2.0f / 3.0f));
     p2->SetUp(oMatrix, 2.0f / 3.0f, 1.0f);
     m_iUnk170 = 0x43;
 }

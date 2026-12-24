@@ -18,7 +18,7 @@
 #include "game/AConsoleVar.h"
 #include "toshi/TMath.h"
 
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 // The game's square-in-a-box intersection test (game/Unk7F28F5D8.cpp).
 static const TINT s_aAPlayerScheduleInterruptIds[6] = {4, 5, 6, 9, 10, 11};
@@ -293,7 +293,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
             const TFLOAT fStartRadius = 2.5f;
             TVector4 vDirection;
             vDirection = TVector4::VEC_POSZ;
-            vDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984C8, lbl_801984C8));
+            vDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-g_fPi, g_fPi));
             TFLOAT fRadius = fStartRadius;
             if (FindFreeDistance(vDirection, &fRadius, 0.5f)) {
                 AAINavigator *pNav = m_pNavigator;

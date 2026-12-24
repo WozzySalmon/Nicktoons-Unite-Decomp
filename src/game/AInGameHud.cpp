@@ -61,7 +61,7 @@
 
 // Steps a colour towards a target by a_fStep (alpha too when a_iAlpha is 1);
 // TTRUE when it is there. Compares two colours.
-extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.

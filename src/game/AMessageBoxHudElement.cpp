@@ -218,9 +218,9 @@ void AMessageBoxHudElement::CreateBack(AMessageBoxBack *a_pBack)
 }
 
 // Pi and half pi (shared .sdata2 constants).
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 
 // Lays out the frame around the title: the background's four corners, the
 // four corner pieces (turned by -pi/2, 0, pi and pi/2), and each bar at the
@@ -283,13 +283,13 @@ void AMessageBoxHudElement::LayOutFrame()
     m_oFrame.m_oBack.m_pElement->m_iSizeValid = 0;
 
     m_oFrame.m_oCorner0.m_vOffset = vTopLeft;
-    m_oFrame.m_oCorner0.m_fAngle = -lbl_801984CC;
+    m_oFrame.m_oCorner0.m_fAngle = -g_fHalfPi;
     m_oFrame.m_oCorner1.m_vOffset = vTopRight;
     m_oFrame.m_oCorner1.m_fAngle = 0.0f;
     m_oFrame.m_oCorner2.m_vOffset = vBottomLeft;
-    m_oFrame.m_oCorner2.m_fAngle = lbl_801984C8;
+    m_oFrame.m_oCorner2.m_fAngle = g_fPi;
     m_oFrame.m_oCorner3.m_vOffset = vBottomRight;
-    m_oFrame.m_oCorner3.m_fAngle = lbl_801984CC;
+    m_oFrame.m_oCorner3.m_fAngle = g_fHalfPi;
 
     // The left bar.
     v0 = vBottomLeft + TVector2(-pData->m_pMessageBox->m_fUnk00,

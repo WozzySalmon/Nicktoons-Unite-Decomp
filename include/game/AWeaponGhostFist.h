@@ -77,8 +77,8 @@ TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 // fn_7F312390 also reads a second float (r4): ADeathZone's fn_7F15F584
 // passes the doubled time step there.
 TFLOAT Unk7F312390(TFLOAT a_fValue, TFLOAT a_fUnk) __asm__("fn_7F312390");
-extern const TFLOAT lbl_801984C8;
-extern const TFLOAT lbl_801984CC;
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
 #endif

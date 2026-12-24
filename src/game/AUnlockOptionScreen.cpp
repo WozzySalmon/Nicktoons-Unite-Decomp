@@ -10,7 +10,7 @@
 #include "toshi/T2Locale.h"
 
 // The option's value: TTRUE when the toggle shows 0.
-extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
 
 AUnlockOptionScreen::AUnlockOptionScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 2)
@@ -59,7 +59,7 @@ AUnlockOptionScreen::~AUnlockOptionScreen()
 
 void AUnlockOptionScreen::ShowValue()
 {
-    if (lbl_80195920) {
+    if (g_iUseCutsceneModels) {
         m_pToggle->SetValue(0, 1);
         m_iOldValue = 0;
     } else {
@@ -93,7 +93,7 @@ void AUnlockOptionScreen::Update(TFLOAT a_fDeltaTime)
 
 void AUnlockOptionScreen::StoreValue()
 {
-    lbl_80195920 = m_pToggle->m_iValue == 0;
+    g_iUseCutsceneModels = m_pToggle->m_iValue == 0;
 }
 
 void AUnlockOptionScreen::OnDeactivate()

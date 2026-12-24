@@ -8,13 +8,13 @@
 #include "toshi/TScheduler.h"
 
 // The global allocator (OpenToshi's GetGlobalAllocator()).
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The constraint vector's template functions are in the solver's unit.
 template <> void AAIMoveSolver::ConstraintList::Clear();
 
 AAINode::AAINode(TUINT16 a_uiID, TUINT8 a_uiNumLinks)
-    : m_vPosition(TVector4::VEC_ZERO), m_oLinks(&lbl_80197624, a_uiNumLinks, 4)
+    : m_vPosition(TVector4::VEC_ZERO), m_oLinks(&g_oGlobalAllocator, a_uiNumLinks, 4)
 {
     m_uiID = a_uiID;
     m_uiSegmentID = 0;

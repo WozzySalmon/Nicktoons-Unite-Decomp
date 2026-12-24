@@ -26,7 +26,7 @@
 
 extern TPString8 g_strLure __asm__("g_strLure");
 extern TPString8 g_strUnfold __asm__("g_strUnfold");
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Stand-in for an inline member the original linker removed.
 TSTRIPPED const TCHAR *ADoodleLure::UnkStripped() { return "centreway"; }
@@ -83,7 +83,7 @@ ADoodleLure::~ADoodleLure()
 void ADoodleLure::CreateAnimations()
 {
     ANamedAnimationSet *pNamedSet = m_pModel->m_oAnimations.GetNamedAnimationSet();
-    m_pAnimations = new ANamedAnimation(&lbl_80197624);
+    m_pAnimations = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     ANamedAnimation *pFirst = m_pAnimations;
     oVec.m_iUnk10 = 0;
@@ -94,7 +94,7 @@ void ADoodleLure::CreateAnimations()
     }
     pNamedSet->AddAnimation(m_pAnimations);
 
-    ANamedAnimation *pAnim = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimation *pAnim = new ANamedAnimation(&g_oGlobalAllocator);
     m_pUnk10 = pAnim;
     oVec.m_iUnk10 = 1;
     {

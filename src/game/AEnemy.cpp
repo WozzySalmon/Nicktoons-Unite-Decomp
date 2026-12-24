@@ -49,7 +49,7 @@ TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 
 // 1 when every hit counts (the cheat).
 extern TINT lbl_80195ACC __asm__("lbl_80195ACC");
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 static TPString8Static s_strEnemyPersistant = "Persistant";
 static TPString8Static s_strEnemyRecoil = "recoil";

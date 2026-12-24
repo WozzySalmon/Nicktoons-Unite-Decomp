@@ -23,8 +23,8 @@ extern TPString8Static s_strFDutchman;
 extern TPString8Static s_strL6CS2;
 extern TPString8Static s_strSails;
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
-extern ANamedAnimationSettings lbl_800E8B40;
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern ANamedAnimationSettings g_oDefaultAnimationSettings;
 
 TDEFINE_CLASS(AActorFlyingDutchmanShip, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -47,7 +47,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     else
         m_pAnchor = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
-    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSet *pSet = m_pAnchor->m_oAnimations.GetNamedAnimationSet();
 
     pFound = pManager->FindType(&s_strSails.m_oString);
@@ -57,7 +57,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
         m_pSails = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
     pSet->RemoveAnimation(m_pAnimation);
-    m_pAnimation->Create(&s_strL6CS2.m_oString, m_pAnchor->GetModelRef()->GetSkeleton(), lbl_800E8B40);
+    m_pAnimation->Create(&s_strL6CS2.m_oString, m_pAnchor->GetModelRef()->GetSkeleton(), g_oDefaultAnimationSettings);
     pSet->AddAnimation(m_pAnimation);
 
     m_pAnchor->SetVisible(0);
@@ -99,7 +99,7 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iShipBone, mTransform);
     }
-    mTransform.RotateY2(lbl_801984C8);
+    mTransform.RotateY2(g_fPi);
     m_pShip->SetMatrix(mTransform);
 
     {
@@ -111,16 +111,16 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iLocator1, mTransform);
     }
-    mTransform.RotateX2(-lbl_801984CC);
-    mTransform.RotateY2(lbl_801984C8);
+    mTransform.RotateX2(-g_fHalfPi);
+    mTransform.RotateY2(g_fPi);
     m_pDutchman->SetMatrix(mTransform);
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iAnchorBone, mTransform);
     }
-    mTransform.RotateX2(-lbl_801984CC);
-    mTransform.RotateY2(lbl_801984C8);
+    mTransform.RotateX2(-g_fHalfPi);
+    mTransform.RotateY2(g_fPi);
 
     {
         TRef<AModelInstance> oModel(m_pAnchor->GetModelRef());

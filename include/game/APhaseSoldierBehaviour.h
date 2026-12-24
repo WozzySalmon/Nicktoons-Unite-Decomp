@@ -4,7 +4,7 @@
 #include "game/AEnemyBehaviour.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APhaseSoldier.h"
-#include "game/TUnk80195B64.h"
+#include "game/APhaseSoldierData.h"
 #include "toshi/TVector4.h"
 
 // The phase soldier's AI behaviour (0x140 bytes), in
@@ -51,7 +51,7 @@ public:
 
 inline TFLOAT APhaseSoldierBehaviour::GetSightRange()
 {
-    return g_pUnk80195B64->m_pUnk0->m_fUnk4;
+    return g_pPhaseSoldierData->m_pUnk0->m_fUnk4;
 }
 
 

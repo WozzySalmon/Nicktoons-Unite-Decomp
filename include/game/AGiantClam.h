@@ -6,7 +6,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 class APlayerEntity;
 class APlayerInputComponent;

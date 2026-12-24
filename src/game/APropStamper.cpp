@@ -26,7 +26,7 @@
 
 TDEFINE_CLASS(APropStamper, AWorldPropAnimated, 0x10000, 16);
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strAnimIdle;
 extern TPString8 g_strAnimStamp;
 
@@ -39,8 +39,8 @@ APropStamper::APropStamper()
       m_pStampAnimation1(TNULL),
       m_pStampAnimation2(TNULL),
       m_vUnk190(TVector4::VEC_ZERO),
-      m_oHitEntities(&lbl_80197624, 8, 8),
-      m_oRespawning(&lbl_80197624, 8, 8)
+      m_oHitEntities(&g_oGlobalAllocator, 8, 8),
+      m_oRespawning(&g_oGlobalAllocator, 8, 8)
 {
     m_iUnk200 = -1;
     m_vRespawnPoint = TVector4::VEC_ZERO;
@@ -144,8 +144,8 @@ void APropStamper::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pStampAnimation1 = new ANamedAnimation(&lbl_80197624);
-    m_pStampAnimation2 = new ANamedAnimation(&lbl_80197624);
+    m_pStampAnimation1 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pStampAnimation2 = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oUnk;
 

@@ -1,4 +1,4 @@
-// Unit 0x7F06A114-0x7F06D3C0: the world that loads a level (ALevelWorld, lbl_80195918).
+// Unit 0x7F06A114-0x7F06D3C0: the world that loads a level (ALevelWorld, g_pLevelWorld).
 #include <new>
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
@@ -60,7 +60,7 @@
 #define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
-extern const TFLOAT lbl_801984F0;
+extern const TFLOAT g_fEpsilon;
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -115,13 +115,13 @@ TBOOL UpdatePack(void *a_pLoader);
 // Loads the global TRB and its symbol (LoadTRB, game/ATRBLoad.cpp).
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
 
-extern TTRB *lbl_80195A50 __asm__("lbl_80195A50");
+extern TTRB *g_pPlayerAIParamsTRB __asm__("g_pPlayerAIParamsTRB");
 
-extern void *lbl_80195A54 __asm__("lbl_80195A54");
+extern void *g_piPlayerAIParams __asm__("g_piPlayerAIParams");
 
-extern const TCHAR *lbl_80195A58 __asm__("lbl_80195A58");
+extern const TCHAR *g_szPlayerAIParamsFile __asm__("g_szPlayerAIParamsFile");
 
-extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
 
 // Clears the global TRB and its symbol (UnloadTRB, game/ATRBLoad.cpp).
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
@@ -135,7 +135,7 @@ struct TUnk7F06A114PhaseNames {
     const TCHAR *m_szMask;
 };
 
-extern const TUnk7F06A114PhaseNames lbl_800504A0[2] __asm__("lbl_800504A0");
+extern const TUnk7F06A114PhaseNames g_aPhaseTextureNames[2] __asm__("g_aPhaseTextureNames");
 
 ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
@@ -240,7 +240,7 @@ ALevelWorld::~ALevelWorld()
         m_pRegions = TNULL;
         m_uiNumRegions = 0;
     }
-    UnloadTRB(&lbl_80195A50, &lbl_80195A54);
+    UnloadTRB(&g_pPlayerAIParamsTRB, &g_piPlayerAIParams);
     delete APlayerManager::ms_pSingleton;
     ARewardPickups::ms_pSingleton->DestroyPickups();
     delete ARewardPickups::ms_pSingleton;
@@ -460,7 +460,7 @@ void ALevelWorld::LoadRegions(const PProperties *a_pRegions)
 // DotProduct3: its reference parameters keep &D in one saved register.
 TBOOL ACameraRegion::Overlaps(const ACameraRegion &a_rOther) const
 {
-    const TFLOAT fCutoff = 1.0f - lbl_801984F0;
+    const TFLOAT fCutoff = 1.0f - g_fEpsilon;
     TBOOL bExistsParallelPair = TFALSE;
     TINT i;
 
@@ -650,7 +650,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
     {
         m_pLoader = new TUnk7F23FA40();
         TBOOL bNoDirectory = m_oParams.m_szDirectory == TNULL;
-        if (lbl_80195920 == 0)
+        if (g_iUseCutsceneModels == 0)
             OpenPack(m_pLoader, m_oParams.m_apszPacks[0], &m_oLists, bNoDirectory, TFALSE);
         else
             OpenPack(m_pLoader, m_oParams.m_apszPacks[1], &m_oLists, bNoDirectory, TFALSE);
@@ -758,7 +758,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         new AMultiViewportManager();
         new ASubquestItemManager();
         ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szUnk2C);
-        LoadTRB(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
+        LoadTRB(&g_pPlayerAIParamsTRB, &g_piPlayerAIParams, g_szPlayerAIParamsFile);
         (new ARewardPickups())->CreatePickups();
         m_oUnk218.Unk7F02816C();
         PrintMemInfo("LOADINGSTATE_Misc", TNULL);
@@ -825,9 +825,9 @@ void ALevelWorld::PrintLoadingTimes()
 void ALevelWorld::CreatePhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aPhases[i].m_pTexture08 = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szSkin);
-        m_aPhases[i].m_pTexture0C = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szTable);
-        m_aPhases[i].m_pTexture10 = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szMask);
+        m_aPhases[i].m_pTexture08 = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szSkin);
+        m_aPhases[i].m_pTexture0C = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szTable);
+        m_aPhases[i].m_pTexture10 = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szMask);
         ASpriteTexture *pSkinTexture = m_aPhases[i].m_pTexture08->m_pTexture;
         ASpriteTexture *pTableTexture = m_aPhases[i].m_pTexture0C->m_pTexture;
         ASpriteTexture *pMaskTexture = m_aPhases[i].m_pTexture10->m_pTexture;
@@ -903,7 +903,7 @@ inline ALevelCamera::~ALevelCamera()
 
 // The table is defined after the functions: the original writes its strings
 // after every function's constants.
-const TUnk7F06A114PhaseNames lbl_800504A0[2] = {
+const TUnk7F06A114PhaseNames g_aPhaseTextureNames[2] = {
     { "char\\danny_phase.tga", "char\\danny_phase_table.tga", "char\\danny_phase_mask.tga" },
     { "char\\Gen_phase.tga", "char\\danny_phase_table.tga", "char\\Gen_phase_mask.tga" },
 };

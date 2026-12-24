@@ -14,7 +14,7 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // One 0x50-byte entry of the waves vector. The first word holds the enemy
 // type number (fn_7F0C877C) until the enemy is spawned, then its AEnemy
@@ -24,7 +24,7 @@ public:
     AEnemyTriggerEntry()
         : m_iEnemy(-1)
         , m_vUnk10(TVector4::VEC_ZERO)
-        , m_qUnk20(lbl_8012EEC0)
+        , m_qUnk20(g_oIdentityQuat)
         , m_ucUnk30(1)
         , m_ucUnk31(1)
         , m_ucUnk32(2)

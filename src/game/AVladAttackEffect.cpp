@@ -8,25 +8,25 @@
 #include "toshi/TString8.h"
 #include "toshi/TRandom.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 AVladAttackEffect::~AVladAttackEffect()
 {
     if (m_oGlowAdd != TNULL) {
         AModelInstance *pModel = m_oGlowAdd;
         m_oGlowAdd = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_oGlow != TNULL) {
         AModelInstance *pModel = m_oGlow;
         m_oGlow = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aoModels[i];
         if (pModel != TNULL) {
             m_aoModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }

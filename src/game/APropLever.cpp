@@ -15,7 +15,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/APropLever.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropLever, APropSwitch, 0x10000, 16);
 
@@ -75,7 +75,7 @@ void APropLever::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pLeverAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pLeverAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     if (m_pLeverAnimation->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {

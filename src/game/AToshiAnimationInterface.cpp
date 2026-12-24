@@ -21,7 +21,7 @@
 extern "C" TFLOAT fn_7F3117CC(TFLOAT a_fX, TFLOAT a_fY);
 
 // A shared 0.0f in .sdata2.
-extern const TFLOAT lbl_801984F0;
+extern const TFLOAT g_fEpsilon;
 
 // The free refs: the interface takes its refs from here and puts them back.
 T2DList<AToshiAnimationRef> lbl_80196B68;
@@ -359,7 +359,7 @@ TAnimation *AToshiAnimationInterface::PlayAnimImpl(ANamedAnimation *a_pAnimation
         pAnimation = m_pSkeletonInstance->AddAnimation(a_pAnimation->m_iSequence, a_fWeight, fBlendIn);
     pAnimation->m_fBlendOutSpeed = fBlendOut;
     pAnimation->m_fSpeed = a_pAnimation->m_fSpeed;
-    if (a_pAnimation->m_fBlendIn < lbl_801984F0)
+    if (a_pAnimation->m_fBlendIn < g_fEpsilon)
         pAnimation->SetWeight(1.0f);
     a_pRef->Create(a_pAnimation, m_pSkeletonInstance, a_fWeight);
     return pAnimation;

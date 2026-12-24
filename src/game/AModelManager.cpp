@@ -9,14 +9,14 @@
 #include "game/AModelLoader.h"
 #include "toshi/TRenderName.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern AModelLighting *lbl_80195844 __asm__("_t10TSingleton1Z14AModelLighting.ms_pSingleton");
 
 typedef AModelManager::ModelMap ModelMap;
 
 AModelManager::AModelManager()
-    : m_oModels(&lbl_80197624)
+    : m_oModels(&g_oGlobalAllocator)
 {
     new AStaticMeshManager;
     new AModelLighting(0x100, 0x100);

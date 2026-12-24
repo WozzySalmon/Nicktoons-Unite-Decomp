@@ -12,7 +12,7 @@
 // and src/toshi/TVector4.cpp: sinf and fmodf.
 TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 TFLOAT fmodf(TFLOAT a_fA, TFLOAT a_fB) __asm__("fn_7F3117CC");
-extern const TFLOAT lbl_801984C8; // pi (0x40490FDB), as in src/toshi/TVector4.cpp
+extern const TFLOAT g_fPi; // pi (0x40490FDB), as in src/toshi/TVector4.cpp
 
 // The three functions have the same layout and the same Deserialise and
 // Serialise; their compute functions differ and they have implicit
@@ -35,7 +35,7 @@ public:
     virtual ~TGUISineFunction() {}
 
     virtual TGUISineFunction *Clone() { return new TGUISineFunction(*this); }
-    virtual TFLOAT ComputeNormalised(TFLOAT a_fValue) { return sinf(a_fValue * lbl_801984C8); }
+    virtual TFLOAT ComputeNormalised(TFLOAT a_fValue) { return sinf(a_fValue * g_fPi); }
 };
 
 class TGUISawtoothFunction : public TGUIFunction {

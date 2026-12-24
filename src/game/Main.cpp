@@ -56,7 +56,7 @@ void GCInit(TINT argc, TCHAR **argv) __asm__("GCInit__Fv");
 // Frees one of the game's memory pools (game/AMemoryPools.cpp).
 void DestroyPool(TINT a_iPool) __asm__("DestroyPool__Fi");
 // TString8's default allocator callback (toshi/TString.cpp reads it).
-extern T2Allocator *(*lbl_801960B0)();
+extern T2Allocator *(*g_pfnStringAllocator)();
 
 // The PlayStation 2 version's IOP modules; nothing on the GameCube reads it.
 const TCHAR *g_apszIOPModules[] = {
@@ -109,7 +109,7 @@ int main(int argc, char **argv)
     delete TStringPools::GetTPString16Pool();
     pStrings->SetTPString16Pool(TNULL);
     TFreeList::DeinitialiseAll();
-    lbl_801960B0 = TString8::GetDefaultAllocatorCB;
+    g_pfnStringAllocator = TString8::GetDefaultAllocatorCB;
     DestroyPool(0);
     TUtil::ToshiDestroy();
     return 0;

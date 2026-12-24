@@ -15,9 +15,9 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AAnimationBreakpointParticles.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 // The pooled "walker_chains_explosion" and "walker_chains_orbit"
 // (game/APooledStrings.cpp).
@@ -31,7 +31,7 @@ const TFLOAT AWalkerChains::ms_afSpeeds[3] = { -1.0f, 1.0f, -1.0f };
 const TFLOAT AWalkerChains::ms_afHeights[3] = { -0.1f, -0.2f, 0.0f };
 
 // The emitter all chains share and the number of chains using it.
-AParticleEmitter *lbl_80195D80 = TNULL;
+AParticleEmitter *g_pWalkerChainsEmitter = TNULL;
 TINT lbl_80195D84 = 0;
 
 // The rings' tilts: evaluated by the unit's static initialiser.
@@ -65,7 +65,7 @@ AWalkerChains::AWalkerChains()
 AWalkerChains::~AWalkerChains()
 {
     lbl_80195D84 = 0;
-    lbl_80195D80 = TNULL;
+    g_pWalkerChainsEmitter = TNULL;
 }
 
 void AWalkerChains::Catch(APlayerEntity *a_pOwner)
@@ -93,15 +93,15 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
             m_fTimer -= a_fDeltaTime;
             StartChains(0.5f, ms_afSpeeds);
             lbl_80195D84++;
-            if (lbl_80195D80 == TNULL) {
+            if (g_pWalkerChainsEmitter == TNULL) {
                 AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     g_strWalkerChainsOrbit, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
-                    lbl_80195D80 = pSystem->GetEmitter(g_strWalkerChainsOrbit);
+                    g_pWalkerChainsEmitter = pSystem->GetEmitter(g_strWalkerChainsOrbit);
             }
-            if (lbl_80195D80 != TNULL) {
+            if (g_pWalkerChainsEmitter != TNULL) {
                 for (TINT j = 0; j < 3; j++) {
-                    m_apChains[j] = lbl_80195D80->EmitOne();
+                    m_apChains[j] = g_pWalkerChainsEmitter->EmitOne();
                     if (m_apChains[j]) {
                         m_apChains[j]->m_pMatrix = &m_aRings[j];
                         m_apChains[j]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f);
@@ -143,9 +143,9 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                         m_apChains[i] = TNULL;
                     }
                 }
-                if (--lbl_80195D84 == 0 && lbl_80195D80) {
-                    lbl_80195D80->m_pData->m_pSystem->Kill();
-                    lbl_80195D80 = TNULL;
+                if (--lbl_80195D84 == 0 && g_pWalkerChainsEmitter) {
+                    g_pWalkerChainsEmitter->m_pData->m_pSystem->Kill();
+                    g_pWalkerChainsEmitter = TNULL;
                 }
             } else {
                 if (m_pOwner->GetState() == 0x81 || m_pOwner->GetState() == 0xB)

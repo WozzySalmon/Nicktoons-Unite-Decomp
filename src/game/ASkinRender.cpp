@@ -26,19 +26,19 @@
 #include "toshi/TModel.h"
 
 // Other units' functions and data, kept under the original's names.
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
-extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 extern TINT lbl_80197304 __asm__("lbl_80197304");
 
 extern TINT lbl_80197308 __asm__("lbl_80197308");
 
-extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
-extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
 extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
 
@@ -46,7 +46,7 @@ extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
 
 extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 
-extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
+extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
@@ -64,7 +64,7 @@ static inline TINT BlendChannel(TUINT32 a_uiFrom, TUINT32 a_uiTo, TINT a_iShift,
 }
 
 // Renders the instance's current LOD in two passes: first with every mesh's
-// material set to lbl_801958B4, then with the model's (AModelInstance 0x98),
+// material set to g_pSkinMaterial, then with the model's (AModelInstance 0x98),
 // each under the model-view matrix scaled by the instance's scale; then
 // gives the meshes their materials back.
 void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
@@ -82,7 +82,7 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
 
     TMesh *pMesh;
     TMaterial *apMaterials[8];
-    TMaterial *pFirstMaterial = lbl_801958B4;
+    TMaterial *pFirstMaterial = g_pSkinMaterial;
     TMaterial *pSecondMaterial = (TMaterial *)a_pData->m_pModel->m_aiUnk98[0];
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         pMesh = rLOD.ppMeshes[i];
@@ -128,7 +128,7 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
 
 // The normal render callback: sets the lights from the instance's ambient
 // (m_vUnk60), sun (m_vUnk70 direction, m_vUnk80 colour) and extra (m_vUnk50)
-// colours, over the defaults in lbl_80195864, then renders the LOD under the
+// colours, over the defaults in g_pLightingData, then renders the LOD under the
 // model-view matrix scaled by the instance's scale. Skin meshes take the
 // material the instance picks (0xA8); effects meshes too, blending into a
 // second one's texture (0xAC) by m_fUnkB0.
@@ -151,7 +151,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
     {
         TMatrix44 mColour = lbl_8012EE50;
         TVector4 vAmbient;
-        ALightingData *pDefaults = lbl_80195864;
+        ALightingData *pDefaults = g_pLightingData;
         TUINT32 uiAmbient = pDefaults->m_uiDest1;
         TUINT32 uiSun = pDefaults->m_uiDest2;
         TINT iAmbientR = BlendChannel(uiAmbient, pDefaults->m_uiSource0, 24, 1.0f);
@@ -162,7 +162,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         TINT iSunB = BlendChannel(uiSun, pDefaults->m_uiDest0, 8, 1.0f);
 
         const TVector4 &rAmbient = a_pData->m_pModel->m_vAmbientColour;
-        if (rAmbient.MagnitudeSq() > lbl_801984F0) {
+        if (rAmbient.MagnitudeSq() > g_fEpsilon) {
             iAmbientR = (TINT)(rAmbient.x * 255.0f);
             iAmbientG = (TINT)(rAmbient.y * 255.0f);
             iAmbientB = (TINT)(rAmbient.z * 255.0f);
@@ -170,7 +170,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
 
         TBOOL bSun = TTRUE;
         const TVector4 &rSun = a_pData->m_pModel->m_vUnk80;
-        if (rSun.MagnitudeSq() > lbl_801984F0) {
+        if (rSun.MagnitudeSq() > g_fEpsilon) {
             iSunR = (TINT)(rSun.x * 255.0f);
             iSunG = (TINT)(rSun.y * 255.0f);
             iSunB = (TINT)(rSun.z * 255.0f);
@@ -186,7 +186,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         }
 
         const TVector4 &rExtra = a_pData->m_pModel->m_vUnk50;
-        if (rExtra.MagnitudeSq() > lbl_801984F0) {
+        if (rExtra.MagnitudeSq() > g_fEpsilon) {
             bSun = TTRUE;
             TINT iRed = TMath::Round(rExtra.x * 255.0f);
             TINT iGreen = TMath::Round(rExtra.y * 255.0f);

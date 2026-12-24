@@ -16,7 +16,7 @@
 #include "game/AFreeCamera.h"
 #include "game/AStaticMesh.h"
 
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 TDEFINE_CLASS(APropPrismMain, AWorldPropStatic, 0x10000, 16);
 
@@ -26,7 +26,7 @@ APropPrismMain::APropPrismMain()
       m_oUnk11C(0.13333f, 0.13333f), m_oUnk130(0.13333f, 0.0f), m_iSound144(-1)
 {
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("tt_clprisin", 0);
         TString8 *pName = &oName;
         m_pModel110 = pManager->CreateInstance(*pName);
@@ -37,7 +37,7 @@ APropPrismMain::APropPrismMain()
     m_pModel110->SetFXMaterialFlag(1);
 
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("tt_clprisfl", 0);
         TString8 *pName = &oName;
         m_pModel114 = pManager->CreateInstance(*pName);
@@ -55,13 +55,13 @@ APropPrismMain::~APropPrismMain()
     if (m_pModel110) {
         AModelInstance *pModel = m_pModel110.Get();
         m_pModel110 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 
     if (m_pModel114) {
         AModelInstance *pModel = m_pModel114.Get();
         m_pModel114 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 

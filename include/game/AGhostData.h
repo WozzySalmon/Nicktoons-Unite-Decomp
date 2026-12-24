@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The object whose pointer is at lbl_80195B28 (a pooled table of movement
+// The object whose pointer is at g_pGhostData (a pooled table of movement
 // offsets, to judge by the neighbouring unit fn_7F0DA1E4). Only the fields
 // read here are declared.
 class AGhostTuning {
@@ -37,7 +37,7 @@ public:
     AGhostTuning *m_pAttackRanges; // 0x8: AGhostBehaviour's attack ranges
     TFLOAT m_fUnkC;             // 0xC
 
-    static AGhostData *ms_pSingleton __asm__("lbl_80195B28");
+    static AGhostData *ms_pSingleton __asm__("g_pGhostData");
 };
 
 #endif

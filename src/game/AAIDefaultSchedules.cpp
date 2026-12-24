@@ -41,21 +41,21 @@ TObject *AAIDefaultSchedules::CreateTObjectInPlace(void *a_pPtr)
 
 void AAIDefaultSchedules::InitialiseClass()
 {
-    lbl_8012CD70.m_iUnk0 = 0;
-    lbl_8012CD70.Get(0)->SetSchedule(0, s_aAAIDefaultSchedulesPatrolTasks, 3, s_aiAAIDefaultSchedulesPatrolInterrupts, 7, "Default_Patrol");
+    g_oDefaultSchedules.m_iUnk0 = 0;
+    g_oDefaultSchedules.Get(0)->SetSchedule(0, s_aAAIDefaultSchedulesPatrolTasks, 3, s_aiAAIDefaultSchedulesPatrolInterrupts, 7, "Default_Patrol");
     const TINT *pList = s_aiAAIDefaultSchedulesInterrupts;
-    lbl_8012CD70.Get(1)->SetSchedule(1, s_aAAIDefaultSchedulesIdleTasks, 1, pList, 0xB, "Default_Idle");
-    lbl_8012CD70.Get(2)->SetSchedule(2, s_aAAIDefaultSchedulesFollowPlayerTasks, 1, pList, 0xB, "Default_FollowPlayer");
-    lbl_8012CD70.Get(3)->SetSchedule(3, s_aAAIDefaultSchedulesMoveToGoalTasks, 1, pList, 0xB, "Default_MoveToGoal");
+    g_oDefaultSchedules.Get(1)->SetSchedule(1, s_aAAIDefaultSchedulesIdleTasks, 1, pList, 0xB, "Default_Idle");
+    g_oDefaultSchedules.Get(2)->SetSchedule(2, s_aAAIDefaultSchedulesFollowPlayerTasks, 1, pList, 0xB, "Default_FollowPlayer");
+    g_oDefaultSchedules.Get(3)->SetSchedule(3, s_aAAIDefaultSchedulesMoveToGoalTasks, 1, pList, 0xB, "Default_MoveToGoal");
     const TINT *pHit = s_aiAAIDefaultSchedulesHitInterrupts;
-    lbl_8012CD70.Get(4)->SetSchedule(4, s_aAAIDefaultSchedulesRecoilTasks, 2, pHit, 4, "Default_recoil");
-    lbl_8012CD70.Get(5)->SetSchedule(5, s_aAAIDefaultSchedulesKnockbackTasks, 2, pHit, 4, "Default_knockback");
-    lbl_8012CD70.Get(6)->SetSchedule(6, s_aAAIDefaultSchedulesKnockdownTasks, 2, pHit, 4, "Default_knockdown");
-    lbl_8012CD70.Get(7)->SetSchedule(7, s_aAAIDefaultSchedulesDeathTasks, 2, TNULL, 0, "Default_Death");
-    lbl_8012CD70.Get(8)->SetSchedule(8, s_aAAIDefaultSchedulesFreezeTasks, 2, s_aiAAIDefaultSchedulesFreezeInterrupts, 2, "Default_freeze");
-    lbl_8012CD70.Get(9)->SetSchedule(9, s_aAAIDefaultSchedulesSmashedNormalTasks, 2, pHit, 4, "Default_SmashedNormal");
-    lbl_8012CD70.Get(10)->SetSchedule(10, s_aAAIDefaultSchedulesSmashedShortTasks, 2, pHit, 4, "Default_SmashedShort");
-    lbl_8012CD70.Get(11)->SetSchedule(11, s_aAAIDefaultSchedulesSmashedLongTasks, 2, pHit, 4, "Default_SmashedLong");
+    g_oDefaultSchedules.Get(4)->SetSchedule(4, s_aAAIDefaultSchedulesRecoilTasks, 2, pHit, 4, "Default_recoil");
+    g_oDefaultSchedules.Get(5)->SetSchedule(5, s_aAAIDefaultSchedulesKnockbackTasks, 2, pHit, 4, "Default_knockback");
+    g_oDefaultSchedules.Get(6)->SetSchedule(6, s_aAAIDefaultSchedulesKnockdownTasks, 2, pHit, 4, "Default_knockdown");
+    g_oDefaultSchedules.Get(7)->SetSchedule(7, s_aAAIDefaultSchedulesDeathTasks, 2, TNULL, 0, "Default_Death");
+    g_oDefaultSchedules.Get(8)->SetSchedule(8, s_aAAIDefaultSchedulesFreezeTasks, 2, s_aiAAIDefaultSchedulesFreezeInterrupts, 2, "Default_freeze");
+    g_oDefaultSchedules.Get(9)->SetSchedule(9, s_aAAIDefaultSchedulesSmashedNormalTasks, 2, pHit, 4, "Default_SmashedNormal");
+    g_oDefaultSchedules.Get(10)->SetSchedule(10, s_aAAIDefaultSchedulesSmashedShortTasks, 2, pHit, 4, "Default_SmashedShort");
+    g_oDefaultSchedules.Get(11)->SetSchedule(11, s_aAAIDefaultSchedulesSmashedLongTasks, 2, pHit, 4, "Default_SmashedLong");
 }
 
 extern const AAITask s_aAAIDefaultSchedulesIdleTasks[1] = {{0xF, 0.3f}};
@@ -72,4 +72,4 @@ TClass AAIDefaultSchedules::ms_oClass("AAIDefaultSchedules", &TObject::ms_oClass
                                       AAIDefaultSchedules::DeinitialiseClass,
                                       0x10000, sizeof(AAIDefaultSchedules), 4);
 
-AAIScheduleTable<12> lbl_8012CD70 __asm__("lbl_8012CD70");
+AAIScheduleTable<12> g_oDefaultSchedules __asm__("g_oDefaultSchedules");

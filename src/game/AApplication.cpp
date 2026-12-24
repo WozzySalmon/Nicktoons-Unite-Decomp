@@ -70,7 +70,7 @@ public:
 // In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
 // Declared incomplete so the compiler doesn't use small-data addressing.
 class TUnk800E86DC;
-extern TUnk800E86DC lbl_800E86DC;
+extern TUnk800E86DC g_oPoolAllocators __asm__("g_aPoolAllocators"); // the first of the three
 
 // Used by AApplication::OnCreate.
 // The game's memory pools (game/AMemoryPools.cpp).
@@ -83,7 +83,7 @@ TBOOL fn_7F2ADC30(void);
 }
 extern TINT lbl_801958BC;
 extern TUnk800E86DC *(*lbl_801960A8)();
-extern TUnk800E86DC *(*lbl_801960B0)();
+extern TUnk800E86DC *(*g_pfnStringAllocator)();
 
 class ATextureLibraryManager { // 0x1C bytes
 public:
@@ -101,7 +101,7 @@ class TUnk7F2AC354 {
 public:
     void Unk7F2AC354(ADebugDisplay *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 };
-// TUnk7F2BA68C (made by fn_7F2BA7A4, kept in lbl_80196140) is declared in
+// TUnk7F2BA68C (made by fn_7F2BA7A4, kept in g_pT2GUI) is declared in
 // game/T2GUIElement.h: a second definition here made ProDG write an empty
 // object.
 
@@ -142,7 +142,7 @@ class AModelManagerView {
 public:
     void UnloadAll() __asm__("UnloadAll__13AModelManager"); // fn_7F05F45C
     void Update() __asm__("UpdateLoading__13AModelManager");      // fn_7F05F9DC
-    UNK_SINGLETON_STATICS(AModelManagerView, "lbl_801958A0");
+    UNK_SINGLETON_STATICS(AModelManagerView, "g_pModelManager");
 };
 class AMusicManager {
 public:
@@ -176,7 +176,7 @@ void FreeHudData(void);
 }
 void DestroyHitBlocks();
 extern TINT lbl_80195B18;
-extern TINT lbl_80195B1C;
+extern TINT g_pBossData;
 
 // Used by AApplication::InitApp.
 class ASoundBankView { // vtable at 0x30
@@ -195,8 +195,8 @@ public:
 // game/AEntityAnimUnitTest.cpp's two free functions.
 void LoadEntityData();
 void UnloadEntityData();
-extern TMemory::MemBlock *lbl_800E86D0[];
-extern TINT lbl_80195B20;
+extern TMemory::MemBlock *g_apPoolBlocks[];
+extern TINT g_szEnemyBossDataFile;
 extern "C" {
 void LoadTRB(TINT *, TINT *, TINT) __asm__("LoadTRB__FPP4TTRBPPvPCc");
 void LoadHudData(void);
@@ -263,7 +263,7 @@ AApplication::AApplication()
 
 TUnk800E86DC *GetUnk800E86DC()
 {
-    return &lbl_800E86DC;
+    return &g_oPoolAllocators;
 }
 
 AApplication::~AApplication()
@@ -281,7 +281,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     lbl_801958BC = 1;
     CreatePool(2);
     CreatePool(0);
-    lbl_801960B0 = GetUnk800E86DC;
+    g_pfnStringAllocator = GetUnk800E86DC;
     lbl_801960A8 = GetUnk800E86DC;
 
     PrintMemInfo("1", TNULL);
@@ -311,7 +311,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     if (!m_pGUISystem->Init())
         return TFALSE;
     PrintMemInfo("8", TNULL);
-    lbl_80196140->SetUnk00(new A2GUIRenderer(m_pGUISystem->m_pDisplayContext));
+    g_pT2GUI->SetUnk00(new A2GUIRenderer(m_pGUISystem->m_pDisplayContext));
     new ATextureLibraryManager;
     ATextureLibraryManager::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
@@ -334,7 +334,7 @@ void AApplication::InitApp()
     PrintMemInfo("sound_post_load", TNULL);
     m_pLoadingIcon->Update(0.0f);
     m_pUnk4C = new TUnk7F039648;
-    PrintMemInfo("sound_block", lbl_800E86D0[1]);
+    PrintMemInfo("sound_block", g_apPoolBlocks[1]);
     LoadEntityData();
     m_pProgress = new AGameProgress;
     m_pSaveFile = new ASaveFile(0x2000, 0x20, 0x2040, 0);
@@ -369,7 +369,7 @@ void AApplication::InitApp()
 
     PrintMemInfo("11", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    LoadTRB(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
+    LoadTRB(&lbl_80195B18, &g_pBossData, g_szEnemyBossDataFile);
     LoadHudData();
     new ALivesManager;
     new ATokenManager;
@@ -395,7 +395,7 @@ void AApplication::InitApp()
     PrintMemInfo("16", TNULL);
     m_pLoadingIcon->Update(0.0f);
     m_pDebugDisplay = new ADebugDisplay;
-    ((TUnk7F2AC354 *)lbl_80196140->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
+    ((TUnk7F2AC354 *)g_pT2GUI->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
     m_pDebugDisplay->SetAttachment(8, 8);
     m_pDebugDisplay->m_uiFlags &= ~1;
     m_pUnk3C = new TUnk7F028A38;
@@ -526,8 +526,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 m_pInputDevices->Update(a_fDeltaTime);
             if (m_pGUISystem)
                 m_pGUISystem->Update(a_fDeltaTime);
-            if (lbl_80196140)
-                lbl_80196140->Update(a_fDeltaTime);
+            if (g_pT2GUI)
+                g_pT2GUI->Update(a_fDeltaTime);
             if (AJoinManager::IsSingletonCreated())
                 AJoinManager::GetSingleton()->Update(a_fDeltaTime);
 
@@ -603,7 +603,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pGameStates;
             m_pGameStates = TNULL;
         }
-        delete lbl_80196140->GetUnk00();
+        delete g_pT2GUI->GetUnk00();
         delete AInGameHud::ms_pSingleton;
         if (m_pGUISystem) {
             m_pGUISystem->Shutdown();
@@ -687,7 +687,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pProgress;
         m_pProgress = TNULL;
         UnloadEntityData();
-        UnloadTRB(&lbl_80195B18, &lbl_80195B1C);
+        UnloadTRB(&lbl_80195B18, &g_pBossData);
         FreeHudData();
         DestroyHitBlocks();
         CallbackAF8();
@@ -729,9 +729,9 @@ void AApplication::SetUnk78(TINT a_iUnk)
 // fn_7F0059C4: loads data\strpool.dat
 TBOOL AApplication::CreateUnk59C4()
 {
-    TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &lbl_800E86DC, 0);
+    TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &g_oPoolAllocators, 0);
     TStringPools::ms_pInstance->SetTPString8Pool(pUnk);
-    TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&lbl_800E86DC);
+    TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&g_oPoolAllocators);
     TStringPools::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
     pUnk->Unk7F29F190();
     return TTRUE;

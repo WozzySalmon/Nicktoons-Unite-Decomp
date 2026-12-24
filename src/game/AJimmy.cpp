@@ -37,7 +37,7 @@
 #include "game/TUnk7F1DDAA8.h"
 #include "game/TModelSceneObjectView.h"
 
-extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
 extern TPString8 g_strBlasterAttach __asm__("g_strBlasterAttach"); // "BlasterAttach"
 extern TPString8 g_strBlasterDetach __asm__("g_strBlasterDetach"); // "BlasterDetach"
 extern TPString8 g_strFireBlaster __asm__("g_strFireBlaster"); // "FireBlaster"
@@ -124,7 +124,7 @@ struct TJimmyColour {
 };
 
 AJimmy::AJimmy()
-    : APlayerEntity(0, lbl_80195920 ? g_strJimmycs : g_strJimmy)
+    : APlayerEntity(0, g_iUseCutsceneModels ? g_strJimmycs : g_strJimmy)
     , m_iHandBone(-1)
     , m_iHeadBone(-1)
     , m_pShrinkGun(TNULL)

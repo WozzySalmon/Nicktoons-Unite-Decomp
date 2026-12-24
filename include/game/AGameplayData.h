@@ -361,7 +361,7 @@ public:
 };
 
 // The gameplay tuning (the TRB symbol lbl_80053078 is resolved into the
-// pointer lbl_8019599C at start-up).
+// pointer g_pGameplayData at start-up).
 class AGameplayData {
 public:
     AHealthTuning *m_pHealth; // 0x0
@@ -389,7 +389,7 @@ public:
 
     AHudTuning *GetHud() const;
 
-    static AGameplayData *ms_pSingleton __asm__("lbl_8019599C");
+    static AGameplayData *ms_pSingleton __asm__("g_pGameplayData");
 };
 
 inline AHudTuning *AGameplayData::GetHud() const

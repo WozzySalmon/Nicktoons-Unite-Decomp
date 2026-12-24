@@ -31,7 +31,7 @@ AInGameMessageScreen::~AInGameMessageScreen()
 void AInGameMessageScreen::CreateBackground()
 {
     TFLOAT fWidth, fHeight;
-    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
     m_pBackdrop = new T2GUIRectangle();
     m_pBackdrop->Create(fWidth, fHeight);
     m_pBackdrop->m_iPivot = m_pBackdrop->m_iAnchor = 4;

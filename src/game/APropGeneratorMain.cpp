@@ -32,13 +32,13 @@
 // Free function in AWeaponGhostFist's unit (game/AWeaponGhostFist.h).
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
 extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
-extern const TVector4 lbl_8012A6D0 __asm__("lbl_8012A6D0");
+extern const TVector4 g_vPropPulseColour __asm__("g_vPropPulseColour");
 
 extern TPString8 g_strGeneratorSparks __asm__("g_strGeneratorSparks");
 
@@ -227,16 +227,16 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
         }
         if (bNear == TTRUE) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
-            TVector4 vScale = lbl_8012A6D0 * fScale;
+            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
+            TVector4 vScale = g_vPropPulseColour * fScale;
             m_pAnimD0->GetModelRef()->SetUnk50(vScale);
         } else if (m_fChargeAngle != 0.0f) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
+            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             if (fScale <= 0.1f) {
                 m_fChargeAngle = 0.0f;
             } else {
-                TVector4 vScale = lbl_8012A6D0 * fScale;
+                TVector4 vScale = g_vPropPulseColour * fScale;
                 m_pAnimD0->GetModelRef()->SetUnk50(vScale);
             }
         } else {

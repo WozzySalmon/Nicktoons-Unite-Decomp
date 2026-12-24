@@ -10,11 +10,11 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 extern const TFLOAT lbl_80195A40 __asm__("lbl_80195A40");
 
 // The fan's angle (a static of this unit).
-static TFLOAT s_fFanAngle = lbl_801984C8 * 0.8f;
+static TFLOAT s_fFanAngle = g_fPi * 0.8f;
 
 AFollowPositions::AFollowPositions(APlayerEntity *a_pPlayer)
     : m_iCount(0)
@@ -61,7 +61,7 @@ void AFollowPositions::UpdatePositions()
     if (GetNumFollowers() <= 0)
         return;
 
-    TFLOAT fStart = lbl_801984C8 - s_fFanAngle * 0.5f;
+    TFLOAT fStart = g_fPi - s_fFanAngle * 0.5f;
     TFLOAT fStep;
     if (GetNumFollowers() > 1)
         fStep = s_fFanAngle / (TFLOAT)(GetNumFollowers() - 1);
@@ -81,7 +81,7 @@ void AFollowPositions::UpdatePositions()
     else
         vForward *= lbl_80195A40;
     if (GetNumFollowers() <= 1)
-        vForward.RotateY(lbl_801984C8);
+        vForward.RotateY(g_fPi);
     else
         vForward.RotateY(fStart);
 

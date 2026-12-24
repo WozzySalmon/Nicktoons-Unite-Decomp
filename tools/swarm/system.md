@@ -26,7 +26,7 @@ Matching decomp: C++ compiled by SN Systems ProDG (GCC 2.95) must match retail `
 
 - Keep `#include <new>` first in ProDG units so `.rodata` starts with `"bad_alloc"`.
 - Every symbol in `config/GNOE78/symbols.txt` must be unique (rename via `python3 tools/rename.py OLD NEW`). Never mark a renamed symbol `scope:local`, except compiler-generated per-unit functions (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`).
-- Evidence-based naming only: rename a symbol only when its own code, a string, or a reference decomp proves the name. Keep address names (`TUnk7F055728`, `lbl_800E86DC`) for unknown classes and globals.
+- Evidence-based naming only: rename a symbol only when its own code, a string, or a reference decomp proves the name. Keep address names (`TUnk7F055728`, `g_aPoolAllocators`) for unknown classes and globals.
 - Calling unverified functions or globals: declare with the original label instead of inventing a name in `symbols.txt`:
   `void Init() __asm__("fn_7F0115C4");`
   `static TUnkX *ms_pSingleton __asm__("lbl_80195874");`

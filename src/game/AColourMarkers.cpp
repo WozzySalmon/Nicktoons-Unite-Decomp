@@ -26,13 +26,13 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strFlashPickupCommon __asm__("g_strFlashPickupCommon");
 extern TPString8 g_strFlashPickupHealth __asm__("g_strFlashPickupHealth");
 extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
 extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
 extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
-extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *g_pGameplayData __asm__("g_pGameplayData");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
 extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
@@ -40,12 +40,12 @@ extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosio
 extern TPString8 g_strPlanktonLaserFlash __asm__("g_strPlanktonLaserFlash");
 extern TPString8 g_strPlanktonLaserGround __asm__("g_strPlanktonLaserGround");
 extern TPString8 g_strSelection __asm__("g_strSelection");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
-extern const TFLOAT lbl_801984D0;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fTwoPi;
+extern const TFLOAT g_fPi;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -135,7 +135,7 @@ void AColourMarkers::Update()
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
                     pParticle->SetPositionRef(vGround);
-                    pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
+                    pParticle->SetAngles(-g_fHalfPi, 0.0f, 0.0f);
                     bPlaced = TTRUE;
                 }
             }
@@ -158,7 +158,7 @@ void AColourMarkers::Update()
                     TMath::Clip(fAngleX, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
                     TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                     TMath::Clip(fAngleZ, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
-                    pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
+                    pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
                     bPlaced = TTRUE;
                 }
             }

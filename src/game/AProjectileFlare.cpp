@@ -23,8 +23,8 @@ extern TPString8 g_strFlare;
 extern TPString8 g_strFlareSmoke;
 extern TPString8 g_strFlareTrail;
 extern TINT lbl_80198068;
-extern const TFLOAT lbl_801984CC;
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(AProjectileFlare, AProjectile, 0x10000, 16);
 
@@ -90,8 +90,8 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         AProjectile::Update(a_fDeltaTime);
 
         m_fSpiralAngle = 2.0f * m_vVelocity.Magnitude() * a_fDeltaTime + m_fSpiralAngle;
-        if (lbl_801984D0 <= m_fSpiralAngle)
-            m_fSpiralAngle -= lbl_801984D0;
+        if (g_fTwoPi <= m_fSpiralAngle)
+            m_fSpiralAngle -= g_fTwoPi;
 
         TVector4 vRot;
         TMath::SinCos(m_fSpiralAngle, vRot.x, vRot.z);
@@ -160,8 +160,8 @@ void AProjectileFlare::SpawnFallingFlares()
         aDirs[0] = m_vUnkA0;
         aDirs[1] = m_vUnkA0;
         aDirs[2] = m_vUnkA0;
-        aDirs[1].RotateY(lbl_801984CC * 0.5f);
-        aDirs[2].RotateY(lbl_801984CC * -0.5f);
+        aDirs[1].RotateY(g_fHalfPi * 0.5f);
+        aDirs[2].RotateY(g_fHalfPi * -0.5f);
         for (TINT i = 0; i < 3; i++) {
             TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, m_vPosition, aDirs[i]);
             if (pProjectile) {

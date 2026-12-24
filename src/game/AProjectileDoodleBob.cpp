@@ -32,7 +32,7 @@ extern TPString8 g_strPooledIdle __asm__("g_strPooledIdle");
 
 extern TPString8 g_strOpen __asm__("g_strOpen");
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Free functions in game/ADoodleLure.cpp, which keeps the original's code.
 
@@ -80,18 +80,18 @@ void AProjectileDoodleBob::CreateAnimations()
         TRef<ANamedAnimationSet> oSet = m_pAnim40->m_oAnimations.GetNamedAnimationSet();
         pSet = oSet.Get();
     }
-    m_pAnim44 = new ANamedAnimation(&lbl_80197624);
+    m_pAnim44 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pAnim44->Create(&g_strPooledIdle, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim44);
 
-    m_pAnim48 = new ANamedAnimation(&lbl_80197624);
+    m_pAnim48 = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_iUnk10 = 0;
     m_pAnim48->Create(&g_strLoop, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim48);
 
-    m_pAnim4C = new ANamedAnimation(&lbl_80197624);
+    m_pAnim4C = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_oVec.y = 0.13f;
     oVec.m_iUnk10 = 0;
     m_pAnim4C->Create(&g_strOpen, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
@@ -197,7 +197,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 m_vVelocity.Negate3();
                 oMatrix.SetTranslation(vPrev);
                 TVector4 vRotated = m_vVelocity;
-                vRotated.RotateY(lbl_801984C8);
+                vRotated.RotateY(g_fPi);
                 vRotated.y = 0.0f;
                 m_vVelocity.x = 0.0f;
                 m_vVelocity.z = 0.0f;
@@ -311,7 +311,7 @@ TBOOL AProjectileDoodleBob::FindSwitchBelow(TVector4 &a_rOut, TFLOAT a_fUnk)
     if (iCount == 0)
         return TFALSE;
 
-    T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, iCount, iCount);
+    T2DynamicVector<ANTWorldEntity *> oVector(&g_oGlobalAllocator, iCount, iCount);
     for (TUINT32 i = 0; i < iCount; i++) {
         if (oEntities[i]->IsVisible() == 1 &&
             oEntities[i]->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
@@ -381,7 +381,7 @@ void AProjectileDoodleBob::StartUnfold()
     const TVector4 &rcPos = m_vPosition;
     TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - rcPos;
     vDirection.Normalise();
-    vDirection.RotateY(lbl_801984CC);
+    vDirection.RotateY(g_fHalfPi);
     oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());

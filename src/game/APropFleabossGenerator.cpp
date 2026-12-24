@@ -40,7 +40,7 @@ APropFleabossGenerator::~APropFleabossGenerator()
         if (m_apModels[i]) {
             AModelInstance *pModel = m_apModels[i].Get();
             m_apModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
         if (m_apEffects[i]) {
             m_apEffects[i]->Kill();
@@ -51,22 +51,22 @@ APropFleabossGenerator::~APropFleabossGenerator()
     if (m_oUnk110) {
         AModelInstance *pModel = m_oUnk110.Get();
         m_oUnk110 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_oUnk114) {
         AModelInstance *pModel = m_oUnk114.Get();
         m_oUnk114 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_oUnk124) {
         AModelInstance *pModel = m_oUnk124.Get();
         m_oUnk124 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_oUnk128) {
         AModelInstance *pModel = m_oUnk128.Get();
         m_oUnk128 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -76,7 +76,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     for (TINT i = 0; i < 3; i++) {
         if (!m_apModels[i]) {
-            m_apModels[i] = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenimpact"));
+            m_apModels[i] = g_pModelManager->CreateInstance(TString8("fx_fleabossgenimpact"));
             m_apModels[i]->SetVisible(1);
             m_apModels[i]->SetBlendModeAlpha();
             m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -87,7 +87,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_iCentreBone = m_apModels[0]->GetBone(TString8("dummy05"));
 
     if (!m_oUnk110) {
-        m_oUnk110 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgencharge"));
+        m_oUnk110 = g_pModelManager->CreateInstance(TString8("fx_fleabossgencharge"));
         m_oUnk110->SetVisible(1);
         m_oUnk110->SetMatrix(TMatrix44::IDENTITY);
         m_oUnk110->SetBlendModeAlpha();
@@ -95,7 +95,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oUnk110->SetFXMaterialFlag(0);
     }
     if (!m_oUnk114) {
-        m_oUnk114 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenchargeadd"));
+        m_oUnk114 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenchargeadd"));
         m_oUnk114->SetVisible(1);
         m_oUnk114->SetMatrix(TMatrix44::IDENTITY);
         m_oUnk114->SetBlendModeAlpha();
@@ -103,14 +103,14 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oUnk114->SetFXMaterialFlag(0);
     }
     if (!m_oUnk124) {
-        m_oUnk124 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenglow"));
+        m_oUnk124 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenglow"));
         m_oUnk124->SetVisible(1);
         m_oUnk124->SetBlendModeAlpha();
         m_oUnk124->SetMatrix(TMatrix44::IDENTITY);
         m_oUnk124->m_iFlags |= 0x10;
     }
     if (!m_oUnk128) {
-        m_oUnk128 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgensphere"));
+        m_oUnk128 = g_pModelManager->CreateInstance(TString8("fx_fleabossgensphere"));
         m_oUnk128->SetVisible(1);
         m_oUnk128->SetBlendModeAlpha();
         m_oUnk128->SetMatrix(TMatrix44::IDENTITY);

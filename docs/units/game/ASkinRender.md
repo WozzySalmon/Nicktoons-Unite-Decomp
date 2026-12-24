@@ -12,7 +12,7 @@ fn_7F05B9B0 from the model's flag 8). r3 is the TModelInstance (model at
 AModelInstance + 0x90 ({scale vector, the instance}), so ASkinRenderData is
 now that 8-byte record and both are declared as free functions under their
 old symbols. fn_7F054400 saves the LOD's mesh materials, renders the LOD
-twice (pass 0 with lbl_801958B4's material, pass 1 with AModelInstance
+twice (pass 0 with g_pSkinMaterial's material, pass 1 with AModelInstance
 0x98's) under the model-view matrix scaled by the instance's scale
 (lbl_8010D990 keeps the unscaled one), then restores the materials. The
 pass choice is a `switch` (its `cmpwi cr7,1` is shared with the loop
@@ -24,7 +24,7 @@ the loops change nothing.
 ## AMultiViewportManager: fn_7F054764 (near-miss, same code apart from registers)
 
 <!-- archive: L17707-L17726 -->
-The normal custom render callback. It starts from lbl_80195864's colours
+The normal custom render callback. It starts from g_pLightingData's colours
 blended `a + ((b - a) * (TINT)(1.0f * 255.0f) >> 8)` (a float blend amount:
 with a literal 255 GCC uses shift-and-subtract instead of `mulli`, and the
 `255.0f` load is what keeps f30 = 255.0 for the later conversions). The

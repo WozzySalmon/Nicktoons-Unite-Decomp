@@ -35,7 +35,7 @@ TDEFINE_CLASS(AAISteer, ANTEntityComponent, 0x10000, 16);
 // straight ahead).
 // The diagonal factors of AttemptSteer's bounding boxes (1.414, in .sdata:
 // statics the original could change).
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TFLOAT lbl_80195CAC;
 
 extern TFLOAT lbl_80195CB0;
@@ -45,7 +45,7 @@ extern TFLOAT lbl_80195CB0;
 extern TFLOAT lbl_80195CB4;
 
 AAISteer::AAISteer()
-    : m_lSuggestions(&lbl_80197624, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL), m_fLastSolution(-10000.0f)
+    : m_lSuggestions(&g_oGlobalAllocator, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL), m_fLastSolution(-10000.0f)
 {
 }
 

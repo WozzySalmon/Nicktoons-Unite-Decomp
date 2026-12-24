@@ -176,8 +176,8 @@ void AWeaponStarFlinger::AttachToBone(AAnimatableObject *a_pData, TINT a_iIndex)
 {
     TMatrix44 oMatrix;
     static_cast<ANTWorldEntityAnimated *>(GetEntity())->m_pAnimD0->GetModelRef()->GetBoneMatrix(a_iIndex, oMatrix);
-    oMatrix.RotateX2(lbl_801984C8);
-    oMatrix.RotateZ2(lbl_801984C8);
+    oMatrix.RotateX2(g_fPi);
+    oMatrix.RotateZ2(g_fPi);
     a_pData->GetModelRef()->SetMatrix(oMatrix);
 }
 

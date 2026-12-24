@@ -14,7 +14,7 @@ extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
 void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // TMath::PI, with the other math constants in .sdata2.
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 const TVector4 TVector4::VEC_ZERO(0, 0, 0, 1);
 const TVector4 TVector4::VEC_POSX(1, 0, 0, 1);
@@ -249,7 +249,7 @@ TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
     if (fCos > 1.0f)
         return 0.0f;
     if (fCos < -1.0f)
-        return lbl_801984C8;
+        return g_fPi;
     return fn_7F311134(fCos);
 }
 

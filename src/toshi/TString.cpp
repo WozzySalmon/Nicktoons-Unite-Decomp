@@ -18,7 +18,7 @@
 #include <string.h>
 
 // The global allocator object, in toshi/TMemory.cpp.
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 TPString8Static *TPString8Static::ms_pHead = TNULL;
@@ -31,7 +31,7 @@ TBOOL TPString8Static::ms_bInitialised = TFALSE;
 TWCHAR lbl_801960A4[2] = { 0 };
 T2Allocator *(*lbl_801960A8)() = TString16::GetDefaultAllocatorCB;
 TCHAR lbl_801960AC[4] = { 0 };
-T2Allocator *(*lbl_801960B0)() = TString8::GetDefaultAllocatorCB;
+T2Allocator *(*g_pfnStringAllocator)() = TString8::GetDefaultAllocatorCB;
 
 TPString8Static::TPString8Static(const TCHAR *a_szString)
     : m_oString((TPooledString8 *)TNULL)
@@ -93,7 +93,7 @@ extern "C" TWCHAR *fn_8000B234(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_
 
 T2Allocator *TString16::GetDefaultAllocatorCB()
 {
-    return &lbl_80197624;
+    return &g_oGlobalAllocator;
 }
 
 T2Allocator *TString16::GetAllocator()
@@ -401,12 +401,12 @@ TString16 &TString16::operator+=(const TWCHAR *a_wszString)
 
 T2Allocator *TString8::GetDefaultAllocatorCB()
 {
-    return &lbl_80197624;
+    return &g_oGlobalAllocator;
 }
 
 T2Allocator *TString8::GetAllocator()
 {
-    return lbl_801960B0();
+    return g_pfnStringAllocator();
 }
 
 TString8::TString8(T2Allocator *a_pAllocator)
@@ -1085,4 +1085,4 @@ TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
 }
 
 TThreadManager *TThreadManager::ms_pSingleton;
-TThreadManager g_oThreadManager __asm__("lbl_8012F168");
+TThreadManager g_oThreadManager __asm__("g_oThreadManager");

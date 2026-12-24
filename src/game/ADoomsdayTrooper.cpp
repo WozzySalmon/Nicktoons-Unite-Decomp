@@ -25,7 +25,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AModelManager.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk80195AFC.h"
+#include "game/ADoomsdayTrooperData.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ADizzyStars.h"
 #include "game/AWeaponWaterSprayImpl.h"
@@ -130,7 +130,7 @@ TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
 
 ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk) __asm__("FindPlayerEntity__15AEnemyBehaviouri"); // AEnemyBehaviour::FindPlayerEntity
 
-extern void *lbl_801958A0 __asm__("lbl_801958A0");
+extern void *g_pModelManager __asm__("g_pModelManager");
 
 extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
@@ -138,9 +138,9 @@ extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight"
 
 extern TPString8 g_strDdtrooperFiringglow __asm__("g_strDdtrooperFiringglow");
 
-extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 
@@ -342,7 +342,7 @@ void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
     // `HasShield` is set, AEnemy only gets it if there is an output
     // vector, the behaviour finds the attacker, and the angle between the
     // facing and the direction to the attacker passes both tests against
-    // lbl_801984CC.
+    // g_fHalfPi.
     if (m_oShield.IsUp()) {
         m_oShield.HandleMessage(a_pUnk, a_iUnk, a_pOut);
         return;
@@ -360,7 +360,7 @@ void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
         TVector4 vFacing = GetFacing();
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDir);
-        if (fAngle > -lbl_801984CC || fAngle < lbl_801984CC)
+        if (fAngle > -g_fHalfPi || fAngle < g_fHalfPi)
             return;
         AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
     } else {
@@ -752,7 +752,7 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
             m_fGlowTurnTime -= a_fDeltaTime;
             if (m_fGlowTurnTime < 0.0f) {
                 m_fGlowTurnTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
-                TFLOAT fTwoPi = lbl_801984D0;
+                TFLOAT fTwoPi = g_fTwoPi;
                 m_pModel428->m_fTurn = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
             }
         }
@@ -786,7 +786,7 @@ void ADoomsdayTrooper::StopMissileEffect()
     if (m_pModel428 != TNULL) {
         AModelInstance *pOld = m_pModel428;
         m_pModel428 = TNULL;
-        DestroyInstance(lbl_801958A0, pOld);
+        DestroyInstance(g_pModelManager, pOld);
     }
 }
 
@@ -877,10 +877,10 @@ TINT ADoomsdayTrooper::GetStartHealth()
 {
     TINT iState = GetEnemyType();
     switch (iState) {
-    case 6: return g_pUnk80195AFC->m_pUnk0[0];
-    case 7: return g_pUnk80195AFC->m_pUnk0[2];
-    case 8: return g_pUnk80195AFC->m_pUnk0[1];
-    case 9: return g_pUnk80195AFC->m_pUnk0[3];
+    case 6: return g_pDoomsdayTrooperData->m_pUnk0[0];
+    case 7: return g_pDoomsdayTrooperData->m_pUnk0[2];
+    case 8: return g_pDoomsdayTrooperData->m_pUnk0[1];
+    case 9: return g_pDoomsdayTrooperData->m_pUnk0[3];
     default: return 0xA;
     }
 }

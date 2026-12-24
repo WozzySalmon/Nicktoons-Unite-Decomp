@@ -24,7 +24,7 @@ TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("IsEnemyAttack__Fi");
 
 extern TPString8 g_strAnimLoop;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern const TFLOAT lbl_80198388;
 extern const TFLOAT lbl_80198398;
 
@@ -92,7 +92,7 @@ AShield::~AShield()
 void AShield::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet().Get();
-    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pAnimation->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);

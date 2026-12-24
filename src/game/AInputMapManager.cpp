@@ -9,7 +9,7 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 typedef AInputMapManager::DoodadNameMap NameMap;
 typedef AInputMapManager::KeyMap KeyMap;
 typedef AInputMapManager::CommandMap CommandMap;
@@ -83,8 +83,8 @@ static TSTRIPPED const TCHAR *AInputMapManager_StrippedString()
 }
 
 AInputMapManager::AInputMapManager()
-    : m_pActiveInputMap(TNULL), m_oDoodadToNameMap(&lbl_80197624), m_oKeyMap(&lbl_80197624),
-      m_oCommandMap(&lbl_80197624)
+    : m_pActiveInputMap(TNULL), m_oDoodadToNameMap(&g_oGlobalAllocator), m_oKeyMap(&g_oGlobalAllocator),
+      m_oCommandMap(&g_oGlobalAllocator)
 {
     InitGamepadDoodads();
     InitCommandMap();

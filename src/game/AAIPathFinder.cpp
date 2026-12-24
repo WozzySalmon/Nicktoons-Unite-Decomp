@@ -13,7 +13,7 @@
 #include "game/ANTWorldEntity.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
 // The cache search's node range (4.0f in .sdata2, outside this unit's data:
 // declared only, so that it is loaded rather than folded).
@@ -23,7 +23,7 @@ TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
 
 
 AAIPathFinder::AAIPathFinder()
-    : ANTEntityComponent(), m_pProbe(TNULL), m_iMoveMask(0xFF), m_oNodes(&lbl_80197624, 0x10, 0x10)
+    : ANTEntityComponent(), m_pProbe(TNULL), m_iMoveMask(0xFF), m_oNodes(&g_oGlobalAllocator, 0x10, 0x10)
 {
 }
 

@@ -3,7 +3,7 @@
 
 #include "toshi/TStack.h"
 
-// A 0x50-byte block of the global pool (lbl_80125800, 0x400 blocks).
+// A 0x50-byte block of the global pool (g_oCollisionHitPool, 0x400 blocks).
 struct TUnk7F062634Block {
     TINT m_iUnk00;           // 0x0
     TUINT8 m_aUnk04[0x4C];

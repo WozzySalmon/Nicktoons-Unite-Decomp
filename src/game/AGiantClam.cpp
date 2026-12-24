@@ -31,7 +31,7 @@ extern TPString8 g_strGiantclamSpit __asm__("g_strGiantclamSpit");
 extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
 extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
 extern TPString8 g_strMat __asm__("g_strMat");
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
 // Other units' functions.
 
@@ -53,7 +53,7 @@ inline TINT AGiantClam::GetEnemyType() { return 0xB; }
 inline TINT AGiantClam::CanBeFrozen() { return 0; }
 
 AGiantClam::AGiantClam()
-    : AEnemy(g_strGiantclam), m_vecPlayers(&lbl_80197624, 4, 4),
+    : AEnemy(g_strGiantclam), m_vecPlayers(&g_oGlobalAllocator, 4, 4),
       m_aUnk418(), m_vVictimPosition(TVector4::VEC_ZERO), m_pVictim(TNULL), m_aUnk434()
 {
     ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);

@@ -4,7 +4,7 @@
 #include "game/AEnemyBehaviour.h"
 
 // The popper enemy's AI behaviour (0x130 bytes). Slot 14 compares the target's
-// direction and distance with the tables at lbl_80195B70, then starts one of
+// direction and distance with the tables at g_pPopperData, then starts one of
 // APopperSchedule's schedules 0x6C-0x6E. The code is in
 // src/game/APopperBehaviour.cpp.
 class APopperBehaviour : public AEnemyBehaviour {

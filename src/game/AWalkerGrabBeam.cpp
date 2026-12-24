@@ -26,13 +26,13 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strFlashPickupCommon __asm__("g_strFlashPickupCommon");
 extern TPString8 g_strFlashPickupHealth __asm__("g_strFlashPickupHealth");
 extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
 extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
 extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
-extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *g_pGameplayData __asm__("g_pGameplayData");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
 extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
@@ -40,12 +40,12 @@ extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosio
 extern TPString8 g_strPlanktonLaserFlash __asm__("g_strPlanktonLaserFlash");
 extern TPString8 g_strPlanktonLaserGround __asm__("g_strPlanktonLaserGround");
 extern TPString8 g_strSelection __asm__("g_strSelection");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
-extern const TFLOAT lbl_801984D0;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fTwoPi;
+extern const TFLOAT g_fPi;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -69,8 +69,8 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
     , m_iUnk84(0)
     , m_fUnk88(a_f3)
 {
-    m_aoModels[0] = lbl_801958A0->CreateInstance(a_rName1);
-    m_aoModels[1] = lbl_801958A0->CreateInstance(a_rName2);
+    m_aoModels[0] = g_pModelManager->CreateInstance(a_rName1);
+    m_aoModels[1] = g_pModelManager->CreateInstance(a_rName2);
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetVisible(0);
         m_aoModels[i]->m_iFlags |= 0x10;
@@ -79,7 +79,7 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
         m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pBossData->m_pAttackRanges->m_fWalkerGrabRange));
     }
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_glowgreen", 0);
         m_oEnd = pManager->CreateInstance(oName);
     }
@@ -95,13 +95,13 @@ AWalkerGrabBeam::~AWalkerGrabBeam()
     if (m_oEnd != TNULL) {
         AModelInstance *pModel = m_oEnd;
         m_oEnd = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aoModels[i];
         if (pModel != TNULL) {
             m_aoModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }
@@ -231,9 +231,9 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
     vDirection.Normalise();
     TVector4 vSide = vDirection;
     vSide *= 0.4f;
-    vSide.RotateY(-lbl_801984CC);
+    vSide.RotateY(-g_fHalfPi);
     vLeft += vSide;
-    vSide.RotateY(lbl_801984C8);
+    vSide.RotateY(g_fPi);
     vRight += vSide;
 
     void *pFilter = TNULL;

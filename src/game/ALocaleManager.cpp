@@ -13,7 +13,7 @@ const TCHAR *g_apszLanguageFiles[7] = {"Data/Locale/eng.trb", "Data/Locale/eng-u
                                        "Data/Locale/fre.trb"};
 
 // The game's memory blocks (the locale's buffer comes from the third).
-extern TMemory::MemBlock *lbl_800E86D0[];
+extern TMemory::MemBlock *g_apPoolBlocks[];
 
 // The size of the locale buffer: the TRB's header and symbol table (read
 // first) and 0x40000 bytes of strings.
@@ -25,7 +25,7 @@ static inline TUINT LocaleBufferSize()
 
 ALocaleManager::ALocaleManager()
     : T2Locale(7, 0x40000,
-               m_pLocaleBuffer = TMalloc(LocaleBufferSize(), lbl_800E86D0[2], TNULL, -1))
+               m_pLocaleBuffer = TMalloc(LocaleBufferSize(), g_apPoolBlocks[2], TNULL, -1))
 {
 }
 

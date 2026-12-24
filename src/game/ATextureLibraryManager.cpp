@@ -114,7 +114,7 @@ public:
 // file (0x30 bytes).
 class TTextureLibrary : public T2GenericDList::Node {
 public:
-    TTextureLibrary(TTRB *a_pTRB) : m_oRecords(&lbl_80197624, 0x40, 4), m_pTRB(a_pTRB) {}
+    TTextureLibrary(TTRB *a_pTRB) : m_oRecords(&g_oGlobalAllocator, 0x40, 4), m_pTRB(a_pTRB) {}
 
     TTextureStack m_oRecords; // 0x8
     TTRB *m_pTRB;             // 0x2C

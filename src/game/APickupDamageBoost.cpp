@@ -10,7 +10,7 @@
 TDEFINE_CLASS(APickupDamageBoost, APickupSmall, 0x10000, 16);
 
 extern TPString8 g_strPickupDamage __asm__("g_strPickupDamage");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 APickupDamageBoost::APickupDamageBoost()
     : APickupSmall(0x81, TString8("damageboost"), TString8("damageboostrays"),
@@ -24,7 +24,7 @@ APickupDamageBoost::APickupDamageBoost()
         TString8 oName("damageboostrays");
         TString8 oName2("damageboostrays");
         m_aEffects[i].Create(
-            oName, oName2, lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f,
+            oName, oName2, g_fTwoPi * 0.1f, g_fTwoPi * -0.12f,
             (TFLOAT)i * (1.0f / 3.0f));
     }
 

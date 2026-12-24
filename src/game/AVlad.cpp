@@ -35,7 +35,7 @@
 #include "game/ADefaultCollisionFlags.h"
 #include "game/AProjectileVlad.h"
 
-extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
+extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // The three pooled strings built in this unit's static initialiser.
 static TPString8Static s_strVladCapeLp("cape_lp");
@@ -44,13 +44,13 @@ static TPString8Static s_strVladFastMissileFire("FastMissileFire");
 
 static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
 // Helpers whose units are still the original's code. Their names are the
 // addresses of the functions (no Toshi decomp names them).
 
 // The damage of a hit of type a_iType (from the tuning values at
-// lbl_8019599C).
+// g_pGameplayData).
 TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
 
 // Whether a hit type is one of the attacks (1 to 0x38).
@@ -77,7 +77,7 @@ AVlad::AVlad()
     , m_fUnk434(0.0f)
     , m_fStunRecovery(-1.0f)
     , m_fUnk43C(0.0f)
-    , m_oVec480(&lbl_80197624, 4, 4)
+    , m_oVec480(&g_oGlobalAllocator, 4, 4)
     , m_oFistEffect(&AVladStrings::ms_strVladFistFire, &AVladStrings::ms_strVladFistChargeup)
     , m_oFistAttack(static_cast<ANTCharEntity *>(this))
 {

@@ -29,7 +29,7 @@
 
 
 // The global allocator (OpenToshi's GetGlobalAllocator()).
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Tests one of the entity's flags (bit 2: it can jump).
 static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
@@ -50,7 +50,7 @@ static TFLOAT s_fMaxPathCostFactor = 2.0f;
 static TFLOAT s_fJumpCostFactor = 1.414f;
 
 AAINetwork::AAINetwork()
-    : m_uiNextNodeID(0), m_pNodeHash(TNULL), m_oNodePool(&lbl_80197624, 1), m_oLinkPool(&lbl_80197624, 1),
+    : m_uiNextNodeID(0), m_pNodeHash(TNULL), m_oNodePool(&g_oGlobalAllocator, 1), m_oLinkPool(&g_oGlobalAllocator, 1),
       m_oShow("network_show", false), m_oShowNodeSegment("network_show_node_segment", true)
 {
     FillAStarPool();
@@ -767,7 +767,7 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 #include "game/AAINetworkProbeEntity.h"
 
 // cos(50 degrees), read from .sdata2 and negated at run time.
-extern const TFLOAT g_fProbeGroundCos __asm__("lbl_801981D0");
+extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
 
 // The link builder's ground search: only floors flatter than 50 degrees.
 // The original's vtable (lbl_80096588) has a null destructor slot.
@@ -870,7 +870,7 @@ void AAINetwork::BuildSegments()
 
     T2DList<SegmentEntry>::Iterator itClosed;
     T2DList<SegmentEntry>::Iterator itClosedEnd;
-    T2DynamicVector<AAINode *> oUnused(&lbl_80197624, 0x40, 0x40);
+    T2DynamicVector<AAINode *> oUnused(&g_oGlobalAllocator, 0x40, 0x40);
     TINT iNumNodes = m_pNodes->Size();
     TINT iCount = 0;
     TUINT8 uiNextSegment = 1;
@@ -1023,7 +1023,7 @@ static TFLOAT s_fMaxArea = 4.0f;
 
 // The distance within which a node stops PlaceNodeOnTriangle placing another (read
 // from .sdata2).
-extern const TFLOAT g_fPlaceNodeRange __asm__("lbl_801981CC");
+extern const TFLOAT g_fPlaceNodeRange __asm__("g_fPlaceNodeRange");
 
 static inline void SetPosition(AAINode *a_pNode, const TVector4 &a_rPosition) { a_pNode->m_vPosition = a_rPosition; }
 

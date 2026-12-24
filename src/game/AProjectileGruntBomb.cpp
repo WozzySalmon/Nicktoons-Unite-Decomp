@@ -23,7 +23,7 @@ extern TPString8 g_strExplosionSparks;
 extern TPString8 g_strGruntBall;
 extern TPString8 g_strGruntBallTrail;
 extern const TUINT32 lbl_80198068;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(AProjectileGruntBomb, AProjectile, 0x10000, 16);
 
@@ -89,14 +89,14 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 
             m_apParticles[i]->m_vPosition = a_rUnk10;
             m_apParticles[i]->m_fSize = m_fPhase;
-            SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
+            SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * g_fPi);
         }
     }
 
     if (m_apParticles[0])
-        SetUnk30(m_apParticles[0], 0.0f, 0.0f, lbl_801984C8);
+        SetUnk30(m_apParticles[0], 0.0f, 0.0f, g_fPi);
     if (m_apParticles[1])
-        SetUnk30(m_apParticles[1], 0.0f, 0.0f, -lbl_801984C8);
+        SetUnk30(m_apParticles[1], 0.0f, 0.0f, -g_fPi);
 
     m_oShadow.Start();
     SetFuseSound(TTRUE);

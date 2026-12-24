@@ -35,7 +35,7 @@ struct TUnk800E8564 {
     TUINT16 m_uiHeight;  // 0x6
     TUINT8 m_aUnk08[0x34];
 };
-extern "C" TUnk800E8564 lbl_800E8564;
+extern "C" TUnk800E8564 g_oRenderMode;
 
 // FMOD: FSOUND_Update, FSOUND_IsPlaying, FSOUND_GetPaused and
 // FSOUND_SetPaused.
@@ -46,7 +46,7 @@ extern "C" signed char fn_7F2D9A88(TINT a_iChannel, signed char a_bPause);
 
 // The messages for each row: cover open, no disc, wrong disc, retry and
 // fatal error (main.dol's .data, the texts in its .rodata).
-extern "C" const TCHAR *lbl_800B6F40[][5];
+extern "C" const TCHAR *g_apszDiscErrors[][5];
 
 // Whether each of the 64 sound channels was paused (or not playing) when
 // the screen came up.
@@ -104,7 +104,7 @@ void ADiscErrorScreen::Show()
             TResetMonitor::ms_pSingleton->CheckReset(1);
         fn_7F2D77C0();
         fn_80041DFC();
-        fn_80041AAC(45, (lbl_800E8564.m_uiHeight >> 1) - 36, szMessage);
+        fn_80041AAC(45, (g_oRenderMode.m_uiHeight >> 1) - 36, szMessage);
         fn_80041F0C();
     } while (fn_80022D48() == 0);
 
@@ -120,15 +120,15 @@ const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
         case 5:
-            return lbl_800B6F40[m_iMessageRow][0];
+            return g_apszDiscErrors[m_iMessageRow][0];
         case 4:
-            return lbl_800B6F40[m_iMessageRow][1];
+            return g_apszDiscErrors[m_iMessageRow][1];
         case 6:
-            return lbl_800B6F40[m_iMessageRow][2];
+            return g_apszDiscErrors[m_iMessageRow][2];
         case 11:
-            return lbl_800B6F40[m_iMessageRow][3];
+            return g_apszDiscErrors[m_iMessageRow][3];
         case -1:
-            return lbl_800B6F40[m_iMessageRow][4];
+            return g_apszDiscErrors[m_iMessageRow][4];
         default:
             return TNULL;
     }

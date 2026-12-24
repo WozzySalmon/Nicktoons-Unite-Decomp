@@ -7,9 +7,9 @@
 
 // ---- ASoundBankLoader: the sound loader ----
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
-ASoundBankLoader::ASoundBankLoader() : m_oUnk4(&lbl_80197624, 10, 10), m_oUnk1C(&lbl_80197624, 10, 10)
+ASoundBankLoader::ASoundBankLoader() : m_oUnk4(&g_oGlobalAllocator, 10, 10), m_oUnk1C(&g_oGlobalAllocator, 10, 10)
 {
 }
 

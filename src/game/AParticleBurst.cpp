@@ -13,8 +13,8 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
-extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
 {
@@ -35,11 +35,11 @@ void AParticleBurst::StartDelayed(const TMatrix44 &a_rMatrix)
 
 void AParticleBurst::Burst()
 {
-    AParticleSystemGeneric *pSystem = lbl_80195DF0->StartEffect(
+    AParticleSystemGeneric *pSystem = g_pParticleManager->StartEffect(
         m_strEffect, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
     if (pSystem) {
         AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strEffect);
-        TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iCount;
+        TFLOAT fStep = g_fTwoPi / (TFLOAT)(TUINT)m_iCount;
         for (TUINT i = 0; i < (TUINT)m_iCount; i++) {
             AParticle *pParticle = pEmitter->EmitOne();
             m_oUnk10.RotateZ2(fStep);

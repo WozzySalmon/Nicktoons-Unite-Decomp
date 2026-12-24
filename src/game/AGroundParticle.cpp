@@ -12,7 +12,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 
-extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 AGroundParticle::AGroundParticle(TFLOAT a_fRange, const TVector4 &a_rcColour, TFLOAT a_fSpinSpeed)
 {

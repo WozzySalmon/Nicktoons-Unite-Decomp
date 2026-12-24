@@ -22,8 +22,8 @@ TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 }
-extern const TFLOAT lbl_801984E8 __asm__("lbl_801984E8");
-extern TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TFLOAT g_fMinFloat __asm__("g_fMinFloat");
+extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 TClass *AParticleEmitterQuad::GetClass() const { return &ms_oClass; }
 
@@ -32,7 +32,7 @@ TObject *AParticleEmitterQuad::CreateTObjectInPlace(void *a_pPtr) { return new (
 void AParticleEmitterQuad::InitialiseClass() {}
 void AParticleEmitterQuad::DeinitialiseClass() {}
 
-TObject *AParticleEmitterQuad::CreateTObject() { return new (g_pUnk800E86D0[0]) AParticleEmitterQuad(); }
+TObject *AParticleEmitterQuad::CreateTObject() { return new (g_apPoolBlocks[0]) AParticleEmitterQuad(); }
 
 AParticleEmitterQuad::AParticleEmitterQuad() {}
 
@@ -184,7 +184,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     TVector4 vDir = m_pData->m_pSystem->m_vDirection;
     TVector4 vRight;
     TVector4 vUp = TVector4::VEC_NEGY;
-    if (lbl_801984E8 < TMath::Abs(TVector4::DotProduct3(vDir, vUp)))
+    if (g_fMinFloat < TMath::Abs(TVector4::DotProduct3(vDir, vUp)))
         vUp = TVector4::VEC_POSZ;
 
     vRight.CrossProduct(vDir, vUp);
@@ -254,9 +254,9 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
         TMatrix44::TransformVector(a_rB.AsVector3(), *pMatrix, a_rB.AsVector3());
         TMatrix44::TransformVector(a_rD.AsVector3(), *pMatrix, a_rD.AsVector3());
     } else {
-        TQuaternion qX = lbl_8012EEC0;
-        TQuaternion qY = lbl_8012EEC0;
-        TQuaternion qZ = lbl_8012EEC0;
+        TQuaternion qX = g_oIdentityQuat;
+        TQuaternion qY = g_oIdentityQuat;
+        TQuaternion qZ = g_oIdentityQuat;
         qX.RotateAroundAxis(TVector3::VEC_POSX, vRotation.x);
         qY.RotateAroundAxis(TVector3::VEC_POSY, vRotation.y);
         qZ.RotateAroundAxis(TVector3::VEC_POSZ, vRotation.z);

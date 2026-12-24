@@ -15,7 +15,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern const TFLOAT lbl_80198388;
 
 static ALinearPair s_oUnk7F1E3E68(0.0f, -0.5f);
@@ -41,22 +41,22 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT
     m_pOwner = a_pOwner;
 
     if (!m_aModels[0]) {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_flearobotshockwave", 0);
         m_aModels[0] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[1]) {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_fleabossvolumelight", 0);
         m_aModels[1] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[2]) {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_fleabossshockwave", 0);
         m_aModels[2] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[3]) {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("fx_fleabossshockwaveadd", 0);
         m_aModels[3] = pManager->CreateInstance(oName);
     }
@@ -241,7 +241,7 @@ void AFleabotShockwave::DestroyModels()
         AModelInstance *pModel = m_aModels[i];
         if (pModel) {
             m_aModels[i] = TNULL;
-            lbl_801958A0->DestroyInstance(pModel);
+            g_pModelManager->DestroyInstance(pModel);
         }
     }
 }

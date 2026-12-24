@@ -121,7 +121,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
         return 0;
     if (GetSelectedEnemy() != 0) {
         AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
-        pFloats = g_pUnk80195B4C->m_pUnk8;
+        pFloats = g_pGoddardISDData->m_pUnk8;
         if (pNode != TNULL) {
             ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
             TFLOAT fDist = TVector4::DistanceSq(pOwner->m_vTranslation, pNode->m_pEnemy->m_vTranslation);
@@ -137,7 +137,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 
 TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
 {
-    AGoddardISDData *pFloats = g_pUnk80195B4C->m_pUnk8;
+    AGoddardISDData *pFloats = g_pGoddardISDData->m_pUnk8;
     TINT iState;
     if (a_fDistSq <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4]) {
         iState = 0x19;
@@ -163,7 +163,7 @@ TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLO
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         a_iUnk = pOwner->m_iWeapon;
     }
-    AGoddardISDData *pFloats = g_pUnk80195B4C->m_pUnk8;
+    AGoddardISDData *pFloats = g_pGoddardISDData->m_pUnk8;
     switch (a_iUnk) {
     case 0x19:
         *a_pf1 = pFloats->m_afUnk0[0];

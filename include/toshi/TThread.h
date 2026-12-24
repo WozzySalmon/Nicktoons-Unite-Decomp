@@ -37,7 +37,7 @@ public:
 };
 
 // Keeps the list of threads (OpenBarnyard's TThreadManager), 0x20 bytes. The
-// game has one global (lbl_8012F168); its pointer isn't a TSingleton's
+// game has one global (g_oThreadManager); its pointer isn't a TSingleton's
 // (.sbss, not .sdata).
 class TThreadManager {
 public:

@@ -112,8 +112,8 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 0x45:
         if ((TINT)a_pUnk == 1) {
             m_iUnk130++;
-            if (m_iUnk130 >= g_pUnk80195B64->m_pUnk4->m_iUnk0)
-                m_fUnk134 = g_pUnk80195B64->m_pUnk4->m_fUnk4;
+            if (m_iUnk130 >= g_pPhaseSoldierData->m_pUnk4->m_iUnk0)
+                m_fUnk134 = g_pPhaseSoldierData->m_pUnk4->m_fUnk4;
         } else {
             m_iUnk130 = 0;
         }
@@ -122,8 +122,8 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 0x46:
         if ((TINT)a_pUnk == 0) {
             m_iUnk130++;
-            if (m_iUnk130 >= g_pUnk80195B64->m_pUnk4->m_iUnk0)
-                m_fUnk134 = g_pUnk80195B64->m_pUnk4->m_fUnk4;
+            if (m_iUnk130 >= g_pPhaseSoldierData->m_pUnk4->m_iUnk0)
+                m_fUnk134 = g_pPhaseSoldierData->m_pUnk4->m_fUnk4;
         }
         break;
     case 5:
@@ -188,7 +188,7 @@ TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TF
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    TUnk80195B64B *pData = g_pUnk80195B64->m_pUnk8;
+    TUnk80195B64B *pData = g_pPhaseSoldierData->m_pUnk8;
     switch (a_iUnk) {
     case 0x13:
         *a_pf1 = pData->m_fUnk10;
@@ -209,9 +209,9 @@ TINT APhaseSoldierBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0x13:
-        return g_pUnk80195B64->m_pUnk8->m_iUnk8;
+        return g_pPhaseSoldierData->m_pUnk8->m_iUnk8;
     case 0x11:
-        return g_pUnk80195B64->m_pUnk8->m_iUnkC;
+        return g_pPhaseSoldierData->m_pUnk8->m_iUnkC;
     default:
         return 6;
     }
@@ -241,7 +241,7 @@ TBOOL APhaseSoldierBehaviour::IsEnemyClose()
 {
     AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
     if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
-        TFLOAT f = g_pUnk80195B64->m_pUnk4->m_fUnk8;
+        TFLOAT f = g_pPhaseSoldierData->m_pUnk4->m_fUnk8;
         APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;
         APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
     }

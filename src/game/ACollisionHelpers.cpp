@@ -14,7 +14,7 @@
 
 
 extern const TFLOAT lbl_80050090[];
-extern const TFLOAT lbl_801984F0;
+extern const TFLOAT g_fEpsilon;
 extern const TFLOAT lbl_80050088[];
 extern const TFLOAT lbl_8005008C[];
 extern const TFLOAT lbl_80050420[];

@@ -20,7 +20,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195B40.h"
+#include "game/AGhostRatData.h"
 #include "game/AShadowManagerView.h"
 
 // The pooled strings are this unit's TPString8Statics at 0x801292A8,
@@ -67,12 +67,12 @@ AGhostRat::AGhostRat()
 
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
-    GetChar().m_fSpeed = g_pUnk80195B40->m_fUnk4;
-    GetChar().m_fMoveSpeed = g_pUnk80195B40->m_fUnk8;
+    GetChar().m_fSpeed = g_pGhostRatData->m_fUnk4;
+    GetChar().m_fMoveSpeed = g_pGhostRatData->m_fUnk8;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar2, 0.85f);
-    m_iHealth = pChar2->m_iMaxHealth = g_pUnk80195B40->m_iUnk0;
+    m_iHealth = pChar2->m_iMaxHealth = g_pGhostRatData->m_iUnk0;
 }
 
 AGhostRat::~AGhostRat()
@@ -139,7 +139,7 @@ void AGhostRat::Reset(TINT a_iUnk)
     AEnemy::Reset(a_iUnk);
     static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iUnk);
     if (a_iUnk != 0) {
-        m_fChaseTime = g_pUnk80195B40->m_fUnkC;
+        m_fChaseTime = g_pGhostRatData->m_fUnkC;
         m_pChased = TNULL;
     }
     FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
@@ -212,7 +212,7 @@ TBOOL AGhostRat::CanSteal()
     if (m_fChaseTime <= 0.0f) {
         if (m_pChased != TNULL) {
             TFLOAT fDistance = TVector4::DistanceXZ(m_vTranslation, m_pChased->m_vTranslation);
-            bResult = fDistance <= g_pUnk80195B40->m_fUnk18 * g_pUnk80195B40->m_fUnk18;
+            bResult = fDistance <= g_pGhostRatData->m_fUnk18 * g_pGhostRatData->m_fUnk18;
         }
     }
     return bResult;
@@ -232,7 +232,7 @@ void AGhostRat::Unk7F0F7FA0()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
-    m_fChaseTime = g_pUnk80195B40->m_fUnkC;
+    m_fChaseTime = g_pGhostRatData->m_fUnkC;
     pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;
 }
 

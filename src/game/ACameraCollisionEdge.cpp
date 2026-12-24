@@ -20,8 +20,8 @@ TObject *ACameraCollisionEdge::CreateTObjectInPlace(void *a_pPtr) { return new (
 void ACameraCollisionEdge::InitialiseClass()
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-    oMatrix.RotateX(lbl_801984CC);
-    oMatrix.RotateZ(lbl_801984C8);
+    oMatrix.RotateX(g_fHalfPi);
+    oMatrix.RotateZ(g_fPi);
     lbl_80126A10 = oMatrix;
     lbl_80126A10.InvertOrthogonal();
 }

@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// What the grunt units show of the object pointed to by lbl_80195B7C:
+// What the grunt units show of the object pointed to by g_pGruntData:
 // the melee grunts read +4, the bombers +8.
 struct TUnk80195B7CA {
     TINT m_iUnk0;    // 0x0: copied to the grunt's 0x190
@@ -50,6 +50,6 @@ struct ASyndicateGruntData {
     TUnk7F0CCF44Data *m_pUnk10; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
 };
 
-extern ASyndicateGruntData *g_pUnk80195B7C __asm__("lbl_80195B7C");
+extern ASyndicateGruntData *g_pGruntData __asm__("g_pGruntData");
 
 #endif

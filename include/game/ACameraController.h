@@ -50,7 +50,7 @@ public:
     const TCHAR *m_szValue2; // 0x14
 };
 
-// The object in lbl_80195858 that Unk7F0729AC writes a float to at 0x14.
+// The object in g_pRenderer that Unk7F0729AC writes a float to at 0x14.
 class TUnk80195858Local {
 public:
     TUINT8 m_aUnk00[0x14];

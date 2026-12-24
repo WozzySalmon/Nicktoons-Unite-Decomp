@@ -38,7 +38,7 @@ class TUnk80195CD4 {
 public:
     void Clear() __asm__("Clear__17ACollisionHitPool");
 
-    static TUnk80195CD4 *ms_pSingleton __asm__("lbl_80195CD4");
+    static TUnk80195CD4 *ms_pSingleton __asm__("g_pCollisionCache");
 };
 
 void AGameLoader::Unk7F00FCF4()

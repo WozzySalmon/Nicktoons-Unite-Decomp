@@ -24,8 +24,8 @@
 #include "game/APropBreakable.h"
 #include "game/AIceCube.h"
 
-extern const TFLOAT lbl_801984CC;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fPi;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
@@ -83,7 +83,7 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
             TMath::Clip(fAngleX, -s_fShotMaxTilt, s_fShotMaxTilt);
             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
             TMath::Clip(fAngleZ, -s_fShotMaxTilt, s_fShotMaxTilt);
-            m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
+            m_pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
         }
     }
     m_pParticle->m_fSize = m_fScale * m_fSize;

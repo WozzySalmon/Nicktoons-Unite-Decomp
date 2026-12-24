@@ -16,7 +16,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L13254-L13260 -->
 - `src/toshi/TViewport_GC.cpp`: TViewport's SKU hooks, as OpenBarnyard's
   TViewport_DX8.cpp. BeginSKU (when EnableDefaultBeginRender is set) scales
-  the height by the video mode's efbHeight / xfbHeight (`lbl_800E8564` is
+  the height by the video mode's efbHeight / xfbHeight (`g_oRenderMode` is
   the GXRenderModeObj), clamps the box to 0..0x6AC, sets the GX viewport and
   scissor, then clears: through the copy clear colour when the renderer's
   `lbl_80196138` flag is set, otherwise by drawing a quad in the background

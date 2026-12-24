@@ -11,7 +11,7 @@
 // that `delete` calls (its vtable pointer is the last word of the object) and
 // the constructor and update function the manager calls. Other units still
 // have these as the original's code.
-class TUnkFxMgr14 { // lbl_80195DA0
+class TUnkFxMgr14 { // g_pIceCubeManager
 public:
     TUINT8 m_aUnk00[0x14];
     virtual ~TUnkFxMgr14();
@@ -21,7 +21,7 @@ public:
     TUINT8 m_aUnk00[0x204];
     virtual ~TUnkFxMgr204();
 };
-class TUnkFxMgr48 { // lbl_80195D88
+class TUnkFxMgr48 { // g_pFollowerEffectManager
 public:
     TUINT8 m_aUnk00[0x48];
     virtual ~TUnkFxMgr48();
@@ -57,10 +57,10 @@ public:
     virtual ~TUnkFxMgr610();
 };
 
-extern TUnkFxMgr14 *lbl_80195DA0 __asm__("lbl_80195DA0");
+extern TUnkFxMgr14 *g_pIceCubeManager __asm__("g_pIceCubeManager");
 extern TUnkFxMgr288 *lbl_7F1FBFBC __asm__("_t10TSingleton1Z12ACrystalPool.ms_pSingleton");
 extern TUnkFxMgr204 *lbl_80195D60 __asm__("_t10TSingleton1Z19AWaterSplashManager.ms_pSingleton");
-extern TUnkFxMgr48 *lbl_80195D88 __asm__("lbl_80195D88");
+extern TUnkFxMgr48 *g_pFollowerEffectManager __asm__("g_pFollowerEffectManager");
 extern TUnkFxMgr1170 *lbl_80195D48 __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
 extern TUnkFxMgr1C *lbl_80195D40 __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
 extern TUnkFxMgr1210 *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");
@@ -109,10 +109,10 @@ AEffectManagers::AEffectManagers()
 
 AEffectManagers::~AEffectManagers()
 {
-    delete lbl_80195DA0;
+    delete g_pIceCubeManager;
     delete lbl_7F1FBFBC;
     delete lbl_80195D60;
-    delete lbl_80195D88;
+    delete g_pFollowerEffectManager;
     delete lbl_80195D48;
     delete lbl_80195D40;
     delete lbl_7F1F9CB0;
@@ -128,7 +128,7 @@ void AEffectManagers::UpdateManagers(TFLOAT a_fDeltaTime)
     UpdateGlows(lbl_80195D48, a_fDeltaTime);
     Unk7F1E15E8(lbl_80195D60, a_fDeltaTime);
     UpdateCrystals(lbl_7F1FBFBC, a_fDeltaTime);
-    Unk7F1FD618(lbl_80195DA0, a_fDeltaTime);
+    Unk7F1FD618(g_pIceCubeManager, a_fDeltaTime);
     Update(lbl_7F1F9CB0, a_fDeltaTime);
     UpdateRats(lbl_80195DA8, a_fDeltaTime);
     UpdateExplosions(lbl_80195DB8, a_fDeltaTime);
@@ -137,7 +137,7 @@ void AEffectManagers::UpdateManagers(TFLOAT a_fDeltaTime)
 
 void AEffectManagers::UpdateManagerBillboards()
 {
-    UpdateFollowers(lbl_80195D88);
+    UpdateFollowers(g_pFollowerEffectManager);
     UpdateGlowBillboards(lbl_80195D48);
     UpdateExplosionBillboards(lbl_80195DB8);
 }

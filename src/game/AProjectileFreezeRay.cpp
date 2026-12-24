@@ -79,7 +79,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
                     vHitPosition.y += -0.02f;
                     pParticle->SetPositionRef(vHitPosition);
                     m_aTrailMatrices[m_iNextMatrix].LookAtDirection(vNormal, TVector4::VEC_POSX);
-                    TFLOAT fTwoPi = lbl_801984D0;
+                    TFLOAT fTwoPi = g_fTwoPi;
                     m_aTrailMatrices[m_iNextMatrix].RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
                     pParticle->SetMatrix(m_aTrailMatrices[m_iNextMatrix]);
                     ++m_iNextMatrix;

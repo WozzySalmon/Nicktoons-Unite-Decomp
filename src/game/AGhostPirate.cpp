@@ -42,7 +42,7 @@ static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 extern const TINT lbl_80197CFC;
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);
@@ -138,7 +138,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
         TVector4 vDirection = pChar->GetFacing();
 
         TFLOAT fTurn = a_fDeltaTime / 0.27f;
-        vDirection.RotateY(2.0f * -lbl_801984C8 * fTurn);
+        vDirection.RotateY(2.0f * -g_fPi * fTurn);
         static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->SetFacing(vDirection);
         MeleeSwing();
 
@@ -163,7 +163,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
 }
 
 // The colour table is a function-local static with a dynamic initialiser
-// (lbl_801984C8 is an extern constant), so ProDG zero-fills each entry and
+// (g_fPi is an extern constant), so ProDG zero-fills each entry and
 // then stores the fields, behind a first-use guard.
 struct TColour4 {
     TFLOAT x, y, z, w;
@@ -172,8 +172,8 @@ struct TColour4 {
 void AGhostPirate::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
     static TColour4 s_aColours[2] = {
-        { lbl_801984C8, 0.1f, 9.0f, 18.0f },
-        { lbl_801984C8 * 4.0f, 0.1f, 118.0f, 18.0f },
+        { g_fPi, 0.1f, 9.0f, 18.0f },
+        { g_fPi * 4.0f, 0.1f, 118.0f, 18.0f },
     };
 
     if (a_iUnk == 0x39)
@@ -184,7 +184,7 @@ void AGhostPirate::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 
 void AGhostPirate::MeleeSwing()
 {
-    m_fLastTargetDistanceSq = lbl_801984EC;
+    m_fLastTargetDistanceSq = g_fMaxFloat;
     m_vLastTargetPosition = TVector4::VEC_ZERO;
     m_iTargetIsShield = 0;
 

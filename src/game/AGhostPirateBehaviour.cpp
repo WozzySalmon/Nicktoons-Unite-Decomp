@@ -19,7 +19,7 @@
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 TDEFINE_CLASS(AGhostPirateBehaviour, AGhostBehaviour, 0x10000, 16);
 
@@ -115,7 +115,7 @@ void AGhostPirateBehaviour::SwitchEnemy()
     T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)&m_oEnemies;
     AAIEnemyNode *pBest = TNULL;
     T2DList<AAIEnemyNode>::Iterator it;
-    TFLOAT fBest = lbl_801984EC;
+    TFLOAT fBest = g_fMaxFloat;
     T2DList<AAIEnemyNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
         if ((void *)it->m_pEnemy != GetSelectedEnemy()) {

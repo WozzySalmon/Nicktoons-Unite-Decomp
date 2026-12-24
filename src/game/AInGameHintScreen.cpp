@@ -5,7 +5,7 @@
 #include "game/T2GUIRectangle.h"
 #include "game/AMenuFont.h"
 
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
 
 AInGameHintScreen::AInGameHintScreen(AInGameMainMenuState *a_pState)
@@ -19,7 +19,7 @@ AInGameHintScreen::AInGameHintScreen(AInGameMainMenuState *a_pState)
     m_pHintText = pBack;
     pBack->m_iPivot = pBack->m_iAnchor = 4;
     m_pPrompt->AddChildTail(m_pHintText);
-    m_pFrame = new AGUIFrame(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pFrame = new AGUIFrame(-1, 0xFF, 1, 0, (const TCHAR **)g_apszFrameStyle);
     m_pFrame->m_fBorderScale = 0.1f;
     m_pHolder = new T2GUIRectangle();
     m_pHolder->m_uiFlags |= 1;

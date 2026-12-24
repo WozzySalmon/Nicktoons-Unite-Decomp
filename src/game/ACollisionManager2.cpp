@@ -11,7 +11,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 
-// The collision query object the game keeps in lbl_80195910 (0x24c bytes).
+// The collision query object the game keeps in g_pCollisionQuery (0x24c bytes).
 // Its members are classes of the collision library that are still the
 // original's code, so they are raw storage here and their constructors and
 // destructors are called by address.
@@ -201,7 +201,7 @@ public:
     TINT m_iUnk8C;                  // 0x8C
 };
 
-extern ACollisionQuery *lbl_80195910 __asm__("lbl_80195910");
+extern ACollisionQuery *g_pCollisionQuery __asm__("g_pCollisionQuery");
 
 // A reference count whose reader adds one (called by the section loops).
 struct TUnk7F064A34 {
@@ -299,7 +299,7 @@ struct TUnk7F063950Hits {
     ACollisionHitRecord m_aHits[0x100];
 };
 
-// How ACollisionModel::CollideRay sees the collision query object in lbl_80195910: the ray
+// How ACollisionModel::CollideRay sees the collision query object in g_pCollisionQuery: the ray
 // it fills in, the result flags and the list of triangle hits.
 struct ACollisionQueryHit {
     TINT m_iUnk0;       // the triangle

@@ -16,7 +16,7 @@
 #include "game/APropSwitchQuarterBackSmash.h"
 
 extern TPString8 g_strHit;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TINT g_strSwitch;
 
 TDEFINE_CLASS(APropSwitchQuarterBackSmash, APropSwitch, 0x10000, 16);
@@ -58,7 +58,7 @@ void APropSwitchQuarterBackSmash::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pSmashAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pSmashAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     if (m_pSmashAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {

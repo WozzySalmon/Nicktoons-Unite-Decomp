@@ -87,7 +87,7 @@ typedef T2DataVector<ASoundSample> ASoundSampleVector;
 
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
 // links it into the list of the group it belongs to.
-extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("lbl_800E86DC");
+extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("g_aPoolAllocators");
 
 struct ASoundDef {
     ASoundDef()
@@ -552,7 +552,7 @@ public:
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
     static TINT ms_iUnk80195738 __asm__("lbl_80195738");
     // The "local" file system (OpenBarnyard's ms_pFileSystem).
-    static class TFileSystem *ms_pFileSystem __asm__("lbl_80195734");
+    static class TFileSystem *ms_pFileSystem __asm__("g_pSoundFileSystem");
 
     // Load and free the TRB file whose "Main" symbol is
     // AVoiceData::ms_pSingleton.

@@ -65,29 +65,29 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
 extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
 
 // Interpolates two matrices row by row.
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);
 
-extern TTRB *lbl_80195860 __asm__("lbl_80195860");
+extern TTRB *g_pLightingTRB __asm__("g_pLightingTRB");
 
 // Loads the level's lighting file (its "Main" symbol is the lighting
 // object) and applies it; if the load fails the file is dropped again.
 void ARenderer::LoadLighting(const TCHAR *a_szPath)
 {
     UnloadLighting();
-    lbl_80195860 = new TTRB;
-    if (lbl_80195860->Load(a_szPath, 0) != 0) {
-        if (lbl_80195860)
-            delete lbl_80195860;
-        lbl_80195860 = TNULL;
+    g_pLightingTRB = new TTRB;
+    if (g_pLightingTRB->Load(a_szPath, 0) != 0) {
+        if (g_pLightingTRB)
+            delete g_pLightingTRB;
+        g_pLightingTRB = TNULL;
         SetAmbientColour();
         return;
     }
-    lbl_80195864 = (ALightingData *)lbl_80195860->GetSymbolAddress("Main");
+    g_pLightingData = (ALightingData *)g_pLightingTRB->GetSymbolAddress("Main");
     SetAmbientColour();
 }
 
@@ -95,9 +95,9 @@ void ARenderer::LoadLighting(const TCHAR *a_szPath)
 void ARenderer::SetAmbientColour()
 {
     SetSunLight();
-    TINT iR = lbl_80195864->m_aucSource0[0];
-    TINT iG = lbl_80195864->m_aucSource0[1];
-    TINT iB = lbl_80195864->m_aucSource0[2];
+    TINT iR = g_pLightingData->m_aucSource0[0];
+    TINT iG = g_pLightingData->m_aucSource0[1];
+    TINT iB = g_pLightingData->m_aucSource0[2];
     TVector4 &rColour = ms_pSingleton->m_pViewport->m_pRenderCtx->m_AmbientColor;
     rColour.x = (TFLOAT)iR * (1.0f / 255.0f);
     rColour.w = 0.0f;
@@ -111,12 +111,12 @@ void ARenderer::SetSunLight()
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TMatrix44 mDirection = TMatrix44::ZERO;
     TMatrix44 mColour = TMatrix44::ZERO;
-    TVector4 vDirection = lbl_80195864->m_vNormal;
+    TVector4 vDirection = g_pLightingData->m_vNormal;
     vDirection.w = 0.0f;
     vDirection.Normalise();
     mDirection.SetBasisVector4(BASISVECTOR_RIGHT, vDirection);
     pRenderer->SetLightDirectionMatrix(mDirection);
-    const TUINT8 *pColour = lbl_80195864->m_aucDest0;
+    const TUINT8 *pColour = g_pLightingData->m_aucDest0;
     TVector4 vColour((TFLOAT)(TINT)pColour[0] * (1.0f / 255.0f),
                      (TFLOAT)(TINT)pColour[1] * (1.0f / 255.0f),
                      (TFLOAT)(TINT)pColour[2] * (1.0f / 255.0f), 0.0f);
@@ -127,10 +127,10 @@ void ARenderer::SetSunLight()
 // Drops the lighting file and points the lighting object at the defaults.
 void ARenderer::UnloadLighting()
 {
-    if (lbl_80195860)
-        delete lbl_80195860;
-    lbl_80195860 = TNULL;
-    lbl_80195864 = (ALightingData *)lbl_800B7FA0;
+    if (g_pLightingTRB)
+        delete g_pLightingTRB;
+    g_pLightingTRB = TNULL;
+    g_pLightingData = (ALightingData *)lbl_800B7FA0;
 }
 
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)

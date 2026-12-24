@@ -10,7 +10,7 @@ void Unk7F209E5C(T2GUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__1
 
 // The metal frame, the style most pictures use (the other users declare it as
 // its name table).
-extern const AGUIFrameStyle lbl_800A5004 = {
+extern const AGUIFrameStyle g_apszFrameStyle = {
     { "metalbar", "metalbar", "metalbar", "metalbar", "metalcorner", "metalcorner", "metalcorner", "metalcorner" },
     { 1, 7, 3, 5, 0, 2, 6, 8 },
     2.0f, 2.0f, 5.0f

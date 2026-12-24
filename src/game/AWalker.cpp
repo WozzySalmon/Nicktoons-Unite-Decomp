@@ -59,7 +59,7 @@ extern TPString8 g_strGhostBlast __asm__("g_strGhostBlast");
 extern TPString8 g_strSlam __asm__("g_strSlam");
 extern TPString8 g_strSummon __asm__("g_strSummon");
 extern TPString8 g_strGhostBlastFlash __asm__("g_strGhostBlastFlash");
-extern TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 
@@ -700,7 +700,7 @@ void AWalker::SummonMinions()
             pGhost = TNULL;
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
-        AEnemyManager::ms_pSingleton->SpawnEnemy(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
+        AEnemyManager::ms_pSingleton->SpawnEnemy(0xF, vTarget, g_oIdentityQuat, 1, 1, pGhost, 1, TNULL, iOne)
             ->m_oComponents.m_pUnk14->StartAlert();
     }
 }

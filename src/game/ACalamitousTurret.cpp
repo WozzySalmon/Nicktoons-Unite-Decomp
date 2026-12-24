@@ -11,7 +11,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TPString8.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strFlinch;
 extern TPString8 g_strSpin;
 
@@ -71,13 +71,13 @@ void ACalamitousTurret::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pUnk150 = new ANamedAnimation(&lbl_80197624);
+    m_pUnk150 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
     m_pUnk150->Create(&g_strFlinch, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk150);
 
-    ANamedAnimation *pSecond = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimation *pSecond = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_iUnk10 = 1;
     m_pUnk154 = pSecond;
     pSecond->Create(&g_strSpin, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);

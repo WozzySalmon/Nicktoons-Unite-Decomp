@@ -83,7 +83,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 3. **Implement:** Write source in `src/game/UNIT.cpp` (or `src/toshi/UNIT.cpp`)
    and headers in `include/`. Keep `#include <new>` first in ProDG units so
    `.rodata` starts with `"bad_alloc"`. Unknown classes and globals keep
-   address names (`ARenderer`, `lbl_800E86DC`) so they still link. If the
+   address names (`ARenderer`, `g_aPoolAllocators`) so they still link. If the
    unit has a generated class stub in `config/GNOE78/class_stubs.txt`, replace
    it and remove its line (see [`docs/toshi_engine.md`](docs/toshi_engine.md)).
 4. **Verify:** `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX`

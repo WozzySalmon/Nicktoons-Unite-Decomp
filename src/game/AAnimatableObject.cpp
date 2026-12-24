@@ -14,7 +14,7 @@
 #include "toshi/TStringManager.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TDEFINE_CLASS_NORUNTIME(AAnimatableObject, TObject, 0x10000, 1);
 
@@ -44,7 +44,7 @@ AAnimatableObject::~AAnimatableObject()
         AModelInstancePtr pInstance;
         pInstance = m_refModelInstance;
         m_refModelInstance = TNULL;
-        lbl_801958A0->DestroyInstance(pInstance);
+        g_pModelManager->DestroyInstance(pInstance);
     }
 }
 
@@ -83,7 +83,7 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
 {
     m_iUnk10 = a_iUnk10;
     m_pType = TNULL;
-    AModelManager *pManager = lbl_801958A0;
+    AModelManager *pManager = g_pModelManager;
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
         TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
@@ -91,7 +91,7 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
         m_oAnimations.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
-        m_refAnimationSet = new ANamedAnimationSet(&lbl_80197624);
+        m_refAnimationSet = new ANamedAnimationSet(&g_oGlobalAllocator);
         ANamedAnimationSet *pSet = m_refAnimationSet;
         pSet->m_strName = TPString8::Create(TStringPools::GetTPString8Pool(), "default", TNULL);
         m_oAnimations.m_pNamedAnimationSet = m_refAnimationSet;
@@ -103,7 +103,7 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
 {
     m_iUnk10 = a_iUnk10;
     m_pType = a_pType;
-    m_refModelInstance = lbl_801958A0->CreateInstanceOf((AModel *)a_pType->m_pModel);
+    m_refModelInstance = g_pModelManager->CreateInstanceOf((AModel *)a_pType->m_pModel);
     if (m_refModelInstance) {
         TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
         pTransform->m_uiFlags70 |= 4;

@@ -10,7 +10,7 @@
 #include "toshi/TRenderName.h"
 
 // TQuaternion's identity (in toshi/TQuaternion.cpp).
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // The renderer's matrix stack.
 static inline TMatrixStack &GetTransforms(TRenderInterface *a_pRender)
@@ -22,7 +22,7 @@ TTransformObject::TTransformObject()
 {
     SetEulerOrder(2, 1, 0);
     SetMode(MODE_QUAT);
-    SetQuat(lbl_8012EEC0);
+    SetQuat(g_oIdentityQuat);
     SetTranslate(TVector3::VEC_ZERO);
     m_vScale.Set(1.0f, 1.0f, 1.0f);
 }

@@ -25,7 +25,7 @@
 #include "toshi/TVector4.h"
 
 extern TPString8 g_strAirBlastGround __asm__("g_strAirBlastGround");
-extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 extern TPString8 g_strAirPuff __asm__("g_strAirPuff");
 
 TDEFINE_CLASS(AWeaponAirBlaster, TObject, 0x10000, 16);
@@ -47,7 +47,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     : AWeapon(), m_iState(0), m_pEffect(TNULL), m_iSound(-1), m_bSound(TFALSE), m_fSoundValue(0.0f)
 {
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("jimmy_airgun", 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
@@ -55,14 +55,14 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     m_pWeaponModel->Unk7F05D0AC();
     m_iNozzle = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("jimmy_wpnsphere", 0);
         m_pSphereModel = pManager->CreateInstance(oName);
     }
     m_pSphereModel->SetVisible(0);
     m_pSphereModel->SetBlendModeAlpha();
     {
-        AModelManager *pManager = lbl_801958A0;
+        AModelManager *pManager = g_pModelManager;
         TString8 oName("jimmy_weaponglow", 0);
         m_pGlowModel = pManager->CreateInstance(oName);
     }
@@ -81,17 +81,17 @@ AWeaponAirBlaster::~AWeaponAirBlaster()
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel.Get();
         m_pGlowModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pSphereModel) {
         AModelInstance *pModel = m_pSphereModel.Get();
         m_pSphereModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pWeaponModel) {
         AModelInstance *pModel = m_pWeaponModel.Get();
         m_pWeaponModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -102,7 +102,7 @@ void AWeaponAirBlaster::StartCharge()
     m_iState = 1;
     m_fCharge = 0.0f;
     {
-        TFLOAT fTwoPi = lbl_801984D0;
+        TFLOAT fTwoPi = g_fTwoPi;
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         m_fAngle = fTwoPi * pRandom->GetFloat();
     }
@@ -202,7 +202,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
     }
     TVector4 vPosition = oMatrix.GetTranslation();
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-    oMatrix.RotateZ2(pRandom->GetFloatMax(lbl_801984D0));
+    oMatrix.RotateZ2(pRandom->GetFloatMax(g_fTwoPi));
     if (m_iState == 2)
         Rumble(1, 2, 4);
     TBOOL bGrenade = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(8), 8) == 2;
@@ -302,8 +302,8 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
         }
     }
     m_fAngle += AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastSpin * a_fDeltaTime;
-    if (lbl_801984D0 <= m_fAngle)
-        m_fAngle -= lbl_801984D0;
+    if (g_fTwoPi <= m_fAngle)
+        m_fAngle -= g_fTwoPi;
     oMatrix.RotateZ2(m_fAngle);
     m_pSphereModel->SetMatrix(oMatrix);
     m_pGlowModel->SetPosition(oMatrix.GetTranslation());

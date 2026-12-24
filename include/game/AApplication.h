@@ -272,7 +272,7 @@ class TVector3;
 class TVector2;
 class TQuaternion;
 
-// An empty base like TSingleton, whose static is lbl_80195858 (this unit's
+// An empty base like TSingleton, whose static is g_pRenderer (this unit's
 // singleton keeps its address name).
 class ARendererSingleton {
 public:
@@ -315,7 +315,7 @@ public:
     // margins when it is off screen.
     TINT ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
                      TFLOAT a_fBottom);
-    static ARenderer *ms_pSingleton __asm__("lbl_80195858");
+    static ARenderer *ms_pSingleton __asm__("g_pRenderer");
     TINT m_iUnk04;
     TViewport *m_pViewport;     // 0x08
     TCameraObject *m_pCameraObject; // 0x0C

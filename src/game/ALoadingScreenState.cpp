@@ -64,7 +64,7 @@ void ALoadingScreenState::OnInsertion()
     m_pLevelWorld = new ALevelWorld((const ALevelLoadParams *)&m_oUnk5C, m_iUnkAC);
     AAssetStreaming::ms_pSingleton->m_iUnk414 = iZero;
 
-    pRoot = lbl_80196140->m_pRootElement;
+    pRoot = g_pT2GUI->m_pRootElement;
 
     AGUIBackdrop *pPicture = m_pPictureB4;
     if (pPicture) {

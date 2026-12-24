@@ -16,7 +16,7 @@
 extern TPString8 g_strUnk80196BE4 __asm__("g_strBubbleBomb");
 extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
 
@@ -39,7 +39,7 @@ APropBall::~APropBall()
     if (m_oRef258) {
         AModelInstance *pModel = m_oRef258.Get();
         m_oRef258 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 

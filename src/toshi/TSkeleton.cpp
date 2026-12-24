@@ -32,7 +32,7 @@ static inline const T &AnimMin(const T &a_rA, const T &a_rB)
 
 // The forward matrices of the bones while a skeleton's state is updated
 // (OpenBarnyard's TSkeletonInstance::g_aForwardMatrices, 128 there).
-TMatrix44 g_aForwardMatrices[250] __asm__("lbl_8012F2D0");
+TMatrix44 g_aForwardMatrices[250] __asm__("g_aForwardMatrices");
 
 // Decompress a key.
 void DecompressQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut);

@@ -25,9 +25,9 @@
 #include "game/ACollisionManager2.h"
 #include "game/AFreeCamera.h"
 
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 
-extern const TFLOAT lbl_801984CC;
+extern const TFLOAT g_fHalfPi;
 
 // ---- ALocationIcon: the location icon ----
 
@@ -119,26 +119,26 @@ void ALocationIcon::PlaceAtScreenEdge()
     vPos.y -= 0.5f;
     TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vPos, (TVector4 *)&vScreen, m_fIconSize * 0.5f,
                                                            m_fIconSize * 0.5f, m_fIconSize * 0.5f, m_fIconSize * 0.5f);
-    static TFLOAT s_fUnk = lbl_801984CC * 0.5f;
+    static TFLOAT s_fUnk = g_fHalfPi * 0.5f;
     switch (iRegion) {
     case 0:
     case 4:
         SetArrowAngle(0.0f);
         break;
     case 1:
-        SetArrowAngle(-lbl_801984CC);
+        SetArrowAngle(-g_fHalfPi);
         break;
     case 2:
-        SetArrowAngle(lbl_801984CC);
+        SetArrowAngle(g_fHalfPi);
         break;
     case 3:
-        SetArrowAngle(-lbl_801984C8);
+        SetArrowAngle(-g_fPi);
         break;
     case 5:
-        SetArrowAngle(-lbl_801984CC - s_fUnk);
+        SetArrowAngle(-g_fHalfPi - s_fUnk);
         break;
     case 6:
-        SetArrowAngle(lbl_801984CC + s_fUnk);
+        SetArrowAngle(g_fHalfPi + s_fUnk);
         break;
     case 7:
         SetArrowAngle(-s_fUnk);

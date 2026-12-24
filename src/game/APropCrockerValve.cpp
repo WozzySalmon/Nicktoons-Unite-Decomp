@@ -18,9 +18,9 @@
 
 extern TPString8 g_strDdtrooperExplodeDark;
 extern TPString8 g_strDdtrooperExplodeLight;
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fTwoPi;
 // A static vector of AWorldPropAnimated's unit (0x8012A6D0).
-extern TVector4 lbl_8012A6D0;
+extern TVector4 g_vPropPulseColour;
 
 // Free functions in units that are still the original's code.
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
@@ -83,19 +83,19 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
 
         if (bNear == TTRUE) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
-            TVector4 v = lbl_8012A6D0 * fValue;
+            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
+            TVector4 v = g_vPropPulseColour * fValue;
             m_pAnimD0->GetModelRef()->m_vUnk50 = v;
             return;
         }
         if (m_fChargeAngle != 0.0f) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
+            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             if (fValue <= 0.1f) {
                 m_fChargeAngle = 0.0f;
                 return;
             }
-            TVector4 v = lbl_8012A6D0 * fValue;
+            TVector4 v = g_vPropPulseColour * fValue;
             m_pAnimD0->GetModelRef()->m_vUnk50 = v;
             return;
         }

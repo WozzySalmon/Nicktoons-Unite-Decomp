@@ -26,7 +26,7 @@ inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
 TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
 void Unk7F28F824(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fPi;
 extern TFLOAT lbl_80195A90 __asm__("lbl_80195A90");
 extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
@@ -154,7 +154,7 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 
     TVector4 vec;
     GetPointOnPath(vec);
-    TFLOAT fMax = lbl_801984C8;
+    TFLOAT fMax = g_fPi;
     TFLOAT fMin = -fMax;
     TVector4 dir = TVector4::VEC_POSX;
     dir.RotateY(fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat());

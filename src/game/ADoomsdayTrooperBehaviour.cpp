@@ -5,7 +5,7 @@
 #include "game/ADoomsdayTrooperBehaviour.h"
 #include "game/AAIBehaviourTarget.h"
 #include "game/ADoomsdayTrooperSchedule.h"
-#include "game/TUnk80195AFC.h"
+#include "game/ADoomsdayTrooperData.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "toshi/Defines.h"
 #include "toshi/TTextureFactory.h"
@@ -87,7 +87,7 @@ void ADoomsdayTrooperBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 
 AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
 {
-    TFLOAT fBest = lbl_801984EC;
+    TFLOAT fBest = g_fMaxFloat;
     AAIEnemyNode *pBest = TNULL;
     for (AAIEnemyList::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pEnemy->m_vTranslation);
@@ -181,7 +181,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     TINT iFlag = pEnemy->TakeKnockbackFlag();
-    TUnk80195AFCObject *pTuning = g_pUnk80195AFC->m_pUnkC;
+    TUnk80195AFCObject *pTuning = g_pDoomsdayTrooperData->m_pUnkC;
     TFLOAT fSmall = pTuning->m_fUnk10;
     TFLOAT fLarge = pTuning->m_fUnk38 + 5.0f;
     TINT iResult = iRoll;
@@ -215,19 +215,19 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
         iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
     case 10:
-        *a_pf1 = g_pUnk80195AFC->m_pUnkC->m_fUnk14;
-        *a_pf2 = g_pUnk80195AFC->m_pUnkC->m_fUnk18;
-        *a_pf3 = g_pUnk80195AFC->m_pUnkC->m_fUnk1C;
+        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk14;
+        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk18;
+        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk1C;
         return TTRUE;
     case 8:
-        *a_pf1 = g_pUnk80195AFC->m_pUnkC->m_fUnk28;
-        *a_pf2 = g_pUnk80195AFC->m_pUnkC->m_fUnk2C;
-        *a_pf3 = g_pUnk80195AFC->m_pUnkC->m_fUnk30;
+        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk28;
+        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk2C;
+        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk30;
         return TTRUE;
     case 9:
-        *a_pf1 = g_pUnk80195AFC->m_pUnkC->m_afUnk0[0];
-        *a_pf2 = g_pUnk80195AFC->m_pUnkC->m_afUnk0[1];
-        *a_pf3 = g_pUnk80195AFC->m_pUnkC->m_afUnk0[2];
+        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_afUnk0[0];
+        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_afUnk0[1];
+        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_afUnk0[2];
         return TTRUE;
     default:
         return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);

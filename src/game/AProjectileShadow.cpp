@@ -16,8 +16,8 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 
-extern const TFLOAT lbl_801984CC;
-extern const TFLOAT lbl_801984C8;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fPi;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 
 // The pooled name of the shadows' particle system and emitter
@@ -25,8 +25,8 @@ TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 extern TPString8 g_strGlow;
 
 // The emitter all shadows share and the number of shadows using it.
-AParticleEmitter *lbl_80195D68 = TNULL;
-TINT lbl_80195D6C = 0;
+AParticleEmitter *g_pProjectileShadowEmitter = TNULL;
+TINT g_iNumProjectileShadows = 0;
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
@@ -42,33 +42,33 @@ AProjectileShadow::AProjectileShadow(AProjectile *a_pOwner, TUINT32 a_uiColour, 
 
 AProjectileShadow::~AProjectileShadow()
 {
-    lbl_80195D6C = 0;
-    lbl_80195D68 = TNULL;
+    g_iNumProjectileShadows = 0;
+    g_pProjectileShadowEmitter = TNULL;
 }
 
 void AProjectileShadow::Start()
 {
-    lbl_80195D6C++;
-    if (lbl_80195D68 == TNULL) {
+    g_iNumProjectileShadows++;
+    if (g_pProjectileShadowEmitter == TNULL) {
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             g_strGlow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            lbl_80195D68 = pSystem->GetEmitter(g_strGlow);
+            g_pProjectileShadowEmitter = pSystem->GetEmitter(g_strGlow);
     }
 
-    if (lbl_80195D68) {
-        m_pParticle = lbl_80195D68->EmitOne();
+    if (g_pProjectileShadowEmitter) {
+        m_pParticle = g_pProjectileShadowEmitter->EmitOne();
         if (m_pParticle) {
             TVector4 vPosition = m_pProjectile->m_vPosition;
             vPosition.y += -0.02f;
             m_pParticle->m_vPosition = vPosition;
             SetShadowAlpha(0.0f);
         } else {
-            lbl_80195D6C--;
+            g_iNumProjectileShadows--;
             Stop();
         }
     } else {
-        lbl_80195D6C--;
+        g_iNumProjectileShadows--;
         Stop();
     }
 }
@@ -76,13 +76,13 @@ void AProjectileShadow::Start()
 void AProjectileShadow::Stop()
 {
     if (m_pParticle) {
-        lbl_80195D6C--;
+        g_iNumProjectileShadows--;
         m_pParticle->Reset();
         m_pParticle = TNULL;
     }
-    if (lbl_80195D6C == 0 && lbl_80195D68) {
-        lbl_80195D68->m_pData->m_pSystem->Kill();
-        lbl_80195D68 = TNULL;
+    if (g_iNumProjectileShadows == 0 && g_pProjectileShadowEmitter) {
+        g_pProjectileShadowEmitter->m_pData->m_pSystem->Kill();
+        g_pProjectileShadowEmitter = TNULL;
     }
 }
 
@@ -123,7 +123,7 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
                 TMath::Clip(fAngleX, -s_fShadowMaxTilt, s_fShadowMaxTilt);
                 TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                 TMath::Clip(fAngleZ, -s_fShadowMaxTilt, s_fShadowMaxTilt);
-                m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
+                m_pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
                 m_pParticle->m_fSize = fHeight;
                 fAlpha = 1.0f - fDistance / a_fDistance;
             }

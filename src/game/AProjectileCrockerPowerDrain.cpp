@@ -32,8 +32,8 @@ extern TPString8 g_strCrockerimplodeSphere;
 extern TPString8 g_strFlare;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
-extern const TFLOAT lbl_801984C8;
-extern const TFLOAT lbl_801984D0;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fTwoPi;
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 // AModelInstance's GetModelPosition with its output: the translation of the
 // model's world transform (AModelInstance.h declares it with no argument for
@@ -120,7 +120,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             m_pTrail->m_vPosition = oStar.GetTranslation();
         if (m_pGlow) {
             m_pGlow->m_vPosition = oStar.GetTranslation();
-            m_pGlow->m_fSize = Unk7F312390(m_fTime * lbl_801984D0 * 5.0f) * 0.15f + 0.85f;
+            m_pGlow->m_fSize = Unk7F312390(m_fTime * g_fTwoPi * 5.0f) * 0.15f + 0.85f;
         }
 
         TVector4 oPrevious(m_vPosition);
@@ -165,7 +165,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             if (m_pHitEffect) {
                 AParticleEmitter *pEmitter = m_pHitEffect->GetEmitter(g_strCrockerexplodeGround);
                 m_oHitMatrix = TMatrix44::IDENTITY;
-                m_oHitMatrix.RotateX(lbl_801984C8 * 0.5f);
+                m_oHitMatrix.RotateX(g_fPi * 0.5f);
                 m_oHitMatrix.SetTranslation(oPosition);
                 AParticle *pParticle = pEmitter->EmitOne();
                 if (pParticle) {
@@ -179,7 +179,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             AParticleManager::ms_pSingleton->StartEffect(g_strCrockerimplodeRing, oPosition, TVector4::VEC_NEGY, TTRUE);
 
             TMatrix44 oBurst = TMatrix44::IDENTITY;
-            oBurst.RotateX(lbl_801984C8 * 0.5f);
+            oBurst.RotateX(g_fPi * 0.5f);
             oBurst.SetTranslation(oPosition);
             m_oBurst.StartDelayed(oBurst);
             HitPlayersNearby();

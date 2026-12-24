@@ -15,7 +15,7 @@
 #include "game/ACounterHudElement.h"
 #include "game/AHudData.h"
 
-extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
 // game/ATextFormat.cpp: formats locale text a_iText with one argument.
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iText, const PPropertyValue &a_rcArg1) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
@@ -23,7 +23,7 @@ void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iText, const PPr
 TDEFINE_CLASS(ASBL1RebelFindingState, AMiniGameState, 0x10000, 4);
 
 ASBL1RebelFindingState::ASBL1RebelFindingState()
-    : m_iState(4), m_vecRebels(&lbl_80197624, 4, 4)
+    : m_iState(4), m_vecRebels(&g_oGlobalAllocator, 4, 4)
 {
     m_fTimer = 0.0f;
     ResetState();

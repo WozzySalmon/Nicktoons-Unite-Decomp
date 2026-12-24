@@ -17,7 +17,7 @@
 
 extern TPString8 g_strAnimBounce;
 extern TPString8 g_strMat;
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
 
@@ -116,7 +116,7 @@ void APropTrampPlatform::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pTrampAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pTrampAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     if (m_pTrampAnimation->Create(&g_strAnimBounce, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)

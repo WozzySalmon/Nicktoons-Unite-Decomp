@@ -31,7 +31,7 @@ extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("ScaleBoundingRadius__14AModelInstancef");
 extern void GetEnemyClass(TINT a_iKey);
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern const TFLOAT lbl_80197CF0[2] __asm__("lbl_80197CF0");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
@@ -39,7 +39,7 @@ TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 template <> ANTEntityManager *TSingleton<ANTEntityManager>::ms_pSingleton = TNULL;
 TINT ANTEntityManager::ms_iUnk04 = 0;
 
-ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
+ANTEntityManager::ANTEntityManager() : m_oTree(&g_oGlobalAllocator)
 {
     ms_iUnk04 = 1;
     AEntityHash::ms_pSingleton->Init(this, -1000.0f, -1000.0f, 1000.0f, 1000.0f,
@@ -228,12 +228,12 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     // The models that get a value of their own.
     static const TCHAR *s_aszModels[2] = { "PowerupMega", "healthmega" };
     static TINT s_iNumModels = 2;
-    AModelManager *pModels = lbl_801958A0;
+    AModelManager *pModels = g_pModelManager;
     for (TINT i = 0; i < s_iNumModels; i++) {
         if (pModels->HasModel(TString8(s_aszModels[i]))) {
-            AModelInstance *pInstance = lbl_801958A0->CreateInstance(TString8(s_aszModels[i]));
+            AModelInstance *pInstance = g_pModelManager->CreateInstance(TString8(s_aszModels[i]));
             ScaleBoundingRadius(pInstance, lbl_80197CF0[i]);
-            lbl_801958A0->DestroyInstance(pInstance);
+            g_pModelManager->DestroyInstance(pInstance);
         }
     }
 }

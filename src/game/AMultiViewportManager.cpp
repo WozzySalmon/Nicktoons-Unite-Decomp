@@ -31,19 +31,19 @@ TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
 inline const TCHAR *AMultiViewportManager::UnkStripped() { return ""; }
 
 // Other units' functions and data, kept under the original's names.
-extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
-extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 extern TINT lbl_80197304 __asm__("lbl_80197304");
 
 extern TINT lbl_80197308 __asm__("lbl_80197308");
 
-extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
-extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
 extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
 
@@ -51,7 +51,7 @@ extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
 
 extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 
-extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
+extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
@@ -118,10 +118,10 @@ void AMultiViewportManager::Render()
         pCamera->Render();
         pRenderer->m_oMatrixStack.Push(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
         pViewport->m_pRenderCtx->m_pCamera = pCamera;
-        lbl_801958A0->Render();
+        g_pModelManager->Render();
         ATerrainInterface::GetSingleton()->UpdateSections();
         pRenderer->GetCurrentContext()->SetModelViewMatrix(pRenderer->GetCurrentContext()->m_oWorldViewMatrix);
-        lbl_80195DF0->Update();
+        g_pParticleManager->Update();
         pRenderer->m_oMatrixStack.Pop();
         pViewport->End();
     }

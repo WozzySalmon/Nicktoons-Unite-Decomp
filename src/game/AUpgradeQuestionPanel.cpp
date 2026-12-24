@@ -11,7 +11,7 @@
 #include "game/AWeaponManager.h"
 
 // The GUI element's vtable pointer is the last word of its own data (0x48).
-extern TCHAR lbl_800A5004[];
+extern TCHAR g_apszFrameStyle[];
 
 AUpgradeQuestionPanel::AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2)
     : AUpgradePanel(a_pUnk), m_iUnk50(1), m_iUnk54(0xD), m_iUnk68(a_iUnk1), m_iUnk6C(a_iUnk2)
@@ -27,7 +27,7 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     // White and opaque black, written as float colours: their 0.0f stays in
     // f31 for the offsets at the end.
     m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
-                                0, 1, (const TCHAR **)lbl_800A5004);
+                                0, 1, (const TCHAR **)g_apszFrameStyle);
     AddChildTail(m_pFrame);
 
     m_pText = new T2GUITextBox();

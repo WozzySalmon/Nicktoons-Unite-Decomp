@@ -10,7 +10,7 @@
 // reacts to the enemy's movement state and starts one of the schedules in
 // the owner's component list; slot 33 maps the schedule's task ids to the
 // enemy's animation states and slot 60 provides three range values from
-// the singleton at lbl_80195B4C. All names but the class's come from the
+// the singleton at g_pGoddardISDData. All names but the class's come from the
 // parent headers or from the functions' addresses.
 class AGoddardISDBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();
@@ -27,7 +27,7 @@ public:
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
 
     // Chooses an animation state from a squared distance and the three
-    // ranges in lbl_80195B4C; writes it to the owner's slot 95.
+    // ranges in g_pGoddardISDData; writes it to the owner's slot 95.
     TINT ChooseWeapon(TFLOAT a_fDistSq);
 
     // Stand-ins for functions the original linker removed: their floats
@@ -40,7 +40,7 @@ public:
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGoddardISDBehaviour::GetSightRange()
 {
-    return g_pUnk80195B4C->m_pUnk0->m_afUnk04[0];
+    return g_pGoddardISDData->m_pUnk0->m_afUnk04[0];
 }
 
 #endif

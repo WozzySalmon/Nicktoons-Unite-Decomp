@@ -32,8 +32,8 @@ TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPoss
 
 extern TINT g_iUnk80195CC4 __asm__("lbl_80195CC4");
 extern TFLOAT g_fUnk80195ADC __asm__("lbl_80195ADC");
-extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
-extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 
 AEnemyLOSCollisionFunctor *AEnemyBehaviour::ms_pLOSCallback;
 
@@ -452,7 +452,7 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TI
     TVector4 vPoint;
     vDir.NormaliseXZ();
     vDir.Multiply(fDist);
-    TFLOAT fAngle = lbl_801984C8 / ((TFLOAT)iCount * 0.5f);
+    TFLOAT fAngle = g_fPi / ((TFLOAT)iCount * 0.5f);
     if (a_iIndex != -1)
         vDir.RotateY((TFLOAT)GetSideOffset(a_iIndex) * fAngle);
     TFLOAT fRayDist = 0.05f;
@@ -494,7 +494,7 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TI
 
 TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pUnk)
 {
-    TFLOAT fDist = a_pUnk->y * 4.0f + (lbl_801981D4 + lbl_801981D4);
+    TFLOAT fDist = a_pUnk->y * 4.0f + (g_fProbeSkin + g_fProbeSkin);
     TFLOAT fDown = a_pUnk->y + a_pUnk->y;
     TVector4 vStart = *a_pPoint;
     vStart.y -= fDown;

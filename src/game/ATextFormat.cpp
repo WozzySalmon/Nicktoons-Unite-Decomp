@@ -18,7 +18,7 @@
 extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 // newlib's ctype table (_ctype_ + 1); 4 marks the digits.
-extern const TCHAR lbl_800B6591[];
+extern const TCHAR g_acCharTypes[];
 
 #define MAX_NUM_TAG_TOKENS 4
 
@@ -102,7 +102,7 @@ void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszStri
                 bFound = (bFound != 0) & (bHasName != 0);
                 if (bFound == TTRUE)
                     strResult.Concat(wszName, -1);
-            } else if (astrTokens8[0].Length() == 1 && (lbl_800B6591[astrTokens8[0][0]] & 4)) {
+            } else if (astrTokens8[0].Length() == 1 && (g_acCharTypes[astrTokens8[0][0]] & 4)) {
                 TINT iArg = astrTokens8[0][0] - '1';
 
                 if (iNumTokens == 2) {
@@ -119,7 +119,7 @@ void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszStri
             }
 
             iPos = iClose + 1;
-        } else if (*(lbl_800B6591 + (unsigned)wcNext) & 4) {
+        } else if (*(g_acCharTypes + (unsigned)wcNext) & 4) {
             // %N
             iPos = iTagPos + 2;
             TINT iArg = wcNext - '1';

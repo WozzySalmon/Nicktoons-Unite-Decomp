@@ -23,12 +23,12 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 // The identity quaternion and (0, 0, 1, 1) (src/toshi/TQuaternion.cpp).
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
-extern const TVector4 lbl_8012EEE0 __asm__("lbl_8012EEE0");
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
-extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TVector4 g_vQuatForward __asm__("g_vQuatForward");
+extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // The square root (in the maths code at the end of .vmtext).
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
@@ -45,7 +45,7 @@ void ANTWorldEntity::DeinitialiseClass() {}
 
 ANTWorldEntity::ANTWorldEntity()
     : m_pCollision(TNULL), m_iCollisionFlags(0x41), m_pActorSlot(TNULL), m_fCameraDistanceSq(g_fMaxFloat), m_pIceCube(TNULL),
-      m_pMarker(TNULL), m_pMarker2(TNULL), m_qRotation(lbl_8012EEC0), m_vTranslation(TVector4::VEC_ZERO),
+      m_pMarker(TNULL), m_pMarker2(TNULL), m_qRotation(g_oIdentityQuat), m_vTranslation(TVector4::VEC_ZERO),
       m_vEntityHalfSize(TVector4::VEC_ZERO), m_fEntityRadius(0.0f), m_iEntityState(2), m_fTimeInState(0.0f), m_fStateDuration(-1.0f), m_uiQueryStamp(0),
       m_pHashRefs(TNULL), m_ucEntityBits(4), m_pUnkBCList(TNULL), m_fTurnTime(0.0f), m_iTouchKnockback(0), m_iTouchDamage(0), m_iLOD(2)
 {
@@ -516,7 +516,7 @@ TVector4 ANTWorldEntity::GetFacing() const
 {
     TVector4 vOut;
     TVector4 &rOut = vOut;
-    TQuaternion::RotateVector(rOut, m_qRotation, lbl_8012EEE0);
+    TQuaternion::RotateVector(rOut, m_qRotation, g_vQuatForward);
     return rOut;
 }
 
@@ -539,4 +539,4 @@ TClass ANTWorldEntity::ms_oClass("ANTWorldEntity", &TObject::ms_oClass, ANTWorld
 // file's .bss are the padding).
 static __attribute__((aligned(16))) TMatrix44 s_mUnk80126C20(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
-ANTWorldEntity::NameMap ANTWorldEntity::ms_oNameMap(&lbl_80197624);
+ANTWorldEntity::NameMap ANTWorldEntity::ms_oNameMap(&g_oGlobalAllocator);

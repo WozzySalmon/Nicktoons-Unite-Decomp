@@ -26,7 +26,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 class AModelViewState : public AGameState {
 public:
@@ -86,7 +86,7 @@ void AModelViewState::OnInsertion()
     if (pFile) {
         AModelManager::ms_pSingleton->LoadModel(pFile, TString8("worldmodel"));
         new ATerrainInterface;
-        T2DynamicVector<TString8> oNames(&lbl_80197624, 2, 2);
+        T2DynamicVector<TString8> oNames(&g_oGlobalAllocator, 2, 2);
         TUnk7F04616C oTerrain;
         oNames.Append(TString8("worldmodel"));
         oTerrain.m_pNameVector08 = &oNames;

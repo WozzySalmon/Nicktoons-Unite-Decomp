@@ -149,4 +149,4 @@ void ANamedAnimation::ListBreakpoints()
     }
 }
 
-ANamedAnimationSettings lbl_800E8B40;
+ANamedAnimationSettings g_oDefaultAnimationSettings;

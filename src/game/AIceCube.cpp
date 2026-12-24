@@ -26,7 +26,7 @@
 extern TPString8 g_strCleftDecal __asm__("g_strCleftDecal");
 extern TPString8 g_strFxIcecube __asm__("g_strFxIcecube");
 extern TPString8 g_strIceShredsFreeze __asm__("g_strIceShredsFreeze");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
@@ -64,7 +64,7 @@ AIceCube::AIceCube()
     SetMatrix(TMatrix44::IDENTITY);
     SetVisible(0);
 
-    m_pWaterPool = lbl_801958A0->CreateInstance(TString8("fx_waterpool"));
+    m_pWaterPool = g_pModelManager->CreateInstance(TString8("fx_waterpool"));
     m_pWaterPool->SetVisible(0);
     m_pWaterPool->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pWaterPool->SetBlendModeAlpha();
@@ -76,7 +76,7 @@ AIceCube::~AIceCube()
     if (m_pWaterPool) {
         AModelInstance *pModel = m_pWaterPool;
         m_pWaterPool = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 

@@ -55,7 +55,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L16821-L16832 -->
 - Particle manager `fn_7F21D8F0` (sizes the free mesh list to
-  `lbl_80195E00`, one mesh per definition, and builds the effects' nodes)
+  `g_iMaxFreeParticleMeshes`, one mesh per definition, and builds the effects' nodes)
   is written, 193 lines off, all registers: the original hoists
   CreatePools' 64 and 96 into saved registers and keeps the new node in
   two registers (an inline `Create` on the node gives the hoist but
@@ -75,7 +75,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   match. Shapes: each test is its own `if (...) continue;` (the bool
   parameters then live in saved CR fields, `mfcr`/`mtcrf`), the distance
   test is `if (fDistance >= fClosest) continue;` (`cror eq,gt; bso`), the
-  start value is the shared `.sdata2` FLT_MAX `lbl_801984EC` (a literal
+  start value is the shared `.sdata2` FLT_MAX `g_fMaxFloat` (a literal
   goes to `.rodata`), and `GetLeastFollowedPlayer`'s loop is `i <= 3`.
 
 <!-- archive: L16842-L16848 -->

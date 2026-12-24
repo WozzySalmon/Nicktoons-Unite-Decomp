@@ -9,7 +9,7 @@
 #include "game/AMiniFleabot.h"
 #include "game/AEnemy.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195B58.h"
+#include "game/AMiniFleabotData.h"
 
 // The constants the original holds in this unit's .rodata, in emission order.
 extern const AAITask s_aMiniFleabotMissileTasks[3] = {
@@ -69,20 +69,20 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
     case 4:
     case 0x86: {
         ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
-        TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk10;
-        TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnkC;
+        TFLOAT fMin = g_pMiniFleabotData->m_pUnk0->m_fUnk10;
+        TFLOAT fMax = g_pMiniFleabotData->m_pUnk0->m_fUnkC;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         TINT iCount = m_iUnk5C;
         m_fWaitTime = fValue;
-        m_fWaitTime = fValue + g_pUnk80195B58->m_pUnk0->m_fUnk14 * (TFLOAT)iCount;
+        m_fWaitTime = fValue + g_pMiniFleabotData->m_pUnk0->m_fUnk14 * (TFLOAT)iCount;
         m_iUnk5C = iCount + 1;
         return TTRUE;
     }
     case 0x87: {
         m_iUnk5C = 0;
         ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
-        TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk1C;
-        TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnk18;
+        TFLOAT fMin = g_pMiniFleabotData->m_pUnk0->m_fUnk1C;
+        TFLOAT fMax = g_pMiniFleabotData->m_pUnk0->m_fUnk18;
         m_fWaitTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
@@ -104,7 +104,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
-        if (m_pManager->m_fTaskTime > g_pUnk80195B58->m_pUnk0->m_fUnk20)
+        if (m_pManager->m_fTaskTime > g_pMiniFleabotData->m_pUnk0->m_fUnk20)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:

@@ -21,8 +21,8 @@ extern TPString8 g_strEmitFromCenter __asm__("g_strEmitFromCenter");
 extern TPString8 g_strHalfAngle __asm__("g_strHalfAngle");
 
 extern TVector4 s_oCameraDirection;
-extern const TFLOAT lbl_801984D0;
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TFLOAT g_fTwoPi;
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // Clamps a float into a range in place (game/Unk7F28F5D8.cpp).
 void Unk7F28FC74(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
@@ -104,15 +104,15 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
             else
                 fAngle = fMinAngle + (fMaxAngle - fMinAngle) * pRandom->GetFloat();
 
-            TQuaternion qTilt = lbl_8012EEC0;
+            TQuaternion qTilt = g_oIdentityQuat;
             qTilt.RotateAroundAxis(vAxis.AsVector3(), fAngle);
 
             // DEADLOCAL: 16 bytes of the original's frame that no instruction
             // touches; the function matches only with an unused local here.
             // Its type and name are guesses.
             TVector4 vUnused;
-            const TFLOAT fTwoPi = lbl_801984D0;
-            TQuaternion qTurn = lbl_8012EEC0;
+            const TFLOAT fTwoPi = g_fTwoPi;
+            TQuaternion qTurn = g_oIdentityQuat;
             TFLOAT fTurnAngle = fTwoPi * pRandom->GetFloat();
             qTurn.RotateAroundAxis(vVelocity.AsVector3(), fTurnAngle);
             qTurn *= qTilt;

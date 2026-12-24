@@ -27,8 +27,8 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
     : APickupSphere(a_iUnk04, a_rStr1, a_rStr2,
                     TString8("", TNULL),
                     a_rVector, a_f1, a_f2, a_f3, 0.75f,
-                    lbl_801984D0 * 0.167f, lbl_801984D0 * 0.167f,
-                    lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f),
+                    g_fTwoPi * 0.167f, g_fTwoPi * 0.167f,
+                    g_fTwoPi * 0.1f, g_fTwoPi * -0.12f),
       m_pAnimatable(TNULL), m_pAnimation(TNULL)
 {
     m_fGlowTime = 0.0f;
@@ -85,7 +85,7 @@ APickupMega::~APickupMega()
 void APickupMega::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
-    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;

@@ -46,9 +46,9 @@
 
 
 extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
-extern const TFLOAT g_fPi __asm__("lbl_801984C8");
+extern const TFLOAT g_fPi __asm__("g_fPi");
 extern TPString8 g_strFleabotboss __asm__("g_strFleabotboss");
-extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
 extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
 extern TPString8 g_strFleabotbossRecharge __asm__("g_strFleabotbossRecharge");
@@ -69,7 +69,7 @@ extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
 extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
 extern TPString8 g_strFleabotMissile __asm__("g_strFleabotMissile");
 
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 static TPString8Static s_strFleaBotBoss = "FleaBotBoss";
 
@@ -121,7 +121,7 @@ AFleabotBoss::AFleabotBoss()
     SetPhase(0);
     m_iUnk414 = 0;
 
-    m_oUnk5A0 = lbl_801958A0->CreateInstance(TString8("fx_fleabossbodychargeup", TNULL));
+    m_oUnk5A0 = g_pModelManager->CreateInstance(TString8("fx_fleabossbodychargeup", TNULL));
     m_oUnk5A0->SetBlendModeAlpha();
     m_oUnk5A0->SetVisible(0);
     m_oUnk5A0->SetUVWrap(0, 0);
@@ -130,7 +130,7 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk5AC = oModel->GetBone(TString8("ch_origin", TNULL));
     }
-    m_pImpactModel = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
+    m_pImpactModel = g_pModelManager->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
     m_pImpactModel->SetBlendModeAlpha();
     m_pImpactModel->SetVisible(0);
 
@@ -147,12 +147,12 @@ AFleabotBoss::~AFleabotBoss()
     if (m_oUnk5A0) {
         AModelInstance *pModel = m_oUnk5A0.Get();
         m_oUnk5A0 = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
     if (m_pImpactModel) {
         AModelInstance *pModel = m_pImpactModel.Get();
         m_pImpactModel = TNULL;
-        lbl_801958A0->DestroyInstance(pModel);
+        g_pModelManager->DestroyInstance(pModel);
     }
 }
 
@@ -540,7 +540,7 @@ void AFleabotBoss::SpawnMinions()
             }
         }
         AEnemyManager::ms_pSingleton->Unk7F0C4380Default(0x15, m_apWaypoints[iBest]->m_vTranslation,
-                                                        lbl_8012EEC0, TNULL);
+                                                        g_oIdentityQuat, TNULL);
     }
 }
 void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)

@@ -33,7 +33,7 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
 
-extern ASkinMaterial *lbl_801958B4 __asm__("lbl_801958B4");
+extern ASkinMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 extern TTextureResourceHAL *lbl_801958A8 __asm__("lbl_801958A8");
 
@@ -80,8 +80,8 @@ void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMo
 
 void AModelLoader::CreateSkinMaterial()
 {
-    lbl_801958B4 = ASkinShader::ms_pSingleton->CreateMaterial(0);
-    lbl_801958B4->Create(9);
+    g_pSkinMaterial = ASkinShader::ms_pSingleton->CreateMaterial(0);
+    g_pSkinMaterial->Create(9);
 }
 
 void AModelLoader::DestroyTextures()

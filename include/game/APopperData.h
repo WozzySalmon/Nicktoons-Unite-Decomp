@@ -1,9 +1,9 @@
-#ifndef GAME_TUNK80195B70_H
-#define GAME_TUNK80195B70_H
+#ifndef GAME_APOPPERDATA_H
+#define GAME_APOPPERDATA_H
 
 #include "toshi/Defines.h"
 
-// The object whose pointer is at lbl_80195B70 (a table of attack ranges, to
+// The object whose pointer is at g_pPopperData (a table of attack ranges, to
 // judge by APopperBehaviour's slot 14 and AProjectilePopperMine). Only the
 // fields read here are declared.
 class TUnk80195B70Inner {
@@ -23,12 +23,12 @@ public:
     TFLOAT m_fUnk24;      // 0x24
 };
 
-class TUnk80195B70 {
+class APopperData {
 public:
     TUnk80195B70Inner *m_pUnk0; // 0x0
     TUnk80195B70Inner *m_pUnk4; // 0x4
 
-    static TUnk80195B70 *ms_pSingleton __asm__("lbl_80195B70");
+    static APopperData *ms_pSingleton __asm__("g_pPopperData");
 };
 
 #endif

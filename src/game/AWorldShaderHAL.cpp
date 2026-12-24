@@ -19,7 +19,7 @@
 #include "toshi/TRenderPacket.h"
 
 TPlane lbl_800EF4D0[6] __asm__("lbl_800EF4D0");
-extern TMutex *lbl_801957EC __asm__("lbl_801957EC");
+extern TMutex *g_pWorldShaderMutex __asm__("g_pWorldShaderMutex");
 extern TINT lbl_801957E8 __asm__("lbl_801957E8");
 extern TINT lbl_801957F0 __asm__("lbl_801957F0");
 extern TINT lbl_801957F4 __asm__("lbl_801957F4");
@@ -42,14 +42,14 @@ TDEFINE_CLASS(AWorldMeshHAL, AWorldMesh, 0x10000, 4);
 
 void AWorldShaderHAL::InitialiseClass()
 {
-    lbl_801957EC = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
-    lbl_801957EC->Create();
+    g_pWorldShaderMutex = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
+    g_pWorldShaderMutex->Create();
 }
 
 void AWorldShaderHAL::DeinitialiseClass()
 {
-    lbl_801957EC->Destroy();
-    TFree(lbl_801957EC);
+    g_pWorldShaderMutex->Destroy();
+    TFree(g_pWorldShaderMutex);
 }
 
 AWorldShaderHAL::AWorldShaderHAL()
@@ -62,7 +62,7 @@ AWorldShaderHAL::~AWorldShaderHAL()
 
 TBOOL AWorldShaderHAL::Create()
 {
-    TMutexLock oLock(lbl_801957EC);
+    TMutexLock oLock(g_pWorldShaderMutex);
 
     m_oUnk20.Create(this, -2000);
     m_oUnk34.Create(this, 100);
@@ -79,13 +79,13 @@ TBOOL AWorldShaderHAL::Create()
 
 void AWorldShaderHAL::OnDestroy()
 {
-    TMutexLock oLock(lbl_801957EC);
+    TMutexLock oLock(g_pWorldShaderMutex);
     TShader::OnDestroy();
 }
 
 AWorldMesh *AWorldShaderHAL::CreateMesh(const TCHAR *a_szName)
 {
-    TMutexLock oLock(lbl_801957EC);
+    TMutexLock oLock(g_pWorldShaderMutex);
     AWorldMeshHAL *pMesh = new AWorldMeshHAL();
     pMesh->m_pOwnerShader = this;
     return pMesh;
@@ -93,7 +93,7 @@ AWorldMesh *AWorldShaderHAL::CreateMesh(const TCHAR *a_szName)
 
 AWorldMaterial *AWorldShaderHAL::CreateMaterial(const TCHAR *a_szName)
 {
-    TMutexLock oLock(lbl_801957EC);
+    TMutexLock oLock(g_pWorldShaderMutex);
     AWorldMaterialHAL *pMaterial = new AWorldMaterialHAL();
     pMaterial->m_pShader = this;
     return pMaterial;
@@ -101,7 +101,7 @@ AWorldMaterial *AWorldShaderHAL::CreateMaterial(const TCHAR *a_szName)
 
 void AWorldShaderHAL::Flush()
 {
-    TMutexLock oLock(lbl_801957EC);
+    TMutexLock oLock(g_pWorldShaderMutex);
     TRenderInterface::GetSingleton()->GetCurrentContext();
     Unk8003E07C(1, 3, 1);
     Unk8003DFD0(1, 4, 5, 0xF);
@@ -377,7 +377,7 @@ void AWorldShaderHAL::ApplyLight()
 void AWorldShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
-    TMutexLock oLock(lbl_801957EC);
+    TMutexLock oLock(g_pWorldShaderMutex);
 
     if (lbl_80195808 != 0) {
         if (pPacket->m_oLightDirection.x != 0.0f)

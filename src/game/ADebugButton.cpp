@@ -68,7 +68,7 @@ void ADebugButton::Tick(TFLOAT a_fDeltaTime)
     TGUIScreen *pScreen = AGUISystem::GetSingleton()->m_pScreen;
     TFLOAT fX = (TFLOAT)pScreen->m_iPointerX;
     TFLOAT fY = (TFLOAT)pScreen->m_iPointerY;
-    lbl_80196140->GetUnk00()->ScaleCoords(&fX, &fY);
+    g_pT2GUI->GetUnk00()->ScaleCoords(&fX, &fY);
     T2GUITransform oTransform;
     GetScreenTransform(oTransform);
     TVector2 vPoint;

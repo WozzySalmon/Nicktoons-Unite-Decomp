@@ -7,12 +7,12 @@
 #include "toshi/TTRB.h"
 #include "game/ASoundManager.h"
 
-extern const TCHAR *g_szSoundPath __asm__("lbl_80195740");
+extern const TCHAR *g_szSoundPath __asm__("g_szSoundPath");
 // The memory pools' allocators (game/AMemoryPools.cpp); the banks use the
 // sound pool's.
-extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("lbl_800E86DC");
-extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
-extern T2GlobalAllocator lbl_80197624;
+extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("g_aPoolAllocators");
+extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 ASoundBank::ASoundBank(const TPString8 &a_rName, const TPString8 &a_rPath, TINT a_iStream)
     : m_strName(a_rName), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&g_aPoolAllocators[1])
@@ -187,7 +187,7 @@ void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
     TPString8 strFrequency = TPString8::Create(pPool, "frequency");
     TPString8 strLength = TPString8::Create(pPool, "length");
     TQList<PProperty>::Iterator itProperty = a_pProperties->m_llProperties.Begin();
-    EntryVector aEntries(&lbl_80197624, 0x80, 0x80);
+    EntryVector aEntries(&g_oGlobalAllocator, 0x80, 0x80);
 
     const PProperty *pProperty;
     while ((pProperty = a_pProperties->FindProperty(strWave, itProperty)) != TNULL) {
@@ -219,7 +219,7 @@ void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
         iCount++;
     }
 
-    m_pEntries = new (g_pUnk800E86D0[1]) ASoundBankEntry[iCount];
+    m_pEntries = new (g_apPoolBlocks[1]) ASoundBankEntry[iCount];
     for (TINT i = 0; i < iCount; i++) {
         m_pEntries[i] = aEntries.Data()[i];
         m_oNames.Insert(m_pEntries[i].m_strName, i);
