@@ -272,7 +272,7 @@ ACrocker::ACrocker()
     m_oRecharge564->SetUVWrap(0, 0);
     m_iMissileBone = m_oWand55C->GetBone(TString8("ch_locator_missile"));
 
-    TINT iHealth = g_pUnk80195B1C->m_piHealth[5];
+    TINT iHealth = g_pBossData->m_piHealth[5];
     pChar->m_iMaxHealth = iHealth;
     m_iHealth = iHealth;
     m_strActorName = "crocker";

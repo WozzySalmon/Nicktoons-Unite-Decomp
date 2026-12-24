@@ -192,7 +192,7 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
     }
 
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pUnk80195B1C->m_pUnk10->m_fUnkC,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pBossData->m_pEffects->m_fVladShotRadius,
             &uiCount, TNULL, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (!aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass))

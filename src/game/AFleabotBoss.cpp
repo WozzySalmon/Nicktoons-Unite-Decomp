@@ -100,7 +100,7 @@ AFleabotBoss::AFleabotBoss()
         ANTCharEntity *pChar = this;
         pChar->m_fSpeed = 2.0f;
         pChar->m_fMoveSpeed = 2.0f;
-        pChar->m_iMaxHealth = g_pUnk80195B1C->m_piHealth[3];
+        pChar->m_iMaxHealth = g_pBossData->m_piHealth[3];
         m_iHealth = pChar->m_iMaxHealth;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
@@ -114,7 +114,7 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iMainBone = oModel->GetBone(TString8("ch_main_locator", TNULL));
     }
-    m_oGroundParticle.Init(g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
+    m_oGroundParticle.Init(g_pBossData->m_pTuning->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
     m_oGroundParticle.SetAlpha(1.0f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
     m_pBomb = TNULL;
@@ -279,14 +279,14 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 
     if (GetState() == 0x61) {
         // Jumping up: once above the tuning height, come down.
-        if (m_vTranslation.y < -g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour) {
+        if (m_vTranslation.y < -g_pBossData->m_pTuning->m_fFleabotParticleColour) {
             SetState(0x62, -1.0f);
-            m_fUnk444 = g_pUnk80195B1C->m_pUnkC->m_fUnk50;
+            m_fUnk444 = g_pBossData->m_pTuning->m_fUnk50;
         }
     } else if (GetState() == 0x62) {
         if (m_fUnk444 < 0.0f) {
             TVector4 vPosition = m_vTranslation;
-            vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour;
+            vPosition.y = -g_pBossData->m_pTuning->m_fFleabotParticleColour;
             SetPosition(vPosition);
         } else if (m_oComponents.GetMotor()->IsOnGround() || m_oComponents.GetMotor()->m_iUnk80 == 2) {
             // Landed: stomp.
@@ -312,7 +312,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
     if (m_fUnk444 > 0.0f)
         m_fUnk444 -= a_fDeltaTime;
 
-    if (m_iUnk428 >= g_pUnk80195B1C->m_pUnkC->m_iUnk78 &&
+    if (m_iUnk428 >= g_pBossData->m_pTuning->m_iUnk78 &&
         FindComponent<AFleabotBossSchedule>()->CanScheduleInterrupt(0x68)) {
         FindComponent<AFleabotBossSchedule>()->StartSchedule(0x68);
         return;
@@ -325,19 +325,19 @@ void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth) {
         if (m_fUnk434 < 0.0f ||
-            (TFLOAT)m_iDamageLeft > ((ANTCharEntity *)this)->m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
+            (TFLOAT)m_iDamageLeft > ((ANTCharEntity *)this)->m_iMaxHealth * g_pBossData->m_pTuning->m_fFleabotStaggerDamage) {
             SetPhase(3);
         }
     } else if (m_iUnk410 == 4) {
         if (m_fUnk434 < 0.0f || ((ANTCharEntity *)this)->m_iHealth >= ((ANTCharEntity *)this)->m_iMaxHealth) {
-            if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk68) {
+            if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * g_pBossData->m_pTuning->m_fFleabotLowHealth) {
                 SetPhase(6);
             } else {
                 SetPhase(1);
             }
         } else if (m_fUnk448 < 0.0f && m_iUnk41C != 0) {
             ((ANTCharEntity *)this)->AddLife(1);
-            AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
+            ABossTuning *pTuning = g_pBossData->m_pTuning;
             m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iMaxHealth);
         }
     } else if (m_iUnk410 == 6 && m_iWaypoint > 4) {
@@ -352,16 +352,16 @@ void AFleabotBoss::SetPhase(TINT a_iState)
     m_iUnk410 = a_iState;
     switch (a_iState) {
     case 2: {
-        AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
-        if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * pTuning->m_fUnk68)
-            m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk60, pTuning->m_fUnk64);
+        ABossTuning *pTuning = g_pBossData->m_pTuning;
+        if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * pTuning->m_fFleabotLowHealth)
+            m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fFleabotMinDelay2, pTuning->m_fFleabotMaxDelay2);
         else
-            m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk58, pTuning->m_fUnk5C);
+            m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fFleabotMinDelay1, pTuning->m_fFleabotMaxDelay1);
         m_iDamageLeft = 0;
         break;
     }
     case 4:
-        m_fUnk434 = g_pUnk80195B1C->m_pUnkC->m_fUnk70;
+        m_fUnk434 = g_pBossData->m_pTuning->m_fUnk70;
         m_iUnk41C = 0;
         break;
     case 6:
@@ -376,8 +376,8 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
     // positive. Each phase waits for the tuning's start time (0x8C), then
     // swings the angle over the tuning's duration (0x88) and moves on.
     if (m_fUnk440 > 0.0f) {
-        AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
-        TFLOAT fTime = (m_fUnk44C - pTuning->m_fUnk8C) / pTuning->m_fUnk88;
+        ABossTuning *pTuning = g_pBossData->m_pTuning;
+        TFLOAT fTime = (m_fUnk44C - pTuning->m_fFleabotShakeStart) / pTuning->m_fFleabotShakePeriod;
         TFLOAT fAngle;
         switch (m_iUnk414) {
         case 1:
@@ -388,10 +388,10 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             }
             break;
         case 2:
-            if (m_fUnk44C < pTuning->m_fUnk8C) {
+            if (m_fUnk44C < pTuning->m_fFleabotShakeStart) {
                 fAngle = 0.0f;
             } else {
-                fAngle = fTime * pTuning->m_fUnk98;
+                fAngle = fTime * pTuning->m_fFleabotShake1;
                 if (fTime > 1.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 3;
@@ -399,10 +399,10 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             }
             break;
         case 3:
-            if (m_fUnk44C < pTuning->m_fUnk8C) {
-                fAngle = pTuning->m_fUnk98;
+            if (m_fUnk44C < pTuning->m_fFleabotShakeStart) {
+                fAngle = pTuning->m_fFleabotShake1;
             } else {
-                fAngle = fTime * -pTuning->m_fUnk98 + pTuning->m_fUnk98;
+                fAngle = fTime * -pTuning->m_fFleabotShake1 + pTuning->m_fFleabotShake1;
                 if (fTime > 2.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 4;
@@ -410,10 +410,10 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             }
             break;
         case 4:
-            if (m_fUnk44C < pTuning->m_fUnk8C) {
-                fAngle = -pTuning->m_fUnk98;
+            if (m_fUnk44C < pTuning->m_fFleabotShakeStart) {
+                fAngle = -pTuning->m_fFleabotShake1;
             } else {
-                fAngle = fTime * (pTuning->m_fUnk9C + pTuning->m_fUnk98) * 0.5f - pTuning->m_fUnk98;
+                fAngle = fTime * (pTuning->m_fFleabotShake2 + pTuning->m_fFleabotShake1) * 0.5f - pTuning->m_fFleabotShake1;
                 if (fTime > 2.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 5;
@@ -421,10 +421,10 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             }
             break;
         case 5:
-            if (m_fUnk44C < pTuning->m_fUnk8C) {
-                fAngle = pTuning->m_fUnk9C;
+            if (m_fUnk44C < pTuning->m_fFleabotShakeStart) {
+                fAngle = pTuning->m_fFleabotShake2;
             } else {
-                fAngle = fTime * -pTuning->m_fUnk9C + pTuning->m_fUnk9C;
+                fAngle = fTime * -pTuning->m_fFleabotShake2 + pTuning->m_fFleabotShake2;
                 if (fTime > 2.0f) {
                     m_iUnk414 = 6;
                     m_fUnk44C = 0.0f;
@@ -439,10 +439,10 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             }
             break;
         case 6:
-            if (m_fUnk44C < pTuning->m_fUnk8C) {
-                fAngle = -pTuning->m_fUnk9C;
+            if (m_fUnk44C < pTuning->m_fFleabotShakeStart) {
+                fAngle = -pTuning->m_fFleabotShake2;
             } else {
-                fAngle = fTime * (pTuning->m_fUnkA0 + pTuning->m_fUnk9C) * 0.5f - pTuning->m_fUnk9C;
+                fAngle = fTime * (pTuning->m_fFleabotShake3 + pTuning->m_fFleabotShake2) * 0.5f - pTuning->m_fFleabotShake2;
                 if (fTime > 2.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 7;
@@ -450,10 +450,10 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             }
             break;
         case 7:
-            if (m_fUnk44C < pTuning->m_fUnk8C) {
-                fAngle = pTuning->m_fUnkA0;
+            if (m_fUnk44C < pTuning->m_fFleabotShakeStart) {
+                fAngle = pTuning->m_fFleabotShake3;
             } else {
-                fAngle = fTime * -pTuning->m_fUnkA0 + pTuning->m_fUnkA0;
+                fAngle = fTime * -pTuning->m_fFleabotShake3 + pTuning->m_fFleabotShake3;
                 if (fTime > 1.0f) {
                     m_iUnk414 = 0;
                     m_fUnk44C = 0.0f;
@@ -472,8 +472,8 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             break;
         }
         TMatrix44 oShake = TMatrix44::IDENTITY;
-        oShake.RotateX2(-TMath::Abs(fAngle) * g_pUnk80195B1C->m_pUnkC->m_fUnk94);
-        oShake.RotateY2(fAngle * g_pUnk80195B1C->m_pUnkC->m_fUnk90);
+        oShake.RotateX2(-TMath::Abs(fAngle) * g_pBossData->m_pTuning->m_fFleabotShakePitch);
+        oShake.RotateY2(fAngle * g_pBossData->m_pTuning->m_fFleabotShakeYaw);
         oShake.RotateZ2(fAngle);
         ACameraController::ms_pSingleton->m_pCamera->Unk7F01F8B4(oShake);
         m_fUnk44C += a_fDeltaTime;
@@ -529,7 +529,7 @@ void AFleabotBoss::SpawnMinions()
     // are as many as the tuning allows.
     TINT iBest = 0;
     for (TINT iCount = ((AFleabotBossBehaviour *)m_oComponents.m_pBehaviour)->CountMiniFleabots();
-         iCount < g_pUnk80195B1C->m_pUnkC->m_iUnk7C; iCount++) {
+         iCount < g_pBossData->m_pTuning->m_iMaxMiniFleabots; iCount++) {
         TFLOAT fBest = 0.0f;
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
@@ -590,10 +590,10 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
         TFLOAT fSpeed;
-        if (vVelocity.Magnitude() > g_pUnk80195B1C->m_pUnk8->m_afFistScaleSpeeds[0])
+        if (vVelocity.Magnitude() > g_pBossData->m_pAttackRanges->m_fFleabotSpeed)
             fSpeed = vVelocity.Magnitude();
         else
-            fSpeed = g_pUnk80195B1C->m_pUnk8->m_afFistScaleSpeeds[0];
+            fSpeed = g_pBossData->m_pAttackRanges->m_fFleabotSpeed;
         vVelocity.Normalise();
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
@@ -612,7 +612,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         }
         for (TINT i = 0; i <= 1; i++) {
             TVector4 vSide = vVelocity;
-            TFLOAT fAngle = g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.017453294f;
+            TFLOAT fAngle = g_pBossData->m_pTuning->m_fFleabotShakeDegrees * 0.017453294f;
             if (i == 1)
                 fAngle = -fAngle;
             vSide.RotateY(fAngle);
@@ -706,7 +706,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         } else if (m_iUnk410 == 3) {
             SetPhase(4);
         } else if (m_iUnk410 == 5) {
-            if ((TFLOAT)m_iHealth < (TFLOAT)m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk68)
+            if ((TFLOAT)m_iHealth < (TFLOAT)m_iMaxHealth * g_pBossData->m_pTuning->m_fFleabotLowHealth)
                 SetPhase(6);
             else
                 SetPhase(2);
@@ -715,7 +715,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         AEntityComponentList &rComponents = pChar->m_oComponents;
         TVector4 vPosition = GetWantedPosition();
         rComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
-        vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour;
+        vPosition.y = -g_pBossData->m_pTuning->m_fFleabotParticleColour;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = 50.0f;

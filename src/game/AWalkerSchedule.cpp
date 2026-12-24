@@ -101,11 +101,11 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         return;
     }
     case 0x7E:
-        pThis->m_fUnk58 = g_pUnk80195B1C->m_pUnkC->m_fUnk18;
+        pThis->m_fUnk58 = g_pBossData->m_pTuning->m_fUnk18;
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     case 0x82:
-        pThis->m_fUnk58 = g_pUnk80195B1C->m_pUnkC->m_fUnk1C;
+        pThis->m_fUnk58 = g_pBossData->m_pTuning->m_fUnk1C;
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     }

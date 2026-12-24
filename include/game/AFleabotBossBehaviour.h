@@ -27,7 +27,7 @@ public:
 // Inline: emitted after this unit's static initialiser.
 inline TFLOAT AFleabotBossBehaviour::GetSightRange()
 {
-    return g_pUnk80195B1C->m_pUnk4->m_fUnk8;
+    return g_pBossData->m_pSightRanges->m_fFleabotBoss;
 }
 
 #endif

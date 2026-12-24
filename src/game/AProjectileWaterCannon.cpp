@@ -84,7 +84,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
 void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pUnk80195B1C->m_pUnkC->m_fWaterCannonRadius,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pBossData->m_pTuning->m_fWaterCannonRadius,
             &uiCount, TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; ++i) {

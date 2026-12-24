@@ -129,7 +129,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
     if (bUnk)
         fMin = 0.0f;
     else
-        fMin = TMath::Max(fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk60, 0.0f);
+        fMin = TMath::Max(fRadius - g_pBossData->m_pEffects->m_fShockwaveWidth, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);

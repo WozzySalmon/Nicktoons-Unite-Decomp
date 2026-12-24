@@ -3,72 +3,81 @@
 
 #include "toshi/Defines.h"
 
-// What the schedules read through the sdata pointer at 0x80195B1C: a
-// pointer at +0xC to an object whose float at +0x128 is the time limit for
-// ACalamitousSchedule's 0xAF interrupt (APlanktonSchedule's slot 19 reads
-// the float at +0xF8). AProjectileCrockerSeekerMissile's slot 3 reads the
-// float at +0xE4.
-struct TUnk80195B1CObject {
-    TFLOAT m_fUnk00;       // 0x00: AWalkerShockwave subtracts this from its radius
-    TFLOAT m_fUnk04;       // 0x04: AWalkerBehaviour's slots 25/29 read this
-    // AActor's c_r_hand breakpoint scales its direction by this float.
-    TFLOAT m_fUnk8;        // 0x08
-    // AFleabotBossBehaviour's slot 14 scales its search radius with this.
-    TFLOAT m_fUnkC;        // 0x0C: also AJellyFishHarvesterBehaviour's slot 29
-    TFLOAT m_afFistScaleSpeeds[2];   // 0x10: Vlad's fist models' scale speeds (AVladFistAttack); AJellyFishHarvesterBehaviour's slots 67/68 read 0x14
-    TFLOAT m_fFistGlowLow;       // 0x18: AWalkerSchedule's slot 15 copies this; the fist glow's low scale
-    TFLOAT m_fFistGlowHigh;       // 0x1C: AWalkerSchedule's slot 15 copies this; the fist glow's high scale
-    TFLOAT m_fFistPulseTime;       // 0x20: the fist glow's pulse time
-    TFLOAT m_fFirstMissileDelay;       // 0x24: the first missile's delay
-    TFLOAT m_fMissileDelays;       // 0x28: the shortest and longest delays between missiles
-    TFLOAT m_fUnk2C;       // 0x2C
-    TFLOAT m_fWaterCannonRadius;       // 0x30: AProjectileWaterCannon's search radius
-    TFLOAT m_fUnk34;       // 0x34
-    TFLOAT m_fUnk38;       // 0x38: read by the Vlad fast-attack missile
-    TFLOAT m_fUnk3C;       // 0x3C
-    TFLOAT m_fFistMissileSpeed;       // 0x40: the fist missiles' speed
-    TFLOAT m_fUnk44;       // 0x44
-    TFLOAT m_fUnk48;       // 0x48
-    TFLOAT m_fUnk4C;       // 0x4C
-    TFLOAT m_fUnk50;       // 0x50
-    TFLOAT m_fFleabotShockwaveSpeed;       // 0x54: the fleabot boss's shockwave speed (mode 0)
-    TFLOAT m_fUnk58;       // 0x58
-    TFLOAT m_fUnk5C;       // 0x5C
-    TFLOAT m_fUnk60;       // 0x60
-    TFLOAT m_fUnk64;       // 0x64: the pulse grenade reads these three
-    TFLOAT m_fUnk68;       // 0x68
-    TFLOAT m_fUnk6C;       // 0x6C
-    TFLOAT m_fVacuumScaleSpeeds;      // 0x70: APopperVacuum's two scale speeds
-    TFLOAT m_fUnk74;      // 0x74
-    TFLOAT m_fBeamLength;      // 0x78: APlankton's beam length
-    // AFleabotBossBehaviour's slot-4 case compares the slot-27 result with
-    // this word.
-    TINT m_iUnk7C;        // 0x7C
-    TUINT8 m_aUnk80[0x54]; // 0x80..0xD3
-    TFLOAT m_fCrockerStageTime;       // 0xD4: read by ACrockerBehaviour's GetStageTime
-    TFLOAT m_fUnkD8;       // 0xD8
-    TFLOAT m_fUnkDC;       // 0xDC
-    TUINT8 m_aUnkE0[0x4];  // 0xE0..0xE3
-    TFLOAT m_fUnkE4;       // 0xE4
-    TFLOAT m_fUnkE8;       // 0xE8
-    TFLOAT m_fUnkEC;       // 0xEC
-    TFLOAT m_fUnkF0;       // 0xF0
-    TFLOAT m_fUnkF4;       // 0xF4
-    TFLOAT m_fUnkF8;       // 0xF8
-    TUINT8 m_aUnkFC[0x28]; // 0xFC..0x123
-    TFLOAT m_fGeneratorFadeOut;      // 0x124: APropShieldGenerator's fade-out limit
-    TFLOAT m_fCalamitousTimeLimit;      // 0x128: ACalamitousSchedule's time limit
+// The bosses' tuning, behind the pointer at 0x80195B1C. The original's names
+// are unknown: classes and members are named after what the code does with
+// them, and only what the code reads is here.
+
+// How far each boss sees.
+class ABossSightTuning {
+public:
+    TFLOAT m_fVlad; // 0x0
+    TFLOAT m_fWalker; // 0x4
+    TFLOAT m_fFleabotBoss; // 0x8
+    TFLOAT m_fHarvester; // 0xC
+};
+
+// The ranges of the bosses' attacks.
+class ABossAttackTuning {
+public:
+    TFLOAT m_fWalkerGrabRange; // 0x0: the length of AWalkerGrabBeam
+    TFLOAT m_fWalkerFar; // 0x4: AWalkerBehaviour's attack range: from m_fWalkerNear to this
+    TFLOAT m_fWalkerNear; // 0x8
+    TFLOAT m_fFleabotRadius; // 0xC: AFleabotBossBehaviour's search radius
+    TFLOAT m_fFleabotSpeed; // 0x10
+    TFLOAT m_fHarvesterRange; // 0x14
+    TFLOAT m_fCalamitousAimMin; // 0x18: the nearest and farthest player ACalamitous picks, for each of its weapons
+    TFLOAT m_fCalamitousNear; // 0x1C
+    TFLOAT m_fCalamitousTargetMin1; // 0x20
+    TFLOAT m_fCalamitousTargetMax; // 0x24
+    TFLOAT m_fCalamitousTargetMin2; // 0x28
+    TFLOAT m_fCalamitousAimMax; // 0x2C
+    TFLOAT m_fShrinkRayRadius; // 0x30: AShrinkRayEffect's search radius
+};
+
+// What the bosses' attacks look like and how they move.
+class ABossEffectTuning {
+public:
+    TFLOAT m_fWalkerShockwaveWidth; // 0x0: subtracted from AWalkerShockwave's radius: its inner one
+    TFLOAT m_fWalkerTrailStep; // 0x4
+    TFLOAT m_fVladShotSpeed; // 0x8: the speed of the shots from the hand (AActor, ACalamitous)
+    TFLOAT m_fVladShotRadius; // 0xC: AProjectileVlad's search radius
+    TFLOAT m_afFistScaleSpeeds[2]; // 0x10: Vlad's fist models' scale speeds (AVladFistAttack)
+    TFLOAT m_fFistGlowLow; // 0x18: the fist glow's low scale
+    TFLOAT m_fFistGlowHigh; // 0x1C: its high scale
+    TFLOAT m_fFistPulseTime; // 0x20: its pulse time
+    TFLOAT m_fFirstMissileDelay; // 0x24: the first missile's delay
+    TFLOAT m_fMinMissileDelay; // 0x28: the shortest and longest delays between missiles
+    TFLOAT m_fMaxMissileDelay; // 0x2C
+    TFLOAT m_fMissileRangeX; // 0x30: where the missiles start, around the hands
+    TFLOAT m_fMissileRangeZ; // 0x34
+    TFLOAT m_fMissileHeight; // 0x38
+    TFLOAT m_fMissileOffsetZ; // 0x3C
+    TFLOAT m_fFistMissileSpeed; // 0x40: the fist missiles' speed
+    TFLOAT m_fFistMissileSize; // 0x44
+    TFLOAT m_fFistMissilePulse; // 0x48: the first two arguments of its pulse
+    TFLOAT m_fFistMissilePulsePull; // 0x4C
+    TFLOAT m_fUnk50; // 0x50: the last argument of its hit object
+    TFLOAT m_fFleabotShockwaveSpeed; // 0x54: the fleabot boss's shockwave speed (mode 0)
+    TFLOAT m_fFleabotShockwaveSpeedUp; // 0x58
+    TFLOAT m_fFleabotShockwaveSize; // 0x5C
+    TFLOAT m_fShockwaveWidth; // 0x60: its inner radius is this much smaller (APlanktonShockwave too)
+    TFLOAT m_fGrenadeShockwave1; // 0x64: the last three arguments of the shockwave of Plankton's and the fleabot boss's bombs
+    TFLOAT m_fGrenadeShockwave2; // 0x68
+    TFLOAT m_fGrenadeShockwave3; // 0x6C
+    TFLOAT m_fVacuumScaleSpeed1; // 0x70: APopperVacuum's two scale speeds
+    TFLOAT m_fVacuumScaleSpeed2; // 0x74
+    TFLOAT m_fBeamLength; // 0x78: APlankton's beam length
 };
 
 // The object at +0xC of ABossData. This is distinct from the object at
 // +0x4/+0x8/+0x10: fn_7F0F5E48 loads its first word with `lwz` and compares
 // it with a pointer, so that word is an integer here. The rest of the fields
 // are the ones the other units read through this pointer, at their offsets.
-struct AWalkerData {
+struct ABossTuning {
     TINT m_iUnk00;        // 0x00
     TINT m_iUnk04;        // 0x04: read with lwz by AWalker
-    TFLOAT m_fUnk8;       // 0x08
-    TFLOAT m_fUnkC;       // 0x0C
+    TFLOAT m_fWalkerMinDelay;       // 0x08
+    TFLOAT m_fWalkerMaxDelay;       // 0x0C
     TFLOAT m_fState3TimeLow;      // 0x10: AWalker's state 3 time range (low)
     TFLOAT m_fState3TimeHigh;      // 0x14: (high)
     TFLOAT m_fUnk18;      // 0x18
@@ -76,61 +85,61 @@ struct AWalkerData {
     TFLOAT m_fWaterCannonLimits;      // 0x20: AJellyFishHarvester's water-cannon limits
     TFLOAT m_fUnk24;
     TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;
+    TFLOAT m_fHarvesterShotSpeed;
     TFLOAT m_fWaterCannonRadius;      // 0x30: AProjectileWaterCannon's search radius
     TFLOAT m_fSuckAcceleration;      // 0x34: AJellyFishHarvester's suck acceleration
     TFLOAT m_fUnk38;      // 0x38
     TFLOAT m_fGrabLimit;      // 0x3C: AJellyFishHarvester's grab limit
-    TFLOAT m_fUnk40;      // 0x40
+    TFLOAT m_fHarvesterRechargeTime;      // 0x40
     TFLOAT m_fUnk44;      // 0x44
     TFLOAT m_fUnk48;      // 0x48
-    TFLOAT m_fUnk4C;      // 0x4C
+    TFLOAT m_fHarvesterSpeed;      // 0x4C
     TFLOAT m_fUnk50;      // 0x50
     TFLOAT m_fFleabotParticleColour;      // 0x54: the fleabot boss's particle colour
-    TFLOAT m_fUnk58;      // 0x58
-    TFLOAT m_fUnk5C;      // 0x5C
-    TFLOAT m_fUnk60;      // 0x60
-    TFLOAT m_fUnk64;      // 0x64
-    TFLOAT m_fUnk68;      // 0x68
-    TFLOAT m_fUnk6C;      // 0x6C
+    TFLOAT m_fFleabotMinDelay1;      // 0x58
+    TFLOAT m_fFleabotMaxDelay1;      // 0x5C
+    TFLOAT m_fFleabotMinDelay2;      // 0x60
+    TFLOAT m_fFleabotMaxDelay2;      // 0x64
+    TFLOAT m_fFleabotLowHealth;      // 0x68
+    TFLOAT m_fFleabotStaggerDamage;      // 0x6C
     TFLOAT m_fUnk70;      // 0x70
     TFLOAT m_fUnk74;      // 0x74
     union {
         TFLOAT m_fUnk78;  // 0x78: APlankton's beam length
         TINT m_iUnk78;    // 0x78: the fleabot boss's hit count before its phase change
     };
-    TINT m_iUnk7C;        // 0x7C
-    TFLOAT m_fUnk80;      // 0x80
+    TINT m_iMaxMiniFleabots;        // 0x7C
+    TFLOAT m_fFleabotShakeDegrees;      // 0x80
     TFLOAT m_fUnk84;      // 0x84
-    TFLOAT m_fUnk88;      // 0x88
-    TFLOAT m_fUnk8C;      // 0x8C
-    TFLOAT m_fUnk90;      // 0x90
-    TFLOAT m_fUnk94;      // 0x94
-    TFLOAT m_fUnk98;      // 0x98
-    TFLOAT m_fUnk9C;      // 0x9C
-    TFLOAT m_fUnkA0;      // 0xA0
+    TFLOAT m_fFleabotShakePeriod;      // 0x88
+    TFLOAT m_fFleabotShakeStart;      // 0x8C
+    TFLOAT m_fFleabotShakeYaw;      // 0x90
+    TFLOAT m_fFleabotShakePitch;      // 0x94
+    TFLOAT m_fFleabotShake1;      // 0x98
+    TFLOAT m_fFleabotShake2;      // 0x9C
+    TFLOAT m_fFleabotShake3;      // 0xA0
     TFLOAT m_fDelayAfterFist;      // 0xA4: the delay after Vlad's fist attack
     TFLOAT m_fVladBarSpeed;      // 0xA8: AVlad's health-bar interpolation
-    TFLOAT m_fUnkAC;      // 0xAC
-    TFLOAT m_fUnkB0;      // 0xB0
-    TFLOAT m_fUnkB4;      // 0xB4
-    TFLOAT m_fUnkB8;      // 0xB8
-    TFLOAT m_fUnkBC;      // 0xBC
-    TFLOAT m_fUnkC0;      // 0xC0
-    TFLOAT m_fUnkC4;      // 0xC4
-    TFLOAT m_fUnkC8;      // 0xC8
+    TFLOAT m_fVladBarSpeedHigh;      // 0xAC
+    TFLOAT m_fVladMinDelay1;      // 0xB0
+    TFLOAT m_fVladMaxDelay1;      // 0xB4
+    TFLOAT m_fVladMinDelay2;      // 0xB8
+    TFLOAT m_fVladMaxDelay2;      // 0xBC
+    TFLOAT m_fVladMinDelay3;      // 0xC0
+    TFLOAT m_fVladMaxDelay3;      // 0xC4
+    TFLOAT m_fVladDelay4;      // 0xC8
     TINT m_iVladStunDamage;        // 0xCC: the damage that stuns Vlad (AVlad::m_iUnk42C)
     TFLOAT m_fVladStunRecovery;      // 0xD0: how often Vlad's stun damage (AVlad::m_iUnk42C) goes down by one
-    TFLOAT m_fUnkD4;      // 0xD4
-    TFLOAT m_fUnkD8;      // 0xD8
-    TFLOAT m_fUnkDC;      // 0xDC
+    TFLOAT m_fCrockerStageTime0;      // 0xD4
+    TFLOAT m_fCrockerStageTime1;      // 0xD8
+    TFLOAT m_fCrockerStageTime2;      // 0xDC
     TFLOAT m_fPossessionTime;      // 0xE0: how long Danny can possess a character (APlayerEntity)
-    TFLOAT m_fUnkE4;      // 0xE4
-    TFLOAT m_fUnkE8;       // 0xE8
+    TFLOAT m_fSeekerMissileTime;      // 0xE4
+    TFLOAT m_fPlanktonWaitTime;       // 0xE8
     TFLOAT m_fUnkEC;       // 0xEC
     TFLOAT m_fUnkF0;       // 0xF0
-    TFLOAT m_fUnkF4;       // 0xF4
-    TFLOAT m_fUnkF8;      // 0xF8
+    TFLOAT m_fPlanktonGrenadeSpeed;       // 0xF4
+    TFLOAT m_fPlanktonTaskTime;      // 0xF8
     TFLOAT m_fPlanktonMinionTime;       // 0xFC: read by APlankton::GetMinionTime
     TFLOAT m_fCrockerGunSpread;      // 0x100: ACalamitous's Crocker gun: the spread of a burst, in degrees
     TINT m_iCrockerGunShots;        // 0x104: ... and its number of shots
@@ -141,26 +150,26 @@ struct AWalkerData {
     TFLOAT m_fMaxShrinkRayTime;      // 0x118: ACalamitous's longest time between two shrink rays
     TFLOAT m_fShrinkRayStart;      // 0x11C: the shrink ray's first time (AShrinkRayEffect)
     TFLOAT m_fShrinkRaySearchTime;      // 0x120: the shrink ray's time between two searches
-    TFLOAT m_fUnk124;     // 0x124
-    TFLOAT m_fUnk128;     // 0x128
+    TFLOAT m_fCalamitousShieldTime;     // 0x124
+    TFLOAT m_fCalamitousTimeLimit;     // 0x128
     TFLOAT m_fCalamitousMoveBackDelay;     // 0x12C: ACalamitous's delay before it moves back
 };
 
 struct ABossData {
-    static ABossData *ms_pUnk80195B1C __asm__("lbl_80195B1C");
+    static ABossData *ms_pSingleton __asm__("lbl_80195B1C");
 
     TINT *m_piHealth;            // 0x00: AVlad's constructor reads its health from here
     // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8;
     // AJellyFishHarvesterBehaviour's slots 67, 68 and 29 read floats from
     // the objects behind m_pUnk4 and m_pUnk8; AVladBehaviour's slot 29
     // returns m_pUnk4's float at +0x0.
-    TUnk80195B1CObject *m_pUnk4; // 0x04
+    ABossSightTuning *m_pSightRanges; // 0x04
     // AFleabotBossBehaviour's slot 14 reads this object's float at +0xC.
-    TUnk80195B1CObject *m_pUnk8; // 0x08
-    AWalkerData *m_pUnkC; // 0x0C
-    TUnk80195B1CObject *m_pUnk10; // 0x10: the aiming values read by the pulse grenade
+    ABossAttackTuning *m_pAttackRanges; // 0x08
+    ABossTuning *m_pTuning; // 0x0C
+    ABossEffectTuning *m_pEffects; // 0x10: the aiming values read by the pulse grenade
 };
 
-extern ABossData *g_pUnk80195B1C __asm__("lbl_80195B1C");
+extern ABossData *g_pBossData __asm__("lbl_80195B1C");
 
 #endif

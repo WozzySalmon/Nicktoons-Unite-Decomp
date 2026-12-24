@@ -65,16 +65,16 @@ void AWalkerBehaviour::SelectSchedule()
             TFLOAT fDX = oTarget.x - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.x;
             TFLOAT fDZ = oTarget.z - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.z;
             TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
-            TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk00;
+            TFLOAT fRadius = g_pBossData->m_pAttackRanges->m_fWalkerGrabRange;
             if (fDistSq > fRadius * fRadius) {
                 iTask = 0xD;
             } else {
-                TFLOAT fFar = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
+                TFLOAT fFar = g_pBossData->m_pAttackRanges->m_fWalkerNear;
                 if (fDistSq < fFar * fFar || ((TUnk7F0F5E48 *)m_pOwner)->IsUnk864() || !IsFacingEnemy()) {
                     iTask = 0x56;
                 } else {
                     iTask = 0x58;
-                    if (((TUnk7F0F5E48 *)m_pOwner)->m_iUnkA5C >= g_pUnk80195B1C->m_pUnkC->m_iUnk00)
+                    if (((TUnk7F0F5E48 *)m_pOwner)->m_iUnkA5C >= g_pBossData->m_pTuning->m_iUnk00)
                         iTask = 0x56;
                 }
             }
@@ -196,8 +196,8 @@ TINT AWalkerBehaviour::CountGhostGuards()
 
 TBOOL AWalkerBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
-    *a_pf1 = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
-    *a_pf2 = g_pUnk80195B1C->m_pUnk8->m_fUnk04;
+    *a_pf1 = g_pBossData->m_pAttackRanges->m_fWalkerNear;
+    *a_pf2 = g_pBossData->m_pAttackRanges->m_fWalkerFar;
     return TTRUE;
 }
 
@@ -207,6 +207,6 @@ static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TFLOAT AWalkerBehaviour::GetSightRange()
 {
-    return g_pUnk80195B1C->m_pUnk4->m_fUnk04;
+    return g_pBossData->m_pSightRanges->m_fWalker;
 }
 

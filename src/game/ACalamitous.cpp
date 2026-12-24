@@ -227,7 +227,7 @@ ACalamitous::ACalamitous()
         m_fShownHealthFraction = 1.0f;
         pChar->ANTCharEntity::SetHalfSize(TVector4(0.7f, 0.875f, 0.7f, 1.0f));
 
-        TINT iHealth = g_pUnk80195B1C->m_piHealth[6];
+        TINT iHealth = g_pBossData->m_piHealth[6];
         pChar->m_iMaxHealth = iHealth;
         m_iHealth = iHealth;
         for (TINT i = 0; i < 4; i++) {
@@ -564,7 +564,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         m_iUnk874 = 0;
         m_fUnk410 = 0.0f;
         TFLOAT fTwoPi = g_fTwoPi;
-        m_fUnk414 = g_pUnk80195B1C->m_pUnkC->m_fFirstShrinkRayTime;
+        m_fUnk414 = g_pBossData->m_pTuning->m_fFirstShrinkRayTime;
         m_iUnk860 = 0;
         m_fUnk870 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         break;
@@ -580,8 +580,8 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
                 m_iUnk860 = 1;
             m_iShotsFired = 0;
             m_fShotTime = 0.4f;
-            AimAtPlayer(0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk2C);
-            m_fShotAngle -= g_pUnk80195B1C->m_pUnkC->m_fCrockerGunSpread * g_fPi * (1.0f / 360.0f);
+            AimAtPlayer(0.0f, g_pBossData->m_pAttackRanges->m_fCalamitousAimMax);
+            m_fShotAngle -= g_pBossData->m_pTuning->m_fCrockerGunSpread * g_fPi * (1.0f / 360.0f);
         } else if (m_iCharacter == 2) {
             m_fShotTime = 0.4f;
             m_aiShotAt[0] = -1;
@@ -603,8 +603,8 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
             m_iLastTarget = -1;
             m_fShotTime = 0.5f;
             m_iShotsFired = 0;
-            AimAtPlayer(g_pUnk80195B1C->m_pUnk8->m_fFistGlowLow, 100.0f);
-            m_fShotAngle -= g_pUnk80195B1C->m_pUnkC->m_fVladGunSpread * g_fPi * (1.0f / 360.0f);
+            AimAtPlayer(g_pBossData->m_pAttackRanges->m_fCalamitousAimMin, 100.0f);
+            m_fShotAngle -= g_pBossData->m_pTuning->m_fVladGunSpread * g_fPi * (1.0f / 360.0f);
         } else if (m_iCharacter == 1) {
             m_iLastTarget = -1;
             m_fShotTime = 2.0f;
@@ -635,14 +635,14 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         const TVector4 &rPosition = m_vBasePosition;
         TVector4 vOffset = rPosition - m_vHighPosition;
         m_fMoveTime = vOffset.DotProduct3(vDirection) * 3.0f / fLength;
-        m_fMoveBackDelay = g_pUnk80195B1C->m_pUnkC->m_fCalamitousMoveBackDelay;
+        m_fMoveBackDelay = g_pBossData->m_pTuning->m_fCalamitousMoveBackDelay;
         m_pArenaDoor->CloseManually();
         break;
     }
     case 0xA8:
         m_fMoveTime = 0.0f;
         m_pArenaDoor->CloseManually();
-        m_fMoveBackDelay = g_pUnk80195B1C->m_pUnkC->m_fCalamitousMoveBackDelay;
+        m_fMoveBackDelay = g_pBossData->m_pTuning->m_fCalamitousMoveBackDelay;
         break;
     }
     SetMarkersFlag(iFlag);
@@ -763,7 +763,7 @@ void ACalamitous::FireTurretShot()
     vDirection.Multiply(10.0f);
     APlayerEntity *pPlayer = FindClosestFreePlayer();
     TVector4 vToPlayer = pPlayer->m_vTranslation - vPosition;
-    if (vToPlayer.MagnitudeSq() > g_pUnk80195B1C->m_pUnk8->m_fFistGlowHigh * g_pUnk80195B1C->m_pUnk8->m_fFistGlowHigh) {
+    if (vToPlayer.MagnitudeSq() > g_pBossData->m_pAttackRanges->m_fCalamitousNear * g_pBossData->m_pAttackRanges->m_fCalamitousNear) {
         m_iUnk860 = 1;
     } else {
         TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
@@ -815,13 +815,13 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
     switch (m_iCharacter) {
     case 0:
         if (GetState() == 0xA3) {
-            if (m_iShotsFired < g_pUnk80195B1C->m_pUnkC->m_iCrockerGunShots) {
+            if (m_iShotsFired < g_pBossData->m_pTuning->m_iCrockerGunShots) {
                 m_fShotTime -= a_fDeltaTime;
                 if (m_fShotTime <= 0.0f) {
                     m_iShotsFired++;
                     m_fShotTime = 0.2f;
                     FireStraightShot();
-                    AWalkerData *pSettings = g_pUnk80195B1C->m_pUnkC;
+                    ABossTuning *pSettings = g_pBossData->m_pTuning;
                     if (pSettings->m_iCrockerGunShots > 1)
                         m_fShotAngle += pSettings->m_fCrockerGunSpread * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iCrockerGunShots - 1);
                 }
@@ -852,13 +852,13 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                 }
             }
         } else if (GetState() == 0xA4) {
-            if (m_iShotsFired < g_pUnk80195B1C->m_pUnkC->m_iVladGunShots) {
+            if (m_iShotsFired < g_pBossData->m_pTuning->m_iVladGunShots) {
                 m_fShotTime -= a_fDeltaTime;
                 if (m_fShotTime <= 0.0f) {
                     m_fShotTime = 0.4f;
                     FireArcShot();
                     m_iShotsFired++;
-                    AWalkerData *pSettings = g_pUnk80195B1C->m_pUnkC;
+                    ABossTuning *pSettings = g_pBossData->m_pTuning;
                     if (pSettings->m_iVladGunShots > 1)
                         m_fShotAngle += pSettings->m_fVladGunSpread * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iVladGunShots - 1);
                 }
@@ -994,7 +994,7 @@ void ACalamitous::FireStraightShot()
     }
     oMatrix.GetTranslation(vPosition);
     TVector4 vDirection(Unk7F312390(m_fShotAngle), 0.0f, Unk7F312518(m_fShotAngle), 1.0f);
-    vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
+    vDirection.Multiply(g_pBossData->m_pEffects->m_fVladShotSpeed);
     AProjectileVlad *pProjectile =
         (AProjectileVlad *)AProjectileManager::ms_pSingleton->Fire(0x13, vPosition, vDirection);
     if (pProjectile) {
@@ -1031,7 +1031,7 @@ void ACalamitous::LobAirBlastGrenade()
     }
     oMatrix.GetTranslation(vPosition);
     TFLOAT fAngle = DegreesToRadians(60.0f);
-    APlayerEntity *pTarget = PickTargetPlayer(fAngle, g_pUnk80195B1C->m_pUnk8->m_fFistPulseTime, 100.0f);
+    APlayerEntity *pTarget = PickTargetPlayer(fAngle, g_pBossData->m_pAttackRanges->m_fCalamitousTargetMin1, 100.0f);
     if (pTarget == TNULL) {
         m_iUnk860 = 1;
         return;
@@ -1067,7 +1067,7 @@ void ACalamitous::FireTurretAtPlayer()
     }
     oMatrix.GetTranslation(vPosition);
     TFLOAT fAngle = DegreesToRadians(60.0f);
-    APlayerEntity *pTarget = PickTargetPlayer(fAngle, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fFirstMissileDelay);
+    APlayerEntity *pTarget = PickTargetPlayer(fAngle, 0.0f, g_pBossData->m_pAttackRanges->m_fCalamitousTargetMax);
     if (pTarget == TNULL) {
         m_iUnk860 = 1;
         return;
@@ -1093,7 +1093,7 @@ void ACalamitous::LobPulseGrenade()
     }
     oMatrix.GetTranslation(vPosition);
     TFLOAT fAngle = DegreesToRadians(60.0f);
-    APlayerEntity *pTarget = PickTargetPlayer(fAngle, g_pUnk80195B1C->m_pUnk8->m_fMissileDelays, 100.0f);
+    APlayerEntity *pTarget = PickTargetPlayer(fAngle, g_pBossData->m_pAttackRanges->m_fCalamitousTargetMin2, 100.0f);
     if (pTarget == TNULL) {
         m_iUnk860 = 1;
         return;
@@ -1154,25 +1154,25 @@ void ACalamitous::OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous
     if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_01") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(1) == TTRUE)
             return;
-        a_pBoss->m_afShieldTimes[1] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_afShieldTimes[1] = g_pBossData->m_pTuning->m_fCalamitousShieldTime;
         a_pBoss->m_iCharacter = 1;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_02") ==
                0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(2) == TTRUE)
             return;
-        a_pBoss->m_afShieldTimes[2] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_afShieldTimes[2] = g_pBossData->m_pTuning->m_fCalamitousShieldTime;
         a_pBoss->m_iCharacter = 2;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_03") ==
                0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(0) == TTRUE)
             return;
-        a_pBoss->m_afShieldTimes[0] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_afShieldTimes[0] = g_pBossData->m_pTuning->m_fCalamitousShieldTime;
         a_pBoss->m_iCharacter = 0;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_04") ==
                0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(3) == TTRUE)
             return;
-        a_pBoss->m_afShieldTimes[3] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_afShieldTimes[3] = g_pBossData->m_pTuning->m_fCalamitousShieldTime;
         a_pBoss->m_iCharacter = 3;
     }
     a_pBoss->m_fHealthFraction = 0.0f;
@@ -1410,8 +1410,8 @@ void ACalamitous::UpdateShrinkRayGrenades(TFLOAT a_fDeltaTime)
         return;
     do {
         DropAirBlastGrenade();
-        TFLOAT fMin = g_pUnk80195B1C->m_pUnkC->m_fMinShrinkRayTime;
-        TFLOAT fMax = g_pUnk80195B1C->m_pUnkC->m_fMaxShrinkRayTime;
+        TFLOAT fMin = g_pBossData->m_pTuning->m_fMinShrinkRayTime;
+        TFLOAT fMax = g_pBossData->m_pTuning->m_fMaxShrinkRayTime;
         m_fUnk414 += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
     } while (m_fUnk410 >= m_fUnk414);
 }

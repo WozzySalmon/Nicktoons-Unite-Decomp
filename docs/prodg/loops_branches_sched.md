@@ -666,7 +666,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
 <!-- archive: L2115-L2117 -->
-- **Reading a singleton per branch:** a `APlayerData *p =
+- **Reading a singleton per branch:** a `AGeneralTuning *p =
   Singleton->m_pUnk34;` hoisted above an `if`/`switch` loads it before the
   test; the original reads `ms_pSingleton->m_pUnk34->m_f...` inside each branch.
 

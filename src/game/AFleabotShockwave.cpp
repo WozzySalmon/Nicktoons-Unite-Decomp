@@ -138,7 +138,7 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT
     m_fAge = 0.0f;
     switch (m_iKind) {
     case 0:
-        m_fGrowth = g_pUnk80195B1C->m_pUnk10->m_fFleabotShockwaveSpeed;
+        m_fGrowth = g_pBossData->m_pEffects->m_fFleabotShockwaveSpeed;
         break;
     case 1:
         m_fGrowth = 3.0f;
@@ -157,7 +157,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     m_fAge += a_fDeltaTime;
     switch (m_iKind) {
     case 0:
-        m_fGrowth += a_fDeltaTime * g_pUnk80195B1C->m_pUnk10->m_fUnk58;
+        m_fGrowth += a_fDeltaTime * g_pBossData->m_pEffects->m_fFleabotShockwaveSpeedUp;
         break;
     case 1:
         m_fGrowth += a_fDeltaTime * -1.5f;
@@ -201,13 +201,13 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     }
     m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 
-    TFLOAT fRadius = g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f;
+    TFLOAT fRadius = g_pBossData->m_pEffects->m_fFleabotShockwaveSize * 1.65f;
         TFLOAT fMax = m_fRadius * fRadius;
     TFLOAT fMin;
     if (bStart)
         fMin = 0.0f;
     else
-        fMin = TMath::Max(fMax - g_pUnk80195B1C->m_pUnk10->m_fUnk60, 0.0f);
+        fMin = TMath::Max(fMax - g_pBossData->m_pEffects->m_fShockwaveWidth, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);

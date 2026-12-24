@@ -223,9 +223,9 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave((ANTCharEntity *)m_pShooter, 0x56, &vSound, 2, 2.0f,
-                                              g_pUnk80195B1C->m_pUnk10->m_fUnk64,
-                                              g_pUnk80195B1C->m_pUnk10->m_fUnk68,
-                                              g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
+                                              g_pBossData->m_pEffects->m_fGrenadeShockwave1,
+                                              g_pBossData->m_pEffects->m_fGrenadeShockwave2,
+                                              g_pBossData->m_pEffects->m_fGrenadeShockwave3);
                     AParticleManager::ms_pSingleton->StartEffect(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }

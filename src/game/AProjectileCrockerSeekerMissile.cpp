@@ -110,7 +110,7 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
     }
 
     m_fUnk58 += a_fDeltaTime;
-    if (m_fUnk58 > g_pUnk80195B1C->m_pUnkC->m_fUnkE4)
+    if (m_fUnk58 > g_pBossData->m_pTuning->m_fSeekerMissileTime)
         Finish();
 }
 

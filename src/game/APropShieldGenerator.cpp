@@ -262,7 +262,7 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
             break;
         }
         case 2:
-            if (ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fShieldTime) {
+            if (ABossData::ms_pSingleton->m_pTuning->m_fCalamitousShieldTime <= m_fShieldTime) {
                 SwitchOn();
                 m_iShieldState = 0;
                 m_fShieldTime = 0.0f;

@@ -108,7 +108,7 @@ APlankton::APlankton()
     , m_iDashToTarget(1)
     , m_iDashToCentre(1)
     , m_iBombStuck(0)
-    , m_fUnk44C(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8)
+    , m_fUnk44C(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonWaitTime)
     , m_iMoveCount(0)
     , m_vDestination(TVector4::VEC_ZERO)
     , m_v4D0(TVector4::VEC_ZERO)
@@ -134,7 +134,7 @@ APlankton::APlankton()
     pChar->FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     pChar->m_fSpeed = 5.5f;
     pChar->m_fMoveSpeed = 5.5f;
-    TINT iHealth = ABossData::ms_pUnk80195B1C->m_piHealth[4];
+    TINT iHealth = ABossData::ms_pSingleton->m_piHealth[4];
     pChar->m_iMaxHealth = iHealth;
     m_iHealth = iHealth;
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 5.0f);
@@ -298,7 +298,7 @@ TINT APlankton::ChooseDestination()
     case 0:
         m_vDestination = m_v4D0;
         if (TVector4::DistanceSq(m_vTranslation, m_vDestination) > 0.25f) {
-            m_fUnk44C = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8;
+            m_fUnk44C = ABossData::ms_pSingleton->m_pTuning->m_fPlanktonWaitTime;
             if (ASSeqController::ms_pSingleton->IsPlaying() == 0)
                 SayMaybe(0x264, AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk14);
             return 1;
@@ -329,13 +329,13 @@ TFLOAT APlankton::GetChargeTime()
     TFLOAT fA = (TFLOAT)m_iHealth;
     TFLOAT fB = (TFLOAT)m_iMaxHealth * 0.5f;
     if (fA >= fB)
-        return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkEC;
-    return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF0;
+        return ABossData::ms_pSingleton->m_pTuning->m_fUnkEC;
+    return ABossData::ms_pSingleton->m_pTuning->m_fUnkF0;
 }
 
 TFLOAT APlankton::GetMinionTime() const
 {
-    return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fPlanktonMinionTime;
+    return ABossData::ms_pSingleton->m_pTuning->m_fPlanktonMinionTime;
 }
 
 void APlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -687,7 +687,7 @@ void APlankton::StartEyeBeams()
         m_vBeamDirection = m_oComponents.m_pMotor->GetFacing();
         m_vBeamDirection.Normalise();
         m_vBeamDirection.RotateY(lbl_801984CC * -0.3f);
-        m_vBeamDirection.Multiply(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fBeamLength);
+        m_vBeamDirection.Multiply(ABossData::ms_pSingleton->m_pEffects->m_fBeamLength);
         const TVector4 &rcPosition = m_vTranslation;
         TVector4 vEnd = rcPosition;
         vEnd.Add(m_vBeamDirection);
@@ -836,11 +836,11 @@ void APlankton::FireBeam()
     ANTCharEntity *pChar = this;
     vSide.CrossProduct(pChar->GetFacing(), vUp);
     vSide.Normalise();
-    vSide.Multiply(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
+    vSide.Multiply(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed);
     TVector4 vForward = pChar->GetFacing();
-    vForward.Multiply(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
+    vForward.Multiply(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed);
     vSide.Add(vForward);
-    vSide.y -= ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
+    vSide.y -= ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed;
     MeleeAttack(pChar->GetFacing(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
 }
 

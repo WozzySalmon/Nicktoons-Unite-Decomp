@@ -4,7 +4,7 @@
 Usage: tools/rename_member.py CLASS::OLD=NEW [...] [--from FILE] [-n]
 
 The same name (m_iUnk04) is in many classes, so text search can't rename it.
-This renames the declaration, compiles every unit, and at each error for the old
+This renames the declaration, compiles the units, and at each error for the old
 name puts the new one in, by the class that the compiler names there (or a base
 of it), until everything compiles. All pairs are done together. CLASS may be
 nested (A::B). FILE holds pairs, # starts a comment. Comments follow when the
@@ -266,8 +266,14 @@ def main():
     OUT.mkdir(exist_ok=True)
     # Some of the units first: they find what is wrong in the headers, which
     # would otherwise fail (and compile) every unit in each of those rounds.
-    rest = sorted(f for f in r.files if f.endswith(".cpp"))
-    units = rest[::12]
+    # Then only what can fail: units with an old name in them, and three units
+    # for each header with one (ninja compiles the rest afterwards).
+    every = sorted(f for f in r.files if f.endswith(".cpp"))
+    old = re.compile(r"\b(?:" + "|".join({k[1] for k in pairs}) + r")\b")
+    rest = {f for f in every if old.search(r.files[f])}
+    for h in (f for f in r.files if f.startswith("include") and old.search(r.files[f])):
+        rest |= set([f for f in every if h[len("include/"):] in r.files[f]][:3])
+    rest, units = sorted(rest), every[::12]
     left, best, stuck = [], None, 0
     for turn in range(60):
         r.write()

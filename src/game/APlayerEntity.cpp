@@ -3597,7 +3597,7 @@ void APlayerEntity::UpdatePossession(TFLOAT a_fDeltaTime)
     }
     m_fPossessionTime += a_fDeltaTime;
     if (m_iUnk454 != 0) {
-        if (m_fPossessionTime >= g_pUnk80195B1C->m_pUnkC->m_fPossessionTime) {
+        if (m_fPossessionTime >= g_pBossData->m_pTuning->m_fPossessionTime) {
             EndPossession();
             return;
         }

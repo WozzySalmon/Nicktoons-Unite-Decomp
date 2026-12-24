@@ -175,7 +175,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
     if (bWasZero)
         fMin = 0.0f;
     else
-        fMin = TMath::Max(fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk00, 0.0f);
+        fMin = TMath::Max(fRadius - g_pBossData->m_pEffects->m_fWalkerShockwaveWidth, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);

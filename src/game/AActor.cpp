@@ -98,7 +98,7 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
     vPosition = oMatrix.GetTranslation();
     vDirection.Set(oMatrix.AsBasisVector3(BASISVECTOR_UP));
     vDirection.Normalise();
-    vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
+    vDirection.Multiply(g_pBossData->m_pEffects->m_fVladShotSpeed);
     AProjectileVlad *pProjectile = (AProjectileVlad *)
         AProjectileManager::ms_pSingleton->Fire(0x13, vPosition, vDirection);
     if (pProjectile)

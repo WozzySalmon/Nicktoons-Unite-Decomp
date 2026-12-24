@@ -21,10 +21,10 @@ TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
     : AProjectile(0x14), m_iHasHit(0), m_iUnk44(0), m_pParticle(TNULL), m_pEffect(TNULL),
       m_oUnk50(this, 0xFFD3FCFF, 5.0f),
-      m_oPulse(g_pUnk80195B1C->m_pUnk10->m_fUnk48, g_pUnk80195B1C->m_pUnk10->m_fUnk4C, 30.0f),
+      m_oPulse(g_pBossData->m_pEffects->m_fFistMissilePulse, g_pBossData->m_pEffects->m_fFistMissilePulsePull, 30.0f),
       m_pTrail(TNULL),
       m_oHelper80(0, 0x51, &lbl_8019721C, &lbl_80196F4C, -0x93,
-                  g_pUnk80195B1C->m_pUnk10->m_fUnk50),
+                  g_pBossData->m_pEffects->m_fUnk50),
       m_iUnk144(-1)
 {
 }
@@ -54,7 +54,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
     m_pParticle->m_vPosition = a_rUnk10;
-    m_pParticle->m_fSize = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oPulse.m_fValue;
+    m_pParticle->m_fSize = g_pBossData->m_pEffects->m_fFistMissileSize + m_oPulse.m_fValue;
     if (m_pParticle->m_uiFlags & 5)
         m_pParticle->m_vAngularSpeed.z = pZero->z;
     else if (!(m_pParticle->m_uiFlags & 4))
@@ -134,7 +134,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fOffset = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 0.1f;
+    TFLOAT fOffset = g_pBossData->m_pEffects->m_fFistMissileSize * 0.1f;
     TVector4 vOld = m_vPosition;
     vOld.y -= fOffset;
     AProjectile::Update(a_fDeltaTime);
@@ -158,8 +158,8 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 
     m_pParticle->m_vPosition = m_vPosition;
     m_oPulse.Update(a_fDeltaTime);
-    m_pParticle->m_fSize = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oPulse.GetValue();
-    m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
+    m_pParticle->m_fSize = g_pBossData->m_pEffects->m_fFistMissileSize * 1.5f + m_oPulse.GetValue();
+    m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pBossData->m_pEffects->m_fMissileHeight);
 
     if (m_pTrail)
         m_pTrail->m_vPosition = m_vPosition;

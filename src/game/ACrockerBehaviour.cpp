@@ -198,9 +198,9 @@ void ACrockerBehaviour::CreateWaypoints()
 TFLOAT ACrockerBehaviour::GetStageTime(TINT a_iStage)
 {
     switch (a_iStage) {
-    case 0: return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkD4;
-    case 1: return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkD8;
-    case 2: return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkDC;
+    case 0: return ABossData::ms_pSingleton->m_pTuning->m_fCrockerStageTime0;
+    case 1: return ABossData::ms_pSingleton->m_pTuning->m_fCrockerStageTime1;
+    case 2: return ABossData::ms_pSingleton->m_pTuning->m_fCrockerStageTime2;
     default: return 10.0f;
     }
 }

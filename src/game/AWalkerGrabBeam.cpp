@@ -76,7 +76,7 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
         m_aoModels[i]->m_iFlags |= 0x10;
         m_aoModels[i]->SetBlendModeAlpha();
         m_aoModels[i]->SetUVWrap(0, 0);
-        m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
+        m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pBossData->m_pAttackRanges->m_fWalkerGrabRange));
     }
     {
         AModelManager *pManager = lbl_801958A0;

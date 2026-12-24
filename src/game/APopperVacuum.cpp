@@ -54,8 +54,8 @@ APopperVacuum::APopperVacuum()
     m_pModel2->SetOpacity(1.0f);
     m_pModel2->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
-    m_aScales[0].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fVacuumScaleSpeeds * 3.0f);
-    m_aScales[1].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
+    m_aScales[0].Set(0.0f, ABossData::ms_pSingleton->m_pEffects->m_fVacuumScaleSpeed1 * 3.0f);
+    m_aScales[1].Set(0.0f, ABossData::ms_pSingleton->m_pEffects->m_fVacuumScaleSpeed2 * 3.0f);
 }
 
 APopperVacuum::~APopperVacuum()
@@ -104,15 +104,15 @@ void APopperVacuum::Hide()
 void APopperVacuum::Grow()
 {
     m_iGrowing = 1;
-    m_aScales[0].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fVacuumScaleSpeeds * 3.0f);
-    m_aScales[1].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
+    m_aScales[0].Set(0.0f, ABossData::ms_pSingleton->m_pEffects->m_fVacuumScaleSpeed1 * 3.0f);
+    m_aScales[1].Set(0.0f, ABossData::ms_pSingleton->m_pEffects->m_fVacuumScaleSpeed2 * 3.0f);
 }
 
 void APopperVacuum::Shrink()
 {
     m_iGrowing = 0;
-    m_aScales[0].Set(0.0f, -ABossData::ms_pUnk80195B1C->m_pUnk10->m_fVacuumScaleSpeeds * 3.0f);
-    m_aScales[1].Set(0.0f, -ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
+    m_aScales[0].Set(0.0f, -ABossData::ms_pSingleton->m_pEffects->m_fVacuumScaleSpeed1 * 3.0f);
+    m_aScales[1].Set(0.0f, -ABossData::ms_pSingleton->m_pEffects->m_fVacuumScaleSpeed2 * 3.0f);
 }
 
 void APopperVacuum::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,

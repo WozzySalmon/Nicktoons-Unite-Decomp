@@ -14,5 +14,5 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - `fn_7F1944C0` still differs in 13 instructions: the original keeps the upgrade flag in r28 and the translation address in r27 (swapped here), and selects the speed array into r9 for an `lfsx` (here `r0` plus an `add`). Pointer locals, `if`, `== 0`, separate speed local and file-scope arrays were tried. The constructor's empty 2-iteration loop is in the source as an empty `for` (as in ACrockerBehaviour).
 
 <!-- archive: L13204-L13205 -->
-- `APlayerData` gets `m_afUnk15C[2]` (the timers' starting values) and `m_afUnk164[2]` (the intervals).
+- `AEffectTuning` gets `m_afUnk15C[2]` (the timers' starting values) and `m_afUnk164[2]` (the intervals).
 
