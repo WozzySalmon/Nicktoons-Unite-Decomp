@@ -51,6 +51,12 @@ Each rewrite is one that has been the real answer for some function:
   accum   `x = a + b - c;` as `x = a + b; x -= c;`
   null    `TPString8 strName;` built from an explicit null, `(TNULL)`: a zero
           stored after it is loaded again (Unk7F21C73C 0x7F21E01C)
+  self    `T *p = this;` as a reference from an inline accessor, or every use
+          through an inline of its own (AGoddardISD 0x7F0E966C: alias
+          analysis then loses the pointer's origin; APopper 0x7F1041A0)
+  ternary `T x = c ? a : b;` as if/else, also with the next statements in both
+          arms (`arms`: APopper 0x7F1041A0, whose arms' tests branch in
+          opposite directions)
   zero    a local set to 0 or TNULL before its real value or at the end
           (TSkeleton 0x7F2A247C, Unk7F2247B0's Unk14); needs evidence too
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
@@ -241,7 +247,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "self", "ternary", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -681,6 +687,81 @@ class Mutator:
                 if first:
                     self.add(f"this in blocks {d[1]}", (s.start, s.end, ""), *[(a + 1, a + 1, " " + t) for a, t in first.items()])
 
+    def do_self(self):
+        # `T *p = this;` as a reference an inline accessor returns, or every
+        # use of p through an inline of its own (a base class's getters)
+        for block in self.lists():
+            for s in block:
+                d = self.decl(s)
+                if not d or not d[2] or "*" not in d[0]:
+                    continue
+                if not re.fullmatch(r"(?:static_cast<[^<>]*>\()?this\)?", self.t[d[2][0]:d[2][1]].strip()):
+                    continue
+                ty = d[0].replace("*", "").strip()
+                me = f"static_cast<{ty} *>(this)"
+                u = self.uses(d[1], s.end, block[-1].end)
+                ref, call = [], []
+                for x in u:
+                    y = x + len(d[1])
+                    arrow = self.t[y:y + 2] == "->"
+                    ref.append((x, y + 2, f"r{d[1]}.") if arrow else (x, y, f"(&r{d[1]})"))
+                    call.append((x, y, f"MutSelfP<{ty}>({me})"))
+                self.add(f"selfref {d[1]}", (s.start, s.end, f"{ty} &r{d[1]} = MutSelf<{ty}>(*{me});"), *ref)
+                self.add(f"selfcalls {d[1]}", (s.start, s.end, ""), *call)
+                for x, y, t in call:
+                    self.add(f"selfcall {d[1]}@{x}", (x, y, t))
+
+    def do_ternary(self):
+        # `T x = c ? a : b;` as an if/else, also with the next statement (or
+        # two) worked out in both arms (APopper 0x7F1041A0: each arm tests
+        # its own result; the compiler merges the halves)
+        for block in self.lists():
+            for i, s in enumerate(block):
+                d = self.decl(s)
+                if d and d[2]:
+                    e = self.src[d[2][0]:d[2][1]]
+                    q = [k for k in self.top_level(self.t, d[2][0], d[2][1], "?")]
+                    c = [k for k in self.top_level(self.t, d[2][0], d[2][1], ":")]
+                    if len(q) != 1 or len(c) != 1:
+                        continue
+                    k, l = q[0], c[0]
+                    cond, one, two = self.src[d[2][0]:k].strip(), self.src[k + 1:l].strip(), self.src[l + 1:d[2][1]].strip()
+                    arms = [f"{d[1]} = {one};", f"{d[1]} = {two};"]
+                    head = f"{d[0]}{d[1]}; "
+                    ends = s
+                elif s.kind == "if" and len(s.blocks) == 2 and len(s.blocks[1]) == 1 and s.blocks[1][0].kind != "if":
+                    cond = self.src[s.head[0]:s.head[1]]
+                    arms = [" ".join(self.text(x) for x in b) for b in s.blocks]
+                    head = ""
+                else:
+                    continue
+                if head:
+                    self.add(f"ternary {d[1]}", (s.start, s.end, f"{head}if ({cond}) {arms[0]} else {arms[1]}"))
+                for n in (1, 2, 3):
+                    rest = block[i + 1:i + 1 + n]
+                    if len(rest) < n or any(x.kind == "label" for x in rest):
+                        break
+                    # declarations the later code needs stay in front
+                    decls = [x for x in rest if self.decl(x) and not self.decl(x)[2] and not self.decl(x)[3]]
+                    code = [x for x in rest if x not in decls]
+                    if not code or any(self.decl(x) for x in code):
+                        continue
+                    both = " ".join(self.text(x) for x in code)
+                    pre = " ".join(self.text(x) for x in decls)
+                    self.add(f"arms{n} {cond[:20]}", (s.start, rest[-1].end,
+                             f"{head}{pre} if ({cond}) {{ {arms[0]} {both} }} else {{ {arms[1]} {both} }}"))
+
+    @staticmethod
+    def top_level(t, a, b, ch):
+        d = 0
+        for i in range(a, b):
+            if t[i] in "([{":
+                d += 1
+            elif t[i] in ")]}":
+                d -= 1
+            elif t[i] == ch and d == 0 and t[i - 1:i + 1] != "::" and t[i:i + 2] != "::":
+                yield i
+
     def do_loop(self):
         # `n = c; do { ... } while (--n);`, with or without `if (c > 0)` round
         # it, as `for (TINT j = 0; j < c; j++) { ... }` (Unk7F1F8870)
@@ -919,6 +1000,8 @@ class Mutator:
 
 
 HELPERS = """template <class T> static inline T *MutItems(T *a_p) { return a_p; }
+template <class T> static inline T &MutSelf(T &a_r) { return a_r; }
+template <class T> static inline T *MutSelfP(T *a_p) { return a_p; }
 template <class T> static inline const T &MutRef(const T &a_r) { return a_r; }
 template <class T> static inline T &MutRef(T &a_r) { return a_r; }
 template <class T> static inline T MutGet(const T &a_r) { return a_r; }

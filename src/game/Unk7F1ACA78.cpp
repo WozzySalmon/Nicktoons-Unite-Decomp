@@ -77,7 +77,7 @@ TUnk7F1ACC00::~TUnk7F1ACC00()
 {
 }
 
-void TUnk7F1ACC00::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
+TBOOL TUnk7F1ACC00::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
 {
     m_fUnk30 = 0.0f;
     TFLOAT fA = a_rOut.y * (a_rStart.y - a_fValue);
@@ -97,6 +97,7 @@ void TUnk7F1ACC00::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const
     vPos.Substract(a_rEnd);
     m_fUnk30 = 0.0f;
     m_iUnk3C = 1;
+    // The original returns nothing here either (see the header).
 }
 
 TBOOL TUnk7F1ACC00::Unk7F1ACF14(TFLOAT a_fDeltaTime)

@@ -686,105 +686,116 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
     TVector4 vToGoal = a_rcGoal.GetGoal() - GetOwner()->m_vTranslation;
     vToGoal.w = 1.0f;
     TFLOAT fDistance = vToGoal.MagnitudeXZ();
-    if (fDistance > g_fEpsilon) {
-        m_vVelocity.x = vToGoal.x / fDistance;
-        m_vVelocity.z = vToGoal.z / fDistance;
-        vToGoal.Normalise();
-        if (a_rcGoal.m_vFacing.MagnitudeSqXZ() > g_fEpsilon) {
-            m_vUnk20 = a_rcGoal.m_vFacing;
-        } else {
-            m_vUnk20 = m_vVelocity;
-            m_vUnk20.NormaliseXZ();
+    if (fDistance <= g_fEpsilon)
+        return 3;
+
+    m_vVelocity.x = vToGoal.x / fDistance;
+    m_vVelocity.z = vToGoal.z / fDistance;
+    vToGoal.Normalise();
+    if (a_rcGoal.m_vFacing.MagnitudeSqXZ() > g_fEpsilon) {
+        m_vUnk20 = a_rcGoal.m_vFacing;
+    } else {
+        m_vUnk20 = m_vVelocity;
+        m_vUnk20.NormaliseXZ();
+    }
+    TBOOL bSpeedUp = TTRUE;
+    if (GetOwner()->Unk7F07FABC() && GetOwner()->Unk7F07FAB0() > 0.0f && m_fUnk64 > 0.0f) {
+        if (m_fUnk64 / GetOwner()->Unk7F07FAB0() >= fDistance / m_fUnk64) {
+            m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
+            m_fUnk64 = TMath::Max(m_fUnk64, 0.25f);
+            bSpeedUp = TFALSE;
         }
-        TBOOL bSpeedUp = TTRUE;
-        if (GetOwner()->Unk7F07FABC() && GetOwner()->Unk7F07FAB0() > 0.0f && m_fUnk64 > 0.0f) {
-            if (m_fUnk64 / GetOwner()->Unk7F07FAB0() >= fDistance / m_fUnk64) {
-                m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
-                m_fUnk64 = TMath::Max(m_fUnk64, 0.25f);
-                bSpeedUp = TFALSE;
+    }
+    if (bSpeedUp && m_fUnk64 < m_fUnk60) {
+        TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
+        TFLOAT fRoom = m_fUnk60 - m_fUnk64;
+        m_fUnk64 += TMath::Min(fStep, fRoom);
+    }
+    m_vUnk50.x = m_vVelocity.x;
+    m_vUnk50.z = m_vVelocity.z;
+    m_vUnk50.y = 0.0f;
+    m_vVelocity.x *= m_fUnk64;
+    m_vVelocity.z *= m_fUnk64;
+    if (m_fUnk64 * a_fDeltaTime > fDistance) {
+        TFLOAT fScale = fDistance / (m_fUnk64 * a_fDeltaTime);
+        m_vVelocity.x *= fScale;
+        m_vVelocity.z *= fScale;
+    }
+    TFLOAT fStep = m_fUnk64 * a_fDeltaTime;
+    vToGoal *= TMath::Max(fStep, g_fUnk80195AB8);
+    vToGoal.ClampLength(fDistance);
+    TVector4 vStart;
+    TVector4 vGoal = TVector4::VEC_ZERO;
+    GetOwner()->Unk7F0840F0(vStart);
+    vGoal = vStart + vToGoal;
+    // The goal before the probe moves it. Never read, but the original still
+    // makes the copy.
+    TVector4 vWanted = vGoal;
+    TINT iResult;
+    switch (m_pMoveProbe->CheckGroundMove(vStart, vGoal, GetOwner()->Unk7F0803CC())) {
+    case 1:
+    case 2:
+        if (m_pMoveProbe->m_oObstruction.m_pObject != TNULL) {
+            TObject &rObject = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
+            if (!static_cast<ANTWorldEntity &>(rObject).Unk7F083E80()) {
+                iResult = 3;
+                break;
             }
-        }
-        if (bSpeedUp && m_fUnk64 < m_fUnk60) {
-            TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
-            TFLOAT fRoom = m_fUnk60 - m_fUnk64;
-            m_fUnk64 += TMath::Min(fStep, fRoom);
-        }
-        m_vUnk50.x = m_vVelocity.x;
-        m_vUnk50.z = m_vVelocity.z;
-        m_vUnk50.y = 0.0f;
-        m_vVelocity.x *= m_fUnk64;
-        m_vVelocity.z *= m_fUnk64;
-        if (m_fUnk64 * a_fDeltaTime > fDistance) {
-            TFLOAT fScale = fDistance / (m_fUnk64 * a_fDeltaTime);
-            m_vVelocity.x *= fScale;
-            m_vVelocity.z *= fScale;
-        }
-        TFLOAT fStep = m_fUnk64 * a_fDeltaTime;
-        TVector4 &rStep = vToGoal;
-        rStep.Multiply(TMath::Max(fStep, g_fUnk80195AB8));
-        rStep.ClampLength(fDistance);
-        TVector4 vStart;
-        TVector4 vGoal = TVector4::VEC_ZERO;
-        GetOwner()->Unk7F0840F0(vStart);
-        vGoal = vStart + rStep;
-        // The original then copies vGoal into a stack slot nothing reads
-        // (8 instructions; `TVector4 vEnd = vGoal;` would give them, plus the
-        // final `li r3,0` kept apart from case 3/4's).
-        switch (m_pMoveProbe->CheckGroundMove(vStart, vGoal, GetOwner()->Unk7F0803CC())) {
-        case 1:
-        case 2:
-            if (m_pMoveProbe->m_oObstruction.m_pObject != TNULL) {
-                TObject &rObject = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
-                if (!static_cast<ANTWorldEntity &>(rObject).Unk7F083E80())
-                    return 3;
-                if (rObject.IsA(&ANTCharEntity::ms_oClass)) {
-                    ANTCharEntity *pOwner = GetOwner();
-                    TObject &rOther = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
-                    ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rOther);
-                    if (rChar.Unk7F0803B8() != pOwner->Unk7F0803B8())
-                        return 3;
+            if (rObject.IsA(&ANTCharEntity::ms_oClass)) {
+                ANTCharEntity *pOwner = GetOwner();
+                TObject &rOther = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
+                ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rOther);
+                if (rChar.Unk7F0803B8() != pOwner->Unk7F0803B8()) {
+                    iResult = 3;
+                    break;
                 }
             }
-            return 2;
-        case 0:
-            return 1;
-        case 3:
-            return 0;
-        case 4:
-            return 0;
-        case 5:
-            return 3;
         }
-        return 0;
+        iResult = 2;
+        break;
+    case 0:
+        iResult = 1;
+        break;
+    case 3:
+        iResult = 0;
+        break;
+    case 4:
+        iResult = 0;
+        break;
+    case 5:
+        iResult = 3;
+        break;
+    default:
+        iResult = 0;
+        break;
     }
-    return 3;
+    return iResult;
 }
 
 TINT AGndMotorComponent::Unk7F0B9AEC(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ACC00 *pJump = &m_oJump;
-    if (pJump->m_iUnk3C == 0) {
+    if (!m_oJump.IsActive()) {
         TVector4 vUnk(0.0f, m_fUnk70 * m_fUnk104, 0.0f, 1.0f);
         const TVector4 &rcPos = GetOwner()->m_vTranslation;
         TVector4 vGoal = a_rcGoal.GetGoal();
         TFLOAT fMinY = TMath::Min(rcPos.y, vGoal.y) - 1.6f;
-        pJump->Unk7F1ACD90(vUnk, rcPos, vGoal, fMinY);
-        pJump->m_fUnk38 = 0.8f;
+        m_oJump.Unk7F1ACD90(vUnk, rcPos, vGoal, fMinY);
+        m_oJump.SetTimeScale(0.8f);
         m_vUnk20 = vGoal - GetOwner()->m_vTranslation;
         m_vUnk20.NormaliseXZ();
-    } else if (pJump->m_fUnk30 > pJump->m_fUnk34) {
-        pJump->m_iUnk3C = 0;
+    } else if (m_oJump.IsFinished()) {
+        m_oJump.Cancel();
         m_iUnk80 = 0;
         return 3;
     } else {
         TVector4 vPos;
-        pJump->Unk7F1ACF3C(vPos, a_fDeltaTime);
+        m_oJump.Unk7F1ACF3C(vPos, a_fDeltaTime);
         m_iUnk80 = 0;
         vPos.y -= GetOwner()->Unk7F084640()->y;
         if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, (void *)GetOwner()->Unk7F084640(), GetOwner()->m_pUnk20,
                                                       TNULL, 2, GetOwner()->m_iUnk24, 0x27) != TNULL) {
-            pJump->m_iUnk3C = 0;
-            if (pJump->m_fUnk30 <= pJump->m_fUnk34 * g_fUnk80195ABC)
+            m_oJump.Cancel();
+            if (m_oJump.GetTime() <= m_oJump.GetTotalTime() * g_fUnk80195ABC)
                 return 2;
         }
     }
