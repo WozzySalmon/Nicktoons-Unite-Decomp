@@ -463,18 +463,21 @@ void AEnemy::Unk7F084690()
         ref->Unk7F05C808();
     }
     Unk7F0BE268(0);
-    ANTCharEntity *pChar = this;
-    // One variable for the motor's state and the value stored: the
-    // original's 0x40 then goes into the state's register after the compare.
-    TINT iUnk24 = m_oComponents.m_pMotor->m_iUnk80;
-    if (iUnk24 == 2)
-        iUnk24 = -0xB1;
-    else
-        iUnk24 = 0x40;
-    pChar->m_iUnk24 = iUnk24;
-    pChar->m_pUnk20->m_iUnk38 = 0;
+    {
+        // The motor's state picks the flags; both branches set both fields
+        // (GCC merges the common stores).
+        ANTCharEntity *pChar = this;
+        if (m_oComponents.m_pMotor->m_iUnk80 == 2) {
+            pChar->m_iUnk24 = -0xB1;
+            pChar->m_pUnk20->m_iUnk38 = 0;
+        } else {
+            pChar->m_iUnk24 = 0x40;
+            pChar->m_pUnk20->m_iUnk38 = 0;
+        }
+    }
     if (Unk7F084674())
         Unk7F07CB10(1.0f);
+    ANTCharEntity *pChar = this;
     if (pChar->m_iUnk180 > 0)
         m_iUnk180 = 0;
     Unk7F0BE5E0();
