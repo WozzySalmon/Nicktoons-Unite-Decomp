@@ -16,7 +16,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1579 | 98.6 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 426 | 27.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1430 | 89.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1445 | 90.6 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1402 | 89.0 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
@@ -726,6 +726,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1351` — a `cmpwi`/`fcmpu` with no branch after it: branches emptied after flow (an unused next value), or merged; identical calls merge only when something follows them
 - `inlines_calls_args.md:1365` — `fmr fY,fX` (or `mr`) before a branch, one side using each: a local passed by const reference to an inline that copies it, and the variable reused later (GetFloatBetween, the emitters' fMin/fMax)
 - `inlines_calls_args.md:1384` — **Register swaps from a wrong interface:** a result passed straight on (`g(f(x))`), an aggregate-returning function taken for a constructor, a float's place among the parameters; also repeated calls in branches, early return against a wrapping `if`, two `return *this`
+- `inlines_calls_args.md:1432` — `lwzx` with a zero index, or a zero kept in a saved register across a call: TBitField's word index comes from an inline (`WordIndex`/`BitMask`)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
