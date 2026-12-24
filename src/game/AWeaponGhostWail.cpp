@@ -103,14 +103,13 @@ void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 const TVector4 &rPosition = oMatrix.GetTranslation();
 
                 TINT iUpgraded = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(3), 3);
-                // The original takes s_afSpeed when this is nonzero and the
-                // larger s_afSpeedUpgraded when it is 0 (li s_afSpeed; bne;
-                // li s_afSpeedUpgraded), so one of the two names is backwards.
-                // Still 13 off: the result is copied with mr. (r27) where the
-                // original keeps mr r28 and a separate cmpwi.
+                // Left: the original tests this in a block of its own (mr r28;
+                // cmpwi), as if a test that GCC finds certain only in its combine
+                // pass stood between. `if ((iUpgraded & 511) < 0)` here gives
+                // every instruction but one swapped pair; what it was isn't known.
                 AProjectileGhostWail *pWail = (AProjectileGhostWail *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
                     0xE, rPosition,
-                    oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (iUpgraded == 0 ? s_afSpeedUpgraded : s_afSpeed)[i]);
+                    oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (iUpgraded == 0 ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
                 if (pWail) {
                     pWail->Unk7F185CA8(s_afUnk168[i], (ANTWorldEntity *)m_pEntity, s_afUnk170[i], oMatrix,
                                        s_afUnk178[i], pKeys->fUnk1, pKeys->fTime1, pKeys->fUnk2,
