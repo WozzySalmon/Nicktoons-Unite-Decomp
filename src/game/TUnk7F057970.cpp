@@ -274,13 +274,19 @@ void TUnk7F057970::Unk7F0587AC()
     mView.Multiply(mTurn);
     pContext->SetModelViewMatrix(mView);
     pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+    // DEADLOCAL: a 16-byte gap in the original's frame between mView and mA;
+    // the type and name are guesses.
+    TVector4 vUnused;
     if (m_iUnk198 != 0) {
         TFLOAT fT = m_fUnk194 / m_fUnk190;
         TMatrix44 mA, mB;
         Unk7F0578F4(&mA, &m_oUnk20, &m_oUnkA0, fT);
         Unk7F0578F4(&mB, &m_oUnk60, &m_oUnkE0, fT);
+        // CONSTLOCAL: the function matches only with this constant in a local; the
+        // name is a guess (the parameter is never read).
+        TFLOAT fUnk = 1.0f;
         Unk7F058B70(&mA.AsBasisVector4(BASISVECTOR_RIGHT), &mA.AsBasisVector4(BASISVECTOR_UP),
-                    &mA.AsBasisVector4(BASISVECTOR_FORWARD), &mA.AsBasisVector4(BASISVECTOR_TRANSLATION), 1.0f,
+                    &mA.AsBasisVector4(BASISVECTOR_FORWARD), &mA.AsBasisVector4(BASISVECTOR_TRANSLATION), fUnk,
                     m_iUnk18);
     } else {
         if (m_iUnk19C != 0) {

@@ -238,6 +238,9 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 
             m_fUnkC8 -= a_fDeltaTime;
             if (m_fUnkC8 <= 0.0f) {
+                // DEADLOCAL: nothing touches 0x60-0x9F of the original's frame; the
+                // type and name are guesses.
+                TMatrix44 mUnused;
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                 m_fUnkC8 = pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk100,
                                                    TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk104);
@@ -245,10 +248,6 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 TFLOAT fRangeZ = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk12C;
                 TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
                 TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ);
-                // FRAMEGAP: the original's frame has 64 unused bytes between
-                // vStart (0x48) and vVelocity (0xA0) that no instruction
-                // touches. An unused TMatrix44 here gives the frame (46 off),
-                // but it is not written; see docs/prodg_notes.md "Frame gaps".
                 TVector4 vStart(fX, 0.0f, fZ, 1.0f);
                 TMatrix44::TransformVector(vStart, oMat, vStart);
 
@@ -273,7 +272,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 m_pUnk88->m_pUnkC->m_pUnk0->m_vPosition = oMat.GetTranslation();
                 TVector4 vDir = oMat.AsBasisVector4(BASISVECTOR_UP);
                 vDir.Negate3();
-                m_pUnk88->m_pUnkC->m_vUnk90 = vDir;
+                m_pUnk88->m_pUnkC->SetVelocity(vDir);
             }
 
             if (m_fUnkCC > 0.0f) {
@@ -374,13 +373,3 @@ void AWeaponRemedy::Unk7F19A214()
 TClass AWeaponRemedy::ms_oClass("AWeaponRemedy", &TObject::ms_oClass, AWeaponRemedy::CreateTObject,
                                  AWeaponRemedy::CreateTObjectInPlace, AWeaponRemedy::InitialiseClass,
                                  AWeaponRemedy::DeinitialiseClass, 0x10000, sizeof(AWeaponRemedy), 1);
-
-TINT AWeaponRemedy::Unk7F18BA04()
-{
-    return 0xD;
-}
-
-TBOOL AWeaponRemedy::Unk7F18B4BC()
-{
-    return TFALSE;
-}

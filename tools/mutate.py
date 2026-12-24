@@ -59,6 +59,9 @@ Each rewrite is one that has been the real answer for some function:
           opposite directions)
   zero    a local set to 0 or TNULL before its real value or at the end
           (TSkeleton 0x7F2A247C, Unk7F2247B0's Unk14); needs evidence too
+  dead    an unused local (16, 8 or 64 bytes) anywhere: a gap in the
+          original's frame (AZombieSchedule 0x7F1C0EC0, AFloatHudElement
+          0x7F01BE10); only as a marked DEADLOCAL
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
           and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
@@ -247,7 +250,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "self", "ternary", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "self", "ternary", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null", "dead"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -307,6 +310,14 @@ class Mutator:
                     self.add(f"zerotop {name}", (first, first, f"{d[0]}{name} = {z}; "), (s.start, s.end, f"{name} = {e};"))
                 if last > s.end:
                     self.add(f"zeroend {name}", (last, last, f" {name} = {z};"))
+
+    def do_dead(self):
+        for block in self.lists():
+            for s in block:
+                if s.kind == "label":
+                    continue
+                for kind in ("TVector4", "TVector2", "TMatrix44"):
+                    self.add(f"dead {kind}", (s.start, s.start, f"{kind} vDead{len(self.src)}_{s.start}; "))
 
     def do_accum(self):
         name = r"[A-Za-z_][\w.\->\[\]]*"

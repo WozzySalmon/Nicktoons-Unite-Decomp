@@ -977,7 +977,7 @@ config.libs = [
             Object(Matching, "game/AGoddardSlotSelect.cpp"),
             Object(Matching, "game/TGUIHorizontalTripletComponent.cpp"),
             Object(Matching, "game/TGUIStretch1x5Component.cpp"),
-            Object(NonMatching, "game/AWeaponRemedy.cpp"),
+            Object(Matching, "game/AWeaponRemedy.cpp"),
             Object(Matching, "game/AGorilla.cpp"),
             Object(Matching, "game/TUnk7F1F0768.cpp"),
             Object(Matching, "game/TUnk7F1F0CBC.cpp"),

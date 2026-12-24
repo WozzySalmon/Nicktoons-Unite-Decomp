@@ -23,10 +23,10 @@ public:
     AWeaponRemedy(TPString8 *a_pString);
     virtual ~AWeaponRemedy();
 
-    virtual TINT Unk7F18BA04();
+    virtual TINT Unk7F18BA04() { return 0xD; }
     virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
     virtual void Unk7F18BA14(void *a_pEntity);
-    virtual TBOOL Unk7F18B4BC();
+    virtual TBOOL Unk7F18B4BC() { return TFALSE; }
 
     void Unk7F1992F4();
     void Unk7F199328();

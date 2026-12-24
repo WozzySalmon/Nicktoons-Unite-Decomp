@@ -27,6 +27,8 @@ public:
 
     AParticleSystemGeneric *m_pUnk0; // 0x0: the system the emitter belongs to
     AParticleEmitterType *m_pUnk4;  // 0x4
+    void SetVelocity(const TVector4 &a_rcVelocity) { m_vUnk90 = a_rcVelocity; }
+
     TINT m_iUnk8;                   // 0x8
     TINT m_iUnkC;                   // 0xC: the particle limit divided by the emitter's slot 8
     TINT m_iUnk10;                  // 0x10: 1 at first
