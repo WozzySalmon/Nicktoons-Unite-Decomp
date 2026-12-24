@@ -49,6 +49,13 @@ void TViewport::ChangeSKU(ChangeEvent *a_pEvent)
 {
 }
 
+// One corner of the rectangle BeginSKU clears (this helper is a guess).
+static inline void WriteClearVertex(const TFLOAT &a_rfX, const TFLOAT &a_rfY, const TFLOAT &a_rfDepth, TUINT32 a_uiColour)
+{
+    GXPosition3f32(a_rfX, a_rfY, a_rfDepth);
+    GXColor1u32(a_uiColour);
+}
+
 void TViewport::BeginSKU()
 {
     if (m_aUnk14 != TTRUE)
@@ -138,24 +145,11 @@ void TViewport::BeginSKU()
     Unk80038EA4(0xB, 1);
     Unk8003AAEC(0x80, 1, 4);
 
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
-    pFIFO->m_oData.m_fValue = 0.0f;
-    pFIFO->m_oData.m_fValue = 0.0f;
-    pFIFO->m_oData.m_fValue = lbl_8019613C;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = fWidth;
-    pFIFO->m_oData.m_fValue = 0.0f;
-    pFIFO->m_oData.m_fValue = lbl_8019613C;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = fWidth;
-    pFIFO->m_oData.m_fValue = fHeight;
-    pFIFO->m_oData.m_fValue = lbl_8019613C;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = 0.0f;
-    pFIFO->m_oData.m_fValue = fHeight;
-    pFIFO->m_oData.m_fValue = lbl_8019613C;
-    pFIFO->m_oData.m_uiValue = uiColour;
+    WriteClearVertex(0.0f, 0.0f, lbl_8019613C, uiColour);
+    WriteClearVertex(fWidth, 0.0f, lbl_8019613C, uiColour);
+    WriteClearVertex(fWidth, fHeight, lbl_8019613C, uiColour);
+    WriteClearVertex(0.0f, fHeight, lbl_8019613C, uiColour);
 
     Unk8003E3E4(afSavedProjection);
     Unk8003E07C(1, 3, 1);
