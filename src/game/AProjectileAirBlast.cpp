@@ -27,7 +27,7 @@ extern T2GlobalAllocator lbl_80197624;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
-static TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
+extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
@@ -108,7 +108,8 @@ void AProjectileAirBlast::Unk7F1776BC(ANTWorldEntity *a_pEntity, TINT a_iUnk2, c
     // Computed and dropped, as in the original (the offset of the cone's
     // bone from the launch point, y and z swapped).
     TVector4 vOffset = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    vOffset -= m_vUnk10;
+    const TVector4 &rcPosition = m_vUnk10;
+    vOffset -= rcPosition;
     TFLOAT fY = vOffset.y;
     vOffset.y = vOffset.z;
     vOffset.z = -fY;
@@ -204,3 +205,7 @@ void AProjectileAirBlast::Unk7F1781D8()
     m_pUnk44->Unk7F02322C(&lbl_80196E60, m_pUnk40->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pUnk44);
 }
+
+// Stand-in for a stripped function: its -1.0f sits after the last function's
+// constants, before the vtable.
+static TSTRIPPED void AProjectileAirBlast_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

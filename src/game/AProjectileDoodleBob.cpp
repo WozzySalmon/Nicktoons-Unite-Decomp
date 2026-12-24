@@ -331,10 +331,11 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
     return TFALSE;
 }
 
-static inline const TVector4 &NormaliseDirectionXZ(TVector4 &a_rDirection)
+// A projectile's direction through an out parameter, like TMatrix44's
+// GetBasisVector4 (the name is a guess).
+static inline void GetProjectileDirection(const AProjectile &a_rcProjectile, TVector4 &a_rOut)
 {
-    a_rDirection.NormaliseXZ();
-    return a_rDirection;
+    a_rOut = a_rcProjectile.m_vUnk20;
 }
 
 ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector)
@@ -343,13 +344,14 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
     ANTWorldEntity *pBest = TNULL;
     TVector4 vTo = TVector4::VEC_ZERO;
     TVector4 vDirection;
-    vDirection = m_vUnk20;
-    const TVector4 &rcDirection = NormaliseDirectionXZ(vDirection);
+    GetProjectileDirection(*this, vDirection);
+    vDirection.NormaliseXZ();
     for (T2DynamicVector<ANTWorldEntity *>::Iterator it = a_pVector->Begin(); it != a_pVector->End(); ++it) {
         const TVector4 &rcPos = m_vUnk10;
         TVector4 vDiff = it.Value()->m_vTranslation - rcPos;
         vTo = vDiff;
-        TFLOAT fAngle = rcDirection.GetAngleBetweenVector(NormaliseDirectionXZ(vTo));
+        vTo.NormaliseXZ();
+        TFLOAT fAngle = vDirection.GetAngleBetweenVector(vTo);
         if (fAngle < fBestAngle)
             pBest = it.Value();
         fBestAngle = fAngle;
