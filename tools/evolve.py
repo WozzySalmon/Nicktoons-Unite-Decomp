@@ -175,7 +175,7 @@ class Function:
         else:
             at = self.at + 1
             src = self.small[:at] + body + self.small[at + self.end - self.begin:]
-        return M.with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref|At|SetAt)\(", body) else src
+        return M.with_helpers(src, at) if M.USES_HELPERS.search(body) else src
 
     def score(self, body, whole=False):
         """(verified, count gap, noreg, differ, unmatched, out of order, registers swapped) or None"""

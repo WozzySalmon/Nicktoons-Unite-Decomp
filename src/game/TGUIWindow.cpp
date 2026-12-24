@@ -31,17 +31,17 @@ TGUIWindow::TGUIWindow(const TGUIWindow &a_rcOther)
 
     for (TINT i = 0; i < a_rcOther.m_aFocusMap.Size(); i++) {
         const FocusNeighbour &rcEntry = a_rcOther.m_aFocusMap[i];
-        if (rcEntry.m_pWidget->GetName().GetString8().Length() == 0) {
+        if (rcEntry.m_Key.m_pWidget->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Source widget has no name!");
         }
-        else if (rcEntry.m_pNeighbour->GetName().GetString8().Length() == 0) {
+        else if (rcEntry.m_Value->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "':" +
-                               *GetDirectionName(rcEntry.m_eDirection) + " neighbour of widget '" +
-                               rcEntry.m_pWidget->GetName() + "' does not have a name!");
+                               *GetDirectionName(rcEntry.m_Key.m_eDirection) + " neighbour of widget '" +
+                               rcEntry.m_Key.m_pWidget->GetName() + "' does not have a name!");
         }
         else {
-            SetFocusNeighbour(FindNamedChild(rcEntry.m_pWidget->GetName()), rcEntry.m_eDirection,
-                              FindNamedChild(rcEntry.m_pNeighbour->GetName()));
+            SetFocusNeighbour(FindNamedChild(rcEntry.m_Key.m_pWidget->GetName()), rcEntry.m_Key.m_eDirection,
+                              FindNamedChild(rcEntry.m_Value->GetName()));
         }
     }
 }
@@ -162,10 +162,7 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
             continue;
         }
 
-        // Pushed through a reference: the original keeps the entry's
-        // address in a register for the search and the copy.
-        const FocusNeighbour &rcEntry = FocusNeighbour(FocusKey(pWidget, eDirection), pNeighbour);
-        m_aFocusMap.Push(rcEntry);
+        m_aFocusMap.Add(FocusKey(pWidget, eDirection), pNeighbour);
     }
 
     return TTRUE;
@@ -270,8 +267,8 @@ TBOOL TGUIWindow::SerialiseFocusMap(PProperties *a_pProperties)
     TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
     for (; it.Index() != itEnd.Index(); ++it) {
         // The key part is copied out (three loads, then the widget twice).
-        FocusKey oKey = *it;
-        TGUIWidget *pNeighbour = (*it).m_pNeighbour;
+        FocusKey oKey = (*it).m_Key;
+        TGUIWidget *pNeighbour = (*it).m_Value;
         if (oKey.m_pWidget->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Source widget has no name!");
         }
@@ -326,10 +323,10 @@ TBOOL TGUIWidget::serialise_stateslaves_callback(TGUIWidget *a_pWidget, void *a_
 
 TGUIWidget *TGUIWindow::GetFocusNeighbour(TGUIWidget *a_pWidget, NeighbourDirection a_eDirection)
 {
-    FocusMap::Iterator it = m_aFocusMap.Find(FocusNeighbour(FocusKey(a_pWidget, a_eDirection)));
+    FocusMap::Iterator it = m_aFocusMap.FindKey(FocusKey(a_pWidget, a_eDirection));
     if (it == m_aFocusMap.End())
         return TNULL;
-    return it->m_pNeighbour;
+    return it->m_Value;
 }
 
 void TGUIWindow::NotifyParentChange(TGUIWidget *a_pParent)
@@ -355,8 +352,8 @@ void TGUIWindow::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
         // Both members' addresses are taken (each it-> has its own end
         // test) before either pointer is read, then both are read before
         // either test.
-        TGUIWidget *&rpWidget = it->m_pWidget;
-        TGUIWidget *&rpNeighbour = it->m_pNeighbour;
+        TGUIWidget *&rpWidget = it->m_Key.m_pWidget;
+        TGUIWidget *&rpNeighbour = it->m_Value;
         TGUIWidget *pWidget = rpWidget;
         TGUIWidget *pNeighbour = rpNeighbour;
         if (pWidget == a_pWidget || pNeighbour == a_pWidget) {

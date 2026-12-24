@@ -25,36 +25,19 @@ public:
         TGUIWidget *m_pWidget;          // 0x0
         NeighbourDirection m_eDirection; // 0x4
     };
-    struct FocusNeighbour : public FocusKey {
-        FocusNeighbour() {}
-        FocusNeighbour(const FocusKey &a_rcKey) { FocusKey::operator=(a_rcKey); }
-        // DeserialiseFocusMap's entry: the key is copied in, not assigned
-        // over the defaults.
-        FocusNeighbour(const FocusKey &a_rcKey, TGUIWidget *a_pNeighbour) : FocusKey(a_rcKey), m_pNeighbour(a_pNeighbour) {}
-        // The key as one 8-byte block, then the neighbour (the original's
-        // copies in TSortedArray::InsertGap and NotifyDescendantRemoval
-        // load and store the first two words together).
-        FocusNeighbour &operator=(const FocusNeighbour &a_rcOther)
-        {
-            FocusKey::operator=(a_rcOther);
-            m_pNeighbour = a_rcOther.m_pNeighbour;
-            return *this;
-        }
-        TGUIWidget *m_pNeighbour;       // 0x8
-        ~FocusNeighbour() {}
-    };
+    typedef TKeyedItem<FocusKey, TGUIWidget *> FocusNeighbour;
 
     // Orders the focus map by widget, then direction.
     struct FocusNeighbourSort {
         TINT operator()(const FocusNeighbour &a_rcA, const FocusNeighbour &a_rcB) const
         {
-            TINT iCompare = (TINT)a_rcA.m_pWidget - (TINT)a_rcB.m_pWidget;
+            TINT iCompare = (TINT)a_rcA.m_Key.m_pWidget - (TINT)a_rcB.m_Key.m_pWidget;
             if (iCompare != 0)
                 return iCompare;
-            return (TINT)a_rcA.m_eDirection - (TINT)a_rcB.m_eDirection;
+            return (TINT)a_rcA.m_Key.m_eDirection - (TINT)a_rcB.m_Key.m_eDirection;
         }
     };
-    typedef TSortedArray<FocusNeighbour, FocusNeighbourSort> FocusMap;
+    typedef TKeyedArray<FocusKey, TGUIWidget *, FocusNeighbourSort> FocusMap;
 
     typedef void (TGUIWindow::*t_Setter)(const PPropertyValue &);
     typedef PPropertyValue (TGUIWindow::*t_Getter)() const;

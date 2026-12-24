@@ -71,6 +71,19 @@ Each rewrite is one that has been the real answer for some function:
           (MutGet, MutRef and MutItems stand for them; fn_7F078188's
           GetVectors, TPlane's GetNormal), or
           all of an array's uses: the array is a T2Array (AEnemyTrigger)
+  byref   a class member used once, through a reference taken just before
+          (AProjectileAirBlast 0x7F1776BC: the pointer's origin is then
+          known, so its loads needn't wait for earlier stack stores)
+  copy    `a = b;` or `T a = b;` of a class object through a setter or an
+          out-parameter getter (MutCopy, MutRead: AProjectileDoodleBob
+          0x7F17D584, AProjectileGhostFist's Unk03), or by value (MutVal)
+  narrow  a call's argument through an inline that converts it (MutU16,
+          MutInt: Unk7F21C73C 0x7F21D8F0's pool sizes, TGUIFont's segments)
+  wrap    a call statement inside an inline of its own, repeated arguments
+          given once (AProjectileGhostFist: oQuat.RotateVector(oRot); the
+          addresses are then formed at each use), or a test's call
+          (AMiniFleabot 0x7F0FC574: more than 30 instructions before a
+          `break` keep the loop from being turned round)
 All are compiled with fncmp's --sweep. The singles that changed the code
 without making it much worse are then tried in pairs, and while the best
 result is better than the start, the search goes on from there (--rounds).
@@ -250,7 +263,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "self", "ternary", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null", "dead"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "self", "ternary", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null", "dead", "byref", "copy", "narrow", "wrap"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -987,6 +1000,114 @@ class Mutator:
         if len(found) > 1:
             self.add("oper all", *[x for e in found for x in e])
 
+    def do_byref(self):
+        n = 0
+        for block in self.lists():
+            for i, s in enumerate(block):
+                if s.kind not in ("simple", "if"):
+                    continue
+                lo, hi = (s.start, s.end) if s.kind == "simple" else s.head
+                for m in re.finditer(r"(?<![\w.&>])((?:\w+(?:->|\.))*m_[voq][A-Z]\w*|(?:\w+(?:->|\.))*m_mtx\w*)(?!\s*=[^=])(?![\w\[(])", self.t[lo:hi]):
+                    for back in range(0, 3):
+                        if i - back < 0 or any(x.kind == "label" for x in block[i - back:i + 1]):
+                            break
+                        n += 1
+                        at = block[i - back].start
+                        self.add(f"byref {m[1]} -{back}", (at, at, f"const __typeof__({m[1]}) &rRef{n} = {m[1]}; "),
+                                 (lo + m.start(1), lo + m.end(1), f"rRef{n}"))
+
+    def do_copy(self):
+        for block in self.lists():
+            for s in block:
+                if s.kind != "simple":
+                    continue
+                d = self.decl(s)
+                if d and d[2] and re.match(r"(?:const )?T(?:Vector|Matrix|Quat|Plane|PString)", d[0]) and "&" not in d[0] and "*" not in d[0]:
+                    b, e = d[2]
+                    t = d[0].replace("const ", "").strip()
+                    r = self.src[b:e]
+                    self.add(f"copy set {d[1]}", (s.start, s.end, f"{t} {d[1]}; MutCopy({d[1]}, {r});"))
+                    self.add(f"copy read {d[1]}", (s.start, s.end, f"{t} {d[1]}; MutRead({r}, {d[1]});"))
+                    self.add(f"copy val {d[1]}", (b, e, f"MutVal({r})"))
+                    continue
+                m = re.match(r"((?:\w+(?:->|\.))*(?:m_)?[voq][A-Z]\w*) = (.*);\Z", self.t[s.start:s.end], re.S)
+                if m and not d:
+                    r = self.src[s.start + m.start(2):s.start + m.end(2)]
+                    self.add(f"copy set {m[1]}", (s.start, s.end, f"MutCopy({m[1]}, {r});"))
+                    self.add(f"copy read {m[1]}", (s.start, s.end, f"MutRead({r}, {m[1]});"))
+                    self.add(f"copy val {m[1]}", (s.start + m.start(2), s.start + m.end(2), f"MutVal({r})"))
+
+    def calls(self, lo, hi):
+        for m in re.finditer(r"(?<![\w])((?:\w+(?:->|\.|::)|\w+\(\)(?:->|\.))*)(\w+)\(", self.t[lo:hi]):
+            if m[2] in KEYWORDS or m[2] in ("if", "while", "for", "switch", "sizeof", "__typeof__") or m[2].startswith("Mut") or re.match(r"T[A-Z]\w+\Z|T[A-Z]+\Z", m[2]) and not m[1]:
+                continue
+            p = lo + m.end() - 1
+            yield lo + m.start(), p, self.p.close(p), m[1], m[2]
+
+    def do_narrow(self):
+        for block in self.lists():
+            for s in block:
+                if s.kind not in ("simple", "if"):
+                    continue
+                lo, hi = (s.start, s.end) if s.kind == "simple" else s.head
+                for a, p, z, obj, fn in self.calls(lo, hi):
+                    if z <= p + 1:
+                        continue
+                    for u, v in split_args(self.t, p + 1, z):
+                        e = self.src[u:v]
+                        if not e.strip() or re.match(r'[&"*]|T(?:NULL|TRUE|FALSE)\b|-?[\d.]+f\Z', e):
+                            continue
+                        for f in ("MutU16", "MutInt", "MutVal"):
+                            self.add(f"narrow {f} {e[:20]}", (u, v, f"{f}({e})"))
+
+    def do_wrap(self):
+        n = 0
+        for block in self.lists():
+            for s in block:
+                if s.kind not in ("simple", "if"):
+                    continue
+                lo, hi = (s.start, s.end) if s.kind == "simple" else s.head
+                for a, p, z, obj, fn in self.calls(lo, hi):
+                    whole = s.kind == "simple" and a == s.start and self.t[z + 1:s.end].strip() == ";"
+                    names, ps, args, call = {}, [], [], []
+                    for u, v in split_args(self.t, p + 1, z) if z > p + 1 else []:
+                        e = self.src[u:v]
+                        if re.match(r'-?[\d.]+f?\Z|0x\w+\Z|T(?:NULL|TRUE|FALSE)\Z|"', e.strip()):
+                            call.append(e)
+                            continue
+                        if e not in names:
+                            k = len(names)
+                            names[e] = f"a{k}"
+                            # an lvalue goes by reference, a value by copy
+                            ref = bool(re.fullmatch(r"(?:\w+(?:->|\.))*\w+", e.strip()))
+                            ps.append((f"class A{k}", f"A{k} {'&' if ref else ''}a{k}"))
+                            args.append(e)
+                        call.append(names[e])
+                    static = obj.endswith("::")
+                    if not static and obj:
+                        o = self.src[a:a + len(obj)].rstrip(".->")
+                        arrow = obj.endswith("->")
+                        if arrow:
+                            ps.insert(0, ("class O", "O *a_pObj"))
+                        else:
+                            ps.insert(0, ("class O", "O &a_rObj"))
+                        args.insert(0, o)
+                        head = "a_pObj->" if arrow else "a_rObj."
+                    elif static:
+                        head = obj
+                    else:
+                        ps.insert(0, ("class O", "O *a_pObj"))
+                        args.insert(0, "this")
+                        head = "a_pObj->"
+                    if not ps:
+                        continue
+                    n += 1
+                    ret = "void" if whole else "TINT"
+                    kinds = ("void",) if whole else ("TINT",) if s.kind == "if" else ()
+                    for ret in kinds:
+                        h = f"template <{', '.join(x for x, _ in ps)}> static inline {ret} MutWrap{n}({', '.join(y for _, y in ps)}) {{ {'' if whole else 'return '}{head}{fn}({', '.join(call)}); }}"
+                        self.add(f"wrap {fn}", (0, 0, f"/*@HELP {h} HELP@*/"), (a, z + 1, f"MutWrap{n}({', '.join(args)})"))
+
     def do_value(self):
         # `T x = a; if (c) x = b; F(x);` as F(({ ...; x; })): an inline helper
         # that works the value out
@@ -1019,7 +1140,13 @@ template <class T> static inline T MutGet(const T &a_r) { return a_r; }
 template <class T, class U> static inline void MutSetAt(T *const &a_r, int a_i, U a_v) { a_r[a_i] = a_v; }
 template <class T> static inline T &MutAt(T *const &a_r, int a_i) { return a_r[a_i]; }
 template <class T, class U> static inline void MutSetAt(T &a_r, int a_i, U a_v) { a_r[a_i] = a_v; }
+template <class T, class U> static inline void MutCopy(T &a_rOut, const U &a_rcIn) { a_rOut = a_rcIn; }
+template <class T, class U> static inline void MutRead(const U &a_rcIn, T &a_rOut) { a_rOut = a_rcIn; }
+template <class T> static inline T MutVal(T a_v) { return a_v; }
+static inline unsigned short MutU16(int a_i) { return (unsigned short)a_i; }
+static inline int MutInt(int a_i) { return a_i; }
 """
+USES_HELPERS = re.compile(r"\bMut[A-Z]\w*\(|/\*@HELP ")
 
 
 def apply(body, edits):
@@ -1035,7 +1162,9 @@ def apply(body, edits):
 def with_helpers(text, begin):
     """Puts HELPERS in front of the definition whose body starts at begin."""
     at = text.rfind("\n\n", 0, begin) + 2
-    return text[:at] + HELPERS + text[at:]
+    own = re.findall(r"/\*@HELP (.*?) HELP@\*/", text[at:], re.S)
+    rest = re.sub(r"/\*@HELP .*? HELP@\*/", "", text[at:], flags=re.S)
+    return text[:at] + HELPERS + "".join(h + "\n" for h in own) + rest
 
 
 def find_start(unit, func):
@@ -1140,7 +1269,7 @@ def main():
 def search(a, text, begin, end, body, past):
     """One round: prints it; returns (label, body) of a strictly better, unfinished result."""
     muts = Mutator(body).run()
-    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref)\(", b) else src
+    helped = lambda src, at, b: with_helpers(src, at) if USES_HELPERS.search(b) else src
     make = lambda b: helped(text[:begin] + b + text[end:], begin, b)
     seen, todo = {body}, []
     for label, edits in muts:
@@ -1150,7 +1279,7 @@ def search(a, text, begin, end, body, past):
             todo.append((label, edits, b))
     small = trim(text, begin, end)
     k = small.find(text[begin - 1:end])
-    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref)\(", b) else src
+    helped = lambda src, at, b: with_helpers(src, at) if USES_HELPERS.search(b) else src
     full, base = sweep(a.unit, a.func, [helped(text, begin, body), helped(small, k + 1, body) if k >= 0 else text], a.j)
     if k >= 0 and full and base == full:
         make_try = lambda b: helped(small[:k + 1] + b + small[k + 1 + end - begin:], k + 1, b)

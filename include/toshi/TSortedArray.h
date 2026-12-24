@@ -131,15 +131,18 @@ public:
     }
 };
 
-// A key and its value (the names here are made up). The empty constructor and
-// destructor are needed: the destructor gives new[] its count word and
-// delete[] its (empty) loop over the items. With the copy constructor an item
-// lives in one stack slot, not in registers, and the member-wise operator=
-// copies it one member at a time.
+// A key and its value (the names here are made up). The key of a search is
+// copied over a default one, a new item's is copied in: TGUIWindow's focus map
+// shows both (its default key is no widget and no direction). The empty
+// constructor and destructor are needed: the destructor gives new[] its count
+// word and delete[] its (empty) loop over the items. With the copy constructor
+// an item lives in one stack slot, not in registers, and the member-wise
+// operator= copies it one member at a time.
 template <class K, class V>
 struct TKeyedItem {
     TKeyedItem() {}
-    TKeyedItem(const K &a_Key) : m_Key(a_Key) {}
+    TKeyedItem(const K &a_Key) { m_Key = a_Key; }
+    TKeyedItem(const K &a_Key, const V &a_Value) : m_Key(a_Key), m_Value(a_Value) {}
     TKeyedItem(const TKeyedItem &a_rOther) : m_Key(a_rOther.m_Key), m_Value(a_rOther.m_Value) {}
     TKeyedItem &operator=(const TKeyedItem &a_rOther)
     {
@@ -162,30 +165,21 @@ struct TKeyedItemSort {
 };
 
 // A TSortedArray of key/value items: the HUD's icon tables, the ability pod's
-// hints, the power-up table and the upgrade groups (TUnk80195C40).
-template <class K, class V>
-class TKeyedArray : public TSortedArray<TKeyedItem<K, V>, TKeyedItemSort<K, V> > {
+// hints, the power-up table, the upgrade groups (TUnk80195C40), the GUI's
+// action map and a window's focus map.
+template <class K, class V, class Sort = TKeyedItemSort<K, V> >
+class TKeyedArray : public TSortedArray<TKeyedItem<K, V>, Sort> {
 public:
     typedef TKeyedItem<K, V> Item;
     typedef typename TArray<Item>::Iterator Iterator;
 
     TKeyedArray(TINT a_iGrowSize, TINT a_iSize)
-        : TSortedArray<Item, TKeyedItemSort<K, V> >(a_iGrowSize, a_iSize)
+        : TSortedArray<Item, Sort>(a_iGrowSize, a_iSize)
     {
     }
 
     // The first item with the key, or End().
     Iterator FindKey(K a_Key) { return this->Find(Item(a_Key)); }
-
-    // TSortedArray::Insert with the position passed by value (OpenBarnyard's
-    // T2Vector::InsertBefore): the index is then read from its stack slot,
-    // not through a register holding the slot's address. The GUI property
-    // sets need TSortedArray's own reference form.
-    void InsertBefore(Iterator a_itInsertBefore, const Item &a_rcItem)
-    {
-        this->InsertGap(a_itInsertBefore.Index(), 1);
-        (*this)[a_itInsertBefore.Index()] = a_rcItem;
-    }
 
     // Adds an item after the ones with the same key. The item is a local of
     // this inline: the search and the insert then each form its address, as
@@ -193,10 +187,8 @@ public:
     void Add(K a_Key, V a_Value)
     {
         TBOOL bNotUnique = TFALSE;
-        Item oItem;
-        oItem.m_Key = a_Key;
-        oItem.m_Value = a_Value;
-        InsertBefore(this->FindInsertionPoint(oItem, bNotUnique), oItem);
+        Item oItem(a_Key, a_Value);
+        Insert(this->FindInsertionPoint(oItem, bNotUnique), oItem);
     }
 };
 
