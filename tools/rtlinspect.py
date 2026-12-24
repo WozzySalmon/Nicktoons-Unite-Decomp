@@ -75,10 +75,8 @@ INSN_SPLIT_RE = re.compile(
 
 
 def unit_flags(src):
-    flags = ["-O2", "-g", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
+    flags = ["-O2", "-ffast-math", "-g", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
     unit = fncmp.source_unit(src)
-    if unit and unit in fncmp.fastmath_units():
-        flags.append("-ffast-math")
     if not (unit and unit in fncmp.norepo_units()):
         flags.append("-frepo")
     return flags

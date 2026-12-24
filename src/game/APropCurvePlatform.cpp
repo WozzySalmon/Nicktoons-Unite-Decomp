@@ -93,7 +93,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     } else {
         TINT iCount = g_iUnk80195BE0;
         g_iUnk80195BE0 = iCount + 1;
-        TFLOAT fT = (TFLOAT)iCount * (m_fUnk190 * 0.5f) * a_fDeltaTime;
+        TFLOAT fT = iCount * 0.5f * m_fUnk190 * a_fDeltaTime;
         if (!(fT < 1.0f))
             fT = 1.0f;
 

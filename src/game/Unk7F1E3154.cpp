@@ -50,7 +50,7 @@ TSTRIPPED static TFLOAT Unk7F1E3154_StrippedB(TFLOAT a_fValue)
 
 TSTRIPPED static TFLOAT Unk7F1E3154_StrippedC(TFLOAT a_fValue)
 {
-    return a_fValue > 0.0f ? 0.5f : a_fValue > 1.0f ? a_fValue : 1.0f;
+    return a_fValue <= 0.0f ? a_fValue : a_fValue > 0.5f ? 0.5f : 1.0f;
 }
 
 TSTRIPPED static TFLOAT Unk7F1E3154_StrippedD(TRandom *a_pRandom, TFLOAT a_fValue)

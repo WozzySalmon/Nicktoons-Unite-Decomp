@@ -202,7 +202,8 @@ void TUnk7F229F98::Unk15()
                 if (!(m_oAges[uiIndex] >= fAlpha))
                     fAlpha = m_oAges[uiIndex];
             }
-            TINT iAlpha = m_fUnk80 * (fAlpha * 255.0f);
+            TFLOAT fValue = fAlpha * 255.0f;
+            TINT iAlpha = m_fUnk80 * fValue;
             TUINT32 uiColour = (uiR << 24) | (uiG << 16) | (uiB << 8) | iAlpha;
             pBatch->m_pColours[iVertex] = uiColour;
             pBatch->m_pColours[iVertex1] = uiColour;

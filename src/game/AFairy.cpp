@@ -95,7 +95,8 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     m_fUnk180 += a_fDeltaTime;
     if (m_pUnk178) {
-        TFLOAT fValue = (Unk7F312518(m_fUnk180 * (lbl_801984D0 * 0.5f)) + 1.0f) * 0.5f;
+        TFLOAT fAngle = lbl_801984D0 * 0.5f;
+        TFLOAT fValue = (Unk7F312518(m_fUnk180 * fAngle) + 1.0f) * 0.5f;
         m_pUnk178->Unk7F05C5A0(LERP(0.8f, 1.0f, 1.0f - fValue));
         TFLOAT fScale = LERP(1.0f, 1.2f, fValue);
         m_pUnk178->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);

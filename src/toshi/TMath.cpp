@@ -811,7 +811,7 @@ TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TV
     TFLOAT fStartZSq = a_rcLineStart.z * a_rcLineStart.z;
     TFLOAT fC = fCenterXSq + fCenterYSq + fCenterZSq + fStartXSq + fStartYSq + fStartZSq -
                 a_rcCenter.Unk7F299154(a_rcLineStart) * 2.0f - a_fRadius * a_fRadius;
-    TFLOAT fDiscriminant = fB * fB - fA * (fC * 4.0f);
+    TFLOAT fDiscriminant = fB * fB - 4.0f * fA * fC;
 
     if (!(fDiscriminant >= 0.0f))
         return TFALSE;

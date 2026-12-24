@@ -28,7 +28,7 @@ trap 'rm -rf "$d"; rm -f /tmp/$n*.sched' EXIT
 cp "$src" "$d/$n.cpp"
 (cd "$d" && SN_NGC_PATH="$R/build/compilers/ProDG/3.9.3" timeout 300 \
     "$R/build/tools/wibo" "$R/build/compilers/ProDG/3.9.3/ngccc.exe" \
-    -O2 -g -fno-weak -I"$R/include" -I"$R/build/GNOE78/include" "$@" -dS \
+    -O2 -ffast-math -g -fno-weak -I"$R/include" -I"$R/build/GNOE78/include" "$@" -dS \
     -fsched-verbose-3 -c $n.cpp -o $n.o >/dev/null 2>&1) || true
 f=$(ls -t /tmp/$n*.sched 2>/dev/null | head -1)
 if [ -z "$f" ]; then

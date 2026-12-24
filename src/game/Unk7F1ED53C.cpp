@@ -110,7 +110,8 @@ void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
         m_refModel10->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
         TMatrix44 mTransform;
         m_refModel10->Unk7F05BDBC(mTransform);
-        mTransform.Unk7F293358(lbl_801984C8 * (a_fDeltaTime * 0.25f));
+        TFLOAT fTurn = a_fDeltaTime * 0.25f;
+        mTransform.Unk7F293358(lbl_801984C8 * fTurn);
         m_refModel10->Unk7F05BBDC(mTransform);
     }
 }

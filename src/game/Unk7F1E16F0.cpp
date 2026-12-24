@@ -140,10 +140,10 @@ void TUnk7F1E16F0::Unk7F1E1CBC(TFLOAT a_fAlpha)
     TINT iG = (uiColour >> 16) & 0xFF;
     TINT iB = (uiColour >> 8) & 0xFF;
     TINT iA = uiColour & 0xFF;
-    TFLOAT fR = (TFLOAT)iR * (1.0f / 255.0f);
-    TFLOAT fG = (TFLOAT)iG * (1.0f / 255.0f);
-    TFLOAT fB = (TFLOAT)iB * (1.0f / 255.0f);
-    TFLOAT fA = a_fAlpha * fScale * (1.0f / 255.0f) * (TFLOAT)iA;
+    TFLOAT fR = iR / 255.0f;
+    TFLOAT fG = iG / 255.0f;
+    TFLOAT fB = iB / 255.0f;
+    TFLOAT fA = a_fAlpha * fScale * (iA / 255.0f);
     m_pUnk8->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
                           ((TINT)(fB * 255.0f) << 8) | (TINT)(fA * 255.0f);
 }

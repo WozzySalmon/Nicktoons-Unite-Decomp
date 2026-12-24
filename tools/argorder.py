@@ -62,7 +62,7 @@ def check(unit):
         obj = os.path.join(tmp, "x.o")
         env = dict(os.environ, SN_NGC_PATH=os.path.join(ROOT, "build/compilers/ProDG/3.9.3"), TMP=tmp, TEMP=tmp)
         subprocess.run([os.path.join(ROOT, "build/tools/wibo"), os.path.join(ROOT, "build/compilers/ProDG/3.9.3/ngccc.exe"),
-                        "-O2", "-I" + os.path.join(ROOT, "include"), "-c", src, "-o", obj],
+                        "-O2", "-ffast-math", "-I" + os.path.join(ROOT, "include"), "-c", src, "-o", obj],
                        cwd=ROOT, env=env, capture_output=True)
         if not os.path.exists(obj):
             return

@@ -12,7 +12,7 @@ TSTRIPPED void Unk8009ABA4Stripped(TFLOAT *a_pfOut)
     a_pfOut[1] = 0.6f;
     a_pfOut[2] = 0.2f;
     a_pfOut[3] = 8.0f;
-    a_pfOut[4] = 5.0f / 3.0f;
+    a_pfOut[4] = 1.0f / 0.6f;
 }
 
 TSTRIPPED void Unk8009ABB8Stripped(TFLOAT *a_pfOut)
@@ -28,8 +28,8 @@ TSTRIPPED void Unk8009ABC8Stripped(TFLOAT *a_pfOut)
     a_pfOut[0] = 1.5f;
     a_pfOut[1] = -15.0f;
     a_pfOut[2] = 2.0f;
-    a_pfOut[3] = 5.0f / 3.0f;
+    a_pfOut[3] = 1.0f / 0.6f;
     a_pfOut[4] = 0.45f;
-    a_pfOut[5] = 20.0f / 9.0f;
+    a_pfOut[5] = 1.0f / 0.45f;
     a_pfOut[6] = 255.0f;
 }

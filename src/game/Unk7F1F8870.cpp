@@ -174,10 +174,10 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                 Unk7F1F9684();
         } else {
             if (!(m_fTime >= 1.0f)) {
-                TFLOAT fTarget = lbl_801984D0 * (m_fTime * 3.0f);
+                TFLOAT fTarget = lbl_801984D0 * 3.0f * m_fTime;
                 TFLOAT fStep = lbl_801984D0 * 0.05f;
                 TINT iCount = (TINT)((fTarget - m_fUnk110) / fStep);
-                TFLOAT fScale = 1.0f / (lbl_801984C8 * (lbl_801984C8 * 18.0f));
+                TFLOAT fScale = 1.0f / (18.0f * lbl_801984C8 * lbl_801984C8);
                 for (TINT j = 0; j < iCount; j++) {
                     AParticle *pParticle1 = m_pEmitter->Unk7F233D80();
                     AParticle *pParticle2 = m_pEmitter->Unk7F233D80();

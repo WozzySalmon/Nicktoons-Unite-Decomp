@@ -290,7 +290,8 @@ TSTRIPPED const TCHAR *APropWater::UnkStripped(TINT a_iLevel)
 
 void APropWater::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    m_vUnk130 = a_rcPosition + (TVector4::VEC_NEGY * (m_fUnk128 * ((TFLOAT)(3 - m_iUnk120) * 0.33333334f)));
+    TFLOAT fDepth = (3 - m_iUnk120) / 3.0f;
+    m_vUnk130 = a_rcPosition + TVector4::VEC_NEGY * (m_fUnk128 * fDepth);
     AWorldPropStatic::Unk7F084118(a_rcPosition);
 }
 

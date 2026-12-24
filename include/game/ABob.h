@@ -32,8 +32,9 @@ public:
     // after the static initialiser's constants.
     virtual TFLOAT Unk7F08479C() // slot 69
     {
-        TFLOAT f = 0.4f;
-        return f - f;
+        TFLOAT fHeight = 0.4f;
+        TFLOAT fOffset = 0.4f;
+        return fHeight - fOffset;
     }
     virtual TINT Unk7F07EB70(TINT); // slot 93
     virtual TBOOL Unk7F0803DC(TINT); // slot 95

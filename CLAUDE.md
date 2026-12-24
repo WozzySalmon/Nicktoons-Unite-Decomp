@@ -31,7 +31,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   Hand-written milestones: `docs/milestones.md`.
 - **First C draft of a function:** `tools/m2c.sh FUNC` (m2c in `.venv`, GCC C++ mode).
 - **Manual ProDG compile:**
-  `SN_NGC_PATH=build/compilers/ProDG/3.9.3 build/tools/wibo build/compilers/ProDG/3.9.3/ngccc.exe -O2 -g -c x.cpp -o x.o`,
+  `SN_NGC_PATH=build/compilers/ProDG/3.9.3 build/tools/wibo build/compilers/ProDG/3.9.3/ngccc.exe -O2 -ffast-math -g -c x.cpp -o x.o`,
   then `build/binutils/powerpc-eabi-objdump -d x.o`.
 
 ## Choosing what to work on
@@ -228,9 +228,8 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
 - **No codegen hacks:** never use `volatile` locals (non-MMIO), register pins
   (`register ... asm("rN")`), `noinline`, `#pragma optimize`, inline-asm
   barriers, or per-file/per-method compiler flag overrides to force a match.
-  The one exception is a flag the original build used for that file, with the
-  evidence in docs/compiler.md (`cflags_game_fastmath`, "-ffast-math in some
-  files"). Write clean, natural C++; if a function is still off by a few instructions,
+  Write float code the natural way (`a < b`, `x / 0.27f`): the whole game was
+  built with `-ffast-math` (docs/compiler.md). Write clean, natural C++; if a function is still off by a few instructions,
   leave it `NonMatching` with a note instead of faking a match.
 - **Unused locals only as marked `DEADLOCAL`s:** an unused local (one no
   instruction touches) that recreates a gap in the original's stack frame is

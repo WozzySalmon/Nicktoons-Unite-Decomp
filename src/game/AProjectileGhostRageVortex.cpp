@@ -130,7 +130,8 @@ void AProjectileGhostRageVortex::Unk03(TFLOAT a_fDeltaTime)
         m_aRefUnk40[i]->Unk7F05C5A0(fScale * 0.7f);
         m_aRefUnk40[i]->m_vUnk20.Set(fScale * 1.7f, fScale * 1.7f, fScale * 1.7f, 1.0f);
         m_aRefUnk40[i]->Unk7F05BDBC(oMatrix);
-        oMatrix.Unk7F2932B8(fScale * (a_fDeltaTime * 20.0f));
+        TFLOAT fTurn = a_fDeltaTime * 20.0f;
+            oMatrix.Unk7F2932B8(fScale * fTurn);
         m_aRefUnk40[i]->Unk7F05BBDC(oMatrix);
         m_aRefUnk40[i]->Unk7F05BEC0(oPosition);
     }

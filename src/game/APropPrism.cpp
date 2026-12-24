@@ -161,7 +161,8 @@ void APropPrism::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_fUnk140 += a_fDeltaTime;
 
     {
-        TFLOAT fAngle = g_fTwoPi * (m_fUnk140 * 0.3f);
+        TFLOAT fT = m_fUnk140 * 0.3f;
+        TFLOAT fAngle = g_fTwoPi * fT;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.Unk7F2932B8(-fAngle);
         oMatrix.SetTranslation(m_vTranslation);

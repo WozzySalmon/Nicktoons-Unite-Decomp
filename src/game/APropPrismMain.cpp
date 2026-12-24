@@ -111,7 +111,8 @@ void APropPrismMain::Unk7F082B5C(TFLOAT a_fDelta)
     TUnk7F059C10 *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->Unk7F05CFAC(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
     m_fUnk118 += a_fDelta;
-    TFLOAT fAngle = g_fTwoPi * (m_fUnk118 * 0.066666f);
+    TFLOAT fT = m_fUnk118 * 0.066666f;
+        TFLOAT fAngle = g_fTwoPi * fT;
     TMatrix44 mTransform = TMatrix44::IDENTITY;
     mTransform.Unk7F2932B8(-fAngle);
     TVector4 *pTranslation = &m_vTranslation;

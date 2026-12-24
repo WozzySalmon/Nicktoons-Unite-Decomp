@@ -246,7 +246,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 fScale = fAnim * 0.39999998f + 0.5f;
             } else {
                 TFLOAT fPulse = 0.9f;
-                fScale = (Unk7F312518(m_fUnk258 * (lbl_801984D0 * 4.0f)) * 0.1f + fPulse) * fPulse;
+                fScale = (Unk7F312518(m_fUnk258 * 4.0f * lbl_801984D0) * 0.1f + fPulse) * fPulse;
             }
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;

@@ -711,7 +711,11 @@ void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 1;
         fSpeed *= 1.1764705f;
         TFLOAT fMax = TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk28;
-        TFLOAT fCharge = !(fSpeed >= fMax) ? fSpeed : fMax;
+        TFLOAT fCharge;
+        if (fSpeed < fMax)
+            fCharge = fSpeed;
+        else
+            fCharge = fMax;
         m_fUnk464 = fCharge;
         Unk7F0D8904();
     } else if (pFrame->m_strName == s_strAGhostChargeEnd.m_oString) {

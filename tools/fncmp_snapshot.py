@@ -84,7 +84,7 @@ class Inputs:
         parts = [self.common, file_digest(ROOT / "src" / src), file_digest(obj),
                  file_digest(BUILD / "asm" / (unit + ".s")),
                  headers or (obj.stat().st_mtime_ns if obj.exists() else None),
-                 src in fncmp.norepo_units(), src in fncmp.fastmath_units(),
+                 src in fncmp.norepo_units(),
                  self.code.get(src), sorted(self.owned.get(src, ()))]
         return digest(json.dumps(parts).encode())
 

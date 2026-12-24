@@ -25,7 +25,7 @@ void TUnk7F2247B0::Unk12()
         m_oPositions[i] = m_vUnk10;
         m_oPositions[i].x += pRandom->GetFloatSigned() * m_fUnk90;
         m_oPositions[i].z += pRandom->GetFloatSigned() * m_fUnk90;
-        m_oPositions[i].y -= pRandom->GetFloat() * (fLifeTime * 6.0f);
+        m_oPositions[i].y -= pRandom->GetFloat() * 6.0f * fLifeTime;
         m_oAges[i] = pRandom->GetFloat();
         m_oFrames[i] = pRandom->GetInt(4);
         m_oFrameTimes[i] = pRandom->GetFloat();

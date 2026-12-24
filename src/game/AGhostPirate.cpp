@@ -137,7 +137,8 @@ void AGhostPirate::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
         TVector4 vDirection = pChar->Unk7F084050();
 
-        vDirection.RotateY(2.0f * -lbl_801984C8 * (a_fDeltaTime * 3.7037036f));
+        TFLOAT fTurn = a_fDeltaTime / 0.27f;
+        vDirection.RotateY(2.0f * -lbl_801984C8 * fTurn);
         static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->Unk25(vDirection);
         Unk7F0DD3C4();
 

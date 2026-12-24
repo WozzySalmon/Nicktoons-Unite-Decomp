@@ -113,8 +113,9 @@ void AGiantClamBehaviour::Unk7F1B7760()
             sDelta.NormaliseXZ();
             sFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
             sFacing.NormaliseXZ();
-            if (!(sFacing.GetAngleBetweenVector(sDelta) >=
-                  TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f * 0.01745329424738884f))
+            TFLOAT fAngle = sFacing.GetAngleBetweenVector(sDelta);
+            TFLOAT fFov = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f;
+            if (fAngle < fFov * 0.01745329424738884f)
                 iSchedule = 0x3D;
         } else {
             iSchedule = 0x3C;

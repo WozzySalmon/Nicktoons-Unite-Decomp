@@ -201,7 +201,8 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
     }
     m_aModels[2]->Unk7F05CFAC(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 
-    TFLOAT fMax = m_fUnk18 * (g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f);
+    TFLOAT fRadius = g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f;
+        TFLOAT fMax = m_fUnk18 * fRadius;
     TFLOAT fMin;
     if (bStart)
         fMin = 0.0f;

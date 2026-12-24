@@ -175,9 +175,11 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         m_fUnk60 += a_fDeltaTime;
         TFLOAT fScale = 1.0f;
         if (!(m_fUnk60 > 0.1f)) {
-            fScale = m_fUnk60 * 10.0f * 0.75f + 0.5f;
+            TFLOAT fT = m_fUnk60 / 0.1f;
+            fScale = fT * 0.75f + 0.5f;
         } else if (!(m_fUnk60 > 0.2f)) {
-            fScale = (m_fUnk60 - 0.1f) * 10.0f * -0.25f + 1.25f;
+            TFLOAT fT = (m_fUnk60 - 0.1f) / 0.1f;
+            fScale = fT * -0.25f + 1.25f;
             SetModelUnk20(m_pUnk4C, fScale);
         } else {
             if (m_pUnk54) {

@@ -55,7 +55,7 @@ def compile_dump(src, func, flags, which):
     env = dict(os.environ, SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.9.3"))
     # The verbosity flag goes last: a later -fsched-verbose-N overrides it.
     cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers/ProDG/3.9.3/ngccc.exe"),
-           "-O2", "-g", "-fno-weak", f"-I{ROOT}/include", f"-I{ROOT}/build/GNOE78/include",
+           "-O2", "-ffast-math", "-g", "-fno-weak", f"-I{ROOT}/include", f"-I{ROOT}/build/GNOE78/include",
            *flags, "-dS" if which == 1 else "-dR", "-fsched-verbose-5", "-c", "sd.cpp", "-o", "sd.o"]
     subprocess.run(cmd, cwd=d, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     subprocess.run(["rm", "-rf", d])

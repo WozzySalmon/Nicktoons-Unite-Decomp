@@ -66,8 +66,8 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk6C != 0 && m_pUnk44) {
-        m_pUnk44->m_fUnk5C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.25f) *
-                             0.25f * m_fUnk58 * 1.5625f;
+        TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.25f) * 0.25f;
+        m_pUnk44->m_fUnk5C = fScale * m_fUnk58 / 0.64f;
     }
 
     m_iUnk6C ^= 1;

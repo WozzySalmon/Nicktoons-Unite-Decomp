@@ -423,7 +423,7 @@ void AEnemy::Unk7F0BE034(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
                 APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iKind));
                 if (pPlayer != TNULL && !pPlayer->Unk7F080388()) {
                     TINT iScale = *TUnk8019599C::ms_pSingleton->m_piUnk04;
-                    iHealth = (TFLOAT)iHealth * 0.01f * (TFLOAT)iScale;
+                    iHealth = (TFLOAT)iHealth * ((TFLOAT)iScale / 100.0f);
                 }
             }
             Unk7F0BE1E4(iHealth, a_pAttacker, a_iKind, a_pPosition);

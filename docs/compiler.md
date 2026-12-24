@@ -107,95 +107,44 @@ Still to test as functions get matched, based on the other ProDG GameCube decomp
   even though its preprocessor defines `__CHAR_UNSIGNED__`. So a header that tests
   `__CHAR_UNSIGNED__` gets the wrong answer.
 
-### `-ffast-math` in some files
+### `-ffast-math`: the whole game
 
-Some of the original's source files were built with `-ffast-math`, and the
-others without it. configure.py gives those units `cflags_game_fastmath`, and
-`tools/fncmp.py` adds the flag for them on its own.
+The whole game and the engine were built with `-ffast-math` (`cflags_game`), as
+Volcano Island was. Until 2026-12-24 only 17 units had it here.
 
 The evidence:
 
-- In GCC 2.95 a floating-point compare can only be reversed outright (`a < b`
-  into `a >= b`) under `-ffast-math`. Without it, jump optimisation inverts a
-  float branch by swapping its arms. That gives `bge`/`ble` (which also take
-  unordered values) or `cror` + `bns`. The original's game and Toshi code has
-  none of those after an `fcmpu`: all 2,149 `cror`s are followed by `bso`, and
-  the branches are `blt`, `bgt`, `beq` and `bne`. Most files get the same code
-  from source written with `!(a < b)`, so this alone does not say which files
-  used the flag.
-- A `while` loop on a float shows it: with `-ffast-math` its first test is the
-  outright reverse of its last one (top `cror eq,gt` + `bso`, bottom `blt`).
-  No source form gives that code without the flag.
-- So does an `if (!(y < 0.0f) && ...) ... else if (!(y >= 0.0f) && ...)`
-  pair whose first `blt` jumps straight into the second body: jump
-  threading reverses the float compare only under `-ffast-math` (see
-  docs/prodg/floats_math.md).
-- A three-way comparator shows it: `if (a < b) return -1; if (a > b) return 1;
-  return 0;` inlined into `if (cmp < 0)` gives `fcmpu; li -1; blt; mfcr;
-  extrwi` only with the flag (jump optimisation turns the second pair into a
-  store-flag). Without it the same source keeps two branches, and the forms
-  that do give `mfcr` (`iResult = a > b`) load the -1 before the compare and
-  let CSE reuse what the `if` read. `AAINetwork`'s open list has it.
-- An integer loop can show it as well: `while (n-- > 0)` with a signed `n`,
-  entered by a plain `b` to one bottom test (`cmpwi`, `addi`, `bgt`). Without
-  the flag the test is copied to the top and stays there (see
-  docs/prodg/loops_branches_sched.md). `PPropertyWriter` has it and no float
-  code at all, so a file without floats can still need the flag.
-- Compiling every unit with `-ffast-math` (fncmp `--all -- -ffast-math`) breaks
-  59 functions that match today. The flag also reorders float arithmetic
-  (`(b - a) * k * r + a`), so most files did not use it. It made these units
-  match completely: `TUnk7F1F6A24`, `Unk7F13ED24`, `Unk7F1DB0E0`,
-  `TUnk7F1F6C94`, `TUnk7F1F6E64`, `Unk7F1E20F8` and `Unk7F1E2298` (all now
-  linked). It also made 2 more functions of `Unk7F16D8D4` match.
+- The original has no `bge`, `ble` or `bns` after an `fcmpu` (2,149 `cror`s, all
+  followed by `bso`). Without the flag GCC 2.95 gives those for every plain
+  `a < b`; with it the same source gives the original's `cror` + `bso`.
+- Constants that are reciprocals: `3.7037036` is 1 / 0.27, `7.5757575` is
+  1 / 0.132, `1.1764705` is 1 / 0.85. Only the flag turns `x / 0.27f` into a
+  multiplication.
+- Float `while` loops test the exact reverse at the top of what they test at the
+  bottom. So do integer ones: a signed `while (n-- > 0)` entered by a plain `b`
+  to one bottom test (PPropertyWriter `Put`).
+- `if (a < b) return -1; if (a > b) return 1; return 0;` inlined gives
+  `fcmpu; li -1; blt; mfcr` only with it (AAINetwork's open list, AAIBehaviour's
+  enemy list).
+- With the flag on for all 15,646 functions, 31 matching ones broke. All 31 match
+  again with it, written more plainly than before: `fB * fB - 4.0f * fA * fC`,
+  `iHealth * (iScale / 100.0f)`, `iR / 255.0f`, `fDistance / 1.2f`. The build
+  gives the same `main.dol` and `vmtext.bin`.
 
-The old workaround for these loops (`if (!(x < k)) do { ... } while (x >= k);`)
-gets worse with the flag, so a scan that only compiles today's source with
-and without it misses them. Look for the loop shape in the original instead
-(a backward `blt`/`bgt` after `fcmpu` whose loop is entered past a `bso`),
-then write the loop plainly and compile with the flag.
+How to write float code:
 
-Rule: give a unit `cflags_game_fastmath` only when its functions match with
-it and the plain build does not, and none of its matching functions break.
-To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
-`-- -ffast-math`. Candidates from the same scan:
-
-- `Unk7F1E8EDC`: `Unk7F1E9014` matches with the flag (two plain `while`
-  loops); the unit has the flag but does not link yet (`Unk7F1E90B8` differs
-  either way).
-- `ACrocker`: `Unk7F07BFF8` sets `x = 0.0f` and then subtracts, and the
-  original has `fneg` for that `0.0f - t.x` (only `-ffast-math` folds it).
-  Has the flag; no matching function changed.
-- `APropSeesaw`: `Unk7F084834` matches only with the flag, and 3 other
-  functions get closer. Has the flag.
-- `AJellyFishHarvester`: `Unk7F0E4AA8` has the plain `while` loop shape
-  (top `cror un,eq,lt` + `bso`, bottom `bgt`) and gets much closer with the
-  flag (183 to 94 differing). Has the flag; no matching function changed.
-- `AProjectileGhostFist`: `Unk03`'s `while (m_fUnkA0 < m_fUnkE0 &&
-  m_fUnkA0 < fEnd)` has the shape (top two `cror un,eq,gt` + `bso`, bottom
-  `bso` then `blt`), which the plain build can't give from any form of the
-  compare. Has the flag; no matching function changed.
-- `Unk7F2220F8` and `Unk7F2204E4` (the particle batch writers): a
-  `(TUINT)fValue` conversion makes the compiler write its own `>= 2^31`
-  test. The original has one of them reversed outright (`fcmpu`, `blt`, `b`),
-  which no source can change and only the flag gives. Both files link with it
-  (`cflags_game_norepo_fastmath`) and no other function in them changed.
-- `TSkeleton` (Toshi): `TAnimation::UpdateTime` matches only with the flag,
-  and `GetKeyPair`'s two `while` loops have the flag's shape (top `blt` /
-  `bgt`, bottom `cror` + `bso`). Has the flag; no matching function changed.
-- `AFleabotBoss`: `Unk7F07C2F0` matches only with the flag (the threaded
-  `if`/`else if` on `vCross.y`). Has the flag; no matching function changed.
-- `AMiniFleabot`: `Unk7F0FC574`'s trajectory test loop `for (fTime = 0.1f;
-  fTime <= total - 0.1f; ...)` has the shape (top `bgt`, bottom `cror
-  un,eq,lt` + `bso`); with the flag it went from 78.7% to 88.3% in objdiff
-  (it can't match: a `FRAMEGAP`). Has the flag; no other function changed.
-- A later scan (every `NonMatching` unit, with and without the flag) also
-  found functions that get much closer with it but don't match yet, so their
-  units keep the plain flags until one does: `AWeaponFoamGloves`
-  `Unk7F18BA0C` (316 to 258). `AWalkerShockwave` `Unk7F082B5C` was on this
-  list (455 to 375 with the flag) but matched with the plain flags once its
-  compares were written as `!(a < b)` / `!(a >= b)` and `>=` (the forms in
-  docs/prodg/floats_math.md): a function that only gets closer with the
-  flag can be a function whose float compares are written the wrong way.
+- The natural way: `a < b` (never `!(a >= b)`), plain `while` loops, divisions by
+  the round number. Much of `src/` still has `!(a >= b)` from before; it gives
+  the same code, so change it when you touch it. An odd constant is probably a
+  reciprocal: try 1 / it.
+- The flag moves constants around inside one expression: `2.0f * a * (t * k)` is
+  regrouped. If the original multiplies in the order of the source, part of the
+  product was in a variable of its own (`TFLOAT fT = t / 0.27f;`) or went
+  through an inline.
+- `x - x` is folded to 0. An `fsubs f1,f1,f1` in the original is two variables
+  with the same value (ABob `Unk7F08479C`).
+- Advice in `docs/prodg/` and notes in `docs/units/` that say a file does or
+  doesn't use the flag, or to write `!(a >= b)`, are from before this was known.
 
 ### Pass-switch flags are not evidence
 

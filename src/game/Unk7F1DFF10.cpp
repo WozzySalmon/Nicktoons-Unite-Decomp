@@ -127,10 +127,10 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
         TINT iG = (uiColour >> 16) & 0xFF;
         TINT iB = (uiColour >> 8) & 0xFF;
         TINT iA = uiColour & 0xFF;
-        fAlpha = fAlpha * (1.0f / 255.0f) * (TFLOAT)iA;
-        TFLOAT fR = (TFLOAT)iR * (1.0f / 255.0f);
-        TFLOAT fG = (TFLOAT)iG * (1.0f / 255.0f);
-        TFLOAT fB = (TFLOAT)iB * (1.0f / 255.0f);
+        fAlpha *= iA / 255.0f;
+        TFLOAT fR = iR / 255.0f;
+        TFLOAT fG = iG / 255.0f;
+        TFLOAT fB = iB / 255.0f;
         m_pParticle->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
                                   ((TINT)(fB * 255.0f) << 8) | (TINT)(fAlpha * 255.0f);
     }

@@ -174,7 +174,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
             }
             TFLOAT fDistance =
                 TVector4::Distance(pTarget->m_vTranslation, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation);
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk13(fDistance * (5.0f / 6.0f));
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk13(fDistance / 1.2f);
             Unk7F0DAF60()->Unk7F0D7B20(2);
             if (!m_pUnk24->Unk7F1BD1FC(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
                 Unk7F0DAF6C()->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);

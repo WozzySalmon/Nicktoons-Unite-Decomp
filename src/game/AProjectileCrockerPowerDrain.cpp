@@ -295,13 +295,15 @@ void AProjectileCrockerPowerDrain::Unk7F16F560(TFLOAT a_fDeltaTime)
 
     TFLOAT fRight = rRight.Unk7F299154(m_vUnk130);
     TFLOAT fSign = TMath::Sign(fRight);
-    fRight -= m_fTime * (fSign * 4.0f);
+    TFLOAT fSpeed = fSign * 4.0f;
+    fRight -= m_fTime * fSpeed;
     if (!(fRight * fSign >= 0.0f))
         fRight = 0.0f;
 
     TFLOAT fUp = rUp.Unk7F299154(m_vUnk130);
     fSign = TMath::Sign(fUp);
-    fUp -= m_fTime * (fSign * 4.0f);
+    fSpeed = fSign * 4.0f;
+    fUp -= m_fTime * fSpeed;
     if (!(fUp * fSign >= 0.0f))
         fUp = 0.0f;
 

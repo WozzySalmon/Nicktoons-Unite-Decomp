@@ -219,11 +219,12 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
     TINT iStart0 = (TINT)(m_vColourStart.x * 255.0f);
     TINT iStart1 = (TINT)(m_vColourStart.y * 255.0f);
     TINT iStart2 = (TINT)(m_vColourStart.z * 255.0f);
-    TINT iStart3 = (TINT)(m_vColourStart.w * (fFade * 255.0f));
+    TFLOAT fFade255 = fFade * 255.0f;
+    TINT iStart3 = (TINT)(m_vColourStart.w * fFade255);
     TINT iEnd0 = (TINT)(m_vColourEnd.x * 255.0f);
     TINT iEnd1 = (TINT)(m_vColourEnd.y * 255.0f);
     TINT iEnd2 = (TINT)(m_vColourEnd.z * 255.0f);
-    TINT iEnd3 = (TINT)(m_vColourEnd.w * (fFade * 255.0f));
+    TINT iEnd3 = (TINT)(m_vColourEnd.w * fFade255);
     for (i = 0; i < m_usCount; i++) {
         TVector4 &rPosition = m_oPositions[i];
         TVector4 &rVelocity = m_oVelocities[i];

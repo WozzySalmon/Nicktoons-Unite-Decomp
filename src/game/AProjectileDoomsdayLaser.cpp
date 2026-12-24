@@ -170,7 +170,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
 
         {
             TFLOAT fStep = lbl_801984D0 * 0.1f;
-            TINT iCount = (TINT)(((lbl_801984D0 * (m_fUnkAC * 4.0f)) - m_fUnk50) / fStep);
+            TINT iCount = (TINT)((lbl_801984D0 * 4.0f * m_fUnkAC - m_fUnk50) / fStep);
             TFLOAT fDistStep = (TVector4::Distance(m_mUnk60.GetTranslation(), m_vUnk10) - m_fUnkA0) / (TFLOAT)iCount;
             for (TINT i = 0; i < iCount; i++) {
                 TFLOAT fScale = 0.25f;

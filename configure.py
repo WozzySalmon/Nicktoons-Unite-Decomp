@@ -233,6 +233,10 @@ config.scratch_preset_id = None
 # Flags for the game code, compiled with SN Systems ProDG (ngccc, GCC 2.95).
 cflags_game = [
     "-O2",
+    # The whole game was built with it (docs/compiler.md, "-ffast-math"): float
+    # code is written the natural way (`a < b`, `x / 0.27f`), and it changes some
+    # integer loops too.
+    "-ffast-math",
     # Debug info, stripped again after compiling (tools/project.py). Its line
     # notes count toward the first scheduling pass's loop size limit, so it
     # changes code: loops near the limit only match with it (docs/compiler.md,
@@ -258,15 +262,6 @@ cflags_game = [
 # data members the original has as common symbols with a sentry counter in its
 # static initialiser (toshi/TGlobalEmitter.cpp): -frepo gives a plain object.
 cflags_game_norepo = [flag for flag in cflags_game if flag != "-frepo"]
-
-# With -ffast-math, for the source files the original built with it (see
-# docs/compiler.md, "-ffast-math in some files"): their floating-point
-# branches are reversed outright (a loop's first test is the reverse of its
-# last one), which plain -O2 never does, and with the flag they match. The
-# other files don't use it: it breaks matching functions there (it also
-# reorders float arithmetic).
-cflags_game_fastmath = [*cflags_game, "-ffast-math"]
-cflags_game_norepo_fastmath = [*cflags_game_norepo, "-ffast-math"]
 
 # Metrowerks flags, for Nintendo's SDK (built by Nintendo with CodeWarrior).
 cflags_base = [
@@ -446,9 +441,9 @@ config.libs = [
             Object(Matching, "game/Unk7F21C30C.cpp"),
             Object(NonMatching, "game/Unk7F21C73C.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F21FFD0.cpp"),
-            Object(Matching, "game/Unk7F2204E4.cpp", cflags=cflags_game_norepo_fastmath),
+            Object(Matching, "game/Unk7F2204E4.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F221854.cpp"),
-            Object(Matching, "game/Unk7F2220F8.cpp", cflags=cflags_game_norepo_fastmath),
+            Object(Matching, "game/Unk7F2220F8.cpp", cflags=cflags_game_norepo),
             Object(NonMatching, "game/Unk7F2247B0.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F226548.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/TUnk7F229810.cpp", cflags=cflags_game_norepo),
@@ -562,8 +557,8 @@ config.libs = [
             Object(Matching, "game/Unk7F1F6434.cpp"),
             Object(Matching, "game/Unk7F1E6E18.cpp"),
             Object(Matching, "game/Unk7F1E1E94.cpp"),
-            Object(Matching, "game/Unk7F1E20F8.cpp", cflags=cflags_game_fastmath),
-            Object(Matching, "game/Unk7F1E2298.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F1E20F8.cpp"),
+            Object(Matching, "game/Unk7F1E2298.cpp"),
             Object(Matching, "game/Unk7F1E28BC.cpp"),
             Object(Matching, "game/Unk7F1E3154.cpp"),
             Object(Matching, "game/Unk7F1E34B0.cpp"),
@@ -579,7 +574,7 @@ config.libs = [
             Object(Matching, "game/Unk7F1E5474.cpp"),
             Object(Matching, "game/Unk7F1E5D34.cpp"),
             Object(Matching, "game/Unk7F1E8A5C.cpp"),
-            Object(Matching, "game/Unk7F1E8EDC.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F1E8EDC.cpp"),
             Object(Matching, "game/Unk7F1E939C.cpp"),
             Object(Matching, "game/Unk7F1EA950.cpp"),
             Object(Matching, "game/Unk7F1F4810.cpp"),
@@ -729,7 +724,7 @@ config.libs = [
             Object(Matching, "game/ASBL1BoulderChaseState.cpp"),
             Object(Matching, "game/ASBL1RebelFindingState.cpp"),
             Object(Matching, "game/AFxTorch.cpp"),
-            Object(NonMatching, "game/AProjectileGhostFist.cpp", cflags=cflags_game_fastmath),
+            Object(NonMatching, "game/AProjectileGhostFist.cpp"),
             Object(Matching, "game/AProjectileCrockerSpawnGrunt.cpp"),
             Object(Matching, "game/AProjectileFlareFalling.cpp"),
             Object(Matching, "game/AProjectileGhostRageVortex.cpp"),
@@ -769,11 +764,11 @@ config.libs = [
             Object(Matching, "game/APlayerInputComponent.cpp"),
             Object(NonMatching, "game/AProjectileAirBlast.cpp"),
             Object(Matching, "game/APropFleabossGenerator.cpp"),
-            Object(Matching, "game/APropSeesaw.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/APropSeesaw.cpp"),
             Object(Matching, "game/TUnk7F1F69B8.cpp"),
-            Object(Matching, "game/TUnk7F1F6A24.cpp", cflags=cflags_game_fastmath),
-            Object(Matching, "game/TUnk7F1F6C94.cpp", cflags=cflags_game_fastmath),
-            Object(Matching, "game/TUnk7F1F6E64.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/TUnk7F1F6A24.cpp"),
+            Object(Matching, "game/TUnk7F1F6C94.cpp"),
+            Object(Matching, "game/TUnk7F1F6E64.cpp"),
             Object(Matching, "game/AWalkerShield.cpp"),
             Object(Matching, "game/Unk7F14934C.cpp"),
             Object(Matching, "game/TUnk7F149AF8.cpp"),
@@ -786,7 +781,7 @@ config.libs = [
             Object(Matching, "game/ASpriteShader.cpp"),
             Object(Matching, "game/APropPrism.cpp"),
             Object(Matching, "game/Unk7F16C7F8.cpp"),
-            Object(Matching, "game/Unk7F16D8D4.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F16D8D4.cpp"),
             Object(Matching, "game/AProjectileCrockerPowerDrain.cpp"),
             Object(Matching, "game/AZombieBase.cpp"),
             Object(Matching, "game/AProjectileCrockerSeekerMissile.cpp"),
@@ -798,7 +793,7 @@ config.libs = [
             Object(Matching, "game/AZombieBehaviour.cpp"),
             Object(Matching, "game/AWeaponFreezeRay.cpp"),
             Object(Matching, "game/AJellyFishBehaviour.cpp"),
-            Object(Matching, "game/PPropertyWriter.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/PPropertyWriter.cpp"),
             Object(Matching, "game/AProjectileGhostWail.cpp"),
             Object(Matching, "game/AProjectileFlare.cpp"),
             Object(Matching, "game/APropAnemone.cpp"),
@@ -840,7 +835,7 @@ config.libs = [
             Object(Matching, "game/AActor.cpp"),
             Object(NonMatching, "game/TGUIActionMap.cpp"),
             Object(Matching, "game/ADamageBarrier.cpp"),
-            Object(Matching, "game/Unk7F13ED24.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F13ED24.cpp"),
             Object(Matching, "game/APropDoor.cpp"),
             Object(Matching, "game/Unk7F135708.cpp"),
             Object(Matching, "game/AProjectileVladFastAttackMissile.cpp"),
@@ -919,7 +914,7 @@ config.libs = [
             Object(Matching, "game/Unk7F1D9EBC.cpp"),
             Object(Matching, "game/Unk7F1DA5E4.cpp"),
             Object(Matching, "game/Unk7F1DAB10.cpp"),
-            Object(Matching, "game/Unk7F1DB0E0.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/Unk7F1DB0E0.cpp"),
             Object(Matching, "game/Unk7F1DB2C4.cpp"),
             Object(Matching, "game/Unk7F1DB3D8.cpp"),
             Object(Matching, "game/Unk7F1DC898.cpp"),
@@ -1019,7 +1014,7 @@ config.libs = [
             Object(Matching, "game/Unk7F243BF8.cpp"),
             Object(Matching, "game/Unk7F2441E0.cpp"),
             Object(Matching, "game/GCSaveLoadState.cpp"),
-            Object(Matching, "game/AJellyFishHarvester.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/AJellyFishHarvester.cpp"),
             Object(Matching, "game/AWeaponUpgradeState.cpp"),
             Object(Matching, "game/Unk7F062D44.cpp"),
             Object(Matching, "game/Unk7F064A8C.cpp"),
@@ -1053,12 +1048,12 @@ config.libs = [
             Object(Matching, "game/TGUIScreen.cpp"),
             Object(Matching, "game/TGUIManager.cpp"),
             Object(Matching, "game/TGUIStyle.cpp"),
-            Object(Matching, "game/AAIBehaviour.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/AAIBehaviour.cpp"),
             Object(Matching, "game/ADoomsdayTrooper.cpp"),
             Object(Matching, "game/TUnk7F0C8CD0.cpp"),
             Object(Matching, "game/ASyndicateGrunt.cpp"),
             Object(NonMatching, "game/APopper.cpp"),
-            Object(Matching, "game/AFleabotBoss.cpp", cflags=cflags_game_fastmath),
+            Object(Matching, "game/AFleabotBoss.cpp"),
             Object(Matching, "game/ASandy.cpp"),
             Object(Matching, "game/TUnk7F01CAE0.cpp"),
             Object(Matching, "game/TUnk7F01CC28.cpp"),
@@ -1075,7 +1070,7 @@ config.libs = [
             Object(Matching, "game/ADanny.cpp"),
             Object(Matching, "game/ATimmy.cpp"),
             Object(Matching, "game/ACalamitous.cpp"),
-            Object(NonMatching, "game/ACrocker.cpp", cflags=cflags_game_fastmath),
+            Object(NonMatching, "game/ACrocker.cpp"),
             Object(Matching, "game/Unk7F1FD52C.cpp"),
             Object(Matching, "game/Unk7F1FD720.cpp"),
             Object(Matching, "game/TUnk7F1FE320.cpp"),
@@ -1087,7 +1082,7 @@ config.libs = [
             Object(NonMatching, "game/AGUIDisplayContext.cpp"),
             Object(NonMatching, "game/Unk7F1617F0.cpp"),
             Object(Matching, "game/AGhost.cpp"),
-            Object(NonMatching, "game/AMiniFleabot.cpp", cflags=cflags_game_fastmath),
+            Object(NonMatching, "game/AMiniFleabot.cpp"),
             Object(Matching, "game/AWeaponBubbleWand.cpp"),
             Object(NonMatching, "game/TUnk7F018898.cpp"),
             Object(Matching, "game/TUnk7F019BD4.cpp"),
@@ -1118,7 +1113,7 @@ config.libs = [
             Object(Matching, "game/AAISteer.cpp"),
             Object(Matching, "game/AParticleEmitter.cpp"),
             Object(Matching, "game/AAIMoveSolver.cpp"),
-            Object(NonMatching, "game/AAINetwork.cpp", cflags=cflags_game_fastmath),
+            Object(NonMatching, "game/AAINetwork.cpp"),
             Object(Matching, "game/AAINetworkCreationState.cpp"),
             Object(Matching, "game/AAIMoveProbe.cpp"),
             Object(Matching, "game/Unk7F009F24.cpp"),
@@ -1271,7 +1266,7 @@ config.libs = [
             Object(Matching, "toshi/TInputInterface.cpp"),
             Object(Matching, "toshi/TInputGCDeviceController.cpp"),
             Object(Matching, "toshi/TInputGCInterface.cpp"),
-            Object(NonMatching, "toshi/TSkeleton.cpp", cflags=cflags_game_fastmath),
+            Object(NonMatching, "toshi/TSkeleton.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TStringManager.cpp"),
             Object(Matching, "toshi/TTask.cpp"),
