@@ -95,7 +95,7 @@ ASandy::ASandy(const TCHAR *a_szName)
     m_fMoveSpeed = 2.5f;
     m_fSpeed = 1.2f;
 
-    m_iMaxHealth = m_iHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk18;
+    m_iMaxHealth = m_iHealth = AGameplayData::ms_pSingleton->m_pHealth->m_iSandy;
 
     SetHudElement(new ASandyHudBar(this));
     m_pHudElement->ShowElement(0);

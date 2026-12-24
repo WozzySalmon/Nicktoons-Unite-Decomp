@@ -17,9 +17,9 @@ TDEFINE_CLASS(ACrystalIce, ACrystal, 0x10000, 16);
 ACrystalIce::ACrystalIce()
     : ACrystal()
 {
-    const APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-    TFLOAT fUnk18 = pInner->m_fUnk18;
-    TFLOAT fUnk1C = pInner->m_fUnk1C;
+    const AEffectTuning *pInner = AGameplayData::ms_pSingleton->m_pEffects;
+    TFLOAT fUnk18 = pInner->m_fCrystalIceTime;
+    TFLOAT fUnk1C = pInner->m_fCrystalIceFadeTime;
 
     m_oUnk100.AddKey(1.8f / (fUnk18 * 0.4f), 1.8f);
     m_oUnk100.AddKey(-1.8f / (fUnk18 * 0.6f), 0.0f);
@@ -46,8 +46,8 @@ void ACrystalIce::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection)
     TFLOAT fTwoPi = g_fTwoPi;
     oTransform.RotateY2(fTwoPi * pRandom->GetFloat());
 
-    APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-    TFLOAT fMin = pInner->m_fUnk20;
+    AEffectTuning *pInner = AGameplayData::ms_pSingleton->m_pEffects;
+    TFLOAT fMin = pInner->m_fCrystalIceTilt;
     TFLOAT fNeg = -fMin;
     oTransform.RotateX2(fNeg + (fMin - fNeg) * pRandom->GetFloat());
 

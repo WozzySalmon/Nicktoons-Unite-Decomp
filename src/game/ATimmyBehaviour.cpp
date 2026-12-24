@@ -37,15 +37,15 @@ TBOOL ATimmyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk10;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fTimmyWeapon0;
         return TTRUE;
     case 2:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk18;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fTimmyWeapon2;
         return TTRUE;
     case 3:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk14;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fTimmyWeapon3;
         return TTRUE;
     default:
         return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);

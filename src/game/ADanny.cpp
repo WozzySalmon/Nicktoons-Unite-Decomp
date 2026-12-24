@@ -148,7 +148,7 @@ ADanny::ADanny()
     , m_pMissileEffect(TNULL)
     , m_iUnk588(1)
 {
-    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk04;
+    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pHealth->m_iDanny;
     m_iHealth = m_iMaxHealth;
     CreateBaseComponents();
     CreateInputComponent();
@@ -1089,7 +1089,7 @@ TINT ADanny::GetTouchAttack(TINT a_iMode)
 
 TFLOAT ADanny::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fDannyEffectHeight;
+    return AGameplayData::ms_pSingleton->m_pEffects->m_fDannyEffectHeight;
 }
 
 void ADanny::OnKilledEnemy() {}
@@ -1202,7 +1202,7 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
 TFLOAT ADanny::GetFollowerSize()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk138;
+    return AGameplayData::ms_pSingleton->m_pEffects->m_fDannyFollowerSize;
 }
 
 TFLOAT ADanny::GetEyeHeight() { return 1.0f; }

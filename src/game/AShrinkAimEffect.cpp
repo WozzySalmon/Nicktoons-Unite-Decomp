@@ -72,7 +72,7 @@ void AShrinkAimEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2
             m_aoModels[i][j]->m_iFlags |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
-            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98));
+            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkRange));
         }
     }
 }

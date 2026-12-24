@@ -84,7 +84,7 @@ void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
             m_aoModels[i][j]->m_iFlags |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
-            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98));
+            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkRange));
         }
     }
     m_pOwner = TNULL;

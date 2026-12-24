@@ -88,17 +88,17 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                     TVector4 vReflected = vNormal;
                     vReflected *= fDot + fDot;
                     vDirection -= vReflected;
-                    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk20 * 0.6f);
+                    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed * 0.6f);
                     vDirection.y = -4.0f;
                     ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
-                        AGameplayData::ms_pSingleton->m_pUnk20->m_fGearAttackTime * 0.5f, -15.0f);
+                        AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime * 0.5f, -15.0f);
                     Rumble(1, 2, 2);
                 }
                 else if (m_fUnk18 <= 0.0f) {
                     ((ANTWorldEntity *)m_pEntity)->SetState(0x88, -1.0f);
                     TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->GetFacing();
                     StartDash(vDirection, TTRUE);
-                    m_fUnk18 = AGameplayData::ms_pSingleton->m_pUnk20->m_fGearAttackTime;
+                    m_fUnk18 = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
                 }
             }
         }
@@ -125,7 +125,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
         }
         else {
             TryDashAtTarget();
-            m_fUnk28 = 1.0f / AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk20;
+            m_fUnk28 = 1.0f / AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed;
         }
         UpdateDashDust(a_fDeltaTime);
     }
@@ -134,18 +134,18 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
 void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     m_bUnk1C = TTRUE;
-    m_fUnk20 = AGameplayData::ms_pSingleton->m_pUnk20->m_fGearAttackTime;
+    m_fUnk20 = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
     TVector4 vDirection = a_rDirection;
-    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk20);
+    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed);
     StopCharge();
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
-        AGameplayData::ms_pSingleton->m_pUnk20->m_fGearAttackTime, -15.0f);
-    ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk20;
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk40);
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pUnk20->m_fGearTraction);
+        AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime, -15.0f);
+    ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed;
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearMaxSpeed);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearTraction);
 
     if (a_bUnk == 1) {
-        APlayerData *pData = AGameplayData::ms_pSingleton->m_pUnk20;
+        AGeneralTuning *pData = AGameplayData::ms_pSingleton->m_pGeneral;
         m_fEnergyOwed += pData->m_fGearAttackTime * (TFLOAT)AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
         if (m_fEnergyOwed >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)m_fEnergyOwed);
@@ -162,7 +162,7 @@ void AWeaponQuarterBackGear::StartRun()
 {
     m_bUnk14 = TTRUE;
     if (m_fUnk18 == 0.0f)
-        m_fUnk18 = AGameplayData::ms_pSingleton->m_pUnk20->m_fGearAttackTime;
+        m_fUnk18 = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
 }
 
 void AWeaponQuarterBackGear::ResetGear()
@@ -178,7 +178,7 @@ void AWeaponQuarterBackGear::ResetGear()
 void AWeaponQuarterBackGear::StopRun()
 {
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->StopImmediate();
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pUnk30->m_fUnk04);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGround->m_fGroundTraction);
     ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = m_fSavedSpeed;
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetFaceVelocity(1);
     m_bUnk14 = TFALSE;
@@ -189,7 +189,7 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
 {
     ANTWorldEntity *pTarget = ((APlayerEntity *)m_pEntity)->FindTarget(1, 0);
     if (pTarget != TNULL) {
-        TFLOAT fLimit = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk1C;
+        TFLOAT fLimit = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearTargetLimit;
         TVector4 vDirection = pTarget->m_vTranslation - ((APlayerEntity *)m_pEntity)->m_vTranslation;
         vDirection.NormaliseXZ();
         TVector4 vForward = ((APlayerEntity *)m_pEntity)->GetFacing();

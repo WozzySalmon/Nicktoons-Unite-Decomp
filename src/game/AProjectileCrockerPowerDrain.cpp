@@ -45,8 +45,8 @@ TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
     : AProjectile(0x1D), m_iState(0), m_pOwner(TNULL), m_pHitPlayer(TNULL), m_pHitEffect(TNULL), m_pTrail(TNULL),
       m_pGlow(TNULL), m_iStarBone(-1), m_fTime(0.0f),
-      m_oBurst(lbl_80196EDC, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04,
-               AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
+      m_oBurst(lbl_80196EDC, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
+               AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aRings[i] = TNULL;

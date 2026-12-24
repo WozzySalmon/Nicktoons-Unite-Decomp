@@ -23,12 +23,12 @@ TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
 APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUnk110)
     : APickup2(a_iUnk160, a_rName, 0, a_fUnk110)
     , m_pRibbon(TNULL)
-    , m_iUnk184(0)
+    , m_iBlinking(0)
     , m_iUnk188(1)
-    , m_fUnk18C(3.0f)
-    , m_fUnk190(0.0f)
+    , m_fBlinkTime(3.0f)
+    , m_fBlinkTimeLeft(0.0f)
     , m_fUnk194(0.0f)
-    , m_iBouncesLeft(5)
+    , m_iBlinksLeft(5)
 {
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.5f);
 }
@@ -36,12 +36,12 @@ APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUn
 void APickupSolid::Activate()
 {
     m_pRibbon = TNULL;
-    m_iUnk184 = 0;
+    m_iBlinking = 0;
     m_iUnk188 = 1;
-    m_fUnk18C = 3.0f;
-    m_fUnk190 = 0.0f;
+    m_fBlinkTime = 3.0f;
+    m_fBlinkTimeLeft = 0.0f;
     m_fUnk194 = 0.0f;
-    m_iBouncesLeft = 5;
+    m_iBlinksLeft = 5;
     if (m_oStaticMesh.Unk2C())
         m_oStaticMesh.m_fOpacity = 1.0f;
     APickup2::Activate();
@@ -59,9 +59,9 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
         SetMatrix(oTransform);
         APickup2::Tick(a_fDeltaTime);
     }
-    if (m_iUnk184 == 1) {
-        m_fUnk190 -= a_fDeltaTime;
-        if (m_fUnk190 <= 0.0f) {
+    if (m_iBlinking == 1) {
+        m_fBlinkTimeLeft -= a_fDeltaTime;
+        if (m_fBlinkTimeLeft <= 0.0f) {
             switch (m_iPickupState) {
             case 0:
                 m_iPickupState = 3;
@@ -94,19 +94,19 @@ void APickupSolid::EndTrail()
 
 void APickupSolid::StartBlink()
 {
-    TUnk8019599CEntry *pUnk2C = AGameplayData::ms_pSingleton->m_pUnk2C;
+    APickupTuning *pUnk2C = AGameplayData::ms_pSingleton->m_pPickups;
     TINT iUnk184 = 1;
-    m_iUnk184 = iUnk184;
-    TFLOAT fUnk08 = pUnk2C->m_fTimmyHealth;
-    m_fUnk18C = fUnk08;
-    m_fUnk190 = fUnk08;
-    m_iBouncesLeft = pUnk2C->m_iUnk0C;
+    m_iBlinking = iUnk184;
+    TFLOAT fUnk08 = pUnk2C->m_fBlinkTime;
+    m_fBlinkTime = fUnk08;
+    m_fBlinkTimeLeft = fUnk08;
+    m_iBlinksLeft = pUnk2C->m_iNumBlinks;
     m_fUnk194 = 0.1f;
 }
 
 void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
 {
-    if (m_iBouncesLeft > 0) {
+    if (m_iBlinksLeft > 0) {
         m_fUnk194 -= a_fDeltaTime;
         if (m_iUnk188 != 0) {
             if (m_oStaticMesh.Unk2C())
@@ -121,7 +121,7 @@ void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
             if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 1;
                 m_fUnk194 = 0.1f;
-                m_iBouncesLeft--;
+                m_iBlinksLeft--;
             }
         }
     } else {
@@ -155,7 +155,7 @@ void APickupSolid::CreateTrail()
     pEffect->Unk7F22A928(0x64);
     pEffect->Unk7F22B778(1, TTRUE);
     AGameplayData *pSingleton = AGameplayData::ms_pSingleton;
-    pEffect->m_fUnk60 = 1.0f / pSingleton->m_pUnk34->m_fUnk18C;
+    pEffect->m_fUnk60 = 1.0f / pSingleton->m_pEffects->m_fPickupRibbonTime;
     UpdateRadius();
     TFLOAT fRadius = m_fEntityRadius * 1.6f;
         pEffect->m_fUnk64 = fRadius * 0.5f;

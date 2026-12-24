@@ -1175,7 +1175,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 
     if (IsDead()) {
         if (m_iUnk508 == 0) {
-            m_fUnk504 = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk5C;
+            m_fUnk504 = AGameplayData::ms_pSingleton->m_pGeneral->m_fUnk5C;
             m_iUnk508 = 1;
         } else if (m_fUnk504 > 0.0f) {
             m_fUnk504 -= a_fDeltaTime;
@@ -1210,7 +1210,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             m_fUnk3E8 += a_fDeltaTime;
             if (m_fUnk384 > 1.2f)
                 SetChargeRumble(1);
-            if (AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkB4 + 1.2f < m_fUnk3E8)
+            if (AGameplayData::ms_pSingleton->m_pGeneral->m_fUnkB4 + 1.2f < m_fUnk3E8)
                 SetChargeRumble(0);
         }
     } else {
@@ -1241,7 +1241,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     TBOOL bUnk294 = m_iPendingLife != 0;
     if (!bUnk294 && !IsDead()) {
         if (m_iHealth < m_iMaxHealth * AHudData::ms_pSingleton->m_pBars->m_fLowEnergy) {
-            if (m_fUnk3E0 < AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkB0) {
+            if (m_fUnk3E0 < AGameplayData::ms_pSingleton->m_pGeneral->m_fLowEnergyTime) {
                 m_fUnk3E0 += a_fDeltaTime;
             } else {
                 m_fUnk3E0 = 0.0f;
@@ -1368,7 +1368,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             OnIdleAnimation();
         m_fUnk3C4 = GetIdleDelay();
     }
-    if (m_fTimeSinceAttack > AGameplayData::ms_pSingleton->m_pUnk20->m_fStarSpin)
+    if (m_fTimeSinceAttack > AGameplayData::ms_pSingleton->m_pGeneral->m_fAttackMemory)
         SetCallingForHelp(1);
     if (m_iUnk40C != 0)
         UpdatePodUse();
@@ -1725,20 +1725,20 @@ void APlayerEntity::UpdatePendingEnergy(TFLOAT a_fDeltaTime)
         m_fUnk2F0 += 0.01f;
         TINT iPending = m_iUnk2F4;
         if (iPending > 0) {
-            if (iPending < AGameplayData::ms_pSingleton->m_pUnk0C->m_iUnk20) {
+            if (iPending < AGameplayData::ms_pSingleton->m_pHud->m_iEnergyStep) {
                 m_iEnergy += iPending;
                 m_iUnk2F4 = 0;
             } else {
-                m_iEnergy += AGameplayData::ms_pSingleton->m_pUnk0C->m_iUnk20;
-                m_iUnk2F4 = iPending - AGameplayData::ms_pSingleton->m_pUnk0C->m_iUnk20;
+                m_iEnergy += AGameplayData::ms_pSingleton->m_pHud->m_iEnergyStep;
+                m_iUnk2F4 = iPending - AGameplayData::ms_pSingleton->m_pHud->m_iEnergyStep;
             }
         } else if (iPending < 0) {
-            if (iPending > -AGameplayData::ms_pSingleton->m_pUnk0C->m_iUnk20) {
+            if (iPending > -AGameplayData::ms_pSingleton->m_pHud->m_iEnergyStep) {
                 m_iEnergy += iPending;
                 m_iUnk2F4 = 0;
             } else {
-                m_iEnergy -= AGameplayData::ms_pSingleton->m_pUnk0C->m_iUnk20;
-                m_iUnk2F4 = iPending + AGameplayData::ms_pSingleton->m_pUnk0C->m_iUnk20;
+                m_iEnergy -= AGameplayData::ms_pSingleton->m_pHud->m_iEnergyStep;
+                m_iUnk2F4 = iPending + AGameplayData::ms_pSingleton->m_pHud->m_iEnergyStep;
             }
         }
     }
@@ -2139,7 +2139,7 @@ inline TBOOL AEnemyInRangeCallback::Accept(ANTWorldEntity *a_pEntity)
     TFLOAT fZ = m_pPlayer->m_vTranslation.z - a_pEntity->m_vTranslation.z;
     TFLOAT fX = m_pPlayer->m_vTranslation.x - a_pEntity->m_vTranslation.x;
     TFLOAT fDistance = Unk7F312088(fX * fX + fZ * fZ) - a_pEntity->m_fEntityRadius;
-    if (AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98 < fDistance || m_pPlayer == a_pEntity) {
+    if (AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkRange < fDistance || m_pPlayer == a_pEntity) {
         return 0;
     }
     TClass *pEnemy = &AEnemy::ms_oClass;
@@ -2212,7 +2212,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
             }
         }
         if (m_iWeapon == 0 && m_iPlayerIndex == 1) {
-            fRadius = AGameplayData::ms_pSingleton->m_pUnk48->m_fEscortDistance;
+            fRadius = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fTimmyTarget;
         }
         TUnk7F0A7B3C oSecond(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
@@ -2246,9 +2246,9 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
     }
     if (a_iKind == 7) {
         AEnemyInRangeCallback oCallback(this);
-        TUnk8019599CEntry *pTuning = AGameplayData::ms_pSingleton->m_pWeapons;
+        AWeaponTuning *pTuning = AGameplayData::ms_pSingleton->m_pWeapons;
         iFlag = 1;
-        fRadius = pTuning->m_fUnk98 + pTuning->m_fUnk9C;
+        fRadius = pTuning->m_fShrinkRange + pTuning->m_fShrinkRangeExtra;
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 8) {
@@ -2666,7 +2666,7 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
 {
     if (m_pPlayerDizzyStars->m_iShown == 1)
         m_pPlayerDizzyStars->Stop();
-    TINT iHealth = m_iMaxHealth * AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk68;
+    TINT iHealth = m_iMaxHealth * AGameplayData::ms_pSingleton->m_pGeneral->m_fRespawnHealth;
     AddLife(iHealth - (m_iHealth + m_iPendingLife));
     AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
     AWorldStateView::ms_pSingleton->ShowHUD();
@@ -2697,14 +2697,14 @@ void APlayerEntity::DropTokens(ANTWorldEntity *a_pSender)
     if (a_pSender == TNULL)
         return;
     TINT iTokens = ATokenManager::ms_pSingleton->GetTokens(static_cast<APlayerEntity *>(a_pSender)->m_iCharacterId);
-    TUnk8019599CEntry *pTokens = AGameplayData::ms_pSingleton->m_pUnk2C;
+    APickupTuning *pTokens = AGameplayData::ms_pSingleton->m_pPickups;
     TINT iMin;
-    TINT iMax = (TINT)pTokens->m_pUnk14;
+    TINT iMax = (TINT)pTokens->m_iMaxDroppedTokens;
     if (iTokens < iMax) {
         iMin = iTokens / 2;
         iMax = iTokens;
     } else {
-        iMin = pTokens->m_iUnk10;
+        iMin = pTokens->m_iMinDroppedTokens;
     }
     iTokens = GetRandomInt(iMin, iMax);
     ATokenManager::ms_pSingleton->RemoveTokens(static_cast<APlayerEntity *>(a_pSender)->m_iCharacterId, iTokens);
@@ -2947,13 +2947,13 @@ TFLOAT APlayerEntity::Unk7F0804E0()
 {
     switch (m_iPlayerIndex) {
     case 3:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk04;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fDanny1;
     case 0:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk00;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fJimmy1;
     case 1:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk08;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fTimmy1;
     case 2:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fEscortDistance;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fBob1;
     }
     return 0.001f;
 }
@@ -2963,13 +2963,13 @@ TFLOAT APlayerEntity::Unk7F0804EC()
 {
     switch (m_iPlayerIndex) {
     case 3:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk14;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fDanny2;
     case 0:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk10;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fJimmy2;
     case 1:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk18;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fTimmy2;
     case 2:
-        return AGameplayData::ms_pSingleton->m_pUnk28->m_fUnk1C;
+        return AGameplayData::ms_pSingleton->m_pPerCharacter->m_fBob2;
     }
     return 0.001f;
 }
@@ -3023,14 +3023,14 @@ void APlayerEntity::OnJumpButton(TINT a_iUnk)
 // Slot 179.
 TBOOL APlayerEntity::ShouldPlayIdleAnimation()
 {
-    return ARandom::ms_pSingleton->m_oRandom.GetInt(AGameplayData::ms_pSingleton->m_pUnk38->m_iUnk00) == 1;
+    return ARandom::ms_pSingleton->m_oRandom.GetInt(AGameplayData::ms_pSingleton->m_pIdle->m_iOneIn) == 1;
 }
 
 // Slot 180.
 TFLOAT APlayerEntity::GetIdleDelay()
 {
-    TUnk8019599CObject38 *pRange = AGameplayData::ms_pSingleton->m_pUnk38;
-    return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pRange->m_fUnk04, pRange->m_fUnk08);
+    AIdleTuning *pRange = AGameplayData::ms_pSingleton->m_pIdle;
+    return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pRange->m_fMinDelay, pRange->m_fMaxDelay);
 }
 
 // Slot 181.
@@ -3744,7 +3744,7 @@ void APlayerEntity::Shrink(TINT a_iUnk)
     }
     if (m_pShield != TNULL && m_pShield->IsUp() == 1)
         return;
-    m_fUnk230 = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk80;
+    m_fUnk230 = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkTime;
     SetScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkScale);
     m_iUnk52C = a_iUnk;
     AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 0, 2, 4, 0);

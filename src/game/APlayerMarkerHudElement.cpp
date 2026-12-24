@@ -49,9 +49,9 @@ TBOOL APlayerMarkerHudElement::OnAttach()
     m_pElement28->SetAttachment(0, 4);
     m_pElement28->m_uiVisibilityMask = 1;
     m_pElement28->SetFlag(1, TFALSE);
-    m_pElement28->m_oText.m_uiColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk30,
-                                                         AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk34,
-                                                         AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk38, 1.0f);
+    m_pElement28->m_oText.m_uiColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
+                                                         AGameplayData::ms_pSingleton->GetHud()->m_fMarkerGreen,
+                                                         AGameplayData::ms_pSingleton->GetHud()->m_fMarkerBlue, 1.0f);
     SetMarkerText((const TWCHAR *)L"");
     m_pElement44 = new AGUIPicture();
     m_pElement48 = new AGUIPicture();
@@ -122,7 +122,7 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
         fValue = (TINT)(TUINT8)m_pElement44->m_iUnk94;
     else
         return;
-    fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk2C;
+    fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetHud()->m_fMarkerFadeSpeed;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (m_iUnk30 == 1)
         Unk7F209E5C(&m_pElement28->m_oText, fValue);
@@ -179,14 +179,14 @@ void APlayerMarkerHudElement::Update(TFLOAT a_fDeltaTime)
         TVector4 vFlat(vDir.x, 0.0f, vDir.z, 1.0f);
         TFLOAT fAngle = vDir.GetAngleBetweenVector(vFlat);
         TFLOAT fScale = TMath::Abs(fAngle * (180.0f / lbl_801984C8)) * 0.011111111f + 1.0f;
-        TFLOAT fX = AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk10 * fScale;
+        TFLOAT fX = AGameplayData::ms_pSingleton->GetHud()->m_fMarkerOffset * fScale;
         if (m_iUnk34 == 1)
-            fX = AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
+            fX = AGameplayData::ms_pSingleton->GetHud()->m_fMarkerOffset2 * fScale;
         TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraDistance();
-        TMath::Clip(fPlayer, ((APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C())->m_fUnk08,
-                    ((APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C())->m_fEscortDistance);
-        APlayerData *pInner = (APlayerData *)AGameplayData::ms_pSingleton->GetUnk0C();
-        m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fEscortDistance) + pInner->m_fUnk18 + fX) * 0.5f;
+        TMath::Clip(fPlayer, AGameplayData::ms_pSingleton->GetHud()->m_fMarkerMinDistance,
+                    AGameplayData::ms_pSingleton->GetHud()->m_fMarkerMaxDistance);
+        AHudTuning *pInner = (AHudTuning *)AGameplayData::ms_pSingleton->GetHud();
+        m_fUnk20 = ((pInner->m_fMarkerFar - pInner->m_fMarkerNear) * (fPlayer / pInner->m_fMarkerMaxDistance) + pInner->m_fMarkerNear + fX) * 0.5f;
         if (m_iUnk30 == 1) {
             SetTextX((TINT)GetHeadScreenPosition().x);
             SetTextY((TINT)GetHeadScreenPosition().y);
@@ -221,7 +221,7 @@ void APlayerMarkerHudElement::FlashText()
 {
     ShowText(1);
     Unk7F209E5C(&m_pElement28->m_oText, 1.0f);
-    StartFadeOut(1, AGameplayData::ms_pSingleton->m_pUnk0C->m_fUnk00);
+    StartFadeOut(1, AGameplayData::ms_pSingleton->m_pHud->m_fMarkerFadeTime);
 }
 
 TFLOAT APlayerMarkerHudElement::UnkStripped(const TCHAR **a_ppTop, const TCHAR **a_ppBottom, TINT a_iValue)

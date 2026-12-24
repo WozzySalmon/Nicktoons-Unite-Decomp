@@ -107,7 +107,7 @@ ATimmy::ATimmy()
     , m_fUnk574(-1.0f)
     , m_iShownModel(0)
 {
-    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk08;
+    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pHealth->m_iTimmy;
     m_iHealth = m_iMaxHealth;
     CreateBaseComponents();
     CreateInputComponent();
@@ -288,7 +288,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             m_iUnk568 = bHandled;
             m_iComboStep = 1;
             bHandled = TTRUE;
-            m_fUnk570 = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk10;
+            m_fUnk570 = AGameplayData::ms_pSingleton->m_pWeapons->m_fStarComboTime;
         } else if (pFrame->m_strName == g_strComboEnd.m_oString) {
             bHandled = TTRUE;
         } else if (pFrame->m_strName == g_strSlamFireAnim.m_oString) {
@@ -825,7 +825,7 @@ TINT ATimmy::GetTouchAttack(TINT a_iState)
 
 TFLOAT ATimmy::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fTimmyEffectHeight;
+    return AGameplayData::ms_pSingleton->m_pEffects->m_fTimmyEffectHeight;
 }
 
 void ATimmy::UpdateScale(TFLOAT a_fDeltaTime)

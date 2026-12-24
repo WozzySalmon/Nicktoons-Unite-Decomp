@@ -73,7 +73,7 @@ AJackFenton::AJackFenton()
     pChar->m_fSpeed = 1.0f;
     pChar->m_fMoveSpeed = 1.0f;
 
-    void *pGlobal = AGameplayData::ms_pSingleton->m_pUnk00->m_pUnk14;
+    void *pGlobal = AGameplayData::ms_pSingleton->m_pHealth->m_pJackFenton;
     pChar->m_iMaxHealth = (TINT)pGlobal;
     m_iHealth = (TINT)pGlobal;
 

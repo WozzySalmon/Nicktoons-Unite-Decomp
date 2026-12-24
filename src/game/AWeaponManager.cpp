@@ -368,7 +368,7 @@ TINT AWeaponManager::GetEnergyCost(TINT a_iWeapon, TINT a_iFlag)
     TINT iValue = GetLevel(GetWeaponOwner(a_iWeapon), a_iWeapon);
     TINT iResult = GetSlot(GetWeaponOwner(a_iWeapon), a_iWeapon);
     TINT iGroup = GetWeaponOwner(a_iWeapon);
-    TINT *pTable = AGameplayData::ms_pSingleton->m_piUnk1C;
+    TINT *pTable = AGameplayData::ms_pSingleton->m_piEnergyCosts;
     TINT iIndex = 8;
     switch (iValue) {
     case 0:

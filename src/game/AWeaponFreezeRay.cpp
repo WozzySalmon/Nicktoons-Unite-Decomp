@@ -34,7 +34,7 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_pSnowflake->SetVisible(0);
     m_pSnowflake->SetBlendModeAlpha();
     m_pSnowflake->m_iFlags = (TUINT8)(m_pSnowflake->m_iFlags | 0x10);
-    SetModelUnk20(m_pSnowflake, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88);
+    SetModelUnk20(m_pSnowflake, AGameplayData::ms_pSingleton->m_pEffects->m_fSnowflakeScale);
     m_pGlowModel = lbl_801958A0->CreateInstance(TString8("fx_glowwhite", 0));
     m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
     m_pGlowModel->SetVisible(0);
@@ -42,8 +42,8 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_pGlowModel->m_iFlags = (TUINT8)(m_pGlowModel->m_iFlags | 0x10);
     m_pGlowModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     {
-        APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-        m_pGlowModel->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
+        AEffectTuning *pInner = AGameplayData::ms_pSingleton->m_pEffects;
+        m_pGlowModel->m_vScale = TVector4(pInner->m_fFreezeGlowWidth, pInner->m_fFreezeGlowLength, pInner->m_fFreezeGlowWidth, 1.0f);
     }
 }
 
@@ -101,20 +101,20 @@ void AWeaponFreezeRay::UpdateAttachments()
     m_pGlowModel->UpdateBillboard();
     TMatrix44 oModelMatrix;
     m_pGlowModel->GetMatrix(oModelMatrix);
-    m_pSnowflake->SetPosition(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk90));
+    m_pSnowflake->SetPosition(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeGlowLength));
     m_pSnowflake->UpdateBillboard();
 }
 
 void AWeaponFreezeRay::Update(TFLOAT a_fDeltaTime)
 {
-    m_pSnowflake->AddTurn(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk84 * a_fDeltaTime);
+    m_pSnowflake->AddTurn(AGameplayData::ms_pSingleton->m_pEffects->m_fSnowflakeTurnSpeed * a_fDeltaTime);
 }
 
 void AWeaponFreezeRay::SetChargeScale(TFLOAT a_fValue)
 {
-    APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-    m_pGlowModel->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
-    TFLOAT fValue = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88 * a_fValue;
+    AEffectTuning *pInner = AGameplayData::ms_pSingleton->m_pEffects;
+    m_pGlowModel->m_vScale = TVector4(pInner->m_fFreezeGlowWidth, pInner->m_fFreezeGlowLength, pInner->m_fFreezeGlowWidth, 1.0f) * a_fValue;
+    TFLOAT fValue = AGameplayData::ms_pSingleton->m_pEffects->m_fSnowflakeScale * a_fValue;
     m_pSnowflake->m_vScale.Set(fValue, fValue, fValue, 1.0f);
     m_pAnimatable->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
@@ -135,10 +135,10 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         vDirection.NormaliseXZ();
         TMatrix44 oDirectionMatrix;
         oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
-        oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
+        oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pEffects->m_fFreezePitch * 0.017453294f);
         oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
         TVector4 vFireDirection = vDirection * (fDamage * 0.5f);
-        TVector4 vExtra = vDirection * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk7C;
+        TVector4 vExtra = vDirection * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeSpeed;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 1.0f;
         TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
@@ -149,7 +149,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         }
     }
     else {
-        TVector4 vDirection = a_rVec * (fDamage * 0.5f + AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk78);
+        TVector4 vDirection = a_rVec * (fDamage * 0.5f + AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed);
         vDirection.w = 1.0f;
         TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)

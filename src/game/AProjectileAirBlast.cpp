@@ -93,9 +93,9 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
     TFLOAT fTime = m_pAnimatable->PlayAnimation(lbl_80196E60)->GetDuration();
     m_fTimeLeft = m_fDuration = fTime;
     if (m_iFollowsTarget != 0) {
-        m_fConeScale = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk34;
+        m_fConeScale = AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastConeScale;
         TVector4 vDirection = a_rcTransform.AsBasisVector4(BASISVECTOR_FORWARD) *
-                              -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk38;
+                              -AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastConeOffset;
         m_vVelocity = vDirection;
     } else {
         m_fConeScale = 1.0f;
@@ -130,8 +130,8 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fRemaining = m_fDuration - (m_iFollowsTarget != 0 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk30
-                                                  : AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk2C);
+    TFLOAT fRemaining = m_fDuration - (m_iFollowsTarget != 0 ? AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastTime3
+                                                  : AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastTime2);
     TFLOAT fOld = m_fTimeLeft;
     m_fTimeLeft -= a_fDeltaTime;
     // The blast fires once, in the frame its timer passes fRemaining.
@@ -147,7 +147,7 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196E30, vStart, vDirection, TTRUE);
     }
 
-    TFLOAT fDuration = m_fDuration - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk28;
+    TFLOAT fDuration = m_fDuration - AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastTime1;
     if (fDuration >= m_fTimeLeft) {
         TFLOAT fRatio = m_fTimeLeft / fDuration;
         m_pAnimatable->GetModelRef()->SetOpacity(fRatio);

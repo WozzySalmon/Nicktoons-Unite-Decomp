@@ -46,14 +46,14 @@ void AWeaponRemedy::InitialiseClass() {}
 void AWeaponRemedy::DeinitialiseClass() {}
 
 AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
-    : m_oGroundParticle(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk114, TVector4(0.812f, 0.996f, 0.004f, 1.0f), 0.0f)
+    : m_oGroundParticle(AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGroundSize, TVector4(0.812f, 0.996f, 0.004f, 1.0f), 0.0f)
     , m_pEffect1(TNULL)
     , m_pEffect2(TNULL)
     , m_pEmitter(TNULL)
     , m_pGlowModel(TNULL)
     , m_oUnk90(
-          AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk130,
-          AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk134,
+          AGameplayData::ms_pSingleton->m_pEffects->m_fRemedySwing,
+          AGameplayData::ms_pSingleton->m_pEffects->m_fRemedySwingPull,
           30.0f)
     , m_pAnimatable(TNULL)
     , m_pAnimation(TNULL)
@@ -93,9 +93,9 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 
     m_pGlowModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
-    m_pGlowModel->SetScale(TVector4(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118,
-                                  AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk11C,
-                                  AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f));
+    m_pGlowModel->SetScale(TVector4(AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGlowWidth,
+                                  AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGlowHeight,
+                                  AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGlowWidth, 1.0f));
 
     SetRemedyVisible(0);
     CreateAnimations();
@@ -121,7 +121,7 @@ void AWeaponRemedy::OnOpened()
     if (m_iRemedyState == 2) {
         m_iRemedyState = 1;
         m_fUnkC8 = 0.0f;
-        m_fUnkCC = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk124;
+        m_fUnkCC = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
     }
 }
 
@@ -184,8 +184,8 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             AOscillatingValue *pGlow = &m_oUnk90;
             pGlow->Update(a_fDeltaTime);
 
-            TFLOAT f118 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118;
-            TFLOAT f11C = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk11C;
+            TFLOAT f118 = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGlowWidth;
+            TFLOAT f11C = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGlowHeight;
             TFLOAT fScale = (pGlow->m_fValue + 1.0f) * f118;
             TVector4 vScale;
             vScale.x = fScale;
@@ -220,13 +220,13 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                         APowerupEffectManager::ms_pSingleton->StartEffect(5, pPlayer);
                         switch (iLevel) {
                         case 0:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk6C * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife1 * m_fUnkC4));
                             break;
                         case 1:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk70 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife2 * m_fUnkC4));
                             break;
                         case 2:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk74 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife3 * m_fUnkC4));
                             break;
                         }
                     }
@@ -242,19 +242,19 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 // type and name are guesses.
                 TMatrix44 mUnused;
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-                m_fUnkC8 = pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk100,
-                                                   AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk104);
-                TFLOAT fRangeX = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk128;
-                TFLOAT fRangeZ = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk12C;
+                m_fUnkC8 = pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMinTime,
+                                                   AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMaxTime);
+                TFLOAT fRangeX = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyRangeX;
+                TFLOAT fRangeZ = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyRangeZ;
                 TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
                 TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ);
                 TVector4 vStart(fX, 0.0f, fZ, 1.0f);
                 TMatrix44::TransformVector(vStart, oMat, vStart);
 
                 TVector4 vVelocity = TVector4::VEC_NEGY;
-                vVelocity *= pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk10C,
-                                                     AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk110);
-                TFLOAT fSpread = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk108;
+                vVelocity *= pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMinSpeed,
+                                                     AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMaxSpeed);
+                TFLOAT fSpread = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedySpread;
                 vVelocity.RotateX(pRandom->GetFloatMinMax(-fSpread, fSpread));
                 TFLOAT fTwoPi = lbl_801984D0;
                 vVelocity.RotateY(fTwoPi * pRandom->GetFloat());
@@ -285,7 +285,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             }
             if (m_pEffect2 != TNULL) {
                 TVector4 vEffect = oMat.GetTranslation();
-                vEffect.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk120;
+                vEffect.y += AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyEffectHeight;
                 m_pEffect2->SetPosition(vEffect);
             }
             break;
@@ -301,7 +301,7 @@ void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
     m_iUnkC0 = a_iUnk;
     if (a_iUnk == 1) {
         m_pAnimatable->PlayAnimation(lbl_80196E58);
-        m_fUnkC4 = -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk124;
+        m_fUnkC4 = -AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
         return;
     }
     SetRemedyVisible(0);

@@ -46,15 +46,15 @@ TBOOL ADannyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
     switch (pOwner->m_iWeapon) {
     case 0:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk1C;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fDannyWeapon0;
         return TTRUE;
     case 2:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk24;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fDannyWeapon2;
         return TTRUE;
     case 3:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk20;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fDannyWeapon3;
         return TTRUE;
     default:
         return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);

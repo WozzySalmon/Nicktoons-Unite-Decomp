@@ -102,10 +102,10 @@ AGndMotorComponent::AGndMotorComponent()
       m_bSkidding(TTRUE), m_iJumpDisabled(0), m_fMovingTime(0.0f), m_vSmoothedFacing(TVector4::VEC_ZERO), m_fLastMoveTime(0.0f),
       m_iLastMoveType(0), m_iUnk168(0), m_iUnk180(0)
 {
-    APlayerData *pData = AGameplayData::ms_pSingleton->m_pUnk30;
-    m_fGroundFriction = pData->m_fUnk00;
-    m_fGroundTraction = pData->m_fUnk04;
-    m_fAirFriction = pData->m_fUnk08;
+    AGroundTuning *pData = AGameplayData::ms_pSingleton->m_pGround;
+    m_fGroundFriction = pData->m_fGroundFriction;
+    m_fGroundTraction = pData->m_fGroundTraction;
+    m_fAirFriction = pData->m_fAirFriction;
 }
 
 AGndMotorComponent::~AGndMotorComponent()

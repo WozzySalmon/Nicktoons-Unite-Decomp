@@ -391,7 +391,7 @@ void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
 void ANTWorldEntity::GetIceCubeSize(TVector4 &a_rOut)
 {
     TVector4 v = *GetHalfSize() * 2.0f;
-    TFLOAT fScale = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk10;
+    TFLOAT fScale = AGameplayData::ms_pSingleton->m_pEffects->m_fIceCubeScale;
     a_rOut.Set(fScale * v.x, fScale * v.z, v.y, 1.0f);
 }
 

@@ -143,7 +143,7 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x0F:
-        if (m_pManager->m_fTaskTime >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94)
+        if (m_pManager->m_fTaskTime >= AGameplayData::ms_pSingleton->m_pGeneral->m_fLuredTime)
             OnTaskFinished(0x0F, TFALSE);
         break;
     case 0x43:

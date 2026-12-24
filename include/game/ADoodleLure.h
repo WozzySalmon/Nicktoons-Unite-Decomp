@@ -11,7 +11,7 @@ class ANTWorldEntity;
 class AProjectileDoodleBob;
 class TUnk7F021524;
 class ANamedAnimation;
-class APlayerData;
+class AGeneralTuning;
 class ADoodleTargetList;
 class TUnk7F12AAF4;
 class TUnk7F12AAE0;
@@ -30,7 +30,7 @@ public:
     ANamedAnimation *m_pUnk10;   // 0x10
     TUINT8 m_aUnk14[0xC];     // 0x14..0x1F
     TMatrix44 m_oMatrix20 __attribute__((aligned(16))); // 0x20..0x5F (the original's matrix is 16-aligned, so the class is 0x90 bytes); its translation row is at 0x50
-    APlayerData *m_pData; // 0x60: the level settings
+    AGeneralTuning *m_pData; // 0x60: the level settings
     TFLOAT m_fTimeLeft;          // 0x64: time left before the enemies are gathered
     TFLOAT m_fGatherTime;          // 0x68: time since the last gathering
     TINT m_iUnk6C;            // 0x6C

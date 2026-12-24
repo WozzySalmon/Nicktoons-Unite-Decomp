@@ -69,10 +69,10 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         TVector4 vStart = vPosition.GetTranslation();
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.Set(a_rDirection.AsVector3());
-        vVelocity.y = -AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk1C;
+        vVelocity.y = -AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleThrowDrop;
         vVelocity.Normalise();
-        TFLOAT fLow = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk20;
-        TFLOAT fHigh = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk24;
+        TFLOAT fLow = AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleThrowMin;
+        TFLOAT fHigh = AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleThrowMax;
         vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh));
         if (m_pPlane)
             m_pPlane->RequestEnd();

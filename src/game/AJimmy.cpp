@@ -132,7 +132,7 @@ AJimmy::AJimmy()
     , m_iUnk560(0)
     , m_fShrinkGunTime(0.0f)
 {
-    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk00;
+    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pHealth->m_iJimmy;
     m_iHealth = m_iMaxHealth;
     CreateBaseComponents();
     CreateInputComponent();
@@ -1204,7 +1204,7 @@ void AJimmy::OnKilledEnemy()
 
 TFLOAT AJimmy::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fJimmyEffectHeight;
+    return AGameplayData::ms_pSingleton->m_pEffects->m_fJimmyEffectHeight;
 }
 
 void AJimmy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
@@ -1310,11 +1310,11 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
 void AJimmy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
     if (m_iWeapon == 2 && a_iUnk == 0x88 && m_pQuarterBackGear->m_bUnk14) {
-        APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk20;
-        TFLOAT fX = pInner->m_fUnk4C;
-        TFLOAT fY = pInner->m_fUnk50;
-        TFLOAT fZ = pInner->m_afVortexSpins[0];
-        TFLOAT fW = pInner->m_afVortexSpins[1];
+        AGeneralTuning *pInner = AGameplayData::ms_pSingleton->m_pGeneral;
+        TFLOAT fX = pInner->m_fGearTurnX;
+        TFLOAT fY = pInner->m_fGearTurnY;
+        TFLOAT fZ = pInner->m_afGearTurnZW[0];
+        TFLOAT fW = pInner->m_afGearTurnZW[1];
         static TJimmyColour s_oColour = { fX, fY, fZ, fW };
         a_rOut = *(const TVector4 *)&s_oColour;
         return;

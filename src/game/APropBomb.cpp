@@ -376,7 +376,7 @@ void APropBomb::HitEntitiesInFlight()
     if (m_vPropVelocity.MagnitudeSq() <= 0.01f)
         return;
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk60,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, AGameplayData::ms_pSingleton->m_pWeapons->m_fBombPlanktonRadius,
             &iCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;

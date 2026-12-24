@@ -435,8 +435,8 @@ TINT APlankton::KnockBack(TObject &a_rObject, TVector4 *a_pPosition)
     TVector4 vPush = vAway;
     vPush.y = 0.0f;
     vPush.Normalise();
-    vPush.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
-    m_oComponents.m_pMotor->Push(vPush, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+    vPush.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind1 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1);
+    m_oComponents.m_pMotor->Push(vPush, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1, -15.0f);
     m_oComponents.m_pMotor->SetSteeringEnabled(1);
     FindComponent<APlanktonSchedule>()->StartSchedule(0x8E);
     return 1;

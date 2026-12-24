@@ -112,7 +112,7 @@ void AProjectilePocketPoofer::OnLifeTimeEnd()
 void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fProgress > 1.0f ||
-        (m_fProgress = m_fProgress + a_fDeltaTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk74) > 1.0f) {
+        (m_fProgress = m_fProgress + a_fDeltaTime / AGameplayData::ms_pSingleton->m_pEffects->m_fPooferTime) > 1.0f) {
         Finish();
         return;
     }

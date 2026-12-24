@@ -63,7 +63,7 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     TMatrix44 oDirectionMatrix;
     oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     // 0.017453294f (pi/180) is the float at lbl_8008D1A0 in the original.
-    oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk68 * 0.017453294f);
+    oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pEffects->m_fFlarePitch * 0.017453294f);
     oDirectionMatrix.GetTranslation() = vPosition;
     oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
 

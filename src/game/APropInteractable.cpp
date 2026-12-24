@@ -518,7 +518,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i <= 3; i++) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
-                if (AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
+                if (AGameplayData::ms_pSingleton->m_pGeneral->m_fPlayerNearDistanceSq >=
                     TVector4::DistanceSqXZ(GetTranslation(), pPlayer->m_vTranslation)) {
                     bNear = TTRUE;
                     break;

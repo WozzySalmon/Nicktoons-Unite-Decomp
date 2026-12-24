@@ -70,11 +70,11 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL && pPlayer->IsPlayerControlled() == 1) {
-                APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk20;
+                AGeneralTuning *pInner = AGameplayData::ms_pSingleton->m_pGeneral;
                 TVector4 *pTranslation = &m_vTranslation;
                 TFLOAT fX = m_vTranslation.x - pPlayer->m_vTranslation.x;
                 TFLOAT fZ = pTranslation->z - pPlayer->m_vTranslation.z;
-                if (pInner->m_fUnkA8 >= fX * fX + fZ * fZ) {
+                if (pInner->m_fPlayerNearDistanceSq >= fX * fX + fZ * fZ) {
                     bNear = TTRUE;
                     break;
                 }

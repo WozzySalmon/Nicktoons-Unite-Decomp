@@ -17,7 +17,7 @@
 #include "game/ALinearPair.h"
 #include "game/ACameraController.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk8019599CObject4C.h"
+#include "game/AGameplayData.h"
 #include "game/AExplosionManager.h"
 #include "game/APlayerManager.h"
 #include "game/ARandom.h"
@@ -219,7 +219,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
             if (pPlayer && pPlayer->IsPlayerControlled() == 1) {
                 TFLOAT fDx = m_vTranslation.x - pPlayer->m_vTranslation.x;
                 TFLOAT fDz = GetTranslation().z - pPlayer->m_vTranslation.z;
-                if (AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA8 >= fDx * fDx + fDz * fDz) {
+                if (AGameplayData::ms_pSingleton->m_pGeneral->m_fPlayerNearDistanceSq >= fDx * fDx + fDz * fDz) {
                     bNear = TTRUE;
                     break;
                 }

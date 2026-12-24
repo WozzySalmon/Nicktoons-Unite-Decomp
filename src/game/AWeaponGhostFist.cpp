@@ -84,24 +84,24 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     TFLOAT fVec;
 
     if (iUnk58 == 0) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk0C * 0.01745329424738884f);
+        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle2 * 0.01745329424738884f);
         fAngle = s_fAngle;
-        fVec = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk08;
+        fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach2;
     }
     else if (iUnk58 == 1) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk04 * 0.01745329424738884f);
+        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle1 * 0.01745329424738884f);
         fAngle = s_fAngle;
-        fVec = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk00;
+        fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach1;
     }
     else if (iUnk58 == 2) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk14 * 0.01745329424738884f);
+        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle3 * 0.01745329424738884f);
         fAngle = s_fAngle;
-        fVec = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk10;
+        fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach3;
     }
     else if (iUnk58 == 3) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk1C * 0.01745329424738884f);
+        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle4 * 0.01745329424738884f);
         fAngle = s_fAngle;
-        fVec = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk18;
+        fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach4;
     }
     else {
         return;
@@ -118,7 +118,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     HitEntitiesInFront(a_rVec, fVec, iAnim, fAngle);
 
     m_pHit = (AProjectileGhostFist *)AProjectileManager::ms_pSingleton->Fire(
-        0xD, m_vec40, a_rVec * (fDamage + AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk13C));
+        0xD, m_vec40, a_rVec * (fDamage + AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistShotSpeed));
     if (m_pHit != 0) {
         m_pHit->SetUp(m_pEntity, m_iUnk50, m_iStrike);
         if (m_iStrike == 1)

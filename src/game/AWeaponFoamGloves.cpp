@@ -149,12 +149,12 @@ void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     // The aim limit: fn_7F312390 of the tuning angle (degrees to radians), worked out once.
     if (s_iFoamGlovesAimInitialised == 0) {
-        s_fFoamGlovesAimCache = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk3C * 0.017453294f);
+        s_fFoamGlovesAimCache = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGlovesAngle * 0.017453294f);
         s_iFoamGlovesAimInitialised = 1;
     }
     TINT iEquipped = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(7), 7);
     TINT iKind = iEquipped == 2 ? 0x25 : 0x24;
-    HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
+    HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pAiming->m_fGlovesReach, iKind, s_fFoamGlovesAimCache);
     ReleaseGloves();
     m_iUnk24 = 0;
 }
@@ -320,7 +320,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     TFLOAT fSpeed;
     if (pWeapons->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) == 2) {
         iType = 0x27;
-        fSpeed = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk7C;
+        fSpeed = AGameplayData::ms_pSingleton->m_pWeapons->m_fGloveEffectSpeed2;
     } else {
         iType = 0x26;
         fSpeed = AGameplayData::ms_pSingleton->m_pWeapons->m_fGloveEffectSpeed;

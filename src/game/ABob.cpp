@@ -181,7 +181,7 @@ ABob::ABob()
     , m_iUnk5AC(0)
     , m_iBobVibration(-1)
 {
-    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk0C;
+    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pHealth->m_iBob;
     m_iHealth = m_iMaxHealth;
     m_pBubbleWand = TNULL;
     CreateSoakedModel();
@@ -665,10 +665,10 @@ void ABob::Attack(TINT a_iUnk)
 
             const TFLOAT fDistance = 0.15f;
             TVector4 vDirection = GetAimDirection(this, m_vTranslation);
-            vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk40);
+            vDirection.Multiply(AGameplayData::ms_pSingleton->m_pAiming->m_fKarateLungeSpeed);
             TVector4 vTarget = GetCentre() + vDirection * fDistance;
             if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, GetGroundCheckRadius(), 2, 1.0f) == TTRUE) {
-                m_fMoveSpeed = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk40;
+                m_fMoveSpeed = AGameplayData::ms_pSingleton->m_pAiming->m_fKarateLungeSpeed;
                 m_oComponents.m_pMotor->Push(vDirection, fDistance, -15.0f);
             }
             m_iLastKarate = iAnim;
@@ -1176,7 +1176,7 @@ TINT ABob::GetTouchAttack(TINT a_iMode)
 
 TFLOAT ABob::GetEffectHeight()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk34->m_fBobEffectHeight;
+    return AGameplayData::ms_pSingleton->m_pEffects->m_fBobEffectHeight;
 }
 
 void ABob::UpdateScale(TFLOAT a_fDeltaTime)

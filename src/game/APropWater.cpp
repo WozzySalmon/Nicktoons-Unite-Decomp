@@ -37,11 +37,11 @@ APropWater::APropWater()
     , m_iToggle(1)
     , m_iFrozen(0)
 {
-    APlayerData *pSettings = AGameplayData::ms_pSingleton->m_pUnk24;
-    m_fChangeDelay = pSettings->m_fUnk00;
-    m_fRiseDelay = pSettings->m_fUnk04;
-    m_iHitsToRise = pSettings->m_iUnk08;
-    m_fLevelSpeed = pSettings->m_fEscortDistance;
+    AWaterTuning *pSettings = AGameplayData::ms_pSingleton->m_pWater;
+    m_fChangeDelay = pSettings->m_fChangeDelay;
+    m_fRiseDelay = pSettings->m_fRiseDelay;
+    m_iHitsToRise = pSettings->m_iHitsToRise;
+    m_fLevelSpeed = pSettings->m_fLevelSpeed;
     m_fChangeDelayLeft = m_fChangeDelay;
     for (TINT i = 0; i < 3; i++)
         m_aRef178[i] = TNULL;

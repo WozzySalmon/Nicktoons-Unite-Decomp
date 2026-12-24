@@ -4,7 +4,7 @@
 #include "game/ATimmyWeapon.h"
 
 class AAnimatableObject;
-class APlayerData;
+class AGeneralTuning;
 class AMissileEffect;
 class TUnk7F069724;
 
@@ -44,7 +44,7 @@ public:
 
     TINT m_bOut;                         // 0x10: SetFiring's argument
     AAnimatableObject *m_pChin;          // 0x14: "timmychin"
-    APlayerData *m_pPlayerData;         // 0x18: AGameplayData's 0x20
+    AGeneralTuning *m_pPlayerData;         // 0x18: AGameplayData's 0x20
     TINT m_iFingerBone;                  // 0x1C: "c_chin_finger02"
     AMissileEffect *m_pShot;               // 0x20
     TRef<AModelInstance> m_aTrails[4];   // 0x24: "fx_ttchintrail"

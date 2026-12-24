@@ -184,7 +184,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         m_oStaticMesh.m_fOpacity = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iPhase = 1;
-            m_fUnk234 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk14;
+            m_fUnk234 = AGameplayData::ms_pSingleton->m_pEffects->m_fIceCubeTime;
         }
         break;
     }

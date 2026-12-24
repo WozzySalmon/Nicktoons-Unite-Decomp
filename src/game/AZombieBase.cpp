@@ -277,7 +277,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
 
 TBOOL AZombieBase::StartStun(TINT a_iType)
 {
-    APlayerData *pTimes = AGameplayData::ms_pSingleton->m_pStunTimes;
+    AStunTuning *pTimes = AGameplayData::ms_pSingleton->m_pStunTimes;
     switch (a_iType) {
     case 0x28:
     case 0x29:

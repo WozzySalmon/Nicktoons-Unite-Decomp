@@ -67,7 +67,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 
     TVector4 vHit;
     TVector4 vNormal;
-    TFLOAT fRange = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftHitDistance;
+    TFLOAT fRange = AGameplayData::ms_pSingleton->m_pEffects->m_fCleftHitDistance;
     TBOOL bHit = TFALSE;
     if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pShooter->m_pCollision, &vStart, &vHit, &vNormal))
         bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
@@ -118,7 +118,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     if (m_fUnk48 > 0.0f)
         return;
 
-    m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkE0, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkE4);
+    m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fCleftCrackMin, AGameplayData::ms_pSingleton->m_pEffects->m_fCleftCrackMax);
 
     if (bHit == TTRUE) {
         vDelta.Negate3(vDelta);

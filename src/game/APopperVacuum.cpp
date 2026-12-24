@@ -26,8 +26,8 @@ APopperVacuum::APopperVacuum()
     : m_iRunning(0)
     , m_iGrowing(1)
     , m_fUnk08(0.0f)
-    , m_oBurst(AShockwave::ms_strDustRing, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04,
-               AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
+    , m_oBurst(AShockwave::ms_strDustRing, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
+               AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
     {
         AModelManager *pManager = lbl_801958A0;

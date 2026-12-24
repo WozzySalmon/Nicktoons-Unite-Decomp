@@ -115,7 +115,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TMatrix44 oMatrix;
     m_pCosmo->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
     oPos = oMatrix.GetTranslation();
-    TFLOAT fSpeed = AGameplayData::ms_pSingleton->m_pUnk34->m_fStarSpeed;
+    TFLOAT fSpeed = AGameplayData::ms_pSingleton->m_pEffects->m_fStarSpeed;
     TVector4 oDirection = a_rVec * fSpeed;
     oDirection.w = 1.0f;
 
@@ -128,7 +128,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     // The guard and the value are the unit's two words at 0x80197458.
     static TFLOAT s_fSin = Unk7F312390(
-        AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk48 * 0.017453294f);
+        AGameplayData::ms_pSingleton->m_pAiming->m_fStarAngle * 0.017453294f);
 
     TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
     TINT iMode;
@@ -139,7 +139,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     else
         iMode = 0xE;
 
-    if (HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
+    if (HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pAiming->m_fStarReach, iMode, s_fSin) != 0) {
         ((AProjectilePocketPoofer *)pOwner)->Finish();
         SetFlingerState(2);
         GetShotCost(a_bUnk, 1);
@@ -147,7 +147,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     }
 
     if ((a_bUnk != 0 && iType == 1) || (iType == 2 && a_bUnk == 0)) {
-        TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pUnk34->m_fStarSpin;
+        TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pEffects->m_fStarAngle;
         fAngle *= 0.017453294f;
         TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->GetTransform();
         oMatrix2.LookAtDirection(a_rVec, TVector4::VEC_NEGY);

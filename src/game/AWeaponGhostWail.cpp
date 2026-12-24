@@ -60,7 +60,7 @@ void AWeaponGhostWail::StartWail()
     if (!m_bActive) {
         m_bActive = TTRUE;
         for (TINT i = 0; i < 2; i++)
-            m_afTimers[i] = -AGameplayData::ms_pSingleton->m_pUnk34->m_afWailDelays[i];
+            m_afTimers[i] = -AGameplayData::ms_pSingleton->m_pEffects->m_afWailDelays[i];
     }
 }
 
@@ -90,7 +90,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
         const AWeaponGhostWailKeys *pKeys = s_aAWeaponGhostWailKeys;
         for (TINT i = 0; i < 2; pKeys++, i++) {
             m_afTimers[i] += a_fDeltaTime;
-            TFLOAT fInterval = AGameplayData::ms_pSingleton->m_pUnk34->m_afWailIntervals[i];
+            TFLOAT fInterval = AGameplayData::ms_pSingleton->m_pEffects->m_afWailIntervals[i];
             if (fInterval < m_afTimers[i]) {
                 m_afTimers[i] -= fInterval;
 

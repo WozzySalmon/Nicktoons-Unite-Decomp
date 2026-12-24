@@ -158,7 +158,7 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
     TFLOAT fMin = -fMax;
     TVector4 dir = TVector4::VEC_POSX;
     dir.RotateY(fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat());
-    dir *= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk08;
+    dir *= AGameplayData::ms_pSingleton->m_pGeneral->m_fEscortSpread;
     a_rOut = vec + dir;
     return TTRUE;
 }
@@ -187,7 +187,7 @@ TBOOL ASandyBehaviourEscort::IsPlayerTooFar()
 {
     TFLOAT f = APlayerManager::ms_pSingleton->GetClosestPlayerDistanceSq(
         ((ANTCharEntity *)m_pOwner)->m_vTranslation, 1);
-    return f >= AGameplayData::ms_pSingleton->m_pUnk20->m_fEscortDistance * 1.1f;
+    return f >= AGameplayData::ms_pSingleton->m_pGeneral->m_fEscortDistance * 1.1f;
 }
 
 TBOOL ASandyBehaviourEscort::Unk7F0B558C()

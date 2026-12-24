@@ -31,7 +31,7 @@ TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1)
 
 APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     : ANTWorldEntityAnimated(lbl_8019701C), m_iPhase(0), m_fTime(0.0f), m_pSoldier(a_pOwner),
-      m_oGroundParticle(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk180, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
+      m_oGroundParticle(AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseRingSize, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
       m_pEffect1(TNULL), m_pEffect2(TNULL), m_pEffect3(TNULL)
 {
     SetMatrix(TMatrix44::IDENTITY);
@@ -78,7 +78,7 @@ void APhaseSoldierSummon::StartSummon()
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     if (m_iPhase == 0) {
         m_iPhase = 1;
-        m_fTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk184;
+        m_fTime = AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseStartTime;
         SetEffectOpacity(0.0f);
         SetVisible(1);
         m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
@@ -96,10 +96,10 @@ void APhaseSoldierSummon::StartSummon()
 void APhaseSoldierSummon::StopSummon()
 {
     if (m_iPhase == 2) {
-        m_fTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk188;
+        m_fTime = AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseEndTime;
     } else if (m_iPhase == 1) {
-        APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-        m_fTime = pInner->m_fUnk188 * (1.0f - m_fTime / pInner->m_fUnk184);
+        AEffectTuning *pInner = AGameplayData::ms_pSingleton->m_pEffects;
+        m_fTime = pInner->m_fPhaseEndTime * (1.0f - m_fTime / pInner->m_fPhaseStartTime);
     }
     if (m_iPhase != 3 && m_pEffect3) {
         ((AParticleSystemGeneric *)m_pEffect3)->StopEmitting(0, 1);
@@ -134,7 +134,7 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
             m_iPhase = 2;
             SetEffectOpacity(1.0f);
         } else {
-            SetEffectOpacity(1.0f - fTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk184);
+            SetEffectOpacity(1.0f - fTime / AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseStartTime);
         }
         break;
     }
@@ -144,7 +144,7 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
         if (fTime <= 0.0f) {
             Stop();
         } else {
-            SetEffectOpacity(fTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk188);
+            SetEffectOpacity(fTime / AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseEndTime);
         }
         break;
     }

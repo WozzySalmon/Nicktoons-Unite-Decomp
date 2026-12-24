@@ -39,8 +39,8 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_pUnk170 = TNULL;
     m_iUnk160 = a_iUnk160;
 
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk2C;
-    TFLOAT fRadius = pInner->m_fDannyHealth;
+    APickupTuning *pInner = AGameplayData::ms_pSingleton->m_pPickups;
+    TFLOAT fRadius = pInner->m_fSearchRadius;
     lbl_80195BC0 = fRadius * fRadius;
 
     m_pCollision->m_iFlags = 0;
@@ -153,7 +153,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
                 APickup2::SetPosition(vNew);
-                m_fUnk168 += AGameplayData::ms_pSingleton->m_pUnk2C->m_fJimmyHealth * a_fDeltaTime;
+                m_fUnk168 += AGameplayData::ms_pSingleton->m_pPickups->m_fAcceleration * a_fDeltaTime;
             }
         }
     }

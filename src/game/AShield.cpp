@@ -169,7 +169,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 pEffect->Start(v, a_pOut, a_pUnk);
                 if (m_pProtected->IsA(&APlayerEntity::ms_oClass)) {
                     if (IsEnemyAttack(a_iUnk) == 1) {
-                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk88);
+                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * AGameplayData::ms_pSingleton->m_pGeneral->m_fEnergyPerDamage);
                         static_cast<APlayerEntity *>(m_pProtected)->AddEnergy(iDamage);
                     }
                     if (a_iUnk == 0x4A) {

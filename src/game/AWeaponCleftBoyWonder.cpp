@@ -23,7 +23,7 @@ static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "
 #include "game/AMissileEffect.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk8019599CObject4C.h"
+#include "game/AGameplayData.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"
 #include "game/ACollisionObject.h"
@@ -53,7 +53,7 @@ static TPString8Static s_strCombo3O = "attack_combo3_o";
 AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     : m_bOut(0), m_pChin(TNULL), m_pShot(TNULL)
 {
-    m_pPlayerData = AGameplayData::ms_pSingleton->m_pUnk20;
+    m_pPlayerData = AGameplayData::ms_pSingleton->m_pGeneral;
     m_pChin = CreateModel(&lbl_80197284);
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
@@ -110,22 +110,22 @@ void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TFLOAT fDot;
     if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strSlamFireO.m_oString) == 1) {
         iMode = 0x15;
-        static TFLOAT s_fSlamDot = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk34 * 0.017453294f);
+        static TFLOAT s_fSlamDot = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftSlamAngle * 0.017453294f);
         fDot = s_fSlamDot;
-        fDist = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk30;
+        fDist = AGameplayData::ms_pSingleton->m_pAiming->m_fCleftSlamReach;
     } else if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo1.m_oString) == 1 ||
                static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo1O.m_oString) == 1) {
         iMode = 0x12;
-        static TFLOAT s_fCombo1Dot = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk24 * 0.017453294f);
+        static TFLOAT s_fCombo1Dot = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftAngle1 * 0.017453294f);
         fDot = s_fCombo1Dot;
-        fDist = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk20;
+        fDist = AGameplayData::ms_pSingleton->m_pAiming->m_fCleftReach1;
         ShowTrail(0);
     } else if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo2.m_oString) == 1 ||
                static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo2O.m_oString) == 1) {
         iMode = 0x13;
-        static TFLOAT s_fCombo2Dot = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk2C * 0.017453294f);
+        static TFLOAT s_fCombo2Dot = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftAngle2 * 0.017453294f);
         fDot = s_fCombo2Dot;
-        fDist = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk28;
+        fDist = AGameplayData::ms_pSingleton->m_pAiming->m_fCleftReach2;
         ShowTrail(1);
     } else {
         return;
@@ -263,22 +263,22 @@ void AWeaponCleftBoyWonder::FireChinShot()
         vDirection.Normalise();
     }
     vDirection.w = 1.0f;
-    vStart.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftShotHeight;
+    vStart.y += AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotHeight;
     TVector4 vPos;
     FindGround(vStart, vPos);
     m_pShot->StartShot(vPos, 0, 1.0f);
-    vPos.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkFC;
-    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftShotSpeed);
+    vPos.y += AGameplayData::ms_pSingleton->m_pEffects->m_fCleftGroundHeight;
+    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotSpeed);
     TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x16, vPos, vDirection);
     if (pShot) {
         AWeaponManager *pUpgrades = AWeaponManager::ms_pSingleton;
         TINT iWeapon = GetWeaponType();
         TFLOAT fRange;
         if (pUpgrades->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) == 1)
-            fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk14;
+            fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fCleftUpgradedRange;
         else
-            fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk18;
-        ((AProjectileCleft *)pShot)->SetUp(fRange / AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftShotSpeed, m_pEntity);
+            fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fCleftRange;
+        ((AProjectileCleft *)pShot)->SetUp(fRange / AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotSpeed, m_pEntity);
         ShowTrail(3);
         Rumble(1, 2, 4);
     }
@@ -289,7 +289,7 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
     // Two ground probes, each in its own block: the second probe's hits
     // buffer reuses the first one's frame slot once that block ends.
     {
-        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftGroundDistance;
+        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pEffects->m_fCleftGroundDistance;
         ACollisionHitList oHits;
         ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance,
                                                                            &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
@@ -307,7 +307,7 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
         }
     }
     {
-        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftGroundDistance;
+        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pEffects->m_fCleftGroundDistance;
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
                                                      1, -0xB1, 0x27)) {

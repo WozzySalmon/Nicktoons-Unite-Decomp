@@ -56,7 +56,7 @@ void ALivesManager::LoadFromSave()
 
 void ALivesManager::Reset()
 {
-    m_iLives = AGameplayData::ms_pSingleton->m_pUnk20->m_iUnk64;
+    m_iLives = AGameplayData::ms_pSingleton->m_pGeneral->m_iLives;
     StoreToSave();
 }
 

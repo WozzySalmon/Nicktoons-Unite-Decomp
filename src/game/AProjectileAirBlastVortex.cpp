@@ -43,9 +43,9 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
         m_aModels[i]->SetBlendModeAlpha();
     }
 
-    TFLOAT fMinimum = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk5C;
+    TFLOAT fMinimum = AGameplayData::ms_pSingleton->m_pEffects->m_fVortexGrowTime;
     m_oFade.AddKey(1.0f / fMinimum, 1.0f);
-    m_oFade.AddKey(-1.0f / (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
+    m_oFade.AddKey(-1.0f / (AGameplayData::ms_pSingleton->m_pEffects->m_fVortexTime - fMinimum), 0.0f);
     m_oUnk8C.AddKey(-0.5f, 2.0f);
 }
 
@@ -134,14 +134,14 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
         m_aModels[i]->SetOpacity(fValue);
         m_aModels[i]->m_vScale = oColour;
         m_aModels[i]->GetMatrix(oMatrix);
-        oMatrix.RotateY2(AGameplayData::ms_pSingleton->m_pUnk34->m_afVortexSpins[i] * a_fDeltaTime);
+        oMatrix.RotateY2(AGameplayData::ms_pSingleton->m_pEffects->m_afVortexSpins[i] * a_fDeltaTime);
         oMatrix.SetTranslation(oPosition);
         m_aModels[i]->SetMatrix(oMatrix);
     }
 
     if (m_pEffect) {
         m_pEffect->m_pData->m_vVelocity = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        oPosition.y -= AGameplayData::ms_pSingleton->m_pUnk34->m_fLives;
+        oPosition.y -= AGameplayData::ms_pSingleton->m_pEffects->m_fVortexDrop;
         m_pEffect->m_pData->m_pSystem->SetPosition(oPosition);
     }
 }

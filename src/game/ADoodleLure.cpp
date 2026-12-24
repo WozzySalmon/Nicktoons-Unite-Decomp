@@ -67,7 +67,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
 
     CreateAnimations();
     AAnimatableObjectManagerView::ms_pSingleton->AddBreakpoints(m_pModel);
-    m_pData = AGameplayData::ms_pSingleton->m_pUnk20;
+    m_pData = AGameplayData::ms_pSingleton->m_pGeneral;
     SetDoodlePosition(a_rVec);
 }
 
@@ -114,7 +114,7 @@ void ADoodleLure::Start()
             oRef.Get()->UpdateBillboard();
         }
         ShowModel(1);
-        m_fTimeLeft = m_pData->m_fUnk90;
+        m_fTimeLeft = m_pData->m_fLureTime;
         m_iState = 2;
         m_fBrightness = 1.0f;
         m_iUnk6C = 0;
@@ -227,7 +227,7 @@ void ADoodleLure::LureNearby()
     AEntityHashResult *apFound;
     {
         TVector4 oPos = GetDoodlePosition();
-        apFound = pSingleton->FindInRadius(&oPos, m_pData->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
+        apFound = pSingleton->FindInRadius(&oPos, m_pData->m_fLureRadius, &uiCount, TNULL, 0, 0xC8, 0);
     }
 
     TArray<ANTWorldEntity *> oResults((TINT)uiCount, (TINT)uiCount);
@@ -297,7 +297,7 @@ void ADoodleLure::SetBig(TINT a_iFlag)
 {
     m_iBig = a_iFlag;
     if (a_iFlag == 1)
-        m_fScale = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk44;
+        m_fScale = AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleBigScale;
     else
         m_fScale = 1.0f;
 }

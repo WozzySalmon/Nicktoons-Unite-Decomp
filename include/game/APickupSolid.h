@@ -42,12 +42,12 @@ public:
     void DestroyTrail();
 
     ARibbonParticlesEffectView *m_pRibbon;  // 0x180
-    TINT m_iUnk184;           // 0x184
+    TINT m_iBlinking;           // 0x184
     TINT m_iUnk188;           // 0x188
-    TFLOAT m_fUnk18C;         // 0x18C
-    TFLOAT m_fUnk190;         // 0x190
+    TFLOAT m_fBlinkTime;         // 0x18C
+    TFLOAT m_fBlinkTimeLeft;         // 0x190
     TFLOAT m_fUnk194;         // 0x194
-    TINT m_iBouncesLeft;           // 0x198
+    TINT m_iBlinksLeft;           // 0x198
     TUINT8 m_aUnk19C[4];      // 0x19C..0x19F
 };
 

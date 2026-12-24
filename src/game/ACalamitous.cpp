@@ -1040,9 +1040,9 @@ void ACalamitous::LobAirBlastGrenade()
     GetDirectionAndDistance(vDirection, vPosition, pTarget->m_vTranslation);
     ClampDirection(vDirection, GetFacing(), fAngle);
     TFLOAT fSpeed = GetDistanceAlong(vDirection, vPosition, pTarget->m_vTranslation);
-    TiltDirection(vDirection, AGameplayData::ms_pSingleton->m_pUnk34->m_fGearTraction);
+    TiltDirection(vDirection, AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadePitch);
     TVector4 vVelocity = vDirection * fSpeed * 0.4f;
-    TVector4 vUp = vDirection * AGameplayData::ms_pSingleton->m_pUnk34->m_fGearAttackTime;
+    TVector4 vUp = vDirection * AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeSpeed;
     vVelocity.Add(vUp);
     vVelocity.w = 1.0f;
     AProjectileAirBlastGrenade *pGrenade =
@@ -1102,9 +1102,9 @@ void ACalamitous::LobPulseGrenade()
     GetDirectionAndDistance(vDirection, vPosition, pTarget->m_vTranslation);
     ClampDirection(vDirection, GetFacing(), fAngle);
     TFLOAT fSpeed = GetDistanceAlong(vDirection, vPosition, pTarget->m_vTranslation);
-    TiltDirection(vDirection, AGameplayData::ms_pSingleton->m_pUnk34->m_fGearTraction);
+    TiltDirection(vDirection, AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadePitch);
     TVector4 vVelocity = vDirection * fSpeed * 0.5f;
-    TVector4 vUp = vDirection * AGameplayData::ms_pSingleton->m_pUnk34->m_fGearAttackTime;
+    TVector4 vUp = vDirection * AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeSpeed;
     vVelocity.Add(vUp);
     vVelocity.w = 1.0f;
     AProjectilePlanktonPulseGrenade *pGrenade =

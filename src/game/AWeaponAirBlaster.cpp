@@ -213,13 +213,13 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         vDir.w = 1.0f;
         TMatrix44 oDirection;
         oDirection.LookAtDirection(vDir, TVector4::VEC_NEGY);
-        oDirection.RotateX2(AGameplayData::ms_pSingleton->m_pUnk34->m_fGearTraction * 0.017453294f);
+        oDirection.RotateX2(AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadePitch * 0.017453294f);
         oDirection.GetBasisVector4(BASISVECTOR_FORWARD, vDir);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pEntity);
         TFLOAT fDamage = pEntity->m_oComponents.m_pMotor->GetCurrentSpeed();
         TVector4 vVelocity = vDir * (fDamage * 0.5f);
-        vVelocity += vDir * AGameplayData::ms_pSingleton->m_pUnk34->m_fGearAttackTime;
+        vVelocity += vDir * AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeSpeed;
         vVelocity.w = 1.0f;
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)
             AProjectileManager::ms_pSingleton->Fire(9, vPosition, vVelocity);
@@ -238,11 +238,11 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
             pProjectile->Start(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
         }
         static TFLOAT s_fUnk = Unk7F312390(
-            AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk50 * 0.017453294f);
+            AGameplayData::ms_pSingleton->m_pAiming->m_fAirBlasterAngle * 0.017453294f);
         TINT iMode = 1;
         if (m_iState == 2)
             iMode = 2;
-        HitEntitiesInFront(*a_pVec, AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk4C, iMode, s_fUnk);
+        HitEntitiesInFront(*a_pVec, AGameplayData::ms_pSingleton->m_pAiming->m_fAirBlasterReach, iMode, s_fUnk);
     }
     if (m_iState == 2)
         GetShotCost(1, 1);
@@ -301,7 +301,7 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
             }
         }
     }
-    m_fAngle += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk24 * a_fDeltaTime;
+    m_fAngle += AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastSpin * a_fDeltaTime;
     if (lbl_801984D0 <= m_fAngle)
         m_fAngle -= lbl_801984D0;
     oMatrix.RotateZ2(m_fAngle);

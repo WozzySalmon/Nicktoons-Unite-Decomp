@@ -36,19 +36,19 @@ TBOOL ABobBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk28;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fBobWeapon0;
         return TTRUE;
     case 3:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk2C;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fBobWeapon3;
         return TTRUE;
     case 1:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk30;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fBobWeapon1;
         return TTRUE;
     case 2:
         *a_pf1 = 0.0f;
-        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk34;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fBobWeapon2;
         return TTRUE;
     default:
         return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);

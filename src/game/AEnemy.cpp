@@ -315,7 +315,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         if (CanBeShrunk() && IsKnockedDown() && IsResized() == 0) {
             m_iKnockedDown = 0;
             m_fStunTimeLeft = -1.0f;
-            m_fUnk230 = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk84;
+            m_fUnk230 = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkTime2;
             SetScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkScale);
         }
         return;
@@ -323,7 +323,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         if (CanBeShrunk() && IsKnockedDown() && IsResized() == 0) {
             m_iKnockedDown = 0;
             m_fStunTimeLeft = -1.0f;
-            m_fUnk230 = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk80;
+            m_fUnk230 = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkTime;
             SetScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkScale);
         }
         return;
@@ -522,7 +522,7 @@ void AEnemy::DropPickups()
             if (m_uiPickupKind > 8)
                 m_uiPickupKind = 2;
             if (!(ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 100.0f) >
-                  AGameplayData::ms_pSingleton->m_pUnk2C->m_fUnk18) &&
+                  AGameplayData::ms_pSingleton->m_pPickups->m_fDropChance) &&
                 m_uiPickupKind != 5) {
                 TINT iPlayer = GetAttackPlayer(m_iLastAttack);
                 APlayerEntity *pPlayer = TNULL;
@@ -560,7 +560,7 @@ void AEnemy::DropPickups()
 
 TINT AEnemy::Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
 {
-    APlayerData *pTimes = AGameplayData::ms_pSingleton->m_pStunTimes;
+    AStunTuning *pTimes = AGameplayData::ms_pSingleton->m_pStunTimes;
     m_fStunTime = 0.0f;
     TBOOL bStunned = TFALSE;
     if (a_iUnk4 != 0)
@@ -639,9 +639,9 @@ void AEnemy::JumpAwayFrom(const TVector4 &a_rcFrom)
     TVector4 vDirection = vOffset;
     vDirection.y = 0.0f;
     vDirection.Normalise();
-    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 /
-                        AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
-    m_oComponents.m_pMotor->Push(vDirection, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+    vDirection.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind1 /
+                        AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1);
+    m_oComponents.m_pMotor->Push(vDirection, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1, -15.0f);
     m_oComponents.m_pMotor->SetSteeringEnabled(1);
 }
 
@@ -704,7 +704,7 @@ void AEnemy::PutInPoofer()
     m_pToy = AToyPool::ms_pSingleton->TakeToy();
     if (m_pToy != TNULL) {
         SetVisible(0);
-        m_fUnk3AC = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkAC;
+        m_fUnk3AC = AGameplayData::ms_pSingleton->m_pGeneral->m_fEnemyHideTime;
         m_pToy->SetPosition(m_vTranslation);
         m_pToy->SetVisible(1);
         m_pToy->SetInHash(1);
@@ -843,7 +843,7 @@ void AEnemy::SetLure(ADoodleLure *a_pUnk)
 {
     m_pDoodleLure = a_pUnk;
     SetLureStarted(1);
-    m_fUnk3E8 = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94;
+    m_fUnk3E8 = AGameplayData::ms_pSingleton->m_pGeneral->m_fLuredTime;
 }
 
 void AEnemy::ClearLure()
@@ -1045,7 +1045,7 @@ inline TBOOL AEnemy::CanBeKnockedDown() { return TFALSE; }
 inline TBOOL AEnemy::CanBeLaunched() { return TFALSE; }
 inline TVector4 AEnemy::GetHitFlashColour() { return TVector4(1.0f, -1.0f, -1.0f, 1.0f); }
 inline void AEnemy::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
-inline void *AEnemy::GetLifeStep() { return *(void **)&AGameplayData::ms_pSingleton->m_pUnk0C->m_fUnk28; }
+inline void *AEnemy::GetLifeStep() { return *(void **)&AGameplayData::ms_pSingleton->m_pHud->m_fEnemyLifeStep; }
 inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
 {
     TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());

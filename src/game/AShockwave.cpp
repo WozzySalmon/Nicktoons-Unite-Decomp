@@ -34,8 +34,8 @@ static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
 AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
     : m_pParticle(TNULL), m_fTimeLeft(0.0f), m_iUnk18(0), m_iMask1C(a_iMask),
-      m_oUnk20(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk04,
-               AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
+      m_oUnk20(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
+               AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
     m_fScale = a_fUnk;
     m_fDuration = 0.01f;
@@ -88,7 +88,7 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
     }
     m_pParticle->m_fSize = m_fScale * m_fSize;
     m_iUnk80 = m_pParticle->m_uiColour;
-    vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
+    vPosition.y += AGameplayData::ms_pSingleton->m_pEffects->m_fShockwaveHeight;
     TMatrix44 oMatrix;
     oMatrix.SetTranslation(vPosition);
     if (TMath::Abs(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY)) > 0.9f)

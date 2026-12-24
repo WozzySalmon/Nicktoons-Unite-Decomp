@@ -55,9 +55,9 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     m_oUnk190.GetTranslation() = vPosition;
     m_pParticle->m_pMatrix = &m_oUnk190;
 
-    APlayerData *pUnk34 = AGameplayData::ms_pSingleton->m_pUnk34;
-    TFLOAT fMin = pUnk34->m_fUnkEC;
-    TFLOAT fMax = pUnk34->m_fUnkF0;
+    AEffectTuning *pUnk34 = AGameplayData::ms_pSingleton->m_pEffects;
+    TFLOAT fMin = pUnk34->m_fCrystalFireMin;
+    TFLOAT fMax = pUnk34->m_fCrystalFireMax;
     m_fUnk1D4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
 }
 

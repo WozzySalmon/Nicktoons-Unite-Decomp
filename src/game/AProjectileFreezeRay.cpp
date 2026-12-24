@@ -64,12 +64,12 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
     m_fTrailTime -= a_fDeltaTime;
     if (m_fTrailTime <= 0.0f) {
         m_fTrailTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
-            AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkA0, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkA4);
+            AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailMinTime, AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailMaxTime);
         TVector4 vHitPosition;
         TVector4 vNormal;
         TVector4 vSpread(m_vUnk50);
         vSpread *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
-            -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkA8, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkA8);
+            -AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailSpread, AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailSpread);
         TVector4 vTarget = vOldPosition + vSpread;
         if (FindGround(vTarget, vHitPosition, vNormal) == 1) {
             ACrystalPool::ms_pSingleton->SpawnIce(vHitPosition, vNormal);
@@ -99,9 +99,9 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_iActive = 1;
     ResetLifeTime();
 
-    APlayerData *pCfg = AGameplayData::ms_pSingleton->m_pUnk34;
-    TFLOAT fMin = pCfg->m_fUnkA0;
-    TFLOAT fMax = pCfg->m_fUnkA4;
+    AEffectTuning *pCfg = AGameplayData::ms_pSingleton->m_pEffects;
+    TFLOAT fMin = pCfg->m_fFreezeTrailMinTime;
+    TFLOAT fMax = pCfg->m_fFreezeTrailMaxTime;
     m_fTrailTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
 
     TVector4 vDirection(a_rUnk20);
@@ -121,9 +121,9 @@ void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
     m_pShooter = a_pUnk40;
     m_iHit = a_bUnk474;
     if (a_bUnk474) {
-        m_fTraceTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fDoodleTurnAngle;
+        m_fTraceTime = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceTime;
     } else {
-        m_fTraceTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk94;
+        m_fTraceTime = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceTime2;
     }
 }
 
@@ -149,7 +149,7 @@ void AProjectileFreezeRay::OnLifeTimeEnd()
 TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal)
 {
     {
-        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk9C;
+        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceDistance;
         ACollisionHitList oHits;
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
@@ -164,7 +164,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
         }
     }
     {
-        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk9C;
+        TFLOAT fDistance = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceDistance;
         ACollisionHitList oHits;
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;

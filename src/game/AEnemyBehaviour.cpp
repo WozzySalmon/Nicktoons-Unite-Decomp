@@ -354,8 +354,8 @@ TBOOL AEnemyBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
     TVector4 vFrom(a_pUnk3->x, 0.0f, a_pUnk3->z, 1.0f);
     TVector4 vDir = GetOwner()->m_vTranslation - vFrom;
     vDir.Normalise();
-    vDir.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
-    GetOwner()->m_oComponents.m_pMotor->Push(vDir, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+    vDir.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind1 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1);
+    GetOwner()->m_oComponents.m_pMotor->Push(vDir, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1, -15.0f);
     GetOwner()->m_oComponents.m_pMotor->SetSteeringEnabled(0);
     ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
     return TTRUE;

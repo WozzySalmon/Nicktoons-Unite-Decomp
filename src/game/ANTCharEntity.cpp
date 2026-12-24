@@ -749,7 +749,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(this);
         if (!pPlayer->HasUnk2F4()) {
             TINT iDamage = a_iId == 0x69 ? -SenderEntity(a_pUnk)->m_iTouchDamage : -GetAttackDamage(a_iId);
-            pPlayer->AddEnergy((TINT)(AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk88 * (TFLOAT)iDamage));
+            pPlayer->AddEnergy((TINT)(AGameplayData::ms_pSingleton->m_pGeneral->m_fEnergyPerDamage * (TFLOAT)iDamage));
         }
     }
     if (GetState() == 0x85 && a_iId == 0x68) {
@@ -1271,8 +1271,8 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
         TVector4 vJump = vTarget;
         vJump.y = 0.0f;
         vJump.Normalise();
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind1 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1);
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1, -15.0f);
         m_oComponents.m_pMotor->SetSteeringEnabled(0);
         break;
     }
@@ -1280,8 +1280,8 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
         TVector4 vJump = vTarget;
         vJump.y = 0.0f;
         vJump.Normalise();
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk04 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk04);
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk04, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind2 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind2);
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind2, -15.0f);
         m_oComponents.m_pMotor->Push(vJump * 0.1f, 0.0f, -15.0f);
         m_oComponents.m_pMotor->SetSteeringEnabled(0);
         StartKnockback2(vJump);
@@ -1291,8 +1291,8 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
         TVector4 vJump = vTarget;
         vJump.y = 0.0f;
         vJump.Normalise();
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk08 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk08);
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk08, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind3 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind3);
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind3, -15.0f);
         m_oComponents.m_pMotor->Push(vJump * 0.1f, 0.0f, -15.0f);
         TVector4 vFacing = vJump;
         vFacing.Negate3(vFacing);
@@ -1511,39 +1511,39 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
         iType = m_iKnockbackKind;
     switch (iType) {
     case 1:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind1 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1);
         vJump.y = 0.0f;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1, -15.0f);
         break;
     case 4:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fEscortDistance / AGameplayData::ms_pSingleton->m_pUnk18->m_fEscortDistance);
-        vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk28;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fEscortDistance, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind4 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind4);
+        vJump.y = -AGameplayData::ms_pSingleton->m_pGeneral->m_fKnockbackFall4;
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind4, -15.0f);
         break;
     case 5:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk10 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk10);
-        vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk2C;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk10, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind5 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind5);
+        vJump.y = -AGameplayData::ms_pSingleton->m_pGeneral->m_fKnockbackFall5;
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind5, -15.0f);
         break;
     case 6:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk14 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk14);
-        vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk30;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk14, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind6 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind6);
+        vJump.y = -AGameplayData::ms_pSingleton->m_pGeneral->m_fKnockbackFall6;
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind6, -15.0f);
         break;
     case 7:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk18 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk18);
-        vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk34;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk18, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind7 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind7);
+        vJump.y = -AGameplayData::ms_pSingleton->m_pGeneral->m_fKnockbackFall7;
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind7, -15.0f);
         break;
     case 8:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk1C / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk1C);
-        vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk38;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk1C, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind8 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind8);
+        vJump.y = -AGameplayData::ms_pSingleton->m_pGeneral->m_fKnockbackFall8;
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind8, -15.0f);
         break;
     case 9:
-        vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk20 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk20);
-        vJump.y = -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk3C;
-        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk20, -15.0f);
+        vJump.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind9 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind9);
+        vJump.y = -AGameplayData::ms_pSingleton->m_pGeneral->m_fKnockbackFall9;
+        m_oComponents.m_pMotor->Push(vJump, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind9, -15.0f);
         break;
     default:
         return;
@@ -1742,7 +1742,7 @@ inline void ANTCharEntity::StartHitCooldown() { m_fHitCooldown = lbl_80197CDC; }
 // other units read it as a float (ADannyBehaviour), this one as a word.
 inline void *ANTCharEntity::GetLifeStep()
 {
-    return *reinterpret_cast<void **>(&AGameplayData::ms_pSingleton->m_pUnk0C->m_fUnk24);
+    return *reinterpret_cast<void **>(&AGameplayData::ms_pSingleton->m_pHud->m_fLifeStep);
 }
 
 inline TFLOAT ANTCharEntity::Unk7F0804E0() { return 0.001f; }

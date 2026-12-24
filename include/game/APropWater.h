@@ -13,7 +13,6 @@
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
 
-class APlayerData;
 class TMatrix44;
 class TVector4;
 class AStaticMesh;

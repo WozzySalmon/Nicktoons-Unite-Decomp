@@ -286,7 +286,7 @@ void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
     TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * lbl_801984D0);
     TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
     a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = oVector;
-    if (a_pEntry->m_fUnk10 >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk00 && fScale <= 0.1f && fScale >= -0.1f) {
+    if (a_pEntry->m_fUnk10 >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {
         a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         a_pEntry->m_pUnk08->m_iInDeathZone = 0;
         a_pEntry->m_pUnk08->m_iUnk2CC = 0;

@@ -51,7 +51,7 @@ public:
 
 inline TFLOAT ADoomsdayTrooperBehaviour::GetSightRange()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk40->m_fUnk00;
+    return AGameplayData::ms_pSingleton->m_pSightRanges->m_fDoomsdayTrooper;
 }
 
 #endif

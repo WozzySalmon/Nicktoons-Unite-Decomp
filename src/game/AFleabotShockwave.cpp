@@ -104,7 +104,7 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT
                 oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
 
                 TVector4 vPosition = vHit;
-                vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
+                vPosition.y += AGameplayData::ms_pSingleton->m_pEffects->m_fShockwaveHeight;
                 oMatrix.SetTranslation(vPosition);
                 vHit.y += -0.02f;
                 oMatrix.GetTranslation() = vHit;

@@ -106,7 +106,7 @@ void AGiantClamBehaviour::SelectSchedule()
             && ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0) {
             iSchedule = 0x3F;
         } else if (fHeight >= -0.5f && fHeight <= 1.0f
-                   && fDistance <= AGameplayData::ms_pSingleton->m_pUnk44->m_fUnk04) {
+                   && fDistance <= AGameplayData::ms_pSingleton->m_pAttackRanges->m_fGiantClam) {
             iSchedule = 0x3C;
             GetEnemyPosition(&sDelta);
             sDelta -= ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
@@ -114,7 +114,7 @@ void AGiantClamBehaviour::SelectSchedule()
             sFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
             sFacing.NormaliseXZ();
             TFLOAT fAngle = sFacing.GetAngleBetweenVector(sDelta);
-            TFLOAT fFov = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f;
+            TFLOAT fFov = AGameplayData::ms_pSingleton->m_pGeneral->m_fClamView * 0.5f;
             if (fAngle < fFov * 0.01745329424738884f)
                 iSchedule = 0x3D;
         } else {
@@ -135,7 +135,7 @@ AAIEnemyNode *AGiantClamBehaviour::ChooseEnemy()
 T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
 {
     AAIEnemyNode *pBest = TNULL;
-    TFLOAT fBest = AGameplayData::ms_pSingleton->m_pUnk40->m_fUnk04;
+    TFLOAT fBest = AGameplayData::ms_pSingleton->m_pSightRanges->m_fGiantClam;
     TVector4 vFacing;
     TVector4 vDirection;
 
@@ -150,7 +150,7 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if (fDistance < fBest &&
-            fAngle < (180.0f - AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA0 * 0.5f) * 0.01745329424738884f) {
+            fAngle < (180.0f - AGameplayData::ms_pSingleton->m_pGeneral->m_fClamSearchCone * 0.5f) * 0.01745329424738884f) {
             pBest = &*it;
             fBest = fDistance;
         }
@@ -164,7 +164,7 @@ TFLOAT AGiantClamBehaviour::UnkStrippedFloat() { return -1.0f; }
 
 inline TFLOAT AGiantClamBehaviour::GetSightRange()
 {
-    return AGameplayData::ms_pSingleton->m_pUnk40->m_fUnk04;
+    return AGameplayData::ms_pSingleton->m_pSightRanges->m_fGiantClam;
 }
 
 inline void AGiantClamBehaviour::HandleMessage(TObject *, TINT, const TVector4 &) {}

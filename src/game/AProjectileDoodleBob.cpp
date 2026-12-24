@@ -108,7 +108,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
     if (m_iActive == 0)
         return;
 
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
+    AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     if (m_oFlagsB4.IsSet(0) == TTRUE) {
         ResetLifeTime();
         if (m_pLure == TNULL) {
@@ -153,7 +153,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 else
                     m_oFlagsB4.Set(3, TFALSE);
             }
-            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vVelocity.y > -AGameplayData::ms_pSingleton->m_pUnk20->m_fDoodleTurnAngle)
+            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vVelocity.y > -AGameplayData::ms_pSingleton->m_pGeneral->m_fDoodleSwitchFall)
                 AimVelocityAt(m_vVelocity, m_vUnkA0);
         }
 
@@ -365,7 +365,7 @@ ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEnt
 void AProjectileDoodleBob::StartUnfold()
 {
     m_oFlagsB4.Set(0, TTRUE);
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
+    AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     m_fUnk54 = pInner->m_fDoodleBounceTime;
     m_pAnim40->PlayAnimation(lbl_80197144);
 
@@ -398,7 +398,7 @@ void AProjectileDoodleBob::RequestEnd()
 
 void AProjectileDoodleBob::ApplyGravity(TFLOAT a_fDeltaTime)
 {
-    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
+    AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     AddGravity(m_vVelocity, pInner->m_fDoodleGravity, a_fDeltaTime);
 }
 

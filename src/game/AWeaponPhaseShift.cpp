@@ -66,10 +66,10 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     }
     if (m_iSecondMode == 1) {
         m_fSecondModeTime += a_fDeltaTime;
-        if (m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth)
+        if (m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseMaxTime)
             SetHovering(0);
         m_fSecondDrainTime += a_fDeltaTime;
-        TFLOAT fAmount = m_fSecondDrainTime * -(TFLOAT)AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk0C;
+        TFLOAT fAmount = m_fSecondDrainTime * -(TFLOAT)AGameplayData::ms_pSingleton->m_pWeapons->m_iPhaseEnergyRate;
         if (fAmount < -1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy((TINT)fAmount);
             m_fSecondDrainTime = 0.0f;
@@ -88,7 +88,7 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
         SetPhasedCollision(1);
         SetPhasedFist(1);
         m_fDrainTime = 0.0f;
-        m_fUnk28 = AGameplayData::ms_pSingleton->m_pWeapons->m_fTimmyHealth;
+        m_fUnk28 = AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseDelay;
         ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
         SetPhasedCollision(0);
@@ -122,7 +122,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
     m_iSecondMode = a_iMode;
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fJimmyHealth);
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseGravityScale);
     } else {
         ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(1.0f);
         m_fSecondDrainTime = 0.0f;
@@ -131,7 +131,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 
 TBOOL AWeaponPhaseShift::HasHoveredLongEnough()
 {
-    return m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth;
+    return m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseMaxTime;
 }
 
 void AWeaponPhaseShift::ResetHoverTime()

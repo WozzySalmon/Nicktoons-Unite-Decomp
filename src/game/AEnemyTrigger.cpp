@@ -99,7 +99,7 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
     if (fTime <= 0.0f) {
         TINT iCount = m_iUnk118;
         TFLOAT fDenom = (TFLOAT)(double)iCount;
-        m_fSpawnTime = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
+        m_fSpawnTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fEnemySpawnTime / fDenom;
         m_iUnk118 = iCount + 1;
         AEnemyTriggerEntry *pWave = &m_oWaves[m_iCurrentWave];
         TINT iState = pWave->m_iState;

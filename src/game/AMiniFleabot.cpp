@@ -74,7 +74,7 @@ AMiniFleabot::AMiniFleabot()
       m_fPulseScale(0.0f),
       // The effect's second argument is loaded as an integer, as in
       // AProjectileAirBlastGrenade and AProjectileFreezeRayCharged.
-      m_oPulse(0.5f, 0.0f), m_oShockwave(lbl_80196F48, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04, 0.25f)
+      m_oPulse(0.5f, 0.0f), m_oShockwave(lbl_80196F48, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.25f)
 {
     m_oModelRefs[0] = TNULL;
     m_oModelRefs[1] = TNULL;
@@ -564,7 +564,7 @@ void AMiniFleabot::StartShockwave()
                 oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
 
                 TVector4 vPosition = vHit;
-                vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
+                vPosition.y += AGameplayData::ms_pSingleton->m_pEffects->m_fShockwaveHeight;
                 oMatrix.SetTranslation(vPosition);
                 m_oShockwave.StartDelayed(oMatrix);
 

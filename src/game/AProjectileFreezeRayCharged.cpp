@@ -41,7 +41,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
       m_pCharger(TNULL),
       m_oPulse(1.0f, 0.1f, 30.0f),
       m_iChargeState(0),
-      m_oChargeBurst(lbl_80197090, *(const TINT *)&AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk04, 0.0f),
+      m_oChargeBurst(lbl_80197090, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f),
       m_pChargeEffect(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
@@ -53,12 +53,12 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
     }
 
     m_aSnowflakes[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f,
-                                           TMath::Max(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD0,
-                                                      AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD4)));
+                                           TMath::Max(AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMaxScale1,
+                                                      AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMaxScale2)));
 
     m_pCrystals = static_cast<ACrystalCentre *>(
         ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalCentre::ms_oClass));
-    m_pCrystals->LoadModelWithTime(TString8("fx_icecrystal03", 0), AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC4);
+    m_pCrystals->LoadModelWithTime(TString8("fx_icecrystal03", 0), AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeCrystalTime);
 }
 
 AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
@@ -133,7 +133,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
             lbl_80197068, m_vPosition, TVector4::VEC_POSY, TTRUE);
     }
 
-    m_vVelocity.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkB0 * a_fDeltaTime;
+    m_vVelocity.y += AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedAcceleration * a_fDeltaTime;
     TVector4 vStart(m_vPosition);
     AProjectile::Update(a_fDeltaTime);
 
@@ -143,18 +143,18 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     m_aSnowflakes[0]->SetPosition(m_vPosition);
     m_aSnowflakes[1]->SetPosition(m_vPosition);
 
-    TFLOAT fSpin = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkAC * a_fDeltaTime;
+    TFLOAT fSpin = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpin * a_fDeltaTime;
     m_aSnowflakes[0]->AddTurn(fSpin);
     m_aSnowflakes[1]->AddTurn(-fSpin);
     m_oPulse.Update(a_fDeltaTime);
 
     TFLOAT fHalf = 0.5f;
     TFLOAT fCharge = m_oPulse.GetValue() + 1.0f;
-    TFLOAT fFirst = (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD0 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC8) * fHalf * fCharge +
-                    AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC8;
+    TFLOAT fFirst = (AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMaxScale1 - AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMinScale1) * fHalf * fCharge +
+                    AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMinScale1;
     m_aSnowflakes[0]->m_vScale.Set(fFirst, fFirst, fFirst, 1.0f);
-    TFLOAT fSecond = (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD4 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkCC) * (1.0f - fCharge * fHalf) +
-                     AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkCC;
+    TFLOAT fSecond = (AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMaxScale2 - AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMinScale2) * (1.0f - fCharge * fHalf) +
+                     AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeMinScale2;
     m_aSnowflakes[1]->m_vScale.Set(fSecond, fSecond, fSecond, 1.0f);
 
     TVector4 vDirection(m_vPosition);
@@ -188,7 +188,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f) {
                 TUnk8008BBF0 oCallback;
                 TUINT32 uiCount = 0;
-                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&vHit, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC0,
+                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&vHit, AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeRadius,
                         &uiCount, &oCallback, 0, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;
@@ -199,21 +199,21 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 
                 TQuaternion oRotation;
                 oRotation.MatToQuat(TMatrix44::IDENTITY);
-                TINT iShards = AGameplayData::ms_pSingleton->m_pUnk34->m_iUnkB4;
+                TINT iShards = AGameplayData::ms_pSingleton->m_pEffects->m_iFreezeShards;
                 TFLOAT fTwoPi = lbl_801984D0;
                 TFLOAT fStep = fTwoPi / iShards;
                 // A [0, 1) range: the folded 0.0f still takes its .rodata entry here.
         oRotation.RotateAroundAxis(TVector4::VEC_POSY, fStep * ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 1.0f));
 
                 TVector4 vShardStart(vHit);
-                vShardStart.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkB8;
+                vShardStart.y += AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeShardHeight;
                 for (TINT i = 0; i < iShards; ++i) {
                     oRotation.RotateAroundAxis(TVector4::VEC_POSY, fStep);
                     TVector4 vAxis(0.0f, 0.0f, 1.0f, 1.0f);
                     TQuaternion::RotateVector(vAxis, oRotation, vAxis);
                     TVector4 vShard(vShardStart);
-                    vShard += vAxis * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkBC;
-                    vAxis *= AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk78;
+                    vShard += vAxis * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeShardSpread;
+                    vAxis *= AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed;
                     TUnk7F16D7CC *pShard = AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
                     if (pShard)
                         ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pCharger, 1);
@@ -221,7 +221,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 
                 TVector4 vUp(TVector4::VEC_NEGY);
                 TVector4 vPosition(vHit);
-                vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
+                vPosition.y += AGameplayData::ms_pSingleton->m_pEffects->m_fShockwaveHeight;
                 TMatrix44 oMatrix;
                 oMatrix.SetTranslation(vPosition);
                 if (TMath::Abs(TVector4::DotProduct3(vUp, TVector4::VEC_NEGY)) > 0.9f)
