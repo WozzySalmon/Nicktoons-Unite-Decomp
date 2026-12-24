@@ -2587,6 +2587,8 @@ game/Unk7F1617F0.cpp:
 	.ctors      start:0x7F314DA4 end:0x7F314DA8
 	.dtors      start:0x7F315688 end:0x7F31568C
 	.rodata     start:0x80087CD8 end:0x80088B48
+	.data       start:0x800B81CC end:0x800B81FC
+	.bss        start:0x8012B300 end:0x8012B374
 
 game/APropPickupable.cpp:
 	.vmtext     start:0x7F1684F4 end:0x7F16A238

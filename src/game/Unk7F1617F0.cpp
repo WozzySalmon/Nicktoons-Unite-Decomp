@@ -35,6 +35,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include "toshi/TMath.h"
+#include "toshi/TLoopIndex.h"
 #include "game/TUnk7F16C240.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
@@ -119,6 +120,79 @@ public:
 
     ANTWorldEntity *m_pEntity4; // 0x4
 };
+
+// The functions below are inline members in the original: GCC emits them
+// after the static initialiser, in the order it reads them (TUnk7F168320's
+// destructor, in its header, comes after them).
+inline TBOOL APropInteractable::Unk85()
+{
+    if (m_oFlags1D0.m_au[0] & 4)
+        return 1;
+    return 0;
+}
+
+inline TBOOL APropInteractable::Unk86()
+{
+    if (m_oFlags1D0.m_au[0] & 0x04000000)
+        return 1;
+    return 0;
+}
+
+inline TINT APropInteractable::Unk7F084688() { return m_iUnk1B6 <= 0; }
+
+inline TBOOL APropInteractable::Unk90()
+{
+    if (m_oFlags1D0.m_au[0] & 0x20)
+        return 1;
+    return 0;
+}
+
+inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
+
+inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
+
+inline TUnk7F1610D0 *APropInteractable::Unk93() { return (TUnk7F1610D0 *)m_iUnk2D8; }
+
+inline TINT APropInteractable::Unk7F08470C()
+{
+    if (m_oFlags1D0.m_au[0] & 0x40)
+        return 1;
+    return 0;
+}
+
+inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
+
+inline TINT APropInteractable::Unk97() { return m_iUnk1BC; }
+
+inline TINT APropInteractable::Unk7F084614()
+{
+    TINT iResult = 0;
+    if (m_pAnimD0->GetModelInstance()->m_uiUnk14 & 1) {
+        iResult = 1;
+    } else {
+        TBOOL bModel = m_pFilter1F4 != TNULL;
+        if (bModel) {
+            if (m_pFilter1F4->m_uiUnk14 & 1)
+                iResult = 1;
+        }
+    }
+    return iResult;
+}
+
+inline TFLOAT APropInteractable::Unk7F082CE0() { return Unk7F084640()->y * 0.5f; }
+
+// Accepts the other interactable and breakable props.
+inline TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
+{
+    if (m_pEntity4 != a_pEntity) {
+        if (a_pEntity->IsA(&APropInteractable::ms_oClass) ||
+            a_pEntity->IsA(&APropBreakable::ms_oClass))
+            return TTRUE;
+        if (a_pEntity->IsA(&APlayerEntity::ms_oClass))
+            return TFALSE;
+    }
+    return TFALSE;
+}
 
 // After TUnk7F168248: the original writes these classes' vtables first (the
 // last class defined comes first: TUnk7F0A7C68, TUnk7F168320, TUnk7F168248).
@@ -1308,9 +1382,6 @@ void APropInteractable::Unk7F167048(const TCHAR *a_szName)
 }
 
 // Throws out the material's debris, shared out over the explosion bones.
-// Not matched (12 differ): the original hoists the random-float scale out of
-// both loops and 1.5f only out of the inner one (f27/f28 swapped here), and
-// sets the random-vector call's r3 first.
 void APropInteractable::Unk7F1670AC()
 {
     if (m_iUnk348 == 10)
@@ -1338,7 +1409,7 @@ void APropInteractable::Unk7F1670AC()
         TINT iCount = s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind];
         TINT iPerPosition = iCount / iPositions;
         TINT iDone = 0;
-        for (TINT j = 0; j < s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind]; j++) {
+        for (TLoopIndex it(0); it.Index() < s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind]; it++) {
             vDir = Unk7F1AAA8C(2, 4.0f, 7.0f, 4);
             AProjectileDebris *pDebris =
                 (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, pPositions[iPosition], vDir);
@@ -1532,79 +1603,6 @@ TFLOAT APropInteractable::Unk7F08479C()
     if (bExtra)
         return ANTWorldEntity::Unk7F08479C() + 0.5f;
     return ANTWorldEntity::Unk7F08479C();
-}
-
-// The functions below are inline members in the original: GCC emits them
-// after the static initialiser, in this order.
-inline TBOOL APropInteractable::Unk85()
-{
-    if (m_oFlags1D0.m_au[0] & 4)
-        return 1;
-    return 0;
-}
-
-inline TBOOL APropInteractable::Unk86()
-{
-    if (m_oFlags1D0.m_au[0] & 0x04000000)
-        return 1;
-    return 0;
-}
-
-inline TINT APropInteractable::Unk7F084688() { return m_iUnk1B6 <= 0; }
-
-inline TBOOL APropInteractable::Unk90()
-{
-    if (m_oFlags1D0.m_au[0] & 0x20)
-        return 1;
-    return 0;
-}
-
-inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
-
-inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
-
-inline TUnk7F1610D0 *APropInteractable::Unk93() { return (TUnk7F1610D0 *)m_iUnk2D8; }
-
-inline TINT APropInteractable::Unk7F08470C()
-{
-    if (m_oFlags1D0.m_au[0] & 0x40)
-        return 1;
-    return 0;
-}
-
-inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
-
-inline TINT APropInteractable::Unk97() { return m_iUnk1BC; }
-
-inline TINT APropInteractable::Unk7F084614()
-{
-    TINT iResult = 0;
-    if (m_pAnimD0->GetModelInstance()->m_uiUnk14 & 1) {
-        iResult = 1;
-    } else {
-        TBOOL bModel = m_pFilter1F4 != TNULL;
-        if (bModel) {
-            if (m_pFilter1F4->m_uiUnk14 & 1)
-                iResult = 1;
-        }
-    }
-    return iResult;
-}
-
-inline TFLOAT APropInteractable::Unk7F082CE0() { return Unk7F084640()->y * 0.5f; }
-
-// Inline members emitted after the static initialiser (continued).
-// Accepts the other interactable and breakable props.
-inline TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
-{
-    if (m_pEntity4 != a_pEntity) {
-        if (a_pEntity->IsA(&APropInteractable::ms_oClass) ||
-            a_pEntity->IsA(&APropBreakable::ms_oClass))
-            return TTRUE;
-        if (a_pEntity->IsA(&APlayerEntity::ms_oClass))
-            return TFALSE;
-    }
-    return TFALSE;
 }
 
 // The collision callback's slot 7: a_pEntity is the collision object hit.

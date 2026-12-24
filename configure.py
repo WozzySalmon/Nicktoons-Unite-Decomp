@@ -1080,7 +1080,7 @@ config.libs = [
             Object(Matching, "game/ADPL1RatCatchingState.cpp"),
             Object(Matching, "game/Unk7F04F9F8.cpp"),
             Object(NonMatching, "game/AGUIDisplayContext.cpp"),
-            Object(NonMatching, "game/Unk7F1617F0.cpp"),
+            Object(Matching, "game/Unk7F1617F0.cpp"),
             Object(Matching, "game/AGhost.cpp"),
             Object(Matching, "game/AMiniFleabot.cpp"),
             Object(Matching, "game/AWeaponBubbleWand.cpp"),

@@ -23,20 +23,6 @@ public:
 // T2DynamicVector<TString8> of names.
 class TUnk7F04616C {
 public:
-    // Counts through the names. The class is a guess: to GCC the original's
-    // loop index isn't a plain variable (it multiplies it by 12 on every pass
-    // instead of stepping an offset), so an object held it or something took
-    // it by reference.
-    class Iterator {
-    public:
-        Iterator(TINT a_iIndex) : m_iIndex(a_iIndex) {}
-
-        TINT Index() const { return m_iIndex; }
-        void operator++(int) { m_iIndex++; }
-
-        TINT m_iIndex;
-    };
-
     const TCHAR **m_apszNames00;                // 0x0
     TINT m_iNumNames04;                         // 0x4
     T2DynamicVector<TString8> *m_pNameVector08; // 0x8

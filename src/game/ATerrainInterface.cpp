@@ -10,6 +10,7 @@
 #include "game/Unk7F28E5DC.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/T2DList.h"
+#include "toshi/TLoopIndex.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TModel.h"
 #include "toshi/TRenderInterface.h"
@@ -132,7 +133,7 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         iCount = a_pArg->m_iNumNames04;
         bFromArray = TTRUE;
     }
-    for (TUnk7F04616C::Iterator it(0); it.Index() < iCount; it++) {
+    for (TLoopIndex it(0); it.Index() < iCount; it++) {
         const TCHAR *szName;
         if (bFromArray)
             szName = a_pArg->m_apszNames00[it.Index()];
