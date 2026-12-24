@@ -45,19 +45,19 @@ public:
     virtual void SetActorName(const TCHAR *a_szName); // slot 3
     // Slot 4 takes the frame time (ANTWorldEntity's passes f1 on to slot 11;
     // ASSeqController's update passes it to the actors).
-    virtual void Unk4(TFLOAT a_fDeltaTime) = 0;
+    virtual void TickActor(TFLOAT a_fDeltaTime) = 0;
     // Slot 5 starts a sequence instruction for the actor (the type, then the
     // instruction, ASSeq.h); TTRUE when the actor takes it.
-    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk) = 0;
+    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk) = 0;
     // Slot 6 starts (a_iUnk1 != 0) or ends a sequence for the actor.
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
     // Slot 7 updates the running instruction (its type in r4, the
     // instruction in r5, the frame time in f1). It returns TTRUE once the
     // instruction is done (ANTCharEntity's and ACrocker's set r3; ASSeq
     // ignores it).
-    virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
+    virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
     // TTRUE when the entity is idle (fn_7F083348 tests the state at 0x30).
-    virtual TBOOL Unk8() = 0;
+    virtual TBOOL IsIdle() = 0;
     virtual TINT Unk7F23A158(); // slot 9
     // Detaches an entity (ANTWorldEntityAnimated's reads r4).
     virtual void DetachEntity(class ANTWorldEntity *a_pEntity); // slot 10
@@ -122,10 +122,10 @@ public:
     void NormaliseRotation();
     virtual ~ANTWorldEntity(); // slot 1
 
-    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
-    virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk); // slot 7
-    virtual TBOOL Unk8(); // slot 8
+    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk); // slot 5
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
+    virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk); // slot 7
+    virtual TBOOL IsIdle(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the overrides read f1
     // Slot 12 sets the rotation (0x50) and the translation (0x60) from a
     // matrix; GetTransform returns them as one.
@@ -203,7 +203,7 @@ public:
     virtual TBOOL Unk7F0846BC() { return TFALSE; } // slot 52
     virtual TINT Unk7F0846C4() { return 0; } // slot 53: APropBreakable compares the result with 1
     virtual TINT Unk7F0846CC() { return 0; } // slot 54: AAbilityPod's override returns 1
-    virtual void Unk4(TFLOAT a_fDeltaTime) { Tick(a_fDeltaTime); } // slot 4
+    virtual void TickActor(TFLOAT a_fDeltaTime) { Tick(a_fDeltaTime); } // slot 4
     virtual void UpdateAttachments() {} // slot 55
     virtual TINT Unk7F08470C() { return 0; } // slot 56
     // Writes the vector of slot 28 scaled and turned to screen axes.

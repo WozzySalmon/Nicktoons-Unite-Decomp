@@ -214,7 +214,7 @@ void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, 
     T2GUIRenderer *pRenderer = GetRenderer();
     TFLOAT fX = a_fX;
     pRenderer->SetMaterial(m_pMaterial);
-    pRenderer->Unk11(a_iColour);
+    pRenderer->SetColour(a_iColour);
     TFLOAT fXToUV = 1.0f / pRenderer->GetWidth(m_pMaterial);
     TFLOAT fYToUV = 1.0f / pRenderer->GetHeight(m_pMaterial);
     const TWCHAR *pChar = a_wszText;

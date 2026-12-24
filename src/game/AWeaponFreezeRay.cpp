@@ -63,7 +63,7 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
     m_pUnk18 = TNULL;
 }
 
-void AWeaponFreezeRay::Unk64(void *a_pUnk)
+void AWeaponFreezeRay::AttachTo(void *a_pUnk)
 {
     {
         TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
@@ -90,7 +90,7 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
     }
 }
 
-void AWeaponFreezeRay::Unk70()
+void AWeaponFreezeRay::UpdateAttachments()
 {
     TMatrix44 oMatrix;
     m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
@@ -125,7 +125,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TMatrix44 oMatrix;
     m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
     vPosition = oMatrix.GetTranslation();
-    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(Unk60());
+    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(GetEntity());
     // The motor is also the part whose slot 11 gives the damage value.
     TUnk7F193680Part *pPart = (TUnk7F193680Part *)pEntity->m_oComponents.m_pMotor;
     TFLOAT fDamage = pPart->Unk5C();
@@ -159,7 +159,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     GetShotCost(a_bUnk, 1);
 }
 
-TVector4 AWeaponFreezeRay::Unk74()
+TVector4 AWeaponFreezeRay::GetMuzzlePosition()
 {
     TMatrix44 oMatrix;
     m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
@@ -168,5 +168,5 @@ TVector4 AWeaponFreezeRay::Unk74()
 }
 
 inline TINT AWeaponFreezeRay::GetWeaponType() { return 0xF; }
-inline void *AWeaponFreezeRay::Unk6C() { return m_pUnk18; }
+inline void *AWeaponFreezeRay::GetWeaponModel() { return m_pUnk18; }
 inline TBOOL AWeaponFreezeRay::IsVisible() { return (TBOOL)m_iUnk24; }

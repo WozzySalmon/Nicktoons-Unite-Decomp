@@ -20,11 +20,11 @@ public:
     AProjectileDoodleBob();
     virtual ~AProjectileDoodleBob();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk11(void *a_pThrower);
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual void SetThrower(void *a_pThrower);
 
     void CreateAnimations();
     void HideModel();
@@ -43,7 +43,7 @@ public:
     TUnk7F022F6C *m_pAnim44; // 0x44
     TUnk7F022F6C *m_pAnim48; // 0x48
     TUnk7F022F6C *m_pAnim4C; // 0x4C
-    void *m_pUnk50;          // 0x50: the entity that threw it (Unk11)
+    void *m_pUnk50;          // 0x50: the entity that threw it (SetThrower)
     TFLOAT m_fUnk54;         // 0x54
     TUINT8 m_aUnk58[8];      // 0x58
     TVector4 m_vUnk60;       // 0x60
@@ -62,6 +62,6 @@ public:
 
 
 // GCC emits the class's inline functions after the static initialiser.
-inline void AProjectileDoodleBob::Unk11(void *a_pThrower) { m_pUnk50 = a_pThrower; }
+inline void AProjectileDoodleBob::SetThrower(void *a_pThrower) { m_pUnk50 = a_pThrower; }
 
 #endif

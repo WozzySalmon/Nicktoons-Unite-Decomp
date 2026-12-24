@@ -22,12 +22,12 @@ extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 TDEFINE_CLASS(AParticleEmitRing, AParticleEmitStrategy, 0x10000, 4);
 
-void AParticleEmitRing::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
+void AParticleEmitRing::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetRequiredPropertyValue(m_fRadius, g_strRadius);
 }
 
-void AParticleEmitRing::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+void AParticleEmitRing::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     const TFLOAT fTwoPi = g_fTwoPi;

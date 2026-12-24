@@ -106,7 +106,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         // AGiantClam::Tick has the same gap before the same
         // bounce calls, so an inline both use may be the real source.
         TVector3 vUnused;
-        pMotor->Unk17(vPos);
+        pMotor->GetVelocity(vPos);
         TFLOAT fUp = -13.0f - vPos.y;
 
         if (m_aUnk174.At(i)->IsPlayerControlled()) {

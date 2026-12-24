@@ -18,12 +18,12 @@ class TUnk7F1CEA3C : public TUnk7F1CAEC0 {
 public:
     TUnk7F1CEA3C(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1CEA3C();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     void CreateBackground();
     void CreateTextBox();

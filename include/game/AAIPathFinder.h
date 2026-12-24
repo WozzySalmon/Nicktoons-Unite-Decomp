@@ -30,7 +30,7 @@ class AAIPathFinder : public ANTEntityComponent {
 public:
     AAIPathFinder();
     virtual ~AAIPathFinder();
-    virtual void Unk8(); // ANTEntityComponent's slot 8
+    virtual void ResetComponent(); // ANTEntityComponent's slot 8
 
     TBOOL Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction);
     TINT PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius);
@@ -44,7 +44,7 @@ public:
     TBOOL Triangulate(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind);
     TBOOL IsBlocked(TINT a_eProbeResult);
 
-    AAIMoveProbe *m_pProbe;               // 0x18: found by Unk8
+    AAIMoveProbe *m_pProbe;               // 0x18: found by ResetComponent
     TINT m_iUnk1C;                        // 0x1C: 0xFF at construction
     TUnk7F1BF6C0 m_oStartCache;           // 0x20
     TUnk7F1BF6C0 m_oEndCache;             // 0x50

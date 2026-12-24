@@ -228,32 +228,32 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_pUnk64->AddChildTail(m_pUnk68);
     m_pUnk64->AddChildTail(m_pUnk6C);
     AddChildTail(m_pUnk64);
-    Unk12();
+    Unhighlight();
 }
 
 
-void TUnk7F213EE8::Unk11()
+void TUnk7F213EE8::Highlight()
 {
-    TUnk7F211480::Unk11();
+    TUnk7F211480::Highlight();
     T2GUIElement *pPicture = m_pUnk64;
     m_iUnk90 = 1;
     pPicture->RemoveFromParent();
     AddChildTail(m_pUnk64);
-    m_pUnk70->Unk11();
-    m_pUnk74->Unk11();
+    m_pUnk70->Highlight();
+    m_pUnk74->Highlight();
     m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkAC;
     m_pUnk74->SetChosen(1);
 }
 
 
-void TUnk7F213EE8::Unk12()
+void TUnk7F213EE8::Unhighlight()
 {
     m_iUnk90 = 0;
     m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkB0;
     m_pUnk74->SetChosen(0);
-    m_pUnk70->Unk12();
-    m_pUnk74->Unk12();
-    TUnk7F211480::Unk12();
+    m_pUnk70->Unhighlight();
+    m_pUnk74->Unhighlight();
+    TUnk7F211480::Unhighlight();
 }
 
 
@@ -275,7 +275,7 @@ void TUnk7F213EE8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 }
 
 
-void TUnk7F213EE8::Unk13(TFLOAT a_fUnk) { TUnk7F211480::Unk13(a_fUnk); }
+void TUnk7F213EE8::UpdateEntry(TFLOAT a_fUnk) { TUnk7F211480::UpdateEntry(a_fUnk); }
 
 
 TINT TUnk7F213EE8::Unk14(const TUINT32 *a_puiFlags)

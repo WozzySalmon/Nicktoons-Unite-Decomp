@@ -17,7 +17,7 @@ APickupHealth::APickupHealth()
 
 // Inline: the original emits it after the static initialiser and the inline
 // APickupSmall destructor.
-inline TINT APickupHealth::Unk73()
+inline TINT APickupHealth::GetAmount()
 {
     return 10;
 }

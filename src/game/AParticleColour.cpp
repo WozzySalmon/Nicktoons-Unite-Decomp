@@ -77,7 +77,7 @@ void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 }
 
 // Tints the C0 colour's red, green and blue by a_uiColour's.
-void AParticleColour::Unk5(TUINT32 a_uiColour)
+void AParticleColour::Tint(TUINT32 a_uiColour)
 {
     TINT iArg0 = (a_uiColour >> 24);
     TINT iArg1 = ((a_uiColour >> 16) & 0xFF);

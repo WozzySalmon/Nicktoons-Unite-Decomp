@@ -21,7 +21,7 @@ TUnk7F00DD40::TUnk7F00DD40(AFrontEndMainMenuState *a_pState)
 
 void BobColourLeaveCallback(void *a_pData);
 
-void TUnk7F00DD40::Unk01()
+void TUnk7F00DD40::Open()
 {
     for (TINT i = 0; i < 1; i++) {
         m_aEntries[i].m_pScreen = this;
@@ -50,7 +50,7 @@ void TUnk7F00DD40::Unk01()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), BobColourLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 TUnk7F00DD40::~TUnk7F00DD40()
@@ -68,11 +68,11 @@ void TUnk7F00DD40::ShowValue()
     }
 }
 
-void TUnk7F00DD40::Unk02()
+void TUnk7F00DD40::Close()
 {
 }
 
-void TUnk7F00DD40::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00DD40::Update(TFLOAT a_fDeltaTime)
 {
     StoreValue();
 
@@ -96,11 +96,11 @@ void TUnk7F00DD40::StoreValue()
     lbl_80195920 = m_pToggle->m_iValue == 0;
 }
 
-void TUnk7F00DD40::Unk08()
+void TUnk7F00DD40::OnDeactivate()
 {
 }
 
-void TUnk7F00DD40::Unk07()
+void TUnk7F00DD40::OnActivate()
 {
 }
 

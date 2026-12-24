@@ -29,7 +29,7 @@ public:
     virtual AGhostRatBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
-    virtual TINT Unk145(); // slot 145
+    virtual TINT GetEnemyType(); // slot 145
     virtual void Reset(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers, all before the static initialiser.

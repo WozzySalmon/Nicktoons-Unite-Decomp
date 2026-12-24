@@ -48,21 +48,21 @@ TUnk7F243BF8::TUnk7F243BF8(TINT a_iUnk)
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3C8), 0.0f);
 }
 
-void TUnk7F243BF8::Unk28()
+void TUnk7F243BF8::Cancel()
 {
     switch (m_iStep) {
     case 2:
     case 3:
     case 5:
         while (m_iStep != 7)
-            Unk27(0.0f);
+            RunStep(0.0f);
         break;
     }
 }
 
-GCSaveLoadState *TUnk7F243BF8::Unk27(TFLOAT a_fDeltaTime)
+GCSaveLoadState *TUnk7F243BF8::RunStep(TFLOAT a_fDeltaTime)
 {
-    GCSaveLoadState::Unk27(a_fDeltaTime);
+    GCSaveLoadState::RunStep(a_fDeltaTime);
 
     m_fTime += a_fDeltaTime;
     switch (m_iStep) {

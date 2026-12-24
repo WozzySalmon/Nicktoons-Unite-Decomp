@@ -42,7 +42,7 @@ void TUnk7F2220F8::SetCount(TINT a_iCount)
 }
 
 // Places every particle on a spiral around the emitter.
-TBOOL TUnk7F2220F8::Unk14(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F2220F8::Update(TFLOAT a_fDeltaTime)
 {
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oPositions[i] = m_vUnk10;
@@ -58,7 +58,7 @@ TBOOL TUnk7F2220F8::Unk14(TFLOAT a_fDeltaTime)
 
 
 // Gives every particle a random age, the emitter position and a white colour.
-void TUnk7F2220F8::Unk12()
+void TUnk7F2220F8::InitParticles()
 {
     AllocatePages();
     TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
@@ -81,7 +81,7 @@ void TUnk7F2220F8::Reset()
 }
 
 // Writes one quad per particle into the render batches.
-void TUnk7F2220F8::Unk15()
+void TUnk7F2220F8::Render()
 {
     if (m_uiUnk2 == 0)
         return;

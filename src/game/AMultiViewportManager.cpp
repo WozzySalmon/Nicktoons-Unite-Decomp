@@ -147,7 +147,7 @@ static TFLOAT UnkStripped2()
 }
 
 // Out of line: the original has it after SetUpCamera.
-void AMultiViewportManager::Unk03()
+void AMultiViewportManager::DestroyAll()
 {
     DestroyViewports();
 }

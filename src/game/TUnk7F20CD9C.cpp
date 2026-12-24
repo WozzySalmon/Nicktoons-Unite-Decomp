@@ -153,10 +153,10 @@ void TUnk7F20CD9C::SetWarningColour(TINT a_iMode)
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
     if (a_iMode == 1)
         m_pUnkB4->m_oPicture.m_iUnk3C = (TINT)(pBlock->m_fUnkFC * 255.0f) << 24 | (TINT)(pBlock->m_fUnk100 * 255.0f) << 16 |
-                                        (TINT)(pBlock->m_fUnk104 * 255.0f) << 8 | (TINT)(m_pUnkB8->Unk16() * 255.0f);
+                                        (TINT)(pBlock->m_fUnk104 * 255.0f) << 8 | (TINT)(m_pUnkB8->GetAnimatedAlpha() * 255.0f);
     else {
         TINT iWhite = 0xFF;
-        m_pUnkB4->m_oPicture.m_iUnk3C = iWhite << 24 | iWhite << 16 | iWhite << 8 | (TINT)(m_pUnkB4->Unk16() * 255.0f);
+        m_pUnkB4->m_oPicture.m_iUnk3C = iWhite << 24 | iWhite << 16 | iWhite << 8 | (TINT)(m_pUnkB4->GetAnimatedAlpha() * 255.0f);
     }
 }
 
@@ -225,8 +225,8 @@ void TUnk7F20CD9C::StartFades()
 
 void TUnk7F20CD9C::SetFadesRunning(TINT a_iRunning)
 {
-    m_pUnkB4->Unk14(a_iRunning, 0, 1);
-    m_pUnkB8->Unk14(a_iRunning, 0, 1);
+    m_pUnkB4->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pUnkB8->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
 void TUnk7F20CD9C::ScaleCharacterPicture(TFLOAT a_fScale)
@@ -269,7 +269,7 @@ void TUnk7F20CD9C::SetFadeSpeed(TFLOAT a_fUnk)
     m_pUnkB8->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F20CD9C::Unk13()
+void TUnk7F20CD9C::OnColourAnimationEnd()
 {
-    m_pUnkB4->Unk15(m_pUnkB8->Unk16());
+    m_pUnkB4->SetAnimatedAlpha(m_pUnkB8->GetAnimatedAlpha());
 }

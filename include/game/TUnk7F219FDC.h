@@ -20,17 +20,17 @@ public:
     // Slot 1 (fn_7F20DB18): steps the colour and alpha animations.
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Sets the colour (0xRRGGBBAA).
-    virtual void Unk11(TUINT32 a_uiColour);
+    virtual void SetBaseColour(TUINT32 a_uiColour);
     // The colour to fade to; this one calls itself.
-    virtual TUINT32 Unk12();
+    virtual TUINT32 GetBaseColour();
     // Tells the owner (m_pOwner) that the colour animation ended.
-    virtual void Unk13();
+    virtual void OnColourAnimationEnd();
     // Sets the alpha animation: running, instant start, direction.
-    virtual void Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown);
-    virtual void Unk15(TFLOAT a_fAlpha);
-    virtual TFLOAT Unk16();
+    virtual void SetAlphaAnimation(TINT a_iRunning, TINT a_iInstant, TINT a_iDown);
+    virtual void SetAnimatedAlpha(TFLOAT a_fAlpha);
+    virtual TFLOAT GetAnimatedAlpha();
     // Steps the alpha animation.
-    virtual void Unk17(TFLOAT a_fDeltaTime);
+    virtual void UpdateAlphaAnimation(TFLOAT a_fDeltaTime);
 
     // Starts (a_iActive) or stops the colour animation from the base colour.
     void StartColourAnimation(TINT a_iActive, TINT a_iLoop);

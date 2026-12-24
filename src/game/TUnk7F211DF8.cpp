@@ -299,18 +299,18 @@ void TUnk7F211DF8::Create(const TUnk7F1D7E78 *a_pRecord)
     SetDimensions(fFrameWidth * fScale, fFrameHeight * fScale);
 }
 
-void TUnk7F211DF8::Unk11()
+void TUnk7F211DF8::Highlight()
 {
     m_pUnk9C->RemoveFromParent();
     AddChildTail(m_pUnk9C);
-    TUnk7F211480::Unk11();
+    TUnk7F211480::Highlight();
     m_pUnk64->RemoveFromParent();
     AddChildTail(m_pUnk64);
     m_iUnk94 = 1;
-    m_pUnk84->Unk11();
-    m_pUnk88->Unk11();
-    m_pUnk7C->Unk11();
-    m_pUnk80->Unk11();
+    m_pUnk84->Highlight();
+    m_pUnk88->Highlight();
+    m_pUnk7C->Highlight();
+    m_pUnk80->Highlight();
     m_pUnkA0->SetColourA(0xFFFFFFFF);
     m_pUnkA0->SetGlowAlpha(1.0f);
     m_pUnk84->SetAlpha(1.0f);
@@ -321,14 +321,14 @@ void TUnk7F211DF8::Unk11()
     m_iPulsing = 1;
 }
 
-void TUnk7F211DF8::Unk12()
+void TUnk7F211DF8::Unhighlight()
 {
-    TUnk7F211480::Unk12();
+    TUnk7F211480::Unhighlight();
     m_iUnk94 = 0;
-    m_pUnk84->Unk12();
-    m_pUnk88->Unk12();
-    m_pUnk7C->Unk12();
-    m_pUnk80->Unk12();
+    m_pUnk84->Unhighlight();
+    m_pUnk88->Unhighlight();
+    m_pUnk7C->Unhighlight();
+    m_pUnk80->Unhighlight();
     TFLOAT fFrameAlpha = 0.5f;
     m_pUnkA0->SetColourA(0xFFFFFF7F);
     m_pUnkA0->SetGlowAlpha(fFrameAlpha);
@@ -363,11 +363,11 @@ void TUnk7F211DF8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
 }
 
-void TUnk7F211DF8::Unk13(TFLOAT a_fDeltaTime)
+void TUnk7F211DF8::UpdateEntry(TFLOAT a_fDeltaTime)
 {
-    TUnk7F211480::Unk13(a_fDeltaTime);
-    m_pUnk7C->Unk13(a_fDeltaTime);
-    m_pUnk80->Unk13(a_fDeltaTime);
+    TUnk7F211480::UpdateEntry(a_fDeltaTime);
+    m_pUnk7C->UpdateEntry(a_fDeltaTime);
+    m_pUnk80->UpdateEntry(a_fDeltaTime);
     if (m_iPulsing == 1)
         UpdatePulse(a_fDeltaTime);
 }
@@ -552,12 +552,12 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
     AddChildTail(m_pUnk58);
 }
 
-void TUnk7F2132F0::Unk11()
+void TUnk7F2132F0::Highlight()
 {
-    TUnk7F038B90::Unk11();
+    TUnk7F038B90::Highlight();
     m_iUnk70 = 1;
-    m_pUnk64->Unk11();
-    m_pUnk68->Unk11();
+    m_pUnk64->Highlight();
+    m_pUnk68->Highlight();
     m_pUnk64->SetAlpha(1.0f);
     m_pUnk68->SetAlpha(1.0f);
     if (m_pUnk5C) {
@@ -567,12 +567,12 @@ void TUnk7F2132F0::Unk11()
     }
 }
 
-void TUnk7F2132F0::Unk12()
+void TUnk7F2132F0::Unhighlight()
 {
-    TUnk7F038B90::Unk12();
+    TUnk7F038B90::Unhighlight();
     m_iUnk70 = 0;
-    m_pUnk64->Unk12();
-    m_pUnk68->Unk12();
+    m_pUnk64->Unhighlight();
+    m_pUnk68->Unhighlight();
     m_pUnk64->SetAlpha(m_fAlpha);
     m_pUnk68->SetAlpha(m_fAlpha);
     if (m_pUnk5C) {
@@ -600,9 +600,9 @@ void TUnk7F2132F0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_pUnk58->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-void TUnk7F2132F0::Unk13(TFLOAT a_fDeltaTime)
+void TUnk7F2132F0::UpdateEntry(TFLOAT a_fDeltaTime)
 {
-    TUnk7F038B90::Unk13(a_fDeltaTime);
+    TUnk7F038B90::UpdateEntry(a_fDeltaTime);
     if (m_pUnk5C && m_iUnk84 == 1)
         UpdateSpin(a_fDeltaTime);
 }

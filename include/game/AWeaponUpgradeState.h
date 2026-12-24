@@ -35,12 +35,12 @@ public:
     TUnk7F1CF054(AWeaponUpgradeState *a_pState) __asm__("fn_7F1CF054");
     virtual ~TUnk7F1CF054();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
-    virtual void Unk12();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
+    virtual void Layout();
     // In the class: written out after the static initialiser, as the
     // original has it.
-    virtual TINT Unk13() { return m_iUnk64; }
-    virtual TINT Unk14(TINT a_iIndex) = 0;
+    virtual TINT GetAnswer() { return m_iUnk64; }
+    virtual TINT GetEntryAnswer(TINT a_iIndex) = 0;
 
     TUnk7F21A4EC *m_pUnk50;     // 0x50: the frame
     T2GUITextBox **m_ppUnk54;   // 0x54: the entries' texts
@@ -75,15 +75,15 @@ public:
 class TUnk7F1D06E4 : public TUnk7F1CF054 {
 public:
     TUnk7F1D06E4(AWeaponUpgradeState *a_pState) TSTRIPPED;
-    virtual void Unk12() __asm__("fn_7F1D0050");
-    virtual TINT Unk14(TINT a_iIndex);
+    virtual void Layout() __asm__("fn_7F1D0050");
+    virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 
 class TUnk7F1D0704 : public TUnk7F1CF054 {
 public:
     TUnk7F1D0704(AWeaponUpgradeState *a_pState) TSTRIPPED;
-    virtual void Unk12() __asm__("fn_7F1D035C");
-    virtual TINT Unk14(TINT a_iIndex);
+    virtual void Layout() __asm__("fn_7F1D035C");
+    virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 
 inline TUnk7F1D06E4::TUnk7F1D06E4(AWeaponUpgradeState *a_pState)
@@ -109,8 +109,8 @@ public:
     TUnk7F1D41B4(AWeaponUpgradeState *a_pState);
     virtual ~TUnk7F1D41B4();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TINT Unk13();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TINT GetAnswer();
 
     TBOOL MoveSelection(TINT a_iDirection, TINT a_iList);
 
@@ -144,7 +144,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk23();
+    virtual TINT CheckForControllerRemoval();
 
     void ShowUpgradePage();
     void ShowUndoQuestion();
@@ -170,6 +170,6 @@ public:
     TINT m_iUnk74;            // 0x74: saved HUD flags
 };
 
-inline TINT AWeaponUpgradeState::Unk23() { return 1; }
+inline TINT AWeaponUpgradeState::CheckForControllerRemoval() { return 1; }
 
 #endif

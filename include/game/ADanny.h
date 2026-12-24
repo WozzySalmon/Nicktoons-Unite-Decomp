@@ -29,7 +29,7 @@ public:
     ADanny();
     virtual ~ADanny();
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual TINT GetState(); // slot 24
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
@@ -56,7 +56,7 @@ public:
     virtual TBOOL Unk7F0A3BDC(); // slot 155: fn_7F0944A0
     virtual void Unk7F0A3CFC(); // slot 156: fn_7F094514
     virtual void Unk7F0A3D8C(TINT a_iUnk); // slot 157: fn_7F094590
-    virtual TFLOAT Unk158(); // slot 158: fn_7F094698
+    virtual TFLOAT GetEffectHeight(); // slot 158: fn_7F094698
     virtual void Unk7F0A7654(); // slot 159: fn_7F0946A8
     virtual void Attack(TINT); // slot 162: fn_7F092BA4
     virtual TBOOL CanAttack(TINT); // slot 163: fn_7F092B48
@@ -67,7 +67,7 @@ public:
     virtual void PlaySpecialSound(); // slot 188: fn_7F095100
     virtual TBOOL CanUseSpecial(); // slot 192: fn_7F0947DC
     virtual void UseSpecial(TINT); // slot 193: fn_7F09485C
-    virtual const TCHAR *Unk195(); // slot 195: fn_7F095020
+    virtual const TCHAR *GetCharacterName(); // slot 195: fn_7F095020
     virtual TINT GetNumIdleAnimations(); // slot 196: fn_7F09502C
     virtual TINT PlayIdleAnimation(TINT); // slot 197: fn_7F095034
     virtual TINT Unk7F0A772C(); // slot 198: fn_7F095720 (inline: after the static initialiser)

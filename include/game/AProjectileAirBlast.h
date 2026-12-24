@@ -20,9 +20,9 @@ public:
     AProjectileAirBlast();
     virtual ~AProjectileAirBlast();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform);
     void CreateAnimations();

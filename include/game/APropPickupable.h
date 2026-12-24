@@ -26,14 +26,14 @@ public:
     virtual TBOOL Unk7F08469C(); // slot 48
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
 
-    virtual void Unk84(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
-    virtual TBOOL Unk85(); // slot 85: returns m_iUnk1FC ("CanBeThrown")
-    virtual TBOOL Unk86(); // slot 86: APropBomb's slot 49 tests it
-    virtual void Unk87(); // slot 87
-    virtual void Unk88(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88
+    virtual void SetHeldLook(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
+    virtual TBOOL CanBeThrown(); // slot 85: returns m_iUnk1FC ("CanBeThrown")
+    virtual TBOOL IsHeld(); // slot 86: APropBomb's slot 49 tests it
+    virtual void OnReleased(); // slot 87
+    virtual void CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88
     virtual TINT Unk89(); // slot 89
-    virtual TBOOL Unk90(); // slot 90: APropBomb's override returns 1
-    virtual void Unk91(); // slot 91
+    virtual TBOOL IsBomb(); // slot 90: APropBomb's override returns 1
+    virtual void ResetPickupState(); // slot 91
 
     void SetHolder(TObject &a_rObject);
     void PickUpBy(TObject &a_rObject);

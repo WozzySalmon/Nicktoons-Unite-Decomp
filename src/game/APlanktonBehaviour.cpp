@@ -99,7 +99,7 @@ TBOOL APlanktonBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     if (a_iUnk == 0) {
         bResult = !((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator->FaceDirection(vDir);
     } else {
-        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(vDir);
+        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(vDir);
         bResult = TTRUE;
     }
     return bResult;

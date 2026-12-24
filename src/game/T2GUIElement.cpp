@@ -113,7 +113,7 @@ void T2GUIElement::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void T2GUIElement::Unk2()
+void T2GUIElement::PreRender()
 {
     TVector2 vecAnchorPos(0.0f, 0.0f);
     TVector2 vecPivotPos(0.0f, 0.0f);
@@ -194,15 +194,15 @@ void T2GUIElement::Render()
     T2GUIElement *pChild = GetFirstChild();
     while (pChild) {
         if (pChild->IsVisible()) {
-            pChild->Unk2();
+            pChild->PreRender();
             pChild->Render();
-            pChild->Unk4();
+            pChild->PostRender();
         }
         pChild = GetNextChild(pChild);
     }
 }
 
-void T2GUIElement::Unk4()
+void T2GUIElement::PostRender()
 {
     lbl_80196140->PopTransform();
 }
@@ -343,7 +343,7 @@ void T2GUIElement::GetInvScreenTransform(T2GUITransform &a_rOutTransform)
     transform.GetInverse(a_rOutTransform);
 }
 
-TBOOL T2GUIElement::Unk10(const TFLOAT *a_pfPoint)
+TBOOL T2GUIElement::IsPointInside(const TFLOAT *a_pfPoint)
 {
     TFLOAT fMinX, fMinY;
     TFLOAT fMaxX, fMaxY;

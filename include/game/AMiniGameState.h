@@ -16,14 +16,14 @@ public:
     virtual ~AMiniGameState();
 
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk27(TFLOAT a_fDeltaTime) = 0;
+    virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime) = 0;
 
     TBOOL m_bUnk58; // 0x58
 };
 
 inline TBOOL AMiniGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_bUnk58 && !Unk27(a_fDeltaTime))
+    if (m_bUnk58 && !UpdateGame(a_fDeltaTime))
         return TFALSE;
 
     return ANTGameState::OnUpdate(a_fDeltaTime);

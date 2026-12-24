@@ -52,11 +52,11 @@ void TUnk7F00D43C::OnRemoval()
             m_pScreen->SwitchTo(pNext);
         } else {
             m_pScreen->DeleteMemory();
-            m_pScreen->Unk10(8);
+            m_pScreen->SetStep(8);
         }
     } else {
         m_pScreen->DeleteMemory();
-        m_pScreen->Unk10(0);
+        m_pScreen->SetStep(0);
     }
 }
 
@@ -73,7 +73,7 @@ TUnk7F00D59C::TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck)
 void Unk7F00DCF0(void *a_pData);
 void Unk7F00DD00(void *a_pData);
 
-void TUnk7F00D59C::Unk01()
+void TUnk7F00D59C::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
@@ -84,14 +84,14 @@ void TUnk7F00D59C::Unk01()
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 TUnk7F00D59C::~TUnk7F00D59C()
 {
 }
 
-void TUnk7F00D59C::Unk02()
+void TUnk7F00D59C::Close()
 {
 }
 
@@ -118,7 +118,7 @@ void TUnk7F00D59C::UseSlotZero()
     g_oTheApp.m_unk70 = iSlot;
 }
 
-void TUnk7F00D59C::Unk10(TINT a_iStep)
+void TUnk7F00D59C::SetStep(TINT a_iStep)
 {
     switch (a_iStep) {
     case 9: {
@@ -142,7 +142,7 @@ void TUnk7F00D59C::Unk10(TINT a_iStep)
     m_iUnk08 = a_iStep;
 }
 
-void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
@@ -162,7 +162,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
         if (m_iAnswer == 0)
             m_iUnk08 = 6;
         else
-            Unk10(10);
+            SetStep(10);
         break;
     case 6: {
         UseSlotZero();
@@ -170,7 +170,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
             delete m_pMemory;
         m_pMemory = TNULL;
         TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
-        pSave->Unk33();
+        pSave->SaveGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSave);
         m_iUnk08 = 7;
@@ -193,7 +193,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     case 2: {
         m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F00F598 *pSaveLoad = new TUnk7F00F598(this, m_pMemory);
-        pSaveLoad->Unk31();
+        pSaveLoad->LoadForNewGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iUnk08 = 3;
@@ -202,7 +202,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     case 4: {
         m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F00D43C *pLoad = new TUnk7F00D43C(this, m_pMemory);
-        pLoad->Unk30();
+        pLoad->LoadGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pLoad);
         m_iUnk08 = 5;
@@ -211,7 +211,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     case 3:
     case 5:
     case 10:
-        // Waiting for the save/load object (10: Unk10 has already left).
+        // Waiting for the save/load object (10: SetStep has already left).
         break;
     }
 }
@@ -223,13 +223,13 @@ void TUnk7F00D59C::DeleteMemory()
     m_pMemory = TNULL;
 }
 
-void TUnk7F00D59C::Unk07()
+void TUnk7F00D59C::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-void TUnk7F00D59C::Unk08()
+void TUnk7F00D59C::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);

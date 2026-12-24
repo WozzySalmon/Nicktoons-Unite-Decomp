@@ -17,7 +17,7 @@ public:
     ASandyBehaviourEscort();
     virtual ~ASandyBehaviourEscort();
 
-    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33

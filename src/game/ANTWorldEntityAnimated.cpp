@@ -250,7 +250,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
 }
 
-TBOOL ANTWorldEntityAnimated::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ANTWorldEntityAnimated::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_pEntity = TNULL;
@@ -264,12 +264,12 @@ TBOOL ANTWorldEntityAnimated::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_aParticles[j].m_iBone = -1;
     }
     m_iNumParticles = 0;
-    return ANTWorldEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTWorldEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
+TBOOL ANTWorldEntityAnimated::StartInstruction(TINT a_iEvent, void *a_pEvent)
 {
-    if (!Unk8())
+    if (!IsIdle())
         return TFALSE;
 
     switch (a_iEvent) {
@@ -317,16 +317,16 @@ TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
         break;
     }
     default:
-        return ANTWorldEntity::Unk5(a_iEvent, a_pEvent);
+        return ANTWorldEntity::StartInstruction(a_iEvent, a_pEvent);
     }
     return TTRUE;
 }
 
-TBOOL ANTWorldEntityAnimated::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
+TBOOL ANTWorldEntityAnimated::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
 {
     if (m_iUnk30 == 3)
         return UpdateSequenceAnimation(a_pInstance);
-    return ANTWorldEntity::Unk7(a_iMode, a_pInstance, a_fUnk);
+    return ANTWorldEntity::UpdateInstruction(a_iMode, a_pInstance, a_fUnk);
 }
 
 TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)

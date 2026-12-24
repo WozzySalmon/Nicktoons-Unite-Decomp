@@ -189,7 +189,7 @@ AJimmy::~AJimmy()
 void *AJimmy::CreateBehaviour()
 {
     AJimmyBehaviour *pBehaviour = (AJimmyBehaviour *)AJimmyBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(static_cast<TObject *>(pBehaviour));
@@ -199,7 +199,7 @@ void *AJimmy::CreateBehaviour()
 void AJimmy::CreateSchedule()
 {
     AJimmySchedule *pSchedule = (AJimmySchedule *)AJimmySchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(static_cast<TObject *>(pSchedule));
@@ -211,8 +211,8 @@ void AJimmy::CheckLanding()
     switch (GetState()) {
     case 0x14:
     case 0x16:
-        m_oComponents.m_pMotor->Unk17(vVelocity);
-        if (m_oComponents.m_pMotor->Unk14(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->Unk15() != 0) {
+        m_oComponents.m_pMotor->GetVelocity(vVelocity);
+        if (m_oComponents.m_pMotor->FindGroundContact(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->IsOnGround() != 0) {
             if (vVelocity.y >= 0.0f) {
                 m_pAnimD0->StopAnimation(lbl_801970E4);
                 m_pAnimD0->StopAnimation(lbl_801970EC);
@@ -245,20 +245,20 @@ void AJimmy::Tick(TFLOAT a_fDeltaTime)
     if (rAim.IsAiming() && rAim.m_pTarget) {
         TVector4 vTarget;
         m_pUnk550->GetAimDirection(vTarget);
-        m_oComponents.m_pMotor->Unk25(vTarget);
+        m_oComponents.m_pMotor->SetFacing(vTarget);
     }
     if (m_fUnk55C > 0.0f) {
         m_fUnk55C -= a_fDeltaTime;
         if (m_fUnk55C <= 0.0f) {
             m_pUnk550->GetMaxTargets();
             SetState(7, -1.0f);
-            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->Unk7F0BB174(0);
-            m_oComponents.m_pMotor->Unk43(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
     }
     if (GetState() == 0x89)
-        m_oComponents.m_pMotor->Unk37(1);
+        m_oComponents.m_pMotor->SetMovementLocked(1);
     if (m_pUnk554 && m_pUnk554->m_bUnk14 == TTRUE && !m_pUnk554->HasEnergyLeft())
         EndGearCharge(0);
     if (m_fUnk564 > 0.0f) {
@@ -412,7 +412,7 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         } else if (g_strEndAirBlower.m_oString == pFrame->m_strName) {
             m_iUnk31C = 0;
             bHandled = TTRUE;
-            m_oComponents.m_pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            m_oComponents.m_pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
             ResetCharge();
         }
     }
@@ -483,7 +483,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 m_pUnk554->StopCharge();
                 m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
-                m_oComponents.m_pMotor->Unk43(0);
+                m_oComponents.m_pMotor->SetFaceVelocity(0);
                 m_pUnk16C = FindTarget(1, 0);
                 TVector4 vDirection = GetAimDirection(this, m_vTranslation);
                 vDirection.NormaliseXZ();
@@ -508,14 +508,14 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == g_strShrinkerFireLp.m_oString) {
         m_iUnk31C = 0;
         bHandled = TTRUE;
-        m_oComponents.m_pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+        m_oComponents.m_pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
         SetWeapon(m_iUnk558);
         StopAttack();
         ResetCharge();
     } else if (pFrame->m_strName == g_strShrinkerOverload.m_oString) {
         bHandled = TTRUE;
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_iUnk31C = 0;
         ReturnToIdle(1);
         SetWeapon(m_iUnk558);
@@ -525,9 +525,9 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
             m_iUnk388 = 1;
             SetState(0x84, -1.0f);
-            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->Unk7F0BB174(0);
-            m_oComponents.m_pMotor->Unk43(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(0);
         } else if (FindComponent<APlayerInputComponent>()->m_iUnk4C == 1) {
             OnWeaponCharged();
         }
@@ -539,9 +539,9 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_iUnk388 = 1;
             m_fUnk55C = 0.0f;
             SetState(0x84, -1.0f);
-            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->Unk7F0BB174(0);
-            m_oComponents.m_pMotor->Unk43(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
         bHandled = TTRUE;
     } else if (pFrame->m_strName == g_strAirBlastCharged.m_oString) {
@@ -622,7 +622,7 @@ void AJimmy::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
                 m_pUnk548->StopCharge();
                 m_pUnk554->ResetGear();
                 m_fUnk15C = 3.0f;
-                m_oComponents.m_pMotor->Unk13(3.0f);
+                m_oComponents.m_pMotor->SetMaxSpeed(3.0f);
             }
             m_iUnk380 = 0;
         }
@@ -681,7 +681,7 @@ void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
         m_pAnimD0->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
         return;
     TUnk7F02496C *pRef = TNULL;
-    TFLOAT fSpeed = m_oComponents.m_pMotor->Unk11();
+    TFLOAT fSpeed = m_oComponents.m_pMotor->GetCurrentSpeed();
     switch (a_iState) {
     case 1:
         pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterRun.m_oString);
@@ -774,7 +774,7 @@ void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
         m_pAnimD0->IsPlayingAnimation(g_strFlareGunFire.m_oString))
         return;
     TUnk7F02496C *pRef = TNULL;
-    TFLOAT fSpeed = m_oComponents.m_pMotor->Unk11();
+    TFLOAT fSpeed = m_oComponents.m_pMotor->GetCurrentSpeed();
     switch (a_iState) {
     case 1:
         pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunRun.m_oString);
@@ -929,9 +929,9 @@ void AJimmy::Attack(TINT a_iUnk)
             m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
             m_iUnk388 = 1;
             SetState(0x84, -1.0f);
-            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->Unk7F0BB174(0);
-            m_oComponents.m_pMotor->Unk43(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
         break;
     case 3:
@@ -952,7 +952,7 @@ void AJimmy::Attack(TINT a_iUnk)
             m_pUnk554->StopCharge();
             m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
             SetState(0x87, -1.0f);
-            m_oComponents.m_pMotor->Unk43(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(0);
             m_pUnk16C = FindTarget(1, 0);
             TVector4 vDirection = GetAimDirection(this, m_vTranslation);
             vDirection.NormaliseXZ();
@@ -1139,7 +1139,7 @@ void AJimmy::EndShrinkGun()
 {
     m_pAnimD0->StopAnimation(g_strShrinkerFireLp.m_oString);
     m_oComponents.m_pMotor->Unk7F0BB174(1);
-    m_oComponents.m_pMotor->Unk43(1);
+    m_oComponents.m_pMotor->SetFaceVelocity(1);
     SetWeapon(m_iUnk558);
     ReturnToIdle(1);
 }
@@ -1170,7 +1170,7 @@ void AJimmy::UpdateAttackButton(TINT a_iUnk)
                 m_pUnk554->StopCharge();
                 m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
-                m_oComponents.m_pMotor->Unk43(0);
+                m_oComponents.m_pMotor->SetFaceVelocity(0);
                 m_pUnk16C = FindTarget(1, 0);
                 TVector4 vDirection = APlayerEntity::GetAimDirection(this, m_vTranslation);
                 vDirection.NormaliseXZ();
@@ -1202,7 +1202,7 @@ void AJimmy::Unk7F0A7654()
     ASoundManager::ms_pSingleton->IsCueActive(m_iUnk3C8);
 }
 
-TFLOAT AJimmy::Unk158()
+TFLOAT AJimmy::GetEffectHeight()
 {
     return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk170;
 }
@@ -1222,9 +1222,9 @@ void AJimmy::UpdateAttachments()
     APlayerEntity::UpdateAttachments();
 }
 
-TBOOL AJimmy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL AJimmy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    if (APlayerEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
+    if (APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
         if (a_iUnk1 != 0) {
             switch (m_iUnk174) {
             case 0:
@@ -1291,9 +1291,9 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
     m_iUnk31C = 0;
     m_pAnimD0->StopAnimation(g_strQBackFire01.m_oString);
     m_pAnimD0->StopAnimation(g_strQBackFire02.m_oString);
-    m_oComponents.m_pMotor->Unk43(1);
+    m_oComponents.m_pMotor->SetFaceVelocity(1);
     TVector4 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
-    m_oComponents.m_pMotor->Unk25(vForward);
+    m_oComponents.m_pMotor->SetFacing(vForward);
     m_oComponents.m_pMotor->Unk7F0BABF8(0);
     SetState(0xF, -1.0f);
     if (a_iUnk == 1) {
@@ -1303,7 +1303,7 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
         m_pUnk554->StopRun();
     }
     m_fUnk15C = 3.0f;
-    m_oComponents.m_pMotor->Unk13(3.0f);
+    m_oComponents.m_pMotor->SetMaxSpeed(3.0f);
     ResetCharge();
 }
 
@@ -1380,7 +1380,7 @@ TBOOL AJimmy::Unk7F0804A0()
     return TFALSE;
 }
 
-const TCHAR *AJimmy::Unk195()
+const TCHAR *AJimmy::GetCharacterName()
 {
     return "Jimmy";
 }

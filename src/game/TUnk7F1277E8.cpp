@@ -57,7 +57,7 @@ APropBomb *TUnk7F1277E8::TakeBomb()
 
 void TUnk7F1277E8::ReturnBomb(APropBomb *a_pBomb)
 {
-    a_pBomb->Unk93();
+    a_pBomb->Deactivate();
 
     TUnk7F1277E8Array::Iterator it = m_oArray18.Begin();
     TUnk7F1277E8Array::Iterator itEnd = m_oArray18.End();

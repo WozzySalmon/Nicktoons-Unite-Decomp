@@ -37,12 +37,12 @@ public:
     virtual ~TUnk7F211480();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    // Puts the picture in the entry, and takes it out (Unk12).
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13(TFLOAT a_fUnk);
+    // Puts the picture in the entry, and takes it out (Unhighlight).
+    virtual void Highlight();
+    virtual void Unhighlight();
+    virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TINT Unk16();
+    virtual TINT HasText();
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 

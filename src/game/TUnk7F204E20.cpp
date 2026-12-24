@@ -136,7 +136,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pName->m_fUnk80 = pBlock->m_fUnk22C;
     TBOOL bCreated = TUnk80195D14::IsSingletonCreated();
     if (bCreated == TTRUE && iPlayer != 4)
-        m_pName->Unk11(TUnk80195D14::ms_pSingleton->GetColour(iPlayer));
+        m_pName->SetBaseColour(TUnk80195D14::ms_pSingleton->GetColour(iPlayer));
     AddChildTail(m_pName);
     T2GUITransform &rTrans = m_pName->m_oTransform;
     rTrans.SetTranslation(rTrans.m_aVectors[2].x + a_vNameOffset.x, rTrans.m_aVectors[2].y + a_vNameOffset.y);
@@ -274,7 +274,7 @@ void TUnk7F204E20::UpdateName()
             if (iPlayer != 4)
                 m_pName->GetText()->m_iUnk3C = TUnk80195D14::ms_pSingleton->GetColour(iPlayer);
             m_pName->GetText()->SetAlpha(1.0f);
-            m_pName->Unk14(TTRUE, 0, TTRUE);
+            m_pName->SetAlphaAnimation(TTRUE, 0, TTRUE);
         }
     }
 }

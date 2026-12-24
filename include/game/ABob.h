@@ -19,7 +19,7 @@ public:
 
     // Overrides of shared slots, in vtable order. The parent function is
     // named in the comment; the types are the parent's declarations.
-    virtual TBOOL Unk6(TINT, ASSeq *, TINT); // slot 6
+    virtual TBOOL SetInSequence(TINT, ASSeq *, TINT); // slot 6
     virtual void Tick(TFLOAT); // slot 11
     virtual TINT IsVisible(); // slot 17
     virtual void SetVisible(TINT); // slot 18
@@ -51,7 +51,7 @@ public:
     virtual TBOOL CanUseWeapon(); // slot 147
     virtual void UpdateAttackButton(TINT); // slot 149
     virtual TBOOL Unk7F0A3BDC(); // slot 155
-    virtual TFLOAT Unk158(); // slot 158: pure in the parent
+    virtual TFLOAT GetEffectHeight(); // slot 158: pure in the parent
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
     virtual void Attack(TINT); // slot 162
@@ -65,7 +65,7 @@ public:
     virtual void PlaySpecialSound(); // slot 188
     virtual TBOOL CanUseSpecial(); // slot 192
     virtual void UseSpecial(TINT); // slot 193
-    virtual const TCHAR *Unk195(); // slot 195: pure in the parent
+    virtual const TCHAR *GetCharacterName(); // slot 195: pure in the parent
     virtual TINT GetNumIdleAnimations(); // slot 196
     virtual TINT PlayIdleAnimation(TINT); // slot 197
     virtual void SetSoaked(TINT a_iSoaked); // slot 199: new in ABob; sets m_iUnk55C

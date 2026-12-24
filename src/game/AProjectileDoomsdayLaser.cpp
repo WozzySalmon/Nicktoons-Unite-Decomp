@@ -49,10 +49,10 @@ AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4,
 
 AProjectileDoomsdayLaser::~AProjectileDoomsdayLaser()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_iUnkA8 = 1;
     m_fUnkAC = 0.0f;
@@ -128,7 +128,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
     m_oUnkCC.Start();
 }
 
-void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
 {
     TINT iUnk;
     TINT iType;
@@ -156,7 +156,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
     m_fUnkAC += a_fDeltaTime;
 
     if (m_iUnkA8 == 1) {
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         if (m_pUnk40) {
             m_pUnk40->SetPosition(m_vUnk10);
@@ -217,13 +217,13 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                     ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
                     rTarget.HandleMessage(static_cast<TObject *>(this), iUnk, &vPos);
                 }
-                Unk06();
+                Finish();
                 return;
             }
         }
     }
     else {
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
         // Each starts at 1 and is lowered on its own: the original computes
         // the two differences separately and loads 1.0f again for the w below.
         TFLOAT fAlpha = 1.0f;
@@ -232,7 +232,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         fScale -= 2.0f * m_fUnkAC;
 
         if (fAlpha < 0.0f || fScale <= 0.0f) {
-            Unk06();
+            Finish();
             return;
         }
 
@@ -271,7 +271,7 @@ ACollisionObject *AProjectileDoomsdayLaser::CheckHit(TINT a_iUnk)
         0x27);
 }
 
-void AProjectileDoomsdayLaser::Unk04()
+void AProjectileDoomsdayLaser::UpdateBillboards()
 {
     if (Unk7F0D11F4(0, &m_pUnk40) != 0) {
         m_pUnk40->UpdateBillboard();
@@ -281,7 +281,7 @@ void AProjectileDoomsdayLaser::Unk04()
         m_pUnk44->GetModelRef()->UpdateBillboard();
 }
 
-void AProjectileDoomsdayLaser::Unk06()
+void AProjectileDoomsdayLaser::Finish()
 {
     m_iUnkA8 = 0;
     if (m_pUnk40) {
@@ -303,7 +303,7 @@ void AProjectileDoomsdayLaser::Unk06()
         m_pUnk4C = TNULL;
     }
     m_oUnkCC.Stop();
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
 void AProjectileDoomsdayLaser::CreateAnimations()
@@ -315,19 +315,19 @@ void AProjectileDoomsdayLaser::CreateAnimations()
     m_pUnk44->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_pUnk48);
 }
 
-TFLOAT AProjectileDoomsdayLaser::Unk08()
+TFLOAT AProjectileDoomsdayLaser::GetShadowHeight()
 {
     return 1.5625f;
 }
 
-TFLOAT AProjectileDoomsdayLaser::Unk09()
+TFLOAT AProjectileDoomsdayLaser::GetShadowScale()
 {
     return 1.0f;
 }
 
-void AProjectileDoomsdayLaser::Unk07()
+void AProjectileDoomsdayLaser::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 inline TINT AProjectileDoomsdayLaser::Unk11()

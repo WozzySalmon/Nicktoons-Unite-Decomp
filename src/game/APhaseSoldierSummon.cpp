@@ -73,7 +73,7 @@ void APhaseSoldierSummon::CreateAnimations()
     pSet->AddAnimation(m_pUnk160);
 }
 
-void APhaseSoldierSummon::Unk81()
+void APhaseSoldierSummon::StartSummon()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     if (m_iUnk150 == 0) {
@@ -93,7 +93,7 @@ void APhaseSoldierSummon::Unk81()
                                                           TVector4::VEC_NEGY, 1);
 }
 
-void APhaseSoldierSummon::Unk82()
+void APhaseSoldierSummon::StopSummon()
 {
     if (m_iUnk150 == 2) {
         m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188;

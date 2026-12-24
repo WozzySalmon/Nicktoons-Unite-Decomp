@@ -11,7 +11,7 @@
 
 TUnk7F1C84DC::~TUnk7F1C84DC() {}
 
-void TUnk7F1C84DC::Unk01()
+void TUnk7F1C84DC::Open()
 {
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
@@ -22,10 +22,10 @@ void TUnk7F1C84DC::Unk01()
     SetMenuMusic(1);
     SetMenuPaused(1);
     m_iUnk118 = 3;
-    TUnk7F1CAEC0::Unk01();
+    TUnk7F1CAEC0::Open();
 }
 
-void TUnk7F1C84DC::Unk02()
+void TUnk7F1C84DC::Close()
 {
 }
 
@@ -34,7 +34,7 @@ TBOOL TUnk7F1C84DC::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F1C84DC::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1C84DC::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -45,12 +45,12 @@ void TUnk7F1C84DC::Unk08(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1C84DC::Unk09()
+void TUnk7F1C84DC::OnActivate()
 {
     g_oTheApp.SetUnk78(1);
 }
 
-void TUnk7F1C84DC::Unk10()
+void TUnk7F1C84DC::OnDeactivate()
 {
 }
 

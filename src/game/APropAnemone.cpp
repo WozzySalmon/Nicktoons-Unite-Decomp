@@ -195,4 +195,4 @@ TFLOAT APropAnemone::UnkStrippedMinusOne()
 
 inline TBOOL APropAnemone::Unk7F08469C() { return 0; }
 inline TBOOL APropAnemone::Unk7F084694() { return 1; }
-inline TINT APropAnemone::Unk85() { return m_iUnk1AC; }
+inline TINT APropAnemone::IsAlive() { return m_iUnk1AC; }

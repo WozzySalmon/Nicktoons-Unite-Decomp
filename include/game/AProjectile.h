@@ -16,13 +16,13 @@ public:
     AProjectile(TINT a_iUnk38);
     virtual ~AProjectile();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk04();
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07() = 0;
-    virtual TFLOAT Unk08();
-    virtual TFLOAT Unk09();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateBillboards();
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd() = 0;
+    virtual TFLOAT GetShadowHeight();
+    virtual TFLOAT GetShadowScale();
 
     void UpdateLifeTime(TFLOAT a_fDeltaTime);
     void ResetLifeTime();
@@ -38,10 +38,10 @@ public:
 
 // The out-of-line copies emitted with the vtable (the original's linker
 // removed the ones no function called).
-inline void AProjectile::Unk04() {}
-inline TFLOAT AProjectile::Unk08() { return 0.0f; }
-inline TFLOAT AProjectile::Unk09() { return 1.0f; }
-inline void AProjectile::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+inline void AProjectile::UpdateBillboards() {}
+inline TFLOAT AProjectile::GetShadowHeight() { return 0.0f; }
+inline TFLOAT AProjectile::GetShadowScale() { return 1.0f; }
+inline void AProjectile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;

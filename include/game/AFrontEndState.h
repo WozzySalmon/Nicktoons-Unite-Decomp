@@ -5,7 +5,7 @@
 
 // The base of the front end's states (0x58 bytes, no members of its own).
 // Unk13 is inline, emitted after the static initialiser; Unk25 is the same
-// test as ANTGameState::Unk26. The new function keeps its address's name.
+// test as ANTGameState::IsNotGameState. The new function keeps its address's name.
 // The code is in src/game/AFrontEndState.cpp.
 class AFrontEndState : public AGameState {
     TDECLARE_CLASS();
@@ -18,7 +18,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
     // TTRUE unless a_pObject is a game state.
-    virtual TBOOL Unk25(TObject *a_pObject);
+    virtual TBOOL IsNotGameState(TObject *a_pObject);
 };
 
 inline TBOOL AFrontEndState::Unk13() { return TTRUE; }

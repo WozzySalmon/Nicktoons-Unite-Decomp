@@ -31,7 +31,7 @@ TUnk7F00F128::TUnk7F00F128(AFrontEndMainMenuState *a_pState)
 
 void MovieChosenCallback(void *a_pData);
 
-void TUnk7F00F128::Unk01()
+void TUnk7F00F128::Open()
 {
     // pScale is declared first and set just before the call: initialised
     // at its declaration, GCC schedules its address one place earlier.
@@ -59,18 +59,18 @@ void TUnk7F00F128::Unk01()
     pScale = af;
     Unk7F2AF228(pTransform, pScale);
 
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 TUnk7F00F128::~TUnk7F00F128()
 {
 }
 
-void TUnk7F00F128::Unk02()
+void TUnk7F00F128::Close()
 {
 }
 
-void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00F128::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -101,11 +101,11 @@ void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00F128::Unk08()
+void TUnk7F00F128::OnDeactivate()
 {
 }
 
-void TUnk7F00F128::Unk07()
+void TUnk7F00F128::OnActivate()
 {
 }
 

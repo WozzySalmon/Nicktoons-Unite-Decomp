@@ -10,9 +10,9 @@
 // own units declare them in full): the constructor, the size and the
 // overrides of the base's pure virtual functions.
 #define PARTICLE_TYPE_OVERRIDES                    \
-    virtual void Unk11();                          \
-    virtual TBOOL Unk13(TFLOAT a_fDelta);          \
-    virtual void Unk14();                          \
+    virtual void InitParticles();                          \
+    virtual TBOOL Update(TFLOAT a_fDelta);          \
+    virtual void Render();                          \
     virtual TBOOL IsType(const TString8 &a_rName); \
     virtual TUnk7F221854 *Create();                \
     virtual TINT GetType();

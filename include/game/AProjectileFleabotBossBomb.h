@@ -20,11 +20,11 @@ public:
     AProjectileFleabotBossBomb();
     virtual ~AProjectileFleabotBossBomb();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual TFLOAT Unk08() { return m_fUnk58; }
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight() { return m_fUnk58; }
 
     // Sets the second vector and the second effect (fn_7F17247C).
     void Launch(const TVector4 &a_rUnk20);

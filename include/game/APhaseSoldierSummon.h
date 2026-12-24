@@ -30,10 +30,10 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);     // slot 14
     virtual void SetVisible(TINT a_iUnk);                      // slot 18
     virtual void PreRenderUpdate();                                 // slot 22
-    virtual void Unk81();                                       // slot 81
-    virtual void Unk82();                                       // slot 82
-    virtual TINT Unk83();                                       // slot 83
-    virtual TBOOL Unk84();                                      // slot 84
+    virtual void StartSummon();                                       // slot 81
+    virtual void StopSummon();                                       // slot 82
+    virtual TINT IsSummoning();                                       // slot 83
+    virtual TBOOL IsActive();                                      // slot 84
 
     void CreateAnimations();
     void Stop();
@@ -52,7 +52,7 @@ public:
     TUINT8 m_aUnk1EC[4];              // 0x1EC..0x1EF
 };
 
-inline TINT APhaseSoldierSummon::Unk83() { return (TUINT)(m_iUnk150 - 1) < 2; }
-inline TBOOL APhaseSoldierSummon::Unk84() { return m_iUnk150 != 0; }
+inline TINT APhaseSoldierSummon::IsSummoning() { return (TUINT)(m_iUnk150 - 1) < 2; }
+inline TBOOL APhaseSoldierSummon::IsActive() { return m_iUnk150 != 0; }
 
 #endif

@@ -56,7 +56,7 @@ TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
     TUnk7F038B90 *pEntry = m_pUnkB4;
     if (pEntry != TNULL) {
         do {
-            pEntry->Unk13(a_fDeltaTime);
+            pEntry->UpdateEntry(a_fDeltaTime);
             pEntry = pEntry->m_pUnk50;
         } while (pEntry != m_pUnkB4);
         TINT iResult;
@@ -68,7 +68,7 @@ TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                 do {
                     pEntry->GetInvScreenTransform(oTransform);
                     oTransform.Transform(vPoint, *(const TVector2 *)(a_piButtons + 1));
-                    if (pEntry->Unk10(&vPoint.x)) {
+                    if (pEntry->IsPointInside(&vPoint.x)) {
                         SelectEntry(pEntry);
                         break;
                     }
@@ -110,14 +110,14 @@ TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
 void TUnk7F038698::SelectEntry(TUnk7F038B90 *a_pEntry)
 {
     if (m_pUnkB8 != TNULL)
-        m_pUnkB8->Unk12();
+        m_pUnkB8->Unhighlight();
     m_pUnkB8 = a_pEntry;
     if (a_pEntry != TNULL) {
         if (m_iUnkBC == 1) {
             a_pEntry->RemoveFromParent();
             AddChildTail(m_pUnkB8);
         }
-        m_pUnkB8->Unk11();
+        m_pUnkB8->Highlight();
     }
 }
 

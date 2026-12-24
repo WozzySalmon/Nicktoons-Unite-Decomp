@@ -138,18 +138,18 @@ void AActorFlyingDutchmanShip::Tick(TFLOAT a_fDeltaTime)
     oModel->GetSkeletonInstance()->UpdateState();
 }
 
-TBOOL AActorFlyingDutchmanShip::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL AActorFlyingDutchmanShip::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     m_pUnk16C->SetVisible(a_iUnk1);
     m_pUnk170->SetVisible(a_iUnk1);
-    return ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTWorldEntityAnimated::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-TBOOL AActorFlyingDutchmanShip::Unk5(TINT a_iUnk, void *a_pUnk)
+TBOOL AActorFlyingDutchmanShip::StartInstruction(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 4)
         m_pUnk16C->PlayAnimation(s_strL6CS2.m_oString);
-    return ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
+    return ANTWorldEntityAnimated::StartInstruction(a_iUnk, a_pUnk);
 }
 
 TPString8Static s_strDutchmanShipRig = "dutchmanShip_rig";

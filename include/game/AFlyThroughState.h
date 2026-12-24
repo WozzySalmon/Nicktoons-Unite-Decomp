@@ -51,10 +51,10 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk7(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk23();
+    virtual TINT CheckForControllerRemoval();
 
     void Unk7F1C83C0(TINT a_iValue);
 
@@ -65,6 +65,6 @@ public:
     TINT m_iUnkC4;              // 0xC4
 };
 
-inline TINT AFlyThroughState::Unk23() { return 1; }
+inline TINT AFlyThroughState::CheckForControllerRemoval() { return 1; }
 
 #endif

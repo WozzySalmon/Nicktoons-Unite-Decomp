@@ -76,7 +76,7 @@ void TUnk7F203068::Tick(TFLOAT a_fDeltaTime)
     fX -= vPoint.x;
     fY -= vPoint.y;
     vPoint.Set(fX, fY);
-    m_bPressed = Unk10(&vPoint.x);
+    m_bPressed = IsPointInside(&vPoint.x);
     if (m_bUnkD4) {
         switch (m_bUnkD0) {
         case 0:

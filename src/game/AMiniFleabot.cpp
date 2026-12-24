@@ -91,7 +91,7 @@ AMiniFleabot::AMiniFleabot()
     pChar->m_fUnk15C = 6.0f;
     pChar->m_iUnk17C = g_pUnk80195B58->m_pUnk0->m_iUnk0;
     m_iUnk180 = pChar->m_iUnk17C;
-    FindComponent<AMotorComponent>()->Unk13(6.0f);
+    FindComponent<AMotorComponent>()->SetMaxSpeed(6.0f);
     m_oUnk84.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
@@ -151,13 +151,13 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (GetState() == 0x60) {
-        m_oComponents.m_pMotor->Unk17(vTarget);
+        m_oComponents.m_pMotor->GetVelocity(vTarget);
         if (vTarget.y > 0.0f)
             SetState(0x62, -1.0f);
     } else if (GetState() == 0x62) {
         TurnTowardsSelectedEnemy();
     } else if (GetState() == 0x63) {
-        m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+        m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
     }
 
     vTarget.Set(0.0f, a_fDeltaTime * 10.0f, 0.0f, 1.0f);
@@ -207,7 +207,7 @@ void AMiniFleabot::StopJumpEffect()
 {
     if (m_pUnk478 != TNULL) {
         m_fUnk470 = 0.0f;
-        m_pUnk478->Unk06();
+        m_pUnk478->Finish();
         m_pUnk478 = TNULL;
     }
 }
@@ -218,7 +218,7 @@ AMiniFleabotBehaviour *AMiniFleabot::CreateBehaviour()
     AMiniFleabotBehaviour *pBehaviour =
         static_cast<AMiniFleabotBehaviour *>(AMiniFleabotBehaviour::ms_oClass.CreateObject());
 
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -231,7 +231,7 @@ void AMiniFleabot::CreateSchedule()
     AMiniFleabotSchedule *pSchedule =
         static_cast<AMiniFleabotSchedule *>(AMiniFleabotSchedule::ms_oClass.CreateObject());
 
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -347,7 +347,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         }
         oMatrix.GetTranslation(vFoot);
         StartShockwave();
-        m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+        m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         return;
     }
@@ -637,7 +637,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
             if (pChar->Unk7F0803B8() == m_pUnk224) {
                 AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
-                if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
+                if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                     pChar->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
@@ -683,7 +683,7 @@ inline TINT AMiniFleabot::Unk7F08470C()
         iResult = 1;
     return iResult;
 }
-inline TINT AMiniFleabot::Unk145() { return 0x15; }
+inline TINT AMiniFleabot::GetEnemyType() { return 0x15; }
 inline TBOOL AMiniFleabot::Unk7F080464() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
 inline TBOOL AMiniFleabot::Unk7F08046C() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
 

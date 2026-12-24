@@ -218,7 +218,7 @@ void APlankton::StopBeams()
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apUnk4E8[i]) {
-            m_apUnk4E8[i]->Unk06();
+            m_apUnk4E8[i]->Finish();
             m_apUnk4E8[i] = TNULL;
         }
     }
@@ -244,7 +244,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
                 m_apUnk754[i] = TNULL;
             }
         }
-        TVector4 vAhead = m_oComponents.m_pMotor->Unk24();
+        TVector4 vAhead = m_oComponents.m_pMotor->GetFacing();
         vAhead.NormaliseXZ();
         vAhead.Multiply(10.0f);
         const TVector4 &rcStart = m_vTranslation;
@@ -353,7 +353,7 @@ void APlankton::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, v
         m_pUnk750 = static_cast<APropBomb *>(&a_rObject);
         m_pUnk750->SetPosition(m_vTranslation);
         m_pUnk750->m_iUnk278 = 1;
-        Unk180(a_rObject, a_pUnk);
+        KnockBack(a_rObject, a_pUnk);
         m_iUnk448 = 1;
     }
 }
@@ -426,7 +426,7 @@ void APlankton::SetPosition(const TVector4 &a_rcPosition)
 
 // Slot 180: a hit from a_pPosition pushes the boss away along the ground
 // (unless it is in state 0x1F) and tells the schedule (0x8E).
-TINT APlankton::Unk180(TObject &a_rObject, TVector4 *a_pPosition)
+TINT APlankton::KnockBack(TObject &a_rObject, TVector4 *a_pPosition)
 {
     if (GetState() == 0x1F)
         return 0;
@@ -500,7 +500,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
             vDirection = m_avUnk470[0].m_vPosition - rcPosition;
         }
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
     }
     case 0x78:
@@ -684,7 +684,7 @@ void APlankton::StartEyeBeams()
     for (; i < 2 && !m_aUnk510[i].IsUnk6CSet(); i++) {
         pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(aiEyes[i], aMatrices[i]);
         TVector4 vStart = aMatrices[i].GetTranslation();
-        m_vUnk690 = m_oComponents.m_pMotor->Unk24();
+        m_vUnk690 = m_oComponents.m_pMotor->GetFacing();
         m_vUnk690.Normalise();
         m_vUnk690.RotateY(lbl_801984CC * -0.3f);
         m_vUnk690.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk78);
@@ -857,7 +857,7 @@ TFLOAT APlankton::Unk7F0C3D00()
 void *APlankton::CreateBehaviour()
 {
     APlanktonBehaviour *pBehaviour = (APlanktonBehaviour *)APlanktonBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -867,15 +867,15 @@ void *APlankton::CreateBehaviour()
 void APlankton::CreateSchedule()
 {
     APlanktonSchedule *pSchedule = (APlanktonSchedule *)APlanktonSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
 
-TBOOL APlankton::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL APlankton::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    TBOOL bResult = ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    TBOOL bResult = ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
     if (a_iUnk1 == 0)
         SetVisible(1);
     return bResult;

@@ -14,9 +14,9 @@ class TUnk7F24187C : public GCSaveLoadState {
 public:
     TUnk7F24187C();
     virtual ~TUnk7F24187C();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
     // Runs the steps until the card is mounted or checked.
-    virtual void Unk28();
+    virtual void Cancel();
 
     TINT m_iStep; // 0x78: 4 when the reset button was pressed
 };
@@ -28,7 +28,7 @@ class TUnk7F24214C : public GCSaveLoadState {
 public:
     TUnk7F24214C();
     virtual ~TUnk7F24214C();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
 };
 
 // Asks whether to delete the save file (when it can't be read) and deletes
@@ -37,9 +37,9 @@ class TUnk7F24272C : public GCSaveLoadState {
 public:
     TUnk7F24272C();
     virtual ~TUnk7F24272C();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
     // Runs the delete to its end.
-    virtual void Unk28();
+    virtual void Cancel();
 
     // Starts step a_iStep: 1 asks, 2 deletes, 3 says it failed.
     void SetStep(TINT a_iStep);
@@ -54,9 +54,9 @@ class TUnk7F242B9C : public GCSaveLoadState {
 public:
     TUnk7F242B9C(TINT a_iUnk);
     virtual ~TUnk7F242B9C();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
     // Runs the format to its end.
-    virtual void Unk28();
+    virtual void Cancel();
 
     // Starts step a_iStep: 1 asks, 2 asks again, 3 formats, 4 says it
     // failed.
@@ -75,7 +75,7 @@ public:
     // Dead-stripped; see game/Unk7F24359C.cpp.
     TSTRIPPED TUnk7F24359C();
     virtual ~TUnk7F24359C();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
 
     TBOOL m_bSucceeded; // 0x78
     TFLOAT m_fTime;     // 0x7C: the time the message has shown
@@ -112,9 +112,9 @@ class TUnk7F243160 : public GCSaveLoadState {
 public:
     TUnk7F243160();
     virtual ~TUnk7F243160();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
     // Runs the read to its end.
-    virtual void Unk28();
+    virtual void Cancel();
 
     TINT m_iStep;             // 0x78: 3 when the reset button was pressed
     TUnk7F24187CFile m_oFile; // 0x7C
@@ -129,7 +129,7 @@ class TUnk7F243AB0 : public GCSaveLoadState {
 public:
     TSTRIPPED TUnk7F243AB0();
     virtual ~TUnk7F243AB0();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
 };
 
 // Saves (0x108 bytes): opens the save file (a_bUnk with a file there) or
@@ -139,9 +139,9 @@ class TUnk7F243BF8 : public GCSaveLoadState {
 public:
     TUnk7F243BF8(TINT a_iUnk);
     virtual ~TUnk7F243BF8();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
     // Runs the save to its end.
-    virtual void Unk28();
+    virtual void Cancel();
 
     // Starts step a_iStep: 1 opens, 2 creates, 3 writes, 4 closes, 5 sets
     // the status, 6 ends.
@@ -162,7 +162,7 @@ class TUnk7F2441E0 : public GCSaveLoadState {
 public:
     TUnk7F2441E0(TBOOL a_bSucceeded, TINT a_iUnk);
     virtual ~TUnk7F2441E0();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
 
     TBOOL m_bSucceeded; // 0x78
     TFLOAT m_fTime;     // 0x7C: the time the message has shown
@@ -177,7 +177,7 @@ class TUnk7F243808 : public GCSaveLoadState {
 public:
     TUnk7F243808(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3);
     virtual ~TUnk7F243808();
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk78;     // 0x78: a_iUnk2
     TBOOL m_bCanQuit;  // 0x7C

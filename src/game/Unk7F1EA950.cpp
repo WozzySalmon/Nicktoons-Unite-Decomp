@@ -167,7 +167,7 @@ void TUnk7F1EA950::MoveParticles(TFLOAT a_fDeltaTime)
         oSpin.Unk7F293218(g_afChainTilts[i]);
         oSpin.Unk7F2932B8(m_afAngle[i]);
         m_aRings[i] = Multiply(m_pOwner->GetTransform(), oSpin);
-        m_aRings[i].GetTranslation().y -= m_pOwner->Unk158() + ms_afHeights[i];
+        m_aRings[i].GetTranslation().y -= m_pOwner->GetEffectHeight() + ms_afHeights[i];
         m_aRings[i].Unk7F293218(g_fHalfPi);
         if (m_apChains[i])
             m_apChains[i]->m_vUnk10 = m_aRings[i].GetTranslation();

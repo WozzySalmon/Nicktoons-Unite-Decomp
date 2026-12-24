@@ -99,23 +99,23 @@ void TUnk7F20E260::Render()
     T2GUIElement::Render();
 }
 
-void TUnk7F20E260::Unk11(TUINT32 a_uiColour)
+void TUnk7F20E260::SetBaseColour(TUINT32 a_uiColour)
 {
     m_oPicture.m_iUnk3C = a_uiColour;
-    TUnk7F20DA24::Unk11(a_uiColour);
+    TUnk7F20DA24::SetBaseColour(a_uiColour);
 }
 
-TUINT32 TUnk7F20E260::Unk12()
+TUINT32 TUnk7F20E260::GetBaseColour()
 {
     return m_oPicture.m_iUnk3C;
 }
 
-void TUnk7F20E260::Unk15(TFLOAT a_fAlpha)
+void TUnk7F20E260::SetAnimatedAlpha(TFLOAT a_fAlpha)
 {
     m_oPicture.SetAlpha(a_fAlpha);
 }
 
-TFLOAT TUnk7F20E260::Unk16()
+TFLOAT TUnk7F20E260::GetAnimatedAlpha()
 {
     return m_oPicture.GetAlpha();
 }

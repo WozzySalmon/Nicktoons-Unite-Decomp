@@ -262,7 +262,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFL
     if (CreateSurfaces() && a_szName) {
         TCHAR szFileName[0x100];
         strcpy(m_szMovieName, a_szName);
-        Unk1(szFileName);
+        GetMovieFileName(szFileName);
         m_iFrame = 0;
         TUnk7F28E5DC::ms_pInstance->RunCallback();
         TUnk80196104::ms_pSingleton->CheckReset(1);
@@ -359,7 +359,7 @@ TBOOL ABINKMoviePlayer::DecodeFrame()
     return TTRUE;
 }
 
-void ABINKMoviePlayer::Unk1(void *a_pFileName)
+void ABINKMoviePlayer::GetMovieFileName(void *a_pFileName)
 {
     TStringManager::Unk80007FF0((TCHAR *)a_pFileName, "Data/Movies/%s.bik", m_szMovieName);
 }

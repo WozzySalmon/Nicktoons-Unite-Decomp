@@ -16,11 +16,11 @@ public:
     virtual ~TUnk7F20D7D0();
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Takes a_iKey if it is one of the two choices.
-    virtual TBOOL Unk12(TINT a_iKey);
+    virtual TBOOL OnKey(TINT a_iKey);
     // Sizes the frame to the box and wraps the text inside its border.
-    virtual void Unk13();
+    virtual void Layout();
     // The choice made (0 none yet).
-    virtual TINT Unk14();
+    virtual TINT GetChoice();
     // A stand-in for the constructor the original linker removed: its
     // 1.0f, 0.0f, -5.0f and 5.0f are the first constants in the .rodata.
     static TFLOAT UnkStripped(TFLOAT a_fValue, TFLOAT a_fOther) TSTRIPPED;

@@ -142,7 +142,7 @@ void APropPlayerTeleport::AddPlayers()
         TFLOAT fDelay = m_fUnk130;
         pEntry->m_pPlayer = pPlayer;
         pEntry->m_fDelay = fDelay;
-        pPlayer->m_oComponents.m_pMotor->Unk37(1);
+        pPlayer->m_oComponents.m_pMotor->SetMovementLocked(1);
     }
 }
 void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
@@ -171,8 +171,8 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
                 pMotor = pPlayer->m_oComponents.m_pMotor;
             }
             pPlayer->m_iUnk24 = lbl_80197CFC | 0x108;
-            pMotor->Unk25(GetFacing());
-            pMotor->Unk37(0);
+            pMotor->SetFacing(GetFacing());
+            pMotor->SetMovementLocked(0);
 
             m_oPlayers.Erase(m_oPlayers.GetIterator(i));
             TUnk80195960::ms_pSingleton->m_iUnk178 = 1;

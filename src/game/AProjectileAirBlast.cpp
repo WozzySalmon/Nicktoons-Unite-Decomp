@@ -115,9 +115,9 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
     vOffset.z = -fY;
 }
 
-void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
 {
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     if (m_iUnk48 != 0) {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
@@ -126,7 +126,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     m_pUnk40->Update(a_fDeltaTime);
 
     if (m_pUnk40->m_oUnk18.GetMainAnimation() == 0) {
-        Unk06();
+        Finish();
         return;
     }
 
@@ -182,16 +182,16 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileAirBlast::Unk06()
+void AProjectileAirBlast::Finish()
 {
     m_pUnk40->SetVisible(0);
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileAirBlast::Unk07()
+void AProjectileAirBlast::OnLifeTimeEnd()
 {
     m_pUnk40->KillAllAnimations();
-    Unk06();
+    Finish();
 }
 
 void AProjectileAirBlast::CreateAnimations()

@@ -29,11 +29,11 @@ void AMoviePlayer::OnDestroy()
     m_bCreated = TFALSE;
 }
 
-void AMoviePlayer::Unk14()
+void AMoviePlayer::OnActivate()
 {
 }
 
-void AMoviePlayer::Unk15()
+void AMoviePlayer::OnDeactivate()
 {
 }
 

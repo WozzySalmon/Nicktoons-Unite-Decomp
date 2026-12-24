@@ -64,8 +64,8 @@ public:
     AAIBehaviour();
     virtual ~AAIBehaviour(); // slot 3
 
-    virtual void Unk8(); // slot 8
-    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void ResetComponent(); // slot 8
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
 
     virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
     // The arguments are shown by ATimmyBehaviour's slot-12 override: its
@@ -136,7 +136,7 @@ public:
     // (r4) and stops looking when it returns non-zero.
     virtual TINT Unk7F1B9C30(ANTWorldEntity *a_pEntity); // slot 37
     // Slot 38: refreshes the enemy list (m_pUnk24) with the time since the
-    // last refresh (Unk9 passes its m_fUnkC0 timer in f1).
+    // last refresh (Tick passes its m_fUnkC0 timer in f1).
     virtual void UpdateMemory(TFLOAT a_fDeltaTime); // slot 38
     virtual TBOOL NeedsNewEnemy(); // slot 39
     // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74

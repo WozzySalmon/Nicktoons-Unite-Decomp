@@ -23,8 +23,8 @@ public:
     virtual TINT GetHeight(void *a_pMaterial);
     // Begin and end a scene: the context's scale is set from the display's
     // size over the root element's for the scene, then put back.
-    virtual void Unk7();
-    virtual void Unk8();
+    virtual void BeginScene();
+    virtual void EndScene();
     // A_pMaterial, or the shader's fill material for TNULL.
     virtual void SetMaterial(void *a_pMaterial);
     virtual void SetTransform(const T2GUITransform &a_rTransform);

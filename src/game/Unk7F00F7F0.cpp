@@ -25,9 +25,9 @@ TUnk7F00F7F0::~TUnk7F00F7F0()
 {
 }
 
-void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00F7F0::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F00E674::Unk06(a_fDeltaTime);
+    TUnk7F00E674::Update(a_fDeltaTime);
 
     if (!m_pMemory)
         return;
@@ -67,7 +67,7 @@ void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
             g_oTheApp.m_unk70 = m_iSlot;
 
             TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
-            pSave->Unk33();
+            pSave->SaveGame();
             m_pState->m_iUnk74 = 0;
             AGameStateController::ms_pSingleton->Unk7F011918(pSave);
             m_iUnk08 = 4;
@@ -94,13 +94,13 @@ void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00F7F0::Unk01()
+void TUnk7F00F7F0::Open()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF6));
-    TUnk7F00E674::Unk01();
+    TUnk7F00E674::Open();
 }
 
-void TUnk7F00F7F0::Unk12()
+void TUnk7F00F7F0::OnSlotChosen()
 {
     if (m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState)
         m_iUnk08 = 2;

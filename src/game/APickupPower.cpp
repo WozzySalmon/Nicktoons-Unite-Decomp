@@ -17,7 +17,7 @@ APickupPower::APickupPower()
 
 // Inline: the original emits it after the static initialiser and the inline
 // APickupSmall destructor.
-inline TINT APickupPower::Unk73()
+inline TINT APickupPower::GetAmount()
 {
     return 10;
 }

@@ -44,7 +44,7 @@ TUnk7F0C4D80::TUnk7F0C4D80(AEnemy *a_pOwner)
 
 void TUnk7F0C4D80::Start(TINT a_iKind, TINT a_iSide)
 {
-    if (m_pOwner->m_oComponents.m_pMotor->Unk15()) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround()) {
         m_iUnk20 = a_iKind;
         m_iUnk28 = 0;
         m_iUnk24 = a_iSide;
@@ -52,9 +52,9 @@ void TUnk7F0C4D80::Start(TINT a_iKind, TINT a_iSide)
         TINT iMirrored;
         Find(a_iKind, a_iSide, &iMirrored);
         if (iMirrored == 1) {
-            TVector4 vFacing = m_pOwner->m_oComponents.m_pMotor->Unk24();
+            TVector4 vFacing = m_pOwner->m_oComponents.m_pMotor->GetFacing();
             vFacing.Negate3();
-            m_pOwner->m_oComponents.m_pMotor->Unk25(vFacing);
+            m_pOwner->m_oComponents.m_pMotor->SetFacing(vFacing);
         }
         m_iUnk1C = 0;
         Play();

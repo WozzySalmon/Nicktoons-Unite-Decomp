@@ -38,7 +38,7 @@ public:
     virtual AGhostPirateBehaviour *CreateBehaviour(); // slot 134: fn_7F0DD018
     virtual void CreateSchedule(); // slot 136: fn_7F0DD090
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: fn_7F0DDE5C
-    virtual TINT Unk145(); // slot 145: fn_7F0DE240
+    virtual TINT GetEnemyType(); // slot 145: fn_7F0DE240
     virtual void Reset(TINT a_iUnk); // slot 147: fn_7F0DD104
     virtual void Die(); // slot 166: fn_7F0DDBAC
     virtual void EndStun(); // slot 171: fn_7F0DDF6C

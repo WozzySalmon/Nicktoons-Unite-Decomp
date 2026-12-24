@@ -132,7 +132,7 @@ public:
     ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass);
     virtual ~ALoadingScreenState();
 
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pEvent);
+    virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent);
     virtual void OnInsertion();
     virtual void OnRemoval();
     void SetProgress(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");

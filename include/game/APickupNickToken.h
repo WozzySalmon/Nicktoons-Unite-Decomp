@@ -14,10 +14,10 @@ public:
     APickupNickToken();
 
     virtual ~APickupNickToken() {}
-    virtual TINT Unk73();
+    virtual TINT GetAmount();
 };
 
 // Inline: the original emits this after the static initialiser.
-inline TINT APickupNickToken::Unk73() { return 1; }
+inline TINT APickupNickToken::GetAmount() { return 1; }
 
 #endif

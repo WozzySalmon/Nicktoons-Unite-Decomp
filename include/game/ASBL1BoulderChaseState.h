@@ -25,7 +25,7 @@ public:
 
     virtual void OnInsertion();
     virtual void OnRemoval();
-    virtual TBOOL Unk27(TFLOAT a_fDeltaTime);
+    virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime);
 
     void CreateCurves(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves);
     TBOOL UpdateCameraCurve(TFLOAT a_fDeltaTime);

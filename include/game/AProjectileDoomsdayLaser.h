@@ -23,13 +23,13 @@ public:
     AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4, TINT a_iUnkC8);
     virtual ~AProjectileDoomsdayLaser();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk04();
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual TFLOAT Unk08();
-    virtual TFLOAT Unk09();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateBillboards();
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight();
+    virtual TFLOAT GetShadowScale();
     virtual TINT Unk11();
     virtual void Unk12(TINT a_iUnk);
 

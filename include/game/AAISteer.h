@@ -21,7 +21,7 @@ class AAISteer : public ANTEntityComponent {
 public:
     AAISteer();
     virtual ~AAISteer();
-    virtual void Unk8(); // slot 8: OpenToshi's ResetComponent
+    virtual void ResetComponent(); // slot 8: OpenToshi's ResetComponent
 
     // A waypoint that steers around what blocks the move to a_rcGoal
     // (TNULL when nothing does).

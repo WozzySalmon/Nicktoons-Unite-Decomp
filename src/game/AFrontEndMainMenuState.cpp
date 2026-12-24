@@ -63,10 +63,10 @@ void AFrontEndMainMenuState::OnInsertion()
     Unk7F006DFC();
     if (m_bUnk70) {
         m_pUnk58 = new TUnk7F00A524(this, 1);
-        m_pUnk58->Unk01();
+        m_pUnk58->Open();
     } else {
         m_pUnk58 = new TUnk7F00B874(this);
-        m_pUnk58->Unk01();
+        m_pUnk58->Open();
     }
     TUnk801956B4::ms_pSingleton->ClearJoined();
 }
@@ -84,7 +84,7 @@ void AFrontEndMainMenuState::OnRemoval()
     TUnk7F00B270 *pMenu = m_pUnk58;
 
     if (pMenu) {
-        pMenu->Unk02();
+        pMenu->Close();
         delete m_pUnk58;
         m_pUnk58 = TNULL;
     }
@@ -110,7 +110,7 @@ TBOOL AFrontEndMainMenuState::LoadLevel(TINT a_iLevel)
 TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk58 != TNULL) {
-        if (m_pUnk58->Unk09() != TFALSE) {
+        if (m_pUnk58->HasIdleTimeout() != TFALSE) {
             m_fUnk68 += a_fDeltaTime;
             if (m_fUnk68 > 30.0f) {
                 AGameStateController::ms_pSingleton->Shutdown();
@@ -120,7 +120,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 return TTRUE;
             }
         }
-        m_pUnk58->Unk06(a_fDeltaTime);
+        m_pUnk58->Update(a_fDeltaTime);
         if (m_pUnk58 != TNULL)
             goto parent;
     }
@@ -152,7 +152,7 @@ void AFrontEndMainMenuState::OnActivate()
     AFrontEndState::OnActivate();
 
     if (m_pUnk58)
-        m_pUnk58->Unk07();
+        m_pUnk58->OnActivate();
 
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
@@ -189,7 +189,7 @@ void AFrontEndMainMenuState::OnDeactivate()
     g_oTheApp.SetUnk74(0);
 
     if (m_pUnk58)
-        m_pUnk58->Unk08();
+        m_pUnk58->OnDeactivate();
 }
 
 void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
@@ -244,16 +244,16 @@ TBOOL AFrontEndMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_
     return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->ProcessInput(a_pInputEvent);
 }
 
-void AFrontEndMainMenuState::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
+void AFrontEndMainMenuState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
 {
     if (m_pUnk58)
-        m_pUnk58->Unk05(a_pInputEvent);
+        m_pUnk58->OnInputEvent(a_pInputEvent);
 }
 
 void AFrontEndMainMenuState::SetMenu(TUnk7F00B270 *a_pMenu)
 {
     if (a_pMenu)
-        a_pMenu->Unk01();
+        a_pMenu->Open();
     m_pUnk58 = a_pMenu;
 }
 

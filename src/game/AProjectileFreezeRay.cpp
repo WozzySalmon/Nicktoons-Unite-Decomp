@@ -27,16 +27,16 @@ AProjectileFreezeRay::AProjectileFreezeRay()
 
 AProjectileFreezeRay::~AProjectileFreezeRay() {}
 
-void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk60 -= a_fDeltaTime;
     if (m_fUnk60 <= 0.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
     TVector4 vOldPosition(m_vUnk10);
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
     if (!m_iUnk474) {
         TVector4 vDirection(m_vUnk10);
         vDirection -= vOldPosition;
@@ -55,7 +55,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
                     TUnk80195DA0::ms_pSingleton->FreezeEntity(GetHitEntity(pHit));
             }
             TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-            Unk06();
+            Finish();
             m_iUnk478 = 0;
             return;
         }
@@ -86,13 +86,13 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
                 }
             }
         } else {
-            Unk06();
+            Finish();
         }
         m_iUnk6C ^= 1;
     }
 }
 
-void AProjectileFreezeRay::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -127,12 +127,12 @@ void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
     }
 }
 
-void AProjectileFreezeRay::Unk06()
+void AProjectileFreezeRay::Finish()
 {
     if (m_iUnk30 == 0)
         return;
 
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_pUnk40 = TNULL;
     AParticleEmitter *pEffect = m_pUnk68;
     if (pEffect != TNULL) {
@@ -141,9 +141,9 @@ void AProjectileFreezeRay::Unk06()
     }
 }
 
-void AProjectileFreezeRay::Unk07()
+void AProjectileFreezeRay::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal)
@@ -187,7 +187,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT AProjectileFreezeRay_StrippedNegOne() { return -1.0f; }
 
-inline TBOOL TUnk7F182EBC::Unk5(ACollisionObject *a_pHit)
+inline TBOOL TUnk7F182EBC::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
         TObject &rObject = *a_pHit->m_pUnk34;

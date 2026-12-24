@@ -35,19 +35,19 @@ public:
 
     virtual ~TUnk7F1CAEC0();
     // Colours the menu and loads its text.
-    virtual void Unk01();
-    virtual void Unk02() = 0;
+    virtual void Open();
+    virtual void Close() = 0;
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
-    // AInGameMainMenuState::Unk7 passes its argument on (kind 5 only).
-    virtual TBOOL Unk06(void *a_pUnk);
-    // AInGameMainMenuState::Unk8 passes its argument on.
-    virtual TBOOL Unk07(void *a_pUnk);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pEvent);
+    // AInGameMainMenuState::OnDeviceRemoved passes its argument on (kind 5 only).
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    // AInGameMainMenuState::OnDeviceInserted passes its argument on.
+    virtual TBOOL OnDeviceInserted(void *a_pUnk);
     // Called each frame with the frame time (AInGameMainMenuState passes f1).
-    virtual void Unk08(TFLOAT a_fDeltaTime) = 0;
-    virtual void Unk09() = 0;
-    virtual void Unk10() = 0;
+    virtual void Update(TFLOAT a_fDeltaTime) = 0;
+    virtual void OnActivate() = 0;
+    virtual void OnDeactivate() = 0;
     // Takes the device a player uses and names it.
     virtual void SetDevice(TInputDevice *a_pDevice);
     virtual TBOOL Unk12();

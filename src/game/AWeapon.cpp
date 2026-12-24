@@ -19,7 +19,7 @@ TDEFINE_CLASS(AWeapon, TObject, 0x10000, 4);
 class TUnk8008C9E8 : public AEntityHashCallback {
 public:
     TUnk8008C9E8(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity; // 0x4
 };
@@ -137,7 +137,7 @@ void AWeapon::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     }
 }
 
-inline TBOOL TUnk8008C9E8::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk8008C9E8::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pEntity == a_pEntity)

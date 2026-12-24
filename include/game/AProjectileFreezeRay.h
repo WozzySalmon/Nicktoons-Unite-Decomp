@@ -40,10 +40,10 @@ public:
     AProjectileFreezeRay();
     virtual ~AProjectileFreezeRay();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474);
     TBOOL FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
@@ -74,7 +74,7 @@ public:
 // at 0.
 class TUnk7F182EBC : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(ACollisionObject *a_pHit);
+    inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
     virtual ~TUnk7F182EBC() {}
 
     AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query

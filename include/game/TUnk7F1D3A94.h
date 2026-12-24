@@ -17,7 +17,7 @@ public:
     TUnk7F1D3A94(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
                  TFLOAT a_fHeight) __asm__("fn_7F1D3A94");
     virtual TINT GetPlayerIndex();
-    virtual TINT Unk5();
+    virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Jimmy"; }
     virtual const TWCHAR *GetTitle();
 };
@@ -27,7 +27,7 @@ public:
     TUnk7F1D3B0C(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
                  TFLOAT a_fHeight) __asm__("fn_7F1D3B0C");
     virtual TINT GetPlayerIndex();
-    virtual TINT Unk5();
+    virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Danny"; }
     virtual const TWCHAR *GetTitle();
 };
@@ -37,7 +37,7 @@ public:
     TUnk7F1D3AD0(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
                  TFLOAT a_fHeight) __asm__("fn_7F1D3AD0");
     virtual TINT GetPlayerIndex();
-    virtual TINT Unk5();
+    virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Timmy"; }
     virtual const TWCHAR *GetTitle();
 };
@@ -47,7 +47,7 @@ public:
     TUnk7F1D3B48(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
                  TFLOAT a_fHeight) __asm__("fn_7F1D3B48");
     virtual TINT GetPlayerIndex();
-    virtual TINT Unk5();
+    virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Bob"; }
     // Removed by the linker; only its (empty) string stays in .rodata after
     // the four names.

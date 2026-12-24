@@ -28,9 +28,9 @@ public:
     void Create(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13(TFLOAT a_fDeltaTime);
+    virtual void Highlight();
+    virtual void Unhighlight();
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TFLOAT Unk17();
@@ -108,9 +108,9 @@ public:
     virtual ~TUnk7F2132F0();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13(TFLOAT a_fDeltaTime);
+    virtual void Highlight();
+    virtual void Unhighlight();
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TFLOAT Unk17();
@@ -145,10 +145,10 @@ public:
     TUnk7F213EE8();
     virtual ~TUnk7F213EE8();
     virtual void Render();
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Highlight();
+    virtual void Unhighlight();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TFLOAT Unk17();
@@ -198,14 +198,14 @@ public:
     virtual ~TUnk7F214FF0();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11();
-    virtual void Unk12() __asm__("fn_7F215554");
-    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void Highlight();
+    virtual void Unhighlight() __asm__("fn_7F215554");
+    virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TINT Unk16();
+    virtual TINT HasText();
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
-    virtual void Unk19(TFLOAT a_fWidth);
+    virtual void SetEntryWidth(TFLOAT a_fWidth);
 
     // Sets the font and the text, and builds the frame and knobs.
     void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,

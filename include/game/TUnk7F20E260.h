@@ -15,10 +15,10 @@ public:
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual void Unk11(TUINT32 a_uiColour);
-    virtual TUINT32 Unk12();
-    virtual void Unk15(TFLOAT a_fAlpha);
-    virtual TFLOAT Unk16();
+    virtual void SetBaseColour(TUINT32 a_uiColour);
+    virtual TUINT32 GetBaseColour();
+    virtual void SetAnimatedAlpha(TFLOAT a_fAlpha);
+    virtual TFLOAT GetAnimatedAlpha();
 
     void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight);
     void SetPicture(T2GUITextureSection *a_pMaterial);

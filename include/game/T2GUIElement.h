@@ -102,10 +102,10 @@ public:
     virtual ~T2GUIElement();
     // Ticks the children (Tick__12T2GUIElementf, formerly fn_7F2AC424).
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk2();
+    virtual void PreRender();
     // Draws the element and its children when shown (fn_7F2AC85C).
     virtual void Render();
-    virtual void Unk4();
+    virtual void PostRender();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // The corners of the element: half the size, negated and not.
@@ -114,7 +114,7 @@ public:
     // Sets or clears flag 2 (OpenBarnyard's FLAGS_FOCUSED).
     virtual void SetFocus(TBOOL a_bFocused);
     // IsPointInside (fn_7F2ACFD4): tells if the point (two floats) is inside.
-    virtual TBOOL Unk10(const TFLOAT *a_pfPoint);
+    virtual TBOOL IsPointInside(const TFLOAT *a_pfPoint);
 
     // A stand-in for a function the original linker removed: its 0.5f is
     // the last constant in T2GUIElement.cpp's .rodata.
@@ -196,10 +196,10 @@ public:
     TUnk7F038B90();
     virtual ~TUnk7F038B90();
 
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Highlight();
+    virtual void Unhighlight();
     // The text box's takes a time (fn_7F215A10).
-    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fUnk);
     // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0
     // (fn_7F038C18).
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
@@ -209,10 +209,10 @@ public:
     // Return 0 and two constants of .rodata (lbl_800494C8, lbl_800494CC);
     // the menu entries return their size or margins. Inline: the original
     // writes them (and their 0.0f constants) after the vtable.
-    virtual TINT Unk16() { return 0; }
+    virtual TINT HasText() { return 0; }
     virtual TFLOAT Unk17() { return 0.0f; }
     virtual TFLOAT Unk18() { return 0.0f; }
-    virtual void Unk19(TFLOAT a_fWidth) {}
+    virtual void SetEntryWidth(TFLOAT a_fWidth) {}
 
     // Links the element into a_pOther's ring, after it.
     void LinkAfter(TUnk7F038B90 *a_pOther);

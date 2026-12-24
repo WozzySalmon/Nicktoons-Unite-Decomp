@@ -49,12 +49,12 @@ inline const TCHAR *ADamageBarrier::UnkStripped() { return ""; }
 class TUnk7F15E538 : public AEntityHashCallback {
 public:
     TUnk7F15E538(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity; // 0x4
 };
 
-inline TBOOL TUnk7F15E538::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F15E538::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pEntity == a_pEntity)
         return TFALSE;

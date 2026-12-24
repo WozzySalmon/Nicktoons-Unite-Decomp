@@ -92,7 +92,7 @@ void AEnemyBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 
     TVector4 vDirection = GetFacing();
     AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
-    m_oComponents.m_pMotor->Unk25(vDirection);
+    m_oComponents.m_pMotor->SetFacing(vDirection);
     SetFacingDirection(vDirection);
 }
 

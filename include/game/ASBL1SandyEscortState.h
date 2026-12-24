@@ -44,7 +44,7 @@ public:
     ASBL1SandyEscortState();
     virtual ~ASBL1SandyEscortState();
 
-    virtual TBOOL Unk27(TFLOAT a_fDeltaTime) __asm__("fn_7F202140");
+    virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime) __asm__("fn_7F202140");
 
     // These two inline functions are not called. The original's .rodata
     // keeps their "Sandy" string (and no float constants: with float

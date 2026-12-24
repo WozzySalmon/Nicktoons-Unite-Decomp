@@ -31,8 +31,8 @@ public:
     ACrocker();
     virtual ~ACrocker(); // slot 1
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime); // slot 7
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime); // slot 7
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
@@ -48,7 +48,7 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
-    virtual TINT Unk145() { return 0x18; } // slot 145
+    virtual TINT GetEnemyType() { return 0x18; } // slot 145
 
     // Non-virtual helpers.
     void Unk7F10CDF8();

@@ -24,7 +24,7 @@ void AFrontEndState::OnRemoval()
     AGameState::OnRemoval();
 }
 
-TBOOL AFrontEndState::Unk25(TObject *a_pObject)
+TBOOL AFrontEndState::IsNotGameState(TObject *a_pObject)
 {
     // A local: the original sets the class up before the GetClass call,
     // in a saved register.

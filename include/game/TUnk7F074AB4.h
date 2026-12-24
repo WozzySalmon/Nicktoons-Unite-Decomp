@@ -15,14 +15,14 @@ public:
     // Slots 38..42 of the ground motor's vtable (lbl_8005BEE8), named after
     // the first function in each (tools/vtdiff.py). Only slot 42 is called
     // here; the others keep its slot numbering correct.
-    virtual void Unk7F0B94C8() __asm__("Unk26__18AGndMotorComponent");
-    virtual void Unk7F0BABF8(TINT a_iUnk) __asm__("Unk37__18AGndMotorComponenti");
-    virtual void Unk7F0BAC20() __asm__("Unk38__18AGndMotorComponent");
-    virtual void Unk7F0BAC28() __asm__("Unk39__18AGndMotorComponentb");
-    virtual void Unk7F0BAC34() __asm__("Unk40__18AGndMotorComponent");
-    virtual void Unk7F0BAC3C(TINT a_iUnk) __asm__("Unk41__18AGndMotorComponentb");
-    // fn_7F0BAC00, fn_7F0BAC08 and fn_7F0BAC10 are AMotorComponent's Unk42,
-    // Unk43 and Unk7F0BB174 (slots 0x150, 0x158, 0x160): call them by those.
+    virtual void Unk7F0B94C8() __asm__("StopImmediate__18AGndMotorComponent");
+    virtual void Unk7F0BABF8(TINT a_iUnk) __asm__("SetMovementLocked__18AGndMotorComponenti");
+    virtual void Unk7F0BAC20() __asm__("IsGravityEnabled__18AGndMotorComponent");
+    virtual void Unk7F0BAC28() __asm__("SetGravityDisabled__18AGndMotorComponentb");
+    virtual void Unk7F0BAC34() __asm__("IsSlidingEnabled__18AGndMotorComponent");
+    virtual void Unk7F0BAC3C(TINT a_iUnk) __asm__("SetSlidingDisabled__18AGndMotorComponentb");
+    // fn_7F0BAC00, fn_7F0BAC08 and fn_7F0BAC10 are AMotorComponent's SetGravityScale,
+    // SetFaceVelocity and Unk7F0BB174 (slots 0x150, 0x158, 0x160): call them by those.
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24

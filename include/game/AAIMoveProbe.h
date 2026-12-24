@@ -47,7 +47,7 @@ struct AAIObstruction {
 // with the base's function.
 class TUnk80097BC0 : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(ACollisionObject *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP16ACollisionObject");
+    inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__19TUnk8004FF50DeleterP16ACollisionObject");
 };
 
 // AAIMoveProbe (OpenToshi's class of the same name, 0x50 bytes): tests
@@ -70,7 +70,7 @@ public:
 
     AAIMoveProbe();
     virtual ~AAIMoveProbe();
-    virtual void Unk8(); // slot 8: OpenToshi's ResetComponent
+    virtual void ResetComponent(); // slot 8: OpenToshi's ResetComponent
 
 
     TINT CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);

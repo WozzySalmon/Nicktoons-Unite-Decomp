@@ -24,7 +24,7 @@ public:
     AVlad();
     virtual ~AVlad(); // slot 1
 
-    virtual TBOOL Unk6(TINT a_iUnk1, class ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iUnk1, class ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
@@ -35,7 +35,7 @@ public:
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual TINT Unk145(); // slot 145
+    virtual TINT GetEnemyType(); // slot 145
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void SetFrozen(TINT a_iUnk); // slot 156
     virtual TINT IsKnockedDown(); // slot 158

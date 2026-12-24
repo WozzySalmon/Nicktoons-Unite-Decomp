@@ -72,7 +72,7 @@ AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
     }
 }
 
-void AProjectileFreezeRayCharged::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFreezeRayCharged::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -86,7 +86,7 @@ void AProjectileFreezeRayCharged::StartCharging(TUnk7F183518 *a_pUnk)
     m_iUnk68 = 1;
 }
 
-void AProjectileFreezeRayCharged::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileFreezeRayCharged::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk68 == 1)
         UpdateFlight(a_fDeltaTime);
@@ -99,19 +99,19 @@ void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
     m_pUnk64->Tick(a_fDeltaTime);
     m_oUnk70.Update(a_fDeltaTime);
     if (m_pUnk64->m_iUnk188 == 0)
-        Unk06();
+        Finish();
 }
 
-void AProjectileFreezeRayCharged::Unk06()
+void AProjectileFreezeRayCharged::Finish()
 {
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_pUnk48 = TNULL;
     m_iUnk68 = 0;
 }
 
-void AProjectileFreezeRayCharged::Unk07()
+void AProjectileFreezeRayCharged::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
     if (m_pUnk64->m_iUnk188 != 0)
         m_pUnk64->Hide();
     if (m_oUnk70.GetTimeLeft() != -1.0f)
@@ -135,7 +135,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 
     m_vUnk20.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkB0 * a_fDeltaTime;
     TVector4 vStart(m_vUnk10);
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     if (m_pUnkD0)
         m_pUnkD0->m_vPosition = m_vUnk10;
@@ -245,7 +245,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileFreezeRayCharged::Unk04()
+void AProjectileFreezeRayCharged::UpdateBillboards()
 {
     if (m_iUnk68 == 1) {
         m_aSnowflakes[0]->UpdateBillboard();

@@ -24,7 +24,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == TFALSE) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == TFALSE) {
         m_fUnk18 = 0.2f;
         return;
     }

@@ -50,12 +50,12 @@ void TUnk7F1D0750::OpenSaveState()
     AGameStateController::ms_pSingleton->Unk7F011918(m_pUnk9C);
 }
 
-TBOOL TUnk7F1D0750::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL TUnk7F1D0750::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return TFALSE;
 }
 
-TINT TUnk7F1D0750::Unk13()
+TINT TUnk7F1D0750::GetAnswer()
 {
     return m_iUnk50;
 }

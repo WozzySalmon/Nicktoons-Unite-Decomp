@@ -31,8 +31,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk96(); // slot 96
-    virtual void Unk97(); // slot 97, new in this class
+    virtual void Break(); // slot 96
+    virtual void Ignite(); // slot 97, new in this class
     // Inline: the original emits it after the static initialiser.
     virtual TBOOL Unk7F084694(); // slot 47
 

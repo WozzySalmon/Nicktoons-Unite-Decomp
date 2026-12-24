@@ -131,7 +131,7 @@ void APropPickupable::ProcessParams(AEntityParams *a_pProperties)
         m_iUnk1FC = iCanBeThrown;
 }
 
-void APropPickupable::Unk88(TVector4 *a_pVectors, TVector4 *a_pVector,
+void APropPickupable::CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector,
                             const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC)
 {
     TMatrix44 oMatrix = *reinterpret_cast<const TMatrix44 *>(a_pVectors);
@@ -241,7 +241,7 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
             }
             if (m_iUnk188 == 1)
                 NotifyNearby();
-        } else if (Unk90() == 1) {
+        } else if (IsBomb() == 1) {
             PickUpBy(*reinterpret_cast<TObject *>(pHit));
             m_iUnk248 = 1;
             if (m_iUnk188 == 1)
@@ -367,7 +367,7 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
     }
 }
 
-void APropPickupable::Unk84(TINT a_iUnk)
+void APropPickupable::SetHeldLook(TINT a_iUnk)
 {
     m_iUnk1A0 = a_iUnk;
     TINT iFlag = a_iUnk;
@@ -472,7 +472,7 @@ void APropPickupable::NotifyNearby()
     }
 }
 
-void APropPickupable::Unk91()
+void APropPickupable::ResetPickupState()
 {
     m_iUnk1FC = 1;
     m_iUnk1F0 = 0;
@@ -483,7 +483,7 @@ void APropPickupable::Unk91()
 
 inline TBOOL APropPickupable::Unk7F0846A4(ANTWorldEntity *)
 {
-    return Unk86() ^ 1;
+    return IsHeld() ^ 1;
 }
 
 inline TBOOL APropPickupable::Unk7F08469C()
@@ -491,12 +491,12 @@ inline TBOOL APropPickupable::Unk7F08469C()
     return Unk7F0846A4(TNULL);
 }
 
-inline TBOOL APropPickupable::Unk85()
+inline TBOOL APropPickupable::CanBeThrown()
 {
     return m_iUnk1FC;
 }
 
-inline TBOOL APropPickupable::Unk86()
+inline TBOOL APropPickupable::IsHeld()
 {
     return m_iUnk198;
 }
@@ -506,14 +506,14 @@ inline TINT APropPickupable::Unk89()
     return m_iUnk180;
 }
 
-inline TBOOL APropPickupable::Unk90()
+inline TBOOL APropPickupable::IsBomb()
 {
     return TFALSE;
 }
 
-inline void APropPickupable::Unk87()
+inline void APropPickupable::OnReleased()
 {
-    Unk91();
+    ResetPickupState();
 }
 
 // Stand-in for a stripped function: its -1.0f sits after NotifyNearby's

@@ -30,17 +30,17 @@ public:
     virtual TBOOL IsInView();                  // slot 9
     virtual void SetUnk24(TINT a_iValue);         // slot 10
     virtual TINT Unk7F2220E4();                   // slot 11
-    virtual void Unk12() = 0;                    // slot 12: derived: gives every particle its start values
+    virtual void InitParticles() = 0;                    // slot 12: derived: gives every particle its start values
     virtual void Reset();                         // slot 13
-    virtual TBOOL Unk14(TFLOAT a_fDeltaTime) = 0; // slot 14: derived: moves the particles
-    virtual void Unk15() = 0;                     // slot 15
+    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0; // slot 14: derived: moves the particles
+    virtual void Render() = 0;                     // slot 15
     virtual TBOOL IsType(const TString8 &a_rName) = 0; // slot 16: the type's name
     virtual TUnk7F221854 *Create() = 0;           // slot 17: a new system of the type
     virtual TINT GetType() = 0;                   // slot 18
     // Slot 19: a new TUnkFxNodeE of the type's settings (the effect loader
     // fills it in; TNULL here).
-    virtual void *Unk7F2220EC();
-    virtual void Unk7F2220F4();                   // slot 20
+    virtual void *CreateSettings();
+    virtual void ApplySettings();                   // slot 20
 
     // Tests the sphere at a_pCentre (radius a_fRadius) against the planes of
     // the current view (lbl_80195E70).

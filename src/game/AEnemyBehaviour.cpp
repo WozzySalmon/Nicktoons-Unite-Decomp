@@ -54,9 +54,9 @@ void AEnemyBehaviour::DeinitialiseClass()
 
 AEnemyBehaviour::AEnemyBehaviour() : m_fUnkE0(0.0f), m_iNumTasks(0) {}
 
-void AEnemyBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void AEnemyBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    AAIBehaviour::Unk9(a_fDeltaTime);
+    AAIBehaviour::Tick(a_fDeltaTime);
     m_fUnkE0 -= a_fDeltaTime;
 }
 
@@ -209,7 +209,7 @@ TBOOL AEnemyBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     TVector4 vDir = a_pTarget->m_vTranslation - GetOwner()->m_vTranslation;
     vDir.NormaliseXZ();
     if (a_iUnk != 0) {
-        GetOwner()->m_oComponents.m_pMotor->Unk25(vDir);
+        GetOwner()->m_oComponents.m_pMotor->SetFacing(vDir);
         return TTRUE;
     }
     return GetOwner()->m_oComponents.m_pNavigator->FaceDirection(vDir) == 0;
@@ -537,7 +537,7 @@ TVector4 AEnemyBehaviour::GetGroundPosition(ANTWorldEntity *a_pTarget)
 {
     TVector4 vPos = a_pTarget->m_vTranslation;
     TUnk7F074AB4 *pMotor = a_pTarget->m_oComponents.m_pMotor;
-    TBOOL bOnGround = pMotor->Unk15();
+    TBOOL bOnGround = pMotor->IsOnGround();
     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && !bOnGround)
         bOnGround = a_pTarget->m_oComponents.m_pMotor->m_iUnk80 == 2;
     if (!bOnGround) {

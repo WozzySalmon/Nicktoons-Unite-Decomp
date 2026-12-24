@@ -39,22 +39,22 @@ public:
     AProjectileCrockerSeekerMissile();
     virtual ~AProjectileCrockerSeekerMissile();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     // Stand-in for the empty string the original's .rodata keeps just after
     // "bad_alloc"; the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
     ANTWorldEntity *m_pUnk50; // 0x50: the owner of the projectile (passed to the hit entity as its TObject)
-    ANTWorldEntity *m_pUnk54; // 0x54: Unk03 reads the vector from its slot 28
+    ANTWorldEntity *m_pUnk54; // 0x54: Update reads the vector from its slot 28
     TFLOAT m_fUnk58;     // 0x58
     TFLOAT m_fUnk5C;     // 0x5C
-    AParticleSystemGeneric *m_pUnk60; // 0x60: the effect released by Unk06
-    AParticleSystemGeneric *m_pUnk64; // 0x64: the effect released by Unk06
-    AParticle *m_pUnk68; // 0x68: the particle released by Unk06
+    AParticleSystemGeneric *m_pUnk60; // 0x60: the effect released by Finish
+    AParticleSystemGeneric *m_pUnk64; // 0x64: the effect released by Finish
+    AParticle *m_pUnk68; // 0x68: the particle released by Finish
     TUINT8 m_aUnk6C[0x4]; // 0x6C..0x6F
 };
 

@@ -30,14 +30,14 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
     // Start an operation (modes 0, 1, 6, 4, 2, 3 and 6).
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
+    virtual void CheckCardAtStart();
+    virtual void CheckCard();
+    virtual void SaveOptions();
+    virtual void LoadGame();
+    virtual void LoadForNewGame();
     virtual void Unk32();
-    virtual void Unk33();
-    virtual TINT Unk35();
+    virtual void SaveGame();
+    virtual TINT GetResult();
 
     // Cancels and deletes the job (AApplication).
     void CancelJob();

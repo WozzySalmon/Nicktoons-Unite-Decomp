@@ -216,7 +216,7 @@ void TUnk7F203F38::SetFraction(TINT a_iUnk, TFLOAT a_fUnk)
     pB->SetDimensions(fW, fA);
 }
 
-void TUnk7F203F38::Unk18(TINT a_iActive)
+void TUnk7F203F38::StartColourAnimations(TINT a_iActive)
 {
     if (m_pUnkB8->m_iUnk4C == 0)
         m_pUnkB8->StartColourAnimation(a_iActive, 1);
@@ -230,8 +230,8 @@ void TUnk7F203F38::Unk18(TINT a_iActive)
 
 void TUnk7F203F38::SetIconFadesRunning(TINT a_iRunning)
 {
-    m_pUnkB8->Unk14(a_iRunning, 0, 1);
-    m_pUnkBC->Unk14(a_iRunning, 0, 1);
+    m_pUnkB8->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pUnkBC->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
 void TUnk7F203F38::SetFrontFadeSpeed(TFLOAT a_fUnk)
@@ -259,10 +259,10 @@ void TUnk7F203F38::Tick(TFLOAT a_fDeltaTime)
     TUnk7F20DA24::Tick(a_fDeltaTime);
 }
 
-void TUnk7F203F38::Unk13()
+void TUnk7F203F38::OnColourAnimationEnd()
 {
     if (m_pUnkB8) {
         m_pUnkB8->m_oPicture.m_iUnk3C = m_uiUnkC0;
-        m_pUnkB8->Unk15(m_pUnkBC->Unk16());
+        m_pUnkB8->SetAnimatedAlpha(m_pUnkBC->GetAnimatedAlpha());
     }
 }

@@ -246,7 +246,7 @@ void ASoundManager::OnDestroy()
     m_oListener.Disconnect();
 }
 
-void ASoundManager::Unk15(TBOOL a_bUnk)
+void ASoundManager::SetPlaying(TBOOL a_bUnk)
 {
     PauseAllCues(a_bUnk ^ 1);
 }

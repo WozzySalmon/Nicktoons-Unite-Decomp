@@ -13,13 +13,13 @@
 class TUnk7F069724Filter : public TUnk7F1808E0Base {
 public:
     TUnk7F069724Filter() __asm__("fn_7F069724");
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
-    virtual TBOOL Unk2(const TVector4 &a_rcNormal);
-    virtual TBOOL Unk3(const TVector4 &a_rcNormal);
-    virtual TBOOL Unk4(const TVector4 &a_rcNormal);
-    virtual TBOOL Unk5(ACollisionObject *a_pHit);
-    virtual void Unk6(const TPString8 &a_rName);
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
+    virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
+    virtual void HitGroup(const TPString8 &a_rName);
+    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
     virtual ~TUnk7F069724Filter();
 
     // Stand-ins for inline members the original linker removed: an empty
@@ -32,11 +32,11 @@ public:
     void *m_pTeam; // 0x4
 };
 
-inline TBOOL TUnk7F069724Filter::Unk1(const TVector4 &, const TVector4 *) { return TFALSE; }
-inline TBOOL TUnk7F069724Filter::Unk2(const TVector4 &a_rcNormal) { return TFALSE; }
-inline TBOOL TUnk7F069724Filter::Unk3(const TVector4 &a_rcNormal) { return TFALSE; }
-inline TBOOL TUnk7F069724Filter::Unk4(const TVector4 &) { return TFALSE; }
-inline void TUnk7F069724Filter::Unk6(const TPString8 &) {}
+inline TBOOL TUnk7F069724Filter::PreFilterSweptAABBPoly(const TVector4 &, const TVector4 *) { return TFALSE; }
+inline TBOOL TUnk7F069724Filter::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+inline TBOOL TUnk7F069724Filter::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+inline TBOOL TUnk7F069724Filter::PreFilterAABBPoly(const TVector4 &) { return TFALSE; }
+inline void TUnk7F069724Filter::HitGroup(const TPString8 &) {}
 inline TUnk7F069724Filter::~TUnk7F069724Filter() {}
 
 TUnk7F069724Filter::TUnk7F069724Filter()
@@ -53,7 +53,7 @@ static inline void *GetCharTeam(TObject &a_rObject)
 
 // Takes the collision object (ACollisionObject) where the base's declaration has
 // the entity: it reads the owner at 0x34.
-TBOOL TUnk7F069724Filter::Unk7(ANTWorldEntity *a_pEntity)
+TBOOL TUnk7F069724Filter::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pUnk34;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
@@ -66,7 +66,7 @@ TBOOL TUnk7F069724Filter::Unk7(ANTWorldEntity *a_pEntity)
     return TFALSE;
 }
 
-TBOOL TUnk7F069724Filter::Unk5(ACollisionObject *a_pHit)
+TBOOL TUnk7F069724Filter::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TObject *pObject;
     if (a_pHit != TNULL && (pObject = a_pHit->m_pUnk34, pObject->IsA(&ANTCharEntity::ms_oClass)) &&

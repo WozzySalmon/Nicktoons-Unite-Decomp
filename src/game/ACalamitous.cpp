@@ -376,7 +376,7 @@ void ACalamitous::PostCreate()
 void *ACalamitous::CreateBehaviour()
 {
     ACalamitousBehaviour *pBehaviour = (ACalamitousBehaviour *)ACalamitousBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -386,7 +386,7 @@ void *ACalamitous::CreateBehaviour()
 void ACalamitous::CreateSchedule()
 {
     ACalamitousSchedule *pSchedule = (ACalamitousSchedule *)ACalamitousSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -1318,7 +1318,7 @@ TBOOL ACalamitous::HasReachedMoveStart()
 // Taking it saves the transform and which components were on in an
 // ASSeqController slot and turns them off; giving it back restores them,
 // and the transform unless actor a_iUnk3 keeps its sequence position.
-TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
         if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
@@ -1351,7 +1351,7 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
-            m_oComponents.m_pMotor->Unk25(vDirection);
+            m_oComponents.m_pMotor->SetFacing(vDirection);
             GetModelRef(this)->SetPositionAndDirection(m_vecUnk880, GetFacing());
         }
         GetAnim(this)->KillAllAnimations();
@@ -1556,7 +1556,7 @@ void ACalamitous::Unk7F11A3C0(TINT a_iUnk)
         pNode->Unk9(a_iUnk);
 }
 
-inline TINT ACalamitous::Unk145() { return 0x1A; }
+inline TINT ACalamitous::GetEnemyType() { return 0x1A; }
 
 inline TVector4 ACalamitous::GetCentre()
 {

@@ -23,7 +23,7 @@ public:
     virtual void OnVisibilityChanged(TBOOL a_bOn);
     virtual void PreRenderUpdate();
     virtual void OnCollected();
-    virtual TINT Unk73(); // slot 73, pure in APickup2
+    virtual TINT GetAmount(); // slot 73, pure in APickup2
     virtual void Activate();
     virtual void Deactivate();
     virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
@@ -36,6 +36,6 @@ public:
 
 // Inline in the original: emitted after the static initialiser.
 inline APickupUnlimitedPower::~APickupUnlimitedPower() {}
-inline TINT APickupUnlimitedPower::Unk73() { return -1; }
+inline TINT APickupUnlimitedPower::GetAmount() { return -1; }
 
 #endif

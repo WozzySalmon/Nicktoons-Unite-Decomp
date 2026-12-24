@@ -22,7 +22,7 @@ TUnk7F009F24::TUnk7F009F24(AFrontEndMainMenuState *a_pState)
 
 void CheatScreenLeaveCallback(void *a_pData);
 
-void TUnk7F009F24::Unk01()
+void TUnk7F009F24::Open()
 {
     TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
     TUnk7F20F818 oEntry;
@@ -52,7 +52,7 @@ void TUnk7F009F24::Unk01()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), CheatScreenLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 TUnk7F009F24::~TUnk7F009F24()
@@ -99,11 +99,11 @@ void TUnk7F009F24::StoreValues()
     lbl_80195A14 = m_apToggles[3]->m_iValue == 0;
 }
 
-void TUnk7F009F24::Unk02()
+void TUnk7F009F24::Close()
 {
 }
 
-void TUnk7F009F24::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F009F24::Update(TFLOAT a_fDeltaTime)
 {
     StoreValues();
 
@@ -125,11 +125,11 @@ void TUnk7F009F24::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F009F24::Unk08()
+void TUnk7F009F24::OnDeactivate()
 {
 }
 
-void TUnk7F009F24::Unk07()
+void TUnk7F009F24::OnActivate()
 {
 }
 

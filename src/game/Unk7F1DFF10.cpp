@@ -147,7 +147,7 @@ TBOOL TUnk7F1DFF10::Update(TFLOAT a_fDeltaTime)
                 ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
                 if ((TINT)pChar->Unk7F0803B8() == m_iUnk18) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
-                    if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
+                    if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                         pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                            &m_pParticle->m_vUnk10);
                 }

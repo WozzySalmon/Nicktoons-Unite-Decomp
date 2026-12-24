@@ -14,10 +14,10 @@ public:
     virtual ~TUnk7F2247B0();
 
     virtual void SetCount(TINT a_iCount);         // slot 6
-    virtual void Unk12();                         // slot 12: random start values
+    virtual void InitParticles();                         // slot 12: random start values
     virtual void Reset();                         // slot 13
-    virtual TBOOL Unk14(TFLOAT a_fDeltaTime);     // slot 14: moves the particles
-    virtual void Unk15();                         // slot 15: writes the quads
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);     // slot 14: moves the particles
+    virtual void Render();                         // slot 15: writes the quads
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("smoke_particles") == 0; } // slot 16
     virtual TUnk7F221854 *Create() { return new TUnk7F2247B0(); } // slot 17
     virtual TINT GetType() { return 10; }         // slot 18

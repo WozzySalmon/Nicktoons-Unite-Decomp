@@ -21,11 +21,11 @@ public:
     virtual void Unk6(); // slot 6
     // Slot 7: the owner became visible (TTRUE) or hidden (ANTWorldEntity's
     // slot 19).
-    virtual void Unk7(TBOOL a_bVisible); // slot 7
-    virtual void Unk8(); // slot 8
-    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void OnVisibilityChanged(TBOOL a_bVisible); // slot 7
+    virtual void ResetComponent(); // slot 8
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     // fn_7F0F7988 passes the owner as r4 to this slot.
-    virtual void Unk10(void *a_pUnk); // slot 10
+    virtual void SetOwner(void *a_pUnk); // slot 10
 
 
     T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4
@@ -47,10 +47,10 @@ public:
 inline void ANTEntityComponent::SetUnk10(TINT a_iUnk) { m_iUnk10 = a_iUnk; }
 inline void ANTEntityComponent::Unk5() {}
 inline void ANTEntityComponent::Unk6() {}
-inline void ANTEntityComponent::Unk7(TBOOL a_bVisible) {}
-inline void ANTEntityComponent::Unk8() {}
-inline void ANTEntityComponent::Unk9(TFLOAT a_fDeltaTime) {}
-inline void ANTEntityComponent::Unk10(void *a_pUnk) {}
+inline void ANTEntityComponent::OnVisibilityChanged(TBOOL a_bVisible) {}
+inline void ANTEntityComponent::ResetComponent() {}
+inline void ANTEntityComponent::Tick(TFLOAT a_fDeltaTime) {}
+inline void ANTEntityComponent::SetOwner(void *a_pUnk) {}
 inline T2GenericSList::Node *ANTEntityComponent::GetListNode() { return this; }
 
 #endif

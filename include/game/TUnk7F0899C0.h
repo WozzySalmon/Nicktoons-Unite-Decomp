@@ -10,15 +10,15 @@ public:
     TUnk7F0899C0(ANTWorldEntity *a_pOwner) __asm__("fn_7F0899C0");
     virtual ~TUnk7F0899C0();
 
-    virtual TINT Unk3();
-    virtual void *Unk4();
-    virtual TINT Unk5();
-    virtual TINT Unk7() { return 1; }
-    virtual TFLOAT Unk9() { return GetOwner()->m_fUnk80 + 0.75f; }
-    virtual TINT Unk10(ANTWorldEntity &a_rTarget);
+    virtual TINT GetMarkerSlot();
+    virtual void *CreateMarker();
+    virtual TINT GetMode();
+    virtual TINT GetMaxTargets() { return 1; }
+    virtual TFLOAT GetRange() { return GetOwner()->m_fUnk80 + 0.75f; }
+    virtual TINT RateTarget(ANTWorldEntity &a_rTarget);
 };
 
 // Emitted after Unk7 and Unk9 in the original.
-inline TINT TUnk7F0899C0::Unk3() { return 0; }
+inline TINT TUnk7F0899C0::GetMarkerSlot() { return 0; }
 
 #endif

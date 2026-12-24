@@ -20,14 +20,14 @@ AActorComponent::~AActorComponent()
 {
 }
 
-void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
+void AActorComponent::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk18) {
         m_fUnk1C += a_fDeltaTime;
         TMatrix44 oTransform = ((ANTWorldEntity *)m_pUnk0C)->GetTransform();
         oTransform.Unk7F2932B8((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
         ((ANTWorldEntity *)m_pUnk0C)->SetMatrix(oTransform);
-        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
+        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
         if (m_fUnk1C >= m_fUnk24)
             m_iUnk18 = 0;
     }
@@ -42,7 +42,7 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
                           TVector2(pOwner->m_vTranslation.x, pOwner->m_vTranslation.z);
         if (oDelta.MagnitudeSq() < 0.040000003f) {
             pOwner->SetState(2, -1.0f);
-            ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk26();
+            ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->StopImmediate();
             m_iUnk44 = 0;
             return;
         }
@@ -53,14 +53,14 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
 }
 
 // Inline: GCC emits them after the static initialiser.
-inline void AActorComponent::Unk11(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk)
+inline void AActorComponent::StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk)
 {
     m_vUnk30.Set(a_fUnk1, a_fUnk2, a_fUnk3, 1.0f);
     m_iUnk40 = a_iUnk;
     m_iUnk44 = 1;
 }
 
-inline void AActorComponent::Unk12(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+inline void AActorComponent::StartTurn(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk20 = a_fUnk1;
     m_fUnk24 = a_fUnk2;

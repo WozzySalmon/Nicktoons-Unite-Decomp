@@ -34,7 +34,7 @@ void TUnk7F211480::CreatePicture(const TUnk7F211560Record *a_pRecord)
     m_pPicture->m_uiFlags |= 1;
 }
 
-void TUnk7F211480::Unk11()
+void TUnk7F211480::Highlight()
 {
     T2GUIRectangle *pPicture = m_pPicture;
     pPicture->RemoveFromParent();
@@ -42,7 +42,7 @@ void TUnk7F211480::Unk11()
     m_iUnk5C = 1;
 }
 
-void TUnk7F211480::Unk12()
+void TUnk7F211480::Unhighlight()
 {
     T2GUIRectangle *pPicture = m_pPicture;
     pPicture->RemoveFromParent();
@@ -74,12 +74,12 @@ void TUnk7F211480::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_pPicture->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-void TUnk7F211480::Unk13(TFLOAT a_fUnk)
+void TUnk7F211480::UpdateEntry(TFLOAT a_fUnk)
 {
-    TUnk7F038B90::Unk13(a_fUnk);
+    TUnk7F038B90::UpdateEntry(a_fUnk);
 }
 
-TINT TUnk7F211480::Unk16()
+TINT TUnk7F211480::HasText()
 {
     return 0;
 }

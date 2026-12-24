@@ -49,7 +49,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     ResetComponents();
     SetPlayerControlled(0);
 
-    m_oComponents.m_pMotor->Unk13(2.0f);
+    m_oComponents.m_pMotor->SetMaxSpeed(2.0f);
 
     TVector4 oUnk(0.15f, 0.6f, 0.15f, 1.0f);
     SetHalfSize(oUnk);
@@ -73,7 +73,7 @@ void *ABikiniBottomRebelEntity::CreateBehaviour()
 {
     ABikiniBottomRebelBehaviour *pBehaviour =
         (ABikiniBottomRebelBehaviour *)ABikiniBottomRebelBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
@@ -86,7 +86,7 @@ void ABikiniBottomRebelEntity::CreateSchedule()
 {
     ABikiniBottomRebelSchedule *pSchedule =
         (ABikiniBottomRebelSchedule *)ABikiniBottomRebelSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
@@ -167,22 +167,22 @@ void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x6D:
-        Unk146(s_strABikiniBottomRebelEntitySalute.m_oString);
+        PlayIfNotPlaying(s_strABikiniBottomRebelEntitySalute.m_oString);
         return;
     case 1:
-        Unk146(s_strABikiniBottomRebelEntityRunLP.m_oString);
+        PlayIfNotPlaying(s_strABikiniBottomRebelEntityRunLP.m_oString);
         return;
     case 0:
-        Unk146(s_strABikiniBottomRebelEntityWalkLP.m_oString);
+        PlayIfNotPlaying(s_strABikiniBottomRebelEntityWalkLP.m_oString);
         return;
     case 2: {
         TFLOAT fRand = ARandom::ms_pSingleton->m_oRandom.GetFloatRange(0.0f, 5.0f);
         if (fRand < 3.0f)
-            Unk146(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+            PlayIfNotPlaying(s_strABikiniBottomRebelEntityIdleLP.m_oString);
         else if (fRand < 4.0f)
-            Unk146(s_strABikiniBottomRebelEntityIdle2.m_oString);
+            PlayIfNotPlaying(s_strABikiniBottomRebelEntityIdle2.m_oString);
         else
-            Unk146(s_strABikiniBottomRebelEntityIdle3.m_oString);
+            PlayIfNotPlaying(s_strABikiniBottomRebelEntityIdle3.m_oString);
         return;
     }
     default:
@@ -239,7 +239,7 @@ bool ABikiniBottomRebelEntity::IsAnimationEnding(const TPString8 &a_rName, TFLOA
 }
 
 // fn_7F1221EC
-TBOOL ABikiniBottomRebelEntity::Unk146(const TPString8 &a_rName)
+TBOOL ABikiniBottomRebelEntity::PlayIfNotPlaying(const TPString8 &a_rName)
 {
     if (m_pAnimD0->IsPlayingAnimation(a_rName) == TFALSE) {
         m_pAnimD0->PlayAnimation(a_rName);

@@ -115,7 +115,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkC8->SetAttachment(4, 4);
     m_pUnkC8->SetPicture(pBar);
     m_pUnkC8->Show();
-    m_pUnkC8->Unk11(Unk7F211480Colour(pBlock->m_fUnk64, pBlock->m_fUnk68, pBlock->m_fUnk6C, 1.0f));
+    m_pUnkC8->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk64, pBlock->m_fUnk68, pBlock->m_fUnk6C, 1.0f));
     m_pUnkC8->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkC8->m_fUnk80 = pBlock->m_fUnkD8;
 
@@ -135,7 +135,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkD0->SetPicture(pCircle);
     m_pUnkD0->Show();
     m_pUnkD0->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
-    m_pUnkD0->Unk11(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
+    m_pUnkD0->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
     m_pUnkD0->m_oTransform.Scale(pBlock->m_fUnk164, pBlock->m_fUnk164);
     m_pUnkD0->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkD0->m_fUnk80 = pBlock->m_fUnkD8;
@@ -226,7 +226,7 @@ void TUnk7F20B2E8::StartFades()
     if (m_pUnkB4->m_iUnk314 != 4)
         m_pUnkBC->StartFade();
     else
-        m_pUnkBC->Unk15(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk114);
+        m_pUnkBC->SetAnimatedAlpha(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk114);
     m_pUnkD0->StartFade();
     m_pUnkC4->StartFade();
     m_pUnkC8->StartFade();
@@ -234,10 +234,10 @@ void TUnk7F20B2E8::StartFades()
 
 void TUnk7F20B2E8::SetFadesRunning(TINT a_iRunning)
 {
-    m_pUnkBC->Unk14(a_iRunning, 0, 1);
-    m_pUnkD0->Unk14(a_iRunning, 0, 1);
-    m_pUnkC4->Unk14(a_iRunning, 0, 1);
-    m_pUnkC8->Unk14(a_iRunning, 0, 1);
+    m_pUnkBC->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pUnkD0->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pUnkC4->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pUnkC8->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
 void TUnk7F20B2E8::SetFaceFadeSpeed(TFLOAT a_fUnk)
@@ -260,10 +260,10 @@ void TUnk7F20B2E8::SetBackFadeSpeed(TFLOAT a_fUnk)
     m_pUnkD0->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F20B2E8::Unk13()
+void TUnk7F20B2E8::OnColourAnimationEnd()
 {
     if (m_pUnkC4) {
         m_pUnkC4->m_oPicture.m_iUnk3C = m_uiUnkD4;
-        m_pUnkC4->Unk15(m_pUnkBC->Unk16());
+        m_pUnkC4->SetAnimatedAlpha(m_pUnkBC->GetAnimatedAlpha());
     }
 }

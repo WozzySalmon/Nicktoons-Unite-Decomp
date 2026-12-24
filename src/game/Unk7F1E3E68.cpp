@@ -211,7 +211,7 @@ void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-        if (!pPlayer->m_oComponents.m_pMotor->Unk15())
+        if (!pPlayer->m_oComponents.m_pMotor->IsOnGround())
             continue;
 
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk40);

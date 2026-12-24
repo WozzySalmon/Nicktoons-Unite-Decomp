@@ -85,8 +85,8 @@ public:
     virtual ~TUnk7F110EBC();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
-    virtual void Unk28();
-    virtual void Unk29();
+    virtual void OnFadeOutDone();
+    virtual void OnFadeInStart();
 
     ACrocker *m_pUnk64; // 0x64
 };

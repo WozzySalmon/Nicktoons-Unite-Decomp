@@ -115,12 +115,12 @@ TBOOL AFrontEndSplashState::ProcessCommand(TINT a_iCommand, const TInputInterfac
     return TTRUE;
 }
 
-TBOOL AFrontEndSplashState::Unk5(const TInputInterface::InputEvent *a_pInputEvent)
+TBOOL AFrontEndSplashState::ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    return AFrontEndState::Unk5(a_pInputEvent);
+    return AFrontEndState::ProcessInactiveDeviceInput(a_pInputEvent);
 }
 
-void AFrontEndSplashState::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
+void AFrontEndSplashState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
 {
     if (a_pInputEvent->m_eEventType == TInputInterface::EVENT_TYPE_GONE_DOWN && m_iStep == 1 &&
         AMoviePlayer::ms_pSingleton->IsMoviePlaying() == TTRUE)
@@ -137,7 +137,7 @@ void AFrontEndSplashState::OnInsertion()
     m_pText = new TUnk7F214FF0();
     m_pText->SetText(pFont, pFont->GetWidth(m_wszText, 1.0f), m_wszText, 0.0f, 1.0f, 1.25f);
     m_pText->SetEnabled(TTRUE);
-    m_pText->Unk11();
+    m_pText->Highlight();
     m_pText->m_uiFlags &= ~1;
 }
 
@@ -160,7 +160,7 @@ void AFrontEndSplashState::OnRemoval()
 
 TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_pText->Unk13(a_fDeltaTime);
+    m_pText->UpdateEntry(a_fDeltaTime);
 
     switch (m_iStep) {
     case 0:

@@ -74,7 +74,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
     case 0x38:
         if (!IsEnemyInMeleeRange()) {
             TVector4 oPoint;
-            ((ASyndicateGruntBehaviour *)m_pUnk20)->Unk67(&oPoint, 0);
+            ((ASyndicateGruntBehaviour *)m_pUnk20)->GetRetreatPosition(&oPoint, 0);
             if (!m_pUnk24->BuildPath(oPoint, TNULL, 0.01f, 0)) {
                 m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x38);
                 ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;

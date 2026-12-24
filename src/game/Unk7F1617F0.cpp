@@ -116,7 +116,7 @@ static TPString8Static s_strEntityInstance111("NToons Entity Instance111");
 class TUnk7F168248 : public AEntityHashCallback {
 public:
     TUnk7F168248(ANTWorldEntity *a_pEntity) : m_pEntity4(a_pEntity) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity4; // 0x4
 };
@@ -124,14 +124,14 @@ public:
 // The functions below are inline members in the original: GCC emits them
 // after the static initialiser, in the order it reads them (TUnk7F168320's
 // destructor, in its header, comes after them).
-inline TBOOL APropInteractable::Unk85()
+inline TBOOL APropInteractable::CanBeThrown()
 {
     if (m_oFlags1D0.m_au[0] & 4)
         return 1;
     return 0;
 }
 
-inline TBOOL APropInteractable::Unk86()
+inline TBOOL APropInteractable::IsHeld()
 {
     if (m_oFlags1D0.m_au[0] & 0x04000000)
         return 1;
@@ -151,7 +151,7 @@ inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_
 
 inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
-inline TUnk7F1610D0 *APropInteractable::Unk93() { return (TUnk7F1610D0 *)m_iUnk2D8; }
+inline TUnk7F1610D0 *APropInteractable::GetHitListener() { return (TUnk7F1610D0 *)m_iUnk2D8; }
 
 inline TINT APropInteractable::Unk7F08470C()
 {
@@ -162,7 +162,7 @@ inline TINT APropInteractable::Unk7F08470C()
 
 inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
 
-inline TINT APropInteractable::Unk97() { return m_iUnk1BC; }
+inline TINT APropInteractable::GetSplashDamage() { return m_iUnk1BC; }
 
 inline TINT APropInteractable::IsVisible()
 {
@@ -182,7 +182,7 @@ inline TINT APropInteractable::IsVisible()
 inline TFLOAT APropInteractable::GetEyeHeight() { return GetHalfSize()->y * 0.5f; }
 
 // Accepts the other interactable and breakable props.
-inline TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F168248::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pEntity4 != a_pEntity) {
         if (a_pEntity->IsA(&APropInteractable::ms_oClass) ||
@@ -502,7 +502,7 @@ void APropInteractable::RespawnProp()
     TUnk7F1FE320::ms_pSingleton->Spawn(this);
     m_iUnk1A0 = 0;
     m_oFlags1D0.Set(29, TFALSE);
-    Unk84(0);
+    SetHeldLook(0);
     m_iUnk1B6 = m_iUnk1B4;
 }
 
@@ -641,7 +641,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
     UpdateRandomAnimation(a_fDeltaTime);
 }
 
-void APropInteractable::Unk96()
+void APropInteractable::ApplySplashDamage()
 {
     TUnk7F168248 oCallback(this);
     TUINT32 uiCount;
@@ -909,7 +909,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             break;
         if (!IsAttack(a_iUnk) && !IsPropAttack(a_iUnk))
             break;
-        if (m_iType1D4 != 0 && (m_iType1D4 != 1 || !Unk89(a_iUnk)))
+        if (m_iType1D4 != 0 && (m_iType1D4 != 1 || !IsPickupHitAttack(a_iUnk)))
             break;
         if (m_strUnk1E8.GetString8().Length() > 0 && !m_oFlags1D0.IsBitSet(12)) {
             if (m_oClasses29C.Size() == 0 || IsInClassList((TObject *)a_pUnk, &m_oClasses29C)) {
@@ -931,9 +931,9 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             }
             if (m_oFlags1D0.IsBitSet(19))
                 TriggerPropTargets();
-            if (Unk93()) {
-                Unk93()->Unk179(a_pUnk, a_iUnk, a_pOut);
-                Unk94(0);
+            if (GetHitListener()) {
+                GetHitListener()->OnPropHit(a_pUnk, a_iUnk, a_pOut);
+                SetHitListener(0);
             }
         }
         if (a_iUnk == 0x68 || (m_iUnk1B6 >= 0 && m_fUnk1EC <= 0.0f && IsHitBy((TObject *)a_pUnk))) {
@@ -941,7 +941,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             TINT16 iDamage;
             switch (a_iUnk) {
             case 0x6A:
-                iDamage = static_cast<APropInteractable *>(SenderEntity(a_pUnk))->Unk97();
+                iDamage = static_cast<APropInteractable *>(SenderEntity(a_pUnk))->GetSplashDamage();
                 m_iUnk1B6 -= iDamage;
                 break;
             case 6:
@@ -968,7 +968,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
     }
 }
 
-TBOOL APropInteractable::Unk89(TINT a_iAttack)
+TBOOL APropInteractable::IsPickupHitAttack(TINT a_iAttack)
 {
     TBOOL b = 0;
     if ((a_iAttack == 0x36) || (a_iAttack == 0x12) || (a_iAttack == 0x13) ||
@@ -1079,7 +1079,7 @@ void APropInteractable::TriggerPropTargets()
     m_oFlags1D0.Set(9, TTRUE);
 }
 
-void APropInteractable::Unk84(TINT a_iUnk)
+void APropInteractable::SetHeldLook(TINT a_iUnk)
 {
     m_oFlags1D0.Set(29, a_iUnk);
     TINT iShow = a_iUnk;
@@ -1191,7 +1191,7 @@ TBOOL APropInteractable::Unk7F0846A4(ANTWorldEntity *a_pOther)
     return TTRUE;
 }
 
-TINT APropInteractable::Unk88()
+TINT APropInteractable::CanBePickedUp()
 {
     if (m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(1) && !IsBusy() && !m_oFlags1D0.IsBitSet(26)) {
         if (m_iUnk1A0 == 0 || (m_iUnk1A0 == 9 && m_oFlags1D0.IsBitSet(30)))
@@ -1302,7 +1302,7 @@ void APropInteractable::FinishBreaking()
     }
     ThrowDebris();
     if (m_fUnk1B8 > 0.0f)
-        Unk96();
+        ApplySplashDamage();
     m_pAnimD0->KillAllAnimations();
     SetVisible(0);
     if (m_pFilter1F4)
@@ -1503,7 +1503,7 @@ done:
     return bFound;
 }
 
-TBOOL APropInteractable::Unk94(TINT a_iUnk)
+TBOOL APropInteractable::SetHitListener(TINT a_iUnk)
 {
     if (m_iUnk2D8 != 0)
         return 0;
@@ -1591,7 +1591,7 @@ void APropInteractable::SetVisible(TINT a_iUnk)
         m_pFilter1F4->SetVisible(a_iUnk);
 }
 
-void APropInteractable::Unk87()
+void APropInteractable::OnReleased()
 {
     m_oFlags1D0.Set(26, TFALSE);
     m_pUnk184 = TNULL;
@@ -1606,7 +1606,7 @@ TFLOAT APropInteractable::GetMarkerHeight()
 }
 
 // The collision callback's slot 7: a_pEntity is the collision object hit.
-inline TBOOL TUnk7F168320::Unk7(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F168320::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     if (pHit->m_pUnk34 == m_pUnk8) {
@@ -1618,7 +1618,7 @@ inline TBOOL TUnk7F168320::Unk7(ANTWorldEntity *a_pEntity)
 
 // The collision callback's slot 5: tells the entity that owns the object hit
 // that the prop touched it.
-inline TBOOL TUnk7F168320::Unk5(ACollisionObject *a_pHit)
+inline TBOOL TUnk7F168320::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
         TVector4 vZero = TVector4::VEC_ZERO;

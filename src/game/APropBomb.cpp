@@ -116,7 +116,7 @@ APropBomb::~APropBomb()
     }
 }
 
-void APropBomb::Unk92(TINT a_iUnk)
+void APropBomb::StartFuse(TINT a_iUnk)
 {
     m_iUnk278 = a_iUnk;
     m_fUnk258 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk4C;
@@ -134,7 +134,7 @@ void APropBomb::Unk92(TINT a_iUnk)
     m_pUnk20->m_vUnk20 = m_vUnk280;
 }
 
-void APropBomb::Unk93()
+void APropBomb::Deactivate()
 {
     m_iUnk254 = 0;
     SetVisible(0);
@@ -538,7 +538,7 @@ TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
     case 1:
     case 4:
     case 5:
-        return Unk86() ^ 1;
+        return IsHeld() ^ 1;
     default:
         return TFALSE;
     }
@@ -586,11 +586,11 @@ TVector4 APropBomb::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a
 // Another dropped function left -1.0f here.
 static TSTRIPPED TFLOAT APropBomb_StrippedMinusOne() { return -1.0f; }
 
-inline TBOOL APropBomb::Unk90() { return TTRUE; }
+inline TBOOL APropBomb::IsBomb() { return TTRUE; }
 
-inline void APropBomb::Unk84(TINT) { }
+inline void APropBomb::SetHeldLook(TINT) { }
 
-inline TBOOL TUnk7F127678::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F127678::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pBomb == a_pEntity)
         return TFALSE;

@@ -161,13 +161,13 @@ public:
 
     // Slot 5 (a script command, a TUnk7F0729ACCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.
-    virtual TBOOL Unk5(TINT a_iType, void *a_pCommand) __asm__("fn_7F0729AC");
+    virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand) __asm__("fn_7F0729AC");
 
     // Not called outside the unit.
     TUnk80195960(TUnk7F06BDA4World *a_pWorld) __asm__("fn_7F06FB78");
     virtual ~TUnk80195960(); // slot 1: fn_7F070468
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0705A8"); // slot 11: the per-frame update
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07169C"); // slot 6: starts and ends the fly-through mode
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07169C"); // slot 6: starts and ends the fly-through mode
     void UpdateAnimationMode(TFLOAT a_fDeltaTime) __asm__("fn_7F073538");
     void UpdateFlyThroughMode(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");
     // Eases a_pPosition towards a_pTarget with a_pVelocity (a damped spring).

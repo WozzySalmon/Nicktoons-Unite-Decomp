@@ -466,7 +466,7 @@ void AApplication::InitApp()
     TThread::Sleep(200);
     m_pUnk60->Update(0.1f);
     AUnk80042AF0 *pUnk = new AUnk80042AF0;
-    pUnk->Unk27();
+    pUnk->CheckCardAtStart();
     AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
     TUnk7F28E5DC::ms_pInstance->RunCallback();

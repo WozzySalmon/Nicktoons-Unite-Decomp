@@ -19,17 +19,17 @@ public:
     AProjectilePocketPoofer();
     virtual ~AProjectilePocketPoofer();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType);
-    // The -1.0f after Unk03's constants in .rodata: a function the original
+    // The -1.0f after Update's constants in .rodata: a function the original
     // linker removed (other projectiles have the same one).
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    TFLOAT m_fUnk40;             // 0x40: counts up to 1 in Unk03
+    TFLOAT m_fUnk40;             // 0x40: counts up to 1 in Update
     TUnk7F16D5C4 *m_pUnk44;      // 0x44: the owner passed to SetUp
     AParticleSystemGeneric *m_pUnk48;      // 0x48: the second effect
     AParticleSystemGeneric *m_pUnk4C;   // 0x4C: the first effect

@@ -15,7 +15,7 @@ class AProjectileFlare;
 // after the static initialiser, and Unk03 inlines the destructor.
 class TUnk7F1808E0 : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(ACollisionObject *a_pHit);
+    inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
     virtual ~TUnk7F1808E0() {}
 
     AProjectileFlare *m_pOwner; // 0x4

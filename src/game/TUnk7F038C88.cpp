@@ -22,12 +22,12 @@ void TUnk7F038C88::SetSection(T2GUITextureSection *a_pSection)
     m_oPicture.SetMaterial(a_pSection);
 }
 
-void TUnk7F038C88::Unk11()
+void TUnk7F038C88::Highlight()
 {
     m_oPicture.SetColour(0xFFFF8080);
 }
 
-void TUnk7F038C88::Unk12()
+void TUnk7F038C88::Unhighlight()
 {
     m_oPicture.SetColour(0xFFFFFFFF);
 }

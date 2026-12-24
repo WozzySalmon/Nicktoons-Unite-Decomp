@@ -143,7 +143,7 @@ void SaveLoadSKU::OnRemoval()
 void SaveLoadSKU::CancelJob()
 {
     if (m_pJob) {
-        m_pJob->Unk28();
+        m_pJob->Cancel();
         if (m_pJob)
             delete m_pJob;
         m_pJob = TNULL;
@@ -151,19 +151,19 @@ void SaveLoadSKU::CancelJob()
     UnmountIfNeeded();
 }
 
-void SaveLoadSKU::Unk27()
+void SaveLoadSKU::CheckCardAtStart()
 {
     m_iMode = 0;
     m_pJob = new TUnk7F24187C();
 }
 
-void SaveLoadSKU::Unk28()
+void SaveLoadSKU::CheckCard()
 {
     m_iMode = 1;
     m_pJob = new TUnk7F24187C();
 }
 
-void SaveLoadSKU::Unk29()
+void SaveLoadSKU::SaveOptions()
 {
     FillSaveComment();
     m_pSaveData->InitHeader();
@@ -172,7 +172,7 @@ void SaveLoadSKU::Unk29()
     m_pJob = new TUnk7F24187C();
 }
 
-void SaveLoadSKU::Unk33()
+void SaveLoadSKU::SaveGame()
 {
     FillSaveComment();
     m_pSaveData->InitHeader();
@@ -181,13 +181,13 @@ void SaveLoadSKU::Unk33()
     m_pJob = new TUnk7F24187C();
 }
 
-void SaveLoadSKU::Unk30()
+void SaveLoadSKU::LoadGame()
 {
     m_iMode = 4;
     m_pJob = new TUnk7F24187C();
 }
 
-void SaveLoadSKU::Unk31()
+void SaveLoadSKU::LoadForNewGame()
 {
     m_iMode = 2;
     m_pJob = new TUnk7F24187C();
@@ -199,7 +199,7 @@ void SaveLoadSKU::Unk32()
     m_pJob = new TUnk7F24187C();
 }
 
-TINT SaveLoadSKU::Unk35()
+TINT SaveLoadSKU::GetResult()
 {
     return m_iResult;
 }
@@ -214,7 +214,7 @@ TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
         m_pText->m_uiFlags &= ~1;
     }
     if (m_pJob) {
-        m_pJob = m_pJob->Unk27(a_fDeltaTime);
+        m_pJob = m_pJob->RunStep(a_fDeltaTime);
         return TTRUE;
     }
     UnmountIfNeeded();

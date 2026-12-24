@@ -24,8 +24,8 @@ public:
     TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk);
     virtual ~TUnk7F1D0750();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TINT Unk13();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TINT GetAnswer();
 
     void SetAnswer(TINT a_iUnk);
     void OpenSaveState() __asm__("fn_7F1D0874");
@@ -45,10 +45,10 @@ class TUnk7F1D517C : public TUnk7F1CEFE4 {
 public:
     TUnk7F1D517C(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
     virtual ~TUnk7F1D517C(); // fn_7F1D5448
-    virtual void Unk12();
+    virtual void Layout();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TINT Unk13();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TINT GetAnswer();
 
     void Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
 

@@ -257,7 +257,7 @@ void GCSaveLoadState::Choice4Callback(GCSaveLoadState **a_ppState)
     (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
 }
 
-GCSaveLoadState *GCSaveLoadState::Unk27(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCSaveLoadState::RunStep(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu)
         m_pMenu->Update(a_fDeltaTime);

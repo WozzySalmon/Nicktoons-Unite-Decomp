@@ -22,17 +22,17 @@ void TUnk7F00F598::OnRemoval()
         break;
     }
     case -2:
-        m_pScreen->Unk10(9);
+        m_pScreen->SetStep(9);
         break;
     case -9:
-        m_pScreen->Unk10(6);
+        m_pScreen->SetStep(6);
         break;
     case -7:
         m_pScreen->DeleteMemory();
-        m_pScreen->Unk10(0);
+        m_pScreen->SetStep(0);
         break;
     default:
-        m_pScreen->Unk10(10);
+        m_pScreen->SetStep(10);
         break;
     }
 }

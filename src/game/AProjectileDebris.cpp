@@ -101,7 +101,7 @@ AProjectileDebris::~AProjectileDebris()
     }
 }
 
-void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk48 != 1)
         return;
@@ -121,15 +121,15 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
             m_iUnk4C++;
             m_vUnk20.y *= -0.25f;
         } else {
-            Unk06();
+            Finish();
             return;
         }
     }
     if (lbl_8019806C - 3.0f > m_fUnk34) {
-        Unk06();
+        Finish();
         return;
     }
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     TVector4 oNormal;
     if (m_pUnk40 == TNULL) {
@@ -163,7 +163,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
 
 }
 
-void AProjectileDebris::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDebris::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -176,7 +176,7 @@ void AProjectileDebris::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
     m_iUnk4C = 0;
 }
 
-void AProjectileDebris::Unk06()
+void AProjectileDebris::Finish()
 {
     if (m_pUnk44 != TNULL) {
         AModelInstance *pModel = m_pUnk44;
@@ -184,12 +184,12 @@ void AProjectileDebris::Unk06()
         lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_iUnk30 != 0)
-        AProjectile::Unk06();
+        AProjectile::Finish();
 }
 
-void AProjectileDebris::Unk07()
+void AProjectileDebris::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 // The original linker removed a function whose only remaining data was this

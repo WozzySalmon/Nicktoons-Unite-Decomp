@@ -79,7 +79,7 @@ void AGhostGeneric::UpdateAttachmentsCallback(void *a_pArg)
 }
 
 // Inline in the original: emitted after the static initialiser.
-inline TINT AGhostGeneric::Unk145()
+inline TINT AGhostGeneric::GetEnemyType()
 {
     return 0x10;
 }

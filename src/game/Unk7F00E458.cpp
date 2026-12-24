@@ -16,7 +16,7 @@ TUnk7F00E458::TUnk7F00E458(AFrontEndMainMenuState *a_pState, TINT a_iText, TUINT
     m_iUnk08 = 1;
 }
 
-void TUnk7F00E458::Unk01()
+void TUnk7F00E458::Open()
 {
     ShowPicture();
 }
@@ -25,16 +25,16 @@ TUnk7F00E458::~TUnk7F00E458()
 {
 }
 
-void TUnk7F00E458::Unk02()
+void TUnk7F00E458::Close()
 {
     m_pState->Unk7F007518();
 }
 
-void TUnk7F00E458::Unk08()
+void TUnk7F00E458::OnDeactivate()
 {
 }
 
-void TUnk7F00E458::Unk07()
+void TUnk7F00E458::OnActivate()
 {
 }
 

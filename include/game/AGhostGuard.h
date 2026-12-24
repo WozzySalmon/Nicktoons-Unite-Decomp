@@ -23,7 +23,7 @@ public:
     virtual void UpdateAttachments(); // slot 55
     virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
     virtual TINT Unk7F080474(); // slot 107
-    virtual TINT Unk145(); // slot 145
+    virtual TINT GetEnemyType(); // slot 145
 
     // The model's callback: its argument is the ghost.
     static void UpdateAttachmentsCallback(void *a_pArg);

@@ -25,8 +25,8 @@ public:
     virtual void OnDeactivate();
     // Two new empty slots; OnUpdate calls them when the fade out is over
     // and when the fade in starts.
-    virtual void Unk28();
-    virtual void Unk29();
+    virtual void OnFadeOutDone();
+    virtual void OnFadeInStart();
 
     // Sets the colour of the screen rectangle (colour index 1) to black
     // with this alpha, from 0 to 1.

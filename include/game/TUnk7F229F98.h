@@ -23,10 +23,10 @@ public:
 
     virtual TINT GetDataSize(TINT a_iCount) { return a_iCount * 2; } // slot 2
     virtual void SetCount(TINT a_iCount);         // slot 6
-    virtual void Unk12();                         // slot 12: clears the ages
+    virtual void InitParticles();                         // slot 12: clears the ages
     virtual void Reset();                         // slot 13
-    virtual TBOOL Unk14(TFLOAT a_fDeltaTime);     // slot 14: ages the points
-    virtual void Unk15();                         // slot 15: writes the strip
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);     // slot 14: ages the points
+    virtual void Render();                         // slot 15: writes the strip
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("ribbon_particles") == 0; } // slot 16
     virtual TUnk7F221854 *Create() { return new TUnk7F229F98(); } // slot 17
     virtual TINT GetType() { return 20; }         // slot 18

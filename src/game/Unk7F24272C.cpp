@@ -30,17 +30,17 @@ TUnk7F24272C::~TUnk7F24272C()
 {
 }
 
-void TUnk7F24272C::Unk28()
+void TUnk7F24272C::Cancel()
 {
     if (m_iStep == 2) {
         while (m_iStep != 4)
-            Unk27(0.0f);
+            RunStep(0.0f);
     }
 }
 
-GCSaveLoadState *TUnk7F24272C::Unk27(TFLOAT a_fDeltaTime)
+GCSaveLoadState *TUnk7F24272C::RunStep(TFLOAT a_fDeltaTime)
 {
-    GCSaveLoadState::Unk27(a_fDeltaTime);
+    GCSaveLoadState::RunStep(a_fDeltaTime);
 
     switch (m_iStep) {
     case 1:

@@ -25,9 +25,9 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     // Runs a step and returns the state to run next (the base class
     // updates the menu and ends).
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);
     // Cancels the operation.
-    virtual void Unk28();
+    virtual void Cancel();
 
     // The question menus. a_iSelected is the command of the answer selected
     // first, a_iTitle a locale text shown above the question (-1: none).
@@ -72,6 +72,6 @@ public:
     GCSaveLoadState *m_pSelf;      // 0x74
 };
 
-inline void GCSaveLoadState::Unk28() {}
+inline void GCSaveLoadState::Cancel() {}
 
 #endif

@@ -91,7 +91,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
             ANTWorldEntity *pTarget = (ANTWorldEntity *)GetBehaviour()->GetSelectedEnemy();
             TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
             v.NormaliseXZ();
-            ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(v);
+            ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(v);
         }
         return TTRUE;
     }

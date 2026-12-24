@@ -81,7 +81,7 @@ TUnk7F1CAEC0::~TUnk7F1CAEC0()
     }
 }
 
-void TUnk7F1CAEC0::Unk01()
+void TUnk7F1CAEC0::Open()
 {
     if (m_pMenu->m_pUnk38 != TNULL) {
         TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
@@ -105,7 +105,7 @@ void TUnk7F1CAEC0::Unk01()
 void TUnk7F1CAEC0::SwitchTo(TUnk7F1CAEC0 *a_pNext)
 {
     m_pState->SetMenu(a_pNext);
-    Unk02();
+    Close();
     delete this;
 }
 
@@ -212,16 +212,16 @@ void TUnk7F1CAEC0::RebuildMenu(TINT a_iNumItems)
     m_pMenu->SetMargins(0.9f, fScale);
 }
 
-void TUnk7F1CAEC0::Unk05(const TInputInterface::InputEvent *a_pEvent)
+void TUnk7F1CAEC0::OnInputEvent(const TInputInterface::InputEvent *a_pEvent)
 {
 }
 
-TBOOL TUnk7F1CAEC0::Unk06(void *a_pUnk)
+TBOOL TUnk7F1CAEC0::OnDeviceRemoved(void *a_pUnk)
 {
     return TFALSE;
 }
 
-TBOOL TUnk7F1CAEC0::Unk07(void *a_pUnk)
+TBOOL TUnk7F1CAEC0::OnDeviceInserted(void *a_pUnk)
 {
     return TFALSE;
 }

@@ -26,14 +26,14 @@ public:
     virtual void Unk7F084660(); // slot 39
     virtual void Unk7F07DB8C(); // slot 84
     // Not virtual: neither of the original's tables (lbl_80085CD0, and
-    // lbl_80085CB0 for ATriggerUtil) has a slot for it, and slot 85 is Unk85.
+    // lbl_80085CB0 for ATriggerUtil) has a slot for it, and slot 85 is IsAlive.
     void Unk03();
 
     // Inline in the class's source: the original emits them after the
     // static initialiser, in this declaration order.
     virtual TBOOL Unk7F08469C(); // slot 48
     virtual TBOOL Unk7F084694(); // slot 47
-    virtual TINT Unk85(); // slot 85
+    virtual TINT IsAlive(); // slot 85
 
     void SetLinksOpen(TINT a_iState);
 

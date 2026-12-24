@@ -26,7 +26,7 @@ AProjectileCrockerToyBlast::~AProjectileCrockerToyBlast()
 {
 }
 
-void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -90,7 +90,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_apHit[0] = TNULL;
 }
 
-void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk40) {
     case 0:
@@ -148,12 +148,12 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
         m_pUnk98->SetOpacity(m_pUnkA0->GetOpacity());
         m_pUnk9C->SetOpacity(m_pUnkA0->GetOpacity());
         if (m_fUnkA8 == 0.0f)
-            Unk06();
+            Finish();
         return;
     }
 }
 
-void AProjectileCrockerToyBlast::Unk04()
+void AProjectileCrockerToyBlast::UpdateBillboards()
 {
     if (m_pUnk94)
         m_pUnk94->UpdateBillboard();
@@ -161,7 +161,7 @@ void AProjectileCrockerToyBlast::Unk04()
         m_pUnk9C->UpdateBillboard();
 }
 
-void AProjectileCrockerToyBlast::Unk06()
+void AProjectileCrockerToyBlast::Finish()
 {
     if (m_pUnkA0) {
         AModelInstance *pModel = m_pUnkA0.Get();
@@ -189,12 +189,12 @@ void AProjectileCrockerToyBlast::Unk06()
         lbl_801958A0->DestroyInstance(pModel);
     }
     m_iUnk40 = 0;
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileCrockerToyBlast::Unk07()
+void AProjectileCrockerToyBlast::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
@@ -231,7 +231,7 @@ void AProjectileCrockerToyBlast::HitCharactersInBlast()
             ANTWorldEntity *pEntity = pResults[i].m_pEntity;
             TUnk7F074AB4 *pMotor = pEntity->m_oComponents.m_pMotor;
             if (pMotor->IsA(&AGndMotorComponent::ms_oClass)) {
-                if (pMotor->Unk15()) {
+                if (pMotor->IsOnGround()) {
                     TBOOL bFound = TFALSE;
                     TINT iSlot = 0;
                     if (m_apHit[iSlot] != TNULL) {

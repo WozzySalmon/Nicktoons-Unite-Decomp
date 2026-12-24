@@ -230,7 +230,7 @@ void ASSeq::DeactivateActors()
     for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++) {
         ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[i]);
         if (pActor != TNULL)
-            pActor->Unk6(TFALSE, this, m_pScriptHeader->m_apTrackActors[i]);
+            pActor->SetInSequence(TFALSE, this, m_pScriptHeader->m_apTrackActors[i]);
     }
 }
 
@@ -247,7 +247,7 @@ TINT ASSeq::TakeActor(TINT a_iActor)
     TINT iResult = 1;
     if (pActor != TNULL) {
         m_pController->TakeActor(a_iActor, 1);
-        iResult = pActor->Unk6(TTRUE, this, a_iActor);
+        iResult = pActor->SetInSequence(TTRUE, this, a_iActor);
     }
     return iResult;
 }
@@ -286,7 +286,7 @@ void ASSeq::Unk7F2392F4(TINT a_iTrack)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        pActor->Unk5(pInst->m_iType, pInst);
+        pActor->StartInstruction(pInst->m_iType, pInst);
 }
 
 void ASSeq::Unk7F239360(TINT a_iUnk)
@@ -298,7 +298,7 @@ void ASSeq::Unk7F239364(TINT a_iTrack)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        pActor->Unk5(pInst->m_iType, pInst);
+        pActor->StartInstruction(pInst->m_iType, pInst);
 }
 
 void ASSeq::Unk7F2393D0(TINT a_iTrack)
@@ -306,7 +306,7 @@ void ASSeq::Unk7F2393D0(TINT a_iTrack)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        pActor->Unk5(pInst->m_iType, pInst);
+        pActor->StartInstruction(pInst->m_iType, pInst);
 }
 
 void ASSeq::StartVoice(TINT a_iTrack)
@@ -404,7 +404,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
                 ASSeqController::ms_pSingleton->SetActorFlag(m_pScriptHeader->m_apTrackActors[a_iTrack], 0);
                 return;
             }
-            pActor->Unk5(pInst->m_iType, pInst);
+            pActor->StartInstruction(pInst->m_iType, pInst);
         }
     }
 }
@@ -437,7 +437,7 @@ TBOOL ASSeq::Unk7F239AB4(TINT a_iTrack, TFLOAT a_fDeltaTime)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+        return pActor->UpdateInstruction(pInst->m_iType, pInst, a_fDeltaTime);
     return TTRUE;
 }
 
@@ -458,7 +458,7 @@ TBOOL ASSeq::Unk7F239B8C(TINT a_iTrack, TFLOAT a_fDeltaTime)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+        return pActor->UpdateInstruction(pInst->m_iType, pInst, a_fDeltaTime);
     return TTRUE;
 }
 
@@ -467,7 +467,7 @@ TBOOL ASSeq::Unk7F239C10(TINT a_iTrack, TFLOAT a_fDeltaTime)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+        return pActor->UpdateInstruction(pInst->m_iType, pInst, a_fDeltaTime);
     return TTRUE;
 }
 
@@ -513,7 +513,7 @@ TBOOL ASSeq::UpdateMiniGame(TINT a_iTrack, TFLOAT a_fDeltaTime)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL) {
-        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+        return pActor->UpdateInstruction(pInst->m_iType, pInst, a_fDeltaTime);
     }
 
     MiniGameInstruction *pMiniGame = (MiniGameInstruction *)pInst;

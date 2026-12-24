@@ -285,17 +285,17 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-TBOOL ANickToonsWorldState::Unk7(void *a_pUnk)
+TBOOL ANickToonsWorldState::OnDeviceRemoved(void *a_pUnk)
 {
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::Unk25(TInputDevice *a_pDevice)
+TBOOL ANickToonsWorldState::OnPlayerDeviceRemoved(TInputDevice *a_pDevice)
 {
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::Unk8(void *a_pUnk)
+TBOOL ANickToonsWorldState::OnDeviceInserted(void *a_pUnk)
 {
     return TTRUE;
 }
@@ -587,8 +587,8 @@ void ANickToonsWorldState::Unk7F06EFF8()
         pPlayers->AssignDevice((TInputDevice *)lbl_80195DE4);
 }
 
-inline TBOOL ANickToonsWorldState::Unk23() { return TTRUE; }
-inline TINT ANickToonsWorldState::Unk24() { return 1; }
+inline TBOOL ANickToonsWorldState::CheckForControllerRemoval() { return TTRUE; }
+inline TINT ANickToonsWorldState::PauseOnControllerReinserted() { return 1; }
 
 // The original's last constant is the int-to-float double of a stripped
 // function.

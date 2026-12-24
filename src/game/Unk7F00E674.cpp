@@ -52,7 +52,7 @@ TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMe
 
 void SaveSlotChosenCallback(void *a_pData);
 
-void TUnk7F00E674::Unk01()
+void TUnk7F00E674::Open()
 {
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
@@ -135,18 +135,18 @@ void TUnk7F00E674::Unk01()
                          (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
 
     m_iUnk10 = 4;
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 TUnk7F00E674::~TUnk7F00E674()
 {
 }
 
-void TUnk7F00E674::Unk02()
+void TUnk7F00E674::Close()
 {
 }
 
-void TUnk7F00E674::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00E674::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2) {
         if (m_pMemory)
@@ -156,13 +156,13 @@ void TUnk7F00E674::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00E674::Unk08()
+void TUnk7F00E674::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);
 }
 
-void TUnk7F00E674::Unk07()
+void TUnk7F00E674::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
@@ -193,7 +193,7 @@ void SaveSlotChosenCallback(void *a_pData)
     TINT iSlot = pEntry->m_iIndex;
     static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->m_iSlot = iSlot;
     if (iSlot <= 2)
-        static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->Unk12();
+        static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->OnSlotChosen();
 }
 
 TINT GetLevelText(TINT a_iLevel)

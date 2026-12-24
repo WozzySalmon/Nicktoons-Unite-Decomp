@@ -31,9 +31,9 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);                                              // slot 11
     virtual TBOOL OnCreate();                                                                 // slot 12
     virtual void OnDestroy();                                                                 // slot 13
-    virtual void Unk14();                                                                     // slot 14: empty
-    virtual void Unk15();                                                                     // slot 15: empty
-    virtual void Unk1(void *a_pUnk) {}                                                        // slot 16
+    virtual void OnActivate();                                                                     // slot 14: empty
+    virtual void OnDeactivate();                                                                     // slot 15: empty
+    virtual void GetMovieFileName(void *a_pUnk) {}                                                        // slot 16
     virtual void Unk2(void *a_pUnk) {}                                                        // slot 17
 
     // Sends a_bEvent to the emitter's listeners.

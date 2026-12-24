@@ -34,13 +34,13 @@ TUnk7F016E88::~TUnk7F016E88()
 {
 }
 
-void TUnk7F016E88::Unk15(TINT a_iColour)
+void TUnk7F016E88::SetBarColour(TINT a_iColour)
 {
     if (m_pUnk80 != TNULL)
         m_pUnk80->m_iUnk94 = a_iColour;
 }
 
-void TUnk7F016E88::Unk16(TINT a_iColour)
+void TUnk7F016E88::SetBackgroundColour(TINT a_iColour)
 {
     if (m_pUnk84 != TNULL)
         m_pUnk84->m_iUnk94 = a_iColour;
@@ -170,12 +170,12 @@ void TUnk7F016E88::SetBarFraction(TFLOAT a_fFraction)
     m_pUnk80->GetPicture()->SetDimensions(fWidth, fPictureH);
 }
 
-void TUnk7F016E88::Unk14(TUnk24 a_oRecord)
+void TUnk7F016E88::SetRecord(TUnk24 a_oRecord)
 {
     SetHudRecord(a_oRecord);
 }
 
-void TUnk7F016E88::Unk17(const TUnk7F016E88Rect &a_rRect)
+void TUnk7F016E88::SetBarRect(const TUnk7F016E88Rect &a_rRect)
 {
     m_oRectA8 = a_rRect;
 }

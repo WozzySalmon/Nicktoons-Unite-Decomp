@@ -32,7 +32,7 @@ AJellyFishSchedule::AJellyFishSchedule()
     AppendCustomInterruptToSchedule(1, s_aiAJellyFishScheduleMoveToEntityTasks, 5);
 }
 
-void AJellyFishSchedule::Unk8()
+void AJellyFishSchedule::ResetComponent()
 {
     m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
     m_iUnk1C = 0;

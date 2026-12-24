@@ -18,8 +18,8 @@ public:
     virtual ~TUnk7F08ADB0();
 
     virtual void Reset();
-    virtual void Unk7(TFLOAT a_fDeltaTime);
-    virtual void Unk8();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateModel();
     virtual void SetUnk18(TINT a_iUnk);
 
     // fn_7F08AFB0: creates the model.

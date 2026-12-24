@@ -15,7 +15,7 @@ TUnk7F226548::TUnk7F226548() : m_oVelocities(4, 10)
 
 TUnk7F226548::~TUnk7F226548() {}
 
-void TUnk7F226548::Unk11()
+void TUnk7F226548::InitParticles()
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
@@ -77,9 +77,9 @@ void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
     }
 }
 
-void TUnk7F226548::Unk12()
+void TUnk7F226548::Reset()
 {
-    TUnk7F2220F8::Unk12();
+    TUnk7F2220F8::Reset();
     m_oVelocities.Clear();
     m_usFlags = 0;
     m_vUnkF0 = TVector4::VEC_ZERO;
@@ -130,7 +130,7 @@ void TUnk7F226548::SetCapacity(TINT a_iCount)
 }
 
 // Slot 13: the per-frame update. Returns TFALSE once every particle is gone.
-TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
+TBOOL TUnk7F226548::Update(TFLOAT a_fDelta)
 {
     TUINT i;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;

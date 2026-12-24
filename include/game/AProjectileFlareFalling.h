@@ -22,25 +22,25 @@ public:
     AProjectileFlareFalling();
     virtual ~AProjectileFlareFalling();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual TFLOAT Unk08();
-    virtual TFLOAT Unk09();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight();
+    virtual TFLOAT GetShadowScale();
 
-    // The search after a collision, in Unk03. Its argument is unused there.
+    // The search after a collision, in Update. Its argument is unused there.
     void IgniteNearby(TFLOAT a_fUnk);
-    // Stand-in for a stripped inline whose -1.0f follows Unk09's constants.
+    // Stand-in for a stripped inline whose -1.0f follows GetShadowScale's constants.
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk40;              // 0x40: 0 until Unk05, cleared by Unk06
+    TINT m_iUnk40;              // 0x40: 0 until FireFrom, cleared by Finish
     AParticle *m_pUnk44;        // 0x44: the particle whose colour/size is set
     AParticleSystemGeneric *m_pUnk48;     // 0x48: the effect the particle comes from
     TUnk7F1F6318 m_oUnk4C;      // 0x4C
-    TFLOAT m_fUnk58;            // 0x58: 4 at Unk05, counts down in Unk03
+    TFLOAT m_fUnk58;            // 0x58: 4 at FireFrom, counts down in Update
     TUnk7F1E16F0 m_oUnk5C;      // 0x5C
-    TINT m_iUnk6C;              // 0x6C: toggled on each Unk03
+    TINT m_iUnk6C;              // 0x6C: toggled on each Update
 };
 
 #endif

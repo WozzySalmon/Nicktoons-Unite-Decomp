@@ -68,7 +68,7 @@ void TUnk7F089CDC::Reset()
     TUnk7F0882E4::Reset();
 }
 
-void TUnk7F089CDC::Unk7(TFLOAT a_fDeltaTime)
+void TUnk7F089CDC::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk48 += a_fDeltaTime;
     if (m_fUnk48 > 1.33f)
@@ -111,7 +111,7 @@ inline void GetRotation(TQuaternion &a_rResult, const TMatrix44 &a_rMatrix)
     TMatrix44::MatToQuat(a_rResult, a_rMatrix);
 }
 
-void TUnk7F089CDC::Unk8()
+void TUnk7F089CDC::UpdateModel()
 {
     TVector2 vScreen;
     TVector4 vPos;

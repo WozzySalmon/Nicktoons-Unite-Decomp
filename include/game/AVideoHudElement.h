@@ -19,8 +19,8 @@ public:
 
     virtual TBOOL Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void Show();
+    virtual void Hide();
     virtual void Unk07();
     virtual void Unk08();
 

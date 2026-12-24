@@ -20,13 +20,13 @@ class TUnk7F1CBB30 : public TUnk7F1CAEC0 {
 public:
     TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag);
     virtual ~TUnk7F1CBB30();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     // Callbacks of the entries (r3 is the screen, as the entry's data).
     static void BackCallback(TUnk7F1CBB30Entry *a_pEntry);
@@ -76,12 +76,12 @@ class TUnk7F1CD46C : public TUnk7F1CAEC0 {
 public:
     TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag);
     virtual ~TUnk7F1CD46C();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
     virtual TBOOL Unk12();
 
     // Callbacks (the screen is the entry's data).
@@ -104,13 +104,13 @@ class TUnk7F1CDE44 : public TUnk7F1CAEC0 {
 public:
     TUnk7F1CDE44(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1CDE44();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pEvent);
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     static void Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry);
     static void Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry);

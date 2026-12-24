@@ -138,33 +138,33 @@ void TUnk7F2107E0::Create(const TUnk7F20F818 &a_rEntry)
 }
 
 
-void TUnk7F2107E0::Unk11()
+void TUnk7F2107E0::Highlight()
 {
-    TUnk7F211480::Unk11();
+    TUnk7F211480::Highlight();
     T2GUIElement *pPicture = m_pUnk64;
     pPicture->RemoveFromParent();
     AddChildTail(m_pUnk64);
     m_iUnk80 = 1;
-    m_pUnk6C->Unk11();
+    m_pUnk6C->Highlight();
     if (m_iValue == 0) {
         m_pUnk70->SetChosen(1);
-        m_pUnk70->Unk11();
-        m_pUnk74->Unk12();
+        m_pUnk70->Highlight();
+        m_pUnk74->Unhighlight();
     } else if (m_iValue == 1) {
         m_pUnk74->SetChosen(1);
-        m_pUnk70->Unk12();
-        m_pUnk74->Unk11();
+        m_pUnk70->Unhighlight();
+        m_pUnk74->Highlight();
     }
 }
 
 
-void TUnk7F2107E0::Unk12()
+void TUnk7F2107E0::Unhighlight()
 {
-    TUnk7F211480::Unk12();
+    TUnk7F211480::Unhighlight();
     m_iUnk80 = 0;
-    m_pUnk6C->Unk12();
-    m_pUnk70->Unk12();
-    m_pUnk74->Unk12();
+    m_pUnk6C->Unhighlight();
+    m_pUnk70->Unhighlight();
+    m_pUnk74->Unhighlight();
 }
 
 
@@ -208,9 +208,9 @@ void TUnk7F2107E0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 }
 
 
-void TUnk7F2107E0::Unk13(TFLOAT a_fUnk)
+void TUnk7F2107E0::UpdateEntry(TFLOAT a_fUnk)
 {
-    TUnk7F211480::Unk13(a_fUnk);
+    TUnk7F211480::UpdateEntry(a_fUnk);
 }
 
 
@@ -244,8 +244,8 @@ void TUnk7F2107E0::SetValue(TINT a_iValue, TINT a_iUnk)
         if (m_iUnk80 == 1)
             m_pUnk70->SetChosen(1);
         if (a_iUnk == 1) {
-            m_pUnk70->Unk11();
-            m_pUnk74->Unk12();
+            m_pUnk70->Highlight();
+            m_pUnk74->Unhighlight();
         }
     } else if (a_iValue == 1) {
         m_pUnk70->SetEnabled(0);
@@ -253,8 +253,8 @@ void TUnk7F2107E0::SetValue(TINT a_iValue, TINT a_iUnk)
         if (m_iUnk80 == 1)
             m_pUnk74->SetChosen(1);
         if (a_iUnk == 1) {
-            m_pUnk70->Unk12();
-            m_pUnk74->Unk11();
+            m_pUnk70->Unhighlight();
+            m_pUnk74->Highlight();
         }
     }
 }

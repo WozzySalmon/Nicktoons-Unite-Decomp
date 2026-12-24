@@ -26,7 +26,7 @@ public:
     virtual ~AHudElement();
 
     // ADialogHudElement's moves its dialog widget there (TGUIWidget::SetPosition).
-    virtual void Unknown1(TINT a_iX, TINT a_iY);
+    virtual void SetScreenPosition(TINT a_iX, TINT a_iY);
     virtual void GetDimensions(TINT &a_rWidth, TINT &a_rHeight);
     virtual TBOOL OnAttach();
     virtual void OnDetach();
@@ -42,7 +42,7 @@ public:
 
 // Inline, emitted after the static initialiser in the order of these
 // definitions (not the vtable's).
-inline void AHudElement::Unknown1(TINT a_iX, TINT a_iY) {}
+inline void AHudElement::SetScreenPosition(TINT a_iX, TINT a_iY) {}
 inline void AHudElement::GetDimensions(TINT &a_rWidth, TINT &a_rHeight) {}
 inline TBOOL AHudElement::OnAttach() { return TTRUE; }
 inline void AHudElement::OnDetach() {}

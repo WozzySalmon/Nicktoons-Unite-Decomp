@@ -18,9 +18,9 @@ class TUnk7F1CEFE4 : public T2GUIElement {
 public:
     TUnk7F1CEFE4(void *a_pUnk);
 
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
-    virtual void Unk12() {}
-    virtual TINT Unk13() = 0;
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
+    virtual void Layout() {}
+    virtual TINT GetAnswer() = 0;
 
     AWeaponUpgradeState *m_pUnk4C; // 0x4C
 };

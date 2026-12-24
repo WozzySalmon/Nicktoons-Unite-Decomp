@@ -28,7 +28,7 @@ TUnk7F1C8B04::TUnk7F1C8B04(AInGameMainMenuState *a_pState, TUnkCommand a_oComman
 
 TUnk7F1C8B04::~TUnk7F1C8B04() {}
 
-void TUnk7F1C8B04::Unk01()
+void TUnk7F1C8B04::Open()
 {
     TUINT32 uiBoxColour = 0xFFFFFF00;
     TUINT32 uiBackgroundColour = 0xFF;
@@ -61,10 +61,10 @@ void TUnk7F1C8B04::Unk01()
     m_pBackground->m_uiFlags |= 1;
     SetMenuMusic(1);
     SetMenuPaused(1);
-    Unk09();
+    OnActivate();
 }
 
-void TUnk7F1C8B04::Unk02()
+void TUnk7F1C8B04::Close()
 {
     if (m_pGlow) {
         m_pGlow->RemoveFromParent();
@@ -93,11 +93,11 @@ TBOOL TUnk7F1C8B04::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F1C8B04::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1C8B04::Update(TFLOAT a_fDeltaTime)
 {
 }
 
-void TUnk7F1C8B04::Unk09()
+void TUnk7F1C8B04::OnActivate()
 {
     g_oTheApp.SetUnk78(1);
     m_pGlow->RemoveFromParent();
@@ -111,7 +111,7 @@ void TUnk7F1C8B04::Unk09()
     pRoot->AddChildTail(m_pText);
 }
 
-void TUnk7F1C8B04::Unk10()
+void TUnk7F1C8B04::OnDeactivate()
 {
     m_pGlow->RemoveFromParent();
     m_pBox->RemoveFromParent();
@@ -132,7 +132,7 @@ void TUnk7F1C8B04::ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen)
     g_oTheApp.SetUnk78(0);
 }
 
-TBOOL TUnk7F1C8B04::Unk07(void *a_pUnk)
+TBOOL TUnk7F1C8B04::OnDeviceInserted(void *a_pUnk)
 {
     TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
     TUnkCommand oCommand = Unk7F012F1C(pDevice);
@@ -154,7 +154,7 @@ TBOOL TUnk7F1C8B04::Unk07(void *a_pUnk)
     return TTRUE;
 }
 
-TBOOL TUnk7F1C8B04::Unk06(void *a_pUnk)
+TBOOL TUnk7F1C8B04::OnDeviceRemoved(void *a_pUnk)
 {
     TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
     TUnk801956B4 *pManager = TUnk801956B4::ms_pSingleton;

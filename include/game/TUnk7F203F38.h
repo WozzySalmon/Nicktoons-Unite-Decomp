@@ -12,8 +12,8 @@ public:
     TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName) __asm__("fn_7F203F38");
     virtual ~TUnk7F203F38();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk13();
-    virtual void Unk18(TINT a_iActive);
+    virtual void OnColourAnimationEnd();
+    virtual void StartColourAnimations(TINT a_iActive);
 
     // Sets the pictures' colour.
     void SetFrontColour(TUINT32 a_uiColour);

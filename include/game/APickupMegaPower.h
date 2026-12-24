@@ -16,7 +16,7 @@ public:
     APickupMegaPower();
     virtual ~APickupMegaPower() {}
 
-    virtual TINT Unk73(); // slot 73, pure in APickup2
+    virtual TINT GetAmount(); // slot 73, pure in APickup2
 };
 
 #endif

@@ -34,7 +34,7 @@ void AFriendEntity::CreateHelper()
     m_pHelper = new TUnk7F0873E0(this);
 }
 
-TBOOL AFriendEntity::Unk146(const TPString8 &a_rName)
+TBOOL AFriendEntity::PlayIfNotPlaying(const TPString8 &a_rName)
 {
     if (m_pAnimD0->IsPlayingAnimation(a_rName) == TFALSE) {
         m_pAnimD0->PlayAnimation(a_rName);
@@ -65,7 +65,7 @@ void AFriendEntity::ShowHudElement(TINT a_iUnk)
         m_pHudElement->Unk7F017438(a_iUnk);
 }
 
-void AFriendEntity::Unk147()
+void AFriendEntity::HideHudElement()
 {
     ShowHudElement(0);
 }

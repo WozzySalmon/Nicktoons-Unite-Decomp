@@ -10,7 +10,7 @@
 
 TDEFINE_CLASS(ASyndicateGruntMelee, ASyndicateGrunt, 0x10000, 16);
 
-inline TINT ASyndicateGruntMelee::Unk145() { return 1; }
+inline TINT ASyndicateGruntMelee::GetEnemyType() { return 1; }
 
 inline TFLOAT ASyndicateGruntMelee::GetAttackMemoryTime() { return g_pUnk80195B7C->m_pUnk4->m_fUnk4; }
 

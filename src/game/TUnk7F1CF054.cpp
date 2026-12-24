@@ -151,7 +151,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
 
 // The sound manager is updated in a counting loop: GCC reverses it, which
 // puts the counter's li after the hoisted constant's lis.
-TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL TUnk7F1CF054::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     const TFLOAT fDt = 0.01f;
     if (a_pEvent->m_eEventType == 0 && m_iUnk88 == 2) {
@@ -178,7 +178,7 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         }
         case 0xA: {
             ASoundManager::ms_pSingleton->PlayCue(5);
-            m_iUnk64 = Unk14(m_iUnk60);
+            m_iUnk64 = GetEntryAnswer(m_iUnk60);
             for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
             return TTRUE;
@@ -249,7 +249,7 @@ void TUnk7F1CF054::CreateFrames()
     m_pUnk74->SetColour(0x1950557F);
 }
 
-void TUnk7F1CF054::Unk12()
+void TUnk7F1CF054::Layout()
 {
     PlaceSelection();
     m_pUnk50->GetDimensions(m_fUnk78, m_fUnk7C);
@@ -310,7 +310,7 @@ static TSTRIPPED TFLOAT TUnk7F1CF054_StrippedOne() { return 1.0f; }
 // 0.0f. The text's SetAttachment(4, 4) keeps the loop small enough for its
 // 4 to be hoisted in the first loop pass. The text is pushed by reference
 // (PushRef), which puts the slot's offset first in its address add.
-void TUnk7F1D06E4::Unk12()
+void TUnk7F1D06E4::Layout()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
 
@@ -347,10 +347,10 @@ void TUnk7F1D06E4::Unk12()
     TFLOAT fMenuWidth, fOldHeight;
     m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
     m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
-    TUnk7F1CF054::Unk12();
+    TUnk7F1CF054::Layout();
 }
 
-TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
+TINT TUnk7F1D06E4::GetEntryAnswer(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 0:
@@ -366,7 +366,7 @@ TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
     }
 }
 
-void TUnk7F1D0704::Unk12()
+void TUnk7F1D0704::Layout()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
 
@@ -403,10 +403,10 @@ void TUnk7F1D0704::Unk12()
     TFLOAT fMenuWidth, fOldHeight;
     m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
     m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
-    TUnk7F1CF054::Unk12();
+    TUnk7F1CF054::Layout();
 }
 
-TINT TUnk7F1D0704::Unk14(TINT a_iIndex)
+TINT TUnk7F1D0704::GetEntryAnswer(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 0:

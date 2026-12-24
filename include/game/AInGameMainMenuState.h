@@ -27,10 +27,10 @@ public:
     virtual ~AInGameMainMenuState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL Unk7(void *a_pUnk);
-    virtual TBOOL Unk8(void *a_pInputEvent);
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     virtual TBOOL Unk13();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
@@ -39,9 +39,9 @@ public:
     virtual void OnResume(AGameState *a_pPreviousState);
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk23();
-    // ANTGameState slot 26: calls ANTGameState::Unk7.
-    virtual TBOOL Unk25(TInputDevice *a_pDevice);
+    virtual TINT CheckForControllerRemoval();
+    // ANTGameState slot 26: calls ANTGameState::OnDeviceRemoved.
+    virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
 
     // Does nothing (OnInsertion calls it first).
     void Unk7F1CA1DC();
@@ -86,6 +86,6 @@ public:
 };
 
 inline TBOOL AInGameMainMenuState::Unk13() { return TTRUE; }
-inline TINT AInGameMainMenuState::Unk23() { return 1; }
+inline TINT AInGameMainMenuState::CheckForControllerRemoval() { return 1; }
 
 #endif

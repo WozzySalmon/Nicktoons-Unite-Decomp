@@ -16,4 +16,4 @@ ADoomsdayTrooperShieldedUW::ADoomsdayTrooperShieldedUW()
 // After the static initialiser, in the original's emission order.
 inline ADoomsdayTrooperShieldedUW::~ADoomsdayTrooperShieldedUW() {}
 
-inline TINT ADoomsdayTrooperShieldedUW::Unk145() { return 9; }
+inline TINT ADoomsdayTrooperShieldedUW::GetEnemyType() { return 9; }

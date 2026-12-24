@@ -81,7 +81,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         if (m_pUnk1C) {
             if (a_bUnk == 1)
                 m_pUnk1C->m_oFlagsB4.Set(5, TTRUE);
-            m_pUnk1C->Unk11(m_pEntity);
+            m_pUnk1C->SetThrower(m_pEntity);
         }
         GetShotCost(a_bUnk, 1);
     }

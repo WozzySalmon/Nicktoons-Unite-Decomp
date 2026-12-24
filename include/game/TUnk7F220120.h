@@ -41,15 +41,15 @@ public:
     virtual ~TUnk7F220120();
 
     virtual TBOOL IsVisible();                 // slot 8
-    virtual void Unk11();                      // slot 11
-    virtual void Unk12();                      // slot 12
-    virtual TBOOL Unk13(TFLOAT a_fDelta);      // slot 13
-    virtual void Unk14();                      // slot 14
+    virtual void InitParticles();                      // slot 11
+    virtual void Reset();                      // slot 12
+    virtual TBOOL Update(TFLOAT a_fDelta);      // slot 13
+    virtual void Render();                      // slot 14
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("ParticleSystemType") == 0; } // slot 15
     virtual TUnk7F221854 *Create() { return new TUnk7F220120(); }          // slot 16
     virtual TINT GetType() { return 0x64; }                                // slot 17
-    virtual void *Unk18() { return new TUnk7F220354(); }                   // slot 18
-    virtual void Unk19(void *a_pNode);         // slot 19
+    virtual void *CreateSettings() { return new TUnk7F220354(); }                   // slot 18
+    virtual void ApplySettings(void *a_pNode);         // slot 19
 
     AParticleSystemGeneric m_oSystem;      // 0x30
     TUnk7F2203C0 *m_pNode;            // 0x1D0

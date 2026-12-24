@@ -219,5 +219,5 @@ inline void TUnk7F221854::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }
 inline TFLOAT TUnk7F221854::Unk7F2220D4() { return 1.0f / 90000.0f; }
 inline void TUnk7F221854::Unk7F2220E0(TFLOAT, TFLOAT) {}
 inline TINT TUnk7F221854::Unk7F2220E4() { return 0; }
-inline void *TUnk7F221854::Unk7F2220EC() { return TNULL; }
-inline void TUnk7F221854::Unk7F2220F4() {}
+inline void *TUnk7F221854::CreateSettings() { return TNULL; }
+inline void TUnk7F221854::ApplySettings() {}

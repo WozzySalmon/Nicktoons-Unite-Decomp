@@ -25,7 +25,7 @@ extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 
 TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
 
-void AParticleEmitLine::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
+void AParticleEmitLine::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetRequiredPropertyValue(m_fUnkC, g_strWidth);
     m_fUnkC = m_fUnkC * 0.5f;
@@ -43,7 +43,7 @@ void AParticleEmitLine::Unk4(const PProperties *a_pProperties, AParticleEmitterT
         m_fUnk8 = g_fHalfPi;
 }
 
-void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     vDirection.Negate3();

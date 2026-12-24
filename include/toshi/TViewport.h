@@ -69,8 +69,8 @@ public:
     virtual void BeginSKU() __asm__("fn_7F2B6150"); // slot 2
     virtual void EndSKU();                          // slot 3
     virtual void ChangeSKU(ChangeEvent *a_pEvent);  // slot 4
-    virtual void Unk05();                           // slot 5
-    virtual void Unk06();                           // slot 6
+    virtual void InitialiseSKU();                           // slot 5
+    virtual void DeinitialiseSKU();                           // slot 6
 
     TFLOAT GetX();
     TFLOAT GetY();

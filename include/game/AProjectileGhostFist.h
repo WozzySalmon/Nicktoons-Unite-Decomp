@@ -25,9 +25,9 @@ public:
     AProjectileGhostFist();
     virtual ~AProjectileGhostFist();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2);
     void Unk7F184C44(TINT a_iUnk);

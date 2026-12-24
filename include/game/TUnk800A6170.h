@@ -63,8 +63,8 @@ public:
     virtual void Unk7F229F24() = 0; // slot 15
     virtual void Unk7F229F5C() = 0; // slot 16
     virtual void Unk7F229F90() = 0; // slot 17
-    virtual void Unk7F2220EC() = 0; // slot 18
-    virtual void Unk7F2220F4() = 0; // slot 19
+    virtual void CreateSettings() = 0; // slot 18
+    virtual void ApplySettings() = 0; // slot 19
     virtual void Unk7F229B44() = 0; // slot 20: stops the effect
 };
 

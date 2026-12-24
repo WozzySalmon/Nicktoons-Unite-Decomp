@@ -231,9 +231,9 @@ void APlayerBehaviour::SelectSchedule()
     ChooseSchedule();
 }
 
-void APlayerBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    AAIBehaviour::Unk9(a_fDeltaTime);
+    AAIBehaviour::Tick(a_fDeltaTime);
     for (TINT i = 0; i < 4; i++)
         m_afUnkE0[i] -= a_fDeltaTime;
     if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)
@@ -674,7 +674,7 @@ TFLOAT APlayerBehaviour::Unk7F1B9C50()
     return 1.5f;
 }
 
-void APlayerBehaviour::Unk8()
+void APlayerBehaviour::ResetComponent()
 {
     if (m_pUnk128 != TNULL) {
         ((APlayerEntity *)m_pUnk128)->RemoveFollower((ANTWorldEntity *)m_pUnk0C);
@@ -683,7 +683,7 @@ void APlayerBehaviour::Unk8()
     TUnk7F0B2034 *pUnk = &m_oUnk130;
     if (pUnk->m_bUnkFB8 != 0)
         pUnk->EndSearch();
-    AAIBehaviour::Unk8();
+    AAIBehaviour::ResetComponent();
 }
 
 void APlayerBehaviour::SetUnk10(TINT a_iUnk)
@@ -800,7 +800,7 @@ TUnk7F1C2928 s_aAPlayerBehaviourList;
 
 // Inline (only the vtable needs it), so GCC writes it after the static
 // initialiser, as in the original unit.
-inline TBOOL TUnk7F0B2760::Unk5(ACollisionObject *a_pHit)
+inline TBOOL TUnk7F0B2760::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(

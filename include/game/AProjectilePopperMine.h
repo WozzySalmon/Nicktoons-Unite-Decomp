@@ -21,12 +21,12 @@ public:
     AProjectilePopperMine();
     virtual ~AProjectilePopperMine();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk04();
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual TFLOAT Unk08();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateBillboards();
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight();
     virtual void SetMineOwner(ANTWorldEntity *a_pOwner); // slot 11
 
     void CheckTargetsNear();
@@ -41,7 +41,7 @@ public:
     TRef<AModelInstance> m_pUnk4C;  // 0x4C: the mine's body
     TRef<AModelInstance> m_pUnk50;  // 0x50: the pulse
     TRef<AModelInstance> m_pUnk54;  // 0x54: the glow
-    TINT m_iUnk58;                  // 0x58: 0 or 1, picked by Unk05
+    TINT m_iUnk58;                  // 0x58: 0 or 1, picked by FireFrom
     TINT m_iUnk5C;                  // 0x5C: the state machine
     TFLOAT m_fUnk60;                // 0x60: the arming/explosion timer
     TFLOAT m_fUnk64;                // 0x64: the pulse timer

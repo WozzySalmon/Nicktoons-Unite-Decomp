@@ -31,7 +31,7 @@ public:
     virtual TFLOAT GetPersonalSpaceFactor(); // slot 62
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
-    virtual TBOOL Unk67(TVector4 *a_pOut, TINT a_iUnk); // slot 67
+    virtual TBOOL GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk); // slot 67
 
     // The helpers below keep their addresses: no Toshi decomp has them.
     void ChooseRetreat();

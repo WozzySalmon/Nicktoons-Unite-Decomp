@@ -126,7 +126,7 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR 
     m_pFrame->SetDimensions(m_fUnkDC, fHeight);
 }
 
-void TUnk7F214FF0::Unk11()
+void TUnk7F214FF0::Highlight()
 {
     T2GUITextBox *pText = &m_oText;
     pText->m_fUnk54 = m_fUnkE4;
@@ -152,7 +152,7 @@ void TUnk7F214FF0::Unk11()
     m_iUnkCC = 1;
 }
 
-void TUnk7F214FF0::Unk12()
+void TUnk7F214FF0::Unhighlight()
 {
     m_pFrame->RemoveFromParent();
     for (TINT i = 0; i < 2; i++)
@@ -221,7 +221,7 @@ void TUnk7F214FF0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfWidth = TMath::Max(a_rfWidth, fMinWidth);
 }
 
-void TUnk7F214FF0::Unk19(TFLOAT a_fWidth)
+void TUnk7F214FF0::SetEntryWidth(TFLOAT a_fWidth)
 {
     TFLOAT fWidth, fHeight;
     m_pFrame->GetDimensions(fWidth, fHeight);
@@ -230,13 +230,13 @@ void TUnk7F214FF0::Unk19(TFLOAT a_fWidth)
     SetDimensions(a_fWidth, fHeight);
 }
 
-void TUnk7F214FF0::Unk13(TFLOAT a_fUnk)
+void TUnk7F214FF0::UpdateEntry(TFLOAT a_fUnk)
 {
-    TUnk7F038B90::Unk13(a_fUnk);
-    m_pFrame->Unk13(a_fUnk);
+    TUnk7F038B90::UpdateEntry(a_fUnk);
+    m_pFrame->UpdateEntry(a_fUnk);
 }
 
-TINT TUnk7F214FF0::Unk16()
+TINT TUnk7F214FF0::HasText()
 {
     return 1;
 }

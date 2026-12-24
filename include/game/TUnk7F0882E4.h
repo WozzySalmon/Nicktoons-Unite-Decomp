@@ -16,12 +16,12 @@ public:
     virtual ~TUnk7F0882E4();
 
     virtual void SetPosition(const TVector4 &a_rcPos) { m_vPos = a_rcPos; }
-    virtual void SetUnk10(TFLOAT a_fUnk) { m_fUnk10 = a_fUnk; }
+    virtual void SetOpacity(TFLOAT a_fUnk) { m_fUnk10 = a_fUnk; }
     virtual void SetUnk14(TINT a_iUnk) { m_iUnk14 = a_iUnk; }
     virtual void SetUnk1C(TINT a_iUnk) { m_iUnk1C = a_iUnk; }
     virtual void Reset();
-    virtual void Unk7(TFLOAT a_fDeltaTime) {}
-    virtual void Unk8() {}
+    virtual void Update(TFLOAT a_fDeltaTime) {}
+    virtual void UpdateModel() {}
     virtual void SetUnk18(TINT a_iUnk) { m_iUnk18 = a_iUnk; }
 
     TFLOAT GetDistanceScale();

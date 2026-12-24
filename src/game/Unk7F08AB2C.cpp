@@ -33,18 +33,18 @@ TUnk7F08AB2C::~TUnk7F08AB2C() {}
 TFLOAT Unk7F08AB2CStripped() TSTRIPPED;
 TFLOAT Unk7F08AB2CStripped() { return 0.0f; }
 
-void *TUnk7F08AB2C::Unk4()
+void *TUnk7F08AB2C::CreateMarker()
 {
     return new TUnk7F087768(5, 1.0f, s_strInteraction.m_oString);
 }
 
-TINT TUnk7F08AB2C::Unk5()
+TINT TUnk7F08AB2C::GetMode()
 {
     return ((APlayerEntity *)GetOwner())->m_iUnk340 == 1 ? 2 : 0;
 }
 
 
-TINT TUnk7F08AB2C::Unk10(ANTWorldEntity &a_rTarget)
+TINT TUnk7F08AB2C::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropSnapTo::ms_oClass)) {
         APropSnapTo &rSnap = (APropSnapTo &)a_rTarget;

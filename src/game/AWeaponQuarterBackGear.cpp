@@ -141,8 +141,8 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48, -15.0f);
     ((APlayerEntity *)m_pEntity)->m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk13(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk40);
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk44);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk40);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk44);
 
     if (a_bUnk == 1) {
         TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk20;
@@ -177,10 +177,10 @@ void AWeaponQuarterBackGear::ResetGear()
 
 void AWeaponQuarterBackGear::StopRun()
 {
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk26();
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->StopImmediate();
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(TUnk8019599C::ms_pSingleton->m_pUnk30->m_fUnk04);
     ((APlayerEntity *)m_pEntity)->m_fUnk15C = m_fUnk2C;
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk43(1);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetFaceVelocity(1);
     m_bUnk14 = TFALSE;
     m_bUnk1C = TFALSE;
 }
@@ -307,10 +307,10 @@ TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
 
 void AWeaponQuarterBackGear::LockMotor()
 {
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk37(1);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMovementLocked(1);
 }
 
 void AWeaponQuarterBackGear::StopCharge()
 {
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk37(0);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMovementLocked(0);
 }

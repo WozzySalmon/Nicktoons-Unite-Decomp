@@ -23,7 +23,7 @@ public:
     virtual void UpdateAttachments(); // slot 55
     virtual TINT Unk7F08470C(); // slot 56
     virtual void *Unk7F0803B8(); // slot 85
-    virtual TINT Unk145(); // slot 145
+    virtual TINT GetEnemyType(); // slot 145
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual APhaseSoldierBehaviour *CreateBehaviour(); // slot 134

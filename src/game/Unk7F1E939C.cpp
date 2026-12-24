@@ -204,7 +204,7 @@ void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
         vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
         vPosition = vOffset;
         vPosition.Add(pTarget->m_vTranslation);
-        pTarget->m_oComponents.m_pMotor->Unk17(vOffset);
+        pTarget->m_oComponents.m_pMotor->GetVelocity(vOffset);
         vPosition.Add(vOffset);
     } else if (m_pOwner->IsA(&ACalamitous::ms_oClass)) {
         // Around the camera's point.

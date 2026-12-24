@@ -585,7 +585,7 @@ TINT TUnk7F21D4E8::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
                 pEntry->m_ppObjects[i] = (TUnkFxObjC *)pType->Create();
             m_oListB24.InsertTail(pEntry);
         }
-        TUnkFxNodeE *pSettings = (TUnkFxNodeE *)pType->Unk18();
+        TUnkFxNodeE *pSettings = (TUnkFxNodeE *)pType->CreateSettings();
         if (pSettings) {
             PProperties *pEffectProperties = pProperty->GetValue().GetProperties();
             TPString8 strName;

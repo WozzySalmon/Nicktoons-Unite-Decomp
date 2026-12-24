@@ -22,7 +22,7 @@ APickupMegaPower::APickupMegaPower()
 
 // Inline: the original emits it after the static initialiser and the inline
 // APickupMegaPower destructor.
-inline TINT APickupMegaPower::Unk73()
+inline TINT APickupMegaPower::GetAmount()
 {
     return 50;
 }

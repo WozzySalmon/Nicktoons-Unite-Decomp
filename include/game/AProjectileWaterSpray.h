@@ -15,10 +15,10 @@ public:
     AProjectileWaterSpray();
     virtual ~AProjectileWaterSpray();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void SetUp(AParticle *a_pParticle, void *a_pEntity, TINT a_iType,
                      TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44);

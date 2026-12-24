@@ -461,12 +461,12 @@ TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_i
 class TUnk7F062DA0Filter {
 public:
     virtual ~TUnk7F062DA0Filter();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual TBOOL Unk4(void *a_pUnk);
-    virtual TBOOL Unk5(ACollisionObject *a_pObject);
-    virtual void Unk6();
-    virtual TBOOL Unk7(ACollisionObject *a_pObject);
+    virtual void PreFilterSweptSpherePoly();
+    virtual void PreFilterSpherePoly();
+    virtual TBOOL PreFilterAABBPoly(void *a_pUnk);
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
+    virtual void HitGroup();
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 };
 
 class ACollisionModelInstance;
@@ -555,12 +555,12 @@ void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, TUnk7F251EE0 *a_pMesh, TMatrix4
 // not a destructor.
 class TUnk7F065644Filter {
 public:
-    virtual TBOOL Unk0(TVector4 *a_pNormal);
-    virtual TBOOL Unk1(TVector4 *a_pNormal);
-    virtual TBOOL Unk2(TVector4 *a_pNormal);
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5(TModelCollisionData::CollGroup *a_pGroup);
+    virtual TBOOL PreFilterSweptAABBPoly(TVector4 *a_pNormal);
+    virtual TBOOL PreFilterSweptSpherePoly(TVector4 *a_pNormal);
+    virtual TBOOL PreFilterSpherePoly(TVector4 *a_pNormal);
+    virtual void PreFilterAABBPoly();
+    virtual void HitNonSolidObject();
+    virtual void HitGroup(TModelCollisionData::CollGroup *a_pGroup);
 };
 
 // The normal of the triangle through three vertices.
@@ -945,7 +945,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
             oHit.m_vNormal = oPlane.GetNormal();
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
-                if (a_pFilter->Unk2(&vWorld))
+                if (a_pFilter->PreFilterSpherePoly(&vWorld))
                     continue;
             }
             oHits.Push(oHit);
@@ -980,7 +980,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
         a_pNormal->Normalise();
         oMatrix.RotateVector(*a_pNormal);
         if (a_pFilter)
-            a_pFilter->Unk5(&pCollision->m_vecCollGroups.Data()[iGroup]);
+            a_pFilter->HitGroup(&pCollision->m_vecCollGroups.Data()[iGroup]);
     }
     return iHits > 0;
 }
@@ -1083,7 +1083,7 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
             if (pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
                 vWorld.Normalise();
-                if (pFilter->Unk4(&vWorld))
+                if (pFilter->PreFilterAABBPoly(&vWorld))
                     continue;
             }
             TINT iGroup = pCollision->GetGroupForTriangleImp(iFace);
@@ -1169,7 +1169,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
                 vWorld.Normalise();
-                if (a_pFilter->Unk0(&vWorld))
+                if (a_pFilter->PreFilterSweptAABBPoly(&vWorld))
                     continue;
             }
             if (oHit.m_vNormal.DotProduct3(rcDirection) >= 0.0f)
@@ -1235,7 +1235,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
             TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
             *a_pfStep = fStep;
             if (a_pFilter)
-                a_pFilter->Unk5(&pCollision->m_vecCollGroups.Data()[iGroup]);
+                a_pFilter->HitGroup(&pCollision->m_vecCollGroups.Data()[iGroup]);
         }
     }
     return bHit;
@@ -1311,7 +1311,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
                 vPlaneNormal = oHit.m_oPlane.m_Normal;
                 TMatrix44::RotateVector(vWorld, oMatrix, vPlaneNormal);
                 vWorld.Normalise();
-                if (a_pFilter->Unk1(&vWorld))
+                if (a_pFilter->PreFilterSweptSpherePoly(&vWorld))
                     continue;
             }
             if (TVector3::DotProduct(oHit.m_oPlane.m_Normal, rcDirection.AsVector3()) >= 0.0f)
@@ -1369,7 +1369,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
             TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
             *a_pfStep = fStep;
             if (a_pFilter)
-                a_pFilter->Unk5(&pCollision->m_vecCollGroups.Data()[iGroup]);
+                a_pFilter->HitGroup(&pCollision->m_vecCollGroups.Data()[iGroup]);
         }
     }
     return bHit;
@@ -1386,7 +1386,7 @@ TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDire
             apVertices[0] = pTriangle->m_aVertices[0];
             apVertices[1] = pTriangle->m_aVertices[1];
             apVertices[2] = pTriangle->m_aVertices[2];
-            if (a_pFilter && a_pFilter->Unk4(&pTriangle->m_vUnk40))
+            if (a_pFilter && a_pFilter->PreFilterAABBPoly(&pTriangle->m_vUnk40))
                 continue;
             TFLOAT fHit;
             if (Unk7F2903A0(a_rOrigin, a_rDirection, apVertices, &fHit)) {

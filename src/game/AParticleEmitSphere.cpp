@@ -24,7 +24,7 @@ AParticleEmitSphere::AParticleEmitSphere()
     m_bUnk8 = 0;
 }
 
-void AParticleEmitSphere::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
+void AParticleEmitSphere::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetOptionalPropertyValue(m_fUnk4, g_strRadius);
 
@@ -42,7 +42,7 @@ void AParticleEmitSphere::Unk4(const PProperties *a_pProperties, AParticleEmitte
 // Tests one bit of the emitter's flags (inlined, so the test is a TBOOL value).
 static inline TBOOL IsFlagSet(TUINT8 a_uiFlags, TUINT8 a_uiFlag) { return (a_uiFlags & a_uiFlag) != 0; }
 
-void AParticleEmitSphere::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+void AParticleEmitSphere::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 

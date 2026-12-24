@@ -36,7 +36,7 @@ AProjectilePocketPoofer::AProjectilePocketPoofer()
 
 AProjectilePocketPoofer::~AProjectilePocketPoofer() {}
 
-void AProjectilePocketPoofer::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectilePocketPoofer::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -79,7 +79,7 @@ void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
     }
 }
 
-void AProjectilePocketPoofer::Unk06()
+void AProjectilePocketPoofer::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -101,24 +101,24 @@ void AProjectilePocketPoofer::Unk06()
         m_pUnk48 = TNULL;
     }
     m_pUnk44 = TNULL;
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectilePocketPoofer::Unk07()
+void AProjectilePocketPoofer::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
+void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk40 > 1.0f ||
         (m_fUnk40 = m_fUnk40 + a_fDeltaTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk74) > 1.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
     TVector4 vPrev = m_vUnk10;
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     if (m_pUnk4C)
         m_pUnk4C->m_vPosition = m_vUnk10;
@@ -152,7 +152,7 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
                 iFlag = 0xE;
             rTarget.HandleMessage(static_cast<TObject *>(this), iFlag, &vSum);
         }
-        Unk06();
+        Finish();
     }
 }
 

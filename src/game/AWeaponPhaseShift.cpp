@@ -122,9 +122,9 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
     m_iUnk1C = a_iMode;
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk42(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
     } else {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk42(1.0f);
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(1.0f);
         m_fUnk20 = 0.0f;
     }
 }

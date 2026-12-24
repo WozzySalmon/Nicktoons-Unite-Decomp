@@ -21,7 +21,7 @@ AProjectileRemedy::AProjectileRemedy()
 
 AProjectileRemedy::~AProjectileRemedy() {}
 
-void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -44,7 +44,7 @@ void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
     }
 }
 
-void AProjectileRemedy::Unk06()
+void AProjectileRemedy::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -57,15 +57,15 @@ void AProjectileRemedy::Unk06()
         m_pUnk44->Kill();
         m_pUnk44 = TNULL;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileRemedy::Unk07()
+void AProjectileRemedy::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectileRemedy::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileRemedy::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -74,12 +74,12 @@ void AProjectileRemedy::Unk03(TFLOAT a_fDeltaTime)
     if (m_fUnk40 > 0.0f)
         goto update;
 
-    Unk06();
+    Finish();
     return;
 
 update:
     m_vUnk20.y += a_fDeltaTime * 4.0f;
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     if (m_pUnk4C) {
         m_pUnk4C->m_vUnk10 = m_vUnk10;

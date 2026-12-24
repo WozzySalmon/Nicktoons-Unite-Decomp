@@ -40,7 +40,7 @@ void AFleabotBossBehaviour::SelectSchedule()
 
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
@@ -57,7 +57,7 @@ void AFleabotBossBehaviour::SelectSchedule()
             iSchedule = 0x68;
     } else if (pBoss->m_iUnk410 == 4) {
         iSchedule = 0x69;
-        if (Unk67() < g_pUnk80195B1C->m_pUnkC->m_iUnk7C)
+        if (CountMiniFleabots() < g_pUnk80195B1C->m_pUnkC->m_iUnk7C)
             iSchedule = 0x6A;
     } else if (pBoss->m_iUnk410 == 6) {
         iSchedule = 0x68;
@@ -89,7 +89,7 @@ void AFleabotBossBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>()->StartSchedule(iSchedule);
 }
 
-TINT AFleabotBossBehaviour::Unk67()
+TINT AFleabotBossBehaviour::CountMiniFleabots()
 {
     TINT iCount = 0;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;

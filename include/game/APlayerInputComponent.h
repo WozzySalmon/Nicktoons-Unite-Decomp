@@ -18,9 +18,9 @@ public:
     virtual ~APlayerInputComponent();
 
     virtual void Unk6();
-    virtual void Unk7(TBOOL a_bVisible);
-    virtual void Unk9(TFLOAT a_fDeltaTime);
-    virtual void Unk10(void *a_pUnk);
+    virtual void OnVisibilityChanged(TBOOL a_bVisible);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetOwner(void *a_pUnk);
 
     void ResetAxes();
     void Unk7F0BBC9C();

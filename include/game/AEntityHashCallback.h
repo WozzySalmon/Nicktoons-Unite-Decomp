@@ -12,7 +12,7 @@ class ANTWorldEntity;
 
 class AEntityHashCallback {
 public:
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) = 0;
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity) = 0;
 };
 
 #endif

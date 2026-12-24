@@ -85,7 +85,7 @@ void AGhostGuard::Unk7F083758(TVector4 &a_rOut)
 
 // Inline in the original: emitted after the static initialiser, in this
 // order.
-inline TINT AGhostGuard::Unk145()
+inline TINT AGhostGuard::GetEnemyType()
 {
     return 0xF;
 }

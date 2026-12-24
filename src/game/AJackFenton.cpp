@@ -77,7 +77,7 @@ AJackFenton::AJackFenton()
     pChar->m_iUnk17C = (TINT)pGlobal;
     m_iUnk180 = (TINT)pGlobal;
 
-    FindComponent<AGndMotorComponent>()->Unk19(1.0f);
+    FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     pChar->m_iUnk22C = 1;
 
     m_pUnk3B4 = new TUnk7F1E5D34(pEntity, -1.0f);
@@ -130,7 +130,7 @@ void *AJackFenton::CreateBehaviour()
 {
     ANTWorldEntity *pEntity = this;
     AJackFentonBehaviour *pBehaviour = static_cast<AJackFentonBehaviour *>(AJackFentonBehaviour::ms_oClass.CreateObject());
-    pBehaviour->Unk10(pEntity);
+    pBehaviour->SetOwner(pEntity);
     pBehaviour->m_pUnk0C = pEntity;
     pBehaviour->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.AddComponent(pBehaviour);
@@ -141,7 +141,7 @@ void AJackFenton::CreateSchedule()
 {
     ANTWorldEntity *pEntity = this;
     AEnemySchedule *pSchedule = static_cast<AEnemySchedule *>(AEnemySchedule::ms_oClass.CreateObject());
-    pSchedule->Unk10(pEntity);
+    pSchedule->SetOwner(pEntity);
     pSchedule->m_pUnk0C = pEntity;
     pSchedule->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.AddComponent(pSchedule);
@@ -223,7 +223,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
     if (pEvent->GetClass() != pClass)
         return;
     if (pEvent->m_strName == lbl_80196C90) {
-        m_oComponents.m_pMotor->Unk41(0);
+        m_oComponents.m_pMotor->SetSlidingDisabled(0);
         TINT iType = 0x1D;
         TVector4 vUp = GetFacing();
         if (GetState() == 0x5C)
@@ -238,7 +238,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
         }
         MeleeAttack(GetFacing(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);
     } else if (pEvent->m_strName == lbl_80196C8C) {
-        m_oComponents.m_pMotor->Unk41(1);
+        m_oComponents.m_pMotor->SetSlidingDisabled(1);
     }
 }
 
@@ -260,8 +260,8 @@ void AJackFenton::Unk7F08048C()
         break;
     }
     if (pEnemy->IsPlayerControlled() != 0) {
-        pEnemy->m_oComponents.m_pMotor->Unk8();
-        pEnemy->m_oComponents.m_pMotor->Unk41(1);
+        pEnemy->m_oComponents.m_pMotor->ResetComponent();
+        pEnemy->m_oComponents.m_pMotor->SetSlidingDisabled(1);
     }
 }
 
@@ -299,7 +299,7 @@ void AJackFenton::PlayStateAnimation(TINT a_iUnk)
         break;
     }
     default:
-        m_oComponents.m_pMotor->Unk41(0);
+        m_oComponents.m_pMotor->SetSlidingDisabled(0);
         AEnemy::PlayStateAnimation(a_iUnk);
         break;
     }
@@ -374,12 +374,12 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
             }
             if (pEvent->m_strName == lbl_801971D8) {
                 if (pChar->m_iUnk2B4 != 0)
-                    m_oComponents.m_pMotor->Unk8();
+                    m_oComponents.m_pMotor->ResetComponent();
                 m_iUnk3BC = -1;
                 pChar->m_iUnk280 = 0;
             }
         }
-        m_oComponents.m_pMotor->Unk41(0);
+        m_oComponents.m_pMotor->SetSlidingDisabled(0);
         SetState(2, -1.0f);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -397,7 +397,7 @@ void AJackFenton::SetFrozen(TINT a_iUnk)
 
 // The rest are the original's inline virtual functions: GCC writes them
 // after the static initialiser, in the order of these definitions.
-inline TINT AJackFenton::Unk145() { return 0x14; }
+inline TINT AJackFenton::GetEnemyType() { return 0x14; }
 
 inline TBOOL AJackFenton::Unk7F080464() { return TFALSE; }
 

@@ -141,7 +141,7 @@ TBOOL AGUISystem::Init()
         const TCHAR *szName = "ScreenSet1";
         m_apRenderObjects[i] = (AGUIRenderObject *)TRenderInterface::ms_pSingleton->CreateResource(
             pClass, szName, TNULL);
-        m_apRenderObjects[i]->Unk08(i);
+        m_apRenderObjects[i]->CreateWithIndex(i);
         m_apRenderObjects[i]->SetViewport(pViewport);
         m_apRenderObjects[i]->SetGUISystem((TUnk7F035288 *)m_pScreen);
     }

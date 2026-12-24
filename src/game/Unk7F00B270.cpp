@@ -66,7 +66,7 @@ void TUnk7F00B270::RebuildMenu(TINT a_iNumItems)
 void TUnk7F00B270::SwitchTo(TUnk7F00B270 *a_pNext)
 {
     m_pState->SetMenu(a_pNext);
-    Unk02();
+    Close();
     delete this;
 }
 
@@ -75,7 +75,7 @@ TBOOL TUnk7F00B270::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
     return m_pMenu == TNULL ? TFALSE : m_pMenu->ProcessInput(a_pEvent);
 }
 
-void TUnk7F00B270::Unk01()
+void TUnk7F00B270::Open()
 {
     if (m_pMenu->m_pUnk38 != TNULL) {
         TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
@@ -92,7 +92,7 @@ void TUnk7F00B270::Unk01()
                          (TINT)(pColours->m_afUnk38[2] * 255.0f) << 8 | 0xFF;
     }
 
-    if (Unk11()) {
+    if (HasScrollText()) {
         TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         TUnk7F2103A4 oData;
         TUnk7F2103A4 *pData = &oData;
@@ -116,21 +116,21 @@ void TUnk7F00B270::SetMenuMusic(TINT a_iOn)
     }
 }
 
-void TUnk7F00B270::Unk05(const TInputInterface::InputEvent *a_pEvent)
+void TUnk7F00B270::OnInputEvent(const TInputInterface::InputEvent *a_pEvent)
 {
 }
 
-TBOOL TUnk7F00B270::Unk09()
+TBOOL TUnk7F00B270::HasIdleTimeout()
 {
     return TFALSE;
 }
 
-void TUnk7F00B270::Unk10(TINT a_iUnk)
+void TUnk7F00B270::SetStep(TINT a_iUnk)
 {
     m_iUnk08 = a_iUnk;
 }
 
-TBOOL TUnk7F00B270::Unk11()
+TBOOL TUnk7F00B270::HasScrollText()
 {
     return TTRUE;
 }

@@ -17,4 +17,4 @@ ADoomsdayTrooperUW::ADoomsdayTrooperUW()
 
 inline ADoomsdayTrooperUW::~ADoomsdayTrooperUW() {}
 
-inline TINT ADoomsdayTrooperUW::Unk145() { return 7; }
+inline TINT ADoomsdayTrooperUW::GetEnemyType() { return 7; }

@@ -182,12 +182,12 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
             TVector4 oVec;
             TUnk7F074AB4 *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             TVector4 oPos;
-            pMotor->Unk17(oPos);
+            pMotor->GetVelocity(oPos);
             if (oPos.y > -fScale * g_fUnk80195BFC) {
                 oPos.y = -fScale * g_fUnk80195BFC;
                 if (oPos.y < g_fUnk80195C08)
                     oPos.y = g_fUnk80195C08;
-                pMotor->Unk18(oPos);
+                pMotor->SetVelocity(oPos);
             }
             pNode->m_pEntity->GetPosition(oVec);
             oVec.y -= fScale * a_fDeltaTime * g_fUnk80195C00;
@@ -247,7 +247,7 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
 
         TUnk7F074AB4 *pMotor = static_cast<ANTWorldEntity &>(a_rObject).m_oComponents.m_pMotor;
         TVector4 oOut;
-        pMotor->Unk17(oOut);
+        pMotor->GetVelocity(oOut);
         pNode->m_fUnkC = 2.0f * oOut.y;
     }
 }
@@ -358,7 +358,7 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
     TMatrix44::TransformVector(oVec, oInverse, oVec);
 
     TVector4 oOut;
-    a_pMotor->Unk17(oOut);
+    a_pMotor->GetVelocity(oOut);
     TFLOAT fValue = m_fUnk170 * oVec.x;
     TFLOAT fDiff = 0.0f;
     bool bNegative = false;

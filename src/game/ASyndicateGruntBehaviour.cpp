@@ -51,7 +51,7 @@ void ASyndicateGruntBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         GetUnstuck();
         m_fUnk18 = 0.2f;
         return;
@@ -175,7 +175,7 @@ TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iU
     return 0;
 }
 
-TBOOL ASyndicateGruntBehaviour::Unk67(TVector4 *a_pOut, TINT a_iUnk)
+TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk)
 {
     ANTWorldEntity *pTarget = (ANTCharEntity *)GetSelectedEnemy();
     if (pTarget == TNULL)
@@ -305,12 +305,12 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 void ASyndicateGruntBehaviour::GetUnstuck()
 {
     TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
-    if (pMotor->Unk15())
+    if (pMotor->IsOnGround())
         return;
 
     TVector4 oVelocity;
-    pMotor->Unk17(oVelocity);
-    if (pMotor->Unk31() > 0.0f || oVelocity.y >= 0.0f || oVelocity.x != 0.0f || oVelocity.z != 0.0f)
+    pMotor->GetVelocity(oVelocity);
+    if (pMotor->GetPushTime() > 0.0f || oVelocity.y >= 0.0f || oVelocity.x != 0.0f || oVelocity.z != 0.0f)
         return;
 
     TVector4 oDir = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
@@ -323,7 +323,7 @@ void ASyndicateGruntBehaviour::GetUnstuck()
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(pEntity->m_vTranslation, oDir, fDistance,
                                                      pEntity->m_pUnk20, TNULL, 0, -0xB1, 0x27) == 0) {
-            pMotor->Unk25(oDir);
+            pMotor->SetFacing(oDir);
             pMotor->Push(oDir * (fDistance / fTime), fTime, -15.0f);
             return;
         }

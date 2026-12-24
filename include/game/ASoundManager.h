@@ -386,7 +386,7 @@ public:
     virtual void OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask);
     virtual void OnDeactivate();
     // Slot 15, after TTask's: calls PauseAllCues with the opposite.
-    virtual void Unk15(TBOOL a_bUnk);
+    virtual void SetPlaying(TBOOL a_bUnk);
 
     // The listener's callback (TKernelInterface's event).
     static TBOOL OnSystemPause(void *a_pCaller, void *a_pOwner, void *a_pData);

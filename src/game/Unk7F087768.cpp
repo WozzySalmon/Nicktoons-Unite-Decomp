@@ -67,7 +67,7 @@ void TUnk7F087768::Reset()
     TUnk7F0882E4::Reset();
 }
 
-void TUnk7F087768::Unk8()
+void TUnk7F087768::UpdateModel()
 {
     TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
     oModel->SetPosition(m_vPos);

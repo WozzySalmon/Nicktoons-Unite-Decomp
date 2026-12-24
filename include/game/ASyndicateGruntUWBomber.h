@@ -17,13 +17,13 @@ public:
 public:
     ASyndicateGruntUWBomber();
     virtual ~ASyndicateGruntUWBomber();
-    virtual TINT Unk145();
+    virtual TINT GetEnemyType();
     virtual TFLOAT GetAttackMemoryTime();
 };
 
 inline ASyndicateGruntUWBomber::~ASyndicateGruntUWBomber() {}
 
-inline TINT ASyndicateGruntUWBomber::Unk145() { return 5; }
+inline TINT ASyndicateGruntUWBomber::GetEnemyType() { return 5; }
 
 inline TFLOAT ASyndicateGruntUWBomber::GetAttackMemoryTime()
 {

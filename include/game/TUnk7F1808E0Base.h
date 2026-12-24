@@ -14,22 +14,22 @@ class TUnk7F1808E0Base {
 public:
     // Slot 1 filters a polygon by its normal and corners (OpenToshi's
     // ACollisionFunctor::PreFilterSweptAABBPoly; the base returns 0).
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("Unk1__18TUnk7F069724FilterRC8TVector4PC8TVector4");
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("PreFilterSweptAABBPoly__18TUnk7F069724FilterRC8TVector4PC8TVector4");
     // Slots 2 and 3 filter a polygon by its normal too (OpenToshi's
     // PreFilterSweptSpherePoly and PreFilterSpherePoly): AGndMotorComponent's
     // ground filter reads the normal's y in both.
-    virtual TBOOL Unk2(const TVector4 &a_rcNormal) __asm__("Unk2__18TUnk7F069724FilterRC8TVector4");
-    virtual TBOOL Unk3(const TVector4 &a_rcNormal) __asm__("Unk3__18TUnk7F069724FilterRC8TVector4");
+    virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) __asm__("PreFilterSweptSpherePoly__18TUnk7F069724FilterRC8TVector4");
+    virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal) __asm__("PreFilterSpherePoly__18TUnk7F069724FilterRC8TVector4");
     // Slot 4 tests a surface normal (fn_7F0698F8 returns TFALSE; the
     // ground search below and the AI network's probe override it).
-    virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("Unk4__18TUnk7F069724FilterRC8TVector4");
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterAABBPoly__18TUnk7F069724FilterRC8TVector4");
     // The base's slots 5 and 7 return TFALSE (fn_7F069938, fn_7F069940;
     // game/Unk7F069938.cpp): AAIMoveProbe's vtables keep them.
-    virtual TBOOL Unk5(ACollisionObject *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP16ACollisionObject");
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__19TUnk8004FF50DeleterP16ACollisionObject");
     // Slot 6 is told the collision group hit (OpenToshi's HitGroup; the
     // base does nothing, AAIMoveProbe's step filters keep the name).
-    virtual void Unk6(const TPString8 &a_rName) __asm__("Unk6__18TUnk7F069724FilterRC9TPString8");
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
+    virtual void HitGroup(const TPString8 &a_rName) __asm__("HitGroup__18TUnk7F069724FilterRC9TPString8");
+    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity) __asm__("HitIgnorableObject__19TUnk8004FF50DeleterP14ANTWorldEntity");
 };
 
 // A ground search callback (vtable lbl_8004FF50, also in
@@ -39,9 +39,9 @@ public:
 // on a virtual destructor breaks the derived classes' destructors.
 class TUnk8004FF50 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("Unk4__19TUnk8004FF50DeleterRC8TVector4");
-    virtual TBOOL Unk5(ACollisionObject *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP16ACollisionObject");
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterAABBPoly__19TUnk8004FF50DeleterRC8TVector4");
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__19TUnk8004FF50DeleterP16ACollisionObject");
+    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity) __asm__("HitIgnorableObject__19TUnk8004FF50DeleterP14ANTWorldEntity");
 };
 
 #endif

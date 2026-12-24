@@ -32,51 +32,51 @@ public:
     virtual void Unk6();
     // The owner became visible (TTRUE) or hidden: the time step (0x8)
     // becomes 0 or 1/30.
-    virtual void Unk7(TBOOL a_bVisible);
-    virtual void Unk8();
-    virtual void Unk9(TFLOAT a_fDeltaTime);
+    virtual void OnVisibilityChanged(TBOOL a_bVisible);
+    virtual void ResetComponent();
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     // The speed: the velocity's length in the XZ plane.
-    virtual TFLOAT Unk11();
-    virtual TFLOAT Unk12();
-    virtual void Unk13(TFLOAT a_fUnk);
-    virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk) __asm__("fn_7F0BA594");
-    virtual TBOOL Unk15();
+    virtual TFLOAT GetCurrentSpeed();
+    virtual TFLOAT GetMaxSpeed();
+    virtual void SetMaxSpeed(TFLOAT a_fUnk);
+    virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk) __asm__("fn_7F0BA594");
+    virtual TBOOL IsOnGround();
     // m_iUnk80 is 1.
-    virtual TBOOL Unk16();
-    virtual void Unk17(TVector4 &a_rOut);
-    virtual void Unk18(const TVector4 &a_rVec);
-    virtual void Unk19(TFLOAT a_fUnk);
-    virtual void Unk20(TFLOAT a_fUnk);
-    virtual TFLOAT Unk21();
-    virtual TFLOAT Unk22();
-    virtual const TVector4 &Unk23();
-    virtual TVector4 &Unk24();
-    virtual void Unk25(const TVector4 &a_rVec);
-    virtual void Unk26();
+    virtual TBOOL IsOnTerrain();
+    virtual void GetVelocity(TVector4 &a_rOut);
+    virtual void SetVelocity(const TVector4 &a_rVec);
+    virtual void SetGroundFriction(TFLOAT a_fUnk);
+    virtual void SetGroundTraction(TFLOAT a_fUnk);
+    virtual TFLOAT GetFriction();
+    virtual TFLOAT GetTraction();
+    virtual const TVector4 &GetMoveDirection();
+    virtual TVector4 &GetFacing();
+    virtual void SetFacing(const TVector4 &a_rVec);
+    virtual void StopImmediate();
     // Moves towards a_rcGoal: a_eMoveType 0 walks (slot 52), 1 jumps, 2
     // flies; 0 for any other type.
-    virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
+    virtual TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     // Stores the vector's two values at 0x40 and 0x48.
     virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
     virtual void Jump(TINT a_iUnk);
     virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-    virtual TFLOAT Unk31();
+    virtual TFLOAT GetPushTime();
     virtual TINT CanJump();
     virtual void Unk7F0BB160(TINT a_iUnk);
     virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
     virtual const TVector4 &Unk7F0BB168();
-    virtual TINT Unk36();
-    virtual void Unk37(TINT a_iUnk);
-    virtual TBOOL Unk38();
-    virtual void Unk39(bool a_bUnk);
-    virtual TBOOL Unk40();
-    virtual void Unk41(bool a_bUnk);
-    virtual void Unk42(TFLOAT a_fUnk);
-    virtual void Unk43(TINT a_iUnk);
+    virtual TINT IsMovementLocked();
+    virtual void SetMovementLocked(TINT a_iUnk);
+    virtual TBOOL IsGravityEnabled();
+    virtual void SetGravityDisabled(bool a_bUnk);
+    virtual TBOOL IsSlidingEnabled();
+    virtual void SetSlidingDisabled(bool a_bUnk);
+    virtual void SetGravityScale(TFLOAT a_fUnk);
+    virtual void SetFaceVelocity(TINT a_iUnk);
     virtual void Unk7F0BB174(TINT a_iUnk);
     virtual TINT Unk7F0BB178();
-    virtual TVector4 Unk46();
+    virtual TVector4 GetGroundNormal();
     // Slot 47: clears the push (0x110 and 0x120).
     virtual void Unk7F0BABB4();
     // Slot 48: stores !a_iUnk at 0x140 (ADanny's state 0x13 turns it on and off).
@@ -85,7 +85,7 @@ public:
     virtual TINT Unk7F0BAC64();
     virtual void Unk7F0BAC6C(TINT a_iUnk);
     virtual void CheckGround();
-    // Slot 53: the walk of Unk27 (Unk27 passes its goal and delta time on):
+    // Slot 53: the walk of MoveToGoal (MoveToGoal passes its goal and delta time on):
     // turns and speeds up towards the goal, then asks the move probe
     // (CheckGroundMove) whether the step is free.
     virtual TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B957C");
@@ -116,7 +116,7 @@ public:
     // Whether a_pEntity is a trampoline-like prop (an anemone asks its slot
     // 85).
     TBOOL IsTrampoline(ANTWorldEntity *a_pEntity);
-    // The jump and the flight of Unk27.
+    // The jump and the flight of MoveToGoal.
     TINT JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B9AEC");
     TINT FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0BA764");
 
@@ -135,12 +135,12 @@ public:
     TFLOAT m_fUnk70;              // 0x70: 20
     TFLOAT m_fUnk74;              // 0x74: from the motor data
     TFLOAT m_fUnk78;              // 0x78: 1
-    AAIMoveProbe *m_pMoveProbe;   // 0x7C: the owner's (Unk8 finds it)
+    AAIMoveProbe *m_pMoveProbe;   // 0x7C: the owner's (ResetComponent finds it)
     TINT m_iUnk80;                // 0x80
     TFLOAT m_fUnk84;              // 0x84: -1
     TFLOAT m_fUnk88;              // 0x88
     ANTWorldEntity *m_pUnk8C;     // 0x8C: the entity stood on (APlayerBehaviour checks it)
-    TVector4 m_vUnk90;            // 0x90: Unk46 returns it
+    TVector4 m_vUnk90;            // 0x90: GetGroundNormal returns it
     TVector4 m_vUnkA0;            // 0xA0
     TFLOAT m_fUnkB0;              // 0xB0: m_vUnkA0's time
     TUINT8 m_aUnkB4[0xC0 - 0xB4]; // 0xB4
@@ -154,8 +154,8 @@ public:
     TVector4 m_vUnk120;           // 0x120: the push
     TBOOL m_bUnk130;              // 0x130: 1
     TBOOL m_bUnk134;              // 0x134: 1
-    TBOOL m_bUnk138;              // 0x138: 1 (Unk39 stores the opposite)
-    TBOOL m_bUnk13C;              // 0x13C: 1 (Unk41 stores the opposite)
+    TBOOL m_bUnk138;              // 0x138: 1 (SetGravityDisabled stores the opposite)
+    TBOOL m_bUnk13C;              // 0x13C: 1 (SetSlidingDisabled stores the opposite)
     TBOOL m_bUnk140;              // 0x140: 1 (slot 48 stores the opposite)
     TINT m_iUnk144;               // 0x144
     TFLOAT m_fUnk148;             // 0x148
@@ -172,58 +172,58 @@ public:
 
 inline ANTCharEntity *AGndMotorComponent::GetOwner() { return (ANTCharEntity *)m_pUnk0C; }
 
-inline TFLOAT AGndMotorComponent::Unk12() { return m_fUnk60; }
-inline TBOOL AGndMotorComponent::Unk15()
+inline TFLOAT AGndMotorComponent::GetMaxSpeed() { return m_fUnk60; }
+inline TBOOL AGndMotorComponent::IsOnGround()
 {
     TBOOL bResult = TFALSE;
     if (m_iUnk80 > 0)
         bResult = m_fUnk84 <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C;
     return bResult;
 }
-inline TBOOL AGndMotorComponent::Unk16() { return m_iUnk80 == 1; }
-inline TVector4 AGndMotorComponent::Unk46() { return m_vUnk90; }
+inline TBOOL AGndMotorComponent::IsOnTerrain() { return m_iUnk80 == 1; }
+inline TVector4 AGndMotorComponent::GetGroundNormal() { return m_vUnk90; }
 inline const TVector4 &AGndMotorComponent::Unk7F0BB168() { return m_vUnkA0; }
-inline TFLOAT AGndMotorComponent::Unk31() { return m_fUnk110; }
+inline TFLOAT AGndMotorComponent::GetPushTime() { return m_fUnk110; }
 inline void AGndMotorComponent::Unk7F0BABB4()
 {
     m_fUnk110 = 0.0f;
     m_vUnk120 = TVector4::VEC_ZERO;
 }
-inline TINT AGndMotorComponent::Unk36() { return m_iUnk100; }
-inline void AGndMotorComponent::Unk37(TINT a_iUnk) { m_iUnk100 = a_iUnk; }
-inline void AGndMotorComponent::Unk42(TFLOAT a_fUnk) { m_fUnk104 = a_fUnk; }
-inline void AGndMotorComponent::Unk43(TINT a_iUnk) { m_bUnk130 = a_iUnk; }
+inline TINT AGndMotorComponent::IsMovementLocked() { return m_iUnk100; }
+inline void AGndMotorComponent::SetMovementLocked(TINT a_iUnk) { m_iUnk100 = a_iUnk; }
+inline void AGndMotorComponent::SetGravityScale(TFLOAT a_fUnk) { m_fUnk104 = a_fUnk; }
+inline void AGndMotorComponent::SetFaceVelocity(TINT a_iUnk) { m_bUnk130 = a_iUnk; }
 inline void AGndMotorComponent::Unk7F0BB174(TINT a_iUnk) { m_bUnk134 = a_iUnk; }
 inline TINT AGndMotorComponent::Unk7F0BB178() { return m_bUnk134; }
-inline TBOOL AGndMotorComponent::Unk38() { return m_bUnk138; }
-inline void AGndMotorComponent::Unk39(bool a_bUnk) { m_bUnk138 = !a_bUnk; }
-inline TBOOL AGndMotorComponent::Unk40() { return m_bUnk13C; }
-inline void AGndMotorComponent::Unk41(bool a_bUnk) { m_bUnk13C = !a_bUnk; }
+inline TBOOL AGndMotorComponent::IsGravityEnabled() { return m_bUnk138; }
+inline void AGndMotorComponent::SetGravityDisabled(bool a_bUnk) { m_bUnk138 = !a_bUnk; }
+inline TBOOL AGndMotorComponent::IsSlidingEnabled() { return m_bUnk13C; }
+inline void AGndMotorComponent::SetSlidingDisabled(bool a_bUnk) { m_bUnk13C = !a_bUnk; }
 inline void AGndMotorComponent::Unk7F0BAC48(bool a_bUnk) { m_bUnk140 = !a_bUnk; }
 inline TINT AGndMotorComponent::Unk7F0BAC54() { return m_bUnk140; }
 inline void AGndMotorComponent::Unk7F0BB160(TINT a_iUnk) { m_iUnk144 = a_iUnk; }
 inline TINT AGndMotorComponent::Unk7F0BAC64() { return m_iUnk144; }
 inline void AGndMotorComponent::Unk7F0BAC6C(TINT a_iUnk) { m_iUnk168 = a_iUnk; }
-inline void AGndMotorComponent::Unk13(TFLOAT a_fUnk) { m_fUnk60 = a_fUnk; }
-inline TFLOAT AGndMotorComponent::Unk21()
+inline void AGndMotorComponent::SetMaxSpeed(TFLOAT a_fUnk) { m_fUnk60 = a_fUnk; }
+inline TFLOAT AGndMotorComponent::GetFriction()
 {
-    if (Unk15())
+    if (IsOnGround())
         return m_fUnk68;
     return m_fUnk6C;
 }
-inline TFLOAT AGndMotorComponent::Unk22()
+inline TFLOAT AGndMotorComponent::GetTraction()
 {
-    if (Unk15())
+    if (IsOnGround())
         return m_fUnk74;
     return m_fUnk78;
 }
-inline void AGndMotorComponent::Unk25(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-inline void AGndMotorComponent::Unk17(TVector4 &a_rOut) { a_rOut = m_vVelocity; }
-inline void AGndMotorComponent::Unk18(const TVector4 &a_rVec) { m_vVelocity = a_rVec; }
-inline TVector4 &AGndMotorComponent::Unk24() { return m_vUnk20; }
-inline TFLOAT AGndMotorComponent::Unk11() { return m_vVelocity.MagnitudeXZ(); }
-inline const TVector4 &AGndMotorComponent::Unk23() { return m_vUnk50; }
-inline void AGndMotorComponent::Unk19(TFLOAT a_fUnk) { m_fUnk68 = a_fUnk; }
-inline void AGndMotorComponent::Unk20(TFLOAT a_fUnk) { m_fUnk74 = a_fUnk; }
+inline void AGndMotorComponent::SetFacing(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
+inline void AGndMotorComponent::GetVelocity(TVector4 &a_rOut) { a_rOut = m_vVelocity; }
+inline void AGndMotorComponent::SetVelocity(const TVector4 &a_rVec) { m_vVelocity = a_rVec; }
+inline TVector4 &AGndMotorComponent::GetFacing() { return m_vUnk20; }
+inline TFLOAT AGndMotorComponent::GetCurrentSpeed() { return m_vVelocity.MagnitudeXZ(); }
+inline const TVector4 &AGndMotorComponent::GetMoveDirection() { return m_vUnk50; }
+inline void AGndMotorComponent::SetGroundFriction(TFLOAT a_fUnk) { m_fUnk68 = a_fUnk; }
+inline void AGndMotorComponent::SetGroundTraction(TFLOAT a_fUnk) { m_fUnk74 = a_fUnk; }
 
 #endif

@@ -384,7 +384,7 @@ AVladBehaviour *AVlad::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -395,7 +395,7 @@ void AVlad::CreateSchedule()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AVladSchedule *pSchedule = (AVladSchedule *)AVladSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -710,7 +710,7 @@ TFLOAT AVlad::GetAttackDelay()
     return (fHigh - fLow) * (1.0f - (fCurrent - 0.1f) / fMax + 0.1f) + fLow;
 }
 
-TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL AVlad::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
         if (m_pShield410->IsUp() != 0)
@@ -718,7 +718,7 @@ TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     } else if (m_pShield410->IsUp() == 0) {
         m_pShield410->Raise();
     }
-    return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 void AVlad::SetFrozen(TINT a_iUnk)
@@ -732,7 +732,7 @@ void AVlad::SetFrozen(TINT a_iUnk)
     AEnemy::SetFrozen(a_iUnk);
 }
 
-inline TINT AVlad::Unk145() { return 0x11; }
+inline TINT AVlad::GetEnemyType() { return 0x11; }
 
 inline TINT AVlad::IsKnockedDown() { return (m_iUnk498 ^ 8) == 0; }
 

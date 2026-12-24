@@ -63,10 +63,10 @@ extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 // the classes' order).
 class TUnk7F095728 : public AEntityHashCallback {
 public:
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 };
 
-inline TBOOL TUnk7F095728::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F095728::Accept(ANTWorldEntity *a_pEntity)
 {
     if (a_pEntity->IsA(&AEnemy::ms_oClass)) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)a_pEntity - 0x10);
@@ -155,7 +155,7 @@ ADanny::ADanny()
     CreateAIComponents();
     ResetComponents();
     ADanny::SetHumanControlled(0);
-    m_oComponents.m_pMotor->Unk13(2.0f);
+    m_oComponents.m_pMotor->SetMaxSpeed(2.0f);
     {
         m_fUnk80 = 0.4f;
         TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
@@ -210,7 +210,7 @@ ADanny::~ADanny()
 void *ADanny::CreateBehaviour()
 {
     ADannyBehaviour *pBehaviour = (ADannyBehaviour *)ADannyBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
     ((TUnk7F074AC0 *)((TUINT8 *)this + 0x9C))->AddComponent(pBehaviour);
@@ -220,7 +220,7 @@ void *ADanny::CreateBehaviour()
 void ADanny::CreateSchedule()
 {
     APlayerSchedule *pSchedule = (APlayerSchedule *)APlayerSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
     ((TUnk7F074AC0 *)((TUINT8 *)this + 0x9C))->AddComponent(pSchedule);
@@ -374,7 +374,7 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             m_iUnk56C = 0;
             SetState(2, -1.0f);
             bHandled = TTRUE;
-            m_oComponents.m_pMotor->Unk13(GetRunSpeed());
+            m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
         } else if (pFrame->m_strName == s_strCanCombo2.m_oString) {
             m_iUnk31C = 0;
             m_iUnk56C = 0;
@@ -425,7 +425,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 } else {
                     const TFLOAT fMinSpeed = 0.1f;
-                    if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
+                    if (m_oComponents.m_pMotor->GetCurrentSpeed() > fMinSpeed)
                         m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                     else
                         m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -452,7 +452,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 } else {
                     const TFLOAT fMinSpeed = 0.1f;
-                    if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
+                    if (m_oComponents.m_pMotor->GetCurrentSpeed() > fMinSpeed)
                         m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                     else
                         m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -473,7 +473,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_pAnimD0->PlayAnimation(s_strThermosEnd.m_oString);
         bHandled = TTRUE;
     } else if (s_strThermosEnd.m_oString == pEntry->m_strName) {
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         bHandled = TTRUE;
         SetState(2, -1.0f);
     } else if (s_strJumpAttackApex.m_oString == pEntry->m_strName) {
@@ -498,12 +498,12 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_iUnk56C = 0;
         m_iUnk570 = 0;
         m_fUnk574 = 0.25f;
-        if (m_oComponents.m_pMotor->Unk11() > 0.0f)
+        if (m_oComponents.m_pMotor->GetCurrentSpeed() > 0.0f)
             SetState(1, -1.0f);
         else
             SetState(2, -1.0f);
         bHandled = TTRUE;
-        m_oComponents.m_pMotor->Unk13(GetRunSpeed());
+        m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
     } else if (s_strComboLeft.m_oString == pEntry->m_strName) {
         bHandled = TTRUE;
     } else if (s_strGhostWailAttackStart.m_oString == pEntry->m_strName) {
@@ -631,7 +631,7 @@ void ADanny::Attack(TINT a_iUnk)
         case 0:
             if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) == 2 && a_iUnk != 0) {
                 const TFLOAT fMinSpeed = 0.1f;
-                if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
+                if (m_oComponents.m_pMotor->GetCurrentSpeed() > fMinSpeed)
                     m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                 else
                     m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -732,7 +732,7 @@ void ADanny::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     TBOOL bHandled = TFALSE;
     if (m_pAnimD0->IsPlayingAnimation(s_strComboRight2O.m_oString)) {
         const TFLOAT fMinSpeed = 0.0f;
-        if (m_oComponents.m_pMotor->Unk11() > fMinSpeed) {
+        if (m_oComponents.m_pMotor->GetCurrentSpeed() > fMinSpeed) {
             if (!m_pAnimD0->IsPlayingAnimation(lbl_801971EC))
                 m_pAnimD0->PlayAnimation(lbl_801971EC);
         } else {
@@ -906,8 +906,8 @@ void ADanny::UpdateAttackButton(TINT a_iUnk)
                 m_pAnimD0->PlayAnimation(s_strGhostWailAttackStart.m_oString);
                 SetState(0x8A, -1.0f);
                 m_pUnk55C->SetWailState(1);
-                m_oComponents.m_pMotor->Unk37(1);
-                m_oComponents.m_pMotor->Unk43(0);
+                m_oComponents.m_pMotor->SetMovementLocked(1);
+                m_oComponents.m_pMotor->SetFaceVelocity(0);
             }
         } else if (a_iUnk == 1 && m_iUnk174 == 2) {
             StopGhostWail();
@@ -933,8 +933,8 @@ void ADanny::StopGhostWail()
             m_pAnimD0->StopAnimation(s_strGhostWailAttack.m_oString);
             m_pAnimD0->PlayAnimation(s_strGhostWailAttackEnd.m_oString);
             m_pUnk55C->CancelWail();
-            m_oComponents.m_pMotor->Unk37(0);
-            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->SetMovementLocked(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(1);
             SetState(2, -1.0f);
             m_iUnk31C = 0;
         } else {
@@ -942,8 +942,8 @@ void ADanny::StopGhostWail()
             if (GetState() == 0x8A)
                 SetState(2, -1.0f);
             m_pUnk55C->SetWailState(0);
-            m_oComponents.m_pMotor->Unk37(0);
-            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->SetMovementLocked(0);
+            m_oComponents.m_pMotor->SetFaceVelocity(1);
         }
         m_iUnk31C = 0;
     }
@@ -982,7 +982,7 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         m_pUnk20->m_iUnk38 = lbl_80197CF8;
         m_iUnk24 = lbl_80197CFC | 8;
         Unk7F07F5BC(0);
-        m_oComponents.m_pMotor->Unk13(GetRunSpeed());
+        m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
         FindComponent<APlayerInputComponent>()->SetUnk10(1);
         FindComponent<AGndMotorComponent>()->Unk7F0BAC48(0);
     }
@@ -992,14 +992,14 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         m_pUnk20->m_iUnk38 = 0x10;
         m_iUnk24 = 0x50;
         Unk7F07F5BC(1);
-        m_oComponents.m_pMotor->Unk13(lbl_801959F0);
+        m_oComponents.m_pMotor->SetMaxSpeed(lbl_801959F0);
         TVector4 vDirection = m_pUnk578->m_vTranslation - m_vTranslation;
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->StopImmediate();
         FindComponent<AGndMotorComponent>()->Unk7F0BAC48(1);
         TFLOAT fZero = 0.0f;
         m_oComponents.m_pMotor->SetStick(TVector2(fZero, fZero), fZero);
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         m_fUnk57C = fZero;
         m_iUnk580 = 0;
     }
@@ -1062,7 +1062,7 @@ void ADanny::Unk7F0A3D8C(TINT a_iUnk)
     if (a_iUnk == 0) {
         if ((TINT)Unk7F0803B8() == 1) {
             TVector4 vVelocity;
-            m_oComponents.m_pMotor->Unk17(vVelocity);
+            m_oComponents.m_pMotor->GetVelocity(vVelocity);
             if (vVelocity.y >= 0.001f) {
                 if (m_pUnk558->HasHoveredLongEnough() == 0)
                     m_pUnk558->SetHovering(1);
@@ -1087,7 +1087,7 @@ TINT ADanny::Unk7F07EB70(TINT a_iMode)
     }
 }
 
-TFLOAT ADanny::Unk158()
+TFLOAT ADanny::GetEffectHeight()
 {
     return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk178;
 }
@@ -1155,7 +1155,7 @@ void ADanny::UseSpecial(TINT a_iUnk)
     SetState(0x13, -1.0f);
 }
 
-TBOOL ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0 && m_pUnk44C != TNULL) {
         // Let go of the possessed entity: put Danny back beside it.
@@ -1175,10 +1175,10 @@ TBOOL ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         }
         FindComponent<APlayerInputComponent>()->m_pUnk18 = m_oComponents.m_pMotor;
         m_oComponents.m_pMotor->SetUnk10(1);
-        m_oComponents.m_pMotor->Unk37(0);
-        m_oComponents.m_pMotor->Unk39(0);
-        m_oComponents.m_pMotor->Unk41(0);
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
+        m_oComponents.m_pMotor->SetGravityDisabled(0);
+        m_oComponents.m_pMotor->SetSlidingDisabled(0);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         m_oComponents.GetBehaviour()->SetUnk10(1);
         ANTCharEntity::ResetComponents();
@@ -1197,7 +1197,7 @@ TBOOL ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_pUnk554->StopCharge();
     if (m_iUnk174 == 1)
         m_pUnk558->SetPhased(a_iUnk1 ^ 1);
-    return APlayerEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    return APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 TFLOAT ADanny::Unk7F07FA60()
@@ -1226,7 +1226,7 @@ TINT ADanny::TryPossess(void *a_pUnk)
     return iRet;
 }
 
-const TCHAR *ADanny::Unk195()
+const TCHAR *ADanny::GetCharacterName()
 {
     return "Danny";
 }

@@ -38,16 +38,16 @@ AProjectileCleft::~AProjectileCleft()
 
 extern const TFLOAT lbl_80198468;
 
-void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk44 -= a_fDeltaTime;
     if (m_fUnk44 <= 0.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
     TVector4 vStart = m_vUnk10;
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
     TVector4 vDelta = m_vUnk10;
     vDelta -= vStart;
     TFLOAT fMag = vDelta.Magnitude();
@@ -61,7 +61,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
             GetHitEntity(pHit)->HandleMessage(
                 m_pUnk40 != TNULL ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x15, &vHit);
         }
-        Unk06();
+        Finish();
         return;
     }
 
@@ -124,11 +124,11 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
         vDelta.Negate3(vDelta);
         TUnk7F1FBFBC::ms_pSingleton->SpawnFire(vHit, vNormal, vDelta);
     } else {
-        Unk06();
+        Finish();
     }
 }
 
-void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -155,12 +155,12 @@ void AProjectileCleft::SetUp(TFLOAT a_fUnk44, void *a_pUnk40)
     m_fUnk44 = a_fUnk44;
 }
 
-void AProjectileCleft::Unk06()
+void AProjectileCleft::Finish()
 {
     if (m_iUnk30 == 0)
         return;
 
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_pUnk40 = TNULL;
     if (m_pUnk64 != TNULL) {
         m_pUnk64->m_pUnkC->m_iUnk88 = 1;
@@ -168,9 +168,9 @@ void AProjectileCleft::Unk06()
     }
 }
 
-void AProjectileCleft::Unk07()
+void AProjectileCleft::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 TFLOAT AProjectileCleft::UnkStripped() { return -1.0f; }

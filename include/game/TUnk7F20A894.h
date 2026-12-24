@@ -14,7 +14,7 @@ public:
     virtual ~TUnk7F20A894();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();
-    virtual void Unk13();
+    virtual void OnColourAnimationEnd();
 
     void SetFadesRunning(TINT a_iRunning);
     void StartFades();

@@ -23,11 +23,11 @@ public:
     AProjectileFlare();
     virtual ~AProjectileFlare();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual TFLOAT Unk08();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight();
 
     void SpawnFallingFlares();
     void StopEffects();

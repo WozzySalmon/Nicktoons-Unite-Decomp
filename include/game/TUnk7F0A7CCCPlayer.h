@@ -15,7 +15,7 @@ class APlayerEntity;
 class TUnk7F0A7CCC : public AEntityHashCallback {
 public:
     TUnk7F0A7CCC(APlayerEntity *a_pPlayer) TSTRIPPED;
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A7CCC");
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A7CCC");
 
     APlayerEntity *m_pPlayer; // 0x4
 };

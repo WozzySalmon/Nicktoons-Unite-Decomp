@@ -93,21 +93,21 @@ public:
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual TFLOAT GetMarkerHeight(); // slot 69
 
-    virtual void Unk84(TINT a_iUnk); // slot 84
-    virtual TBOOL Unk85(); // slot 85, inline
-    virtual TBOOL Unk86(); // slot 86, inline
-    virtual void Unk87(); // slot 87
-    virtual TINT Unk88(); // slot 88 (TUnk7F0895D8 tests the result)
-    virtual TBOOL Unk89(TINT a_iAttack); // slot 89
+    virtual void SetHeldLook(TINT a_iUnk); // slot 84
+    virtual TBOOL CanBeThrown(); // slot 85, inline
+    virtual TBOOL IsHeld(); // slot 86, inline
+    virtual void OnReleased(); // slot 87
+    virtual TINT CanBePickedUp(); // slot 88 (TUnk7F0895D8 tests the result)
+    virtual TBOOL IsPickupHitAttack(TINT a_iAttack); // slot 89
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
     virtual void Unk92(TUnk7F16810C a_eUnk); // slot 92, inline
-    virtual TUnk7F1610D0 *Unk93(); // slot 93, inline: m_iUnk2D8
-    virtual TBOOL Unk94(TINT a_iUnk); // slot 94: sets m_iUnk2D8 if it's 0
+    virtual TUnk7F1610D0 *GetHitListener(); // slot 93, inline: m_iUnk2D8
+    virtual TBOOL SetHitListener(TINT a_iUnk); // slot 94: sets m_iUnk2D8 if it's 0
     virtual void Unk95(TUnk7F16810C a_eUnk); // slot 95, inline
     // Tells the entities in the splash radius (m_fUnk1B8) that it hit them.
-    virtual void Unk96(); // slot 96
-    virtual TINT Unk97(); // slot 97, inline
+    virtual void ApplySplashDamage(); // slot 96
+    virtual TINT GetSplashDamage(); // slot 97, inline
 
     void RespawnProp();
     void UpdatePhysics(TFLOAT a_fDeltaTime) __asm__("fn_7F164210");

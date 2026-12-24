@@ -81,7 +81,7 @@ TUnk7F1CBB30::~TUnk7F1CBB30()
 {
 }
 
-void TUnk7F1CBB30::Unk01()
+void TUnk7F1CBB30::Open()
 {
     TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
     TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
@@ -188,10 +188,10 @@ void TUnk7F1CBB30::Unk01()
     m_iUnk148 = m_pUnk12C->m_iValue;
     if (m_iUnk144 == 1)
         m_iUnk14C = m_pUnk130->m_iValue;
-    TUnk7F1CAEC0::Unk01();
+    TUnk7F1CAEC0::Open();
 }
 
-void TUnk7F1CBB30::Unk02()
+void TUnk7F1CBB30::Close()
 {
 }
 
@@ -232,7 +232,7 @@ TBOOL TUnk7F1CBB30::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
     return TFALSE;
 }
 
-void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1CBB30::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 4;
@@ -274,7 +274,7 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
         if (m_iUnk144 == 0) {
             ShowEntries(0);
             TUnk7F1CBA30 *pSave = new TUnk7F1CBA30(this);
-            pSave->Unk29();
+            pSave->SaveOptions();
             AGameStateController::ms_pSingleton->Unk7F011918(pSave);
             return;
         }
@@ -340,11 +340,11 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1CBB30::Unk09()
+void TUnk7F1CBB30::OnActivate()
 {
 }
 
-void TUnk7F1CBB30::Unk10()
+void TUnk7F1CBB30::OnDeactivate()
 {
 }
 

@@ -33,7 +33,7 @@ AProjectileCrockerSeekerMissile::AProjectileCrockerSeekerMissile()
 
 AProjectileCrockerSeekerMissile::~AProjectileCrockerSeekerMissile() {}
 
-void AProjectileCrockerSeekerMissile::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerSeekerMissile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_fUnk58 = 0.0f;
     m_fUnk5C = 0.0f;
@@ -64,7 +64,7 @@ void AProjectileCrockerSeekerMissile::Unk05(const TVector4 &a_rUnk10, const TVec
 // reference parameter leaves out the pointer cast's null test.
 static inline APlayerEntity &AsPlayer(TObject &a_rObject) { return static_cast<APlayerEntity &>(a_rObject); }
 
-void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
 {
     TVector4 oVector(m_pUnk54->m_vTranslation);
     TVector4 *pVector = m_pUnk54->GetHalfSize();
@@ -77,7 +77,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     UpdateHoming(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
 
     TVector4 oPrevious(m_vUnk10);
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     if (m_pUnk64) {
         m_pUnk64->m_vPosition = m_vUnk10;
@@ -104,17 +104,17 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
                     TVector4 oHit = oPrevious + oDirection * fDistance;
                     AsPlayer(*pRayHit->m_pUnk34).HandleMessage(static_cast<TObject *>(m_pUnk50), 0x5A, &oHit);
                 }
-                Unk06();
+                Finish();
             }
         }
     }
 
     m_fUnk58 += a_fDeltaTime;
     if (m_fUnk58 > g_pUnk80195B1C->m_pUnkC->m_fUnkE4)
-        Unk06();
+        Finish();
 }
 
-void AProjectileCrockerSeekerMissile::Unk06()
+void AProjectileCrockerSeekerMissile::Finish()
 {
     TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EF8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F00, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
@@ -131,12 +131,12 @@ void AProjectileCrockerSeekerMissile::Unk06()
         m_pUnk60->Kill();
         m_pUnk60 = TNULL;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileCrockerSeekerMissile::Unk07()
+void AProjectileCrockerSeekerMissile::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 TUnk7F1700B4::TUnk7F1700B4()

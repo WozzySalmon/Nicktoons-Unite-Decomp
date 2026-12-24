@@ -213,7 +213,7 @@ void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F1D41B4::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL TUnk7F1D41B4::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (m_iUnk7C != 0)
         return TTRUE;
@@ -296,7 +296,7 @@ TBOOL TUnk7F1D41B4::MoveSelection(TINT a_iDirection, TINT a_iList)
     return TFALSE;
 }
 
-TINT TUnk7F1D41B4::Unk13()
+TINT TUnk7F1D41B4::GetAnswer()
 {
     return m_iUnk78;
 }

@@ -37,12 +37,12 @@ public:
     // AWeapon::SetVisible overridden with an empty body.
     virtual void SetVisible(TBOOL a_bUnk);
 
-    virtual void *Unk60();
-    virtual void Unk64(void *a_pUnk);
-    virtual void Unk68(TINT a_iUnk);
-    virtual void *Unk6C();
-    virtual void Unk70();
-    virtual TVector4 Unk74();
+    virtual void *GetEntity();
+    virtual void AttachTo(void *a_pUnk);
+    virtual void SetFiring(TINT a_iUnk);
+    virtual void *GetWeaponModel();
+    virtual void UpdateAttachments();
+    virtual TVector4 GetMuzzlePosition();
 };
 
 void LoadPowerupData(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");

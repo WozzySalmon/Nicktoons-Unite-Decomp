@@ -82,8 +82,8 @@ typedef TStack<TUnk7F062758 *, 5> AAIProbeEntries;
 class AAIStepFilter : public TUnk7F1808E0Base {
 public:
     AAIStepFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
-    virtual void Unk6(const TPString8 &a_rName);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual void HitGroup(const TPString8 &a_rName);
 
     TPString8 *m_pGroup; // 0x4
 };
@@ -92,8 +92,8 @@ public:
 class AAIJumpFilter : public TUnk7F1808E0Base {
 public:
     AAIJumpFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
-    virtual void Unk6(const TPString8 &a_rName);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual void HitGroup(const TPString8 &a_rName);
 
     TPString8 *m_pGroup; // 0x4
 };
@@ -101,31 +101,31 @@ public:
 // ProbeGround's sweep: only ground polygons.
 class AAIGroundProbeFilter : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
 };
 
 // Their inline functions, in the order the original emits them.
-inline TBOOL AAIStepFilter::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AAIStepFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
 {
     return -a_rcNormal.y > g_fProbeGroundCos;
 }
 
-inline void AAIStepFilter::Unk6(const TPString8 &a_rName)
+inline void AAIStepFilter::HitGroup(const TPString8 &a_rName)
 {
     *m_pGroup = a_rName;
 }
 
-inline TBOOL AAIJumpFilter::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AAIJumpFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
 {
     return -a_rcNormal.y > 0.2f;
 }
 
-inline void AAIJumpFilter::Unk6(const TPString8 &a_rName)
+inline void AAIJumpFilter::HitGroup(const TPString8 &a_rName)
 {
     *m_pGroup = a_rName;
 }
 
-inline TBOOL AAIGroundProbeFilter::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
 {
     return a_rcNormal.y > -g_fProbeGroundCos;
 }
@@ -297,7 +297,7 @@ static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 
                         a_ruiFlags |= 8;
                     break;
                 }
-            } else if (!a_pFilter->Unk4((*pPolys->At(j))->m_vNormal)) {
+            } else if (!a_pFilter->PreFilterAABBPoly((*pPolys->At(j))->m_vNormal)) {
                 const TVector3 *apTriangle[3];
                 apTriangle[0] = &(*pPolys->At(j))->m_aVertices[0];
                 apTriangle[1] = &(*pPolys->At(j))->m_aVertices[1];
@@ -504,7 +504,7 @@ TSTRIPPED TFLOAT AAIMoveProbeStrippedJumpSweep(const TVector4 &a_rvOrigin, const
     return fDistance;
 }
 
-void AAIMoveProbe::Unk8()
+void AAIMoveProbe::ResetComponent()
 {
     m_pMotor = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AMotorComponent>();
 }

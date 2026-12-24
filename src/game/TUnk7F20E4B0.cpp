@@ -86,23 +86,23 @@ void TUnk7F20E4B0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_oText.T2GUITextBox::GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-void TUnk7F20E4B0::Unk11(TUINT32 a_uiColour)
+void TUnk7F20E4B0::SetBaseColour(TUINT32 a_uiColour)
 {
     m_oText.m_iUnk3C = a_uiColour;
-    TUnk7F20DA24::Unk11(a_uiColour);
+    TUnk7F20DA24::SetBaseColour(a_uiColour);
 }
 
-TUINT32 TUnk7F20E4B0::Unk12()
+TUINT32 TUnk7F20E4B0::GetBaseColour()
 {
     return m_oText.m_iUnk3C;
 }
 
-void TUnk7F20E4B0::Unk15(TFLOAT a_fAlpha)
+void TUnk7F20E4B0::SetAnimatedAlpha(TFLOAT a_fAlpha)
 {
     m_oText.SetAlpha(a_fAlpha);
 }
 
-TFLOAT TUnk7F20E4B0::Unk16()
+TFLOAT TUnk7F20E4B0::GetAnimatedAlpha()
 {
     return m_oText.GetAlpha();
 }

@@ -67,7 +67,7 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TBOOL IsOwner(const TInputInterface::InputEvent *a_pEvent);
     virtual TINT GetPlayerIndex() = 0;
-    virtual TINT Unk5() = 0;
+    virtual TINT CreateItems() = 0;
     virtual const TCHAR *GetPictureName() = 0;
     virtual const TWCHAR *GetTitle() = 0;
 

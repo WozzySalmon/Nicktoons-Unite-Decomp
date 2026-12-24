@@ -30,12 +30,12 @@ void TUnk7F037D6C::SetFramePicture(TINT a_iIndex, T2GUITextureSection *a_pEntry)
     m_ppFrames[a_iIndex] = a_pEntry;
 }
 
-void TUnk7F037D6C::Unk11()
+void TUnk7F037D6C::Highlight()
 {
     m_oPicture.SetColour(0xFFFF8080);
 }
 
-void TUnk7F037D6C::Unk12()
+void TUnk7F037D6C::Unhighlight()
 {
     m_oPicture.SetColour(0xFFFFFFFF);
 }
@@ -51,7 +51,7 @@ void TUnk7F037D6C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_oPicture.GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-void TUnk7F037D6C::Unk13(TFLOAT a_fDeltaTime)
+void TUnk7F037D6C::UpdateEntry(TFLOAT a_fDeltaTime)
 {
     m_fTimeLeft -= a_fDeltaTime;
     if (m_fTimeLeft <= 0.0f) {

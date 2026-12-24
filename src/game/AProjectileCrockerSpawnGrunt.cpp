@@ -28,7 +28,7 @@ AProjectileCrockerSpawnGrunt::~AProjectileCrockerSpawnGrunt()
 {
 }
 
-void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -65,7 +65,7 @@ static inline TINT GetGruntType(TUnk7F170758 *a_pOwner)
     return 1;
 }
 
-void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 {
     AAIJumpTrajectory *pPlanner = &m_oUnk50;
     pPlanner->Update(a_fDeltaTime);
@@ -75,7 +75,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
         TUnk80195AE0::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
                                                  TNULL, 1);
-        Unk06();
+        Finish();
     } else {
         TVector4 vDirection = vPredict - m_vUnk10;
         vDirection.Normalise();
@@ -94,7 +94,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
             TVector4 vHitPoint = m_vUnk10 + vDirection * fDistance;
             TVector4 vNormal = vDirection;
             vNormal.Negate3();
-            Unk06();
+            Finish();
         } else {
             m_pUnk90->SetPosition(m_vUnk10);
             m_pUnk94->SetPosition(m_vUnk10);
@@ -103,13 +103,13 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileCrockerSpawnGrunt::Unk04()
+void AProjectileCrockerSpawnGrunt::UpdateBillboards()
 {
     if (m_pUnk94)
         m_pUnk94->UpdateBillboard();
 }
 
-void AProjectileCrockerSpawnGrunt::Unk06()
+void AProjectileCrockerSpawnGrunt::Finish()
 {
     if (m_pUnk90) {
         AModelInstance *pOld = m_pUnk90.Get();
@@ -121,12 +121,12 @@ void AProjectileCrockerSpawnGrunt::Unk06()
         m_pUnk94 = TNULL;
         lbl_801958A0->DestroyInstance(pOld);
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileCrockerSpawnGrunt::Unk07()
+void AProjectileCrockerSpawnGrunt::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 void AProjectileCrockerSpawnGrunt::LaunchAt(const TVector4 &a_rUnk)

@@ -73,15 +73,15 @@ public:
     // it after its static initialiser.
     virtual ~SaveLoad() {}
 
-    virtual void Unk27() = 0;
-    virtual void Unk28() = 0;
-    virtual void Unk29() = 0;
-    virtual void Unk30() = 0;
-    virtual void Unk31() = 0;
+    virtual void CheckCardAtStart() = 0;
+    virtual void CheckCard() = 0;
+    virtual void SaveOptions() = 0;
+    virtual void LoadGame() = 0;
+    virtual void LoadForNewGame() = 0;
     virtual void Unk32() = 0;
-    virtual void Unk33() = 0;
+    virtual void SaveGame() = 0;
     virtual void Unk34() {}
-    virtual TINT Unk35() = 0;
+    virtual TINT GetResult() = 0;
 };
 
 inline SaveLoad::SaveLoad()

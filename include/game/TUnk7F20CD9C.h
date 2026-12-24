@@ -12,7 +12,7 @@ public:
     TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk) __asm__("fn_7F20CD9C");
     virtual ~TUnk7F20CD9C();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk13();
+    virtual void OnColourAnimationEnd();
 
     // Colours the first picture: the huddata weapon colour with the second
     // picture's alpha (a_iMode 1) or white with its own alpha.

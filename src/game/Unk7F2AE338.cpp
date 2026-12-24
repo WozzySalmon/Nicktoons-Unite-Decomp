@@ -34,7 +34,7 @@ void T2GUIPolygon::CreateBuffers(TINT a_iCount)
     m_pFloats58 = (TFLOAT *)new TVector2[a_iCount];
 }
 
-TBOOL T2GUIPolygon::Unk10(const TFLOAT *a_pfPoint)
+TBOOL T2GUIPolygon::IsPointInside(const TFLOAT *a_pfPoint)
 {
     return TFALSE;
 }
@@ -72,7 +72,7 @@ void T2GUIPolygon::Render()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
     pRenderer->SetMaterial(m_pUnk4C);
-    pRenderer->Unk11(m_iUnk3C);
+    pRenderer->SetColour(m_iUnk3C);
     pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iUnk50);
     T2GUIElement::Render();
 }

@@ -33,7 +33,7 @@ public:
     ACalamitous();
     virtual ~ACalamitous(); // slot 1: fn_7F1147F4
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F114EA0
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F119610
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20: fn_7F1180B4
@@ -49,7 +49,7 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F11561C
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
-    virtual TINT Unk145(); // slot 145: fn_7F11A6E0
+    virtual TINT GetEnemyType(); // slot 145: fn_7F11A6E0
     virtual TINT IsKnockedDown(); // slot 158: fn_7F11A71C
     virtual TFLOAT Unk7F0C3D00(); // slot 179: fn_7F11A714
 

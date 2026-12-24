@@ -26,10 +26,10 @@ public:
     // Hits what is in front during the slam or the first two combo hits.
     // (Not matched yet: the last call's f1 and r5 moves are swapped.)
     virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk) __asm__("fn_7F18DD4C"); // slot 6
-    virtual void Unk64(void *a_pUnk);                               // slot 14
+    virtual void AttachTo(void *a_pUnk);                               // slot 14
     // Takes the weapon out (1) or puts it away (0, hides the trails).
-    virtual void Unk68(TINT a_iUnk);                                // slot 15
-    virtual void *Unk6C();                                          // slot 16
+    virtual void SetFiring(TINT a_iUnk);                                // slot 15
+    virtual void *GetWeaponModel();                                          // slot 16
 
     // Shows trail a_iIndex (0-3) for a moment.
     void ShowTrail(TINT a_iIndex);
@@ -42,7 +42,7 @@ public:
     // (Not matched yet: the original's frame has one more vector slot.)
     void FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOut) __asm__("fn_7F18E808");
 
-    TINT m_bOut;                         // 0x10: Unk68's argument
+    TINT m_bOut;                         // 0x10: SetFiring's argument
     AAnimatableObject *m_pChin;          // 0x14: "timmychin"
     TUnk8019599CInner *m_pUnk18;         // 0x18: TUnk8019599C's 0x20
     TINT m_iFingerBone;                  // 0x1C: "c_chin_finger02"

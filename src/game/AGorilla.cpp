@@ -117,12 +117,12 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 0x6F:
         if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaSmash.m_oString) == TFALSE)
             m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
-        m_oComponents.m_pMotor->Unk37(1);
+        m_oComponents.m_pMotor->SetMovementLocked(1);
         break;
     case 0x70:
         if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaSmash.m_oString) == TFALSE)
             m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
-        m_oComponents.m_pMotor->Unk37(1);
+        m_oComponents.m_pMotor->SetMovementLocked(1);
         break;
     case 3:
         if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaRecoil.m_oString) == TFALSE) {
@@ -179,13 +179,13 @@ void AGorilla::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
     case 0x6F:
-        Unk146(s_strAGorillaSmash.m_oString);
+        PlayIfNotPlaying(s_strAGorillaSmash.m_oString);
         break;
     case 0x70:
-        Unk146(s_strAGorillaSmash.m_oString);
+        PlayIfNotPlaying(s_strAGorillaSmash.m_oString);
         break;
     case 3:
-        Unk146(s_strAGorillaRecoil.m_oString);
+        PlayIfNotPlaying(s_strAGorillaRecoil.m_oString);
         break;
     default:
         ANTCharEntity::PlayStateAnimation(a_iState);
@@ -197,7 +197,7 @@ void AGorilla::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strAGorillaSmash.m_oString) {
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         if (m_iUnk2B4 != 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGorillaRecoil.m_oString) {
@@ -251,7 +251,7 @@ TFLOAT AGorilla::Unk7F084634()
 void *AGorilla::CreateBehaviour()
 {
     AGorillaBehaviour *pBehaviour = (AGorillaBehaviour *)AGorillaBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
@@ -262,7 +262,7 @@ void *AGorilla::CreateBehaviour()
 void AGorilla::CreateSchedule()
 {
     AGorillaSchedule *pSchedule = (AGorillaSchedule *)AGorillaSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).

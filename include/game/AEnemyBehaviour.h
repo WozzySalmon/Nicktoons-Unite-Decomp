@@ -14,11 +14,11 @@ class AEnemy;
 // entities that aren't characters unless their flags have 0x10.
 class TUnk8005D1E8 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
+    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
     virtual ~TUnk8005D1E8() {}
 };
 
-inline TBOOL TUnk8005D1E8::Unk7(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk8005D1E8::HitIgnorableObject(ANTWorldEntity *a_pEntity)
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
@@ -63,7 +63,7 @@ public:
     ANTCharEntity *GetOwner() const TSTRIPPED;
     AEnemy *GetEnemy() const TSTRIPPED;
 
-    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     // Slot 11 records a task id in the history (m_aTasks).
     virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12

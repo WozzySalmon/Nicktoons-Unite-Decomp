@@ -189,7 +189,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
             vFacing.NormaliseXZ();
             if (TVector4::DistanceSqXZ(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vTarget) < 0.05f) {
-                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk25(vFacing);
+                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(vFacing);
                 OnTaskFinished(0x11, 0);
             } else if (!m_pUnk24->BuildPath(vTarget, TNULL, 0.1f, TNULL)) {
                 static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(1, -1.0f);
@@ -208,7 +208,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
         vFacing = vTarget - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
         vFacing.NormaliseXZ();
         m_pUnk24->FaceDirection(vFacing);
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk25(vFacing);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(vFacing);
         return TTRUE;
     }
     case 0x14:
@@ -304,7 +304,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
         break;
     case 0x17: {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk0C);
-        pPlayer->m_oComponents.m_pMotor->Unk26();
+        pPlayer->m_oComponents.m_pMotor->StopImmediate();
         if (!pPlayer->OnShieldButton(0, 0))
             return TFALSE;
         return TTRUE;
@@ -506,7 +506,7 @@ TBOOL APlayerSchedule::FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_p
     }
     for (TINT i = 0; i < oItems.Count(); i++) {
         ANTWorldEntity *pEntity = *oItems.Get(i);
-        pEntity->m_oComponents.m_pMotor->Unk17(vForward);
+        pEntity->m_oComponents.m_pMotor->GetVelocity(vForward);
         TFLOAT fDistance = 0.0f;
         TVector4 vPosition = pEntity->GetCentre();
         TVector4 vExtents = *pEntity->GetHalfSize();

@@ -21,11 +21,11 @@ public:
     AProjectileAirBlastGrenade();
     virtual ~AProjectileAirBlastGrenade();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk04();
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateBillboards();
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50);
     void UpdateFlight(TFLOAT a_fDeltaTime);

@@ -16,77 +16,77 @@ public:
     AStaticMotor();
     virtual ~AStaticMotor();
 
-    virtual TFLOAT Unk11();
-    virtual TFLOAT Unk12();
-    virtual void Unk13(TFLOAT a_fUnk);
-    virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk);
-    virtual TBOOL Unk15();
-    virtual TBOOL Unk16();
-    virtual void Unk17(TVector4 &a_rOut);
-    virtual void Unk18(const TVector4 &a_rVec);
-    virtual void Unk19(TFLOAT a_fUnk);
-    virtual void Unk20(TFLOAT a_fUnk);
-    virtual TFLOAT Unk21();
-    virtual TFLOAT Unk22();
-    virtual const TVector4 &Unk23();
-    virtual TVector4 &Unk24();
-    virtual void Unk25(const TVector4 &a_rVec);
-    virtual void Unk26();
-    virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
+    virtual TFLOAT GetCurrentSpeed();
+    virtual TFLOAT GetMaxSpeed();
+    virtual void SetMaxSpeed(TFLOAT a_fUnk);
+    virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk);
+    virtual TBOOL IsOnGround();
+    virtual TBOOL IsOnTerrain();
+    virtual void GetVelocity(TVector4 &a_rOut);
+    virtual void SetVelocity(const TVector4 &a_rVec);
+    virtual void SetGroundFriction(TFLOAT a_fUnk);
+    virtual void SetGroundTraction(TFLOAT a_fUnk);
+    virtual TFLOAT GetFriction();
+    virtual TFLOAT GetTraction();
+    virtual const TVector4 &GetMoveDirection();
+    virtual TVector4 &GetFacing();
+    virtual void SetFacing(const TVector4 &a_rVec);
+    virtual void StopImmediate();
+    virtual TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
     virtual void Jump(TINT a_iUnk);
     virtual void Unk47();
-    virtual TFLOAT Unk31();
+    virtual TFLOAT GetPushTime();
     virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
     virtual const TVector4 &Unk7F0BB168();
-    virtual TINT Unk36();
-    virtual void Unk37(TINT a_iUnk);
-    virtual void Unk42(TFLOAT a_fUnk);
-    virtual void Unk43(TINT a_iUnk);
-    virtual TBOOL Unk38();
-    virtual void Unk39(bool a_bUnk);
-    virtual TBOOL Unk40();
-    virtual void Unk41(bool a_bUnk);
-    virtual TVector4 Unk46();
+    virtual TINT IsMovementLocked();
+    virtual void SetMovementLocked(TINT a_iUnk);
+    virtual void SetGravityScale(TFLOAT a_fUnk);
+    virtual void SetFaceVelocity(TINT a_iUnk);
+    virtual TBOOL IsGravityEnabled();
+    virtual void SetGravityDisabled(bool a_bUnk);
+    virtual TBOOL IsSlidingEnabled();
+    virtual void SetSlidingDisabled(bool a_bUnk);
+    virtual TVector4 GetGroundNormal();
 
     TUINT8 m_aUnk18[0x8]; // 0x18
     TVector4 m_vUnk20;    // 0x20
 };
 
-inline TFLOAT AStaticMotor::Unk11() { return 0.0f; }
-inline TFLOAT AStaticMotor::Unk12() { return 0.0f; }
-inline void AStaticMotor::Unk13(TFLOAT a_fUnk) {}
-inline TINT AStaticMotor::Unk14(TFLOAT a_fUnk, void *a_pUnk) { return 0; }
-inline TBOOL AStaticMotor::Unk15() { return TFALSE; }
-inline TBOOL AStaticMotor::Unk16() { return TFALSE; }
-inline void AStaticMotor::Unk17(TVector4 &a_rOut) { a_rOut = TVector4::VEC_ZERO; }
-inline void AStaticMotor::Unk18(const TVector4 &a_rVec) {}
-inline void AStaticMotor::Unk19(TFLOAT a_fUnk) {}
-inline void AStaticMotor::Unk20(TFLOAT a_fUnk) {}
-inline TFLOAT AStaticMotor::Unk21() { return 0.0f; }
-inline TFLOAT AStaticMotor::Unk22() { return 0.0f; }
-inline const TVector4 &AStaticMotor::Unk23() { return TVector4::VEC_ZERO; }
-inline TVector4 &AStaticMotor::Unk24() { return m_vUnk20; }
-inline void AStaticMotor::Unk25(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-inline void AStaticMotor::Unk26() {}
-inline TINT AStaticMotor::Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) { return 0; }
+inline TFLOAT AStaticMotor::GetCurrentSpeed() { return 0.0f; }
+inline TFLOAT AStaticMotor::GetMaxSpeed() { return 0.0f; }
+inline void AStaticMotor::SetMaxSpeed(TFLOAT a_fUnk) {}
+inline TINT AStaticMotor::FindGroundContact(TFLOAT a_fUnk, void *a_pUnk) { return 0; }
+inline TBOOL AStaticMotor::IsOnGround() { return TFALSE; }
+inline TBOOL AStaticMotor::IsOnTerrain() { return TFALSE; }
+inline void AStaticMotor::GetVelocity(TVector4 &a_rOut) { a_rOut = TVector4::VEC_ZERO; }
+inline void AStaticMotor::SetVelocity(const TVector4 &a_rVec) {}
+inline void AStaticMotor::SetGroundFriction(TFLOAT a_fUnk) {}
+inline void AStaticMotor::SetGroundTraction(TFLOAT a_fUnk) {}
+inline TFLOAT AStaticMotor::GetFriction() { return 0.0f; }
+inline TFLOAT AStaticMotor::GetTraction() { return 0.0f; }
+inline const TVector4 &AStaticMotor::GetMoveDirection() { return TVector4::VEC_ZERO; }
+inline TVector4 &AStaticMotor::GetFacing() { return m_vUnk20; }
+inline void AStaticMotor::SetFacing(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
+inline void AStaticMotor::StopImmediate() {}
+inline TINT AStaticMotor::MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) { return 0; }
 inline void AStaticMotor::SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
 inline void AStaticMotor::Jump(TINT a_iUnk) {}
 inline void AStaticMotor::Unk47() {}
-inline TFLOAT AStaticMotor::Unk31() { return 0.0f; }
+inline TFLOAT AStaticMotor::GetPushTime() { return 0.0f; }
 inline void AStaticMotor::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
 inline const TVector4 &AStaticMotor::Unk7F0BB168() { return TVector4::VEC_ZERO; }
-inline TINT AStaticMotor::Unk36() { return 1; }
-inline void AStaticMotor::Unk37(TINT a_iUnk) {}
-inline void AStaticMotor::Unk42(TFLOAT a_fUnk) {}
-inline void AStaticMotor::Unk43(TINT a_iUnk) {}
-inline TBOOL AStaticMotor::Unk38() { return TFALSE; }
-inline void AStaticMotor::Unk39(bool a_bUnk) {}
-inline TBOOL AStaticMotor::Unk40() { return TFALSE; }
-inline void AStaticMotor::Unk41(bool a_bUnk) {}
+inline TINT AStaticMotor::IsMovementLocked() { return 1; }
+inline void AStaticMotor::SetMovementLocked(TINT a_iUnk) {}
+inline void AStaticMotor::SetGravityScale(TFLOAT a_fUnk) {}
+inline void AStaticMotor::SetFaceVelocity(TINT a_iUnk) {}
+inline TBOOL AStaticMotor::IsGravityEnabled() { return TFALSE; }
+inline void AStaticMotor::SetGravityDisabled(bool a_bUnk) {}
+inline TBOOL AStaticMotor::IsSlidingEnabled() { return TFALSE; }
+inline void AStaticMotor::SetSlidingDisabled(bool a_bUnk) {}
 // Returned through a reference: `return TVector4::VEC_NEGY` loads the first
 // word before taking the vector's address.
-inline TVector4 AStaticMotor::Unk46()
+inline TVector4 AStaticMotor::GetGroundNormal()
 {
     const TVector4 &rVec = TVector4::VEC_NEGY;
     return rVec;

@@ -30,9 +30,9 @@ AParticleEmitterMesh::AParticleEmitterMesh() {}
 
 AParticleEmitterMesh::~AParticleEmitterMesh() {}
 
-void AParticleEmitterMesh::Unk6(TFLOAT a_fDeltaTime) { AParticleEmitter::Unk6(a_fDeltaTime); }
+void AParticleEmitterMesh::Update(TFLOAT a_fDeltaTime) { AParticleEmitter::Update(a_fDeltaTime); }
 
-AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
+AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
 {
     if (CanEmit() == 0)
         return TNULL;
@@ -47,7 +47,7 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     TVector4 vPosition;
     AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
     if (pStrategy) {
-        pStrategy->Unk5(this, &vDirection, &vPosition);
+        pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
         m_pUnkC->m_pUnk0->GetPosition(vPosition);
         vDirection = m_pUnkC->m_vUnk90;
@@ -151,7 +151,7 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
 
 // Draws each live particle's mesh: the model's first level of detail, with
 // the particle's rotation and position on top of the world-view matrix.
-void AParticleEmitterMesh::Unk9()
+void AParticleEmitterMesh::Render()
 {
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TNodeList<AParticle>::Iterator it = TNULL;
@@ -189,7 +189,7 @@ void AParticleEmitterMesh::Unk9()
     pContext->m_fUnk3B0 = fAlpha;
 }
 
-TINT AParticleEmitterMesh::Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
+TINT AParticleEmitterMesh::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
                                  TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk)
 {
     return 0;

@@ -103,7 +103,7 @@ AWalker::AWalker()
         m_iUnk180 = pChar->m_iUnk17C;
         pChar->m_iUnk164 = 5;
     }
-    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     ANTCharEntity *pChar = this;
     m_oUnk84.Set(2, TFALSE);
     {
@@ -192,7 +192,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     } else if (GetState() == 0x54) {
         TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
     } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
         TurnTowardsSelectedEnemy();
     }
@@ -273,7 +273,7 @@ void AWalker::SetPhase(TINT a_iState)
         TVector4 vDirection = m_pUnk16C->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         SetFacingDirection(vDirection);
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
     }
     case 5: {
@@ -286,7 +286,7 @@ void AWalker::SetPhase(TINT a_iState)
         PickFarthestPoint();
         TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
     }
     case 6:
@@ -342,7 +342,7 @@ AWalkerBehaviour *AWalker::CreateBehaviour()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AWalkerBehaviour *pBehaviour = (AWalkerBehaviour *)AWalkerBehaviour::ms_oClass.CreateObject();
 
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&pChar->m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -354,7 +354,7 @@ void AWalker::CreateSchedule()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AWalkerSchedule *pSchedule = (AWalkerSchedule *)AWalkerSchedule::ms_oClass.CreateObject();
 
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&pChar->m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -509,7 +509,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
             m_pAnimD0->PlayAnimation(lbl_801972D8);
         TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
     }
     case 0x56: {
@@ -673,7 +673,7 @@ void AWalker::SummonMinions()
 {
     TINT iBest = 0;
     TVector4 vTarget;
-    for (TINT i = ((AWalkerBehaviour *)m_oComponents.m_pBehaviour)->Unk67(); i < 4; i++) {
+    for (TINT i = ((AWalkerBehaviour *)m_oComponents.m_pBehaviour)->CountGhostGuards(); i < 4; i++) {
         TFLOAT fBest = 0.0f;
         for (TINT j = 0; j < 4; j++) {
             TFLOAT fScore = Unk7F0C3818(TVector4(m_aTargetsA98[j]->m_vTranslation), 5.0f);

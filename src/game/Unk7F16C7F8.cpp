@@ -56,7 +56,7 @@ TUnk80195C20::~TUnk80195C20()
     while (it != itEnd) {
         pProjectile = it;
         ++it;
-        pProjectile->Unk06();
+        pProjectile->Finish();
     }
     while (!m_oFinished.IsEmpty()) {
         pProjectile = m_oFinished.Back();
@@ -215,7 +215,7 @@ void TUnk80195C20::Update(TFLOAT a_fDeltaTime)
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
     for (; it != itEnd; ++it) {
         if (it->m_iUnk30) {
-            it->Unk03(a_fDeltaTime);
+            it->Update(a_fDeltaTime);
             it->UpdateLifeTime(a_fDeltaTime);
         }
     }
@@ -227,7 +227,7 @@ void TUnk80195C20::UpdateBillboards()
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
     for (; it != itEnd; ++it) {
         if (it->m_iUnk30)
-            it->Unk04();
+            it->UpdateBillboards();
     }
 }
 
@@ -238,7 +238,7 @@ TUnk7F16D7CC *TUnk80195C20::Fire(TINT a_iType, const TVector4 &a_rPos, const TVe
     if (!pList->IsEmpty()) {
         pProjectile = pList->PopBack();
         m_oActive.PushBack(pProjectile);
-        pProjectile->Unk05(a_rPos, a_rDirection);
+        pProjectile->FireFrom(a_rPos, a_rDirection);
     }
     // The callers' view of the projectile's subclasses' fields.
     return (TUnk7F16D7CC *)pProjectile;

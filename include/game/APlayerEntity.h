@@ -62,7 +62,7 @@ public:
     virtual TFLOAT Unk7F0804EC(); // slot 125
     virtual void *CreateMotor(); // slot 135
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
@@ -177,7 +177,7 @@ public:
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual void Unk7F0A3CFC(); // slot 156
     virtual void Unk7F0A3D8C(TINT a_iUnk); // slot 157
-    virtual TFLOAT Unk158() = 0; // slot 158: pure, returns a float (AJimmy's fn_7F0997C4 loads f1)
+    virtual TFLOAT GetEffectHeight() = 0; // slot 158: pure, returns a float (AJimmy's fn_7F0997C4 loads f1)
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
     virtual void DropBomb(); // slot 161
@@ -217,7 +217,7 @@ public:
     virtual TBOOL CanUseSpecial(); // slot 192
     virtual void UseSpecial(TINT); // slot 193
     virtual AWeapon *GetCurrentWeapon(); // slot 194: returns m_pUnk444
-    virtual const TCHAR *Unk195() = 0; // slot 195: pure; returns the character's name ("Bob")
+    virtual const TCHAR *GetCharacterName() = 0; // slot 195: pure; returns the character's name ("Bob")
     virtual TINT GetNumIdleAnimations(); // slot 196
     virtual TINT PlayIdleAnimation(TINT); // slot 197
     virtual TINT Unk7F0A772C(); // slot 198 (returns an int)

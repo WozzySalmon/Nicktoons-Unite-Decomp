@@ -21,10 +21,10 @@ public:
     AProjectileDebris();
     virtual ~AProjectileDebris();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     void SetModel(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir);
     void SetMaterial(TINT a_iMaterial, TVector4 a_vScale);

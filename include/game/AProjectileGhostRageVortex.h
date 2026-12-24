@@ -18,12 +18,12 @@ public:
     AProjectileGhostRageVortex();
     virtual ~AProjectileGhostRageVortex();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual void StartRage(ANTWorldEntity *a_pEntity, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
 
-    void Unk11(TINT a_iState);
+    void SetStage(TINT a_iState);
 
     TRef<AModelInstance> m_aRefUnk40[2]; // 0x40: the two blower models
     AParticleEmitter *m_pUnk48;        // 0x48: the particle effect

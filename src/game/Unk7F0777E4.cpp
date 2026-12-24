@@ -134,14 +134,14 @@ public:
 class TUnk800543D8 : public TUnk7F1808E0Base {
 public:
     virtual ~TUnk800543D8() {}
-    virtual void Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
-    virtual TBOOL Unk5(ACollisionObject *a_pHit)
+    virtual void HitGroup(const TPString8 &a_rName) { m_strGroup = a_rName; }
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit)
     {
         if (m_pHits)
             m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());
         return TFALSE;
     }
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
         return -a_rcNormal.y < g_fUnk801981D0;
     }
@@ -154,7 +154,7 @@ public:
 class TUnk80054388 : public TUnk7F1808E0Base {
 public:
     virtual ~TUnk80054388() {}
-    virtual TBOOL Unk5(ACollisionObject *a_pHit)
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit)
     {
         if (m_pHits)
             m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());
@@ -262,14 +262,14 @@ inline void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TV
 class TUnk80054338 : public TUnk7F1808E0Base {
 public:
     virtual ~TUnk80054338() {}
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
         if (m_oNormals.GetCount() < m_oNormals.GetCapacity())
             m_oNormals.Add(a_rcNormal);
         return TFALSE;
     }
-    virtual void Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
-    virtual TBOOL Unk5(ACollisionObject *a_pHit)
+    virtual void HitGroup(const TPString8 &a_rName) { m_strGroup = a_rName; }
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit)
     {
         if (m_pHits)
             m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());

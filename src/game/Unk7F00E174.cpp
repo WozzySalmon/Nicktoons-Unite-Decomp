@@ -37,7 +37,7 @@ TUnk7F00E174::~TUnk7F00E174()
     }
 }
 
-void TUnk7F00E174::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00E174::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk08 == 0)
         SwitchTo(new TUnk7F00A9AC(m_pState));

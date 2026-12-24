@@ -30,7 +30,7 @@ public:
     // Clears every bit: the same loop as the constructor (OpenToshi's
     // T2_FOREACH_ARRAY). Where it is inlined decides the shape: in a
     // constructor body after the member initialisers (AProjectileDoodleBob,
-    // AAIBehaviour::Unk8) it counts the index down with `subic.`, loading the
+    // AAIBehaviour::ResetComponent) it counts the index down with `subic.`, loading the
     // stored 0 before the count; elsewhere (AEnemy's constructor) loop.c
     // turns it into a pointer compare.
     void Clear()

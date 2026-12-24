@@ -24,10 +24,10 @@ public:
     AProjectileVladFastAttackMissile();
     virtual ~AProjectileVladFastAttackMissile();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk07();
-    virtual TFLOAT Unk08();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight();
 
     void SetUp(TINT a_iUnk44, TINT a_iUnk144);
     void UpdateExplosion(TFLOAT a_fDeltaTime);

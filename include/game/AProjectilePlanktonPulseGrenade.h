@@ -23,12 +23,12 @@ public:
     AProjectilePlanktonPulseGrenade();
     virtual ~AProjectilePlanktonPulseGrenade();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk04();
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual TFLOAT Unk08();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateBillboards();
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual TFLOAT GetShadowHeight();
 
     void Launch(const TVector4 &a_rUnk20);
     void CreateAnimations();
@@ -51,6 +51,6 @@ public:
     TUINT8 m_aUnk74[0xC];       // 0x74..0x7F
 };
 
-inline TFLOAT AProjectilePlanktonPulseGrenade::Unk08() { return m_fUnk58; }
+inline TFLOAT AProjectilePlanktonPulseGrenade::GetShadowHeight() { return m_fUnk58; }
 
 #endif

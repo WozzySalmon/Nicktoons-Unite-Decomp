@@ -27,10 +27,10 @@ public:
     AProjectileCrockerPowerDrain();
     virtual ~AProjectileCrockerPowerDrain();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     // Stand-in for the unreferenced -1.0f after the last function's
     // constants: the function that used it was removed by the linker.

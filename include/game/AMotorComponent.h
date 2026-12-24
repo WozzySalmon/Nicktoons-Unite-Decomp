@@ -20,47 +20,47 @@ public:
     AMotorComponent();
     virtual ~AMotorComponent();
 
-    virtual TFLOAT Unk11() = 0;
-    virtual TFLOAT Unk12() = 0;
-    virtual void Unk13(TFLOAT a_fUnk) = 0;
-    virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk) = 0;
+    virtual TFLOAT GetCurrentSpeed() = 0;
+    virtual TFLOAT GetMaxSpeed() = 0;
+    virtual void SetMaxSpeed(TFLOAT a_fUnk) = 0;
+    virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk) = 0;
     // fn_7F0BAB28 reads no floating-point argument (only the word at 0x80
     // and the two floats at 0x84/0x88), and main's calls pass none: this
     // slot takes no argument.
-    virtual TBOOL Unk15() = 0;
-    virtual TBOOL Unk16() = 0;
-    virtual void Unk17(TVector4 &a_rOut) = 0;
-    virtual void Unk18(const TVector4 &a_rVec) = 0;
-    virtual void Unk19(TFLOAT a_fUnk) = 0;
-    virtual void Unk20(TFLOAT a_fUnk) = 0;
-    virtual TFLOAT Unk21() = 0;
-    virtual TFLOAT Unk22() = 0;
-    virtual const TVector4 &Unk23() = 0;
-    virtual TVector4 &Unk24() = 0;
-    virtual void Unk25(const TVector4 &a_rVec) = 0;
-    virtual void Unk26() = 0;
+    virtual TBOOL IsOnGround() = 0;
+    virtual TBOOL IsOnTerrain() = 0;
+    virtual void GetVelocity(TVector4 &a_rOut) = 0;
+    virtual void SetVelocity(const TVector4 &a_rVec) = 0;
+    virtual void SetGroundFriction(TFLOAT a_fUnk) = 0;
+    virtual void SetGroundTraction(TFLOAT a_fUnk) = 0;
+    virtual TFLOAT GetFriction() = 0;
+    virtual TFLOAT GetTraction() = 0;
+    virtual const TVector4 &GetMoveDirection() = 0;
+    virtual TVector4 &GetFacing() = 0;
+    virtual void SetFacing(const TVector4 &a_rVec) = 0;
+    virtual void StopImmediate() = 0;
     // AGndMotorComponent's reads only the second and third arguments.
-    virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) = 0;
+    virtual TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) = 0;
     // Every caller passes its delta time in f1 (ADanny passes 0.0f, AGhostPirate 0.7f).
     virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
     virtual void Jump(TINT a_iUnk);
     virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-    virtual TFLOAT Unk31() = 0;
+    virtual TFLOAT GetPushTime() = 0;
     virtual TINT CanJump();
     virtual void Unk7F0BB160(TINT a_iUnk);
     virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
     virtual const TVector4 &Unk7F0BB168();
-    virtual TINT Unk36() = 0;
-    virtual void Unk37(TINT a_iUnk) = 0;
-    virtual TBOOL Unk38() = 0;
-    virtual void Unk39(bool a_bUnk) = 0;
-    virtual TBOOL Unk40() = 0;
-    virtual void Unk41(bool a_bUnk) = 0;
-    virtual void Unk42(TFLOAT a_fUnk) = 0;
-    virtual void Unk43(TINT a_iUnk) = 0;
+    virtual TINT IsMovementLocked() = 0;
+    virtual void SetMovementLocked(TINT a_iUnk) = 0;
+    virtual TBOOL IsGravityEnabled() = 0;
+    virtual void SetGravityDisabled(bool a_bUnk) = 0;
+    virtual TBOOL IsSlidingEnabled() = 0;
+    virtual void SetSlidingDisabled(bool a_bUnk) = 0;
+    virtual void SetGravityScale(TFLOAT a_fUnk) = 0;
+    virtual void SetFaceVelocity(TINT a_iUnk) = 0;
     virtual void Unk7F0BB174(TINT a_iUnk);
     virtual TINT Unk7F0BB178();
-    virtual TVector4 Unk46() = 0;
+    virtual TVector4 GetGroundNormal() = 0;
 };
 
 // Inline, emitted after AMotorComponent.cpp's static initialiser.

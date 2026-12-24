@@ -28,13 +28,13 @@ AProjectileWaterSpray::AProjectileWaterSpray()
 
 AProjectileWaterSpray::~AProjectileWaterSpray() {}
 
-void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
 {
     m_vUnk20.y += a_fDeltaTime * 3.92f;
     TVector4 vStart = m_vUnk10;
     TVector4 vDir = m_vUnk20;
     vDir.Normalise();
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     m_pUnk60->m_vUnk10 = m_vUnk10;
     TVector4 vNormal = m_vUnk20;
@@ -88,14 +88,14 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
             ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x22, &vHit);
         }
-        Unk06();
+        Finish();
         // The jump this return makes is where the loop pass moves the
         // found-a-surface block to (the original has it at the end).
         return;
     }
 }
 
-void AProjectileWaterSpray::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileWaterSpray::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -103,20 +103,20 @@ void AProjectileWaterSpray::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
     ResetLifeTime();
 }
 
-void AProjectileWaterSpray::Unk06()
+void AProjectileWaterSpray::Finish()
 {
     if (m_iUnk30 == 0)
         return;
 
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_pUnk60->Reset();
     m_pUnk60 = TNULL;
     m_pUnk40 = TNULL;
 }
 
-void AProjectileWaterSpray::Unk07()
+void AProjectileWaterSpray::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
@@ -131,7 +131,7 @@ void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
 }
 
 
-inline TBOOL TUnk8008C780Obj::Unk5(ACollisionObject *a_pHit)
+inline TBOOL TUnk8008C780Obj::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsA(&APropTrigger::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pUnk34;

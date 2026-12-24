@@ -58,7 +58,7 @@ void ADPL1RatCatchingState::OnInsertion()
     AMiniGameState::OnInsertion();
 }
 
-TBOOL ADPL1RatCatchingState::Unk27(TFLOAT a_fDeltaTime)
+TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     switch (m_iState5C) {
     case 0:

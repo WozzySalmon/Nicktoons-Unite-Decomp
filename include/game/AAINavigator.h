@@ -24,8 +24,8 @@ public:
 
     AAINavigator();
     virtual ~AAINavigator();
-    virtual void Unk8(); // ResetComponent
-    virtual void Unk9(TFLOAT a_fDeltaTime); // Tick
+    virtual void ResetComponent(); // ResetComponent
+    virtual void Tick(TFLOAT a_fDeltaTime); // Tick
 
     void Unk7F1BCC74();
     void Unk7F1BCC78();

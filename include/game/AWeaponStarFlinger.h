@@ -22,11 +22,11 @@ public:
     virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk); // slot 6
     virtual void StopCharge();                                  // slot 10
     virtual void SetVisible(TBOOL a_bUnk);                      // slot 11
-    virtual void Unk64(void *a_pUnk);                            // slot 14
-    virtual void Unk68(TINT a_iUnk);                             // slot 15
-    virtual void *Unk6C();                                       // slot 16
-    virtual void Unk70();                                        // slot 17
-    virtual TVector4 Unk74();                                    // slot 18
+    virtual void AttachTo(void *a_pUnk);                            // slot 14
+    virtual void SetFiring(TINT a_iUnk);                             // slot 15
+    virtual void *GetWeaponModel();                                       // slot 16
+    virtual void UpdateAttachments();                                        // slot 17
+    virtual TVector4 GetMuzzlePosition();                                    // slot 18
     virtual void StartCharge();                                  // slot 19
 
     void DestroyModels();
@@ -36,7 +36,7 @@ public:
     void SetFlingerState(TINT a_iState);
 
     TINT m_iState;                // 0x10
-    AAnimatableObject *m_pUnk14;  // 0x14: the holder passed to Unk64
+    AAnimatableObject *m_pUnk14;  // 0x14: the holder passed to AttachTo
     AAnimatableObject *m_pUnk18;  // 0x18
     AAnimatableObject *m_pUnk1C;  // 0x1C
     TINT m_iUnk20;                // 0x20

@@ -91,11 +91,11 @@ void AEnemySchedule::SetKnockbackInterrupts(const void *a_pUnk)
         AppendCustomInterruptToSchedule(i, (const TINT *)a_pUnk, 1);
 }
 
-void AEnemySchedule::Unk8()
+void AEnemySchedule::ResetComponent()
 {
     if (m_iUnk1C != 0)
         OnTaskFailed(m_pUnk18->GetCurrentTask());
-    AAISchedule::Unk8();
+    AAISchedule::ResetComponent();
 }
 
 AEnemy *AEnemySchedule::GetEnemy() const
@@ -510,20 +510,20 @@ TBOOL AEnemySchedule::IsKnockbackDone(TFLOAT a_fDeltaTime)
         bDone = TFALSE;
         TFLOAT fTime = m_pUnk18->m_fUnkC;
         if (fTime >= Unk7F0C763C())
-            bDone = OwnerMotor(this)->Unk15() == TTRUE;
+            bDone = OwnerMotor(this)->IsOnGround() == TTRUE;
         return bDone;
     }
     case 0xA:
     case 0xB:
         bDone = TFALSE;
         if (GetEnemy()->Unk7F0BE44C() == 0)
-            bDone = OwnerMotor(this)->Unk15() == TTRUE;
+            bDone = OwnerMotor(this)->IsOnGround() == TTRUE;
         return bDone;
     case 0xC:
     case 0xD:
     case 0xE:
-        if (GetEnemy()->Unk7F0BE44C() == 0 && OwnerMotor(this)->Unk15() == TTRUE) {
-            OwnerMotor(this)->Unk39(TTRUE);
+        if (GetEnemy()->Unk7F0BE44C() == 0 && OwnerMotor(this)->IsOnGround() == TTRUE) {
+            OwnerMotor(this)->SetGravityDisabled(TTRUE);
             OwnerMotor(this)->Unk7F0BB174(1);
             return TTRUE;
         }

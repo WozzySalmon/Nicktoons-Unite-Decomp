@@ -30,7 +30,7 @@ public:
     TBOOL StartKnockbackTask();
     TBOOL IsKnockbackDone(TFLOAT a_fDeltaTime);
 
-    virtual void Unk8(); // slot 8
+    virtual void ResetComponent(); // slot 8
     // fn_7F0E2468 uses this slot's id and returns the schedule-table record.
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12

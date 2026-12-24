@@ -65,7 +65,7 @@ TDEFINE_CLASS_NORUNTIME(AEnemy, ANTCharEntity, 0x10000, 1);
 class TUnk7F0C09E0 : public AEntityHashCallback {
 public:
     TUnk7F0C09E0(AEnemy *a_pEnemy, AAIBehaviour *a_pBehaviour) : m_pEnemy(a_pEnemy), m_pBehaviour(a_pBehaviour) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     AEnemy *m_pEnemy;           // 0x4
     AAIBehaviour *m_pBehaviour; // 0x8
@@ -149,7 +149,7 @@ void AEnemy::Reset(TINT a_iUnk)
         SetEnemyOpacity(1.0f);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
-        m_oComponents.m_pMotor->Unk25(pChar->GetFacing());
+        m_oComponents.m_pMotor->SetFacing(pChar->GetFacing());
         pChar->ResetComponents();
         FindComponent<AAISchedule>()->StartSchedule(0x13);
         return;
@@ -230,7 +230,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
         } else if (m_fUnk3AC > 0.0f) {
             m_fUnk3AC -= a_fDeltaTime;
             SetPosition(m_pUnk3B8->m_vTranslation);
-        } else if (!m_pUnk3B8->Unk86() && !m_pUnk3B8->Unk89()) {
+        } else if (!m_pUnk3B8->IsHeld() && !m_pUnk3B8->Unk89()) {
             ReleaseFromPoofer();
         }
     }
@@ -759,7 +759,7 @@ TINT AEnemy::Unk7F08470C()
 {
     TBOOL bResult = TFALSE;
     if (!IsDead() && m_pUnk3B8 == TNULL && GetUnk2B4() == 0 &&
-        (m_oComponents.m_pMotor->Unk15() || m_oComponents.m_pMotor->m_iUnk80 == 2))
+        (m_oComponents.m_pMotor->IsOnGround() || m_oComponents.m_pMotor->m_iUnk80 == 2))
         bResult = TTRUE;
     return bResult;
 }
@@ -915,20 +915,20 @@ void AEnemy::SetState(TINT a_iState, TFLOAT a_fTime)
     ANTCharEntity::SetState(a_iState, a_fTime);
     switch (a_iState) {
     case 0xB: {
-        const TVector4 &rcDir = m_oComponents.m_pMotor->Unk24();
+        const TVector4 &rcDir = m_oComponents.m_pMotor->GetFacing();
         TFLOAT fSide = m_vUnk3C0.DotProduct3(rcDir);
         m_pUnk3F4->Start(2, fSide >= 0.0f);
         break;
     }
     case 0x81: {
-        const TVector4 &rcDir = m_oComponents.m_pMotor->Unk24();
+        const TVector4 &rcDir = m_oComponents.m_pMotor->GetFacing();
         TFLOAT fSide = m_vUnk3C0.DotProduct3(rcDir);
         m_pUnk3F4->Start(1, fSide >= 0.0f);
         break;
     }
     case 0xC:
     case 0xD: {
-        const TVector4 &rcDir = m_oComponents.m_pMotor->Unk24();
+        const TVector4 &rcDir = m_oComponents.m_pMotor->GetFacing();
         TBOOL bSide = m_vUnk3C0.DotProduct3(rcDir) >= 0.0f;
         TINT iKind = -1;
         switch (m_iUnk280) {
@@ -1053,7 +1053,7 @@ inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
 }
 
 // The sweep's filter, emitted after the inline functions of AEnemy.
-inline TBOOL TUnk7F0C09E0::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F0C09E0::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
     if (m_pBehaviour->IsTargetValid((ANTCharEntity *)a_pEntity) ||

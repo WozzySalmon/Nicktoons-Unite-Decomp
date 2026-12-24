@@ -31,7 +31,7 @@ public:
     ATimmy();
     virtual ~ATimmy(); // slot 1
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
@@ -52,7 +52,7 @@ public:
     virtual void SetHumanControlled(TINT a_iUnk = 0); // slot 145
     virtual void UpdateAttackButton(TINT a_iUnk = 0); // slot 149
     virtual TBOOL Unk7F0A3BDC(); // slot 155
-    virtual TFLOAT Unk158(); // slot 158
+    virtual TFLOAT GetEffectHeight(); // slot 158
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
     virtual void Attack(TINT a_iUnk); // slot 162
@@ -66,7 +66,7 @@ public:
     virtual TBOOL CanUseSpecial(); // slot 192
     virtual void UseSpecial(TINT a_iUnk); // slot 193
     virtual AWeapon * GetCurrentWeapon(); // slot 194
-    virtual const TCHAR *Unk195(); // slot 195
+    virtual const TCHAR *GetCharacterName(); // slot 195
     virtual TINT GetNumIdleAnimations(); // slot 196
     virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
 

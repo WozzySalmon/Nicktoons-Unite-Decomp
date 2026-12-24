@@ -13,7 +13,7 @@ public:
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual TBOOL Unk10(const TFLOAT *a_pfPoint);
+    virtual TBOOL IsPointInside(const TFLOAT *a_pfPoint);
     // Allocates a_iCount positions and a_iCount texture coordinates.
     void CreateBuffers(TINT a_iCount);
     void CreateMetalBackground();

@@ -28,12 +28,12 @@ ANTGameState::~ANTGameState()
 {
 }
 
-TBOOL ANTGameState::Unk7(void *a_pUnk)
+TBOOL ANTGameState::OnDeviceRemoved(void *a_pUnk)
 {
-    return AGameState::Unk7(a_pUnk);
+    return AGameState::OnDeviceRemoved(a_pUnk);
 }
 
-TBOOL ANTGameState::Unk8(void *a_pInputEvent)
+TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
 {
     if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {
         TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->GetCommandFor(static_cast<TInputDevice *>(a_pInputEvent));
@@ -50,10 +50,10 @@ TBOOL ANTGameState::Unk8(void *a_pInputEvent)
         }
     }
 
-    return AGameState::Unk8(a_pInputEvent);
+    return AGameState::OnDeviceInserted(a_pInputEvent);
 }
 
-TBOOL ANTGameState::Unk26(TObject *a_pObject)
+TBOOL ANTGameState::IsNotGameState(TObject *a_pObject)
 {
     // A local: the original sets the class up before the GetClass call,
     // in a saved register.

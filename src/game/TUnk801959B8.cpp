@@ -198,7 +198,7 @@ void TUnk801959B8::StartFadeOut(TINT a_iValue)
     m_iUnk5C = a_iValue;
     m_fUnk60 = TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk00;
     if (m_pUnk24)
-        m_pUnk24->Unk14(a_iValue, 0, 1);
+        m_pUnk24->SetAlphaAnimation(a_iValue, 0, 1);
 }
 
 void TUnk801959B8::UpdateFadeOut(TFLOAT a_fDeltaTime)

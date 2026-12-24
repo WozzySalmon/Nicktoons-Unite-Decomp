@@ -55,7 +55,7 @@ void AAINavigator::OnReachedGoal()
         m_eResult = RESULT_Reached;
         m_eState = STATE_Finished;
         m_fUnk08 = lbl_80197D78;
-        m_pMotor->Unk26();
+        m_pMotor->StopImmediate();
         m_pCurrentWaypoint = TNULL;
         m_uiFlags &= ~1;
         m_pCurrentLink = TNULL;
@@ -74,7 +74,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
         m_fSteerEndTime = fNow + static_cast<ANTCharEntity *>(m_pUnk0C)->Unk7F0803C0();
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->Unk8();
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->ResetComponent();
     } else if (m_fSteerEndTime < g_oTheApp.m_fUnk84) {
         m_uiFlags &= ~1;
         m_fSteerEndTime = 0.0f;
@@ -127,7 +127,7 @@ void AAINavigator::CheckProgress()
     }
 }
 
-void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
+void AAINavigator::Tick(TFLOAT a_fDeltaTime)
 {
     m_fUnkE4 += a_fDeltaTime;
     if (m_eState == STATE_Moving) {
@@ -140,7 +140,7 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
         if (m_eState != STATE_Moving)
             return;
 
-        TINT eMoveResult = m_pMotor->Unk27(m_CurrentGoal, a_fDeltaTime, m_CurrentGoal.m_eMoveType);
+        TINT eMoveResult = m_pMotor->MoveToGoal(m_CurrentGoal, a_fDeltaTime, m_CurrentGoal.m_eMoveType);
         m_fStuckTime += a_fDeltaTime;
         if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation,
                                    m_vLastPosition) > lbl_80195CEC)
@@ -148,7 +148,7 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
         if (m_fStuckTime >= 5.0f) {
             m_eResult = RESULT_Failed;
             m_eState = STATE_Finished;
-            m_pMotor->Unk26();
+            m_pMotor->StopImmediate();
             m_fStuckTime = 0.0f;
             return;
         }
@@ -165,7 +165,7 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
                 m_pCurrentLink->SetStale(4.0f);
             m_eResult = RESULT_Failed;
             m_eState = STATE_Finished;
-            m_pMotor->Unk26();
+            m_pMotor->StopImmediate();
             break;
         case 3:
             break;
@@ -190,7 +190,7 @@ void AAINavigator::Stop(TBOOL a_bStopMotor)
     m_fSteerEndTime = 0.0f;
     m_fStuckTime = 0.0f;
     if (a_bStopMotor)
-        m_pMotor->Unk26();
+        m_pMotor->StopImmediate();
 }
 
 void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_pFacing)
@@ -302,7 +302,7 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
             return TFALSE;
         }
         if (eResult == 2) {
-            m_pMotor->Unk26();
+            m_pMotor->StopImmediate();
             m_eState = STATE_Finished;
             m_eResult = RESULT_Reached;
             return TFALSE;
@@ -324,7 +324,7 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
 TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
                                 const TVector4 *a_pFacing)
 {
-    if (!static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk15())
+    if (!static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround())
         return TTRUE;
     if (m_fUnkE4 <= 0.1f)
         return TTRUE;
@@ -355,7 +355,7 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
             return TFALSE;
         }
         if (eResult == 2) {
-            m_pMotor->Unk26();
+            m_pMotor->StopImmediate();
             m_eState = STATE_Finished;
             m_eResult = RESULT_Reached;
             return TFALSE;
@@ -374,7 +374,7 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
     return TTRUE;
 }
 
-void AAINavigator::Unk8()
+void AAINavigator::ResetComponent()
 {
     m_pPathFinder = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPathFinder>();
     m_pPath = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPath>();
@@ -401,7 +401,7 @@ TBOOL AAINavigator::FaceDirection(const TVector4 &a_rvFacing)
 {
     if (m_eState == STATE_Moving)
         return TTRUE;
-    m_pMotor->Unk25(a_rvFacing);
+    m_pMotor->SetFacing(a_rvFacing);
     return TFALSE;
 }
 

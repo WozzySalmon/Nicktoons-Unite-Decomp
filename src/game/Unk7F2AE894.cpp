@@ -18,7 +18,7 @@ void T2GUIRenderer::SetTransform(const T2GUITransform &a_rTransform)
     m_oTransform = a_rTransform;
 }
 
-void T2GUIRenderer::Unk11(TINT a_iUnk)
+void T2GUIRenderer::SetColour(TINT a_iUnk)
 {
     m_iUnk18 = a_iUnk;
 }

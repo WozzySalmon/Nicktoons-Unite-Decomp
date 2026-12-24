@@ -151,7 +151,7 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
         pStrategyProperties->GetRequiredPropertyValue(strStrategyClass, g_strClassName);
         AParticleEmitStrategy *pEmitStrategy = static_cast<AParticleEmitStrategy *>(
             TClass::Find(strStrategyClass.GetString(), &AParticleEmitStrategy::ms_oClass)->CreateObject());
-        pEmitStrategy->Unk4(pStrategyProperties, this);
+        pEmitStrategy->LoadProperties(pStrategyProperties, this);
         m_pUnkAC = pEmitStrategy;
     }
 
@@ -331,7 +331,7 @@ void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
     itBegin = m_oAffectors.Begin();
     itEnd = m_oAffectors.End();
     for (it = itBegin; it != itEnd; ++it)
-        it.Value()->Unk5(a_uiColour);
+        it.Value()->Tint(a_uiColour);
 }
 
 TUnk7F2346A0::TUnk7F2346A0()
@@ -376,7 +376,7 @@ AParticleEmitter::~AParticleEmitter()
 
 // Picks the emit interval from the type's "EmitRate" range and takes the
 // system's direction as the emitter's velocity.
-void AParticleEmitter::Unk3()
+void AParticleEmitter::InitEmission()
 {
     TFLOAT fMin = m_pUnkC->m_pUnk4->m_afEmitRate[0];
     TFLOAT fMax = m_pUnkC->m_pUnk4->m_afEmitRate[1];
@@ -390,7 +390,7 @@ void AParticleEmitter::Unk3()
 }
 
 // Gives every particle back to the particle manager.
-void AParticleEmitter::Unk5()
+void AParticleEmitter::ReturnAllParticles()
 {
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
@@ -433,7 +433,7 @@ static inline void SetParticleAngles(AParticle *a_pParticle, const TVector4 &a_r
         a_pParticle->m_vUnk40 = a_rAngles;
 }
 
-void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
+void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
 {
     TFLOAT fOldAge = m_pUnkC->m_fUnk78;
     m_pUnkC->m_fUnk78 = fOldAge + a_fDeltaTime;
@@ -459,7 +459,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
         if (m_pUnkC->m_fUnk7C >= m_pUnkC->m_fUnk80) {
             TINT iCount = TINT(m_pUnkC->m_fUnk7C / m_pUnkC->m_fUnk80);
             for (TINT i = 0; i < iCount; i++)
-                Unk7(m_pUnkC->m_fUnk7C - TFLOAT(i + 1) * m_pUnkC->m_fUnk80);
+                EmitParticle(m_pUnkC->m_fUnk7C - TFLOAT(i + 1) * m_pUnkC->m_fUnk80);
             m_pUnkC->m_fUnk7C -= TFLOAT(iCount) * m_pUnkC->m_fUnk80;
 
             TFLOAT fMin = m_pUnkC->m_pUnk4->m_afEmitRate[0];
@@ -563,7 +563,7 @@ void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVec
 // the live particles into quad batches: colour, the UV rectangle (the type's
 // UV entry m_iUnk60, or the whole texture), the corners from slot 10 and the
 // rotation.
-void AParticleEmitter::Unk9()
+void AParticleEmitter::Render()
 {
     TNodeList<AParticle>::Iterator it = TNULL;
     TFLOAT fRadius = 0.0f;
@@ -676,7 +676,7 @@ void AParticleEmitter::Unk9()
 
             TFLOAT fAngle = pParticle->GetUnk40().z;
             SplitAngle(&uiQuarter, &fFraction, fAngle);
-            if (Unk10(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
+            if (GetParticleCorners(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
                 CutCorners(uiQuarter, fFraction, &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex1),
                             &pBatch->GetUV(iVertex2), &pBatch->GetUV(iVertex3));
             pBatch->m_pPositions[iVertex].Set(vCorner1.x, vCorner1.y, vCorner1.z);
@@ -738,14 +738,14 @@ void AParticleEmitter::Restart(AParticleSystemCreateData *a_pData)
 
 AParticle *AParticleEmitter::EmitOne()
 {
-    return Unk7(0.0f);
+    return EmitParticle(0.0f);
 }
 
 void AParticleEmitter::EmitCount(TINT a_iCount)
 {
     if (a_iCount) {
         for (TINT i = 0; i < a_iCount; i++)
-            Unk7(0.0f);
+            EmitParticle(0.0f);
     }
 }
 

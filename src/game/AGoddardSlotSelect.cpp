@@ -112,7 +112,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
             TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iAnswer5C, g_oTheApp.m_pUnk68);
-            pMenu->Unk33();
+            pMenu->SaveGame();
             AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
             m_iStep144 = 4;
         }
@@ -147,7 +147,7 @@ void AGoddardSlotSelect::OnInsertion()
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
 
-    // The same code as the main menu's save-slot screens' (TUnk7F00E674::Unk01).
+    // The same code as the main menu's save-slot screens' (TUnk7F00E674::Open).
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk38 * 255.0f) << 16 |
                         (TINT)(pColours->m_fUnk3C * 255.0f) << 8 | 0xFF;

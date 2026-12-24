@@ -33,7 +33,7 @@ void APopperBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
@@ -84,11 +84,11 @@ void APopperBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APopperSchedule>()->StartSchedule(iSchedule);
 }
 
-void APopperBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void APopperBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk120 > 0.0f)
         m_fUnk120 -= a_fDeltaTime;
-    AEnemyBehaviour::Unk9(a_fDeltaTime);
+    AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 
 TBOOL APopperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)

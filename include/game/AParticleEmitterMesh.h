@@ -16,16 +16,16 @@ public:
     AParticleEmitterMesh();
     virtual ~AParticleEmitterMesh();
 
-    virtual void Unk6(TFLOAT a_fDeltaTime);
-    virtual AParticle *Unk7(TFLOAT a_fUnused) __asm__("fn_7F234604");
-    virtual TINT Unk8();
-    virtual void Unk9();
-    virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual AParticle *EmitParticle(TFLOAT a_fUnused) __asm__("fn_7F234604");
+    virtual TINT GetEmitterType();
+    virtual void Render();
+    virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
                        TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk);
 };
 
 // Inline: the original writes its out-of-line copy after the static
 // initialiser and leaves the destructor before it.
-inline TINT AParticleEmitterMesh::Unk8() { return -1; }
+inline TINT AParticleEmitterMesh::GetEmitterType() { return -1; }
 
 #endif

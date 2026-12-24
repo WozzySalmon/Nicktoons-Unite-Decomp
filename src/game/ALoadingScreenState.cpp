@@ -43,9 +43,9 @@ ALoadingScreenState::~ALoadingScreenState()
 {
 }
 
-TBOOL ALoadingScreenState::Unk5(const TInputInterface::InputEvent *a_pEvent)
+TBOOL ALoadingScreenState::ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent)
 {
-    return AGameState::Unk5(a_pEvent);
+    return AGameState::ProcessInactiveDeviceInput(a_pEvent);
 }
 
 void ALoadingScreenState::OnInsertion()

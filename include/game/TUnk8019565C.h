@@ -84,10 +84,10 @@ public:
 };
 
 // The huddata block at TUnk8019565C+0x2C: the front-end menus' colours
-// (TUnk7F00B270::Unk01), red, green and blue from 0 to 1.
+// (TUnk7F00B270::Open), red, green and blue from 0 to 1.
 // The huddata block at TUnk8019565C+0x34 (the main menu's toggle screen
 // reads it).
-// The in-game options screen (TUnk7F1CBB30::Unk01) reads all of it: five
+// The in-game options screen (TUnk7F1CBB30::Open) reads all of it: five
 // colours (red, green and blue, 0 to 1) and the entries' layout.
 class TUnk8019565C34 {
 public:

@@ -116,8 +116,8 @@ public:
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent); // fn_7F06F144, in game/ANTWorldGameState.cpp
-    virtual TBOOL Unk7(void *a_pUnk);
-    virtual TBOOL Unk8(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceInserted(void *a_pUnk);
     virtual void HideMessage();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
@@ -125,9 +125,9 @@ public:
     virtual void OnResume(AGameState *a_pPreviousState);
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TINT Unk23();
-    virtual TINT Unk24();
-    virtual TBOOL Unk25(TInputDevice *a_pDevice);
+    virtual TINT CheckForControllerRemoval();
+    virtual TINT PauseOnControllerReinserted();
+    virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
 
     // Non-virtual members, named after their addresses.
     TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");

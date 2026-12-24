@@ -27,7 +27,7 @@ public:
 
     // Both are emitted after the static initialiser in the original unit.
     virtual ~APickupSolid() {}
-    virtual TINT Unk73() { return 0; } // slot 73 (main's APickup2 declares TINT)
+    virtual TINT GetAmount() { return 0; } // slot 73 (main's APickup2 declares TINT)
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnCollected(); // slot 72

@@ -31,7 +31,7 @@ TUnk7F1CE4A4::TUnk7F1CE4A4(AInGameMainMenuState *a_pState)
 
 TUnk7F1CE4A4::~TUnk7F1CE4A4()
 {
-    Unk10();
+    OnDeactivate();
     m_pUnk138->RemoveFromParent();
     m_pUnk140->RemoveFromParent();
     m_pUnk13C->RemoveFromParent();

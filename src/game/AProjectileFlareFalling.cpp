@@ -29,7 +29,7 @@ AProjectileFlareFalling::AProjectileFlareFalling()
 
 AProjectileFlareFalling::~AProjectileFlareFalling() {}
 
-void AProjectileFlareFalling::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -50,19 +50,19 @@ void AProjectileFlareFalling::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_
     m_oUnk5C.Start();
 }
 
-void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
 
     m_fUnk58 -= a_fDeltaTime;
     if (m_fUnk58 <= 0.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
     if (m_pUnk44) {
-        m_pUnk44->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, Unk09());
+        m_pUnk44->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, GetShadowScale());
     }
 
     if (m_iUnk6C != 0 && m_pUnk44) {
@@ -75,7 +75,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     m_vUnk20.Add(m_vUnk20 * -4.0f * a_fDeltaTime);
 
     TVector4 vOld(m_vUnk10);
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     TVector4 vDelta = m_vUnk10 - vOld;
     TFLOAT fMagnitude = vDelta.Magnitude();
@@ -84,7 +84,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
         m_vUnk20 = TVector4::VEC_ZERO;
         m_vUnk10 = vOld;
-        Unk06();
+        Finish();
         return;
     }
 
@@ -121,9 +121,9 @@ void AProjectileFlareFalling::IgniteNearby(TFLOAT a_fUnk)
     }
 }
 
-void AProjectileFlareFalling::Unk06()
+void AProjectileFlareFalling::Finish()
 {
-    AProjectile::Unk06();
+    AProjectile::Finish();
 
     if (m_pUnk44) {
         m_pUnk44->Reset();
@@ -137,19 +137,19 @@ void AProjectileFlareFalling::Unk06()
     m_iUnk40 = 0;
 }
 
-void AProjectileFlareFalling::Unk07()
+void AProjectileFlareFalling::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-TFLOAT AProjectileFlareFalling::Unk08()
+TFLOAT AProjectileFlareFalling::GetShadowHeight()
 {
     if (m_pUnk44 != TNULL)
         return m_pUnk44->m_fUnk5C;
     return 0.0f;
 }
 
-TFLOAT AProjectileFlareFalling::Unk09()
+TFLOAT AProjectileFlareFalling::GetShadowScale()
 {
     TFLOAT fMin = 1.0f;
     TFLOAT fValue = (m_fUnk58 + m_fUnk58) * 0.25f;

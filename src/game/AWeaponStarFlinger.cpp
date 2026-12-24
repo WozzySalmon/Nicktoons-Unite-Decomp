@@ -45,7 +45,7 @@ AWeaponStarFlinger::~AWeaponStarFlinger()
     DestroyModels();
 }
 
-void AWeaponStarFlinger::Unk64(void *a_pUnk)
+void AWeaponStarFlinger::AttachTo(void *a_pUnk)
 {
     m_pUnk14 = static_cast<ANTWorldEntityAnimated *>(a_pUnk)->m_pAnimD0;
     CreateModels();
@@ -93,7 +93,7 @@ void AWeaponStarFlinger::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponStarFlinger::Unk70()
+void AWeaponStarFlinger::UpdateAttachments()
 {
     if (m_iState != 0) {
         AttachToBone(m_pUnk1C, m_iUnk20);
@@ -140,7 +140,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         iMode = 0xE;
 
     if (HitEntitiesInFront(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
-        ((AProjectilePocketPoofer *)pOwner)->Unk06();
+        ((AProjectilePocketPoofer *)pOwner)->Finish();
         SetFlingerState(2);
         GetShotCost(a_bUnk, 1);
         return;
@@ -175,13 +175,13 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 void AWeaponStarFlinger::AttachToBone(AAnimatableObject *a_pData, TINT a_iIndex)
 {
     TMatrix44 oMatrix;
-    static_cast<ANTWorldEntityAnimated *>(Unk60())->m_pAnimD0->GetModelRef()->GetBoneMatrix(a_iIndex, oMatrix);
+    static_cast<ANTWorldEntityAnimated *>(GetEntity())->m_pAnimD0->GetModelRef()->GetBoneMatrix(a_iIndex, oMatrix);
     oMatrix.Unk7F293218(lbl_801984C8);
     oMatrix.Unk7F293358(lbl_801984C8);
     a_pData->GetModelRef()->SetMatrix(oMatrix);
 }
 
-TVector4 AWeaponStarFlinger::Unk74()
+TVector4 AWeaponStarFlinger::GetMuzzlePosition()
 {
     TMatrix44 oMatrix;
     m_pUnk1C->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
@@ -235,7 +235,7 @@ void AWeaponStarFlinger::SetVisible(TBOOL a_bUnk)
     SetFlingerState(1);
 }
 
-void AWeaponStarFlinger::Unk68(TINT a_iUnk)
+void AWeaponStarFlinger::SetFiring(TINT a_iUnk)
 {
     if (a_iUnk == 1)
         SetFlingerState(2);
@@ -256,4 +256,4 @@ void AWeaponStarFlinger::StopCharge()
 // Copies emitted after the static initialiser: their functions use the class
 // vtable, so GCC writes them out of line here.
 inline TINT AWeaponStarFlinger::GetWeaponType() { return 0xC; }
-inline void *AWeaponStarFlinger::Unk6C() { return m_pUnk14; }
+inline void *AWeaponStarFlinger::GetWeaponModel() { return m_pUnk14; }

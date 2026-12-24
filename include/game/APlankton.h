@@ -31,7 +31,7 @@ public:
     // lbl_80195B1C's object (APlanktonSchedule calls it on the boss).
     TFLOAT GetMinionTime() const;
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
@@ -50,11 +50,11 @@ public:
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual TINT Unk145(); // slot 145: inline
+    virtual TINT GetEnemyType(); // slot 145: inline
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual TINT IsKnockedDown(); // slot 158: inline
     virtual TFLOAT Unk7F0C3D00(); // slot 179
-    virtual TINT Unk180(TObject &a_rObject, TVector4 *a_pPosition); // slot 180
+    virtual TINT KnockBack(TObject &a_rObject, TVector4 *a_pPosition); // slot 180
 
     void StopBeams();
     TINT ChooseDestination();
@@ -118,7 +118,7 @@ public:
     TUINT8 m_aUnk768[0x8];          // 0x768..0x76F
 };
 
-inline TINT APlankton::Unk145() { return 0x19; }
+inline TINT APlankton::GetEnemyType() { return 0x19; }
 inline TINT APlankton::Unk7F0804B8() { return 0; }
 // TTRUE in states 0x1F and 0x1E.
 inline TINT APlankton::IsKnockedDown()

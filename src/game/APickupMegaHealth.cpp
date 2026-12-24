@@ -22,7 +22,7 @@ APickupMegaHealth::APickupMegaHealth()
 
 // Inline: the original emits it after the static initialiser and the inline
 // APickupMegaHealth destructor.
-inline TINT APickupMegaHealth::Unk73()
+inline TINT APickupMegaHealth::GetAmount()
 {
     return 50;
 }

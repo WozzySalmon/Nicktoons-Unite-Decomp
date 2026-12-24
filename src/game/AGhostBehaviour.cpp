@@ -100,7 +100,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 0x34: {
         ANTCharEntity *pChar = GetOwner();
         AGhost *pGhost = GetGhost();
-        pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+        pChar->m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
         pChar->m_iUnk164 = pGhost->Unk7F0803CC() & ~4;
         break;
     }
@@ -404,7 +404,7 @@ void AGhostBehaviour::Unk7F0DAAB0()
     if (m_iUnk120 == 0) {
         ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
         static_cast<AGhost *>(Unk7F0D9640())->m_pUnk42C = m_pUnk124;
-        ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->Unk37(0);
+        ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->SetMovementLocked(0);
     }
     m_pUnk124 = TNULL;
     m_iUnk120 = 2;

@@ -16,7 +16,7 @@ TUnk7F2247B0::~TUnk7F2247B0() {}
 
 // Gives every particle a random place round the emitter (lower the faster
 // they age), a random age, frame and frame time.
-void TUnk7F2247B0::Unk12()
+void TUnk7F2247B0::InitParticles()
 {
     TFLOAT fLifeTime = 1.0f / m_fUnk60;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
@@ -50,7 +50,7 @@ void TUnk7F2247B0::SetCount(TINT a_iCount)
 
 // Writes one quad per particle into the render batches, its texture
 // coordinates blended towards the next corner's by the frame time.
-void TUnk7F2247B0::Unk15()
+void TUnk7F2247B0::Render()
 {
     if (m_uiUnk2 == 0)
         return;
@@ -111,7 +111,7 @@ void TUnk7F2247B0::Unk15()
 // Ages the particles (an old one starts again round the emitter), lifts them
 // and moves them sideways at random, greys and fades them with age and steps
 // their sprite frames. Always TTRUE.
-TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F2247B0::Update(TFLOAT a_fDeltaTime)
 {
     // DEADSTORE: nothing reads this 0.0f. A guess: only the match shows it, and
     // fFrame or fRise starting at 0.0f instead matches as well.

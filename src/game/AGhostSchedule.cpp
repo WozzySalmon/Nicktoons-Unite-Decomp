@@ -134,7 +134,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x4C:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, TNULL)) {
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk26();
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->StopImmediate();
             return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
         }
         return TFALSE;
@@ -170,11 +170,11 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
             if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iUnk120 == 0) {
                 if (pTarget->HasUnk2F0())
                     return TFALSE;
-                static_cast<AMotorComponent *>(pTarget->m_oComponents.m_pMotor)->Unk37(1);
+                static_cast<AMotorComponent *>(pTarget->m_oComponents.m_pMotor)->SetMovementLocked(1);
             }
             TFLOAT fDistance =
                 TVector4::Distance(pTarget->m_vTranslation, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation);
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk13(fDistance / 1.2f);
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->SetMaxSpeed(fDistance / 1.2f);
             GetGhost()->SetGhostState(2);
             if (!m_pUnk24->BuildPath(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
                 GetBehaviour()->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);

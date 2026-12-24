@@ -60,7 +60,7 @@ AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
     }
 }
 
-void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)
+void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
 {
     m_vUnk10 = a_rcTransform.GetTranslation();
     m_matUnk120 = a_rcTransform;
@@ -85,13 +85,13 @@ void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)
             0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
 }
 
-void AProjectileAirBlastVortex::Unk06()
+void AProjectileAirBlastVortex::Finish()
 {
     if (m_iUnk164 != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iUnk164);
         m_iUnk164 = -1;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_aModels[0]->SetVisible(0);
     m_aModels[1]->SetVisible(0);
     if (m_pUnk160) {
@@ -100,18 +100,18 @@ void AProjectileAirBlastVortex::Unk06()
     }
 }
 
-void AProjectileAirBlastVortex::Unk07()
+void AProjectileAirBlastVortex::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E4F50 *pFade = &m_oUnk48;
     pFade->Update(a_fDeltaTime);
     TFLOAT fValue = pFade->m_fUnk38;
     if (fValue <= 0.0f) {
-        Unk06();
+        Finish();
         return;
     }
     if (fValue >= 1.0f)

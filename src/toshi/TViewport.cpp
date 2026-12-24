@@ -15,14 +15,14 @@ TViewport::TViewport(TBOOL a_bFlag)
     m_pRenderCtx = (TRenderContext *)TRenderInterface::GetSingleton()->CreateRenderContext();
     SetWidth(-1.0f);
     SetHeight(-1.0f);
-    TViewport::Unk05();
+    TViewport::InitialiseSKU();
     if (a_bFlag == 1)
         TRenderInterface::GetSingleton()->ConnectDefaultViewportHandlers(this);
 }
 
 TViewport::~TViewport()
 {
-    TViewport::Unk06();
+    TViewport::DeinitialiseSKU();
     if (m_pRenderCtx != TNULL) {
         delete m_pRenderCtx;
         m_pRenderCtx = TNULL;

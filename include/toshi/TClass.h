@@ -36,7 +36,7 @@ public:
     void Deinitialize();
     TClass *GetParent() const;
     const TCHAR *GetName() const;
-    // bool, not TBOOL: ANTGameState::Unk26 negates the result with an xori,
+    // bool, not TBOOL: ANTGameState::IsNotGameState negates the result with an xori,
     // which GCC does only for a value it knows is 0 or 1.
     bool IsA(const TClass *a_pClass) const;
     TBOOL IsAttached() const;

@@ -142,7 +142,7 @@ public:
     static void RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
     static void RotateVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
     // Rotates a_rVector in place (an inline over the static one; see
-    // AProjectileAirBlastVortex::Unk03).
+    // AProjectileAirBlastVortex::Update).
     void RotateVector(TVector4 &a_rVector) const { RotateVector(a_rVector, *this, a_rVector); }
     // a_rOut = a_rcPlane transformed by a_rcMatrix (OpenToshi's TransformPlane).
     static void TransformPlane(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane);

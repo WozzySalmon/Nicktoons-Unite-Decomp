@@ -146,4 +146,4 @@ void APickupLife::PreRenderUpdate()
 }
 
 // Inline: the original emits it after the static initialiser.
-inline TINT APickupLife::Unk73() { return 1; }
+inline TINT APickupLife::GetAmount() { return 1; }

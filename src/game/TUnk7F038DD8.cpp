@@ -21,14 +21,14 @@ void TUnk7F038DD8::SetUpText(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fW
     pText->SetText(a_wszText);
 }
 
-void TUnk7F038DD8::Unk11()
+void TUnk7F038DD8::Highlight()
 {
     T2GUITextBox *pText = &m_oText;
     pText->SetScale(1.1f);
     pText->SetColour(0xFFFF8080);
 }
 
-void TUnk7F038DD8::Unk12()
+void TUnk7F038DD8::Unhighlight()
 {
     T2GUITextBox *pText = &m_oText;
     pText->SetScale(1.0f);

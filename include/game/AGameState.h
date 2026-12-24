@@ -48,14 +48,14 @@ public:
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     // The state controller calls it with each input event before the
     // commands (see ProcessCommand).
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent);
     // OpenBarnyard's ProcessCommand: the state controller calls it with
     // each command the input event maps to. Each child is called with its
     // own input map pushed.
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL Unk7(void *a_pUnk);
-    virtual TBOOL Unk8(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceInserted(void *a_pUnk);
     virtual TBOOL Unk9(void *a_pUnk1, void *a_pUnk2);
 
     // The message box: shown for a time, unless a message with a higher
@@ -77,9 +77,9 @@ public:
     virtual void OnDeactivate();
     virtual void Unk21();
     virtual void Unk22();
-    virtual TINT Unk23();
+    virtual TINT CheckForControllerRemoval();
     // Passed to the controller-removed state's constructor.
-    virtual TINT Unk24();
+    virtual TINT PauseOnControllerReinserted();
 
     // Returns TTRUE (the controllers are there?).
     TBOOL Unk7F010818();
@@ -105,10 +105,10 @@ public:
     TUnk7F038C88 *m_pRectangle;           // 0x54
 };
 
-inline void AGameState::Unk4(const TInputInterface::InputEvent *a_pInputEvent) {}
+inline void AGameState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent) {}
 inline TBOOL AGameState::IsMessageShown() { return m_fMessageTime > 0.0f; }
 inline TBOOL AGameState::Unk13() { return TFALSE; }
-inline TINT AGameState::Unk23() { return 0; }
-inline TINT AGameState::Unk24() { return 0; }
+inline TINT AGameState::CheckForControllerRemoval() { return 0; }
+inline TINT AGameState::PauseOnControllerReinserted() { return 0; }
 
 #endif

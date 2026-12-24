@@ -59,7 +59,7 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
     }
 }
 
-void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_fUnk64 = 0.0f;
     m_vUnk10 = a_rUnk10;
@@ -89,7 +89,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectileWaterBomb::Unk06()
+void AProjectileWaterBomb::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -110,12 +110,12 @@ void AProjectileWaterBomb::Unk06()
         m_pUnk50 = TNULL;
     }
     TUnk80195D60::ms_pSingleton->StartSplash(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileWaterBomb::Unk07()
+void AProjectileWaterBomb::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 // The shadow is showing (it holds a particle).
@@ -124,14 +124,14 @@ static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
     return a_rShadow.m_pUnk8 != TNULL;
 }
 
-void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
 
     m_fUnk64 += a_fDeltaTime;
     if (m_fUnk64 > 5.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
@@ -139,7 +139,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vStart = m_vUnk10;
     TVector4 vDirection = m_vUnk20;
     vDirection.Normalise();
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     if (m_pUnk48[0])
         m_pUnk48[0]->m_vUnk10 = m_vUnk10;
@@ -164,7 +164,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x63, &vSound);
             }
         }
-        Unk06();
+        Finish();
         return;
     }
 

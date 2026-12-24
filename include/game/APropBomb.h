@@ -32,11 +32,11 @@ public:
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
-    virtual void Unk84(TINT a_iUnk); // slot 84
-    virtual TBOOL Unk90(); // slot 90
+    virtual void SetHeldLook(TINT a_iUnk); // slot 84
+    virtual TBOOL IsBomb(); // slot 90
     // AWeaponBubbleWand passes its state (unused here).
-    virtual void Unk92(TINT a_iUnk); // slot 92
-    virtual void Unk93(); // slot 93: called by the bomb manager
+    virtual void StartFuse(TINT a_iUnk); // slot 92
+    virtual void Deactivate(); // slot 93: called by the bomb manager
 
     void PickUp();
     void HitEntitiesInFlight();

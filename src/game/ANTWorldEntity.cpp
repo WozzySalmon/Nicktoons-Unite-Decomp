@@ -93,7 +93,7 @@ void ANTWorldEntity::UpdateComponentTimers(TFLOAT a_fDeltaTime)
         if (pComponent->m_iUnk10 == 1) {
             pComponent->m_fUnk14 += a_fDeltaTime;
             if (pComponent->m_fUnk14 >= pComponent->m_fUnk08) {
-                pComponent->Unk9(pComponent->m_fUnk14);
+                pComponent->Tick(pComponent->m_fUnk14);
                 pComponent->m_fUnk14 = 0.0f;
             }
         }
@@ -136,7 +136,7 @@ void ANTWorldEntity::ResetComponents()
 {
     T2SList<ANTEntityComponent>::Iterator end = m_oComponentList.End();
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++)
-        it->Unk8();
+        it->ResetComponent();
 }
 
 void ANTWorldEntity::UpdateRadius()
@@ -149,7 +149,7 @@ void ANTWorldEntity::OnVisibilityChanged(TBOOL a_bOn)
 {
     T2SList<ANTEntityComponent>::Iterator end = m_oComponentList.End();
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++)
-        it->Unk7(a_bOn);
+        it->OnVisibilityChanged(a_bOn);
     if (a_bOn)
         m_ucUnkB8 |= 0x10;
     else
@@ -211,9 +211,9 @@ void ANTWorldEntity::Tick(TFLOAT a_fDeltaTime)
         m_ucUnkB8 |= 1;
     }
     if (m_pMarker)
-        m_pMarker->Unk7(a_fDeltaTime);
+        m_pMarker->Update(a_fDeltaTime);
     if (m_pMarker2)
-        m_pMarker2->Unk7(a_fDeltaTime);
+        m_pMarker2->Update(a_fDeltaTime);
 }
 
 TVector4 ANTWorldEntity::GetEyePosition()
@@ -225,9 +225,9 @@ TVector4 ANTWorldEntity::GetEyePosition()
 
 TFLOAT ANTWorldEntity::GetEyeHeight() { return m_vUnk70.y * 1.9f; }
 
-TBOOL ANTWorldEntity::Unk5(TINT a_iType, void *a_pInstruction)
+TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
 {
-    if (!Unk8())
+    if (!IsIdle())
         return TFALSE;
     switch (a_iType) {
         case 0: {
@@ -271,7 +271,7 @@ TBOOL ANTWorldEntity::Unk5(TINT a_iType, void *a_pInstruction)
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1) {
         m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
@@ -301,7 +301,7 @@ TBOOL ANTWorldEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::Unk7(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTime)
+TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTime)
 {
     if (a_iMode == 1) {
         ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
@@ -329,7 +329,7 @@ TBOOL ANTWorldEntity::Unk7(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTi
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::Unk8() { return m_iUnk30 == 0; }
+TBOOL ANTWorldEntity::IsIdle() { return m_iUnk30 == 0; }
 
 TBOOL ANTWorldEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 {
@@ -476,11 +476,11 @@ void ANTWorldEntity::PreRenderUpdate()
             m_pMarker->SetPosition(GetMarkerPosition());
         else
             m_pMarker->SetPosition(GetMarkerPosition() - GetMarkerOffset());
-        m_pMarker->Unk8();
+        m_pMarker->UpdateModel();
     }
     if (m_pMarker2) {
         m_pMarker2->SetPosition(GetMarkerPosition() + GetMarkerOffset());
-        m_pMarker2->Unk8();
+        m_pMarker2->UpdateModel();
     }
 }
 

@@ -115,7 +115,7 @@ void AAIBehaviour::MarkAttacked(TFLOAT a_fTime)
     this->m_fAttackedTimer = TMath::Max(this->m_fAttackedTimer, a_fTime);
 }
 
-void AAIBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void AAIBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk18 > 0.0f)
         m_fUnk18 -= a_fDeltaTime;
@@ -256,7 +256,7 @@ TBOOL AAIBehaviour::GetEnemyPosition(TVector4 *a_pOut)
 
 // Gives the search callback its owner (the original passes the callback's
 // address around: a constructor or a setter; the name is a guess).
-inline TBOOL TUnk7F1B8028Callback::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk7F1B8028Callback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->Unk7F084680())
         return TFALSE;
@@ -280,7 +280,7 @@ void AAIBehaviour::UpdateEnvironment()
         m_oFlags1C.SetBit(1, TFALSE);
     }
     TUnk7F1B8028Callback oCallback;
-    SetOwner(oCallback, m_pUnk0C);
+    ::SetOwner(oCallback, m_pUnk0C);
     TUINT32 uiCount;
     const TVector4 &rPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
@@ -531,7 +531,7 @@ void AAIBehaviour::AdvancePathNode()
         m_pUnkC8 = static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkD8;
 }
 
-void AAIBehaviour::Unk8()
+void AAIBehaviour::ResetComponent()
 {
     while (m_pUnk24.IsEmpty() == 0) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();

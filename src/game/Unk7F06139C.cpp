@@ -131,11 +131,11 @@ TUnk7F0613D4::TUnk7F0613D4()
 
 // The empty overrides are in the order of the vtable slots they fill
 // (Unk05, Unk06, BeginSKU; ChangeSKU after EndSKU).
-void TUnk7F0613D4::Unk05()
+void TUnk7F0613D4::InitialiseSKU()
 {
 }
 
-void TUnk7F0613D4::Unk06()
+void TUnk7F0613D4::DeinitialiseSKU()
 {
 }
 

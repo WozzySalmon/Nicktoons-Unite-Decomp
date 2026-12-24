@@ -129,7 +129,7 @@ AJellyFishHarvester::AJellyFishHarvester()
         ANTCharEntity *pThis = this;
         pThis->m_iUnk164 = 7;
     }
-    FindComponent<AMotorComponent>()->Unk13(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C);
+    FindComponent<AMotorComponent>()->SetMaxSpeed(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C);
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
     pChar->m_fUnk15C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
@@ -333,7 +333,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
                     ((rObject.IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
                      (rObject.IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
-                    if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15() &&
+                    if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround() &&
                         !IsHolding(pChar))
                         HoldCharacter(pChar);
                 }
@@ -532,7 +532,7 @@ void *AJellyFishHarvester::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     ANTEntityComponent *pBehaviour = (ANTEntityComponent *)AJellyFishHarvesterBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -543,7 +543,7 @@ void AJellyFishHarvester::CreateSchedule()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     ANTEntityComponent *pSchedule = (ANTEntityComponent *)AJellyFishHarvesterSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -678,8 +678,8 @@ void AJellyFishHarvester::ReleaseLast()
         oMatrix.GetTranslation(vNozzle);
         vDir = GetFacing() * -1.0f;
         pEntity->SetPosition(vNozzle);
-        pEntity->m_oComponents.m_pMotor->Unk37(0);
-        pEntity->m_oComponents.m_pMotor->Unk25(vDir);
+        pEntity->m_oComponents.m_pMotor->SetMovementLocked(0);
+        pEntity->m_oComponents.m_pMotor->SetFacing(vDir);
         pEntity->SetFacingDirection(vDir);
         TVector4 vPos = m_vTranslation;
         pEntity->SetVisible(1);
@@ -790,7 +790,7 @@ void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
             if (m_pBottom->m_pAnimD0->IsPlayingAnimation(lbl_8019728C) == 0)
                 m_pBottom->m_pAnimD0->PlayAnimation(lbl_8019728C);
         }
-        m_oComponents.m_pMotor->Unk25(v);
+        m_oComponents.m_pMotor->SetFacing(v);
         return;
     }
     case 0x48:
@@ -909,7 +909,7 @@ static TSTRIPPED void AJellyFishHarvester_Stripped01(TFLOAT *a_pOut) { a_pOut[0]
 
 inline void AJellyFishHarvester::UpdateScale(TFLOAT a_fDeltaTime) {}
 
-inline TINT AJellyFishHarvester::Unk145() { return 0xC; }
+inline TINT AJellyFishHarvester::GetEnemyType() { return 0xC; }
 
 inline TFLOAT AJellyFishHarvester::Unk7F0C3D00() { return m_fUnk430; }
 

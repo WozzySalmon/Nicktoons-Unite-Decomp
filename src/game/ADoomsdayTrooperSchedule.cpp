@@ -226,7 +226,7 @@ void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         ADoomsdayTrooper *pTarget = m_pUnk0C != TNULL ? pEnemy : TNULL;
         pTarget->Unk7F0D0260(0);
         AGndMotorComponent *pMotor = ((ANTWorldEntity *)pThis->m_pUnk0C)->FindComponent<AGndMotorComponent>();
-        pMotor->Unk19(10.0f);
+        pMotor->SetGroundFriction(10.0f);
         break;
     }
     case 0x33:

@@ -20,10 +20,10 @@ public:
     AProjectileGhostWail();
     virtual ~AProjectileGhostWail();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     // f1 is passed by the callers but this function never reads it.
     void SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,

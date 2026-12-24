@@ -80,8 +80,8 @@ public:
     virtual ~AControllerRemovedState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL Unk13();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -112,8 +112,8 @@ public:
 
 inline AControllerRemovedState::AControllerRemovedState() { m_oRecords.m_iLast = -1; }
 inline TBOOL AControllerRemovedState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
-inline void AControllerRemovedState::Unk4(const TInputInterface::InputEvent *a_pInputEvent) {}
-inline TBOOL AControllerRemovedState::Unk5(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
+inline void AControllerRemovedState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent) {}
+inline TBOOL AControllerRemovedState::ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
 inline TBOOL AControllerRemovedState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
 inline TBOOL AControllerRemovedState::Unk13() { return TTRUE; }
 

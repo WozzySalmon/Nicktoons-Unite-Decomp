@@ -41,7 +41,7 @@ void ADialogHudElement::Hide()
     m_bCurrentlyVisible = bVisible;
 }
 
-void ADialogHudElement::Unknown1(TINT a_iX, TINT a_iY)
+void ADialogHudElement::SetScreenPosition(TINT a_iX, TINT a_iY)
 {
     m_pDialog->SetPosition(a_iX, a_iY);
 }

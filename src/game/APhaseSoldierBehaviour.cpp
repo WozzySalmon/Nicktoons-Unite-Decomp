@@ -41,7 +41,7 @@ APhaseSoldier *APhaseSoldierBehaviour::GetSoldier()
     return static_cast<APhaseSoldier *>(pOwner);
 }
 
-void APhaseSoldierBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void APhaseSoldierBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     APhaseSoldier **pp = m_apUnk124;
     TINT i = 3;
@@ -56,7 +56,7 @@ void APhaseSoldierBehaviour::Unk9(TFLOAT a_fDeltaTime)
     // the store, so it only runs when the float is a NaN.
     if (m_fUnk134 > 0.0f && m_fUnk134 <= 0.0f)
         m_iUnk130 = i;
-    AEnemyBehaviour::Unk9(a_fDeltaTime);
+    AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 
 void APhaseSoldierBehaviour::SelectSchedule()
@@ -64,7 +64,7 @@ void APhaseSoldierBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (GetSoldier()->m_oComponents.m_pMotor->Unk15() == 0) {
+    if (GetSoldier()->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }

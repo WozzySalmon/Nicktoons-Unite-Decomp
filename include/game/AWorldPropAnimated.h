@@ -43,7 +43,7 @@ public:
 
     // Creates the prop at a transform with an AABB and a model name. No
     // fourth argument: neither this nor APropTramp's override reads r7,
-    // and their callers (APropTramp, APropPickupable::Unk88) leave it unset.
+    // and their callers (APropTramp, APropPickupable::CreateAt) leave it unset.
     virtual void Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName); // slot 81
     // Returns m_bPhaseable.
     virtual TINT IsPhaseable(); // slot 82

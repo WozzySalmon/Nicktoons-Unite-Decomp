@@ -24,11 +24,11 @@ TUnk7F24214C::TUnk7F24214C()
 {
 }
 
-GCSaveLoadState *TUnk7F24214C::Unk27(TFLOAT a_fDeltaTime)
+GCSaveLoadState *TUnk7F24214C::RunStep(TFLOAT a_fDeltaTime)
 {
     TUnk7F24187CFile oFile;
 
-    GCSaveLoadState::Unk27(a_fDeltaTime);
+    GCSaveLoadState::RunStep(a_fDeltaTime);
 
     m_pSKU->m_iUnk98 = -1;
     m_pSKU->m_iUnmountResult = fn_80034C50(0, g_szSaveFileName, &oFile);

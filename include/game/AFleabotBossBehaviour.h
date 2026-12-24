@@ -17,7 +17,7 @@ public:
 
     virtual void SelectSchedule();               // slot 14
     virtual TFLOAT Unk7F1B9C14();             // slot 29, inline
-    virtual TINT Unk67();                     // slot 67
+    virtual TINT CountMiniFleabots();                     // slot 67
 
     // Stand-in for a function the original linker removed: its -1.0f is in
     // this unit's .rodata, before the class's vtable.

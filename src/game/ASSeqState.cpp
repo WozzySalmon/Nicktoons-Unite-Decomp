@@ -514,7 +514,7 @@ void ASSeqState::SetVibrationDisabled(TINT a_iValue)
         AVibrationManager::ms_pSingleton->m_iUnk408 = a_iValue;
 }
 
-TBOOL ASSeqState::Unk7(void *a_pUnk)
+TBOOL ASSeqState::OnDeviceRemoved(void *a_pUnk)
 {
     return TTRUE;
 }

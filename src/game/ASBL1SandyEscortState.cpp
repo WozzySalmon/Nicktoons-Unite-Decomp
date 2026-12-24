@@ -41,7 +41,7 @@ static inline void SetFadeAlpha(TFLOAT a_fAlpha)
     AGameState::SetColour(1, (TUINT32)(TINT)(a_fAlpha * 255.0f));
 }
 
-TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
+TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     TUnk80195960 *pController = TUnk80195960::ms_pSingleton;
 

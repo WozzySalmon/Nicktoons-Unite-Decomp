@@ -103,7 +103,7 @@ void AZombieBase::DeinitialiseClass()
 void *AZombieBase::CreateBehaviour()
 {
     AZombieBehaviour *pBehaviour = (AZombieBehaviour *)AZombieBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -113,7 +113,7 @@ void *AZombieBase::CreateBehaviour()
 void AZombieBase::CreateSchedule()
 {
     AZombieSchedule *pSchedule = (AZombieSchedule *)AZombieSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -365,7 +365,7 @@ void AZombieBase::SummonGhosts()
 
 TBOOL AZombieBase::IsSummonSpaceFree()
 {
-    TVector4 vForward = m_oComponents.m_pMotor->Unk24();
+    TVector4 vForward = m_oComponents.m_pMotor->GetFacing();
     vForward.NormaliseXZ();
     TVector4 vHit;
     TVector4 avPoints[2];

@@ -50,7 +50,7 @@ TUnk7F1CE810::TUnk7F1CE810(AInGameMainMenuState *a_pState)
 
 TUnk7F1CE810::~TUnk7F1CE810()
 {
-    Unk10();
+    OnDeactivate();
     if (m_pUnk138) {
         m_pUnk138->RemoveFromParent();
         delete m_pUnk138;

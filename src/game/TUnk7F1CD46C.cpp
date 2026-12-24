@@ -34,7 +34,7 @@ TUnk7F1CD46C::~TUnk7F1CD46C()
     }
 }
 
-void TUnk7F1CD46C::Unk01()
+void TUnk7F1CD46C::Open()
 {
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     TINT iSound = -1;
@@ -110,7 +110,7 @@ void TUnk7F1CD46C::Unk01()
     TUnk801956C0 *pTextFont = TUnk801956C0::ms_pUnk801956CC;
     m_pUnk128 = new TUnk7F20E4B0();
     m_pUnk128->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
-    m_pUnk128->Unk11(Unk7F211480Colour(pColours->m_afUnk84[0], pColours->m_afUnk84[1], pColours->m_afUnk84[2], 1.0f));
+    m_pUnk128->SetBaseColour(Unk7F211480Colour(pColours->m_afUnk84[0], pColours->m_afUnk84[1], pColours->m_afUnk84[2], 1.0f));
     m_pUnk128->m_fUnk80 = pColours->m_fUnkAC;
     m_pUnk128->m_fUnk84 = pColours->m_fUnkB0;
     m_pUnk128->m_fUnk74 = 1.0f;
@@ -122,10 +122,10 @@ void TUnk7F1CD46C::Unk01()
     }
     pRoot->AddChildTail(m_pUnk128);
     SetMenuPaused(1);
-    TUnk7F1CAEC0::Unk01();
+    TUnk7F1CAEC0::Open();
 }
 
-void TUnk7F1CD46C::Unk02()
+void TUnk7F1CD46C::Close()
 {
 }
 
@@ -136,7 +136,7 @@ TBOOL TUnk7F1CD46C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -166,7 +166,7 @@ void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
                 m_iUnk124 = 1;
                 m_pUnk128->m_uiFlags |= 1;
                 m_pUnk128->m_oText.SetAlpha(0.0f);
-                m_pUnk128->Unk14(1, 0, 0);
+                m_pUnk128->SetAlphaAnimation(1, 0, 0);
                 m_pUnk128->SetPulseScale(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA0);
             }
             break;
@@ -191,7 +191,7 @@ void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1CD46C::Unk09()
+void TUnk7F1CD46C::OnActivate()
 {
     TUnk80195958 *pObject = TUnk80195958::ms_pSingleton;
     m_iUnk1B8 = pObject->m_HUDParams.m_uiFlags;
@@ -199,7 +199,7 @@ void TUnk7F1CD46C::Unk09()
     g_oTheApp.SetUnk78(1);
 }
 
-void TUnk7F1CD46C::Unk10()
+void TUnk7F1CD46C::OnDeactivate()
 {
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk1B8);
 }

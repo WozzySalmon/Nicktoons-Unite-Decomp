@@ -34,30 +34,30 @@ TUnk7F00C614::~TUnk7F00C614()
     DeleteArrows();
 }
 
-void TUnk7F00C614::Unk01()
+void TUnk7F00C614::Open()
 {
     BuildPage();
     TUnk80195698::ms_pSingleton->SetEnabled(1, 0);
 }
 
-void TUnk7F00C614::Unk02()
+void TUnk7F00C614::Close()
 {
     TUnk80195698::ms_pSingleton->SetEnabled(0, 1);
 }
 
-void TUnk7F00C614::Unk08()
+void TUnk7F00C614::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);
 }
 
-void TUnk7F00C614::Unk07()
+void TUnk7F00C614::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-void TUnk7F00C614::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00C614::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
@@ -94,7 +94,7 @@ TBOOL TUnk7F00C614::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F00C614::Unk05(const TInputInterface::InputEvent *a_pEvent)
+void TUnk7F00C614::OnInputEvent(const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_pSource->IsDown(TInputDeviceController::BUTTON_SHOULDER_LEFT_1) == TTRUE ||
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE)) {
@@ -172,7 +172,7 @@ void TUnk7F00C614::BuildPage()
     m_pMenu->m_pUnkC->SetTextAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
     CreateArrows();
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 // The entries' callback: a_pData is the entry's Entry (screen, level).

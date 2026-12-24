@@ -37,14 +37,14 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
     }
 }
 
-void AProjectileWaterCannon::Unk07()
+void AProjectileWaterCannon::OnLifeTimeEnd()
 {
     HitPlayersNearby(m_vUnk10);
     m_pUnk48->SetVisible(0);
-    Unk06();
+    Finish();
 }
 
-void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk54) {
     case 0:
@@ -53,7 +53,7 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vStart(m_vUnk10);
         TVector4 vDirection(m_vUnk20);
         vDirection.Normalise();
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         if (m_pUnk44) {
             m_pUnk44->m_vPosition = vStart;
@@ -135,7 +135,7 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
     m_fUnk50 = 0.0f;
 }
 
-void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
@@ -159,7 +159,7 @@ void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     ResetLifeTime();
 }
 
-void AProjectileWaterCannon::Unk06()
+void AProjectileWaterCannon::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -173,7 +173,7 @@ void AProjectileWaterCannon::Unk06()
         m_pUnk48 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_iUnk54 = 0;
     m_iUnk40 = 0;
 }
@@ -198,7 +198,7 @@ void AProjectileWaterCannon::UpdateSplash(TFLOAT a_fDeltaTime)
     }
     else {
         m_pUnk48->SetVisible(0);
-        Unk06();
+        Finish();
     }
 }
 

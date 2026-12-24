@@ -19,7 +19,7 @@ public:
     virtual ~AFrontEndMainMenuState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();

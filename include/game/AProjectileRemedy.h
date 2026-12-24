@@ -17,12 +17,12 @@ public:
     AProjectileRemedy();
     virtual ~AProjectileRemedy();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime) __asm__("fn_7F1894AC");
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20) __asm__("fn_7F1892DC");
-    virtual void Unk06() __asm__("fn_7F18940C");
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1894AC");
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20) __asm__("fn_7F1892DC");
+    virtual void Finish() __asm__("fn_7F18940C");
+    virtual void OnLifeTimeEnd();
 
-    TFLOAT m_fUnk40;            // 0x40: 1 at Unk05, counts down in Unk03
+    TFLOAT m_fUnk40;            // 0x40: 1 at FireFrom, counts down in Update
     AParticleSystemGeneric *m_pUnk44;     // 0x44: the particle effect
     TUINT8 m_aUnk48[4];         // 0x48
     AParticle *m_pUnk4C;        // 0x4C: the particle the effect emits

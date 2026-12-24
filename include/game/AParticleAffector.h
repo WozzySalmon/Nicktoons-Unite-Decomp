@@ -29,7 +29,7 @@ public:
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime) = 0;
     // Takes a colour word. Does nothing here; AParticleColour tints its
     // colour with it.
-    virtual void Unk5(TUINT32 a_uiColour);
+    virtual void Tint(TUINT32 a_uiColour);
 
     AParticleTest *m_pTest;               // 0x4
     TBOOL m_bAffectsPrimary;              // 0x8
@@ -38,6 +38,6 @@ public:
 };
 
 // Inline, emitted after the static initialiser.
-inline void AParticleAffector::Unk5(TUINT32 a_uiColour) {}
+inline void AParticleAffector::Tint(TUINT32 a_uiColour) {}
 
 #endif

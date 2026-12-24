@@ -161,8 +161,8 @@ void TUnk7F20A894::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F20A894::SetFadesRunning(TINT a_iRunning)
 {
-    m_pUnkBC->Unk14(a_iRunning, 0, 1);
-    m_pUnkB8->Unk14(a_iRunning, 0, 1);
+    m_pUnkBC->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pUnkB8->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
 void TUnk7F20A894::StartFades()
@@ -206,10 +206,10 @@ void TUnk7F20A894::Render()
     T2GUIElement::Render();
 }
 
-void TUnk7F20A894::Unk13()
+void TUnk7F20A894::OnColourAnimationEnd()
 {
     if (m_pUnkB8) {
-        m_pUnkB8->Unk15(m_pUnkBC->Unk16());
+        m_pUnkB8->SetAnimatedAlpha(m_pUnkBC->GetAnimatedAlpha());
         m_pUnkB8->m_oText.m_iUnk3C = m_uiUnk10C;
     }
 }

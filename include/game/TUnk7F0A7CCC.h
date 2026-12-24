@@ -18,7 +18,7 @@ public:
     // TSTRIPPED: the implementation units write every inline member; the
     // original has no copy of the constructor.
     TUnk7F0A7CCC(ANTWorldEntity *a_pEntity, APlayerBehaviour *a_pBehaviour) TSTRIPPED;
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A7CCC");
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A7CCC");
 
     ANTWorldEntity *m_pEntity;       // 0x4
     APlayerBehaviour *m_pBehaviour;  // 0x8

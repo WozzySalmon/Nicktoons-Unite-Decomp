@@ -117,7 +117,7 @@ void AProjectile::ResetLifeTime()
     m_fUnk34 = 6.0f;
 }
 
-void AProjectile::Unk03(TFLOAT a_fDeltaTime)
+void AProjectile::Update(TFLOAT a_fDeltaTime)
 {
     TVector4 vOffset = m_vUnk20 * a_fDeltaTime;
     m_vUnk10.Add(vOffset);
@@ -130,10 +130,10 @@ void AProjectile::UpdateLifeTime(TFLOAT a_fDeltaTime)
         return;
 
     // The virtual function at vtable offset 0x40 (slot 7, pure here).
-    Unk07();
+    OnLifeTimeEnd();
 }
 
-void AProjectile::Unk06()
+void AProjectile::Finish()
 {
     if (m_iUnk30 == 0)
         return;

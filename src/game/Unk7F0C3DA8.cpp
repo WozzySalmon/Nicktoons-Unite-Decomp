@@ -321,7 +321,7 @@ void TUnk80195AE0::ReturnEnemy(AEnemy *a_pEnemy)
         a_pEnemy->SetInHash(0);
         a_pEnemy->ClearUnkB8Bit6();
         ANTEntityManager::ms_pSingleton->RemoveEntity(a_pEnemy);
-        m_aoUnk04[a_pEnemy->Unk145()].PushBack(pFound);
+        m_aoUnk04[a_pEnemy->GetEnemyType()].PushBack(pFound);
     }
 }
 

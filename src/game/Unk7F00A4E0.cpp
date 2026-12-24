@@ -64,7 +64,7 @@ TUnk7F00A524::~TUnk7F00A524()
 {
 }
 
-void TUnk7F00A524::Unk01()
+void TUnk7F00A524::Open()
 {
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
@@ -85,7 +85,7 @@ void TUnk7F00A524::Unk01()
     TUnk80195710::ms_pSingleton->Play(0x28, 1.0f, 1.0f);
 }
 
-void TUnk7F00A524::Unk02()
+void TUnk7F00A524::Close()
 {
     for (TINT i = 0; i < 20; i++) {
         if (m_apLines[i])
@@ -94,11 +94,11 @@ void TUnk7F00A524::Unk02()
     }
 }
 
-void TUnk7F00A524::Unk08()
+void TUnk7F00A524::OnDeactivate()
 {
 }
 
-void TUnk7F00A524::Unk07()
+void TUnk7F00A524::OnActivate()
 {
 }
 
@@ -125,7 +125,7 @@ void TUnk7F00A524::Leave()
         SwitchTo(new TUnk7F00ACE8(m_pState));
 }
 
-void TUnk7F00A524::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00A524::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk08 == 0) {
         Leave();

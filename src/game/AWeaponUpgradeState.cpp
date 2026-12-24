@@ -83,7 +83,7 @@ void AWeaponUpgradeState::OnInsertion()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Unk12();
+    m_pUnk60->Layout();
 
     m_iUnk74 = (TINT)TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags;
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(0);
@@ -158,7 +158,7 @@ void AWeaponUpgradeState::ShowUpgradePage()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Unk12();
+    m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
     m_iUnk70 = 2;
 }
@@ -176,7 +176,7 @@ void AWeaponUpgradeState::ShowUndoQuestion()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
-    m_pUnk60->Unk12();
+    m_pUnk60->Layout();
     m_iUnk70 = 0;
 }
 
@@ -193,7 +193,7 @@ void AWeaponUpgradeState::ShowKeepQuestion()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
-    m_pUnk60->Unk12();
+    m_pUnk60->Layout();
     m_iUnk70 = 1;
 }
 
@@ -210,7 +210,7 @@ void AWeaponUpgradeState::ShowSavingPage()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Unk12();
+    m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
     m_iUnk70 = 2;
 }
@@ -227,7 +227,7 @@ void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Unk12();
+    m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
     m_iUnk70 = 2;
 }
@@ -286,8 +286,8 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
 
 TBOOL AWeaponUpgradeState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_pUnk60 != TNULL && m_pUnk60->Unk11(a_iCommand, a_pEvent) != 0) {
-        OnAnswer(m_pUnk60->Unk13());
+    if (m_pUnk60 != TNULL && m_pUnk60->ProcessCommand(a_iCommand, a_pEvent) != 0) {
+        OnAnswer(m_pUnk60->GetAnswer());
         return TTRUE;
     }
     return TFALSE;

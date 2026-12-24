@@ -23,7 +23,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void PreRenderUpdate(); // slot 22
     virtual void OnCollected(); // slot 72
-    virtual TINT Unk73(); // slot 73
+    virtual TINT GetAmount(); // slot 73
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
     virtual void SetPickupFrozen(TINT a_iUnk); // slot 79

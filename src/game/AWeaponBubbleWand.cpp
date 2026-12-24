@@ -64,7 +64,7 @@ void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
             pBomb->m_iUnk25C = (TINT)m_pEntity;
             pBomb->SetCollisionEnabled(0);
             pBomb->SetPosition(vPosition);
-            pBomb->Unk92(m_iUnk14);
+            pBomb->StartFuse(m_iUnk14);
             if (m_iUnk14 == 1)
                 m_pUnk1C = pBomb;
             else

@@ -16,7 +16,7 @@ TUnk7F00A9AC::TUnk7F00A9AC(AFrontEndMainMenuState *a_pState)
 
 void MainMenuEntryCallback(void *a_pData);
 
-void TUnk7F00A9AC::Unk01()
+void TUnk7F00A9AC::Open()
 {
     TINT iNumEnabled = 0;
     TUINT8 uiBits = g_oTheApp.m_pUnk68->m_pUnkC->m_uiUnkCC;
@@ -41,18 +41,18 @@ void TUnk7F00A9AC::Unk01()
     }
 
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
 }
 
 TUnk7F00A9AC::~TUnk7F00A9AC()
 {
 }
 
-void TUnk7F00A9AC::Unk02()
+void TUnk7F00A9AC::Close()
 {
 }
 
-void TUnk7F00A9AC::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00A9AC::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -73,11 +73,11 @@ void TUnk7F00A9AC::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00A9AC::Unk08()
+void TUnk7F00A9AC::OnDeactivate()
 {
 }
 
-void TUnk7F00A9AC::Unk07()
+void TUnk7F00A9AC::OnActivate()
 {
 }
 

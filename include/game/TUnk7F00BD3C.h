@@ -29,7 +29,7 @@ public:
     virtual void OnResume(AGameState *a_pPreviousState);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
 
     TUnk7F00BD3C *m_pSelf;       // 0x58: the entries' callbacks get its address
     TINT m_iAnswer;              // 0x5C: 2 until an answer is chosen

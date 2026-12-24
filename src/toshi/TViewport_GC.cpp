@@ -36,12 +36,12 @@ void Unk8003E470(TFLOAT *a_pProjection) __asm__("fn_8003E470");
 void Unk8003E3E4(const TFLOAT *a_pProjection) __asm__("fn_8003E3E4");
 void Unk8001FA40(TUnk30 *a_pMatrix) __asm__("fn_8001FA40");
 
-void TViewport::Unk05()
+void TViewport::InitialiseSKU()
 {
     m_oRenderContext.SetCameraMode(1);
 }
 
-void TViewport::Unk06()
+void TViewport::DeinitialiseSKU()
 {
 }
 

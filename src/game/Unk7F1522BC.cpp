@@ -102,7 +102,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
         if (IsTouching(m_oEntries.At(i).m_pEntity) == 0) {
             if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->Unk13(m_oEntries.At(i).m_afUnk20[3]);
+                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(m_oEntries.At(i).m_afUnk20[3]);
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk15C = m_oEntries.At(i).m_afUnk20[3];
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk158 = m_oEntries.At(i).m_afUnk20[5];
             }
@@ -151,7 +151,7 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
     oEntry.m_vecUnk10 = TVector4::VEC_ZERO;
     oEntry.m_afUnk20[0] = 0.0f;
     if (oEntry.m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-        oEntry.m_afUnk20[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->Unk12();
+        oEntry.m_afUnk20[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->GetMaxSpeed();
         oEntry.m_afUnk20[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk15C;
         oEntry.m_afUnk20[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk158;
         // The largest of the three: each arm compares its own value with
@@ -190,7 +190,7 @@ void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
             } else {
                 m_oEntries.At(i).m_afUnk20[0] = m_oEntries.At(i).m_fUnk04;
                 TVector4 oVelocity;
-                pMotor->Unk17(oVelocity);
+                pMotor->GetVelocity(oVelocity);
                 TVector4 oSum = oVelocity + m_vecUnk120;
                 if (oSum.Magnitude() > m_oEntries.At(i).m_afUnk20[2]) {
                     oSum.Normalise();
@@ -198,10 +198,10 @@ void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
                 }
                 TFLOAT fSpeed = TMath::Abs(oSum.Magnitude());
                 TMath::Clip(fSpeed, 0.0f, m_oEntries.At(i).m_afUnk20[2]);
-                pMotor->Unk13(fSpeed);
+                pMotor->SetMaxSpeed(fSpeed);
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk15C = fSpeed;
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk158 = fSpeed * 0.66f;
-                pMotor->Unk18(oSum);
+                pMotor->SetVelocity(oSum);
             }
             // Each branch clears the time itself: the original keeps the
             // 0.0f in a register for the whole loop and shares the two

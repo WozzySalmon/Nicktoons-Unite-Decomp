@@ -62,7 +62,7 @@ void ASBL1RebelFindingState::OnRemoval()
     AMiniGameState::OnRemoval();
 }
 
-TBOOL ASBL1RebelFindingState::Unk27(TFLOAT a_fDeltaTime)
+TBOOL ASBL1RebelFindingState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:

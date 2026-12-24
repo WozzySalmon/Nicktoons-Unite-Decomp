@@ -81,7 +81,7 @@ void ASSeqController::Update(TFLOAT a_fDeltaTime)
     if (!m_vecUnk20.IsEmpty()) {
         for (TINT i = 0; i < m_iNumActors; i++) {
             if (IsActorFlagSet(i, 1))
-                m_apActors[i]->Unk4(a_fDeltaTime);
+                m_apActors[i]->TickActor(a_fDeltaTime);
         }
         T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk20.Begin();
         while (it != m_vecUnk20.End()) {

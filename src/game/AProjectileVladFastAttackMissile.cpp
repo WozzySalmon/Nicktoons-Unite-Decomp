@@ -33,9 +33,9 @@ AProjectileVladFastAttackMissile::~AProjectileVladFastAttackMissile()
 {
 }
 
-void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    AProjectile::Unk05(a_rUnk10, a_rUnk20);
+    AProjectile::FireFrom(a_rUnk10, a_rUnk20);
 
     m_iUnk40 = 0;
     m_fUnk140 = 1.6f;
@@ -70,14 +70,14 @@ void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
 {
     m_iUnk144 = a_iUnk144;
     if (!m_pUnk48) {
-        Unk06();
+        Finish();
         return;
     }
     m_iUnk44 = a_iUnk44;
     m_oHelper80.SetEffectOwner(a_iUnk44);
 }
 
-void AProjectileVladFastAttackMissile::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -97,7 +97,7 @@ void AProjectileVladFastAttackMissile::UpdateExplosion(TFLOAT a_fDeltaTime)
         iFlag = 0;
     if (iFlag == 0) {
         m_iUnk40 = 0;
-        Unk06();
+        Finish();
     }
 }
 
@@ -119,10 +119,10 @@ void AProjectileVladFastAttackMissile::StopEffects()
     m_iUnk44 = 0;
 }
 
-void AProjectileVladFastAttackMissile::Unk07()
+void AProjectileVladFastAttackMissile::OnLifeTimeEnd()
 {
     StopEffects();
-    Unk06();
+    Finish();
 }
 
 void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
@@ -130,14 +130,14 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     m_fUnk140 -= a_fDeltaTime;
     if (m_fUnk140 <= 0.0f) {
         StopEffects();
-        Unk06();
+        Finish();
         return;
     }
 
     TFLOAT fOffset = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 0.1f;
     TVector4 vOld = m_vUnk10;
     vOld.y -= fOffset;
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     TVector4 vCurrent = m_vUnk10;
     vCurrent.y += fOffset;
@@ -165,7 +165,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
         m_pUnk78->m_vPosition = m_vUnk10;
 }
 
-TFLOAT AProjectileVladFastAttackMissile::Unk08()
+TFLOAT AProjectileVladFastAttackMissile::GetShadowHeight()
 {
     return m_pUnk48->m_fUnk5C;
 }

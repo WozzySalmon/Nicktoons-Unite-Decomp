@@ -29,12 +29,12 @@ TUnk7F0899C0::TUnk7F0899C0(ANTWorldEntity *a_pOwner)
 
 TUnk7F0899C0::~TUnk7F0899C0() {}
 
-void *TUnk7F0899C0::Unk4()
+void *TUnk7F0899C0::CreateMarker()
 {
     return new TUnk7F087768(0, 0.87f, g_strUnk80196D14);
 }
 
-TINT TUnk7F0899C0::Unk5()
+TINT TUnk7F0899C0::GetMode()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     if (pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(1), 1))
@@ -42,7 +42,7 @@ TINT TUnk7F0899C0::Unk5()
     return 0;
 }
 
-TINT TUnk7F0899C0::Unk10(ANTWorldEntity &a_rTarget)
+TINT TUnk7F0899C0::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)&a_rTarget - 0x10);

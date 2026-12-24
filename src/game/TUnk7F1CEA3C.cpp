@@ -19,7 +19,7 @@ TUnk7F1CEA3C::TUnk7F1CEA3C(AInGameMainMenuState *a_pState)
 
 TUnk7F1CEA3C::~TUnk7F1CEA3C()
 {
-    Unk10();
+    OnDeactivate();
     m_pUnk12C->RemoveFromParent();
     m_pUnk124->RemoveFromParent();
     delete m_pUnk12C;
@@ -48,7 +48,7 @@ void TUnk7F1CEA3C::CreateTextBox()
     m_pUnk124->AddChildTail(m_pUnk12C);
 }
 
-void TUnk7F1CEA3C::Unk09()
+void TUnk7F1CEA3C::OnActivate()
 {
     if (m_iUnk128 != 0) {
         ShowBox(1);
@@ -58,7 +58,7 @@ void TUnk7F1CEA3C::Unk09()
         g_oTheApp.SetUnk78(1);
 }
 
-void TUnk7F1CEA3C::Unk10()
+void TUnk7F1CEA3C::OnDeactivate()
 {
     ShowBox(0);
     g_oTheApp.SetUnk78(0);
@@ -74,7 +74,7 @@ TBOOL TUnk7F1CEA3C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TTRUE;
 }
 
-void TUnk7F1CEA3C::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1CEA3C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk134 == 0) {
         m_fUnk130 += a_fDeltaTime;
@@ -118,10 +118,10 @@ void TUnk7F1CEA3C::ShowBox(TINT a_bShow)
         m_pUnk124->SetFlag(1, a_bShow == 1);
 }
 
-void TUnk7F1CEA3C::Unk01()
+void TUnk7F1CEA3C::Open()
 {
 }
 
-void TUnk7F1CEA3C::Unk02()
+void TUnk7F1CEA3C::Close()
 {
 }

@@ -66,39 +66,39 @@ public:
 #else
     virtual ANTWorldEntity *GetOwner();
 #endif
-    virtual TINT Unk3() = 0;
-    virtual void *Unk4() = 0;
+    virtual TINT GetMarkerSlot() = 0;
+    virtual void *CreateMarker() = 0;
     // fn_7F089510 returns 2.
 #ifdef TUNK7F08861C_DEFINE_INLINES
-    virtual TINT Unk5() { return 2; }
+    virtual TINT GetMode() { return 2; }
 #else
-    virtual TINT Unk5();
+    virtual TINT GetMode();
 #endif
     // fn_7F089518 returns 0.
 #ifdef TUNK7F08861C_DEFINE_INLINES
-    virtual TINT Unk6() { return 0; }
+    virtual TINT MarksOwner() { return 0; }
 #else
-    virtual TINT Unk6();
+    virtual TINT MarksOwner();
 #endif
     // fn_7F089520 returns 5.
 #ifdef TUNK7F08861C_DEFINE_INLINES
-    virtual TINT Unk7() { return 5; }
+    virtual TINT GetMaxTargets() { return 5; }
 #else
-    virtual TINT Unk7();
+    virtual TINT GetMaxTargets();
 #endif
-    // fn_7F089528 returns Unk7().
+    // fn_7F089528 returns GetMaxTargets().
 #ifdef TUNK7F08861C_DEFINE_INLINES
-    virtual TINT Unk8() { return Unk7(); }
+    virtual TINT GetNumMarkers() { return GetMaxTargets(); }
 #else
-    virtual TINT Unk8();
+    virtual TINT GetNumMarkers();
 #endif
     // fn_7F08955C returns 1.0f.
 #ifdef TUNK7F08861C_DEFINE_INLINES
-    virtual TFLOAT Unk9() { return 1.0f; }
+    virtual TFLOAT GetRange() { return 1.0f; }
 #else
-    virtual TFLOAT Unk9();
+    virtual TFLOAT GetRange();
 #endif
-    virtual TINT Unk10(ANTWorldEntity &a_rTarget) = 0;
+    virtual TINT RateTarget(ANTWorldEntity &a_rTarget) = 0;
 
     // The per-frame update. It drops the targets that are out
     // of range, finds new ones around the owner and gives each a marker

@@ -39,7 +39,7 @@ public:
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual TINT Unk145(); // slot 145 (inline)
+    virtual TINT GetEnemyType(); // slot 145 (inline)
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
     virtual void SetFrozen(TINT a_iUnk); // slot 156
@@ -83,7 +83,7 @@ public:
 
 // The original's inline virtual functions, emitted after its static
 // initialiser in this order.
-inline TINT AWalker::Unk145() { return 0x12; }
+inline TINT AWalker::GetEnemyType() { return 0x12; }
 inline void AWalker::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
 
 #endif

@@ -31,16 +31,16 @@ TUnk7F0895D8::TUnk7F0895D8(ANTWorldEntity *a_pOwner)
 
 TUnk7F0895D8::~TUnk7F0895D8() {}
 
-void *TUnk7F0895D8::Unk4()
+void *TUnk7F0895D8::CreateMarker()
 {
     return new TUnk7F087768(2, 1.0f, s_strInteractionGc.m_oString);
 }
 
-TINT TUnk7F0895D8::Unk10(ANTWorldEntity &a_rTarget)
+TINT TUnk7F0895D8::RateTarget(ANTWorldEntity &a_rTarget)
 {
     TClass *pInteractable = &APropInteractable::ms_oClass;
     if (a_rTarget.GetClass()->IsA(pInteractable))
-        return (a_rTarget.Unk7F08469C() && ((APropInteractable &)a_rTarget).Unk88() == 0) ? 2 : 0;
+        return (a_rTarget.Unk7F08469C() && ((APropInteractable &)a_rTarget).CanBePickedUp() == 0) ? 2 : 0;
     TClass *pValve = &APropValve::ms_oClass;
     if (!a_rTarget.GetClass()->IsA(pValve)) {
         TClass *pAbilityPod = &AAbilityPod::ms_oClass;

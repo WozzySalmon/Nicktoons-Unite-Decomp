@@ -24,7 +24,7 @@ public:
     TINT GetCurrentViewport() const;
     void SetUpCamera(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
                      const AFreeCamera &a_rInfo);
-    virtual void Unk03();
+    virtual void DestroyAll();
 
     TUINT8 m_aUnk08[0x40];       // 0x8..0x47
     TViewport *m_apViewports[4]; // 0x48

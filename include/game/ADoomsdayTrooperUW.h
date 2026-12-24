@@ -15,7 +15,7 @@ public:
     ADoomsdayTrooperUW();
     virtual ~ADoomsdayTrooperUW();
 
-    virtual TINT Unk145(); // slot 145: returns 7
+    virtual TINT GetEnemyType(); // slot 145: returns 7
 };
 
 #endif

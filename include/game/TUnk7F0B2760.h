@@ -13,7 +13,7 @@
 // initialiser.
 class TUnk7F0B2760 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(ACollisionObject *a_pHit);
+    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
 
     TBOOL m_bUnk04; // 0x4: set when a blocker was hit
     TINT m_iUnk08;  // 0x8

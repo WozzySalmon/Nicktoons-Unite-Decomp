@@ -103,12 +103,12 @@ static inline void SetParticlePosition(AParticle *a_pParticle, const TVector4 &a
     a_pParticle->m_vUnk10 = a_rcPosition;
 }
 
-void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
 
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     TVector4 oPos;
     ((ANTWorldEntity *)m_pUnk44)->GetPosition(oPos);
@@ -116,7 +116,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     m_vUnkC0 = oPos;
     m_fUnk40 += a_fDeltaTime;
     if (m_fUnk40 >= 0.4f) {
-        Unk06();
+        Finish();
         return;
     }
 
@@ -182,9 +182,9 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
         m_pUnkD0->Unk7F22BEB0(m_pUnkD0->Unk7F22BF48(i), oPos);
 }
 
-void AProjectileGhostFist::Unk06()
+void AProjectileGhostFist::Finish()
 {
-    AProjectile::Unk06();
+    AProjectile::Finish();
     if (m_pUnkD0) {
         m_pUnkD0->Unk7F229B44();
         m_pUnkD0 = TNULL;
@@ -195,9 +195,9 @@ void AProjectileGhostFist::Unk06()
     }
 }
 
-void AProjectileGhostFist::Unk07()
+void AProjectileGhostFist::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 void AProjectileGhostFist::Unk7F184C44(TINT a_iUnk)

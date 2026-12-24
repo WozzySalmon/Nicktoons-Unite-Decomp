@@ -60,7 +60,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
     case 0x5A:
         return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), a_iUnk);
     case 0x58: {
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         TUnk7F0DB188Motor *pMotor = static_cast<TUnk7F0DB188Motor *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor));
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x58);

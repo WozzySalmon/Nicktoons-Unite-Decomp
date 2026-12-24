@@ -115,7 +115,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     pChar->m_fUnk15C = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
     pChar->m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
     m_iUnk180 = pChar->m_iUnk17C;
-    FindComponent<AGndMotorComponent>()->Unk19(1.0f);
+    FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iBone404 = oModel->GetBone(TString8("ch_r_locator", TNULL));
@@ -146,7 +146,7 @@ void *ASyndicateGrunt::CreateBehaviour()
 {
     ASyndicateGruntBehaviour *pBehaviour = (ASyndicateGruntBehaviour *)
         ASyndicateGruntBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(static_cast<ANTWorldEntity *>(this));
+    pBehaviour->SetOwner(static_cast<ANTWorldEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
     pBehaviour->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
     ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pBehaviour);
@@ -157,7 +157,7 @@ void ASyndicateGrunt::CreateSchedule()
 {
     ASyndicateGruntSchedule *pSchedule = (ASyndicateGruntSchedule *)
         ASyndicateGruntSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(static_cast<ANTWorldEntity *>(this));
+    pSchedule->SetOwner(static_cast<ANTWorldEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
     pSchedule->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
     ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pSchedule);
@@ -263,7 +263,7 @@ void ASyndicateGrunt::ClearProjectile()
         m_fUnk41C = 0.0f;
         // The shock is a projectile (its vtable pointer is TUnk7F16D7CC's
         // word at 0x8): Unk06 (vtable offset 0x38) ends it.
-        reinterpret_cast<AProjectile *>(m_pUnk420)->Unk06();
+        reinterpret_cast<AProjectile *>(m_pUnk420)->Finish();
         m_pUnk420 = TNULL;
     }
 }
@@ -274,8 +274,8 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
     case 0x21:
         if (m_pAnimD0->IsPlayingAnimation(s_strShockSG.m_oString) == 0) {
             if (GetUnk2B4() == 1) {
-                m_oComponents.m_pMotor->Unk26();
-                m_oComponents.m_pMotor->Unk37(1);
+                m_oComponents.m_pMotor->StopImmediate();
+                m_oComponents.m_pMotor->SetMovementLocked(1);
             }
             m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
             SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fUnk28);
@@ -284,8 +284,8 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
     case 0x22:
         if (m_pAnimD0->IsPlayingAnimation(s_strSparkSG.m_oString) == 0) {
             if (m_iUnk2B4 == 1) {
-                m_oComponents.m_pMotor->Unk26();
-                m_oComponents.m_pMotor->Unk37(1);
+                m_oComponents.m_pMotor->StopImmediate();
+                m_oComponents.m_pMotor->SetMovementLocked(1);
             }
             m_pAnimD0->PlayAnimation(s_strSparkSG.m_oString);
         }
@@ -383,20 +383,20 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strShockSG.m_oString && GetUnk2B4() == 1) {
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetUnk2B4() == 1) {
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         ANTWorldEntityAnimated *pAnimated = this;
         if (pAnimated->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);
-        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->StopImmediate();
     } else if (pFrame->m_strName == s_strRestartSG.m_oString) {
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->StopImmediate();
         if (IsDead() == 0) {
             if (GetUnk2B4() != 1)
                 ReturnToIdle(1);
@@ -424,7 +424,7 @@ void ASyndicateGrunt::SetState(TINT a_iState, TFLOAT a_fTime)
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB
         && a_iState != 0xC && a_iState != 0xD) {
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
     }
     AEnemy::SetState(a_iState, a_fTime);
 }
@@ -465,7 +465,7 @@ void ASyndicateGrunt::Unk7F080490(TINT /* a_iUnk */)
 // -1.0f after Unk7F080490's.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
-inline TINT ASyndicateGrunt::Unk145() { return 0; }
+inline TINT ASyndicateGrunt::GetEnemyType() { return 0; }
 inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pUnk80195B7C->m_pUnk4->m_fUnk0; }
 // Its 1.0f comes after the class name in .rodata: deferred inline
 // functions are compiled after the static initialiser.

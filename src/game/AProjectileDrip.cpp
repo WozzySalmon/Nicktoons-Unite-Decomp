@@ -23,10 +23,10 @@ AProjectileDrip::AProjectileDrip()
 
 AProjectileDrip::~AProjectileDrip() {}
 
-void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk44 == TNULL) {
-        Unk06();
+        Finish();
         return;
     }
 
@@ -38,7 +38,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
 
     TVector4 vStart = m_vUnk10;
     TVector4 vDirection = m_vUnk20;
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     m_pUnk44->m_vUnk10 = m_vUnk10;
     vDirection.Normalise();
@@ -63,11 +63,11 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
             }
             ++oIt;
         }
-        Unk06();
+        Finish();
     }
 }
 
-void AProjectileDrip::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDrip::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -85,7 +85,7 @@ void AProjectileDrip::SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLO
     a_pUnk->m_vUnk10 = m_vUnk10;
 }
 
-void AProjectileDrip::Unk06()
+void AProjectileDrip::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -95,12 +95,12 @@ void AProjectileDrip::Unk06()
         m_pUnk44 = TNULL;
         m_iUnk40 = 0;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileDrip::Unk07()
+void AProjectileDrip::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 TFLOAT AProjectileDrip::StrippedNegOne() { return -1.0f; }

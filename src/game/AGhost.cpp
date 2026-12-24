@@ -134,7 +134,7 @@ void AGhost::ResetGhost()
     }
     GHOST_CHAR->Unk7F07F678(1);
     TUnk80195D40::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
-    GHOST_CHAR->FindComponent<AGndMotorComponent>()->Unk19(1.0f);
+    GHOST_CHAR->FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
 }
 
 void *AGhost::CreateBehaviour()
@@ -143,7 +143,7 @@ void *AGhost::CreateBehaviour()
     AGhostBehaviour *pBehaviour =
         static_cast<AGhostBehaviour *>(AGhostBehaviour::ms_oClass.CreateObject());
 
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -156,7 +156,7 @@ void AGhost::CreateSchedule()
     AGhostSchedule *pSchedule =
         (AGhostSchedule *)AGhostSchedule::ms_oClass.CreateObject();
 
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -294,7 +294,7 @@ void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         if (TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) < 0.25f) {
             TVector4 vAway = a_pEntity->GetTranslation() - GHOST_CHAR->GetTranslation();
             vAway.NormaliseXZ();
-            GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vAway);
+            GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vAway);
             GHOST_CHAR->FindComponent<AGhostSchedule>()->StartSchedule(0x32);
         }
     }
@@ -325,7 +325,7 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         SetGhostState(3);
         GHOST_CHAR->SetVisible(1);
         for (TUINT i = 0; i <= 3; i++)
-            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
+            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
         TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
 
         AGhostBehaviour *pBehaviour =
@@ -336,7 +336,7 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         if (a_pVector != TNULL) {
             TVector4 vDirection = *a_pVector - GHOST_CHAR->GetTranslation();
             vDirection.NormaliseXZ();
-            GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
+            GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vDirection);
             m_vUnk450 = GHOST_CHAR->GetTranslation() - *a_pVector;
             m_vUnk450.y = 0.0f;
             m_vUnk450.NormaliseXZ();
@@ -372,7 +372,7 @@ void AGhost::SetFloating(TINT a_iUnk)
 {
     if (a_iUnk) {
         m_iUnk428 = 0;
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk26();
+        GHOST_CHAR->m_oComponents.m_pMotor->StopImmediate();
     } else {
         m_iUnk428 = -1;
         ANTCharEntity *pChar = GHOST_CHAR;
@@ -387,8 +387,8 @@ void AGhost::SetFloating(TINT a_iUnk)
         else
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
         ANTCharEntity *pOwner = GHOST_CHAR;
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk13(pOwner->m_fUnk15C * pOwner->m_fUnk160 + pOwner->m_fUnk15C);
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk26();
+        GHOST_CHAR->m_oComponents.m_pMotor->SetMaxSpeed(pOwner->m_fUnk15C * pOwner->m_fUnk160 + pOwner->m_fUnk15C);
+        GHOST_CHAR->m_oComponents.m_pMotor->StopImmediate();
         TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
     }
@@ -398,10 +398,10 @@ void AGhost::UpdateDashVelocity(TFLOAT a_fDeltaTime)
 {
     const TVector4 &rDirection = GHOST_CHAR->GetFacing();
     TVector4 vVelocity;
-    GHOST_CHAR->m_oComponents.m_pMotor->Unk17(vVelocity);
+    GHOST_CHAR->m_oComponents.m_pMotor->GetVelocity(vVelocity);
     vVelocity.x = rDirection.x * m_fUnk464;
     vVelocity.z = rDirection.z * m_fUnk464;
-    GHOST_CHAR->m_oComponents.m_pMotor->Unk18(vVelocity);
+    GHOST_CHAR->m_oComponents.m_pMotor->SetVelocity(vVelocity);
 }
 
 // Near miss (34 of 93): the original gives the target vector the stack slot
@@ -503,7 +503,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         ANTCharEntity *pChar = GHOST_CHAR;
         ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pUnk124;
         TUnk7F074AC0 &rComponents = pTarget->m_oComponents;
-        rComponents.m_pMotor->Unk37(0);
+        rComponents.m_pMotor->SetMovementLocked(0);
         TClass *pClass = &AZombieBase::ms_oClass;
         if (pTarget->GetClass()->IsA(pClass)) {
             static_cast<AZombieBase *>(pTarget)->SetGhost(pChar);
@@ -530,7 +530,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         if (m_pUnk400 != TNULL)
             m_pUnk400->SetVisible(0);
         for (TUINT i = 0; i <= 3; i++)
-            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
+            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
         break;
     }
     case 7: {
@@ -661,7 +661,7 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 
     if (pFrame->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
         m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk37(0);
+        GHOST_CHAR->m_oComponents.m_pMotor->SetMovementLocked(0);
         GHOST_CHAR->SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
         GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(1);
@@ -697,7 +697,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             TVector4 vToTarget = pTarget->GetTranslation() - GHOST_CHAR->GetTranslation();
             vToTarget.NormaliseXZ();
             vDirection = vToTarget;
-            GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
+            GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vDirection);
         }
         GHOST_CHAR->m_oComponents.m_pMotor->Push(vDirection * 4.0f, 0.85f, -15.0f);
         GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(0);
@@ -723,7 +723,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         TVector4 vDirection = GHOST_CHAR->GetFacing();
         vDirection.NormaliseXZ();
         ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 0;
-        m_fUnk468 = GHOST_CHAR->m_oComponents.m_pMotor->Unk11() * 5.0f;
+        m_fUnk468 = GHOST_CHAR->m_oComponents.m_pMotor->GetCurrentSpeed() * 5.0f;
     } else if (pFrame->m_strName == s_strAGhostTrailStart.m_oString) {
         StartRibbon();
     } else if (pFrame->m_strName == s_strAGhostTrailEnd.m_oString) {

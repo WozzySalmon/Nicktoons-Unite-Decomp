@@ -34,7 +34,7 @@ void AGhostRatBehaviour::SelectSchedule()
         return;
 
     AMotorComponent *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
-    if (pMotor->Unk15() == 0) {
+    if (pMotor->IsOnGround() == 0) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5D);
         return;
     }

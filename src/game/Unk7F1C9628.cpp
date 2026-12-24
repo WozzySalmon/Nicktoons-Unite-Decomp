@@ -15,7 +15,7 @@ TUnk7F1C9628::TUnk7F1C9628(AInGameMainMenuState *a_pState, TUnkCommand a_oComman
 
 TUnk7F1C9628::~TUnk7F1C9628() {}
 
-void TUnk7F1C9628::Unk01()
+void TUnk7F1C9628::Open()
 {
     switch (m_oCommand.m_iCommand) {
     case 4:
@@ -27,5 +27,5 @@ void TUnk7F1C9628::Unk01()
     case 5:
         break;
     }
-    TUnk7F1C8B04::Unk01();
+    TUnk7F1C8B04::Open();
 }

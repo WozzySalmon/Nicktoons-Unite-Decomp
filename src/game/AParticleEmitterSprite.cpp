@@ -26,7 +26,7 @@ TObject *AParticleEmitterSprite::CreateTObject() { return new (g_pUnk800E86D0[0]
 
 AParticleEmitterSprite::AParticleEmitterSprite() {}
 
-AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
+AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 {
     if (CanEmit() == 0)
         return TNULL;
@@ -41,7 +41,7 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     TVector4 vPosition;
     AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
     if (pStrategy) {
-        pStrategy->Unk5(this, &vDirection, &vPosition);
+        pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
         m_pUnkC->m_pUnk0->GetPosition(vPosition);
         vDirection = m_pUnkC->m_vUnk90;
@@ -141,7 +141,7 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     return pParticle;
 }
 
-TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
+TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
                                    TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3,
                                    TFLOAT a_fUnk)
 {

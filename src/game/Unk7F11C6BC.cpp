@@ -256,14 +256,14 @@ void AAbilityPod::SetPodState(TINT a_iState)
                 m_pAnim1BC->SetVisible(0);
                 m_pAnim1BC->StopAnimation(s_strAnimLoop.m_oString);
                 m_pPlayer194->SetState(2, -1.0f);
-                m_pPlayer194->m_oComponents.m_pMotor->Unk41(false);
+                m_pPlayer194->m_oComponents.m_pMotor->SetSlidingDisabled(false);
             }
             break;
         case 2:
             m_pAnim1BC->SetVisible(1);
             m_pAnim1BC->PlayAnimation(s_strAnimLoop.m_oString);
             m_pPlayer194->SetState(0x12, -1.0f);
-            m_pPlayer194->m_oComponents.m_pMotor->Unk41(true);
+            m_pPlayer194->m_oComponents.m_pMotor->SetSlidingDisabled(true);
             {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -2.0f, 0.0f);
@@ -515,7 +515,7 @@ TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
         v.NormaliseXZ();
         return v * 4.0f;
     }
-    return a_rcVec * a_pMotor->Unk11();
+    return a_rcVec * a_pMotor->GetCurrentSpeed();
 }
 
 // A stripped function's constant (-1.0) after GetReactionForce's.

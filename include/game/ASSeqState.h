@@ -31,7 +31,7 @@ public:
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TBOOL Unk7(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
     virtual TBOOL IsMessageShown();
     virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority);
     virtual void HideMessage();
@@ -50,7 +50,7 @@ public:
     const TCHAR *GetPortraitFile(TINT a_iCharacter);
     void SetVibrationDisabled(TINT a_iValue);
 
-    virtual TINT Unk23();
+    virtual TINT CheckForControllerRemoval();
 
     // 0x58: the empty TSingleton base (the sequence state being played)
     TString8 m_oUnk5C;              // 0x5C
@@ -78,6 +78,6 @@ public:
     TFLOAT m_fUnk3A8;               // 0x3A8
 };
 
-inline TINT ASSeqState::Unk23() { return 1; }
+inline TINT ASSeqState::CheckForControllerRemoval() { return 1; }
 
 #endif

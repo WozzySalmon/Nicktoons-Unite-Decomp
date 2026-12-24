@@ -30,7 +30,7 @@ TUnk7F20D7D0::~TUnk7F20D7D0()
     delete m_pUnk54;
 }
 
-void TUnk7F20D7D0::Unk13()
+void TUnk7F20D7D0::Layout()
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -45,7 +45,7 @@ void TUnk7F20D7D0::Tick(TFLOAT a_fDeltaTime)
 {
 }
 
-TBOOL TUnk7F20D7D0::Unk12(TINT a_iKey)
+TBOOL TUnk7F20D7D0::OnKey(TINT a_iKey)
 {
     if (m_iUnk4C == 1 && m_iUnk50 == 0) {
         if (m_iUnk64 == a_iKey) {
@@ -61,7 +61,7 @@ TBOOL TUnk7F20D7D0::Unk12(TINT a_iKey)
     return TFALSE;
 }
 
-TINT TUnk7F20D7D0::Unk14()
+TINT TUnk7F20D7D0::GetChoice()
 {
     return m_iUnk50;
 }

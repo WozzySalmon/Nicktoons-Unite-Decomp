@@ -185,7 +185,7 @@ TBOOL TUnk7F00BD3C::ProcessInput(const TInputInterface::InputEvent *a_pInputEven
     return m_pMenu->ProcessInput(a_pInputEvent);
 }
 
-void TUnk7F00BD3C::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
+void TUnk7F00BD3C::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
 {
 }
 

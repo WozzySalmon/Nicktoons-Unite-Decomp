@@ -17,13 +17,13 @@ public:
     // after the static initialiser.
     virtual ~AParticleEmitterQuad() {}
 
-    virtual AParticle *Unk7(TFLOAT a_fUnused);
-    virtual TINT Unk8();
-    virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rA, TVector4 &a_rB,
+    virtual AParticle *EmitParticle(TFLOAT a_fUnused);
+    virtual TINT GetEmitterType();
+    virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rA, TVector4 &a_rB,
                        TVector4 &a_rC, TVector4 &a_rD, TFLOAT a_fAngle);
 };
 
 // Inline: like Sprite's, this emitter's count is 4 (Mesh's is -1).
-inline TINT AParticleEmitterQuad::Unk8() { return 4; }
+inline TINT AParticleEmitterQuad::GetEmitterType() { return 4; }
 
 #endif

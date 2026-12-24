@@ -68,7 +68,7 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
     }
 }
 
-void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -107,7 +107,7 @@ void AProjectileFleabotBomb::Launch(const TVector4 &a_rUnk20)
         lbl_80196FC8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectileFleabotBomb::Unk06()
+void AProjectileFleabotBomb::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -127,15 +127,15 @@ void AProjectileFleabotBomb::Unk06()
         m_pUnk5C->StopEmitting(0, 1);
         m_pUnk5C = TNULL;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_iUnk54 = -1;
     m_pOwner40 = TNULL;
     m_iUnk50 = 0;
 }
 
-void AProjectileFleabotBomb::Unk07()
+void AProjectileFleabotBomb::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 // The shadow is showing (it holds a particle).
@@ -144,7 +144,7 @@ static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
     return a_rShadow.m_pUnk8 != TNULL;
 }
 
-void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -169,7 +169,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vStart = m_vUnk10;
         TVector4 vDirection = m_vUnk20;
         vDirection.Normalise();
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         if (m_apUnk48[0])
             m_apUnk48[0]->m_vUnk10 = m_vUnk10;
@@ -217,7 +217,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
                 }
                 ++oIt;
             }
-            Unk06();
+            Finish();
             return;
         }
     }

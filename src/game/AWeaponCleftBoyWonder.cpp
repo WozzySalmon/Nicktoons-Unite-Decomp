@@ -72,7 +72,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     }
 }
 
-void AWeaponCleftBoyWonder::Unk64(void *a_pUnk)
+void AWeaponCleftBoyWonder::AttachTo(void *a_pUnk)
 {
     m_pShot->SetEffectOwner((TINT)a_pUnk);
     m_pChin->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
@@ -108,20 +108,20 @@ void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TINT iMode;
     TFLOAT fDist;
     TFLOAT fDot;
-    if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strSlamFireO.m_oString) == 1) {
+    if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strSlamFireO.m_oString) == 1) {
         iMode = 0x15;
         static TFLOAT s_fSlamDot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk34 * 0.017453294f);
         fDot = s_fSlamDot;
         fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk30;
-    } else if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo1.m_oString) == 1 ||
-               static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo1O.m_oString) == 1) {
+    } else if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo1.m_oString) == 1 ||
+               static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo1O.m_oString) == 1) {
         iMode = 0x12;
         static TFLOAT s_fCombo1Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk24 * 0.017453294f);
         fDot = s_fCombo1Dot;
         fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk20;
         ShowTrail(0);
-    } else if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo2.m_oString) == 1 ||
-               static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo2O.m_oString) == 1) {
+    } else if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo2.m_oString) == 1 ||
+               static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo2O.m_oString) == 1) {
         iMode = 0x13;
         static TFLOAT s_fCombo2Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk2C * 0.017453294f);
         fDot = s_fCombo2Dot;
@@ -133,7 +133,7 @@ void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     HitEntitiesInFront(a_rVec, fDist, iMode, fDot);
 }
 
-void AWeaponCleftBoyWonder::Unk68(TINT a_iUnk)
+void AWeaponCleftBoyWonder::SetFiring(TINT a_iUnk)
 {
     m_bOut = a_iUnk;
     if (a_iUnk == 0) {
@@ -175,7 +175,7 @@ void AWeaponCleftBoyWonder::ShowTrail(TINT a_iIndex)
 
 void AWeaponCleftBoyWonder::UpdateTrails(TFLOAT a_fDeltaTime)
 {
-    TVector4 vCentre = static_cast<ANTWorldEntity *>(Unk60())->GetCentre();
+    TVector4 vCentre = static_cast<ANTWorldEntity *>(GetEntity())->GetCentre();
     for (TINT i = 0; i <= 3; i++) {
         if (m_afTrailTimes[i] > 0.0f) {
             TFLOAT fTime = m_afTrailTimes[i] - a_fDeltaTime;
@@ -192,14 +192,14 @@ void AWeaponCleftBoyWonder::UpdateTrails(TFLOAT a_fDeltaTime)
                     break;
                 case 2:
                 {
-                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
+                    TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
                     vOffset.Multiply(-0.75f);
                     vPos.Add(vOffset);
                     break;
                 }
                 case 3:
                 {
-                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
+                    TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
                     vOffset.Multiply(-0.25f);
                     vPos.Add(vOffset);
                     break;
@@ -216,8 +216,8 @@ void AWeaponCleftBoyWonder::UpdateTrails(TFLOAT a_fDeltaTime)
 
 void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
 {
-    TVector4 vPos = static_cast<ANTWorldEntity *>(Unk60())->GetCentre();
-    TMatrix44 oMatrix = static_cast<ANTWorldEntity *>(Unk60())->GetTransform();
+    TVector4 vPos = static_cast<ANTWorldEntity *>(GetEntity())->GetCentre();
+    TMatrix44 oMatrix = static_cast<ANTWorldEntity *>(GetEntity())->GetTransform();
     if (m_aTrails[a_iIndex]) {
         switch (a_iIndex) {
         case 0:
@@ -230,7 +230,7 @@ void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
         case 2:
             oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
         {
-            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
+            TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
             vOffset.Multiply(-0.75f);
             vPos.Add(vOffset);
             break;
@@ -238,7 +238,7 @@ void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
         case 3:
             oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
         {
-            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
+            TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
             vOffset.Multiply(-0.25f);
             vPos.Add(vOffset);
             break;
@@ -325,7 +325,7 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
 
 // Copies emitted after the static initialiser.
 inline TINT AWeaponCleftBoyWonder::GetWeaponType() { return 0xE; }
-inline void *AWeaponCleftBoyWonder::Unk6C() { return m_pChin; }
+inline void *AWeaponCleftBoyWonder::GetWeaponModel() { return m_pChin; }
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

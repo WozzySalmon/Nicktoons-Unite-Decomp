@@ -88,7 +88,7 @@ void TUnk7F1E16F0::Stop()
 
 void TUnk7F1E16F0::UpdateBelowOwner()
 {
-    UpdateAt(TVector4::VEC_ZERO, m_pUnk0->Unk08() * m_fUnkC);
+    UpdateAt(TVector4::VEC_ZERO, m_pUnk0->GetShadowHeight() * m_fUnkC);
 }
 
 void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
@@ -97,7 +97,7 @@ void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
     if (!bHasParticle)
         return;
 
-    TFLOAT fHeight = m_pUnk0->Unk08();
+    TFLOAT fHeight = m_pUnk0->GetShadowHeight();
     TFLOAT fAlpha = 0.0f;
     if (fHeight > fAlpha) {
         TVector4 vPosition = m_pUnk0->m_vUnk10;
@@ -134,7 +134,7 @@ void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
 
 void TUnk7F1E16F0::SetShadowAlpha(TFLOAT a_fAlpha)
 {
-    TFLOAT fScale = m_pUnk0->Unk09();
+    TFLOAT fScale = m_pUnk0->GetShadowScale();
     TUINT32 uiColour = m_uiUnk4;
     TINT iR = uiColour >> 24;
     TINT iG = (uiColour >> 16) & 0xFF;

@@ -773,7 +773,7 @@ extern const TFLOAT g_fProbeGroundCos __asm__("lbl_801981D0");
 // The original's vtable (lbl_80096588) has a null destructor slot.
 class AAINetworkGroundFilter : public TUnk8004FF50 {
 public:
-    virtual TBOOL Unk4(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
 };
 
 void AAINetwork::AutoBuildLinks()
@@ -783,7 +783,7 @@ void AAINetwork::AutoBuildLinks()
 
     AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
     AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
-    pProbe->Unk10(pEntity);
+    pProbe->SetOwner(pEntity);
     pProbe->m_pUnk0C = pEntity;
     pProbe->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.AddComponent(pProbe);

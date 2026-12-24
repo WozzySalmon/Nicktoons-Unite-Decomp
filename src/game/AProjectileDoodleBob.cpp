@@ -97,12 +97,12 @@ void AProjectileDoodleBob::CreateAnimations()
     pSet->AddAnimation(m_pAnim4C);
 }
 
-void AProjectileDoodleBob::Unk07()
+void AProjectileDoodleBob::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -129,7 +129,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                 m_oFlagsB4.Set(4, TFALSE);
             }
             if (m_pUnk88->m_iUnk6C == 1) {
-                Unk06();
+                Finish();
                 return;
             }
             m_pUnk88->UpdateModel();
@@ -159,7 +159,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vPrev = m_vUnk10;
         TVector4 vDirection = m_vUnk20;
         vDirection.Normalise();
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         TMatrix44 oMatrix;
         {
@@ -192,7 +192,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                     StartUnfold();
                 }
                 m_vUnk20.Negate3();
-                AProjectile::Unk03(a_fDeltaTime);
+                AProjectile::Update(a_fDeltaTime);
                 m_vUnk20.Negate3();
                 oMatrix.SetTranslation(vPrev);
                 TVector4 vRotated = m_vUnk20;
@@ -205,7 +205,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                 return;
             }
             if (!pHit->m_pUnk34->IsA(&ANTCharEntity::ms_oClass))
-                Unk06();
+                Finish();
         }
     }
 }
@@ -216,7 +216,7 @@ void AProjectileDoodleBob::HideModel()
     oModel->SetVisible(0);
 }
 
-void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk70 = a_rUnk10;
     m_vUnk60 = a_rUnk20;
@@ -237,7 +237,7 @@ void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_oFlagsB4.Set(6, TFALSE);
 }
 
-void AProjectileDoodleBob::Unk06()
+void AProjectileDoodleBob::Finish()
 {
     m_oFlagsB4.Set(0, TFALSE);
     m_oFlagsB4.Set(2, TFALSE);
@@ -248,7 +248,7 @@ void AProjectileDoodleBob::Unk06()
     if (m_pUnk88)
         TUnk7F12AB84::ms_pSingleton->ReturnDoodle(m_pUnk88);
     m_pUnk88 = TNULL;
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
 void AProjectileDoodleBob::AddForwardVelocity(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)

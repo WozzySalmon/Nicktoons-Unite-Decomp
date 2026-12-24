@@ -17,7 +17,7 @@ public:
     TSTRIPPED ADialogHudElement(Mask a_eMask, TGUIWidget *a_pDialog);
     virtual ~ADialogHudElement();
 
-    virtual void Unknown1(TINT a_iX, TINT a_iY);
+    virtual void SetScreenPosition(TINT a_iX, TINT a_iY);
     virtual void GetDimensions(TINT &a_rWidth, TINT &a_rHeight);
     virtual TBOOL OnAttach();
     virtual void OnDetach();

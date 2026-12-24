@@ -19,7 +19,7 @@ public:
 
     virtual void OnInsertion();
     virtual void OnRemoval();
-    virtual TBOOL Unk27(TFLOAT a_fDeltaTime);
+    virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime);
 
     void Unk7F201B60();
     // TTRUE once every rebel's m_iUnk2F0 is set.

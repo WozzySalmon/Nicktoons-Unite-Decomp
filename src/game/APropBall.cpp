@@ -88,7 +88,7 @@ void APropBall::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, v
     TClass *pClass = a_rObject.GetClass();
     if (pClass->IsA(pOtherClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
-        rEntity.m_oComponents.m_pMotor->Unk17(m_vUnk170);
+        rEntity.m_oComponents.m_pMotor->GetVelocity(m_vUnk170);
         m_vUnk170.y = -4.0f;
     }
 }

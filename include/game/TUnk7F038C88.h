@@ -16,8 +16,8 @@ public:
     virtual ~TUnk7F038C88();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Highlight();
+    virtual void Unhighlight();
 
     void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight);
     void SetSection(T2GUITextureSection *a_pSection);

@@ -44,7 +44,7 @@ void TUnk7F229F98::SetCount(TINT a_iCount)
 
 // Ages the points from the tail to the head; the first one still alive
 // becomes the tail. TFALSE once a finished ribbon has no points left.
-TBOOL TUnk7F229F98::Unk14(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F229F98::Update(TFLOAT a_fDeltaTime)
 {
     TBOOL bFound = TFALSE;
     TFLOAT fAge = a_fDeltaTime * m_fAgeRate;
@@ -97,7 +97,7 @@ TBOOL TUnk7F229F98::Unk14(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void TUnk7F229F98::Unk12()
+void TUnk7F229F98::InitParticles()
 {
     for (TUINT i = 0; i < m_uiCapacity; i++)
         m_oAges[i] = 0.0f;
@@ -138,7 +138,7 @@ void TUnk7F229F98::SetFlag(TUINT16 a_usFlag, TBOOL a_bSet)
 
 // Writes the ribbon as a strip: two vertices per point, faded in over the
 // first m_usUnk74 points and out over the last m_usUnk76.
-void TUnk7F229F98::Unk15()
+void TUnk7F229F98::Render()
 {
     if (m_uiUnk2 <= 1)
         return;

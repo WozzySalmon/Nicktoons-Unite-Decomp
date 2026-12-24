@@ -94,7 +94,7 @@ APhaseSoldier::APhaseSoldier()
     pPath->m_iUnk1C = 4;
 
     AGndMotorComponent *pMotor = FindComponent<AGndMotorComponent>();
-    pMotor->Unk19(1.0f);
+    pMotor->SetGroundFriction(1.0f);
     ANTCharEntity *pChar = this;
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
@@ -121,7 +121,7 @@ APhaseSoldier::~APhaseSoldier()
 APhaseSoldierBehaviour *APhaseSoldier::CreateBehaviour()
 {
     APhaseSoldierBehaviour *pBehaviour = (APhaseSoldierBehaviour *)APhaseSoldierBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -131,7 +131,7 @@ APhaseSoldierBehaviour *APhaseSoldier::CreateBehaviour()
 void APhaseSoldier::CreateSchedule()
 {
     APhaseSoldierSchedule *pSchedule = (APhaseSoldierSchedule *)APhaseSoldierSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -227,7 +227,7 @@ void APhaseSoldier::CancelSummon()
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iUnk150 != 0;
     if (bActive)
-        pSummon->APhaseSoldierSummon::Unk82();
+        pSummon->APhaseSoldierSummon::StopSummon();
 }
 
 TBOOL APhaseSoldier::CanSummon()
@@ -266,12 +266,12 @@ void APhaseSoldier::SetState(TINT a_iState, TFLOAT a_fTime)
         switch (a_iState) {
         case 0x44:
             StartSummon();
-            m_oSummon.Unk81();
+            m_oSummon.StartSummon();
             break;
         case 0x45: {
             APhaseSoldierSummon *pSummon = &m_oSummon;
             if ((TUINT)(pSummon->m_iUnk150 - 1) <= 1U)
-                pSummon->APhaseSoldierSummon::Unk82();
+                pSummon->APhaseSoldierSummon::StopSummon();
             break;
         }
         }
@@ -378,8 +378,8 @@ void APhaseSoldier::PutInPoofer()
 
 void APhaseSoldier::UpdateAttachments()
 {
-    if (m_oSummon.Unk84()) {
-        if (m_oSummon.Unk83()) {
+    if (m_oSummon.IsActive()) {
+        if (m_oSummon.IsSummoning()) {
             ANTCharEntity *pChar = this;
             if (GetState() == 0x44) {
                 TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
@@ -405,7 +405,7 @@ void APhaseSoldier::UpdateAttachmentsCallback(void *a_pArg)
     static_cast<APhaseSoldier *>(a_pArg)->UpdateAttachments();
 }
 
-inline TINT APhaseSoldier::Unk145() { return 0xD; }
+inline TINT APhaseSoldier::GetEnemyType() { return 0xD; }
 
 inline TBOOL APhaseSoldier::Unk7F080464() { return TTRUE; }
 

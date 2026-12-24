@@ -27,9 +27,9 @@ TUnk7F2441E0::~TUnk7F2441E0()
 {
 }
 
-GCSaveLoadState *TUnk7F2441E0::Unk27(TFLOAT a_fDeltaTime)
+GCSaveLoadState *TUnk7F2441E0::RunStep(TFLOAT a_fDeltaTime)
 {
-    GCSaveLoadState::Unk27(a_fDeltaTime);
+    GCSaveLoadState::RunStep(a_fDeltaTime);
 
     if (m_bSucceeded) {
         m_fTime += a_fDeltaTime;

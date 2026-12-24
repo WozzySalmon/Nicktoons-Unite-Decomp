@@ -275,7 +275,7 @@ void ANTCharEntity::CreateBaseComponents()
 void ANTCharEntity::CreateInputComponent()
 {
     APlayerInputComponent *pInput = (APlayerInputComponent *)APlayerInputComponent::ms_oClass.CreateObject();
-    static_cast<ANTEntityComponent *>(pInput)->Unk10(this);
+    static_cast<ANTEntityComponent *>(pInput)->SetOwner(this);
     pInput->m_pUnk0C = this;
     pInput->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pInput);
@@ -286,27 +286,27 @@ void ANTCharEntity::CreateAIComponents()
 {
     m_pUnk170 = CreateBehaviour();
     AAIPathFinder *pPathFinder = (AAIPathFinder *)AAIPathFinder::ms_oClass.CreateObject();
-    pPathFinder->Unk10(this);
+    pPathFinder->SetOwner(this);
     pPathFinder->m_pUnk0C = this;
     pPathFinder->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pPathFinder);
     AAIPath *pPath = (AAIPath *)AAIPath::ms_oClass.CreateObject();
-    pPath->Unk10(this);
+    pPath->SetOwner(this);
     pPath->m_pUnk0C = this;
     pPath->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pPath);
     AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
-    pProbe->Unk10(this);
+    pProbe->SetOwner(this);
     pProbe->m_pUnk0C = this;
     pProbe->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pProbe);
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
-    pNavigator->Unk10(this);
+    pNavigator->SetOwner(this);
     pNavigator->m_pUnk0C = this;
     pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pNavigator);
     AAISteer *pSteer = (AAISteer *)AAISteer::ms_oClass.CreateObject();
-    pSteer->Unk10(this);
+    pSteer->SetOwner(this);
     pSteer->m_pUnk0C = this;
     pSteer->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSteer);
@@ -316,7 +316,7 @@ void ANTCharEntity::CreateAIComponents()
 void *ANTCharEntity::CreateBehaviour()
 {
     AAIBehaviour *pBehaviour = (AAIBehaviour *)AAIBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -326,7 +326,7 @@ void *ANTCharEntity::CreateBehaviour()
 void ANTCharEntity::CreateSchedule()
 {
     AAISchedule *pSchedule = (AAISchedule *)AAISchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -335,7 +335,7 @@ void ANTCharEntity::CreateSchedule()
 void *ANTCharEntity::CreateMotor()
 {
     AGndMotorComponent *pMotor = (AGndMotorComponent *)AGndMotorComponent::ms_oClass.CreateObject();
-    pMotor->Unk10(this);
+    pMotor->SetOwner(this);
     pMotor->m_pUnk0C = this;
     pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pMotor);
@@ -345,7 +345,7 @@ void *ANTCharEntity::CreateMotor()
 void *ANTCharEntity::CreateActorComponent()
 {
     AActorComponent *pActor = (AActorComponent *)AActorComponent::ms_oClass.CreateObject();
-    pActor->Unk10(this);
+    pActor->SetOwner(this);
     pActor->m_pUnk0C = this;
     pActor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pActor);
@@ -355,7 +355,7 @@ void *ANTCharEntity::CreateActorComponent()
 
 void ANTCharEntity::ReturnToIdle(TINT a_iForce)
 {
-    if (a_iForce != 0 || m_oComponents.m_pMotor->Unk15() != 0)
+    if (a_iForce != 0 || m_oComponents.m_pMotor->IsOnGround() != 0)
         SetState(2, -1.0f);
 }
 
@@ -379,8 +379,8 @@ void ANTCharEntity::CheckLanding()
     switch (GetState()) {
     case 0x14:
     case 0x16:
-        m_oComponents.m_pMotor->Unk17(oVelocity);
-        if (m_oComponents.m_pMotor->Unk14(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->Unk15() != 0) {
+        m_oComponents.m_pMotor->GetVelocity(oVelocity);
+        if (m_oComponents.m_pMotor->FindGroundContact(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->IsOnGround() != 0) {
             if (oVelocity.y >= 0.0f) {
                 m_pAnimD0->KillAllAnimations();
                 SetState(0x17, -1.0f);
@@ -427,13 +427,13 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
         else if (static_cast<ABarHudElement *>(m_pUnk184)->m_iUnk20 == 1)
             static_cast<ABarHudElement *>(m_pUnk184)->SetFlashing(0);
     }
-    if (!m_oComponents.m_pMotor->Unk15()) {
+    if (!m_oComponents.m_pMotor->IsOnGround()) {
         if (m_fUnk228 > 0.0f) {
             m_fUnk228 -= a_fDeltaTime;
         } else {
-            m_oComponents.m_pMotor->Unk39(0);
+            m_oComponents.m_pMotor->SetGravityDisabled(0);
             if (GetState() != 0x92 && GetState() != 0x85 && GetState() != 0x8A)
-                m_oComponents.m_pMotor->Unk37(0);
+                m_oComponents.m_pMotor->SetMovementLocked(0);
         }
     }
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
@@ -476,7 +476,7 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
         }
     }
     TUnk7F074AB4 *pMotor = m_oComponents.GetMotor();
-    if (pMotor->Unk15() && pMotor->Unk16()) {
+    if (pMotor->IsOnGround() && pMotor->IsOnTerrain()) {
         if (m_oComponents.GetMoveProbe()->IsStandablePosition(GetCentre(), g_fUnk80195A9C, 0, 2.0f)) {
             GetPosition(m_vUnk2D0);
             m_vUnk2D0.y -= 0.2f;
@@ -571,10 +571,10 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
         TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
         switch (a_iState) {
         case 0:
-            pMotor->Unk13(m_fUnk158 * m_fUnk160 + m_fUnk158);
+            pMotor->SetMaxSpeed(m_fUnk158 * m_fUnk160 + m_fUnk158);
             break;
         case 1:
-            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
             break;
         case 0x14:
             m_iUnk2B0 = 0;
@@ -584,17 +584,17 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
         // a_iState in global allocation (this in r31, as in the original).
         case 2:
         case 3:
-            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
             break;
         case 0xB:
         case 0xE:
         case 0x16:
         case 0x81:
-            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
             break;
         case 0xC:
         case 0xD:
-            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
             LaunchKnockback(0);
             break;
         case 0x17:
@@ -610,8 +610,8 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
         case 0x82:
         case 0x83:
         case 0xAB:
-            pMotor->Unk26();
-            pMotor->Unk13(0.0f);
+            pMotor->StopImmediate();
+            pMotor->SetMaxSpeed(0.0f);
             break;
         }
         PlayStateAnimation(a_iState);
@@ -640,12 +640,12 @@ void ANTCharEntity::TurnTowardsTarget()
         TVector4 vFacing = m_pUnk16C->GetTranslation() - GetTranslation();
         vFacing.NormaliseXZ();
         TVector4 vVelocity;
-        m_oComponents.m_pMotor->Unk17(vVelocity);
+        m_oComponents.m_pMotor->GetVelocity(vVelocity);
         TVector4 vDirection = vVelocity;
         vDirection.NormaliseXZ();
         if (vVelocity.MagnitudeSqXZ() != 0.0f && vDirection.x * vFacing.x + vDirection.z * vFacing.z <= 0.0f)
             return;
-        m_oComponents.m_pMotor->Unk25(vFacing);
+        m_oComponents.m_pMotor->SetFacing(vFacing);
     }
 }
 
@@ -685,7 +685,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
     case 0x8B:
         if (CanBeControlled()) {
             m_pAnimD0->KillAllAnimations();
-            m_oComponents.GetMotor()->Unk37(0);
+            m_oComponents.GetMotor()->SetMovementLocked(0);
             SetControlled(1, reinterpret_cast<TObject *>(SenderEntity(a_pUnk)));
             SetState(2, -1.0f);
             return;
@@ -796,22 +796,22 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     }
     if (pName == s_strANTCharEntityRestart.m_oString.GetPtr()) {
         if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
-            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->SetFaceVelocity(1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
-            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->StopImmediate();
             SetState(2, -1.0f);
             SetPlayerControlled(IsPlayerControlled());
         }
     } else {
         if (pName == lbl_80197104.GetPtr()) {
-            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->SetFaceVelocity(1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
             ReturnToIdle(1);
             return;
         }
         if (pName == lbl_801971D8.GetPtr()) {
             m_oComponents.m_pMotor->Unk7F0BB174(1);
-            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->SetFaceVelocity(1);
             ReturnToIdle(1);
         }
     }
@@ -841,7 +841,7 @@ void ANTCharEntity::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 void ANTCharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
 {
     {
-        TVector4 vDirection = m_oComponents.m_pMotor->Unk24();
+        TVector4 vDirection = m_oComponents.m_pMotor->GetFacing();
         vDirection.NormaliseXZ();
         TVector4 vUnk;
         GetTurnSettings(GetState(), vUnk);
@@ -856,7 +856,7 @@ void ANTCharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
 // slot 11 is below lbl_801959C0, another then; none for other moves.
 TPString8 ANTCharEntity::GetJumpAnimation(TINT a_iMove)
 {
-    if (m_oComponents.m_pMotor->Unk11() >= lbl_801959C0) {
+    if (m_oComponents.m_pMotor->GetCurrentSpeed() >= lbl_801959C0) {
         switch (a_iMove) {
         case 20:
             return lbl_801970EC;
@@ -975,7 +975,7 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
         else
             strAnim = lbl_80196FF0;
         if (m_pAnimD0->IsPlayingAnimation(strAnim) != 0) {
-            TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
+            TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
             TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C4);
             m_pAnimD0->SetAnimationSpeed(strAnim, fSpeed);
         } else {
@@ -985,7 +985,7 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
     }
     case 0:
         if (m_pAnimD0->IsPlayingAnimation(lbl_801972C4) != 0) {
-            TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
+            TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
             TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C8);
             m_pAnimD0->SetAnimationSpeed(lbl_801972C4, fSpeed);
             return;
@@ -1033,9 +1033,9 @@ TINT ANTCharEntity::CanGrow()
 
 // The scripted sequence instructions (slot 5): 0 places the character, 2
 // walks it to a position (through its actor component), 1 turns it.
-TBOOL ANTCharEntity::Unk5(TINT a_iType, void *a_pInstruction)
+TBOOL ANTCharEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
 {
-    if (!Unk8())
+    if (!IsIdle())
         return TFALSE;
     switch (a_iType) {
     case 0: {
@@ -1046,11 +1046,11 @@ TBOOL ANTCharEntity::Unk5(TINT a_iType, void *a_pInstruction)
         SetMatrix(TMatrix44::IDENTITY);
         SetPosition(vPos);
         m_vUnk2D0 = vPos;
-        m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+        m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         TMatrix44 mTransform = GetTransform();
         mTransform.Unk7F2932B8(pPlace->m_fYaw * 0.017453294f);
         SetMatrix(mTransform);
-        m_oComponents.m_pMotor->Unk25(GetFacing());
+        m_oComponents.m_pMotor->SetFacing(GetFacing());
         m_iUnk30 = a_iType;
         break;
     }
@@ -1059,18 +1059,18 @@ TBOOL ANTCharEntity::Unk5(TINT a_iType, void *a_pInstruction)
         TVector4 vPos(pWalk->m_fX, pWalk->m_fY, pWalk->m_fZ, 1.0f);
         vPos.Multiply(-1.0f);
         vPos.x = -vPos.x;
-        FindComponent<AActorComponent>()->Unk11(vPos.x, vPos.y, vPos.z, pWalk->m_iUnk18 == 1);
+        FindComponent<AActorComponent>()->StartMove(vPos.x, vPos.y, vPos.z, pWalk->m_iUnk18 == 1);
         m_iUnk30 = 1;
         break;
     }
     case 1: {
         ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
-        ((AActorComponent *)m_oComponents.m_pUnk14)->Unk12(pTurn->m_fAngle, pTurn->m_fTime);
+        ((AActorComponent *)m_oComponents.m_pUnk14)->StartTurn(pTurn->m_fAngle, pTurn->m_fTime);
         m_iUnk30 = 2;
         break;
     }
     default:
-        return ANTWorldEntityAnimated::Unk5(a_iType, a_pInstruction);
+        return ANTWorldEntityAnimated::StartInstruction(a_iType, a_pInstruction);
     }
     return TTRUE;
 }
@@ -1078,7 +1078,7 @@ TBOOL ANTCharEntity::Unk5(TINT a_iType, void *a_pInstruction)
 // Slot 6, as ACrocker's and ACalamitous's: a scripted sequence takes
 // (a_iUnk1 != 0) or gives back control. It first drops the attachments and
 // particle effects, as ANTWorldEntityAnimated's does.
-TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_pEntity = TNULL;
@@ -1129,7 +1129,7 @@ TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
-            m_oComponents.m_pMotor->Unk25(vDirection);
+            m_oComponents.m_pMotor->SetFacing(vDirection);
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->SetPositionAndDirection(m_vTranslation, GetFacing());
         }
@@ -1145,7 +1145,7 @@ TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return TFALSE;
 }
 
-TBOOL ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
+TBOOL ANTCharEntity::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
 {
     TINT iValue;
     switch (m_iUnk30) {
@@ -1164,7 +1164,7 @@ TBOOL ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
         }
         break;
     default:
-        return ANTWorldEntityAnimated::Unk7(a_iMode, a_pInstance, a_fUnk);
+        return ANTWorldEntityAnimated::UpdateInstruction(a_iMode, a_pInstance, a_fUnk);
     }
     return TFALSE;
 }
@@ -1297,7 +1297,7 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
         TVector4 vFacing = vJump;
         vFacing.Negate3(vFacing);
         vFacing.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vFacing);
+        m_oComponents.m_pMotor->SetFacing(vFacing);
         m_oComponents.m_pMotor->Unk7F0BB174(0);
         Unk7F07E49C(vJump);
         break;
@@ -1403,7 +1403,7 @@ TBOOL ANTCharEntity::IsKnockedBack()
     if (GetState() == 3 || GetState() == 0x81 || GetState() == 0xB || GetState() == 0xC
         || GetState() == 0xD)
         return 1;
-    return m_oComponents.m_pMotor->Unk31() > 0.0f;
+    return m_oComponents.m_pMotor->GetPushTime() > 0.0f;
 }
 
 TINT ANTCharEntity::Unk7F07EB70(TINT) { return -1; }
@@ -1553,10 +1553,10 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
     vFacing.Negate3();
     vFacing.w = 1.0f;
     vFacing.NormaliseXZ();
-    m_oComponents.m_pMotor->Unk25(vFacing);
-    m_oComponents.m_pMotor->Unk43(0);
+    m_oComponents.m_pMotor->SetFacing(vFacing);
+    m_oComponents.m_pMotor->SetFaceVelocity(0);
     m_oComponents.m_pMotor->Unk7F0BB174(0);
-    m_oComponents.m_pMotor->Unk39(0);
+    m_oComponents.m_pMotor->SetGravityDisabled(0);
 }
 
 void ANTCharEntity::Unk7F07F5BC(TINT a_iUnk)
@@ -1669,7 +1669,7 @@ void ANTCharEntity::SetControlled(TINT a_iOn, TObject *a_pOther)
         FindComponent<AAISchedule>()->SetUnk10(0);
         FindComponent<AAIBehaviour>()->SetUnk10(0);
         FindComponent<AAINavigator>()->SetUnk10(0);
-        FindComponent<AMotorComponent>()->Unk19(10.0f);
+        FindComponent<AMotorComponent>()->SetGroundFriction(10.0f);
         ResetComponents();
     } else {
         m_iUnk2B4 = 0;
@@ -1677,7 +1677,7 @@ void ANTCharEntity::SetControlled(TINT a_iOn, TObject *a_pOther)
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
         FindComponent<AAINavigator>()->SetUnk10(1);
-        FindComponent<AMotorComponent>()->Unk19(0.0f);
+        FindComponent<AMotorComponent>()->SetGroundFriction(0.0f);
         ResetComponents();
     }
 }
@@ -1685,7 +1685,7 @@ void ANTCharEntity::SetControlled(TINT a_iOn, TObject *a_pOther)
 void ANTCharEntity::ReturnToSafePosition()
 {
     SetPosition(m_vUnk2D0);
-    m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+    m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
 }
 
 inline TBOOL ANTCharEntity::IsPlayerControlled() { return m_iUnk284; }

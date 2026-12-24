@@ -18,7 +18,7 @@ public:
     virtual ~AGhostGeneric();
 
     virtual void UpdateAttachments(); // slot 55
-    virtual TINT Unk145(); // slot 145
+    virtual TINT GetEnemyType(); // slot 145
     static void UpdateAttachmentsCallback(void *a_pArg);
 };
 

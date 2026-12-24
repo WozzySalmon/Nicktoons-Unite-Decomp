@@ -57,7 +57,7 @@ AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
 
 AProjectileCrockerPowerDrain::~AProjectileCrockerPowerDrain() {}
 
-void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -106,7 +106,7 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     }
 }
 
-void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
 {
     m_fTime += a_fDeltaTime;
     switch (m_iState) {
@@ -127,7 +127,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
         TVector4 oDirection(m_vUnk20);
         oDirection.Normalise();
         SteerVelocity(a_fDeltaTime);
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
         TUnk7F063540Hits oHits;
@@ -207,13 +207,13 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
         UpdateRing(a_fDeltaTime, 1);
         pBurst->Update(a_fDeltaTime);
         if (pBurst->m_fUnkC == -1.0f && m_afRingTimes[0] == 0.0f && m_afRingTimes[1] == 0.0f)
-            Unk06();
+            Finish();
         break;
     }
     }
 }
 
-void AProjectileCrockerPowerDrain::Unk06()
+void AProjectileCrockerPowerDrain::Finish()
 {
     AModelInstance *pModel = m_oModel.Get();
     if (pModel) {
@@ -230,13 +230,13 @@ void AProjectileCrockerPowerDrain::Unk06()
     StopEffects();
     m_pHitPlayer = TNULL;
     m_iState = 0;
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
-void AProjectileCrockerPowerDrain::Unk07()
+void AProjectileCrockerPowerDrain::OnLifeTimeEnd()
 {
     m_oBurst.Cancel();
-    Unk06();
+    Finish();
 }
 
 void AProjectileCrockerPowerDrain::StopEffects()
@@ -279,7 +279,7 @@ void AProjectileCrockerPowerDrain::HitPlayersNearby()
         if (apFound[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
             AMotorComponent *pMotor = (AMotorComponent *)pEntity->m_oComponents.m_pMotor;
-            if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
+            if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                 pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x5B, &m_vUnk10);
         }
     }

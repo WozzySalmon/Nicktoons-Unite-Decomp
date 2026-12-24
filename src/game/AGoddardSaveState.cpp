@@ -105,7 +105,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         delete m_pUnk5C;
         m_pUnk5C = TNULL;
         TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iUnk60, g_oTheApp.m_pUnk68);
-        pMenu->Unk33();
+        pMenu->SaveGame();
         AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
         m_iStep = 3;
         break;

@@ -23,7 +23,7 @@ public:
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void PreRenderUpdate(); // slot 22
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
-    virtual TINT Unk145(); // slot 145: returns 3
+    virtual TINT GetEnemyType(); // slot 145: returns 3
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
 
@@ -32,6 +32,6 @@ public:
     TUINT8 m_aUnk438[0x8];       // 0x438..0x43F
 };
 
-inline TINT ASyndicateGruntW::Unk145() { return 3; }
+inline TINT ASyndicateGruntW::GetEnemyType() { return 3; }
 
 #endif

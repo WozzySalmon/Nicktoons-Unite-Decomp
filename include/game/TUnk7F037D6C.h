@@ -18,10 +18,10 @@ public:
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Highlights the picture (colour 0xFFFF8080) / puts it back (white).
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Highlight();
+    virtual void Unhighlight();
     // Moves the animation on by a_fDeltaTime.
-    virtual void Unk13(TFLOAT a_fDeltaTime);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
 
     // Sets the picture's size.
     void SetPictureSize(TFLOAT a_fWidth, TFLOAT a_fHeight);

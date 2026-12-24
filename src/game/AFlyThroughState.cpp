@@ -121,7 +121,7 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-TBOOL AFlyThroughState::Unk7(void *a_pUnk)
+TBOOL AFlyThroughState::OnDeviceRemoved(void *a_pUnk)
 {
     return TTRUE;
 }

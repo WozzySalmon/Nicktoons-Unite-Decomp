@@ -31,7 +31,7 @@ public:
     virtual void CreateSchedule(); // slot 136: adds a schedule
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
 
-    virtual TBOOL Unk146(const TPString8 &a_rName); // slot 146
+    virtual TBOOL PlayIfNotPlaying(const TPString8 &a_rName); // slot 146
 
     bool IsAnimationEnding(const TPString8 &a_rName, TFLOAT a_fDeltaTime);
     void TriggerTargets();

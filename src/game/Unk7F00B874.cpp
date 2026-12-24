@@ -40,12 +40,12 @@ public:
             case -7:
                 break;
             default:
-                m_pScreen->Unk10(6);
+                m_pScreen->SetStep(6);
                 return;
             }
         }
 
-        m_pScreen->Unk10(6);
+        m_pScreen->SetStep(6);
         TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(0);
         AGameStateController::ms_pSingleton->Unk7F011918(pState);
     }
@@ -64,7 +64,7 @@ void Unk7F00BC14(void *a_pData);
 void Unk7F00BC24(void *a_pData);
 void Unk7F00BC34(void *a_pData);
 
-void TUnk7F00B874::Unk01()
+void TUnk7F00B874::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
@@ -76,7 +76,7 @@ void TUnk7F00B874::Unk01()
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;
-    TUnk7F00B270::Unk01();
+    TUnk7F00B270::Open();
     SetMenuMusic(1);
 }
 
@@ -84,7 +84,7 @@ TUnk7F00B874::~TUnk7F00B874()
 {
 }
 
-void TUnk7F00B874::Unk02()
+void TUnk7F00B874::Close()
 {
 }
 
@@ -93,7 +93,7 @@ TBOOL TUnk7F00B874::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00B874::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -104,7 +104,7 @@ void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
         break;
     case 3: {
         TUnk7F00BC4C *pSaveLoad = new TUnk7F00BC4C(this);
-        pSaveLoad->Unk28();
+        pSaveLoad->CheckCard();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iUnk08 = 4;
@@ -118,13 +118,13 @@ void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00B874::Unk07()
+void TUnk7F00B874::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-void TUnk7F00B874::Unk08()
+void TUnk7F00B874::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);

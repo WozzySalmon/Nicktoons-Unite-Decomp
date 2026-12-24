@@ -16,12 +16,12 @@ public:
     // Inline; GCC writes it out of line here (the vtable is emitted in this
     // unit) and the original linker removed that unused copy.
     TSTRIPPED TUnk7F076068(ANTWorldEntity *a_pEntity);
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity; // 0x4
 };
 
 inline TUnk7F076068::TUnk7F076068(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
-inline TBOOL TUnk7F076068::Unk1(ANTWorldEntity *a_pEntity) { return m_pEntity != a_pEntity; }
+inline TBOOL TUnk7F076068::Accept(ANTWorldEntity *a_pEntity) { return m_pEntity != a_pEntity; }
 
 #endif

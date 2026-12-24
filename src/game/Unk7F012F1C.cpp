@@ -51,7 +51,7 @@ TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState)
         bResult = TTRUE;
         if (TUnk80195958::IsSingletonCreated() == 1)
             TUnk80195958::ms_pSingleton->m_iUnk94 = bResult;
-        a_pState->Unk25(static_cast<TInputDevice *>(a_pDevice));
+        a_pState->OnPlayerDeviceRemoved(static_cast<TInputDevice *>(a_pDevice));
         if (pDevice != TNULL) {
             TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
             pPlayers->ClearController(pPlayers->GetPlayerIndex(pDevice));

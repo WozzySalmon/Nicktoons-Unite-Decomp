@@ -13,10 +13,10 @@ public:
     virtual ~TUnk7F20E4B0();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11(TUINT32 a_uiColour);
-    virtual TUINT32 Unk12();
-    virtual void Unk15(TFLOAT a_fAlpha);
-    virtual TFLOAT Unk16();
+    virtual void SetBaseColour(TUINT32 a_uiColour);
+    virtual TUINT32 GetBaseColour();
+    virtual void SetAnimatedAlpha(TFLOAT a_fAlpha);
+    virtual TFLOAT GetAnimatedAlpha();
 
     // Sets the font, the text and the scale.
     void SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);

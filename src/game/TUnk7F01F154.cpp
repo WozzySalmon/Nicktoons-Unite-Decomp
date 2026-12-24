@@ -25,7 +25,7 @@ TUnk7F01F154::TUnk7F01F154(void *a_pUnk)
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE9);
     oRecord.m_p04 = "Walker";
-    SetRecord(this, oRecord);
+    ::SetRecord(this, oRecord);
     TUnk7F016E88Rect oRect(0, 0, 0, 0);
     oRect.m_iX = (TINT)pUnk->m_pUnk00;
     oRect.m_iY = (TINT)pUnk->m_pUnk04;

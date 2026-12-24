@@ -86,7 +86,7 @@ void T2GUIRectangle::Render()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
     pRenderer->SetMaterial(m_pUnk4C);
-    pRenderer->Unk11(m_iUnk3C);
+    pRenderer->SetColour(m_iUnk3C);
     TVector2 *pSize = (TVector2 *)&m_fUnk34;
     TVector2 vecMin;
     vecMin = *pSize;

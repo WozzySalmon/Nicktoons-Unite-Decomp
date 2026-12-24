@@ -103,7 +103,7 @@ AFleabotBoss::AFleabotBoss()
         pChar->m_iUnk17C = g_pUnk80195B1C->m_piUnk0[3];
         m_iUnk180 = pChar->m_iUnk17C;
     }
-    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     ANTCharEntity *pChar = this;
     m_oUnk84.Set(2, TFALSE);
     {
@@ -288,7 +288,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
             TVector4 vPosition = m_vTranslation;
             vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
             SetPosition(vPosition);
-        } else if (m_oComponents.GetMotor()->Unk15() || m_oComponents.GetMotor()->m_iUnk80 == 2) {
+        } else if (m_oComponents.GetMotor()->IsOnGround() || m_oComponents.GetMotor()->m_iUnk80 == 2) {
             // Landed: stomp.
             m_iUnk428 = 0;
             SetState(0x63, -1.0f);
@@ -486,7 +486,7 @@ void *AFleabotBoss::CreateBehaviour()
     ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
     AFleabotBossBehaviour *pBehaviour =
         (AFleabotBossBehaviour *)AFleabotBossBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pOwner);
+    pBehaviour->SetOwner(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.AddComponent(pBehaviour);
@@ -497,7 +497,7 @@ void AFleabotBoss::CreateSchedule()
     ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
     AFleabotBossSchedule *pSchedule =
         (AFleabotBossSchedule *)AFleabotBossSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pOwner);
+    pSchedule->SetOwner(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.AddComponent(pSchedule);
@@ -528,7 +528,7 @@ void AFleabotBoss::SpawnMinions()
     // Summons mini fleabots at the waypoint best placed for them until there
     // are as many as the tuning allows.
     TINT iBest = 0;
-    for (TINT iCount = ((AFleabotBossBehaviour *)m_oComponents.m_pBehaviour)->Unk67();
+    for (TINT iCount = ((AFleabotBossBehaviour *)m_oComponents.m_pBehaviour)->CountMiniFleabots();
          iCount < g_pUnk80195B1C->m_pUnkC->m_iUnk7C; iCount++) {
         TFLOAT fBest = 0.0f;
         for (TINT i = 0; i <= 4; i++) {
@@ -714,14 +714,14 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         ANTCharEntity *pChar = this;
         TUnk7F074AC0 &rComponents = pChar->m_oComponents;
         TVector4 vPosition = GetWantedPosition();
-        rComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
+        rComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = 50.0f;
         SetPosition(vPosition);
         rComponents.GetMotor()->Push(vVelocity, 0.0f, vVelocity.y);
-        rComponents.GetMotor()->Unk25(GetWantedFacing());
+        rComponents.GetMotor()->SetFacing(GetWantedFacing());
         if (!m_pAnimD0->IsPlayingAnimation(lbl_801970CC))
             m_pAnimD0->PlayAnimation(lbl_801970CC);
         break;
@@ -730,7 +730,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         if (!m_pAnimD0->IsPlayingAnimation(lbl_801970D8))
             m_pAnimD0->PlayAnimation(lbl_801970D8);
         ANTCharEntity *pChar = this;
-        m_oComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
+        m_oComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         m_iUnk3BC = -1;
         pChar->m_iUnk280 = 0;
         break;
@@ -790,7 +790,7 @@ void AFleabotBoss::RemoveLaser()
 {
     if (m_pUnk510 != TNULL) {
         m_fUnk438 = 0.0f;
-        m_pUnk510->Unk06();
+        m_pUnk510->Finish();
         m_pUnk510 = TNULL;
     }
 }
@@ -844,7 +844,7 @@ void AFleabotBoss::Reset(TINT a_iUnk)
 
 // The original emits these two virtual functions after the static
 // initialiser, so they are defined inline here.
-inline TINT AFleabotBoss::Unk145() { return 0x16; }
+inline TINT AFleabotBoss::GetEnemyType() { return 0x16; }
 inline void AFleabotBoss::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/)
 {
     // The original calls slot 99 of the character part (AEnemyBoss's

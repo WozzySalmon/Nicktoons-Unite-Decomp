@@ -29,7 +29,7 @@ static const TFLOAT s_fDegToRad = 0.01745329424738884f;
 
 TDEFINE_CLASS(AParticleEmitCone, AParticleEmitStrategy, 0x10000, 4);
 
-void AParticleEmitCone::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
+void AParticleEmitCone::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     PPropertyValueArray *pAngles = a_pProperties->GetOptionalProperty(g_strConeHalfAngle, PPropertyValue::TYPE_ARRAY)->GetArray();
 
@@ -45,7 +45,7 @@ void AParticleEmitCone::Unk4(const PProperties *a_pProperties, AParticleEmitterT
         m_fUnk8 = g_fHalfPi;
 }
 
-void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TVector4 vEmitterDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     TRandom oRandom;

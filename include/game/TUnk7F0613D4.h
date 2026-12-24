@@ -22,8 +22,8 @@ public:
     virtual void BeginSKU();
     virtual void EndSKU();
     virtual void ChangeSKU(ChangeEvent *a_pEvent);
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void InitialiseSKU();
+    virtual void DeinitialiseSKU();
 
     // Resets the GX texture cache regions and returns them.
     static TUINT8 *ResetTextureRegions();

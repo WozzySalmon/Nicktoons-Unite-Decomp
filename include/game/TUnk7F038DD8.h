@@ -14,8 +14,8 @@ public:
     virtual ~TUnk7F038DD8();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Highlight();
+    virtual void Unhighlight();
     // The font's line margin, twice.
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();

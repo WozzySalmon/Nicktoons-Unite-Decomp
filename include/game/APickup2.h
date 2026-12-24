@@ -33,7 +33,7 @@ public:
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     virtual void OnCollected(); // slot 72
-    virtual TINT Unk73() = 0; // slot 73: pure; APickupHealth returns 10
+    virtual TINT GetAmount() = 0; // slot 73: pure; APickupHealth returns 10
         virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
     virtual void EndTrail(); // slot 75
     virtual void Unk7F142F54(TFLOAT a_fValue); // slot 76: writes f1

@@ -70,9 +70,9 @@ public:
     virtual ~AAISchedule(); // slot 3
 
     // ResetComponent: finds the behaviour and the navigator components.
-    virtual void Unk8(); // slot 8
+    virtual void ResetComponent(); // slot 8
     // Tick: runs the current task, or lets the behaviour choose a schedule.
-    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
 
     // Slot 11: the default schedules' records (AEnemySchedule returns its own
     // tables' records).

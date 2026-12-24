@@ -77,12 +77,12 @@ TBOOL AGameState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
     return TFALSE;
 }
 
-TBOOL AGameState::Unk5(const TInputInterface::InputEvent *a_pInputEvent)
+TBOOL AGameState::ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        if (it->Unk5(a_pInputEvent) == TTRUE)
+        if (it->ProcessInactiveDeviceInput(a_pInputEvent) == TTRUE)
             return TTRUE;
     }
 
@@ -105,24 +105,24 @@ TBOOL AGameState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
     return TFALSE;
 }
 
-TBOOL AGameState::Unk7(void *a_pUnk)
+TBOOL AGameState::OnDeviceRemoved(void *a_pUnk)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        if (it->Unk7(a_pUnk) == TTRUE)
+        if (it->OnDeviceRemoved(a_pUnk) == TTRUE)
             return TTRUE;
     }
 
     return TFALSE;
 }
 
-TBOOL AGameState::Unk8(void *a_pUnk)
+TBOOL AGameState::OnDeviceInserted(void *a_pUnk)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        if (it->Unk8(a_pUnk) == TTRUE)
+        if (it->OnDeviceInserted(a_pUnk) == TTRUE)
             return TTRUE;
     }
 
@@ -149,7 +149,7 @@ TBOOL AGameState::Unk7F010818()
 TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (!Unk7F010818()) {
-        AControllerRemovedState *pState = new AControllerRemovedState(1, Unk24());
+        AControllerRemovedState *pState = new AControllerRemovedState(1, PauseOnControllerReinserted());
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
 
         for (TINT i = 0; i < 4; i++) {

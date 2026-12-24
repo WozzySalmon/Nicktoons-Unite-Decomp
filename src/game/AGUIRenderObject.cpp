@@ -21,7 +21,7 @@ AGUIRenderObject::~AGUIRenderObject()
         delete m_pUnk34;
 }
 
-TBOOL AGUIRenderObject::Unk08(TUINT32 a_uiUnk3C)
+TBOOL AGUIRenderObject::CreateWithIndex(TUINT32 a_uiUnk3C)
 {
     m_uiUnk3C = a_uiUnk3C;
     return TResource::Create();

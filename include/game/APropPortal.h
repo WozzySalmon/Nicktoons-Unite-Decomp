@@ -21,7 +21,7 @@ public:
     APropPortal();
     virtual ~APropPortal(); // slot 1
 
-    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
+    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk); // slot 5
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table

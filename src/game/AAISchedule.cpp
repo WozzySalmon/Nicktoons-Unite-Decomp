@@ -113,7 +113,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_pUnk18->Unk7F0E8424() == 0.0f || m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
             bDone = TFALSE;
         ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-        if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->Unk15())
+        if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->IsOnGround())
             bDone = TFALSE;
         if (((ANTWorldEntity *)m_pUnk0C)->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rOwner = *(ANTWorldEntity *)m_pUnk0C;
@@ -139,7 +139,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void AAISchedule::Unk9(TFLOAT a_fDeltaTime)
+void AAISchedule::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk1C) {
         if (!g_bUnk80195D04) {
@@ -326,7 +326,7 @@ void AAISchedule::AppendCustomInterruptToSchedule(TINT a_eSchedule, const TINT *
     pInterrupt->m_iNumSchedules = a_iNumSchedules;
 }
 
-void AAISchedule::Unk8()
+void AAISchedule::ResetComponent()
 {
     m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
     m_pUnk24 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAINavigator>();

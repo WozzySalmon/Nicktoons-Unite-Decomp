@@ -178,7 +178,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     pChar->m_fUnk15C = 2.0f;
     pChar->m_iUnk17C = Unk7F0D0E44();
     m_iUnk180 = pChar->m_iUnk17C;
-    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk430 = oModel->GetBone(TString8("ch_weapon_tip_locator"));
@@ -212,7 +212,7 @@ void *ADoomsdayTrooper::CreateBehaviour()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     ADoomsdayTrooperBehaviour *pBehaviour =
         (ADoomsdayTrooperBehaviour *)ADoomsdayTrooperBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -224,7 +224,7 @@ void ADoomsdayTrooper::CreateSchedule()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     ADoomsdayTrooperSchedule *pSchedule =
         (ADoomsdayTrooperSchedule *)ADoomsdayTrooperSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -330,7 +330,7 @@ void ADoomsdayTrooper::SetState(TINT a_iState, TFLOAT a_fTime)
 
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB && a_iState != 0xC && a_iState != 0xD) {
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
     }
     AEnemy::SetState(a_iState, a_fTime);
 }
@@ -454,7 +454,7 @@ void ADoomsdayTrooper::FireMissile()
     vDir.RotateY(-fAngle);
     vDir.y = 0.0f;
     vDir.NormaliseXZ();
-    m_oComponents.m_pMotor->Unk25(vDir);
+    m_oComponents.m_pMotor->SetFacing(vDir);
 }
 
 void ADoomsdayTrooper::OnDeath()
@@ -507,16 +507,16 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
     case 0x23:
         if (PlayLoopingAnimation(s_strSpin.m_oString) == TFALSE) {
             if (m_iUnk2B4 == 1) {
-                m_oComponents.m_pMotor->Unk26();
-                m_oComponents.m_pMotor->Unk37(1);
+                m_oComponents.m_pMotor->StopImmediate();
+                m_oComponents.m_pMotor->SetMovementLocked(1);
             }
             Unk7F0D0548();
         }
         break;
     case 0x27:
         if (PlayLoopingAnimation(s_strMissileAim.m_oString) == TFALSE && m_iUnk2B4 == 1) {
-            m_oComponents.m_pMotor->Unk26();
-            m_oComponents.m_pMotor->Unk37(1);
+            m_oComponents.m_pMotor->StopImmediate();
+            m_oComponents.m_pMotor->SetMovementLocked(1);
         }
         break;
     case 0x28:
@@ -631,7 +631,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
     // Slot 140: the end-of-animation events, then AEnemy's.
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strSpin.m_oString && GetUnk2B4() == 1) {
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetUnk2B4() == 1) {
         ANTWorldEntityAnimated *pAnimated = this;
@@ -640,15 +640,15 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
         else
             m_oUnk400.Stop();
     } else if (pFrame->m_strName == s_strMissileFire.m_oString && GetUnk2B4() == 1) {
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDown.m_oString) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestart.m_oString);
-        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->StopImmediate();
     } else if (pFrame->m_strName == s_strRestart.m_oString) {
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->StopImmediate();
         SetState(2, -1.0f);
         SetPlayerControlled(IsPlayerControlled());
     } else if (pFrame->m_strName == s_strSpin.m_oString) {
@@ -672,7 +672,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         pChar->m_oUnk84.Set(0, TFALSE);
         pChar->m_pUnk20->m_iUnk38 = 2;
         pChar->m_iUnk24 = 0x240;
-        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->StopImmediate();
         m_iUnk450 = 0;
     } else {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
@@ -680,7 +680,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         pChar->m_oUnk84.Set(0, TTRUE);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
         pChar->m_iUnk24 = lbl_80197CFC | 8;
-        m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C + pChar->m_fUnk15C * pChar->m_fUnk160);
+        m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fUnk15C + pChar->m_fUnk15C * pChar->m_fUnk160);
         m_fUnk44C = 0.0f;
         m_iUnk450 = -1;
     }
@@ -812,7 +812,7 @@ void ADoomsdayTrooper::UpdateCharge(TFLOAT a_fDeltaTime)
     // (an inline called on m_oComponents itself would make it a plain copy).
     TUnk7F074AC0 &rComponents = m_oComponents;
     TVector4 vVelocity;
-    rComponents.GetMotor()->Unk17(vVelocity);
+    rComponents.GetMotor()->GetVelocity(vVelocity);
     vVelocity.z = rDir.z * m_fUnk5F0;
     vVelocity.x = rDir.x * m_fUnk5F0;
     TVector4 vGoal = vVelocity * a_fDeltaTime * 5.0f;
@@ -822,7 +822,7 @@ void ADoomsdayTrooper::UpdateCharge(TFLOAT a_fDeltaTime)
         vVelocity.x = 0.0f;
         vVelocity.z = 0.0f;
     }
-    rComponents.m_pMotor->Unk18(vVelocity);
+    rComponents.m_pMotor->SetVelocity(vVelocity);
 }
 
 TINT ADoomsdayTrooper::Unk7F0D0C60()
@@ -875,7 +875,7 @@ TBOOL ADoomsdayTrooper::TakesDamageFrom(TINT a_iKind)
 
 TINT ADoomsdayTrooper::Unk7F0D0E44()
 {
-    TINT iState = Unk145();
+    TINT iState = GetEnemyType();
     switch (iState) {
     case 6: return g_pUnk80195AFC->m_pUnk0[0];
     case 7: return g_pUnk80195AFC->m_pUnk0[2];
@@ -956,7 +956,7 @@ TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef)
 
 // The original's inline virtual functions, after the static initialiser, in
 // the order in which its compiler emitted them.
-inline TINT ADoomsdayTrooper::Unk145() { return 6; }
+inline TINT ADoomsdayTrooper::GetEnemyType() { return 6; }
 
 inline TFLOAT ADoomsdayTrooper::Unk7F080494() { return -1.0f; }
 

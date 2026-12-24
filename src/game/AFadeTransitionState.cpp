@@ -41,7 +41,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk60 = 0;
         SetFadeAlpha(m_fUnk5C * 1.4285715f);
         if (m_fUnk5C >= 0.7f) {
-            Unk28();
+            OnFadeOutDone();
             m_iUnk58 = 2;
             m_fUnk5C = 0.0f;
             g_oTheApp.SetUnk78(0);
@@ -57,7 +57,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case 3:
         if (m_iUnk60 == 0) {
-            Unk29();
+            OnFadeInStart();
             m_iUnk60 = 1;
         }
         SetFadeAlpha(1.0f - m_fUnk5C * 1.4285715f);
@@ -116,10 +116,10 @@ void AFadeTransitionState::SetFadeAlpha(TFLOAT a_fAlpha)
 }
 
 // Emitted after the static initialiser with the inline virtuals.
-inline void AFadeTransitionState::Unk28()
+inline void AFadeTransitionState::OnFadeOutDone()
 {
 }
-inline void AFadeTransitionState::Unk29()
+inline void AFadeTransitionState::OnFadeInStart()
 {
 }
 inline TBOOL AFadeTransitionState::Unk13()

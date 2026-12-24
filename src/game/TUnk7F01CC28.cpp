@@ -119,10 +119,10 @@ void TUnk7F01CC28::SetFadesRunning(TINT a_iUnk)
     // The elements are TUnk7F20DA24s (slot 14: the alpha animation).
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            ((TUnk7F20DA24 *)m_apElements[i])->Unk14(a_iUnk, 0, 1);
+            ((TUnk7F20DA24 *)m_apElements[i])->SetAlphaAnimation(a_iUnk, 0, 1);
     }
     if (m_pElement != TNULL)
-        ((TUnk7F20DA24 *)m_pElement)->Unk14(a_iUnk, 0, 1);
+        ((TUnk7F20DA24 *)m_pElement)->SetAlphaAnimation(a_iUnk, 0, 1);
 }
 
 void TUnk7F01CC28::SetFadeSpeeds(TFLOAT a_fUnk)

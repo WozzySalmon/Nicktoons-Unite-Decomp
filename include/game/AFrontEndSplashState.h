@@ -18,9 +18,9 @@ public:
     virtual ~AFrontEndSplashState();
 
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent);
     // Stops the movie when a button goes down.
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
     // Makes the text box.
     virtual void OnInsertion();
     virtual void OnRemoval();

@@ -74,7 +74,7 @@ AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
     }
 }
 
-void AProjectileAirBlastGrenade::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -108,7 +108,7 @@ void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, 
         m_fUnkCC = 2.0f;
 }
 
-void AProjectileAirBlastGrenade::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileAirBlastGrenade::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk54 == 1) {
         UpdateFlight(a_fDeltaTime);
@@ -126,7 +126,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     m_vUnk20.y += lbl_8019599C->m_pUnk34->m_fUnk40 * a_fDeltaTime;
     TVector4 vPrev(m_vUnk10);
     TMatrix44 oDirection;
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
 
     TVector4 vDelta(m_vUnk10);
     vDelta -= vPrev;
@@ -193,14 +193,14 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 if (m_pUnkC0) {
                     oDirection.Unk7F293218(-lbl_801984CC);
                     oDirection.SetTranslation(vHit);
-                    m_pUnkC0->Unk11(oDirection);
+                    m_pUnkC0->StartAt(oDirection);
                 }
                 if (m_pUnkC4) {
                     ((AParticleSystemGeneric *)m_pUnkC4)->StopEmitting(0, 1);
                     m_pUnkC4 = TNULL;
                 }
             } else {
-                Unk06();
+                Finish();
             }
         }
     }
@@ -210,7 +210,7 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
     m_fUnk4C -= a_fDeltaTime;
     if (m_fUnk4C <= 0.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
@@ -262,9 +262,9 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileAirBlastGrenade::Unk06()
+void AProjectileAirBlastGrenade::Finish()
 {
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_oRef40->SetVisible(0);
     m_oRef44->SetVisible(0);
     m_pUnk48 = TNULL;
@@ -277,13 +277,13 @@ void AProjectileAirBlastGrenade::Unk06()
     }
 }
 
-void AProjectileAirBlastGrenade::Unk07()
+void AProjectileAirBlastGrenade::OnLifeTimeEnd()
 {
     m_oEffect.Cancel();
-    Unk06();
+    Finish();
 }
 
-void AProjectileAirBlastGrenade::Unk04()
+void AProjectileAirBlastGrenade::UpdateBillboards()
 {
     if (m_oRef44->m_uiUnk14 & 1)
         m_oRef44->UpdateBillboard();

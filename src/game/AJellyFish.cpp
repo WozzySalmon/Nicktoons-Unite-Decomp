@@ -84,7 +84,7 @@ void AJellyFish::SelectSchedule()
 TObject *AJellyFish::CreateBehaviour()
 {
     AJellyFishBehaviour *pBehaviour = (AJellyFishBehaviour *)AJellyFishBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -94,7 +94,7 @@ TObject *AJellyFish::CreateBehaviour()
 void AJellyFish::CreateSchedule()
 {
     AJellyFishSchedule *pSchedule = (AJellyFishSchedule *)AJellyFishSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -103,7 +103,7 @@ void AJellyFish::CreateSchedule()
 void AJellyFish::CreateMotor()
 {
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
-    pMotor->Unk10(this);
+    pMotor->SetOwner(this);
     pMotor->m_pUnk0C = this;
     pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pMotor);
@@ -112,7 +112,7 @@ void AJellyFish::CreateMotor()
 void AJellyFish::CreateNavigator()
 {
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
-    pNavigator->Unk10(this);
+    pNavigator->SetOwner(this);
     pNavigator->m_pUnk0C = this;
     pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pNavigator);
@@ -243,7 +243,7 @@ void AJellyFish::SetState(TINT a_iUnk1, TFLOAT a_fUnk)
 
 void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
 {
-    TVector4 vDir = m_oComponents.m_pMotor->Unk24();
+    TVector4 vDir = m_oComponents.m_pMotor->GetFacing();
     vDir.NormaliseXZ();
 
     TFLOAT fOut = 0.5f;
@@ -262,7 +262,7 @@ void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVect
 
     TVector4 vDir = a_rTo - a_rFrom;
     vDir.NormaliseXZ();
-    m_oComponents.m_pMotor->Unk25(vDir);
+    m_oComponents.m_pMotor->SetFacing(vDir);
 }
 
 void AJellyFish::PlayStateAnimation(TINT a_iUnk)

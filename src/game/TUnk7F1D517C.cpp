@@ -82,7 +82,7 @@ TUnk7F1D517C::~TUnk7F1D517C()
     delete m_pUnk58;
 }
 
-void TUnk7F1D517C::Unk12()
+void TUnk7F1D517C::Layout()
 {
     TFLOAT fX, fY;
     GetDimensions(fX, fY);
@@ -102,7 +102,7 @@ void TUnk7F1D517C::Tick(TFLOAT a_fDeltaTime)
 {
 }
 
-TBOOL TUnk7F1D517C::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL TUnk7F1D517C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (m_iUnk50 == 1) {
         if (m_iUnk68 == a_iCommand) {
@@ -117,7 +117,7 @@ TBOOL TUnk7F1D517C::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
     return TFALSE;
 }
 
-TINT TUnk7F1D517C::Unk13()
+TINT TUnk7F1D517C::GetAnswer()
 {
     return m_iUnk54;
 }

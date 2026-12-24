@@ -107,7 +107,7 @@ void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
     m_oStyle.m_wszText = TStringManager::String16Duplicate(a_wszText, -1);
 }
 
-void TUnk7F21171C::Unk11()
+void TUnk7F21171C::Highlight()
 {
     if (m_bEnabled != 0) {
         T2GUITextBox *pText = &m_oText;
@@ -122,7 +122,7 @@ void TUnk7F21171C::Unk11()
     }
 }
 
-void TUnk7F21171C::Unk12()
+void TUnk7F21171C::Unhighlight()
 {
     T2GUITextBox *pText = &m_oText;
     pText->SetScale(m_oStyle.m_fUnk0C);
@@ -180,9 +180,9 @@ void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
-void TUnk7F21171C::Unk13(TFLOAT a_fUnk)
+void TUnk7F21171C::UpdateEntry(TFLOAT a_fUnk)
 {
-    TUnk7F038B90::Unk13(a_fUnk);
+    TUnk7F038B90::UpdateEntry(a_fUnk);
 }
 
 // The selected text's shake: a random offset from -1 to 1 on each axis (the
@@ -193,7 +193,7 @@ void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
 }
 
-TINT TUnk7F21171C::Unk16()
+TINT TUnk7F21171C::HasText()
 {
     return 1;
 }

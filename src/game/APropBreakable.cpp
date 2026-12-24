@@ -77,11 +77,11 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_bUnk294, "Pickupable");
 }
 
-void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk)
+void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk)
 {
     TMatrix44 oMatrix = a_rcMatrix;
     TVector4 oVec = a_rcVec;
-    APropPickupable::Unk88((TVector4 *)&oMatrix, &oVec, a_szModel, 1, 1);
+    APropPickupable::CreateAt((TVector4 *)&oMatrix, &oVec, a_szModel, 1, 1);
 
     PickRandomPickup(GetPickupKind("empty"));
     m_iUnk260 = 2;
@@ -95,7 +95,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
 TBOOL APropBreakable::Unk7F0846A4(ANTWorldEntity *)
 {
     TBOOL bResult = TFALSE;
-    if (m_bUnk294 && Unk86() != 1)
+    if (m_bUnk294 && IsHeld() != 1)
         bResult = TTRUE;
     return bResult;
 }
@@ -104,7 +104,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     // The shared slot's first argument is main's void * to a TObject; the
     // entity's TObject base sits at 0x18.
-    if (Unk86() && a_iUnk != 0x89 && a_iUnk != 0x8A)
+    if (IsHeld() && a_iUnk != 0x89 && a_iUnk != 0x8A)
         return;
 
     // Each kind of hit counts once while its timer runs.
@@ -146,7 +146,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void APropBreakable::Unk96()
+void APropBreakable::Break()
 {
     if (m_iUnk298 != -1)
         ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk298, m_vTranslation.AsVector3(), -1.0f);
@@ -182,8 +182,8 @@ void APropBreakable::Unk96()
 void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (m_pUnk26C) {
-        m_pUnk26C->Unk179(a_pEntity, a_iUnk, 0);
-        Unk94(0);
+        m_pUnk26C->OnPropHit(a_pEntity, a_iUnk, 0);
+        SetHitListener(0);
     }
 }
 
@@ -200,7 +200,7 @@ void APropBreakable::DropPickup()
     }
 }
 
-TBOOL APropBreakable::Unk94(TUnk7F1610D0 *a_pTarget)
+TBOOL APropBreakable::SetHitListener(TUnk7F1610D0 *a_pTarget)
 {
     if (m_pUnk26C != TNULL)
         return TFALSE;
@@ -220,11 +220,11 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
             }
             TBOOL bReady = m_pAnimD0->m_oUnk18.GetMainAnimation() != TNULL;
             if (!bReady) {
-                Unk96();
+                Break();
                 DropPickup();
             }
         } else {
-            Unk96();
+            Break();
             DropPickup();
         }
     }
@@ -238,12 +238,12 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
 
 TFLOAT APropBreakable::UnkStrippedZero2() { return 0.0f; }
 
-void APropBreakable::Unk91()
+void APropBreakable::ResetPickupState()
 {
     m_iUnk290 = 0;
     m_iUnk28C = 0;
-    Unk95();
-    APropPickupable::Unk91();
+    RestoreHealth();
+    APropPickupable::ResetPickupState();
 }
 
 void APropBreakable::PostCreate()

@@ -25,7 +25,7 @@ TUnk7F1C86F0::TUnk7F1C86F0(AInGameMainMenuState *a_pState) : TUnk7F1CAEC0(a_pSta
 
 TUnk7F1C86F0::~TUnk7F1C86F0() {}
 
-void TUnk7F1C86F0::Unk01()
+void TUnk7F1C86F0::Open()
 {
     TINT iPlayer = 4;
     if (m_pDevice != TNULL && m_pDevice->IsA(&TInputDeviceController::ms_oClass))
@@ -44,10 +44,10 @@ void TUnk7F1C86F0::Unk01()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))QuitYesCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->LayOut(2, 0.0f, 0.0f, -1.0f, 50.0f);
-    TUnk7F1CAEC0::Unk01();
+    TUnk7F1CAEC0::Open();
 }
 
-void TUnk7F1C86F0::Unk02()
+void TUnk7F1C86F0::Close()
 {
 }
 
@@ -59,7 +59,7 @@ TBOOL TUnk7F1C86F0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F1C86F0::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1C86F0::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
@@ -89,11 +89,11 @@ void TUnk7F1C86F0::Unk08(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1C86F0::Unk09()
+void TUnk7F1C86F0::OnActivate()
 {
 }
 
-void TUnk7F1C86F0::Unk10()
+void TUnk7F1C86F0::OnDeactivate()
 {
 }
 

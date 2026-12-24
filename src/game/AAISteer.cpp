@@ -81,7 +81,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
         ANTWorldEntity *pBlocker = static_cast<ANTWorldEntity *>(pObject->m_pUnk34);
 
         if (!IsSolveable(pBlocker, a_rcGoal)) {
-            Unk8();
+            ResetComponent();
             return TNULL;
         }
 
@@ -113,7 +113,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
                         AAIMoveSolver::YawToDirection(TINT(fSolution)) * fDistance;
         oGoal.m_fRadius = 0.0f;
 
-        if (pMotor->Unk27(oGoal, a_fDeltaTime, oGoal.m_eMoveType) == 3) {
+        if (pMotor->MoveToGoal(oGoal, a_fDeltaTime, oGoal.m_eMoveType) == 3) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             pWaypoint->m_vPosition = oGoal.GetGoal();
             pWaypoint->m_fRadius = 0.01f;
@@ -128,7 +128,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
         }
     }
 
-    Unk8();
+    ResetComponent();
     return TNULL;
 }
 
@@ -168,7 +168,7 @@ void AAISteer::AdjustSuggestions()
     if (m_pBlocker != TNULL)
         bSameBlocker = m_pBlocker == m_pLastBlocker;
 
-    TFLOAT fSpeed = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk11();
+    TFLOAT fSpeed = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->GetCurrentSpeed();
 
     for (TINT i = 0; i < m_lSuggestions.Size(); i++) {
         AAIMoveSolver::Constraint *pSuggestion = &m_lSuggestions[i];
@@ -186,10 +186,10 @@ void AAISteer::AdjustSuggestions()
                 TUnk7F074AB4 *pMotor = GetMotor(m_lMovingBlockers[j]);
 
                 if (pMotor != TNULL) {
-                    TFLOAT fBlockerSpeed = pMotor->Unk11();
+                    TFLOAT fBlockerSpeed = pMotor->GetCurrentSpeed();
 
                     if (fBlockerSpeed > 0.0f) {
-                        TFLOAT fDot = TVector4::DotProduct3(pMotor->Unk23(), vDirection);
+                        TFLOAT fDot = TVector4::DotProduct3(pMotor->GetMoveDirection(), vDirection);
 
                         if (fDot > 0.85f) {
                             if (TMath::Abs(fBlockerSpeed - fSpeed) < 0.2f)
@@ -240,7 +240,7 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
 // slot at 0x18 (a TVector4 declared but never used gives it).
 void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 {
-    TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk23();
+    TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->GetMoveDirection();
     // DEADLOCAL: 16 bytes of the original's frame that no instruction
     // touches; the function matches only with an unused local here. Its type
     // and name are guesses.
@@ -333,7 +333,7 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
         m_lMovingBlockers.Push(pBlocker);
 }
 
-void AAISteer::Unk8()
+void AAISteer::ResetComponent()
 {
     m_pLastBlocker = TNULL;
     m_pBlocker = TNULL;

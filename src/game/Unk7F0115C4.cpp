@@ -179,7 +179,7 @@ AGameState *AGameStateController::GetCurrentState()
 TBOOL AGameStateController::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 {
     AGameState *pState = GetCurrentState();
-    pState->Unk4(a_pEvent);
+    pState->OnInputEvent(a_pEvent);
 
     g_pInputMapManager->PushInputMap((AInputMap *)pState->m_pInputMap);
     g_pInputMapManager->GetEventCommands(a_pEvent, m_oCommands);
@@ -197,7 +197,7 @@ TBOOL AGameStateController::ProcessInput(const TInputInterface::InputEvent *a_pE
 
 TBOOL AGameStateController::Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent)
 {
-    return GetCurrentState()->Unk5(a_pEvent) == TTRUE;
+    return GetCurrentState()->ProcessInactiveDeviceInput(a_pEvent) == TTRUE;
 }
 
 void AGameStateController::Shutdown()

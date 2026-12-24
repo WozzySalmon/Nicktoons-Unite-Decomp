@@ -14,12 +14,12 @@ class TUnk7F1C84DC : public TUnk7F1CAEC0 {
 public:
     TUnk7F1C84DC(AInGameMainMenuState *a_pState) TSTRIPPED;
     virtual ~TUnk7F1C84DC();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     // The second entry's callback: closes the screen.
     static void ResumeCallback(TUnk7F1C84DC **a_ppScreen);
@@ -34,12 +34,12 @@ class TUnk7F1C86F0 : public TUnk7F1CAEC0 {
 public:
     TUnk7F1C86F0(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1C86F0();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     // The entries' callbacks: set m_iUnk08 to 0 and 1.
     static void QuitNoCallback(TUnk7F1C86F0 **a_ppScreen);
@@ -62,14 +62,14 @@ class TUnk7F1C8B04 : public TUnk7F1CAEC0 {
 public:
     TUnk7F1C8B04(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand);
     virtual ~TUnk7F1C8B04();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TBOOL Unk06(void *a_pUnk);
-    virtual TBOOL Unk07(void *a_pUnk);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceInserted(void *a_pUnk);
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     // Closes the menu (the callback form: called with &m_pSelf).
     static void ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen);
@@ -90,7 +90,7 @@ class TUnk7F1C9628 : public TUnk7F1C8B04 {
 public:
     TUnk7F1C9628(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand);
     virtual ~TUnk7F1C9628();
-    virtual void Unk01();
+    virtual void Open();
 };
 
 class TUnk7F218EAC;
@@ -104,12 +104,12 @@ class TUnk7F1C976C : public TUnk7F1CAEC0 {
 public:
     TUnk7F1C976C(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1C976C();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08(TFLOAT a_fDeltaTime);
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     // The entry's callback: sets m_iUnk08 to 0.
     static void MessageOkCallback(TUnk7F1C976C **a_ppScreen);

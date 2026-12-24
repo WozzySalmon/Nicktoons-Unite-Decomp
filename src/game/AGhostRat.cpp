@@ -89,7 +89,7 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
     if (m_fUnk420 > 0.0f)
         m_fUnk420 -= a_fDeltaTime;
 
-    TVector4 oDirection = m_oComponents.m_pMotor->Unk24();
+    TVector4 oDirection = m_oComponents.m_pMotor->GetFacing();
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     oDirection.NormaliseXZ();
 
@@ -114,7 +114,7 @@ AGhostRatBehaviour *AGhostRat::CreateBehaviour()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AGhostRatBehaviour *pBehaviour = (AGhostRatBehaviour *)AGhostRatBehaviour::ms_oClass.CreateObject();
 
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
@@ -127,7 +127,7 @@ void AGhostRat::CreateSchedule()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AGhostRatSchedule *pSchedule = (AGhostRatSchedule *)AGhostRatSchedule::ms_oClass.CreateObject();
 
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
@@ -237,7 +237,7 @@ void AGhostRat::Unk7F0F7FA0()
 }
 
 // Inline virtual functions are written after the static initialiser.
-inline TINT AGhostRat::Unk145() { return 0x13; }
+inline TINT AGhostRat::GetEnemyType() { return 0x13; }
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

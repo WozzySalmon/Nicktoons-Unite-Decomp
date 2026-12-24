@@ -26,10 +26,10 @@ class TUnk7F168064 : public AWorldPropAnimated {
 public:
     virtual ~TUnk7F168064() TUNK7F168064_COPY; // slot 1
 
-    virtual void Unk84(TINT a_iUnk) = 0; // slot 84
-    virtual TBOOL Unk85() = 0;           // slot 85
-    virtual TBOOL Unk86() = 0;           // slot 86
-    virtual void Unk87() = 0;            // slot 87
+    virtual void SetHeldLook(TINT a_iUnk) = 0; // slot 84
+    virtual TBOOL CanBeThrown() = 0;           // slot 85
+    virtual TBOOL IsHeld() = 0;           // slot 86
+    virtual void OnReleased() = 0;            // slot 87
 };
 
 inline TUnk7F168064::~TUnk7F168064()

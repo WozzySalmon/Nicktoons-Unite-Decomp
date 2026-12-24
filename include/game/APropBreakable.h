@@ -33,7 +33,7 @@ struct TUnk7F1615ECEntry {
 class TUnk7F1610D0 : public AEnemy {
 public:
     TUnk7F1610D0();
-    virtual void Unk179(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
+    virtual void OnPropHit(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
 };
 
 // A prop that breaks after taking enough hits of particular kinds. It can
@@ -55,12 +55,12 @@ public:
     virtual TINT IsDead(); // slot 45
     virtual TBOOL Unk7F084694(); // slot 47
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
-    virtual void Unk91(); // slot 91
-    virtual void Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk); // slot 92
-    virtual TUnk7F1610D0 *Unk93(); // slot 93
-    virtual TBOOL Unk94(TUnk7F1610D0 *a_pTarget); // slot 94
-    virtual void Unk95(); // slot 95
-    virtual void Unk96(); // slot 96
+    virtual void ResetPickupState(); // slot 91
+    virtual void CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk); // slot 92
+    virtual TUnk7F1610D0 *GetHitListener(); // slot 93
+    virtual TBOOL SetHitListener(TUnk7F1610D0 *a_pTarget); // slot 94
+    virtual void RestoreHealth(); // slot 95
+    virtual void Break(); // slot 96
 
     void DropPickup();
     void HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk);
@@ -89,8 +89,8 @@ public:
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
 inline TINT APropBreakable::Unk7F084694() { return 1; }
-inline TUnk7F1610D0 *APropBreakable::Unk93() { return m_pUnk26C; }
-inline void APropBreakable::Unk95() { m_iUnk268 = m_iUnk264; }
+inline TUnk7F1610D0 *APropBreakable::GetHitListener() { return m_pUnk26C; }
+inline void APropBreakable::RestoreHealth() { m_iUnk268 = m_iUnk264; }
 inline TINT APropBreakable::IsDead() { return m_iUnk268 <= 0 ? 1 : 0; }
 
 #endif

@@ -72,7 +72,7 @@ public:
     TBOOL Unk7F0BE44C();
     TBOOL GetLurePosition(TVector4 *a_pOut);
 
-    virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
+    virtual TINT GetEnemyType() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void NotifyRemoved(); // slot 146
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F0C0800(); // slot 148: the phase soldier tests it

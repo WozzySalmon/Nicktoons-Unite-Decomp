@@ -27,10 +27,10 @@ public:
     virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk);
     virtual TBOOL IsVisible(); // inline: the flag at 0x18
     virtual void SetVisible(TBOOL a_bUnk);
-    virtual void Unk64(void *a_pUnk);
-    virtual void *Unk6C(); // inline: the word at 0x18
-    virtual void Unk70();
-    virtual TVector4 Unk74();
+    virtual void AttachTo(void *a_pUnk);
+    virtual void *GetWeaponModel(); // inline: the word at 0x18
+    virtual void UpdateAttachments();
+    virtual TVector4 GetMuzzlePosition();
 
     // Non-virtual: scales the three model velocities for a charge.
     void SetChargeScale(TFLOAT a_fValue);

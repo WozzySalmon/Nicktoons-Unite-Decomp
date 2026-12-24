@@ -38,7 +38,7 @@ AProjectileFlare::AProjectileFlare()
 
 AProjectileFlare::~AProjectileFlare() {}
 
-void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     TINT iActive = 1;
     m_vUnk10 = a_rUnk10;
@@ -70,7 +70,7 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_oUnk88.Start();
 }
 
-void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -87,7 +87,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         m_vUnk20.y += a_fDeltaTime * 9.8f;
 
         TVector4 vStart(m_vUnk60);
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         m_fUnk54 = 2.0f * m_vUnk20.Magnitude() * a_fDeltaTime + m_fUnk54;
         if (lbl_801984D0 <= m_fUnk54)
@@ -147,7 +147,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
     m_oUnk70.Update(a_fDeltaTime);
     if (m_oUnk70.IsActive() == 0) {
         SpawnExplosion();
-        Unk06();
+        Finish();
         return;
     }
     m_oUnk88.UpdateBelowOwner();
@@ -235,30 +235,30 @@ void AProjectileFlare::IgniteNearby(TFLOAT a_fUnk)
     }
 }
 
-void AProjectileFlare::Unk06()
+void AProjectileFlare::Finish()
 {
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_oUnk88.Stop();
     m_pUnk40 = TNULL;
     m_iUnk7C = 0;
 }
 
-void AProjectileFlare::Unk07()
+void AProjectileFlare::OnLifeTimeEnd()
 {
     StopEffects();
     if (m_oUnk70.IsActive() != 0)
         m_oUnk70.Stop();
-    Unk06();
+    Finish();
 }
 
-TFLOAT AProjectileFlare::Unk08()
+TFLOAT AProjectileFlare::GetShadowHeight()
 {
     if (m_iUnk7C == 2)
         return m_oUnk70.m_oRing.GetSize();
     return 1.5625f;
 }
 
-inline TBOOL TUnk7F1808E0::Unk5(ACollisionObject *a_pHit)
+inline TBOOL TUnk7F1808E0::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
     if (a_pHit->m_pUnk34->GetClass()->IsA(pTriggerClass)) {

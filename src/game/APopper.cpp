@@ -104,7 +104,7 @@ APopper::APopper()
     ANTCharEntity *pChar = this;
     pChar->m_iUnk17C = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
     m_iUnk180 = pChar->m_iUnk17C;
-    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     m_oUnk84.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
     m_pUnk3B4 = new TUnk7F1E5D34(pSelf, -0.5f);
@@ -147,18 +147,18 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     // (states 0x6B / 0x6A) beyond half a radian, else walk (state 1) or
     // stand (state 2 from state 1).
     if (pChar->m_iUnk2B4 == 1 && m_oComponents.m_pMotor->Unk7F0BB178() != 0) {
-        TVector4 vGoal = m_oComponents.m_pMotor->Unk24();
+        TVector4 vGoal = m_oComponents.m_pMotor->GetFacing();
         TVector4 vFacing = pChar->GetFacing();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vGoal);
         if (fAngle > 0.5f) {
-            m_oComponents.m_pMotor->Unk37(1);
+            m_oComponents.m_pMotor->SetMovementLocked(1);
             SetState(0x6B, -1.0f);
         } else if (fAngle < -0.5f) {
-            m_oComponents.m_pMotor->Unk37(1);
+            m_oComponents.m_pMotor->SetMovementLocked(1);
             SetState(0x6A, -1.0f);
         } else {
-            m_oComponents.m_pMotor->Unk37(0);
-            if (m_oComponents.m_pMotor->Unk11() > 0.0f)
+            m_oComponents.m_pMotor->SetMovementLocked(0);
+            if (m_oComponents.m_pMotor->GetCurrentSpeed() > 0.0f)
                 SetState(1, -1.0f);
             else if (GetState() == 1)
                 SetState(2, -1.0f);
@@ -239,7 +239,7 @@ void *APopper::CreateBehaviour()
 {
     ANTWorldEntity *pOwner = this;
     APopperBehaviour *pBehaviour = (APopperBehaviour *)APopperBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pOwner);
+    pBehaviour->SetOwner(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -250,7 +250,7 @@ void APopper::CreateSchedule()
 {
     ANTWorldEntity *pOwner = this;
     APopperSchedule *pSchedule = (APopperSchedule *)APopperSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pOwner);
+    pSchedule->SetOwner(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -497,7 +497,7 @@ void APopper::Reset(TINT a_iUnk)
 void APopper::Unk7F08048C()
 {
     m_oComponents.m_pMotor->Unk7F0BB174(0);
-    m_oComponents.m_pMotor->Unk26();
+    m_oComponents.m_pMotor->StopImmediate();
     SetWeapon(0x1A);
     SetState(0x67, -1.0f);
 }
@@ -514,7 +514,7 @@ void APopper::Unk7F080490(TINT a_iUnk)
     }
     ANTCharEntity *pChar = this;
     pChar->m_oComponents.GetMotor()->Unk7F0BB174(0);
-    m_oComponents.m_pMotor->Unk26();
+    m_oComponents.m_pMotor->StopImmediate();
     SetWeapon(0x1B);
     SetState(0x68, -1.0f);
 }
@@ -528,7 +528,7 @@ void APopper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 
 inline void APopper::JumpAwayFrom(const TVector4 &a_rcFrom) {}
 
-inline TINT APopper::Unk145() { return 0x17; }
+inline TINT APopper::GetEnemyType() { return 0x17; }
 
 inline TINT APopper::Unk7F08470C() { return IsKnockedDown(); }
 

@@ -44,7 +44,7 @@ ASandyBehaviourEscort::ASandyBehaviourEscort()
 
 ASandyBehaviourEscort::~ASandyBehaviourEscort() {}
 
-void ASandyBehaviourEscort::Unk9(TFLOAT a_fDeltaTime)
+void ASandyBehaviourEscort::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnkE8 > 0.0f)
         m_fUnkE8 -= a_fDeltaTime;

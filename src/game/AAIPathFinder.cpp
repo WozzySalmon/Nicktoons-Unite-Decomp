@@ -76,7 +76,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     TBOOL bJump = 1;
     if ((uiFlags & 0x4) == 0)
         bJump = 0;
-    TBOOL bOnGround = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15();
+    TBOOL bOnGround = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround();
 
     TINT iResult = -1;
     if (bWalk && bOnGround) {
@@ -159,10 +159,10 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
             if (fDistSq > 4.0f) {
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
-            } else if (pTheirMotor->Unk23().DotProduct3(pOurMotor->Unk23()) > 0.0f &&
-                       pOurMotor->Unk11() > 0.1f &&
-                       (TMath::Abs(pOurMotor->Unk11() - pTheirMotor->Unk11()) < 0.2f ||
-                        pTheirMotor->Unk11() > pOurMotor->Unk11())) {
+            } else if (pTheirMotor->GetMoveDirection().DotProduct3(pOurMotor->GetMoveDirection()) > 0.0f &&
+                       pOurMotor->GetCurrentSpeed() > 0.1f &&
+                       (TMath::Abs(pOurMotor->GetCurrentSpeed() - pTheirMotor->GetCurrentSpeed()) < 0.2f ||
+                        pTheirMotor->GetCurrentSpeed() > pOurMotor->GetCurrentSpeed())) {
                 vGoal = a_rvGoal;
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
             } else if (Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
@@ -452,7 +452,7 @@ TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
     }
 }
 
-void AAIPathFinder::Unk8()
+void AAIPathFinder::ResetComponent()
 {
     ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
     m_pProbe = pEntity->FindComponent<AAIMoveProbe>();

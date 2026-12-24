@@ -62,7 +62,7 @@ const TWCHAR *TUnk7F1D3A94::GetTitle()
 // the original's code leaves r3 alone.)
 // The item's address is Toshi's array-accessor form (index * size + base),
 // which puts the offset first in the add.
-TINT TUnk7F1D3A94::Unk5()
+TINT TUnk7F1D3A94::CreateItems()
 {
     m_iCount = 4;
     m_ppItems = new TUnk7F1D2778 *[4];
@@ -81,7 +81,7 @@ TINT TUnk7F1D3A94::GetPlayerIndex()
     return 0;
 }
 
-TINT TUnk7F1D3B48::Unk5()
+TINT TUnk7F1D3B48::CreateItems()
 {
     m_iCount = 4;
     m_ppItems = new TUnk7F1D2778 *[4];
@@ -100,7 +100,7 @@ TINT TUnk7F1D3B48::GetPlayerIndex()
     return 2;
 }
 
-TINT TUnk7F1D3AD0::Unk5()
+TINT TUnk7F1D3AD0::CreateItems()
 {
     m_iCount = 4;
     m_ppItems = new TUnk7F1D2778 *[4];
@@ -119,7 +119,7 @@ TINT TUnk7F1D3AD0::GetPlayerIndex()
     return 1;
 }
 
-TINT TUnk7F1D3B0C::Unk5()
+TINT TUnk7F1D3B0C::CreateItems()
 {
     m_iCount = 4;
     m_ppItems = new TUnk7F1D2778 *[4];

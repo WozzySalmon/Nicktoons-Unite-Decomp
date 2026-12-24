@@ -61,7 +61,7 @@ AProjectileVlad::AProjectileVlad()
 
 AProjectileVlad::~AProjectileVlad()
 {
-    Unk06();
+    Finish();
 }
 
 // The object a hit found, as a character (callers test IsA(AEnemy) first).
@@ -71,7 +71,7 @@ static inline ANTCharEntity &AsCharEntity(TObject &a_rObject)
     return static_cast<ANTCharEntity &>(a_rObject);
 }
 
-void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -91,7 +91,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vStart(m_vUnk10);
         TVector4 vDirection(m_vUnk20);
         vDirection.Normalise();
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         if (m_pUnk48) {
             m_pUnk48->GetModelRef()->SetPosition(m_vUnk10);
@@ -156,7 +156,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
     }
     case 2:
         if (m_afUnk64[0] <= 0.0f && m_afUnk64[1] <= 0.0f) {
-            Unk06();
+            Finish();
             return;
         }
         UpdateImpactRing(a_fDeltaTime, 0);
@@ -207,7 +207,7 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
     }
 }
 
-void AProjectileVlad::Unk04()
+void AProjectileVlad::UpdateBillboards()
 {
     if (m_pUnk48) {
         TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
@@ -220,7 +220,7 @@ void AProjectileVlad::Unk04()
     }
 }
 
-void AProjectileVlad::Unk06()
+void AProjectileVlad::Finish()
 {
     if (m_pUnk48) {
         {
@@ -251,17 +251,17 @@ void AProjectileVlad::Unk06()
         m_pUnk74->StopEmitting(0, 1);
         m_pUnk74 = TNULL;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_oUnk78.Stop();
     m_iUnk44 = 0;
 }
 
-void AProjectileVlad::Unk07()
+void AProjectileVlad::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;

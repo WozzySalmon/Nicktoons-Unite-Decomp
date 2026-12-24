@@ -86,7 +86,7 @@ public:
     // Slot 7 replaces TResource::OnDestroy with an empty function; slot 8
     // (new) keeps its argument at 0x3c and calls TResource::Create.
     virtual void OnDestroy();
-    virtual TBOOL Unk08(TUINT32 a_uiUnk3C);
+    virtual TBOOL CreateWithIndex(TUINT32 a_uiUnk3C);
 
     TViewport *GetViewport();
     TViewport *SetViewport(TViewport *a_pUnk34);

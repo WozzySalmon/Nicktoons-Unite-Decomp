@@ -45,13 +45,13 @@ AProjectileGhostRageVortex::~AProjectileGhostRageVortex()
     }
 }
 
-void AProjectileGhostRageVortex::Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
+void AProjectileGhostRageVortex::StartRage(ANTWorldEntity *a_pEntity, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_pUnk4C = a_pEntity;
     m_afUnk50[0] = a_f1;
     m_afUnk50[1] = a_f2;
     m_afUnk50[2] = a_f3;
-    Unk11(0);
+    SetStage(0);
 
     for (TINT i = 0; i < 2; i++) {
         m_aRefUnk40[i]->SetOpacity(0.0f);
@@ -64,9 +64,9 @@ void AProjectileGhostRageVortex::Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, T
     if (pEffect)
         m_pUnk48 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196E40);
 }
-void AProjectileGhostRageVortex::Unk06()
+void AProjectileGhostRageVortex::Finish()
 {
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_pUnk4C = TNULL;
     m_aRefUnk40[0]->SetVisible(0);
     m_aRefUnk40[1]->SetVisible(0);
@@ -76,12 +76,12 @@ void AProjectileGhostRageVortex::Unk06()
     }
 }
 
-void AProjectileGhostRageVortex::Unk07()
+void AProjectileGhostRageVortex::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
-void AProjectileGhostRageVortex::Unk11(TINT a_iState)
+void AProjectileGhostRageVortex::SetStage(TINT a_iState)
 {
     m_iUnk5C = a_iState;
     switch (a_iState) {
@@ -100,14 +100,14 @@ void AProjectileGhostRageVortex::Unk11(TINT a_iState)
         m_iUnk64 = -1;
     }
     m_iUnk5C = -1;
-    Unk06();
+    Finish();
     }
 }
-void AProjectileGhostRageVortex::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileGhostRageVortex::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk60 -= a_fDeltaTime;
     if (m_fUnk60 <= 0.0f)
-        Unk11(m_iUnk5C + 1);
+        SetStage(m_iUnk5C + 1);
 
     TFLOAT fScale;
     switch (m_iUnk5C) {

@@ -70,7 +70,7 @@ void APropIgnitableBreakable::Tick(TFLOAT a_fDeltaTime)
                 m_fUnk2A0 = 0.0f;
                 if (iType != 1) {
                     if (iType == 2) {
-                        Unk96();
+                        Break();
                         m_iUnk2A8 = 0;
                         Extinguish();
                     }
@@ -153,7 +153,7 @@ void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 
             break;
         if (m_iUnk2E0 != 0 && (m_iUnk2E0 != 1 || m_iUnk2E4 != 0))
             break;
-        Unk97();
+        Ignite();
         m_iUnk2E4 = 1;
         break;
     case 0x22: {
@@ -169,13 +169,13 @@ void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 
     }
 }
 
-void APropIgnitableBreakable::Unk96()
+void APropIgnitableBreakable::Break()
 {
-    APropBreakable::Unk96();
+    APropBreakable::Break();
     SetFireSound(0);
 }
 
-void APropIgnitableBreakable::Unk97()
+void APropIgnitableBreakable::Ignite()
 {
     StartFire();
     StopFlameEffect();
@@ -368,7 +368,7 @@ void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk2E0 == 0 || (m_iUnk2E0 == 1 && m_iUnk2E4 == 0)) {
         if (m_iUnk2A8 != 1)
-            Unk97();
+            Ignite();
         else
             Extinguish();
         m_iUnk2E4 = 1;

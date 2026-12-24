@@ -12,10 +12,10 @@ public:
     virtual ~TUnk7F2204E4();
 
     virtual void SetCapacity(TINT a_iCount);       // slot 5
-    virtual void Unk11();                          // slot 11
-    virtual void Unk12();                          // slot 12
-    virtual TBOOL Unk13(TFLOAT a_fDelta);          // slot 13
-    virtual void Unk14();                          // slot 14
+    virtual void InitParticles();                          // slot 11
+    virtual void Reset();                          // slot 12
+    virtual TBOOL Update(TFLOAT a_fDelta);          // slot 13
+    virtual void Render();                          // slot 14
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("milk_particles") == 0; } // slot 15
     virtual TUnk7F221854 *Create() { return new TUnk7F2204E4(); }          // slot 16
     virtual TINT GetType() { return 10; }                                  // slot 17
@@ -46,17 +46,17 @@ TUnk7F2204E4::TUnk7F2204E4() : m_iUnk14C(0), m_iUnk150(0), m_fUnk1A0(-1.0f), m_o
 
 TUnk7F2204E4::~TUnk7F2204E4() {}
 
-void TUnk7F2204E4::Unk11()
+void TUnk7F2204E4::InitParticles()
 {
     m_iUnk150 = 0;
     m_usUnkCC = m_usCount = 0;
     CopyViewCorners();
-    TUnk7F226548::Unk11();
+    TUnk7F226548::InitParticles();
 }
 
-void TUnk7F2204E4::Unk12()
+void TUnk7F2204E4::Reset()
 {
-    TUnk7F226548::Unk12();
+    TUnk7F226548::Reset();
 }
 
 void TUnk7F2204E4::CopyViewCorners()
@@ -97,9 +97,9 @@ void TUnk7F2204E4::SetCapacity(TINT a_iCount)
     m_usUnkCC = usCount;
 }
 
-TBOOL TUnk7F2204E4::Unk13(TFLOAT a_fDelta)
+TBOOL TUnk7F2204E4::Update(TFLOAT a_fDelta)
 {
-    TBOOL bResult = TUnk7F226548::Unk13(a_fDelta);
+    TBOOL bResult = TUnk7F226548::Update(a_fDelta);
     TINT iCount = m_usCount - m_iUnk150;
     for (TINT i = 0; i < iCount; i++)
         m_oUnk1A4[m_iUnk150 + i] = a_fDelta;
@@ -109,7 +109,7 @@ TBOOL TUnk7F2204E4::Unk13(TFLOAT a_fDelta)
 
 
 // TUnk7F2220F8::Unk15 with the corners moved along the curve.
-void TUnk7F2204E4::Unk14()
+void TUnk7F2204E4::Render()
 {
     if (m_usUnk2 == 0)
         return;
@@ -121,7 +121,7 @@ void TUnk7F2204E4::Unk14()
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
     do {
         ASysMesh::LockBuffer oLock;
-        TINT iMin = Unk1(1);
+        TINT iMin = GetDataSize(1);
         TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;

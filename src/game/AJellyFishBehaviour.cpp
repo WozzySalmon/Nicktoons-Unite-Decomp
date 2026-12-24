@@ -46,9 +46,9 @@ TClass AJellyFishBehaviour::ms_oClass("AJellyFishBehaviour", &AAIBehaviour::ms_o
                                       AJellyFishBehaviour::DeinitialiseClass, 0x10000,
                                       sizeof(AJellyFishBehaviour), 16);
 
-void AJellyFishBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void AJellyFishBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    AAIBehaviour::Unk9(a_fDeltaTime);
+    AAIBehaviour::Tick(a_fDeltaTime);
 }
 
 void AJellyFishBehaviour::SelectSchedule()

@@ -14,7 +14,7 @@ public:
     TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName) __asm__("fn_7F20B2E8");
     virtual ~TUnk7F20B2E8();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk13();
+    virtual void OnColourAnimationEnd();
 
     void SetPictureColour(TUINT32 a_uiColour);
     void StartFades();

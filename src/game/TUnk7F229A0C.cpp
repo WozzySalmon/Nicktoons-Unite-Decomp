@@ -20,12 +20,12 @@ TUnk7F229A0C::TUnk7F229A0C()
 
 TUnk7F229A0C::~TUnk7F229A0C() {}
 
-void TUnk7F229A0C::Unk12()
+void TUnk7F229A0C::InitParticles()
 {
     m_fInterval = 0.0f;
     m_iLastPoint = -1;
     m_fTime = 0.0f;
-    TUnk7F229F98::Unk12();
+    TUnk7F229F98::InitParticles();
 }
 
 void TUnk7F229A0C::Reset()
@@ -54,7 +54,7 @@ void TUnk7F229A0C::SetInterpFlag(TINT a_usFlag, TBOOL a_bSet)
 
 // Every m_fInterval seconds adds points from the last one to the emitter,
 // blending position, direction and age between them.
-TBOOL TUnk7F229A0C::Unk14(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F229A0C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fInterval != 0.0f) {
         m_fTime += a_fDeltaTime;
@@ -99,5 +99,5 @@ TBOOL TUnk7F229A0C::Unk14(TFLOAT a_fDeltaTime)
             m_fTime -= uiSteps * m_fInterval;
         }
     }
-    return TUnk7F229F98::Unk14(a_fDeltaTime);
+    return TUnk7F229F98::Update(a_fDeltaTime);
 }

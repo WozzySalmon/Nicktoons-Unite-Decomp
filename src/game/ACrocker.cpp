@@ -605,7 +605,7 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
 void *ACrocker::CreateBehaviour()
 {
     ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)ACrockerBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -615,7 +615,7 @@ void *ACrocker::CreateBehaviour()
 void ACrocker::CreateSchedule()
 {
     ACrockerSchedule *pSchedule = (ACrockerSchedule *)ACrockerSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -1312,7 +1312,7 @@ void TUnk7F10F500::Stop() { m_iUnkC = 0; }
 // were on in an ASSeqController slot and turns them off; giving it back
 // restores them, and the transform unless actor a_iUnk3 keeps its sequence
 // position.
-TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
         if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
@@ -1345,7 +1345,7 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
-            m_oComponents.m_pMotor->Unk25(vDirection);
+            m_oComponents.m_pMotor->SetFacing(vDirection);
             GetAnim(this)->GetModelRef()->SetPositionAndDirection(m_vTranslation, GetFacing());
         }
         GetAnim(this)->KillAllAnimations();
@@ -1428,7 +1428,7 @@ TVector4 ACrocker::GetCentre()
 // Slot 7: a script's move instruction (mode 2) walks the boss towards the
 // instruction's point at up to 3 units a second; it is done once the boss is
 // within 0.1 of it on the ground plane.
-TBOOL ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
+TBOOL ACrocker::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
 {
     if (a_iMode == 2) {
         const TFLOAT *pfData = (const TFLOAT *)a_pInstance;
@@ -1447,7 +1447,7 @@ TBOOL ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
         SetPosition(vMove);
         return TFALSE;
     }
-    return ANTCharEntity::Unk7(a_iMode, a_pInstance, a_fDeltaTime);
+    return ANTCharEntity::UpdateInstruction(a_iMode, a_pInstance, a_fDeltaTime);
 }
 
 void ACrocker::SetHoverSound(TBOOL a_bOn)
@@ -1648,12 +1648,12 @@ TUnk7F110EBC::TUnk7F110EBC(ACrocker *a_pBoss)
 
 TUnk7F110EBC::~TUnk7F110EBC() {}
 
-void TUnk7F110EBC::Unk28()
+void TUnk7F110EBC::OnFadeOutDone()
 {
     StartNextStage(m_pUnk64);
 }
 
-void TUnk7F110EBC::Unk29()
+void TUnk7F110EBC::OnFadeInStart()
 {
     for (TINT i = 0; i < 4; ++i)
         TUnk7F1FE320::ms_pSingleton->Spawn(TUnk80195D14::ms_pSingleton->GetPlayer(i));

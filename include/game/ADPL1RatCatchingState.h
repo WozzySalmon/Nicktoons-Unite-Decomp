@@ -18,7 +18,7 @@ public:
     virtual ~ADPL1RatCatchingState();
 
     virtual void OnInsertion();
-    virtual TBOOL Unk27(TFLOAT a_fDeltaTime);
+    virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime);
 
     TINT m_iState5C;          // 0x5C: 0, 1
     TFLOAT m_fTimer60;        // 0x60

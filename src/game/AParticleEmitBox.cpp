@@ -34,7 +34,7 @@ AParticleEmitBox::AParticleEmitBox()
     m_iUnk18 = 0;
 }
 
-void AParticleEmitBox::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
+void AParticleEmitBox::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetRequiredPropertyValue(m_fUnk4, g_strWidth);
     m_fUnk4 *= 0.5f;
@@ -53,7 +53,7 @@ void AParticleEmitBox::Unk4(const PProperties *a_pProperties, AParticleEmitterTy
     m_fUnk14 = fAngle1 * 0.017453294f;
 }
 
-void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TVector4 vVelocity = a_pEmitter->m_pUnkC->m_vUnk90;
     vVelocity.w = 1.0f;

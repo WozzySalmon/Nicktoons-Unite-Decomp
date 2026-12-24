@@ -118,10 +118,10 @@ void AParticleSystemGeneric::Init(AParticleSystemCreateData *a_pData)
     TINT iLimit = lbl_80195DFC; // the particles each emitter may use
     AParticleEmitter *pEmitter = m_pEmitter;
     pEmitter->m_pUnkC = &m_oEmitterData;
-    pEmitter->m_pUnkC->m_iUnkC = iLimit / pEmitter->Unk8();
+    pEmitter->m_pUnkC->m_iUnkC = iLimit / pEmitter->GetEmitterType();
     m_pEmitter->m_pUnkC->m_pUnk4 = &m_pType->m_oEmitterType;
     m_pEmitter->m_pUnkC->m_pUnk0 = this;
-    m_pEmitter->Unk3();
+    m_pEmitter->InitEmission();
 
     m_bUnk178 = m_pType->m_iNumToPool > 0;
     m_bRunning = TFALSE;
@@ -141,14 +141,14 @@ void AParticleSystemGeneric::Start()
 void AParticleSystemGeneric::Stop()
 {
     if (m_pEmitter)
-        m_pEmitter->Unk5();
+        m_pEmitter->ReturnAllParticles();
     m_bRunning = TFALSE;
 }
 
 void AParticleSystemGeneric::Reset()
 {
     if (m_pEmitter)
-        m_pEmitter->Unk5();
+        m_pEmitter->ReturnAllParticles();
     m_bRunning = TFALSE;
 }
 
@@ -166,7 +166,7 @@ void AParticleSystemGeneric::Update(TFLOAT a_fDeltaTime)
         m_bFinished = TTRUE;
         if (m_bFollowDirection == TTRUE)
             m_pEmitter->m_pUnkC->m_vUnk90 = m_vDirection;
-        m_pEmitter->Unk6(a_fDeltaTime);
+        m_pEmitter->Update(a_fDeltaTime);
         if (!m_pEmitter->IsFinished())
             m_bFinished = TFALSE;
         if (m_bFinished == TTRUE)
@@ -177,7 +177,7 @@ void AParticleSystemGeneric::Update(TFLOAT a_fDeltaTime)
 void AParticleSystemGeneric::Render()
 {
     if (m_bRunning)
-        m_pEmitter->Unk9();
+        m_pEmitter->Render();
 }
 
 void AParticleSystemGeneric::Restart(AParticleSystemCreateData &a_rData)

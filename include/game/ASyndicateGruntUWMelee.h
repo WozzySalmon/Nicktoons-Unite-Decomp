@@ -18,13 +18,13 @@ public:
 public:
     ASyndicateGruntUWMelee();
     virtual ~ASyndicateGruntUWMelee();
-    virtual TINT Unk145();
+    virtual TINT GetEnemyType();
     virtual TFLOAT GetAttackMemoryTime();
 };
 
 inline ASyndicateGruntUWMelee::~ASyndicateGruntUWMelee() {}
 
-inline TINT ASyndicateGruntUWMelee::Unk145() { return 4; }
+inline TINT ASyndicateGruntUWMelee::GetEnemyType() { return 4; }
 
 inline TFLOAT ASyndicateGruntUWMelee::GetAttackMemoryTime()
 {

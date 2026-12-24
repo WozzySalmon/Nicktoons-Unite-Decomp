@@ -45,7 +45,7 @@ void AWalkerBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
@@ -83,7 +83,7 @@ void AWalkerBehaviour::SelectSchedule()
         }
         break;
     case 3:
-        if (Unk67() <= 2 && m_iUnk128 == 0) {
+        if (CountGhostGuards() <= 2 && m_iUnk128 == 0) {
             TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(2);
             if (iRoll == 1) {
                 iTask = 0x55;
@@ -113,11 +113,11 @@ void AWalkerBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AWalkerSchedule>()->StartSchedule(iTask);
 }
 
-void AWalkerBehaviour::Unk9(TFLOAT a_fDeltaTime)
+void AWalkerBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk124 > 0.0f)
         m_fUnk124 -= a_fDeltaTime;
-    AEnemyBehaviour::Unk9(a_fDeltaTime);
+    AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 
 TBOOL AWalkerBehaviour::IsFacingEnemy()
@@ -159,7 +159,7 @@ TVector4 AWalkerBehaviour::GetWanderPosition(TFLOAT a_fDeltaTime)
     return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation + oStep;
 }
 
-void AWalkerBehaviour::Unk68(TFLOAT a_fMin, TFLOAT a_fMax)
+void AWalkerBehaviour::MoveAwayFromEnemy(TFLOAT a_fMin, TFLOAT a_fMax)
 {
     TVector4 oTarget;
     if (!GetEnemyPosition(&oTarget))
@@ -177,7 +177,7 @@ void AWalkerBehaviour::Unk68(TFLOAT a_fMin, TFLOAT a_fMax)
         ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - oDirection, 0, 0.01f, 0);
 }
 
-TINT AWalkerBehaviour::Unk67()
+TINT AWalkerBehaviour::CountGhostGuards()
 {
     TINT iCount = 0;
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;

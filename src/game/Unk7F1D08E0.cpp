@@ -245,7 +245,7 @@ void TUnk7F1D08E0::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk78->AddChildTail(m_pUnk98);
     m_oStack.Push((T2GUIElement *const *)&m_pUnk98);
 
-    Unk5();
+    CreateItems();
     ScrollTo(m_iUnkC4);
     SetPanelAlpha(0.0f);
     SetTitle(GetTitle());

@@ -80,7 +80,7 @@ AGhostPirate::AGhostPirate()
 
     pChar->m_pAnimD0->GetModelRef()->SetCallback(&AGhostPirate::UpdateAttachmentsCallback, this);
 
-    m_oComponents.m_pMotor->Unk13(GetMotorSpeed());
+    m_oComponents.m_pMotor->SetMaxSpeed(GetMotorSpeed());
 }
 
 AGhostPirate::~AGhostPirate()
@@ -103,7 +103,7 @@ AGhostPirateBehaviour *AGhostPirate::CreateBehaviour()
     AGhostPirateBehaviour *pBehaviour =
         (AGhostPirateBehaviour *)AGhostPirateBehaviour::ms_oClass.CreateObject();
 
-    pBehaviour->Unk10(pChar);
+    pBehaviour->SetOwner(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -116,7 +116,7 @@ void AGhostPirate::CreateSchedule()
     AGhostPirateSchedule *pSchedule =
         (AGhostPirateSchedule *)AGhostPirateSchedule::ms_oClass.CreateObject();
 
-    pSchedule->Unk10(pChar);
+    pSchedule->SetOwner(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -139,7 +139,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
 
         TFLOAT fTurn = a_fDeltaTime / 0.27f;
         vDirection.RotateY(2.0f * -lbl_801984C8 * fTurn);
-        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->Unk25(vDirection);
+        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->SetFacing(vDirection);
         MeleeSwing();
 
         if (m_pUnk47C == TNULL) {
@@ -148,7 +148,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
                 m_pUnk47C = (AProjectile *)TUnk80195C20::ms_pSingleton->Fire(
                     0x17, pChar->m_vTranslation, TVector4::VEC_ZERO);
                 if (m_pUnk47C != TNULL)
-                    ((AProjectileGhostRageVortex *)m_pUnk47C)->Unk10(
+                    ((AProjectileGhostRageVortex *)m_pUnk47C)->StartRage(
                         pChar, 0.5f, 3.24f, 0.5f);
             }
         }
@@ -196,7 +196,7 @@ void AGhostPirate::MeleeSwing()
             ((AGhostPirateBehaviour *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pBehaviour)->SwitchEnemy();
 
         if (m_vUnk490.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
-            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk18(TVector4::VEC_ZERO);
+            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetVelocity(TVector4::VEC_ZERO);
             TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetTranslation() - m_vUnk490;
             vDelta.NormaliseXZ();
             ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
@@ -424,7 +424,7 @@ TINT AGhostPirate::Unk7F08470C()
 }
 
 // Inline in the original: emitted after the static initialiser.
-inline TINT AGhostPirate::Unk145() { return 0xA; }
+inline TINT AGhostPirate::GetEnemyType() { return 0xA; }
 inline TINT AGhostPirate::CanBeControlled() { return 0; }
 inline void AGhostPirate::Unk7F0804C4()
 {

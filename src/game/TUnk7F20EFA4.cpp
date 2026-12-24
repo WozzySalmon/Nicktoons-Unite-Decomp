@@ -258,7 +258,7 @@ void TUnk7F20EFA4::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TF
     for (TINT i = 0; i < m_iCapacity; i++) {
         TUnk7F038B90 *pEntry = m_pSlots[i].m_pEntry;
         if (pEntry)
-            pEntry->Unk19(fWidthB);
+            pEntry->SetEntryWidth(fWidthB);
     }
     TFLOAT fBarWidth, fBarHeight;
     m_pUnkC->GetMinimumSize(fBarWidth, fBarHeight);
@@ -286,7 +286,7 @@ void TUnk7F20EFA4::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TF
         m_pUnkC->SelectEntry(m_pSlots[a_iUnk].m_pEntry);
         for (TINT i = 0; i < m_iCapacity; i++) {
             if (i != a_iUnk)
-                m_pSlots[i].m_pEntry->Unk12();
+                m_pSlots[i].m_pEntry->Unhighlight();
         }
     } else {
         TBOOL bFound = TFALSE;
@@ -299,7 +299,7 @@ void TUnk7F20EFA4::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TF
         }
         if (!bFound) {
             for (TINT i = 0; i < m_iCapacity; i++)
-                m_pSlots[i].m_pEntry->Unk12();
+                m_pSlots[i].m_pEntry->Unhighlight();
         }
     }
 }
@@ -396,7 +396,7 @@ void TUnk7F20EFA4::SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2)
 {
     if (a_iUnk0 >= 0 && a_iUnk0 < m_iCapacity) {
         TUnk7F038B90 *pEntry = m_pSlots[a_iUnk0].m_pEntry;
-        if (pEntry->Unk16())
+        if (pEntry->HasText())
             ((TUnk7F214FF0 *)m_pSlots[a_iUnk0].m_pEntry)->SetTextColour(a_iUnk1, a_iUnk2);
     }
 }

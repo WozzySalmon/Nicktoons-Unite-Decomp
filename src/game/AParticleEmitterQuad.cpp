@@ -64,7 +64,7 @@ static inline void GetEulerXYZ(const TMatrix44 &a_rMatrix, TVector3 &a_rOutVec)
     }
 }
 
-AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
+AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
 {
     if (CanEmit() == 0)
         return TNULL;
@@ -79,7 +79,7 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     TVector4 vPosition;
     AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
     if (pStrategy) {
-        pStrategy->Unk5(this, &vDirection, &vPosition);
+        pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
         m_pUnkC->m_pUnk0->GetPosition(vPosition);
         vDirection = m_pUnkC->m_vUnk90;
@@ -208,7 +208,7 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     return pParticle;
 }
 
-TINT AParticleEmitterQuad::Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rA, TVector4 &a_rB,
+TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rA, TVector4 &a_rB,
                                  TVector4 &a_rC, TVector4 &a_rD, TFLOAT a_fAngle)
 {
     TVector4 vPosition = a_pParticle->m_vUnk10;

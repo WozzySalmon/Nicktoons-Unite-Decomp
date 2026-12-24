@@ -12,10 +12,10 @@ public:
     APickupSubquestToken();
 
     virtual ~APickupSubquestToken() {}
-    virtual TINT Unk73();
+    virtual TINT GetAmount();
 };
 
 // Inline: the original emits these after the static initialiser.
-inline TINT APickupSubquestToken::Unk73() { return 0; }
+inline TINT APickupSubquestToken::GetAmount() { return 0; }
 
 #endif

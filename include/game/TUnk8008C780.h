@@ -17,7 +17,7 @@
 // and Unk5 as local copies after the static initialiser.
 class TUnk8008C780Obj : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(ACollisionObject *a_pHit);
+    inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
     virtual ~TUnk8008C780Obj() {}
 
     // The spray projectile: its TObject part (at +8) is passed to what it

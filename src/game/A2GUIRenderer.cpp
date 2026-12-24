@@ -99,7 +99,7 @@ void A2GUIRenderer::ScaleCoords(TFLOAT *a_pfX, TFLOAT *a_pfY)
     *a_pfY /= fScaleY;
 }
 
-void A2GUIRenderer::Unk7()
+void A2GUIRenderer::BeginScene()
 {
     m_fScaleX = m_pDisplayContext->m_fScaleX;
     m_fScaleY = m_pDisplayContext->m_fScaleY;
@@ -113,7 +113,7 @@ void A2GUIRenderer::Unk7()
     m_pDisplayContext->BeginScene();
 }
 
-void A2GUIRenderer::Unk8()
+void A2GUIRenderer::EndScene()
 {
     m_pDisplayContext->EndScene();
     m_pDisplayContext->m_fScaleX = m_fScaleX;

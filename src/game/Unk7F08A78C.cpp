@@ -40,25 +40,25 @@ TUnk7F08A78C::TUnk7F08A78C(ANTWorldEntity *a_pOwner)
 
 TUnk7F08A78C::~TUnk7F08A78C() {}
 
-TINT TUnk7F08A78C::Unk7()
+TINT TUnk7F08A78C::GetMaxTargets()
 {
     if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) != 0)
         return 5;
     return 1;
 }
 
-TFLOAT TUnk7F08A78C::Unk9()
+TFLOAT TUnk7F08A78C::GetRange()
 {
     TFLOAT fUnk = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98;
     return fUnk + GetOwner()->m_fUnk80;
 }
 
-void *TUnk7F08A78C::Unk4()
+void *TUnk7F08A78C::CreateMarker()
 {
     return new TUnk7F089CDC;
 }
 
-TINT TUnk7F08A78C::Unk5()
+TINT TUnk7F08A78C::GetMode()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     if (pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(9), 9)) {
@@ -69,7 +69,7 @@ TINT TUnk7F08A78C::Unk5()
 }
 
 
-TINT TUnk7F08A78C::Unk10(ANTWorldEntity &a_rTarget)
+TINT TUnk7F08A78C::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&g_oDannyClass))
         return 0;
@@ -86,6 +86,6 @@ TINT TUnk7F08A78C::Unk10(ANTWorldEntity &a_rTarget)
     return a_rTarget.Unk7F084664() ? 2 : 0;
 }
 
-TINT TUnk7F08A78C::Unk8() { return 5; }
+TINT TUnk7F08A78C::GetNumMarkers() { return 5; }
 
-TINT TUnk7F08A78C::Unk3() { return 1; }
+TINT TUnk7F08A78C::GetMarkerSlot() { return 1; }

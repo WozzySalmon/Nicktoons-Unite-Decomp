@@ -51,7 +51,7 @@ AProjectilePlanktonPulseGrenade::AProjectilePlanktonPulseGrenade()
 
 AProjectilePlanktonPulseGrenade::~AProjectilePlanktonPulseGrenade() {}
 
-void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -117,7 +117,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
         lbl_8019717C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectilePlanktonPulseGrenade::Unk06()
+void AProjectilePlanktonPulseGrenade::Finish()
 {
     if (m_iUnk30 == 0)
         return;
@@ -139,16 +139,16 @@ void AProjectilePlanktonPulseGrenade::Unk06()
         m_pUnk5C->StopEmitting(0, 1);
         m_pUnk5C = TNULL;
     }
-    AProjectile::Unk06();
+    AProjectile::Finish();
     m_pUnk40 = TNULL;
     m_pUnk48 = TNULL;
     m_iUnk54 = -1;
     m_iUnk50 = 0;
 }
 
-void AProjectilePlanktonPulseGrenade::Unk07()
+void AProjectilePlanktonPulseGrenade::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 static inline void SetScale(TVector4 &a_rScale, TFLOAT a_fValue)
@@ -161,7 +161,7 @@ static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
     return a_rShadow.m_pUnk8 != TNULL;
 }
 
-void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
+void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -188,7 +188,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vStart = m_vUnk10;
         TVector4 vDirection = m_vUnk20;
         vDirection.Normalise();
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         if (m_pUnk5C)
             m_pUnk5C->m_vPosition = m_vUnk10;
@@ -231,7 +231,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
                 }
                 ++oIt;
             }
-            Unk06();
+            Finish();
             return;
         }
     }
@@ -242,7 +242,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
         m_oUnk60.UpdateBelowOwner();
 }
 
-void AProjectilePlanktonPulseGrenade::Unk04()
+void AProjectilePlanktonPulseGrenade::UpdateBillboards()
 {
     if (m_pUnk44) {
         TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());

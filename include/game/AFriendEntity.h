@@ -40,11 +40,11 @@ public:
     virtual TBOOL IsPlayerControlled();                    // slot 81
 
     // Main's void guesses for slots 145/146 are corrected here: fn_7F076864
-    // returns r3=0, and Unk146 forwards its argument to fn_7F020E64, whose
+    // returns r3=0, and PlayIfNotPlaying forwards its argument to fn_7F020E64, whose
     // other asm callers pass pooled-string addresses.
     virtual TBOOL Unk145();                         // slot 145
-    virtual TBOOL Unk146(const TPString8 &a_rName); // slot 146
-    virtual void Unk147();                          // slot 147
+    virtual TBOOL PlayIfNotPlaying(const TPString8 &a_rName); // slot 146
+    virtual void HideHudElement();                          // slot 147
     virtual void Unk148();                          // slot 148
     virtual void Unk149();                          // slot 149
 

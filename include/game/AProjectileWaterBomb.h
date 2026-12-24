@@ -19,10 +19,10 @@ public:
     AProjectileWaterBomb();
     virtual ~AProjectileWaterBomb();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
 
     // Stand-ins for removed members: their literals are the two words before
     // this class's vtable in the original's .rodata.
@@ -34,7 +34,7 @@ public:
     AParticle *m_pUnk48[2];          // 0x48: the two spray particles
     AParticleSystemGeneric *m_pUnk50;       // 0x50: the second splash effect
     TUnk7F1E16F0 m_oUnk54;           // 0x54, 0x10 bytes
-    TFLOAT m_fUnk64;                 // 0x64: starts at 0, set to 2 by Unk05
+    TFLOAT m_fUnk64;                 // 0x64: starts at 0, set to 2 by FireFrom
     TUINT8 m_aUnk68[8];              // 0x68
 };
 

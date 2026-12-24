@@ -122,7 +122,7 @@ void ASBL1BoulderChaseState::OnRemoval()
     }
 }
 
-TBOOL ASBL1BoulderChaseState::Unk27(TFLOAT a_fDeltaTime)
+TBOOL ASBL1BoulderChaseState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     if (!UpdateCameraCurve(a_fDeltaTime)) {
         m_pOwnerState->RemoveChildState(this);

@@ -15,7 +15,7 @@ public:
 
     virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
-    virtual void Unk5(TUINT32 a_uiColour);
+    virtual void Tint(TUINT32 a_uiColour);
 
     TINT m_iUnk14;    // 0x14
     TINT m_iUnk18;    // 0x18

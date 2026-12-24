@@ -15,17 +15,17 @@ public:
     AParticleEmitterSprite();
     virtual ~AParticleEmitterSprite() {}
 
-    virtual AParticle *Unk7(TFLOAT a_fUnused);
-    virtual TINT Unk8();
+    virtual AParticle *EmitParticle(TFLOAT a_fUnused);
+    virtual TINT GetEmitterType();
     // r5 is overwritten by `lwz r5,0x10(r4)` before it is read: the original
     // has a pointer argument here that does not affect the result.
-    virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
+    virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
                        TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3,
                        TFLOAT a_fUnk);
 };
 
 // Inline: the original emits its out-of-line copy after the static
 // initialiser, as in AParticleEmitterMesh's Unk8.
-inline TINT AParticleEmitterSprite::Unk8() { return 4; }
+inline TINT AParticleEmitterSprite::GetEmitterType() { return 4; }
 
 #endif

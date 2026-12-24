@@ -20,7 +20,7 @@ public:
     // original has no copy of the constructors.
     TUnk7F0A7C68() TSTRIPPED;
     TUnk7F0A7C68(APlayerEntity *a_pPlayer) TSTRIPPED;
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     APlayerEntity *m_pPlayer; // 0x4
 };

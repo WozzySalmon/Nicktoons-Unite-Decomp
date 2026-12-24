@@ -9,12 +9,12 @@ public:
     TUnk7F08AB2C(ANTWorldEntity *a_pOwner) __asm__("fn_7F08AB2C");
     virtual ~TUnk7F08AB2C();
 
-    virtual TINT Unk3() { return 5; }
-    virtual void *Unk4();
-    virtual TINT Unk5();
-    virtual TINT Unk7() { return 1; }
-    virtual TFLOAT Unk9() { return 0.1f; }
-    virtual TINT Unk10(ANTWorldEntity &a_rTarget);
+    virtual TINT GetMarkerSlot() { return 5; }
+    virtual void *CreateMarker();
+    virtual TINT GetMode();
+    virtual TINT GetMaxTargets() { return 1; }
+    virtual TFLOAT GetRange() { return 0.1f; }
+    virtual TINT RateTarget(ANTWorldEntity &a_rTarget);
 };
 
 #endif

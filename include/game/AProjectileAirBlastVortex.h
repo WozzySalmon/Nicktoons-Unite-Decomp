@@ -25,10 +25,10 @@ public:
     AProjectileAirBlastVortex();
     virtual ~AProjectileAirBlastVortex();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk11(const TMatrix44 &a_rcTransform);
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
+    virtual void StartAt(const TMatrix44 &a_rcTransform);
 
     TRef<AModelInstance> m_aModels[2]; // 0x40
     TUnk7F1E4F50 m_oUnk48;             // 0x48

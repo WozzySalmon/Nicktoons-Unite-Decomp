@@ -114,7 +114,7 @@ ATimmy::ATimmy()
     CreateAIComponents();
     ResetComponents();
     ATimmy::SetHumanControlled(0);
-    m_oComponents.m_pMotor->Unk13(2.0f);
+    m_oComponents.m_pMotor->SetMaxSpeed(2.0f);
     {
         TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
         ANTCharEntity::SetHalfSize(vColour);
@@ -122,12 +122,12 @@ ATimmy::ATimmy()
     m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
     m_iUnk548 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_forearm"));
     m_pWeapon554 = new AWeaponStarFlinger;
-    m_pWeapon554->Unk64(this);
+    m_pWeapon554->AttachTo(this);
     m_pActiveWeapon = m_pWeapon554;
     m_pWeapon558 = new AWeaponCleftBoyWonder;
-    m_pWeapon558->Unk64(this);
+    m_pWeapon558->AttachTo(this);
     m_pWeapon55C = new AWeaponFreezeRay;
-    m_pWeapon55C->Unk64(this);
+    m_pWeapon55C->AttachTo(this);
     m_pRemedy560 = new AWeaponRemedy(&lbl_80196DD0);
     m_pRemedy560->SetOwner(this);
     m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x29, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
@@ -143,14 +143,14 @@ ATimmy::ATimmy()
     m_aModel598[0]->SetVisible(0);
     m_aModel598[1] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("Timmy_Comic"));
     m_aModel598[1]->SetVisible(0);
-    m_iBone590 = ((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef()->GetSkeletonInstance()->GetBoneID("ch_r_locator");
+    m_iBone590 = ((AAnimatableObject *)m_pWeapon558->GetWeaponModel())->GetModelRef()->GetSkeletonInstance()->GetBoneID("ch_r_locator");
     m_iUnk3CC = 0x84;
     m_iUnk3D0 = 0x8D;
 }
 
 ATimmy::~ATimmy()
 {
-    m_pAnimD0 = (AAnimatableObject *)m_pWeapon554->Unk6C();
+    m_pAnimD0 = (AAnimatableObject *)m_pWeapon554->GetWeaponModel();
     delete m_pUnk3A8;
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
@@ -179,7 +179,7 @@ static inline TUnk7F02496C *FindOverlayAnim(AAnimatableObject *a_pAnim, const TP
 void *ATimmy::CreateBehaviour()
 {
     ATimmyBehaviour *pBehaviour = (ATimmyBehaviour *)ATimmyBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(this);
+    pBehaviour->SetOwner(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(static_cast<TObject *>(pBehaviour));
@@ -189,7 +189,7 @@ void *ATimmy::CreateBehaviour()
 void ATimmy::CreateSchedule()
 {
     APlayerSchedule *pSchedule = (APlayerSchedule *)APlayerSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(this);
+    pSchedule->SetOwner(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(static_cast<TObject *>(pSchedule));
@@ -267,7 +267,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             vDirection.NormaliseXZ();
             m_pActiveWeapon->Fire(vDirection, TFALSE);
         } else if (pFrame->m_strName == lbl_80196C60 || pFrame->m_strName == lbl_80196C5C) {
-            TVector4 vDirection = GetAimDirection(this, m_pActiveWeapon->Unk74());
+            TVector4 vDirection = GetAimDirection(this, m_pActiveWeapon->GetMuzzlePosition());
             m_pActiveWeapon->Fire(vDirection, m_iUnk550);
             m_iUnk550 = bHandled;
             bHandled = TTRUE;
@@ -281,7 +281,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
                 SetState(1, -1.0f);
             else
                 SetState(2, -1.0f);
-            m_oComponents.m_pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            m_oComponents.m_pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
             ResetCharge();
         } else if (pFrame->m_strName == g_strCanCombo2.m_oString) {
             m_iUnk31C = bHandled;
@@ -383,8 +383,8 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(2, -1.0f);
     } else if (g_strRemedyStart.m_oString == pFrame->m_strName) {
         if (m_pRemedy560->m_iUnkC0 == 1) {
-            m_oComponents.m_pMotor->Unk37(1);
-            m_oComponents.m_pMotor->Unk43(0);
+            m_oComponents.m_pMotor->SetMovementLocked(1);
+            m_oComponents.m_pMotor->SetFaceVelocity(0);
             m_pAnimD0->PlayAnimation(g_strRemedyLoop.m_oString);
         }
     } else if (g_strRemedyLoop.m_oString == pFrame->m_strName) {
@@ -393,8 +393,8 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (g_strRemedyEnd.m_oString == pFrame->m_strName) {
         m_pRemedy560->SetRemedyActive(0);
         SetWeaponVisible(1);
-        m_oComponents.m_pMotor->Unk37(0);
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
         SetState(2, -1.0f);
     } else if (g_strOpenValve.m_oString == pFrame->m_strName) {
         m_pUnk57C = TNULL;
@@ -492,7 +492,7 @@ void ATimmy::Attack(TINT a_iUnk)
         // Each combo sets its state with the animation, then starts the
         // weapon once the moving and stationary paths rejoin.
         TBOOL bStarted = TTRUE;
-        TBOOL bMoving = m_oComponents.m_pMotor->Unk11() > 0.1f;
+        TBOOL bMoving = m_oComponents.m_pMotor->GetCurrentSpeed() > 0.1f;
         switch (m_iUnk56C) {
         case 0:
             if (!bMoving) {
@@ -548,7 +548,7 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
         StopAttack();
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->SetVisible(0);
-        m_pActiveWeapon->Unk68(0);
+        m_pActiveWeapon->SetFiring(0);
         if (m_pActiveWeapon->IsVisible())
             m_pActiveWeapon->SetVisible(TFALSE);
     }
@@ -573,16 +573,16 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
     }
 
     if (m_pActiveWeapon && !bOne) {
-        Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->Unk6C());
+        Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->GetWeaponModel());
         ConnectAnimationEvents();
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        m_oComponents.m_pMotor->Unk43(1);
-        m_oComponents.m_pMotor->Unk41(TFALSE);
-        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
+        m_oComponents.m_pMotor->SetSlidingDisabled(TFALSE);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
         m_iUnk524 = 0;
         m_pAnimD0->SetVisible(1);
         m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
-        m_pActiveWeapon->Unk68(1);
+        m_pActiveWeapon->SetFiring(1);
         m_pActiveWeapon->SetVisible(TTRUE);
         SetState(2, -1.0f);
     }
@@ -795,8 +795,8 @@ void ATimmy::StopAttack()
     m_pRemedy560->SetRemedyVisible(0);
     m_pRemedy560->CancelRemedy();
     m_fUnk574 = -1.0f;
-    m_oComponents.m_pMotor->Unk37(0);
-    m_oComponents.m_pMotor->Unk43(1);
+    m_oComponents.m_pMotor->SetMovementLocked(0);
+    m_oComponents.m_pMotor->SetFaceVelocity(1);
     m_pAnimD0->StopAnimation(g_strRemedyStart.m_oString);
     m_pAnimD0->StopAnimation(g_strRemedyLoop.m_oString);
     m_pAnimD0->StopAnimation(g_strRemedyEnd.m_oString);
@@ -823,7 +823,7 @@ TINT ATimmy::Unk7F07EB70(TINT a_iState)
     }
 }
 
-TFLOAT ATimmy::Unk158()
+TFLOAT ATimmy::GetEffectHeight()
 {
     return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk174;
 }
@@ -833,7 +833,7 @@ void ATimmy::UpdateScale(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateScale(a_fDeltaTime);
     m_pWeapon554->SetFairyScale(m_fUnk240);
     {
-        TRef<AModelInstance> oModel(((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef());
+        TRef<AModelInstance> oModel(((AAnimatableObject *)m_pWeapon558->GetWeaponModel())->GetModelRef());
         oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
     }
     m_pWeapon55C->SetChargeScale(m_fUnk240);
@@ -850,7 +850,7 @@ void ATimmy::Unk7F0A7654()
 void ATimmy::UpdateAttachments()
 {
     if (m_pActiveWeapon != TNULL)
-        m_pActiveWeapon->Unk70();
+        m_pActiveWeapon->UpdateAttachments();
     if (m_pRemedy560->m_iUnkC0 == 1)
         m_pRemedy560->UpdateGlowBillboard();
     if (m_iUnk524 == 1 && (m_aModel598[m_iUnk594]->m_uiUnk14 & 1)) {
@@ -866,23 +866,23 @@ void ATimmy::UpdateAttachments()
     APlayerEntity::UpdateAttachments();
 }
 
-TBOOL ATimmy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ATimmy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     m_pRemedy560->SetRemedyVisible(0);
     m_pRemedy560->CancelRemedy();
-    if (APlayerEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
+    if (APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
         if (a_iUnk1 != 0) {
             m_pActiveWeapon->SetVisible(0);
-            m_pActiveWeapon->Unk68(0);
+            m_pActiveWeapon->SetFiring(0);
             m_pAnimD0->SetVisible(0);
-            Unk7F086BE0((AAnimatableObject *)m_pWeapon554->Unk6C());
+            Unk7F086BE0((AAnimatableObject *)m_pWeapon554->GetWeaponModel());
             m_pAnimD0->SetVisible(1);
             m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString);
         } else {
-            m_pWeapon554->Unk68(0);
-            m_pActiveWeapon->Unk68(1);
+            m_pWeapon554->SetFiring(0);
+            m_pActiveWeapon->SetFiring(1);
             m_pAnimD0->SetVisible(0);
-            Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->Unk6C());
+            Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->GetWeaponModel());
             m_pAnimD0->SetVisible(1);
             m_pActiveWeapon->SetVisible(1);
         }
@@ -948,7 +948,7 @@ void ATimmy::PlayStateAnimation(TINT a_iUnk)
 
 TINT ATimmy::IsAtFullSpeed()
 {
-    TFLOAT fValue = m_oComponents.m_pMotor->Unk11();
+    TFLOAT fValue = m_oComponents.m_pMotor->GetCurrentSpeed();
     TFLOAT fLimit = m_fUnk15C * m_fUnk160 + m_fUnk15C;
     return fValue >= fLimit;
 }
@@ -999,8 +999,8 @@ void ATimmy::StartRemedy()
         m_pRemedy560->SetRemedyActive(1);
         m_pAnimD0->PlayAnimation(g_strRemedyStart.m_oString);
         SetState(0x8B, -1.0f);
-        m_oComponents.m_pMotor->Unk37(1);
-        m_oComponents.m_pMotor->Unk43(0);
+        m_oComponents.m_pMotor->SetMovementLocked(1);
+        m_oComponents.m_pMotor->SetFaceVelocity(0);
         m_iUnk5A0 = m_iUnk174;
         SetWeapon(1);
     }
@@ -1019,8 +1019,8 @@ void ATimmy::EndRemedy()
             SetWeaponVisible(1);
             m_pAnimD0->StopAnimation(g_strRemedyStart.m_oString);
             SetState(2, -1.0f);
-        m_oComponents.m_pMotor->Unk37(0);
-        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->SetMovementLocked(0);
+        m_oComponents.m_pMotor->SetFaceVelocity(1);
         }
         m_fUnk574 = 0.0f;
     }
@@ -1082,7 +1082,7 @@ void ATimmy::UseSpecial(TINT a_iUnk)
     }
 }
 
-const TCHAR *ATimmy::Unk195()
+const TCHAR *ATimmy::GetCharacterName()
 {
     return "Timmy";
 }

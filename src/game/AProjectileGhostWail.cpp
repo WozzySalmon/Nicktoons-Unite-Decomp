@@ -39,19 +39,19 @@ AProjectileGhostWail::~AProjectileGhostWail()
     }
 }
 
-void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
+void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E4F50 *pUnk = &m_oUnk48;
     pUnk->Update(a_fDeltaTime);
     TFLOAT fValue = pUnk->m_fUnk38;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (fValue <= 0.0f) {
-        Unk06();
+        Finish();
         return;
     }
 
     m_pUnk40->SetOpacity(fValue);
-    AProjectile::Unk03(a_fDeltaTime);
+    AProjectile::Update(a_fDeltaTime);
     m_pUnk40->SetPosition(m_vUnk10);
 
     m_fUnk8C += m_fUnk90 * a_fDeltaTime;
@@ -82,7 +82,7 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileGhostWail::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileGhostWail::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
@@ -111,18 +111,18 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
     m_iUnk9C = a_iUnk9C;
 }
 
-void AProjectileGhostWail::Unk06()
+void AProjectileGhostWail::Finish()
 {
     if (m_iUnk30 != 0) {
-        AProjectile::Unk06();
+        AProjectile::Finish();
         m_pUnk40->SetVisible(0);
         m_pUnk44 = TNULL;
     }
 }
 
-void AProjectileGhostWail::Unk07()
+void AProjectileGhostWail::OnLifeTimeEnd()
 {
-    Unk06();
+    Finish();
 }
 
 // Stand-in for a removed inline member: its -1.0f stays in this unit's

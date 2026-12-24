@@ -103,7 +103,7 @@ void AInGameMainMenuState::OnInsertion()
     }
     if (m_pDevice)
         m_pMenu->SetDevice(m_pDevice);
-    m_pMenu->Unk01();
+    m_pMenu->Open();
 }
 
 void AInGameMainMenuState::OnRemoval()
@@ -150,7 +150,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             return TTRUE;
         }
     }
-    m_pMenu->Unk08(a_fDeltaTime);
+    m_pMenu->Update(a_fDeltaTime);
     if (m_pMenu == TNULL)
         return TTRUE;
     if (m_iUnk88 == 1) {
@@ -179,7 +179,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void AInGameMainMenuState::OnActivate()
 {
     AGameState::OnActivate();
-    m_pMenu->Unk09();
+    m_pMenu->OnActivate();
     AGUISystem::ms_pSingleton->m_uiVisibleMask = 4;
 }
 
@@ -191,7 +191,7 @@ void AInGameMainMenuState::OnDeactivate()
         m_pUnk9C->m_uiFlags &= ~1;
     AGameState::OnDeactivate();
     if (m_pMenu)
-        m_pMenu->Unk10();
+        m_pMenu->OnDeactivate();
 }
 
 void AInGameMainMenuState::OnSuspend() {}
@@ -212,42 +212,42 @@ TBOOL AInGameMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_pI
     return TFALSE;
 }
 
-void AInGameMainMenuState::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
+void AInGameMainMenuState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
 {
     if (m_pMenu)
-        m_pMenu->Unk05(a_pInputEvent);
+        m_pMenu->OnInputEvent(a_pInputEvent);
 }
 
-TBOOL AInGameMainMenuState::Unk8(void *a_pInputEvent)
+TBOOL AInGameMainMenuState::OnDeviceInserted(void *a_pInputEvent)
 {
     if (m_pMenu)
-        return m_pMenu->Unk07(a_pInputEvent);
+        return m_pMenu->OnDeviceInserted(a_pInputEvent);
     return TTRUE;
 }
 
-TBOOL AInGameMainMenuState::Unk7(void *a_pUnk)
+TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
 {
     if (m_pMenu && m_iKind == 5 && TUnk801956B4::IsSingletonCreated() == TTRUE &&
         TUnk801956B4::ms_pSingleton->m_iUnkEC == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
-        return m_pMenu->Unk06(a_pUnk);
+        return m_pMenu->OnDeviceRemoved(a_pUnk);
     if (m_iKind != 0) {
         TryJoin(static_cast<TObject *>(a_pUnk), this);
         if (TUnk80195958::IsSingletonCreated())
             TUnk80195958::ms_pSingleton->m_iUnk94 = 0;
     } else {
-        return AGameState::Unk7(a_pUnk);
+        return AGameState::OnDeviceRemoved(a_pUnk);
     }
 }
 
-TBOOL AInGameMainMenuState::Unk25(TInputDevice *a_pDevice)
+TBOOL AInGameMainMenuState::OnPlayerDeviceRemoved(TInputDevice *a_pDevice)
 {
-    return ANTGameState::Unk7(a_pDevice);
+    return ANTGameState::OnDeviceRemoved(a_pDevice);
 }
 
 void AInGameMainMenuState::SetMenu(TUnk7F1CAEC0 *a_pMenu)
 {
     if (a_pMenu)
-        a_pMenu->Unk01();
+        a_pMenu->Open();
     m_pMenu = a_pMenu;
 }
 

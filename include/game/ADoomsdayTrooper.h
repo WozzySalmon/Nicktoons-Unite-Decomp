@@ -48,7 +48,7 @@ public:
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual TINT Unk145(); // slot 145 (pure in AEnemy)
+    virtual TINT GetEnemyType(); // slot 145 (pure in AEnemy)
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void Unk7F0C0818(); // slot 149
     virtual TBOOL TakesDamageFrom(TINT a_iKind); // slot 154

@@ -95,10 +95,10 @@ public:
     TUnk7F2107E0();
     virtual ~TUnk7F2107E0();
     virtual void Render();
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Highlight();
+    virtual void Unhighlight();
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
     virtual TFLOAT Unk17();

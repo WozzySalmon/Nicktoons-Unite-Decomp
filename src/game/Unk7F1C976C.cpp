@@ -48,7 +48,7 @@ TUnk7F1C976C::~TUnk7F1C976C()
     }
 }
 
-void TUnk7F1C976C::Unk01()
+void TUnk7F1C976C::Open()
 {
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x173));
@@ -105,12 +105,12 @@ void TUnk7F1C976C::Unk01()
                       (TINT)(pColours->m_afUnk150[2] * 255.0f) << 8 | 0xFF;
     m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fUnk160);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
-    TUnk7F1CAEC0::Unk01();
+    TUnk7F1CAEC0::Open();
     if (m_pMenu->m_pUnk68)
         m_pMenu->m_pUnk68->SetAttachment(5, 2);
 }
 
-void TUnk7F1C976C::Unk02()
+void TUnk7F1C976C::Close()
 {
 }
 
@@ -123,7 +123,7 @@ TBOOL TUnk7F1C976C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TTRUE;
 }
 
-void TUnk7F1C976C::Unk08(TFLOAT a_fDeltaTime)
+void TUnk7F1C976C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -139,7 +139,7 @@ void TUnk7F1C976C::Unk08(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1C976C::Unk09()
+void TUnk7F1C976C::OnActivate()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
@@ -149,7 +149,7 @@ void TUnk7F1C976C::Unk09()
     g_oTheApp.SetUnk78(1);
 }
 
-void TUnk7F1C976C::Unk10()
+void TUnk7F1C976C::OnDeactivate()
 {
 }
 

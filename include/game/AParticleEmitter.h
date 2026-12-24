@@ -16,7 +16,7 @@ class AParticleSystemCreateData;
 // The game's three memory blocks (the particle block is the first).
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
-// The object the particle system passes to AParticleEmitStrategy::Unk5 as
+// The object the particle system passes to AParticleEmitStrategy::PickDirectionAndPosition as
 // its first argument. Only the offsets the emit strategies and the mesh
 // emitter read are known.
 class TUnk7F2346A0 {
@@ -48,7 +48,7 @@ public:
     TVector4 m_vUnk90;              // 0x90: the emitter's velocity
     TINT m_iUnkA0;                  // 0xA0: the live particles (AParticleEmitter::CanEmit)
     TUINT8 m_aUnkA4[0xB0 - 0xA4];
-    TVector4 m_vUnkB0;              // 0xB0: the particles' mean position (AParticleEmitter::Unk6)
+    TVector4 m_vUnkB0;              // 0xB0: the particles' mean position (AParticleEmitter::Update)
     TINT m_iUnkC0;                  // 0xC0: the particles updated this frame
     TINT m_iUnkC4;                  // 0xC4: the visible ones among them
     TINT m_iUnkC8;                  // 0xC8
@@ -65,20 +65,20 @@ public:
     AParticleEmitter();
     virtual ~AParticleEmitter();
 
-    virtual void Unk3();
+    virtual void InitEmission();
     virtual void Unk4();
-    virtual void Unk5();
+    virtual void ReturnAllParticles();
     // Updates the emitter and its particles: emits during the type's emit
     // time, then ages, moves, spins and animates each particle and frees
     // the dead ones.
-    virtual void Unk6(TFLOAT a_fDeltaTime);
-    virtual AParticle *Unk7(TFLOAT a_fUnused) = 0;
-    virtual TINT Unk8() = 0;
-    virtual void Unk9() __asm__("fn_7F2333C4");
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual AParticle *EmitParticle(TFLOAT a_fUnused) = 0;
+    virtual TINT GetEmitterType() = 0;
+    virtual void Render() __asm__("fn_7F2333C4");
     // The quad and sprite emitters' fn_7F236450/fn_7F2375E8 read the
     // particle (r4), four corner vectors (r6-r9) and a float (f1); both load
     // r5 before reading it, so the second argument is unused.
-    virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
+    virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
                        TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk) = 0;
 
     // Called by the emitters' particle functions: CanEmit checks the

@@ -14,10 +14,10 @@ public:
         m_fUnk68 = a_fA;
         m_fUnk64 = a_fB;
     }
-    virtual void Unk12() __asm__("fn_7F223528"); // slot 12: pure in the base
+    virtual void InitParticles(); // slot 12: pure in the base
     virtual void Reset();                   // slot 13
-    virtual TBOOL Unk14(TFLOAT a_fDeltaTime) __asm__("fn_7F22338C");
-    virtual void Unk15() __asm__("fn_7F22403C");
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);
+    virtual void Render();
 
 private:
     void AllocatePages() TSTRIPPED;

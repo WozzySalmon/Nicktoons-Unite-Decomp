@@ -16,8 +16,8 @@ public:
     AParticleEmitBox();
     virtual ~AParticleEmitBox() {}
 
-    virtual void Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
-    virtual void Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+    virtual void LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
+    virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
         __asm__("fn_7F22F164");
 
     TFLOAT m_fUnk4;   // 0x4

@@ -33,7 +33,7 @@ void AGoddardISDBehaviour::SelectSchedule()
         return;
     {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        if (pOwner->m_oComponents.m_pMotor->Unk15() == 0) {
+        if (pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
             m_fUnk18 = 0.2f;
             return;
         }

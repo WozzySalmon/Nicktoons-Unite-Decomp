@@ -14,11 +14,11 @@ TUnk7F038B90::TUnk7F038B90()
 
 TUnk7F038B90::~TUnk7F038B90() {}
 
-void TUnk7F038B90::Unk11() {}
+void TUnk7F038B90::Highlight() {}
 
-void TUnk7F038B90::Unk12() {}
+void TUnk7F038B90::Unhighlight() {}
 
-void TUnk7F038B90::Unk13(TFLOAT a_fUnk) {}
+void TUnk7F038B90::UpdateEntry(TFLOAT a_fUnk) {}
 
 TINT TUnk7F038B90::Unk14(const TUINT32 *a_puiFlags)
 {

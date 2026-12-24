@@ -41,7 +41,7 @@ void TUnk7F08ADB0::Reset()
     TUnk7F0882E4::Reset();
 }
 
-void TUnk7F08ADB0::Unk8()
+void TUnk7F08ADB0::UpdateModel()
 {
     m_pUnk64->SetPosition(m_vPos);
     TFLOAT fScale = GetDistanceScale() * m_fUnk60;
@@ -51,7 +51,7 @@ void TUnk7F08ADB0::Unk8()
     m_pUnk64->UpdateBillboard();
 }
 
-void TUnk7F08ADB0::Unk7(TFLOAT a_fDeltaTime)
+void TUnk7F08ADB0::Update(TFLOAT a_fDeltaTime)
 {
     m_oCurve.Update(a_fDeltaTime);
 }

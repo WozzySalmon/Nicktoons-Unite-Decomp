@@ -66,21 +66,21 @@ AProjectilePopperMine::~AProjectilePopperMine()
     }
 }
 
-void AProjectilePopperMine::Unk07()
+void AProjectilePopperMine::OnLifeTimeEnd()
 {
     if (m_iUnk5C == 3) {
         HitCharactersNearby();
         return;
     }
-    Unk06();
+    Finish();
 }
 
-TFLOAT AProjectilePopperMine::Unk08()
+TFLOAT AProjectilePopperMine::GetShadowHeight()
 {
     return m_fUnk68;
 }
 
-void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
+void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
@@ -102,7 +102,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vStart(m_vUnk10);
         TVector4 vDirection(m_vUnk20);
         vDirection.Normalise();
-        AProjectile::Unk03(a_fDeltaTime);
+        AProjectile::Update(a_fDeltaTime);
 
         if (m_pUnk4C) {
             TMatrix44 oMatrix;
@@ -247,7 +247,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         if (m_fUnk60 >= 0.3f) {
             HitCharactersNearby();
         } else {
-            AProjectile::Unk03(a_fDeltaTime);
+            AProjectile::Update(a_fDeltaTime);
             m_vUnk20.y -= a_fDeltaTime * -30.0f;
             if (m_pUnk54)
                 m_pUnk54->SetPosition(m_vUnk10);
@@ -259,13 +259,13 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
     m_oUnk6C.UpdateAt(TVector4::VEC_NEGY, 3.0f);
 }
 
-void AProjectilePopperMine::Unk04()
+void AProjectilePopperMine::UpdateBillboards()
 {
     if (m_iUnk5C == 3 && m_pUnk54)
         m_pUnk54->UpdateBillboard();
 }
 
-void AProjectilePopperMine::Unk06()
+void AProjectilePopperMine::Finish()
 {
     TUnk7F1E16F0 *pEmitter = &m_oUnk6C;
     TBOOL bUnk = TTRUE;
@@ -299,7 +299,7 @@ void AProjectilePopperMine::Unk06()
     }
 
     m_iUnk5C = 0;
-    AProjectile::Unk06();
+    AProjectile::Finish();
 }
 
 void AProjectilePopperMine::CheckTargetsNear()
@@ -362,7 +362,7 @@ void AProjectilePopperMine::HitCharactersNearby()
                 m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &vPosition);
         }
     }
-    Unk06();
+    Finish();
 }
 
 void AProjectilePopperMine::StartFalling()
@@ -379,7 +379,7 @@ void AProjectilePopperMine::StartFalling()
         lbl_80196F44, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     if (!m_pUnk4C) {
         m_pUnk4C = lbl_801958A0->CreateInstance(TString8("planktonpoppermine"));

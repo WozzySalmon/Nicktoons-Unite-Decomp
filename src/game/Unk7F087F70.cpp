@@ -24,17 +24,17 @@ TUnk7F087F70::TUnk7F087F70(ANTWorldEntity *a_pOwner)
 
 TUnk7F087F70::~TUnk7F087F70() {}
 
-TFLOAT TUnk7F087F70::Unk9()
+TFLOAT TUnk7F087F70::GetRange()
 {
     return GetOwner()->m_fUnk80 + 1.0f;
 }
 
-void *TUnk7F087F70::Unk4()
+void *TUnk7F087F70::CreateMarker()
 {
     return new TUnk7F08ADB0(4, s_strPropClef.m_oString, 2, 0.333f, 1.0f);
 }
 
-TINT TUnk7F087F70::Unk5()
+TINT TUnk7F087F70::GetMode()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     if (!pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(14), 14))
@@ -44,11 +44,11 @@ TINT TUnk7F087F70::Unk5()
     return 2;
 }
 
-TINT TUnk7F087F70::Unk10(ANTWorldEntity &a_rTarget)
+TINT TUnk7F087F70::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropValve::ms_oClass))
         return a_rTarget.Unk7F08469C() ? 2 : 0;
     if (a_rTarget.IsA(&APropInteractable::ms_oClass))
-        return ((APropInteractable &)a_rTarget).Unk88() ? 2 : 0;
+        return ((APropInteractable &)a_rTarget).CanBePickedUp() ? 2 : 0;
     return 0;
 }

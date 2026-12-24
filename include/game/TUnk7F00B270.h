@@ -40,19 +40,19 @@ public:
 
     virtual ~TUnk7F00B270();
     // Colours the menu and loads its text.
-    virtual void Unk01();
-    virtual void Unk02() = 0;
+    virtual void Open();
+    virtual void Close() = 0;
     // Passes the command on to the screen (its menu, normally).
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     // Passes the event on to the screen's menu.
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk06(TFLOAT a_fDeltaTime) = 0;
-    virtual void Unk07() = 0;
-    virtual void Unk08() = 0;
-    virtual TBOOL Unk09();
-    virtual void Unk10(TINT a_iUnk);
-    virtual TBOOL Unk11();
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pEvent);
+    virtual void Update(TFLOAT a_fDeltaTime) = 0;
+    virtual void OnActivate() = 0;
+    virtual void OnDeactivate() = 0;
+    virtual TBOOL HasIdleTimeout();
+    virtual void SetStep(TINT a_iUnk);
+    virtual TBOOL HasScrollText();
 };
 
 // The first screen of the main menu (0x20 bytes, game/Unk7F00B874.cpp):
@@ -62,13 +62,13 @@ class TUnk7F00B874 : public TUnk7F00B270 {
 public:
     TUnk7F00B874(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00B874();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Open();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual TBOOL Unk09() { return TTRUE; }
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TBOOL HasIdleTimeout() { return TTRUE; }
 
     TINT m_iUnk18;          // 0x18
     TUnk7F00B874 *m_pSelf;  // 0x1C: the entries' callbacks get its address
@@ -104,14 +104,14 @@ public:
 
     TUnk7F00A524(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirst);
     virtual ~TUnk7F00A524();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Open();
+    virtual void Close();
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Leaves the credits.
     void Leave();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Update(TFLOAT a_fDeltaTime);
 
     TUnk7F202744 *m_apLines[20]; // 0x18
     TINT m_iLine;                // 0x68: the newest line
@@ -128,11 +128,11 @@ class TUnk7F00ACE8 : public TUnk7F00B270 {
 public:
     TUnk7F00ACE8(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00ACE8();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Open();
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     Entry m_aEntries[3]; // 0x18: entry 0 has no menu entry
@@ -146,11 +146,11 @@ class TUnk7F00A9AC : public TUnk7F00B270 {
 public:
     TUnk7F00A9AC(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00A9AC();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Open();
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     Entry m_aEntries[3]; // 0x18
@@ -166,11 +166,11 @@ class TUnk7F00E458 : public TUnk7F00B270 {
 public:
     TUnk7F00E458(AFrontEndMainMenuState *a_pState, TINT a_iText, TUINT a_uiNumPictures, const TCHAR *a_szPrefix);
     virtual ~TUnk7F00E458();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime) = 0;
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Open();
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime) = 0;
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Shows the current picture.
     void ShowPicture();
@@ -187,7 +187,7 @@ class TUnk7F00E174 : public TUnk7F00E458 {
 public:
     TUnk7F00E174(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00E174();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Update(TFLOAT a_fDeltaTime);
     // Makes the caption.
     void CreateCaption(TUnk7F2103A4 a_oText);
 
@@ -203,15 +203,15 @@ class TUnk7F00DD40 : public TUnk7F00B270 {
 public:
     TUnk7F00DD40(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00DD40();
-    virtual void Unk01();
+    virtual void Open();
     // Shows the stored value.
     void ShowValue();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime);
     // Stores the toggle's value.
     void StoreValue();
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     TUnk7F2107E0 *m_pToggle;   // 0x18
@@ -228,11 +228,11 @@ class TUnk7F00F128 : public TUnk7F00B270 {
 public:
     TUnk7F00F128(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00F128();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Open();
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     Entry m_aEntries[5]; // 0x18: 1 to 4 are the entries' callback data
@@ -246,16 +246,16 @@ public:
 class TUnk7F009F24 : public TUnk7F00B270 {
 public:
     TUnk7F009F24(AFrontEndMainMenuState *a_pState);
-    virtual void Unk01();
+    virtual void Open();
     virtual ~TUnk7F009F24();
     // Shows the options' values.
     void ShowValues();
     // Sets the options from the toggles.
     void StoreValues();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     TUnk7F2107E0 *m_apToggles[4]; // 0x18
@@ -275,15 +275,15 @@ class TUnk7F240314;
 class TUnk7F00E674 : public TUnk7F00B270 {
 public:
     TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory, TBOOL a_bDisableEmpty);
-    virtual void Unk01();
+    virtual void Open();
     virtual ~TUnk7F00E674();
-    virtual void Unk02();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk08();
-    virtual void Unk07();
+    virtual void Close();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void OnDeactivate();
+    virtual void OnActivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // The chosen slot is m_iSlot.
-    virtual void Unk12() = 0;
+    virtual void OnSlotChosen() = 0;
 
     // Shows the empty slots as empty.
     void MarkEmptySlots();
@@ -304,9 +304,9 @@ class TUnk7F00F7F0 : public TUnk7F00E674 {
 public:
     TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
     virtual ~TUnk7F00F7F0();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk01();
-    virtual void Unk12();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Open();
+    virtual void OnSlotChosen();
 
     TINT m_iAnswer;      // 0x2FC: the question's answer
     TINT m_iSaveAnswer;  // 0x300: TUnk7F00F70C's result
@@ -320,9 +320,9 @@ class TUnk7F00AFB8 : public TUnk7F00E674 {
 public:
     TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
     virtual ~TUnk7F00AFB8();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
-    virtual void Unk01();
-    virtual void Unk12();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Open();
+    virtual void OnSlotChosen();
 };
 
 class TUnk7F20E260;
@@ -336,13 +336,13 @@ class TUnk7F00C614 : public TUnk7F00B270 {
 public:
     TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
     virtual ~TUnk7F00C614();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk08();
-    virtual void Unk07();
-    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Open();
+    virtual void Close();
+    virtual void OnDeactivate();
+    virtual void OnActivate();
+    virtual void Update(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
+    virtual void OnInputEvent(const TInputInterface::InputEvent *a_pEvent);
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
 
     // Up (0x10) and down (0x11) turn the page at its ends; TTRUE: the menu
@@ -380,20 +380,20 @@ public:
 class TUnk7F00D59C : public TUnk7F00B270 {
 public:
     TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck);
-    virtual void Unk01();
+    virtual void Open();
     virtual ~TUnk7F00D59C();
-    virtual void Unk02();
+    virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Makes slot 0 of m_pMemory the game's save data.
     void UseSlotZero();
     // 9: asks (text 0x3CC) into m_iAnswer; 10: deletes m_pMemory and
     // starts a new game. Other steps are only stored.
-    virtual void Unk10(TINT a_iStep);
-    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void SetStep(TINT a_iStep);
+    virtual void Update(TFLOAT a_fDeltaTime);
     // Deletes m_pMemory.
     void DeleteMemory();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     TINT m_iUnk18;              // 0x18
     TUnk7F00D59C *m_pSelf;      // 0x1C: the entries' callbacks get its address

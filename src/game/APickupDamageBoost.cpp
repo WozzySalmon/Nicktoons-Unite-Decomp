@@ -139,7 +139,7 @@ void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
     }
 }
 
-inline TINT APickupDamageBoost::Unk73()
+inline TINT APickupDamageBoost::GetAmount()
 {
     return -1;
 }

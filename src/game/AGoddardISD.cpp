@@ -120,7 +120,7 @@ void *AGoddardISD::CreateBehaviour()
 {
     ANTCharEntity *pOwner = this;
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)AGoddardISDBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pOwner);
+    pBehaviour->SetOwner(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
@@ -131,7 +131,7 @@ void AGoddardISD::CreateSchedule()
 {
     ANTCharEntity *pOwner = this;
     AEnemySchedule *pSchedule = (AEnemySchedule *)AGoddardISDSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pOwner);
+    pSchedule->SetOwner(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
@@ -232,7 +232,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
         vDirection = vTarget - vStart;
         vDirection.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
     }
     case 2:
@@ -241,7 +241,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
     case 1: {
         vDirection = m_vUnk420;
         vDirection.NormaliseXZ();
-        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         TVector4 vEnd;
         TraceBeam(vStart, m_vUnk420, vEnd);
         SetUnk4D0(vEnd);
@@ -267,7 +267,7 @@ void AGoddardISD::FireAtTarget()
     TVector4 vTarget;
     TVector4 vVelocity;
     // Read and not used (the original copies the motor's vector too).
-    vVelocity = m_oComponents.m_pMotor->Unk24();
+    vVelocity = m_oComponents.m_pMotor->GetFacing();
     if (pTarget == TNULL) {
         vTarget = GetTranslation() + rSelf.GetFacing() * 3.0f;
     } else {
@@ -469,7 +469,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
                 m_iUnk400 = 0;
                 m_iUnk418 = 3;
                 // The original copies the motor's vector and never uses it.
-                TVector4 vUnused = pEntity->m_oComponents.GetMotor()->Unk24();
+                TVector4 vUnused = pEntity->m_oComponents.GetMotor()->GetFacing();
             }
             break;
         }
@@ -516,7 +516,7 @@ TClass AGoddardISD::ms_oClass("AGoddardISD", &AEnemy::ms_oClass,
 
 // The rest are the original's inline virtual functions: GCC writes them
 // after the static initialiser, in the order of these definitions.
-inline TINT AGoddardISD::Unk145() { return 0xE; }
+inline TINT AGoddardISD::GetEnemyType() { return 0xE; }
 inline TFLOAT AGoddardISD::Unk7F080494() { return -1.0f; }
 inline TINT AGoddardISD::Unk7F08470C()
 {

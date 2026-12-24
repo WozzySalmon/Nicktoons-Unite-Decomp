@@ -533,10 +533,10 @@ void TUnk80195960::TiltCamera(TFLOAT a_fValue)
         ((ACamera *)m_pUnk164)->RotateAroundRight(-a_fValue, 0.01f);
 }
 
-TBOOL TUnk80195960::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL TUnk80195960::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     static TFLOAT s_fSavedFOV = DegToRad(60.0f);
-    TBOOL bResult = ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    TBOOL bResult = ANTWorldEntityAnimated::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
     if (a_iUnk1 != 0) {
         SetMode(3);
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
@@ -840,7 +840,7 @@ TFLOAT TUnk80195960::GetViewRadius()
 
 const TVector4 *TUnk80195960::GetLookAt() { return &m_vUnk1A0; }
 
-TBOOL TUnk80195960::Unk5(TINT a_iType, void *a_pCommand)
+TBOOL TUnk80195960::StartInstruction(TINT a_iType, void *a_pCommand)
 {
     if (a_iType == 10) {
         TUnk7F0729ACCommand *pCommand = (TUnk7F0729ACCommand *)a_pCommand;
@@ -856,7 +856,7 @@ TBOOL TUnk80195960::Unk5(TINT a_iType, void *a_pCommand)
             ((ACamera *)m_pUnk164)->m_oMatrix.m_fNear = fNear;
         }
     }
-    return ANTWorldEntityAnimated::Unk5(a_iType, a_pCommand);
+    return ANTWorldEntityAnimated::StartInstruction(a_iType, a_pCommand);
 }
 
 TVector4 TUnk80195960::GetForward()

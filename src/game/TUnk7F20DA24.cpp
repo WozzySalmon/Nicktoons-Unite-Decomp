@@ -106,7 +106,7 @@ void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
     }
     if (m_fUnk7C < 0.0f || (m_fUnk7C -= a_fDeltaTime, (m_fUnk7C < 0.0f))) {
         if (m_iUnk78 == 1)
-            Unk17(a_fDeltaTime);
+            UpdateAlphaAnimation(a_fDeltaTime);
     }
     if (m_iUnk94 == 1)
         UpdatePulse(a_fDeltaTime);
@@ -122,7 +122,7 @@ void TUnk7F20DA24::StartColourAnimation(TINT a_iActive, TINT a_iLoop)
     m_iUnk50 = iLoop;
     if (a_iActive == 0) {
         m_iUnk6C = a_iActive;
-        Unk13();
+        OnColourAnimationEnd();
     }
 }
 
@@ -136,7 +136,7 @@ void TUnk7F20DA24::StartColourAnimationFrom(TINT a_iActive, TUINT32 a_uiColour, 
     m_iUnk50 = iLoop;
     if (a_iActive == 0) {
         m_iUnk6C = a_iActive;
-        Unk13();
+        OnColourAnimationEnd();
     }
 }
 
@@ -150,8 +150,8 @@ static inline void StartColourDelay(TUnk7F20DA24 *pThis, TINT iSame)
 void TUnk7F20DA24::UpdateColourAnimation(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiColour;
-    TINT iDone = BlendColour(Unk12(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
-    Unk11(uiColour);
+    TINT iDone = BlendColour(GetBaseColour(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
+    SetBaseColour(uiColour);
     if (iDone == 1) {
         if (IsSameColour(m_uiUnk60, m_uiUnk58, m_iUnk70) != 1) {
             TINT iSame = IsSameColour(uiColour, m_uiUnk58, m_iUnk70);
@@ -162,24 +162,24 @@ void TUnk7F20DA24::UpdateColourAnimation(TFLOAT a_fDeltaTime)
         }
         if (m_iUnk50 == 0) {
             m_iUnk4C = m_iUnk50;
-            Unk13();
+            OnColourAnimationEnd();
         }
         m_uiUnk58 = m_uiUnk5C;
     }
 }
 
-void TUnk7F20DA24::Unk11(TUINT32 a_uiColour)
+void TUnk7F20DA24::SetBaseColour(TUINT32 a_uiColour)
 {
     m_iUnk3C = a_uiColour;
 }
 
-void TUnk7F20DA24::Unk13()
+void TUnk7F20DA24::OnColourAnimationEnd()
 {
     if (m_pUnkB0)
-        m_pUnkB0->Unk13();
+        m_pUnkB0->OnColourAnimationEnd();
 }
 
-void TUnk7F20DA24::Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown)
+void TUnk7F20DA24::SetAlphaAnimation(TINT a_iRunning, TINT a_iInstant, TINT a_iDown)
 {
     m_iUnk78 = a_iRunning;
     m_iUnk88 = a_iDown;
@@ -192,38 +192,38 @@ void TUnk7F20DA24::Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown)
 
 void TUnk7F20DA24::StartFade()
 {
-    Unk15(1.0f);
+    SetAnimatedAlpha(1.0f);
 }
 
-void TUnk7F20DA24::Unk17(TFLOAT a_fDeltaTime)
+void TUnk7F20DA24::UpdateAlphaAnimation(TFLOAT a_fDeltaTime)
 {
     TINT iRunning = 0;
     TFLOAT fAlpha = 0.0f;
     if (m_iUnk88 == 1)
-        fAlpha = Unk16() - a_fDeltaTime * m_fUnk80;
+        fAlpha = GetAnimatedAlpha() - a_fDeltaTime * m_fUnk80;
     else
-        fAlpha = a_fDeltaTime * m_fUnk80 + Unk16();
+        fAlpha = a_fDeltaTime * m_fUnk80 + GetAnimatedAlpha();
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (m_iUnk88 == 1) {
         if (fAlpha >= m_fUnk74) {
-            Unk15(fAlpha);
+            SetAnimatedAlpha(fAlpha);
             if (fAlpha >= m_fUnk74 && fAlpha != 0.0f)
                 iRunning = 1;
         }
     } else if (fAlpha <= m_fUnk74) {
-        Unk15(fAlpha);
+        SetAnimatedAlpha(fAlpha);
         if (fAlpha <= m_fUnk74 && fAlpha != 1.0f)
             iRunning = 1;
     }
     m_iUnk78 = iRunning;
 }
 
-void TUnk7F20DA24::Unk15(TFLOAT a_fAlpha)
+void TUnk7F20DA24::SetAnimatedAlpha(TFLOAT a_fAlpha)
 {
     SetAlpha(a_fAlpha);
 }
 
-TFLOAT TUnk7F20DA24::Unk16()
+TFLOAT TUnk7F20DA24::GetAnimatedAlpha()
 {
     return GetAlpha();
 }
@@ -291,7 +291,7 @@ void TUnk7F20DA24::SetPulsing(TINT a_iUnk)
         StopPulse();
 }
 
-TUINT32 TUnk7F20DA24::Unk12()
+TUINT32 TUnk7F20DA24::GetBaseColour()
 {
-    return Unk12();
+    return GetBaseColour();
 }

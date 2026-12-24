@@ -21,11 +21,11 @@ public:
     AProjectileVlad();
     virtual ~AProjectileVlad();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime);
-    virtual void Unk04();
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateBillboards();
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
+    virtual void OnLifeTimeEnd();
     // Slot 11 (fn_7F174A54): AActor passes itself when it fires one.
     virtual void Unk7F174A54(AActor *a_pActor);
 
@@ -34,7 +34,7 @@ public:
     void CreateAnimations();
 
     AActor *m_pActor;                 // 0x40: the actor that fired it (slot 11)
-    TINT m_iUnk44;                    // 0x44: 1 after Unk05, 2 after a hit
+    TINT m_iUnk44;                    // 0x44: 1 after FireFrom, 2 after a hit
     AAnimatableObject *m_pUnk48;      // 0x48: the charge effect (named animations + model)
     TUnk7F022F6C *m_pUnk4C;           // 0x4C
     TRef<AModelInstance> m_aModel50[2]; // 0x50

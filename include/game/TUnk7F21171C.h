@@ -71,11 +71,11 @@ public:
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual void Unk11() __asm__("fn_7F2119B4");
-    virtual void Unk12();
-    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void Highlight() __asm__("fn_7F2119B4");
+    virtual void Unhighlight();
+    virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TINT Unk16();
+    virtual TINT HasText();
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 

@@ -52,7 +52,7 @@ public:
     virtual TBOOL OnCreate();                                                         // slot 12
     virtual void OnDestroy();                                                         // slot 13
     // Writes the movie's file name ("Data/Movies/NAME.bik") to a_pFileName.
-    virtual void Unk1(void *a_pFileName);                                             // slot 16
+    virtual void GetMovieFileName(void *a_pFileName);                                             // slot 16
     virtual TBOOL IsLooping() { return m_bLoop; }                                     // slot 18
 
     TBOOL BeginRender(TViewport *a_pViewport);

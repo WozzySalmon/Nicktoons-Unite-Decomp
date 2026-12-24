@@ -195,13 +195,13 @@ public:
     void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__12TUnk7F038C88ff");
     void SetSection(class T2GUITextureSection *a_pSection) __asm__("SetSection__12TUnk7F038C88P19T2GUITextureSection");
     class T2GUIRectangle *GetPicture() { return (class T2GUIRectangle *)((TUINT8 *)this + 0x58); }
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
+    virtual void Highlight();
+    virtual void Unhighlight();
+    virtual void UpdateEntry();
     virtual void Unk14();
     // Slot 16: TUnk7F038B90::SetEnabled.
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual void Unk16(TINT a_iUnk);
+    virtual void HasText(TINT a_iUnk);
     TUINT8 m_aUnk98[0xC8 - 0x98];
 };
 #endif

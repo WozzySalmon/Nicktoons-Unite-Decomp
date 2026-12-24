@@ -24,7 +24,7 @@ void TUnk7F220354::V2(TUINT32 a_uiColour)
     m_oType.m_oEmitterType.TintColours(a_uiColour);
 }
 
-void TUnk7F220120::Unk19(void *a_pNode)
+void TUnk7F220120::ApplySettings(void *a_pNode)
 {
     TUnk7F220354 *pNode = (TUnk7F220354 *)a_pNode;
     TVector4 vA = TVector4::VEC_ZERO;
@@ -36,7 +36,7 @@ void TUnk7F220120::Unk19(void *a_pNode)
     pSystem->m_pType = pType;
     pSystem->Init(&oData);
     pType->AddSystem(pSystem);
-    Unk9(pType->m_oEmitterType.m_iUnk10);
+    SetUnk24(pType->m_oEmitterType.m_iUnk10);
     pSystem->Update(0.0f);
     pSystem->Start();
 }
@@ -56,12 +56,12 @@ TBOOL TUnk7F220120::IsVisible()
     return m_oSystem.m_pEmitter->Unk7F233E38() > 0;
 }
 
-void TUnk7F220120::Unk11()
+void TUnk7F220120::InitParticles()
 {
     m_pNode = TNULL;
 }
 
-void TUnk7F220120::Unk12()
+void TUnk7F220120::Reset()
 {
     if (m_pNode) {
         m_pNode->V1(&m_oSystem);
@@ -75,14 +75,14 @@ void TUnk7F220120::Unk12()
     m_iUnk20 = 0;
 }
 
-void TUnk7F220120::Unk14()
+void TUnk7F220120::Render()
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
     pSystem->m_pEmitter->Unk7F233E2C(m_usUnk2);
     pSystem->Render();
 }
 
-TBOOL TUnk7F220120::Unk13(TFLOAT a_fDelta)
+TBOOL TUnk7F220120::Update(TFLOAT a_fDelta)
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
     pSystem->Update(a_fDelta);

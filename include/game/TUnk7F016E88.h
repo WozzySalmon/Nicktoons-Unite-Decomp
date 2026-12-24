@@ -50,12 +50,12 @@ public:
     virtual void ShowElement(TINT a_iUnk);
     // Slot 13 is the parent's IsElementShown.
     // Slot 14: the parent's record setter, by value.
-    virtual void Unk14(TUnk24 a_oRecord);
+    virtual void SetRecord(TUnk24 a_oRecord);
     // Slots 15 and 16 set the colour index of the bar and the background.
-    virtual void Unk15(TINT a_iColour);
-    virtual void Unk16(TINT a_iColour);
+    virtual void SetBarColour(TINT a_iColour);
+    virtual void SetBackgroundColour(TINT a_iColour);
     // Slot 17 sets the rectangle the bar sits in.
-    virtual void Unk17(const TUnk7F016E88Rect &a_rRect);
+    virtual void SetBarRect(const TUnk7F016E88Rect &a_rRect);
 
     // The old name of slot 12 (AFriendEntity calls it).
     void Unk7F017438(TINT a_iUnk) TSTRIPPED;

@@ -21,9 +21,9 @@ TUnk7F00AFB8::~TUnk7F00AFB8()
 {
 }
 
-void TUnk7F00AFB8::Unk06(TFLOAT a_fDeltaTime)
+void TUnk7F00AFB8::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F00E674::Unk06(a_fDeltaTime);
+    TUnk7F00E674::Update(a_fDeltaTime);
 
     if (m_pMemory && m_iUnk08 == 0) {
         // Take the slots, but keep the options.
@@ -51,13 +51,13 @@ void TUnk7F00AFB8::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00AFB8::Unk01()
+void TUnk7F00AFB8::Open()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11C));
-    TUnk7F00E674::Unk01();
+    TUnk7F00E674::Open();
 }
 
-void TUnk7F00AFB8::Unk12()
+void TUnk7F00AFB8::OnSlotChosen()
 {
     m_iUnk08 = 0;
 }

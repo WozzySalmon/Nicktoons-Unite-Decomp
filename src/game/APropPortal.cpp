@@ -193,7 +193,7 @@ void APropPortal::SetPortalScale(TFLOAT a_fScale)
         SetModelUnk20(m_refUnk18C.Get(), a_fScale);
 }
 
-TBOOL APropPortal::Unk5(TINT a_iUnk, void *a_pUnk)
+TBOOL APropPortal::StartInstruction(TINT a_iUnk, void *a_pUnk)
 {
     TUnk7F1337D8 *pMessage = (TUnk7F1337D8 *)a_pUnk;
     if (a_iUnk == 10) {
@@ -206,7 +206,7 @@ TBOOL APropPortal::Unk5(TINT a_iUnk, void *a_pUnk)
             return TTRUE;
         }
     }
-    return ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
+    return ANTWorldEntityAnimated::StartInstruction(a_iUnk, a_pUnk);
 }
 
 void APropPortal::Open()

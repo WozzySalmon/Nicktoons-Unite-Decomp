@@ -17,7 +17,7 @@ public:
     virtual ~TUnk7F087768();
 
     virtual void Reset();
-    virtual void Unk8();
+    virtual void UpdateModel();
     virtual void SetUnk18(TINT a_iUnk);
 
     // fn_7F087884: creates the animated model.

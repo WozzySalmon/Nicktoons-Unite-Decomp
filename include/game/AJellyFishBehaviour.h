@@ -14,7 +14,7 @@ public:
     AJellyFishBehaviour();
     virtual ~AJellyFishBehaviour();
 
-    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27

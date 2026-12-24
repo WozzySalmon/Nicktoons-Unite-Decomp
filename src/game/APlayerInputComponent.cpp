@@ -63,11 +63,11 @@ void APlayerInputComponent::Unk6()
 {
 }
 
-void APlayerInputComponent::Unk7(TBOOL a_bVisible)
+void APlayerInputComponent::OnVisibilityChanged(TBOOL a_bVisible)
 {
 }
 
-void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
+void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 {
     if (!((TInputDevice *)TUnk80195D14::ms_pSingleton
               ->m_aiControllers[(TINT)((APlayerEntity *)m_pUnk0C)->m_pUnk318])
@@ -102,7 +102,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
             (iState == 0x17 && ((APlayerEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)) {
             TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fUnk160 + pPlayer->m_fUnk158) /
                             (pPlayer->m_fUnk15C * pPlayer->m_fUnk160 + pPlayer->m_fUnk15C);
-            if (((AMotorComponent *)m_pUnk18)->Unk36() == 0) {
+            if (((AMotorComponent *)m_pUnk18)->IsMovementLocked() == 0) {
                 if (m_vUnk1C.Magnitude() > fLimit)
                     pPlayer->SetState(1, -1.0f);
                 else
@@ -403,7 +403,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT APlayerInputComponent_StrippedNegOne() { return -1.0f; }
 
-void APlayerInputComponent::Unk10(void *a_pUnk)
+void APlayerInputComponent::SetOwner(void *a_pUnk)
 {
 }
 

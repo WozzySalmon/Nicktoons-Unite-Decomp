@@ -35,17 +35,17 @@ static inline TBOOL IsBusy(ABob *a_pBob)
     return a_pBob->m_iUnk564 != 0 || a_pBob->m_iUnk568 != 0 || a_pBob->m_iUnk55C == 1;
 }
 
-TFLOAT TUnk7F08B260::Unk9()
+TFLOAT TUnk7F08B260::GetRange()
 {
     return GetOwner()->m_fUnk80;
 }
 
-void *TUnk7F08B260::Unk4()
+void *TUnk7F08B260::CreateMarker()
 {
     return new TUnk7F087768(3, 1.0f, s_strPropWspray.m_oString);
 }
 
-TINT TUnk7F08B260::Unk5()
+TINT TUnk7F08B260::GetMode()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     if (!pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(5), 5) || IsBusy((ABob *)GetBob()))
@@ -53,7 +53,7 @@ TINT TUnk7F08B260::Unk5()
     return GetOwner() == GetBob() ? 2 : 1;
 }
 
-TINT TUnk7F08B260::Unk10(ANTWorldEntity &a_rTarget)
+TINT TUnk7F08B260::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropWater::ms_oClass)) {
         APropWater &rWater = (APropWater &)a_rTarget;

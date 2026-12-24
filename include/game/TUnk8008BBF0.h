@@ -9,10 +9,10 @@
 // slot; the function is emitted inline after this unit's static initialiser.
 class TUnk8008BBF0 : public AEntityHashCallback {
 public:
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 };
 
-inline TBOOL TUnk8008BBF0::Unk1(ANTWorldEntity *a_pEntity)
+inline TBOOL TUnk8008BBF0::Accept(ANTWorldEntity *a_pEntity)
 {
     return (TBOOL)a_pEntity->Unk7F08470C();
 }
