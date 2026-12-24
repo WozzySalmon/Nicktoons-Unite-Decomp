@@ -1247,7 +1247,7 @@ config.libs = [
             Object(Matching, "toshi/TPile.cpp"),
             Object(Matching, "toshi/TPlane.cpp"),
             Object(Matching, "toshi/TProfiler.cpp"),
-            Object(NonMatching, "toshi/TQuaternion.cpp"),
+            Object(Matching, "toshi/TQuaternion.cpp"),
             Object(Matching, "toshi/TRandom.cpp"),
             Object(Matching, "toshi/TRenderContext.cpp"),
             Object(Matching, "toshi/TResource.cpp"),
