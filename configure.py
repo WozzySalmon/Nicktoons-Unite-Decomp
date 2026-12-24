@@ -752,7 +752,7 @@ config.libs = [
             Object(Matching, "game/AEntityAnimUnitTest.cpp"),
             Object(Matching, "game/AGhostRat.cpp"),
             Object(Matching, "game/AFreeCamera.cpp"),
-            Object(Matching, "game/AAnimatableObject.cpp"),
+            Object(NonMatching, "game/AAnimatableObject.cpp"),
             Object(Matching, "game/AGhostPirateSchedule.cpp"),
             Object(Matching, "game/ASandyBehaviourEscort.cpp"),
             Object(Matching, "game/AProjectileWaterBomb.cpp"),
