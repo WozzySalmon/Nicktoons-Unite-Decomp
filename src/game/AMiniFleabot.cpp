@@ -260,19 +260,16 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == lbl_80197220 && m_pUnk478 != TNULL) {
         TVector4 vVelocity;
-        ANTCharEntity *pChar = this;
+        ANTCharEntity &rChar = GetChar();
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
         if (pTarget != TNULL) {
             TMatrix44 oMatrix;
-            // FRAMEGAP: the original's frame has a 16-byte slot here
-            // (0x58), before vGun, that no instruction touches. An unused
-            // local here matches but is not written (no padding locals);
-            // see docs/prodg_notes.md "Frame gaps".
+            // DEADLOCAL: 16 bytes of the original's frame (0x58) that no
+            // instruction touches; the function matches only with an unused
+            // local here. Its type and name are guesses.
+            TVector4 vUnused;
             TVector4 vGun;
-            {
-                TRef<AModelInstance> oModel(GetModelRef(this));
-                oModel->Unk7F05C25C(m_iUnk414, oMatrix);
-            }
+            rChar.GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
             oMatrix.GetTranslation(vGun);
             vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
             TFLOAT fMagnitude = vVelocity.Magnitude();
@@ -280,7 +277,7 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
             vVelocity.Multiply(fMagnitude * 1.2f);
             vVelocity.y = -5.0f;
         } else {
-            TVector4 vDirection = pChar->Unk7F084050() * 6.0f;
+            TVector4 vDirection = rChar.Unk7F084050() * 6.0f;
             vVelocity = vDirection;
             vVelocity.y = -5.0f;
         }

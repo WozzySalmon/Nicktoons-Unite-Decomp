@@ -177,6 +177,12 @@ public:
     // getter, `GetUnk174() == 0 || GetUnk174() == 1` keeps two compares as
     // in ADanny's breakpoint handler (written on the member, GCC folds it
     // into one unsigned compare).
+    // The character itself, from a derived class whose character part isn't at
+    // its start (the name is a guess). Two functions hold the result in a
+    // reference: the compiler then can't tell the character from the stack,
+    // as in the original; `ANTCharEntity *p = this` lets it do that
+    // (AGoddardISD::Unk7F0E966C, AMiniFleabot::Unk7F080534).
+    ANTCharEntity &GetChar() TSTRIPPED;
     // Read through a getter by AGhost (the call keeps `this` in a register).
     TINT GetUnk2B4() const TSTRIPPED;
     TObject *GetUnk2B8() const TSTRIPPED;
@@ -268,6 +274,7 @@ inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
     m_vUnk2D0 = a_vPosition;
 }
 
+inline ANTCharEntity &ANTCharEntity::GetChar() { return *this; }
 inline TINT ANTCharEntity::GetUnk2B4() const { return m_iUnk2B4; }
 inline TObject *ANTCharEntity::GetUnk2B8() const { return m_pUnk2B8; }
 inline TINT ANTCharEntity::GetUnk174() const { return m_iUnk174; }

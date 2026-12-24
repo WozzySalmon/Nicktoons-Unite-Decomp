@@ -258,26 +258,23 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
 // model, once for the later calls), in two registers.
 void AGoddardISD::Unk7F0E966C()
 {
-    ANTCharEntity *pChar = this;
+    ANTCharEntity &rChar = GetChar();
     ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     TMatrix44 oBoneMatrix;
-    {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iBone408, oBoneMatrix);
-    }
+    rChar.GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iBone408, oBoneMatrix);
     TVector4 vStart = oBoneMatrix.GetTranslation();
-    ANTCharEntity *pSelf = this;
+    ANTCharEntity &rSelf = GetChar();
     TVector4 vTarget;
     TVector4 vVelocity;
     // Read and not used (the original copies the motor's vector too).
     vVelocity = m_oComponents.m_pMotor->Unk24();
     if (pTarget == TNULL) {
-        vTarget = GetTranslation() + pSelf->Unk7F084050() * 3.0f;
+        vTarget = GetTranslation() + rSelf.Unk7F084050() * 3.0f;
     } else {
-        TFLOAT fDistance = 5.0f;
         vTarget = pTarget->m_vTranslation;
+        TFLOAT fDistance = 5.0f;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
-                    pSelf->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+                    rSelf.m_pUnk20, TNULL, 1, -0xB1, 0x27);
         if (pHit && pHit->m_iUnk3C == 0)
             vTarget.y += fDistance;
     }
