@@ -78,7 +78,7 @@ ASandy::ASandy(const TCHAR *a_szName)
 {
     m_pUnk2F0 = TNULL;
     m_iUnk2F4 = 0;
-    m_strUnk2F8.m_oRef.m_pPtr = TNULL;
+    m_strTargetPath.m_oRef.m_pPtr = TNULL;
     m_pUnk2FC = TNULL;
     m_iUnk308 = 0;
 
@@ -93,7 +93,7 @@ ASandy::ASandy(const TCHAR *a_szName)
     SetVisible(1);
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_fMoveSpeed = 2.5f;
-    m_fUnk158 = 1.2f;
+    m_fSpeed = 1.2f;
 
     m_iMaxHealth = m_iHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk18;
 
@@ -146,12 +146,12 @@ void ASandy::CreateSchedule()
 void ASandy::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->GetString(m_strUnk2F8, "TargetPath");
+    a_pProperties->GetString(m_strTargetPath, "TargetPath");
 }
 
 void ASandy::PostCreate()
 {
-    m_pUnk2FC = ANTWorldEntity::FindEntity(m_strUnk2F8);
+    m_pUnk2FC = ANTWorldEntity::FindEntity(m_strTargetPath);
     m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2FC);
     m_pUnk2F0 = new ALocationIcon(this, GetFaceName());
     m_pUnk2F0->SetFrameColour(s_iIconColour);

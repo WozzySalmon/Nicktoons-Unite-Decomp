@@ -24,9 +24,9 @@ TDEFINE_CLASS(AWeaponPhaseShift, AWeapon, 0x10000, 4);
 
 AWeaponPhaseShift::AWeaponPhaseShift()
 {
-    m_iUnk10 = 0;
-    m_iUnk1C = 0;
-    m_fUnk24 = m_fUnk20 = m_fUnk18 = m_fUnk14 = 0.0f;
+    m_iMode = 0;
+    m_iSecondMode = 0;
+    m_fSecondModeTime = m_fUnk20 = m_fUnk18 = m_fModeTime = 0.0f;
     m_fUnk28 = 0.0f;
 }
 
@@ -36,13 +36,13 @@ AWeaponPhaseShift::~AWeaponPhaseShift()
 
 void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk14 > 0.0f) {
-        m_fUnk14 -= a_fDeltaTime;
-        if (m_fUnk14 <= 0.0f)
-            ((APlayerEntity *)m_pEntity)->ShowPhased(m_iUnk10);
+    if (m_fModeTime > 0.0f) {
+        m_fModeTime -= a_fDeltaTime;
+        if (m_fModeTime <= 0.0f)
+            ((APlayerEntity *)m_pEntity)->ShowPhased(m_iMode);
     }
 
-    if (m_iUnk10 != 1 || ((APlayerEntity *)m_pEntity)->m_pPossessedCharacter != TNULL)
+    if (m_iMode != 1 || ((APlayerEntity *)m_pEntity)->m_pPossessedCharacter != TNULL)
         return;
 
     if (m_fUnk28 > 0.0f) {
@@ -64,9 +64,9 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
             AWorldStateView::ms_pSingleton->ShowHUD();
         }
     }
-    if (m_iUnk1C == 1) {
-        m_fUnk24 += a_fDeltaTime;
-        if (m_fUnk24 > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth)
+    if (m_iSecondMode == 1) {
+        m_fSecondModeTime += a_fDeltaTime;
+        if (m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth)
             SetHovering(0);
         m_fUnk20 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk20 * -(TFLOAT)AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk0C;
@@ -82,8 +82,8 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
     if (a_iMode == 0 && ((APlayerEntity *)m_pEntity)->IsInsideObstacle() == 1)
         return 0;
 
-    m_iUnk10 = a_iMode;
-    m_fUnk14 = 0.25f;
+    m_iMode = a_iMode;
+    m_fModeTime = 0.25f;
     if (a_iMode == 1) {
         SetPhasedCollision(1);
         SetPhasedFist(1);
@@ -120,7 +120,7 @@ void AWeaponPhaseShift::SetPhasedFist(TINT a_iMode)
 
 void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
-    m_iUnk1C = a_iMode;
+    m_iSecondMode = a_iMode;
     if (a_iMode == 1) {
         ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fJimmyHealth);
     } else {
@@ -131,12 +131,12 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 
 TBOOL AWeaponPhaseShift::HasHoveredLongEnough()
 {
-    return m_fUnk24 > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth;
+    return m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth;
 }
 
 void AWeaponPhaseShift::ResetHoverTime()
 {
-    m_fUnk24 = 0.0f;
+    m_fSecondModeTime = 0.0f;
 }
 
 TFLOAT AWeaponPhaseShift::UnkStripped2()

@@ -22,11 +22,11 @@ void APropFlyThroughTrigger::ProcessParams(AEntityParams *a_pProperties)
 
 void APropFlyThroughTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (ASSeqController::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
+    if (ASSeqController::ms_pSingleton->IsPlaying() != 1 && m_iHasFired == 0) {
         if (AcceptsObject(a_rObject) != 0) {
             ATriggerUtil::TriggerAllTargets(this);
             StartFlyThrough();
-            m_iUnkE0 = 1;
+            m_iHasFired = 1;
         }
     }
 }
@@ -44,10 +44,10 @@ void APropFlyThroughTrigger::StartFlyThrough()
 
 void APropFlyThroughTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (ASSeqController::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
+    if (ASSeqController::ms_pSingleton->IsPlaying() != 1 && m_iHasFired == 0) {
         ATriggerUtil::TriggerAllTargets(this);
         StartFlyThrough();
-        m_iUnkE0 = 1;
+        m_iHasFired = 1;
     }
 }
 

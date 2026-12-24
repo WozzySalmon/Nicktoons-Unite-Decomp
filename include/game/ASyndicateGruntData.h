@@ -37,7 +37,7 @@ struct TUnk7F0CCF44Data {
     TFLOAT m_fUnk0;
     TFLOAT m_fUnk4;
     TFLOAT m_fUnk8;
-    TFLOAT m_fUnkC;  // 0xC: grunt slot 121
+    TFLOAT m_fHitCooldown;  // 0xC: grunt slot 121
     TFLOAT m_fUnk10; // 0x10
     TFLOAT m_fUnk14; // 0x14
 };

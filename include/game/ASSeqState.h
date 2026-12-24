@@ -53,14 +53,14 @@ public:
     virtual TINT CheckForControllerRemoval();
 
     // 0x58: the empty TSingleton base (the sequence state being played)
-    TString8 m_oUnk5C;              // 0x5C
+    TString8 m_strSequence;              // 0x5C
     ALetterBoxHudElement m_oLetterBox; // 0x68
     TINT m_iUnkC0;                  // 0xC0
-    ASSeq *m_pUnkC4;                // 0xC4: the sequence being played
+    ASSeq *m_pSequence;                // 0xC4: the sequence being played
     TFLOAT m_fUnkC8;                // 0xC8
     TFLOAT m_fUnkCC;                // 0xCC
     AHudTimer m_oUnkD0;          // 0xD0
-    TINT m_iUnk12C;                 // 0x12C: the sequence mode (0 or 1)
+    TINT m_iSequenceMode;                 // 0x12C: the sequence mode (0 or 1)
     T2GUIElement *m_pUnk130;      // 0x130
     T2GUIElement *m_pUnk134;      // 0x134
     TINT m_aiUnk138[4];             // 0x138

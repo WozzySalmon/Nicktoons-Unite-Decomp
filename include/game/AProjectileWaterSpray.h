@@ -23,11 +23,11 @@ public:
     void SetUp(AParticle *a_pParticle, void *a_pEntity, TINT a_iType,
                      TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44);
 
-    TUnk7F063540Source *m_pUnk40; // 0x40: the ignored entity is at +0x20
+    TUnk7F063540Source *m_pSource; // 0x40: the ignored entity is at +0x20
     TFLOAT m_fUnk44;       // 0x44
     TUINT8 m_aUnk48[8];    // 0x48..0x4F
     TVector4 m_vUnk50;     // 0x50
-    AParticle *m_pUnk60;   // 0x60: the particle that is reset on release
+    AParticle *m_pParticle;   // 0x60: the particle that is reset on release
     TINT m_iUnk64;         // 0x64
     TUINT8 m_aUnk68[8];    // 0x68..0x6F
 };

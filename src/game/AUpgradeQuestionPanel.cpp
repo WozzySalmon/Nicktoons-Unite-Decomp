@@ -95,7 +95,7 @@ void AUpgradeQuestionPanel::Layout()
     TFLOAT fNewWidth = fX - (fWidth + fWidth);
     fX = fNewWidth;
     pText->m_fUnk34 = fNewWidth;
-    pText->m_iUnk5C = iShown;
+    pText->m_iHeightDirty = iShown;
 }
 
 void AUpgradeQuestionPanel::Tick(TFLOAT a_fDeltaTime)

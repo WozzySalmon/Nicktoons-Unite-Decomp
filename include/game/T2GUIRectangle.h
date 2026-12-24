@@ -29,7 +29,7 @@ public:
     void SetMaterial(const T2GUITextureSection *a_pEntry);
     void GetUV(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3);
 
-    void *m_pUnk4C;       // 0x4C: the texture (a record's 0x18)
+    void *m_pTexture;       // 0x4C: the texture (a record's 0x18)
     TVector2 m_aUV[4];    // 0x50: the corners' texture coordinates
 };
 

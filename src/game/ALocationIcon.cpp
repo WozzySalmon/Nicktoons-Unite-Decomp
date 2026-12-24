@@ -43,7 +43,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_pFrame = new T2GUIPolygon();
     m_pFrame->CreateBuffers(4);
     T2GUITextureSection *pEntry = Unk7F2AECAC("LocationIcon");
-    m_pFrame->m_pUnk4C = pEntry->m_pUnk18;
+    m_pFrame->m_pMaterial = pEntry->m_pUnk18;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
     TVector2 *pUV = (TVector2 *)m_pFrame->m_pFloats58;

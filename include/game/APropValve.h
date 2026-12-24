@@ -21,7 +21,7 @@ public:
 
     void CreateAnimations();
 
-    ANamedAnimation *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pValveAnimation; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 

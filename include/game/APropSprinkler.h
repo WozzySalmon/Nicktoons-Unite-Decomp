@@ -42,7 +42,7 @@ public:
 
     TGenericListener m_oListener; // 0x170
     AWeaponWaterSpray *m_pWeapon; // 0x184
-    TINT m_iUnk188;                // 0x188: whether the sprinkler is spraying
+    TINT m_iSpraying;                // 0x188: whether the sprinkler is spraying
     TUINT8 m_aUnk18C[4];           // 0x18C..0x18F
 };
 

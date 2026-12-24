@@ -17,7 +17,7 @@ TDEFINE_CLASS(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
 
 APropFleabossGenerator::APropFleabossGenerator()
     : AWorldPropStatic(TPString8::Create(TStringPools::GetTPString8Pool(), "jw_fleabossgenerator"))
-    , m_iUnk138(-1)
+    , m_iCentreBone(-1)
     , m_oUnk13C(-0.5f, 0.0f)
     , m_oUnk150(-1.0f, 0.0f)
     , m_oUnk164(0.0f, 1.5f)
@@ -27,7 +27,7 @@ APropFleabossGenerator::APropFleabossGenerator()
     for (TINT i = 0; i < 4; i++) {
         strName.Format("dummy0%d", i + 1);
         AStaticMesh *pD0 = &m_oUnkD0;
-        m_aiUnk178[i] = pD0->m_pUnk2C->GetBone(strName);
+        m_aiDummyBones[i] = pD0->m_pModelInstance->GetBone(strName);
     }
 
     for (TINT i = 3; i > 0; i--)
@@ -84,7 +84,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
     }
 
     if (m_aUnk118[0])
-        m_iUnk138 = m_aUnk118[0]->GetBone(TString8("dummy05"));
+        m_iCentreBone = m_aUnk118[0]->GetBone(TString8("dummy05"));
 
     if (!m_oUnk110) {
         m_oUnk110 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgencharge"));
@@ -124,7 +124,7 @@ void APropFleabossGenerator::PostCreate()
 {
     TINT i;
     {
-        AModelInstance *pOwnerModel = m_oUnkD0.m_pUnk2C;
+        AModelInstance *pOwnerModel = m_oUnkD0.m_pModelInstance;
         TMatrix44 oTransform = GetTransform();
         pOwnerModel->SetMatrix(oTransform);
     }
@@ -134,12 +134,12 @@ void APropFleabossGenerator::PostCreate()
 
     for (; i < 3; i++) {
         if (m_aUnk118[i]) {
-            pD0->m_pUnk2C->GetBoneMatrix(m_aiUnk178[i + 1], oMatrix);
+            pD0->m_pModelInstance->GetBoneMatrix(m_aiDummyBones[i + 1], oMatrix);
             m_aUnk118[i]->SetMatrix(oMatrix);
         }
     }
     oMatrix.Identity();
-    pD0->m_pUnk2C->GetBoneMatrix(m_aiUnk178[0], oMatrix);
+    pD0->m_pModelInstance->GetBoneMatrix(m_aiDummyBones[0], oMatrix);
 
     if (m_oUnk110)
         m_oUnk110->SetMatrix(GetTransform());
@@ -202,7 +202,7 @@ void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
         for (TINT i = 0; i < 3; i++) {
             if (m_aUnk118[i] && !m_apUnk12C[i]) {
                 TMatrix44 oMatrix;
-                m_aUnk118[i]->GetBoneMatrix(m_iUnk138, oMatrix);
+                m_aUnk118[i]->GetBoneMatrix(m_iCentreBone, oMatrix);
                 TVector4 vUnk = oMatrix.GetTranslation();
                 vUnk.w = 1.0f;
                 TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_UP);

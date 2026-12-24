@@ -35,9 +35,9 @@ AUnlimitedPowerEffect::AUnlimitedPowerEffect()
 AUnlimitedPowerEffect::~AUnlimitedPowerEffect()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk0[i]) {
-            AModelInstance *pModel = m_aUnk0[i].Get();
-            m_aUnk0[i] = TNULL;
+        if (m_apModels[i]) {
+            AModelInstance *pModel = m_apModels[i].Get();
+            m_apModels[i] = TNULL;
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
@@ -52,20 +52,20 @@ void AUnlimitedPowerEffect::Create(const TString8 &a_rName1, const TString8 &a_r
 {
     m_fUnkC = a_fUnkC;
     m_fUnk10 = a_fUnk10;
-    m_aUnk0[0] = lbl_801958A0->CreateInstance(a_rName1);
+    m_apModels[0] = lbl_801958A0->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
-        m_aUnk0[1] = (AModelInstance *)TNULL;
+        m_apModels[1] = (AModelInstance *)TNULL;
     else
-        m_aUnk0[1] = lbl_801958A0->CreateInstance(a_rName2);
+        m_apModels[1] = lbl_801958A0->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk0[i])) {
-            m_aUnk0[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_aUnk0[i]->m_iFlags |= 0x10;
-            m_aUnk0[i]->SetVisible(1);
-            m_aUnk0[i]->SetBlendModeAlpha();
-            m_aUnk0[i]->SetFXMaterialFlag(1);
-            m_aUnk0[i]->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+        if (RefDiffers(0, &m_apModels[i])) {
+            m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_apModels[i]->m_iFlags |= 0x10;
+            m_apModels[i]->SetVisible(1);
+            m_apModels[i]->SetBlendModeAlpha();
+            m_apModels[i]->SetFXMaterialFlag(1);
+            m_apModels[i]->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
 }
@@ -73,16 +73,16 @@ void AUnlimitedPowerEffect::Create(const TString8 &a_rName1, const TString8 &a_r
 void AUnlimitedPowerEffect::SetVisible(TINT a_iUnk)
 {
     m_oUnk8->SetVisible(a_iUnk);
-    m_aUnk0[0]->SetVisible(a_iUnk);
-    if (RefDiffers(0, &m_aUnk0[1]))
-        m_aUnk0[1]->SetVisible(a_iUnk);
+    m_apModels[0]->SetVisible(a_iUnk);
+    if (RefDiffers(0, &m_apModels[1]))
+        m_apModels[1]->SetVisible(a_iUnk);
 }
 
 void AUnlimitedPowerEffect::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
-    m_aUnk0[0]->AddTurn(m_fUnkC * a_fScale);
-    if (RefDiffers(0, &m_aUnk0[1]))
-        m_aUnk0[1]->AddTurn(m_fUnk10 * a_fScale);
+    m_apModels[0]->AddTurn(m_fUnkC * a_fScale);
+    if (RefDiffers(0, &m_apModels[1]))
+        m_apModels[1]->AddTurn(m_fUnk10 * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
     PlaceModels(oMatrix);
@@ -91,15 +91,15 @@ void AUnlimitedPowerEffect::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 void AUnlimitedPowerEffect::PlaceModels(const TMatrix44 &a_rMatrix)
 {
     m_oUnk8->SetMatrix(a_rMatrix);
-    m_aUnk0[0]->SetPosition(a_rMatrix.GetTranslation());
-    if (RefDiffers(0, &m_aUnk0[1]))
-        m_aUnk0[1]->SetPosition(a_rMatrix.GetTranslation());
+    m_apModels[0]->SetPosition(a_rMatrix.GetTranslation());
+    if (RefDiffers(0, &m_apModels[1]))
+        m_apModels[1]->SetPosition(a_rMatrix.GetTranslation());
 }
 
 void AUnlimitedPowerEffect::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk0[i]))
-            m_aUnk0[i]->UpdateBillboard();
+        if (RefDiffers(0, &m_apModels[i]))
+            m_apModels[i]->UpdateBillboard();
     }
 }

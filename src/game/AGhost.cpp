@@ -116,7 +116,7 @@ void AGhost::ResetGhost()
     GHOST_CHAR->SetVisible(1);
     pChar->SetPlayerControlled(0);
     SetGhostState(0);
-    pChar->m_fUnk158 = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk4;
+    pChar->m_fSpeed = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk4;
     pChar->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
     GHOST_CHAR->SetHalfSize(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
     m_fUnk418 = 0.3f;

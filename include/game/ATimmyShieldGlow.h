@@ -39,11 +39,11 @@ public:
     void ClearSparks();
 
     TUINT8 m_aUnk38[0x8];         // 0x38..0x3F
-    TFLOAT m_fUnk40;              // 0x40: the time left
-    AParticleEmitter *m_pUnk44;   // 0x44: the sparks' emitter
+    TFLOAT m_fTimeLeft;              // 0x40: the time left
+    AParticleEmitter *m_pSparkEmitter;   // 0x44: the sparks' emitter
     TUINT8 m_aUnk48[0x8];         // 0x48..0x4F
-    TVector4 m_vUnk50;            // 0x50: the direction the sparks fly in
-    TFLOAT m_fUnk60;              // 0x60: the time since the last spark
+    TVector4 m_vSparkDirection;            // 0x50: the direction the sparks fly in
+    TFLOAT m_fSparkTime;              // 0x60: the time since the last spark
     T2DList<ATimmyShieldSpark> m_oSparks; // 0x64
     TINT m_iUnk6C;                // 0x6C: the class is 0x70 bytes (AShieldTimmy allocates that)
 };

@@ -29,14 +29,14 @@ extern TPString8 lbl_80197128 __asm__("lbl_80197128");
 TDEFINE_CLASS(APropTramp, AWorldPropAnimated, 0x10000, 16);
 
 APropTramp::APropTramp()
-    : AWorldPropAnimated(), m_iUnk170(0), m_aUnk174(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pUnk194(TNULL), m_pUnk198(TNULL), m_iUnk19C(0x46)
+    : AWorldPropAnimated(), m_iUnk170(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
-    : AWorldPropAnimated(a_rName), m_iUnk170(0), m_aUnk174(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
-      m_pUnk194(TNULL), m_pUnk198(a_pOwner), m_iUnk19C(0x46)
+    : AWorldPropAnimated(a_rName), m_iUnk170(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
+      m_pBounceAnimation(TNULL), m_pPlatform(a_pOwner), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
     m_pCollision = new ACollisionObject(this, -1);
@@ -53,13 +53,13 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
 
 APropTramp::~APropTramp()
 {
-    if (m_pAnimD0 != TNULL && m_pUnk194 != TNULL) {
+    if (m_pAnimD0 != TNULL && m_pBounceAnimation != TNULL) {
         TRef<ANamedAnimationSet> oSet;
         oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-        oSet->RemoveAnimation(m_pUnk194);
+        oSet->RemoveAnimation(m_pBounceAnimation);
     }
-    if (m_pUnk194 != TNULL)
-        delete m_pUnk194;
+    if (m_pBounceAnimation != TNULL)
+        delete m_pBounceAnimation;
 }
 
 void APropTramp::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -83,12 +83,12 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
     m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
 
     // Bounces every character that landed on the trampoline this frame.
-    for (TINT i = 0; i < m_aUnk174.Size(); i++) {
-        ANTCharEntity *pEntity = m_aUnk174.At(i);
+    for (TINT i = 0; i < m_aCharacters.Size(); i++) {
+        ANTCharEntity *pEntity = m_aCharacters.At(i);
         AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
         TBOOL bBounce = TTRUE;
         if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
-            if (m_aUnk174.At(i)->GetState() == 0x85 || m_aUnk174.At(i)->GetState() == 0x86)
+            if (m_aCharacters.At(i)->GetState() == 0x85 || m_aCharacters.At(i)->GetState() == 0x86)
                 bBounce = TFALSE;
         } else {
             bBounce = pMotor->CanJump();
@@ -96,8 +96,8 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         if (!bBounce)
             continue;
 
-        if (m_aUnk174.At(i)->IsA(&APlayerEntity::ms_oClass))
-            ((APlayerEntity *)(ANTCharEntity *)m_aUnk174.At(i))->StopAttack();
+        if (m_aCharacters.At(i)->IsA(&APlayerEntity::ms_oClass))
+            ((APlayerEntity *)(ANTCharEntity *)m_aCharacters.At(i))->StopAttack();
 
         TVector4 vPos;
         // DEADLOCAL: 16 bytes of the original's frame that no instruction
@@ -109,8 +109,8 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         pMotor->GetVelocity(vPos);
         TFLOAT fUp = -13.0f - vPos.y;
 
-        if (m_aUnk174.At(i)->IsPlayerControlled()) {
-            APlayerInputComponent *pInput = m_aUnk174.At(i)->FindComponent<APlayerInputComponent>();
+        if (m_aCharacters.At(i)->IsPlayerControlled()) {
+            APlayerInputComponent *pInput = m_aCharacters.At(i)->FindComponent<APlayerInputComponent>();
             if (pInput && pInput->m_vMovement.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
                 // Steering: straight up.
                 pMotor->Push(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
@@ -120,9 +120,9 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         } else {
             pMotor->Push(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
         }
-        m_aUnk174.At(i)->SetState(0x14, -1.0f);
+        m_aCharacters.At(i)->SetState(0x14, -1.0f);
     }
-    m_aUnk174.Clear();
+    m_aCharacters.Clear();
     if (m_pAnimD0->IsAnimationDone(lbl_80196E4C) != TFALSE && m_iUnk170 != 0)
         m_iUnk170 = 0;
 }
@@ -136,8 +136,8 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
         return;
     if (a_rObject.IsA(&ANTCharEntity::ms_oClass) == TFALSE)
         return;
-    T2DynamicVector<ANTCharEntity *>::Iterator it = m_aUnk174.Begin();
-    T2DynamicVector<ANTCharEntity *>::Iterator itEnd = m_aUnk174.End();
+    T2DynamicVector<ANTCharEntity *>::Iterator it = m_aCharacters.Begin();
+    T2DynamicVector<ANTCharEntity *>::Iterator itEnd = m_aCharacters.End();
     for (; it != itEnd; ++it) {
         if (a_rObject.GetClass()->operator==(*it.Value()->GetClass()))
             return;
@@ -146,13 +146,13 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
     const TVector4 &rPosition = m_vTranslation;
     if (!(static_cast<ANTCharEntity &>(a_rObject).m_vTranslation.y > rPosition.y)
         && !(static_cast<TVector4 *>(a_pUnk2)->DotProduct3(TVector4::VEC_NEGY) <= 0.0f)) {
-        m_aUnk174.PushBack(pEntity);
-        if (m_pUnk198 != TNULL) {
-            if (m_pUnk198->IsA(&APropPlatform::ms_oClass))
-                m_pUnk198->Bounce();
-            ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk19C, rPosition.AsVector3(), -1.0f);
+        m_aCharacters.PushBack(pEntity);
+        if (m_pPlatform != TNULL) {
+            if (m_pPlatform->IsA(&APropPlatform::ms_oClass))
+                m_pPlatform->Bounce();
+            ASoundManager::ms_pSingleton->PlayCue3D(m_iBounceSound, rPosition.AsVector3(), -1.0f);
         }
-        if (m_pUnk194 != TNULL) {
+        if (m_pBounceAnimation != TNULL) {
             m_pAnimD0->PlayAnimation(lbl_80196E4C);
             AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL)
@@ -168,9 +168,9 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
 
     TINT iSound = -1;
     a_pProperties->GetInt(iSound, "BounceSound");
-    m_iUnk19C = iSound;
+    m_iBounceSound = iSound;
     if (iSound == -1)
-        m_iUnk19C = 0x46;
+        m_iBounceSound = 0x46;
     CreateAnimations();
     TVector4 v;
     const TCHAR *szDims = "AABBDimensions";
@@ -187,7 +187,7 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
     TVector4 oVec = *a_pAABB;
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
     m_pCollision->m_iFlags = lbl_80197CF8 | 0x10;
-    m_iUnk19C = 0x46;
+    m_iBounceSound = 0x46;
     CreateAnimations();
 }
 
@@ -195,13 +195,13 @@ void APropTramp::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk194 = new ANamedAnimation(&lbl_80197624);
+    m_pBounceAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings vec;
-    if (m_pUnk194->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
-        pSet->AddAnimation(m_pUnk194);
+    if (m_pBounceAnimation->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
+        pSet->AddAnimation(m_pBounceAnimation);
     } else {
-        delete m_pUnk194;
-        m_pUnk194 = TNULL;
+        delete m_pBounceAnimation;
+        m_pBounceAnimation = TNULL;
     }
 }
 

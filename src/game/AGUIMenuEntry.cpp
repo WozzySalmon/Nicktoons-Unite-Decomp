@@ -8,8 +8,8 @@
 AGUIMenuEntry::AGUIMenuEntry()
 {
     m_bEnabled = TTRUE;
-    m_pUnk4C = this;
-    m_pUnk50 = this;
+    m_pNextEntry = this;
+    m_pPrevEntry = this;
 }
 
 AGUIMenuEntry::~AGUIMenuEntry() {}
@@ -32,10 +32,10 @@ TINT AGUIMenuEntry::Unk14(const TUINT32 *a_puiFlags)
 
 void AGUIMenuEntry::LinkAfter(AGUIMenuEntry *a_pOther)
 {
-    m_pUnk50 = a_pOther;
-    m_pUnk4C = a_pOther->m_pUnk4C;
-    a_pOther->m_pUnk4C = this;
-    m_pUnk4C->m_pUnk50 = this;
+    m_pPrevEntry = a_pOther;
+    m_pNextEntry = a_pOther->m_pNextEntry;
+    a_pOther->m_pNextEntry = this;
+    m_pNextEntry->m_pPrevEntry = this;
 }
 
 void AGUIMenuEntry::SetEnabled(TBOOL a_bEnabled)

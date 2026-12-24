@@ -35,7 +35,7 @@ static TPString8Static s_strCosmoCharging = "cosmo_charging";
 static TPString8Static s_strCosmoCharged = "cosmo_charged";
 
 AWeaponStarFlinger::AWeaponStarFlinger()
-    : m_iState(0), m_pUnk14(TNULL), m_pUnk18(TNULL), m_pUnk1C(TNULL), m_iUnk20(-1),
+    : m_iState(0), m_pHolder(TNULL), m_pUnk18(TNULL), m_pUnk1C(TNULL), m_iUnk20(-1),
       m_iUnk24(-1), m_iUnk28(-1), m_iUnk2C(-1), m_iUnk30(-1)
 {
 }
@@ -47,7 +47,7 @@ AWeaponStarFlinger::~AWeaponStarFlinger()
 
 void AWeaponStarFlinger::AttachTo(void *a_pUnk)
 {
-    m_pUnk14 = static_cast<ANTWorldEntityAnimated *>(a_pUnk)->m_pAnimD0;
+    m_pHolder = static_cast<ANTWorldEntityAnimated *>(a_pUnk)->m_pAnimD0;
     CreateModels();
     m_pEntity = a_pUnk;
 }
@@ -67,9 +67,9 @@ void AWeaponStarFlinger::CreateModels()
     AddNamedAnimation(m_pUnk1C, &s_strCosmoCharged.m_oString, 1);
     m_pUnk1C->GetModelRef()->Unk7F05D0AC();
 
-    m_iUnk24 = m_pUnk14->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
-    m_iUnk28 = m_pUnk14->GetModelRef()->GetBone(TString8("ch_flinger", 0));
-    m_iUnk2C = m_pUnk14->GetModelRef()->GetBone(TString8("c_spine", 0));
+    m_iUnk24 = m_pHolder->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iUnk28 = m_pHolder->GetModelRef()->GetBone(TString8("ch_flinger", 0));
+    m_iUnk2C = m_pHolder->GetModelRef()->GetBone(TString8("c_spine", 0));
     m_iUnk30 = m_pUnk1C->GetModelRef()->GetBone(TString8("nozzle", 0));
 }
 
@@ -229,9 +229,9 @@ void AWeaponStarFlinger::SetVisible(TBOOL a_bUnk)
         return;
     }
     m_pUnk1C->SetVisible(
-        m_pUnk14->GetModelInstance()->m_iFlags & 1);
+        m_pHolder->GetModelInstance()->m_iFlags & 1);
     m_pUnk18->SetVisible(
-        m_pUnk14->GetModelInstance()->m_iFlags & 1);
+        m_pHolder->GetModelInstance()->m_iFlags & 1);
     SetFlingerState(1);
 }
 
@@ -256,4 +256,4 @@ void AWeaponStarFlinger::StopCharge()
 // Copies emitted after the static initialiser: their functions use the class
 // vtable, so GCC writes them out of line here.
 inline TINT AWeaponStarFlinger::GetWeaponType() { return 0xC; }
-inline void *AWeaponStarFlinger::GetWeaponModel() { return m_pUnk14; }
+inline void *AWeaponStarFlinger::GetWeaponModel() { return m_pHolder; }

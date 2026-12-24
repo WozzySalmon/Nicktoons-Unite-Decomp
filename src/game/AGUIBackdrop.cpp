@@ -16,7 +16,7 @@ extern TINT lbl_80195708 __asm__("lbl_80195708");
 
 // ---- AGUIBackdrop: a picture ----
 
-AGUIBackdrop::AGUIBackdrop() : m_uiUnk4C(0)
+AGUIBackdrop::AGUIBackdrop() : m_uiTextureLibrary(0)
 {
     TUtil::MemClear(m_aUnk50, 0x18);
 }
@@ -56,15 +56,15 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
         for (TINT iColumn = 0; iColumn < 3; iColumn++) {
             TINT iWidth = TMath::Round(fWidth * (s_aiTUnk7F03800CColumnWidths[iColumn] / fTotalWidth));
             strName.Format("%s_%d.tga", a_szName, iTile + 1);
-            m_apUnk50[iTile] = new T2GUIPolygon();
-            m_apUnk50[iTile]->CreateBuffers(4);
-            m_apUnk50[iTile]->SetAttachment(0, 0);
+            m_apPictures[iTile] = new T2GUIPolygon();
+            m_apPictures[iTile]->CreateBuffers(4);
+            m_apPictures[iTile]->SetAttachment(0, 0);
             ASpriteMaterial *pMaterial =
                 (ASpriteMaterial *)lbl_80196140->GetUnk00()->CreateMaterialFromName(strName.m_pBuffer);
             pMaterial->SetBlendMode(6);
-            m_apUnk50[iTile]->m_pUnk4C = pMaterial;
+            m_apPictures[iTile]->m_pMaterial = pMaterial;
             TFLOAT fV = 1.0f;
-            TVector2 *pUVs = (TVector2 *)m_apUnk50[iTile]->m_pFloats58;
+            TVector2 *pUVs = (TVector2 *)m_apPictures[iTile]->m_pFloats58;
             if (iRow > 0)
                 fV = 0.75f;
             pUVs[0].Set(0.0f, 0.0f);
@@ -77,12 +77,12 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
             TFLOAT fRight = iRight;
             TINT iBottom = iY + iHeight;
             TFLOAT fBottom = iBottom;
-            TVector2 *pPositions = (TVector2 *)m_apUnk50[iTile]->m_pFloats54;
+            TVector2 *pPositions = (TVector2 *)m_apPictures[iTile]->m_pFloats54;
             pPositions[0].Set(fLeft, fTop);
             pPositions[1].Set(fRight, fTop);
             pPositions[2].Set(fLeft, fBottom);
             pPositions[3].Set(fRight, fBottom);
-            AddChildTail(m_apUnk50[iTile]);
+            AddChildTail(m_apPictures[iTile]);
             iX = iRight;
             iTile++;
         }
@@ -93,16 +93,16 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
 void AGUIBackdrop::DestroyPictures()
 {
     for (TINT i = 0; i < 6; i++) {
-        if (m_apUnk50[i] != TNULL) {
-            lbl_80196140->GetUnk00()->DestroyMaterial(m_apUnk50[i]->m_pUnk4C);
-            m_apUnk50[i]->RemoveFromParent();
-            delete m_apUnk50[i];
-            m_apUnk50[i] = TNULL;
+        if (m_apPictures[i] != TNULL) {
+            lbl_80196140->GetUnk00()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
+            m_apPictures[i]->RemoveFromParent();
+            delete m_apPictures[i];
+            m_apPictures[i] = TNULL;
         }
     }
-    if (m_uiUnk4C != 0) {
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_uiUnk4C);
-        m_uiUnk4C = 0;
+    if (m_uiTextureLibrary != 0) {
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_uiTextureLibrary);
+        m_uiTextureLibrary = 0;
     }
 }
 
@@ -116,9 +116,9 @@ void AGUIBackdrop::LoadLibrary(const TCHAR *a_szName)
         TINT iDot = strName.FindReverse('.', -1);
         TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s%s%s.ttl", strName.Mid(0, iDot).m_pBuffer,
                                       strSuffix.m_pBuffer, strName.Mid(iDot, strName.Length()).m_pBuffer);
-        m_uiUnk4C = pLibs->LoadLibrary(szPath);
+        m_uiTextureLibrary = pLibs->LoadLibrary(szPath);
     } else {
         TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s.ttl", strName.m_pBuffer);
-        m_uiUnk4C = pLibs->LoadLibrary(szPath);
+        m_uiTextureLibrary = pLibs->LoadLibrary(szPath);
     }
 }

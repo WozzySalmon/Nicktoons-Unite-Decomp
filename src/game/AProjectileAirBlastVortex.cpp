@@ -23,8 +23,8 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     , m_oUnk8C(1.0f, 1.0f)
     , m_oUnkD0(0.5f, 2.0f, 0.25f, 30.0f)
 {
-    m_iUnk164 = -1;
-    m_pUnk160 = TNULL;
+    m_iSound = -1;
+    m_pEffect = TNULL;
 
     {
         AModelManager *pManager = lbl_801958A0;
@@ -73,30 +73,30 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
 
     m_oUnk48.Reset();
     m_oUnk8C.Reset();
-    m_iUnkC0 = 0;
+    m_iStage = 0;
     m_oUnkD0.Reset();
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E40, m_vUnk10, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
-    m_pUnk160 = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
+    m_pEffect = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
 
-    if (m_iUnk164 == -1)
-        m_iUnk164 = ASoundManager::ms_pSingleton->PlayCue3D(
+    if (m_iSound == -1)
+        m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(
             0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
 }
 
 void AProjectileAirBlastVortex::Finish()
 {
-    if (m_iUnk164 != -1) {
-        ASoundManager::ms_pSingleton->StopCue(m_iUnk164);
-        m_iUnk164 = -1;
+    if (m_iSound != -1) {
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
+        m_iSound = -1;
     }
     AProjectile::Finish();
     m_aModels[0]->SetVisible(0);
     m_aModels[1]->SetVisible(0);
-    if (m_pUnk160) {
-        m_pUnk160->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-        m_pUnk160 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
 }
 
@@ -115,10 +115,10 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
         return;
     }
     if (fValue >= 1.0f)
-        m_iUnkC0 = 1;
+        m_iStage = 1;
     TMath::Clip(fValue, 0.0f, 1.0f);
     AKeyframedSpeed *pColour = &m_oUnk8C;
-    if (m_iUnkC0)
+    if (m_iStage)
         pColour->Update(a_fDeltaTime);
 
     TVector4 oColour(pColour->m_fValue, pColour->m_fValue, 1.0f, 1.0f);
@@ -139,10 +139,10 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
         m_aModels[i]->SetMatrix(oMatrix);
     }
 
-    if (m_pUnk160) {
-        m_pUnk160->m_pUnkC->m_vVelocity = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    if (m_pEffect) {
+        m_pEffect->m_pUnkC->m_vVelocity = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         oPosition.y -= AGameplayData::ms_pSingleton->m_pUnk34->m_fLives;
-        m_pUnk160->m_pUnkC->m_pSystem->SetPosition(oPosition);
+        m_pEffect->m_pUnkC->m_pSystem->SetPosition(oPosition);
     }
 }
 

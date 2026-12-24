@@ -15,8 +15,8 @@ TDEFINE_CLASS(APropSwitch, AWorldPropAnimated, 0x10000, 16);
 APropSwitch::APropSwitch()
 {
     m_iUnk170 = 0;
-    m_iUnk174 = 0;
-    m_fUnk178 = 0.0f;
+    m_iTriggerOnce = 0;
+    m_fDelay = 0.0f;
     m_fUnk17C = 0.0f;
     ANTWorldEntityAnimated::SetVisible(1);
 }
@@ -25,13 +25,13 @@ APropSwitch::APropSwitch(const TPString8 &a_rName)
     : AWorldPropAnimated(a_rName)
 {
     m_iUnk170 = 0;
-    m_iUnk174 = 0;
-    m_fUnk178 = 0.0f;
+    m_iTriggerOnce = 0;
+    m_fDelay = 0.0f;
     m_fUnk17C = 0.0f;
     m_fUnk180 = 0.0f;
     m_fUnk184 = 0.0f;
     m_iUnk188 = 1;
-    m_iUnk18C = 1;
+    m_iActivated = 1;
     ANTWorldEntityAnimated::SetVisible(1);
 }
 
@@ -39,9 +39,9 @@ APropSwitch::~APropSwitch() {}
 
 void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->GetFloat(m_fUnk178, "Delay");
-    a_pProperties->GetIntAsBool(m_iUnk174, "TriggerOnce");
-    a_pProperties->GetIntAsBool(m_iUnk18C, "Activated");
+    a_pProperties->GetFloat(m_fDelay, "Delay");
+    a_pProperties->GetIntAsBool(m_iTriggerOnce, "TriggerOnce");
+    a_pProperties->GetIntAsBool(m_iActivated, "Activated");
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     m_pAnimD0->GetModelRef()->SetUVMode1();
@@ -50,14 +50,14 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 TBOOL APropSwitch::CanInteract()
 {
     TBOOL bResult = TFALSE;
-    if ((m_iUnk170 == 0 || m_iUnk174 == 0) && m_fUnk180 <= 0.0f && m_iUnk18C)
+    if ((m_iUnk170 == 0 || m_iTriggerOnce == 0) && m_fUnk180 <= 0.0f && m_iActivated)
         bResult = TTRUE;
     return bResult;
 }
 
 void APropSwitch::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    m_iUnk18C = 1;
+    m_iActivated = 1;
 }
 
 void APropSwitch::Tick(TFLOAT a_fDeltaTime)
@@ -107,9 +107,9 @@ void APropSwitch::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropSwitch::Press()
 {
-    if (m_fUnk178 > 0.0f) {
-        m_fUnk17C = m_fUnk178;
-        m_fUnk180 = m_fUnk178;
+    if (m_fDelay > 0.0f) {
+        m_fUnk17C = m_fDelay;
+        m_fUnk180 = m_fDelay;
         return;
     }
     m_iUnk170 = 1;

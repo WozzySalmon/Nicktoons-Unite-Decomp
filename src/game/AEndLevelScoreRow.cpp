@@ -216,8 +216,8 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
-        pText->m_pUnk4C = m_oCounter.m_awszText;
-        pText->m_iUnk5C = 1;
+        pText->m_wszText = m_oCounter.m_awszText;
+        pText->m_iHeightDirty = 1;
         if (m_oCounter.m_pFont) {
             TFLOAT fUnused, fHeight;
             T2GUITextBox *pBoxText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
@@ -225,7 +225,7 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
             m_pCounter->SetDimensions(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
             T2GUITextBox *pText2 = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
             pText2->m_fUnk34 = m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f);
-            pText2->m_iUnk5C = 1;
+            pText2->m_iHeightDirty = 1;
         }
     } else {
         SetSound(0);

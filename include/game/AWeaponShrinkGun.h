@@ -27,8 +27,8 @@ public:
     TBOOL IsAiming() const TSTRIPPED;
 
     TUnk7F1DDAA8 m_aUnk10[5];       // 0x10..0x2E0
-    TINT m_iUnk2E0;                 // 0x2E0: the nozzle bone index
-    TINT m_iUnk2E4;                 // 0x2E4: current target, -1 when none
+    TINT m_iNozzleBone;                 // 0x2E0: the nozzle bone index
+    TINT m_iCurrentTarget;                 // 0x2E4: current target, -1 when none
     ANTWorldEntity *m_aUnk2E8[5]; // 0x2E8..0x2FC
     TUINT8 m_aUnk2FC[4];           // 0x2FC
 }; // 0x300

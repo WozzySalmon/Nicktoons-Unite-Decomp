@@ -29,12 +29,12 @@ public:
     void SetLayoutWidth(TFLOAT a_fWidth) TSTRIPPED;
     void SetUnk58(TINT a_iUnk) TSTRIPPED;
 
-    void *m_pUnk4C;  // 0x4C: the text (wide characters; the vtable pointer is at 0x48)
-    TINT m_iUnk50;   // 0x50: the font
-    TFLOAT m_fUnk54; // 0x54: the scale
+    void *m_wszText;  // 0x4C: the text (wide characters; the vtable pointer is at 0x48)
+    TINT m_iFont;   // 0x50: the font
+    TFLOAT m_fTextScale; // 0x54: the scale
     TINT m_iUnk58;   // 0x58
-    TINT m_iUnk5C;   // 0x5C: 1 if the height has to be worked out again
-    TINT m_iUnk60;   // 0x60: 1 if the size is the given one
+    TINT m_iHeightDirty;   // 0x5C: 1 if the height has to be worked out again
+    TINT m_iFixedSize;   // 0x60: 1 if the size is the given one
 };
 
 inline void T2GUITextBox::SetUnk58(TINT a_iUnk)
@@ -44,20 +44,20 @@ inline void T2GUITextBox::SetUnk58(TINT a_iUnk)
 
 inline void T2GUITextBox::SetText(const TWCHAR *a_wszText)
 {
-    m_pUnk4C = (void *)a_wszText;
-    m_iUnk5C = 1;
+    m_wszText = (void *)a_wszText;
+    m_iHeightDirty = 1;
 }
 
 inline void T2GUITextBox::SetScale(TFLOAT a_fScale)
 {
-    m_fUnk54 = a_fScale;
-    m_iUnk5C = 1;
+    m_fTextScale = a_fScale;
+    m_iHeightDirty = 1;
 }
 
 inline void T2GUITextBox::SetLayoutWidth(TFLOAT a_fWidth)
 {
     m_fUnk34 = a_fWidth;
-    m_iUnk5C = 1;
+    m_iHeightDirty = 1;
 }
 
 #endif

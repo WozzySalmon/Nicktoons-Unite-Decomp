@@ -190,7 +190,7 @@ ABob::ABob()
     CreateAIComponents();
     ResetComponents();
     APlayerEntity::SetHumanControlled(0);
-    m_fUnk158 = 2.0f;
+    m_fSpeed = 2.0f;
     m_fMoveSpeed = 3.0f;
     m_oComponents.m_pMotor->SetMaxSpeed(m_fSpeedBoost * m_fMoveSpeed + m_fMoveSpeed);
     {
@@ -534,12 +534,12 @@ void ABob::FireWeapon()
 {
     TINT iWeapon = m_iWeapon;
     if (iWeapon == 1) {
-        ((AWeaponBubbleWand *)m_pBubbleWand)->m_iUnk14 = iWeapon;
+        ((AWeaponBubbleWand *)m_pBubbleWand)->m_iEffectState = iWeapon;
         ((AWeaponBubbleWand *)m_pBubbleWand)->StartBubble(0);
-        TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pUnk1C != TNULL;
+        TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pBomb != TNULL;
         if (bCharged == TTRUE) {
             m_pAnimD0->PlayAnimation(s_strWandCharged.m_oString);
-            m_pHeldProp = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pUnk1C;
+            m_pHeldProp = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pBomb;
             m_vHeldOffset = *GetHalfSize();
             m_iUnk344 = iWeapon;
             UpdateCarryBox(1);
@@ -607,7 +607,7 @@ void ABob::Attack(TINT a_iUnk)
         switch (m_iWeapon) {
         case 1:
             if (a_iUnk == 1) {
-                TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pUnk1C != TNULL;
+                TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pBomb != TNULL;
                 if (bCharged) {
                     ((AWeaponBubbleWand *)m_pBubbleWand)->ReleaseBubble();
                     m_pHeldProp = TNULL;
@@ -988,8 +988,8 @@ TBOOL ABob::IsAtWater()
         return TFALSE;
     APropWater *pWater = (APropWater *)pEntity;
     TBOOL bActive = TFALSE;
-    if (pWater->m_iUnk11C != 0)
-        bActive = pWater->m_iUnk160 == 0;
+    if (pWater->m_iHasWater != 0)
+        bActive = pWater->m_iFrozen == 0;
     if (bActive)
         return TTRUE;
     return TFALSE;
@@ -1070,7 +1070,7 @@ void ABob::StopAttack()
     case 1: {
         m_pAnimD0->StopAnimation(s_strWandCharging.m_oString);
         m_pAnimD0->StopAnimation(s_strWandCharged.m_oString);
-        TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pUnk1C != TNULL;
+        TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pBomb != TNULL;
         if (bCharged) {
             ((AWeaponBubbleWand *)m_pBubbleWand)->ReleaseBubble();
             m_pHeldProp = TNULL;
@@ -1141,8 +1141,8 @@ void ABob::UseWater(TINT a_iUnk)
         return;
     APropWater *pWater = (APropWater *)pEntity;
     TBOOL bActive = TFALSE;
-    if (pWater->m_iUnk11C != 0)
-        bActive = pWater->m_iUnk160 == 0;
+    if (pWater->m_iHasWater != 0)
+        bActive = pWater->m_iFrozen == 0;
     if (!bActive)
         return;
     if (a_iUnk == 0)

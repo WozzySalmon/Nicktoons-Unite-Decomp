@@ -12,11 +12,11 @@ extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 T2GUIPolygon::T2GUIPolygon()
 {
-    m_pUnk4C = TNULL;
-    m_iUnk50 = 0;
+    m_pMaterial = TNULL;
+    m_iMaxPoints = 0;
     m_pFloats54 = TNULL;
     m_pFloats58 = TNULL;
-    m_iUnk5C = 0;
+    m_iSizeValid = 0;
 }
 
 T2GUIPolygon::~T2GUIPolygon()
@@ -29,7 +29,7 @@ T2GUIPolygon::~T2GUIPolygon()
 
 void T2GUIPolygon::CreateBuffers(TINT a_iCount)
 {
-    m_iUnk50 = a_iCount;
+    m_iMaxPoints = a_iCount;
     m_pFloats54 = (TFLOAT *)new TVector2[a_iCount];
     m_pFloats58 = (TFLOAT *)new TVector2[a_iCount];
 }
@@ -41,13 +41,13 @@ TBOOL T2GUIPolygon::IsPointInside(const TFLOAT *a_pfPoint)
 
 void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    if (m_iUnk5C == 0) {
+    if (m_iSizeValid == 0) {
         TFLOAT fMinX = lbl_801984EC;
         TFLOAT fMaxX = lbl_801984E8;
         TFLOAT fMinY = lbl_801984EC;
         TFLOAT fMaxY = lbl_801984E8;
         TFLOAT *pf = m_pFloats54;
-        for (TINT i = 0; i < m_iUnk50; i++) {
+        for (TINT i = 0; i < m_iMaxPoints; i++) {
             if (fMinX > pf[0])
                 fMinX = pf[0];
             if (fMaxX < pf[0])
@@ -58,7 +58,7 @@ void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
                 fMaxY = pf[1];
             pf += 2;
         }
-        m_iUnk5C = 1;
+        m_iSizeValid = 1;
     }
     a_rfWidth = m_fUnk34;
     a_rfHeight = m_fUnk38;
@@ -71,8 +71,8 @@ void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void T2GUIPolygon::Render()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
-    pRenderer->SetMaterial(m_pUnk4C);
+    pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_iUnk3C);
-    pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iUnk50);
+    pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iMaxPoints);
     T2GUIElement::Render();
 }

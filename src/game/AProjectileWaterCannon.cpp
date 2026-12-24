@@ -21,17 +21,17 @@
 TDEFINE_CLASS(AProjectileWaterCannon, AProjectile, 0x10000, 16);
 
 AProjectileWaterCannon::AProjectileWaterCannon()
-    : AProjectile(0x15), m_iUnk40(0), m_pUnk44(TNULL), m_pUnk48(TNULL), m_fUnk4C(0.0f),
-      m_fUnk50(0.0f), m_iUnk54(0)
+    : AProjectile(0x15), m_iUnk40(0), m_pEffect(TNULL), m_pModel(TNULL), m_fUnk4C(0.0f),
+      m_fTimeLeft(0.0f), m_iStage(0)
 {
 }
 
 AProjectileWaterCannon::~AProjectileWaterCannon()
 {
-    if (m_pUnk48) {
-        if (m_pUnk48) {
-            AModelInstance *pModel = m_pUnk48.Get();
-            m_pUnk48 = TNULL;
+    if (m_pModel) {
+        if (m_pModel) {
+            AModelInstance *pModel = m_pModel.Get();
+            m_pModel = TNULL;
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
@@ -40,13 +40,13 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
 void AProjectileWaterCannon::OnLifeTimeEnd()
 {
     HitPlayersNearby(m_vUnk10);
-    m_pUnk48->SetVisible(0);
+    m_pModel->SetVisible(0);
     Finish();
 }
 
 void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk54) {
+    switch (m_iStage) {
     case 0:
         break;
     case 1: {
@@ -55,9 +55,9 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
-        if (m_pUnk44) {
-            m_pUnk44->m_vPosition = vStart;
-            m_pUnk44->SetDirection(vDirection);
+        if (m_pEffect) {
+            m_pEffect->m_vPosition = vStart;
+            m_pEffect->SetDirection(vDirection);
         }
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
@@ -95,9 +95,9 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
         }
     }
 
-    if (m_pUnk44) {
-        m_pUnk44->StopEmitting(0, 1);
-        m_pUnk44 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
 
     AParticleManager::ms_pSingleton->StartEffect(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
@@ -119,27 +119,27 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
             vHit.y += -0.02f;
             mtx.SetTranslation(vHit);
 
-            m_pUnk48->SetMatrix(mtx);
-            m_pUnk48->SetOpacity(0.0f);
-            m_pUnk48->SetVisible(1);
+            m_pModel->SetMatrix(mtx);
+            m_pModel->SetOpacity(0.0f);
+            m_pModel->SetVisible(1);
             m_fUnk4C = 1.0f - fDistance * 0.33333334f;
         }
         else {
-            m_pUnk48->SetVisible(0);
+            m_pModel->SetVisible(0);
         }
     }
     else {
-        m_pUnk48->SetVisible(0);
+        m_pModel->SetVisible(0);
     }
-    m_iUnk54 = 2;
-    m_fUnk50 = 0.0f;
+    m_iStage = 2;
+    m_fTimeLeft = 0.0f;
 }
 
 void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_pUnk44 = static_cast<AParticleSystemGeneric *>(
+    m_pEffect = static_cast<AParticleSystemGeneric *>(
         AParticleManager::ms_pSingleton->StartEffect(lbl_80197080, m_vUnk10, vDirection, TTRUE));
 
     AModelInstance *pModel;
@@ -147,12 +147,12 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     {
         TString8 oName("fx_bubblebombwave", 0);
         pModel = pManager->CreateInstance(oName);
-        m_pUnk48 = pModel;
+        m_pModel = pModel;
     }
-    m_pUnk48->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk48->SetVisible(0);
-    m_pUnk48->SetBlendModeAlpha();
-    m_iUnk54 = 1;
+    m_pModel->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel->SetVisible(0);
+    m_pModel->SetBlendModeAlpha();
+    m_iStage = 1;
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
@@ -164,17 +164,17 @@ void AProjectileWaterCannon::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    if (m_pUnk44) {
-        m_pUnk44->StopEmitting(0, 1);
-        m_pUnk44 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
-    if (m_pUnk48) {
-        AModelInstance *pModel = m_pUnk48.Get();
-        m_pUnk48 = TNULL;
+    if (m_pModel) {
+        AModelInstance *pModel = m_pModel.Get();
+        m_pModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
     AProjectile::Finish();
-    m_iUnk54 = 0;
+    m_iStage = 0;
     m_iUnk40 = 0;
 }
 
@@ -182,22 +182,22 @@ void AProjectileWaterCannon::UpdateSplash(TFLOAT a_fDeltaTime)
 {
     TFLOAT fMin = -0.5f;
     TFLOAT fMid = -0.15f;
-    TFLOAT fTimeLeft = m_fUnk50 - a_fDeltaTime;
-    m_fUnk50 = fTimeLeft;
+    TFLOAT fTimeLeft = m_fTimeLeft - a_fDeltaTime;
+    m_fTimeLeft = fTimeLeft;
     if (fTimeLeft > fMin) {
         TFLOAT fValue = fTimeLeft - fMin;
         if (fTimeLeft < fMid)
-            m_pUnk48->SetOpacity((fValue / (fMid - fMin)) * m_fUnk4C);
+            m_pModel->SetOpacity((fValue / (fMid - fMin)) * m_fUnk4C);
         else
-            m_pUnk48->SetOpacity(1.0f);
+            m_pModel->SetOpacity(1.0f);
 
         TFLOAT fScale = (1.0f - fValue / -fMin) * 2.9f + 0.1f;
         TVector4 vScale;
         vScale.Set(fScale, fScale, fScale, 1.0f);
-        m_pUnk48->m_vScale = vScale;
+        m_pModel->m_vScale = vScale;
     }
     else {
-        m_pUnk48->SetVisible(0);
+        m_pModel->SetVisible(0);
         Finish();
     }
 }

@@ -27,14 +27,14 @@ public:
     void Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform);
     void CreateAnimations();
 
-    AAnimatableObject *m_pUnk40;       // 0x40: the animated model
-    ANamedAnimation *m_pUnk44;            // 0x44: the named animation
-    TINT m_iUnk48;                     // 0x48: whether the blast follows a target
-    ANTWorldEntity *m_pUnk4C;          // 0x4C: the entity holding the weapon
-    TINT m_iUnk50;                     // 0x50: bone index of the muzzle
-    TFLOAT m_fUnk54;                   // 0x54: remaining time
-    TFLOAT m_fUnk58;                   // 0x58: total time
-    TFLOAT m_fUnk5C;                   // 0x5C: cone scale
+    AAnimatableObject *m_pAnimatable;       // 0x40: the animated model
+    ANamedAnimation *m_pAnimation;            // 0x44: the named animation
+    TINT m_iFollowsTarget;                     // 0x48: whether the blast follows a target
+    ANTWorldEntity *m_pHolder;          // 0x4C: the entity holding the weapon
+    TINT m_iMuzzleBone;                     // 0x50: bone index of the muzzle
+    TFLOAT m_fTimeLeft;                   // 0x54: remaining time
+    TFLOAT m_fDuration;                   // 0x58: total time
+    TFLOAT m_fConeScale;                   // 0x5C: cone scale
 };
 
 #endif

@@ -30,8 +30,8 @@ public:
                      TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1, TFLOAT a_fTime1,
                      TFLOAT a_fUnk2, TFLOAT a_fTime2, TFLOAT a_f98, TINT a_iUnk9C);
 
-    TRef<AModelInstance> m_pUnk40; // 0x40: counted "fx_ghostwail" model
-    ANTWorldEntity *m_pUnk44;  // 0x44: the entity that fired it
+    TRef<AModelInstance> m_pModel; // 0x40: counted "fx_ghostwail" model
+    ANTWorldEntity *m_pShooter;  // 0x44: the entity that fired it
     AKeyframedValue m_oUnk48;     // 0x48: keyframed effect value
     TFLOAT m_fUnk8C;           // 0x8C
     TFLOAT m_fUnk90;           // 0x90

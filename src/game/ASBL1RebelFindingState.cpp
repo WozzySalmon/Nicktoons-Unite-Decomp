@@ -35,7 +35,7 @@ ASBL1RebelFindingState::~ASBL1RebelFindingState()
 
 void ASBL1RebelFindingState::OnInsertion()
 {
-    ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0;
+    ASubquestItemManager::ms_pSingleton->m_iCurrentItem = 0;
     ASubquestItemManager::ms_pSingleton->ClearTokens();
     AWorldStateView::ms_pSingleton->m_pUnk60->Show();
     AWorldStateView::ms_pSingleton->m_pUnk60->UpdateCounter();

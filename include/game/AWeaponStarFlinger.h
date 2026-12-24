@@ -36,7 +36,7 @@ public:
     void SetFlingerState(TINT a_iState);
 
     TINT m_iState;                // 0x10
-    AAnimatableObject *m_pUnk14;  // 0x14: the holder passed to AttachTo
+    AAnimatableObject *m_pHolder;  // 0x14: the holder passed to AttachTo
     AAnimatableObject *m_pUnk18;  // 0x18
     AAnimatableObject *m_pUnk1C;  // 0x1C
     TINT m_iUnk20;                // 0x20

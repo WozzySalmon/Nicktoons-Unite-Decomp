@@ -15,8 +15,8 @@ TDEFINE_CLASS(AProjectileRemedy, AProjectile, 0x10000, 16);
 AProjectileRemedy::AProjectileRemedy()
     : AProjectile(1)
 {
-    m_pUnk44 = TNULL;
-    m_pUnk4C = TNULL;
+    m_pEffect = TNULL;
+    m_pParticle = TNULL;
 }
 
 AProjectileRemedy::~AProjectileRemedy() {}
@@ -28,18 +28,18 @@ void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_fUnk40 = 1.0f;
+    m_fTimeLeft = 1.0f;
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pUnk44 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801971DC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk44) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_801971DC);
-        m_pUnk4C = pObj->EmitOne();
-        if (m_pUnk4C) {
-            m_pUnk4C->m_vUnk10 = a_rUnk10;
-            m_pUnk4C->m_uiColour = 0xFFFFFFFF;
+    if (m_pEffect) {
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_801971DC);
+        m_pParticle = pObj->EmitOne();
+        if (m_pParticle) {
+            m_pParticle->m_vUnk10 = a_rUnk10;
+            m_pParticle->m_uiColour = 0xFFFFFFFF;
         }
     }
 }
@@ -49,13 +49,13 @@ void AProjectileRemedy::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    if (m_pUnk4C) {
-        m_pUnk4C->Reset();
-        m_pUnk4C = TNULL;
+    if (m_pParticle) {
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
     }
-    if (m_pUnk44) {
-        m_pUnk44->Kill();
-        m_pUnk44 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->Kill();
+        m_pEffect = TNULL;
     }
     AProjectile::Finish();
 }
@@ -70,8 +70,8 @@ void AProjectileRemedy::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    m_fUnk40 -= a_fDeltaTime;
-    if (m_fUnk40 > 0.0f)
+    m_fTimeLeft -= a_fDeltaTime;
+    if (m_fTimeLeft > 0.0f)
         goto update;
 
     Finish();
@@ -81,11 +81,11 @@ update:
     m_vUnk20.y += a_fDeltaTime * 4.0f;
     AProjectile::Update(a_fDeltaTime);
 
-    if (m_pUnk4C) {
-        m_pUnk4C->m_vUnk10 = m_vUnk10;
-        if (m_fUnk40 < 0.5f) {
+    if (m_pParticle) {
+        m_pParticle->m_vUnk10 = m_vUnk10;
+        if (m_fTimeLeft < 0.5f) {
             TINT iMask = 0xFFFFFF00;
-            m_pUnk4C->m_uiColour = (TINT)((m_fUnk40 + m_fUnk40) * 255.0f) | iMask;
+            m_pParticle->m_uiColour = (TINT)((m_fTimeLeft + m_fTimeLeft) * 255.0f) | iMask;
         }
     }
 }

@@ -21,14 +21,14 @@ AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector
 {
     UpdateRadius();
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new ACrockerShieldEffect();
+        m_apEffects[i] = new ACrockerShieldEffect();
     m_vUnk180 = a_rcUnk;
     m_iUnk170 = -1;
 }
 
 AShieldCalamitousPlankton::~AShieldCalamitousPlankton()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -50,7 +50,7 @@ void AShieldCalamitousPlankton::Lower()
 
 void AShieldCalamitousPlankton::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C == 1)
+    if (m_iShieldUp == 1)
         AShield::Tick(a_fDeltaTime);
 }
 
@@ -64,7 +64,7 @@ void AShieldCalamitousPlankton::SetPosition(const TVector4 &a_rcPosition)
 
 void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk15C == 0)
+    if (m_iShieldUp == 0)
         return;
     const TClass *pClass = &ACalamitous::ms_oClass;
     if (((TObject *)a_pUnk)->GetClass()->IsA(pClass))

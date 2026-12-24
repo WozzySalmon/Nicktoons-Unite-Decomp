@@ -31,11 +31,11 @@ public:
     TUINT8 m_aUnk4C[4];                // 0x4C
     TVector4 m_vUnk50;                 // 0x50
     TINT m_iUnk60;                     // 0x60
-    AParticleEmitter *m_pUnk64;         // 0x64: the projectile's effect
+    AParticleEmitter *m_pEffect;         // 0x64: the projectile's effect
     TFLOAT m_fUnk68;                   // 0x68
     TUINT8 m_aUnk6C[4];                // 0x6C
     TMatrix44 m_aMatrices[20];         // 0x70: one per emitted particle
-    TINT m_iUnk570;                    // 0x570: the next matrix's index
+    TINT m_iNextMatrix;                    // 0x570: the next matrix's index
     TUINT8 m_aUnk574[0xC];             // 0x574..0x57F
 
     // Stand-in for a removed inline function: its -1.0f is in this unit's

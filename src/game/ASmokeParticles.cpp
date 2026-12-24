@@ -8,7 +8,7 @@ ASmokeParticles::ASmokeParticles()
     : m_oFrames(4, 10), m_oFrameTimes(4, 10)
 {
     m_fUnk60 = 0.2f;
-    m_fUnk90 = 2.0f;
+    m_fSpawnRadius = 2.0f;
     m_fFrameRate = 0.5f;
 }
 
@@ -23,8 +23,8 @@ void ASmokeParticles::InitParticles()
     TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oPositions[i] = m_vUnk10;
-        m_oPositions[i].x += pRandom->GetFloatSigned() * m_fUnk90;
-        m_oPositions[i].z += pRandom->GetFloatSigned() * m_fUnk90;
+        m_oPositions[i].x += pRandom->GetFloatSigned() * m_fSpawnRadius;
+        m_oPositions[i].z += pRandom->GetFloatSigned() * m_fSpawnRadius;
         m_oPositions[i].y -= pRandom->GetFloat() * 6.0f * fLifeTime;
         m_oAges[i] = pRandom->GetFloat();
         m_oFrames[i] = pRandom->GetInt(4);
@@ -127,8 +127,8 @@ TBOOL ASmokeParticles::Update(TFLOAT a_fDeltaTime)
         if (rAge <= 0.0f) {
             rAge = 1.0f - pRandom->GetFloat() * 0.5f;
             m_oPositions[i] = m_vUnk10;
-            m_oPositions[i].x += pRandom->GetFloatSigned() * m_fUnk90;
-            m_oPositions[i].z += pRandom->GetFloatSigned() * m_fUnk90;
+            m_oPositions[i].x += pRandom->GetFloatSigned() * m_fSpawnRadius;
+            m_oPositions[i].z += pRandom->GetFloatSigned() * m_fSpawnRadius;
         }
         m_oPositions[i].y -= fRise;
         m_oPositions[i].x += pRandom->GetFloatSigned() * a_fDeltaTime;

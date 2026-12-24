@@ -24,7 +24,7 @@ static inline void SetOverlayAlpha(TFLOAT a_fAlpha)
 ASSeqFade::ASSeqFade()
 {
     m_fDuration = 0.0f;
-    m_fUnk10 = 1.0f;
+    m_fAmount = 1.0f;
     m_bFadingIn = 0;
     m_fTime = 0.0f;
     m_fAlpha = 1.0f;
@@ -43,7 +43,7 @@ void ASSeqFade::Reset(TBOOL a_bOpaque)
         m_fAlpha = 0.0f;
     }
     m_fDuration = 0.0f;
-    m_fUnk10 = 1.0f;
+    m_fAmount = 1.0f;
     m_fTime = 0.0f;
     SetOverlayAlpha(m_fAlpha);
 }
@@ -54,8 +54,8 @@ void ASSeqFade::FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk)
         m_bFadingIn = 1;
         m_fTime = 0.0f;
         m_fDuration = a_fDuration;
-        m_fUnk10 = a_fUnk;
-        m_fUnk18 = m_fAlpha;
+        m_fAmount = a_fUnk;
+        m_fStartAlpha = m_fAlpha;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
@@ -72,8 +72,8 @@ void ASSeqFade::FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk)
                 m_fDuration = a_fDuration;
         }
         m_bFadingIn = 0;
-        m_fUnk10 = a_fUnk;
-        m_fUnk18 = m_fAlpha;
+        m_fAmount = a_fUnk;
+        m_fStartAlpha = m_fAlpha;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
@@ -86,7 +86,7 @@ void ASSeqFade::Update(TFLOAT a_fDeltaTime)
     if (m_fTime <= m_fDuration) goto join;
     if (m_bFadingIn != 0) {
         m_fTime = m_fDuration = 0.0f;
-        if (m_fUnk10 == 1.0f)
+        if (m_fAmount == 1.0f)
             AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
         return;
     } else {
@@ -94,9 +94,9 @@ void ASSeqFade::Update(TFLOAT a_fDeltaTime)
     }
 join:
     if (m_bFadingIn != 0)
-        m_fAlpha = m_fUnk18 - m_fUnk18 * ((m_fTime / m_fDuration) * m_fUnk10);
+        m_fAlpha = m_fStartAlpha - m_fStartAlpha * ((m_fTime / m_fDuration) * m_fAmount);
     else
-        m_fAlpha = (1.0f - m_fUnk18) * ((m_fTime / m_fDuration) * m_fUnk10) + m_fUnk18;
+        m_fAlpha = (1.0f - m_fStartAlpha) * ((m_fTime / m_fDuration) * m_fAmount) + m_fStartAlpha;
 
     if (m_fAlpha < 0.0f)
         m_fAlpha = 0.0f;

@@ -24,7 +24,7 @@ APatrick::APatrick()
 
     SetVisible(0);
     m_fMoveSpeed = 3.0f;
-    m_fUnk158 = 2.5f;
+    m_fSpeed = 2.5f;
     m_oEntityFlags.Set(2, TFALSE);
     APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
     pBehaviour->m_iUnkF0 = 1;

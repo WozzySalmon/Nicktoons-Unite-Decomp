@@ -30,11 +30,11 @@ public:
     TFLOAT UnkStripped2() TSTRIPPED;
 
     ANTWorldEntity *m_pUnk40;        // 0x40
-    AParticleSystemGeneric *m_pUnk44;          // 0x44: the first splash effect
-    AParticle *m_pUnk48[2];          // 0x48: the two spray particles
-    AParticleSystemGeneric *m_pUnk50;       // 0x50: the second splash effect
-    AProjectileShadow m_oUnk54;           // 0x54, 0x10 bytes
-    TFLOAT m_fUnk64;                 // 0x64: starts at 0, set to 2 by FireFrom
+    AParticleSystemGeneric *m_pSplashEffect1;          // 0x44: the first splash effect
+    AParticle *m_apSprayParticles[2];          // 0x48: the two spray particles
+    AParticleSystemGeneric *m_pSplashEffect2;       // 0x50: the second splash effect
+    AProjectileShadow m_oShadow;           // 0x54, 0x10 bytes
+    TFLOAT m_fTime;                 // 0x64: starts at 0, set to 2 by FireFrom
     TUINT8 m_aUnk68[8];              // 0x68
 };
 

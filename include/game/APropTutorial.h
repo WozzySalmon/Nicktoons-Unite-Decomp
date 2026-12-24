@@ -44,15 +44,15 @@ public:
     static TINT ms_iUnkBBC;
 
     TUINT8 m_aUnk170[4];            // 0x170..0x173
-    TINT m_iUnk174;                 // 0x174: the "Locale" text index
+    TINT m_iText;                 // 0x174: the "Locale" text index
     TUINT8 m_aUnk178[8];            // 0x178..0x17F
     AGroundParticle m_oUnk180;         // 0x180
     AOscillatingValue m_oUnk1F0;         // 0x1F0
     TUINT8 m_aUnk208[0x8];          // 0x208..0x20F
     TVector4 m_vUnk210;             // 0x210
     TFLOAT m_fUnk220;               // 0x220
-    ANTWorldEntity *m_pUnk224;      // 0x224: the entity under the question mark
-    AEntityFollowParticle *m_pUnk228;        // 0x228: its follower particle from AFollowerEffectManager
+    ANTWorldEntity *m_pMarkedEntity;      // 0x224: the entity under the question mark
+    AEntityFollowParticle *m_pFollowParticle;        // 0x228: its follower particle from AFollowerEffectManager
     TUINT8 m_aUnk22C[4];            // 0x22C..0x22F
 };
 

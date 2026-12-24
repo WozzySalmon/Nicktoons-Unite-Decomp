@@ -33,16 +33,16 @@ public:
     void StopGeneratorEffects();
     void Overload();
 
-    TINT m_iUnk170; // 0x170: 0 off, 2 fading out, 3 fading in
-    TINT m_iUnk174; // 0x174: vlad=1, plankton=2, calamitous=3, crocker=4
+    TINT m_iShieldState; // 0x170: 0 off, 2 fading out, 3 fading in
+    TINT m_iBoss; // 0x174: vlad=1, plankton=2, calamitous=3, crocker=4
     TRef<AModelInstance> m_pUnk178; // 0x178
     TRef<AModelInstance> m_pUnk17C; // 0x17C
     TRef<AModelInstance> m_pUnk180; // 0x180
     TRef<AModelInstance> m_pUnk184; // 0x184
-    TRef<AModelInstance> m_apUnk188[2]; // 0x188, 0x18C
+    TRef<AModelInstance> m_apShieldModels[2]; // 0x188, 0x18C
     ALinearPair m_oUnk190; // 0x190
     ALinearPair m_oUnk1A4; // 0x1A4
-    AParticleSystemGeneric *m_apUnk1B8[2]; // 0x1B8, 0x1BC
+    AParticleSystemGeneric *m_apShieldEffects[2]; // 0x1B8, 0x1BC
     TFLOAT m_fUnk1C0; // 0x1C0
     TFLOAT m_fUnk1C4; // 0x1C4
     AShield *m_pUnk1C8; // 0x1C8

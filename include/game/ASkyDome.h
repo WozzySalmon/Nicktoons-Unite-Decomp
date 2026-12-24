@@ -19,8 +19,8 @@ public:
     const TCHAR *m_szName1; // 0x4
     TFLOAT m_fUnk08;        // 0x8
     TFLOAT m_fUnk0C;        // 0xC
-    TUINT8 m_ucUnk10;       // 0x10: columns
-    TUINT8 m_ucUnk11;       // 0x11: rows
+    TUINT8 m_ucColumns;       // 0x10: columns
+    TUINT8 m_ucRows;       // 0x11: rows
     TUINT8 m_aucColours[8][4]; // 0x12
 };
 class ASysMaterial;
@@ -46,7 +46,7 @@ public:
     void StartBlend(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState);
     void Init(const TCHAR *a_szPath);
 
-    TINT m_iUnk00; // the number of resources in m_ppUnk120
+    TINT m_iNumResources; // the number of resources in m_ppResources
     TINT m_iUnk04;
     TINT m_iUnk08;
     TINT m_iUnk0C;
@@ -58,20 +58,20 @@ public:
     TMatrix44 m_oUnk60;  // 0x60: a copy of 0x20
     TMatrix44 m_oUnkA0;  // 0xA0: a copy of 0x60
     TMatrix44 m_oUnkE0;  // 0xE0: a copy of 0xA0
-    TResource **m_ppUnk120; // 0x120: m_iUnk00 resources, freed in the destructor
+    TResource **m_ppResources; // 0x120: m_iNumResources resources, freed in the destructor
     TResource *m_pUnk124;
     ASysMaterial *m_pUnk128;
     ASysMaterial *m_apUnk12C[4];
-    ATextureLibrary *m_apUnk13C[4]; // reference counted
+    ATextureLibrary *m_apTextureLibraries[4]; // reference counted
     TINT m_aiUnk14C[4];
     TString8 m_astrSky[4]; // 0x15C
-    TVector3 *m_pUnk18C; // 0x18C: the dome's vertices (rows * columns, 0xC bytes each)
+    TVector3 *m_pVertices; // 0x18C: the dome's vertices (rows * columns, 0xC bytes each)
     TFLOAT m_fUnk190;
     TFLOAT m_fUnk194;
     TINT m_iUnk198;
     TINT m_iUnk19C;
     TTRB *m_pUnk1A0;
-    TUnk7F057970File *m_pUnk1A4; // 0x1A4: the "Main" symbol of the sky file
+    TUnk7F057970File *m_pSkyData; // 0x1A4: the "Main" symbol of the sky file
     virtual ~ASkyDome();
 } __attribute__((aligned(8)));
 

@@ -49,11 +49,11 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("jimmy_airgun", 0);
-        m_pUnk04 = pManager->CreateInstance(oName);
+        m_pWeaponModel = pManager->CreateInstance(oName);
     }
-    m_pUnk04->SetVisible(0);
-    m_pUnk04->Unk7F05D0AC();
-    m_iNozzle = m_pUnk04->GetBone(TString8("nozzle", 0));
+    m_pWeaponModel->SetVisible(0);
+    m_pWeaponModel->Unk7F05D0AC();
+    m_iNozzle = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("jimmy_wpnsphere", 0);
@@ -64,11 +64,11 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("jimmy_weaponglow", 0);
-        m_pUnk14 = pManager->CreateInstance(oName);
+        m_pGlowModel = pManager->CreateInstance(oName);
     }
-    m_pUnk14->SetVisible(0);
-    m_pUnk14->SetBlendModeAlpha();
-    m_pUnk14->m_iFlags |= 0x10;
+    m_pGlowModel->SetVisible(0);
+    m_pGlowModel->SetBlendModeAlpha();
+    m_pGlowModel->m_iFlags |= 0x10;
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fAngle = s_aAirBlasterSphereAngles[i];
         TVector4 v(0.69f, 0.82f, 1.0f, 0.0f);
@@ -78,9 +78,9 @@ AWeaponAirBlaster::AWeaponAirBlaster()
 
 AWeaponAirBlaster::~AWeaponAirBlaster()
 {
-    if (m_pUnk14) {
-        AModelInstance *pModel = m_pUnk14.Get();
-        m_pUnk14 = TNULL;
+    if (m_pGlowModel) {
+        AModelInstance *pModel = m_pGlowModel.Get();
+        m_pGlowModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk10) {
@@ -88,9 +88,9 @@ AWeaponAirBlaster::~AWeaponAirBlaster()
         m_pUnk10 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk04) {
-        AModelInstance *pModel = m_pUnk04.Get();
-        m_pUnk04 = TNULL;
+    if (m_pWeaponModel) {
+        AModelInstance *pModel = m_pWeaponModel.Get();
+        m_pWeaponModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -107,7 +107,7 @@ void AWeaponAirBlaster::StartCharge()
         m_fAngle = fTwoPi * pRandom->GetFloat();
     }
     m_pUnk10->SetVisible(1);
-    m_pUnk14->SetVisible(1);
+    m_pGlowModel->SetVisible(1);
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
@@ -123,7 +123,7 @@ void AWeaponAirBlaster::StartCharge()
     }
     if (m_iSound == -1) {
         TMatrix44 oMatrix;
-        m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
+        m_pWeaponModel->GetBoneMatrix(m_iNozzle, oMatrix);
         ASoundManager *pSoundManager = ASoundManager::ms_pSingleton;
         TVector4 vPos = oMatrix.GetTranslation();
         m_iSound = pSoundManager->PlayCue3D(0x55, vPos.AsVector3(), -1.0f);
@@ -144,7 +144,7 @@ void AWeaponAirBlaster::StopCharge()
         return;
     if (m_iState == 2) {
         TMatrix44 oMatrix;
-        m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
+        m_pWeaponModel->GetBoneMatrix(m_iNozzle, oMatrix);
         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         TVector4 vPos = oMatrix.GetTranslation();
         vPos.Add(vForward * 0.2f);
@@ -152,7 +152,7 @@ void AWeaponAirBlaster::StopCharge()
     }
     m_iState = 0;
     m_pUnk10->SetVisible(0);
-    m_pUnk14->SetVisible(0);
+    m_pGlowModel->SetVisible(0);
     AGroundParticle *pEffect = m_aEffects;
     TINT iCount = 3;
     do {
@@ -192,9 +192,9 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         }
     }
     m_pUnk10->SetVisible(0);
-    m_pUnk14->SetVisible(0);
+    m_pGlowModel->SetVisible(0);
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
+    m_pWeaponModel->GetBoneMatrix(m_iNozzle, oMatrix);
     if (a_pVec) {
         TVector4 vNeg = *a_pVec;
         vNeg.Negate3(vNeg);
@@ -256,7 +256,7 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
     if (m_iState == 0)
         return;
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
+    m_pWeaponModel->GetBoneMatrix(m_iNozzle, oMatrix);
     if (m_iState == 1) {
         TFLOAT fValue = m_fCharge + a_fDeltaTime;
         m_fCharge = fValue;
@@ -269,7 +269,7 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
         }
         TVector4 v(fCharge, fCharge, fCharge, 1.0f);
         m_pUnk10->SetUnk20(v);
-        m_pUnk14->SetUnk20(v);
+        m_pGlowModel->SetUnk20(v);
         if (m_bSound == 1) {
             TFLOAT fValue2 = m_fSoundValue;
             if (fValue2 < 3.0f) {
@@ -306,13 +306,13 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
         m_fAngle -= lbl_801984D0;
     oMatrix.RotateZ2(m_fAngle);
     m_pUnk10->SetMatrix(oMatrix);
-    m_pUnk14->SetPosition(oMatrix.GetTranslation());
+    m_pGlowModel->SetPosition(oMatrix.GetTranslation());
 }
 
 void AWeaponAirBlaster::UpdateGlowBillboard()
 {
-    if ((m_pUnk14->m_iFlags & 1) != 0)
-        m_pUnk14->UpdateBillboard();
+    if ((m_pGlowModel->m_iFlags & 1) != 0)
+        m_pGlowModel->UpdateBillboard();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

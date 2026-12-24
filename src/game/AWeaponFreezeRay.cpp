@@ -26,47 +26,47 @@ extern TPString8 lbl_80197068 __asm__("lbl_80197068");
 AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect20(TNULL), m_iUnk24(0)
 {
-    m_pUnk18 = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
-    m_pUnk18->GetModelRef()->Unk7F05D0AC();
-    m_iUnk1C = m_pUnk18->GetModelRef()->GetBone(TString8("nozzle", 0));
-    m_oUnk10 = lbl_801958A0->CreateInstance(TString8("fx_snowflake", 0));
-    m_oUnk10->SetMatrix(TMatrix44::IDENTITY);
-    m_oUnk10->SetVisible(0);
-    m_oUnk10->SetBlendModeAlpha();
-    m_oUnk10->m_iFlags = (TUINT8)(m_oUnk10->m_iFlags | 0x10);
-    SetModelUnk20(m_oUnk10, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88);
-    m_oUnk14 = lbl_801958A0->CreateInstance(TString8("fx_glowwhite", 0));
-    m_oUnk14->SetMatrix(TMatrix44::IDENTITY);
-    m_oUnk14->SetVisible(0);
-    m_oUnk14->SetBlendModeAlpha();
-    m_oUnk14->m_iFlags = (TUINT8)(m_oUnk14->m_iFlags | 0x10);
-    m_oUnk14->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    m_pAnimatable = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
+    m_pAnimatable->GetModelRef()->Unk7F05D0AC();
+    m_iNozzleBone = m_pAnimatable->GetModelRef()->GetBone(TString8("nozzle", 0));
+    m_pSnowflake = lbl_801958A0->CreateInstance(TString8("fx_snowflake", 0));
+    m_pSnowflake->SetMatrix(TMatrix44::IDENTITY);
+    m_pSnowflake->SetVisible(0);
+    m_pSnowflake->SetBlendModeAlpha();
+    m_pSnowflake->m_iFlags = (TUINT8)(m_pSnowflake->m_iFlags | 0x10);
+    SetModelUnk20(m_pSnowflake, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88);
+    m_pGlowModel = lbl_801958A0->CreateInstance(TString8("fx_glowwhite", 0));
+    m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
+    m_pGlowModel->SetVisible(0);
+    m_pGlowModel->SetBlendModeAlpha();
+    m_pGlowModel->m_iFlags = (TUINT8)(m_pGlowModel->m_iFlags | 0x10);
+    m_pGlowModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     {
         APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-        m_oUnk14->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
+        m_pGlowModel->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
     }
 }
 
 AWeaponFreezeRay::~AWeaponFreezeRay()
 {
-    if (m_oUnk14) {
-        AModelInstance *pModel14 = m_oUnk14.Get();
-        m_oUnk14 = TNULL;
+    if (m_pGlowModel) {
+        AModelInstance *pModel14 = m_pGlowModel.Get();
+        m_pGlowModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel14);
     }
-    if (m_oUnk10) {
-        AModelInstance *pModel10 = m_oUnk10.Get();
-        m_oUnk10 = TNULL;
+    if (m_pSnowflake) {
+        AModelInstance *pModel10 = m_pSnowflake.Get();
+        m_pSnowflake = TNULL;
         lbl_801958A0->DestroyInstance(pModel10);
     }
-    DestroyModel(m_pUnk18);
-    m_pUnk18 = TNULL;
+    DestroyModel(m_pAnimatable);
+    m_pAnimatable = TNULL;
 }
 
 void AWeaponFreezeRay::AttachTo(void *a_pUnk)
 {
     {
-        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
+        TRef<AModelInstance> oRef = m_pAnimatable->GetModelRef();
         ((AModelInstance *)oRef.Get())->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
     }
     m_pEntity = a_pUnk;
@@ -76,12 +76,12 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
 {
     if (m_iUnk24 == a_bUnk)
         return;
-    m_oUnk10->SetVisible(a_bUnk);
-    m_oUnk14->SetVisible(a_bUnk);
+    m_pSnowflake->SetVisible(a_bUnk);
+    m_pGlowModel->SetVisible(a_bUnk);
     m_iUnk24 = a_bUnk;
     if (a_bUnk) {
         TMatrix44 oMatrix;
-        m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
         m_pEffect20 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_80197068, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
     } else if (m_pEffect20) {
@@ -93,37 +93,37 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
 void AWeaponFreezeRay::UpdateAttachments()
 {
     TMatrix44 oMatrix;
-    m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     if (m_pEffect20)
         m_pEffect20->SetPosition(vPosition);
-    m_oUnk14->SetPosition(vPosition);
-    m_oUnk14->UpdateBillboard();
+    m_pGlowModel->SetPosition(vPosition);
+    m_pGlowModel->UpdateBillboard();
     TMatrix44 oModelMatrix;
-    m_oUnk14->GetMatrix(oModelMatrix);
-    m_oUnk10->SetPosition(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk90));
-    m_oUnk10->UpdateBillboard();
+    m_pGlowModel->GetMatrix(oModelMatrix);
+    m_pSnowflake->SetPosition(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk90));
+    m_pSnowflake->UpdateBillboard();
 }
 
 void AWeaponFreezeRay::Update(TFLOAT a_fDeltaTime)
 {
-    m_oUnk10->AddTurn(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk84 * a_fDeltaTime);
+    m_pSnowflake->AddTurn(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk84 * a_fDeltaTime);
 }
 
 void AWeaponFreezeRay::SetChargeScale(TFLOAT a_fValue)
 {
     APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
-    m_oUnk14->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
+    m_pGlowModel->m_vScale = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
     TFLOAT fValue = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88 * a_fValue;
-    m_oUnk10->m_vScale.Set(fValue, fValue, fValue, 1.0f);
-    m_pUnk18->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+    m_pSnowflake->m_vScale.Set(fValue, fValue, fValue, 1.0f);
+    m_pAnimatable->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
 void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     vPosition = oMatrix.GetTranslation();
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(GetEntity());
     // The motor is also the part whose slot 11 gives the damage value.
@@ -162,11 +162,11 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 TVector4 AWeaponFreezeRay::GetMuzzlePosition()
 {
     TMatrix44 oMatrix;
-    m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     return vPosition;
 }
 
 inline TINT AWeaponFreezeRay::GetWeaponType() { return 0xF; }
-inline void *AWeaponFreezeRay::GetWeaponModel() { return m_pUnk18; }
+inline void *AWeaponFreezeRay::GetWeaponModel() { return m_pAnimatable; }
 inline TBOOL AWeaponFreezeRay::IsVisible() { return (TBOOL)m_iUnk24; }

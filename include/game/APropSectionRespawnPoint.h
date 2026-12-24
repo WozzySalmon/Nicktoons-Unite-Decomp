@@ -3,7 +3,7 @@
 
 #include "game/APropTrigger.h"
 
-// APropTrigger that remembers a spawn position in m_vecUnk110 and copies it
+// APropTrigger that remembers a spawn position in m_vRespawnPoint and copies it
 // into the player manager when a player enters it. Its slot 32 receives the
 // TObject subobject of the entity that entered the trigger (as slot 72 does),
 // and its slot 43 copies the position when that entity is a player.
@@ -20,7 +20,7 @@ public:
 
     TINT m_iUnk100;              // 0x100
     TUINT8 m_aUnk104[0xC];       // 0x104
-    TVector4 m_vecUnk110;        // 0x110
+    TVector4 m_vRespawnPoint;        // 0x110
 };
 
 #endif

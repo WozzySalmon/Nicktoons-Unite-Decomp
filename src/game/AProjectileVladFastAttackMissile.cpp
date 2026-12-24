@@ -21,7 +21,7 @@ TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
     : AProjectile(0x14), m_iUnk40(0), m_iUnk44(0), m_pUnk48(TNULL), m_pUnk4C(TNULL),
       m_oUnk50(this, 0xFFD3FCFF, 5.0f),
-      m_oUnk60(g_pUnk80195B1C->m_pUnk10->m_fUnk48, g_pUnk80195B1C->m_pUnk10->m_fUnk4C, 30.0f),
+      m_oPulse(g_pUnk80195B1C->m_pUnk10->m_fUnk48, g_pUnk80195B1C->m_pUnk10->m_fUnk4C, 30.0f),
       m_pUnk78(TNULL),
       m_oHelper80(0, 0x51, &lbl_8019721C, &lbl_80196F4C, -0x93,
                   g_pUnk80195B1C->m_pUnk10->m_fUnk50),
@@ -54,7 +54,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
     m_pUnk48->m_vUnk10 = a_rUnk10;
-    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oUnk60.m_fValue;
+    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oPulse.m_fValue;
     if (m_pUnk48->m_uiFlags & 5)
         m_pUnk48->m_vUnk30.z = pZero->z;
     else if (!(m_pUnk48->m_uiFlags & 4))
@@ -157,8 +157,8 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     }
 
     m_pUnk48->m_vUnk10 = m_vUnk10;
-    m_oUnk60.Update(a_fDeltaTime);
-    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oUnk60.GetValue();
+    m_oPulse.Update(a_fDeltaTime);
+    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oPulse.GetValue();
     m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
 
     if (m_pUnk78)

@@ -32,8 +32,8 @@ public:
     TFLOAT m_fUnk04;      // 0x4
     TFLOAT m_fUnk08;      // 0x8
     TUnk7F1FFB9CPair m_aPair0C[15]; // 0xC..0x83
-    TINT m_iUnk84;        // 0x84: active
-    TINT m_iUnk88;        // 0x88: current type
+    TINT m_iActive;        // 0x84: active
+    TINT m_iCurrentType;        // 0x88: current type
     TUINT8 m_aUnk8C[0x4]; // 0x8C..0x8F
 
 };

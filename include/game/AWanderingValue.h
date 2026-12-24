@@ -16,13 +16,13 @@ public:
     void Reset();
     void Update(TFLOAT a_fDeltaTime);
 
-    TFLOAT m_fUnk00; // 0x00: the limit of the value
-    TFLOAT m_fUnk04; // 0x04: the fastest speed
-    TFLOAT m_fUnk08; // 0x08: how much the speed changes at each step
-    TFLOAT m_fUnk0C; // 0x0C: the time between two steps
-    TFLOAT m_fUnk10; // 0x10: the value
-    TFLOAT m_fUnk14; // 0x14: its speed
-    TFLOAT m_fUnk18; // 0x18: the time since the last step
+    TFLOAT m_fLimit; // 0x00: the limit of the value
+    TFLOAT m_fMaxSpeed; // 0x04: the fastest speed
+    TFLOAT m_fSpeedChange; // 0x08: how much the speed changes at each step
+    TFLOAT m_fStepTime; // 0x0C: the time between two steps
+    TFLOAT m_fValue; // 0x10: the value
+    TFLOAT m_fSpeed; // 0x14: its speed
+    TFLOAT m_fTimeSinceStep; // 0x18: the time since the last step
 };
 
 #endif

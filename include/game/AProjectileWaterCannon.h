@@ -30,11 +30,11 @@ public:
     void UpdateSplash(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk40;          // 0x40: stored as an integer zero
-    AParticleSystemGeneric *m_pUnk44; // 0x44: the particle effect
-    TRef<AModelInstance> m_pUnk48; // 0x48: the counted model instance
+    AParticleSystemGeneric *m_pEffect; // 0x44: the particle effect
+    TRef<AModelInstance> m_pModel; // 0x48: the counted model instance
     TFLOAT m_fUnk4C;        // 0x4C: -1 at construction
-    TFLOAT m_fUnk50;        // 0x50: lifetime, -1 at construction
-    TINT m_iUnk54;          // 0x54: 0, 1 (tracing) or 2 (shrinking)
+    TFLOAT m_fTimeLeft;        // 0x50: lifetime, -1 at construction
+    TINT m_iStage;          // 0x54: 0, 1 (tracing) or 2 (shrinking)
     TUINT8 m_aUnk58[8];     // 0x58..0x5F
 };
 

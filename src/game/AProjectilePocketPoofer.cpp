@@ -26,12 +26,12 @@ TDEFINE_CLASS(AProjectilePocketPoofer, AProjectile, 0x10000, 16);
 AProjectilePocketPoofer::AProjectilePocketPoofer()
     : AProjectile(6)
 {
-    m_fUnk40 = 0.0f;
-    m_pUnk44 = TNULL;
-    m_pUnk48 = TNULL;
-    m_pUnk4C = TNULL;
-    m_pUnk50 = TNULL;
-    m_iUnk54 = 0;
+    m_fProgress = 0.0f;
+    m_pShooter = TNULL;
+    m_pEffect2 = TNULL;
+    m_pEffect1 = TNULL;
+    m_pParticle = TNULL;
+    m_iKind = 0;
 }
 
 AProjectilePocketPoofer::~AProjectilePocketPoofer() {}
@@ -43,27 +43,27 @@ void AProjectilePocketPoofer::FireFrom(const TVector4 &a_rUnk10, const TVector4 
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_fUnk40 = 0.0f;
+    m_fProgress = 0.0f;
 }
 
 void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
 {
-    m_pUnk44 = a_pOwner;
-    m_iUnk54 = a_iType;
+    m_pShooter = a_pOwner;
+    m_iKind = a_iType;
     if (a_iType != 0)
         m_vUnk20.Multiply(2.0f);
 
     TVector4 oDirection(m_vUnk20);
     oDirection.Normalise();
-    m_pUnk4C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80197254, m_vUnk10, oDirection, TTRUE);
-    m_pUnk48 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801971B0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk48) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_801971B0);
+    if (m_pEffect2) {
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect2)->GetEmitter(lbl_801971B0);
         TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
         AParticle *pParticle = (AParticle *)pObj->EmitOne();
-        if ((m_pUnk50 = pParticle) != TNULL) {
+        if ((m_pParticle = pParticle) != TNULL) {
             TFLOAT fUnk5C;
             if (a_iType != 0) {
                 if (iType == 2)
@@ -74,7 +74,7 @@ void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
                 fUnk5C = 0.8f;
             }
             pParticle->m_fUnk5C = fUnk5C;
-            m_pUnk50->m_vUnk10 = m_vUnk10;
+            m_pParticle->m_vUnk10 = m_vUnk10;
         }
     }
 }
@@ -88,19 +88,19 @@ void AProjectilePocketPoofer::Finish()
         lbl_801971B4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     AParticleManager::ms_pSingleton->StartEffect(
         lbl_801971AC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk4C) {
-        m_pUnk4C->StopEmitting(0, 1);
-        m_pUnk4C = TNULL;
+    if (m_pEffect1) {
+        m_pEffect1->StopEmitting(0, 1);
+        m_pEffect1 = TNULL;
     }
-    if (m_pUnk50) {
-        m_pUnk50->Reset();
-        m_pUnk50 = TNULL;
+    if (m_pParticle) {
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
     }
-    if (m_pUnk48) {
-        m_pUnk48->Kill();
-        m_pUnk48 = TNULL;
+    if (m_pEffect2) {
+        m_pEffect2->Kill();
+        m_pEffect2 = TNULL;
     }
-    m_pUnk44 = TNULL;
+    m_pShooter = TNULL;
     AProjectile::Finish();
 }
 
@@ -111,8 +111,8 @@ void AProjectilePocketPoofer::OnLifeTimeEnd()
 
 void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk40 > 1.0f ||
-        (m_fUnk40 = m_fUnk40 + a_fDeltaTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk74) > 1.0f) {
+    if (m_fProgress > 1.0f ||
+        (m_fProgress = m_fProgress + a_fDeltaTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk74) > 1.0f) {
         Finish();
         return;
     }
@@ -120,21 +120,21 @@ void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
     TVector4 vPrev = m_vUnk10;
     AProjectile::Update(a_fDeltaTime);
 
-    if (m_pUnk4C)
-        m_pUnk4C->m_vPosition = m_vUnk10;
-    if (m_pUnk50)
-        m_pUnk50->m_vUnk10 = m_vUnk10;
+    if (m_pEffect1)
+        m_pEffect1->m_vPosition = m_vUnk10;
+    if (m_pParticle)
+        m_pParticle->m_vUnk10 = m_vUnk10;
 
     TVector4 vCurrent = m_vUnk10;
     TVector4 vDirection = vCurrent - vPrev;
     TFLOAT fDistance = vDirection.NormaliseMag();
     TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
-    TBOOL bBoth = iType == 2 && m_iUnk54 == 1;
+    TBOOL bBoth = iType == 2 && m_iKind == 1;
 
     TVector4 vHit;
     void *pUnk;
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideSweptSphere(
-        vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pUnk44->m_pUnk20,
+        vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pShooter->m_pUnk20,
         bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
     if (pResult) {
         if ((TUINT32)(pResult->m_iOwnerKind - 1) <= 1U) {
@@ -144,9 +144,9 @@ void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
                 return;
             TVector4 vSum = vPrev + vDirection * fDistance;
             TINT iFlag;
-            if (iType == 2 && m_iUnk54 == 1)
+            if (iType == 2 && m_iKind == 1)
                 iFlag = 0x10;
-            else if ((iType == 1 && m_iUnk54 == 1) || iType == 2)
+            else if ((iType == 1 && m_iKind == 1) || iType == 2)
                 iFlag = 0xF;
             else
                 iFlag = 0xE;

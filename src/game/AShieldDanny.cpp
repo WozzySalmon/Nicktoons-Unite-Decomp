@@ -26,7 +26,7 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
     AShieldGhostEffect *p0 = &m_aGhost[0];
     AShieldGhostEffect *p1 = &m_aGhost[1];
     AShieldGhostEffect *p2 = &m_aGhost[2];
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     AShieldEffect **ppEnd = pp + 2;
     do {
         *pp = new AShieldImpactEffect(1.0f);
@@ -49,7 +49,7 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
 
 AShieldDanny::~AShieldDanny()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -69,7 +69,7 @@ void AShieldDanny::Raise()
 
 void AShieldDanny::Lower()
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Lower();
         for (TINT i = 0; i < 3; i++)
             m_aGhost[i].Stop();
@@ -78,7 +78,7 @@ void AShieldDanny::Lower()
 
 void AShieldDanny::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++)
             m_aGhost[i].Update(a_fDeltaTime);

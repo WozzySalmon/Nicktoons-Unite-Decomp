@@ -24,8 +24,8 @@ static TSTRIPPED const TCHAR *AProjectileGhostFist_StrippedRibbon() { return "ri
 AProjectileGhostFist::AProjectileGhostFist()
     : AProjectile(0xD)
     , m_fUnk40(-1.0f)
-    , m_pUnkD0(TNULL)
-    , m_pUnkD4(TNULL)
+    , m_pRibbonEffect(TNULL)
+    , m_pEffect(TNULL)
     , m_iUnkD8(0)
     , m_fUnkE4(lbl_801984D0)
 {
@@ -47,30 +47,30 @@ static inline void SetDuration(ARibbonParticlesEffectView *a_pEffect, TFLOAT a_f
 
 void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_pUnk44 = a_pEntity;
+    m_pVictim = a_pEntity;
     m_iUnk48 = a_iUnk1;
     m_iUnk30 = 1;
     m_fUnk40 = 0.0f;
-    m_iUnk4C = a_iUnk2;
+    m_iKind = a_iUnk2;
     m_fUnk50 = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fGhostFistSpeed : 1.0f;
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
-    ((ANTWorldEntity *)m_pUnk44)->GetPosition(m_vUnkC0);
+    ((ANTWorldEntity *)m_pVictim)->GetPosition(m_vUnkC0);
 
-    m_pUnkD0 = CreateEffect("ribbon_particles");
-    if (m_pUnkD0) {
-        m_pUnkD0->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghostfist_projectile"));
-        m_pUnkD0->Unk7F22A928(0x3C);
-        m_pUnkD0->Unk7F22B778(1, TTRUE);
-        m_pUnkD0->Unk7F22B778(4, TTRUE);
-        m_pUnkD0->Unk7F22B778(2, TTRUE);
+    m_pRibbonEffect = CreateEffect("ribbon_particles");
+    if (m_pRibbonEffect) {
+        m_pRibbonEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghostfist_projectile"));
+        m_pRibbonEffect->Unk7F22A928(0x3C);
+        m_pRibbonEffect->Unk7F22B778(1, TTRUE);
+        m_pRibbonEffect->Unk7F22B778(4, TTRUE);
+        m_pRibbonEffect->Unk7F22B778(2, TTRUE);
 
         TFLOAT fHalf = 0.5f;
-        SetDuration(m_pUnkD0, fHalf);
-        m_pUnkD0->m_fUnk64 = 1.0f;
-        m_pUnkD0->m_uUnk74 = 5;
-        m_pUnkD0->m_uUnk76 = 5;
-        m_pUnkD0->m_uUnk7C = 0xFFFFFFFF;
-        m_pUnkD0->m_vUnk10 = m_vUnk10;
+        SetDuration(m_pRibbonEffect, fHalf);
+        m_pRibbonEffect->m_fUnk64 = 1.0f;
+        m_pRibbonEffect->m_uUnk74 = 5;
+        m_pRibbonEffect->m_uUnk76 = 5;
+        m_pRibbonEffect->m_uUnk7C = 0xFFFFFFFF;
+        m_pRibbonEffect->m_vUnk10 = m_vUnk10;
 
         // The ribbon's direction is the flight direction flattened onto the
         // ground plane.
@@ -94,7 +94,7 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     else
         pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
-        m_pUnkD4 = pSystem->GetEmitter(lbl_80197050);
+        m_pEffect = pSystem->GetEmitter(lbl_80197050);
 }
 
 // A particle's position through a setter (the name is a guess).
@@ -111,7 +111,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
     AProjectile::Update(a_fDeltaTime);
 
     TVector4 oPos;
-    ((ANTWorldEntity *)m_pUnk44)->GetPosition(oPos);
+    ((ANTWorldEntity *)m_pVictim)->GetPosition(oPos);
     m_vUnk10.Add(oPos - m_vUnkC0);
     m_vUnkC0 = oPos;
     m_fUnk40 += a_fDeltaTime;
@@ -120,18 +120,18 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (m_pUnkD0 == TNULL || m_pUnkD4 == TNULL)
+    if (m_pRibbonEffect == TNULL || m_pEffect == TNULL)
         return;
 
     TFLOAT fMin = 1.0f;
-    if (m_pUnkD0->m_uUnk00) {
-        TINT iPoint = m_pUnkD0->Unk7F22BF48(m_pUnkD0->m_uUnk00 - 1);
-        fMin = m_pUnkD0->Unk7F22BEF8(iPoint);
+    if (m_pRibbonEffect->m_uUnk00) {
+        TINT iPoint = m_pRibbonEffect->Unk7F22BF48(m_pRibbonEffect->m_uUnk00 - 1);
+        fMin = m_pRibbonEffect->Unk7F22BEF8(iPoint);
     }
 
     oPos.Add(m_vUnkB0);
-    m_pUnkD0->m_vUnk10 = oPos;
-    ((AParticle *)m_pUnkD4->m_pUnkC->m_pSystem)->m_vUnk20 = oPos;
+    m_pRibbonEffect->m_vUnk10 = oPos;
+    ((AParticle *)m_pEffect->m_pUnkC->m_pSystem)->m_vUnk20 = oPos;
 
     TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fUnk40 * 2.5f + m_fUnkDC;
@@ -162,36 +162,36 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             oQuat.RotateVector(oRot);
             oRot *= fScale;
             TVector4 oOut = oRot;
-            if (!(m_pUnkD4->m_pUnkC->m_pUnk4->m_uiFlags & 0x10))
+            if (!(m_pEffect->m_pUnkC->m_pUnk4->m_uiFlags & 0x10))
                 oOut.Add(oPos);
-            AParticle *pParticle = m_pUnkD4->EmitOne();
+            AParticle *pParticle = m_pEffect->EmitOne();
             if (pParticle)
                 SetParticlePosition(pParticle, oOut);
 
             if (i == 5) {
                 if (++iStep > iMax)
                     iStep = iMax;
-                TINT iHit = m_pUnkD0->Unk7F22B5E0(oPos, oRot);
+                TINT iHit = m_pRibbonEffect->Unk7F22B5E0(oPos, oRot);
                 if (iHit > 0)
-                    m_pUnkD0->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * (TFLOAT)iStep / (TFLOAT)iMax);
+                    m_pRibbonEffect->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * (TFLOAT)iStep / (TFLOAT)iMax);
             }
             m_fUnkA0 += fStep;
         }
     }
-    for (TINT i = m_pUnkD0->m_uUnk00 - 1; i >= 0; --i)
-        m_pUnkD0->Unk7F22BEB0(m_pUnkD0->Unk7F22BF48(i), oPos);
+    for (TINT i = m_pRibbonEffect->m_uUnk00 - 1; i >= 0; --i)
+        m_pRibbonEffect->Unk7F22BEB0(m_pRibbonEffect->Unk7F22BF48(i), oPos);
 }
 
 void AProjectileGhostFist::Finish()
 {
     AProjectile::Finish();
-    if (m_pUnkD0) {
-        m_pUnkD0->Unk7F229B44();
-        m_pUnkD0 = TNULL;
+    if (m_pRibbonEffect) {
+        m_pRibbonEffect->Unk7F229B44();
+        m_pRibbonEffect = TNULL;
     }
-    if (m_pUnkD4) {
-        m_pUnkD4->m_pUnkC->m_iEndTrail = 1;
-        m_pUnkD4 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->m_pUnkC->m_iEndTrail = 1;
+        m_pEffect = TNULL;
     }
 }
 

@@ -93,7 +93,7 @@ struct ASoundDef {
     ASoundDef()
         : m_uiFlags(0), m_iGroup(0), m_ui8Priority(0xFF), m_fMinDistance(1.0f), m_oSamples(&g_aPoolAllocators[1], 0, 1)
     {
-        m_oUnk308.Create(12, 0);
+        m_oTrackBits.Create(12, 0);
     }
     // The destructor is the implicit one: GCC calls it (0x7F0422EC) where
     // the manager's destructor loops over the array, instead of inlining it.
@@ -108,7 +108,7 @@ struct ASoundDef {
     ASoundSampleVector m_oSamples;  // 0x1C
     TSoundIntArray m_oUnk30;        // 0x30
     TSoundTrackArray m_oTracks;     // 0x64
-    TBitArray m_oUnk308;            // 0x308: a bit per track
+    TBitArray m_oTrackBits;            // 0x308: a bit per track
     TSoundIntArray m_oUnk314;       // 0x314
 };
 
@@ -296,13 +296,13 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     void Reset();
 
     // 0x0: the node in its group's list of voices
-    TINT m_iUnk8;                 // 0x8, 1 while the voice is in use
+    TINT m_iInUse;                 // 0x8, 1 while the voice is in use
     TINT m_iUnkC;                 // 0xC
     TINT m_iUnk10;                // 0x10
-    TFLOAT m_fUnk14;              // 0x14, the start time
+    TFLOAT m_fStartTime;              // 0x14, the start time
     ASoundDef *m_pSound;          // 0x18
     TFLOAT m_fUnk1C;              // 0x1C
-    TINT m_iUnk20;                // 0x20: a stream's position, kept while paused
+    TINT m_iStreamPosition;                // 0x20: a stream's position, kept while paused
     TUINT8 m_aUnk24[0xC];         // 0x24
     TVector4 m_vPosition;         // 0x30
     TFLOAT m_fVolume;             // 0x40
@@ -571,25 +571,25 @@ public:
     ASoundVoiceArray m_oVoices;         // 0x8DC50
     T2DList<ASoundStream> m_oStreams;    // 0xA8C50, streams waiting to start
     T2Array<ASoundGroup, 16> m_aGroups; // 0xA8C58
-    TSoundIndexList m_oUnkA8E18;        // 0xA8E18, the free run-time sounds (0x293 to 0x2B2)
-    T2ObjectPool<TSoundIndexList::Node, 0x2B3> m_oUnkA8E18Pool; // 0xA8E30, its nodes
-    TINT m_iUnkAAEB0;                   // 0xAAEB0, the voice last handed out
+    TSoundIndexList m_oFreeSounds;        // 0xA8E18, the free run-time sounds (0x293 to 0x2B2)
+    T2ObjectPool<TSoundIndexList::Node, 0x2B3> m_oFreeSoundsPool; // 0xA8E30, its nodes
+    TINT m_iLastVoice;                   // 0xAAEB0, the voice last handed out
     ASoundVoiceBufferList m_oCommandVoices; // 0xAAEB4, by first command's start time
     THPTimer m_oTimer;                  // 0xAAEBC
     TFLOAT m_fTime;                     // 0xAAECC, seconds since the last Reset
     CommandHandlers m_oHandlers;        // 0xAAED0
-    TINT m_iUnkAAF10;                   // 0xAAF10, what SetMuted stores; 1 plays new channels silent
-    TINT m_iUnkAAF14;                   // 0xAAF14 (1; OpenBarnyard's m_bUseMinHardwareChannels)
-    TINT m_iUnkAAF18;                   // 0xAAF18 (32; m_iMinHWChannels)
-    TINT m_iUnkAAF1C;                   // 0xAAF1C (32; m_iNumChannels)
-    TINT m_iUnkAAF20;                   // 0xAAF20 (22050; m_iGlobalFrequency)
+    TINT m_iMuted;                   // 0xAAF10, what SetMuted stores; 1 plays new channels silent
+    TINT m_iUseMinHardwareChannels;                   // 0xAAF14 (1; OpenBarnyard's m_bUseMinHardwareChannels)
+    TINT m_iMinHWChannels;                   // 0xAAF18 (32; m_iMinHWChannels)
+    TINT m_iNumChannels;                   // 0xAAF1C (32; m_iNumChannels)
+    TINT m_iGlobalFrequency;                   // 0xAAF20 (22050; m_iGlobalFrequency)
     TINT m_iMusicMode;                  // 0xAAF24
     TSoundExtra m_oUnkAAF28;            // 0xAAF28
     TGenericListener m_oListener;       // 0xAAF38
     TINT m_iUnkAAF4C;
     TINT m_iUnkAAF50;
     TINT m_iUnkAAF54;
-    void *m_pUnkAAF58;                  // 0xAAF58, the sound buffer
+    void *m_pSoundBuffer;                  // 0xAAF58, the sound buffer
 };
 
 inline void ASoundManager::Update(TFLOAT a_fDeltaTime) { OnUpdate(a_fDeltaTime); }

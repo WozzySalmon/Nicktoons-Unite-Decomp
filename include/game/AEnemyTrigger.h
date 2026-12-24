@@ -76,10 +76,10 @@ public:
 
     TUINT8 m_aUnkD8[8]; // 0xD8
     AEnemyTriggerWaveVector m_oWaves; // 0xE0
-    TBOOL m_bUnkF8; // 0xF8
-    TPString8 m_strUnkFC; // 0xFC
+    TBOOL m_bTriggerOnce; // 0xF8
+    TPString8 m_strStopper; // 0xFC
     TINT m_iUnk100; // 0x100
-    TINT m_iUnk104; // 0x104
+    TINT m_iEnemyWavesCount; // 0x104
     TINT m_iUnk108; // 0x108
     TINT m_iUnk10C; // 0x10C
     TINT m_iUnk110; // 0x110
@@ -87,7 +87,7 @@ public:
     TINT m_iUnk118; // 0x118
     TINT m_iUnk11C; // 0x11C
     T2Array<AEnemyTriggerPair, 20> m_aPairs; // 0x120
-    const char *m_szUnk1C0; // 0x1C0
+    const char *m_szNextWaypoint; // 0x1C0
     TUINT8 m_aUnk1C4[0xC]; // 0x1C4
 };
 

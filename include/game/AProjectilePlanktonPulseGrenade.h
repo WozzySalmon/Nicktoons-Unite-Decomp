@@ -38,11 +38,11 @@ public:
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    TUnk7F177094 *m_pUnk40;     // 0x40: the entity the projectile belongs to
+    TUnk7F177094 *m_pShooter;     // 0x40: the entity the projectile belongs to
     TUnk7F021524 *m_pUnk44;     // 0x44
-    AAnimatableObject *m_pUnk48; // 0x48: the animation whose bone the projectile follows
+    AAnimatableObject *m_pFollowedAnimatable; // 0x48: the animation whose bone the projectile follows
     ANamedAnimation *m_pUnk4C;     // 0x4C
-    TINT m_iUnk50;              // 0x50: the target-tracking flag
+    TINT m_iTracksTarget;              // 0x50: the target-tracking flag
     TINT m_iUnk54;              // 0x54
     TFLOAT m_fUnk58;            // 0x58
     AParticleSystemGeneric *m_pUnk5C;  // 0x5C

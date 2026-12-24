@@ -71,8 +71,8 @@ void AGUIFadingText::SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_f
     m_iFont = a_iFont;
     T2GUITextBox *pText = &m_oText;
     Unk7F2AE9D0(pText, (void *)m_iFont, a_fScale);
-    pText->m_pUnk4C = (void *)a_wszText;
-    pText->m_iUnk5C = 1;
+    pText->m_wszText = (void *)a_wszText;
+    pText->m_iHeightDirty = 1;
 }
 
 void AGUIFadingText::Render()

@@ -43,7 +43,7 @@ public:
     ANamedAnimation *m_pAnim44; // 0x44
     ANamedAnimation *m_pAnim48; // 0x48
     ANamedAnimation *m_pAnim4C; // 0x4C
-    void *m_pUnk50;          // 0x50: the entity that threw it (SetThrower)
+    void *m_pThrower;          // 0x50: the entity that threw it (SetThrower)
     TFLOAT m_fUnk54;         // 0x54
     TUINT8 m_aUnk58[8];      // 0x58
     TVector4 m_vUnk60;       // 0x60
@@ -62,6 +62,6 @@ public:
 
 
 // GCC emits the class's inline functions after the static initialiser.
-inline void AProjectileDoodleBob::SetThrower(void *a_pThrower) { m_pUnk50 = a_pThrower; }
+inline void AProjectileDoodleBob::SetThrower(void *a_pThrower) { m_pThrower = a_pThrower; }
 
 #endif

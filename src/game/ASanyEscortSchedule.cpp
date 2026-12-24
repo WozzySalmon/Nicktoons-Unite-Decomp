@@ -154,7 +154,7 @@ void ASanyEscortSchedule::OnTaskFailed(TINT a_iUnk)
     if (a_iUnk == 4) {
         OnTaskFinished(4, 0);
         StartSchedule(0x78);
-        static_cast<ASandyBehaviourEscort *>(m_pBehaviour)->m_fUnkE8 = 2.0f;
+        static_cast<ASandyBehaviourEscort *>(m_pBehaviour)->m_fCountdown = 2.0f;
     }
     AAISchedule::OnTaskFailed(a_iUnk);
 }

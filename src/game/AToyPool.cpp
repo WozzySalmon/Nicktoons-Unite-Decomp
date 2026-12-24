@@ -132,7 +132,7 @@ AToyPool::AToyPool()
         m_apProps[i]->m_iCollisionFlags = 0;
         m_aiFlags[i] = 1;
     }
-    m_iUnk58 = ARandom::ms_pSingleton->m_oRandom.GetInt(9);
+    m_iLastToy = ARandom::ms_pSingleton->m_oRandom.GetInt(9);
 }
 
 // Stand-in for a function the linker removed: its only trace is the -1.0f
@@ -145,14 +145,14 @@ AToyPool::~AToyPool()
 
 APropBreakable *AToyPool::TakeToy()
 {
-    if (m_iUnk58 > 8)
-        m_iUnk58 = 0;
+    if (m_iLastToy > 8)
+        m_iLastToy = 0;
     else
-        ++m_iUnk58;
-    TINT i = m_iUnk58;
+        ++m_iLastToy;
+    TINT i = m_iLastToy;
     if (m_aiFlags[i] == 1) {
         m_aiFlags[i] = 0;
-        return m_apProps[m_iUnk58];
+        return m_apProps[m_iLastToy];
     }
     return TNULL;
 }

@@ -36,8 +36,8 @@ APropTutorial::APropTutorial()
       m_oUnk1F0(0.1f, 0.016f, 30.0f)
 {
     m_fUnk220 = 0.0f;
-    m_pUnk224 = 0;
-    m_pUnk228 = 0;
+    m_pMarkedEntity = 0;
+    m_pFollowParticle = 0;
 
     m_pAnimD0->GetModelRef()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
 
@@ -59,9 +59,9 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
         ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
         if (a_bOn != 0) {
-            m_pUnk228 = AFollowerEffectManager::ms_pSingleton->AddFollower(this, 1.75f);
-            if (m_pUnk228)
-                m_pUnk228->SetAlpha(0.15f);
+            m_pFollowParticle = AFollowerEffectManager::ms_pSingleton->AddFollower(this, 1.75f);
+            if (m_pFollowParticle)
+                m_pFollowParticle->SetAlpha(0.15f);
 
             if (!ms_pUnk80195BB8) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
@@ -81,7 +81,7 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
             }
         } else {
             AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
-            m_pUnk228 = (AEntityFollowParticle *)a_bOn;
+            m_pFollowParticle = (AEntityFollowParticle *)a_bOn;
 
             if (ms_pUnk80195BB8) {
                 AGroundParticle *pObj = &m_oUnk180;
@@ -118,12 +118,12 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
         SetMatrix(m);
 
         m_oUnk180.UpdateAt(m_vTranslation, a_fDeltaTime);
-        if (m_pUnk228)
-            m_pUnk228->SetSize(pGlow->m_fValue + 1.75f);
+        if (m_pFollowParticle)
+            m_pFollowParticle->SetSize(pGlow->m_fValue + 1.75f);
     }
 
-    if (m_pUnk224 && TVector4::DistanceSq(m_pUnk224->m_vTranslation, m_vTranslation) >= 25.0f) {
-        m_pUnk224 = TNULL;
+    if (m_pMarkedEntity && TVector4::DistanceSq(m_pMarkedEntity->m_vTranslation, m_vTranslation) >= 25.0f) {
+        m_pMarkedEntity = TNULL;
         AWorldStateView::ms_pSingleton->HideMessage();
         m_fUnk220 = 0.0f;
     }
@@ -154,12 +154,12 @@ void APropTutorial::UpdateGlow()
 
     if (fMinDistSq < 25.0f) {
         TFLOAT fGlow = 1.0f - fMinDistSq * 0.04f;
-        if (m_pUnk228)
-            m_pUnk228->SetAlpha(fGlow * 0.15f);
+        if (m_pFollowParticle)
+            m_pFollowParticle->SetAlpha(fGlow * 0.15f);
         m_pAnimD0->GetModelRef()->SetOpacity(fGlow * 0.8f + 0.2f);
     } else {
-        if (m_pUnk228)
-            m_pUnk228->SetAlpha(0.0f);
+        if (m_pFollowParticle)
+            m_pFollowParticle->SetAlpha(0.0f);
         m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
     }
 }
@@ -182,7 +182,7 @@ void APropTutorial::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         TClass *pClass = pObject->GetClass();
         if (pClass->IsA(pEntityClass)) {
             ShowHint();
-            m_pUnk224 = AsWorldEntity(*pObject);
+            m_pMarkedEntity = AsWorldEntity(*pObject);
         }
     }
 }
@@ -190,7 +190,7 @@ void APropTutorial::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APropTutorial::ShowHint()
 {
     AWorldStateView::ms_pSingleton->ShowMessage(
-        T2Locale::ms_pSingleton->GetString(m_iUnk174),
+        T2Locale::ms_pSingleton->GetString(m_iText),
         AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime, 0);
 
     ASoundManagerView::ms_pSingleton->PlayCue(5);
@@ -203,7 +203,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
 
     const char *szLocale;
     a_pProperties->GetString(szLocale, "Locale");
-    m_iUnk174 = ALocaleEnumMap::ms_pSingleton->FindName(szLocale);
+    m_iText = ALocaleEnumMap::ms_pSingleton->FindName(szLocale);
 
     m_pCollision->m_iFlags = 0;
 

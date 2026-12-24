@@ -56,24 +56,24 @@ public:
     // Its strings are the ones GetLevelByName's table points to.
     static const TCHAR *UnkStripped(TINT a_iLevel) TSTRIPPED;
 
-    TFLOAT m_fUnk110;                  // 0x110
-    TFLOAT m_fUnk114;                  // 0x114: current water height
-    TFLOAT m_fUnk118;                  // 0x118: level of the current state
-    TINT m_iUnk11C;                    // 0x11C: enabled
-    TINT m_iUnk120;                    // 0x120: water level
-    TINT m_iUnk124;                    // 0x124: 0 falling, 1 rising, 2 stopped
-    TFLOAT m_fUnk128;                  // 0x128: UV scroll speed
+    TFLOAT m_fChangeDelayLeft;                  // 0x110
+    TFLOAT m_fHeight;                  // 0x114: current water height
+    TFLOAT m_fTargetHeight;                  // 0x118: level of the current state
+    TINT m_iHasWater;                    // 0x11C: enabled
+    TINT m_iLevel;                    // 0x120: water level
+    TINT m_iWaterState;                    // 0x124: 0 falling, 1 rising, 2 stopped
+    TFLOAT m_fWaterDepth;                  // 0x128: UV scroll speed
     TUINT8 m_aUnk12C[4];               // 0x12C
-    TVector4 m_vUnk130;                // 0x130: the full position
-    TINT m_iUnk140;                    // 0x140: hit counter
-    TFLOAT m_fUnk144;                  // 0x144: hit counter's limit
-    TINT m_iUnk148;                    // 0x148: InfiniteWater
-    TFLOAT m_fUnk14C;                  // 0x14C: water height
-    TFLOAT m_fUnk150;                  // 0x150: full height
-    TINT m_iUnk154;                    // 0x154: hit counter's period
-    TFLOAT m_fUnk158;                  // 0x158: rise/fall speed per level
-    TINT m_iUnk15C;                    // 0x15C: toggle
-    TINT m_iUnk160;                    // 0x160: frozen
+    TVector4 m_vFullPosition;                // 0x130: the full position
+    TINT m_iHits;                    // 0x140: hit counter
+    TFLOAT m_fRiseCooldown;                  // 0x144: hit counter's limit
+    TINT m_iInfiniteWater;                    // 0x148: InfiniteWater
+    TFLOAT m_fChangeDelay;                  // 0x14C: water height
+    TFLOAT m_fRiseDelay;                  // 0x150: full height
+    TINT m_iHitsToRise;                    // 0x154: hit counter's period
+    TFLOAT m_fLevelSpeed;                  // 0x158: rise/fall speed per level
+    TINT m_iToggle;                    // 0x15C: toggle
+    TINT m_iFrozen;                    // 0x160: frozen
     ALinearPair m_oUnk164;             // 0x164
     TRef<AModelInstance> m_aRef178[3];  // 0x178
     ALinearPair m_aUnk184[3];          // 0x184

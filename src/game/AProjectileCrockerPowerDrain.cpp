@@ -43,8 +43,8 @@ void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetMo
 TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 
 AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
-    : AProjectile(0x1D), m_iState(0), m_pOwner(TNULL), m_pHitPlayer(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL),
-      m_pUnk54(TNULL), m_iStarBone(-1), m_fTime(0.0f),
+    : AProjectile(0x1D), m_iState(0), m_pOwner(TNULL), m_pHitPlayer(TNULL), m_pHitEffect(TNULL), m_pTrail(TNULL),
+      m_pGlow(TNULL), m_iStarBone(-1), m_fTime(0.0f),
       m_oBurst(lbl_80196EDC, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04,
                AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
 {
@@ -63,20 +63,20 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
-    m_vUnk130 = m_vUnk20;
+    m_vSteerDirection = m_vUnk20;
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pUnk50 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
-    m_pUnk4C = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk4C) {
-        m_pUnk54 = m_pUnk4C->GetEmitter(lbl_80196F94)->EmitOne();
-        if (m_pUnk54) {
-            m_pUnk54->m_fUnk5C = 0.0f;
-            m_pUnk54->m_vUnk10 = m_vUnk10;
+    m_pTrail = AParticleManager::ms_pSingleton->StartEffect(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
+    m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    if (m_pHitEffect) {
+        m_pGlow = m_pHitEffect->GetEmitter(lbl_80196F94)->EmitOne();
+        if (m_pGlow) {
+            m_pGlow->m_fUnk5C = 0.0f;
+            m_pGlow->m_vUnk10 = m_vUnk10;
         }
     } else {
-        m_pUnk54 = TNULL;
+        m_pGlow = TNULL;
     }
 
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
@@ -116,11 +116,11 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
         m_oModel->SetVisible(1);
         TMatrix44 oStar = TMatrix44::IDENTITY;
         m_oModel->GetBoneMatrix(m_iStarBone, oStar);
-        if (m_pUnk50)
-            m_pUnk50->m_vPosition = oStar.GetTranslation();
-        if (m_pUnk54) {
-            m_pUnk54->m_vUnk10 = oStar.GetTranslation();
-            m_pUnk54->m_fUnk5C = Unk7F312390(m_fTime * lbl_801984D0 * 5.0f) * 0.15f + 0.85f;
+        if (m_pTrail)
+            m_pTrail->m_vPosition = oStar.GetTranslation();
+        if (m_pGlow) {
+            m_pGlow->m_vUnk10 = oStar.GetTranslation();
+            m_pGlow->m_fUnk5C = Unk7F312390(m_fTime * lbl_801984D0 * 5.0f) * 0.15f + 0.85f;
         }
 
         TVector4 oPrevious(m_vUnk10);
@@ -161,9 +161,9 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
                 m_aRings[i]->SetVisible(1);
             }
 
-            m_pUnk4C = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
-            if (m_pUnk4C) {
-                AParticleEmitter *pEmitter = m_pUnk4C->GetEmitter(lbl_80196EE0);
+            m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
+            if (m_pHitEffect) {
+                AParticleEmitter *pEmitter = m_pHitEffect->GetEmitter(lbl_80196EE0);
                 m_oHitMatrix = TMatrix44::IDENTITY;
                 m_oHitMatrix.RotateX(lbl_801984C8 * 0.5f);
                 m_oHitMatrix.SetTranslation(oPosition);
@@ -241,18 +241,18 @@ void AProjectileCrockerPowerDrain::OnLifeTimeEnd()
 
 void AProjectileCrockerPowerDrain::StopEffects()
 {
-    if (m_pUnk50) {
-        m_pUnk50->StopEmitting(0, 1);
-        m_pUnk50 = TNULL;
+    if (m_pTrail) {
+        m_pTrail->StopEmitting(0, 1);
+        m_pTrail = TNULL;
     }
-    if (m_pUnk54) {
-        m_pUnk54->Reset();
-        m_pUnk54->m_pMatrix = TNULL;
-        m_pUnk54 = TNULL;
+    if (m_pGlow) {
+        m_pGlow->Reset();
+        m_pGlow->m_pMatrix = TNULL;
+        m_pGlow = TNULL;
     }
-    if (m_pUnk4C) {
-        m_pUnk4C->Kill();
-        m_pUnk4C = TNULL;
+    if (m_pHitEffect) {
+        m_pHitEffect->Kill();
+        m_pHitEffect = TNULL;
     }
 }
 
@@ -293,27 +293,27 @@ void AProjectileCrockerPowerDrain::SteerVelocity(TFLOAT a_fDeltaTime)
     TVector4 &rUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     TVector4 &rForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
 
-    TFLOAT fRight = rRight.DotProduct3(m_vUnk130);
+    TFLOAT fRight = rRight.DotProduct3(m_vSteerDirection);
     TFLOAT fSign = TMath::Sign(fRight);
     TFLOAT fSpeed = fSign * 4.0f;
     fRight -= m_fTime * fSpeed;
     if (fRight * fSign < 0.0f)
         fRight = 0.0f;
 
-    TFLOAT fUp = rUp.DotProduct3(m_vUnk130);
+    TFLOAT fUp = rUp.DotProduct3(m_vSteerDirection);
     fSign = TMath::Sign(fUp);
     fSpeed = fSign * 4.0f;
     fUp -= m_fTime * fSpeed;
     if (fUp * fSign < 0.0f)
         fUp = 0.0f;
 
-    TFLOAT fForward = rForward.DotProduct3(m_vUnk130);
+    TFLOAT fForward = rForward.DotProduct3(m_vSteerDirection);
     TFLOAT fT = m_fTime + 0.3f;
     fForward += TMath::Abs(fT * fT * fT) * 10.0f;
     if (fForward > 20.0f)
         fForward = 20.0f;
-    if (fForward > 3.0f && m_pUnk50)
-        m_pUnk50->Start();
+    if (fForward > 3.0f && m_pTrail)
+        m_pTrail->Start();
 
     m_vUnk20 = rForward * fForward + rRight * fRight + rUp * fUp;
 }
@@ -321,7 +321,7 @@ void AProjectileCrockerPowerDrain::SteerVelocity(TFLOAT a_fDeltaTime)
 void AProjectileCrockerPowerDrain::SetVelocity(const TVector4 &a_rVelocity)
 {
     m_vUnk20 = a_rVelocity;
-    m_vUnk130 = a_rVelocity;
+    m_vSteerDirection = a_rVelocity;
 }
 
 TFLOAT AProjectileCrockerPowerDrain::UnkStripped()

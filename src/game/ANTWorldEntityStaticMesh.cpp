@@ -105,7 +105,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     else
         SetUnkCC(2);
 
-    if (m_oUnkD0.m_iUnk24 != 0) {
+    if (m_oUnkD0.m_iVisibility != 0) {
         if (!bVisible)
             OnVisibilityChanged(0);
     } else if (bVisible) {
@@ -113,7 +113,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
 
     SetUnkB8(0x10, bVisible);
-    m_oUnkD0.m_iUnk24 = bVisible;
+    m_oUnkD0.m_iVisibility = bVisible;
 
     if (IsVisible()) {
         if (m_ucEntityBits & 0x10)
@@ -134,5 +134,5 @@ void ANTWorldEntityStaticMesh::PreRenderUpdate()
     ANTWorldEntity::PreRenderUpdate();
     AStaticMesh *pMesh = &m_oUnkD0;
     if (pMesh->Unk2C())
-        pMesh->m_pUnk2C->UpdateBillboard();
+        pMesh->m_pModelInstance->UpdateBillboard();
 }

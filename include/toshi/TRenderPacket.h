@@ -25,22 +25,22 @@ public:
     TRenderPacket *GetNextPacket() const { return m_pNextPacket; }
     TMesh *GetMesh() const { return m_pMesh; }
 
-    void SetAmbientColour(const TVector3 &a_rcColour) { m_oUnk58 = a_rcColour; }
-    void SetLightColour(const TVector3 &a_rcColour) { m_oUnk64 = a_rcColour; }
-    void SetLightDirection(const TVector3 &a_rcDirection) { m_oUnk70 = a_rcDirection; }
-    void SetAlpha(TFLOAT a_fAlpha) { m_auiUnk7C = (TUINT8)(a_fAlpha * 255.0f); }
+    void SetAmbientColour(const TVector3 &a_rcColour) { m_oAmbientColour = a_rcColour; }
+    void SetLightColour(const TVector3 &a_rcColour) { m_oLightColour = a_rcColour; }
+    void SetLightDirection(const TVector3 &a_rcDirection) { m_oLightDirection = a_rcDirection; }
+    void SetAlpha(TFLOAT a_fAlpha) { m_ucAlpha = (TUINT8)(a_fAlpha * 255.0f); }
 
     TRenderPacket *m_pNextPacket; // 0x0
     TUINT8 m_aUnk04[0x4]; // 0x4
     TMesh *m_pMesh;       // 0x8
     TUINT8 m_aUnk0C[0x4]; // 0xC..0xF
     TMatrix44 m_oModelViewMatrix; // 0x10
-    TUINT32 m_uiUnk50;    // 0x50: the context's skeleton instance (world and skin meshes)
+    TUINT32 m_uiSkeletonInstance;    // 0x50: the context's skeleton instance (world and skin meshes)
     TMaterial *m_pUnk54;  // 0x54
-    TVector3 m_oUnk58;     // 0x58: ambient/skin colour
-    TVector3 m_oUnk64;    // 0x64: the renderer's light colour, first row
-    TVector3 m_oUnk70;    // 0x70: the light direction's first row (effects meshes)
-    TUINT8 m_auiUnk7C;    // 0x7C: a single alpha byte (stb/lbz in both users)
+    TVector3 m_oAmbientColour;     // 0x58: ambient/skin colour
+    TVector3 m_oLightColour;    // 0x64: the renderer's light colour, first row
+    TVector3 m_oLightDirection;    // 0x70: the light direction's first row (effects meshes)
+    TUINT8 m_ucAlpha;    // 0x7C: a single alpha byte (stb/lbz in both users)
 };
 
 #endif

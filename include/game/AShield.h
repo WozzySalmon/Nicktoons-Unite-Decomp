@@ -42,7 +42,7 @@ public:
     virtual void SetPhase(TINT a_iUnk); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
     virtual TBOOL GetPhase(); // slot 85
-    // Returns m_iUnk15C (fn_7F1ED4DC).
+    // Returns m_iShieldUp (fn_7F1ED4DC).
     virtual TBOOL IsUp(); // slot 86
 
     // Looks for one of the three effects at 0x150, by a word at its 0x14 or
@@ -56,12 +56,12 @@ public:
     void UpdateHumSound();
     void FollowOwner();
 
-    AShieldEffect *m_apUnk150[3]; // 0x150, 0x154, 0x158
-    TINT m_iUnk15C;              // 0x15C: 1 while a shield is up
-    ANTWorldEntity *m_pUnk160;  // 0x160: translation copied for slot 14
+    AShieldEffect *m_apEffects[3]; // 0x150, 0x154, 0x158
+    TINT m_iShieldUp;              // 0x15C: 1 while a shield is up
+    ANTWorldEntity *m_pProtected;  // 0x160: translation copied for slot 14
     TINT m_iUnk164;              // 0x164
     TRef<AModelInstance> m_pModel168; // 0x168: the glow effect's model
-    TINT m_iUnk16C;              // 0x16C: its sound handle
+    TINT m_iSound;              // 0x16C: its sound handle
     TINT m_iUnk170;              // 0x170: AShieldDoomsday sets it to 0xA0
     TFLOAT m_fUnk174;            // 0x174: set by the base constructor
     TUINT8 m_aUnk178[0x4];       // 0x178..0x17B
@@ -73,6 +73,6 @@ public:
 // come last in AShield's unit.
 inline void AShield::SetPhase(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
 inline TINT AShield::GetPhase() { return m_iUnk164; }
-inline TBOOL AShield::IsUp() { return m_iUnk15C; }
+inline TBOOL AShield::IsUp() { return m_iShieldUp; }
 
 #endif

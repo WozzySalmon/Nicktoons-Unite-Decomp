@@ -30,8 +30,8 @@ extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 
 AWeatherManager::AWeatherManager()
 {
-    m_iUnk84 = 0;
-    m_iUnk88 = -1;
+    m_iActive = 0;
+    m_iCurrentType = -1;
     m_fUnk04 = 0.0f;
     m_fUnk08 = 0.0f;
     for (TINT i = 0; i < 15; i++) {
@@ -54,20 +54,20 @@ AWeatherManager::~AWeatherManager()
 void AWeatherManager::SetWeather(TINT a_iType)
 {
     TINT iFirst = 4;
-    m_iUnk88 = a_iType;
+    m_iCurrentType = a_iType;
     m_fUnk08 = m_fUnk04 = 0.0f;
     if (a_iType <= 7) {
         if (a_iType >= iFirst) {
-            m_iUnk84 = 1;
+            m_iActive = 1;
             return;
         }
     }
-    m_iUnk84 = 0;
+    m_iActive = 0;
 }
 
 void AWeatherManager::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk84) {
+    if (m_iActive) {
         for (TINT i = 0; i < 15; i++) {
             AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
             if (pEmitter) {
@@ -177,7 +177,7 @@ void AWeatherManager::SpawnAt(const TVector4 &a_rPosition)
     }
     if (pPair) {
         AParticleSystemGeneric *pEffect;
-        switch (m_iUnk88) {
+        switch (m_iCurrentType) {
         case 4:
         case 5:
         case 6:

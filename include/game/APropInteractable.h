@@ -102,10 +102,10 @@ public:
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
     virtual void Unk92(TUnk7F16810C a_eUnk); // slot 92, inline
-    virtual APropHitListener *GetHitListener(); // slot 93, inline: m_iUnk2D8
-    virtual TBOOL SetHitListener(TINT a_iUnk); // slot 94: sets m_iUnk2D8 if it's 0
+    virtual APropHitListener *GetHitListener(); // slot 93, inline: m_iHitListener
+    virtual TBOOL SetHitListener(TINT a_iUnk); // slot 94: sets m_iHitListener if it's 0
     virtual void Unk95(TUnk7F16810C a_eUnk); // slot 95, inline
-    // Tells the entities in the splash radius (m_fUnk1B8) that it hit them.
+    // Tells the entities in the splash radius (m_fSplashDamageRadius) that it hit them.
     virtual void ApplySplashDamage(); // slot 96
     virtual TINT GetSplashDamage(); // slot 97, inline
 
@@ -114,7 +114,7 @@ public:
     void UpdateRandomAnimation(TFLOAT a_fDeltaTime);
     TBOOL IsHitBy(TObject *a_pObject);
     TBOOL IsInClassList(TObject *a_pObject, TClassVector *a_pList);
-    // Throws m_iUnk244 pickups of kind m_iUnk246 towards the player a_pUnk
+    // Throws m_iNoOfPickups pickups of kind m_iPickupType towards the player a_pUnk
     // stands for.
     void ThrowPickups(TINT a_iUnk);
     // Plays the named animation (when the name isn't empty) and keeps its
@@ -131,7 +131,7 @@ public:
     void FinishBreaking();
     void StartBreakEffects();
     void ThrowDebris();
-    // Sets m_iUnk348 to the index of a material name ("default", "barrel",
+    // Sets m_iPropMaterial to the index of a material name ("default", "barrel",
     // "wood", ...).
     void SetMaterialByName(const TCHAR *a_szName);
     TFLOAT PlayBreakAnimation();
@@ -142,81 +142,81 @@ public:
     // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
     TBOOL IsInsideBoxAt(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent);
     TVector4 m_vUnk170; // 0x170
-    TFLOAT m_fUnk180; // 0x180, "ObjectWeight"
+    TFLOAT m_fObjectWeight; // 0x180, "ObjectWeight"
     ANTWorldEntity *m_pUnk184; // 0x184
     TUINT8 m_aUnk188[8]; // 0x188..0x18F
     TVector4 m_vUnk190; // 0x190
-    TINT m_iUnk1A0; // 0x1A0: state machine
-    TFLOAT m_fUnk1A4; // 0x1A4, "Respawn"
-    TFLOAT m_fUnk1A8; // 0x1A8
+    TINT m_iPropState; // 0x1A0: state machine
+    TFLOAT m_fRespawn; // 0x1A4, "Respawn"
+    TFLOAT m_fRespawnTime; // 0x1A8
     TFLOAT m_fUnk1AC; // 0x1AC
     TFLOAT m_fUnk1B0; // 0x1B0
-    TINT16 m_iUnk1B4; // 0x1B4, "HitPoints"
-    TINT16 m_iUnk1B6; // 0x1B6
-    TFLOAT m_fUnk1B8; // 0x1B8, "SplashDamageRadius"
-    TINT16 m_iUnk1BC; // 0x1BC, "SplashDamage"
+    TINT16 m_iHitPoints; // 0x1B4, "HitPoints"
+    TINT16 m_iHitPointsLeft; // 0x1B6
+    TFLOAT m_fSplashDamageRadius; // 0x1B8, "SplashDamageRadius"
+    TINT16 m_iSplashDamage; // 0x1BC, "SplashDamage"
     TUINT8 m_aUnk1BE[2]; // 0x1BE..0x1BF
     TFLOAT m_fUnk1C0; // 0x1C0
     TUINT8 m_aUnk1C4[4]; // 0x1C4..0x1C7
-    TFLOAT m_fUnk1C8; // 0x1C8, "DestructionDelay"
+    TFLOAT m_fDestructionDelay; // 0x1C8, "DestructionDelay"
     TFLOAT m_fUnk1CC; // 0x1CC
     TUnk7F161D0 m_oFlags1D0; // 0x1D0: flags
     TINT m_iType1D4; // 0x1D4
-    TPString8 m_strUnk1D8; // 0x1D8: an animation name
-    TPString8 m_strUnk1DC; // 0x1DC
-    TPString8 m_strUnk1E0; // 0x1E0: the animation played on touch
-    TPString8 m_strUnk1E4; // 0x1E4: the animation played on slot 43
-    TPString8 m_strUnk1E8; // 0x1E8
+    TPString8 m_strAnimationOnDestroy; // 0x1D8: an animation name
+    TPString8 m_strAnimationOnInteract; // 0x1DC
+    TPString8 m_strAnimationOnTouch; // 0x1E0: the animation played on touch
+    TPString8 m_strAnimationOnTrigger; // 0x1E4: the animation played on slot 43
+    TPString8 m_strAnimationOnAttack; // 0x1E8
     TFLOAT m_fUnk1EC; // 0x1EC
-    TFLOAT m_fUnk1F0; // 0x1F0: shrink timer
+    TFLOAT m_fShrinkTime; // 0x1F0: shrink timer
     TRef<AModelInstance> m_pFilter1F4; // 0x1F4
     ACollisionObject *m_pFilter1F8; // 0x1F8
-    ACollisionObject *m_pUnk1FC; // 0x1FC: the collision object to put back at 0x20
-    TINT m_iUnk200; // 0x200: shrink state
+    ACollisionObject *m_pFullSizeCollision; // 0x1FC: the collision object to put back at 0x20
+    TINT m_iShrinkState; // 0x200: shrink state
     TUINT8 m_aUnk204[0xC]; // 0x204..0x20F
-    TVector4 m_vUnk210; // 0x210: shrink scale
+    TVector4 m_vShrinkScale; // 0x210: shrink scale
     TFLOAT m_fUnk220; // 0x220
     TFLOAT m_fUnk224; // 0x224
     TUINT8 m_aUnk228[8]; // 0x228..0x22F
     TVector4 m_vUnk230; // 0x230
     TFLOAT m_fUnk240; // 0x240
-    TINT16 m_iUnk244; // 0x244, "NoOfPickups"
-    TINT16 m_iUnk246; // 0x246, "PickupType"
+    TINT16 m_iNoOfPickups; // 0x244, "NoOfPickups"
+    TINT16 m_iPickupType; // 0x246, "PickupType"
     TINT m_iUnk248; // 0x248
     TPString8 m_strPickupTarget24C; // 0x24C, "PickupTarget"
-    ANTWorldEntity *m_pUnk250; // 0x250: the entity named by "PickupTarget"
+    ANTWorldEntity *m_pPickupTarget; // 0x250: the entity named by "PickupTarget"
     TClassVector m_oClasses254; // 0x254, "CanTriggerOnTouch"
     TClassVector m_oClasses26C; // 0x26C, "CanTriggerOnSpecialAttack"
     TClassVector m_oClasses284; // 0x284, "CanDamageOnAttack"
     TClassVector m_oClasses29C; // 0x29C, "CanAnimateOnAttack"
-    TINT m_iUnk2B4; // 0x2B4, "CauseDamageOnTouch"
+    TINT m_iCauseDamageOnTouch; // 0x2B4, "CauseDamageOnTouch"
     TFLOAT m_fUnk2B8; // 0x2B8
-    TINT16 m_iUnk2BC; // 0x2BC: number of random animations
+    TINT16 m_iNumRandomAnimations; // 0x2BC: number of random animations
     TUINT8 m_aUnk2BE[2]; // 0x2BE..0x2BF
     TString8 m_strUnk2C0; // 0x2C0
-    TFLOAT m_fUnk2CC; // 0x2CC, "MaxRandomAnimTime"
-    TFLOAT m_fUnk2D0; // 0x2D0, "MinRandomAnimTime"
-    TFLOAT m_fUnk2D4; // 0x2D4, "InitialDelayRandomAnim"
+    TFLOAT m_fMaxRandomAnimTime; // 0x2CC, "MaxRandomAnimTime"
+    TFLOAT m_fMinRandomAnimTime; // 0x2D0, "MinRandomAnimTime"
+    TFLOAT m_fInitialDelayRandomAnim; // 0x2D4, "InitialDelayRandomAnim"
     // 0x2D8: a APropHitListener told about slot-33 events (its slot 179). An
     // integer, not a pointer: with a pointer member the constructor's code
     // differs (the flag stores lose their base register).
-    TINT m_iUnk2D8;
+    TINT m_iHitListener;
     T2Array<TPString8, 5> m_aAnimations2DC; // 0x2DC..0x2EF, "RandomAnimations"
     ANamedAnimation *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
     ANamedAnimation *m_pAnimation304; // 0x304
-    TFLOAT m_fUnk308; // 0x308: ghost alpha timer
-    ANTWorldEntity *m_pUnk30C; // 0x30C: an entity the prop is moving to (cleared on arrival)
+    TFLOAT m_fGhostAlphaTime; // 0x308: ghost alpha timer
+    ANTWorldEntity *m_pMovingTo; // 0x30C: an entity the prop is moving to (cleared on arrival)
     TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (PostCreate)
     TQuaternion m_qUnk320; // 0x320: the same, read first
     TFLOAT m_fUnk330; // 0x330
     TFLOAT m_fUnk334; // 0x334
-    TPString8 m_strUnk338; // 0x338
+    TPString8 m_strAnimationOnFrozen; // 0x338
     ANamedAnimation *m_pAnimation33C; // 0x33C
-    TINT m_iUnk340; // 0x340, "AnimationOnTouch"
-    TINT m_iUnk344; // 0x344, "AnimationOnTrigger"
-    TINT m_iUnk348; // 0x348: the material (SetMaterialByName); picks the explosion effect
+    TINT m_iCallback; // 0x340, "AnimationOnTouch"
+    TINT m_iCallbackArg; // 0x344, "AnimationOnTrigger"
+    TINT m_iPropMaterial; // 0x348: the material (SetMaterialByName); picks the explosion effect
     TINT m_aiBones34C[4]; // 0x34C..0x35B: the explosion bone indices (-1: the prop's position)
-    TINT m_iUnk35C; // 0x35C: the number of explosions
+    TINT m_iNumExplosions; // 0x35C: the number of explosions
     TINT m_iUnk360; // 0x360
     TUINT8 m_aUnk364[0xC]; // 0x364..0x36F
 };

@@ -8,10 +8,10 @@
 
 // A name and a colour: the 8 bytes of a table entry.
 struct TUnk80195D08Info {
-    TUnk80195D08Info() : m_pUnk0(TNULL), m_uiUnk4(0) {}
+    TUnk80195D08Info() : m_szName(TNULL), m_uiColour(0) {}
 
-    const char *m_pUnk0; // 0x0: the name
-    TUINT m_uiUnk4;      // 0x4: the colour (0xRRGGBBAA)
+    const char *m_szName; // 0x0: the name
+    TUINT m_uiColour;      // 0x4: the colour (0xRRGGBBAA)
 };
 
 // An entry of the table (0xC bytes), sorted by its number.
@@ -73,7 +73,7 @@ public:
     typedef TUnk80195D08Table::Iterator Iterator;
 
     TUnk80195D08Table m_oUnk4; // 0x4
-    TINT m_iUnk14;                     // 0x14: the current item, 11 for none
+    TINT m_iCurrentItem;                     // 0x14: the current item, 11 for none
 };
 
 #endif

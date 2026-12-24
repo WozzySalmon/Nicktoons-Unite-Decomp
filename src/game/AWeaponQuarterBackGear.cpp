@@ -24,50 +24,50 @@ TDEFINE_CLASS(AWeaponQuarterBackGear, AWeapon, 0x10000, 4);
 
 AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     : m_fUnk10(0.0f), m_bUnk14(TFALSE), m_fUnk18(0.0f), m_bUnk1C(TFALSE),
-      m_fUnk20(0.0f), m_fUnk28(0.0f), m_pUnk30(TNULL), m_fUnk44(0.0f)
+      m_fUnk20(0.0f), m_fUnk28(0.0f), m_pHelmet(TNULL), m_fUnk44(0.0f)
 {
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("Jimmy_Helm", 0);
-        m_pUnk30 = pManager->CreateInstance(oName);
+        m_pHelmet = pManager->CreateInstance(oName);
     }
-    m_pUnk30->SetVisible(0);
-    m_pUnk30->Unk7F05D0AC();
+    m_pHelmet->SetVisible(0);
+    m_pHelmet->Unk7F05D0AC();
 
     pManager = lbl_801958A0;
     {
         TString8 oName("Jimmy_Pads", 0);
-        m_pUnk04 = pManager->CreateInstance(oName);
+        m_pWeaponModel = pManager->CreateInstance(oName);
     }
-    m_pUnk04->SetVisible(0);
-    m_pUnk04->Unk7F05D0AC();
+    m_pWeaponModel->SetVisible(0);
+    m_pWeaponModel->Unk7F05D0AC();
 }
 
 AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 {
-    AModelInstance *pModel = m_pUnk04;
-    m_pUnk04 = TNULL;
+    AModelInstance *pModel = m_pWeaponModel;
+    m_pWeaponModel = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
-    pModel = m_pUnk30;
-    m_pUnk30 = TNULL;
+    pModel = m_pHelmet;
+    m_pHelmet = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
 }
 
 void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
 {
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
-    m_iUnk38 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine1", 0));
-    m_iUnk34 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", 0));
-    m_fUnk2C = pEntity->m_fMoveSpeed;
+    m_iSpineBone = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine1", 0));
+    m_iHeadBone = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", 0));
+    m_fSavedSpeed = pEntity->m_fMoveSpeed;
     m_pEntity = a_pEntity;
 }
 
 void AWeaponQuarterBackGear::SetVisible(TBOOL a_bUnk)
 {
-    if (RefDiffers(0, &m_pUnk04))
-        m_pUnk04->SetVisible(a_bUnk);
-    if (RefDiffers(0, &m_pUnk30))
-        m_pUnk30->SetVisible(a_bUnk);
+    if (RefDiffers(0, &m_pWeaponModel))
+        m_pWeaponModel->SetVisible(a_bUnk);
+    if (RefDiffers(0, &m_pHelmet))
+        m_pHelmet->SetVisible(a_bUnk);
 }
 
 void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
@@ -179,7 +179,7 @@ void AWeaponQuarterBackGear::StopRun()
 {
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->StopImmediate();
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pUnk30->m_fUnk04);
-    ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = m_fUnk2C;
+    ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = m_fSavedSpeed;
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetFaceVelocity(1);
     m_bUnk14 = TFALSE;
     m_bUnk1C = TFALSE;
@@ -258,25 +258,25 @@ void AWeaponQuarterBackGear::UpdateHelmet()
 
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-        ref->GetBoneLocalMatrix(m_iUnk34, mBone);
+        ref->GetBoneLocalMatrix(m_iHeadBone, mBone);
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
         ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
-    m_pUnk30->SetMatrix(mOut);
+    m_pHelmet->SetMatrix(mOut);
 
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-        ref->GetBoneLocalMatrix(m_iUnk38, mBone);
+        ref->GetBoneLocalMatrix(m_iSpineBone, mBone);
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
         ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
-    m_pUnk04->SetMatrix(mOut);
+    m_pWeaponModel->SetMatrix(mOut);
 }
 
 void AWeaponQuarterBackGear::UpdateDashDust(TFLOAT a_fDeltaTime)

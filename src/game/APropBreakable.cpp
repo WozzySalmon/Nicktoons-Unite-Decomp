@@ -39,18 +39,18 @@ APropBreakable::APropBreakable()
       m_fUnk250(4.0f),
       m_fUnk254(7.0f),
       m_str258(),
-      m_iUnk264(1),
+      m_iHitPoints(1),
       m_pUnk26C(TNULL),
       m_oVec270(&lbl_80197624, 4, 4),
       m_pUnk288(TNULL),
       m_iUnk28C(0),
       m_iUnk290(0),
-      m_bUnk294(TTRUE)
+      m_bPickupable(TTRUE)
 {
     m_iUnk298 = 0x11D;
     m_ucEntityBits |= 0x80;
     m_iUnk25C = 0xC;
-    m_iUnk268 = m_iUnk264;
+    m_iUnk268 = m_iHitPoints;
 }
 
 APropBreakable::~APropBreakable()
@@ -72,9 +72,9 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(oString, "DebrisType");
     m_iUnk25C = GetMaterialKind(oString.GetString8().m_pBuffer);
 
-    a_pProperties->GetInt(m_iUnk264, "HitPoints");
-    m_iUnk268 = m_iUnk264;
-    a_pProperties->GetIntAsBool(m_bUnk294, "Pickupable");
+    a_pProperties->GetInt(m_iHitPoints, "HitPoints");
+    m_iUnk268 = m_iHitPoints;
+    a_pProperties->GetIntAsBool(m_bPickupable, "Pickupable");
 }
 
 void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk)
@@ -86,16 +86,16 @@ void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector
     PickRandomPickup(GetPickupKind("empty"));
     m_iUnk260 = 2;
     m_iUnk298 = 0x11C;
-    m_iUnk264 = a_iUnk;
+    m_iHitPoints = a_iUnk;
     m_iUnk268 = a_iUnk;
     m_str258 = lbl_80196F5C;
-    m_bUnk294 = TTRUE;
+    m_bPickupable = TTRUE;
 }
 
 TBOOL APropBreakable::CanBePickedUpBy(ANTWorldEntity *)
 {
     TBOOL bResult = TFALSE;
-    if (m_bUnk294 && IsHeld() != 1)
+    if (m_bPickupable && IsHeld() != 1)
         bResult = TTRUE;
     return bResult;
 }
@@ -140,7 +140,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     }
     }
-    if (m_iUnk268 <= 0 && m_iUnk264 > 0 && Unk7F0846C4() == 0) {
+    if (m_iUnk268 <= 0 && m_iHitPoints > 0 && Unk7F0846C4() == 0) {
         m_iUnk28C = 1;
         HitOwner((ANTWorldEntity *)a_pUnk, a_iUnk);
     }
@@ -164,7 +164,7 @@ void APropBreakable::Break()
             aDebris[i] = (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, vPos, vDir);
             if (aDebris[i]) {
                 aDebris[i]->SetMaterial(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
-                aDebris[i]->m_pUnk40 = this;
+                aDebris[i]->m_pThrower = this;
             }
             if (GetPieceCount(m_iUnk25C) - 1 <= i)
                 break;

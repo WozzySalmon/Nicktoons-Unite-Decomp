@@ -210,7 +210,7 @@ void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
             if (m_iStream == 1)
                 oEntry.m_iFrequency = pValue->GetInteger();
             else
-                oEntry.m_iFrequency = ASoundManager::ms_pSingleton->m_iUnkAAF20;
+                oEntry.m_iFrequency = ASoundManager::ms_pSingleton->m_iGlobalFrequency;
         }
         pValue = pWave->GetProperty(strLength);
         if (pValue)

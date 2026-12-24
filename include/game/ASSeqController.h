@@ -57,7 +57,7 @@ struct ASSeqActorSlot {
     TINT m_iUnk04;
     TMatrix44 m_oUnk10 __attribute__((aligned(16))); // 0x10
     TBitField<32> m_oUnk50;
-    TINT m_iUnk54;           // 0x54: the entity's 0x24 flags, kept for the end
+    TINT m_iSavedCollisionFlags;           // 0x54: the entity's 0x24 flags, kept for the end
     TUINT8 m_aUnk58[0x8];
 };
 
@@ -107,8 +107,8 @@ public:
     T2DynamicVector<ASSeq *> m_vecUnk20;         // 0x20
     TINT m_iNumActors;                           // 0x38
     ASSeqActor **m_apActors;                   // 0x3C: the actors' sequence interfaces (their entities)
-    TUINT *m_apUnk40;                            // 0x40: one bit per actor
-    T2DynamicVector<ASSeqActor *> m_vecUnk44; // 0x44: the actors taking part (their sequence interface)
+    TUINT *m_puiActorBits;                            // 0x40: one bit per actor
+    T2DynamicVector<ASSeqActor *> m_vecActors; // 0x44: the actors taking part (their sequence interface)
     ASSeqFade *m_pFade;                          // 0x5C
     TBOOL m_bUnk60;                              // 0x60
     TString8 m_strUnk64;                         // 0x64

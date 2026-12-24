@@ -85,10 +85,10 @@ public:
     ALinearPair m_oValue1FC;              // 0x1FC
     ALinearPair m_oValue210;              // 0x210
     ALinearPair m_oValue224;              // 0x224
-    TFLOAT m_fUnk238;                      // 0x238: charge angle
-    TFLOAT m_fUnk23C;                      // 0x23C
-    TFLOAT m_fUnk240;                      // 0x240
-    TFLOAT m_fUnk244;                      // 0x244
+    TFLOAT m_fChargeAngle;                      // 0x238: charge angle
+    TFLOAT m_fMaxChargeTime;                      // 0x23C
+    TFLOAT m_fMaxUnChargeTime;                      // 0x240
+    TFLOAT m_fMaxUnChargeTimeSingle;                      // 0x244
     TFLOAT m_fSaved248;                    // 0x248
     TFLOAT m_fSaved24C;                    // 0x24C
     TFLOAT m_fSaved250;                    // 0x250

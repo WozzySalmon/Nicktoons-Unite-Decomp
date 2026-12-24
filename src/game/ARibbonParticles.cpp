@@ -14,15 +14,15 @@ ARibbonParticles::ARibbonParticles()
     m_uiHead = 0;
     m_uiTail = 0;
     m_uiCapacity = 0;
-    m_usUnk74 = 0;
-    m_usUnk76 = 0;
+    m_usTailFadePoints = 0;
+    m_usHeadFadePoints = 0;
     m_iUnk84 = 0;
     m_uiCount = 0;
     m_fAgeRate = 0.4f;
     m_fWidth = 0.2f;
     m_usFlags = 1;
     m_uiColour = 0xFFFFFF00;
-    m_fUnk80 = 1.0f;
+    m_fAlphaScale = 1.0f;
     ARibbonParticles::Reset();
 }
 
@@ -188,10 +188,10 @@ void ARibbonParticles::Render()
             if (uiIndex > m_uiCapacity - 1)
                 uiIndex -= m_uiCapacity;
             TFLOAT fAlpha = 1.0f;
-            TINT iFadeIn = m_usUnk74;
+            TINT iFadeIn = m_usTailFadePoints;
             if (iPoint < iFadeIn)
                 fAlpha = TMath::Lerp(0.0f, 1.0f, (TFLOAT)iPoint / (TFLOAT)iFadeIn);
-            TINT iFadeOut = m_usUnk76;
+            TINT iFadeOut = m_usHeadFadePoints;
             TINT iCount = m_uiUnk2;
             if (iPoint + iFadeOut > iCount) {
                 TFLOAT fFade = TMath::Lerp(1.0f, 0.0f, ((TFLOAT)iPoint + 1.0f + (TFLOAT)iFadeOut - (TFLOAT)iCount) / (TFLOAT)iFadeOut);
@@ -203,7 +203,7 @@ void ARibbonParticles::Render()
                     fAlpha = m_oAges[uiIndex];
             }
             TFLOAT fValue = fAlpha * 255.0f;
-            TINT iAlpha = m_fUnk80 * fValue;
+            TINT iAlpha = m_fAlphaScale * fValue;
             TUINT32 uiColour = (uiR << 24) | (uiG << 16) | (uiB << 8) | iAlpha;
             pBatch->m_pColours[iVertex] = uiColour;
             pBatch->m_pColours[iVertex1] = uiColour;
@@ -248,7 +248,7 @@ void ARibbonParticles::Render()
     }
 }
 
-void ARibbonParticles::SetUnk80(TFLOAT a_fUnk) { m_fUnk80 = a_fUnk; }
+void ARibbonParticles::SetUnk80(TFLOAT a_fUnk) { m_fAlphaScale = a_fUnk; }
 
 void ARibbonParticles::Finish() { m_iUnk84 = 1; }
 

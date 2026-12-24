@@ -70,7 +70,7 @@ AJackFenton::AJackFenton()
     ANTWorldEntity *pEntity = this;
     ANTCharEntity *pChar = this;
     pPath->m_iMoveMask = 4;
-    pChar->m_fUnk158 = 1.0f;
+    pChar->m_fSpeed = 1.0f;
     pChar->m_fMoveSpeed = 1.0f;
 
     void *pGlobal = AGameplayData::ms_pSingleton->m_pUnk00->m_pUnk14;
@@ -330,14 +330,14 @@ void AJackFenton::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         return;
     if (a_iState == 0x8B) {
         ANTCharEntity *pChar = this;
-        pChar->m_fUnk158 = 3.0f;
+        pChar->m_fSpeed = 3.0f;
         pChar->m_fMoveSpeed = 3.0f;
         AEnemy::HandleMessage(pArg, 0x8B, pOut);
         return;
     }
     if (a_iState == 0x8C) {
         ANTCharEntity *pChar = this;
-        pChar->m_fUnk158 = 1.0f;
+        pChar->m_fSpeed = 1.0f;
         pChar->m_fMoveSpeed = 1.0f;
         static_cast<ANTWorldEntity *>(this)->SetState(2, -1.0f);
         AEnemy::HandleMessage(pArg, 0x8C, pOut);

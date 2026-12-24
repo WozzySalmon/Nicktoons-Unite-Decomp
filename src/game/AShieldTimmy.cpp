@@ -14,9 +14,9 @@ ATimmySparkList g_oShieldTimmyFreeList;
 
 AShieldTimmy::AShieldTimmy(void *a_pOwner)
     : AShield(lbl_80197028, TString8("fx_ttshieldglow"), a_pOwner, 1.0f),
-      m_pUnk180(TNULL)
+      m_pGlowEmitter(TNULL)
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         *pp = new ATimmyShieldGlow;
@@ -27,7 +27,7 @@ AShieldTimmy::AShieldTimmy(void *a_pOwner)
 
 AShieldTimmy::~AShieldTimmy()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -43,11 +43,11 @@ void AShieldTimmy::Raise()
     TFLOAT fMin = 0.25f;
     TFLOAT fMax = 0.45f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    m_fUnk184 = fMin + (fMax - fMin) * pRandom->GetFloat();
+    m_fImpactTime = fMin + (fMax - fMin) * pRandom->GetFloat();
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pUnk180 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
+        m_pGlowEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
 }
 
 void AShieldTimmy::ClearBolts()
@@ -63,28 +63,28 @@ void AShieldTimmy::ClearBolts()
 
 void AShieldTimmy::Lower()
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Lower();
         ClearBolts();
-        if (m_pUnk180 != TNULL) {
-            m_pUnk180->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-            m_pUnk180 = TNULL;
+        if (m_pGlowEmitter != TNULL) {
+            m_pGlowEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+            m_pGlowEmitter = TNULL;
         }
     }
 }
 
 void AShieldTimmy::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Tick(a_fDeltaTime);
-        m_fUnk184 -= a_fDeltaTime;
-        if (m_fUnk184 <= 0.0f) {
+        m_fImpactTime -= a_fDeltaTime;
+        if (m_fImpactTime <= 0.0f) {
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
             TFLOAT fMin = 0.25f;
             TFLOAT fMax = 0.45f;
-            m_fUnk184 = fMin + (fMax - fMin) * pRandom->GetFloat();
-            if (g_oShieldTimmyFreeList.IsEmpty() == 0 && m_pUnk180 != TNULL) {
-                AParticle *pParticle = m_pUnk180->EmitOne();
+            m_fImpactTime = fMin + (fMax - fMin) * pRandom->GetFloat();
+            if (g_oShieldTimmyFreeList.IsEmpty() == 0 && m_pGlowEmitter != TNULL) {
+                AParticle *pParticle = m_pGlowEmitter->EmitOne();
                 if (pParticle != TNULL) {
                     TFLOAT fMinusX = -1.0f;
                     TFLOAT fX = 2.0f * pRandom->GetFloat() + fMinusX;
@@ -121,7 +121,7 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
         AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
-        if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk180) {
+        if (iExpired != 0 || pParticle->m_pUnk50 != m_pGlowEmitter) {
             T2GenericDList::Node *pNode = it.m_pNode;
             ATimmySparkList::Iterator itCopy(pNode);
             it = m_oList.Erase(itCopy);

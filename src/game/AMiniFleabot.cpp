@@ -87,7 +87,7 @@ AMiniFleabot::AMiniFleabot()
     ANTCharEntity::SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
-    pChar->m_fUnk158 = 6.0f;
+    pChar->m_fSpeed = 6.0f;
     pChar->m_fMoveSpeed = 6.0f;
     pChar->m_iMaxHealth = g_pUnk80195B58->m_pUnk0->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
@@ -122,8 +122,8 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
 // AProjectileFleabotBomb: that unit would then emit a copy of it.
 static inline void FollowBone(AProjectileFleabotBomb *a_pBomb, TINT a_iBone)
 {
-    a_pBomb->m_iUnk50 = 1;
-    a_pBomb->m_iUnk54 = a_iBone;
+    a_pBomb->m_iHeld = 1;
+    a_pBomb->m_iBone = a_iBone;
 }
 
 void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)

@@ -28,9 +28,9 @@ public:
 
 
     TRef<AModelInstance> m_aModel[2]; // 0x180, 0x184
-    TFLOAT m_fUnk188;             // 0x188: the glow's phase
+    TFLOAT m_fGlowPhase;             // 0x188: the glow's phase
     AParticleEmitter *m_pUnk18C;   // 0x18C
-    TFLOAT m_fUnk190;             // 0x190: the particles' timer
+    TFLOAT m_fParticleTime;             // 0x190: the particles' timer
     TUINT8 m_aUnk194[0xC];        // 0x194..0x19F
 };
 

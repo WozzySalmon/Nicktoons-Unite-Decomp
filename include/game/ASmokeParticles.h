@@ -24,7 +24,7 @@ public:
 
     TUnkBytePages m_oFrames;      // 0x70: sprite frame of each particle (0-3)
     TUnkFloatPages m_oFrameTimes; // 0x80: time into the frame (moves on at 1)
-    TFLOAT m_fUnk90;              // 0x90: spawn radius round the emitter
+    TFLOAT m_fSpawnRadius;              // 0x90: spawn radius round the emitter
     TFLOAT m_fFrameRate;          // 0x94
     TUINT8 m_aUnk98[0x28];        // 0x98
 };

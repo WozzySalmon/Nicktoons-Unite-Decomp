@@ -16,25 +16,25 @@
 TDEFINE_CLASS(AProjectileGhostWail, AProjectile, 0x10000, 16);
 
 AProjectileGhostWail::AProjectileGhostWail()
-    : AProjectile(0xE), m_pUnk44(TNULL), m_oUnk48(0.0f)
+    : AProjectile(0xE), m_pShooter(TNULL), m_oUnk48(0.0f)
 {
     m_iUnk9C = 0;
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("fx_ghostwail", 0);
-        m_pUnk40 = pManager->CreateInstance(oName);
+        m_pModel = pManager->CreateInstance(oName);
     }
-    m_pUnk40->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk40->SetVisible(0);
-    m_pUnk40->SetBlendModeByClass();
-    m_pUnk40->SetFXMaterialFlag(0);
+    m_pModel->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel->SetVisible(0);
+    m_pModel->SetBlendModeByClass();
+    m_pModel->SetFXMaterialFlag(0);
 }
 
 AProjectileGhostWail::~AProjectileGhostWail()
 {
-    if (m_pUnk40) {
-        AModelInstance *pModel = m_pUnk40.Get();
-        m_pUnk40 = TNULL;
+    if (m_pModel) {
+        AModelInstance *pModel = m_pModel.Get();
+        m_pModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -50,13 +50,13 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_pUnk40->SetOpacity(fValue);
+    m_pModel->SetOpacity(fValue);
     AProjectile::Update(a_fDeltaTime);
-    m_pUnk40->SetPosition(m_vUnk10);
+    m_pModel->SetPosition(m_vUnk10);
 
     m_fUnk8C += m_fUnk90 * a_fDeltaTime;
     TMath::Clip(m_fUnk8C, 0.15f, 2.0f);
-    m_pUnk40->m_vScale.Set(m_fUnk8C, m_fUnk8C, m_fUnk8C, 1.0f);
+    m_pModel->m_vScale.Set(m_fUnk8C, m_fUnk8C, m_fUnk8C, 1.0f);
     m_fUnk90 += m_fUnk90 * -m_fUnk94 * a_fDeltaTime;
 
     TVector4 oQuery(m_vUnk10);
@@ -64,7 +64,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     TVector4 oUnk;
     TFLOAT fDist = 0.0f;
     ACollisionObject *pFound = ACollisionManager2::ms_pSingleton->CollideSphere(
-        &oQuery, &fDist, &oUnk, m_pUnk44->m_pCollision, TNULL, 0x22, 0xC1, 0x27);
+        &oQuery, &fDist, &oUnk, m_pShooter->m_pCollision, TNULL, 0x22, 0xC1, 0x27);
     if (pFound) {
         TObject &rObject = *pFound->m_pOwner;
         ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
@@ -89,8 +89,8 @@ void AProjectileGhostWail::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnk40->SetOpacity(0.0f);
-    m_pUnk40->SetVisible(1);
+    m_pModel->SetOpacity(0.0f);
+    m_pModel->SetVisible(1);
     m_oUnk48.Reset();
     m_fUnk8C = 0.15f;
 }
@@ -100,8 +100,8 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
                                        TFLOAT a_fTime1, TFLOAT a_fUnk2, TFLOAT a_fTime2,
                                        TFLOAT a_f98, TINT a_iUnk9C)
 {
-    m_pUnk44 = a_pUnk44;
-    m_pUnk40->SetMatrix(a_rMatrix);
+    m_pShooter = a_pUnk44;
+    m_pModel->SetMatrix(a_rMatrix);
     m_fUnk94 = a_f94;
     m_fUnk90 = a_f90;
     m_oUnk48.ClearKeys();
@@ -115,8 +115,8 @@ void AProjectileGhostWail::Finish()
 {
     if (m_iUnk30 != 0) {
         AProjectile::Finish();
-        m_pUnk40->SetVisible(0);
-        m_pUnk44 = TNULL;
+        m_pModel->SetVisible(0);
+        m_pShooter = TNULL;
     }
 }
 

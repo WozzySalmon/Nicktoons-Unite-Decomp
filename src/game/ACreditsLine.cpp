@@ -17,9 +17,9 @@ ACreditsLine::ACreditsLine(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void ACreditsLine::SetText(const TWCHAR *a_wszText, AMenuFont *a_pFont, TFLOAT a_fSpacing)
 {
-    m_iUnk50 = (TINT)a_pFont;
-    m_pUnk4C = (void *)a_wszText;
-    m_iUnk5C = 1;
+    m_iFont = (TINT)a_pFont;
+    m_wszText = (void *)a_wszText;
+    m_iHeightDirty = 1;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     AMenuFont *pFont = AMenuFont::ms_pSingleton;

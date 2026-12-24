@@ -17,15 +17,15 @@ extern const TCHAR *lbl_800B81B4[4];
 
 TDEFINE_CLASS(APropMiniGameTrigger, APropTrigger, 0x10000, 16);
 
-APropMiniGameTrigger::APropMiniGameTrigger() : m_iUnk100(4), m_iUnk104(0) {}
+APropMiniGameTrigger::APropMiniGameTrigger() : m_iMiniGame(4), m_iStarted(0) {}
 
 APropMiniGameTrigger::~APropMiniGameTrigger() {}
 
 void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (!m_iUnk104 && AcceptsObject(a_rObject) && m_iUnk100 != 4) {
+    if (!m_iStarted && AcceptsObject(a_rObject) && m_iMiniGame != 4) {
         OnTriggered(TNULL, TNULL);
-        m_iUnk104 = 1;
+        m_iStarted = 1;
     }
 }
 
@@ -33,7 +33,7 @@ void APropMiniGameTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     AGameState *pState = (AGameState *)AWorldStateView::ms_pSingleton;
 
-    switch (m_iUnk100) {
+    switch (m_iMiniGame) {
     case 0:
         pState->AddChildState(new ADPL1RatCatchingState());
         break;
@@ -52,7 +52,7 @@ void APropMiniGameTrigger::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 strName;
     a_pProperties->GetValue(strName, "MiniGame");
-    m_iUnk100 = GetMiniGameType(strName.GetString8().m_pBuffer);
+    m_iMiniGame = GetMiniGameType(strName.GetString8().m_pBuffer);
 }
 
 TINT APropMiniGameTrigger::GetMiniGameType(const TCHAR *a_szName)

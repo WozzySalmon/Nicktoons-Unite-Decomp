@@ -55,7 +55,7 @@ AGorilla::AGorilla()
     SetVisible(1);
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.6f, 0.6f, 0.6f, 1.0f));
-    m_fUnk158 = 2.0f;
+    m_fSpeed = 2.0f;
     m_fMoveSpeed = 4.5f;
     m_oEntityFlags.Set(2, TFALSE);
     {

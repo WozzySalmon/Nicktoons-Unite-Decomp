@@ -39,12 +39,12 @@ public:
     // returning "").
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk10;   // 0x10: the mode
-    TFLOAT m_fUnk14; // 0x14: time until the mode ends
+    TINT m_iMode;   // 0x10: the mode
+    TFLOAT m_fModeTime; // 0x14: time until the mode ends
     TFLOAT m_fUnk18; // 0x18
-    TINT m_iUnk1C;   // 0x1C: the secondary mode
+    TINT m_iSecondMode;   // 0x1C: the secondary mode
     TFLOAT m_fUnk20; // 0x20
-    TFLOAT m_fUnk24; // 0x24: time until the secondary mode ends
+    TFLOAT m_fSecondModeTime; // 0x24: time until the secondary mode ends
     TFLOAT m_fUnk28; // 0x28
 };
 

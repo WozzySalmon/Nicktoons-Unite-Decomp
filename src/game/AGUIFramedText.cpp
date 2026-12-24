@@ -129,12 +129,12 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
 void AGUIFramedText::Highlight()
 {
     T2GUITextBox *pText = &m_oText;
-    pText->m_fUnk54 = m_fUnkE4;
-    pText->m_iUnk5C = 1;
+    pText->m_fTextScale = m_fUnkE4;
+    pText->m_iHeightDirty = 1;
     if (m_iFixedColour == 0)
         pText->m_iUnk3C = -1;
     pText->m_fUnk34 = m_fUnkDC * m_fUnkE4;
-    pText->m_iUnk5C = 1;
+    pText->m_iHeightDirty = 1;
     m_pFrame->RemoveFromParent();
     AGUIAnimatedPicture *pFrame = m_pFrame;
     pFrame->m_iUnk30 = pFrame->m_iUnk2C = 4;
@@ -158,8 +158,8 @@ void AGUIFramedText::Unhighlight()
     for (TINT i = 0; i < 2; i++)
         m_apKnob[i]->RemoveFromParent();
     T2GUITextBox *pText = &m_oText;
-    pText->m_fUnk54 = m_fUnkE0;
-    pText->m_iUnk5C = 1;
+    pText->m_fTextScale = m_fUnkE0;
+    pText->m_iHeightDirty = 1;
     pText->m_fUnk34 = m_fUnkDC;
     if (m_iFixedColour == 0) {
         if (m_bEnabled != 0)

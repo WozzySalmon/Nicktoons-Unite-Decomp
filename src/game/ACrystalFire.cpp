@@ -90,7 +90,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fColour = pUnk100->m_fValue * m_fUnk1D4;
             if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;
-            m_oUnkD0.m_vUnk10.Set(fColour, fColour, fColour, 1.0f);
+            m_oUnkD0.m_vScale.Set(fColour, fColour, fColour, 1.0f);
             m_pUnk1D0->m_fUnk5C = fColour;
         }
         ANTWorldEntity::Tick(a_fDeltaTime);

@@ -85,8 +85,8 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 AWalker::AWalker()
     : AEnemyBoss(lbl_801972C8)
     , m_oUnk6F0(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), lbl_80197040, 1.5f, 2.5f, 0.57f)
-    , m_iUnkA50(0), m_iUnkA54(0), m_iUnkA6C(0), m_iUnkA70(0), m_iUnkA74(0), m_fUnkA78(-1.0f), m_fUnkA7C(-1.0f)
-    , m_oUnkAD0(lbl_801972DC, g_pUnk80195B1C->m_pUnk10->m_fUnk04)
+    , m_iUnkA50(0), m_iUnkA54(0), m_iUnkA6C(0), m_iUnkA70(0), m_iCurrentPoint(0), m_fUnkA78(-1.0f), m_fUnkA7C(-1.0f)
+    , m_oTrail(lbl_801972DC, g_pUnk80195B1C->m_pUnk10->m_fUnk04)
 {
     ANTWorldEntityAnimated::SetVisible(1);
     CreateBaseComponents();
@@ -97,7 +97,7 @@ AWalker::AWalker()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     {
         ANTCharEntity *pChar = this;
-        pChar->m_fUnk158 = 3.0f;
+        pChar->m_fSpeed = 3.0f;
         pChar->m_fMoveSpeed = 6.0f;
         pChar->m_iMaxHealth = g_pUnk80195B1C->m_piHealth[1];
         m_iHealth = pChar->m_iMaxHealth;
@@ -190,7 +190,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     if (GetState() == 0x56) {
         GrabPlayerInHand();
     } else if (GetState() == 0x54) {
-        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
     } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
@@ -201,7 +201,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         OnDeath();
         if (m_oShield890.IsActive())
             m_oShield890.LowerShield();
-        m_oUnkAD0.Stop();
+        m_oTrail.Stop();
         FindComponent<AWalkerSchedule>()->StartSchedule(0x10);
     }
 
@@ -209,7 +209,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         m_fUnkA7C -= a_fDeltaTime;
     TVector4 vPosition = GetTranslation();
     vPosition.y += -0.2f;
-    m_oUnkAD0.Update(vPosition, a_fDeltaTime);
+    m_oTrail.Update(vPosition, a_fDeltaTime);
     AEnemyBoss::Tick(a_fDeltaTime);
 }
 
@@ -284,7 +284,7 @@ void AWalker::SetPhase(TINT a_iState)
         pChar->m_pCollision->m_iFlags = 3;
         pChar->m_iCollisionFlags = lbl_80197CFC | 2;
         PickFarthestPoint();
-        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
@@ -374,7 +374,7 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
             if (GetState() != 0x56 && m_oShield890.IsActive())
                 m_oShield890.LowerShield();
-            m_oUnkAD0.Stop();
+            m_oTrail.Stop();
             AEnemyBoss::HandleMessage(a_pUnk, a_iState, a_pOut);
         }
     }
@@ -391,7 +391,7 @@ void AWalker::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4
 // written into AWalkerShockwave's unit, after the class's vtable.
 static inline TBOOL IsFree(const AWalkerShockwave &a_rcWave)
 {
-    return a_rcWave.m_fUnk158 == -1.0f;
+    return a_rcWave.m_fTime == -1.0f;
 }
 
 void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
@@ -435,7 +435,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         m_oShield890.RaiseShield();
     } else if (pFrame->m_strName == lbl_80196C04) {
         m_oShield890.LowerShield();
-        m_oUnkAD0.Stop();
+        m_oTrail.Stop();
     } else if (pFrame->m_strName == lbl_80196BE0) {
         if (GetState() == 0x5A) {
             AGlowManagerView::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
@@ -456,7 +456,7 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     if (iId == lbl_801972D4.GetPtr()) {
         pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
         pChar->m_iCollisionFlags = lbl_80197CFC | 2;
-        m_aFlagsAB8[m_iUnkA74] = 1;
+        m_aFlagsAB8[m_iCurrentPoint] = 1;
         PickFarthestPoint();
     } else if (iId == lbl_801972E4.GetPtr()) {
         m_iUnkA54 = 0;
@@ -507,7 +507,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
     case 0x57: {
         if (m_pAnimD0->IsPlayingAnimation(lbl_801972D8) == 0)
             m_pAnimD0->PlayAnimation(lbl_801972D8);
-        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
@@ -516,18 +516,18 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         // The jump to the current point.
         if (m_pAnimD0->IsPlayingAnimation(lbl_801972D4) == 0)
             m_pAnimD0->PlayAnimation(lbl_801972D4);
-        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         m_vUnkA80 = vDirection;
         m_vUnkA80.NormaliseXZ();
         SetFacingDirection(m_vUnkA80);
         m_fUnkA78 = 1.0f;
-        TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_aPointsAA8[m_iUnkA74]->m_vTranslation);
+        TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_aPointsAA8[m_iCurrentPoint]->m_vTranslation);
         vDirection = m_vUnkA80 * 1.965f * fDistance;
         m_oComponents.m_pMotor->Push(vDirection, 0.5f, -15.0f);
         ANTCharEntity *pChar = this;
         pChar->m_iCollisionFlags = 0x40;
         pChar->m_pCollision->m_iFlags = 0x40;
-        m_oUnkAD0.Start(pChar->GetFacing());
+        m_oTrail.Start(pChar->GetFacing());
         break;
     }
     case 0x55:
@@ -570,12 +570,12 @@ void AWalker::PlayStateAnimation(TINT a_iState)
 void AWalker::PickFarthestPoint()
 {
     TFLOAT fBest = 0.0f;
-    m_iUnkA74 = 0;
+    m_iCurrentPoint = 0;
     for (TINT i = 0; i < 4; i++) {
         if (m_aFlagsAB8[i] == 0) {
             TFLOAT fDist = TVector4::DistanceSq(m_aPointsAA8[i]->m_vTranslation, m_vTranslation);
             if (fDist > fBest) {
-                m_iUnkA74 = i;
+                m_iCurrentPoint = i;
                 fBest = fDist;
             }
         }
@@ -658,7 +658,7 @@ void AWalker::OnDeath()
         m_oUnk780.Break();
     if (m_oShield890.IsActive())
         m_oShield890.LowerShield();
-    m_oUnkAD0.Stop();
+    m_oTrail.Stop();
 }
 
 void AWalker::Reset(TINT a_iUnk)

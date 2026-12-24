@@ -37,7 +37,7 @@ public:
     TINT m_iUnk94;           // 0x94
     TINT m_iUnk98;           // 0x98: the constructor's second argument
     AGoddardSaveState *m_pUnk9C; // 0x9C
-    TINT m_iUnkA0;           // 0xA0: 1 or 2, set by SetAnswer
+    TINT m_iAnswer;           // 0xA0: 1 or 2, set by SetAnswer
     TINT m_iUnkA4;           // 0xA4: unknown (AWeaponUpgradeState allocates 0xA8)
 };
 
@@ -62,7 +62,7 @@ public:
     TINT m_iUnk6C;             // 0x6C
 };
 
-// 0x2D4 bytes. m_iUnk2C4 indexes the upgrade shown; m_strUnk2C8 holds its
+// 0x2D4 bytes. m_iUpgrade indexes the upgrade shown; m_strUnk2C8 holds its
 // name from strpool.dat. The virtual functions after the static initialiser
 // are inline, in the same order as the original's .s file.
 class AWeaponUpgradeInfoState : public ANTGameState {
@@ -86,7 +86,7 @@ public:
     T2GUIRectangle *m_pUnk64;      // 0x64
     AGUIFrame *m_pUnk68;      // 0x68
     TWCHAR m_wszText[0x12C];     // 0x6C: formatted name and description
-    TINT m_iUnk2C4;              // 0x2C4: the upgrade shown
+    TINT m_iUpgrade;              // 0x2C4: the upgrade shown
     TString8 m_strUnk2C8;        // 0x2C8
 };
 

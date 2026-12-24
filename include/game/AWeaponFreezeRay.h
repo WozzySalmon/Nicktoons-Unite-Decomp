@@ -35,10 +35,10 @@ public:
     // Non-virtual: scales the three model velocities for a charge.
     void SetChargeScale(TFLOAT a_fValue);
 
-    TRef<AModelInstance> m_oUnk10; // 0x10: the "fx_snowflake" model
-    TRef<AModelInstance> m_oUnk14; // 0x14: the "fx_glowwhite" model
-    AAnimatableObject *m_pUnk18;     // 0x18: the powerup data
-    TINT m_iUnk1C;                   // 0x1C: the "nozzle" joint
+    TRef<AModelInstance> m_pSnowflake; // 0x10: the "fx_snowflake" model
+    TRef<AModelInstance> m_pGlowModel; // 0x14: the "fx_glowwhite" model
+    AAnimatableObject *m_pAnimatable;     // 0x18: the powerup data
+    TINT m_iNozzleBone;                   // 0x1C: the "nozzle" joint
     AParticleSystemGeneric *m_pEffect20;    // 0x20: the active particle effect
     TINT m_iUnk24;                   // 0x24: 0 or 1
 };

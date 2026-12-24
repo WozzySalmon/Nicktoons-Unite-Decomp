@@ -38,7 +38,7 @@ public:
     void UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg);
     void TeleportAll();
 
-    // Sets m_vUnkD0 (APlayerEntity's slot 11 copies the controller's
+    // Sets m_vRespawnPoint (APlayerEntity's slot 11 copies the controller's
     // respawn position in). Taken by value: the copy goes through a
     // temporary. TSTRIPPED and defined after the class, so that this
     // class's unit doesn't emit a copy.
@@ -46,15 +46,15 @@ public:
     static TFLOAT UnkStrippedMinusOne() TSTRIPPED;
     static TFLOAT UnkStrippedZero() TSTRIPPED;
 
-    TVector4 m_vUnkD0;                            // 0xD0, "RespawnPoint"
+    TVector4 m_vRespawnPoint;                            // 0xD0, "RespawnPoint"
     T2Vector<ATeleportEntry, 8> m_oPlayers;    // 0xE0..0x123
     TINT m_iUnk124;                               // 0x124
-    TINT m_iUnk128;                               // 0x128, "ForceUnshadow"
-    TINT m_iUnk12C;                               // 0x12C, "TriggerOnce"
-    TFLOAT m_fUnk130;                             // 0x130, "Delay"
+    TINT m_iTriggerOnce;                               // 0x128, "ForceUnshadow"
+    TINT m_iForceUnshadow;                               // 0x12C, "TriggerOnce"
+    TFLOAT m_fDelay;                             // 0x130, "Delay"
     TUINT8 m_aUnk134[0xC];                        // 0x134..0x13F
 };
 
-inline void APropPlayerTeleport::SetRespawnPoint(TVector4 a_vPoint) { m_vUnkD0 = a_vPoint; }
+inline void APropPlayerTeleport::SetRespawnPoint(TVector4 a_vPoint) { m_vRespawnPoint = a_vPoint; }
 
 #endif

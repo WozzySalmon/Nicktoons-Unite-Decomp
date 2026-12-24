@@ -69,17 +69,17 @@ AVlad::AVlad()
     , m_iUnk414(0)
     , m_iUnk418(0)
     , m_iUnk41C(-1)
-    , m_iUnk420(-1)
-    , m_iUnk424(-1)
-    , m_iUnk428(1)
-    , m_iUnk42C(0)
-    , m_iUnk430(0)
+    , m_iRightHandBone(-1)
+    , m_iLeftHandBone(-1)
+    , m_iVolleyShot(1)
+    , m_iStunDamage(0)
+    , m_iNextTarget(0)
     , m_fUnk434(0.0f)
     , m_fUnk438(-1.0f)
     , m_fUnk43C(0.0f)
     , m_oVec480(&lbl_80197624, 4, 4)
-    , m_oUnk49C(&AVladStrings::ms_strVladFistFire, &AVladStrings::ms_strVladFistChargeup)
-    , m_oUnk4B0(static_cast<ANTCharEntity *>(this))
+    , m_oFistEffect(&AVladStrings::ms_strVladFistFire, &AVladStrings::ms_strVladFistChargeup)
+    , m_oFistAttack(static_cast<ANTCharEntity *>(this))
 {
     // The first steps go through a pointer to the ANTCharEntity base; the
     // later ones convert this again (the original computes this + 0x10 a
@@ -97,23 +97,23 @@ AVlad::AVlad()
         pChar->m_iMaxHealth = iHealth;
         m_iHealth = iHealth;
         m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
-        m_iUnk498 = 0;
+        m_iAttackState = 0;
         pChar->m_oEntityFlags.Set(2, TFALSE);
         GetModel(pChar)->SetPhase1();
     }
     ANTCharEntity::ShowPhased(0);
     AShadowManagerView::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
-    m_iUnk420 = GetModel(this)->GetBone(TString8("c_r_hand"));
-    m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
-    m_pUnk4AC = new ADizzyStars(this, -1.2f);
+    m_iRightHandBone = GetModel(this)->GetBone(TString8("c_r_hand"));
+    m_iLeftHandBone = GetModel(this)->GetBone(TString8("c_l_hand"));
+    m_pStunStars = new ADizzyStars(this, -1.2f);
     SetHudElement((AHarvesterWalkBar *)new AVladWalkBar(static_cast<ANTCharEntity *>(this)));
     FindPoints();
     if (AEnemyManager::ms_pSingleton->GetNumWaiting(0xF) <= 3)
         AEnemyManager::ms_pSingleton->CreateEnemies(0xF, 4);
     CreateVoice();
     Unk7F0C3BF4(0x265);
-    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnk14->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnk14->m_fUnk04,
-                AVoiceData::ms_pSingleton->m_pUnk14->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pVlad->m_iUnk00, AVoiceData::ms_pSingleton->m_pVlad->m_fUnk04,
+                AVoiceData::ms_pSingleton->m_pVlad->m_fUnk08);
 }
 
 AVlad::~AVlad()
@@ -122,8 +122,8 @@ AVlad::~AVlad()
         m_pShield410->Lower();
     if (m_pShield410)
         delete m_pShield410;
-    if (m_pUnk4AC)
-        delete m_pUnk4AC;
+    if (m_pStunStars)
+        delete m_pStunStars;
 }
 
 void AVlad::FindPoints()
@@ -132,7 +132,7 @@ void AVlad::FindPoints()
     for (TINT i = 0; i < 4; i++) {
         oName.Format("Vlad_0%d", i);
         ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), oName));
-        m_apUnk460[i] = pEntity;
+        m_apTeleportPoints[i] = pEntity;
     }
     m_apSummonPoints[0] = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "Summon_00"));
     m_apSummonPoints[1] = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "Summon_01"));
@@ -150,12 +150,12 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
     }
 
     T2DynamicVector<ANTCharEntity *> *pNearby = &m_oVec480;
-    AVladFistAttack *pFists = &m_oUnk4B0;
+    AVladFistAttack *pFists = &m_oFistAttack;
     void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->GetSelectedEnemy();
     if (IsDead() != 0 && GetState() != 0x83) {
         OnDeath();
-        if (m_pUnk4AC->m_iShown != 0)
-            m_pUnk4AC->Stop();
+        if (m_pStunStars->m_iShown != 0)
+            m_pStunStars->Stop();
         FindComponent<AVladSchedule>()->StartSchedule(0x10);
     }
     if (pTarget && m_iUnk418 == 0)
@@ -165,20 +165,20 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
         m_fUnk434 -= a_fDeltaTime;
     if (m_fUnk438 > 0.0f)
         m_fUnk438 -= a_fDeltaTime;
-    if (!IsKnockedDown() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage &&
+    if (!IsKnockedDown() && m_iStunDamage > 0 && m_iStunDamage < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage &&
         m_fUnk438 < 0.0f) {
-        m_iUnk42C--;
+        m_iStunDamage--;
         m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fVladStunRecovery;
     }
 
-    m_pUnk4AC->Update(a_fDeltaTime);
+    m_pStunStars->Update(a_fDeltaTime);
     m_pShield410->Tick(a_fDeltaTime);
     UpdateHandEffect(a_fDeltaTime);
     UpdatePhase();
     AEnemyBoss::Tick(a_fDeltaTime);
 
-    if (m_iUnk498 == 6) {
-        TVector4 vPosition = m_vUnk450;
+    if (m_iAttackState == 6) {
+        TVector4 vPosition = m_vStartPosition;
         TFLOAT fDrop;
         if (m_fUnk43C > 0.0f) {
             m_fUnk43C -= a_fDeltaTime;
@@ -188,8 +188,8 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
         }
         vPosition.y -= fDrop;
         SetPosition(vPosition);
-    } else if (m_iUnk498 == 7) {
-        TVector4 vPosition = m_vUnk450;
+    } else if (m_iAttackState == 7) {
+        TVector4 vPosition = m_vStartPosition;
         TFLOAT fDrop;
         if (m_fUnk43C > 0.0f) {
             m_fUnk43C -= a_fDeltaTime;
@@ -225,13 +225,13 @@ void AVlad::UpdatePhase()
 {
     if (GetState() == 0x83 && m_pShield410->IsUp() != 0) {
         m_pShield410->Lower();
-    } else if (m_iUnk498 == 0) {
-        m_vUnk450 = m_vTranslation;
+    } else if (m_iAttackState == 0) {
+        m_vStartPosition = m_vTranslation;
         SetPhase(2);
         if (m_pShield410->IsUp() == 0)
             m_pShield410->Raise();
     } else if (m_iUnk414 != 1 && m_fUnk434 < 0.0f) {
-        switch (m_iUnk498) {
+        switch (m_iAttackState) {
         case 2:
         case 8:
             SetPhase(3);
@@ -263,8 +263,8 @@ void AVlad::SetPhase(TINT a_iState)
         m_fUnk434 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fUnkB0, pValues->m_fUnkB4);
         if (m_pShield410->IsUp() == 0)
             m_pShield410->Raise();
-        if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage)
-            m_iUnk42C = 0;
+        if (m_iStunDamage >= g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage)
+            m_iStunDamage = 0;
         break;
     }
     case 4: {
@@ -283,25 +283,25 @@ void AVlad::SetPhase(TINT a_iState)
         m_fUnk434 = g_pUnk80195B1C->m_pUnkC->m_fUnkC8;
         if (m_pShield410->IsUp() != 0)
             m_pShield410->Lower();
-        if (m_pUnk4AC->m_iShown == 0)
-            m_pUnk4AC->Start();
+        if (m_pStunStars->m_iShown == 0)
+            m_pStunStars->Start();
         break;
     case 1:
     case 3:
     case 5:
-        if (m_pUnk4AC->m_iShown != 0)
-            m_pUnk4AC->Stop();
+        if (m_pStunStars->m_iShown != 0)
+            m_pStunStars->Stop();
         m_iUnk414 = 1;
         break;
     }
-    m_iUnk498 = a_iState;
+    m_iAttackState = a_iState;
 }
 
 TFLOAT AVlad::GetBossHealthFraction()
 {
     AWalkerData *p = g_pUnk80195B1C->m_pUnkC;
-    if (m_iUnk42C < p->m_iVladStunDamage)
-        return (TFLOAT)(p->m_iVladStunDamage - m_iUnk42C) / (TFLOAT)p->m_iVladStunDamage;
+    if (m_iStunDamage < p->m_iVladStunDamage)
+        return (TFLOAT)(p->m_iVladStunDamage - m_iStunDamage) / (TFLOAT)p->m_iVladStunDamage;
     return 0.0f;
 }
 
@@ -313,12 +313,12 @@ void AVlad::UpdateHandEffect(TFLOAT a_fDeltaTime)
         TVector4 vHand;
         {
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk420, oHand);
+            oModel->GetBoneMatrix(m_iRightHandBone, oHand);
         }
         oHand.GetTranslation(vHand);
-        m_oUnk49C.SetPosition(vHand);
+        m_oFistEffect.SetPosition(vHand);
     } else {
-        m_oUnk49C.Stop();
+        m_oFistEffect.Stop();
     }
 }
 
@@ -332,15 +332,15 @@ void AVlad::FireAtTarget()
     TVector4 vTarget;
     TMatrix44 oHand;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk420, oHand);
+    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iRightHandBone, oHand);
     vHand = oHand.GetTranslation();
-    if (m_iUnk428 > 5)
-        m_iUnk428 = 1;
+    if (m_iVolleyShot > 5)
+        m_iVolleyShot = 1;
     // The five shots of a volley spread from 35 degrees left to 35 right.
-    TFLOAT fAngle = (TFLOAT)(5 - m_iUnk428) * 17.5f - 35.0f;
+    TFLOAT fAngle = (TFLOAT)(5 - m_iVolleyShot) * 17.5f - 35.0f;
     fAngle *= 0.017453294f;
 
-    if (m_iUnk428 == 1) {
+    if (m_iVolleyShot == 1) {
         // The first shot picks the point the volley aims at.
         if (static_cast<AAIBehaviour *>(m_pUnk170)->GetSelectedEnemy() &&
             static_cast<ANTWorldEntity *>(static_cast<AAIBehaviour *>(m_pUnk170)->GetSelectedEnemy())
@@ -349,27 +349,27 @@ void AVlad::FireAtTarget()
                 static_cast<ANTWorldEntity *>(static_cast<AAIBehaviour *>(m_pUnk170)->GetSelectedEnemy());
             pTarget->GetPosition(vTarget);
             vTarget.y -= pTarget->GetHalfSize()->y;
-            m_vUnk440 = vTarget;
+            m_vVolleyTarget = vTarget;
             TVector4 vToTarget = vTarget - GetTranslation();
             vToTarget.NormaliseXZ();
             TFLOAT fTurn = vToTarget.GetAngleBetweenVector(GetFacing());
             if (fTurn > g_fHalfPi * 0.8f)
-                m_vUnk440 = GetTranslation() + GetFacing() * 5.0f;
+                m_vVolleyTarget = GetTranslation() + GetFacing() * 5.0f;
         } else {
-            m_vUnk440 = GetTranslation() + GetFacing() * 5.0f;
+            m_vVolleyTarget = GetTranslation() + GetFacing() * 5.0f;
         }
-        if (TVector4::DistanceXZ(m_vUnk440, GetTranslation()) < 2.0f) {
-            TVector4 vAway = m_vUnk440 - GetTranslation();
+        if (TVector4::DistanceXZ(m_vVolleyTarget, GetTranslation()) < 2.0f) {
+            TVector4 vAway = m_vVolleyTarget - GetTranslation();
             vAway.y = 0.0f;
-            m_vUnk440 = GetTranslation() + vAway * 2.0f;
-            m_vUnk440.y = GetTranslation().y;
+            m_vVolleyTarget = GetTranslation() + vAway * 2.0f;
+            m_vVolleyTarget.y = GetTranslation().y;
         }
         m_iUnk418 = 1;
-    } else if (m_iUnk428 == 5) {
+    } else if (m_iVolleyShot == 5) {
         m_iUnk418 = 0;
     }
 
-    vDirection = m_vUnk440 - vHand;
+    vDirection = m_vVolleyTarget - vHand;
     vDirection.RotateY(fAngle);
     vDirection.Normalise();
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
@@ -377,7 +377,7 @@ void AVlad::FireAtTarget()
         (AProjectileVlad *)AProjectileManager::ms_pSingleton->Fire(0x13, vHand, vDirection);
     if (pProjectile)
         pProjectile->SetActor((AActor *)static_cast<ANTCharEntity *>(this));
-    m_iUnk428++;
+    m_iVolleyShot++;
 }
 
 AVladBehaviour *AVlad::CreateBehaviour()
@@ -406,26 +406,26 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (GetState() == 0x83)
         return;
 
-    if (m_iUnk498 == 2) {
+    if (m_iAttackState == 2) {
         m_pShield410->HandleMessage(a_pUnk, a_iUnk, a_pOut);
-        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage) {
-            m_iUnk42C += GetAttackDamage(a_iUnk);
-            if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage) {
+        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iStunDamage < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage) {
+            m_iStunDamage += GetAttackDamage(a_iUnk);
+            if (m_iStunDamage >= g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage) {
                 SetPhase(8);
                 return;
             }
         }
-    } else if (m_iUnk498 != 4 && m_iUnk498 != 8) {
+    } else if (m_iAttackState != 4 && m_iAttackState != 8) {
         return;
     }
 
     if (IsPlayerAttack(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->IsUp() == 0) {
         if (GetPhasedOut()) {
             m_iUnk414 = 1;
-            if (m_iUnk498 != 1)
+            if (m_iAttackState != 1)
                 SetPhase(1);
         }
-        if (m_iUnk498 == 4) {
+        if (m_iAttackState == 4) {
             m_iUnk414 = 1;
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
             ShowPhased(1);
@@ -441,9 +441,9 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 ANTCharEntity *AVlad::GetCurrentTarget()
 {
-    if (m_iUnk430 >= m_oVec480.Size())
-        m_iUnk430 = 0;
-    ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(m_oVec480.At(m_iUnk430));
+    if (m_iNextTarget >= m_oVec480.Size())
+        m_iNextTarget = 0;
+    ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(m_oVec480.At(m_iNextTarget));
     if (pTarget == TNULL)
         pTarget = static_cast<ANTCharEntity *>(static_cast<AAIBehaviour *>(m_pUnk170)->GetSelectedEnemy());
     return pTarget;
@@ -475,7 +475,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         if (GetState() == 0x52) {
             m_iUnk414 = 0;
-            if (m_iUnk498 == 5) {
+            if (m_iAttackState == 5) {
                 SetPhase(6);
                 return;
             }
@@ -483,9 +483,9 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             SetPhasedOut(0);
             pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
-            if (m_iUnk498 == 1)
+            if (m_iAttackState == 1)
                 SetPhase(2);
-            else if (m_iUnk498 == 3)
+            else if (m_iAttackState == 3)
                 SetPhase(4);
         } else if (GetState() == 0x51) {
             if (m_pShield410->IsUp() != 0)
@@ -497,7 +497,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             SetPhasedOut(0);
             pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
-            TVector4 vDestination = m_vUnk450;
+            TVector4 vDestination = m_vStartPosition;
             if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
                 SetPhase(2);
             else
@@ -514,9 +514,9 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     } else if (pFrame->m_strName == AVladStrings::ms_strShoot) {
         FireAtTarget();
     } else if (pFrame->m_strName == s_strVladFastMissileFire.m_oString) {
-        m_oUnk4B0.Start();
+        m_oFistAttack.Start();
     } else if (pFrame->m_strName == s_strVladFastMissileStopFiring.m_oString) {
-        m_oUnk4B0.Stop();
+        m_oFistAttack.Stop();
     }
 }
 
@@ -541,10 +541,10 @@ void AVlad::PlayStateAnimation(TINT a_iState)
         TVector4 vHand;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk420, oHand);
+            oModel->GetBoneMatrix(m_iRightHandBone, oHand);
         }
         oHand.GetTranslation(vHand);
-        m_oUnk49C.Start(vHand);
+        m_oFistEffect.Start(vHand);
         break;
     }
     case 0x50: {
@@ -593,14 +593,14 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     }
 
     if (a_iState >= 0x4F && a_iState <= 0x50)
-        m_iUnk430 = m_iUnk430 < m_oVec480.Size() - 1 ? m_iUnk430 + 1 : 0;
+        m_iNextTarget = m_iNextTarget < m_oVec480.Size() - 1 ? m_iNextTarget + 1 : 0;
 }
 
 void AVlad::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (m_pAnimD0->IsPlayingAnimation(s_strVladCapeLp.m_oString) == 0)
         m_pAnimD0->PlayAnimation(s_strVladCapeLp.m_oString);
-    if (m_iUnk498 == 8 && GetState() != 3) {
+    if (m_iAttackState == 8 && GetState() != 3) {
         if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strStunnedLp) == 0)
             m_pAnimD0->PlayAnimation(AVladStrings::ms_strStunnedLp);
     } else {
@@ -644,22 +644,22 @@ void AVlad::SummonMinions()
             0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack, iOne);
         pSummoned->m_oComponents.m_pUnk14->StartAlert();
     }
-    SayMaybe(0x266, AVoiceData::ms_pSingleton->m_pUnk14->m_iUnk0C);
+    SayMaybe(0x266, AVoiceData::ms_pSingleton->m_pVlad->m_iUnk0C);
 }
 
 void AVlad::ChoosePosition()
 {
-    switch (m_iUnk498) {
+    switch (m_iAttackState) {
     case 1: {
-        TVector4 vDestination = m_vUnk450;
+        TVector4 vDestination = m_vStartPosition;
         if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
-            SetPosition(m_vUnk450);
+            SetPosition(m_vStartPosition);
         else
-            m_iUnk498 = 3;
+            m_iAttackState = 3;
         break;
     }
     case 5:
-        SetPosition(m_vUnk450);
+        SetPosition(m_vStartPosition);
         break;
     case 3:
     case 4: {
@@ -667,14 +667,14 @@ void AVlad::ChoosePosition()
         TFLOAT fMax = 0.0f;
         TINT iBest = 0;
         for (TINT i = 0; i < 4; i++) {
-            TVector4 vPosition = m_apUnk460[i]->m_vTranslation;
+            TVector4 vPosition = m_apTeleportPoints[i]->m_vTranslation;
             TFLOAT fDistance = GetNearestCharacterDistanceSq(vPosition, 8.0f);
             if (fDistance > fMax) {
                 fMax = fDistance;
                 iBest = i;
             }
         }
-        SetPosition(m_apUnk460[iBest]->m_vTranslation);
+        SetPosition(m_apTeleportPoints[iBest]->m_vTranslation);
         break;
     }
     }
@@ -687,13 +687,13 @@ void AVlad::UpdateVisibility(void *a_pUnk, TINT a_iCount)
         if (m_pShield410->IsUp() != 0)
             m_pShield410->PreRenderUpdate();
     }
-    m_oUnk4B0.UpdateBillboards();
+    m_oFistAttack.UpdateBillboards();
 }
 
 void AVlad::StopHelperEffect()
 {
-    AVladFistAttack *pHelper = &m_oUnk4B0;
-    if (pHelper->m_iUnk3C != 0)
+    AVladFistAttack *pHelper = &m_oFistAttack;
+    if (pHelper->m_iRunning != 0)
         pHelper->Cancel();
 }
 
@@ -726,7 +726,7 @@ void AVlad::SetFrozen(TINT a_iUnk)
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
     if (m_pShield410->IsUp() != 0)
         m_pShield410->Lower();
-    ADizzyStars *pEffect = m_pUnk4AC;
+    ADizzyStars *pEffect = m_pStunStars;
     if (pEffect->m_iShown != 0)
         pEffect->Stop();
     AEnemy::SetFrozen(a_iUnk);
@@ -734,7 +734,7 @@ void AVlad::SetFrozen(TINT a_iUnk)
 
 inline TINT AVlad::GetEnemyType() { return 0x11; }
 
-inline TINT AVlad::IsKnockedDown() { return (m_iUnk498 ^ 8) == 0; }
+inline TINT AVlad::IsKnockedDown() { return (m_iAttackState ^ 8) == 0; }
 
 // The original's last function constants, -1.0f and 0.0f, are read by no
 // code: constants of functions the linker removed (TSTRIPPED). These

@@ -103,7 +103,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
     case 0xF: {
         TFLOAT fMin = 2.0f;
         TFLOAT fMax = 5.0f;
-        m_fUnk40 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk);
     }
     case 0: {
@@ -129,7 +129,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xF:
-        if (m_fUnk40 < m_pManager->m_fUnkC)
+        if (m_fDelay < m_pManager->m_fUnkC)
             FinishTask(0xF);
         return;
     case 9:
@@ -150,7 +150,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         FinishTask(0x21);
         return;
     case 0x26:
-        if (((AZombieBase *)GetZombie())->m_iUnk328 == 0
+        if (((AZombieBase *)GetZombie())->m_iStunned == 0
             && ((ANTWorldEntity *)m_pOwner)->GetState() != 3)
             FinishTask(0x26);
         return;

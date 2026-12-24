@@ -60,8 +60,8 @@ public:
 
     void ClearBolts();
 
-    AParticleEmitter *m_pUnk180; // 0x180: the glow effect
-    TFLOAT m_fUnk184;           // 0x184: time until the next impact
+    AParticleEmitter *m_pGlowEmitter; // 0x180: the glow effect
+    TFLOAT m_fImpactTime;           // 0x184: time until the next impact
     ATimmySparkList m_oList;   // 0x188
 };
 

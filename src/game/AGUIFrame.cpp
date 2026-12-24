@@ -31,7 +31,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
     m_pUnk94->m_iUnk30 = m_pUnk94->m_iUnk2C = 0;
     m_pUnk94->m_iUnk3C = -0x81;
     T2GUITextureSection *pEntry = Unk7F2AECAC("GreenGlow");
-    m_pUnk94->m_pUnk4C = pEntry->m_pUnk18;
+    m_pUnk94->m_pMaterial = pEntry->m_pUnk18;
     TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pUnk94->m_pFloats58);
     pUV[0].Set(0.0f, 0.0f);
     pUV[1].Set(1.0f, 0.0f);
@@ -49,7 +49,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
         m_apEntry[i] = Unk7F2AECAC(GetStyle()->m_apszNames[i]);
         m_apIcon[i] = new T2GUIPolygon();
         m_apIcon[i]->CreateBuffers(4);
-        m_apIcon[i]->m_pUnk4C = m_apEntry[i]->m_pUnk18;
+        m_apIcon[i]->m_pMaterial = m_apEntry[i]->m_pUnk18;
         m_apIcon[i]->SetAttachment(GetStyle()->m_aiCells[i], 4);
         m_apIcon[i]->m_iUnk3C = a_iIconColour;
         AddChildTail(m_apIcon[i]);

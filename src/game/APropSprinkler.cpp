@@ -17,7 +17,7 @@ APropSprinkler::APropSprinkler()
 {
     ACollisionModelSet *pSet;
     ACollisionModelInstance *pList;
-    m_iUnk188 = 1;
+    m_iSpraying = 1;
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
     pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
@@ -113,11 +113,11 @@ void APropSprinkler::OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a
 
 void APropSprinkler::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk188)
+    if (m_iSpraying)
         Stop();
     else if (m_ucEntityBits & 0x10)
         Start();
-    m_iUnk188 ^= 1;
+    m_iSpraying ^= 1;
 }
 
 void APropSprinkler::GetIceCubeSize(TVector4 &a_rOut)
@@ -137,10 +137,10 @@ void APropSprinkler::OnFrozen(TINT a_iUnk)
 {
     if (a_iUnk) {
         Stop();
-        m_iUnk188 = 0;
+        m_iSpraying = 0;
     } else {
         Start();
-        m_iUnk188 = 1;
+        m_iSpraying = 1;
     }
 }
 
@@ -148,7 +148,7 @@ void APropSprinkler::OnVisibilityChanged(TBOOL a_bOn)
 {
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
-    if (m_iUnk188) {
+    if (m_iSpraying) {
         if (a_bOn)
             Start();
         else

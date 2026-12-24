@@ -72,8 +72,8 @@ TBOOL AWorldShaderHAL::Create()
     m_uiUnk70 = 0;
     Validate();
     TShader::Create();
-    m_pUnk74 = CreateMaterial("no_mat");
-    m_pUnk74->Create(0);
+    m_pNoMaterial = CreateMaterial("no_mat");
+    m_pNoMaterial->Create(0);
     return TTRUE;
 }
 
@@ -358,14 +358,14 @@ TBOOL AWorldMeshHAL::Render()
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(*pMatrix);
 
-    pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
+    pPacket->m_uiSkeletonInstance = (TUINT32)pContext->m_pCurrentSkeletonInstance;
     pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     if (iClip == 0)
         pPacket->SetLightDirection(TVector3(1.0f, 0.0f, 0.0f));
     else
         pPacket->SetLightDirection(TVector3(0.0f, 0.0f, 0.0f));
-    pPacket->SetAlpha(pContext->m_fUnk3B0);
+    pPacket->SetAlpha(pContext->m_fAlphaBlend);
     return TTRUE;
 }
 
@@ -380,7 +380,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     TMutexLock oLock(lbl_801957EC);
 
     if (lbl_80195808 != 0) {
-        if (pPacket->m_oUnk70.x != 0.0f)
+        if (pPacket->m_oLightDirection.x != 0.0f)
             Unk8003E870(1);
         else
             Unk8003E870(0);
@@ -396,7 +396,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
         Unk8003E1E4(1, 0);
 
     TMatrix44 *pMatrix = &pPacket->m_oModelViewMatrix;
-    GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_auiUnk7C };
+    GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
     Unk8003D824(1, oColour);
     Unk8003972C();
     Unk80038EA4(9, pUnk->m_auiUnk30[1]);
@@ -421,7 +421,7 @@ TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pUnk)
     m_bUnk18 = 0;
     Validate();
     m_pUnk14 = a_pUnk;
-    Unk80015714(a_pUnk->m_pUnk20, a_pUnk->m_uiUnk24);
+    Unk80015714(a_pUnk->m_pUnk20, a_pUnk->m_uiCacheSize);
     m_State |= State_Created;
     return TTRUE;
 }

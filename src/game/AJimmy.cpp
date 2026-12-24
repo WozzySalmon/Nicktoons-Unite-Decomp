@@ -290,7 +290,7 @@ void AJimmy::UpdateWeaponAttachments()
     oMatrix = Multiply(oLocal, oHand);
     m_pWeaponInUse->GetModel()->SetMatrix(oMatrix);
     if (m_iWeapon == 3) {
-        AModelInstance *pGoggles = m_pUnk54C->m_pUnk18;
+        AModelInstance *pGoggles = m_pUnk54C->m_pGoggles;
         TMatrix44 oHead;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -1191,9 +1191,9 @@ void AJimmy::UpdateScale(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateScale(a_fDeltaTime);
     m_pAirBlaster->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
     m_pUnk54C->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
-    m_pUnk54C->m_pUnk18->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
+    m_pUnk54C->m_pGoggles->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
     m_pUnk550->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
-    m_pUnk554->m_pUnk30->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
+    m_pUnk554->m_pHelmet->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
     m_pUnk554->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
 }
 

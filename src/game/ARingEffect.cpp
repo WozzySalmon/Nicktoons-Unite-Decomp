@@ -90,7 +90,7 @@ void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, APa
     m_fUnk18 = 2.3f;
     m_iKey = a_iKey;
     m_apUnk04[0] = a_pUnk1;
-    m_fUnkA4 = a_fUnk;
+    m_fStartScale = a_fUnk;
     a_pUnk1->m_fUnk5C = a_fUnk * 2.3f;
     m_apUnk04[1]->m_fUnk5C = m_fUnk18 * a_fUnk;
     m_apUnk04[2]->m_fUnk5C = a_fUnk * 1.6f;
@@ -126,10 +126,10 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
         return 0;
     }
     m_fUnk18 = a_fDeltaTime * -4.2f + m_fUnk18;
-    m_apUnk04[0]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
+    m_apUnk04[0]->m_fUnk5C = m_fUnk18 * m_fStartScale;
     AKeyframedValue *pFirst = &m_oUnk1C;
     AKeyframedValue *pSecond = &m_oUnk60;
-    m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
+    m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fStartScale;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fValue = pFirst->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);

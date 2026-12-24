@@ -23,21 +23,21 @@ TDEFINE_CLASS(APropSwitchQuarterBackSmash, APropSwitch, 0x10000, 16);
 
 APropSwitchQuarterBackSmash::APropSwitchQuarterBackSmash()
     : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "wallslam")),
-      m_pUnk190(TNULL),
-      m_iUnk194(0)
+      m_pSmashAnimation(TNULL),
+      m_iFired(0)
 {
 }
 
 APropSwitchQuarterBackSmash::~APropSwitchQuarterBackSmash()
 {
-    if (m_pAnimD0 && m_pUnk190) {
+    if (m_pAnimD0 && m_pSmashAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk190);
+            oRef->RemoveAnimation(m_pSmashAnimation);
         }
-        if (m_pUnk190)
-            delete m_pUnk190;
+        if (m_pSmashAnimation)
+            delete m_pSmashAnimation;
     }
 }
 
@@ -46,9 +46,9 @@ void APropSwitchQuarterBackSmash::OnTouched(TObject &a_rObject, TVector4 *a_pUnk
     TBOOL bSkip = 1;
     if (lbl_8019727C == *(TINT *)a_pUnk3)
         bSkip = 0;
-    if (bSkip == 0 && (IsEnemyLaunched(a_rObject) == 1 || IsJimmySmashing(a_rObject) == 1) && m_iUnk194 == 0) {
-        m_iUnk194 = 1;
-        if (m_pUnk190)
+    if (bSkip == 0 && (IsEnemyLaunched(a_rObject) == 1 || IsJimmySmashing(a_rObject) == 1) && m_iFired == 0) {
+        m_iFired = 1;
+        if (m_pSmashAnimation)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
         APropSwitch::HandleMessage(&a_rObject, 0x71, TNULL);
     }
@@ -58,15 +58,15 @@ void APropSwitchQuarterBackSmash::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pSmashAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk190);
+    if (m_pSmashAnimation->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pSmashAnimation);
     } else {
-        if (m_pUnk190)
-            delete m_pUnk190;
-        m_pUnk190 = TNULL;
+        if (m_pSmashAnimation)
+            delete m_pSmashAnimation;
+        m_pSmashAnimation = TNULL;
     }
     ANTWorldEntityAnimated::PostCreate();
 }

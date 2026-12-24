@@ -27,7 +27,7 @@ public:
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
 
     virtual void SetHeldLook(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
-    virtual TBOOL CanBeThrown(); // slot 85: returns m_iUnk1FC ("CanBeThrown")
+    virtual TBOOL CanBeThrown(); // slot 85: returns m_iCanBeThrown ("CanBeThrown")
     virtual TBOOL IsHeld(); // slot 86: APropBomb's slot 49 tests it
     virtual void OnReleased(); // slot 87
     virtual void CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88
@@ -43,27 +43,27 @@ public:
 
     TVector4 m_vUnk170; // 0x170: zero in the parent's constructor
     TINT m_iUnk180;     // 0x180: APropBomb's helper searches only when it is set
-    TFLOAT m_fUnk184;   // 0x184: "ObjectWeight"
+    TFLOAT m_fObjectWeight;   // 0x184: "ObjectWeight"
     TINT m_iUnk188;     // 0x188
     TINT m_iUnk18C;     // 0x18C
     TFLOAT m_fUnk190;   // 0x190
-    ANTWorldEntity *m_pUnk194; // 0x194: the player that threw an APropBomb
-    TINT m_iUnk198;     // 0x198: the bomb's pickup state
+    ANTWorldEntity *m_pThrower; // 0x194: the player that threw an APropBomb
+    TINT m_iPickupState;     // 0x198: the bomb's pickup state
     TINT m_iUnk19C;     // 0x19C
     TINT m_iUnk1A0;     // 0x1A0
     TINT m_iUnk1A4;     // 0x1A4: APropBomb's helper reports this count
-    TINT m_iUnk1A8;     // 0x1A8: "RespawnOnBreak"
+    TINT m_iRespawnOnBreak;     // 0x1A8: "RespawnOnBreak"
     TUINT8 m_aUnk1AC[0x4]; // 0x1AC..0x1AF
     TMatrix44 m_oMat1B0; // 0x1B0: the identity matrix
     TINT m_iUnk1F0;      // 0x1F0
     TFLOAT m_fUnk1F4;    // 0x1F4
     TFLOAT m_fUnk1F8;    // 0x1F8
-    TINT m_iUnk1FC;      // 0x1FC: "CanBeThrown"
+    TINT m_iCanBeThrown;      // 0x1FC: "CanBeThrown"
     TFLOAT m_fUnk200;    // 0x200
     TINT m_iUnk204;      // 0x204
-    ANTWorldEntity *m_pUnk208; // 0x208: the entity the bomb hit
-    TINT m_iUnk20C;      // 0x20C: 1 while a target is being pulled in
-    ANTWorldEntity *m_pUnk210; // 0x210: the target entity
+    ANTWorldEntity *m_pHitEntity; // 0x208: the entity the bomb hit
+    TINT m_iPullingTarget;      // 0x20C: 1 while a target is being pulled in
+    ANTWorldEntity *m_pPulledTarget; // 0x210: the target entity
     TUINT8 m_aUnk214[0xC]; // 0x214..0x21F
     TQuaternion m_qUnk220; // 0x220: the identity quaternion
     TQuaternion m_qUnk230; // 0x230: the identity quaternion

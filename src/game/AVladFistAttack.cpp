@@ -30,8 +30,8 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     : m_pOwner(a_pOwner)
-    , m_iUnk3C(0)
-    , m_fUnk48(-1.0f)
+    , m_iRunning(0)
+    , m_fStopDelay(-1.0f)
 {
     {
         AModelManager *pManager = lbl_801958A0;
@@ -105,7 +105,7 @@ AVladFistAttack::~AVladFistAttack()
 
 void AVladFistAttack::Start()
 {
-    m_iUnk3C = 1;
+    m_iRunning = 1;
     TVector4 vPosition;
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         TMatrix44 oHand;
@@ -133,24 +133,24 @@ void AVladFistAttack::Start()
 void AVladFistAttack::Cancel()
 {
     Stop();
-    m_fUnk48 = -1.0f;
+    m_fStopDelay = -1.0f;
 }
 
 void AVladFistAttack::Stop()
 {
-    if (m_iUnk3C == 1) {
-        m_iUnk3C = 0;
-        m_fUnk48 = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fDelayAfterFist;
+    if (m_iRunning == 1) {
+        m_iRunning = 0;
+        m_fStopDelay = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fDelayAfterFist;
         ShowModels(0);
     }
 }
 
 void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk3C == 0 && m_fUnk48 == -1.0f)
+    if (m_iRunning == 0 && m_fStopDelay == -1.0f)
         return;
 
-    m_fUnk48 = (m_fUnk48 > 0.0f) ? m_fUnk48 - a_fDeltaTime : -1.0f;
+    m_fStopDelay = (m_fStopDelay > 0.0f) ? m_fStopDelay - a_fDeltaTime : -1.0f;
 
     for (TINT i = 0; i < 2; i++) {
         m_aScales[i].Update(a_fDeltaTime);

@@ -507,13 +507,13 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (s_strComboLeft.m_oString == pEntry->m_strName) {
         bHandled = TTRUE;
     } else if (s_strGhostWailAttackStart.m_oString == pEntry->m_strName) {
-        if (m_pUnk55C->m_iUnk20 == 1) {
+        if (m_pUnk55C->m_iWailState == 1) {
             m_pAnimD0->PlayAnimation(s_strGhostWailAttack.m_oString);
             m_pUnk55C->StartWail();
         }
         bHandled = TTRUE;
     } else if (s_strGhostWailAttack.m_oString == pEntry->m_strName) {
-        if (m_pUnk55C->m_iUnk20 == 1) {
+        if (m_pUnk55C->m_iWailState == 1) {
             m_pAnimD0->PlayAnimation(s_strGhostWailAttackEnd.m_oString);
             m_pUnk55C->EndWail();
         }
@@ -927,7 +927,7 @@ TINT ADanny::CanGhostWail()
 
 void ADanny::StopGhostWail()
 {
-    if (m_pUnk55C->m_iUnk20 != 0) {
+    if (m_pUnk55C->m_iWailState != 0) {
         m_pUnk55C->EndWail();
         if (m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttack.m_oString) == 1) {
             m_pAnimD0->StopAnimation(s_strGhostWailAttack.m_oString);
@@ -959,8 +959,8 @@ TFLOAT ADanny::GetRunSpeed()
 TFLOAT ADanny::GetWalkSpeed()
 {
     if (m_pPossessedCharacter)
-        return m_pPossessedCharacter->m_fUnk158 + m_pPossessedCharacter->m_fUnk158 * m_pPossessedCharacter->m_fSpeedBoost;
-    return m_fUnk158 + m_fUnk158 * m_fSpeedBoost;
+        return m_pPossessedCharacter->m_fSpeed + m_pPossessedCharacter->m_fSpeed * m_pPossessedCharacter->m_fSpeedBoost;
+    return m_fSpeed + m_fSpeed * m_fSpeedBoost;
 }
 
 TINT ADanny::GetState()
@@ -1018,7 +1018,7 @@ void ADanny::PlayStateAnimation(TINT a_iUnk)
         bHandled = TTRUE;
         break;
     case 22:
-        if (m_pUnk558->m_iUnk1C != 0) {
+        if (m_pUnk558->m_iSecondMode != 0) {
             if (!m_pAnimD0->IsPlayingAnimation(s_strPhaseJump.m_oString))
                 m_pAnimD0->PlayAnimation(s_strPhaseJump.m_oString);
             bHandled = TTRUE;

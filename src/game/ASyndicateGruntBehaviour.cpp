@@ -32,7 +32,7 @@ ASyndicateGruntBehaviour::ASyndicateGruntBehaviour()
 {
     m_fUnkCC = 4.0f;
     m_fUnk18 = 0.0f;
-    m_iUnk120 = 0;
+    m_iTargetRequestState = 0;
 }
 
 ASyndicateGruntBehaviour::~ASyndicateGruntBehaviour() {}
@@ -233,8 +233,8 @@ void ASyndicateGruntBehaviour::SetAttackState(ANTCharEntity *a_pTarget, TINT a_i
         return;
     if (a_iState == 1)
         RegisterAttacker(a_pTarget);
-    if (a_iState != 0 || m_iUnk120 != 0) {
-        m_iUnk120 = a_iState;
+    if (a_iState != 0 || m_iTargetRequestState != 0) {
+        m_iTargetRequestState = a_iState;
         g_oUnk80128060.SetAttackState(a_pTarget, a_iState);
     }
 }

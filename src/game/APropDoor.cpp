@@ -28,34 +28,34 @@ TDEFINE_CLASS_NORUNTIME(APropDoor, AWorldPropAnimated, 0x10000, 1);
 APropDoor::APropDoor()
 {
     m_iUnk174 = 1;
-    m_iUnk170 = 3;
-    m_iUnk184 = 0;
-    m_bUnk188 = TFALSE;
-    m_pUnk18C = TNULL;
+    m_iDoorState = 3;
+    m_iClosing = 0;
+    m_bStayOpen = TFALSE;
+    m_pOpenAnimation = TNULL;
     m_iUnk178 = 1;
-    m_fUnk180 = 0.0f;
-    m_pUnk190 = TNULL;
-    m_pUnk194 = TNULL;
+    m_fCloseTime = 0.0f;
+    m_pCloseAnimation = TNULL;
+    m_pPlaying = TNULL;
     m_ucEntityBits |= 0x80;
 }
 
 APropDoor::~APropDoor()
 {
     if (m_pAnimD0) {
-        if (m_pUnk18C) {
+        if (m_pOpenAnimation) {
             TRef<ANamedAnimationSet> oSet;
             oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oSet->RemoveAnimation(m_pUnk18C);
+            oSet->RemoveAnimation(m_pOpenAnimation);
         }
-        if (m_pUnk18C)
-            delete m_pUnk18C;
-        if (m_pUnk190) {
+        if (m_pOpenAnimation)
+            delete m_pOpenAnimation;
+        if (m_pCloseAnimation) {
             TRef<ANamedAnimationSet> oSet;
             oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oSet->RemoveAnimation(m_pUnk190);
+            oSet->RemoveAnimation(m_pCloseAnimation);
         }
-        if (m_pUnk190)
-            delete m_pUnk190;
+        if (m_pCloseAnimation)
+            delete m_pCloseAnimation;
     }
 }
 
@@ -86,21 +86,21 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
         oRef->SetMatrix(GetTransform());
     }
 
-    if (m_iUnk170 == 0) {
+    if (m_iDoorState == 0) {
         if (m_pAnimD0->IsAnimationDone(lbl_80196E74) == 1) {
-            m_iUnk170 = 1;
-            m_pUnk194 = TNULL;
+            m_iDoorState = 1;
+            m_pPlaying = TNULL;
         }
     }
-    if (m_iUnk170 == 2 && m_pAnimD0->IsAnimationDone(lbl_80196E50) == 1) {
-        m_iUnk170 = 3;
-        m_pUnk194 = TNULL;
+    if (m_iDoorState == 2 && m_pAnimD0->IsAnimationDone(lbl_80196E50) == 1) {
+        m_iDoorState = 3;
+        m_pPlaying = TNULL;
     }
-    if (m_iUnk184 != 0) {
-        m_fUnk180 -= a_fDeltaTime;
-        if (m_fUnk180 <= 0.0f) {
-            m_iUnk184 = 0;
-            m_pUnk194->SetSpeed(1.0f);
+    if (m_iClosing != 0) {
+        m_fCloseTime -= a_fDeltaTime;
+        if (m_fCloseTime <= 0.0f) {
+            m_iClosing = 0;
+            m_pPlaying->SetSpeed(1.0f);
         }
     }
 }
@@ -111,12 +111,12 @@ TSTRIPPED TFLOAT APropDoor::UnkStripped1() { return 0.0f; }
 
 void APropDoor::Open()
 {
-    if (m_bUnk188 == 0) {
-        if (m_iUnk170 == 1) {
-            m_iUnk170 = 2;
-            m_pUnk194 = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E50);
-        } else if (m_iUnk170 == 0) {
-            m_iUnk170 = 2;
+    if (m_bStayOpen == 0) {
+        if (m_iDoorState == 1) {
+            m_iDoorState = 2;
+            m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E50);
+        } else if (m_iDoorState == 0) {
+            m_iDoorState = 2;
             PlayDoorAnimation(lbl_80196E50);
         }
     }
@@ -124,11 +124,11 @@ void APropDoor::Open()
 
 void APropDoor::Close()
 {
-    if (m_iUnk170 == 3) {
-        m_iUnk170 = 0;
-        m_pUnk194 = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E74);
-    } else if (m_iUnk170 == 2) {
-        m_iUnk170 = 0;
+    if (m_iDoorState == 3) {
+        m_iDoorState = 0;
+        m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E74);
+    } else if (m_iDoorState == 2) {
+        m_iDoorState = 0;
         PlayDoorAnimation(lbl_80196E74);
     }
 }
@@ -156,9 +156,9 @@ void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
     }
 
     pObject->KillAllAnimations();
-    m_pUnk194 = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(a_rName);
-    m_pUnk194->SetTime(fSpeed);
-    m_pUnk194->SetWeight(1.0f);
+    m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(a_rName);
+    m_pPlaying->SetTime(fSpeed);
+    m_pPlaying->SetWeight(1.0f);
 }
 
 void APropDoor::FinishDoorAnimation()
@@ -169,8 +169,8 @@ void APropDoor::FinishDoorAnimation()
         fTime = 0.0f;
     else
         fTime = pAnimation->GetDuration();
-    m_pUnk194->SetTime(fTime);
-    m_pUnk194->SetWeight(1.0f);
+    m_pPlaying->SetTime(fTime);
+    m_pPlaying->SetWeight(1.0f);
 }
 
 void APropDoor::SetHalfSize(const TVector4 &a_rcColour)
@@ -199,7 +199,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetValue(oDimensions, "AABBDimensions");
     }
     SetHalfSize(oDimensions);
-    a_pProperties->GetIntAsBool(m_bUnk188, "StayOpen");
+    a_pProperties->GetIntAsBool(m_bStayOpen, "StayOpen");
     CreateAnimations();
 
     TModel *pModel;
@@ -220,13 +220,13 @@ void APropDoor::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk18C = new ANamedAnimation(&lbl_80197624);
-    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pOpenAnimation = new ANamedAnimation(&lbl_80197624);
+    m_pCloseAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
 
-    if (m_pUnk18C->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
-        pSet->AddAnimation(m_pUnk18C);
-    if (m_pUnk190->Create(&lbl_80196E50, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
-        pSet->AddAnimation(m_pUnk190);
+    if (m_pOpenAnimation->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+        pSet->AddAnimation(m_pOpenAnimation);
+    if (m_pCloseAnimation->Create(&lbl_80196E50, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+        pSet->AddAnimation(m_pCloseAnimation);
 }

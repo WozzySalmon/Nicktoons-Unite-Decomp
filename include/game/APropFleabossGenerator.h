@@ -33,11 +33,11 @@ public:
     TRef<AModelInstance> m_oUnk124;      // 0x124
     TRef<AModelInstance> m_oUnk128;      // 0x128
     AParticleSystemGeneric *m_apUnk12C[3];      // 0x12C
-    TINT m_iUnk138;                   // 0x138: the "dummy05" bone
+    TINT m_iCentreBone;                   // 0x138: the "dummy05" bone
     ALinearPair m_oUnk13C;           // 0x13C
     ALinearPair m_oUnk150;           // 0x150
     ALinearPair m_oUnk164;           // 0x164
-    TINT m_aiUnk178[4];               // 0x178..0x184: "dummy0%d" bones
+    TINT m_aiDummyBones[4];               // 0x178..0x184: "dummy0%d" bones
     TFLOAT m_fUnk188;                 // 0x188
     TUINT8 m_aUnk18C[4];              // 0x18C..0x18F
 };

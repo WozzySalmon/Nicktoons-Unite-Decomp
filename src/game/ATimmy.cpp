@@ -97,8 +97,8 @@ TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
 ATimmy::ATimmy()
     : APlayerEntity(1, lbl_80195920 ? lbl_80197288 : lbl_80197280)
     , m_iUnk540(0)
-    , m_iUnk544(-1)
-    , m_iUnk548(-1)
+    , m_iHandBone(-1)
+    , m_iForearmBone(-1)
     , m_iUnk550(0)
     , m_pRemedy560(TNULL)
     , m_iUnk568(0)
@@ -119,8 +119,8 @@ ATimmy::ATimmy()
         TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
         ANTCharEntity::SetHalfSize(vColour);
     }
-    m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
-    m_iUnk548 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_forearm"));
+    m_iHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iForearmBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_forearm"));
     m_pWeapon554 = new AWeaponStarFlinger;
     m_pWeapon554->AttachTo(this);
     m_pActiveWeapon = m_pWeapon554;
@@ -234,15 +234,15 @@ void ATimmy::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnk400 == 1) {
                 if (m_iUnk404 == 0) {
                     m_iUnk578 = 0;
-                    m_pUnk57C = TNULL;
-                } else if (m_iWeapon == 2 && m_pUnk57C != TNULL) {
+                    m_pValve = TNULL;
+                } else if (m_iWeapon == 2 && m_pValve != TNULL) {
                     SetState(0xAB, -1.0f);
                     m_iUnk578 = 0;
                 }
             }
         } else {
             m_iUnk578 = 0;
-            m_pUnk57C = TNULL;
+            m_pValve = TNULL;
         }
     }
 }
@@ -306,8 +306,8 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             bHandled = TTRUE;
         } else if (g_strTouchValve.m_oString == pFrame->m_strName) {
             bHandled = TTRUE;
-            ((ANTWorldEntity *)m_pUnk57C)->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
-            m_pUnk57C = TNULL;
+            ((ANTWorldEntity *)m_pValve)->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
+            m_pValve = TNULL;
         } else if (g_strShowProp.m_oString == pFrame->m_strName) {
             m_aModel598[m_iUnk594]->SetVisible(1);
         } else if (g_strHideProp.m_oString == pFrame->m_strName) {
@@ -397,7 +397,7 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         SetState(2, -1.0f);
     } else if (g_strOpenValve.m_oString == pFrame->m_strName) {
-        m_pUnk57C = TNULL;
+        m_pValve = TNULL;
         m_iUnk578 = 0;
         SetState(2, -1.0f);
     } else if (g_strAmusing01.m_oString == pFrame->m_strName || g_strAmusing02.m_oString == pFrame->m_strName) {
@@ -1050,7 +1050,7 @@ TINT ATimmy::UseTarget(void *a_pUnk)
         vDir.Multiply(-1.0f);
         WalkTo(&m_vUnk580, &vDir);
         m_iUnk578 = 1;
-        m_pUnk57C = a_pUnk;
+        m_pValve = a_pUnk;
         return 1;
     }
     return APlayerEntity::UseTarget(a_pUnk);

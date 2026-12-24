@@ -34,7 +34,7 @@ void AShieldCalamitous::Raise()
     m_pCollision->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
     v.Add(m_vUnk1B0);
-    AShieldTurningEffect *pUnk = m_aUnk180;
+    AShieldTurningEffect *pUnk = m_aTurningEffects;
     TINT i = 3;
     do {
         pUnk->Start(v);
@@ -58,7 +58,7 @@ void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
     v.Add(m_vUnk1B0);
     AShield::SetPosition(v);
     v.y += m_fUnk174 * lbl_80198384;
-    AShieldTurningEffect *pUnk = m_aUnk180;
+    AShieldTurningEffect *pUnk = m_aTurningEffects;
     TINT i = 3;
     do {
         pUnk->SetPosition(v);
@@ -68,7 +68,7 @@ void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
 
 void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk15C == 0)
+    if (m_iShieldUp == 0)
         return;
     const TClass *pBossClass = &ACalamitous::ms_oClass;
     TObject *pObject = (TObject *)a_pUnk;

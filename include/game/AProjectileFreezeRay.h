@@ -20,7 +20,7 @@
 class TUnk7F1820F8Obj {
 public:
     TUINT8 m_aUnk00[0x20]; // 0x0..0x1F
-    void *m_pUnk20;        // 0x20: the collision filter
+    void *m_pCollision;        // 0x20: the collision filter
 };
 
 class APropTrigger;
@@ -51,14 +51,14 @@ public:
     TUnk7F1820F8Obj *m_pUnk40;     // 0x40
     TUINT8 m_aUnk44[0xC];          // 0x44..0x4F
     TVector4 m_vUnk50;             // 0x50
-    TFLOAT m_fUnk60;               // 0x60: time to the first trace
-    TFLOAT m_fUnk64;               // 0x64: time to the next trail matrix
-    AParticleEmitter *m_pUnk68;     // 0x68: the trail effect
-    TINT m_iUnk6C;                 // 0x6C: toggled after every trail
-    TMatrix44 m_aoUnk70[16];       // 0x70: the trail matrices
-    TINT m_iUnk470;                // 0x470: the next matrix to write
-    TINT m_iUnk474;                // 0x474: hit flag
-    TINT m_iUnk478;                // 0x478: set by the query callback when it hits an entity that slot 0x1C0 accepts
+    TFLOAT m_fTraceTime;               // 0x60: time to the first trace
+    TFLOAT m_fTrailTime;               // 0x64: time to the next trail matrix
+    AParticleEmitter *m_pTrail;     // 0x68: the trail effect
+    TINT m_iTrailToggle;                 // 0x6C: toggled after every trail
+    TMatrix44 m_aTrailMatrices[16];       // 0x70: the trail matrices
+    TINT m_iNextMatrix;                // 0x470: the next matrix to write
+    TINT m_iHit;                // 0x474: hit flag
+    TINT m_iHitFreezable;                // 0x478: set by the query callback when it hits an entity that slot 0x1C0 accepts
     TUINT8 m_aUnk47C[4];           // 0x47C..0x47F, alignment padding
 };
 

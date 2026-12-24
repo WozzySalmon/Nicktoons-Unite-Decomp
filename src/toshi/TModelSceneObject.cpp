@@ -139,7 +139,7 @@ TBOOL TModelSceneObject::RenderIfVisible()
             return TFALSE;
         if (iClipFlags != 0) {
             iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetUnkPlanes(), iClipFlags,
-                                                             pContext->m_iUnkClip);
+                                                             pContext->m_iClipFlags);
             if (iClipFlags < 0)
                 return TFALSE;
         }
@@ -185,29 +185,29 @@ TBOOL TModelSceneObject::RenderIfVisible()
         iLOD = pModel->m_iNumLODs - 1;
 
     SetFade(pContext, 0x400, pContext->m_vUnk170.w, fDistance, s_fContextFade1Start, s_fContextFade1End);
-    SetFade(pContext, 0x800, pContext->m_fUnk3B4, fDistance, s_fContextFade2Start, s_fContextFade2End);
+    SetFade(pContext, 0x800, pContext->m_fDistanceFade, fDistance, s_fContextFade2Start, s_fContextFade2End);
 
     m_pModelInstance->SetLOD(iLOD);
     pTransform->Push();
     pContext->m_uiClipFlags = iClipFlags;
 
-    TFLOAT fOldShadeCoeff = pContext->m_fUnk3B8;
-    TFLOAT fOldAlphaBlend = pContext->m_fUnk3B0;
-    pContext->m_fUnk3B8 = m_fShadeCoeff;
+    TFLOAT fOldShadeCoeff = pContext->m_fShadeCoefficient;
+    TFLOAT fOldAlphaBlend = pContext->m_fAlphaBlend;
+    pContext->m_fShadeCoefficient = m_fShadeCoeff;
 
     TBOOL bAlphaBlend = TFALSE;
     if (m_eFlags & FLAGS_OPACITY) {
-        pContext->m_fUnk3B0 = m_fOpacity;
+        pContext->m_fAlphaBlend = m_fOpacity;
         bAlphaBlend = TTRUE;
     }
 
     m_pModelInstance->Render();
 
     if (bAlphaBlend)
-        pContext->m_fUnk3B0 = fOldAlphaBlend;
+        pContext->m_fAlphaBlend = fOldAlphaBlend;
 
     pContext->m_uiClipFlags = uiOldClipFlags;
-    pContext->m_fUnk3B8 = fOldShadeCoeff;
+    pContext->m_fShadeCoefficient = fOldShadeCoeff;
     pTransform->Pop();
     return TTRUE;
 }

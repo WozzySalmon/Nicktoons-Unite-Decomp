@@ -29,13 +29,13 @@ public:
     virtual TINT HasGlow() { return 1; } // slot 85
 
     TINT m_iUnk170;   // 0x170
-    TINT m_iUnk174;   // 0x174
-    TFLOAT m_fUnk178; // 0x178
+    TINT m_iTriggerOnce;   // 0x174
+    TFLOAT m_fDelay; // 0x178
     TFLOAT m_fUnk17C; // 0x17C
     TFLOAT m_fUnk180; // 0x180
     TFLOAT m_fUnk184; // 0x184
     TINT m_iUnk188;   // 0x188
-    TINT m_iUnk18C;   // 0x18C
+    TINT m_iActivated;   // 0x18C
 };
 
 #endif

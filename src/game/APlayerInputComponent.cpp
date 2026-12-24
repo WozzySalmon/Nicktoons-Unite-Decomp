@@ -100,7 +100,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
             (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)) {
-            TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fSpeedBoost + pPlayer->m_fUnk158) /
+            TFLOAT fLimit = (pPlayer->m_fSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fSpeed) /
                             (pPlayer->m_fMoveSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fMoveSpeed);
             if (((AMotorComponent *)m_pUnk18)->IsMovementLocked() == 0) {
                 if (m_vMovement.Magnitude() > fLimit)

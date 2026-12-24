@@ -20,7 +20,7 @@ AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 
     : AShield(lbl_80197000, TString8("fx_crockershieldglow"), a_pUnk, 1.0f)
 {
     UpdateRadius();
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         *pp = new ACrockerShieldEffect();
@@ -32,7 +32,7 @@ AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 
 
 AShieldCalamitousCrocker::~AShieldCalamitousCrocker()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -54,7 +54,7 @@ void AShieldCalamitousCrocker::Lower()
 
 void AShieldCalamitousCrocker::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C == 1)
+    if (m_iShieldUp == 1)
         AShield::Tick(a_fDeltaTime);
 }
 
@@ -69,7 +69,7 @@ void AShieldCalamitousCrocker::SetPosition(const TVector4 &a_rcPosition)
 void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TObject *pObject = (TObject *)a_pUnk;
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         TClass *pClass = &ACalamitous::ms_oClass;
         if (!pObject->GetClass()->IsA(pClass) && !HasEffectFor(pObject)) {
             AShieldEffect *p = FindFreeEffect();

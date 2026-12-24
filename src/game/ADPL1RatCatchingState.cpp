@@ -44,7 +44,7 @@ ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
     AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "BoxGhost")));
     if (pBoxGhost != TNULL)
         m_pBoxGhost = pBoxGhost;
-    ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0;
+    ASubquestItemManager::ms_pSingleton->m_iCurrentItem = 0;
     ASubquestItemManager::ms_pSingleton->ClearTokens();
 }
 
@@ -82,7 +82,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
             if (m_pBoxGhost != TNULL)
                 m_pBoxGhost->OnGameWon();
             AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(0);
-            ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0xB;
+            ASubquestItemManager::ms_pSingleton->m_iCurrentItem = 0xB;
             ASubquestItemManager::ms_pSingleton->ClearTokens();
             m_pOwnerState->RemoveChildState(this);
             return TFALSE;

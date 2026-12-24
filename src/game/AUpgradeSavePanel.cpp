@@ -14,7 +14,7 @@
 
 AUpgradeSavePanel::AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk)
     : AUpgradePanel(a_pState), m_iUnk50(13), m_iUnk90(g_oTheApp.m_unk70), m_iUnk94(0), m_iUnk98(a_iUnk),
-      m_pUnk9C(TNULL), m_iUnkA0(0)
+      m_pUnk9C(TNULL), m_iAnswer(0)
 {
     OpenSaveState();
 }
@@ -26,15 +26,15 @@ AUpgradeSavePanel::~AUpgradeSavePanel()
 void AUpgradeSavePanel::SetAnswer(TINT a_iUnk)
 {
     if (a_iUnk != 0)
-        m_iUnkA0 = 1;
+        m_iAnswer = 1;
     else
-        m_iUnkA0 = 2;
+        m_iAnswer = 2;
 }
 
 void AUpgradeSavePanel::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkA0 != 0) {
-        if (m_iUnkA0 == 1) {
+    if (m_iAnswer != 0) {
+        if (m_iAnswer == 1) {
             m_pUnk4C->OnAnswer(7);
         } else {
             m_pUnk4C->OnAnswer(m_iUnk98 != 0 ? 6 : 7);

@@ -27,15 +27,15 @@ TDEFINE_CLASS(AProjectileFleabotBomb, AProjectile, 0x10000, 16);
 AProjectileFleabotBomb::AProjectileFleabotBomb()
     : AProjectile(0x18),
       m_pOwner40(TNULL),
-      m_pUnk44(TNULL),
-      m_iUnk50(0),
-      m_iUnk54(-1),
+      m_pEffect(TNULL),
+      m_iHeld(0),
+      m_iBone(-1),
       m_fUnk58(-1.0f),
       m_pUnk5C(TNULL),
       m_oUnk60(this, 0xF48723FF, 3.0f)
 {
-    m_apUnk48[0] = TNULL;
-    m_apUnk48[1] = TNULL;
+    m_apParticles[0] = TNULL;
+    m_apParticles[1] = TNULL;
 }
 
 AProjectileFleabotBomb::~AProjectileFleabotBomb() {}
@@ -76,25 +76,25 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     ResetLifeTime();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FC4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk44) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FC4);
+    if (m_pEffect) {
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196FC4);
         for (TINT i = 0; i <= 1; i++) {
-            m_apUnk48[i] = pObj->EmitOne();
-            if (m_apUnk48[i] == TNULL)
+            m_apParticles[i] = pObj->EmitOne();
+            if (m_apParticles[i] == TNULL)
                 continue;
 
-            m_apUnk48[i]->m_vUnk10 = a_rUnk10;
-            m_apUnk48[i]->m_fUnk5C = m_fUnk58;
-            SetRotation(m_apUnk48[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
+            m_apParticles[i]->m_vUnk10 = a_rUnk10;
+            m_apParticles[i]->m_fUnk5C = m_fUnk58;
+            SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
 
-    if (m_apUnk48[0])
-        SetUnk30(m_apUnk48[0], 0.0f, 0.0f, lbl_801984C8);
-    if (m_apUnk48[1])
-        SetUnk30(m_apUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
+    if (m_apParticles[0])
+        SetUnk30(m_apParticles[0], 0.0f, 0.0f, lbl_801984C8);
+    if (m_apParticles[1])
+        SetUnk30(m_apParticles[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oUnk60.Start();
 }
@@ -102,7 +102,7 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
 void AProjectileFleabotBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
-    m_iUnk50 = 0;
+    m_iHeld = 0;
     m_pUnk5C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FC8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
@@ -114,23 +114,23 @@ void AProjectileFleabotBomb::Finish()
 
     m_oUnk60.Stop();
     for (TINT i = 0; i < 2; ++i) {
-        if (m_apUnk48[i]) {
-            m_apUnk48[i]->Reset();
-            m_apUnk48[i] = TNULL;
+        if (m_apParticles[i]) {
+            m_apParticles[i]->Reset();
+            m_apParticles[i] = TNULL;
         }
     }
-    if (m_pUnk44) {
-        m_pUnk44->Kill();
-        m_pUnk44 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->Kill();
+        m_pEffect = TNULL;
     }
     if (m_pUnk5C) {
         m_pUnk5C->StopEmitting(0, 1);
         m_pUnk5C = TNULL;
     }
     AProjectile::Finish();
-    m_iUnk54 = -1;
+    m_iBone = -1;
     m_pOwner40 = TNULL;
-    m_iUnk50 = 0;
+    m_iHeld = 0;
 }
 
 void AProjectileFleabotBomb::OnLifeTimeEnd()
@@ -141,7 +141,7 @@ void AProjectileFleabotBomb::OnLifeTimeEnd()
 // The shadow is showing (it holds a particle).
 static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 {
-    return a_rShadow.m_pUnk8 != TNULL;
+    return a_rShadow.m_pParticle != TNULL;
 }
 
 void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
@@ -149,18 +149,18 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    if (m_iUnk50 != 0) {
+    if (m_iHeld != 0) {
         m_fUnk58 += a_fDeltaTime;
         if (m_fUnk58 > 1.0f)
             m_fUnk58 = 1.0f;
 
         TMatrix44 oMatrix;
-        m_pOwner40->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk54, oMatrix);
+        m_pOwner40->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
         m_vUnk10 = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
-            if (m_apUnk48[i]) {
-                m_apUnk48[i]->m_vUnk10 = m_vUnk10;
-                m_apUnk48[i]->m_fUnk5C = m_fUnk58;
+            if (m_apParticles[i]) {
+                m_apParticles[i]->m_vUnk10 = m_vUnk10;
+                m_apParticles[i]->m_fUnk5C = m_fUnk58;
             }
         }
         ResetLifeTime();
@@ -171,10 +171,10 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
-        if (m_apUnk48[0])
-            m_apUnk48[0]->m_vUnk10 = m_vUnk10;
-        if (m_apUnk48[1])
-            m_apUnk48[1]->m_vUnk10 = m_vUnk10;
+        if (m_apParticles[0])
+            m_apParticles[0]->m_vUnk10 = m_vUnk10;
+        if (m_apParticles[1])
+            m_apParticles[1]->m_vUnk10 = m_vUnk10;
         if (m_pUnk5C)
             m_pUnk5C->m_vPosition = m_vUnk10;
 

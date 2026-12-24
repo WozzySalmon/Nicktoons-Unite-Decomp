@@ -22,11 +22,11 @@ extern const TFLOAT lbl_801984C8;
 TDEFINE_CLASS(AProjectileWaterBomb, AProjectile, 0x10000, 16);
 
 AProjectileWaterBomb::AProjectileWaterBomb()
-    : AProjectile(0x1E), m_pUnk44(TNULL), m_pUnk50(TNULL),
-      m_oUnk54(this, 0xF4A023FF, 3.0f)
+    : AProjectile(0x1E), m_pSplashEffect1(TNULL), m_pSplashEffect2(TNULL),
+      m_oShadow(this, 0xF4A023FF, 3.0f)
 {
-    m_pUnk48[1] = m_pUnk48[0] = TNULL;
-    m_fUnk64 = 0.0f;
+    m_apSprayParticles[1] = m_apSprayParticles[0] = TNULL;
+    m_fTime = 0.0f;
 }
 
 AProjectileWaterBomb::~AProjectileWaterBomb() {}
@@ -61,32 +61,32 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
 
 void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_fUnk64 = 0.0f;
+    m_fTime = 0.0f;
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnk44 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk44) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
+    m_pSplashEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    if (m_pSplashEffect1) {
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pSplashEffect1)->GetEmitter(lbl_80197070);
         for (TINT i = 0; i <= 1; i++) {
-            m_pUnk48[i] = pObj->EmitOne();
-            if (m_pUnk48[i] == TNULL)
+            m_apSprayParticles[i] = pObj->EmitOne();
+            if (m_apSprayParticles[i] == TNULL)
                 continue;
 
-            m_pUnk48[i]->m_vUnk10 = a_rUnk10;
-            SetRotation(m_pUnk48[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
+            m_apSprayParticles[i]->m_vUnk10 = a_rUnk10;
+            SetRotation(m_apSprayParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
 
-    if (m_pUnk48[0])
-        SetUnk30(m_pUnk48[0], 0.0f, 0.0f, lbl_801984C8);
-    if (m_pUnk48[1])
-        SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
+    if (m_apSprayParticles[0])
+        SetUnk30(m_apSprayParticles[0], 0.0f, 0.0f, lbl_801984C8);
+    if (m_apSprayParticles[1])
+        SetUnk30(m_apSprayParticles[1], 0.0f, 0.0f, -lbl_801984C8);
 
-    m_oUnk54.Start();
-    m_pUnk50 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    m_oShadow.Start();
+    m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileWaterBomb::Finish()
@@ -94,20 +94,20 @@ void AProjectileWaterBomb::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    m_oUnk54.Stop();
+    m_oShadow.Stop();
     for (TINT i = 0; i <= 1; i++) {
-        if (m_pUnk48[i]) {
-            m_pUnk48[i]->Reset();
-            m_pUnk48[i] = TNULL;
+        if (m_apSprayParticles[i]) {
+            m_apSprayParticles[i]->Reset();
+            m_apSprayParticles[i] = TNULL;
         }
     }
-    if (m_pUnk44) {
-        m_pUnk44->Kill();
-        m_pUnk44 = TNULL;
+    if (m_pSplashEffect1) {
+        m_pSplashEffect1->Kill();
+        m_pSplashEffect1 = TNULL;
     }
-    if (m_pUnk50) {
-        m_pUnk50->StopEmitting(0, 1);
-        m_pUnk50 = TNULL;
+    if (m_pSplashEffect2) {
+        m_pSplashEffect2->StopEmitting(0, 1);
+        m_pSplashEffect2 = TNULL;
     }
     AWaterSplashManager::ms_pSingleton->StartSplash(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
     AProjectile::Finish();
@@ -121,7 +121,7 @@ void AProjectileWaterBomb::OnLifeTimeEnd()
 // The shadow is showing (it holds a particle).
 static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 {
-    return a_rShadow.m_pUnk8 != TNULL;
+    return a_rShadow.m_pParticle != TNULL;
 }
 
 void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
@@ -129,8 +129,8 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    m_fUnk64 += a_fDeltaTime;
-    if (m_fUnk64 > 5.0f) {
+    m_fTime += a_fDeltaTime;
+    if (m_fTime > 5.0f) {
         Finish();
         return;
     }
@@ -141,12 +141,12 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
     vDirection.Normalise();
     AProjectile::Update(a_fDeltaTime);
 
-    if (m_pUnk48[0])
-        m_pUnk48[0]->m_vUnk10 = m_vUnk10;
-    if (m_pUnk48[1])
-        m_pUnk48[1]->m_vUnk10 = m_vUnk10;
-    if (m_pUnk50)
-        m_pUnk50->m_vPosition = m_vUnk10;
+    if (m_apSprayParticles[0])
+        m_apSprayParticles[0]->m_vUnk10 = m_vUnk10;
+    if (m_apSprayParticles[1])
+        m_apSprayParticles[1]->m_vUnk10 = m_vUnk10;
+    if (m_pSplashEffect2)
+        m_pSplashEffect2->m_vPosition = m_vUnk10;
 
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
     ACollisionHitList oHits;
@@ -168,8 +168,8 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (HasParticle(m_oUnk54) == TTRUE)
-        m_oUnk54.UpdateBelowOwner();
+    if (HasParticle(m_oShadow) == TTRUE)
+        m_oShadow.UpdateBelowOwner();
 }
 
 TFLOAT AProjectileWaterBomb::UnkStripped1() { return -1.0f; }

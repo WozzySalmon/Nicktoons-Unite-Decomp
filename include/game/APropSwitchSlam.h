@@ -18,7 +18,7 @@ public:
     virtual void PostCreate();                                                                  // slot 35
     virtual TBOOL CanInteract() { return TFALSE; }                                               // slot 48
 
-    ANamedAnimation *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pSlamAnimation; // 0x190: the named animation
     TUINT8 m_aUnk194[0xC];   // 0x194..0x19F
 };
 

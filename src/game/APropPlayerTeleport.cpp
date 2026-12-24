@@ -32,7 +32,7 @@ T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::Erase(const Itera
 TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 
 APropPlayerTeleport::APropPlayerTeleport()
-    : m_vUnkD0(TVector4::VEC_ZERO), m_iUnk124(1), m_iUnk128(0), m_iUnk12C(1), m_fUnk130(1.0f)
+    : m_vRespawnPoint(TVector4::VEC_ZERO), m_iUnk124(1), m_iTriggerOnce(0), m_iForceUnshadow(1), m_fDelay(1.0f)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 }
@@ -67,7 +67,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     TVector4 vNormal = GetCentre();
     if (Unk7F2913C4(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
         AddPlayers();
-        if (m_iUnk128 == 1)
+        if (m_iTriggerOnce == 1)
             m_iUnk124 = 0;
     }
 }
@@ -82,11 +82,11 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(vDimensions);
     UpdateRadius();
     m_pCollision->m_vHalfSize = vDimensions;
-    pProperties->GetValue(m_vUnkD0, "RespawnPoint");
-    a_pProperties->GetIntAsBool(m_iUnk128, "TriggerOnce");
-    a_pProperties->GetFloat(m_fUnk130, "Delay");
-    if (!a_pProperties->GetIntAsBool(m_iUnk12C, "ForceUnshadow"))
-        m_iUnk12C = 1;
+    pProperties->GetValue(m_vRespawnPoint, "RespawnPoint");
+    a_pProperties->GetIntAsBool(m_iTriggerOnce, "TriggerOnce");
+    a_pProperties->GetFloat(m_fDelay, "Delay");
+    if (!a_pProperties->GetIntAsBool(m_iForceUnshadow, "ForceUnshadow"))
+        m_iForceUnshadow = 1;
 }
 
 TVector4 APropPlayerTeleport::GetPlayerSpot(TINT a_iIndex) const
@@ -100,7 +100,7 @@ TVector4 APropPlayerTeleport::GetPlayerSpot(TINT a_iIndex) const
         { 0.0f, 0.0f, 0.5f, 1.0f },
     };
     const TVector4 *pOffset = (const TVector4 *)s_aOffsets[a_iIndex];
-    return *pOffset + m_vUnkD0;
+    return *pOffset + m_vRespawnPoint;
 }
 
 void APropPlayerTeleport::PostCreate()
@@ -134,12 +134,12 @@ void APropPlayerTeleport::AddPlayers()
         if (pEntry == TNULL)
             continue;
 
-        if (pPlayer->GetClass() == &ADanny::ms_oClass && m_iUnk12C == 1)
+        if (pPlayer->GetClass() == &ADanny::ms_oClass && m_iForceUnshadow == 1)
             pPlayer->EndPossession();
         pPlayer->ResetPlayerState();
         pPlayer->DropBomb();
 
-        TFLOAT fDelay = m_fUnk130;
+        TFLOAT fDelay = m_fDelay;
         pEntry->m_pPlayer = pPlayer;
         pEntry->m_fDelay = fDelay;
         pPlayer->m_oComponents.m_pMotor->SetMovementLocked(1);
@@ -192,7 +192,7 @@ void APropPlayerTeleport::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk124 != 0) {
         AddPlayers();
-        if (m_iUnk128 != 0)
+        if (m_iTriggerOnce != 0)
             m_iUnk124 = 0;
     }
 }

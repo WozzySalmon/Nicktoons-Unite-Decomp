@@ -37,7 +37,7 @@ public:
     ALinearPair m_oUnk148;                // 0x148
     ALinearPair m_oUnk15C;                // 0x15C
     TINT m_iUnk170;                        // 0x170
-    TINT m_iUnk174;                        // 0x174: sound
+    TINT m_iSound;                        // 0x174: sound
     TUINT8 m_aUnk178[8];                   // 0x178..0x17F
 };
 

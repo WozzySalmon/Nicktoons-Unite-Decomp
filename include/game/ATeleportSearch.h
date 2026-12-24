@@ -26,10 +26,10 @@ public:
 
     AAINetwork::ClosestNodes m_oNodes; // 0x0: the candidates
     AAINetwork::ClosestNodes::Iterator m_itCandidate; // 0xFA4: the next candidate
-    AAINode *m_pUnkFAC;     // 0xFAC: the owner's closest node
+    AAINode *m_pClosestNode;     // 0xFAC: the owner's closest node
     void *m_pUnkFB0;        // 0xFB0
     void *m_pUnkFB4;        // 0xFB4
-    TBOOL m_bUnkFB8;        // 0xFB8: a search is active
+    TBOOL m_bSearching;        // 0xFB8: a search is active
     TBOOL m_bUnkFBC;        // 0xFBC
     TVector4 m_vUnkFC0;     // 0xFC0
     AAINode *m_pUnkFD0; // 0xFD0

@@ -138,7 +138,7 @@ inline TBOOL APropInteractable::IsHeld()
     return 0;
 }
 
-inline TINT APropInteractable::IsDead() { return m_iUnk1B6 <= 0; }
+inline TINT APropInteractable::IsDead() { return m_iHitPointsLeft <= 0; }
 
 inline TBOOL APropInteractable::Unk90()
 {
@@ -151,7 +151,7 @@ inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_
 
 inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
-inline APropHitListener *APropInteractable::GetHitListener() { return (APropHitListener *)m_iUnk2D8; }
+inline APropHitListener *APropInteractable::GetHitListener() { return (APropHitListener *)m_iHitListener; }
 
 inline TINT APropInteractable::CanBeFrozen()
 {
@@ -162,7 +162,7 @@ inline TINT APropInteractable::CanBeFrozen()
 
 inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
 
-inline TINT APropInteractable::GetSplashDamage() { return m_iUnk1BC; }
+inline TINT APropInteractable::GetSplashDamage() { return m_iSplashDamage; }
 
 inline TINT APropInteractable::IsVisible()
 {
@@ -205,58 +205,58 @@ static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntit
 APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
     : ACarryableProp(),
       m_vUnk170(TVector4::VEC_ZERO),
-      m_fUnk180(1.0f),
+      m_fObjectWeight(1.0f),
       m_pUnk184(TNULL),
       m_vUnk190(TVector4::VEC_ZERO),
-      m_iUnk1A0(0),
-      m_fUnk1A4(3.0f),
-      m_fUnk1A8(0.0f),
+      m_iPropState(0),
+      m_fRespawn(3.0f),
+      m_fRespawnTime(0.0f),
       m_fUnk1AC(0.4f),
       m_fUnk1B0(0.1f),
-      m_iUnk1B4(-1),
-      m_iUnk1B6(-1),
-      m_fUnk1B8(0.0f),
-      m_iUnk1BC(0),
+      m_iHitPoints(-1),
+      m_iHitPointsLeft(-1),
+      m_fSplashDamageRadius(0.0f),
+      m_iSplashDamage(0),
       m_fUnk1C0(0.0f),
-      m_fUnk1C8(-1.0f),
+      m_fDestructionDelay(-1.0f),
       m_iType1D4(0),
       m_fUnk1EC(0.4f),
-      m_fUnk1F0(-1.0f),
+      m_fShrinkTime(-1.0f),
       m_pFilter1F8(TNULL),
-      m_pUnk1FC(TNULL),
-      m_iUnk200(0),
-      m_vUnk210(TVector4::VEC_ZERO),
+      m_pFullSizeCollision(TNULL),
+      m_iShrinkState(0),
+      m_vShrinkScale(TVector4::VEC_ZERO),
       m_fUnk220(0.0f),
       m_fUnk224(20.0f),
       m_vUnk230(0.5f, 0.5f, 0.5f, 1.0f),
       m_fUnk240(1.0f),
-      m_iUnk244(0),
-      m_iUnk246(-1),
+      m_iNoOfPickups(0),
+      m_iPickupType(-1),
       m_iUnk248(0),
-      m_pUnk250(TNULL),
+      m_pPickupTarget(TNULL),
       m_oClasses254(&lbl_80197624, 0, 8),
       m_oClasses26C(&lbl_80197624, 0, 4),
       m_oClasses284(&lbl_80197624, 0, 4),
       m_oClasses29C(&lbl_80197624, 0, 4),
-      m_iUnk2B4(0),
+      m_iCauseDamageOnTouch(0),
       m_fUnk2B8(0.0f),
-      m_iUnk2BC(0),
+      m_iNumRandomAnimations(0),
       m_strUnk2C0((T2Allocator *)TNULL),
-      m_fUnk2CC(5.0f),
-      m_fUnk2D0(8.0f),
-      m_fUnk2D4(0.0f),
-      m_iUnk2D8(0),
+      m_fMaxRandomAnimTime(5.0f),
+      m_fMinRandomAnimTime(8.0f),
+      m_fInitialDelayRandomAnim(0.0f),
+      m_iHitListener(0),
       m_pAnimation304(TNULL),
-      m_fUnk308(0.0f),
+      m_fGhostAlphaTime(0.0f),
       m_qUnk310(lbl_8012EEC0),
       m_qUnk320(lbl_8012EEC0),
       m_fUnk330(1.0f),
       m_fUnk334(0.0f),
       m_pAnimation33C(TNULL),
-      m_iUnk340(0),
-      m_iUnk344(0),
-      m_iUnk348(10),
-      m_iUnk35C(0),
+      m_iCallback(0),
+      m_iCallbackArg(0),
+      m_iPropMaterial(10),
+      m_iNumExplosions(0),
       m_iUnk360(-1)
 {
     m_ucEntityBits |= 0x80;
@@ -271,7 +271,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
 
 APropInteractable::~APropInteractable()
 {
-    m_pCollision = m_pUnk1FC;
+    m_pCollision = m_pFullSizeCollision;
     AModelInstance *pModel = m_pFilter1F4;
     if (pModel) {
         m_pFilter1F4 = TNULL;
@@ -281,7 +281,7 @@ APropInteractable::~APropInteractable()
         m_pFilter1F8->m_pList->Destruct(3);
     delete m_pFilter1F8;
     if (m_pAnimD0) {
-        for (TINT i = 0; i < m_iUnk2BC; i++) {
+        for (TINT i = 0; i < m_iNumRandomAnimations; i++) {
             if (m_apAnimations2F0[i]) {
                 m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_apAnimations2F0[i]);
                 delete m_apAnimations2F0[i];
@@ -301,16 +301,16 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     if (m_iTouchKnockback != 0 || m_iTouchDamage > 0)
         m_oFlags1D0.Set(7, TTRUE);
     TUnk7F161D0 &rFlags = m_oFlags1D0;
-    m_pUnk1FC = m_pCollision;
-    a_pProperties->GetFloat(m_fUnk180, "ObjectWeight");
+    m_pFullSizeCollision = m_pCollision;
+    a_pProperties->GetFloat(m_fObjectWeight, "ObjectWeight");
     TBOOL bThrow;
     a_pProperties->GetIntAsBool(bThrow, "BreakOnThrow");
     rFlags.Set(25, bThrow);
     a_pProperties->GetIntAsBool(bThrow, "DamageEnemies");
     rFlags.Set(24, bThrow);
-    a_pProperties->GetValue(m_fUnk1A4, "Respawn");
-    m_fUnk1A8 = m_fUnk1A4;
-    if (m_fUnk1A4 >= 0.0f)
+    a_pProperties->GetValue(m_fRespawn, "Respawn");
+    m_fRespawnTime = m_fRespawn;
+    if (m_fRespawn >= 0.0f)
         rFlags.Set(3, TTRUE);
     TBOOL bCanBeThrown;
     if (a_pProperties->GetIntAsBool(bCanBeThrown, "CanBeThrown"))
@@ -320,8 +320,8 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     rFlags.Set(6, bValue);
     TINT iHitPoints;
     a_pProperties->GetValue(iHitPoints, "HitPoints");
-    m_iUnk1B6 = iHitPoints;
-    m_iUnk1B4 = iHitPoints;
+    m_iHitPointsLeft = iHitPoints;
+    m_iHitPoints = iHitPoints;
     bValue = TFALSE;
     a_pProperties->GetFlag(bValue, "Pickupable");
     rFlags.Set(1, bValue);
@@ -329,7 +329,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(strSize, "PropSize");
     m_iType1D4 = GetSizeByName(strSize.GetString());
     bValue = TFALSE;
-    a_pProperties->GetValue(m_fUnk1C8, "DestructionDelay");
+    a_pProperties->GetValue(m_fDestructionDelay, "DestructionDelay");
     bValue = TFALSE;
     a_pProperties->GetFlag(bValue, "TriggerOnDestroy");
     rFlags.Set(16, bValue);
@@ -357,12 +357,12 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     bValue = TFALSE;
     a_pProperties->GetIntAsBool(bValue, "InteractOnce");
     rFlags.Set(15, bValue);
-    a_pProperties->GetString(m_strUnk1D8, "AnimationOnDestroy");
-    a_pProperties->GetString(m_strUnk1DC, "AnimationOnInteract");
-    a_pProperties->GetString(m_strUnk1E0, "AnimationOnTouch");
-    a_pProperties->GetString(m_strUnk1E4, "AnimationOnTrigger");
-    a_pProperties->GetString(m_strUnk338, "AnimationOnFrozen");
-    a_pProperties->GetString(m_strUnk1E8, "AnimationOnAttack");
+    a_pProperties->GetString(m_strAnimationOnDestroy, "AnimationOnDestroy");
+    a_pProperties->GetString(m_strAnimationOnInteract, "AnimationOnInteract");
+    a_pProperties->GetString(m_strAnimationOnTouch, "AnimationOnTouch");
+    a_pProperties->GetString(m_strAnimationOnTrigger, "AnimationOnTrigger");
+    a_pProperties->GetString(m_strAnimationOnFrozen, "AnimationOnFrozen");
+    a_pProperties->GetString(m_strAnimationOnAttack, "AnimationOnAttack");
     bValue = TFALSE;
     a_pProperties->GetIntAsBool(bValue, "DestroyOnInteract");
     rFlags.Set(23, bValue);
@@ -375,13 +375,13 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     if (rFlags.IsBitSet(5)) {
         TPString8 strPickupType;
         a_pProperties->GetString(strPickupType, "PickupType");
-        m_iUnk246 = GetPickupKind(strPickupType.GetString());
+        m_iPickupType = GetPickupKind(strPickupType.GetString());
         TINT iCount;
         a_pProperties->GetInt(iCount, "NoOfPickups");
-        m_iUnk244 = iCount;
+        m_iNoOfPickups = iCount;
         a_pProperties->GetString(m_strPickupTarget24C, "PickupTarget");
     }
-    a_pProperties->GetIntAsBool(m_iUnk2B4, "CauseDamageOnTouch");
+    a_pProperties->GetIntAsBool(m_iCauseDamageOnTouch, "CauseDamageOnTouch");
     // One property pointer for the five lists below (the original keeps it
     // in one register throughout).
     AEntityParam *pProperty = a_pProperties->FindParam("CanTriggerOnTouch");
@@ -474,20 +474,20 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
             const char **pNames = pProperty->m_pUnk10;
             for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 4; i++) {
                 m_aAnimations2DC[i] = TPString8::Create(TStringPools::GetTPString8Pool(), pNames[i]);
-                m_iUnk2BC++;
+                m_iNumRandomAnimations++;
             }
         } else {
             m_aAnimations2DC[0] = TPString8::Create(TStringPools::GetTPString8Pool(), (const char *)pProperty->m_pUnk10);
-            m_iUnk2BC++;
+            m_iNumRandomAnimations++;
         }
     }
-    a_pProperties->GetFloat(m_fUnk2CC, "MaxRandomAnimTime");
-    a_pProperties->GetFloat(m_fUnk2D0, "MinRandomAnimTime");
-    a_pProperties->GetFloat(m_fUnk2D4, "InitialDelayRandomAnim");
-    a_pProperties->GetFloat(m_fUnk1B8, "SplashDamageRadius");
+    a_pProperties->GetFloat(m_fMaxRandomAnimTime, "MaxRandomAnimTime");
+    a_pProperties->GetFloat(m_fMinRandomAnimTime, "MinRandomAnimTime");
+    a_pProperties->GetFloat(m_fInitialDelayRandomAnim, "InitialDelayRandomAnim");
+    a_pProperties->GetFloat(m_fSplashDamageRadius, "SplashDamageRadius");
     TINT iSplashDamage;
     a_pProperties->GetInt(iSplashDamage, "SplashDamage");
-    m_iUnk1BC = iSplashDamage;
+    m_iSplashDamage = iSplashDamage;
     {
         TPString8 strType;
         a_pProperties->GetString(strType, "ExplosionType");
@@ -500,10 +500,10 @@ void APropInteractable::RespawnProp()
     SetVisible(1);
     SetPosition(m_vUnk190);
     ASpawnRingManager::ms_pSingleton->Spawn(this);
-    m_iUnk1A0 = 0;
+    m_iPropState = 0;
     m_oFlags1D0.Set(29, TFALSE);
     SetHeldLook(0);
-    m_iUnk1B6 = m_iUnk1B4;
+    m_iHitPointsLeft = m_iHitPoints;
 }
 
 // Slot 11, the update: the glow when a player is near, the state timers,
@@ -511,9 +511,9 @@ void APropInteractable::RespawnProp()
 void APropInteractable::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
-    if (m_fUnk1F0 > 0.0f)
-        m_fUnk1F0 -= a_fDeltaTime;
-    if (CanBeFrozen() != 0 && m_iUnk1A0 != 10) {
+    if (m_fShrinkTime > 0.0f)
+        m_fShrinkTime -= a_fDeltaTime;
+    if (CanBeFrozen() != 0 && m_iPropState != 10) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i <= 3; i++) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
@@ -526,14 +526,14 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             }
         }
         if (bNear == TTRUE) {
-            m_fUnk308 += a_fDeltaTime;
-            TVector4 vColour = lbl_8012A6D0 * ((1.0f - Unk7F312390(m_fUnk308 * lbl_801984D0)) * 0.5f);
+            m_fGhostAlphaTime += a_fDeltaTime;
+            TVector4 vColour = lbl_8012A6D0 * ((1.0f - Unk7F312390(m_fGhostAlphaTime * lbl_801984D0)) * 0.5f);
             m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
-        } else if (m_fUnk308 != 0.0f) {
-            m_fUnk308 += a_fDeltaTime;
-            TFLOAT fGlow = (1.0f - Unk7F312390(m_fUnk308 * lbl_801984D0)) * 0.5f;
+        } else if (m_fGhostAlphaTime != 0.0f) {
+            m_fGhostAlphaTime += a_fDeltaTime;
+            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGhostAlphaTime * lbl_801984D0)) * 0.5f;
             if (fGlow <= 0.1f) {
-                m_fUnk308 = 0.0f;
+                m_fGhostAlphaTime = 0.0f;
             } else {
                 TVector4 vColour = lbl_8012A6D0 * fGlow;
                 m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
@@ -543,20 +543,20 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         }
     } else if (IsPhaseable() == 0) {
         m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
-        m_fUnk308 = 0.0f;
+        m_fGhostAlphaTime = 0.0f;
     }
 
     m_fUnk1EC -= a_fDeltaTime;
-    switch (m_iUnk1A0) {
+    switch (m_iPropState) {
     case 10:
         if (m_pAnimation33C == TNULL)
             m_pAnimD0->KillAllAnimations();
-        else if (!m_pAnimD0->IsPlayingAnimation(m_strUnk338))
-            m_pAnimD0->PlayAnimation(m_strUnk338);
+        else if (!m_pAnimD0->IsPlayingAnimation(m_strAnimationOnFrozen))
+            m_pAnimD0->PlayAnimation(m_strAnimationOnFrozen);
         break;
     case 1:
-        m_fUnk1A8 -= a_fDeltaTime;
-        if (m_fUnk1A8 <= 0.0f) {
+        m_fRespawnTime -= a_fDeltaTime;
+        if (m_fRespawnTime <= 0.0f) {
             RespawnProp();
             m_ucEntityBits &= ~0x40;
         }
@@ -574,14 +574,14 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
     case 8:
         m_fUnk1CC -= a_fDeltaTime;
         if (m_fUnk1CC <= 0.0f)
-            m_iUnk1A0 = 0;
+            m_iPropState = 0;
         break;
     case 9:
         UpdatePhysics(a_fDeltaTime);
         break;
     }
 
-    switch (m_iUnk200) {
+    switch (m_iShrinkState) {
     case 2:
         if (m_fUnk240 < 1.0f) {
             m_fUnk240 += a_fDeltaTime;
@@ -595,12 +595,12 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                 else if (TPString8(m_strEntityName) == s_strEntityInstance111.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else
-                    ANTWorldEntity::SetHalfSize(m_vUnk210 * vScale);
+                    ANTWorldEntity::SetHalfSize(m_vShrinkScale * vScale);
             } else {
-                ANTWorldEntity::SetHalfSize(m_vUnk210 * vScale);
+                ANTWorldEntity::SetHalfSize(m_vShrinkScale * vScale);
             }
         } else {
-            m_iUnk200 = 3;
+            m_iShrinkState = 3;
             m_pFilter1F4->SetVisible(1);
             m_pAnimD0->GetModelRef()->SetVisible(0);
             m_fUnk240 = 0.0f;
@@ -614,7 +614,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TVector4 vScale = m_vUnk230 + (lbl_8012B340 - m_vUnk230) * fT;
             m_pAnimD0->GetModelRef()->m_vScale = vScale;
         } else {
-            m_iUnk200 = 0;
+            m_iShrinkState = 0;
         }
         break;
     case 3:
@@ -625,11 +625,11 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                 // name is a guess.
                 TINT iStateGrowBack = 4;
                 if (HasRoomToGrow()) {
-                    m_pCollision = m_pUnk1FC;
-                    m_iUnk200 = iStateGrowBack;
+                    m_pCollision = m_pFullSizeCollision;
+                    m_iShrinkState = iStateGrowBack;
                     m_pFilter1F4->SetVisible(0);
                     m_pAnimD0->GetModelRef()->SetVisible(1);
-                    ANTWorldEntity::SetHalfSize(m_vUnk210);
+                    ANTWorldEntity::SetHalfSize(m_vShrinkScale);
                     ASoundManager::ms_pSingleton->PlayCue3D(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
                     m_fUnk220 = 0.5f;
@@ -645,7 +645,7 @@ void APropInteractable::ApplySplashDamage()
 {
     ASplashDamageCallback oCallback(this);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, m_fUnk1B8, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, m_fSplashDamageRadius, &uiCount,
                                                                           &oCallback, 1, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++)
         pResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
@@ -702,11 +702,11 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
     if (pHit == TNULL) {
         SetPosition(GetTranslation() + vDir * (fDistance * 0.95f));
         if (m_oFlags1D0.IsBitSet(31) == TTRUE) {
-            ANTWorldEntity *pTarget = m_pUnk30C;
+            ANTWorldEntity *pTarget = m_pMovingTo;
             if (TVector4::DistanceSqXZ(GetTranslation(), pTarget->m_vTranslation) < 0.01f) {
                 m_vUnk170.x = m_vUnk170.z = 0.0f;
                 pTarget->OnTriggered(this, 0);
-                m_pUnk30C = TNULL;
+                m_pMovingTo = TNULL;
                 m_oFlags1D0.Set(31, TFALSE);
             }
         }
@@ -732,8 +732,8 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
         }
         if (m_vUnk170.Magnitude() < a_fDeltaTime * 18.0f) {
             m_vUnk170 = TVector4::VEC_ZERO;
-            if (m_iUnk1A0 != 1 && pHit->m_iOwnerKind == 0)
-                m_iUnk1A0 = pHit->m_iOwnerKind;
+            if (m_iPropState != 1 && pHit->m_iOwnerKind == 0)
+                m_iPropState = pHit->m_iOwnerKind;
             m_oFlags1D0.Set(30, TTRUE);
         } else {
             TFLOAT fDot = TVector4::DotProduct3(m_vUnk170, vNormal);
@@ -754,16 +754,16 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
 // Plays one of the random animations when its timer runs out.
 void APropInteractable::UpdateRandomAnimation(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk2BC <= 0)
+    if (m_iNumRandomAnimations <= 0)
         return;
-    m_fUnk2D4 -= a_fDeltaTime;
-    if (m_fUnk2D4 >= 0.0f)
+    m_fInitialDelayRandomAnim -= a_fDeltaTime;
+    if (m_fInitialDelayRandomAnim >= 0.0f)
         return;
     m_fUnk2B8 -= a_fDeltaTime;
     if (m_fUnk2B8 > 0.0f)
         return;
     if (m_strUnk2C0.Length() == 0) {
-        TINT iIndex = GetRandomInt(0, m_iUnk2BC);
+        TINT iIndex = GetRandomInt(0, m_iNumRandomAnimations);
         if (m_pAnimD0->HasAnimation(
                 TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
             if (m_pAnimD0->PlayAnimation(
@@ -774,7 +774,7 @@ void APropInteractable::UpdateRandomAnimation(TFLOAT a_fDeltaTime)
         if (!m_pAnimD0->IsAnimationDone(TPString8::Create(TStringPools::GetTPString8Pool(), m_strUnk2C0)))
             return;
         m_strUnk2C0 = "";
-        TFLOAT fDelay = m_fUnk2D0;
+        TFLOAT fDelay = m_fMinRandomAnimTime;
         ARandom::GetSingleton()->m_oRandom.RandRaw();
         m_fUnk2B8 = fDelay;
         if (m_pAnimD0->HasAnimation(m_strDefaultAnimation))
@@ -789,15 +789,15 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
 {
     m_iUnk360 = a_iUnk;
     if ((TUINT)(a_iUnk - 1) <= 1) {
-        if (m_fUnk1F0 >= 0.0f)
+        if (m_fShrinkTime >= 0.0f)
             return;
-        m_fUnk1F0 = 0.7f;
+        m_fShrinkTime = 0.7f;
     }
     switch (a_iUnk) {
     case 0x88:
         m_oFlags1D0.Set(26, TTRUE);
         m_pUnk184 = SenderEntity(a_pUnk);
-        PlayStateNamedAnimation(m_strUnk1DC);
+        PlayStateNamedAnimation(m_strAnimationOnInteract);
         TriggerOnUse();
         break;
     case 0x89:
@@ -825,7 +825,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                     m_vUnk170.y = TMath::Abs(GetTranslation().y - pTarget->GetTranslation().y) / fTime - fTime * 9.0f;
                 }
                 m_oFlags1D0.Set(31, TTRUE);
-                m_pUnk30C = pTarget;
+                m_pMovingTo = pTarget;
                 if (fTime > 0.3f) {
                     m_qUnk320.MatToQuat(GetTransform());
                     m_qUnk310.MatToQuat(pTarget->GetTransform());
@@ -845,7 +845,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             // and name are guesses.
             TVector4 vUnused;
             m_oFlags1D0.Set(31, TFALSE);
-            m_pUnk30C = TNULL;
+            m_pMovingTo = TNULL;
             m_vUnk170 = m_pUnk184->GetFacing();
             m_vUnk170.w = 1.0f;
             m_vUnk170.NormaliseXZ();
@@ -854,9 +854,9 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 m_vUnk170.z *= 1.5f;
                 m_vUnk170.y = -1.5f;
             } else {
-                TFLOAT fX = lbl_8012B330.x / m_fUnk180;
-                TFLOAT fZ = lbl_8012B330.z / m_fUnk180;
-                m_vUnk170.y = lbl_8012B330.y / m_fUnk180;
+                TFLOAT fX = lbl_8012B330.x / m_fObjectWeight;
+                TFLOAT fZ = lbl_8012B330.z / m_fObjectWeight;
+                m_vUnk170.y = lbl_8012B330.y / m_fObjectWeight;
                 m_vUnk170.x *= fX;
                 m_vUnk170.z *= fZ;
             }
@@ -866,13 +866,13 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         m_oFlags1D0.Set(28, a_iUnk == 0x8A);
         m_oFlags1D0.Set(30, TFALSE);
         m_oFlags1D0.Set(26, TFALSE);
-        m_iUnk1A0 = 9;
+        m_iPropState = 9;
         break;
     }
     case 4:
     case 5:
         if (CanBeShrunk()) {
-            m_iUnk200 = 2;
+            m_iShrinkState = 2;
             m_pCollision = m_pFilter1F8;
             m_fUnk220 = m_fUnk224;
             m_fUnk240 = 0.0f;
@@ -884,16 +884,16 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         }
         break;
     case 0x11:
-        if (m_iUnk1A0 == 10 && m_pIceCube) {
+        if (m_iPropState == 10 && m_pIceCube) {
             m_pIceCube->Explode();
             m_pIceCube = TNULL;
         }
         break;
     case 0x8E:
-        if (m_iUnk200 == 0) {
+        if (m_iShrinkState == 0) {
             if (m_oFlags1D0.IsBitSet(11) && m_oFlags1D0.IsBitSet(15))
                 break;
-            PlayStateNamedAnimation(m_strUnk1DC);
+            PlayStateNamedAnimation(m_strAnimationOnInteract);
             TriggerOnUse();
             if (m_oFlags1D0.IsBitSet(23))
                 Break();
@@ -901,7 +901,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         }
         break;
     case 0x6E:
-        m_iUnk1B6 = 0;
+        m_iHitPointsLeft = 0;
     case 0x38:
     case 0x6A:
     default:
@@ -911,9 +911,9 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             break;
         if (m_iType1D4 != 0 && (m_iType1D4 != 1 || !IsPickupHitAttack(a_iUnk)))
             break;
-        if (m_strUnk1E8.GetString8().Length() > 0 && !m_oFlags1D0.IsBitSet(12)) {
+        if (m_strAnimationOnAttack.GetString8().Length() > 0 && !m_oFlags1D0.IsBitSet(12)) {
             if (m_oClasses29C.Size() == 0 || IsInClassList((TObject *)a_pUnk, &m_oClasses29C)) {
-                PlayStateNamedAnimation(m_strUnk1E8);
+                PlayStateNamedAnimation(m_strAnimationOnAttack);
                 m_oFlags1D0.Set(12, TTRUE);
             }
         } else if (!(m_oFlags1D0.IsBitSet(10) && m_oFlags1D0.IsBitSet(14))) {
@@ -925,7 +925,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             (m_oClasses26C.Size() == 0 || IsInClassList((TObject *)a_pUnk, &m_oClasses26C)))
             TriggerPropTargets();
         if (m_oFlags1D0.IsBitSet(5) && IsPlayerAttack(a_iUnk)) {
-            if (m_iUnk1B6 < 0 && m_iUnk248 == 0) {
+            if (m_iHitPointsLeft < 0 && m_iUnk248 == 0) {
                 ThrowPickups(a_iUnk);
                 m_iUnk248 = 1;
             }
@@ -936,31 +936,31 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 SetHitListener(0);
             }
         }
-        if (a_iUnk == 0x68 || (m_iUnk1B6 >= 0 && m_fUnk1EC <= 0.0f && IsHitBy((TObject *)a_pUnk))) {
+        if (a_iUnk == 0x68 || (m_iHitPointsLeft >= 0 && m_fUnk1EC <= 0.0f && IsHitBy((TObject *)a_pUnk))) {
             m_fUnk1EC = 0.4f;
             TINT16 iDamage;
             switch (a_iUnk) {
             case 0x6A:
                 iDamage = static_cast<APropInteractable *>(SenderEntity(a_pUnk))->GetSplashDamage();
-                m_iUnk1B6 -= iDamage;
+                m_iHitPointsLeft -= iDamage;
                 break;
             case 6:
-                m_iUnk1B6--;
+                m_iHitPointsLeft--;
                 break;
             case 0x68:
-                m_iUnk1B6 -= (TINT8)GetAttackDamage(0x68) * 100;
+                m_iHitPointsLeft -= (TINT8)GetAttackDamage(0x68) * 100;
                 break;
             default:
                 iDamage = GetAttackDamage(a_iUnk);
-                m_iUnk1B6 -= iDamage;
+                m_iHitPointsLeft -= iDamage;
                 break;
             }
-            if (m_iUnk1B6 <= 0) {
-                if (m_fUnk1C8 <= 0.0f) {
+            if (m_iHitPointsLeft <= 0) {
+                if (m_fDestructionDelay <= 0.0f) {
                     Break();
                 } else {
-                    m_fUnk1CC = m_fUnk1C8;
-                    m_iUnk1A0 = 5;
+                    m_fUnk1CC = m_fDestructionDelay;
+                    m_iPropState = 5;
                 }
             }
         }
@@ -988,7 +988,7 @@ TBOOL APropInteractable::IsHitBy(TObject *a_pObject)
     TBOOL b2 = TTRUE;
     if (!(m_oFlags1D0.m_au[0] & 0x40))
         b2 = TFALSE;
-    if (b2 && m_iUnk1A0 != 10)
+    if (b2 && m_iPropState != 10)
         return TFALSE;
     if (m_oClasses284.Size() == 0)
         return TTRUE;
@@ -997,22 +997,22 @@ TBOOL APropInteractable::IsHitBy(TObject *a_pObject)
 
 void APropInteractable::ThrowPickups(TINT a_iUnk)
 {
-    if (m_iUnk244 > 0) {
+    if (m_iNoOfPickups > 0) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
         if (pPlayer) {
             TVector4 vDir = pPlayer->m_vTranslation - GetTranslation();
             vDir.Normalise();
-            for (TINT i = 0; i < m_iUnk244; i++) {
-                TINT iType = PickRandomPickup(m_iUnk246);
+            for (TINT i = 0; i < m_iNoOfPickups; i++) {
+                TINT iType = PickRandomPickup(m_iPickupType);
                 TVector4 vTo;
                 TVector4 vFrom = vDir;
                 GetRandomInBox(vTo, &vFrom, 2, 4, 4.0f, 10.0f);
                 APickup2 *pPickup = static_cast<APickup2 *>(ARewardPickups::ms_pSingleton->TakePickup(iType));
                 if (pPickup) {
                     if (((const TString8 *)m_strPickupTarget24C)->Length() > 0) {
-                        m_pUnk250 = ANTWorldEntity::FindEntity(m_strPickupTarget24C);
-                        pPickup->AddTarget(m_pUnk250);
+                        m_pPickupTarget = ANTWorldEntity::FindEntity(m_strPickupTarget24C);
+                        pPickup->AddTarget(m_pPickupTarget);
                     }
                     pPickup->SetPosition(m_vTranslation);
                     pPickup->SetMatrix(GetTransform());
@@ -1028,8 +1028,8 @@ void APropInteractable::PlayStateNamedAnimation(TPString8 a_strName)
     if (a_strName.GetString8().Length() > 0) {
         m_pAnimD0->KillAllAnimations();
         m_fUnk1CC = PlayNamedAnimation(a_strName, 1.0f, TFALSE);
-        if (m_iUnk1A0 == 0)
-            m_iUnk1A0 = 8;
+        if (m_iPropState == 0)
+            m_iPropState = 8;
     }
 }
 
@@ -1055,11 +1055,11 @@ void APropInteractable::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_
 {
     if (m_oFlags1D0.IsSet(0x80))
         ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
-    if (m_iUnk1A0 == 0)
-        PlayStateNamedAnimation(m_strUnk1E0);
+    if (m_iPropState == 0)
+        PlayStateNamedAnimation(m_strAnimationOnTouch);
     if (m_oFlags1D0.IsSet(0x40000) && IsInClassList(&a_rObject, &m_oClasses254))
         TriggerPropTargets();
-    if (m_iUnk2B4 == 1)
+    if (m_iCauseDamageOnTouch == 1)
         HandleMessage(&a_rObject, 0x38, a_pUnk);
 }
 
@@ -1118,10 +1118,10 @@ void APropInteractable::PostCreate()
         strName.Format("explosion0%d", i + 1);
         m_aiBones34C[i] = m_pAnimD0->GetModelRef()->FindBone(strName);
         if (m_aiBones34C[i] != -1)
-            m_iUnk35C++;
+            m_iNumExplosions++;
     }
-    if (m_iUnk35C == 0)
-        m_iUnk35C = 1;
+    if (m_iNumExplosions == 0)
+        m_iNumExplosions = 1;
     if (!m_oFlags1D0.IsBitSet(1))
         m_oFlags1D0.Set(2, TFALSE);
     if (m_oFlags1D0.IsBitSet(0) && m_iType1D4 == 0)
@@ -1136,7 +1136,7 @@ void APropInteractable::PostCreate()
     m_pAnimD0->GetModelRef()->m_iFlags &= ~8;
     m_vUnk190 = m_vTranslation;
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    for (TINT i = 0; i < m_iUnk2BC; i++) {
+    for (TINT i = 0; i < m_iNumRandomAnimations; i++) {
         m_apAnimations2F0[i] = new ANamedAnimation(&lbl_80197624);
         ANamedAnimationSettings oVec;
         TBOOL bResult = m_apAnimations2F0[i]->Create(&m_aAnimations2DC[i],
@@ -1149,8 +1149,8 @@ void APropInteractable::PostCreate()
         }
     }
     m_pAnimation304 = CreateNamedAnimation(lbl_80196E78, 1.0f, 0);
-    if (m_strUnk338.GetString8().Length() > 0)
-        m_pAnimation33C = CreateNamedAnimation(m_strUnk338, 1.0f, 0);
+    if (m_strAnimationOnFrozen.GetString8().Length() > 0)
+        m_pAnimation33C = CreateNamedAnimation(m_strAnimationOnFrozen, 1.0f, 0);
     AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     m_qUnk320.MatToQuat(GetTransform());
     m_qUnk310.MatToQuat(GetTransform());
@@ -1165,7 +1165,7 @@ TINT APropInteractable::IsBusy()
     if (b) {
         iResult = 1;
     } else {
-        TINT i = m_iUnk1A0;
+        TINT i = m_iPropState;
         if (i != 0 && i != 9)
             iResult = 1;
     }
@@ -1183,8 +1183,8 @@ TBOOL APropInteractable::CanBePickedUpBy(ANTWorldEntity *a_pOther)
     if (!(m_oFlags1D0.IsBitSet(1) && (m_iType1D4 != 1 || bTimmy) && !IsBusy() &&
           !m_oFlags1D0.IsBitSet(26)))
         return TFALSE;
-    if (m_iUnk1A0 != 0) {
-        if (m_iUnk1A0 != 9 || m_oFlags1D0.IsBitSet(30))
+    if (m_iPropState != 0) {
+        if (m_iPropState != 9 || m_oFlags1D0.IsBitSet(30))
             return TTRUE;
         return TFALSE;
     }
@@ -1194,7 +1194,7 @@ TBOOL APropInteractable::CanBePickedUpBy(ANTWorldEntity *a_pOther)
 TINT APropInteractable::CanBePickedUp()
 {
     if (m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(1) && !IsBusy() && !m_oFlags1D0.IsBitSet(26)) {
-        if (m_iUnk1A0 == 0 || (m_iUnk1A0 == 9 && m_oFlags1D0.IsBitSet(30)))
+        if (m_iPropState == 0 || (m_iPropState == 9 && m_oFlags1D0.IsBitSet(30)))
             return 1;
     }
     return 0;
@@ -1206,7 +1206,7 @@ TBOOL APropInteractable::CanInteract()
     if (!IsBusy()) {
         if (m_oFlags1D0.IsBitSet(17) || m_oFlags1D0.IsBitSet(23) ||
             (m_oFlags1D0.IsBitSet(1) && m_iType1D4 != 2 &&
-             (m_iUnk1A0 == 0 || (m_iUnk1A0 == 9 && m_oFlags1D0.IsBitSet(30)))))
+             (m_iPropState == 0 || (m_iPropState == 9 && m_oFlags1D0.IsBitSet(30)))))
             bResult = TTRUE;
     }
     return bResult;
@@ -1215,7 +1215,7 @@ TBOOL APropInteractable::CanInteract()
 TBOOL APropInteractable::IsAttackableProp()
 {
     TBOOL bResult = 0;
-    if (m_iUnk1B6 >= 0) {
+    if (m_iHitPointsLeft >= 0) {
         bResult = TTRUE;
     } else {
         TBOOL b1 = TTRUE;
@@ -1241,19 +1241,19 @@ TBOOL APropInteractable::IsAttackableProp()
 
 TINT APropInteractable::CanBeShrunk()
 {
-    if (!m_oFlags1D0.IsSet(1) || IsBusy() || m_iUnk200 != 0)
+    if (!m_oFlags1D0.IsSet(1) || IsBusy() || m_iShrinkState != 0)
         return 0;
     return 1;
 }
 
 bool APropInteractable::IsResizing()
 {
-    return (m_iUnk1A0 ^ 2) == 0;
+    return (m_iPropState ^ 2) == 0;
 }
 
 TINT APropInteractable::IsResized()
 {
-    return (m_iUnk1A0 ^ 3) == 0;
+    return (m_iPropState ^ 3) == 0;
 }
 
 // The size and material names are defined where the original has their
@@ -1291,7 +1291,7 @@ void APropInteractable::Break()
     if (f <= 0.0f)
         FinishBreaking();
     else
-        m_iUnk1A0 = 6;
+        m_iPropState = 6;
 }
 
 void APropInteractable::FinishBreaking()
@@ -1301,7 +1301,7 @@ void APropInteractable::FinishBreaking()
         m_iUnk248 = 1;
     }
     ThrowDebris();
-    if (m_fUnk1B8 > 0.0f)
+    if (m_fSplashDamageRadius > 0.0f)
         ApplySplashDamage();
     m_pAnimD0->KillAllAnimations();
     SetVisible(0);
@@ -1309,12 +1309,12 @@ void APropInteractable::FinishBreaking()
         m_pFilter1F4->SetVisible(0);
     m_pCollision->m_iFlags = 0;
     if (m_oFlags1D0.IsBitSet(3)) {
-        m_iUnk1A0 = 1;
-        m_fUnk1A8 = m_fUnk1A4;
+        m_iPropState = 1;
+        m_fRespawnTime = m_fRespawn;
         SetVisible(0);
         m_ucEntityBits |= 0x40;
     } else {
-        m_iUnk1A0 = 7;
+        m_iPropState = 7;
         ANTWorldEntity::SetInHash(TFALSE);
     }
 }
@@ -1338,7 +1338,7 @@ void APropInteractable::StartBreakEffects()
 {
     TVector4 avPositions[4];
     TMatrix44 oBone;
-    for (TINT i = 0; i < m_iUnk35C; i++) {
+    for (TINT i = 0; i < m_iNumExplosions; i++) {
         if (m_aiBones34C[i] != -1) {
             m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
             avPositions[i] = oBone.GetTranslation();
@@ -1346,8 +1346,8 @@ void APropInteractable::StartBreakEffects()
             avPositions[i] = m_vTranslation;
         }
     }
-    for (TINT i = 0; i < m_iUnk35C; i++) {
-        switch (m_iUnk348) {
+    for (TINT i = 0; i < m_iNumExplosions; i++) {
+        switch (m_iPropMaterial) {
         case 1:
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
@@ -1377,14 +1377,14 @@ void APropInteractable::SetMaterialByName(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 9; i++) {
         if (TStringManager::String8CompareNoCase(s_aszMaterials[i], a_szName, -1) == 0)
-            m_iUnk348 = i;
+            m_iPropMaterial = i;
     }
 }
 
 // Throws out the material's debris, shared out over the explosion bones.
 void APropInteractable::ThrowDebris()
 {
-    if (m_iUnk348 == 10)
+    if (m_iPropMaterial == 10)
         return;
     TVector4 vDir = TVector4::VEC_ZERO;
     TVector4 vDebrisScale;
@@ -1393,8 +1393,8 @@ void APropInteractable::ThrowDebris()
     TFLOAT fScaleZ = 1.0f;
     TMatrix44 oBone;
     TVector4 avPositions[4];
-    TINT iPositions = m_iUnk35C;
-    for (TINT i = 0; i < m_iUnk35C; i++) {
+    TINT iPositions = m_iNumExplosions;
+    for (TINT i = 0; i < m_iNumExplosions; i++) {
         if (m_aiBones34C[i] != -1) {
             m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
             avPositions[i] = oBone.GetTranslation();
@@ -1406,10 +1406,10 @@ void APropInteractable::ThrowDebris()
     TVector4 vPos = *pPositions; // unused; the original still makes the copy
     TINT iPosition = 0;
     for (TINT iKind = 0; iKind <= 10; iKind++) {
-        TINT iCount = s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind];
+        TINT iCount = s_aaiAPropInteractableDebrisCounts[m_iPropMaterial][iKind];
         TINT iPerPosition = iCount / iPositions;
         TINT iDone = 0;
-        for (TLoopIndex it(0); it.Index() < s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind]; it++) {
+        for (TLoopIndex it(0); it.Index() < s_aaiAPropInteractableDebrisCounts[m_iPropMaterial][iKind]; it++) {
             vDir = GetRandomThrowVelocity(2, 4.0f, 7.0f, 4);
             AProjectileDebris *pDebris =
                 (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, pPositions[iPosition], vDir);
@@ -1422,7 +1422,7 @@ void APropInteractable::ThrowDebris()
                 TMath::Clip(fScaleZ, 1.0f, 3.0f);
                 vDebrisScale = TVector4(fScaleX, fScaleY, fScaleZ, 1.0f);
                 pDebris->SetMaterial(iKind, vDebrisScale);
-                pDebris->m_pUnk40 = this;
+                pDebris->m_pThrower = this;
             }
             iDone++;
             if (iDone >= iPerPosition && iDone < iCount) {
@@ -1438,8 +1438,8 @@ void APropInteractable::ThrowDebris()
 
 TFLOAT APropInteractable::PlayBreakAnimation()
 {
-    if (m_strUnk1D8.GetString8().Length() > 0)
-        return PlayNamedAnimation(m_strUnk1D8, 1.0f, TFALSE);
+    if (m_strAnimationOnDestroy.GetString8().Length() > 0)
+        return PlayNamedAnimation(m_strAnimationOnDestroy, 1.0f, TFALSE);
     return 0.0f;
 }
 
@@ -1448,13 +1448,13 @@ TBOOL APropInteractable::HasRoomToGrow()
     if (IsBusy())
         return TFALSE;
     TVector4 vPos = m_vTranslation;
-    vPos.y -= m_vUnk210.y;
-    return ACollisionManager2::ms_pSingleton->CollideAABB(vPos, &m_vUnk210, m_pCollision, TNULL, 2, 1, 0x27) == TNULL;
+    vPos.y -= m_vShrinkScale.y;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vPos, &m_vShrinkScale, m_pCollision, TNULL, 2, 1, 0x27) == TNULL;
 }
 
 void APropInteractable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    PlayStateNamedAnimation(m_strUnk1E4);
+    PlayStateNamedAnimation(m_strAnimationOnTrigger);
     if (m_oFlags1D0.IsSet(0x400000))
         Break();
 }
@@ -1462,7 +1462,7 @@ void APropInteractable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void APropInteractable::SetHalfSize(const TVector4 &a_rcColour)
 {
     ANTWorldEntity::SetHalfSize(a_rcColour);
-    m_vUnk210 = a_rcColour;
+    m_vShrinkScale = a_rcColour;
 }
 
 void APropInteractable::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -1505,9 +1505,9 @@ done:
 
 TBOOL APropInteractable::SetHitListener(TINT a_iUnk)
 {
-    if (m_iUnk2D8 != 0)
+    if (m_iHitListener != 0)
         return 0;
-    m_iUnk2D8 = a_iUnk;
+    m_iHitListener = a_iUnk;
     return 1;
 }
 
@@ -1521,7 +1521,7 @@ void APropInteractable::GetIceCubeSize(TVector4 &a_rOut)
 void APropInteractable::OnFrozen(TINT a_iUnk)
 {
     if (a_iUnk) {
-        m_iUnk1A0 = 0xA;
+        m_iPropState = 0xA;
         m_fUnk1EC = 0.4f;
         TBOOL b = TTRUE;
         if (!(m_oFlags1D0.m_au[0] & 0x200000))
@@ -1529,26 +1529,26 @@ void APropInteractable::OnFrozen(TINT a_iUnk)
         if (b)
             TriggerPropTargets();
     } else {
-        m_iUnk1A0 = a_iUnk;
+        m_iPropState = a_iUnk;
     }
 }
 
 void APropInteractable::OnIceCubeBroken()
 {
-    if (m_iUnk1B6 >= 0) {
-        TFLOAT f = m_fUnk1C8;
+    if (m_iHitPointsLeft >= 0) {
+        TFLOAT f = m_fDestructionDelay;
         if (f <= 0.0f) {
             Break();
         } else {
             m_fUnk1CC = f;
-            m_iUnk1A0 = 5;
+            m_iPropState = 5;
         }
     } else {
         OnFrozen(0);
     }
-    TINT iFunc = m_iUnk340;
+    TINT iFunc = m_iCallback;
     if (iFunc) {
-        TINT i = m_iUnk344;
+        TINT i = m_iCallbackArg;
         ((void (*)(APropInteractable *, TINT))iFunc)(this, i);
     }
 }
@@ -1587,7 +1587,7 @@ TBOOL APropInteractable::IsInsideBoxAt(const TVector4 &a_rcPos, const TVector4 &
 void APropInteractable::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    if (m_oFlags1D0.IsSet(1) && m_pFilter1F4 && m_iUnk200 == 3)
+    if (m_oFlags1D0.IsSet(1) && m_pFilter1F4 && m_iShrinkState == 3)
         m_pFilter1F4->SetVisible(a_iUnk);
 }
 
@@ -1599,7 +1599,7 @@ void APropInteractable::OnReleased()
 
 TFLOAT APropInteractable::GetMarkerHeight()
 {
-    TBOOL bExtra = (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString || TPString8(m_strEntityName) == s_strEntityInstance111.m_oString) && m_iUnk200 == 3;
+    TBOOL bExtra = (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString || TPString8(m_strEntityName) == s_strEntityInstance111.m_oString) && m_iShrinkState == 3;
     if (bExtra)
         return ANTWorldEntity::GetMarkerHeight() + 0.5f;
     return ANTWorldEntity::GetMarkerHeight();

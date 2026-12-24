@@ -31,8 +31,8 @@ extern const TFLOAT lbl_80198398;
 TDEFINE_CLASS_NORUNTIME(AShield, ANTWorldEntityAnimated, 0x10000, 1);
 
 AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_pOwner, TFLOAT a_fUnk)
-    : ANTWorldEntityAnimated(a_rName), m_iUnk15C(0), m_pUnk160(static_cast<ANTWorldEntity *>(a_pOwner)), m_iUnk164(0),
-      m_iUnk16C(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
+    : ANTWorldEntityAnimated(a_rName), m_iShieldUp(0), m_pProtected(static_cast<ANTWorldEntity *>(a_pOwner)), m_iUnk164(0),
+      m_iSound(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
 {
     ANTWorldEntityAnimated::SetMatrix(TMatrix44::IDENTITY);
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
@@ -108,7 +108,7 @@ void AShield::SetHalfSize(const TVector4 &a_rcColour)
 void AShield::Raise()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E60);
-    m_iUnk15C = 1;
+    m_iShieldUp = 1;
     SetVisible(1);
     m_pCollision->m_iFlags = 0x20;
     {
@@ -125,11 +125,11 @@ void AShield::Lower()
 {
     SetHumSound(0);
     SetInHash(0);
-    m_iUnk15C = 0;
+    m_iShieldUp = 0;
     SetVisible(0);
     m_pCollision->m_iFlags = 0;
     m_pModel168->SetVisible(0);
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         (*pp++)->Stop();
@@ -140,17 +140,17 @@ void AShield::Lower()
 void AShield::SetHumSound(TBOOL a_bSet)
 {
     if (a_bSet == 1) {
-        if (m_iUnk170 != -1 && m_iUnk16C == -1)
-            m_iUnk16C = ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk170, *(TVector3 *)&m_vTranslation, -1.0f);
-    } else if (m_iUnk16C != -1) {
-        ASoundManager::ms_pSingleton->StopCue(m_iUnk16C);
-        m_iUnk16C = -1;
+        if (m_iUnk170 != -1 && m_iSound == -1)
+            m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk170, *(TVector3 *)&m_vTranslation, -1.0f);
+    } else if (m_iSound != -1) {
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
+        m_iSound = -1;
     }
 }
 
 void AShield::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
-    ANTWorldEntity *pOwner = m_pUnk160;
+    ANTWorldEntity *pOwner = m_pProtected;
     Lower();
     static_cast<APlayerEntity *>(pOwner)->AddEnergy(-5);
     static_cast<APlayerEntity *>(pOwner)->SetShielding(0);
@@ -159,7 +159,7 @@ void AShield::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDir
 
 void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         TObject *pObject = static_cast<TObject *>(a_pUnk);
         if (!pObject->IsA(&APlayerEntity::ms_oClass) && !HasEffectFor(a_pUnk)) {
             AShieldEffect *pEffect = FindFreeEffect();
@@ -167,10 +167,10 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 TVector4 v(m_vTranslation);
                 v.y += m_fUnk174 * -0.65f;
                 pEffect->Start(v, a_pOut, a_pUnk);
-                if (m_pUnk160->IsA(&APlayerEntity::ms_oClass)) {
+                if (m_pProtected->IsA(&APlayerEntity::ms_oClass)) {
                     if (IsEnemyAttack(a_iUnk) == 1) {
                         TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk88);
-                        static_cast<APlayerEntity *>(m_pUnk160)->AddEnergy(iDamage);
+                        static_cast<APlayerEntity *>(m_pProtected)->AddEnergy(iDamage);
                     }
                     if (a_iUnk == 0x4A) {
                         TVector4 vDirection = *a_pOut - v;
@@ -186,9 +186,9 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AShield::UpdateHumSound()
 {
-    if (m_pUnk160->m_iLOD == 2) {
+    if (m_pProtected->m_iLOD == 2) {
         SetHumSound(0);
-    } else if (m_iUnk15C == 1) {
+    } else if (m_iShieldUp == 1) {
         SetHumSound(1);
     }
 }
@@ -198,9 +198,9 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
     UpdateHumSound();
     FollowOwner();
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    TFLOAT fLargest = m_apUnk150[0]->GetOpacity();
+    TFLOAT fLargest = m_apEffects[0]->GetOpacity();
     for (TINT i = 1; i < 3; i++) {
-        TFLOAT f = m_apUnk150[i]->GetOpacity();
+        TFLOAT f = m_apEffects[i]->GetOpacity();
         if (fLargest < f)
             fLargest = f;
     }
@@ -209,14 +209,14 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
         oModel->SetOpacity(fLargest);
     }
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i]->Update(a_fDeltaTime);
+        m_apEffects[i]->Update(a_fDeltaTime);
 }
 
 AShieldEffect *AShield::FindFreeEffect()
 {
     for (TINT i = 0; i < 3; i++) {
-        AShieldEffect *pEffect = m_apUnk150[i];
-        if (pEffect->m_iUnk8 == 0)
+        AShieldEffect *pEffect = m_apEffects[i];
+        if (pEffect->m_iRunning == 0)
             return pEffect;
     }
     return TNULL;
@@ -225,7 +225,7 @@ AShieldEffect *AShield::FindFreeEffect()
 TBOOL AShield::HasEffectFor(void *a_pUnk)
 {
     for (TINT i = 0; i < 3; i++) {
-        if (m_apUnk150[i]->m_iUnk14 == (TINT)a_pUnk)
+        if (m_apEffects[i]->m_iUnk14 == (TINT)a_pUnk)
             return 1;
     }
     return 0;
@@ -238,10 +238,10 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
     v.y += m_fUnk174 * -0.65f;
     m_pCollision->m_vCentre = v;
     m_pModel168->SetPosition(v);
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
-        if ((*pp)->m_iUnk8 != 0)
+        if ((*pp)->m_iRunning != 0)
             (*pp)->SetPosition(v);
         pp++;
     } while (--i);
@@ -256,8 +256,8 @@ void AShield::PreRenderUpdate()
 void AShield::FollowOwner()
 {
     TVector4 vOffset;
-    static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->GetShieldOffset(vOffset);
-    SetPosition(m_pUnk160->m_vTranslation + vOffset);
+    static_cast<ANTWorldEntityAnimated *>(m_pProtected)->GetShieldOffset(vOffset);
+    SetPosition(m_pProtected->m_vTranslation + vOffset);
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

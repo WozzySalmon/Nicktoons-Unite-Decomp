@@ -71,8 +71,8 @@ public:
     TINT m_iUnk280;          // 0x280
     TINT m_iTalkState;          // 0x284: the current target state
     TFLOAT m_fDelay;        // 0x288: the delay timer
-    TFLOAT m_fUnk28C;        // 0x28C
-    TFLOAT m_fUnk290;        // 0x290
+    TFLOAT m_fStartTargetTimeDelay;        // 0x28C
+    TFLOAT m_fCompletionTargetTimeDelay;        // 0x290
     T2Array<TString8, 0x21> m_aStr294; // 0x294..0x41F: the target names
     ANTWorldEntity *m_apTokens[0x21]; // 0x420..0x4A3: the named entities
     ATriggerCounter *m_pUnk4A4; // 0x4A4

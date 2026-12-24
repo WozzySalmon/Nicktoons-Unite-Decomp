@@ -67,7 +67,7 @@ AGhostRat::AGhostRat()
 
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
-    GetChar().m_fUnk158 = g_pUnk80195B40->m_fUnk4;
+    GetChar().m_fSpeed = g_pUnk80195B40->m_fUnk4;
     GetChar().m_fMoveSpeed = g_pUnk80195B40->m_fUnk8;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);

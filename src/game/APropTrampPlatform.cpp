@@ -21,29 +21,29 @@ extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
 
-APropTrampPlatform::APropTrampPlatform() : m_pUnk270(TNULL), m_pUnk274(TNULL), m_fUnk278(3.5f), m_iUnk27C(1)
+APropTrampPlatform::APropTrampPlatform() : m_pTramp(TNULL), m_pTrampAnimation(TNULL), m_fUnk278(3.5f), m_iLiftPattern(1)
 {
     SetVisible(0);
 }
 
 APropTrampPlatform::~APropTrampPlatform()
 {
-    if (m_pUnk270 != TNULL)
-        delete m_pUnk270;
+    if (m_pTramp != TNULL)
+        delete m_pTramp;
     if (m_pAnimD0 != TNULL) {
         TRef<ANamedAnimationSet> oSet;
         oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-        oSet->RemoveAnimation(m_pUnk274);
+        oSet->RemoveAnimation(m_pTrampAnimation);
     }
-    if (m_pUnk274 != TNULL)
-        delete m_pUnk274;
+    if (m_pTrampAnimation != TNULL)
+        delete m_pTrampAnimation;
 }
 
 void APropTrampPlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    m_pUnk270->Tick(a_fDeltaTime);
+    m_pTramp->Tick(a_fDeltaTime);
 
-    if (m_iUnk27C == 1) {
+    if (m_iLiftPattern == 1) {
         APropLift::Tick(a_fDeltaTime);
         return;
     }
@@ -54,7 +54,7 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
     if (lbl_80197128 == *pName) {
-        m_pUnk270->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
         Bounce();
     }
 }
@@ -71,13 +71,13 @@ void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     APropLift::ProcessParams(a_pProperties);
 
-    m_pUnk270 = new APropTramp(
+    m_pTramp = new APropTramp(
         TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
 
     CreateAnimations();
 
-    a_pProperties->GetIntAsBool(m_iUnk27C, "LiftPattern");
-    a_pProperties->GetString(m_strUnk280, "Stopper");
+    a_pProperties->GetIntAsBool(m_iLiftPattern, "LiftPattern");
+    a_pProperties->GetString(m_strStopper, "Stopper");
 }
 
 void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
@@ -85,7 +85,7 @@ void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     if (a_pUnk != TNULL) {
         TINT iCompare;
         {
-            const TString8 *pOur = &m_strUnk280.GetString8();
+            const TString8 *pOur = &m_strStopper.GetString8();
             TPString8 oOther(a_pUnk->m_strEntityName);
             iCompare = pOur->CompareNoCase(oOther.GetString8().m_pBuffer, -1);
         }
@@ -102,23 +102,23 @@ void APropTrampPlatform::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::SetMatrix(a_rcTransform);
 
-    m_pUnk270->SetMatrix(a_rcTransform);
+    m_pTramp->SetMatrix(a_rcTransform);
 }
 
 void APropTrampPlatform::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
-    m_pUnk270->SetPosition(a_rcPosition);
+    m_pTramp->SetPosition(a_rcPosition);
 }
 
 void APropTrampPlatform::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk274 = new ANamedAnimation(&lbl_80197624);
+    m_pTrampAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk274->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
-        pSet->AddAnimation(m_pUnk274);
+    if (m_pTrampAnimation->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+        pSet->AddAnimation(m_pTrampAnimation);
 }

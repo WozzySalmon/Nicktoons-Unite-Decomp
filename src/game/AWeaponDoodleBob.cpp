@@ -24,22 +24,22 @@ TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWea
                                    AWeaponDoodleBob::DeinitialiseClass, 0x10000, sizeof(AWeaponDoodleBob), 4);
 
 AWeaponDoodleBob::AWeaponDoodleBob()
-    : m_fUnk10(0.0f), m_iUnk18(-1), m_pUnk1C(TNULL), m_iUnk14(0)
+    : m_fUnk10(0.0f), m_iUnk18(-1), m_pPlane(TNULL), m_iThrowState(0)
 {
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("bob_paperplane", TNULL);
-        m_pUnk04 = pManager->CreateInstance(oName);
+        m_pWeaponModel = pManager->CreateInstance(oName);
     }
-    m_pUnk04->SetVisible(0);
-    m_pUnk04->Unk7F05D0AC();
+    m_pWeaponModel->SetVisible(0);
+    m_pWeaponModel->Unk7F05D0AC();
     new ADoodleBobPool();
 }
 
 AWeaponDoodleBob::~AWeaponDoodleBob()
 {
-    AModelInstance *pModel = m_pUnk04;
-    m_pUnk04 = TNULL;
+    AModelInstance *pModel = m_pWeaponModel;
+    m_pWeaponModel = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
     if (ADoodleBobPool::ms_pSingleton)
         delete ADoodleBobPool::ms_pSingleton;
@@ -53,11 +53,11 @@ void AWeaponDoodleBob::SetOwner(void *a_pEntity)
 
 void AWeaponDoodleBob::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk14 == 1) {
+    if (m_iThrowState == 1) {
         m_fUnk10 += a_fDeltaTime;
         if (m_fUnk10 < 1.0f)
             return;
-        m_iUnk14 = 2;
+        m_iThrowState = 2;
     }
 }
 
@@ -74,14 +74,14 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         TFLOAT fLow = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk20;
         TFLOAT fHigh = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk24;
         vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh));
-        if (m_pUnk1C)
-            m_pUnk1C->RequestEnd();
+        if (m_pPlane)
+            m_pPlane->RequestEnd();
         // The pool hands out the plane as its placeholder element type.
-        m_pUnk1C = (AProjectileDoodleBob *)AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity);
-        if (m_pUnk1C) {
+        m_pPlane = (AProjectileDoodleBob *)AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity);
+        if (m_pPlane) {
             if (a_bUnk == 1)
-                m_pUnk1C->m_oFlagsB4.Set(5, TTRUE);
-            m_pUnk1C->SetThrower(m_pEntity);
+                m_pPlane->m_oFlagsB4.Set(5, TTRUE);
+            m_pPlane->SetThrower(m_pEntity);
         }
         GetShotCost(a_bUnk, 1);
     }
@@ -89,12 +89,12 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
 
 void AWeaponDoodleBob::StartCharge()
 {
-    m_iUnk14 = 1;
+    m_iThrowState = 1;
     m_fUnk10 = 0.0f;
 }
 
 void AWeaponDoodleBob::StopCharge()
 {
-    m_iUnk14 = 0;
+    m_iThrowState = 0;
 }
 

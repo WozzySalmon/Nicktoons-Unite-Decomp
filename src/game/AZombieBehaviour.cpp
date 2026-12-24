@@ -61,7 +61,7 @@ TINT AZombieBehaviour::ChooseFreeSchedule()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL) {
         TFLOAT fDistance = GetSelectedEnemyDistanceSq();
-        TFLOAT fRange = AZombieData::ms_pSingleton->m_fUnk14;
+        TFLOAT fRange = AZombieData::ms_pSingleton->m_fRange;
         if (fDistance <= fRange * fRange)
             return 0x84;
     }
@@ -110,7 +110,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
             TFLOAT fDistance = GetSelectedEnemyDistanceSq();
             iState = 0;
             if (fDistance != -1.0f) {
-                TFLOAT fRange = AZombieData::ms_pSingleton->m_fUnk14;
+                TFLOAT fRange = AZombieData::ms_pSingleton->m_fRange;
                 iState = fDistance <= fRange * fRange;
             }
         }

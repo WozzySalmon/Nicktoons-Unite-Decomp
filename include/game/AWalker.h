@@ -66,7 +66,7 @@ public:
     TINT m_iBoneA68;                         // 0xA68: "c_head"
     TINT m_iUnkA6C;                          // 0xA6C
     TINT m_iUnkA70;                          // 0xA70
-    TINT m_iUnkA74;                          // 0xA74: the current point index
+    TINT m_iCurrentPoint;                          // 0xA74: the current point index
     TFLOAT m_fUnkA78;                        // 0xA78
     TFLOAT m_fUnkA7C;                        // 0xA7C
     TVector4 m_vUnkA80;                      // 0xA80
@@ -77,7 +77,7 @@ public:
     TINT m_aFlagsAB8[4];                     // 0xAB8: one flag per point
     TINT m_iStateAC8;                        // 0xAC8
     TUINT8 m_aUnkACC[0x4];                   // 0xACC..0xACF
-    AParticleTrail m_oUnkAD0;                  // 0xAD0..0xB13: the effect block
+    AParticleTrail m_oTrail;                  // 0xAD0..0xB13: the effect block
     TUINT8 m_aUnkB14[0xC];                   // 0xB14..0xB1F
 };
 

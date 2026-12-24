@@ -34,10 +34,10 @@ static const TFLOAT s_fShadowMaxTilt = DegreesToRadians(50.0f);
 
 AProjectileShadow::AProjectileShadow(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale)
 {
-    m_pUnk0 = a_pOwner;
-    m_uiUnk4 = a_uiColour;
-    m_pUnk8 = TNULL;
-    m_fUnkC = a_fScale;
+    m_pProjectile = a_pOwner;
+    m_uiColour = a_uiColour;
+    m_pParticle = TNULL;
+    m_fSize = a_fScale;
 }
 
 AProjectileShadow::~AProjectileShadow()
@@ -57,11 +57,11 @@ void AProjectileShadow::Start()
     }
 
     if (lbl_80195D68) {
-        m_pUnk8 = lbl_80195D68->EmitOne();
-        if (m_pUnk8) {
-            TVector4 vPosition = m_pUnk0->m_vUnk10;
+        m_pParticle = lbl_80195D68->EmitOne();
+        if (m_pParticle) {
+            TVector4 vPosition = m_pProjectile->m_vUnk10;
             vPosition.y += -0.02f;
-            m_pUnk8->m_vUnk10 = vPosition;
+            m_pParticle->m_vUnk10 = vPosition;
             SetShadowAlpha(0.0f);
         } else {
             lbl_80195D6C--;
@@ -75,10 +75,10 @@ void AProjectileShadow::Start()
 
 void AProjectileShadow::Stop()
 {
-    if (m_pUnk8) {
+    if (m_pParticle) {
         lbl_80195D6C--;
-        m_pUnk8->Reset();
-        m_pUnk8 = TNULL;
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
     }
     if (lbl_80195D6C == 0 && lbl_80195D68) {
         lbl_80195D68->m_pUnkC->m_pSystem->Kill();
@@ -88,19 +88,19 @@ void AProjectileShadow::Stop()
 
 void AProjectileShadow::UpdateBelowOwner()
 {
-    UpdateAt(TVector4::VEC_ZERO, m_pUnk0->GetShadowHeight() * m_fUnkC);
+    UpdateAt(TVector4::VEC_ZERO, m_pProjectile->GetShadowHeight() * m_fSize);
 }
 
 void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
 {
-    TBOOL bHasParticle = m_pUnk8 != TNULL;
+    TBOOL bHasParticle = m_pParticle != TNULL;
     if (!bHasParticle)
         return;
 
-    TFLOAT fHeight = m_pUnk0->GetShadowHeight();
+    TFLOAT fHeight = m_pProjectile->GetShadowHeight();
     TFLOAT fAlpha = 0.0f;
     if (fHeight > fAlpha) {
-        TVector4 vPosition = m_pUnk0->m_vUnk10;
+        TVector4 vPosition = m_pProjectile->m_vUnk10;
         vPosition += a_rOffset;
 
         // Declared before oHits: its stack store comes before the hits
@@ -116,15 +116,15 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
             if (bHit) {
                 TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                 vGround.y += -0.02f;
-                m_pUnk8->SetUnk10(vGround);
+                m_pParticle->SetUnk10(vGround);
                 ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                 TVector4 vNormal = GetHitNormal(pHitData);
                 TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                 TMath::Clip(fAngleX, -s_fShadowMaxTilt, s_fShadowMaxTilt);
                 TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                 TMath::Clip(fAngleZ, -s_fShadowMaxTilt, s_fShadowMaxTilt);
-                m_pUnk8->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
-                m_pUnk8->m_fUnk5C = fHeight;
+                m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
+                m_pParticle->m_fUnk5C = fHeight;
                 fAlpha = 1.0f - fDistance / a_fDistance;
             }
         }
@@ -134,8 +134,8 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
 
 void AProjectileShadow::SetShadowAlpha(TFLOAT a_fAlpha)
 {
-    TFLOAT fScale = m_pUnk0->GetShadowScale();
-    TUINT32 uiColour = m_uiUnk4;
+    TFLOAT fScale = m_pProjectile->GetShadowScale();
+    TUINT32 uiColour = m_uiColour;
     TINT iR = uiColour >> 24;
     TINT iG = (uiColour >> 16) & 0xFF;
     TINT iB = (uiColour >> 8) & 0xFF;
@@ -144,7 +144,7 @@ void AProjectileShadow::SetShadowAlpha(TFLOAT a_fAlpha)
     TFLOAT fG = iG / 255.0f;
     TFLOAT fB = iB / 255.0f;
     TFLOAT fA = a_fAlpha * fScale * (iA / 255.0f);
-    m_pUnk8->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
+    m_pParticle->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
                           ((TINT)(fB * 255.0f) << 8) | (TINT)(fA * 255.0f);
 }
 

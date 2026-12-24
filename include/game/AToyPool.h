@@ -25,7 +25,7 @@ public:
     TUINT32 m_iUnk04;                // 0x04
     APropBreakable *m_apProps[10];   // 0x08
     TINT m_aiFlags[10];              // 0x30: 1 while the toy is free
-    TINT m_iUnk58;                   // 0x58: the last toy handed out
+    TINT m_iLastToy;                   // 0x58: the last toy handed out
 };
 
 #endif

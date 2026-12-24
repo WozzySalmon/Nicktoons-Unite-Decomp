@@ -21,23 +21,23 @@ TDEFINE_CLASS(APropSwitchTarget, APropSwitch, 0x10000, 16);
 
 APropSwitchTarget::APropSwitchTarget()
     : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "missilebutton")),
-      m_pUnk190(TNULL),
+      m_pTargetAnimation(TNULL),
       m_iUnk194(0),
       m_fUnk198(17.0f)
 {
-    m_iUnk174 = 1;
+    m_iTriggerOnce = 1;
 }
 
 APropSwitchTarget::~APropSwitchTarget()
 {
-    if (m_pAnimD0 && m_pUnk190) {
+    if (m_pAnimD0 && m_pTargetAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk190);
+            oRef->RemoveAnimation(m_pTargetAnimation);
         }
-        if (m_pUnk190)
-            delete m_pUnk190;
+        if (m_pTargetAnimation)
+            delete m_pTargetAnimation;
     }
 }
 
@@ -49,8 +49,8 @@ void APropSwitchTarget::Tick(TFLOAT a_fDeltaTime)
 
 void APropSwitchTarget::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
-    if ((a_iKey == 0xE || a_iKey == 0xF) && (m_iUnk174 == 0 || m_iUnk170 == 0)) {
-        if (m_pUnk190)
+    if ((a_iKey == 0xE || a_iKey == 0xF) && (m_iTriggerOnce == 0 || m_iUnk170 == 0)) {
+        if (m_pTargetAnimation)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iUnk170 = 1;
@@ -61,15 +61,15 @@ void APropSwitchTarget::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pTargetAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk190);
+    if (m_pTargetAnimation->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pTargetAnimation);
     } else {
-        if (m_pUnk190)
-            delete m_pUnk190;
-        m_pUnk190 = TNULL;
+        if (m_pTargetAnimation)
+            delete m_pTargetAnimation;
+        m_pTargetAnimation = TNULL;
     }
     ANTWorldEntityAnimated::PostCreate();
 }

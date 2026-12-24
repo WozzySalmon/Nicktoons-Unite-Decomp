@@ -27,7 +27,7 @@ public:
 
     TRef<AModelInstance> m_refModel0;  // 0x0
     TFLOAT m_fUnk4;                    // 0x4
-    TINT m_iUnk8;                      // 0x8: read by AShield's FindFreeEffect
+    TINT m_iRunning;                      // 0x8: read by AShield's FindFreeEffect
     TINT m_iUnkC;                      // 0xC: -1 in the base, 0x41 in the impact effect
     TRef<AModelInstance> m_refModel10; // 0x10
     TINT m_iUnk14;                     // 0x14: compared by AShield's HasEffectFor

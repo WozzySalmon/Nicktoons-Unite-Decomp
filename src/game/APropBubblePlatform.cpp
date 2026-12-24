@@ -37,7 +37,7 @@ APropBubblePlatform::APropBubblePlatform()
     : APropPlatform(g_strBubble, 1)
 {
     m_pUnk260 = TNULL;
-    m_iUnk174 = 0;
+    m_iLoop = 0;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->SetFXMaterialFlag(1);

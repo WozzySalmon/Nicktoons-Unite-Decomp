@@ -29,7 +29,7 @@ extern const TFLOAT lbl_801984D0;
 TDEFINE_CLASS(AProjectileFlare, AProjectile, 0x10000, 16);
 
 AProjectileFlare::AProjectileFlare()
-    : AProjectile(0xB), m_pUnk40(TNULL), m_pUnk44(TNULL), m_pUnk48(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL),
+    : AProjectile(0xB), m_pUnk40(TNULL), m_pFlame(TNULL), m_pFlameEffect(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL),
       m_fUnk54(0.0f), m_oUnk70(), m_iUnk7C(0), m_iUnk84(0), m_oUnk88(this, 0xFFD3FCFF, 3.0f), m_iUnkB0(0),
       m_iUnkB4(0)
 {
@@ -51,13 +51,13 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_vUnkA0 = a_rUnk20;
     m_fUnk80 = 0.5f;
 
-    m_pUnk48 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk48) {
-        m_pUnk44 = (AParticle *)((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_80196F94)->EmitOne();
-        if (m_pUnk44) {
-            m_pUnk44->m_vUnk10 = a_rUnk10;
-            m_pUnk44->m_fUnk5C = 1.5625f;
+    if (m_pFlameEffect) {
+        m_pFlame = (AParticle *)((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(lbl_80196F94)->EmitOne();
+        if (m_pFlame) {
+            m_pFlame->m_vUnk10 = a_rUnk10;
+            m_pFlame->m_fUnk5C = 1.5625f;
         }
     }
 
@@ -110,8 +110,8 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         oMatrix.TransformVector(vRot);
         m_vUnk60 = m_vUnk10 + vRot * 0.2f;
 
-        if (m_pUnk44) {
-            m_pUnk44->m_vUnk10 = m_vUnk60;
+        if (m_pFlame) {
+            m_pFlame->m_vUnk10 = m_vUnk60;
         }
         if (m_pUnk4C) {
             m_pUnk4C->m_vPosition = m_vUnk60;
@@ -180,13 +180,13 @@ void AProjectileFlare::SpawnFallingFlares()
 
 void AProjectileFlare::StopEffects()
 {
-    if (m_pUnk44) {
-        m_pUnk44->Reset();
-        m_pUnk44 = TNULL;
+    if (m_pFlame) {
+        m_pFlame->Reset();
+        m_pFlame = TNULL;
     }
-    if (m_pUnk48) {
-        m_pUnk48->Kill();
-        m_pUnk48 = TNULL;
+    if (m_pFlameEffect) {
+        m_pFlameEffect->Kill();
+        m_pFlameEffect = TNULL;
     }
     if (m_pUnk4C) {
         m_pUnk4C->StopEmitting(0, 1);

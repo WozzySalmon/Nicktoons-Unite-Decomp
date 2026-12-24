@@ -96,7 +96,7 @@ void APlasmaBackground::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, 
     m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
     T2GUIMaterial *pGradient = Unk7F2AECAC(a_szGradient)->GetMaterial();
     pGradient->Unk7(0);
-    m_apPicture[iPicture]->m_pUnk4C = pGradient;
+    m_apPicture[iPicture]->m_pMaterial = pGradient;
     AddChildTail(m_apPicture[iPicture]);
 
     iPicture++;
@@ -105,7 +105,7 @@ void APlasmaBackground::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, 
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     T2GUIMaterial *pCloud = Unk7F2AECAC(a_szCloud)->GetMaterial();
     pCloud->Unk7(0);
-    m_apPicture[iPicture]->m_pUnk4C = pCloud;
+    m_apPicture[iPicture]->m_pMaterial = pCloud;
     m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
     AddChildTail(m_apPicture[iPicture]);
 
@@ -115,7 +115,7 @@ void APlasmaBackground::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, 
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     T2GUIMaterial *pCloudAdditive = Unk7F2AECAC(a_szCloudAdditive)->GetMaterial();
     pCloudAdditive->Unk7(3);
-    m_apPicture[iPicture]->m_pUnk4C = pCloudAdditive;
+    m_apPicture[iPicture]->m_pMaterial = pCloudAdditive;
     m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
     AddChildTail(m_apPicture[iPicture]);
 }

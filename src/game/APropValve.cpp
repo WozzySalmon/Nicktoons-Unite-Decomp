@@ -27,21 +27,21 @@ TPString8Static s_strAPropValveValveOpen = "valve_open";
 
 APropValve::APropValve()
     : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "Valve")),
-      m_pUnk190(TNULL),
+      m_pValveAnimation(TNULL),
       m_fUnk194(0.0f)
 {
 }
 
 APropValve::~APropValve()
 {
-    if (m_pAnimD0 && m_pUnk190) {
+    if (m_pAnimD0 && m_pValveAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk190);
+            oRef->RemoveAnimation(m_pValveAnimation);
         }
-        if (m_pUnk190)
-            delete m_pUnk190;
+        if (m_pValveAnimation)
+            delete m_pValveAnimation;
     }
 }
 
@@ -52,12 +52,12 @@ void APropValve::Tick(TFLOAT a_fDeltaTime)
 
 void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
-    if (a_iKey == 0x71 && (m_iUnk170 == 0 || m_iUnk174 == 0)) {
+    if (a_iKey == 0x71 && (m_iUnk170 == 0 || m_iTriggerOnce == 0)) {
         TObject &rObject = *(TObject *)a_pUnk;
         TClass *pTimmyClass = &ATimmy::ms_oClass;
         if (rObject.GetClass()->IsA(pTimmyClass)
             && static_cast<APlayerEntity &>(rObject).m_iWeapon == 2) {
-            if (m_pUnk190) {
+            if (m_pValveAnimation) {
                 m_pAnimD0->PlayAnimation(s_strAPropValveValveOpen.m_oString);
                 m_fUnk180 = 1.0f;
             }
@@ -77,14 +77,14 @@ void APropValve::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pValveAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk190->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk190);
+    if (m_pValveAnimation->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pValveAnimation);
     } else {
-        if (m_pUnk190)
-            delete m_pUnk190;
-        m_pUnk190 = TNULL;
+        if (m_pValveAnimation)
+            delete m_pValveAnimation;
+        m_pValveAnimation = TNULL;
     }
 }

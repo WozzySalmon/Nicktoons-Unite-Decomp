@@ -19,14 +19,14 @@ public:
     virtual void PostCreate(); // slot 35
 
     AWaypointEntity *m_pUnkD0; // 0xD0
-    TINT m_iUnkD4;            // 0xD4
+    TINT m_iLoop;            // 0xD4
     // The name read from the property, then the entity with that name.
     union {
-        const TCHAR *m_szUnkD8;
+        const TCHAR *m_szNextWaypoint;
         ANTWorldEntity *m_pUnkD8;
     }; // 0xD8
     union {
-        const TCHAR *m_szUnkDC;
+        const TCHAR *m_szTriggerTarget;
         ANTWorldEntity *m_pUnkDC;
     }; // 0xDC
 };

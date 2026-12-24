@@ -20,10 +20,10 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TFLOAT m_fUnk1A0;     // 0x1A0, the property "Delay"
-    TFLOAT m_fUnk1A4;     // 0x1A4, the remaining delay
-    TINT m_iUnk1A8;       // 0x1A8, set when "PermanentTrigger" matches
-    TPString8 m_strUnk1AC; // 0x1AC
+    TFLOAT m_fDelay;     // 0x1A0, the property "Delay"
+    TFLOAT m_fTriggerDelayLeft;     // 0x1A4, the remaining delay
+    TINT m_iPermanentTrigger;       // 0x1A8, set when "PermanentTrigger" matches
+    TPString8 m_strPermanentTrigger; // 0x1AC
 };
 
 #endif

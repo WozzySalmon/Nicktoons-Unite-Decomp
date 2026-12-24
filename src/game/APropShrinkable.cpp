@@ -23,23 +23,23 @@ APropShrinkable::APropShrinkable()
     : m_oUnk110(&m_qRotation, &m_vTranslation)
 {
     m_vUnk150 = TVector4::VEC_ZERO;
-    m_iUnk160 = 0;
-    m_fUnk164 = 0.0f;
-    m_fUnk168 = 20.0f;
-    TVector4 *pScale = &m_vUnk170;
+    m_iShrinkState = 0;
+    m_fShrinkTimeLeft = 0.0f;
+    m_fShrinkTime = 20.0f;
+    TVector4 *pScale = &m_vShrinkScale;
     pScale->x = 0.5f;
     pScale->y = 0.5f;
     pScale->z = 0.5f;
     pScale->w = 1.0f;
-    m_iUnk180 = 0;
-    m_fUnk184 = 0.0f;
+    m_iShrinkForever = 0;
+    m_fShrinkAnimationTime = 0.0f;
     m_pFilter = new ACollisionObject(this, -1);
-    m_pUnk144 = m_pCollision;
+    m_pFullSizeCollision = m_pCollision;
 }
 
 APropShrinkable::~APropShrinkable()
 {
-    m_pCollision = m_pUnk144;
+    m_pCollision = m_pFullSizeCollision;
 
     if (m_oUnk110.Unk2C())
         AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oUnk110);
@@ -68,23 +68,23 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
     pList->Create(pSet, (AModelInstanceView *)m_oUnk110.GetModel()->m_pSceneObject);
     m_pFilter->m_pList = pList;
 
-    a_pProperties->GetValue(m_fUnk168, "ShrinkTime");
+    a_pProperties->GetValue(m_fShrinkTime, "ShrinkTime");
 
     TFLOAT fScale;
     if (a_pProperties->GetFloat(fScale, "ShrinkScale") == TTRUE && fScale > 0.0f) {
-        m_vUnk170.z = fScale * 0.01f;
-        m_vUnk170.y = fScale * 0.01f;
-        m_vUnk170.x = fScale * 0.01f;
+        m_vShrinkScale.z = fScale * 0.01f;
+        m_vShrinkScale.y = fScale * 0.01f;
+        m_vShrinkScale.x = fScale * 0.01f;
     } else {
-        a_pProperties->GetFloat(m_vUnk170.x, "ShrinkScaleX");
-        a_pProperties->GetFloat(m_vUnk170.y, "ShrinkScaleY");
-        a_pProperties->GetFloat(m_vUnk170.z, "ShrinkScaleZ");
-        m_vUnk170.x *= 0.01f;
-        m_vUnk170.y *= 0.01f;
-        m_vUnk170.z *= 0.01f;
+        a_pProperties->GetFloat(m_vShrinkScale.x, "ShrinkScaleX");
+        a_pProperties->GetFloat(m_vShrinkScale.y, "ShrinkScaleY");
+        a_pProperties->GetFloat(m_vShrinkScale.z, "ShrinkScaleZ");
+        m_vShrinkScale.x *= 0.01f;
+        m_vShrinkScale.y *= 0.01f;
+        m_vShrinkScale.z *= 0.01f;
     }
-    if (m_fUnk168 == 0.0f)
-        m_iUnk180 = 1;
+    if (m_fShrinkTime == 0.0f)
+        m_iShrinkForever = 1;
 }
 
 void APropShrinkable::SetHalfSize(const TVector4 &a_rcColour)
@@ -95,45 +95,45 @@ void APropShrinkable::SetHalfSize(const TVector4 &a_rcColour)
 
 void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk160) {
+    switch (m_iShrinkState) {
     case 1:
-        if (m_fUnk184 < 1.0f) {
-            m_fUnk184 += a_fDeltaTime;
-            TFLOAT fTime = m_fUnk184;
+        if (m_fShrinkAnimationTime < 1.0f) {
+            m_fShrinkAnimationTime += a_fDeltaTime;
+            TFLOAT fTime = m_fShrinkAnimationTime;
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
-            TVector4 vPos = ms_vUnk - (ms_vUnk - m_vUnk170) * fScale;
-            m_oUnkD0.m_vUnk10 = vPos;
+            TVector4 vPos = ms_vUnk - (ms_vUnk - m_vShrinkScale) * fScale;
+            m_oUnkD0.m_vScale = vPos;
             AWorldPropStatic::SetHalfSize(m_vUnk150 * vPos);
         } else {
-            m_iUnk160 = 3;
+            m_iShrinkState = 3;
             m_oUnk110.m_iUnk20 = 1;
             m_oUnkD0.m_iUnk20 = 0;
-            m_fUnk184 = 0.0f;
+            m_fShrinkAnimationTime = 0.0f;
         }
         break;
     case 2:
-        if (2.0f * m_fUnk184 < 1.0f) {
-            m_fUnk184 += a_fDeltaTime;
-            TFLOAT fTime = 2.0f * m_fUnk184;
+        if (2.0f * m_fShrinkAnimationTime < 1.0f) {
+            m_fShrinkAnimationTime += a_fDeltaTime;
+            TFLOAT fTime = 2.0f * m_fShrinkAnimationTime;
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
-            m_oUnkD0.m_vUnk10 = m_vUnk170 + (ms_vUnk - m_vUnk170) * fScale;
+            m_oUnkD0.m_vScale = m_vShrinkScale + (ms_vUnk - m_vShrinkScale) * fScale;
         } else {
-            m_iUnk160 = 0;
+            m_iShrinkState = 0;
         }
         // fall through
     case 3:
-        if (m_iUnk180 == 0) {
-            m_fUnk164 -= a_fDeltaTime;
-            if (m_fUnk164 <= 0.0f) {
+        if (m_iShrinkForever == 0) {
+            m_fShrinkTimeLeft -= a_fDeltaTime;
+            if (m_fShrinkTimeLeft <= 0.0f) {
                 if (HasRoomToGrow() != 0) {
-                    m_iUnk160 = 2;
-                    m_pCollision = m_pUnk144;
+                    m_iShrinkState = 2;
+                    m_pCollision = m_pFullSizeCollision;
                     m_oUnk110.m_iUnk20 = 0;
                     m_oUnkD0.m_iUnk20 = 1;
                     AWorldPropStatic::SetHalfSize(m_vUnk150);
                     ASoundManager::ms_pSingleton->PlayCue3D(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
-                    m_fUnk164 = 0.5f;
+                    m_fShrinkTimeLeft = 0.5f;
                 }
             }
         }
@@ -147,13 +147,13 @@ void APropShrinkable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     switch (a_iUnk) {
     case 4:
     case 5:
-        if (m_iUnk160 == 0) {
+        if (m_iShrinkState == 0) {
             ACollisionObject *pFilter = m_pFilter;
-            m_fUnk164 = m_fUnk168;
-            m_iUnk160 = 1;
+            m_fShrinkTimeLeft = m_fShrinkTime;
+            m_iShrinkState = 1;
             m_pCollision = pFilter;
             ASoundManager::ms_pSingleton->PlayCue3D(0x48, m_vTranslation.AsVector3(), -1.0f);
-            m_fUnk184 = 0.0f;
+            m_fShrinkAnimationTime = 0.0f;
         }
         break;
     }

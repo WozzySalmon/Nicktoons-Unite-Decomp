@@ -31,7 +31,7 @@ APickupLife::APickupLife()
     m_fGlow = 1.0f;
     m_pUnk240 = TNULL;
     m_pAnimation = TNULL;
-    m_oUnkD0.m_pUnk2C->m_iFlags = (TUINT8)(m_oUnkD0.m_pUnk2C->m_iFlags | 0x10);
+    m_oUnkD0.m_pModelInstance->m_iFlags = (TUINT8)(m_oUnkD0.m_pModelInstance->m_iFlags | 0x10);
     SetRippleFade(0.78f);
     SetMeshFade(0.0f);
     {

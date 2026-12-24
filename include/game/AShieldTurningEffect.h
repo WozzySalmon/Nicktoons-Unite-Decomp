@@ -23,9 +23,9 @@ public:
 
     // The glow's ring model.
     TRef<AModelInstance> m_refModel; // 0x0
-    TUINT m_uiUnk4;                  // 0x4: which of the three axis pairs (0 to 2)
-    TINT m_iUnk8;                    // 0x8: which of the pair (0 or 1)
-    TFLOAT m_fUnkC;                  // 0xC: the time into the turn
+    TUINT m_uiAxisPair;                  // 0x4: which of the three axis pairs (0 to 2)
+    TINT m_iSecondOfPair;                    // 0x8: which of the pair (0 or 1)
+    TFLOAT m_fTurnTime;                  // 0xC: the time into the turn
 
     // A function the linker removed; its empty string is left in .rodata
     // before the direction table (defined in game/AShieldTurningEffect.cpp).

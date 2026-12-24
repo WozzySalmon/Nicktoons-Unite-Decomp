@@ -25,15 +25,15 @@ public:
     // starting values.
     void StartWail();
     void EndWail();
-    // Stops the wail if it is active, and clears the state and m_fUnk24.
+    // Stops the wail if it is active, and clears the state and m_fDrainTime.
     void CancelWail();
     void SetWailState(TINT a_iUnk);
 
     TBOOL m_bActive;      // 0x10
     TINT m_iHeadBone;     // 0x14: the holder's "c_head" bone
     TFLOAT m_afTimers[2]; // 0x18
-    TINT m_iUnk20;        // 0x20: the state ADanny reads
-    TFLOAT m_fUnk24;      // 0x24: time towards the next drain of the holder's power
+    TINT m_iWailState;        // 0x20: the state ADanny reads
+    TFLOAT m_fDrainTime;      // 0x24: time towards the next drain of the holder's power
 };
 
 #endif

@@ -35,8 +35,8 @@ public:
     void IgniteNearby(TFLOAT a_fUnk);
 
     TUnk7F0649ListData *m_pUnk40;    // 0x40
-    AParticle *m_pUnk44;             // 0x44: the flame's particle
-    AParticleSystemGeneric *m_pUnk48;          // 0x48: the flame effect
+    AParticle *m_pFlame;             // 0x44: the flame's particle
+    AParticleSystemGeneric *m_pFlameEffect;          // 0x48: the flame effect
     AParticleSystemGeneric *m_pUnk4C;        // 0x4C: a flame particle
     AParticleSystemGeneric *m_pUnk50;        // 0x50
     TFLOAT m_fUnk54;                  // 0x54

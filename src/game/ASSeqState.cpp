@@ -34,8 +34,8 @@ TDEFINE_CLASS_NORUNTIME(ASSeqState, ANTGameState, 0x10000, 1);
 template <> ASSeqState *TSingleton<ASSeqState>::ms_pSingleton = TNULL;
 
 ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
-    : m_oUnk5C(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iUnkC0(0), m_pUnkC4(TNULL),
-      m_iUnk12C(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fUnk39C(0.0f),
+    : m_strSequence(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iUnkC0(0), m_pSequence(TNULL),
+      m_iSequenceMode(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fUnk39C(0.0f),
       m_iUnk3A0(0), m_iUnk3A4(1), m_fUnk3A8(0.0f)
 {
     APlayerManager::ms_pSingleton->RespawnDead();
@@ -99,7 +99,7 @@ void ASSeqState::ClearTextSlots()
 TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if ((a_iCommand == 7 || a_iCommand == 0xA) && m_fUnk39C <= 0.0f) {
-        if (m_iUnk12C == 1)
+        if (m_iSequenceMode == 1)
             ClearTextSlots();
         m_fUnk39C = 0.75f;
         return TTRUE;
@@ -123,9 +123,9 @@ void ASSeqState::OnInsertion()
     pRoot->AddChildTail(&m_oUnkD0);
 
     ASSeqController *pController = ASSeqController::ms_pSingleton;
-    m_pUnkC4 = pController->StartScript(m_oUnk5C.m_pBuffer);
-    if (m_pUnkC4 && m_iUnk388)
-        m_pUnkC4->m_bUnk48 = m_iUnk388;
+    m_pSequence = pController->StartScript(m_strSequence.m_pBuffer);
+    if (m_pSequence && m_iUnk388)
+        m_pSequence->m_bUnk48 = m_iUnk388;
 
     m_fUnkC8 = ACameraController::ms_pSingleton->m_pCamera->m_fUnk98;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(lbl_80196C1C);
@@ -159,7 +159,7 @@ void ASSeqState::OnInsertion()
 
 void ASSeqState::OnRemoval()
 {
-    if (m_oUnk5C.CompareNoCase("L1_CS1", -1) == 0) {
+    if (m_strSequence.CompareNoCase("L1_CS1", -1) == 0) {
         SetColourIndex(1);
         SetColour(1, 0xFF);
         AWorldStateView::ms_pSingleton->SetColourIndex(1);
@@ -234,7 +234,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         AEnemyManager::ms_pSingleton->RemoveAllOfType(21);
         AEnemyManager::ms_pSingleton->RemoveAllOfType(23);
     }
-    if (!m_pUnkC4) {
+    if (!m_pSequence) {
         RemoveSelf();
         return TTRUE;
     }
@@ -251,12 +251,12 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         ASSeqFade *pFade = ASSeqController::ms_pSingleton->m_pFade;
         TBOOL bFadingIn = !pFade->IsOver() && pFade->m_bFadingIn == TTRUE;
         if (bFadingIn == TTRUE || g_oTheApp.m_unkBC) {
-            const TCHAR *szName = m_oUnk5C.m_pBuffer;
-            if (m_oUnk5C.CompareNoCase("L1_CS1", -1) == 0) {
+            const TCHAR *szName = m_strSequence.m_pBuffer;
+            if (m_strSequence.CompareNoCase("L1_CS1", -1) == 0) {
                 AWorldStateView::ms_pSingleton->SetColourIndex(1);
                 SetColour(1, 0xFF);
             }
-            if (m_oUnk5C.CompareNoCase("L1_CS_TXT1", -1) == 0) {
+            if (m_strSequence.CompareNoCase("L1_CS_TXT1", -1) == 0) {
                 AWorldStateView::ms_pSingleton->SetColourIndex(0);
                 SetColour(1, 0);
             }
@@ -272,7 +272,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
     ALevelPieceManager::ms_pSingleton->Update(ACameraManager::ms_pSingleton->GetUnk4());
 
-    if (m_pUnkC4->m_bPlaying == 0) {
+    if (m_pSequence->m_bPlaying == 0) {
         RemoveSelf();
         return TTRUE;
     }
@@ -281,7 +281,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     else
         m_fUnk3A8 = 0.0f;
     if (m_fUnk3A8 > 5.0f)
-        m_pUnkC4->Stop(m_iUnk388);
+        m_pSequence->Stop(m_iUnk388);
     m_fUnkCC += a_fDeltaTime;
     m_oUnkD0.UpdateTime(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -289,7 +289,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority)
 {
-    TINT iMode = m_iUnk12C;
+    TINT iMode = m_iSequenceMode;
     if (iMode == 0) {
         m_oUnkD0.ShowText(0, a_fTime, a_wszText);
     } else if (iMode == 1) {
@@ -304,9 +304,9 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
 
 void ASSeqState::HideMessage()
 {
-    if (m_iUnk12C == 0) {
+    if (m_iSequenceMode == 0) {
         m_oUnkD0.ResetTime();
-    } else if (m_iUnk12C == 1) {
+    } else if (m_iSequenceMode == 1) {
         if (m_iUnk398 == 1) {
             m_iUnk394 = 0;
             m_pUnk38C->SetFlag(1, TFALSE);
@@ -334,16 +334,16 @@ void ASSeqState::HideMessage()
 
 TBOOL ASSeqState::IsMessageShown()
 {
-    if (m_iUnk12C == 0)
+    if (m_iSequenceMode == 0)
         return m_oUnkD0.m_fDuration > 0.0f;
-    if (m_iUnk12C == 1)
+    if (m_iSequenceMode == 1)
         return m_pUnk38C->IsVisible();
     return TFALSE;
 }
 
 void ASSeqState::SetMode(TINT a_iMode)
 {
-    m_iUnk12C = a_iMode;
+    m_iSequenceMode = a_iMode;
 }
 
 void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)

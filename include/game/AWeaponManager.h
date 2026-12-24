@@ -50,7 +50,7 @@ public:
     void SetUnlockAllCheat(TINT a_iValue);
 
     // 0x0: the empty TSingleton base still takes 4 bytes
-    AWeaponSet m_oUnk4;     // 0x4..0x28C
+    AWeaponSet m_oWeapons;     // 0x4..0x28C
     AWeaponSet m_oUnk28C;   // 0x28C..0x514
     TINT m_iUnk514;           // 0x514
     TINT m_iUnk518;           // 0x518

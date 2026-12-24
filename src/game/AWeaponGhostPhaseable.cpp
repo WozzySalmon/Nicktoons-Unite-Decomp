@@ -26,19 +26,19 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
     m_iUnk14 = 0x41;
     {
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);
-        m_pUnk04 = pManager->CreateInstance(oName);
+        m_pWeaponModel = pManager->CreateInstance(oName);
     }
-    m_pUnk04->SetPhase1();
-    m_pUnk04->m_iFlags &= ~8;
-    m_pUnk04->SetBlendModeAlpha();
-    m_pUnk04->SetVisible(1);
+    m_pWeaponModel->SetPhase1();
+    m_pWeaponModel->m_iFlags &= ~8;
+    m_pWeaponModel->SetBlendModeAlpha();
+    m_pWeaponModel->SetVisible(1);
     m_pUnk18 = new TUnk7F069724();
 }
 
 AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
 {
-    AModelInstance *pModel = m_pUnk04;
-    m_pUnk04 = TNULL;
+    AModelInstance *pModel = m_pWeaponModel;
+    m_pWeaponModel = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
     if (m_pUnk18)
         delete (TUnk7F069724 *)m_pUnk18;
@@ -53,7 +53,7 @@ void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
     m_bUnk10 = a_bUnk;
     if (m_bUnk10 == TFALSE) {
         TINT iUnk14 = 0x41;
-        AModelInstance *pModel = m_pUnk04;
+        AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags &= ~8;
         ((TUnk7F069724 *)m_pUnk18)->m_iUnk04 = a_bUnk;
         m_iUnk14 = iUnk14;
@@ -61,7 +61,7 @@ void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
     else {
         TINT iValue = 1;
         TINT iUnk14 = 0x10;
-        AModelInstance *pModel = m_pUnk04;
+        AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags |= 8;
         ((TUnk7F069724 *)m_pUnk18)->m_iUnk04 = iValue;
         m_iUnk14 = iUnk14;

@@ -34,7 +34,7 @@ extern TPString8 lbl_80196E7C;
 APropStamper::APropStamper()
     : m_iUnk170(0),
       m_iUnk174(3),
-      m_fUnk178(0.0f),
+      m_fStampDelay(0.0f),
       m_fUnk17C(0.0f),
       m_pUnk180(TNULL),
       m_pUnk184(TNULL),
@@ -43,10 +43,10 @@ APropStamper::APropStamper()
       m_oUnk1B8(&lbl_80197624, 8, 8)
 {
     m_iUnk200 = -1;
-    m_vUnk210 = TVector4::VEC_ZERO;
-    m_fUnk220 = 0.0f;
+    m_vRespawnPoint = TVector4::VEC_ZERO;
+    m_fRespawnDelay = 0.0f;
     m_iUnk228 = -1;
-    m_fUnk22C = 0.0f;
+    m_fStampSoundDelay = 0.0f;
     m_fUnk230 = 0.0f;
 }
 
@@ -116,13 +116,13 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(oStr, "StamperType");
     m_iUnk174 = GetStamperType(oStr.GetString());
 
-    a_pProperties->GetFloat(m_fUnk178, "StampDelay");
+    a_pProperties->GetFloat(m_fStampDelay, "StampDelay");
 
     TINT iSound = -1;
     a_pProperties->GetInt(iSound, "StampSound");
     m_iUnk228 = iSound;
 
-    a_pProperties->GetFloat(m_fUnk22C, "StampSoundDelay");
+    a_pProperties->GetFloat(m_fStampSoundDelay, "StampSoundDelay");
 
     CreateAnimations();
 
@@ -135,9 +135,9 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
         m_iUnk200 = oRef->GetBone(TString8("stamper_bone", TNULL));
     }
 
-    a_pProperties->GetValue(m_vUnk210, "RespawnPoint");
-    a_pProperties->GetValue(m_fUnk220, "RespawnDelay");
-    a_pProperties->GetFloat(m_fUnk224, "StampAnimSpeed");
+    a_pProperties->GetValue(m_vRespawnPoint, "RespawnPoint");
+    a_pProperties->GetValue(m_fRespawnDelay, "RespawnDelay");
+    a_pProperties->GetFloat(m_fStampAnimSpeed, "StampAnimSpeed");
 }
 
 void APropStamper::CreateAnimations()
@@ -202,9 +202,9 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     m_pAnimD0->PlayAnimation(lbl_80196E7C);
     ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnim2 != TNULL) {
-        pAnim2->SetSpeed(m_fUnk224);
+        pAnim2->SetSpeed(m_fStampAnimSpeed);
     }
-    m_fUnk17C = m_fUnk178;
+    m_fUnk17C = m_fStampDelay;
     m_oUnk1A0.Clear();
 }
 

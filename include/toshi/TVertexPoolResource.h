@@ -27,7 +27,7 @@ public:
     TVertexFactoryResourceInterface *GetFactory() const;
 
     TUINT8 m_aUnk38[4];          // 0x38
-    TUINT32 m_aUnk3C[8];         // 0x3C: offsets into the vertex buffer
+    TUINT32 m_auiOffsets[8];         // 0x3C: offsets into the vertex buffer
     TGCBuffer *m_pUnk5C;      // 0x5C
 };
 

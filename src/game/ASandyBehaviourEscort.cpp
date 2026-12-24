@@ -34,9 +34,9 @@ TDEFINE_CLASS(ASandyBehaviourEscort, AAIBehaviour, 0x10000, 16);
 
 ASandyBehaviourEscort::ASandyBehaviourEscort()
 {
-    m_pUnkE0 = TNULL;
-    m_fUnkE4 = -1.0f;
-    m_fUnkE8 = -1.0f;
+    m_pPreviousTarget = TNULL;
+    m_fPathDistance = -1.0f;
+    m_fCountdown = -1.0f;
     m_iUnkEC = 1;
     m_iUnkF0 = 0;
     m_iUnkF4 = 1;
@@ -46,15 +46,15 @@ ASandyBehaviourEscort::~ASandyBehaviourEscort() {}
 
 void ASandyBehaviourEscort::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnkE8 > 0.0f)
-        m_fUnkE8 -= a_fDeltaTime;
+    if (m_fCountdown > 0.0f)
+        m_fCountdown -= a_fDeltaTime;
 }
 
 void ASandyBehaviourEscort::SelectSchedule()
 {
     if (((ANTCharEntity *)m_pOwner)->IsDead() != 0)
         return;
-    if (m_fUnkE8 > 0.0f)
+    if (m_fCountdown > 0.0f)
         return;
     if (m_pOwner == TNULL)
         return;
@@ -79,7 +79,7 @@ void ASandyBehaviourEscort::SelectSchedule()
             aiUnk[1] = iZero;
             static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkDC->OnTriggered(m_pNextEscortTarget, aiUnk);
         }
-        m_pUnkE0 = m_pNextEscortTarget;
+        m_pPreviousTarget = m_pNextEscortTarget;
         m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkD8;
         if (m_pNextEscortTarget == TNULL) {
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
@@ -93,7 +93,7 @@ void ASandyBehaviourEscort::SelectSchedule()
             return;
         }
         ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x78);
-        m_fUnkE8 = 1.0f;
+        m_fCountdown = 1.0f;
     }
 
 }
@@ -141,14 +141,14 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
     if (m_pNextEscortTarget == TNULL)
         return TFALSE;
 
-    if (m_fUnkE4 < 0.0f) {
-        if (m_pUnkE0 != TNULL) {
+    if (m_fPathDistance < 0.0f) {
+        if (m_pPreviousTarget != TNULL) {
             Unk7F28F824(((ANTCharEntity *)m_pOwner)->m_vTranslation,
-                        ((ANTCharEntity *)m_pUnkE0)->m_vTranslation,
-                        ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, &m_fUnkE4);
-            m_fUnkE4 = TMath::Max(m_fUnkE4, 0.0f);
+                        ((ANTCharEntity *)m_pPreviousTarget)->m_vTranslation,
+                        ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, &m_fPathDistance);
+            m_fPathDistance = TMath::Max(m_fPathDistance, 0.0f);
         } else {
-            m_fUnkE4 = 0.0f;
+            m_fPathDistance = 0.0f;
         }
     }
 
@@ -167,11 +167,11 @@ TBOOL ASandyBehaviourEscort::GetPointOnPath(TVector4 &a_rOut)
 {
     if (m_pNextEscortTarget == TNULL)
         return TFALSE;
-    if (m_pUnkE0 != TNULL) {
+    if (m_pPreviousTarget != TNULL) {
         ANTWorldEntity *pTarget = m_pNextEscortTarget;
-        ANTWorldEntity *pPrev = (ANTWorldEntity *)m_pUnkE0;
+        ANTWorldEntity *pPrev = (ANTWorldEntity *)m_pPreviousTarget;
         TVector4 vDiff = pTarget->m_vTranslation - pPrev->m_vTranslation;
-        a_rOut = pPrev->m_vTranslation + vDiff * m_fUnkE4;
+        a_rOut = pPrev->m_vTranslation + vDiff * m_fPathDistance;
     } else {
         a_rOut = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation;
     }
@@ -180,7 +180,7 @@ TBOOL ASandyBehaviourEscort::GetPointOnPath(TVector4 &a_rOut)
 
 void ASandyBehaviourEscort::ResetPathProgress()
 {
-    m_fUnkE4 = -1.0f;
+    m_fPathDistance = -1.0f;
 }
 
 TBOOL ASandyBehaviourEscort::IsPlayerTooFar()

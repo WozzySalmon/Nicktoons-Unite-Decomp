@@ -26,7 +26,7 @@ public:
     // Starts the chains spinning for a_fTime seconds at the given speeds.
     void StartChains(TFLOAT a_fTime, const TFLOAT *a_pSpeeds)
     {
-        m_iUnkF4 = 2;
+        m_iChainState = 2;
         m_fTimer = a_fTime;
         for (TINT i = 0; i < 3; i++)
             m_afSpeed[i] = a_pSpeeds[i];
@@ -36,7 +36,7 @@ public:
     // Shortens the time left while breaking.
     void Struggle();
     // True while the chains hold someone (AWalker's death breaks them).
-    TBOOL IsActive() const { return m_iUnkF4 != 0; }
+    TBOOL IsActive() const { return m_iChainState != 0; }
 
     static const TFLOAT ms_afSpeeds[3];
     static const TFLOAT ms_afHeights[3];
@@ -47,7 +47,7 @@ public:
     AParticle *m_apChains[3];  // 0xD0
     TFLOAT m_afAngle[3];       // 0xDC
     TFLOAT m_afSpeed[3];       // 0xE8: radians per second
-    TINT m_iUnkF4;             // 0xF4: 0 off, 1 starting, 2 holding, 3 breaking
+    TINT m_iChainState;             // 0xF4: 0 off, 1 starting, 2 holding, 3 breaking
     TFLOAT m_fTimer;           // 0xF8
     TFLOAT m_fUnkFC;           // 0xFC
     TFLOAT m_fUnk100;          // 0x100

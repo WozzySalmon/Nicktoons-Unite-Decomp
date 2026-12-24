@@ -37,7 +37,7 @@ public:
 
     TINT m_iUnk170;                                        // 0x170
     TINT m_iUnk174;                                        // 0x174
-    TFLOAT m_fUnk178;                                      // 0x178
+    TFLOAT m_fStampDelay;                                      // 0x178
     TFLOAT m_fUnk17C;                                      // 0x17C
     ANamedAnimation *m_pUnk180;                               // 0x180
     ANamedAnimation *m_pUnk184;                               // 0x184
@@ -48,11 +48,11 @@ public:
     ACollisionHitPool m_oUnk1D0;                                 // 0x1D0
     TINT m_iUnk200;                                         // 0x200
     TUINT8 m_aUnk204[0xC];                                  // 0x204
-    TVector4 m_vUnk210;                                     // 0x210
-    TFLOAT m_fUnk220;                                       // 0x220
-    TFLOAT m_fUnk224;                                       // 0x224
+    TVector4 m_vRespawnPoint;                                     // 0x210
+    TFLOAT m_fRespawnDelay;                                       // 0x220
+    TFLOAT m_fStampAnimSpeed;                                       // 0x224
     TINT m_iUnk228;                                         // 0x228
-    TFLOAT m_fUnk22C;                                       // 0x22C
+    TFLOAT m_fStampSoundDelay;                                       // 0x22C
     TFLOAT m_fUnk230;                                       // 0x230
     TUINT8 m_aUnk234[0xC];                                  // 0x234
 };

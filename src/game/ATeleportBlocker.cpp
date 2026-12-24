@@ -10,8 +10,8 @@
 TDEFINE_CLASS(ATeleportBlocker, ANTWorldEntity, 0, 16);
 
 ATeleportBlocker::ATeleportBlocker()
-    : m_iUnkD0(1)
-    , m_iUnkD4(0)
+    : m_iPreventTeleportIntoArea(1)
+    , m_iPreventTeleportOutOfArea(0)
 {
 }
 
@@ -37,8 +37,8 @@ void ATeleportBlocker::ProcessParams(AEntityParams *a_pProperties)
     UpdateRadius();
 
     m_pCollision = new ACollisionObject(this, 0);
-    a_pProperties->GetFlag(m_iUnkD0, "PreventTeleportIntoArea");
-    a_pProperties->GetFlag(m_iUnkD4, "PreventTeleportOutOfArea");
+    a_pProperties->GetFlag(m_iPreventTeleportIntoArea, "PreventTeleportIntoArea");
+    a_pProperties->GetFlag(m_iPreventTeleportOutOfArea, "PreventTeleportOutOfArea");
 }
 
 // Stand-in, not code: the -1.0f follows this function's strings in the

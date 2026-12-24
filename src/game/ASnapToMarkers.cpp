@@ -48,7 +48,7 @@ TINT ASnapToMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropSnapTo::ms_oClass)) {
         APropSnapTo &rSnap = (APropSnapTo &)a_rTarget;
-        TBOOL bActive = (rSnap.m_iUnkD0 != 0 || rSnap.m_iUnkD4 == 0);
+        TBOOL bActive = (rSnap.m_iActive != 0 || rSnap.m_iActiveOnce == 0);
         if (bActive)
             return 2;
     }

@@ -7,7 +7,7 @@
 class AAIBehaviour;
 
 // A zombie's AI schedule (0x44 bytes): AAISchedule plus the random delay in
-// m_fUnk40. InitialiseClass registers the eight "ZombieSchedule_*" schedules
+// m_fDelay. InitialiseClass registers the eight "ZombieSchedule_*" schedules
 // (0x7F..0x86) in the table at 0x8012C6D8. The code is in
 // src/game/AZombieSchedule.cpp.
 class AZombieSchedule : public AAISchedule {
@@ -27,7 +27,7 @@ public:
     void *GetZombie();
     AAIBehaviour *GetBehaviour();
 
-    TFLOAT m_fUnk40; // 0x40: delay set by slot 16, tested by slot 17
+    TFLOAT m_fDelay; // 0x40: delay set by slot 16, tested by slot 17
 
     // Stand-in for an inline member removed by the linker: its -1.0f is in
     // this unit's .rodata but no retained code uses it.

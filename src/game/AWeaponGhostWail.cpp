@@ -45,8 +45,8 @@ const AWeaponGhostWailKeys s_aAWeaponGhostWailKeys[2] = {
 AWeaponGhostWail::AWeaponGhostWail()
 {
     m_bActive = TFALSE;
-    m_iUnk20 = 0;
-    m_fUnk24 = 0.0f;
+    m_iWailState = 0;
+    m_fDrainTime = 0.0f;
     for (TINT i = 0; i < 2; i++) {
     }
 }
@@ -74,7 +74,7 @@ void AWeaponGhostWail::CancelWail()
     if (m_bActive) {
         m_bActive = TFALSE;
         SetWailState(0);
-        m_fUnk24 = 0.0f;
+        m_fDrainTime = 0.0f;
     }
 }
 
@@ -120,16 +120,16 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
             }
         }
 
-        m_fUnk24 += a_fDeltaTime;
-        TFLOAT fDrain = m_fUnk24 * AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
+        m_fDrainTime += a_fDeltaTime;
+        TFLOAT fDrain = m_fDrainTime * AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
         if (fDrain >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fDrain);
-            m_fUnk24 = 0.0f;
+            m_fDrainTime = 0.0f;
         }
     }
 }
 
 void AWeaponGhostWail::SetWailState(TINT a_iUnk)
 {
-    m_iUnk20 = a_iUnk;
+    m_iWailState = a_iUnk;
 }

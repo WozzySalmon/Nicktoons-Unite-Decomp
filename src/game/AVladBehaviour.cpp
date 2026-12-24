@@ -27,14 +27,14 @@ AVladBehaviour::~AVladBehaviour() {}
 
 void AVladBehaviour::SelectSchedule()
 {
-    if (((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk498 == 8) {
+    if (((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iAttackState == 8) {
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(1);
         return;
     }
     if (m_fUnk18 > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0
-        && ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk498 != 6) {
+        && ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iAttackState != 6) {
         m_fUnk18 = 0.2f;
         return;
     }
@@ -49,9 +49,9 @@ void AVladBehaviour::SelectSchedule()
             AVlad *pVlad = (AVlad *)((TUINT8 *)m_pOwner - 0x10);
             if (pVlad->m_iUnk414 == 1)
                 iSchedule = 0x53;
-            else if (pVlad->m_iUnk498 == 2)
+            else if (pVlad->m_iAttackState == 2)
                 iSchedule = 0x51;
-            else if (pVlad->m_iUnk498 == 4)
+            else if (pVlad->m_iAttackState == 4)
                 iSchedule = 0x52;
             else if (CountEnemiesNear() <= 3)
                 iSchedule = 0x4F;

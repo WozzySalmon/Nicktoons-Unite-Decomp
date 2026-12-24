@@ -29,7 +29,7 @@ void TUnk7F1DB2C4::Update(TFLOAT a_fDeltaTime)
 {
     AWanderingValue *pWander = &m_oWander;
     pWander->Update(a_fDeltaTime);
-    TFLOAT fValue = pWander->m_fUnk10;
+    TFLOAT fValue = pWander->m_fValue;
     TFLOAT fSize = (m_fMin + m_fMax) * 0.5f + fValue;
     TMath::Clip(fSize, m_fMin, m_fMax);
     m_pParticle->m_fUnk5C = fSize;

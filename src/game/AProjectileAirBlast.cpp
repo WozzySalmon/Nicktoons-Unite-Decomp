@@ -35,76 +35,76 @@ AProjectileAirBlast::AProjectileAirBlast()
     : AProjectile(8)
 {
     AAnimatableObjectManagerView *pUnk = s_pUnk;
-    m_iUnk48 = 0;
-    m_fUnk54 = -1.0f;
+    m_iFollowsTarget = 0;
+    m_fTimeLeft = -1.0f;
     void *pFound = pUnk->FindType(&lbl_801970C4);
     if (pFound == TNULL) {
-        m_pUnk40 = (AAnimatableObject *)pUnk->CreateObjectFromModel("jimmy_wpncone", 0, 0);
+        m_pAnimatable = (AAnimatableObject *)pUnk->CreateObjectFromModel("jimmy_wpncone", 0, 0);
     } else {
-        m_pUnk40 = (AAnimatableObject *)pUnk->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = (AAnimatableObject *)pUnk->CreateObjectFromType(pFound, 0, 0);
     }
 
     {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 6.5f));
     }
-    m_pUnk40->SetVisible(0);
+    m_pAnimatable->SetVisible(0);
     {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetBlendModeByClass();
     }
     {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetFXMaterialFlag(0);
     }
     {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         AModelInstance *pModel = oModel;
         TString8 strBone("clocator");
-        m_iUnk50 = pModel->GetBone(strBone);
+        m_iMuzzleBone = pModel->GetBone(strBone);
     }
     CreateAnimations();
 }
 
 AProjectileAirBlast::~AProjectileAirBlast()
 {
-    if (m_pUnk40) {
+    if (m_pAnimatable) {
         {
             TRef<ANamedAnimationSet> oSet;
-            oSet = m_pUnk40->m_oUnk18.m_pNamedAnimationSet;
-            oSet->RemoveAnimation(m_pUnk44);
+            oSet = m_pAnimatable->m_oUnk18.m_pNamedAnimationSet;
+            oSet->RemoveAnimation(m_pAnimation);
         }
-        s_pUnk->DestroyObject(m_pUnk40);
+        s_pUnk->DestroyObject(m_pAnimatable);
     }
-    if (m_pUnk44)
-        delete m_pUnk44;
+    if (m_pAnimation)
+        delete m_pAnimation;
 }
 
 void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform)
 {
-    m_pUnk4C = a_pEntity;
-    m_iUnk48 = a_iUnk2;
+    m_pHolder = a_pEntity;
+    m_iFollowsTarget = a_iUnk2;
     m_vUnk10 = a_rcTransform.GetTranslation();
 
-    m_pUnk40->GetModelRef()->SetMatrix(a_rcTransform);
-    m_pUnk40->GetModelRef()->SetOpacity(1.0f);
-    m_pUnk40->SetVisible(1);
+    m_pAnimatable->GetModelRef()->SetMatrix(a_rcTransform);
+    m_pAnimatable->GetModelRef()->SetOpacity(1.0f);
+    m_pAnimatable->SetVisible(1);
 
-    TFLOAT fTime = m_pUnk40->PlayAnimation(lbl_80196E60)->GetDuration();
-    m_fUnk54 = m_fUnk58 = fTime;
-    if (m_iUnk48 != 0) {
-        m_fUnk5C = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk34;
+    TFLOAT fTime = m_pAnimatable->PlayAnimation(lbl_80196E60)->GetDuration();
+    m_fTimeLeft = m_fDuration = fTime;
+    if (m_iFollowsTarget != 0) {
+        m_fConeScale = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk34;
         TVector4 vDirection = a_rcTransform.AsBasisVector4(BASISVECTOR_FORWARD) *
                               -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk38;
         m_vUnk20 = vDirection;
     } else {
-        m_fUnk5C = 1.0f;
+        m_fConeScale = 1.0f;
     }
 
-    m_pUnk40->GetModelRef()->SetUnk20(TVector4(m_fUnk5C, m_fUnk5C, m_fUnk5C, 1.0f));
+    m_pAnimatable->GetModelRef()->SetUnk20(TVector4(m_fConeScale, m_fConeScale, m_fConeScale, 1.0f));
 
     TMatrix44 oMatrix;
-    m_pUnk40->GetModelRef()->GetBoneMatrix(m_iUnk50, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iMuzzleBone, oMatrix);
     // Computed and dropped, as in the original (the offset of the cone's
     // bone from the launch point, y and z swapped).
     TVector4 vOffset = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
@@ -119,56 +119,56 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
 {
     AProjectile::Update(a_fDeltaTime);
 
-    if (m_iUnk48 != 0) {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
+    if (m_iFollowsTarget != 0) {
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetPosition(m_vUnk10);
     }
-    m_pUnk40->Update(a_fDeltaTime);
+    m_pAnimatable->Update(a_fDeltaTime);
 
-    if (m_pUnk40->m_oUnk18.GetMainAnimation() == 0) {
+    if (m_pAnimatable->m_oUnk18.GetMainAnimation() == 0) {
         Finish();
         return;
     }
 
-    TFLOAT fRemaining = m_fUnk58 - (m_iUnk48 != 0 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk30
+    TFLOAT fRemaining = m_fDuration - (m_iFollowsTarget != 0 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk30
                                                   : AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk2C);
-    TFLOAT fOld = m_fUnk54;
-    m_fUnk54 -= a_fDeltaTime;
+    TFLOAT fOld = m_fTimeLeft;
+    m_fTimeLeft -= a_fDeltaTime;
     // The blast fires once, in the frame its timer passes fRemaining.
-    if (fRemaining < fOld && fRemaining >= m_fUnk54) {
+    if (fRemaining < fOld && fRemaining >= m_fTimeLeft) {
         TMatrix44 oMatrix;
-        m_pUnk40->GetModelRef()->GetBoneMatrix(m_iUnk50, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iMuzzleBone, oMatrix);
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         vDirection.Negate3(vDirection);
         TVector4 vStart = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-        if (m_iUnk48 != 0)
+        if (m_iFollowsTarget != 0)
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196E34, vStart, vDirection, TTRUE);
         else
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196E30, vStart, vDirection, TTRUE);
     }
 
-    TFLOAT fDuration = m_fUnk58 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk28;
-    if (fDuration >= m_fUnk54) {
-        TFLOAT fRatio = m_fUnk54 / fDuration;
-        m_pUnk40->GetModelRef()->SetOpacity(fRatio);
+    TFLOAT fDuration = m_fDuration - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk28;
+    if (fDuration >= m_fTimeLeft) {
+        TFLOAT fRatio = m_fTimeLeft / fDuration;
+        m_pAnimatable->GetModelRef()->SetOpacity(fRatio);
     }
 
     TUINT8 aUnk10[0x10];
-    TFLOAT fRadius = m_fUnk5C * 0.279f;
+    TFLOAT fRadius = m_fConeScale * 0.279f;
     // The trace writes the hit distance through fDist.
     TFLOAT fDist = -1.0f;
 
     TVector4 vDirection;
-    m_pUnk40->GetModelRef()->GetUpAxis(vDirection);
+    m_pAnimatable->GetModelRef()->GetUpAxis(vDirection);
     vDirection.Negate3(vDirection);
 
     TMatrix44 oMatrix;
-    m_pUnk40->GetModelRef()->GetBoneMatrix(m_iUnk50, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iMuzzleBone, oMatrix);
     TVector4 vPos = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     vPos.w = fRadius;
 
     ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->CollideSphere(
-        &vPos, &fDist, aUnk10, m_pUnk4C->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
+        &vPos, &fDist, aUnk10, m_pHolder->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iOwnerKind - 1) <= 1U) {
             TVector4 vSum = vPos + vDirection * fDist;
@@ -177,33 +177,33 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
             vPos.w = 1.0f;
             TObject &oObject = *pEntity->m_pOwner;
             ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
-            pTarget->HandleMessage(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
+            pTarget->HandleMessage(static_cast<TObject *>(this), m_iFollowsTarget != 0 ? 2 : 1, &vSum);
         }
     }
 }
 
 void AProjectileAirBlast::Finish()
 {
-    m_pUnk40->SetVisible(0);
+    m_pAnimatable->SetVisible(0);
     AProjectile::Finish();
 }
 
 void AProjectileAirBlast::OnLifeTimeEnd()
 {
-    m_pUnk40->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
     Finish();
 }
 
 void AProjectileAirBlast::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pUnk40->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk44 = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
-    m_pUnk44->Create(&lbl_80196E60, m_pUnk40->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pUnk44);
+    m_pAnimation->Create(&lbl_80196E60, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pAnimation);
 }
 
 // Stand-in for a stripped function: its -1.0f sits after the last function's

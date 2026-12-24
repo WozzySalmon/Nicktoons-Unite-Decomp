@@ -21,9 +21,9 @@ void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetMo
 
 TPString8Static s_strUnk8012D46C("anim_up");
 
-ASpawnRingEffect::ASpawnRingEffect() : m_pTarget(TNULL), m_iUnk10(0)
+ASpawnRingEffect::ASpawnRingEffect() : m_pTarget(TNULL), m_iInUse(0)
 {
-    m_iUnk94 = 0;
+    m_iKind = 0;
     for (TINT i = 0; i < 7; i++)
         m_aModels[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_spawnring", TNULL));
     m_aModels[7] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_pickupvolumelightpower", TNULL));
@@ -40,7 +40,7 @@ void ASpawnRingEffect::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
 {
     m_pTarget = a_pTarget;
     TINT iEffects = 0;
-    m_iUnk94 = a_iType;
+    m_iKind = a_iType;
     switch (a_iType) {
         case 0:
             break;
@@ -75,7 +75,7 @@ void ASpawnRingEffect::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
     m_afLife[6] = 1.5f;
     m_aModels[6]->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
-    m_iUnk10 = 1;
+    m_iInUse = 1;
     m_fTime = 0.0f;
     Update(0.0f);
     ASoundManager::ms_pSingleton->PlayCue3D(0x73, a_pTarget->GetTranslation().AsVector3(), -1.0f);
@@ -145,7 +145,7 @@ void ASpawnRingEffect::Stop(TINT a_bRelease)
             m_apEffects[j] = TNULL;
         }
     }
-    m_iUnk10 = 0;
+    m_iInUse = 0;
 }
 
 void ASpawnRingEffect::RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing)

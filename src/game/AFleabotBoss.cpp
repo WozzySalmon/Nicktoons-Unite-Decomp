@@ -98,7 +98,7 @@ AFleabotBoss::AFleabotBoss()
     ANTCharEntity::SetHalfSize(TVector4(0.6f, 1.2f, 0.6f, 1.0f));
     {
         ANTCharEntity *pChar = this;
-        pChar->m_fUnk158 = 2.0f;
+        pChar->m_fSpeed = 2.0f;
         pChar->m_fMoveSpeed = 2.0f;
         pChar->m_iMaxHealth = g_pUnk80195B1C->m_piHealth[3];
         m_iHealth = pChar->m_iMaxHealth;

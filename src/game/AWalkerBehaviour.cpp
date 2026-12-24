@@ -28,7 +28,7 @@ void AWalkerBehaviour::DeinitialiseClass() {}
 
 AWalkerBehaviour::AWalkerBehaviour()
 {
-    m_fUnk124 = -1.0f;
+    m_fCountdown = -1.0f;
 }
 
 AWalkerBehaviour::~AWalkerBehaviour() {}
@@ -115,14 +115,14 @@ void AWalkerBehaviour::SelectSchedule()
 
 void AWalkerBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk124 > 0.0f)
-        m_fUnk124 -= a_fDeltaTime;
+    if (m_fCountdown > 0.0f)
+        m_fCountdown -= a_fDeltaTime;
     AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 
 TBOOL AWalkerBehaviour::IsFacingEnemy()
 {
-    if (m_fUnk124 > 0.0f)
+    if (m_fCountdown > 0.0f)
         return TFALSE;
 
     AWalkerBehaviour *pThis = this;

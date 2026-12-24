@@ -32,7 +32,7 @@ public:
     // The pooled "dust_ring" (game/APooledStrings.cpp).
     static TPString8 ms_strDustRing __asm__("lbl_80196F48");
 
-    void *m_pUnk00;          // 0x00: the owner
+    void *m_pOwner;          // 0x00: the owner
     TINT m_iUnk04;           // 0x04
     AParticle *m_pParticle;  // 0x08: the shot's particle
     TFLOAT m_fUnk0C;         // 0x0C

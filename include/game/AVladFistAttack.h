@@ -38,10 +38,10 @@ public:
     TRef<AModelInstance> m_oGlowAdd;  // 0x0C
     ALinearPair m_aScales[2];        // 0x10: the fists' scales
     ANTCharEntity *m_pOwner;          // 0x38
-    TINT m_iUnk3C;                    // 0x3C: 1 while running
+    TINT m_iRunning;                    // 0x3C: 1 while running
     TINT m_iRightHand;                // 0x40: bones
     TINT m_iLeftHand;                 // 0x44
-    TFLOAT m_fUnk48;                  // 0x48: the delay after stopping (-1: none)
+    TFLOAT m_fStopDelay;                  // 0x48: the delay after stopping (-1: none)
     TFLOAT m_fGlowTime;               // 0x4C
     TFLOAT m_fMissileTime;            // 0x50: until the next missile
 }; // 0x58

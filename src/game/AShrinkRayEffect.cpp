@@ -26,8 +26,8 @@ void AShrinkRayEffect::Start(const TVector4 &a_rTarget)
 {
     if (m_iState != 1) {
         m_iCount = 0;
-        m_fUnk2CC = 0.0f;
-        m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fShrinkRayStart;
+        m_fSearchTime = 0.0f;
+        m_fTimeLeft = g_pUnk80195B1C->m_pUnkC->m_fShrinkRayStart;
         m_vTarget = a_rTarget;
         m_iState = 1;
     }
@@ -40,10 +40,10 @@ void AShrinkRayEffect::Update(TFLOAT a_fDeltaTime)
         break;
     case 1:
         UpdateSpread(a_fDeltaTime);
-        m_fUnk2C8 -= a_fDeltaTime;
-        if (m_fUnk2C8 < 0.0f)
-            m_fUnk2C8 = 0.0f;
-        if (m_fUnk2C8 <= 0.0f && m_fUnk2CC <= 0.0f) {
+        m_fTimeLeft -= a_fDeltaTime;
+        if (m_fTimeLeft < 0.0f)
+            m_fTimeLeft = 0.0f;
+        if (m_fTimeLeft <= 0.0f && m_fSearchTime <= 0.0f) {
             ClearBeams();
             m_iState = 0;
         }
@@ -61,12 +61,12 @@ void AShrinkRayEffect::Update(TFLOAT a_fDeltaTime)
 
 void AShrinkRayEffect::UpdateSpread(TFLOAT a_fDeltaTime)
 {
-    m_fUnk2CC -= a_fDeltaTime;
-    if (m_fUnk2CC <= 0.0f) {
-        m_fUnk2CC = 0.0f;
+    m_fSearchTime -= a_fDeltaTime;
+    if (m_fSearchTime <= 0.0f) {
+        m_fSearchTime = 0.0f;
         if (SpreadBeams(m_iCount == 0 ? 1 : 2) == TTRUE) {
-            m_fUnk2CC = g_pUnk80195B1C->m_pUnkC->m_fShrinkRaySearchTime;
-            m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fShrinkRayStart;
+            m_fSearchTime = g_pUnk80195B1C->m_pUnkC->m_fShrinkRaySearchTime;
+            m_fTimeLeft = g_pUnk80195B1C->m_pUnkC->m_fShrinkRayStart;
         }
     }
 }
@@ -82,8 +82,8 @@ TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
     } else {
         TINT iFree = (1 << m_iCount) - 1;
         for (TINT i = 0; i < m_iCount; i++) {
-            if (m_aoBeams[i].m_iUnkA0 >= 0)
-                iFree &= ~(1 << m_aoBeams[i].m_iUnkA0);
+            if (m_aoBeams[i].m_iParentBeam >= 0)
+                iFree &= ~(1 << m_aoBeams[i].m_iParentBeam);
         }
         if (iFree == 0)
             return TFALSE;
@@ -103,7 +103,7 @@ TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(k);
         TBOOL bUsed = TFALSE;
         for (TINT j = 0; j < m_iCount; j++) {
-            if (m_aoBeams[j].m_pUnkA4 == pPlayer)
+            if (m_aoBeams[j].m_pHitCharacter == pPlayer)
                 bUsed = TTRUE;
         }
         if (bUsed)
@@ -123,13 +123,13 @@ TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
                 if (fDistanceSq <= fRadius * fRadius) {
                     iPlayers &= ~(1 << k);
                     AShrinkRayBeam *pBeam = &m_aoBeams[m_iCount];
-                    pBeam->m_iUnkA0 = aoCandidates[e].m_iIndex;
+                    pBeam->m_iParentBeam = aoCandidates[e].m_iIndex;
                     pBeam = &m_aoBeams[m_iCount];
-                    pBeam->m_pUnkA4 = pPlayer;
+                    pBeam->m_pHitCharacter = pPlayer;
                     pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_oBeam.Fire(aoCandidates[e].m_vPos, GetBeamStart(m_iCount));
                     m_iCount++;
-                    pPlayer->HandleMessage(m_pUnk2E0 ? m_pUnk2E0 + 0x18 : TNULL, 0x65, TNULL);
+                    pPlayer->HandleMessage(m_pWeapon ? m_pWeapon + 0x18 : TNULL, 0x65, TNULL);
                     iAdded++;
                     bStarted = TTRUE;
                     if (iAdded >= a_iMax)
@@ -149,20 +149,20 @@ void AShrinkRayEffect::ClearBeams()
 TVector4 AShrinkRayEffect::GetBeamEnd(TINT a_iBeam)
 {
     AShrinkRayBeam *pBeam = &m_aoBeams[a_iBeam];
-    if (pBeam->m_iUnkA0 == -1)
+    if (pBeam->m_iParentBeam == -1)
         return m_vTarget;
-    AShrinkRayBeam *pFrom = &m_aoBeams[pBeam->m_iUnkA0];
-    ANTWorldEntity *pEntity = pFrom->m_pUnkA4;
+    AShrinkRayBeam *pFrom = &m_aoBeams[pBeam->m_iParentBeam];
+    ANTWorldEntity *pEntity = pFrom->m_pHitCharacter;
     TVector4 vPosition = pEntity->m_vTranslation;
     vPosition.y -= pEntity->GetHalfSize()->y * 0.5f;
-    AShrinkRayBeam *pTo = &m_aoBeams[pBeam->m_iUnkA0];
-    return pTo->m_pUnkA4->m_vTranslation;
+    AShrinkRayBeam *pTo = &m_aoBeams[pBeam->m_iParentBeam];
+    return pTo->m_pHitCharacter->m_vTranslation;
 }
 
 TVector4 AShrinkRayEffect::GetBeamStart(TINT a_iBeam)
 {
     AShrinkRayBeam *pBeam = &m_aoBeams[a_iBeam];
-    ANTWorldEntity *pEntity = pBeam->m_pUnkA4;
+    ANTWorldEntity *pEntity = pBeam->m_pHitCharacter;
     TVector4 vPosition = pEntity->m_vTranslation;
     vPosition.y -= pEntity->GetHalfSize()->y * 0.5f;
     return vPosition;

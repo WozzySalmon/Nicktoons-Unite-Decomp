@@ -19,8 +19,8 @@ public:
 
     ALineEffect m_oBeam;     // 0x00
 
-    TINT m_iUnkA0;            // 0xA0: the beam it starts from, or -1
-    ANTWorldEntity *m_pUnkA4; // 0xA4: the character it hits
+    TINT m_iParentBeam;            // 0xA0: the beam it starts from, or -1
+    ANTWorldEntity *m_pHitCharacter; // 0xA4: the character it hits
     TUINT8 m_aUnkA8[8];       // 0xA8..0xAF
 };
 
@@ -55,10 +55,10 @@ public:
     T2Array<AShrinkRayBeam, 4> m_aoBeams; // 0x000
     TINT m_iCount;             // 0x2C0: the beams in use
     TINT m_iState;             // 0x2C4: 0 off, 1 on
-    TFLOAT m_fUnk2C8;          // 0x2C8: the time the ray has left
-    TFLOAT m_fUnk2CC;          // 0x2CC: the time until the next search
+    TFLOAT m_fTimeLeft;          // 0x2C8: the time the ray has left
+    TFLOAT m_fSearchTime;          // 0x2CC: the time until the next search
     TVector4 m_vTarget;        // 0x2D0
-    TUINT8 *m_pUnk2E0;         // 0x2E0: the weapon; the character is told it is at +0x18
+    TUINT8 *m_pWeapon;         // 0x2E0: the weapon; the character is told it is at +0x18
 };
 
 #endif

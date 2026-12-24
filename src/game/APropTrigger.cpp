@@ -16,7 +16,7 @@ extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS(APropTrigger, ANTWorldEntity, 0x10000, 16);
 
 APropTrigger::APropTrigger()
-    : m_iUnkE0(0)
+    : m_iHasFired(0)
     , m_bTriggerOnce(TFALSE)
     , m_oClasses(&lbl_80197624, 8, 8)
 {
@@ -95,10 +95,10 @@ void APropTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
 {
     if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
-    if (m_bTriggerOnce == TFALSE || (m_bTriggerOnce == TTRUE && m_iUnkE0 == 0)) {
+    if (m_bTriggerOnce == TFALSE || (m_bTriggerOnce == TTRUE && m_iHasFired == 0)) {
         if (AcceptsObject(a_rObject)) {
             ATriggerUtil::TriggerAllTargets(this);
-            m_iUnkE0 = 1;
+            m_iHasFired = 1;
         }
     }
 }

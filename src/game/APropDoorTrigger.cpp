@@ -10,7 +10,7 @@
 
 TDEFINE_CLASS(APropDoorTrigger, APropDoor, 0x10000, 16);
 
-APropDoorTrigger::APropDoorTrigger() : m_fUnk1A0(0.0f), m_fUnk1A4(0.0f), m_iUnk1A8(0)
+APropDoorTrigger::APropDoorTrigger() : m_fDelay(0.0f), m_fTriggerDelayLeft(0.0f), m_iPermanentTrigger(0)
 {
 }
 
@@ -19,22 +19,22 @@ APropDoorTrigger::~APropDoorTrigger() {}
 void APropDoorTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     APropDoor::ProcessParams(a_pProperties);
-    a_pProperties->GetFloat(m_fUnk1A0, "Delay");
-    a_pProperties->GetString(m_strUnk1AC, "PermanentTrigger");
+    a_pProperties->GetFloat(m_fDelay, "Delay");
+    a_pProperties->GetString(m_strPermanentTrigger, "PermanentTrigger");
 }
 
 void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)
 {
     APropDoor::Tick(a_fDeltaTime);
     if (m_ucEntityBits & 0x10) {
-        switch (m_iUnk170) {
+        switch (m_iDoorState) {
         case 0:
-            m_fUnk1A4 = m_fUnk1A0;
+            m_fTriggerDelayLeft = m_fDelay;
             break;
         case 1:
-            if (m_iUnk1A8 == 0) {
-                m_fUnk1A4 -= a_fDeltaTime;
-                if (m_fUnk1A4 <= 0.0f)
+            if (m_iPermanentTrigger == 0) {
+                m_fTriggerDelayLeft -= a_fDeltaTime;
+                if (m_fTriggerDelayLeft <= 0.0f)
                     APropDoor::Open();
             }
             break;
@@ -50,7 +50,7 @@ void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     if (m_iUnk174 == 1) {
         APropDoor::Close();
         if (a_pUnk) {
-            const TString8 &oThis = m_strUnk1AC.GetString8();
+            const TString8 &oThis = m_strPermanentTrigger.GetString8();
             TINT iResult;
             {
                 TPString8 strOther;
@@ -59,7 +59,7 @@ void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
                 iResult = oThis.CompareNoCase(oOther.m_pBuffer, -1);
             }
             if (iResult == 0)
-                m_iUnk1A8 = 1;
+                m_iPermanentTrigger = 1;
         }
     }
 }

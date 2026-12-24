@@ -22,7 +22,7 @@ public:
 
     // The spray projectile: its TObject part (at +8) is passed to what it
     // hits.
-    AProjectile *m_pUnk04; // 0x4
+    AProjectile *m_pProjectile; // 0x4
 };
 
 #endif

@@ -15,7 +15,7 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
 AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
-    : m_fUnk4(0.0f), m_iUnk8(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
+    : m_fUnk4(0.0f), m_iRunning(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
 {
     m_refModel0 = lbl_801958A0->CreateInstance(a_rName);
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
@@ -68,7 +68,7 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
     m_refModel10->SetMatrix(mTransform);
     m_refModel10->SetVisible(1);
     m_refModel10->SetOpacity(0.0f);
-    m_iUnk8 = 1;
+    m_iRunning = 1;
     m_iUnk14 = (TINT)a_pUnk2;
     m_fUnk4 = 0.75f;
     if (m_iUnkC != -1)
@@ -77,7 +77,7 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
 
 void AShieldEffect::Stop()
 {
-    m_iUnk8 = 0;
+    m_iRunning = 0;
     m_iUnk14 = 0;
     m_refModel0->SetVisible(0);
     m_refModel10->SetVisible(0);

@@ -31,7 +31,7 @@ public:
     TVector4 m_vUnk10;  // 0x10
     TVector4 m_vUnk20;  // 0x20
     TINT m_iUnk30;      // 0x30
-    TFLOAT m_fUnk34;    // 0x34: 6.0f from ResetLifeTime
+    TFLOAT m_fLifeTime;    // 0x34: 6.0f from ResetLifeTime
     TINT m_iUnk38;      // 0x38: set by the constructor (AProjectileRemedy passes 1, AProjectileDrip 3)
     TUINT8 m_aUnk3C[4]; // 0x3C
 };

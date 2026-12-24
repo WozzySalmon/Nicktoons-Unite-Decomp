@@ -76,11 +76,11 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("BlendMatrices__FP9TMatrix44PC9TMatrix44T1f");
 
 // The sky's constructor: the four sky texture names and its default state.
-ASkyDome::ASkyDome() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
+ASkyDome::ASkyDome() : m_iNumResources(0), m_iUnk04(0), m_ppResources(TNULL)
 {
-    m_pUnk18C = TNULL;
+    m_pVertices = TNULL;
     m_pUnk1A0 = TNULL;
-    m_pUnk1A4 = TNULL;
+    m_pSkyData = TNULL;
     m_iUnk08 = 0;
     m_iUnk0C = 0;
     m_iUnk1C = 0;
@@ -99,7 +99,7 @@ ASkyDome::ASkyDome() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
     m_oUnkA0 = m_oUnk60;
     m_oUnkE0 = m_oUnkA0;
     for (TINT i = 0; i < 4; i++) {
-        m_apUnk13C[i] = TNULL;
+        m_apTextureLibraries[i] = TNULL;
         m_aiUnk14C[i] = 0;
         m_apUnk12C[i] = TNULL;
     }
@@ -117,17 +117,17 @@ ASkyDome::~ASkyDome()
     pResource->Validate();
     pResource->OnDestroy();
     delete pResource;
-    if (m_ppUnk120)
-        TFree(m_ppUnk120);
-    if (m_pUnk18C)
-        TFree(m_pUnk18C);
+    if (m_ppResources)
+        TFree(m_ppResources);
+    if (m_pVertices)
+        TFree(m_pVertices);
     ASysMaterial *pShader = m_pUnk128;
     pShader->OnDestroy();
     delete pShader;
     for (TINT i = 0; i < 4; i++) {
-        if (m_apUnk13C[i] != TNULL) {
-            m_apUnk13C[i]->m_iUseCount--;
-            m_apUnk13C[i] = TNULL;
+        if (m_apTextureLibraries[i] != TNULL) {
+            m_apTextureLibraries[i]->m_iUseCount--;
+            m_apTextureLibraries[i] = TNULL;
         }
     }
     for (TINT i = 0; i < 4; i++) {
@@ -140,7 +140,7 @@ ASkyDome::~ASkyDome()
     if (m_pUnk1A0)
         delete m_pUnk1A0;
     m_pUnk1A0 = TNULL;
-    m_pUnk1A4 = TNULL;
+    m_pSkyData = TNULL;
 }
 
 // Loads the sky file, builds the dome's vertices, makes the materials and
@@ -154,13 +154,13 @@ void ASkyDome::Init(const TCHAR *a_szPath)
         m_pUnk1A0 = TNULL;
         return;
     }
-    m_pUnk1A4 = (TUnk7F057970File *)m_pUnk1A0->GetSymbolAddress("Main");
-    m_iUnk08 = m_pUnk1A4->m_ucUnk11;
-    m_iUnk0C = m_pUnk1A4->m_ucUnk10;
+    m_pSkyData = (TUnk7F057970File *)m_pUnk1A0->GetSymbolAddress("Main");
+    m_iUnk08 = m_pSkyData->m_ucRows;
+    m_iUnk0C = m_pSkyData->m_ucColumns;
     TINT iCount = m_iUnk08 * m_iUnk0C;
-    m_fUnk10 = m_pUnk1A4->m_fUnk0C;
-    m_fUnk14 = m_pUnk1A4->m_fUnk08;
-    m_pUnk18C = new TVector3[iCount];
+    m_fUnk10 = m_pSkyData->m_fUnk0C;
+    m_fUnk14 = m_pSkyData->m_fUnk08;
+    m_pVertices = new TVector3[iCount];
     // One counter for the vertex index and the material loops below (the
     // original keeps all three in one register).
     TINT i = 0;
@@ -173,9 +173,9 @@ void ASkyDome::Init(const TCHAR *a_szPath)
         TFLOAT fRadius = Unk7F312390(fRow * lbl_801984CC) * m_fUnk14;
         TFLOAT fAngle = 0.0f;
         for (TINT iColumn = 0; iColumn < m_iUnk0C; iColumn++) {
-            m_pUnk18C[i].x = Unk7F312518(fAngle) * fRadius;
-            m_pUnk18C[i].y = Unk7F312390(fAngle) * fRadius;
-            m_pUnk18C[i].z = fHeight;
+            m_pVertices[i].x = Unk7F312518(fAngle) * fRadius;
+            m_pVertices[i].y = Unk7F312390(fAngle) * fRadius;
+            m_pVertices[i].z = fHeight;
             fAngle += fStep;
             i++;
         }
@@ -185,37 +185,37 @@ void ASkyDome::Init(const TCHAR *a_szPath)
     m_pUnk128->Create(6);
     m_pUnk128->SetFlags(1, 1);
     m_pUnk128->m_iNumTex = 0;
-    m_iUnk00 = 1;
+    m_iNumResources = 1;
     m_iUnk04 = 1;
-    m_ppUnk120 = (TResource **)TMalloc(4, TNULL, TNULL, -1);
-    for (TUINT i = 0; i < (TUINT)m_iUnk00; i++)
-        m_ppUnk120[i] = TNULL;
+    m_ppResources = (TResource **)TMalloc(4, TNULL, TNULL, -1);
+    for (TUINT i = 0; i < (TUINT)m_iNumResources; i++)
+        m_ppResources[i] = TNULL;
     for (i = 0; i < 4; i++) {
         m_apUnk12C[i] = pShader->CreateMaterial(TNULL);
         m_apUnk12C[i]->Create(5);
         m_apUnk12C[i]->SetFlags(1, 1);
         m_apUnk12C[i]->m_iNumTex = 0;
     }
-    for (i = 0; i < m_iUnk00; i++)
-        m_ppUnk120[i] = TNULL;
+    for (i = 0; i < m_iNumResources; i++)
+        m_ppResources[i] = TNULL;
     CreateSecondMesh();
     CreateDomeMesh();
     m_iUnk18 = 2;
     m_iUnk1C = 0;
     ATextureLibraryManager *pTextures = ATextureLibraryManager::ms_pSingleton;
     {
-        TString8 oName(m_pUnk1A4->m_szName0, TNULL);
+        TString8 oName(m_pSkyData->m_szName0, TNULL);
         oName.Concat(".tga", -1);
-        m_apUnk13C[2] = pTextures->FindTexture(oName);
-        m_apUnk13C[2]->m_iUseCount++;
-        m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
+        m_apTextureLibraries[2] = pTextures->FindTexture(oName);
+        m_apTextureLibraries[2]->m_iUseCount++;
+        m_aiUnk14C[2] = (TINT)m_apTextureLibraries[2]->m_pTexture;
     }
     {
-        TString8 oName(m_pUnk1A4->m_szName1, TNULL);
+        TString8 oName(m_pSkyData->m_szName1, TNULL);
         oName.Concat(".tga", -1);
-        m_apUnk13C[0] = pTextures->FindTexture(oName);
-        m_apUnk13C[0]->m_iUseCount++;
-        m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
+        m_apTextureLibraries[0] = pTextures->FindTexture(oName);
+        m_apTextureLibraries[0]->m_iUseCount++;
+        m_aiUnk14C[0] = (TINT)m_apTextureLibraries[2]->m_pTexture;
     }
     m_apUnk12C[2]->m_pTextures[0] = (TTexture *)m_aiUnk14C[2];
     m_apUnk12C[0]->m_pTextures[0] = (TTexture *)m_aiUnk14C[0];
@@ -229,21 +229,21 @@ void ASkyDome::Init(const TCHAR *a_szPath)
     TVector4 vColour5;
     TVector4 vColour6;
     TVector4 vColour7;
-    vColour0.Set((TFLOAT)m_pUnk1A4->m_aucColours[0][0], (TFLOAT)m_pUnk1A4->m_aucColours[0][1], (TFLOAT)m_pUnk1A4->m_aucColours[0][2], (TFLOAT)m_pUnk1A4->m_aucColours[0][3]);
+    vColour0.Set((TFLOAT)m_pSkyData->m_aucColours[0][0], (TFLOAT)m_pSkyData->m_aucColours[0][1], (TFLOAT)m_pSkyData->m_aucColours[0][2], (TFLOAT)m_pSkyData->m_aucColours[0][3]);
     vColour0.Divide(255.0f);
-    vColour1.Set((TFLOAT)m_pUnk1A4->m_aucColours[1][0], (TFLOAT)m_pUnk1A4->m_aucColours[1][1], (TFLOAT)m_pUnk1A4->m_aucColours[1][2], (TFLOAT)m_pUnk1A4->m_aucColours[1][3]);
+    vColour1.Set((TFLOAT)m_pSkyData->m_aucColours[1][0], (TFLOAT)m_pSkyData->m_aucColours[1][1], (TFLOAT)m_pSkyData->m_aucColours[1][2], (TFLOAT)m_pSkyData->m_aucColours[1][3]);
     vColour1.Divide(255.0f);
-    vColour2.Set((TFLOAT)m_pUnk1A4->m_aucColours[2][0], (TFLOAT)m_pUnk1A4->m_aucColours[2][1], (TFLOAT)m_pUnk1A4->m_aucColours[2][2], (TFLOAT)m_pUnk1A4->m_aucColours[2][3]);
+    vColour2.Set((TFLOAT)m_pSkyData->m_aucColours[2][0], (TFLOAT)m_pSkyData->m_aucColours[2][1], (TFLOAT)m_pSkyData->m_aucColours[2][2], (TFLOAT)m_pSkyData->m_aucColours[2][3]);
     vColour2.Divide(255.0f);
-    vColour3.Set((TFLOAT)m_pUnk1A4->m_aucColours[3][0], (TFLOAT)m_pUnk1A4->m_aucColours[3][1], (TFLOAT)m_pUnk1A4->m_aucColours[3][2], (TFLOAT)m_pUnk1A4->m_aucColours[3][3]);
+    vColour3.Set((TFLOAT)m_pSkyData->m_aucColours[3][0], (TFLOAT)m_pSkyData->m_aucColours[3][1], (TFLOAT)m_pSkyData->m_aucColours[3][2], (TFLOAT)m_pSkyData->m_aucColours[3][3]);
     vColour3.Divide(255.0f);
-    vColour4.Set((TFLOAT)m_pUnk1A4->m_aucColours[4][0], (TFLOAT)m_pUnk1A4->m_aucColours[4][1], (TFLOAT)m_pUnk1A4->m_aucColours[4][2], (TFLOAT)m_pUnk1A4->m_aucColours[4][3]);
+    vColour4.Set((TFLOAT)m_pSkyData->m_aucColours[4][0], (TFLOAT)m_pSkyData->m_aucColours[4][1], (TFLOAT)m_pSkyData->m_aucColours[4][2], (TFLOAT)m_pSkyData->m_aucColours[4][3]);
     vColour4.Divide(255.0f);
-    vColour5.Set((TFLOAT)m_pUnk1A4->m_aucColours[5][0], (TFLOAT)m_pUnk1A4->m_aucColours[5][1], (TFLOAT)m_pUnk1A4->m_aucColours[5][2], (TFLOAT)m_pUnk1A4->m_aucColours[5][3]);
+    vColour5.Set((TFLOAT)m_pSkyData->m_aucColours[5][0], (TFLOAT)m_pSkyData->m_aucColours[5][1], (TFLOAT)m_pSkyData->m_aucColours[5][2], (TFLOAT)m_pSkyData->m_aucColours[5][3]);
     vColour5.Divide(255.0f);
-    vColour6.Set((TFLOAT)m_pUnk1A4->m_aucColours[6][0], (TFLOAT)m_pUnk1A4->m_aucColours[6][1], (TFLOAT)m_pUnk1A4->m_aucColours[6][2], (TFLOAT)m_pUnk1A4->m_aucColours[6][3]);
+    vColour6.Set((TFLOAT)m_pSkyData->m_aucColours[6][0], (TFLOAT)m_pSkyData->m_aucColours[6][1], (TFLOAT)m_pSkyData->m_aucColours[6][2], (TFLOAT)m_pSkyData->m_aucColours[6][3]);
     vColour6.Divide(255.0f);
-    vColour7.Set((TFLOAT)m_pUnk1A4->m_aucColours[7][0], (TFLOAT)m_pUnk1A4->m_aucColours[7][1], (TFLOAT)m_pUnk1A4->m_aucColours[7][2], (TFLOAT)m_pUnk1A4->m_aucColours[7][3]);
+    vColour7.Set((TFLOAT)m_pSkyData->m_aucColours[7][0], (TFLOAT)m_pSkyData->m_aucColours[7][1], (TFLOAT)m_pSkyData->m_aucColours[7][2], (TFLOAT)m_pSkyData->m_aucColours[7][3]);
     vColour7.Divide(255.0f);
     StartBlend(0.0f, (const TMatrix44 *)&vColour0, (const TMatrix44 *)&vColour4, 0);
 }
@@ -285,9 +285,9 @@ void ASkyDome::Render()
             m_iUnk19C = 0;
         }
         for (TUINT i = 0; i < (TUINT)m_iUnk04; i++) {
-            if (m_ppUnk120[i] != TNULL) {
-                ((ASysMesh *)m_ppUnk120[i])->m_pMaterial = m_pUnk128;
-                ((ASysMesh *)m_ppUnk120[i])->Render();
+            if (m_ppResources[i] != TNULL) {
+                ((ASysMesh *)m_ppResources[i])->m_pMaterial = m_pUnk128;
+                ((ASysMesh *)m_ppResources[i])->Render();
             }
         }
         FillDome(&m_oUnk60.AsBasisVector4(BASISVECTOR_RIGHT), &m_oUnk60.AsBasisVector4(BASISVECTOR_UP),
@@ -332,8 +332,8 @@ void ASkyDome::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const 
     TVector4 vColour, vLow, vHigh;
     TINT i;
     for (i = 0; i < uiVertices; i++) {
-        pPositions[i] = m_pUnk18C[i];
-        TFLOAT fBlend = TMath::Max(0.0f, m_pUnk18C[i].z) / m_fUnk10;
+        pPositions[i] = m_pVertices[i];
+        TFLOAT fBlend = TMath::Max(0.0f, m_pVertices[i].z) / m_fUnk10;
         TUINT uiColumnCount = m_iUnk0C;
         TUINT uiHalf = uiColumnCount >> 1;
         TUINT uiColumn = i % uiColumnCount;
@@ -345,7 +345,7 @@ void ASkyDome::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const 
         vColour.Lerp4(vLow, vHigh, fBlend);
         pColours[i] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
                       ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
-        TFLOAT fV = 1.0f - m_pUnk18C[i].z * fHeightScale;
+        TFLOAT fV = 1.0f - m_pVertices[i].z * fHeightScale;
         TFLOAT fU = (TFLOAT)(uiColumn % (m_iUnk0C + 1)) * fColumnScale - 0.00390625f;
         TMath::Clip(fV, 0.005859375f, 0.994140625f);
         pUVs[i].Set(fU, fV);
@@ -433,13 +433,13 @@ TBOOL ASkyDome::Update(TFLOAT a_fDeltaTime)
 // Frees the resources listed at 0x120.
 void ASkyDome::FreeResources()
 {
-    for (TUINT i = 0; i < (TUINT)m_iUnk00; i++) {
-        TResource *pResource = m_ppUnk120[i];
+    for (TUINT i = 0; i < (TUINT)m_iNumResources; i++) {
+        TResource *pResource = m_ppResources[i];
         if (pResource != TNULL) {
             pResource->Validate();
             pResource->OnDestroy();
             delete pResource;
-            m_ppUnk120[i] = TNULL;
+            m_ppResources[i] = TNULL;
         }
     }
 }
@@ -452,8 +452,8 @@ void ASkyDome::CreateDomeMesh()
     TINT iPerRow = (m_iUnk08 - 1) * 2;
     TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * iPerRow - 4;
     ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
-    m_ppUnk120[0] = (TResource *)pMesh;
-    pMesh = (ASysMesh *)m_ppUnk120[0];
+    m_ppResources[0] = (TResource *)pMesh;
+    pMesh = (ASysMesh *)m_ppResources[0];
     if (pMesh != TNULL)
         pMesh->CreatePools((ASysMesh::FLAGS)0x52, uiVertices, uiIndices);
 }
@@ -473,9 +473,9 @@ void ASkyDome::SetSkyMaterial(TINT a_iMaterial)
     pMaterial->SetBlendMode(5);
     pMaterial->m_pTextures[0] = (TTexture *)m_aiUnk14C[a_iMaterial];
     pMaterial->m_iNumTex = 1;
-    ((ASysMesh *)m_ppUnk120[0])->m_pMaterial = pMaterial;
+    ((ASysMesh *)m_ppResources[0])->m_pMaterial = pMaterial;
     ASysMesh::LockBuffer oLock;
-    ((ASysMesh *)m_ppUnk120[0])->Lock(oLock);
+    ((ASysMesh *)m_ppResources[0])->Lock(oLock);
     TVertexPoolResourceInterface::LockBuffer &rVertex = oLock.VertexLock;
     TIndexPoolResourceInterface::LockBuffer &rIndex = oLock.IndexLock;
     TUINT8 **apStreams = rVertex.apStreams;
@@ -486,8 +486,8 @@ void ASkyDome::SetSkyMaterial(TINT a_iMaterial)
     TVector4 vColour, vLow, vHigh;
     TINT i;
     for (i = 0; i < uiVertices; i++) {
-        pPositions[i] = m_pUnk18C[i];
-        TFLOAT fBlend = TMath::Max(0.0f, m_pUnk18C[i].z) / m_fUnk10;
+        pPositions[i] = m_pVertices[i];
+        TFLOAT fBlend = TMath::Max(0.0f, m_pVertices[i].z) / m_fUnk10;
         TUINT uiColumnCount = m_iUnk0C;
         TUINT uiHalf = uiColumnCount >> 1;
         TUINT uiColumn = i % uiColumnCount;
@@ -499,7 +499,7 @@ void ASkyDome::SetSkyMaterial(TINT a_iMaterial)
         vColour.Lerp4(vLow, vHigh, fBlend);
         pColours[i] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
                       ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
-        TFLOAT fV = 1.0f - m_pUnk18C[i].z * fHeightScale;
+        TFLOAT fV = 1.0f - m_pVertices[i].z * fHeightScale;
         TFLOAT fU = (TFLOAT)((TUINT)i % m_iUnk0C % (m_iUnk0C + 1)) * fColumnScale - 0.00390625f;
         TMath::Clip(fV, 0.005859375f, 0.994140625f);
         pUVs[i].Set(fU, fV);
@@ -541,8 +541,8 @@ void ASkyDome::SetSkyMaterial(TINT a_iMaterial)
         pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
     }
-    ((ASysMesh *)m_ppUnk120[0])->Unlock(uiVertices, uiIndices);
-    ((ASysMesh *)m_ppUnk120[0])->Validate();
+    ((ASysMesh *)m_ppResources[0])->Unlock(uiVertices, uiIndices);
+    ((ASysMesh *)m_ppResources[0])->Validate();
 }
 
 // Makes the second mesh, which uses the first material.

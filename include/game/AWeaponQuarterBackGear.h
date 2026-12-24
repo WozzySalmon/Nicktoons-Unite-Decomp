@@ -44,10 +44,10 @@ public:
     TFLOAT m_fUnk20;             // 0x20
     TINT m_iUnk24;               // 0x24
     TFLOAT m_fUnk28;             // 0x28
-    TFLOAT m_fUnk2C;             // 0x2C: the entity's speed before the attack
-    TRef<AModelInstance> m_pUnk30; // 0x30: counted helmet model
-    TINT m_iUnk34;               // 0x34: c_head bone
-    TINT m_iUnk38;               // 0x38: c_spine1 bone
+    TFLOAT m_fSavedSpeed;             // 0x2C: the entity's speed before the attack
+    TRef<AModelInstance> m_pHelmet; // 0x30: counted helmet model
+    TINT m_iHeadBone;               // 0x34: c_head bone
+    TINT m_iSpineBone;               // 0x38: c_spine1 bone
     TUINT8 m_aUnk3C[8];          // 0x3C..0x43
     TFLOAT m_fUnk44;             // 0x44
     TFLOAT m_fUnk48;             // 0x48

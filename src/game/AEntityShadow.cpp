@@ -38,7 +38,7 @@ AEntityShadow::AEntityShadow(void *a_pOwner, TFLOAT a_fUnk)
     m_oLink.m_pUnk8 = this;
     m_oLink.m_pUnk0 = TNULL;
     m_pParticle = TNULL;
-    m_fUnk14 = a_fUnk;
+    m_fSize = a_fUnk;
     if (lbl_80195D38 == TNULL) {
         AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -84,7 +84,7 @@ void AEntityShadow::Update()
                         if (m_pParticle == TNULL) {
                             m_pParticle = lbl_80195D38->EmitOne();
                             if (m_pParticle != TNULL)
-                                m_pParticle->m_fUnk5C = m_fUnk14;
+                                m_pParticle->m_fUnk5C = m_fSize;
                         }
                         if (m_pParticle != TNULL) {
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
@@ -110,7 +110,7 @@ void AEntityShadow::Update()
                         if (m_pParticle == TNULL) {
                             m_pParticle = lbl_80195D38->EmitOne();
                             if (m_pParticle != TNULL)
-                                m_pParticle->m_fUnk5C = m_fUnk14;
+                                m_pParticle->m_fUnk5C = m_fSize;
                         }
                         if (m_pParticle != TNULL) {
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;

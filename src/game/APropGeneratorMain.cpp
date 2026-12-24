@@ -56,10 +56,10 @@ APropGeneratorMain::APropGeneratorMain()
     , m_oValue1FC(-0.5f, 0.0f)
     , m_oValue210(-1.0f, 0.0f)
     , m_oValue224(0.0f, 1.5f)
-    , m_fUnk238(0.0f)
-    , m_fUnk23C(3.0f)
-    , m_fUnk240(0.0f)
-    , m_fUnk244(3.0f)
+    , m_fChargeAngle(0.0f)
+    , m_fMaxChargeTime(3.0f)
+    , m_fMaxUnChargeTime(0.0f)
+    , m_fMaxUnChargeTimeSingle(3.0f)
     , m_iSaved258(0)
 {
     TUtil::MemClear(m_apTargets170.GetArray(), 0x10);
@@ -143,12 +143,12 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     CreateBeamModels();
 
-    m_fUnk23C = 3.0f;
-    a_pProperties->GetFloat(m_fUnk23C, "MaxChargeTime");
-    m_fUnk240 = 0.0f;
-    a_pProperties->GetFloat(m_fUnk240, "MaxUnChargeTime");
-    m_fUnk244 = 3.0f;
-    a_pProperties->GetFloat(m_fUnk244, "MaxUnChargeTimeSingle");
+    m_fMaxChargeTime = 3.0f;
+    a_pProperties->GetFloat(m_fMaxChargeTime, "MaxChargeTime");
+    m_fMaxUnChargeTime = 0.0f;
+    a_pProperties->GetFloat(m_fMaxUnChargeTime, "MaxUnChargeTime");
+    m_fMaxUnChargeTimeSingle = 3.0f;
+    a_pProperties->GetFloat(m_fMaxUnChargeTimeSingle, "MaxUnChargeTimeSingle");
 
     AEntityParam *pProperty = a_pProperties->FindParam("GenMiniTargets");
     if (pProperty) {
@@ -226,15 +226,15 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
             }
         }
         if (bNear == TTRUE) {
-            m_fUnk238 += a_fDeltaTime;
-            TFLOAT fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
+            m_fChargeAngle += a_fDeltaTime;
+            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
             TVector4 vScale = lbl_8012A6D0 * fScale;
             m_pAnimD0->GetModelRef()->SetUnk50(vScale);
-        } else if (m_fUnk238 != 0.0f) {
-            m_fUnk238 += a_fDeltaTime;
-            TFLOAT fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
+        } else if (m_fChargeAngle != 0.0f) {
+            m_fChargeAngle += a_fDeltaTime;
+            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
             if (fScale <= 0.1f) {
-                m_fUnk238 = 0.0f;
+                m_fChargeAngle = 0.0f;
             } else {
                 TVector4 vScale = lbl_8012A6D0 * fScale;
                 m_pAnimD0->GetModelRef()->SetUnk50(vScale);
@@ -244,7 +244,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
         }
     } else {
         m_pAnimD0->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
-        m_fUnk238 = 0.0f;
+        m_fChargeAngle = 0.0f;
     }
     if (m_iState1E0 == 0)
         return;
@@ -269,7 +269,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 1) {
         m_fTimer1E4 += a_fDeltaTime;
         UpdateBeam(a_fDeltaTime);
-        if (m_fTimer1E4 > m_fUnk23C) {
+        if (m_fTimer1E4 > m_fMaxChargeTime) {
             m_iState1E0 = 2;
             m_fTimer1E8 = 0.0f;
             StopBeam(1);
@@ -280,7 +280,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 2) {
         TINT iCount = GetNumVisibleTargets();
         m_fTimer1E8 += a_fDeltaTime;
-        if ((iCount > 1 && m_fTimer1E8 > m_fUnk240) || (iCount == 1 && m_fTimer1E8 > m_fUnk244)) {
+        if ((iCount > 1 && m_fTimer1E8 > m_fMaxUnChargeTime) || (iCount == 1 && m_fTimer1E8 > m_fMaxUnChargeTimeSingle)) {
             m_iState1E0 = 1;
             m_fTimer1E4 = 0.0f;
             m_iIndex1F8++;
@@ -325,19 +325,19 @@ void APropGeneratorMain::SetFastCycle(TINT a_iUnk)
     if (a_iUnk == 1) {
         m_iSaved258 = a_iUnk;
         m_iSaved254 = m_iIndex1F8;
-        m_fSaved248 = m_fUnk23C;
-        m_fSaved24C = m_fUnk240;
-        m_fSaved250 = m_fUnk244;
+        m_fSaved248 = m_fMaxChargeTime;
+        m_fSaved24C = m_fMaxUnChargeTime;
+        m_fSaved250 = m_fMaxUnChargeTimeSingle;
         m_iIndex1F8 = 0;
-        m_fUnk23C = 0.1f;
-        m_fUnk240 = 0.0f;
-        m_fUnk244 = 0.0f;
+        m_fMaxChargeTime = 0.1f;
+        m_fMaxUnChargeTime = 0.0f;
+        m_fMaxUnChargeTimeSingle = 0.0f;
     } else {
         m_iSaved258 = 0;
         m_iIndex1F8 = 0;
-        m_fUnk23C = m_fSaved248;
-        m_fUnk240 = m_fSaved24C;
-        m_fUnk244 = m_fSaved250;
+        m_fMaxChargeTime = m_fSaved248;
+        m_fMaxUnChargeTime = m_fSaved24C;
+        m_fMaxUnChargeTimeSingle = m_fSaved250;
     }
 }
 

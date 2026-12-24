@@ -283,7 +283,7 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         SetState(5, -1.0f);
         m_iInstruction = 0;
         SetVisible(1);
-        m_pActorSlot->m_iUnk54 = m_iCollisionFlags;
+        m_pActorSlot->m_iSavedCollisionFlags = m_iCollisionFlags;
         m_iCollisionFlags = 0x240;
         return TTRUE;
     }
@@ -296,7 +296,7 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     }
     SetVisible(TestUnkB8(8));
     SetState(2, -1.0f);
-    m_iCollisionFlags = m_pActorSlot->m_iUnk54;
+    m_iCollisionFlags = m_pActorSlot->m_iSavedCollisionFlags;
     ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
     return TTRUE;
 }

@@ -42,7 +42,7 @@ public:
     TOrderTable m_oUnk48; // 0x48
     TOrderTable m_oUnk5C; // 0x5C
     TUINT32 m_uiUnk70;             // 0x70
-    AWorldMaterial *m_pUnk74;      // 0x74: the "no_mat" material
+    AWorldMaterial *m_pNoMaterial;      // 0x74: the "no_mat" material
 };
 
 class AWorldMaterialHAL : public AWorldMaterial {

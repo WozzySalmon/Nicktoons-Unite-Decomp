@@ -136,7 +136,7 @@ public:
     TRenderInterface *m_pRenderer;            // 0x0
     TUINT32 m_eFlags;                         // 0x4
     TUINT32 m_uiClipFlags;                    // 0x8
-    TINT m_iUnkClip;                          // 0xC: the guard flags
+    TINT m_iClipFlags;                          // 0xC: the guard flags
     TINT m_eCameraMode;                       // 0x10
     VIEWPORTPARAMS m_oParams;                 // 0x14
     PROJECTIONPARAMS m_ProjParams;            // 0x2C
@@ -161,9 +161,9 @@ public:
     TPlane m_aGuardWorldPlanes[NUM_PLANES];   // 0x2D0
     TMatrix44 m_oWorldModelMatrix;            // 0x330
     TMatrix44 m_oViewModelMatrix;             // 0x370
-    TFLOAT m_fUnk3B0;                         // 0x3B0: the alpha blend
-    TFLOAT m_fUnk3B4;                         // 0x3B4: a distance fade
-    TFLOAT m_fUnk3B8;                         // 0x3B8: the shade coefficient
+    TFLOAT m_fAlphaBlend;                         // 0x3B0: the alpha blend
+    TFLOAT m_fDistanceFade;                         // 0x3B4: a distance fade
+    TFLOAT m_fShadeCoefficient;                         // 0x3B8: the shade coefficient
     TBOOL m_bUnk3BC;                          // 0x3BC
     TCameraObject *m_pCamera;                 // 0x3C0
 };

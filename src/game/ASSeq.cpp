@@ -50,7 +50,7 @@ ASSeq::ASSeq()
       m_pScriptHeader(TNULL), m_bPlaying(TFALSE), m_oFlags(256),
       m_pController(TNULL),
       m_bStarted(TFALSE), m_bUnk3C(TFALSE), m_fUnk40(0.0f),
-      m_pUnk44(TNULL), m_bUnk48(TFALSE), m_bUnk4C(TFALSE), m_pFinishedCallback(TNULL),
+      m_pUnk44(TNULL), m_bUnk48(TFALSE), m_bStopping(TFALSE), m_pFinishedCallback(TNULL),
       m_pOnFinishedUserData(TNULL), m_iSound(-1)
 {
 }
@@ -60,7 +60,7 @@ ASSeq::ASSeq(ASSeqController *a_pController)
       m_pScriptHeader(TNULL), m_bPlaying(TFALSE), m_oFlags(256),
       m_pController(a_pController),
       m_bStarted(TFALSE), m_bUnk3C(TFALSE), m_fUnk40(0.0f),
-      m_pUnk44(TNULL), m_bUnk48(TFALSE), m_bUnk4C(TFALSE), m_pFinishedCallback(TNULL),
+      m_pUnk44(TNULL), m_bUnk48(TFALSE), m_bStopping(TFALSE), m_pFinishedCallback(TNULL),
       m_pOnFinishedUserData(TNULL), m_iSound(-1)
 {
 }
@@ -83,7 +83,7 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bPlaying == TFALSE)
         return;
-    if (m_bUnk4C == 0) {
+    if (m_bStopping == 0) {
         if (m_bStarted == TFALSE) {
             m_bStarted = TTRUE;
             ActivateActors();
@@ -119,7 +119,7 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
             return;
         OnFinished();
         m_bPlaying = TFALSE;
-        m_bUnk4C = TFALSE;
+        m_bStopping = TFALSE;
     }
 }
 
@@ -200,9 +200,9 @@ TBOOL ASSeq::Start()
 
 void ASSeq::Stop(TBOOL a_bUnk)
 {
-    if (m_bPlaying == TFALSE || m_bUnk4C != 0)
+    if (m_bPlaying == TFALSE || m_bStopping != 0)
         return;
-    m_bUnk4C = TTRUE;
+    m_bStopping = TTRUE;
     AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
     m_pController->m_pFade->FadeOut(TTRUE, 1.0f, 0.0f);
     if (ASoundManager::ms_pSingleton->IsCueActive(m_iSound) == 1) {

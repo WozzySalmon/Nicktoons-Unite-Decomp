@@ -26,7 +26,7 @@ public:
     virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
-    virtual TFLOAT GetShadowHeight() { return m_fUnk58; }
+    virtual TFLOAT GetShadowHeight() { return m_fPhase; }
 
     void Launch(const TVector4 &a_rUnk20);
     void SetFuseSound(TBOOL a_bStart);
@@ -37,20 +37,20 @@ public:
     TSTRIPPED TFLOAT StrippedConstant();
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    APlayerEntity *m_pUnk40;       // 0x40: the entity that fired the projectile
-    AParticleSystemGeneric *m_pUnk44;     // 0x44: the particle effect
-    AParticle *m_apUnk48[2];       // 0x48, 0x4C: its two particles
+    APlayerEntity *m_pShooter;       // 0x40: the entity that fired the projectile
+    AParticleSystemGeneric *m_pEffect;     // 0x44: the particle effect
+    AParticle *m_apParticles[2];       // 0x48, 0x4C: its two particles
     TINT m_iUnk50;                 // 0x50: a second effect is active
-    TINT m_iUnk54;                 // 0x54: the model joint
-    TFLOAT m_fUnk58;               // 0x58: the effect's phase
-    AParticleSystemGeneric *m_pUnk5C;     // 0x5C: the impact effect
+    TINT m_iBone;                 // 0x54: the model joint
+    TFLOAT m_fPhase;               // 0x58: the effect's phase
+    AParticleSystemGeneric *m_pImpactEffect;     // 0x5C: the impact effect
     AProjectileShadow m_oUnk60;         // 0x60
-    TINT m_iUnk70;                 // 0x70: the looping sound
-    TINT m_iUnk74;                 // 0x74: whether it is playing
-    TFLOAT m_fUnk78;               // 0x78: its volume
+    TINT m_iSound;                 // 0x70: the looping sound
+    TINT m_iSoundPlaying;                 // 0x74: whether it is playing
+    TFLOAT m_fSoundPitch;               // 0x78: its volume
     TUINT8 m_aUnk7C[4];            // 0x7C..0x7F
 };
 
-inline TFLOAT AProjectileGruntBomb::StrippedConstant() { return m_fUnk58; }
+inline TFLOAT AProjectileGruntBomb::StrippedConstant() { return m_fPhase; }
 
 #endif

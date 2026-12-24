@@ -47,12 +47,12 @@ AProjectileVlad::AProjectileVlad()
     : AProjectile(0x13)
     , m_pUnk4C(TNULL)
     , m_pActor(TNULL)
-    , m_iUnk44(0)
-    , m_pUnk48(TNULL)
-    , m_pUnk74(TNULL)
+    , m_iStage(0)
+    , m_pChargeAnimatable(TNULL)
+    , m_pSpawnEffect(TNULL)
     , m_oUnk78(this, 0xFFD3FCFF, 3.0f)
 {
-    m_fUnk88 = 0.0f;
+    m_fChargeTime = 0.0f;
     m_aModel50[0] = TNULL;
     m_aModel50[1] = TNULL;
     m_aModel5C[0] = TNULL;
@@ -76,15 +76,15 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    m_fUnk88 += a_fDeltaTime;
+    m_fChargeTime += a_fDeltaTime;
 
-    switch (m_iUnk44) {
+    switch (m_iStage) {
     case 0:
         break;
     case 1: {
         TFLOAT fScale = 0.5f;
-        if (m_fUnk88 < 0.5f)
-            fScale += m_fUnk88 * 2.0f * 0.5f;
+        if (m_fChargeTime < 0.5f)
+            fScale += m_fChargeTime * 2.0f * 0.5f;
         else
             fScale = 1.0f;
 
@@ -93,15 +93,15 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
-        if (m_pUnk48) {
-            m_pUnk48->GetModelRef()->SetPosition(m_vUnk10);
-            SetModelUnk20(m_pUnk48->GetModelRef(), fScale);
+        if (m_pChargeAnimatable) {
+            m_pChargeAnimatable->GetModelRef()->SetPosition(m_vUnk10);
+            SetModelUnk20(m_pChargeAnimatable->GetModelRef(), fScale);
         }
 
         TFLOAT fTwoPi = lbl_801984D0;
         TFLOAT fSin, fCos;
-        TMath::SinCos(m_fUnk88 * fTwoPi * 0.333f, fSin, fCos);
-        TFLOAT fSpread = m_fUnk88 * 0.2f * fTwoPi;
+        TMath::SinCos(m_fChargeTime * fTwoPi * 0.333f, fSin, fCos);
+        TFLOAT fSpread = m_fChargeTime * 0.2f * fTwoPi;
         if (m_aModel50[0]) {
             m_aModel50[0]->SetPosition(m_vUnk10);
             m_aModel50[0]->SetOpacity(fSin * 0.5f + 0.5f);
@@ -114,9 +114,9 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
             m_aModel50[1]->m_fUnk30 = -fSpread;
             SetModelUnk20(m_aModel50[1], fScale);
         }
-        if (m_pUnk74) {
-            m_pUnk74->SetPosition(vStart);
-            m_pUnk74->SetDirection(vDirection);
+        if (m_pSpawnEffect) {
+            m_pSpawnEffect->SetPosition(vStart);
+            m_pSpawnEffect->SetDirection(vDirection);
         }
         m_oUnk78.UpdateBelowOwner();
 
@@ -130,7 +130,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
                   AsCharEntity(*pHit->m_pOwner).m_iPossessed != 0)) &&
                 !pHit->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
                 StartImpactEffects(vStart + vDirection * fDistance);
-                m_iUnk44 = 2;
+                m_iStage = 2;
                 return;
             }
         }
@@ -149,7 +149,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
                  static_cast<ANTCharEntity *>(pEntity)->m_iPossessed != 0 &&
                  !pEntity->IsA(&ACalamitous::ms_oClass))) {
                 StartImpactEffects(vStart + vDirection * fDistance);
-                m_iUnk44 = 2;
+                m_iStage = 2;
             }
         }
         break;
@@ -160,7 +160,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
             return;
         }
         UpdateImpactRing(a_fDeltaTime, 0);
-        if (m_fUnk88 >= 0.25f)
+        if (m_fChargeTime >= 0.25f)
             UpdateImpactRing(a_fDeltaTime, 1);
         break;
     }
@@ -177,18 +177,18 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
     m_aModel5C[1]->SetPosition(vPosition);
     m_aModel5C[0]->SetVisible(1);
     m_aModel5C[1]->SetVisible(1);
-    m_fUnk88 = 0.0f;
-    if (m_pUnk48)
-        m_pUnk48->SetVisible(0);
+    m_fChargeTime = 0.0f;
+    if (m_pChargeAnimatable)
+        m_pChargeAnimatable->SetVisible(0);
 
     for (TINT i = 0; i < 2; ++i) {
         if (m_aModel50[i])
             m_aModel50[i]->SetVisible(0);
     }
 
-    if (m_pUnk74) {
-        m_pUnk74->StopEmitting(0, 1);
-        m_pUnk74 = TNULL;
+    if (m_pSpawnEffect) {
+        m_pSpawnEffect->StopEmitting(0, 1);
+        m_pSpawnEffect = TNULL;
     }
 
     TUINT32 uiCount;
@@ -209,8 +209,8 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
 
 void AProjectileVlad::UpdateBillboards()
 {
-    if (m_pUnk48) {
-        TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
+    if (m_pChargeAnimatable) {
+        TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
         oModel->UpdateBillboard();
     }
     for (TINT i = 0; i < 2; ++i) {
@@ -222,16 +222,16 @@ void AProjectileVlad::UpdateBillboards()
 
 void AProjectileVlad::Finish()
 {
-    if (m_pUnk48) {
+    if (m_pChargeAnimatable) {
         {
-            TRef<ANamedAnimationSet> oSet(m_pUnk48->m_oUnk18.m_pNamedAnimationSet);
+            TRef<ANamedAnimationSet> oSet(m_pChargeAnimatable->m_oUnk18.m_pNamedAnimationSet);
             oSet->RemoveAnimation(m_pUnk4C);
         }
         delete m_pUnk4C;
         m_pUnk4C = TNULL;
-        m_pUnk48->SetVisible(0);
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk48);
-        m_pUnk48 = TNULL;
+        m_pChargeAnimatable->SetVisible(0);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pChargeAnimatable);
+        m_pChargeAnimatable = TNULL;
     }
     for (TINT i = 0; i < 2; ++i) {
         if (m_aModel50[i]) {
@@ -247,13 +247,13 @@ void AProjectileVlad::Finish()
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
-    if (m_pUnk74) {
-        m_pUnk74->StopEmitting(0, 1);
-        m_pUnk74 = TNULL;
+    if (m_pSpawnEffect) {
+        m_pSpawnEffect->StopEmitting(0, 1);
+        m_pSpawnEffect = TNULL;
     }
     AProjectile::Finish();
     m_oUnk78.Stop();
-    m_iUnk44 = 0;
+    m_iStage = 0;
 }
 
 void AProjectileVlad::OnLifeTimeEnd()
@@ -272,40 +272,40 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     vDirection.Normalise();
     m_vUnk10 = a_rUnk10;
 
-    m_pUnk74 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pSpawnEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801972BC, m_vUnk10, vDirection, TTRUE);
 
     AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&lbl_8019702C);
     if (pFound == TNULL)
-        m_pUnk48 = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);
+        m_pChargeAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);
     else
-        m_pUnk48 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
+        m_pChargeAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
 
-    if (m_pUnk48) {
+    if (m_pChargeAnimatable) {
         CreateAnimations();
-        m_pUnk48->PlayAnimation(lbl_80196E60);
+        m_pChargeAnimatable->PlayAnimation(lbl_80196E60);
         {
-            TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
+            TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
             oModel->SetFXBlendMode2();
         }
         {
-            TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
+            TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
             oModel->m_iFlags |= 0x10;
         }
         {
-            TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
+            TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
             oModel->SetFXMaterialFlag(1);
         }
         {
-            TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
+            TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
             oModel->SetPosition(a_rUnk10);
         }
         {
-            TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
+            TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
             oModel->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
-        m_pUnk48->SetVisible(1);
+        m_pChargeAnimatable->SetVisible(1);
     }
 
     for (TINT i = 0; i < 2; ++i) {
@@ -329,9 +329,9 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
             m_afUnk6C[i] = 0.0f;
         }
     }
-    m_fUnk88 = 0.0f;
+    m_fChargeTime = 0.0f;
     m_oUnk78.Start();
-    m_iUnk44 = 1;
+    m_iStage = 1;
 }
 
 void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
@@ -351,13 +351,13 @@ void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 
 void AProjectileVlad::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pUnk48->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pChargeAnimatable->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk4C = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Create(&lbl_80196E60, m_pUnk48->GetModelRef()->GetSkeleton(), oVec);
+    m_pUnk4C->Create(&lbl_80196E60, m_pChargeAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk4C);
 }
 

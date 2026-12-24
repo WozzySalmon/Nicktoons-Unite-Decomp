@@ -80,12 +80,12 @@ public:
     void SetHarvesterState(TINT a_iUnk);
     static void AimCannonCallback(void *a_pArg);
 
-    TINT m_iUnk410;             // 0x410: the harvester's state
-    TINT m_iUnk414;             // 0x414: the base's nozzle bone
-    TINT m_iUnk418;             // 0x418: the base's bubble bone
+    TINT m_iHarvesterState;             // 0x410: the harvester's state
+    TINT m_iGunBone;             // 0x414: the base's nozzle bone
+    TINT m_iGunBaseBone;             // 0x418: the base's bubble bone
     TUINT8 m_aUnk41C[4];        // 0x41C..0x41F
-    TINT m_iUnk420;             // 0x420: the barrel's bone
-    TINT m_iUnk424;             // 0x424: the nozzle bone
+    TINT m_iBarrelBone;             // 0x420: the barrel's bone
+    TINT m_iNozzleBone;             // 0x424: the nozzle bone
     TUINT8 m_aUnk428[4];        // 0x428..0x42B
     TINT m_iUnk42C;             // 0x42C
     TFLOAT m_fUnk430;           // 0x430
@@ -107,7 +107,7 @@ public:
     TRef<AModelInstance> m_pModel554; // 0x554: the cannon barrel
     TRef<AModelInstance> m_pModel558; // 0x558: the bubble
     AJellyFishHarvesterBottom *m_pBottom; // 0x55C
-    TINT m_iUnk560;             // 0x560: the sound id, -1 when none
+    TINT m_iSound;             // 0x560: the sound id, -1 when none
     TUINT8 m_aUnk564[0xC];      // 0x564..0x56F
 };
 

@@ -57,7 +57,7 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
     m_fUnk84 = a_fUnk1;
     m_fUnk90 = a_fUnk3;
     m_fUnk14 = a_fUnk2;
-    m_pUnk00 = a_pEntity;
+    m_pOwner = a_pEntity;
     m_pParticle = a_pParticle;
     m_fUnk0C = a_fUnk4;
     m_fUnk8C = a_fUnk4;
@@ -148,7 +148,7 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
                 if ((TINT)pChar->GetPhasedOut() == m_iUnk18) {
                     AMotorComponentView *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
-                        pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                        pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
                                            &m_pParticle->m_vUnk10);
                 }
             } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
@@ -160,16 +160,16 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
                     vDir.Normalise();
                     const TVector4 &rCentre = m_pParticle->m_vUnk10;
                     TVector4 vHit = rCentre + vDir * fRadius;
-                    pShield->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04, &vHit);
+                    pShield->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04, &vHit);
                 }
             } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&APropBreakable::ms_oClass)) {
-                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             }
         }

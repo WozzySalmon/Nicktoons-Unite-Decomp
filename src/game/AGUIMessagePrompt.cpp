@@ -61,8 +61,8 @@ AGUIMessagePrompt::~AGUIMessagePrompt()
 void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
 {
     T2GUITextBox *pBoxText = &m_pTextBox->m_oText;
-    pBoxText->m_pUnk4C = (void *)a_wszText;
-    pBoxText->m_iUnk5C = 1;
+    pBoxText->m_wszText = (void *)a_wszText;
+    pBoxText->m_iHeightDirty = 1;
     TFLOAT fBoxWidth, fBoxHeight;
     m_pTextBox->GetDimensions(fBoxWidth, fBoxHeight);
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();

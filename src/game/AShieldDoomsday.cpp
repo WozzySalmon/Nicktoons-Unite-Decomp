@@ -13,7 +13,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldDoomsday, AShield, 0x10000, 1);
 AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
     : AShield(lbl_80197030, TString8("fx_vladshieldglow", TNULL), a_pUnk, 1.25f)
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     for (TINT i = 3; i != 0; i--) {
         *pp = new ADoomsdayShieldEffect;
         pp++;
@@ -25,7 +25,7 @@ AShieldDoomsday::~AShieldDoomsday()
 {
     AShieldDoomsday::Lower();
 
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -37,7 +37,7 @@ AShieldDoomsday::~AShieldDoomsday()
 void AShieldDoomsday::Raise()
 {
     AShield::Raise();
-    m_iUnk15C = 1;
+    m_iShieldUp = 1;
     SetVisible(1);
     m_pCollision->m_iFlags = 0;
 
@@ -47,7 +47,7 @@ void AShieldDoomsday::Raise()
     }
 
     TVector4 vec;
-    ((APlayerEntity *)m_pUnk160)->GetPosition(vec);
+    ((APlayerEntity *)m_pProtected)->GetPosition(vec);
     SetPosition(vec);
     m_pModel168->SetVisible(1);
     SetInHash(1);
@@ -55,13 +55,13 @@ void AShieldDoomsday::Raise()
 
 void AShieldDoomsday::Lower()
 {
-    if (m_iUnk15C)
+    if (m_iShieldUp)
         AShield::Lower();
 }
 
 void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2)
 {
-    if (!m_iUnk15C)
+    if (!m_iShieldUp)
         return;
     switch (a_iUnk) {
     case 8:
@@ -93,7 +93,7 @@ TFLOAT AShieldDoomsday::UnkStrippedMinusOne()
 
 void AShieldDoomsday::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C)
+    if (m_iShieldUp)
         AShield::Tick(a_fDeltaTime);
 }
 

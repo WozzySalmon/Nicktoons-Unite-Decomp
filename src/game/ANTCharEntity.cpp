@@ -166,7 +166,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     : ANTWorldEntityAnimated(a_rName)
     , m_fUnk150(0.6f)
     , m_fUnk154(0.8f)
-    , m_fUnk158(2.0f)
+    , m_fSpeed(2.0f)
     , m_fMoveSpeed(3.0f)
     , m_fSpeedBoost(0.0f)
     , m_iUnk164(1)
@@ -571,7 +571,7 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
         AMotorComponentView *pMotor = m_oComponents.m_pMotor;
         switch (a_iState) {
         case 0:
-            pMotor->SetMaxSpeed(m_fUnk158 * m_fSpeedBoost + m_fUnk158);
+            pMotor->SetMaxSpeed(m_fSpeed * m_fSpeedBoost + m_fSpeed);
             break;
         case 1:
             pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
@@ -1101,7 +1101,7 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 m_ucEntityBits &= ~8;
             SetState(5, -1.0f);
             m_pActorSlot->m_oUnk10 = GetTransform();
-            m_pActorSlot->m_iUnk54 = m_iCollisionFlags;
+            m_pActorSlot->m_iSavedCollisionFlags = m_iCollisionFlags;
             m_iCollisionFlags = 0x240;
             SetVisible(1);
             m_iInstruction = 0;
@@ -1138,7 +1138,7 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         FindComponent<AActorComponent>()->SetUnk10(0);
         m_oComponents.GetNavigator()->Stop(1);
         SetVisible(TestUnkB8(8));
-        m_iCollisionFlags = m_pActorSlot->m_iUnk54;
+        m_iCollisionFlags = m_pActorSlot->m_iSavedCollisionFlags;
         ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
     }

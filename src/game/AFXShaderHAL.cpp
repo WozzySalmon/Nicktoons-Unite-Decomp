@@ -353,17 +353,17 @@ TBOOL AFXMeshHAL::Render()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TRenderContext *pContext = pRenderer->GetCurrentContext();
-    if (lbl_80195824 >= pContext->m_fUnk3B0)
+    if (lbl_80195824 >= pContext->m_fAlphaBlend)
         return TTRUE;
 
     TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
-    pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
+    pPacket->m_uiSkeletonInstance = (TUINT32)pContext->m_pCurrentSkeletonInstance;
     pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
-    pPacket->SetAlpha(pContext->m_fUnk3B0);
+    pPacket->SetAlpha(pContext->m_fAlphaBlend);
     s_aUnk800EF800 = pContext->m_oWorldViewMatrix;
     return TTRUE;
 }
@@ -379,22 +379,22 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     if (!(pPacket->m_pUnk54->m_Flags & 8))
         bAlpha = TFALSE;
     if (bAlpha)
-        Unk8003E1E4(1, pPacket->m_auiUnk7C);
+        Unk8003E1E4(1, pPacket->m_ucAlpha);
     else
         Unk8003E1E4(1, 0);
 
     // A local static, not a literal: its .rodata word comes before the
     // 255.0f below, and its address is loaded here, ahead of the first call.
     static const TFLOAT s_fDistance = 1000000.0f;
-    GXColor oWhite = { 0xFF, 0xFF, 0xFF, pPacket->m_auiUnk7C };
+    GXColor oWhite = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
     Unk8003BD98(4, oWhite);
 
-    const TVector3 &rAmbient = pPacket->m_oUnk58;
+    const TVector3 &rAmbient = pPacket->m_oAmbientColour;
     GXColor oAmbient = { (TUINT8)(rAmbient.x * 255.0f), (TUINT8)(rAmbient.y * 255.0f),
-                         (TUINT8)(rAmbient.z * 255.0f), pPacket->m_auiUnk7C };
-    const TVector3 &rLight = pPacket->m_oUnk64;
+                         (TUINT8)(rAmbient.z * 255.0f), pPacket->m_ucAlpha };
+    const TVector3 &rLight = pPacket->m_oLightColour;
     GXColor oLight = { (TUINT8)(rLight.x * 255.0f), (TUINT8)(rLight.y * 255.0f),
-                       (TUINT8)(rLight.z * 255.0f), pPacket->m_auiUnk7C };
+                       (TUINT8)(rLight.z * 255.0f), pPacket->m_ucAlpha };
 
     // The light object's stack space is reused for each bone's inverse
     // matrix below.
@@ -406,8 +406,8 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     // The original fills this vector and never reads it (the rotation below
     // takes the packet's direction itself); the stores are still there.
     TVector3 vDir(0.47f, 0.74f, 0.47f);
-    vDir = pPacket->m_oUnk70;
-    TMatrix44::RotateVector(vViewDir, s_aUnk800EF800, pPacket->m_oUnk70);
+    vDir = pPacket->m_oLightDirection;
+    TMatrix44::RotateVector(vViewDir, s_aUnk800EF800, pPacket->m_oLightDirection);
     vViewDir.x = vViewDir.x * s_fDistance;
     vViewDir.y = -(vViewDir.y * s_fDistance);
     vViewDir.z = -(vViewDir.z * s_fDistance);
@@ -436,7 +436,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     Unk80039F48(0xD, (const void *)pData->m_iUnk8, 4);
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
-    TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiUnk50;
+    TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;
     TINT iNumBones = pSkeleton->m_pSkeleton->m_iBoneCount;
     for (TINT i = 0; i < iNumBones; i++) {
         TMatrix44 oMatrix;

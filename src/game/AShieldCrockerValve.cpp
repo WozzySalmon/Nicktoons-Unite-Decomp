@@ -9,7 +9,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldCrockerValve, AShield, 0x10000, 1);
 
 AShieldCrockerValve::~AShieldCrockerValve()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -30,7 +30,7 @@ void AShieldCrockerValve::Lower()
 
 void AShieldCrockerValve::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C == 1)
+    if (m_iShieldUp == 1)
         AShield::Tick(a_fDeltaTime);
 }
 

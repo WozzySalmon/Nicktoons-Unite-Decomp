@@ -21,11 +21,11 @@ public:
 
     TPString8 m_strAnimationName; // 0x100
     TFLOAT m_fSpeed;              // 0x104
-    TINT m_iUnk108;              // 0x108
-    TINT m_iUnk10C;              // 0x10C
+    TINT m_iLoop;              // 0x108
+    TINT m_iTriggerOnce;              // 0x10C
     TINT m_iUnk110;              // 0x110
     TFLOAT m_fUnk114;            // 0x114
-    TFLOAT m_fUnk118;            // 0x118
+    TFLOAT m_fDelay;            // 0x118
     TFLOAT m_fUnk11C;            // 0x11C
     TINT m_iState120;            // 0x120
     TUINT8 m_aUnk124[0xC];       // 0x124..0x12F

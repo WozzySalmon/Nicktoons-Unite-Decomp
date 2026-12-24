@@ -54,12 +54,12 @@ TPString8Static s_strASSeqControllerId = s_strASSeqControllerIdText;
 
 ASSeqController::ASSeqController()
     : m_vecUnk08(&lbl_80197624, 8, 8), m_vecUnk20(&lbl_80197624, 2, 2), m_iNumActors(0),
-      m_apActors(TNULL), m_apUnk40(TNULL), m_vecUnk44(&lbl_80197624, 4, 4), m_pFade(TNULL),
+      m_apActors(TNULL), m_puiActorBits(TNULL), m_vecActors(&lbl_80197624, 4, 4), m_pFade(TNULL),
       m_bUnk60(TFALSE), m_iUnk70(0), m_iUnk74(-1), m_iUnk78(-1), m_iUnk7C(0), m_oTree(&lbl_80197624)
 {
     m_vecUnk08.Clear();
     m_vecUnk20.Clear();
-    m_vecUnk44.Clear();
+    m_vecActors.Clear();
     m_pFade = new ASSeqFade;
     LoadList(s_strASSeqControllerIni);
 }
@@ -113,10 +113,10 @@ void ASSeqController::DeleteScripts()
         delete it.Value();
     m_vecUnk08.Clear();
 
-    while (!m_vecUnk44.IsEmpty()) {
-        T2DynamicVector<ASSeqActor *>::Iterator itActor = m_vecUnk44.Begin();
+    while (!m_vecActors.IsEmpty()) {
+        T2DynamicVector<ASSeqActor *>::Iterator itActor = m_vecActors.Begin();
         ASSeqActor *pActor = itActor.Value();
-        m_vecUnk44.Erase(itActor);
+        m_vecActors.Erase(itActor);
         delete pActor;
     }
 
@@ -239,7 +239,7 @@ void ASSeqController::CreateActors(TINT a_iCount)
     m_apActors = (ASSeqActor **)TMalloc(a_iCount * 4);
     for (TINT i = 0; i < m_iNumActors; i++)
         m_apActors[i] = TNULL;
-    m_apUnk40 = (TUINT *)TMalloc(m_iNumActors * 4);
+    m_puiActorBits = (TUINT *)TMalloc(m_iNumActors * 4);
 }
 
 void ASSeqController::DestroyActors()
@@ -247,8 +247,8 @@ void ASSeqController::DestroyActors()
     if (m_apActors != TNULL)
         TFree(m_apActors);
     m_apActors = TNULL;
-    TFree(m_apUnk40);
-    m_apUnk40 = TNULL;
+    TFree(m_puiActorBits);
+    m_puiActorBits = TNULL;
     m_iNumActors = 0;
 }
 
@@ -256,8 +256,8 @@ void ASSeqController::SetActor(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_
 {
     m_apActors[a_iIndex] = a_pActor;
     if (a_bUpdate) {
-        T2DynamicVector<ASSeqActor *>::Iterator it = m_vecUnk44.Begin();
-        T2DynamicVector<ASSeqActor *>::Iterator itEnd = m_vecUnk44.End();
+        T2DynamicVector<ASSeqActor *>::Iterator it = m_vecActors.Begin();
+        T2DynamicVector<ASSeqActor *>::Iterator itEnd = m_vecActors.End();
         TBOOL bFound = TFALSE;
         for (; it != itEnd; ++it) {
             if (it.Value() == m_apActors[a_iIndex]) {
@@ -266,7 +266,7 @@ void ASSeqController::SetActor(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_
             }
         }
         if (!bFound)
-            m_vecUnk44.PushBack(m_apActors[a_iIndex]);
+            m_vecActors.PushBack(m_apActors[a_iIndex]);
     }
 }
 
@@ -275,26 +275,26 @@ ANTWorldEntity *ASSeqController::GetActor(TINT a_iIndex) { return static_cast<AN
 void ASSeqController::ClearActorFlags()
 {
     for (TINT i = 0; i < m_iNumActors; i++)
-        m_apUnk40[i] = 0;
+        m_puiActorBits[i] = 0;
 }
 
 TBOOL ASSeqController::IsActorFlagSet(TINT a_iIndex, TINT a_iFlag) const
 {
     TINT iMask = 1 << a_iFlag;
-    if (m_apUnk40[a_iIndex] & iMask)
+    if (m_puiActorBits[a_iIndex] & iMask)
         return 1;
     return 0;
 }
 
 void ASSeqController::SetActorFlag(TINT a_iIndex, TINT a_iFlag)
 {
-    m_apUnk40[a_iIndex] |= 1 << a_iFlag;
+    m_puiActorBits[a_iIndex] |= 1 << a_iFlag;
 }
 
 void ASSeqController::TakeActor(TINT a_iActor, TINT a_iUnk)
 {
-    T2DynamicVector<ASSeqActor *>::Iterator it = m_vecUnk44.Begin();
-    T2DynamicVector<ASSeqActor *>::Iterator itEnd = m_vecUnk44.End();
+    T2DynamicVector<ASSeqActor *>::Iterator it = m_vecActors.Begin();
+    T2DynamicVector<ASSeqActor *>::Iterator itEnd = m_vecActors.End();
     for (; it != itEnd; ++it) {
         if (it.Value() == m_apActors[a_iActor])
             SetActorFlag(a_iActor, 1);

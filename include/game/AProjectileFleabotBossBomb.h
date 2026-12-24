@@ -37,7 +37,7 @@ public:
 
     ANTWorldEntityAnimated *m_pUnk40;  // 0x40
     AParticleSystemGeneric *m_pUnk44;            // 0x44
-    AParticle *m_pUnk48[2];            // 0x48, 0x4C
+    AParticle *m_apParticles[2];            // 0x48, 0x4C
     TINT m_iUnk50;                     // 0x50
     TINT m_iUnk54;                     // 0x54
     TFLOAT m_fUnk58;                   // 0x58

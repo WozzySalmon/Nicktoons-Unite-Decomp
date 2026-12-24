@@ -32,7 +32,7 @@ public:
     TINT HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit);
     void Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
 
-    TRef<AModelInstance> m_pUnk04; // 0x4: a counted model
+    TRef<AModelInstance> m_pWeaponModel; // 0x4: a counted model
     void *m_pEntity; // 0x8: the entity holding the weapon (AWeapon::GetShotCost checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };

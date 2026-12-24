@@ -41,8 +41,8 @@ void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
     oTransform.RotateX2(-g_fHalfPi);
 
     SetMatrix(oTransform);
-    pMesh->m_pUnk2C->SetFXMeshValues(0.0f, 0, 0.0f, 0);
-    pMesh->m_pUnk2C->SetFXMeshValues(0.5f, 0, 0.0f, 0);
+    pMesh->m_pModelInstance->SetFXMeshValues(0.0f, 0, 0.0f, 0);
+    pMesh->m_pModelInstance->SetFXMeshValues(0.5f, 0, 0.0f, 0);
     StartGrowing();
 }
 
@@ -61,7 +61,7 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
             m_iActive = 0;
             SetVisible(0);
         } else {
-            m_oUnkD0.m_vUnk10.Set(fValue, 1.0f, 1.0f, 1.0f);
+            m_oUnkD0.m_vScale.Set(fValue, 1.0f, 1.0f, 1.0f);
         }
         ANTWorldEntity::Tick(a_fDeltaTime);
     }

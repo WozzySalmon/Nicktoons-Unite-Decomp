@@ -33,7 +33,7 @@ void ABombManager::CreateBombs()
     APropBomb *pBomb = TNULL;
     for (TUINT i = 0; i <= 2; i++) {
         pBomb = static_cast<APropBomb *>(ANTEntityManager::ms_pSingleton->CreateEntity(&APropBomb::ms_oClass));
-        pBomb->m_iUnk250 = i;
+        pBomb->m_iBombIndex = i;
         PushEntity(&m_oArray8, &pBomb);
     }
 }
@@ -62,7 +62,7 @@ void ABombManager::ReturnBomb(APropBomb *a_pBomb)
     ABombArray::Iterator it = m_oArray18.Begin();
     ABombArray::Iterator itEnd = m_oArray18.End();
     for (; it != itEnd; ++it) {
-        if ((*it)->m_iUnk250 == a_pBomb->m_iUnk250) {
+        if ((*it)->m_iBombIndex == a_pBomb->m_iBombIndex) {
             m_oArray18.Remove(it);
             break;
         }

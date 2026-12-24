@@ -49,7 +49,7 @@ public:
     TUINT8 m_aUnk138[0x8];           // 0x138..0x13F
     TVector4 m_vUnk140;              // 0x140
     TFLOAT m_fUnk150;                // 0x150
-    TFLOAT m_fUnk154;                // 0x154
+    TFLOAT m_fRespawn;                // 0x154
     TINT m_iUnk158;                  // 0x158: checked by APickupSolid's slot-11 override
     TUINT32 m_uiCue;              // 0x15C: set to 4 by APickupHealth
     TINT m_iUnk160;                  // 0x160
@@ -70,6 +70,6 @@ public:
 
 inline APickup2::APickup2() {}
 inline void APickup2::EndTrail() {}
-inline void APickup2::Unk7F142F54(TFLOAT a_fValue) { m_fUnk154 = a_fValue; }
+inline void APickup2::Unk7F142F54(TFLOAT a_fValue) { m_fRespawn = a_fValue; }
 
 #endif

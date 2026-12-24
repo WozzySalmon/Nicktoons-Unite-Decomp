@@ -31,22 +31,22 @@ public:
     TBOOL Unk2C() const
     {
         TBOOL bFlag = TTRUE;
-        if (m_pUnk2C == TNULL)
+        if (m_pModelInstance == TNULL)
             bFlag = TFALSE;
         return bFlag;
     }
 
-    AModelInstance *GetModel() const { return m_pUnk2C; }
+    AModelInstance *GetModel() const { return m_pModelInstance; }
 
     void *m_pUnk0;         // 0x00: the object itself (set by fn_7F059C10)
     void *m_pUnk4;         // 0x04: the entity's rotation
     TUnk7F086FF4 *m_pUnk8; // 0x08: the entity's translation as a vector record
     TUINT8 m_aUnk0C[0x4];  // 0x0C
-    TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity): the shrink colour
+    TVector4 m_vScale;     // 0x10 (0xE0 in the entity): the shrink colour
     TINT m_iUnk20;         // 0x20 (0xF0 in the entity)
-    TINT m_iUnk24;         // 0x24 (0xF4 in the entity): the static mesh's visibility state
+    TINT m_iVisibility;         // 0x24 (0xF4 in the entity): the static mesh's visibility state
     TFLOAT m_fUnk28;       // 0x28 (0xF8 in the entity)
-    AModelInstance *m_pUnk2C; // 0x2C: the model instance
+    AModelInstance *m_pModelInstance; // 0x2C: the model instance
 };
 
 #endif

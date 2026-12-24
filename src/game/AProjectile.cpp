@@ -114,7 +114,7 @@ AProjectile::~AProjectile() {}
 
 void AProjectile::ResetLifeTime()
 {
-    m_fUnk34 = 6.0f;
+    m_fLifeTime = 6.0f;
 }
 
 void AProjectile::Update(TFLOAT a_fDeltaTime)
@@ -125,8 +125,8 @@ void AProjectile::Update(TFLOAT a_fDeltaTime)
 
 void AProjectile::UpdateLifeTime(TFLOAT a_fDeltaTime)
 {
-    m_fUnk34 -= a_fDeltaTime;
-    if (m_fUnk34 > 0.0f)
+    m_fLifeTime -= a_fDeltaTime;
+    if (m_fLifeTime > 0.0f)
         return;
 
     // The virtual function at vtable offset 0x40 (slot 7, pure here).

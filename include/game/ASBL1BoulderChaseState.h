@@ -33,9 +33,9 @@ public:
 
     T2DynamicVector<ACurveElement> m_vecCameras; // 0x5C
     T2DynamicVector<ACurveElement> m_vecTargets; // 0x74
-    TINT m_iUnk8C;                // 0x8C: the current camera/curve index
-    TFLOAT m_fUnk90;              // 0x90: the position along it
-    TFLOAT m_fUnk94;              // 0x94: the time before the next camera
+    TINT m_iCamera;                // 0x8C: the current camera/curve index
+    TFLOAT m_fCurvePosition;              // 0x90: the position along it
+    TFLOAT m_fCameraTime;              // 0x94: the time before the next camera
 };
 
 #endif

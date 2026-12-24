@@ -22,7 +22,7 @@ public:
     // of the data cache and marks the mesh created.
     TBOOL Create(TUnk7F049C5CTex *a_pData);
 
-    TUnk7F049C5CTex *m_pUnk20; // 0x20: the mesh data
+    TUnk7F049C5CTex *m_pMeshData; // 0x20: the mesh data
     TINT m_iUnk24; // 0x24, not set by the constructor
 };
 

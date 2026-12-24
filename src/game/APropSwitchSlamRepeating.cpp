@@ -24,43 +24,43 @@ TDEFINE_CLASS(APropSwitchSlamRepeating, APropSwitch, 0x10000, 16);
 
 APropSwitchSlamRepeating::APropSwitchSlamRepeating()
     : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "slambutton")),
-      m_pUnk190(TNULL), m_iUnk194(0)
+      m_pSlamAnimation(TNULL), m_iRepeatState(0)
 {
 }
 
 APropSwitchSlamRepeating::~APropSwitchSlamRepeating()
 {
-    if (m_pAnimD0 && m_pUnk190) {
+    if (m_pAnimD0 && m_pSlamAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk190);
+            oRef->RemoveAnimation(m_pSlamAnimation);
         }
-        if (m_pUnk190)
-            delete m_pUnk190;
+        if (m_pSlamAnimation)
+            delete m_pSlamAnimation;
     }
 }
 
 void APropSwitchSlamRepeating::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
-    if (m_iUnk170 != 0 && m_iUnk174 != 0)
+    if (m_iUnk170 != 0 && m_iTriggerOnce != 0)
         return;
     switch (a_iKey) {
     case 0x28:
     case 0x29:
     case 0x2A:
     case 0x2B:
-        if (m_pUnk190) {
+        if (m_pSlamAnimation) {
             m_pAnimD0->KillAllAnimations();
             m_pAnimD0->PlayAnimation(lbl_80196C88);
         }
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iUnk170 = 1;
-        if (m_iUnk174 != 0) {
-            m_iUnk194 = 2;
+        if (m_iTriggerOnce != 0) {
+            m_iRepeatState = 2;
             return;
         }
-        m_iUnk194 = 1;
+        m_iRepeatState = 1;
         break;
     }
 }
@@ -69,25 +69,25 @@ void APropSwitchSlamRepeating::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pSlamAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk190);
+    if (m_pSlamAnimation->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pSlamAnimation);
     } else {
-        if (m_pUnk190)
-            delete m_pUnk190;
-        m_pUnk190 = TNULL;
+        if (m_pSlamAnimation)
+            delete m_pSlamAnimation;
+        m_pSlamAnimation = TNULL;
     }
     ANTWorldEntityAnimated::PostCreate();
 }
 
 void APropSwitchSlamRepeating::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk194 == 1 && !IsPlayerInRange()) {
+    if (m_iRepeatState == 1 && !IsPlayerInRange()) {
         m_pAnimD0->PlayAnimation(lbl_80196C88);
         m_pAnimD0->SetAnimationSpeed(lbl_80196C88, 0.0f);
-        m_iUnk194 = 0;
+        m_iRepeatState = 0;
     }
 }
 

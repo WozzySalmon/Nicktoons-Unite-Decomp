@@ -50,7 +50,7 @@ public:
     ANamedAnimation *m_pAnimation1; // 0x1A0
     ANamedAnimation *m_pAnimation2; // 0x1A4
     AAINode *m_pFound;      // 0x1A8
-    TINT m_iUnk1AC;              // 0x1AC
+    TINT m_iAlive;              // 0x1AC
 };
 
 inline const TCHAR *APropAnemone::UnkStripped() { return ""; }

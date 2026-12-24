@@ -217,8 +217,8 @@ public:
     // Links the element into a_pOther's ring, after it.
     void LinkAfter(AGUIMenuEntry *a_pOther);
 
-    AGUIMenuEntry *m_pUnk4C;  // 0x4C: the next in the ring (the element itself at first)
-    AGUIMenuEntry *m_pUnk50;  // 0x50: the previous one
+    AGUIMenuEntry *m_pNextEntry;  // 0x4C: the next in the ring (the element itself at first)
+    AGUIMenuEntry *m_pPrevEntry;  // 0x50: the previous one
     TBOOL m_bEnabled;  // 0x54: TTRUE at first
 };
 
@@ -239,10 +239,10 @@ public:
     // a_szName is a texture name ("bkg_...").
     void SetTexture(const TCHAR *a_szName);
 
-    TUINT32 m_uiUnk4C;         // 0x4C: the texture library
+    TUINT32 m_uiTextureLibrary;         // 0x4C: the texture library
     union {
         TUINT8 m_aUnk50[0x18];
-        T2GUIPolygon *m_apUnk50[6]; // 0x50: the six pictures (SetTexture)
+        T2GUIPolygon *m_apPictures[6]; // 0x50: the six pictures (SetTexture)
     };
 };
 

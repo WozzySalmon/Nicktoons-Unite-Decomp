@@ -40,8 +40,8 @@ void ACrystal::LoadModel(const TString8 &a_rModelName)
 {
     AStaticMesh *pMesh = &m_oUnkD0;
     AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rModelName, pMesh);
-    pMesh->m_pUnk2C->SetBlendModeAlpha();
-    pMesh->m_pUnk2C->SetFXMaterialFlag(1);
+    pMesh->m_pModelInstance->SetBlendModeAlpha();
+    pMesh->m_pModelInstance->SetFXMaterialFlag(1);
     SetMatrix(TMatrix44::IDENTITY);
     SetVisible(0);
     SetInHash(TFALSE);
@@ -50,7 +50,7 @@ void ACrystal::LoadModel(const TString8 &a_rModelName)
 void ACrystal::StartGrowing()
 {
     TVector4 vColour(0.001f, 0.001f, 0.001f, 1.0f);
-    m_oUnkD0.m_vUnk10 = vColour;
+    m_oUnkD0.m_vScale = vColour;
     SetVisible(1);
     m_oUnk100.Reset();
     m_oUnk144.Reset();
@@ -72,7 +72,7 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fValue;
             TMath::Clip(fNew, 0.001f, 1.0f);
-            m_oUnkD0.m_vUnk10.Set(fNew, fNew, fNew, 1.0f);
+            m_oUnkD0.m_vScale.Set(fNew, fNew, fNew, 1.0f);
         }
         ANTWorldEntity::Tick(a_fDeltaTime);
     }

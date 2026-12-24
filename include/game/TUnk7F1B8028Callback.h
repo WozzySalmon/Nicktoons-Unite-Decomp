@@ -11,7 +11,7 @@ class ANTWorldEntity;
 class TUnk7F1B8028Callback : public AEntityHashCallback {
 public:
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
-    void *m_pUnk04; // 0x4: the owner
+    void *m_pOwner; // 0x4: the owner
 };
 
 #endif

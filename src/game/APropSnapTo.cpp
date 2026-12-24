@@ -27,8 +27,8 @@ void APropSnapTo::ProcessParams(AEntityParams *a_pProperties)
     TVector4 oDimensions;
     a_pProperties->GetValue(oDimensions, "AABBDimensions");
     SetHalfSize(oDimensions);
-    a_pProperties->GetFlag(m_iUnkD4, "ActiveOnce");
-    a_pProperties->GetFlag(m_iUnkD0, "Active");
+    a_pProperties->GetFlag(m_iActiveOnce, "ActiveOnce");
+    a_pProperties->GetFlag(m_iActive, "Active");
 }
 
 void APropSnapTo::Tick(TFLOAT a_fDeltaTime)
@@ -37,7 +37,7 @@ void APropSnapTo::Tick(TFLOAT a_fDeltaTime)
 
 void APropSnapTo::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    m_iUnkD0 ^= 1;
+    m_iActive ^= 1;
 }
 
 inline TINT APropSnapTo::IsVisible()

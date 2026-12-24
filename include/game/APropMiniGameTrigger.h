@@ -7,8 +7,8 @@ class AEntityParams;
 
 // An APropTrigger that creates one of the three mini-game states when it is
 // triggered. The "MiniGame" property names the state ("rat_catching",
-// "rebel_finding" or "sandy_escort"); m_iUnk100 is the state's index, and
-// m_iUnk104 stops a second creation. Its own unit is
+// "rebel_finding" or "sandy_escort"); m_iMiniGame is the state's index, and
+// m_iStarted stops a second creation. Its own unit is
 // src/game/APropMiniGameTrigger.cpp.
 class APropMiniGameTrigger : public APropTrigger {
     TDECLARE_CLASS();
@@ -24,8 +24,8 @@ public:
     // Compares the property with the three mini-game names in lbl_800B81B4.
     TINT GetMiniGameType(const TCHAR *a_szName); // fn_7F152164
 
-    TINT m_iUnk100; // 0x100: 0..2 (or 4 when the name is unknown)
-    TINT m_iUnk104; // 0x104: set after the state has been created
+    TINT m_iMiniGame; // 0x100: 0..2 (or 4 when the name is unknown)
+    TINT m_iStarted; // 0x104: set after the state has been created
     TUINT8 m_aUnk108[8]; // 0x108: to reach the original's 0x110-byte size
 };
 

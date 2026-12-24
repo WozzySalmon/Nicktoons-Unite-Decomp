@@ -23,7 +23,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     TBOOL CanInteract() { return TTRUE; }
 
-    TINT m_iUnk110;            // 0x110: the "ShowGoddard" flag
+    TINT m_iShowGoddard;            // 0x110: the "ShowGoddard" flag
     TUINT8 m_aUnk114[0xC];     // 0x114..0x11F: tail padding to 0x120
 };
 

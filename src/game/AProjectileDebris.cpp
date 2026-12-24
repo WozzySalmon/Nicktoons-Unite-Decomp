@@ -23,39 +23,39 @@ TSTRIPPED const TCHAR *AProjectileDebris::UnkStripped1()
 TDEFINE_CLASS(AProjectileDebris, AProjectile, 0x10000, 16);
 
 AProjectileDebris::AProjectileDebris()
-    : AProjectile(7), m_pUnk40(TNULL)
+    : AProjectile(7), m_pThrower(TNULL)
 {
-    m_iUnk48 = 0;
-    m_iUnk4C = 0;
+    m_iAlive = 0;
+    m_iBounces = 0;
     m_vUnk50.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    m_fUnk60 = 0.0f;
+    m_fSpin = 0.0f;
     m_fUnk64 = 0.0f;
     m_fUnk68 = 0.0f;
-    m_fUnk6C = 1.0f;
+    m_fFade = 1.0f;
 }
 
 void AProjectileDebris::SetModel(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir)
 {
-    if (m_pUnk44 != TNULL) {
-        m_pUnk44->m_vScale = a_rVec;
+    if (m_pModel != TNULL) {
+        m_pModel->m_vScale = a_rVec;
         m_vUnk50 = a_rVec;
         return;
     }
 
     AModelInstance *pModel = lbl_801958A0->CreateInstance(a_rName);
-    m_pUnk44 = pModel;
-    m_pUnk44->m_vScale = a_rVec;
+    m_pModel = pModel;
+    m_pModel->m_vScale = a_rVec;
     m_vUnk50 = a_rVec;
-    m_pUnk44->SetVisible(1);
-    m_pUnk44->SetBlendModeAlpha();
-    m_iUnk48 = 1;
+    m_pModel->SetVisible(1);
+    m_pModel->SetBlendModeAlpha();
+    m_iAlive = 1;
     if (a_rDir.IsEqual(TVector4::VEC_ZERO) == TFALSE)
-        m_pUnk44->SetDirection(a_rDir);
+        m_pModel->SetDirection(a_rDir);
 }
 
 void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
 {
-    if (m_pUnk44 != TNULL)
+    if (m_pModel != TNULL)
         return;
 
     TString8 sName;
@@ -84,82 +84,82 @@ void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
     }
 
     AModelInstance *pModel = lbl_801958A0->CreateInstance(sName);
-    m_pUnk44 = pModel;
-    m_pUnk44->m_vScale = a_vScale;
+    m_pModel = pModel;
+    m_pModel->m_vScale = a_vScale;
     m_vUnk50 = a_vScale;
-    m_pUnk44->SetVisible(1);
-    m_pUnk44->SetBlendModeAlpha();
-    m_iUnk48 = 1;
+    m_pModel->SetVisible(1);
+    m_pModel->SetBlendModeAlpha();
+    m_iAlive = 1;
 }
 
 AProjectileDebris::~AProjectileDebris()
 {
-    if (m_pUnk44 != TNULL) {
-        AModelInstance *pModel = m_pUnk44;
-        m_pUnk44 = TNULL;
+    if (m_pModel != TNULL) {
+        AModelInstance *pModel = m_pModel;
+        m_pModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
 void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk48 != 1)
+    if (m_iAlive != 1)
         return;
 
-    m_pUnk44->SetVisible(1);
+    m_pModel->SetVisible(1);
     m_vUnk20.y += lbl_80195C28 * a_fDeltaTime;
     TVector4 oDirection = m_vUnk20;
     TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
     ACollisionObject *pHit;
-    if (m_pUnk40 == TNULL)
+    if (m_pThrower == TNULL)
         pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
     else
-        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pCollision, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, m_pThrower->m_pCollision, TNULL, 1, -0xB1, 0x27);
 
     if (pHit != TNULL) {
-        if (m_iUnk4C <= 1) {
-            m_iUnk4C++;
+        if (m_iBounces <= 1) {
+            m_iBounces++;
             m_vUnk20.y *= -0.25f;
         } else {
             Finish();
             return;
         }
     }
-    if (lbl_8019806C - 3.0f > m_fUnk34) {
+    if (lbl_8019806C - 3.0f > m_fLifeTime) {
         Finish();
         return;
     }
     AProjectile::Update(a_fDeltaTime);
 
     TVector4 oNormal;
-    if (m_pUnk40 == TNULL) {
+    if (m_pThrower == TNULL) {
         oNormal = m_vUnk20;
     } else {
-        TVector4 oTemp = m_vUnk10 - m_pUnk40->m_vTranslation;
+        TVector4 oTemp = m_vUnk10 - m_pThrower->m_vTranslation;
         oNormal = oTemp;
     }
     oNormal.Normalise();
 
     TMatrix44 oMatrix;
-    m_pUnk44->GetMatrix(oMatrix);
+    m_pModel->GetMatrix(oMatrix);
     oMatrix.SetTranslation(m_vUnk10);
 
     TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(3);
     if (iRandom == 0)
-        m_fUnk60 += a_fDeltaTime * 0.3f;
+        m_fSpin += a_fDeltaTime * 0.3f;
     else if (iRandom == 1)
         m_fUnk64 += a_fDeltaTime * 0.3f;
     else
         m_fUnk68 += a_fDeltaTime * 0.3f;
 
-    oMatrix.RotateX2(m_fUnk60);
+    oMatrix.RotateX2(m_fSpin);
     oMatrix.RotateY2(m_fUnk64);
     oMatrix.RotateZ2(m_fUnk68);
-    m_pUnk44->SetMatrix(oMatrix);
+    m_pModel->SetMatrix(oMatrix);
 
-    m_fUnk6C -= a_fDeltaTime * 0.5f;
-    TMath::Clip(m_fUnk6C, 0.0f, 1.0f);
-    m_pUnk44->SetOpacity(m_fUnk6C);
+    m_fFade -= a_fDeltaTime * 0.5f;
+    TMath::Clip(m_fFade, 0.0f, 1.0f);
+    m_pModel->SetOpacity(m_fFade);
 
 }
 
@@ -169,18 +169,18 @@ void AProjectileDebris::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
-    m_fUnk60 = 0.0f;
+    m_fSpin = 0.0f;
     m_fUnk64 = 0.0f;
-    m_fUnk6C = 1.0f;
+    m_fFade = 1.0f;
     m_fUnk68 = 0.0f;
-    m_iUnk4C = 0;
+    m_iBounces = 0;
 }
 
 void AProjectileDebris::Finish()
 {
-    if (m_pUnk44 != TNULL) {
-        AModelInstance *pModel = m_pUnk44;
-        m_pUnk44 = TNULL;
+    if (m_pModel != TNULL) {
+        AModelInstance *pModel = m_pModel;
+        m_pModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_iUnk30 != 0)

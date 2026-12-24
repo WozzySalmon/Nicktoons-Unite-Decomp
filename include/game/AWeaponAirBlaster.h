@@ -33,7 +33,7 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 
     TRef<AModelInstance> m_pUnk10; // 0x10: the three "jimmy_wpnsphere" parts
-    TRef<AModelInstance> m_pUnk14; // 0x14: "jimmy_weaponglow"
+    TRef<AModelInstance> m_pGlowModel; // 0x14: "jimmy_weaponglow"
     TFLOAT m_fCharge;              // 0x18
     TINT m_iState;                 // 0x1C: 0 idle, 1 charging, 2 charged
     TINT m_iNozzle;                // 0x20

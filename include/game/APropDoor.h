@@ -32,16 +32,16 @@ public:
     TFLOAT UnkStripped1() TSTRIPPED;
     TFLOAT UnkStripped2() TSTRIPPED;
 
-    TINT m_iUnk170;                         // 0x170: the trigger's state in APropDoorTrigger
+    TINT m_iDoorState;                         // 0x170: the trigger's state in APropDoorTrigger
     TINT m_iUnk174;                         // 0x174
     TINT m_iUnk178;                         // 0x178
     TUINT8 m_aUnk17C[4];                    // 0x17C..0x17F
-    TFLOAT m_fUnk180;                       // 0x180: the time left to close
-    TINT m_iUnk184;                         // 0x184: the close timer is running
-    TBOOL m_bUnk188;                        // 0x188: read by "StayOpen"
-    ANamedAnimation *m_pUnk18C;                // 0x18C: the "open" named animation
-    ANamedAnimation *m_pUnk190;                // 0x190: the "close" named animation
-    class AToshiAnimationRef *m_pUnk194;          // 0x194: the animation being played
+    TFLOAT m_fCloseTime;                       // 0x180: the time left to close
+    TINT m_iClosing;                         // 0x184: the close timer is running
+    TBOOL m_bStayOpen;                        // 0x188: read by "StayOpen"
+    ANamedAnimation *m_pOpenAnimation;                // 0x18C: the "open" named animation
+    ANamedAnimation *m_pCloseAnimation;                // 0x190: the "close" named animation
+    class AToshiAnimationRef *m_pPlaying;          // 0x194: the animation being played
     TUINT8 m_aUnk198[0x1A0 - 0x198];        // 0x198..0x19F
 };
 

@@ -46,8 +46,8 @@ void AActorTokenMiniGame::ResetTalk()
 {
     m_fDelay = -1.0f;
     m_iTalkState = 0;
-    m_fUnk28C = 0.0f;
-    m_fUnk290 = 0.0f;
+    m_fStartTargetTimeDelay = 0.0f;
+    m_fCompletionTargetTimeDelay = 0.0f;
     m_pUnk4A4 = TNULL;
     ClearTalkingPlayer();
     SetVisible(1);
@@ -68,8 +68,8 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
             m_aStr294[i] = ppNames[i];
     }
 
-    a_pProperties->GetFloat(m_fUnk28C, "StartTargetTimeDelay");
-    a_pProperties->GetFloat(m_fUnk290, "CompletionTargetTimeDelay");
+    a_pProperties->GetFloat(m_fStartTargetTimeDelay, "StartTargetTimeDelay");
+    a_pProperties->GetFloat(m_fCompletionTargetTimeDelay, "CompletionTargetTimeDelay");
 
     const char *szName;
     a_pProperties->GetString(szName, "BumpLinesStart");
@@ -185,7 +185,7 @@ void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
 void AActorTokenMiniGame::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk270, 1);
-    m_fDelay = m_fUnk28C;
+    m_fDelay = m_fStartTargetTimeDelay;
 }
 
 void AActorTokenMiniGame::OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -202,7 +202,7 @@ void AActorTokenMiniGame::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_
 void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk27C, 1);
-    m_fDelay = m_fUnk290;
+    m_fDelay = m_fCompletionTargetTimeDelay;
     if (m_pUnk4A4)
         m_pUnk4A4->ShowCounterHud(0);
 }

@@ -24,15 +24,15 @@ TDEFINE_CLASS(AProjectileCleft, AProjectile, 0x10000, 16);
 AProjectileCleft::AProjectileCleft()
     : AProjectile(0x16)
     , m_pUnk40(TNULL)
-    , m_pUnk64(TNULL)
+    , m_pEffect(TNULL)
 {
 }
 
 AProjectileCleft::~AProjectileCleft()
 {
-    if (m_pUnk64 != TNULL) {
-        m_pUnk64->m_pUnkC->m_iEndTrail = 1;
-        m_pUnk64 = TNULL;
+    if (m_pEffect != TNULL) {
+        m_pEffect->m_pUnkC->m_iEndTrail = 1;
+        m_pEffect = TNULL;
     }
 }
 
@@ -73,22 +73,22 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
         bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
 
     if (bHit == TTRUE) {
-        if (m_pUnk64 != TNULL) {
-            m_pUnk64->m_pUnkC->m_pSystem->SetPosition(vHit);
-            m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
+        if (m_pEffect != TNULL) {
+            m_pEffect->m_pUnkC->m_pSystem->SetPosition(vHit);
+            m_fUnk68 = m_pEffect->m_pUnkC->m_pUnk4->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
             TINT iCount = (TINT)m_fUnk68;
             if (iCount > 0) {
                 for (TINT i = 0; i < iCount; i++) {
-                    AParticle *pParticle = m_pUnk64->EmitOne();
+                    AParticle *pParticle = m_pEffect->EmitOne();
                     if (pParticle != TNULL) {
-                        pParticle->SetMatrix(m_aMatrices[m_iUnk570]);
-                        if (++m_iUnk570 > 0x13)
-                            m_iUnk570 = 0;
+                        pParticle->SetMatrix(m_aMatrices[m_iNextMatrix]);
+                        if (++m_iNextMatrix > 0x13)
+                            m_iNextMatrix = 0;
                     }
                 }
                 m_fUnk68 -= (TFLOAT)iCount;
             }
-            m_pUnk64->FaceCamera();
+            m_pEffect->FaceCamera();
         }
 
         TVector4 vDirection = m_vUnk20;
@@ -141,9 +141,9 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196ED4, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pUnk64 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196ED4);
+        m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196ED4);
         m_fUnk68 = 0.0f;
-        m_iUnk570 = 0;
+        m_iNextMatrix = 0;
         for (TINT i = 0; i <= 0x13; i++)
             m_aMatrices[i] = TMatrix44::IDENTITY;
     }
@@ -162,9 +162,9 @@ void AProjectileCleft::Finish()
 
     AProjectile::Finish();
     m_pUnk40 = TNULL;
-    if (m_pUnk64 != TNULL) {
-        m_pUnk64->m_pUnkC->m_iEndTrail = 1;
-        m_pUnk64 = TNULL;
+    if (m_pEffect != TNULL) {
+        m_pEffect->m_pUnkC->m_iEndTrail = 1;
+        m_pEffect = TNULL;
     }
 }
 

@@ -38,14 +38,14 @@ public:
     // 0x40: the two "fx_snowflake" models (an array: the constructor builds
     // and sets them up in loops).
     TRef<AModelInstance> m_aSnowflakes[2];
-    TUnk7F183518 *m_pUnk48;           // 0x48: the owner of the charge
-    AOscillatingValue m_oUnk4C;            // 0x4C: the two models' charge controller
+    TUnk7F183518 *m_pCharger;           // 0x48: the owner of the charge
+    AOscillatingValue m_oPulse;            // 0x4C: the two models' charge controller
     ACrystalCentre *m_pUnk64;         // 0x64
-    TINT m_iUnk68;                    // 0x68: 0 idle, 1 charging, 2 finished
+    TINT m_iChargeState;                    // 0x68: 0 idle, 1 charging, 2 finished
     TUINT8 m_aUnk6C[4];               // 0x6C
-    AParticleBurst m_oUnk70;            // 0x70: the charge effect's timer
+    AParticleBurst m_oChargeBurst;            // 0x70: the charge effect's timer
     TUINT8 m_aUnkC4[0xC];             // 0xC4..0xCF
-    AParticleSystemGeneric *m_pUnkD0;        // 0xD0: the charge effect
+    AParticleSystemGeneric *m_pChargeEffect;        // 0xD0: the charge effect
     TUINT8 m_aUnkD4[0xC];             // 0xD4..0xDF
 };
 

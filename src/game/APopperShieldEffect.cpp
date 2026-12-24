@@ -59,12 +59,12 @@ void APopperShieldEffect::StopStars()
 
 void APopperShieldEffect::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk8 == 0)
+    if (m_iRunning == 0)
         return;
     AShieldEffect::Update(a_fDeltaTime);
     m_fTimeLeft -= a_fDeltaTime;
-    m_iUnk8 = m_fTimeLeft > 0.0f;
-    if (m_iUnk8 == 0) {
+    m_iRunning = m_fTimeLeft > 0.0f;
+    if (m_iRunning == 0) {
         m_fTimeLeft = 0.0f;
         StopStars();
         return;

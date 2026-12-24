@@ -18,7 +18,7 @@ public:
 
     TFLOAT m_fUnk00;              // 0x00
     TFLOAT m_fUnk04;              // 0x04
-    TFLOAT m_fUnk08;              // 0x08: m_fUnk04 squared
+    TFLOAT m_fUnk04Squared;              // 0x08: m_fUnk04 squared
     TFLOAT m_fUnk0C;              // 0x0C
     TFLOAT m_fUnk10;              // 0x10: 1 / the fourth argument
     TUINT8 m_aUnk14[0xC];         // 0x14..0x1F

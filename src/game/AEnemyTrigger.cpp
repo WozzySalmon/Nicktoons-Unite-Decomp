@@ -22,10 +22,10 @@ TDEFINE_CLASS(AEnemyTrigger, ANTWorldEntity, 0x10000, 16);
 AEnemyTrigger::AEnemyTrigger()
     : ATriggerUtil()
     , m_oWaves(&lbl_80197624, 0xA, 0xA)
-    , m_bUnkF8(1)
-    , m_strUnkFC()
+    , m_bTriggerOnce(1)
+    , m_strStopper()
     , m_iUnk100(0)
-    , m_iUnk104(1)
+    , m_iEnemyWavesCount(1)
     , m_iUnk108(0)
     , m_iUnk10C(0)
     , m_iUnk110(0)
@@ -39,7 +39,7 @@ AEnemyTrigger::AEnemyTrigger()
         pPair->m_pWave = TNULL;
         pPair++;
     }
-    m_szUnk1C0 = 0;
+    m_szNextWaypoint = 0;
     m_ucEntityBits |= 0x40;
 }
 
@@ -81,9 +81,9 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
         if (bAllDead == 1) {
             m_iUnk100 = 0;
             m_iUnk108++;
-            if (m_iUnk108 < m_iUnk104) {
+            if (m_iUnk108 < m_iEnemyWavesCount) {
                 m_iUnk100 = 1;
-            } else if (m_bUnkF8 == 1) {
+            } else if (m_bTriggerOnce == 1) {
                 m_iUnk100 = 3;
                 ATriggerUtil::TriggerAllTargets(this);
             }
@@ -104,7 +104,7 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
         AEnemyTriggerEntry *pWave = &m_oWaves[m_iUnk11C];
         TINT iState = pWave->m_iState;
         if (iState == 0 || iState == 4 || iState == 3 ||
-            (iState == 2 && (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104))) {
+            (iState == 2 && (m_bTriggerOnce == 0 || m_iUnk108 < m_iEnemyWavesCount))) {
             SpawnEnemy(&m_aPairs[m_iUnk11C], pWave);
         }
         m_iUnk11C++;
@@ -120,14 +120,14 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
 void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (a_pUnk != TNULL) {
-        const TString8 &strSelf = m_strUnkFC.GetString8();
+        const TString8 &strSelf = m_strStopper.GetString8();
         TINT iCompare;
         {
             TPString8 strOther(a_pUnk->m_strEntityName);
             iCompare = strSelf.CompareNoCase(strOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {
-            m_bUnkF8 = 1;
+            m_bTriggerOnce = 1;
             m_iUnk10C = 1;
         }
     }
@@ -215,10 +215,10 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 
     ANTWorldEntity::ProcessParams(a_pProperties);
     ReserveEnemies();
-    a_pProperties->GetIntAsBool(m_bUnkF8, "TriggerOnce");
-    a_pProperties->GetString(m_strUnkFC, "Stopper");
-    a_pProperties->GetString(m_szUnk1C0, "NextWaypoint");
-    a_pProperties->GetInt(m_iUnk104, "EnemyWavesCount");
+    a_pProperties->GetIntAsBool(m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->GetString(m_strStopper, "Stopper");
+    a_pProperties->GetString(m_szNextWaypoint, "NextWaypoint");
+    a_pProperties->GetInt(m_iEnemyWavesCount, "EnemyWavesCount");
 }
 
 void AEnemyTrigger::PostCreate()
@@ -229,9 +229,9 @@ void AEnemyTrigger::PostCreate()
             m_oWaves.Data()[i].m_pUnk40 = ANTWorldEntity::FindEntity(
                 TPString8::Create(TStringPools::GetTPString8Pool(), (const TCHAR *)m_oWaves.Data()[i].m_pUnk40, 0));
         void *pEntity = m_oWaves.Data()[i].m_pUnk40;
-        if (pEntity == TNULL && m_szUnk1C0 != 0) {
+        if (pEntity == TNULL && m_szNextWaypoint != 0) {
             ANTWorldEntity *pFound =
-                ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szUnk1C0, 0));
+                ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szNextWaypoint, 0));
             if (pFound != TNULL)
                 m_oWaves.Data()[i].m_pUnk40 = pFound;
         }
@@ -241,7 +241,7 @@ void AEnemyTrigger::PostCreate()
         else
             m_oWaves.Data()[i].m_pUnk38 = TNULL;
     }
-    m_szUnk1C0 = 0;
+    m_szNextWaypoint = 0;
 }
 
 // How many enemies of each type the waves hold: cleared when it is made (the

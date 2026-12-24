@@ -21,11 +21,11 @@ TDEFINE_CLASS_NORUNTIME(AShieldVlad, AShield, 0x10000, 1);
 AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     : AShield(lbl_80197030, TString8("fx_vladshieldglow", TNULL), (void *)a_iUnk, a_fUnk)
 {
-    AShieldGhostEffect *pGhost0 = m_aUnk180;
-    AShieldGhostEffect *pGhost1 = m_aUnk180 + 1;
-    AShieldGhostEffect *pGhost2 = m_aUnk180 + 2;
-    AShieldEffect **pp = m_apUnk150;
-    AShieldEffect **ppEnd = m_apUnk150 + 2;
+    AShieldGhostEffect *pGhost0 = m_aGhostEffects;
+    AShieldGhostEffect *pGhost1 = m_aGhostEffects + 1;
+    AShieldGhostEffect *pGhost2 = m_aGhostEffects + 2;
+    AShieldEffect **pp = m_apEffects;
+    AShieldEffect **ppEnd = m_apEffects + 2;
     do {
         *pp = new AShieldImpactEffect(a_fUnk);
         pp++;
@@ -52,7 +52,7 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
 
 AShieldVlad::~AShieldVlad()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -68,21 +68,21 @@ void AShieldVlad::Raise()
     TVector4 v = m_vTranslation;
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 3; i; i--)
-        m_aUnk180[3 - i].Start(v);
+        m_aGhostEffects[3 - i].Start(v);
 }
 
 void AShieldVlad::Lower()
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Lower();
         for (TINT i = 3; i; i--)
-            m_aUnk180[3 - i].Stop();
+            m_aGhostEffects[3 - i].Stop();
     }
 }
 
 void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk15C != 0 && !HasEffectFor(a_pUnk)) {
+    if (m_iShieldUp != 0 && !HasEffectFor(a_pUnk)) {
         AShieldEffect *pEffect = FindFreeEffect();
         if (pEffect != TNULL) {
             TVector4 v = m_vTranslation;
@@ -95,10 +95,10 @@ void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AShieldVlad::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Tick(a_fDeltaTime);
         for (TINT i = 3; i; i--)
-            m_aUnk180[3 - i].Update(a_fDeltaTime);
+            m_aGhostEffects[3 - i].Update(a_fDeltaTime);
     }
 }
 
@@ -108,7 +108,7 @@ void AShieldVlad::SetPosition(const TVector4 &a_rcPosition)
     TVector4 v = a_rcPosition;
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 3; i; i--)
-        m_aUnk180[3 - i].SetPosition(v);
+        m_aGhostEffects[3 - i].SetPosition(v);
 }
 
 void AShieldVlad::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)

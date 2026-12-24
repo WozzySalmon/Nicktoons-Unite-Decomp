@@ -219,7 +219,7 @@ public:
     TFLOAT m_fUnk40;                  // 0x40
     void *m_pUnk44;                   // 0x44
     TBOOL m_bUnk48;                   // 0x48
-    TBOOL m_bUnk4C;                   // 0x4C, waiting for the fade after Stop
+    TBOOL m_bStopping;                   // 0x4C, waiting for the fade after Stop
     void (*m_pFinishedCallback)(ASSeq *, void *); // 0x50
     void *m_pOnFinishedUserData;      // 0x54
     TINT m_iSound;                    // 0x58, -1 when none

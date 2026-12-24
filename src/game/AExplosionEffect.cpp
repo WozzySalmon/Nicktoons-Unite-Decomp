@@ -328,7 +328,7 @@ void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
 // doesn't have.
 static inline void SetDebrisThrower(AProjectileDebris *a_pDebris, ANTWorldEntity *a_pThrower)
 {
-    a_pDebris->m_pUnk40 = a_pThrower;
+    a_pDebris->m_pThrower = a_pThrower;
 }
 
 // Throws ten pieces of debris of the prop's type from its position.

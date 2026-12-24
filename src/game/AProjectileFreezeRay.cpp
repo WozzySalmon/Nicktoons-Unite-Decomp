@@ -19,25 +19,25 @@ extern const TFLOAT lbl_8019847C;
 TDEFINE_CLASS(AProjectileFreezeRay, AProjectile, 0x10000, 16);
 
 AProjectileFreezeRay::AProjectileFreezeRay()
-    : AProjectile(0x10), m_pUnk40(TNULL), m_pUnk68(0), m_iUnk6C(0)
+    : AProjectile(0x10), m_pUnk40(TNULL), m_pTrail(0), m_iTrailToggle(0)
 {
-    m_iUnk470 = 0;
-    m_iUnk478 = 0;
+    m_iNextMatrix = 0;
+    m_iHitFreezable = 0;
 }
 
 AProjectileFreezeRay::~AProjectileFreezeRay() {}
 
 void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
 {
-    m_fUnk60 -= a_fDeltaTime;
-    if (m_fUnk60 <= 0.0f) {
+    m_fTraceTime -= a_fDeltaTime;
+    if (m_fTraceTime <= 0.0f) {
         Finish();
         return;
     }
 
     TVector4 vOldPosition(m_vUnk10);
     AProjectile::Update(a_fDeltaTime);
-    if (!m_iUnk474) {
+    if (!m_iHit) {
         TVector4 vDirection(m_vUnk10);
         vDirection -= vOldPosition;
         TFLOAT fDistance = vDirection.Magnitude();
@@ -46,8 +46,8 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOldPosition, vDirection, fDistance,
-                                 m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
-        if (pHit != TNULL || m_iUnk478) {
+                                 m_pUnk40->m_pCollision, &oQuery, 0x20, 0xC1, lbl_80198068);
+        if (pHit != TNULL || m_iHitFreezable) {
             if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
                 TObject &rObject = *pHit->m_pOwner;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
@@ -56,14 +56,14 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
             }
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
             Finish();
-            m_iUnk478 = 0;
+            m_iHitFreezable = 0;
             return;
         }
     }
 
-    m_fUnk64 -= a_fDeltaTime;
-    if (m_fUnk64 <= 0.0f) {
-        m_fUnk64 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
+    m_fTrailTime -= a_fDeltaTime;
+    if (m_fTrailTime <= 0.0f) {
+        m_fTrailTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
             AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkA0, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkA4);
         TVector4 vHitPosition;
         TVector4 vNormal;
@@ -73,22 +73,22 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         TVector4 vTarget = vOldPosition + vSpread;
         if (FindGround(vTarget, vHitPosition, vNormal) == 1) {
             ACrystalPool::ms_pSingleton->SpawnIce(vHitPosition, vNormal);
-            if (m_iUnk6C && m_pUnk68) {
-                AParticle *pParticle = m_pUnk68->EmitOne();
+            if (m_iTrailToggle && m_pTrail) {
+                AParticle *pParticle = m_pTrail->EmitOne();
                 if (pParticle != TNULL) {
                     vHitPosition.y += -0.02f;
                     pParticle->SetUnk10(vHitPosition);
-                    m_aoUnk70[m_iUnk470].LookAtDirection(vNormal, TVector4::VEC_POSX);
+                    m_aTrailMatrices[m_iNextMatrix].LookAtDirection(vNormal, TVector4::VEC_POSX);
                     TFLOAT fTwoPi = lbl_801984D0;
-                    m_aoUnk70[m_iUnk470].RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
-                    pParticle->SetMatrix(m_aoUnk70[m_iUnk470]);
-                    ++m_iUnk470;
+                    m_aTrailMatrices[m_iNextMatrix].RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+                    pParticle->SetMatrix(m_aTrailMatrices[m_iNextMatrix]);
+                    ++m_iNextMatrix;
                 }
             }
         } else {
             Finish();
         }
-        m_iUnk6C ^= 1;
+        m_iTrailToggle ^= 1;
     }
 }
 
@@ -102,7 +102,7 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     APlayerData *pCfg = AGameplayData::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pCfg->m_fUnkA0;
     TFLOAT fMax = pCfg->m_fUnkA4;
-    m_fUnk64 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+    m_fTrailTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
@@ -110,20 +110,20 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196FF8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pUnk68 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196FF8);
+        m_pTrail = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196FF8);
     }
-    m_iUnk6C = 0;
-    m_iUnk470 = 0;
+    m_iTrailToggle = 0;
+    m_iNextMatrix = 0;
 }
 
 void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
 {
     m_pUnk40 = a_pUnk40;
-    m_iUnk474 = a_bUnk474;
+    m_iHit = a_bUnk474;
     if (a_bUnk474) {
-        m_fUnk60 = AGameplayData::ms_pSingleton->m_pUnk34->m_fDoodleTurnAngle;
+        m_fTraceTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fDoodleTurnAngle;
     } else {
-        m_fUnk60 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk94;
+        m_fTraceTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk94;
     }
 }
 
@@ -134,10 +134,10 @@ void AProjectileFreezeRay::Finish()
 
     AProjectile::Finish();
     m_pUnk40 = TNULL;
-    AParticleEmitter *pEffect = m_pUnk68;
+    AParticleEmitter *pEffect = m_pTrail;
     if (pEffect != TNULL) {
         pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-        m_pUnk68 = TNULL;
+        m_pTrail = TNULL;
     }
 }
 
@@ -155,7 +155,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
-                                 m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
+                                 m_pUnk40->m_pCollision, &oQuery, 0xA, -0xB1, 0x27);
         if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f &&
             GetHitEntity(pHit)->TestUnkB8(0x80)) {
             a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
@@ -169,7 +169,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         if (ACollisionManager2::ms_pSingleton->CollideRay(a_rUnk10, TVector4::VEC_POSY, fDistance,
-                        &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
+                        &oHits, m_pUnk40->m_pCollision, &oQuery, 1, -0xB1, 0x27) != 0) {
             ACollisionHitList *pHits = &oHits;
             ACollisionHitListIterator oCur = pHits->Begin();
             if (oCur != pHits->End()) {
@@ -201,7 +201,7 @@ inline TBOOL AFreezeRayFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
             rTrigger.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
         } else if (rEntity.CanBeFrozen()) {
             AIceCubeManager::ms_pSingleton->FreezeEntity(&rEntity);
-            m_pOwner->m_iUnk478 = 1;
+            m_pOwner->m_iHitFreezable = 1;
         }
     }
     return TFALSE;

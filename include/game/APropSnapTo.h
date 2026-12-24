@@ -25,15 +25,15 @@ public:
     // out-of-line copy out of the link.)
     TBOOL CanSnap() const TSTRIPPED;
 
-    TINT m_iUnkD0;           // 0xD0: the "ActiveOnce" property
-    TINT m_iUnkD4;           // 0xD4: the "Active" property
+    TINT m_iActive;           // 0xD0: the "ActiveOnce" property
+    TINT m_iActiveOnce;           // 0xD4: the "Active" property
     TUINT8 m_aUnkD8[0x8];    // 0xD8
 };
 
 inline TBOOL APropSnapTo::CanSnap() const
 {
     TBOOL bCan = TFALSE;
-    if (m_iUnkD0 != 0 || m_iUnkD4 == 0)
+    if (m_iActive != 0 || m_iActiveOnce == 0)
         bCan = TTRUE;
     return bCan;
 }

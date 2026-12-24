@@ -12,7 +12,7 @@ TUnk7F1E2298::TUnk7F1E2298(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC)
 void TUnk7F1E2298::Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD)
 {
     m_fUnk00 = a_f0;
-    m_fUnk08 = a_f4 * a_f4;
+    m_fUnk04Squared = a_f4 * a_f4;
     m_fUnk0C = a_fC;
     m_fUnk04 = a_f4;
     m_fUnk10 = 1.0f / a_fD;
@@ -57,7 +57,7 @@ void TUnk7F1E2298::Update(TFLOAT a_fDelta)
         vPush.Normalise();
         m_vUnk30.Add(vPush * m_fUnk0C);
     }
-    if (m_fUnk08 < m_vUnk30.MagnitudeSq())
+    if (m_fUnk04Squared < m_vUnk30.MagnitudeSq())
         m_vUnk30.ClampLength(m_fUnk04);
     m_vUnk20.Add(m_vUnk30 * a_fDelta);
 }

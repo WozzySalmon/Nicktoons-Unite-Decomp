@@ -20,9 +20,9 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TINT m_iUnk100; // 0x100: index into the locale's text table
-    TINT m_iUnk104; // 0x104: 1 when the locale name was found
-    TINT m_iUnk108; // 0x108: 1 while the message is being shown
+    TINT m_iText; // 0x100: index into the locale's text table
+    TINT m_iTextFound; // 0x104: 1 when the locale name was found
+    TINT m_iShowing; // 0x108: 1 while the message is being shown
     TUINT8 m_aUnk10C[4]; // 0x10C
 
 private:
@@ -31,8 +31,8 @@ private:
 
 inline APropTriggerText::APropTriggerText()
 {
-    m_iUnk104 = 0;
-    m_iUnk108 = 0;
+    m_iTextFound = 0;
+    m_iShowing = 0;
 }
 
 #endif

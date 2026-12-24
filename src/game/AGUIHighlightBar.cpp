@@ -42,7 +42,7 @@ void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
                 fMax = fWidth;
             m_fUnk34 = fMax;
             fY += fHeight * 0.5f + pEntry->Unk18();
-            pEntry = pEntry->m_pUnk50;
+            pEntry = pEntry->m_pPrevEntry;
         } while (pEntry != m_pFirst);
         SelectEntry(pEntry);
     }
@@ -57,7 +57,7 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
     if (pEntry != TNULL) {
         do {
             pEntry->UpdateEntry(a_fDeltaTime);
-            pEntry = pEntry->m_pUnk50;
+            pEntry = pEntry->m_pPrevEntry;
         } while (pEntry != m_pFirst);
         TINT iResult;
         if (m_pSelected != TNULL && a_piButtons != TNULL) {
@@ -72,16 +72,16 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                         SelectEntry(pEntry);
                         break;
                     }
-                    pEntry = pEntry->m_pUnk50;
+                    pEntry = pEntry->m_pPrevEntry;
                 } while (pEntry != m_pFirst);
             }
             iResult = m_pSelected->Unk14((const TUINT32 *)a_piButtons);
             if (iResult == 0) {
                 if (*a_piButtons & 1) {
                     AGUIMenuEntry *pSelected = m_pSelected;
-                    AGUIMenuEntry *pNext = pSelected->m_pUnk4C;
-                    while (pNext->m_pUnk4C != TNULL && !pNext->m_bEnabled) {
-                        pNext = pNext->m_pUnk4C;
+                    AGUIMenuEntry *pNext = pSelected->m_pNextEntry;
+                    while (pNext->m_pNextEntry != TNULL && !pNext->m_bEnabled) {
+                        pNext = pNext->m_pNextEntry;
                         if (pNext == pSelected)
                             break;
                     }
@@ -89,9 +89,9 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                         SelectEntry(pNext);
                 } else if (*a_piButtons & 2) {
                     AGUIMenuEntry *pSelected = m_pSelected;
-                    AGUIMenuEntry *pNext = pSelected->m_pUnk50;
-                    while (pNext->m_pUnk50 != TNULL && !pNext->m_bEnabled) {
-                        pNext = pNext->m_pUnk50;
+                    AGUIMenuEntry *pNext = pSelected->m_pPrevEntry;
+                    while (pNext->m_pPrevEntry != TNULL && !pNext->m_bEnabled) {
+                        pNext = pNext->m_pPrevEntry;
                         if (pNext == pSelected)
                             break;
                     }
@@ -130,7 +130,7 @@ TINT AGUIHighlightBar::GetSelectedIndex()
     do {
         if (m_pSelected == pEntry)
             break;
-        pEntry = pEntry->m_pUnk50;
+        pEntry = pEntry->m_pPrevEntry;
         i++;
     } while (pEntry != m_pFirst);
     return i;

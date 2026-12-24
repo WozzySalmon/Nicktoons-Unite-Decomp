@@ -15,7 +15,7 @@ void APropTriggerSS::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
     a_pProperties->GetString(m_strSequence, "Sequence");
-    a_pProperties->GetIntAsBool(m_iUnk100, "EndLevel");
+    a_pProperties->GetIntAsBool(m_iEndLevel, "EndLevel");
 }
 
 void APropTriggerSS::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -33,9 +33,9 @@ void APropTriggerSS::StartSequence()
 {
     TBOOL bNoName = m_strSequence.GetPtr()
                     ? !m_strSequence.GetPtr()->m_oString.Length() : 1;
-    if (!bNoName && m_iUnk104 == 0
+    if (!bNoName && m_iStarted == 0
         && !ASSeqController::ms_pSingleton->IsPlaying()) {
-        m_iUnk104 = 1;
+        m_iStarted = 1;
         ATriggerUtil::TriggerAllTargets(this);
 
         if (!ASSeqController::ms_pSingleton->IsPlaying()) {
@@ -44,7 +44,7 @@ void APropTriggerSS::StartSequence()
                 || ASSeqController::ms_pSingleton->FindScript(
                     ((const TString8 *)m_strSequence)->m_pBuffer)->m_bUnk3C != 1) {
                 AGameStateController::ms_pSingleton->Unk7F011918(
-                    new ASSeqState(*(const TString8 *)m_strSequence, m_iUnk100));
+                    new ASSeqState(*(const TString8 *)m_strSequence, m_iEndLevel));
             }
         }
     }

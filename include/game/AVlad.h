@@ -58,23 +58,23 @@ public:
     TINT m_iUnk414;                     // 0x414
     TINT m_iUnk418;                     // 0x418
     TINT m_iUnk41C;                     // 0x41C
-    TINT m_iUnk420;                     // 0x420: locator index of "c_r_hand"
-    TINT m_iUnk424;                     // 0x424: locator index of "c_l_hand"
-    TINT m_iUnk428;                     // 0x428: the next shot of a volley, 1..5
-    TINT m_iUnk42C;                     // 0x42C: the damage taken in state 2 (at AWalkerData::m_iUnkCC Vlad is stunned)
-    TINT m_iUnk430;                     // 0x430: the next target's index in m_oVec480
+    TINT m_iRightHandBone;                     // 0x420: locator index of "c_r_hand"
+    TINT m_iLeftHandBone;                     // 0x424: locator index of "c_l_hand"
+    TINT m_iVolleyShot;                     // 0x428: the next shot of a volley, 1..5
+    TINT m_iStunDamage;                     // 0x42C: the damage taken in state 2 (at AWalkerData::m_iUnkCC Vlad is stunned)
+    TINT m_iNextTarget;                     // 0x430: the next target's index in m_oVec480
     TFLOAT m_fUnk434;                   // 0x434
     TFLOAT m_fUnk438;                   // 0x438
     TFLOAT m_fUnk43C;                   // 0x43C
-    TVector4 m_vUnk440;                 // 0x440: the point a volley aims at
-    TVector4 m_vUnk450;                 // 0x450: the starting position (Vlad teleports back to it)
-    ANTWorldEntity *m_apUnk460[4];      // 0x460: the teleport points "Vlad_00" to "Vlad_03"
+    TVector4 m_vVolleyTarget;                 // 0x440: the point a volley aims at
+    TVector4 m_vStartPosition;                 // 0x450: the starting position (Vlad teleports back to it)
+    ANTWorldEntity *m_apTeleportPoints[4];      // 0x460: the teleport points "Vlad_00" to "Vlad_03"
     ANTWorldEntity *m_apSummonPoints[4]; // 0x470: "Summon_00", "_01", "_03" and "_04"
     T2DynamicVector<ANTCharEntity *> m_oVec480; // 0x480: the players (the targets)
-    TINT m_iUnk498;                     // 0x498: current attack state
-    ATwinParticleEffect m_oUnk49C;             // 0x49C: the fist effects at the right hand
-    ADizzyStars *m_pUnk4AC;            // 0x4AC: the dizzy stars (stunned)
-    AVladFistAttack m_oUnk4B0;             // 0x4B0: the fast fist attack
+    TINT m_iAttackState;                     // 0x498: current attack state
+    ATwinParticleEffect m_oFistEffect;             // 0x49C: the fist effects at the right hand
+    ADizzyStars *m_pStunStars;            // 0x4AC: the dizzy stars (stunned)
+    AVladFistAttack m_oFistAttack;             // 0x4B0: the fast fist attack
     TUINT8 m_aUnk508[0x8];              // 0x508..0x50F: no code seen using it (ACalamitous also leaves 8 bytes after its copy)
 };
 

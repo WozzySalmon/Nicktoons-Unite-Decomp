@@ -33,15 +33,15 @@ public:
 
     TRef<AModelInstance> m_oRef40;    // 0x40: "jimmy_wpnsphere"
     TRef<AModelInstance> m_oRef44;    // 0x44: "jimmy_weaponglow"
-    ANTWorldEntity *m_pUnk48;         // 0x48: the entity that threw it (its TObject, collision object and height are read)
-    TFLOAT m_fUnk4C;                  // 0x4C: countdown
-    TFLOAT m_fUnk50;                  // 0x50: model scale
-    TINT m_iUnk54;                    // 0x54: stage, 1 while flying, 2 after a hit
+    ANTWorldEntity *m_pThrower;         // 0x48: the entity that threw it (its TObject, collision object and height are read)
+    TFLOAT m_fCountdown;                  // 0x4C: countdown
+    TFLOAT m_fModelScale;                  // 0x50: model scale
+    TINT m_iStage;                    // 0x54: stage, 1 while flying, 2 after a hit
     TUINT8 m_aUnk58[0x8];             // 0x58..0x5F
     AParticleBurst m_oEffect;           // 0x60
     TUINT8 m_aUnkB4[0xC];             // 0xB4..0xBF
-    AProjectileAirBlastVortex *m_pUnkC0; // 0xC0: a vortex from the manager
-    void *m_pUnkC4;                   // 0xC4: the particle effect
+    AProjectileAirBlastVortex *m_pVortex; // 0xC0: a vortex from the manager
+    void *m_pEffect;                   // 0xC4: the particle effect
     TINT m_iUnkC8;                    // 0xC8: 0x64 for Jimmy's type
     TFLOAT m_fUnkCC;                  // 0xCC
 };

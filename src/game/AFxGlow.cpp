@@ -32,7 +32,7 @@ void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(fGlowOffset, "GlowOffset");
     a_pProperties->GetValue(m_fGlowSize, "GlowSize");
 
-    m_oUnkD0.m_vUnk10.Set(m_fGlowSize, fGlowOffset, m_fGlowSize, 1.0f);
+    m_oUnkD0.m_vScale.Set(m_fGlowSize, fGlowOffset, m_fGlowSize, 1.0f);
 
     a_pProperties->GetValue(oVec, "AABBDimensions");
     for (TINT i = 0; i <= 2; i++) {

@@ -59,8 +59,8 @@ TINT AWaterMarkers::RateTarget(ANTWorldEntity &a_rTarget)
         APropWater &rWater = (APropWater &)a_rTarget;
         if (a_rTarget.m_fEntityRadius > TVector4::Distance(a_rTarget.m_vTranslation, GetOwner()->m_vTranslation)) {
             TBOOL bUsable = 0;
-            if (rWater.m_iUnk11C != 0)
-                bUsable = rWater.m_iUnk160 == 0;
+            if (rWater.m_iHasWater != 0)
+                bUsable = rWater.m_iFrozen == 0;
             if (bUsable)
                 return 2;
         }

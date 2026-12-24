@@ -32,7 +32,7 @@ AShieldBob::AShieldBob(void *a_pUnk)
 {
     m_pUnk18C = TNULL;
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new ABobShieldImpact();
+        m_apEffects[i] = new ABobShieldImpact();
     m_aModel[0] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd"));
     m_aModel[1] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd2"));
     for (TINT i = 0; i < 2; i++) {
@@ -47,7 +47,7 @@ AShieldBob::AShieldBob(void *a_pUnk)
 
 AShieldBob::~AShieldBob()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     for (TINT i = 3; i != 0; i--) {
         AShieldEffect *p = *pp++;
         if (p != TNULL)
@@ -69,9 +69,9 @@ void AShieldBob::Raise()
         m_aModel[i]->SetPosition(m_vTranslation);
         m_aModel[i]->SetVisible(1);
     }
-    m_fUnk188 = 0.0f;
+    m_fGlowPhase = 0.0f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    m_fUnk190 = pRandom->GetFloatMinMax(0.45f, 0.65f);
+    m_fParticleTime = pRandom->GetFloatMinMax(0.45f, 0.65f);
     m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
@@ -81,7 +81,7 @@ void AShieldBob::Raise()
 
 void AShieldBob::Lower()
 {
-    if (m_iUnk15C != 0) {
+    if (m_iShieldUp != 0) {
         AShield::Lower();
         for (TINT i = 0; i < 2; i++)
             m_aModel[i]->SetVisible(0);
@@ -94,16 +94,16 @@ void AShieldBob::Lower()
 
 void AShieldBob::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C == 0)
+    if (m_iShieldUp == 0)
         return;
-    SetPosition(((ANTWorldEntity *)m_pUnk160)->m_vTranslation);
+    SetPosition(((ANTWorldEntity *)m_pProtected)->m_vTranslation);
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    m_fUnk188 += a_fDeltaTime;
-    if (m_fUnk188 >= 6.0f)
-        m_fUnk188 -= 6.0f;
-    TFLOAT fMax = GetOpacity(m_apUnk150[0]);
+    m_fGlowPhase += a_fDeltaTime;
+    if (m_fGlowPhase >= 6.0f)
+        m_fGlowPhase -= 6.0f;
+    TFLOAT fMax = GetOpacity(m_apEffects[0]);
     for (TINT i = 1; i < 3; i++) {
-        TFLOAT f = GetOpacity(m_apUnk150[i]);
+        TFLOAT f = GetOpacity(m_apEffects[i]);
         if (fMax < f)
             fMax = f;
     }
@@ -114,11 +114,11 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
         refModel->SetOpacity(fMax);
     }
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i]->Update(a_fDeltaTime);
-    m_fUnk190 -= a_fDeltaTime;
-    if (m_fUnk190 <= 0.0f) {
+        m_apEffects[i]->Update(a_fDeltaTime);
+    m_fParticleTime -= a_fDeltaTime;
+    if (m_fParticleTime <= 0.0f) {
         TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
-        m_fUnk190 = rRandom.GetFloatMinMax(0.45f, 0.65f);
+        m_fParticleTime = rRandom.GetFloatMinMax(0.45f, 0.65f);
         if (m_pUnk18C != TNULL) {
             AParticle *pParticle = m_pUnk18C->EmitOne();
             if (pParticle != TNULL) {
@@ -140,10 +140,10 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
 TFLOAT AShieldBob::GetGlowOpacity()
 {
     TFLOAT fResult;
-    if (m_fUnk188 <= 3.0f)
-        fResult = m_fUnk188 * (1.0f / 6.0f) + 0.2f;
+    if (m_fGlowPhase <= 3.0f)
+        fResult = m_fGlowPhase * (1.0f / 6.0f) + 0.2f;
     else
-        fResult = ((1.0f - (m_fUnk188 - 3.0f) * (1.0f / 3.0f)) * 0.5f) + 0.2f;
+        fResult = ((1.0f - (m_fGlowPhase - 3.0f) * (1.0f / 3.0f)) * 0.5f) + 0.2f;
     return fResult;
 }
 

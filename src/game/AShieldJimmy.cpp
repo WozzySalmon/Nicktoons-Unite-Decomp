@@ -28,17 +28,17 @@ AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
     : AShield(lbl_80197014, TString8("fx_jnshieldglow", TNULL), a_pUnk, a_fUnk)
 {
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new AJimmyShieldImpact();
+        m_apEffects[i] = new AJimmyShieldImpact();
 
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].SetPhase(i);
+        m_aTurningEffects[i].SetPhase(i);
 
     m_iUnk170 = 0x40;
 }
 
 AShieldJimmy::~AShieldJimmy()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -53,24 +53,24 @@ void AShieldJimmy::Raise()
     TVector4 v = m_vTranslation;
     v.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].Start(v);
+        m_aTurningEffects[i].Start(v);
 }
 
 void AShieldJimmy::Lower()
 {
-    if (m_iUnk15C) {
+    if (m_iShieldUp) {
         AShield::Lower();
         for (TINT i = 0; i < 3; i++)
-            m_aUnk180[i].Stop();
+            m_aTurningEffects[i].Stop();
     }
 }
 
 void AShieldJimmy::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C) {
+    if (m_iShieldUp) {
         AShield::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++)
-            m_aUnk180[i].Update(a_fDeltaTime);
+            m_aTurningEffects[i].Update(a_fDeltaTime);
     }
 }
 
@@ -80,7 +80,7 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
     TVector4 v = a_rcPosition;
     v.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].SetPosition(v);
+        m_aTurningEffects[i].SetPosition(v);
 }
 
 void AShieldJimmy::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)

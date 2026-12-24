@@ -22,7 +22,7 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
 {
     m_iState60 = 3;
     m_fUnk64 = 0.0f;
-    m_fUnk68 = 0.0f;
+    m_fElapsedTime = 0.0f;
     m_vecUnk70 = TVector4::VEC_ZERO;
     m_vecUnk80 = TVector4::VEC_ZERO;
 
@@ -99,7 +99,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
             SetColourIndex(0);
         }
 
-        m_fUnk68 += a_fDeltaTime;
+        m_fElapsedTime += a_fDeltaTime;
 
         if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) < 10.0f) {
             m_vecUnk70 -= m_vecUnk80 * a_fDeltaTime;
@@ -108,7 +108,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
 
-        if (m_fUnk68 > 10.0f) {
+        if (m_fElapsedTime > 10.0f) {
             AGameLoader::EndLevel(AWorldStateView::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
             return TFALSE;
         }

@@ -30,9 +30,9 @@ public:
                      const TVector4 &a_rUnk2, const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,
                      TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
 
-    APropWater *m_pUnk110;           // 0x110: the water prop this crater belongs to
-    TFLOAT m_fUnk114;                // 0x114: the WaterOffset property
-    TINT m_iUnk118;                  // 0x118: the nozzle bone
+    APropWater *m_pWater;           // 0x110: the water prop this crater belongs to
+    TFLOAT m_fWaterOffset;                // 0x114: the WaterOffset property
+    TINT m_iNozzleBone;                  // 0x118: the nozzle bone
     AParticleSystemGeneric *m_pEffect;      // 0x11C
 };
 

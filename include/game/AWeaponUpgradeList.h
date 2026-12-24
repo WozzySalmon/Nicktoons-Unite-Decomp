@@ -37,18 +37,18 @@ public:
     void SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour);
     TBOOL IsWeaponUnlocked();
 
-    T2GUITextBox *m_pUnk4C;        // 0x4C: the name
-    T2GUITextBox *m_pUnk50;        // 0x50: the level text
-    T2GUIRectangle *m_pUnk54;        // 0x54: the picture
+    T2GUITextBox *m_pName;        // 0x4C: the name
+    T2GUITextBox *m_pLevel;        // 0x50: the level text
+    T2GUIRectangle *m_pPicture;        // 0x54: the picture
     T2GUIRectangle *m_pUnk58;        // 0x58
     T2GUIRectangle *m_apUnk5C[3];    // 0x5C
     T2GUIRectangle *m_apUnk68[3];    // 0x68
     TVector2 m_aUnk74[3];          // 0x74
     TFLOAT m_fUnk8C;               // 0x8C
     TString16 m_strUnk90;          // 0x90
-    TINT m_iUnk9C;                 // 0x9C: the weapon
+    TINT m_iWeapon;                 // 0x9C: the weapon
     TINT m_iUnkA0;                 // 0xA0
-    AWeaponUpgradeList *m_pUnkA4;        // 0xA4: the list
+    AWeaponUpgradeList *m_pList;        // 0xA4: the list
     TString8 m_strUnkA8;           // 0xA8
     TINT m_iUnkB4;                 // 0xB4
     TINT m_iUnkB8;                 // 0xB8

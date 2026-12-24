@@ -56,8 +56,8 @@ TDEFINE_CLASS(APropBomb, APropPickupable, 0x10000, 16);
 
 APropBomb::APropBomb()
     : APropPickupable(s_fPickupScale0, 0, 1, s_fPickupScale1, s_fPickupScale2)
-    , m_iUnk250(-1)
-    , m_iUnk254(0)
+    , m_iBombIndex(-1)
+    , m_iBombState(0)
 {
     m_iUnk278 = 0;
     m_fUnk270 = 0.0f;
@@ -119,16 +119,16 @@ APropBomb::~APropBomb()
 void APropBomb::StartFuse(TINT a_iUnk)
 {
     m_iUnk278 = a_iUnk;
-    m_fUnk258 = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombPickupTime;
+    m_fFuseTime = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombPickupTime;
     if (a_iUnk == 1) {
-        m_iUnk254 = 2;
-        m_fUnk258 += 2.0f;
+        m_iBombState = 2;
+        m_fFuseTime += 2.0f;
     } else {
-        m_iUnk254 = 1;
+        m_iBombState = 1;
     }
     m_vUnk170 = TVector4::VEC_ZERO;
     m_iUnk204 = 0;
-    m_iUnk198 = 1;
+    m_iPickupState = 1;
     SetInHash(TTRUE);
     SetHalfSize(m_vUnk280);
     m_pCollision->m_vHalfSize = m_vUnk280;
@@ -136,7 +136,7 @@ void APropBomb::StartFuse(TINT a_iUnk)
 
 void APropBomb::Deactivate()
 {
-    m_iUnk254 = 0;
+    m_iBombState = 0;
     SetVisible(0);
     m_pCollision->m_iFlags = 0;
     m_oRef260->SetVisible(0);
@@ -146,10 +146,10 @@ void APropBomb::Deactivate()
 
 void APropBomb::PickUp()
 {
-    if (m_iUnk254 == 2)
+    if (m_iBombState == 2)
         m_iUnk278 = 0;
-    m_iUnk254 = 4;
-    m_iUnk198 = 0;
+    m_iBombState = 4;
+    m_iPickupState = 0;
     m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
 }
 
@@ -159,20 +159,20 @@ void APropBomb::PickUp()
 // sound); 7 fades the scorch rings; 8 hands the bomb back to its manager.
 void APropBomb::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk254 != 0)
+    if (m_iBombState != 0)
         APropPickupable::Tick(a_fDeltaTime);
-    if (m_iUnk254 != 3)
-        m_fUnk258 -= a_fDeltaTime;
+    if (m_iBombState != 3)
+        m_fFuseTime -= a_fDeltaTime;
 
-    switch (m_iUnk254) {
+    switch (m_iBombState) {
     case 1: {
-        if (m_fUnk258 > 7.8f) {
+        if (m_fFuseTime > 7.8f) {
             TFLOAT fScale = 1.0f;
             TFLOAT fAnim = 1.0f;
-            if (m_fUnk258 < 8.0f) {
-                fScale = (8.0f - m_fUnk258) * 5.000005f;
-                if (m_fUnk258 > 7.9f)
-                    fAnim = (8.0f - m_fUnk258) * 10.00001f;
+            if (m_fFuseTime < 8.0f) {
+                fScale = (8.0f - m_fFuseTime) * 5.000005f;
+                if (m_fFuseTime > 7.9f)
+                    fAnim = (8.0f - m_fFuseTime) * 10.00001f;
             }
             m_fUnk270 = fScale * 0.75f + 0.25f;
             if (m_fUnk270 > 0.0f) {
@@ -192,20 +192,20 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
             m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
-            m_iUnk254 = 4;
-            m_iUnk198 = 0;
+            m_iBombState = 4;
+            m_iPickupState = 0;
             m_fUnk270 = 1.0f;
         }
         break;
     }
     case 2: {
-        if (m_fUnk258 > 7.8f) {
+        if (m_fFuseTime > 7.8f) {
             TFLOAT fScale = 1.0f;
             TFLOAT fAnim = 1.0f;
-            if (m_fUnk258 < 10.0f) {
-                fScale = (10.0f - m_fUnk258) * 0.4545455f;
-                if (m_fUnk258 > 8.9f)
-                    fAnim = (10.0f - m_fUnk258) * 0.9090906f;
+            if (m_fFuseTime < 10.0f) {
+                fScale = (10.0f - m_fFuseTime) * 0.4545455f;
+                if (m_fFuseTime > 8.9f)
+                    fAnim = (10.0f - m_fFuseTime) * 0.9090906f;
             }
             m_fUnk270 = (fScale * 0.75f + 0.25f) * 1.8f;
             if (m_fUnk270 > 0.0f) {
@@ -226,27 +226,27 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_oRef260->m_vScale = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
             SetHalfSize(m_vUnk280 * 1.8f);
             m_pCollision->m_vHalfSize = m_vUnk280 * 1.8f;
-            m_iUnk254 = 3;
+            m_iBombState = 3;
             m_fUnk270 = 1.8f;
         }
         break;
     }
     case 4:
         HitEntitiesInFlight();
-        if (m_fUnk258 < 2.0f)
-            m_iUnk254 = 5;
+        if (m_fFuseTime < 2.0f)
+            m_iBombState = 5;
         break;
     case 5:
         HitEntitiesInFlight();
-        if (m_fUnk258 > 0.0f) {
+        if (m_fFuseTime > 0.0f) {
             TFLOAT fAnim = 1.0f;
             TFLOAT fScale;
-            if (m_fUnk258 > 1.0f) {
-                fAnim = 2.0f - m_fUnk258;
+            if (m_fFuseTime > 1.0f) {
+                fAnim = 2.0f - m_fFuseTime;
                 fScale = fAnim * 0.39999998f + 0.5f;
             } else {
                 TFLOAT fPulse = 0.9f;
-                fScale = (Unk7F312518(m_fUnk258 * 4.0f * lbl_801984D0) * 0.1f + fPulse) * fPulse;
+                fScale = (Unk7F312518(m_fFuseTime * 4.0f * lbl_801984D0) * 0.1f + fPulse) * fPulse;
             }
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
@@ -258,7 +258,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 m_oRef264->SetVisible(0);
             }
         } else {
-            m_iUnk254 = 6;
+            m_iBombState = 6;
         }
         break;
     case 6: {
@@ -306,8 +306,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         m_pCollision->m_iFlags = 0;
         m_oRef264->SetVisible(0);
         m_oRef260->SetVisible(0);
-        m_iUnk198 = 0;
-        m_iUnk254 = 7;
+        m_iPickupState = 0;
+        m_iBombState = 7;
         HitEntitiesInBlast();
         if (APlayerManager::IsSingletonCreated() == TTRUE) {
             APlayerManager *pManager = APlayerManager::ms_pSingleton;
@@ -333,9 +333,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             fEnd2 *= 2.0f;
             fStart2 *= 2.0f;
         }
-        if (m_fUnk258 > fStart) {
-            TFLOAT fTime = m_fUnk258 - fStart;
-            if (m_fUnk258 < fEnd)
+        if (m_fFuseTime > fStart) {
+            TFLOAT fTime = m_fFuseTime - fStart;
+            if (m_fFuseTime < fEnd)
                 m_aRefs268[0]->SetOpacity(fTime / (fEnd - fStart) * m_fUnk274);
             else
                 m_aRefs268[0]->SetOpacity(1.0f);
@@ -344,8 +344,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
             m_aRefs268[0]->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
-            if (m_iUnk278 != 0 && m_fUnk258 < fStart2) {
-                if (m_fUnk258 < fEnd2)
+            if (m_iUnk278 != 0 && m_fFuseTime < fStart2) {
+                if (m_fFuseTime < fEnd2)
                     m_aRefs268[1]->SetOpacity(fTime / (fEnd2 - fStart) * m_fUnk274);
                 else
                     m_aRefs268[1]->SetOpacity(1.0f);
@@ -358,7 +358,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_aRefs268[0]->SetVisible(0);
             m_aRefs268[1]->SetVisible(0);
-            m_iUnk254 = 8;
+            m_iBombState = 8;
         }
         break;
     }
@@ -384,8 +384,8 @@ void APropBomb::HitEntitiesInFlight()
             if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->GetState() == 0x77)
                 pEntity->OnTouched(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
             else if (((ANTCharEntity *)pEntity)->m_iPossessed == 0) {
-                m_fUnk258 = 0.0f;
-                m_iUnk254 = 6;
+                m_fFuseTime = 0.0f;
+                m_iBombState = 6;
             }
         }
     }
@@ -491,7 +491,7 @@ void APropBomb::HitEntitiesInBlast()
             if (pEntity->IsVisible() == 1) {
                 if (rObject.IsA(&AEnemy::ms_oClass) == TTRUE || rObject.IsA(&APropInteractable::ms_oClass) == TTRUE)
                     pEntity->HandleMessage(static_cast<TObject *>(this), iUnk, &m_vTranslation);
-                else if (rObject.IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pUnk194) {
+                else if (rObject.IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pThrower) {
                     pEntity->HandleMessage(static_cast<TObject *>(this), 0x6D, &m_vTranslation);
                     ((APlayerEntity *)pEntity)->ClearCarried();
                 } else
@@ -520,13 +520,13 @@ TBOOL APropBomb::IsExplodedBy(ANTWorldEntity *a_pEntity) const
 
 void APropBomb::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ANTWorldEntity *pOther = m_pUnk208;
+    ANTWorldEntity *pOther = m_pHitEntity;
     if (pOther && !pOther->IsA(&APlankton::ms_oClass)) {
         if (!IsExplodedBy(pOther) || IsExploding() == TTRUE)
             return;
         if (a_iUnk == 0x6E) {
-            m_iUnk254 = 6;
-            m_fUnk258 = 0.0f;
+            m_iBombState = 6;
+            m_fFuseTime = 0.0f;
         }
     }
     APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
@@ -534,7 +534,7 @@ void APropBomb::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 TBOOL APropBomb::CanBePickedUpBy(ANTWorldEntity *)
 {
-    switch (m_iUnk254) {
+    switch (m_iBombState) {
     case 1:
     case 4:
     case 5:
@@ -546,7 +546,7 @@ TBOOL APropBomb::CanBePickedUpBy(ANTWorldEntity *)
 
 TBOOL APropBomb::IsExploding() const
 {
-    switch (m_iUnk254) {
+    switch (m_iBombState) {
     case 6:
     case 7:
     case 8:
@@ -557,8 +557,8 @@ TBOOL APropBomb::IsExploding() const
 
 void APropBomb::Hide()
 {
-    m_fUnk258 = 1.0f;
-    m_iUnk254 = 4;
+    m_fFuseTime = 1.0f;
+    m_iBombState = 4;
     SetVisible(0);
     m_oRef260->SetVisible(0);
     m_oRef264->SetVisible(0);
@@ -568,8 +568,8 @@ void APropBomb::Hide()
 
 void APropBomb::StartExplosion()
 {
-    m_fUnk258 = 0.0f;
-    m_iUnk254 = 6;
+    m_fFuseTime = 0.0f;
+    m_iBombState = 6;
     m_pCollision->m_iFlags = 0;
 }
 

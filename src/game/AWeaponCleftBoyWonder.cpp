@@ -53,7 +53,7 @@ static TPString8Static s_strCombo3O = "attack_combo3_o";
 AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     : m_bOut(0), m_pChin(TNULL), m_pShot(TNULL)
 {
-    m_pUnk18 = AGameplayData::ms_pSingleton->m_pUnk20;
+    m_pPlayerData = AGameplayData::ms_pSingleton->m_pUnk20;
     m_pChin = CreateModel(&lbl_80197284);
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();

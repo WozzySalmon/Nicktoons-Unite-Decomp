@@ -54,7 +54,7 @@ TBOOL AWeaponUpgradeInfoState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AWeaponUpgradeInfoState::SetWeapon(TINT a_iIndex, const TCHAR *a_szName)
 {
-    m_iUnk2C4 = a_iIndex;
+    m_iUpgrade = a_iIndex;
     m_strUnk2C8 = a_szName;
 }
 
@@ -67,16 +67,16 @@ void AWeaponUpgradeInfoState::OnInsertion()
     pRoot->GetDimensions(fWidth, fHeight);
 
     m_pUnk5C = new T2GUITextBox();
-    TINT iIndex = m_iUnk2C4;
+    TINT iIndex = m_iUpgrade;
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     TINT iId, iName;
     if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iIndex), iIndex) == 1) {
-        iId = ms_aUpgradeText[m_iUnk2C4].m_iId2;
-        iName = ms_aUpgradeText[m_iUnk2C4].m_iName2;
+        iId = ms_aUpgradeText[m_iUpgrade].m_iId2;
+        iName = ms_aUpgradeText[m_iUpgrade].m_iName2;
     } else {
-        iId = ms_aUpgradeText[m_iUnk2C4].m_iId1;
-        iName = ms_aUpgradeText[m_iUnk2C4].m_iName1;
+        iId = ms_aUpgradeText[m_iUpgrade].m_iId1;
+        iName = ms_aUpgradeText[m_iUpgrade].m_iName1;
     }
     T2Locale *pLocale = T2Locale::ms_pSingleton;
     const TWCHAR *pText1 = pLocale->GetString(iId);

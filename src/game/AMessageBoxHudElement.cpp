@@ -210,7 +210,7 @@ void AMessageBoxHudElement::CreateBack(AMessageBoxBack *a_pBack)
     if (a_pBack->m_pElement == TNULL) {
         a_pBack->m_pElement = new T2GUIPolygon();
         a_pBack->m_pElement->CreateBuffers(4);
-        a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->GetMaterial();
+        a_pBack->m_pElement->m_pMaterial = a_pBack->m_pSection->GetMaterial();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetWidth();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetHeight();
         AttachBack(*a_pBack);
@@ -280,7 +280,7 @@ void AMessageBoxHudElement::LayOutFrame()
     pUVs[5] = pSection->m_fUnk38;
     pUVs[6] = pSection->m_fUnk2C;
     pUVs[7] = pSection->m_fUnk30;
-    m_oFrame.m_oBack.m_pElement->m_iUnk5C = 0;
+    m_oFrame.m_oBack.m_pElement->m_iSizeValid = 0;
 
     m_oFrame.m_oCorner0.m_vOffset = vTopLeft;
     m_oFrame.m_oCorner0.m_fAngle = -lbl_801984CC;

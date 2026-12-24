@@ -39,9 +39,9 @@ public:
     const TCHAR *UnkStripped5() TSTRIPPED;
     TINT UnkStripped6() TSTRIPPED;
 
-    ANTWorldEntity *m_pUnkE0; // 0xE0: the previous target
-    TFLOAT m_fUnkE4;          // 0xE4: the distance along the escort path
-    TFLOAT m_fUnkE8;          // 0xE8: the countdown
+    ANTWorldEntity *m_pPreviousTarget; // 0xE0: the previous target
+    TFLOAT m_fPathDistance;          // 0xE4: the distance along the escort path
+    TFLOAT m_fCountdown;          // 0xE8: the countdown
     TINT m_iUnkEC;            // 0xEC
     TINT m_iUnkF0;            // 0xF0
     TINT m_iUnkF4;            // 0xF4

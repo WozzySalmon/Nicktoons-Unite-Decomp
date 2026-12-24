@@ -34,7 +34,7 @@ public:
     } m_oLink;
     void *m_pOwner;        // 0xC: the entity the marker follows
     AParticle *m_pParticle; // 0x10: the marker's particle, while there is one
-    TFLOAT m_fUnk14;       // 0x14: the particle's size
+    TFLOAT m_fSize;       // 0x14: the particle's size
     TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20
 };
 
@@ -95,7 +95,7 @@ public:
     TFLOAT m_fUnk18;        // 0x18
     AKeyframedValue m_oUnk1C;  // 0x1C
     AKeyframedValue m_oUnk60;  // 0x60
-    TFLOAT m_fUnkA4;        // 0xA4: the scale Start is given
+    TFLOAT m_fStartScale;        // 0xA4: the scale Start is given
 };
 
 // The object lbl_80195D48 points to (constructor fn_7F1D9754): six glows, then

@@ -22,7 +22,7 @@ public:
     virtual void Lower(); // slot 82
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
 
-    AShieldGhostEffect m_aUnk180[3]; // 0x180, 0x188, 0x190 (8 bytes each)
+    AShieldGhostEffect m_aGhostEffects[3]; // 0x180, 0x188, 0x190 (8 bytes each)
     TUINT8 m_aUnk198[8];         // 0x198..0x19F
 
     // Stand-in for the empty string the original's .rodata keeps just after

@@ -103,7 +103,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         TFLOAT fScaled = pObj100->m_fValue;
         TMath::Clip(fScaled, lbl_80198460, 1.0f);
         fScaled *= m_fUnk190;
-        m_oUnkD0.m_vUnk10.Set(fScaled, fScaled, fScaled, 1.0f);
+        m_oUnkD0.m_vScale.Set(fScaled, fScaled, fScaled, 1.0f);
     }
     ANTWorldEntity::Tick(a_fTime);
 }

@@ -21,7 +21,7 @@ TDEFINE_CLASS(APropPrism, AWorldPropStatic, 0x10000, 16);
 
 APropPrism::APropPrism()
     : m_fUnk140(0.0f), m_fUnk144(0.0f), m_oUnk148(0.0f, -1.5f),
-      m_oUnk15C(0.6f, 0.6f), m_iUnk170(0), m_iUnk174(-1)
+      m_oUnk15C(0.6f, 0.6f), m_iUnk170(0), m_iSound(-1)
 {
     // The original clears the eleven model references once more after the
     // two controllers have been constructed.
@@ -210,11 +210,11 @@ TINT APropPrism::IsVisible()
 void APropPrism::SetHumSound(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        if (m_iUnk174 == -1)
-            m_iUnk174 = ASoundManager::ms_pSingleton->PlayCue3D(0x273, m_vTranslation.AsVector3(), -1.0f);
-    } else if (m_iUnk174 != -1) {
-        ASoundManager::ms_pSingleton->StopCue(m_iUnk174);
-        m_iUnk174 = -1;
+        if (m_iSound == -1)
+            m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(0x273, m_vTranslation.AsVector3(), -1.0f);
+    } else if (m_iSound != -1) {
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
+        m_iSound = -1;
     }
 }
 

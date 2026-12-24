@@ -41,34 +41,34 @@ static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
 TDEFINE_CLASS(AProjectilePopperMine, AProjectile, 0x10000, 16);
 
 AProjectilePopperMine::AProjectilePopperMine()
-    : AProjectile(0xF), m_fUnk60(0.0f), m_iUnk5C(0),
+    : AProjectile(0xF), m_fMineTime(0.0f), m_iMineState(0),
       m_oUnk6C(this, 0xFD8D4BFF, 3.0f)
 {
-    m_pUnk7C = 0;
+    m_pMineOwner = 0;
 }
 
 AProjectilePopperMine::~AProjectilePopperMine()
 {
-    if (m_pUnk4C) {
-        AModelInstance *pModel = m_pUnk4C.Get();
-        m_pUnk4C = TNULL;
+    if (m_pBody) {
+        AModelInstance *pModel = m_pBody.Get();
+        m_pBody = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk50) {
-        AModelInstance *pModel = m_pUnk50.Get();
-        m_pUnk50 = TNULL;
+    if (m_pPulse) {
+        AModelInstance *pModel = m_pPulse.Get();
+        m_pPulse = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk54) {
-        AModelInstance *pModel = m_pUnk54.Get();
-        m_pUnk54 = TNULL;
+    if (m_pGlow) {
+        AModelInstance *pModel = m_pGlow.Get();
+        m_pGlow = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
 void AProjectilePopperMine::OnLifeTimeEnd()
 {
-    if (m_iUnk5C == 3) {
+    if (m_iMineState == 3) {
         HitCharactersNearby();
         return;
     }
@@ -77,7 +77,7 @@ void AProjectilePopperMine::OnLifeTimeEnd()
 
 TFLOAT AProjectilePopperMine::GetShadowHeight()
 {
-    return m_fUnk68;
+    return m_fGlowSize;
 }
 
 void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
@@ -85,12 +85,12 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    if (m_iUnk5C != 4)
+    if (m_iMineState != 4)
         CheckTargetsNear();
     if (m_iUnk30 == 0)
         return;
 
-    switch (m_iUnk5C) {
+    switch (m_iMineState) {
     case 0:
         break;
     case 1: {
@@ -104,19 +104,19 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
-        if (m_pUnk4C) {
+        if (m_pBody) {
             TMatrix44 oMatrix;
-            m_pUnk4C->GetMatrix(oMatrix);
+            m_pBody->GetMatrix(oMatrix);
             oMatrix.SetTranslation(m_vUnk10);
             oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
             oMatrix.RotateX2(DegToRad(-90.0f));
-            m_pUnk4C->SetMatrix(oMatrix);
+            m_pBody->SetMatrix(oMatrix);
         }
-        if (m_pUnk54)
-            m_pUnk54->SetPosition(m_vUnk10);
+        if (m_pGlow)
+            m_pGlow->SetPosition(m_vUnk10);
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10) + 0.1f;
-        TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed ? 0xC1 : -0x93;
+        TINT iMask = static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed ? 0xC1 : -0x93;
 
         ACollisionHitList oHits;
 
@@ -125,7 +125,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         TINT iOut;
         ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
             vStart, vBox, vDirection, &fDistance, &vNormal, 0.0f, &iOut,
-            m_pUnk7C->m_pCollision, TNULL, 0, iMask, 0x27);
+            m_pMineOwner->m_pCollision, TNULL, 0, iMask, 0x27);
         if (pHit) {
             TFLOAT fHeight = m_vUnk20.y + 0.25f;
             if (pHit->m_pOwner->IsA(&AShield::ms_oClass) &&
@@ -134,7 +134,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vHit;
                 TVector4 vHitNormal;
-                if (ACollisionManager2::ms_pSingleton->CollideRayUp(fHeight, m_pUnk7C->m_pCollision, &vStart, &vHit,
+                if (ACollisionManager2::ms_pSingleton->CollideRayUp(fHeight, m_pMineOwner->m_pCollision, &vStart, &vHit,
                                                              &vHitNormal)) {
                     TMatrix44 oMatrix = TMatrix44::IDENTITY;
                     if (TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) < 0.9f) {
@@ -147,16 +147,16 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                     m_vUnk10 = vHit;
                     vHit.y += -0.09f;
                     oMatrix.SetTranslation(vHit);
-                    if (m_pUnk4C)
-                        m_pUnk4C->SetMatrix(oMatrix);
-                    if (m_pUnk54)
-                        m_pUnk54->SetPosition(vHit);
-                    if (m_pUnk50)
-                        m_pUnk50->SetMatrix(oMatrix);
+                    if (m_pBody)
+                        m_pBody->SetMatrix(oMatrix);
+                    if (m_pGlow)
+                        m_pGlow->SetPosition(vHit);
+                    if (m_pPulse)
+                        m_pPulse->SetMatrix(oMatrix);
                     m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
                     ResetLifeTime();
-                    m_fUnk60 = 0.0f;
-                    m_iUnk5C = 2;
+                    m_fMineTime = 0.0f;
+                    m_iMineState = 2;
                 } else {
                     TFLOAT fDot = 2.0f * TVector4::DotProduct3(m_vUnk20, vNormal);
                     TVector4 vReflect(vNormal);
@@ -172,58 +172,58 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
     }
     case 2: {
         ResetLifeTime();
-        m_fUnk60 += a_fDeltaTime;
+        m_fMineTime += a_fDeltaTime;
         TFLOAT fScale = 1.0f;
-        if (m_fUnk60 <= 0.1f) {
-            TFLOAT fT = m_fUnk60 / 0.1f;
+        if (m_fMineTime <= 0.1f) {
+            TFLOAT fT = m_fMineTime / 0.1f;
             fScale = fT * 0.75f + 0.5f;
-        } else if (m_fUnk60 <= 0.2f) {
-            TFLOAT fT = (m_fUnk60 - 0.1f) / 0.1f;
+        } else if (m_fMineTime <= 0.2f) {
+            TFLOAT fT = (m_fMineTime - 0.1f) / 0.1f;
             fScale = fT * -0.25f + 1.25f;
-            SetModelUnk20(m_pUnk4C, fScale);
+            SetModelUnk20(m_pBody, fScale);
         } else {
-            if (m_pUnk54) {
-                m_pUnk54->SetOpacity(0.0f);
-                m_pUnk54->SetVisible(1);
+            if (m_pGlow) {
+                m_pGlow->SetOpacity(0.0f);
+                m_pGlow->SetVisible(1);
             }
-            if (m_pUnk50) {
-                SetModelUnk20(m_pUnk50, 0.01f);
-                m_pUnk50->SetOpacity(1.0f);
-                m_pUnk50->SetVisible(1);
+            if (m_pPulse) {
+                SetModelUnk20(m_pPulse, 0.01f);
+                m_pPulse->SetOpacity(1.0f);
+                m_pPulse->SetVisible(1);
             }
-            m_iUnk5C = 3;
-            m_fUnk60 = 0.0f;
-            m_fUnk64 = 0.0f;
+            m_iMineState = 3;
+            m_fMineTime = 0.0f;
+            m_fPulseTime = 0.0f;
         }
-        if (m_pUnk4C)
-            SetModelUnk20(m_pUnk4C, fScale);
+        if (m_pBody)
+            SetModelUnk20(m_pBody, fScale);
         break;
     }
     case 3: {
         ResetLifeTime();
-        m_fUnk60 += a_fDeltaTime;
-        m_fUnk64 += a_fDeltaTime;
-        if (m_pUnk50) {
-            if (m_fUnk64 > 1.0f) {
-                m_fUnk64 = 0.0f;
-                SetModelUnk20(m_pUnk50, 0.01f);
-                m_pUnk50->SetOpacity(1.0f);
-                m_pUnk50->SetVisible(1);
+        m_fMineTime += a_fDeltaTime;
+        m_fPulseTime += a_fDeltaTime;
+        if (m_pPulse) {
+            if (m_fPulseTime > 1.0f) {
+                m_fPulseTime = 0.0f;
+                SetModelUnk20(m_pPulse, 0.01f);
+                m_pPulse->SetOpacity(1.0f);
+                m_pPulse->SetVisible(1);
             } else {
-                TFLOAT fSize = m_fUnk64 * 3.0f;
-                SetModelUnk20(m_pUnk50, fSize);
-                TFLOAT fAlpha = 1.0f - m_fUnk64;
+                TFLOAT fSize = m_fPulseTime * 3.0f;
+                SetModelUnk20(m_pPulse, fSize);
+                TFLOAT fAlpha = 1.0f - m_fPulseTime;
                 if (fAlpha <= 0.0f)
-                    m_pUnk50->SetVisible(0);
+                    m_pPulse->SetVisible(0);
                 else
-                    m_pUnk50->SetOpacity(fAlpha);
+                    m_pPulse->SetOpacity(fAlpha);
             }
         }
         TFLOAT fLimit = TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk4;
-        if (m_fUnk60 >= fLimit) {
+        if (m_fMineTime >= fLimit) {
             StartFalling();
         } else {
-            TFLOAT fLeft = fLimit - m_fUnk60;
+            TFLOAT fLeft = fLimit - m_fMineTime;
             if (fLeft <= 3.0f) {
                 TFLOAT fElapsed = 3.0f - fLeft;
                 TFLOAT fRatio = fElapsed * 0.33333334f;
@@ -232,27 +232,27 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                 fSin = (fSin + 1.0f) * 0.5f;
                 TFLOAT fMin = fRatio * 0.3f + 0.2f;
                 TFLOAT fMax = fRatio * 0.39999998f + 0.6f;
-                if (m_pUnk54) {
-                    m_pUnk54->SetOpacity(fSin * (fMax - fMin) + fMin);
+                if (m_pGlow) {
+                    m_pGlow->SetOpacity(fSin * (fMax - fMin) + fMin);
                     TFLOAT fGlow = fSin * 0.5f + 1.0f;
-                    SetModelUnk20(m_pUnk54, fGlow);
+                    SetModelUnk20(m_pGlow, fGlow);
                 }
-                m_fUnk68 = fSin * 0.5f + 1.0f;
+                m_fGlowSize = fSin * 0.5f + 1.0f;
             }
         }
         break;
     }
     case 4:
-        m_fUnk60 += a_fDeltaTime;
-        if (m_fUnk60 >= 0.3f) {
+        m_fMineTime += a_fDeltaTime;
+        if (m_fMineTime >= 0.3f) {
             HitCharactersNearby();
         } else {
             AProjectile::Update(a_fDeltaTime);
             m_vUnk20.y -= a_fDeltaTime * -30.0f;
-            if (m_pUnk54)
-                m_pUnk54->SetPosition(m_vUnk10);
-            if (m_pUnk4C)
-                m_pUnk4C->SetPosition(m_vUnk10);
+            if (m_pGlow)
+                m_pGlow->SetPosition(m_vUnk10);
+            if (m_pBody)
+                m_pBody->SetPosition(m_vUnk10);
         }
         break;
     }
@@ -261,15 +261,15 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
 
 void AProjectilePopperMine::UpdateBillboards()
 {
-    if (m_iUnk5C == 3 && m_pUnk54)
-        m_pUnk54->UpdateBillboard();
+    if (m_iMineState == 3 && m_pGlow)
+        m_pGlow->UpdateBillboard();
 }
 
 void AProjectilePopperMine::Finish()
 {
     AProjectileShadow *pEmitter = &m_oUnk6C;
     TBOOL bUnk = TTRUE;
-    if (pEmitter->m_pUnk8 == 0)
+    if (pEmitter->m_pParticle == 0)
         bUnk = TFALSE;
     if (bUnk)
         pEmitter->Stop();
@@ -282,23 +282,23 @@ void AProjectilePopperMine::Finish()
         TString8("fx_ddaytrooperexplosionadd"), -1,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.35f);
 
-    if (m_pUnk4C) {
-        AModelInstance *pModel = m_pUnk4C.Get();
-        m_pUnk4C = TNULL;
+    if (m_pBody) {
+        AModelInstance *pModel = m_pBody.Get();
+        m_pBody = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk50) {
-        AModelInstance *pModel = m_pUnk50.Get();
-        m_pUnk50 = TNULL;
+    if (m_pPulse) {
+        AModelInstance *pModel = m_pPulse.Get();
+        m_pPulse = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk54) {
-        AModelInstance *pModel = m_pUnk54.Get();
-        m_pUnk54 = TNULL;
+    if (m_pGlow) {
+        AModelInstance *pModel = m_pGlow.Get();
+        m_pGlow = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 
-    m_iUnk5C = 0;
+    m_iMineState = 0;
     AProjectile::Finish();
 }
 
@@ -309,28 +309,28 @@ void AProjectilePopperMine::CheckTargetsNear()
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, fRange, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (apFound[i].m_pEntity != m_pUnk7C &&
+        if (apFound[i].m_pEntity != m_pMineOwner &&
             apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
             TObject &rObject = *pChar;
             // The two cases have their own copies of the same body (jump2
             // merges them); the extra uses decide the register order of
             // this, rObject, apFound and the loop's offset.
-            if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed == 0 &&
+            if (static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed == 0 &&
                 ((pChar->IsHostile() && pChar->m_iPossessed != 0) ||
                  rObject.IsA(&APlayerEntity::ms_oClass))) {
                 if (!apFound[i].m_pEntity->IsDead()) {
-                    if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
+                    if ((TUINT32)(m_iMineState - 2) <= 1U) {
                         StartFalling();
                         return;
                     }
                     HitCharactersNearby();
                     return;
                 }
-            } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed != 0 && pChar->IsHostile() &&
+            } else if (static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed != 0 && pChar->IsHostile() &&
                        pChar->m_iPossessed == 0) {
                 if (!apFound[i].m_pEntity->IsDead()) {
-                    if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
+                    if ((TUINT32)(m_iMineState - 2) <= 1U) {
                         StartFalling();
                         return;
                     }
@@ -344,7 +344,7 @@ void AProjectilePopperMine::CheckTargetsNear()
 
 void AProjectilePopperMine::HitCharactersNearby()
 {
-    TINT iType = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed ? 0x33 : 0x4F;
+    TINT iType = static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed ? 0x33 : 0x4F;
     TVector4 v(m_vUnk10);
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10,
@@ -354,12 +354,12 @@ void AProjectilePopperMine::HitCharactersNearby()
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *p = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
             if (!p->IsDead() && !p->GetPhasedOut())
-                p->HandleMessage(m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &v);
+                p->HandleMessage(m_pMineOwner ? static_cast<TObject *>(m_pMineOwner) : TNULL, iType, &v);
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             const TVector4 &rPosition = m_vUnk10;
             TVector4 vPosition(rPosition);
             apFound[i].m_pEntity->HandleMessage(
-                m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &vPosition);
+                m_pMineOwner ? static_cast<TObject *>(m_pMineOwner) : TNULL, iType, &vPosition);
         }
     }
     Finish();
@@ -367,11 +367,11 @@ void AProjectilePopperMine::HitCharactersNearby()
 
 void AProjectilePopperMine::StartFalling()
 {
-    if (m_pUnk50)
-        m_pUnk50->SetVisible(0);
-    m_fUnk60 = 0.0f;
+    if (m_pPulse)
+        m_pPulse->SetVisible(0);
+    m_fMineTime = 0.0f;
     m_oUnk6C.Stop();
-    m_iUnk5C = 4;
+    m_iMineState = 4;
 
     TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
     m_vUnk20 = vVelocity;
@@ -381,24 +381,24 @@ void AProjectilePopperMine::StartFalling()
 
 void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    if (!m_pUnk4C) {
-        m_pUnk4C = lbl_801958A0->CreateInstance(TString8("planktonpoppermine"));
-        SetModelUnk20(m_pUnk4C, 0.5f);
-        m_pUnk4C->SetVisible(1);
+    if (!m_pBody) {
+        m_pBody = lbl_801958A0->CreateInstance(TString8("planktonpoppermine"));
+        SetModelUnk20(m_pBody, 0.5f);
+        m_pBody->SetVisible(1);
     }
-    if (!m_pUnk50) {
-        m_pUnk50 = lbl_801958A0->CreateInstance(TString8("planktonpopperminepulse"));
-        m_pUnk50->SetBlendModeAlpha();
-        m_pUnk50->SetVisible(0);
+    if (!m_pPulse) {
+        m_pPulse = lbl_801958A0->CreateInstance(TString8("planktonpopperminepulse"));
+        m_pPulse->SetBlendModeAlpha();
+        m_pPulse->SetVisible(0);
     }
-    if (!m_pUnk54) {
-        m_pUnk54 = lbl_801958A0->CreateInstance(TString8("planktonpoppermineglow"));
-        m_pUnk54->SetBlendModeAlpha();
-        m_pUnk54->m_iFlags |= 0x10;
-        m_pUnk54->SetVisible(0);
+    if (!m_pGlow) {
+        m_pGlow = lbl_801958A0->CreateInstance(TString8("planktonpoppermineglow"));
+        m_pGlow->SetBlendModeAlpha();
+        m_pGlow->m_iFlags |= 0x10;
+        m_pGlow->SetVisible(0);
     }
 
-    m_fUnk40 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
+    m_fSpread = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
     m_fUnk44 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
     m_fUnk48 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
 
@@ -406,8 +406,8 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
-    m_iUnk5C = 1;
-    m_fUnk68 = 1.0f;
+    m_iMineState = 1;
+    m_fGlowSize = 1.0f;
     m_oUnk6C.Start();
 }
 
@@ -419,5 +419,5 @@ TFLOAT AProjectilePopperMine::UnkStripped1() { return -1.0f; }
 // Inline: written out after the static initialisation, as in the original.
 inline void AProjectilePopperMine::SetMineOwner(ANTWorldEntity *a_pOwner)
 {
-    m_pUnk7C = a_pOwner;
+    m_pMineOwner = a_pOwner;
 }

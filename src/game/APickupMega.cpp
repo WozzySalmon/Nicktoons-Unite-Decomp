@@ -55,7 +55,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
         TINT iBone;
         {
             TString8 sName(sLocator.m_pBuffer, 0);
-            iBone = pBones->m_pUnk2C->GetBone(sName);
+            iBone = pBones->m_pModelInstance->GetBone(sName);
         }
         m_aUnk248[i].CreateGlow(a_rStr3, pBones, iBone, lbl_80197FA8 * (TFLOAT)i * (1.0f / 7.0f));
     }

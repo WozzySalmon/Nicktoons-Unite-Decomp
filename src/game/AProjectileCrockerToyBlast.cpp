@@ -18,7 +18,7 @@ extern TINT lbl_80198068 __asm__("lbl_80198068");
 TDEFINE_CLASS(AProjectileCrockerToyBlast, AProjectile, 0x10000, 16);
 
 AProjectileCrockerToyBlast::AProjectileCrockerToyBlast()
-    : AProjectile(0x1C), m_iUnk40(0), m_pUnk44(TNULL), m_fUnkA4(0.01f), m_fUnkA8(0.75f)
+    : AProjectile(0x1C), m_iStage(0), m_pShooter(TNULL), m_fRadius(0.01f), m_fGlowTime(0.75f)
 {
 }
 
@@ -41,9 +41,9 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnkA0->SetVisible(0);
     m_pUnkA0->SetBlendModeAlpha();
     m_pUnkA0->SetMatrix(TMatrix44::IDENTITY);
-    m_fUnkA4 = 0.01f;
-    m_fUnkA8 = 0.75f;
-    SetModelUnk20(m_pUnkA0, m_fUnkA4);
+    m_fRadius = 0.01f;
+    m_fGlowTime = 0.75f;
+    SetModelUnk20(m_pUnkA0, m_fRadius);
     m_pUnkA0->SetOpacity(0.0f);
 
     {
@@ -86,13 +86,13 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnk9C->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk9C->m_iFlags |= 0x10;
 
-    m_iUnk40 = 1;
+    m_iStage = 1;
     m_apHit[0] = TNULL;
 }
 
 void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk40) {
+    switch (m_iStage) {
     case 0:
         break;
     case 1: {
@@ -105,7 +105,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iInstruction, TNULL, 0,
+            m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
             -0x93, lbl_80198068);
         if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
             m_pUnk90->SetVisible(0);
@@ -116,7 +116,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             TFLOAT fGroundDistance = 3.0f;
             ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
-                (void *)m_pUnk44->m_iInstruction, TNULL, 1, -0xB1, 0x27);
+                (void *)m_pShooter->m_iInstruction, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (pGroundHit != TNULL)
                 oPosition = m_vUnk10 + TVector4::VEC_POSY * fGroundDistance;
@@ -126,13 +126,13 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 
             m_pUnk98->SetPosition(oPosition);
             m_pUnk9C->SetPosition(oPosition);
-            SetModelUnk20(m_pUnk98, m_fUnkA4 * 0.55f);
-            SetModelUnk20(m_pUnk9C, m_fUnkA4 * 0.55f);
+            SetModelUnk20(m_pUnk98, m_fRadius * 0.55f);
+            SetModelUnk20(m_pUnk9C, m_fRadius * 0.55f);
             m_pUnk98->SetVisible(1);
             m_pUnk9C->SetVisible(1);
             m_pUnkA0->SetPosition(oPosition);
             m_pUnkA0->SetVisible(1);
-            m_iUnk40 = 2;
+            m_iStage = 2;
             return;
         }
         m_pUnk90->SetPosition(m_vUnk10);
@@ -143,11 +143,11 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
     case 2:
         UpdateBlast(a_fDeltaTime);
         HitCharactersInBlast();
-        SetModelUnk20(m_pUnk98, m_fUnkA4 * 0.55f);
-        SetModelUnk20(m_pUnk9C, m_fUnkA4 * 0.55f);
+        SetModelUnk20(m_pUnk98, m_fRadius * 0.55f);
+        SetModelUnk20(m_pUnk9C, m_fRadius * 0.55f);
         m_pUnk98->SetOpacity(m_pUnkA0->GetOpacity());
         m_pUnk9C->SetOpacity(m_pUnkA0->GetOpacity());
-        if (m_fUnkA8 == 0.0f)
+        if (m_fGlowTime == 0.0f)
             Finish();
         return;
     }
@@ -188,7 +188,7 @@ void AProjectileCrockerToyBlast::Finish()
         m_pUnk9C = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    m_iUnk40 = 0;
+    m_iStage = 0;
     AProjectile::Finish();
 }
 
@@ -206,12 +206,12 @@ void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 
 void AProjectileCrockerToyBlast::UpdateBlast(TFLOAT a_fDeltaTime)
 {
-    m_fUnkA4 += a_fDeltaTime * 8.0f;
-    SetModelUnk20(m_pUnkA0, m_fUnkA4);
-    m_fUnkA8 -= a_fDeltaTime;
-    if (m_fUnkA8 < 0.0f)
-        m_fUnkA8 = 0.0f;
-    TFLOAT fScale = m_fUnkA8 * (4.0f / 3.0f);
+    m_fRadius += a_fDeltaTime * 8.0f;
+    SetModelUnk20(m_pUnkA0, m_fRadius);
+    m_fGlowTime -= a_fDeltaTime;
+    if (m_fGlowTime < 0.0f)
+        m_fGlowTime = 0.0f;
+    TFLOAT fScale = m_fGlowTime * (4.0f / 3.0f);
     if (fScale > 0.5f)
         m_pUnkA0->SetOpacity(1.0f);
     else
@@ -223,7 +223,7 @@ void AProjectileCrockerToyBlast::HitCharactersInBlast()
     TUINT32 uiCount;
     TUINT32 i = 0;
     TUINT32 iNext;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, m_fUnkA4 * 0.5f, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, m_fRadius * 0.5f, &uiCount,
                                                                           TNULL, 0, 0x1F4, 0);
     for (; i < uiCount; i = iNext) {
         iNext = i + 1;

@@ -14,7 +14,7 @@ TDEFINE_CLASS(APropEndLevel, AWorldPropStatic, 0x10000, 16);
 
 APropEndLevel::APropEndLevel()
 {
-    m_iUnk110 = 1;
+    m_iShowGoddard = 1;
 }
 
 APropEndLevel::~APropEndLevel()
@@ -24,11 +24,11 @@ APropEndLevel::~APropEndLevel()
 void APropEndLevel::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x8E)
-        AWorldStateView::ms_pSingleton->FinishLevel(m_iUnk110);
+        AWorldStateView::ms_pSingleton->FinishLevel(m_iShowGoddard);
 }
 
 void APropEndLevel::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->GetIntAsBool(m_iUnk110, "ShowGoddard");
+    a_pProperties->GetIntAsBool(m_iShowGoddard, "ShowGoddard");
     AWorldPropStatic::ProcessParams(a_pProperties);
 }

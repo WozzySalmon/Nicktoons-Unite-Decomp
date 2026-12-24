@@ -25,13 +25,13 @@ public:
 
     void SetStage(TINT a_iState);
 
-    TRef<AModelInstance> m_aRefUnk40[2]; // 0x40: the two blower models
-    AParticleEmitter *m_pUnk48;        // 0x48: the particle effect
-    ANTWorldEntity *m_pUnk4C;         // 0x4C: the entity whose position it follows
-    TFLOAT m_afUnk50[3];              // 0x50: the stages' durations
-    TINT m_iUnk5C;                    // 0x5C: the stage, -1 when stopped
-    TFLOAT m_fUnk60;                  // 0x60: the stage's timer
-    TINT m_iUnk64;                    // 0x64: the sound effect, -1 when none
+    TRef<AModelInstance> m_apBlowers[2]; // 0x40: the two blower models
+    AParticleEmitter *m_pEffect;        // 0x48: the particle effect
+    ANTWorldEntity *m_pFollowed;         // 0x4C: the entity whose position it follows
+    TFLOAT m_afStageDurations[3];              // 0x50: the stages' durations
+    TINT m_iStage;                    // 0x5C: the stage, -1 when stopped
+    TFLOAT m_fStageTime;                  // 0x60: the stage's timer
+    TINT m_iSound;                    // 0x64: the sound effect, -1 when none
     TUINT8 m_aUnk68[8];               // 0x68..0x6F
 };
 

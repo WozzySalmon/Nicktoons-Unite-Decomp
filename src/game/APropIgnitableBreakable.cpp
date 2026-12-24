@@ -27,22 +27,22 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 
 APropIgnitableBreakable::APropIgnitableBreakable()
-    : m_fUnk2A0(0.0f), m_fUnk2A4(5.0f), m_iUnk2A8(0), m_iUnk2AC(0),
-      m_strUnk2B0(lbl_80196F90), m_strUnk2B4(lbl_80197230), m_fUnk2BC(0.3f), m_pUnk2C0(TNULL),
-      m_pUnk2C4(TNULL), m_iUnk2CC(-1), m_bUnk2D8(0), m_iSoundHandle(-1), m_iUnk2E0(1), m_iUnk2E4(0)
+    : m_fFireTime(0.0f), m_fIgniteTime(5.0f), m_iIgnited(0), m_iIgniteType(0),
+      m_strFireType(lbl_80196F90), m_strSmokeType(lbl_80197230), m_fSmokeOffset(0.3f), m_pFireEffect(TNULL),
+      m_pSmokeEffect(TNULL), m_iFlameBone(-1), m_bAnimationPlayed(0), m_iSoundHandle(-1), m_iTriggerOnce(1), m_iUnk2E4(0)
 {
     m_fUnk254 = m_vEntityHalfSize.y;
     m_fUnk250 = m_vEntityHalfSize.x;
-    m_fUnk184 = 0.0f;
+    m_fObjectWeight = 0.0f;
     m_iUnk204 = 1;
     m_vUnk170 = TVector4::VEC_ZERO;
 }
 
 APropIgnitableBreakable::~APropIgnitableBreakable()
 {
-    AModelInstance *pModel = m_pUnk2C8.Get();
+    AModelInstance *pModel = m_pGlowModel.Get();
     if (pModel) {
-        m_pUnk2C8 = (AModelInstance *)TNULL;
+        m_pGlowModel = (AModelInstance *)TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
     SetFireSound(0);
@@ -54,29 +54,29 @@ void APropIgnitableBreakable::Tick(TFLOAT a_fDeltaTime)
     TINT iNear = fDistSq <= 400.0f;
     if (iNear == 0) {
         SetFireSound(0);
-    } else if (m_iUnk2A8 == 1) {
+    } else if (m_iIgnited == 1) {
         SetFireSound(1);
     }
     UpdateFirePosition();
-    switch (m_iUnk2A8) {
+    switch (m_iIgnited) {
     case 1: {
-        TINT iType = m_iUnk2AC;
+        TINT iType = m_iIgniteType;
         if (iType != 0) {
         if (iType >= 0) {
         if (iType <= 2) {
-            TINT iExpired = m_fUnk2A0 <= 0.0f;
+            TINT iExpired = m_fFireTime <= 0.0f;
             if (iExpired == 0) {
-                m_fUnk2A0 -= a_fDeltaTime;
+                m_fFireTime -= a_fDeltaTime;
             } else {
-                m_fUnk2A0 = 0.0f;
+                m_fFireTime = 0.0f;
                 if (iType != 1) {
                     if (iType == 2) {
                         Break();
-                        m_iUnk2A8 = 0;
+                        m_iIgnited = 0;
                         Extinguish();
                     }
                 } else {
-                    m_iUnk2A8 = 0;
+                    m_iIgnited = 0;
                     Extinguish();
                 }
             }
@@ -93,32 +93,32 @@ void APropIgnitableBreakable::Tick(TFLOAT a_fDeltaTime)
 
 void APropIgnitableBreakable::PreRenderUpdate()
 {
-    if (m_pUnk2C8)
-        m_pUnk2C8->UpdateBillboard();
+    if (m_pGlowModel)
+        m_pGlowModel->UpdateBillboard();
 }
 
 void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 oIgniteType;
     a_pProperties->GetString(oIgniteType, "IgniteType");
-    m_iUnk2AC = GetIgniteType(oIgniteType.GetString());
+    m_iIgniteType = GetIgniteType(oIgniteType.GetString());
 
     const char *szState;
     a_pProperties->GetString(szState, "IgniteState");
-    m_iUnk2A8 = GetIgniteState(szState);
-    a_pProperties->GetFloat(m_fUnk2A4, "IgniteTime");
-    a_pProperties->GetIntAsBool(m_iUnk2E0, "TriggerOnce");
+    m_iIgnited = GetIgniteState(szState);
+    a_pProperties->GetFloat(m_fIgniteTime, "IgniteTime");
+    a_pProperties->GetIntAsBool(m_iTriggerOnce, "TriggerOnce");
 
     // The fire type's default goes to the smoke type (0x2B4) in the
     // original too; the smoke type then overwrites it.
-    if (a_pProperties->GetString(m_strUnk2B0, "FireType") == 0)
-        m_strUnk2B4 = lbl_80196F90;
-    if (a_pProperties->GetString(m_strUnk2B4, "SmokeType") == 0)
-        m_strUnk2B4 = lbl_80197230;
-    if (a_pProperties->GetString(m_strUnk2B8, "SmokeOffType") == 0)
-        m_strUnk2B8 = m_strUnk2B4;
-    if (a_pProperties->GetFloat(m_fUnk2BC, "SmokeOffset") == 0)
-        m_fUnk2BC = 0.3f;
+    if (a_pProperties->GetString(m_strFireType, "FireType") == 0)
+        m_strSmokeType = lbl_80196F90;
+    if (a_pProperties->GetString(m_strSmokeType, "SmokeType") == 0)
+        m_strSmokeType = lbl_80197230;
+    if (a_pProperties->GetString(m_strSmokeOffType, "SmokeOffType") == 0)
+        m_strSmokeOffType = m_strSmokeType;
+    if (a_pProperties->GetFloat(m_fSmokeOffset, "SmokeOffset") == 0)
+        m_fSmokeOffset = 0.3f;
 
     TFLOAT fGlowSize;
     TFLOAT fGlowOffset;
@@ -129,20 +129,20 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oModelName;
     if (a_pProperties->GetString(oModelName, "GlowModel") == 1 && ((const TString8 *)oModelName)->Length() > 0) {
-        m_pUnk2C8 = lbl_801958A0->CreateInstance(*(const TString8 *)oModelName);
-        m_pUnk2C8->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk2C8->SetVisible(0);
-        m_pUnk2C8->SetBlendModeAlpha();
-        m_pUnk2C8->m_iFlags |= 0x10;
-        m_pUnk2C8->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, fGlowSize * 0.5f + fGlowOffset));
-        m_pUnk2C8->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
+        m_pGlowModel = lbl_801958A0->CreateInstance(*(const TString8 *)oModelName);
+        m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
+        m_pGlowModel->SetVisible(0);
+        m_pGlowModel->SetBlendModeAlpha();
+        m_pGlowModel->m_iFlags |= 0x10;
+        m_pGlowModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, fGlowSize * 0.5f + fGlowOffset));
+        m_pGlowModel->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
     }
     APropBreakable::ProcessParams(a_pProperties);
-    a_pProperties->GetString(m_strUnk2D0, "AnimationOnIgnite");
-    a_pProperties->GetString(m_strUnk2D4, "AnimationOnPutOut");
+    a_pProperties->GetString(m_strAnimationOnIgnite, "AnimationOnIgnite");
+    a_pProperties->GetString(m_strAnimationOnPutOut, "AnimationOnPutOut");
 
     TRef<AModelInstance> oRef(((TUnk7F021524 *)m_pAnimD0)->m_oRef3C);
-    m_iUnk2CC = oRef->FindBone(TString8("flame", 0));
+    m_iFlameBone = oRef->FindBone(TString8("flame", 0));
 }
 
 void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -150,18 +150,18 @@ void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 
     switch (a_iUnk) {
     case 6:
     case 7:
-        if (m_iUnk2A8 == 1)
+        if (m_iIgnited == 1)
             break;
-        if (m_iUnk2E0 != 0 && (m_iUnk2E0 != 1 || m_iUnk2E4 != 0))
+        if (m_iTriggerOnce != 0 && (m_iTriggerOnce != 1 || m_iUnk2E4 != 0))
             break;
         Ignite();
         m_iUnk2E4 = 1;
         break;
     case 0x22: {
-        TINT iState = m_iUnk2A8;
+        TINT iState = m_iIgnited;
         if (iState != 1)
             break;
-        if (m_iUnk2E0 != 0 && (m_iUnk2E0 != 1 || m_iUnk2E4 != 0))
+        if (m_iTriggerOnce != 0 && (m_iTriggerOnce != 1 || m_iUnk2E4 != 0))
             break;
         Extinguish();
         m_iUnk2E4 = iState;
@@ -181,11 +181,11 @@ void APropIgnitableBreakable::Ignite()
     StartFire();
     StopFlameEffect();
     StartFlameEffect(0);
-    m_iUnk2A8 = 1;
-    m_fUnk2A0 = m_fUnk2A4;
+    m_iIgnited = 1;
+    m_fFireTime = m_fIgniteTime;
     SetFireSound(1);
     TriggerIfTarget();
-    PlayStateAnimationNamed(&m_strUnk2D0);
+    PlayStateAnimationNamed(&m_strAnimationOnIgnite);
 }
 
 void APropIgnitableBreakable::Extinguish()
@@ -193,11 +193,11 @@ void APropIgnitableBreakable::Extinguish()
     StopFire();
     StopFlameEffect();
     StartFlameEffect(1);
-    m_iUnk2A8 = 0;
-    m_fUnk2A0 = 0.0f;
+    m_iIgnited = 0;
+    m_fFireTime = 0.0f;
     TriggerIfTarget();
     SetFireSound(0);
-    PlayStateAnimationNamed(&m_strUnk2D4);
+    PlayStateAnimationNamed(&m_strAnimationOnPutOut);
 }
 
 // The two lookup tables used by GetIgniteType and GetIgniteState.
@@ -212,11 +212,11 @@ void APropIgnitableBreakable::OnVisibilityChanged(TBOOL a_bOn)
 {
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn == 0) {
-        if (m_pUnk2C0)
+        if (m_pFireEffect)
             StopFire();
-        if (m_pUnk2C4)
+        if (m_pSmokeEffect)
             StopFlameEffect();
-    } else if (m_iUnk2A8 == 1) {
+    } else if (m_iIgnited == 1) {
         StartFlameEffect(0);
         StartFire();
     } else {
@@ -251,59 +251,59 @@ TINT APropIgnitableBreakable::GetIgniteState(const char *a_pName)
 
 void APropIgnitableBreakable::StartFire()
 {
-    if (m_pUnk2C0)
+    if (m_pFireEffect)
         return;
     TVector4 vPos;
     TMatrix44 m;
-    if (m_iUnk2CC != -1) {
+    if (m_iFlameBone != -1) {
         m = TMatrix44::IDENTITY;
         {
             TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-            oRef->GetBoneMatrix(m_iUnk2CC, m);
+            oRef->GetBoneMatrix(m_iFlameBone, m);
         }
         m.GetTranslation(vPos);
     } else {
         vPos = m_vTranslation;
         vPos.y -= GetHalfSize()->y;
     }
-    if (m_pUnk2C8) {
-        m_pUnk2C8->SetPosition(vPos);
-        m_pUnk2C8->SetVisible(1);
+    if (m_pGlowModel) {
+        m_pGlowModel->SetPosition(vPos);
+        m_pGlowModel->SetVisible(1);
     }
-    m_pUnk2C0 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
+    m_pFireEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strFireType, vPos, TVector4::VEC_NEGY, 1);
 }
 
 void APropIgnitableBreakable::UpdateFirePosition()
 {
-    if (m_iUnk2CC == -1 || (m_pUnk2C0 == TNULL && m_pUnk2C4 == TNULL))
+    if (m_iFlameBone == -1 || (m_pFireEffect == TNULL && m_pSmokeEffect == TNULL))
         return;
     TVector4 vPos;
     TMatrix44 m;
     m = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->GetBoneMatrix(m_iUnk2CC, m);
+        oRef->GetBoneMatrix(m_iFlameBone, m);
     }
     m.GetTranslation(vPos);
-    if (m_pUnk2C8)
-        m_pUnk2C8->SetPosition(vPos);
-    if (m_pUnk2C0)
-        m_pUnk2C0->m_vPosition = vPos;
-    if (m_pUnk2C4) {
-        if (m_iUnk2A8 == 1)
-            vPos.y -= m_fUnk2BC;
-        m_pUnk2C4->m_vPosition = vPos;
+    if (m_pGlowModel)
+        m_pGlowModel->SetPosition(vPos);
+    if (m_pFireEffect)
+        m_pFireEffect->m_vPosition = vPos;
+    if (m_pSmokeEffect) {
+        if (m_iIgnited == 1)
+            vPos.y -= m_fSmokeOffset;
+        m_pSmokeEffect->m_vPosition = vPos;
     }
 }
 
 void APropIgnitableBreakable::StopFire()
 {
-    if (m_pUnk2C0) {
-        m_pUnk2C0->StopEmitting(0, 1);
-        m_pUnk2C0 = TNULL;
+    if (m_pFireEffect) {
+        m_pFireEffect->StopEmitting(0, 1);
+        m_pFireEffect = TNULL;
     }
-    if (m_pUnk2C8)
-        m_pUnk2C8->SetVisible(0);
+    if (m_pGlowModel)
+        m_pGlowModel->SetVisible(0);
 }
 
 void APropIgnitableBreakable::StartFlameEffect(TBOOL a_bUnk)
@@ -327,28 +327,28 @@ void APropIgnitableBreakable::StartFlameEffect(TBOOL a_bUnk)
         vPos.y -= GetHalfSize()->y;
     }
     if (a_bUnk != 0) {
-        m_pUnk2C4 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
+        m_pSmokeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strSmokeOffType, vPos, TVector4::VEC_NEGY, 1);
     } else {
-        vPos.y -= m_fUnk2BC;
-        m_pUnk2C4 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
+        vPos.y -= m_fSmokeOffset;
+        m_pSmokeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strSmokeType, vPos, TVector4::VEC_NEGY, 1);
     }
 }
 
 void APropIgnitableBreakable::StopFlameEffect()
 {
-    if (m_pUnk2C4) {
-        m_pUnk2C4->StopEmitting(0, 1);
-        m_pUnk2C4 = TNULL;
+    if (m_pSmokeEffect) {
+        m_pSmokeEffect->StopEmitting(0, 1);
+        m_pSmokeEffect = TNULL;
     }
 }
 
 void APropIgnitableBreakable::PlayStateAnimationNamed(TPString8 *a_pName)
 {
-    if (m_bUnk2D8)
+    if (m_bAnimationPlayed)
         return;
     const TString8 *pName = &a_pName->GetString8();
     if (pName->m_iStrLen > 0) {
-        m_bUnk2D8 = 1;
+        m_bAnimationPlayed = 1;
         ((AAnimatableObject *)m_pAnimD0)->KillAllAnimations();
         PlayNamedAnimation(*a_pName, 1.0f, 0);
     }
@@ -367,8 +367,8 @@ void APropIgnitableBreakable::SetFireSound(TBOOL a_bOn)
 
 void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk2E0 == 0 || (m_iUnk2E0 == 1 && m_iUnk2E4 == 0)) {
-        if (m_iUnk2A8 != 1)
+    if (m_iTriggerOnce == 0 || (m_iTriggerOnce == 1 && m_iUnk2E4 == 0)) {
+        if (m_iIgnited != 1)
             Ignite();
         else
             Extinguish();
@@ -379,5 +379,5 @@ void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 // The original emits this after the static initialiser: it is inline.
 inline TBOOL APropIgnitableBreakable::IsAttackableProp()
 {
-    return m_iUnk2A8 != 1;
+    return m_iIgnited != 1;
 }

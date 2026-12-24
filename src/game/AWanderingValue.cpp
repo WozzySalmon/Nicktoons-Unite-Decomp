@@ -11,35 +11,35 @@ AWanderingValue::AWanderingValue(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_f
 
 void AWanderingValue::Init(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
 {
-    m_fUnk00 = a_fLimit;
-    m_fUnk04 = a_fMaxSpeed;
-    m_fUnk08 = a_fStep;
-    m_fUnk0C = 1.0f / a_fRate;
+    m_fLimit = a_fLimit;
+    m_fMaxSpeed = a_fMaxSpeed;
+    m_fSpeedChange = a_fStep;
+    m_fStepTime = 1.0f / a_fRate;
     Reset();
 }
 
 void AWanderingValue::Reset()
 {
-    m_fUnk18 = 0.0f;
-    m_fUnk10 = 0.0f;
-    m_fUnk14 = 0.0f;
+    m_fTimeSinceStep = 0.0f;
+    m_fValue = 0.0f;
+    m_fSpeed = 0.0f;
 }
 
 void AWanderingValue::Update(TFLOAT a_fDeltaTime)
 {
-    m_fUnk18 += a_fDeltaTime;
-    while (m_fUnk0C < m_fUnk18) {
-        m_fUnk18 -= m_fUnk0C;
+    m_fTimeSinceStep += a_fDeltaTime;
+    while (m_fStepTime < m_fTimeSinceStep) {
+        m_fTimeSinceStep -= m_fStepTime;
         TINT iSign;
-        if (-m_fUnk00 >= m_fUnk10)
+        if (-m_fLimit >= m_fValue)
             iSign = 1;
-        else if (m_fUnk00 > m_fUnk10)
+        else if (m_fLimit > m_fValue)
             iSign = ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? -1 : 1;
         else
             iSign = -1;
-        m_fUnk14 = (TFLOAT)iSign * m_fUnk08 + m_fUnk14;
+        m_fSpeed = (TFLOAT)iSign * m_fSpeedChange + m_fSpeed;
     }
-    if (m_fUnk04 < m_fUnk14)
-        m_fUnk14 = m_fUnk04;
-    m_fUnk10 = m_fUnk14 * a_fDeltaTime + m_fUnk10;
+    if (m_fMaxSpeed < m_fSpeed)
+        m_fSpeed = m_fMaxSpeed;
+    m_fValue = m_fSpeed * a_fDeltaTime + m_fValue;
 }

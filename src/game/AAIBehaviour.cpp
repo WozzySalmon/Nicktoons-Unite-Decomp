@@ -258,14 +258,14 @@ TBOOL AAIBehaviour::GetEnemyPosition(TVector4 *a_pOut)
 // address around: a constructor or a setter; the name is a guess).
 inline TBOOL TUnk7F1B8028Callback::Accept(ANTWorldEntity *a_pEntity)
 {
-    if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->IsCharacter())
+    if (m_pOwner == (void *)a_pEntity || !a_pEntity->IsCharacter())
         return TFALSE;
     return TTRUE;
 }
 
 static inline void SetOwner(TUnk7F1B8028Callback &a_rCallback, void *a_pOwner)
 {
-    a_rCallback.m_pUnk04 = a_pOwner;
+    a_rCallback.m_pOwner = a_pOwner;
 }
 
 void AAIBehaviour::UpdateEnvironment()

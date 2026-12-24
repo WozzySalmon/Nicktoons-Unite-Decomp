@@ -26,30 +26,30 @@ TDEFINE_CLASS(APropPlatform, AWorldPropAnimated, 0x10000, 16);
 
 APropPlatform::APropPlatform()
     : AWorldPropAnimated(),
-      m_iUnk170(0), m_iUnk174(1), m_iUnk178(0), m_vUnk180(TVector4::VEC_ZERO),
+      m_iUnk170(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
       m_fUnk190(1.0f), m_iUnk194(0), m_iUnk198(0), m_vUnk1A0(TVector4::VEC_ZERO),
       m_oUnk1B0(TVector4::VEC_ZERO), m_oUnk1C0(TVector4::VEC_ZERO), m_iUnk1D0(0),
       m_vUnk1E0(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
-      m_fUnk200(0.0f), m_fUnk204(0.0f), m_iUnk208(1), m_iUnk20C(1),
+      m_fUnk200(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fUnk210(0.0f), m_fUnk214(0.0f), m_fUnk218(0.0f), m_fUnk21C(0.0f),
       m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
       m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iUnk24C(-1),
-      m_fUnk250(30.0f), m_fUnk254(10.0f)
+      m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
     m_ucEntityBits |= 0x80;
 }
 
 APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
     : AWorldPropAnimated(a_rName),
-      m_iUnk170(0), m_iUnk174(1), m_iUnk178(0), m_vUnk180(TVector4::VEC_ZERO),
+      m_iUnk170(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
       m_fUnk190(1.0f), m_iUnk194(0), m_iUnk198(0), m_vUnk1A0(TVector4::VEC_ZERO),
       m_oUnk1B0(TVector4::VEC_ZERO), m_oUnk1C0(TVector4::VEC_ZERO), m_iUnk1D0(0),
       m_vUnk1E0(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
-      m_fUnk200(0.0f), m_fUnk204(0.0f), m_iUnk208(1), m_iUnk20C(1),
+      m_fUnk200(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fUnk210(0.0f), m_fUnk214(0.0f), m_fUnk218(0.0f), m_fUnk21C(0.0f),
       m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
       m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iUnk24C(-1),
-      m_fUnk250(30.0f), m_fUnk254(10.0f)
+      m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
     m_ucEntityBits |= 0x80;
 
@@ -116,19 +116,19 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
         }
     }
 
-    a_pProperties->GetIntAsBool(m_iUnk174, "Loop");
-    a_pProperties->GetIntAsBool(m_iUnk178, "Snap");
+    a_pProperties->GetIntAsBool(m_iLoop, "Loop");
+    a_pProperties->GetIntAsBool(m_iSnap, "Snap");
     const char *pMode;
     a_pProperties->GetString(pMode, "TriggerBy");
     m_iUnk1D0 = GetMoveType(pMode);
     if (m_iUnk1D0 == 0)
         m_iUnk170 = 1;
-    a_pProperties->GetIntAsBool(m_iUnk208, "TriggerOnce");
+    a_pProperties->GetIntAsBool(m_iTriggerOnce, "TriggerOnce");
     TINT iSound = -1;
     a_pProperties->GetInt(iSound, "PlatformSound");
     m_iUnk24C = iSound;
-    a_pProperties->GetFloat(m_fUnk254, "MinSoundDistance");
-    a_pProperties->GetFloat(m_fUnk250, "MaxSoundDistance");
+    a_pProperties->GetFloat(m_fMinSoundDistance, "MinSoundDistance");
+    a_pProperties->GetFloat(m_fMaxSoundDistance, "MaxSoundDistance");
 
     if (TestUnkB8(2))
         m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
@@ -151,7 +151,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk170 == 1 && m_oEntries.Size() > 1) {
         if (m_iUnk1F8 == 0) {
             if (m_iUnk198 == 0) {
-                if (m_iUnk20C == 0 && m_iUnk194 == 0 && m_iUnk178 == 0)
+                if (m_iUnk20C == 0 && m_iUnk194 == 0 && m_iSnap == 0)
                     Unk7F1505B0();
 
                 if (m_iUnk194 < m_oEntries.Size() - 1) {
@@ -161,8 +161,8 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
                                 m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
                 } else {
                     m_iUnk20C = 0;
-                    if (m_iUnk174 == 1) {
-                        if (m_iUnk178 == 1) {
+                    if (m_iLoop == 1) {
+                        if (m_iSnap == 1) {
                             Unk7F1505B0();
                             SetPosition(m_vUnk1A0);
                             m_iUnk194 = 0;
@@ -506,7 +506,7 @@ void APropPlatform::PostCreate()
 
 void APropPlatform::Unk7F1505B0()
 {
-    if (m_iUnk208 == 0)
+    if (m_iTriggerOnce == 0)
         m_iUnk170 = 0;
 }
 
@@ -531,21 +531,21 @@ TBOOL APropPlatform::IsCameraClose()
         AFreeCamera *pObject = ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vDistance = pObject->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) - GetTranslation();
         TFLOAT fDistance = fabs(vDistance.Magnitude());
-        if (fDistance > m_fUnk254) {
+        if (fDistance > m_fMinSoundDistance) {
             UpdateSoundVolume(fDistance);
             return TTRUE;
         }
-        return (bool)(fDistance <= m_fUnk250);
+        return (bool)(fDistance <= m_fMaxSoundDistance);
     }
     return TFALSE;
 }
 
 void APropPlatform::UpdateSoundVolume(TFLOAT a_fDistance)
 {
-    if (a_fDistance > m_fUnk254) {
+    if (a_fDistance > m_fMinSoundDistance) {
         TFLOAT fOne = 1.0f;
         ASoundManager::ms_pSingleton->SetCueVolume(m_iSound,
-            fOne - (a_fDistance - m_fUnk254) / (m_fUnk250 - m_fUnk254));
+            fOne - (a_fDistance - m_fMinSoundDistance) / (m_fMaxSoundDistance - m_fMinSoundDistance));
     }
 }
 

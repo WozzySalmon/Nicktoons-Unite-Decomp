@@ -12,7 +12,7 @@ public:
     TSphere m_oSphere;         // 0x0: the cull sphere
     const void *m_apUnk10[4]; // 0x10
     void *m_pUnk20;        // 0x20: flushed with the cache
-    TUINT32 m_uiUnk24;     // 0x24: its size
+    TUINT32 m_uiCacheSize;     // 0x24: its size
     TUINT8 m_aUnk28[8];    // 0x28
     TUINT8 m_auiUnk30[4];  // 0x30
 };

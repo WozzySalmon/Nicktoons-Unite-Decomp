@@ -23,7 +23,7 @@ const TFLOAT AShieldTurningEffect::ms_aafDirections[3][2][4] = {
     { { 0.0f, 0.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f } },
 };
 
-AShieldTurningEffect::AShieldTurningEffect() : m_iUnk8(0)
+AShieldTurningEffect::AShieldTurningEffect() : m_iSecondOfPair(0)
 {
     AModelManager *pModels = AModelManager::ms_pSingleton;
     m_refModel = TNULL;
@@ -44,12 +44,12 @@ AShieldTurningEffect::~AShieldTurningEffect()
 
 void AShieldTurningEffect::SetPhase(TINT a_iUnk)
 {
-    m_uiUnk4 = a_iUnk;
+    m_uiAxisPair = a_iUnk;
 }
 
 void AShieldTurningEffect::Start(const TVector4 &a_rcVec)
 {
-    m_fUnkC = (TFLOAT)m_uiUnk4 * -0.53333336f;
+    m_fTurnTime = (TFLOAT)m_uiAxisPair * -0.53333336f;
     m_refModel->SetPosition(a_rcVec);
     TurnToNextDirection();
     m_refModel->SetOpacity(GetOpacity());
@@ -63,9 +63,9 @@ void AShieldTurningEffect::Stop()
 
 void AShieldTurningEffect::Update(TFLOAT a_fUnk)
 {
-    m_fUnkC += a_fUnk;
-    if (m_fUnkC >= 1.6f) {
-        m_fUnkC -= 1.6f;
+    m_fTurnTime += a_fUnk;
+    if (m_fTurnTime >= 1.6f) {
+        m_fTurnTime -= 1.6f;
         TurnToNextDirection();
     }
     m_refModel->SetOpacity(GetOpacity());
@@ -77,8 +77,8 @@ void AShieldTurningEffect::TurnToNextDirection()
     TVector4 *pDirection = &vDirection;
     // The table's offset (two pairs of 16-byte vectors per axis) is added
     // to its address after the sum: the original's order of operations.
-    pDirection->Copy(*(const TVector4 *)((const TUINT8 *)ms_aafDirections + (m_uiUnk4 * 32 + m_iUnk8 * 16)));
-    m_iUnk8 = (m_iUnk8 + 1) & 1;
+    pDirection->Copy(*(const TVector4 *)((const TUINT8 *)ms_aafDirections + (m_uiAxisPair * 32 + m_iSecondOfPair * 16)));
+    m_iSecondOfPair = (m_iSecondOfPair + 1) & 1;
     TMatrix44 oMatrix;
     m_refModel->GetMatrix(oMatrix);
     const TVector4 &rNegY = TVector4::VEC_NEGY;
@@ -91,7 +91,7 @@ void AShieldTurningEffect::TurnToNextDirection()
 
 TFLOAT AShieldTurningEffect::GetOpacity()
 {
-    TFLOAT fAlpha = m_fUnkC;
+    TFLOAT fAlpha = m_fTurnTime;
     if (fAlpha <= 0.0f)
         return 0.0f;
     if (fAlpha > 0.8f)

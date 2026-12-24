@@ -55,11 +55,11 @@ public:
     TUINT m_uiHead;               // 0x68
     TUINT m_uiTail;               // 0x6C
     TUINT m_uiCapacity;           // 0x70
-    TUINT16 m_usUnk74;            // 0x74: points faded in at the tail
-    TUINT16 m_usUnk76;            // 0x76: points faded out at the head
+    TUINT16 m_usTailFadePoints;            // 0x74: points faded in at the tail
+    TUINT16 m_usHeadFadePoints;            // 0x76: points faded out at the head
     TUINT16 m_usFlags;            // 0x78
     TUINT32 m_uiColour;           // 0x7C
-    TFLOAT m_fUnk80;              // 0x80: alpha scale
+    TFLOAT m_fAlphaScale;              // 0x80: alpha scale
     TINT m_iUnk84;                // 0x84
     TUINT8 m_aUnk88[0x8];         // 0x88
 };
@@ -70,8 +70,8 @@ inline void ARibbonParticles::ClearState()
     m_uiHead = 0;
     m_uiTail = 0;
     m_iUnk20 = 0;
-    m_usUnk74 = 0;
-    m_usUnk76 = 0;
+    m_usTailFadePoints = 0;
+    m_usHeadFadePoints = 0;
     m_usFlags = 0;
     m_iUnk84 = 0;
 }

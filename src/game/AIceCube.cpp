@@ -105,7 +105,7 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
 
     a_pEntity->GetIceCubeSize(m_vUnk220);
     TVector4 oColour = m_vUnk220 * 0.001f;
-    m_oUnkD0.m_vUnk10 = oColour;
+    m_oUnkD0.m_vScale = oColour;
     oColour.Set(m_vUnk220.x, m_vUnk220.z, m_vUnk220.y, 1.0f);
     oColour.Multiply(0.5f);
     SetHalfSize(oColour);
@@ -180,7 +180,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         pUnk->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk->m_fValue;
         TMath::Clip(fGrow, 0.001f, 1.0f);
-        m_oUnkD0.m_vUnk10 = m_vUnk220 * fGrow;
+        m_oUnkD0.m_vScale = m_vUnk220 * fGrow;
         m_oUnkD0.m_fUnk28 = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iPhase = 1;
@@ -211,7 +211,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         // The original computes this scaled colour and never reads it.
         TVector4 oScaled = m_vUnk220 * fGrow;
         TVector4 oColour(m_vUnk220.x, m_vUnk220.y, m_vUnk220.z * fGrow, 1.0f);
-        m_oUnkD0.m_vUnk10 = oColour;
+        m_oUnkD0.m_vScale = oColour;
         oColour.Set(m_vUnk240.x, m_vUnk240.y * fGrow, m_vUnk240.z, 1.0f);
         SetHalfSize(oColour);
 

@@ -28,15 +28,15 @@ public:
 
     void StartSequence();
 
-    TINT m_iUnk100;          // 0x100: the EndLevel property
-    TINT m_iUnk104;          // 0x104: set once the sequence has been started
+    TINT m_iEndLevel;          // 0x100: the EndLevel property
+    TINT m_iStarted;          // 0x104: set once the sequence has been started
     TPString8 m_strSequence; // 0x108
     TUINT8 m_aUnk10C[4];     // 0x10C..0x10F
 };
 
 inline APropTriggerSS::APropTriggerSS()
-    : m_iUnk100(0)
-    , m_iUnk104(0)
+    : m_iEndLevel(0)
+    , m_iStarted(0)
 {
 }
 

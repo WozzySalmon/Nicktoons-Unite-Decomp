@@ -13,7 +13,7 @@ TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScal
 void Unk7F2AD4A8(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
                  TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("DrawTextWrapped__9T2GUIFontPCUsffffifiPFiPfPf_v");
 
-T2GUITextBox::T2GUITextBox() : m_pUnk4C(TNULL), m_iUnk50(0), m_fUnk54(1.0f), m_iUnk58(1), m_iUnk60(0)
+T2GUITextBox::T2GUITextBox() : m_wszText(TNULL), m_iFont(0), m_fTextScale(1.0f), m_iUnk58(1), m_iFixedSize(0)
 {
 }
 
@@ -23,35 +23,35 @@ T2GUITextBox::~T2GUITextBox()
 
 void T2GUITextBox::SetFont(void *a_pFont, TFLOAT a_fWidth)
 {
-    m_iUnk50 = (TINT)a_pFont;
+    m_iFont = (TINT)a_pFont;
     m_fUnk34 = a_fWidth;
-    m_iUnk5C = 1;
-    m_iUnk60 = 0;
+    m_iHeightDirty = 1;
+    m_iFixedSize = 0;
 }
 
 void T2GUITextBox::SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_iUnk60 = a_iFixed;
+    m_iFixedSize = a_iFixed;
     if (a_iFixed != 0) {
         m_fUnk34 = a_fWidth;
         m_fUnk38 = a_fHeight;
-        m_iUnk5C = 0;
+        m_iHeightDirty = 0;
     } else {
         m_fUnk34 = a_fWidth;
-        m_iUnk5C = 1;
+        m_iHeightDirty = 1;
     }
 }
 
 void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    if (m_iUnk60 == 0 && m_iUnk5C) {
-        if (m_pUnk4C && m_iUnk50) {
-            m_fUnk38 = Unk7F2AD2C0((void *)m_iUnk50, m_pUnk4C, m_fUnk34, m_fUnk54);
+    if (m_iFixedSize == 0 && m_iHeightDirty) {
+        if (m_wszText && m_iFont) {
+            m_fUnk38 = Unk7F2AD2C0((void *)m_iFont, m_wszText, m_fUnk34, m_fTextScale);
         } else {
             m_fUnk34 = 0.0f;
             m_fUnk38 = 0.0f;
         }
-        m_iUnk5C = 0;
+        m_iHeightDirty = 0;
     }
     a_rfWidth = m_fUnk34;
     a_rfHeight = m_fUnk38;
@@ -59,7 +59,7 @@ void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 
 void T2GUITextBox::RenderWithCallback(void *a_pUnk)
 {
-    if (m_iUnk50 && m_pUnk4C) {
+    if (m_iFont && m_wszText) {
         TVector2 vecPos;
         m_oTransform.GetTranslation(vecPos);
         TFLOAT fWidth;
@@ -67,7 +67,7 @@ void T2GUITextBox::RenderWithCallback(void *a_pUnk)
         GetDimensions(fWidth, fHeight);
         vecPos.x -= fWidth * 0.5f;
         vecPos.y -= fHeight * 0.5f;
-        Unk7F2AD4A8((void *)m_iUnk50, m_pUnk4C, vecPos.x, vecPos.y, fWidth, fHeight, m_iUnk3C, m_fUnk54, m_iUnk58, a_pUnk);
+        Unk7F2AD4A8((void *)m_iFont, m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iUnk3C, m_fTextScale, m_iUnk58, a_pUnk);
     }
 }
 

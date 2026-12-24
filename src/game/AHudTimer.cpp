@@ -44,8 +44,8 @@ void AHudTimer::CreateText(TFLOAT a_fScale)
 void AHudTimer::ShowText(TINT, TFLOAT a_fUnk, const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pText;
-    pText->m_pUnk4C = (void *)a_wszText;
-    pText->m_iUnk5C = 1;
+    pText->m_wszText = (void *)a_wszText;
+    pText->m_iHeightDirty = 1;
     m_fDuration = a_fUnk;
 }
 

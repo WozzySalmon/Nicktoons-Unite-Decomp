@@ -30,7 +30,7 @@ APropAnemone::APropAnemone()
     m_pAnimation1 = TNULL;
     m_pAnimation2 = TNULL;
     m_pFound = TNULL;
-    m_iUnk1AC = 0;
+    m_iAlive = 0;
     m_fUnk190 = 2.0f;
 }
 
@@ -52,7 +52,7 @@ void APropAnemone::Tick(TFLOAT a_fDeltaTime)
 {
     APropTramp::Tick(a_fDeltaTime);
 
-    if (m_iUnk1AC != 1)
+    if (m_iAlive != 1)
         return;
     if (!m_pAnimD0->IsAnimationDone(lbl_80196E80))
         return;
@@ -77,23 +77,23 @@ void APropAnemone::UpdateNetworkEdit(TFLOAT a_fDeltaTime)
 void APropAnemone::AddNetworkNodes()
 {
     APropAnemone::Unk03();
-    SetLinksOpen(m_iUnk1AC);
+    SetLinksOpen(m_iAlive);
 }
 
 void APropAnemone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (m_iUnk1AC == 1)
+    if (m_iAlive == 1)
         APropTramp::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
 }
 
 void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (a_iUnk == 0x22 && m_iUnk1AC == 0) {
+    if (a_iUnk == 0x22 && m_iAlive == 0) {
         const TClass *pWaterSprayClass = &AProjectileWaterSpray::ms_oClass;
         const TClass *pClass = ((const TObject *)a_pUnk)->GetClass();
         if (pClass->IsA(pWaterSprayClass)) {
             SetLinksOpen(1);
-            m_iUnk1AC = 1;
+            m_iAlive = 1;
 
             AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
             if (pAnimation)
@@ -107,11 +107,11 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->GetIntAsBool(m_iUnk1AC, "Alive");
+    a_pProperties->GetIntAsBool(m_iAlive, "Alive");
     APropTramp::ProcessParams(a_pProperties);
     APropAnemone::Unk03();
 
-    if (m_iUnk1AC != 0)
+    if (m_iAlive != 0)
         m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
     else
         m_pAnimD0->GetModelRef()->BlendToState(1, 0.0f);
@@ -121,7 +121,7 @@ void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
 void APropAnemone::Unk03()
 {
     m_pFound = AAINetwork::GetSingleton()->GetClosestNode(GetTranslation() + *(const TVector4 *)ms_afDown, 0.2f, TNULL, 0);
-    SetLinksOpen(m_iUnk1AC);
+    SetLinksOpen(m_iAlive);
 }
 
 void APropAnemone::SetLinksOpen(TINT a_iState)
@@ -144,7 +144,7 @@ void APropAnemone::SetLinksOpen(TINT a_iState)
     }
 
     AAINode *pNode = m_pFound;
-    if (m_iUnk1AC != 0)
+    if (m_iAlive != 0)
         pNode->SetFlag(8);
     else
         pNode->ClearFlag(8);
@@ -177,7 +177,7 @@ void APropAnemone::CreateAnimations()
         m_pAnimation2 = TNULL;
     }
 
-    if (m_iUnk1AC == 0) {
+    if (m_iAlive == 0) {
         AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
@@ -195,4 +195,4 @@ TFLOAT APropAnemone::UnkStrippedMinusOne()
 
 inline TBOOL APropAnemone::CanInteract() { return 0; }
 inline TBOOL APropAnemone::IsAttackableProp() { return 1; }
-inline TINT APropAnemone::IsAlive() { return m_iUnk1AC; }
+inline TINT APropAnemone::IsAlive() { return m_iAlive; }

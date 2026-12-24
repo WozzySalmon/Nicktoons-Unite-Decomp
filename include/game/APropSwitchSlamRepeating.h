@@ -23,8 +23,8 @@ public:
     // Whether a player entity is inside the search radius.
     TBOOL IsPlayerInRange();
 
-    ANamedAnimation *m_pUnk190; // 0x190: the named animation
-    TINT m_iUnk194;          // 0x194: the repeating state
+    ANamedAnimation *m_pSlamAnimation; // 0x190: the named animation
+    TINT m_iRepeatState;          // 0x194: the repeating state
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 };
 

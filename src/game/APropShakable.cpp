@@ -64,9 +64,9 @@ TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
 
 APropShakable::APropShakable()
     : AWorldPropAnimated(),
-      m_pUnk170(TNULL),
-      m_strUnk174(lbl_80196F54),
-      m_iUnk178(0),
+      m_pShakeAnimation(TNULL),
+      m_strType(lbl_80196F54),
+      m_iNoOfPickups(0),
       m_iUnk17C(0),
       m_pUnk180(TNULL),
       m_oVector(&lbl_80197624, 4, 4),
@@ -74,21 +74,21 @@ APropShakable::APropShakable()
       m_iUnk1AC(0),
       m_iUnk1B0(0)
 {
-    m_strUnk1B4.m_oRef.m_pPtr = TNULL;
+    m_strParticleSystemType.m_oRef.m_pPtr = TNULL;
     m_iUnk1B8 = 0;
-    m_iUnk1BC = 0;
-    m_iUnk1C0 = 10;
+    m_iTriggerOnce = 0;
+    m_iPickupType = 10;
     m_ucEntityBits |= 0x80;
     for (TINT i = 2; i >= 0; i--) {
-        m_apUnk19C[i] = TNULL;
+        m_apSpawnedEnemies[i] = TNULL;
     }
 }
 
 APropShakable::~APropShakable()
 {
-    if (m_pAnimD0 && m_pUnk170) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk170);
-        delete m_pUnk170;
+    if (m_pAnimD0 && m_pShakeAnimation) {
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pShakeAnimation);
+        delete m_pShakeAnimation;
     }
     m_oVector.Clear();
 }
@@ -98,10 +98,10 @@ void APropShakable::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     CreateAnimations();
 
-    a_pProperties->GetString(m_strUnk174, "Type");
-    a_pProperties->GetInt(m_iUnk178, "NoOfPickups");
-    a_pProperties->GetString(m_strUnk1B4, "ParticleSystemType");
-    a_pProperties->GetIntAsBool(m_iUnk1BC, "TriggerOnce");
+    a_pProperties->GetString(m_strType, "Type");
+    a_pProperties->GetInt(m_iNoOfPickups, "NoOfPickups");
+    a_pProperties->GetString(m_strParticleSystemType, "ParticleSystemType");
+    a_pProperties->GetIntAsBool(m_iTriggerOnce, "TriggerOnce");
 
     TPString8 strPickup;
     a_pProperties->GetString(strPickup, "PickupType");
@@ -110,7 +110,7 @@ void APropShakable::ProcessParams(AEntityParams *a_pProperties)
         pString = &TPString8::ms_sEmpty;
     else
         pString = &strPickup.GetPtr()->m_oString;
-    m_iUnk1C0 = PickRandomPickup(GetPickupKind(pString->m_pBuffer));
+    m_iPickupType = PickRandomPickup(GetPickupKind(pString->m_pBuffer));
     LoadTargets(a_pProperties);
 }
 
@@ -131,7 +131,7 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
         pTarget->GetBool((TBOOL &)record.m_ucUnk30, "MinPickups");
         pTarget->GetBool((TBOOL &)record.m_ucUnk31, "MaxPickups");
         pTarget->GetString(record.m_strUnk34, "Target");
-        record.m_ucUnk32 = (TUINT8)m_iUnk1C0;
+        record.m_ucUnk32 = (TUINT8)m_iPickupType;
         m_iUnk1B0++;
         m_oVector.PushBack(record);
     }
@@ -165,17 +165,17 @@ void APropShakable::Tick(TFLOAT a_fDeltaTime)
 
 void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk1BC != 0 && !(m_iUnk1BC == 1 && m_iUnk1B8 == 0))
+    if (m_iTriggerOnce != 0 && !(m_iTriggerOnce == 1 && m_iUnk1B8 == 0))
         return;
-    if (m_pUnk170)
+    if (m_pShakeAnimation)
         m_pAnimD0->PlayAnimation(lbl_80196E78);
     if (m_iUnk17C == 0 && IsPlayerAttack(a_iUnk)) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
         TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
         vecDir.Normalise();
-        for (TINT i = 0; i < m_iUnk178; i++) {
-            TINT iType = PickRandomPickup(GetPickupKind(m_strUnk174.GetString8().m_pBuffer));
+        for (TINT i = 0; i < m_iNoOfPickups; i++) {
+            TINT iType = PickRandomPickup(GetPickupKind(m_strType.GetString8().m_pBuffer));
             TVector4 vecTo;
             TVector4 vecFrom = vecDir;
             GetRandomInBox(vecTo, &vecFrom, 2, 4, 4.0f, 10.0f);
@@ -202,17 +202,17 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             itStart.m_iIndex++;
         }
         TUnk7F16B0DC *pRecord = &itStart.Value();
-        m_apUnk19C[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
+        m_apSpawnedEnemies[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
             pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
             (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
-        if (m_apUnk19C[m_iUnk1AC]) {
-            m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
-            m_apUnk19C[m_iUnk1AC]->AddTarget(GetFirstTarget());
-            m_apUnk19C[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
-            m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
-            if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
+        if (m_apSpawnedEnemies[m_iUnk1AC]) {
+            m_apSpawnedEnemies[m_iUnk1AC]->m_pUnk400 = this;
+            m_apSpawnedEnemies[m_iUnk1AC]->AddTarget(GetFirstTarget());
+            m_apSpawnedEnemies[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
+            m_apSpawnedEnemies[m_iUnk1AC]->ClearUnkB8Bit6();
+            if (m_strParticleSystemType.GetString8().Compare("", -1) != 0) {
                 AParticleManager::ms_pSingleton->StartEffect(
-                    m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->GetTranslation(),
+                    m_strParticleSystemType, m_apSpawnedEnemies[m_iUnk1AC]->GetTranslation(),
                     TVector4::VEC_NEGY, 1);
             }
             m_iUnk1AC++;
@@ -231,14 +231,14 @@ void APropShakable::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk170 = new ANamedAnimation(&lbl_80197624);
+    m_pShakeAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk170->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk170);
+    if (m_pShakeAnimation->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pShakeAnimation);
     } else {
-        delete m_pUnk170;
-        m_pUnk170 = TNULL;
+        delete m_pShakeAnimation;
+        m_pShakeAnimation = TNULL;
     }
 }
 

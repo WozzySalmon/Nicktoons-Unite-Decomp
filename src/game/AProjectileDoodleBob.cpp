@@ -43,7 +43,7 @@ extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS(AProjectileDoodleBob, TObject, 0x10000, 16);
 
 AProjectileDoodleBob::AProjectileDoodleBob()
-    : AProjectile(0x12), m_pUnk50(TNULL), m_vUnk60(TVector4::VEC_ZERO), m_vUnk70(TVector4::VEC_ZERO),
+    : AProjectile(0x12), m_pThrower(TNULL), m_vUnk60(TVector4::VEC_ZERO), m_vUnk70(TVector4::VEC_ZERO),
       m_fUnk80(0.0f), m_iUnk84(0), m_pUnk88(TNULL), m_vUnk90(TVector4::VEC_ZERO),
       m_vUnkA0(TVector4::VEC_ZERO), m_fUnkB0(0.0f)
 {

@@ -23,7 +23,7 @@ APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 
 {
     m_fUnk240 = 0.0f;
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);
-    m_oUnkD0.m_pUnk2C->SetBoundingSphere(oVec);
+    m_oUnkD0.m_pModelInstance->SetBoundingSphere(oVec);
 }
 
 void APickupSmall::Tick(TFLOAT a_fUnk)

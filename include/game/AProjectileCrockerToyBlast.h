@@ -30,8 +30,8 @@ public:
     void UpdateBlast(TFLOAT a_fDeltaTime);
     void HitCharactersInBlast();
 
-    TINT m_iUnk40;           // 0x40: 0 before launch, 1 in flight, 2 on impact
-    ANTWorldEntity *m_pUnk44; // 0x44: the owner, set by ACrocker
+    TINT m_iStage;           // 0x40: 0 before launch, 1 in flight, 2 on impact
+    ANTWorldEntity *m_pShooter; // 0x44: the owner, set by ACrocker
     TUINT8 m_aUnk48[0x8];     // 0x48..0x4F
     AAIJumpTrajectory m_oUnk50;   // 0x50..0x8F
     TRef<AModelInstance> m_pUnk90; // 0x90
@@ -39,8 +39,8 @@ public:
     TRef<AModelInstance> m_pUnk98; // 0x98
     TRef<AModelInstance> m_pUnk9C; // 0x9C
     TRef<AModelInstance> m_pUnkA0; // 0xA0
-    TFLOAT m_fUnkA4;          // 0xA4: the models' scale and the search radius
-    TFLOAT m_fUnkA8;          // 0xA8: the glow's countdown
+    TFLOAT m_fRadius;          // 0xA4: the models' scale and the search radius
+    TFLOAT m_fGlowTime;          // 0xA8: the glow's countdown
     ANTWorldEntity *m_apHit[0xD]; // 0xAC..0xDF: null-terminated entity list
 };
 

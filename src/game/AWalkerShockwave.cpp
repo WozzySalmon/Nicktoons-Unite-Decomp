@@ -30,7 +30,7 @@ TDEFINE_CLASS_NORUNTIME(AWalkerShockwave, ANTWorldEntityAnimated, 0x10000, 1);
 
 // The effect's model and the named animation it plays.
 AWalkerShockwave::AWalkerShockwave()
-    : ANTWorldEntityAnimated(lbl_80197038), m_fUnk158(-1.0f)
+    : ANTWorldEntityAnimated(lbl_80197038), m_fTime(-1.0f)
 {
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -79,8 +79,8 @@ void AWalkerShockwave::CreateAnimations()
 void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk)
 {
     m_pOwner154 = a_pOwner;
-    m_fUnk158 = 0.0f;
-    m_iUnk160 = a_iUnk;
+    m_fTime = 0.0f;
+    m_iPhase = a_iUnk;
     SetPosition(a_rVec);
 
     {
@@ -101,17 +101,17 @@ void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVe
 
 void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fOld = m_fUnk158;
+    TFLOAT fOld = m_fTime;
     if (fOld == -1.0f)
         return;
 
     TFLOAT fTime = fOld + a_fDeltaTime;
     bool bWasZero = (fOld == 0.0f);
-    m_fUnk158 = fTime;
+    m_fTime = fTime;
     TFLOAT fScale = -1.0f;
 
     if (fTime >= 2.0f) {
-        m_fUnk158 = -1.0f;
+        m_fTime = -1.0f;
         SetVisible(0);
         m_pAnimD0->KillAllAnimations();
         return;
@@ -134,10 +134,10 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         }
 
         TFLOAT fAlpha;
-        if (m_fUnk158 < 0.5f)
+        if (m_fTime < 0.5f)
             fAlpha = 1.0f;
         else
-            fAlpha = 1.0f - (m_fUnk158 - 0.5f) * 1.2048192024230957f;
+            fAlpha = 1.0f - (m_fTime - 0.5f) * 1.2048192024230957f;
 
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -147,20 +147,20 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
 
-    if (m_fUnk158 >= 0.16500000655651093f) {
+    if (m_fTime >= 0.16500000655651093f) {
         TFLOAT fAnim;
-        if (m_fUnk158 < 1.1649999618530273f)
-            fAnim = (m_fUnk158 - 0.16500000655651093f) * 8.500000953674316f + 1.0f;
+        if (m_fTime < 1.1649999618530273f)
+            fAnim = (m_fTime - 0.16500000655651093f) * 8.500000953674316f + 1.0f;
         else
-            fAnim = (m_fUnk158 - 1.1649999618530273f) * 4.191616535186768f + 9.5f;
+            fAnim = (m_fTime - 1.1649999618530273f) * 4.191616535186768f + 9.5f;
 
         m_pModel->SetUnk20(TVector4(fAnim, fAnim, 1.0f, 1.0f));
 
         TFLOAT fAlpha2;
-        if (m_fUnk158 < 1.0f)
+        if (m_fTime < 1.0f)
             fAlpha2 = 0.8500000238418579f;
         else
-            fAlpha2 = (1.0f - (m_fUnk158 - 1.0f)) * 0.8500000238418579f;
+            fAlpha2 = (1.0f - (m_fTime - 1.0f)) * 0.8500000238418579f;
 
         m_pModel->SetOpacity(fAlpha2);
     }
@@ -193,7 +193,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         // in front of it; otherwise the wave hits the player.
         AShield *pShield = pPlayer->GetShield();
         if (pShield->IsUp()) {
-            if (pShield->GetPhase() == m_iUnk160) {
+            if (pShield->GetPhase() == m_iPhase) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDir = vOwner;
                 vDir.Substract(vShield);
@@ -202,7 +202,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vTarget = vShield + vDir * lbl_80198388;
                 pShield->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
             }
-        } else if ((TINT)pPlayer->GetPhasedOut() == m_iUnk160) {
+        } else if ((TINT)pPlayer->GetPhasedOut() == m_iPhase) {
             pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vOwner);
         }
     }

@@ -273,7 +273,7 @@ ACalamitous::ACalamitous()
     m_apShield[3] = new AShieldCalamitous(m_apTurret[3], TVector4(0.0f, 0.75f, 0.0f, 1.0f));
     m_apShield[3]->Raise();
     m_afShieldTimes[3] = 0.0f;
-    m_oShrinkRay.m_pUnk2E0 = (TUINT8 *)pChar;
+    m_oShrinkRay.m_pWeapon = (TUINT8 *)pChar;
 
     AEnemyBoss::Reset(1);
     m_pUnk404->ShowElement(0);
@@ -831,7 +831,7 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                 m_fUnk464 -= a_fDeltaTime;
                 if (m_fUnk464 <= 0.0f) {
                     AVladFistAttack *pAttack = &m_oFistAttack;
-                    if (pAttack->m_iUnk3C != 0) {
+                    if (pAttack->m_iRunning != 0) {
                         pAttack->Stop();
                     } else if (m_fUnk858 > 0.0f) {
                         pAttack->Start();
@@ -1110,7 +1110,7 @@ void ACalamitous::LobPulseGrenade()
     AProjectilePlanktonPulseGrenade *pGrenade =
         (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(0x1F, vPosition, vVelocity);
     if (pGrenade) {
-        pGrenade->m_pUnk40 = (TUnk7F177094 *)static_cast<ANTCharEntity *>(this);
+        pGrenade->m_pShooter = (TUnk7F177094 *)static_cast<ANTCharEntity *>(this);
         pGrenade->SetUp(m_aiMuzzleBones[m_iCharacter], (TINT)m_apTurret[m_iCharacter]->m_pAnimD0);
         pGrenade->Launch(vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9F, vPosition.AsVector3(), -1.0f);
@@ -1148,7 +1148,7 @@ void ACalamitous::UpdateVisibility(void *a_pUnk, TINT a_iUnk)
 void ACalamitous::OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss)
 {
     AVladFistAttack *pAttack = &a_pBoss->m_oFistAttack;
-    if (pAttack->m_iUnk3C != 0)
+    if (pAttack->m_iRunning != 0)
         pAttack->Stop();
 
     if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_01") == 0) {

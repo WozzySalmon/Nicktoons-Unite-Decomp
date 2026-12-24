@@ -16,7 +16,7 @@ extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
 
 ATimmyShieldGlow::ATimmyShieldGlow()
-    : AShieldEffect(TString8("fx_ttshieldimpact", TNULL), 1.0f), m_fUnk40(0.0f), m_pUnk44(TNULL)
+    : AShieldEffect(TString8("fx_ttshieldimpact", TNULL), 1.0f), m_fTimeLeft(0.0f), m_pSparkEmitter(TNULL)
 {
     m_iUnkC = 0x3E;
 }
@@ -29,28 +29,28 @@ ATimmyShieldGlow::~ATimmyShieldGlow()
 void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
-    m_fUnk40 = 3.0f;
-    m_vUnk50 = *a_pUnk - a_rcPosition;
-    m_vUnk50.Normalise();
-    m_vUnk50.w = 1.0f;
-    m_fUnk60 = 0.0f;
+    m_fTimeLeft = 3.0f;
+    m_vSparkDirection = *a_pUnk - a_rcPosition;
+    m_vSparkDirection.Normalise();
+    m_vSparkDirection.w = 1.0f;
+    m_fSparkTime = 0.0f;
     void *pEffect = lbl_80195DF0->StartEffect(lbl_8019725C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
-        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_8019725C);
+        m_pSparkEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_8019725C);
 }
 
 void ATimmyShieldGlow::Stop()
 {
     AShieldEffect::Stop();
-    m_fUnk40 = 0.0f;
+    m_fTimeLeft = 0.0f;
     ClearSparks();
 }
 
 void ATimmyShieldGlow::ClearSparks()
 {
-    if (m_pUnk44) {
-        m_pUnk44->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-        m_pUnk44 = TNULL;
+    if (m_pSparkEmitter) {
+        m_pSparkEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pSparkEmitter = TNULL;
     }
     while (!m_oSparks.IsEmpty()) {
         T2DList<ATimmyShieldSpark>::Iterator it = m_oSparks.Begin();
@@ -63,24 +63,24 @@ void ATimmyShieldGlow::ClearSparks()
 
 void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk8 == 0)
+    if (m_iRunning == 0)
         return;
     AShieldEffect::Update(a_fDeltaTime);
-    m_fUnk40 -= a_fDeltaTime;
-    m_iUnk8 = m_fUnk40 > 0.0f;
-    if (m_iUnk8 == 0) {
-        m_fUnk40 = 0.0f;
+    m_fTimeLeft -= a_fDeltaTime;
+    m_iRunning = m_fTimeLeft > 0.0f;
+    if (m_iRunning == 0) {
+        m_fTimeLeft = 0.0f;
         ClearSparks();
         return;
     }
-    TFLOAT fInterval = 1.0f / (m_fUnk40 * 3.3333335f);
-    m_fUnk60 += a_fDeltaTime;
-    if (fInterval > m_fUnk60)
+    TFLOAT fInterval = 1.0f / (m_fTimeLeft * 3.3333335f);
+    m_fSparkTime += a_fDeltaTime;
+    if (fInterval > m_fSparkTime)
         return;
     do {
-        m_fUnk60 -= fInterval;
-        if (g_oShieldTimmySparkPool.IsEmpty() == 0 && m_pUnk44) {
-            AParticle *pParticle = m_pUnk44->EmitOne();
+        m_fSparkTime -= fInterval;
+        if (g_oShieldTimmySparkPool.IsEmpty() == 0 && m_pSparkEmitter) {
+            AParticle *pParticle = m_pSparkEmitter->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
                 GetModelPosition(m_refModel0, vBase);
@@ -92,7 +92,7 @@ void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
                 TFLOAT fMinusZ = -0.5f;
                 TFLOAT fZ = fMinusZ + pRandom->GetFloat();
                 TVector4 vDirection(fX, fY, fZ, 1.0f);
-                vDirection.Add(m_vUnk50);
+                vDirection.Add(m_vSparkDirection);
                 vDirection.Normalise();
                 TVector4 vOffset = vDirection * lbl_80198388;
                 pParticle->SetPosition(vBase + vOffset);
@@ -102,7 +102,7 @@ void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
                 m_oSparks.PushBack(pEntry);
             }
         }
-    } while (fInterval <= m_fUnk60);
+    } while (fInterval <= m_fSparkTime);
 }
 
 void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
@@ -115,7 +115,7 @@ void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
         AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
-        if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk44) {
+        if (iExpired != 0 || pParticle->m_pUnk50 != m_pSparkEmitter) {
             T2GenericDList::Node *pNode = it.m_pNode;
             T2DList<ATimmyShieldSpark>::Iterator itCopy(pNode);
             it = m_oSparks.Erase(itCopy);

@@ -42,20 +42,20 @@ public:
     virtual TINT GetAnswer() { return m_iUnk64; }
     virtual TINT GetEntryAnswer(TINT a_iIndex) = 0;
 
-    AGUIFrame *m_pUnk50;     // 0x50: the frame
-    T2GUITextBox **m_ppUnk54;   // 0x54: the entries' texts
+    AGUIFrame *m_pFrame;     // 0x50: the frame
+    T2GUITextBox **m_ppEntryTexts;   // 0x54: the entries' texts
     T2GUIElement **m_ppUnk58; // 0x58
-    TINT m_iUnk5C;              // 0x5C: the entries' count
+    TINT m_iNumEntries;              // 0x5C: the entries' count
     TINT m_iUnk60;              // 0x60
     TINT m_iUnk64;              // 0x64: 13
-    AGUIFrame *m_pUnk68;     // 0x68: the title box
-    T2GUITextBox *m_pUnk6C;     // 0x6C: its first text
-    T2GUITextBox *m_pUnk70;     // 0x70: its second text
-    T2GUIRectangle *m_pUnk74;     // 0x74: the highlight bar
-    TFLOAT m_fUnk78;            // 0x78: the frame's width
-    TFLOAT m_fUnk7C;            // 0x7C: and height
-    TFLOAT m_fUnk80;            // 0x80: 0x68's width
-    TFLOAT m_fUnk84;            // 0x84: and height
+    AGUIFrame *m_pTitleBox;     // 0x68: the title box
+    T2GUITextBox *m_pTitleText1;     // 0x6C: its first text
+    T2GUITextBox *m_pTitleText2;     // 0x70: its second text
+    T2GUIRectangle *m_pHighlight;     // 0x74: the highlight bar
+    TFLOAT m_fFrameWidth;            // 0x78: the frame's width
+    TFLOAT m_fFrameHeight;            // 0x7C: and height
+    TFLOAT m_fTitleWidth;            // 0x80: 0x68's width
+    TFLOAT m_fTitleHeight;            // 0x84: and height
     TINT m_iUnk88;              // 0x88
     T2GUIElement *m_pUnk8C;   // 0x8C
     AGUIElementStack m_oStack;      // 0x90
@@ -114,12 +114,12 @@ public:
 
     TBOOL MoveSelection(TINT a_iDirection, TINT a_iList);
 
-    AWeaponUpgradeList *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
-    AButtonHint *m_apUnk60[4];   // 0x60: the prompts
-    TUnk7F1D4F50 *m_pUnk70;       // 0x70: the hint
-    T2GUIElement *m_pUnk74;     // 0x74: the row the prompts are in
-    TINT m_iUnk78;                // 0x78: 13, or the result 0 or 1
-    TINT m_iUnk7C;                // 0x7C: 1 once the screen is being left
+    AWeaponUpgradeList *m_apLists[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
+    AButtonHint *m_apPrompts[4];   // 0x60: the prompts
+    TUnk7F1D4F50 *m_pHint;       // 0x70: the hint
+    T2GUIElement *m_pPromptRow;     // 0x74: the row the prompts are in
+    TINT m_iResult;                // 0x78: 13, or the result 0 or 1
+    TINT m_iLeaving;                // 0x7C: 1 once the screen is being left
 };
 
 // Free helpers in other units, named after their addresses.
@@ -164,10 +164,10 @@ public:
     T2GUIPolygon *m_pUnk5C;   // 0x5C
     AUpgradePanel *m_pUnk60;   // 0x60
     TINT m_iUnk64;            // 0x64
-    TINT m_iUnk68;            // 0x68: current page
-    TFLOAT m_fUnk6C;          // 0x6C: upgrade meter
-    TINT m_iUnk70;            // 0x70: last selected page
-    TINT m_iUnk74;            // 0x74: saved HUD flags
+    TINT m_iPage;            // 0x68: current page
+    TFLOAT m_fUpgradeMeter;          // 0x6C: upgrade meter
+    TINT m_iLastPage;            // 0x70: last selected page
+    TINT m_iSavedHudFlags;            // 0x74: saved HUD flags
 };
 
 inline TINT AWeaponUpgradeState::CheckForControllerRemoval() { return 1; }

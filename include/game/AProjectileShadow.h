@@ -26,10 +26,10 @@ public:
     // Sets the particle's colour, its alpha scaled by a_fAlpha.
     void SetShadowAlpha(TFLOAT a_fAlpha);
 
-    AProjectile *m_pUnk0; // 0x0: the owner
-    TUINT32 m_uiUnk4;     // 0x4: the colour (0xRRGGBBAA)
-    AParticle *m_pUnk8;   // 0x8: the particle
-    TFLOAT m_fUnkC;       // 0xC: the size
+    AProjectile *m_pProjectile; // 0x0: the owner
+    TUINT32 m_uiColour;     // 0x4: the colour (0xRRGGBBAA)
+    AParticle *m_pParticle;   // 0x8: the particle
+    TFLOAT m_fSize;       // 0xC: the size
 };
 
 #endif

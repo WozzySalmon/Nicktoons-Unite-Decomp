@@ -19,17 +19,17 @@ void APropDoorToggle::Tick(TFLOAT a_fDeltaTime)
     APropDoor::Tick(a_fDeltaTime);
     TBOOL bValid = m_pAnimD0->m_oUnk18.GetMainAnimation() ? TTRUE : TFALSE;
     if (!bValid) {
-        if (m_iUnk170 == 0)
-            m_iUnk170 = 1;
-        else if (m_iUnk170 == 2)
-            m_iUnk170 = 3;
+        if (m_iDoorState == 0)
+            m_iDoorState = 1;
+        else if (m_iDoorState == 2)
+            m_iDoorState = 3;
     }
 }
 
 void APropDoorToggle::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk170 == 1)
+    if (m_iDoorState == 1)
         APropDoor::Open();
-    else if (m_iUnk170 == 3)
+    else if (m_iDoorState == 3)
         APropDoor::Close();
 }

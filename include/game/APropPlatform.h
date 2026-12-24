@@ -70,8 +70,8 @@ public:
     TVector4 GetUnk1C0() const TSTRIPPED;
 
     TINT m_iUnk170;           // 0x170
-    TINT m_iUnk174;           // 0x174
-    TINT m_iUnk178;           // 0x178
+    TINT m_iLoop;           // 0x174
+    TINT m_iSnap;           // 0x178
     TUINT8 m_aUnk17C[4];      // 0x17C
     TVector4 m_vUnk180;       // 0x180
     TFLOAT m_fUnk190;         // 0x190
@@ -90,7 +90,7 @@ public:
     TINT m_iUnk1FC;           // 0x1FC
     TFLOAT m_fUnk200;         // 0x200
     TFLOAT m_fUnk204;         // 0x204
-    TINT m_iUnk208;           // 0x208
+    TINT m_iTriggerOnce;           // 0x208
     TINT m_iUnk20C;           // 0x20C
     TFLOAT m_fUnk210;         // 0x210
     TFLOAT m_fUnk214;         // 0x214
@@ -105,8 +105,8 @@ public:
     T2DynamicVector<TUnk7F14E150> m_oEntries; // 0x230
     TINT m_iSound;            // 0x248
     TINT m_iUnk24C;           // 0x24C
-    TFLOAT m_fUnk250;         // 0x250
-    TFLOAT m_fUnk254;         // 0x254
+    TFLOAT m_fMaxSoundDistance;         // 0x250
+    TFLOAT m_fMinSoundDistance;         // 0x254
     TUINT8 m_aUnk258[0x8];    // 0x258
 };
 

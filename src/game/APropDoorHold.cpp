@@ -17,7 +17,7 @@ extern const TFLOAT g_fUnk80197FF0 __asm__("lbl_80197FF0");
 APropDoorHold::APropDoorHold()
 {
     m_iUnk1B0 = 0;
-    m_iUnk170 = 3;
+    m_iDoorState = 3;
     for (TINT i = 0; i < 2; i++) {
         m_afUnk1A0[i] = -1.0f;
         m_apUnk1A8[i] = TNULL;
@@ -82,7 +82,7 @@ void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         }
     }
 
-    switch (m_iUnk170) {
+    switch (m_iDoorState) {
     case 3:
         if (bAllHeld == TTRUE)
             Close();
@@ -105,7 +105,7 @@ void APropDoorHold::Tick(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (!bHeld || m_iUnk170 != 1)
+    if (!bHeld || m_iDoorState != 1)
         return;
 
     for (TINT j = 0; j < m_iUnk1B0; j++)

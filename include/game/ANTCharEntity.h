@@ -197,7 +197,7 @@ public:
 
     TFLOAT m_fUnk150;        // 0x150
     TFLOAT m_fUnk154;        // 0x154
-    TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data
+    TFLOAT m_fSpeed;        // 0x158: copied from the rat's tuning data
     TFLOAT m_fMoveSpeed;        // 0x15C: movement speed
     TFLOAT m_fSpeedBoost;        // 0x160 (read by the player behaviours)
     // AWeaponShrinkGun reads the aiming target here and calls this function

@@ -58,7 +58,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_fMoveSpeed = 2.0f;
-    m_fUnk158 = 0.8f;
+    m_fSpeed = 0.8f;
     for (TINT i = 0; i < 16; i++)
         m_apTargets[i] = TNULL;
 }

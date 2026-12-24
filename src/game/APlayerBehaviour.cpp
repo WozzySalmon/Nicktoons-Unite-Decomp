@@ -195,13 +195,13 @@ TINT APlayerBehaviour::CheckOffScreen()
     if (m_iUnkF0 != 0)
         return 0;
     TUnk7F0B2760 oFilter;
-    oFilter.m_bUnk04 = TFALSE;
+    oFilter.m_bBlocked = TFALSE;
     oFilter.m_iUnk08 = 1;
     oFilter.m_iUnk0C = 0;
     ACollisionManager2::ms_pSingleton->CollideAABB(((ANTWorldEntity *)m_pOwner)->GetCentre(),
                                              ((ANTWorldEntity *)m_pOwner)->GetHalfSize(),
                                              ((ANTWorldEntity *)m_pOwner)->m_pCollision, &oFilter, 2, -0xB1, 0x27);
-    if (oFilter.m_bUnk04)
+    if (oFilter.m_bBlocked)
         return 0;
     if (((ANTWorldEntity *)m_pOwner)->TestUnkB8(0x10) || m_fUnk120 > 0.0f)
         return 0;
@@ -519,7 +519,7 @@ void APlayerBehaviour::ChooseSchedule()
         return;
     }
     ATeleportSearch *pSearch = &m_oUnk130;
-    if (pSearch->m_bUnkFB8) {
+    if (pSearch->m_bSearching) {
         if (pSearch->UpdateSearch()) {
             ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
@@ -681,7 +681,7 @@ void APlayerBehaviour::ResetComponent()
         m_pUnk128 = TNULL;
     }
     ATeleportSearch *pUnk = &m_oUnk130;
-    if (pUnk->m_bUnkFB8 != 0)
+    if (pUnk->m_bSearching != 0)
         pUnk->EndSearch();
     AAIBehaviour::ResetComponent();
 }
@@ -696,7 +696,7 @@ void APlayerBehaviour::SetUnk10(TINT a_iUnk)
 }
 
 ATeleportSearch::ATeleportSearch()
-    : m_pUnkFAC(TNULL), m_pUnkFB0(TNULL), m_pUnkFB4(TNULL), m_bUnkFB8(0), m_bUnkFBC(0), m_pUnkFD0(TNULL),
+    : m_pClosestNode(TNULL), m_pUnkFB0(TNULL), m_pUnkFB4(TNULL), m_bSearching(0), m_bUnkFBC(0), m_pUnkFD0(TNULL),
       m_fUnkFD4(lbl_801984EC)
 {
 }
@@ -711,25 +711,25 @@ void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes,
 {
     m_oNodes.Clear();
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
-    m_pUnkFAC = AAINetwork::GetSingleton()->GetClosestNode(a_pOwner->m_vTranslation, s_fAPlayerBehaviourSearchRange, TNULL, 0);
-    if (m_pUnkFAC != TNULL) {
-        if (!ACameraManager::ms_pSingleton->GetUnk4()->IsPointInsideFrustum(m_pUnkFAC->m_vPosition))
-            m_pUnkFAC = TNULL;
-        else if (m_pUnkFAC->IsFlagged(0x100))
-            m_pUnkFAC = TNULL;
+    m_pClosestNode = AAINetwork::GetSingleton()->GetClosestNode(a_pOwner->m_vTranslation, s_fAPlayerBehaviourSearchRange, TNULL, 0);
+    if (m_pClosestNode != TNULL) {
+        if (!ACameraManager::ms_pSingleton->GetUnk4()->IsPointInsideFrustum(m_pClosestNode->m_vPosition))
+            m_pClosestNode = TNULL;
+        else if (m_pClosestNode->IsFlagged(0x100))
+            m_pClosestNode = TNULL;
     }
     m_pUnkFB4 = a_pBehaviour;
     m_pUnkFB0 = a_pOwner;
     m_fUnkFD4 = lbl_801984EC;
     m_pUnkFD0 = TNULL;
     m_bUnkFBC = 0;
-    m_bUnkFB8 = 1;
+    m_bSearching = 1;
     m_itCandidate = m_oNodes.Begin();
 }
 
 void ATeleportSearch::EndSearch()
 {
-    m_bUnkFB8 = 0;
+    m_bSearching = 0;
     if (lbl_80195A7C == this)
         lbl_80195A7C = TNULL;
 }
@@ -739,7 +739,7 @@ TBOOL ATeleportSearch::UpdateSearch()
         lbl_80195A7C = this;
     else if (this != lbl_80195A7C)
         return TFALSE;
-    if (m_pUnkFAC == TNULL) {
+    if (m_pClosestNode == TNULL) {
         m_bUnkFBC = 0;
         EndSearch();
         return TFALSE;
@@ -760,7 +760,7 @@ TBOOL ATeleportSearch::UpdateSearch()
         if (iCount >= s_iAPlayerBehaviourMaxNodes)
             return TTRUE;
         AAINode *pCandidate = m_itCandidate.Value().pNode;
-        if (pCandidate->m_uiSegmentID != m_pUnkFAC->m_uiSegmentID || pCandidate->IsFlagged(0x100))
+        if (pCandidate->m_uiSegmentID != m_pClosestNode->m_uiSegmentID || pCandidate->IsFlagged(0x100))
             continue;
         vDelta = ((ANTWorldEntity *)m_pUnkFB0)->m_vTranslation - pCandidate->m_vPosition;
         vDelta.NormaliseXZ();
@@ -769,17 +769,17 @@ TBOOL ATeleportSearch::UpdateSearch()
         if (pCamera->IsPointInsideFrustum(pCandidate->m_vPosition))
             continue;
         TFLOAT fCost;
-        if (!AAINetwork::GetSingleton()->FindPath(pCandidate, m_pUnkFAC, &oPath, (ANTWorldEntity *)m_pUnkFB4, iStaleFlags, 0, &fCost))
+        if (!AAINetwork::GetSingleton()->FindPath(pCandidate, m_pClosestNode, &oPath, (ANTWorldEntity *)m_pUnkFB4, iStaleFlags, 0, &fCost))
             continue;
         if (fCost >= m_fUnkFD4)
             continue;
-        oFilter.m_bUnk04 = TFALSE;
+        oFilter.m_bBlocked = TFALSE;
         oFilter.m_iUnk08 = 0;
         oFilter.m_iUnk0C = 1;
         ACollisionObject *pHit = pCollision->CollideAABB(pCandidate->m_vPosition,
                                                 ((ANTWorldEntity *)m_pUnkFB4)->GetHalfSize(),
                                                 ((ANTWorldEntity *)m_pUnkFB4)->m_pCollision, &oFilter, 2, -0xB1, 0x27);
-        if (!oFilter.m_bUnk04 && pHit == TNULL) {
+        if (!oFilter.m_bBlocked && pHit == TNULL) {
             m_pUnkFD0 = pCandidate;
             m_fUnkFD4 = fCost;
             break;
@@ -805,9 +805,9 @@ inline TBOOL TUnk7F0B2760::HitNonSolidObject(ACollisionObject *a_pHit)
     if (a_pHit->m_pOwner->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(
             static_cast<ANTWorldEntity *>(a_pHit->m_pOwner));
-        if ((pBlocker->m_iUnkD0 != 0 && m_iUnk08 == 0) ||
-            (pBlocker->m_iUnkD4 != 0 && m_iUnk0C == 0)) {
-            m_bUnk04 = 1;
+        if ((pBlocker->m_iPreventTeleportIntoArea != 0 && m_iUnk08 == 0) ||
+            (pBlocker->m_iPreventTeleportOutOfArea != 0 && m_iUnk0C == 0)) {
+            m_bBlocked = 1;
             return TTRUE;
         }
     }

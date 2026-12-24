@@ -102,17 +102,17 @@ AWeaponManager::AWeaponManager()
 
 AWeaponManager::~AWeaponManager()
 {
-    m_oUnk4.m_oUnk260.Clear();
+    m_oWeapons.m_oUnk260.Clear();
 }
 
 void AWeaponManager::SaveState()
 {
-    m_oUnk28C.CopyFrom(m_oUnk4);
+    m_oUnk28C.CopyFrom(m_oWeapons);
 }
 
 void AWeaponManager::RestoreState()
 {
-    m_oUnk4.CopyFrom(m_oUnk28C);
+    m_oWeapons.CopyFrom(m_oUnk28C);
     StoreToSave();
 }
 
@@ -126,7 +126,7 @@ void AWeaponManager::SetUnlocked(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
 TINT AWeaponManager::GetCurrentSlot(TINT a_iPlayer)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiUnk278;
     TINT *pWeapon = &pWeapons[a_iPlayer];
     return p[GetWeaponSlotOf(*pWeapon)].m_iUnk14;
 }
@@ -134,13 +134,13 @@ TINT AWeaponManager::GetCurrentSlot(TINT a_iPlayer)
 AWeaponSlot *AWeaponManager::GetWeapons(TINT a_iPlayer)
 {
     if (a_iPlayer == 0)
-        return &m_oUnk4.m_aGroup0[0];
+        return &m_oWeapons.m_aGroup0[0];
     if (a_iPlayer == 1)
-        return &m_oUnk4.m_aGroup1[0];
+        return &m_oWeapons.m_aGroup1[0];
     if (a_iPlayer == 2)
-        return &m_oUnk4.m_aGroup2[0];
+        return &m_oWeapons.m_aGroup2[0];
     if (a_iPlayer == 3) {
-        AWeaponSlot *p = &m_oUnk4.m_aGroup3[0];
+        AWeaponSlot *p = &m_oWeapons.m_aGroup3[0];
         return p;
     }
     return TNULL;
@@ -182,7 +182,7 @@ TINT AWeaponManager::GetPreviousSlot(TINT a_iPlayer, TINT a_iGroup)
 
 void AWeaponManager::SelectNext(TINT a_iPlayer)
 {
-    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
     *p = GetWeaponAt(a_iPlayer, GetNextSlot(a_iPlayer, GetWeaponSlotOf(*p)));
     StoreToSave();
@@ -190,7 +190,7 @@ void AWeaponManager::SelectNext(TINT a_iPlayer)
 
 void AWeaponManager::SelectPrevious(TINT a_iPlayer)
 {
-    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
     *p = GetWeaponAt(a_iPlayer, GetPreviousSlot(a_iPlayer, GetWeaponSlotOf(*p)));
     StoreToSave();
@@ -198,7 +198,7 @@ void AWeaponManager::SelectPrevious(TINT a_iPlayer)
 
 void AWeaponManager::SelectFirst(TINT a_iPlayer)
 {
-    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiUnk278;
     TINT *pWeapon = &pWeapons[a_iPlayer];
     *pWeapon = GetWeaponInSlot(a_iPlayer, 0);
     StoreToSave();
@@ -206,41 +206,41 @@ void AWeaponManager::SelectFirst(TINT a_iPlayer)
 
 void AWeaponManager::InitWeapons()
 {
-    m_oUnk4.m_oGroups.Add(0, &m_oUnk4.m_aGroup0[0]);
-    m_oUnk4.m_oGroups.Add(1, &m_oUnk4.m_aGroup1[0]);
-    m_oUnk4.m_oGroups.Add(2, &m_oUnk4.m_aGroup2[0]);
-    m_oUnk4.m_oGroups.Add(3, &m_oUnk4.m_aGroup3[0]);
+    m_oWeapons.m_oGroups.Add(0, &m_oWeapons.m_aGroup0[0]);
+    m_oWeapons.m_oGroups.Add(1, &m_oWeapons.m_aGroup1[0]);
+    m_oWeapons.m_oGroups.Add(2, &m_oWeapons.m_aGroup2[0]);
+    m_oWeapons.m_oGroups.Add(3, &m_oWeapons.m_aGroup3[0]);
     StoreToSave();
 }
 
 void AWeaponManager::InitNames()
 {
-    m_oUnk4.m_oUnk260.Insert("GhostPunch", 0);
-    m_oUnk4.m_oUnk260.Insert("OverShadow", 1);
-    m_oUnk4.m_oUnk260.Insert("PhaseShift", 2);
-    m_oUnk4.m_oUnk260.Insert("SplitKick", 3);
-    m_oUnk4.m_oUnk260.Insert("BubbleBlower", 4);
-    m_oUnk4.m_oUnk260.Insert("SoakSponge", 5);
-    m_oUnk4.m_oUnk260.Insert("KrabbyPattyThrower", 6);
-    m_oUnk4.m_oUnk260.Insert("FoamGlovesOfDoom", 7);
-    m_oUnk4.m_oUnk260.Insert("VortexBlower", 8);
-    m_oUnk4.m_oUnk260.Insert("ShrinkAScope", 9);
-    m_oUnk4.m_oUnk260.Insert("NeutronFlare", 10);
-    m_oUnk4.m_oUnk260.Insert("QuarterBackGear", 11);
-    m_oUnk4.m_oUnk260.Insert("PocketPoofer", 12);
-    m_oUnk4.m_oUnk260.Insert("ToyZapper", 13);
-    m_oUnk4.m_oUnk260.Insert("SuperSizer", 14);
-    m_oUnk4.m_oUnk260.Insert("SlowTime", 15);
+    m_oWeapons.m_oUnk260.Insert("GhostPunch", 0);
+    m_oWeapons.m_oUnk260.Insert("OverShadow", 1);
+    m_oWeapons.m_oUnk260.Insert("PhaseShift", 2);
+    m_oWeapons.m_oUnk260.Insert("SplitKick", 3);
+    m_oWeapons.m_oUnk260.Insert("BubbleBlower", 4);
+    m_oWeapons.m_oUnk260.Insert("SoakSponge", 5);
+    m_oWeapons.m_oUnk260.Insert("KrabbyPattyThrower", 6);
+    m_oWeapons.m_oUnk260.Insert("FoamGlovesOfDoom", 7);
+    m_oWeapons.m_oUnk260.Insert("VortexBlower", 8);
+    m_oWeapons.m_oUnk260.Insert("ShrinkAScope", 9);
+    m_oWeapons.m_oUnk260.Insert("NeutronFlare", 10);
+    m_oWeapons.m_oUnk260.Insert("QuarterBackGear", 11);
+    m_oWeapons.m_oUnk260.Insert("PocketPoofer", 12);
+    m_oWeapons.m_oUnk260.Insert("ToyZapper", 13);
+    m_oWeapons.m_oUnk260.Insert("SuperSizer", 14);
+    m_oWeapons.m_oUnk260.Insert("SlowTime", 15);
     StoreToSave();
 }
 
 void AWeaponManager::UnlockAll()
 {
     for (TINT i = 0; i < 4; i++) {
-        m_oUnk4.m_aGroup0[i].m_iUnk0 = 1;
-        m_oUnk4.m_aGroup0[i + 4].m_iUnk0 = 1;
-        m_oUnk4.m_aGroup0[i + 8].m_iUnk0 = 1;
-        m_oUnk4.m_aGroup0[i + 12].m_iUnk0 = 1;
+        m_oWeapons.m_aGroup0[i].m_iUnk0 = 1;
+        m_oWeapons.m_aGroup0[i + 4].m_iUnk0 = 1;
+        m_oWeapons.m_aGroup0[i + 8].m_iUnk0 = 1;
+        m_oWeapons.m_aGroup0[i + 12].m_iUnk0 = 1;
     }
     StoreToSave();
 }
@@ -248,10 +248,10 @@ void AWeaponManager::UnlockAll()
 TINT AWeaponManager::SetAllLevels(TINT a_iValue)
 {
     for (TINT i = 0; i < 4; i++) {
-        m_oUnk4.m_aGroup0[i].m_iUnk1C = a_iValue;
-        m_oUnk4.m_aGroup0[i + 4].m_iUnk1C = a_iValue;
-        m_oUnk4.m_aGroup0[i + 8].m_iUnk1C = a_iValue;
-        m_oUnk4.m_aGroup0[i + 12].m_iUnk1C = a_iValue;
+        m_oWeapons.m_aGroup0[i].m_iUnk1C = a_iValue;
+        m_oWeapons.m_aGroup0[i + 4].m_iUnk1C = a_iValue;
+        m_oWeapons.m_aGroup0[i + 8].m_iUnk1C = a_iValue;
+        m_oWeapons.m_aGroup0[i + 12].m_iUnk1C = a_iValue;
     }
     StoreToSave();
     return 1;

@@ -89,9 +89,9 @@ public:
     // unit's .rodata (0x80092F50) but no retained code uses it.
     static TSTRIPPED TFLOAT StrippedNegOne();
 
-    ANTCharEntity *m_pUnk2E0; // 0x2E0: the ghost it is reserved for
-    TFLOAT m_fUnk2E4;         // 0x2E4: the time before the next fidget
-    TFLOAT m_fUnk2E8;         // 0x2E8: the time before the next summon
+    ANTCharEntity *m_pReservedFor; // 0x2E0: the ghost it is reserved for
+    TFLOAT m_fFidgetTime;         // 0x2E4: the time before the next fidget
+    TFLOAT m_fSummonTime;         // 0x2E8: the time before the next summon
     TFLOAT m_fUnk2EC;         // 0x2EC: the ghost tests this time
     ANTCharEntity *m_pGhost;  // 0x2F0: the possessing ghost
     AZombieBaseSpawn m_oSpawn; // 0x2F4: the enemy to spawn
@@ -99,12 +99,12 @@ public:
     TINT m_iUnk308;           // 0x308
     AGhost *m_apGhosts[4];    // 0x30C: its summoned ghosts
     TINT m_iNumGhosts;        // 0x31C
-    TBOOL m_bUnk320;          // 0x320: the target was told
+    TBOOL m_bTargetTold;          // 0x320: the target was told
     ANTWorldEntity *m_pTarget; // 0x324
-    TINT m_iUnk328;           // 0x328: stunned (fn_7F1A5FAC)
-    TFLOAT m_fUnk32C;         // 0x32C: the stun time
-    TFLOAT m_fUnk330;         // 0x330: the stun time left
-    ADizzyStars *m_pUnk334;  // 0x334: the stun effect
+    TINT m_iStunned;           // 0x328: stunned (fn_7F1A5FAC)
+    TFLOAT m_fStunTime;         // 0x32C: the stun time
+    TFLOAT m_fStunTimeLeft;         // 0x330: the stun time left
+    ADizzyStars *m_pDizzyStars;  // 0x334: the stun effect
     TUINT8 m_aUnk338[8];      // 0x338..0x33F: not used in this unit
 };
 
@@ -116,7 +116,7 @@ inline TBOOL AZombieBase::IsPossessed() const { return m_oSpawn.m_iType != -1 ||
 
 // The inline virtual functions, in the order the original emits them.
 inline TINT AZombieBase::Unk7F1A6650() { return -1; }
-inline TINT AZombieBase::CanBeControlled() { return IsPossessed() && m_iUnk328; }
+inline TINT AZombieBase::CanBeControlled() { return IsPossessed() && m_iStunned; }
 inline TBOOL AZombieBase::IsHostile() { return IsPossessed(); }
 inline TINT AZombieBase::IsDead() { return 0; }
 inline TFLOAT AZombieBase::GetFollowerSize() { return 2.5f; }

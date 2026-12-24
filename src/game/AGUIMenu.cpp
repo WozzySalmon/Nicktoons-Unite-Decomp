@@ -447,12 +447,12 @@ void AGUIMenu::SetHint(const TWCHAR *a_wszText)
     m_oUnk3C = a_wszText;
     const TWCHAR *wszString = m_oUnk3C.GetString(0);
     T2GUITextBox *pText = m_pUnk2C;
-    pText->m_pUnk4C = (void *)wszString;
-    pText->m_iUnk5C = 1;
+    pText->m_wszText = (void *)wszString;
+    pText->m_iHeightDirty = 1;
     TFLOAT fWidth = AMenuFont::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk2C;
     pText2->m_fUnk34 = fWidth;
-    pText2->m_iUnk5C = 1;
+    pText2->m_iHeightDirty = 1;
     m_pUnk2C->m_iUnk30 = m_pUnk2C->m_iUnk2C = 4;
     m_pTitle->m_pContent->AddChildTail(m_pUnk2C);
 }
@@ -482,12 +482,12 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     m_oUnk5C = a_wszText;
     const TWCHAR *wszString = m_oUnk5C.GetString(0);
     T2GUITextBox *pText = m_pUnk54;
-    pText->m_pUnk4C = (void *)wszString;
-    pText->m_iUnk5C = 1;
+    pText->m_wszText = (void *)wszString;
+    pText->m_iHeightDirty = 1;
     TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk5C.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk54;
     pText2->m_fUnk34 = fTextWidth;
-    pText2->m_iUnk5C = 1;
+    pText2->m_iHeightDirty = 1;
     m_pUnk54->m_iUnk30 = m_pUnk54->m_iUnk2C = 4;
     m_pUnk54->m_iUnk3C = a_uiColour;
     TFLOAT fWidth, fHeight;
@@ -516,12 +516,12 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     m_oUnk48 = a_wszText;
     const TWCHAR *wszString = m_oUnk48.GetString(0);
     T2GUITextBox *pText = m_pUnk30;
-    pText->m_pUnk4C = (void *)wszString;
-    pText->m_iUnk5C = 1;
+    pText->m_wszText = (void *)wszString;
+    pText->m_iHeightDirty = 1;
     TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk48.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk30;
     pText2->m_fUnk34 = fTextWidth;
-    pText2->m_iUnk5C = 1;
+    pText2->m_iHeightDirty = 1;
     m_pUnk30->m_iUnk30 = m_pUnk30->m_iUnk2C = 4;
     m_pUnk30->m_iUnk3C = a_uiColour;
     TFLOAT *pfTransform = &m_pUnk30->m_oTransform.m_aVectors[0].x;

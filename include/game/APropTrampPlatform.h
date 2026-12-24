@@ -25,11 +25,11 @@ public:
     virtual void Bounce(); // slot 85
     virtual void CreateAnimations(); // slot 90
 
-    APropTramp *m_pUnk270;   // 0x270, the trampoline it carries
-    ANamedAnimation *m_pUnk274; // 0x274, the named animation it adds
+    APropTramp *m_pTramp;   // 0x270, the trampoline it carries
+    ANamedAnimation *m_pTrampAnimation; // 0x274, the named animation it adds
     TFLOAT m_fUnk278;        // 0x278
-    TBOOL m_iUnk27C;         // 0x27C
-    TPString8 m_strUnk280;   // 0x280, "Stopper"
+    TBOOL m_iLiftPattern;         // 0x27C
+    TPString8 m_strStopper;   // 0x280, "Stopper"
     TUINT8 m_aUnk284[0xC];   // 0x284..0x28F, to the class's 0x290 alignment
 };
 

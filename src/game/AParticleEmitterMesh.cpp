@@ -156,7 +156,7 @@ void AParticleEmitterMesh::Render()
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TNodeList<AParticle>::Iterator it = TNULL;
     TMatrix44 &rWorldView = pContext->m_oWorldViewMatrix;
-    TFLOAT fAlpha = pContext->m_fUnk3B0;
+    TFLOAT fAlpha = pContext->m_fAlphaBlend;
     TModelLOD &rLOD = m_pUnkC->m_pUnk4->m_pModel->GetModel()->m_LODs[0];
 
     m_pUnkC->m_pUnk4->m_pSkeleton->UpdateState();
@@ -180,13 +180,13 @@ void AParticleEmitterMesh::Render()
         TMatrix44 oModelView;
         oModelView.Multiply(rWorldView, oMatrix);
         pContext->SetModelViewMatrix(oModelView);
-        pContext->m_fUnk3B0 = it->GetAlpha();
+        pContext->m_fAlphaBlend = it->GetAlpha();
 
         for (TINT i = 0; i < rLOD.iNumMeshes; i++)
             rLOD.ppMeshes[i]->Render();
     }
     pContext->m_uiClipFlags = 0x3F;
-    pContext->m_fUnk3B0 = fAlpha;
+    pContext->m_fAlphaBlend = fAlpha;
 }
 
 TINT AParticleEmitterMesh::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,

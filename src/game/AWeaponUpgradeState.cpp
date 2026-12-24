@@ -16,7 +16,7 @@
 TDEFINE_CLASS(AWeaponUpgradeState, ANTGameState, 0, 4);
 
 AWeaponUpgradeState::AWeaponUpgradeState()
-    : m_pUnk58(TNULL), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_iUnk64(0), m_iUnk68(2), m_fUnk6C(0.0f), m_iUnk70(2), m_iUnk74(0)
+    : m_pUnk58(TNULL), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_iUnk64(0), m_iPage(2), m_fUpgradeMeter(0.0f), m_iLastPage(2), m_iSavedHudFlags(0)
 {
     TBOOL bCreated = TTRUE;
     if (APlayerManager::ms_pSingleton == TNULL)
@@ -39,8 +39,8 @@ AWeaponUpgradeState::~AWeaponUpgradeState()
 
 TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk68 != 2) {
-        if (m_iUnk68 == 1)
+    if (m_iPage != 2) {
+        if (m_iPage == 1)
             AGameLoader::EndLevel(0x12, 0);
         else {
             g_oTheApp.SetUnk74(1);
@@ -50,10 +50,10 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (m_pUnk5C != TNULL) {
-        m_fUnk6C += 2.0f * a_fDeltaTime;
-        Unk7F28FBE8(&m_fUnk6C);
+        m_fUpgradeMeter += 2.0f * a_fDeltaTime;
+        Unk7F28FBE8(&m_fUpgradeMeter);
 
-        TFLOAT fValue = (Unk7F312390(m_fUnk6C) + 1.0f) * 0.5f;
+        TFLOAT fValue = (Unk7F312390(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
         fValue = TMath::Max(fFloor, fValue);
         m_pUnk5C->m_iUnk3C = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
@@ -75,7 +75,7 @@ void AWeaponUpgradeState::OnInsertion()
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk58);
 
     m_pUnk5C = new T2GUIPolygon();
-    m_pUnk5C->CreateMetalOverlay(&m_fUnk6C);
+    m_pUnk5C->CreateMetalOverlay(&m_fUpgradeMeter);
     lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pUnk58);
 
     m_pUnk60 = new TUnk7F1D06E4(this);
@@ -85,7 +85,7 @@ void AWeaponUpgradeState::OnInsertion()
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
 
-    m_iUnk74 = (TINT)AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags;
+    m_iSavedHudFlags = (TINT)AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags;
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(0);
 
     AMusicManager::ms_pSingleton->m_iUnk44 = 0;
@@ -121,7 +121,7 @@ void AWeaponUpgradeState::OnRemoval()
         m_pUnk60 = TNULL;
     }
 
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk74);
+    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
 
     AMusicManager::ms_pSingleton->m_iUnk44 = 1;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 0);
@@ -160,7 +160,7 @@ void AWeaponUpgradeState::ShowUpgradePage()
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
-    m_iUnk70 = 2;
+    m_iLastPage = 2;
 }
 
 void AWeaponUpgradeState::ShowUndoQuestion()
@@ -177,7 +177,7 @@ void AWeaponUpgradeState::ShowUndoQuestion()
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
     m_pUnk60->Layout();
-    m_iUnk70 = 0;
+    m_iLastPage = 0;
 }
 
 void AWeaponUpgradeState::ShowKeepQuestion()
@@ -194,7 +194,7 @@ void AWeaponUpgradeState::ShowKeepQuestion()
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
     m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
     m_pUnk60->Layout();
-    m_iUnk70 = 1;
+    m_iLastPage = 1;
 }
 
 void AWeaponUpgradeState::ShowSavingPage()
@@ -212,7 +212,7 @@ void AWeaponUpgradeState::ShowSavingPage()
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
-    m_iUnk70 = 2;
+    m_iLastPage = 2;
 }
 
 void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
@@ -229,12 +229,12 @@ void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
     m_pUnk60->SetDimensions(fWidth, fHeight);
     m_pUnk60->Layout();
     m_pUnk58->m_iUnk3C = -1;
-    m_iUnk70 = 2;
+    m_iLastPage = 2;
 }
 
 void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
 {
-    TINT iPage = m_iUnk68;
+    TINT iPage = m_iPage;
     if (iPage != 2)
         return;
 
@@ -246,11 +246,11 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
         ShowKeepQuestion();
         break;
     case 10:
-        if (m_iUnk70 == 1) {
+        if (m_iLastPage == 1) {
             AWeaponManager::ms_pSingleton->RestoreState();
             ATokenManager::ms_pSingleton->m_aiOld = ATokenManager::ms_pSingleton->m_aiNew;
             ATokenManager::ms_pSingleton->StoreToSave();
-        } else if (m_iUnk70 == 0) {
+        } else if (m_iLastPage == 0) {
             AWeaponManager::ms_pSingleton->SaveState();
             ATokenManager::ms_pSingleton->m_aiNew = ATokenManager::ms_pSingleton->m_aiOld;
         }
@@ -270,16 +270,16 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
     case 5:
         m_pUnk58->m_iUnk3C = -1;
         g_oTheApp.SetUnk78(0);
-        m_iUnk70 = iPage;
+        m_iLastPage = iPage;
         g_oTheApp.SetUnk74(1);
         RemoveSelf();
         break;
     case 6:
         m_pUnk58->m_iUnk3C = 0xFF;
-        m_iUnk68 = 1;
+        m_iPage = 1;
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);
-        m_iUnk70 = 2;
+        m_iLastPage = 2;
         break;
     }
 }
@@ -302,7 +302,7 @@ void T2GUIPolygon::CreateMetalBackground()
     T2GUITextureSection *pEntry = Unk7F2AECAC("MetalChunk");
     pEntry->m_pUnk18->Unk7(6);
     this->CreateBuffers(4);
-    this->m_pUnk4C = pEntry->m_pUnk18;
+    this->m_pMaterial = pEntry->m_pUnk18;
     this->m_iUnk3C = -1;
     TVector2 *pPositions = (TVector2 *)this->m_pFloats54;
     pPositions[0].Set(0.0f, 0.0f);
@@ -328,7 +328,7 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
 
     pEntry = Unk7F2AECAC("MetalOverlay");
     this->CreateBuffers(4);
-    this->m_pUnk4C = pEntry->m_pUnk18;
+    this->m_pMaterial = pEntry->m_pUnk18;
     *a_pfValue = 0.0f;
     // A grey from the helper (alpha 1.0f): its 1.0f is pooled before 255.0f.
     TFLOAT fShade = Unk7F312390(0.0f);

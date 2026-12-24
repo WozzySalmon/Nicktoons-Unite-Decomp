@@ -26,8 +26,8 @@ public:
     TSTRIPPED TFLOAT UnkStrippedZero();
     TSTRIPPED TFLOAT UnkStrippedNegOne();
 
-    TINT m_iUnkD0;   // 0xD0, "PreventTeleportIntoArea"
-    TINT m_iUnkD4;   // 0xD4, "PreventTeleportOutOfArea"
+    TINT m_iPreventTeleportIntoArea;   // 0xD0, "PreventTeleportIntoArea"
+    TINT m_iPreventTeleportOutOfArea;   // 0xD4, "PreventTeleportOutOfArea"
     TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
 };
 

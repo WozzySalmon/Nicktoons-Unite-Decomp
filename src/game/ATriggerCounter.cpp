@@ -23,7 +23,7 @@ TINT GetItemByName(const TCHAR *a_szName) __asm__("GetItemByName__FPCc");
 ATriggerCounter::ATriggerCounter()
     : m_iCounter(0)
     , m_pActivator(TNULL)
-    , m_iUnk1B0(0)
+    , m_iCounting(0)
     , m_bShowCounterHud(TFALSE)
     , m_iCounterType(0)
 {
@@ -39,7 +39,7 @@ void ATriggerCounter::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->GetString(m_strActivator, "Activator");
     a_pProperties->GetInt(m_iCounter, "Counter");
-    m_iUnkE4 = m_iCounter;
+    m_iStartCounter = m_iCounter;
     a_pProperties->GetIntAsBool(m_bShowCounterHud, "ShowCounterHud");
     AEntityParam *pProperty = a_pProperties->FindParam("StartTargets");
     if (pProperty && pProperty->m_iUnk08 == 7) {
@@ -79,9 +79,9 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         return;
 
     if (a_pUnk == m_pActivator) {
-        if (m_iUnk1B0 == 0) {
-            m_iUnk1B0 = 1;
-            ASubquestItemManager::ms_pSingleton->m_iUnk14 = m_iCounterType;
+        if (m_iCounting == 0) {
+            m_iCounting = 1;
+            ASubquestItemManager::ms_pSingleton->m_iCurrentItem = m_iCounterType;
             ASubquestItemManager::ms_pSingleton->ClearTokens();
             if (m_bShowCounterHud) {
                 AWorldStateView::ms_pSingleton->m_pUnk60->ShowComplete(0);
@@ -99,15 +99,15 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
                 } while (*ppTarget);
             }
         }
-    } else if (m_iUnk1B0 == 1) {
+    } else if (m_iCounting == 1) {
         // Each entity counts once: its name is kept in the first free slot.
         TINT i;
-        for (i = 0; i < 16 && m_aUnkE8[i].Length(); i++) {
-            if (m_aUnkE8[i].CompareNoCase(TPString8(a_pUnk->m_strEntityName).GetString(), -1) == 0)
+        for (i = 0; i < 16 && m_astrTriggerNames[i].Length(); i++) {
+            if (m_astrTriggerNames[i].CompareNoCase(TPString8(a_pUnk->m_strEntityName).GetString(), -1) == 0)
                 return;
         }
         if (i < 16)
-            m_aUnkE8[i] = TPString8(a_pUnk->m_strEntityName).GetString();
+            m_astrTriggerNames[i] = TPString8(a_pUnk->m_strEntityName).GetString();
         m_iCounter--;
         APlayerManager::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
         if (m_bShowCounterHud)

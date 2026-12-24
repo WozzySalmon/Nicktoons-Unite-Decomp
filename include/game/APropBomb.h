@@ -51,9 +51,9 @@ public:
     void StartExplosion();
 
 
-    TINT m_iUnk250;      // 0x250: the bomb's index, read by the manager
-    TINT m_iUnk254;      // 0x254: the bomb's state
-    TFLOAT m_fUnk258;    // 0x258: the countdown
+    TINT m_iBombIndex;      // 0x250: the bomb's index, read by the manager
+    TINT m_iBombState;      // 0x254: the bomb's state
+    TFLOAT m_fFuseTime;    // 0x258: the countdown
     TINT m_iUnk25C;      // 0x25C: passed to the animation's constructor
     TRef<AModelInstance> m_oRef260;    // 0x260
     TRef<AModelInstance> m_oRef264;    // 0x264

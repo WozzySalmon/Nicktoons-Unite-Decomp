@@ -25,7 +25,7 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 TDEFINE_CLASS(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
 
 APropCalamitousBarrier::APropCalamitousBarrier()
-    : m_iUnk170(0), m_fUnk17C(0.0f), m_fUnk180(0.5f), m_fUnk184(1.0f), m_fUnk174(0.0f), m_fUnk178(1.0f)
+    : m_iBarrierState(0), m_fCycleTime(0.0f), m_fAlphaRangeMin(0.5f), m_fAlphaRangeMax(1.0f), m_fFadeTime(0.0f), m_fFadeCycleTime(1.0f)
 {
     for (TINT i = 0; i < 3; i++)
         m_aModels19C[i] = TNULL;
@@ -52,18 +52,18 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
     if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1)
         m_pAnimD0->GetModelRef()->SetUVWrap(0, 0);
 
-    m_fUnk178 = 1.0f;
-    a_pProperties->GetFloat(m_fUnk178, "FadeCycleTime");
-    m_fUnk180 = 0.5f;
-    a_pProperties->GetFloat(m_fUnk180, "AlphaRangeMin");
-    m_fUnk184 = 1.0f;
-    a_pProperties->GetFloat(m_fUnk184, "AlphaRangeMax");
+    m_fFadeCycleTime = 1.0f;
+    a_pProperties->GetFloat(m_fFadeCycleTime, "FadeCycleTime");
+    m_fAlphaRangeMin = 0.5f;
+    a_pProperties->GetFloat(m_fAlphaRangeMin, "AlphaRangeMin");
+    m_fAlphaRangeMax = 1.0f;
+    a_pProperties->GetFloat(m_fAlphaRangeMax, "AlphaRangeMax");
 
     TFLOAT fU = 0.0f;
     TFLOAT fV = 0.0f;
     a_pProperties->GetFloat(fU, "UVScroll1_U");
     a_pProperties->GetFloat(fV, "UVScroll1_V");
-    m_oUnk188.Set(fU, fV);
+    m_oScroll.Set(fU, fV);
 
     TPString8 oName;
     TString8 oFormat((T2Allocator *)TNULL);
@@ -85,7 +85,7 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetFloat(fU, oFormat);
         oFormat.Format("UVScroll%d_V", i + 2);
         a_pProperties->GetFloat(fV, oFormat);
-        m_aUnk1A8[i].Set(fU, fV);
+        m_aScrolls[i].Set(fU, fV);
     }
 }
 
@@ -102,29 +102,29 @@ void APropCalamitousBarrier::PostCreate()
 
 void APropCalamitousBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk170 == 0) {
-        m_iUnk170 = 1;
-        m_fUnk174 = 0.0f;
+    if (m_iBarrierState == 0) {
+        m_iBarrierState = 1;
+        m_fFadeTime = 0.0f;
     }
 }
 
 void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fMaxAlpha;
-    switch (m_iUnk170) {
+    switch (m_iBarrierState) {
     case 1: {
-        m_fUnk174 += a_fDeltaTime;
-        if (m_fUnk174 > 2.0f) {
+        m_fFadeTime += a_fDeltaTime;
+        if (m_fFadeTime > 2.0f) {
             for (TINT i = 0; i < 3; i++) {
                 if (m_aModels19C[i])
                     m_aModels19C[i]->SetVisible(0);
             }
-            m_iUnk170 = 2;
+            m_iBarrierState = 2;
             SetVisible(0);
             SetInHash(TFALSE);
             return;
         } else {
-            fMaxAlpha = 1.0f - m_fUnk174 * 0.5f;
+            fMaxAlpha = 1.0f - m_fFadeTime * 0.5f;
         }
         break;
     }
@@ -136,25 +136,25 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (m_ucEntityBits & 0x10) {
-        m_fUnk17C += a_fDeltaTime;
-        TFLOAT fAlpha = Unk7F312518(m_fUnk17C * lbl_801984D0 * m_fUnk178) + 1.0f;
+        m_fCycleTime += a_fDeltaTime;
+        TFLOAT fAlpha = Unk7F312518(m_fCycleTime * lbl_801984D0 * m_fFadeCycleTime) + 1.0f;
         fAlpha *= 0.5f;
-        fAlpha = fAlpha * (m_fUnk184 - m_fUnk180) + m_fUnk180;
+        fAlpha = fAlpha * (m_fAlphaRangeMax - m_fAlphaRangeMin) + m_fAlphaRangeMin;
         if (fAlpha > fMaxAlpha)
             fAlpha = fMaxAlpha;
 
         m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
         m_pAnimD0->GetModelRef()->SetOpacity(fAlpha);
         if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1) {
-            m_oUnk188.Update(a_fDeltaTime);
-            m_pAnimD0->GetModelRef()->SetFXMeshValues(m_oUnk188.m_fUnk0, 0, m_oUnk188.GetUnk4(), 0);
+            m_oScroll.Update(a_fDeltaTime);
+            m_pAnimD0->GetModelRef()->SetFXMeshValues(m_oScroll.m_fUnk0, 0, m_oScroll.GetUnk4(), 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {
                 m_aModels19C[i]->SetOpacity(fAlpha);
                 if (m_aModels19C[i]->HasFXMaterial() == 1) {
-                    m_aUnk1A8[i].Update(a_fDeltaTime);
-                    m_aModels19C[i]->SetFXMeshValues(m_aUnk1A8[i].m_fUnk0, 0, m_aUnk1A8[i].GetUnk4(), 0);
+                    m_aScrolls[i].Update(a_fDeltaTime);
+                    m_aModels19C[i]->SetFXMeshValues(m_aScrolls[i].m_fUnk0, 0, m_aScrolls[i].GetUnk4(), 0);
                 }
             }
         }

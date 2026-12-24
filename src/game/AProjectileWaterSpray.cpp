@@ -22,8 +22,8 @@ TDEFINE_CLASS(AProjectileWaterSpray, AProjectile, 0x10000, 16);
 AProjectileWaterSpray::AProjectileWaterSpray()
     : AProjectile(2)
 {
-    m_pUnk40 = TNULL;
-    m_pUnk60 = TNULL;
+    m_pSource = TNULL;
+    m_pParticle = TNULL;
 }
 
 AProjectileWaterSpray::~AProjectileWaterSpray() {}
@@ -36,26 +36,26 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
     vDir.Normalise();
     AProjectile::Update(a_fDeltaTime);
 
-    m_pUnk60->m_vUnk10 = m_vUnk10;
+    m_pParticle->m_vUnk10 = m_vUnk10;
     TVector4 vNormal = m_vUnk20;
     vNormal.Normalise();
     vNormal.w = 1.0f;
     TVector4 vDirection = vNormal;
     vDirection.Add(m_vUnk50);
     vDirection.Normalise();
-    AParticle *pParticle = m_pUnk60;
+    AParticle *pParticle = m_pParticle;
     for (TINT i = 0; i < 4; i++)
         (&pParticle->m_fUnk6C)[i] = vDirection.AsArray()[i];
 
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
     TUnk8008C780Obj oCallback;
-    oCallback.m_pUnk04 = this;
+    oCallback.m_pProjectile = this;
     ACollisionHitList oHits;
 
     ACollisionManager2 *pManager = ACollisionManager2::GetSingleton();
     TObject *pIgnore = TNULL;
-    if (m_pUnk40 != TNULL)
-        pIgnore = m_pUnk40->m_pUnk20;
+    if (m_pSource != TNULL)
+        pIgnore = m_pSource->m_pUnk20;
 
     ACollisionObject *pResult = pManager->CollideRay(
         vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, lbl_80198068);
@@ -109,9 +109,9 @@ void AProjectileWaterSpray::Finish()
         return;
 
     AProjectile::Finish();
-    m_pUnk60->Reset();
-    m_pUnk60 = TNULL;
-    m_pUnk40 = TNULL;
+    m_pParticle->Reset();
+    m_pParticle = TNULL;
+    m_pSource = TNULL;
 }
 
 void AProjectileWaterSpray::OnLifeTimeEnd()
@@ -122,9 +122,9 @@ void AProjectileWaterSpray::OnLifeTimeEnd()
 void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
                                        TINT a_iType, TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44)
 {
-    m_pUnk40 = (TUnk7F063540Source *)a_pEntity;
+    m_pSource = (TUnk7F063540Source *)a_pEntity;
     m_fUnk44 = a_fUnk44;
-    m_pUnk60 = a_pParticle;
+    m_pParticle = a_pParticle;
     m_vUnk50 = a_rVec;
     m_iUnk64 = a_iUnk64;
     a_pParticle->m_vUnk10 = m_vUnk10;
@@ -136,11 +136,11 @@ inline TBOOL TUnk8008C780Obj::HitNonSolidObject(ACollisionObject *a_pHit)
     if (a_pHit->m_pOwner->IsA(&APropTrigger::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.OnTouched(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
+        rEntity.OnTouched(*static_cast<TObject *>(m_pProjectile), TNULL, TNULL, TNULL);
     } else if (a_pHit->m_pOwner->IsA(&APropWater::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.OnTouched(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
+        rEntity.OnTouched(*static_cast<TObject *>(m_pProjectile), TNULL, TNULL, TNULL);
     }
     return TFALSE;
 }

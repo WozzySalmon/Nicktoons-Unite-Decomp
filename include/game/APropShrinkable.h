@@ -24,10 +24,10 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual TINT CanBeShrunk() { return 1; } // slot 40
-    virtual bool IsResizing() { return m_iUnk160 == 1; } // slot 41
-    virtual TINT IsResized() { return m_iUnk160 == 3; } // slot 42
+    virtual bool IsResizing() { return m_iShrinkState == 1; } // slot 41
+    virtual TINT IsResized() { return m_iShrinkState == 3; } // slot 42
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
-    virtual void Unk7F16BF0C(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 72: stores at +0x180
+    virtual void Unk7F16BF0C(TINT a_iUnk) { m_iShrinkForever = a_iUnk; } // slot 72: stores at +0x180
 
     // Called by slot 11 to test whether there is room to shrink.
     TBOOL HasRoomToGrow();
@@ -42,16 +42,16 @@ public:
 
     AStaticMesh m_oUnk110;      // 0x110
     ACollisionObject *m_pFilter;     // 0x140
-    ACollisionObject *m_pUnk144;     // 0x144: the entity's original filter
+    ACollisionObject *m_pFullSizeCollision;     // 0x144: the entity's original filter
     TUINT8 m_aUnk148[0x8];       // 0x148..0x14F
     TVector4 m_vUnk150;          // 0x150
-    TINT m_iUnk160;              // 0x160: the state read by slot 11
-    TFLOAT m_fUnk164;            // 0x164: time left before shrinking again
-    TFLOAT m_fUnk168;            // 0x168: "ShrinkTime"
+    TINT m_iShrinkState;              // 0x160: the state read by slot 11
+    TFLOAT m_fShrinkTimeLeft;            // 0x164: time left before shrinking again
+    TFLOAT m_fShrinkTime;            // 0x168: "ShrinkTime"
     TUINT8 m_aUnk16C[0x4];       // 0x16C..0x16F
-    TVector4 m_vUnk170;          // 0x170: "ShrinkScale"
-    TINT m_iUnk180;              // 0x180: set when ShrinkTime is 0
-    TFLOAT m_fUnk184;            // 0x184: animation time
+    TVector4 m_vShrinkScale;          // 0x170: "ShrinkScale"
+    TINT m_iShrinkForever;              // 0x180: set when ShrinkTime is 0
+    TFLOAT m_fShrinkAnimationTime;            // 0x184: animation time
     TUINT8 m_aUnk188[0x8];       // 0x188..0x18F
 };
 
@@ -67,7 +67,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
-    TINT m_iUnk190;        // 0x190: set the first time the slot is used
+    TINT m_iTriggered;        // 0x190: set the first time the slot is used
     TUINT8 m_aUnk194[0xC]; // 0x194
 };
 

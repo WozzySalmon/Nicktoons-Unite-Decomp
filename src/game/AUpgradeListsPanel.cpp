@@ -41,7 +41,7 @@ public:
     {
         g_oUnk8012CEF4.Update(a_fDeltaTime);
         g_fUnk80195D28 = a_fDeltaTime * 4.0f + g_fUnk80195D28;
-        g_fUnk80195D2C = a_fDeltaTime * g_oUnk8012CEF4.m_fUnk10 + g_fUnk80195D2C;
+        g_fUnk80195D2C = a_fDeltaTime * g_oUnk8012CEF4.m_fValue + g_fUnk80195D2C;
         Unk7F28FBE8(&g_fUnk80195D28);
     }
 };
@@ -58,8 +58,8 @@ struct TUnk7F1D41B4Slot {
 
 AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgradePanel(a_pState)
 {
-    m_iUnk78 = 13;
-    m_iUnk7C = 0;
+    m_iResult = 13;
+    m_iLeaving = 0;
 
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
@@ -82,81 +82,81 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     // One running index for the four lists: the original addresses aSlots
     // and m_apUnk50 through registers holding i * 16 and i * 4.
     TINT i = 0;
-    m_apUnk50[i] = new ADannyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i] = new ADannyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
-    m_apUnk50[i] = new ABobUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i] = new ABobUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
-    m_apUnk50[i] = new ATimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i] = new ATimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
-    m_apUnk50[i] = new AJimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i] = new AJimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
 
     // The row the prompts are in, under the last list.
-    TFLOAT fListY = m_apUnk50[3]->m_pUnk78->m_oTransform.m_aVectors[2].y;
-    m_apUnk50[3]->m_pUnk78->GetDimensions(fWidth, fHeight);
+    TFLOAT fListY = m_apLists[3]->m_pUnk78->m_oTransform.m_aVectors[2].y;
+    m_apLists[3]->m_pUnk78->GetDimensions(fWidth, fHeight);
 
-    m_pUnk74 = new T2GUIElement();
-    m_pUnk74->SetDimensions(fWidth * 1.9f, 48.0f);
-    m_pUnk74->SetAttachment(4, 4);
+    m_pPromptRow = new T2GUIElement();
+    m_pPromptRow->SetDimensions(fWidth * 1.9f, 48.0f);
+    m_pPromptRow->SetAttachment(4, 4);
     TFLOAT fGap = 10.0f;
-    m_pUnk74->SetTransform(0.0f, fHeight * 0.5f + fListY + fGap, 0.0f);
-    pRoot->AddChildTail(m_pUnk74);
+    m_pPromptRow->SetTransform(0.0f, fHeight * 0.5f + fListY + fGap, 0.0f);
+    pRoot->AddChildTail(m_pPromptRow);
 
     TFLOAT fPromptX;
     TFLOAT fPromptWidth, fPromptHeight;
 
-    m_apUnk60[0] = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
-    m_apUnk60[0]->UpdateIcon();
-    m_apUnk60[0]->SetAttachment(3, 0);
-    m_apUnk60[0]->SetTransform(0.0f, 0.0f, 0.0f);
-    m_apUnk60[0]->GetDimensions(fPromptWidth, fPromptHeight);
+    m_apPrompts[0] = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
+    m_apPrompts[0]->UpdateIcon();
+    m_apPrompts[0]->SetAttachment(3, 0);
+    m_apPrompts[0]->SetTransform(0.0f, 0.0f, 0.0f);
+    m_apPrompts[0]->GetDimensions(fPromptWidth, fPromptHeight);
     fPromptX = fPromptWidth + fGap;
-    m_pUnk74->AddChildTail(m_apUnk60[0]);
+    m_pPromptRow->AddChildTail(m_apPrompts[0]);
 
-    m_apUnk60[1] = new AButtonHint(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
-    m_apUnk60[1]->UpdateIcon();
-    m_apUnk60[1]->SetAttachment(3, 0);
-    m_apUnk60[1]->SetTransform(fPromptX, 0.0f, 0.0f);
-    m_apUnk60[1]->GetDimensions(fPromptWidth, fPromptHeight);
+    m_apPrompts[1] = new AButtonHint(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
+    m_apPrompts[1]->UpdateIcon();
+    m_apPrompts[1]->SetAttachment(3, 0);
+    m_apPrompts[1]->SetTransform(fPromptX, 0.0f, 0.0f);
+    m_apPrompts[1]->GetDimensions(fPromptWidth, fPromptHeight);
     fPromptX += fPromptWidth + fGap;
-    m_pUnk74->AddChildTail(m_apUnk60[1]);
+    m_pPromptRow->AddChildTail(m_apPrompts[1]);
 
-    m_apUnk60[2] = new AButtonHint(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
-    m_apUnk60[2]->UpdateIcon();
-    m_apUnk60[2]->SetAttachment(3, 0);
-    m_apUnk60[2]->SetTransform(fPromptX, 0.0f, 0.0f);
-    m_apUnk60[2]->GetDimensions(fPromptWidth, fPromptHeight);
+    m_apPrompts[2] = new AButtonHint(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
+    m_apPrompts[2]->UpdateIcon();
+    m_apPrompts[2]->SetAttachment(3, 0);
+    m_apPrompts[2]->SetTransform(fPromptX, 0.0f, 0.0f);
+    m_apPrompts[2]->GetDimensions(fPromptWidth, fPromptHeight);
     fPromptX += fPromptWidth + fGap;
-    m_pUnk74->AddChildTail(m_apUnk60[2]);
+    m_pPromptRow->AddChildTail(m_apPrompts[2]);
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x3B8);
-    m_apUnk60[3] = new AButtonHint(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
-    m_apUnk60[3]->UpdateIcon();
-    m_apUnk60[3]->SetAttachment(3, 0);
-    m_apUnk60[3]->SetTransform(fPromptX, 0.0f, 0.0f);
-    m_apUnk60[3]->GetDimensions(fPromptWidth, fPromptHeight);
-    m_pUnk74->AddChildTail(m_apUnk60[3]);
+    m_apPrompts[3] = new AButtonHint(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
+    m_apPrompts[3]->UpdateIcon();
+    m_apPrompts[3]->SetAttachment(3, 0);
+    m_apPrompts[3]->SetTransform(fPromptX, 0.0f, 0.0f);
+    m_apPrompts[3]->GetDimensions(fPromptWidth, fPromptHeight);
+    m_pPromptRow->AddChildTail(m_apPrompts[3]);
 
-    m_pUnk74->GetDimensions(fWidth, fHeight);
+    m_pPromptRow->GetDimensions(fWidth, fHeight);
 
-    m_pUnk70 = new TUnk7F1D4F50();
-    Unk7F2AE9D0(m_pUnk70, AMenuFont::ms_pSingleton, fWidth);
-    m_pUnk70->SetAttachment(3, 0);
-    m_pUnk70->SetText(T2Locale::ms_pSingleton->GetString(0x407));
-    m_pUnk70->SetScale(fScale);
-    m_pUnk70->SetUnk58(0);
-    m_pUnk70->SetTransform(0.0f, 15.0f, 0.0f);
-    m_pUnk74->AddChildTail(m_pUnk70);
+    m_pHint = new TUnk7F1D4F50();
+    Unk7F2AE9D0(m_pHint, AMenuFont::ms_pSingleton, fWidth);
+    m_pHint->SetAttachment(3, 0);
+    m_pHint->SetText(T2Locale::ms_pSingleton->GetString(0x407));
+    m_pHint->SetScale(fScale);
+    m_pHint->SetUnk58(0);
+    m_pHint->SetTransform(0.0f, 15.0f, 0.0f);
+    m_pPromptRow->AddChildTail(m_pHint);
 
     ASoundManagerView::ms_pSingleton->PlayCue(0);
 }
@@ -164,32 +164,32 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
 AUpgradeListsPanel::~AUpgradeListsPanel()
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_apUnk50[i]) {
-            delete m_apUnk50[i];
-            m_apUnk50[i] = TNULL;
+        if (m_apLists[i]) {
+            delete m_apLists[i];
+            m_apLists[i] = TNULL;
         }
     }
     for (TINT i = 0; i < 4; i++) {
-        m_apUnk60[i]->RemoveFromParent();
-        if (m_apUnk60[i])
-            delete m_apUnk60[i];
+        m_apPrompts[i]->RemoveFromParent();
+        if (m_apPrompts[i])
+            delete m_apPrompts[i];
     }
-    if (m_pUnk70) {
-        m_pUnk70->RemoveFromParent();
-        if (m_pUnk70)
-            delete m_pUnk70;
+    if (m_pHint) {
+        m_pHint->RemoveFromParent();
+        if (m_pHint)
+            delete m_pHint;
     }
-    if (m_pUnk74) {
-        m_pUnk74->RemoveFromParent();
-        if (m_pUnk74)
-            delete m_pUnk74;
+    if (m_pPromptRow) {
+        m_pPromptRow->RemoveFromParent();
+        if (m_pPromptRow)
+            delete m_pPromptRow;
     }
 }
 
 void AUpgradeListsPanel::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk7C != 0) {
-        m_iUnk78 = 1;
+    if (m_iLeaving != 0) {
+        m_iResult = 1;
         m_pUnk4C->OnAnswer(1);
         return;
     }
@@ -197,38 +197,38 @@ void AUpgradeListsPanel::Tick(TFLOAT a_fDeltaTime)
     TBOOL bAllDone = TTRUE;
     TBOOL bAnySelected = TFALSE;
     for (TINT i = 0; i < 4; i++) {
-        m_apUnk50[i]->Tick(a_fDeltaTime);
-        if (m_apUnk50[i]->m_iUnkB8 != 4)
+        m_apLists[i]->Tick(a_fDeltaTime);
+        if (m_apLists[i]->m_iUnkB8 != 4)
             bAllDone = TFALSE;
-        if (m_apUnk50[i]->CanUpgradeSelected() && m_apUnk50[i]->m_iUnk9C == 1)
+        if (m_apLists[i]->CanUpgradeSelected() && m_apLists[i]->m_iUnk9C == 1)
             bAnySelected = TTRUE;
     }
 
     if (bAllDone) {
-        m_iUnk78 = 0;
+        m_iResult = 0;
         m_pUnk4C->OnAnswer(0);
     } else {
-        m_apUnk60[1]->SetFlag(1, bAnySelected);
+        m_apPrompts[1]->SetFlag(1, bAnySelected);
         T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 
 TBOOL AUpgradeListsPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_iUnk7C != 0)
+    if (m_iLeaving != 0)
         return TTRUE;
     if (a_iCommand == 2) {
-        m_iUnk7C = 1;
+        m_iLeaving = 1;
         return TTRUE;
     }
 
     for (TINT i = 0; i < 4; i++) {
-        if (m_apUnk50[i]->ProcessCommand(a_iCommand, a_pEvent)) {
+        if (m_apLists[i]->ProcessCommand(a_iCommand, a_pEvent)) {
             // The test is a value first (the original's inline function).
             TBOOL bNone = TTRUE;
             for (TINT k = 0; k <= 3; k++) {
                 TBOOL bIdle = TTRUE;
-                if (m_apUnk50[k]->m_iUnk9C == 1)
+                if (m_apLists[k]->m_iUnk9C == 1)
                     bIdle = TFALSE;
                 if (bIdle)
                     continue;
@@ -237,14 +237,14 @@ TBOOL AUpgradeListsPanel::ProcessCommand(TINT a_iCommand, const TInputInterface:
             }
             if (bNone) {
                 for (TINT j = 0; j <= 3; j++)
-                    m_apUnk50[j]->StartPanelFadeOut();
+                    m_apLists[j]->StartPanelFadeOut();
                 for (TINT j = 0; j < 4; j++)
-                    m_apUnk60[j]->m_uiFlags &= ~1;
-                m_pUnk70->m_uiFlags &= ~1;
+                    m_apPrompts[j]->m_uiFlags &= ~1;
+                m_pHint->m_uiFlags &= ~1;
             }
             return TTRUE;
         }
-        if (m_apUnk50[i]->IsOwner(a_pEvent)) {
+        if (m_apLists[i]->IsOwner(a_pEvent)) {
             TINT iDirection = 4;
             switch (a_iCommand) {
             case 0x22:
@@ -285,11 +285,11 @@ TBOOL AUpgradeListsPanel::MoveSelection(TINT a_iDirection, TINT a_iList)
             TINT iTarget = s_aNeighbours[i].m_aiNeighbours[a_iDirection];
             if (iTarget == a_iList)
                 return TFALSE;
-            if (m_apUnk50[iTarget]->m_iUnk9C == 1)
+            if (m_apLists[iTarget]->m_iUnk9C == 1)
                 return TFALSE;
-            TINT iColour = m_apUnk50[a_iList]->m_iUnkB0;
-            m_apUnk50[a_iList]->ClearPlayer();
-            m_apUnk50[iTarget]->SetPlayer(iColour);
+            TINT iColour = m_apLists[a_iList]->m_iUnkB0;
+            m_apLists[a_iList]->ClearPlayer();
+            m_apLists[iTarget]->SetPlayer(iColour);
             return TTRUE;
         }
     }
@@ -298,7 +298,7 @@ TBOOL AUpgradeListsPanel::MoveSelection(TINT a_iDirection, TINT a_iList)
 
 TINT AUpgradeListsPanel::GetAnswer()
 {
-    return m_iUnk78;
+    return m_iResult;
 }
 
 // The original's static initialiser also makes the wobble (g_oUnk8012CEF4).

@@ -79,7 +79,7 @@ void AWeaponWaterSpray::SetModel(TRef<AModelInstance> a_refModel, TINT a_iJoint)
 void AWeaponWaterSpray::StartFiring(TBOOL a_bUnk)
 {
     m_iState = 1;
-    m_iUnk50 = -1;
+    m_iCycle = -1;
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801972EC, TVector4::VEC_ZERO,
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
@@ -112,7 +112,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
         FireDrop(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
-        if (m_iUnk50 == 0) {
+        if (m_iCycle == 0) {
             AParticleManager::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
@@ -157,7 +157,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         vJitter.Set(fX, fY, fZ, 0.0f);
         oRotation.GetTranslation() += vJitter;
         FireDrop(oRotation, vVelocity, i, vJitter * -6.67f);
-        if (m_iUnk50 == 0) {
+        if (m_iCycle == 0) {
             AParticleManager::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
@@ -176,13 +176,13 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
         return;
     AParticle *pParticle = m_pUnk10->EmitOne();
     if (pParticle != TNULL) {
-        TINT iNext = m_iUnk50 + 1;
-        m_iUnk50 = iNext % 20;
+        TINT iNext = m_iCycle + 1;
+        m_iCycle = iNext % 20;
         void *pEntity = TNULL;
         if (m_pEntity)
             pEntity = m_pEntity;
         ((AProjectileWaterSpray *)pProjectile)->SetUp(
-            pParticle, pEntity, a_iValue, m_iUnk50 == 0, a_rDirection, 0.2f);
+            pParticle, pEntity, a_iValue, m_iCycle == 0, a_rDirection, 0.2f);
     }
     else {
         AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);

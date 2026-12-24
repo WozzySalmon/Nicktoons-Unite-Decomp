@@ -101,8 +101,8 @@ void AGUIMenuButton::Create(const AGUIMenuButtonRecord *a_pRecord)
 void AGUIMenuButton::SetText(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = &m_oText;
-    pText->m_iUnk5C = 1;
-    pText->m_pUnk4C = (void *)a_wszText;
+    pText->m_iHeightDirty = 1;
+    pText->m_wszText = (void *)a_wszText;
     TFree(m_oStyle.m_wszText);
     m_oStyle.m_wszText = TStringManager::String16Duplicate(a_wszText, -1);
 }

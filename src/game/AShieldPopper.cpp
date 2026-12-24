@@ -19,13 +19,13 @@ AShieldPopper::AShieldPopper(void *a_pOwner)
     : AShield(lbl_80197030, "fx_vladshieldglow", a_pOwner, 1.4f)
 {
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i] = new APopperShieldEffect();
+        m_apEffects[i] = new APopperShieldEffect();
     m_iUnk170 = 0xA0;
 }
 
 AShieldPopper::~AShieldPopper()
 {
-    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **pp = m_apEffects;
     TINT i = 3;
     do {
         AShieldEffect *p = *pp++;
@@ -37,7 +37,7 @@ AShieldPopper::~AShieldPopper()
 void AShieldPopper::Raise()
 {
     AShield::Raise();
-    m_iUnk15C = 1;
+    m_iShieldUp = 1;
     SetVisible(1);
     m_pCollision->m_iFlags = 0x80;
 
@@ -47,7 +47,7 @@ void AShieldPopper::Raise()
     }
 
     TVector4 oVec;
-    ((APlayerEntity *)m_pUnk160)->GetPosition(oVec);
+    ((APlayerEntity *)m_pProtected)->GetPosition(oVec);
     SetPosition(oVec);
     m_pModel168->SetVisible(1);
     SetInHash(1);
@@ -55,16 +55,16 @@ void AShieldPopper::Raise()
 
 void AShieldPopper::Lower()
 {
-    if (m_iUnk15C != 0)
+    if (m_iShieldUp != 0)
         AShield::Lower();
 }
 
 void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk15C == 0)
+    if (m_iShieldUp == 0)
         return;
 
-    AEnemy *pOwner = (AEnemy *)((char *)m_pUnk160 - 0x10);
+    AEnemy *pOwner = (AEnemy *)((char *)m_pProtected - 0x10);
     if (pOwner->Stun((TINT)a_pUnk, a_iUnk, (TINT)a_pOut, 0) != 0) {
         Lower();
         return;
@@ -81,7 +81,7 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AShieldPopper::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk15C != 0)
+    if (m_iShieldUp != 0)
         AShield::Tick(a_fDeltaTime);
 }
 

@@ -22,7 +22,7 @@ extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 TDEFINE_CLASS(APropWaterCrater, AWorldPropStatic, 0x10000, 16);
 
 APropWaterCrater::APropWaterCrater()
-    : m_pUnk110(TNULL), m_fUnk114(0.0f), m_iUnk118(-1), m_pEffect(TNULL)
+    : m_pWater(TNULL), m_fWaterOffset(0.0f), m_iNozzleBone(-1), m_pEffect(TNULL)
 {
 }
 
@@ -36,15 +36,15 @@ APropWaterCrater::~APropWaterCrater()
 
 void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk110 != TNULL)
-        m_pUnk110->Tick(a_fDeltaTime);
+    if (m_pWater != TNULL)
+        m_pWater->Tick(a_fDeltaTime);
 
     AWorldPropStatic::Tick(a_fDeltaTime);
 
-    if ((m_ucEntityBits & 0x10) && IsVisible() != 0 && m_iUnk118 > 0) {
+    if ((m_ucEntityBits & 0x10) && IsVisible() != 0 && m_iNozzleBone > 0) {
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
-            m_oUnkD0.m_pUnk2C->GetBoneMatrix(m_iUnk118, oMatrix);
+            m_oUnkD0.m_pModelInstance->GetBoneMatrix(m_iNozzleBone, oMatrix);
             m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
@@ -73,7 +73,7 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetFlag(iInfiniteWater, "InfiniteWater");
     a_pProperties->GetValue(fWaterScaleX, "WaterScaleX");
     a_pProperties->GetValue(fWaterScaleY, "WaterScaleY");
-    a_pProperties->GetValue(m_fUnk114, "WaterOffset");
+    a_pProperties->GetValue(m_fWaterOffset, "WaterOffset");
 
     m_pCollision->m_iFlags = 0;
 }
@@ -83,10 +83,10 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
                                    const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,
                                    TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
-    m_fUnk114 = 0.15f;
-    m_pUnk110 = (APropWater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWater::ms_oClass);
+    m_fWaterOffset = 0.15f;
+    m_pWater = (APropWater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWater::ms_oClass);
 
-    m_pUnk110->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
+    m_pWater->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
 
     TString8 strCreator((T2Allocator *)TNULL);
     strCreator = a_szCreator;
@@ -111,27 +111,27 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     }
     m_pCollision->m_iFlags = lbl_80197CFC;
 
-    m_iUnk118 = m_oUnkD0.m_pUnk2C->GetBone(TString8("ch_nozzle"));
+    m_iNozzleBone = m_oUnkD0.m_pModelInstance->GetBone(TString8("ch_nozzle"));
 }
 
 void APropWaterCrater::SetPosition(const TVector4 &a_rcPosition)
 {
-    TVector4 oResult = a_rcPosition + TVector4::VEC_NEGY * m_fUnk114;
-    m_pUnk110->SetPosition(oResult);
+    TVector4 oResult = a_rcPosition + TVector4::VEC_NEGY * m_fWaterOffset;
+    m_pWater->SetPosition(oResult);
     AWorldPropStatic::SetPosition(a_rcPosition);
 }
 
 void APropWaterCrater::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    TMatrix44 oMatrix = m_pUnk110->GetTransform();
+    TMatrix44 oMatrix = m_pWater->GetTransform();
     oMatrix.LookAtDirection(TVector4::VEC_NEGX, TVector4::VEC_NEGY);
-    m_pUnk110->SetMatrix(oMatrix);
+    m_pWater->SetMatrix(oMatrix);
     AWorldPropStatic::SetMatrix(a_rcTransform);
 }
 
 void APropWaterCrater::SetVisible(TINT a_iUnk)
 {
-    m_pUnk110->SetVisible(a_iUnk);
+    m_pWater->SetVisible(a_iUnk);
     AWorldPropStatic::SetVisible(a_iUnk);
 }
 

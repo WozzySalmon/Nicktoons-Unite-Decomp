@@ -2045,8 +2045,8 @@ inline TBOOL TUnk7F0A78AC::Accept(ANTWorldEntity *a_pEntity)
         if (a_pEntity->GetClass()->IsA(pClass)) {
             APropWater *pWater = static_cast<APropWater *>(a_pEntity);
             bResult = 0;
-            if (pWater->m_iUnk11C != 0) {
-                bResult = pWater->m_iUnk160 == 0;
+            if (pWater->m_iHasWater != 0) {
+                bResult = pWater->m_iFrozen == 0;
             }
         } else {
             bResult = 0;
@@ -2434,7 +2434,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (Unk7F077700Event(a_iUnk) != 0) {
         if (m_pUnk4E0 != TNULL) {
             AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pUnk4E0);
-            TBOOL bActive = pWalker->m_iUnkF4 != 0;
+            TBOOL bActive = pWalker->m_iChainState != 0;
             if (bActive) {
                 pWalker->Break();
             }

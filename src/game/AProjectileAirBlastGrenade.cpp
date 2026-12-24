@@ -42,11 +42,11 @@ extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
 
 AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
-    : AProjectile(9), m_fUnk4C(-1.0f), m_pUnk48(TNULL), m_iUnk54(0),
+    : AProjectile(9), m_fCountdown(-1.0f), m_pThrower(TNULL), m_iStage(0),
       m_oEffect(lbl_80196E38, *(TINT *)&lbl_8019599C->m_pUnk34->m_fUnk04, 0.0f)
 {
-    m_pUnkC0 = TNULL;
-    m_pUnkC4 = TNULL;
+    m_pVortex = TNULL;
+    m_pEffect = TNULL;
     m_fUnkCC = lbl_8019599C->m_pUnk34->m_fUnk50;
 
     m_oRef40 = lbl_801958A0->CreateInstance(TString8("jimmy_wpnsphere", 0));
@@ -81,16 +81,16 @@ void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnkC4 = AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E3C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50)
 {
-    m_fUnk50 = a_fUnk50;
-    m_iUnk54 = 1;
+    m_fModelScale = a_fUnk50;
+    m_iStage = 1;
     m_iUnkC8 = a_iUnkC8;
-    m_pUnk48 = a_pUnk48;
+    m_pThrower = a_pUnk48;
     m_oRef40->SetOpacity(1.0f);
     m_oRef44->SetOpacity(1.0f);
     TVector4 &vSphere = m_oRef40->m_vScale;
@@ -110,7 +110,7 @@ void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, 
 
 void AProjectileAirBlastGrenade::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk54 == 1) {
+    if (m_iStage == 1) {
         UpdateFlight(a_fDeltaTime);
         return;
     }
@@ -119,7 +119,7 @@ void AProjectileAirBlastGrenade::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 {
-    if (lbl_8019806C == m_fUnk34) {
+    if (lbl_8019806C == m_fLifeTime) {
         m_oRef40->SetVisible(1);
         m_oRef44->SetVisible(1);
     }
@@ -135,15 +135,15 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 
     oDirection.LookAtDirection(vDelta, TVector4::VEC_NEGY);
     oDirection.SetTranslation(m_vUnk10);
-    m_fUnk50 += lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime;
-    if (lbl_801984D0 <= m_fUnk50)
-        m_fUnk50 -= lbl_801984D0;
-    oDirection.RotateZ2(m_fUnk50);
+    m_fModelScale += lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime;
+    if (lbl_801984D0 <= m_fModelScale)
+        m_fModelScale -= lbl_801984D0;
+    oDirection.RotateZ2(m_fModelScale);
     m_oRef40->SetMatrix(oDirection);
     m_oRef44->SetPosition(m_vUnk10);
 
-    if (m_pUnkC4)
-        ((AParticleSystemGeneric *)m_pUnkC4)->m_vPosition = m_vUnk10;
+    if (m_pEffect)
+        ((AParticleSystemGeneric *)m_pEffect)->m_vPosition = m_vUnk10;
 
     TFLOAT fScale = m_oRef40->GetOpacity();
     if (fScale > 0.0f) {
@@ -156,7 +156,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pCollision, TNULL, 0x28, iFlags, lbl_80198068);
+        vPrev, vDelta, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0x28, iFlags, lbl_80198068);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {
@@ -179,25 +179,25 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f || m_iUnkC8 == 100) {
                 oDirection.LookAtDirection(vNormal, TVector4::VEC_POSX);
-                oDirection.RotateZ2(m_fUnk50);
+                oDirection.RotateZ2(m_fModelScale);
                 oDirection.SetTranslation(vHit);
                 m_oRef40->SetMatrix(oDirection);
                 m_oRef44->SetPosition(vHit);
-                m_iUnk54 = 2;
-                m_fUnk4C = lbl_8019599C->m_pUnk34->m_fUnk4C;
+                m_iStage = 2;
+                m_fCountdown = lbl_8019599C->m_pUnk34->m_fUnk4C;
                 TVector4 vBurst(vHit);
                 vBurst.y += lbl_8019599C->m_pUnk34->m_fUnk08;
                 oDirection.SetTranslation(vBurst);
                 m_oEffect.StartDelayed(oDirection);
-                m_pUnkC0 = (AProjectileAirBlastVortex *)AProjectileManager::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
-                if (m_pUnkC0) {
+                m_pVortex = (AProjectileAirBlastVortex *)AProjectileManager::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
+                if (m_pVortex) {
                     oDirection.RotateX2(-lbl_801984CC);
                     oDirection.SetTranslation(vHit);
-                    m_pUnkC0->StartAt(oDirection);
+                    m_pVortex->StartAt(oDirection);
                 }
-                if (m_pUnkC4) {
-                    ((AParticleSystemGeneric *)m_pUnkC4)->StopEmitting(0, 1);
-                    m_pUnkC4 = TNULL;
+                if (m_pEffect) {
+                    ((AParticleSystemGeneric *)m_pEffect)->StopEmitting(0, 1);
+                    m_pEffect = TNULL;
                 }
             } else {
                 Finish();
@@ -208,8 +208,8 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 
 void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
-    m_fUnk4C -= a_fDeltaTime;
-    if (m_fUnk4C <= 0.0f) {
+    m_fCountdown -= a_fDeltaTime;
+    if (m_fCountdown <= 0.0f) {
         Finish();
         return;
     }
@@ -221,16 +221,16 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
         m_oRef44->SetOpacity(fScale);
     }
 
-    TFLOAT fSize = m_fUnk4C / lbl_8019599C->m_pUnk34->m_fUnk4C;
+    TFLOAT fSize = m_fCountdown / lbl_8019599C->m_pUnk34->m_fUnk4C;
     fSize = (m_fUnkCC - 1.0f) * (1.0f - fSize) + 1.0f;
     m_oRef40->m_vScale.Set(fSize, fSize, fSize, 1.0f);
     m_oRef44->m_vScale.Set(fSize, fSize, fSize, 1.0f);
     TMatrix44 oMatrix;
     m_oRef40->GetMatrix(oMatrix);
     oMatrix.RotateZ2(-lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime);
-    if (m_pUnkC0) {
+    if (m_pVortex) {
         TVector4 vPosition;
-        GetVortexPosition(m_pUnkC0, vPosition);
+        GetVortexPosition(m_pVortex, vPosition);
         oMatrix.SetTranslation(vPosition);
         m_oRef44->SetPosition(vPosition);
     }
@@ -241,23 +241,23 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
     AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, m_fUnkCC, &uiCount,
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (TMath::Abs(aResults[i].m_pEntity->m_vTranslation.y - m_pUnk48->m_vTranslation.y) >= m_fUnkCC * 0.5f)
+        if (TMath::Abs(aResults[i].m_pEntity->m_vTranslation.y - m_pThrower->m_vTranslation.y) >= m_fUnkCC * 0.5f)
             continue;
         if (m_iUnkC8 == 100 && aResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(aResults[i].m_pEntity);
             if (!pPlayer->GetPhasedOut())
-                pPlayer->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+                pPlayer->HandleMessage(static_cast<TObject *>(m_pThrower), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rEntity = *aResults[i].m_pEntity;
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             if (!rEnemy.GetPhasedOut())
-                rEnemy.HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+                rEnemy.HandleMessage(static_cast<TObject *>(m_pThrower), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
-            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iUnkC8, &m_vUnk10);
         }
     }
 }
@@ -267,13 +267,13 @@ void AProjectileAirBlastGrenade::Finish()
     AProjectile::Finish();
     m_oRef40->SetVisible(0);
     m_oRef44->SetVisible(0);
-    m_pUnk48 = TNULL;
-    m_fUnk4C = -1.0f;
-    m_iUnk54 = 0;
-    m_pUnkC0 = TNULL;
-    if (m_pUnkC4) {
-        ((AParticleSystemGeneric *)m_pUnkC4)->StopEmitting(0, 1);
-        m_pUnkC4 = TNULL;
+    m_pThrower = TNULL;
+    m_fCountdown = -1.0f;
+    m_iStage = 0;
+    m_pVortex = TNULL;
+    if (m_pEffect) {
+        ((AParticleSystemGeneric *)m_pEffect)->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
 }
 

@@ -57,7 +57,7 @@ public:
     ANTWorldEntity *m_pUnk5C; // 0x5C
     TINT m_iState60;        // 0x60: 3, 0, 1, 2
     TFLOAT m_fUnk64;        // 0x64: 0.5..10
-    TFLOAT m_fUnk68;        // 0x68: elapsed time
+    TFLOAT m_fElapsedTime;        // 0x68: elapsed time
     TUINT8 m_aUnk6C[4];     // 0x6C: keeps the vectors 16-byte aligned
     TVector4 m_vecUnk70;    // 0x70
     TVector4 m_vecUnk80;    // 0x80

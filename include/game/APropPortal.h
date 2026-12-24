@@ -34,12 +34,12 @@ public:
     // unit's float constants.
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    TFLOAT m_fUnk170;            // 0x170: accumulated animation time
-    TINT m_iUnk174;              // 0x174: the ghost variant (1)
-    ALinearPair m_oUnk178;      // 0x178..0x18B: the portal's effect state
-    TRef<AModelInstance> m_refUnk18C; // 0x18C: counted "fx_portal_02" model
-    TFLOAT m_fUnk190;            // 0x190: the current state's time
-    TINT m_iUnk194;              // 0x194: the animation state
+    TFLOAT m_fSpinTime;            // 0x170: accumulated animation time
+    TINT m_iGhostPortal;              // 0x174: the ghost variant (1)
+    ALinearPair m_oScroll;      // 0x178..0x18B: the portal's effect state
+    TRef<AModelInstance> m_pPortalModel; // 0x18C: counted "fx_portal_02" model
+    TFLOAT m_fPortalStateTime;            // 0x190: the current state's time
+    TINT m_iPortalState;              // 0x194: the animation state
     TUINT8 m_aUnk198[0x8];       // 0x198..0x19F
 };
 

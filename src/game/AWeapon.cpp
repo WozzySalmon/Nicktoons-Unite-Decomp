@@ -33,19 +33,19 @@ AWeapon::~AWeapon()
 {
 }
 
-AModelInstance *AWeapon::GetModel() { return m_pUnk04; }
+AModelInstance *AWeapon::GetModel() { return m_pWeaponModel; }
 
 TBOOL AWeapon::IsVisible()
 {
-    if (m_pUnk04)
-        return m_pUnk04->m_iFlags & 1;
+    if (m_pWeaponModel)
+        return m_pWeaponModel->m_iFlags & 1;
     return TFALSE;
 }
 
 void AWeapon::SetVisible(TBOOL a_bUnk)
 {
-    if (m_pUnk04)
-        m_pUnk04->SetVisible(a_bUnk);
+    if (m_pWeaponModel)
+        m_pWeaponModel->SetVisible(a_bUnk);
 }
 
 TBOOL AWeapon::IsUnlocked()

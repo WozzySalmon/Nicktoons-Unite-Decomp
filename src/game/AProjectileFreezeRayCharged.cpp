@@ -38,11 +38,11 @@ TDEFINE_CLASS(AProjectileFreezeRayCharged, AProjectile, 0x10000, 16);
 
 AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
     : AProjectile(0x11),
-      m_pUnk48(TNULL),
-      m_oUnk4C(1.0f, 0.1f, 30.0f),
-      m_iUnk68(0),
-      m_oUnk70(lbl_80197090, *(const TINT *)&AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk04, 0.0f),
-      m_pUnkD0(TNULL)
+      m_pCharger(TNULL),
+      m_oPulse(1.0f, 0.1f, 30.0f),
+      m_iChargeState(0),
+      m_oChargeBurst(lbl_80197090, *(const TINT *)&AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk04, 0.0f),
+      m_pChargeEffect(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aSnowflakes[i] = lbl_801958A0->CreateInstance(TString8("fx_snowflake", 0));
@@ -82,13 +82,13 @@ void AProjectileFreezeRayCharged::FireFrom(const TVector4 &a_rUnk10, const TVect
 
 void AProjectileFreezeRayCharged::StartCharging(TUnk7F183518 *a_pUnk)
 {
-    m_pUnk48 = a_pUnk;
-    m_iUnk68 = 1;
+    m_pCharger = a_pUnk;
+    m_iChargeState = 1;
 }
 
 void AProjectileFreezeRayCharged::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk68 == 1)
+    if (m_iChargeState == 1)
         UpdateFlight(a_fDeltaTime);
     else
         UpdateCrystal(a_fDeltaTime);
@@ -97,7 +97,7 @@ void AProjectileFreezeRayCharged::Update(TFLOAT a_fDeltaTime)
 void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
 {
     m_pUnk64->Tick(a_fDeltaTime);
-    m_oUnk70.Update(a_fDeltaTime);
+    m_oChargeBurst.Update(a_fDeltaTime);
     if (m_pUnk64->m_iActive == 0)
         Finish();
 }
@@ -105,8 +105,8 @@ void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
 void AProjectileFreezeRayCharged::Finish()
 {
     AProjectile::Finish();
-    m_pUnk48 = TNULL;
-    m_iUnk68 = 0;
+    m_pCharger = TNULL;
+    m_iChargeState = 0;
 }
 
 void AProjectileFreezeRayCharged::OnLifeTimeEnd()
@@ -114,22 +114,22 @@ void AProjectileFreezeRayCharged::OnLifeTimeEnd()
     Finish();
     if (m_pUnk64->m_iActive != 0)
         m_pUnk64->Hide();
-    if (m_oUnk70.GetTimeLeft() != -1.0f)
-        m_oUnk70.Cancel();
+    if (m_oChargeBurst.GetTimeLeft() != -1.0f)
+        m_oChargeBurst.Cancel();
     m_aSnowflakes[0]->SetVisible(0);
     m_aSnowflakes[1]->SetVisible(0);
-    if (m_pUnkD0) {
-        m_pUnkD0->StopEmitting(0, 1);
-        m_pUnkD0 = TNULL;
+    if (m_pChargeEffect) {
+        m_pChargeEffect->StopEmitting(0, 1);
+        m_pChargeEffect = TNULL;
     }
 }
 
 void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 {
-    if (lbl_8019806C == m_fUnk34) {
+    if (lbl_8019806C == m_fLifeTime) {
         m_aSnowflakes[0]->SetVisible(1);
         m_aSnowflakes[1]->SetVisible(1);
-        m_pUnkD0 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+        m_pChargeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
     }
 
@@ -137,8 +137,8 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     TVector4 vStart(m_vUnk10);
     AProjectile::Update(a_fDeltaTime);
 
-    if (m_pUnkD0)
-        m_pUnkD0->m_vPosition = m_vUnk10;
+    if (m_pChargeEffect)
+        m_pChargeEffect->m_vPosition = m_vUnk10;
 
     m_aSnowflakes[0]->SetPosition(m_vUnk10);
     m_aSnowflakes[1]->SetPosition(m_vUnk10);
@@ -146,10 +146,10 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     TFLOAT fSpin = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkAC * a_fDeltaTime;
     m_aSnowflakes[0]->AddTurn(fSpin);
     m_aSnowflakes[1]->AddTurn(-fSpin);
-    m_oUnk4C.Update(a_fDeltaTime);
+    m_oPulse.Update(a_fDeltaTime);
 
     TFLOAT fHalf = 0.5f;
-    TFLOAT fCharge = m_oUnk4C.GetValue() + 1.0f;
+    TFLOAT fCharge = m_oPulse.GetValue() + 1.0f;
     TFLOAT fFirst = (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD0 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC8) * fHalf * fCharge +
                     AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC8;
     m_aSnowflakes[0]->m_vScale.Set(fFirst, fFirst, fFirst, 1.0f);
@@ -165,7 +165,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vStart, vDirection, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, 0xC1, lbl_80198068);
+        vStart, vDirection, fDistance, &oHits, m_pCharger->m_pUnk20, TNULL, 0x28, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {
@@ -216,7 +216,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     vAxis *= AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk78;
                     TUnk7F16D7CC *pShard = AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
                     if (pShard)
-                        ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pUnk48, 1);
+                        ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pCharger, 1);
                 }
 
                 TVector4 vUp(TVector4::VEC_NEGY);
@@ -228,7 +228,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     oMatrix.LookAtDirection(vUp, TVector4::VEC_POSZ);
                 else
                     oMatrix.LookAtDirection(vUp, TVector4::VEC_NEGY);
-                m_oUnk70.StartDelayed(oMatrix);
+                m_oChargeBurst.StartDelayed(oMatrix);
                 ASoundManager::ms_pSingleton->PlayCue3D(0x53, vHit.AsVector3(), -1.0f);
             } else {
                 AParticleManager::ms_pSingleton->StartEffect(lbl_80196E2C, vHit, vNormal, TTRUE);
@@ -236,10 +236,10 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 
             m_aSnowflakes[0]->SetVisible(0);
             m_aSnowflakes[1]->SetVisible(0);
-            m_iUnk68 = 2;
-            if (m_pUnkD0) {
-                m_pUnkD0->StopEmitting(0, 1);
-                m_pUnkD0 = TNULL;
+            m_iChargeState = 2;
+            if (m_pChargeEffect) {
+                m_pChargeEffect->StopEmitting(0, 1);
+                m_pChargeEffect = TNULL;
             }
         }
     }
@@ -247,7 +247,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 
 void AProjectileFreezeRayCharged::UpdateBillboards()
 {
-    if (m_iUnk68 == 1) {
+    if (m_iChargeState == 1) {
         m_aSnowflakes[0]->UpdateBillboard();
         m_aSnowflakes[1]->UpdateBillboard();
     }

@@ -21,7 +21,7 @@ public:
     virtual void Lower(); // slot 82
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
 
-    AShieldTurningEffect m_aUnk180[3]; // 0x180, 0x190, 0x1A0
+    AShieldTurningEffect m_aTurningEffects[3]; // 0x180, 0x190, 0x1A0
 };
 
 #endif

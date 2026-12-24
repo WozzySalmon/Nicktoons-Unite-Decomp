@@ -19,20 +19,20 @@ AWeaponFlareGun::AWeaponFlareGun()
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregun", 0);
-        m_pUnk04 = pManager->CreateInstance(oName);
+        m_pWeaponModel = pManager->CreateInstance(oName);
     }
-    m_pUnk04->SetVisible(0);
-    m_pUnk04->Unk7F05D0AC();
+    m_pWeaponModel->SetVisible(0);
+    m_pWeaponModel->Unk7F05D0AC();
     AModelManager *pManager2 = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregoggles", 0);
-        m_pUnk18 = pManager2->CreateInstance(oName);
+        m_pGoggles = pManager2->CreateInstance(oName);
     }
-    m_pUnk18->SetVisible(0);
+    m_pGoggles->SetVisible(0);
     {
-        AModelInstance *pGun = m_pUnk04;
+        AModelInstance *pGun = m_pWeaponModel;
         TString8 oName("nozzle", 0);
-        m_iUnk14 = pGun->GetBone(oName);
+        m_iNozzleBone = pGun->GetBone(oName);
     }
 }
 
@@ -40,11 +40,11 @@ AWeaponFlareGun::AWeaponFlareGun()
 // destructor then runs (a third release, of a null pointer by now).
 AWeaponFlareGun::~AWeaponFlareGun()
 {
-    AModelInstance *pModel = m_pUnk04;
-    m_pUnk04 = TNULL;
+    AModelInstance *pModel = m_pWeaponModel;
+    m_pWeaponModel = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
-    pModel = m_pUnk18;
-    m_pUnk18 = TNULL;
+    pModel = m_pGoggles;
+    m_pGoggles = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
 }
 
@@ -56,7 +56,7 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iUnk14, oMatrix);
+    m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
     vPosition = oMatrix.GetTranslation();
     TVector4 vDirection(a_rDirection);
     vDirection.NormaliseXZ();
@@ -82,6 +82,6 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
 
 void AWeaponFlareGun::SetVisible(TBOOL a_bUnk)
 {
-    m_pUnk18->SetVisible(a_bUnk);
+    m_pGoggles->SetVisible(a_bUnk);
     AWeapon::SetVisible(a_bUnk);
 }

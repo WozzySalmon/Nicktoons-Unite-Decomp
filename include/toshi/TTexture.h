@@ -7,11 +7,11 @@
 class TUnk7F049A14Entry {
 public:
     // Loads the matrix pair of each bone index in m_aUnk0C (up to ten,
-    // 0xFF ends the list), then hands m_pUnk00/m_uiUnk04 to fn_8003E2D0.
+    // 0xFF ends the list), then hands m_pData/m_uiSize to fn_8003E2D0.
     // Not a constructor: it does not return this.
     void LoadMatrices();
-    void *m_pUnk00;             // 0x0: data passed to fn_80015714
-    TUINT m_uiUnk04;            // 0x4: its size
+    void *m_pData;             // 0x0: data passed to fn_80015714
+    TUINT m_uiSize;            // 0x4: its size
     TUINT8 m_aUnk08[0x4];       // 0x8..0xB
     TUINT8 m_aUnk0C[0xA];       // 0xC..0x15
 };
@@ -29,15 +29,15 @@ public:
     // calls, which it inlines later). The values the materials test are GX
     // texture formats (5 RGB5A3, 6 RGBA8, 14 CMPR, 8 C4, 9 C8) and, for the
     // paletted ones, GX palette formats (0 IA8, 2 RGB5A3).
-    TINT GetGXFormat() const { return m_iUnk70; }
-    TINT GetGXTlutFormat() const { return m_iUnk74; }
+    TINT GetGXFormat() const { return m_iFormat; }
+    TINT GetGXTlutFormat() const { return m_iPaletteFormat; }
 
     TUINT8 m_aUnk00[0xC];        // 0x0..0xB
     TUnk7F049A14Entry *m_pUnk0C;      // 0xC
     TINT m_iUnk10;               // 0x10
     TUINT8 m_aUnk14[0x5C];       // 0x14..0x6F
-    TINT m_iUnk70;         // 0x70: the GX texture format
-    TINT m_iUnk74;         // 0x74: the GX palette format
+    TINT m_iFormat;         // 0x70: the GX texture format
+    TINT m_iPaletteFormat;         // 0x74: the GX palette format
 };
 
 #endif

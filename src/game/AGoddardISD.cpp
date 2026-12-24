@@ -86,7 +86,7 @@ AGoddardISD::AGoddardISD()
     }
     {
         ANTCharEntity *pThis = static_cast<ANTCharEntity *>(this);
-        pThis->m_fUnk158 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[1];
+        pThis->m_fSpeed = g_pUnk80195B4C->m_pUnk0->m_afUnk04[1];
         pThis->m_fMoveSpeed = g_pUnk80195B4C->m_pUnk0->m_afUnk04[2];
     }
 

@@ -52,7 +52,7 @@ static inline void SetIdentity(TMatrix44 &a_rMatrix)
 AWalkerChains::AWalkerChains()
     : m_pOwner(TNULL)
 {
-    m_iUnkF4 = 0;
+    m_iChainState = 0;
     m_fTimer = -1.0f;
     m_fUnkFC = -1.0f;
     m_fUnk100 = -1.0f;
@@ -71,21 +71,21 @@ AWalkerChains::~AWalkerChains()
 void AWalkerChains::Catch(APlayerEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
-    m_iUnkF4 = 1;
+    m_iChainState = 1;
     m_fTimer = 1.0f;
 }
 
 void AWalkerChains::Break()
 {
-    if (m_iUnkF4 == 2)
-        m_iUnkF4 = 3;
+    if (m_iChainState == 2)
+        m_iChainState = 3;
     m_fTimer = -0.1f;
     Update(0.0f);
 }
 
 void AWalkerChains::Update(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnkF4) {
+    switch (m_iChainState) {
         case 1: {
             // DEADCODE: StartChains overwrites the timer, so this leaves no
             // instruction, but the function matches only with it. States 2 and
@@ -114,7 +114,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
             MoveParticles(a_fDeltaTime);
             m_fTimer -= a_fDeltaTime;
             if (m_fTimer <= 0.0f) {
-                m_iUnkF4 = 3;
+                m_iChainState = 3;
                 m_fTimer = 10.0f;
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i])
@@ -134,7 +134,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
             if (m_fTimer <= 0.0f) {
                 m_pOwner->SetChains(TNULL);
                 m_pOwner = TNULL;
-                m_iUnkF4 = 0;
+                m_iChainState = 0;
                 AParticleManager::ms_pSingleton->StartEffect(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i]) {
@@ -176,6 +176,6 @@ void AWalkerChains::MoveParticles(TFLOAT a_fDeltaTime)
 
 void AWalkerChains::Struggle()
 {
-    if (m_iUnkF4 == 3)
+    if (m_iChainState == 3)
         m_fTimer -= 0.1f;
 }

@@ -22,7 +22,7 @@ void T2DynamicVector<ACurveElement>::Clear();
 
 ASBL1BoulderChaseState::ASBL1BoulderChaseState()
     : m_vecCameras(&lbl_80197624, 0x20, 0x20), m_vecTargets(&lbl_80197624, 0x20, 0x20),
-      m_iUnk8C(0), m_fUnk90(0.0f), m_fUnk94(0.0f)
+      m_iCamera(0), m_fCurvePosition(0.0f), m_fCameraTime(0.0f)
 {
 }
 
@@ -137,36 +137,36 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     static TFLOAT s_fUnkSpeed = 0.005f;
     TFLOAT fLimit = s_fUnkLimit * a_fDeltaTime;
     TFLOAT fDistance = 0.0f;
-    ACurve *pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
+    ACurve *pCurve = &m_vecCameras[m_iCamera].m_oCurve;
     TVector4 vStart;
     TVector4 vEnd;
-    TVector4 vInitial = pCurve->GetPoint(m_fUnk90);
+    TVector4 vInitial = pCurve->GetPoint(m_fCurvePosition);
 
     do {
-        vStart = pCurve->GetPoint(m_fUnk90);
-        TFLOAT fNext = m_fUnk90 + a_fDeltaTime * s_fUnkSpeed;
-        m_fUnk90 = fNext;
+        vStart = pCurve->GetPoint(m_fCurvePosition);
+        TFLOAT fNext = m_fCurvePosition + a_fDeltaTime * s_fUnkSpeed;
+        m_fCurvePosition = fNext;
 
         if (fNext <= 1.0f) {
         } else {
-            m_fUnk90 = 0.0f;
-            if (++m_iUnk8C >= m_vecCameras.Size() - 1)
+            m_fCurvePosition = 0.0f;
+            if (++m_iCamera >= m_vecCameras.Size() - 1)
                 return TFALSE;
-            pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
+            pCurve = &m_vecCameras[m_iCamera].m_oCurve;
         }
 
-        vEnd = pCurve->GetPoint(m_fUnk90);
+        vEnd = pCurve->GetPoint(m_fCurvePosition);
         fDistance += TVector4::Distance(vStart, vEnd);
     } while (fDistance < fLimit);
 
-    TVector4 vFinal = m_vecTargets[m_iUnk8C].m_oCurve.GetPoint(m_fUnk90);
+    TVector4 vFinal = m_vecTargets[m_iCamera].m_oCurve.GetPoint(m_fCurvePosition);
     ((ACameraView *)ACameraManager::ms_pSingleton->GetUnk4())->Unk7F01F518(vEnd, vFinal);
 
-    m_fUnk94 -= a_fDeltaTime;
-    if (m_fUnk94 > 0.0f) {
+    m_fCameraTime -= a_fDeltaTime;
+    if (m_fCameraTime > 0.0f) {
     } else {
         ACameraController::ms_pSingleton->AddShake(0, 0.01f, 0.1f);
-        m_fUnk94 = 0.1f;
+        m_fCameraTime = 0.1f;
     }
     return TTRUE;
 }

@@ -21,7 +21,7 @@ public:
     void PlaceModels(const TMatrix44 &a_rMatrix);
     void UpdateBillboards();
 
-    TRef<AModelInstance> m_aUnk0[2]; // 0x0, 0x4
+    TRef<AModelInstance> m_apModels[2]; // 0x0, 0x4
     TRef<AModelInstance> m_oUnk8;    // 0x8
     TFLOAT m_fUnkC;                  // 0xC
     TFLOAT m_fUnk10;                 // 0x10

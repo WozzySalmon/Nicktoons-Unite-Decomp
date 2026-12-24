@@ -29,15 +29,15 @@ public:
     void SetModel(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir);
     void SetMaterial(TINT a_iMaterial, TVector4 a_vScale);
 
-    ANTWorldEntity *m_pUnk40;     // 0x40: the entity the debris was thrown by
-    TRef<AModelInstance> m_pUnk44; // 0x44: its counted model instance
-    TINT m_iUnk48;                // 0x48: 1 while the debris is alive
-    TINT m_iUnk4C;                // 0x4C: bounce count
+    ANTWorldEntity *m_pThrower;     // 0x40: the entity the debris was thrown by
+    TRef<AModelInstance> m_pModel; // 0x44: its counted model instance
+    TINT m_iAlive;                // 0x48: 1 while the debris is alive
+    TINT m_iBounces;                // 0x4C: bounce count
     TVector4 m_vUnk50;            // 0x50
-    TFLOAT m_fUnk60;              // 0x60: model spin
+    TFLOAT m_fSpin;              // 0x60: model spin
     TFLOAT m_fUnk64;              // 0x64
     TFLOAT m_fUnk68;              // 0x68
-    TFLOAT m_fUnk6C;              // 0x6C: model fade, clamped to [0, 1]
+    TFLOAT m_fFade;              // 0x6C: model fade, clamped to [0, 1]
 };
 
 #endif

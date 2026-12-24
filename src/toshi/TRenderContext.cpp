@@ -13,11 +13,11 @@ static inline TFLOAT DegToRad(TFLOAT a_fDeg)
 }
 
 TRenderContext::TRenderContext(TRenderInterface *a_pRenderer)
-    : m_pRenderer(a_pRenderer), m_eFlags(FLAG_DIRTY), m_uiClipFlags(0x3F), m_iUnkClip(0), m_eCameraMode(0),
+    : m_pRenderer(a_pRenderer), m_eFlags(FLAG_DIRTY), m_uiClipFlags(0x3F), m_iClipFlags(0), m_eCameraMode(0),
       m_pCurrentSkeletonInstance(TNULL), m_AmbientColor(1.0f, 1.0f, 1.0f, 0.0f), m_FogColor(1.0f, 1.0f, 1.0f, 0.0f),
       m_vUnk170(1.0f, 1.0f, 1.0f, 1.0f), m_vUnk180(0.5f, 0.5f, 0.5f, 0.0f), m_vUnk190(1.0f, 1.0f, 1.0f),
-      m_vUnk19C(0.6f, 0.4f), m_fFogDistanceStart(10.0f), m_fFogDistanceEnd(1000.0f), m_fUnk3B0(1.0f),
-      m_fUnk3B4(1.0f), m_fUnk3B8(0.0f), m_bUnk3BC(TFALSE), m_pCamera(TNULL)
+      m_vUnk19C(0.6f, 0.4f), m_fFogDistanceStart(10.0f), m_fFogDistanceEnd(1000.0f), m_fAlphaBlend(1.0f),
+      m_fDistanceFade(1.0f), m_fShadeCoefficient(0.0f), m_bUnk3BC(TFALSE), m_pCamera(TNULL)
 {
     VIEWPORTPARAMS &rParams = m_oParams;
     // The original sets all of the viewport in each branch.

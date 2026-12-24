@@ -42,7 +42,7 @@ public:
     void UpdateRing(TFLOAT a_fDeltaTime, TINT a_iIndex);
     // Hits the players standing on the ground near the projectile.
     void HitPlayersNearby();
-    // Steers the velocity towards m_vUnk130 in the model's own axes.
+    // Steers the velocity towards m_vSteerDirection in the model's own axes.
     void SteerVelocity(TFLOAT a_fDeltaTime);
     // Sets the velocity and the direction it steers towards.
     void SetVelocity(const TVector4 &a_rVelocity);
@@ -50,9 +50,9 @@ public:
     TINT m_iState;                   // 0x40: 1 flying, 2 and 3 after the hit
     ANTWorldEntity *m_pOwner;        // 0x44: the entity that fired it
     APlayerEntity *m_pHitPlayer;     // 0x48: the player it hit
-    AParticleSystemGeneric *m_pUnk4C; // 0x4C: the hit's effect
-    AParticleSystemGeneric *m_pUnk50; // 0x50: the trail
-    AParticle *m_pUnk54;             // 0x54: the glow particle
+    AParticleSystemGeneric *m_pHitEffect; // 0x4C: the hit's effect
+    AParticleSystemGeneric *m_pTrail; // 0x50: the trail
+    AParticle *m_pGlow;             // 0x54: the glow particle
     TRef<AModelInstance> m_oModel;   // 0x58: "crocker_missile"
     TINT m_iStarBone;                // 0x5C: the model's "ch_locator_star"
     TFLOAT m_fTime;                  // 0x60
@@ -64,7 +64,7 @@ public:
     TFLOAT m_afRingTimes[2];         // 0x118: fade-out times
     TFLOAT m_afRingScales[2];        // 0x120
     TUINT8 m_aUnk128[0x8];           // 0x128..0x12F
-    TVector4 m_vUnk130;              // 0x130: the direction it steers towards
+    TVector4 m_vSteerDirection;              // 0x130: the direction it steers towards
 };
 
 #endif

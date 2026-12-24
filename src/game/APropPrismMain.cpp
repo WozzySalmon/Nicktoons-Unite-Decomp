@@ -77,9 +77,9 @@ void APropPrismMain::ProcessParams(AEntityParams *a_pProperties)
         m_pCollision->m_vHalfSize = vUnk;
 
     AStaticMesh *pUnk = &m_oUnkD0;
-    pUnk->m_pUnk2C->SetBlendModeAlpha();
-    pUnk->m_pUnk2C->SetUVWrap(0, 0);
-    pUnk->m_pUnk2C->SetFXMaterialFlag(0);
+    pUnk->m_pModelInstance->SetBlendModeAlpha();
+    pUnk->m_pModelInstance->SetUVWrap(0, 0);
+    pUnk->m_pModelInstance->SetFXMaterialFlag(0);
 }
 
 void APropPrismMain::PostCreate()
@@ -110,7 +110,7 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
     pUnk130->ALinearPair::Update(a_fDelta);
 
     AStaticMesh *pUnk = &m_oUnkD0;
-    pUnk->m_pUnk2C->SetFXMeshValues(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
+    pUnk->m_pModelInstance->SetFXMeshValues(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
     m_fUnk118 += a_fDelta;
     TFLOAT fT = m_fUnk118 * 0.066666f;
         TFLOAT fAngle = g_fTwoPi * fT;

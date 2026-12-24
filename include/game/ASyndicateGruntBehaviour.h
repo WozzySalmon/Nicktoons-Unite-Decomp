@@ -45,7 +45,7 @@ public:
     // are in this unit's .rodata.
     TFLOAT UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk120; // 0x120: the current target-request state
+    TINT m_iTargetRequestState; // 0x120: the current target-request state
     TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
 };
 

@@ -24,7 +24,7 @@ public:
 
     TFLOAT m_fUnk00; // 0x00
     TFLOAT m_fUnk04; // 0x04
-    TINT m_iUnk08;   // 0x08: set to 1 by StartHoming
+    TINT m_iHoming;   // 0x08: set to 1 by StartHoming
     TUINT8 m_aUnk0C[0x4]; // 0x0C..0x0F
 };
 
@@ -48,7 +48,7 @@ public:
     // "bad_alloc"; the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    ANTWorldEntity *m_pUnk50; // 0x50: the owner of the projectile (passed to the hit entity as its TObject)
+    ANTWorldEntity *m_pShooter; // 0x50: the owner of the projectile (passed to the hit entity as its TObject)
     ANTWorldEntity *m_pUnk54; // 0x54: Update reads the vector from its slot 28
     TFLOAT m_fUnk58;     // 0x58
     TFLOAT m_fUnk5C;     // 0x5C

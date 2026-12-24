@@ -23,11 +23,11 @@ public:
         m_afUnk20[4] = 0.0f;
         m_afUnk20[5] = 0.0f;
         m_afUnk20[6] = 0.0f;
-        m_fUnk04 = 0.0f;
+        m_fTime = 0.0f;
     }
     // The vector's PushBack copies these fields only.
     ATravelatorEntry(const ATravelatorEntry &a_rOther)
-        : m_pEntity(a_rOther.m_pEntity), m_fUnk04(a_rOther.m_fUnk04), m_vecUnk10(a_rOther.m_vecUnk10)
+        : m_pEntity(a_rOther.m_pEntity), m_fTime(a_rOther.m_fTime), m_vecUnk10(a_rOther.m_vecUnk10)
     {
         m_afUnk20[0] = a_rOther.m_afUnk20[0];
         m_afUnk20[1] = a_rOther.m_afUnk20[1];
@@ -43,7 +43,7 @@ public:
     }
 
     ANTWorldEntity *m_pEntity; // 0x00
-    TFLOAT m_fUnk04;           // 0x04: time spent on the travelator
+    TFLOAT m_fTime;           // 0x04: time spent on the travelator
     TUINT8 m_aUnk08[8];        // 0x08..0x0F
     TVector4 m_vecUnk10;       // 0x10
     TFLOAT m_afUnk20[7];       // 0x20..0x38
@@ -74,11 +74,11 @@ public:
     TBOOL MovesObject(TObject &a_rObject);
 
     TVector4 m_vecUnk100;              // 0x100
-    TFLOAT m_fUnk110;                  // 0x110: "Speed"
+    TFLOAT m_fSpeed;                  // 0x110: "Speed"
     TUINT8 m_aUnk114[0xC];             // 0x114..0x11F
-    TVector4 m_vecUnk120;              // 0x120: direction times speed
-    TINT m_iUnk130;                    // 0x130: "TriggerBy" mode
-    TINT m_iUnk134;                    // 0x134: "CanTrigger" mode
+    TVector4 m_vVelocity;              // 0x120: direction times speed
+    TINT m_iTriggerBy;                    // 0x130: "TriggerBy" mode
+    TINT m_iCanTrigger;                    // 0x134: "CanTrigger" mode
     T2DynamicVector<ATravelatorEntry> m_oEntries; // 0x138
     TClassVector m_oClasses;     // 0x150
     TUINT8 m_aUnk168[8];               // 0x168..0x16F

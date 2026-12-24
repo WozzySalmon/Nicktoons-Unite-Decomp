@@ -48,23 +48,23 @@ public:
     void PlayStateAnimationNamed(TPString8 *a_pName);
     void SetFireSound(TBOOL a_bOn);
 
-    TFLOAT m_fUnk2A0;          // 0x2A0: time left before the fire goes out
-    TFLOAT m_fUnk2A4;          // 0x2A4: "IgniteTime", default 5.0
-    TINT m_iUnk2A8;            // 0x2A8: 0 not ignited, 1 ignited
-    TINT m_iUnk2AC;            // 0x2AC: "IgniteType"
-    TPString8 m_strUnk2B0;      // 0x2B0: "FireType"
-    TPString8 m_strUnk2B4;      // 0x2B4: "SmokeType"
-    TPString8 m_strUnk2B8;      // 0x2B8: "SmokeOffType"
-    TFLOAT m_fUnk2BC;          // 0x2BC: "GlowSize", default 0.3
-    AParticleSystemGeneric *m_pUnk2C0; // 0x2C0: the ignite flame effect
-    AParticleSystemGeneric *m_pUnk2C4; // 0x2C4: the smoke effect
-    TRef<AModelInstance> m_pUnk2C8; // 0x2C8: "GlowModel", counted
-    TINT m_iUnk2CC;            // 0x2CC: the "flame" bone of the animatable
-    TPString8 m_strUnk2D0;      // 0x2D0: "AnimationOnIgnite"
-    TPString8 m_strUnk2D4;      // 0x2D4: "AnimationOnPutOut"
-    TBOOL m_bUnk2D8;           // 0x2D8: an animation was played
+    TFLOAT m_fFireTime;          // 0x2A0: time left before the fire goes out
+    TFLOAT m_fIgniteTime;          // 0x2A4: "IgniteTime", default 5.0
+    TINT m_iIgnited;            // 0x2A8: 0 not ignited, 1 ignited
+    TINT m_iIgniteType;            // 0x2AC: "IgniteType"
+    TPString8 m_strFireType;      // 0x2B0: "FireType"
+    TPString8 m_strSmokeType;      // 0x2B4: "SmokeType"
+    TPString8 m_strSmokeOffType;      // 0x2B8: "SmokeOffType"
+    TFLOAT m_fSmokeOffset;          // 0x2BC: "GlowSize", default 0.3
+    AParticleSystemGeneric *m_pFireEffect; // 0x2C0: the ignite flame effect
+    AParticleSystemGeneric *m_pSmokeEffect; // 0x2C4: the smoke effect
+    TRef<AModelInstance> m_pGlowModel; // 0x2C8: "GlowModel", counted
+    TINT m_iFlameBone;            // 0x2CC: the "flame" bone of the animatable
+    TPString8 m_strAnimationOnIgnite;      // 0x2D0: "AnimationOnIgnite"
+    TPString8 m_strAnimationOnPutOut;      // 0x2D4: "AnimationOnPutOut"
+    TBOOL m_bAnimationPlayed;           // 0x2D8: an animation was played
     TINT m_iSoundHandle;       // 0x2DC: -1 when no sound is playing
-    TINT m_iUnk2E0;            // 0x2E0: "TriggerOnce"
+    TINT m_iTriggerOnce;            // 0x2E0: "TriggerOnce"
     TINT m_iUnk2E4;            // 0x2E4
     TUINT8 m_aUnk2E8[0x2F0 - 0x2E8]; // 0x2E8..0x2EF
 };

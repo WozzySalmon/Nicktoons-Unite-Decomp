@@ -78,8 +78,8 @@ public:
     TBOOL CanUseRemedy();
 
     TINT m_iUnk540;                 // 0x540
-    TINT m_iUnk544;                 // 0x544: bone "c_r_locator"
-    TINT m_iUnk548;                 // 0x548: bone "c_r_forearm"
+    TINT m_iHandBone;                 // 0x544: bone "c_r_locator"
+    TINT m_iForearmBone;                 // 0x548: bone "c_r_forearm"
     TINT m_iUnk54C;                 // 0x54C
     TINT m_iUnk550;                 // 0x550
     AWeaponStarFlinger *m_pWeapon554; // 0x554
@@ -92,7 +92,7 @@ public:
     TFLOAT m_fUnk570;               // 0x570
     TFLOAT m_fUnk574;               // 0x574
     TINT m_iUnk578;                 // 0x578
-    void *m_pUnk57C;                // 0x57C: the valve being used
+    void *m_pValve;                // 0x57C: the valve being used
     TVector4 m_vUnk580;             // 0x580..0x58F
     TINT m_iBone590;                // 0x590: bone "ch_r_locator"
     TINT m_iUnk594;                 // 0x594: index into m_apModel598

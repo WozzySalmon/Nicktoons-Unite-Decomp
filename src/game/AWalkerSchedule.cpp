@@ -132,7 +132,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x82: {
         ((ANTWorldEntity *)m_pOwner)->SetState(0x58, -1.0f);
-        ((AWalkerBehaviour *)m_pBehaviour)->m_fUnk124 = 4.0f;
+        ((AWalkerBehaviour *)m_pBehaviour)->m_fCountdown = 4.0f;
         return TTRUE;
     }
     case 0x83:

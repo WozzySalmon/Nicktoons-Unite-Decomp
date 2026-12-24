@@ -22,10 +22,10 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    TFLOAT m_fUnk40;            // 0x40: 1 at FireFrom, counts down in Update
-    AParticleSystemGeneric *m_pUnk44;     // 0x44: the particle effect
+    TFLOAT m_fTimeLeft;            // 0x40: 1 at FireFrom, counts down in Update
+    AParticleSystemGeneric *m_pEffect;     // 0x44: the particle effect
     TUINT8 m_aUnk48[4];         // 0x48
-    AParticle *m_pUnk4C;        // 0x4C: the particle the effect emits
+    AParticle *m_pParticle;        // 0x4C: the particle the effect emits
     TUINT8 m_aUnk50[0x10];      // 0x50: padding to 0x60
 };
 

@@ -68,16 +68,16 @@
 // A texture record of ATextureLibraryManager's lists (0x20 bytes).
 class AT2TextureNode : public T2GenericDList::Node {
 public:
-    AT2TextureNode() : m_pUnk08(TNULL), m_iUnk18(0), m_iUnk1C(0) {}
+    AT2TextureNode() : m_pTexture(TNULL), m_iNumUsers(0), m_iUnk1C(0) {}
 
     // Sets the record up from a library entry (fn_7F05AB00).
     void SetUp(const void *a_pEntry);
     // Lets the texture go and clears the name (fn_7F05AB6C).
     void Release();
 
-    void *m_pUnk08;      // 0x8: the texture library's entry
+    void *m_pTexture;      // 0x8: the texture library's entry
     TString8 m_oName;    // 0xC
-    TINT m_iUnk18;       // 0x18: the number of users
+    TINT m_iNumUsers;       // 0x18: the number of users
     TINT m_iUnk1C;       // 0x1C
 };
 
@@ -167,7 +167,7 @@ void *ATextureLibraryManager::RegisterLibrary(TTRB *a_pTRB)
             pNode->SetUp(pEntry);
             m_oActive.PushBack(pNode);
             pLibrary->m_oRecords.PushItem(&pNode);
-            pNode->m_iUnk18++;
+            pNode->m_iNumUsers++;
         }
     }
     return pLibrary;
@@ -179,7 +179,7 @@ void ATextureLibraryManager::UnloadLibrary(TINT a_iLibrary)
     TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
     for (TINT i = 0; i < pLibrary->m_oRecords.Size(); i++) {
         AT2TextureNode *pNode = *(AT2TextureNode **)pLibrary->m_oRecords.At(i);
-        pNode->m_iUnk18--;
+        pNode->m_iNumUsers--;
         pNode->Remove();
         pNode->Release();
         m_oFree.PushBack(pNode);
@@ -206,19 +206,19 @@ void ATextureLibraryManager::DeleteFreeRecords()
 inline void AT2TextureNode::SetUp(const void *a_pEntry)
 {
     ATexture *pWrapper = new ATexture;
-    m_pUnk08 = pWrapper;
+    m_pTexture = pWrapper;
     pWrapper->Init(a_pEntry);
     m_oName = ((const TTextureEntry *)a_pEntry)->m_szName;
-    m_iUnk1C = ((ATexture *)m_pUnk08)->m_iUnk4;
+    m_iUnk1C = ((ATexture *)m_pTexture)->m_iUnk4;
 }
 
 inline void AT2TextureNode::Release()
 {
     m_iUnk1C = 0;
-    ((ATexture *)m_pUnk08)->Destroy();
-    if (m_pUnk08)
-        delete (ATexture *)m_pUnk08;
-    m_pUnk08 = TNULL;
+    ((ATexture *)m_pTexture)->Destroy();
+    if (m_pTexture)
+        delete (ATexture *)m_pTexture;
+    m_pTexture = TNULL;
     m_oName.Remove(0, m_oName.Length());
 }
 

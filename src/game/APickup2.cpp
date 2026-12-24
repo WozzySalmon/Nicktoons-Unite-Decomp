@@ -30,7 +30,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_iUnk134 = 0;
     m_vUnk140 = TVector4::VEC_ZERO;
     m_fUnk150 = 0.0f;
-    m_fUnk154 = -1.0f;
+    m_fRespawn = -1.0f;
     m_uiCue = -1;
     m_fUnk168 = 0.0f;
     m_iUnk16C = 4;
@@ -47,9 +47,9 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
 
     if (a_iUnk != 0)
-        pUnk->m_pUnk2C->SetBlendModeAlpha();
-    if (pUnk->m_pUnk2C->HasFXMaterial() != TFALSE)
-        pUnk->m_pUnk2C->SetFXMaterialFlag(1);
+        pUnk->m_pModelInstance->SetBlendModeAlpha();
+    if (pUnk->m_pModelInstance->HasFXMaterial() != TFALSE)
+        pUnk->m_pModelInstance->SetFXMaterialFlag(1);
 
     AWorldPropStatic::SetMatrix(TMatrix44::IDENTITY);
 
@@ -84,7 +84,7 @@ void APickup2::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->GetFloat(m_fUnk154, "Respawn");
+    a_pProperties->GetFloat(m_fRespawn, "Respawn");
 }
 
 void APickup2::PostCreate()
@@ -192,10 +192,10 @@ void APickup2::OnCollected()
     }
 
     SetVisible(0);
-    if (m_fUnk154 > 0.0f) {
+    if (m_fRespawn > 0.0f) {
         Deactivate();
         m_iUnk130 = 4;
-        m_fUnk150 = m_fUnk154;
+        m_fUnk150 = m_fRespawn;
         m_pUnk164 = TNULL;
         SetPosition(m_vUnk140);
     } else {

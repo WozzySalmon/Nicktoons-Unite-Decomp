@@ -25,11 +25,11 @@ public:
     virtual void PostCreate();                    // slot 35
     virtual TBOOL CanInteract() { return TFALSE; } // slot 48
 
-    ANamedAnimation *m_pUnk190; // 0x190: the two named animations
+    ANamedAnimation *m_apPressAnimations; // 0x190: the two named animations
     ANamedAnimation *m_pUnk194; // 0x194
-    TINT m_iUnk198;          // 0x198: the press state
+    TINT m_iPressState;          // 0x198: the press state
     TINT m_iUnk19C;          // 0x19C
-    TFLOAT m_fUnk1A0;        // 0x1A0: the countdown
+    TFLOAT m_fPressTime;        // 0x1A0: the countdown
     TINT m_aUnk1A4[3];       // 0x1A4..0x1AF
 };
 

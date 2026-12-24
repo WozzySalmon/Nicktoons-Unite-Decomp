@@ -43,7 +43,7 @@ public:
     AParticle *m_pUnk48;            // 0x48
     AParticleSystemGeneric *m_pUnk4C;         // 0x4C
     AProjectileShadow m_oUnk50;          // 0x50
-    AOscillatingValue m_oUnk60;          // 0x60 (0x18 bytes)
+    AOscillatingValue m_oPulse;          // 0x60 (0x18 bytes)
     AParticleSystemGeneric *m_pUnk78;      // 0x78
     TUINT8 m_aUnk7C[4];             // 0x7C
     AMissileEffect m_oHelper80;       // 0x80

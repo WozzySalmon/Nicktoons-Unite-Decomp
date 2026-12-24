@@ -37,27 +37,27 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
     void LoadTargets(AEntityParams *a_pProperties); // fn_7F16A690
 
-    ANamedAnimation *m_pUnk170;            // 0x170: the named animation
-    TPString8 m_strUnk174;              // 0x174: "Type"
-    TINT m_iUnk178;                     // 0x178: "NoOfPickups"
+    ANamedAnimation *m_pShakeAnimation;            // 0x170: the named animation
+    TPString8 m_strType;              // 0x174: "Type"
+    TINT m_iNoOfPickups;                     // 0x178: "NoOfPickups"
     TINT m_iUnk17C;                     // 0x17C
     ANTWorldEntity *m_pUnk180;          // 0x180
     T2DynamicVector<TUnk7F16B0DC> m_oVector; // 0x184..0x19B
-    TUnk7F16A9E8 *m_apUnk19C[3];        // 0x19C..0x1A7: the enemies it spawned
+    TUnk7F16A9E8 *m_apSpawnedEnemies[3];        // 0x19C..0x1A7: the enemies it spawned
     TFLOAT m_fUnk1A8;                   // 0x1A8
     TINT m_iUnk1AC;                     // 0x1AC
     TINT m_iUnk1B0;                     // 0x1B0
-    TPString8 m_strUnk1B4;              // 0x1B4: "ParticleSystemType"
+    TPString8 m_strParticleSystemType;              // 0x1B4: "ParticleSystemType"
     TINT m_iUnk1B8;                     // 0x1B8
-    TINT m_iUnk1BC;                     // 0x1BC: "TriggerOnce"
-    TINT m_iUnk1C0; // 0x1C0: the pickup type; its high byte is copied into each record
+    TINT m_iTriggerOnce;                     // 0x1BC: "TriggerOnce"
+    TINT m_iPickupType; // 0x1C0: the pickup type; its high byte is copied into each record
     TUINT8 m_aUnk1C4[0xC];              // 0x1C4..0x1CF
 };
 
 inline TBOOL APropShakable::IsAttackableProp() { return TTRUE; }
 inline TINT APropShakable::IsDead()
 {
-    return (m_iUnk1B8 != 0 && m_iUnk1BC != 0) ? 1 : 0;
+    return (m_iUnk1B8 != 0 && m_iTriggerOnce != 0) ? 1 : 0;
 }
 inline TINT APropShakable::Unk7F16B2D0() { return m_iUnk17C; }
 inline ANTWorldEntity *APropShakable::Unk7F16B2D8() { return m_pUnk180; }

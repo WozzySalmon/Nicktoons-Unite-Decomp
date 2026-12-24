@@ -15,7 +15,7 @@ TDEFINE_CLASS(AWeaponShrinkGun, AWeapon, 0x10000, 16);
 
 AWeaponShrinkGun::AWeaponShrinkGun()
 {
-    m_iUnk2E4 = -1;
+    m_iCurrentTarget = -1;
 
     for (TINT i = 0; i < 5; i++) {
         TString8 oRay("fx_shrinkray", 0);
@@ -23,25 +23,25 @@ AWeaponShrinkGun::AWeaponShrinkGun()
         m_aUnk10[i].Create(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
     }
 
-    m_pUnk04 = lbl_801958A0->CreateInstance(TString8("jimmy_shrinker", 0));
-    m_pUnk04->SetVisible(0);
-    m_pUnk04->Unk7F05D0AC();
-    m_iUnk2E0 = m_pUnk04->GetBone(TString8("nozzle", 0));
+    m_pWeaponModel = lbl_801958A0->CreateInstance(TString8("jimmy_shrinker", 0));
+    m_pWeaponModel->SetVisible(0);
+    m_pWeaponModel->Unk7F05D0AC();
+    m_iNozzleBone = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     for (TINT k = 0; k < 5; k++)
         m_aUnk2E8[k] = TNULL;
 }
 
 AWeaponShrinkGun::~AWeaponShrinkGun()
 {
-    AModelInstance *pModel = m_pUnk04.Get();
-    m_pUnk04 = TNULL;
+    AModelInstance *pModel = m_pWeaponModel.Get();
+    m_pWeaponModel = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
 }
 
 void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iUnk2E0, oMatrix);
+    m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 oPos(oMatrix.GetTranslation());
     TBOOL bWasAiming = m_aUnk10[0].IsAiming();
     m_aUnk10[0].Update(oPos, a_fDeltaTime);
@@ -68,21 +68,21 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
     if (bWasAiming && !m_aUnk10[0].IsAiming() && m_pEntity != TNULL)
         (static_cast<ANTCharEntity *>(m_pEntity))->EndShrinkGun();
 
-    if (m_iUnk2E4 > -1) {
-        TUnk7F1DDAA8 &rEffect = m_aUnk10[m_iUnk2E4];
+    if (m_iCurrentTarget > -1) {
+        TUnk7F1DDAA8 &rEffect = m_aUnk10[m_iCurrentTarget];
         TUINT uiState = (TUINT)(rEffect.m_iUnk6C - 2);
-        if (uiState <= 1 && m_iUnk2E4 <= 3) {
+        if (uiState <= 1 && m_iCurrentTarget <= 3) {
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) == 2) {
                 ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
-                ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
+                ANTWorldEntity *pCurrent = ppTargets[m_iCurrentTarget];
                 AEnemyInRangeCallback oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
                 TUINT32 uiCount;
                 AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnkA0,
                         &uiCount, &oFilter, 0, 0x1F4, 0);
                 ANTWorldEntity *pBest = TNULL;
                 TFLOAT fBest = lbl_801984EC;
-                TVector4 oBase = ppTargets[m_iUnk2E4]->m_vTranslation;
-                oBase.y -= ppTargets[m_iUnk2E4]->GetHalfSize()->y;
+                TVector4 oBase = ppTargets[m_iCurrentTarget]->m_vTranslation;
+                oBase.y -= ppTargets[m_iCurrentTarget]->GetHalfSize()->y;
                 for (TUINT32 i = 0; i < uiCount; i++) {
                     ANTWorldEntity *pCandidate = pFound[i].m_pEntity;
                     TFLOAT fDistance = TVector4::DistanceXZ(oBase, pCandidate->m_vTranslation);
@@ -92,18 +92,18 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 if (pBest != TNULL) {
-                    m_iUnk2E4++;
+                    m_iCurrentTarget++;
                     TVector4 oBestPos = pBest->m_vTranslation;
                     oBestPos.y -= pBest->GetHalfSize()->y;
                     TVector4 oDiff = oBestPos - oBase;
                     if (oDiff.Magnitude() > 0.0f) {
-                        m_aUnk10[m_iUnk2E4].Fire(oBase, pBest);
+                        m_aUnk10[m_iCurrentTarget].Fire(oBase, pBest);
                         pBest->HandleMessage(pEntity ? &static_cast<TObject &>(*pEntity) : TNULL, 5, &oPos);
-                        ppTargets[m_iUnk2E4] = pBest;
+                        ppTargets[m_iCurrentTarget] = pBest;
                         return;
                     }
                 }
-                m_iUnk2E4 = -1;
+                m_iCurrentTarget = -1;
             }
         }
     }
@@ -115,7 +115,7 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TINT iActive = pEffect->m_iUnk6C != 0;
     if (iActive == 0) {
         TMatrix44 oMatrix;
-        m_pUnk04->GetBoneMatrix(m_iUnk2E0, oMatrix);
+        m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
         TClass *pTargetClass = &AJellyFishHarvester::ms_oClass;
         TVector4 oPos = oMatrix.GetTranslation();
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
@@ -124,7 +124,7 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         if (!pTarget->GetClass()->IsA(pTargetClass) || !pTarget->IsResizing()) {
             TVector4 *pPos = &oPos;
             pEffect->Fire(*pPos, pTarget);
-            m_iUnk2E4 = iActive;
+            m_iCurrentTarget = iActive;
             m_aUnk2E8[0] = pTarget;
             pTarget->HandleMessage(pEntity ? &rObject : TNULL, 5, pPos);
             GetShotCost(a_bUnk, TTRUE);

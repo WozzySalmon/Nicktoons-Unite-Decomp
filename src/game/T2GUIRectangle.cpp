@@ -6,7 +6,7 @@
 #include "game/T2GUIRenderer.h"
 #include "game/T2GUITextureSection.h"
 
-T2GUIRectangle::T2GUIRectangle() : m_pUnk4C(TNULL)
+T2GUIRectangle::T2GUIRectangle() : m_pTexture(TNULL)
 {
 }
 
@@ -22,7 +22,7 @@ void T2GUIRectangle::Create(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void T2GUIRectangle::SetWholeTexture(TINT a_iValue)
 {
-    m_pUnk4C = (void *)a_iValue;
+    m_pTexture = (void *)a_iValue;
     m_aUV[0].Set(0.0f, 0.0f);
     m_aUV[1].Set(1.0f, 0.0f);
     m_aUV[2].Set(1.0f, 1.0f);
@@ -32,7 +32,7 @@ void T2GUIRectangle::SetWholeTexture(TINT a_iValue)
 void T2GUIRectangle::SetTextureAndUVs(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1, const TFLOAT *a_pf2,
                                const TFLOAT *a_pf3)
 {
-    m_pUnk4C = a_pUnk;
+    m_pTexture = a_pUnk;
     m_aUV[0] = *(const TVector2 *)a_pf0;
     m_aUV[1] = *(const TVector2 *)a_pf1;
     m_aUV[2] = *(const TVector2 *)a_pf2;
@@ -50,7 +50,7 @@ void T2GUIRectangle::SetUV(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const
 
 void T2GUIRectangle::SetMaterial(const T2GUITextureSection *a_pEntry)
 {
-    m_pUnk4C = a_pEntry->m_pUnk18;
+    m_pTexture = a_pEntry->m_pUnk18;
     const TFLOAT *pf = &a_pEntry->m_fUnk20;
     TVector2 *pDst = m_aUV;
     for (TINT i = 0; i < 4; i++) {
@@ -85,7 +85,7 @@ static inline void MultiplyVector(TVector2 &a_rDst, TFLOAT a_fScale)
 void T2GUIRectangle::Render()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
-    pRenderer->SetMaterial(m_pUnk4C);
+    pRenderer->SetMaterial(m_pTexture);
     pRenderer->SetColour(m_iUnk3C);
     TVector2 *pSize = (TVector2 *)&m_fUnk34;
     TVector2 vecMin;

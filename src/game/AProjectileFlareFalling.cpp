@@ -22,8 +22,8 @@ extern TPString8 lbl_80196F94;
 TDEFINE_CLASS(AProjectileFlareFalling, AProjectile, 0x10000, 16);
 
 AProjectileFlareFalling::AProjectileFlareFalling()
-    : AProjectile(0xC), m_iUnk40(0), m_pUnk44(TNULL), m_pUnk48(TNULL),
-      m_oUnk4C(), m_oUnk5C(this, 0xFFD3FCFF, 3.0f), m_iUnk6C(0)
+    : AProjectile(0xC), m_iFalling(0), m_pFlame(TNULL), m_pFlameEffect(TNULL),
+      m_oUnk4C(), m_oUnk5C(this, 0xFFD3FCFF, 3.0f), m_iToggle(0)
 {
 }
 
@@ -36,15 +36,15 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_fUnk58 = 4.0f;
-    m_pUnk48 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_fTimeLeft = 4.0f;
+    m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk48) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_80196F94);
-        m_pUnk44 = (AParticle *)pObj->EmitOne();
-        if (m_pUnk44) {
-            m_pUnk44->m_vUnk10 = a_rUnk10;
-            m_pUnk44->m_fUnk5C = 1.5625f;
+    if (m_pFlameEffect) {
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(lbl_80196F94);
+        m_pFlame = (AParticle *)pObj->EmitOne();
+        if (m_pFlame) {
+            m_pFlame->m_vUnk10 = a_rUnk10;
+            m_pFlame->m_fUnk5C = 1.5625f;
         }
     }
     m_oUnk5C.Start();
@@ -55,22 +55,22 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    m_fUnk58 -= a_fDeltaTime;
-    if (m_fUnk58 <= 0.0f) {
+    m_fTimeLeft -= a_fDeltaTime;
+    if (m_fTimeLeft <= 0.0f) {
         Finish();
         return;
     }
 
-    if (m_pUnk44) {
-        m_pUnk44->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, GetShadowScale());
+    if (m_pFlame) {
+        m_pFlame->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, GetShadowScale());
     }
 
-    if (m_iUnk6C != 0 && m_pUnk44) {
+    if (m_iToggle != 0 && m_pFlame) {
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.25f) * 0.25f;
-        m_pUnk44->m_fUnk5C = fScale * m_fUnk58 / 0.64f;
+        m_pFlame->m_fUnk5C = fScale * m_fTimeLeft / 0.64f;
     }
 
-    m_iUnk6C ^= 1;
+    m_iToggle ^= 1;
     m_vUnk20.y += a_fDeltaTime * 4.0f;
     m_vUnk20.Add(m_vUnk20 * -4.0f * a_fDeltaTime);
 
@@ -88,8 +88,8 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (m_pUnk44) {
-        m_pUnk44->m_vUnk10 = m_vUnk10;
+    if (m_pFlame) {
+        m_pFlame->m_vUnk10 = m_vUnk10;
     }
     m_oUnk5C.UpdateBelowOwner();
     IgniteNearby(5.0f);
@@ -125,16 +125,16 @@ void AProjectileFlareFalling::Finish()
 {
     AProjectile::Finish();
 
-    if (m_pUnk44) {
-        m_pUnk44->Reset();
-        m_pUnk44 = TNULL;
+    if (m_pFlame) {
+        m_pFlame->Reset();
+        m_pFlame = TNULL;
     }
-    if (m_pUnk48) {
-        m_pUnk48->Kill();
-        m_pUnk48 = TNULL;
+    if (m_pFlameEffect) {
+        m_pFlameEffect->Kill();
+        m_pFlameEffect = TNULL;
     }
     m_oUnk5C.Stop();
-    m_iUnk40 = 0;
+    m_iFalling = 0;
 }
 
 void AProjectileFlareFalling::OnLifeTimeEnd()
@@ -144,15 +144,15 @@ void AProjectileFlareFalling::OnLifeTimeEnd()
 
 TFLOAT AProjectileFlareFalling::GetShadowHeight()
 {
-    if (m_pUnk44 != TNULL)
-        return m_pUnk44->m_fUnk5C;
+    if (m_pFlame != TNULL)
+        return m_pFlame->m_fUnk5C;
     return 0.0f;
 }
 
 TFLOAT AProjectileFlareFalling::GetShadowScale()
 {
     TFLOAT fMin = 1.0f;
-    TFLOAT fValue = (m_fUnk58 + m_fUnk58) * 0.25f;
+    TFLOAT fValue = (m_fTimeLeft + m_fTimeLeft) * 0.25f;
     return TMath::Min(fMin, fValue);
 }
 

@@ -15,29 +15,29 @@ TDEFINE_CLASS(AWeaponBubbleWand, TObject, 0x10000, 4);
 
 AWeaponBubbleWand::AWeaponBubbleWand()
 {
-    m_iUnk14 = 0;
-    m_pUnk18 = TNULL;
-    m_pUnk1C = TNULL;
+    m_iEffectState = 0;
+    m_pEffect = TNULL;
+    m_pBomb = TNULL;
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("bob_bubblewand", 0);
-        m_pUnk04 = pManager->CreateInstance(oName);
+        m_pWeaponModel = pManager->CreateInstance(oName);
     }
-    m_pUnk04->SetVisible(0);
-    m_pUnk04->Unk7F05D0AC();
-    AModelInstance *pModel2 = m_pUnk04;
+    m_pWeaponModel->SetVisible(0);
+    m_pWeaponModel->Unk7F05D0AC();
+    AModelInstance *pModel2 = m_pWeaponModel;
     {
         TString8 oNozzle("nozzle", 0);
-        m_iUnk10 = pModel2->FindBone(oNozzle);
+        m_iNozzleBone = pModel2->FindBone(oNozzle);
     }
     new ABombManager;
 }
 
 AWeaponBubbleWand::~AWeaponBubbleWand()
 {
-    AModelInstance *pModel = m_pUnk04;
+    AModelInstance *pModel = m_pWeaponModel;
     if (pModel) {
-        m_pUnk04 = TNULL;
+        m_pWeaponModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
     ABombManager *pUnk = ABombManager::ms_pSingleton;
@@ -50,7 +50,7 @@ void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
     // Blows a bubble bomb in front of the wand, unless the ground is too
     // close below it.
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iUnk10, oMatrix);
+    m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
     vForward.Normalise();
     vForward.w = 1.0f;
@@ -64,14 +64,14 @@ void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
             pBomb->m_iUnk25C = (TINT)m_pEntity;
             pBomb->SetCollisionEnabled(0);
             pBomb->SetPosition(vPosition);
-            pBomb->StartFuse(m_iUnk14);
-            if (m_iUnk14 == 1)
-                m_pUnk1C = pBomb;
+            pBomb->StartFuse(m_iEffectState);
+            if (m_iEffectState == 1)
+                m_pBomb = pBomb;
             else
                 GetShotCost(0, 1);
         }
     }
-    m_iUnk14 = 0;
+    m_iEffectState = 0;
 }
 
 // Transforms a vector in place. An inline function: the call passes its
@@ -84,19 +84,19 @@ static inline void TransformInPlace(TVector4 &a_rVector, const TMatrix44 &a_rcMa
 
 void AWeaponBubbleWand::Update(TFLOAT a_fDeltaTime)
 {
-    if (!m_pUnk1C)
+    if (!m_pBomb)
         return;
     // The bomb follows the nozzle, turned with the holder.
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iUnk10, oMatrix);
+    m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vTranslation = oMatrix.GetTranslation();
     oMatrix = static_cast<ANTWorldEntity *>(m_pEntity)->GetTransform();
     oMatrix.SetTranslation(vTranslation);
-    TVector4 vOffset = *m_pUnk1C->GetHalfSize();
+    TVector4 vOffset = *m_pBomb->GetHalfSize();
     vOffset.x = 0.0f;
     TVector4 vPosition = vOffset;
     TransformInPlace(vPosition, oMatrix);
-    m_pUnk1C->SetPosition(vPosition);
+    m_pBomb->SetPosition(vPosition);
 }
 
 // Stands for a member the original linker stripped: its -1.0f constant
@@ -105,8 +105,8 @@ TSTRIPPED TFLOAT AWeaponBubbleWand::UnkStripped1() { return -1.0f; }
 
 void AWeaponBubbleWand::ReleaseBubble()
 {
-    m_pUnk1C->PickUp();
-    m_pUnk1C = TNULL;
+    m_pBomb->PickUp();
+    m_pBomb = TNULL;
     GetShotCost(1, 1);
 }
 
@@ -114,24 +114,24 @@ void AWeaponBubbleWand::SetVisible(TBOOL a_bUnk)
 {
     AWeapon::SetVisible(a_bUnk);
     if (a_bUnk) {
-        if (!m_pUnk18)
-            m_pUnk18 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
+        if (!m_pEffect)
+            m_pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
                 lbl_80196E9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
     }
-    else if (m_pUnk18) {
-        m_pUnk18->StopEmitting(0, 1);
-        m_pUnk18 = TNULL;
+    else if (m_pEffect) {
+        m_pEffect->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
 }
 
 void AWeaponBubbleWand::SetWandMatrix(const TMatrix44 &a_rcTransform)
 {
-    m_pUnk04->SetMatrix(a_rcTransform);
-    if (m_pUnk18) {
-        m_pUnk18->Start();
+    m_pWeaponModel->SetMatrix(a_rcTransform);
+    if (m_pEffect) {
+        m_pEffect->Start();
         TMatrix44 oMatrix;
-        m_pUnk04->GetBoneMatrix(m_iUnk10, oMatrix);
-        m_pUnk18->m_vPosition = oMatrix.GetTranslation();
+        m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
+        m_pEffect->m_vPosition = oMatrix.GetTranslation();
     }
 }
 

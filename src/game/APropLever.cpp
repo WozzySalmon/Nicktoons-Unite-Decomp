@@ -24,21 +24,21 @@ static TPString8Static s_strPulled = "Pulled";
 
 APropLever::APropLever()
     : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "lever")),
-      m_pUnk190(TNULL)
+      m_pLeverAnimation(TNULL)
 {
     m_fUnk194 = 0.0f;
 }
 
 APropLever::~APropLever()
 {
-    if (m_pAnimD0 && m_pUnk190) {
+    if (m_pAnimD0 && m_pLeverAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk190);
+            oRef->RemoveAnimation(m_pLeverAnimation);
         }
-        if (m_pUnk190)
-            delete m_pUnk190;
+        if (m_pLeverAnimation)
+            delete m_pLeverAnimation;
     }
 }
 
@@ -50,11 +50,11 @@ void APropLever::Tick(TFLOAT a_fDeltaTime)
 void APropLever::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
     if (a_iKey == 0x71) {
-        if (m_pUnk190) {
+        if (m_pLeverAnimation) {
             m_pAnimD0->PlayAnimation(s_strPulled.m_oString);
             m_fUnk180 = 1.0f;
         }
-        if (!m_iUnk170 || !m_iUnk174) {
+        if (!m_iUnk170 || !m_iTriggerOnce) {
             APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
             m_iUnk170 = 1;
         }
@@ -75,14 +75,14 @@ void APropLever::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pLeverAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pUnk190->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk190);
+    if (m_pLeverAnimation->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pLeverAnimation);
     } else {
-        if (m_pUnk190)
-            delete m_pUnk190;
-        m_pUnk190 = TNULL;
+        if (m_pLeverAnimation)
+            delete m_pLeverAnimation;
+        m_pLeverAnimation = TNULL;
     }
 }

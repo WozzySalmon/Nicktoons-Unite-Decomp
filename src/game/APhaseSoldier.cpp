@@ -99,7 +99,7 @@ APhaseSoldier::APhaseSoldier()
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
-    pChar->m_fUnk158 = g_pUnk80195B64->m_pUnk0->m_fUnk8;
+    pChar->m_fSpeed = g_pUnk80195B64->m_pUnk0->m_fUnk8;
     pChar->m_fMoveSpeed = g_pUnk80195B64->m_pUnk0->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();

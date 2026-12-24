@@ -174,7 +174,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     pChar->ANTWorldEntityAnimated::SetVisible(1);
     pChar->SetPlayerControlled(0);
     pChar->ANTCharEntity::SetHalfSize(TVector4(0.4f, 0.7f, 0.4f, 1.0f));
-    pChar->m_fUnk158 = 2.0f;
+    pChar->m_fSpeed = 2.0f;
     pChar->m_fMoveSpeed = 2.0f;
     pChar->m_iMaxHealth = GetStartHealth();
     m_iHealth = pChar->m_iMaxHealth;
@@ -799,7 +799,7 @@ void ADoomsdayTrooper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 
 TBOOL ADoomsdayTrooper::HasShield()
 {
-    return m_oShield.m_iUnk15C == 0 ? TFALSE : TTRUE;
+    return m_oShield.m_iShieldUp == 0 ? TFALSE : TTRUE;
 }
 
 void ADoomsdayTrooper::UpdateCharge(TFLOAT a_fDeltaTime)
@@ -827,7 +827,7 @@ void ADoomsdayTrooper::UpdateCharge(TFLOAT a_fDeltaTime)
 
 TINT ADoomsdayTrooper::IsTrooperShieldUp()
 {
-    return m_oShield.m_iUnk15C;
+    return m_oShield.m_iShieldUp;
 }
 
 TINT ADoomsdayTrooper::TakeKnockbackFlag()
@@ -910,7 +910,7 @@ void ADoomsdayTrooper::OnFrozen(TINT a_iUnk)
 
 TINT ADoomsdayTrooper::CanBeFrozen()
 {
-    return m_oShield.m_iUnk15C == 0 && AEnemy::CanBeFrozen() != 0;
+    return m_oShield.m_iShieldUp == 0 && AEnemy::CanBeFrozen() != 0;
 }
 
 void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)

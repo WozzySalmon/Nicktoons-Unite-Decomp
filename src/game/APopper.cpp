@@ -84,7 +84,7 @@ static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TP
 // pointer (this decides which stores its loads are scheduled across).
 static inline void SetMotorSpeeds(ANTCharEntity *a_pChar, TFLOAT a_fSpeed158, TFLOAT a_fSpeed15C)
 {
-    a_pChar->m_fUnk158 = a_fSpeed158;
+    a_pChar->m_fSpeed = a_fSpeed158;
     a_pChar->m_fMoveSpeed = a_fSpeed15C;
 }
 

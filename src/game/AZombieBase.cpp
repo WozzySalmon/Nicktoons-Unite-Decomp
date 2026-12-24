@@ -59,9 +59,9 @@ TObject *AZombieBase::CreateTObject() { return new AZombieBase(); }
 TObject *AZombieBase::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AZombieBase(); }
 
 AZombieBase::AZombieBase(const TPString8 &a_rName)
-    : ANTCharEntity(a_rName), m_pUnk2E0(TNULL), m_fUnk2E4(0.0f), m_fUnk2E8(0.0f), m_fUnk2EC(0.0f),
+    : ANTCharEntity(a_rName), m_pReservedFor(TNULL), m_fFidgetTime(0.0f), m_fSummonTime(0.0f), m_fUnk2EC(0.0f),
       m_pGhost(TNULL), m_iNumGhosts(0),
-      m_bUnk320(TFALSE), m_pTarget(TNULL), m_iUnk328(TFALSE), m_fUnk32C(0.0f), m_fUnk330(0.0f)
+      m_bTargetTold(TFALSE), m_pTarget(TNULL), m_iStunned(TFALSE), m_fStunTime(0.0f), m_fStunTimeLeft(0.0f)
 {
     CreateBaseComponents();
     CreateAIComponents();
@@ -71,8 +71,8 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     ANTCharEntity::SetHalfSize(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
     m_oEntityFlags.SetBit(2, TFALSE);
     FindComponent<AAIPathFinder>()->m_iMoveMask = 2;
-    m_fUnk158 = AZombieData::ms_pSingleton->m_fUnk00;
-    m_fMoveSpeed = AZombieData::ms_pSingleton->m_fUnk04;
+    m_fSpeed = AZombieData::ms_pSingleton->m_fSpeed;
+    m_fMoveSpeed = AZombieData::ms_pSingleton->m_fPossessedSpeed;
     m_pCollision->m_iFlags = lbl_80197CF8;
     m_iCollisionFlags = lbl_80197CFC | 0xC1;
     {
@@ -82,12 +82,12 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     for (TINT i = 3; i >= 0; i--)
         m_apGhosts[i] = TNULL;
-    m_pUnk334 = new ADizzyStars(this, -0.7f);
+    m_pDizzyStars = new ADizzyStars(this, -0.7f);
 }
 
 AZombieBase::~AZombieBase()
 {
-    delete m_pUnk334;
+    delete m_pDizzyStars;
 }
 
 void AZombieBase::InitialiseClass()
@@ -172,22 +172,22 @@ void AZombieBase::Tick(TFLOAT a_fDeltaTime)
             m_iNumGhosts--;
         }
     }
-    if (m_fUnk2E8 > 0.0f)
-        m_fUnk2E8 -= a_fDeltaTime;
+    if (m_fSummonTime > 0.0f)
+        m_fSummonTime -= a_fDeltaTime;
     if (m_fUnk2EC > 0.0f)
         m_fUnk2EC -= a_fDeltaTime;
-    if (m_iUnk328) {
-        m_pUnk334->Update(a_fDeltaTime);
-        if (m_fUnk32C == 0.0f) {
-            m_fUnk330 -= a_fDeltaTime;
-            if (m_fUnk330 <= 0.0f)
+    if (m_iStunned) {
+        m_pDizzyStars->Update(a_fDeltaTime);
+        if (m_fStunTime == 0.0f) {
+            m_fStunTimeLeft -= a_fDeltaTime;
+            if (m_fStunTimeLeft <= 0.0f)
                 SetStunned(TFALSE);
         }
     }
     if (m_pGhost != TNULL)
         m_pGhost->SetPosition(m_vTranslation);
-    if (m_iNumGhosts == 0 && !IsPossessed() && !m_bUnk320) {
-        m_bUnk320 = TTRUE;
+    if (m_iNumGhosts == 0 && !IsPossessed() && !m_bTargetTold) {
+        m_bTargetTold = TTRUE;
         if (m_pTarget != TNULL)
             m_pTarget->OnTriggered(this, TNULL);
     }
@@ -197,14 +197,14 @@ void AZombieBase::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (IsPossessed() || GetState() != 2)
         return;
-    m_fUnk2E4 -= a_fDeltaTime;
-    if (m_fUnk2E4 <= 0.0f && !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C54C.m_oString) &&
+    m_fFidgetTime -= a_fDeltaTime;
+    if (m_fFidgetTime <= 0.0f && !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C54C.m_oString) &&
         !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C558.m_oString)) {
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 5)
             m_pAnimD0->PlayAnimation(s_strUnk8012C54C.m_oString);
         else
             m_pAnimD0->PlayAnimation(s_strUnk8012C558.m_oString);
-        m_fUnk2E4 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(4.0f, 7.0f);
+        m_fFidgetTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(4.0f, 7.0f);
         return;
     }
     if (!m_pAnimD0->IsPlayingAnimation(s_strUnk8012C54C.m_oString) && !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C558.m_oString))
@@ -215,7 +215,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (!IsPossessed())
         return;
-    if (a_iUnk == 0x8B && m_iUnk328) {
+    if (a_iUnk == 0x8B && m_iStunned) {
         ANTCharEntity *pGhost = m_pGhost;
         if (pGhost != TNULL) {
             if (pGhost->IsA(&AGhost::ms_oClass)) {
@@ -243,7 +243,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetGhost(TNULL);
         }
         ResetComponents();
-        m_fUnk2EC = AZombieData::ms_pSingleton->m_fUnk10;
+        m_fUnk2EC = AZombieData::ms_pSingleton->m_fStunTime;
         SetStunned(TFALSE);
         FindComponent<AZombieSchedule>()->StartSchedule(0x80);
     } else if (StartStun(a_iUnk)) {
@@ -257,7 +257,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
 {
     m_pGhost = a_pGhost;
     if (a_pGhost != TNULL) {
-        m_fMoveSpeed = AZombieData::ms_pSingleton->m_fUnk04;
+        m_fMoveSpeed = AZombieData::ms_pSingleton->m_fPossessedSpeed;
         m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -267,7 +267,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
         AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
         return;
     }
-    m_fMoveSpeed = AZombieData::ms_pSingleton->m_fUnk08;
+    m_fMoveSpeed = AZombieData::ms_pSingleton->m_fMoveSpeed;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(1, 0.0f);
@@ -283,46 +283,46 @@ TBOOL AZombieBase::StartStun(TINT a_iType)
     case 0x29:
     case 0x2A:
     case 0x2B:
-        m_fUnk32C = pTimes->m_fUnk04;
+        m_fStunTime = pTimes->m_fUnk04;
         break;
     case 0x1B:
-        m_fUnk32C = pTimes->m_fUnk10;
+        m_fStunTime = pTimes->m_fUnk10;
         break;
     case 0x1C:
-        m_fUnk32C = pTimes->m_fUnk10;
+        m_fStunTime = pTimes->m_fUnk10;
         break;
     case 0x27:
-        m_fUnk32C = pTimes->m_fUnk18;
+        m_fStunTime = pTimes->m_fUnk18;
         break;
     case 0x21:
-        m_fUnk32C = pTimes->m_fUnk1C;
+        m_fStunTime = pTimes->m_fUnk1C;
         break;
     case 3:
-        m_fUnk32C = pTimes->m_fUnk20;
+        m_fStunTime = pTimes->m_fUnk20;
         break;
     case 6:
-        m_fUnk32C = pTimes->m_fUnk24;
+        m_fStunTime = pTimes->m_fUnk24;
         break;
     case 7:
-        m_fUnk32C = pTimes->m_fUnk28;
+        m_fStunTime = pTimes->m_fUnk28;
         break;
     case 12:
-        m_fUnk32C = pTimes->m_fUnk2C;
+        m_fStunTime = pTimes->m_fUnk2C;
         break;
     case 13:
-        m_fUnk32C = pTimes->m_fUnk30;
+        m_fStunTime = pTimes->m_fUnk30;
         break;
     default:
-        return m_iUnk328;
+        return m_iStunned;
     }
-    m_iUnk328 = TTRUE;
+    m_iStunned = TTRUE;
     return TTRUE;
 }
 
 TBOOL AZombieBase::CanSummonNow()
 {
     TBOOL bResult = TFALSE;
-    if (m_fUnk2E8 <= 0.0f) {
+    if (m_fSummonTime <= 0.0f) {
         if (IsPossessed() && HasRoomForGhosts())
             bResult = TTRUE;
     }
@@ -338,7 +338,7 @@ TBOOL AZombieBase::HasRoomForGhosts()
 
 void AZombieBase::SummonGhosts()
 {
-    m_fUnk2E8 = AZombieData::ms_pSingleton->m_fUnk0C;
+    m_fSummonTime = AZombieData::ms_pSingleton->m_fSummonTime;
     TVector4 vForward = GetFacing();
     vForward.NormaliseXZ();
     vForward.y = 0.0f;
@@ -404,19 +404,19 @@ void AZombieBase::AddGhost(AGhost *a_pGhost)
 
 void AZombieBase::SetStunned(TBOOL a_bStunned)
 {
-    m_iUnk328 = a_bStunned;
+    m_iStunned = a_bStunned;
     if (a_bStunned) {
-        if (m_fUnk32C > 0.0f) {
-            m_fUnk330 = m_fUnk32C;
-            m_fUnk32C = 0.0f;
+        if (m_fStunTime > 0.0f) {
+            m_fStunTimeLeft = m_fStunTime;
+            m_fStunTime = 0.0f;
         }
-        if (m_pUnk334->m_iShown == 0)
-            m_pUnk334->Start();
+        if (m_pDizzyStars->m_iShown == 0)
+            m_pDizzyStars->Start();
     } else {
-        m_fUnk32C = 0.0f;
-        m_fUnk330 = 0.0f;
-        if (m_pUnk334->m_iShown == 1)
-            m_pUnk334->Stop();
+        m_fStunTime = 0.0f;
+        m_fStunTimeLeft = 0.0f;
+        if (m_pDizzyStars->m_iShown == 1)
+            m_pDizzyStars->Stop();
     }
 }
 
@@ -517,17 +517,17 @@ TBOOL AZombieBase::Reserve(ANTCharEntity *a_pGhost)
                 bFound = TTRUE;
         }
     }
-    if (m_pUnk2E0 == TNULL && bFound == TTRUE) {
-        m_pUnk2E0 = a_pGhost;
+    if (m_pReservedFor == TNULL && bFound == TTRUE) {
+        m_pReservedFor = a_pGhost;
         return TTRUE;
     }
-    return a_pGhost == m_pUnk2E0;
+    return a_pGhost == m_pReservedFor;
 }
 
 void AZombieBase::Unreserve(ANTCharEntity *a_pGhost)
 {
-    if (a_pGhost == m_pUnk2E0)
-        m_pUnk2E0 = TNULL;
+    if (a_pGhost == m_pReservedFor)
+        m_pReservedFor = TNULL;
 }
 
 TClass AZombieBase::ms_oClass("AZombieBase", &ANTCharEntity::ms_oClass, AZombieBase::CreateTObject,
