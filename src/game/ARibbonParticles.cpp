@@ -248,7 +248,7 @@ void ARibbonParticles::Render()
     }
 }
 
-void ARibbonParticles::SetUnk80(TFLOAT a_fUnk) { m_fAlphaScale = a_fUnk; }
+void ARibbonParticles::SetAlphaScale(TFLOAT a_fUnk) { m_fAlphaScale = a_fUnk; }
 
 void ARibbonParticles::Finish() { m_iUnk84 = 1; }
 

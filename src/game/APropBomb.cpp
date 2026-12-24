@@ -178,7 +178,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             if (m_fBombScale > 0.0f) {
                 SetVisible(1);
                 m_oRef260->SetVisible(1);
-                m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
+                m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
                 m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
                 m_oRef260->m_vScale = TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f);
                 SetHalfSize(m_vBombHalfSize * m_fBombScale);
@@ -188,7 +188,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             }
         } else {
             SetVisible(1);
-            m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+            m_pAnimD0->GetModelRef()->SetScale(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
             m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
             m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
@@ -211,7 +211,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             if (m_fBombScale > 0.0f) {
                 SetVisible(1);
                 m_oRef260->SetVisible(1);
-                m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
+                m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
                 m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
                 m_oRef260->m_vScale = TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f);
                 SetHalfSize(m_vBombHalfSize * m_fBombScale);
@@ -221,7 +221,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             }
         } else {
             SetVisible(1);
-            m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
+            m_pAnimD0->GetModelRef()->SetScale(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
             m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vScale = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
             SetHalfSize(m_vBombHalfSize * 1.8f);

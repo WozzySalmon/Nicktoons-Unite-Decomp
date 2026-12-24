@@ -244,13 +244,13 @@ public:
     TBOOL CanBeSeenFrom(const TVector4 *a_pPosition);
     const TVector4 &GetTranslation() const TSTRIPPED;
     // The word at 0x24, which the sweep and box tests take as their mask.
-    TINT GetUnk24() const TSTRIPPED;
+    TINT GetCollisionFlags() const TSTRIPPED;
     // The model at 0x20 and the radius at 0x80. Read through these getters
     // from a derived class whose ANTWorldEntity part isn't at offset 0, the
     // base address is shared with the virtual calls' `this` (AMiniFleabot
     // fn_7F0FB6CC); the members written directly add the full offset.
-    class ACollisionObject *GetUnk20() const TSTRIPPED;
-    TFLOAT GetUnk80() const TSTRIPPED;
+    class ACollisionObject *GetCollision() const TSTRIPPED;
+    TFLOAT GetEntityRadius() const TSTRIPPED;
 
     // The first component of class T (TNULL if none). Inline: the
     // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)
@@ -315,17 +315,17 @@ public:
     TINT8 m_ucEntityBits;
     // Clears bit 6 (0x40) of m_ucEntityBits. A member: called through a derived
     // pointer, the base adjustment is a separate `addi` (AZombieBase).
-    void ClearUnkB8Bit6() TSTRIPPED;
+    void ClearEntityBit6() TSTRIPPED;
     // Sets the same bit (AEnemyManager's spawn: through the base address).
-    void SetUnkB8Bit6() TSTRIPPED;
+    void SetEntityBit6() TSTRIPPED;
     // TTRUE if a bit of m_ucEntityBits is set (an inline call: the original
     // builds the TBOOL with a branch).
-    TBOOL TestUnkB8(TINT a_iMask) const TSTRIPPED;
+    TBOOL TestEntityBits(TINT a_iMask) const TSTRIPPED;
     // Sets or clears a bit of m_ucEntityBits (the same if/else is written for five
     // of its bits; ANTWorldEntityStaticMesh's callback needs the call).
-    void SetUnkB8(TINT a_iMask, TBOOL a_bSet) TSTRIPPED;
+    void SetEntityBits(TINT a_iMask, TBOOL a_bSet) TSTRIPPED;
     // Sets the level of detail at 0xCC, calling slot 65 when it changes.
-    void SetUnkCC(TINT a_iDetail) TSTRIPPED;
+    void SetEntityLOD(TINT a_iDetail) TSTRIPPED;
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
     AToshiAnimationInterface *m_pUnkBCList;     // 0xBC: second effect list
     TFLOAT m_fTurnTime;                // 0xC0: the time of the running turn
@@ -336,23 +336,23 @@ public:
 };
 
 inline const TVector4 &ANTWorldEntity::GetTranslation() const { return m_vTranslation; }
-inline TINT ANTWorldEntity::GetUnk24() const { return m_iCollisionFlags; }
-inline ACollisionObject *ANTWorldEntity::GetUnk20() const { return m_pCollision; }
-inline TFLOAT ANTWorldEntity::GetUnk80() const { return m_fEntityRadius; }
+inline TINT ANTWorldEntity::GetCollisionFlags() const { return m_iCollisionFlags; }
+inline ACollisionObject *ANTWorldEntity::GetCollision() const { return m_pCollision; }
+inline TFLOAT ANTWorldEntity::GetEntityRadius() const { return m_fEntityRadius; }
 
 inline T2SList<ANTWorldEntity>::Node *ANTWorldEntity::GetEntityNode() { return this; }
 
-inline void ANTWorldEntity::ClearUnkB8Bit6()
+inline void ANTWorldEntity::ClearEntityBit6()
 {
     m_ucEntityBits &= ~0x40;
 }
 
-inline void ANTWorldEntity::SetUnkB8Bit6()
+inline void ANTWorldEntity::SetEntityBit6()
 {
     m_ucEntityBits |= 0x40;
 }
 
-inline void ANTWorldEntity::SetUnkB8(TINT a_iMask, TBOOL a_bSet)
+inline void ANTWorldEntity::SetEntityBits(TINT a_iMask, TBOOL a_bSet)
 {
     if (a_bSet)
         m_ucEntityBits |= a_iMask;
@@ -360,9 +360,9 @@ inline void ANTWorldEntity::SetUnkB8(TINT a_iMask, TBOOL a_bSet)
         m_ucEntityBits &= ~a_iMask;
 }
 
-inline TBOOL ANTWorldEntity::TestUnkB8(TINT a_iMask) const { return (m_ucEntityBits & a_iMask) ? TTRUE : TFALSE; }
+inline TBOOL ANTWorldEntity::TestEntityBits(TINT a_iMask) const { return (m_ucEntityBits & a_iMask) ? TTRUE : TFALSE; }
 
-inline void ANTWorldEntity::SetUnkCC(TINT a_iDetail)
+inline void ANTWorldEntity::SetEntityLOD(TINT a_iDetail)
 {
     if (a_iDetail != m_iLOD)
         OnLODChanging((void *)m_iLOD, a_iDetail);

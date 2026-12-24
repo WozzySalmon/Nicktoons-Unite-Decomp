@@ -116,7 +116,7 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
             if (bHit) {
                 TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                 vGround.y += -0.02f;
-                m_pParticle->SetUnk10(vGround);
+                m_pParticle->SetPositionRef(vGround);
                 ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                 TVector4 vNormal = GetHitNormal(pHitData);
                 TFLOAT fAngleX = Unk7F311380(-vNormal.z);

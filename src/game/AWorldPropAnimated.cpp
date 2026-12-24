@@ -147,7 +147,7 @@ void AWorldPropAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
     if (m_pCollision)
-        m_pCollision->SetUnk10(GetCentre());
+        m_pCollision->SetCentre(GetCentre());
     m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
@@ -157,7 +157,7 @@ void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     if (m_pCollision)
-        m_pCollision->SetUnk10(GetCentre());
+        m_pCollision->SetCentre(GetCentre());
     m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }

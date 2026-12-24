@@ -155,7 +155,7 @@ public:
     // Tests bit a_iBit of m_oFlags1C the way TBitField<32>::IsSet does: the
     // enemy behaviours read the word through an index register (lwzx with a
     // register known to hold 0), which a plain mask test doesn't give.
-    TBOOL IsUnk1CSet(TINT a_iBit) const TSTRIPPED;
+    TBOOL IsBehaviourFlagSet(TINT a_iBit) const TSTRIPPED;
     // Whether m_pSelectedEnemy is set and its 0xC float is 0 (the callers build the
     // result in a register after their own test of slot 21). Defined in
     // game/AAIBehaviourTarget.h, which only its users include: units
@@ -186,7 +186,7 @@ public:
     TFLOAT m_fUnkDC;         // 0xDC
 };
 
-inline TBOOL AAIBehaviour::IsUnk1CSet(TINT a_iBit) const
+inline TBOOL AAIBehaviour::IsBehaviourFlagSet(TINT a_iBit) const
 {
     return m_oFlags1C.IsSet(a_iBit);
 }

@@ -137,7 +137,7 @@ void AGhostBehaviour::SelectCombatSchedule()
     TFLOAT fDistance = GetSelectedEnemyDistanceSq();
     ANTCharEntity &rOwner = *GetOwner();
     AGhost &rGhost = static_cast<AGhost &>(rOwner);
-    if (IsUnk1CSet(4) && (GetSelectedEnemy() == TNULL || fDistance > 25.0f) && GetPathNode() != TNULL) {
+    if (IsBehaviourFlagSet(4) && (GetSelectedEnemy() == TNULL || fDistance > 25.0f) && GetPathNode() != TNULL) {
         iSchedule = 0xF;
     } else {
         if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {

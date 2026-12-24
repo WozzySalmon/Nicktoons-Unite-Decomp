@@ -119,7 +119,7 @@ void APhaseGlow::Start(TINT a_iKey)
     TFLOAT fSecond = pSecond->m_fValue;
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale(fFirst, 1.0f, fSecond, 1.0f);
-    m_apModels[0]->SetUnk20(vScale);
+    m_apModels[0]->SetScale(vScale);
     m_apModels[0]->SetVisible(1);
     m_apModels[1]->SetVisible(0);
 }

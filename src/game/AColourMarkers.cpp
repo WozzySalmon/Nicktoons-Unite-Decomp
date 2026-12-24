@@ -131,10 +131,10 @@ void AColourMarkers::Update()
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pCollision, TNULL, 2, -0xB1, 0x27);
             if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f) {
-                if (GetHitEntity(pHit)->TestUnkB8(0x80)) {
+                if (GetHitEntity(pHit)->TestEntityBits(0x80)) {
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
-                    pParticle->SetUnk10(vGround);
+                    pParticle->SetPositionRef(vGround);
                     pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
                     bPlaced = TTRUE;
                 }
@@ -151,7 +151,7 @@ void AColourMarkers::Update()
                 if (oCur != oEnd) {
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
-                    pParticle->SetUnk10(vGround);
+                    pParticle->SetPositionRef(vGround);
                     ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                     TVector4 vNormal = GetHitNormal(pHitData);
                     TFLOAT fAngleX = Unk7F311380(-vNormal.z);

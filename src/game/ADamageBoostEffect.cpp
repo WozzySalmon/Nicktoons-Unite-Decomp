@@ -25,7 +25,7 @@ ADamageBoostEffect::ADamageBoostEffect()
         TString8 oName("DamageBoost", TNULL);
         m_pGlowModel = pManager->CreateInstance(oName);
     }
-    m_pGlowModel->SetUnk20(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
+    m_pGlowModel->SetScale(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
     m_pGlowModel->SetVisible(1);
     m_pGlowModel->SetBlendModeAlpha();
     m_pGlowModel->SetFXMaterialFlag(1);

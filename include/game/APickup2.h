@@ -36,7 +36,7 @@ public:
     virtual TINT GetAmount() = 0; // slot 73: pure; APickupHealth returns 10
         virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
     virtual void EndTrail(); // slot 75
-    virtual void Unk7F142F54(TFLOAT a_fValue); // slot 76: writes f1
+    virtual void SetRespawn(TFLOAT a_fValue); // slot 76: writes f1
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
     virtual void SetPickupFrozen(TINT a_iUnk); // slot 79: every override reads r4
@@ -70,6 +70,6 @@ public:
 
 inline APickup2::APickup2() {}
 inline void APickup2::EndTrail() {}
-inline void APickup2::Unk7F142F54(TFLOAT a_fValue) { m_fRespawn = a_fValue; }
+inline void APickup2::SetRespawn(TFLOAT a_fValue) { m_fRespawn = a_fValue; }
 
 #endif

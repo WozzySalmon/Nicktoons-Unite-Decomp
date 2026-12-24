@@ -377,7 +377,7 @@ void AProjectileDoodleBob::StartUnfold()
     oMatrix.Identity();
     oMatrix.SetTranslation(m_vUnk90);
 
-    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     const TVector4 &rcPos = m_vPosition;
     TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - rcPos;
     vDirection.Normalise();

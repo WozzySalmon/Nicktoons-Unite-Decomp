@@ -137,7 +137,7 @@ static inline void GetCameraAxis(ACamera *a_pCamera, TVector4 &a_rOut, BASISVECT
 // SpawnAt at the end of the ray.
 void AWeatherManager::SpawnNearCamera()
 {
-    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetCurrentCamera();
     if (!pCamera)
         return;
 

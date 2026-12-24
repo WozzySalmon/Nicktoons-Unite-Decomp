@@ -285,7 +285,7 @@ ACrocker::ACrocker()
     m_pShieldEffectA = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     m_pShieldEffectB = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     UpdateShieldEffects();
-    m_oComponents.m_pMotor->SetUnk10(0);
+    m_oComponents.m_pMotor->SetEnabled(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     m_oWanderOffset.Reset();
     CreateVoice();
@@ -1201,7 +1201,7 @@ void ACrocker::PickStrafeLine(TVector4 &a_rOut1, TVector4 &a_rOut2)
 
 TBOOL ACrocker::IsAtStrafeEnd() const { return (m_vAimPoint - m_vStrafePoint).MagnitudeSq() < 0.3f; }
 
-TBOOL ACrocker::Unk7F10F14C() const { return m_fStrafeDistance >= 40.0f; }
+TBOOL ACrocker::IsStrafeDone() const { return m_fStrafeDistance >= 40.0f; }
 
 void ACrocker::SetStageTime(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
 
@@ -1326,10 +1326,10 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
                 m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
-                it->SetUnk10(0);
+                it->SetEnabled(0);
                 i++;
             }
-            FindComponent<AActorComponent>()->SetUnk10(1);
+            FindComponent<AActorComponent>()->SetEnabled(1);
             return TTRUE;
         }
     } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
@@ -1337,7 +1337,7 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pActorSlot->m_oUnk50.IsBitSet(i));
+            it->SetEnabled(m_pActorSlot->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
@@ -1350,7 +1350,7 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         }
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
-        FindComponent<AActorComponent>()->SetUnk10(0);
+        FindComponent<AActorComponent>()->SetEnabled(0);
         ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
     }

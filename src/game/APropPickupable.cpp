@@ -170,7 +170,7 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
                 m_iRespawnState = 0;
                 SetMatrix(m_oMat1B0);
                 m_iUnk248 = 0;
-                ClearUnkB8Bit6();
+                ClearEntityBit6();
             }
             break;
         }
@@ -214,8 +214,8 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
 
     TINT iOut;
     ACollisionObject *pHit = static_cast<ACollisionObject *>(ACollisionManager2::GetSingleton()->CollideSweptAABB(
-        GetCentre(), *GetHalfSize(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetUnk20(), &oCallback, 0,
-        GetUnk24(), 0x27));
+        GetCentre(), *GetHalfSize(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetCollision(), &oCallback, 0,
+        GetCollisionFlags(), 0x27));
     if (m_iUnk19C == 1 && oCallback.m_iUnkC == 0)
         m_iUnk19C = 0;
 

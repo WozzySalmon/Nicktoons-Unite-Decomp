@@ -15,8 +15,8 @@ public:
 
     // TSTRIPPED: the copies written in the file with the vtable are dropped
     // (the original has none).
-    TFLOAT GetUnk0() const TSTRIPPED;
-    TFLOAT GetUnk4() const TSTRIPPED;
+    TFLOAT GetValue1() const TSTRIPPED;
+    TFLOAT GetValue2() const TSTRIPPED;
 
     TFLOAT m_fUnk0; // 0x0
     TFLOAT m_fUnk4; // 0x4
@@ -26,8 +26,8 @@ public:
     virtual void Reset(); // slot 3
 };
 
-inline TFLOAT AAnimatedPair::GetUnk0() const { return m_fUnk0; }
-inline TFLOAT AAnimatedPair::GetUnk4() const { return m_fUnk4; }
+inline TFLOAT AAnimatedPair::GetValue1() const { return m_fUnk0; }
+inline TFLOAT AAnimatedPair::GetValue2() const { return m_fUnk4; }
 
 class ALinearPair : public AAnimatedPair {
 public:
@@ -35,7 +35,7 @@ public:
     ALinearPair(TFLOAT a_fUnk0, TFLOAT a_fUnk4);
     void Update(TFLOAT a_fDelta); // slot 2 override
     void Set(TFLOAT a_fFirst, TFLOAT a_fSecond);
-    TFLOAT GetUnkC() const;
+    TFLOAT GetSpeed1() const;
 
     TFLOAT m_fSpeed1;  // 0xC
     TFLOAT m_fSpeed2; // 0x10

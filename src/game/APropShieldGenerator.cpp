@@ -205,7 +205,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     SetHalfSize(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
     UpdateRadius();
-    m_pCollision->SetUnk20(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
+    m_pCollision->SetHalfSize(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
 
     m_pAnimD0->GetModelRef()->Unk7F05D0AC();
 }
@@ -256,9 +256,9 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
             m_oFxScroll.Update(a_fDeltaTime);
             m_oAddScroll.Update(a_fDeltaTime);
             if (m_pFxModel)
-                m_pFxModel->SetFXMeshValues(m_oFxScroll.GetUnk0(), 0, m_oFxScroll.GetUnk4(), 0);
+                m_pFxModel->SetFXMeshValues(m_oFxScroll.GetValue1(), 0, m_oFxScroll.GetValue2(), 0);
             if (m_pAddModel)
-                m_pAddModel->SetFXMeshValues(m_oAddScroll.GetUnk0(), 0, m_oAddScroll.GetUnk4(), 0);
+                m_pAddModel->SetFXMeshValues(m_oAddScroll.GetValue1(), 0, m_oAddScroll.GetValue2(), 0);
             break;
         }
         case 2:

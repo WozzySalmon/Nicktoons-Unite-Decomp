@@ -22,7 +22,7 @@ APropSmallBubblePlatform::APropSmallBubblePlatform()
     : APropPlatform(g_strBubble, 0), m_fUnk260(0.67f)
 {
     SetVisible(1);
-    m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
+    m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
 }
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}

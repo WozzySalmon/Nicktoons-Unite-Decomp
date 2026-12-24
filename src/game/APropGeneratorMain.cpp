@@ -255,7 +255,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     }
     m_oValue224.Update(a_fDeltaTime);
     if (m_pModel1C4)
-        m_pModel1C4->SetFXMeshValues(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
+        m_pModel1C4->SetFXMeshValues(m_oValue224.m_fUnk0, 0, m_oValue224.GetValue2(), 0);
     if (m_fTimer1F4 > 0.0f) {
         m_fTimer1F4 -= a_fDeltaTime;
         if (m_fTimer1F4 <= 0.0f) {
@@ -641,9 +641,9 @@ void APropGeneratorMain::UpdateBeam(TFLOAT a_fDeltaTime)
     m_oValue1FC.Update(a_fDeltaTime);
     m_oValue210.Update(a_fDeltaTime);
     if (m_pModel1B0)
-        m_pModel1B0->SetFXMeshValues(m_oValue1FC.GetUnk0(), 0, m_oValue1FC.GetUnk4(), 0);
+        m_pModel1B0->SetFXMeshValues(m_oValue1FC.GetValue1(), 0, m_oValue1FC.GetValue2(), 0);
     if (m_pModel1B4)
-        m_pModel1B4->SetFXMeshValues(m_oValue210.GetUnk0(), 0, m_oValue210.GetUnk4(), 0);
+        m_pModel1B4->SetFXMeshValues(m_oValue210.GetValue1(), 0, m_oValue210.GetValue2(), 0);
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     if (m_pModel1BC && m_pModel1C0) {
         m_fTimer1EC += a_fDeltaTime;

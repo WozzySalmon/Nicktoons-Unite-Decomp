@@ -16,7 +16,7 @@ class ANTEntityComponent : public TObject, public T2GenericSList::Node {
 public:
     ANTEntityComponent();
     virtual ~ANTEntityComponent() {}
-    virtual void SetUnk10(TINT a_iUnk); // slot 4
+    virtual void SetEnabled(TINT a_iUnk); // slot 4
     virtual void Unk5(); // slot 5
     virtual void Unk6(); // slot 6
     // Slot 7: the owner became visible (TTRUE) or hidden (ANTWorldEntity's
@@ -36,7 +36,7 @@ public:
     // (AGndMotorComponent calls its virtual functions), perhaps the entity
     // that owns the component.
     void *m_pOwner;
-    TINT m_iEnabled;   // 0x10: 1, set by SetUnk10
+    TINT m_iEnabled;   // 0x10: 1, set by SetEnabled
     TFLOAT m_fUnk14; // 0x14: 0
 };
 
@@ -44,7 +44,7 @@ public:
 // keep their address names. They are emitted once, with the vtable, in the
 // unit that defines GetClass (src/game/ANTEntityComponent.cpp); derived
 // classes' vtables point there.
-inline void ANTEntityComponent::SetUnk10(TINT a_iUnk) { m_iEnabled = a_iUnk; }
+inline void ANTEntityComponent::SetEnabled(TINT a_iUnk) { m_iEnabled = a_iUnk; }
 inline void ANTEntityComponent::Unk5() {}
 inline void ANTEntityComponent::Unk6() {}
 inline void ANTEntityComponent::OnVisibilityChanged(TBOOL a_bVisible) {}

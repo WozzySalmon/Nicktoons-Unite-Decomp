@@ -397,14 +397,14 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
             m_pModel1C8->SetOpacity((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
         }
 
-        m_pModel1C4->SetFXMeshValues(m_oUnk268.GetUnk0(), 0, m_oUnk268.GetUnk4(), 0);
+        m_pModel1C4->SetFXMeshValues(m_oUnk268.GetValue1(), 0, m_oUnk268.GetValue2(), 0);
 
         switch (m_iPickupState) {
         case 1:
             if (vDiff.y > -1.9896696f && vDiff.y < -0.13831878f && m_iForAnyPlayer == 0) {
                 m_pModel1C0->SetVisible(1);
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
-                m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
+                m_pModel1C0->SetScale(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 m_pModel1C4->SetOpacity(1.0f - fScale);
                 TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
                 m_oGlow.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
@@ -423,7 +423,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
             else if (m_iForAnyPlayer == 1 && !IsPlayerNear())
                 SetPodState(0);
 
-            m_pModel1C0->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
+            m_pModel1C0->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
             break;
         case 2:
             if (!m_pPlayer194->IsPlayerControlled()) {
@@ -442,15 +442,15 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 AWeaponManager::ms_pSingleton->SetUnlocked(m_iAbility, m_iAbilityOwner, 1);
                 SetPodState(1);
             }
-            m_pModel1C0->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
+            m_pModel1C0->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
             break;
         case 0:
             if (vDiff.y < -0.13831878f && vDiff.y >= -1.9896696f) {
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
-                m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
+                m_pModel1C0->SetScale(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
                 m_oGlow.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
-                m_pModel1C0->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
+                m_pModel1C0->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
                 if (m_iForAnyPlayer == 0)
                     m_pModel1C4->SetOpacity(1.0f - fScale);
             } else {

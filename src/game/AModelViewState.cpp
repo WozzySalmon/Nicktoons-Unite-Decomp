@@ -98,7 +98,7 @@ void AModelViewState::OnInsertion()
     new AMultiViewportManager;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);
     AGameState::OnInsertion();
-    ACameraManager::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
+    ACameraManager::GetSingleton()->GetCurrentCamera()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
                                                          TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
@@ -132,5 +132,5 @@ void AModelViewState::OnDeactivate()
 
 TBOOL AModelViewState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    return ACameraManager::GetSingleton()->GetUnk4()->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent);
+    return ACameraManager::GetSingleton()->GetCurrentCamera()->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent);
 }

@@ -233,7 +233,7 @@ void ADizzyStars::Update(TFLOAT a_fDeltaTime)
             AParticle *pStar = m_apStars[iStar];
             vPosition.w = 1.0f;
             if (pStar)
-                pStar->SetUnk10(vPosition);
+                pStar->SetPositionRef(vPosition);
         }
     }
 }

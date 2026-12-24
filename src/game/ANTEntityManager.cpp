@@ -111,7 +111,7 @@ void ANTEntityManager::Update(TFLOAT a_fDeltaTime)
     while (it != T2SList<ANTWorldEntity>::Iterator(m_oEntities.End())) {
         ANTWorldEntity *pEntity = it;
         it++;
-        if ((pEntity->m_ucEntityBits & 4) && (pEntity->TestUnkB8(0x40) || pEntity->m_iLOD != 2)) {
+        if ((pEntity->m_ucEntityBits & 4) && (pEntity->TestEntityBits(0x40) || pEntity->m_iLOD != 2)) {
             const TVector4 &rPosition = pEntity->m_vTranslation;
             TVector4 vOldPosition;
             vOldPosition = rPosition;
@@ -368,7 +368,7 @@ void ANTEntityManager::SetPickupsFrozen(TINT a_iUnk)
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
-        if (it->GetClass()->IsA(&APickup2::ms_oClass) && it->TestUnkB8(4))
+        if (it->GetClass()->IsA(&APickup2::ms_oClass) && it->TestEntityBits(4))
             ((APickup2 *)(ANTWorldEntity *)it)->SetPickupFrozen(a_iUnk);
     }
 }

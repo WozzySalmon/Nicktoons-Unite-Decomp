@@ -99,11 +99,11 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 
     // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
     if (bVisible)
-        SetUnkCC(0);
-    else if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) < 2500.0f)
-        SetUnkCC(1);
+        SetEntityLOD(0);
+    else if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) < 2500.0f)
+        SetEntityLOD(1);
     else
-        SetUnkCC(2);
+        SetEntityLOD(2);
 
     if (m_oStaticMesh.m_iVisibility != 0) {
         if (!bVisible)
@@ -112,7 +112,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
         OnVisibilityChanged(1);
     }
 
-    SetUnkB8(0x10, bVisible);
+    SetEntityBits(0x10, bVisible);
     m_oStaticMesh.m_iVisibility = bVisible;
 
     if (IsVisible()) {

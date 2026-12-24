@@ -147,9 +147,9 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(0x0F, TFALSE);
         break;
     case 0x43:
-        if (TVector4::VEC_ZERO.IsEqual(GetJellyFish()->GetUnk1C0())) {
+        if (TVector4::VEC_ZERO.IsEqual(GetJellyFish()->GetMoveTarget())) {
             OnTaskFailed(0x43);
-        } else if (TVector4::DistanceSq(((AJellyFish *)m_pOwner)->m_vTranslation, GetJellyFish()->GetUnk1C0()) <= 0.01f) {
+        } else if (TVector4::DistanceSq(((AJellyFish *)m_pOwner)->m_vTranslation, GetJellyFish()->GetMoveTarget()) <= 0.01f) {
             OnTaskFinished(0x43, TFALSE);
         }
         break;

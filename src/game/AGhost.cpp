@@ -234,7 +234,7 @@ void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     switch (a_iState) {
     case 6:
     case 7:
-        if (GetPhasedOut() && pChar->GetUnk2B4() == 0)
+        if (GetPhasedOut() && pChar->GetPossessed() == 0)
             SetGhostState(3);
         break;
     case 0x68:
@@ -311,7 +311,7 @@ void AGhost::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 
 void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
 {
-    if (GetUnk430() == 5 || GetUnk430() == 6) {
+    if (GetGhostState() == 5 || GetGhostState() == 6) {
         {
             ANTCharEntity *pChar = GHOST_CHAR;
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
@@ -330,7 +330,7 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
 
         AGhostBehaviour *pBehaviour =
             static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(rComponents.m_pBehaviour));
-        pBehaviour->SetUnk10(1);
+        pBehaviour->SetEnabled(1);
         m_vPushDirection = TVector4::VEC_ZERO;
 
         if (a_pVector != TNULL) {
@@ -524,7 +524,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         pChar->m_oEntityFlags.Set(0, TTRUE);
         SetPhased(1);
         pChar->m_iMoveProbeFlags = 0xF;
-        static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetUnk10(0);
+        static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetEnabled(0);
         pChar->m_pAnimD0->KillAllAnimations();
         GHOST_CHAR->SetVisible(0);
         if (m_pWeapon != TNULL)
@@ -659,11 +659,11 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
 
-    if (pFrame->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
+    if (pFrame->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetPossessed() == 1) {
         m_fUnk43C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk14;
         GHOST_CHAR->m_oComponents.m_pMotor->SetMovementLocked(0);
         GHOST_CHAR->SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
+    } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetPossessed() == 1) {
         GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(1);
         ANTCharEntity *pChar = GHOST_CHAR;
         if (pChar->m_pAnimD0->m_oAnimations.GetMainAnimation() == TNULL) {

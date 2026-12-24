@@ -56,7 +56,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     m_pAnimD0->GetModelRef()->SetFXMaterialFlag(1);
     TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
-    m_pAnimD0->GetModelRef()->SetUnk20(vUnk);
+    m_pAnimD0->GetModelRef()->SetScale(vUnk);
 
     CreateAnimations();
 
@@ -66,7 +66,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     m_pModel168->SetVisible(0);
     m_pModel168->SetBlendModeAlpha();
     m_pModel168->SetFXMaterialFlag(1);
-    m_pModel168->SetUnk20(vUnk);
+    m_pModel168->SetScale(vUnk);
     SetInHash(0);
 }
 

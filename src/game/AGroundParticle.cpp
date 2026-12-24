@@ -78,7 +78,7 @@ void AGroundParticle::PlaceOnFloor(const TVector4 &a_rcPosition)
         if (bHit) {
             TVector4 vGround = a_rcPosition + TVector4::VEC_POSY * fDistance;
             vGround.y += -0.04f;
-            m_pParticle->SetUnk10(vGround);
+            m_pParticle->SetPositionRef(vGround);
             ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             TVector4 vNormal = GetHitNormal(pHitData);
             const TVector4 &rUp = TVector4::VEC_POSZ;

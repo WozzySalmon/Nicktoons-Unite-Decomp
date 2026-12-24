@@ -218,7 +218,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         pUnk188->Update(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fValue;
         TMath::Clip(fFade, 0.001f, 1.0f);
-        m_pWaterPool->SetUnk20(m_vCubeSize * fFade);
+        m_pWaterPool->SetScale(m_vCubeSize * fFade);
         if (fGrow < 0.7f) {
             AKeyframedValue *pUnk144 = &m_oCubeFade;
             pUnk144->Update(a_fDeltaTime);

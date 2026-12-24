@@ -67,7 +67,7 @@ public:
     // copies it onto the stack before comparing it). Not in the original's
     // APropPlatform unit: TSTRIPPED keeps this file's out-of-line copy out of
     // the link.
-    TVector4 GetUnk1C0() const TSTRIPPED;
+    TVector4 GetMoveTarget() const TSTRIPPED;
 
     TINT m_iUnk170;           // 0x170
     TINT m_iLoop;           // 0x174
@@ -110,7 +110,7 @@ public:
     TUINT8 m_aUnk258[0x8];    // 0x258
 };
 
-inline TVector4 APropPlatform::GetUnk1C0() const
+inline TVector4 APropPlatform::GetMoveTarget() const
 {
     return m_vMoveTo;
 }

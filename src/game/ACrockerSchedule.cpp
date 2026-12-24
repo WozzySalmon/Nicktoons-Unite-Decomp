@@ -275,7 +275,7 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA9:
-        if (pBoss->Unk7F10F14C())
+        if (pBoss->IsStrafeDone())
             OnTaskFinished(0xA9, TFALSE);
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);

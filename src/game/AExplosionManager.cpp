@@ -37,7 +37,7 @@ AExplosionEffect *AExplosionManager::StartExplosion(const TVector4 &a_rUnk1, con
                                const TVector4 &a_rUnk7, TINT a_iUnk8,
                                TFLOAT a_fUnk9)
 {
-    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(a_rUnk1))
         return TNULL;
 

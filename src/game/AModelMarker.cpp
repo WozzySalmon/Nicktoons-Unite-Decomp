@@ -72,7 +72,7 @@ void AModelMarker::UpdateModel()
     TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
     oModel->SetPosition(m_vPos);
     TFLOAT fScale = GetDistanceScale() * m_fSizeFactor;
-    oModel->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
+    oModel->SetScale(TVector4(fScale, fScale, fScale, 1.0f));
     {
         TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
         oModel2->SetOpacity(m_fUnk10);

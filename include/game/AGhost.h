@@ -75,7 +75,7 @@ public:
     // instead of GCC's folded range check). Defined after the class: a
     // definition in the class body is also emitted out of line in this
     // class's own unit (-fno-weak), which the original doesn't have.
-    TINT GetUnk430() const TSTRIPPED;
+    TINT GetGhostState() const TSTRIPPED;
 
     // The ghost's weapon: AGhostGeneric has a mace, AGhostGuard a baton.
     AWeaponGhostPhaseable *m_pWeapon; // 0x400
@@ -106,7 +106,7 @@ public:
     TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F
 };
 
-inline TINT AGhost::GetUnk430() const
+inline TINT AGhost::GetGhostState() const
 {
     return m_iGhostState;
 }

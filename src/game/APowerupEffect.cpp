@@ -187,11 +187,11 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
                     TFLOAT fCos;
                     TMath::SinCos(fAngle, fSin, fCos);
                     if (pParticle1) {
-                        pParticle1->SetUnk10(TVector4::VEC_POSX * (fCos * 0.4f) + TVector4::VEC_POSZ * (fSin * 0.4f)
+                        pParticle1->SetPositionRef(TVector4::VEC_POSX * (fCos * 0.4f) + TVector4::VEC_POSZ * (fSin * 0.4f)
                                              + TVector4::VEC_NEGY * fDrop);
                     }
                     if (pParticle2) {
-                        pParticle2->SetUnk10(TVector4::VEC_POSX * (-fCos * 0.3f) + TVector4::VEC_POSZ * (-fSin * 0.3f)
+                        pParticle2->SetPositionRef(TVector4::VEC_POSX * (-fCos * 0.3f) + TVector4::VEC_POSZ * (-fSin * 0.3f)
                                              + TVector4::VEC_NEGY * fDrop);
                     }
                     m_fSpiralAngle += fStep;

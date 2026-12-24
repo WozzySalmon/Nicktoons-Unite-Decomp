@@ -238,7 +238,7 @@ void APropStamper::UpdateStampBox()
     // and the setter's copy reuses its four words (a plain assignment goes
     // through an address register and reloads them).
     oWorld.GetTranslation(vPosition);
-    m_pCollision->SetUnk10(vPosition);
+    m_pCollision->SetCentre(vPosition);
 
     m_oUnk1D0.ReturnOwners();
 

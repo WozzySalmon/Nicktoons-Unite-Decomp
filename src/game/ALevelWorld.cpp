@@ -299,7 +299,7 @@ ALevelWorld::~ALevelWorld()
 void ALevelWorld::Update(TFLOAT a_fDeltaTime)
 {
     ALevelPieceManager *pUnk80195C50 = ALevelPieceManager::ms_pSingleton;
-    pUnk80195C50->Update(ACameraManager::ms_pSingleton->GetUnk4());
+    pUnk80195C50->Update(ACameraManager::ms_pSingleton->GetCurrentCamera());
     AAINetwork::ms_pSingleton->Unk7F1AFBB8(a_fDeltaTime);
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
     APlayerManager::ms_pSingleton->Update(a_fDeltaTime);

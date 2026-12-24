@@ -28,7 +28,7 @@ public:
     void UpdateGoal();
     TVector4 GetGoal();
     TBOOL NeedsToTurn();
-    void Unk7F0E7DB8(TINT a_iState);
+    void SetHarvestState(TINT a_iState);
 
     // Stand-in for the stripped inline member whose -1.0f is in .rodata.
     TFLOAT UnkStripped() TSTRIPPED;

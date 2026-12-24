@@ -101,7 +101,7 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
         m_fConeScale = 1.0f;
     }
 
-    m_pAnimatable->GetModelRef()->SetUnk20(TVector4(m_fConeScale, m_fConeScale, m_fConeScale, 1.0f));
+    m_pAnimatable->GetModelRef()->SetScale(TVector4(m_fConeScale, m_fConeScale, m_fConeScale, 1.0f));
 
     TMatrix44 oMatrix;
     m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iMuzzleBone, oMatrix);

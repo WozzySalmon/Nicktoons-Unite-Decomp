@@ -101,7 +101,7 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
                 m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
         } else {
-            m_pVictim->FindComponent<AAISchedule>()->SetUnk10(0);
+            m_pVictim->FindComponent<AAISchedule>()->SetEnabled(0);
         }
     }
 
@@ -232,7 +232,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
             }
             APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(m_pVictim, 0);
         } else {
-            m_pVictim->FindComponent<AAISchedule>()->SetUnk10(0);
+            m_pVictim->FindComponent<AAISchedule>()->SetEnabled(0);
         }
         if (m_pVictim->IsA(&APlayerEntity::ms_oClass) && static_cast<APlayerEntity *>(m_pVictim)->IsShieldUp()) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pVictim);
@@ -262,7 +262,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
             APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(m_pVictim, 1);
         } else {
-            m_pVictim->FindComponent<AAISchedule>()->SetUnk10(1);
+            m_pVictim->FindComponent<AAISchedule>()->SetEnabled(1);
         }
         m_pVictim->HandleMessage(static_cast<TObject *>(this), 0x42, &m_vTranslation);
         if (m_pVictim->GetPhasedOut())

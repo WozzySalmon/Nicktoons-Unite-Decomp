@@ -153,7 +153,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
     if (iAmbient >= 0) {
         TUINT8 uiRed, uiGreen, uiBlue;
         m_pLights[iAmbient].GetColourAt(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
-        a_pObject->SetUnk60(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
+        a_pObject->SetAmbientColour(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
     } else {
         a_pObject->m_vAmbientColour = TVector4::VEC_ZERO;
     }

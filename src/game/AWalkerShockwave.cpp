@@ -85,7 +85,7 @@ void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVe
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+        oModel->SetScale(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 
     {
@@ -130,7 +130,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            oModel->SetUnk20(TVector4(fScale, fScale, 1.0f, 1.0f));
+            oModel->SetScale(TVector4(fScale, fScale, 1.0f, 1.0f));
         }
 
         TFLOAT fAlpha;
@@ -154,7 +154,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         else
             fAnim = (m_fTime - 1.1649999618530273f) * 4.191616535186768f + 9.5f;
 
-        m_pModel->SetUnk20(TVector4(fAnim, fAnim, 1.0f, 1.0f));
+        m_pModel->SetScale(TVector4(fAnim, fAnim, 1.0f, 1.0f));
 
         TFLOAT fAlpha2;
         if (m_fTime < 1.0f)

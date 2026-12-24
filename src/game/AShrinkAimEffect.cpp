@@ -114,7 +114,7 @@ void AShrinkAimEffect::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
     for (TINT i = 0; i < m_iCount; i++) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT j = 0; j < 2; j++) {
-            m_aoModels[i][j]->SetUnk20(vScale);
+            m_aoModels[i][j]->SetScale(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
             m_aoModels[i][j]->SetMatrix(mTransform);
             m_aoModels[i][j]->SetVisible(1);
@@ -218,7 +218,7 @@ void AShrinkAimEffect::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime
         vPosition.Lerp4(a_rPos, vTarget, (TFLOAT)i / (TFLOAT)m_iCount);
         ALinearPair *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
-            m_aoModels[i][j]->SetUnk20(vScale);
+            m_aoModels[i][j]->SetScale(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
             m_aoModels[i][j]->SetPosition(vPosition);
             m_aoModels[i][j]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);

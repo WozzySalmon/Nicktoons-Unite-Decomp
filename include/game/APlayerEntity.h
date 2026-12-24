@@ -139,11 +139,11 @@ public:
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const TSTRIPPED;
     // The word at 0x2E4 (the energy that HasEnergy and GetPossessionCost pay from).
-    TINT GetUnk2E4() const TSTRIPPED;
+    TINT GetEnergy() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
     TBOOL HasUnk2F4() const TSTRIPPED;
     // APlayerBehaviour's fn_7F0B1334 tests it as a TBOOL (built in a register).
-    TBOOL HasUnk4E0() const TSTRIPPED;
+    TBOOL HasChains() const TSTRIPPED;
     // The name is a guess. The unit asks for the vector's Clear before its
     // Begin and End, so something before the destructor's loop calls it.
     void ClearComponents() TSTRIPPED;
@@ -321,9 +321,9 @@ public:
     TUINT8 m_aUnk538[0x540 - 0x538]; // 0x538..0x53F (the TClass size is 0x540)
 };
 
-inline TINT APlayerEntity::GetUnk2E4() const { return m_iEnergy; }
+inline TINT APlayerEntity::GetEnergy() const { return m_iEnergy; }
 inline TBOOL APlayerEntity::IsEmpty() const { return m_iEnergy + m_iUnk2F4 <= 0; }
 inline TBOOL APlayerEntity::HasUnk2F4() const { return m_iUnk2F4 != 0; }
-inline TBOOL APlayerEntity::HasUnk4E0() const { return m_pChains != TNULL; }
+inline TBOOL APlayerEntity::HasChains() const { return m_pChains != TNULL; }
 
 #endif

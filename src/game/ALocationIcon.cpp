@@ -179,7 +179,7 @@ void ALocationIcon::ShowWhenHidden(TFLOAT a_fDeltaTime)
         m_fUnk68 = 0.1f;
         ACollisionHitList oHits;
         ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-        const TVector4 &rCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+        const TVector4 &rCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
         const TVector4 &rPos = m_pOwner->GetEyePosition();
         TVector4 vDir = rPos - rCamera;
         TFLOAT fDistance = vDir.Magnitude();

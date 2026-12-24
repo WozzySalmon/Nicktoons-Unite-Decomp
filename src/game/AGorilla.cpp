@@ -96,7 +96,7 @@ TINT AGorilla::HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, 
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTCharEntity *pEntity = (ANTCharEntity *)AEntityHashResultAt(pResults, i).m_pEntity;
-        if (pEntity->m_pCollision != TNULL && pEntity->m_pCollision->TestUnk38(0xC1)) {
+        if (pEntity->m_pCollision != TNULL && pEntity->m_pCollision->HasCollisionFlags(0xC1)) {
             if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fEntityRadius < a_f1) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();

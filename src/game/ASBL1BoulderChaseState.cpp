@@ -160,7 +160,7 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     } while (fDistance < fLimit);
 
     TVector4 vFinal = m_vecTargets[m_iCamera].m_oCurve.GetPoint(m_fCurvePosition);
-    ((ACameraView *)ACameraManager::ms_pSingleton->GetUnk4())->Unk7F01F518(vEnd, vFinal);
+    ((ACameraView *)ACameraManager::ms_pSingleton->GetCurrentCamera())->Unk7F01F518(vEnd, vFinal);
 
     m_fCameraTime -= a_fDeltaTime;
     if (m_fCameraTime > 0.0f) {

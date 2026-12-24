@@ -290,7 +290,7 @@ ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVe
         pEnemy->SetInHash(1);
         pEnemy->UpdateAttachments();
         pEnemy->SetFrozen(m_iUnk1B4);
-        pEnemy->SetUnkB8Bit6();
+        pEnemy->SetEntityBit6();
         if (a_iUnk == 1)
             ASpawnRingManager::ms_pSingleton->Spawn(static_cast<ANTWorldEntity *>(pEnemy));
     }
@@ -319,7 +319,7 @@ void AEnemyManager::ReturnEnemy(AEnemy *a_pEnemy)
         pFound->Remove();
         a_pEnemy->Reset(0);
         a_pEnemy->SetInHash(0);
-        a_pEnemy->ClearUnkB8Bit6();
+        a_pEnemy->ClearEntityBit6();
         ANTEntityManager::ms_pSingleton->RemoveEntity(a_pEnemy);
         m_aoWaiting[a_pEnemy->GetEnemyType()].PushBack(pFound);
     }

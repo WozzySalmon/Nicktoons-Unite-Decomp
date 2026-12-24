@@ -163,11 +163,11 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
             if (pPlayer->m_pPossessedCharacter != TNULL) {
                 pPlayer->m_pPossessedCharacter->SetPosition(vDestination);
                 ANTCharEntity *pChar = pPlayer->m_pPossessedCharacter;
-                pChar->SetUnk2D0(vDestination);
+                pChar->SetTeleportPosition(vDestination);
                 pMotor = pPlayer->m_pPossessedCharacter->m_oComponents.m_pMotor;
             } else {
                 pPlayer->SetPosition(vDestination);
-                pPlayer->SetUnk2D0(vDestination);
+                pPlayer->SetTeleportPosition(vDestination);
                 pMotor = pPlayer->m_oComponents.m_pMotor;
             }
             pPlayer->m_iCollisionFlags = lbl_80197CFC | 0x108;

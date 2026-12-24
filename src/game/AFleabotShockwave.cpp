@@ -192,12 +192,12 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     m_aModels[1]->m_vScale = vScale;
 
     if (m_iKind != 1) {
-        TFLOAT fValue = m_oScroll.GetUnkC() + a_fDeltaTime * -0.125f;
+        TFLOAT fValue = m_oScroll.GetSpeed1() + a_fDeltaTime * -0.125f;
         if (fValue < 0.0f)
             fValue = 0.0f;
         m_oScroll.Set(fValue, 0.0f);
         m_oScroll.Update(a_fDeltaTime);
-        m_aModels[1]->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
+        m_aModels[1]->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
     }
     m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 

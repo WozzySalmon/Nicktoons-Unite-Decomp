@@ -147,14 +147,14 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
         m_pAnimD0->GetModelRef()->SetOpacity(fAlpha);
         if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1) {
             m_oScroll.Update(a_fDeltaTime);
-            m_pAnimD0->GetModelRef()->SetFXMeshValues(m_oScroll.m_fUnk0, 0, m_oScroll.GetUnk4(), 0);
+            m_pAnimD0->GetModelRef()->SetFXMeshValues(m_oScroll.m_fUnk0, 0, m_oScroll.GetValue2(), 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {
                 m_aModels19C[i]->SetOpacity(fAlpha);
                 if (m_aModels19C[i]->HasFXMaterial() == 1) {
                     m_aScrolls[i].Update(a_fDeltaTime);
-                    m_aModels19C[i]->SetFXMeshValues(m_aScrolls[i].m_fUnk0, 0, m_aScrolls[i].GetUnk4(), 0);
+                    m_aModels19C[i]->SetFXMeshValues(m_aScrolls[i].m_fUnk0, 0, m_aScrolls[i].GetValue2(), 0);
                 }
             }
         }

@@ -77,7 +77,7 @@ public:
     void MoveToWaypoint();
     void MoveBelowRechargePoint();
     TBOOL IsAtStrafeEnd() const;
-    TBOOL Unk7F10F14C() const;
+    TBOOL IsStrafeDone() const;
     void SetStageTime(TFLOAT a_fValue);
     TBOOL IsStageTimeUp() const;
     void UpdateRechargeEffect(TFLOAT a_fDeltaTime);

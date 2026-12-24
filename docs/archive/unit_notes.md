@@ -6059,7 +6059,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `game/APlayerInputComponent.cpp` (was `game/Unk7F0BB4EC.cpp`) has its real
   source but stays NonMatching: the class registration, both create functions,
   the implicit destructor, `Unk6`, `Unk7`, `Unk9`'s slot-25 helper,
-  `Unk7F0BBC9C`, `Unk10` and the static initialiser verify; the constructor,
+  `ClearShoulderHeld`, `Unk10` and the static initialiser verify; the constructor,
   `Unk9`, `ResetAxes`, the free `GetStickAxes`, `HandleDoodad` and
   `ReleaseAllButtons` do not. The class is a 0xA0-byte ANTEntityComponent that
   drives a player entity from controller events: `Unk9` normalises the
@@ -18299,8 +18299,8 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `vFacing`), both normalised in XZ, `GetAngleBetweenVector(...) >= 0.3f`.
 - `SelectSchedule`: the virtual after the `IsDead` test is slot 36
   (`UpdateEnvironment`), not slot 37. The `IsResizing` branch is
-  `iStateId = 1; Unk7F0E7DB8(1);` while the switch default is
-  `Unk7F0E7DB8(1); iStateId = 1;` — the different order keeps the two blocks
+  `iStateId = 1; SetHarvestState(1);` while the switch default is
+  `SetHarvestState(1); iStateId = 1;` — the different order keeps the two blocks
   from being cross-jumped together. The distance vector needs
   `const TVector4 &vPos = owner->m_vTranslation;` (the address is kept in its
   own register across the `GetPathNodePosition` call). Case 2 is

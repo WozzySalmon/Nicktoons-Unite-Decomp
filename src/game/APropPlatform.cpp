@@ -130,7 +130,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetFloat(m_fMinSoundDistance, "MinSoundDistance");
     a_pProperties->GetFloat(m_fMaxSoundDistance, "MaxSoundDistance");
 
-    if (TestUnkB8(2))
+    if (TestEntityBits(2))
         m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }
 
@@ -528,7 +528,7 @@ TBOOL APropPlatform::IsCameraClose()
 {
     TBOOL bHasSingleton = (ACameraManager::ms_pSingleton != TNULL);
     if (bHasSingleton == 1) {
-        AFreeCamera *pObject = ACameraManager::ms_pSingleton->GetUnk4();
+        AFreeCamera *pObject = ACameraManager::ms_pSingleton->GetCurrentCamera();
         TVector4 vDistance = pObject->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) - GetTranslation();
         TFLOAT fDistance = fabs(vDistance.Magnitude());
         if (fDistance > m_fMinSoundDistance) {

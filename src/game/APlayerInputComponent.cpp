@@ -183,7 +183,7 @@ void APlayerInputComponent::ResetAxes()
     m_iNumMovements = 0;
 }
 
-void APlayerInputComponent::Unk7F0BBC9C()
+void APlayerInputComponent::ClearShoulderHeld()
 {
     m_iShoulderHeld = 0;
 }
@@ -208,7 +208,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
         return 0;
     }
 
-    if (((APlayerEntity *)m_pOwner)->HasUnk4E0() && a_iDoodad != 0xF && a_iDoodad != 0x19 &&
+    if (((APlayerEntity *)m_pOwner)->HasChains() && a_iDoodad != 0xF && a_iDoodad != 0x19 &&
         a_iDoodad != 0x39 && a_iDoodad != 0x29 && a_iDoodad != 0x28) {
         ((APlayerEntity *)m_pOwner)->StruggleAgainstChains();
         ResetAxes();
@@ -231,7 +231,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             m_vCameraRight.Normalize();
         }
         TVector2 oStick = GetStickAxes(a_pEvent, TInputDeviceController::STICK_LEFT);
-        if (((APlayerEntity *)m_pOwner)->HasUnk4E0() && oStick.MagnitudeSq() > 0.0f) {
+        if (((APlayerEntity *)m_pOwner)->HasChains() && oStick.MagnitudeSq() > 0.0f) {
             m_iUseCamera = 1;
             ((APlayerEntity *)m_pOwner)->StruggleAgainstChains();
         }

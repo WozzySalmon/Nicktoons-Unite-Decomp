@@ -400,7 +400,7 @@ void AParticleManager::ReturnEffect(AParticleDefinitionNode *a_pNode)
 // the four corner offsets of a flat particle from them.
 void AParticleManager::UpdateView()
 {
-    ACameraManager::ms_pSingleton->GetUnk4();
+    ACameraManager::ms_pSingleton->GetCurrentCamera();
     m_vHalfRight.Set(0.5f, 0.0f, 0.0f, 1.0f);
     m_vHalfUp.Set(0.0f, 0.5f, 0.0f, 1.0f);
     const TMatrix44 &rMatrix = TRenderInterface::ms_pSingleton->GetCurrentContext()->GetViewWorldMatrix();
@@ -797,7 +797,7 @@ void AParticleManager::Update()
         rPlane.z = -rPlane.z;
         rPlane.w = -rPlane.w;
     }
-    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
     TFLOAT fFull = lbl_80195DF8;
     TFLOAT fScale = 1.0f / fFull;
     TNodeList<AParticleDefinitionNode>::Iterator it;

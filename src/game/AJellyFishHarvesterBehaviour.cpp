@@ -75,7 +75,7 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
     TINT iStateId;
     if (((ANTWorldEntity *)m_pOwner)->IsResizing() != 0) {
         iStateId = 1;
-        Unk7F0E7DB8(1);
+        SetHarvestState(1);
     } else {
         const TVector4 &vPos = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         TVector4 v = vPos - GetPathNodePosition();
@@ -84,7 +84,7 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
 
         switch (m_iHarvestState) {
         case 1:
-            Unk7F0E7DB8(2);
+            SetHarvestState(2);
             iStateId = 0x42;
             UpdateGoal();
             if (NeedsToTurn())
@@ -93,7 +93,7 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
         case 2:
                         if (fMagnitude < 1.4f) {
                 if (((AJellyFishHarvester *)((TUINT8 *)m_pOwner - 0x10))->ShouldReleaseHeld() != 0) {
-                    Unk7F0E7DB8(3);
+                    SetHarvestState(3);
                     iStateId = 0x43;
                 } else {
                     iStateId = 0x41;
@@ -110,14 +110,14 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
             if (((AJellyFishHarvester *)((TUINT8 *)m_pOwner - 0x10))->ShouldReleaseHeld() != 0) {
                 iStateId = 0x43;
             } else {
-                Unk7F0E7DB8(2);
+                SetHarvestState(2);
                 iStateId = 0x41;
                 AdvancePathNode();
                 UpdateGoal();
             }
             break;
         default:
-            Unk7F0E7DB8(1);
+            SetHarvestState(1);
             iStateId = 1;
             break;
         }
@@ -152,10 +152,10 @@ TFLOAT AJellyFishHarvesterBehaviour::UnkStripped() { return -1.0f; }
 void AJellyFishHarvesterBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     AEnemyBehaviour::HandleMessage(a_pSender, a_iId, a_rcUnk);
-    Unk7F0E7DB8(3);
+    SetHarvestState(3);
 }
 
-void AJellyFishHarvesterBehaviour::Unk7F0E7DB8(TINT a_iState)
+void AJellyFishHarvesterBehaviour::SetHarvestState(TINT a_iState)
 {
     m_iHarvestState = a_iState;
 }

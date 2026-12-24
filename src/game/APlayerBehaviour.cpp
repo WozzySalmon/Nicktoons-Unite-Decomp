@@ -203,7 +203,7 @@ TINT APlayerBehaviour::CheckOffScreen()
                                              ((ANTWorldEntity *)m_pOwner)->m_pCollision, &oFilter, 2, -0xB1, 0x27);
     if (oFilter.m_bBlocked)
         return 0;
-    if (((ANTWorldEntity *)m_pOwner)->TestUnkB8(0x10) || m_fUnk120 > 0.0f)
+    if (((ANTWorldEntity *)m_pOwner)->TestEntityBits(0x10) || m_fUnk120 > 0.0f)
         return 0;
     const TVector4 *pPlanes = ACameraController::ms_pSingleton->m_pCamera->m_aBoxes;
     TFLOAT fBest = 0.0f;
@@ -511,7 +511,7 @@ void APlayerBehaviour::ChooseSchedule()
         return;
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
-    if (((APlayerEntity *)m_pOwner)->HasUnk4E0()) {
+    if (((APlayerEntity *)m_pOwner)->HasChains()) {
         if (((ANTWorldEntity *)m_pOwner)->GetState() == 2)
             ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x74);
         else
@@ -686,7 +686,7 @@ void APlayerBehaviour::ResetComponent()
     AAIBehaviour::ResetComponent();
 }
 
-void APlayerBehaviour::SetUnk10(TINT a_iUnk)
+void APlayerBehaviour::SetEnabled(TINT a_iUnk)
 {
     m_iEnabled = a_iUnk;
     if (a_iUnk == 0 && m_pFollowedPlayer != TNULL) {
@@ -713,7 +713,7 @@ void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes,
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
     m_pClosestNode = AAINetwork::GetSingleton()->GetClosestNode(a_pOwner->m_vTranslation, s_fAPlayerBehaviourSearchRange, TNULL, 0);
     if (m_pClosestNode != TNULL) {
-        if (!ACameraManager::ms_pSingleton->GetUnk4()->IsPointInsideFrustum(m_pClosestNode->m_vPosition))
+        if (!ACameraManager::ms_pSingleton->GetCurrentCamera()->IsPointInsideFrustum(m_pClosestNode->m_vPosition))
             m_pClosestNode = TNULL;
         else if (m_pClosestNode->IsFlagged(0x100))
             m_pClosestNode = TNULL;
@@ -745,7 +745,7 @@ TBOOL ATeleportSearch::UpdateSearch()
         return TFALSE;
     }
     AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
-    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);

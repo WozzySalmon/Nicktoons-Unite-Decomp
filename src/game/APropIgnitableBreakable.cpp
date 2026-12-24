@@ -50,7 +50,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
 
 void APropIgnitableBreakable::Tick(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
+    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
     if (iNear == 0) {
         SetFireSound(0);
@@ -135,7 +135,7 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
         m_pGlowModel->SetBlendModeAlpha();
         m_pGlowModel->m_iFlags |= 0x10;
         m_pGlowModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, fGlowSize * 0.5f + fGlowOffset));
-        m_pGlowModel->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
+        m_pGlowModel->SetScale(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
     }
     APropBreakable::ProcessParams(a_pProperties);
     a_pProperties->GetString(m_strAnimationOnIgnite, "AnimationOnIgnite");

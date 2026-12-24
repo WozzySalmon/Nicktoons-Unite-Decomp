@@ -75,7 +75,7 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
     vPosition += vDirection * a_fUnused;
 
     if (m_pData->m_iInBox == 0) {
-        pParticle->SetUnk10(vPosition);
+        pParticle->SetPositionRef(vPosition);
     } else {
         TVector4 vRandom;
         vRandom.Multiply(m_pData->m_avUnk50[0], pRandom->GetFloat());
@@ -83,7 +83,7 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
         vRandom2.Multiply(m_pData->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vRandom2, pRandom->GetFloat());
         vRandom.Add(m_pData->m_avUnk20[0]);
-        pParticle->SetUnk10(vRandom);
+        pParticle->SetPositionRef(vRandom);
     }
 
     fMin = m_pData->m_pType->m_afSize[0];

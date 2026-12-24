@@ -67,7 +67,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `_GLOBAL_.I/D.Init__12ACameraShakeRC8TVector4ffiff`.
 
 <!-- archive: L21447-L21448 -->
-- `ACameraController::GetUnk1A0` is `TSTRIPPED` and defined inline after the class
+- `ACameraController::GetLookAtCopy` is `TSTRIPPED` and defined inline after the class
   (the unit writes every inline member; the original has no copy).
 
 <!-- archive: L21449-L21451 -->

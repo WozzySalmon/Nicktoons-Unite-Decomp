@@ -236,7 +236,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 pSpawned->SetGhostState(4);
                 pSpawned->OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
                 pSpawned->m_oEnemyFlags2.Set(7, TTRUE);
-                pSpawned->ClearUnkB8Bit6();
+                pSpawned->ClearEntityBit6();
                 pSpawned->FindComponent<AGhostSchedule>()->StartSchedule(0x35);
             }
             m_oSpawn.m_iType = -1;
@@ -398,7 +398,7 @@ void AZombieBase::AddGhost(AGhost *a_pGhost)
     if (iFree != -1) {
         m_apGhosts[iFree] = a_pGhost;
         a_pGhost->m_oEnemyFlags2.Set(7, TTRUE);
-        m_apGhosts[iFree]->ClearUnkB8Bit6();
+        m_apGhosts[iFree]->ClearEntityBit6();
     }
 }
 

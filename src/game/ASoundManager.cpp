@@ -315,8 +315,8 @@ TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
                 FreeRuntimeSound(iSound, i);
         }
     }
-    if (ACameraManager::IsSingletonCreated() == TTRUE && ACameraManager::GetSingleton()->GetUnk4() != TNULL) {
-        AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
+    if (ACameraManager::IsSingletonCreated() == TTRUE && ACameraManager::GetSingleton()->GetCurrentCamera() != TNULL) {
+        AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetCurrentCamera();
         TVector4 &rUp = m_oCameraData.m_vUp;
         m_oCameraData.m_vPosition = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
         CopyAxis(m_oCameraData.m_vForward, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD));
@@ -710,7 +710,7 @@ TINT ASoundManager::PlayCue3D(TINT a_iSound, const TVector3 &a_rcPosition, TFLOA
 
 TINT ASoundManager::PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq)
 {
-    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
     TINT iVoice = PlayCueEx(a_iSound, a_fUnk1, a_iUnk, a_fUnk2, -1, -2, -1);

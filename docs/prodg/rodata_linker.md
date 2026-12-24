@@ -644,7 +644,7 @@ look at what is missing, extra, or in another order:
 - **An inline getter that converts an int to a float** leaves its
   int-to-float double in the unit that writes the class's vtable even when
   `TSTRIPPED`: define it in its only reader's `.cpp` instead
-  (ANTCharEntity::GetUnk17C in ABarHudElement.cpp).
+  (ANTCharEntity::GetMaxHealthFloat in ABarHudElement.cpp).
 
 
 ## Strings of a function the linker dropped

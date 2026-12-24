@@ -138,7 +138,7 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     *(TVector4 *)&mTransform.m_f41 = a_rStart;
     TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
     for (TINT i = 0; i < 2; i++) {
-        m_aoModels[i]->SetUnk20(vScale);
+        m_aoModels[i]->SetScale(vScale);
         m_aoModels[i]->SetBillboardUp(vDirection);
         m_aoModels[i]->SetMatrix(mTransform);
         m_aoModels[i]->SetVisible(1);
@@ -305,7 +305,7 @@ void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTi
     TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
     ALinearPair *pValue = m_aoValues;
     for (TINT i = 0; i < 2; i++) {
-        m_aoModels[i]->SetUnk20(vScale);
+        m_aoModels[i]->SetScale(vScale);
         m_aoModels[i]->SetBillboardUp(vDirection);
         m_aoModels[i]->SetPosition(a_rTarget);
         m_aoModels[i]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);

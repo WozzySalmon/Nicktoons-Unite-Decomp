@@ -35,7 +35,7 @@ public:
     // Adds a point at the head; -1 when the ring is full.
     TINT AddPoint(const TVector4 &a_rPosition, const TVector4 &a_rDirection);
     void SetFlag(TUINT16 a_usFlag, TBOOL a_bSet);
-    void SetUnk80(TFLOAT a_fUnk);
+    void SetAlphaScale(TFLOAT a_fUnk);
     void SetPosition(TINT a_iIndex, const TVector4 &a_rPosition);
     TFLOAT GetAge(TINT a_iIndex);
     void SetAge(TINT a_iIndex, TFLOAT a_fAge);

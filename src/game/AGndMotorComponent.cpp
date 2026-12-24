@@ -443,7 +443,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
                 m_vVelocity.y = 0.0f;
             ACollisionObject *pRecordHit = pHits[i].m_pHit;
             if ((pRecordHit->m_iOwnerKind == 0 ||
-                 ((TUINT)(pRecordHit->m_iOwnerKind - 1) <= 1 && pRecordHit->TestUnk38(-1) &&
+                 ((TUINT)(pRecordHit->m_iOwnerKind - 1) <= 1 && pRecordHit->HasCollisionFlags(-1) &&
                   !GetHitEntity(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
                 fUp < g_fUnk801981D0) {
                 m_iUnk16C = 1;
@@ -936,7 +936,7 @@ TINT AGndMotorComponent::FindGroundContact(TFLOAT a_fDistance, void *a_pResult)
     ACollisionObject *pUnk20 = pOwner->m_pCollision;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         vStart, vBox, TVector4::VEC_POSY, &fDistance, &vNormal, 0.0f, &iUnk, pUnk20, &oFilter, 0,
-        pOwner->GetUnk24(), 0x27);
+        pOwner->GetCollisionFlags(), 0x27);
     if (pHit != TNULL) {
         if (pResult != TNULL) {
             pResult->m_pHit = pHit;

@@ -84,7 +84,7 @@ void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
             if (pParticle) {
                 TVector4 vVelocity = pParticle->m_vVelocity;
                 vVelocity.Multiply(a_fScale);
-                pParticle->SetUnk20(vVelocity);
+                pParticle->SetVelocity(vVelocity);
             }
         }
     }

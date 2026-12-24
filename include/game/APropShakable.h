@@ -28,7 +28,7 @@ public:
     virtual TINT IsDead(); // slot 45: fn_7F16B2A8
     virtual TBOOL IsAttackableProp(); // slot 47: fn_7F16B2A0
     virtual TINT Unk7F16B2D0(); // slot 84
-    virtual ANTWorldEntity *Unk7F16B2D8(); // slot 85
+    virtual ANTWorldEntity *GetListener(); // slot 85
     virtual TBOOL ClaimBy(ANTWorldEntity *a_pTarget); // slot 86
 
     void CreateAnimations(); // fn_7F16AE70
@@ -60,7 +60,7 @@ inline TINT APropShakable::IsDead()
     return (m_iUnk1B8 != 0 && m_iTriggerOnce != 0) ? 1 : 0;
 }
 inline TINT APropShakable::Unk7F16B2D0() { return m_iUnk17C; }
-inline ANTWorldEntity *APropShakable::Unk7F16B2D8() { return m_pListener; }
+inline ANTWorldEntity *APropShakable::GetListener() { return m_pListener; }
 
 inline const TCHAR *APropShakable::UnkStripped() { return ""; }
 #endif

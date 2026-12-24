@@ -25,7 +25,7 @@ AUnlimitedPowerEffect::AUnlimitedPowerEffect()
         m_pGlowModel = pManager->CreateInstance(oName);
     }
     TVector4 oColour(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pGlowModel->SetUnk20(oColour);
+    m_pGlowModel->SetScale(oColour);
     m_pGlowModel->SetVisible(1);
     m_pGlowModel->SetBlendModeAlpha();
     m_pGlowModel->SetFXMaterialFlag(1);

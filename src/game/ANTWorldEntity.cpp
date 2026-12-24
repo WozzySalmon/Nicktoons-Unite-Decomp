@@ -76,7 +76,7 @@ void ANTWorldEntity::SetInHash(TBOOL a_bSet)
     if (!a_bSet) {
         AEntityHash::ms_pSingleton->RemoveEntity(this);
     } else {
-        if (!TestUnkB8(4))
+        if (!TestEntityBits(4))
             AEntityHash::ms_pSingleton->InsertEntity(this, 0);
     }
     if (a_bSet)
@@ -294,7 +294,7 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         vForward.w = 1.0f;
         SetFacing(vForward, TVector4::VEC_NEGY);
     }
-    SetVisible(TestUnkB8(8));
+    SetVisible(TestEntityBits(8));
     SetState(2, -1.0f);
     m_iCollisionFlags = m_pActorSlot->m_iSavedCollisionFlags;
     ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
@@ -345,14 +345,14 @@ void ANTWorldEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     TVector4 vCentre = GetCentre();
     TBOOL bVisible = IsInFrustum((const TVector4 *)a_pUnk, a_iCount);
-    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre);
+    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation(), vCentre);
     m_fCameraDistanceSq = fDistSq;
     if (bVisible)
-        SetUnkCC(0);
+        SetEntityLOD(0);
     else if (fDistSq < 2500.0f)
-        SetUnkCC(1);
+        SetEntityLOD(1);
     else
-        SetUnkCC(2);
+        SetEntityLOD(2);
     if (m_ucEntityBits & 0x10) {
         if (!bVisible) {
             OnVisibilityChanged(TFALSE);
@@ -453,7 +453,7 @@ TVector4 ANTWorldEntity::GetMarkerPosition()
 
 TVector4 ANTWorldEntity::GetMarkerOffset()
 {
-    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
     TVector4 vToCamera = vCamera - GetTranslation();
     vToCamera.Normalise();
     TFLOAT fDot = TMath::Abs(vToCamera.DotProduct3(TVector4::VEC_POSX));

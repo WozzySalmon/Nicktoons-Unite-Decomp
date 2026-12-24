@@ -21,7 +21,7 @@ class ARibbonParticlesView : public TUnk800A6170Data {
 public:
     // Members whose code is still the original's, named after their own
     // functions; the pickup calls all three with the effect as r3.
-    void Unk7F22BE9C(TFLOAT a_fValue) __asm__("SetUnk80__16ARibbonParticlesf");
+    void Unk7F22BE9C(TFLOAT a_fValue) __asm__("SetAlphaScale__16ARibbonParticlesf");
     void Unk7F229B7C(TFLOAT a_fValue) __asm__("SetInterval__22AInterpRibbonParticlesf");
     void Unk7F22B778(TINT a_iFlag, TBOOL a_bSet) __asm__("SetFlag__16ARibbonParticlesUsi");
     // AGhost attaches the ribbon to a bone of its weapon's model and sets two

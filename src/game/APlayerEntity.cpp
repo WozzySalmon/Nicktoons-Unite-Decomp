@@ -920,7 +920,7 @@ void APlayerEntity::UpdateAttackButton(TINT a_iPressed)
         ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
         if (pWorld->CollideSweptAABB(
                 m_pHeldProp->GetCentre(), *m_pHeldProp->GetHalfSize(), vForward, &fReach, &vHit, fZero, &iOut,
-                m_pCollision, TNULL, 0, m_pHeldProp->GetUnk24(), 0x27) != TNULL) {
+                m_pCollision, TNULL, 0, m_pHeldProp->GetCollisionFlags(), 0x27) != TNULL) {
             return;
         }
         if (GetState() == 8) {
@@ -1166,9 +1166,9 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             ((ACharacterHudElement *)m_iHudElement)->ShowCharacterPicture();
         AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
         AWorldStateView::ms_pSingleton->ShowHUD();
-        FindComponent<AAISchedule>()->SetUnk10(1);
-        FindComponent<AAIBehaviour>()->SetUnk10(1);
-        FindComponent<AAINavigator>()->SetUnk10(1);
+        FindComponent<AAISchedule>()->SetEnabled(1);
+        FindComponent<AAIBehaviour>()->SetEnabled(1);
+        FindComponent<AAINavigator>()->SetEnabled(1);
         ResetComponents();
         FindComponent<APlayerSchedule>()->StartSchedule(0x75);
     }
@@ -2906,7 +2906,7 @@ TINT APlayerEntity::IsInsideObstacle()
                 bHit = TestBox(pObject->m_pList, rPosition, pHalf, 0xFF, TNULL);
             else
                 bHit = TMath::AABBVsAABB(rPosition, *pHalf, pObject->m_vCentre, pObject->m_vHalfSize, TNULL);
-            if (bHit == TTRUE && pObject->TestUnk38(ADefaultCollisionFlags::ms_iFlags | 0x188))
+            if (bHit == TTRUE && pObject->HasCollisionFlags(ADefaultCollisionFlags::ms_iFlags | 0x188))
                 return 1;
         }
     }
@@ -2920,15 +2920,15 @@ TINT APlayerEntity::IsInsideObstacle()
 void APlayerEntity::SetAIControlled(TINT a_iOn)
 {
     if (a_iOn == 1) {
-        FindComponent<AAISchedule>()->SetUnk10(1);
-        FindComponent<AAIBehaviour>()->SetUnk10(1);
-        FindComponent<AAINavigator>()->SetUnk10(1);
+        FindComponent<AAISchedule>()->SetEnabled(1);
+        FindComponent<AAIBehaviour>()->SetEnabled(1);
+        FindComponent<AAINavigator>()->SetEnabled(1);
         ResetComponents();
         FindComponent<APlayerSchedule>()->StartSchedule(7);
     } else {
-        FindComponent<AAISchedule>()->SetUnk10(0);
-        FindComponent<AAIBehaviour>()->SetUnk10(0);
-        FindComponent<AAINavigator>()->SetUnk10(0);
+        FindComponent<AAISchedule>()->SetEnabled(0);
+        FindComponent<AAIBehaviour>()->SetEnabled(0);
+        FindComponent<AAINavigator>()->SetEnabled(0);
         if (m_pPlayerDizzyStars->m_iShown == 1) {
             m_pPlayerDizzyStars->Stop();
         }
@@ -3141,9 +3141,9 @@ void APlayerEntity::WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirec
     m_iUnk404 = 0;
     ResetComponents();
     FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(1);
-    FindComponent<APlayerInputComponent>()->SetUnk10(0);
+    FindComponent<APlayerInputComponent>()->SetEnabled(0);
     if (m_oComponents.GetNavigator()->m_iEnabled == 0) {
-        m_oComponents.GetNavigator()->SetUnk10(1);
+        m_oComponents.GetNavigator()->SetEnabled(1);
         m_oComponents.GetNavigator()->Tick(1.0f);
     }
     if (m_oComponents.GetNavigator()->BuildPath(*a_pPosition, TNULL, 0.01f, TNULL) == 1) {
@@ -3187,11 +3187,11 @@ void APlayerEntity::EndWalkTo()
     m_iUnk400 = 1;
     m_iUnk404 = FindComponent<AAINavigator>()->GetResult() == AAINavigator::RESULT_Reached;
     FindComponent<APlayerInputComponent>()->ResetAxes();
-    FindComponent<APlayerInputComponent>()->Unk7F0BBC9C();
-    FindComponent<APlayerInputComponent>()->SetUnk10(1);
+    FindComponent<APlayerInputComponent>()->ClearShoulderHeld();
+    FindComponent<APlayerInputComponent>()->SetEnabled(1);
     FindComponent<AGndMotorComponent>()->SetFacing(GetFacing());
     FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(0);
-    FindComponent<AAINavigator>()->SetUnk10(0);
+    FindComponent<AAINavigator>()->SetEnabled(0);
 }
 
 // Slot 109.
@@ -3242,14 +3242,14 @@ void APlayerEntity::UpdatePodUse()
                 m_pAbilityPod = TNULL;
             } else {
                 m_iUnk40C = 2;
-                FindComponent<APlayerInputComponent>()->SetUnk10(0);
+                FindComponent<APlayerInputComponent>()->SetEnabled(0);
                 m_pAbilityPod->HandleMessage(static_cast<TObject *>(this), 0x75, TNULL);
             }
         }
         break;
     case 2:
         if (m_pAbilityPod->IsOpen()) {
-            TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+            TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
             TVector4 vDirection = vCamera - GetTranslation();
             vDirection.NormaliseXZ();
             WalkTo(&m_pAbilityPod->m_vTranslation, &vDirection);
@@ -3428,10 +3428,10 @@ TINT APlayerEntity::StartPossession(ANTCharEntity *a_pTarget)
     m_pCollision->m_iFlags = 0;
     m_pPossessedCharacter = a_pTarget;
     m_iCollisionFlags = 0;
-    m_oComponents.m_pMotor->SetUnk10(0);
+    m_oComponents.m_pMotor->SetEnabled(0);
     FindComponent<APlayerInputComponent>()->m_pUnk18 = m_pPossessedCharacter->m_oComponents.m_pMotor;
     m_pPossessedCharacter->m_oComponents.m_pMotor->ResetComponent();
-    m_oComponents.GetBehaviour()->SetUnk10(0);
+    m_oComponents.GetBehaviour()->SetEnabled(0);
     m_pAnimD0->KillAllAnimations();
     SetVisible(0);
     m_pPossessedCharacter->m_pCollision->m_iFlags = (lbl_80197CF8 | 0x100) & ~0x10;
@@ -3469,10 +3469,10 @@ void APlayerEntity::EndPossession()
     m_pPossessedCharacter->HandleMessage(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
     m_pPossessedCharacter->m_iCollisionFlags = lbl_80197CFC | 0xA;
     FindComponent<APlayerInputComponent>()->m_pUnk18 = m_oComponents.m_pMotor;
-    m_oComponents.m_pMotor->SetUnk10(1);
+    m_oComponents.m_pMotor->SetEnabled(1);
     m_oComponents.m_pMotor->SetMovementLocked(0);
     m_oComponents.m_pMotor->SetGravityDisabled(0);
-    m_oComponents.GetBehaviour()->SetUnk10(1);
+    m_oComponents.GetBehaviour()->SetEnabled(1);
     ResetComponents();
     SetVisible(1);
     TVector4 vVelocity = m_pPossessedCharacter->GetFacing() * TVector4(3.0f, 0.0f, 3.0f, 1.0f);
@@ -3591,7 +3591,7 @@ void APlayerEntity::UpdatePossession(TFLOAT a_fDeltaTime)
         }
     }
     if (m_pPossessedCharacter->IsDead() != 0 ||
-        (IsA(&g_oDannyClass) && GetUnk2E4() <= GetPossessionCost() && m_iUnk454 == 0)) {
+        (IsA(&g_oDannyClass) && GetEnergy() <= GetPossessionCost() && m_iUnk454 == 0)) {
         EndPossession();
         return;
     }
@@ -3684,7 +3684,7 @@ TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
         if (pLeaderNode == TNULL) {
             return 2;
         }
-        AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+        AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
         TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);

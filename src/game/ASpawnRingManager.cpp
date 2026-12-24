@@ -14,7 +14,7 @@ ASpawnRingManager::ASpawnRingManager()
 ASpawnRingEffect *ASpawnRingManager::Spawn(void *a_pPlayer)
 {
     ANTWorldEntity *pPlayer = static_cast<ANTWorldEntity *>(a_pPlayer);
-    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(pPlayer->m_vTranslation))
         return TNULL;
 

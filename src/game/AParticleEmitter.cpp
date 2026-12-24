@@ -505,7 +505,7 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
 
         TVector4 vPosition = pParticle->m_vPosition;
         vPosition.Add(pParticle->m_vVelocity * a_fDeltaTime);
-        pParticle->SetUnk10(vPosition);
+        pParticle->SetPositionRef(vPosition);
         m_pData->m_vMeanPosition.Add(vPosition);
 
         vAngle = pParticle->m_vAngles;
@@ -674,7 +674,7 @@ void AParticleEmitter::Render()
             pBatch->GetUV(iVertex).Set(oUV.m_vUV.x, oUV.m_vUV.y + oUV.m_fHeight);
             pBatch->GetUV(iVertex2).Set(oUV.m_vUV.x + oUV.m_fWidth, oUV.m_vUV.y + oUV.m_fHeight);
 
-            TFLOAT fAngle = pParticle->GetUnk40().z;
+            TFLOAT fAngle = pParticle->GetAngles().z;
             SplitAngle(&uiQuarter, &fFraction, fAngle);
             if (GetParticleCorners(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
                 CutCorners(uiQuarter, fFraction, &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex1),
@@ -810,7 +810,7 @@ TBOOL AParticleEmitter::CanEmit()
 void AParticleEmitter::FaceCamera()
 {
     TNodeList<AParticle>::Iterator it = TNULL;
-    TVector4 vDown = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vDown = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
     vDown.x = -vDown.x;
     vDown.y = -vDown.y;
     vDown.z = -vDown.z;
@@ -829,12 +829,12 @@ void AParticleEmitter::FaceCamera()
         vDirection = it->m_vVelocity;
         vDirection.Normalise();
         TVector4 vToCamera;
-        vToCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation() - it->m_vPosition;
+        vToCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation() - it->m_vPosition;
         vToCamera.Normalise();
 
         if (TMath::Abs(vDirection.DotProduct3(vToCamera)) > 0.99f) {
             TVector4 vRight;
-            ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
+            ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
             vRight.w = 1.0f;
             pMatrix->LookAtDirection(vToCamera, vRight);
         } else {

@@ -19,7 +19,7 @@ void ALinearPair::Set(TFLOAT a_fFirst, TFLOAT a_fSecond)
     m_fSpeed2 = a_fSecond;
 }
 
-TFLOAT ALinearPair::GetUnkC() const
+TFLOAT ALinearPair::GetSpeed1() const
 {
     return m_fSpeed1;
 }

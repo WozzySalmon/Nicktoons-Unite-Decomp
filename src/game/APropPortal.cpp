@@ -124,10 +124,10 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
         m_oScroll.Update(a_fDeltaTime);
         if (m_iGhostPortal == 1) {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 1);
+            ref->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 1);
         } else {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
+            ref->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
         }
         if (m_pPortalModel.Get()) {
             TMatrix44 m = GetTransform();

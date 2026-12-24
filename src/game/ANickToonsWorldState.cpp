@@ -89,7 +89,7 @@ ANickToonsWorldState::~ANickToonsWorldState()
 void ANickToonsWorldState::OnActivate()
 {
     g_oTheApp.SetUnk74(1);
-    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetUnk4());
+    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
     if (m_iUnk88 == 0 && m_iUnk8C == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
         AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
@@ -159,7 +159,7 @@ void ANickToonsWorldState::OnInsertion()
     m_pViewport = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
     ASSeqController::ms_pSingleton->FindActors();
     SetFreeMode(m_pViewport, APlayerManager::ms_pSingleton->GetPlayer(0));
-    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetUnk4());
+    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
     AssignFirstDevice();
     CreateTokenHUD();
     CreateTimerHUD();

@@ -273,7 +273,7 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
     switch (a_iState) {
     case 0x21:
         if (m_pAnimD0->IsPlayingAnimation(s_strShockSG.m_oString) == 0) {
-            if (GetUnk2B4() == 1) {
+            if (GetPossessed() == 1) {
                 m_oComponents.m_pMotor->StopImmediate();
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
@@ -382,10 +382,10 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
 void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == s_strShockSG.m_oString && GetUnk2B4() == 1) {
+    if (pFrame->m_strName == s_strShockSG.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetUnk2B4() == 1) {
+    } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         ANTWorldEntityAnimated *pAnimated = this;
         if (pAnimated->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
@@ -398,7 +398,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->StopImmediate();
         if (IsDead() == 0) {
-            if (GetUnk2B4() != 1)
+            if (GetPossessed() != 1)
                 ReturnToIdle(1);
             else
                 SetState(2, -1.0f);
@@ -407,7 +407,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
         if (GetState() != 0xC && GetState() != 0xD) {
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
             if (IsDead() == 0) {
-                if (GetUnk2B4() != 0)
+                if (GetPossessed() != 0)
                     SetState(2, -1.0f);
                 else
                     ReturnToIdle(1);

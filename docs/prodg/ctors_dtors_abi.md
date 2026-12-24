@@ -366,7 +366,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from ACalamitous
 
 <!-- archive: L1385-L1386 -->
-- **A by-value accessor** (`TVector4 GetUnk1A0() const`) makes a temporary
+- **A by-value accessor** (`TVector4 GetLookAtCopy() const`) makes a temporary
   copy; a reference accessor or a direct read does not.
 
 <!-- archive: L1394-L1397 -->

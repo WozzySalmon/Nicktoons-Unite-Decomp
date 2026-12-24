@@ -284,10 +284,10 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
                 m_pSpecialTarget = TNULL;
                 m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
                 SetState(2, -1.0f);
-                FindComponent<APlayerInputComponent>()->SetUnk10(1);
+                FindComponent<APlayerInputComponent>()->SetEnabled(1);
             } else if (!(TVector4::DistanceXZ(m_vTranslation, m_pSpecialTarget->m_vTranslation) >=
                          m_fEntityRadius + m_pSpecialTarget->m_fEntityRadius)) {
-                FindComponent<APlayerInputComponent>()->SetUnk10(1);
+                FindComponent<APlayerInputComponent>()->SetEnabled(1);
                 TINT iResult = TryPossess(m_pSpecialTarget);
                 m_pSpecialTarget = TNULL;
                 m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
@@ -419,7 +419,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         if (m_iUnk380 == 0) {
             SetState(0x84, -1.0f);
             m_iUnk31C = 1;
-            if (GetUnk174() == 0 || GetUnk174() == 1) {
+            if (GetWeapon() == 0 || GetWeapon() == 1) {
                 TVector4 vDirection = GetAimDirection(this, m_vTranslation);
                 if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1) {
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
@@ -446,7 +446,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                s_strGhostFist2Charged.m_oString == pEntry->m_strName) {
         if (m_iUnk31C == 1) {
             SetState(0x84, -1.0f);
-            if (GetUnk174() == 0 || GetUnk174() == 1) {
+            if (GetWeapon() == 0 || GetWeapon() == 1) {
                 TVector4 vDirection = GetAimDirection(this, m_vTranslation);
                 if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1) {
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
@@ -814,7 +814,7 @@ void ADanny::UpdateAttackState()
         if (!m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttackEnd.m_oString))
             m_iUnk31C = 0;
     }
-    if ((GetUnk174() == 0 || GetUnk174() == 1)
+    if ((GetWeapon() == 0 || GetWeapon() == 1)
         && !m_pAnimD0->IsPlayingAnimation(s_strComboRight.m_oString)
         && !m_pAnimD0->IsPlayingAnimation(s_strComboRight2.m_oString)
         && !m_pAnimD0->IsPlayingAnimation(s_strComboRight2O.m_oString)
@@ -983,12 +983,12 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         m_iCollisionFlags = lbl_80197CFC | 8;
         SetPhasedOut(0);
         m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
-        FindComponent<APlayerInputComponent>()->SetUnk10(1);
+        FindComponent<APlayerInputComponent>()->SetEnabled(1);
         FindComponent<AGndMotorComponent>()->SetSkiddingDisabled(0);
     }
 
     if (a_iState == 0x13) {
-        FindComponent<APlayerInputComponent>()->SetUnk10(0);
+        FindComponent<APlayerInputComponent>()->SetEnabled(0);
         m_pCollision->m_iFlags = 0x10;
         m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
@@ -1174,13 +1174,13 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             pEnemy->NotifyRemoved();
         }
         FindComponent<APlayerInputComponent>()->m_pUnk18 = m_oComponents.m_pMotor;
-        m_oComponents.m_pMotor->SetUnk10(1);
+        m_oComponents.m_pMotor->SetEnabled(1);
         m_oComponents.m_pMotor->SetMovementLocked(0);
         m_oComponents.m_pMotor->SetGravityDisabled(0);
         m_oComponents.m_pMotor->SetSlidingDisabled(0);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
-        m_oComponents.GetBehaviour()->SetUnk10(1);
+        m_oComponents.GetBehaviour()->SetEnabled(1);
         ANTCharEntity::ResetComponents();
         SetVisible(1);
         m_pPossessedCharacter = TNULL;
@@ -1191,7 +1191,7 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (m_pSpecialTarget != TNULL) {
         m_pSpecialTarget = TNULL;
         m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
-        FindComponent<APlayerInputComponent>()->SetUnk10(1);
+        FindComponent<APlayerInputComponent>()->SetEnabled(1);
     }
     if (m_pGhostFist != TNULL)
         m_pGhostFist->StopCharge();

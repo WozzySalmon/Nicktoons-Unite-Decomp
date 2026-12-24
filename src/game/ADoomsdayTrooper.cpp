@@ -630,16 +630,16 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
 {
     // Slot 140: the end-of-animation events, then AEnemy's.
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == s_strSpin.m_oString && GetUnk2B4() == 1) {
+    if (pFrame->m_strName == s_strSpin.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetUnk2B4() == 1) {
+    } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetPossessed() == 1) {
         ANTWorldEntityAnimated *pAnimated = this;
         if (pAnimated->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
             SetState(0x28, -1.0f);
         else
             m_oDashEffect.Stop();
-    } else if (pFrame->m_strName == s_strMissileFire.m_oString && GetUnk2B4() == 1) {
+    } else if (pFrame->m_strName == s_strMissileFire.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDown.m_oString) {

@@ -27,7 +27,7 @@ public:
     virtual bool IsResizing() { return m_iShrinkState == 1; } // slot 41
     virtual TINT IsResized() { return m_iShrinkState == 3; } // slot 42
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
-    virtual void Unk7F16BF0C(TINT a_iUnk) { m_iShrinkForever = a_iUnk; } // slot 72: stores at +0x180
+    virtual void SetShrinkForever(TINT a_iUnk) { m_iShrinkForever = a_iUnk; } // slot 72: stores at +0x180
 
     // Called by slot 11 to test whether there is room to shrink.
     TBOOL HasRoomToGrow();

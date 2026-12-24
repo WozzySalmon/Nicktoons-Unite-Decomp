@@ -117,7 +117,7 @@ void ANetworkEditState::OnInsertion()
     new ATerrainInterface;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);
     AGameState::OnInsertion();
-    ACameraManager::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
+    ACameraManager::GetSingleton()->GetCurrentCamera()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
                                                          TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 

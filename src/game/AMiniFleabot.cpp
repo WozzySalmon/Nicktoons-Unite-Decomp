@@ -185,16 +185,16 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
 
     TVector4 vDirection = vTarget - GetTranslation();
     vDirection.Normalise();
-    TFLOAT fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
+    TFLOAT fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetEntityRadius();
     TVector4 vStart = GetCentre() - GetFacing() * 0.3f;
 
     ACollisionHitList oHits;
 
     ACollisionObject *pHit1 = ACollisionManager2::GetSingleton()->CollideRay(GetCentre(), vDirection, fDistance, &oHits,
-                                                                   GetUnk20(), TNULL, TNULL, -0x93, 4);
-    fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
+                                                                   GetCollision(), TNULL, TNULL, -0x93, 4);
+    fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetEntityRadius();
     ACollisionObject *pHit2 = ACollisionManager2::GetSingleton()->CollideRay(vStart, vDirection, fDistance, &oHits,
-                                                                   GetUnk20(), TNULL, TNULL, -0x93, 4);
+                                                                   GetCollision(), TNULL, TNULL, -0x93, 4);
     if (pHit1 != TNULL || pHit2 != TNULL || !CanBeSeenFrom(&vTarget)) {
         SetState(0x63, -1.0f);
         m_oJump.m_iUnk3C = 0;
@@ -477,7 +477,7 @@ void AMiniFleabot::PlanJump()
             for (TFLOAT fTime = 0.1f; fTime <= m_oJump.GetTotalTime() - 0.1f; fTime += 0.1f) {
                 m_oJump.GetPosition(vNext, fTime);
                 fLength = TVector4::Distance(vStart, vNext);
-                fLength += GetUnk80();
+                fLength += GetEntityRadius();
                 ACollisionHitList oPathHits;
                 ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRay(
                     vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
@@ -604,7 +604,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     m_fPulseGrowth += a_fDeltaTime * -2.5f;
     m_fPulseTime += a_fDeltaTime;
     m_oPulse.Update(a_fDeltaTime);
-    m_oModelRefs[1]->SetFXMeshValues(m_oPulse.m_fUnk0, 0, m_oPulse.GetUnk4(), 0);
+    m_oModelRefs[1]->SetFXMeshValues(m_oPulse.m_fUnk0, 0, m_oPulse.GetValue2(), 0);
     if (m_fPulseTime > 0.6f) {
         StopShockwave();
         return;

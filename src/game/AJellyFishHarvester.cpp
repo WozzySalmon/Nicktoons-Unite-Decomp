@@ -266,7 +266,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
         m_fUnk440 -= a_fDeltaTime;
         if (m_fUnk440 < 0.0f &&
             ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->m_iHarvestState != 3) {
-            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0E7DB8(3);
+            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->SetHarvestState(3);
             FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(0x43);
         }
     } else {
@@ -277,7 +277,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fDistSq = TVector4::DistanceSq(m_vTranslation, m_vec470);
         m_fUnk444 -= a_fDeltaTime;
         if (m_fUnk444 < 0.0f) {
-            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0E7DB8(3);
+            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->SetHarvestState(3);
             FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(0x43);
             m_fUnk444 = 10.0f;
         }
@@ -312,10 +312,10 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
                 pEntity->FindComponent<APlayerInputComponent>()->SetUnk64(1);
             }
         } else {
-            pEntity->FindComponent<AAISchedule>()->SetUnk10(0);
+            pEntity->FindComponent<AAISchedule>()->SetEnabled(0);
         }
         APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(pEntity, 0);
-        pEntity->m_oComponents.m_pMotor->SetUnk10(0);
+        pEntity->m_oComponents.m_pMotor->SetEnabled(0);
     }
 
     if (m_oVacuum.IsGrowing()) {
@@ -625,7 +625,7 @@ void AJellyFishHarvester::HoldCharacter(ANTCharEntity *a_pEntity)
         }
     } else {
         pController = a_pEntity;
-        pController->FindComponent<AAISchedule>()->SetUnk10(0);
+        pController->FindComponent<AAISchedule>()->SetEnabled(0);
     }
     APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(pController, 0);
     m_vec480.PushBack(a_pEntity);
@@ -685,7 +685,7 @@ void AJellyFishHarvester::ReleaseLast()
         pEntity->SetVisible(1);
         pEntity->m_pCollision->m_iFlags = lbl_80197CFC;
         pEntity->m_iCollisionFlags = lbl_80197CFC | 0x108;
-        pEntity->m_oComponents.m_pMotor->SetUnk10(1);
+        pEntity->m_oComponents.m_pMotor->SetEnabled(1);
         if (pEntity->IsPlayerControlled()) {
             if (pEntity->IsHostile() && pEntity->m_iPossessed) {
                 pController = reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor);
@@ -696,7 +696,7 @@ void AJellyFishHarvester::ReleaseLast()
             }
         } else {
             pController = pEntity;
-            pController->FindComponent<AAISchedule>()->SetUnk10(1);
+            pController->FindComponent<AAISchedule>()->SetEnabled(1);
         }
         pEntity->HandleMessage(static_cast<TObject *>(this), 0x52, &vPos);
         APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(pController, 1);

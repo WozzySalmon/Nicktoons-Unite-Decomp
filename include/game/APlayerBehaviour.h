@@ -20,7 +20,7 @@ public:
     APlayerBehaviour();
     virtual ~APlayerBehaviour();
 
-    virtual void SetUnk10(TINT a_iUnk); // slot 4
+    virtual void SetEnabled(TINT a_iUnk); // slot 4
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     virtual void OnScheduleStarted(TINT a_iUnk); // slot 11

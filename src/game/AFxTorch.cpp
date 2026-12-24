@@ -69,7 +69,7 @@ void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
     TVector4 oGlowVec(0.0f, 0.0f, 0.0f, fGlowW);
     pGlowModel->SetBoundingSphere(oGlowVec);
     oGlowVec.Set(fGlowSize, fGlowOffset, fGlowSize, 1.0f);
-    m_pModel->SetUnk20(oGlowVec);
+    m_pModel->SetScale(oGlowVec);
     m_pModel->SetVisible(m_iStartOn);
 }
 
@@ -151,7 +151,7 @@ void AFxTorch::SetFireSound(TINT a_iOn)
 
 void AFxTorch::Tick(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
+    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
     if (iNear == 0)
         SetFireSound(0);

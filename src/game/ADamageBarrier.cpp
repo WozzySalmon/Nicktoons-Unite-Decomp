@@ -56,7 +56,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
         pList->Create(pSet, (AModelInstanceView *)m_pModel.Get()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     } else {
-        m_pCollision->SetUnk20(oVec);
+        m_pCollision->SetHalfSize(oVec);
     }
 }
 

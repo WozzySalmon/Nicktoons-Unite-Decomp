@@ -13,7 +13,7 @@ class ACollisionModelInstance;
 // return the one they hit. 0x40 bytes of data, then its vtable pointer at 0x40 (lbl_8004FE78, one slot: the destructor fn_7F0685D4).
 // The original allocates 0x50 bytes for it, more than the 0x44 this
 // layout gives, hence the class's own operator new (defined after the
-// class, as TestUnk38 is: the original has no copy of it).
+// class, as HasCollisionFlags is: the original has no copy of it).
 class ACollisionObject {
 public:
     static void *operator new(unsigned int) TSTRIPPED;
@@ -38,11 +38,11 @@ public:
     // TTRUE if any of a_iMask's flags are set (AEnemy's area attack).
     // TSTRIPPED and defined after the class: ACollisionObject.cpp emits the
     // vtable, and with it an out-of-line copy of every in-class inline.
-    TBOOL TestUnk38(TINT a_iMask) const TSTRIPPED;
+    TBOOL HasCollisionFlags(TINT a_iMask) const TSTRIPPED;
     // Copy into the two vectors through a reference (the copy reads a named
     // local from the frame). Stripped for the same reason.
-    void SetUnk10(const TVector4 &a_rVec) TSTRIPPED;
-    void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
+    void SetCentre(const TVector4 &a_rVec) TSTRIPPED;
+    void SetHalfSize(const TVector4 &a_rVec) TSTRIPPED;
 
     // The collision query; r3 is this component. The vector at r5 is the
     // filter built by the entity's slot 28.
@@ -73,8 +73,8 @@ TBOOL SweptSphereVsBox(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVecto
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf);
 
 inline void *ACollisionObject::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
-inline void ACollisionObject::SetUnk10(const TVector4 &a_rVec) { m_vCentre = a_rVec; }
-inline void ACollisionObject::SetUnk20(const TVector4 &a_rVec) { m_vHalfSize = a_rVec; }
-inline TBOOL ACollisionObject::TestUnk38(TINT a_iMask) const { return (m_iFlags & a_iMask) ? TTRUE : TFALSE; }
+inline void ACollisionObject::SetCentre(const TVector4 &a_rVec) { m_vCentre = a_rVec; }
+inline void ACollisionObject::SetHalfSize(const TVector4 &a_rVec) { m_vHalfSize = a_rVec; }
+inline TBOOL ACollisionObject::HasCollisionFlags(TINT a_iMask) const { return (m_iFlags & a_iMask) ? TTRUE : TFALSE; }
 
 #endif

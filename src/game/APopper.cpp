@@ -165,7 +165,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
         }
     }
     // The shield follows the gun centre while the popper is free to act.
-    if (m_pPopperShield != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
+    if (m_pPopperShield != TNULL && IsDead() == 0 && GetPossessed() == 0 && IsResized() == 0
         && IsResizing() == 0 && IsKnockedDown() == 0 && m_pToy == TNULL) {
         if (m_pPopperShield->IsUp()) {
             m_pPopperShield->Tick(a_fDeltaTime);
@@ -286,7 +286,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         TVector4 vStart = mGun.GetTranslation();
         TVector4 vVelocity;
         TFLOAT fDistance;
-        if (GetUnk2B4() == 0) {
+        if (GetPossessed() == 0) {
             ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
             if (pTarget == TNULL) {
                 vVelocity = GetFacing();
@@ -296,7 +296,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
                 fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
             }
         } else {
-            ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(GetUnk2B8())->FindTarget(5, 0);
+            ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(GetPossessor())->FindTarget(5, 0);
             if (pTarget == TNULL) {
                 vVelocity = GetFacing();
                 fDistance = 8.0f;
@@ -347,18 +347,18 @@ void APopper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     (void)a_pBreakpoint;
     if (pFrame->m_strName == lbl_801971D8 || pFrame->m_strName == lbl_8019726C) {
-        if (GetUnk2B4() == 1)
+        if (GetPossessed() == 1)
             SetState(2, -1.0f);
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         return;
     }
     if (pFrame->m_strName == lbl_80197270) {
-        if (GetUnk2B4() == 1) {
+        if (GetPossessed() == 1) {
             SetState(2, -1.0f);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
     } else if (pFrame->m_strName == lbl_80196F80 || pFrame->m_strName == lbl_8019722C) {
-        if (GetUnk2B4() == 1) {
+        if (GetPossessed() == 1) {
             SetState(2, -1.0f);
             SetWeapon(-1);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);

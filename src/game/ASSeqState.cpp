@@ -270,7 +270,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     AEffectManagers::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
     ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
-    ALevelPieceManager::ms_pSingleton->Update(ACameraManager::ms_pSingleton->GetUnk4());
+    ALevelPieceManager::ms_pSingleton->Update(ACameraManager::ms_pSingleton->GetCurrentCamera());
 
     if (m_pSequence->m_bPlaying == 0) {
         RemoveSelf();

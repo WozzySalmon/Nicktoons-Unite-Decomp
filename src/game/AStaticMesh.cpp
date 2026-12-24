@@ -189,7 +189,7 @@ void AStaticMeshManager::UpdateMeshes()
                 mTransform.GetTranslation() = pMesh->m_pTranslation->m_vUnk00;
                 pMesh->m_pModelInstance->SetMatrix(mTransform);
                 pMesh->m_pModelInstance->SetVisible(1);
-                pMesh->m_pModelInstance->SetUnk20(pMesh->m_vScale);
+                pMesh->m_pModelInstance->SetScale(pMesh->m_vScale);
                 pMesh->m_pModelInstance->SetOpacity(pMesh->m_fOpacity);
                 pMesh->m_pModelInstance->UpdateBillboard();
                 ((TModelSceneObject *)pMesh->m_pModelInstance->m_pSceneObject)->RenderIfVisible();

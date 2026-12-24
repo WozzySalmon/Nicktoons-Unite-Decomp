@@ -271,7 +271,7 @@ TINT AEnemy::CanBePossessed()
 {
     TBOOL bResult = TFALSE;
     if (!IsDead()) {
-        if (!IsA(&AEnemyBoss::ms_oClass) && GetUnk2B4() == 0)
+        if (!IsA(&AEnemyBoss::ms_oClass) && GetPossessed() == 0)
             bResult = IsKnockedDown() == 0;
     }
     return bResult;
@@ -279,7 +279,7 @@ TINT AEnemy::CanBePossessed()
 
 void AEnemy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
-    // CONSTLOCAL: the original loads the 0 for SetUnkCC into r29 before the
+    // CONSTLOCAL: the original loads the 0 for SetEntityLOD into r29 before the
     // base call; the function matches only with it in a local. The name is a
     // guess.
     TINT iZero = 0;
@@ -288,7 +288,7 @@ void AEnemy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     if (!(m_oComponents.m_pBehaviour->m_oFlags1C.m_Values[0] & 0x10))
         bUnk = TFALSE;
     if (bUnk)
-        SetUnkCC(iZero);
+        SetEntityLOD(iZero);
 }
 
 void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -298,7 +298,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     switch (a_iUnk) {
     case 0x59:
     case 0x68:
-        if (GetUnk2B4() != 0) {
+        if (GetPossessed() != 0) {
             APlayerEntity *pPlayer = (APlayerEntity *)(void *)m_pPossessor;
             pPlayer->EndPossession();
             pPlayer->HandleMessage(a_pUnk, a_iUnk, a_pOut);
@@ -308,7 +308,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
     case 0x10:
     case 0x5D:
-        if (GetUnk2B4() == 0)
+        if (GetPossessed() == 0)
             PutInPoofer();
         return;
     case 5:
@@ -350,7 +350,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         m_fUnk3F8 = 0.2f;
         if (lbl_80195ACC == 1 || (lbl_80195ACC == 0 && !IsInHitCooldown(a_iUnk))) {
             TakeDamage(a_pUnk, a_iUnk, a_pOut);
-            if (GetUnk2B4() == 0) {
+            if (GetPossessed() == 0) {
                 TINT iPlayer = GetAttackPlayer(a_iUnk);
                 m_oEnemyFlags2.Set(0, TTRUE);
                 if (IsDead() == 1 && iPlayer != 5)
@@ -367,7 +367,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     } else {
         m_iLastAttack = a_iUnk;
     }
-    if (IsPickupMessage(a_iUnk) && GetUnk2B4() != 0)
+    if (IsPickupMessage(a_iUnk) && GetPossessed() != 0)
         reinterpret_cast<ANTWorldEntity *>(pChar->m_pPossessor)->HandleMessage(a_pUnk, a_iUnk, a_pOut);
     ANTCharEntity::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
@@ -395,7 +395,7 @@ void AEnemy::PlayHitSound(TINT a_iSound)
 
 TBOOL AEnemy::TakesDamageFrom(TINT a_iKind)
 {
-    if (GetUnk2B4() == 0 && GetState() != 0x1B) {
+    if (GetPossessed() == 0 && GetState() != 0x1B) {
         TBOOL bResult = TFALSE;
         if (IsPlayerAttack(a_iKind) || IsPropAttack(a_iKind) || a_iKind == 0x41)
             bResult = TTRUE;
@@ -412,7 +412,7 @@ TBOOL AEnemy::IsInHitCooldown(TINT a_iUnk)
 void AEnemy::TakeDamage(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     ANTCharEntity *pChar = this;
-    if (pChar->GetUnk2B4() == 0) {
+    if (pChar->GetPossessed() == 0) {
         TINT iPlayer = GetAttackPlayer(a_iKind);
         if (IsInvulnerable() == 0) {
             TINT iHealth = -GetAttackDamage(a_iKind);
@@ -710,7 +710,7 @@ void AEnemy::PutInPoofer()
         m_pToy->SetInHash(1);
         m_pToy->m_pCollision->m_iFlags = lbl_80197CF8;
         m_pToy->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
-        FindComponent<AEnemySchedule>()->SetUnk10(0);
+        FindComponent<AEnemySchedule>()->SetEnabled(0);
         ANTCharEntity *pChar = this;
         pChar->m_pCollision->m_iFlags = 0;
         pChar->m_iCollisionFlags = 0x40;
@@ -731,7 +731,7 @@ void AEnemy::ReleaseFromPoofer()
         m_pToy->SetInHash(0);
         m_pToy->m_pCollision->m_iFlags = 0;
         m_pToy->m_iCollisionFlags = 0;
-        FindComponent<AAISchedule>()->SetUnk10(1);
+        FindComponent<AAISchedule>()->SetEnabled(1);
         ANTCharEntity *pChar = this;
         pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
         pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
@@ -758,7 +758,7 @@ void AEnemy::SetControlled(TINT a_iUnk, TObject *a_pOther)
 TINT AEnemy::CanBeFrozen()
 {
     TBOOL bResult = TFALSE;
-    if (!IsDead() && m_pToy == TNULL && GetUnk2B4() == 0 &&
+    if (!IsDead() && m_pToy == TNULL && GetPossessed() == 0 &&
         (m_oComponents.m_pMotor->IsOnGround() || m_oComponents.m_pMotor->m_iUnk80 == 2))
         bResult = TTRUE;
     return bResult;
@@ -801,7 +801,7 @@ void AEnemy::PlayStateAnimation(TINT a_iUnk)
     case 0xC:
     case 0xD:
     case 0x81:
-        if (GetUnk2B4() != 0)
+        if (GetPossessed() != 0)
             ANTCharEntity::PlayStateAnimation(a_iUnk);
         return;
     }
@@ -814,7 +814,7 @@ void AEnemy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (pFrame->m_strName.GetPtr() == s_strEnemyRecoil.m_oString.GetPtr()) {
         m_iLastAttack = -1;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
-        if (GetUnk2B4() != 0 && !IsDead())
+        if (GetPossessed() != 0 && !IsDead())
             SetState(2, -1.0f);
     }
     if (m_pHitAnimations != TNULL)
@@ -832,9 +832,9 @@ TBOOL AEnemy::PlayLoopingAnimation(const TPString8 &a_rName)
 
 void AEnemy::SetFrozen(TINT a_iUnk)
 {
-    if (GetUnk2B4() == 0) {
-        FindComponent<AAISchedule>()->SetUnk10(a_iUnk ^ 1);
-        FindComponent<AAIBehaviour>()->SetUnk10(a_iUnk ^ 1);
+    if (GetPossessed() == 0) {
+        FindComponent<AAISchedule>()->SetEnabled(a_iUnk ^ 1);
+        FindComponent<AAIBehaviour>()->SetEnabled(a_iUnk ^ 1);
         m_iUnk3D0 = a_iUnk;
     }
 }
@@ -960,8 +960,8 @@ void AEnemy::SetState(TINT a_iState, TFLOAT a_fTime)
 TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1,
                           TINT a_iUnk2, TVector4 a_vVector)
 {
-    TUnk7F0C09E0 oCallback(this, (GetUnk2B4() != 0)
-                                     ? reinterpret_cast<ANTWorldEntity *>(GetUnk2B8())->FindComponent<AAIBehaviour>()
+    TUnk7F0C09E0 oCallback(this, (GetPossessed() != 0)
+                                     ? reinterpret_cast<ANTWorldEntity *>(GetPossessor())->FindComponent<AAIBehaviour>()
                                      : m_oComponents.m_pBehaviour);
     TUINT32 uiCount = 0;
     TINT iHits = 0;
@@ -970,13 +970,13 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
     TINT iMask;
     if (GetPhasedOut() != TNULL)
         iMask = 0x10;
-    else if (GetUnk2B4() != 0)
+    else if (GetPossessed() != 0)
         iMask = 0xC1;
     else
         iMask = -0x93;
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-        if (pEntity->m_pCollision != TNULL && pEntity->m_pCollision->TestUnk38(iMask)) {
+        if (pEntity->m_pCollision != TNULL && pEntity->m_pCollision->HasCollisionFlags(iMask)) {
             if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fEntityRadius < a_fUnk1) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();
@@ -1032,7 +1032,7 @@ inline void AEnemy::NotifyRemoved() { AEnemyManager::ms_pSingleton->ReturnEnemy(
 inline TBOOL AEnemy::IsSpawned() { return m_oEnemyFlags.IsSet(0) == TTRUE; }
 inline void AEnemy::UpdateGetUp() {}
 inline TINT AEnemy::CanBeControlled() { return 1; }
-inline TBOOL AEnemy::IsPlayerControlled() { return GetUnk2B4(); }
+inline TBOOL AEnemy::IsPlayerControlled() { return GetPossessed(); }
 inline TBOOL AEnemy::IsHostile() { return TTRUE; }
 inline void AEnemy::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
 inline TINT AEnemy::CanBeShrunk() { return 1; }
@@ -1057,7 +1057,7 @@ inline TBOOL TUnk7F0C09E0::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
     if (m_pBehaviour->IsTargetValid((ANTCharEntity *)a_pEntity) ||
-        (m_pEnemy->GetUnk2B4() != 0 && a_pEntity->IsAttackableProp() && !a_pEntity->IsDead()))
+        (m_pEnemy->GetPossessed() != 0 && a_pEntity->IsAttackableProp() && !a_pEntity->IsDead()))
         bResult = TTRUE;
     return bResult;
 }

@@ -79,7 +79,7 @@ void AEntityShadow::Update()
                 ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pCollision, TNULL, 10, -0xB1, 0x27);
                 if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f) {
-                    if (GetHitEntity(pHit)->TestUnkB8(0x80)) {
+                    if (GetHitEntity(pHit)->TestEntityBits(0x80)) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
                             m_pParticle = lbl_80195D38->EmitOne();
@@ -89,7 +89,7 @@ void AEntityShadow::Update()
                         if (m_pParticle != TNULL) {
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                             vGround.y += -0.02f;
-                            m_pParticle->SetUnk10(vGround);
+                            m_pParticle->SetPositionRef(vGround);
                             m_pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
                             m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
                             bPlaced = TTRUE;
@@ -115,7 +115,7 @@ void AEntityShadow::Update()
                         if (m_pParticle != TNULL) {
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                             vGround.y += -0.02f;
-                            m_pParticle->SetUnk10(vGround);
+                            m_pParticle->SetPositionRef(vGround);
                             ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                             TVector4 vNormal = GetHitNormal(pHitData);
                             TFLOAT fAngleX = Unk7F311380(-vNormal.z);

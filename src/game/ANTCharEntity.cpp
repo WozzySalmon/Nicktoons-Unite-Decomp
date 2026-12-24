@@ -349,7 +349,7 @@ void *ANTCharEntity::CreateActorComponent()
     pActor->m_pOwner = this;
     pActor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pActor);
-    pActor->SetUnk10(0);
+    pActor->SetEnabled(0);
     return pActor;
 }
 
@@ -535,18 +535,18 @@ void ANTCharEntity::SetPlayerControlled(TINT a_iMode)
     if (a_iMode == 0 && FindComponent<AAISchedule>() == TNULL)
         return;
     if (a_iMode == 1) {
-        FindComponent<AAISchedule>()->SetUnk10(0);
-        FindComponent<AAIBehaviour>()->SetUnk10(0);
-        FindComponent<AAINavigator>()->SetUnk10(0);
+        FindComponent<AAISchedule>()->SetEnabled(0);
+        FindComponent<AAIBehaviour>()->SetEnabled(0);
+        FindComponent<AAINavigator>()->SetEnabled(0);
         if (FindComponent<APlayerInputComponent>())
-            FindComponent<APlayerInputComponent>()->SetUnk10(1);
+            FindComponent<APlayerInputComponent>()->SetEnabled(1);
         m_fSpeedBoost = 0.0f;
     } else {
-        FindComponent<AAISchedule>()->SetUnk10(1);
-        FindComponent<AAIBehaviour>()->SetUnk10(1);
-        FindComponent<AAINavigator>()->SetUnk10(1);
+        FindComponent<AAISchedule>()->SetEnabled(1);
+        FindComponent<AAIBehaviour>()->SetEnabled(1);
+        FindComponent<AAINavigator>()->SetEnabled(1);
         if (FindComponent<APlayerInputComponent>())
-            FindComponent<APlayerInputComponent>()->SetUnk10(0);
+            FindComponent<APlayerInputComponent>()->SetEnabled(0);
         if (!IsDead())
             ResetComponents();
         m_fSpeedBoost = 0.0f;
@@ -1109,11 +1109,11 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
                 m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
-                it->SetUnk10(0);
+                it->SetEnabled(0);
                 i++;
             }
-            FindComponent<AGndMotorComponent>()->SetUnk10(1);
-            FindComponent<AActorComponent>()->SetUnk10(1);
+            FindComponent<AGndMotorComponent>()->SetEnabled(1);
+            FindComponent<AActorComponent>()->SetEnabled(1);
             return TTRUE;
         }
     } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
@@ -1121,7 +1121,7 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pActorSlot->m_oUnk50.IsBitSet(i));
+            it->SetEnabled(m_pActorSlot->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
@@ -1135,9 +1135,9 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         }
         m_pAnimD0->KillAllAnimations();
         SetState(2, -1.0f);
-        FindComponent<AActorComponent>()->SetUnk10(0);
+        FindComponent<AActorComponent>()->SetEnabled(0);
         m_oComponents.GetNavigator()->Stop(1);
-        SetVisible(TestUnkB8(8));
+        SetVisible(TestEntityBits(8));
         m_iCollisionFlags = m_pActorSlot->m_iSavedCollisionFlags;
         ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
@@ -1387,7 +1387,7 @@ void ANTCharEntity::StartKnockbackFall(TINT a_iState, const TVector4 &a_rcTarget
 
 TFLOAT ANTCharEntity::GetCameraDistance()
 {
-    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
     TVector4 vPosition = GetTranslation();
     TVector4 vDelta = vPosition - vCamera;
     return vDelta.Magnitude();
@@ -1395,7 +1395,7 @@ TFLOAT ANTCharEntity::GetCameraDistance()
 
 TVector4 ANTCharEntity::GetCameraOffset()
 {
-    return GetTranslation() - ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+    return GetTranslation() - ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
 }
 
 TBOOL ANTCharEntity::IsKnockedBack()
@@ -1666,17 +1666,17 @@ void ANTCharEntity::SetControlled(TINT a_iOn, TObject *a_pOther)
     if (a_iOn == 1) {
         m_iPossessed = a_iOn;
         m_pPossessor = a_pOther;
-        FindComponent<AAISchedule>()->SetUnk10(0);
-        FindComponent<AAIBehaviour>()->SetUnk10(0);
-        FindComponent<AAINavigator>()->SetUnk10(0);
+        FindComponent<AAISchedule>()->SetEnabled(0);
+        FindComponent<AAIBehaviour>()->SetEnabled(0);
+        FindComponent<AAINavigator>()->SetEnabled(0);
         FindComponent<AMotorComponent>()->SetGroundFriction(10.0f);
         ResetComponents();
     } else {
         m_iPossessed = 0;
         m_pPossessor = TNULL;
-        FindComponent<AAISchedule>()->SetUnk10(1);
-        FindComponent<AAIBehaviour>()->SetUnk10(1);
-        FindComponent<AAINavigator>()->SetUnk10(1);
+        FindComponent<AAISchedule>()->SetEnabled(1);
+        FindComponent<AAIBehaviour>()->SetEnabled(1);
+        FindComponent<AAINavigator>()->SetEnabled(1);
         FindComponent<AMotorComponent>()->SetGroundFriction(0.0f);
         ResetComponents();
     }

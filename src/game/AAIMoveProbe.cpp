@@ -690,8 +690,8 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     TINT iOut;
     ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
         static_cast<ANTWorldEntity *>(m_pOwner)->GetCentre(), *static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize(),
-        vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pOwner)->GetUnk20(), TNULL, iFlags,
-        static_cast<ANTWorldEntity *>(m_pOwner)->GetUnk24(), 1);
+        vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pOwner)->GetCollision(), TNULL, iFlags,
+        static_cast<ANTWorldEntity *>(m_pOwner)->GetCollisionFlags(), 1);
     if (pHit == TNULL)
         return PROBERESULT_Clear;
 

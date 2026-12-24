@@ -115,7 +115,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
         vRandom2.Multiply(m_pData->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vRandom2, pRandom->GetFloat());
         vRandom.Add(m_pData->m_avUnk20[0]);
-        pParticle->SetUnk10(vRandom);
+        pParticle->SetPositionRef(vRandom);
     }
 
     TFLOAT fMinSize = m_pData->m_pType->m_afSize[0];
@@ -145,7 +145,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     if (pParticle->m_uiFlags & 1)
         pParticle->m_vAngles.z = vAngle.z;
     else if (!(pParticle->m_uiFlags & 4))
-        pParticle->SetUnk40(vAngle);
+        pParticle->SetAngles(vAngle);
 
     pData = m_pData;
     TVector2 vSpeedRangeX(&pData->m_pType->m_afInitAngularSpeed[0]);
@@ -156,7 +156,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     if ((pParticle->m_uiFlags & 1) || (pParticle->m_uiFlags & 4))
         pParticle->m_vAngularSpeed.z = vSpeed.z;
     else if (!(pParticle->m_uiFlags & 4))
-        pParticle->SetUnk30(vSpeed);
+        pParticle->SetAngularSpeed(vSpeed);
 
     TUINT32 uiFrom = m_pData->m_pType->m_uiStartColour;
     TUINT32 uiTo = m_pData->m_pType->m_uiEndColour;
@@ -204,7 +204,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     if (pParticle->m_uiFlags & 1)
         pParticle->m_vAngles.z = vAngles.z;
     else if (!(pParticle->m_uiFlags & 4))
-        pParticle->SetUnk40(vAngles);
+        pParticle->SetAngles(vAngles);
     return pParticle;
 }
 
@@ -239,7 +239,7 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
     a_rB.AsVector3().Set(-fHalf, -fHalf, 0.0f);
     a_rD.AsVector3().Set(fHalf, -fHalf, 0.0f);
 
-    TVector4 vRotation = a_pParticle->GetUnk40();
+    TVector4 vRotation = a_pParticle->GetAngles();
     if (a_pParticle->m_pMatrix != TNULL) {
         if (vRotation.z != 0.0f) {
             a_rA.AsVector3().RotateZ(vRotation.z);

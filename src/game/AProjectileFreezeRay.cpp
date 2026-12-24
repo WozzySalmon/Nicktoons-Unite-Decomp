@@ -77,7 +77,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
                 AParticle *pParticle = m_pTrail->EmitOne();
                 if (pParticle != TNULL) {
                     vHitPosition.y += -0.02f;
-                    pParticle->SetUnk10(vHitPosition);
+                    pParticle->SetPositionRef(vHitPosition);
                     m_aTrailMatrices[m_iNextMatrix].LookAtDirection(vNormal, TVector4::VEC_POSX);
                     TFLOAT fTwoPi = lbl_801984D0;
                     m_aTrailMatrices[m_iNextMatrix].RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
@@ -157,7 +157,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                                  m_pShooter->m_pCollision, &oQuery, 0xA, -0xB1, 0x27);
         if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f &&
-            GetHitEntity(pHit)->TestUnkB8(0x80)) {
+            GetHitEntity(pHit)->TestEntityBits(0x80)) {
             a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
             a_rNormal = TVector4::VEC_NEGY;
             return 1;

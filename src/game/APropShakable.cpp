@@ -209,7 +209,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_apSpawnedEnemies[m_iNumSpawned]->m_pUnk400 = this;
             m_apSpawnedEnemies[m_iNumSpawned]->AddTarget(GetFirstTarget());
             m_apSpawnedEnemies[m_iNumSpawned]->m_oEnemyFlags2.Set(7, TFALSE);
-            m_apSpawnedEnemies[m_iNumSpawned]->ClearUnkB8Bit6();
+            m_apSpawnedEnemies[m_iNumSpawned]->ClearEntityBit6();
             if (m_strParticleSystemType.GetString8().Compare("", -1) != 0) {
                 AParticleManager::ms_pSingleton->StartEffect(
                     m_strParticleSystemType, m_apSpawnedEnemies[m_iNumSpawned]->GetTranslation(),

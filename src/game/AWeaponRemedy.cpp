@@ -93,7 +93,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 
     m_pGlowModel->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
-    m_pGlowModel->SetUnk20(TVector4(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118,
+    m_pGlowModel->SetScale(TVector4(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118,
                                   AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk11C,
                                   AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f));
 
@@ -192,7 +192,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             vScale.y = f11C;
             vScale.z = fScale;
             vScale.w = 1.0f;
-            m_pGlowModel->SetUnk20(vScale);
+            m_pGlowModel->SetScale(vScale);
         }
 
         m_pGlowModel->SetPosition(oMat.GetTranslation());

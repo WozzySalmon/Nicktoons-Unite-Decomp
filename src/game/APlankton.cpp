@@ -155,7 +155,7 @@ APlankton::APlankton()
     for (TINT i = 0; i < 2; i++)
         m_apBubbles[i] = TNULL;
     Reset(1);
-    m_oComponents.m_pMotor->SetUnk10(0);
+    m_oComponents.m_pMotor->SetEnabled(0);
     CreateVoice();
     Unk7F0C3BF4(0x260);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk00, AVoiceData::ms_pSingleton->m_pPlankton->m_fUnk04,
@@ -198,7 +198,7 @@ void APlankton::PreRenderUpdate()
 {
     ANTCharEntity::PreRenderUpdate();
     for (TINT i = 0; i < 2; i++) {
-        if (m_aBeams[i].IsUnk6CSet())
+        if (m_aBeams[i].IsRunning())
             m_aBeams[i].UpdateBillboards();
     }
 }
@@ -518,14 +518,14 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
         TMatrix44 aMatrices[2];
         TINT aiEyes[2] = { m_iLeftEyeBone, m_iRightEyeBone };
         for (TINT i = 0; i < 2; i++) {
-            if (m_aBeams[i].IsUnk6CSet()) {
+            if (m_aBeams[i].IsRunning()) {
                 m_fUnk6A0 -= a_fDeltaTime;
                 if (m_fUnk6A0 <= 0.0f)
                     m_vBeamDirection.RotateY(a_fDeltaTime * 0.7f);
                 const TVector4 &rcPosition = m_vTranslation;
                 TVector4 vEnd(rcPosition);
                 vEnd += m_vBeamDirection;
-                m_aBeams[i].SetUnkA0(vEnd);
+                m_aBeams[i].SetEnd(vEnd);
                 GetModelRef(this)->GetBoneMatrix(aiEyes[i], aMatrices[i]);
                 avStarts[i] = aMatrices[i].GetTranslation();
                 m_aBeams[i].Update(avStarts[i], a_fDeltaTime);
@@ -681,7 +681,7 @@ void APlankton::StartEyeBeams()
     TINT aiEyes[2] = { m_iLeftEyeBone, m_iRightEyeBone };
     TINT i = 0;
     ANTCharEntity *pChar = this;
-    for (; i < 2 && !m_aBeams[i].IsUnk6CSet(); i++) {
+    for (; i < 2 && !m_aBeams[i].IsRunning(); i++) {
         pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(aiEyes[i], aMatrices[i]);
         TVector4 vStart = aMatrices[i].GetTranslation();
         m_vBeamDirection = m_oComponents.m_pMotor->GetFacing();

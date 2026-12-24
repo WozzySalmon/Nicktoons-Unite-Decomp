@@ -650,7 +650,7 @@ TBOOL ACollisionManager2::CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilte
                                          10, -0xB1, 0x27);
         if (pHit && (TUINT32)(pHit->m_iOwnerKind - 1) <= 1U && *pfDistance >= 0.0f) {
             ANTWorldEntity *pEntity = GetHitEntity(pHit);
-            TBOOL bGround = pEntity->TestUnkB8(0x80);
+            TBOOL bGround = pEntity->TestEntityBits(0x80);
             if (bGround) {
                 *a_pHit = *a_pStart + TVector4::VEC_POSY * *pfDistance;
                 *a_pScaled = TVector4::VEC_NEGY;

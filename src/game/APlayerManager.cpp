@@ -27,7 +27,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TColor.h"
 
-static inline TBOOL HasUnk4E0(APlayerEntity *a_pPlayer)
+static inline TBOOL HasChains(APlayerEntity *a_pPlayer)
 {
     return a_pPlayer->m_pChains != TNULL;
 }
@@ -440,8 +440,8 @@ TBOOL APlayerManager::IsOnlyDannyPossessing()
 TBOOL APlayerManager::IsAnyInChains()
 {
     TBOOL bAny = TFALSE;
-    if (HasUnk4E0(m_apPlayers[2]) || HasUnk4E0(m_apPlayers[3]) || HasUnk4E0(m_apPlayers[0]) ||
-        HasUnk4E0(m_apPlayers[1]))
+    if (HasChains(m_apPlayers[2]) || HasChains(m_apPlayers[3]) || HasChains(m_apPlayers[0]) ||
+        HasChains(m_apPlayers[1]))
         bAny = TTRUE;
     return bAny;
 }

@@ -21,7 +21,7 @@ struct TUnk7F0882E4Camera {
 
 class ACameraManager : public TSingleton<ACameraManager> {
 public:
-    TUnk7F0882E4Camera *GetUnk4();
+    TUnk7F0882E4Camera *GetCurrentCamera();
 };
 
 AConsoleVar ATargetMarker::cvIconMaxScale("icon_maxscale", 1.167f);
@@ -51,7 +51,7 @@ void ATargetMarker::Reset()
 
 TFLOAT ATargetMarker::GetDistanceScale()
 {
-    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->m_vTranslation;
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->m_vTranslation;
     TFLOAT fDistance = TVector4::Distance(vCamera, m_vPos);
     TFLOAT fScale;
     if (fDistance < cvIconMinRange.m_fValue) {

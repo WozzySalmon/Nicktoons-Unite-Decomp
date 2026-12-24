@@ -37,12 +37,12 @@ public:
     // an inline with a reference parameter gives (AProjectileFreezeRay,
     // AProjectileShadow, ADizzyStars, ASoakSlamShockwave, APowerupEffect).
     // Stripped and defined after the class, like SetPosition.
-    void SetUnk10(const TVector4 &a_rVec) TSTRIPPED;
-    void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
+    void SetPositionRef(const TVector4 &a_rVec) TSTRIPPED;
+    void SetVelocity(const TVector4 &a_rVec) TSTRIPPED;
     // The same for the angular speed and the angles: the quad emitter's Unk7
     // copies its random vectors through them (the source read from the frame).
-    void SetUnk30(const TVector4 &a_rVec) TSTRIPPED;
-    void SetUnk40(const TVector4 &a_rVec) TSTRIPPED;
+    void SetAngularSpeed(const TVector4 &a_rVec) TSTRIPPED;
+    void SetAngles(const TVector4 &a_rVec) TSTRIPPED;
     // Sets the rotation angles: only z when flag 1 is set, none when flag 4
     // is. The arguments are copied before the flag test, so a constant one
     // (0.0f) is loaded there and the particle pointer is read once (the
@@ -59,7 +59,7 @@ public:
     // The emitters' rotation angles. Read through this, the emitters' copies
     // of it load and store in the original's order (AParticleEmitterQuad and
     // AParticleEmitterSprite Unk10). Stripped and defined after the class.
-    const TVector4 &GetUnk40() const TSTRIPPED;
+    const TVector4 &GetAngles() const TSTRIPPED;
     TVector4 m_vPosition;    // 0x10
     TVector4 m_vVelocity;    // 0x20
     TVector4 m_vAngularSpeed;    // 0x30
@@ -92,10 +92,10 @@ public:
 };
 
 inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vPosition = a_vPosition; }
-inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vPosition = a_rVec; }
-inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vVelocity = a_rVec; }
-inline void AParticle::SetUnk30(const TVector4 &a_rVec) { m_vAngularSpeed = a_rVec; }
-inline void AParticle::SetUnk40(const TVector4 &a_rVec) { m_vAngles = a_rVec; }
+inline void AParticle::SetPositionRef(const TVector4 &a_rVec) { m_vPosition = a_rVec; }
+inline void AParticle::SetVelocity(const TVector4 &a_rVec) { m_vVelocity = a_rVec; }
+inline void AParticle::SetAngularSpeed(const TVector4 &a_rVec) { m_vAngularSpeed = a_rVec; }
+inline void AParticle::SetAngles(const TVector4 &a_rVec) { m_vAngles = a_rVec; }
 inline void AParticle::SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     if (m_uiFlags & 1) {
@@ -117,7 +117,7 @@ inline void AParticle::SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
     }
 }
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pMatrix = &a_rMatrix; }
-inline const TVector4 &AParticle::GetUnk40() const { return m_vAngles; }
+inline const TVector4 &AParticle::GetAngles() const { return m_vAngles; }
 inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Copy(*(const TVector4 *)&m_fUnk6C); }
 
 #endif

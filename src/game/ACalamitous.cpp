@@ -238,7 +238,7 @@ ACalamitous::ACalamitous()
     }
 
     SetHudElement((AHarvesterWalkBar *)new ACalamitousWalkBar(static_cast<ANTCharEntity *>(this)));
-    m_oComponents.m_pMotor->SetUnk10(0);
+    m_oComponents.m_pMotor->SetEnabled(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     ANTCharEntity *pChar = this;
     m_aiTurretBones[0] = GetModelRef(pChar)->GetBone(TString8("c_boss01"));
@@ -691,7 +691,7 @@ void ACalamitous::UpdateFacing(TFLOAT a_fDeltaTime)
             TMath::SinCos(m_fUnk870, vDirection.z, vDirection.x);
         } else {
             const TVector4 &rPosition = m_vBasePosition;
-            vDirection = ACameraController::ms_pSingleton->GetUnk1A0() - rPosition;
+            vDirection = ACameraController::ms_pSingleton->GetLookAtCopy() - rPosition;
             vDirection.y = 0.0f;
             vDirection.NormaliseXZ();
         }
@@ -1332,10 +1332,10 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
                 m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
-                it->SetUnk10(0);
+                it->SetEnabled(0);
                 i++;
             }
-            FindComponent<AActorComponent>()->SetUnk10(1);
+            FindComponent<AActorComponent>()->SetEnabled(1);
             return TTRUE;
         }
     } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
@@ -1343,7 +1343,7 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pActorSlot->m_oUnk50.IsBitSet(i));
+            it->SetEnabled(m_pActorSlot->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
@@ -1356,7 +1356,7 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         }
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
-        FindComponent<AActorComponent>()->SetUnk10(0);
+        FindComponent<AActorComponent>()->SetEnabled(0);
         ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
     }

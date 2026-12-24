@@ -262,7 +262,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             }
             Render(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
         } else {
-            AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+            AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
             mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             SetCameraObject(&mView, (ACamera *)pCamera);
@@ -421,7 +421,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    ACameraManager::ms_pSingleton->GetUnk4()->SetViewPlanes(aPlanes, 6);
+    ACameraManager::ms_pSingleton->GetCurrentCamera()->SetViewPlanes(aPlanes, 6);
     if (iUnk74 != 0) {
         ALightingData *pLight = lbl_80195864;
         TINT iR = pLight->m_aucFogColour[0];
@@ -614,10 +614,10 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
     TFLOAT fWidth = rParams.fWidth;
     TFLOAT fHeight = rParams.fHeight;
 
-    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TVector4 vForward = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vForward = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.w = 1.0f;
-    TVector4 vDown = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vDown = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
     vDown.Negate3();
     vDown.w = 1.0f;
     TVector4 vDelta;
@@ -632,7 +632,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
     TBOOL bInY;
     TBOOL bLeft = TFALSE;
     TBOOL bTop = TFALSE;
-    TFLOAT fHalfFOV = ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_fFOV * 0.5f;
+    TFLOAT fHalfFOV = ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fHalfFOVY = fHalfFOV * fHeight / fWidth;
     TFLOAT fHalfHeight = fHeight * 0.5f;
     TFLOAT fHalfWidth = fWidth * 0.5f;

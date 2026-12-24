@@ -32,5 +32,5 @@ static inline void CopyPosition(TVector4 &a_rDst, const TVector4 &a_rcSrc)
 void ACameraHelper::GetCameraPosition(TVector4 &a_rPosition)
 {
     CopyPosition(a_rPosition,
-                 ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
+                 ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
 }

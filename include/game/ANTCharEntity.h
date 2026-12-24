@@ -174,7 +174,7 @@ public:
     TPString8 GetJumpAnimation(TINT a_iMove);
     void ConnectAnimationEvents();
     // The state at 0x174 (the player characters' weapon). Read through the
-    // getter, `GetUnk174() == 0 || GetUnk174() == 1` keeps two compares as
+    // getter, `GetWeapon() == 0 || GetWeapon() == 1` keeps two compares as
     // in ADanny's breakpoint handler (written on the member, GCC folds it
     // into one unsigned compare).
     // The character itself, from a derived class whose character part isn't at
@@ -184,13 +184,13 @@ public:
     // AGhostRat's constructor).
     ANTCharEntity &GetChar() TSTRIPPED;
     // Read through a getter by AGhost (the call keeps `this` in a register).
-    TINT GetUnk2B4() const TSTRIPPED;
-    TObject *GetUnk2B8() const TSTRIPPED;
-    TINT GetUnk174() const TSTRIPPED;
+    TINT GetPossessed() const TSTRIPPED;
+    TObject *GetPossessor() const TSTRIPPED;
+    TINT GetWeapon() const TSTRIPPED;
     // Defined in game/ABarHudElement.cpp, the only reader: the original's
     // ANTCharEntity has no constants for them.
-    TFLOAT GetUnk17C() const TSTRIPPED;
-    TFLOAT GetUnk180() const TSTRIPPED;
+    TFLOAT GetMaxHealthFloat() const TSTRIPPED;
+    TFLOAT GetHealthFloat() const TSTRIPPED;
     // The movement speed with its boost (m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed):
     // AGhostPirate's constructor reads both through `this + 0x10`.
     TFLOAT GetMotorSpeed() const TSTRIPPED;
@@ -262,22 +262,22 @@ public:
 
     // A by-value parameter: the caller copies the position to the stack
     // first (APropPlayerTeleport::UpdateTeleports).
-    TSTRIPPED void SetUnk2D0(TVector4 a_vPosition);
+    TSTRIPPED void SetTeleportPosition(TVector4 a_vPosition);
 };
 
 inline ANTCharEntity::ANTCharEntity()
 {
 }
 
-inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
+inline void ANTCharEntity::SetTeleportPosition(TVector4 a_vPosition)
 {
     m_vTeleportPosition = a_vPosition;
 }
 
 inline ANTCharEntity &ANTCharEntity::GetChar() { return *this; }
-inline TINT ANTCharEntity::GetUnk2B4() const { return m_iPossessed; }
-inline TObject *ANTCharEntity::GetUnk2B8() const { return m_pPossessor; }
-inline TINT ANTCharEntity::GetUnk174() const { return m_iWeapon; }
+inline TINT ANTCharEntity::GetPossessed() const { return m_iPossessed; }
+inline TObject *ANTCharEntity::GetPossessor() const { return m_pPossessor; }
+inline TINT ANTCharEntity::GetWeapon() const { return m_iWeapon; }
 inline TFLOAT ANTCharEntity::GetMotorSpeed() const { return m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed; }
 
 #endif

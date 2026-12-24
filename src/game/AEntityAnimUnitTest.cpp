@@ -67,7 +67,7 @@ void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
         oVector.y = m_fUnkD0;
     SetPosition(oVector);
     TVector4 oResult = GetCentre();
-    m_pCollision->SetUnk10(oResult);
+    m_pCollision->SetCentre(oResult);
 }
 
 TVector4 AEntityAnimUnitTest::GetReactionForce(const TVector4 &a_rVec, AMotorComponent *a_pMotor)

@@ -179,9 +179,9 @@ public:
     void MoveHitEffects();
     void Stop();
 
-    TBOOL IsUnk6CSet() const { return m_iPhase != 0; }
+    TBOOL IsRunning() const { return m_iPhase != 0; }
     void SetOwner(void *a_pOwner) { m_pOwner = a_pOwner; }
-    void SetUnkA0(const TVector4 &a_rcVec) { m_vEnd = a_rcVec; }
+    void SetEnd(const TVector4 &a_rcVec) { m_vEnd = a_rcVec; }
 
     void *m_pOwner;                      // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4

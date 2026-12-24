@@ -70,7 +70,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
     vPosition += vDirection * a_fUnused;
 
     if (m_pData->m_iInBox == 0) {
-        pParticle->SetUnk10(vPosition);
+        pParticle->SetPositionRef(vPosition);
     } else {
         TVector4 vRandom;
         vRandom.Multiply(m_pData->m_avUnk50[0], pRandom->GetFloat());
@@ -78,7 +78,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
         vScaled.Multiply(m_pData->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vScaled, pRandom->GetFloat());
         vRandom.Add(m_pData->m_avUnk20[0]);
-        pParticle->SetUnk10(vRandom);
+        pParticle->SetPositionRef(vRandom);
     }
 
     fMin = m_pData->m_pType->m_afSize[0];
@@ -159,7 +159,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
         a_rCorner1.AsVector3().Set(-fHalf, -fHalf, 0.0f);
         a_rCorner3.AsVector3().Set(fHalf, -fHalf, 0.0f);
 
-        TVector4 vRotation = a_pParticle->GetUnk40();
+        TVector4 vRotation = a_pParticle->GetAngles();
         a_rCorner0.AsVector3().RotateZ(vRotation.z);
         a_rCorner2.AsVector3().RotateZ(vRotation.z);
         a_rCorner1.AsVector3().RotateZ(vRotation.z);
@@ -169,7 +169,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
         TVector4 vAxis;
         a_pParticle->GetUnk6C(vAxis);
         TVector4 vCameraDir =
-            ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+            ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vCameraDir.x = -vCameraDir.x;
         vCameraDir.y = -vCameraDir.y;
         vCameraDir.z = -vCameraDir.z;
@@ -177,7 +177,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
 
         TMatrix44 oMatrix;
         if (TMath::Abs(TVector4::DotProduct3(vAxis, vCameraDir)) > 0.99f) {
-            oMatrix = ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix;
+            oMatrix = ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix;
         } else {
             oMatrix.LookAtDirection(vAxis, vCameraDir);
         }

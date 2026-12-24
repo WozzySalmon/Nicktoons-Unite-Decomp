@@ -127,7 +127,7 @@ void AShrinkMarker::UpdateModel()
     if (iResult == 0) {
         vPos = m_vPos;
     } else if (iResult != 9) {
-        AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
+        AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
         TVector4 vCamera = pCamera->GetMatrix().GetTranslation();
         TQuaternion qCamera;
         TVector3 vOrigin;
@@ -163,18 +163,18 @@ void AShrinkMarker::UpdateModel()
     } else {
         TFLOAT fScale = GetDistanceScale();
         m_pModel1->SetPosition(vPos);
-        m_pModel1->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
+        m_pModel1->SetScale(TVector4(fScale, fScale, fScale, 1.0f));
         m_pModel1->SetOpacity(m_fUnk10 * m_fOpacity1);
         m_pModel1->UpdateBillboard();
 
         TFLOAT fScale34 = fScale * 0.8f;
-        m_pModel2->SetUnk20(TVector4(fScale34, fScale34, fScale34, 1.0f));
+        m_pModel2->SetScale(TVector4(fScale34, fScale34, fScale34, 1.0f));
         m_pModel2->SetPosition(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
         m_pModel2->SetOpacity(m_fUnk10 * m_fOpacity2);
         m_pModel2->UpdateBillboard();
 
         TFLOAT fScale38 = fScale * 0.6f;
-        m_pModel3->SetUnk20(TVector4(fScale38, fScale38, fScale38, 1.0f));
+        m_pModel3->SetScale(TVector4(fScale38, fScale38, fScale38, 1.0f));
         m_pModel3->SetPosition(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
         m_pModel3->SetOpacity(m_fUnk10 * m_fOpacity3);
         m_pModel3->UpdateBillboard();

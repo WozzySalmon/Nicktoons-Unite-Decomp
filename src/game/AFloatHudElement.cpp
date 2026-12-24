@@ -160,7 +160,7 @@ void AFloatHudElement::UpdateItems()
 
     ARenderer *pViewport = ARenderer::ms_pSingleton;
     TFLOAT fMaxDistanceSq = pViewport->m_fFogEnd * pViewport->m_fFogEnd;
-    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetCurrentCamera();
     TVector3 vCameraPos = GetRow3(pCamera->GetMatrix(), BASISVECTOR_TRANSLATION);
     TVector3 vCameraDir = GetRow3(pCamera->GetMatrix(), BASISVECTOR_FORWARD);
 

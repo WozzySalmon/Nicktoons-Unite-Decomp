@@ -74,7 +74,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
             m_apBeams[i]->SetUVWrap(0, 0);
             m_apBeams[i]->m_iFlags |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
-            m_apBeams[i]->SetUnk20(oGlow);
+            m_apBeams[i]->SetScale(oGlow);
         }
     }
     for (i = 0; i < 5; i++) {
@@ -142,7 +142,7 @@ void APropPrism::PostCreate()
 
 void APropPrism::Tick(TFLOAT a_fDeltaTime)
 {
-    if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
+    if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         SetHumSound(0);
     else if (m_iUnk170 == 1)
         SetHumSound(1);
@@ -170,12 +170,12 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         m_oUnk15C.Update(a_fDeltaTime);
         if (m_pOnModel) {
             m_pOnModel->SetMatrix(oMatrix);
-            m_pOnModel->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
+            m_pOnModel->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetValue2(), 0);
         }
         m_oUnk148.Update(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
             if (m_apBeams[i])
-                m_apBeams[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);
+                m_apBeams[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetValue2(), 0);
         }
     }
 }

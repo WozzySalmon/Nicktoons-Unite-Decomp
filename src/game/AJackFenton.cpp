@@ -182,9 +182,9 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
         m_aGloves[i]->SetOpacity(fScale);
     }
     m_oUnk41C.Update(a_fDeltaTime);
-    m_aGloves[0]->SetFXMeshValues(m_oUnk41C.GetUnk0(), 0, m_oUnk41C.GetUnk4(), 0);
+    m_aGloves[0]->SetFXMeshValues(m_oUnk41C.GetValue1(), 0, m_oUnk41C.GetValue2(), 0);
     m_oUnk430.Update(a_fDeltaTime);
-    m_aGloves[1]->SetFXMeshValues(m_oUnk430.GetUnk0(), 0, m_oUnk430.GetUnk4(), 0);
+    m_aGloves[1]->SetFXMeshValues(m_oUnk430.GetValue1(), 0, m_oUnk430.GetValue2(), 0);
 
     if (IsAttacking() != 0) {
         AExcludeEntityCallback oCallback(this);
@@ -309,7 +309,7 @@ void AJackFenton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
-    if (pChar->GetUnk2B4() == 0) {
+    if (pChar->GetPossessed() == 0) {
         if (pEnemy->GetState() == 1) {
             if (pEnemy->m_pAnimD0->IsPlayingAnimation(lbl_80197274) == 0)
                 pEnemy->m_pAnimD0->PlayAnimation(lbl_80197274);

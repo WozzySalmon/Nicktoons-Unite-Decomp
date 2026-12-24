@@ -186,7 +186,7 @@ void ADoodleLure::UpdateModel()
     if (m_pModel != TNULL) {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         TVector4 v(m_fScale, m_fScale, m_fScale, 1.0f);
-        oRef.Get()->SetUnk20(v);
+        oRef.Get()->SetScale(v);
         oRef.Get()->UpdateBillboard();
     }
 }

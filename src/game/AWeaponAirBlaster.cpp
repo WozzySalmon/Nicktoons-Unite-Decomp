@@ -268,8 +268,8 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
             fCharge = fValue;
         }
         TVector4 v(fCharge, fCharge, fCharge, 1.0f);
-        m_pSphereModel->SetUnk20(v);
-        m_pGlowModel->SetUnk20(v);
+        m_pSphereModel->SetScale(v);
+        m_pGlowModel->SetScale(v);
         if (m_bSound == 1) {
             TFLOAT fValue2 = m_fSoundValue;
             if (fValue2 < 3.0f) {

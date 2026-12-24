@@ -8,8 +8,8 @@
 #include "game/ABarHudElement.h"
 
 // The character's two counters as floats (declared in ANTCharEntity.h).
-inline TFLOAT ANTCharEntity::GetUnk17C() const { return (TFLOAT)m_iMaxHealth; }
-inline TFLOAT ANTCharEntity::GetUnk180() const { return (TFLOAT)m_iHealth; }
+inline TFLOAT ANTCharEntity::GetMaxHealthFloat() const { return (TFLOAT)m_iMaxHealth; }
+inline TFLOAT ANTCharEntity::GetHealthFloat() const { return (TFLOAT)m_iHealth; }
 
 TDEFINE_CLASS_NORUNTIME(ABarHudElement, AHudElement, 0x10000, 1);
 
@@ -216,7 +216,7 @@ TFLOAT ABarHudElement::GetScreenX()
     TVector4 vPos = m_pPlayer->GetTranslation();
     TVector4 vDir = TVector4::VEC_NEGY * (m_pPlayer->GetHalfSize()->y * 2.2f);
     TVector4 vOut;
-    if (ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+    if (ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetCurrentCamera(), &(vPos + vDir), &vOut) == 1)
         return vOut.x;
     return 0.0f;
 }
@@ -226,7 +226,7 @@ TFLOAT ABarHudElement::GetScreenY()
     TVector4 vPos = m_pPlayer->GetTranslation();
     TVector4 vDir = TVector4::VEC_NEGY * (m_pPlayer->GetHalfSize()->y * 2.2f);
     TVector4 vOut;
-    if (ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+    if (ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetCurrentCamera(), &(vPos + vDir), &vOut) == 1)
         return vOut.y;
     return 0.0f;
 }
@@ -238,7 +238,7 @@ void ABarHudElement::UpdateScale()
     if (f < 1.5f)
         return;
     m_fDistanceScale = 5.0f / f;
-    TFLOAT f2 = m_pPlayer->GetUnk180() / m_pPlayer->GetUnk17C();
+    TFLOAT f2 = m_pPlayer->GetHealthFloat() / m_pPlayer->GetMaxHealthFloat();
     TMath::Clip(f2, 0.0f, 1.0f);
     SetBarScaleX(m_fDistanceScale);
     SetBarScaleY(m_fDistanceScale * f2);

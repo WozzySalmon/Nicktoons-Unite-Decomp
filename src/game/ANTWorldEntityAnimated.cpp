@@ -228,11 +228,11 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 
     // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
     if (bVisible)
-        SetUnkCC(0);
-    else if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) < 2500.0f)
-        SetUnkCC(1);
+        SetEntityLOD(0);
+    else if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation(), vCentre) < 2500.0f)
+        SetEntityLOD(1);
     else
-        SetUnkCC(2);
+        SetEntityLOD(2);
 
     pModel->SetCulled(bVisible);
     TUINT32 uiShown = 0;
@@ -240,7 +240,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
         uiShown = (pModel->m_iFlags >> 1) & 1;
     pModel->m_pSceneObject->m_uiFlags70 = (pModel->m_pSceneObject->m_uiFlags70 & ~1) | uiShown;
 
-    SetUnkB8(0x10, bVisible);
+    SetEntityBits(0x10, bVisible);
 
     if (IsVisible()) {
         if (m_ucEntityBits & 0x10)

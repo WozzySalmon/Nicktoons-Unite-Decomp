@@ -103,7 +103,7 @@ TFLOAT AScreenRingEffect::GetScreenWidth()
     TFLOAT fWidth = 0.0f;
     TVector2 vScreenSize;
     pRender->GetScreenSize((TFLOAT *)&vScreenSize);
-    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetCurrentCamera();
     TVector2 vScreen;
     pRender->IsOnScreen(&m_pParticle->m_vPosition, (TVector4 *)&vScreen);
     TFLOAT fHalf = vScreenSize.x * 0.25f;

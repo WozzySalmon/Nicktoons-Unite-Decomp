@@ -120,13 +120,13 @@ void APropWater::Tick(TFLOAT a_fDelta)
         if (m_ucEntityBits & 0x10) {
             if (m_oStaticMesh.GetModel()->HasFXMaterial() == 1) {
                 m_oUnk164.Update(a_fDelta);
-                m_oStaticMesh.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
+                m_oStaticMesh.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetValue2(), 0);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i]) {
                     if (m_aRef178[i]->HasFXMaterial() == 1) {
                         m_aUnk184[i].Update(a_fDelta);
-                        m_aRef178[i]->SetFXMeshValues(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetUnk4(), 0);
+                        m_aRef178[i]->SetFXMeshValues(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetValue2(), 0);
                     }
                 }
             }

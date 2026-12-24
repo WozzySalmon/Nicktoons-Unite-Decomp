@@ -78,7 +78,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
         }
         if (g_iUnk80195CC4 == 0) {
             if (!GetOwner()->IsA(&AEnemyBoss::ms_oClass)) {
-                TBOOL bFlag = IsUnk1CSet(4);
+                TBOOL bFlag = IsBehaviourFlagSet(4);
                 if (bFlag)
                     return a_pEntity->IsDead();
                 if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fTimeSinceAttack > g_fUnk80195ADC) &&
@@ -135,7 +135,7 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
         }
     }
     Unk7F0C35D4();
-    TBOOL bFlag = IsUnk1CSet(4);
+    TBOOL bFlag = IsBehaviourFlagSet(4);
     if (bFlag) {
         if (pPlayer != TNULL)
             return pPlayer;

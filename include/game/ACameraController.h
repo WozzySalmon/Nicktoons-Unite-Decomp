@@ -35,8 +35,8 @@ public:
     void SetValue(TFLOAT a_fValue) { m_fValue = a_fValue; }
     ANTWorldEntity *GetEntity() const { return m_pEntity; }
     void SetEntity(ANTWorldEntity *a_pEntity) { m_pEntity = a_pEntity; }
-    TINT GetUnk10() const { return m_iTouched; }
-    void SetUnk10(TINT a_iUnk10) { m_iTouched = a_iUnk10; }
+    TINT IsTouched() const { return m_iTouched; }
+    void SetTouched(TINT a_iUnk10) { m_iTouched = a_iUnk10; }
 };
 class AAnimatableObject;
 
@@ -145,7 +145,7 @@ public:
     // A copy of m_vLookAt (ACalamitous::UpdateFacing inlines it). TSTRIPPED:
     // game/ACameraController.cpp writes every inline member, and the original has
     // no copy.
-    TVector4 GetUnk1A0() const TSTRIPPED;
+    TVector4 GetLookAtCopy() const TSTRIPPED;
     TFLOAT GetViewRadius();
 
     // The animation event callback connected to the listener at 0x1C0.
@@ -264,6 +264,6 @@ public:
 
 inline ACameraControllerSingleton::ACameraControllerSingleton() { ACameraController::ms_pSingleton = static_cast<ACameraController *>(this); }
 inline ACameraControllerSingleton::~ACameraControllerSingleton() { ACameraController::ms_pSingleton = TNULL; }
-inline TVector4 ACameraController::GetUnk1A0() const { return m_vLookAt; }
+inline TVector4 ACameraController::GetLookAtCopy() const { return m_vLookAt; }
 
 #endif

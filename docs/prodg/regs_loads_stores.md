@@ -129,10 +129,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   saved register:** the class's base (here ANTWorldEntity inside AEnemy, at
   0x10) is reached through a converted pointer that the virtual calls share,
   so the member was read through an inline getter of the base
-  (`GetUnk80()`), not written as `m_fUnk80` (which folds to `0x90(r31)`).
+  (`GetEntityRadius()`), not written as `m_fUnk80` (which folds to `0x90(r31)`).
   A `ANTWorldEntity *p = this;` local gives the same addressing but other
-  registers. AMiniFleabot fn_7F0FB6CC: 24 -> 0 with `GetUnk80()` and
-  `GetUnk20()`.
+  registers. AMiniFleabot fn_7F0FB6CC: 24 -> 0 with `GetEntityRadius()` and
+  `GetCollision()`.
 
 <!-- archive: L678-L694 -->
 - **The high half of a float constant hoisted into a saved register**

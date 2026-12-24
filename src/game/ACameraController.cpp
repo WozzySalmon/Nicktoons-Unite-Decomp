@@ -752,11 +752,11 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
     itNode = m_oUnk3C4.Begin();
     itEnd = m_oUnk3C4.End();
     for (; itNode != itEnd; ++itNode)
-        itNode->SetUnk10(0);
+        itNode->SetTouched(0);
     itNode = m_oUnk3CC.Begin();
     itEnd = m_oUnk3CC.End();
     for (; itNode != itEnd; ++itNode)
-        itNode->SetUnk10(0);
+        itNode->SetTouched(0);
 
     ACollisionHitList oHits;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
@@ -766,7 +766,7 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
     pWorld->CollideRay(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD), fRange, &oHits, TNULL, TNULL, 2, -0xB1, 0x27);
     for (TINT i = 0; i < oHits.Size(); i++) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iUnk10;
-        if (pEntity != TNULL && pEntity->TestUnkB8(2)) {
+        if (pEntity != TNULL && pEntity->TestEntityBits(2)) {
             if (pEntity->m_pUnkBCList == TNULL) {
                 if (m_oFreeNodes.IsEmpty())
                     pNode = new ACameraTargetNode();
@@ -775,11 +775,11 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
                 pEntity->m_pUnkBCList = (AToshiAnimationInterface *)pNode;
                 pNode->SetEntity(pEntity);
                 pNode->SetValue(fFade);
-                pNode->SetUnk10(1);
+                pNode->SetTouched(1);
                 m_oUnk3C4.PushBack(pNode);
             } else {
                 pNode = (ACameraTargetNode *)pEntity->m_pUnkBCList;
-                pNode->SetUnk10(1);
+                pNode->SetTouched(1);
                 pNode->Remove();
                 m_oUnk3C4.PushBack(pNode);
             }
@@ -790,7 +790,7 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
     while (itNode != m_oUnk3C4.End()) {
         pNode = itNode;
         ++itNode;
-        if (pNode->GetUnk10() != 0) {
+        if (pNode->IsTouched() != 0) {
             pNode->SetValue(pNode->GetValue() - a_fDeltaTime * 4.0f);
             if (pNode->GetValue() <= 0.2f) {
                 pNode->SetValue(0.2f);
@@ -808,7 +808,7 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
     while (itNode != m_oUnk3CC.End()) {
         pNode = itNode;
         ++itNode;
-        if (pNode->GetUnk10() == 0) {
+        if (pNode->IsTouched() == 0) {
             pNode->Remove();
             m_oUnk3D4.PushBack(pNode);
         }

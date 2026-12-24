@@ -210,8 +210,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   T C::*m, const T &v) { p->*m = v; }` compiles like the member setter
   (ProDG rejects `&__typeof__(*p)::m_vX` without the typedef). Real
   setters found this way: the AAxisFrame constructor's four rows,
-  AModelInstance::SetUnk60/70/80, AGoddardISD::SetUnk4D0,
-  ABeamEffect::SetUnkA0 (APlankton::Tick: with the setter, CSE
+  AModelInstance::SetAmbientColour/70/80, AGoddardISD::SetUnk4D0,
+  ABeamEffect::SetEnd (APlankton::Tick: with the setter, CSE
   also takes the copied w word from the register that copied it into the
   local, so the original's late `lwz` of the source's w appears).
   A by-value parameter gives yet another copy. In a class whose unit emits
@@ -311,7 +311,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A by-value `TVector4` parameter:** the caller copies the vector (`TVector4::VEC_ZERO`'s four words) to its stack and passes the copy's address. A named `TVector4 vZero = VEC_ZERO;` passed by const reference gives the same copy but keeps its stack slot for the rest of the function.
 
 <!-- archive: L1143-L1143 -->
-- **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetUnk430() == 5 || GetUnk430() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
+- **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetGhostState() == 5 || GetGhostState() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
 
 <!-- archive: L1146-L1147 -->
 - **An override that ignores its arguments still declares them** when a caller passes them: AGhost slot 179 passes its three arguments to AGhostBehaviour's slot 67, which only calls another member.

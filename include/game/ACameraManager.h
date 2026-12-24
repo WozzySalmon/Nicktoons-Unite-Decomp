@@ -17,7 +17,7 @@ public:
     TBOOL Init();
     void Shutdown();
     void Update(TFLOAT a_fDeltaTime);
-    AFreeCamera *GetUnk4();
+    AFreeCamera *GetCurrentCamera();
     AFreeCamera *GetCamera(TINT a_iIndex);
 
     AFreeCamera *m_pCurrentCamera;         // 0x4

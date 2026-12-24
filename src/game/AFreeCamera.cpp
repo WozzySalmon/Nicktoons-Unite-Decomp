@@ -60,7 +60,7 @@ void ACameraManager::Update(TFLOAT a_fDeltaTime)
         m_pCurrentHelper->Unk80012EBC_1(a_fDeltaTime);
 }
 
-AFreeCamera *ACameraManager::GetUnk4()
+AFreeCamera *ACameraManager::GetCurrentCamera()
 {
     return m_pCurrentCamera;
 }

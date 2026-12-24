@@ -102,10 +102,10 @@ public:
     void SetBoundingSphere(const TVector4 &a_rVec);
     // Sets the vector at 0x20 (APhaseGlow's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
-    void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
+    void SetScale(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk50(const TVector4 &a_rVec) TSTRIPPED;
     // The three lighting vectors (AModelLighting::LightInstance).
-    void SetUnk60(const TVector4 &a_rVec) TSTRIPPED;
+    void SetAmbientColour(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;
     void SetVisible(TINT a_iUnk);
@@ -167,7 +167,7 @@ inline void AModelInstance::Delete()
     delete this;
 }
 
-inline void AModelInstance::SetUnk20(const TVector4 &a_rVec)
+inline void AModelInstance::SetScale(const TVector4 &a_rVec)
 {
     m_vScale = a_rVec;
 }
@@ -177,7 +177,7 @@ inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
     m_vUnk50 = a_rVec;
 }
 
-inline void AModelInstance::SetUnk60(const TVector4 &a_rVec)
+inline void AModelInstance::SetAmbientColour(const TVector4 &a_rVec)
 {
     m_vAmbientColour = a_rVec;
 }

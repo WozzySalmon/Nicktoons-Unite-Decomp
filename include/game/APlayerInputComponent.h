@@ -23,7 +23,7 @@ public:
     virtual void SetOwner(void *a_pUnk);
 
     void ResetAxes();
-    void Unk7F0BBC9C();
+    void ClearShoulderHeld();
     TINT HandleDoodad(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent);
     void ReleaseAllButtons();
 

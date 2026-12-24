@@ -78,7 +78,7 @@ TBOOL AAINetworkCreationState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_bQuit) {
         RemoveSelf();
     } else {
-        ALevelPieceManager::ms_pSingleton->Update(ACameraManager::GetSingleton()->GetUnk4());
+        ALevelPieceManager::ms_pSingleton->Update(ACameraManager::GetSingleton()->GetCurrentCamera());
         if (m_iMode == MODE_SELECT || m_iMode == MODE_NEW_LINK) {
             if (!m_bFreeCamera)
                 UpdateHover();
@@ -183,7 +183,7 @@ void AAINetworkCreationState::OnRemoval()
 void AAINetworkCreationState::OnActivate()
 {
     AGameState::OnActivate();
-    m_pCamera = ACameraManager::GetSingleton()->GetUnk4();
+    m_pCamera = ACameraManager::GetSingleton()->GetCurrentCamera();
     m_vCameraForward = m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     m_vCameraForward.NormaliseXZ();
     m_iOldNetworkShow = AAINetwork::GetSingleton()->m_oShow.GetInt();
