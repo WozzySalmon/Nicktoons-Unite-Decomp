@@ -26,7 +26,6 @@ TPString8Static s_strCollisionPathonly("collision_pathonly");
 TPString8Static s_strCollisionCameraonly("collision_cameraonly");
 TPString8Static s_strCollisionNoocclude("collision_noocclude");
 
-
 // The collision query object the game keeps in lbl_80195910 (0x24c bytes).
 // Its members are classes of the collision library that are still the
 // original's code, so they are raw storage here and their constructors and
@@ -239,7 +238,8 @@ struct TUnk7F24C23C {
 
 class TUnk7F064C68 {
 public:
-    static void *operator new(TUINT) { return TMalloc(0x50, TNULL, TNULL, -1); }
+    // TSTRIPPED and defined after the class: no copy of it is left here.
+    static TSTRIPPED void *operator new(TUINT);
     TUnk7F064C68();
     virtual ~TUnk7F064C68();
     void Unk7F0650C4();
@@ -271,6 +271,352 @@ public:
     TUnk7F251D94 m_oUnk30;   // 0x30
 };
 
+inline void *TUnk7F064C68::operator new(TUINT) { return TMalloc(0x50, TNULL, TNULL, -1); }
+
+// A fixed array of 0x20 collision mesh sections (vtable lbl_8004FC60).
+class TUnk7F067434 {
+public:
+    TUnk7F067434() __asm__("fn_7F067434");
+    virtual ~TUnk7F067434();
+    TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
+    TUnk7F064C68 **Unk7F067888(TINT a_iIndex);
+    void Unk7F067A7C();
+    void Unk7F067AB8(TUnk7F064C68 **a_ppItem);
+    TBOOL Unk7F0674F8(TModel *a_pSource);
+
+    TINT m_iCount;                  // 0x0
+    TUnk7F064C68 *m_apUnk04[0x20];  // 0x4
+    TModel *m_pUnk84;   // 0x84
+    TINT m_iUnk88;                  // 0x88
+    TINT m_iUnk8C;                  // 0x8C
+};
+
+extern TUnk80195910 *lbl_80195910 __asm__("lbl_80195910");
+
+// FLT_MAX (in .sdata2).
+extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+
+// A reference count whose reader adds one (called by the section loops).
+struct TUnk7F064A34 {
+    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
+    TINT m_iUnk0;
+};
+
+// A logging stub: it does nothing, but a function with `...` still saves the
+// argument registers.
+void Unk7F064A40(const TCHAR *a_szFormat, ...) __asm__("fn_7F064A40");
+
+// A triangle the sphere test (fn_7F065644) touches: its collision group,
+// its plane's normal and its three vertices. 0x30 bytes and 16-aligned, so
+// the vector's items start at 0x10. Copied as a block.
+struct TUnk7F065644Hit {
+    TUnk7F065644Hit() {}
+    TINT m_iGroup;                                    // 0x0
+    TVector4 m_vNormal __attribute__((aligned(16)));  // 0x10
+    void *m_apVertices[3];                            // 0x20
+};
+
+// Sorts the triangles by how far their normal points along z (either way).
+struct TUnk7F065644HitSort {
+    TINT operator()(const TUnk7F065644Hit &a_rcHit1, const TUnk7F065644Hit &a_rcHit2) const
+    {
+        return TMath::Compare(TMath::Abs(a_rcHit1.m_vNormal.z) - TMath::Abs(a_rcHit2.m_vNormal.z));
+    }
+};
+
+typedef T2Vector<TUnk7F065644Hit, 100> TUnk7F065644HitVector;
+typedef T2SortedVector<TUnk7F065644Hit, TUnk7F065644HitVector, TUnk7F065644HitSort> TUnk7F065644Hits;
+
+template <>
+TINT TUnk7F065644HitVector::Size() const;
+
+template <>
+TUnk7F065644HitVector::Iterator::Iterator(TUnk7F065644HitVector *a_pVector, TINT a_iIndex);
+
+// Both the binary search and the scan of equal normals use the same
+// items pointer. At() in the scan folds the z offset into the pointer.
+template <>
+inline TUnk7F065644Hits::Iterator TUnk7F065644Hits::FindInsertionPoint(const TUnk7F065644Hit &a_rcValue, TBOOL &a_rbNotUnique)
+{
+    TINT iSearchStart = 0;
+    TINT iSearchEnd = TUnk7F065644HitVector::Size() - 1;
+    a_rbNotUnique = TFALSE;
+
+    while (iSearchStart <= iSearchEnd) {
+        TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
+        TUnk7F065644Hit *pItems = m_aItems;
+        TINT iSortResult = TUnk7F065644HitSort()(a_rcValue, pItems[iMiddle]);
+
+        if (iSortResult < 0) {
+            iSearchEnd = iMiddle - 1;
+        } else if (iSortResult > 0) {
+            iSearchStart = iMiddle + 1;
+        } else {
+            // Skips the equal items, so the new one goes after them.
+            for (++iMiddle; iMiddle <= iSearchEnd && TUnk7F065644HitSort()(a_rcValue, pItems[iMiddle]) == 0; ++iMiddle)
+                ;
+            a_rbNotUnique = TTRUE;
+            return Iterator(this, iMiddle);
+        }
+    }
+
+    return Iterator(this, iSearchStart);
+}
+
+// The iterators over the hit list the ray casts return (see
+// TUnk7F0649Iterator in TUnk801958E8.h).
+struct TUnk7F0649E0Iterator {
+    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
+    TINT m_iUnk0;
+    TUnk7F0649Node *m_pUnk4;
+};
+
+struct TUnk7F0649F4Iterator {
+    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
+    TINT m_iUnk0;
+    TUnk7F0649Node *m_pUnk4;
+};
+
+template <>
+void TUnk7F065644HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove);
+
+template <>
+TUnk7F065644HitVector::Iterator TUnk7F065644HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F065644Hit &a_rItem,
+                                                                    TBOOL a_bUseMemMove);
+
+// A triangle the swept sphere test (fn_7F066A50) touches: its collision
+// group, its plane, the start's distance from the plane and its three
+// vertices (0x30 bytes, 16-aligned; copied member by member).
+struct TUnk7F066A50Hit {
+    TUnk7F066A50Hit() {}
+    TUnk7F066A50Hit &operator=(const TUnk7F066A50Hit &a_rOther)
+    {
+        m_iGroup = a_rOther.m_iGroup;
+        m_oPlane = a_rOther.m_oPlane;
+        m_fDistance = a_rOther.m_fDistance;
+        for (TINT i = 0; i < 3; i++)
+            m_apVertices[i] = a_rOther.m_apVertices[i];
+        return *this;
+    }
+    TINT m_iGroup;                                   // 0x0
+    TPlane m_oPlane __attribute__((aligned(16)));  // 0x10: the normal, then the distance
+    TFLOAT m_fDistance;                              // 0x20
+    void *m_apVertices[3];                           // 0x24
+};
+
+// Sorts the triangles by the start's distance from their plane.
+struct TUnk7F066A50HitSort {
+    TINT operator()(const TUnk7F066A50Hit &a_rcHit1, const TUnk7F066A50Hit &a_rcHit2) const
+    {
+        return TMath::Compare(a_rcHit1.m_fDistance - a_rcHit2.m_fDistance);
+    }
+};
+
+typedef T2Vector<TUnk7F066A50Hit, 100> TUnk7F066A50HitVector;
+typedef T2SortedVector<TUnk7F066A50Hit, TUnk7F066A50HitVector, TUnk7F066A50HitSort> TUnk7F066A50Hits;
+
+template <>
+TINT TUnk7F066A50HitVector::Size() const;
+
+template <>
+TUnk7F066A50HitVector::Iterator::Iterator(TUnk7F066A50HitVector *a_pVector, TINT a_iIndex);
+
+template <>
+inline TUnk7F066A50Hits::Iterator TUnk7F066A50Hits::FindInsertionPoint(const TUnk7F066A50Hit &a_rcValue, TBOOL &a_rbNotUnique)
+{
+    TINT iSearchStart = 0;
+    TINT iSearchEnd = TUnk7F066A50HitVector::Size() - 1;
+    a_rbNotUnique = TFALSE;
+
+    while (iSearchStart <= iSearchEnd) {
+        TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
+        TUnk7F066A50Hit *pItems = m_aItems;
+        TINT iSortResult = TUnk7F066A50HitSort()(a_rcValue, pItems[iMiddle]);
+
+        if (iSortResult < 0) {
+            iSearchEnd = iMiddle - 1;
+        } else if (iSortResult > 0) {
+            iSearchStart = iMiddle + 1;
+        } else {
+            // Skips the equal items, so the new one goes after them.
+            for (++iMiddle; iMiddle <= iSearchEnd && TUnk7F066A50HitSort()(a_rcValue, pItems[iMiddle]) == 0; ++iMiddle)
+                ;
+            a_rbNotUnique = TTRUE;
+            return Iterator(this, iMiddle);
+        }
+    }
+
+    return Iterator(this, iSearchStart);
+}
+
+template <>
+void TUnk7F066A50HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove);
+
+template <>
+TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F066A50Hit &a_rItem,
+                                                                    TBOOL a_bUseMemMove);
+
+// The object that tells a collision query which collision objects to skip
+// (slot 7 returning 1) and which to accept without the flag test (slot 5).
+class TUnk7F062DA0Filter {
+public:
+    virtual ~TUnk7F062DA0Filter();
+    virtual void Unk2();
+    virtual void Unk3();
+    virtual TBOOL Unk4(void *a_pUnk);
+    virtual TBOOL Unk5(TUnk7F068444 *a_pObject);
+    virtual void Unk6();
+    virtual TBOOL Unk7(TUnk7F068444 *a_pObject);
+};
+
+class TUnk7F067DE0;
+TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
+                  TUnk7F062DA0Filter *a_pFilter) __asm__("Unk7F068318__12TUnk7F067DE0iiii");
+TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
+                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
+
+// The record fn_7F064734 reads: a box (centre at 0x10, extents at 0x20), the
+// query flags, the mask and the collision object to ignore.
+struct TUnk7F064734Query {
+    TUINT8 m_aUnk00[0x10];
+    TVector4 m_vUnk10;
+    TVector4 m_vUnk20;
+    TINT m_iUnk30;           // flags: 1 skips the entity search, 2 the list
+    TINT m_iUnk34;           // mask
+    TINT m_iUnk38;
+    TUnk7F068444 *m_pUnk3C;  // ignored
+    AEntityHashCallback *m_pUnk40;
+};
+
+// The cache of per-object results (Unk7F0629E0 finds or makes an entry).
+struct TUnk7F064734Entry {
+    TINT m_iUnk0;
+    TUnk7F064A34 m_oUnk4;
+};
+
+class TUnk7F064734Cache {
+public:
+    TUnk7F064734Entry *Unk7F0629E0(TUnk7F068444 *a_pObject) __asm__("Unk7F0629E0__12TUnk7F0628F4i");
+    void Unk7F062A68(TUnk7F064734Entry *a_pEntry) __asm__("Unk7F062A68__12TUnk7F0628F4P12TUnk7F062758");
+};
+
+void Unk7F069648(TUnk7F068444 *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, TUnk7F064734Entry *a_pEntry,
+                 TINT a_iUnk) __asm__("fn_7F069648");
+
+TBOOL Unk7F068684(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                  TFLOAT *a_pfDistance, TINT a_iUnk) __asm__("fn_7F068684");
+
+TBOOL Unk7F069604(TUnk7F068444 *a_pObject, TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk, TINT a_iUnk3,
+                  TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F069604");
+
+TBOOL Unk7F069444(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
+                  TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
+                  TUnk7F062DA0Filter *a_pFilter, TINT a_iType) __asm__("fn_7F069444");
+
+TBOOL Unk7F0686D8(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("fn_7F0686D8");
+
+// The hit list the ground tests build on the stack: a count followed by
+// 0x100 empty records (each built by the record's constructor).
+struct TUnk7F063950Hits {
+    TUnk7F063950Hits() : m_iCount(0) {}
+    TINT m_iCount;
+    TUnk7F0649Hit m_aHits[0x100];
+};
+
+// How fn_7F0650D0 sees the collision query object in lbl_80195910: the ray
+// it fills in, the result flags and the list of triangle hits.
+struct TUnk80195910Hit {
+    TINT m_iUnk0;       // the triangle
+    TFLOAT m_fUnk4;     // where along the ray
+    TINT m_aUnk8[2];
+};
+
+struct TUnk80195910Query {
+    TINT m_iUnk0;            // bit 2: something was hit
+    TUINT8 m_aUnk04[0x58];
+    void *m_pUnk5C;          // 0x5C
+    TUINT8 m_aUnk60[0x24];
+    TFLOAT m_fUnk84;         // 0x84: the longest distance
+    TINT m_iUnk88;
+    TINT m_iUnk8C;
+    TUINT8 m_aUnk90[4];
+    TUINT m_iUnk94;          // 0x94: bytes of hits
+    TUnk80195910Hit *m_pUnk98;
+};
+
+void Unk7F067DE0Bone(class TUnk7F067DE0 *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("Unk7F068230__12TUnk7F067DE0iP9TMatrix44");
+void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, TUnk7F251EE0 *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
+
+// The object the sphere, box and capsule tests ask about each triangle
+// (with the triangle's normal in world space; TTRUE skips it: slot 0 for
+// the box sweep, slot 1 for the sphere sweep, slot 2 for the sphere) and
+// tell which collision group they settled on (slot 5). Its first slot is
+// not a destructor.
+class TUnk7F065644Filter {
+public:
+    virtual TBOOL Unk0(TVector4 *a_pNormal);
+    virtual TBOOL Unk1(TVector4 *a_pNormal);
+    virtual TBOOL Unk2(TVector4 *a_pNormal);
+    virtual void Unk3();
+    virtual void Unk4();
+    virtual void Unk5(TModelCollisionData::CollGroup *a_pGroup);
+};
+
+// The normal of the triangle through three vertices.
+void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
+
+// The three axes, for the side of the box a sweep hit.
+extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
+extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+
+// A triangle of a collision mesh as the ray test sees it: three vertices
+// at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
+struct TUnk7F0672DCTriangle {
+    TINT m_iUnk0;
+    TUINT8 m_aUnk04[0xC];
+    TFLOAT m_aVertices[3][3];   // 0x10
+    TUINT8 m_aUnk34[0xC];
+    TVector4 m_vUnk40;          // the triangle's normal
+};
+
+// The array the triangles are kept in (count first, then the pointers).
+struct TUnk7F0672DCArray {
+    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
+    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
+};
+
+struct TUnk7F0672DCSet {
+    TINT m_iUnk0;
+    TUnk7F0672DCArray m_oArray; // 0x4
+};
+
+TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
+                  TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
+
+// The ray against a set of triangles: the nearest hit distance is stored.
+TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
+                  TUnk7F0672DCSet *a_pSet, TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F0672DC");
+
+// The box tests build the box in the 0x110 member of the query object: its
+// flags at 0x110, and the faces it found behind a pointer at 0x120.
+
+struct TUnk80195910Box {
+    TUINT8 m_aUnk00[0x110];
+    TINT m_iUnk110;
+    TUINT8 m_aUnk114[0xC];
+    TUnk80195910Faces *m_pUnk120;
+};
+
+struct TUnk80195910BoxData {
+    TVector3 m_vCentre;
+    TVector3 m_vExtents;
+};
+
+void Unk7F2468BC(void *a_pBox, void *a_pUnk, TUnk80195910BoxData *a_pData, TUnk7F251EE0 *a_pMesh) __asm__("fn_7F2468BC");
+
+TUnk7F0672DCTriangle *Unk7F0627AC(void *a_pPool, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
+
 TUnk80195910::TUnk80195910()
 {
     m_iUnkA0 = -1;
@@ -299,68 +645,6 @@ TUnk7F064C68::~TUnk7F064C68()
     Unk7F251F1C(&m_oUnk1C, 2);
 }
 
-void TUnk7F064C68::Unk7F0650C4()
-{
-    m_pUnk14 = TNULL;
-}
-
-// A fixed array of 0x20 collision mesh sections (vtable lbl_8004FC60).
-class TUnk7F067434 {
-public:
-    TUnk7F067434() __asm__("fn_7F067434");
-    virtual ~TUnk7F067434();
-    TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
-    TUnk7F064C68 **Unk7F067888(TINT a_iIndex);
-    void Unk7F067A7C();
-    void Unk7F067AB8(TUnk7F064C68 **a_ppItem);
-    TBOOL Unk7F0674F8(TModel *a_pSource);
-
-    TINT m_iCount;                  // 0x0
-    TUnk7F064C68 *m_apUnk04[0x20];  // 0x4
-    TModel *m_pUnk84;   // 0x84
-    TINT m_iUnk88;                  // 0x88
-    TINT m_iUnk8C;                  // 0x8C
-};
-
-TUnk7F067434::TUnk7F067434()
-{
-    m_iCount = 0;
-    m_pUnk84 = TNULL;
-    m_iUnk88 = 0;
-    m_iUnk8C = 0;
-}
-
-TUnk7F067434::~TUnk7F067434()
-{
-    TINT iCount = Unk7F00FCC8();
-    for (TINT i = 0; i < iCount; i++) {
-        TUnk7F064C68 *pItem = m_apUnk04[i];
-        if (pItem)
-            delete pItem;
-    }
-    Unk7F067A7C();
-}
-
-TUnk7F064C68 **TUnk7F067434::Unk7F067888(TINT a_iIndex)
-{
-    return &m_apUnk04[a_iIndex];
-}
-
-void TUnk7F067434::Unk7F067A7C()
-{
-    for (TINT i = 0; i < m_iCount; i++)
-        m_apUnk04[i] = TNULL;
-    m_iCount = 0;
-}
-
-void TUnk7F067434::Unk7F067AB8(TUnk7F064C68 **a_ppItem)
-{
-    m_apUnk04[m_iCount] = *a_ppItem;
-    m_iCount++;
-}
-
-extern TUnk80195910 *lbl_80195910 __asm__("lbl_80195910");
-
 void Unk7F064D1C()
 {
     lbl_80195910 = new TUnk80195910();
@@ -372,30 +656,6 @@ void Unk7F064D54()
         delete lbl_80195910;
     lbl_80195910 = TNULL;
 }
-
-TBOOL TUnk7F067434::Unk7F0674F8(TModel *a_pSource)
-{
-    m_pUnk84 = a_pSource;
-    TBOOL bResult = TTRUE;
-    TINT iCount = a_pSource->m_iNumCollisionMeshes;
-    for (TINT i = 0; i < iCount; i++) {
-        TUnk7F064C68 *pSection = new TUnk7F064C68();
-        TBOOL bLoaded = pSection->Unk7F064D8C(i, a_pSource);
-        bResult = (bResult != 0) & (bLoaded != 0);
-        Unk7F067AB8(&pSection);
-    }
-    if (iCount > 1) {
-        m_iUnk88 = iCount;
-        m_iUnk8C = 0;
-    } else {
-        m_iUnk88 = 1;
-        m_iUnk8C = 0;
-    }
-    return bResult;
-}
-
-// FLT_MAX (in .sdata2).
-extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
 
 TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
 {
@@ -465,315 +725,10 @@ TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
     return bBuilt;
 }
 
-// A reference count whose reader adds one (called by the section loops).
-struct TUnk7F064A34 {
-    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
-    TINT m_iUnk0;
-};
-
-
-// A logging stub: it does nothing, but a function with `...` still saves the
-// argument registers.
-void Unk7F064A40(const TCHAR *a_szFormat, ...) __asm__("fn_7F064A40");
-
-
-// A triangle the sphere test (fn_7F065644) touches: its collision group,
-// its plane's normal and its three vertices. 0x30 bytes and 16-aligned, so
-// the vector's items start at 0x10. Copied as a block.
-struct TUnk7F065644Hit {
-    TUnk7F065644Hit() {}
-    TINT m_iGroup;                                    // 0x0
-    TVector4 m_vNormal __attribute__((aligned(16)));  // 0x10
-    void *m_apVertices[3];                            // 0x20
-};
-
-// Sorts the triangles by how far their normal points along z (either way).
-struct TUnk7F065644HitSort {
-    TINT operator()(const TUnk7F065644Hit &a_rcHit1, const TUnk7F065644Hit &a_rcHit2) const
-    {
-        return TMath::Compare(TMath::Abs(a_rcHit1.m_vNormal.z) - TMath::Abs(a_rcHit2.m_vNormal.z));
-    }
-};
-
-typedef T2Vector<TUnk7F065644Hit, 100> TUnk7F065644HitVector;
-typedef T2SortedVector<TUnk7F065644Hit, TUnk7F065644HitVector, TUnk7F065644HitSort> TUnk7F065644Hits;
-
-template <>
-TINT TUnk7F065644HitVector::Size() const
+void TUnk7F064C68::Unk7F0650C4()
 {
-    return m_iNumElements;
+    m_pUnk14 = TNULL;
 }
-
-template <>
-TUnk7F065644HitVector::Iterator::Iterator(TUnk7F065644HitVector *a_pVector, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pVector(a_pVector)
-{
-}
-
-// Both the binary search and the scan of equal normals use the same
-// items pointer. At() in the scan folds the z offset into the pointer.
-template <>
-inline TUnk7F065644Hits::Iterator TUnk7F065644Hits::FindInsertionPoint(const TUnk7F065644Hit &a_rcValue, TBOOL &a_rbNotUnique)
-{
-    TINT iSearchStart = 0;
-    TINT iSearchEnd = TUnk7F065644HitVector::Size() - 1;
-    a_rbNotUnique = TFALSE;
-
-    while (iSearchStart <= iSearchEnd) {
-        TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
-        TUnk7F065644Hit *pItems = m_aItems;
-        TINT iSortResult = TUnk7F065644HitSort()(a_rcValue, pItems[iMiddle]);
-
-        if (iSortResult < 0) {
-            iSearchEnd = iMiddle - 1;
-        } else if (iSortResult > 0) {
-            iSearchStart = iMiddle + 1;
-        } else {
-            // Skips the equal items, so the new one goes after them.
-            for (++iMiddle; iMiddle <= iSearchEnd && TUnk7F065644HitSort()(a_rcValue, pItems[iMiddle]) == 0; ++iMiddle)
-                ;
-            a_rbNotUnique = TTRUE;
-            return Iterator(this, iMiddle);
-        }
-    }
-
-    return Iterator(this, iSearchStart);
-}
-
-// The iterators over the hit list the ray casts return (see
-// TUnk7F0649Iterator in TUnk801958E8.h).
-struct TUnk7F0649E0Iterator {
-    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
-    TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
-};
-
-
-struct TUnk7F0649F4Iterator {
-    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
-    TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
-};
-
-
-template <>
-void TUnk7F065644HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove)
-{
-    if (a_iGapAt < m_iNumElements) {
-        if (a_bUseMemMove) {
-            TUtil::MemMove(&m_aItems[a_iGapAt + a_iGapSize], &m_aItems[a_iGapAt], (m_iNumElements - a_iGapAt) * sizeof(TUnk7F065644Hit));
-        } else {
-            for (TINT i = m_iNumElements - 1; i >= a_iGapAt; i--)
-                m_aItems[i + a_iGapSize] = m_aItems[i];
-        }
-    }
-
-    m_iNumElements += a_iGapSize;
-}
-
-template <>
-TUnk7F065644HitVector::Iterator TUnk7F065644HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F065644Hit &a_rItem,
-                                                                    TBOOL a_bUseMemMove)
-{
-    InsertGap(a_itInsertBefore.Index(), 1, a_bUseMemMove);
-    m_aItems[a_itInsertBefore.Index()] = a_rItem;
-    return a_itInsertBefore;
-}
-
-// A triangle the swept sphere test (fn_7F066A50) touches: its collision
-// group, its plane, the start's distance from the plane and its three
-// vertices (0x30 bytes, 16-aligned; copied member by member).
-struct TUnk7F066A50Hit {
-    TUnk7F066A50Hit() {}
-    TUnk7F066A50Hit &operator=(const TUnk7F066A50Hit &a_rOther)
-    {
-        m_iGroup = a_rOther.m_iGroup;
-        m_oPlane = a_rOther.m_oPlane;
-        m_fDistance = a_rOther.m_fDistance;
-        for (TINT i = 0; i < 3; i++)
-            m_apVertices[i] = a_rOther.m_apVertices[i];
-        return *this;
-    }
-    TINT m_iGroup;                                   // 0x0
-    TPlane m_oPlane __attribute__((aligned(16)));  // 0x10: the normal, then the distance
-    TFLOAT m_fDistance;                              // 0x20
-    void *m_apVertices[3];                           // 0x24
-};
-
-// Sorts the triangles by the start's distance from their plane.
-struct TUnk7F066A50HitSort {
-    TINT operator()(const TUnk7F066A50Hit &a_rcHit1, const TUnk7F066A50Hit &a_rcHit2) const
-    {
-        return TMath::Compare(a_rcHit1.m_fDistance - a_rcHit2.m_fDistance);
-    }
-};
-
-typedef T2Vector<TUnk7F066A50Hit, 100> TUnk7F066A50HitVector;
-typedef T2SortedVector<TUnk7F066A50Hit, TUnk7F066A50HitVector, TUnk7F066A50HitSort> TUnk7F066A50Hits;
-
-template <>
-TINT TUnk7F066A50HitVector::Size() const
-{
-    return m_iNumElements;
-}
-
-template <>
-TUnk7F066A50HitVector::Iterator::Iterator(TUnk7F066A50HitVector *a_pVector, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pVector(a_pVector)
-{
-}
-
-template <>
-inline TUnk7F066A50Hits::Iterator TUnk7F066A50Hits::FindInsertionPoint(const TUnk7F066A50Hit &a_rcValue, TBOOL &a_rbNotUnique)
-{
-    TINT iSearchStart = 0;
-    TINT iSearchEnd = TUnk7F066A50HitVector::Size() - 1;
-    a_rbNotUnique = TFALSE;
-
-    while (iSearchStart <= iSearchEnd) {
-        TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
-        TUnk7F066A50Hit *pItems = m_aItems;
-        TINT iSortResult = TUnk7F066A50HitSort()(a_rcValue, pItems[iMiddle]);
-
-        if (iSortResult < 0) {
-            iSearchEnd = iMiddle - 1;
-        } else if (iSortResult > 0) {
-            iSearchStart = iMiddle + 1;
-        } else {
-            // Skips the equal items, so the new one goes after them.
-            for (++iMiddle; iMiddle <= iSearchEnd && TUnk7F066A50HitSort()(a_rcValue, pItems[iMiddle]) == 0; ++iMiddle)
-                ;
-            a_rbNotUnique = TTRUE;
-            return Iterator(this, iMiddle);
-        }
-    }
-
-    return Iterator(this, iSearchStart);
-}
-
-template <>
-void TUnk7F066A50HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove)
-{
-    if (a_iGapAt < m_iNumElements) {
-        if (a_bUseMemMove) {
-            TUtil::MemMove(&m_aItems[a_iGapAt + a_iGapSize], &m_aItems[a_iGapAt], (m_iNumElements - a_iGapAt) * sizeof(TUnk7F066A50Hit));
-        } else {
-            for (TINT i = m_iNumElements - 1; i >= a_iGapAt; i--)
-                m_aItems[i + a_iGapSize] = m_aItems[i];
-        }
-    }
-
-    m_iNumElements += a_iGapSize;
-}
-
-template <>
-TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F066A50Hit &a_rItem,
-                                                                    TBOOL a_bUseMemMove)
-{
-    InsertGap(a_itInsertBefore.Index(), 1, a_bUseMemMove);
-    m_aItems[a_itInsertBefore.Index()] = a_rItem;
-    return a_itInsertBefore;
-}
-
-// The object that tells a collision query which collision objects to skip
-// (slot 7 returning 1) and which to accept without the flag test (slot 5).
-class TUnk7F062DA0Filter {
-public:
-    virtual ~TUnk7F062DA0Filter();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual TBOOL Unk4(void *a_pUnk);
-    virtual TBOOL Unk5(TUnk7F068444 *a_pObject);
-    virtual void Unk6();
-    virtual TBOOL Unk7(TUnk7F068444 *a_pObject);
-};
-
-class TUnk7F067DE0;
-TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
-                  TUnk7F062DA0Filter *a_pFilter) __asm__("Unk7F068318__12TUnk7F067DE0iiii");
-TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
-                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
-
-
-// The record fn_7F064734 reads: a box (centre at 0x10, extents at 0x20), the
-// query flags, the mask and the collision object to ignore.
-struct TUnk7F064734Query {
-    TUINT8 m_aUnk00[0x10];
-    TVector4 m_vUnk10;
-    TVector4 m_vUnk20;
-    TINT m_iUnk30;           // flags: 1 skips the entity search, 2 the list
-    TINT m_iUnk34;           // mask
-    TINT m_iUnk38;
-    TUnk7F068444 *m_pUnk3C;  // ignored
-    AEntityHashCallback *m_pUnk40;
-};
-
-// The cache of per-object results (Unk7F0629E0 finds or makes an entry).
-struct TUnk7F064734Entry {
-    TINT m_iUnk0;
-    TUnk7F064A34 m_oUnk4;
-};
-
-class TUnk7F064734Cache {
-public:
-    TUnk7F064734Entry *Unk7F0629E0(TUnk7F068444 *a_pObject) __asm__("Unk7F0629E0__12TUnk7F0628F4i");
-    void Unk7F062A68(TUnk7F064734Entry *a_pEntry) __asm__("Unk7F062A68__12TUnk7F0628F4P12TUnk7F062758");
-};
-
-void Unk7F069648(TUnk7F068444 *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, TUnk7F064734Entry *a_pEntry,
-                 TINT a_iUnk) __asm__("fn_7F069648");
-
-
-
-TBOOL Unk7F068684(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
-                  TFLOAT *a_pfDistance, TINT a_iUnk) __asm__("fn_7F068684");
-
-
-TBOOL Unk7F069604(TUnk7F068444 *a_pObject, TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk, TINT a_iUnk3,
-                  TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F069604");
-
-
-TBOOL Unk7F069444(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
-                  TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
-                  TUnk7F062DA0Filter *a_pFilter, TINT a_iType) __asm__("fn_7F069444");
-
-
-TBOOL Unk7F0686D8(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
-                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("fn_7F0686D8");
-
-
-// The hit list the ground tests build on the stack: a count followed by
-// 0x100 empty records (each built by the record's constructor).
-struct TUnk7F063950Hits {
-    TUnk7F063950Hits() : m_iCount(0) {}
-    TINT m_iCount;
-    TUnk7F0649Hit m_aHits[0x100];
-};
-
-
-// How fn_7F0650D0 sees the collision query object in lbl_80195910: the ray
-// it fills in, the result flags and the list of triangle hits.
-struct TUnk80195910Hit {
-    TINT m_iUnk0;       // the triangle
-    TFLOAT m_fUnk4;     // where along the ray
-    TINT m_aUnk8[2];
-};
-
-struct TUnk80195910Query {
-    TINT m_iUnk0;            // bit 2: something was hit
-    TUINT8 m_aUnk04[0x58];
-    void *m_pUnk5C;          // 0x5C
-    TUINT8 m_aUnk60[0x24];
-    TFLOAT m_fUnk84;         // 0x84: the longest distance
-    TINT m_iUnk88;
-    TINT m_iUnk8C;
-    TUINT8 m_aUnk90[4];
-    TUINT m_iUnk94;          // 0x94: bytes of hits
-    TUnk80195910Hit *m_pUnk98;
-};
-
-void Unk7F067DE0Bone(class TUnk7F067DE0 *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("Unk7F068230__12TUnk7F067DE0iP9TMatrix44");
-void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, TUnk7F251EE0 *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
 TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection,
                                 TFLOAT *a_pfDistance, TUnk7F063540Hits *a_pHits, TINT a_iMask)
@@ -932,21 +887,6 @@ TBOOL TUnk7F064C68::Unk7F065414(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
     return bFound;
 }
 
-// The object the sphere, box and capsule tests ask about each triangle
-// (with the triangle's normal in world space; TTRUE skips it: slot 0 for
-// the box sweep, slot 1 for the sphere sweep, slot 2 for the sphere) and
-// tell which collision group they settled on (slot 5). Its first slot is
-// not a destructor.
-class TUnk7F065644Filter {
-public:
-    virtual TBOOL Unk0(TVector4 *a_pNormal);
-    virtual TBOOL Unk1(TVector4 *a_pNormal);
-    virtual TBOOL Unk2(TVector4 *a_pNormal);
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5(TModelCollisionData::CollGroup *a_pGroup);
-};
-
 TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLOAT *a_pfDepth, TVector4 *a_pNormal,
                                 TINT a_iMask, TUnk7F065644Filter *a_pFilter)
 {
@@ -1045,12 +985,117 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
     return iHits > 0;
 }
 
-// The normal of the triangle through three vertices.
-void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
+void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pPool,
+                               TINT a_iMask)
+{
+    TVector4 vCentre;
+    TVector4 vExtents;
+    TMatrix44 oMatrix;
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
+    TMatrix44 oInverse = oMatrix;
+    oInverse.InvertOrthogonal();
+    TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
+    TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
+    vExtents.Abs4();
+    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    ((TUnk80195910Box *)lbl_80195910)->m_iUnk110 &= ~3;
+    TUnk80195910BoxData oData;
+    oData.m_vCentre = vCentre.AsVector3();
+    oData.m_vExtents = vExtents.AsVector3();
+    TUnk7F251EE0 *pMesh = Unk7F067414();
+    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
+    TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
+    if (!pBox->GetContactStatus())
+        return;
+    TINT iCount = pBox->GetNbTouchedPrimitives();
+    const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+    // DEADLOCAL: 32 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused1;
+    TVector4 vUnused2;
+    TVector4 vNormal;
+    for (TINT i = 0; i < iCount; i++) {
+        TINT iFace = pFaces[i];
+        TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
+        TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
+        TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+        if (pGroup->uiUnk3 & a_iMask) {
+            TUnk7F0672DCTriangle *pTriangle = Unk7F0627AC(a_pPool, 0);
+            if (!pTriangle)
+                break;
+            void *apVertices[3];
+            pCollision->Unk7F2A4F5C(iFace, apVertices);
+            Unk7F291824(&vNormal, apVertices);
+            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[0], oMatrix, *(TVector3 *)apVertices[0]);
+            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[1], oMatrix, *(TVector3 *)apVertices[1]);
+            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[2], oMatrix, *(TVector3 *)apVertices[2]);
+            TMatrix44::TransformVector(pTriangle->m_vUnk40, oMatrix, vNormal);
+            pTriangle->m_vUnk40.Normalise();
+        }
+    }
+}
 
-// The three axes, for the side of the box a sweep hit.
-extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
-extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask,
+                                void *a_pFilter)
+{
+    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pFilter;
+    TVector4 vCentre;
+    TVector4 vExtents;
+    TMatrix44 oMatrix;
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
+    TMatrix44 oInverse = oMatrix;
+    oInverse.InvertOrthogonal();
+    TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
+    TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
+    vExtents.Abs4();
+    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
+    TUnk80195910BoxData oData;
+    oData.m_vCentre = vCentre.AsVector3();
+    oData.m_vExtents = vExtents.AsVector3();
+    TUnk7F251EE0 *pMesh = Unk7F067414();
+    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
+    TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
+    if (pBox->GetContactStatus()) {
+        TINT iHits = 0;
+        TINT iCount = pBox->GetNbTouchedPrimitives();
+        const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+        TVector4 vWorld;
+        // DEADLOCAL: 16 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused;
+        TVector4 vNormal;
+        // pFaces[i], not *pFaces++: the loop pass then makes the pointer
+        // after the loop's entry test, as the original does.
+        for (TINT i = 0; i < iCount; i++) {
+            void *apVertices[3];
+            TINT iFace = pFaces[i];
+            pCollision->Unk7F2A4F5C(iFace, apVertices);
+            Unk7F291824(&vNormal, apVertices);
+            if (pFilter) {
+                TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
+                vWorld.Normalise();
+                if (pFilter->Unk4(&vWorld))
+                    continue;
+            }
+            TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
+            TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
+            TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+            if (pGroup->uiUnk3 & a_iMask)
+                iHits++;
+        }
+        return iHits > 0;
+    }
+    return TFALSE;
+}
 
 // Functions the original linker dropped left -1.0f and 0.0f here.
 static TSTRIPPED TFLOAT Unk7F064A8C_StrippedConstants(TFLOAT a_fValue)
@@ -1330,34 +1375,6 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
     return bHit;
 }
 
-// A triangle of a collision mesh as the ray test sees it: three vertices
-// at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
-struct TUnk7F0672DCTriangle {
-    TINT m_iUnk0;
-    TUINT8 m_aUnk04[0xC];
-    TFLOAT m_aVertices[3][3];   // 0x10
-    TUINT8 m_aUnk34[0xC];
-    TVector4 m_vUnk40;          // the triangle's normal
-};
-
-// The array the triangles are kept in (count first, then the pointers).
-struct TUnk7F0672DCArray {
-    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
-    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
-};
-
-struct TUnk7F0672DCSet {
-    TINT m_iUnk0;
-    TUnk7F0672DCArray m_oArray; // 0x4
-};
-
-TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
-                  TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
-
-// The ray against a set of triangles: the nearest hit distance is stored.
-TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  TUnk7F0672DCSet *a_pSet, TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F0672DC");
-
 TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
                   TUnk7F0672DCSet *a_pSet, TUnk7F062DA0Filter *a_pFilter)
 {
@@ -1399,6 +1416,46 @@ static TSTRIPPED TFLOAT Unk7F064A8C_StrippedMinusOne()
     return -1.0f;
 }
 
+TUnk7F067434::TUnk7F067434()
+{
+    m_iCount = 0;
+    m_pUnk84 = TNULL;
+    m_iUnk88 = 0;
+    m_iUnk8C = 0;
+}
+
+TUnk7F067434::~TUnk7F067434()
+{
+    TINT iCount = Unk7F00FCC8();
+    for (TINT i = 0; i < iCount; i++) {
+        TUnk7F064C68 *pItem = m_apUnk04[i];
+        if (pItem)
+            delete pItem;
+    }
+    Unk7F067A7C();
+}
+
+TBOOL TUnk7F067434::Unk7F0674F8(TModel *a_pSource)
+{
+    m_pUnk84 = a_pSource;
+    TBOOL bResult = TTRUE;
+    TINT iCount = a_pSource->m_iNumCollisionMeshes;
+    for (TINT i = 0; i < iCount; i++) {
+        TUnk7F064C68 *pSection = new TUnk7F064C68();
+        TBOOL bLoaded = pSection->Unk7F064D8C(i, a_pSource);
+        bResult = (bResult != 0) & (bLoaded != 0);
+        Unk7F067AB8(&pSection);
+    }
+    if (iCount > 1) {
+        m_iUnk88 = iCount;
+        m_iUnk8C = 0;
+    } else {
+        m_iUnk88 = 1;
+        m_iUnk8C = 0;
+    }
+    return bResult;
+}
+
 TUnk7F063540HitsIterator TUnk7F063540Hits::GetIterator(TINT i)
 {
     return TUnk7F063540HitsIterator(i, this);
@@ -1414,133 +1471,92 @@ TUnk7F063540HitsIterator TUnk7F063540Hits::Unk7F0675DC(const TUnk7F063540HitsIte
     return TUnk7F063540HitsIterator(a_rIterator.m_iIndex, this);
 }
 
-// The box tests build the box in the 0x110 member of the query object: its
-// flags at 0x110, and the faces it found behind a pointer at 0x120.
-
-struct TUnk80195910Box {
-    TUINT8 m_aUnk00[0x110];
-    TINT m_iUnk110;
-    TUINT8 m_aUnk114[0xC];
-    TUnk80195910Faces *m_pUnk120;
-};
-
-struct TUnk80195910BoxData {
-    TVector3 m_vCentre;
-    TVector3 m_vExtents;
-};
-
-void Unk7F2468BC(void *a_pBox, void *a_pUnk, TUnk80195910BoxData *a_pData, TUnk7F251EE0 *a_pMesh) __asm__("fn_7F2468BC");
-
-TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask,
-                                void *a_pFilter)
+template <>
+TINT TUnk7F065644HitVector::Size() const
 {
-    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pFilter;
-    TVector4 vCentre;
-    TVector4 vExtents;
-    TMatrix44 oMatrix;
-    {
-        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
-    }
-    TMatrix44 oInverse = oMatrix;
-    oInverse.InvertOrthogonal();
-    TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
-    TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
-    vExtents.Abs4();
-    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
-    TUnk80195910BoxData oData;
-    oData.m_vCentre = vCentre.AsVector3();
-    oData.m_vExtents = vExtents.AsVector3();
-    TUnk7F251EE0 *pMesh = Unk7F067414();
-    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
-    TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
-    if (pBox->GetContactStatus()) {
-        TINT iHits = 0;
-        TINT iCount = pBox->GetNbTouchedPrimitives();
-        const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
-        TVector4 vWorld;
-        // DEADLOCAL: 16 bytes of the original's frame that no instruction
-        // touches; the function matches only with an unused local here. Its
-        // type and name are guesses.
-        TVector4 vUnused;
-        TVector4 vNormal;
-        // pFaces[i], not *pFaces++: the loop pass then makes the pointer
-        // after the loop's entry test, as the original does.
-        for (TINT i = 0; i < iCount; i++) {
-            void *apVertices[3];
-            TINT iFace = pFaces[i];
-            pCollision->Unk7F2A4F5C(iFace, apVertices);
-            Unk7F291824(&vNormal, apVertices);
-            if (pFilter) {
-                TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
-                vWorld.Normalise();
-                if (pFilter->Unk4(&vWorld))
-                    continue;
-            }
-            TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
-            TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
-            TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
-            if (pGroup->uiUnk3 & a_iMask)
-                iHits++;
-        }
-        return iHits > 0;
-    }
-    return TFALSE;
+    return m_iNumElements;
 }
 
-TUnk7F0672DCTriangle *Unk7F0627AC(void *a_pPool, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
-
-void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pPool,
-                               TINT a_iMask)
+template <>
+TUnk7F065644HitVector::Iterator::Iterator(TUnk7F065644HitVector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
 {
-    TVector4 vCentre;
-    TVector4 vExtents;
-    TMatrix44 oMatrix;
-    {
-        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
-    }
-    TMatrix44 oInverse = oMatrix;
-    oInverse.InvertOrthogonal();
-    TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
-    TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
-    vExtents.Abs4();
-    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    ((TUnk80195910Box *)lbl_80195910)->m_iUnk110 &= ~3;
-    TUnk80195910BoxData oData;
-    oData.m_vCentre = vCentre.AsVector3();
-    oData.m_vExtents = vExtents.AsVector3();
-    TUnk7F251EE0 *pMesh = Unk7F067414();
-    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
-    TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
-    if (!pBox->GetContactStatus())
-        return;
-    TINT iCount = pBox->GetNbTouchedPrimitives();
-    const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
-    // DEADLOCAL: 32 bytes of the original's frame that no instruction
-    // touches; the function matches only with an unused local here. Its type
-    // and name are guesses.
-    TVector4 vUnused1;
-    TVector4 vUnused2;
-    TVector4 vNormal;
-    for (TINT i = 0; i < iCount; i++) {
-        TINT iFace = pFaces[i];
-        TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
-        TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
-        TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
-        if (pGroup->uiUnk3 & a_iMask) {
-            TUnk7F0672DCTriangle *pTriangle = Unk7F0627AC(a_pPool, 0);
-            if (!pTriangle)
-                break;
-            void *apVertices[3];
-            pCollision->Unk7F2A4F5C(iFace, apVertices);
-            Unk7F291824(&vNormal, apVertices);
-            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[0], oMatrix, *(TVector3 *)apVertices[0]);
-            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[1], oMatrix, *(TVector3 *)apVertices[1]);
-            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[2], oMatrix, *(TVector3 *)apVertices[2]);
-            TMatrix44::TransformVector(pTriangle->m_vUnk40, oMatrix, vNormal);
-            pTriangle->m_vUnk40.Normalise();
+}
+
+template <>
+void TUnk7F065644HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove)
+{
+    if (a_iGapAt < m_iNumElements) {
+        if (a_bUseMemMove) {
+            TUtil::MemMove(&m_aItems[a_iGapAt + a_iGapSize], &m_aItems[a_iGapAt], (m_iNumElements - a_iGapAt) * sizeof(TUnk7F065644Hit));
+        } else {
+            for (TINT i = m_iNumElements - 1; i >= a_iGapAt; i--)
+                m_aItems[i + a_iGapSize] = m_aItems[i];
         }
     }
+
+    m_iNumElements += a_iGapSize;
+}
+
+template <>
+TUnk7F065644HitVector::Iterator TUnk7F065644HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F065644Hit &a_rItem,
+                                                                    TBOOL a_bUseMemMove)
+{
+    InsertGap(a_itInsertBefore.Index(), 1, a_bUseMemMove);
+    m_aItems[a_itInsertBefore.Index()] = a_rItem;
+    return a_itInsertBefore;
+}
+
+TUnk7F064C68 **TUnk7F067434::Unk7F067888(TINT a_iIndex)
+{
+    return &m_apUnk04[a_iIndex];
+}
+
+template <>
+TINT TUnk7F066A50HitVector::Size() const
+{
+    return m_iNumElements;
+}
+
+template <>
+TUnk7F066A50HitVector::Iterator::Iterator(TUnk7F066A50HitVector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
+{
+}
+
+template <>
+void TUnk7F066A50HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove)
+{
+    if (a_iGapAt < m_iNumElements) {
+        if (a_bUseMemMove) {
+            TUtil::MemMove(&m_aItems[a_iGapAt + a_iGapSize], &m_aItems[a_iGapAt], (m_iNumElements - a_iGapAt) * sizeof(TUnk7F066A50Hit));
+        } else {
+            for (TINT i = m_iNumElements - 1; i >= a_iGapAt; i--)
+                m_aItems[i + a_iGapSize] = m_aItems[i];
+        }
+    }
+
+    m_iNumElements += a_iGapSize;
+}
+
+template <>
+TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F066A50Hit &a_rItem,
+                                                                    TBOOL a_bUseMemMove)
+{
+    InsertGap(a_itInsertBefore.Index(), 1, a_bUseMemMove);
+    m_aItems[a_itInsertBefore.Index()] = a_rItem;
+    return a_itInsertBefore;
+}
+
+void TUnk7F067434::Unk7F067A7C()
+{
+    for (TINT i = 0; i < m_iCount; i++)
+        m_apUnk04[i] = TNULL;
+    m_iCount = 0;
+}
+
+void TUnk7F067434::Unk7F067AB8(TUnk7F064C68 **a_ppItem)
+{
+    m_apUnk04[m_iCount] = *a_ppItem;
+    m_iCount++;
 }
