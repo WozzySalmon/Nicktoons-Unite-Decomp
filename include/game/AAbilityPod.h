@@ -16,35 +16,9 @@ class TPooledString8;
 class TPString8Static;
 class TUnk7F069E78;
 
-// A hint shown when a player gets an ability: the ability id and its
-// localised text. The pod keeps them sorted by id. The copy constructor
-// keeps the constructor's temporaries in one shared stack slot, and the
-// member-wise assignment copies the two words one at a time (as the
-// original's insert loops do).
-struct AAbilityPodHint {
-    AAbilityPodHint() {}
-    AAbilityPodHint(TINT a_iAbility) : m_iAbility(a_iAbility) {}
-    AAbilityPodHint(TINT a_iAbility, TWCHAR *a_wszText) : m_iAbility(a_iAbility), m_wszText(a_wszText) {}
-    AAbilityPodHint(const AAbilityPodHint &a_rcOther) : m_iAbility(a_rcOther.m_iAbility), m_wszText(a_rcOther.m_wszText) {}
-    AAbilityPodHint &operator=(const AAbilityPodHint &a_rcOther)
-    {
-        m_iAbility = a_rcOther.m_iAbility;
-        m_wszText = a_rcOther.m_wszText;
-        return *this;
-    }
-    ~AAbilityPodHint() {}
-
-    TINT m_iAbility;   // 0x0
-    TWCHAR *m_wszText; // 0x4
-};
-
-// Orders the hints by their ability ids.
-struct AAbilityPodHintSort {
-    TINT operator()(const AAbilityPodHint &a_rcA, const AAbilityPodHint &a_rcB) const
-    {
-        return a_rcA.m_iAbility - a_rcB.m_iAbility;
-    }
-};
+// The hints shown when a player gets an ability: the ability id and its
+// localised text, sorted by id.
+typedef TKeyedArray<TINT, TWCHAR *> AAbilityPodHints;
 
 class TUnk7F023748;
 
@@ -80,7 +54,7 @@ public:
     // constant written straight into the hint is loaded after the call).
     void AddHint(TINT a_iAbility, TINT a_iString)
     {
-        m_oHints.Push(AAbilityPodHint(a_iAbility, T2Locale::ms_pSingleton->GetString(a_iString)));
+        m_oHints.Add(a_iAbility, T2Locale::ms_pSingleton->GetString(a_iString));
     }
 
     void Unk7F11EE58();
@@ -97,7 +71,7 @@ public:
 
     TINT m_iUnk170;                  // 0x170: the pickup's state (0, 1 or 2)
     TINT m_iUnk174;                  // 0x174: the ability id from "Ability"
-    TSortedArray<AAbilityPodHint, AAbilityPodHintSort> m_oHints; // 0x178
+    AAbilityPodHints m_oHints;       // 0x178
     TINT m_iUnk188;                  // 0x188: the pickup's activation state
     TFLOAT m_fUnk18C;                // 0x18C
     TINT m_iUnk190;                  // 0x190: the ability group

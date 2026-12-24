@@ -131,108 +131,64 @@ TUnk80195DE0::~TUnk80195DE0()
     }
 }
 
-// Fills the table of the power-up icons' texture section names. One item
-// variable set member by member before each push (its stores go straight
-// to the stack slot; a constructed temporary stores through its address).
+// Fills the table of the power-up icons' texture section names.
 void TUnk80195DE0::Unk7F205DE8()
 {
-    TUnk80195DE0Icon oIcon;
-    oIcon.m_iKey = 0;
-    oIcon.m_szName = "GhostPunch";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 1;
-    oIcon.m_szName = "OverShadow";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 2;
-    oIcon.m_szName = "GhostThingy";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 3;
-    oIcon.m_szName = "GhostWail";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 4;
-    oIcon.m_szName = "BubbleBomb";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 5;
-    oIcon.m_szName = "Soak";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 6;
-    oIcon.m_szName = "DoodleBob";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 7;
-    oIcon.m_szName = "KarateIcon";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 8;
-    oIcon.m_szName = "VortexBlower";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 9;
-    oIcon.m_szName = "ShrinkAScope";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 10;
-    oIcon.m_szName = "FlareGun";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 11;
-    oIcon.m_szName = "Helmet";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 12;
-    oIcon.m_szName = "PocketPoofer";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 13;
-    oIcon.m_szName = "Remedy";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 14;
-    oIcon.m_szName = "CleftBoyWonder";
-    m_oUnk04.Push(oIcon);
-    oIcon.m_iKey = 15;
-    oIcon.m_szName = "FreezeRay";
-    m_oUnk04.Push(oIcon);
+    m_oUnk04.Add(0, "GhostPunch");
+    m_oUnk04.Add(1, "OverShadow");
+    m_oUnk04.Add(2, "GhostThingy");
+    m_oUnk04.Add(3, "GhostWail");
+    m_oUnk04.Add(4, "BubbleBomb");
+    m_oUnk04.Add(5, "Soak");
+    m_oUnk04.Add(6, "DoodleBob");
+    m_oUnk04.Add(7, "KarateIcon");
+    m_oUnk04.Add(8, "VortexBlower");
+    m_oUnk04.Add(9, "ShrinkAScope");
+    m_oUnk04.Add(10, "FlareGun");
+    m_oUnk04.Add(11, "Helmet");
+    m_oUnk04.Add(12, "PocketPoofer");
+    m_oUnk04.Add(13, "Remedy");
+    m_oUnk04.Add(14, "CleftBoyWonder");
+    m_oUnk04.Add(15, "FreezeRay");
 }
 
 // Fills the table of the characters' names and their "bad" variants (here
 // the names are set before the key, as the original stores them).
 void TUnk80195DE0::Unk7F208C7C()
 {
-    TUnk80195DE0Icon2 oItem;
-    oItem.m_oNames = TUnk80195DE0Names("Jimmy", "JimmyBad");
-    oItem.m_iKey = 0;
-    m_oUnk14.Push(oItem);
-    oItem.m_oNames = TUnk80195DE0Names("Timmy", "TimmyBad");
-    oItem.m_iKey = 1;
-    m_oUnk14.Push(oItem);
-    oItem.m_oNames = TUnk80195DE0Names("Danny", "DannyBad");
-    oItem.m_iKey = 3;
-    m_oUnk14.Push(oItem);
-    oItem.m_oNames = TUnk80195DE0Names("Bob", "BobBad");
-    oItem.m_iKey = 2;
-    m_oUnk14.Push(oItem);
+    m_oUnk14.Add(0, TUnk80195DE0Names("Jimmy", "JimmyBad"));
+    m_oUnk14.Add(1, TUnk80195DE0Names("Timmy", "TimmyBad"));
+    m_oUnk14.Add(3, TUnk80195DE0Names("Danny", "DannyBad"));
+    m_oUnk14.Add(2, TUnk80195DE0Names("Bob", "BobBad"));
 }
 
 TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
 {
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.FindKey(a_iKey);
+    TUnk80195DE0Icons::Iterator itEnd = m_oUnk04.End();
+    TUnk80195DE0Icons::Iterator it = m_oUnk04.FindKey(a_iKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
-        pSection = T2GUITextureSectionManager::GetTextureSection(it->m_szName);
+        pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value);
     return pSection;
 }
 
 TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
 {
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.FindKey(a_iKey);
+    TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
+    TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
-        pSection = T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName);
+        pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value.m_szName);
     return pSection;
 }
 
 TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
 {
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.FindKey(a_iKey);
+    TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
+    TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
-        pSection = T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName2);
+        pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value.m_szName2);
     return pSection;
 }
 

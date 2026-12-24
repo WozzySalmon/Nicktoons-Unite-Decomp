@@ -316,8 +316,8 @@ void AAbilityPod::Unk7F11FFF4()
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
 
-    TSortedArray<AAbilityPodHint, AAbilityPodHintSort>::Iterator it = m_oHints.Find(AAbilityPodHint(m_iUnk174));
-    pUnk5C->Unk7F1CE6C4(pText, it->m_wszText);
+    AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iUnk174);
+    pUnk5C->Unk7F1CE6C4(pText, it->m_Value);
 }
 
 void AAbilityPod::Unk7F0828CC(TUnk7F069E78 *a_pProperties)

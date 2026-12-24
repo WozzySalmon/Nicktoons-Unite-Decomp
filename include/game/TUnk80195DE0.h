@@ -9,75 +9,6 @@
 
 class TUnk7F2AECAC;
 
-// Orders the HUD's icon table items by their keys.
-template <class T>
-struct TUnk80195DE0Sort {
-    TINT operator()(const T &a_rcA, const T &a_rcB) const { return a_rcA.m_iKey - a_rcB.m_iKey; }
-};
-
-// A TSortedArray of items with an m_iKey; Find gives the first item with
-// the key (binary search, then back over the equal ones), or End().
-template <class T>
-class TUnk80195DE0Table : public TSortedArray<T, TUnk80195DE0Sort<T> > {
-public:
-    typedef typename TArray<T>::Iterator Iterator;
-
-    TUnk80195DE0Table(TINT a_iGrowSize, TINT a_iSize) : TSortedArray<T, TUnk80195DE0Sort<T> >(a_iGrowSize, a_iSize) {}
-
-    // The first item with the key, or End(). The key item is a local of
-    // this inline: its stack slot then comes after the caller's iterators,
-    // and TSortedArray::Find reads it through its address in a register.
-    Iterator FindKey(TINT a_iKey)
-    {
-        T oKey;
-        oKey.m_iKey = a_iKey;
-        return this->Find(oKey);
-    }
-
-    // TSortedArray::Insert with the position passed by value (OpenBarnyard's
-    // T2Vector::InsertBefore): the index is then read from its stack slot
-    // (`lwz r9,0x10(r1)`), not through a register holding the slot's
-    // address. The GUI property sets need TSortedArray's own reference
-    // form, so this table has its own copy.
-    void InsertAt(Iterator a_itInsertBefore, const T &a_rcItem)
-    {
-        this->InsertGap(a_itInsertBefore.Index(), 1);
-        (*this)[a_itInsertBefore.Index()] = a_rcItem;
-    }
-
-    // Adds an item after the ones with the same key.
-    void Push(const T &a_rcValue)
-    {
-        TBOOL bNotUnique = TFALSE;
-        InsertAt(this->FindInsertionPoint(a_rcValue, bNotUnique), a_rcValue);
-    }
-};
-
-// The HUD's icon tables' items: a key and texture section names. Their
-// empty constructor and destructor are needed: the destructor gives new[]
-// its count word and delete[] its (empty) loop over the items, and the
-// constructor makes the table constructor's new[] keep a branch that splits
-// the HUD manager's constructor into blocks. Like AAbilityPodHint, they
-// declare a copy constructor (the item variable then lives in one stack
-// slot that every insert reuses, not a register pair) and a member-wise
-// operator= (the insert copies the item one word at a time).
-struct TUnk80195DE0Icon {
-    TUnk80195DE0Icon() {}
-    TUnk80195DE0Icon(TINT a_iKey) : m_iKey(a_iKey) {}
-    TUnk80195DE0Icon(TINT a_iKey, const TCHAR *a_szName) : m_iKey(a_iKey), m_szName(a_szName) {}
-    TUnk80195DE0Icon(const TUnk80195DE0Icon &a_rOther) : m_iKey(a_rOther.m_iKey), m_szName(a_rOther.m_szName) {}
-    TUnk80195DE0Icon &operator=(const TUnk80195DE0Icon &a_rOther)
-    {
-        m_iKey = a_rOther.m_iKey;
-        m_szName = a_rOther.m_szName;
-        return *this;
-    }
-    ~TUnk80195DE0Icon() {}
-
-    TINT m_iKey;          // 0x0
-    const TCHAR *m_szName; // 0x4
-};
-
 // A character's two texture section names (the second is its "bad" look).
 struct TUnk80195DE0Names {
     TUnk80195DE0Names() {}
@@ -87,21 +18,9 @@ struct TUnk80195DE0Names {
     const TCHAR *m_szName2; // 0x4
 };
 
-struct TUnk80195DE0Icon2 {
-    TUnk80195DE0Icon2() {}
-    TUnk80195DE0Icon2(TINT a_iKey, const TUnk80195DE0Names &a_rNames) : m_iKey(a_iKey), m_oNames(a_rNames) {}
-    TUnk80195DE0Icon2(const TUnk80195DE0Icon2 &a_rOther) : m_iKey(a_rOther.m_iKey), m_oNames(a_rOther.m_oNames) {}
-    TUnk80195DE0Icon2 &operator=(const TUnk80195DE0Icon2 &a_rOther)
-    {
-        m_iKey = a_rOther.m_iKey;
-        m_oNames = a_rOther.m_oNames;
-        return *this;
-    }
-    ~TUnk80195DE0Icon2() {}
-
-    TINT m_iKey;                 // 0x0
-    TUnk80195DE0Names m_oNames;  // 0x4
-};
+// The HUD's icon tables: texture section names by key.
+typedef TKeyedArray<TINT, const TCHAR *> TUnk80195DE0Icons;
+typedef TKeyedArray<TINT, TUnk80195DE0Names> TUnk80195DE0Icons2;
 
 // The in-game HUD's manager (0x44 bytes, constructor fn_7F205A24, code in
 // game/TUnk80195DE0.cpp; vtable lbl_800A37E8 after its data). AApplication
@@ -130,8 +49,8 @@ public:
     TUnk7F2AECAC *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
 
     // 0x0: the singleton base
-    TUnk80195DE0Table<TUnk80195DE0Icon> m_oUnk04;  // 0x4
-    TUnk80195DE0Table<TUnk80195DE0Icon2> m_oUnk14; // 0x14
+    TUnk80195DE0Icons m_oUnk04;  // 0x4
+    TUnk80195DE0Icons2 m_oUnk14; // 0x14
     TUnkGUIElement *m_pUnk24;        // 0x24: the HUD's root
     TUnkGUIElement *m_pUnk28;        // 0x28
     TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
