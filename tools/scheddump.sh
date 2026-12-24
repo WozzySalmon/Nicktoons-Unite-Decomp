@@ -1,7 +1,7 @@
 #!/bin/bash
 # tools/scheddump.sh SRC FUNC_REGEX [extra compiler flags...]
 #
-# Compiles SRC with ProDG 3.7 (-O2, the game's flags) and -dS
+# Compiles SRC with ProDG 3.9.3 (-O2, the game's flags) and -dS
 # -fsched-verbose-3, and prints, for the functions whose name matches
 # FUNC_REGEX, the first scheduling pass's regions: each region's blocks and
 # an estimate of its size, then each block's probability and the number of
@@ -24,10 +24,10 @@ fn=$2
 shift 2
 d=$(mktemp -d /dev/shm/scheddump.XXXX)
 n=sd$$  # unique, so several runs at once don't read each other's dump
-trap 'rm -rf "$d"; rm -f /tmp/$n*.i.sched' EXIT
+trap 'rm -rf "$d"; rm -f /tmp/$n*.sched' EXIT
 cp "$src" "$d/$n.cpp"
-(cd "$d" && SN_NGC_PATH="$R/build/compilers/ProDG/3.7" timeout 300 \
-    "$R/build/tools/wibo" "$R/build/compilers/ProDG/3.7/ngccc.exe" \
+(cd "$d" && SN_NGC_PATH="$R/build/compilers/ProDG/3.9.3" timeout 300 \
+    "$R/build/tools/wibo" "$R/build/compilers/ProDG/3.9.3/ngccc.exe" \
     -O2 -g -fno-weak -I"$R/include" -I"$R/build/GNOE78/include" "$@" -dS \
     -fsched-verbose-3 -c $n.cpp -o $n.o >/dev/null 2>&1) || true
 f=$(ls -t /tmp/$n*.sched 2>/dev/null | head -1)

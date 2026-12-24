@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-shot ProDG 3.7 RTL pass inspector for one function.
+"""Single-shot ProDG 3.9.3 RTL pass inspector for one function.
 
 Replaces manual `-da` dumps + dozens of `sed`/`grep` turns with one fast call
 isolated in /dev/shm (auto-applying the unit's configure.py flags such as
@@ -100,14 +100,14 @@ def compile_rtl(src, passes, extra_flags, base_src=None):
         cpp.write_text(Path(src).read_text())
         env = dict(
             os.environ,
-            SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.7"),
+            SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.9.3"),
             TMP=tmp,
             TEMP=tmp,
             TMPDIR=tmp,
         )
         cmd = [
             str(ROOT / "build/tools/wibo"),
-            str(ROOT / "build/compilers/ProDG/3.7/ngccc.exe"),
+            str(ROOT / "build/compilers/ProDG/3.9.3/ngccc.exe"),
             *base,
             *extra,
             dflag,
@@ -119,7 +119,7 @@ def compile_rtl(src, passes, extra_flags, base_src=None):
         p = subprocess.run(cmd, cwd=tmp, env=env, capture_output=True, text=True, timeout=600)
         out = {}
         for pname in passes:
-            hits = sorted(tmp_path.glob(f"*.i.{pname}"), key=lambda x: x.stat().st_mtime)
+            hits = sorted(tmp_path.glob(f"*.{pname}"), key=lambda x: x.stat().st_mtime)
             if not hits:
                 err = (p.stderr or p.stdout or "").strip()
                 sys.exit(f"rtlinspect: no .{pname} dump written for {src}\n{err[:600]}")

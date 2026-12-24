@@ -62,6 +62,9 @@ def read_elf_syms(path):
             elif bind in (1, 2):  # STB_GLOBAL or STB_WEAK
                 end = data.index(b"\0", str_off + st_name)
                 defs.add(data[str_off + st_name : end].decode("ascii", "replace"))
+    # GCC's marker at the start of a file. ProDG 3.9.3 leaves it undefined in a
+    # file without code; nothing uses it, and ngcld links such a file fine.
+    undefs.discard("gcc2_compiled.")
     return undefs, defs
 
 

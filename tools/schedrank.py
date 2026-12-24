@@ -6,7 +6,7 @@ Usage:
   tools/schedrank.py SRC FUNC_SUBSTR --table [--pass 1|2] [-- FLAGS...]
   tools/schedrank.py SRC FUNC_SUBSTR --find REGEX [--pass 1|2] [-- FLAGS...]
 
-Compiles SRC with ProDG 3.7 (-O2, the game's flags) and -fsched-verbose-5,
+Compiles SRC with ProDG 3.9.3 (-O2, the game's flags) and -fsched-verbose-5,
 which makes cc1plus print each region's dependence table: for every insn its
 priority, its latency ("cost"), the number of insns it waits for and the
 insns that wait for it. A and B are insn UIDs of the function whose name
@@ -50,16 +50,16 @@ def compile_dump(src, func, flags, which):
     d = tempfile.mkdtemp(dir="/dev/shm", prefix="schedrank.")
     Path(d, "sd.cpp").write_text(Path(src).read_text())
     suffix = "sched" if which == 1 else "sched2"
-    for f in Path("/tmp").glob(f"sd*.i.{suffix}"):
+    for f in Path("/tmp").glob(f"sd*.{suffix}"):
         f.unlink()
-    env = dict(os.environ, SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.7"))
+    env = dict(os.environ, SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.9.3"))
     # The verbosity flag goes last: a later -fsched-verbose-N overrides it.
-    cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers/ProDG/3.7/ngccc.exe"),
+    cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers/ProDG/3.9.3/ngccc.exe"),
            "-O2", "-g", "-fno-weak", f"-I{ROOT}/include", f"-I{ROOT}/build/GNOE78/include",
            *flags, "-dS" if which == 1 else "-dR", "-fsched-verbose-5", "-c", "sd.cpp", "-o", "sd.o"]
     subprocess.run(cmd, cwd=d, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     subprocess.run(["rm", "-rf", d])
-    files = sorted(Path("/tmp").glob(f"sd*.i.{suffix}"), key=lambda p: p.stat().st_mtime)
+    files = sorted(Path("/tmp").glob(f"sd*.{suffix}"), key=lambda p: p.stat().st_mtime)
     if not files:
         sys.exit("schedrank: no dump written (compile error?)")
     text = files[-1].read_text(errors="replace")

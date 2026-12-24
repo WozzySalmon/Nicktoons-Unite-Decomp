@@ -184,7 +184,7 @@ class Function:
         try:
             cpp.write_text(self.source(body, whole))
             try:
-                ok, _ = N.compile_src(cpp, "3.7", [], obj, symbol=self.func, unit_override=self.unit, allow_fail=True)
+                ok, _ = N.compile_src(cpp, N.prodg_cc.game_version(), [], obj, symbol=self.func, unit_override=self.unit, allow_fail=True)
             except SystemExit:
                 return None
             elf = N.Elf(obj) if ok else None

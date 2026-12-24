@@ -35,6 +35,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prodg_cc  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "build/GNOE78/report.json"
 FNCMP = ROOT / "tools/fncmp.py"
@@ -108,7 +111,7 @@ def main():
         sys.exit("flagdiag: no unmatched functions" + (f" in {args.unit}" if args.unit else ""))
 
     if args.versions:
-        variants = [(v, ["-v", v]) for v in sorted(p.name for p in PRODG.iterdir()) if v != "3.7"]
+        variants = [(v, ["-v", v]) for v in sorted(p.name for p in PRODG.iterdir()) if v != prodg_cc.game_version()]
     else:
         flags = args.flags.split(",") if args.flags else DEFAULT_FLAGS
         variants = [(f, ["--", f]) for f in flags]

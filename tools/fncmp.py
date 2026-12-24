@@ -19,7 +19,8 @@ Usage:
           prints a summary table plus diffs for differing functions (omit diffs
           with -q)
   SYM=TGT compile SRC once and compare each listed SYMBOL against TARGET
-  -v      ProDG version folder under build/compilers/ProDG (default 3.7), or
+  -v      ProDG version folder under build/compilers/ProDG (default: the build's,
+          PRODG_VERSION in configure.py), or
           "all" to try every version
   -q      print only the summary line(s)
   --pairs print each compiled name that was only checked for consistency, with
@@ -1248,7 +1249,7 @@ def main():
     if "--" in args:
         flags = args[args.index("--") + 1 :]
         args = args[: args.index("--")]
-    version, quiet, workers = "3.7", False, 0
+    version, quiet, workers = prodg_cc.game_version(), False, 0
     if "-v" in args:
         version = args[args.index("-v") + 1]
         del args[args.index("-v") : args.index("-v") + 2]

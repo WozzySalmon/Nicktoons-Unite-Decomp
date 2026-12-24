@@ -68,11 +68,11 @@ def check(path):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "layout.cpp"
         f.write_text("\n".join(src) + "\n")
-        r = subprocess.run([str(REPO / "build/tools/wibo"), str(REPO / "build/compilers/ProDG/3.7/ngccc.exe"),
+        r = subprocess.run([str(REPO / "build/tools/wibo"), str(REPO / "build/compilers/ProDG/3.9.3/ngccc.exe"),
                             "-O2", "-fno-weak", "-I" + str(REPO / "include"), "-I" + str(REPO / "build/GNOE78/include"),
                             "-c", str(f), "-o", str(Path(d) / "layout.o")],
                            capture_output=True, text=True, cwd=REPO,
-                           env={"SN_NGC_PATH": str(REPO / "build/compilers/ProDG/3.7"), "PATH": "/usr/bin:/bin",
+                           env={"SN_NGC_PATH": str(REPO / "build/compilers/ProDG/3.9.3"), "PATH": "/usr/bin:/bin",
                                 "TMP": d, "TEMP": d, "TMPDIR": d})
     err = r.stdout + r.stderr
     found = {}

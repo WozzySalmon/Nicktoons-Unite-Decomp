@@ -106,7 +106,7 @@ def main():
         for d in dirs:
             for src in sorted((libc / d).glob("*.c")):
                 pre = Path(tmp) / src.name
-                cc = fncmp.PRODG / "3.7"
+                cc = fncmp.PRODG / fncmp.prodg_cc.game_version()
                 env = dict(fncmp.os.environ, SN_NGC_PATH=str(cc))
                 r = subprocess.run([fncmp.WIBO, cc / "ngccc.exe", "-E", "-DNDEBUG=1", f"-I{tmp}", f"-I{include}", src, "-o", pre],
                                    env=env, capture_output=True, text=True)

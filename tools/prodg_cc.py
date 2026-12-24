@@ -69,6 +69,11 @@ _C_EXTS = {".c"}
 # --- Cached splits.txt / symbols.txt metadata --------------------------------
 
 
+def game_version():
+    """The ProDG version the build uses (configure.py's PRODG_VERSION), like "3.9.3"."""
+    return re.search(r'^PRODG_VERSION = "ProDG/([^"]+)"', (ROOT / "configure.py").read_text(), re.M)[1]
+
+
 def _config_stat_key():
     sp = CONFIG / "splits.txt"
     sy = CONFIG / "symbols.txt"
@@ -514,6 +519,34 @@ def preprocess_command(info):
     return cpp_cmd
 
 
+def drop_debug_sections(s_file):
+    """Leave out the debug data -g writes. The build strips it after compiling
+    anyway, and 3.9.3's NgcAs can't assemble it ("Required relocation can't be
+    represented in ELF format"). -g's effect on the code itself stays."""
+    out, skip = [], False
+    for line in s_file.read_bytes().splitlines(keepends=True):
+        words = line.split()
+        if words[:1] == [b".section"] and len(words) > 1:
+            skip = words[1].startswith((b".debug", b".line"))
+        if not skip:
+            out.append(line)
+        elif words[:1] == [b".previous"]:
+            skip = False
+    s_file.write_bytes(b"".join(out))
+
+
+def fix_function_labels(s_file):
+    """ProDG 3.9.3 marks where each function starts and ends with labels made
+    from its name (`.L_fNAME_s:`). A name given with `__asm__("fn_7F07E308")`
+    carries GCC's `*` ("use this name as it is") into the label, and NgcAs
+    stops there with "Unrecognised opcode". Nothing uses these labels, so the
+    `*` is dropped."""
+    text = s_file.read_bytes()
+    fixed = re.sub(rb"(?m)^(\.L_\w)\*", rb"\1", text)
+    if fixed != text:
+        s_file.write_bytes(fixed)
+
+
 def _compile_fast(info, unit, only, also, base_env, cwd=None, capture=False):
     """Run native gcc -E -> wibo -C /dev/shm cc1plus/cc1 -> wibo NgcAs.
 
@@ -588,6 +621,8 @@ def _compile_fast(info, unit, only, also, base_env, cwd=None, capture=False):
                 logs.append(out)
             if rc:
                 return rc, "".join(logs)
+            fix_function_labels(s_file)
+            drop_debug_sections(s_file)
             assembled = False
             if not has_repo or not rpo.exists():
                 break

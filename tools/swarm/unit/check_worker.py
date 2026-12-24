@@ -264,7 +264,7 @@ def main():
             rc, o = (best[1], best[2]) if best else (1, o)
             res = {0: "VERIFIED", 3: "UNVERIFIED"}.get(rc, "differs")
             last = o.strip().splitlines()[-1] if o.strip() else ""
-            results[f] = (res, last.replace("ProDG 3.7", "").strip(), best is not None and sym == f)
+            results[f] = (res, re.sub(r"ProDG [\d.b]+", "", last).strip(), best is not None and sym == f)
         obj = wt / "build/GNOE78/src" / (name[:-4] + ".o")
         if not obj.exists():
             obj = wt / "build/GNOE78/src" / (unit[:-4] + ".o")

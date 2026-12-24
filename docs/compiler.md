@@ -20,9 +20,24 @@
 
 ## Which ProDG version
 
-Not settled. `main.dol` prints `<< libsn version %d >>` with **58** (the value at
-`0x800CCD14`). Another ProDG project reports libsn 59 as one older than ProDG
-3.9.3, so 3.9.3 is probably too new, and 3.7 or 3.8.1 is likely.
+**3.9.3** (`PRODG_VERSION` in `configure.py`; the tools read it from there).
+Until 2026-12-23 the project used 3.7. Found by the Claude on Volcano Island and
+checked here:
+
+- All 15,646 functions of `src/` compiled with both: no match is lost with 3.9.3,
+  and the only two that come out differently are both much closer: `fn_7F21EAB0`
+  (102 to 20 differing, then matched) and AGUITextureFactory `Unk7F0379D8` (58
+  to 5). The full build gives the same `main.dol` and `vmtext.bin`.
+- What differs is a float read as an integer (`*(TINT *)&fValue`): 3.9.3 gives
+  each its own stack slot, the older versions share one.
+- 3.9.3 looked broken, so it was never really tested. `tools/prodg_cc.py` works
+  round both problems: `fix_function_labels` (names given with `__asm__` put a
+  `*` in its labels, which NgcAs can't read) and `drop_debug_sections` (its NgcAs
+  can't assemble the debug data `-g` writes; the build strips that data anyway,
+  and `-g`'s effect on the code stays).
+- `main.dol` prints `<< libsn version %d >>` with **58** (the value at
+  `0x800CCD14`). Another ProDG project reports libsn 59 as one older than 3.9.3,
+  so a version between 3.8.1 and 3.9.3 is possible; the pack has none.
 
 The build's compiler pack (`build/compilers/ProDG/`) has these versions:
 
@@ -35,9 +50,7 @@ The build's compiler pack (`build/compilers/ProDG/`) has these versions:
 | 3.9.3 | GCC 2.95.3 SN BUILD v1.76 |
 
 All five produce the same prologue/epilogue shape as the game
-(`stwu r1; mflr r0; stmw rN` and `lmw` to restore), so that doesn't separate
-them. A function whose register allocation or scheduling
-differs between versions would. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
+(`stwu r1; mflr r0; stmw rN` and `lmw` to restore).
 
 ## Flags
 

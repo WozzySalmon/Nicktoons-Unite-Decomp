@@ -216,6 +216,14 @@ static inline TINT GetFloatExponent(TFLOAT a_fValue)
     return (*(TINT *)&a_fValue >> 23) - 127;
 }
 
+// Sets a block table's page size (a power of two). The name is made up.
+template <class PageSize>
+static inline void SetPageSize(TINT a_iSize)
+{
+    PageSize::sm_iShift = GetFloatExponent((TFLOAT)a_iSize);
+    PageSize::sm_iMask = (1 << PageSize::sm_iShift) - 1;
+}
+
 TINT TUnk7F21D4E8::Unk7F21C73C(const TPString8 &a_rName)
 {
     if (a_rName == lbl_80196D10)
@@ -639,56 +647,42 @@ TUnkFxNodeD *TUnk7F21D4E8::Unk7F21EA54(TUnkFxObjD *a_pObj)
     return TNULL;
 }
 
-// Not matched (102 lines differ, including stack offsets and register allocation):
-// the original gives each section's float its own stack slot, right after
-// that section's Resize parameter; here the five share one (every way of
-// writing the bit cast tried gives the shared slot).
 TBOOL TUnk7F21D4E8::Unk7F21EAB0()
 {
     s_iFloatBlocks = 300;
     TUnkBlockTable<TFLOAT>::sm_oPool.SetNumElements(300);
-    TINT iFloatPage = 32;
     s_pFloatBlocks = new TUnkParticleBlock<TFLOAT>[s_iFloatBlocks];
     for (TINT i = 0; i < s_iFloatBlocks; i++)
         TUnkBlockTable<TFLOAT>::sm_oPool[i] = s_pFloatBlocks[i].m_aData;
-    TUnkFloatPageSize::sm_iShift = GetFloatExponent((TFLOAT)iFloatPage);
-    TUnkFloatPageSize::sm_iMask = (1 << TUnkFloatPageSize::sm_iShift) - 1;
+    SetPageSize<TUnkFloatPageSize>(32);
 
     s_iVec4Blocks = 500;
     TUnkBlockTable<TVector4>::sm_oPool.SetNumElements(500);
-    TINT iVec4Page = 32;
     s_pVec4Blocks = new TUnkParticleBlock<TVector4>[s_iVec4Blocks];
     for (TINT i = 0; i < s_iVec4Blocks; i++)
         TUnkBlockTable<TVector4>::sm_oPool[i] = s_pVec4Blocks[i].m_aData;
-    TUnkVec4PageSize::sm_iShift = GetFloatExponent((TFLOAT)iVec4Page);
-    TUnkVec4PageSize::sm_iMask = (1 << TUnkVec4PageSize::sm_iShift) - 1;
+    SetPageSize<TUnkVec4PageSize>(32);
 
     s_iByteBlocks = 128;
     TUnkBlockTable<TUINT8>::sm_oPool.SetNumElements(128);
-    TINT iBytePage = 32;
     s_pByteBlocks = new TUnkParticleBlock<TUINT8>[s_iByteBlocks];
     for (TINT i = 0; i < s_iByteBlocks; i++)
         TUnkBlockTable<TUINT8>::sm_oPool[i] = s_pByteBlocks[i].m_aData;
-    TUnkBytePageSize::sm_iShift = GetFloatExponent((TFLOAT)iBytePage);
-    TUnkBytePageSize::sm_iMask = (1 << TUnkBytePageSize::sm_iShift) - 1;
+    SetPageSize<TUnkBytePageSize>(32);
 
     s_iColourBlocks = 300;
     TUnkBlockTable<TUINT32>::sm_oPool.SetNumElements(300);
-    TINT iColourPage = 32;
     s_pColourBlocks = new TUnkParticleBlock<TUINT32>[s_iColourBlocks];
     for (TINT i = 0; i < s_iColourBlocks; i++)
         TUnkBlockTable<TUINT32>::sm_oPool[i] = s_pColourBlocks[i].m_aData;
-    TUnkColourPageSize::sm_iShift = GetFloatExponent((TFLOAT)iColourPage);
-    TUnkColourPageSize::sm_iMask = (1 << TUnkColourPageSize::sm_iShift) - 1;
+    SetPageSize<TUnkColourPageSize>(32);
 
     s_iPage16Blocks = 128;
     TUnkBlockTable<TUnkParticlePage16>::sm_oPool.SetNumElements(128);
-    TINT iPage16Page = 32;
     s_pPage16Blocks = new TUnkParticleBlock<TUnkParticlePage16>[s_iPage16Blocks];
     for (TINT i = 0; i < s_iPage16Blocks; i++)
         TUnkBlockTable<TUnkParticlePage16>::sm_oPool[i] = s_pPage16Blocks[i].m_aData;
-    TUnkPage16PageSize::sm_iShift = GetFloatExponent((TFLOAT)iPage16Page);
-    TUnkPage16PageSize::sm_iMask = (1 << TUnkPage16PageSize::sm_iShift) - 1;
+    SetPageSize<TUnkPage16PageSize>(32);
 
     m_oUnk54.m_pValue = new AParticle[1024];
     for (TINT i = 0; i < 1024; i++)

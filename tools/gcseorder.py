@@ -4,7 +4,7 @@
 Usage:
   tools/gcseorder.py SRC FUNC_SUBSTR [CANDIDATE.cpp ...]
 
-Compiles SRC (and each candidate) with ProDG 3.7 (-O2, the game's flags,
+Compiles SRC (and each candidate) with ProDG 3.9.3 (-O2, the game's flags,
 -dG) and prints, for the function whose name contains FUNC_SUBSTR, the size
 of GCSE's expression hash table and the pseudos PRE made, in the order it
 made them, with their expressions.
@@ -35,15 +35,15 @@ ROOT = Path(__file__).resolve().parent.parent
 def gcse_dump(src, func):
     d = tempfile.mkdtemp(dir="/dev/shm", prefix="gcseorder.")
     Path(d, "sd.cpp").write_text(Path(src).read_text())
-    for f in Path("/tmp").glob("sd*.i.gcse"):
+    for f in Path("/tmp").glob("sd*.gcse"):
         f.unlink()
-    env = dict(os.environ, SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.7"))
-    cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers/ProDG/3.7/ngccc.exe"),
+    env = dict(os.environ, SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.9.3"))
+    cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers/ProDG/3.9.3/ngccc.exe"),
            "-O2", "-g", "-fno-weak", f"-I{ROOT}/include", f"-I{ROOT}/build/GNOE78/include",
            "-dG", "-c", "sd.cpp", "-o", "sd.o"]
     subprocess.run(cmd, cwd=d, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     subprocess.run(["rm", "-rf", d])
-    files = sorted(Path("/tmp").glob("sd*.i.gcse"), key=lambda p: p.stat().st_mtime)
+    files = sorted(Path("/tmp").glob("sd*.gcse"), key=lambda p: p.stat().st_mtime)
     if not files:
         return None
     text = files[-1].read_text(errors="replace")

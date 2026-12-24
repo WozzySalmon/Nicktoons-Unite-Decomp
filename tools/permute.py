@@ -640,7 +640,7 @@ def setup(src, symbol, target):
     compile_try(d, d / "debug_source.c", d / "base.o")
     with tempfile.TemporaryDirectory(dir=prodg_cc.SHM_ROOT) as tmp:
         obj = Path(tmp) / "src.o"
-        fncmp.compile_src(src, "3.7", [], obj, symbol)
+        fncmp.compile_src(src, fncmp.prodg_cc.game_version(), [], obj, symbol)
         elf = fncmp.Elf(obj)
         ours = [masked(w, k) for w, k, _, _, _ in fncmp.object_words(elf, obj, symbol, need_text=False)]
     if text_words(d / "base.o") != ours:

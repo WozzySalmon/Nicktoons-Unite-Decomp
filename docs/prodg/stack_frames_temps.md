@@ -442,27 +442,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   has a member-wise user `operator=` (`m_iNumber = o.m_iNumber; m_oInfo =
   o.m_oInfo;`). The implicit one lets the scheduler load all three words
   first (same function).
-- **A float read as an int (`*(TINT *)&fValue`) shares one slot per
-  function here:** at -O2 the local becomes an `ADDRESSOF`, the
-  `addressof` pass turns the read into `(subreg:SI (reg:SF))`, and reload
-  moves it through its one secondary-memory slot, so every bit cast in
-  the function uses the same `stfs`/`lwz` slot (`-da` dumps:
-  `.addressof`, `.greg`). The original sometimes has a separate slot for
-  each cast (AGUITextureFactory `Unk7F0379D8`: 0x14..0x20; Unk7F21C73C
-  `fn_7F21EAB0`). Not found yet: a union, a float array, a pointer or
-  reference to the float, a float parameter (by value or const
-  reference), a template, function-scope locals and
-  `-fno-strict-aliasing` all keep the shared slot. So do a `memcpy` of 4
-  bytes, a single-float struct, `TFLOAT[1]`/`[2]` (SImode/DImode arrays)
-  and a reference-returning helper. Mechanism of the original's layout:
-  its slots are interleaved, in insn order, with other slots the
-  `addressof` pass makes (fn_7F21EAB0: Resize parameter, float, Resize
-  parameter, float, ...), so its casts went through
-  `put_addressof_into_stack` (function.c `purge_addressof_1`), which only
-  happens for a volatile or BLKmode access or an address that escapes
-  (used outside a MEM). `*(volatile TINT *)&f` reproduces the frame
-  exactly (fn_7F21EAB0: 109 -> 27 differing, the rest registers) but is a
-  banned hack; a `TFLOAT[3]` (BLKmode) gets expand-time 16-byte slots.
+- **A float read as an int (`*(TINT *)&fValue`, `(TUINT &)fValue`) depends on
+  the compiler version.** ProDG 3.9.3 (the game's, `docs/compiler.md`) gives
+  each float read this way its own 4-byte stack slot, in the order of the code,
+  between the slots of by-reference parameters: `stfs f0,0x18(r1)` where the
+  float is made, `lwz r0,0x18(r1)` where it is read. ProDG 3.5 to 3.8.1 turn the
+  read into `(subreg:SI (reg:SF))`, so all of them share one slot at the end of
+  the frame, or the value is loaded with `lwz` straight away. An original with
+  separate slots means 3.9.3, not a `volatile` or a union in the source
+  (Unk7F21C73C `fn_7F21EAB0`, AGUITextureFactory `Unk7F0379D8`).
 
 - **Spill slots of hoisted addresses come out in another order: count the
   insns at GCSE time.** GCSE's PRE hoists repeated addresses (`addi rX,r1,N`

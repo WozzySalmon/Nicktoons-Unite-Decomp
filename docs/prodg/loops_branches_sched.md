@@ -1577,3 +1577,20 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `Unk7F0828CC`: nine different ones verify). TGUIDeserialisable::Deserialise
   matched instead with `TGUIPropertySpec::GetEnumCount` written as an `if`
   with two returns rather than `?:` (Neon's review 6).
+
+## Same instructions in another order in a formula: search the order of the operations
+
+When a function without branches differs only in the order of its instructions
+(and so in registers), the source's operations came in another order. Terms and
+statements moved around may never reach it: `TQuaternion::operator*=` didn't
+match in about 250,000 such spellings. What found it (2026-12-23):
+
+1. Write every load, product and sum as its own local, one per line. Any legal
+   order of those lines is then one version of the function.
+2. Search the orders with random moves (200 functions per file compile at once:
+   thousands of versions in seconds), scored by how many pairs of results are out
+   of order. This gave an exact match in 12,800 tries.
+3. Collect many exact orders and list which pairs always come in the same order.
+   Here: all products before the sums, those of x, y and z before those of w.
+4. Write the plain source with that shape. The answer was all sixteen products
+   in locals in order (`fXX = x * q.x; fXY = x * q.y; ...`), then the four sums.

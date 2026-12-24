@@ -319,7 +319,7 @@ cflags_runtime = [
 
 # Version of the ProDG compiler used for the game code. Not settled yet:
 # libsn in main.dol reports version 58. See docs/compiler.md.
-PRODG_VERSION = "ProDG/3.7"
+PRODG_VERSION = "ProDG/3.9.3"
 config.linker_version = PRODG_VERSION
 
 
