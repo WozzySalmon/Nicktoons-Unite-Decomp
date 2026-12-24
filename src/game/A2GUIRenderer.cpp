@@ -4,7 +4,7 @@
 #include "game/AApplication.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/ARandom.h"
 #include "game/T2GUIElement.h"
 #include "game/A2GUIRenderer.h"
@@ -72,7 +72,7 @@ void A2GUIRenderer::DestroyMaterial(void *a_pMaterial)
 
 void *A2GUIRenderer::GetTexture(const TCHAR *a_szName)
 {
-    TUnk7F05A510 *pRecord = TUnk7F05A498::ms_pSingleton->FindTexture(a_szName);
+    TUnk7F05A510 *pRecord = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szName);
     if (pRecord)
         return pRecord->m_pTexture;
     return TNULL;

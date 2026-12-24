@@ -19,7 +19,7 @@ TUnk7F1CE4A4::TUnk7F1CE4A4(AInGameMainMenuState *a_pState)
     m_pUnk138 = pBack;
     pBack->m_iUnk30 = pBack->m_iUnk2C = 4;
     m_pUnk12C->AddChildTail(m_pUnk138);
-    m_pUnk13C = new TUnk7F21A4EC(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pUnk13C = new AGUIFrame(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
     m_pUnk13C->m_fUnkA8 = 0.1f;
     m_pUnk140 = new T2GUIRectangle();
     m_pUnk140->m_uiFlags |= 1;

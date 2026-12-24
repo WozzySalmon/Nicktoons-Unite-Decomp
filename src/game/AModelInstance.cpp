@@ -69,7 +69,7 @@
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)
 {
-    return ((TUnk7F2A40E0 *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
+    return ((TModelSceneObject *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
 }
 
 // The signed distance of a point from a plane (as a vector: normal, then
@@ -187,7 +187,7 @@ AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransfor
 // then sets the count to -1, after the emitter's.
 AModelInstance::~AModelInstance()
 {
-    ((TUnk7F2A40E0 *)m_pUnk04)->Delete();
+    ((TModelSceneObject *)m_pUnk04)->Delete();
     m_pUnk04 = TNULL;
 }
 
@@ -273,12 +273,12 @@ void AModelInstance::GetUpAxis(TVector4 &a_rOut)
 void AModelInstance::SetVisible(TINT a_iUnk)
 {
     if (a_iUnk == 1 && (m_uiUnk14 & 1) == 0) {
-        TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
+        TModelSceneObject *pObject = (TModelSceneObject *)m_pUnk04;
         pObject->m_eFlags |= 1;
         TINT iEvent = 2;
         m_oEmitter8.Throw(&iEvent);
     } else if (a_iUnk == 0 && (m_uiUnk14 & 1)) {
-        TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
+        TModelSceneObject *pObject = (TModelSceneObject *)m_pUnk04;
         pObject->m_eFlags &= ~1;
         TINT iEvent = 3;
         m_oEmitter8.Throw(&iEvent);
@@ -332,7 +332,7 @@ TINT AModelInstance::GetBone(const TString8 &a_rName)
 // A bone's transform with the model's scale applied to its translation.
 void AModelInstance::GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
-    ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
+    ((TModelSceneObject *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
     a_rMatrix.GetTranslation().Multiply(m_vUnk20);
 }
 
@@ -341,7 +341,7 @@ void AModelInstance::GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 void AModelInstance::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     TMatrix44 mBone;
-    ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    ((TModelSceneObject *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vUnk20);
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
     a_rMatrix.Multiply(mBone);
@@ -657,8 +657,8 @@ void AModelInstance::SetMaterialFlag8()
 void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity)
 {
     SetMeshMaterialFlag8(ModelOf(a_pThis));
-    ((TUnk7F2A40E0 *)a_pThis->m_pUnk04)->SetTextureStages(0, -1, -1, -1);
-    ((TUnk7F2A40E0 *)a_pThis->m_pUnk04)->SetTextureAlphas(0x80, 0, 0, 0);
+    ((TModelSceneObject *)a_pThis->m_pUnk04)->SetTextureStages(0, -1, -1, -1);
+    ((TModelSceneObject *)a_pThis->m_pUnk04)->SetTextureAlphas(0x80, 0, 0, 0);
     TUINT8 *pBytes = (TUINT8 *)a_pThis->m_pUnk04;
     *(TFLOAT *)(pBytes + 0x88) = a_fOpacity;
     *(TUINT32 *)(pBytes + 0x70) |= 4;

@@ -3,7 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TString16.h"
 #include "toshi/TVector4.h"
@@ -15,13 +15,13 @@ class AAILink;
 class ANTWorldEntity;
 
 // The debug buttons' frame style (game/TUnk7F203068.cpp).
-extern const TUnk7F21A4ECStyle g_oDebugButtonStyle __asm__("lbl_800A3048");
+extern const AGUIFrameStyle g_oDebugButtonStyle __asm__("lbl_800A3048");
 
 // The debug button of the AI network editor (0xDC bytes, code in
 // game/TUnk7F203068.cpp): a GUI element with a
 // label and a callback that it calls when it is clicked. Only the editor
 // uses it.
-class TUnk7F203068 : public TUnk7F21A4EC {
+class TUnk7F203068 : public AGUIFrame {
 public:
     typedef void (*t_Callback)(TUnk7F203068 *a_pButton, void *a_pUserData);
 

@@ -3,7 +3,7 @@
 
 #include <new>
 #include "game/ALocaleManager.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "toshi/TMemory.h"
 
 // The language files, indexed by language number (English, UK English,
@@ -37,7 +37,7 @@ ALocaleManager::~ALocaleManager()
 TBOOL ALocaleManager::Create()
 {
     new ALocaleManager;
-    new TUnk80195F28("data/locale/enumMap.trb");
+    new ALocaleEnumMap("data/locale/enumMap.trb");
     return TTRUE;
 }
 
@@ -45,8 +45,8 @@ void ALocaleManager::Destroy()
 {
     if (T2Locale::ms_pSingleton != TNULL)
         delete T2Locale::ms_pSingleton;
-    if (TUnk80195F28::ms_pSingleton != TNULL)
-        delete TUnk80195F28::ms_pSingleton;
+    if (ALocaleEnumMap::ms_pSingleton != TNULL)
+        delete ALocaleEnumMap::ms_pSingleton;
 }
 
 const TCHAR *ALocaleManager::GetLanguageFilename(TINT a_iLang)

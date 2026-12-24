@@ -81,7 +81,7 @@ void TUnk80195D1C::ShareTokens(TINT a_iIndex)
 
 void TUnk80195D1C::StoreToSave()
 {
-    TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
+    AGameProgress *pData = g_oTheApp.m_pUnk6C;
     TINT16 iTotal = 0;
     for (TINT i = 0; i < 4; i++) {
         TUINT16 uiValue = GetOld(i);

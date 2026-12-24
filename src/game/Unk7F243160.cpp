@@ -20,7 +20,7 @@ TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
 }
 
 // game/SaveLoad.cpp.
-void ApplyVolumes(TUnk7F240314_C0 *a_pThis);
+void ApplyVolumes(AGameSettings *a_pThis);
 
 // The game and company codes a save file must have (GNOE78).
 extern const TCHAR g_acSaveGameName[4] = { 'G', 'N', 'O', 'E' };

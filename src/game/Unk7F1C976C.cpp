@@ -12,7 +12,7 @@
 #include "game/TUnk7F218EAC.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195D0C.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956C0.h"
@@ -129,7 +129,7 @@ void TUnk7F1C976C::Update(TFLOAT a_fDeltaTime)
         m_iUnk08 = 0;
     if (m_iUnk08 == 0) {
         ASoundManager::ms_pSingleton->Reset();
-        TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+        AMusicManager::ms_pSingleton->Unk7F03A5C8();
         m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);

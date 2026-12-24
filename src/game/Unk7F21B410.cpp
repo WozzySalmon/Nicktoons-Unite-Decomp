@@ -11,7 +11,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "game/TUnk7F21863C.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/ASoundManager.h"
@@ -29,9 +29,9 @@ extern const TFLOAT lbl_801984C8;
 
 extern const TFLOAT lbl_801984CC;
 
-// ---- TUnk7F21B410: the location icon ----
+// ---- ALocationIcon: the location icon ----
 
-TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
+ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
 {
     TINT iZero = 0;
     m_pOwner = a_pOwner;
@@ -70,7 +70,7 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_uiFlags &= ~1u;
 }
 
-TUnk7F21B410::~TUnk7F21B410()
+ALocationIcon::~ALocationIcon()
 {
     m_pFrame->RemoveFromParent();
     delete m_pFrame;
@@ -79,7 +79,7 @@ TUnk7F21B410::~TUnk7F21B410()
     RemoveFromParent();
 }
 
-void TUnk7F21B410::SetArrowAngle(TFLOAT a_fAngle)
+void ALocationIcon::SetArrowAngle(TFLOAT a_fAngle)
 {
     TVector2 *pCorners = (TVector2 *)m_pFrame->m_pFloats54;
     pCorners[0].Set(m_fUnk64 * -7.5f, m_fUnk64 * 10.0f);
@@ -93,7 +93,7 @@ void TUnk7F21B410::SetArrowAngle(TFLOAT a_fAngle)
     m_pIcon->SetDimensions(m_fUnk54 * m_fUnk64, m_fUnk58 * m_fUnk64);
 }
 
-void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
+void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner->IsPlayer() && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
         m_uiFlags &= ~1u;
@@ -112,7 +112,7 @@ void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F21B410::PlaceAtScreenEdge()
+void ALocationIcon::PlaceAtScreenEdge()
 {
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->GetEyePosition();
@@ -161,7 +161,7 @@ void TUnk7F21B410::PlaceAtScreenEdge()
     SetTransform(vScreen.x, vScreen.y, 0.0f);
 }
 
-void TUnk7F21B410::ShowAlways(TFLOAT a_fDeltaTime)
+void ALocationIcon::ShowAlways(TFLOAT a_fDeltaTime)
 {
     m_pFrame->m_uiFlags |= 1;
     m_pIcon->m_uiFlags |= 1;
@@ -172,7 +172,7 @@ void TUnk7F21B410::ShowAlways(TFLOAT a_fDeltaTime)
 // the owner and shows both pictures only when a hit on the way has a normal
 // facing the camera (dot product below zero). Then places the icon if
 // either picture is showing.
-void TUnk7F21B410::ShowWhenHidden(TFLOAT a_fDeltaTime)
+void ALocationIcon::ShowWhenHidden(TFLOAT a_fDeltaTime)
 {
     m_fUnk68 -= a_fDeltaTime;
     if (m_fUnk68 <= 0.0f) {
@@ -210,12 +210,12 @@ void TUnk7F21B410::ShowWhenHidden(TFLOAT a_fDeltaTime)
         PlaceAtScreenEdge();
 }
 
-void TUnk7F21B410::Render()
+void ALocationIcon::Render()
 {
     T2GUIElement::Render();
 }
 
-void TUnk7F21B410::SetFrameColour(TINT a_iUnk)
+void ALocationIcon::SetFrameColour(TINT a_iUnk)
 {
     m_pFrame->m_iUnk3C = a_iUnk;
 }

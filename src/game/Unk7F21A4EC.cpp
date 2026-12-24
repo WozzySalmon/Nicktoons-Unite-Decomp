@@ -4,19 +4,19 @@
 #include "toshi/Helpers.h"
 #include "game/AWeaponUpgradeState.h"
 
-// ---- TUnk7F21A4EC: the glowing picture with eight icons ----
+// ---- AGUIFrame: the glowing picture with eight icons ----
 
 void Unk7F209E5C(T2GUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__12T2GUIElementf");
 
 // The metal frame, the style most pictures use (the other users declare it as
 // its name table).
-extern const TUnk7F21A4ECStyle lbl_800A5004 = {
+extern const AGUIFrameStyle lbl_800A5004 = {
     { "metalbar", "metalbar", "metalbar", "metalbar", "metalcorner", "metalcorner", "metalcorner", "metalcorner" },
     { 1, 7, 3, 5, 0, 2, 6, 8 },
     2.0f, 2.0f, 5.0f
 };
 
-TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
+AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)
 {
     m_iUnk98 = a_iUnk98;
@@ -59,7 +59,7 @@ TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98
     AddChildTail(m_pUnk9C);
 }
 
-TUnk7F21A4EC::~TUnk7F21A4EC()
+AGUIFrame::~AGUIFrame()
 {
     m_pUnk90->RemoveFromParent();
     delete m_pUnk90;
@@ -73,7 +73,7 @@ TUnk7F21A4EC::~TUnk7F21A4EC()
     }
 }
 
-void TUnk7F21A4EC::SetShown(TINT a_iShown)
+void AGUIFrame::SetShown(TINT a_iShown)
 {
     m_iUnkAC = a_iShown;
     if (m_pUnk90)
@@ -87,7 +87,7 @@ void TUnk7F21A4EC::SetShown(TINT a_iShown)
             m_apIcon[i]->SetFlag(1, a_iShown);
 }
 
-void TUnk7F21A4EC::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
+void AGUIFrame::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
                                TFLOAT a_fPos)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
@@ -126,7 +126,7 @@ void TUnk7F21A4EC::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIco
     pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
 }
 
-void TUnk7F21A4EC::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
+void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
                                TFLOAT a_fPos)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
@@ -171,7 +171,7 @@ void TUnk7F21A4EC::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC
     pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
 }
 
-void TUnk7F21A4EC::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
+void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
                                TINT a_iShift)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
@@ -230,7 +230,7 @@ void TUnk7F21A4EC::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT 
         ((TVector2 *)pUV)[i] = aUV[i];
 }
 
-void TUnk7F21A4EC::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void AGUIFrame::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
     a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
@@ -241,7 +241,7 @@ void TUnk7F21A4EC::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 // Lays the picture out in its size (the parent's, when it follows it): the
 // child element inside the corners, the glow's eight corners and its four
 // inner ones, then the side and corner icons.
-void TUnk7F21A4EC::Render()
+void AGUIFrame::Render()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -310,32 +310,32 @@ void TUnk7F21A4EC::Render()
     T2GUIElement::Render();
 }
 
-void TUnk7F21A4EC::SetColourA(TUINT32 a_uiColour)
+void AGUIFrame::SetColourA(TUINT32 a_uiColour)
 {
     for (TINT i = 0; i < 8; i++)
         if (m_apIcon[i])
             m_apIcon[i]->m_iUnk3C = a_uiColour;
 }
 
-void TUnk7F21A4EC::SetColourB(TUINT32 a_uiColour)
+void AGUIFrame::SetColourB(TUINT32 a_uiColour)
 {
     if (m_pUnk90)
         m_pUnk90->m_iUnk3C = a_uiColour;
 }
 
-void TUnk7F21A4EC::SetGlowAlpha(TFLOAT a_fAlpha)
+void AGUIFrame::SetGlowAlpha(TFLOAT a_fAlpha)
 {
     if (m_pUnk90)
         Unk7F209E5C(m_pUnk90, a_fAlpha);
 }
 
-void TUnk7F21A4EC::SetTextAlpha(TFLOAT a_fAlpha)
+void AGUIFrame::SetTextAlpha(TFLOAT a_fAlpha)
 {
     if (m_pUnk94)
         Unk7F209E5C(m_pUnk94, a_fAlpha);
 }
 
-void TUnk7F21A4EC::HideText()
+void AGUIFrame::HideText()
 {
     m_pUnk94->m_uiFlags &= ~1u;
 }

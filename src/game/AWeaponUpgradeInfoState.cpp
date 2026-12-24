@@ -96,7 +96,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pUnk60->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
     m_pUnk60->m_uiFlags |= 1;
 
-    m_pUnk68 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pUnk68 = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
     T2GUITextureSection *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
     m_pUnk64 = new T2GUIRectangle();
     Create(m_pUnk64, 48.0f, 48.0f);

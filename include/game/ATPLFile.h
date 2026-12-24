@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F24547C_H
-#define GAME_TUNK7F24547C_H
+#ifndef GAME_ATPLFILE_H
+#define GAME_ATPLFILE_H
 
 #include "toshi/Defines.h"
 
@@ -10,7 +10,7 @@
 // palette header) and an image header holds the offset of the image data
 // at 8. Code in game/Unk7F24547C.cpp; the save game code uses it to read
 // the memory card's icon and banner (game/Unk7F240B04.cpp).
-class TUnk7F24547C {
+class ATPLFile {
 public:
     // The header of image a_iImage (TNULL if there is none).
     void *GetImageHeader(TINT a_iImage);

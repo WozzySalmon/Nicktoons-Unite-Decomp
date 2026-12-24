@@ -11,7 +11,7 @@
 #include "game/TUnk7F1D08E0.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/ANickToonsWorldState.h"
@@ -191,7 +191,7 @@ TBOOL TUnk7F1CF054::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 void TUnk7F1CF054::CreateNameBar()
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
-    m_pUnk68 = new TUnk7F21A4EC(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pUnk68 = new AGUIFrame(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
     pRoot->AddChildTail(m_pUnk68);
     m_pUnk68->m_iUnk30 = m_pUnk68->m_iUnk2C = 4;
 
@@ -232,7 +232,7 @@ void TUnk7F1CF054::CreateFrames()
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fX = 0.0f;
-    m_pUnk50 = new TUnk7F21A4EC(0x646464FF, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pUnk50 = new AGUIFrame(0x646464FF, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
     pRoot->AddChildTail(m_pUnk50);
     m_pUnk50->m_iUnk30 = m_pUnk50->m_iUnk2C = 4;
     TFLOAT fWidth, fHeight;

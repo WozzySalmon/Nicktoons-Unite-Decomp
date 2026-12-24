@@ -34,7 +34,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   copy of `n + 1` and the area pointer computed in the loop body swapped
   `r25`/`r26`. When the only difference is two registers swapped between a
   loop's counter and a value in its body, try both places for the counter.
-  A nest of loops can need the whole C-style block: `TUnk7F2B45F4::
+  A nest of loops can need the whole C-style block: `TTextureResourceHAL::
   TileData16` matched only with all four counters declared first, then
   the source and destination pointers, the row pointer and the two sizes
   (`decomp-permuter` found it through dummy declarations; the real
@@ -348,7 +348,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   weight 0 against 1). Written per row inside the loop
   (`p = &buf[i * w + x]`), the loop pass makes the walking pointer and
   puts its setup after the insertion, where `x` dies instead, and the
-  pointer goes first (`TUnk7F2B45F4::TileData8`).
+  pointer goes first (`TTextureResourceHAL::TileData8`).
 
 ## Naming discipline and C library (`newlib`)
 
@@ -861,7 +861,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   is scheduled after `mr r3,this`. Writing the same store in each arm
   (`if (f() == 0) p->m = 2; else p->m = 4;`, the stores share one `stb`
   after cross-jumping) lets that load move above `mr r3` as in the original
-  (TUnk7F240314 `ApplyVolumes`).
+  (ASaveFile `ApplyVolumes`).
 
 - **A float picked from one of two globals: `const` decides the shape.**
   When the original reads `bgt L1; lfs f12,A; b L2; L1: lfs f12,B; L2:`
@@ -1216,8 +1216,8 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   return `this`), while a function that returns a struct through the
   hidden pointer in `r3` doesn't: the four instructions at `fn_7F0A8634`
   (`mr r9,r3; stw r5,0(r9); stw r4,4(r9); blr`) compile the same as
-  `TUnk7F0A8010Iterator(TUnk7F0A8010 *, TINT)` and as
-  `TUnk7F0A8010Iterator TUnk7F0A8010::GetIterator(TINT)`, but only the
+  `AFollowPositionsIterator(AFollowPositions *, TINT)` and as
+  `AFollowPositionsIterator AFollowPositions::GetIterator(TINT)`, but only the
   second gave the caller its `mr r3` before `mr r4`. `tools/schedrank.py`
   lists the dependents that only one of the two insns has, with their RTL.
 

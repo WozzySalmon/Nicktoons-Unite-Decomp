@@ -10,10 +10,10 @@
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956A0.h"
 #include "game/TUnk801956B4.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F038DD8.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "game/ACamera.h"
 #include "game/AControllerRemovedState.h"
 #include "toshi/TInputGCDeviceController.h"
@@ -52,7 +52,7 @@ void TUnk7F1C8B04::Open()
     m_pBox->m_iUnk94 = uiBoxColour;
     m_pBox->SetEnabled(1);
     m_pBox->m_uiFlags |= 1;
-    m_pGlow = new TUnk7F21A4EC(-1, 0xFF, 1, 1, lbl_800A5004);
+    m_pGlow = new AGUIFrame(-1, 0xFF, 1, 1, lbl_800A5004);
     m_pBackground = new TUnk7F038C88();
     m_pBackground->SetSize(fScreenWidth, fScreenHeight);
     m_pBackground->m_iUnk30 = m_pBackground->m_iUnk2C = 4;
@@ -124,7 +124,7 @@ void TUnk7F1C8B04::ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen)
     TUnk7F1C8B04 *pScreen = *a_ppScreen;
     pScreen->SetMenuMusic(0);
     pScreen->SetMenuPaused(0);
-    TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+    AMusicManager::ms_pSingleton->Unk7F03A5C8();
     TUnk801956B4::ms_pSingleton->ClearLost();
     TUnk801956B4::ms_pSingleton->JoinAllDevices(0);
     pScreen->m_pState->RequestClose();

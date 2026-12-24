@@ -19,15 +19,15 @@
 // says so, step 8); otherwise the screen goes back to its menu.
 class TUnk7F00D43C : public SaveLoadSKU {
 public:
-    TUnk7F00D43C(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory);
+    TUnk7F00D43C(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory);
     virtual ~TUnk7F00D43C() {}
     virtual void OnRemoval();
 
     TUnk7F00D59C *m_pScreen;   // 0xAC
-    TUnk7F240314 *m_pMemory;   // 0xB0
+    ASaveFile *m_pMemory;   // 0xB0
 };
 
-TUnk7F00D43C::TUnk7F00D43C(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory)
+TUnk7F00D43C::TUnk7F00D43C(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;
@@ -108,11 +108,11 @@ void TUnk7F00D59C::UseSlotZero()
     m_pMemory->m_pUnkC->GetSlot(iSlot)->m_iState = 1;
 
     // Take the slots, but keep the options.
-    TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+    AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
     g_oTheApp.m_pUnk68->CopyFrom(m_pMemory);
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
 
-    TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(TUnk7F2402AC));
+    TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(AGameProgress));
     TUnk80195D1C::ms_pSingleton->LoadFromSave();
     TUnk80195D0C::ms_pSingleton->LoadFromSave();
     g_oTheApp.m_unk70 = iSlot;
@@ -131,7 +131,7 @@ void TUnk7F00D59C::SetStep(TINT a_iStep)
         DeleteMemory();
         g_oTheApp.m_unk70 = 0;
         g_oTheApp.m_pUnk6C->Init();
-        TUnk7F240314_C *pData = g_oTheApp.m_pUnk68->m_pUnkC;
+        ASaveFileData *pData = g_oTheApp.m_pUnk68->m_pUnkC;
         pData->GetSlot(0)->m_oData.Init();
         pData->GetSlot(0)->m_iState = 1;
         m_pState->StartLevel(0xE);
@@ -191,7 +191,7 @@ void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
         }
         break;
     case 2: {
-        m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+        m_pMemory = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         TUnk7F00F598 *pSaveLoad = new TUnk7F00F598(this, m_pMemory);
         pSaveLoad->LoadForNewGame();
         m_pState->m_iUnk74 = 0;
@@ -200,7 +200,7 @@ void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
         break;
     }
     case 4: {
-        m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+        m_pMemory = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         TUnk7F00D43C *pLoad = new TUnk7F00D43C(this, m_pMemory);
         pLoad->LoadGame();
         m_pState->m_iUnk74 = 0;

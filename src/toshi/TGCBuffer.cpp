@@ -1,26 +1,26 @@
 // Unit 0x7F2B38EC-0x7F2B3F60: the GX data buffers the vertex pools use
-// (include/toshi/TUnk7F2B38EC.h).
+// (include/toshi/TGCBuffer.h).
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TVertexFactoryResource.h"
 #include "toshi/TVertexPoolResource.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 #include "toshi/TViewport.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TUtil.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
 #include "dolphin/gx.h"
 
-TUnk7F2B38EC::TUnk7F2B38EC()
+TGCBuffer::TGCBuffer()
 {
     m_pNext = this;
     m_pPrev = this;
 }
 
-TUnk7F2B38EC::~TUnk7F2B38EC()
+TGCBuffer::~TGCBuffer()
 {
     m_pPrev->m_pNext = m_pNext;
     m_pNext->m_pPrev = m_pPrev;
@@ -28,13 +28,13 @@ TUnk7F2B38EC::~TUnk7F2B38EC()
     m_pPrev = this;
 }
 
-void TUnk7F2B38EC::Unk28() {}
+void TGCBuffer::Unk28() {}
 
-void TUnk7F2B38EC::Destroy() { return; }
+void TGCBuffer::Destroy() { return; }
 
-void TUnk7F2B38EC::Unk7F2B3964() {}
+void TGCBuffer::Unk7F2B3964() {}
 
-void TUnk7F2B38EC::ClearData()
+void TGCBuffer::ClearData()
 {
     TUINT8 *p = (TUINT8 *)GetData();
     TUINT8 *pEnd = p + m_uiSize;
@@ -44,7 +44,7 @@ void TUnk7F2B38EC::ClearData()
     }
 }
 
-TUnk7F2B39D4::TUnk7F2B39D4(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
+TGCSingleBuffer::TGCSingleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_pData = (TUINT8 *)TMemalign((a_uiAlignment + 0x1F) & ~0x1F, uiSize, TNULL);
@@ -53,9 +53,9 @@ TUnk7F2B39D4::TUnk7F2B39D4(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
     m_uiFlags = a_bFlag;
 }
 
-TUnk7F2B39D4::~TUnk7F2B39D4() { TFree(m_pData); }
+TGCSingleBuffer::~TGCSingleBuffer() { TFree(m_pData); }
 
-void *TUnk7F2B39D4::Lock()
+void *TGCSingleBuffer::Lock()
 {
     if (m_uiFlags & 1)
         ClearData();
@@ -63,15 +63,15 @@ void *TUnk7F2B39D4::Lock()
     return m_pData;
 }
 
-void TUnk7F2B39D4::Unlock()
+void TGCSingleBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     Unk80015714(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B39D4::GetData() { return m_pData; }
+void *TGCSingleBuffer::GetData() { return m_pData; }
 
-TUnk7F2B3B28::TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
+TGCDoubleBuffer::TGCDoubleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     TUINT uiAlignment = a_uiAlignment;
@@ -92,9 +92,9 @@ TUnk7F2B3B28::TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
     }
 }
 
-TUnk7F2B3B28::~TUnk7F2B3B28() { TFree(m_pData); }
+TGCDoubleBuffer::~TGCDoubleBuffer() { TFree(m_pData); }
 
-void *TUnk7F2B3B28::Lock()
+void *TGCDoubleBuffer::Lock()
 {
     m_uiCurrent++;
     if ((TINT)m_uiCurrent >= (TINT)m_uiNumBuffers)
@@ -105,27 +105,27 @@ void *TUnk7F2B3B28::Lock()
     return m_aBuffers[m_uiCurrent].m_pData;
 }
 
-void TUnk7F2B3B28::Unlock()
+void TGCDoubleBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     Unk80015714(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B3B28::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
+void *TGCDoubleBuffer::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
 
-void TUnk7F2B3B28::Unk28()
+void TGCDoubleBuffer::Unk28()
 {
-    TUnk7F2B38EC::Unk28();
+    TGCBuffer::Unk28();
     m_aBuffers[m_uiCurrent].m_uiPad = m_uiUnk0C;
 }
 
-void TUnk7F2B3B28::Destroy()
+void TGCDoubleBuffer::Destroy()
 {
     if (this)
         delete this;
 }
 
-TUnk7F2B3DA0::TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
+TGCImmediateBuffer::TGCImmediateBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_uiFlags = a_bFlag;
@@ -137,9 +137,9 @@ TUnk7F2B3DA0::TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
     m_pData = (TUINT8 *)TMemalign((a_uiAlignment + 0x1F) & ~0x1F, uiSize, TNULL);
 }
 
-TUnk7F2B3DA0::~TUnk7F2B3DA0() { TFree(m_pData); }
+TGCImmediateBuffer::~TGCImmediateBuffer() { TFree(m_pData); }
 
-void *TUnk7F2B3DA0::Lock()
+void *TGCImmediateBuffer::Lock()
 {
     if (m_uiFlags & 1)
         ClearData();
@@ -147,18 +147,18 @@ void *TUnk7F2B3DA0::Lock()
     return m_pData;
 }
 
-void TUnk7F2B3DA0::Unlock()
+void TGCImmediateBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
     Unk80015714(m_pData, m_uiSize);
 }
 
-void *TUnk7F2B3DA0::GetData() { return m_pData; }
+void *TGCImmediateBuffer::GetData() { return m_pData; }
 
-void TUnk7F2B3DA0::Destroy()
+void TGCImmediateBuffer::Destroy()
 {
     if (this)
         delete this;
 }
 
-void TUnk7F2B3DA0::Unk28() { TUnk7F2B38EC::Unk28(); }
+void TGCImmediateBuffer::Unk28() { TGCBuffer::Unk28(); }

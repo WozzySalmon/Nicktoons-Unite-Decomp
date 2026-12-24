@@ -49,7 +49,7 @@ public:
     void ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint);
 
     TUnk7F214FF0 *m_pUnk138;       // 0x138
-    TUnk7F21A4EC *m_pUnk13C;       // 0x13C
+    AGUIFrame *m_pUnk13C;       // 0x13C
     T2GUIRectangle *m_pUnk140;       // 0x140
 };
 

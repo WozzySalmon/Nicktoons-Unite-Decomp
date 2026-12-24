@@ -10,7 +10,7 @@
 #include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/T2Locale.h"
 
 extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
@@ -273,7 +273,7 @@ TBOOL GCSaveLoadState::ProcessCommand(TINT a_iCommand, const TInputInterface::In
 
 TBOOL GCSaveLoadState::IsResetPressed()
 {
-    return TUnk80196104::ms_pSingleton->IsReset(1);
+    return TResetMonitor::ms_pSingleton->IsReset(1);
 }
 
 void GCSaveLoadState::DeleteMenu()

@@ -15,9 +15,9 @@ class AAbilityPod;
 struct TUnk7F09D4ECQuery;
 class AAnimationBreakpoint;
 class TUnk7F01DBCC;
-class TUnk7F0A8010;
+class AFollowPositions;
 class TUnk7F08861C;
-class TUnk7F21B410;
+class ALocationIcon;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor __13APlayerEntityiRC9TPString8). Its own virtual functions, after
@@ -303,7 +303,7 @@ public:
     TINT m_iUnk4F0;                  // 0x4F0
     TFLOAT m_fUnk4F4;                // 0x4F4
     TINT m_iUnk4F8;                  // 0x4F8
-    TUnk7F21B410 *m_pUnk4FC;         // 0x4FC: the "LocationIcon" picture
+    ALocationIcon *m_pUnk4FC;         // 0x4FC: the "LocationIcon" picture
     TINT m_iUnk500;                  // 0x500
     TFLOAT m_fUnk504;                // 0x504
     TINT m_iUnk508;                  // 0x508
@@ -311,7 +311,7 @@ public:
     T2DynamicVector<TUnk7F08861C *> *m_pUnk510; // 0x510: the five target-finding components
     TINT m_iUnk514;                  // 0x514: the action button was held while possessing
     TFLOAT m_fUnk518;                // 0x518
-    TUnk7F0A8010 *m_pUnk51C;         // 0x51C
+    AFollowPositions *m_pUnk51C;         // 0x51C
     TFLOAT m_fUnk520;                // 0x520
     TINT m_iUnk524;                  // 0x524
     TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone

@@ -8,7 +8,7 @@
 #include "toshi/TThread.h"
 #include "toshi/TMath.h"
 #include "game/Unk7F28E5DC.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include <string.h>
 
 TINT Unk80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");      // sprintf
@@ -177,9 +177,9 @@ TINT TNativeFile::ReadAligned(void *a_pBuffer, TINT a_iSize)
     while (DVDGetCommandBlockStatus(&m_oFileInfo.m_oInfo.cb) != 0) {
         if (pThread == TNULL) {
             TUnk7F28E5DC::ms_pInstance->RunCallback();
-            TUnk80196104::GetSingleton()->CheckReset(1);
+            TResetMonitor::GetSingleton()->CheckReset(1);
         } else {
-            if (TUnk80196104::GetSingleton()->IsReset(1))
+            if (TResetMonitor::GetSingleton()->IsReset(1))
                 TThread::ExitCurrent();
             TThread::Sleep(1);
         }

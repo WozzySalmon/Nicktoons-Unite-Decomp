@@ -6,7 +6,7 @@
 #include "game/TUnk7F202744.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956D8.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
 #include "toshi/TRenderName.h"
@@ -81,8 +81,8 @@ void TUnk7F00A524::Open()
     TINT iStyle = *m_oStyles.Next();
     m_apLines[m_iLine]->SetText(T2Locale::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fSpacing);
 
-    TUnk80195710::ms_pSingleton->Stop();
-    TUnk80195710::ms_pSingleton->Play(0x28, 1.0f, 1.0f);
+    AMusicManager::ms_pSingleton->Stop();
+    AMusicManager::ms_pSingleton->Play(0x28, 1.0f, 1.0f);
 }
 
 void TUnk7F00A524::Close()

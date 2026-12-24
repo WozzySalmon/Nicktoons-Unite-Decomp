@@ -5,7 +5,7 @@
 #include "game/GCSaveLoadState.h"
 
 class TUnk7F203B2C;
-class TUnk7F240314;
+class ASaveFile;
 class T2GUIRectangle;
 class T2GUITextBox;
 class TUnk801956C0;
@@ -19,7 +19,7 @@ class SaveLoadSKU : public SaveLoad {
 
 public:
     TSTRIPPED SaveLoadSKU();
-    SaveLoadSKU(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground);
+    SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground);
     virtual ~SaveLoadSKU();
 
     // Passes the command to the job.
@@ -69,7 +69,7 @@ public:
     TUnk801956C0 *m_pFont;         // 0x64
     TFLOAT m_fTextScale;           // 0x68
     TFLOAT m_fTextTime;            // 0x6C
-    TUnk7F240314 *m_pSaveData;     // 0x70
+    ASaveFile *m_pSaveData;     // 0x70
     TINT m_iResult;                // 0x74: the operation's result (the menus switch on it)
     void *m_pBanner;               // 0x78
     TUINT m_uiBannerSize;          // 0x7C

@@ -45,7 +45,7 @@ public:
     TVector4 m_vUnk190;                                    // 0x190
     T2DynamicVector<ANTWorldEntity *> m_oUnk1A0;            // 0x1A0
     T2DynamicVector<TUnk1B8> m_oUnk1B8;                     // 0x1B8
-    TUnk7F0628F4 m_oUnk1D0;                                 // 0x1D0
+    ACollisionHitPool m_oUnk1D0;                                 // 0x1D0
     TINT m_iUnk200;                                         // 0x200
     TUINT8 m_aUnk204[0xC];                                  // 0x204
     TVector4 m_vUnk210;                                     // 0x210

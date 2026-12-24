@@ -13,7 +13,7 @@
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUIRenderer.h"
 #include "game/A2GUIRenderer.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/Unk7F28E5DC.h"
 #include "game/T2GUIElement.h"
 
@@ -21,7 +21,7 @@ TUnk7F013380::TUnk7F013380()
 {
     m_iFrame = 0;
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-    m_iUnk0C = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
+    m_iUnk0C = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
     m_pMaterial = ((T2GUIRenderer *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
 
     m_pBackground = new T2GUIRectangle();
@@ -51,14 +51,14 @@ TUnk7F013380::~TUnk7F013380()
     if (m_pBackground)
         delete m_pBackground;
     ((T2GUIRenderer *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
-    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk0C);
+    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk0C);
 }
 
 TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)
 {
     ARenderer *pApp = g_oTheApp.m_pUnk24;
     TUnk7F28E5DC::ms_pInstance->RunCallback();
-    TUnk80196104::ms_pSingleton->CheckReset(1);
+    TResetMonitor::ms_pSingleton->CheckReset(1);
     m_iFrame++;
     if (m_iFrame == 5) {
         pApp->Update(a_fDeltaTime);

@@ -8,7 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "game/APropTriggerText.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/T2Locale.h"
@@ -21,7 +21,7 @@ void APropTriggerText::ProcessParams(AEntityParams *a_pProperties)
 
     const char *pLocale;
     a_pProperties->GetString(pLocale, "Locale");
-    m_iUnk100 = TUnk80195F28::ms_pSingleton->FindName(pLocale);
+    m_iUnk100 = ALocaleEnumMap::ms_pSingleton->FindName(pLocale);
     m_iUnk104 = m_iUnk100 >= 0;
 }
 

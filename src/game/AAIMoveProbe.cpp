@@ -25,10 +25,10 @@ extern const TFLOAT g_fProbeSkin __asm__("lbl_801981D4");
 // The square root of 2.
 extern const TFLOAT g_fSqrt2 __asm__("lbl_801984E0");
 
-// The collision cache the walk tests fill (TUnk7F0628F4, made by
+// The collision cache the walk tests fill (ACollisionHitPool, made by
 // InitialiseClass).
 // Not static: AGameLoader calls it too.
-TUnk7F0628F4 *g_pCollisionCache __asm__("lbl_80195CD4") = TNULL;
+ACollisionHitPool *g_pCollisionCache __asm__("lbl_80195CD4") = TNULL;
 // How far below the start the walk test looks for the ground.
 static TFLOAT s_fGroundProbe __asm__("lbl_80195CD8") = 0.2f;
 // TTRUE: a clear walk's goal is lowered by the box's half height.
@@ -239,7 +239,7 @@ static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 
 void AAIMoveProbe::InitialiseClass()
 {
-    g_pCollisionCache = new TUnk7F0628F4();
+    g_pCollisionCache = new ACollisionHitPool();
 }
 
 void AAIMoveProbe::DeinitialiseClass()
@@ -273,7 +273,7 @@ TINT AAIMoveProbe::CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal
 // (TNULL for none); a_rvNormal is the polygon's normal (zero for a box).
 // Flag 0x20 skips the entities whose slot 30 is set; flag 8 is set when
 // the object found is one of them.
-static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_rvExtents, TUnk7F0628F4 *a_pCache,
+static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_rvExtents, ACollisionHitPool *a_pCache,
                                  TUnk7F1808E0Base *a_pFilter, TVector4 &a_rvNormal, TUINT &a_ruiFlags)
 {
     ACollisionObject *pBlocker = TNULL;
@@ -318,7 +318,7 @@ static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 
 }
 
 TINT AAIMoveProbe::TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_rvDirection, TVector4 &a_rvPosition,
-                                  TFLOAT a_fUnk, TFLOAT a_fStepHeight, TUINT &a_ruiFlags, TUnk7F0628F4 *a_pCache)
+                                  TFLOAT a_fUnk, TFLOAT a_fStepHeight, TUINT &a_ruiFlags, ACollisionHitPool *a_pCache)
 {
     if (!(a_ruiFlags & 2)) {
         // Put the position on the ground (or the halfway point, if there is
@@ -433,7 +433,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         vExtents.z += pBBox->z;
         vExtents.y *= 2.0f;
 
-        TUnk801958E8BoxQuery oQuery;
+        ACollisionManager2BoxQuery oQuery;
         TINT iQueryFlags = 0;
         if (a_uiFlags & 2)
             iQueryFlags = 8;
@@ -526,7 +526,7 @@ TINT AAIMoveProbe::ProbeResult(ACollisionObject *a_pObject)
 }
 
 TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPosition, const TVector4 &a_rvHalfExtents,
-                                TUnk7F0628F4 *a_pCache, TBOOL a_bUnk)
+                                ACollisionHitPool *a_pCache, TBOOL a_bUnk)
 {
     // DEADLOCAL: 16 bytes of the original's frame that no instruction
     // touches; the function matches only with an unused local here. Its type

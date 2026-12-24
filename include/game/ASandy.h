@@ -4,7 +4,7 @@
 #include "game/AFriendEntity.h"
 class ASSeq;
 #include "game/AHudElement.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "game/TUnk7F0A95CC.h"
 #include "game/TUnk7F1E5D34.h"
 #include "toshi/TPString8.h"
@@ -44,7 +44,7 @@ public:
     // (APatrick, ASandyBehaviourEscort).
     const TCHAR *UnkStrippedEmpty() TSTRIPPED;
 
-    TUnk7F21B410 *m_pUnk2F0;     // 0x2F0
+    ALocationIcon *m_pUnk2F0;     // 0x2F0
     TINT m_iUnk2F4;              // 0x2F4
     TPString8 m_strUnk2F8;       // 0x2F8
     ANTWorldEntity *m_pUnk2FC;   // 0x2FC

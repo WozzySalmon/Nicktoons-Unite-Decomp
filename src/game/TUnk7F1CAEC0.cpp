@@ -13,7 +13,7 @@
 #include "game/TUnk7F1D08E0.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/ANickToonsWorldState.h"
@@ -155,14 +155,14 @@ TBOOL TUnk7F1CAEC0::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 void TUnk7F1CAEC0::SetMenuMusic(TINT a_iOn)
 {
     if (a_iOn == 1) {
-        TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
+        AMusicManager *pMusic = AMusicManager::ms_pSingleton;
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         pMusic->m_iUnk44 = 0;
         pSound->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
     } else {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         pSound->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
-        TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
+        AMusicManager::ms_pSingleton->m_iUnk44 = 1;
     }
 }
 

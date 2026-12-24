@@ -77,6 +77,6 @@ void TUnk80195D0C::SetInfiniteLives(TBOOL a_bValue)
 
 void TUnk80195D0C::StoreToSave()
 {
-    TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
+    AGameProgress *pData = g_oTheApp.m_pUnk6C;
     pData->m_aUnk00[1] = TArray<TINT>::TArrayMax(0, m_iUnk4);
 }

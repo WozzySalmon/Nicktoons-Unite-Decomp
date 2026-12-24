@@ -2,7 +2,7 @@
 #define TOSHI_TINDEXPOOLRESOURCE_H
 
 #include "toshi/TIndexPoolResourceInterface.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 
 // The GameCube index pool (0x3C bytes), as in OpenBarnyard's platform
 // TIndexPoolResource: one index-data buffer object instead of the three
@@ -25,7 +25,7 @@ public:
     void *GetIndexData();
     TIndexFactoryResourceInterface *GetFactory() const;
 
-    TUnk7F2B38EC *m_pUnk38; // 0x38
+    TGCBuffer *m_pUnk38; // 0x38
 };
 
 #endif

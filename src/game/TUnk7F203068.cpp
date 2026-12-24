@@ -9,7 +9,7 @@
 
 // ---- TUnk7F203068: the AI network editor's debug button ----
 
-const TUnk7F21A4ECStyle g_oDebugButtonStyle = {
+const AGUIFrameStyle g_oDebugButtonStyle = {
     { "window_edge", "window_edge", "window_edge", "window_edge",
       "window_corner", "window_corner", "window_corner", "window_corner" },
     { 1, 7, 3, 5, 0, 2, 6, 8 },
@@ -17,7 +17,7 @@ const TUnk7F21A4ECStyle g_oDebugButtonStyle = {
 };
 
 TUnk7F203068::TUnk7F203068(const void *a_pStyle, void *a_pFont)
-    : TUnk7F21A4EC(-1, 0x77000000, 0, 0, (const TCHAR **)a_pStyle), m_pText(TNULL), m_pfnCallback(TNULL), m_pUserData(TNULL), m_pFont(a_pFont)
+    : AGUIFrame(-1, 0x77000000, 0, 0, (const TCHAR **)a_pStyle), m_pText(TNULL), m_pfnCallback(TNULL), m_pUserData(TNULL), m_pFont(a_pFont)
 {
     m_bUnkD0 = 0;
     m_bPressed = 0;

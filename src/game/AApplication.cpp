@@ -23,7 +23,7 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195D1C.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/A2GUIRenderer.h"
 #include "toshi/TDebug.h"
 #include "game/Unk7F28E5DC.h"
@@ -38,7 +38,7 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/T2GUITextureSectionManager.h"
 #include "toshi/TRenderInterface.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195F48.h"
+#include "game/ADiscErrorScreen.h"
 #include "game/AAnimationBreakpointParticles.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
@@ -85,14 +85,14 @@ extern TINT lbl_801958BC;
 extern TUnk800E86DC *(*lbl_801960A8)();
 extern TUnk800E86DC *(*lbl_801960B0)();
 
-class TUnk7F05A498 { // 0x1C bytes
+class ATextureLibraryManager { // 0x1C bytes
 public:
-    TUnk7F05A498() __asm__("__12TUnk7F05A498");
-    ~TUnk7F05A498();                                 // fn_7F05A4C8
-    TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__12TUnk7F05A498PCc");         // fn_7F05A5E4
+    ATextureLibraryManager() __asm__("__22ATextureLibraryManager");
+    ~ATextureLibraryManager();                                 // fn_7F05A4C8
+    TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__22ATextureLibraryManagerPCc");         // fn_7F05A5E4
     void UnloadLibrary(TINT a_iUnk);                                          // fn_7F05A778
-    void Init() __asm__("Init__12TUnk7F05A498");                                     // fn_7F05A864
-    static TUnk7F05A498 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F05A498.ms_pSingleton");
+    void Init() __asm__("Init__22ATextureLibraryManager");                                     // fn_7F05A864
+    static ATextureLibraryManager *ms_pSingleton __asm__("_t10TSingleton1Z22ATextureLibraryManager.ms_pSingleton");
     TINT m_unk00[0x1C / 4];
 };
 
@@ -144,12 +144,12 @@ public:
     void Update() __asm__("UpdateLoading__12TUnk7F05EF50");      // fn_7F05F9DC
     UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
 };
-class TUnk80195710 {
+class AMusicManager {
 public:
-    TUnk80195710() __asm__("__12TUnk80195710"); // fn_7F039DC4, 0x48 bytes
-    ~TUnk80195710();                  // fn_7F039E38
+    AMusicManager() __asm__("__13AMusicManager"); // fn_7F039DC4, 0x48 bytes
+    ~AMusicManager();                  // fn_7F039E38
     void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
-    UNK_SINGLETON_STATICS(TUnk80195710, "lbl_80195710");
+    UNK_SINGLETON_STATICS(AMusicManager, "lbl_80195710");
     TINT m_unk00[0x48 / 4];
 };
 class TUnk80195698 {
@@ -268,14 +268,14 @@ TUnk800E86DC *GetUnk800E86DC()
 
 AApplication::~AApplication()
 {
-    delete TUnk80195F48::ms_pSingleton;
-    delete TUnk80196104::ms_pSingleton;
+    delete ADiscErrorScreen::ms_pSingleton;
+    delete TResetMonitor::ms_pSingleton;
 }
 
 // fn_7F0041A4
 TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 {
-    new TUnk80196104(AApplicationExit);
+    new TResetMonitor(AApplicationExit);
     ParseCommandLine(argc, argv);
     TDebug_FinalPrintf("Starting Nicktoons...\n");
     lbl_801958BC = 1;
@@ -298,7 +298,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     m_pUnk24 = new ARenderer;
     if (!m_pUnk24->Init())
         return TFALSE;
-    new TUnk80195F48;
+    new ADiscErrorScreen;
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
     CreateTGUIManager();
     fn_7F2BA7A4(0x20);
@@ -312,8 +312,8 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
         return TFALSE;
     PrintMemInfo("8", TNULL);
     lbl_80196140->SetUnk00(new A2GUIRenderer(m_pUnk5C->m_pDisplayContext));
-    new TUnk7F05A498;
-    TUnk7F05A498::ms_pSingleton->Init();
+    new ATextureLibraryManager;
+    ATextureLibraryManager::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
 
     m_pUnk20 = new TUnk7F013380;
@@ -336,8 +336,8 @@ void AApplication::InitApp()
     m_pUnk4C = new TUnk7F039648;
     PrintMemInfo("sound_block", lbl_800E86D0[1]);
     LoadEntityData();
-    m_pUnk6C = new TUnk7F2402AC;
-    m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+    m_pUnk6C = new AGameProgress;
+    m_pUnk68 = new ASaveFile(0x2000, 0x20, 0x2040, 0);
     m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.GetSpeakerMode());
     m_pUnk48->SetMasterVolume(0xFF);
     {
@@ -384,9 +384,9 @@ void AApplication::InitApp()
     new TUnk801956B4;
     new TUnk80195698;
     PrintMemInfo("14", TNULL);
-    m_unkC4 = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/matlibs/gui_fonts.ttl");
-    m_unkC8 = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
-    m_unkCC = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/matlibs/gui_hud.ttl");
+    m_unkC4 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_fonts.ttl");
+    m_unkC8 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
+    m_unkCC = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_hud.ttl");
     PrintMemInfo("15", TNULL);
     m_pUnk20->Update(0.0f);
     T2GUIFontManager::Open("data/gui/fonts.trb");
@@ -455,7 +455,7 @@ void AApplication::InitApp()
         TUnk80195730::GetSingleton()->UpdateSampleFrequencies(pGui);
 
     lbl_8019606C->m_pUnk10->Unk7F295DE0();
-    new TUnk80195710;
+    new AMusicManager;
     m_unkD4.Connect(&lbl_8019606C->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_unk7C = 1;
     m_pUnk60->Update(0.1f);
@@ -470,7 +470,7 @@ void AApplication::InitApp()
     AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
     TUnk7F28E5DC::ms_pInstance->RunCallback();
-    TUnk80196104::ms_pSingleton->CheckReset(1);
+    TResetMonitor::ms_pSingleton->CheckReset(1);
     PrintMemInfo("END AApplication::InitApp", TNULL);
 }
 
@@ -506,7 +506,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     if (a_fDeltaTime > m_unk80)
         a_fDeltaTime = m_unk80;
     TUnk7F28E5DC::ms_pInstance->RunCallback();
-    TUnk80196104::ms_pSingleton->CheckReset(1);
+    TResetMonitor::ms_pSingleton->CheckReset(1);
     m_fUnk84 = lbl_8019606C->m_pUnk10->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
@@ -538,8 +538,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                     m_pUnk54->Update(a_fDeltaTime);
                 if (m_pUnk50)
                     m_pUnk50->Update(a_fDeltaTime);
-                if (TUnk80195710::IsSingletonCreated())
-                    TUnk80195710::GetSingleton()->Update(a_fDeltaTime);
+                if (AMusicManager::IsSingletonCreated())
+                    AMusicManager::GetSingleton()->Update(a_fDeltaTime);
                 if (m_pUnk48)
                     m_pUnk48->Update(a_fDeltaTime);
                 if (m_pUnk34)
@@ -557,7 +557,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             } else {
                 TUnk7F011E50Object *pUnk = m_pUnk58->GetUnk();
                 if (pUnk && pUnk->Unk14()) {
-                    TUnk80195710::GetSingleton()->Update(a_fDeltaTime);
+                    AMusicManager::GetSingleton()->Update(a_fDeltaTime);
                     m_pUnk48->Update(a_fDeltaTime);
                     m_pUnk58->Update(a_fDeltaTime);
                     if (m_pUnk28)
@@ -583,7 +583,7 @@ TBOOL AApplication::OnDestroy()
             m_strUnkB0.Remove(0, m_strUnkB0.Length());
         }
         m_unkD4.Disconnect();
-        delete TUnk80195710::ms_pSingleton;
+        delete AMusicManager::ms_pSingleton;
         if (TUnk801958A0::ms_pSingleton)
             TUnk801958A0::ms_pSingleton->UnloadAll();
         if (TRenderInterface::GetSingleton())
@@ -594,9 +594,9 @@ TBOOL AApplication::OnDestroy()
         FreeFonts();
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F2ADC38();
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkC4);
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkC8);
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkCC);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkC4);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkC8);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkCC);
         if (m_pUnk58) {
             m_pUnk58->Shutdown();
             m_pUnk58->Unk7F0117E8();
@@ -678,7 +678,7 @@ TBOOL AApplication::OnDestroy()
             m_pUnk24 = TNULL;
         }
         delete TUnk80195F10::ms_pSingleton;
-        delete TUnk7F05A498::ms_pSingleton;
+        delete ATextureLibraryManager::ms_pSingleton;
         delete TUnk80195C40::ms_pSingleton;
         delete TUnk80195D0C::ms_pSingleton;
         delete TUnk80195D1C::ms_pSingleton;

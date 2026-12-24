@@ -1,18 +1,18 @@
-#ifndef GAME_TUNK80195F28_H
-#define GAME_TUNK80195F28_H
+#ifndef GAME_ALOCALEENUMMAP_H
+#define GAME_ALOCALEENUMMAP_H
 
 #include "toshi/Defines.h"
 #include "toshi/TTRB.h"
 
-class TUnk80195F28;
+class ALocaleEnumMap;
 
 // The empty first base of the locale name table: its constructor stores the
 // object in lbl_80195F28 before anything else (TSingleton's shape, with an
 // address-named pointer), its destructor clears it.
-class TUnk80195F28Singleton {
+class ALocaleEnumMapSingleton {
 public:
-    TUnk80195F28Singleton();
-    ~TUnk80195F28Singleton();
+    ALocaleEnumMapSingleton();
+    ~ALocaleEnumMapSingleton();
 };
 
 // The table of the locale's string names ("data/locale/enumMap.trb", its
@@ -20,31 +20,31 @@ public:
 // locale files' strings. Its list of names at 0x1C4 is searched by
 // FindName, which returns the index of a matching name (-1 otherwise).
 // Code in game/Unk7F245558.cpp.
-class TUnk80195F28 : public TUnk80195F28Singleton {
+class ALocaleEnumMap : public ALocaleEnumMapSingleton {
 public:
     struct Names {
         TINT m_iCount;           // 0x0
         const TCHAR **m_ppNames; // 0x4
     };
 
-    TUnk80195F28(const TCHAR *a_szFile);
-    ~TUnk80195F28();
+    ALocaleEnumMap(const TCHAR *a_szFile);
+    ~ALocaleEnumMap();
     TINT FindName(const char *a_pName);
 
-    static TUnk80195F28 *ms_pSingleton __asm__("lbl_80195F28");
+    static ALocaleEnumMap *ms_pSingleton __asm__("lbl_80195F28");
 
     TTRB m_oTRB;     // 0x4
     Names *m_pNames; // 0x1C4
 };
 
-inline TUnk80195F28Singleton::TUnk80195F28Singleton()
+inline ALocaleEnumMapSingleton::ALocaleEnumMapSingleton()
 {
-    TUnk80195F28::ms_pSingleton = static_cast<TUnk80195F28 *>(this);
+    ALocaleEnumMap::ms_pSingleton = static_cast<ALocaleEnumMap *>(this);
 }
 
-inline TUnk80195F28Singleton::~TUnk80195F28Singleton()
+inline ALocaleEnumMapSingleton::~ALocaleEnumMapSingleton()
 {
-    TUnk80195F28::ms_pSingleton = TNULL;
+    ALocaleEnumMap::ms_pSingleton = TNULL;
 }
 
 #endif

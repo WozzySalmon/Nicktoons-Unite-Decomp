@@ -97,7 +97,7 @@ public:
     TFLOAT m_fHeight;              // 0x68
     TINT m_iUnk6C;                 // 0x6C
     TINT m_iUnk70;                 // 0x70
-    TUnk7F21A4EC *m_pUnk74;        // 0x74
+    AGUIFrame *m_pUnk74;        // 0x74
     T2GUIElement *m_pUnk78;      // 0x78
     T2GUIElement *m_pUnk7C;      // 0x7C
     T2GUIElement *m_pUnk80;      // 0x80

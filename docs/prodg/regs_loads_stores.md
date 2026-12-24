@@ -166,7 +166,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   The integer form `MakeColour(0xFF, 0xFF, 0x00, 0xFF)` leaves no
   register; a direct call passing `0.0f` loads it into `f1` each time.
   The same goes for colour arguments that look like plain integers:
-  TUnk7F1D517C Create's `new TUnk7F21A4EC(-1, 0xFF, ...)` is
+  TUnk7F1D517C Create's `new AGUIFrame(-1, 0xFF, ...)` is
   `Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f,
   0.0f, 0.0f, 1.0f)` (the pool starts `1.0f, 0.0f` and `0.0f` sits in
   `f31` from between `TMalloc` and the constructor call to the last
@@ -1064,7 +1064,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`*(TUINT32 *)(uiSrc + i * 4)`) has no pointer flag either: the scaled
   index is the first operand of `lwzx` (`lwzx r0,r9,r5`) and takes `r9`,
   where a `TUINT8 *pSrc` gives `lwzx r9,r5,r0`. A byte load without a
-  shift keeps the buffer first (`lbzx r0,r5,r9`). TUnk7F2B45F4's mipmap
+  shift keeps the buffer first (`lbzx r0,r5,r9`). TTextureResourceHAL's mipmap
   builder (`GenerateMips`) matched this way.
 - **A pointer to a member byte array:** when the original reads the first
   byte at the full offset (`lbz r0,0x24(r9)`), then makes the array's

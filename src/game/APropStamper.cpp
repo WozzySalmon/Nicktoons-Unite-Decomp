@@ -248,7 +248,7 @@ void APropStamper::UpdateStampBox()
     vCentre = m_pUnk20->m_vUnk10;
     vExtents.Abs4();
 
-    TUnk801958E8BoxQuery oQuery;
+    ACollisionManager2BoxQuery oQuery;
     oQuery.m_pUnk40 = TNULL;
     oQuery.m_iUnk00 = 2;
     oQuery.m_vCentre = vCentre;

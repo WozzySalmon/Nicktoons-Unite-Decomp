@@ -202,7 +202,7 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
     CreateDomeMesh();
     m_iUnk18 = 2;
     m_iUnk1C = 0;
-    TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
+    ATextureLibraryManager *pTextures = ATextureLibraryManager::ms_pSingleton;
     {
         TString8 oName(m_pUnk1A4->m_szName0, TNULL);
         oName.Concat(".tga", -1);

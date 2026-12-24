@@ -21,7 +21,7 @@
 #include "game/AFXMesh.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AGUITextureFactory.h"
-#include "game/TUnk7F060BF0.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "game/TUnk7F062634.h"
 #include "game/TUnk7F0613D4.h"
 #include "toshi/TVertexFactoryResourceInterface.h"
@@ -31,13 +31,13 @@
 #include "toshi/TFile.h"
 #include "game/ASkinMaterial.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 
 extern ASkinMaterial *lbl_801958B4 __asm__("lbl_801958B4");
 
-extern TUnk7F2B45F4 *lbl_801958A8 __asm__("lbl_801958A8");
+extern TTextureResourceHAL *lbl_801958A8 __asm__("lbl_801958A8");
 
-extern TUnk7F2B45F4 *lbl_801958AC __asm__("lbl_801958AC");
+extern TTextureResourceHAL *lbl_801958AC __asm__("lbl_801958AC");
 
 struct TUnkFXMeshData {
     TUINT8 m_aUnk00[0x18];

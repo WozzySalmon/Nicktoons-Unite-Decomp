@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 class TModel;
-class TUnk7F2A40E0;
+class TModelSceneObject;
 
 // Holds one model (4 bytes). Named after OpenBarnyard's TManagedModel, whose
 // CreateSceneObject is the same; the rest is older (no model manager here).
@@ -22,7 +22,7 @@ public:
     TBOOL CreateFromTRB(const TCHAR *a_szFileName);
     TBOOL SetModel(TModel *a_pModel);
     void Destroy();
-    TUnk7F2A40E0 *CreateSceneObject();
+    TModelSceneObject *CreateSceneObject();
 
     TModel *GetModel() const { return m_pModel; }
 

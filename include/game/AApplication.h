@@ -184,7 +184,7 @@ public:
     static TUnk7F0516D4 *Create() __asm__("Create__16ABINKMoviePlayer"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
-struct TUnk7F240314_C0 {
+struct AGameSettings {
     TFLOAT m_fUnk0;  // 0x00
     TFLOAT m_fUnk4;  // 0x04
     TUINT8 m_iUnk8;  // 0x08
@@ -198,9 +198,9 @@ struct TUnk7F240314_C0 {
     TUINT8 GetSpeakerMode();
     TBOOL IsValid();
 };
-class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
+class AGameProgress { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
 public:
-    TUnk7F2402AC() { Init(); }
+    AGameProgress() { Init(); }
     void Init();
     void ReachLevel(TINT a_iValue);
 
@@ -223,43 +223,43 @@ public:
 };
 
 // One save-slot record, 0x3C bytes. The state word is at 0x0 (0xC in
-// TUnk7F240314_C) and the slot's save data follows it.
-class TUnk7F240314_CSlot {
+// ASaveFileData) and the slot's save data follows it.
+class ASaveSlot {
 public:
     TINT m_iState;        // 0x0: 0 when empty
-    TUnk7F2402AC m_oData; // 0x4..0x3B
+    AGameProgress m_oData; // 0x4..0x3B
 };
 
-class TUnk7F240314_C {
+class ASaveFileData {
 public:
     void Init();
     // The main menu's save screens reach the slots through this (an inline
     // accessor: indexing m_aSlots directly folds the 0xC offset into the
     // base, not the index).
-    TUnk7F240314_CSlot *GetSlot(TINT a_iIndex) { return &m_aSlots[a_iIndex]; }
+    ASaveSlot *GetSlot(TINT a_iIndex) { return &m_aSlots[a_iIndex]; }
 
     TINT m_iUnk0;                   // 0x0
     TUINT m_uiUnk4;                 // 0x4
     TUINT m_uiUnk8;                 // 0x8
-    TUnk7F240314_CSlot m_aSlots[3]; // 0xC..0xBF
-    TUnk7F240314_C0 m_oUnkC0;        // 0xC0 (0xC bytes: AFB8's screen copies it)
+    ASaveSlot m_aSlots[3]; // 0xC..0xBF
+    AGameSettings m_oUnkC0;        // 0xC0 (0xC bytes: AFB8's screen copies it)
     TUINT8 m_uiUnkCC;                // 0xCC: bits 0 to 2 (the main menu's TUnk7F00A9AC counts them)
 };
-class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
+class ASaveFile { // 0x10 bytes, at AApplication+0x68
 public:
-    TUnk7F240314(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, TUINT a_uiHeaderSize);
-    ~TUnk7F240314();
+    ASaveFile(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, TUINT a_uiHeaderSize);
+    ~ASaveFile();
     void InitData();
     void InitHeader();
     void UpdateChecksum();
     TBOOL IsValid();
     TUINT32 CalculateChecksum();
-    void CopyFrom(TUnk7F240314 *a_pOther);
+    void CopyFrom(ASaveFile *a_pOther);
 
     TUINT m_uiSize;             // 0x00
     TUINT m_uiAllocSize;        // 0x04
     TUINT8 *m_pData;            // 0x08
-    TUnk7F240314_C *m_pUnkC;    // 0x0C
+    ASaveFileData *m_pUnkC;    // 0x0C
 };
 
 class ARenderer;
@@ -274,13 +274,13 @@ class TQuaternion;
 
 // An empty base like TSingleton, whose static is lbl_80195858 (this unit's
 // singleton keeps its address name).
-class TUnk7F055728Singleton {
+class ARendererSingleton {
 public:
-    inline TUnk7F055728Singleton();
-    inline ~TUnk7F055728Singleton();
+    inline ARendererSingleton();
+    inline ~ARendererSingleton();
 };
 
-class ARenderer : public TUnk7F055728Singleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
+class ARenderer : public ARendererSingleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
 public:
     ARenderer();
     void Update(TFLOAT a_fDeltaTime); // fn_7F055958
@@ -337,8 +337,8 @@ public:
     virtual ~ARenderer();
 };
 
-inline TUnk7F055728Singleton::TUnk7F055728Singleton() { ARenderer::ms_pSingleton = static_cast<ARenderer *>(this); }
-inline TUnk7F055728Singleton::~TUnk7F055728Singleton() { ARenderer::ms_pSingleton = TNULL; }
+inline ARendererSingleton::ARendererSingleton() { ARenderer::ms_pSingleton = static_cast<ARenderer *>(this); }
+inline ARendererSingleton::~ARendererSingleton() { ARenderer::ms_pSingleton = TNULL; }
 
 
 // The loading icon (code in game/Unk7F013380.cpp): a black picture over the
@@ -403,8 +403,8 @@ public:
     AGUISystem *m_pUnk5C;
     TUnk801956A0 *m_pUnk60;
     TUnk7F0516D4 *m_pUnk64;
-    TUnk7F240314 *m_pUnk68;
-    TUnk7F2402AC *m_pUnk6C;
+    ASaveFile *m_pUnk68;
+    AGameProgress *m_pUnk6C;
     TINT m_unk70;
     TINT m_unk74, m_unk78, m_unk7C;
     TFLOAT m_unk80;  // the longest frame time OnUpdate passes on

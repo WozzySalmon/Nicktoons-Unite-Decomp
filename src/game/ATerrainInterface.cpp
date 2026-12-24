@@ -3,7 +3,7 @@
 // manager singleton; ATerrainSection is the 0x2960-byte model node it keeps.
 #include <new>
 #define ATERRAININTERFACE_CPP
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ATerrainInterface.h"
 #include "game/ASkinShader.h"
@@ -162,7 +162,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         ATerrainSection *pSection = CreateSection(pEntity, sName);
         pSection->m_pNode2950 = pNode;
         TUnk7F28E5DC::ms_pInstance->RunCallback();
-        TUnk80196104::ms_pSingleton->CheckReset(1);
+        TResetMonitor::ms_pSingleton->CheckReset(1);
         if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
             pSection->m_pCollisionSet28E0 = new ACollisionModelSet();
             pSection->m_pCollisionSet28E0->Create(*pEntity->m_ppModel);

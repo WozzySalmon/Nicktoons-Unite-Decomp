@@ -76,10 +76,10 @@ extern const TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
 
 extern const TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
 
-TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
+TModelSceneObject *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 // The name is passed as a TString8 (the original keeps the temporary's
 // address in a register for its destructor).
-inline TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a_rName)
+inline TModelSceneObject *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a_rName)
 {
     return Unk7F2A498C(a_pModel, a_rName.m_pBuffer);
 }
@@ -188,7 +188,7 @@ TManagedModel *TUnk7F05ABDC::LoadModel(const TString8 &a_rPath)
 TRef<AModelInstance> TUnk7F05ABDC::CreateInstance()
 {
     TManagedModel *pModel = m_pModel;
-    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, MakeInstanceName(m_oName));
+    TModelSceneObject *pScene = Unk7F2A498C(pModel, MakeInstanceName(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, (TUnk7F2A7624 *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
@@ -272,5 +272,5 @@ void TUnk7F05ABDC::RenderInstances()
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it)
-        ((TUnk7F2A40E0 *)it.Value()->m_pUnk04)->RenderIfVisible();
+        ((TModelSceneObject *)it.Value()->m_pUnk04)->RenderIfVisible();
 }

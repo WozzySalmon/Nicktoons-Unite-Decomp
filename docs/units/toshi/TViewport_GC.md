@@ -8,7 +8,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   are not part of this unit: they are in the separate unit
   `toshi/TViewport_GC.cpp` (was `game/Unk7F2B6120.cpp`, 0x7F2B6120-0x7F2B66C0). Their
   `__asm__` labels are in `include/toshi/TViewport.h` and their symbols are
-  `fn_` names. `TUnk7F2B3F60::Update` keeps its label on slot 4 of that
+  `fn_` names. `TRenderContextGC::Update` keeps its label on slot 4 of that
   object's vtable (`fn_7F2B3FCC`), which `BeginSKU` calls.
 
 ## TViewport_GC (was Unk7F2B6120, NonMatching: 5 of 6 functions match)

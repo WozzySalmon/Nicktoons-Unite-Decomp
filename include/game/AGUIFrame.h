@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F21A4EC_H
-#define GAME_TUNK7F21A4EC_H
+#ifndef GAME_AGUIFRAME_H
+#define GAME_AGUIFRAME_H
 
 #include "game/T2GUIElement.h"
 #include "toshi/T2Array.h"
@@ -10,12 +10,12 @@
 class T2GUIPolygon;
 class T2GUITextureSection;
 
-// The look of a TUnk7F21A4EC (its constructor's a_ppNames): the texture
+// The look of a AGUIFrame (its constructor's a_ppNames): the texture
 // section names of the frame's four edges and four corners, the cells of
 // its 3x3 grid they go in (each icon's anchor), and the offsets of the
 // vertical side pieces (0x40), the horizontal ones (0x44) and the glow's
 // border (0x48).
-struct TUnk7F21A4ECStyle {
+struct AGUIFrameStyle {
     const TCHAR *m_apszNames[8];  // 0x00
     TINT m_aiCells[8];            // 0x20
     TFLOAT m_fUnk40;              // 0x40
@@ -23,18 +23,18 @@ struct TUnk7F21A4ECStyle {
     TFLOAT m_fBorder;             // 0x48
 };
 
-class TUnk7F21A4EC : public T2GUIElement {
+class AGUIFrame : public T2GUIElement {
 public:
-    TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
+    AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                  const TCHAR **a_ppNames);
-    virtual ~TUnk7F21A4EC();
+    virtual ~AGUIFrame();
     virtual void Render();
 
     // Set the picture's two colours (0xRRGGBBAA).
     void SetColourA(TUINT32 a_uiColour);
     void SetColourB(TUINT32 a_uiColour);
     void GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    // Place icon a_iIcon: a side piece (TUnk7F21A4EC::PlaceHorizontalPiece horizontal, TUnk7F21A4EC::PlaceVerticalPiece
+    // Place icon a_iIcon: a side piece (AGUIFrame::PlaceHorizontalPiece horizontal, AGUIFrame::PlaceVerticalPiece
     // vertical) between the pieces a_iIconB and a_iIconC.
     void PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos);
     void PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos);
@@ -57,7 +57,7 @@ public:
     T2GUIElement *m_pUnk9C; // 0x9C: this picture's children
     TINT m_iUnkA0;
     // The callers pass the style as its name table (lbl_800A5004).
-    const TUnk7F21A4ECStyle *GetStyle() const TSTRIPPED;
+    const AGUIFrameStyle *GetStyle() const TSTRIPPED;
 
     const TCHAR **m_ppUnkA4;     // 0xA4: the style
     TFLOAT m_fUnkA8;           // 0xA8
@@ -65,9 +65,9 @@ public:
     TINT m_iUnkB0;
 };
 
-inline const TUnk7F21A4ECStyle *TUnk7F21A4EC::GetStyle() const
+inline const AGUIFrameStyle *AGUIFrame::GetStyle() const
 {
-    return reinterpret_cast<const TUnk7F21A4ECStyle *>(m_ppUnkA4);
+    return reinterpret_cast<const AGUIFrameStyle *>(m_ppUnkA4);
 }
 
 #endif

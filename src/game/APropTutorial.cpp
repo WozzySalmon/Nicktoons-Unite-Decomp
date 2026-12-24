@@ -16,7 +16,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ANickToonsWorldState.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
@@ -203,7 +203,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
 
     const char *szLocale;
     a_pProperties->GetString(szLocale, "Locale");
-    m_iUnk174 = TUnk80195F28::ms_pSingleton->FindName(szLocale);
+    m_iUnk174 = ALocaleEnumMap::ms_pSingleton->FindName(szLocale);
 
     m_pUnk20->m_iUnk38 = 0;
 

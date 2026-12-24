@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F21B410_H
-#define GAME_TUNK7F21B410_H
+#ifndef GAME_ALOCATIONICON_H
+#define GAME_ALOCATIONICON_H
 
 #include "toshi/Defines.h"
 #include "game/T2GUIElement.h"
@@ -12,11 +12,11 @@ class ANTWorldEntity;
 class T2GUIPolygon;
 class T2GUIRectangle;
 
-class TUnk7F21B410 : public T2GUIElement {
+class ALocationIcon : public T2GUIElement {
 public:
-    TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName);
-    virtual ~TUnk7F21B410();
-    // Slot 1 (TUnk7F21B410::Tick): shows or hides the icon and moves it.
+    ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName);
+    virtual ~ALocationIcon();
+    // Slot 1 (ALocationIcon::Tick): shows or hides the icon and moves it.
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Slot 3 (fn_7F21BEB8): draws the children.
     virtual void Render();
@@ -24,7 +24,7 @@ public:
     // Sets the colour of the frame (fn_7F21BED8).
     void SetFrameColour(TINT a_iUnk);
     void SetArrowAngle(TFLOAT a_fAngle);
-    // Shows both pictures and places the icon at the screen's edge (TUnk7F21B410::PlaceAtScreenEdge).
+    // Shows both pictures and places the icon at the screen's edge (ALocationIcon::PlaceAtScreenEdge).
     void ShowAlways(TFLOAT a_fDeltaTime);
     void PlaceAtScreenEdge();
     void ShowWhenHidden(TFLOAT a_fDeltaTime);

@@ -48,7 +48,7 @@
 #include "game/TUnk7F20D7D0.h"
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "game/AGUISystem.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceMouse.h"

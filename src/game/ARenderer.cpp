@@ -100,9 +100,9 @@ public:
     virtual void Unk07() = 0;
 };
 
-class TUnk7F2B38EC {
+class TGCBuffer {
 public:
-    static void Unk7F2B3964() __asm__("Unk7F2B3964__12TUnk7F2B38EC");
+    static void Unk7F2B3964() __asm__("Unk7F2B3964__9TGCBuffer");
 };
 
 void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
@@ -245,7 +245,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             iMovie = 1;
     }
     ThrowFrameEvent();
-    TUnk7F2B38EC::Unk7F2B3964();
+    TGCBuffer::Unk7F2B3964();
     pRenderer->Unk05(a_fDeltaTime);
     pRenderer->Unk06();
     if (iMovie == 1)

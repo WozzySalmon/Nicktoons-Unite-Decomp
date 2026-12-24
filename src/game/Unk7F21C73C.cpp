@@ -10,7 +10,7 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TMemory.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "game/TUnk7F21863C.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/AInputMapManager.h"
@@ -345,7 +345,7 @@ TUnk7F05A510 *TUnk7F21D4E8::CreateTextureMaterial(ASysMaterial **a_ppMaterial, c
     (*a_ppMaterial)->Create(0);
     TString8 oName;
     oName.Format("%s.tga", a_szName);
-    TUnk7F05A510 *pTexture = TUnk7F05A498::ms_pSingleton->FindTexture((const TCHAR *)oName);
+    TUnk7F05A510 *pTexture = ATextureLibraryManager::ms_pSingleton->FindTexture((const TCHAR *)oName);
     TINT iTexture = (TINT)pTexture->m_pTexture;
     if (iTexture == 0)
         iTexture = TUnk80196130::ms_pSingleton->m_iUnk8;

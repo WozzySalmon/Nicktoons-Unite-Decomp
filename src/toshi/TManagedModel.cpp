@@ -63,9 +63,9 @@ void TManagedModel::Destroy()
     }
 }
 
-TUnk7F2A40E0 *TManagedModel::CreateSceneObject()
+TModelSceneObject *TManagedModel::CreateSceneObject()
 {
-    TUnk7F2A40E0 *pSceneObject = new TUnk7F2A40E0();
+    TModelSceneObject *pSceneObject = new TModelSceneObject();
     pSceneObject->Create(this);
     return pSceneObject;
 }

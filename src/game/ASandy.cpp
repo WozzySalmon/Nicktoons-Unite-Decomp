@@ -29,7 +29,7 @@
 #include "game/TUnk7F01D9B8.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/ANickToonsWorldState.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TColor.h"
 #include "toshi/TStringManager.h"
@@ -153,7 +153,7 @@ void ASandy::PostCreate()
 {
     m_pUnk2FC = ANTWorldEntity::FindEntity(m_strUnk2F8);
     m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2FC);
-    m_pUnk2F0 = new TUnk7F21B410(this, GetFaceName());
+    m_pUnk2F0 = new ALocationIcon(this, GetFaceName());
     m_pUnk2F0->SetFrameColour(s_iIconColour);
     ANTCharEntity::PostCreate();
 }

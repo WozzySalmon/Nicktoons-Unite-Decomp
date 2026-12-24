@@ -32,7 +32,7 @@ TRenderGCInterface::~TRenderGCInterface()
 TINT TRenderGCInterface::Create()
 {
     if (TRenderInterface::Create() != 0) {
-        m_p6B4 = new TUnk7F2B5658();
+        m_p6B4 = new TTextureFactoryHAL();
         return 1;
     }
     return 0;
@@ -119,7 +119,7 @@ void TRenderGCInterface::DestroyCapture(void *a_pCapture)
         p->Unk00(3);
 }
 
-TRenderContext *TRenderGCInterface::CreateRenderContext() { return new TUnk7F2B3F60(this); }
+TRenderContext *TRenderGCInterface::CreateRenderContext() { return new TRenderContextGC(this); }
 
 void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 {

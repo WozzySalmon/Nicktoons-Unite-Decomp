@@ -140,7 +140,7 @@ public:
 
 // A screen with three entries (0x30 bytes, game/Unk7F00A9AC.cpp): texts
 // 0x104, 0x107 and 0x108; as many are enabled as the save data has bits
-// set in TUnk7F240314_C::m_uiUnkCC. It goes back to
+// set in ASaveFileData::m_uiUnkCC. It goes back to
 // TUnk7F00ACE8 when the menu closes.
 class TUnk7F00A9AC : public TUnk7F00B270 {
 public:
@@ -265,7 +265,7 @@ public:
     TINT m_aiOldValues[4];        // 0x50: the toggles' values when the screen opened
 };
 
-class TUnk7F240314;
+class ASaveFile;
 
 // The save-slot screens' base (game/Unk7F00E674.cpp): a menu of the three
 // slots of a_pMemory's save data, each showing its level, its icon and
@@ -274,7 +274,7 @@ class TUnk7F240314;
 // TUnk7F00D59C. With a_bDisableEmpty, empty slots can't be chosen.
 class TUnk7F00E674 : public TUnk7F00B270 {
 public:
-    TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory, TBOOL a_bDisableEmpty);
+    TUnk7F00E674(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory, TBOOL a_bDisableEmpty);
     virtual void Open();
     virtual ~TUnk7F00E674();
     virtual void Close();
@@ -288,7 +288,7 @@ public:
     // Shows the empty slots as empty.
     void MarkEmptySlots();
 
-    TUnk7F240314 *m_pMemory;  // 0x18
+    ASaveFile *m_pMemory;  // 0x18
     TINT m_iSlot;             // 0x1C
     TUINT8 m_aUnk20[0xC0];    // 0x20
     Entry m_aEntries[3];      // 0xE0
@@ -302,7 +302,7 @@ public:
 // TUnk7F00F70C.
 class TUnk7F00F7F0 : public TUnk7F00E674 {
 public:
-    TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
+    TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory);
     virtual ~TUnk7F00F7F0();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Open();
@@ -318,7 +318,7 @@ public:
 // never played starts a new game (TUnk7F00C614 otherwise).
 class TUnk7F00AFB8 : public TUnk7F00E674 {
 public:
-    TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
+    TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory);
     virtual ~TUnk7F00AFB8();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Open();
@@ -334,7 +334,7 @@ class TUnk7F20E260;
 // the load screen.
 class TUnk7F00C614 : public TUnk7F00B270 {
 public:
-    TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
+    TUnk7F00C614(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory);
     virtual ~TUnk7F00C614();
     virtual void Open();
     virtual void Close();
@@ -369,7 +369,7 @@ public:
     TINT m_iUnk44;                   // 0x44
     TINT m_iNumShown;                // 0x48: the page's entries that can be chosen
     TUnk7F20E260 *m_apArrows[2];     // 0x4C: up, down
-    TUnk7F240314 *m_pMemory;         // 0x54
+    ASaveFile *m_pMemory;         // 0x54
 };
 
 // The save/load screen (0x2C bytes, game/Unk7F00D43C.cpp): two entries,
@@ -397,7 +397,7 @@ public:
 
     TINT m_iUnk18;              // 0x18
     TUnk7F00D59C *m_pSelf;      // 0x1C: the entries' callbacks get its address
-    TUnk7F240314 *m_pMemory;    // 0x20
+    ASaveFile *m_pMemory;    // 0x20
     TINT m_iSaveAnswer;         // 0x24: TUnk7F00F70C's result
     TINT m_iAnswer;             // 0x28: the question's answer
 };

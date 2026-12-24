@@ -3,7 +3,7 @@
 
 #include "toshi/TMatrix44.h"
 
-class TUnk7F2B45F4;
+class TTextureResourceHAL;
 
 // The 4-byte register block the GX texture helpers receive in r3. Callers
 // pass the texture object and its sub-blocks at 0x20, 0x48 and 0x54.

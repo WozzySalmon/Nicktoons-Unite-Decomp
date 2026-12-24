@@ -370,6 +370,14 @@ same order, most of them the same code (proof per class in Volcano Island's
 | `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `T2GUIRenderer`, `T2GUITextureSection`, `A2GUIRenderer` | `TUnkGUIElement`, `TUnkGUIElementNode`, `TUnk7F2AE338`, `TUnk7F2AE5C0`, `TUnk7F2AE940`, `TUnk7F2AE894`, `TUnk7F2AECAC`, `TUnk7F038FFC` |
 | `TVibrator` | `TUnk7F2ABEBCEntry` |
 | `ACollisionFunctor` | `TUnk7F1808E0Base` |
+| `ACollisionHitPool`, `ACollisionManager2BoxQuery`, `AFollowPositions`, `ATeleportSearch` | `TUnk7F0628F4`, `TUnk801958E8BoxQuery`, `TUnk7F0A8010`, `TUnk7F0B2034` |
+| `AGUIFrame`, `AGUIFrameStyle`, `ALocationIcon`, `ALocaleEnumMap`, `ADiscErrorScreen` | `TUnk7F21A4EC`, `TUnk7F21A4ECStyle`, `TUnk7F21B410`, `TUnk80195F28`, `TUnk80195F48` |
+| `AMaterialLibrary`, `AMaterialLibraryManagerList`, `ATextureLibraryManager`, `ATPLFile` | `TUnk7F060FA4`, `TUnk7F060BF0`, `TUnk7F05A498`, `TUnk7F24547C` |
+| `AMusicManager`, `AMusicCommand` and its five commands, `AMusicPosition` | `TUnk80195710`, `TUnk80195710Command` ..., `TUnk80195710Params` |
+| `ASaveFile`, `ASaveFileData`, `ASaveSlot`, `AGameSettings`, `AGameProgress` | `TUnk7F240314`, `TUnk7F240314_C`, `..._CSlot`, `..._C0`, `TUnk7F2402AC` |
+| `T2GenericDynamicStack`, `T2DynamicStack`, `TModelSceneObject`, `TRenderContextGC` | `TUnk7F299EC0`, `TUnk7F299EC0Stack`, `TUnk7F2A40E0`, `TUnk7F2B3F60` |
+| `TGCBufferNode`, `TGCBuffer`, `TGCSingleBuffer`, `TGCDoubleBuffer`, `TGCImmediateBuffer` | `TUnk7F2B3908`, `TUnk7F2B38EC`, `TUnk7F2B39D4`, `TUnk7F2B3B28`, `TUnk7F2B3DA0` |
+| `TResetMonitor`, `TResetThread`, `TTextureFactoryHAL`, `TTextureResourceHAL` | `TUnk80196104`, `TUnk7F2AF838`, `TUnk7F2B5658`, `TUnk7F2B45F4` |
 
 Similar only in role, so they keep their address: `TUnk7F02132C` (the model
 factory there) and `TUnk7F062758` (the entity factory).

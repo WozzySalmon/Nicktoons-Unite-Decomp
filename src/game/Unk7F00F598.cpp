@@ -4,7 +4,7 @@
 #include "game/TUnk7F00B270.h"
 #include "game/AGoddardSaveState.h"
 
-TUnk7F00F598::TUnk7F00F598(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory)
+TUnk7F00F598::TUnk7F00F598(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;

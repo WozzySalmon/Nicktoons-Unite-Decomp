@@ -101,7 +101,7 @@ void TUnk7F03800C::DestroyPictures()
         }
     }
     if (m_uiUnk4C != 0) {
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_uiUnk4C);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_uiUnk4C);
         m_uiUnk4C = 0;
     }
 }
@@ -110,7 +110,7 @@ void TUnk7F03800C::LoadLibrary(const TCHAR *a_szName)
 {
     TString8 strSuffix("16");
     TString8 strName(a_szName);
-    TUnk7F05A498 *pLibs = TUnk7F05A498::ms_pSingleton;
+    ATextureLibraryManager *pLibs = ATextureLibraryManager::ms_pSingleton;
     TCHAR szPath[0x100];
     if (lbl_80195708 == 1) {
         TINT iDot = strName.FindReverse('.', -1);

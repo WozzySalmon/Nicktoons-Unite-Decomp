@@ -1,4 +1,4 @@
-// Unit 0x7F05A498-0x7F05ABDC: TUnk7F05A498.
+// Unit 0x7F05A498-0x7F05ABDC: ATextureLibraryManager.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
@@ -65,7 +65,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F1ACA78.h"
 
-// A texture record of TUnk7F05A498's lists (0x20 bytes).
+// A texture record of ATextureLibraryManager's lists (0x20 bytes).
 class TUnk7F05A510Node : public T2GenericDList::Node {
 public:
     TUnk7F05A510Node() : m_pUnk08(TNULL), m_iUnk18(0), m_iUnk1C(0) {}
@@ -121,17 +121,17 @@ public:
 };
 
 
-TUnk7F05A498::TUnk7F05A498()
+ATextureLibraryManager::ATextureLibraryManager()
 {
 }
 
-TUnk7F05A498::~TUnk7F05A498()
+ATextureLibraryManager::~ATextureLibraryManager()
 {
     DeleteFreeRecords();
 }
 
 // Finds the record of the texture with a name (TNULL if there is none).
-TUnk7F05A510 *TUnk7F05A498::FindTexture(const TCHAR *a_szName)
+TUnk7F05A510 *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
 {
     if (TStringManager::String8Length(a_szName) <= 0)
         return TNULL;
@@ -145,7 +145,7 @@ TUnk7F05A510 *TUnk7F05A498::FindTexture(const TCHAR *a_szName)
 }
 
 // Loads a texture library file and registers its textures.
-TINT TUnk7F05A498::LoadLibrary(const TCHAR *a_szName)
+TINT ATextureLibraryManager::LoadLibrary(const TCHAR *a_szName)
 {
     TTRB *pTRB = new TTRB;
     pTRB->Load(a_szName, 0);
@@ -153,7 +153,7 @@ TINT TUnk7F05A498::LoadLibrary(const TCHAR *a_szName)
 }
 
 // Registers every texture of a loaded library as a record.
-void *TUnk7F05A498::RegisterLibrary(TTRB *a_pTRB)
+void *ATextureLibraryManager::RegisterLibrary(TTRB *a_pTRB)
 {
     TTextureTable *pTable = (TTextureTable *)a_pTRB->GetSymbolAddress("TTL");
     TTextureLibrary *pLibrary = new TTextureLibrary(a_pTRB);
@@ -174,7 +174,7 @@ void *TUnk7F05A498::RegisterLibrary(TTRB *a_pTRB)
 }
 
 // Unloads a library: its records go back to the free list.
-void TUnk7F05A498::UnloadLibrary(TINT a_iLibrary)
+void ATextureLibraryManager::UnloadLibrary(TINT a_iLibrary)
 {
     TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
     for (TINT i = 0; i < pLibrary->m_oRecords.Size(); i++) {
@@ -192,13 +192,13 @@ void TUnk7F05A498::UnloadLibrary(TINT a_iLibrary)
 
 // Deletes the unused records.
 // Makes the 0x400 unused texture records.
-void TUnk7F05A498::Init()
+void ATextureLibraryManager::Init()
 {
     for (TINT i = 0; i < 0x400; i++)
         m_oFree.PushBack(new TUnk7F05A510Node);
 }
 
-void TUnk7F05A498::DeleteFreeRecords()
+void ATextureLibraryManager::DeleteFreeRecords()
 {
     m_oFree.DeleteAll();
 }

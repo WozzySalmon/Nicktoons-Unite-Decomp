@@ -5,7 +5,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TSingleton.h"
 
-class TUnk7F2402AC;
+class AGameProgress;
 
 // The weapon-state manager (0x520 bytes), a TSingleton (pointer at
 // lbl_80195C40).
@@ -45,7 +45,7 @@ public:
     TINT GetEnergyCost(TINT a_iWeapon, TINT a_iFlag);
     void StoreToSave();
     // Loads the weapons' state bytes and timers from save data.
-    void LoadFromSave(const TUnk7F2402AC *a_pSave);
+    void LoadFromSave(const AGameProgress *a_pSave);
     void UpgradeWeapon(TINT a_iWeapon, TINT a_iValue);
     void SetUnlockAllCheat(TINT a_iValue);
 

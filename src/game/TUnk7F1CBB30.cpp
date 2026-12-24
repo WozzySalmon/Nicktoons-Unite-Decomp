@@ -12,7 +12,7 @@
 #include "game/TUnk7F1D08E0.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/ANickToonsWorldState.h"
@@ -239,7 +239,7 @@ void TUnk7F1CBB30::Update(TFLOAT a_fDeltaTime)
 
     // The music plays only while its slider is not selected.
     if (m_iUnk144 == 1) {
-        TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
+        AMusicManager *pMusic = AMusicManager::ms_pSingleton;
         if (m_pUnk128 == m_pMenu->m_pUnkC->m_pUnkB8) {
             if (m_iUnk140 == 1) {
                 ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);

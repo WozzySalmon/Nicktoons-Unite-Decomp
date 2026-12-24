@@ -11,7 +11,7 @@
 #include "game/AInputMapManager.h"
 #include "game/T2GUIFont.h"
 #include "game/TUnk7F203B2C.h"
-#include "game/TUnk7F24547C.h"
+#include "game/ATPLFile.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextBox.h"
 #include "game/TUnk801956C0.h"
@@ -39,7 +39,7 @@ SaveLoadSKU *SaveLoadSKU::ms_pSingleton = TNULL;
 // The memory card file's name (game/Unk7F24187C.cpp reads it).
 const TCHAR *g_szSaveFileName __asm__("lbl_80195F24") = "NToons05";
 
-SaveLoadSKU::SaveLoadSKU(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground) : SaveLoad(a_pSaveData, a_bBackground)
+SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad(a_pSaveData, a_bBackground)
 {
     m_iMode = 7;
     m_fTextTime = 0.0f;
@@ -251,11 +251,11 @@ void SaveLoadSKU::FillSaveComment()
     TStringManager::StringUnicodeToChar(pComment, wszText, -1);
     T2Locale::ms_pSingleton->GetString(wszText2, 0x40, 0x3E5);
     TStringManager::StringUnicodeToChar(pComment2, wszText2, -1);
-    TUnk7F24547C oBanner;
+    ATPLFile oBanner;
     oBanner.m_pFile = m_pBanner;
     void *pBannerData = oBanner.GetImageData(oBanner.GetImageHeader(0));
     TUtil::MemCopy(pComment + 0x40, pBannerData, 0x1800);
-    TUnk7F24547C oIcon;
+    ATPLFile oIcon;
     oIcon.m_pFile = m_pIcon;
     void *pIconData = oIcon.GetImageData(oIcon.GetImageHeader(0));
     TUtil::MemCopy(pComment + 0x1840, pIconData, 0x800);

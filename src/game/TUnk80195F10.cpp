@@ -6,8 +6,8 @@
 #include "game/SaveLoad.h"
 #include "game/ASaveLoadJobs.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk7F060BF0.h"
-#include "game/TUnk80195710.h"
+#include "game/AMaterialLibraryManagerList.h"
+#include "game/AMusicManager.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TModel.h"
 
@@ -35,8 +35,8 @@ void TUnk80195F10::RunJobs()
             m_pCurrentJob->m_bIsFinished = bDone;
             m_pCurrentJob = TNULL;
             if (IsListEmpty(&m_PendingJobs)) {
-                TUnk80195710::ms_pSingleton->HoldCommands(0);
-                TUnk80195710::ms_pSingleton->SetPausedOverTime(0, 1.0f);
+                AMusicManager::ms_pSingleton->HoldCommands(0);
+                AMusicManager::ms_pSingleton->SetPausedOverTime(0, 1.0f);
             }
         }
     }
@@ -65,8 +65,8 @@ void TUnk80195F10::AddActiveJob(T2GenericDList::Node *a_pNode)
 void TUnk80195F10::AddPendingJob(T2GenericDList::Node *a_pNode)
 {
     if (!HasJobs()) {
-        TUnk80195710::ms_pSingleton->SetPausedOverTime(1, 1.0f);
-        TUnk80195710::ms_pSingleton->HoldCommands(1);
+        AMusicManager::ms_pSingleton->SetPausedOverTime(1, 1.0f);
+        AMusicManager::ms_pSingleton->HoldCommands(1);
     }
     ((AMainThreadJob *)a_pNode)->m_bIsFinished = TFALSE;
     PushPendingBack(&m_PendingJobs, a_pNode);
@@ -96,7 +96,7 @@ void TUnk7F23F250::Process()
 // fn_7F23F294
 void TUnk7F23F294::Process()
 {
-    m_pJob->m_unk50 = TUnk7F060BF0::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
+    m_pJob->m_unk50 = AMaterialLibraryManagerList::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
 }
 
 // fn_7F23F2D8
@@ -190,7 +190,7 @@ TBOOL AMatLibLoaderJob::RunJob()
 {
     TTRBStreamJob *pJob = &m_oStreamJob;
     if (pJob->m_bIsProcessed) {
-        m_pMatLib = TUnk7F05A498::ms_pSingleton->RegisterLibrary(pJob->m_pTRB);
+        m_pMatLib = ATextureLibraryManager::ms_pSingleton->RegisterLibrary(pJob->m_pTRB);
         return TTRUE;
     }
     return TFALSE;

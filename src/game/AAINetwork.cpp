@@ -14,7 +14,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F1808E0Base.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include "game/Unk7F28E5DC.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
@@ -82,7 +82,7 @@ void AAINetwork::Clear()
     if (m_iUnk0C == 0) {
         while (!m_pLinks->IsEmpty()) {
             TUnk7F28E5DC::ms_pInstance->RunCallback();
-            TUnk80196104::ms_pSingleton->CheckReset(1);
+            TResetMonitor::ms_pSingleton->CheckReset(1);
             AAILink *pLink = (AAILink *)m_pLinks->PopBack();
             if (pLink)
                 delete pLink;
@@ -610,7 +610,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
 TBOOL AAINetwork::Load(const TString8 &a_rFileName)
 {
     TUnk7F28E5DC::ms_pInstance->RunCallback();
-    TUnk80196104::ms_pSingleton->CheckReset(1);
+    TResetMonitor::ms_pSingleton->CheckReset(1);
 
     Clear();
 
@@ -631,11 +631,11 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
 
         LoadNodes(pHeader->pNodes, pHeader->iNodeCount, ppNodes, MAX_FILE_NODES, uiVersion);
         TUnk7F28E5DC::ms_pInstance->RunCallback();
-        TUnk80196104::ms_pSingleton->CheckReset(1);
+        TResetMonitor::ms_pSingleton->CheckReset(1);
 
         LoadLinks(pHeader->pLinks, pHeader->iLinkCount, ppNodes, MAX_FILE_NODES, uiVersion);
         TUnk7F28E5DC::ms_pInstance->RunCallback();
-        TUnk80196104::ms_pSingleton->CheckReset(1);
+        TResetMonitor::ms_pSingleton->CheckReset(1);
 
         if (ppNodes)
             delete[] ppNodes;
@@ -644,7 +644,7 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
     }
 
     TUnk7F28E5DC::ms_pInstance->RunCallback();
-    TUnk80196104::ms_pSingleton->CheckReset(1);
+    TResetMonitor::ms_pSingleton->CheckReset(1);
 
     if (bLoaded) {
         TFLOAT fMin = -400.0f;
@@ -677,7 +677,7 @@ void AAINetwork::LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNode
     for (TINT i = 0; i < a_iCount; i++) {
         if (i == 5000) {
             TUnk7F28E5DC::ms_pInstance->RunCallback();
-            TUnk80196104::ms_pSingleton->CheckReset(1);
+            TResetMonitor::ms_pSingleton->CheckReset(1);
         }
 
         AAINode *pNodeA = a_ppNodes[a_pLinks[i].iNodeA];

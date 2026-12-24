@@ -19,7 +19,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "game/AApplication.h"
 
@@ -73,15 +73,15 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
 
     const char *szName;
     a_pProperties->GetString(szName, "BumpLinesStart");
-    m_iUnk270 = TUnk80195F28::ms_pSingleton->FindName(szName);
+    m_iUnk270 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesIncomplete");
-    m_iUnk274 = TUnk80195F28::ms_pSingleton->FindName(szName);
+    m_iUnk274 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesUponCompletion");
-    m_iUnk278 = TUnk80195F28::ms_pSingleton->FindName(szName);
+    m_iUnk278 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesJustCompleted");
-    m_iUnk27C = TUnk80195F28::ms_pSingleton->FindName(szName);
+    m_iUnk27C = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesMoveOn");
-    m_iUnk280 = TUnk80195F28::ms_pSingleton->FindName(szName);
+    m_iUnk280 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
 }
 
 void AActorTokenMiniGame::PostCreate()

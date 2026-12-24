@@ -1,16 +1,16 @@
-// Unit 0x7F246108-0x7F2465C0: the disc error screen (TUnk80195F48,
-// include/game/TUnk80195F48.h). The Ice and OPCODE collision libraries
+// Unit 0x7F246108-0x7F2465C0: the disc error screen (ADiscErrorScreen,
+// include/game/ADiscErrorScreen.h). The Ice and OPCODE collision libraries
 // follow it (game/Unk7F2465C0.cpp).
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk80195F48.h"
+#include "game/ADiscErrorScreen.h"
 #include "game/Unk7F28E5DC.h"
 #include "game/AMoviePlayer.h"
 #include "game/ABINKMoviePlayer.h"
 #include "game/TUnk7F02FA7C.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 
 // Nintendo's DVD library (main.dol): the drive's status, and whether the
 // drive is ready again.
@@ -52,30 +52,30 @@ extern "C" const TCHAR *lbl_800B6F40[][5];
 // the screen came up.
 static signed char s_abChannelPaused[64];
 
-void TUnk80195F48::CheckCallback()
+void ADiscErrorScreen::CheckCallback()
 {
     if (IsSingletonCreated())
         ms_pSingleton->Check();
 }
 
-TUnk80195F48::TUnk80195F48()
+ADiscErrorScreen::ADiscErrorScreen()
 {
     new TUnk7F28E5DC(CheckCallback);
 }
 
-TUnk80195F48::~TUnk80195F48()
+ADiscErrorScreen::~ADiscErrorScreen()
 {
     if (TUnk7F28E5DC::ms_pInstance)
         delete TUnk7F28E5DC::ms_pInstance;
 }
 
-void TUnk80195F48::Check()
+void ADiscErrorScreen::Check()
 {
     if (IsError())
         Show();
 }
 
-TBOOL TUnk80195F48::IsError()
+TBOOL ADiscErrorScreen::IsError()
 {
     switch (fn_800228E8()) {
         case -1:
@@ -89,7 +89,7 @@ TBOOL TUnk80195F48::IsError()
     }
 }
 
-void TUnk80195F48::Show()
+void ADiscErrorScreen::Show()
 {
     const TCHAR *szMessage = "Unknown Disc Error.";
     ResetLanguage();
@@ -101,7 +101,7 @@ void TUnk80195F48::Show()
         if (szStatus)
             szMessage = szStatus;
         if (iStatus != -1)
-            TUnk80196104::ms_pSingleton->CheckReset(1);
+            TResetMonitor::ms_pSingleton->CheckReset(1);
         fn_7F2D77C0();
         fn_80041DFC();
         fn_80041AAC(45, (lbl_800E8564.m_uiHeight >> 1) - 36, szMessage);
@@ -111,12 +111,12 @@ void TUnk80195F48::Show()
     ResumeEverything();
 }
 
-void TUnk80195F48::ResetLanguage()
+void ADiscErrorScreen::ResetLanguage()
 {
     m_iUnk04 = 0;
 }
 
-const TCHAR *TUnk80195F48::GetMessage(TINT a_iStatus)
+const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
         case 5:
@@ -134,7 +134,7 @@ const TCHAR *TUnk80195F48::GetMessage(TINT a_iStatus)
     }
 }
 
-void TUnk80195F48::PauseEverything()
+void ADiscErrorScreen::PauseEverything()
 {
     fn_80041F58();
     fn_80041A44();
@@ -163,7 +163,7 @@ void TUnk80195F48::PauseEverything()
     }
 }
 
-void TUnk80195F48::ResumeEverything()
+void ADiscErrorScreen::ResumeEverything()
 {
     fn_800420C8();
 

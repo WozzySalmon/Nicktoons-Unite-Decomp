@@ -1,5 +1,5 @@
 // Unit 0x7F2A40E0-0x7F2A4778 (was part of game/Unk7F2A3C18.cpp):
-// TUnk7F2A40E0 (include/toshi/Unk7F2A40E0.h), OpenBarnyard's TSceneObject.
+// TModelSceneObject (include/toshi/Unk7F2A40E0.h), OpenBarnyard's TSceneObject.
 
 #include <new>
 #include "toshi/Unk7F2A40E0.h"
@@ -28,19 +28,19 @@ static inline const T &SceneMax(const T &a_rA, const T &a_rB)
 
 // The flags are set to 0 before 3: the zero is kept in a saved register
 // across the transform's constructor only in this form.
-TUnk7F2A40E0::TUnk7F2A40E0() : m_pModelRef(TNULL), m_pModelInstance(TNULL), m_eFlags(0)
+TModelSceneObject::TModelSceneObject() : m_pModelRef(TNULL), m_pModelInstance(TNULL), m_eFlags(0)
 {
     m_fOpacity = 1.0f;
     m_eFlags = FLAGS_SKELETON_UPDATE | FLAGS_DISTANCE_CULLING;
     m_fShadeCoeff = 0.0f;
 }
 
-TUnk7F2A40E0::~TUnk7F2A40E0()
+TModelSceneObject::~TModelSceneObject()
 {
     DestroyModelInstance();
 }
 
-TBOOL TUnk7F2A40E0::Create(TManagedModel *a_pModelRef)
+TBOOL TModelSceneObject::Create(TManagedModel *a_pModelRef)
 {
     m_eFlags |= FLAGS_HAS_INSTANCE;
     m_pModelRef = a_pModelRef;
@@ -59,7 +59,7 @@ TBOOL TUnk7F2A40E0::Create(TManagedModel *a_pModelRef)
     return TTRUE;
 }
 
-void TUnk7F2A40E0::DestroyModelInstance()
+void TModelSceneObject::DestroyModelInstance()
 {
     if (m_pModelInstance) {
         m_pModelInstance->Delete();
@@ -68,12 +68,12 @@ void TUnk7F2A40E0::DestroyModelInstance()
     }
 }
 
-void TUnk7F2A40E0::Update(TFLOAT a_fDeltaTime)
+void TModelSceneObject::Update(TFLOAT a_fDeltaTime)
 {
     m_pModelInstance->Update(a_fDeltaTime);
 }
 
-TSTRIPPED void TUnk7F2A40E0::ResetShadeCoeff()
+TSTRIPPED void TModelSceneObject::ResetShadeCoeff()
 {
     m_fShadeCoeff = 0.0f;
 }
@@ -105,7 +105,7 @@ static inline void TransformSphere(TSphere &a_rSphere, const TMatrix44 &a_rcMatr
     TMatrix44::TransformVector(a_rSphere.m_Origin, a_rcMatrix, a_rSphere.m_Origin);
 }
 
-TBOOL TUnk7F2A40E0::RenderIfVisible()
+TBOOL TModelSceneObject::RenderIfVisible()
 {
     // CONSTLOCAL: reference FOV for the LOD distance adjustment. The name is a guess.
     const TFLOAT fReferenceFOV = 1.0f;
@@ -212,13 +212,13 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     return TTRUE;
 }
 
-void TUnk7F2A40E0::Delete()
+void TModelSceneObject::Delete()
 {
     if (this)
         delete this;
 }
 
-void TUnk7F2A40E0::SetTextureStages(TINT8 a_iStage0, TINT8 a_iStage1, TINT8 a_iStage2, TINT8 a_iStage3)
+void TModelSceneObject::SetTextureStages(TINT8 a_iStage0, TINT8 a_iStage1, TINT8 a_iStage2, TINT8 a_iStage3)
 {
     m_aTextureStages[0] = a_iStage0;
     m_aTextureStages[1] = a_iStage1;
@@ -226,7 +226,7 @@ void TUnk7F2A40E0::SetTextureStages(TINT8 a_iStage0, TINT8 a_iStage1, TINT8 a_iS
     m_aTextureStages[3] = a_iStage3;
 }
 
-void TUnk7F2A40E0::SetTextureAlphas(TUINT8 a_uiAlpha0, TUINT8 a_uiAlpha1, TUINT8 a_uiAlpha2, TUINT8 a_uiAlpha3)
+void TModelSceneObject::SetTextureAlphas(TUINT8 a_uiAlpha0, TUINT8 a_uiAlpha1, TUINT8 a_uiAlpha2, TUINT8 a_uiAlpha3)
 {
     m_aTextureAlphas[0] = a_uiAlpha0;
     m_aTextureAlphas[1] = a_uiAlpha1;

@@ -31,7 +31,7 @@ public:
     void Delete() TSTRIPPED;
 
     // OpenBarnyard's; inlined everywhere.
-    class TUnk7F2A40E0 *GetSceneObject() const TSTRIPPED;
+    class TModelSceneObject *GetSceneObject() const TSTRIPPED;
 
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
@@ -205,6 +205,6 @@ inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
 // Compares the first word of a TRef's pointer with a_iUnk (defined in game/ADoomsdayTrooper.cpp).
 TBOOL RefDiffers(TINT a_iUnk, TRef<AModelInstance> *a_pRef);
 
-inline class TUnk7F2A40E0 *AModelInstance::GetSceneObject() const { return (class TUnk7F2A40E0 *)m_pUnk04; }
+inline class TModelSceneObject *AModelInstance::GetSceneObject() const { return (class TModelSceneObject *)m_pUnk04; }
 
 #endif

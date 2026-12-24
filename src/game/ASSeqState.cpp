@@ -24,7 +24,7 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D30.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
@@ -59,7 +59,7 @@ ASSeqState::~ASSeqState()
     TBOOL bChanged = TFALSE;
     for (TINT i = 0; i < 4; i++) {
         if (m_aiUnk138[i]) {
-            TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
+            ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
             m_aiUnk138[i] = 0;
             bChanged = TTRUE;
         }
@@ -86,7 +86,7 @@ void ASSeqState::ClearTextSlots()
             m_aUnk158[i].SetFlag(1, TFALSE);
             m_aUnk158[i].m_oTransform.SetIdentity();
             if (m_aiUnk138[i]) {
-                TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
+                ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
                 m_aiUnk138[i] = 0;
             }
         }
@@ -132,7 +132,7 @@ void ASSeqState::OnInsertion()
     m_fUnkCC = 0.0f;
     TUnk80195AE0::ms_pSingleton->SetAllFrozen(1);
     m_iUnkC0 = 1;
-    TUnk80195710::ms_pSingleton->SetPausedOverTime(1, 1.0f);
+    AMusicManager::ms_pSingleton->SetPausedOverTime(1, 1.0f);
     AGameState::OnInsertion();
 
     m_pUnk38C = new TUnk7F21863C;
@@ -187,7 +187,7 @@ void ASSeqState::OnRemoval()
     TUnk80195AE0::ms_pSingleton->SetAllFrozen(0);
     TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
-    TUnk80195710::ms_pSingleton->SetPausedOverTime(0, 1.0f);
+    AMusicManager::ms_pSingleton->SetPausedOverTime(0, 1.0f);
     SetVibrationDisabled(0);
     AGameState::OnRemoval();
 }
@@ -242,8 +242,8 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk3A4 = 1;
         return TFALSE;
     }
-    TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
-    if (TUnk80195710::IsSingletonCreated() == TTRUE && m_iUnk3A4 == 1 && pMusic->IsPaused() == 0) {
+    AMusicManager *pMusic = AMusicManager::ms_pSingleton;
+    if (AMusicManager::IsSingletonCreated() == TTRUE && m_iUnk3A4 == 1 && pMusic->IsPaused() == 0) {
         m_iUnk3A4 = 0;
         pMusic->SetPausedOverTime(1, 1.0f);
     }
@@ -318,7 +318,7 @@ void ASSeqState::HideMessage()
                 m_aUnk158[i].SetFlag(1, TFALSE);
                 m_aUnk158[i].GetTransform().SetIdentity();
                 if (m_aiUnk138[i]) {
-                    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
+                    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
                     m_aiUnk138[i] = 0;
                 }
             }
@@ -359,7 +359,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         }
     }
     if (GetPortraitFile(a_iCharacter)) {
-        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
+        m_aiUnk138[iSlot] = ATextureLibraryManager::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
         Unk7F2AEFB4();
     }
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);

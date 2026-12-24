@@ -28,10 +28,10 @@ public:
 };
 
 // Five owners and the five that are in use (0x30 bytes).
-class TUnk7F0628F4 {
+class ACollisionHitPool {
 public:
-    TUnk7F0628F4();
-    ~TUnk7F0628F4();
+    ACollisionHitPool();
+    ~ACollisionHitPool();
 
     TUnk7F062758 *NewOwner(TINT a_iUnk);
     void ReturnOwner(TUnk7F062758 *a_pOwner);

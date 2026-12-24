@@ -28,13 +28,13 @@ TBOOL TIndexPoolResource::Create(TIndexFactoryResourceInterface *a_pFactory, TUI
 
     switch (uiType) {
         case 1:
-            m_pUnk38 = new TUnk7F2B39D4(uiSize, 0x20, bFlag);
+            m_pUnk38 = new TGCSingleBuffer(uiSize, 0x20, bFlag);
             break;
         case 2:
-            m_pUnk38 = new TUnk7F2B3B28(uiSize, 0x20, bFlag);
+            m_pUnk38 = new TGCDoubleBuffer(uiSize, 0x20, bFlag);
             break;
         case 4:
-            m_pUnk38 = new TUnk7F2B3DA0(uiSize, 0x20, bFlag);
+            m_pUnk38 = new TGCImmediateBuffer(uiSize, 0x20, bFlag);
             break;
     }
 

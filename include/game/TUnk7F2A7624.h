@@ -10,7 +10,7 @@
 // The transform object at AModelInstance's 0x4, which a bone matrix is
 // read from (its unit is not decompiled). Only what the ghost units use is
 // declared.
-// It is the scene object of toshi/Unk7F2A40E0.h (TUnk7F2A40E0, OpenBarnyard's
+// It is the scene object of toshi/Unk7F2A40E0.h (TModelSceneObject, OpenBarnyard's
 // TSceneObject) declared a second time: the managed model at 0x0, the Toshi
 // model instance at 0x4 (whose TModel holds the bounding sphere the entities
 // cull with, and whose skeleton instance AAnimatableObject animates), the

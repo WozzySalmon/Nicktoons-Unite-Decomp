@@ -49,7 +49,7 @@
 #include "game/TUnk7F20D7D0.h"
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "game/AGUISystem.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceMouse.h"
@@ -280,7 +280,7 @@ void TUnk7F211DF8::Create(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk9C->m_iUnk3C = 0;
     m_pUnk9C->m_uiFlags |= 1;
 
-    m_pUnkA0 = new TUnk7F21A4EC(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pUnkA0 = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
     m_pUnkA0->m_fUnkA8 = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk84;
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     m_pUnkA0->SetColourB(Unk7F211480Colour(pColours->m_afUnk88[0], pColours->m_afUnk88[1], pColours->m_afUnk88[2], 1.0f));

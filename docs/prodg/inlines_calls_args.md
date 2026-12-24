@@ -105,7 +105,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Same `__asm__` label, two prototypes:** declaring two overloads of one
   member with the same `__asm__` name in one class is rejected ("has already
   been declared"). Declare the second overload in a derived class
-  (`TUnk7F21A4EC_NoScale::Create` omits the float argument).
+  (`AGUIFrame_NoScale::Create` omits the float argument).
 
 <!-- archive: L626-L631 -->
 - **Declaration order of iterators and call-argument order:** two `TNodeList`
@@ -706,7 +706,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/Unk7F21BEE4.cpp, `SetIndex(i++, v++)`).
 
 <!-- archive: L1837-L1837 -->
-- **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/TUnk7F05A498.cpp has both.
+- **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/ATextureLibraryManager.cpp has both.
 
 <!-- archive: L1839-L1839 -->
 - **Template functions another unit calls, in a `-fno-repo` unit:** with `-fno-weak` and no repository, an implicit template instance is a local symbol, so the link fails (`ngcld` exits 99 silently; GNU `powerpc-eabi-ld -T build/GNOE78/main_vm.elf.ld` names the undefined reference). An explicit instantiation of just those members (`template void T2DynamicVector<TINT>::Clear();`) makes them global and leaves the others in place.
@@ -985,7 +985,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   it first:** check the callee's return type. A call declared to return a
   value (`TBOOL`) when the real function returns `void` changes the
   scheduling of the argument moves, even when the value is never used. The
-  `TTexture` stubs aliased to `TUnk7F2B45F4`'s methods returned `TBOOL`, and
+  `TTexture` stubs aliased to `TTextureResourceHAL`'s methods returned `TBOOL`, and
   both skin and effects material `PreRender`s were off by this until they
   returned `void`.
 

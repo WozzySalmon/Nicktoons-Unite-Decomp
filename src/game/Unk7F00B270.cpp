@@ -9,7 +9,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/T2GUIElement.h"
 
 TUnk7F00B270::TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems)
@@ -105,7 +105,7 @@ void TUnk7F00B270::Open()
 
 void TUnk7F00B270::SetMenuMusic(TINT a_iOn)
 {
-    TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
+    AMusicManager *pMusic = AMusicManager::ms_pSingleton;
     if (a_iOn == 1) {
         if (!pMusic->IsTrackPlaying(0x2A)) {
             pMusic->Stop();

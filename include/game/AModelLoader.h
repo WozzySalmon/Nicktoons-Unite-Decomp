@@ -14,7 +14,7 @@ class TMaterial;
 class ASpriteTexture;
 class TShader;
 class TUnk7F05A510;
-class TUnk7F05A498;
+class ATextureLibraryManager;
 class TTRB;
 class TFile;
 class TModel;

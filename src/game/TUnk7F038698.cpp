@@ -6,7 +6,7 @@
 extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
 
 TUnk7F038698::TUnk7F038698(TUINT32 a_uiColour, TINT a_iUnk)
-    : TUnk7F21A4EC(a_iUnk, a_uiColour, 1, 0, lbl_800A5004), m_pUnkB4(TNULL), m_pUnkB8(TNULL), m_iUnkBC(0)
+    : AGUIFrame(a_iUnk, a_uiColour, 1, 0, lbl_800A5004), m_pUnkB4(TNULL), m_pUnkB8(TNULL), m_iUnkBC(0)
 {
 }
 

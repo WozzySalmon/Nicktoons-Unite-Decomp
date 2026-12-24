@@ -4,7 +4,7 @@
 #include <new>
 #include "game/AGoddardSaveState.h"
 
-TUnk7F00F70C::TUnk7F00F70C(TINT *a_pAnswer, TUnk7F240314 *a_pMemory)
+TUnk7F00F70C::TUnk7F00F70C(TINT *a_pAnswer, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pAnswerAC = a_pAnswer;

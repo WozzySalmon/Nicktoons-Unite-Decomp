@@ -1,13 +1,13 @@
-#ifndef GAME_TUNK7F060BF0_H
-#define GAME_TUNK7F060BF0_H
+#ifndef GAME_AMATERIALLIBRARYMANAGERLIST_H
+#define GAME_AMATERIALLIBRARYMANAGERLIST_H
 
 #include "toshi/T2DList.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
-class TUnk7F2B45F4;
+class TTextureResourceHAL;
 
-// One texture of a loaded graphics file (the base of TUnk7F060FA4Texture, 8
+// One texture of a loaded graphics file (the base of AMaterialLibraryTexture, 8
 // bytes): the renderer's texture object. Its code is in
 // src/game/Unk7F05EF50.cpp.
 class TUnk7F060D94 {
@@ -22,22 +22,22 @@ public:
     TBOOL Init(void *a_pDescription);
 
     TINT m_iUnk00;              // 0x0
-    TUnk7F2B45F4 *m_pTexture;   // 0x4
+    TTextureResourceHAL *m_pTexture;   // 0x4
 };
 
 // A texture with its name (0x14 bytes): the 8-byte texture object held as
 // a member, then its name. (The array destructor passes flag 2 to both.)
-class TUnk7F060FA4Texture {
+class AMaterialLibraryTexture {
 public:
     TUnk7F060D94 m_oUnk00; // 0x0
     TString8 m_oName;      // 0x8
 };
 
 // The textures of a file: a pointer into the array and their number.
-struct TUnk7F060FA4Textures {
-    TUnk7F060FA4Textures() : m_pData(TNULL), m_iCount(0) {}
+struct AMaterialLibraryTextures {
+    AMaterialLibraryTextures() : m_pData(TNULL), m_iCount(0) {}
 
-    TUnk7F060FA4Texture *m_pData; // 0x0
+    AMaterialLibraryTexture *m_pData; // 0x0
     TINT m_iCount;                // 0x4
 
     void Init()
@@ -50,36 +50,36 @@ struct TUnk7F060FA4Textures {
 
 // A graphics file the scene loader has read (0x1E0 bytes): a node of the
 // loader's list, its name, its textures and its TRB.
-class TUnk7F060FA4 : public T2DList<TUnk7F060FA4>::Node {
+class AMaterialLibrary : public T2DList<AMaterialLibrary>::Node {
 public:
-    TUnk7F060FA4();
-    ~TUnk7F060FA4();
+    AMaterialLibrary();
+    ~AMaterialLibrary();
 
     void Clear();
     TBOOL Load(TTRB *a_pTRB);
     TBOOL CreateTextures(void *a_pTextures);
-    TUnk7F060FA4Texture *GetTextureAt(TINT a_iIndex);
+    AMaterialLibraryTexture *GetTextureAt(TINT a_iIndex);
     TINT FindTextureIndex(const TCHAR *a_szName);
 
     TString8 m_oName;               // 0x8
-    TUnk7F060FA4Texture *m_pBlock;  // 0x14: the array with its count in front
-    TUnk7F060FA4Textures m_oTextures; // 0x18
+    AMaterialLibraryTexture *m_pBlock;  // 0x14: the array with its count in front
+    AMaterialLibraryTextures m_oTextures; // 0x18
     TTRB m_oTRB;                    // 0x20
 };
 
 // The scene loader (the object in lbl_801958B8): the list of graphics files
 // at 4 (the 4 bytes before it are a singleton base).
-class TUnk7F060BF0 {
+class AMaterialLibraryManagerList {
 public:
-    TUnk7F060FA4 *LoadTextures(TTRB *a_pTRB, const TCHAR *a_szName);
-    TUnk7F060FA4Texture *FindTexture(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex);
+    AMaterialLibrary *LoadTextures(TTRB *a_pTRB, const TCHAR *a_szName);
+    AMaterialLibraryTexture *FindTexture(const TCHAR *a_szName, AMaterialLibrary **a_ppFile, TINT *a_piIndex);
 
-    static TUnk7F060BF0 *ms_pSingleton __asm__("lbl_801958B8");
+    static AMaterialLibraryManagerList *ms_pSingleton __asm__("lbl_801958B8");
     // 0 or 1: the textures a file shares with an earlier one are skipped.
     static TINT ms_iUnk801958BC __asm__("lbl_801958BC");
 
     TINT m_iUnk00;                   // 0x0
-    T2DList<TUnk7F060FA4> m_oFiles;  // 0x4
+    T2DList<AMaterialLibrary> m_oFiles;  // 0x4
 };
 
 #endif

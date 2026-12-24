@@ -1,5 +1,5 @@
-#ifndef TOSHI_TUNK7F2B38EC_H
-#define TOSHI_TUNK7F2B38EC_H
+#ifndef TOSHI_TGCBUFFER_H
+#define TOSHI_TGCBUFFER_H
 
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"
@@ -9,38 +9,38 @@
 // node; the virtual functions start after it, at 0x18. The names of the
 // overrides come from the calls in TIndexPoolResource/TVertexPoolResource
 // (Unk08, Unk18, Unk10) and the vtable slots used there (Unk20, Unk28).
-class TUnk7F2B38EC;
+class TGCBuffer;
 
 // The intrusive list node at 0, with the vptr of the polymorphic part at 0x18.
-class TUnk7F2B3908 {
+class TGCBufferNode {
 public:
-    TUnk7F2B38EC *m_pNext; // 0x0
-    TUnk7F2B38EC *m_pPrev; // 0x4
+    TGCBuffer *m_pNext; // 0x0
+    TGCBuffer *m_pPrev; // 0x4
     TUINT8 *m_pData;       // 0x8
     TUINT32 m_uiUnk0C;     // 0xC
     TUINT32 m_uiSize;      // 0x10
     TUINT32 m_uiFlags;     // 0x14
 };
 
-class TUnk7F2B38EC : public TUnk7F2B3908 {
+class TGCBuffer : public TGCBufferNode {
 public:
-    TUnk7F2B38EC();
+    TGCBuffer();
     virtual void *Lock() = 0;
     virtual void Unlock() = 0;
     virtual void *GetData() = 0;
     virtual void Destroy();
     virtual void Unk28();
-    virtual ~TUnk7F2B38EC();
+    virtual ~TGCBuffer();
 
     void ClearData(); // zeroes the current data buffer
     static void Unk7F2B3964();
 };
 
 // The single buffer: 0x1C bytes.
-class TUnk7F2B39D4 : public TUnk7F2B38EC {
+class TGCSingleBuffer : public TGCBuffer {
 public:
-    TUnk7F2B39D4(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
-    virtual ~TUnk7F2B39D4();
+    TGCSingleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
+    virtual ~TGCSingleBuffer();
 
     virtual void *Lock();
     virtual void Unlock();
@@ -48,10 +48,10 @@ public:
 };
 
 // Two buffers, alternating; the pointers are at 0x20 and 0x28.
-class TUnk7F2B3B28 : public TUnk7F2B38EC {
+class TGCDoubleBuffer : public TGCBuffer {
 public:
-    TUnk7F2B3B28(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
-    virtual ~TUnk7F2B3B28();
+    TGCDoubleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
+    virtual ~TGCDoubleBuffer();
 
     virtual void *Lock();
     virtual void Unlock();
@@ -69,10 +69,10 @@ public:
 };
 
 // One buffer, with a second 0x1C-byte field (as in the constructor).
-class TUnk7F2B3DA0 : public TUnk7F2B38EC {
+class TGCImmediateBuffer : public TGCBuffer {
 public:
-    TUnk7F2B3DA0(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
-    virtual ~TUnk7F2B3DA0();
+    TGCImmediateBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag);
+    virtual ~TGCImmediateBuffer();
 
     virtual void *Lock();
     virtual void Unlock();

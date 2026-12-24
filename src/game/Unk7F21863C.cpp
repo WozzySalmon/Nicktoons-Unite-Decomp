@@ -11,7 +11,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "game/TUnk7F21863C.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/ASoundManager.h"
@@ -28,7 +28,7 @@
 extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
 
 TUnk7F21863C::TUnk7F21863C()
-    : TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, lbl_800A5004),
+    : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, lbl_800A5004),
       m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
 {
     m_pFont = TUnk801956C0::ms_pSingleton;

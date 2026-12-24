@@ -1,5 +1,5 @@
-#ifndef TOSHI_TUNK7F2B45F4_H
-#define TOSHI_TUNK7F2B45F4_H
+#ifndef TOSHI_TTEXTURERESOURCEHAL_H
+#define TOSHI_TTEXTURERESOURCEHAL_H
 
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"
@@ -8,12 +8,12 @@
 // A texture-like 0xA4-byte object the GameCube renderer's dither tables use.
 // The constructor fills in its format, size, mip levels and data pointer;
 // the other methods configure, fill and release the data.
-class TUnk7F2B45F4 {
+class TTextureResourceHAL {
 public:
     GXTexObj m_aObj00[8]; // 0x0
     GXTexObj m_aObj20[8]; // 0x20
 
-    TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
+    TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
                  void *a_pData, void *a_pUnk0, void *a_pUnk1);
 
     void Destruct(TINT a_iFlag);

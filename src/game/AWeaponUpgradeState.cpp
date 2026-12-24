@@ -88,7 +88,7 @@ void AWeaponUpgradeState::OnInsertion()
     m_iUnk74 = (TINT)TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags;
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(0);
 
-    TUnk80195710::ms_pSingleton->m_iUnk44 = 0;
+    AMusicManager::ms_pSingleton->m_iUnk44 = 0;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
 
@@ -123,7 +123,7 @@ void AWeaponUpgradeState::OnRemoval()
 
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk74);
 
-    TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
+    AMusicManager::ms_pSingleton->m_iUnk44 = 1;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 0);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
 

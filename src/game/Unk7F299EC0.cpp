@@ -26,9 +26,9 @@ public:
     void PopBack();
 };
 
-class TUnk7F299EC0 {
+class T2GenericDynamicStack {
 public:
-    TUnk7F299EC0(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
+    T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
 
     void Push();
     void Pop();
@@ -41,14 +41,14 @@ public:
     TUnkPointerVector m_vBlocks; // 0x10
 };
 
-TUnk7F299EC0::TUnk7F299EC0(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+T2GenericDynamicStack::T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
     : m_pAllocator(a_pAllocator), m_iItemSize(0), m_iBlockItems(0), m_iCount(0),
       m_vBlocks(&lbl_80197624, 0x40, 0x40)
 {
     Init(a_pAllocator, a_iBlockItems, a_iItemSize);
 }
 
-void TUnk7F299EC0::Push()
+void T2GenericDynamicStack::Push()
 {
     if (m_iCount == (m_iCount / m_iBlockItems) * m_iBlockItems) {
         void *pBlock = m_pAllocator->Malloc(m_iBlockItems * m_iItemSize);
@@ -57,7 +57,7 @@ void TUnk7F299EC0::Push()
     m_iCount++;
 }
 
-void TUnk7F299EC0::Pop()
+void T2GenericDynamicStack::Pop()
 {
     m_iCount--;
     if (m_iCount == (m_iCount / m_iBlockItems) * m_iBlockItems) {
@@ -67,7 +67,7 @@ void TUnk7F299EC0::Pop()
     }
 }
 
-void TUnk7F299EC0::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+void T2GenericDynamicStack::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
 {
     m_pAllocator = a_pAllocator;
     m_iItemSize = a_iItemSize;

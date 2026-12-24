@@ -41,11 +41,11 @@ public:
 // The block stack of areas (0x24 bytes, like TUnk7F1ACBStack's).
 class TUnk7F1ABBCCAreas {
 public:
-    TUnk7F1ABBCCAreas(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
+    TUnk7F1ABBCCAreas(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
     ~TUnk7F1ABBCCAreas() { Clear(); }
 
-    void PushRaw() __asm__("Push__12TUnk7F299EC0");
-    void PopRaw() __asm__("Pop__12TUnk7F299EC0");
+    void PushRaw() __asm__("Push__21T2GenericDynamicStack");
+    void PopRaw() __asm__("Pop__21T2GenericDynamicStack");
     // The out-of-line copies of the stack's functions for this item size.
     void Pop();
     void Clear();

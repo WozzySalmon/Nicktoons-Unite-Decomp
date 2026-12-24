@@ -23,7 +23,7 @@
 #include "game/TUnk7F1F6E64.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TColor.h"
@@ -329,7 +329,7 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 
     const char *pHint;
     a_pProperties->GetString(pHint, "HintID");
-    m_iUnk1B8 = TUnk80195F28::ms_pSingleton->FindName(pHint);
+    m_iUnk1B8 = ALocaleEnumMap::ms_pSingleton->FindName(pHint);
 
     CreateModels();
     AWorldPropAnimated::ProcessParams(a_pProperties);

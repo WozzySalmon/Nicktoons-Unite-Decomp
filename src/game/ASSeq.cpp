@@ -19,7 +19,7 @@
 #include "game/TUnk80195960.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 
 TDEFINE_CLASS(ASSeq, TObject, 0x10000, 4);
@@ -330,7 +330,7 @@ void ASSeq::StartVoice(TINT a_iTrack)
         if (pVoice->m_iUnk1C != 0 && pVoice->m_szName != TNULL) {
             AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
             pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
-                                    TUnk80195F28::ms_pSingleton->FindName(pVoice->m_szName)),
+                                    ALocaleEnumMap::ms_pSingleton->FindName(pVoice->m_szName)),
                                 50.0f, -1000);
         }
     }
@@ -341,7 +341,7 @@ void ASSeq::ShowMessage(TINT a_iTrack)
     MessageInstruction *pMsg = (MessageInstruction *)m_ppTracks[a_iTrack];
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
-                            TUnk80195F28::ms_pSingleton->FindName(pMsg->m_szName)),
+                            ALocaleEnumMap::ms_pSingleton->FindName(pMsg->m_szName)),
                         pMsg->m_fTime, -1000);
 }
 
@@ -419,7 +419,7 @@ void ASSeq::ShowSubtitle(TINT a_iTrack)
     SubtitleInstruction *pSub = (SubtitleInstruction *)m_ppTracks[a_iTrack];
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
-                            TUnk80195F28::ms_pSingleton->FindName(pSub->m_szName)),
+                            ALocaleEnumMap::ms_pSingleton->FindName(pSub->m_szName)),
                         pSub->m_iUnk48 == 0 ? pSub->m_fTime : 500.0f, -1000);
     if (pSub->m_iUnk48 != 0) {
         m_iSound = ASoundManager::ms_pSingleton->PlayMusicLooped(pSub->m_iUnk4C);

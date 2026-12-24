@@ -3,15 +3,15 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TString16.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 
 // The 0xDC-byte prompt of the front end and ASSeqState (vtable lbl_800A4CF0,
-// code in game/Unk7F21863C.cpp): the glowing picture of TUnk7F21A4EC with a
+// code in game/Unk7F21863C.cpp): the glowing picture of AGUIFrame with a
 // text next to it. The text is the first key the front-end input map has
 // for a command.
 class T2GUITextBox;
 class TUnk7F038DD8;
-class TUnk7F21863C : public TUnk7F21A4EC {
+class TUnk7F21863C : public AGUIFrame {
 public:
     TUnk7F21863C();
     virtual ~TUnk7F21863C();

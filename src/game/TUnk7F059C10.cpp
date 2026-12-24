@@ -71,7 +71,7 @@ void DestroyInstance(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("DestroyInst
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)
 {
-    return ((TUnk7F2A40E0 *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
+    return ((TModelSceneObject *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
 }
 
 // The signed distance of a point from a plane (as a vector: normal, then
@@ -101,7 +101,7 @@ TUnk7F059C10::TUnk7F059C10(void *a_pUnk4, void *a_pUnk8)
 void TUnk7F059C10::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
 {
     TMatrix44 mBone;
-    ((TUnk7F2A40E0 *)m_pUnk2C->m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    ((TModelSceneObject *)m_pUnk2C->m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vUnk10);
     a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pUnk4);
     a_rOut.GetTranslation() = m_pUnk8->m_vUnk00;
@@ -192,7 +192,7 @@ void TUnk80195870::UpdateMeshes()
                 pMesh->m_pUnk2C->SetUnk20(pMesh->m_vUnk10);
                 pMesh->m_pUnk2C->SetOpacity(pMesh->m_fUnk28);
                 pMesh->m_pUnk2C->UpdateBillboard();
-                ((TUnk7F2A40E0 *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
+                ((TModelSceneObject *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
                 pMesh->m_pUnk2C->SetVisible(0);
             }
         }
@@ -206,7 +206,7 @@ void TUnk80195870::UpdateMeshes()
             ((AModelInstance *)pItem->m_iKey)->SetVisible(1);
             ((AModelInstance *)pItem->m_iKey)->SetOpacity(1.0f);
             ((AModelInstance *)pItem->m_iKey)->UpdateBillboard();
-            ((TUnk7F2A40E0 *)((AModelInstance *)pItem->m_iKey)->m_pUnk04)->RenderIfVisible();
+            ((TModelSceneObject *)((AModelInstance *)pItem->m_iKey)->m_pUnk04)->RenderIfVisible();
             ((AModelInstance *)pItem->m_iKey)->SetVisible(0);
         }
     }

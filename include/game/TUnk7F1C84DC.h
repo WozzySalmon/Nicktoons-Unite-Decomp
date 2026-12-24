@@ -51,7 +51,7 @@ public:
 
 class TUnk7F038DD8;
 class TUnk7F038C88;
-class TUnk7F21A4EC;
+class AGUIFrame;
 
 // A message screen (0x7F1C8B04, 0x39C bytes): a text box with the text at
 // 0x134 in a box (0x394) with a glow (0x390), over a background (0x398).
@@ -79,7 +79,7 @@ public:
     TUnkCommand m_oCommand;       // 0x124
     TWCHAR m_wszText[300];        // 0x134
     TUnk7F038DD8 *m_pText;        // 0x38C
-    TUnk7F21A4EC *m_pGlow;        // 0x390
+    AGUIFrame *m_pGlow;        // 0x390
     TUnk7F038C88 *m_pBox;         // 0x394
     TUnk7F038C88 *m_pBackground;  // 0x398
 };

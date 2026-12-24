@@ -8,7 +8,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"
 
-TUnk7F1D7108::TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory)
+TUnk7F1D7108::TUnk7F1D7108(AGoddardSaveState *a_pState, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pUnkAC = a_pState;

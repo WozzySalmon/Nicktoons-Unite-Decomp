@@ -4,7 +4,7 @@
 #include "game/AApplication.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/ARandom.h"
 #include "game/T2GUIElement.h"
 #include "game/A2GUIRenderer.h"

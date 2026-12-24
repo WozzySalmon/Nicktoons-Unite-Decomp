@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TRenderInterface.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 #include "game/AGameLoader.h"
 #include "game/AApplication.h"
 #include "game/AAIWaypoint.h"
@@ -16,7 +16,7 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/AShieldTimmy.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195C50.h"
 #include "game/TLevelEntry.h"
@@ -36,7 +36,7 @@ void DestroyStreamPools() __asm__("DestroyStreamPools__Fv");
 // AAIMoveProbe.cpp's collision cache (g_pCollisionCache).
 class TUnk80195CD4 {
 public:
-    void Clear() __asm__("Clear__12TUnk7F0628F4");
+    void Clear() __asm__("Clear__17ACollisionHitPool");
 
     static TUnk80195CD4 *ms_pSingleton __asm__("lbl_80195CD4");
 };
@@ -83,7 +83,7 @@ void AGameLoader::DestroyLevelPools()
     DestroyNodePool();
     TUnk7F1EF680List::DestroyPool();
     DestroySparkPool();
-    TUnk7F2B38EC::Unk7F2B3964();
+    TGCBuffer::Unk7F2B3964();
     DestroyRefPool();
     DestroyStreamPools();
 }
@@ -107,8 +107,8 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
     g_oTheApp.IsUnkReady();
     TUnk801956D8::ms_pSingleton->Shutdown();
 
-    while (TUnk80195710::ms_pSingleton->IsBusy())
-        TUnk80195710::ms_pSingleton->Update(1.0f);
+    while (AMusicManager::ms_pSingleton->IsBusy())
+        AMusicManager::ms_pSingleton->Update(1.0f);
 
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();

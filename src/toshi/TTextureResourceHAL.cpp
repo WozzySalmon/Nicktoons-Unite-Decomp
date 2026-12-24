@@ -1,15 +1,15 @@
-// Unit 0x7F2B44F8-0x7F2B5844: the renderer's dither tables: TUnk7F2B45F4, an
-// 0xA4-byte texture-like object, and TUnk7F2B5658, which allocates them
-// (include/toshi/TUnk7F2B45F4.h).
+// Unit 0x7F2B44F8-0x7F2B5844: the renderer's dither tables: TTextureResourceHAL, an
+// 0xA4-byte texture-like object, and TTextureFactoryHAL, which allocates them
+// (include/toshi/TTextureResourceHAL.h).
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TVertexFactoryResource.h"
 #include "toshi/TVertexPoolResource.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 #include "toshi/TViewport.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TUtil.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
@@ -17,9 +17,9 @@
 
 // DMA and the GX calls this unit makes; address names, as no Toshi
 // decompilation gives them one.
-extern TUnk7F2B5658 *lbl_80196130 __asm__("lbl_80196130");
+extern TTextureFactoryHAL *lbl_80196130 __asm__("lbl_80196130");
 
-void TUnk7F2B45F4::Destruct(TINT a_iFlag)
+void TTextureResourceHAL::Destruct(TINT a_iFlag)
 {
     if (!(m_uiFlags & 0x08000000)) {
         if (m_pData)
@@ -33,27 +33,27 @@ void TUnk7F2B45F4::Destruct(TINT a_iFlag)
         TFree(this);
 }
 
-void TUnk7F2B45F4::DestroySelf()
+void TTextureResourceHAL::DestroySelf()
 {
     if (this)
         Destruct(3);
 }
 
-void TUnk7F2B45F4::SetWrap(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetWrap(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk78 = a_ui0;
     m_uiUnk7C = a_ui1;
     UpdateTexObj();
 }
 
-void TUnk7F2B45F4::SetFilter(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk84 = a_ui0;
     m_uiUnk88 = a_ui1;
     UpdateTexObj();
 }
 
-TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
+TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
                             void *a_pData, void *a_pUnk0, void *a_pUnk1)
 {
     TUINT32 uiFlags = a_ui4;
@@ -119,7 +119,7 @@ TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
     UpdateTexObj();
 }
 
-void TUnk7F2B45F4::UpdateTexObj()
+void TTextureResourceHAL::UpdateTexObj()
 {
     TUINT32 uiFlags = m_uiFlags;
     if (!(uiFlags & 0x20000000)) {
@@ -140,7 +140,7 @@ void TUnk7F2B45F4::UpdateTexObj()
                 m_uiUnk80);
 }
 
-TUINT TUnk7F2B45F4::GetBitsPerTexel(TINT a_uiFormat) const
+TUINT TTextureResourceHAL::GetBitsPerTexel(TINT a_uiFormat) const
 {
     switch (a_uiFormat) {
         case 0: case 8: case 14: return 4;
@@ -151,7 +151,7 @@ TUINT TUnk7F2B45F4::GetBitsPerTexel(TINT a_uiFormat) const
     }
 }
 
-void TUnk7F2B45F4::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
+void TTextureResourceHAL::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
 {
     switch (a_uiType) {
         case 16:
@@ -170,7 +170,7 @@ void TUnk7F2B45F4::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
     }
 }
 
-void TUnk7F2B45F4::Bind(TINT a_iUnk0, TINT a_iUnk1)
+void TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
 {
     Unk8003DC70(1);
     Unk8003D93C(0, 0, 0);
@@ -193,7 +193,7 @@ void TUnk7F2B45F4::Bind(TINT a_iUnk0, TINT a_iUnk1)
     Unk8003C788(this, a_iUnk0);
 }
 
-void TUnk7F2B45F4::SetUpTwoTextureStages(TUINT a_ui0)
+void TTextureResourceHAL::SetUpTwoTextureStages(TUINT a_ui0)
 {
     GXColor aColor0 = {0xFF, 0xFF, 0, 0};
     GXColor aColor1 = {0, 0, 0xFF, 0xFF};
@@ -222,7 +222,7 @@ void TUnk7F2B45F4::SetUpTwoTextureStages(TUINT a_ui0)
     }
 }
 
-void TUnk7F2B45F4::GenerateMips()
+void TTextureResourceHAL::GenerateMips()
 {
     TUINT16 uiW = m_auiSize98[0];
     TUINT16 uiH = m_auiSize98[1];
@@ -272,7 +272,7 @@ void TUnk7F2B45F4::GenerateMips()
     }
 }
 
-void TUnk7F2B45F4::TileData()
+void TTextureResourceHAL::TileData()
 {
     switch ((TINT)m_iUnk70) {
         case 0:
@@ -300,7 +300,7 @@ void TUnk7F2B45F4::TileData()
     }
 }
 
-void TUnk7F2B45F4::TileData4()
+void TTextureResourceHAL::TileData4()
 {
     TUINT8 aLocal[0x800];
     TUINT8 *pDst = m_pData;
@@ -328,7 +328,7 @@ void TUnk7F2B45F4::TileData4()
     }
 }
 
-void TUnk7F2B45F4::TileData8()
+void TTextureResourceHAL::TileData8()
 {
     TUINT8 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -368,7 +368,7 @@ void TUnk7F2B45F4::TileData8()
 // Declared C style at the top: the order of the declarations gives the
 // pseudo registers' order, and with it which saved registers the halved
 // sizes and the destination get.
-void TUnk7F2B45F4::TileData16()
+void TTextureResourceHAL::TileData16()
 {
     TINT iLevel;
     TUINT uiRow;
@@ -402,7 +402,7 @@ void TUnk7F2B45F4::TileData16()
     }
 }
 
-void TUnk7F2B45F4::TileData32()
+void TTextureResourceHAL::TileData32()
 {
     TUINT16 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -437,14 +437,14 @@ void TUnk7F2B45F4::TileData32()
     }
 }
 
-void *TUnk7F2B45F4::LockData()
+void *TTextureResourceHAL::LockData()
 {
     Unk800156E8(m_pData, m_uiSize);
     m_uiFlags = (m_uiFlags | 0x40000000) & 0x7FFFFFFF;
     return m_pData;
 }
 
-void TUnk7F2B45F4::LockAllMips(void *a_pOut)
+void TTextureResourceHAL::LockAllMips(void *a_pOut)
 {
     TUINT32 *pOut = (TUINT32 *)a_pOut;
     TINT iBytes = (TINT)GetBitsPerTexel(m_iUnk70);
@@ -463,7 +463,7 @@ void TUnk7F2B45F4::LockAllMips(void *a_pOut)
     }
 }
 
-void TUnk7F2B45F4::Unlock()
+void TTextureResourceHAL::Unlock()
 {
     m_uiFlags = (m_uiFlags & 0xBFFFFFFF) | 0x80000000;
     if (m_uiFlags & 4)
@@ -473,7 +473,7 @@ void TUnk7F2B45F4::Unlock()
     Unk80015714(m_pData, m_uiSize);
 }
 
-TUnk7F2B5658::TUnk7F2B5658()
+TTextureFactoryHAL::TTextureFactoryHAL()
 {
     lbl_80196130 = this;
     m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
@@ -500,15 +500,15 @@ TUnk7F2B5658::TUnk7F2B5658()
     m_pUnk04->SetFilter(0, 0);
 }
 
-void TUnk7F2B5658::Destruct(TINT a_iFlag)
+void TTextureFactoryHAL::Destruct(TINT a_iFlag)
 {
     lbl_80196130 = TNULL;
     if (a_iFlag & 1)
         TFree(this);
 }
 
-TUnk7F2B45F4 *TUnk7F2B5658::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+TTextureResourceHAL *TTextureFactoryHAL::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                                           TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8)
 {
-    return new TUnk7F2B45F4(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_p6, a_p7, a_p8);
+    return new TTextureResourceHAL(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_p6, a_p7, a_p8);
 }

@@ -16,8 +16,8 @@ public:
 // The record the world's box query (ACollisionManager2::CollectInBox) reads: the box, the query
 // flags and mask and the collision object to ignore (AAIMoveProbe and
 // APropStamper fill it in the same order after the constructor).
-struct TUnk801958E8BoxQuery {
-    TUnk801958E8BoxQuery()
+struct ACollisionManager2BoxQuery {
+    ACollisionManager2BoxQuery()
     {
         m_iUnk00 = 2;
         m_iFlags = 0;

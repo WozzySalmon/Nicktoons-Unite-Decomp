@@ -15,7 +15,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TColor.h"
 
-TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory)
+TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : TUnk7F00B270(a_pState, 4)
 {
     m_iSelected = 0;
@@ -144,7 +144,7 @@ void TUnk7F00C614::BuildPage()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11A));
 
-    TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
+    AGameProgress *pSave = g_oTheApp.m_pUnk6C;
     for (TINT i = 0; i <= 3; i++) {
         Entry *pEntry = &m_aEntries[i];
         TINT iLevel = m_iFirst + i;
@@ -185,7 +185,7 @@ void LevelChosenCallback(void *a_pData)
 
 TBOOL TUnk7F00C614::IsNextLevelOnPage()
 {
-    TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
+    AGameProgress *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst + 1;
     while (iLevel < GetNumLevels() && iLevel > pSave->GetLevel())
         iLevel++;
@@ -221,7 +221,7 @@ void TUnk7F00C614::ShowPage(TINT a_iFirst, TBOOL a_bAtTop)
 
 TBOOL TUnk7F00C614::IsPreviousLevelOnPage()
 {
-    TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
+    AGameProgress *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst - 1;
     while (iLevel >= 0 && iLevel > pSave->GetLevel())
         iLevel--;

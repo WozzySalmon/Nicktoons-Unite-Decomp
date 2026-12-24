@@ -407,7 +407,7 @@ void TUnk80195C40::StoreToSave()
     }
 }
 
-void TUnk80195C40::LoadFromSave(const TUnk7F2402AC *a_pSave)
+void TUnk80195C40::LoadFromSave(const AGameProgress *a_pSave)
 {
     m_iUnk514 = 1;
     for (TINT i = 0; i <= 0xF; i++) {

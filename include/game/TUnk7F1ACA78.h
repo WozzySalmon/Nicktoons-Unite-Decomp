@@ -34,11 +34,11 @@ public:
 // that look at its last item and push a string.
 class TUnk7F1ACBStack {
 public:
-    TUnk7F1ACBStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
+    TUnk7F1ACBStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
     ~TUnk7F1ACBStack() { Clear(); }
 
-    void Push() __asm__("Push__12TUnk7F299EC0");
-    void Pop() __asm__("Pop__12TUnk7F299EC0");
+    void Push() __asm__("Push__21T2GenericDynamicStack");
+    void Pop() __asm__("Pop__21T2GenericDynamicStack");
     void *Back();
     void PushBack(const TString8 &a_rString);
     // Pops every string (in game/Unk7F1ABBCC.cpp, with the next two).
@@ -71,17 +71,17 @@ public:
     TUnk7F1ACBStack m_oNames; // 0x18
 };
 
-// A block stack of items (game/Unk7F299EC0.cpp's class TUnk7F299EC0, 0x24
+// A block stack of items (game/Unk7F299EC0.cpp's class T2GenericDynamicStack, 0x24
 // bytes with its vector), as a class template: its functions are template
 // instances that -frepo gave to whichever unit offered them first, so
 // AApplication.cpp holds PopBack and Clear, and the texture records' unit
-// (game/TUnk7F05A498.cpp, a stack of record pointers in each library) the
+// (game/ATextureLibraryManager.cpp, a stack of record pointers in each library) the
 // other four, between its T2DList instances in the order they are first
 // needed.
 // The non-template part (its code is in game/Unk7F299EC0.cpp).
-class TUnk7F299EC0 {
+class T2GenericDynamicStack {
 public:
-    TUnk7F299EC0(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
+    T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
     void Push();
     void Pop();
 
@@ -95,13 +95,13 @@ public:
 };
 
 template <class T>
-class TUnk7F299EC0Stack : public TUnk7F299EC0 {
+class T2DynamicStack : public T2GenericDynamicStack {
 public:
-    TUnk7F299EC0Stack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
-        : TUnk7F299EC0(a_pAllocator, a_iBlockItems, a_iItemSize)
+    T2DynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+        : T2GenericDynamicStack(a_pAllocator, a_iBlockItems, a_iItemSize)
     {
     }
-    ~TUnk7F299EC0Stack() { Clear(); }
+    ~T2DynamicStack() { Clear(); }
     // Pops the last item, and pops every item.
     void PopBack();
     void Clear();
@@ -116,26 +116,26 @@ public:
 };
 
 template <class T>
-void TUnk7F299EC0Stack<T>::PopBack()
+void T2DynamicStack<T>::PopBack()
 {
     Pop();
 }
 
 template <class T>
-void TUnk7F299EC0Stack<T>::Clear()
+void T2DynamicStack<T>::Clear()
 {
     while (m_iCount != 0)
         PopBack();
 }
 
 template <class T>
-T *TUnk7F299EC0Stack<T>::Top()
+T *T2DynamicStack<T>::Top()
 {
     return (T *)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
 }
 
 template <class T>
-void TUnk7F299EC0Stack<T>::PushItem(const T *a_pItem)
+void T2DynamicStack<T>::PushItem(const T *a_pItem)
 {
     Push();
     T *pSlot = Top();
@@ -144,18 +144,18 @@ void TUnk7F299EC0Stack<T>::PushItem(const T *a_pItem)
 }
 
 template <class T>
-TINT TUnk7F299EC0Stack<T>::Size()
+TINT T2DynamicStack<T>::Size()
 {
     return m_iCount;
 }
 
 template <class T>
-T *TUnk7F299EC0Stack<T>::At(TINT a_iIndex)
+T *T2DynamicStack<T>::At(TINT a_iIndex)
 {
     return (T *)((TUINT8 *)Blocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }
 
 class TUnk7F05A510Node;
-typedef TUnk7F299EC0Stack<TUnk7F05A510Node *> TTextureStack;
+typedef T2DynamicStack<TUnk7F05A510Node *> TTextureStack;
 
 #endif

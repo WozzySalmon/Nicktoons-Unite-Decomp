@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0A8010_H
-#define GAME_TUNK7F0A8010_H
+#ifndef GAME_AFOLLOWPOSITIONS_H
+#define GAME_AFOLLOWPOSITIONS_H
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
@@ -15,60 +15,60 @@ class APlayerEntity;
 // wrote there).
 // One of the four slots at 0x10: the target at 0x0 and the position it was
 // given at 0x10 (0x20 bytes; the constructor, fn_7F0A87BC, clears the target).
-struct TUnk7F0A8010Entry {
-    TUnk7F0A8010Entry();
+struct AFollowPosition {
+    AFollowPosition();
 
     ANTCharEntity *m_pTarget;  // 0x0
     TUINT8 m_aUnk04[0xC];      // 0x4..0xF
     TVector4 m_vPosition;      // 0x10
 };
 
-class TUnk7F0A8010;
+class AFollowPositions;
 
-// An index into the entries (TUnk7F0A8010::GetIterator makes one).
-struct TUnk7F0A8010Iterator {
-    TUnk7F0A8010Iterator() {}
-    TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex) : m_iIndex(a_iIndex), m_pList(a_pList) {}
+// An index into the entries (AFollowPositions::GetIterator makes one).
+struct AFollowPositionsIterator {
+    AFollowPositionsIterator() {}
+    AFollowPositionsIterator(AFollowPositions *a_pList, TINT a_iIndex) : m_iIndex(a_iIndex), m_pList(a_pList) {}
     // User-declared: the iterator is returned through a hidden pointer
     // argument with no `crclr` at the call (a plain struct return has one).
-    TUnk7F0A8010Iterator(const TUnk7F0A8010Iterator &a_rcOther) : m_iIndex(a_rcOther.m_iIndex), m_pList(a_rcOther.m_pList) {}
+    AFollowPositionsIterator(const AFollowPositionsIterator &a_rcOther) : m_iIndex(a_rcOther.m_iIndex), m_pList(a_rcOther.m_pList) {}
 
     TINT m_iIndex;          // 0x0
-    TUnk7F0A8010 *m_pList;  // 0x4
+    AFollowPositions *m_pList;  // 0x4
 };
 
-class TUnk7F0A8010 {
+class AFollowPositions {
 public:
-    TUnk7F0A8010(APlayerEntity *a_pPlayer);
+    AFollowPositions(APlayerEntity *a_pPlayer);
 
     // fn_7F0A806C: the destructor with its in-charge flag (3 deletes the
     // object); the player calls it directly.
     void Destruct(TINT a_iFlags);
     // Adds a_pTarget (fn_7F0A8094).
     void Add(ANTCharEntity *a_pTarget);
-    // Looks for a_pTarget (TUnk7F0A8010::GetPosition); returns its entry.
+    // Looks for a_pTarget (AFollowPositions::GetPosition); returns its entry.
     void *GetPosition(ANTCharEntity *a_pTarget);
     void Remove(ANTWorldEntity *a_pOwner);
     // The number of entries.
     TINT GetNumFollowers();
 
     // The rest of the unit: the entry made for a target and the slots'
-    // positions (TUnk7F0A8010::UpdatePositions puts them in a fan around the player).
+    // positions (AFollowPositions::UpdatePositions puts them in a fan around the player).
     void UpdatePositions();
-    TUnk7F0A8010Entry *PushBack();
+    AFollowPosition *PushBack();
     // An iterator at a_iIndex. Not a constructor: the call returns nothing
     // in r3, so the caller sets r3 before r4 (fn_7F0A8144).
-    TUnk7F0A8010Iterator GetIterator(TINT a_iIndex);
-    // Takes an entry out and moves the later ones down (TUnk7F0A8010::EraseEntry);
+    AFollowPositionsIterator GetIterator(TINT a_iIndex);
+    // Takes an entry out and moves the later ones down (AFollowPositions::EraseEntry);
     // returns an iterator to the same index.
-    TUnk7F0A8010Iterator EraseEntry(const TUnk7F0A8010Iterator &a_rcIterator);
-    // The entries' address as a value: TUnk7F0A8010::UpdatePositions's second loop adds the
+    AFollowPositionsIterator EraseEntry(const AFollowPositionsIterator &a_rcIterator);
+    // The entries' address as a value: AFollowPositions::UpdatePositions's second loop adds the
     // index to it (kept in a register) and reads the position at +0x10.
-    TUnk7F0A8010Entry *GetEntries() { return m_aEntries; }
+    AFollowPosition *GetEntries() { return m_aEntries; }
 
     TINT m_iUnk00;                 // 0x0: the number of entries
     TUINT8 m_aUnk04[0xC];          // 0x4..0xF
-    TUnk7F0A8010Entry m_aEntries[4]; // 0x10
+    AFollowPosition m_aEntries[4]; // 0x10
     APlayerEntity *m_pPlayer;      // 0x90
     TUINT8 m_aUnk94[0xC];          // 0x94..0x9F
 };

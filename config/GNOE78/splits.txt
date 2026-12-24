@@ -619,7 +619,7 @@ game/TUnk8019570C.cpp:
 	.vmtext     start:0x7F039648 end:0x7F039DC4
 	.rodata     start:0x80049820 end:0x80049860
 
-game/TUnk80195710.cpp:
+game/AMusicManager.cpp:
 	.vmtext     start:0x7F039DC4 end:0x7F03AE0C
 	.rodata     start:0x80049860 end:0x80049A30
 
@@ -831,7 +831,7 @@ game/TUnk7F059C10.cpp:
 	.vmtext     start:0x7F059C10 end:0x7F05A498
 	.rodata     start:0x8004F160 end:0x8004F1B8
 
-game/TUnk7F05A498.cpp:
+game/ATextureLibraryManager.cpp:
 	.vmtext     start:0x7F05A498 end:0x7F05ABDC
 	.rodata     start:0x8004F1B8 end:0x8004F260
 
@@ -4524,11 +4524,11 @@ game/TUnk7F23FA40.cpp:
 	.rodata     start:0x800A85E8 end:0x800A8668
 	.sdata      start:0x80195F18 end:0x80195F20
 
-game/TUnk7F2402AC.cpp:
+game/AGameProgress.cpp:
 	.vmtext     start:0x7F2402A8 end:0x7F240314
 	.rodata     start:0x800A8668 end:0x800A8690
 
-game/TUnk7F240314.cpp:
+game/ASaveFile.cpp:
 	.vmtext     start:0x7F240314 end:0x7F240980
 	.rodata     start:0x800A8690 end:0x800A86D0
 
@@ -5451,15 +5451,15 @@ toshi/TOrderTable.cpp:
 	.bss        start:0x801339B0 end:0x801339D0
 	.sdata      start:0x80196110 end:0x80196130
 
-toshi/TUnk7F2B38EC.cpp:
+toshi/TGCBuffer.cpp:
 	.vmtext     start:0x7F2B38EC end:0x7F2B3F60
 	.rodata     start:0x800B1518 end:0x800B1668
 
-toshi/TUnk7F2B3F60.cpp:
+toshi/TRenderContextGC.cpp:
 	.vmtext     start:0x7F2B3F60 end:0x7F2B44F8
 	.rodata     start:0x800B1668 end:0x800B1718
 
-toshi/TUnk7F2B45F4.cpp:
+toshi/TTextureResourceHAL.cpp:
 	.vmtext     start:0x7F2B44F8 end:0x7F2B5844
 	.rodata     start:0x800B1718 end:0x800B1770
 

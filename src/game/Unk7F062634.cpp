@@ -108,7 +108,7 @@ void TUnk7F062758::ReturnAllBlocks()
     }
 }
 
-TUnk7F0628F4::TUnk7F0628F4()
+ACollisionHitPool::ACollisionHitPool()
     : m_oFree(-1), m_oInUse(-1)
 {
     for (TINT i = 0; i < 5; i++) {
@@ -117,7 +117,7 @@ TUnk7F0628F4::TUnk7F0628F4()
     }
 }
 
-TUnk7F0628F4::~TUnk7F0628F4()
+ACollisionHitPool::~ACollisionHitPool()
 {
     Clear();
     while (!m_oFree.IsEmpty()) {
@@ -126,7 +126,7 @@ TUnk7F0628F4::~TUnk7F0628F4()
     }
 }
 
-TUnk7F062758 *TUnk7F0628F4::NewOwner(TINT a_iUnk)
+TUnk7F062758 *ACollisionHitPool::NewOwner(TINT a_iUnk)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
@@ -138,14 +138,14 @@ TUnk7F062758 *TUnk7F0628F4::NewOwner(TINT a_iUnk)
     return pOwner;
 }
 
-void TUnk7F0628F4::ReturnOwner(TUnk7F062758 *a_pOwner)
+void ACollisionHitPool::ReturnOwner(TUnk7F062758 *a_pOwner)
 {
     m_oInUse.Pop();
     a_pOwner->ReturnBlocks();
     m_oFree.Push(a_pOwner);
 }
 
-void TUnk7F0628F4::ReturnOwners()
+void ACollisionHitPool::ReturnOwners()
 {
     while (!m_oInUse.IsEmpty()) {
         TUnk7F062758 *pOwner = m_oInUse.Top();
@@ -155,7 +155,7 @@ void TUnk7F0628F4::ReturnOwners()
     }
 }
 
-void TUnk7F0628F4::Clear()
+void ACollisionHitPool::Clear()
 {
     while (!m_oInUse.IsEmpty()) {
         TUnk7F062758 *pOwner = m_oInUse.Top();

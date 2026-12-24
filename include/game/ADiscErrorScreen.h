@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK80195F48_H
-#define GAME_TUNK80195F48_H
+#ifndef GAME_ADISCERRORSCREEN_H
+#define GAME_ADISCERRORSCREEN_H
 
 #include "toshi/TSingleton.h"
 
@@ -8,10 +8,10 @@
 // callback of a TUnk7F28E5DC. When the drive reports an error it pauses the
 // sound channels, the movie and the rumble, shows the message for the drive's
 // status until the drive is ready again, and resumes them.
-class TUnk80195F48 : public TSingleton<TUnk80195F48> {
+class ADiscErrorScreen : public TSingleton<ADiscErrorScreen> {
 public:
-    TUnk80195F48();
-    ~TUnk80195F48();
+    ADiscErrorScreen();
+    ~ADiscErrorScreen();
 
     // The callback: checks the disc if the screen exists.
     static void CheckCallback();

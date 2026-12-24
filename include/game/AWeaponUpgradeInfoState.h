@@ -8,7 +8,7 @@
 #include "toshi/T2Locale.h"
 #include "game/TUnk8009A1E8.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk7F203B2C.h"
@@ -32,7 +32,7 @@ public:
 
     TINT m_iUnk50;           // 0x50: 13
     TINT m_iUnk54;           // 0x54
-    TUnk7F2402AC m_oUnk58;   // 0x58..0x8F
+    AGameProgress m_oUnk58;   // 0x58..0x8F
     TINT m_iUnk90;           // 0x90: g_oTheApp's word at 0x70
     TINT m_iUnk94;           // 0x94
     TINT m_iUnk98;           // 0x98: the constructor's second argument
@@ -54,7 +54,7 @@ public:
 
     TINT m_iUnk50;             // 0x50
     TINT m_iUnk54;             // 0x54: 13
-    TUnk7F21A4EC *m_pUnk58;    // 0x58
+    AGUIFrame *m_pUnk58;    // 0x58
     T2GUITextBox *m_pUnk5C;    // 0x5C
     TUnk7F203B2C *m_pUnk60;    // 0x60
     TUnk7F203B2C *m_pUnk64;    // 0x64
@@ -84,7 +84,7 @@ public:
     T2GUITextBox *m_pUnk5C;      // 0x5C
     T2GUIRectangle *m_pUnk60;      // 0x60
     T2GUIRectangle *m_pUnk64;      // 0x64
-    TUnk7F21A4EC *m_pUnk68;      // 0x68
+    AGUIFrame *m_pUnk68;      // 0x68
     TWCHAR m_wszText[0x12C];     // 0x6C: formatted name and description
     TINT m_iUnk2C4;              // 0x2C4: the upgrade shown
     TString8 m_strUnk2C8;        // 0x2C8

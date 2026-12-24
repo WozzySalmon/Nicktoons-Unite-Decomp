@@ -6,6 +6,6 @@ TDEFINE_CLASS_NORUNTIME(SaveLoad, ANTGameState, 0x10000, 1);
 
 // --- SaveLoad ---
 
-SaveLoad::SaveLoad(TUnk7F240314 *a_pSaveData, TBOOL a_bUnk)
+SaveLoad::SaveLoad(ASaveFile *a_pSaveData, TBOOL a_bUnk)
 {
 }

@@ -4,7 +4,7 @@
 #include "game/AAIBehaviour.h"
 class ANTCharEntity;
 #include "game/TUnk7F0AEBDCNode.h"
-#include "game/TUnk7F0B2034.h"
+#include "game/ATeleportSearch.h"
 
 class TUnk80195B28Inner;
 class APropSeesaw;
@@ -72,7 +72,7 @@ public:
     TINT m_iUnk124; // 0x124
     void *m_pUnk128; // 0x128
     void *m_pUnk12C; // 0x12C
-    TUnk7F0B2034 m_oUnk130; // 0x130
+    ATeleportSearch m_oUnk130; // 0x130
 };
 
 #endif

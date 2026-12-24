@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0B2034_H
-#define GAME_TUNK7F0B2034_H
+#ifndef GAME_ATELEPORTSEARCH_H
+#define GAME_ATELEPORTSEARCH_H
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
@@ -13,10 +13,10 @@ class AAINode;
 // The 0xFE0-byte object at APlayerBehaviour+0x130: the target search state.
 // It has no vtable of its own. Its name comes from its compiler-written
 // destructor, fn_7F0B2034; the functions are named after their addresses.
-class TUnk7F0B2034 {
+class ATeleportSearch {
 public:
-    TUnk7F0B2034();
-    ~TUnk7F0B2034();
+    ATeleportSearch();
+    ~ATeleportSearch();
 
     // Starts a search: the network nodes near a_pPosition (at most
     // a_iMaxNodes within a_fRange) are the candidates.

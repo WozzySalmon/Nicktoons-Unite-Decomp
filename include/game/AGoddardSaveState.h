@@ -27,12 +27,12 @@ public:
 // The slot list the save state pushes while it is saving (0xB4 bytes).
 class TUnk7F1D7108 : public SaveLoadSKU {
 public:
-    TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
+    TUnk7F1D7108(AGoddardSaveState *a_pState, ASaveFile *a_pMemory);
     virtual ~TUnk7F1D7108();
     virtual void OnRemoval();
 
     AGoddardSaveState *m_pUnkAC;
-    TUnk7F240314 *m_pUnkB0;
+    ASaveFile *m_pUnkB0;
 };
 
 // The menu that asks where to save (0xB4 bytes, constructor fn_7F00F70C).
@@ -42,12 +42,12 @@ class TUnk7F00F70C : public SaveLoadSKU {
 public:
     // Code in game/Unk7F00F70C.cpp: *a_pAnswer becomes 1, 2 (result -8) or
     // 0 when the base is done.
-    TUnk7F00F70C(TINT *a_pAnswer, TUnk7F240314 *a_pMemory);
+    TUnk7F00F70C(TINT *a_pAnswer, ASaveFile *a_pMemory);
     virtual ~TUnk7F00F70C();
     virtual void OnRemoval();
 
     TINT *m_pAnswerAC;        // 0xAC
-    TUnk7F240314 *m_pMemoryB0;// 0xB0
+    ASaveFile *m_pMemoryB0;// 0xB0
 };
 
 class TUnk7F00D59C;
@@ -58,12 +58,12 @@ class TUnk7F00D59C;
 // save screen TUnk7F00F7F0.
 class TUnk7F00F598 : public SaveLoadSKU {
 public:
-    TUnk7F00F598(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory);
+    TUnk7F00F598(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory);
     virtual void OnRemoval();
     virtual ~TUnk7F00F598();
 
     TUnk7F00D59C *m_pScreen;   // 0xAC
-    TUnk7F240314 *m_pMemory;   // 0xB0
+    ASaveFile *m_pMemory;   // 0xB0
 };
 
 // The state that saves and loads a Goddard game (0x6C bytes). Its own
@@ -89,7 +89,7 @@ public:
     void SetOpener(TINT a_iUnk);
 
     TINT m_iStep;                 // 0x58
-    TUnk7F240314 *m_pUnk5C;       // 0x5C
+    ASaveFile *m_pUnk5C;       // 0x5C
     TINT m_iUnk60;                // 0x60
     TINT m_iUnk64;                // 0x64
     TINT m_iUnk68;                // 0x68

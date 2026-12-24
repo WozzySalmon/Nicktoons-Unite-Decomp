@@ -16,7 +16,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk801956B4.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/TLevelEntry.h"
 
@@ -89,13 +89,13 @@ void AFrontEndMainMenuState::OnRemoval()
         m_pUnk58 = TNULL;
     }
 
-    TUnk80195710::ms_pSingleton->FadeOut(0.0f);
+    AMusicManager::ms_pSingleton->FadeOut(0.0f);
     for (;;) {
-        TBOOL bLoop = (TUnk80195710::ms_pSingleton->m_oUnk24.m_oRoot.m_pNext != &TUnk80195710::ms_pSingleton->m_oUnk24.m_oRoot) ||
-                      (TUnk80195710::ms_pSingleton->m_pUnk1C != TNULL);
+        TBOOL bLoop = (AMusicManager::ms_pSingleton->m_oUnk24.m_oRoot.m_pNext != &AMusicManager::ms_pSingleton->m_oUnk24.m_oRoot) ||
+                      (AMusicManager::ms_pSingleton->m_pUnk1C != TNULL);
         if (bLoop == TFALSE)
             break;
-        TUnk80195710::ms_pSingleton->Update(1.0f);
+        AMusicManager::ms_pSingleton->Update(1.0f);
     }
 
     AFrontEndState::OnRemoval();

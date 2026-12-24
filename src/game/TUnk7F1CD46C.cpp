@@ -5,7 +5,7 @@
 #include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F1CBB30.h"
 #include "game/TUnk7F1CEA3C.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195D0C.h"
 #include "game/TUnk7F20E4B0.h"
 #include "game/TUnk80195958.h"
@@ -38,7 +38,7 @@ void TUnk7F1CD46C::Open()
 {
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     TINT iSound = -1;
-    TUnk80195710::ms_pSingleton->FadeOut(1.0f);
+    AMusicManager::ms_pSingleton->FadeOut(1.0f);
 
     const TWCHAR *wszName = (const TWCHAR *)L"";
     switch (m_iUnk1B4) {
@@ -71,20 +71,20 @@ void TUnk7F1CD46C::Open()
         m_pMenu->AddTextEntry(m_wszUnk134, TNULL, &m_pSelf, pFont, pColours->m_fUnkC8, pColours->m_fUnkB4);
         m_pMenu->SetEntryColour(1, uiColour, 1);
         if (iSound != -1)
-            TUnk80195710::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
+            AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     } else if (m_iUnk130 == 2) {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkB8);
         m_pMenu->SetEntryColour(0, uiColour, 1);
-        TUnk80195710::ms_pSingleton->Play(0x25, 1.0f, -1.0f);
+        AMusicManager::ms_pSingleton->Play(0x25, 1.0f, -1.0f);
     } else {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkBC);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         if (iSound != -1)
-            TUnk80195710::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
+            AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     }
 
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))OnEntry1, &m_pSelf,
@@ -143,7 +143,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
 
     switch (m_iUnk08) {
     case 0:
-        TUnk80195710::ms_pSingleton->FadeOut(1.0f);
+        AMusicManager::ms_pSingleton->FadeOut(1.0f);
         TUnk80195D0C::ms_pSingleton->Reset();
         m_pState->RequestQuit();
         SwitchTo(TNULL);
@@ -151,7 +151,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
         g_oTheApp.SetUnk74(0);
         break;
     case 1:
-        TUnk80195710::ms_pSingleton->FadeOut(1.0f);
+        AMusicManager::ms_pSingleton->FadeOut(1.0f);
         ANickToonsWorldState::ms_pSingleton->m_iUnk8C = 1;
         TUnk80195D0C::ms_pSingleton->Reset();
         m_pState->RequestClose();

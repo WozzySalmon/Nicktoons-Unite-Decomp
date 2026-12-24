@@ -48,7 +48,7 @@ def main():
     if len(set(pairs.values())) != len(pairs):
         sys.exit("two classes with one new name")
 
-    word = re.compile(r"\b(" + "|".join(map(re.escape, pairs)) + r")(?=\b|_[A-Z])")
+    word = re.compile(r"\b(" + "|".join(sorted(map(re.escape, pairs), key=len, reverse=True)) + r")(?=\b|_[A-Z])")
     upper = {o.upper(): n.upper() for o, n in pairs.items()}
     macro = re.compile(r"(?<![A-Z0-9])(" + "|".join(sorted(map(re.escape, upper), key=len, reverse=True)) +
                        r")(?=_H\b|_DEFINE|_[A-Z])")

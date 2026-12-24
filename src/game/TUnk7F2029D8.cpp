@@ -48,7 +48,7 @@
 #include "game/TUnk7F20D7D0.h"
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "game/AGUISystem.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceMouse.h"
@@ -65,7 +65,7 @@ extern TFLOAT lbl_80195DDC;
 TUnk7F2029D8::TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive)
 {
     m_fUnk5C = m_fUnk58 = 0.0f;
-    m_iUnk60 = TUnk7F05A498::ms_pSingleton->LoadLibrary(a_szMatLib);
+    m_iUnk60 = ATextureLibraryManager::ms_pSingleton->LoadLibrary(a_szMatLib);
     Unk7F2AEFB4();
     TUtil::MemClear(m_apPicture, 0xC);
     Init(a_szGradient, a_szCloud, a_szCloudAdditive);
@@ -74,7 +74,7 @@ TUnk7F2029D8::TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, c
 TUnk7F2029D8::~TUnk7F2029D8()
 {
     Clear();
-    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk60);
+    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk60);
     Unk7F2AEFB4();
 }
 

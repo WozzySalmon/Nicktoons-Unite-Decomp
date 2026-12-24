@@ -23,16 +23,16 @@ struct TUnk800E8550 {
 extern TUnk800E8550 lbl_800E8550 __asm__("lbl_800E8550");
 
 // A 0xC-byte object made by fn_7F2B9FB4 and released by fn_7F2BA00C.
-class TUnk7F2B5658 {
+class TTextureFactoryHAL {
 public:
-    TUnk7F2B5658();
+    TTextureFactoryHAL();
     void Destruct(TINT a_iFlag);
-    class TUnk7F2B45F4 *CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+    class TTextureResourceHAL *CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                                     TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8);
 
     TUINT8 *m_pUnk00; // 0x0
-    class TUnk7F2B45F4 *m_pUnk04; // 0x4
-    class TUnk7F2B45F4 *m_pUnk08; // 0x8
+    class TTextureResourceHAL *m_pUnk04; // 0x4
+    class TTextureResourceHAL *m_pUnk08; // 0x8
 };
 
 class TUnk7F2BD170 {
@@ -113,7 +113,7 @@ public:
     void FlushOrderTables();
 
     TRenderGCMode m_oMode6A0;    // 0x6A0
-    TUnk7F2B5658 *m_p6B4;        // 0x6B4
+    TTextureFactoryHAL *m_p6B4;        // 0x6B4
     TPriList<TOrderTable> m_oOrderTables; // 0x6B8
 };
 

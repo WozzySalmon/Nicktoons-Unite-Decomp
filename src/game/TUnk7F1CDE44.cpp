@@ -12,7 +12,7 @@
 #include "game/TUnk7F1D08E0.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/ANickToonsWorldState.h"
@@ -122,7 +122,7 @@ void TUnk7F1CDE44::Update(TFLOAT a_fDeltaTime)
     case 0:
         SetMenuMusic(0);
         SetMenuPaused(0);
-        TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+        AMusicManager::ms_pSingleton->Unk7F03A5C8();
         m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);

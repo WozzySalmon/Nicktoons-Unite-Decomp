@@ -22,7 +22,7 @@
 #include "game/AFXMesh.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AGUITextureFactory.h"
-#include "game/TUnk7F060BF0.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "game/TUnk7F062634.h"
 #include "game/TUnk7F0613D4.h"
 #include "toshi/TVertexFactoryResourceInterface.h"
@@ -32,7 +32,7 @@
 #include "toshi/TFile.h"
 #include "game/ASkinMaterial.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 
 // The data a mesh is made from: the name of its material is at one offset in
 // each kind.

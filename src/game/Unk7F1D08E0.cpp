@@ -149,7 +149,7 @@ void TUnk7F1D08E0::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk78->SetDimensions(m_fWidth, m_fHeight);
     m_pUnk78->SetAttachment(m_iUnk6C, m_iUnk70);
 
-    m_pUnk74 = new TUnk7F21A4EC(iColourA, iColourB, 0, 1, (const TCHAR **)lbl_800A5004);
+    m_pUnk74 = new AGUIFrame(iColourA, iColourB, 0, 1, (const TCHAR **)lbl_800A5004);
     m_pUnk78->AddChildTail(m_pUnk74);
 
     T2GUITextureSection *pEntry = Unk7F2AECAC(GetPictureName());

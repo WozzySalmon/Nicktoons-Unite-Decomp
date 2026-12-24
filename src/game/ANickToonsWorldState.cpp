@@ -33,7 +33,7 @@
 #include "game/ACamera.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195958.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195C40.h"
@@ -123,7 +123,7 @@ void ANickToonsWorldState::OnDeactivate()
             (TUINT32)(static_cast<AInGameMainMenuState *>(pState)->m_iKind - 7) <= 1)
             bLeaving = TFALSE;
         if (bLeaving) {
-            TUnk80195710::ms_pSingleton->m_iUnk44 = 0;
+            AMusicManager::ms_pSingleton->m_iUnk44 = 0;
             ASoundManager::ms_pSingleton->PauseCategory(
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), 1);
         } else if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
@@ -186,7 +186,7 @@ void ANickToonsWorldState::OnInsertion()
 
 void ANickToonsWorldState::OnRemoval()
 {
-    TUnk80195710::ms_pSingleton->FadeOut(0.0f);
+    AMusicManager::ms_pSingleton->FadeOut(0.0f);
     AVibrationManager::ms_pSingleton->Reset();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 2;
     lbl_80195F34 = 0;
@@ -211,7 +211,7 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 {
     ASoundManager::ms_pSingleton->PauseCategory(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), 0);
-    TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
+    AMusicManager::ms_pSingleton->m_iUnk44 = 1;
     AGameState::OnResume(a_pPreviousState);
     if (m_iUnk88 == 0) {
         m_HUDParams.SetFlags(m_iUnkA8);

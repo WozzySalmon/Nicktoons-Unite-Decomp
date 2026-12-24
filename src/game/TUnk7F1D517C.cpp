@@ -26,7 +26,7 @@ void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TI
 {
     // White and opaque black, written as float colours: their 0.0f stays in
     // f31 for the offsets at the end.
-    m_pUnk58 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+    m_pUnk58 = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
                                 0, 1, (const TCHAR **)lbl_800A5004);
     AddChildTail(m_pUnk58);
 

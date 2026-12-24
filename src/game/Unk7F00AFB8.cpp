@@ -11,7 +11,7 @@
 #include "game/TUnk80195D1C.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F00AFB8::TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory)
+TUnk7F00AFB8::TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : TUnk7F00E674(a_pState, a_pMemory, TTRUE)
 {
     m_iUnk08 = 1;
@@ -27,15 +27,15 @@ void TUnk7F00AFB8::Update(TFLOAT a_fDeltaTime)
 
     if (m_pMemory && m_iUnk08 == 0) {
         // Take the slots, but keep the options.
-        TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+        AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
         g_oTheApp.m_pUnk68->CopyFrom(m_pMemory);
         g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
 
-        TUnk7F240314_CSlot *pSlot = m_pMemory->m_pUnkC->GetSlot(m_iSlot);
+        ASaveSlot *pSlot = m_pMemory->m_pUnkC->GetSlot(m_iSlot);
         if (pSlot->m_iState == 0)
             pSlot->m_oData.Init();
 
-        TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(TUnk7F2402AC));
+        TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
         TUnk80195D1C::ms_pSingleton->LoadFromSave();
         TUnk80195D0C::ms_pSingleton->LoadFromSave();
         g_oTheApp.m_unk70 = m_iSlot;

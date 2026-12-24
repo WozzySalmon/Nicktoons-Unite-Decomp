@@ -1,4 +1,4 @@
-// Unit 0x7F2402A8-0x7F240314: TUnk7F2402AC.
+// Unit 0x7F2402A8-0x7F240314: AGameProgress.
 #include <new>
 #include "game/AApplication.h"
 #include "game/TUnk8019599C.h"
@@ -15,7 +15,7 @@ void TUnk7F2402A8::Unk00()
 {
 }
 
-void TUnk7F2402AC::Init()
+void AGameProgress::Init()
 {
     m_aUnk00[0] = 0;
     m_aUnk00[3] = 0;

@@ -49,7 +49,7 @@
 #include "game/TUnk7F20D7D0.h"
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "game/AGUISystem.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceMouse.h"
@@ -91,7 +91,7 @@ TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUn
     m_pUnkC->SetDimensions(a_fWidth, a_fHeight);
     // White and opaque black as float colours: their 0.0f stays in f31 for
     // the fonts' widths below.
-    m_pUnk38 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+    m_pUnk38 = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
                                 1, 0, (const TCHAR **)lbl_800A5004);
     m_pUnk38->HideText();
     m_pUnk38->m_fUnkA8 = 0.2f;

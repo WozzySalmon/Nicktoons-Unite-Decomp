@@ -14,12 +14,12 @@
 #include "toshi/TViewport.h"
 #include "toshi/TGUIColour.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TStringManager.h"
 #include "game/ASpriteShader.h"
 #include "game/ASpriteMaterial.h"
 #include "game/Unk7F28E5DC.h"
-#include "game/TUnk80196104.h"
+#include "game/TResetMonitor.h"
 #include <string.h>
 
 // RAD's Bink library (in .vmtext after the game code).
@@ -265,7 +265,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFL
         GetMovieFileName(szFileName);
         m_iFrame = 0;
         TUnk7F28E5DC::ms_pInstance->RunCallback();
-        TUnk80196104::ms_pSingleton->CheckReset(1);
+        TResetMonitor::ms_pSingleton->CheckReset(1);
 
         TFile *pFile = TFile::Create(TString8(szFileName, TNULL), TFILEMODE_READ);
         if (pFile) {
@@ -275,7 +275,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFL
         }
 
         m_hBink = BinkOpen(szFileName, 0);
-        TUnk80196104::ms_pSingleton->CheckReset(0);
+        TResetMonitor::ms_pSingleton->CheckReset(0);
 
         if (m_hBink) {
             Mute((a_eFlags >> 1) & 1);
@@ -342,8 +342,8 @@ void ABINKMoviePlayer::CloseMovie()
 TBOOL ABINKMoviePlayer::DecodeFrame()
 {
     BinkDoFrame(m_hBink);
-    TUnk7F2B45F4 *pTexture = m_oRect.pTexture;
-    // What TUnk7F2B45F4::LockAllMips fills in: the data, the number of mip
+    TTextureResourceHAL *pTexture = m_oRect.pTexture;
+    // What TTextureResourceHAL::LockAllMips fills in: the data, the number of mip
     // levels and the data of each level.
     struct {
         void *pData;

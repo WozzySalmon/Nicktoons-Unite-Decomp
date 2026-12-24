@@ -19,7 +19,7 @@ class TUnk7F2132F0;
 
 // A save slot's menu entry (0xBC bytes): a frame, two texts, two
 // TUnk7F2132F0 entries and pictures; it pulses while selected.
-class TUnk7F21A4EC;
+class AGUIFrame;
 class TUnk7F211DF8 : public TUnk7F211480 {
 public:
     TUnk7F211DF8();
@@ -63,7 +63,7 @@ public:
     TINT m_iUnk94;             // 0x94: selected
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
     T2GUIRectangle *m_pUnk9C;    // 0x9C
-    TUnk7F21A4EC *m_pUnkA0;    // 0xA0: the frame
+    AGUIFrame *m_pUnkA0;    // 0xA0: the frame
     TWCHAR *m_wszUnkA4;        // 0xA4: text copies
     TWCHAR *m_wszUnkA8;        // 0xA8
     TFLOAT m_fScale;           // 0xAC: the pulse's scale

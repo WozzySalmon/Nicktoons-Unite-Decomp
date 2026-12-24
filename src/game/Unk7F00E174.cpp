@@ -9,7 +9,7 @@
 #include "game/TUnk7F2034D0.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 
 TUnk7F00E174::TUnk7F00E174(AFrontEndMainMenuState *a_pState)
     : TUnk7F00E458(a_pState, 0x107, 50, "bkg_Concept")
@@ -21,8 +21,8 @@ TUnk7F00E174::TUnk7F00E174(AFrontEndMainMenuState *a_pState)
     CreateCaption(*pText);
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
 
-    TUnk80195710::ms_pSingleton->Stop();
-    TUnk80195710::ms_pSingleton->Play(0x29, 1.0f, 1.0f);
+    AMusicManager::ms_pSingleton->Stop();
+    AMusicManager::ms_pSingleton->Play(0x29, 1.0f, 1.0f);
 }
 
 TUnk7F00E174::~TUnk7F00E174()

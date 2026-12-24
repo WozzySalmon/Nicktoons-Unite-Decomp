@@ -33,7 +33,7 @@ void AGoddardSaveState::StartSave()
     TUtil::MemCopy(&m_pUnk5C->m_pUnkC->m_aSlots[0].m_oData, g_oTheApp.m_pUnk6C, 0x38);
 
     TINT iZero = 0;
-    TUnk7F240314_C0 oUnk = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+    AGameSettings oUnk = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
     g_oTheApp.m_pUnk68->CopyFrom(m_pUnk5C);
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oUnk;
     g_oTheApp.m_unk70 = iZero;
@@ -75,7 +75,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 0: {
-        m_pUnk5C = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+        m_pUnk5C = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         TUnk7F1D7108 *pList = new TUnk7F1D7108(this, m_pUnk5C);
         pList->Unk32();
         AGameStateController::ms_pSingleton->Unk7F011918(pList);

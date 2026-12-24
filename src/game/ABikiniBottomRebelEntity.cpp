@@ -15,7 +15,7 @@
 #include "game/AAINavigator.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk80195F28.h"
+#include "game/ALocaleEnumMap.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk8019565C.h"
@@ -112,9 +112,9 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
 
     const char *pValue;
     pProps->GetString(pValue, "BumpLineJustFound");
-    m_iUnk404 = TUnk80195F28::ms_pSingleton->FindName(pValue);
+    m_iUnk404 = ALocaleEnumMap::ms_pSingleton->FindName(pValue);
     pProps->GetString(pValue, "BumpLineMoveOn");
-    m_iUnk408 = TUnk80195F28::ms_pSingleton->FindName(pValue);
+    m_iUnk408 = ALocaleEnumMap::ms_pSingleton->FindName(pValue);
 }
 
 // fn_7F121B50

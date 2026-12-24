@@ -38,22 +38,22 @@ public:
 
 // The GUI system is ALetterBoxHudElement.h's TUnk801956D8.
 
-// The texture record manager (AApplication.cpp's TUnk7F05A498, 0x1C bytes).
+// The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the
 // constructor stores the singleton before the lists are set up.
 class TUnk7F05A510;
 class TUnk7F05A510Node;
 class TTextureLibrary;
-class TUnk7F05A498 : public TSingleton<TUnk7F05A498> {
+class ATextureLibraryManager : public TSingleton<ATextureLibraryManager> {
 public:
-    TUnk7F05A498();
-    ~TUnk7F05A498();
+    ATextureLibraryManager();
+    ~ATextureLibraryManager();
     void Init();
     void DeleteFreeRecords();
     TINT LoadLibrary(const TCHAR *a_szName);
     // Unloads a library loaded by LoadLibrary (the handle is its record).
     void UnloadLibrary(TINT a_iLibrary);
-    // Looks a name up in its tables (TUnk7F05A498::FindTexture), used by AGUITextureFactory.
+    // Looks a name up in its tables (ATextureLibraryManager::FindTexture), used by AGUITextureFactory.
     TUnk7F05A510 *FindTexture(const TCHAR *a_szName);
     TUnk7F05A510 *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
     void *RegisterLibrary(TTRB *a_pTRB);

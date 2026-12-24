@@ -9,7 +9,7 @@
 #include "game/ACollisionObject.h"
 
 class AMotorComponent;
-class TUnk7F0628F4;
+class ACollisionHitPool;
 
 // What blocked the last probe (OpenToshi's APathfindingComponent::
 // Obstruction, kept here in the probe). 0x30 bytes.
@@ -83,13 +83,13 @@ public:
     // One step of a walk (OpenToshi's TestGroundStep): 1 fine, -1 no ground,
     // -2 the step can't be climbed, -3 blocked (the obstruction is set).
     TINT TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_rvDirection, TVector4 &a_rvPosition,
-                        TFLOAT a_fUnk, TFLOAT a_fStepHeight, TUINT &a_ruiFlags, TUnk7F0628F4 *a_pCache);
+                        TFLOAT a_fUnk, TFLOAT a_fStepHeight, TUINT &a_ruiFlags, ACollisionHitPool *a_pCache);
     // The obstruction's PROBERESULT: 0 terrain, PushableObject or Object.
     TINT ProbeResult(ACollisionObject *a_pObject);
     // Sweeps the box down from a_rvPosition; a_rfProbeDst is the distance
     // to the ground. TFALSE when nothing is hit.
     TBOOL ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPosition, const TVector4 &a_rvHalfExtents,
-                      TUnk7F0628F4 *a_pCache, TBOOL a_bUnk);
+                      ACollisionHitPool *a_pCache, TBOOL a_bUnk);
 
 private:
     // Doesn't match yet (src/game/AAIMoveProbe.cpp).

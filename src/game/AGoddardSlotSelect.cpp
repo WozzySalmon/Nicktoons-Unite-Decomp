@@ -59,7 +59,7 @@ AGoddardSlotSelect::~AGoddardSlotSelect()
 
 }
 
-void AGoddardSlotSelect::Init(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory)
+void AGoddardSlotSelect::Init(AGoddardSaveState *a_pState, ASaveFile *a_pMemory)
 {
     m_pState140 = a_pState;
     m_pUnk60 = a_pMemory;
@@ -107,7 +107,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnk350 = m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState;
             m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = 1;
             // Take the slots, but keep the options.
-            TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+            AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
             g_oTheApp.m_pUnk68->CopyFrom(m_pUnk60);
             g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
@@ -168,7 +168,7 @@ void AGoddardSlotSelect::OnInsertion()
         m_aCallback[i].m_pOwner = this;
         m_aCallback[i].m_iIndex = i;
 
-        TUnk7F2402AC oSlot = m_pUnk60->m_pUnkC->GetSlot(i)->m_oData;
+        AGameProgress oSlot = m_pUnk60->m_pUnkC->GetSlot(i)->m_oData;
         TINT16 iLevel = oSlot.GetLevel();
         if (iLevel > 13)
             iLevel = 12;

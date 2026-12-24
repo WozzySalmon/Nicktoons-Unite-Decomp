@@ -2,7 +2,7 @@
 #define TOSHI_TVERTEXPOOLRESOURCE_H
 
 #include "toshi/TVertexPoolResourceInterface.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 
 // The GameCube vertex pool (0x60 bytes). Like OpenBarnyard's platform
 // TVertexPoolResource it keeps the eight stream offsets at 0x3C, but here
@@ -28,7 +28,7 @@ public:
 
     TUINT8 m_aUnk38[4];          // 0x38
     TUINT32 m_aUnk3C[8];         // 0x3C: offsets into the vertex buffer
-    TUnk7F2B38EC *m_pUnk5C;      // 0x5C
+    TGCBuffer *m_pUnk5C;      // 0x5C
 };
 
 #endif

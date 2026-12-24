@@ -2,7 +2,7 @@
 #define GAME_TUNK7F20D7D0_H
 
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "game/T2GUITextBox.h"
 
 // A two-choice prompt box (vtable lbl_800A3E18, code in
@@ -27,7 +27,7 @@ public:
 
     TINT m_iUnk4C;             // 0x4C: 1 while waiting
     TINT m_iUnk50;             // 0x50: the choice
-    TUnk7F21A4EC *m_pUnk54;    // 0x54: the frame
+    AGUIFrame *m_pUnk54;    // 0x54: the frame
     T2GUITextBox *m_pUnk58;    // 0x58: the text
     T2GUIElement *m_pUnk5C;  // 0x5C
     T2GUIElement *m_pUnk60;  // 0x60

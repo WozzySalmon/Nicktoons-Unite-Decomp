@@ -35,7 +35,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk80195718.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk7F0A8010.h"
+#include "game/AFollowPositions.h"
 #include "game/APropWater.h"
 #include "game/APropInteractable.h"
 #include "game/APropDoor.h"
@@ -52,7 +52,7 @@
 #include "game/TUnk7F08A78C.h"
 #include "game/TUnk7F0899C0.h"
 #include "game/TUnk7F08B260.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "game/TUnk7F14BA28.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F076240Elem.h"
@@ -502,7 +502,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     AddComponent(pComponent);
     m_pUnk20->m_iUnk38 = (lbl_80197CF8 & ~0x10) | 0x100;
     m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
-    m_pUnk51C = new TUnk7F0A8010(this);
+    m_pUnk51C = new AFollowPositions(this);
     SetWeapon(0);
 }
 
@@ -521,7 +521,7 @@ void APlayerEntity::PostCreate()
         AddComponent(pComponent);
     }
     if (GetCharacterName() != TNULL) {
-        m_pUnk4FC = new TUnk7F21B410(this, GetCharacterName());
+        m_pUnk4FC = new ALocationIcon(this, GetCharacterName());
         m_pUnk4FC->SetFrameColour(s_iIconColour);
     }
     ANTWorldEntityAnimated::PostCreate();
@@ -2809,7 +2809,7 @@ void APlayerEntity::CommandAttackTarget()
 {
     TINT iCount = m_pUnk51C->GetNumFollowers();
     for (TINT i = 0; i < iCount; i++) {
-        TUnk7F0A8010Entry *pEntries = m_pUnk51C->m_aEntries;
+        AFollowPosition *pEntries = m_pUnk51C->m_aEntries;
         pEntries[i].m_pTarget->m_oComponents.m_pBehaviour->OnAttackCommand((TINT)this, m_pUnk16C);
     }
 }
@@ -3771,7 +3771,7 @@ void APlayerEntity::DropBomb()
     m_fUnk534 = 5.0f;
 }
 
-TINT TUnk7F0A8010::GetNumFollowers()
+TINT AFollowPositions::GetNumFollowers()
 {
     return m_iUnk00;
 }

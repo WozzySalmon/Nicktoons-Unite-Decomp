@@ -496,8 +496,8 @@ struct TUnk7F064734Entry {
 
 class TUnk7F064734Cache {
 public:
-    TUnk7F064734Entry *NewOwner(ACollisionObject *a_pObject) __asm__("NewOwner__12TUnk7F0628F4i");
-    void ReturnOwner(TUnk7F064734Entry *a_pEntry) __asm__("ReturnOwner__12TUnk7F0628F4P12TUnk7F062758");
+    TUnk7F064734Entry *NewOwner(ACollisionObject *a_pObject) __asm__("NewOwner__17ACollisionHitPooli");
+    void ReturnOwner(TUnk7F064734Entry *a_pEntry) __asm__("ReturnOwner__17ACollisionHitPoolP12TUnk7F062758");
 };
 
 void CollideBox(ACollisionObject *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, TUnk7F064734Entry *a_pEntry,

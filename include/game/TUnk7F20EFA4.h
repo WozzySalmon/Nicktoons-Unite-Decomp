@@ -9,7 +9,7 @@
 #include "game/TUnk801956C0.h"
 #include "game/TLevelEntry.h"
 #include "game/T2GUITextBox.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 #include "toshi/TString16.h"
 #include "toshi/T2Vector.h"
 #include "game/TUnk7F2103A4.h"
@@ -231,7 +231,7 @@ public:
     T2GUITextBox *m_pUnk2C;     // 0x2C
     T2GUITextBox *m_pUnk30;     // 0x30
     T2GUIRectangle *m_pUnk34;     // 0x34
-    TUnk7F21A4EC *m_pUnk38;     // 0x38: the title
+    AGUIFrame *m_pUnk38;     // 0x38: the title
     TString16 m_oUnk3C;         // 0x3C
     TString16 m_oUnk48;         // 0x48
     T2GUITextBox *m_pUnk54;     // 0x54

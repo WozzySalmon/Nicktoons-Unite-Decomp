@@ -8,7 +8,7 @@
 #include "game/ANTGameState.h"
 #include "game/ASoundManager.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
@@ -42,13 +42,13 @@ public:
     virtual TINT GetAnswer() { return m_iUnk64; }
     virtual TINT GetEntryAnswer(TINT a_iIndex) = 0;
 
-    TUnk7F21A4EC *m_pUnk50;     // 0x50: the frame
+    AGUIFrame *m_pUnk50;     // 0x50: the frame
     T2GUITextBox **m_ppUnk54;   // 0x54: the entries' texts
     T2GUIElement **m_ppUnk58; // 0x58
     TINT m_iUnk5C;              // 0x5C: the entries' count
     TINT m_iUnk60;              // 0x60
     TINT m_iUnk64;              // 0x64: 13
-    TUnk7F21A4EC *m_pUnk68;     // 0x68: the title box
+    AGUIFrame *m_pUnk68;     // 0x68: the title box
     T2GUITextBox *m_pUnk6C;     // 0x6C: its first text
     T2GUITextBox *m_pUnk70;     // 0x70: its second text
     T2GUIRectangle *m_pUnk74;     // 0x74: the highlight bar

@@ -155,7 +155,7 @@ void LoadPackModels(void *a_pThis)
         i++;
         TTRB *pTrb = new TTRB;
         pTrb->Load(pCtx->m_pFile, 0);
-        TModel *pModel = (TModel *)TUnk7F05A498::ms_pSingleton->RegisterLibrary(pTrb);
+        TModel *pModel = (TModel *)ATextureLibraryManager::ms_pSingleton->RegisterLibrary(pTrb);
         pCtx->m_pUnk4->m_oUnk30.PushValue(&pModel);
     }
 }

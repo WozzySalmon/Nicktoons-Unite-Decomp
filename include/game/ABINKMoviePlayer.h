@@ -5,7 +5,7 @@
 #include "toshi/TVector2.h"
 
 class TViewport;
-class TUnk7F2B45F4;
+class TTextureResourceHAL;
 class ASpriteMaterial;
 
 // The parts of RAD's BINK structure that the player reads.
@@ -28,7 +28,7 @@ class ABINKMoviePlayer : public AMoviePlayer {
 public:
     // The quad the movie is drawn with.
     struct Rect {
-        TUnk7F2B45F4 *pTexture;     // 0x0
+        TTextureResourceHAL *pTexture;     // 0x0
         ASpriteMaterial *pMaterial; // 0x4
         TVector2 Pos1;              // 0x8
         TVector2 Pos2;              // 0x10
@@ -76,7 +76,7 @@ public:
     TUINT32 m_iFrame;              // 0x134
     PLAYFLAGS m_eFlags;            // 0x138
     TFLOAT m_fVolume;              // 0x13C
-    TUnk7F2B45F4 *m_pTexture;      // 0x140
+    TTextureResourceHAL *m_pTexture;      // 0x140
     ASpriteMaterial *m_pMaterial;  // 0x144
     Rect m_oRect;                  // 0x148
     TINT m_iVolume;                // 0x170

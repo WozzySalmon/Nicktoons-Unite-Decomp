@@ -8,7 +8,7 @@
 #include "game/TUnk7F1CBB30.h"
 #include "game/AApplication.h"
 #include "game/AFloatHudElement.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "game/TUnk80195D14.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/T2Locale.h"
@@ -69,7 +69,7 @@ void TUnk7F1C86F0::Update(TFLOAT a_fDeltaTime)
             TUnk80195D14::ms_pSingleton->OnDeviceRemoved((TInputDeviceController *)m_pDevice);
             SetMenuMusic(0);
             SetMenuPaused(0);
-            TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+            AMusicManager::ms_pSingleton->Unk7F03A5C8();
             m_pState->RequestClose();
             SwitchTo(TNULL);
             g_oTheApp.SetUnk78(0);

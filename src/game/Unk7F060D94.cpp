@@ -2,9 +2,9 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F060BF0.h"
+#include "game/AMaterialLibraryManagerList.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 
 // The "TTL" symbol of a graphics file: how many textures, then their 0x34-byte
 // descriptions (the name is at 4).
@@ -47,7 +47,7 @@ TBOOL TUnk7F060D94::Init(void *a_pDescription)
     TINT iFlags = 0;
     TUINT uiFormat = 6;
     TUINT uiType = 1;
-    TUnk7F2B5658 *pFactory = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_p6B4;
+    TTextureFactoryHAL *pFactory = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_p6B4;
     switch (pDesc->m_uiFormat) {
     case 0x301: uiFormat = 0; break;
     case 0x302: uiFormat = 2; break;
@@ -78,16 +78,16 @@ void TUnk7F060D94::Destroy()
     }
 }
 
-TUnk7F060FA4::TUnk7F060FA4()
+AMaterialLibrary::AMaterialLibrary()
     : m_oName(), m_pBlock(TNULL)
 {
 }
 
-TUnk7F060FA4::~TUnk7F060FA4()
+AMaterialLibrary::~AMaterialLibrary()
 {
 }
 
-void TUnk7F060FA4::Clear()
+void AMaterialLibrary::Clear()
 {
     for (TINT i = 0; i < m_oTextures.Size(); i++) {
         m_oTextures.m_pData[i].m_oUnk00.Destroy();
@@ -98,21 +98,21 @@ void TUnk7F060FA4::Clear()
     delete[] m_pBlock;
 }
 
-TBOOL TUnk7F060FA4::Load(TTRB *a_pTRB)
+TBOOL AMaterialLibrary::Load(TTRB *a_pTRB)
 {
     CreateTextures(a_pTRB->GetSymbolAddress("TTL"));
     return TTRUE;
 }
 
-TBOOL TUnk7F060FA4::CreateTextures(void *a_pTextures)
+TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
 {
     TUnk7F061178Textures *pTextures = static_cast<TUnk7F061178Textures *>(a_pTextures);
     TINT iCount = 0;
     Clear();
-    TUnk7F060FA4Textures *pArray;
-    if (TUnk7F060BF0::ms_iUnk801958BC == 1) {
+    AMaterialLibraryTextures *pArray;
+    if (AMaterialLibraryManagerList::ms_iUnk801958BC == 1) {
         TINT i = 0;
-        TUnk7F060BF0 *pLoader = TUnk7F060BF0::ms_pSingleton;
+        AMaterialLibraryManagerList *pLoader = AMaterialLibraryManagerList::ms_pSingleton;
         pArray = &m_oTextures;
         for (; i < pTextures->m_iNum; i++) {
             TUnk7F061178Description *pDesc = &pTextures->m_pItems[i];
@@ -123,15 +123,15 @@ TBOOL TUnk7F060FA4::CreateTextures(void *a_pTextures)
         iCount = pTextures->m_iNum;
         pArray = &m_oTextures;
     }
-    TUnk7F060FA4Texture *pBlock = new TUnk7F060FA4Texture[iCount];
+    AMaterialLibraryTexture *pBlock = new AMaterialLibraryTexture[iCount];
     m_pBlock = pBlock;
     m_oTextures.m_pData = pBlock;
     pArray->m_iCount = iCount;
     TINT iTexture = -1;
     for (TINT j = 0; j < pTextures->m_iNum; j++) {
         TUnk7F061178Description *pDesc = &pTextures->m_pItems[j];
-        if (TUnk7F060BF0::ms_iUnk801958BC == 0 || TUnk7F060BF0::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
-            TUnk7F060FA4Texture *pTexture = &m_oTextures.m_pData[++iTexture];
+        if (AMaterialLibraryManagerList::ms_iUnk801958BC == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
+            AMaterialLibraryTexture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;
             pTexture->m_oUnk00.Init(pDesc);
         }
@@ -139,12 +139,12 @@ TBOOL TUnk7F060FA4::CreateTextures(void *a_pTextures)
     return TTRUE;
 }
 
-TUnk7F060FA4Texture *TUnk7F060FA4::GetTextureAt(TINT a_iIndex)
+AMaterialLibraryTexture *AMaterialLibrary::GetTextureAt(TINT a_iIndex)
 {
     return m_oTextures.m_pData + a_iIndex;
 }
 
-TINT TUnk7F060FA4::FindTextureIndex(const TCHAR *a_szName)
+TINT AMaterialLibrary::FindTextureIndex(const TCHAR *a_szName)
 {
     TINT i = 0;
     if (i < m_oTextures.Size()) {

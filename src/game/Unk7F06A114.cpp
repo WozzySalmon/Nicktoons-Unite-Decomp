@@ -259,7 +259,7 @@ TUnk7F06A114::~TUnk7F06A114()
     TUnk80195870::ms_pSingleton->ClearItems();
     DestroyPhaseMaterials();
     if (m_iUnk20C != 0) {
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk20C);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk20C);
         m_iUnk20C = 0;
     }
     TUnk7F21D4E8::ms_pSingleton->Clear();
@@ -278,13 +278,13 @@ TUnk7F06A114::~TUnk7F06A114()
         AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
     m_oLists.m_oUnk18.Clear();
     if (m_iUnk210 != 0) {
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk210);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk210);
         m_iUnk210 = 0;
     }
     TUnk80195C50::ms_pSingleton->UnloadPieceLibraries();
     delete TUnk80195C50::ms_pSingleton;
     for (TINT i = 0; i < m_oLists.m_oUnk30.Size(); i++)
-        TUnk7F05A498::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oUnk30.At(i));
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oUnk30.At(i));
     m_oLists.m_oUnk30.Clear();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     delete ACollisionManager2::ms_pSingleton;
@@ -688,7 +688,7 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         m_pLoader = TNULL;
         break;
     case LOADINGSTATE_LoadPhaseMats:
-        m_iUnk20C = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/common/phasettl.ttl");
+        m_iUnk20C = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/phasettl.ttl");
         CreatePhaseMaterials();
         PrintMemInfo("LOADINGSTATE_LoadPhaseMats", TNULL);
         break;
@@ -697,7 +697,7 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         if (m_oParams.m_szUnk44 != TNULL)
             ARenderer::LoadLighting(m_oParams.m_szUnk44);
         if (m_oParams.m_szUnk08 != TNULL)
-            m_iUnk210 = TUnk7F05A498::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk08);
+            m_iUnk210 = ATextureLibraryManager::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk08);
         if (m_pUnk58 != TNULL)
             TUnk80195C50::ms_pSingleton->LoadPieceNow(((const TCHAR **)m_pUnk58)[4]);
         PrintMemInfo("LOADINGSTATE_LoadWorld", TNULL);
@@ -825,9 +825,9 @@ void TUnk7F06A114::PrintLoadingTimes()
 void TUnk7F06A114::CreatePhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aPhases[i].m_pTexture08 = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szSkin);
-        m_aPhases[i].m_pTexture0C = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szTable);
-        m_aPhases[i].m_pTexture10 = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szMask);
+        m_aPhases[i].m_pTexture08 = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szSkin);
+        m_aPhases[i].m_pTexture0C = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szTable);
+        m_aPhases[i].m_pTexture10 = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szMask);
         ASpriteTexture *pSkinTexture = m_aPhases[i].m_pTexture08->m_pTexture;
         ASpriteTexture *pTableTexture = m_aPhases[i].m_pTexture0C->m_pTexture;
         ASpriteTexture *pMaskTexture = m_aPhases[i].m_pTexture10->m_pTexture;

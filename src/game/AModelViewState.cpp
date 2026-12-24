@@ -79,7 +79,7 @@ void AModelViewState::OnInsertion()
 {
     new ACollisionManager2;
     new ANTEntityManager;
-    m_iMaterialLibrary = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/worldmodel.ttl");
+    m_iMaterialLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/worldmodel.ttl");
     AKeyFrameLibraryManager::GetSingleton()->LoadLibrary("data/worldmodel");
 
     TFile *pFile = TFile::Create(TString8("data/worldmodel.trb"), 1);
@@ -113,7 +113,7 @@ void AModelViewState::OnRemoval()
     delete AMultiViewportManager::ms_pSingleton;
     TUnk7F05EF50::ms_pSingleton->UnloadAll();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
-    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iMaterialLibrary);
+    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iMaterialLibrary);
     m_iMaterialLibrary = 0;
     delete ACollisionManager2::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;

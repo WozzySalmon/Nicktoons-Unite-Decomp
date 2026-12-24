@@ -1,10 +1,10 @@
 // game/Unk7F0A8010.cpp (0x7F0A8010-0x7F0A87F4): the player's list of nearby
-// targets (include/game/TUnk7F0A8010.h), kept in a fan around the player.
+// targets (include/game/AFollowPositions.h), kept in a fan around the player.
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F0A8010.h"
+#include "game/AFollowPositions.h"
 #include "game/APlayerEntity.h"
 #include "game/ANTCharEntity.h"
 #include "toshi/TMath.h"
@@ -16,25 +16,25 @@ extern const TFLOAT lbl_80195A40 __asm__("lbl_80195A40");
 // The fan's angle (a static of this unit).
 static TFLOAT s_fFanAngle = lbl_801984C8 * 0.8f;
 
-TUnk7F0A8010::TUnk7F0A8010(APlayerEntity *a_pPlayer)
+AFollowPositions::AFollowPositions(APlayerEntity *a_pPlayer)
     : m_iUnk00(0)
 {
     m_pPlayer = a_pPlayer;
 }
 
-void TUnk7F0A8010::Destruct(TINT a_iFlags)
+void AFollowPositions::Destruct(TINT a_iFlags)
 {
     if (a_iFlags & 1)
         TFree(this);
 }
 
-void TUnk7F0A8010::Add(ANTCharEntity *a_pTarget)
+void AFollowPositions::Add(ANTCharEntity *a_pTarget)
 {
     PushBack()->m_pTarget = a_pTarget;
     UpdatePositions();
 }
 
-void *TUnk7F0A8010::GetPosition(ANTCharEntity *a_pTarget)
+void *AFollowPositions::GetPosition(ANTCharEntity *a_pTarget)
 {
     for (TINT i = 0; i < GetNumFollowers(); i++) {
         if (m_aEntries[i].m_pTarget == a_pTarget)
@@ -43,10 +43,10 @@ void *TUnk7F0A8010::GetPosition(ANTCharEntity *a_pTarget)
     return (void *)&TVector4::VEC_ZERO;
 }
 
-void TUnk7F0A8010::Remove(ANTWorldEntity *a_pOwner)
+void AFollowPositions::Remove(ANTWorldEntity *a_pOwner)
 {
     for (TINT i = 0; i < GetNumFollowers(); i++) {
-        TUnk7F0A8010Entry *pEntries = m_aEntries;
+        AFollowPosition *pEntries = m_aEntries;
         if (pEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
             pEntries[i].m_pTarget = TNULL;
             EraseEntry(GetIterator(i));
@@ -56,7 +56,7 @@ void TUnk7F0A8010::Remove(ANTWorldEntity *a_pOwner)
     }
 }
 
-void TUnk7F0A8010::UpdatePositions()
+void AFollowPositions::UpdatePositions()
 {
     if (GetNumFollowers() <= 0)
         return;
@@ -119,22 +119,22 @@ void TUnk7F0A8010::UpdatePositions()
     }
 }
 
-TUnk7F0A8010Entry *TUnk7F0A8010::PushBack()
+AFollowPosition *AFollowPositions::PushBack()
 {
     return &m_aEntries[m_iUnk00++];
 }
 
-TUnk7F0A8010Iterator TUnk7F0A8010::GetIterator(TINT a_iIndex)
+AFollowPositionsIterator AFollowPositions::GetIterator(TINT a_iIndex)
 {
-    return TUnk7F0A8010Iterator(this, a_iIndex);
+    return AFollowPositionsIterator(this, a_iIndex);
 }
 
-// The empty entry is of a type made from TUnk7F0A8010Entry: that class's
+// The empty entry is of a type made from AFollowPosition: that class's
 // constructor gets `this` through a register, not as r1 + 8
 // (docs/prodg/regs_loads_stores.md). The type isn't known.
-struct TUnk7F0A8644Entry : public TUnk7F0A8010Entry {};
+struct TUnk7F0A8644Entry : public AFollowPosition {};
 
-TUnk7F0A8010Iterator TUnk7F0A8010::EraseEntry(const TUnk7F0A8010Iterator &a_rcIterator)
+AFollowPositionsIterator AFollowPositions::EraseEntry(const AFollowPositionsIterator &a_rcIterator)
 {
     TINT i = a_rcIterator.m_iIndex;
     while (i < m_iUnk00 - 1) {
@@ -143,10 +143,10 @@ TUnk7F0A8010Iterator TUnk7F0A8010::EraseEntry(const TUnk7F0A8010Iterator &a_rcIt
     }
     m_aEntries[m_iUnk00 - 1] = TUnk7F0A8644Entry();
     m_iUnk00--;
-    return TUnk7F0A8010Iterator(this, a_rcIterator.m_iIndex);
+    return AFollowPositionsIterator(this, a_rcIterator.m_iIndex);
 }
 
-inline TUnk7F0A8010Entry::TUnk7F0A8010Entry()
+inline AFollowPosition::AFollowPosition()
 {
     m_pTarget = TNULL;
 }

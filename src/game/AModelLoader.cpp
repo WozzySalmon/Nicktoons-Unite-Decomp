@@ -209,7 +209,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 
             AModelLoader::TUnk7F05EBC4 *pNode = s_oFreeMaterials.PopFront();
             TINT iNumTextures = 1;
-            TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
+            ATextureLibraryManager *pTextures = ATextureLibraryManager::ms_pSingleton;
             const TCHAR *szTex2 = pEntry->m_aNames[2];
             const TCHAR *szTex3 = pEntry->m_aNames[3];
             ASpriteTexture *pTex2 = TNULL, *pTex3 = TNULL;

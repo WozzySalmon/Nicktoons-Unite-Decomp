@@ -8,7 +8,7 @@
 #include "game/AMusicTrigger.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195710.h"
+#include "game/AMusicManager.h"
 #include "toshi/TPString8Static.h"
 
 TDEFINE_CLASS(AMusicTrigger, APropTrigger, 0x0, 16);
@@ -36,10 +36,10 @@ void AMusicTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
 {
     if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
-            TUnk80195710::ms_pSingleton->FadeOut(3.0f);
+            AMusicManager::ms_pSingleton->FadeOut(3.0f);
         else if (m_iUnk100 != -1) {
-            TUnk80195710::ms_pSingleton->Play(m_iUnk100, 1.0f, -1.0f);
-            TUnk80195710::ms_pSingleton->m_iUnkC = m_iUnk100;
+            AMusicManager::ms_pSingleton->Play(m_iUnk100, 1.0f, -1.0f);
+            AMusicManager::ms_pSingleton->m_iUnkC = m_iUnk100;
         }
         m_iUnk104 = 1;
     }
@@ -49,10 +49,10 @@ void AMusicTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
-            TUnk80195710::ms_pSingleton->FadeOut(3.0f);
+            AMusicManager::ms_pSingleton->FadeOut(3.0f);
         else if (m_iUnk100 != -1) {
-            TUnk80195710::ms_pSingleton->Play(m_iUnk100, 1.0f, -1.0f);
-            TUnk80195710::ms_pSingleton->m_iUnkC = m_iUnk100;
+            AMusicManager::ms_pSingleton->Play(m_iUnk100, 1.0f, -1.0f);
+            AMusicManager::ms_pSingleton->m_iUnkC = m_iUnk100;
         }
         m_iUnk104 = 1;
     }

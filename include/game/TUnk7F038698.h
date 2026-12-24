@@ -2,12 +2,12 @@
 #define GAME_TUNK7F038698_H
 
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F21A4EC.h"
+#include "game/AGUIFrame.h"
 
 // The menu's highlight-bar object (fn_7F038698, code in
 // game/TUnk7F038698.cpp), a GUI element: the
 // movies screen scales it through its transform at 0xC.
-class TUnk7F038698 : public TUnk7F21A4EC {
+class TUnk7F038698 : public AGUIFrame {
 public:
     TUnk7F038698(TUINT32 a_uiColour, TINT a_iUnk);
     virtual ~TUnk7F038698();
@@ -29,9 +29,9 @@ public:
     void SelectEntry(TUnk7F038B90 *a_pEntry);
     // The selected entry's number (-1: none).
     TINT GetSelectedIndex();
-    void Unk7F21A84C(TINT a_bOn) __asm__("SetShown__12TUnk7F21A4ECi");
-    void SetGlowAlpha(TFLOAT a_fUnk) __asm__("SetGlowAlpha__12TUnk7F21A4ECf");
-    void SetTextAlpha(TFLOAT a_fUnk) __asm__("SetTextAlpha__12TUnk7F21A4ECf");
+    void Unk7F21A84C(TINT a_bOn) __asm__("SetShown__9AGUIFramei");
+    void SetGlowAlpha(TFLOAT a_fUnk) __asm__("SetGlowAlpha__9AGUIFramef");
+    void SetTextAlpha(TFLOAT a_fUnk) __asm__("SetTextAlpha__9AGUIFramef");
 
     TUnk7F038B90 *m_pUnkB4; // 0xB4: the first entry
     TUnk7F038B90 *m_pUnkB8; // 0xB8: the selected entry

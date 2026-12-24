@@ -1,24 +1,24 @@
-// Unit 0x7F2B3F60-0x7F2B44F8: the GameCube render context TUnk7F2B3F60 (the
+// Unit 0x7F2B3F60-0x7F2B44F8: the GameCube render context TRenderContextGC (the
 // vtable slot 4 calls Update).
 
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TVertexFactoryResource.h"
 #include "toshi/TVertexPoolResource.h"
-#include "toshi/TUnk7F2B38EC.h"
+#include "toshi/TGCBuffer.h"
 #include "toshi/TViewport.h"
 #include "toshi/TRenderGCInterface.h"
-#include "toshi/TUnk7F2B45F4.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TUtil.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
 #include "dolphin/gx.h"
 
-TUnk7F2B3F60::TUnk7F2B3F60(TRenderInterface *a_pRenderer) : TRenderContext(a_pRenderer) {}
+TRenderContextGC::TRenderContextGC(TRenderInterface *a_pRenderer) : TRenderContext(a_pRenderer) {}
 
-TUnk7F2B3F60::~TUnk7F2B3F60() {}
+TRenderContextGC::~TRenderContextGC() {}
 
-void TUnk7F2B3F60::Update()
+void TRenderContextGC::Update()
 {
     if (IsDirty() == 1) {
         if (m_eCameraMode == 0) {
@@ -32,7 +32,7 @@ void TUnk7F2B3F60::Update()
     LoadProjection();
 }
 
-void TUnk7F2B3F60::ComputePerspectiveMatrix()
+void TRenderContextGC::ComputePerspectiveMatrix()
 {
     PROJECTIONPARAMS oProjParams = m_ProjParams;
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
@@ -57,7 +57,7 @@ void TUnk7F2B3F60::ComputePerspectiveMatrix()
     m_oUnk3D0.Transpose(oMatrix);
 }
 
-void TUnk7F2B3F60::ComputePerspectiveFrustum()
+void TRenderContextGC::ComputePerspectiveFrustum()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -83,7 +83,7 @@ void TUnk7F2B3F60::ComputePerspectiveFrustum()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::ComputePerspectiveProjection()
+void TRenderContextGC::ComputePerspectiveProjection()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -107,7 +107,7 @@ void TUnk7F2B3F60::ComputePerspectiveProjection()
     m_oUnk3D0.Transpose(oMatrix);
 }
 
-void TUnk7F2B3F60::ComputeOrthographicFrustum()
+void TRenderContextGC::ComputeOrthographicFrustum()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -125,7 +125,7 @@ void TUnk7F2B3F60::ComputeOrthographicFrustum()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::LoadProjection()
+void TRenderContextGC::LoadProjection()
 {
     if (m_eCameraMode == 0)
         Unk8003E340(&m_oUnk3D0, 0);

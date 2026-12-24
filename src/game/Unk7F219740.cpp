@@ -11,7 +11,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F21B410.h"
+#include "game/ALocationIcon.h"
 #include "game/TUnk7F21863C.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/TUnk7F20E4B0.h"

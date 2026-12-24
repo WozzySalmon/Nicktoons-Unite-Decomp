@@ -42,7 +42,7 @@ const TUnk80045010 g_aUnk80045010[16] = {
     { 0xA8, 12, "JN2" },
 };
 
-TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory, TBOOL a_bDisableEmpty)
+TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory, TBOOL a_bDisableEmpty)
     : TUnk7F00B270(a_pState, 3)
 {
     m_pMemory = a_pMemory;
@@ -76,7 +76,7 @@ void TUnk7F00E674::Open()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
 
-        TUnk7F2402AC oSlot = m_pMemory->m_pUnkC->GetSlot(i)->m_oData;
+        AGameProgress oSlot = m_pMemory->m_pUnkC->GetSlot(i)->m_oData;
         TINT16 iLevel = oSlot.GetLevel();
         if (iLevel > 13)
             iLevel = 12;

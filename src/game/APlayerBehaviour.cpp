@@ -1,6 +1,6 @@
 // Unit 0x7F0AFAF8-0x7F0B2868 (was game/Unk7F0AFAF8.cpp):
 // APlayerBehaviour (include/game/APlayerBehaviour.h) and the target
-// search object at +0x130 (include/game/TUnk7F0B2034.h).
+// search object at +0x130 (include/game/ATeleportSearch.h).
 
 #include <new>
 #include "toshi/TRenderName.h"
@@ -129,7 +129,7 @@ TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
 TINT lbl_80195A70 = 100;
 TFLOAT lbl_80195A74 = 0.5f;
 TFLOAT lbl_80195A78 = 1.0f;
-TUnk7F0B2034 *lbl_80195A7C __asm__("lbl_80195A7C") = TNULL;
+ATeleportSearch *lbl_80195A7C __asm__("lbl_80195A7C") = TNULL;
 TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
 TFLOAT lbl_80195A84 = 40.0f;
 TINT s_iAPlayerBehaviourMaxNodes = 20;
@@ -518,7 +518,7 @@ void APlayerBehaviour::ChooseSchedule()
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(1);
         return;
     }
-    TUnk7F0B2034 *pSearch = &m_oUnk130;
+    ATeleportSearch *pSearch = &m_oUnk130;
     if (pSearch->m_bUnkFB8) {
         if (pSearch->UpdateSearch()) {
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(1);
@@ -631,7 +631,7 @@ TINT APlayerBehaviour::StartReturnSearch()
         // touches; the function matches only with an unused local here. Its
         // type and name are guesses.
         TVector4 vUnused;
-        TUnk7F0B2034 *pSearch = &m_oUnk130;
+        ATeleportSearch *pSearch = &m_oUnk130;
         const TVector4 *pPosition = TUnk80195960::ms_pSingleton->GetLookAt();
         TFLOAT fRange = TUnk80195960::ms_pSingleton->GetViewRadius();
         pSearch->StartSearch(pPosition, lbl_80195A70, pTarget, fRange, m_pUnk0C);
@@ -680,7 +680,7 @@ void APlayerBehaviour::ResetComponent()
         ((APlayerEntity *)m_pUnk128)->RemoveFollower((ANTWorldEntity *)m_pUnk0C);
         m_pUnk128 = TNULL;
     }
-    TUnk7F0B2034 *pUnk = &m_oUnk130;
+    ATeleportSearch *pUnk = &m_oUnk130;
     if (pUnk->m_bUnkFB8 != 0)
         pUnk->EndSearch();
     AAIBehaviour::ResetComponent();
@@ -695,19 +695,19 @@ void APlayerBehaviour::SetUnk10(TINT a_iUnk)
     }
 }
 
-TUnk7F0B2034::TUnk7F0B2034()
+ATeleportSearch::ATeleportSearch()
     : m_pUnkFAC(TNULL), m_pUnkFB0(TNULL), m_pUnkFB4(TNULL), m_bUnkFB8(0), m_bUnkFBC(0), m_pUnkFD0(TNULL),
       m_fUnkFD4(lbl_801984EC)
 {
 }
 
-TUnk7F0B2034::~TUnk7F0B2034()
+ATeleportSearch::~ATeleportSearch()
 {
     if (lbl_80195A7C == this)
         lbl_80195A7C = TNULL;
 }
 
-void TUnk7F0B2034::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
+void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
 {
     m_oNodes.Clear();
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
@@ -727,13 +727,13 @@ void TUnk7F0B2034::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, AN
     m_itCandidate = m_oNodes.Begin();
 }
 
-void TUnk7F0B2034::EndSearch()
+void ATeleportSearch::EndSearch()
 {
     m_bUnkFB8 = 0;
     if (lbl_80195A7C == this)
         lbl_80195A7C = TNULL;
 }
-TBOOL TUnk7F0B2034::UpdateSearch()
+TBOOL ATeleportSearch::UpdateSearch()
 {
     if (lbl_80195A7C == TNULL)
         lbl_80195A7C = this;

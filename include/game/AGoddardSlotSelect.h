@@ -18,7 +18,7 @@ class T2GUITextureSection;
 class TUnk7F00F70C;
 
 class TUnk7F0147DC;
-class TUnk7F240314;
+class ASaveFile;
 
 // The callback record written by fn_7F1D8838 and passed to fn_7F20F8C4.
 class TUnk7F1D8838Data {
@@ -47,13 +47,13 @@ public:
     virtual void OnDeactivate();
 
 
-    void Init(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
+    void Init(AGoddardSaveState *a_pState, ASaveFile *a_pMemory);
     void ChooseSlot();
     void UpdateEmptySlots();
 
     TINT m_iUnk58;                    // 0x58
     TINT m_iAnswer5C;                 // 0x5C
-    TUnk7F240314 *m_pUnk60;           // 0x60
+    ASaveFile *m_pUnk60;           // 0x60
     TINT m_iSlot64;                   // 0x64
     TUINT8 m_aUnk68[0xC0];            // 0x68
     TUnk7F1D8838Data m_aCallback[3];      // 0x128
