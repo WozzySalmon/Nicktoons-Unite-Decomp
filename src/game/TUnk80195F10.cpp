@@ -96,7 +96,7 @@ void TUnk7F23F250::Process()
 // fn_7F23F294
 void TUnk7F23F294::Process()
 {
-    m_pJob->m_unk50 = TUnk7F060BF0::ms_pSingleton->Unk7F060BF0(m_pJob->m_pTRB, m_pJob->m_szFileName);
+    m_pJob->m_unk50 = TUnk7F060BF0::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
 }
 
 // fn_7F23F2D8

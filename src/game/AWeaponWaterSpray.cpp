@@ -170,7 +170,7 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
 {
     if (m_pUnk10 == TNULL)
         return;
-    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(2,
+    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(2,
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;
@@ -185,7 +185,7 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
             pParticle, pEntity, a_iValue, m_iUnk50 == 0, a_rDirection, 0.2f);
     }
     else {
-        TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
+        TUnk80195C20::ms_pSingleton->Finish((AProjectile *)pProjectile);
     }
 }
 

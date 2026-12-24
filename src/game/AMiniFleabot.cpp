@@ -103,7 +103,7 @@ AMiniFleabot::AMiniFleabot()
     }
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
 }
 
 AMiniFleabot::~AMiniFleabot()
@@ -175,8 +175,8 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
     TFLOAT fLookAhead = 0.0f;
     TVector4 vTarget;
     AAIJumpTrajectory *pPlanner = &m_oUnk420;
-    pPlanner->Unk7F1ACF14(a_fDeltaTime);
-    pPlanner->Unk7F1ACF3C(vTarget, fLookAhead);
+    pPlanner->Update(a_fDeltaTime);
+    pPlanner->GetPosition(vTarget, fLookAhead);
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
         SetState(0x63, -1.0f);
         pPlanner->m_iUnk3C = 0;
@@ -221,7 +221,7 @@ AMiniFleabotBehaviour *AMiniFleabot::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -234,7 +234,7 @@ void AMiniFleabot::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void AMiniFleabot::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -314,7 +314,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         ANTCharEntity *pChar = this;
         oMatrix.GetTranslation(vGun);
         vDirection = pChar->GetFacing();
-        m_pUnk478 = (AProjectileFleabotBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x18, vGun, vDirection);
+        m_pUnk478 = (AProjectileFleabotBomb *)TUnk80195C20::ms_pSingleton->Fire(0x18, vGun, vDirection);
         if (m_pUnk478 != TNULL) {
             m_fUnk470 = 0.0f;
             m_pUnk478->m_pOwner40 = pChar;
@@ -471,11 +471,11 @@ void AMiniFleabot::PlanJump()
             TFLOAT fHeight =
                 TVector4::DistanceXZ(vNode, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
             m_oUnk420.SetTimeScale(0.7f);
-            m_oUnk420.Unk7F1ACD90(vGravity, m_vTranslation, vNode,
+            m_oUnk420.Create(vGravity, m_vTranslation, vNode,
                                   TMath::Min(m_vTranslation.y, vNode.y) - fHeight);
-            m_oUnk420.Unk7F1ACF3C(vStart, 0.0f);
+            m_oUnk420.GetPosition(vStart, 0.0f);
             for (TFLOAT fTime = 0.1f; fTime <= m_oUnk420.GetTotalTime() - 0.1f; fTime += 0.1f) {
-                m_oUnk420.Unk7F1ACF3C(vNext, fTime);
+                m_oUnk420.GetPosition(vNext, fTime);
                 fLength = TVector4::Distance(vStart, vNext);
                 fLength += GetUnk80();
                 TUnk7F063540Hits oPathHits;
@@ -513,7 +513,7 @@ void AMiniFleabot::PlanJump()
     const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
     if (fApex >= rLowest)
         fApex = rLowest - 0.1f;
-    m_oUnk420.Unk7F1ACD90(vGravity, m_vTranslation, vTarget, fApex);
+    m_oUnk420.Create(vGravity, m_vTranslation, vTarget, fApex);
     if (m_iUnk408 == 1)
         PlanJump();
 }
@@ -538,9 +538,9 @@ void AMiniFleabot::Reset(TINT a_iUnk)
 void AMiniFleabot::StartShockwave()
 {
     if (m_oModelRefs[0].Get() == TNULL)
-        m_oModelRefs[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_flearobotshockwave"));
+        m_oModelRefs[0] = lbl_801958A0->CreateInstance(TString8("fx_flearobotshockwave"));
     if (m_oModelRefs[1].Get() == TNULL)
-        m_oModelRefs[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_flearobotvolumelight"));
+        m_oModelRefs[1] = lbl_801958A0->CreateInstance(TString8("fx_flearobotvolumelight"));
 
     if (m_oModelRefs[0].Get() != TNULL && m_oModelRefs[1].Get() != TNULL) {
         m_oModelRefs[0]->SetVisible(1);
@@ -663,12 +663,12 @@ void AMiniFleabot::StopShockwave()
     AModelInstance *pShock = m_oModelRefs[0].Get();
     if (pShock) {
         m_oModelRefs[0] = TNULL;
-        lbl_801958A0->Unk7F05F410(pShock);
+        lbl_801958A0->DestroyInstance(pShock);
     }
     AModelInstance *pLight = m_oModelRefs[1].Get();
     if (pLight) {
         m_oModelRefs[1] = TNULL;
-        lbl_801958A0->Unk7F05F410(pLight);
+        lbl_801958A0->DestroyInstance(pLight);
     }
 }
 

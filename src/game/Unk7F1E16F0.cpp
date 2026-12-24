@@ -46,7 +46,7 @@ TUnk7F1E16F0::~TUnk7F1E16F0()
     lbl_80195D68 = TNULL;
 }
 
-void TUnk7F1E16F0::Unk7F1E1740()
+void TUnk7F1E16F0::Start()
 {
     lbl_80195D6C++;
     if (lbl_80195D68 == TNULL) {
@@ -65,15 +65,15 @@ void TUnk7F1E16F0::Unk7F1E1740()
             Unk7F1E1CBC(0.0f);
         } else {
             lbl_80195D6C--;
-            Unk7F1E187C();
+            Stop();
         }
     } else {
         lbl_80195D6C--;
-        Unk7F1E187C();
+        Stop();
     }
 }
 
-void TUnk7F1E16F0::Unk7F1E187C()
+void TUnk7F1E16F0::Stop()
 {
     if (m_pUnk8) {
         lbl_80195D6C--;
@@ -86,12 +86,12 @@ void TUnk7F1E16F0::Unk7F1E187C()
     }
 }
 
-void TUnk7F1E16F0::Unk7F1E18F0()
+void TUnk7F1E16F0::UpdateBelowOwner()
 {
-    Unk7F1E194C(TVector4::VEC_ZERO, m_pUnk0->Unk08() * m_fUnkC);
+    UpdateAt(TVector4::VEC_ZERO, m_pUnk0->Unk08() * m_fUnkC);
 }
 
-void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
+void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
 {
     TBOOL bHasParticle = m_pUnk8 != TNULL;
     if (!bHasParticle)
@@ -118,7 +118,7 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
                 vGround.y += -0.02f;
                 m_pUnk8->SetUnk10(vGround);
                 TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
-                TVector4 vNormal = Unk7F067D3C(pHitData);
+                TVector4 vNormal = GetHitNormal(pHitData);
                 TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                 TMath::Clip(fAngleX, -s_fShadowMaxTilt, s_fShadowMaxTilt);
                 TFLOAT fAngleZ = Unk7F311380(-vNormal.x);

@@ -160,7 +160,7 @@ void ANTWorldEntityAnimated::SetFacingDirection(const TVector4 &a_rcDirection)
 void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 strModel;
-    if (a_pProperties->Unk7F069F8C(strModel, "Model") && ((const TString8 *)strModel)->Length() > 0 && m_pAnimD0 == TNULL) {
+    if (a_pProperties->GetString(strModel, "Model") && ((const TString8 *)strModel)->Length() > 0 && m_pAnimD0 == TNULL) {
         TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
         void *pFound = pTable->FindType(&strModel);
         if (pFound == TNULL) {
@@ -176,12 +176,12 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
         }
         SetVisible(1);
     }
-    if (a_pProperties->Unk7F069F8C(m_strUnkEC, "Animation") && ((const TString8 *)m_strUnkEC)->Length() != 0) {
+    if (a_pProperties->GetString(m_strUnkEC, "Animation") && ((const TString8 *)m_strUnkEC)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pUnkE8);
         TUnk7F023748 oParams;
         oParams.m_iUnk10 = 1;
-        a_pProperties->Unk7F069C10(oParams.m_oVec.w, "Speed");
+        a_pProperties->GetFloat(oParams.m_oVec.w, "Speed");
         if (oParams.m_oVec.w < 0.0f)
             oParams.m_oVec.w = 1.0f;
         if (m_pUnkE8->Create(&m_strUnkEC, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams)) {

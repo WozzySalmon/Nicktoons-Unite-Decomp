@@ -48,7 +48,7 @@ TUnk7F1DFF10::~TUnk7F1DFF10()
 {
 }
 
-void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
+void TUnk7F1DFF10::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
                                TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4)
 {
     m_iUnk04 = a_iUnk1;
@@ -78,7 +78,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
         TUnk7F063540HitsIterator oEnd = oHits.End();
         if (oCur != oEnd) {
             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
-            vNormal = Unk7F067D3C(pHitData);
+            vNormal = GetHitNormal(pHitData);
             TFLOAT fAngleX = Unk7F311380(-vNormal.z);
             TMath::Clip(fAngleX, -s_fShotMaxTilt, s_fShotMaxTilt);
             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
@@ -104,7 +104,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
 // the shot's side standing on the ground, shields of that side (pushed out
 // from the centre), and interactable, breakable or ice-cube props. TFALSE once
 // the shot has ended.
-TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F1DFF10::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk0C <= 0.0f)
         return TFALSE;

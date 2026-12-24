@@ -18,7 +18,7 @@ ADamageBarrier::~ADamageBarrier()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel != TNULL) {
         m_pModel = TNULL;
-        TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pModel);
+        TUnk801958A0::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
     }
 
     if (m_pUnk20 != TNULL) {
@@ -33,11 +33,11 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
 
     TPString8 oName;
-    if (a_pProperties->Unk7F069F8C(oName, "Model")) {
+    if (a_pProperties->GetString(oName, "Model")) {
         if (((const TString8 *)oName)->Length() > 0) {
             TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
             const TString8 *pName = oName;
-            AModelInstance *pNew = (AModelInstance *)pManager->Unk7F05F25C(*pName);
+            AModelInstance *pNew = (AModelInstance *)pManager->CreateInstance(*pName);
             m_pModel = pNew;
         }
     }
@@ -45,7 +45,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
 
     TVector4 oVec;
-    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    a_pProperties->GetVector(oVec, "AABBDimensions");
     SetHalfSize(oVec);
     UpdateRadius();
 
@@ -53,7 +53,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     ACollisionModelSet *pSet = (ACollisionModelSet *)(TUINT)iUnk44;
     if (pSet != TNULL) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pModel.Get()->m_pUnk04);
+        pList->Create(pSet, (TUnk7F0674F8 *)m_pModel.Get()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
         m_pUnk20->SetUnk20(oVec);

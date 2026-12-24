@@ -33,17 +33,17 @@ extern const TFLOAT lbl_80195CCC;
 
 extern const TINT lbl_801984F8;
 
-TBOOL Unk7F07768C(TINT a_iId) __asm__("fn_7F07768C");
+TBOOL IsAttack(TINT a_iId) __asm__("fn_7F07768C");
 
 APlayerEntity *GetLeastFollowedPlayer(TUnk80195D14 *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("GetLeastFollowedPlayer__12TUnk80195D14iPii");
 
 TINT GetClosestSlot(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("GetClosestSlot__12TUnk80195D14iRC8TVector4");
 
-TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
+TFLOAT GetAngleDegrees(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
 
-void Unk7F1B6F5C(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("fn_7F1B6F5C");
+void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("fn_7F1B6F5C");
 
-TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("fn_7F1B6FD8");
+TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("fn_7F1B6FD8");
 
 ANTWorldEntity *GetClosestPlayer(TUnk80195D14 *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("GetClosestPlayer__12TUnk80195D14RC8TVector4i");
 
@@ -389,7 +389,7 @@ TBOOL AAIBehaviour::OnMoveBlocked(TINT a_iMoveResult) { return TFALSE; }
 
 void AAIBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    if (Unk7F07768C(a_iId) && a_iId != 4 && a_iId != 5) {
+    if (IsAttack(a_iId) && a_iId != 4 && a_iId != 5) {
         if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(4);
     }
@@ -551,7 +551,7 @@ void AAIBehaviour::GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_r
     fMin += a_fUnk2;
     fMax += a_fUnk2;
     TVector4 vDir;
-    Unk7F1B6F5C(vDir, a_fUnk1);
+    GetDirectionFromAngle(vDir, a_fUnk1);
     TVector4 vStart;
     if (fMin > 0.0f)
         vStart = a_rvTarget + vDir * fMin;
@@ -571,13 +571,13 @@ TBOOL AAIBehaviour::GetPositionNearEnemy(TVector4 *a_pOut)
             TFLOAT fDistance = TMath::Max(pSize->x, pSize->z) * 1.05f;
             TVector4 vDir = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - pTarget->m_vTranslation;
             vDir.NormaliseXZ();
-            GetApproachPosition(pTarget->m_vTranslation, *a_pOut, Unk7F1B6EEC(vDir), fDistance);
+            GetApproachPosition(pTarget->m_vTranslation, *a_pOut, GetAngleDegrees(vDir), fDistance);
             a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->GetEyeHeight();
-            if (Unk7F1B6FD8((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
+            if (HasLineOfSight((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
                 return TTRUE;
 
             vDir.NormaliseXZ();
-            TFLOAT fAngle = Unk7F1B6EEC(vDir);
+            TFLOAT fAngle = GetAngleDegrees(vDir);
             fAngle += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-60.0f, 60.0f);
             if (fAngle < 0.0f)
                 fAngle += 360.0f;
@@ -585,7 +585,7 @@ TBOOL AAIBehaviour::GetPositionNearEnemy(TVector4 *a_pOut)
                 fAngle -= 360.0f;
             GetApproachPosition(pTarget->m_vTranslation, *a_pOut, fAngle, fDistance);
             a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->GetEyeHeight();
-            if (Unk7F1B6FD8((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
+            if (HasLineOfSight((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
                 return TTRUE;
         }
     }

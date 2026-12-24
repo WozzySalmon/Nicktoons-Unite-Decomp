@@ -62,9 +62,9 @@ public:
 
 // The projectile manager (0x128 bytes, vtable lbl_80089F78), in .vmtext
 // 0x7F16C7F8-0x7F16D8D4 (src/game/Unk7F16C7F8.cpp). The constructor makes a
-// pool of each of the 32 projectile types; Unk7F16D5C4 moves one from its
+// pool of each of the 32 projectile types; Fire moves one from its
 // type's free list to the active list, and a projectile that has finished
-// goes into m_oFinished (Unk7F16D650) until the next update puts it back.
+// goes into m_oFinished (Finish) until the next update puts it back.
 class TUnk80195C20 : public TSingleton<TUnk80195C20> {
 public:
     enum { NUM_TYPES = 32 };
@@ -74,10 +74,10 @@ public:
 
     // Adds a_iCount new projectiles of type a_iType to its free list.
     void AddProjectiles(TINT a_iType, TINT a_iCount);
-    void Unk7F16D41C(TFLOAT a_fDeltaTime);
-    void Unk7F16D528();
-    TUnk7F16D7CC *Unk7F16D5C4(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection);
-    void Unk7F16D650(AProjectile *a_pProjectile);
+    void Update(TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
+    TUnk7F16D7CC *Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection);
+    void Finish(AProjectile *a_pProjectile);
 
     T2DList<AProjectile> m_aFree[NUM_TYPES];   // 0x4
     T2DList<AProjectile> m_oActive;            // 0x104

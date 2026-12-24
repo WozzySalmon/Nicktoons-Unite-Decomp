@@ -46,5 +46,5 @@ void ATimer::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069E78(m_fUnkE0, "Delay");
+    a_pProperties->GetValue(m_fUnkE0, "Delay");
 }

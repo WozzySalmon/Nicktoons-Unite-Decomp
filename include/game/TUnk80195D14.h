@@ -34,7 +34,7 @@ public:
     TBOOL AreAllControlledDead();
     TBOOL IsOnlyDannyPossessing();
     TBOOL IsAnyInChains();
-    // The per-frame update (Unk7F06ADE0 calls it).
+    // The per-frame update (Update calls it).
     void Update(TFLOAT a_fDeltaTime);
     // True when any player's IsPlayerControlled is true (no null check).
     TBOOL IsAnyControlled();

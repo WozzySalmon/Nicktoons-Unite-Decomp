@@ -80,7 +80,7 @@ void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
             vGround.y += -0.04f;
             m_pParticle->SetUnk10(vGround);
             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
-            TVector4 vNormal = Unk7F067D3C(pHitData);
+            TVector4 vNormal = GetHitNormal(pHitData);
             const TVector4 &rUp = TVector4::VEC_POSZ;
             if (TMath::Abs(vNormal.DotProduct3(rUp)) < 0.9f) {
                 m_oMatrix.LookAtDirection(vNormal, rUp);

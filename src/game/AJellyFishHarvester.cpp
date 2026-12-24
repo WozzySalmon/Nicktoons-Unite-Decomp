@@ -140,9 +140,9 @@ AJellyFishHarvester::AJellyFishHarvester()
         SetHarvesterState(0);
     m_pBottom = new AJellyFishHarvesterBottom();
     m_pBottom->m_pUnk150 = pChar;
-    m_pModel550 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("jfishharv2cannon_base", TNULL));
-    m_pModel554 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("jfishharv2cannon_barrel", TNULL));
-    m_pModel558 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("sbw_bigbubble", TNULL));
+    m_pModel550 = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("jfishharv2cannon_base", TNULL));
+    m_pModel554 = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("jfishharv2cannon_barrel", TNULL));
+    m_pModel558 = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("sbw_bigbubble", TNULL));
     m_iUnk414 = pChar->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_gunlocator", TNULL));
     m_iUnk418 = m_pModel550->GetBone(TString8("ch_gunbaselocator", TNULL));
     m_iUnk420 = m_pModel554->GetBone(TString8("ch_gunbarrellocator", TNULL));
@@ -155,7 +155,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     oMatrix.RotateX(lbl_801984C8);
     m_pModel558->SetMatrix(oMatrix);
     m_vec460 = pChar->GetFacing();
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pCrater = (APropWaterCrater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWaterCrater::ms_oClass);
     m_pCrater->Create(TVector4(m_vTranslation), TVector4(1.3f, 0.3f, 1.3f, 1.0f), "sb_creator",
                            TVector4(0.85f, 0.1f, 0.85f, 1.0f), "sb_watersprop", 3, 1, 2.0f, 0.0f, -0.375f);
@@ -174,17 +174,17 @@ AJellyFishHarvester::~AJellyFishHarvester()
     if (m_pModel550) {
         AModelInstance *pModel = m_pModel550;
         m_pModel550 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel554) {
         AModelInstance *pModel = m_pModel554;
         m_pModel554 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel558) {
         AModelInstance *pModel = m_pModel558;
         m_pModel558 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -314,7 +314,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
         } else {
             pEntity->FindComponent<AAISchedule>()->SetUnk10(0);
         }
-        TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pEntity, 0);
+        TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(pEntity, 0);
         pEntity->m_oComponents.m_pMotor->SetUnk10(0);
     }
 
@@ -535,7 +535,7 @@ void *AJellyFishHarvester::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -546,7 +546,7 @@ void AJellyFishHarvester::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void AJellyFishHarvester::SetSuckEffect(TINT a_iUnk)
@@ -587,7 +587,7 @@ void AJellyFishHarvester::FireCannon()
     }
     vShot.Normalise();
     vShot.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk2C);
-    TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, vStart, vShot);
+    TUnk80195C20::ms_pSingleton->Fire(0x15, vStart, vShot);
     ASoundManager::ms_pSingleton->PlayCue3D(0x105, vStart.AsVector3(), -1.0f);
 }
 
@@ -627,7 +627,7 @@ void AJellyFishHarvester::HoldCharacter(ANTCharEntity *a_pEntity)
         pController = a_pEntity;
         pController->FindComponent<AAISchedule>()->SetUnk10(0);
     }
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pController, 0);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(pController, 0);
     m_vec480.PushBack(a_pEntity);
     m_afUnk498[m_vec480.Size() - 1] = 0.0f;
 }
@@ -699,7 +699,7 @@ void AJellyFishHarvester::ReleaseLast()
             pController->FindComponent<AAISchedule>()->SetUnk10(1);
         }
         pEntity->HandleMessage(static_cast<TObject *>(this), 0x52, &vPos);
-        TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pController, 1);
+        TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(pController, 1);
         m_vec480.PopBack();
         m_afUnk498[m_vec480.Size()] = 0.0f;
     }

@@ -25,8 +25,8 @@ TUnk7F1FD720::TUnk7F1FD720() : m_pTarget(TNULL), m_iUnk10(0)
 {
     m_iUnk94 = 0;
     for (TINT i = 0; i < 7; i++)
-        m_aModels[i] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_spawnring", TNULL));
-    m_aModels[7] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_pickupvolumelightpower", TNULL));
+        m_aModels[i] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_spawnring", TNULL));
+    m_aModels[7] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_pickupvolumelightpower", TNULL));
     for (TINT j = 4; j >= 0; j--)
         m_apEffects[j] = TNULL;
 }
@@ -135,7 +135,7 @@ void TUnk7F1FD720::Unk7F1FDEA4(TINT a_bRelease)
             if (m_aModels[i] != TNULL) {
                 AModelInstance *pModel = m_aModels[i];
                 m_aModels[i] = TNULL;
-                TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+                TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
             }
         }
     }

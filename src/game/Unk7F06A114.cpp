@@ -156,7 +156,7 @@ TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
     }
 }
 
-void TUnk7F06A114::Unk7F06A2F8()
+void TUnk7F06A114::CreatePlayers()
 {
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     APlayerEntity *pTimmy = TNULL;
@@ -255,24 +255,24 @@ TUnk7F06A114::~TUnk7F06A114()
     delete AAINetwork::ms_pSingleton;
     delete TUnk7F015928::ms_pSingleton;
     delete TUnk80195D30::ms_pSingleton;
-    ARenderer::Unk7F0578B0();
+    ARenderer::UnloadLighting();
     TUnk80195870::ms_pSingleton->ClearItems();
-    Unk7F06CC6C();
+    DestroyPhaseMaterials();
     if (m_iUnk20C != 0) {
         TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk20C);
         m_iUnk20C = 0;
     }
     TUnk7F21D4E8::ms_pSingleton->Unk7F21E78C();
-    TUnk80195C50::ms_pSingleton->Unk7F1ABD64();
+    TUnk80195C50::ms_pSingleton->UnloadPieces();
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
         m_pTerrain = TNULL;
     }
     TUnk7F02132C::ms_pSingleton->DeleteTypes();
     for (TINT i = 0; i < m_oLists.m_oUnk00.Size(); i++)
-        TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(m_oLists.m_oUnk00[i]);
+        TUnk7F05EF50::ms_pSingleton->UnloadModel(m_oLists.m_oUnk00[i]);
     m_oLists.m_oUnk00.Clear();
-    TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
+    TUnk7F05EF50::ms_pSingleton->UnloadAll();
     TUnk7F02132C::ms_pSingleton->RemoveAllTypes();
     for (TINT i = 0; i < m_oLists.m_oUnk18.Size(); i++)
         AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
@@ -281,7 +281,7 @@ TUnk7F06A114::~TUnk7F06A114()
         TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk210);
         m_iUnk210 = 0;
     }
-    TUnk80195C50::ms_pSingleton->Unk7F1ABDD8();
+    TUnk80195C50::ms_pSingleton->UnloadPieceLibraries();
     delete TUnk80195C50::ms_pSingleton;
     for (TINT i = 0; i < m_oLists.m_oUnk30.Size(); i++)
         TUnk7F05A498::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oUnk30.At(i));
@@ -296,20 +296,20 @@ TUnk7F06A114::~TUnk7F06A114()
     }
 }
 
-void TUnk7F06A114::Unk7F06ADE0(TFLOAT a_fDeltaTime)
+void TUnk7F06A114::Update(TFLOAT a_fDeltaTime)
 {
     TUnk80195C50 *pUnk80195C50 = TUnk80195C50::ms_pSingleton;
-    pUnk80195C50->Unk7F1AC0D4(TUnk7F01FCE8::ms_pSingleton->GetUnk4());
+    pUnk80195C50->Update(TUnk7F01FCE8::ms_pSingleton->GetUnk4());
     AAINetwork::ms_pSingleton->Unk7F1AFBB8(a_fDeltaTime);
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195D14::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4028(a_fDeltaTime);
-    TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
+    TUnk80195C20::ms_pSingleton->Update(a_fDeltaTime);
+    TUnk80195AE0::ms_pSingleton->Update(a_fDeltaTime);
+    TUnk80195D30::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
 }
 
-void TUnk7F06A114::Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
+void TUnk7F06A114::RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
 {
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
@@ -325,7 +325,7 @@ void TUnk7F06A114::Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVec
     m_pTerrain->LoadSections(&oNames);
 }
 
-TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
+TBOOL TUnk7F06A114::LoadLevelInfo(const TString8 &a_rcFileName)
 {
     // Unused, as in ASSeqController's loader: their constructors zero two
     // stack words.
@@ -341,17 +341,17 @@ TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
     PProperties *pControlPoints = oProperties.Unk7F2862CC(s_strCameraControlPoints.m_oString);
     pControlPoints->GetOptionalPropertyValue(m_uiNumCameras, s_strCameraCount.m_oString);
     m_pCameras = new TUnk7F06A114Camera[m_uiNumCameras];
-    Unk7F06B158(pControlPoints->GetProperty(s_strCameras.m_oString)->GetProperties());
+    LoadCameras(pControlPoints->GetProperty(s_strCameras.m_oString)->GetProperties());
     pControlPoints->GetOptionalPropertyValue(m_uiNumRegions, s_strRegionCount.m_oString);
     m_pRegions = new TUnk7F06A114Region[m_uiNumRegions];
-    Unk7F06B528(pControlPoints->GetProperty(s_strRegions.m_oString)->GetProperties());
+    LoadRegions(pControlPoints->GetProperty(s_strRegions.m_oString)->GetProperties());
     if (pReader != TNULL)
         delete pReader;
-    Unk7F06BEF8();
+    FindNeighbours();
     return TTRUE;
 }
 
-void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
+void TUnk7F06A114::LoadCameras(const PProperties *a_pCameras)
 {
     TQList<PProperty>::Iterator it = a_pCameras->m_llProperties.Begin();
     TQList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
@@ -400,7 +400,7 @@ void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
     }
 }
 
-void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
+void TUnk7F06A114::LoadRegions(const PProperties *a_pRegions)
 {
     TQList<PProperty>::Iterator it = a_pRegions->m_llProperties.Begin();
     TQList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
@@ -458,7 +458,7 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
 // parallel makes the cross products useless, so the test stops after the
 // six face axes (the boxes then overlap). The dot products go through
 // DotProduct3: its reference parameters keep &D in one saved register.
-TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
+TBOOL TUnk7F06A114Region::Overlaps(const TUnk7F06A114Region &a_rOther) const
 {
     const TFLOAT fCutoff = 1.0f - lbl_801984F0;
     TBOOL bExistsParallelPair = TFALSE;
@@ -600,7 +600,7 @@ TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
     return r <= r01;
 }
 
-TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
+TBOOL TUnk7F06A114Region::ContainsPoint(const TVector4 &a_rPoint) const
 {
     TVector4 vDelta = a_rPoint - m_vCenter;
     TINT i = 0;
@@ -612,21 +612,21 @@ TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
     return TTRUE;
 }
 
-TUINT TUnk7F06A114::Unk7F06BE74(const TVector4 &a_rPoint)
+TUINT TUnk7F06A114::FindRegion(const TVector4 &a_rPoint)
 {
     TUINT i = 0;
     for (; i < m_uiNumRegions; i++) {
-        if (m_pRegions[i].m_iCamera != -1 && m_pRegions[i].Unk7F06BDA4(a_rPoint) == TTRUE)
+        if (m_pRegions[i].m_iCamera != -1 && m_pRegions[i].ContainsPoint(a_rPoint) == TTRUE)
             return i;
     }
     return -1;
 }
 
-void TUnk7F06A114::Unk7F06BEF8()
+void TUnk7F06A114::FindNeighbours()
 {
     for (TUINT i = 0; i < m_uiNumRegions; i++) {
         for (TUINT j = 0; j < m_uiNumRegions; j++) {
-            if (i != j && m_pRegions[i].Unk7F06B7FC(m_pRegions[j])) {
+            if (i != j && m_pRegions[i].Overlaps(m_pRegions[j])) {
                 TINT iIndex = j;
                 m_pRegions[i].m_oNeighbours.PushBack(iIndex);
             }
@@ -634,7 +634,7 @@ void TUnk7F06A114::Unk7F06BEF8()
     }
 }
 
-TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
 {
     TKernelInterface::ms_pSingleton->GetSystemTimer()->Update();
     TMemory::MemInfo oInfo;
@@ -689,21 +689,21 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         break;
     case LOADINGSTATE_LoadPhaseMats:
         m_iUnk20C = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/common/phasettl.ttl");
-        Unk7F06CAD4();
+        CreatePhaseMaterials();
         PrintMemInfo("LOADINGSTATE_LoadPhaseMats", TNULL);
         break;
     case LOADINGSTATE_LoadWorld:
-        Unk7F06AE7C(&m_oParams, m_oLists.m_oUnk48.Size() > 0 ? &m_oLists.m_oUnk48 : TNULL);
+        RebuildTerrain(&m_oParams, m_oLists.m_oUnk48.Size() > 0 ? &m_oLists.m_oUnk48 : TNULL);
         if (m_oParams.m_szUnk44 != TNULL)
-            ARenderer::Unk7F0574E4(m_oParams.m_szUnk44);
+            ARenderer::LoadLighting(m_oParams.m_szUnk44);
         if (m_oParams.m_szUnk08 != TNULL)
             m_iUnk210 = TUnk7F05A498::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk08);
         if (m_pUnk58 != TNULL)
-            TUnk80195C50::ms_pSingleton->Unk7F1AC5BC(((const TCHAR **)m_pUnk58)[4]);
+            TUnk80195C50::ms_pSingleton->LoadPieceNow(((const TCHAR **)m_pUnk58)[4]);
         PrintMemInfo("LOADINGSTATE_LoadWorld", TNULL);
         break;
     case LOADINGSTATE_LoadCameras:
-        Unk7F06AF1C(TString8(m_oParams.m_szUnk20));
+        LoadLevelInfo(TString8(m_oParams.m_szUnk20));
         PrintMemInfo("LOADINGSTATE_LoadCameras", TNULL);
         break;
     case LOADINGSTATE_Particles:
@@ -754,7 +754,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         new TUnk80195D14();
         new TUnk7F015928();
         if (m_iUnk1E0 != 0)
-            Unk7F06A2F8();
+            CreatePlayers();
         new AMultiViewportManager();
         new TUnk80195D08();
         ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szUnk2C);
@@ -780,7 +780,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
     TDebug_FinalPrintf("\t[%s] - time: %.2f, used mem: %d kbytes\n", a_szName, m_aSteps[a_i].m_fTime, \
                        m_aSteps[a_i].m_uiMem >> 10)
 
-void TUnk7F06A114::Unk7F06C644()
+void TUnk7F06A114::PrintLoadingTimes()
 {
     PRINT_STEP(0, "LOADINGSTATE_Collision");
     PRINT_STEP(1, "LOADINGSTATE_NTARead1a");
@@ -822,7 +822,7 @@ void TUnk7F06A114::Unk7F06C644()
     PrintMemInfo("IG", TNULL);
 }
 
-void TUnk7F06A114::Unk7F06CAD4()
+void TUnk7F06A114::CreatePhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
         m_aPhases[i].m_pTexture08 = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szSkin);
@@ -850,7 +850,7 @@ void TUnk7F06A114::Unk7F06CAD4()
     }
 }
 
-void TUnk7F06A114::Unk7F06CC6C()
+void TUnk7F06A114::DestroyPhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
         TMaterial *pMaterialA = m_aPhases[i].m_pMaterialA;
@@ -880,12 +880,12 @@ void TUnk7F06A114::Unk7F06CC6C()
     }
 }
 
-TUnk7F06A114Phase *TUnk7F06A114::Unk7F06CDA0(TINT a_iIndex)
+TUnk7F06A114Phase *TUnk7F06A114::GetPhase(TINT a_iIndex)
 {
     return &m_aPhases[a_iIndex];
 }
 
-TUnk7F06A114CameraBase *TUnk7F06A114::Unk7F06CDB0(TINT a_iIndex, TINT a_iMode)
+TUnk7F06A114CameraBase *TUnk7F06A114::GetCamera(TINT a_iIndex, TINT a_iMode)
 {
     if (a_iMode == 1 && m_pCameras[a_iIndex].m_pChild != TNULL)
         return m_pCameras[a_iIndex].m_pChild;

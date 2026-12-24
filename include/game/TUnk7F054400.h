@@ -18,9 +18,9 @@ public:
 // model's flag 8 (a TModelInstance's m_fnCustomRenderCb gets the instance
 // and the user data). Their symbols still name them as TUnk7F053798
 // members, an earlier guess.
-void Unk7F054400(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
-    __asm__("Unk7F054400__12TUnk7F053798P12TUnk7F054400");
-void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
-    __asm__("Unk7F054764__12TUnk7F053798P12TUnk7F054400");
+void RenderSkinInTwoPasses(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+    __asm__("RenderSkinInTwoPasses__12TUnk7F053798P12TUnk7F054400");
+void RenderWithSkin(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+    __asm__("RenderWithSkin__12TUnk7F053798P12TUnk7F054400");
 
 #endif

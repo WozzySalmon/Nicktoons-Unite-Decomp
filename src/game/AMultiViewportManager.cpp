@@ -57,7 +57,7 @@ static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
-void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
+void ForEachModel(void *, void (*)(TUnk7F05ABDC *)) __asm__("ForEachModel__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
 extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
 
@@ -118,7 +118,7 @@ void AMultiViewportManager::Render()
         pCamera->Render();
         pRenderer->m_oMatrixStack.Push(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
         pViewport->m_pRenderCtx->m_pCamera = pCamera;
-        lbl_801958A0->Unk7F05FE2C();
+        lbl_801958A0->Render();
         ATerrainInterface::GetSingleton()->UpdateSections();
         pRenderer->GetCurrentContext()->SetModelViewMatrix(pRenderer->GetCurrentContext()->m_oWorldViewMatrix);
         lbl_80195DF0->Unk7F21F6E0();

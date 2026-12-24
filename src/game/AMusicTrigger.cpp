@@ -25,10 +25,10 @@ AMusicTrigger::~AMusicTrigger() {}
 void AMusicTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     TINT iMusic;
-    a_pProperties->Unk7F069E58(iMusic, "Music");
+    a_pProperties->GetValue(iMusic, "Music");
     m_iUnk100 = iMusic;
     TBOOL bPlayImmediately = TFALSE;
-    a_pProperties->Unk7F069CC4(bPlayImmediately, "PlayImmediately");
+    a_pProperties->GetIntAsBool(bPlayImmediately, "PlayImmediately");
     APropTrigger::ProcessParams(a_pProperties);
 }
 

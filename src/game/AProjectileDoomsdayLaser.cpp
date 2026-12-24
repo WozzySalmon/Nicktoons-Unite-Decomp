@@ -66,7 +66,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
     {
         TUnk7F05EF50 *pMgr = lbl_801958A0;
         TString8 sName("fx_ddaytroopermissileadd");
-        m_pUnk40 = pMgr->Unk7F05F25C(sName);
+        m_pUnk40 = pMgr->CreateInstance(sName);
     }
     m_pUnk40->SetVisible(1);
     m_pUnk40->SetBlendModeAlpha();
@@ -125,7 +125,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         m_fUnk50 = 0.0f;
     }
 
-    m_oUnkCC.Unk7F1E1740();
+    m_oUnkCC.Start();
 }
 
 void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
@@ -166,7 +166,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
             m_pUnk44->GetModelRef()->SetPosition(m_vUnk10);
         }
 
-        m_oUnkCC.Unk7F1E18F0();
+        m_oUnkCC.UpdateBelowOwner();
 
         {
             TFLOAT fStep = lbl_801984D0 * 0.1f;
@@ -287,7 +287,7 @@ void AProjectileDoomsdayLaser::Unk06()
     if (m_pUnk40) {
         AModelInstance *pOld = m_pUnk40.Get();
         m_pUnk40 = TNULL;
-        lbl_801958A0->Unk7F05F410(pOld);
+        lbl_801958A0->DestroyInstance(pOld);
     }
     if (m_pUnk44) {
         if (m_pUnk48) {
@@ -302,7 +302,7 @@ void AProjectileDoomsdayLaser::Unk06()
         m_pUnk4C->m_pUnkC->m_iUnk88 = 1;
         m_pUnk4C = TNULL;
     }
-    m_oUnkCC.Unk7F1E187C();
+    m_oUnkCC.Stop();
     AProjectile::Unk06();
 }
 

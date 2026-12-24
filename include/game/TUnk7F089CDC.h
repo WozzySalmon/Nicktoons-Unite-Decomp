@@ -21,7 +21,7 @@ public:
     virtual void SetUnk18(TINT a_iUnk);
 
     // fn_7F089DC8: creates the three models.
-    void Unk7F089DC8() __asm__("fn_7F089DC8");
+    void CreateModels() __asm__("fn_7F089DC8");
 
     AModelInstance *m_pUnk30; // 0x30
     AModelInstance *m_pUnk34; // 0x34

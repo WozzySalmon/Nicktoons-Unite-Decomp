@@ -21,7 +21,7 @@ APropDoorElectric::APropDoorElectric()
     m_iUnk1AC = 0;
 
     for (TINT i = 0; i < 3; i++)
-        m_aUnk110[i].Unk7F141738(i);
+        m_aUnk110[i].CreateBeam(i);
 }
 
 APropDoorElectric::~APropDoorElectric()
@@ -43,9 +43,9 @@ void APropDoorElectric::SwitchOff()
     m_pUnk20 = TNULL;
 
     for (TINT i = 0; i < 3; i++) {
-        m_aUnk110[i].Unk7F141A3C();
+        m_aUnk110[i].HideBeam();
         TVector4 v = TVector4::VEC_ZERO;
-        m_aUnk110[i].Unk7F141918(v);
+        m_aUnk110[i].GetBeamPosition(v);
         ASoundManager::ms_pSingleton->PlayCue3D(0xA9, v.AsVector3(), -1.0f);
     }
 }
@@ -66,7 +66,7 @@ void APropDoorElectric::SetMatrix(const TMatrix44 &a_rcTransform)
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix = a_rcTransform;
         oMatrix.GetTranslation().y += ms_afBeamOffsets[i];
-        m_aUnk110[i].Unk7F141884(oMatrix);
+        m_aUnk110[i].SetBeamMatrix(oMatrix);
     }
 
     TVector4 v = ms_vUnk;
@@ -87,7 +87,7 @@ void APropDoorElectric::SetPosition(const TVector4 &a_rcPosition)
     for (TINT i = 0; i < 3; i++) {
         TVector4 v = a_rcPosition;
         v.y += ms_afBeamOffsets[i];
-        m_aUnk110[i].Unk7F1418F4(v);
+        m_aUnk110[i].SetBeamPosition(v);
     }
 }
 
@@ -97,7 +97,7 @@ void APropDoorElectric::Tick(TFLOAT a_fDeltaTime)
 
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 3; i++)
-            m_aUnk110[i].Unk7F14193C(a_fDeltaTime);
+            m_aUnk110[i].UpdateBeam(a_fDeltaTime);
     }
 }
 
@@ -107,7 +107,7 @@ void APropDoorElectric::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 
     if (m_iUnk1AC == 0 && (m_ucUnkB8 & 0x10)) {
         for (TINT i = 0; i < 3; i++)
-            m_aUnk110[i].Unk7F141A18();
+            m_aUnk110[i].UpdateBeamBillboard();
     }
 }
 

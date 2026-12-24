@@ -43,28 +43,28 @@ public:
     static TUnk7F05EF50 *ms_pUnk801958A0 __asm__("lbl_801958A0");
     // Finds a model by its name; the caller passes the result's slot in r3.
     // The loaded model with this name (TNULL: none).
-    TUnk7F05ABDC *Unk7F05F088(const TString8 &a_rName);
+    TUnk7F05ABDC *FindModel(const TString8 &a_rName);
     // TTRUE if a model of that name is in the map.
-    TBOOL Unk7F05F15C(const TString8 &a_rName);
+    TBOOL HasModel(const TString8 &a_rName);
 
-    AModelInstance *Unk7F05F25C(const TString8 &a_rName);
-    AModelInstance *Unk7F05F37C(TUnk7F05ABDC *a_pEntry);
-    void Unk7F05F45C() __asm__("fn_7F05F45C");
-    TUnk7F05ABDC *Unk7F05F5A4(const TString8 &a_rFirst, const TString8 &a_rSecond);
-    TUnk7F05ABDC *Unk7F05F5F4(TFile *a_pFile, const TString8 &a_rName);
-    void Unk7F05F640(TUnk7F05ABDC *a_pEntry);
-    ModelMap::Iterator Unk7F05F680(ModelMap *a_pMap, TUnk7F05ABDC *a_pEntry);
-    TBOOL Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile);
-    TUnk7F05ABDC *Unk7F05FAA0(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc);
-    void Unk7F05FC38(const TString8 &a_rName);
-    void Unk7F05FD70(TFLOAT a_fUnk);
-    void Unk7F05FE2C();
-    void Unk7F05FF4C(void (*a_pFunc)(TUnk7F05ABDC *));
-    void Unk7F05F410(AModelInstance *a_pModel);
+    AModelInstance *CreateInstance(const TString8 &a_rName);
+    AModelInstance *CreateInstanceOf(TUnk7F05ABDC *a_pEntry);
+    void UnloadAll() __asm__("fn_7F05F45C");
+    TUnk7F05ABDC *NewModel(const TString8 &a_rFirst, const TString8 &a_rSecond);
+    TUnk7F05ABDC *NewModel(TFile *a_pFile, const TString8 &a_rName);
+    void DeleteModel(TUnk7F05ABDC *a_pEntry);
+    ModelMap::Iterator FindByModel(ModelMap *a_pMap, TUnk7F05ABDC *a_pEntry);
+    TBOOL LoadModel(const TString8 &a_rName, const TString8 &a_rFile);
+    TUnk7F05ABDC *LoadModelAsync(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc);
+    void UnloadModel(const TString8 &a_rName);
+    void Update(TFLOAT a_fUnk);
+    void Render();
+    void ForEachModel(void (*a_pFunc)(TUnk7F05ABDC *));
+    void DestroyInstance(AModelInstance *a_pModel);
     // TTRUE while it still has work; AGameLoader calls it until it is done.
-    TBOOL Unk7F05F9DC() __asm__("fn_7F05F9DC");
-    TBOOL Unk7F05F710(TFile *a_pFile, const TString8 &a_rName);
-    static void Unk7F060400();
+    TBOOL UpdateLoading() __asm__("fn_7F05F9DC");
+    TBOOL LoadModel(TFile *a_pFile, const TString8 &a_rName);
+    static void DestroyMaterials();
 
     static TUnk7F05EF50 *ms_pSingleton __asm__("lbl_801958A0");
 

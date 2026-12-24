@@ -33,11 +33,11 @@ public:
     virtual void Unk25(const TVector4 &a_rVec);
     virtual void Unk26();
     virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
-    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
-    virtual void Unk7F0BB150(TINT a_iUnk);
+    virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
+    virtual void Jump(TINT a_iUnk);
     virtual void Unk47();
     virtual TFLOAT Unk31();
-    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk);
+    virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
     virtual const TVector4 &Unk7F0BB168();
     virtual TINT Unk36();
     virtual void Unk37(TINT a_iUnk);
@@ -70,11 +70,11 @@ inline TVector4 &AStaticMotor::Unk24() { return m_vUnk20; }
 inline void AStaticMotor::Unk25(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
 inline void AStaticMotor::Unk26() {}
 inline TINT AStaticMotor::Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) { return 0; }
-inline void AStaticMotor::Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
-inline void AStaticMotor::Unk7F0BB150(TINT a_iUnk) {}
+inline void AStaticMotor::SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
+inline void AStaticMotor::Jump(TINT a_iUnk) {}
 inline void AStaticMotor::Unk47() {}
 inline TFLOAT AStaticMotor::Unk31() { return 0.0f; }
-inline void AStaticMotor::Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
+inline void AStaticMotor::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
 inline const TVector4 &AStaticMotor::Unk7F0BB168() { return TVector4::VEC_ZERO; }
 inline TINT AStaticMotor::Unk36() { return 1; }
 inline void AStaticMotor::Unk37(TINT a_iUnk) {}

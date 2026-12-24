@@ -51,7 +51,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk8004FF50Deleter.h"
 
-void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale);
+void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale);
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern const TFLOAT lbl_80197CDC;
@@ -138,7 +138,7 @@ public:
     virtual TBOOL Unk5(ACollisionObject *a_pHit)
     {
         if (m_pHits)
-            m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+            m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());
         return TFALSE;
     }
     virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
@@ -157,7 +157,7 @@ public:
     virtual TBOOL Unk5(ACollisionObject *a_pHit)
     {
         if (m_pHits)
-            m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+            m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());
         return TFALSE;
     }
 
@@ -225,10 +225,10 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
                 m_iUnk24, 4);
             if (pHit != TNULL) {
                 vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
-                Unk7F07802C(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
+                PushOutOfSurface(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
                 Unk7F078B88(this, vEnd, a_rvPosition);
                 if (a_pHits)
-                    a_pHits->Unk7F077F10(pHit, vNormal, oGroundFilter.m_strGroup);
+                    a_pHits->AddHit(pHit, vNormal, oGroundFilter.m_strGroup);
                 return vMove;
             }
         }
@@ -272,7 +272,7 @@ public:
     virtual TBOOL Unk5(ACollisionObject *a_pHit)
     {
         if (m_pHits)
-            m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+            m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());
         return TFALSE;
     }
 
@@ -281,7 +281,7 @@ public:
     TUnkRecordArray *m_pHits;   // 0xC4
 };
 
-void TUnkRecordArray::Unk7F077F10(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
+void TUnkRecordArray::AddHit(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
 {
     if (GetCount() < GetCapacity()) {
         for (TINT i = 0; i < GetCount(); i++) {
@@ -296,7 +296,7 @@ void TUnkRecordArray::Unk7F077F10(ACollisionObject *a_pHit, const TVector4 &a_rc
 // Pushes a_rvMove out along a_vNormal: by its part into the surface plus
 // the collision pushback (the vertical pushback on a ceiling-like face; a
 // face that leans down is made vertical first), scaled by a_fScale.
-void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
+void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
 {
     TVector4 vDir = a_rvMove;
     vDir.Normalise();
@@ -347,22 +347,22 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
             }
             if (bAllUp == TTRUE) {
                 TFLOAT fPush = fLength - fDist;
-                Unk7F07802C(a_rvMove, TVector4::VEC_NEGY, fPush);
+                PushOutOfSurface(a_rvMove, TVector4::VEC_NEGY, fPush);
             } else {
                 for (TINT k = 0; k < oFilter.m_oNormals.GetCount(); k++) {
                     TVector4 &rNormal = oFilter.m_oNormals.GetVectors()[k];
                     if (-rNormal.y <= g_fUnk801981D0 && TVector4::DotProduct3(rNormal, vMoveDir) < 0.0f)
-                        Unk7F07802C(a_rvMove, rNormal, fLength - fDist);
+                        PushOutOfSurface(a_rvMove, rNormal, fLength - fDist);
                 }
             }
         } else {
             TFLOAT fPush = fLength - fDist;
-            Unk7F07802C(a_rvMove, vNormal, fPush);
+            PushOutOfSurface(a_rvMove, vNormal, fPush);
         }
         if (TVector4::DotProduct3(a_rvMove, vOriginal) <= g_cvCollisionOscillateDot.m_fValue)
             return TFALSE;
         if (a_pHits)
-            a_pHits->Unk7F077F10(pHit, vNormal, oFilter.m_strGroup);
+            a_pHits->AddHit(pHit, vNormal, oFilter.m_strGroup);
     }
     TFLOAT fLength = a_rvMove.Magnitude();
     if (fLength <= 0.0f)

@@ -118,7 +118,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
             m_pUnk74->SetPosition(vStart);
             m_pUnk74->SetDirection(vDirection);
         }
-        m_oUnk78.Unk7F1E18F0();
+        m_oUnk78.UpdateBelowOwner();
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TUnk7F063540Hits oHits;
@@ -237,14 +237,14 @@ void AProjectileVlad::Unk06()
         if (m_aModel50[i]) {
             AModelInstance *pModel = m_aModel50[i].Get();
             m_aModel50[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
         if (m_aModel5C[i]) {
             AModelInstance *pModel = m_aModel5C[i].Get();
             m_aModel5C[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     if (m_pUnk74) {
@@ -252,7 +252,7 @@ void AProjectileVlad::Unk06()
         m_pUnk74 = TNULL;
     }
     AProjectile::Unk06();
-    m_oUnk78.Unk7F1E187C();
+    m_oUnk78.Stop();
     m_iUnk44 = 0;
 }
 
@@ -310,7 +310,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 
     for (TINT i = 0; i < 2; ++i) {
         if (!m_aModel50[i]) {
-            m_aModel50[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_vladchargemissileadd"));
+            m_aModel50[i] = lbl_801958A0->CreateInstance(TString8("fx_vladchargemissileadd"));
             m_aModel50[i]->SetBlendModeByClass();
             m_aModel50[i]->m_uiUnk14 |= 0x10;
             m_aModel50[i]->SetVisible(1);
@@ -320,7 +320,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     }
     for (TINT i = 0; i < 2; ++i) {
         if (!m_aModel5C[i]) {
-            m_aModel5C[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_spawnring"));
+            m_aModel5C[i] = lbl_801958A0->CreateInstance(TString8("fx_spawnring"));
             m_aModel5C[i]->SetVisible(0);
             m_aModel5C[i]->SetBlendModeAlpha();
             m_aModel5C[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -330,7 +330,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
         }
     }
     m_fUnk88 = 0.0f;
-    m_oUnk78.Unk7F1E1740();
+    m_oUnk78.Start();
     m_iUnk44 = 1;
 }
 

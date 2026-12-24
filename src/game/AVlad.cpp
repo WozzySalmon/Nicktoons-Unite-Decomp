@@ -51,10 +51,10 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 
 // The damage of a hit of type a_iType (from the tuning values at
 // lbl_8019599C).
-TINT Unk7F0768D4(TINT a_iType) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iType) __asm__("fn_7F0768D4");
 
 // Whether a hit type is one of the attacks (1 to 0x38).
-TBOOL Unk7F0776EC(TINT a_iType) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iType) __asm__("fn_7F0776EC");
 
 TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
 
@@ -102,14 +102,14 @@ AVlad::AVlad()
         GetModel(pChar)->Unk7F05D870();
     }
     ANTCharEntity::Unk7F07F678(0);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(static_cast<ANTCharEntity *>(this), 1.5f);
+    TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
     m_iUnk420 = GetModel(this)->GetBone(TString8("c_r_hand"));
     m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
     m_pUnk4AC = new TUnk7F1E5D34(this, -1.2f);
     SetHudElement((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
     FindPoints();
-    if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(0xF) <= 3)
-        TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0xF, 4);
+    if (TUnk80195AE0::ms_pSingleton->GetNumWaiting(0xF) <= 3)
+        TUnk80195AE0::ms_pSingleton->CreateEnemies(0xF, 4);
     Unk7F0C37D0();
     Unk7F0C3BF4(0x265);
     Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk14->m_fUnk04,
@@ -374,7 +374,7 @@ void AVlad::FireAtTarget()
     vDirection.Normalise();
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
     AProjectileVlad *pProjectile =
-        (AProjectileVlad *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x13, vHand, vDirection);
+        (AProjectileVlad *)TUnk80195C20::ms_pSingleton->Fire(0x13, vHand, vDirection);
     if (pProjectile)
         pProjectile->Unk7F174A54((AActor *)static_cast<ANTCharEntity *>(this));
     m_iUnk428++;
@@ -387,7 +387,7 @@ AVladBehaviour *AVlad::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -398,7 +398,7 @@ void AVlad::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -409,7 +409,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iUnk498 == 2) {
         m_pShield410->HandleMessage(a_pUnk, a_iUnk, a_pOut);
         if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC) {
-            m_iUnk42C += Unk7F0768D4(a_iUnk);
+            m_iUnk42C += GetAttackDamage(a_iUnk);
             if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iUnkCC) {
                 SetPhase(8);
                 return;
@@ -419,7 +419,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
     }
 
-    if (Unk7F0776EC(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->IsUp() == 0) {
+    if (IsPlayerAttack(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->IsUp() == 0) {
         if (Unk7F0803B8()) {
             m_iUnk414 = 1;
             if (m_iUnk498 != 1)

@@ -121,7 +121,7 @@ AFleabotBoss::AFleabotBoss()
     SetPhase(0);
     m_iUnk414 = 0;
 
-    m_oUnk5A0 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossbodychargeup", TNULL));
+    m_oUnk5A0 = lbl_801958A0->CreateInstance(TString8("fx_fleabossbodychargeup", TNULL));
     m_oUnk5A0->SetBlendModeAlpha();
     m_oUnk5A0->SetVisible(0);
     m_oUnk5A0->Unk7F05CEC8(0, 0);
@@ -130,7 +130,7 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk5AC = oModel->GetBone(TString8("ch_origin", TNULL));
     }
-    m_oUnk5A4 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenimpact", TNULL));
+    m_oUnk5A4 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
     m_oUnk5A4->SetBlendModeAlpha();
     m_oUnk5A4->SetVisible(0);
 
@@ -147,12 +147,12 @@ AFleabotBoss::~AFleabotBoss()
     if (m_oUnk5A0) {
         AModelInstance *pModel = m_oUnk5A0.Get();
         m_oUnk5A0 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_oUnk5A4) {
         AModelInstance *pModel = m_oUnk5A4.Get();
         m_oUnk5A4 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -302,7 +302,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
                     }
                 }
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, 1);
-                TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.08f, 0.5f);
+                TUnk80195960::ms_pSingleton->AddShake(2, 0.08f, 0.5f);
             }
         }
     }
@@ -489,7 +489,7 @@ void *AFleabotBoss::CreateBehaviour()
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pOwner->m_oComponents.Unk7F074AB4(pBehaviour);
+    pOwner->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 void AFleabotBoss::CreateSchedule()
@@ -500,7 +500,7 @@ void AFleabotBoss::CreateSchedule()
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pOwner->m_oComponents.Unk7F074AB4(pSchedule);
+    pOwner->m_oComponents.AddComponent(pSchedule);
 }
 void AFleabotBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
@@ -598,7 +598,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
         if (m_pUnk510 == TNULL) {
-            m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vVelocity);
+            m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Fire(0x19, vGun, vVelocity);
             if (m_pUnk510 != TNULL) {
                 m_fUnk438 = 0.0f;
                 m_pUnk510->m_pUnk40 = this;
@@ -617,7 +617,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
                 fAngle = -fAngle;
             vSide.RotateY(fAngle);
             AProjectileFleabotBossBomb *pBomb =
-                (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vSide);
+                (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Fire(0x19, vGun, vSide);
             if (pBomb != TNULL) {
                 pBomb->m_pUnk40 = this;
                 pBomb->SetBone(m_iUnk424);
@@ -676,7 +676,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         vVelocity.NormaliseXZ();
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
-        m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vVelocity);
+        m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Fire(0x19, vGun, vVelocity);
         if (m_pUnk510 != TNULL) {
             m_fUnk438 = 0.0f;
             m_pUnk510->m_pUnk40 = this;
@@ -697,7 +697,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = -50.0f;
-        m_oComponents.GetMotor()->Unk7F0BB154(vVelocity, 1.0f, -50.0f);
+        m_oComponents.GetMotor()->Push(vVelocity, 1.0f, -50.0f);
         break;
     }
     case 0x62: {
@@ -720,7 +720,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         vVelocity.w = 1.0f;
         vVelocity.y = 50.0f;
         SetPosition(vPosition);
-        rComponents.GetMotor()->Unk7F0BB154(vVelocity, 0.0f, vVelocity.y);
+        rComponents.GetMotor()->Push(vVelocity, 0.0f, vVelocity.y);
         rComponents.GetMotor()->Unk25(GetWantedFacing());
         if (!m_pAnimD0->IsPlayingAnimation(lbl_801970CC))
             m_pAnimD0->PlayAnimation(lbl_801970CC);
@@ -815,7 +815,7 @@ void AFleabotBoss::OnDeath()
 
 void AFleabotBoss::NotifyRemoved()
 {
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4630(this);
+    TUnk80195AE0::ms_pSingleton->ReturnEnemy(this);
 }
 
 

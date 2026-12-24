@@ -44,7 +44,7 @@ struct TUnkFXMeshData {
     const TCHAR *m_szMaterial; // 0x18
 };
 
-void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
 {
     TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
     AFXShader *pShader = AFXShader::ms_pSingleton;
@@ -60,7 +60,7 @@ void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
         TUnkFXMeshData *pData = static_cast<TUnkFXMeshData *>(a_pTRB->GetSymbolAddress(szName));
         AFXMesh *pMesh = pShader->CreateMesh(0);
-        static_cast<AFXMeshHAL *>(pMesh)->Unk7F050EBC(pData);
+        static_cast<AFXMeshHAL *>(pMesh)->Create(pData);
         pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);
@@ -78,13 +78,13 @@ void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
     }
 }
 
-void AModelLoader::Unk7F0608AC()
+void AModelLoader::CreateSkinMaterial()
 {
     lbl_801958B4 = ASkinShader::ms_pSingleton->CreateMaterial(0);
     lbl_801958B4->Create(9);
 }
 
-void AModelLoader::Unk7F060908()
+void AModelLoader::DestroyTextures()
 {
     lbl_801958A8->Unk7F2B4570();
     lbl_801958A8 = TNULL;

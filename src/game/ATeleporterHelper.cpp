@@ -29,8 +29,8 @@ ATeleporterHelper::~ATeleporterHelper()
 void ATeleporterHelper::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F06A0F4(m_szTargetEntity, "TargetEntity");
-    a_pProperties->Unk7F06A0F4(m_szDestinationEntity, "DestinationEntity");
+    a_pProperties->GetValue(m_szTargetEntity, "TargetEntity");
+    a_pProperties->GetValue(m_szDestinationEntity, "DestinationEntity");
 }
 
 void ATeleporterHelper::PostCreate()

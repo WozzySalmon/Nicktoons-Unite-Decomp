@@ -42,12 +42,12 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
     if (!m_aoRefs[0]) {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_planktonbossshockwave", 0);
-        m_aoRefs[0] = pManager->Unk7F05F25C(oName);
+        m_aoRefs[0] = pManager->CreateInstance(oName);
     }
     if (!m_aoRefs[1]) {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_planktonbossshockwaveadd", 0);
-        m_aoRefs[1] = pManager->Unk7F05F25C(oName);
+        m_aoRefs[1] = pManager->CreateInstance(oName);
     }
     if (m_aoRefs[0] && m_aoRefs[1]) {
         m_aoRefs[0]->SetVisible(1);
@@ -161,7 +161,7 @@ void TUnk7F1E7DC8::Release()
         AModelInstance *pModel = m_aoRefs[i].Get();
         if (pModel) {
             m_aoRefs[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }

@@ -78,14 +78,14 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
     AEntityParams *pProperties = a_pProperties;
 
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069D88(vDimensions, "AABBDimensions");
+    a_pProperties->GetVector(vDimensions, "AABBDimensions");
     SetHalfSize(vDimensions);
     UpdateRadius();
     m_pUnk20->m_vUnk20 = vDimensions;
-    pProperties->Unk7F069EB8(m_vUnkD0, "RespawnPoint");
-    a_pProperties->Unk7F069CC4(m_iUnk128, "TriggerOnce");
-    a_pProperties->Unk7F069C10(m_fUnk130, "Delay");
-    if (!a_pProperties->Unk7F069CC4(m_iUnk12C, "ForceUnshadow"))
+    pProperties->GetValue(m_vUnkD0, "RespawnPoint");
+    a_pProperties->GetIntAsBool(m_iUnk128, "TriggerOnce");
+    a_pProperties->GetFloat(m_fUnk130, "Delay");
+    if (!a_pProperties->GetIntAsBool(m_iUnk12C, "ForceUnshadow"))
         m_iUnk12C = 1;
 }
 

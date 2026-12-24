@@ -60,7 +60,7 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
     else if (!(m_pUnk48->m_uiUnk68 & 4))
         m_pUnk48->m_vUnk30 = *pZero;
 
-    m_oUnk50.Unk7F1E1740();
+    m_oUnk50.Start();
 
     m_pUnk78 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
@@ -111,7 +111,7 @@ void AProjectileVladFastAttackMissile::StopEffects()
         m_pUnk4C->Kill();
         m_pUnk4C = TNULL;
     }
-    m_oUnk50.Unk7F1E187C();
+    m_oUnk50.Stop();
     if (m_pUnk78) {
         m_pUnk78->StopEmitting(0, 1);
         m_pUnk78 = TNULL;
@@ -159,7 +159,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     m_pUnk48->m_vUnk10 = m_vUnk10;
     m_oUnk60.Unk7F1E6DA4(a_fDeltaTime);
     m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oUnk60.GetValue();
-    m_oUnk50.Unk7F1E194C(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
+    m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
 
     if (m_pUnk78)
         m_pUnk78->m_vPosition = m_vUnk10;

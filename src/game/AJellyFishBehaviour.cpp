@@ -16,7 +16,7 @@
 #include "game/AEnemy.h"
 
 // A free function in game/ANTCharEntity.cpp (r3 is an int).
-TINT Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+TINT IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
 
 // Written out instead of TDEFINE_CLASS: the original puts the constructor and
 // the destructor before the initialise functions.
@@ -90,7 +90,7 @@ void AJellyFishBehaviour::HandleMessage(TObject *, TINT a_iId, const TVector4 &)
     if (a_iId == 0x22) {
         if (((AJellyFish *)m_pUnk0C)->m_iUnk264 != 2)
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2b);
-    } else if (Unk7F0776EC(a_iId) != 0) {
+    } else if (IsPlayerAttack(a_iId) != 0) {
         if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(4);
     }

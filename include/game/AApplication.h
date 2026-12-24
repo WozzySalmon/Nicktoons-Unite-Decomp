@@ -290,13 +290,13 @@ public:
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.
     TBOOL ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
-    static void Unk7F057580();
-    static void Unk7F057650() __asm__("fn_7F057650");
+    static void SetAmbientColour();
+    static void SetSunLight() __asm__("fn_7F057650");
     void CreateMainViewport();
     void RenderMainScene(TFLOAT a_fDeltaTime);
     void RenderGUIObject(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
-    static void Unk7F0574E4(const TCHAR *a_szPath);
-    static void Unk7F0578B0();
+    static void LoadLighting(const TCHAR *a_szPath);
+    static void UnloadLighting();
     void UpdateFrustumPlanes();
     void CreateLoadingScreen(const TCHAR *a_szUnk);
     void DestroyLoadingScreen();

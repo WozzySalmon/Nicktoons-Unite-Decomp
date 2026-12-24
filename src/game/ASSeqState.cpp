@@ -130,7 +130,7 @@ void ASSeqState::OnInsertion()
     m_fUnkC8 = TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98;
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(lbl_80196C1C);
     m_fUnkCC = 0.0f;
-    TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(1);
+    TUnk80195AE0::ms_pSingleton->SetAllFrozen(1);
     m_iUnkC0 = 1;
     TUnk80195710::ms_pSingleton->SetPausedOverTime(1, 1.0f);
     AGameState::OnInsertion();
@@ -139,7 +139,7 @@ void ASSeqState::OnInsertion()
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk38C);
     m_pUnk38C->m_uiFlags &= ~1u;
     m_pUnk38C->GetTransform().SetTranslation(0.0f, 64.0f);
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(0);
 
     TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
@@ -180,11 +180,11 @@ void ASSeqState::OnRemoval()
     if (pEntity)
         pEntity->SetVisible(1);
 
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(1);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(1);
     TUnk7F218C84 *pOverlay = &m_oUnkD0;
     pOverlay->Unk7F2AC218();
     pOverlay->m_pParent = TNULL;
-    TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(0);
+    TUnk80195AE0::ms_pSingleton->SetAllFrozen(0);
     TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
     TUnk80195710::ms_pSingleton->SetPausedOverTime(0, 1.0f);
@@ -208,31 +208,31 @@ void ASSeqState::OnDeactivate()
 
 TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(0);
     if (m_fUnk39C > 0.0f)
         m_fUnk39C -= a_fDeltaTime;
     if (m_iUnk388 && !m_iUnk390) {
         m_iUnk390 = 1;
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(0);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(1);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(2);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(3);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(4);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(5);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(6);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(7);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(8);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(9);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(10);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(11);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(12);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(13);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(14);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(15);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(16);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(19);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(21);
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(23);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(0);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(1);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(2);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(3);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(4);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(5);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(6);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(7);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(8);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(9);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(10);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(11);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(12);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(13);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(14);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(15);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(16);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(19);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(21);
+        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(23);
     }
     if (!m_pUnkC4) {
         RemoveSelf();
@@ -266,11 +266,11 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         }
     }
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
-    TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
+    TUnk80195C20::ms_pSingleton->Update(a_fDeltaTime);
+    TUnk80195D30::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     TUnk80195F00::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
-    TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
+    TUnk80195C50::ms_pSingleton->Update(TUnk80195670::ms_pSingleton->GetUnk4());
 
     if (m_pUnkC4->m_bPlaying == 0) {
         RemoveSelf();

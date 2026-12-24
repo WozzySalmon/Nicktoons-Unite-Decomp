@@ -110,7 +110,7 @@ public:
 
 // T2GUITextBox is in game/T2GUITextBox.h.
 
-void Unk7F06C644(void *a_pWorld) __asm__("Unk7F06C644__12TUnk7F06A114");
+void PrintLoadingTimes(void *a_pWorld) __asm__("PrintLoadingTimes__12TUnk7F06A114");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
 void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("Unk7F2AE710__14T2GUIRectanglePC19T2GUITextureSection");

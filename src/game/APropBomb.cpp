@@ -67,21 +67,21 @@ APropBomb::APropBomb()
     CreateModel(g_strUnk80196BE4);
     CreateCollision();
 
-    m_oRef260 = lbl_801958A0->Unk7F05F25C(TString8("bubblebombglow", 0));
+    m_oRef260 = lbl_801958A0->CreateInstance(TString8("bubblebombglow", 0));
     m_oRef260->SetMatrix(TMatrix44::IDENTITY);
     m_oRef260->SetVisible(0);
     m_oRef260->SetBlendModeAlpha();
     m_oRef260->m_uiUnk14 |= 0x10;
-    m_oRef264 = lbl_801958A0->Unk7F05F25C(TString8("bubblebomboff", 0));
+    m_oRef264 = lbl_801958A0->CreateInstance(TString8("bubblebomboff", 0));
     m_oRef264->SetMatrix(TMatrix44::IDENTITY);
     m_oRef264->SetVisible(0);
     m_oRef264->SetBlendModeAlpha();
     m_oRef264->m_uiUnk14 |= 0x10;
-    m_aRefs268[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_bubblebombwave", 0));
+    m_aRefs268[0] = lbl_801958A0->CreateInstance(TString8("fx_bubblebombwave", 0));
     m_aRefs268[0]->SetMatrix(TMatrix44::IDENTITY);
     m_aRefs268[0]->SetVisible(0);
     m_aRefs268[0]->SetBlendModeAlpha();
-    m_aRefs268[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_bubblebombwave", 0));
+    m_aRefs268[1] = lbl_801958A0->CreateInstance(TString8("fx_bubblebombwave", 0));
     m_aRefs268[1]->SetMatrix(TMatrix44::IDENTITY);
     m_aRefs268[1]->SetVisible(0);
     m_aRefs268[1]->SetBlendModeAlpha();
@@ -97,22 +97,22 @@ APropBomb::~APropBomb()
     if (m_oRef260) {
         AModelInstance *pModel = m_oRef260.Get();
         m_oRef260 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_oRef264) {
         AModelInstance *pModel = m_oRef264.Get();
         m_oRef264 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_aRefs268[0]) {
         AModelInstance *pModel = m_aRefs268[0].Get();
         m_aRefs268[0] = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_aRefs268[1]) {
         AModelInstance *pModel = m_aRefs268[1].Get();
         m_aRefs268[1] = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -398,7 +398,7 @@ void APropBomb::CreateCollision()
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *GetHalfSize();

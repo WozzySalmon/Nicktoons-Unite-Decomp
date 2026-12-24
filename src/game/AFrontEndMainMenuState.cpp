@@ -103,7 +103,7 @@ void AFrontEndMainMenuState::OnRemoval()
 
 TBOOL AFrontEndMainMenuState::LoadLevel(TINT a_iLevel)
 {
-    AGameLoader::LoadLevel(Unk7F06D3C0(a_iLevel));
+    AGameLoader::LoadLevel(GetLevelEntry(a_iLevel));
     return TTRUE;
 }
 

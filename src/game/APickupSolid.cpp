@@ -30,7 +30,7 @@ APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUn
     , m_fUnk194(0.0f)
     , m_iUnk198(5)
 {
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.5f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.5f);
 }
 
 void APickupSolid::Activate()

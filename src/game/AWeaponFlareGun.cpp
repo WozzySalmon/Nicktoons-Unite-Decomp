@@ -19,14 +19,14 @@ AWeaponFlareGun::AWeaponFlareGun()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregun", 0);
-        m_pUnk04 = pManager->Unk7F05F25C(oName);
+        m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
     TUnk7F05EF50 *pManager2 = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregoggles", 0);
-        m_pUnk18 = pManager2->Unk7F05F25C(oName);
+        m_pUnk18 = pManager2->CreateInstance(oName);
     }
     m_pUnk18->SetVisible(0);
     {
@@ -42,10 +42,10 @@ AWeaponFlareGun::~AWeaponFlareGun()
 {
     AModelInstance *pModel = m_pUnk04;
     m_pUnk04 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
     pModel = m_pUnk18;
     m_pUnk18 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
 }
 
 void AWeaponFlareGun::Update(TFLOAT a_fDeltaTime)
@@ -67,7 +67,7 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     oDirectionMatrix.GetTranslation() = vPosition;
     oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
 
-    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xB, vPosition, vDirection);
+    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
         void *pEffect = (void *)TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xA), 0xA);
         pProjectile->SetUp(m_pEntity, m_iUnk10, pEffect);

@@ -27,7 +27,7 @@ TFLOAT g_fUnk80195D2C __asm__("lbl_80195D2C") = 0.0f;
 // Two random offsets in [-1, 1) for the drawing of the text. Inline: only
 // the drawing callback's address is taken, so GCC writes it out at the end
 // of the unit, after the vtable (its constants follow the vtable too).
-inline void Unk7F1D5004(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+inline void ShakeUpgradeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
@@ -36,7 +36,7 @@ inline void Unk7F1D5004(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 class TUnk7F1D4F50 : public T2GUITextBox {
 public:
     TUnk7F1D4F50() {}
-    virtual void Render() { Unk7F2AEAB8((void *)Unk7F1D5004); }
+    virtual void Render() { Unk7F2AEAB8((void *)ShakeUpgradeTextCallback); }
     virtual void Tick(TFLOAT a_fDeltaTime)
     {
         g_oUnk8012CEF4.Unk7F1E2180(a_fDeltaTime);
@@ -83,22 +83,22 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     // and m_apUnk50 through registers holding i * 16 and i * 4.
     TINT i = 0;
     m_apUnk50[i] = new TUnk7F1D3B0C(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apUnk50[i] = new TUnk7F1D3B48(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apUnk50[i] = new TUnk7F1D3AD0(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apUnk50[i] = new TUnk7F1D3A94(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
-    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
 
     // The row the prompts are in, under the last list.
@@ -200,7 +200,7 @@ void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
         m_apUnk50[i]->Tick(a_fDeltaTime);
         if (m_apUnk50[i]->m_iUnkB8 != 4)
             bAllDone = TFALSE;
-        if (m_apUnk50[i]->Unk7F1D271C() && m_apUnk50[i]->m_iUnk9C == 1)
+        if (m_apUnk50[i]->CanUpgradeSelected() && m_apUnk50[i]->m_iUnk9C == 1)
             bAnySelected = TTRUE;
     }
 
@@ -237,7 +237,7 @@ TBOOL TUnk7F1D41B4::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
             }
             if (bNone) {
                 for (TINT j = 0; j <= 3; j++)
-                    m_apUnk50[j]->Unk7F1D1720();
+                    m_apUnk50[j]->StartPanelFadeOut();
                 for (TINT j = 0; j < 4; j++)
                     m_apUnk60[j]->m_uiFlags &= ~1;
                 m_pUnk70->m_uiFlags &= ~1;
@@ -261,7 +261,7 @@ TBOOL TUnk7F1D41B4::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
                 break;
             }
             if (iDirection != 4) {
-                Unk7F1D4E3C(iDirection, i);
+                MoveSelection(iDirection, i);
                 return TTRUE;
             }
         }
@@ -278,7 +278,7 @@ static const TUnk7F1D4E3CTable s_aNeighbours[4] = {
     { 3, { 0, 3, 3, 2 } }, { 2, { 1, 2, 3, 2 } }, { 0, { 0, 3, 0, 1 } }, { 1, { 1, 2, 0, 1 } },
 };
 
-TBOOL TUnk7F1D41B4::Unk7F1D4E3C(TINT a_iDirection, TINT a_iList)
+TBOOL TUnk7F1D41B4::MoveSelection(TINT a_iDirection, TINT a_iList)
 {
     for (TINT i = 0; i <= 3; i++) {
         if (s_aNeighbours[i].m_iList == a_iList) {
@@ -288,8 +288,8 @@ TBOOL TUnk7F1D41B4::Unk7F1D4E3C(TINT a_iDirection, TINT a_iList)
             if (m_apUnk50[iTarget]->m_iUnk9C == 1)
                 return TFALSE;
             TINT iColour = m_apUnk50[a_iList]->m_iUnkB0;
-            m_apUnk50[a_iList]->Unk7F1D243C();
-            m_apUnk50[iTarget]->Unk7F1D24F0(iColour);
+            m_apUnk50[a_iList]->ClearPlayer();
+            m_apUnk50[iTarget]->SetPlayer(iColour);
             return TTRUE;
         }
     }

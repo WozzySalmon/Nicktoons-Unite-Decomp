@@ -85,7 +85,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     if (m_pUnk48[1])
         SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
 
-    m_oUnk54.Unk7F1E1740();
+    m_oUnk54.Start();
     m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -94,7 +94,7 @@ void AProjectileWaterBomb::Unk06()
     if (m_iUnk30 == 0)
         return;
 
-    m_oUnk54.Unk7F1E187C();
+    m_oUnk54.Stop();
     for (TINT i = 0; i <= 1; i++) {
         if (m_pUnk48[i]) {
             m_pUnk48[i]->Reset();
@@ -109,7 +109,7 @@ void AProjectileWaterBomb::Unk06()
         m_pUnk50->StopEmitting(0, 1);
         m_pUnk50 = TNULL;
     }
-    TUnk80195D60::ms_pSingleton->Unk7F1E1590(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
+    TUnk80195D60::ms_pSingleton->StartSplash(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
     AProjectile::Unk06();
 }
 
@@ -169,7 +169,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (HasParticle(m_oUnk54) == TTRUE)
-        m_oUnk54.Unk7F1E18F0();
+        m_oUnk54.UpdateBelowOwner();
 }
 
 TFLOAT AProjectileWaterBomb::UnkStripped1() { return -1.0f; }

@@ -206,12 +206,12 @@ static const TLevelEntry lbl_80051A48[18] = {
 };
 
 
-const TLevelEntry *Unk7F06D3C0(TINT a_iLevel)
+const TLevelEntry *GetLevelEntry(TINT a_iLevel)
 {
     return &lbl_80051A48[a_iLevel];
 }
 
-TINT Unk7F06D3D4(TINT a_iLevel)
+TINT GetLevelOrder(TINT a_iLevel)
 {
     TINT iResult = a_iLevel;
     switch (a_iLevel) {
@@ -236,7 +236,7 @@ TINT Unk7F06D3D4(TINT a_iLevel)
     return iResult;
 }
 
-TINT Unk7F06D4DC()
+TINT GetNumLevels()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 18; ++i) {
@@ -246,7 +246,7 @@ TINT Unk7F06D4DC()
     return iCount;
 }
 
-TINT Unk7F06D50C(TINT a_iCount)
+TINT CountLevelsBefore(TINT a_iCount)
 {
     TINT iResult = 0;
     for (TINT i = 0; i < a_iCount; ++i) {
@@ -256,7 +256,7 @@ TINT Unk7F06D50C(TINT a_iCount)
     return iResult;
 }
 
-TWCHAR *Unk7F06D544(TINT a_iLevel)
+TWCHAR *GetLevelName(TINT a_iLevel)
 {
     switch (a_iLevel) {
     case 0: return T2Locale::ms_pSingleton->GetString(0x9A);

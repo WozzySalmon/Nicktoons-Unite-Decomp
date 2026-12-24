@@ -23,7 +23,7 @@
 #include "game/AGorillaSchedule.h"
 
 // Free helpers in units that are still the original's code.
-TBOOL Unk7F0777D0(TINT a_iType) __asm__("fn_7F0777D0");
+TBOOL IsPickupMessage(TINT a_iType) __asm__("fn_7F0777D0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
@@ -66,14 +66,14 @@ AGorilla::AGorilla()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_iUnk2F8 = oModel->GetBone(TString8("c_r_hand"));
     }
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 1.0f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 1.0f);
 }
 
 AGorilla::~AGorilla() {}
 
 void AGorilla::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 {
-    if (Unk7F0777D0(a_iId) && m_iUnk2B4 != 0)
+    if (IsPickupMessage(a_iId) && m_iUnk2B4 != 0)
         reinterpret_cast<ANTCharEntity *>(m_pUnk2B8)->HandleMessage(a_pUnk, a_iId, a_pOut);
     ANTCharEntity::HandleMessage(a_pUnk, a_iId, a_pOut);
     AddLife(m_iUnk17C);
@@ -214,7 +214,7 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
     if (pFrame->GetClass() == pClass) {
         if (pFrame->m_strName == s_strAGorillaShakeCamera.m_oString) {
             if (m_ucUnkB8 & 0x10)
-                TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.1f, 0.4f);
+                TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
             TMatrix44 oLeft;
             TMatrix44 oRight;
             {
@@ -228,8 +228,8 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TVector4 avHands[2];
             avHands[0] = oLeft.GetTranslation();
             avHands[1] = oRight.GetTranslation();
-            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &avHands[0], 0, 1.0f, 16.0f, -90.0f, 0.35f);
-            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &avHands[1], 0, 1.0f, 16.0f, -90.0f, 0.35f);
+            TUnk80195D50::ms_pSingleton->StartShockwave(this, 0x37, &avHands[0], 0, 1.0f, 16.0f, -90.0f, 0.35f);
+            TUnk80195D50::ms_pSingleton->StartShockwave(this, 0x37, &avHands[1], 0, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strAGorillaSmashImpact.m_oString) {
             SmashGround();
         }
@@ -255,7 +255,7 @@ void *AGorilla::CreateBehaviour()
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -266,5 +266,5 @@ void AGorilla::CreateSchedule()
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }

@@ -65,10 +65,10 @@ TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, c
         oRef.Get()->m_uiUnk14 |= 0x10;
     }
 
-    Unk7F129A04();
+    CreateAnimations();
     TUnk80195678::ms_pSingleton->AddBreakpoints(m_pUnk04);
     m_pUnk60 = TUnk8019599C::ms_pSingleton->m_pUnk20;
-    Unk7F12A244(a_rVec);
+    SetDoodlePosition(a_rVec);
 }
 
 TUnk7F129738::~TUnk7F129738()
@@ -80,7 +80,7 @@ TUnk7F129738::~TUnk7F129738()
     }
 }
 
-void TUnk7F129738::Unk7F129A04()
+void TUnk7F129738::CreateAnimations()
 {
     ANamedAnimationSet *pNamedSet = m_pUnk04->m_oUnk18.GetNamedAnimationSet();
     m_pUnk0C = new TUnk7F022F6C(&lbl_80197624);
@@ -104,16 +104,16 @@ void TUnk7F129738::Unk7F129A04()
     pNamedSet->AddAnimation(m_pUnk10);
 }
 
-void TUnk7F129738::Unk7F129C84()
+void TUnk7F129738::Start()
 {
     if (m_iUnk08 == 0) {
         m_iUnk08 = 1;
-        Unk7F12A244(Unk7F12A1E4());
+        SetDoodlePosition(GetDoodlePosition());
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
             oRef.Get()->UpdateBillboard();
         }
-        Unk7F12A440(1);
+        ShowModel(1);
         m_fUnk64 = m_pUnk60->m_fUnk90;
         m_iUnk74 = 2;
         m_fUnk7C = 1.0f;
@@ -127,7 +127,7 @@ void TUnk7F129738::Unk7F129C84()
     }
 }
 
-void TUnk7F129738::Unk7F129E50()
+void TUnk7F129738::Stop()
 {
     if (m_iUnk08 == 1) {
         m_iUnk6C = 1;
@@ -135,12 +135,12 @@ void TUnk7F129738::Unk7F129E50()
         m_pOwner = TNULL;
         m_iUnk70 = 0;
         m_pUnk04->StopAnimation(lbl_80197124);
-        Unk7F12A440(0);
+        ShowModel(0);
         m_fUnk80 = 1.0f;
     }
 }
 
-void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
+void TUnk7F129738::Update(TFLOAT a_fDelta)
 {
     if (m_pOwner == TNULL || m_iUnk08 != 1)
         return;
@@ -174,14 +174,14 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
             m_iUnk6C = 1;
         m_fUnk68 += a_fDelta;
         if (m_fUnk68 >= 0.2f && m_iUnk70 == 0) {
-            Unk7F12A46C();
+            LureNearby();
             m_fUnk68 = 0.0f;
         }
         break;
     }
 }
 
-void TUnk7F129738::Unk7F12A0D4()
+void TUnk7F129738::UpdateModel()
 {
     if (m_pUnk04 != TNULL) {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
@@ -191,7 +191,7 @@ void TUnk7F129738::Unk7F12A0D4()
     }
 }
 
-TVector4 TUnk7F129738::Unk7F12A1E4() const
+TVector4 TUnk7F129738::GetDoodlePosition() const
 {
     if (m_pOwner != TNULL)
         return m_oMatrix20.GetTranslation();
@@ -199,7 +199,7 @@ TVector4 TUnk7F129738::Unk7F12A1E4() const
     return vZero;
 }
 
-void TUnk7F129738::Unk7F12A244(const TVector4 &a_rVec)
+void TUnk7F129738::SetDoodlePosition(const TVector4 &a_rVec)
 {
     TVector4 v = a_rVec + TVector4(0.0f, -0.0f, 0.0f);
     if (m_pUnk04 != TNULL) {
@@ -214,19 +214,19 @@ void TUnk7F129738::Unk7F12A244(const TVector4 &a_rVec)
     }
 }
 
-void TUnk7F129738::Unk7F12A440(TINT a_iUnk)
+void TUnk7F129738::ShowModel(TINT a_iUnk)
 {
     if (m_pUnk04 != TNULL)
         m_pUnk04->SetVisible(a_iUnk);
 }
 
-void TUnk7F129738::Unk7F12A46C()
+void TUnk7F129738::LureNearby()
 {
     TUINT32 uiCount;
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
     AEntityHashResult *apFound;
     {
-        TVector4 oPos = Unk7F12A1E4();
+        TVector4 oPos = GetDoodlePosition();
         apFound = pSingleton->FindInRadius(&oPos, m_pUnk60->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
     }
 
@@ -242,9 +242,9 @@ void TUnk7F129738::Unk7F12A46C()
                 && ((oResults[i]->IsA(&AEnemy::ms_oClass) && !oResults[i]->IsA(&APlankton::ms_oClass))
                     || oResults[i]->GetClass() == &AJellyFish::ms_oClass)) {
                 ANTWorldEntity *pEntity = oResults[i];
-                TVector4 oArea = Unk7F12A84C();
+                TVector4 oArea = GetLurePoint();
                 if (pEntity->CanBeSeenFrom(&oArea) != 0)
-                    oCandidates.Unk7F12AA80(&oResults[i]);
+                    oCandidates.PushItem(&oResults[i]);
             }
         }
 
@@ -252,7 +252,7 @@ void TUnk7F129738::Unk7F12A46C()
         if (m_iUnk84 == 1)
             iReactions = 3;
         for (TINT i = 0; i < iReactions; i++) {
-            ANTWorldEntity *pFoundEntity = Unk7F12A908(&oCandidates);
+            ANTWorldEntity *pFoundEntity = GetClosestTo(&oCandidates);
             if (pFoundEntity != TNULL) {
                 ANTWorldEntity *pEntity = pFoundEntity;
                 if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass) == TTRUE) {
@@ -266,22 +266,22 @@ void TUnk7F129738::Unk7F12A46C()
                 }
             }
         }
-        oCandidates.Unk7F12AAA4();
+        oCandidates.ClearItems();
     }
 }
 
-TVector4 TUnk7F129738::Unk7F12A84C() const
+TVector4 TUnk7F129738::GetLurePoint() const
 {
-    return Unk7F12A1E4() + TVector4(0.0f, -0.5f, 0.0f);
+    return GetDoodlePosition() + TVector4(0.0f, -0.5f, 0.0f);
 }
 
-ANTWorldEntity *TUnk7F129738::Unk7F12A908(TUnk7F12AA80 *a_pList)
+ANTWorldEntity *TUnk7F129738::GetClosestTo(TUnk7F12AA80 *a_pList)
 {
     ANTWorldEntity *pResult = TNULL;
     TFLOAT fBest = 3.402823466e+38f;
     TUnk7F12AA80::Iterator itBest;
     for (TUnk7F12AA80::Iterator it = a_pList->Begin(); it != a_pList->End(); ++it) {
-        TFLOAT fDist = TVector4::Distance((*it)->m_vTranslation, Unk7F12A1E4());
+        TFLOAT fDist = TVector4::Distance((*it)->m_vTranslation, GetDoodlePosition());
         if (fDist < fBest) {
             pResult = *it;
             itBest = it;
@@ -293,7 +293,7 @@ ANTWorldEntity *TUnk7F129738::Unk7F12A908(TUnk7F12AA80 *a_pList)
     return pResult;
 }
 
-void TUnk7F129738::Unk7F12AA50(TINT a_iFlag)
+void TUnk7F129738::SetBig(TINT a_iFlag)
 {
     m_iUnk84 = a_iFlag;
     if (a_iFlag == 1)
@@ -302,13 +302,13 @@ void TUnk7F129738::Unk7F12AA50(TINT a_iFlag)
         m_fUnk80 = 1.0f;
 }
 
-void TUnk7F12AA80::Unk7F12AA80(ANTWorldEntity *const *a_ppItem)
+void TUnk7F12AA80::PushItem(ANTWorldEntity *const *a_ppItem)
 {
     m_apItems[m_iCount] = *a_ppItem;
     m_iCount++;
 }
 
-void TUnk7F12AA80::Unk7F12AAA4()
+void TUnk7F12AA80::ClearItems()
 {
     for (TINT i = 0; i < m_iCount; i++)
         m_apItems[i] = TNULL;

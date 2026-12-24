@@ -44,7 +44,7 @@ public:
     void Play();
     TINT GetEnded();
     // Tells that the animation a_rName ended.
-    void Unk7F0C5258(const TPString8 &a_rName);
+    void OnAnimationEnded(const TPString8 &a_rName);
 
     AEnemy *m_pOwner;                       // 0x00
     TUnk7F0C4D80Anims *m_apAnims[2][3];     // 0x04: [side][kind]

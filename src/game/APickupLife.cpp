@@ -11,7 +11,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TModel.h"
 
-TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax); // game/Unk7F1AA84C.cpp
+TINT GetRandomInt(TINT a_iMin, TINT a_iMax); // game/Unk7F1AA84C.cpp
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strUnk80196E60 __asm__("lbl_80196E60");
 // The colour the pickup's constructor passes to APickupSphere. It is
@@ -119,7 +119,7 @@ void APickupLife::Tick(TFLOAT a_fDeltaTime)
         TINT iFlag = m_ucUnkB8 & 0x10;
         if (iFlag == 0)
             return;
-        if (Unk7F1AAE10(0, 2) == 0)
+        if (GetRandomInt(0, 2) == 0)
             m_fUnk248 -= a_fDeltaTime * 0.5f;
         else
             m_fUnk248 += a_fDeltaTime * 0.5f;

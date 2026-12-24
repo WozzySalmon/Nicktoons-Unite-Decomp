@@ -38,7 +38,7 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenade");
-        m_pUnk90 = pManager->Unk7F05F25C(sName);
+        m_pUnk90 = pManager->CreateInstance(sName);
     }
     m_pUnk90->SetVisible(1);
     m_pUnk90->SetBlendModeByClass();
@@ -48,7 +48,7 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenadeglow");
-        m_pUnk94 = pManager->Unk7F05F25C(sName);
+        m_pUnk94 = pManager->CreateInstance(sName);
     }
     m_pUnk94->SetVisible(1);
     m_pUnk94->SetBlendModeAlpha();
@@ -68,12 +68,12 @@ static inline TINT GetGruntType(TUnk7F170758 *a_pOwner)
 void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
 {
     AAIJumpTrajectory *pPlanner = &m_oUnk50;
-    pPlanner->Unk7F1ACF14(a_fDeltaTime);
+    pPlanner->Update(a_fDeltaTime);
     TVector4 vPredict;
-    pPlanner->Unk7F1ACF3C(vPredict, 0.0f);
+    pPlanner->GetPosition(vPredict, 0.0f);
 
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
+        TUnk80195AE0::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
                                                  TNULL, 1);
         Unk06();
     } else {
@@ -87,7 +87,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);
             if (!pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass))
-                TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
+                TUnk80195AE0::ms_pSingleton->SpawnEnemy(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
                                                          1, TNULL, 1);
             // The hit point and the surface normal: the original computes
             // both and uses neither.
@@ -114,12 +114,12 @@ void AProjectileCrockerSpawnGrunt::Unk06()
     if (m_pUnk90) {
         AModelInstance *pOld = m_pUnk90.Get();
         m_pUnk90 = TNULL;
-        lbl_801958A0->Unk7F05F410(pOld);
+        lbl_801958A0->DestroyInstance(pOld);
     }
     if (m_pUnk94) {
         AModelInstance *pOld = m_pUnk94.Get();
         m_pUnk94 = TNULL;
-        lbl_801958A0->Unk7F05F410(pOld);
+        lbl_801958A0->DestroyInstance(pOld);
     }
     AProjectile::Unk06();
 }
@@ -132,7 +132,7 @@ void AProjectileCrockerSpawnGrunt::Unk07()
 void AProjectileCrockerSpawnGrunt::LaunchAt(const TVector4 &a_rUnk)
 {
     TVector4 vParams(0.0f, 9.8f, 0.0f, 1.0f);
-    m_oUnk50.Unk7F1ACD90(vParams, m_vUnk10, a_rUnk, m_vUnk10.y - 1.0f);
+    m_oUnk50.Create(vParams, m_vUnk10, a_rUnk, m_vUnk10.y - 1.0f);
 }
 
 // A stand-in for a function the original linker removed: the -1.0f just

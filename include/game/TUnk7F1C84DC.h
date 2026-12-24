@@ -22,7 +22,7 @@ public:
     virtual void Unk10();
 
     // The second entry's callback: closes the screen.
-    static void Unk7F1C86E0(TUnk7F1C84DC **a_ppScreen);
+    static void ResumeCallback(TUnk7F1C84DC **a_ppScreen);
 
     TUnk7F1C84DC *m_pSelf; // 0x120
 };
@@ -42,8 +42,8 @@ public:
     virtual void Unk10();
 
     // The entries' callbacks: set m_iUnk08 to 0 and 1.
-    static void Unk7F1C8AE4(TUnk7F1C86F0 **a_ppScreen);
-    static void Unk7F1C8AF4(TUnk7F1C86F0 **a_ppScreen);
+    static void QuitNoCallback(TUnk7F1C86F0 **a_ppScreen);
+    static void QuitYesCallback(TUnk7F1C86F0 **a_ppScreen);
 
     TUnk7F1C86F0 *m_pSelf;  // 0x120
     TWCHAR m_wszUnk124[0x40]; // 0x124: the title with the player's name
@@ -72,8 +72,8 @@ public:
     virtual void Unk10();
 
     // Closes the menu (the callback form: called with &m_pSelf).
-    static void Unk7F1C90E4(TUnk7F1C8B04 **a_ppScreen);
-    TBOOL Unk7F1C9470(TUnkCommand a_oCommand);
+    static void ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen);
+    TBOOL RejoinDevice(TUnkCommand a_oCommand);
 
     TUnk7F1C8B04 *m_pSelf;        // 0x120: set by TUnk7F1C9628
     TUnkCommand m_oCommand;       // 0x124
@@ -112,7 +112,7 @@ public:
     virtual void Unk10();
 
     // The entry's callback: sets m_iUnk08 to 0.
-    static void Unk7F1C9F70(TUnk7F1C976C **a_ppScreen);
+    static void MessageOkCallback(TUnk7F1C976C **a_ppScreen);
 
     TUnk7F1C976C *m_pSelf;    // 0x120
     TUnk7F218EAC *m_pUnk124;  // 0x124: the picture row

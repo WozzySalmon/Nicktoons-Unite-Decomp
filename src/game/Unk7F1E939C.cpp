@@ -36,12 +36,12 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattack", 0);
-        m_aFists[0] = pManager->Unk7F05F25C(oName);
+        m_aFists[0] = pManager->CreateInstance(oName);
     }
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackadd", 0);
-        m_aFists[1] = pManager->Unk7F05F25C(oName);
+        m_aFists[1] = pManager->CreateInstance(oName);
     }
     for (TINT i = 0; i < 2; i++) {
         m_aFists[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -53,7 +53,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackglow", 0);
-        m_oGlow = pManager->Unk7F05F25C(oName);
+        m_oGlow = pManager->CreateInstance(oName);
     }
     m_oGlow->SetMatrix(TMatrix44::IDENTITY);
     m_oGlow->SetBlendModeAlpha();
@@ -62,7 +62,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackglowadd", 0);
-        m_oGlowAdd = pManager->Unk7F05F25C(oName);
+        m_oGlowAdd = pManager->CreateInstance(oName);
     }
     m_oGlowAdd->SetMatrix(TMatrix44::IDENTITY);
     m_oGlowAdd->SetBlendModeAlpha();
@@ -84,21 +84,21 @@ TUnk7F1E939C::~TUnk7F1E939C()
         AModelInstance *pModel = m_oGlowAdd;
         if (pModel) {
             m_oGlowAdd = (AModelInstance *)TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     {
         AModelInstance *pModel = m_oGlow;
         if (pModel) {
             m_oGlow = (AModelInstance *)TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aFists[i];
         if (pModel) {
             m_aFists[i] = (AModelInstance *)TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }
@@ -233,7 +233,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
 
     TVector4 vVelocity = TVector4::VEC_POSY * TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk40;
     AProjectileVladFastAttackMissile *pMissile =
-        (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x14, vPosition, vVelocity);
+        (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Fire(0x14, vPosition, vVelocity);
     if (pMissile) {
         pMissile->SetUp((TINT)m_pOwner, 0x26F);
         // A reference cast: AsVector3() keeps &vPosition in a saved register.

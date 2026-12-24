@@ -13,14 +13,14 @@ class TUnk80195D40 {
 public:
     // The caller passes the pickup and 2.0f; fn_7F1D947C uses only its this
     // (checked in its own code), but the original's caller has both.
-    void Unk7F1D947C(void *a_pPickup, TFLOAT a_fUnk) __asm__("Unk7F1D947C__12TUnk7F1D9410Pvf");
+    void AddShadow(void *a_pPickup, TFLOAT a_fUnk) __asm__("AddShadow__12TUnk7F1D9410Pvf");
     void Unk7F1DC898() __asm__("__16TUnk7F1DC898Beam");
-    void Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("Unk7F1DC960__16TUnk7F1DC898Beamifff");
+    void Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("Create__16TUnk7F1DC898Beamifff");
     void Unk7F1DCBC0(TINT a_iUnk) __asm__("_._16TUnk7F1DC898Beam");
-    void Unk7F1DDA30() __asm__("Unk7F1DDA30__16TUnk7F1DC898Beam");
-    void Unk7F1DD090(const TVector4 &a_rVector, TFLOAT a_fUnk) __asm__("Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f");
-    void Unk7F1DD880() __asm__("Unk7F1DD880__16TUnk7F1DC898Beam");
-    void Unk7F1DCDE4(TVector4 *a_pTarget, TVector4 *a_pSource) __asm__("Unk7F1DCDE4__16TUnk7F1DC898BeamRC8TVector4T1");
+    void Stop() __asm__("Stop__16TUnk7F1DC898Beam");
+    void Update(const TVector4 &a_rVector, TFLOAT a_fUnk) __asm__("Update__16TUnk7F1DC898BeamRC8TVector4f");
+    void UpdateBillboards() __asm__("UpdateBillboards__16TUnk7F1DC898Beam");
+    void Fire(TVector4 *a_pTarget, TVector4 *a_pSource) __asm__("Fire__16TUnk7F1DC898BeamRC8TVector4T1");
 
     static TUnk80195D40 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F1D9410.ms_pSingleton");
 

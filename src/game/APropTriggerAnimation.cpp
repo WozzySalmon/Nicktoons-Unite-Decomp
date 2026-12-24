@@ -40,11 +40,11 @@ void APropTriggerAnimation::Tick(TFLOAT a_fDeltaTime)
 void APropTriggerAnimation::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F06A0D4(m_strAnimationName, "AnimationName");
-    a_pProperties->Unk7F069E78(m_fSpeed, "Speed");
-    a_pProperties->Unk7F069E98(m_iUnk108, "Loop");
-    a_pProperties->Unk7F069E98(m_iUnk10C, "TriggerOnce");
-    a_pProperties->Unk7F069C10(m_fUnk118, "Delay");
+    a_pProperties->GetValue(m_strAnimationName, "AnimationName");
+    a_pProperties->GetValue(m_fSpeed, "Speed");
+    a_pProperties->GetFlag(m_iUnk108, "Loop");
+    a_pProperties->GetFlag(m_iUnk10C, "TriggerOnce");
+    a_pProperties->GetFloat(m_fUnk118, "Delay");
 }
 
 void APropTriggerAnimation::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

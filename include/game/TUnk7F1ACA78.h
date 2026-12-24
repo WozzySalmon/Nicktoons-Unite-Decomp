@@ -65,7 +65,7 @@ public:
 
     void Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
               TINT a_iNumNames);
-    TBOOL Unk7F1ACB20(const TVector3 *a_pPoint);
+    TBOOL TouchesPoint(const TVector3 *a_pPoint);
     TUnk7F1ACBStack *GetNames();
 
     TUnk7F1ACBStack m_oNames; // 0x18

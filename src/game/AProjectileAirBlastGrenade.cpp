@@ -49,12 +49,12 @@ AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     m_pUnkC4 = TNULL;
     m_fUnkCC = lbl_8019599C->m_pUnk34->m_fUnk50;
 
-    m_oRef40 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_wpnsphere", 0));
+    m_oRef40 = lbl_801958A0->CreateInstance(TString8("jimmy_wpnsphere", 0));
     m_oRef40->SetVisible(0);
     m_oRef40->SetMatrix(TMatrix44::IDENTITY);
     m_oRef40->SetBlendModeAlpha();
 
-    m_oRef44 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_weaponglow", 0));
+    m_oRef44 = lbl_801958A0->CreateInstance(TString8("jimmy_weaponglow", 0));
     m_oRef44->SetVisible(0);
     m_oRef44->SetBlendModeAlpha();
     m_oRef44->m_uiUnk14 |= 0x10;
@@ -65,12 +65,12 @@ AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
     AModelInstance *pGlow = m_oRef44.Get();
     if (pGlow) {
         m_oRef44 = TNULL;
-        lbl_801958A0->Unk7F05F410(pGlow);
+        lbl_801958A0->DestroyInstance(pGlow);
     }
     AModelInstance *pSphere = m_oRef40.Get();
     if (pSphere) {
         m_oRef40 = TNULL;
-        lbl_801958A0->Unk7F05F410(pSphere);
+        lbl_801958A0->DestroyInstance(pSphere);
     }
 }
 
@@ -163,7 +163,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
             TVector4 vHit = vPrev + vDelta * fDistance;
             TVector4 vNormal;
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
-                ANTCharEntity *pChar = static_cast<ANTCharEntity *>(Unk7F069704(pHit));
+                ANTCharEntity *pChar = static_cast<ANTCharEntity *>(GetHitEntity(pHit));
                 if ((pChar->Unk7F0846BC() && pChar->Unk7F0803B8()) || !pChar->Unk7F0846BC()) {
                     pChar->HandleMessage(static_cast<TObject *>(this), m_iUnkC8, &vHit);
                     vNormal = TVector4::VEC_POSY;
@@ -174,7 +174,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 if (oCur == oHits.End())
                     vNormal = TVector4::VEC_NEGY;
                 else
-                    vNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
+                    vNormal = GetHitNormal(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
             }
 
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f || m_iUnkC8 == 100) {
@@ -189,7 +189,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 vBurst.y += lbl_8019599C->m_pUnk34->m_fUnk08;
                 oDirection.SetTranslation(vBurst);
                 m_oEffect.Unk7F1E6E70(oDirection);
-                m_pUnkC0 = (AProjectileAirBlastVortex *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(10, vHit, TVector4::VEC_ZERO);
+                m_pUnkC0 = (AProjectileAirBlastVortex *)TUnk80195C20::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
                 if (m_pUnkC0) {
                     oDirection.Unk7F293218(-lbl_801984CC);
                     oDirection.SetTranslation(vHit);

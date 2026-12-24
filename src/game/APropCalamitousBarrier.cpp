@@ -37,7 +37,7 @@ APropCalamitousBarrier::~APropCalamitousBarrier()
         if (m_aModels19C[i]) {
             AModelInstance *pModel = m_aModels19C[i].Get();
             m_aModels19C[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }
@@ -53,25 +53,25 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
         m_pAnimD0->GetModelRef()->Unk7F05CEC8(0, 0);
 
     m_fUnk178 = 1.0f;
-    a_pProperties->Unk7F069C10(m_fUnk178, "FadeCycleTime");
+    a_pProperties->GetFloat(m_fUnk178, "FadeCycleTime");
     m_fUnk180 = 0.5f;
-    a_pProperties->Unk7F069C10(m_fUnk180, "AlphaRangeMin");
+    a_pProperties->GetFloat(m_fUnk180, "AlphaRangeMin");
     m_fUnk184 = 1.0f;
-    a_pProperties->Unk7F069C10(m_fUnk184, "AlphaRangeMax");
+    a_pProperties->GetFloat(m_fUnk184, "AlphaRangeMax");
 
     TFLOAT fU = 0.0f;
     TFLOAT fV = 0.0f;
-    a_pProperties->Unk7F069C10(fU, "UVScroll1_U");
-    a_pProperties->Unk7F069C10(fV, "UVScroll1_V");
+    a_pProperties->GetFloat(fU, "UVScroll1_U");
+    a_pProperties->GetFloat(fV, "UVScroll1_V");
     m_oUnk188.Set(fU, fV);
 
     TPString8 oName;
     TString8 oFormat((T2Allocator *)TNULL);
     for (TINT i = 0; i < 3; i++) {
         oFormat.Format("Model%d", i + 2);
-        if (a_pProperties->Unk7F069F8C(oName, oFormat) && oName.GetString8().Length() > 0 &&
+        if (a_pProperties->GetString(oName, oFormat) && oName.GetString8().Length() > 0 &&
             m_aModels19C[i] == TNULL) {
-            m_aModels19C[i] = lbl_801958A0->Unk7F05F25C(oName.GetString8());
+            m_aModels19C[i] = lbl_801958A0->CreateInstance(oName.GetString8());
             m_aModels19C[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aModels19C[i]->SetBlendModeAlpha();
             m_aModels19C[i]->SetVisible(1);
@@ -82,9 +82,9 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
         fU = 0.0f;
         fV = 0.0f;
         oFormat.Format("UVScroll%d_U", i + 2);
-        a_pProperties->Unk7F069C10(fU, oFormat);
+        a_pProperties->GetFloat(fU, oFormat);
         oFormat.Format("UVScroll%d_V", i + 2);
-        a_pProperties->Unk7F069C10(fV, oFormat);
+        a_pProperties->GetFloat(fV, oFormat);
         m_aUnk1A8[i].Set(fU, fV);
     }
 }

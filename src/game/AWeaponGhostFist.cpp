@@ -117,7 +117,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     }
     HitEntitiesInFront(a_rVec, fVec, iAnim, fAngle);
 
-    m_pHit = (AProjectileGhostFist *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
+    m_pHit = (AProjectileGhostFist *)TUnk80195C20::ms_pSingleton->Fire(
         0xD, m_vec40, a_rVec * (fDamage + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk13C));
     if (m_pHit != 0) {
         m_pHit->SetUp(m_pEntity, m_iUnk50, m_iUnk34);

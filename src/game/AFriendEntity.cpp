@@ -49,7 +49,7 @@ void AFriendEntity::Tick(TFLOAT a_fDeltaTime)
     if (m_pHudElement != TNULL)
         m_pHudElement->Update(a_fDeltaTime);
     if (m_pHelper != TNULL)
-        m_pHelper->Unk7F087464(a_fDeltaTime);
+        m_pHelper->Update(a_fDeltaTime);
 }
 
 void AFriendEntity::SetHudElement(TUnk7F01D9B8 *a_pHudElement)
@@ -78,7 +78,7 @@ void AFriendEntity::OnDeath()
 void AFriendEntity::Unk7F076760(TINT a_iUnk, TINT a_iRange)
 {
     if (m_pHelper != TNULL)
-        m_pHelper->Unk7F0874B4(a_iUnk, a_iRange);
+        m_pHelper->SayMaybe(a_iUnk, a_iRange);
 }
 
 void AFriendEntity::Unk7F07678C(TINT a_iUnk)
@@ -90,5 +90,5 @@ void AFriendEntity::Unk7F07678C(TINT a_iUnk)
 void AFriendEntity::Unk7F0767A0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2)
 {
     if (m_pHelper != TNULL)
-        m_pHelper->Unk7F087758(a_iUnk, a_f1, a_f2);
+        m_pHelper->SetIdleSound(a_iUnk, a_f1, a_f2);
 }

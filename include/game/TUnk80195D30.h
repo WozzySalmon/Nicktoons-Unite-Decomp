@@ -11,9 +11,9 @@ class TUnk80195D30 {
 public:
     TUnk80195D30();
     ~TUnk80195D30();
-    void Unk7F1D8C40(TFLOAT a_fDeltaTime);
+    void UpdateManagers(TFLOAT a_fDeltaTime);
     // Called every frame the managers draw (it doesn't use the object).
-    void Unk7F1D8CD0();
+    void UpdateManagerBillboards();
 
     static TUnk80195D30 *ms_pSingleton __asm__("lbl_80195D30");
 };

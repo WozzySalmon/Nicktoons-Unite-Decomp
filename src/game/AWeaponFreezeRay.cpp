@@ -29,13 +29,13 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_pUnk18 = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
     m_pUnk18->GetModelRef()->Unk7F05D0AC();
     m_iUnk1C = m_pUnk18->GetModelRef()->GetBone(TString8("nozzle", 0));
-    m_oUnk10 = lbl_801958A0->Unk7F05F25C(TString8("fx_snowflake", 0));
+    m_oUnk10 = lbl_801958A0->CreateInstance(TString8("fx_snowflake", 0));
     m_oUnk10->SetMatrix(TMatrix44::IDENTITY);
     m_oUnk10->SetVisible(0);
     m_oUnk10->SetBlendModeAlpha();
     m_oUnk10->m_uiUnk14 = (TUINT8)(m_oUnk10->m_uiUnk14 | 0x10);
     SetModelUnk20(m_oUnk10, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88);
-    m_oUnk14 = lbl_801958A0->Unk7F05F25C(TString8("fx_glowwhite", 0));
+    m_oUnk14 = lbl_801958A0->CreateInstance(TString8("fx_glowwhite", 0));
     m_oUnk14->SetMatrix(TMatrix44::IDENTITY);
     m_oUnk14->SetVisible(0);
     m_oUnk14->SetBlendModeAlpha();
@@ -52,12 +52,12 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
     if (m_oUnk14) {
         AModelInstance *pModel14 = m_oUnk14.Get();
         m_oUnk14 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel14);
+        lbl_801958A0->DestroyInstance(pModel14);
     }
     if (m_oUnk10) {
         AModelInstance *pModel10 = m_oUnk10.Get();
         m_oUnk10 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel10);
+        lbl_801958A0->DestroyInstance(pModel10);
     }
     DestroyModel(m_pUnk18);
     m_pUnk18 = TNULL;
@@ -141,7 +141,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         TVector4 vExtra = vDirection * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk7C;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 1.0f;
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x11, vPosition, vFireDirection);
+        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
         if (pProjectile) {
             // Type 0x11 is the charged freeze-ray projectile.
             ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<TUnk7F183518 *>(m_pEntity));
@@ -151,7 +151,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     else {
         TVector4 vDirection = a_rVec * (fDamage * 0.5f + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78);
         vDirection.w = 1.0f;
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vPosition, vDirection);
+        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)
             // Type 0x10 is the freeze-ray projectile.
             ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<TUnk7F1820F8Obj *>(m_pEntity), 0);

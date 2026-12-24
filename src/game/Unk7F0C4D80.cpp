@@ -153,7 +153,7 @@ TINT TUnk7F0C4D80::GetEnded()
     return m_iUnk2C;
 }
 
-void TUnk7F0C4D80::Unk7F0C5258(const TPString8 &a_rName)
+void TUnk7F0C4D80::OnAnimationEnded(const TPString8 &a_rName)
 {
     if (m_iUnk28 == 0)
         return;

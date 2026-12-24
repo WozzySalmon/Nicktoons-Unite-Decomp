@@ -38,7 +38,7 @@ struct TUnkWorldMeshData {
     const TCHAR *m_szMaterial; // 0x28
 };
 
-void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
 {
     TINT iMesh = 0;
     AWorldShader *pShader = AWorldShader::ms_pSingleton;

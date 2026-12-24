@@ -33,8 +33,8 @@ AShieldBob::AShieldBob(void *a_pUnk)
     m_pUnk18C = TNULL;
     for (TINT i = 0; i < 3; i++)
         m_apUnk150[i] = new TUnk7F1F1AF4();
-    m_aModel[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbshieldadd"));
-    m_aModel[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbshieldadd2"));
+    m_aModel[0] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd"));
+    m_aModel[1] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd2"));
     for (TINT i = 0; i < 2; i++) {
         m_aModel[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aModel[i]->SetVisible(0);
@@ -57,7 +57,7 @@ AShieldBob::~AShieldBob()
         if (m_aModel[i]) {
             AModelInstance *pModel = m_aModel[i].Get();
             m_aModel[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }

@@ -28,8 +28,8 @@ extern TPString8 lbl_8019700C __asm__("lbl_8019700C");
 extern TPString8 lbl_80197094 __asm__("lbl_80197094");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
-TINT Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
-TINT Unk7F077714(TINT a_iUnk) __asm__("fn_7F077714");
+TINT IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
+TINT IsPropAttack(TINT a_iUnk) __asm__("fn_7F077714");
 
 // Its static initialiser is named after this, the file's first global.
 template <> TUnk7F1FBFBC *TSingleton<TUnk7F1FBFBC>::ms_pSingleton = TNULL;
@@ -64,7 +64,7 @@ AIceCube::AIceCube()
     SetMatrix(TMatrix44::IDENTITY);
     SetVisible(0);
 
-    m_pUnk238 = lbl_801958A0->Unk7F05F25C(TString8("fx_waterpool"));
+    m_pUnk238 = lbl_801958A0->CreateInstance(TString8("fx_waterpool"));
     m_pUnk238->SetVisible(0);
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->SetBlendModeAlpha();
@@ -76,7 +76,7 @@ AIceCube::~AIceCube()
     if (m_pUnk238) {
         AModelInstance *pModel = m_pUnk238;
         m_pUnk238 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -288,7 +288,7 @@ void AIceCube::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             Shatter();
             return;
         }
-        if (Unk7F0776EC(a_iUnk) || Unk7F077714(a_iUnk))
+        if (IsPlayerAttack(a_iUnk) || IsPropAttack(a_iUnk))
             Explode();
     }
 }
@@ -301,11 +301,11 @@ void AIceCube::SpawnShards()
     TVector4 oScale = oBaseScale;
 
     for (TINT i = 0; i < 10; i++) {
-        oVelocity = Unk7F1AAA8C(2, GetHalfSize()->x + 7.0f, GetHalfSize()->y + 10.0f, 4);
+        oVelocity = GetRandomThrowVelocity(2, GetHalfSize()->x + 7.0f, GetHalfSize()->y + 10.0f, 4);
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
         oScale.Multiply(fScale);
 
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, oPosition, oVelocity);
+        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(7, oPosition, oVelocity);
         if (pProjectile) {
             TVector4 oProjectileScale = oScale;
             TVector4 oZero = TVector4::VEC_ZERO;

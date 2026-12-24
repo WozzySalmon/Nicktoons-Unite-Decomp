@@ -81,7 +81,7 @@ TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 // Functions of still-undecompiled units; their names are their addresses.
 extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
 
-TBOOL Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
+TBOOL IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))
@@ -133,7 +133,7 @@ void AGhost::ResetGhost()
         oModel->Unk7F05D870();
     }
     GHOST_CHAR->Unk7F07F678(1);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(GHOST_CHAR, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->Unk19(1.0f);
 }
 
@@ -146,7 +146,7 @@ void *AGhost::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -159,7 +159,7 @@ void AGhost::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void AGhost::Reset(TINT a_iUnk)
@@ -258,7 +258,7 @@ void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
                 return;
             }
         }
-        if (Unk7F0777D0(a_iState) == 1)
+        if (IsPickupMessage(a_iState) == 1)
             AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
@@ -699,7 +699,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             vDirection = vToTarget;
             GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
         }
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB154(vDirection * 4.0f, 0.85f, -15.0f);
+        GHOST_CHAR->m_oComponents.m_pMotor->Push(vDirection * 4.0f, 0.85f, -15.0f);
         GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(0);
     } else if (pFrame->m_strName == s_strAGhostImpactEnd.m_oString) {
     } else if (pFrame->m_strName == s_strAGhostChargeStart.m_oString) {

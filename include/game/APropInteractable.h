@@ -109,38 +109,38 @@ public:
     virtual void Unk96(); // slot 96
     virtual TINT Unk97(); // slot 97, inline
 
-    void Unk7F163144();
-    void Unk7F164210(TFLOAT a_fDeltaTime) __asm__("fn_7F164210");
-    void Unk7F164960(TFLOAT a_fDeltaTime) __asm__("fn_7F164960");
-    TBOOL Unk7F1657C0(TObject *a_pObject);
-    TBOOL Unk7F167960(TObject *a_pObject, TClassVector *a_pList);
+    void RespawnProp();
+    void UpdatePhysics(TFLOAT a_fDeltaTime) __asm__("fn_7F164210");
+    void UpdateRandomAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F164960");
+    TBOOL IsHitBy(TObject *a_pObject);
+    TBOOL IsInClassList(TObject *a_pObject, TClassVector *a_pList);
     // Throws m_iUnk244 pickups of kind m_iUnk246 towards the player a_pUnk
     // stands for.
-    void Unk7F165860(TINT a_iUnk);
+    void ThrowPickups(TINT a_iUnk);
     // Plays the named animation (when the name isn't empty) and keeps its
     // length; a prop at rest goes to state 8.
-    void Unk7F165A68(TPString8 a_strName);
-    void Unk7F165B34();
-    void Unk7F165B70();
-    void Unk7F165CB4();
-    TINT Unk7F1666A0();
+    void PlayStateNamedAnimation(TPString8 a_strName);
+    void TriggerOnUse();
+    void TriggerOnBreak();
+    void TriggerPropTargets();
+    TINT IsBusy();
     void Unk7F1669A0();
     // The index of a size name ("Small", "Medium", "Large"; 0 if none).
-    TINT Unk7F166A9C(const TCHAR *a_szName);
-    void Unk7F166B04();
-    void Unk7F166C10();
-    void Unk7F166D54();
-    void Unk7F1670AC() __asm__("fn_7F1670AC");
+    TINT GetSizeByName(const TCHAR *a_szName);
+    void Break();
+    void FinishBreaking();
+    void StartBreakEffects();
+    void ThrowDebris() __asm__("fn_7F1670AC");
     // Sets m_iUnk348 to the index of a material name ("default", "barrel",
     // "wood", ...).
-    void Unk7F167048(const TCHAR *a_szName);
-    TFLOAT Unk7F167690();
+    void SetMaterialByName(const TCHAR *a_szName);
+    TFLOAT PlayBreakAnimation();
     // TTRUE when nothing collides at the prop's position.
-    TBOOL Unk7F16770C();
+    TBOOL HasRoomToGrow();
     // The snap-to prop (APropSnapTo) in reach of the entity at 0x184, if any.
-    ANTWorldEntity *Unk7F167B6C() __asm__("fn_7F167B6C");
+    ANTWorldEntity *FindSnapTo() __asm__("fn_7F167B6C");
     // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
-    TBOOL Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent);
+    TBOOL IsInsideBoxAt(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent);
     TVector4 m_vUnk170; // 0x170
     TFLOAT m_fUnk180; // 0x180, "ObjectWeight"
     ANTWorldEntity *m_pUnk184; // 0x184
@@ -214,7 +214,7 @@ public:
     TUnk7F022F6C *m_pAnimation33C; // 0x33C
     TINT m_iUnk340; // 0x340, "AnimationOnTouch"
     TINT m_iUnk344; // 0x344, "AnimationOnTrigger"
-    TINT m_iUnk348; // 0x348: the material (Unk7F167048); picks the explosion effect
+    TINT m_iUnk348; // 0x348: the material (SetMaterialByName); picks the explosion effect
     TINT m_aiBones34C[4]; // 0x34C..0x35B: the explosion bone indices (-1: the prop's position)
     TINT m_iUnk35C; // 0x35C: the number of explosions
     TINT m_iUnk360; // 0x360

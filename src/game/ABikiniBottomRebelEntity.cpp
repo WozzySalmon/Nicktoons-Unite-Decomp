@@ -55,7 +55,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     SetHalfSize(oUnk);
 
     SetVisible(1);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_fUnk15C = 2.0f;
     m_fUnk158 = 0.8f;
@@ -77,7 +77,7 @@ void *ABikiniBottomRebelEntity::CreateBehaviour()
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -90,7 +90,7 @@ void ABikiniBottomRebelEntity::CreateSchedule()
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 // fn_7F121A50
@@ -99,9 +99,9 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
     AEntityParams *pProps = a_pUnk;
     ANTWorldEntity::ProcessParams(a_pUnk);
 
-    pProps->Unk7F069F8C(m_strUnk2F4, "TargetPath");
+    pProps->GetString(m_strUnk2F4, "TargetPath");
 
-    TUnk7F0699C0 *pFound = pProps->Unk7F0699C0("Targets");
+    TUnk7F0699C0 *pFound = pProps->FindParam("Targets");
     if (pFound != TNULL && pFound->m_iUnk08 == 7) {
         const char **p = pFound->m_pUnk10;
         for (TINT i = 0; i < pFound->m_iUnk0C; i++) {
@@ -111,9 +111,9 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
     }
 
     const char *pValue;
-    pProps->Unk7F069ED8(pValue, "BumpLineJustFound");
+    pProps->GetString(pValue, "BumpLineJustFound");
     m_iUnk404 = TUnk80195F28::ms_pSingleton->Unk7F245634(pValue);
-    pProps->Unk7F069ED8(pValue, "BumpLineMoveOn");
+    pProps->GetString(pValue, "BumpLineMoveOn");
     m_iUnk408 = TUnk80195F28::ms_pSingleton->Unk7F245634(pValue);
 }
 

@@ -31,7 +31,7 @@ APropPortal::APropPortal()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 strModel("fx_portal_02");
-        m_refUnk18C = pManager->Unk7F05F25C(strModel);
+        m_refUnk18C = pManager->CreateInstance(strModel);
     }
     m_refUnk18C->SetMatrix(TMatrix44::IDENTITY);
     m_refUnk18C->SetBlendModeAlpha();
@@ -46,7 +46,7 @@ APropPortal::~APropPortal()
     if (m_refUnk18C) {
         AModelInstance *pModel = m_refUnk18C.Get();
         m_refUnk18C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -59,7 +59,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
     UpdateRadius();
 
     TFLOAT fScale = 1.0f;
-    a_pProperties->Unk7F069C10(fScale, "Scale");
+    a_pProperties->GetFloat(fScale, "Scale");
     if (fScale != 1.0f) {
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -70,7 +70,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
     }
 
     TPString8 strType;
-    if (a_pProperties->Unk7F069F8C(strType, "Type")) {
+    if (a_pProperties->GetString(strType, "Type")) {
         if (TStringManager::String8CompareNoCase("ghost", *(const TString8 *)strType) == 0) {
             m_iUnk174 = 1;
             {

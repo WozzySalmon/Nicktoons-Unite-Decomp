@@ -9,7 +9,7 @@
 #include "game/TUnk80195D48.h"
 
 // A free helper in game/ANTCharEntity.cpp: true for ids in [0x3b, 0x64].
-TBOOL Unk7F077700(TINT a_iType) __asm__("fn_7F077700");
+TBOOL IsEnemyAttack(TINT a_iType) __asm__("fn_7F077700");
 
 TDEFINE_CLASS(AGorillaBehaviour, AAIBehaviour, 0x10000, 16);
 
@@ -25,9 +25,9 @@ void AGorillaBehaviour::SelectSchedule()
 
 void AGorillaBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    if (Unk7F077700(a_iId) && a_iId != 0x37 && a_iId != 0x36) {
+    if (IsEnemyAttack(a_iId) && a_iId != 0x37 && a_iId != 0x36) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGorillaSchedule>()->StartSchedule(0x88);
-        TUnk80195D48::ms_pSingleton->Unk7F1D9870(m_pUnk0C);
+        TUnk80195D48::ms_pSingleton->StartStunRing(m_pUnk0C);
     }
 }
 

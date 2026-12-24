@@ -72,7 +72,7 @@ void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
     if (m_pUnk404 != TNULL)
         m_pUnk404->Update(a_fDeltaTime);
     if (m_pUnk408 != TNULL)
-        m_pUnk408->Unk7F087464(a_fDeltaTime);
+        m_pUnk408->Update(a_fDeltaTime);
 
     if (m_fUnk400 > 0.0f)
         m_fUnk400 -= a_fDeltaTime;
@@ -129,7 +129,7 @@ void AEnemyBoss::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 void AEnemyBoss::Unk7F0C3BC8(TINT a_iUnk, TINT a_iRange)
 {
     if (m_pUnk408 != TNULL)
-        m_pUnk408->Unk7F0874B4(a_iUnk, a_iRange);
+        m_pUnk408->SayMaybe(a_iUnk, a_iRange);
 }
 
 void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)
@@ -141,7 +141,7 @@ void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)
 void AEnemyBoss::Unk7F0C3C08(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     if (m_pUnk408 != TNULL)
-        m_pUnk408->Unk7F087758(a_iUnk, a_fUnk1, a_fUnk2);
+        m_pUnk408->SetIdleSound(a_iUnk, a_fUnk1, a_fUnk2);
 }
 
 // The rest are the original's inline virtual functions: GCC writes them

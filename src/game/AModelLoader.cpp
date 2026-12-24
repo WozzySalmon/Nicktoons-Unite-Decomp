@@ -79,12 +79,12 @@ void AModelLoader::DeinitialiseClass()
 
 void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser)
 {
-    AModelLoader::ms_pSingleton->Unk7F060420((TFile *)a_pFile, (TModel *)a_pModel, a_pUser);
+    AModelLoader::ms_pSingleton->LoadFromFile((TFile *)a_pFile, (TModel *)a_pModel, a_pUser);
 }
 
 TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel)
 {
-    return AModelLoader::ms_pSingleton->Unk7F0605D0((TTRB *)a_pTRB, (TModel *)a_pModel);
+    return AModelLoader::ms_pSingleton->LoadFromTRB((TTRB *)a_pTRB, (TModel *)a_pModel);
 }
 
 AModelLoader::AModelLoader()

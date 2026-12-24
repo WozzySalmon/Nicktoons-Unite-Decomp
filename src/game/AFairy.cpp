@@ -51,7 +51,7 @@ AFairy::~AFairy()
     if (m_pUnk178) {
         AModelInstance *pModel = m_pUnk178;
         m_pUnk178 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk188) {
@@ -67,7 +67,7 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
     m_iUnk17C = m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine"));
 
     if (!m_pUnk178) {
-        m_pUnk178 = lbl_801958A0->Unk7F05F25C(TString8("fx_fairyglow"));
+        m_pUnk178 = lbl_801958A0->CreateInstance(TString8("fx_fairyglow"));
         m_pUnk178->SetVisible(0);
         m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk178->SetBlendModeByClass();

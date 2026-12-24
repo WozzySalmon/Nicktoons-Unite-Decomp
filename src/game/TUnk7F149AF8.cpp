@@ -23,7 +23,7 @@ TUnk7F149AF8::TUnk7F149AF8()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("DamageBoost", TNULL);
-        m_oUnk8 = pManager->Unk7F05F25C(oName);
+        m_oUnk8 = pManager->CreateInstance(oName);
     }
     m_oUnk8->SetUnk20(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
     m_oUnk8->SetVisible(1);
@@ -39,13 +39,13 @@ TUnk7F149AF8::~TUnk7F149AF8()
         if (m_aUnk0[i]) {
             AModelInstance *pModel = m_aUnk0[i].Get();
             m_aUnk0[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     if (m_oUnk8) {
         AModelInstance *pModel = m_oUnk8.Get();
         m_oUnk8 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -53,11 +53,11 @@ void TUnk7F149AF8::Create(const TString8 &a_rName1, const TString8 &a_rName2, TF
 {
     m_fUnk68 = a_fUnk1;
     m_fUnk6C = a_fUnk2;
-    m_aUnk0[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
+    m_aUnk0[0] = lbl_801958A0->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
         m_aUnk0[1] = (AModelInstance *)TNULL;
     else
-        m_aUnk0[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
+        m_aUnk0[1] = lbl_801958A0->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk0[i])) {

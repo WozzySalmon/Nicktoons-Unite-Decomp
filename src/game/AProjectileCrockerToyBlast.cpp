@@ -36,7 +36,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadewave", TNULL);
-        m_pUnkA0 = pManager->Unk7F05F25C(oName);
+        m_pUnkA0 = pManager->CreateInstance(oName);
     }
     m_pUnkA0->SetVisible(0);
     m_pUnkA0->SetBlendModeAlpha();
@@ -49,7 +49,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenade", TNULL);
-        m_pUnk90 = pManager->Unk7F05F25C(oName);
+        m_pUnk90 = pManager->CreateInstance(oName);
     }
     m_pUnk90->SetVisible(1);
     m_pUnk90->SetBlendModeByClass();
@@ -59,7 +59,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeglow", TNULL);
-        m_pUnk94 = pManager->Unk7F05F25C(oName);
+        m_pUnk94 = pManager->CreateInstance(oName);
     }
     m_pUnk94->SetVisible(1);
     m_pUnk94->SetBlendModeByClass();
@@ -70,7 +70,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosion", TNULL);
-        m_pUnk98 = pManager->Unk7F05F25C(oName);
+        m_pUnk98 = pManager->CreateInstance(oName);
     }
     m_pUnk98->SetVisible(0);
     m_pUnk98->SetBlendModeAlpha();
@@ -79,7 +79,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosionglow", TNULL);
-        m_pUnk9C = pManager->Unk7F05F25C(oName);
+        m_pUnk9C = pManager->CreateInstance(oName);
     }
     m_pUnk9C->SetVisible(0);
     m_pUnk9C->SetBlendModeAlpha();
@@ -96,9 +96,9 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1: {
-        m_oUnk50.Unk7F1ACF14(a_fDeltaTime);
+        m_oUnk50.Update(a_fDeltaTime);
         TVector4 oTarget;
-        m_oUnk50.Unk7F1ACF3C(oTarget, 0.0f);
+        m_oUnk50.GetPosition(oTarget, 0.0f);
         TVector4 oDirection = oTarget - m_vUnk10;
         oDirection.Normalise();
         TFLOAT fDistance = TVector4::Distance(oTarget, m_vUnk10);
@@ -166,27 +166,27 @@ void AProjectileCrockerToyBlast::Unk06()
     if (m_pUnkA0) {
         AModelInstance *pModel = m_pUnkA0.Get();
         m_pUnkA0 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk90) {
         AModelInstance *pModel = m_pUnk90.Get();
         m_pUnk90 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk94) {
         AModelInstance *pModel = m_pUnk94.Get();
         m_pUnk94 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk98) {
         AModelInstance *pModel = m_pUnk98.Get();
         m_pUnk98 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk9C) {
         AModelInstance *pModel = m_pUnk9C.Get();
         m_pUnk9C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     m_iUnk40 = 0;
     AProjectile::Unk06();
@@ -200,7 +200,7 @@ void AProjectileCrockerToyBlast::Unk07()
 void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 {
     TVector4 oDirection(0.0f, 9.8f, 0.0f, 1.0f);
-    m_oUnk50.Unk7F1ACD90(oDirection, m_vUnk10, a_rTarget,
+    m_oUnk50.Create(oDirection, m_vUnk10, a_rTarget,
                                             m_vUnk10.y - 2.0f);
 }
 

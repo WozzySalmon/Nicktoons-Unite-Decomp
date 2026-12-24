@@ -76,8 +76,8 @@ void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
 
     CreateAnimations();
 
-    a_pProperties->Unk7F069CC4(m_iUnk27C, "LiftPattern");
-    a_pProperties->Unk7F069F8C(m_strUnk280, "Stopper");
+    a_pProperties->GetIntAsBool(m_iUnk27C, "LiftPattern");
+    a_pProperties->GetString(m_strUnk280, "Stopper");
 }
 
 void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)

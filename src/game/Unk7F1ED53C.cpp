@@ -17,12 +17,12 @@ extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 TUnk7F1ED53C::TUnk7F1ED53C(const TString8 &a_rName, TFLOAT a_fUnk)
     : m_fUnk4(0.0f), m_iUnk8(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
 {
-    m_refModel0 = lbl_801958A0->Unk7F05F25C(a_rName);
+    m_refModel0 = lbl_801958A0->CreateInstance(a_rName);
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
     m_refModel0->SetVisible(0);
     m_refModel0->SetBlendModeAlpha();
     m_refModel0->m_vUnk20 = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
-    m_refModel10 = lbl_801958A0->Unk7F05F25C(TString8("fx_shieldflash", 0));
+    m_refModel10 = lbl_801958A0->CreateInstance(TString8("fx_shieldflash", 0));
     m_refModel10->SetMatrix(TMatrix44::IDENTITY);
     m_refModel10->SetVisible(0);
     m_refModel10->SetBlendModeAlpha();
@@ -33,12 +33,12 @@ TUnk7F1ED53C::~TUnk7F1ED53C()
     AModelInstance *pModel10 = m_refModel10.Get();
     if (pModel10) {
         m_refModel10 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel10);
+        lbl_801958A0->DestroyInstance(pModel10);
     }
     AModelInstance *pModel0 = m_refModel0.Get();
     if (pModel0) {
         m_refModel0 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel0);
+        lbl_801958A0->DestroyInstance(pModel0);
     }
 }
 

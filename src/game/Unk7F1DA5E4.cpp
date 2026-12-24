@@ -82,7 +82,7 @@ TUnk7F1DA5E4::TUnk7F1DA5E4()
     m_oUnk60.Unk7F1E4F90(-20.0f, 0.0f);
 }
 
-void TUnk7F1DA5E4::Unk7F1DA6C0(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
+void TUnk7F1DA5E4::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
 {
     m_apUnk04[1] = a_pUnk2;
     m_apUnk04[2] = a_pUnk3;
@@ -105,7 +105,7 @@ void TUnk7F1DA5E4::Unk7F1DA6C0(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUn
     m_oUnk60.Unk7F1E5038();
 }
 
-void TUnk7F1DA5E4::Unk7F1DA7D0()
+void TUnk7F1DA5E4::Restart()
 {
     m_fTimer = 0.175f;
     m_fUnk18 = 2.3f;
@@ -113,7 +113,7 @@ void TUnk7F1DA5E4::Unk7F1DA7D0()
     m_oUnk60.Unk7F1E5038();
 }
 
-TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
+TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fTimer <= 0.0f)
         return 0;
@@ -159,7 +159,7 @@ TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
     return 1;
 }
 
-void TUnk7F1DA5E4::Unk7F1DAA84()
+void TUnk7F1DA5E4::FollowEntity()
 {
     if (m_fTimer > 0.0f) {
         TVector4 vColour;

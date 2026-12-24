@@ -123,7 +123,7 @@ TUnk7F1D08E0::~TUnk7F1D08E0()
     }
 }
 
-void TUnk7F1D08E0::Unk7F1D0D3C(T2GUIElement *a_pParent, TBOOL a_bUnk)
+void TUnk7F1D08E0::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
 {
     TINT iColourA = m_iUnk5C;
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
@@ -246,10 +246,10 @@ void TUnk7F1D08E0::Unk7F1D0D3C(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_oStack.Push((T2GUIElement *const *)&m_pUnk98);
 
     Unk5();
-    Unk7F1D1D40(m_iUnkC4);
-    Unk7F1D1C88(0.0f);
+    ScrollTo(m_iUnkC4);
+    SetPanelAlpha(0.0f);
     SetTitle(GetTitle());
-    SetHint(Unk7F1D2688());
+    SetHint(GetCharacterTitle());
     SetCaption(m_strUnkA4.GetString(0));
 }
 
@@ -286,20 +286,20 @@ void TUnk7F1D08E0::SetCaption(const TWCHAR *a_wszText)
     pText2->m_iUnk5C = 1;
 }
 
-TINT TUnk7F1D08E0::Unk7F1D16D0()
+TINT TUnk7F1D08E0::GetTokenCount()
 {
-    if (Unk7F1D2654() != 4)
-        return TUnk80195D1C::ms_pSingleton->GetTokens(Unk7F1D2654());
+    if (GetCharacter() != 4)
+        return TUnk80195D1C::ms_pSingleton->GetTokens(GetCharacter());
     return 0;
 }
 
-void TUnk7F1D08E0::Unk7F1D1720()
+void TUnk7F1D08E0::StartPanelFadeOut()
 {
     if (m_iUnkB8 == 5) {
         m_iUnkB8 = 3;
         m_fUnkBC = 0.0f;
-        m_fUnkC0 = Unk7F1D2754();
-        Unk7F1D1C88(1.0f);
+        m_fUnkC0 = GetWantedAlpha();
+        SetPanelAlpha(1.0f);
     }
 }
 
@@ -317,7 +317,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fPulseBase = 0.9f;
     if (m_iUnk9C == 1) {
-        TINT iLevel = Unk7F1D16D0();
+        TINT iLevel = GetTokenCount();
         m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), iLevel);
         SetCaption(m_strUnkA4.GetString(0));
         if (iLevel <= 0) {
@@ -326,14 +326,14 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
             m_pUnkA0->m_iUnk3C = MakeColour(0xFF, 0xFF, 0, (TINT)(m_fUnkC0 * 255.0f));
         }
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-        Unk7F1D260C(-1, pPlayers->GetColour(Unk7F1D2654()));
+        SetPanelColours(-1, pPlayers->GetColour(GetCharacter()));
         for (TINT i = 0; i < 2; i++)
             m_apUnk90[i]->Show();
     } else {
         SetCaption(TNULL);
         SetHint(TS16_LITERAL("\000-\000"));
         m_pUnkA0->m_iUnk3C = 0xE53333FF;
-        Unk7F1D260C(g_uiUnk801974B8, g_uiUnk801974BC);
+        SetPanelColours(g_uiUnk801974B8, g_uiUnk801974BC);
         for (TINT i = 0; i < 2; i++)
             m_apUnk90[i]->m_uiFlags &= ~1;
     }
@@ -347,7 +347,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         ((T2GUIElement *)m_ppItems[i])->m_iUnk3C = oColour.m_uiValue;
     const TFLOAT fZero = 0.0f;
     if (m_iUnkC4 >= 0 && m_iUnkC4 < m_iCount)
-        Unk7F1D20F0(m_iUnkC4);
+        SelectItem(m_iUnkC4);
 
     switch (m_iUnkB8) {
     case 0:
@@ -364,16 +364,16 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         break;
     case 2:
         m_fUnkC0 += a_fDeltaTime * 4.0f;
-        if (m_fUnkC0 > Unk7F1D2754()) {
-            m_fUnkC0 = Unk7F1D2754();
+        if (m_fUnkC0 > GetWantedAlpha()) {
+            m_fUnkC0 = GetWantedAlpha();
             m_iUnkB8 = 5;
             m_fUnkBC = fZero;
         }
-        Unk7F1D1C88(m_fUnkC0);
+        SetPanelAlpha(m_fUnkC0);
         break;
     case 5:
-        m_fUnkC0 = Unk7F1D2754();
-        Unk7F1D1C88(m_fUnkC0);
+        m_fUnkC0 = GetWantedAlpha();
+        SetPanelAlpha(m_fUnkC0);
         break;
     case 3:
         m_fUnkC0 -= a_fDeltaTime * 4.0f;
@@ -382,14 +382,14 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
             m_iUnkB8 = 1;
             m_fUnkBC = g_fUnk801974C0;
         }
-        Unk7F1D1C88(m_fUnkC0);
+        SetPanelAlpha(m_fUnkC0);
         break;
     case 1:
         m_fUnkBC -= a_fDeltaTime * 8.0f;
         if (m_fUnkBC < fZero) {
             m_fUnkBC = fZero;
             m_iUnkB8 = 4;
-            m_fUnkC0 = Unk7F1D2754();
+            m_fUnkC0 = GetWantedAlpha();
         }
         {
             TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - fPulseBase) * m_fWidth * 0.75f;
@@ -403,7 +403,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         ((T2GUIElement *)m_ppItems[i])->Tick(a_fDeltaTime);
 }
 
-void TUnk7F1D08E0::Unk7F1D1C88(TFLOAT a_fAlpha)
+void TUnk7F1D08E0::SetPanelAlpha(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < m_oStack.GetCount(); i++) {
         TUINT32 uiColour = (*m_oStack.At(i))->m_iUnk3C;
@@ -415,12 +415,12 @@ void TUnk7F1D08E0::Unk7F1D1C88(TFLOAT a_fAlpha)
     }
 }
 
-void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
+void TUnk7F1D08E0::ScrollTo(TINT a_iSelected)
 {
     for (TINT i = 0; i < m_iCount; i++) {
         T2GUIElement *pItem = (T2GUIElement *)m_ppItems[i];
         pItem->RemoveFromParent();
-        m_ppItems[i]->Unk7F1D3588(TFALSE, 0);
+        m_ppItems[i]->SetSelected(TFALSE, 0);
     }
 
     TINT iSelected = a_iSelected;
@@ -456,7 +456,7 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
     if (a_iSelected == 0) {
         TBOOL bFound = TFALSE;
         for (TINT i = 1; i < m_iCount; i++) {
-            if (m_ppItems[i]->Unk7F1D39B8()) {
+            if (m_ppItems[i]->IsWeaponUnlocked()) {
                 bFound = TTRUE;
                 break;
             }
@@ -471,7 +471,7 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
     } else if (a_iSelected == m_iCount - 1 || a_iSelected == m_iCount - 2) {
         TBOOL bFound = TFALSE;
         for (TINT i = m_iCount - 1; i >= 0; i--) {
-            if (m_ppItems[i]->Unk7F1D39B8()) {
+            if (m_ppItems[i]->IsWeaponUnlocked()) {
                 bFound = TTRUE;
                 break;
             }
@@ -488,17 +488,17 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
         m_apUnk90[0]->m_iUnk3C = s_uiColourA;
     }
     m_pUnk98->m_iUnk3C = -1;
-    Unk7F1D20F0(iSelected);
+    SelectItem(iSelected);
 }
 
-void TUnk7F1D08E0::Unk7F1D20F0(TINT a_iIndex)
+void TUnk7F1D08E0::SelectItem(TINT a_iIndex)
 {
     TUINT32 uiColour = m_iUnk60;
     TUINT32 uiR = uiColour >> 24;
     TUINT32 uiG = (uiColour >> 16) & 0xFF;
     TUINT32 uiB = (uiColour >> 8) & 0xFF;
     TUINT32 uiA = uiColour & 0xFF;
-    m_ppItems[a_iIndex]->Unk7F1D3588(TTRUE, ((uiR + 20) << 24) | ((uiG + 20) << 16) | ((uiB + 20) << 8) | uiA);
+    m_ppItems[a_iIndex]->SetSelected(TTRUE, ((uiR + 20) << 24) | ((uiG + 20) << 16) | ((uiB + 20) << 8) | uiA);
 }
 
 TBOOL TUnk7F1D08E0::IsOwner(const TInputInterface::InputEvent *a_pEvent)
@@ -523,12 +523,12 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                                 m_iUnkC4 = iOld;
                                 break;
                             }
-                            if (m_ppItems[m_iUnkC4]->Unk7F1D39B8()) {
+                            if (m_ppItems[m_iUnkC4]->IsWeaponUnlocked()) {
                                 bMoved = TTRUE;
                                 break;
                             }
                         }
-                        Unk7F1D1D40(m_iUnkC4);
+                        ScrollTo(m_iUnkC4);
                     }
                     if (bMoved)
                         ASoundManager::ms_pSingleton->PlayCue(7);
@@ -546,12 +546,12 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                                 m_iUnkC4 = iOld;
                                 break;
                             }
-                            if (m_ppItems[m_iUnkC4]->Unk7F1D39B8()) {
+                            if (m_ppItems[m_iUnkC4]->IsWeaponUnlocked()) {
                                 bMoved = TTRUE;
                                 break;
                             }
                         }
-                        Unk7F1D1D40(m_iUnkC4);
+                        ScrollTo(m_iUnkC4);
                     }
                     if (bMoved)
                         ASoundManager::ms_pSingleton->PlayCue(7);
@@ -561,7 +561,7 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                 }
                 case 0xA: {
                     const TFLOAT fDelay = 0.5f;
-                    if (!m_ppItems[m_iUnkC4]->Unk7F1D3094(0xA)) {
+                    if (!m_ppItems[m_iUnkC4]->AddUpgradeTokens(0xA)) {
                         ASoundManager::ms_pSingleton->PlayCue(1);
                         return TTRUE;
                     }
@@ -569,11 +569,11 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                     a_pEvent->StartRepeat(fDelay, fRepeat);
                     ASoundManager::ms_pSingleton->PlayCue(5);
                     for (TINT i = 0; i < m_iCount; i++)
-                        m_ppItems[i]->Unk7F1D3274();
+                        m_ppItems[i]->UpdateUpgradeBars();
                     return TTRUE;
                 }
                 case 7:
-                    Unk7F1D243C();
+                    ClearPlayer();
                     ASoundManager::ms_pSingleton->PlayCue(5);
                     return TTRUE;
                 case 0x3F: {
@@ -595,21 +595,21 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F1D08E0::Unk7F1D243C()
+void TUnk7F1D08E0::ClearPlayer()
 {
     m_pUnk74->SetColourA(g_uiUnk801974B8);
     m_pUnk74->SetColourB(g_uiUnk801974BC);
-    m_ppItems[m_iUnkC4]->Unk7F1D3588(TFALSE, 0);
+    m_ppItems[m_iUnkC4]->SetSelected(TFALSE, 0);
     m_iUnkB0 = 0;
     m_iUnkB4 = 0;
     m_iUnk9C = 2;
     for (TINT i = 0; i < m_iCount; i++) {
         m_ppItems[i]->m_iUnkA0 = 1;
-        m_ppItems[i]->Unk7F1D3274();
+        m_ppItems[i]->UpdateUpgradeBars();
     }
 }
 
-void TUnk7F1D08E0::Unk7F1D24F0(TINT a_iController)
+void TUnk7F1D08E0::SetPlayer(TINT a_iController)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     m_iUnkB0 = a_iController;
@@ -621,15 +621,15 @@ void TUnk7F1D08E0::Unk7F1D24F0(TINT a_iController)
     m_iUnkC4 = 0;
     for (TINT i = 0; i < m_iCount; i++) {
         m_ppItems[i]->m_iUnkA0 = 0;
-        m_ppItems[i]->Unk7F1D3274();
+        m_ppItems[i]->UpdateUpgradeBars();
     }
-    Unk7F1D1D40(m_iUnkC4);
+    ScrollTo(m_iUnkC4);
     SetTitle(GetTitle());
-    SetHint(Unk7F1D2688());
+    SetHint(GetCharacterTitle());
     SetCaption(m_strUnkA4.GetString(0));
 }
 
-void TUnk7F1D08E0::Unk7F1D260C(TINT a_iColourA, TINT a_iColourB)
+void TUnk7F1D08E0::SetPanelColours(TINT a_iColourA, TINT a_iColourB)
 {
     m_iUnk60 = a_iColourB;
     m_iUnk5C = a_iColourA;
@@ -637,16 +637,16 @@ void TUnk7F1D08E0::Unk7F1D260C(TINT a_iColourA, TINT a_iColourB)
     m_pUnk74->SetColourB(m_iUnk60);
 }
 
-TINT TUnk7F1D08E0::Unk7F1D2654()
+TINT TUnk7F1D08E0::GetCharacter()
 {
     if (m_iUnkB0 != 0)
         return TUnk80195D14::ms_pSingleton->GetCharacterOfController(m_iUnkB0);
     return 4;
 }
 
-const TWCHAR *TUnk7F1D08E0::Unk7F1D2688()
+const TWCHAR *TUnk7F1D08E0::GetCharacterTitle()
 {
-    switch (Unk7F1D2654()) {
+    switch (GetCharacter()) {
     case 0:
         return T2Locale::ms_pSingleton->GetString(0x174);
     case 1:
@@ -661,12 +661,12 @@ const TWCHAR *TUnk7F1D08E0::Unk7F1D2688()
     }
 }
 
-TBOOL TUnk7F1D08E0::Unk7F1D271C()
+TBOOL TUnk7F1D08E0::CanUpgradeSelected()
 {
-    return m_ppItems[m_iUnkC4]->Unk7F1D2A54() == 0;
+    return m_ppItems[m_iUnkC4]->IsFullyUpgraded() == 0;
 }
 
-TFLOAT TUnk7F1D08E0::Unk7F1D2754()
+TFLOAT TUnk7F1D08E0::GetWantedAlpha()
 {
     if (m_iUnk9C == 1)
         return 1.0f;
@@ -715,7 +715,7 @@ TUnk7F1D2778::~TUnk7F1D2778()
     }
 }
 
-TBOOL TUnk7F1D2778::Unk7F1D2A54()
+TBOOL TUnk7F1D2778::IsFullyUpgraded()
 {
     return m_iUnkB8 > 2;
 }
@@ -726,7 +726,7 @@ const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20") = TS16_LITERAL("\000M\00
 const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24") = TS16_LITERAL("\000?\000?\000?\000");
 
 // Shows the level string in the level text and sets the text's width to
-// fit it. Each branch of Unk7F1D3274 calls it: the original has the code
+// fit it. Each branch of UpdateUpgradeBars calls it: the original has the code
 // twice before the compiler merged the two copies' ends (cross-jumping runs
 // after scheduling, so each copy's argument setup is scheduled with the
 // rest of its copy). It is file-local: the original has no out-of-line
@@ -764,7 +764,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_pUnk4C->SetAttachment(3, 6);
     m_pUnk4C->SetTransform((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.5f, 0.0f, 0.0f);
     m_pUnk4C->m_iUnk3C = -1;
-    if (Unk7F1D39B8())
+    if (IsWeaponUnlocked())
         m_pUnk4C->SetText(wszName);
     else
         m_pUnk4C->SetText(g_pwszUnk80195D24);
@@ -813,7 +813,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     TINT iWeapon = m_iUnk9C;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     m_iUnkB8 = m_iUnkB4 = pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) + 1;
-    Unk7F1D3274();
+    UpdateUpgradeBars();
 
     T2GUITextureSection *pHighlight = Unk7F2AECAC("HighlightBar");
     m_pUnk58 = new T2GUIRectangle();
@@ -827,7 +827,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     SetDimensions(fW, 48.0f);
 }
 
-TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
+TBOOL TUnk7F1D2778::AddUpgradeTokens(TINT a_iAmount)
 {
     if (m_iUnkB8 <= 2) {
         TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
@@ -837,13 +837,13 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
         TINT iHave = pManager2->GetUses(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon);
         TINT iAmount = TMath::Min(a_iAmount, iTotal - iHave);
         a_iAmount = iAmount;
-        TINT iAvailable = m_pUnkA4->Unk7F1D16D0();
+        TINT iAvailable = m_pUnkA4->GetTokenCount();
         a_iAmount = TMath::Min(a_iAmount, iAvailable);
         if (a_iAmount > 0) {
             TUnk80195C40 *pManager3 = TUnk80195C40::ms_pSingleton;
             TINT iNow = pManager3->AddUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, a_iAmount);
             TUnk80195D1C *pCoins = TUnk80195D1C::ms_pSingleton;
-            pCoins->RemoveTokens(m_pUnkA4->Unk7F1D2654(), a_iAmount);
+            pCoins->RemoveTokens(m_pUnkA4->GetCharacter(), a_iAmount);
             if (iNow >= iTotal) {
                 TUnk80195C40 *pManager4 = TUnk80195C40::ms_pSingleton;
                 pManager4->SetUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, 0);
@@ -855,14 +855,14 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
                 if (pDevice)
                     pDevice->StopAllRepeats();
             }
-            Unk7F1D3274();
+            UpdateUpgradeBars();
             return TTRUE;
         }
     }
     return TFALSE;
 }
 
-void TUnk7F1D2778::Unk7F1D3274()
+void TUnk7F1D2778::UpdateUpgradeBars()
 {
     if ((TUINT32)m_iUnkB8 <= 2) {
         TINT i = 0;
@@ -887,7 +887,7 @@ void TUnk7F1D2778::Unk7F1D3274()
             m_apUnk5C[i]->SetDimensions(0.0f, m_aUnk74[i].y);
             m_apUnk68[i]->m_iUnk3C = g_uiUnk801974C8;
         }
-        if (Unk7F1D39B8())
+        if (IsWeaponUnlocked())
             m_strUnk90.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);
         else
             m_strUnk90.Format(TS16_LITERAL("\000?\000?\000?\000"));
@@ -900,7 +900,7 @@ void TUnk7F1D2778::Unk7F1D3274()
     }
 }
 
-void TUnk7F1D2778::Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour)
+void TUnk7F1D2778::SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour)
 {
     if (m_pUnk58) {
         TBOOL bShow = TFALSE;
@@ -927,7 +927,7 @@ void TUnk7F1D2778::Render()
     iG = (uiColour >> 16) & 0xFF;
     iB = (uiColour >> 8) & 0xFF;
     iAlpha = uiColour & 0xFF;
-    if (!Unk7F1D39B8())
+    if (!IsWeaponUnlocked())
         iAlpha >>= 2;
 
     for (T2GUIElement *pChild = GetFirstChild(); pChild; pChild = GetNextChild(pChild)) {
@@ -938,7 +938,7 @@ void TUnk7F1D2778::Render()
         iAlphaChild = uiChild & 0xFF;
         pChild->m_iUnk3C = PackColour(iR, iG, iB, iAlpha);
     }
-    Unk7F1D3274();
+    UpdateUpgradeBars();
     for (TINT i = 0; i < 3; i++) {
         TUINT32 uiA = m_apUnk5C[i]->m_iUnk3C;
         iR = uiA >> 24;
@@ -974,7 +974,7 @@ void TUnk7F1D2778::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-TBOOL TUnk7F1D2778::Unk7F1D39B8()
+TBOOL TUnk7F1D2778::IsWeaponUnlocked()
 {
     TINT iWeapon = m_iUnk9C;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;

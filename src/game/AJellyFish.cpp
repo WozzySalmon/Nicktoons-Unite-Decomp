@@ -61,7 +61,7 @@ AJellyFish::AJellyFish()
     m_pTramp->m_pUnk20->m_iUnk38 = lbl_80197CF8;
     m_pTramp->m_iUnk24 = lbl_80197CF8;
     m_pUnk260 = TNULL;
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 1.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 1.85f);
 }
 
 AJellyFish::~AJellyFish()
@@ -87,7 +87,7 @@ TObject *AJellyFish::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -97,7 +97,7 @@ void AJellyFish::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void AJellyFish::CreateMotor()
@@ -106,7 +106,7 @@ void AJellyFish::CreateMotor()
     pMotor->Unk10(this);
     pMotor->m_pUnk0C = this;
     pMotor->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pMotor);
+    m_oComponents.AddComponent(pMotor);
 }
 
 void AJellyFish::CreateNavigator()
@@ -115,7 +115,7 @@ void AJellyFish::CreateNavigator()
     pNavigator->Unk10(this);
     pNavigator->m_pUnk0C = this;
     pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pNavigator);
+    m_oComponents.AddComponent(pNavigator);
 }
 
 void AJellyFish::Tick(TFLOAT a_fDeltaTime)
@@ -131,7 +131,7 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (m_pUnk260 != TNULL) {
-        TVector4 vGoal = m_pUnk260->Unk7F12A1E4();
+        TVector4 vGoal = m_pUnk260->GetDoodlePosition();
         if (TVector4::VEC_ZERO.IsEqual(vGoal) != 0) {
             m_pUnk260 = TNULL;
             EndMove(1);
@@ -308,10 +308,10 @@ void AJellyFish::UpdateIdleAnimation(TFLOAT a_fDeltaTime)
 TINT AJellyFish::ChooseDestination()
 {
     if (m_pUnk260 != TNULL) {
-        TVector4 vDir = GetTranslation() - m_pUnk260->Unk7F12A1E4();
+        TVector4 vDir = GetTranslation() - m_pUnk260->GetDoodlePosition();
         vDir.Normalise();
         vDir.Multiply(m_fUnk80);
-        TVector4 vResult = m_pUnk260->Unk7F12A1E4() + vDir;
+        TVector4 vResult = m_pUnk260->GetDoodlePosition() + vDir;
         m_oUnk1C0 = vResult;
         m_iUnk268 = 2;
         return 1;
@@ -362,9 +362,9 @@ void AJellyFish::SetLure(TUnk7F129738 *a_pUnk)
         return;
     }
 
-    TVector4 vNew = a_pUnk->Unk7F12A1E4();
+    TVector4 vNew = a_pUnk->GetDoodlePosition();
     TFLOAT fNew = TVector4::DistanceSq(vNew, m_vTranslation);
-    TVector4 vOld = m_pUnk260->Unk7F12A1E4();
+    TVector4 vOld = m_pUnk260->GetDoodlePosition();
     TFLOAT fOld = TVector4::DistanceSq(vOld, m_vTranslation);
     if (fNew >= fOld)
         return;

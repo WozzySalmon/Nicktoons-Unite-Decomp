@@ -195,8 +195,8 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_wsz38 = m_oProp250.m_wszText;
         oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
 
-        TINT iTotal = Unk7F06D4DC();
-        TINT iDone = Unk7F06D50C(iLevel);
+        TINT iTotal = GetNumLevels();
+        TINT iDone = CountLevelsBefore(iLevel);
         TFLOAT fTotal = (TFLOAT)iTotal;
         TFLOAT fPercent = (TFLOAT)iDone / fTotal * 100.0f;
         TINT iPercent = (TINT)fPercent;

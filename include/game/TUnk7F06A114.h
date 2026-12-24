@@ -68,9 +68,9 @@ public:
     TUnk7F06A114Region() : m_iCamera(-1) {}
 
     // TTRUE if the two boxes overlap (fn_7F06B7FC).
-    TBOOL Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const __asm__("fn_7F06B7FC");
+    TBOOL Overlaps(const TUnk7F06A114Region &a_rOther) const __asm__("fn_7F06B7FC");
     // TTRUE if the point is inside the box.
-    TBOOL Unk7F06BDA4(const TVector4 &a_rPoint) const;
+    TBOOL ContainsPoint(const TVector4 &a_rPoint) const;
 
     TINT m_iId;                           // 0x0
     TINT m_iCamera;                       // 0x4
@@ -106,7 +106,7 @@ struct TUnk7F06A114Params {
     TINT m_iUnk4C;              // 0x4C
 };
 
-// The loading steps, in order: the names Unk7F06C644 prints.
+// The loading steps, in order: the names PrintLoadingTimes prints.
 enum {
     LOADINGSTATE_Collision,
     LOADINGSTATE_NTARead1a,
@@ -160,44 +160,44 @@ struct TUnk7F06A114Step {
 };
 
 // The world a level is loaded into (0x568 bytes, the object in lbl_80195918).
-// Its loader runs one step per call (Unk7F06BFA4) and times each step.
+// Its loader runs one step per call (UpdateLoading) and times each step.
 class TUnk7F06A114 : public TUnkSingletonBaseD<TUnk7F06A114> {
 public:
     TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk);
     virtual ~TUnk7F06A114();
     // The per-frame update of the world's systems (fn_7F06ADE0).
-    virtual void Unk7F06ADE0(TFLOAT a_fDeltaTime);
+    virtual void Update(TFLOAT a_fDeltaTime);
 
     // Runs the next loading step and times it; TTRUE once all are done.
-    TBOOL Unk7F06BFA4(TFLOAT a_fDeltaTime);
+    TBOOL UpdateLoading(TFLOAT a_fDeltaTime);
     // Finds the four players (making any that is missing) and sets up their
     // HUD. It doesn't use the world.
-    void Unk7F06A2F8();
+    void CreatePlayers();
 
     // The region that holds the point, or -1 (fn_7F06BE74).
-    TUINT Unk7F06BE74(const TVector4 &a_rPoint);
+    TUINT FindRegion(const TVector4 &a_rPoint);
     // Lists the regions every region overlaps (fn_7F06BEF8).
-    void Unk7F06BEF8();
+    void FindNeighbours();
     // Rebuilds the terrain from the names in the parameters (fn_7F06AE7C);
     // a_pNames is the second list, or TNULL.
-    void Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames);
+    void RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames);
     // Prints the time of each loading step (fn_7F06C644).
-    void Unk7F06C644();
+    void PrintLoadingTimes();
     // Reads the cameras of levelnfo.trb's "cameras" block (fn_7F06B158).
-    void Unk7F06B158(const PProperties *a_pCameras);
+    void LoadCameras(const PProperties *a_pCameras);
     // Makes the two phase materials of both slots (fn_7F06CAD4).
-    void Unk7F06CAD4();
+    void CreatePhaseMaterials();
     // Reads the regions of levelnfo.trb's "regions" block (fn_7F06B528).
-    void Unk7F06B528(const PProperties *a_pRegions);
+    void LoadRegions(const PProperties *a_pRegions);
     // Reads the cameras and regions of the level (fn_7F06AF1C).
-    TBOOL Unk7F06AF1C(const TString8 &a_rcFileName);
+    TBOOL LoadLevelInfo(const TString8 &a_rcFileName);
     // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
-    void Unk7F06CC6C();
+    void DestroyPhaseMaterials();
     // The phase material slot (fn_7F06CDA0).
-    TUnk7F06A114Phase *Unk7F06CDA0(TINT a_iIndex);
+    TUnk7F06A114Phase *GetPhase(TINT a_iIndex);
     // The camera of an index: with a_iMode 1 the one it hands over to, if any
     // (fn_7F06CDB0).
-    TUnk7F06A114CameraBase *Unk7F06CDB0(TINT a_iIndex, TINT a_iMode);
+    TUnk7F06A114CameraBase *GetCamera(TINT a_iIndex, TINT a_iMode);
 
     ATerrainInterface *m_pTerrain;     // 0x4
     TUnk7F06A114Params m_oParams;      // 0x8

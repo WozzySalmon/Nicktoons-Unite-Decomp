@@ -25,7 +25,7 @@ TUnk80195D50::TUnk80195D50()
         m_apEmitters[i] = TNULL;
 }
 
-void TUnk80195D50::Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iKind,
+void TUnk80195D50::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iKind,
                                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     if (m_apEmitters[a_iKind] == TNULL) {
@@ -41,7 +41,7 @@ void TUnk80195D50::Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *
     if (pShot) {
         AParticle *pParticle = m_apEmitters[a_iKind]->EmitOne();
         if (pParticle)
-            pShot->Unk7F1E0024(a_pEntity, pParticle, a_iUnk, *a_pPos, (TINT)a_pEntity->Unk7F0803B8(), a_f1, a_f2, a_f3,
+            pShot->Start(a_pEntity, pParticle, a_iUnk, *a_pPos, (TINT)a_pEntity->Unk7F0803B8(), a_f1, a_f2, a_f3,
                                a_f4);
     }
 }
@@ -50,7 +50,7 @@ void TUnk80195D50::Update(TFLOAT a_fDeltaTime)
 {
     TBOOL bActive = TFALSE;
     for (TINT i = 0; i < NUM_SHOTS; i++) {
-        if (m_aShots[i].Unk7F1E03A8(a_fDeltaTime))
+        if (m_aShots[i].Update(a_fDeltaTime))
             bActive = TTRUE;
     }
     if (!bActive) {

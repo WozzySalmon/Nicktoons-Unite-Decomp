@@ -24,7 +24,7 @@ APropSprinkler::APropSprinkler()
     pList = TNULL;
     if (pSet) {
         pList = new ACollisionModelInstance();
-        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
 
@@ -79,7 +79,7 @@ void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
 
-    a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
+    a_pProperties->GetValue(oVec, "AABBDimensions");
     TVector4 *pVec = &oVec;
     pVec->Multiply(0.5f);
     SetHalfSize(*pVec);

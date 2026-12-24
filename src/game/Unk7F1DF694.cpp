@@ -68,7 +68,7 @@ TUnk7F1DF694::TUnk7F1DF694()
     }
 }
 
-void TUnk7F1DF694::Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter)
+void TUnk7F1DF694::SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacter)
 {
     if (a_iCharacter == 0) {
         a_pParticle->m_uiColour = 0xFFFFFF00;
@@ -78,7 +78,7 @@ void TUnk7F1DF694::Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter)
     a_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
 }
 
-void TUnk7F1DF694::Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter)
+void TUnk7F1DF694::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter)
 {
     TUnk7F1DF694Slot *pSlot = &m_aSlots[a_iSlot];
     AParticle *pParticle = pSlot->m_pParticle;
@@ -95,22 +95,22 @@ void TUnk7F1DF694::Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
         TVector4 vPosition = a_pEntity->m_vTranslation;
         vPosition.y += -0.02f;
         pParticle->m_vUnk10 = vPosition;
-        Unk7F1DF6DC(pParticle, a_iCharacter + 1);
+        SetParticleCharacter(pParticle, a_iCharacter + 1);
     }
     m_aSlots[a_iSlot].m_pEntity = a_pEntity;
 }
 
-void TUnk7F1DF694::Unk7F1DF864(TINT a_iSlot)
+void TUnk7F1DF694::ClearSlot(TINT a_iSlot)
 {
     TUnk7F1DF694Slot *pSlot = &m_aSlots[a_iSlot];
     if (pSlot->m_pEntity != TNULL) {
         pSlot->m_pEntity = TNULL;
         if (pSlot->m_pParticle != TNULL)
-            Unk7F1DF6DC(pSlot->m_pParticle, 0);
+            SetParticleCharacter(pSlot->m_pParticle, 0);
     }
 }
 
-void TUnk7F1DF694::Unk7F1DF8B0()
+void TUnk7F1DF694::Update()
 {
     for (TINT i = 0; i < 4; i++) {
         TUnk7F1DF694Slot *pSlot = &m_aSlots[i];
@@ -131,7 +131,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
-                if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
+                if (GetHitEntity(pHit)->TestUnkB8(0x80)) {
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
                     pParticle->SetUnk10(vGround);
@@ -153,7 +153,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
                     vGround.y += -0.02f;
                     pParticle->SetUnk10(vGround);
                     TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
-                    TVector4 vNormal = Unk7F067D3C(pHitData);
+                    TVector4 vNormal = GetHitNormal(pHitData);
                     TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                     TMath::Clip(fAngleX, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
                     TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
@@ -170,7 +170,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
     }
 }
 
-void TUnk7F1DF694::Unk7F1DFD80(TINT a_iOn)
+void TUnk7F1DF694::ShowAll(TINT a_iOn)
 {
     if (a_iOn != m_iOn) {
         m_iOn = a_iOn;
@@ -182,7 +182,7 @@ void TUnk7F1DF694::Unk7F1DFD80(TINT a_iOn)
     }
 }
 
-void TUnk7F1DF694::Unk7F1DFDFC(ANTWorldEntity *a_pEntity, TINT a_iOn)
+void TUnk7F1DF694::ShowFor(ANTWorldEntity *a_pEntity, TINT a_iOn)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aSlots[i].m_pEntity != TNULL && m_aSlots[i].m_pEntity == a_pEntity)

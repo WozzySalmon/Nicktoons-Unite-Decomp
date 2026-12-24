@@ -14,11 +14,11 @@ template<> void T2DList<TUnk7F060FA4>::PushBack(TUnk7F060FA4 *a_pItem);
 template<> T2DList<TUnk7F060FA4>::Iterator T2DList<TUnk7F060FA4>::Begin() const;
 template<> T2DList<TUnk7F060FA4>::Iterator T2DList<TUnk7F060FA4>::End() const;
 
-TUnk7F060FA4 *TUnk7F060BF0::Unk7F060BF0(TTRB *a_pTRB, const TCHAR *a_szName)
+TUnk7F060FA4 *TUnk7F060BF0::LoadTextures(TTRB *a_pTRB, const TCHAR *a_szName)
 {
     TUnk7F060FA4 *pFile = new TUnk7F060FA4;
     pFile->m_oName = a_szName;
-    if (pFile->Unk7F061130(a_pTRB) == TFALSE) {
+    if (pFile->Load(a_pTRB) == TFALSE) {
         delete pFile;
         pFile = TNULL;
     }
@@ -26,14 +26,14 @@ TUnk7F060FA4 *TUnk7F060BF0::Unk7F060BF0(TTRB *a_pTRB, const TCHAR *a_szName)
     return pFile;
 }
 
-TUnk7F060FA4Texture *TUnk7F060BF0::Unk7F060C84(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex)
+TUnk7F060FA4Texture *TUnk7F060BF0::FindTexture(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex)
 {
     T2DList<TUnk7F060FA4>::Iterator it = m_oFiles.Begin();
     while (it != m_oFiles.End()) {
         TUnk7F060FA4 *pFile = it;
-        TINT iIndex = pFile->Unk7F061310(a_szName);
+        TINT iIndex = pFile->FindTextureIndex(a_szName);
         if (iIndex != -1) {
-            TUnk7F060FA4Texture *pTexture = pFile->Unk7F061300(iIndex);
+            TUnk7F060FA4Texture *pTexture = pFile->GetTextureAt(iIndex);
             if (a_ppFile != TNULL)
                 *a_ppFile = pFile;
             if (a_piIndex != TNULL)

@@ -237,7 +237,7 @@ void TUnk7F1F8870::Unk7F1F9684()
         if (m_aoModels[i]) {
             AModelInstance *pModel = m_aoModels[i].Get();
             m_aoModels[i] = (AModelInstance *)TNULL;
-            TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+            TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
         }
     }
     TUnk7F1E8F14 *pEffect = &m_aoEffects[0];
@@ -273,7 +273,7 @@ void TUnk7F1F8870::Unk7F1F97E4(const TPString8 *a_pName, const TString8 &a_rMode
         m_apSystems[0] = TNULL;
     if (!a_rModel.IsEmpty()) {
         for (TINT i = 0; i < 3; i++) {
-            m_aoModels[i] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(a_rModel);
+            m_aoModels[i] = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(a_rModel);
             m_aoModels[i]->SetVisible(1);
             m_aoModels[i]->SetBlendModeAlpha();
         }
@@ -324,7 +324,7 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
         }
     }
     if (a_szModel != TNULL) {
-        m_aoModels[0] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(TString8(a_szModel, 0));
+        m_aoModels[0] = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(TString8(a_szModel, 0));
         m_aoModels[0]->SetVisible(1);
         m_aoModels[0]->SetBlendModeAlpha();
     }

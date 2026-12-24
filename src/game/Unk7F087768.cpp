@@ -23,7 +23,7 @@ TUnk7F087768::TUnk7F087768(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
     : TUnk7F0882E4(a_iKind)
 {
     m_fUnk30 = a_fUnk30;
-    Unk7F087884(a_oName);
+    CreateModel(a_oName);
 }
 
 TUnk7F087768::~TUnk7F087768()
@@ -34,7 +34,7 @@ TUnk7F087768::~TUnk7F087768()
     }
 }
 
-void TUnk7F087768::Unk7F087884(TPString8 a_oName)
+void TUnk7F087768::CreateModel(TPString8 a_oName)
 {
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound = pManager->FindType(&a_oName);
@@ -48,10 +48,10 @@ void TUnk7F087768::Unk7F087884(TPString8 a_oName)
     m_pUnk34->GetModelRef()->SetFXBlendMode2();
     m_pUnk34->GetModelRef()->m_uiUnk14 |= 0x10;
     m_pUnk34->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
-    Unk7F087B70();
+    CreateAnimation();
 }
 
-void TUnk7F087768::Unk7F087B70()
+void TUnk7F087768::CreateAnimation()
 {
     ANamedAnimationSet *pSet = m_pUnk34->m_oUnk18.GetNamedAnimationSet();
     m_pUnk38 = new TUnk7F022F6C(&lbl_80197624);
@@ -71,7 +71,7 @@ void TUnk7F087768::Unk8()
 {
     TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
     oModel->SetPosition(m_vPos);
-    TFLOAT fScale = Unk7F0883A8() * m_fUnk30;
+    TFLOAT fScale = GetDistanceScale() * m_fUnk30;
     oModel->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
     {
         TRef<AModelInstance> oModel2(m_pUnk34->GetModelRef());

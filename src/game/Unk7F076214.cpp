@@ -9,7 +9,7 @@ TINT TUnk7F076214SortResults::operator()(TUnk7F076240Elem *a_pFirst, TUnk7F07624
     return Unk7F28FD20(a_pFirst->m_fUnk4 - a_pSecond->m_fUnk4);
 }
 
-void Unk7F076240(TUnk7F076240Elem *a_pElems, TINT a_iCount, TUnk7F076240List *a_pList)
+void PushRefs(TUnk7F076240Elem *a_pElems, TINT a_iCount, TUnk7F076240List *a_pList)
 {
     for (TUINT i = 0; i < a_iCount; i++)
         a_pList->Push(&a_pElems[i]);

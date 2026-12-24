@@ -42,13 +42,13 @@ public:
     // AGndMotorComponent's reads only the second and third arguments.
     virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) = 0;
     // Every caller passes its delta time in f1 (ADanny passes 0.0f, AGhostPirate 0.7f).
-    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
-    virtual void Unk7F0BB150(TINT a_iUnk);
-    virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
+    virtual void Jump(TINT a_iUnk);
+    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual TFLOAT Unk31() = 0;
-    virtual TINT Unk7F0BB158();
+    virtual TINT CanJump();
     virtual void Unk7F0BB160(TINT a_iUnk);
-    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk);
+    virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
     virtual const TVector4 &Unk7F0BB168();
     virtual TINT Unk36() = 0;
     virtual void Unk37(TINT a_iUnk) = 0;
@@ -64,12 +64,12 @@ public:
 };
 
 // Inline, emitted after AMotorComponent.cpp's static initialiser.
-inline void AMotorComponent::Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
-inline void AMotorComponent::Unk7F0BB150(TINT a_iUnk) {}
-inline void AMotorComponent::Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) {}
-inline TINT AMotorComponent::Unk7F0BB158() { return 0; }
+inline void AMotorComponent::SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
+inline void AMotorComponent::Jump(TINT a_iUnk) {}
+inline void AMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) {}
+inline TINT AMotorComponent::CanJump() { return 0; }
 inline void AMotorComponent::Unk7F0BB160(TINT a_iUnk) {}
-inline void AMotorComponent::Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
+inline void AMotorComponent::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
 inline const TVector4 &AMotorComponent::Unk7F0BB168() { return TVector4::VEC_ZERO; }
 inline void AMotorComponent::Unk7F0BB174(TINT a_iUnk) {}
 inline TINT AMotorComponent::Unk7F0BB178() { return 0; }

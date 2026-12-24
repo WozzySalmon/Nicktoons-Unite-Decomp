@@ -205,9 +205,9 @@ static void RemoveIndex(TUnk7F111074 *a_pList, TINT a_iIndex);
 
 static void StartNextStage(ACrocker *a_pBoss);
 
-TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
 
-TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
 
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
 void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
@@ -259,11 +259,11 @@ ACrocker::ACrocker()
     m_iUnk424 = GetModelRef(this)->GetBone(TString8("ch_locator_wandr"));
     m_iUnk56C = GetModelRef(this)->GetBone(TString8("c_pelvis"));
 
-    m_oWand55C = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("crocker_wand"));
-    m_oWand560 = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("crocker_wand"));
+    m_oWand55C = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("crocker_wand"));
+    m_oWand560 = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("crocker_wand"));
     m_oWand55C->SetVisible(1);
     m_oWand560->SetVisible(1);
-    m_oRecharge564 = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("fx_crockerrecharge"));
+    m_oRecharge564 = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("fx_crockerrecharge"));
     m_oRecharge564->SetVisible(0);
     m_oRecharge564->SetBlendModeAlpha();
     m_oRecharge564->m_uiUnk14 |= 0x10;
@@ -300,17 +300,17 @@ ACrocker::~ACrocker()
     {
         AModelInstance *pModel = m_oWand560;
         m_oWand560 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     {
         AModelInstance *pModel = m_oWand55C;
         m_oWand55C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_oRecharge564 != TNULL) {
         AModelInstance *pModel = m_oRecharge564;
         m_oRecharge564 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk58C) {
         m_pUnk58C->Kill();
@@ -370,9 +370,9 @@ void ACrocker::PostCreate()
         m_aavUnk460[2][i] = pPoint->m_vTranslation;
     }
 
-    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0, 4);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(2, 8);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(1, 8);
+    TUnk80195AE0::ms_pSingleton->CreateEnemies(0, 4);
+    TUnk80195AE0::ms_pSingleton->CreateEnemies(2, 8);
+    TUnk80195AE0::ms_pSingleton->CreateEnemies(1, 8);
 
     m_pUnk678 = new TUnk7F110914[3];
     for (TINT i = 0; i < 3; i++) {
@@ -608,7 +608,7 @@ void *ACrocker::CreateBehaviour()
     pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -618,7 +618,7 @@ void ACrocker::CreateSchedule()
     pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 // A hit: outside the attack and knockback states, the first hit after the
@@ -626,7 +626,7 @@ void ACrocker::CreateSchedule()
 // behaviour hears about every hit.
 void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (!Unk7F0776EC(a_iUnk))
+    if (!IsPlayerAttack(a_iUnk))
         return;
     switch (GetState()) {
     case 0x81:
@@ -644,7 +644,7 @@ void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (!m_bUnk630)
         return;
     m_bUnk630 = TFALSE;
-    m_iUnk180 -= Unk7F0768D4(a_iUnk);
+    m_iUnk180 -= GetAttackDamage(a_iUnk);
     if (m_iUnk180 <= 0) {
         m_iUnk180 = 0;
         SetStageValves(0);
@@ -671,7 +671,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             vDirection.Negate3();
             vDirection.Multiply(10.0f);
-            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1A, vPosition, vDirection);
+            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
             if (pShot) {
                 pShot->m_iUnk54 = (TINT)FindClosestFreePlayer();
                 ANTWorldEntity *pEntity = this;
@@ -711,7 +711,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             }
             TVector4 vTarget;
             if (PickRandomPoint(m_pUnk67C, vTarget)) {
-                TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1B, vPosition, TVector4::VEC_ZERO);
+                TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
                     ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
                     pShot->m_pUnk40 = this;
@@ -728,7 +728,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oMatrix;
             GetModelRef(this)->GetBoneMatrix(m_iUnk418, oMatrix);
             vPosition = oMatrix.GetTranslation();
-            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1C, vPosition, TVector4::VEC_ZERO);
+            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
             if (pShot) {
                 ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
                     TUnk80195D14::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
@@ -1226,7 +1226,7 @@ void ACrocker::FireMissile(TINT a_iHand)
     vDirection.y = 1.6f;
     vDirection.Normalise();
     vDirection.Multiply(7.5f);
-    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1D, vPosition, vDirection);
+    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
         TVector4 vVelocity;
         switch (a_iHand) {
@@ -1478,9 +1478,9 @@ static void StartNextStage(ACrocker *a_pBoss)
         TUnk80195D14::ms_pSingleton->m_apPlayers[0]->EndPossession();
     if (TUnk80195D14::ms_pSingleton->m_apPlayers[1]->m_pUnk44C)
         TUnk80195D14::ms_pSingleton->m_apPlayers[1]->EndPossession();
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4894(0);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4894(2);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4894(1);
+    TUnk80195AE0::ms_pSingleton->RemoveAllOfType(0);
+    TUnk80195AE0::ms_pSingleton->RemoveAllOfType(2);
+    TUnk80195AE0::ms_pSingleton->RemoveAllOfType(1);
     lbl_80195960->m_iUnk178 = 1;
     switch (a_pBoss->m_iUnk410) {
     case 0:

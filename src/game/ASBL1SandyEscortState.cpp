@@ -49,7 +49,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
     case 0: {
         if (m_pUnk5C->IsDead() != 0) {
             m_iState60 = 1;
-            pController->Unk7F070FF4(5);
+            pController->SetMode(5);
             SetColourIndex(1);
             m_fUnk64 = 0.0f;
             SetFadeAlpha(m_fUnk64);

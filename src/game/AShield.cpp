@@ -20,8 +20,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
-TBOOL Unk7F077700(TINT a_iUnk) __asm__("fn_7F077700");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
+TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("fn_7F077700");
 
 extern TPString8 lbl_80196E60;
 extern T2GlobalAllocator lbl_80197624;
@@ -46,7 +46,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
-            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)oModel2->m_pUnk04);
+            pList->Create(pSet, (TUnk7F0674F8 *)oModel2->m_pUnk04);
         }
         m_pUnk20->m_pList = pList;
     }
@@ -60,7 +60,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
     CreateAnimations();
 
-    m_pModel168 = (AModelInstance *)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rGlowName);
+    m_pModel168 = (AModelInstance *)TUnk801958A0::ms_pSingleton->CreateInstance(a_rGlowName);
     m_pModel168->SetMatrix(TMatrix44::IDENTITY);
     m_pModel168->m_uiUnk14 |= 0x10;
     m_pModel168->SetVisible(0);
@@ -76,7 +76,7 @@ AShield::~AShield()
     if (m_pModel168) {
         AModelInstance *pModel = m_pModel168.Get();
         m_pModel168 = TNULL;
-        TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pModel);
+        TUnk801958A0::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
@@ -168,8 +168,8 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 v.y += m_fUnk174 * -0.65f;
                 pEffect->Start(v, a_pOut, a_pUnk);
                 if (m_pUnk160->IsA(&APlayerEntity::ms_oClass)) {
-                    if (Unk7F077700(a_iUnk) == 1) {
-                        TINT iDamage = -(TINT)((TFLOAT)Unk7F0768D4(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88);
+                    if (IsEnemyAttack(a_iUnk) == 1) {
+                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88);
                         static_cast<APlayerEntity *>(m_pUnk160)->AddEnergy(iDamage);
                     }
                     if (a_iUnk == 0x4A) {

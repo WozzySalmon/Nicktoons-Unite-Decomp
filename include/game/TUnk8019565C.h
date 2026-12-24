@@ -188,7 +188,7 @@ class TUnk8019565C00 {
 public:
     // Each word is a float in the block at TUnk8019565C+0x0 (the players'
     // HUD positions: x, y and a third value for Jimmy, Timmy, Danny and
-    // SpongeBob, read by the level loading world's Unk7F06A2F8) and a
+    // SpongeBob, read by the level loading world's CreatePlayers) and a
     // pointer in the other blocks.
     union { void *m_pUnk00; TFLOAT m_fUnk00; }; // 0x0
     union { void *m_pUnk04; TFLOAT m_fUnk04; }; // 0x4

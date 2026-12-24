@@ -14,37 +14,37 @@ TUnk7F14746C::~TUnk7F14746C()
     AModelInstance *pModel = m_refModel;
     if (pModel) {
         m_refModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
-void TUnk7F14746C::Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
+void TUnk7F14746C::CreateGlow(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
 {
     m_pUnk04 = a_pUnk;
     m_iUnk08 = a_iBone;
     m_fUnk0C = a_fUnk;
-    m_refModel = lbl_801958A0->Unk7F05F25C(a_rName);
+    m_refModel = lbl_801958A0->CreateInstance(a_rName);
     m_refModel->SetVisible(1);
     m_refModel->SetBlendModeAlpha();
     m_refModel->Unk7F05CD80(1);
-    Unk7F147674();
+    FollowBone();
 }
 
-void TUnk7F14746C::Unk7F147674()
+void TUnk7F14746C::FollowBone()
 {
     TMatrix44 oMatrix;
     m_pUnk04->GetBoneMatrix(m_iUnk08, oMatrix);
     m_refModel->SetMatrix(oMatrix);
 }
 
-void TUnk7F14746C::Unk7F1476B8(TINT a_iShow)
+void TUnk7F14746C::SetVisible(TINT a_iShow)
 {
     m_refModel->SetVisible(a_iShow);
 }
 
-void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)
+void TUnk7F14746C::UpdateGlow(TFLOAT a_fUnk)
 {
-    Unk7F147674();
+    FollowBone();
     TFLOAT fValue = a_fUnk + m_fUnk0C;
     if (fValue > 2.0f)
         fValue -= 2.0f;

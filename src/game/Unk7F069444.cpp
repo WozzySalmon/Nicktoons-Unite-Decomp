@@ -20,14 +20,14 @@ extern const TFLOAT lbl_8005008C[];
 extern const TFLOAT lbl_80050420[];
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-TBOOL ACollisionObject::Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance,
+TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance,
                                 TVector4 *a_pOut, TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1,
                                 TFLOAT a_fUnk2)
 {
     TBOOL bResult;
     if (m_pList == TNULL) {
         TVector4 vHalf = m_vUnk20;
-        bResult = Unk7F06878C(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf);
+        bResult = SweptSphereVsBox(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf);
     } else
         bResult = m_pList->CollideSweptSphere((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
                                        (TINT)a_pOut, a_fUnk2, a_iUnk5, a_iUnk7, a_iUnk6);
@@ -67,7 +67,7 @@ TBOOL ACollisionObject::SphereIntersectsAABB(const TVector4 &a_rSphere, const TV
     }
 }
 
-TBOOL ACollisionObject::Unk7F069604(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
     TBOOL bResult;
     if (m_pList == TNULL)
@@ -83,16 +83,16 @@ struct TUnk7F0627ACRecord {
     TUINT8 m_aUnk00[0x10];
     TVector4 m_avBox[2]; // the centre, then the half size
 };
-TUnk7F0627ACRecord *Unk7F0627AC(void *a_pHits, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
+TUnk7F0627ACRecord *NewBlock(void *a_pHits, TINT a_iUnk) __asm__("NewBlock__12TUnk7F062758i");
 
-void ACollisionObject::Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
+void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
 {
     if (m_pList != TNULL) {
         m_pList->CollideBox((TINT)&a_rCenter, (TINT)&a_rHalf, (TINT)a_pHits, a_iUnk);
         return;
     }
     if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vUnk10, m_vUnk20, TNULL)) {
-        TUnk7F0627ACRecord *pRecord = Unk7F0627AC(a_pHits, 1);
+        TUnk7F0627ACRecord *pRecord = NewBlock(a_pHits, 1);
         TVector4 *pCenter = &pRecord->m_avBox[0];
         *pCenter = m_vUnk10;
         TVector4 *pHalf = pCenter + 1;
@@ -100,12 +100,12 @@ void ACollisionObject::Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_
     }
 }
 
-ANTWorldEntity *Unk7F069704(void *a_pResult)
+ANTWorldEntity *GetHitEntity(void *a_pResult)
 {
     TObject &rObject = *((ACollisionObject *)a_pResult)->m_pUnk34;
     return &static_cast<ANTWorldEntity &>(rObject);
 }
-TUnk7F0649Hit *TUnk7F063540Hits::Unk7F069710()
+TUnk7F0649Hit *TUnk7F063540Hits::Back()
 {
     return &m_aHits[m_iCount - 1];
 }

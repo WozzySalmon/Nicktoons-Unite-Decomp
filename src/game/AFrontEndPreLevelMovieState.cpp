@@ -186,7 +186,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
                     AGameStateController::ms_pSingleton->Shutdown();
                     AGameStateController::ms_pSingleton->PushState(new AFrontEndMainMenuState(TTRUE));
                 } else {
-                    AGameLoader::LoadLevel(Unk7F06D3C0(ms_aiLevels[m_iLevel]));
+                    AGameLoader::LoadLevel(GetLevelEntry(ms_aiLevels[m_iLevel]));
                 }
             }
         }

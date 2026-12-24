@@ -48,7 +48,7 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
         }
         oDelta.Normalize();
         oDelta.Multiply(1000000000.0f);
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGndMotorComponent>()->Unk7F0BB14C(oDelta, a_fDeltaTime);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGndMotorComponent>()->SetStick(oDelta, a_fDeltaTime);
     }
 }
 

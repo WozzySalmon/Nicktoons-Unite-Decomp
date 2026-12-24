@@ -88,52 +88,52 @@ APropGeneratorMain::~APropGeneratorMain()
     if (m_pModel1B0) {
         AModelInstance *pModel = m_pModel1B0.Get();
         m_pModel1B0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1B4) {
         AModelInstance *pModel = m_pModel1B4.Get();
         m_pModel1B4 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1B8) {
         AModelInstance *pModel = m_pModel1B8.Get();
         m_pModel1B8 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1BC) {
         AModelInstance *pModel = m_pModel1BC.Get();
         m_pModel1BC = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1C0) {
         AModelInstance *pModel = m_pModel1C0.Get();
         m_pModel1C0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1C4) {
         AModelInstance *pModel = m_pModel1C4.Get();
         m_pModel1C4 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1C8) {
         AModelInstance *pModel = m_pModel1C8.Get();
         m_pModel1C8 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1CC) {
         AModelInstance *pModel = m_pModel1CC.Get();
         m_pModel1CC = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1D0) {
         AModelInstance *pModel = m_pModel1D0.Get();
         m_pModel1D0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1D4) {
         AModelInstance *pModel = m_pModel1D4.Get();
         m_pModel1D4 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -144,13 +144,13 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
     CreateBeamModels();
 
     m_fUnk23C = 3.0f;
-    a_pProperties->Unk7F069C10(m_fUnk23C, "MaxChargeTime");
+    a_pProperties->GetFloat(m_fUnk23C, "MaxChargeTime");
     m_fUnk240 = 0.0f;
-    a_pProperties->Unk7F069C10(m_fUnk240, "MaxUnChargeTime");
+    a_pProperties->GetFloat(m_fUnk240, "MaxUnChargeTime");
     m_fUnk244 = 3.0f;
-    a_pProperties->Unk7F069C10(m_fUnk244, "MaxUnChargeTimeSingle");
+    a_pProperties->GetFloat(m_fUnk244, "MaxUnChargeTimeSingle");
 
-    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("GenMiniTargets");
+    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("GenMiniTargets");
     if (pProperty) {
         if (pProperty->m_iUnk08 == 7) {
             const TCHAR **ppNames = pProperty->m_pUnk10;
@@ -167,7 +167,7 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
             m_apszTargets180[0][iLen] = 0;
         }
     }
-    pProperty = a_pProperties->Unk7F0699C0("DamageBarriers");
+    pProperty = a_pProperties->FindParam("DamageBarriers");
     if (pProperty) {
         if (pProperty->m_iUnk08 == 7) {
             const TCHAR **ppNames = pProperty->m_pUnk10;
@@ -204,7 +204,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         TVector4 oVec(0.992157f, 0.55686f, 0.298039f, 1.0f);
         pMgr->StartExplosion(oPos, lbl_80196F18, lbl_80196F14, str1, str2, 0, oVec, 1, 1.0f);
     }
-    TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.05f, 2.0f);
+    TUnk80195960::ms_pSingleton->AddShake(2, 0.05f, 2.0f);
 }
 
 void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
@@ -376,7 +376,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatordischarge");
-            m_pModel1B0 = pManager->Unk7F05F25C(str);
+            m_pModel1B0 = pManager->CreateInstance(str);
         }
         m_pModel1B0->SetVisible(0);
         m_pModel1B0->SetBlendModeAlpha();
@@ -388,7 +388,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatordischargeadd");
-            m_pModel1B4 = pManager->Unk7F05F25C(str);
+            m_pModel1B4 = pManager->CreateInstance(str);
         }
         m_pModel1B4->SetVisible(0);
         m_pModel1B4->SetBlendModeAlpha();
@@ -400,7 +400,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorglow");
-            m_pModel1B8 = pManager->Unk7F05F25C(str);
+            m_pModel1B8 = pManager->CreateInstance(str);
         }
         m_pModel1B8->SetVisible(0);
         m_pModel1B8->SetBlendModeAlpha();
@@ -411,7 +411,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorlightspot");
-            m_pModel1BC = pManager->Unk7F05F25C(str);
+            m_pModel1BC = pManager->CreateInstance(str);
         }
         m_pModel1BC->SetVisible(0);
         m_pModel1BC->SetBlendModeAlpha();
@@ -424,7 +424,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorlightspotsmall");
-            m_pModel1C0 = pManager->Unk7F05F25C(str);
+            m_pModel1C0 = pManager->CreateInstance(str);
         }
         m_pModel1C0->SetVisible(0);
         m_pModel1C0->SetBlendModeAlpha();
@@ -436,7 +436,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorpillarcharge");
-            m_pModel1C4 = pManager->Unk7F05F25C(str);
+            m_pModel1C4 = pManager->CreateInstance(str);
         }
         m_pModel1C4->SetVisible(0);
         m_pModel1C4->SetBlendModeAlpha();
@@ -447,7 +447,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorspherecharge");
-            m_pModel1C8 = pManager->Unk7F05F25C(str);
+            m_pModel1C8 = pManager->CreateInstance(str);
         }
         m_pModel1C8->SetVisible(0);
         m_pModel1C8->SetBlendModeAlpha();
@@ -458,7 +458,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorspherecharge");
-            m_pModel1CC = pManager->Unk7F05F25C(str);
+            m_pModel1CC = pManager->CreateInstance(str);
         }
         m_pModel1CC->SetVisible(0);
         m_pModel1CC->SetBlendModeAlpha();
@@ -469,7 +469,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorimpact");
-            m_pModel1D0 = pManager->Unk7F05F25C(str);
+            m_pModel1D0 = pManager->CreateInstance(str);
         }
         m_pModel1D0->SetVisible(0);
         m_pModel1D0->SetBlendModeAlpha();
@@ -479,7 +479,7 @@ void APropGeneratorMain::CreateBeamModels()
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
         {
             TString8 str("fx_generatorimpactsmall");
-            m_pModel1D4 = pManager->Unk7F05F25C(str);
+            m_pModel1D4 = pManager->CreateInstance(str);
         }
         m_pModel1D4->SetVisible(0);
         m_pModel1D4->SetBlendModeAlpha();

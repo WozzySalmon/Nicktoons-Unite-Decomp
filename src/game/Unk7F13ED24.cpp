@@ -13,7 +13,7 @@ T2SList<ATriggerUtilNode> lbl_80197400;
 
 ATriggerUtilNode *NewTriggerNode() __asm__("fn_7F13F1E0");
 
-void Unk7F13F0E4() __asm__("fn_7F13F0E4");
+void InitNodePool() __asm__("fn_7F13F0E4");
 
 void FillNodePool() __asm__("fn_7F13F104");
 
@@ -33,13 +33,13 @@ void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szTarget;
 
-    if (a_pProperties->Unk7F069ED8(szTarget, "Target")) {
+    if (a_pProperties->GetString(szTarget, "Target")) {
         ATriggerUtilNode *pNode = NewTriggerNode();
         pNode->m_strName = szTarget;
         m_oList.PushBack(pNode);
     }
 
-    TUnk7F0699C0 *pExtra = a_pProperties->Unk7F0699C0("ExtraTargets");
+    TUnk7F0699C0 *pExtra = a_pProperties->FindParam("ExtraTargets");
     if (pExtra) {
         if (pExtra->m_iUnk08 == 7) {
             const TCHAR **ppNames = pExtra->m_pUnk10;
@@ -56,7 +56,7 @@ void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
     }
 
     szTarget = "";
-    if (a_pProperties->Unk7F069ED8(szTarget, "SpecialTarget") &&
+    if (a_pProperties->GetString(szTarget, "SpecialTarget") &&
         TStringManager::String8CompareNoCase(szTarget, "") != 0) {
         ATriggerUtilNode *pNode = NewTriggerNode();
         pNode->m_strName = szTarget;
@@ -113,7 +113,7 @@ void ATriggerUtil::ClearTargets()
         lbl_80197400.PushBack(m_oList.PopBack());
 }
 
-void Unk7F13F0E4()
+void InitNodePool()
 {
     FillNodePool();
 }

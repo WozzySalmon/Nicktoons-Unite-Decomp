@@ -51,7 +51,7 @@ TUnk7F129738 *TUnk7F12AB84::TakeDoodle()
 
 void TUnk7F12AB84::ReturnDoodle(TUnk7F129738 *a_pObj)
 {
-    a_pObj->Unk7F129E50();
+    a_pObj->Stop();
     m_oList.Push(a_pObj);
 }
 

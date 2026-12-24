@@ -64,12 +64,12 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_phaseglow", 0);
-        m_apModels[0] = pManager->Unk7F05F25C(oName);
+        m_apModels[0] = pManager->CreateInstance(oName);
     }
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_phaseglowadd", 0);
-        m_apModels[1] = pManager->Unk7F05F25C(oName);
+        m_apModels[1] = pManager->CreateInstance(oName);
     }
     for (TINT i = 0; i < 2; i++) {
         m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -95,12 +95,12 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
 TUnk7F1D9EBC::~TUnk7F1D9EBC()
 {
     for (TINT i = 0; i < 2; i++) {
-        lbl_801958A0->Unk7F05F410(m_apModels[i]);
+        lbl_801958A0->DestroyInstance(m_apModels[i]);
         m_apModels[i] = TNULL;
     }
 }
 
-void TUnk7F1D9EBC::Unk7F1DA1A4(TINT a_iKey)
+void TUnk7F1D9EBC::Start(TINT a_iKey)
 {
     TUnk7F1E4F50 *pFirst = &m_oUnk08;
     m_iKey = a_iKey;
@@ -124,7 +124,7 @@ void TUnk7F1D9EBC::Unk7F1DA1A4(TINT a_iKey)
     m_apModels[1]->SetVisible(0);
 }
 
-void TUnk7F1D9EBC::Unk7F1DA2C8()
+void TUnk7F1D9EBC::Restart()
 {
     m_fTimer = 0.5f;
     m_oUnk08.Unk7F1E5038();
@@ -138,7 +138,7 @@ void TUnk7F1D9EBC::Unk7F1DA2C8()
 // curves and fades out over the last 0.225 seconds; the second shows 0.066
 // seconds in (the timer starts at 0.5) and follows the last two curves.
 // Returns TFALSE once the glow has run out.
-TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
 {
     TFLOAT fOld = m_fTimer;
     if (fOld <= 0.0f) {
@@ -185,7 +185,7 @@ TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void TUnk7F1D9EBC::Unk7F1DA56C()
+void TUnk7F1D9EBC::UpdateBillboards()
 {
     if (m_fTimer > 0.0f) {
         TVector4 vColour;

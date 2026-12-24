@@ -14,8 +14,8 @@ TDEFINE_CLASS(APropTriggerSS, APropTrigger, 0x10000, 16);
 void APropTriggerSS::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069F8C(m_strSequence, "Sequence");
-    a_pProperties->Unk7F069CC4(m_iUnk100, "EndLevel");
+    a_pProperties->GetString(m_strSequence, "Sequence");
+    a_pProperties->GetIntAsBool(m_iUnk100, "EndLevel");
 }
 
 void APropTriggerSS::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

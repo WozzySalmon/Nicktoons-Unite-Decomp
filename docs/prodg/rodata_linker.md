@@ -419,7 +419,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   function's constants. If the original reads the table through `r13` and
   has no such copy, it was a file-level `static const` (game/Unk7F1DDAA8.cpp).
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1808-L1811 -->
 - **`TSTRIPPED inline` functions in a header put their strings in every
@@ -615,7 +615,7 @@ look at what is missing, extra, or in another order:
   function used only through its address (a draw callback passed as a
   pointer) works the same way: defined `inline`, it is written after the
   inline virtuals with its constants after the vtable (game/Unk7F1D41B4's
-  `Unk7F1D5004`).
+  `ShakeUpgradeTextCallback`).
 
 <!-- archive: L2722-L2723 -->
 - **Deferred inline order** is definition order: the original's search
@@ -664,7 +664,7 @@ look at what is missing, extra, or in another order:
   at their first use, so a literal a dropped function and a kept one both
   use sits with the dropped function's data. Unk7F1D08E0's pool has
   `L"Maximum weapon name width"` and `L"???"` before `Create`'s data,
-  though only `Unk7F1D3274` (later) still uses `L"???"`; a `TSTRIPPED`
+  though only `UpdateUpgradeBars` (later) still uses `L"???"`; a `TSTRIPPED`
   placeholder returning both, defined before `Create`, matched the pool.
 
 - **A float word ahead of the function's other literals, with its `lis` held

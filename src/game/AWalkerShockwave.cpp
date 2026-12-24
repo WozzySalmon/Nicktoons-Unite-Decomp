@@ -39,7 +39,7 @@ AWalkerShockwave::AWalkerShockwave()
 
     CreateAnimations();
 
-    m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));
+    m_pModel = lbl_801958A0->CreateInstance(TString8("fx_walkershockwaveadd", TNULL));
 
     m_pModel->SetBlendModeByClass();
     SetMatrix(TMatrix44::IDENTITY);
@@ -51,7 +51,7 @@ AWalkerShockwave::~AWalkerShockwave()
     AModelInstance *pOldModel = m_pModel.Get();
     if (pOldModel) {
         m_pModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pOldModel);
+        lbl_801958A0->DestroyInstance(pOldModel);
     }
 
     {

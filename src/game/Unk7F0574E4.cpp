@@ -1,4 +1,4 @@
-// Unit 0x7F0574E4-0x7F057970: Unk7F0574E4.
+// Unit 0x7F0574E4-0x7F057970: LoadLighting.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
@@ -70,31 +70,31 @@ extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
 extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
 
 // Interpolates two matrices row by row.
-void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
 
 extern TTRB *lbl_80195860 __asm__("lbl_80195860");
 
 // Loads the level's lighting file (its "Main" symbol is the lighting
 // object) and applies it; if the load fails the file is dropped again.
-void ARenderer::Unk7F0574E4(const TCHAR *a_szPath)
+void ARenderer::LoadLighting(const TCHAR *a_szPath)
 {
-    Unk7F0578B0();
+    UnloadLighting();
     lbl_80195860 = new TTRB;
     if (lbl_80195860->Load(a_szPath, 0) != 0) {
         if (lbl_80195860)
             delete lbl_80195860;
         lbl_80195860 = TNULL;
-        Unk7F057580();
+        SetAmbientColour();
         return;
     }
     lbl_80195864 = (TUnk80195864 *)lbl_80195860->GetSymbolAddress("Main");
-    Unk7F057580();
+    SetAmbientColour();
 }
 
 // Sets the context's ambient colour from the first packed colour.
-void ARenderer::Unk7F057580()
+void ARenderer::SetAmbientColour()
 {
-    Unk7F057650();
+    SetSunLight();
     TINT iR = lbl_80195864->m_aucSource0[0];
     TINT iG = lbl_80195864->m_aucSource0[1];
     TINT iB = lbl_80195864->m_aucSource0[2];
@@ -106,7 +106,7 @@ void ARenderer::Unk7F057580()
 }
 
 // Hands the lighting object's sun direction and colour to the renderer.
-void ARenderer::Unk7F057650()
+void ARenderer::SetSunLight()
 {
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TMatrix44 mDirection = TMatrix44::ZERO;
@@ -125,7 +125,7 @@ void ARenderer::Unk7F057650()
 }
 
 // Drops the lighting file and points the lighting object at the defaults.
-void ARenderer::Unk7F0578B0()
+void ARenderer::UnloadLighting()
 {
     if (lbl_80195860)
         delete lbl_80195860;
@@ -133,7 +133,7 @@ void ARenderer::Unk7F0578B0()
     lbl_80195864 = (TUnk80195864 *)lbl_800B7FA0;
 }
 
-void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)
+void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)
 {
     TVector4 *pOut = (TVector4 *)a_pOut;
     const TVector4 *pStart = (const TVector4 *)a_pStart;

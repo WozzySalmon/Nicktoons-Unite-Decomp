@@ -51,7 +51,7 @@ void APropMiniGameTrigger::ProcessParams(AEntityParams *a_pProperties)
     APropTrigger::ProcessParams(a_pProperties);
 
     TPString8 strName;
-    a_pProperties->Unk7F06A0D4(strName, "MiniGame");
+    a_pProperties->GetValue(strName, "MiniGame");
     m_iUnk100 = GetMiniGameType(strName.GetString8().m_pBuffer);
 }
 

@@ -26,7 +26,7 @@ void TUnk7F1ACA78::Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtent
     }
 }
 
-TBOOL TUnk7F1ACA78::Unk7F1ACB20(const TVector3 *a_pPoint)
+TBOOL TUnk7F1ACA78::TouchesPoint(const TVector3 *a_pPoint)
 {
     TBOOL bResult = TFALSE;
     if (ContainsPoint(*a_pPoint) || IntersectsSphere(*(const TSphere *)a_pPoint))
@@ -70,14 +70,14 @@ AAIJumpTrajectory::AAIJumpTrajectory(TVector4 &a_rOut, const TVector4 &a_rStart,
     m_fUnk34 = 0.0f;
     m_fUnk38 = 1.0f;
     m_iUnk3C = 0;
-    Unk7F1ACD90(a_rOut, a_rStart, a_rEnd, a_fValue);
+    Create(a_rOut, a_rStart, a_rEnd, a_fValue);
 }
 
 AAIJumpTrajectory::~AAIJumpTrajectory()
 {
 }
 
-void AAIJumpTrajectory::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
+void AAIJumpTrajectory::Create(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
 {
     m_fUnk30 = 0.0f;
     TFLOAT fA = a_rOut.y * (a_rStart.y - a_fValue);
@@ -93,19 +93,19 @@ void AAIJumpTrajectory::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, 
     m_vUnk20 = a_rStart;
     m_fUnk30 = m_fUnk34;
     TVector4 vPos;
-    Unk7F1ACF3C(vPos, 0.0f);
+    GetPosition(vPos, 0.0f);
     vPos.Substract(a_rEnd);
     m_fUnk30 = 0.0f;
     m_iUnk3C = 1;
 }
 
-TBOOL AAIJumpTrajectory::Unk7F1ACF14(TFLOAT a_fDeltaTime)
+TBOOL AAIJumpTrajectory::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk30 = m_fUnk30 + a_fDeltaTime * m_fUnk38;
     return m_fUnk30 <= m_fUnk34;
 }
 
-void AAIJumpTrajectory::Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue)
+void AAIJumpTrajectory::GetPosition(TVector4 &a_rOut, TFLOAT a_fValue)
 {
     TFLOAT fTime = m_fUnk30 + a_fValue;
     if (fTime > m_fUnk34)

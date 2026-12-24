@@ -28,10 +28,10 @@ TINT PickRandomPickup(TINT iType) __asm__("fn_7F16C240");
 TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT GetMaterialKind(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
 TINT GetPieceCount(TINT a_iUnk) __asm__("fn_7F16C440");
-TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
 // The random-vector helper (game/Unk7F1AA84C.cpp) returns the vector by
 // value: the caller passes the result's address as a hidden first argument.
-TVector4 Unk7F1AAA8C(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 TDEFINE_CLASS(APropBreakable, APropPickupable, 0x10000, 16);
 
 APropBreakable::APropBreakable()
@@ -67,14 +67,14 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
     APropPickupable::ProcessParams(a_pProperties);
 
     TPString8 oString;
-    a_pProperties->Unk7F069F8C(oString, "Type");
+    a_pProperties->GetString(oString, "Type");
     m_iUnk260 = PickRandomPickup(GetPickupKind(oString.GetString8().m_pBuffer));
-    a_pProperties->Unk7F069F8C(oString, "DebrisType");
+    a_pProperties->GetString(oString, "DebrisType");
     m_iUnk25C = GetMaterialKind(oString.GetString8().m_pBuffer);
 
-    a_pProperties->Unk7F069AA8(m_iUnk264, "HitPoints");
+    a_pProperties->GetInt(m_iUnk264, "HitPoints");
     m_iUnk268 = m_iUnk264;
-    a_pProperties->Unk7F069CC4(m_bUnk294, "Pickupable");
+    a_pProperties->GetIntAsBool(m_bUnk294, "Pickupable");
 }
 
 void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk)
@@ -114,7 +114,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     T2DynamicVector<TUnk7F1615ECEntry>::Iterator itFound = m_oVec270.Find(oEntry);
     if (m_oVec270.End() == itFound) {
         m_oVec270.PushBack(oEntry);
-        m_iUnk268 -= Unk7F0768D4(a_iUnk);
+        m_iUnk268 -= GetAttackDamage(a_iUnk);
     }
 
     switch (a_iUnk) {
@@ -160,8 +160,8 @@ void APropBreakable::Unk96()
     if (m_iUnk25C != 0xC) {
         AProjectileDebris *aDebris[10];
         for (TINT i = 0; i < 10; i++) {
-            vDir = Unk7F1AAA8C(2, m_fUnk250, m_fUnk254, 4);
-            aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPos, vDir);
+            vDir = GetRandomThrowVelocity(2, m_fUnk250, m_fUnk254, 4);
+            aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Fire(7, vPos, vDir);
             if (aDebris[i]) {
                 aDebris[i]->SetMaterial(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
                 aDebris[i]->m_pUnk40 = this;
@@ -189,7 +189,7 @@ void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 
 void APropBreakable::DropPickup()
 {
-    TVector4 vUnk = Unk7F1AAA8C(2, 3.0f, 6.0f, 4);
+    TVector4 vUnk = GetRandomThrowVelocity(2, 3.0f, 6.0f, 4);
     ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->TakePickup(m_iUnk260);
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.

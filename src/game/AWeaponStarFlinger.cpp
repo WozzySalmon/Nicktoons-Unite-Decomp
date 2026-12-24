@@ -119,7 +119,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TVector4 oDirection = a_rVec * fSpeed;
     oDirection.w = 1.0f;
 
-    TUnk7F16D7CC *pOwner = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(6, oPos, oDirection);
+    TUnk7F16D7CC *pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);
     if (pOwner != TNULL) {
         ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
         if (a_bUnk == 1)
@@ -157,14 +157,14 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
 
-        pOwner = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(6, oPos, oDirection);
+        pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pOwner != TNULL)
             ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
 
         oQuat.Unk7F294BB0(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
-        pOwner = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(6, oPos, oDirection);
+        pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pOwner != TNULL)
             ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
     }

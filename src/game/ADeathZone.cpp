@@ -71,13 +71,13 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
     TVector4 oVector;
     const char *szDimensions = "AABBDimensions";
-    a_pProperties->Unk7F069EB8(oVector, szDimensions);
+    a_pProperties->GetValue(oVector, szDimensions);
     SetHalfSize(oVector);
     UpdateRadius();
     m_pUnk20->m_vUnk20 = oVector;
 
     const char *szRespawn = "RespawnPoints";
-    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0(szRespawn);
+    TUnk7F0699C0 *pProperty = a_pProperties->FindParam(szRespawn);
     if (pProperty != TNULL) {
         if (pProperty->m_iUnk08 == 7) {
             const char **pString = pProperty->m_pUnk10;

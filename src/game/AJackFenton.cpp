@@ -86,9 +86,9 @@ AJackFenton::AJackFenton()
         TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
     ((AAIBehaviour *)m_oComponents.GetBehaviour())->SetPathNode(pJack);
 
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pEntity, 1.5f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pEntity, 1.5f);
 
-    m_aGloves[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveleft", TNULL));
+    m_aGloves[0] = lbl_801958A0->CreateInstance(TString8("fx_jackfentongloveleft", TNULL));
     m_aGloves[0]->SetVisible(0);
     m_aGloves[0]->SetMatrix(TMatrix44::IDENTITY);
     m_aGloves[0]->SetBlendModeAlpha();
@@ -99,7 +99,7 @@ AJackFenton::AJackFenton()
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
         m_iUnk414 = ref->GetBone(TString8("c_l_hand", TNULL));
     }
-    m_aGloves[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveright", TNULL));
+    m_aGloves[1] = lbl_801958A0->CreateInstance(TString8("fx_jackfentongloveright", TNULL));
     m_aGloves[1]->SetVisible(0);
     m_aGloves[1]->SetMatrix(TMatrix44::IDENTITY);
     m_aGloves[1]->SetBlendModeAlpha();
@@ -119,7 +119,7 @@ AJackFenton::~AJackFenton()
         if (m_aGloves[i]) {
             AModelInstance *pGlove = m_aGloves[i].Get();
             m_aGloves[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pGlove);
+            lbl_801958A0->DestroyInstance(pGlove);
         }
     }
     if (m_pUnk3B4 != TNULL)
@@ -133,7 +133,7 @@ void *AJackFenton::CreateBehaviour()
     pBehaviour->Unk10(pEntity);
     pBehaviour->m_pUnk0C = pEntity;
     pBehaviour->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
-    pEntity->m_oComponents.Unk7F074AB4(pBehaviour);
+    pEntity->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -144,7 +144,7 @@ void AJackFenton::CreateSchedule()
     pSchedule->Unk10(pEntity);
     pSchedule->m_pUnk0C = pEntity;
     pSchedule->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
-    pEntity->m_oComponents.Unk7F074AB4(pSchedule);
+    pEntity->m_oComponents.AddComponent(pSchedule);
 }
 
 void AJackFenton::Reset(TINT a_iUnk)
@@ -231,7 +231,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
         else if (GetState() == 0x5D)
             iType = 0x1F;
         vUp.Multiply(3.0f);
-        m_oComponents.m_pMotor->Unk7F0BB154(vUp, 0.15f, -15.0f);
+        m_oComponents.m_pMotor->Push(vUp, 0.15f, -15.0f);
         if (lbl_801973DC == 0) {
             lbl_801973D8 = Unk7F312390(DegreesToRadians(35.0f));
             lbl_801973DC = 1;

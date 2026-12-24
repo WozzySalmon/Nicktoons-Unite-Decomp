@@ -20,7 +20,7 @@ extern T2GlobalAllocator lbl_80197624;
 
 // TTRUE if the owner's state a_iState is a moving one (in
 // game/Unk7F074AB4.cpp).
-TBOOL Unk7F074A30(TINT a_iState);
+TBOOL IsJumpState(TINT a_iState);
 
 typedef AAISchedule::CustomInterruptMap InterruptMap;
 typedef InterruptMap::Tree InterruptTree;
@@ -357,13 +357,13 @@ void AAISchedule::UpdateMoveTask(TFLOAT a_fDeltaTime)
     }
 
     TINT iMoveState = GetMoveState();
-    TBOOL bWasMoving = Unk7F074A30(iMoveState);
+    TBOOL bWasMoving = IsJumpState(iMoveState);
     TBOOL bStarted = TFALSE;
     if (bWasMoving)
-        bStarted = Unk7F074A30(((ANTWorldEntity *)m_pUnk0C)->GetState()) == TFALSE;
+        bStarted = IsJumpState(((ANTWorldEntity *)m_pUnk0C)->GetState()) == TFALSE;
     TBOOL bStopped = TFALSE;
     if (!bWasMoving)
-        bStopped = Unk7F074A30(((ANTWorldEntity *)m_pUnk0C)->GetState()) == TTRUE;
+        bStopped = IsJumpState(((ANTWorldEntity *)m_pUnk0C)->GetState()) == TTRUE;
     if (bStarted || bStopped) {
         if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), m_pUnk18->GetCurrentTask()))
             ((ANTWorldEntity *)m_pUnk0C)->SetState(iMoveState, -1.0f);

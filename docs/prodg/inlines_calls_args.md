@@ -34,7 +34,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`x = f(2, 3.0f);`, `TVector4 v = f(...)` for a new variable). The
   caller passes the temporary's address as a hidden first argument, which
   gives the original's argument order and frees the temporary's slot after
-  the statement. Unk7F1AA84C's `Unk7F1AAA8C`: TUnk7F1FE5D0's debris loop
+  the statement. GetRandomInBox's `GetRandomThrowVelocity`: TUnk7F1FE5D0's debris loop
   went from 3 differing instructions to a match, APlayerEntity's
   fn_7F0A2940 from 36 to 8 and Unk7F1617F0's fn_7F1670AC from 12 to 9;
   the definition matches with `return oVec;`.
@@ -266,7 +266,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
 
 <!-- archive: L1035-L1035 -->
-- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.DotProduct3(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
+- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.DotProduct3(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::UpdatePhysics, 16 off until both dot products used `DotProduct3`).
 
 - **Colour bytes taken apart early and packed only after a call**
   (`srwi rA,c,24; extrwi rB,c,8,8; extrwi rC,c,8,16` among earlier calls,
@@ -284,7 +284,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1052-L1052 -->
 - A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0x10)` doesn't. The original's virtual calls on an `AEnemy` held as an `ANTCharEntity *` have no test.
 
-## Findings from the camera controller unit (Unk7F06FAC0)
+## Findings from the camera controller unit (Init)
 
 <!-- archive: L1084-L1084 -->
 - A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory temporary with `lwz`/`stw` (integer registers), as the original does for such temporaries; a plain `1.0f` is kept in a float register. Don't fake that with a meaningless call such as `TMath::Max(1.0f, 1.0f)` (tried in fn_7F072400 and removed: not natural code).
@@ -481,7 +481,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   CSE folds `0(reg)` back to the frame offset but keeps `4(reg)`, and GCSE
   shares the addresses across the calls. Plain `oFormat.m_aStreamFormats[i]`
   folds every store into the frame; references per element get the frame
-  size but not `&oFormat` (Unk7F062310, 184 differing instructions to 0
+  size but not `&oFormat` (CreateResources, 184 differing instructions to 0
   together with one reused `pResource` local for three `CreateResource`
   results).
 
@@ -685,14 +685,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   is read through a saved address register (AProjectileDrip's drag step:
   `{ TVector4 vStep = v * -k * dt; m_vUnk20.Add(vStep); }`).
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1797-L1802 -->
 - **OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`** (`TMatrix44 temp
   = *this; Multiply(temp, rhs);`) copies through the `this` pseudo: the
   64-byte copy loop uses `r9` for the source and `r11` for the destination,
   and the call recomputes `addi r4,r1,temp`. A plain `TMatrix44 tmp = *p;
-  p->Multiply(tmp, x)` swaps the two registers. Unk7F067CF8 has it as a
+  p->Multiply(tmp, x)` swaps the two registers. GetHitVertices has it as a
   file-local static inline helper.
 
 <!-- archive: L1803-L1807 -->
@@ -1245,7 +1245,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`cmpwi crN,p,0; beq` around the `addi`, the test often kept in a CR
   field for the next cast). An original that also re-reads the element
   for every test (`lwz; lwzx` before each call) wrote `a[i]->` each time
-  instead of a local (TUnk7F129738::Unk7F12A46C, 86.8% to 100% with a
+  instead of a local (TUnk7F129738::LureNearby, 86.8% to 100% with a
   constructor clearing the candidate list's count).
 - **A `clrlwi rX,rP,16` of a parameter kept apart from its
   one use means a 32-bit parameter cut into a 16-bit local.** ProDG
@@ -1284,12 +1284,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference (`static inline void CopyAxis(TVector4 &d, const TVector4 &a)
   { d = a; d.w = 1.0f; }`). Written in the caller (`v = a; v.w = 1.0f;`,
   or through `AsArray()[3]`) the constant loads after the first store.
-  Matched TUnk80195960's four camera pans and Unk7F072AA4 (Astra) and
+  Matched TUnk80195960's four camera pans and GetForward (Astra) and
   ASoundManager::OnUpdate's listener axes (17 -> 0); the same idea built
   A2GUIRenderer::SetTransform's matrix (`MakeGUITransformMatrix(TMatrix44 &,
   const T2GUITransform &)`). It is not general: at other `v = a; v.w = 1`
   sites it changed nothing or made them worse.
-- **The same with four floats and no copy:** Unk7F06878C stores a plane's
+- **The same with four floats and no copy:** SweptSphereVsBox stores a plane's
   normal with w 1.0f twelve times. Written as
   `a_pOut->Set(n.x, n.y, n.z, 1.0f)` the `1.0f` loads after z; the
   original loads it after x, before y and z (38 instructions off). Through
@@ -1467,7 +1467,7 @@ Check them before treating a swap as an allocation tie.
 - **A callee declared with a return value nobody uses** makes its result copy a
   user of r3, which changes the order of the argument moves before the call.
   If a caller's `mr r3` is in the wrong place, check whether the callee is
-  really `void` (Unk7F1ACD90).
+  really `void` (Create).
 - A `TINT` passed through an inline that returns `TUINT16` and used as an `int`
   gives `mr` where a cast gives `clrlwi` (`MeshSize`, `SegmentSize`).
 - A `const TVector4 &rcPos = m_vPos;` before the reads tells alias analysis

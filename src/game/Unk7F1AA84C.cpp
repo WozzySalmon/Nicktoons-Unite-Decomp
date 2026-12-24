@@ -6,7 +6,7 @@
 #include "game/Unk7F1AA84C.h"
 #include "game/ARandom.h"
 
-TVector4 &Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+TVector4 &GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TVector4 oVec;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -27,7 +27,7 @@ TVector4 &Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, T
     return a_rOut;
 }
 
-TVector4 Unk7F1AAA8C(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     TVector4 oVec = TVector4::VEC_ZERO;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -65,7 +65,7 @@ TFLOAT TUnk7F1AA84C::UnkStrippedZero()
     return 0.0f;
 }
 
-TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax)
+TINT GetRandomInt(TINT a_iMin, TINT a_iMax)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 

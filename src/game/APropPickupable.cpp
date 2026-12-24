@@ -112,22 +112,22 @@ void APropPickupable::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TFLOAT fWeight;
-    if (a_pProperties->Unk7F069C10(fWeight, "ObjectWeight"))
+    if (a_pProperties->GetFloat(fWeight, "ObjectWeight"))
         m_fUnk190 = fWeight;
     TINT iBreakOnThrow;
-    if (a_pProperties->Unk7F069CC4(iBreakOnThrow, "BreakOnThrow"))
+    if (a_pProperties->GetIntAsBool(iBreakOnThrow, "BreakOnThrow"))
         m_iUnk18C = iBreakOnThrow;
     TINT iDamageEnemies;
-    if (a_pProperties->Unk7F069CC4(iDamageEnemies, "DamageEnemies"))
+    if (a_pProperties->GetIntAsBool(iDamageEnemies, "DamageEnemies"))
         m_iUnk188 = iDamageEnemies;
     TINT iRespawn;
-    if (a_pProperties->Unk7F069CC4(iRespawn, "Respawn"))
+    if (a_pProperties->GetIntAsBool(iRespawn, "Respawn"))
         m_iUnk1A4 = iRespawn;
     TINT iRespawnOnBreak;
-    if (a_pProperties->Unk7F069CC4(iRespawnOnBreak, "RespawnOnBreak"))
+    if (a_pProperties->GetIntAsBool(iRespawnOnBreak, "RespawnOnBreak"))
         m_iUnk1A8 = iRespawnOnBreak;
     TINT iCanBeThrown;
-    if (a_pProperties->Unk7F069CC4(iCanBeThrown, "CanBeThrown"))
+    if (a_pProperties->GetIntAsBool(iCanBeThrown, "CanBeThrown"))
         m_iUnk1FC = iCanBeThrown;
 }
 

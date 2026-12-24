@@ -19,7 +19,7 @@ TUnk80195D60::TUnk80195D60()
     }
 }
 
-void TUnk80195D60::Unk7F1E1590(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iKind,
+void TUnk80195D60::StartSplash(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iKind,
                                TFLOAT a_fScale)
 {
     TUnk7F1E0E88 *pSplash = GetFreeSplash(a_iKind);

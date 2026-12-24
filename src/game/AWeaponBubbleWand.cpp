@@ -21,7 +21,7 @@ AWeaponBubbleWand::AWeaponBubbleWand()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("bob_bubblewand", 0);
-        m_pUnk04 = pManager->Unk7F05F25C(oName);
+        m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
@@ -38,7 +38,7 @@ AWeaponBubbleWand::~AWeaponBubbleWand()
     AModelInstance *pModel = m_pUnk04;
     if (pModel) {
         m_pUnk04 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     TUnk7F1277E8 *pUnk = TUnk7F1277E8::ms_pSingleton;
     if (pUnk)

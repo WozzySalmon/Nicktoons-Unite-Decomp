@@ -87,7 +87,7 @@ void Unk8003C60C(void *a_pTexture, void *a_pRegion, TINT a_iUnk) __asm__("fn_800
 
 void Unk8003CA5C(TUINT8 *a_pRegion) __asm__("fn_8003CA5C");
 
-TUINT8 *TUnk7F0613D4::Unk7F06139C()
+TUINT8 *TUnk7F0613D4::ResetTextureRegions()
 {
     TUINT8 *pRegion = lbl_80125780;
     Unk8003CA5C(pRegion);
@@ -149,7 +149,7 @@ void TUnk7F0613D4::EndSKU()
 {
     if (lbl_801958C0 != 0) {
         m_iUnk530 = ((TINT)TOrderTable::Unk7F2B30A4(0x3C020) + 0x1F) & ~0x1F;
-        lbl_80197354 = Unk8003CBD0((void *)Unk7F06139C);
+        lbl_80197354 = Unk8003CBD0((void *)ResetTextureRegions);
         Unk8003A720();
         Unk8003E050(1);
         for (TINT i = 0; i < 2; i++) {
@@ -161,52 +161,52 @@ void TUnk7F0613D4::EndSKU()
             Unk8003C488(lbl_80125740[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
             Unk8003CBF8(lbl_80125740[i], lbl_801257E0 + i * 0x10);
         }
-        Unk7F061CC8();
-        Unk7F0620B0(0, 0, 1);
+        SetUpPieceDrawing();
+        CopyPiece(0, 0, 1);
         Unk8003DFD0(1, 4, 0, 0xF);
         if (lbl_801958C4 != 0) {
-            Unk7F061F18(1, 0.0f, 0.0f, 0xFF);
+            DrawPiece(1, 0.0f, 0.0f, 0xFF);
             Unk8003CBD0(lbl_80197354);
             Unk8003A67C();
             TOrderTable::Unk7F2B30F8();
             return;
         }
         for (TINT j = 0; j < 4; j++)
-            Unk7F061F18(j + 1, 0.0f, 0.0f, 0xFF);
+            DrawPiece(j + 1, 0.0f, 0.0f, 0xFF);
         Unk8003DFD0(1, 4, 1, 0xF);
         if (lbl_801958C8 != 0) {
-            Unk7F0620B0(4, 1, 0);
-            Unk7F061F18(4, lbl_801958CC, 0.0f, 0x7F);
-            Unk7F061F18(4, -lbl_801958CC, -lbl_801958CC, 0x55);
-            Unk7F061F18(5, -lbl_801958CC, lbl_801958CC, 0x3F);
+            CopyPiece(4, 1, 0);
+            DrawPiece(4, lbl_801958CC, 0.0f, 0x7F);
+            DrawPiece(4, -lbl_801958CC, -lbl_801958CC, 0x55);
+            DrawPiece(5, -lbl_801958CC, lbl_801958CC, 0x3F);
         }
         if (lbl_801958D0 != 0) {
-            Unk7F0620B0(4, 0, 0);
-            Unk7F061F18(3, lbl_801958D4, 0.0f, 0x7F);
-            Unk7F061F18(3, -lbl_801958D4, -lbl_801958D4, 0x55);
-            Unk7F061F18(3, -lbl_801958D4, lbl_801958D4, 0x3F);
+            CopyPiece(4, 0, 0);
+            DrawPiece(3, lbl_801958D4, 0.0f, 0x7F);
+            DrawPiece(3, -lbl_801958D4, -lbl_801958D4, 0x55);
+            DrawPiece(3, -lbl_801958D4, lbl_801958D4, 0x3F);
         }
         if (lbl_801958D8 != 0) {
-            Unk7F0620B0(3, 0, 0);
-            Unk7F061F18(2, lbl_801958DC, 0.0f, 0x7F);
-            Unk7F061F18(2, -lbl_801958DC, -lbl_801958DC, 0x55);
-            Unk7F061F18(2, -lbl_801958DC, lbl_801958DC, 0x3F);
+            CopyPiece(3, 0, 0);
+            DrawPiece(2, lbl_801958DC, 0.0f, 0x7F);
+            DrawPiece(2, -lbl_801958DC, -lbl_801958DC, 0x55);
+            DrawPiece(2, -lbl_801958DC, lbl_801958DC, 0x3F);
         }
         if (lbl_801958E0 != 0) {
-            Unk7F0620B0(2, 0, 0);
-            Unk7F061F18(1, lbl_801958E4, 0.0f, 0x7F);
-            Unk7F061F18(1, -lbl_801958E4, -lbl_801958E4, 0x55);
-            Unk7F061F18(1, -lbl_801958E4, lbl_801958E4, 0x3F);
+            CopyPiece(2, 0, 0);
+            DrawPiece(1, lbl_801958E4, 0.0f, 0x7F);
+            DrawPiece(1, -lbl_801958E4, -lbl_801958E4, 0x55);
+            DrawPiece(1, -lbl_801958E4, lbl_801958E4, 0x3F);
         }
-        Unk7F0620B0(1, 1, 0);
+        CopyPiece(1, 1, 0);
         Unk8003DFD0(1, 1, 0, 0xF);
         Unk8003C60C(lbl_80125740, lbl_801257E0, 0);
-        Unk7F061F68(0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
+        DrawQuad(0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
         Unk8003C60C(lbl_80125760, lbl_801257F0, 0);
-        Unk7F061F68(0xF0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
+        DrawQuad(0xF0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
         Unk8003C788(m_aObjects[1], 0);
         Unk8003DFD0(1, 1, 1, 0xF);
-        Unk7F061F68(0, 0, 0x280, m_iHeight, 0.0f, 0.0f, 0xFF);
+        DrawQuad(0, 0, 0x280, m_iHeight, 0.0f, 0.0f, 0xFF);
         Unk8003CBD0(lbl_80197354);
         TOrderTable::Unk7F2B30F8();
     }
@@ -216,7 +216,7 @@ void TUnk7F0613D4::ChangeSKU(ChangeEvent *a_pEvent)
 {
 }
 
-void TUnk7F0613D4::Unk7F061CC8()
+void TUnk7F0613D4::SetUpPieceDrawing()
 {
     TINT iWidth = 640;
     Unk8003AD0C(0);
@@ -252,12 +252,12 @@ void TUnk7F0613D4::Unk7F061CC8()
     Unk80038EA4(0xD, 1);
 }
 
-void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha)
+void TUnk7F0613D4::DrawPiece(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha)
 {
-    Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_fU, a_fV, a_ucAlpha);
+    DrawQuad(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_fU, a_fV, a_ucAlpha);
 }
 
-void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
+void TUnk7F0613D4::DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
 {
     TINT16 iLeft = a_iX - 1;
     TINT16 iRight = (a_iX + a_iWidth) - 1;
@@ -288,7 +288,7 @@ void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeig
 #undef GX_VERTEX
 }
 
-void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode)
+void TUnk7F0613D4::CopyPiece(TINT a_iIndex, TINT a_iObject, TINT a_iMode)
 {
     TINT iFormat = 5;
     TINT iWidth;

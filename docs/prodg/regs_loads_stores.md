@@ -318,7 +318,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1051-L1051 -->
 - `TString8::Format` returns `*this`: `TGUIManager::Error(str.Format(...))` leaves the address in r3 for the call (no reload), `str.Format(...); Error(str)` reloads it.
 
-## Findings from the camera controller unit (Unk7F06FAC0)
+## Findings from the camera controller unit (Init)
 
 <!-- archive: L1083-L1083 -->
 - A local that must live on the stack (floats the original stores and reloads around calls) is best declared as a `TVector3` and assigned member by member; plain `TFLOAT` locals stay in callee-saved registers. Stack slot order follows declaration order, so declare scratch vectors (`vDelta`) before the ones copied from the camera.
@@ -437,7 +437,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   through an inline `operator[]`: AGndMotorComponent's 4.8 KB
   fn_7F0B7290 had every `add`/`lwzx` of its hit loop base first until the
   loop read `pHits[i]` through `TUnkRecord *pHits = &oHits[0];` (4 -> 0;
-  its sibling Unk7F0B8BC0, strength-reduced, matches with `oHits[i]`).
+  its sibling MoveOwner, strength-reduced, matches with `oHits[i]`).
 
 <!-- archive: L1288-L1290 -->
 - **`bool b = expr;`** gives `li 1; test; bne; li 0`, and `!b` for a `bool`
@@ -577,7 +577,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   AProjectileFreezeRay trail matrices) is not reproduced by references,
   casts, accessors or `+ i` forms; only an explicit integer sum gives it.
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1832-L1832 -->
 - **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/Unk7F21BEE4.cpp).
@@ -650,7 +650,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the global allocator places it after the block's locals (`f2`), and its
   loads' registers and a store order before the block change with it.
   A separate `fA` local ties every product to `fAlpha` (TUnk7F1DFF10
-  `Unk7F1E03A8`, 34 to 13 differing). The same goes for a loaded value
+  `Update`, 34 to 13 differing). The same goes for a loaded value
   whose arithmetic result gets another register (`lfs f11,0(r5)`;
   `fsubs f0,f11,f13` where this build gives `lfs f0`; `fsubs f0,f0,f13`):
   the result went into a variable that is assigned more than once, such
@@ -846,7 +846,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   its `.sbss` slot), its reads are read-only memory: CSE reuses the first
   load after later calls, so the value and its negation stay in saved FPRs
   (`lfs f31,s; fneg f30,f31` once, `stfd f30`/`f31` in the prologue).
-  Nicktoons Unite!'s TUnk7F1DFF10::Unk7F1E0024 (the frame grew to the
+  Nicktoons Unite!'s TUnk7F1DFF10::Start (the frame grew to the
   original's size); the loop form is "`const` file-scope globals hoist out
   of loops" in loops_branches_sched.md.
 
@@ -1071,7 +1071,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   address (`addi r9,r9,0x24`) and reads the others from it (`lbz r11,1(r9)`),
   the source took a pointer to the array first (`const TUINT8 *pColour =
   p->m_aucDest0;` then `pColour[0..2]`). Indexing the member each time folds
-  every offset into the loads (Unk7F0574E4 `fn_7F057650`, with
+  every offset into the loads (LoadLighting `fn_7F057650`, with
   `m.SetBasisVector4(i, v)` instead of `m.AsBasisVector4(i) = v`, which
   kept `&v` in a saved register across the `Normalise` call).
 

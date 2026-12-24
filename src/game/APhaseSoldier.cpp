@@ -108,7 +108,7 @@ APhaseSoldier::APhaseSoldier()
     oModelRef->Unk7F05D870();
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
@@ -124,7 +124,7 @@ APhaseSoldierBehaviour *APhaseSoldier::CreateBehaviour()
     pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&this->m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -134,7 +134,7 @@ void APhaseSoldier::CreateSchedule()
     pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&this->m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void APhaseSoldier::Reset(TINT a_iUnk)
@@ -217,7 +217,7 @@ void APhaseSoldier::StartSummon()
     oQuat.MatToQuat(pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
-    TUnk7F0C4380 *pSummoned = TUnk80195AE0::GetSingleton()->Unk7F0C4380(
+    TUnk7F0C4380 *pSummoned = TUnk80195AE0::GetSingleton()->SpawnEnemy(
         iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->AddClone(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
@@ -235,7 +235,7 @@ TBOOL APhaseSoldier::CanSummon()
     m_iTargetCount600 = 0;
     for (TUINT i = 0; i < 4; i++) {
         m_aiTargets604[i] = -1;
-        if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(g_aiPhaseSoldierTargets[i]) > 0) {
+        if (TUnk80195AE0::ms_pSingleton->GetNumWaiting(g_aiPhaseSoldierTargets[i]) > 0) {
             m_aiTargets604[m_iTargetCount600] = g_aiPhaseSoldierTargets[i];
             m_iTargetCount600 = m_iTargetCount600 + 1;
         }
@@ -291,14 +291,14 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(-5.0f);
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
             pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk404, oMatrix);
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
-            pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
+            pProjectile = TUnk80195C20::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
         }
@@ -307,7 +307,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
         } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
             m_iUnk40C = 0;
         } else if (pFrame->m_strName == s_strShockwave.m_oString) {
-            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
+            TUnk80195D50::ms_pSingleton->StartShockwave(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strSoundImpactPS.m_oString) {
             PlayHitSound(-1);
         }

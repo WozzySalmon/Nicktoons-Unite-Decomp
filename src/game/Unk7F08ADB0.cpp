@@ -18,18 +18,18 @@ TUnk7F08ADB0::TUnk7F08ADB0(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOA
     TFLOAT fStep = 1.0f / (TFLOAT)(TUINT)a_iCount;
     for (TUINT i = 0; i < (TUINT)a_iCount; i++)
         m_oCurve.Add((TFLOAT)i * fStep, 0.0f);
-    Unk7F08AFB0(a_oName);
+    CreateIconModel(a_oName);
 }
 
 TUnk7F08ADB0::~TUnk7F08ADB0()
 {
     if (m_pUnk64)
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pUnk64);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk64);
 }
 
-void TUnk7F08ADB0::Unk7F08AFB0(TPString8 a_oName)
+void TUnk7F08ADB0::CreateIconModel(TPString8 a_oName)
 {
-    m_pUnk64 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*a_oName);
+    m_pUnk64 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*a_oName);
     m_pUnk64->m_uiUnk14 |= 0x10;
     m_pUnk64->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pUnk64->Unk7F05CEC8(0, 0);
@@ -44,7 +44,7 @@ void TUnk7F08ADB0::Reset()
 void TUnk7F08ADB0::Unk8()
 {
     m_pUnk64->SetPosition(m_vPos);
-    TFLOAT fScale = Unk7F0883A8() * m_fUnk60;
+    TFLOAT fScale = GetDistanceScale() * m_fUnk60;
     m_pUnk64->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
     m_pUnk64->SetOpacity(m_fUnk10);
     m_pUnk64->SetFXMeshValues(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);

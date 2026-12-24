@@ -41,8 +41,8 @@ extern TPString8 lbl_80196C5C __asm__("lbl_80196C5C");
 extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 
 void Unk7F09BD5C() __asm__("SetVisible__13APlayerEntityi");
-TBOOL Unk7F074A30(TINT a_iIndex);
-TBOOL Unk7F074A60(TINT a_iIndex);
+TBOOL IsJumpState(TINT a_iIndex);
+TBOOL IsMoveState(TINT a_iIndex);
 /* fn_7F024B3C is TUnk7F0247A4::FindRef, declared in TUnk7F0247A4.h. */
 void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
 
@@ -138,10 +138,10 @@ ATimmy::ATimmy()
     ATimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "timmy";
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
-    m_aModel598[0] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("Timmy_Balloon"));
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
+    m_aModel598[0] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("Timmy_Balloon"));
     m_aModel598[0]->SetVisible(0);
-    m_aModel598[1] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("Timmy_Comic"));
+    m_aModel598[1] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("Timmy_Comic"));
     m_aModel598[1]->SetVisible(0);
     m_iBone590 = ((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef()->GetSkeletonInstance()->GetBoneID("ch_r_locator");
     m_iUnk3CC = 0x84;
@@ -162,7 +162,7 @@ ATimmy::~ATimmy()
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aModel598[i];
         m_aModel598[i] = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -182,7 +182,7 @@ void *ATimmy::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(static_cast<TObject *>(pBehaviour));
+    m_oComponents.AddComponent(static_cast<TObject *>(pBehaviour));
     return pBehaviour;
 }
 
@@ -192,7 +192,7 @@ void ATimmy::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(static_cast<TObject *>(pSchedule));
+    m_oComponents.AddComponent(static_cast<TObject *>(pSchedule));
 }
 
 void ATimmy::Tick(TFLOAT a_fDeltaTime)
@@ -893,7 +893,7 @@ TBOOL ATimmy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
 void ATimmy::UpdateAttackButton(TINT a_iUnk)
 {
-    if ((m_iUnk56C == 1 || m_iUnk56C == 2) && a_iUnk == 1 && Unk7F074A30(GetState()) == 0) {
+    if ((m_iUnk56C == 1 || m_iUnk56C == 2) && a_iUnk == 1 && IsJumpState(GetState()) == 0) {
         m_iUnk380 = 0;
         if (m_iUnk3B8 == 1)
             StopAttack();
@@ -1028,7 +1028,7 @@ void ATimmy::EndRemedy()
 
 TBOOL ATimmy::CanUseRemedy()
 {
-    if ((GetState() == 2 || Unk7F074A60(GetState())) && m_iUnk340 == 0) {
+    if ((GetState() == 2 || IsMoveState(GetState())) && m_iUnk340 == 0) {
         TBOOL bEmpty = m_iUnk2E4 + m_iUnk2F4 <= 0;
         if (!bEmpty && m_iUnk578 == 0 && m_iUnk430 == 0 && m_iUnk40C == 0 &&
             TUnk80195C40::ms_pSingleton->IsUnlocked(TUnk80195C40::GetWeaponOwner(0xD), 0xD) != 0)

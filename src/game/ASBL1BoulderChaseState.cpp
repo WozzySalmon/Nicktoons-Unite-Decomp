@@ -77,7 +77,7 @@ void ASBL1BoulderChaseState::OnInsertion()
 {
     CreateCurves("BoulderCam0", &m_vecCameras);
     CreateCurves("BoulderCamTarget0", &m_vecTargets);
-    TUnk80195960::ms_pSingleton->Unk7F070FF4(5);
+    TUnk80195960::ms_pSingleton->SetMode(5);
 
     // Each player's start and end entities are "Bstart<N>" and "Bend<N>".
     static const TCHAR *s_szStartPrefix = "Bstart";
@@ -112,7 +112,7 @@ void ASBL1BoulderChaseState::OnRemoval()
 {
     TBOOL bUnk = TUnk80195960::ms_pSingleton != TNULL;
     if (bUnk)
-        TUnk80195960::ms_pSingleton->Unk7F070FF4(2);
+        TUnk80195960::ms_pSingleton->SetMode(2);
 
     APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     for (TUINT iCount = 4; iCount != 0; iCount--) {
@@ -165,7 +165,7 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     m_fUnk94 -= a_fDeltaTime;
     if (m_fUnk94 > 0.0f) {
     } else {
-        TUnk80195960::ms_pSingleton->Unk7F071F60(0, 0.01f, 0.1f);
+        TUnk80195960::ms_pSingleton->AddShake(0, 0.01f, 0.1f);
         m_fUnk94 = 0.1f;
     }
     return TTRUE;

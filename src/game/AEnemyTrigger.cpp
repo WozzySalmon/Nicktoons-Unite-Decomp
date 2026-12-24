@@ -63,7 +63,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
             if (m_aPairs[i].m_pEnemy != TNULL) {
                 if (m_aPairs[i].m_pEnemy->Unk7F0C0800() != 1) {
                     m_aPairs[i].m_pWave->m_iUnk3C = 2;
-                    TUnk80195AE0::ms_pSingleton->Unk7F0C4630(m_aPairs[i].m_pEnemy);
+                    TUnk80195AE0::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
                     m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
                     m_aPairs[i].m_pEnemy = TNULL;
                 } else {
@@ -149,7 +149,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AEnemyTrigger::SpawnEnemy(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave)
 {
-    AEnemy *pEnemy = (AEnemy *)TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+    AEnemy *pEnemy = (AEnemy *)TUnk80195AE0::ms_pSingleton->SpawnEnemy(
         a_pWave->m_iUnk00, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
         a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pUnk40,
         a_pWave->m_ucUnk32, a_pWave->m_pUnk38, 1);
@@ -170,7 +170,7 @@ void AEnemyTrigger::RemoveEnemy(AEnemy *a_pEnemy)
     for (TINT i = 0; i < 20; i++) {
         if (m_aPairs[i].m_pEnemy == a_pEnemy) {
             m_aPairs[i].m_pWave->m_iUnk3C = 3;
-            TUnk80195AE0::ms_pSingleton->Unk7F0C4630(m_aPairs[i].m_pEnemy);
+            TUnk80195AE0::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
             m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
             m_aPairs[i].m_pEnemy = TNULL;
             return;
@@ -181,12 +181,12 @@ void AEnemyTrigger::RemoveEnemy(AEnemy *a_pEnemy)
 void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     ATriggerUtil::ProcessParams(a_pProperties);
-    TUnk7F069A64List *pList = a_pProperties->Unk7F069A64();
+    TUnk7F069A64List *pList = a_pProperties->GetList();
     if (pList == TNULL)
         return;
 
     const char *szPickupType = 0;
-    a_pProperties->Unk7F069ED8(szPickupType, "PickupType");
+    a_pProperties->GetString(szPickupType, "PickupType");
 
     TINT iIndex;
     for (iIndex = 0; iIndex < pList->m_iCount && iIndex <= 0x13; iIndex++) {
@@ -203,8 +203,8 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
         oEntry.m_ucUnk30 = 1;
         oEntry.m_ucUnk31 = 1;
 
-        pDesc->Unk7F069F8C(oEntry.m_strUnk34, "Target");
-        pDesc->Unk7F069ED8((const char *&)oEntry.m_pUnk40, "NextWaypoint");
+        pDesc->GetString(oEntry.m_strUnk34, "Target");
+        pDesc->GetString((const char *&)oEntry.m_pUnk40, "NextWaypoint");
 
         if (szPickupType != TNULL) {
             oEntry.m_ucUnk32 = (TINT8)PickRandomPickup(GetPickupKind(szPickupType));
@@ -215,10 +215,10 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 
     ANTWorldEntity::ProcessParams(a_pProperties);
     ReserveEnemies();
-    a_pProperties->Unk7F069CC4(m_bUnkF8, "TriggerOnce");
-    a_pProperties->Unk7F069F8C(m_strUnkFC, "Stopper");
-    a_pProperties->Unk7F069ED8(m_szUnk1C0, "NextWaypoint");
-    a_pProperties->Unk7F069AA8(m_iUnk104, "EnemyWavesCount");
+    a_pProperties->GetIntAsBool(m_bUnkF8, "TriggerOnce");
+    a_pProperties->GetString(m_strUnkFC, "Stopper");
+    a_pProperties->GetString(m_szUnk1C0, "NextWaypoint");
+    a_pProperties->GetInt(m_iUnk104, "EnemyWavesCount");
 }
 
 void AEnemyTrigger::PostCreate()

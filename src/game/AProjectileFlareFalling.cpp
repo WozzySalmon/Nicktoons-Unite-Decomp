@@ -47,7 +47,7 @@ void AProjectileFlareFalling::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_
             m_pUnk44->m_fUnk5C = 1.5625f;
         }
     }
-    m_oUnk5C.Unk7F1E1740();
+    m_oUnk5C.Start();
 }
 
 void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
@@ -91,7 +91,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     if (m_pUnk44) {
         m_pUnk44->m_vUnk10 = m_vUnk10;
     }
-    m_oUnk5C.Unk7F1E18F0();
+    m_oUnk5C.UpdateBelowOwner();
     IgniteNearby(5.0f);
 }
 
@@ -133,7 +133,7 @@ void AProjectileFlareFalling::Unk06()
         m_pUnk48->Kill();
         m_pUnk48 = TNULL;
     }
-    m_oUnk5C.Unk7F1E187C();
+    m_oUnk5C.Stop();
     m_iUnk40 = 0;
 }
 

@@ -91,7 +91,7 @@ ASandy::ASandy(const TCHAR *a_szName)
     m_fUnk80 = 0.4f;
     SetHalfSize(TVector4(0.25f, 0.6f, 0.25f, 1.0f));
     SetVisible(1);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
     m_fUnk15C = 2.5f;
     m_fUnk158 = 1.2f;
 
@@ -129,7 +129,7 @@ void *ASandy::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -140,13 +140,13 @@ void ASandy::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void ASandy::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069F8C(m_strUnk2F8, "TargetPath");
+    a_pProperties->GetString(m_strUnk2F8, "TargetPath");
 }
 
 void ASandy::PostCreate()

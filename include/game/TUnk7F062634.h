@@ -18,10 +18,10 @@ public:
     TUnk7F062758(TINT a_iUnk00);
     ~TUnk7F062758();
 
-    TUnk7F062634Block *Unk7F0627AC(TINT a_iValue);
+    TUnk7F062634Block *NewBlock(TINT a_iValue);
     // Gives every block back to the pool.
-    void Unk7F06283C();
-    void Unk7F062898();
+    void ReturnBlocks();
+    void ReturnAllBlocks();
 
     TINT m_iUnk00;                              // 0x0
     TStack<TUnk7F062634Block *, 0x80> m_oFree;  // 0x4
@@ -33,10 +33,10 @@ public:
     TUnk7F0628F4();
     ~TUnk7F0628F4();
 
-    TUnk7F062758 *Unk7F0629E0(TINT a_iUnk);
-    void Unk7F062A68(TUnk7F062758 *a_pOwner);
-    void Unk7F062AB0();
-    void Unk7F062B1C();
+    TUnk7F062758 *NewOwner(TINT a_iUnk);
+    void ReturnOwner(TUnk7F062758 *a_pOwner);
+    void ReturnOwners();
+    void Clear();
 
     TStack<TUnk7F062758 *, 5> m_oFree;   // 0x0
     TStack<TUnk7F062758 *, 5> m_oInUse;  // 0x18

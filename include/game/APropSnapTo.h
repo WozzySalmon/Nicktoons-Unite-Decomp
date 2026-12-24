@@ -20,7 +20,7 @@ public:
     virtual TVector4 GetMarkerPosition(); // slot 70, inline
 
     // TTRUE when a prop may snap to it: its 0xD0 is set or its 0xD4 isn't
-    // (APropInteractable::Unk7F167B6C, APropPickupable::FindSnapTo).
+    // (APropInteractable::FindSnapTo, APropPickupable::FindSnapTo).
     // (Not in the original's APropSnapTo unit: TSTRIPPED keeps this file's
     // out-of-line copy out of the link.)
     TBOOL CanSnap() const TSTRIPPED;

@@ -116,9 +116,9 @@ static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlin
 static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
 
 // Entry points in units that are still the original's code, named by address.
-void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
+void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__12TUnk7F05EF50P14AModelInstance");
 
-void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("Unk7F05F25C__12TUnk7F05EF50RC8TString8");
+void *CreateInstance(void *a_pUnk, const TString8 &a_rName) __asm__("CreateInstance__12TUnk7F05EF50RC8TString8");
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
@@ -192,7 +192,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
         m_iUnk438 = oModel->GetBone(TString8("c_r_forearm"));
     }
     m_oUnk84.Set(2, TFALSE);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.0f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
 }
 
@@ -201,7 +201,7 @@ ADoomsdayTrooper::~ADoomsdayTrooper()
     if (m_pModel428) {
         AModelInstance *pModel = m_pModel428;
         m_pModel428 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
@@ -215,7 +215,7 @@ void *ADoomsdayTrooper::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -227,7 +227,7 @@ void ADoomsdayTrooper::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void ADoomsdayTrooper::Reset(TINT a_iUnk)
@@ -545,7 +545,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             if (pChar->m_iUnk2B4 == 0)
                 vVelocity.y = vTarget.y - m_vTranslation.y;
             AProjectileDoomsdayLaser *pShot =
-                (AProjectileDoomsdayLaser *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(4, vStart, vVelocity);
+                (AProjectileDoomsdayLaser *)TUnk80195C20::ms_pSingleton->Fire(4, vStart, vVelocity);
             if (pShot != TNULL) {
                 pShot->Unk12((TINT)Unk7F0803B8());
                 pShot->m_pUnkA4 = pChar;
@@ -728,7 +728,7 @@ void ADoomsdayTrooper::StartMissileEffect()
     if (m_pUnk424 != 0)
         static_cast<AParticleSystemGeneric *>(m_pUnk424)->GetEmitter(lbl_80196F1C)->EmitOne();
     if (m_pModel428 == TNULL) {
-        m_pModel428 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_ddaytroopermissileadd"));
+        m_pModel428 = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->SetVisible(1);
         m_pModel428->SetBlendModeAlpha();
         m_pModel428->m_uiUnk14 |= 0x10;
@@ -786,7 +786,7 @@ void ADoomsdayTrooper::StopMissileEffect()
     if (m_pModel428 != TNULL) {
         AModelInstance *pOld = m_pModel428;
         m_pModel428 = TNULL;
-        Unk7F05F410(lbl_801958A0, pOld);
+        DestroyInstance(lbl_801958A0, pOld);
     }
 }
 

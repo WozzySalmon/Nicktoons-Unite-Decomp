@@ -68,9 +68,9 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
             for (; it != oHits.End(); ++it) {
                 TUnk7F0649Hit *pHit = &it.m_pHits->m_aHits[it.m_iIndex];
                 if (pHit->m_iUnk10 == 0) {
-                    TVector4 vSurface = Unk7F067D3C(pHit);
+                    TVector4 vSurface = GetHitNormal(pHit);
                     if (TMath::Abs(vSurface.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
-                        TUnk80195D60::ms_pSingleton->Unk7F1E1590(vHit, vSurface, 0, 0.5f);
+                        TUnk80195D60::ms_pSingleton->StartSplash(vHit, vSurface, 0, 0.5f);
                         bFound = TTRUE;
                         break;
                     }

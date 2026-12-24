@@ -30,7 +30,7 @@
 #include "game/TUnk80195718.h"
 #include "game/AConsoleVar.h"
 
-extern TBOOL Unk7F074A60(TINT);
+extern TBOOL IsMoveState(TINT);
 
 // The pooled animation names of this unit, in the order of its static
 // initialiser (their addresses are in config/GNOE78/symbols.txt).
@@ -184,7 +184,7 @@ ADanny::ADanny()
     m_strUnk8 = "danny";
     m_pAnimD0->GetModelRef()->Unk7F05D82C();
     m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3CC = 0x83;
     m_iUnk3D0 = 0x8C;
 }
@@ -213,7 +213,7 @@ void *ADanny::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
-    ((TUnk7F074AC0 *)((TUINT8 *)this + 0x9C))->Unk7F074AB4(pBehaviour);
+    ((TUnk7F074AC0 *)((TUINT8 *)this + 0x9C))->AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -223,7 +223,7 @@ void ADanny::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
-    ((TUnk7F074AC0 *)((TUINT8 *)this + 0x9C))->Unk7F074AB4(pSchedule);
+    ((TUnk7F074AC0 *)((TUINT8 *)this + 0x9C))->AddComponent(pSchedule);
 }
 
 void ADanny::Tick(TFLOAT a_fDeltaTime)
@@ -297,7 +297,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vDirection = m_pUnk578->m_vTranslation - m_vTranslation;
                 TFLOAT fDistance = vDirection.NormaliseXZ();
                 SetState(1, -1.0f);
-                m_oComponents.m_pMotor->Unk7F0BB14C(TVector2(vDirection.x, vDirection.z) * 40.0f, a_fDeltaTime);
+                m_oComponents.m_pMotor->SetStick(TVector2(vDirection.x, vDirection.z) * 40.0f, a_fDeltaTime);
                 TFLOAT fScale = fDistance * 0.5f / (m_fUnk80 + m_pUnk578->m_fUnk80);
                 TMath::Clip(fScale, 0.0f, 1.0f);
                 m_pAnimD0->GetModelRef()->SetOpacity(fScale);
@@ -433,7 +433,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 vDirection.Multiply(3.0f);
                 TVector4 vTarget = GetCentre() + vDirection * 0.15f;
                 if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE)
-                    m_oComponents.m_pMotor->Unk7F0BB154(vDirection, 0.15f, -15.0f);
+                    m_oComponents.m_pMotor->Push(vDirection, 0.15f, -15.0f);
                 m_iUnk570 = 3;
             }
         } else {
@@ -460,7 +460,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 vDirection.Multiply(3.0f);
                 TVector4 vTarget = GetCentre() + vDirection * 0.15f;
                 if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE)
-                    m_oComponents.m_pMotor->Unk7F0BB154(vDirection, 0.15f, -15.0f);
+                    m_oComponents.m_pMotor->Push(vDirection, 0.15f, -15.0f);
                 m_iUnk570 = 3;
             }
         }
@@ -664,7 +664,7 @@ void ADanny::Attack(TINT a_iUnk)
 
         TVector4 vTarget = GetCentre() + vDirection * fDistance;
         if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE)
-            m_oComponents.m_pMotor->Unk7F0BB154(vDirection, fDistance, -15.0f);
+            m_oComponents.m_pMotor->Push(vDirection, fDistance, -15.0f);
         if (bStarted) {
             SetState(0x84, -1.0f);
             m_iUnk31C = 1;
@@ -920,7 +920,7 @@ void ADanny::UpdateAttackButton(TINT a_iUnk)
 TINT ADanny::CanGhostWail()
 {
     TINT iState = GetState();
-    if (m_iUnk174 == 2 && (Unk7F074A60(iState) != 0 || iState == 2))
+    if (m_iUnk174 == 2 && (IsMoveState(iState) != 0 || iState == 2))
         return 1;
     return 0;
 }
@@ -998,7 +998,7 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         m_oComponents.m_pMotor->Unk26();
         FindComponent<AGndMotorComponent>()->Unk7F0BAC48(1);
         TFLOAT fZero = 0.0f;
-        m_oComponents.m_pMotor->Unk7F0BB14C(TVector2(fZero, fZero), fZero);
+        m_oComponents.m_pMotor->SetStick(TVector2(fZero, fZero), fZero);
         m_oComponents.m_pMotor->Unk25(vDirection);
         m_fUnk57C = fZero;
         m_iUnk580 = 0;
@@ -1052,7 +1052,7 @@ void ADanny::Unk7F0A3CFC()
 {
     // Slot 85 is declared as returning a pointer (other units test it for
     // null); here the original compares it with 1.
-    if ((TINT)Unk7F0803B8() == 1 && m_oComponents.m_pMotor->Unk7F0BB158() == 1)
+    if ((TINT)Unk7F0803B8() == 1 && m_oComponents.m_pMotor->CanJump() == 1)
         m_pUnk558->ResetHoverTime();
     APlayerEntity::Unk7F0A3CFC();
 }
@@ -1104,7 +1104,7 @@ TINT ADanny::CanPossess()
     if (!IsPlayerControlled() || m_pUnk44C != TNULL)
         return 0;
     TINT iState = GetState();
-    if ((iState != 2 && !Unk7F074A60(iState)) || m_iUnk380 == 1)
+    if ((iState != 2 && !IsMoveState(iState)) || m_iUnk380 == 1)
         return 0;
     TINT iValue = m_iUnk2E4;
     TBOOL bReady = iValue > Unk7F0A6908();

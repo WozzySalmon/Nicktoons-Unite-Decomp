@@ -324,7 +324,7 @@ void ASyndicateGruntBehaviour::GetUnstuck()
         if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(pEntity->m_vTranslation, oDir, fDistance,
                                                      pEntity->m_pUnk20, TNULL, 0, -0xB1, 0x27) == 0) {
             pMotor->Unk25(oDir);
-            pMotor->Unk7F0BB154(oDir * (fDistance / fTime), fTime, -15.0f);
+            pMotor->Push(oDir * (fDistance / fTime), fTime, -15.0f);
             return;
         }
         oDir.RotateY(lbl_801984D0 / iNumTries);

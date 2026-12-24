@@ -41,7 +41,7 @@ APropTravelator::~APropTravelator()
 
 void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
 {
-    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("Direction");
+    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("Direction");
     if (pProperty != TNULL) {
         T2DynamicVector<TVector4> oPoints(&lbl_80197624, 2, 0);
         const TFLOAT *pData = (const TFLOAT *)pProperty->m_pUnk10;
@@ -59,17 +59,17 @@ void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
         TVector4 oDirection = oPoints.Data()[1] - oPoints.Data()[0];
         m_vecUnk100 = oDirection;
     }
-    a_pProperties->Unk7F069C10(m_fUnk110, "Speed");
+    a_pProperties->GetFloat(m_fUnk110, "Speed");
     m_vecUnk100.Normalise();
     m_vecUnk120 = m_vecUnk100 * m_fUnk110;
 
     TPString8 oTriggerBy;
-    a_pProperties->Unk7F069F8C(oTriggerBy, "TriggerBy");
-    m_iUnk130 = Unk7F1528A0(oTriggerBy.GetString8().m_pBuffer);
+    a_pProperties->GetString(oTriggerBy, "TriggerBy");
+    m_iUnk130 = GetMoveKind(oTriggerBy.GetString8().m_pBuffer);
     if (m_iUnk130 == 0)
         m_iUnk134 = 1;
 
-    pProperty = a_pProperties->Unk7F0699C0("CanTrigger");
+    pProperty = a_pProperties->FindParam("CanTrigger");
     if (pProperty != TNULL) {
         if (pProperty->m_iUnk08 == 7) {
             const char **ppNames = pProperty->m_pUnk10;
@@ -87,7 +87,7 @@ void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
     APropTrigger::ProcessParams(a_pProperties);
 }
 
-TINT APropTravelator::Unk7F1528A0(const TCHAR *a_szName) const
+TINT APropTravelator::GetMoveKind(const TCHAR *a_szName) const
 {
     for (TINT i = 0; i < 3; i++) {
         if (TStringManager::String8CompareNoCase(lbl_800B81C0[i], a_szName, -1) == 0)
@@ -100,7 +100,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
 {
     APropTrigger::Tick(a_fDeltaTime);
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
-        if (Unk7F153140(m_oEntries.At(i).m_pEntity) == 0) {
+        if (IsTouching(m_oEntries.At(i).m_pEntity) == 0) {
             if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->Unk13(m_oEntries.At(i).m_afUnk20[3]);
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk15C = m_oEntries.At(i).m_afUnk20[3];
@@ -121,7 +121,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1:
-        Unk7F152DD4(a_fDeltaTime);
+        MoveEntities(a_fDeltaTime);
         break;
     }
 }
@@ -130,7 +130,7 @@ const TCHAR *lbl_800B81C0[3] = { "alwaysMove", "trigger", "touch" };
 
 void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (Unk7F153320(a_rObject) != 1)
+    if (MovesObject(a_rObject) != 1)
         return;
     if (m_iUnk130 == 2)
         m_iUnk134 = 1;
@@ -176,7 +176,7 @@ void APropTravelator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
+void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
         TVector4 oPosition = m_oEntries.At(i).m_pEntity->m_vTranslation + m_oEntries.At(i).m_vecUnk10;
@@ -184,7 +184,7 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
         if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             TUnk7F074AB4 *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vecUnk10 / m_oEntries.At(i).m_fUnk04;
-            pMotor->Unk7F0BB154(m_oEntries[i].m_vecUnk10, m_oEntries[i].m_fUnk04, -15.0f);
+            pMotor->Push(m_oEntries[i].m_vecUnk10, m_oEntries[i].m_fUnk04, -15.0f);
             if (m_oEntries.At(i).m_afUnk20[0] > 0.0f) {
                 m_oEntries.At(i).m_afUnk20[0] -= a_fDeltaTime;
             } else {
@@ -209,14 +209,14 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
             m_oEntries.At(i).m_fUnk04 = 0.0f;
         } else {
             TVector4 oNextPosition = oPosition;
-            if (Unk7F1531BC(m_oEntries.At(i).m_pEntity, oNextPosition) == 1)
+            if (IsPathBlocked(m_oEntries.At(i).m_pEntity, oNextPosition) == 1)
                 m_oEntries.At(i).m_pEntity->SetPosition(oPosition);
             m_oEntries.At(i).m_fUnk04 = 0.0f;
         }
     }
 }
 
-TBOOL APropTravelator::Unk7F153140(ANTWorldEntity *a_pEntity)
+TBOOL APropTravelator::IsTouching(ANTWorldEntity *a_pEntity)
 {
     TVector4 *pTranslationThis = &m_vTranslation;
     TVector4 *pTranslationOther = &a_pEntity->m_vTranslation;
@@ -225,7 +225,7 @@ TBOOL APropTravelator::Unk7F153140(ANTWorldEntity *a_pEntity)
     return Unk7F2913C4(pTranslationThis, pUnkThis, pTranslationOther, pUnkOther, 0);
 }
 
-TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_rVec)
+TBOOL APropTravelator::IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &a_rVec)
 {
     TVector4 oStart = m_vecUnk100;
     TVector4 oOut1;
@@ -240,7 +240,7 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
     return TTRUE;
 }
 
-TBOOL APropTravelator::Unk7F153320(TObject &a_rObject)
+TBOOL APropTravelator::MovesObject(TObject &a_rObject)
 {
     for (TINT i = 0; i < m_oClasses.Size(); i++) {
         const TClass *pClass = m_oClasses.At(i);

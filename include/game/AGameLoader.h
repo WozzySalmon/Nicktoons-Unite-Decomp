@@ -15,7 +15,7 @@ public:
     static void Unk7F00FCF8();
     // Starts the front end's opening movie.
     static void StartFrontEnd();
-    // Loads the level a_pLevel (Unk7F06D3C0's result) behind the loading
+    // Loads the level a_pLevel (GetLevelEntry's result) behind the loading
     // screen.
     static void LoadLevel(const void *a_pLevel);
     // Set up and clear the level's object lists.

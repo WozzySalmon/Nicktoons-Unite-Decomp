@@ -18,8 +18,8 @@
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 extern const TFLOAT lbl_801984CC;
-void Unk7F064D1C();
-void Unk7F064D54() __asm__("Unk7F064D54__Fv");
+void CreateStaticCache();
+void DestroyStaticCache() __asm__("DestroyStaticCache__Fv");
 static void RenderModelCallback() __asm__("fn_7F05B9B0");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
@@ -65,12 +65,12 @@ ATerrainInterface::ATerrainInterface()
 {
     m_iUnk54 = 0;
     m_bUnk58 = 0;
-    Unk7F064D1C();
+    CreateStaticCache();
 }
 
 ATerrainInterface::~ATerrainInterface()
 {
-    ::Unk7F064D54();
+    ::DestroyStaticCache();
 }
 
 ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
@@ -81,7 +81,7 @@ ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
     TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
     {
         TString8 sName(a_szName, 0);
-        pNode->m_pModel = pManager->Unk7F05F25C(sName);
+        pNode->m_pModel = pManager->CreateInstance(sName);
     }
     pNode->m_pModel->m_uiFlags14 |= 4;
     TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
@@ -145,7 +145,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         pNode->InsertAfter(&m_llModels50.m_oRoot);
         {
             TString8 sModelName(szName, 0);
-            pNode->m_pModel = TUnk801958A0::ms_pSingleton->Unk7F05F25C(TString8(sModelName.m_pBuffer, 0));
+            pNode->m_pModel = TUnk801958A0::ms_pSingleton->CreateInstance(TString8(sModelName.m_pBuffer, 0));
             pNode->m_pModel->m_uiFlags14 |= 4;
         }
         TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
@@ -167,7 +167,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
             pSection->m_pCollisionSet28E0 = new ACollisionModelSet();
             pSection->m_pCollisionSet28E0->Create(*pEntity->m_ppModel);
             pSection->m_pCollisionSet28E0->Size();
-            pSection->m_oList28E4.Unk7F067E24(pSection->m_pCollisionSet28E0, pEntity);
+            pSection->m_oList28E4.Create(pSection->m_pCollisionSet28E0, pEntity);
             ACollisionObject *pFilter = &pSection->m_oFilter2900;
             pFilter->m_pList = &pSection->m_oList28E4;
             ACollisionManager2::ms_pSingleton->AddObject(pFilter);
@@ -201,7 +201,7 @@ void ATerrainInterface::DestroyResource()
     }
     while (!m_llModels50.IsEmpty()) {
         TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
-        TUnk801958A0::ms_pSingleton->Unk7F05F410(pNode->m_pModel);
+        TUnk801958A0::ms_pSingleton->DestroyInstance(pNode->m_pModel);
         TFree(pNode);
     }
     pRenderer->FlushDyingResources();
@@ -217,7 +217,7 @@ void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
         if (pNode == a_pNode) {
             TUnk7F045FB4 *pFound = it;
             m_llModels50.Erase(it);
-            TUnk801958A0::ms_pSingleton->Unk7F05F410(pFound->m_pModel);
+            TUnk801958A0::ms_pSingleton->DestroyInstance(pFound->m_pModel);
             TFree(pFound);
             return;
         }

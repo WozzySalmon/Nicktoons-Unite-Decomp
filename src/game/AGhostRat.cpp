@@ -46,9 +46,9 @@ TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
 // behaviour, move probe and navigator in that order.
 
 // The character-state tests in game/ANTCharEntity.cpp.
-TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
 
-TBOOL Unk7F077714(TINT a_iUnk) __asm__("fn_7F077714");
+TBOOL IsPropAttack(TINT a_iUnk) __asm__("fn_7F077714");
 
 // Collision group masks (the world state holds the other one).
 extern const TINT lbl_80197CFC;
@@ -71,7 +71,7 @@ AGhostRat::AGhostRat()
     GetChar().m_fUnk15C = g_pUnk80195B40->m_fUnk8;
     GetChar().GetAnimatable()->GetModelRef()->Unk7F05D870();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar2, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar2, 0.85f);
     m_iUnk180 = pChar2->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
 }
 
@@ -118,7 +118,7 @@ AGhostRatBehaviour *AGhostRat::CreateBehaviour()
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -131,7 +131,7 @@ void AGhostRat::CreateSchedule()
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void AGhostRat::Reset(TINT a_iUnk)
@@ -150,7 +150,7 @@ void AGhostRat::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     (void)a_pUnk;
     (void)a_pOut;
 
-    if (Unk7F0776EC((TINT)a_iUnk) || Unk7F077714((TINT)a_iUnk)) {
+    if (IsPlayerAttack((TINT)a_iUnk) || IsPropAttack((TINT)a_iUnk)) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         if (pChar->m_iUnk2B4 == 0 && Unk7F0BE018(-1) == TFALSE) {
             OnDeath();

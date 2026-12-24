@@ -61,7 +61,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     m_pUnk44 = new TUnk7F069724();
     m_pShot = new TUnk7F1E6BEC(TNULL, 0x15, &lbl_80197100, &lbl_80196F48, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
-        m_aTrails[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_ttchintrail", 0));
+        m_aTrails[i] = lbl_801958A0->CreateInstance(TString8("fx_ttchintrail", 0));
         if (m_aTrails[i]) {
             m_aTrails[i]->SetBlendModeAlpha();
             m_aTrails[i]->Unk7F05CD80(0);
@@ -90,7 +90,7 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
         if (m_aTrails[i]) {
             AModelInstance *pTrail = m_aTrails[i];
             m_aTrails[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pTrail);
+            lbl_801958A0->DestroyInstance(pTrail);
         }
     }
 }
@@ -269,7 +269,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
     m_pShot->Unk7F1E6A38(vPos, 0, 1.0f);
     vPos.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkFC;
     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8);
-    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x16, vPos, vDirection);
+    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x16, vPos, vDirection);
     if (pShot) {
         TUnk80195C40 *pUpgrades = TUnk80195C40::ms_pSingleton;
         TINT iWeapon = GetWeaponType();
@@ -294,7 +294,7 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
         ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance,
                                                                            &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
         if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && fDistance >= 0.0f) {
-            ANTWorldEntity *pGround = Unk7F069704(pResult);
+            ANTWorldEntity *pGround = GetHitEntity(pResult);
             TBOOL bGround = TTRUE;
             if (!(pGround->m_ucUnkB8 & 0x80))
                 bGround = TFALSE;

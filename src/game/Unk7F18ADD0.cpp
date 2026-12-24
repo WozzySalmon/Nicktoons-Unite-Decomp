@@ -11,7 +11,7 @@
 TTRB *s_pTRB __asm__("lbl_80195C30") = TNULL;
 void *s_pPowerupData __asm__("lbl_80195C34") = TNULL;
 
-void Unk7F18ADD0(const TCHAR *a_szFile)
+void LoadPowerupData(const TCHAR *a_szFile)
 {
     s_pTRB = new TTRB;
     if (s_pTRB->Load(a_szFile, 0) != TTRB::ERROR_OK) {
@@ -23,7 +23,7 @@ void Unk7F18ADD0(const TCHAR *a_szFile)
     }
 }
 
-void Unk7F18AE60()
+void UnloadPowerupData()
 {
     if (s_pTRB)
         delete s_pTRB;

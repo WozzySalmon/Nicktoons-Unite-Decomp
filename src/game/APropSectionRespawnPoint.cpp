@@ -33,7 +33,7 @@ void APropSectionRespawnPoint::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, v
 void APropSectionRespawnPoint::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069EB8(m_vecUnk110, "RespawnPoint");
+    a_pProperties->GetValue(m_vecUnk110, "RespawnPoint");
 }
 
 void APropSectionRespawnPoint::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)

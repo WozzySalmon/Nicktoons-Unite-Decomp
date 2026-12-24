@@ -156,7 +156,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
             TVector4 vUnused2;
             if (TStringManager::String8CompareNoCase("ADetailInstanceMesh", rEntry.m_szClassName, -1) == 0) {
                 const TCHAR *szModel;
-                rEntry.Unk7F06A0F4(szModel, "Model");
+                rEntry.GetValue(szModel, "Model");
                 i++;
                 TMatrix44 transform = *rEntry.m_pMatrix;
                 transform.SetTranslation(*rEntry.m_pVector);
@@ -165,8 +165,8 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
             } else if (TStringManager::String8CompareNoCase("AWorldSectionVolume", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vDimensions;
                 TVector4 vPosition = *rEntry.m_pVector;
-                rEntry.Unk7F069EB8(vDimensions, "AABBDimensions");
-                TUnk7F0699C0 *pSections = rEntry.Unk7F0699C0("Sections");
+                rEntry.GetValue(vDimensions, "AABBDimensions");
+                TUnk7F0699C0 *pSections = rEntry.FindParam("Sections");
                 const char **ppNames;
                 TINT iCount;
                 if (pSections->m_iUnk08 == 7) {
@@ -176,26 +176,26 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                     ppNames = pSections->m_pUnk10;
                     iCount = 1;
                 }
-                TUnk80195C50::ms_pSingleton->Unk7F1ABD14(vPosition, vDimensions, ppNames, iCount);
+                TUnk80195C50::ms_pSingleton->AddArea(vPosition, vDimensions, ppNames, iCount);
                 i++;
             } else if (TStringManager::String8CompareNoCase("ALightAmbient", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vRadius;
-                rEntry.Unk7F069EB8(vRadius, "Radius");
+                rEntry.GetValue(vRadius, "Radius");
                 i++;
                 TINT iRed, iGreen, iBlue;
-                rEntry.Unk7F069E58(iRed, "Red");
-                rEntry.Unk7F069E58(iGreen, "Green");
-                rEntry.Unk7F069E58(iBlue, "Blue");
+                rEntry.GetValue(iRed, "Red");
+                rEntry.GetValue(iGreen, "Green");
+                rEntry.GetValue(iBlue, "Blue");
                 vRadius.Abs4();
                 TUnk7F053798::ms_pSingleton->AddLight(0, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
             } else if (TStringManager::String8CompareNoCase("ALightPointSource", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vRadius;
-                rEntry.Unk7F069EB8(vRadius, "Radius");
+                rEntry.GetValue(vRadius, "Radius");
                 i++;
                 TINT iRed, iGreen, iBlue;
-                rEntry.Unk7F069E58(iRed, "Red");
-                rEntry.Unk7F069E58(iGreen, "Green");
-                rEntry.Unk7F069E58(iBlue, "Blue");
+                rEntry.GetValue(iRed, "Red");
+                rEntry.GetValue(iGreen, "Green");
+                rEntry.GetValue(iBlue, "Blue");
                 vRadius.Abs4();
                 TUnk7F053798::ms_pSingleton->AddLight(1, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
             } else {
@@ -230,10 +230,10 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     static TINT s_iNumModels = 2;
     TUnk7F05EF50 *pModels = lbl_801958A0;
     for (TINT i = 0; i < s_iNumModels; i++) {
-        if (pModels->Unk7F05F15C(TString8(s_aszModels[i]))) {
-            AModelInstance *pInstance = lbl_801958A0->Unk7F05F25C(TString8(s_aszModels[i]));
+        if (pModels->HasModel(TString8(s_aszModels[i]))) {
+            AModelInstance *pInstance = lbl_801958A0->CreateInstance(TString8(s_aszModels[i]));
             ScaleBoundingRadius(pInstance, lbl_80197CF0[i]);
-            lbl_801958A0->Unk7F05F410(pInstance);
+            lbl_801958A0->DestroyInstance(pInstance);
         }
     }
 }
@@ -347,7 +347,7 @@ void ANTEntityManager::CreateReservedEnemies()
     it = m_oTree.Begin();
     while (it != end) {
         GetEnemyClass(it->m_First);
-        pUnk->Unk7F0C404C(it->m_First, it->m_Second.m_iCount);
+        pUnk->CreateEnemies(it->m_First, it->m_Second.m_iCount);
         ++it;
     }
     m_oTree.Clear();

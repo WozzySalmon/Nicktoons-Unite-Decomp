@@ -203,7 +203,7 @@ void TUnk80195C20::AddProjectiles(TINT a_iType, TINT a_iCount)
     }
 }
 
-void TUnk80195C20::Unk7F16D41C(TFLOAT a_fDeltaTime)
+void TUnk80195C20::Update(TFLOAT a_fDeltaTime)
 {
     while (!m_oFinished.IsEmpty()) {
         AProjectile *pProjectile = m_oFinished.Back();
@@ -221,7 +221,7 @@ void TUnk80195C20::Unk7F16D41C(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk80195C20::Unk7F16D528()
+void TUnk80195C20::UpdateBillboards()
 {
     T2DList<AProjectile>::Iterator it = m_oActive.Begin();
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
@@ -231,7 +231,7 @@ void TUnk80195C20::Unk7F16D528()
     }
 }
 
-TUnk7F16D7CC *TUnk80195C20::Unk7F16D5C4(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
+TUnk7F16D7CC *TUnk80195C20::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
 {
     T2DList<AProjectile> *pList = &m_aFree[a_iType];
     AProjectile *pProjectile = TNULL;
@@ -244,7 +244,7 @@ TUnk7F16D7CC *TUnk80195C20::Unk7F16D5C4(TINT a_iType, const TVector4 &a_rPos, co
     return (TUnk7F16D7CC *)pProjectile;
 }
 
-void TUnk80195C20::Unk7F16D650(AProjectile *a_pProjectile)
+void TUnk80195C20::Finish(AProjectile *a_pProjectile)
 {
     m_oFinished.PushBack(a_pProjectile);
 }

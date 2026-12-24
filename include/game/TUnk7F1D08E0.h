@@ -30,12 +30,12 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();
 
-    TBOOL Unk7F1D2A54();
+    TBOOL IsFullyUpgraded();
     void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0);
-    TBOOL Unk7F1D3094(TINT a_iUnk);
-    void Unk7F1D3274() __asm__("fn_7F1D3274");
-    void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour);
-    TBOOL Unk7F1D39B8();
+    TBOOL AddUpgradeTokens(TINT a_iUnk);
+    void UpdateUpgradeBars() __asm__("fn_7F1D3274");
+    void SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour);
+    TBOOL IsWeaponUnlocked();
 
     T2GUITextBox *m_pUnk4C;        // 0x4C: the name
     T2GUITextBox *m_pUnk50;        // 0x50: the level text
@@ -71,22 +71,22 @@ public:
     virtual const TCHAR *GetPictureName() = 0;
     virtual const TWCHAR *GetTitle() = 0;
 
-    void Unk7F1D0D3C(T2GUIElement *a_pParent, TBOOL a_bUnk) __asm__("fn_7F1D0D3C");
+    void CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk) __asm__("fn_7F1D0D3C");
     void SetTitle(const TWCHAR *a_wszText);
     void SetHint(const TWCHAR *a_wszText);
     void SetCaption(const TWCHAR *a_wszText);
-    TINT Unk7F1D16D0() __asm__("fn_7F1D16D0");
-    void Unk7F1D1720();
-    void Unk7F1D1C88(TFLOAT a_fAlpha) __asm__("fn_7F1D1C88");
-    void Unk7F1D1D40(TINT a_iSelected) __asm__("fn_7F1D1D40");
-    void Unk7F1D20F0(TINT a_iIndex);
-    void Unk7F1D243C();
-    void Unk7F1D24F0(TINT a_iController) __asm__("fn_7F1D24F0");
-    void Unk7F1D260C(TINT a_iColourA, TINT a_iColourB);
-    TINT Unk7F1D2654() __asm__("fn_7F1D2654");
-    const TWCHAR *Unk7F1D2688();
-    TBOOL Unk7F1D271C();
-    TFLOAT Unk7F1D2754();
+    TINT GetTokenCount() __asm__("fn_7F1D16D0");
+    void StartPanelFadeOut();
+    void SetPanelAlpha(TFLOAT a_fAlpha) __asm__("fn_7F1D1C88");
+    void ScrollTo(TINT a_iSelected) __asm__("fn_7F1D1D40");
+    void SelectItem(TINT a_iIndex);
+    void ClearPlayer();
+    void SetPlayer(TINT a_iController) __asm__("fn_7F1D24F0");
+    void SetPanelColours(TINT a_iColourA, TINT a_iColourB);
+    TINT GetCharacter() __asm__("fn_7F1D2654");
+    const TWCHAR *GetCharacterTitle();
+    TBOOL CanUpgradeSelected();
+    TFLOAT GetWantedAlpha();
 
     TUnk7F1D2778 **m_ppItems;      // 0x00
     TINT m_iCount;                 // 0x04

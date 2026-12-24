@@ -73,7 +73,7 @@ TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
 
 // The sky's constructor: the four sky texture names and its default state.
 TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
@@ -271,8 +271,8 @@ void TUnk7F057970::Render()
     if (m_iUnk198 != 0) {
         TFLOAT fT = m_fUnk194 / m_fUnk190;
         TMatrix44 mA, mB;
-        Unk7F0578F4(&mA, &m_oUnk20, &m_oUnkA0, fT);
-        Unk7F0578F4(&mB, &m_oUnk60, &m_oUnkE0, fT);
+        BlendMatrices(&mA, &m_oUnk20, &m_oUnkA0, fT);
+        BlendMatrices(&mB, &m_oUnk60, &m_oUnkE0, fT);
         // CONSTLOCAL: the function matches only with this constant in a local; the
         // name is a guess (the parameter is never read).
         TFLOAT fUnk = 1.0f;
@@ -397,8 +397,8 @@ void TUnk7F057970::StartBlend(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const
 {
     if (m_iUnk198 != 0) {
         TFLOAT fT = m_fUnk194 / m_fUnk190;
-        Unk7F0578F4(&m_oUnk20, &m_oUnk20, &m_oUnkA0, fT);
-        Unk7F0578F4(&m_oUnk60, &m_oUnk60, &m_oUnkE0, fT);
+        BlendMatrices(&m_oUnk20, &m_oUnk20, &m_oUnkA0, fT);
+        BlendMatrices(&m_oUnk60, &m_oUnk60, &m_oUnkE0, fT);
     }
     m_fUnk190 = a_fTime;
     m_fUnk194 = 0.0f;

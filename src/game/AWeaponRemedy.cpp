@@ -83,7 +83,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     TUnk7F05EF50 *pModelManager = lbl_801958A0;
     {
         TString8 oName("fx_glowremedy", 0);
-        m_pUnk8C = pModelManager->Unk7F05F25C(oName);
+        m_pUnk8C = pModelManager->CreateInstance(oName);
     }
 
     m_pUnk8C->SetMatrix(TMatrix44::IDENTITY);
@@ -107,7 +107,7 @@ AWeaponRemedy::~AWeaponRemedy()
     AModelInstance *pOld = m_pUnk8C;
     if (pOld != TNULL) {
         m_pUnk8C = TNULL;
-        lbl_801958A0->Unk7F05F410(pOld);
+        lbl_801958A0->DestroyInstance(pOld);
     }
 
     if (m_pUnkA8 != TNULL) {
@@ -259,7 +259,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 TFLOAT fTwoPi = lbl_801984D0;
                 vVelocity.RotateY(fTwoPi * pRandom->GetFloat());
 
-                TUnk80195C20::ms_pSingleton->Unk7F16D5C4(1, vStart, vVelocity);
+                TUnk80195C20::ms_pSingleton->Fire(1, vStart, vVelocity);
             }
 
             if (m_pUnk88 == TNULL) {

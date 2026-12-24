@@ -26,7 +26,7 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
     m_iUnk14 = 0x41;
     {
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);
-        m_pUnk04 = pManager->Unk7F05F25C(oName);
+        m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->Unk7F05D870();
     m_pUnk04->m_uiUnk14 &= ~8;
@@ -39,7 +39,7 @@ AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
 {
     AModelInstance *pModel = m_pUnk04;
     m_pUnk04 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
     if (m_pUnk18)
         delete (TUnk7F069724 *)m_pUnk18;
 }

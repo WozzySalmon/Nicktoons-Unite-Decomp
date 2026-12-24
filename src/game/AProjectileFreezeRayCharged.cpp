@@ -45,7 +45,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
       m_pUnkD0(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aSnowflakes[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_snowflake", 0));
+        m_aSnowflakes[i] = lbl_801958A0->CreateInstance(TString8("fx_snowflake", 0));
         m_aSnowflakes[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aSnowflakes[i]->SetVisible(0);
         m_aSnowflakes[i]->SetBlendModeAlpha();
@@ -67,7 +67,7 @@ AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
         if (m_aSnowflakes[i]) {
             AModelInstance *pModel = m_aSnowflakes[i].Get();
             m_aSnowflakes[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }
@@ -172,7 +172,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
             TVector4 vHit = vStart + vDirection * fDistance;
             TVector4 vNormal;
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
-                ANTWorldEntity *pEntity = Unk7F069704(pHit);
+                ANTWorldEntity *pEntity = GetHitEntity(pHit);
                 if (pEntity->Unk7F08470C())
                     TUnk80195DA0::ms_pSingleton->Unk7F1FD598(pEntity);
                 vNormal = TVector4::VEC_POSY;
@@ -182,7 +182,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                 if (oCur == oHits.End())
                     vNormal = TVector4::VEC_NEGY;
                 else
-                    vNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
+                    vNormal = GetHitNormal(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
             }
 
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f) {
@@ -214,7 +214,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     TVector4 vShard(vShardStart);
                     vShard += vAxis * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkBC;
                     vAxis *= TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78;
-                    TUnk7F16D7CC *pShard = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vShard, vAxis);
+                    TUnk7F16D7CC *pShard = TUnk80195C20::ms_pSingleton->Fire(0x10, vShard, vAxis);
                     if (pShard)
                         ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pUnk48, 1);
                 }

@@ -53,7 +53,7 @@ extern TPString8 lbl_801970E4 __asm__("lbl_801970E4"); // "jumpStart"
 extern TPString8 lbl_801970E8 __asm__("lbl_801970E8"); // "jumpStart_STATIC"
 extern TPString8 lbl_801970EC __asm__("lbl_801970EC"); // "jumpUp"
 extern TPString8 lbl_801970F4 __asm__("lbl_801970F4"); // "jumpUp_STATIC"
-TBOOL Unk7F074A60(TINT a_iIndex);
+TBOOL IsMoveState(TINT a_iIndex);
 
 TDEFINE_CLASS(AJimmy, APlayerEntity, 0x10000, 16);
 
@@ -162,7 +162,7 @@ AJimmy::AJimmy()
     AJimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "jimmy";
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3BC = -1;
     m_iUnk3CC = 0x82;
     m_iUnk3D0 = 0x8B;
@@ -192,7 +192,7 @@ void *AJimmy::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(static_cast<TObject *>(pBehaviour));
+    m_oComponents.AddComponent(static_cast<TObject *>(pBehaviour));
     return pBehaviour;
 }
 
@@ -202,7 +202,7 @@ void AJimmy::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(static_cast<TObject *>(pSchedule));
+    m_oComponents.AddComponent(static_cast<TObject *>(pSchedule));
 }
 
 void AJimmy::CheckLanding()
@@ -1342,7 +1342,7 @@ TINT AJimmy::HasQuarterBackGear()
 
 TBOOL AJimmy::CanUseSpecial()
 {
-    if (!HasQuarterBackGear() || m_iUnk31C != 0 || (GetState() != 2 && !Unk7F074A60(GetState())))
+    if (!HasQuarterBackGear() || m_iUnk31C != 0 || (GetState() != 2 && !IsMoveState(GetState())))
         return TFALSE;
     if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) > 0) {
         TINT iEnergy = m_iUnk2E4;

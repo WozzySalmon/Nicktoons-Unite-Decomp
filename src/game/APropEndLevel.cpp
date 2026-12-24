@@ -29,6 +29,6 @@ void APropEndLevel::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropEndLevel::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->Unk7F069CC4(m_iUnk110, "ShowGoddard");
+    a_pProperties->GetIntAsBool(m_iUnk110, "ShowGoddard");
     AWorldPropStatic::ProcessParams(a_pProperties);
 }

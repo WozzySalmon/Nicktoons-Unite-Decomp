@@ -79,18 +79,18 @@ void *Unk7F1FE320Ctor(void *) __asm__("__12TUnk7F1FE320");
 void *Unk80195DB8Ctor(void *) __asm__("__12TUnk80195DB8");
 void *Unk7F1FFB9CCtor(void *) __asm__("__12TUnk7F1FFB9C");
 
-void Unk7F1D94B8(void *) __asm__("Unk7F1D94B8__12TUnk7F1D9410");
-void Unk7F1D9B38(void *, TFLOAT) __asm__("Unk7F1D9B38__12TUnk7F1D9754f");
+void Update(void *) __asm__("Update__12TUnk7F1D9410");
+void UpdateGlows(void *, TFLOAT) __asm__("Update__12TUnk7F1D9754f");
 void Unk7F1E15E8(void *, TFLOAT) __asm__("Update__12TUnk80195D60f");
 void UpdateCrystals(void *, TFLOAT) __asm__("Update__12TUnk7F1FBFBCf");
 void Unk7F1FD618(void *, TFLOAT) __asm__("Update__12TUnk80195DA0f");
 void Unk7F1F9DA0(void *, TFLOAT) __asm__("Unk7F1F9DA0__12TUnk7F1F9CB0f");
 void UpdateRats(void *, TFLOAT) __asm__("Update__12TUnk7F1FE320f");
-void Update(void *, TFLOAT) __asm__("Update__12TUnk80195DB8f");
+void UpdateExplosions(void *, TFLOAT) __asm__("Update__12TUnk80195DB8f");
 void UpdateWeather(void *, TFLOAT) __asm__("Update__12TUnk7F1FFB9Cf");
 void Unk7F1F86D8(void *) __asm__("fn_7F1F86D8");
-void Unk7F1D9C68(void *) __asm__("Unk7F1D9C68__12TUnk7F1D9754");
-void UpdateBillboards(void *) __asm__("UpdateBillboards__12TUnk80195DB8");
+void UpdateGlowBillboards(void *) __asm__("UpdateBillboards__12TUnk7F1D9754");
+void UpdateExplosionBillboards(void *) __asm__("UpdateBillboards__12TUnk80195DB8");
 
 TUnk80195D30::TUnk80195D30()
 {
@@ -122,22 +122,22 @@ TUnk80195D30::~TUnk80195D30()
     TUnk80195D30::ms_pSingleton = TNULL;
 }
 
-void TUnk80195D30::Unk7F1D8C40(TFLOAT a_fDeltaTime)
+void TUnk80195D30::UpdateManagers(TFLOAT a_fDeltaTime)
 {
-    Unk7F1D94B8(lbl_80195D40);
-    Unk7F1D9B38(lbl_80195D48, a_fDeltaTime);
+    Update(lbl_80195D40);
+    UpdateGlows(lbl_80195D48, a_fDeltaTime);
     Unk7F1E15E8(lbl_80195D60, a_fDeltaTime);
     UpdateCrystals(lbl_7F1FBFBC, a_fDeltaTime);
     Unk7F1FD618(lbl_80195DA0, a_fDeltaTime);
     Unk7F1F9DA0(lbl_7F1F9CB0, a_fDeltaTime);
     UpdateRats(lbl_80195DA8, a_fDeltaTime);
-    Update(lbl_80195DB8, a_fDeltaTime);
+    UpdateExplosions(lbl_80195DB8, a_fDeltaTime);
     UpdateWeather(lbl_80195DC0, a_fDeltaTime);
 }
 
-void TUnk80195D30::Unk7F1D8CD0()
+void TUnk80195D30::UpdateManagerBillboards()
 {
     Unk7F1F86D8(lbl_80195D88);
-    Unk7F1D9C68(lbl_80195D48);
-    UpdateBillboards(lbl_80195DB8);
+    UpdateGlowBillboards(lbl_80195D48);
+    UpdateExplosionBillboards(lbl_80195DB8);
 }

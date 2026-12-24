@@ -67,7 +67,7 @@ public:
     TUINT8 m_aUnk38[8];
     TVector4 m_vec40;
     TINT m_iUnk50; // 0xC1, or 0x10
-    AProjectileGhostFist *m_pHit; // 0x54, from TUnk80195C20::Unk7F16D5C4
+    AProjectileGhostFist *m_pHit; // 0x54, from TUnk80195C20::Fire
     TINT m_iUnk58;
     TUINT8 m_aUnk5C[4];
 };

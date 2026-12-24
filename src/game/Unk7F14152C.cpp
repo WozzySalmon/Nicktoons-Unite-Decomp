@@ -29,7 +29,7 @@ TUnk7F1415D0::~TUnk7F1415D0()
     AModelInstance *pModel = m_oModel;
     if (pModel) {
         m_oModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 
 }
@@ -37,12 +37,12 @@ TUnk7F1415D0::~TUnk7F1415D0()
 // The three beams' model names.
 static const TCHAR *s_apszDoorBeamModels[3] = {"fx_doorbeam", "fx_doorbeam2", "fx_doorbeam3"};
 
-void TUnk7F1415D0::Unk7F141738(TINT a_iIndex)
+void TUnk7F1415D0::CreateBeam(TINT a_iIndex)
 {
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName(s_apszDoorBeamModels[a_iIndex]);
-        AModelInstance *pModel = pManager->Unk7F05F25C(oName);
+        AModelInstance *pModel = pManager->CreateInstance(oName);
         m_oModel = pModel;
     }
 
@@ -55,7 +55,7 @@ void TUnk7F1415D0::Unk7F141738(TINT a_iIndex)
     pState->SetElapsed((TFLOAT)a_iIndex * 0.0222222246f);
 }
 
-void TUnk7F1415D0::Unk7F141884(TMatrix44 &a_rMatrix)
+void TUnk7F1415D0::SetBeamMatrix(TMatrix44 &a_rMatrix)
 {
     m_oModel->SetMatrix(a_rMatrix);
 
@@ -65,17 +65,17 @@ void TUnk7F1415D0::Unk7F141884(TMatrix44 &a_rMatrix)
     m_oModel->SetBillboardUp(oVec);
 }
 
-void TUnk7F1415D0::Unk7F1418F4(TVector4 &a_rOut)
+void TUnk7F1415D0::SetBeamPosition(TVector4 &a_rOut)
 {
     m_oModel->SetPosition(a_rOut);
 }
 
-void TUnk7F1415D0::Unk7F141918(TVector4 &a_rVector)
+void TUnk7F1415D0::GetBeamPosition(TVector4 &a_rVector)
 {
     m_oModel->GetModelPosition();
 }
 
-void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
+void TUnk7F1415D0::UpdateBeam(TFLOAT a_fUnk)
 {
     if (m_oModel->m_uiUnk14 & 1) {
         TUnk7F1F6C94 *pState = &m_oState;
@@ -94,12 +94,12 @@ void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
     }
 }
 
-void TUnk7F1415D0::Unk7F141A18()
+void TUnk7F1415D0::UpdateBeamBillboard()
 {
     m_oModel->UpdateBillboard();
 }
 
-void TUnk7F1415D0::Unk7F141A3C()
+void TUnk7F1415D0::HideBeam()
 {
     m_oModel->SetVisible(0);
 }

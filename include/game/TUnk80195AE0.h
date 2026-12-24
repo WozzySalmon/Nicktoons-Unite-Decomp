@@ -34,23 +34,23 @@ public:
     virtual ~TUnk80195AE0();
 
     // Loads the 9 TRB files the enemies' animations come from (fn_7F0C48FC), and frees them.
-    void Unk7F0C48FC(TINT a_iUnk);
-    void Unk7F0C49A8(TINT a_iUnk);
+    void LoadEnemyData(TINT a_iUnk);
+    void UnloadEnemyData(TINT a_iUnk);
     // Finds the waiting enemy with the entity id a_iId (ANTWorldEntity's word
     // at 4; ASSeqController passes an actor id), or the one named a_rName.
-    ANTWorldEntity *Unk7F0C4A30(TINT a_iId);
-    ANTWorldEntity *Unk7F0C4AF8(const TString8 &a_rName);
+    ANTWorldEntity *FindWaitingEnemy(TINT a_iId);
+    ANTWorldEntity *FindWaitingEnemy(const TString8 &a_rName);
 
-    void Unk7F0C47C0(TINT a_iValue);
-    // The per-frame update (Unk7F06ADE0 calls it).
-    void Unk7F0C4028(TFLOAT a_fDeltaTime);
-    void Unk7F0C404C(TINT a_iKey, TINT a_iCount) __asm__("fn_7F0C404C");
+    void SetAllFrozen(TINT a_iValue);
+    // The per-frame update (Update calls it).
+    void Update(TFLOAT a_fDeltaTime);
+    void CreateEnemies(TINT a_iKey, TINT a_iCount) __asm__("fn_7F0C404C");
     // Called once for each controller in OnUpdate.
-    void Unk7F0C4894(TINT a_iIndex);
+    void RemoveAllOfType(TINT a_iIndex);
     // fn_7F0C4380 reads r3-r10 and two stack arguments (10 total). APropShakable,
     // AProjectileCrockerSpawnGrunt, APhaseSoldier and AEnemyTrigger all call it.
     // The three small values are words in the original (stored with stw).
-    TUnk7F0C4380 *Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+    TUnk7F0C4380 *SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                              TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                              void *a_pUnk38, TINT a_iUnk) __asm__("fn_7F0C4380");
     // An inline form of it with the usual flags as default arguments and no
@@ -58,16 +58,16 @@ public:
     // inline parameters the flags live long enough for the loop pass to
     // move the stack argument 1 out of the loop in its first pass, before
     // the TNULL, as in the original (AEnemyTrigger and AProjectileCrockerSpawnGrunt call
-    // Unk7F0C4380 itself). TSTRIPPED and defined after the class: the
+    // SpawnEnemy itself). TSTRIPPED and defined after the class: the
     // class's unit would write out a copy the original doesn't have.
     TSTRIPPED TUnk7F0C4380 *Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
                                               const TQuaternion &a_rQuat, void *a_pUnk40,
                                               TINT a_iUnk30 = 1, TINT a_iUnk31 = 1,
                                               TINT a_iUnk32 = 1, TINT a_iUnk = 1);
 
-    TINT Unk7F0C4794(TINT a_iId);
-    void Unk7F0C4630(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
-    TINT Unk7F0C4768(TINT a_iId);
+    TINT GetNumWaiting(TINT a_iId);
+    void ReturnEnemy(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
+    TINT GetNumOut(TINT a_iId);
 
 
     T2DList<TUnk7F0C4D4C> m_aoUnk04[27]; // 0x04: enemies waiting, for each type
@@ -80,7 +80,7 @@ inline TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380Default(TINT a_iType, const TVecto
                                                       TINT a_iUnk30, TINT a_iUnk31, TINT a_iUnk32,
                                                       TINT a_iUnk)
 {
-    return Unk7F0C4380(a_iType, a_rVec, a_rQuat, a_iUnk30, a_iUnk31, a_pUnk40, a_iUnk32, TNULL, a_iUnk);
+    return SpawnEnemy(a_iType, a_rVec, a_rQuat, a_iUnk30, a_iUnk31, a_pUnk40, a_iUnk32, TNULL, a_iUnk);
 }
 
 // The enemy type number of a class (defined in game/ASyndicateGrunt.cpp).

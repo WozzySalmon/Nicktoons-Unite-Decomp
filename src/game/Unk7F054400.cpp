@@ -1,4 +1,4 @@
-// Unit 0x7F054400-0x7F0550E4: Unk7F054400.
+// Unit 0x7F054400-0x7F0550E4: RenderSkinInTwoPasses.
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AMultiViewportManager.h"
@@ -50,7 +50,7 @@ extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
-void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
+void ForEachModel(void *, void (*)(TUnk7F05ABDC *)) __asm__("ForEachModel__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
 extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
 
@@ -67,7 +67,7 @@ static inline TINT BlendChannel(TUINT32 a_uiFrom, TUINT32 a_uiTo, TINT a_iShift,
 // material set to lbl_801958B4, then with the model's (AModelInstance 0x98),
 // each under the model-view matrix scaled by the instance's scale; then
 // gives the meshes their materials back.
-void Unk7F054400(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+void RenderSkinInTwoPasses(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
@@ -134,7 +134,7 @@ void Unk7F054400(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 // second one's texture (0xAC) by m_fUnkB0.
 
 
-void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+void RenderWithSkin(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
@@ -181,7 +181,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
             mDirection.SetBasisVector4(BASISVECTOR_RIGHT, vDirection);
             pRenderer->SetLightDirectionMatrix(mDirection);
         } else {
-            ARenderer::Unk7F057650();
+            ARenderer::SetSunLight();
             bSun = TFALSE;
         }
 

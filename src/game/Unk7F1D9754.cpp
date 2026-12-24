@@ -57,28 +57,28 @@ TUnk7F1D9754::TUnk7F1D9754()
         m_apUnk04[i - 1] = TNULL;
 }
 
-void TUnk7F1D9754::Unk7F1D9818(TINT a_iKey)
+void TUnk7F1D9754::StartGlow(TINT a_iKey)
 {
-    TUnk7F1D9EBC *pGlow = Unk7F1D9D60(a_iKey);
+    TUnk7F1D9EBC *pGlow = FindGlow(a_iKey);
     if (pGlow == TNULL) {
-        pGlow = Unk7F1D9CE4();
+        pGlow = FindFreeGlow();
         if (pGlow != TNULL)
-            pGlow->Unk7F1DA1A4(a_iKey);
+            pGlow->Start(a_iKey);
     } else {
-        pGlow->Unk7F1DA2C8();
+        pGlow->Restart();
     }
 }
 
-void TUnk7F1D9754::Unk7F1D9870(TINT a_iKey)
+void TUnk7F1D9754::StartStunRing(TINT a_iKey)
 {
-    Unk7F1D9898(a_iKey, 2, 0);
+    StartRing(a_iKey, 2, 0);
 }
 
-void TUnk7F1D9754::Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
+void TUnk7F1D9754::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
 {
-    TUnk7F1DA5E4 *pRing = Unk7F1D9DA0(a_iKey, a_iRow);
+    TUnk7F1DA5E4 *pRing = FindRing(a_iKey, a_iRow);
     if (pRing == TNULL) {
-        pRing = Unk7F1D9D18(a_iRow);
+        pRing = FindFreeRing(a_iRow);
         if (pRing != TNULL) {
             if (m_apUnk04[a_iRow] == TNULL) {
                 TPString8 aNames[4] = {lbl_80196FB8, lbl_80196FB0, lbl_80196FBC, lbl_80196FB4};
@@ -108,24 +108,24 @@ void TUnk7F1D9754::Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
                     if (pUnk3 != TNULL)
                         pUnk3->Reset();
                 } else {
-                    pRing->Unk7F1DA6C0(a_iKey, pUnk1, pUnk2, pUnk3,
+                    pRing->Start(a_iKey, pUnk1, pUnk2, pUnk3,
                                        a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fUnk0C : 1.0f);
                 }
             }
         }
     } else {
-        pRing->Unk7F1DA7D0();
+        pRing->Restart();
     }
 }
 
-void TUnk7F1D9754::Unk7F1D9B38(TFLOAT a_fDeltaTime)
+void TUnk7F1D9754::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 6; i++)
-        m_aGlows[i].Unk7F1DA328(a_fDeltaTime);
+        m_aGlows[i].Update(a_fDeltaTime);
     for (TINT i = 0; i < 4; i++) {
         TBOOL bActive = TFALSE;
         for (TINT j = 0; j < 4; j++) {
-            if (m_aRings[i][j].Unk7F1DA820(a_fDeltaTime))
+            if (m_aRings[i][j].Update(a_fDeltaTime))
                 bActive = TTRUE;
         }
         if (!bActive && m_apUnk04[i] != TNULL) {
@@ -148,17 +148,17 @@ void TUnk7F1D9754::Unk7F1D9B38(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1D9754::Unk7F1D9C68()
+void TUnk7F1D9754::UpdateBillboards()
 {
     for (TINT i = 0; i < 6; i++)
-        m_aGlows[i].Unk7F1DA56C();
+        m_aGlows[i].UpdateBillboards();
     for (TINT i = 0; i < 4; i++) {
         for (TINT j = 0; j < 4; j++)
-            m_aRings[i][j].Unk7F1DAA84();
+            m_aRings[i][j].FollowEntity();
     }
 }
 
-TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9CE4()
+TUnk7F1D9EBC *TUnk7F1D9754::FindFreeGlow()
 {
     TUnk7F1D9EBC *pGlow = m_aGlows;
     for (TINT i = 0; i < 6; i++, pGlow++) {
@@ -168,7 +168,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9CE4()
     return TNULL;
 }
 
-TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9D18(TINT a_iRow)
+TUnk7F1DA5E4 *TUnk7F1D9754::FindFreeRing(TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aRings[a_iRow][i].GetTimer() <= 0.0f)
@@ -177,7 +177,7 @@ TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9D18(TINT a_iRow)
     return TNULL;
 }
 
-TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9D60(TINT a_iKey)
+TUnk7F1D9EBC *TUnk7F1D9754::FindGlow(TINT a_iKey)
 {
     TUnk7F1D9EBC *pGlow = m_aGlows;
     for (TINT i = 0; i < 6; i++, pGlow++) {
@@ -187,7 +187,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9D60(TINT a_iKey)
     return TNULL;
 }
 
-TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9DA0(TINT a_iKey, TINT a_iRow)
+TUnk7F1DA5E4 *TUnk7F1D9754::FindRing(TINT a_iKey, TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_iKey == m_aRings[a_iRow][i].m_iKey)

@@ -15,11 +15,11 @@ public:
     TUnk7F14934C();
     virtual ~TUnk7F14934C();
 
-    void Unk7F1496F0(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnkC, TFLOAT a_fUnk10);
-    void Unk7F1498F4(TINT a_iUnk);
-    void Unk7F149954(const TMatrix44 &a_rMatrix, TFLOAT a_fScale);
-    void Unk7F149A38(const TMatrix44 &a_rMatrix);
-    void Unk7F149A98();
+    void Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnkC, TFLOAT a_fUnk10);
+    void SetVisible(TINT a_iUnk);
+    void Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale);
+    void PlaceModels(const TMatrix44 &a_rMatrix);
+    void UpdateBillboards();
 
     TRef<AModelInstance> m_aUnk0[2]; // 0x0, 0x4
     TRef<AModelInstance> m_oUnk8;    // 0x8

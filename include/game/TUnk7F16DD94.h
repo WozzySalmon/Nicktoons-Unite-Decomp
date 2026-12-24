@@ -35,9 +35,9 @@ public:
 // yaw towards a_rTarget - a_rPos (at most a_fTurnRate * a_fDeltaTime) and
 // pushes a_rVelocity along the new direction. Their parameter order is the
 // original's: GCC 2.95's float register allocation depends on it.
-void Unk7F16D8D4(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirection,
+void GetPitchAndYaw(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirection,
                  const TVector4 &a_rUnused1, const TVector4 &a_rUnused2);
-void Unk7F16DA10(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
+void SteerTo(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
                  TFLOAT a_fDeltaTime, TFLOAT a_fTurnRate, const TVector4 &a_rTarget,
                  const TVector4 &a_rPos, TFLOAT a_fAcceleration, TFLOAT a_fMaxSpeed);
 

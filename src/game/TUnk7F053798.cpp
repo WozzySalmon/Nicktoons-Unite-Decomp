@@ -50,7 +50,7 @@ extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
-void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
+void ForEachModel(void *, void (*)(TUnk7F05ABDC *)) __asm__("ForEachModel__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
 template <> TUnk7F053798 *TSingleton<TUnk7F053798>::ms_pSingleton = TNULL;
 TFLOAT lbl_80195848 = 1.0f;
@@ -99,7 +99,7 @@ void TUnk7F053798::ClearLights()
 
 void TUnk7F053798::UpdateModels()
 {
-    Unk7F05FF4C(lbl_801958A0, LightModelCallback);
+    ForEachModel(lbl_801958A0, LightModelCallback);
 }
 
 // Stand-ins for the constants of two functions stripped from the retail build.

@@ -58,7 +58,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
 
     TVector4 oVec;
-    if (a_pProperties->Unk7F069D88(oVec, "AABBDimensions")) {
+    if (a_pProperties->GetVector(oVec, "AABBDimensions")) {
         SetHalfSize(oVec);
         UpdateRadius();
     }
@@ -68,7 +68,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
         ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = oVec;
@@ -76,7 +76,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
     }
 
     m_bPhaseable = TFALSE;
-    if (a_pProperties->Unk7F069CC4(m_bPhaseable, "Phaseable")) {
+    if (a_pProperties->GetIntAsBool(m_bPhaseable, "Phaseable")) {
         TINT iFlags = m_pUnk20->m_iUnk38;
         if (m_bPhaseable == TFALSE)
             iFlags |= 0x10;
@@ -87,7 +87,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
 
     m_pUnk20->m_iUnk38 |= 0x200;
     TBOOL bSolid = TTRUE;
-    a_pProperties->Unk7F069CC4(bSolid, "Solid");
+    a_pProperties->GetIntAsBool(bSolid, "Solid");
     if (bSolid == TFALSE)
         m_pUnk20->m_iUnk38 = bSolid;
 }
@@ -118,7 +118,7 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
         ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *a_pAABB;

@@ -51,7 +51,7 @@ void AActorTokenMiniGame::ResetTalk()
     m_pUnk4A4 = TNULL;
     ClearTalkingPlayer();
     SetVisible(1);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
 }
 AActorTokenMiniGame::~AActorTokenMiniGame()
 {
@@ -61,26 +61,26 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    TUnk7F0699C0 *pTargets = a_pProperties->Unk7F0699C0("StartTargets");
+    TUnk7F0699C0 *pTargets = a_pProperties->FindParam("StartTargets");
     if (pTargets && pTargets->m_iUnk08 == 7) {
         const char **ppNames = pTargets->m_pUnk10;
         for (TINT i = 0; i < pTargets->m_iUnk0C && i + 1 <= 0x20; i++)
             m_aStr294[i] = ppNames[i];
     }
 
-    a_pProperties->Unk7F069C10(m_fUnk28C, "StartTargetTimeDelay");
-    a_pProperties->Unk7F069C10(m_fUnk290, "CompletionTargetTimeDelay");
+    a_pProperties->GetFloat(m_fUnk28C, "StartTargetTimeDelay");
+    a_pProperties->GetFloat(m_fUnk290, "CompletionTargetTimeDelay");
 
     const char *szName;
-    a_pProperties->Unk7F069ED8(szName, "BumpLinesStart");
+    a_pProperties->GetString(szName, "BumpLinesStart");
     m_iUnk270 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
-    a_pProperties->Unk7F069ED8(szName, "BumpLinesIncomplete");
+    a_pProperties->GetString(szName, "BumpLinesIncomplete");
     m_iUnk274 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
-    a_pProperties->Unk7F069ED8(szName, "BumpLinesUponCompletion");
+    a_pProperties->GetString(szName, "BumpLinesUponCompletion");
     m_iUnk278 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
-    a_pProperties->Unk7F069ED8(szName, "BumpLinesJustCompleted");
+    a_pProperties->GetString(szName, "BumpLinesJustCompleted");
     m_iUnk27C = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
-    a_pProperties->Unk7F069ED8(szName, "BumpLinesMoveOn");
+    a_pProperties->GetString(szName, "BumpLinesMoveOn");
     m_iUnk280 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
 }
 

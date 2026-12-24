@@ -36,7 +36,7 @@
 // declaration sets up the arguments in the original's order (see
 // docs/prodg_notes.md, "An unused return value changes the order of constant
 // arguments"). The return type is not mangled.
-void Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+void GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
 // The enemies the prop spawns (fn_7F16A9E8, slot 33): an AEnemy subclass
 // that keeps the prop at 0x400. Its real class is unknown.
@@ -56,8 +56,8 @@ extern T2GlobalAllocator lbl_80197624;
 // Helpers in other units (names from their addresses).
 TINT PickRandomPickup(TINT a_iType) __asm__("fn_7F16C240");
 TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT Unk7F076FD0(TINT a_iValue) __asm__("fn_7F076FD0");
-TBOOL Unk7F0776EC(TINT a_iValue) __asm__("fn_7F0776EC");
+TINT GetAttackPlayer(TINT a_iValue) __asm__("fn_7F076FD0");
+TBOOL IsPlayerAttack(TINT a_iValue) __asm__("fn_7F0776EC");
 TINT GetEnemyType(const TClass *a_pClass);
 
 TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
@@ -98,13 +98,13 @@ void APropShakable::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     CreateAnimations();
 
-    a_pProperties->Unk7F069F8C(m_strUnk174, "Type");
-    a_pProperties->Unk7F069AA8(m_iUnk178, "NoOfPickups");
-    a_pProperties->Unk7F069F8C(m_strUnk1B4, "ParticleSystemType");
-    a_pProperties->Unk7F069CC4(m_iUnk1BC, "TriggerOnce");
+    a_pProperties->GetString(m_strUnk174, "Type");
+    a_pProperties->GetInt(m_iUnk178, "NoOfPickups");
+    a_pProperties->GetString(m_strUnk1B4, "ParticleSystemType");
+    a_pProperties->GetIntAsBool(m_iUnk1BC, "TriggerOnce");
 
     TPString8 strPickup;
-    a_pProperties->Unk7F069F8C(strPickup, "PickupType");
+    a_pProperties->GetString(strPickup, "PickupType");
     const TString8 *pString;
     if (!strPickup.GetPtr())
         pString = &TPString8::ms_sEmpty;
@@ -116,7 +116,7 @@ void APropShakable::ProcessParams(AEntityParams *a_pProperties)
 
 void APropShakable::LoadTargets(AEntityParams *a_pProperties)
 {
-    TUnk7F069A64List *pTargets = a_pProperties->Unk7F069A64();
+    TUnk7F069A64List *pTargets = a_pProperties->GetList();
     if (!pTargets)
         return;
     for (TINT i = 0; i < pTargets->m_iCount; i++) {
@@ -128,9 +128,9 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
         record.m_iUnk0 = GetEnemyType(pClass);
         record.m_qUnk20.MatToQuat(*pTarget->m_pMatrix);
         record.m_vUnk10 = *pTarget->m_pVector;
-        pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk30, "MinPickups");
-        pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk31, "MaxPickups");
-        pTarget->Unk7F069F8C(record.m_strUnk34, "Target");
+        pTarget->GetBool((TBOOL &)record.m_ucUnk30, "MinPickups");
+        pTarget->GetBool((TBOOL &)record.m_ucUnk31, "MaxPickups");
+        pTarget->GetString(record.m_strUnk34, "Target");
         record.m_ucUnk32 = (TUINT8)m_iUnk1C0;
         m_iUnk1B0++;
         m_oVector.PushBack(record);
@@ -169,16 +169,16 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
     if (m_pUnk170)
         m_pAnimD0->PlayAnimation(lbl_80196E78);
-    if (m_iUnk17C == 0 && Unk7F0776EC(a_iUnk)) {
+    if (m_iUnk17C == 0 && IsPlayerAttack(a_iUnk)) {
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-        APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iUnk));
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
         TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
         vecDir.Normalise();
         for (TINT i = 0; i < m_iUnk178; i++) {
             TINT iType = PickRandomPickup(GetPickupKind(m_strUnk174.GetString8().m_pBuffer));
             TVector4 vecTo;
             TVector4 vecFrom = vecDir;
-            Unk7F1AA84C(vecTo, &vecFrom, 2, 4, 4.0f, 10.0f);
+            GetRandomInBox(vecTo, &vecFrom, 2, 4, 4.0f, 10.0f);
             // The asm calls slot 74 on the pickup with this and the offset.
             APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->TakePickup(iType));
             if (pSpawned) {
@@ -202,7 +202,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             itStart.m_iIndex++;
         }
         TUnk7F16B0DC *pRecord = &itStart.Value();
-        m_apUnk19C[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+        m_apUnk19C[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(TUnk80195AE0::ms_pSingleton->SpawnEnemy(
             pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
             (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
         if (m_apUnk19C[m_iUnk1AC]) {

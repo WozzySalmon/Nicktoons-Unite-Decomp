@@ -38,7 +38,7 @@ TINT TUnk7F0899C0::Unk5()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     if (pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(1), 1))
-        return GetOwner() == Unk7F0892F0() ? 2 : 1;
+        return GetOwner() == GetDanny() ? 2 : 1;
     return 0;
 }
 

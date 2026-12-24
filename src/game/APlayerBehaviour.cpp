@@ -58,10 +58,10 @@ extern const TINT lbl_801984F8 __asm__("lbl_801984F8");
 // Functions of other units, named after their addresses.
 
 
-TINT Unk7F0768D4(TINT a_iId) __asm__("fn_7F0768D4");
-TBOOL Unk7F077700(TINT a_iId) __asm__("fn_7F077700");
-TINT Unk7F077050(TINT a_iId) __asm__("fn_7F077050");
-TINT Unk7F077784(TINT a_iId) __asm__("fn_7F077784");
+TINT GetAttackDamage(TINT a_iId) __asm__("fn_7F0768D4");
+TBOOL IsEnemyAttack(TINT a_iId) __asm__("fn_7F077700");
+TINT GetAttackKnockback(TINT a_iId) __asm__("fn_7F077050");
+TINT GetHitEffectKind(TINT a_iId) __asm__("fn_7F077784");
 
 
 
@@ -345,11 +345,11 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
 {
     if (m_iUnkF0 != 0)
         return;
-    if (Unk7F077700(a_iId) == 0)
+    if (IsEnemyAttack(a_iId) == 0)
         return;
     if (((ANTWorldEntity *)m_pUnk0C)->IsDead())
         return;
-    if (Unk7F077700(a_iId) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
+    if (IsEnemyAttack(a_iId) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
         MarkAttacked(5.0f);
     TBOOL bAvoid = ShouldSeekHealth();
     if (a_iId == 0x4A || a_iId == 0x42 || a_iId == 0x52)
@@ -370,28 +370,28 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
     vDir.NormaliseXZ();
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pChar->GetCentre(), vDir, TTRUE);
-    TUnk80195D48::ms_pSingleton->Unk7F1D9870(pChar);
+    TUnk80195D48::ms_pSingleton->StartStunRing(pChar);
     if (!((ANTCharEntity *)m_pUnk0C)->IsInvulnerable()) {
-        switch (Unk7F077784(a_iId)) {
+        switch (GetHitEffectKind(a_iId)) {
         case 0:
             break;
         case 1:
-            pChar->AddLife(-Unk7F0768D4(a_iId));
+            pChar->AddLife(-GetAttackDamage(a_iId));
             break;
         case 2:
             if (rObject.IsA(&APlayerEntity::ms_oClass))
-                ((APlayerEntity *)pChar)->AddEnergy(-Unk7F0768D4(a_iId));
+                ((APlayerEntity *)pChar)->AddEnergy(-GetAttackDamage(a_iId));
             break;
         }
     }
     if (pChar->IsKnockedBack())
         return;
     if (&a_rcUnk != TNULL) {
-        pChar->StartKnockback(Unk7F077050(a_iId), &(pChar->m_vTranslation - a_rcUnk));
+        pChar->StartKnockback(GetAttackKnockback(a_iId), &(pChar->m_vTranslation - a_rcUnk));
     } else {
         ANTWorldEntity *pSender = (ANTWorldEntity *)((TUINT8 *)a_pSender - 0x18);
         if (pSender != TNULL)
-            pChar->StartKnockback(Unk7F077050(a_iId), &(pChar->m_vTranslation - pSender->GetTranslation()));
+            pChar->StartKnockback(GetAttackKnockback(a_iId), &(pChar->m_vTranslation - pSender->GetTranslation()));
     }
 }
 
@@ -632,8 +632,8 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
         // type and name are guesses.
         TVector4 vUnused;
         TUnk7F0B2034 *pSearch = &m_oUnk130;
-        const TVector4 *pPosition = TUnk80195960::ms_pSingleton->Unk7F0729A4();
-        TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F07293C();
+        const TVector4 *pPosition = TUnk80195960::ms_pSingleton->GetLookAt();
+        TFLOAT fRange = TUnk80195960::ms_pSingleton->GetViewRadius();
         pSearch->StartSearch(pPosition, lbl_80195A70, pTarget, fRange, m_pUnk0C);
     }
     return 0;

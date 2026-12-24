@@ -28,7 +28,7 @@ APropPrismMain::APropPrismMain()
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("tt_clprisin", 0);
         TString8 *pName = &oName;
-        m_pModel110 = pManager->Unk7F05F25C(*pName);
+        m_pModel110 = pManager->CreateInstance(*pName);
     }
     m_pModel110->SetVisible(0);
     m_pModel110->SetMatrix(TMatrix44::IDENTITY);
@@ -39,7 +39,7 @@ APropPrismMain::APropPrismMain()
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("tt_clprisfl", 0);
         TString8 *pName = &oName;
-        m_pModel114 = pManager->Unk7F05F25C(*pName);
+        m_pModel114 = pManager->CreateInstance(*pName);
     }
     m_pModel114->SetVisible(0);
     m_pModel114->SetMatrix(TMatrix44::IDENTITY);
@@ -54,13 +54,13 @@ APropPrismMain::~APropPrismMain()
     if (m_pModel110) {
         AModelInstance *pModel = m_pModel110.Get();
         m_pModel110 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 
     if (m_pModel114) {
         AModelInstance *pModel = m_pModel114.Get();
         m_pModel114 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 

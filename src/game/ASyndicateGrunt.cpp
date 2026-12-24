@@ -124,7 +124,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->BlendToState(m_iUnk400, 0.0f);
     }
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
     m_pUnk3B8 = TNULL;
 }
@@ -149,7 +149,7 @@ void *ASyndicateGrunt::CreateBehaviour()
     pBehaviour->Unk10(static_cast<ANTWorldEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
     pBehaviour->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
-    ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->Unk7F074AB4(pBehaviour);
+    ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -160,7 +160,7 @@ void ASyndicateGrunt::CreateSchedule()
     pSchedule->Unk10(static_cast<ANTWorldEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
     pSchedule->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
-    ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->Unk7F074AB4(pSchedule);
+    ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pSchedule);
 }
 
 void ASyndicateGrunt::Reset(TINT a_iUnk)
@@ -349,7 +349,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
         ClearProjectile();
-        m_pUnk420 = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0, vStart, vVelocity);
+        m_pUnk420 = TUnk80195C20::ms_pSingleton->Fire(0, vStart, vVelocity);
         if (m_pUnk420 != TNULL) {
             m_fUnk41C = 0.0f;
             m_pUnk420->m_pUnk40 = pChar;
@@ -373,7 +373,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         TINT iId = 0x3D;
         if (pChar->m_iUnk2B4 != 0)
             iId = 0x2E;
-        TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pChar, iId, &vPosition, 0, 1.0f, 16.0f, -90.0f, 0.35f);
+        TUnk80195D50::ms_pSingleton->StartShockwave(pChar, iId, &vPosition, 0, 1.0f, 16.0f, -90.0f, 0.35f);
     } else if (pFrame->m_strName == s_strSoundImpactSG.m_oString) {
         PlayHitSound(0x108);
     }

@@ -77,7 +77,7 @@ public:
     // OpenJPOG, it has an empty destructor and compares through its
     // conversion to T*: the destructor keeps iterators in memory, and the
     // loops test the two pointers directly (ASSeqController::LoadList,
-    // TUnk7F06A114::Unk7F06B158).
+    // TUnk7F06A114::LoadCameras).
     class Iterator {
     public:
         Iterator() : m_pPtr(TNULL) {}

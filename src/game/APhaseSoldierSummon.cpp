@@ -39,7 +39,7 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     oModel->SetBlendModeByClass();
     oModel->Unk7F05CD80(1);
     CreateAnimations();
-    m_refUnk15C = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_phasesoldierchargeglow", TNULL));
+    m_refUnk15C = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_phasesoldierchargeglow", TNULL));
     m_refUnk15C->SetMatrix(TMatrix44::IDENTITY);
     m_refUnk15C->m_uiUnk14 |= 0x10;
     m_refUnk15C->SetBlendModeAlpha();
@@ -53,7 +53,7 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
     if (m_refUnk15C) {
         AModelInstance *pModel = m_refUnk15C.Get();
         m_refUnk15C = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);

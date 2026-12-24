@@ -202,7 +202,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     const char *szLocale;
-    a_pProperties->Unk7F069ED8(szLocale, "Locale");
+    a_pProperties->GetString(szLocale, "Locale");
     m_iUnk174 = TUnk80195F28::ms_pSingleton->Unk7F245634(szLocale);
 
     m_pUnk20->m_iUnk38 = 0;

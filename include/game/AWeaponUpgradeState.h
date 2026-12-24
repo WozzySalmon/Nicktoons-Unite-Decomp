@@ -112,7 +112,7 @@ public:
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT Unk13();
 
-    TBOOL Unk7F1D4E3C(TINT a_iDirection, TINT a_iList);
+    TBOOL MoveSelection(TINT a_iDirection, TINT a_iList);
 
     TUnk7F1D08E0 *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
     TUnk7F203B2C *m_apUnk60[4];   // 0x60: the prompts

@@ -132,7 +132,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   0x320; 0x300 is a `TArray<TINT>` (the characters' colours, was
   `m_piUnk30C`); 0x2B0 is a real `TUnk7F1DF694` (moved to its own header,
   inline empty destructor, slot id typed as the `ANTWorldEntity *` it holds,
-  `Unk7F1DFDFC` renamed to take the entity); 0x2DC is a `T2Array<TUINT8, 4>`
+  `ShowFor` renamed to take the entity); 0x2DC is a `T2Array<TUINT8, 4>`
   searched by the inline `FindUnk2DC` (the original truncates its result
   once after the loop). `TUnk7F0958F0`'s entry vectors are 16-byte aligned,
   so the class is 0x90 bytes: the players' 0x60 array is

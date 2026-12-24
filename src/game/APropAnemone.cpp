@@ -107,7 +107,7 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->Unk7F069CC4(m_iUnk1AC, "Alive");
+    a_pProperties->GetIntAsBool(m_iUnk1AC, "Alive");
     APropTramp::ProcessParams(a_pProperties);
     APropAnemone::Unk03();
 

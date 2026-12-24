@@ -22,7 +22,7 @@ TUnk7F14934C::TUnk7F14934C()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("powerupsmall", TNULL);
-        m_oUnk8 = pManager->Unk7F05F25C(oName);
+        m_oUnk8 = pManager->CreateInstance(oName);
     }
     TVector4 oColour(1.0f, 1.0f, 1.0f, 1.0f);
     m_oUnk8->SetUnk20(oColour);
@@ -38,25 +38,25 @@ TUnk7F14934C::~TUnk7F14934C()
         if (m_aUnk0[i]) {
             AModelInstance *pModel = m_aUnk0[i].Get();
             m_aUnk0[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     if (m_oUnk8) {
         AModelInstance *pModel = m_oUnk8.Get();
         m_oUnk8 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
-void TUnk7F14934C::Unk7F1496F0(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnkC, TFLOAT a_fUnk10)
+void TUnk7F14934C::Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnkC, TFLOAT a_fUnk10)
 {
     m_fUnkC = a_fUnkC;
     m_fUnk10 = a_fUnk10;
-    m_aUnk0[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
+    m_aUnk0[0] = lbl_801958A0->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
         m_aUnk0[1] = (AModelInstance *)TNULL;
     else
-        m_aUnk0[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
+        m_aUnk0[1] = lbl_801958A0->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk0[i])) {
@@ -70,7 +70,7 @@ void TUnk7F14934C::Unk7F1496F0(const TString8 &a_rName1, const TString8 &a_rName
     }
 }
 
-void TUnk7F14934C::Unk7F1498F4(TINT a_iUnk)
+void TUnk7F14934C::SetVisible(TINT a_iUnk)
 {
     m_oUnk8->SetVisible(a_iUnk);
     m_aUnk0[0]->SetVisible(a_iUnk);
@@ -78,17 +78,17 @@ void TUnk7F14934C::Unk7F1498F4(TINT a_iUnk)
         m_aUnk0[1]->SetVisible(a_iUnk);
 }
 
-void TUnk7F14934C::Unk7F149954(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
+void TUnk7F14934C::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
     m_aUnk0[0]->AddTurn(m_fUnkC * a_fScale);
     if (Unk7F0D11F4(0, &m_aUnk0[1]))
         m_aUnk0[1]->AddTurn(m_fUnk10 * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
-    Unk7F149A38(oMatrix);
+    PlaceModels(oMatrix);
 }
 
-void TUnk7F14934C::Unk7F149A38(const TMatrix44 &a_rMatrix)
+void TUnk7F14934C::PlaceModels(const TMatrix44 &a_rMatrix)
 {
     m_oUnk8->SetMatrix(a_rMatrix);
     m_aUnk0[0]->SetPosition(a_rMatrix.GetTranslation());
@@ -96,7 +96,7 @@ void TUnk7F14934C::Unk7F149A38(const TMatrix44 &a_rMatrix)
         m_aUnk0[1]->SetPosition(a_rMatrix.GetTranslation());
 }
 
-void TUnk7F14934C::Unk7F149A98()
+void TUnk7F14934C::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk0[i]))

@@ -71,7 +71,7 @@ ACollisionObject::~ACollisionObject() {}
 // when the entity has a list. The argument names are those of the header
 // (APickup2's call); the box test reads the 2nd as the half size and the 5th
 // as the normal output.
-TINT ACollisionObject::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
+TINT ACollisionObject::CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
                                const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TFLOAT a_fUnk,
                                TINT *a_piOut, TINT a_iUnk, TINT a_iStack)
 {
@@ -80,13 +80,13 @@ TINT ACollisionObject::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const T
         iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vUnk10, m_vUnk20,
                                          *(TFLOAT *)a_pDistance, 0.0f, (TVector4 *)&a_rVelocity);
     } else {
-        iResult = m_pList->Unk7F068068((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
+        iResult = m_pList->CollideSweptBox((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
                                        (TINT)&a_rVelocity, a_fUnk, (TINT)a_piOut, a_iUnk, a_iStack);
     }
     return iResult;
 }
 
-TBOOL ACollisionObject::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
+TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
 {
     TBOOL bResult;
     if (m_pList == TNULL)
@@ -97,14 +97,14 @@ TBOOL ACollisionObject::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a
 }
 
 
-TBOOL ACollisionObject::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
                                 void *a_pHits, TINT a_iUnk)
 {
     TBOOL bResult;
     if (m_pList != TNULL) {
         bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
         if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
-            ((TUnk7F063540Hits *)a_pHits)->Unk7F069710()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+            ((TUnk7F063540Hits *)a_pHits)->Back()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
     } else {
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
         if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
@@ -125,7 +125,7 @@ static inline void SetNormal(TVector4 &a_rOut, const TVector4 &a_rPlane)
 // against the box a_rBoxCenter +- a_rBoxHalf: each face is two triangles.
 // The nearest hit before *a_pDistance is kept: its distance goes back to
 // *a_pDistance and its face normal (w 1.0f) to *a_pOut.
-TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
+TBOOL SweptSphereVsBox(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf)
 {
     TBOOL bHit = TFALSE;

@@ -100,7 +100,7 @@ AAbilityPod::AAbilityPod()
     AddHint(5, 0x8C);
     AddHint(6, 0x8D);
     AddHint(4, 0x8E);
-    Unk7F11ED24();
+    InitColours();
 }
 
 AAbilityPod::~AAbilityPod()
@@ -110,20 +110,20 @@ AAbilityPod::~AAbilityPod()
         m_pAnim1BC = TNULL;
     }
     if (m_pModel1C8) {
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pModel1C8);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel1C8);
         m_pModel1C8 = TNULL;
     }
     if (m_pModel1C4) {
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pModel1C4);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel1C4);
         m_pModel1C4 = TNULL;
     }
     if (m_pModel1C0) {
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pModel1C0);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel1C0);
         m_pModel1C4 = TNULL; // sic: the original clears 0x1C4 again
     }
 }
 
-void AAbilityPod::Unk7F11ED24()
+void AAbilityPod::InitColours()
 {
     s_avAbilityPodColours[3] = TVector4(0.549f, 1.0f, 0.635f, 0.784f);
     s_avAbilityPodColours[0] = TVector4(0.51f, 0.863f, 1.0f, 0.784f);
@@ -131,58 +131,58 @@ void AAbilityPod::Unk7F11ED24()
     s_avAbilityPodColours[2] = TVector4(1.0f, 0.96f, 0.745f, 0.784f);
 }
 
-void AAbilityPod::Unk7F11EE58()
+void AAbilityPod::CreateModels()
 {
     switch (m_iUnk190) {
     case 3:
-        Unk7F086BE0(Unk7F11FC60(&s_strPickUpDP.m_oString));
-        m_pModel1C8 = Unk7F11FCE4(&s_strLogoDP.m_oString);
-        m_pModel1C0 = Unk7F11FCE4(&s_strTube.m_oString);
-        m_pModel1C4 = Unk7F11FCE4(&s_strVolumeLight.m_oString);
-        m_pAnim1BC = Unk7F11FC60(&s_strRing.m_oString);
+        Unk7F086BE0(CreateAnimatedModel(&s_strPickUpDP.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoDP.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTube.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLight.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRing.m_oString);
         m_oUnk200.m_strUnk00 = s_strAbilityPodChargeTT;
         m_pStr260 = s_strAbilityPodGasCloseTT;
         m_pStr264 = s_strWidth;
         break;
     case 2:
-        Unk7F086BE0(Unk7F11FC60(&s_strPickupSB.m_oString));
-        m_pModel1C8 = Unk7F11FCE4(&s_strLogoSB.m_oString);
-        m_pModel1C0 = Unk7F11FCE4(&s_strTubeSB.m_oString);
-        m_pModel1C4 = Unk7F11FCE4(&s_strVolumeLightSB.m_oString);
-        m_pAnim1BC = Unk7F11FC60(&s_strRingSB.m_oString);
+        Unk7F086BE0(CreateAnimatedModel(&s_strPickupSB.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoSB.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTubeSB.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLightSB.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRingSB.m_oString);
         m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseJN;
         m_pStr260 = s_strAbilityPodGasCloudJN;
         m_pStr264 = s_strAbilityPodChargeJN;
         break;
     case 0:
-        Unk7F086BE0(Unk7F11FC60(&s_strPickupJN.m_oString));
-        m_pModel1C8 = Unk7F11FCE4(&s_strLogoJN.m_oString);
-        m_pModel1C0 = Unk7F11FCE4(&s_strTubeJN.m_oString);
-        m_pModel1C4 = Unk7F11FCE4(&s_strVolumeLightJN.m_oString);
-        m_pAnim1BC = Unk7F11FC60(&s_strRingJN.m_oString);
+        Unk7F086BE0(CreateAnimatedModel(&s_strPickupJN.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoJN.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTubeJN.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLightJN.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRingJN.m_oString);
         m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseDP;
         m_pStr260 = s_strAbilityPodGasCloudDP;
         m_pStr264 = s_strAbilityPodChargeDP;
         break;
     case 1:
-        Unk7F086BE0(Unk7F11FC60(&s_strPickupTT.m_oString));
-        m_pModel1C8 = Unk7F11FCE4(&s_strLogoTT.m_oString);
-        m_pModel1C0 = Unk7F11FCE4(&s_strTubeTT.m_oString);
-        m_pModel1C4 = Unk7F11FCE4(&s_strVolumeLightTT.m_oString);
-        m_pAnim1BC = Unk7F11FC60(&s_strRingTT.m_oString);
+        Unk7F086BE0(CreateAnimatedModel(&s_strPickupTT.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoTT.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTubeTT.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLightTT.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRingTT.m_oString);
         m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseSB;
         m_pStr260 = s_strAbilityPodGasCloudSB;
         m_pStr264 = s_strAbilityPodChargeSB;
         break;
     }
     TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
-    Unk7F11FAC4(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
-    Unk7F11FAC4(&s_strAnimClose.m_oString, m_pAnimD0, 0);
+    AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
+    AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimD0, 0);
     m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
     ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
     {
@@ -204,14 +204,14 @@ void AAbilityPod::Unk7F11EE58()
     m_pAnim1BC->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
     m_pAnim1BC->GetModelRef()->Unk7F05CD80(1);
     m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
-    Unk7F11FAC4(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
+    AddPodAnimation(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
     TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
     m_oUnk1D0.Unk7F1E1F4C((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
                           (TINT)(vColour.z * 255.0f) << 8);
     m_oUnk1D0.Unk7F1E1F28(3.0f);
 }
 
-void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
+void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
 {
     ANamedAnimationSet *pSet = a_pAnim->m_oUnk18.GetNamedAnimationSet();
     TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
@@ -224,7 +224,7 @@ void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TI
     pSet->AddAnimation(pAnimation);
 }
 
-AAnimatableObject *AAbilityPod::Unk7F11FC60(TPString8 *a_pName)
+AAnimatableObject *AAbilityPod::CreateAnimatedModel(TPString8 *a_pName)
 {
     TUnk7F02132C *pManager = TUnk7F02132C::ms_pSingleton;
     void *pFound = pManager->FindType(a_pName);
@@ -234,14 +234,14 @@ AAnimatableObject *AAbilityPod::Unk7F11FC60(TPString8 *a_pName)
     return pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 }
 
-AModelInstance *AAbilityPod::Unk7F11FCE4(TPString8 *a_pName)
+AModelInstance *AAbilityPod::CreatePlainModel(TPString8 *a_pName)
 {
     TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
     const TString8 *pString = *a_pName;
-    return pManager->Unk7F05F25C(*pString);
+    return pManager->CreateInstance(*pString);
 }
 
-void AAbilityPod::Unk7F11FD24(TINT a_iState)
+void AAbilityPod::SetPodState(TINT a_iState)
 {
     TINT iOld = m_iUnk170;
     if (a_iState != iOld) {
@@ -293,18 +293,18 @@ void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
                 if (pPlayer->m_pUnk318 == m_iUnk190) {
                     m_pPlayer194 = pPlayer;
                     if (m_iUnk170 == 0)
-                        Unk7F11FD24(1);
+                        SetPodState(1);
                     else if (m_iUnk170 == 1)
-                        Unk7F11FD24(2);
+                        SetPodState(2);
                 }
             }
         } else {
-            Unk7F11FFF4();
+            ShowPodMessage();
         }
     }
 }
 
-void AAbilityPod::Unk7F11FFF4()
+void AAbilityPod::ShowPodMessage()
 {
     if (m_pPlayer194 == TNULL || m_iUnk1B8 < 0)
         return;
@@ -323,15 +323,15 @@ void AAbilityPod::Unk7F11FFF4()
 void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 {
     const char *pAbility;
-    a_pProperties->Unk7F06A0F4(pAbility, "Ability");
+    a_pProperties->GetValue(pAbility, "Ability");
     m_iUnk174 = GetSprayType(pAbility);
     m_iUnk190 = TUnk80195C40::GetWeaponOwner(m_iUnk174);
 
     const char *pHint;
-    a_pProperties->Unk7F069ED8(pHint, "HintID");
+    a_pProperties->GetString(pHint, "HintID");
     m_iUnk1B8 = TUnk80195F28::ms_pSingleton->Unk7F245634(pHint);
 
-    Unk7F11EE58();
+    CreateModels();
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     // Only x, y and z are set.
@@ -418,16 +418,16 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_iUnk1B0 = 1;
             }
 
-            if (m_fUnk18C > 10.0f && !Unk7F121040())
-                Unk7F11FD24(0);
-            else if (m_iUnk188 == 1 && !Unk7F121040())
-                Unk7F11FD24(0);
+            if (m_fUnk18C > 10.0f && !IsPlayerNear())
+                SetPodState(0);
+            else if (m_iUnk188 == 1 && !IsPlayerNear())
+                SetPodState(0);
 
             m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 2:
             if (!m_pPlayer194->IsPlayerControlled()) {
-                Unk7F11FD24(1);
+                SetPodState(1);
             } else if (m_fUnk18C > 3.0f) {
                 m_iUnk188 = 1;
                 // Every target but the first (the original advances the
@@ -438,9 +438,9 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                     if (it->m_pUnk4)
                         it->m_pUnk4->OnTriggered(this, TNULL);
                 }
-                Unk7F11FFF4();
+                ShowPodMessage();
                 TUnk80195C40::ms_pSingleton->SetUnlocked(m_iUnk174, m_iUnk190, 1);
-                Unk7F11FD24(1);
+                SetPodState(1);
             }
             m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
@@ -479,7 +479,7 @@ TBOOL AAbilityPod::Unk7F08469C()
     return bResult;
 }
 
-TBOOL AAbilityPod::Unk7F120FA8()
+TBOOL AAbilityPod::IsOpen()
 {
     TBOOL bResult = 0;
     if (m_iUnk170 == 1)
@@ -487,7 +487,7 @@ TBOOL AAbilityPod::Unk7F120FA8()
     return bResult;
 }
 
-TBOOL AAbilityPod::Unk7F120FF0()
+TBOOL AAbilityPod::IsLoopDone()
 {
     TBOOL bResult = 0;
     if (m_iUnk170 == 1)
@@ -500,7 +500,7 @@ TINT AAbilityPod::Unk7F121038()
     return m_iUnk188;
 }
 
-TBOOL AAbilityPod::Unk7F121040()
+TBOOL AAbilityPod::IsPlayerNear()
 {
     return (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
 }

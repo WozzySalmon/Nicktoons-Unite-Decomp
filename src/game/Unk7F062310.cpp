@@ -33,17 +33,17 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TUnk7F2B45F4.h"
 
-TBOOL TUnk7F062284::Unk7F062284()
+TBOOL TUnk7F062284::CreateRenderer()
 {
     TRenderGCInterface *pRender = new TRenderGCInterface;
     pRender->m_bCreateSystemResources = TFALSE;
     pRender->Create();
     pRender->CreateDisplay(TNULL);
-    Unk7F062310();
+    CreateResources();
     return TTRUE;
 }
 
-TBOOL TUnk7F062284::Unk7F062310()
+TBOOL TUnk7F062284::CreateResources()
 {
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
     pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "VFactories", TNULL), 0);

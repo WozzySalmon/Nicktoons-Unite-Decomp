@@ -50,7 +50,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L647-L650 -->
 - **Parameter order with floats:** ProDG copies each incoming register to its saved
   register in parameter order, so where a `TFLOAT` sits among the integer
-  parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `CollideSweptSphere`).
+  parameters changes the order of the `mr`/`fmr` copies (`CollideSweptBox`, `CollideSweptSphere`).
 
 <!-- archive: L666-L670 -->
 - **Clearing a bit in a byte (`lbz; rlwinm rD,rS,0,29,27; stb`):** `b &= ~8`
@@ -241,7 +241,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `fcmpu`/`cror`/`mfcr`/`clrlwi`; two later `if (b == TTRUE)` tests share
   one compare in `cr4` (AProjectileCleft).
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1793-L1796 -->
 - **A constant read through a named array (`extern const TFLOAT lbl[]`,
@@ -254,10 +254,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **A sum made a point, w stored through the same pointer as y and z:** when the original stores `w = 1.0f` between the y and z results of a vector add, through the register that holds the vector's address (`stfs f6,0xc(r7)`, not `0x14(r1)`), and adds `sphere + centre` in that operand order, write `vCentre.Add(vSphere, vCentre); vCentre.Set(vCentre.AsVector3());` (OpenBarnyard's `Set(const TVector3 &)` writes `w = 1.0f`). A plain `vCentre.w = 1.0f;` after the add stores w through the stack pointer, and `Set` with four floats or a sum temporary is further off (TUnk80195870 `CullItems`).
 
-- **A constant w stored through the stack pointer, x/y/z through the vector's address register:** in a `TVector4(x, y, z, 1.0f)` built where it is used, each component goes through the vector's address register except x (offset 0) and any value computed outside (`stfs f12,0xc(r9)` for a literal w). When the original stores the literal w as `0x6c(r1)` (and the arguments still through `r9`), the 1.0f was set inside an inline function whose parameters were x, y and z: `static inline void TranslateLocal(TMatrix44 &m, TFLOAT x, TFLOAT y, TFLOAT z) { TMatrix44::TransformVector(m.GetTranslation(), m, TVector4(x, y, z, 1.0f)); }` (AAbilityPod `Tick`, `Unk7F11FD24`). A 3-argument `TVector4` constructor that sets w itself gives the same code, but 8 matched functions elsewhere need the default-argument form, so it can't go in `TVector4.h`. A helper with only y as a parameter (x and z constants inside) is far off.
+- **A constant w stored through the stack pointer, x/y/z through the vector's address register:** in a `TVector4(x, y, z, 1.0f)` built where it is used, each component goes through the vector's address register except x (offset 0) and any value computed outside (`stfs f12,0xc(r9)` for a literal w). When the original stores the literal w as `0x6c(r1)` (and the arguments still through `r9`), the 1.0f was set inside an inline function whose parameters were x, y and z: `static inline void TranslateLocal(TMatrix44 &m, TFLOAT x, TFLOAT y, TFLOAT z) { TMatrix44::TransformVector(m.GetTranslation(), m, TVector4(x, y, z, 1.0f)); }` (AAbilityPod `Tick`, `SetPodState`). A 3-argument `TVector4` constructor that sets w itself gives the same code, but 8 matched functions elsewhere need the default-argument form, so it can't go in `TVector4.h`. A helper with only y as a parameter (x and z constants inside) is far off.
 
 <!-- archive: L1857-L1857 -->
-- **Int and float parameter order:** ints and floats take registers from separate sequences, so `(TINT, TINT, TFLOAT, TFLOAT)` and `(TINT, TFLOAT, TINT, TFLOAT)` use the same registers. The order still shows in a caller: the argument moves before a call are scheduled in parameter order, so try the interleavings when only those moves differ. The callee's prologue shows it too: it copies the incoming registers to saved ones in parameter order (`mr r28,r4; fmr f28,f1; fmr f29,f2; mr r27,r5` is `(TINT, TFLOAT, TFLOAT, TINT)`, Unk7F1AAA8C). A scan of every near-miss diff for a float/int move swapped just before a `bl` found six callees declared in the wrong order (AProjectileVlad, AModelInstance, ANTCharEntity, Unk7F1DB3D8, AGUIDisplayContext); the parameter names were ours, so rename the symbol with the new mangling. When every later position matches (AGUIDisplayContext::DrawTexturedQuad), say so in a comment.
+- **Int and float parameter order:** ints and floats take registers from separate sequences, so `(TINT, TINT, TFLOAT, TFLOAT)` and `(TINT, TFLOAT, TINT, TFLOAT)` use the same registers. The order still shows in a caller: the argument moves before a call are scheduled in parameter order, so try the interleavings when only those moves differ. The callee's prologue shows it too: it copies the incoming registers to saved ones in parameter order (`mr r28,r4; fmr f28,f1; fmr f29,f2; mr r27,r5` is `(TINT, TFLOAT, TFLOAT, TINT)`, GetRandomThrowVelocity). A scan of every near-miss diff for a float/int move swapped just before a `bl` found six callees declared in the wrong order (AProjectileVlad, AModelInstance, ANTCharEntity, Unk7F1DB3D8, AGUIDisplayContext); the parameter names were ours, so rename the symbol with the new mangling. When every later position matches (AGUIDisplayContext::DrawTexturedQuad), say so in a comment.
 
 <!-- archive: L1858-L1858 -->
 - **A float `while` loop whose first test is the exact reverse of its last** (`cror eq,gt` + `bso` at the top, `blt` at the bottom) only comes from a file built with `-ffast-math`: see docs/compiler.md, "`-ffast-math` in some files".

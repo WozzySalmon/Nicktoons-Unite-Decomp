@@ -29,12 +29,12 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_vortexblowerpart01");
-        m_aModels[0] = pManager->Unk7F05F25C(oName);
+        m_aModels[0] = pManager->CreateInstance(oName);
     }
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_vortexblowerpart02");
-        m_aModels[1] = pManager->Unk7F05F25C(oName);
+        m_aModels[1] = pManager->CreateInstance(oName);
     }
 
     for (TINT i = 0; i < 2; i++) {
@@ -55,7 +55,7 @@ AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
         if (m_aModels[i]) {
             AModelInstance *pModel = m_aModels[i].Get();
             m_aModels[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }

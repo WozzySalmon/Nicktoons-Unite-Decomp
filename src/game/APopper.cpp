@@ -108,7 +108,7 @@ APopper::APopper()
     m_oUnk84.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
     m_pUnk3B4 = new TUnk7F1E5D34(pSelf, -0.5f);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pSelf, 2.5f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pSelf, 2.5f);
     FindGunBones();
 }
 
@@ -242,7 +242,7 @@ void *APopper::CreateBehaviour()
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -253,7 +253,7 @@ void APopper::CreateSchedule()
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -310,7 +310,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         vVelocity.y -= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
-            (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
+            (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Fire(0xF, vStart, vVelocity);
         if (pMine != TNULL) {
             pMine->SetMineOwner(this);
             pMine->m_iUnk58 = 1;
@@ -331,7 +331,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             else if (pFrame->m_strName.GetPtr() == lbl_80197224)
                 vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
             AProjectilePopperMine *pMine =
-                (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
+                (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Fire(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
                 pMine->SetMineOwner(this);
                 pMine->m_iUnk58 = 0;

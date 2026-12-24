@@ -8,9 +8,9 @@
 // mode 2: squared). Its two functions are the first in game/Unk7F06FAC0.cpp.
 class TUnk7F06FAC0 {
 public:
-    void Unk7F06FAC0(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fUnk14, TFLOAT a_fUnk18);
+    void Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fUnk14, TFLOAT a_fUnk18);
     // Adds the frame time and sets m_fValue; returns 0 when the time is up.
-    TBOOL Unk7F06FB10(TFLOAT a_fDeltaTime);
+    TBOOL Update(TFLOAT a_fDeltaTime);
 
     TVector4 m_vUnk00;   // 0x00
     TFLOAT m_fStart;     // 0x10

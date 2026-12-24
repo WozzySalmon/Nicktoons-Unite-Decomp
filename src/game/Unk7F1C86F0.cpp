@@ -39,9 +39,9 @@ void TUnk7F1C86F0::Unk01()
         m_pMenu->AddTextEntry(m_wszUnk124, TNULL, TNULL, TNULL, -1.0f, -1.0f);
     }
     m_pMenu->SetEntryColour(0, iColour, 1);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), (void (*)(void *))Unk7F1C8AE4, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), (void (*)(void *))QuitNoCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))Unk7F1C8AF4, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))QuitYesCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->LayOut(2, 0.0f, 0.0f, -1.0f, 50.0f);
     TUnk7F1CAEC0::Unk01();
@@ -97,12 +97,12 @@ void TUnk7F1C86F0::Unk10()
 {
 }
 
-void TUnk7F1C86F0::Unk7F1C8AE4(TUnk7F1C86F0 **a_ppScreen)
+void TUnk7F1C86F0::QuitNoCallback(TUnk7F1C86F0 **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 0;
 }
 
-void TUnk7F1C86F0::Unk7F1C8AF4(TUnk7F1C86F0 **a_ppScreen)
+void TUnk7F1C86F0::QuitYesCallback(TUnk7F1C86F0 **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 1;
 }

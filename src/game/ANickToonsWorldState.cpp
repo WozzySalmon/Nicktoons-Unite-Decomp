@@ -61,10 +61,10 @@ void AttachToCorner(TUnk7F215A70 *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__12TUnk7F215A70P12T2GUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
 TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("fn_7F06FB78");
-void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F070F60__12TUnk80195960P7ACamera");
-void Unk7F0710C4(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("Unk7F0710C4__12TUnk80195960i");
-void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
-void Unk7F071384(TFLOAT a_fValue) __asm__("fn_7F071384");
+void SetCamera(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__12TUnk80195960P7ACamera");
+void SetFreeMode(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__12TUnk80195960i");
+void MoveBack(TFLOAT a_fValue) __asm__("fn_7F0710F4");
+void MoveLeft(TFLOAT a_fValue) __asm__("fn_7F071384");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 
@@ -89,7 +89,7 @@ ANickToonsWorldState::~ANickToonsWorldState()
 void ANickToonsWorldState::OnActivate()
 {
     g_oTheApp.SetUnk74(1);
-    Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
+    SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     if (m_iUnk88 == 0 && m_iUnk8C == 0) {
         m_HUDParams.SetFlags(m_iUnkA8);
         TUnk801956D8::ms_pSingleton->m_iUnkD0 = 1;
@@ -158,8 +158,8 @@ void ANickToonsWorldState::OnInsertion()
     g_oTheApp.SetUnk74(1);
     m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
     TUnk80195F00::ms_pSingleton->FindActors();
-    Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->GetPlayer(0));
-    Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
+    SetFreeMode(m_pUnk64, TUnk80195D14::ms_pSingleton->GetPlayer(0));
+    SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     Unk7F06EFF8();
     CreateTokenHUD();
     CreateTimerHUD();
@@ -247,7 +247,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnkA4 = 1;
             return TTRUE;
         }
-        TINT iCmd = Unk7F06D3D4(m_pUnk58->m_uiUnk08);
+        TINT iCmd = GetLevelOrder(m_pUnk58->m_uiUnk08);
         if (m_iUnkA0 == 0) {
             g_oTheApp.m_pUnk6C->ReachLevel(iCmd);
             if (m_iUnk90 != 0)
@@ -310,16 +310,16 @@ TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
     TFLOAT fTime = g_pKernel->m_pScheduler->m_DeltaTime;
     switch (a_iCommand) {
     case 0x14:
-        m_pUnk64->Unk7F07123C(fTime);
+        m_pUnk64->MoveForward(fTime);
         break;
     case 0x16:
-        m_pUnk64->Unk7F0710F4(fTime);
+        m_pUnk64->MoveBack(fTime);
         break;
     case 0x12:
-        m_pUnk64->Unk7F071384(fTime);
+        m_pUnk64->MoveLeft(fTime);
         break;
     case 0x13:
-        m_pUnk64->Unk7F0714CC(fTime);
+        m_pUnk64->MoveRight(fTime);
         break;
     default:
         return TFALSE;

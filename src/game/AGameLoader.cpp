@@ -24,19 +24,19 @@
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 
 // Other units' functions, named after their addresses.
-void Unk7F13F0E4() __asm__("fn_7F13F0E4");
+void InitNodePool() __asm__("fn_7F13F0E4");
 void DestroyNodePool() __asm__("fn_7F13F178");
 void Unk7F1EF144();
 void Unk7F1EF1AC();
 void CreateRefPool() __asm__("fn_7F025878");
 void DestroyRefPool() __asm__("fn_7F0258CC");
-void Unk7F1ABE3C() __asm__("Unk7F1ABE3C__Fv");
-void Unk7F1ABF0C() __asm__("Unk7F1ABF0C__Fv");
+void CreateStreamPools() __asm__("CreateStreamPools__Fv");
+void DestroyStreamPools() __asm__("DestroyStreamPools__Fv");
 
 // AAIMoveProbe.cpp's collision cache (g_pCollisionCache).
 class TUnk80195CD4 {
 public:
-    void Unk7F062B1C() __asm__("Unk7F062B1C__12TUnk7F0628F4");
+    void Clear() __asm__("Clear__12TUnk7F0628F4");
 
     static TUnk80195CD4 *ms_pSingleton __asm__("lbl_80195CD4");
 };
@@ -68,24 +68,24 @@ void AGameLoader::LoadLevel(const void *a_pLevel)
 void AGameLoader::CreateLevelPools()
 {
     ADeathZone::CreateVictims();
-    Unk7F13F0E4();
+    InitNodePool();
     Unk7F1EF144();
     TUnk7F1EF680List::CreatePool();
     CreateRefPool();
-    Unk7F1ABE3C();
+    CreateStreamPools();
 }
 
 void AGameLoader::DestroyLevelPools()
 {
     ADeathZone::DeleteVictims();
-    TUnk80195CD4::ms_pSingleton->Unk7F062B1C();
+    TUnk80195CD4::ms_pSingleton->Clear();
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
     TUnk7F1EF680List::DestroyPool();
     Unk7F1EF1AC();
     TUnk7F2B38EC::Unk7F2B3964();
     DestroyRefPool();
-    Unk7F1ABF0C();
+    DestroyStreamPools();
 }
 
 void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
@@ -96,11 +96,11 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
         pJobs->RunJobs();
 
     TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pUnk801958A0;
-    while (pModels->Unk7F05F9DC())
+    while (pModels->UpdateLoading())
         ;
 
     TUnk80195C50 *pUnk = TUnk80195C50::ms_pSingleton;
-    while (pUnk->Unk7F1ABFCC())
+    while (pUnk->UpdateLoading())
         ;
 
     AGameStateController::ms_pSingleton->Shutdown();
@@ -139,7 +139,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
         break;
     }
     default:
-        LoadLevel(Unk7F06D3C0(a_iLevel));
+        LoadLevel(GetLevelEntry(a_iLevel));
         break;
     }
 }

@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // Placeholder for the object that owns a projectile handed out by the
-// projectile manager (TUnk80195C20::Unk7F16D5C4). Only the members read by
+// projectile manager (TUnk80195C20::Fire). Only the members read by
 // the projectiles are here.
 class ANTWorldEntity;
 class TUnk7F16D5C4 {

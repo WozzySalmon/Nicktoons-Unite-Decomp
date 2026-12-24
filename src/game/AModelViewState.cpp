@@ -84,7 +84,7 @@ void AModelViewState::OnInsertion()
 
     TFile *pFile = TFile::Create(TString8("data/worldmodel.trb"), 1);
     if (pFile) {
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F710(pFile, TString8("worldmodel"));
+        TUnk7F05EF50::ms_pSingleton->LoadModel(pFile, TString8("worldmodel"));
         new ATerrainInterface;
         T2DynamicVector<TString8> oNames(&lbl_80197624, 2, 2);
         TUnk7F04616C oTerrain;
@@ -111,7 +111,7 @@ void AModelViewState::OnRemoval()
     ATerrainInterface::GetSingleton()->DestroyResource();
     delete ATerrainInterface::GetSingleton();
     delete AMultiViewportManager::ms_pSingleton;
-    TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
+    TUnk7F05EF50::ms_pSingleton->UnloadAll();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
     TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iMaterialLibrary);
     m_iMaterialLibrary = 0;

@@ -21,7 +21,7 @@ TUnk7F1F8024::TUnk7F1F8024()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_walkershieldflame", 0);
-        m_pModel = pManager->Unk7F05F25C(oName);
+        m_pModel = pManager->CreateInstance(oName);
     }
     m_pModel->SetBlendModeAlpha();
     lbl_800B82A8[0] = 0xFF0000FF;
@@ -34,7 +34,7 @@ TUnk7F1F8024::~TUnk7F1F8024()
     AModelInstance *pModel = m_pModel;
     if (pModel) {
         m_pModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 

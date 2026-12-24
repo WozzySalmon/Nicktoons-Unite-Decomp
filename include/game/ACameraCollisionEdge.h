@@ -53,8 +53,8 @@ public:
 // The singleton's lookup and unregister functions.
 class TUnk801958A0 {
 public:
-    TUnk7F05F25C *Unk7F05F25C(const TString8 &a_rName) __asm__("Unk7F05F25C__12TUnk7F05EF50RC8TString8");
-    void Unk7F05F410(TUnk7F05F25C *a_pObject) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
+    TUnk7F05F25C *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__12TUnk7F05EF50RC8TString8");
+    void DestroyInstance(TUnk7F05F25C *a_pObject) __asm__("DestroyInstance__12TUnk7F05EF50P14AModelInstance");
 
     static TUnk801958A0 *ms_pSingleton __asm__("lbl_801958A0");
 };
@@ -64,16 +64,16 @@ class ACollisionModelInstance;
 class TUnk7F06741C {
 public:
     // The model's collision mesh (fn_7F06741C).
-    TModelCollisionData *Unk7F06741C() __asm__("Unk7F06741C__15ACollisionModel");
+    TModelCollisionData *GetCollisionData() __asm__("GetCollisionData__15ACollisionModel");
     // The searches of one mesh (OPCODE unit): the list is the one being
     // searched, then the caller's arguments.
-    TBOOL Unk7F0650D0(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F0650D0");
-    TBOOL Unk7F065414(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065414");
-    TBOOL Unk7F065644(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F065644");
-    TBOOL Unk7F066200(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F066200");
-    TBOOL Unk7F066A50(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F066A50");
-    TBOOL Unk7F065F5C(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065F5C");
-    void Unk7F065CCC(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F0650D0");
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065414");
+    TBOOL CollideSphere(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F065644");
+    TBOOL CollideSweptBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F066200");
+    TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F066A50");
+    TBOOL TestBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065F5C");
+    void CollideBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
 };
 
 // The 0x94-byte collision set built by fn_7F067434; its only virtual
@@ -99,22 +99,22 @@ public:
 class ACollisionModelInstance : public T2GenericDList::Node {
 public:
     ACollisionModelInstance();
-    void Unk7F067E24(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity);
+    void Create(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity);
     void Unk7F067DFC(TINT a_iMode);
     // The set's collision mesh a_iIndex.
-    TModelCollisionData *Unk7F067E30(TINT a_iIndex) __asm__("fn_7F067E30");
+    TModelCollisionData *GetCollisionData(TINT a_iIndex) __asm__("fn_7F067E30");
     // The world matrix of bone a_iBone of the entity (-1: the entity's own).
-    void Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut);
+    void GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOut);
     // The searches over the set's meshes.
     TBOOL CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
     TBOOL CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     TBOOL CollideSphere(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
-    TBOOL Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8);
+    TBOOL CollideSweptBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8);
     TBOOL CollideSweptSphere(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7);
-    TBOOL Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
+    TBOOL TestBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     void CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
-    ACollisionModelSet *m_pSet;       // 0x8: set by Unk7F067E24
-    TUnk7F0674F8 *m_pEntity;    // 0xC: set by Unk7F067E24
+    ACollisionModelSet *m_pSet;       // 0x8: set by Create
+    TUnk7F0674F8 *m_pEntity;    // 0xC: set by Create
 };
 
 

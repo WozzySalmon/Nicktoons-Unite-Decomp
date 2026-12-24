@@ -106,8 +106,8 @@ TBOOL TUnk80195D14::AssignDevice(TInputDevice *a_pDevice)
         m_aDevices[i].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
         m_aDevices[i].m_iUnk0 = TUnk801956A0::ms_pSingleton->GetPortOf(a_pDevice);
         m_aiControllers[i] = (TINT)a_pDevice;
-        m_Unk2B0.Unk7F1DF754(i, m_apPlayers[i], uiSlot);
-        m_Unk2B0.Unk7F1DFDFC(m_apPlayers[i], 1);
+        m_Unk2B0.SetFollowed(i, m_apPlayers[i], uiSlot);
+        m_Unk2B0.ShowFor(m_apPlayers[i], 1);
         return TTRUE;
     }
     return TFALSE;
@@ -126,7 +126,7 @@ void TUnk80195D14::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iS
     m_aDevices[a_iPlayer].m_iUnk0 = TUnk801956A0::ms_pSingleton->GetPortOf(a_pDevice);
     m_aUnk2DC[a_iUnk18] = a_iPlayer;
     m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
-    m_Unk2B0.Unk7F1DF754(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
+    m_Unk2B0.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
 }
 
 void TUnk80195D14::OnDeviceRemoved(TInputDeviceController *a_pController)
@@ -153,7 +153,7 @@ void TUnk80195D14::ReleasePlayer(TINT a_iIndex)
     m_aDevices[a_iIndex].m_iUnk0 = -1;
     m_aDevices[a_iIndex].m_iUnk4 = -1;
     m_aiControllers[a_iIndex] = 0;
-    m_Unk2B0.Unk7F1DF864(a_iIndex);
+    m_Unk2B0.ClearSlot(a_iIndex);
     ReplaceUnk2DC(a_iIndex, 4);
 }
 
@@ -212,9 +212,9 @@ void TUnk80195D14::SwapPlayer(TINT a_iFrom, TINT a_iTo)
     m_aDevices[a_iTo].m_iUnk4 = m_aDevices[a_iFrom].m_iUnk4;
     m_aDevices[a_iFrom].m_iUnk0 = -1;
     m_aDevices[a_iFrom].m_iUnk4 = -1;
-    m_Unk2B0.Unk7F1DF864(a_iFrom);
+    m_Unk2B0.ClearSlot(a_iFrom);
     ReplaceUnk2DC(a_iFrom, a_iTo);
-    m_Unk2B0.Unk7F1DF754(a_iTo, m_apPlayers[a_iTo], uiSlot);
+    m_Unk2B0.SetFollowed(a_iTo, m_apPlayers[a_iTo], uiSlot);
 }
 
 void TUnk80195D14::Update(TFLOAT a_fDeltaTime)
@@ -223,7 +223,7 @@ void TUnk80195D14::Update(TFLOAT a_fDeltaTime)
         return;
     for (TINT i = 0; i <= 3; i++)
         m_aUnk60[i].UpdateSlots(a_fDeltaTime);
-    m_Unk2B0.Unk7F1DF8B0();
+    m_Unk2B0.Update();
     m_fUnk2E4 -= a_fDeltaTime;
     if (m_fUnk2E4 > 0.2f)
         return;

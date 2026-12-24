@@ -41,8 +41,8 @@ class AAIBehaviour;
 
 // The entity's component block (0x18 bytes), embedded in ANTWorldEntity at
 // 0x9C: ANTWorldEntity's constructor (fn_7F081F8C) constructs it in place
-// with fn_7F074A90. Unk7F074AB4 stores a new component in the slot of the
-// first of six classes it belongs to, asking Unk7F074B94 for each in turn
+// with fn_7F074A90. AddComponent stores a new component in the slot of the
+// first of six classes it belongs to, asking SetIfClass for each in turn
 // (AMotorComponent, AAIBehaviour, AAIMoveProbe, AAINavigator, AAISteer,
 // AActorComponent). The functions keep the names of their addresses: no
 // Toshi decomp has them.
@@ -50,8 +50,8 @@ class TUnk7F074AC0 {
 public:
     TUnk7F074AC0();
 
-    void Unk7F074AB4(TObject *a_pOwner);
-    TBOOL Unk7F074B94(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut);
+    void AddComponent(TObject *a_pOwner);
+    TBOOL SetIfClass(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut);
 
     TUnk7F074AB4 *GetMotor() const { return m_pMotor; }
     AAIMoveProbe *GetMoveProbe() const { return m_pMoveProbe; }
@@ -64,7 +64,7 @@ public:
     AAIMoveProbe *m_pMoveProbe;   // 0x8 (entity 0xA4)
     AAINavigator *m_pNavigator;   // 0xC (entity 0xA8)
     AAISteer *m_pSteer;           // 0x10 (entity 0xAC)
-    // 0x14 (entity 0xB0): Unk7F074AB4 stores an AActorComponent here, but the
+    // 0x14 (entity 0xB0): AddComponent stores an AActorComponent here, but the
     // AI code reads it as an AAIBehaviour (m_iUnk10, AAIBehaviour::Unk7F1B8318).
     AAIBehaviour *m_pUnk14;
 };

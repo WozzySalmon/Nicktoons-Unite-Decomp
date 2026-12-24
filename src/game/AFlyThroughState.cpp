@@ -36,30 +36,30 @@ TBOOL AFlyThroughState::ProcessCommand(TINT a_iCommand, const TInputInterface::I
 void AFlyThroughState::OnInsertion()
 {
     Unk7F1C83C0(1);
-    m_iUnkC0 = !TUnk80195960::ms_pSingleton->Unk7F073118(m_Unk58.m_String);
+    m_iUnkC0 = !TUnk80195960::ms_pSingleton->PlayFlyThrough(m_Unk58.m_String);
     if (m_Unk58.m_fUnk5C == 0.0f)
-        m_Unk58.m_fUnk5C = TUnk80195960::ms_pSingleton->Unk7F0736D4(m_Unk58.m_String);
+        m_Unk58.m_fUnk5C = TUnk80195960::ms_pSingleton->GetFlyThroughLength(m_Unk58.m_String);
     m_iUnkC4 = m_HUDParams.m_uiFlags;
     m_Unk58.m_fUnk58 = 0.5f;
     m_HUDParams.SetFlags(0x20);
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(&m_Hud);
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(1);
+    TUnk80195AE0::ms_pSingleton->SetAllFrozen(1);
 
     for (TINT i = 0; i < 4; i++)
         TUnk80195D14::ms_pSingleton->GetPlayer(i)->StopAttack();
 
     AGameState::OnInsertion();
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(0);
     AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
 }
 
 void AFlyThroughState::OnRemoval()
 {
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(1);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(1);
     AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
-    TUnk80195960::ms_pSingleton->Unk7F070FF4(2);
-    TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(0);
+    TUnk80195960::ms_pSingleton->SetMode(2);
+    TUnk80195AE0::ms_pSingleton->SetAllFrozen(0);
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_Hud);
     AGameState::OnRemoval();
     m_pTrigger->TriggerEndTarget();
@@ -88,12 +88,12 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(0);
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
-    TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
+    TUnk80195C20::ms_pSingleton->Update(a_fDeltaTime);
+    TUnk80195D30::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
-    TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
+    TUnk80195C50::ms_pSingleton->Update(TUnk80195670::ms_pSingleton->GetUnk4());
 
     if (m_Unk58.m_fUnk5C > 0.0f) {
         m_Unk58.m_fUnk5C -= a_fDeltaTime;
@@ -102,7 +102,7 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
             return TTRUE;
         }
     } else {
-        if (!TUnk80195960::ms_pSingleton->Unk7F073500(m_Unk58.m_String)) {
+        if (!TUnk80195960::ms_pSingleton->IsFlyThroughPlaying(m_Unk58.m_String)) {
             RemoveSelf();
             return TTRUE;
         }

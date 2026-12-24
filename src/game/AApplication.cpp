@@ -140,7 +140,7 @@ public:
 };
 class TUnk801958A0 {
 public:
-    void Unk7F05F45C() __asm__("fn_7F05F45C"); // fn_7F05F45C
+    void UnloadAll() __asm__("fn_7F05F45C"); // fn_7F05F45C
     void Update() __asm__("fn_7F05F9DC");      // fn_7F05F9DC
     UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
 };
@@ -174,7 +174,7 @@ void fn_7F263FA4(void);
 void fn_7F006BC0(TINT *, TINT *);
 void fn_7F0152AC(void);
 }
-void Unk7F06269C();
+void DestroyHitBlocks();
 extern TINT lbl_80195B18;
 extern TINT lbl_80195B1C;
 
@@ -193,8 +193,8 @@ public:
     UNK_SINGLETON_STATICS(TUnk801956AC, "_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 // game/AEntityAnimUnitTest.cpp's two free functions.
-void Unk7F07496C();
-void Unk7F0749F4();
+void LoadEntityData();
+void UnloadEntityData();
 extern TMemory::MemBlock *lbl_800E86D0[];
 extern TINT lbl_80195B20;
 extern "C" {
@@ -246,7 +246,7 @@ public:
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
 extern TFreeList lbl_8012E274;
-void Unk7F062634();
+void CreateHitBlocks();
 
 AApplication g_oTheApp;
 
@@ -335,7 +335,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     m_pUnk4C = new TUnk7F039648;
     PrintMemInfo("sound_block", lbl_800E86D0[1]);
-    Unk7F07496C();
+    LoadEntityData();
     m_pUnk6C = new TUnk7F2402AC;
     m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
     m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.GetSpeakerMode());
@@ -585,7 +585,7 @@ TBOOL AApplication::OnDestroy()
         m_unkD4.Disconnect();
         delete TUnk80195710::ms_pSingleton;
         if (TUnk801958A0::ms_pSingleton)
-            TUnk801958A0::ms_pSingleton->Unk7F05F45C();
+            TUnk801958A0::ms_pSingleton->UnloadAll();
         if (TRenderInterface::GetSingleton())
             TRenderInterface::GetSingleton()->FlushDyingResources();
         delete m_pUnkD0;
@@ -686,10 +686,10 @@ TBOOL AApplication::OnDestroy()
         m_pUnk68 = TNULL;
         delete m_pUnk6C;
         m_pUnk6C = TNULL;
-        Unk7F0749F4();
+        UnloadEntityData();
         fn_7F006BC0(&lbl_80195B18, &lbl_80195B1C);
         fn_7F0152AC();
-        Unk7F06269C();
+        DestroyHitBlocks();
         CallbackAF8();
         return TTRUE;
     }
@@ -743,7 +743,7 @@ TBOOL AApplication::CreateUnk5A60()
     lbl_8012E274.SetCapacity(0x40);
     TPooledString16::ms_oFreeList.SetCapacity(0x40);
     TPooledString8::ms_oFreeList.SetCapacity(0x40);
-    Unk7F062634();
+    CreateHitBlocks();
     return TTRUE;
 }
 

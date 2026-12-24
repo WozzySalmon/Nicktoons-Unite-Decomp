@@ -25,10 +25,10 @@ void APropSnapTo::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
 
     TVector4 oDimensions;
-    a_pProperties->Unk7F069EB8(oDimensions, "AABBDimensions");
+    a_pProperties->GetValue(oDimensions, "AABBDimensions");
     SetHalfSize(oDimensions);
-    a_pProperties->Unk7F069E98(m_iUnkD4, "ActiveOnce");
-    a_pProperties->Unk7F069E98(m_iUnkD0, "Active");
+    a_pProperties->GetFlag(m_iUnkD4, "ActiveOnce");
+    a_pProperties->GetFlag(m_iUnkD0, "Active");
 }
 
 void APropSnapTo::Tick(TFLOAT a_fDeltaTime)

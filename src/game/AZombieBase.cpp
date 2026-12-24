@@ -79,7 +79,7 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(0, 0.0f);
     }
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
     for (TINT i = 3; i >= 0; i--)
         m_apGhosts[i] = TNULL;
     m_pUnk334 = new TUnk7F1E5D34(this, -0.7f);
@@ -106,7 +106,7 @@ void *AZombieBase::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -116,7 +116,7 @@ void AZombieBase::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void AZombieBase::ProcessParams(AEntityParams *a_pProperties)
@@ -127,7 +127,7 @@ void AZombieBase::ProcessParams(AEntityParams *a_pProperties)
 
 void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
 {
-    TUnk7F069A64List *pList = a_pProperties->Unk7F069A64();
+    TUnk7F069A64List *pList = a_pProperties->GetList();
     if (pList == TNULL)
         return;
 
@@ -139,11 +139,11 @@ void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
         // than reusing an earlier zero.
         TPString8 strUnused(TNULL);
         m_oSpawn.m_iType = GetEnemyType(TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass));
-        pDesc->Unk7F069AA8(m_oSpawn.m_iMinPickups, "MinPickups");
-        pDesc->Unk7F069AA8(m_oSpawn.m_iMaxPickups, "MaxPickups");
-        pDesc->Unk7F069F8C(m_strTarget, "Target");
+        pDesc->GetInt(m_oSpawn.m_iMinPickups, "MinPickups");
+        pDesc->GetInt(m_oSpawn.m_iMaxPickups, "MaxPickups");
+        pDesc->GetString(m_strTarget, "Target");
         const TCHAR *szPickupType = 0;
-        pDesc->Unk7F069ED8(szPickupType, "PickupType");
+        pDesc->GetString(szPickupType, "PickupType");
         if (szPickupType != TNULL) {
             m_oSpawn.m_cPickupType = PickRandomPickup(GetPickupKind(szPickupType));
         }
@@ -227,7 +227,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         } else {
             TQuaternion qRotation;
             qRotation.MatToQuat(GetTransform());
-            AGhost *pSpawned = (AGhost *)TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+            AGhost *pSpawned = (AGhost *)TUnk80195AE0::ms_pSingleton->SpawnEnemy(
                 m_oSpawn.m_iType, m_vTranslation, qRotation, m_oSpawn.m_iMinPickups, m_oSpawn.m_iMinPickups,
                 TNULL, m_oSpawn.m_cPickupType, (void *)m_iUnk308, (TINT)pGhost);
             if (pSpawned != TNULL) {
@@ -347,14 +347,14 @@ void AZombieBase::SummonGhosts()
     TVector4 vSide = TVector4::Unk7F2995A8(vForward);
     vSide.Multiply(0.5f);
 
-    AGhost *pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->Unk7F0C4380(
+    AGhost *pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->SpawnEnemy(
         0x10, GetTranslation() + vForward + vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
     if (pGhost != TNULL) {
         pGhost->m_pUnk42C = this;
         AddGhost(pGhost);
     }
     if (HasRoomForGhosts()) {
-        pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->Unk7F0C4380(
+        pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->SpawnEnemy(
             0x10, GetTranslation() + vForward - vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
         if (pGhost != TNULL) {
             pGhost->m_pUnk42C = this;

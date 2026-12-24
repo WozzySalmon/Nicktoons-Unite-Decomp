@@ -54,17 +54,17 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
 
     TVector4 oVec;
-    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    a_pProperties->GetVector(oVec, "AABBDimensions");
     SetHalfSize(oVec);
     UpdateRadius();
 
     // APropBall's matching fn_7F1244CC and APropShrinkable read this 0x44
     // word as an int and cast it to the collision set; the model's 0x4 is
-    // passed as the list's opaque entity pointer (Unk7F067E24 only stores it).
+    // passed as the list's opaque entity pointer (Create only stores it).
     ACollisionModelSet *pSet = pMesh->m_pUnk2C->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)pMesh->m_pUnk2C->m_pUnk04);
+        pList->Create(pSet, (TUnk7F0674F8 *)pMesh->m_pUnk2C->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
         m_pUnk20->m_vUnk20 = oVec;
@@ -72,7 +72,7 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
 
     m_pUnk20->m_iUnk38 |= 0x200;
     TBOOL bSolid = TTRUE;
-    a_pProperties->Unk7F069CC4(bSolid, "Solid");
+    a_pProperties->GetIntAsBool(bSolid, "Solid");
     if (bSolid == TFALSE)
         m_pUnk20->m_iUnk38 = bSolid;
 }

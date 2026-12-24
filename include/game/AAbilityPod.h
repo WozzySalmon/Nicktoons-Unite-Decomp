@@ -46,24 +46,24 @@ public:
     virtual TINT Unk7F0846CC();                          // slot 54
     virtual TFLOAT GetMarkerHeight();                        // slot 69
 
-    void Unk7F11ED24();
+    void InitColours();
 
     // Adds the hint text a_iString for ability a_iAbility (the constructor's
     // twelve calls; written straight into the constructor it doesn't match).
     // TSTRIPPED: the original has no copy of it.
     void AddHint(TINT a_iAbility, TINT a_iString) TSTRIPPED;
 
-    void Unk7F11EE58();
-    void Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk);
-    AModelInstance *Unk7F11FCE4(TPString8 *a_pName);
-    AAnimatableObject *Unk7F11FC60(TPString8 *a_pName);
-    void Unk7F11FD24(TINT a_iState);
-    void Unk7F11FFF4();
+    void CreateModels();
+    void AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk);
+    AModelInstance *CreatePlainModel(TPString8 *a_pName);
+    AAnimatableObject *CreateAnimatedModel(TPString8 *a_pName);
+    void SetPodState(TINT a_iState);
+    void ShowPodMessage();
     void Unk7F1201BC(AEntityParams *a_pProperties);
-    TBOOL Unk7F120FA8();
-    TBOOL Unk7F120FF0();
+    TBOOL IsOpen();
+    TBOOL IsLoopDone();
     TINT Unk7F121038();
-    TBOOL Unk7F121040();
+    TBOOL IsPlayerNear();
 
     TINT m_iUnk170;                  // 0x170: the pickup's state (0, 1 or 2)
     TINT m_iUnk174;                  // 0x174: the ability id from "Ability"

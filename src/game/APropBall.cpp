@@ -39,7 +39,7 @@ APropBall::~APropBall()
     if (m_oRef258) {
         AModelInstance *pModel = m_oRef258.Get();
         m_oRef258 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -55,7 +55,7 @@ void APropBall::CreateCollision()
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *GetHalfSize();

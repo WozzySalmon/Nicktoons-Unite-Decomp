@@ -58,13 +58,13 @@ public:
     // flies; 0 for any other type.
     virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     // Stores the vector's two values at 0x40 and 0x48.
-    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
-    virtual void Unk7F0BB150(TINT a_iUnk);
-    virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
+    virtual void Jump(TINT a_iUnk);
+    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual TFLOAT Unk31();
-    virtual TINT Unk7F0BB158();
+    virtual TINT CanJump();
     virtual void Unk7F0BB160(TINT a_iUnk);
-    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk);
+    virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
     virtual const TVector4 &Unk7F0BB168();
     virtual TINT Unk36();
     virtual void Unk37(TINT a_iUnk);
@@ -84,41 +84,41 @@ public:
     virtual TINT Unk7F0BAC54();
     virtual TINT Unk7F0BAC64();
     virtual void Unk7F0BAC6C(TINT a_iUnk);
-    virtual void Unk7F0B6F5C();
+    virtual void CheckGround();
     // Slot 53: the walk of Unk27 (Unk27 passes its goal and delta time on):
     // turns and speeds up towards the goal, then asks the move probe
     // (CheckGroundMove) whether the step is free.
-    virtual TINT Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B957C");
+    virtual TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B957C");
 
     // Pushes the owner out of an entity it overlaps, along the axis of the
     // smallest overlap, then tries the spots around it (fn_7F0B6D54).
-    void Unk7F0B6918();
+    void PushOutOfEntity();
     // Tries the next spot around the owner (a_riTry counts the tries: 16
     // directions on 6 rings); -1 once the owner has been moved there.
-    void Unk7F0B6D54(TINT &a_riTry);
-    void Unk7F0B7290(TFLOAT a_fDeltaTime) __asm__("fn_7F0B7290");
-    void Unk7F0B856C(TFLOAT a_fDeltaTime) __asm__("fn_7F0B856C");
+    void TrySpotAround(TINT &a_riTry);
+    void UpdatePlayerVelocity(TFLOAT a_fDeltaTime) __asm__("fn_7F0B7290");
+    void UpdateAIVelocity(TFLOAT a_fDeltaTime) __asm__("fn_7F0B856C");
     // Moves the owner to a_rcPosition; a move in X/Z turns m_vUnk50 that way.
-    void Unk7F0B717C(const TVector4 &a_rcPosition);
+    void MoveOwnerTo(const TVector4 &a_rcPosition);
     // The owner's AI behaviour picks fn_7F0B856C or fn_7F0B7290 (fn_7F0B8FF8
     // passes its delta time on).
-    void Unk7F0B8EA0(TFLOAT a_fDeltaTime);
+    void UpdateWalk(TFLOAT a_fDeltaTime);
     // Follows the jump curve m_oJump while it runs.
-    void Unk7F0B8EDC(TFLOAT a_fDeltaTime);
+    void UpdateJumpCurve(TFLOAT a_fDeltaTime);
     // Moves the owner by the velocity against the world and tells the
     // entities hit (their slots 32 and 33).
-    void Unk7F0B8BC0(TFLOAT a_fDeltaTime);
-    void Unk7F0B8FF8(TFLOAT a_fDeltaTime);
+    void MoveOwner(TFLOAT a_fDeltaTime);
+    void UpdateMovement(TFLOAT a_fDeltaTime);
     // Steers the X/Z velocity towards a_rcDirection.
-    void Unk7F0B90F8(TFLOAT a_fDeltaTime, const TVector4 &a_rcDirection);
+    void SteerTowards(TFLOAT a_fDeltaTime, const TVector4 &a_rcDirection);
     // Empty.
     void Unk7F0BAA7C();
     // Whether a_pEntity is a trampoline-like prop (an anemone asks its slot
     // 85).
-    TBOOL Unk7F0BA184(ANTWorldEntity *a_pEntity);
+    TBOOL IsTrampoline(ANTWorldEntity *a_pEntity);
     // The jump and the flight of Unk27.
-    TINT Unk7F0B9AEC(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B9AEC");
-    TINT Unk7F0BA764(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0BA764");
+    TINT JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B9AEC");
+    TINT FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0BA764");
 
     // The owner (ANTEntityComponent's m_pUnk0C).
     TSTRIPPED ANTCharEntity *GetOwner();

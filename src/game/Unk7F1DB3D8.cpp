@@ -69,8 +69,8 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
     , m_iUnk84(0)
     , m_fUnk88(a_f3)
 {
-    m_aoModels[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
-    m_aoModels[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
+    m_aoModels[0] = lbl_801958A0->CreateInstance(a_rName1);
+    m_aoModels[1] = lbl_801958A0->CreateInstance(a_rName2);
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetVisible(0);
         m_aoModels[i]->m_uiUnk14 |= 0x10;
@@ -81,7 +81,7 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_glowgreen", 0);
-        m_oEnd = pManager->Unk7F05F25C(oName);
+        m_oEnd = pManager->CreateInstance(oName);
     }
     m_oEnd->SetVisible(0);
     m_oEnd->m_uiUnk14 |= 0x10;
@@ -95,18 +95,18 @@ TUnk7F1DB3D8::~TUnk7F1DB3D8()
     if (m_oEnd != TNULL) {
         AModelInstance *pModel = m_oEnd;
         m_oEnd = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aoModels[i];
         if (pModel != TNULL) {
             m_aoModels[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }
 
-void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
+void TUnk7F1DB3D8::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     {
@@ -124,7 +124,7 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
         pFilter = m_pOwner->m_pUnk20;
     // DEADLOCAL: 16 bytes of the original's frame that no instruction touches;
     // the function matches only with an unused local here. The type and name
-    // are guesses, from TUnk7F1DC898Beam::Unk7F1DD090, which declares and
+    // are guesses, from TUnk7F1DC898Beam::Update, which declares and
     // uses this vector in the same place.
     TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
@@ -150,7 +150,7 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     m_iUnk84 = 0;
 }
 
-void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
+void TUnk7F1DB3D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk7C == 0)
         return;
@@ -163,7 +163,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
             TVector4 vDirection = a_rVec - m_vUnk40;
             vDirection.Multiply(1.0f / vDirection.Magnitude());
             m_oEffect.Init(m_vUnk40, vDirection);
-            Unk7F1DC20C(a_rVec);
+            CheckCharactersOnLine(a_rVec);
         }
         break;
     case 2:
@@ -177,7 +177,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
                     m_pOwner->FindComponent<AWalkerSchedule>()->Unk7F0F71C4();
             }
         } else {
-            Unk7F1DC20C(a_rVec);
+            CheckCharactersOnLine(a_rVec);
         }
         break;
     default:
@@ -191,7 +191,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         break;
     }
 
-    Unk7F1DC66C(a_rVec, a_fDeltaTime);
+    StretchModels(a_rVec, a_fDeltaTime);
     switch (m_iUnk7C) {
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk80 * 4.0f;
@@ -218,7 +218,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1DB3D8::Unk7F1DC20C(TVector4 a_vTarget)
+void TUnk7F1DB3D8::CheckCharactersOnLine(TVector4 a_vTarget)
 {
     if (m_iUnk84 != 0)
         return;
@@ -291,7 +291,7 @@ found:
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DB3D8Weights[2] = {0.5f, 1.0f};
 
-void TUnk7F1DB3D8::Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
+void TUnk7F1DB3D8::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
 {
     TVector4 vDirection = m_vUnk40 - a_rTarget;
     TFLOAT fLength = vDirection.Magnitude();
@@ -314,7 +314,7 @@ void TUnk7F1DB3D8::Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
     m_oEnd->SetPosition(a_rTarget);
 }
 
-void TUnk7F1DB3D8::Unk7F1DC84C()
+void TUnk7F1DB3D8::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++)
         m_aoModels[i]->UpdateBillboard();

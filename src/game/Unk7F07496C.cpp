@@ -9,8 +9,8 @@
 
 TTRB *TUnk80195998::ms_pTRB = TNULL;
 
-void Unk7F07496C();
-void Unk7F07496C()
+void LoadEntityData();
+void LoadEntityData()
 {
     TUnk80195998::ms_pTRB = new TTRB;
     if (TUnk80195998::ms_pTRB->Load("data/EntityData.trb", 0) != TTRB::ERROR_OK) {
@@ -22,8 +22,8 @@ void Unk7F07496C()
     }
 }
 
-void Unk7F0749F4();
-void Unk7F0749F4()
+void UnloadEntityData();
+void UnloadEntityData()
 {
     if (TUnk80195998::ms_pTRB)
         delete TUnk80195998::ms_pTRB;

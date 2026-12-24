@@ -57,7 +57,7 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
         ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         }
         SetVisible(1);
@@ -77,10 +77,10 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TVector4 vDimensions;
-    a_pProperties->Unk7F069EB8(vDimensions, "AABBDimensions");
+    a_pProperties->GetValue(vDimensions, "AABBDimensions");
     SetHalfSize(vDimensions);
 
-    TUnk7F0699C0 *pPath = a_pProperties->Unk7F0699C0("Path");
+    TUnk7F0699C0 *pPath = a_pProperties->FindParam("Path");
     if (pPath != TNULL && pPath->m_iUnk08 == 7) {
         const TFLOAT *pData = (const TFLOAT *)pPath->m_pUnk10;
         for (TINT i = 0; i < pPath->m_iUnk0C; i += 7) {
@@ -115,19 +115,19 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
         }
     }
 
-    a_pProperties->Unk7F069CC4(m_iUnk174, "Loop");
-    a_pProperties->Unk7F069CC4(m_iUnk178, "Snap");
+    a_pProperties->GetIntAsBool(m_iUnk174, "Loop");
+    a_pProperties->GetIntAsBool(m_iUnk178, "Snap");
     const char *pMode;
-    a_pProperties->Unk7F069ED8(pMode, "TriggerBy");
+    a_pProperties->GetString(pMode, "TriggerBy");
     m_iUnk1D0 = GetMoveType(pMode);
     if (m_iUnk1D0 == 0)
         m_iUnk170 = 1;
-    a_pProperties->Unk7F069CC4(m_iUnk208, "TriggerOnce");
+    a_pProperties->GetIntAsBool(m_iUnk208, "TriggerOnce");
     TINT iSound = -1;
-    a_pProperties->Unk7F069AA8(iSound, "PlatformSound");
+    a_pProperties->GetInt(iSound, "PlatformSound");
     m_iUnk24C = iSound;
-    a_pProperties->Unk7F069C10(m_fUnk254, "MinSoundDistance");
-    a_pProperties->Unk7F069C10(m_fUnk250, "MaxSoundDistance");
+    a_pProperties->GetFloat(m_fUnk254, "MinSoundDistance");
+    a_pProperties->GetFloat(m_fUnk250, "MaxSoundDistance");
 
     if (TestUnkB8(2))
         m_pAnimD0->GetModelRef()->SetBlendModeAlpha();

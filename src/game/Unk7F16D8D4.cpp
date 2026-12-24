@@ -14,7 +14,7 @@ static TUnk7F16DD94 s_aFrames[2] = {
     TUnk7F16DD94(TVector4(0.0f, 1.0f, 0.0f, 1.0f)),
 };
 
-void Unk7F16D8D4(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirection,
+void GetPitchAndYaw(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirection,
                  const TVector4 &a_rUnused1, const TVector4 &a_rUnused2)
 {
     TVector4 vDirection = a_rDirection;
@@ -31,7 +31,7 @@ void Unk7F16D8D4(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, const TVector4 &a_rDirectio
         *a_pfYaw += lbl_801984D0;
 }
 
-void Unk7F16DA10(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
+void SteerTo(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
                  TFLOAT a_fDeltaTime, TFLOAT a_fTurnRate, const TVector4 &a_rTarget,
                  const TVector4 &a_rPos, TFLOAT a_fAcceleration, TFLOAT a_fMaxSpeed)
 {

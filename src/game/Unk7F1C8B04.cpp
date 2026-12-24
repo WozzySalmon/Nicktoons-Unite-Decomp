@@ -119,7 +119,7 @@ void TUnk7F1C8B04::Unk10()
     m_pBackground->RemoveFromParent();
 }
 
-void TUnk7F1C8B04::Unk7F1C90E4(TUnk7F1C8B04 **a_ppScreen)
+void TUnk7F1C8B04::ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen)
 {
     TUnk7F1C8B04 *pScreen = *a_ppScreen;
     pScreen->SetMenuMusic(0);
@@ -138,11 +138,11 @@ TBOOL TUnk7F1C8B04::Unk07(void *a_pUnk)
     TUnkCommand oCommand = Unk7F012F1C(pDevice);
     TBOOL bClose;
     if (TUnk801956B4::ms_pSingleton->m_iUnkEC == 0)
-        bClose = Unk7F1C9470(TUnk801956A0::ms_pSingleton->GetCommandFor(pDevice)) == TTRUE;
+        bClose = RejoinDevice(TUnk801956A0::ms_pSingleton->GetCommandFor(pDevice)) == TTRUE;
     else
         bClose = TTRUE;
     if (pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE && bClose == TTRUE) {
-        Unk7F1C90E4(&m_pSelf);
+        ClosePauseCallback(&m_pSelf);
         return TTRUE;
     }
     if (oCommand.m_pUnk0C != TNULL || oCommand.m_iCommand != 6) {
@@ -177,7 +177,7 @@ TBOOL TUnk7F1C8B04::Unk06(void *a_pUnk)
     return TTRUE;
 }
 
-TBOOL TUnk7F1C8B04::Unk7F1C9470(TUnkCommand a_oCommand)
+TBOOL TUnk7F1C8B04::RejoinDevice(TUnkCommand a_oCommand)
 {
     TUnk801956B4 *pManager = TUnk801956B4::ms_pSingleton;
     if (pManager->m_iUnkEC != 0)

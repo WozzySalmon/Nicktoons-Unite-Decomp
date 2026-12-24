@@ -19,8 +19,8 @@ APropDoorTrigger::~APropDoorTrigger() {}
 void APropDoorTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     APropDoor::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069C10(m_fUnk1A0, "Delay");
-    a_pProperties->Unk7F069F8C(m_strUnk1AC, "PermanentTrigger");
+    a_pProperties->GetFloat(m_fUnk1A0, "Delay");
+    a_pProperties->GetString(m_strUnk1AC, "PermanentTrigger");
 }
 
 void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)

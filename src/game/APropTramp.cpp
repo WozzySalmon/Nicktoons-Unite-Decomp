@@ -43,7 +43,7 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
     ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
     SetVisible(1);
@@ -91,7 +91,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
             if (m_aUnk174.At(i)->GetState() == 0x85 || m_aUnk174.At(i)->GetState() == 0x86)
                 bBounce = TFALSE;
         } else {
-            bBounce = pMotor->Unk7F0BB158();
+            bBounce = pMotor->CanJump();
         }
         if (!bBounce)
             continue;
@@ -113,12 +113,12 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
             APlayerInputComponent *pInput = m_aUnk174.At(i)->FindComponent<APlayerInputComponent>();
             if (pInput && pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
                 // Steering: straight up.
-                pMotor->Unk7F0BB154(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
+                pMotor->Push(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
             } else {
-                pMotor->Unk7F0BB154(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
+                pMotor->Push(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
             }
         } else {
-            pMotor->Unk7F0BB154(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
+            pMotor->Push(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
         }
         m_aUnk174.At(i)->SetState(0x14, -1.0f);
     }
@@ -167,7 +167,7 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TINT iSound = -1;
-    a_pProperties->Unk7F069AA8(iSound, "BounceSound");
+    a_pProperties->GetInt(iSound, "BounceSound");
     m_iUnk19C = iSound;
     if (iSound == -1)
         m_iUnk19C = 0x46;
@@ -175,7 +175,7 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     TVector4 v;
     const TCHAR *szDims = "AABBDimensions";
     AEntityParams *pProps = a_pProperties;
-    pProps->Unk7F069EB8(v, szDims);
+    pProps->GetValue(v, szDims);
     SetHalfSize(v);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
 }

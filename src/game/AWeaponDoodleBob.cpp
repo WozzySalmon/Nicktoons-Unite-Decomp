@@ -29,7 +29,7 @@ AWeaponDoodleBob::AWeaponDoodleBob()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("bob_paperplane", TNULL);
-        m_pUnk04 = pManager->Unk7F05F25C(oName);
+        m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
@@ -40,7 +40,7 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
 {
     AModelInstance *pModel = m_pUnk04;
     m_pUnk04 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
     if (TUnk7F12AB84::ms_pSingleton)
         delete TUnk7F12AB84::ms_pSingleton;
 }
@@ -77,7 +77,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         if (m_pUnk1C)
             m_pUnk1C->Unk7F17D9FC();
         // The pool hands out the plane as its placeholder element type.
-        m_pUnk1C = (AProjectileDoodleBob *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x12, vStart, vVelocity);
+        m_pUnk1C = (AProjectileDoodleBob *)TUnk80195C20::ms_pSingleton->Fire(0x12, vStart, vVelocity);
         if (m_pUnk1C) {
             if (a_bUnk == 1)
                 m_pUnk1C->m_oFlagsB4.Set(5, TTRUE);

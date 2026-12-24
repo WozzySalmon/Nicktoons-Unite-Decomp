@@ -37,11 +37,11 @@ void ATriggerCounter::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069F8C(m_strActivator, "Activator");
-    a_pProperties->Unk7F069AA8(m_iCounter, "Counter");
+    a_pProperties->GetString(m_strActivator, "Activator");
+    a_pProperties->GetInt(m_iCounter, "Counter");
     m_iUnkE4 = m_iCounter;
-    a_pProperties->Unk7F069CC4(m_bShowCounterHud, "ShowCounterHud");
-    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("StartTargets");
+    a_pProperties->GetIntAsBool(m_bShowCounterHud, "ShowCounterHud");
+    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("StartTargets");
     if (pProperty && pProperty->m_iUnk08 == 7) {
         const TCHAR **pNames = pProperty->m_pUnk10;
         TINT iCount = 0;
@@ -51,7 +51,7 @@ void ATriggerCounter::ProcessParams(AEntityParams *a_pProperties)
         }
     }
     const TCHAR *szCounterType = "";
-    a_pProperties->Unk7F069ED8(szCounterType, "CounterType");
+    a_pProperties->GetString(szCounterType, "CounterType");
     m_iCounterType = GetItemByName(szCounterType);
     if (m_iCounterType == 0xB)
         m_iCounterType = 0;

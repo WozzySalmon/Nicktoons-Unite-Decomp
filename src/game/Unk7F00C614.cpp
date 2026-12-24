@@ -187,7 +187,7 @@ TBOOL TUnk7F00C614::IsNextLevelOnPage()
 {
     TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst + 1;
-    while (iLevel < Unk7F06D4DC() && iLevel > pSave->GetLevel())
+    while (iLevel < GetNumLevels() && iLevel > pSave->GetLevel())
         iLevel++;
 
     TBOOL bOnPage;

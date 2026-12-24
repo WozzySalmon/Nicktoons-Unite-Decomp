@@ -30,7 +30,7 @@ AFxTorch::~AFxTorch()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel) {
         m_pModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 
 }
@@ -38,25 +38,25 @@ AFxTorch::~AFxTorch()
 void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F06A0D4(m_strFireType, "FireType");
-    a_pProperties->Unk7F06A0D4(m_strSmokeType, "SmokeType");
+    a_pProperties->GetValue(m_strFireType, "FireType");
+    a_pProperties->GetValue(m_strSmokeType, "SmokeType");
 
     TVector4 oVec(6.0f, 6.0f, 6.0f);
-    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    a_pProperties->GetVector(oVec, "AABBDimensions");
     SetHalfSize(oVec);
 
-    a_pProperties->Unk7F069CC4(m_iStartOn, "StartOn");
-    a_pProperties->Unk7F069E78(m_fSmokeOffset, "SmokeOffset");
+    a_pProperties->GetIntAsBool(m_iStartOn, "StartOn");
+    a_pProperties->GetValue(m_fSmokeOffset, "SmokeOffset");
     TFLOAT fGlowSize;
     TFLOAT fGlowOffset;
-    a_pProperties->Unk7F069E78(fGlowSize, "GlowSize");
-    a_pProperties->Unk7F069E78(fGlowOffset, "GlowOffset");
+    a_pProperties->GetValue(fGlowSize, "GlowSize");
+    a_pProperties->GetValue(fGlowOffset, "GlowOffset");
 
     TPString8 strGlowModel;
-    a_pProperties->Unk7F06A0D4(strGlowModel, "GlowModel");
+    a_pProperties->GetValue(strGlowModel, "GlowModel");
     TUnk7F05EF50 *pManager = lbl_801958A0;
     const TString8 *pName = strGlowModel;
-    AModelInstance *pModel = pManager->Unk7F05F25C(*pName);
+    AModelInstance *pModel = pManager->CreateInstance(*pName);
     if (m_pModel.Get() != pModel)
         m_pModel = pModel;
     m_pModel->SetMatrix(TMatrix44::IDENTITY);

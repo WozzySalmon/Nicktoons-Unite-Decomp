@@ -22,17 +22,17 @@ class TUnk7F1DF694 {
 public:
     TUnk7F1DF694();
     virtual ~TUnk7F1DF694() {}
-    void Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter);
-    void Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter);
-    void Unk7F1DF8B0() __asm__("fn_7F1DF8B0");
-    void Unk7F1DF864(TINT a_iSlot);
+    void SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacter);
+    void SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter);
+    void Update() __asm__("fn_7F1DF8B0");
+    void ClearSlot(TINT a_iSlot);
     // Shows (a_iOn 1) or hides every particle when the mode changes.
-    void Unk7F1DFD80(TINT a_iOn);
+    void ShowAll(TINT a_iOn);
     // Shows or hides the particle following a_pEntity.
-    void Unk7F1DFDFC(ANTWorldEntity *a_pEntity, TINT a_iOn);
+    void ShowFor(ANTWorldEntity *a_pEntity, TINT a_iOn);
 
     TUnk7F1DF694Slot m_aSlots[4]; // 0x0
-    AParticleEmitter *m_pEmitter; // 0x20: the "Unk7F1DF754" emitter, made on first use
+    AParticleEmitter *m_pEmitter; // 0x20: the "SetFollowed" emitter, made on first use
     TINT m_iOn;                   // 0x24
 };
 

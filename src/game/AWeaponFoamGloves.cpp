@@ -38,17 +38,17 @@ AWeaponFoamGloves::AWeaponFoamGloves()
     for (TINT i = 0; i < 32; i++)
         new (&((TMatrix44 *)pBuffer)[i]) TMatrix44();
     m_pUnk70 = pBuffer;
-    m_pUnk2C = lbl_801958A0->Unk7F05F25C(TString8("bob_glove_R", 0));
+    m_pUnk2C = lbl_801958A0->CreateInstance(TString8("bob_glove_R", 0));
     m_pUnk2C->SetVisible(0);
     m_pUnk2C->Unk7F05D0AC();
-    m_pUnk28 = lbl_801958A0->Unk7F05F25C(TString8("bob_glove_L", 0));
+    m_pUnk28 = lbl_801958A0->CreateInstance(TString8("bob_glove_L", 0));
     m_pUnk28->SetVisible(0);
     m_pUnk28->Unk7F05D0AC();
     TFLOAT *pTimers = m_afUnk60;
     m_iUnk30 = m_pUnk2C->GetBone(TString8("trail", 0));
     m_iUnk34 = m_pUnk28->GetBone(TString8("trail", 0));
     for (TINT i = 0; i < 2; i++) {
-        m_apUnk58[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbtrail", 0));
+        m_apUnk58[i] = lbl_801958A0->CreateInstance(TString8("fx_sbtrail", 0));
         if (m_apUnk58[i] != TNULL) {
             m_apUnk58[i]->SetBlendModeAlpha();
             m_apUnk58[i]->Unk7F05CD80(0);
@@ -68,12 +68,12 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
     {
         AModelInstance *pModel = m_pUnk2C.Get();
         m_pUnk2C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     {
         AModelInstance *pModel = m_pUnk28.Get();
         m_pUnk28 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk48) {
         TNodeList<AParticle> *pList = &m_pUnk48->m_oParticleList;
@@ -89,7 +89,7 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         if (m_apUnk58[i]) {
             AModelInstance *pModel = m_apUnk58[i].Get();
             m_apUnk58[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }

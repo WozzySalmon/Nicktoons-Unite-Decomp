@@ -100,7 +100,7 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
     vDirection.Normalise();
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
     AProjectileVlad *pProjectile = (AProjectileVlad *)
-        TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x13, vPosition, vDirection);
+        TUnk80195C20::ms_pSingleton->Fire(0x13, vPosition, vDirection);
     if (pProjectile)
         pProjectile->Unk7F174A54(this);
 }

@@ -29,12 +29,12 @@ void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
     m_oUnkD0.GetModel()->SetBoundingSphere(oVec);
 
     TFLOAT fGlowOffset;
-    a_pProperties->Unk7F069E78(fGlowOffset, "GlowOffset");
-    a_pProperties->Unk7F069E78(m_fGlowSize, "GlowSize");
+    a_pProperties->GetValue(fGlowOffset, "GlowOffset");
+    a_pProperties->GetValue(m_fGlowSize, "GlowSize");
 
     m_oUnkD0.m_vUnk10.Set(m_fGlowSize, fGlowOffset, m_fGlowSize, 1.0f);
 
-    a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
+    a_pProperties->GetValue(oVec, "AABBDimensions");
     for (TINT i = 0; i <= 2; i++) {
         TFLOAT &f = ((TFLOAT *)&oVec)[i];
         if (f == 0.0f)
@@ -48,7 +48,7 @@ void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
     oVec.Multiply(*pScale);
 
     SetHalfSize(oVec);
-    a_pProperties->Unk7F069CC4(m_iStartOn, "StartOn");
+    a_pProperties->GetIntAsBool(m_iStartOn, "StartOn");
 }
 
 void AFxGlow::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)

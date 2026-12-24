@@ -107,7 +107,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                 // cmpwi), as if a test that GCC finds certain only in its combine
                 // pass stood between. `if ((iUpgraded & 511) < 0)` here gives
                 // every instruction but one swapped pair; what it was isn't known.
-                AProjectileGhostWail *pWail = (AProjectileGhostWail *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
+                AProjectileGhostWail *pWail = (AProjectileGhostWail *)TUnk80195C20::ms_pSingleton->Fire(
                     0xE, rPosition,
                     oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (iUpgraded == 0 ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
                 if (pWail) {
@@ -116,7 +116,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                                        pKeys->fTime2, s_afUnk180[i], iUpgraded);
                     Rumble(1, 2, 2);
                 }
-                TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.06f, fInterval * 0.5f);
+                TUnk80195960::ms_pSingleton->AddShake(2, 0.06f, fInterval * 0.5f);
             }
         }
 

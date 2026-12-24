@@ -11,9 +11,9 @@ const TCHAR *g_pszUnk80195BDC __asm__("lbl_80195BDC") = "data\\common\\%s";
 
 extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
 
-void Unk7F18ADD0(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
+void LoadPowerupData(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
 
-void Unk7F18AE60() __asm__("fn_7F18AE60");
+void UnloadPowerupData() __asm__("fn_7F18AE60");
 
 // ---------------------------------------------------------------------------
 // TUnk7F14BA28: the "Powerup.trb" table.
@@ -26,14 +26,14 @@ TUnk7F14BA28::TUnk7F14BA28()
 
 TUnk7F14BA28::~TUnk7F14BA28()
 {
-    Unk7F18AE60();
+    UnloadPowerupData();
 }
 
 TINT TUnk7F14BA28::Load(const TCHAR *a_szFile)
 {
     TString8 str;
     str.Format(g_pszUnk80195BDC, a_szFile);
-    Unk7F18ADD0(str);
+    LoadPowerupData(str);
     TFLOAT fValue;
     fValue = g_pfUnk80195C34[0];
     SetValue(6, &fValue);

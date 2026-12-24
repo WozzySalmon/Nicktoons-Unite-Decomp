@@ -33,12 +33,12 @@ void APropSoundEmitter::ProcessParams(AEntityParams *a_pProperties)
     TINT iSoundEffect;
 
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069E58(iSoundEffect, "SoundEffect");
+    a_pProperties->GetValue(iSoundEffect, "SoundEffect");
     m_iSoundEffect = iSoundEffect;
-    a_pProperties->Unk7F069CC4(m_bStartPlaying, "StartPlaying");
-    a_pProperties->Unk7F069C10(m_fMinSoundDistance, "MinSoundDistance");
-    a_pProperties->Unk7F069C10(m_fMaxSoundDistance, "MaxSoundDistance");
-    a_pProperties->Unk7F069C10(m_fSoundVolumeFraction, "SoundVolumeFraction");
+    a_pProperties->GetIntAsBool(m_bStartPlaying, "StartPlaying");
+    a_pProperties->GetFloat(m_fMinSoundDistance, "MinSoundDistance");
+    a_pProperties->GetFloat(m_fMaxSoundDistance, "MaxSoundDistance");
+    a_pProperties->GetFloat(m_fSoundVolumeFraction, "SoundVolumeFraction");
 }
 
 void APropSoundEmitter::Tick(TFLOAT a_fDeltaTime)

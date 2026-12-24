@@ -25,9 +25,9 @@ void AWaypointEntity::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
     m_iUnkD4 = 0;
-    a_pProperties->Unk7F069CC4(m_iUnkD4, "Loop");
-    a_pProperties->Unk7F069ED8(m_szUnkD8, "NextWaypoint");
-    a_pProperties->Unk7F069ED8(m_szUnkDC, "TriggerTarget");
+    a_pProperties->GetIntAsBool(m_iUnkD4, "Loop");
+    a_pProperties->GetString(m_szUnkD8, "NextWaypoint");
+    a_pProperties->GetString(m_szUnkDC, "TriggerTarget");
 }
 
 static inline TPString8 GetWaypointName(const ANTWorldEntity &a_rEntity)

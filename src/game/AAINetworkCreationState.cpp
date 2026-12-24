@@ -78,7 +78,7 @@ TBOOL AAINetworkCreationState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_bQuit) {
         RemoveSelf();
     } else {
-        TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk7F01FCE8::GetSingleton()->GetUnk4());
+        TUnk80195C50::ms_pSingleton->Update(TUnk7F01FCE8::GetSingleton()->GetUnk4());
         if (m_iMode == MODE_SELECT || m_iMode == MODE_NEW_LINK) {
             if (!m_bFreeCamera)
                 UpdateHover();

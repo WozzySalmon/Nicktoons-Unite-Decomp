@@ -132,7 +132,7 @@ inline TBOOL AAIGroundProbeFilter::Unk1(const TVector4 &a_rcNormal, const TVecto
 
 // The ray against the polygons of one cache entry: the nearest hit
 // distance is stored (game/Unk7F062D44.cpp).
-TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
+TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
                   AAIProbeEntry *a_pEntry, TUnk7F1808E0Base *a_pFilter) __asm__("fn_7F0672DC");
 
 // The three axes (x, y and z) of the box tests, read as TVector4s (the
@@ -244,7 +244,7 @@ void AAIMoveProbe::InitialiseClass()
 
 void AAIMoveProbe::DeinitialiseClass()
 {
-    g_pCollisionCache->Unk7F062B1C();
+    g_pCollisionCache->Clear();
     delete g_pCollisionCache;
     g_pCollisionCache = TNULL;
 }
@@ -419,7 +419,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         uiStepFlags = 0x11;
 
     // Gather the collision objects around the whole walk.
-    g_pCollisionCache->Unk7F062AB0();
+    g_pCollisionCache->ReturnOwners();
     {
         TVector4 vCentre;
         TVector4 vExtents;
@@ -499,7 +499,7 @@ TSTRIPPED TFLOAT AAIMoveProbeStrippedJumpSweep(const TVector4 &a_rvOrigin, const
 {
     AAIJumpFilter oFilter(a_pGroup);
     TFLOAT fDistance = 0.5f;
-    if (Unk7F0672DC(a_rvOrigin, a_rvDirection, &fDistance, TNULL, &oFilter))
+    if (CollideRayWithTriangles(a_rvOrigin, a_rvDirection, &fDistance, TNULL, &oFilter))
         return 0.0f;
     return fDistance;
 }
@@ -556,7 +556,7 @@ TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPositi
                 !static_cast<ANTCharEntity *>(m_pUnk0C)->CanStandOn(GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)))
                 continue;
             TFLOAT fDistance = a_rfProbeDst + a_rvHalfExtents.y + g_fProbeSkin;
-            if (Unk7F0672DC(vStart, TVector4::VEC_POSY, &fDistance, (AAIProbeEntry *)pEntries->AtUnsafe(i), &oFilter) &&
+            if (CollideRayWithTriangles(vStart, TVector4::VEC_POSY, &fDistance, (AAIProbeEntry *)pEntries->AtUnsafe(i), &oFilter) &&
                 fDistance < fNearest) {
                 fNearest = fDistance;
                 bFound = TTRUE;
@@ -629,7 +629,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     }
 
     TVector4 vPosition;
-    oTrajectory.Unk7F1ACF3C(vPosition, 0.0f);
+    oTrajectory.GetPosition(vPosition, 0.0f);
     vPosition.y -= pBBox->y;
     TVector4 vNext;
     TVector4 vStep;
@@ -637,8 +637,8 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     TFLOAT fLength;
     TFLOAT fDistance;
     for (;;) {
-        oTrajectory.Unk7F1ACF14(s_fJumpTimeStep);
-        oTrajectory.Unk7F1ACF3C(vNext, 0.0f);
+        oTrajectory.Update(s_fJumpTimeStep);
+        oTrajectory.GetPosition(vNext, 0.0f);
         vNext.y -= pBBox->y;
         vStep = vNext - vPosition;
         fLength = fDistance = vStep.Magnitude();

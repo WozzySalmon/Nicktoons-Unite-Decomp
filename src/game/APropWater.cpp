@@ -53,7 +53,7 @@ APropWater::~APropWater()
         if (m_aRef178[i]) {
             AModelInstance *pModel = m_aRef178[i].Get();
             m_aRef178[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }
@@ -180,16 +180,16 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
 
     TFLOAT fDefault = 0.0f;
     TFLOAT fV = fDefault;
-    a_pProperties->Unk7F069C10(fDefault, "UVScroll1_U");
-    a_pProperties->Unk7F069C10(fV, "UVScroll1_V");
+    a_pProperties->GetFloat(fDefault, "UVScroll1_U");
+    a_pProperties->GetFloat(fV, "UVScroll1_V");
     m_oUnk164.Set(fDefault, fV);
 
     TPString8 sModel;
     TString8 sName((T2Allocator *)TNULL);
     for (TINT i = 0; i < 3; i++) {
         sName.Format("Model%d", i + 2);
-        if (a_pProperties->Unk7F069F8C(sModel, sName) && sModel.GetString8().Length() > 0 && !m_aRef178[i]) {
-            m_aRef178[i] = lbl_801958A0->Unk7F05F25C(sModel.GetString8());
+        if (a_pProperties->GetString(sModel, sName) && sModel.GetString8().Length() > 0 && !m_aRef178[i]) {
+            m_aRef178[i] = lbl_801958A0->CreateInstance(sModel.GetString8());
             m_aRef178[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aRef178[i]->SetBlendModeAlpha();
             m_aRef178[i]->Unk7F05CD80(1);
@@ -201,19 +201,19 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
         fDefault = 0.0f;
         fV = 0.0f;
         sName.Format("UVScroll%d_U", i + 2);
-        a_pProperties->Unk7F069C10(fDefault, sName);
+        a_pProperties->GetFloat(fDefault, sName);
         sName.Format("UVScroll%d_V", i + 2);
-        a_pProperties->Unk7F069C10(fV, sName);
+        a_pProperties->GetFloat(fV, sName);
         m_aUnk184[i].Set(fDefault, fV);
     }
     const TCHAR *szLevel;
-    a_pProperties->Unk7F06A0F4(szLevel, "WaterLevel");
+    a_pProperties->GetValue(szLevel, "WaterLevel");
     TINT iLevel = GetLevelByName(szLevel);
     m_iUnk120 = iLevel;
     SetLevel(iLevel);
     m_fUnk114 = m_fUnk118;
-    a_pProperties->Unk7F069E78(m_fUnk128, "WaterDepth");
-    a_pProperties->Unk7F069E98(m_iUnk148, "InfiniteWater");
+    a_pProperties->GetValue(m_fUnk128, "WaterDepth");
+    a_pProperties->GetFlag(m_iUnk148, "InfiniteWater");
     m_pUnk20->m_iUnk38 = 0;
     m_oUnkD0.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
 }

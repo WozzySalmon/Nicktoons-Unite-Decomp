@@ -29,7 +29,7 @@ TUnk7F060D94::~TUnk7F060D94()
 {
 }
 
-TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
+TBOOL TUnk7F060D94::Init(void *a_pDescription)
 {
     struct TDescription {
         TUINT m_uiFormat;    // 0x0
@@ -43,7 +43,7 @@ TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
         void *m_pUnk20;     // 0x20
     };
     TDescription *pDesc = static_cast<TDescription *>(a_pDescription);
-    Unk7F060F64();
+    Destroy();
     TINT iFlags = 0;
     TUINT uiFormat = 6;
     TUINT uiType = 1;
@@ -70,7 +70,7 @@ TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
     return TTRUE;
 }
 
-void TUnk7F060D94::Unk7F060F64()
+void TUnk7F060D94::Destroy()
 {
     if (m_pTexture != TNULL) {
         m_pTexture->Unk7F2B4570();
@@ -87,10 +87,10 @@ TUnk7F060FA4::~TUnk7F060FA4()
 {
 }
 
-void TUnk7F060FA4::Unk7F061054()
+void TUnk7F060FA4::Clear()
 {
     for (TINT i = 0; i < m_oTextures.Size(); i++) {
-        m_oTextures.m_pData[i].m_oUnk00.Unk7F060F64();
+        m_oTextures.m_pData[i].m_oUnk00.Destroy();
         m_oTextures.m_pData[i].m_oName = "";
     }
     m_oTextures.m_pData = TNULL;
@@ -98,17 +98,17 @@ void TUnk7F060FA4::Unk7F061054()
     delete[] m_pBlock;
 }
 
-TBOOL TUnk7F060FA4::Unk7F061130(TTRB *a_pTRB)
+TBOOL TUnk7F060FA4::Load(TTRB *a_pTRB)
 {
-    Unk7F061178(a_pTRB->GetSymbolAddress("TTL"));
+    CreateTextures(a_pTRB->GetSymbolAddress("TTL"));
     return TTRUE;
 }
 
-TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
+TBOOL TUnk7F060FA4::CreateTextures(void *a_pTextures)
 {
     TUnk7F061178Textures *pTextures = static_cast<TUnk7F061178Textures *>(a_pTextures);
     TINT iCount = 0;
-    Unk7F061054();
+    Clear();
     TUnk7F060FA4Textures *pArray;
     if (TUnk7F060BF0::ms_iUnk801958BC == 1) {
         TINT i = 0;
@@ -116,7 +116,7 @@ TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
         pArray = &m_oTextures;
         for (; i < pTextures->m_iNum; i++) {
             TUnk7F061178Description *pDesc = &pTextures->m_pItems[i];
-            if (pLoader->Unk7F060C84(pDesc->m_szName, TNULL, TNULL) == TNULL)
+            if (pLoader->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL)
                 iCount++;
         }
     } else {
@@ -130,21 +130,21 @@ TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
     TINT iTexture = -1;
     for (TINT j = 0; j < pTextures->m_iNum; j++) {
         TUnk7F061178Description *pDesc = &pTextures->m_pItems[j];
-        if (TUnk7F060BF0::ms_iUnk801958BC == 0 || TUnk7F060BF0::ms_pSingleton->Unk7F060C84(pDesc->m_szName, TNULL, TNULL) == TNULL) {
+        if (TUnk7F060BF0::ms_iUnk801958BC == 0 || TUnk7F060BF0::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             TUnk7F060FA4Texture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;
-            pTexture->m_oUnk00.Unk7F060DD0(pDesc);
+            pTexture->m_oUnk00.Init(pDesc);
         }
     }
     return TTRUE;
 }
 
-TUnk7F060FA4Texture *TUnk7F060FA4::Unk7F061300(TINT a_iIndex)
+TUnk7F060FA4Texture *TUnk7F060FA4::GetTextureAt(TINT a_iIndex)
 {
     return m_oTextures.m_pData + a_iIndex;
 }
 
-TINT TUnk7F060FA4::Unk7F061310(const TCHAR *a_szName)
+TINT TUnk7F060FA4::FindTextureIndex(const TCHAR *a_szName)
 {
     TINT i = 0;
     if (i < m_oTextures.Size()) {

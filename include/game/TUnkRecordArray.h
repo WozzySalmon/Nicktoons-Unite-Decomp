@@ -44,7 +44,7 @@ public:
     TINT GetCapacity();
     void Add(const TUnkRecord &a_rcRecord);
     // Adds a record for a_pHit unless the array is full or already holds it.
-    void Unk7F077F10(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup);
+    void AddHit(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup);
 
     TINT m_iCount; // 0x0
     TUnkRecord m_aRecords[5]; // 0x10

@@ -9,7 +9,7 @@
 typedef TKeyedArray<TINT, TFLOAT> TUnk7F14BA28Table;
 
 // The powerup table built from "Powerup.trb" at boot (0x18 bytes: its vtable
-// pointer is at 0x14). Its constructor is called from Unk7F067CF8's unit and
+// pointer is at 0x14). Its constructor is called from GetHitVertices's unit and
 // the singleton pointer (a TSingleton, lbl_80195BD8) is read by the weapon
 // code.
 class TUnk7F14BA28 : public TSingleton<TUnk7F14BA28> {

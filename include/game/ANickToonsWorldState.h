@@ -39,12 +39,12 @@ public:
 
 class TUnk7F071634 : public TWorldStateUnk64VTable {
 public:
-    void Unk7F071634(TFLOAT a_fValue) __asm__("Unk7F071634__12TUnk80195960f");
-    void Unk7F071664(TFLOAT a_fValue) __asm__("Unk7F071664__12TUnk80195960f");
-    void Unk7F07123C(TFLOAT a_fValue) __asm__("fn_7F07123C");
-    void Unk7F0714CC(TFLOAT a_fValue) __asm__("fn_7F0714CC");
-    void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
-    void Unk7F071384(TFLOAT a_fValue) __asm__("fn_7F071384");
+    void TurnCamera(TFLOAT a_fValue) __asm__("TurnCamera__12TUnk80195960f");
+    void TiltCamera(TFLOAT a_fValue) __asm__("TiltCamera__12TUnk80195960f");
+    void MoveForward(TFLOAT a_fValue) __asm__("fn_7F07123C");
+    void MoveRight(TFLOAT a_fValue) __asm__("fn_7F0714CC");
+    void MoveBack(TFLOAT a_fValue) __asm__("fn_7F0710F4");
+    void MoveLeft(TFLOAT a_fValue) __asm__("fn_7F071384");
 
     TUINT8 m_aUnk18[0x148]; // 0x18
     TINT m_iUnk160;        // 0x160

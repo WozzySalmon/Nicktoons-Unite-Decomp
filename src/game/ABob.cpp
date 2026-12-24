@@ -223,7 +223,7 @@ ABob::ABob()
         oModel->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     }
     m_strUnk8 = "bob";
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3BC = -1;
     m_iUnk3CC = 0x85;
     m_iUnk3D0 = 0x8E;
@@ -254,7 +254,7 @@ void *ABob::CreateBehaviour()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -264,7 +264,7 @@ void ABob::CreateSchedule()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void ABob::Tick(TFLOAT a_fDeltaTime)
@@ -327,7 +327,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             m_oComponents.m_pMotor->Unk37(1);
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strBombhit.m_oString) {
-            TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.15f, 0.4f);
+            TUnk80195960::ms_pSingleton->AddShake(2, 0.15f, 0.4f);
             TMatrix44 oEmitter;
             {
                 TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
@@ -669,7 +669,7 @@ void ABob::Attack(TINT a_iUnk)
             TVector4 vTarget = GetCentre() + vDirection * fDistance;
             if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE) {
                 m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40;
-                m_oComponents.m_pMotor->Unk7F0BB154(vDirection, fDistance, -15.0f);
+                m_oComponents.m_pMotor->Push(vDirection, fDistance, -15.0f);
             }
             m_iUnk5A0 = iAnim;
             break;
@@ -781,14 +781,14 @@ void ABob::DripWater()
     }
     TVector4 vVelocity;
     m_oComponents.m_pMotor->Unk17(vVelocity);
-    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(3, oMatrix.GetTranslation(), vVelocity);
+    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
     if (pProjectile == TNULL)
         return;
     AParticle *pParticle = m_pUnk594->EmitOne();
     if (pParticle != TNULL)
         ((AProjectileDrip *)pProjectile)->SetUp((TINT)m_pUnk20, pParticle, 9.8f, 1.0f, 0);
     else
-        TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
+        TUnk80195C20::ms_pSingleton->Finish((AProjectile *)pProjectile);
 }
 
 void ABob::UpdateStateAnimation(TFLOAT a_fDeltaTime)

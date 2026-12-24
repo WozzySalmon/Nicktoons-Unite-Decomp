@@ -120,7 +120,7 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
 
     TPString8 strModel;
     if (a_pProperties->GetOptionalPropertyValue(strModel, g_strModel)) {
-        m_pUnkE0 = TUnk7F05EF50::ms_pSingleton->Unk7F05F088(*(const TString8 *)strModel)->m_pModel;
+        m_pUnkE0 = TUnk7F05EF50::ms_pSingleton->FindModel(*(const TString8 *)strModel)->m_pModel;
         m_pUnkE4 = m_pUnkE0->GetModel()->m_pSkeleton->CreateInstance(TTRUE);
     }
 

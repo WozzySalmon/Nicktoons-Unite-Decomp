@@ -23,8 +23,8 @@ inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureReso
 inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 
 // Free helpers in other units.
-TBOOL Unk7F077700(TINT a_iType) __asm__("fn_7F077700");
-TINT Unk7F0768D4(TINT a_iType) __asm__("fn_7F0768D4");
+TBOOL IsEnemyAttack(TINT a_iType) __asm__("fn_7F077700");
+TINT GetAttackDamage(TINT a_iType) __asm__("fn_7F0768D4");
 void Unk7F28F824(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT lbl_801984C8;
 extern TFLOAT lbl_80195A90 __asm__("lbl_80195A90");
@@ -116,7 +116,7 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    if (Unk7F077700(a_iId) && m_iUnkF0 == 0) {
+    if (IsEnemyAttack(a_iId) && m_iUnkF0 == 0) {
         if (((ANTCharEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x79);
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
@@ -124,8 +124,8 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
-            TUnk80195D48::ms_pSingleton->Unk7F1D9870(pOwner);
-            pOwner->AddLife(-Unk7F0768D4(a_iId));
+            TUnk80195D48::ms_pSingleton->StartStunRing(pOwner);
+            pOwner->AddLife(-GetAttackDamage(a_iId));
         }
         if (((ANTCharEntity *)m_pUnk0C)->IsDead() && ((ANTCharEntity *)m_pUnk0C)->GetState() != 0x83) {
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(7);

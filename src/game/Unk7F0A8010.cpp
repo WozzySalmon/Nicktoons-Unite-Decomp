@@ -30,11 +30,11 @@ void TUnk7F0A8010::Unk7F0A806C(TINT a_iFlags)
 
 void TUnk7F0A8010::Add(ANTCharEntity *a_pTarget)
 {
-    Unk7F0A8614()->m_pTarget = a_pTarget;
-    Unk7F0A81DC();
+    PushBack()->m_pTarget = a_pTarget;
+    UpdatePositions();
 }
 
-void *TUnk7F0A8010::Unk7F0A80D0(ANTCharEntity *a_pTarget)
+void *TUnk7F0A8010::GetPosition(ANTCharEntity *a_pTarget)
 {
     for (TINT i = 0; i < GetNumFollowers(); i++) {
         if (m_aEntries[i].m_pTarget == a_pTarget)
@@ -49,14 +49,14 @@ void TUnk7F0A8010::Remove(ANTWorldEntity *a_pOwner)
         TUnk7F0A8010Entry *pEntries = m_aEntries;
         if (pEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
             pEntries[i].m_pTarget = TNULL;
-            Unk7F0A8644(Unk7F0A8634(i));
-            Unk7F0A81DC();
+            EraseEntry(GetIterator(i));
+            UpdatePositions();
             return;
         }
     }
 }
 
-void TUnk7F0A8010::Unk7F0A81DC()
+void TUnk7F0A8010::UpdatePositions()
 {
     if (GetNumFollowers() <= 0)
         return;
@@ -119,12 +119,12 @@ void TUnk7F0A8010::Unk7F0A81DC()
     }
 }
 
-TUnk7F0A8010Entry *TUnk7F0A8010::Unk7F0A8614()
+TUnk7F0A8010Entry *TUnk7F0A8010::PushBack()
 {
     return &m_aEntries[m_iUnk00++];
 }
 
-TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT a_iIndex)
+TUnk7F0A8010Iterator TUnk7F0A8010::GetIterator(TINT a_iIndex)
 {
     return TUnk7F0A8010Iterator(this, a_iIndex);
 }
@@ -134,7 +134,7 @@ TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT a_iIndex)
 // (docs/prodg/regs_loads_stores.md). The type isn't known.
 struct TUnk7F0A8644Entry : public TUnk7F0A8010Entry {};
 
-TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator)
+TUnk7F0A8010Iterator TUnk7F0A8010::EraseEntry(const TUnk7F0A8010Iterator &a_rcIterator)
 {
     TINT i = a_rcIterator.m_iIndex;
     while (i < m_iUnk00 - 1) {

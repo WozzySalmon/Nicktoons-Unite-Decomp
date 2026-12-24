@@ -196,7 +196,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
             ((TUnk7F0DB188Target *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124)->Unk94(GetGhost());
         return TTRUE;
     case 0x53:
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk7F0BB154(GetGhost()->m_vUnk450, 0.5f, -15.0f);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Push(GetGhost()->m_vUnk450, 0.5f, -15.0f);
         GetGhost()->Unk7F0D9464(0);
         GetGhost()->SetGhostState(0);
         return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);

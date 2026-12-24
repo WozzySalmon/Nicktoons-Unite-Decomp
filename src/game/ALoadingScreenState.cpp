@@ -148,7 +148,7 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pIconC0);
     pParent->AddChildTail(m_pIconB8);
 
-    void *pName = Unk7F06D544(*((TINT *)&m_oUnk5C));
+    void *pName = GetLevelName(*((TINT *)&m_oUnk5C));
     TUnk801956CC *pFontCC = TUnk801956CC::ms_pSingleton;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pTextD0 = pText;
@@ -254,8 +254,8 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 
     SetProgress(fScale);
 
-    if (m_pUnk58->Unk7F06BFA4(a_fDeltaTime)) {
-        Unk7F06C644(m_pUnk58);
+    if (m_pUnk58->UpdateLoading(a_fDeltaTime)) {
+        PrintLoadingTimes(m_pUnk58);
         TUnk7F009CF8 *pNew = (TUnk7F009CF8 *)m_pClassB0->CreateObject();
         pNew->m_pUnk58 = m_pUnk58;
         m_pUnk58 = TNULL;

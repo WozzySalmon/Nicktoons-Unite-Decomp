@@ -132,8 +132,8 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                 Unk06();
                 return;
             }
-            m_pUnk88->Unk7F12A0D4();
-            m_pUnk88->Unk7F129EBC(a_fDeltaTime);
+            m_pUnk88->UpdateModel();
+            m_pUnk88->Update(a_fDeltaTime);
         }
     } else {
         if (m_oFlagsB4.IsSet(6) == TTRUE) {
@@ -280,9 +280,9 @@ void AProjectileDoodleBob::SpawnDoodle()
 {
     m_pUnk88 = TUnk7F12AB84::ms_pSingleton->TakeDoodle();
     m_pUnk88->m_pOwner = this;
-    m_pUnk88->Unk7F12A244(m_vUnk90);
-    m_pUnk88->Unk7F129C84();
-    m_pUnk88->Unk7F12AA50(m_oFlagsB4.IsSet(5));
+    m_pUnk88->SetDoodlePosition(m_vUnk90);
+    m_pUnk88->Start();
+    m_pUnk88->SetBig(m_oFlagsB4.IsSet(5));
 }
 
 void AProjectileDoodleBob::AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)

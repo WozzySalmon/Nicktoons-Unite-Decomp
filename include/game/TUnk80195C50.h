@@ -68,16 +68,16 @@ public:
     TUnk80195C50();
     ~TUnk80195C50();
 
-    void Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
+    void AddArea(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
                      TINT a_iUnk4);
-    void Unk7F1ABD64();
-    void Unk7F1ABDD8();
+    void UnloadPieces();
+    void UnloadPieceLibraries();
     // TTRUE while it still has work; AGameLoader calls it until it is done.
-    TBOOL Unk7F1ABFCC() __asm__("fn_7F1ABFCC");
-    void Unk7F1AC0D4(void *a_pUnk) __asm__("fn_7F1AC0D4");
-    void Unk7F1AC4F8(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk);
+    TBOOL UpdateLoading() __asm__("fn_7F1ABFCC");
+    void Update(void *a_pUnk) __asm__("fn_7F1AC0D4");
+    void FindVisibleAreas(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk);
     void Unk7F1AC5B8();
-    void Unk7F1AC5BC(const TCHAR *a_szName) __asm__("fn_7F1AC5BC");
+    void LoadPieceNow(const TCHAR *a_szName) __asm__("fn_7F1AC5BC");
 
     TUnk7F1ABBCCVisible m_oVisible;           // 0x4
     T2SList<TUnk7F1ABBCCLoaded> m_oLoaded;    // 0x1C: the pieces that are in

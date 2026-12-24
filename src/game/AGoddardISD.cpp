@@ -27,7 +27,7 @@
 #include "toshi/TPString8Static.h"
 
 // Functions of units that are still the original's code.
-TINT Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
+TINT IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
 
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
@@ -67,7 +67,7 @@ AGoddardISD::AGoddardISD()
     m_oUnk430.Unk7F1DC898();
     m_pModel4F0 = TNULL;
     m_iSound4F4 = -1;
-    m_oUnk430.Unk7F1DC960(
+    m_oUnk430.Create(
         0, 0.1f,
         g_pUnk80195B4C->m_pUnk4->m_afUnk0[3] + g_pUnk80195B4C->m_pUnk4->m_afUnk0[4] - 0.2f,
         0.1f);
@@ -105,7 +105,7 @@ AGoddardISD::AGoddardISD()
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
     Unk7F0EA0B8(0);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(static_cast<ANTCharEntity *>(this), 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
 }
 
 AGoddardISD::~AGoddardISD()
@@ -123,7 +123,7 @@ void *AGoddardISD::CreateBehaviour()
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -134,7 +134,7 @@ void AGoddardISD::CreateSchedule()
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void AGoddardISD::Reset(TINT a_iUnk)
@@ -143,7 +143,7 @@ void AGoddardISD::Reset(TINT a_iUnk)
         Unk7F0EA0B8(1);
     else
         SetHoverSound(0);
-    m_oUnk430.Unk7F1DDA30();
+    m_oUnk430.Stop();
     AEnemy::Reset(a_iUnk);
 }
 
@@ -207,7 +207,7 @@ void AGoddardISD::PreRenderUpdate()
     TUnk80195D40 *pUnk = &m_oUnk430;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0)
-        pUnk->Unk7F1DD880();
+        pUnk->UpdateBillboards();
 }
 
 void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
@@ -245,7 +245,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
         TVector4 vEnd;
         TraceBeam(vStart, m_vUnk420, vEnd);
         SetUnk4D0(vEnd);
-        m_oUnk430.Unk7F1DD090(vStart, a_fDeltaTime);
+        m_oUnk430.Update(vStart, a_fDeltaTime);
         break;
     }
     case 3:
@@ -281,7 +281,7 @@ void AGoddardISD::FireAtTarget()
     m_vUnk420 = vTarget - vStart;
     m_vUnk420.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
     TVector4 vEnd = vStart + m_vUnk420;
-    m_oUnk430.Unk7F1DCDE4(&vStart, &vEnd);
+    m_oUnk430.Fire(&vStart, &vEnd);
 }
 
 void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut)
@@ -309,7 +309,7 @@ void AGoddardISD::StopBeam()
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0) {
         m_iUnk418 = -1;
-        m_oUnk430.Unk7F1DDA30();
+        m_oUnk430.Stop();
     }
 }
 
@@ -326,7 +326,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     vDirection.y = 0.0f;
     vDirection.Multiply(g_pUnk80195B4C->m_pUnk0->m_afUnk04[4]);
     vDirection.w = 1.0f;
-    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(4, oMatrix.GetTranslation(), vDirection);
+    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
         pShot->m_pUnkA4 = this;
 }
@@ -364,7 +364,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         break;
     }
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_iUnk2B4 != 0 && Unk7F0777D0(a_iState) != 0) {
+    if (pEntity->m_iUnk2B4 != 0 && IsPickupMessage(a_iState) != 0) {
         reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
@@ -387,10 +387,10 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || IsResized() != 0) {
             StopBeam();
             AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
-            TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(this));
+            TUnk80195D48::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
         }
     } else {
-        TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(this));
+        TUnk80195D48::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
     }
 }
 

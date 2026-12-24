@@ -27,7 +27,7 @@ TUnk7F1EE708::TUnk7F1EE708() : m_iUnk8(0)
 {
     TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pSingleton;
     m_refModel = TNULL;
-    m_refModel = pModels->Unk7F05F25C(TString8("fx_jnshieldhexagon", TNULL));
+    m_refModel = pModels->CreateInstance(TString8("fx_jnshieldhexagon", TNULL));
     m_refModel->SetMatrix(TMatrix44::IDENTITY);
     m_refModel->SetVisible(0);
     m_refModel->SetBlendModeAlpha();
@@ -38,7 +38,7 @@ TUnk7F1EE708::~TUnk7F1EE708()
     AModelInstance *pModel = m_refModel;
     if (pModel != TNULL) {
         m_refModel = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

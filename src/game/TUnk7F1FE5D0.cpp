@@ -66,7 +66,7 @@ void TUnk7F1FE5D0::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1,
     m_iUnk24 = a_iUnk;
 
     if (!m_aModels[0] && a_rModel1.Length()) {
-        m_aModels[0] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel1);
+        m_aModels[0] = TUnk7F05EF50::ms_pSingleton->CreateInstance(a_rModel1);
         m_aModels[0]->SetBlendModeAlpha();
         m_aModels[0]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[0]->m_uiUnk14 |= 0x10;
@@ -76,7 +76,7 @@ void TUnk7F1FE5D0::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1,
         m_aModels[0]->SetVisible(1);
     }
     if (!m_aModels[1] && a_rModel2.Length()) {
-        m_aModels[1] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel2);
+        m_aModels[1] = TUnk7F05EF50::ms_pSingleton->CreateInstance(a_rModel2);
         m_aModels[1]->SetBlendModeAlpha();
         m_aModels[1]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[1]->m_uiUnk14 |= 0x10;
@@ -87,7 +87,7 @@ void TUnk7F1FE5D0::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1,
         m_aModels[1]->SetVisible(1);
     }
     if (!m_aModels[2] && a_rModel2.Length()) {
-        m_aModels[2] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel2);
+        m_aModels[2] = TUnk7F05EF50::ms_pSingleton->CreateInstance(a_rModel2);
         m_aModels[2]->SetBlendModeAlpha();
         m_aModels[2]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[2]->m_uiUnk14 |= 0x10;
@@ -181,7 +181,7 @@ void TUnk7F1FE5D0::Stop()
         if (m_aModels[i]) {
             AModelInstance *pModel = m_aModels[i];
             m_aModels[i] = TNULL;
-            TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+            TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     TUnk7F1E8F14 *pShadow = &m_oUnk30;
@@ -343,8 +343,8 @@ void TUnk7F1FE5D0::ThrowDebris()
         for (TINT i = 0; i < 10; i++) {
             // The returned vector's temporary is freed after this
             // statement, so oScale gets its stack slot.
-            vVelocity = Unk7F1AAA8C(2, 3.0f, 6.0f, 4);
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPosition, vVelocity);
+            vVelocity = GetRandomThrowVelocity(2, 3.0f, 6.0f, 4);
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(7, vPosition, vVelocity);
             if (pProjectile) {
                 TVector4 oScale = vScale;
                 TVector4 oZero = TVector4::VEC_ZERO;

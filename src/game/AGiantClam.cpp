@@ -79,7 +79,7 @@ void *AGiantClam::CreateMotor()
     pMotor->Unk10(pOwner);
     pMotor->m_pUnk0C = pOwner;
     pMotor->InsertAfter(&pThis->m_oComponentList.m_oRoot);
-    static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(pMotor);
+    static_cast<ANTWorldEntity &>(*this).m_oComponents.AddComponent(pMotor);
     return pMotor;
 }
 
@@ -110,9 +110,9 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
         AMotorComponent *pMotor = pPlayer->m_oComponents.m_pMotor;
         TBOOL bOnGround;
         if (pPlayer->IsA(&APlayerEntity::ms_oClass))
-            bOnGround = pMotor->Unk7F0BB158();
+            bOnGround = pMotor->CanJump();
         else
-            bOnGround = pMotor->Unk7F0BB158();
+            bOnGround = pMotor->CanJump();
         if (!bOnGround)
             continue;
         TVector4 vPosition;
@@ -127,13 +127,13 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
         if (pPlayer->IsPlayerControlled() && pPlayer->Unk7F0846AC()) {
             APlayerInputComponent *pInput = pPlayer->FindComponent<APlayerInputComponent>();
             if (pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f)
-                pMotor->Unk7F0BB154(TVector4(0.0f, fHeight, 0.0f, s_fOne2), 0.0f, s_fNeg15);
+                pMotor->Push(TVector4(0.0f, fHeight, 0.0f, s_fOne2), 0.0f, s_fNeg15);
             else
-                pMotor->Unk7F0BB154(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
+                pMotor->Push(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
         } else {
-            pMotor->Unk7F0BB154(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
+            pMotor->Push(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
         }
-        pMotor->Unk7F0BB164(TVector4(0.0f, -7.0f, 0.0f, s_fOne2), s_f0_3);
+        pMotor->SetPushForce(TVector4(0.0f, -7.0f, 0.0f, s_fOne2), s_f0_3);
         pPlayer->SetState(20, s_fNegOne);
     }
     m_vecPlayers.Clear();
@@ -148,7 +148,7 @@ void *AGiantClam::CreateBehaviour()
     p->Unk10(pOwner);
     p->m_pUnk0C = pOwner;
     p->InsertAfter(&pThis->m_oComponentList.m_oRoot);
-    static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
+    static_cast<ANTWorldEntity &>(*this).m_oComponents.AddComponent(p);
     return p;
 }
 
@@ -160,7 +160,7 @@ void AGiantClam::CreateSchedule()
     p->Unk10(pOwner);
     p->m_pUnk0C = pOwner;
     p->InsertAfter(&pThis->m_oComponentList.m_oRoot);
-    static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
+    static_cast<ANTWorldEntity &>(*this).m_oComponents.AddComponent(p);
 }
 
 void AGiantClam::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
@@ -230,7 +230,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 }
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
-            TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(m_pUnk430, 0);
+            TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 0);
         } else {
             m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(0);
         }
@@ -260,7 +260,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
             else if (m_pUnk430->Unk7F0846AC())
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
-            TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(m_pUnk430, 1);
+            TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 1);
         } else {
             m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(1);
         }

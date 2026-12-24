@@ -31,7 +31,7 @@ struct TUnkCommand {
     TUnkCommand GetCommand() const { return *this; }
     // Returns by value: every assignment also copies the result to a stack
     // temporary nobody reads (the command queue in game/TUnk801956B4.cpp,
-    // TUnk7F1C8B04::Unk7F1C9470).
+    // TUnk7F1C8B04::RejoinDevice).
     TUnkCommand operator=(const TUnkCommand &a_rOther)
     {
         m_iUnk00 = a_rOther.m_iUnk00;

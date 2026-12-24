@@ -26,12 +26,12 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    void Unk7F136F08(const TString8 &a_rName);
-    void Unk7F136FC8();
-    void Unk7F137120();
-    void Unk7F137270();
-    void Unk7F137414();
-    void Unk7F137470();
+    void SetKind(const TString8 &a_rName);
+    void SwitchOn();
+    void SwitchOff();
+    void StartGeneratorEffects();
+    void StopGeneratorEffects();
+    void Overload();
 
     TINT m_iUnk170; // 0x170: 0 off, 2 fading out, 3 fading in
     TINT m_iUnk174; // 0x174: vlad=1, plankton=2, calamitous=3, crocker=4

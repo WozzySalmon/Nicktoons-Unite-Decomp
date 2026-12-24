@@ -33,11 +33,11 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
     TFLOAT fMax;
     TFLOAT fChangeAcc;
 
-    a_pProperties->Unk7F069E78(fMin, "MinGlow");
+    a_pProperties->GetValue(fMin, "MinGlow");
     TUnk7F1E6CA0 *pGlow = &m_oUnk110;
-    a_pProperties->Unk7F069E78(fMax, "MaxGlow");
+    a_pProperties->GetValue(fMax, "MaxGlow");
     m_fUnk128 = (fMin + fMax) * 0.5f;
-    a_pProperties->Unk7F069E78(fChangeAcc, "GlowChangeAcc");
+    a_pProperties->GetValue(fChangeAcc, "GlowChangeAcc");
     pGlow->Unk7F1E6CB4((fMax - fMin) * 0.5f, fChangeAcc, 30.0f);
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;

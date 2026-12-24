@@ -96,7 +96,7 @@ void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     if (m_apUnk48[1])
         SetUnk30(m_apUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
 
-    m_oUnk60.Unk7F1E1740();
+    m_oUnk60.Start();
 }
 
 void AProjectileFleabotBomb::Launch(const TVector4 &a_rUnk20)
@@ -112,7 +112,7 @@ void AProjectileFleabotBomb::Unk06()
     if (m_iUnk30 == 0)
         return;
 
-    m_oUnk60.Unk7F1E187C();
+    m_oUnk60.Stop();
     for (TINT i = 0; i < 2; ++i) {
         if (m_apUnk48[i]) {
             m_apUnk48[i]->Reset();
@@ -211,7 +211,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
                 TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30(static_cast<ANTCharEntity *>(m_pOwner40), 0x54, &vSound, 2,
+                    TUnk80195D50::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pOwner40), 0x54, &vSound, 2,
                                                              1.0f, 16.0f, -90.0f, 0.35f);
                     break;
                 }
@@ -223,7 +223,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (HasParticle(m_oUnk60) == TTRUE)
-        m_oUnk60.Unk7F1E18F0();
+        m_oUnk60.UpdateBelowOwner();
 }
 
 // The original has a function here that nothing calls, so the linker left it

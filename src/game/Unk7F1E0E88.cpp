@@ -32,7 +32,7 @@ TUnk7F1E0E88::~TUnk7F1E0E88()
     AModelInstance *pModel = m_oModel;
     if (pModel) {
         m_oModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -41,13 +41,13 @@ void TUnk7F1E0E88::Init(TINT a_iKind)
     m_iKind = a_iKind;
     switch (a_iKind) {
     case KIND_WATER:
-        m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplash"));
+        m_oModel = lbl_801958A0->CreateInstance(TString8("fx_watersplash"));
         break;
     case KIND_TOXIC:
-        m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplashtoxic"));
+        m_oModel = lbl_801958A0->CreateInstance(TString8("fx_watersplashtoxic"));
         break;
     default:
-        m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplash"));
+        m_oModel = lbl_801958A0->CreateInstance(TString8("fx_watersplash"));
         break;
     }
     m_oModel->SetVisible(0);
@@ -96,7 +96,7 @@ void TUnk7F1E0E88::Update(TFLOAT a_fDeltaTime)
     m_oModel->m_vUnk20 = vScale;
 }
 
-TINT Unk7F1E147C(const char *a_szName)
+TINT GetDripKind(const char *a_szName)
 {
     static const TCHAR *s_aszNames[2] = { "drip_water", "drip_greensludge" };
     for (TINT i = 0; i < 2; i++) {

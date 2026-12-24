@@ -152,7 +152,7 @@ AProjectileCrockerSeekerMissile *TUnk7F1700B4::GetMissile()
 void TUnk7F1700B4::StartHoming(const TVector4 &a_rVector)
 {
     if (m_iUnk08 == 0) {
-        Unk7F16D8D4(&m_fUnk00, &m_fUnk04, GetMissile()->m_vUnk20, a_rVector,
+        GetPitchAndYaw(&m_fUnk00, &m_fUnk04, GetMissile()->m_vUnk20, a_rVector,
                     GetMissile()->m_vUnk10);
         m_iUnk08 = 1;
     }
@@ -162,7 +162,7 @@ void TUnk7F1700B4::UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVe
 {
     if (m_iUnk08 != 0) {
         TVector4 oVector(GetMissile()->m_vUnk20);
-        Unk7F16DA10(&m_fUnk00, &m_fUnk04, oVector, a_f1, a_f2, a_rVector,
+        SteerTo(&m_fUnk00, &m_fUnk04, oVector, a_f1, a_f2, a_rVector,
                     GetMissile()->m_vUnk10, a_f3, a_f4);
         GetMissile()->m_vUnk20 = oVector;
     }

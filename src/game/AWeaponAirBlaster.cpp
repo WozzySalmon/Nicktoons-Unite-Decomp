@@ -49,7 +49,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_airgun", 0);
-        m_pUnk04 = pManager->Unk7F05F25C(oName);
+        m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
@@ -57,14 +57,14 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_wpnsphere", 0);
-        m_pUnk10 = pManager->Unk7F05F25C(oName);
+        m_pUnk10 = pManager->CreateInstance(oName);
     }
     m_pUnk10->SetVisible(0);
     m_pUnk10->SetBlendModeAlpha();
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_weaponglow", 0);
-        m_pUnk14 = pManager->Unk7F05F25C(oName);
+        m_pUnk14 = pManager->CreateInstance(oName);
     }
     m_pUnk14->SetVisible(0);
     m_pUnk14->SetBlendModeAlpha();
@@ -81,17 +81,17 @@ AWeaponAirBlaster::~AWeaponAirBlaster()
     if (m_pUnk14) {
         AModelInstance *pModel = m_pUnk14.Get();
         m_pUnk14 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk10) {
         AModelInstance *pModel = m_pUnk10.Get();
         m_pUnk10 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk04) {
         AModelInstance *pModel = m_pUnk04.Get();
         m_pUnk04 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -222,7 +222,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         vVelocity += vDir * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk48;
         vVelocity.w = 1.0f;
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)
-            TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vVelocity);
+            TUnk80195C20::ms_pSingleton->Fire(9, vPosition, vVelocity);
         if (pProjectile)
             pProjectile->Start(pEntity, 3, m_fAngle);
     } else {
@@ -232,7 +232,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         else
             bUnk = TFALSE;
         AProjectileAirBlast *pProjectile = (AProjectileAirBlast *)
-            TUnk80195C20::ms_pSingleton->Unk7F16D5C4(8, vPosition, TVector4::VEC_ZERO);
+            TUnk80195C20::ms_pSingleton->Fire(8, vPosition, TVector4::VEC_ZERO);
         if (pProjectile) {
             static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->Unk11();
             pProjectile->Start(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);

@@ -109,7 +109,7 @@ TUnk80195AE0::TUnk80195AE0()
     m_iUnk1B4 = 0;
     new TUnk80195D50();
     new TUnk7F0C8CD0();
-    Unk7F0C48FC(-1);
+    LoadEnemyData(-1);
 }
 
 TUnk80195AE0::~TUnk80195AE0()
@@ -128,7 +128,7 @@ TUnk80195AE0::~TUnk80195AE0()
         m_aoUnk04[i].DeleteAll();
     }
 
-    Unk7F0C49A8(-1);
+    UnloadEnemyData(-1);
     if (TUnk80195D50::ms_pSingleton)
         delete TUnk80195D50::ms_pSingleton;
     if (TUnk7F0C8CD0::ms_pSingleton)
@@ -136,13 +136,13 @@ TUnk80195AE0::~TUnk80195AE0()
     // ms_pSingleton is cleared by ~TSingleton.
 }
 
-void TUnk80195AE0::Unk7F0C4028(TFLOAT a_fDeltaTime)
+void TUnk80195AE0::Update(TFLOAT a_fDeltaTime)
 {
     TUnk80195D50::ms_pSingleton->Update(a_fDeltaTime);
 }
 
 // Makes a_iCount enemies of a_iKey's type and lines them up waiting.
-void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
+void TUnk80195AE0::CreateEnemies(TINT a_iKey, TINT a_iCount)
 {
     TClass *pClass = TNULL;
     switch (a_iKey) {
@@ -247,7 +247,7 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
 
 // Spawns an enemy of a type (the first waiting one, or else the one that has
 // been out the longest and can be taken from its trigger).
-TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+TUnk7F0C4380 *TUnk80195AE0::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                                         TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                                         void *a_pUnk38, TINT a_iUnk)
 {
@@ -298,7 +298,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
 }
 
 // Takes an enemy that was out in the level back into the waiting list of its type.
-void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
+void TUnk80195AE0::ReturnEnemy(AEnemy *a_pEnemy)
 {
     TUnk7F0C4D4C *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
@@ -325,19 +325,19 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
     }
 }
 
-TINT TUnk80195AE0::Unk7F0C4768(TINT a_iId)
+TINT TUnk80195AE0::GetNumOut(TINT a_iId)
 {
     return m_aoUnkDC[a_iId].Size();
 }
 
-TINT TUnk80195AE0::Unk7F0C4794(TINT a_iId)
+TINT TUnk80195AE0::GetNumWaiting(TINT a_iId)
 {
     return m_aoUnk04[a_iId].Size();
 }
 
 // BLOCKED(header): slot 156 takes the value in the original (r4 = a_iValue);
 // AEnemy.h declares it without a parameter (see header_queue.jsonl).
-void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
+void TUnk80195AE0::SetAllFrozen(TINT a_iValue)
 {
     if (m_iUnk1B4 != a_iValue) {
         for (TINT i = 0; i <= 26; i++) {
@@ -349,14 +349,14 @@ void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
 }
 
 // Tells every enemy of a type out in the level to go.
-void TUnk80195AE0::Unk7F0C4894(TINT a_iIndex)
+void TUnk80195AE0::RemoveAllOfType(TINT a_iIndex)
 {
     T2DList<TUnk7F0C4D4C> *pList = &m_aoUnkDC[a_iIndex];
     while (!pList->IsEmpty())
         pList->Back()->m_pUnk08->NotifyRemoved();
 }
 
-void TUnk80195AE0::Unk7F0C48FC(TINT a_iUnk)
+void TUnk80195AE0::LoadEnemyData(TINT a_iUnk)
 {
     LoadTRB(&lbl_80195B78, &lbl_80195B7C, lbl_80195B80);
     LoadTRB(&lbl_80195B30, &lbl_80195B34, lbl_80195B38);
@@ -369,7 +369,7 @@ void TUnk80195AE0::Unk7F0C48FC(TINT a_iUnk)
     LoadTRB(&lbl_80195B6C, &lbl_80195B70, lbl_80195B74);
 }
 
-void TUnk80195AE0::Unk7F0C49A8(TINT a_iUnk)
+void TUnk80195AE0::UnloadEnemyData(TINT a_iUnk)
 {
     UnloadTRB(&lbl_80195B78, &lbl_80195B7C);
     UnloadTRB(&lbl_80195B30, &lbl_80195B34);
@@ -382,7 +382,7 @@ void TUnk80195AE0::Unk7F0C49A8(TINT a_iUnk)
     UnloadTRB(&lbl_80195B6C, &lbl_80195B70);
 }
 
-ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(TINT a_iId)
+ANTWorldEntity *TUnk80195AE0::FindWaitingEnemy(TINT a_iId)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
@@ -399,7 +399,7 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(TINT a_iId)
     return pFound;
 }
 
-ANTWorldEntity *TUnk80195AE0::Unk7F0C4AF8(const TString8 &a_rName)
+ANTWorldEntity *TUnk80195AE0::FindWaitingEnemy(const TString8 &a_rName)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {

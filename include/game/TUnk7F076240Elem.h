@@ -4,7 +4,7 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2SortedVector.h"
 
-// An 8-byte element of the array sorted by Unk7F076240: the pointer whose
+// An 8-byte element of the array sorted by PushRefs: the pointer whose
 // object is stored in the sorted array, and the value sorted on (a hash
 // search's result, AEntityHashResult, has the same layout).
 struct TUnk7F076240Elem {
@@ -20,6 +20,6 @@ struct TUnk7F076214SortResults {
 typedef T2SortedVector<TUnk7F076240Elem *, T2DynamicVector<TUnk7F076240Elem *>, TUnk7F076214SortResults> TUnk7F076240List;
 
 // Adds the a_iCount elements to the sorted list.
-void Unk7F076240(TUnk7F076240Elem *a_pElems, TINT a_iCount, TUnk7F076240List *a_pList);
+void PushRefs(TUnk7F076240Elem *a_pElems, TINT a_iCount, TUnk7F076240List *a_pList);
 
 #endif

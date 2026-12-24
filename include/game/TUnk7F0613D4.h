@@ -26,18 +26,18 @@ public:
     virtual void Unk06();
 
     // Resets the GX texture cache regions and returns them.
-    static TUINT8 *Unk7F06139C();
+    static TUINT8 *ResetTextureRegions();
     // Sets the GX state for the piece drawing.
-    void Unk7F061CC8() __asm__("fn_7F061CC8");
+    void SetUpPieceDrawing() __asm__("fn_7F061CC8");
     // Draws piece a_iIndex with a colour. The alpha comes after the two
     // floats in both helpers: EndSKU sets up f2 before the alpha's register
     // when the two tie in the scheduler, so it comes first in the call.
-    void Unk7F061F18(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha);
+    void DrawPiece(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha);
     // Draws one rectangle as a quad.
-    void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
+    void DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
         __asm__("fn_7F061F68");
     // Sets up the copy of piece a_iIndex into texture object a_iObject.
-    void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode);
+    void CopyPiece(TINT a_iIndex, TINT a_iObject, TINT a_iMode);
 
     TINT m_aiX[5];             // 0x440
     TINT m_aiWidth[5];         // 0x454
@@ -53,8 +53,8 @@ public:
 // end of the unit, called when the application starts).
 class TUnk7F062284 {
 public:
-    TBOOL Unk7F062284() __asm__("fn_7F062284");
-    TBOOL Unk7F062310() __asm__("fn_7F062310");
+    TBOOL CreateRenderer() __asm__("fn_7F062284");
+    TBOOL CreateResources() __asm__("fn_7F062310");
 };
 
 #endif

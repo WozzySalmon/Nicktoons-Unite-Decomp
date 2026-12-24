@@ -299,7 +299,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:111` (L1849-L1849) — A pointer argument to a temporary, `f(g(), &(a - b))`
 - `stack_frames_temps.md:114` (L1854-L1854) — A frame smaller than the build's, with two objects at one offset
 - `stack_frames_temps.md:117` (L1926-L1933) — **A temporary made in an `if` condition keeps its stack slot through the
-- `stack_frames_temps.md:125` — The same with a temporary nothing writes (`TVector4()`, empty constructor): an untouched 16-byte slot busy through the body's first statement (fn_7F1DBA54, Unk7F1DD090 layout)
+- `stack_frames_temps.md:125` — The same with a temporary nothing writes (`TVector4()`, empty constructor): an untouched 16-byte slot busy through the body's first statement (fn_7F1DBA54, Update layout)
 - `stack_frames_temps.md:136` — `tools/condtemp.py`: locate where a FRAMEGAP's untouched 16 bytes were busy (adds an unwritten temporary to each `if` condition in turn); results for 8 parked functions
 - `stack_frames_temps.md:152` (L1958-L1962) — **An inline operator returning a class by value costs one copy when it
 - `stack_frames_temps.md:163` (L1963-L1969) — **Variables of a nested block get their stack slots when the block is

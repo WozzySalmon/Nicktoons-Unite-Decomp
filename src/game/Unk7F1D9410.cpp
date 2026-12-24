@@ -50,36 +50,36 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-// Defined after Unk7F1D9558, where the original has it.
+// Defined after Clear, where the original has it.
 template <>
 void T2DynamicVector<TUnk7F1D8D04>::PushBack(const TUnk7F1D8D04 &a_rEntry);
 
 TUnk7F1D9410::TUnk7F1D9410()
     : m_oList(&lbl_80197624, 0x200, 0x200)
 {
-    Unk7F1D9558();
+    Clear();
 }
 
-void TUnk7F1D9410::Unk7F1D947C(void *a_pOwner, TFLOAT a_fUnk)
+void TUnk7F1D9410::AddShadow(void *a_pOwner, TFLOAT a_fUnk)
 {
     T2DynamicVector<TUnk7F1D8D04> *pList = &m_oList;
     TUnk7F1D8D04 oElement(a_pOwner, a_fUnk);
     pList->PushBack(oElement);
 }
 
-void TUnk7F1D9410::Unk7F1D94B8()
+void TUnk7F1D9410::Update()
 {
     T2DynamicVector<TUnk7F1D8D04>::Iterator it = m_oList.Begin();
     while (it != m_oList.End()) {
-        it.Get()->Unk7F1D8D90();
+        it.Get()->Update();
         ++it;
     }
 }
 
-void TUnk7F1D9410::Unk7F1D9558()
+void TUnk7F1D9410::Clear()
 {
     m_oList.Clear();
-    TUnk7F1D8D04::Unk7F1D8D84();
+    TUnk7F1D8D04::ClearSharedModel();
 }
 
 // The list's Clear is chosen in game/ABob.cpp's object (0x7F08FDEC); its

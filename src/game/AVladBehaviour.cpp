@@ -91,7 +91,7 @@ void AVladBehaviour::HandleMessage(TObject *, TINT, const TVector4 &)
         }
     } else if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(4);
-        TUnk80195D48::ms_pSingleton->Unk7F1D9870(m_pUnk0C);
+        TUnk80195D48::ms_pSingleton->StartStunRing(m_pUnk0C);
     }
 }
 

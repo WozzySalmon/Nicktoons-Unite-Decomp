@@ -5,8 +5,8 @@
 #include <new>
 #include "toshi/Defines.h"
 
-TBOOL Unk7F074A30(TINT a_iIndex);
-TBOOL Unk7F074A30(TINT a_iIndex)
+TBOOL IsJumpState(TINT a_iIndex);
+TBOOL IsJumpState(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 0x14: case 0x15: case 0x16: case 0x17:
@@ -17,8 +17,8 @@ TBOOL Unk7F074A30(TINT a_iIndex)
     }
 }
 
-TBOOL Unk7F074A60(TINT a_iIndex);
-TBOOL Unk7F074A60(TINT a_iIndex)
+TBOOL IsMoveState(TINT a_iIndex);
+TBOOL IsMoveState(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 0: case 1: case 0xF: case 0x10:

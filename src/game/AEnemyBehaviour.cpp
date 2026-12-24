@@ -23,8 +23,8 @@
 
 // The player index an event id belongs to (fn_7F076FD0), and the hit kind
 // the entity's slot 98 takes (fn_7F077050).
-TINT Unk7F076FD0(TINT a_iId) __asm__("fn_7F076FD0");
-TINT Unk7F077050(TINT a_iId) __asm__("fn_7F077050");
+TINT GetAttackPlayer(TINT a_iId) __asm__("fn_7F076FD0");
+TINT GetAttackKnockback(TINT a_iId) __asm__("fn_7F077050");
 // Functions of the players object (lbl_80195D14) not in TUnk80195D14.h.
 TBOOL IsAnyInChains(TUnk80195D14 *a_pPlayers) __asm__("IsAnyInChains__12TUnk80195D14");
 TBOOL AreAllControlledDead(TUnk80195D14 *a_pPlayers) __asm__("AreAllControlledDead__12TUnk80195D14");
@@ -165,7 +165,7 @@ TINT AEnemyBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 TUnk7F0AEBDCNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-    APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iId));
+    APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iId));
     TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin();
     TUnk7F0AEBDCNodeList::Iterator end = m_pUnk24.End();
     for (; it != end; ++it) {
@@ -310,7 +310,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
     AEnemy *pEnemy = GetEnemy();
     if (Unk7F0C35E4()) {
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-        APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iId));
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iId));
         if (pPlayer != TNULL) {
             TVector4 vDir = pPlayer->m_vTranslation - GetOwner()->m_vTranslation;
             vDir.y = 0.0f;
@@ -318,7 +318,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
             GetOwner()->m_oComponents.m_pNavigator->FaceDirection(vDir);
         }
     }
-    TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(pEnemy));
+    TUnk80195D48::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(pEnemy));
     if (pEnemy->IsDead() == 1) {
         if (pEnemy->GetState() == 0x83)
             return;
@@ -332,11 +332,11 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
         return;
     Unk7F0C3608((TINT)a_pSender, a_iId, (TINT)&a_rcUnk);
     if (&a_rcUnk != TNULL) {
-        pEnemy->StartKnockback(Unk7F077050(a_iId), &(pEnemy->GetTranslation() - a_rcUnk));
+        pEnemy->StartKnockback(GetAttackKnockback(a_iId), &(pEnemy->GetTranslation() - a_rcUnk));
     } else {
         ANTWorldEntity *pSender = (ANTWorldEntity *)((TUINT8 *)a_pSender - 0x18);
         if (pSender != TNULL)
-            pEnemy->StartKnockback(Unk7F077050(a_iId), &(pEnemy->GetTranslation() - pSender->GetTranslation()));
+            pEnemy->StartKnockback(GetAttackKnockback(a_iId), &(pEnemy->GetTranslation() - pSender->GetTranslation()));
     }
     if (g_iUnk80195CC4 == 1)
         SetSelectedEnemy(FindPlayerNode(a_iId));
@@ -355,7 +355,7 @@ TBOOL AEnemyBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
     TVector4 vDir = GetOwner()->m_vTranslation - vFrom;
     vDir.Normalise();
     vDir.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
-    GetOwner()->m_oComponents.m_pMotor->Unk7F0BB154(vDir, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+    GetOwner()->m_oComponents.m_pMotor->Push(vDir, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
     GetOwner()->m_oComponents.m_pMotor->Unk7F0BB174(0);
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
     return TTRUE;

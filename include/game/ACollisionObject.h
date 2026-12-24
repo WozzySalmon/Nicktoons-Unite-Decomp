@@ -46,30 +46,30 @@ public:
 
     // The collision query; r3 is this component. The vector at r5 is the
     // filter built by the entity's slot 28.
-    TINT Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk,
+    TINT CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk,
                      const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
                      const TVector4 &a_rVelocity, TFLOAT a_fUnk,
                      TINT *a_piOut, TINT a_iUnk, TINT a_iStack) __asm__("fn_7F068608");
     // The ray against the box (or the list's meshes): the first three are
     // the ray and its distance; r7 and r8 of the list's search pass through.
-    TBOOL Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+    TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
                       TINT a_iUnk) __asm__("fn_7F068684");
-    TBOOL Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+    TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
                       void *a_pHits, TINT a_iUnk) __asm__("fn_7F0686D8");
     // The box swept against the world (a_rUnk1/a_rUnk2 are the box, the
     // distance and the normal come back through the pointers).
-    TBOOL Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
+    TBOOL CollideSweptSphere(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
                       TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F069444");
     // The sphere of a_rSphere (radius in w) against this box: TTRUE if they touch.
     static TBOOL SphereIntersectsAABB(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf);
     // The last four arguments are only passed on to the list's search.
-    TBOOL Unk7F069604(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F069604");
-    void Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk) __asm__("fn_7F069648");
+    TBOOL CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F069604");
+    void CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk) __asm__("fn_7F069648");
 }; // 0x44
 
 // The sphere at a_rCenter (radius a_fRadius) moving along a_rDirection
-// against the box a_rBoxCenter +- a_rBoxHalf (Unk7F069444's box test).
-TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
+// against the box a_rBoxCenter +- a_rBoxHalf (CollideSweptSphere's box test).
+TBOOL SweptSphereVsBox(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf) __asm__("fn_7F06878C");
 
 inline void *ACollisionObject::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }

@@ -95,7 +95,7 @@ void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 
             SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
     }
 
-    m_oUnk60.Unk7F1E1740();
+    m_oUnk60.Start();
 }
 
 void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rUnk20)
@@ -119,7 +119,7 @@ void AProjectileFleabotBossBomb::Unk06()
     if (m_iUnk30 == 0)
         return;
 
-    m_oUnk60.Unk7F1E187C();
+    m_oUnk60.Stop();
     for (TINT i = 0; i <= 1; i++) {
         if (m_pUnk48[i]) {
             m_pUnk48[i]->Reset();
@@ -219,7 +219,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
                 TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30(static_cast<ANTCharEntity *>(m_pUnk40), 0x56, &vSound, 2, 2.0f,
+                    TUnk80195D50::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pUnk40), 0x56, &vSound, 2, 2.0f,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk64,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk68,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
@@ -234,7 +234,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (HasParticle(m_oUnk60) == TTRUE)
-        m_oUnk60.Unk7F1E18F0();
+        m_oUnk60.UpdateBelowOwner();
 }
 
 TFLOAT AProjectileFleabotBossBomb::StrippedNegOne() { return -1.0f; }

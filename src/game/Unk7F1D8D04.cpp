@@ -46,7 +46,7 @@ TUnk7F1D8D04::TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk)
     }
 }
 
-void TUnk7F1D8D04::Unk7F1D8D84()
+void TUnk7F1D8D04::ClearSharedModel()
 {
     lbl_80195D38 = TNULL;
 }
@@ -61,7 +61,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-void TUnk7F1D8D04::Unk7F1D8D90()
+void TUnk7F1D8D04::Update()
 {
     TBOOL bClear = TTRUE;
     if (((ANTWorldEntity *)m_pOwner)->IsVisible() == 1 && (((ANTWorldEntity *)m_pOwner)->m_ucUnkB8 & 0x10)) {
@@ -79,7 +79,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                 ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
                 if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
-                    if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
+                    if (GetHitEntity(pHit)->TestUnkB8(0x80)) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
                             m_pParticle = lbl_80195D38->EmitOne();
@@ -117,7 +117,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                             vGround.y += -0.02f;
                             m_pParticle->SetUnk10(vGround);
                             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
-                            TVector4 vNormal = Unk7F067D3C(pHitData);
+                            TVector4 vNormal = GetHitNormal(pHitData);
                             TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                             TMath::Clip(fAngleX, -s_fMaxTilt, s_fMaxTilt);
                             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);

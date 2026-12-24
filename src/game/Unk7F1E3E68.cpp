@@ -43,22 +43,22 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
     if (!m_aModels[0]) {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_flearobotshockwave", 0);
-        m_aModels[0] = pManager->Unk7F05F25C(oName);
+        m_aModels[0] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[1]) {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_fleabossvolumelight", 0);
-        m_aModels[1] = pManager->Unk7F05F25C(oName);
+        m_aModels[1] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[2]) {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_fleabossshockwave", 0);
-        m_aModels[2] = pManager->Unk7F05F25C(oName);
+        m_aModels[2] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[3]) {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_fleabossshockwaveadd", 0);
-        m_aModels[3] = pManager->Unk7F05F25C(oName);
+        m_aModels[3] = pManager->CreateInstance(oName);
     }
 
     if (m_aModels[0] && m_aModels[1] && m_aModels[2] && m_aModels[3]) {
@@ -241,7 +241,7 @@ void TUnk7F1E3E68::Unk7F1E4D84()
         AModelInstance *pModel = m_aModels[i];
         if (pModel) {
             m_aModels[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }

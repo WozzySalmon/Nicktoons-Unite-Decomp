@@ -16,13 +16,13 @@ public:
     ~TUnk7F1E16F0();
 
     // Takes a particle (and makes the emitter for the first shadow).
-    void Unk7F1E1740();
+    void Start();
     // Gives the particle back (and the emitter with the last one).
-    void Unk7F1E187C();
-    void Unk7F1E18F0();
+    void Stop();
+    void UpdateBelowOwner();
     // Lays the particle on the floor below the owner moved by a_rOffset,
     // looking down a_fDistance at most.
-    void Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance);
+    void UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance);
     // Sets the particle's colour, its alpha scaled by a_fAlpha.
     void Unk7F1E1CBC(TFLOAT a_fAlpha);
 

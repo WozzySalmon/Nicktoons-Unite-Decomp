@@ -239,7 +239,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1066-L1067 -->
 - **Named locals and operator temporaries share stack slots in a fixed order:** `TVector4 vA = X * a;` allocates `vA` first and the call's return temporary second, and a later `TVector4 vB = Y * b;` takes the first temporary's freed slot for `vB`. A local assigned later (`vSum = vA + vB;` declared before) is allocated at its declaration, which is how the original has `vPosition` at 0x8 and `vAround` at 0x18 below the temporaries.
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1838-L1838 -->
 - **An inline virtual used by another unit's vtable means `#pragma interface`:** if a derived class's vtable in unit B points at a base class's inline function (or compiler-written destructor) whose global copy is in unit A, the base class's header had `#pragma interface` and unit A `#pragma implementation`. Without it, A's copies are local and B can't link to them (game/TUnk7F1CEFE4.cpp).

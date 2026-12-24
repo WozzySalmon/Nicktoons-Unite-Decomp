@@ -38,19 +38,19 @@ extern TUINT8 lbl_8010DBA0[] __asm__("lbl_8010DBA0");
 
 extern TUnk7F0605D0Materials lbl_8017FE10 __asm__("lbl_8017FE10");
 
-void AModelLoader::Unk7F0603E0()
+void AModelLoader::CreateMaterials()
 {
-    Unk7F0608AC();
+    CreateSkinMaterial();
 }
 
-void TUnk7F05EF50::Unk7F060400()
+void TUnk7F05EF50::DestroyMaterials()
 {
-    AModelLoader::Unk7F060908();
+    AModelLoader::DestroyTextures();
 }
 
 // --- The model loader's file reader and its default material.
 
-TBOOL AModelLoader::Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
+TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
 {
     TUINT uiLOD = 0;
     TUINT uiPosition = a_pFile->Tell();
@@ -80,7 +80,7 @@ TBOOL AModelLoader::Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
     return TTRUE;
 }
 
-TBOOL AModelLoader::Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel)
+TBOOL AModelLoader::LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel)
 {
     TUINT32 uiLOD = 0;
     TUnk7F0605D0Header *pHeader = static_cast<TUnk7F0605D0Header *>(a_pTRB->GetSymbolAddress("Header"));
@@ -98,13 +98,13 @@ TBOOL AModelLoader::Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel)
                                             pInfo->m_oSphere.m_Origin.z);
         pLOD->m_BoundingSphere.m_fRadius = pInfo->m_oSphere.m_fRadius;
         if (pInfo->m_uiType == 2) {
-            Unk7F060AB4(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
+            LoadWorldMeshes(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
         } else if (pInfo->m_uiType == 0) {
-            Unk7F06095C(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
+            LoadSkinMeshes(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
         } else {
             if (pInfo->m_uiType != 7)
                 return TFALSE;
-            Unk7F060754(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
+            LoadFXMeshes(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
         }
     }
     return TTRUE;

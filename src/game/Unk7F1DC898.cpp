@@ -62,7 +62,7 @@ TUnk7F1DC898Beam::TUnk7F1DC898Beam()
     m_iUnkB0 = 1;
 }
 
-void TUnk7F1DC898Beam::Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
+void TUnk7F1DC898Beam::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(lbl_8019718C, lbl_80197188, 1.0f, 2.0f);
     m_fUnk7C = a_f1;
@@ -72,12 +72,12 @@ void TUnk7F1DC898Beam::Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT
         {
             TUnk7F05EF50 *pManager = lbl_801958A0;
             TString8 oName("fx_laserbeam", 0);
-            m_aoModels[i][0] = pManager->Unk7F05F25C(oName);
+            m_aoModels[i][0] = pManager->CreateInstance(oName);
         }
         {
             TUnk7F05EF50 *pManager = lbl_801958A0;
             TString8 oName("fx_laserbeamadd", 0);
-            m_aoModels[i][1] = pManager->Unk7F05F25C(oName);
+            m_aoModels[i][1] = pManager->CreateInstance(oName);
         }
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
@@ -98,14 +98,14 @@ TUnk7F1DC898Beam::~TUnk7F1DC898Beam()
             if (m_aoModels[i][j]) {
                 AModelInstance *pModel = m_aoModels[i][j].Get();
                 m_aoModels[i][j] = TNULL;
-                lbl_801958A0->Unk7F05F410(pModel);
+                lbl_801958A0->DestroyInstance(pModel);
             }
         }
     }
-    Unk7F1DD8F0();
+    StopHitEffects();
 }
 
-void TUnk7F1DC898Beam::Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_rEnd)
+void TUnk7F1DC898Beam::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
     m_vUnkA0 = a_rEnd;
     m_iUnk6C = 1;
@@ -134,7 +134,7 @@ void TUnk7F1DC898Beam::Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_r
     }
 }
 
-void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 0)
         return;
@@ -178,7 +178,7 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
             m_iUnk6C = 3;
             m_fUnk70 = m_fUnk84;
         }
-        Unk7F1DD960();
+        MoveHitEffects();
         break;
     default:
         if (m_fUnk70 <= 0.0f) {
@@ -187,14 +187,14 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
                 m_aoModels[i][0]->SetVisible(0);
                 m_aoModels[i][1]->SetVisible(0);
             }
-            Unk7F1DD8F0();
+            StopHitEffects();
             return;
         }
-        Unk7F1DD960();
+        MoveHitEffects();
         break;
     }
 
-    Unk7F1DD554(a_rStart, a_fDeltaTime);
+    StretchModels(a_rStart, a_fDeltaTime);
     switch (m_iUnk6C) {
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk70 / m_fUnk7C;
@@ -223,7 +223,7 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DC898Weights[2] = {1.0f, 2.0f};
 
-void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void TUnk7F1DC898Beam::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_vUnkA0 == a_rStart) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
@@ -257,7 +257,7 @@ void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     }
 }
 
-void TUnk7F1DC898Beam::Unk7F1DD880()
+void TUnk7F1DC898Beam::UpdateBillboards()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         for (TINT j = 0; j < 2; j++)
@@ -265,7 +265,7 @@ void TUnk7F1DC898Beam::Unk7F1DD880()
     }
 }
 
-void TUnk7F1DC898Beam::Unk7F1DD8F0()
+void TUnk7F1DC898Beam::StopHitEffects()
 {
     m_oEffect.Stop();
     if (m_pSystem74 != TNULL) {
@@ -278,7 +278,7 @@ void TUnk7F1DC898Beam::Unk7F1DD8F0()
     }
 }
 
-void TUnk7F1DC898Beam::Unk7F1DD960()
+void TUnk7F1DC898Beam::MoveHitEffects()
 {
     m_oEffect.SetPosition(m_vUnkA0);
     TVector4 vPosition = m_vUnkA0;
@@ -290,7 +290,7 @@ void TUnk7F1DC898Beam::Unk7F1DD960()
         m_pSystem78->m_vPosition = vPosition;
 }
 
-void TUnk7F1DC898Beam::Unk7F1DDA30()
+void TUnk7F1DC898Beam::Stop()
 {
     m_iUnk6C = 0;
     m_fUnk70 = 0.0f;
@@ -299,7 +299,7 @@ void TUnk7F1DC898Beam::Unk7F1DDA30()
         m_aoModels[i][1]->SetVisible(0);
     }
     m_oEffect.Stop();
-    Unk7F1DD8F0();
+    StopHitEffects();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

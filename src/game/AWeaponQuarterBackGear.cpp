@@ -29,7 +29,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("Jimmy_Helm", 0);
-        m_pUnk30 = pManager->Unk7F05F25C(oName);
+        m_pUnk30 = pManager->CreateInstance(oName);
     }
     m_pUnk30->SetVisible(0);
     m_pUnk30->Unk7F05D0AC();
@@ -37,7 +37,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     pManager = lbl_801958A0;
     {
         TString8 oName("Jimmy_Pads", 0);
-        m_pUnk04 = pManager->Unk7F05F25C(oName);
+        m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
@@ -47,10 +47,10 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 {
     AModelInstance *pModel = m_pUnk04;
     m_pUnk04 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
     pModel = m_pUnk30;
     m_pUnk30 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
 }
 
 void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
@@ -78,7 +78,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                 m_fUnk18 -= a_fDeltaTime;
                 AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
                 if (pMotor->m_iUnk16C != 0) {
-                    TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.1f, 0.5f);
+                    TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.5f);
                     m_bUnk14 = TFALSE;
                     ((AJimmy *)m_pEntity)->EndGearCharge(1);
 
@@ -90,7 +90,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                     vDirection -= vReflected;
                     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20 * 0.6f);
                     vDirection.y = -4.0f;
-                    ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
+                    ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
                         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48 * 0.5f, -15.0f);
                     Rumble(1, 2, 2);
                 }
@@ -108,7 +108,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                 m_fUnk20 -= a_fDeltaTime;
                 AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
                 if (pMotor->m_iUnk16C != 0) {
-                    TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.1f, 0.5f);
+                    TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.5f);
                     m_bUnk1C = TFALSE;
                     m_fUnk20 = -1.0f;
                 }
@@ -138,7 +138,7 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
     TVector4 vDirection = a_rDirection;
     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20);
     StopCharge();
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48, -15.0f);
     ((APlayerEntity *)m_pEntity)->m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk13(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk40);

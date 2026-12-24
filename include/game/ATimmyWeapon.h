@@ -45,7 +45,7 @@ public:
     virtual TVector4 Unk74();
 };
 
-void Unk7F18ADD0(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
-void Unk7F18AE60() __asm__("fn_7F18AE60");
+void LoadPowerupData(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
+void UnloadPowerupData() __asm__("fn_7F18AE60");
 
 #endif

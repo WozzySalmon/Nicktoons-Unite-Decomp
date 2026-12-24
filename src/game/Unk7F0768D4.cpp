@@ -3,29 +3,29 @@
 #include "game/TUnk8019599C.h"
 
 // The character-state tests (other units call them by their addresses).
-TBOOL Unk7F0776EC(TINT a_iState) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iState) __asm__("fn_7F0776EC");
 
-TBOOL Unk7F077700(TINT a_iState) __asm__("fn_7F077700");
+TBOOL IsEnemyAttack(TINT a_iState) __asm__("fn_7F077700");
 
-TBOOL Unk7F077714(TINT a_iState) __asm__("fn_7F077714");
+TBOOL IsPropAttack(TINT a_iState) __asm__("fn_7F077714");
 
-TBOOL Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
+TBOOL IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
 
-TBOOL Unk7F07768C(TINT a_iState) __asm__("fn_7F07768C");
+TBOOL IsAttack(TINT a_iState) __asm__("fn_7F07768C");
 
-TBOOL Unk7F077728(TINT a_iState) __asm__("fn_7F077728");
+TBOOL ShowsHitEffect(TINT a_iState) __asm__("fn_7F077728");
 
-TINT Unk7F077784(TINT a_iState) __asm__("fn_7F077784");
+TINT GetHitEffectKind(TINT a_iState) __asm__("fn_7F077784");
 
 // The tuning-table lookup: a character state's id selects a word of the
 // table at +4 of the tuning-data singleton (the table's layout is unknown).
-TINT Unk7F0768D4(TINT a_iState) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iState) __asm__("fn_7F0768D4");
 
-TINT Unk7F076FD0(TINT a_iState) __asm__("fn_7F076FD0");
+TINT GetAttackPlayer(TINT a_iState) __asm__("fn_7F076FD0");
 
-TINT Unk7F077050(TINT a_iState) __asm__("fn_7F077050");
+TINT GetAttackKnockback(TINT a_iState) __asm__("fn_7F077050");
 
-TINT Unk7F0768D4(TINT a_iState)
+TINT GetAttackDamage(TINT a_iState)
 {
     TINT *aiTable = TUnk8019599C::ms_pSingleton->m_piUnk04;
     switch (a_iState) {
@@ -234,7 +234,7 @@ TINT Unk7F0768D4(TINT a_iState)
     }
 }
 
-TINT Unk7F076FD0(TINT a_iState)
+TINT GetAttackPlayer(TINT a_iState)
 {
     switch (a_iState) {
     case 0x1:
@@ -308,7 +308,7 @@ TINT Unk7F076FD0(TINT a_iState)
     }
 }
 
-TINT Unk7F077050(TINT a_iState)
+TINT GetAttackKnockback(TINT a_iState)
 {
     TINT *aiTable = *reinterpret_cast<TINT **>(TUnk8019599C::ms_pSingleton->m_aUnk10);
     switch (a_iState) {
@@ -495,25 +495,25 @@ TINT Unk7F077050(TINT a_iState)
     }
 }
 
-TBOOL Unk7F07768C(TINT a_iState)
+TBOOL IsAttack(TINT a_iState)
 {
     TBOOL bResult = 0;
-    if (Unk7F0776EC(a_iState) || Unk7F077700(a_iState) || Unk7F077714(a_iState))
+    if (IsPlayerAttack(a_iState) || IsEnemyAttack(a_iState) || IsPropAttack(a_iState))
         bResult = 1;
     return bResult;
 }
 
-TBOOL Unk7F0776EC(TINT a_iState) { return a_iState >= 1 && a_iState <= 0x38; }
+TBOOL IsPlayerAttack(TINT a_iState) { return a_iState >= 1 && a_iState <= 0x38; }
 
-TBOOL Unk7F077700(TINT a_iState) { return a_iState >= 0x3B && a_iState <= 0x65; }
+TBOOL IsEnemyAttack(TINT a_iState) { return a_iState >= 0x3B && a_iState <= 0x65; }
 
-TBOOL Unk7F077714(TINT a_iState) { return a_iState >= 0x68 && a_iState <= 0x6F; }
+TBOOL IsPropAttack(TINT a_iState) { return a_iState >= 0x68 && a_iState <= 0x6F; }
 
-TBOOL Unk7F077728(TINT a_iState)
+TBOOL ShowsHitEffect(TINT a_iState)
 {
     if (a_iState == 0x62)
         return 0;
-    if (!Unk7F07768C(a_iState))
+    if (!IsAttack(a_iState))
         return 0;
     TBOOL bResult = 1;
     if (a_iState == 0x5B)
@@ -521,9 +521,9 @@ TBOOL Unk7F077728(TINT a_iState)
     return bResult;
 }
 
-TINT Unk7F077784(TINT a_iState)
+TINT GetHitEffectKind(TINT a_iState)
 {
-    if (!Unk7F07768C(a_iState))
+    if (!IsAttack(a_iState))
         return 0;
     TINT iResult = 1;
     if (a_iState == 0x5B)
@@ -531,4 +531,4 @@ TINT Unk7F077784(TINT a_iState)
     return iResult;
 }
 
-TBOOL Unk7F0777D0(TINT a_iState) { return a_iState >= 0x77 && a_iState <= 0x82; }
+TBOOL IsPickupMessage(TINT a_iState) { return a_iState >= 0x77 && a_iState <= 0x82; }

@@ -64,10 +64,10 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
 
-    a_pProperties->Unk7F069EB8(oDimensions, "AABBDimensions");
+    a_pProperties->GetValue(oDimensions, "AABBDimensions");
     SetHalfSize(oDimensions);
 
-    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTrigger");
+    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("CanTrigger");
     if (pProperty != TNULL) {
         if (pProperty->m_iUnk08 == 7) {
             pName = pProperty->m_pUnk10;
@@ -83,7 +83,7 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
         }
     }
 
-    a_pProperties->Unk7F069CC4(m_bTriggerOnce, "TriggerOnce");
+    a_pProperties->GetIntAsBool(m_bTriggerOnce, "TriggerOnce");
 }
 
 void APropTrigger::Tick(TFLOAT a_fDeltaTime)

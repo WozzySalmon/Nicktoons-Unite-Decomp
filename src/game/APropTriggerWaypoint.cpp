@@ -13,7 +13,7 @@ TDEFINE_CLASS(APropTriggerWaypoint, APropTrigger, 0x10000, 16);
 void APropTriggerWaypoint::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069ED8(m_szWaypoint, "Waypoint");
+    a_pProperties->GetString(m_szWaypoint, "Waypoint");
 }
 
 void APropTriggerWaypoint::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

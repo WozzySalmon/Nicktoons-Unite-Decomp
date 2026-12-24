@@ -65,7 +65,7 @@
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 
-void Unk7F05F410(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
+void DestroyInstance(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("DestroyInstance__12TUnk7F05EF50P14AModelInstance");
 
 // Finds the slot with a key (or TNULL).
 // The model an instance draws.
@@ -137,7 +137,7 @@ void TUnk80195870::ClearItems()
     for (it = pSingleton->m_oList328.Begin(), itEnd = pSingleton->m_oList328.End(); it != itEnd; it++) {
         TUnk80195870Entry *pEntry = pSingleton->FindEntry(it->m_iKey);
         if (--pEntry->m_sUsers == 0) {
-            Unk7F05F410(lbl_801958A0, pEntry->m_iKey);
+            DestroyInstance(lbl_801958A0, pEntry->m_iKey);
             pEntry->m_iKey = 0;
         }
         it->m_iKey = 0;
@@ -164,7 +164,7 @@ void TUnk80195870::RemoveMesh(TUnk7F059C10 *a_pNode)
         if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
             TUnk80195870Entry *pEntry = FindEntry((TINT)a_pNode->m_pUnk2C);
             if (--pEntry->m_sUsers == 0) {
-                TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pEntry->m_iKey);
+                TUnk801958A0::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pEntry->m_iKey);
                 pEntry->m_iKey = 0;
             }
             a_pNode->m_pUnk2C = TNULL;
@@ -233,7 +233,7 @@ TUnk80195870Entry *TUnk80195870::FindOrLoadModel(const TString8 &a_rName)
         }
     }
     TUnk80195870Entry *pEntry = &m_aEntries[iFree];
-    pEntry->m_iKey = (TINT)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rName);
+    pEntry->m_iKey = (TINT)TUnk801958A0::ms_pSingleton->CreateInstance(a_rName);
     return pEntry;
 }
 

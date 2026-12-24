@@ -35,13 +35,13 @@ APropPrism::~APropPrism()
         if (m_arefUnk110[i]) {
             AModelInstance *pModel = m_arefUnk110[i];
             m_arefUnk110[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
     if (m_refUnk13C) {
         AModelInstance *pModel = m_refUnk13C;
         m_refUnk13C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -56,7 +56,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     m_pUnk20->m_vUnk20 = oColour;
 
     TPString8 strType;
-    a_pProperties->Unk7F06A0D4(strType, "PrismType");
+    a_pProperties->GetValue(strType, "PrismType");
 
     TString8 strBase(strType.GetString8().m_pBuffer, 0);
     strBase = strBase.MakeLower() + "prism";
@@ -66,7 +66,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     TINT i;
     for (i = 0; i < 11; i++) {
         if (m_arefUnk110[i] == TNULL) {
-            m_arefUnk110[i] = lbl_801958A0->Unk7F05F25C(strBeamName);
+            m_arefUnk110[i] = lbl_801958A0->CreateInstance(strBeamName);
             m_arefUnk110[i]->SetVisible(0);
             m_arefUnk110[i]->SetBlendModeAlpha();
             m_arefUnk110[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -88,7 +88,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
         }
     }
     if (m_refUnk13C == TNULL) {
-        m_refUnk13C = lbl_801958A0->Unk7F05F25C(strOnName);
+        m_refUnk13C = lbl_801958A0->CreateInstance(strOnName);
         m_refUnk13C->SetVisible(1);
         m_refUnk13C->SetMatrix(TMatrix44::IDENTITY);
         m_refUnk13C->Unk7F05CEC8(0, 0);

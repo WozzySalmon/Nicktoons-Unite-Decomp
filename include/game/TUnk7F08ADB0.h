@@ -23,7 +23,7 @@ public:
     virtual void SetUnk18(TINT a_iUnk);
 
     // fn_7F08AFB0: creates the model.
-    void Unk7F08AFB0(TPString8 a_oName) __asm__("fn_7F08AFB0");
+    void CreateIconModel(TPString8 a_oName) __asm__("fn_7F08AFB0");
 
     TUnk7F1F6A24 m_oCurve;     // 0x30..0x5F
     TFLOAT m_fUnk60;           // 0x60

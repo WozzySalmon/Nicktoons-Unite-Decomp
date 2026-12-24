@@ -44,21 +44,21 @@ public:
     TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec);
     virtual ~TUnk7F129738(); // the deleting destructor (fn_7F12999C)
 
-    void Unk7F129A04();
-    void Unk7F129C84();
-    void Unk7F129E50();
-    void Unk7F129EBC(TFLOAT a_fDelta);
-    void Unk7F12A0D4();
-    void Unk7F12A244(const TVector4 &a_rVec);
-    void Unk7F12A440(TINT a_iUnk);
-    void Unk7F12A46C();
-    void Unk7F12AA50(TINT a_iFlag);
+    void CreateAnimations();
+    void Start();
+    void Stop();
+    void Update(TFLOAT a_fDelta);
+    void UpdateModel();
+    void SetDoodlePosition(const TVector4 &a_rVec);
+    void ShowModel(TINT a_iUnk);
+    void LureNearby();
+    void SetBig(TINT a_iFlag);
 
     static const TCHAR *UnkStripped() TSTRIPPED;
 
-    TVector4 Unk7F12A1E4() const;
-    TVector4 Unk7F12A84C() const;
-    ANTWorldEntity *Unk7F12A908(TUnk7F12AA80 *a_pList);
+    TVector4 GetDoodlePosition() const;
+    TVector4 GetLurePoint() const;
+    ANTWorldEntity *GetClosestTo(TUnk7F12AA80 *a_pList);
 
 };
 
@@ -103,8 +103,8 @@ public:
     };
 
     TUnk7F12AA80() : m_iCount(0) {}
-    void Unk7F12AA80(ANTWorldEntity *const *a_ppItem);
-    void Unk7F12AAA4();
+    void PushItem(ANTWorldEntity *const *a_ppItem);
+    void ClearItems();
     // The three functions after them return an iterator by value.
     Iterator Begin();                // fn_7F12AAE0
     Iterator End();                  // fn_7F12AAF4

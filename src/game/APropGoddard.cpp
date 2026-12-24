@@ -38,7 +38,7 @@ APropGoddard::APropGoddard()
     SetVisible(1);
 
     m_strUnk8 = "Goddard";
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
 }
 
 APropGoddard::~APropGoddard()

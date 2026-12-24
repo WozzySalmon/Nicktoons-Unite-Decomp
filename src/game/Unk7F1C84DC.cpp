@@ -16,7 +16,7 @@ void TUnk7F1C84DC::Unk01()
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0, -1, 1);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))Unk7F1C86E0, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))ResumeCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
     SetMenuMusic(1);
@@ -54,7 +54,7 @@ void TUnk7F1C84DC::Unk10()
 {
 }
 
-void TUnk7F1C84DC::Unk7F1C86E0(TUnk7F1C84DC **a_ppScreen)
+void TUnk7F1C84DC::ResumeCallback(TUnk7F1C84DC **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 0;
 }

@@ -786,7 +786,7 @@ void AAINetwork::AutoBuildLinks()
     pProbe->Unk10(pEntity);
     pProbe->m_pUnk0C = pEntity;
     pProbe->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
-    pEntity->m_oComponents.Unk7F074AB4(pProbe);
+    pEntity->m_oComponents.AddComponent(pProbe);
     pEntity->m_iUnk24 = 0x41;
 
     {
@@ -1135,10 +1135,10 @@ void AAINetwork::AutoPlaceNodes()
         avUnused[2].Set(0.0f, 0.0f, 0.0f, 1.0f);
 
         for (TINT i = 0; i < iNumMeshes; i++) {
-            TModelCollisionData *pMesh = pList->Unk7F067E30(i);
+            TModelCollisionData *pMesh = pList->GetCollisionData(i);
             TINT iNumTriangles = (TINT)pMesh->m_uiNumIndices / 3;
             TMatrix44 mTransform;
-            pList->Unk7F068230(pMesh->m_iBoneID, &mTransform);
+            pList->GetTransformForBone(pMesh->m_iBoneID, &mTransform);
 
             for (TINT j = 0; j < iNumTriangles; j++) {
                 TINT iGroup = pMesh->GetGroupForTriangleImp(j);

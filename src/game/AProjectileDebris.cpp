@@ -42,7 +42,7 @@ void AProjectileDebris::SetModel(const TString8 &a_rName, const TVector4 &a_rVec
         return;
     }
 
-    AModelInstance *pModel = lbl_801958A0->Unk7F05F25C(a_rName);
+    AModelInstance *pModel = lbl_801958A0->CreateInstance(a_rName);
     m_pUnk44 = pModel;
     m_pUnk44->m_vUnk20 = a_rVec;
     m_vUnk50 = a_rVec;
@@ -83,7 +83,7 @@ void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
         break;
     }
 
-    AModelInstance *pModel = lbl_801958A0->Unk7F05F25C(sName);
+    AModelInstance *pModel = lbl_801958A0->CreateInstance(sName);
     m_pUnk44 = pModel;
     m_pUnk44->m_vUnk20 = a_vScale;
     m_vUnk50 = a_vScale;
@@ -97,7 +97,7 @@ AProjectileDebris::~AProjectileDebris()
     if (m_pUnk44 != TNULL) {
         AModelInstance *pModel = m_pUnk44;
         m_pUnk44 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -181,7 +181,7 @@ void AProjectileDebris::Unk06()
     if (m_pUnk44 != TNULL) {
         AModelInstance *pModel = m_pUnk44;
         m_pUnk44 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_iUnk30 != 0)
         AProjectile::Unk06();

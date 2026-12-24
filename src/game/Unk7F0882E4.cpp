@@ -49,7 +49,7 @@ void TUnk7F0882E4::Reset()
     m_iUnk1C = 0;
 }
 
-TFLOAT TUnk7F0882E4::Unk7F0883A8()
+TFLOAT TUnk7F0882E4::GetDistanceScale()
 {
     TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_vTranslation;
     TFLOAT fDistance = TVector4::Distance(vCamera, m_vPos);

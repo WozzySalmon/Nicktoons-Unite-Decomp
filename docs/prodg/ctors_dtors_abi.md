@@ -209,7 +209,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   of a small file-scope object.
 
 <!-- archive: L639-L643 -->
-- **Struct returned by value:** `Unk7F067D3C` (a `TVector4` result) matches only
+- **Struct returned by value:** `GetHitNormal` (a `TVector4` result) matches only
   as `TVector4 f(void *)`: the result is built in the hidden r3 slot. Returning
   it through a pointer argument (`TVector4 *f(TVector4 *out, ...)`) reads it back
   through a register that the original doesn't have. A call `vNormal = f(x)` into
@@ -268,7 +268,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1055-L1056 -->
 - A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `Unk7F29F33C(table[i])` (`TPString8StaticArray<N>`).
 
-## Findings from the camera controller unit (Unk7F06FAC0)
+## Findings from the camera controller unit (Init)
 
 <!-- archive: L1085-L1085 -->
 - Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied). The same holds for a `T2SList` (inline `Begin`/`End`): `li r0,0; stw r0,0xc(r1); stw r0,0x8(r1)`, then the loop reads both iterators from the stack and tests the `TBOOL` that `operator!=` returns (`li r11,1; cmpw; bne; li r11,0; cmpwi r11,0`). That is `Iterator it; Iterator itEnd; for (it = l.Begin(), itEnd = l.End(); it != itEnd; it++)`. A following `while (l.Begin() != l.End()) delete PopFront();` whose test reads `Begin` through the list's address in a register (`addi r31,r28,0x328` ... `lwz r0,0(r31)`) is the list's inline `l.DeleteAll()` (TUnk80195870 `ClearItems`).
@@ -302,7 +302,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AGhost
 
 <!-- archive: L1144-L1144 -->
-- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
+- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Init, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 
 ## Findings from ASSeqController
 
@@ -450,7 +450,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   after them. Move the definitions to match the original's order
   (AGiantClam `Unk145`, `Unk7F08470C`).
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1815-L1819 -->
 - **Inline destructors defined in the class are emitted after everything

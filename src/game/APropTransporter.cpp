@@ -29,7 +29,7 @@ void APropTransporter::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
 
-    const TUnk7F0699C0 *pPoint = a_pProperties->Unk7F0699C0("DestinationPoint");
+    const TUnk7F0699C0 *pPoint = a_pProperties->FindParam("DestinationPoint");
     if (pPoint && pPoint->m_iUnk08 == 7) {
         const TFLOAT *pValues = (const TFLOAT *)pPoint->m_pUnk10;
         TVector4 vPoint;

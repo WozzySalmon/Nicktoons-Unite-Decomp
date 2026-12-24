@@ -41,7 +41,7 @@ void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
 
     TPString8 oModel;
-    if (a_pProperties->Unk7F069F8C(oModel, "Model")) {
+    if (a_pProperties->GetString(oModel, "Model")) {
         const TString8 *pName = oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pName->Length() > 0) {
             TUnk80195870::ms_pSingleton->RegisterMesh(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);

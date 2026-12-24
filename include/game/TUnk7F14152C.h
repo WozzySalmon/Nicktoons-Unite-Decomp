@@ -19,13 +19,13 @@ public:
     TUnk7F1415D0();
     ~TUnk7F1415D0();
 
-    void Unk7F141738(TINT a_iIndex);
-    void Unk7F141884(TMatrix44 &a_rMatrix);
-    void Unk7F1418F4(TVector4 &a_rOut);
-    void Unk7F141918(TVector4 &a_rVector);
-    void Unk7F14193C(TFLOAT a_fUnk);
-    void Unk7F141A18();
-    void Unk7F141A3C();
+    void CreateBeam(TINT a_iIndex);
+    void SetBeamMatrix(TMatrix44 &a_rMatrix);
+    void SetBeamPosition(TVector4 &a_rOut);
+    void GetBeamPosition(TVector4 &a_rVector);
+    void UpdateBeam(TFLOAT a_fUnk);
+    void UpdateBeamBillboard();
+    void HideBeam();
 
     TRef<AModelInstance> m_oModel; // 0x0: the counted model instance
     TUnk7F1F6C94 m_oState;         // 0x4..0x33

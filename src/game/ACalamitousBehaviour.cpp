@@ -134,7 +134,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
         oName.Format("generator_%.2d", iIndex);
         ANTWorldEntity *pGenerator = ANTWorldEntity::FindEntity(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-        ((APropShieldGenerator *)pGenerator)->Unk7F137470();
+        ((APropShieldGenerator *)pGenerator)->Overload();
     }
 
     if (CountUnusedCharacters() == 0) {

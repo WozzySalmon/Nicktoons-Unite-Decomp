@@ -32,30 +32,30 @@ TUnk7F089CDC::TUnk7F089CDC()
     m_fUnk44 = 0.0f;
     m_fUnk48 = 0.0f;
     m_iUnk4C = 0;
-    Unk7F089DC8();
+    CreateModels();
 }
 
 TUnk7F089CDC::~TUnk7F089CDC()
 {
     if (m_pUnk30)
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pUnk30);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk30);
     if (m_pUnk34)
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pUnk34);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk34);
     if (m_pUnk38)
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pUnk38);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk38);
 }
 
-void TUnk7F089CDC::Unk7F089DC8()
+void TUnk7F089CDC::CreateModels()
 {
-    m_pUnk30 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*s_strPropShrink.m_oString);
+    m_pUnk30 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk30->SetBlendModeAlpha();
     m_pUnk30->m_uiUnk14 |= 0x10;
     m_pUnk30->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk34 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*s_strPropShrink.m_oString);
+    m_pUnk34 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk34->SetBlendModeAlpha();
     m_pUnk34->m_uiUnk14 |= 0x10;
     m_pUnk34->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk38 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*s_strPropShrink.m_oString);
+    m_pUnk38 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk38->SetBlendModeAlpha();
     m_pUnk38->m_uiUnk14 |= 0x10;
     m_pUnk38->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
@@ -102,7 +102,7 @@ void TUnk7F089CDC::Unk7(TFLOAT a_fDeltaTime)
 
 // The sweep of a ray against the world (fn_7F069444), as game/Unk7F062D44.cpp
 // declares it.
-TBOOL Unk7F069444(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
+TBOOL CollideSweptSphere(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
                   TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
                   void *a_pFilter, TINT a_iType) __asm__("fn_7F069444");
 
@@ -146,7 +146,7 @@ void TUnk7F089CDC::Unk8()
         TFLOAT fRadius = m_pUnk30->m_pUnk04->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
         TFLOAT fHit = fDistance + pEntity->m_fUnk80;
         TFLOAT fUnk;
-        if (Unk7F069444(pEntity->m_pUnk20, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
+        if (CollideSweptSphere(pEntity->m_pUnk20, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
             vPos = vRayStart + vRayDirection * fHit;
             vPos.w = 1.0f;
         } else {
@@ -161,7 +161,7 @@ void TUnk7F089CDC::Unk8()
         m_pUnk34->SetVisible(0);
         m_pUnk38->SetVisible(0);
     } else {
-        TFLOAT fScale = Unk7F0883A8();
+        TFLOAT fScale = GetDistanceScale();
         m_pUnk30->SetPosition(vPos);
         m_pUnk30->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
         m_pUnk30->SetOpacity(m_fUnk10 * m_fUnk3C);

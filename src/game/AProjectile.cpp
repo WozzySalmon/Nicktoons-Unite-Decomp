@@ -138,6 +138,6 @@ void AProjectile::Unk06()
     if (m_iUnk30 == 0)
         return;
 
-    TUnk80195C20::ms_pSingleton->Unk7F16D650(this);
+    TUnk80195C20::ms_pSingleton->Finish(this);
     m_iUnk30 = 0;
 }

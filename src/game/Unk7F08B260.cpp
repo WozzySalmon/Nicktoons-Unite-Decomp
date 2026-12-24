@@ -48,9 +48,9 @@ void *TUnk7F08B260::Unk4()
 TINT TUnk7F08B260::Unk5()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    if (!pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(5), 5) || IsBusy((ABob *)Unk7F0892E4()))
+    if (!pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(5), 5) || IsBusy((ABob *)GetBob()))
         return 0;
-    return GetOwner() == Unk7F0892E4() ? 2 : 1;
+    return GetOwner() == GetBob() ? 2 : 1;
 }
 
 TINT TUnk7F08B260::Unk10(ANTWorldEntity &a_rTarget)

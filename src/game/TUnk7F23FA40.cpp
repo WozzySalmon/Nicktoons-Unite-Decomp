@@ -121,7 +121,7 @@ void LoadPackEntry(void *a_pThis)
         pCtx->m_pFile->Seek(oEntry.m_uiUnk44, TSEEK_CUR);
     }
     if (oEntry.m_uiType == 0 || oEntry.m_uiType == 2 || (oEntry.m_uiType == 1 && pCtx->m_iUnk8 == 1)) {
-        TBOOL bOk = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F710(pCtx->m_pFile, TString8(oEntry.m_szName));
+        TBOOL bOk = TUnk7F05EF50::ms_pUnk801958A0->LoadModel(pCtx->m_pFile, TString8(oEntry.m_szName));
         if (bOk == TFALSE) {
             TUnk7F23FA60Unk4 *pUnk4 = pCtx->m_pUnk4;
             if (pUnk4) {

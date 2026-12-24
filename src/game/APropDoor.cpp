@@ -196,10 +196,10 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     if (iGarageDoor == 0) {
         oDimensions = TVector4(3.5f, 2.0f, 3.0f, 1.0f);
     } else {
-        a_pProperties->Unk7F069EB8(oDimensions, "AABBDimensions");
+        a_pProperties->GetValue(oDimensions, "AABBDimensions");
     }
     SetHalfSize(oDimensions);
-    a_pProperties->Unk7F069CC4(m_bUnk188, "StayOpen");
+    a_pProperties->GetIntAsBool(m_bUnk188, "StayOpen");
     CreateAnimations();
 
     TModel *pModel;

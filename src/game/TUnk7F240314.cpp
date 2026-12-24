@@ -162,7 +162,7 @@ TUINT8 TUnk7F240314_C0::GetSpeakerMode()
 
 // fn_7F24091C
 // Keeps the larger of the stored value at 0x4 and a_iValue (as shorts);
-// values 0xE to 0x11 go through Unk7F06D3D4 first.
+// values 0xE to 0x11 go through GetLevelOrder first.
 void TUnk7F2402AC::ReachLevel(TINT a_iValue)
 {
     switch (a_iValue) {
@@ -170,7 +170,7 @@ void TUnk7F2402AC::ReachLevel(TINT a_iValue)
     case 0xF:
     case 0x10:
     case 0x11:
-        a_iValue = Unk7F06D3D4(a_iValue);
+        a_iValue = GetLevelOrder(a_iValue);
     }
     TINT16 iValue = a_iValue;
     m_aUnk00[2] = iValue < (TINT16)m_aUnk00[2] ? m_aUnk00[2] : iValue;

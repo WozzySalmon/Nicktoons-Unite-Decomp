@@ -32,13 +32,13 @@ void ATeleportBlocker::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntity::ProcessParams(a_pProperties);
 
     TVector4 oVec;
-    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    a_pProperties->GetVector(oVec, "AABBDimensions");
     SetHalfSize(oVec);
     UpdateRadius();
 
     m_pUnk20 = new ACollisionObject(this, 0);
-    a_pProperties->Unk7F069E98(m_iUnkD0, "PreventTeleportIntoArea");
-    a_pProperties->Unk7F069E98(m_iUnkD4, "PreventTeleportOutOfArea");
+    a_pProperties->GetFlag(m_iUnkD0, "PreventTeleportIntoArea");
+    a_pProperties->GetFlag(m_iUnkD4, "PreventTeleportOutOfArea");
 }
 
 // Stand-in, not code: the -1.0f follows this function's strings in the

@@ -15,18 +15,18 @@ public:
     ~AAIJumpTrajectory(); // fn_7F1ACD68
 
     // Advances the time and tells whether the flight is still going.
-    TBOOL Unk7F1ACF14(TFLOAT a_fDeltaTime);
-    void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue);
+    TBOOL Update(TFLOAT a_fDeltaTime);
+    void GetPosition(TVector4 &a_rOut, TFLOAT a_fValue);
     // Plans the flight (OpenToshi's AAIJumpTrajectory::Create).
-    void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
+    void Create(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
 
-    // Whether the time is past the end (Unk7F1ACF14's result negated, as
+    // Whether the time is past the end (Update's result negated, as
     // AProjectileCrockerToyBlast tests it after its ray cast).
     TBOOL IsFinished() const { return m_fUnk30 > m_fUnk34; }
     // OpenToshi's AAIJumpTrajectory::GetTime and GetTotalTime.
     TFLOAT GetTime() const { return m_fUnk30; }
     TFLOAT GetTotalTime() const { return m_fUnk34; }
-    // 0x38 scales the time step (Unk7F1ACF14: time += step * 0x38), as
+    // 0x38 scales the time step (Update: time += step * 0x38), as
     // OpenToshi's m_fTimeScale. AMiniFleabot sets it through the planner.
     void SetTimeScale(TFLOAT a_fTimeScale) { m_fUnk38 = a_fTimeScale; }
 

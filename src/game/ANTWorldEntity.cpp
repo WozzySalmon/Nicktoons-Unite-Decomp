@@ -158,23 +158,23 @@ void ANTWorldEntity::OnVisibilityChanged(TBOOL a_bOn)
 
 void ANTWorldEntity::ProcessParams(AEntityParams *a_pProperties)
 {
-    if (a_pProperties->Unk7F069F8C(m_strUnkB4, "Name")) {
+    if (a_pProperties->GetString(m_strUnkB4, "Name")) {
         if (m_strUnkB4.GetString8().Length() != 0)
             ms_oNameMap.Insert(m_strUnkB4, this);
     }
     TPString8 strActorID;
-    if (a_pProperties->Unk7F069F8C(strActorID, "ActorID") == TTRUE)
+    if (a_pProperties->GetString(strActorID, "ActorID") == TTRUE)
         m_strUnk8 = *(const TString8 *)strActorID;
     TBOOL bCameraFade;
-    if (a_pProperties->Unk7F069CC4(bCameraFade, "CameraFade")) {
+    if (a_pProperties->GetIntAsBool(bCameraFade, "CameraFade")) {
         if (bCameraFade)
             m_ucUnkB8 |= 2;
         else
             m_ucUnkB8 &= ~2;
     }
-    a_pProperties->Unk7F069AA8(m_iUnkC8, "Damage");
+    a_pProperties->GetInt(m_iUnkC8, "Damage");
     TPString8 strKnockback;
-    a_pProperties->Unk7F069F8C(strKnockback, "Knockback");
+    a_pProperties->GetString(strKnockback, "Knockback");
     m_iUnkC4 = GetKnockbackType(strKnockback.GetString());
 }
 

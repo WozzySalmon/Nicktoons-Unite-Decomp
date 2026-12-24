@@ -24,10 +24,10 @@ public:
     TUnk7F14746C();
     virtual ~TUnk7F14746C(); // fn_7F147488
 
-    void Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk);
-    void Unk7F147674();
-    void Unk7F1476B8(TINT a_iShow); // passes a_iShow to the model's fn_7F05C010
-    void Unk7F1476DC(TFLOAT a_fUnk);
+    void CreateGlow(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk);
+    void FollowBone();
+    void SetVisible(TINT a_iShow); // passes a_iShow to the model's fn_7F05C010
+    void UpdateGlow(TFLOAT a_fUnk);
 
 }; // 0x14
 

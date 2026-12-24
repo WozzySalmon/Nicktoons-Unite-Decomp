@@ -42,7 +42,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
     AModelInstance *pModel = m_pUnk2C8.Get();
     if (pModel) {
         m_pUnk2C8 = (AModelInstance *)TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     SetFireSound(0);
 }
@@ -99,36 +99,36 @@ void APropIgnitableBreakable::PreRenderUpdate()
 void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 oIgniteType;
-    a_pProperties->Unk7F069F8C(oIgniteType, "IgniteType");
+    a_pProperties->GetString(oIgniteType, "IgniteType");
     m_iUnk2AC = GetIgniteType(oIgniteType.GetString());
 
     const char *szState;
-    a_pProperties->Unk7F069ED8(szState, "IgniteState");
+    a_pProperties->GetString(szState, "IgniteState");
     m_iUnk2A8 = GetIgniteState(szState);
-    a_pProperties->Unk7F069C10(m_fUnk2A4, "IgniteTime");
-    a_pProperties->Unk7F069CC4(m_iUnk2E0, "TriggerOnce");
+    a_pProperties->GetFloat(m_fUnk2A4, "IgniteTime");
+    a_pProperties->GetIntAsBool(m_iUnk2E0, "TriggerOnce");
 
     // The fire type's default goes to the smoke type (0x2B4) in the
     // original too; the smoke type then overwrites it.
-    if (a_pProperties->Unk7F069F8C(m_strUnk2B0, "FireType") == 0)
+    if (a_pProperties->GetString(m_strUnk2B0, "FireType") == 0)
         m_strUnk2B4 = lbl_80196F90;
-    if (a_pProperties->Unk7F069F8C(m_strUnk2B4, "SmokeType") == 0)
+    if (a_pProperties->GetString(m_strUnk2B4, "SmokeType") == 0)
         m_strUnk2B4 = lbl_80197230;
-    if (a_pProperties->Unk7F069F8C(m_strUnk2B8, "SmokeOffType") == 0)
+    if (a_pProperties->GetString(m_strUnk2B8, "SmokeOffType") == 0)
         m_strUnk2B8 = m_strUnk2B4;
-    if (a_pProperties->Unk7F069C10(m_fUnk2BC, "SmokeOffset") == 0)
+    if (a_pProperties->GetFloat(m_fUnk2BC, "SmokeOffset") == 0)
         m_fUnk2BC = 0.3f;
 
     TFLOAT fGlowSize;
     TFLOAT fGlowOffset;
-    if (a_pProperties->Unk7F069C10(fGlowSize, "GlowSize") == 0)
+    if (a_pProperties->GetFloat(fGlowSize, "GlowSize") == 0)
         fGlowSize = 0.5f;
-    if (a_pProperties->Unk7F069C10(fGlowOffset, "GlowOffset") == 0)
+    if (a_pProperties->GetFloat(fGlowOffset, "GlowOffset") == 0)
         fGlowOffset = 0.5f;
 
     TPString8 oModelName;
-    if (a_pProperties->Unk7F069F8C(oModelName, "GlowModel") == 1 && ((const TString8 *)oModelName)->Length() > 0) {
-        m_pUnk2C8 = lbl_801958A0->Unk7F05F25C(*(const TString8 *)oModelName);
+    if (a_pProperties->GetString(oModelName, "GlowModel") == 1 && ((const TString8 *)oModelName)->Length() > 0) {
+        m_pUnk2C8 = lbl_801958A0->CreateInstance(*(const TString8 *)oModelName);
         m_pUnk2C8->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk2C8->SetVisible(0);
         m_pUnk2C8->SetBlendModeAlpha();
@@ -137,8 +137,8 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk2C8->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
     }
     APropBreakable::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069F8C(m_strUnk2D0, "AnimationOnIgnite");
-    a_pProperties->Unk7F069F8C(m_strUnk2D4, "AnimationOnPutOut");
+    a_pProperties->GetString(m_strUnk2D0, "AnimationOnIgnite");
+    a_pProperties->GetString(m_strUnk2D4, "AnimationOnPutOut");
 
     TRef<AModelInstance> oRef(((TUnk7F021524 *)m_pAnimD0)->m_oRef3C);
     m_iUnk2CC = oRef->FindBone(TString8("flame", 0));

@@ -41,7 +41,7 @@ AActorBoxGhost::AActorBoxGhost()
     SetVisible(1);
 
     m_strUnk8 = "boxGhost";
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_pUnk178 = CreateNamedAnimation(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
 }

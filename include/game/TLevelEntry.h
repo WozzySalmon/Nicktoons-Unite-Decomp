@@ -33,15 +33,15 @@ struct TLevelEntry {
 // ANickToonsWorldState's). Their names are their addresses.
 
 // The table entry of a level (the table is the 18 entries at 0x80051A48).
-const TLevelEntry *Unk7F06D3C0(TINT a_iLevel);
+const TLevelEntry *GetLevelEntry(TINT a_iLevel);
 // Maps a level id to its place in the level order (14, 0, 1, 2, 3, 15, 4,
 // ... become 0, 1, 2, ...); other ids are returned unchanged.
-TINT Unk7F06D3D4(TINT a_iLevel);
+TINT GetLevelOrder(TINT a_iLevel);
 // The number of levels in the 0x1FFF mask of the first 18.
-TINT Unk7F06D4DC();
+TINT GetNumLevels();
 // The number of levels in the 0x1FFF mask among the first a_iCount.
-TINT Unk7F06D50C(TINT a_iCount);
+TINT CountLevelsBefore(TINT a_iCount);
 // The name of a level (an empty string for ids without one).
-TWCHAR *Unk7F06D544(TINT a_iLevel);
+TWCHAR *GetLevelName(TINT a_iLevel);
 
 #endif

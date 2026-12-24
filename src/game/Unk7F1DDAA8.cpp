@@ -59,14 +59,14 @@ TUnk7F1DDAA8Aim::TUnk7F1DDAA8Aim()
     m_fUnk70 = -1.0f;
 }
 
-void TUnk7F1DDAA8Aim::Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+void TUnk7F1DDAA8Aim::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                                   TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
     m_fUnk78 = a_f3;
     for (TINT i = 0; i < 3; i++) {
-        m_aoModels[i][0] = lbl_801958A0->Unk7F05F25C(a_rName1);
-        m_aoModels[i][1] = lbl_801958A0->Unk7F05F25C(a_rName2);
+        m_aoModels[i][0] = lbl_801958A0->CreateInstance(a_rName1);
+        m_aoModels[i][1] = lbl_801958A0->CreateInstance(a_rName2);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
@@ -84,13 +84,13 @@ TUnk7F1DDAA8Aim::~TUnk7F1DDAA8Aim()
             AModelInstance *pModel = m_aoModels[i][j];
             if (pModel != TNULL) {
                 m_aoModels[i][j] = TNULL;
-                lbl_801958A0->Unk7F05F410(pModel);
+                lbl_801958A0->DestroyInstance(pModel);
             }
         }
     }
 }
 
-void TUnk7F1DDAA8Aim::Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
+void TUnk7F1DDAA8Aim::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
 {
     m_pTarget = a_pTarget;
     m_fUnk70 = 0.25f;
@@ -123,7 +123,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTar
     }
 }
 
-void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
+void TUnk7F1DDAA8Aim::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 0)
         return;
@@ -141,7 +141,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
             TFLOAT fLength = vDirection.Magnitude();
             vDirection.Multiply(1.0f / fLength);
             TVector4 vPosition;
-            if (m_pTarget->m_pUnk20->Unk7F068684(a_rPos, vDirection, fLength, 2) == 1) {
+            if (m_pTarget->m_pUnk20->CollideRay(a_rPos, vDirection, fLength, 2) == 1) {
                 vPosition = a_rPos + vDirection * fLength;
             } else {
                 vPosition = vTarget;
@@ -169,7 +169,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
         break;
     }
 
-    Unk7F1DE668(a_rPos, a_fDeltaTime);
+    StretchModels(a_rPos, a_fDeltaTime);
     switch (m_iUnk6C) {
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk70 * 4.0f;
@@ -197,7 +197,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DDAA8Weights[2] = {0.5f, 1.0f};
 
-void TUnk7F1DDAA8Aim::Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
+void TUnk7F1DDAA8Aim::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 {
     TVector4 vTarget = m_pTarget->m_vTranslation;
     TFLOAT fHeight = a_rPos.y;
@@ -227,7 +227,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1DDAA8Aim::Unk7F1DE964()
+void TUnk7F1DDAA8Aim::UpdateBillboards()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         for (TINT j = 0; j < 2; j++)

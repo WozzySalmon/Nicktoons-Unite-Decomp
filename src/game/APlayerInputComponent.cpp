@@ -95,7 +95,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         if (iState == 0x10)
             fScale = 10.0f;
         if (iState != 0xB && iState != 0x81) {
-            ((AMotorComponent *)m_pUnk18)->Unk7F0BB14C(m_vUnk1C * fScale, a_fDeltaTime);
+            ((AMotorComponent *)m_pUnk18)->SetStick(m_vUnk1C * fScale, a_fDeltaTime);
         }
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
@@ -250,7 +250,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     case 0x19: {
         TUnk80195960 *pCamera = TUnk80195960::ms_pSingleton;
         TVector2 oStick = GetStickAxes(a_pEvent, TInputDeviceController::STICK_RIGHT);
-        pCamera->Unk7F071614(oStick);
+        pCamera->SetPan(oStick);
         break;
     }
 

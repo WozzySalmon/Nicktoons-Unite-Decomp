@@ -36,11 +36,11 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
     , m_fUnk230(a_fUnk8)
     , m_iUnk234(1)
 {
-    m_aUnk180[0] = lbl_801958A0->Unk7F05F25C(a_rName2);
+    m_aUnk180[0] = lbl_801958A0->CreateInstance(a_rName2);
     if (a_rName3.Length() == 0)
         m_aUnk180[1] = TNULL;
     else
-        m_aUnk180[1] = lbl_801958A0->Unk7F05F25C(a_rName3);
+        m_aUnk180[1] = lbl_801958A0->CreateInstance(a_rName3);
 
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk180[i])) {
@@ -63,7 +63,7 @@ APickupSphere::~APickupSphere()
         if (m_aUnk180[i]) {
             AModelInstance *pModel = m_aUnk180[i].Get();
             m_aUnk180[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }

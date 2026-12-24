@@ -20,10 +20,10 @@ AWeaponShrinkGun::AWeaponShrinkGun()
     for (TINT i = 0; i < 5; i++) {
         TString8 oRay("fx_shrinkray", 0);
         TString8 oAdd("fx_shrinkrayadd", 0);
-        m_aUnk10[i].Unk7F1DDB58(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
+        m_aUnk10[i].Create(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
     }
 
-    m_pUnk04 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_shrinker", 0));
+    m_pUnk04 = lbl_801958A0->CreateInstance(TString8("jimmy_shrinker", 0));
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
     m_iUnk2E0 = m_pUnk04->GetBone(TString8("nozzle", 0));
@@ -35,7 +35,7 @@ AWeaponShrinkGun::~AWeaponShrinkGun()
 {
     AModelInstance *pModel = m_pUnk04.Get();
     m_pUnk04 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->DestroyInstance(pModel);
 }
 
 void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
@@ -44,7 +44,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
     m_pUnk04->GetBoneMatrix(m_iUnk2E0, oMatrix);
     TVector4 oPos(oMatrix.GetTranslation());
     TBOOL bWasAiming = m_aUnk10[0].IsAiming();
-    m_aUnk10[0].Unk7F1DE254(oPos, a_fDeltaTime);
+    m_aUnk10[0].Update(oPos, a_fDeltaTime);
 
     // Beam i + 1 runs from target i to target i + 1 once there is one.
     ANTWorldEntity **ppTargets = m_aUnk2E8;
@@ -60,7 +60,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
         else {
             oFrom = oPos;
         }
-        pEffect->Unk7F1DE254(oFrom, a_fDeltaTime);
+        pEffect->Update(oFrom, a_fDeltaTime);
         pEffect++;
         ppTarget++;
     }
@@ -97,7 +97,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
                     oBestPos.y -= pBest->GetHalfSize()->y;
                     TVector4 oDiff = oBestPos - oBase;
                     if (oDiff.Magnitude() > 0.0f) {
-                        m_aUnk10[m_iUnk2E4].Unk7F1DDF50(oBase, pBest);
+                        m_aUnk10[m_iUnk2E4].Fire(oBase, pBest);
                         pBest->HandleMessage(pEntity ? &static_cast<TObject &>(*pEntity) : TNULL, 5, &oPos);
                         ppTargets[m_iUnk2E4] = pBest;
                         return;
@@ -123,7 +123,7 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         ANTWorldEntity *pTarget = pEntity->m_pUnk16C;
         if (!pTarget->GetClass()->IsA(pTargetClass) || !pTarget->IsResizing()) {
             TVector4 *pPos = &oPos;
-            pEffect->Unk7F1DDF50(*pPos, pTarget);
+            pEffect->Fire(*pPos, pTarget);
             m_iUnk2E4 = iActive;
             m_aUnk2E8[0] = pTarget;
             pTarget->HandleMessage(pEntity ? &rObject : TNULL, 5, pPos);
@@ -142,7 +142,7 @@ void AWeaponShrinkGun::GetMaxTargets()
     if (bValue)
         iValue = 4;
     TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)TUnk8019599C::ms_pSingleton->m_pUnk08;
-    TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
+    TUnk80195D50::ms_pSingleton->StartShockwave(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
                 0, pArg08->m_fUnk90, 16.0f, -90.0f, 0.35f);
     GetShotCost(TTRUE, TTRUE);
 }
@@ -168,7 +168,7 @@ void AWeaponShrinkGun::StopRays()
 {
     for (TINT i = 0; i < 5; i++) {
         if (m_aUnk10[i].IsAiming())
-            m_aUnk10[i].Unk7F1DE964();
+            m_aUnk10[i].UpdateBillboards();
     }
 }
 

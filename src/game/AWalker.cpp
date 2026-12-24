@@ -65,7 +65,7 @@ extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 
 static void Unk7F5A44(void *a_pArg);
 
-TBOOL Unk7F0776EC(TINT a_iState) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iState) __asm__("fn_7F0776EC");
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 
@@ -128,7 +128,7 @@ AWalker::AWalker()
     }
     FindPoints();
     m_iStateAC8 = 0;
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.5f);
+    TUnk80195D40::ms_pSingleton->AddShadow(pChar, 1.5f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->Unk7F05D870();
@@ -174,7 +174,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         }
         mFirst.GetTranslation(vFirst);
         mSecond.GetTranslation(vSecond);
-        m_oUnk6F0.Unk7F1DBDFC((vFirst + vSecond) * 0.5f, a_fDeltaTime);
+        m_oUnk6F0.Update((vFirst + vSecond) * 0.5f, a_fDeltaTime);
     }
 
     if (m_iUnkA50 == 1) {
@@ -345,7 +345,7 @@ AWalkerBehaviour *AWalker::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&pChar->m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -357,7 +357,7 @@ void AWalker::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&pChar->m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
@@ -371,7 +371,7 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if (m_iUnkA54 == 1 || m_iUnkA6C >= g_pUnk80195B1C->m_pUnkC->m_iUnk00)
             return;
     default:
-        if (Unk7F0776EC(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
+        if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
             if (GetState() != 0x56 && m_oShield890.IsActive())
                 m_oShield890.LowerShield();
             m_oUnkAD0.Unk7F1E3988();
@@ -418,7 +418,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         mSecond.GetTranslation(vSecond);
         vFirst.y += 0.5f;
         vSecond.y += 0.5f;
-        m_oUnk6F0.Unk7F1DBA54((vFirst + vSecond) * 0.5f, this);
+        m_oUnk6F0.Fire((vFirst + vSecond) * 0.5f, this);
     } else if (pFrame->m_strName == lbl_80196D60) {
         // A shockwave from the foot, in the first free one.
         TVector4 vFoot;
@@ -438,7 +438,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         m_oUnkAD0.Unk7F1E3988();
     } else if (pFrame->m_strName == lbl_80196BE0) {
         if (GetState() == 0x5A) {
-            TUnk80195D48::ms_pSingleton->Unk7F1D9818(static_cast<ANTCharEntity *>(this));
+            TUnk80195D48::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
         } else if (GetState() == 0x55) {
             m_iUnkA6C = 0;
             m_iUnkA54 = 1;
@@ -523,7 +523,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         m_fUnkA78 = 1.0f;
         TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_aPointsAA8[m_iUnkA74]->m_vTranslation);
         vDirection = m_vUnkA80 * 1.965f * fDistance;
-        m_oComponents.m_pMotor->Unk7F0BB154(vDirection, 0.5f, -15.0f);
+        m_oComponents.m_pMotor->Push(vDirection, 0.5f, -15.0f);
         ANTCharEntity *pChar = this;
         pChar->m_iUnk24 = 0x40;
         pChar->m_pUnk20->m_iUnk38 = 0x40;
@@ -700,7 +700,7 @@ void AWalker::SummonMinions()
             pGhost = TNULL;
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
+        TUnk80195AE0::ms_pSingleton->SpawnEnemy(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
             ->m_oComponents.m_pUnk14->Unk7F1B8318();
     }
 }
@@ -733,7 +733,7 @@ void AWalker::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     if (pStates->m_iUnk7C == 0)
         iUnk = 0;
     if (iUnk != 0)
-        pStates->Unk7F1DC84C();
+        pStates->UpdateBillboards();
 }
 
 void AWalker::UpdateAttachments()

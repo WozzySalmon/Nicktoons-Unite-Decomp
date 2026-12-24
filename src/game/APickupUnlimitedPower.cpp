@@ -110,7 +110,7 @@ APickupUnlimitedPower::APickupUnlimitedPower()
         TString8 strName;
         strName.Format("dummyp0%d", i + 1);
         m_aiBones[i] = m_pUnk240->GetModelRef()->GetBone(strName.m_pBuffer);
-        m_aHelpers[i].Unk7F1496F0(TString8("powerupsmallrays"), TString8("powerupsmallrays"),
+        m_aHelpers[i].Create(TString8("powerupsmallrays"), TString8("powerupsmallrays"),
                                   g_fTwoPi * 0.1f, g_fTwoPi * -0.12f);
     }
     m_uiUnk15C = 8;
@@ -124,7 +124,7 @@ void APickupUnlimitedPower::Tick(TFLOAT a_fDeltaTime)
             TMatrix44 oMatrix;
             m_pUnk240->GetModelRef()->GetBoneMatrix(m_aiBones[i], oMatrix);
             TMatrix44 oMatrixCopy = oMatrix;
-            m_aHelpers[i].Unk7F149954(oMatrixCopy, a_fDeltaTime);
+            m_aHelpers[i].Update(oMatrixCopy, a_fDeltaTime);
         }
         if (m_apEffects[0] != TNULL)
             m_apEffects[0]->m_vPosition = m_vTranslation;
@@ -145,7 +145,7 @@ void APickupUnlimitedPower::SetPosition(const TVector4 &a_rcPosition)
         TMatrix44 oMatrix;
         m_pUnk240->GetModelRef()->GetBoneMatrix(m_aiBones[i], oMatrix);
         TMatrix44 oMatrixCopy = oMatrix;
-        m_aHelpers[i].Unk7F149A38(oMatrixCopy);
+        m_aHelpers[i].PlaceModels(oMatrixCopy);
     }
     if (m_apEffects[0] != TNULL)
         m_apEffects[0]->m_vPosition = m_vTranslation;
@@ -158,7 +158,7 @@ void APickupUnlimitedPower::PreRenderUpdate()
     APickupMega::PreRenderUpdate();
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 3; i++)
-            m_aHelpers[i].Unk7F149A98();
+            m_aHelpers[i].UpdateBillboards();
     }
 }
 
@@ -191,7 +191,7 @@ void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
         bActive = TTRUE;
     if (bActive) {
         for (TINT i = 0; i < 3; i++)
-            m_aHelpers[i].Unk7F1498F4(a_iUnk ^ 1);
+            m_aHelpers[i].SetVisible(a_iUnk ^ 1);
         if (a_iUnk != 0) {
             if (m_ucUnkB8 & 0x10) {
                 for (TINT i = 0; i < 2; i++) {
@@ -217,7 +217,7 @@ void APickupUnlimitedPower::Activate()
 {
     APickupMega::Activate();
     for (TINT i = 0; i < 3; i++)
-        m_aHelpers[i].Unk7F1498F4(1);
+        m_aHelpers[i].SetVisible(1);
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 2; i++) {
             TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
@@ -231,7 +231,7 @@ void APickupUnlimitedPower::Deactivate()
 {
     APickupMega::Deactivate();
     for (TINT i = 0; i < 3; i++)
-        m_aHelpers[i].Unk7F1498F4(0);
+        m_aHelpers[i].SetVisible(0);
     if (m_iUnk158 == 0) {
         for (TINT i = 0; i < 2; i++) {
             AParticleSystemGeneric *pEffect = m_apEffects[i];

@@ -32,7 +32,7 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
         if (m_pUnk48) {
             AModelInstance *pModel = m_pUnk48.Get();
             m_pUnk48 = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
+            lbl_801958A0->DestroyInstance(pModel);
         }
     }
 }
@@ -146,7 +146,7 @@ void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("fx_bubblebombwave", 0);
-        pModel = pManager->Unk7F05F25C(oName);
+        pModel = pManager->CreateInstance(oName);
         m_pUnk48 = pModel;
     }
     m_pUnk48->SetMatrix(TMatrix44::IDENTITY);
@@ -171,7 +171,7 @@ void AProjectileWaterCannon::Unk06()
     if (m_pUnk48) {
         AModelInstance *pModel = m_pUnk48.Get();
         m_pUnk48 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     AProjectile::Unk06();
     m_iUnk54 = 0;

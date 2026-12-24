@@ -67,7 +67,7 @@ TUnk80195C50::~TUnk80195C50()
     m_iUnk48 = 1;
 }
 
-void TUnk80195C50::Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
+void TUnk80195C50::AddArea(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
                                TINT a_iUnk4)
 {
     m_oAreas.Push()->Init((const TVector3 *)&a_rUnk1, (const TVector3 *)&a_rUnk2, a_pUnk3, a_iUnk4);
@@ -75,17 +75,17 @@ void TUnk80195C50::Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
 
 // Lets go of every piece that is in (the terrain piece, its model and its
 // material library stay with the list).
-void TUnk80195C50::Unk7F1ABD64()
+void TUnk80195C50::UnloadPieces()
 {
     T2SList<TUnk7F1ABBCCLoaded>::Iterator it(m_oLoaded.Begin());
     T2SList<TUnk7F1ABBCCLoaded>::Iterator end(m_oLoaded.End());
     for (; it != end; it++) {
         ATerrainInterface::ms_pSingleton->RemoveSection(it->m_pSection);
-        TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(it->m_oName);
+        TUnk7F05EF50::ms_pSingleton->UnloadModel(it->m_oName);
     }
 }
 
-void TUnk80195C50::Unk7F1ABDD8()
+void TUnk80195C50::UnloadPieceLibraries()
 {
     T2SList<TUnk7F1ABBCCLoaded>::Iterator it(m_oLoaded.Begin());
     T2SList<TUnk7F1ABBCCLoaded>::Iterator end(m_oLoaded.End());
@@ -94,7 +94,7 @@ void TUnk80195C50::Unk7F1ABDD8()
 }
 
 // Fills the two pools.
-void Unk7F1ABE3C()
+void CreateStreamPools()
 {
     for (TINT i = 0; i < 16; i++)
         s_oFreeLoaded.PushBack(new TUnk7F1ABBCCLoaded);
@@ -102,7 +102,7 @@ void Unk7F1ABE3C()
         s_oFreeLoading.PushBack(new TUnk7F1ABBCCLoading);
 }
 
-void Unk7F1ABF0C()
+void DestroyStreamPools()
 {
     T2GenericSList::Node *pLoadedEnd = s_oFreeLoaded.T2GenericSList::End();
     while (s_oFreeLoaded.T2GenericSList::Begin() != pLoadedEnd)
@@ -112,7 +112,7 @@ void Unk7F1ABF0C()
 
 // TTRUE while pieces are still loading; a piece whose model is in moves to
 // the list of pieces that are in.
-TBOOL TUnk80195C50::Unk7F1ABFCC()
+TBOOL TUnk80195C50::UpdateLoading()
 {
     T2SList<TUnk7F1ABBCCLoading>::Iterator oNext(m_oLoading.Begin());
     T2SList<TUnk7F1ABBCCLoading>::Iterator oCur(TNULL);
@@ -134,7 +134,7 @@ TBOOL TUnk80195C50::Unk7F1ABFCC()
     return !m_oLoading.IsEmpty();
 }
 
-void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
+void TUnk80195C50::Update(void *a_pUnk)
 {
     TINT i;
     if (m_iUnk48 == 0) {
@@ -144,13 +144,13 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
     if (m_oAreas.Size() == 0)
         return;
     Unk7F1AC5B8();
-    if (Unk7F1ABFCC())
+    if (UpdateLoading())
         return;
     if (m_iUnk48 == 2)
         m_iUnk48 = 1;
     if (m_iUnk50 != 0)
         return;
-    Unk7F1AC4F8(&m_oVisible, a_pUnk);
+    FindVisibleAreas(&m_oVisible, a_pUnk);
     if (m_oVisible.Size() == 0)
         return;
     for (i = 0; i < m_oVisible.Size(); i++) {
@@ -181,7 +181,7 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
                 TUnk7F1ABBCCLoaded *pLoaded = oCur;
                 Unk7F2BA138(TRenderInterface::ms_pSingleton);
                 ATerrainInterface::ms_pSingleton->RemoveSection(pLoaded->m_pSection);
-                TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(pLoaded->m_oName);
+                TUnk7F05EF50::ms_pSingleton->UnloadModel(pLoaded->m_oName);
                 TUnk7F05A498::ms_pSingleton->UnloadLibrary(pLoaded->m_iMatLib);
                 m_oLoaded.Erase(oCur);
                 s_oFreeLoaded.PushBack(oCur);
@@ -216,7 +216,7 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
             TString8 oTrb(lbl_80195918->m_oParams.m_szUnk04, TNULL);
             oTrb += pNames->At(j)->m_pBuffer;
             oTrb += ".trb";
-            pNode->m_pEntry = TUnk7F05EF50::ms_pSingleton->Unk7F05FAA0(oTrb, TString8(pNames->At(j)->m_pBuffer, TNULL),
+            pNode->m_pEntry = TUnk7F05EF50::ms_pSingleton->LoadModelAsync(oTrb, TString8(pNames->At(j)->m_pBuffer, TNULL),
                                                                         MallocDefault, FreeDefault);
             pNode->m_oName = pNames->At(j)->m_pBuffer;
             m_oLoading.PushBack(pNode);
@@ -225,14 +225,14 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
 }
 
 // Lists the areas the point is in.
-void TUnk80195C50::Unk7F1AC4F8(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk)
+void TUnk80195C50::FindVisibleAreas(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk)
 {
     a_pVisible->Clear();
     const TSphere &rSrc = *(const TSphere *)((const TUINT8 *)a_pUnk + 0x40);
     TSphere oSphere = rSrc;
     oSphere.m_fRadius = 0.1f;
     for (TINT i = 0; i < m_oAreas.Size(); i++) {
-        if (m_oAreas.At(i)->Unk7F1ACB20(&oSphere.m_Origin)) {
+        if (m_oAreas.At(i)->TouchesPoint(&oSphere.m_Origin)) {
             TUnk7F1ACA78 *pArea = m_oAreas.At(i);
             a_pVisible->Push(pArea);
         }
@@ -244,7 +244,7 @@ void TUnk80195C50::Unk7F1AC5B8()
 }
 
 // Brings a piece in at once.
-void TUnk80195C50::Unk7F1AC5BC(const TCHAR *a_szName)
+void TUnk80195C50::LoadPieceNow(const TCHAR *a_szName)
 {
     TString8 oTrb(lbl_80195918->m_oParams.m_szUnk04, TNULL);
     oTrb += a_szName;
@@ -255,7 +255,7 @@ void TUnk80195C50::Unk7F1AC5BC(const TCHAR *a_szName)
     oTtl += a_szName;
     oTtl += ".ttl";
     pNode->m_iMatLib = TUnk7F05A498::ms_pSingleton->LoadLibrary(oTtl);
-    TUnk7F05EF50::ms_pSingleton->Unk7F05F858(oTrb, TString8(a_szName, TNULL));
+    TUnk7F05EF50::ms_pSingleton->LoadModel(oTrb, TString8(a_szName, TNULL));
     pNode->m_pSection = ATerrainInterface::ms_pSingleton->AddModel(a_szName);
     pNode->m_oName = a_szName;
 }

@@ -113,21 +113,21 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TPString8 oStr;
-    a_pProperties->Unk7F069F8C(oStr, "StamperType");
+    a_pProperties->GetString(oStr, "StamperType");
     m_iUnk174 = GetStamperType(oStr.GetString());
 
-    a_pProperties->Unk7F069C10(m_fUnk178, "StampDelay");
+    a_pProperties->GetFloat(m_fUnk178, "StampDelay");
 
     TINT iSound = -1;
-    a_pProperties->Unk7F069AA8(iSound, "StampSound");
+    a_pProperties->GetInt(iSound, "StampSound");
     m_iUnk228 = iSound;
 
-    a_pProperties->Unk7F069C10(m_fUnk22C, "StampSoundDelay");
+    a_pProperties->GetFloat(m_fUnk22C, "StampSoundDelay");
 
     CreateAnimations();
 
     TVector4 vAABB;
-    a_pProperties->Unk7F069EB8(vAABB, "AABBDimensions");
+    a_pProperties->GetValue(vAABB, "AABBDimensions");
     SetHalfSize(vAABB);
 
     {
@@ -135,9 +135,9 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
         m_iUnk200 = oRef->GetBone(TString8("stamper_bone", TNULL));
     }
 
-    a_pProperties->Unk7F069EB8(m_vUnk210, "RespawnPoint");
-    a_pProperties->Unk7F069E78(m_fUnk220, "RespawnDelay");
-    a_pProperties->Unk7F069C10(m_fUnk224, "StampAnimSpeed");
+    a_pProperties->GetValue(m_vUnk210, "RespawnPoint");
+    a_pProperties->GetValue(m_fUnk220, "RespawnDelay");
+    a_pProperties->GetFloat(m_fUnk224, "StampAnimSpeed");
 }
 
 void APropStamper::CreateAnimations()
@@ -240,7 +240,7 @@ void APropStamper::UpdateStampBox()
     oWorld.GetTranslation(vPosition);
     m_pUnk20->SetUnk10(vPosition);
 
-    m_oUnk1D0.Unk7F062AB0();
+    m_oUnk1D0.ReturnOwners();
 
     TVector4 vCentre;
     TVector4 vExtents;

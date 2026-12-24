@@ -22,7 +22,7 @@ AProjectileGhostWail::AProjectileGhostWail()
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("fx_ghostwail", 0);
-        m_pUnk40 = pManager->Unk7F05F25C(oName);
+        m_pUnk40 = pManager->CreateInstance(oName);
     }
     m_pUnk40->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk40->SetVisible(0);
@@ -35,7 +35,7 @@ AProjectileGhostWail::~AProjectileGhostWail()
     if (m_pUnk40) {
         AModelInstance *pModel = m_pUnk40.Get();
         m_pUnk40 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 

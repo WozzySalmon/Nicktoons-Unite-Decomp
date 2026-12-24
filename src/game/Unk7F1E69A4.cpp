@@ -35,7 +35,7 @@ void TUnk7F1E6BEC::Unk7F1E6A38(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUn
     if (m_pEffectAC) {
         AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->EmitOne();
         if (pParticle)
-            m_oUnk00.Unk7F1E0024(m_pOwnerA0, pParticle, m_iUnkA4, a_rPos, a_iUnk, a_fUnk, 16.0f, -90.0f, 0.35f);
+            m_oUnk00.Start(m_pOwnerA0, pParticle, m_iUnkA4, a_rPos, a_iUnk, a_fUnk, 16.0f, -90.0f, 0.35f);
     }
 }
 
@@ -47,13 +47,13 @@ void TUnk7F1E6BEC::Unk7F1E6AEC(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUn
     if (m_pEffectAC) {
         AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->EmitOne();
         if (pParticle)
-            m_oUnk00.Unk7F1E0024(m_pOwnerA0, pParticle, m_iUnkA4, a_rVec, a_iUnk2, a_fUnk, 16.0f, -90.0f, 0.35f);
+            m_oUnk00.Start(m_pOwnerA0, pParticle, m_iUnkA4, a_rVec, a_iUnk2, a_fUnk, 16.0f, -90.0f, 0.35f);
     }
 }
 
 void TUnk7F1E6BEC::Unk7F1E6BA4(TFLOAT a_fDeltaTime)
 {
-    TBOOL bActive = m_oUnk00.Unk7F1E03A8(a_fDeltaTime);
+    TBOOL bActive = m_oUnk00.Update(a_fDeltaTime);
     if (!bActive && m_pEffectAC) {
         m_pEffectAC->Kill();
         m_pEffectAC = (AParticleSystemGeneric *)bActive;

@@ -28,7 +28,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
   one `TINT i` shared by all loops, gives the original's register numbers for
   the index and the byte-offset induction variable (`r28`/`r29`).
-  The reverse happens too: `TUnk80195960::Unk7F071978` (fn_7F071978) matched
+  The reverse happens too: `TUnk80195960::FindCameras` (fn_7F071978) matched
   only with `TINT n;` declared at the top of the block, next to `TINT j;`, and
   used by two `for (n = 0; ...)` loops. With `for (TINT n = 0; ...)` the
   copy of `n + 1` and the area pointer computed in the loop body swapped
@@ -128,7 +128,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L598-L604 -->
 - **`switch` shape follows the case set and the source order:** the compare
   tree is balanced over the case values, so a trailing `case 4:` that only
-  falls into `default` changes the tree (`Unk7F1D2688`: values 0..3 plus 4
+  falls into `default` changes the tree (`GetCharacterTitle`: values 0..3 plus 4
   compile to `cmpwi 2; beq; bgt; cmpwi 0; cmpwi 1`, not a tree rooted at 1).
   The case bodies are emitted in source order, so reorder them to match the
   original's address order (`TUnk7F1D08E0::Tick`: 0, 2, 5, 3, 1, then `case 4:
@@ -319,7 +319,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   change found so far adds that much there. A natural source that does:
   small inline accessors (`GetValue()`, `SetValue(f)`, `GetEntity()`) used
   instead of the fields. They give the same instructions, but six calls
-  took `TUnk80195960::Unk7F072400`'s fade loop from about 79 to over 100
+  took `TUnk80195960::UpdateSeeThroughEntities`'s fade loop from about 79 to over 100
   and it matched; the original moved nothing in its two loops with float
   work, while its smaller loops kept their interblock motion. Likewise
   `TTextureFactory::Dump` (75 to over 100 with OpenBarnyard's
@@ -365,7 +365,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   tails as `m_a = 0; m_b = 0;` (APlayerEntity slot 11's lever reset).
 
 <!-- archive: L1000-L1000 -->
-- **A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop** (`for (i = 0; i <= 4; i++) ... table[i]`): GCC replaces the counter with the pointer and keeps the signed compare, while a loop written over the pointer compares with `cmplw` (Nicktoons Unite! `Unk7F0626F4`, the collision group names).
+- **A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop** (`for (i = 0; i <= 4; i++) ... table[i]`): GCC replaces the counter with the pointer and keeps the signed compare, while a loop written over the pointer compares with `cmplw` (Nicktoons Unite! `GetCollisionMask`, the collision group names).
 
 <!-- archive: L1003-L1003 -->
 - **Indexed loops over two parallel arrays** (`for (i = 0; i < 2; i++) a[i]...b[i]`) come out as two pointer inductions with a signed `cmpw`; if the original has `li rN, lbl_...@sda21` pairs and `cmpw ptr, end; ble`, write the plain counted loop over a `static const TFLOAT s_af[2]`.
@@ -389,7 +389,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1053-L1053 -->
 - The list scheduler emits equally ready stores in a rotated order: the last two stores of a constructor come first, so write them earlier in the source. A float store whose value comes later in the chain (an `fsubs`) and one from an earlier load swap when written in the other order.
 
-## Findings from the camera controller unit (Unk7F06FAC0)
+## Findings from the camera controller unit (Init)
 
 <!-- archive: L1081-L1081 -->
 - A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code. Why: GCC 2.95 splits a switch's cases by count (the middle case becomes the pivot) unless every case value is printable ASCII (-1..127 with no control character), in which case it weighs them with a character cost table. Small state numbers such as 2, 3, 6, 7 are control characters, so the count rule applies and one extra case moves the pivot (Nicktoons Unite `AGoddardSaveState::OnUpdate`: an empty `case 1:` turns pivot 3 into the original's pivot 2).
@@ -530,7 +530,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Two tests that share one `Unk06(); return;` body with the first branching
   *into* it are one `if (A || !(B))` (AProjectilePocketPoofer).
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1820-L1825 -->
 - **Float loop tests:** `while (a < b)` gives `bge` (exit) at the top and
@@ -572,7 +572,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   original has `beq FOUND` jumping out of the body to a `li rX,1; b END`
   shared with another path, the source left the loop with `goto done;`
   (a label before the final `return bFound;`), not `break`
-  (APropInteractable `Unk7F167960`, 28 -> 0).
+  (APropInteractable `IsInClassList`, 28 -> 0).
 
 - **Only the first half of a `while (a && b)` test moved to the bottom:**
   the 30-instruction limit counts RTL insns from the loop's top, not from
@@ -885,7 +885,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   of the time (`MIN_PROBABILITY` in haifa-sched.c), and an `else if` arm is
   two tests down (25%). Both arms using one pointer local (`AParticle
   *pShadow = m_pUnk8;`) kept one base register for all the stores
-  (TUnk7F1E16F0 `Unk7F1E194C`).
+  (TUnk7F1E16F0 `UpdateAt`).
 
 <!-- archive: L2768-L2773 -->
 - **A constant's place in the pool follows where its value is first
@@ -1217,7 +1217,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   hidden pointer in `r3` doesn't: the four instructions at `fn_7F0A8634`
   (`mr r9,r3; stw r5,0(r9); stw r4,4(r9); blr`) compile the same as
   `TUnk7F0A8010Iterator(TUnk7F0A8010 *, TINT)` and as
-  `TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT)`, but only the
+  `TUnk7F0A8010Iterator TUnk7F0A8010::GetIterator(TINT)`, but only the
   second gave the caller its `mr r3` before `mr r4`. `tools/schedrank.py`
   lists the dependents that only one of the two insns has, with their RTL.
 
@@ -1251,7 +1251,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   or reference local, or `&m_oMember` passed to a real call: an
   `ADDR_EXPR` in a register is flagged). Fixes (ProDG 3.7):
   ASSeqState::OnInsertion `m_oUnkD0.SetAttachment(7, 7);` with no pointer
-  local (9 -> 0); TUnk7F1DC898Beam::Unk7F1DD554 `if (m_vUnkA0 == a_rStart)`
+  local (9 -> 0); TUnk7F1DC898Beam::StretchModels `if (m_vUnkA0 == a_rStart)`
   with an inline `TVector4::operator==` that calls `IsEqual`, so the
   `m_vUnkA0 - a_rStart` temporary is stored component by component
   before each next `m_vUnkA0` load (26 -> 0); the same `==` brought
@@ -1402,7 +1402,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   integration puts the frame address back (486 to 383).
 - **A statement after an `if`/`else` inside a loop, where the original
   hoists its constant and shares the branches' last call: write it at the
-  end of each branch.** APropTravelator's `Unk7F152DD4` ends its loop body
+  end of each branch.** APropTravelator's `MoveEntities` ends its loop body
   with `m_oEntries.At(i).m_fUnk04 = 0.0f;` after an `if (char) {...} else
   {...}`. Only the `if` branch loads `0.0f` earlier, so GCSE's PRE gives the
   constant's high half one pseudo set in three places (one per path,

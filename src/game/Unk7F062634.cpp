@@ -28,7 +28,7 @@ template<> TUnk7F062758 *&OwnerStack::Top();
 template<> TUnk7F062758 *&OwnerStack::Pop();
 template<> TBOOL OwnerStack::IsFull() const;
 
-void Unk7F062634()
+void CreateHitBlocks()
 {
     for (TINT i = 0; i < 0x400; i++) {
         TINT *piBlock = static_cast<TINT *>(TMalloc(0x50, TNULL, TNULL, -1));
@@ -52,7 +52,7 @@ const TUnk7F0626F4Entry lbl_8004FAB4[] = {
     { "CollisionMask_Players", 0x100 },
 };
 
-void Unk7F06269C()
+void DestroyHitBlocks()
 {
     while (!lbl_80125800.IsEmpty()) {
         TFree(lbl_80125800.Top());
@@ -60,7 +60,7 @@ void Unk7F06269C()
     }
 }
 
-TINT Unk7F0626F4(const TCHAR *a_szName)
+TINT GetCollisionMask(const TCHAR *a_szName)
 {
     for (TINT i = 0; i <= 4; i++) {
         if (TStringManager::String8CompareNoCase(a_szName, lbl_8004FAB4[i].m_szName, -1) == 0)
@@ -77,10 +77,10 @@ TUnk7F062758::TUnk7F062758(TINT a_iUnk00)
 
 TUnk7F062758::~TUnk7F062758()
 {
-    Unk7F062898();
+    ReturnAllBlocks();
 }
 
-TUnk7F062634Block *TUnk7F062758::Unk7F0627AC(TINT a_iValue)
+TUnk7F062634Block *TUnk7F062758::NewBlock(TINT a_iValue)
 {
     if (lbl_80125800.IsEmpty() || m_oFree.IsFull())
         return TNULL;
@@ -92,7 +92,7 @@ TUnk7F062634Block *TUnk7F062758::Unk7F0627AC(TINT a_iValue)
     return pBlock;
 }
 
-void TUnk7F062758::Unk7F06283C()
+void TUnk7F062758::ReturnBlocks()
 {
     while (!m_oFree.IsEmpty()) {
         lbl_80125800.Push(m_oFree.Top());
@@ -100,7 +100,7 @@ void TUnk7F062758::Unk7F06283C()
     }
 }
 
-void TUnk7F062758::Unk7F062898()
+void TUnk7F062758::ReturnAllBlocks()
 {
     while (!m_oFree.IsEmpty()) {
         lbl_80125800.Push(m_oFree.Top());
@@ -119,14 +119,14 @@ TUnk7F0628F4::TUnk7F0628F4()
 
 TUnk7F0628F4::~TUnk7F0628F4()
 {
-    Unk7F062B1C();
+    Clear();
     while (!m_oFree.IsEmpty()) {
         delete m_oFree.Top();
         m_oFree.Pop();
     }
 }
 
-TUnk7F062758 *TUnk7F0628F4::Unk7F0629E0(TINT a_iUnk)
+TUnk7F062758 *TUnk7F0628F4::NewOwner(TINT a_iUnk)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
@@ -138,30 +138,30 @@ TUnk7F062758 *TUnk7F0628F4::Unk7F0629E0(TINT a_iUnk)
     return pOwner;
 }
 
-void TUnk7F0628F4::Unk7F062A68(TUnk7F062758 *a_pOwner)
+void TUnk7F0628F4::ReturnOwner(TUnk7F062758 *a_pOwner)
 {
     m_oInUse.Pop();
-    a_pOwner->Unk7F06283C();
+    a_pOwner->ReturnBlocks();
     m_oFree.Push(a_pOwner);
 }
 
-void TUnk7F0628F4::Unk7F062AB0()
+void TUnk7F0628F4::ReturnOwners()
 {
     while (!m_oInUse.IsEmpty()) {
         TUnk7F062758 *pOwner = m_oInUse.Top();
         m_oInUse.Pop();
-        pOwner->Unk7F06283C();
+        pOwner->ReturnBlocks();
         m_oFree.Push(pOwner);
     }
 }
 
-void TUnk7F0628F4::Unk7F062B1C()
+void TUnk7F0628F4::Clear()
 {
     while (!m_oInUse.IsEmpty()) {
         TUnk7F062758 *pOwner = m_oInUse.Top();
         m_oInUse.Pop();
-        pOwner->Unk7F06283C();
-        pOwner->Unk7F062898();
+        pOwner->ReturnBlocks();
+        pOwner->ReturnAllBlocks();
         m_oFree.Push(pOwner);
     }
 }

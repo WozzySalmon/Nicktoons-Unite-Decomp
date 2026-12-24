@@ -106,7 +106,7 @@ AGhostPirateBehaviour *AGhostPirate::CreateBehaviour()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -119,7 +119,7 @@ void AGhostPirate::CreateSchedule()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.AddComponent(pSchedule);
 }
 
 void AGhostPirate::Reset(TINT a_iUnk)
@@ -145,7 +145,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
         if (m_pUnk47C == TNULL) {
             if (m_bUnk478) {
                 m_bUnk478 = TFALSE;
-                m_pUnk47C = (AProjectile *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
+                m_pUnk47C = (AProjectile *)TUnk80195C20::ms_pSingleton->Fire(
                     0x17, pChar->m_vTranslation, TVector4::VEC_ZERO);
                 if (m_pUnk47C != TNULL)
                     ((AProjectileGhostRageVortex *)m_pUnk47C)->Unk10(
@@ -200,9 +200,9 @@ void AGhostPirate::MeleeSwing()
             TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetTranslation() - m_vUnk490;
             vDelta.NormaliseXZ();
             ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
-                ->Unk7F0BB154(vDelta * TUnk80195B34::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);
+                ->Push(vDelta * TUnk80195B34::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);
             TVector2 vScale(0.2f, 0.2f);
-            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk7F0BB14C(vScale, 0.7f);
+            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetStick(vScale, 0.7f);
             TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
             pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         }

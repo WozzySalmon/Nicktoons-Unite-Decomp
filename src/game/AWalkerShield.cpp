@@ -30,11 +30,11 @@ AWalkerShield::AWalkerShield()
     BuildAnimation();
     m_pAnimD0->PlayAnimation(lbl_80196E60)->SetSpeed(2.0f);
 
-    m_oModel15C = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldadd", TNULL));
+    m_oModel15C = lbl_801958A0->CreateInstance(TString8("fx_walkershieldadd", TNULL));
     m_oModel15C->SetBlendModeByClass();
     m_oModel15C->Unk7F05CEC8(0, 0);
 
-    m_oModel178 = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldglow", TNULL));
+    m_oModel178 = lbl_801958A0->CreateInstance(TString8("fx_walkershieldglow", TNULL));
     m_oModel178->SetBlendModeAlpha();
 
     for (TINT i = 0; i < 3; i++) {
@@ -51,12 +51,12 @@ AWalkerShield::~AWalkerShield()
     if (m_oModel178) {
         AModelInstance *pModel = m_oModel178.Get();
         m_oModel178 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_oModel15C) {
         AModelInstance *pModel = m_oModel15C.Get();
         m_oModel15C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);

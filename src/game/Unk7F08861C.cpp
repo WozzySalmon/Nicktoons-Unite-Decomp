@@ -41,7 +41,7 @@ TUnk7F08861C::~TUnk7F08861C()
     }
 }
 
-void TUnk7F08861C::Unk7F08875C()
+void TUnk7F08861C::CreateMarkers()
 {
     for (TUINT i = 0; i < (TUINT)Unk8(); i++) {
         TUnk7F0882E4 *pMarker = (TUnk7F0882E4 *)Unk4();
@@ -49,7 +49,7 @@ void TUnk7F08861C::Unk7F08875C()
     }
 }
 
-void TUnk7F08861C::Unk7F0887D8()
+void TUnk7F08861C::UpdateTargets()
 {
     typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
     TVector4 vPosition = GetOwner()->m_vTranslation;
@@ -63,13 +63,13 @@ void TUnk7F08861C::Unk7F0887D8()
             if (GetOwner()->HasMarker(Unk3())) {
                 TUnk7F0882E4 *pMarker = GetOwner()->RemoveMarker(Unk3());
                 pMarker->Reset();
-                Unk7F089158(pMarker);
+                ReturnMarker(pMarker);
             }
         }
         for (Vector::Iterator it = m_oTargets.Begin(); it != m_oTargets.End(); ++it) {
             TUnk7F08861CEntry oEntry = it.Value();
             TUnk7F0882E4 *pMarker = oEntry.m_pEntity->RemoveMarker(Unk3());
-            Unk7F089158(pMarker);
+            ReturnMarker(pMarker);
         }
         m_oTargets.Clear();
     }
@@ -85,7 +85,7 @@ void TUnk7F08861C::Unk7F0887D8()
         oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
         if (oEntry.m_fDistance > fRadius || !Unk10(*pEntity) || !oEntry.m_pEntity->IsVisible()) {
             TUnk7F0882E4 *pMarker = oEntry.m_pEntity->RemoveMarker(Unk3());
-            Unk7F089158(pMarker);
+            ReturnMarker(pMarker);
             m_oTargets.Erase(it);
         } else {
             ++it;
@@ -112,7 +112,7 @@ void TUnk7F08861C::Unk7F0887D8()
         if (Unk6() != 0) {
             if (GetOwner()->HasMarker(Unk3()))
                 break;
-            TUnk7F0882E4 *pMarker = Unk7F0890E0();
+            TUnk7F0882E4 *pMarker = TakeMarker();
             if (iRating == 1)
                 pMarker->SetUnk10(0.5f);
             GetOwner()->AddMarker(pMarker);
@@ -132,27 +132,27 @@ void TUnk7F08861C::Unk7F0887D8()
                 if (iRating == 1)
                     pMarker->SetUnk10(0.5f);
                 pEntity->AddMarker(pMarker);
-                Unk7F0891AC(oNew);
+                InsertTarget(oNew);
             }
         } else {
-            TUnk7F0882E4 *pMarker = Unk7F0890E0();
+            TUnk7F0882E4 *pMarker = TakeMarker();
             if (iRating == 1)
                 pMarker->SetUnk10(0.5f);
             if (pEntity->AddMarker(pMarker) == 1)
-                Unk7F0891AC(oNew);
+                InsertTarget(oNew);
             else
-                Unk7F089158(pMarker);
+                ReturnMarker(pMarker);
         }
     }
     if (iFound == 0 && Unk6() != 0) {
         if (GetOwner()->HasMarker(Unk3())) {
             TUnk7F0882E4 *pMarker = GetOwner()->RemoveMarker(Unk3());
-            Unk7F089158(pMarker);
+            ReturnMarker(pMarker);
         }
     }
 }
 
-TUnk7F0882E4 *TUnk7F08861C::Unk7F0890E0()
+TUnk7F0882E4 *TUnk7F08861C::TakeMarker()
 {
     TUnk7F0882E4 *pMarker = m_oMarkers.Pop();
     if (Unk5() == 1)
@@ -160,13 +160,13 @@ TUnk7F0882E4 *TUnk7F08861C::Unk7F0890E0()
     return pMarker;
 }
 
-void TUnk7F08861C::Unk7F089158(TUnk7F0882E4 *a_pMarker)
+void TUnk7F08861C::ReturnMarker(TUnk7F0882E4 *a_pMarker)
 {
     a_pMarker->Reset();
     m_oMarkers.Push(a_pMarker);
 }
 
-void TUnk7F08861C::Unk7F0891AC(TUnk7F08861CEntry a_oEntry)
+void TUnk7F08861C::InsertTarget(TUnk7F08861CEntry a_oEntry)
 {
     typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
     if (m_oTargets.Size() == 0) {
@@ -184,9 +184,9 @@ void TUnk7F08861C::Unk7F0891AC(TUnk7F08861CEntry a_oEntry)
     m_oTargets.PushBack(a_oEntry);
 }
 
-ANTWorldEntity *TUnk7F08861C::Unk7F0892CC() { return TUnk80195D14::ms_pSingleton->m_apPlayers[1]; }
-ANTWorldEntity *TUnk7F08861C::Unk7F0892D8() { return TUnk80195D14::ms_pSingleton->m_apPlayers[0]; }
-ANTWorldEntity *TUnk7F08861C::Unk7F0892E4() { return TUnk80195D14::ms_pSingleton->m_apPlayers[2]; }
-ANTWorldEntity *TUnk7F08861C::Unk7F0892F0() { return TUnk80195D14::ms_pSingleton->m_apPlayers[3]; }
+ANTWorldEntity *TUnk7F08861C::GetTimmy() { return TUnk80195D14::ms_pSingleton->m_apPlayers[1]; }
+ANTWorldEntity *TUnk7F08861C::GetJimmy() { return TUnk80195D14::ms_pSingleton->m_apPlayers[0]; }
+ANTWorldEntity *TUnk7F08861C::GetBob() { return TUnk80195D14::ms_pSingleton->m_apPlayers[2]; }
+ANTWorldEntity *TUnk7F08861C::GetDanny() { return TUnk80195D14::ms_pSingleton->m_apPlayers[3]; }
 
 

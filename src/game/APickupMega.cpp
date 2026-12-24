@@ -57,7 +57,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
             TString8 sName(sLocator.m_pBuffer, 0);
             iBone = pBones->m_pUnk2C->GetBone(sName);
         }
-        m_aUnk248[i].Unk7F1475A4(a_rStr3, pBones, iBone, lbl_80197FA8 * (TFLOAT)i * (1.0f / 7.0f));
+        m_aUnk248[i].CreateGlow(a_rStr3, pBones, iBone, lbl_80197FA8 * (TFLOAT)i * (1.0f / 7.0f));
     }
 }
 
@@ -98,7 +98,7 @@ void APickupMega::SetPosition(const TVector4 &a_rcPosition)
     APickupSphere::SetPosition(a_rcPosition);
     m_pUnk240->GetModelRef()->SetPosition(m_vTranslation);
     for (TINT i = 0; i < 7; i++)
-        m_aUnk248[i].Unk7F147674();
+        m_aUnk248[i].FollowBone();
 }
 
 void APickupMega::OnCollected()
@@ -112,7 +112,7 @@ void APickupMega::Activate()
     m_pUnk240->PlayAnimation(g_strIdle);
     m_pUnk240->SetVisible(1);
     for (TINT i = 0; i < 7; i++)
-        m_aUnk248[i].Unk7F1476B8(1);
+        m_aUnk248[i].SetVisible(1);
 }
 
 void APickupMega::Deactivate()
@@ -121,7 +121,7 @@ void APickupMega::Deactivate()
     m_pUnk240->KillAllAnimations();
     m_pUnk240->SetVisible(0);
     for (TINT i = 0; i < 7; i++)
-        m_aUnk248[i].Unk7F1476B8(0);
+        m_aUnk248[i].SetVisible(0);
 }
 
 void APickupMega::Tick(TFLOAT a_fDeltaTime)
@@ -134,7 +134,7 @@ void APickupMega::Tick(TFLOAT a_fDeltaTime)
         if (lbl_80197FA8 <= m_fUnk2D4)
             m_fUnk2D4 -= lbl_80197FA8;
         for (TINT i = 0; i < 7; i++)
-            m_aUnk248[i].Unk7F1476DC(m_fUnk2D4);
+            m_aUnk248[i].UpdateGlow(m_fUnk2D4);
     }
 }
 
@@ -152,7 +152,7 @@ void APickupMega::SetPickupFrozen(TINT a_iUnk)
         TINT iFlag = a_iUnk ^ 1;
         m_pUnk240->SetVisible(iFlag);
         for (TINT i = 0; i < 7; i++)
-            m_aUnk248[i].Unk7F1476B8(iFlag);
+            m_aUnk248[i].SetVisible(iFlag);
         m_pUnk240->KillAllAnimations();
         if (a_iUnk == 0)
             m_pUnk240->PlayAnimation(g_strIdle);

@@ -20,22 +20,22 @@ ABarrier::~ABarrier()
 void ABarrier::ProcessParams(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
-    a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
+    a_pProperties->GetValue(oVec, "AABBDimensions");
     TVector4 *pVec = &oVec;
     pVec->Multiply(0.5f);
     SetHalfSize(*pVec);
 
     m_pUnk20->m_vUnk20 = *pVec;
 
-    TUnk7F0699C0 *pMask = a_pProperties->Unk7F0699C0("CollisionMask");
+    TUnk7F0699C0 *pMask = a_pProperties->FindParam("CollisionMask");
     if (pMask) {
         TINT iMask = 0;
         if (pMask->m_iUnk08 == 7) {
             const char **pArr = pMask->m_pUnk10;
             for (TINT i = 0; i < pMask->m_iUnk0C; i++)
-                iMask |= Unk7F0626F4(pArr[i]);
+                iMask |= GetCollisionMask(pArr[i]);
         } else {
-            iMask = Unk7F0626F4((const char *)pMask->m_pUnk10);
+            iMask = GetCollisionMask((const char *)pMask->m_pUnk10);
         }
         m_pUnk20->m_iUnk38 = iMask;
     } else {

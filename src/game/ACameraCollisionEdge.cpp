@@ -35,7 +35,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
     TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
     {
         TString8 oName("camera_collision", TNULL);
-        m_pObject = pManager->Unk7F05F25C(oName);
+        m_pObject = pManager->CreateInstance(oName);
     }
 
     m_pSet = new ACollisionModelSet();
@@ -43,7 +43,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
     m_pFilter = new TUnk7F06FA48(this, 8);
 
     m_pSet->Create(*m_pObject->m_pEntity->m_ppModel);
-    m_pList->Unk7F067E24(m_pSet, m_pObject->m_pEntity);
+    m_pList->Create(m_pSet, m_pObject->m_pEntity);
     m_pFilter->m_pList = m_pList;
     m_pObject->m_pEntity->m_oTransform.SetMode(2);
     m_pObject->m_pEntity->m_oTransform.SetMatrix(TMatrix44::IDENTITY);
@@ -80,7 +80,7 @@ ACameraCollisionEdge::~ACameraCollisionEdge()
     if (m_pList)
         m_pList->Unk7F067DFC(3);
     delete m_pSet;
-    TUnk801958A0::ms_pSingleton->Unk7F05F410(m_pObject);
+    TUnk801958A0::ms_pSingleton->DestroyInstance(m_pObject);
 }
 
 TClass ACameraCollisionEdge::ms_oClass("ACameraCollisionEdge", &TObject::ms_oClass, ACameraCollisionEdge::CreateTObject, ACameraCollisionEdge::CreateTObjectInPlace,

@@ -52,17 +52,17 @@ AProjectilePopperMine::~AProjectilePopperMine()
     if (m_pUnk4C) {
         AModelInstance *pModel = m_pUnk4C.Get();
         m_pUnk4C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk50) {
         AModelInstance *pModel = m_pUnk50.Get();
         m_pUnk50 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk54) {
         AModelInstance *pModel = m_pUnk54.Get();
         m_pUnk54 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 
@@ -256,7 +256,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    m_oUnk6C.Unk7F1E194C(TVector4::VEC_NEGY, 3.0f);
+    m_oUnk6C.UpdateAt(TVector4::VEC_NEGY, 3.0f);
 }
 
 void AProjectilePopperMine::Unk04()
@@ -272,7 +272,7 @@ void AProjectilePopperMine::Unk06()
     if (pEmitter->m_pUnk8 == 0)
         bUnk = TFALSE;
     if (bUnk)
-        pEmitter->Unk7F1E187C();
+        pEmitter->Stop();
 
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
@@ -285,17 +285,17 @@ void AProjectilePopperMine::Unk06()
     if (m_pUnk4C) {
         AModelInstance *pModel = m_pUnk4C.Get();
         m_pUnk4C = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk50) {
         AModelInstance *pModel = m_pUnk50.Get();
         m_pUnk50 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     if (m_pUnk54) {
         AModelInstance *pModel = m_pUnk54.Get();
         m_pUnk54 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 
     m_iUnk5C = 0;
@@ -370,7 +370,7 @@ void AProjectilePopperMine::StartFalling()
     if (m_pUnk50)
         m_pUnk50->SetVisible(0);
     m_fUnk60 = 0.0f;
-    m_oUnk6C.Unk7F1E187C();
+    m_oUnk6C.Stop();
     m_iUnk5C = 4;
 
     TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
@@ -382,17 +382,17 @@ void AProjectilePopperMine::StartFalling()
 void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     if (!m_pUnk4C) {
-        m_pUnk4C = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermine"));
+        m_pUnk4C = lbl_801958A0->CreateInstance(TString8("planktonpoppermine"));
         SetModelUnk20(m_pUnk4C, 0.5f);
         m_pUnk4C->SetVisible(1);
     }
     if (!m_pUnk50) {
-        m_pUnk50 = lbl_801958A0->Unk7F05F25C(TString8("planktonpopperminepulse"));
+        m_pUnk50 = lbl_801958A0->CreateInstance(TString8("planktonpopperminepulse"));
         m_pUnk50->SetBlendModeAlpha();
         m_pUnk50->SetVisible(0);
     }
     if (!m_pUnk54) {
-        m_pUnk54 = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermineglow"));
+        m_pUnk54 = lbl_801958A0->CreateInstance(TString8("planktonpoppermineglow"));
         m_pUnk54->SetBlendModeAlpha();
         m_pUnk54->m_uiUnk14 |= 0x10;
         m_pUnk54->SetVisible(0);
@@ -408,7 +408,7 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
     ResetLifeTime();
     m_iUnk5C = 1;
     m_fUnk68 = 1.0f;
-    m_oUnk6C.Unk7F1E1740();
+    m_oUnk6C.Start();
 }
 
 // A -1.0f follows Unk05's constants in the original .rodata but no code

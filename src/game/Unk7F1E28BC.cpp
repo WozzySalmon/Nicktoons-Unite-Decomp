@@ -54,7 +54,7 @@ void TUnk7F1E28BC::Unk7F1E29F0(TFLOAT a_fDeltaTime)
         TBOOL bActive = rBeam.m_iUnk78 != 0;
         if (bActive == TTRUE) {
             rBeam.m_vUnk40 = Unk7F1E3000(i);
-            rBeam.Unk7F1DF154(Unk7F1E2F14(i), a_fDeltaTime);
+            rBeam.Update(Unk7F1E2F14(i), a_fDeltaTime);
         }
     }
 }
@@ -127,7 +127,7 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
                     pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_pUnkA4 = pPlayer;
                     pBeam = &m_aoBeams[m_iCount];
-                    pBeam->m_oBeam.Unk7F1DEE74(aoCandidates[e].m_vPos, Unk7F1E3000(m_iCount));
+                    pBeam->m_oBeam.Fire(aoCandidates[e].m_vPos, Unk7F1E3000(m_iCount));
                     m_iCount++;
                     pPlayer->HandleMessage(m_pUnk2E0 ? m_pUnk2E0 + 0x18 : TNULL, 0x65, TNULL);
                     iAdded++;
@@ -172,7 +172,7 @@ TUnk7F1E30B4::TUnk7F1E30B4()
 {
     TString8 oName1("fx_shrinkray", 0);
     TString8 oName2("fx_shrinkrayadd", 0);
-    m_oBeam.Unk7F1DEA7C(oName1, oName2, lbl_8019711C, 1.0f, 2.5f, 0.5f);
+    m_oBeam.Create(oName1, oName2, lbl_8019711C, 1.0f, 2.5f, 0.5f);
 }
 
 // Stand-in for the constant of a function stripped from the retail build

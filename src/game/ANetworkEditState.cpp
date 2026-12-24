@@ -98,8 +98,8 @@ void ANetworkEditState::OnInsertion()
 
     TFile *pFile = TFile::Create(TString8("data/testpatch.trb"), 1);
     if (pFile) {
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F710(pFile, TString8("testpatch"));
-        m_pModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("testpatch"));
+        TUnk7F05EF50::ms_pSingleton->LoadModel(pFile, TString8("testpatch"));
+        m_pModel = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("testpatch"));
         m_pModel->SetVisible(1);
         m_pModel->SetPositionAndDirection(TVector4::VEC_ZERO, TVector4::VEC_POSX);
         m_pSet = new ACollisionModelSet();
@@ -107,7 +107,7 @@ void ANetworkEditState::OnInsertion()
         m_pCollision = new ACollisionObject(this, -1);
         TUnk7F0674F8 *pEntity = (TUnk7F0674F8 *)m_pModel->m_pUnk04;
         m_pSet->Create(*pEntity->m_ppModel);
-        m_pList->Unk7F067E24(m_pSet, (TUnk7F0674F8 *)m_pModel->m_pUnk04);
+        m_pList->Create(m_pSet, (TUnk7F0674F8 *)m_pModel->m_pUnk04);
         m_pCollision->m_pList = m_pList;
         ACollisionManager2::ms_pSingleton->AddObject(m_pCollision);
     }
@@ -134,9 +134,9 @@ void ANetworkEditState::OnRemoval()
     ATerrainInterface::GetSingleton()->DestroyResource();
     delete ATerrainInterface::GetSingleton();
     delete AMultiViewportManager::ms_pSingleton;
-    TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pModel);
+    TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel);
     m_pModel = TNULL;
-    TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
+    TUnk7F05EF50::ms_pSingleton->UnloadAll();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
     delete ACollisionManager2::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;

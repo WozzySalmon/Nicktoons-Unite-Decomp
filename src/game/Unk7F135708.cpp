@@ -47,32 +47,32 @@ APropShieldGenerator::~APropShieldGenerator()
     if (m_pUnk178) {
         AModelInstance *pModel = m_pUnk178.Get();
         m_pUnk178 = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk17C) {
         AModelInstance *pModel = m_pUnk17C.Get();
         m_pUnk17C = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk180) {
         AModelInstance *pModel = m_pUnk180.Get();
         m_pUnk180 = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk184) {
         AModelInstance *pModel = m_pUnk184.Get();
         m_pUnk184 = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk188[i]) {
             AModelInstance *pModel = m_apUnk188[i].Get();
             m_apUnk188[i] = TNULL;
-            TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+            TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
         }
     }
 
@@ -82,10 +82,10 @@ APropShieldGenerator::~APropShieldGenerator()
 void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 oType;
-    a_pProperties->Unk7F06A0D4(oType, "Type");
+    a_pProperties->GetValue(oType, "Type");
     TString8 strType(oType.GetString(), TNULL);
     strType = strType.MakeLower();
-    Unk7F136F08(strType);
+    SetKind(strType);
 
     if (m_iUnk174 == 0)
         return;
@@ -119,21 +119,21 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     SetVisible(1);
 
     if (!m_pUnk178) {
-        m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strFx);
+        m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strFx);
         m_pUnk178->SetBlendModeAlpha();
         m_pUnk178->SetVisible(1);
         m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk178->Unk7F05CEC8(0, 0);
     }
     if (!m_pUnk17C) {
-        m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strAdd);
+        m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strAdd);
         m_pUnk17C->SetBlendModeAlpha();
         m_pUnk17C->SetVisible(1);
         m_pUnk17C->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk17C->Unk7F05CEC8(0, 0);
     }
     if (!m_pUnk180) {
-        m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strGlow);
+        m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strGlow);
         m_pUnk180->SetBlendModeAlpha();
         m_pUnk180->SetVisible(1);
         m_pUnk180->SetMatrix(TMatrix44::IDENTITY);
@@ -141,14 +141,14 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk180->SetBillboardUp(TVector4::VEC_NEGY);
     }
     if (!m_pUnk184) {
-        m_pUnk184 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulse);
+        m_pUnk184 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strPulse);
         m_pUnk184->SetBlendModeAlpha();
         m_pUnk184->SetVisible(1);
         m_pUnk184->SetMatrix(TMatrix44::IDENTITY);
     }
     for (TINT i = 0; i < 2; i++) {
         if (!m_apUnk188[i]) {
-            m_apUnk188[i] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulseAdd);
+            m_apUnk188[i] = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strPulseAdd);
             m_apUnk188[i]->SetBlendModeAlpha();
             m_apUnk188[i]->SetVisible(1);
             m_apUnk188[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -263,7 +263,7 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
         }
         case 2:
             if (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fUnk1C0) {
-                Unk7F136FC8();
+                SwitchOn();
                 m_iUnk170 = 0;
                 m_fUnk1C0 = 0.0f;
             }
@@ -297,9 +297,9 @@ void APropShieldGenerator::OnVisibilityChanged(TBOOL a_bOn)
 {
     if ((TUINT32)(m_iUnk170 - 2) > 1) {
         if (a_bOn == TTRUE)
-            Unk7F137270();
+            StartGeneratorEffects();
         else
-            Unk7F137414();
+            StopGeneratorEffects();
     }
 }
 
@@ -307,8 +307,8 @@ void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 0) {
         m_pAnimD0->KillAllAnimations();
-        Unk7F137414();
-        Unk7F137120();
+        StopGeneratorEffects();
+        SwitchOff();
         m_iUnk170 = 2;
         m_fUnk1C0 = 0.0f;
         if (m_pUnk1D4)
@@ -316,7 +316,7 @@ void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void APropShieldGenerator::Unk7F136F08(const TString8 &a_rName)
+void APropShieldGenerator::SetKind(const TString8 &a_rName)
 {
     if (a_rName.Compare("vlad") == 0)
         m_iUnk174 = 1;
@@ -330,7 +330,7 @@ void APropShieldGenerator::Unk7F136F08(const TString8 &a_rName)
         m_iUnk174 = 0;
 }
 
-void APropShieldGenerator::Unk7F136FC8()
+void APropShieldGenerator::SwitchOn()
 {
     if (m_pUnk1C8 && m_pUnk1C8->IsUp() == 0)
         m_pUnk1C8->Raise();
@@ -348,7 +348,7 @@ void APropShieldGenerator::Unk7F136FC8()
             m_apUnk188[i]->SetVisible(1);
     }
 
-    Unk7F137270();
+    StartGeneratorEffects();
 
     typedef T2SList<ATriggerUtilNode>::Iterator Iterator;
     Iterator it = m_oList.Begin();
@@ -360,7 +360,7 @@ void APropShieldGenerator::Unk7F136FC8()
     }
 }
 
-void APropShieldGenerator::Unk7F137120()
+void APropShieldGenerator::SwitchOff()
 {
     if (m_pUnk178)
         m_pUnk178->SetVisible(0);
@@ -388,7 +388,7 @@ void APropShieldGenerator::Unk7F137120()
     }
 }
 
-void APropShieldGenerator::Unk7F137270()
+void APropShieldGenerator::StartGeneratorEffects()
 {
     TVector4 vPosition = m_vTranslation;
     TVector4 vOtherPosition = vPosition;
@@ -427,7 +427,7 @@ void APropShieldGenerator::Unk7F137270()
     }
 }
 
-void APropShieldGenerator::Unk7F137414()
+void APropShieldGenerator::StopGeneratorEffects()
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk1B8[i]) {
@@ -437,9 +437,9 @@ void APropShieldGenerator::Unk7F137414()
     }
 }
 
-void APropShieldGenerator::Unk7F137470()
+void APropShieldGenerator::Overload()
 {
-    Unk7F137120();
+    SwitchOff();
     m_iUnk170 = 3;
     m_fUnk1C0 = 0.0f;
 }

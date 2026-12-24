@@ -36,17 +36,17 @@ void ADripEmitter::ProcessParams(AEntityParams *a_pProperties)
     TVector4 oVec;
 
     ANTWorldEntity::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069C10(m_fInitSpeed, "InitSpeed");
-    a_pProperties->Unk7F069C10(m_fGravity, "Gravity");
-    a_pProperties->Unk7F069C10(m_fFriction, "Friction");
-    a_pProperties->Unk7F069E78(m_fMinDripTime, "MinDripTime");
-    a_pProperties->Unk7F069E78(m_fMaxDripTime, "MaxDripTime");
-    a_pProperties->Unk7F069E78(m_fMinSize, "MinSize");
-    a_pProperties->Unk7F069E78(m_fMaxSize, "MaxSize");
-    a_pProperties->Unk7F069CC4(m_bStartOn, "StartOn");
-    a_pProperties->Unk7F06A0D4(m_strType, "Type");
-    m_iType = Unk7F1E147C(m_strType.GetString8().m_pBuffer);
-    a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
+    a_pProperties->GetFloat(m_fInitSpeed, "InitSpeed");
+    a_pProperties->GetFloat(m_fGravity, "Gravity");
+    a_pProperties->GetFloat(m_fFriction, "Friction");
+    a_pProperties->GetValue(m_fMinDripTime, "MinDripTime");
+    a_pProperties->GetValue(m_fMaxDripTime, "MaxDripTime");
+    a_pProperties->GetValue(m_fMinSize, "MinSize");
+    a_pProperties->GetValue(m_fMaxSize, "MaxSize");
+    a_pProperties->GetIntAsBool(m_bStartOn, "StartOn");
+    a_pProperties->GetValue(m_strType, "Type");
+    m_iType = GetDripKind(m_strType.GetString8().m_pBuffer);
+    a_pProperties->GetValue(oVec, "AABBDimensions");
     SetHalfSize(oVec);
 }
 
@@ -98,7 +98,7 @@ void ADripEmitter::EmitDrip()
     TVector4 oPosition;
     oPosition = m_vTranslation;
     oPosition.y -= 2.0f * ((TVector4 *)GetHalfSize())->y;
-    pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(3, oPosition,
+    pProjectile = TUnk80195C20::ms_pSingleton->Fire(3, oPosition,
         TVector4::VEC_POSY * m_fInitSpeed);
     if (!pProjectile)
         return;
@@ -120,6 +120,6 @@ void ADripEmitter::EmitDrip()
         pObject->m_fUnk5C = fMinSize + (fMaxSize - fMinSize) * fRandom;
         ((AProjectileDrip *)pProjectile)->SetUp(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
     } else {
-        TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
+        TUnk80195C20::ms_pSingleton->Finish((AProjectile *)pProjectile);
     }
 }

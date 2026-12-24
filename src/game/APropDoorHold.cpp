@@ -30,7 +30,7 @@ void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
 {
     APropDoor::ProcessParams(a_pProperties);
 
-    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("ChildTriggers");
+    TUnk7F0699C0 *pProperty = a_pProperties->FindParam("ChildTriggers");
     if (!pProperty)
         return;
 

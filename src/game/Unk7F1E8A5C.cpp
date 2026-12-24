@@ -27,7 +27,7 @@ TUnk7F1E8A5C::TUnk7F1E8A5C()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("invulnerabilityripples", 0);
-        m_oModel = pManager->Unk7F05F25C(oName);
+        m_oModel = pManager->CreateInstance(oName);
     }
     m_oModel->SetMatrix(TMatrix44::IDENTITY);
     m_oModel->SetBlendModeAlpha();
@@ -43,7 +43,7 @@ TUnk7F1E8A5C::~TUnk7F1E8A5C()
     AModelInstance *pModel = m_oModel;
     if (pModel) {
         m_oModel = (AModelInstance *)TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 

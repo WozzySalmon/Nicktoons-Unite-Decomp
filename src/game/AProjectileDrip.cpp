@@ -54,10 +54,10 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
         while (oIt != oHits.End()) {
             TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
             if (rHit.m_iUnk10 == 0) {
-                TVector4 vNormal = Unk7F067D3C(&rHit);
+                TVector4 vNormal = GetHitNormal(&rHit);
                 if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                     TVector4 vPosition = vStart + vDirection * fDistance;
-                    TUnk80195D60::ms_pSingleton->Unk7F1E1590(vPosition, vNormal, m_iUnk50, m_pUnk44->m_fUnk5C * 2.0f);
+                    TUnk80195D60::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pUnk44->m_fUnk5C * 2.0f);
                     break;
                 }
             }

@@ -39,9 +39,9 @@ APropSwitch::~APropSwitch() {}
 
 void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 {
-    a_pProperties->Unk7F069C10(m_fUnk178, "Delay");
-    a_pProperties->Unk7F069CC4(m_iUnk174, "TriggerOnce");
-    a_pProperties->Unk7F069CC4(m_iUnk18C, "Activated");
+    a_pProperties->GetFloat(m_fUnk178, "Delay");
+    a_pProperties->GetIntAsBool(m_iUnk174, "TriggerOnce");
+    a_pProperties->GetIntAsBool(m_iUnk18C, "Activated");
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     m_pAnimD0->GetModelRef()->Unk7F05CA5C();

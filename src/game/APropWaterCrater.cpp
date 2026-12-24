@@ -60,20 +60,20 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
 
     TPString8 oWaterName(TNULL);
-    a_pProperties->Unk7F06A0D4(oWaterName, "WaterName");
+    a_pProperties->GetValue(oWaterName, "WaterName");
     TPString8 oWaterModel(TNULL);
-    a_pProperties->Unk7F06A0D4(oWaterModel, "WaterModel");
+    a_pProperties->GetValue(oWaterModel, "WaterModel");
     TPString8 oWaterLevel(TNULL);
-    a_pProperties->Unk7F06A0D4(oWaterLevel, "WaterLevel");
+    a_pProperties->GetValue(oWaterLevel, "WaterLevel");
     TFLOAT fWaterDepth;
     TINT iInfiniteWater;
     TFLOAT fWaterScaleX;
     TFLOAT fWaterScaleY;
-    a_pProperties->Unk7F069E78(fWaterDepth, "WaterDepth");
-    a_pProperties->Unk7F069E98(iInfiniteWater, "InfiniteWater");
-    a_pProperties->Unk7F069E78(fWaterScaleX, "WaterScaleX");
-    a_pProperties->Unk7F069E78(fWaterScaleY, "WaterScaleY");
-    a_pProperties->Unk7F069E78(m_fUnk114, "WaterOffset");
+    a_pProperties->GetValue(fWaterDepth, "WaterDepth");
+    a_pProperties->GetFlag(iInfiniteWater, "InfiniteWater");
+    a_pProperties->GetValue(fWaterScaleX, "WaterScaleX");
+    a_pProperties->GetValue(fWaterScaleY, "WaterScaleY");
+    a_pProperties->GetValue(m_fUnk114, "WaterOffset");
 
     m_pUnk20->m_iUnk38 = 0;
 }
@@ -104,7 +104,7 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     ACollisionModelSet *pSet = m_oUnkD0.GetModel()->m_pUnk18->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_oUnkD0.GetModel()->m_pUnk04);
+        pList->Create(pSet, (TUnk7F0674F8 *)m_oUnkD0.GetModel()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
         m_pUnk20->m_vUnk20 = a_rColour;

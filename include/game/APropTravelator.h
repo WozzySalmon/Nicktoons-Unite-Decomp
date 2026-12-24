@@ -67,11 +67,11 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TINT Unk7F1528A0(const TCHAR *a_szName) const;
-    void Unk7F152DD4(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F153140(ANTWorldEntity *a_pEntity);
-    TBOOL Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_rUnk);
-    TBOOL Unk7F153320(TObject &a_rObject);
+    TINT GetMoveKind(const TCHAR *a_szName) const;
+    void MoveEntities(TFLOAT a_fDeltaTime);
+    TBOOL IsTouching(ANTWorldEntity *a_pEntity);
+    TBOOL IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &a_rUnk);
+    TBOOL MovesObject(TObject &a_rObject);
 
     TVector4 m_vecUnk100;              // 0x100
     TFLOAT m_fUnk110;                  // 0x110: "Speed"

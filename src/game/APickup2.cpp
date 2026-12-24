@@ -84,7 +84,7 @@ void APickup2::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069C10(m_fUnk154, "Respawn");
+    a_pProperties->GetFloat(m_fUnk154, "Respawn");
 }
 
 void APickup2::PostCreate()
@@ -147,7 +147,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
             ACollisionObject *pCollision = m_pUnk164->m_pUnk20;
-            if (pCollision->Unk7F068608(GetCentre(), GetHalfSize(), vDir, &fDistance,
+            if (pCollision->CollideSweptBox(GetCentre(), GetHalfSize(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 CollectByPlayer();
             } else {

@@ -58,7 +58,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     if (pHit != TNULL) {
         if (pHit->m_iUnk3C - 1 <= 1U) {
             TVector4 vHit = vStart + vDelta * fMag;
-            Unk7F069704(pHit)->HandleMessage(
+            GetHitEntity(pHit)->HandleMessage(
                 m_pUnk40 != TNULL ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x15, &vHit);
         }
         Unk06();

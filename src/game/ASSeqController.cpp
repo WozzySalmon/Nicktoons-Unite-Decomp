@@ -383,9 +383,9 @@ void ASSeqController::RemoveUnusedActors()
 
             pEntity = ANTEntityManager::ms_pSingleton->FindByName(itActor->GetSecond().m_strId);
             if (pEntity == TNULL) {
-                if (TUnk80195AE0::ms_pSingleton->Unk7F0C4A30(iActor) != TNULL)
+                if (TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(iActor) != TNULL)
                     continue;
-                pEntity = TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(itActor->GetSecond().m_strId);
+                pEntity = TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(itActor->GetSecond().m_strId);
             }
             if (pEntity != TNULL) {
                 pEntity->m_iUnk04 = iActor;
@@ -399,7 +399,7 @@ void ASSeqController::RemoveUnusedActors()
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB1", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(3);
@@ -407,7 +407,7 @@ void ASSeqController::RemoveUnusedActors()
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB2", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(0);
@@ -415,7 +415,7 @@ void ASSeqController::RemoveUnusedActors()
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB3", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(2);
@@ -423,7 +423,7 @@ void ASSeqController::RemoveUnusedActors()
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB4", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(1);

@@ -52,7 +52,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
                 TObject &rObject = *pHit->m_pUnk34;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 if (rEntity.Unk7F08470C())
-                    TUnk80195DA0::ms_pSingleton->Unk7F1FD598(Unk7F069704(pHit));
+                    TUnk80195DA0::ms_pSingleton->Unk7F1FD598(GetHitEntity(pHit));
             }
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
             Unk06();
@@ -157,7 +157,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                                  m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
         if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f &&
-            Unk7F069704(pHit)->TestUnkB8(0x80)) {
+            GetHitEntity(pHit)->TestUnkB8(0x80)) {
             a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
             a_rNormal = TVector4::VEC_NEGY;
             return 1;
@@ -174,7 +174,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
             TUnk7F063540HitsIterator oCur = pHits->Begin();
             if (oCur != pHits->End()) {
                 a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
-                a_rNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
+                a_rNormal = GetHitNormal(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
                 if (lbl_8019847C <= a_rNormal.DotProduct3(TVector4::VEC_NEGY))
                     return 1;
             }

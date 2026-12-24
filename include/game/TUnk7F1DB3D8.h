@@ -23,14 +23,14 @@ public:
     TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                  TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F1DB3D8");
     ~TUnk7F1DB3D8();
-    void Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner) __asm__("fn_7F1DBA54");
-    void Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F1DBDFC");
+    void Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner) __asm__("fn_7F1DBA54");
+    void Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F1DBDFC");
     // Looks for the characters on the line to a_vTarget (three rays: the
     // middle and two to its sides) and tells the walker what it hit.
-    void Unk7F1DC20C(TVector4 a_vTarget) __asm__("fn_7F1DC20C");
+    void CheckCharactersOnLine(TVector4 a_vTarget) __asm__("fn_7F1DC20C");
     // Stretches the line models between the start and a_rTarget.
-    void Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime) __asm__("fn_7F1DC66C");
-    void Unk7F1DC84C() __asm__("fn_7F1DC84C");
+    void StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime) __asm__("fn_7F1DC66C");
+    void UpdateBillboards() __asm__("fn_7F1DC84C");
     // TTRUE while the beam is on (AWalker's slot 11 tests it).
     TBOOL IsActive() const { return m_iUnk7C != 0; }
 

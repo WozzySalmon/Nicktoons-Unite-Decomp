@@ -30,55 +30,55 @@ TUnk7F0873E0::TUnk7F0873E0(ANTCharEntity *a_pEntity)
 
 TUnk7F0873E0::~TUnk7F0873E0() {}
 
-void TUnk7F0873E0::Unk7F087464(TFLOAT a_fDeltaTime)
+void TUnk7F0873E0::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk04 != -1) {
         if (m_fUnk0C > 0.0f)
             m_fUnk0C = m_fUnk0C - a_fDeltaTime;
         else
-            Unk7F0875C8();
+            OnTimer();
     }
 }
 
-void TUnk7F0873E0::Unk7F0874B4(TINT a_iUnk, TINT a_iRange)
+void TUnk7F0873E0::SayMaybe(TINT a_iUnk, TINT a_iRange)
 {
     if (a_iUnk != -1) {
         if (ARandom::ms_pSingleton->m_oRandom.GetInt(a_iRange) == 0)
-            Unk7F08750C(a_iUnk);
+            Say(a_iUnk);
     }
 }
 
-void TUnk7F0873E0::Unk7F08750C(TINT a_iUnk)
+void TUnk7F0873E0::Say(TINT a_iUnk)
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
     if (pSound->IsCueActive(m_iUnk08) == 0) {
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass)) {
             m_iUnk08 = pSound->PlayCue3D(a_iUnk, ((ANTWorldEntity *)m_pUnk00)->m_vTranslation.AsVector3(), -1.0f);
-            pSound->SetCueCallback(m_iUnk08, 1, Unk7F087738, this);
+            pSound->SetCueCallback(m_iUnk08, 1, SoundEndedCallback, this);
         }
     }
 }
 
-void TUnk7F0873E0::Unk7F0875C8()
+void TUnk7F0873E0::OnTimer()
 {
-    if (Unk7F087614() == 1)
-        Unk7F08750C(m_iUnk04);
-    m_fUnk0C = Unk7F087680();
+    if (ShouldSay() == 1)
+        Say(m_iUnk04);
+    m_fUnk0C = GetNextDelay();
 }
 
-TBOOL TUnk7F0873E0::Unk7F087614()
+TBOOL TUnk7F0873E0::ShouldSay()
 {
     if (ASSeqController::IsSingletonCreated() == 1 && ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return 0;
     return ARandom::ms_pSingleton->m_oRandom.GetInt(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00) == 0;
 }
 
-TFLOAT TUnk7F0873E0::Unk7F087680()
+TFLOAT TUnk7F0873E0::GetNextDelay()
 {
     return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(m_fUnk14, m_fUnk18);
 }
 
-void TUnk7F0873E0::Unk7F087738(void *, TINT a_iUnk, void *a_pData)
+void TUnk7F0873E0::SoundEndedCallback(void *, TINT a_iUnk, void *a_pData)
 {
     TUnk7F0873E0 *pThis = (TUnk7F0873E0 *)a_pData;
     if (pThis->m_iUnk08 == a_iUnk) {
@@ -87,7 +87,7 @@ void TUnk7F0873E0::Unk7F087738(void *, TINT a_iUnk, void *a_pData)
     }
 }
 
-void TUnk7F0873E0::Unk7F087758(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void TUnk7F0873E0::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_iUnk10 = a_iUnk;
     m_fUnk14 = a_fUnk1;

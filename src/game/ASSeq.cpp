@@ -380,7 +380,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "camShake", -1) == 0) {
         TFLOAT f1 = TStringManager::String8ToFloat(pInst->m_szArg1);
         TFLOAT f2 = TStringManager::String8ToFloat(pInst->m_szArg2);
-        TUnk80195960::ms_pSingleton->Unk7F071F60(1, f1, f2);
+        TUnk80195960::ms_pSingleton->AddShake(1, f1, f2);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "popUp", -1) == 0) {
         ((ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState())->Unk7F23E46C(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "fog", -1) == 0) {

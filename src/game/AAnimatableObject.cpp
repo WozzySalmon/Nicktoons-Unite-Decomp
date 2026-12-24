@@ -44,7 +44,7 @@ AAnimatableObject::~AAnimatableObject()
         AModelInstancePtr pInstance;
         pInstance = m_refModelInstance;
         m_refModelInstance = TNULL;
-        lbl_801958A0->Unk7F05F410(pInstance);
+        lbl_801958A0->DestroyInstance(pInstance);
     }
 }
 
@@ -84,7 +84,7 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
     m_iUnk10 = a_iUnk10;
     m_pType = TNULL;
     TUnk7F05EF50 *pManager = lbl_801958A0;
-    m_refModelInstance = pManager->Unk7F05F25C(TString8(a_szName));
+    m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
         TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
         pTransform->m_uiFlags70 |= 4;
@@ -103,7 +103,7 @@ TBOOL AAnimatableObject::CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TI
 {
     m_iUnk10 = a_iUnk10;
     m_pType = a_pType;
-    m_refModelInstance = lbl_801958A0->Unk7F05F37C((TUnk7F05ABDC *)a_pType->m_pUnk20);
+    m_refModelInstance = lbl_801958A0->CreateInstanceOf((TUnk7F05ABDC *)a_pType->m_pUnk20);
     if (m_refModelInstance) {
         TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
         pTransform->m_uiFlags70 |= 4;

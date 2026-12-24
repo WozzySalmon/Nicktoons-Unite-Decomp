@@ -12,7 +12,7 @@ TUnk7F1F0768::TUnk7F1F0768()
     TUnk7F05EF50 *pMgr = TUnk7F05EF50::ms_pSingleton;
     {
         TString8 sName("fx_dpshieldghost");
-        m_pModel0 = pMgr->Unk7F05F25C(sName);
+        m_pModel0 = pMgr->CreateInstance(sName);
     }
     m_pModel0->SetMatrix(TMatrix44::IDENTITY);
     m_pModel0->SetVisible(0);
@@ -24,7 +24,7 @@ TUnk7F1F0768::~TUnk7F1F0768()
     AModelInstance *pModel = m_pModel0;
     if (pModel != TNULL) {
         m_pModel0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -33,9 +33,9 @@ void TUnk7F1F0768::SetModel(const TString8 &a_rName)
     AModelInstance *pModel = m_pModel0;
     if (pModel != TNULL) {
         m_pModel0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
-    m_pModel0 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rName);
+    m_pModel0 = TUnk7F05EF50::ms_pSingleton->CreateInstance(a_rName);
     m_pModel0->SetMatrix(TMatrix44::IDENTITY);
     m_pModel0->SetVisible(0);
     m_pModel0->SetBlendModeAlpha();

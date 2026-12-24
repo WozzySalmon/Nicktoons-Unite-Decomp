@@ -43,10 +43,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## Small fixes from the one-instruction-longer list
 
 <!-- archive: L18016-L18021 -->
-- `TUnk80195960::Unk7F0710F4/7F07123C/7F071384/7F0714CC` (game/Unk7F06FAC0.cpp,
+- `TUnk80195960::MoveBack/7F07123C/7F071384/7F0714CC` (game/Unk7F06FAC0.cpp,
   the free camera's move steps) build the new position in a local and
   store it with `SetTranslation(vNew)` through a reloaded `m_pUnk164`. The
-  four pans and `Unk7F072AA4` verify with an inline `CopyCameraAxis` that
+  four pans and `GetForward` verify with an inline `CopyCameraAxis` that
   copies the basis vector by reference and sets w to 1.0f. This schedules
   the constant load earlier than setting w directly in the caller.
 
@@ -64,13 +64,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   static initialiser after the templates and the vtables, as the original
   does, with "flythru" and 0.75 at the end of the pool. Symbols renamed to
   `__static_initialization_and_destruction_0` and
-  `_GLOBAL_.I/D.Unk7F06FAC0__12TUnk7F06FAC0RC8TVector4ffiff`.
+  `_GLOBAL_.I/D.Init__12TUnk7F06FAC0RC8TVector4ffiff`.
 
 <!-- archive: L21447-L21448 -->
 - `TUnk80195960::GetUnk1A0` is `TSTRIPPED` and defined inline after the class
   (the unit writes every inline member; the original has no copy).
 
 <!-- archive: L21449-L21451 -->
-- Stand-ins: the unread words 0x20000000, 0x40000000 before `Unk7F0730D4`
+- Stand-ins: the unread words 0x20000000, 0x40000000 before `AddPoint`
   (a two-float stripped function) and a trailing -1.0f.
 

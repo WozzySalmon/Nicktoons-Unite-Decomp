@@ -95,9 +95,9 @@ void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
     if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
         bFlag = TFALSE;
     if (bFlag)
-        Unk7F054400(a_pInstance, a_pObject);
+        RenderSkinInTwoPasses(a_pInstance, a_pObject);
     else
-        Unk7F054764(a_pInstance, a_pObject);
+        RenderWithSkin(a_pInstance, a_pObject);
 }
 
 extern TINT lbl_80197338 __asm__("lbl_80197338");
@@ -132,7 +132,7 @@ TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -
 // Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
 class TUnk80195918 {
 public:
-    TINT *Unk7F06CDA0(TINT a_iIndex) __asm__("Unk7F06CDA0__12TUnk7F06A114i");
+    TINT *GetPhase(TINT a_iIndex) __asm__("GetPhase__12TUnk7F06A114i");
     static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
 };
 
@@ -465,7 +465,7 @@ void AModelInstance::SetFXBlendMode2()
     }
 }
 
-// Calls Unk7F050240(1) on every FX mesh's materials (CA5C) or (0) (CB24).
+// Calls SetUVMode(1) on every FX mesh's materials (CA5C) or (0) (CB24).
 void AModelInstance::Unk7F05CA5C()
 {
     if (HasFXMaterial() == 1) {
@@ -477,7 +477,7 @@ void AModelInstance::Unk7F05CA5C()
                 for (TINT i = 0; i < 3; i++) {
                     AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[i];
                     if (pMaterial)
-                        pMaterial->Unk7F050240(1);
+                        pMaterial->SetUVMode(1);
                 }
             }
         }
@@ -495,7 +495,7 @@ void AModelInstance::Unk7F05CB24()
                 for (TINT i = 0; i < 3; i++) {
                     AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[i];
                     if (pMaterial)
-                        pMaterial->Unk7F050240(0);
+                        pMaterial->SetUVMode(0);
                 }
             }
         }
@@ -540,7 +540,7 @@ void AModelInstance::Unk7F05CD80(TINT a_iUnk)
     }
 }
 
-// Calls Unk7F050260 / Unk7F050248 on the FX materials of the meshes.
+// Calls SetUVWrap / SetUVOffset on the FX materials of the meshes.
 void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
 {
     TModel *pModel = ModelOf(this);
@@ -551,7 +551,7 @@ void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
             if (pMesh->IsA(&AFXMesh::ms_oClass)) {
                 AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
                 if (pMaterial)
-                    pMaterial->Unk7F050260(a_iUnk1, 1);
+                    pMaterial->SetUVWrap(a_iUnk1, 1);
             }
         }
     }
@@ -567,7 +567,7 @@ void AModelInstance::SetFXMeshValues(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk
             if (pMesh->IsA(&AFXMesh::ms_oClass)) {
                 AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
                 if (pMaterial)
-                    pMaterial->Unk7F050248(a_fUnk1, a_iUnk1, a_fUnk2);
+                    pMaterial->SetUVOffset(a_fUnk1, a_iUnk1, a_fUnk2);
             }
         }
     }
@@ -745,14 +745,14 @@ void AModelInstance::FaceCamera()
 
 void AModelInstance::Unk7F05D82C()
 {
-    TINT *pEntry = TUnk80195918::ms_pSingleton->Unk7F06CDA0(0);
+    TINT *pEntry = TUnk80195918::ms_pSingleton->GetPhase(0);
     m_aiUnk98[0] = pEntry[0];
     m_aiUnk98[1] = pEntry[1];
 }
 
 void AModelInstance::Unk7F05D870()
 {
-    TINT *pEntry = TUnk80195918::ms_pSingleton->Unk7F06CDA0(1);
+    TINT *pEntry = TUnk80195918::ms_pSingleton->GetPhase(1);
     m_aiUnk98[0] = pEntry[0];
     m_aiUnk98[1] = pEntry[1];
 }

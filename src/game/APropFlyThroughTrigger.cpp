@@ -15,9 +15,9 @@ TDEFINE_CLASS(APropFlyThroughTrigger, APropTrigger, 0x10000, 16);
 void APropFlyThroughTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
-    a_pProperties->Unk7F069F8C(m_strCameraAnim, "CameraAnim");
-    a_pProperties->Unk7F069C10(m_oUnk100.m_fDuration, "Duration");
-    a_pProperties->Unk7F069F8C(m_strOnEndTarget, "OnEndTarget");
+    a_pProperties->GetString(m_strCameraAnim, "CameraAnim");
+    a_pProperties->GetFloat(m_oUnk100.m_fDuration, "Duration");
+    a_pProperties->GetString(m_strOnEndTarget, "OnEndTarget");
 }
 
 void APropFlyThroughTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

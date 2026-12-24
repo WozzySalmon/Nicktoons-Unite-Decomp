@@ -13,7 +13,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1004-L1005 -->
 - **Stack slot order:** aggregates get their frame slot when they are declared (first declared, lowest address); an address-taken scalar such as `TFLOAT fLength` passed by reference gets its slot at the end of the function, above everything else. A `TMatrix44 m = TMatrix44::IDENTITY; ... m.m_f41 = start` is how the translation row of such a matrix overlaps a separate-looking vector copy in the asm. The same holds for a by-value call result: `TVector4 vTry = Owner()->Get() + vDir * f;` gives `vTry` its slot before the call's temporary, while a named `TVector4 vCentre = Owner()->Get();` on the line before puts `vCentre` first. When the asm keeps several copies of one vector in separate slots (`0x28 -> 0x8 -> 0x18`), declaring the copies (`TVector4 vTest; TVector4 vPos;`) at the top of the function and assigning them later reproduces it; initialising each at its use lets GCC reuse dead inline temporaries' slots (AGndMotorComponent fn_7F0B6D54).
   - **An 8-byte plain struct or two-pointer array is not an "aggregate" here:** it fits a register pair, so like an address-taken scalar it gets its slot where its address is first taken as a whole (`h(ev)`, `&ev`; `ev[0] = p` doesn't count), and such objects are laid out in that order, lowest first, whatever the declaration order. A 12-byte struct, or an 8-byte one with a user-declared copy constructor or destructor, gets its slot at the declaration, below all of them. So when a two-word event sits below `TINT iX, iY` whose addresses go to a call before the event is filled, the event type has a user copy constructor (TGUIScreen's `TGUIRolloverEvent`). An empty default constructor or a two-argument one alone doesn't change the slot.
-  - **The store that fills an address-taken scalar stays where it is declared:** `TFLOAT fDistance = a_fDistance;` (passed by reference to a call) stores its slot at the declaration, so when the original stores it before an inline constructor's loop (`TUnk7F063540Hits oHits;` clearing 256 entries) and the build after it, declare the scalar before the object (TUnk7F1E16F0 `Unk7F1E194C`, 36 to 20 differing).
+  - **The store that fills an address-taken scalar stays where it is declared:** `TFLOAT fDistance = a_fDistance;` (passed by reference to a call) stores its slot at the declaration, so when the original stores it before an inline constructor's loop (`TUnk7F063540Hits oHits;` clearing 256 entries) and the build after it, declare the scalar before the object (TUnk7F1E16F0 `UpdateAt`, 36 to 20 differing).
 
 <!-- archive: L1011-L1011 -->
 - **Padding that the copies skip is alignment:** if the original's compiler-generated `operator=` copies only some words of a struct (gaps at 0x4-0xF before a vector), the gap is alignment, not a padding member (a `TUINT8 m_aUnk[0xC]` member is copied too). `TVector4 m_v __attribute__((aligned(16)));` reproduces it; ProDG doesn't align stack locals past 8, so frames don't change.
@@ -102,7 +102,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   taken (`const T &` value, `TBOOL &` flag) get their slots after the
   aggregate temporaries.
 
-## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1840-L1840 -->
 - **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/Unk7F0115C4.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range. The same happens when the previous unit is `Matching` and its range is longer than its compiled object (a symbol sized 8 for a 4-byte singleton, no label on the last 4 bytes): shrink that range to the compiled size, fix the symbol's size, and put `align:4` on the next unit's line, so dtk makes a gap object for the 4 bytes (game/Unk7F1E14E0 before game/Unk7F1E16F0).
@@ -129,7 +129,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   no instruction touches it; it stays busy through the body's first
   statement, so a vector declared there gets a fresh slot and the next
   local reuses the busy one. That is the layout of TUnk7F1DB3D8
-  `fn_7F1DBA54` and TUnk7F1DC898Beam `Unk7F1DD090` (`vHit` after the hits
+  `fn_7F1DBA54` and TUnk7F1DC898Beam `Update` (`vHit` after the hits
   buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
   the next local). The wrapper form itself changes those functions'
   register allocation (152 differ), so their real source is still open.
@@ -143,7 +143,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `AddMoveConstraints` (0, either loop `if`), AFleabotBoss `GetWantedFacing`
   and Unk7F064A8C `fn_7F065F5C` (1), TUnk7F057970 `fn_7F0587AC` (4: the
   slot keeps `Multiply`'s freed inline frame from being reused),
-  AGndMotorComponent `Unk7F0B6918` (5). It is a padding trick: never
+  AGndMotorComponent `PushOutOfEntity` (5). It is a padding trick: never
   commit it; use it to know where to look for the real source.
 
 ## Findings from AAISteer::AttemptSteer (stack slots of vector temporaries)
@@ -411,7 +411,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 ## Struct copies that tell how a struct got there (TUnk801956B4's command queue)
 
-- **A dead 16-byte stack copy after every struct assignment is an `operator=` that returns the struct by value.** When each copy stores the source words to the destination and then the same registers to a stack temporary nobody reads, the struct has `TUnkCommand operator=(const TUnkCommand &a) { ...; return *this; }` (TUnk801956B4's queue, `TUnk7F1C8B04::Unk7F1C9470`). A by-value *parameter* gives the other order (copy to the stack first, then reload it). A unit that copies the same struct with no temporary copy-constructs it instead: AInGameMainMenuState's constructor puts `m_oCommand(a_oCommand)` in its initialiser list (the other members there too keep the store order).
+- **A dead 16-byte stack copy after every struct assignment is an `operator=` that returns the struct by value.** When each copy stores the source words to the destination and then the same registers to a stack temporary nobody reads, the struct has `TUnkCommand operator=(const TUnkCommand &a) { ...; return *this; }` (TUnk801956B4's queue, `TUnk7F1C8B04::RejoinDevice`). A by-value *parameter* gives the other order (copy to the stack first, then reload it). A unit that copies the same struct with no temporary copy-constructs it instead: AInGameMainMenuState's constructor puts `m_oCommand(a_oCommand)` in its initialiser list (the other members there too keep the store order).
 - **How a stack copy is addressed shows where it came from.** A by-value argument copy stores its first word at a fixed offset and the rest through a pointer register (`addi r30,r1,8; stw r10,8(r1); stw r11,4(r30)`). A function's by-value return value (`x.GetCommand()`, `return *this;`) stores all words at fixed offsets. So a compare whose left copy uses fixed offsets and right copy a pointer is `a.GetCommand() == b` with `TBOOL operator==(TUnkCommand) const`.
 - **A temporary bound to `this` or a reference keeps its slot to the end of the block**, so a later temporary (an `Iterator(it)` copy for `Erase`) takes the other freed slot. Use that to choose between a free `operator==(T, T)` and a member one. An inline accessor called on a by-value copy does the same (`x.GetSecond().GetIdString()` keeps the copy's slot to the end of the block), while reading the member directly (`x.GetSecond().m_strId.m_pBuffer`) frees it at the end of the statement (ASSeqController `RemoveUnusedActors`, whose original uses both forms).
 

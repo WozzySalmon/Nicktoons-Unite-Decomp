@@ -87,7 +87,7 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     else
         oMatrix.LookAtDirection(rDirection, rDown);
 
-    m_oModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("crocker_missile", 0));
+    m_oModel = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("crocker_missile", 0));
     m_oModel->SetVisible(0);
     m_oModel->SetPosition(a_rUnk10);
     m_oModel->SetMatrix(oMatrix);
@@ -95,7 +95,7 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     m_fTime = 0.0f;
     m_iState = 1;
     for (TINT i = 0; i < 2; i++) {
-        m_aRings[i] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_spawnring", 0));
+        m_aRings[i] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_spawnring", 0));
         m_aRings[i]->SetVisible(0);
         m_aRings[i]->SetBlendModeByClass();
         m_aRings[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -218,13 +218,13 @@ void AProjectileCrockerPowerDrain::Unk06()
     AModelInstance *pModel = m_oModel.Get();
     if (pModel) {
         m_oModel = TNULL;
-        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
     }
     for (TINT i = 0; i < 2; i++) {
         if (m_aRings[i]) {
             AModelInstance *pRing = m_aRings[i];
             m_aRings[i] = TNULL;
-            TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pRing);
+            TUnk7F05EF50::ms_pSingleton->DestroyInstance(pRing);
         }
     }
     StopEffects();

@@ -32,7 +32,7 @@ TUnk7F1E5474::TUnk7F1E5474()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_ppoppervacuum", 0);
-        m_pModel1 = pManager->Unk7F05F25C(oName);
+        m_pModel1 = pManager->CreateInstance(oName);
     }
     m_pModel1->SetMatrix(TMatrix44::IDENTITY);
     m_pModel1->Unk7F05CD80(1);
@@ -44,7 +44,7 @@ TUnk7F1E5474::TUnk7F1E5474()
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_ppoppervacuumadd", 0);
-        m_pModel2 = pManager->Unk7F05F25C(oName);
+        m_pModel2 = pManager->CreateInstance(oName);
     }
     m_pModel2->SetMatrix(TMatrix44::IDENTITY);
     m_pModel2->SetBlendModeAlpha();
@@ -63,12 +63,12 @@ TUnk7F1E5474::~TUnk7F1E5474()
     AModelInstance *pModel = m_pModel1;
     if (pModel) {
         m_pModel1 = (AModelInstance *)TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
     pModel = m_pModel2;
     if (pModel) {
         m_pModel2 = (AModelInstance *)TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 

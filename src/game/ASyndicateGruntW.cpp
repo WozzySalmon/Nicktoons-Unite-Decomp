@@ -22,7 +22,7 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
     m_iUnk180 = m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnkC;
     {
         TString8 oName("gruntwhlmt", TNULL);
-        m_pModel430 = pManager->Unk7F05F25C(oName);
+        m_pModel430 = pManager->CreateInstance(oName);
     }
     m_pModel430->SetVisible(0);
     m_pModel430->SetBlendModeAlpha();
@@ -37,7 +37,7 @@ ASyndicateGruntW::~ASyndicateGruntW()
     if (m_pModel430) {
         AModelInstance *pModel = m_pModel430.Get();
         m_pModel430 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        lbl_801958A0->DestroyInstance(pModel);
     }
 }
 

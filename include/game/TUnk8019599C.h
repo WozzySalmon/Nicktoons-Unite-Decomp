@@ -198,7 +198,7 @@ public:
 class TUnk8019599C {
 public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
-    // 0x4: a table of ints: Unk7F0768D4 reads a hit's damage from it, and
+    // 0x4: a table of ints: GetAttackDamage reads a hit's damage from it, and
     // AEnemy scales the damage by its first word (a percentage).
     TINT *m_piUnk04;
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it

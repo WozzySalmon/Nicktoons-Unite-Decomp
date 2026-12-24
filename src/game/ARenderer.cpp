@@ -65,7 +65,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F1ACA78.h"
 
-TBOOL Unk7F062284(ARenderer *) __asm__("fn_7F062284");
+TBOOL CreateRenderer(ARenderer *) __asm__("fn_7F062284");
 
 // The movie player's slots up to the one this unit calls.
 class AMoviePlayerSlots {
@@ -109,7 +109,7 @@ void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__
 
 void Unk7F2BA864(TUnk7F2BA68C *a_pGUI) __asm__("fn_7F2BA864");
 
-void Unk7F05FD70(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F05FD70__12TUnk7F05EF50f");
+void Update(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__12TUnk7F05EF50f");
 
 // The viewport manager's update, which the original calls with the frame time in f1.
 void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Render__21AMultiViewportManager");
@@ -118,7 +118,7 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 
-void Unk7F060400() __asm__("Unk7F060400__12TUnk7F05EF50");
+void DestroyMaterials() __asm__("DestroyMaterials__12TUnk7F05EF50");
 
 template <class T>
 static inline void DestroyShader(T *a_pShader)
@@ -152,9 +152,9 @@ void Unk7F0353A8(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03
 
 void Unk7F03540C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03540C__12TUnk7F03534C");
 
-void Unk7F1D8CD0(void *a_pThis) __asm__("Unk7F1D8CD0__12TUnk80195D30");
+void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__12TUnk80195D30");
 
-void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("Unk7F05FE2C__12TUnk7F05EF50");
+void Render(TUnk7F05EF50 *a_pThis) __asm__("Render__12TUnk7F05EF50");
 
 void Unk7F21F6E0(void *a_pThis) __asm__("Unk7F21F6E0__12TUnk7F21D4E8");
 
@@ -258,7 +258,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             if (g_oTheApp.m_unk78 == 0) {
                 TINT iData;
                 m_oEmitter.Throw(&iData);
-                Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
+                ::Update(lbl_801958A0, a_fDeltaTime);
             }
             Render(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
         } else {
@@ -292,7 +292,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
 TBOOL ARenderer::Init()
 {
     TOrderTable::CreateStaticData(0x244, 0x7D0);
-    return Unk7F062284(this) == 1;
+    return CreateRenderer(this) == 1;
 }
 
 // The fog colour from 0 to 255. The name is made up.
@@ -312,7 +312,7 @@ TBOOL ARenderer::Unk55CD0()
     (new ASpriteShaderHAL)->Create();
     CreateMainViewport();
     new AModelLoader;
-    AModelLoader::Unk7F0603E0();
+    AModelLoader::CreateMaterials();
     new AKeyFrameLibraryManager;
     TUnk80195864 *pLight = lbl_80195864;
     TINT iR = pLight->m_aucUnk18[0];
@@ -328,7 +328,7 @@ TBOOL ARenderer::Unk55CD0()
         pContext->m_eFlags |= TRenderContext::FLAG_FOG;
     else
         pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
-    Unk7F057580();
+    SetAmbientColour();
     return TTRUE;
 }
 
@@ -359,7 +359,7 @@ void ARenderer::Shutdown()
         delete m_pUnkC;
     if (m_pUnk10)
         delete m_pUnk10;
-    Unk7F060400();
+    DestroyMaterials();
     if (AModelLoader::ms_pSingleton)
         delete AModelLoader::ms_pSingleton;
     if (AKeyFrameLibraryManager::ms_pSingleton)
@@ -401,7 +401,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     if (g_oTheApp.m_unk78 == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
-        Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
+        ::Update(lbl_801958A0, a_fDeltaTime);
     }
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TViewport *pViewport = m_pUnk8;
@@ -452,13 +452,13 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (TUnk80195C20::ms_pSingleton == TNULL)
             bUnk1 = TFALSE;
         if (bUnk1)
-            TUnk80195C20::ms_pSingleton->Unk7F16D528();
+            TUnk80195C20::ms_pSingleton->UpdateBillboards();
         TBOOL bUnk2 = TTRUE;
         if (lbl_80195D30 == TNULL)
             bUnk2 = TFALSE;
         if (bUnk2)
-            Unk7F1D8CD0(lbl_80195D30);
-        Unk7F05FE2C(lbl_801958A0);
+            UpdateManagerBillboards(lbl_80195D30);
+        Render(lbl_801958A0);
         TBOOL bModels = TTRUE;
         if (TUnk80195870::ms_pSingleton == TNULL)
             bModels = TFALSE;

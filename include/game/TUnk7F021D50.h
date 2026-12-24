@@ -39,7 +39,7 @@ public:
 
     TPString8 m_strName;               // 0x8
     TUnk7F021D50Sets m_oSets;          // 0xC..0x1F
-    TUnk7F05ABDC *m_pUnk20;           // 0x20: the loaded model (TUnk7F05EF50::Unk7F05F088)
+    TUnk7F05ABDC *m_pUnk20;           // 0x20: the loaded model (TUnk7F05EF50::FindModel)
 };
 
 #endif

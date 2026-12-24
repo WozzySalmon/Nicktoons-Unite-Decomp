@@ -23,9 +23,9 @@ class TString8;
 class TUnk7F1D8D04 {
 public:
     TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk);
-    void Unk7F1D8D90() __asm__("fn_7F1D8D90");
+    void Update() __asm__("fn_7F1D8D90");
     // Clears the shared model pointer (lbl_80195D38).
-    static void Unk7F1D8D84();
+    static void ClearSharedModel();
 
     struct Link {
         TUnk7F1D8D04 *m_pUnk0;
@@ -44,9 +44,9 @@ class TUnk7F1D9410 : public TSingleton<TUnk7F1D9410> {
 public:
     TUnk7F1D9410();
     virtual ~TUnk7F1D9410();
-    void Unk7F1D947C(void *a_pOwner, TFLOAT a_fUnk);
-    void Unk7F1D94B8();
-    void Unk7F1D9558();
+    void AddShadow(void *a_pOwner, TFLOAT a_fUnk);
+    void Update();
+    void Clear();
 
     T2DynamicVector<TUnk7F1D8D04> m_oList;  // 0x4
 };
@@ -61,10 +61,10 @@ class TUnk7F1D9EBC {
 public:
     TUnk7F1D9EBC();
     virtual ~TUnk7F1D9EBC();
-    void Unk7F1DA1A4(TINT a_iKey);
-    void Unk7F1DA2C8();
-    TBOOL Unk7F1DA328(TFLOAT a_fDeltaTime);
-    void Unk7F1DA56C();
+    void Start(TINT a_iKey);
+    void Restart();
+    TBOOL Update(TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
 
     TINT m_iKey;                // 0x0
     TFLOAT m_fTimer;            // 0x4
@@ -81,11 +81,11 @@ public:
 class TUnk7F1DA5E4 {
 public:
     TUnk7F1DA5E4();
-    TINT Unk7F1DA820(TFLOAT a_fDeltaTime);
-    void Unk7F1DA6C0(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
-    void Unk7F1DA7D0();
-    void Unk7F1DAA84();
-    // The ring is free while its timer is not above 0 (TUnk7F1D9754::Unk7F1D9D18).
+    TINT Update(TFLOAT a_fDeltaTime);
+    void Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
+    void Restart();
+    void FollowEntity();
+    // The ring is free while its timer is not above 0 (TUnk7F1D9754::FindFreeRing).
     TFLOAT GetTimer() const { return m_fTimer; }
 
     TINT m_iKey;            // 0x0
@@ -95,7 +95,7 @@ public:
     TFLOAT m_fUnk18;        // 0x18
     TUnk7F1E4F50 m_oUnk1C;  // 0x1C
     TUnk7F1E4F50 m_oUnk60;  // 0x60
-    TFLOAT m_fUnkA4;        // 0xA4: the scale Unk7F1DA6C0 is given
+    TFLOAT m_fUnkA4;        // 0xA4: the scale Start is given
 };
 
 // The object lbl_80195D48 points to (constructor fn_7F1D9754): six glows, then
@@ -104,16 +104,16 @@ class TUnk7F1D9754 : public TSingleton<TUnk7F1D9754> {
 public:
     TUnk7F1D9754() __asm__("fn_7F1D9754");
     virtual ~TUnk7F1D9754();
-    void Unk7F1D9818(TINT a_iKey);
-    // Unk7F1D9898 with row 2 (AGorillaBehaviour passes its owner).
-    void Unk7F1D9870(TINT a_iKey);
-    void Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk);
-    void Unk7F1D9B38(TFLOAT a_fDeltaTime);
-    void Unk7F1D9C68();
-    TUnk7F1D9EBC *Unk7F1D9CE4();
-    TUnk7F1DA5E4 *Unk7F1D9D18(TINT a_iRow) __asm__("fn_7F1D9D18");
-    TUnk7F1D9EBC *Unk7F1D9D60(TINT a_iKey);
-    TUnk7F1DA5E4 *Unk7F1D9DA0(TINT a_iKey, TINT a_iRow);
+    void StartGlow(TINT a_iKey);
+    // StartRing with row 2 (AGorillaBehaviour passes its owner).
+    void StartStunRing(TINT a_iKey);
+    void StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk);
+    void Update(TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
+    TUnk7F1D9EBC *FindFreeGlow();
+    TUnk7F1DA5E4 *FindFreeRing(TINT a_iRow) __asm__("fn_7F1D9D18");
+    TUnk7F1D9EBC *FindGlow(TINT a_iKey);
+    TUnk7F1DA5E4 *FindRing(TINT a_iKey, TINT a_iRow);
 
     AParticleEmitter *m_apUnk04[4]; // 0x4
     AParticleEmitter *m_pUnk14;   // 0x14
@@ -170,14 +170,14 @@ class TUnk7F1DC898Beam {
 public:
     TUnk7F1DC898Beam();
     ~TUnk7F1DC898Beam();
-    void Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
-    void Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_rEnd);
-    void Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
-    void Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DD554");
-    void Unk7F1DD880();
-    void Unk7F1DD8F0();
-    void Unk7F1DD960();
-    void Unk7F1DDA30();
+    void Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
+    void Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd);
+    void Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
+    void StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DD554");
+    void UpdateBillboards();
+    void StopHitEffects();
+    void MoveHitEffects();
+    void Stop();
 
     TBOOL IsUnk6CSet() const { return m_iUnk6C != 0; }
     void SetOwner(void *a_pOwner) { m_pOwner = a_pOwner; }
@@ -210,12 +210,12 @@ class TUnk7F1DDAA8Aim {
 public:
     TUnk7F1DDAA8Aim();
     ~TUnk7F1DDAA8Aim();
-    void Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+    void Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
-    void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget);
-    void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE254");
-    void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
-    void Unk7F1DE964();
+    void Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget);
+    void Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE254");
+    void StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
     TBOOL IsAiming() const { return m_iUnk6C != 0; }
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
@@ -237,12 +237,12 @@ class TUnk7F1DE9D0 {
 public:
     TUnk7F1DE9D0();
     ~TUnk7F1DE9D0();
-    void Unk7F1DEA7C(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+    void Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
-    void Unk7F1DEE74(const TVector4 &a_rStart, const TVector4 &a_rEnd);
-    void Unk7F1DEEFC();
-    void Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DF154");
-    void Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DF410");
+    void Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd);
+    void PlaceModels();
+    void Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DF154");
+    void StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DF410");
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     TUnk7F1F6E64 m_aoValues[2];            // 0x18

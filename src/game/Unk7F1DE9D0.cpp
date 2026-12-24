@@ -58,14 +58,14 @@ TUnk7F1DE9D0::TUnk7F1DE9D0()
     m_fUnk7C = -1.0f;
 }
 
-void TUnk7F1DE9D0::Unk7F1DEA7C(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+void TUnk7F1DE9D0::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
     m_fUnk84 = a_f3;
     for (TINT i = 0; i < 3; i++) {
-        m_aoModels[i][0] = lbl_801958A0->Unk7F05F25C(a_rName1);
-        m_aoModels[i][1] = lbl_801958A0->Unk7F05F25C(a_rName2);
+        m_aoModels[i][0] = lbl_801958A0->CreateInstance(a_rName1);
+        m_aoModels[i][1] = lbl_801958A0->CreateInstance(a_rName2);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
@@ -83,22 +83,22 @@ TUnk7F1DE9D0::~TUnk7F1DE9D0()
             AModelInstance *pModel = m_aoModels[i][j];
             if (pModel != TNULL) {
                 m_aoModels[i][j] = TNULL;
-                lbl_801958A0->Unk7F05F410(pModel);
+                lbl_801958A0->DestroyInstance(pModel);
             }
         }
     }
 }
 
-void TUnk7F1DE9D0::Unk7F1DEE74(const TVector4 &a_rStart, const TVector4 &a_rEnd)
+void TUnk7F1DE9D0::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
     m_vUnk40 = a_rEnd;
     m_iUnk78 = 1;
     m_fUnk7C = 1.0f;
     m_vUnk90 = a_rStart;
-    Unk7F1DEEFC();
+    PlaceModels();
 }
 
-void TUnk7F1DE9D0::Unk7F1DEEFC()
+void TUnk7F1DE9D0::PlaceModels()
 {
     TVector4 vDirection = m_vUnk40 - m_vUnk90;
     TFLOAT fLength = vDirection.Magnitude();
@@ -123,7 +123,7 @@ void TUnk7F1DE9D0::Unk7F1DEEFC()
     }
 }
 
-void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void TUnk7F1DE9D0::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk78 == 0)
         return;
@@ -159,8 +159,8 @@ void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     }
 
     m_vUnk90 = a_rStart;
-    Unk7F1DEEFC();
-    Unk7F1DF410(a_rStart, a_fDeltaTime);
+    PlaceModels();
+    StretchModels(a_rStart, a_fDeltaTime);
     switch (m_iUnk78) {
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk7C;
@@ -188,7 +188,7 @@ void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DE9D0Weights[2] = {0.5f, 1.0f};
 
-void TUnk7F1DE9D0::Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
+void TUnk7F1DE9D0::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     TVector4 vDirection = m_vUnk40 - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
