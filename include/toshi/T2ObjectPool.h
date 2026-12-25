@@ -5,7 +5,7 @@
 
 // OpenBarnyard's object pools: an allocator that hands out fixed-size
 // objects from a free list. The free-list functions are out of line here,
-// in game/Unk7F29A52C.cpp. Unlike OpenBarnyard,
+// in game/T2ObjectPool.cpp. Unlike OpenBarnyard,
 // the allocator functions are the template's: the game has a copy of each
 // for every T.
 class T2GenericObjectPool : public T2Allocator {

@@ -86,7 +86,7 @@ void APagedParticles::Render()
     TINT iFrame = 0;
     do {
         TINT iMin = GetDataSize(1);
-        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
+        AParticleQuadBatch *pBatch = g_pParticleManager->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -143,10 +143,10 @@ void APagedParticles::Render()
             pBatch->SetColour(iVertex2, rColour);
             pBatch->SetColour(iVertex3, rColour);
             TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fStartSize - m_fEndSize) + m_fEndSize;
-            vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
-            vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
-            vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);
-            vCorner3.Multiply(g_pParticleManagerView->m_vCornerTopRight, fSize);
+            vCorner0.Multiply(g_pParticleManager->m_vCornerBottomLeft, fSize);
+            vCorner1.Multiply(g_pParticleManager->m_vCornerTopLeft, fSize);
+            vCorner2.Multiply(g_pParticleManager->m_vCornerBottomRight, fSize);
+            vCorner3.Multiply(g_pParticleManager->m_vCornerTopRight, fSize);
             TVector4 &rPos = m_oPositions[i];
             i++;
             pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), rPos.AsVector3());

@@ -1,10 +1,8 @@
-// Unit 0x7F29A52C-0x7F29A5A8: a singly linked free list of fixed-size
-// items. Not in the other Toshi games: the names are unknown.
-// Its .rodata is only the "bad_alloc" at 0x800AE678. The block before it
-// (0x800AE610-0x800AE678) is another "bad_alloc" and a vtable of 9 pure
-// virtual functions that nothing uses: a source file with no code of its
-// own, whose class isn't known. A free list has no virtual functions, so
-// the vtable is taken to be that other file's.
+// Unit 0x7F29A52C-0x7F29A5A8: the free list of Toshi's object pools
+// (include/toshi/T2ObjectPool.h). Its .rodata is the "bad_alloc" at 0x800AE678.
+// The block before it (0x800AE610-0x800AE678) is another "bad_alloc" and a
+// vtable of 9 pure virtual functions that nothing uses: a source file with no
+// code of its own.
 
 #include <new>
 #include "toshi/T2ObjectPool.h"

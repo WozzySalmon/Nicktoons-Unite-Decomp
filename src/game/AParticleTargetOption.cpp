@@ -1,8 +1,8 @@
-// Unit 0x7F026294-0x7F02633C: AParticleTargetOption, the emitter-position option of
+// Unit 0x7F026294-0x7F02633C: AParticleTargetOption, the "Target" option of
 // AAnimationBreakpointParticles (a file of its own: the original's
 // _GLOBAL_.I/.D pair of the next file is named after its GetClass).
 // No "bad_alloc": the original has no .rodata for this file.
-#include "game/AParticleManager.h"
+#include "game/AAnimationBreakpointParticles.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strTarget;

@@ -30,10 +30,10 @@ void AMilkParticles::Reset()
 
 void AMilkParticles::CopyViewCorners()
 {
-    m_vCornerAxis2 = g_pParticleManagerView->m_vCornerTopLeft;
-    m_vCornerAxis0 = g_pParticleManagerView->m_vCornerBottomLeft;
-    m_vCornerAxis3 = g_pParticleManagerView->m_vCornerTopRight;
-    m_vCornerAxis1 = g_pParticleManagerView->m_vCornerBottomRight;
+    m_vCornerAxis2 = g_pParticleManager->m_vCornerTopLeft;
+    m_vCornerAxis0 = g_pParticleManager->m_vCornerBottomLeft;
+    m_vCornerAxis3 = g_pParticleManager->m_vCornerTopRight;
+    m_vCornerAxis1 = g_pParticleManager->m_vCornerBottomRight;
     m_vCornerAxis2.Normalise();
     m_vCornerAxis0.Normalise();
     m_vCornerAxis3.Normalise();
@@ -90,7 +90,7 @@ void AMilkParticles::Render()
     do {
         ASysMesh::LockBuffer oLock;
         TINT iMin = GetDataSize(1);
-        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
+        AParticleQuadBatch *pBatch = g_pParticleManager->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -146,10 +146,10 @@ void AMilkParticles::Render()
             pBatch->SetColour(iVertex2, rColour);
             pBatch->SetColour(iVertex3, rColour);
             TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fStartSize - m_fEndSize) + m_fEndSize;
-            vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
-            vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
-            vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);
-            vCorner3.Multiply(g_pParticleManagerView->m_vCornerTopRight, fSize);
+            vCorner0.Multiply(g_pParticleManager->m_vCornerBottomLeft, fSize);
+            vCorner1.Multiply(g_pParticleManager->m_vCornerTopLeft, fSize);
+            vCorner2.Multiply(g_pParticleManager->m_vCornerBottomRight, fSize);
+            vCorner3.Multiply(g_pParticleManager->m_vCornerTopRight, fSize);
             if (m_iCurved != 0) {
                 TFLOAT fTime = m_fTime - m_oSpawnTimes[i];
                 vCorner0 = GetCurvePosition(fTime, m_vCornerAxis0, vCorner0);

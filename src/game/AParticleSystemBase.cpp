@@ -196,7 +196,7 @@ TBOOL AParticleSystemBase::IsInView() { return IsVisible(&m_vEmitPosition, 7.0f)
 
 TBOOL AParticleSystemBase::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 {
-    AParticleManager *pView = g_pParticleManagerView;
+    AParticleManager *pView = g_pParticleManager;
     TUINT uiCount = pView->m_iPlaneCount;
     TVector4 *pPlanes = pView->m_avWorldPlanes;
     if (!pPlanes)

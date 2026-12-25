@@ -190,7 +190,7 @@ AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
     m_avWorldPlanes[3] = TVector4::VEC_NEGY;
     m_avWorldPlanes[4] = TVector4::VEC_POSZ;
     m_avWorldPlanes[5] = TVector4::VEC_NEGZ;
-    g_pParticleManagerView = this;
+    g_pParticleManager = this;
 }
 
 AParticleDefinitionNode::~AParticleDefinitionNode() {}

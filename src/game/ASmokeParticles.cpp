@@ -67,7 +67,7 @@ void ASmokeParticles::Render()
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
     do {
         TINT iMin = GetDataSize(1);
-        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
+        AParticleQuadBatch *pBatch = g_pParticleManager->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -107,10 +107,10 @@ void ASmokeParticles::Render()
             pBatch->SetColour(iVertex2, m_oColours[i]);
             pBatch->SetColour(iVertex3, m_oColours[i]);
             TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fStartSize - m_fEndSize) + m_fEndSize;
-            vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
-            vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
-            vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);
-            vCorner3.Multiply(g_pParticleManagerView->m_vCornerTopRight, fSize);
+            vCorner0.Multiply(g_pParticleManager->m_vCornerBottomLeft, fSize);
+            vCorner1.Multiply(g_pParticleManager->m_vCornerTopLeft, fSize);
+            vCorner2.Multiply(g_pParticleManager->m_vCornerBottomRight, fSize);
+            vCorner3.Multiply(g_pParticleManager->m_vCornerTopRight, fSize);
             pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), m_oPositions[i].AsVector3());
             pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), m_oPositions[i].AsVector3());
             pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), m_oPositions[i].AsVector3());

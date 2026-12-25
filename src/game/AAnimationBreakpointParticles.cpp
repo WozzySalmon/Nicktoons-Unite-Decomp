@@ -1,6 +1,7 @@
 // Unit 0x7F02633C-0x7F0269A4: AAnimationBreakpointParticles.
 #include <new>
 #include "game/AAnimatableObject.h"
+#include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleManager.h"
 // The original's .rodata has these two strings after the message of
 // TRenderName.h (which AAnimatableObject.h includes), before the vtable.
@@ -35,7 +36,7 @@ TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
     }
 
     a_pProperties->GetRequiredPropertyValue(m_strBone, g_strBoneName);
-    a_pProperties->GetRequiredPropertyValue(m_strDoubleSided, g_strEffect);
+    a_pProperties->GetRequiredPropertyValue(m_strEffect, g_strEffect);
     return bResult;
 }
 
@@ -51,7 +52,7 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
                 TVector4 vecPosition;
                 vecPosition = *(const TVector4 *)&oMatrix.m_f41;
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-                    m_strDoubleSided, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    m_strEffect, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 m_pEffect = pEffect;
                 if (pEffect)
                     pEffect->AttachToBone(pTarget->GetModelRef(), iBone, TTRUE, TTRUE);

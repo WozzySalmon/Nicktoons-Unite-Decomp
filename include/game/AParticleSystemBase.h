@@ -46,7 +46,7 @@ public:
     virtual void ApplySettings(void *a_pNode);
 
     // Tests the sphere at a_pCentre (radius a_fRadius) against the planes of
-    // the current view (AParticleManager::ms_pSingleton).
+    // the current view (g_pParticleManager).
     TBOOL IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius);
 
     // Texture coordinates of frame a_iFrame of a sprite sheet laid out as

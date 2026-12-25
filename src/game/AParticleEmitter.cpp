@@ -625,7 +625,7 @@ void AParticleEmitter::Render()
     it = m_oParticleList.Begin();
     do {
         TINT iVertices = ((AParticleSystemBase *)m_pData->m_pSystem->m_pOwner)->GetDataSize(1);
-        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iVertices, m_pData->m_pType->m_pMaterial);
+        AParticleQuadBatch *pBatch = g_pParticleManager->GetBatch(uiVerticesLeft, iVertices, m_pData->m_pType->m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;

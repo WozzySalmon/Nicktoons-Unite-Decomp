@@ -409,7 +409,7 @@ game/AAnimationBreakpoint.cpp:
 	.rodata     start:0x800479C8 end:0x80047A58
 	.bss        start:0x800E8B10 end:0x800E8B40
 
-game/AAnimationRequest.cpp:
+game/AAnimationEvent.cpp:
 	.vmtext     start:0x7F022DFC end:0x7F022F6C
 	.rodata     start:0x80047A58 end:0x80047A68
 
@@ -819,7 +819,7 @@ game/ARenderer.cpp:
 	.vmtext     start:0x7F055728 end:0x7F0574E4
 	.rodata     start:0x8004ECA8 end:0x8004EDD0
 
-game/Unk7F0574E4.cpp:
+game/ARendererLighting.cpp:
 	.vmtext     start:0x7F0574E4 end:0x7F057970
 	.rodata     start:0x8004EE48 end:0x8004EEF0
 
@@ -887,7 +887,7 @@ game/ALoadingScreenViewport.cpp:
 	.rodata     start:0x8004F840 end:0x8004F920
 	.sbss       start:0x80197354 end:0x80197358
 
-game/Unk7F062310.cpp:
+game/ARendererCreate.cpp:
 	.vmtext     start:0x7F062284 end:0x7F062634
 	.rodata     start:0x8004F920 end:0x8004FA30
 
@@ -920,7 +920,7 @@ game/ACollisionHelpers.cpp:
 	.vmtext     start:0x7F069444 end:0x7F069724
 	.rodata     start:0x8004FE90 end:0x8004FEA0
 
-game/ATeamFunctor.cpp:
+game/APhaseFunctor.cpp:
 	.vmtext     start:0x7F069724 end:0x7F069938
 	.rodata     start:0x8004FEA0 end:0x8004FF40
 
@@ -4871,7 +4871,7 @@ toshi/TGUITextureSectionBlock.cpp:
 	.rodata     start:0x800AD040 end:0x800AD0D0
 	.bss        start:0x8012E9F8 end:0x8012EA28
 
-game/Unk7F2847A4.cpp:
+game/TGUIPooledStrings.cpp:
 	.vmtext     start:0x7F2847A4 end:0x7F284820
 	.ctors      start:0x7F315134 end:0x7F315138
 	.rodata     start:0x800AD0DC end:0x800AD1AC
@@ -5121,7 +5121,7 @@ toshi/T2DynamicVector.cpp:
 	.vmtext     start:0x7F29A0DC end:0x7F29A52C
 	.rodata     start:0x800AE600 end:0x800AE610
 
-game/Unk7F29A52C.cpp:
+game/T2ObjectPool.cpp:
 	.vmtext     start:0x7F29A52C end:0x7F29A5A8
 	.rodata     start:0x800AE678 end:0x800AE684
 

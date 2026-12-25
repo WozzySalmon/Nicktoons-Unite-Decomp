@@ -19,7 +19,7 @@
 #include "toshi/PPropertyReader.h"
 
 // The pooled strings of the property names, in .sbss. They are registered in
-// the unit at 0x7F2847A4 (game/Unk7F2847A4.cpp) and have no names yet.
+// the unit at 0x7F2847A4 (game/TGUIPooledStrings.cpp) and have no names yet.
 extern TPString8 g_strEast;
 extern TPString8 g_strNext;
 extern TPString8 g_strNorth;
@@ -152,7 +152,7 @@ static TCountedStack<TGUIWidget *, 32> s_oAncestors1;
 static TCountedStack<TGUIWidget *, 32> s_oAncestors2;
 
 // The direction names' pooled strings are plain data in the string table's
-// unit (game/Unk7F2847A4.cpp has no destructors), reached through inline
+// unit (game/TGUIPooledStrings.cpp has no destructors), reached through inline
 // accessors. The table of their addresses is therefore filled at start-up
 // by the static initialiser and kept in .bss, as in the original.
 static inline TPString8 &GetStrNorth() { return g_strNorth; }
