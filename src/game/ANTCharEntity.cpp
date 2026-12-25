@@ -101,11 +101,11 @@ extern TPString8 g_strKnockDown;
 
 extern TPString8 g_strJumpDownSTATIC;
 
-extern TFLOAT g_fRunningJumpSpeed;
+TFLOAT g_fRunningJumpSpeed = 0.1f;
 
-extern TFLOAT g_fMinRunAnimSpeed;
+TFLOAT g_fMinRunAnimSpeed = 0.4f;
 
-extern TFLOAT g_fMinWalkAnimSpeed;
+TFLOAT g_fMinWalkAnimSpeed = 0.4f;
 
 extern TPString8 g_strDustPuff;
 

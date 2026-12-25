@@ -25,6 +25,8 @@
 #include "game/AInputDeviceManager.h"
 #include "toshi/TMath.h"
 
+ATokenManager *ATokenManager::ms_pSingleton = TNULL;
+
 ATokenManager::ATokenManager()
 {
     TUtil::MemClear(&m_aiOld[0], sizeof(m_aiOld));

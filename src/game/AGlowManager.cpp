@@ -25,6 +25,8 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
+template <> AGlowManager *TSingleton<AGlowManager>::ms_pSingleton = TNULL;
+
 extern TPString8 g_strFlashPickupCommon;
 extern TPString8 g_strFlashPickupHealth;
 extern TPString8 g_strFlashPickupMisc;

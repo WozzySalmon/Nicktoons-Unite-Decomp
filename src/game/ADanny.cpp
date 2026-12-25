@@ -46,8 +46,9 @@ extern TPString8 g_strRunLp;
 extern TPString8 g_strDustRing;
 extern TPString8 g_strJumpSlam;
 
-extern TFLOAT g_fPossessRadius;
-extern TFLOAT g_fPossessFlySpeed;
+TFLOAT g_fPossessFlySpeed = 5.0f;
+TFLOAT g_fPossessCheckRadius = 5.0f;
+TFLOAT g_fPossessRadius = 5.0f;
 extern const TFLOAT g_fSpecialReadyTime;
 extern const TUINT32 g_uiSolidCollisionFlags;
 extern const TFLOAT g_fMaxFloat;
@@ -1114,7 +1115,6 @@ TINT ADanny::CanPossess()
     return iResult;
 }
 
-extern TFLOAT g_fPossessCheckRadius;
 TBOOL ADanny::CanUseSpecial()
 {
     if (CanPossess() == 1) {

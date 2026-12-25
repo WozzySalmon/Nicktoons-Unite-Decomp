@@ -18,6 +18,8 @@
 #include "toshi/TInputDeviceController.h"
 #include "game/T2GUIFontManager.h"
 
+template <> AVibrationManager *TSingleton<AVibrationManager>::ms_pSingleton = TNULL;
+
 // Other units' functions and objects.
 AVibratorManager *AVibratorManager::ms_pSingleton = TNULL;
 

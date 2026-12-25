@@ -12,6 +12,8 @@
 #include "game/AModelLoader.h"
 
 TDEFINE_CLASS_NORUNTIME(AFXShader, TShader, 0x10000, 1);
+
+template <> AFXShader *TSingleton<AFXShader>::ms_pSingleton = TNULL;
 TDEFINE_CLASS_NORUNTIME(AFXMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(AFXMesh, TMesh, 0x10000, 1);
 

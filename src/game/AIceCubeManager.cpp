@@ -8,6 +8,8 @@
 #include "game/AIceCube.h"
 #include "game/ANTEntityManager.h"
 
+AIceCubeManager *AIceCubeManager::ms_pSingleton = TNULL;
+
 // ANTEntityManager's creation function. ANTEntityManager.h is not included:
 // its stripped inline members would add their strings to this unit's .rodata,
 // which the original's doesn't have.

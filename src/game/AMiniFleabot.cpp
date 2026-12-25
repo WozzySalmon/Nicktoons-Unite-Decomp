@@ -60,7 +60,7 @@ extern TPString8 g_strDdtrooperExplodeDark;
 extern TPString8 g_strDdtrooperExplodeLight;
 extern TPooledString8 *g_strShoot;
 extern TPooledString8 *g_strSpawn;
-extern TINT g_iFleabotJumpMaxNodes;
+TINT g_iFleabotJumpMaxNodes = 15;
 
 TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 

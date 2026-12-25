@@ -24,6 +24,8 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
+template <> AShadowManager *TSingleton<AShadowManager>::ms_pSingleton = TNULL;
+
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)

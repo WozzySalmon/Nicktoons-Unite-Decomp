@@ -15,6 +15,8 @@
 #include "toshi/TVector3.h"
 #include "dolphin/gx.h"
 
+TTextureFactoryHAL *TTextureFactoryHAL::ms_pSingleton = TNULL;
+
 void TTextureResourceHAL::Destruct(TINT a_iFlag)
 {
     if (!(m_uiFlags & 0x08000000)) {

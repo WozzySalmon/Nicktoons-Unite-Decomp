@@ -55,7 +55,7 @@ extern TPString8 g_strAxis;
 
 // The shortest particle life (a frame at 30 frames a second); the variable
 // is in another unit's .sdata.
-extern TFLOAT g_fMinParticleLifeTime;
+TFLOAT g_fMinParticleLifeTime = 0.033333335f;
 
 // The scales of the initial colour's red, green, blue and alpha (all 1.0f;
 // defined at the end of the file so they are loaded from .sdata2).

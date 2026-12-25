@@ -9,6 +9,8 @@
 #include "game/AModelLoader.h"
 #include "toshi/TRenderName.h"
 
+AModelManager *AModelManager::ms_pSingleton = TNULL;
+
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 typedef AModelManager::ModelMap ModelMap;

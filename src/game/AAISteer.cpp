@@ -36,13 +36,13 @@ TDEFINE_CLASS(AAISteer, ANTEntityComponent, 0x10000, 16);
 // The diagonal factors of AttemptSteer's bounding boxes (1.414, in .sdata:
 // statics the original could change).
 extern T2GlobalAllocator g_oGlobalAllocator;
-extern TFLOAT g_fSteerClearance;
+TFLOAT g_fSteerClearance = 1.414f;
 
-extern TFLOAT g_fBlockerRadiusScale;
+TFLOAT g_fBlockerRadiusScale = 1.414f;
 
 // The weight kept by a suggestion that turns back on the last solution
 // (0.1, in .sdata: a static the original could change).
-extern TFLOAT g_fSteerRepeatWeight;
+TFLOAT g_fSteerRepeatWeight = 0.1f;
 
 AAISteer::AAISteer()
     : m_lSuggestions(&g_oGlobalAllocator, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL), m_fLastSolution(-10000.0f)

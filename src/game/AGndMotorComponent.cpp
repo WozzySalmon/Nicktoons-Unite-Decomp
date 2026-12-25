@@ -30,29 +30,30 @@ extern const TFLOAT g_fEpsilon;
 
 // Tuning values in .sdata: how far below the owner slot 14 looks (0.2), and
 // the height of its box (0.05).
-extern TFLOAT g_fGroundCheckDistance;
+TFLOAT g_fGroundSkin = 0.05f;
+TFLOAT g_fGroundCheckDistance = 0.2f;
+TFLOAT g_fStopSpeedGround = 0.05f;
+TFLOAT g_fStopSpeedPlatform = 0.05f;
+TFLOAT g_fSkidMinMoveTime = 1.25f;
+TFLOAT g_fSlideTestMargin = 5.0f;
+TFLOAT g_fAIStopPushSpeed = 0.05f;
+TFLOAT g_fMinWalkStep = 0.5f;
+TFLOAT g_fJumpLandShare = 0.98f;
+TFLOAT g_fGroundProbeHeight = 0.2f;
 
-extern TFLOAT g_fGroundProbeHeight;
 
 // The share of the jump's time after which landing ends it (.sdata).
-extern TFLOAT g_fJumpLandShare;
 
 // Tuning values of AGndMotorComponent::UpdatePlayerVelocity (.sdata): the speeds below which it stops
 // on the ground and on a platform, the time before a player's turn starts
 // a skid, and the margin of the slide test.
-extern TFLOAT g_fStopSpeedGround;
 
-extern TFLOAT g_fStopSpeedPlatform;
 
-extern TFLOAT g_fSkidMinMoveTime;
 
-extern TFLOAT g_fSlideTestMargin;
 
 // The speed below which AGndMotorComponent::UpdateAIVelocity stops on a moving platform (.sdata).
-extern TFLOAT g_fAIStopPushSpeed;
 
 // The shortest step the walk tries (.sdata).
-extern TFLOAT g_fMinWalkStep;
 
 // The steepest ground the filter below accepts (.sdata, set from
 // g_fProbeGroundCos by the static initialiser; defined at the end).

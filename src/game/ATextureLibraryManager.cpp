@@ -66,6 +66,8 @@
 #include "game/ATexture.h"
 #include "game/AT2TextureNode.h"
 
+template <> ATextureLibraryManager *TSingleton<ATextureLibraryManager>::ms_pSingleton = TNULL;
+
 // One entry of a texture library's "TTL" table (0x34 bytes).
 class TTextureEntry {
 public:

@@ -15,8 +15,8 @@
 TDEFINE_CLASS_NORUNTIME(APickupSphere, APickup2, 0x10000, 1);
 
 // The effect and its users are shared by all the spheres in the game.
-extern AParticleEmitter *g_pPickupGlowEmitter;
-extern TINT g_iNumPickupGlows;
+AParticleEmitter *g_pPickupGlowEmitter = TNULL;
+TINT g_iNumPickupGlows = 0;
 extern TPString8 g_strDropglowMegahealth;
 
 // A free helper in game/ADoomsdayTrooper.cpp: the word at a_pUnk differs from

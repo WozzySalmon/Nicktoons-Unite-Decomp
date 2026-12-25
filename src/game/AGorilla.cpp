@@ -25,7 +25,7 @@
 #include "game/AAttackTables.h"
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
-extern TFLOAT g_fGorillaGroundRadius;
+TFLOAT g_fGorillaGroundRadius = 0.7f;
 
 // The TClass is built first, then the pooled animation and breakpoint
 // names (the bss block at 0x8012C7AC), as in the original's static

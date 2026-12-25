@@ -80,7 +80,7 @@ extern TPString8 g_strHarvesterCraterBubbles;
 extern TFLOAT g_fPlanktonBeamCos;
 extern TINT g_iPlanktonBeamCosReady;
 extern const TQuaternion g_oIdentityQuat;
-extern void *g_pPlanktonDebug;
+void *g_pPlanktonDebug = TNULL;
 
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {

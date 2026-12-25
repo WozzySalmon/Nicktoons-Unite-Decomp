@@ -383,7 +383,8 @@ TINT APlayerManager::TakeColourSlot()
     return iSlot;
 }
 
-extern TFLOAT g_fPlayerNodeRadius;
+APlayerManager *APlayerManager::ms_pSingleton = TNULL;
+TFLOAT g_fPlayerNodeRadius = 1.0f;
 
 void APlayerManager::FreeColourSlot(TINT a_iSlot)
 {

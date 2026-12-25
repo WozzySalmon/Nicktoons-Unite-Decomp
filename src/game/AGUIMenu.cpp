@@ -61,9 +61,9 @@
 
 extern TCHAR g_apszFrameStyle[];
 
-extern void *g_pMenuInputDevice;
+TInputDevice *g_pMenuInputDevice = TNULL;
 
-extern TFLOAT g_fMenuTitleGap;
+TFLOAT g_fMenuTitleGap = 28.0f;
 
 // The colour's four bytes (0xRRGGBBAA); OpenBarnyard's TColor::GetComponents
 // with this game's byte order.

@@ -12,9 +12,9 @@
 #include "toshi/TMath.h"
 
 // Shared pathfinding epsilon used by CheckProgress.
-extern TFLOAT g_fGoalReachedSq;
+TFLOAT g_fGoalReachedSq = 0.010000001f;
 // How far the entity must move in a frame to reset the stuck time (squared).
-extern TFLOAT g_fStuckDistanceSq;
+TFLOAT g_fStuckDistanceSq = 1e-05f;
 // The local search's range, squared (.sdata2, defined at the end of the
 // file so that it is loaded rather than folded).
 extern const TFLOAT g_fSkipWaypointRangeSq;

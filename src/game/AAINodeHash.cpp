@@ -3,6 +3,8 @@
 #include "game/AAISteer.h"
 #include "toshi/TMath.h"
 
+template <> AAINodeHash *TSingleton<AAINodeHash>::ms_pSingleton = TNULL;
+
 AAINodeHash::AAINodeHash(TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX, TFLOAT a_fMaxY, TUINT a_uiDivX, TUINT a_uiDivY)
 {
     m_uiDivX = a_uiDivX;

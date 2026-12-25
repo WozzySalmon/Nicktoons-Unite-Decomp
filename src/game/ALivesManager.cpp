@@ -25,6 +25,9 @@
 #include "game/AInputDeviceManager.h"
 #include "toshi/TMath.h"
 
+ALivesManager *ALivesManager::ms_pSingleton = TNULL;
+TBOOL ALivesManager::ms_bInfiniteLives = TFALSE;
+
 ALivesManager::ALivesManager()
 {
     LoadFromSave();

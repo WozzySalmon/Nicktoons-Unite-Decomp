@@ -58,9 +58,9 @@
 
 // ---- APlasmaBackground: the plasma background ----
 
-extern TFLOAT g_fCloudSpinSpeed;
+TFLOAT g_fCloudSpinSpeed = 0.1f;
 
-extern TFLOAT g_fCloudScrollSpeed;
+TFLOAT g_fCloudScrollSpeed = 0.01f;
 
 APlasmaBackground::APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive)
 {

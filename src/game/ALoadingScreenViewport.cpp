@@ -16,25 +16,25 @@ extern TUINT8 g_aBackFrameTexRegion[];
 
 // The settings of the screen copy (the loading screen turns it on): the four
 // optional blur passes and their offsets.
-extern TINT g_iScreenEffectsOn;
+TINT g_iScreenEffectsOn = 1;
 
-extern TINT g_iScreenEffectsAlt;
+TINT g_iScreenEffectsAlt = 0;
 
-extern TINT g_iBlurOn;
+TINT g_iBlurOn = 1;
 
-extern TFLOAT g_fBlurOffset4;
+TFLOAT g_fBlurOffset4 = 0.02f;
 
-extern TINT g_iBlurPass3On;
+TINT g_iBlurPass3On = 1;
 
-extern TFLOAT g_fBlurOffset3;
+TFLOAT g_fBlurOffset3 = 0.02f;
 
-extern TINT g_iBlurPass2On;
+TINT g_iBlurPass2On = 1;
 
-extern TFLOAT g_fBlurOffset2;
+TFLOAT g_fBlurOffset2 = 0.02f;
 
-extern TINT g_iBlurPass1On;
+TINT g_iBlurPass1On = 1;
 
-extern TFLOAT g_fBlurOffset1;
+TFLOAT g_fBlurOffset1 = 0.01f;
 
 // The texture region callback EndSKU replaces while it draws.
 void *g_pfnOldTexRegionCallback;

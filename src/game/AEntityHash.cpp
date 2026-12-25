@@ -10,6 +10,9 @@
 
 TDEFINE_CLASS(AEntityHash, TObject, 0x10000, 16);
 
+AEntityHash *AEntityHash::ms_pSingleton = TNULL;
+TUINT32 AEntityHash::ms_uiTimeStamp = 1;
+
 // A stripped function's 0.0 comes before the constructor's.
 static TSTRIPPED TFLOAT AEntityHash_StrippedZero() { return 0.0f; }
 

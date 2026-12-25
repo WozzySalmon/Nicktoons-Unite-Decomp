@@ -36,9 +36,9 @@ extern const TFLOAT g_fSeesawMaxFollowSpeed;
 
 extern const TFLOAT g_fSeesawMinRiderSpeedY;
 
-extern TFLOAT g_fSeesawFactorAtRest;
+TFLOAT g_fSeesawFactorAtRest = 0.99f;
 
-extern TFLOAT g_fSeesawFactorMoving;
+TFLOAT g_fSeesawFactorMoving = 0.8f;
 
 extern const TFLOAT g_fSeesawMaxReaction;
 

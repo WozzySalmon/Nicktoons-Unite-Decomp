@@ -16,6 +16,8 @@
 #include "game/ASysShaderHAL.h"
 
 TDEFINE_CLASS(ASysShaderHAL, ASysShader, 0x10000, 4);
+
+TUINT32 ASysShaderHAL::ms_uiState = 1;
 TDEFINE_CLASS(ASysMaterialHAL, ASysMaterial, 0x10000, 16);
 TDEFINE_CLASS(ASysMeshHAL, ASysMesh, 0x10000, 4);
 

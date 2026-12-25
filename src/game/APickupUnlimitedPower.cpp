@@ -97,6 +97,8 @@ ANTWorldEntity *ARewardPickups::TakePickup(TINT a_iIndex)
 
 TDEFINE_CLASS(APickupUnlimitedPower, APickupMega, 0x10000, 16);
 
+ARewardPickups *ARewardPickups::ms_pSingleton = TNULL;
+
 APickupUnlimitedPower::APickupUnlimitedPower()
     : APickupMega(0x7F, TString8("powerupmega"), TString8("powerupmegaglow"),
                   TVector4(0.965f, 0.369f, 1.0f, 1.0f), &g_strPowerupunlimitedorbits,

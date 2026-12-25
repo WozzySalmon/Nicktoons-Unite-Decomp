@@ -17,6 +17,8 @@
 
 TDEFINE_CLASS_NORUNTIME(ASpriteShader, TShader, 0x10000, 1);
 
+template <> ASpriteShader *TSingleton<ASpriteShader>::ms_pSingleton = TNULL;
+
 TDEFINE_CLASS_NORUNTIME(ASpriteMaterial, TMaterial, 0x10000, 1);
 
 TDEFINE_CLASS_NORUNTIME(ASpriteMesh, TMesh, 0x10000, 1);

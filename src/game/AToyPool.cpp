@@ -37,6 +37,8 @@
 #include "game/ACrocker.h"
 #include "game/ACalamitous.h"
 
+template <> AToyPool *TSingleton<AToyPool>::ms_pSingleton = TNULL;
+
 TINT GetEnemyType(const TClass *a_pClass)
 {
     if (a_pClass->operator==(ASyndicateGrunt::ms_oClass)) return 0;

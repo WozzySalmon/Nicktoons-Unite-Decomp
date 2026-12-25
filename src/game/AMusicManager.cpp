@@ -5,6 +5,8 @@
 #include "toshi/TStringManager.h"
 #include "game/AMusicManager.h"
 
+AMusicManager *AMusicManager::ms_pSingleton = TNULL;
+
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
 void fn_7F2D7938(TINT);

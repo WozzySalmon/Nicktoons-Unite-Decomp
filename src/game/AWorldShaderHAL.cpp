@@ -19,15 +19,15 @@
 #include "toshi/TRenderPacket.h"
 
 TPlane g_aObjectFrustum[6];
-extern TMutex *g_pWorldShaderMutex;
-extern TINT g_iWorldTextureChanged;
-extern TINT g_iWorldRenderState;
-extern TINT g_iWorldForceStateReset;
-extern TINT g_iUntexturedBlend0;
-extern TINT g_iUntexturedBlend1;
-extern TINT g_iUntexturedBlend2;
-extern TINT g_iUntexturedBlend3;
-extern TINT lbl_80195808;
+TINT g_iWorldTextureChanged = 0;
+TMutex *g_pWorldShaderMutex = TNULL;
+TINT g_iWorldRenderState = 1;
+TINT g_iWorldForceStateReset = 0;
+TINT g_iUntexturedBlend0 = 0;
+TINT g_iUntexturedBlend1 = 0;
+TINT g_iUntexturedBlend2 = 0;
+TINT g_iUntexturedBlend3 = 0;
+TINT lbl_80195808 = 1;
 
 TClass *AWorldShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *AWorldShaderHAL::CreateTObject() { return new AWorldShaderHAL(); }

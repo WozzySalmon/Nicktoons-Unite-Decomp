@@ -5,6 +5,8 @@
 #include "game/ASoundBankLoader.h"
 #include "game/ASoundBank.h"
 
+ASoundBankLoader *ASoundBankLoader::ms_pSingleton = TNULL;
+
 // ---- ASoundBankLoader: the sound loader ----
 
 extern T2GlobalAllocator g_oGlobalAllocator;

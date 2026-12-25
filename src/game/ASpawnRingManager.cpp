@@ -6,6 +6,8 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 
+template <> ASpawnRingManager *TSingleton<ASpawnRingManager>::ms_pSingleton = TNULL;
+
 ASpawnRingManager::ASpawnRingManager()
 {
     ReleaseAll();

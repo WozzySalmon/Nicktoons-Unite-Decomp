@@ -14,7 +14,7 @@
 // frame through the copy clear colour (toshi/TRenderGCInterface.cpp).
 extern TINT g_iClearScreen;
 // The depth of the clear quad.
-extern TFLOAT g_fClearDepth;
+TFLOAT g_fClearDepth = 16777214.0f;
 
 void TViewport::InitialiseSKU()
 {

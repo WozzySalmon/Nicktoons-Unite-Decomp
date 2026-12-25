@@ -41,7 +41,7 @@
 #include "game/AAttackTables.h"
 
 // 1 when every hit counts (the cheat).
-extern TINT g_iEveryHitCounts;
+TINT g_iEveryHitCounts = 0;
 extern const TFLOAT g_fPi;
 
 static TPString8Static s_strEnemyPersistant = "Persistant";

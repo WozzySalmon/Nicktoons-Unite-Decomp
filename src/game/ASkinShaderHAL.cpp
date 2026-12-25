@@ -20,7 +20,7 @@
 
 // The 0.2f the skin mesh's Render tests is a shared writable global in
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
-extern TFLOAT g_fTwoPassAlphaSkin;
+TFLOAT g_fTwoPassAlphaSkin = 0.2f;
 
 extern TGXMatrix s_aSkinMatrices[];
 
@@ -30,9 +30,9 @@ TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 
 // The skin render's light distance and two light colours: shared writable
 // globals in .sdata (sda21 loads), not literals.
-extern TFLOAT s_fLightDistance;
-extern GXColor s_oLight1Colour;
-extern GXColor s_oLight0Colour;
+TFLOAT s_fLightDistance = 1000000.0f;
+GXColor s_oLight1Colour = { 255, 0, 0, 0 };
+GXColor s_oLight0Colour = { 0, 255, 0, 0 };
 
 TDEFINE_CLASS(ASkinShaderHAL, ASkinShader, 0x10000, 16);
 

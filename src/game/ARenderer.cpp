@@ -82,7 +82,8 @@ static inline void DestroyShader(T *a_pShader)
     delete a_pShader;
 }
 
-extern TINT g_iSceneInitialised;
+ARenderer *ARenderer::ms_pSingleton = TNULL;
+TINT g_iSceneInitialised = 0;
 
 extern const TFLOAT g_fMainViewportMaxZ;
 

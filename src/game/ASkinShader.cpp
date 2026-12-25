@@ -13,6 +13,8 @@
 #include "game/AModelLoader.h"
 
 TDEFINE_CLASS_NORUNTIME(ASkinShader, TShader, 0x10000, 1);
+
+template <> ASkinShader *TSingleton<ASkinShader>::ms_pSingleton = TNULL;
 TDEFINE_CLASS_NORUNTIME(ASkinMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ASkinMesh, TMesh, 0x10000, 1);
 

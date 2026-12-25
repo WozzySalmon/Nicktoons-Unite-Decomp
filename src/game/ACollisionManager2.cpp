@@ -15,6 +15,8 @@
 #include "game/ACollisionModel.h"
 #include "game/ACollisionFunctor.h"
 
+ACollisionManager2 *ACollisionManager2::ms_pSingleton = TNULL;
+
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
 void DebugPrintf(const TCHAR *a_szFormat, ...);

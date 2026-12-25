@@ -23,7 +23,7 @@
 #include "game/AAttackTables.h"
 
 extern TINT g_iFriendlyFireOff;
-extern TFLOAT g_fRecentAttackTime;
+TFLOAT g_fRecentAttackTime = 5.0f;
 extern const TFLOAT g_fProbeSkin;
 extern const TFLOAT g_fPi;
 

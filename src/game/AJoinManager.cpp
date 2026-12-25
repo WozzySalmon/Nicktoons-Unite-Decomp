@@ -17,6 +17,8 @@
 #include "game/ANickToonsWorldState.h"
 #include "toshi/TInputDeviceController.h"
 
+template <> AJoinManager *TSingleton<AJoinManager>::ms_pSingleton = TNULL;
+
 template <> void T2Vector<AVibrationEntry, 4>::Clear();
 template <> void T2Vector<AVibrationEntry, 4>::PushBack(const AVibrationEntry &a_rItem);
 template <> T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::Begin();

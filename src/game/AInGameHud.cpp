@@ -60,6 +60,8 @@
 #include "game/ACharacterHudElement.h"
 #include "game/AFlyThroughState.h"
 
+template <> AInGameHud *TSingleton<AInGameHud>::ms_pSingleton = TNULL;
+
 // ---- AGUIFader: the base of the animated front-end elements ----
 
 // Steps a colour towards a target by a_fStep (alpha too when a_iAlpha is 1);

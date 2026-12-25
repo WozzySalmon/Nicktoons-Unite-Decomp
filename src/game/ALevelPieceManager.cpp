@@ -16,6 +16,8 @@
 #include "game/ALevelPieceManager.h"
 #include "toshi/TRenderGCInterface.h"
 
+ALevelPieceManager *ALevelPieceManager::ms_pSingleton = TNULL;
+
 // The memory functions the terrain's files are loaded with.
 void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                   void *a_pUserData);

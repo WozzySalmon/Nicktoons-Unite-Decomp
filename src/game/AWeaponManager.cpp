@@ -19,6 +19,8 @@
 #include "toshi/TModel.h"
 #include "toshi/TStringManager.h"
 
+template <> AWeaponManager *TSingleton<AWeaponManager>::ms_pSingleton = TNULL;
+
 // The table at lbl_8008DC58: three values for each of the sixteen weapons.
 static const TINT s_aPhaseShiftValues[16][3] = {
     {0, 300, 600}, {0, 100, 150}, {0, 100, 150}, {0, 75, 150},

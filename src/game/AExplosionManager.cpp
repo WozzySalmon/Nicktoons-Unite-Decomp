@@ -8,6 +8,8 @@
 #include "game/ASoundManager.h"
 #include "game/ATextFormat.h"
 
+template <> AExplosionManager *TSingleton<AExplosionManager>::ms_pSingleton = TNULL;
+
 // Functions and data defined in other files.
 
 AExplosionManager::AExplosionManager()

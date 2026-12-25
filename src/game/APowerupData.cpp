@@ -5,6 +5,8 @@
 #include "toshi/TStringManager.h"
 #include "game/APowerupData.h"
 
+template <> APowerupData *TSingleton<APowerupData>::ms_pSingleton = TNULL;
+
 // The folder format of the table files (.sdata, pointing at this unit's
 // .rodata, right after "bad_alloc").
 const TCHAR *g_szCommonDataPath = "data\\common\\%s";

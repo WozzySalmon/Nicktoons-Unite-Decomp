@@ -18,6 +18,8 @@
 #include "toshi/TModel.h"
 #include "toshi/T2DList.h"
 
+template <> AAnimatableObjectManager *TSingleton<AAnimatableObjectManager>::ms_pSingleton = TNULL;
+
 // Strings the database's loader uses. They live in the previous source
 // file's .rodata range, so they are only referenced here.
 // The out-of-line T2DList copies used by this unit.

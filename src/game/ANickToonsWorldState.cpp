@@ -53,7 +53,7 @@
 // Other units' data and functions.
 extern TPString8 g_strANickToonsIngameState;
 extern TINT g_iWorldStateActive;
-extern TINT g_pMenuInputDevice;
+extern TInputDevice *g_pMenuInputDevice;
 
 void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk);
 
@@ -572,8 +572,8 @@ void ANickToonsWorldState::FinishLevel(TINT a_iValue)
 void ANickToonsWorldState::AssignFirstDevice()
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-    if (pPlayers->IsAnyControlled() == 0 && g_pMenuInputDevice != 0)
-        pPlayers->AssignDevice((TInputDevice *)g_pMenuInputDevice);
+    if (pPlayers->IsAnyControlled() == 0 && g_pMenuInputDevice != TNULL)
+        pPlayers->AssignDevice(g_pMenuInputDevice);
 }
 
 inline TBOOL ANickToonsWorldState::CheckForControllerRemoval() { return TTRUE; }

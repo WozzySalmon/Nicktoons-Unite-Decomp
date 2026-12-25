@@ -67,9 +67,9 @@
 #include "toshi/TRenderGCInterface.h"
 
 // The game's running number for these models.
-extern TINT g_iNextModelNumber;
+TINT g_iNextModelNumber = 0;
 
-extern TINT g_iNextInstanceNumber;
+TINT g_iNextInstanceNumber = 0;
 
 // The name is passed as a TString8 (the original keeps the temporary's
 // address in a register for its destructor).

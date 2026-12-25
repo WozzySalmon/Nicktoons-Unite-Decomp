@@ -117,7 +117,7 @@ extern const TFLOAT g_fProbeSkin;
 
 extern const TFLOAT g_fSqrt2;
 
-extern TFLOAT g_fCollisionSkin;
+TFLOAT g_fCollisionSkin = 0.05f;
 
 void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 

@@ -15,6 +15,8 @@
 #include "game/AExplosionManager.h"
 #include "game/AShadowManager.h"
 
+AEffectManagers *AEffectManagers::ms_pSingleton = TNULL;
+
 AEffectManagers::AEffectManagers()
 {
     AEffectManagers::ms_pSingleton = this;

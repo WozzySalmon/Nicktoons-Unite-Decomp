@@ -22,7 +22,7 @@
 #include "toshi/TMathFunctions.h"
 
 // The marker's shared particle emitter (kept by the first marker made).
-extern AParticleEmitter *g_pEntityShadowEmitter;
+AParticleEmitter *g_pEntityShadowEmitter = TNULL;
 extern TPString8 g_strPooledShadow;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;

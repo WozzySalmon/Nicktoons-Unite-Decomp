@@ -10,6 +10,8 @@
 #include "game/AParticleManager.h"
 #include "game/ATextFormat.h"
 
+template <> AWeatherManager *TSingleton<AWeatherManager>::ms_pSingleton = TNULL;
+
 // Functions and data defined in other files.
 
 // The name of the bubbles effect.

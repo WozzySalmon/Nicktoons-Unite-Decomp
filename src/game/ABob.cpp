@@ -53,7 +53,7 @@ extern TPString8 g_strJumpSlam;
 
 extern TINT g_iUseCutsceneModels;
 
-extern TINT g_iSoakAnywhere;
+TINT g_iSoakAnywhere = 0;
 
 // The pooled "drip_water" (game/APooledStrings.cpp).
 extern TPString8 g_strDripWater;
@@ -62,7 +62,7 @@ extern TPString8 g_strDripWater;
 extern TPString8 g_strFireBubbles;
 
 // The motor speed below which Bob's karate idles and turns play.
-extern TFLOAT g_fKarateMovingSpeed;
+TFLOAT g_fKarateMovingSpeed = 0.1f;
 
 // The pooled names of the shared turn and step animations.
 extern TPString8 g_strJumpDownKarateSTATIC;

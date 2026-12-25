@@ -10,7 +10,7 @@
 #include "toshi/TMemory.h"
 
 // Set by the first update (OpenBarnyard's TSystemManager::ms_bWasEverUpdated).
-extern TBOOL g_bWasEverUpdated;
+TBOOL g_bWasEverUpdated = TFALSE;
 
 TScheduler::TScheduler()
 {

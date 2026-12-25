@@ -6,6 +6,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
 
+template <> ADoodleBobPool *TSingleton<ADoodleBobPool>::ms_pSingleton = TNULL;
+
 extern TPString8 g_strDoodleBob;
 
 // The stack's Push and Pop are written out after the manager's functions.

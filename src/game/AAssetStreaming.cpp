@@ -11,6 +11,8 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TModel.h"
 
+template <> AAssetStreaming *TSingleton<AAssetStreaming>::ms_pSingleton = TNULL;
+
 // --- AAssetStreaming ---
 
 AAssetStreaming::AAssetStreaming()

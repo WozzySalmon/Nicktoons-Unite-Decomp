@@ -7,7 +7,7 @@
 #include "toshi/ACurve.h"
 #include "toshi/TMath.h"
 
-extern TINT g_iCurvePlatformCount;
+TINT g_iCurvePlatformCount = 1;
 
 TDEFINE_CLASS(APropCurvePlatform, APropPlatform, 0x10000, 16);
 

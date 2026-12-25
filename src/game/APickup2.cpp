@@ -22,6 +22,8 @@
 
 TDEFINE_CLASS_NORUNTIME(APickup2, AWorldPropStatic, 0x10000, 1);
 
+TFLOAT g_fPickupMagnetRangeSq = -1.0f;
+
 APickup2::APickup2(TINT a_iMessage, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fHeightOffset)
 {
     AStaticMesh *pUnk = &m_oStaticMesh;

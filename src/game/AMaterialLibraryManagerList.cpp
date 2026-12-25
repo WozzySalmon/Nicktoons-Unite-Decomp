@@ -3,11 +3,10 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/AMaterialLibraryManagerList.h"
 
+AMaterialLibraryManagerList *AMaterialLibraryManagerList::ms_pSingleton = TNULL;
+TINT AMaterialLibraryManagerList::ms_iTextureNameCheck = 0;
+
 // --- The scene loader: the graphics files and their textures.
-
-AMaterialLibraryManagerList *AMaterialLibraryManagerList::ms_pSingleton;
-
-TINT AMaterialLibraryManagerList::ms_iTextureNameCheck;
 
 // The list's instances, written after the loader's functions as in the original.
 template<> void T2DList<AMaterialLibrary>::PushBack(AMaterialLibrary *a_pItem);

@@ -46,7 +46,7 @@ void Unk7F251DB0(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
 
 inline void *ACollisionModel::operator new(TUINT) { return TMalloc(0x50, TNULL, TNULL, -1); }
 
-extern ACollisionQuery *g_pCollisionQuery;
+ACollisionQuery *g_pCollisionQuery = TNULL;
 
 // FLT_MAX (in .sdata2).
 extern const TFLOAT g_fMaxFloat;

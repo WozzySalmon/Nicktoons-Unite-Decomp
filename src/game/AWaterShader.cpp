@@ -10,6 +10,8 @@
 #include "game/AWaterMesh.h"
 
 TDEFINE_CLASS_NORUNTIME(AWaterShader, TShader, 0x10000, 1);
+
+template <> AWaterShader *TSingleton<AWaterShader>::ms_pSingleton = TNULL;
 TDEFINE_CLASS_NORUNTIME(AWaterMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(AWaterMesh, TMesh, 0x10000, 1);
 

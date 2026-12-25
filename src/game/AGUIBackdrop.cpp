@@ -7,12 +7,12 @@
 #include "game/AFreeCamera.h"
 
 // The picture's offsets (1.0 each; their use is unknown).
-extern TFLOAT g_fTexelOffsetX;
+TFLOAT g_fTexelOffsetX = 1.0f;
 
-extern TFLOAT g_fTexelOffsetY;
+TFLOAT g_fTexelOffsetY = 1.0f;
 
 // Never set (0): with 1, LoadLibrary loads the "16" libraries.
-extern TINT g_iUse16BitBackdrops;
+TINT g_iUse16BitBackdrops = 0;
 
 // ---- AGUIBackdrop: a picture ----
 

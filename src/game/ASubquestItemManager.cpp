@@ -27,6 +27,8 @@
 #include "toshi/TMath.h"
 #include "game/T2GUITextureSectionManager.h"
 
+template <> ASubquestItemManager *TSingleton<ASubquestItemManager>::ms_pSingleton = TNULL;
+
 // The entry at a_rIterator (null for the end).
 static inline ASubquestItem *Get(const ASubquestItemManager::Iterator &a_rIterator)
 {
