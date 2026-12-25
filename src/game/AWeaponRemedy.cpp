@@ -10,7 +10,7 @@
 #include "game/AWeaponManager.h"
 #include "game/AEntityHash.h"
 #include "game/APowerupEffectManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AModelInstance.h"

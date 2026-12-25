@@ -10,7 +10,7 @@
 #include "game/ARandom.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector3.h"

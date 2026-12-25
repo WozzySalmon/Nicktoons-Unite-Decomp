@@ -9,7 +9,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "game/APowerupEffect.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"

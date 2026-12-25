@@ -17,7 +17,7 @@
 #include "game/AGhostPirateSchedule.h"
 #include "game/APossessionTargetView.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"

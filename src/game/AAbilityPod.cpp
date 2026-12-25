@@ -10,7 +10,7 @@
 
 #include "game/AApplication.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"

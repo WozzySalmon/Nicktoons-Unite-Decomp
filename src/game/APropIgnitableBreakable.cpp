@@ -14,7 +14,7 @@
 #include "game/AModelManager.h"
 #include "game/AEntityParams.h"
 #include "game/ATriggerUtil.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ASoundManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TStringManager.h"

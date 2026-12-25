@@ -13,7 +13,7 @@
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
 #include "game/AShadowManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "toshi/TMath.h"
 
 // Stand-ins defined here so that only this unit emits their strings.

@@ -1,7 +1,7 @@
 // Unit 0x7F02633C-0x7F0269A4: AAnimationBreakpointParticles.
 #include <new>
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 // The original's .rodata has these two strings after the message of
 // TRenderName.h (which AAnimatableObject.h includes), before the vtable.
 #include "toshi/TTextureFactory.h"

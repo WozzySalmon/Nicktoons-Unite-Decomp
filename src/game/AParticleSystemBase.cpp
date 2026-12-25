@@ -1,6 +1,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleSystemBase.h"
+#include "game/AParticleManager.h"
 
 
 AParticleSystemBase::AParticleSystemBase()
@@ -8,16 +9,16 @@ AParticleSystemBase::AParticleSystemBase()
     m_uiCount = 0;
     m_uiRenderCount = 0;
     m_vEmitPosition = TVector4::VEC_ZERO;
-    m_iUnk24 = 0;
+    m_pMaterial = TNULL;
     m_iUnk28 = 0;
 }
 
 AParticleSystemBase::~AParticleSystemBase() {}
 
 
-void AParticleSystemBase::SetUnk24(TINT a_iValue)
+void AParticleSystemBase::SetMaterial(ASysMaterial *a_pMaterial)
 {
-    m_iUnk24 = a_iValue;
+    m_pMaterial = a_pMaterial;
     m_iUnk20 = 0;
 }
 
@@ -199,9 +200,9 @@ TBOOL AParticleSystemBase::IsInView() { return IsVisible(&m_vEmitPosition, 7.0f)
 
 TBOOL AParticleSystemBase::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 {
-    AParticleViewInfo *pView = g_pParticleView;
-    TUINT uiCount = pView->m_uiPlaneCount;
-    TVector4 *pPlanes = pView->m_aPlanes;
+    AParticleManager *pView = g_pParticleManagerView;
+    TUINT uiCount = pView->m_iPlaneCount;
+    TVector4 *pPlanes = pView->m_avWorldPlanes;
     if (!pPlanes)
         return TFALSE;
     for (TUINT i = 0; i < uiCount; i++) {
@@ -214,10 +215,10 @@ TBOOL AParticleSystemBase::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius
 
 inline TINT AParticleSystemBase::GetDataSize(TINT a_iCount) { return a_iCount * 4; }
 inline TUINT16 AParticleSystemBase::GetCount() { return m_uiCount; }
-inline TINT AParticleSystemBase::Unk7F2220C4() { return 0; }
-inline void AParticleSystemBase::SetUnk2(TUINT16 a_uiValue) { m_uiRenderCount = a_uiValue; }
+inline TUINT AParticleSystemBase::GetMinCount() { return 0; }
+inline void AParticleSystemBase::SetRenderCount(TUINT a_uiCount) { m_uiRenderCount = a_uiCount; }
 inline TFLOAT AParticleSystemBase::GetDistanceFalloff() { return 1.0f / 90000.0f; }
 inline void AParticleSystemBase::Unk7F2220E0(TFLOAT, TFLOAT) {}
 inline TINT AParticleSystemBase::Unk7F2220E4() { return 0; }
 inline void *AParticleSystemBase::CreateSettings() { return TNULL; }
-inline void AParticleSystemBase::ApplySettings() {}
+inline void AParticleSystemBase::ApplySettings(void *a_pNode) {}

@@ -32,7 +32,7 @@
 #include "game/ASyndicateGrunt.h"
 #include "game/ATeleportBlocker.h"
 #include "game/ARandom.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACameraController.h"
 #include "game/ASBL1SandyEscortState.h"

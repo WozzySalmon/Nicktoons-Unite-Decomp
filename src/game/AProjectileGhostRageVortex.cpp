@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectileGhostRageVortex.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelManager.h"
 #include "game/ASoundManager.h"

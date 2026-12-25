@@ -15,7 +15,7 @@
 #include "game/ASpawnRingManager.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
 #include "game/APropCrockerValve.h"

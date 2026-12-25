@@ -31,7 +31,7 @@
 #include "game/ABob.h"
 #include "game/ATimmy.h"
 #include "game/AJimmy.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ARewardPickups.h"
 #include "game/AGUISystem.h"
 #include "game/AKeyFrameLibraryManager.h"

@@ -5,7 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "game/APhaseSoldierSummon.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "game/AModelManager.h"
 #include "game/AEnemy.h"

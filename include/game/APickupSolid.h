@@ -2,7 +2,7 @@
 #define GAME_APICKUPSOLID_H
 
 #include "game/APickup2.h"
-class ARibbonParticlesEffectView;
+class AInterpRibbonParticles;
 
 class TString8;
 
@@ -42,7 +42,7 @@ public:
     void CreateTrail();
     void DestroyTrail();
 
-    ARibbonParticlesEffectView *m_pRibbon;  // 0x180
+    AInterpRibbonParticles *m_pRibbon;  // 0x180
     TINT m_iBlinking;           // 0x184
     TINT m_iBlinkVisible;           // 0x188
     TFLOAT m_fBlinkTime;         // 0x18C

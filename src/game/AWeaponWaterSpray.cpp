@@ -5,7 +5,7 @@
 // The original's .rodata has these strings after "bad_alloc", and no code
 // here uses them.
 #include "toshi/TTextureFactory.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ARandom.h"
 #include "toshi/TMatrix44.h"

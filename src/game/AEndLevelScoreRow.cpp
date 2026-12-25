@@ -27,7 +27,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AHudTimer.h"
 
 // ---- AEndLevelScoreRow ----

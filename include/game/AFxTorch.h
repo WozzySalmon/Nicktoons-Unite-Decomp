@@ -1,7 +1,7 @@
 #ifndef GAME_AFXTORCH_H
 #define GAME_AFXTORCH_H
 
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "toshi/TPString8.h"

@@ -40,7 +40,7 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "toshi/TRenderInterface.h"
 #include "game/ASoundManager.h"
 #include "game/ADiscErrorScreen.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ASoundBank.h"
 #include "game/ASoundBankLoader.h"
 #include "game/AInputMapManager.h"

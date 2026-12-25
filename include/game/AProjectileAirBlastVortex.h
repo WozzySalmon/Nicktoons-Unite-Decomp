@@ -4,7 +4,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "game/AProjectile.h"
 #include "game/AWeaponWaterSprayImpl.h"

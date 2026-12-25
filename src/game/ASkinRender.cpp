@@ -14,7 +14,7 @@
 #include "game/ALightingData.h"
 #include "game/AAmbientColour.h"
 #include "game/AApplication.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AFreeCamera.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderInterface.h"

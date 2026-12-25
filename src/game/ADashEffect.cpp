@@ -5,7 +5,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "game/ADashEffect.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"

@@ -6,7 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/AProjectileAirBlastGrenade.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AEnemy.h"
 #include "game/AIceCube.h"
 #include "game/APlayerEntity.h"

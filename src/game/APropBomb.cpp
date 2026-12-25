@@ -26,7 +26,7 @@
 #include "game/ABombManager.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/ABombTargetCallback.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ANTCharEntity.h"
 #include "game/ACameraCollisionEdge.h"

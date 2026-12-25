@@ -8,6 +8,8 @@
 
 #include "game/AParticleQuadBatch.h"
 
+class ASysMaterial;
+
 class TString8;
 
 // The base class of the particle quad renderers (constructor
@@ -22,13 +24,13 @@ public:
     virtual ~AParticleSystemBase();                      // slot 1
     virtual TINT GetDataSize(TINT a_iCount);      // slot 2: bytes of a_iCount values
     virtual TUINT16 GetCount();                   // slot 3
-    virtual TINT Unk7F2220C4();                   // slot 4
-    virtual void SetUnk2(TUINT16 a_uiValue);      // slot 5
+    virtual TUINT GetMinCount();                   // slot 4
+    virtual void SetRenderCount(TUINT a_uiCount);      // slot 5
     virtual void SetCount(TINT a_iCount);     // slot 6
     virtual TFLOAT GetDistanceFalloff();                 // slot 7
     virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB); // slot 8
     virtual TBOOL IsInView();                  // slot 9
-    virtual void SetUnk24(TINT a_iValue);         // slot 10
+    virtual void SetMaterial(ASysMaterial *a_pMaterial);       // slot 10
     virtual TINT Unk7F2220E4();                   // slot 11
     virtual void InitParticles() = 0;                    // slot 12: derived: gives every particle its start values
     virtual void Reset();                         // slot 13
@@ -40,7 +42,8 @@ public:
     // Slot 19: a new AParticleSettingsNode of the type's settings (the effect loader
     // fills it in; TNULL here).
     virtual void *CreateSettings();
-    virtual void ApplySettings();                   // slot 20
+    // Slot 20: takes the settings from a list node (ignored here).
+    virtual void ApplySettings(void *a_pNode);
 
     // Tests the sphere at a_pCentre (radius a_fRadius) against the planes of
     // the current view (g_pParticleManagerView).
@@ -55,7 +58,7 @@ public:
     TUINT8 m_aUnk04[0xC]; // 0x4
     TVector4 m_vEmitPosition;   // 0x10
     TINT m_iUnk20;       // 0x20
-    TINT m_iUnk24;       // 0x24
+    ASysMaterial *m_pMaterial; // 0x24
     TINT m_iUnk28;       // 0x28
 }; // 0x2C of data, then the vptr: 0x30
 

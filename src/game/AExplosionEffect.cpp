@@ -7,7 +7,7 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "game/ADebrisModelNames.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AProjectileDebris.h"
 #include "game/ARandomHelpers.h"
 

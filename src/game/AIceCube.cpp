@@ -7,7 +7,7 @@
 #include "game/ACrystalFire.h"
 #include "game/ACrystalFireCrack.h"
 #include "game/ACrystalIce.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"

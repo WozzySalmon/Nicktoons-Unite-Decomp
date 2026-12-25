@@ -8,6 +8,7 @@
 #include "toshi/TVector2.h"
 #include "game/AParticleQuadBatch.h"
 #include "game/TPagedArrayBlocks.h"
+#include "game/APagedParticles.h"
 
 // A family of particle-system classes in .vmtext 0x7F221854-0x7F22C128: no
 // TClass, no RTTI strings, a vtable pointer after the data (0x2C bytes in the
@@ -17,74 +18,6 @@
 // new blocks come from there.
 
 
-// The base (constructor AParticleSystemBase::AParticleSystemBase, vtable _vt.19AParticleSystemBase,
-// 20 slots; the slots without a body here are pure virtual).
-class AParticleSystemBase {
-public:
-    AParticleSystemBase() __asm__("__19AParticleSystemBase");
-    virtual ~AParticleSystemBase();
-
-    virtual TINT GetDataSize(TINT a_iUnk);           // slot 1: a_iUnk * 4
-    virtual TUINT16 GetCount();               // slot 2
-    virtual TINT Unk7F2220C4();                      // slot 3: 0
-    virtual void SetUnk2(TUINT16 a_usUnk);    // slot 4
-    virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__19AParticleSystemBasei");  // slot 5
-    virtual TFLOAT GetDistanceFalloff();                    // slot 6
-    virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 7
-    virtual TBOOL IsVisible() __asm__("IsInView__19AParticleSystemBase");                // slot 8
-    virtual void SetUnk24(TINT a_iUnk);           // slot 9
-    virtual TINT Unk7F2220E4();                     // slot 10: 0
-    virtual void InitParticles() = 0;                                        // slot 11
-    virtual void Reset() __asm__("Reset__19AParticleSystemBase");                     // slot 12
-    virtual TBOOL Update(TFLOAT a_fDelta) = 0;                       // slot 13
-    virtual void Render() = 0;                                        // slot 14
-    virtual TBOOL IsType(const TString8 &a_rName) = 0;               // slot 15
-    virtual AParticleSystemBase *Create() = 0;                              // slot 16
-    virtual TINT GetType() = 0;                                      // slot 17
-    virtual void *CreateSettings();                    // slot 18: 0 (the effect classes return a list node)
-    virtual void ApplySettings(void *a_pNode) __asm__("ApplySettings__19AParticleSystemBase");          // slot 19: ignores its argument (the effect classes take the list node)
-
-    // Tests the sphere of radius a_fRadius round a_pvPosition against the
-    // camera's frustum planes.
-    TBOOL IsSphereVisible(TFLOAT a_fRadius, const TVector4 *a_pvPosition) __asm__("IsVisible__19AParticleSystemBasePC8TVector4f");
-
-    // Texture coordinates of frame a_uiFrame of a sprite sheet laid out as
-    // a_iLayout, into four corners (AParticleSystemBase.h declares it too).
-    void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout);
-
-    TUINT16 m_usCount;     // 0x0
-    TUINT16 m_usRenderCount;      // 0x2
-    TUINT8 m_aUnk4[0xC];   // 0x4
-    TVector4 m_vPosition;  // 0x10
-    TINT m_iUnk20;         // 0x20
-    TINT m_iUnk24;         // 0x24
-    TINT m_iUnk28;         // 0x28
-};
-
-// The middle class (constructor __15APagedParticles, destructor APagedParticles::~APagedParticles,
-// vtable _vt.15APagedParticles): three paged arrays, for the positions, the ages and the
-// colours of the particles.
-class APagedParticles : public AParticleSystemBase {
-public:
-    APagedParticles();
-    virtual ~APagedParticles();
-
-    virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__15APagedParticlesi"); // slot 5
-    virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 7
-    virtual void InitParticles();                           // slot 11
-    virtual void Reset();                 // slot 12
-    virtual TBOOL Update(TFLOAT a_fDelta);         // slot 13
-    virtual void Render();                           // slot 14
-
-    TUnkVec4Pages m_oPositions;   // 0x30
-    TUnkFloatPages m_oAges;       // 0x40
-    TUnkColourPages m_oColours;   // 0x50
-    TFLOAT m_fUnk60;              // 0x60
-    TFLOAT m_fUnk64;              // 0x64
-    TFLOAT m_fUnk68;              // 0x68
-    TINT m_iUnk6C;                // 0x6C
-};
-
 // The class of this unit (constructor ASplashParticles::ASplashParticles, vtable
 // _vt.16ASplashParticles, 28 slots; "splash_particles"), 0x120 bytes.
 class ASplashParticles : public APagedParticles {
@@ -92,8 +25,8 @@ public:
     ASplashParticles();
     virtual ~ASplashParticles();
 
-    virtual void SetCapacity(TINT a_iCount);              // slot 5
-    virtual TBOOL IsVisible();                            // slot 8
+    virtual void SetCount(TINT a_iCount);              // slot 5
+    virtual TBOOL IsInView();                            // slot 8
     virtual void InitParticles();          // slot 11
     virtual void Reset();          // slot 12
     virtual TBOOL Update(TFLOAT a_fDelta); // slot 13

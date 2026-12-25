@@ -6,7 +6,7 @@
 // TRenderName.h's message).
 #include "toshi/TTextureFactory.h"
 #include "game/AFxTorch.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ASoundManager.h"

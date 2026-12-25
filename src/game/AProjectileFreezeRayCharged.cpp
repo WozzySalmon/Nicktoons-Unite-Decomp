@@ -5,7 +5,7 @@
 // The original's .rodata has TTextureFactory's strings after "bad_alloc",
 // before this unit's strings, floats, vtable and class name.
 #include "toshi/TTextureFactory.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AProjectileFreezeRayCharged.h"
 #include "game/AProjectileFreezeRay.h"
 #include "game/ARandom.h"

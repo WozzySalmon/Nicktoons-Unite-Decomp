@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "game/ATwinParticleEffect.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticleSystemGeneric.h"
 
 // The ghost fist's pooled effect names (game/APooledStrings.cpp).

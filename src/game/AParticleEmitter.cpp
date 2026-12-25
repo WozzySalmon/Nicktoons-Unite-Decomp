@@ -9,7 +9,7 @@
 #include "game/AParticleAffector.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TMemory.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "toshi/TMatrix44.h"
@@ -69,7 +69,7 @@ TDEFINE_CLASS_NORUNTIME(AParticleEmitter, TObject, 0x10000, 1);
 TDEFINE_CLASS(AParticleEmitterType, TObject, 0x10000, 16);
 
 AParticleEmitterType::AParticleEmitterType()
-    : m_iMaterial(0), m_iNumToPreEmit(0), m_pEmitStrategy(TNULL), m_iMaxEmitCount(-1), m_fFramesPerSecond(30.0f)
+    : m_pMaterial(TNULL), m_iNumToPreEmit(0), m_pEmitStrategy(TNULL), m_iMaxEmitCount(-1), m_fFramesPerSecond(30.0f)
 {
     // This order gives the original's store order (found by trying every
     // order).
@@ -113,9 +113,9 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
 
     TPString8 strMaterialName;
     if (a_pProperties->GetOptionalPropertyValue(strMaterialName, g_strMaterialName))
-        m_iMaterial = AParticleManager::ms_pSingleton->FindDefinition(*(const TString8 *)strMaterialName);
+        m_pMaterial = AParticleManager::ms_pSingleton->FindMaterial(*(const TString8 *)strMaterialName);
     else
-        m_iMaterial = AParticleManager::ms_pSingleton->FindDefinition("null");
+        m_pMaterial = AParticleManager::ms_pSingleton->FindMaterial("null");
 
     TPString8 strModel;
     if (a_pProperties->GetOptionalPropertyValue(strModel, g_strModel)) {
@@ -625,7 +625,7 @@ void AParticleEmitter::Render()
     it = m_oParticleList.Begin();
     do {
         TINT iVertices = ((AParticleSystemBase *)m_pData->m_pSystem->m_pOwner)->GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pParticleView, uiVerticesLeft, iVertices, m_pData->m_pType->m_iMaterial);
+        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iVertices, m_pData->m_pType->m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;

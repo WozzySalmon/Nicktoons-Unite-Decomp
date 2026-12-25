@@ -5,7 +5,7 @@
 // Nothing here uses them, but the original's .rodata has these strings after
 // "bad_alloc", before this unit's floats and vtable.
 #include "game/AProjectileWaterCannon.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ACalamitous.h"

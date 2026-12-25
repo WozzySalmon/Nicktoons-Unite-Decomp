@@ -8,7 +8,7 @@
 #include "game/AAISchedule.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointFrame.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AEnemyBoss.h"
 #include "game/AEnemySchedule.h"
 #include "game/AEntityHash.h"

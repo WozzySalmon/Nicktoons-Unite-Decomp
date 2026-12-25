@@ -11,7 +11,7 @@
 #include "game/AEffectManagers.h"
 #include "game/AShadowManager.h"
 #include "game/AWeatherManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"

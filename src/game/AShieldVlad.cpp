@@ -9,7 +9,7 @@
 #include "game/AShieldVlad.h"
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "game/ACameraCollisionEdge.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
 #include "game/AShieldEffect.h"

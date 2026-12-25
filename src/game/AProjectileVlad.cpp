@@ -13,7 +13,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AActor.h"
 #include "game/AProjectileVlad.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"

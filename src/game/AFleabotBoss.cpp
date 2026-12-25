@@ -17,7 +17,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ANTCharEntity.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAISchedule.h"

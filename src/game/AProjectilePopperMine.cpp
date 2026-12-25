@@ -11,7 +11,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AShield.h"
 #include "game/AShieldPopper.h"
 #include "game/AModelManager.h"

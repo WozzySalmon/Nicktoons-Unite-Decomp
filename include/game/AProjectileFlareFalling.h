@@ -3,7 +3,7 @@
 
 #include "game/AProjectile.h"
 #include "game/AParticle.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AProjectileShadow.h"
 #include "game/AScreenRingEffect.h"

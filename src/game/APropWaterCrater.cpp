@@ -6,7 +6,7 @@
 // message and TTextureFactory's two HAL names after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "game/APropWaterCrater.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelInstance.h"
 #include "game/ATimmyWeapon.h"

@@ -9,14 +9,17 @@
 #include "toshi/TMath.h"
 #include "game/APickupSolid.h"
 #include "game/ACollisionManager2.h"
-#include "game/ARibbonParticlesView.h"
+#include "game/AInterpRibbonParticles.h"
 
-inline const TCHAR *ARibbonParticlesView::UnkStripped1() { return "ribbon_particles"; }
-inline const TCHAR *ARibbonParticlesView::UnkStripped2() { return "interp_ribbon_particles"; }
 
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AGameplayData.h"
 #include "game/AShadowManager.h"
+
+// Left out by the original linker: only their strings are in the file's
+// .rodata, before its floats.
+static TSTRIPPED const TCHAR *APickupSolid_StrippedString1() { return "ribbon_particles"; }
+static TSTRIPPED const TCHAR *APickupSolid_StrippedString2() { return "interp_ribbon_particles"; }
 
 TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
 
@@ -140,29 +143,29 @@ void APickupSolid::UpdateTrail()
     m_pRibbon->SetAlphaScale(TMath::Min(fScale, 1.0f));
 
     TVector4 vPos = GetCentre();
-    m_pRibbon->m_vPosition = vPos;
+    m_pRibbon->m_vEmitPosition = vPos;
     TMatrix44 oTransform = GetTransform();
     m_pRibbon->m_vDirection = oTransform.AsBasisVector4(BASISVECTOR_RIGHT);
 }
 
 void APickupSolid::CreateTrail()
 {
-    ARibbonParticlesEffectView *pEffect = (ARibbonParticlesEffectView *)AParticleManager::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
+    AInterpRibbonParticles *pEffect = (AInterpRibbonParticles *)AParticleManager::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
     if (pEffect == TNULL)
         return;
 
-    pEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghost_guard_batton"));
-    pEffect->Unk7F22A928(0x64);
+    pEffect->SetMaterial(AParticleManager::ms_pSingleton->FindMaterial("ghost_guard_batton"));
+    pEffect->SetCount(0x64);
     pEffect->SetFlag(1, TTRUE);
     AGameplayData *pSingleton = AGameplayData::ms_pSingleton;
-    pEffect->m_fFadeSpeed = 1.0f / pSingleton->m_pEffects->m_fPickupRibbonTime;
+    pEffect->m_fAgeRate = 1.0f / pSingleton->m_pEffects->m_fPickupRibbonTime;
     UpdateRadius();
     TFLOAT fRadius = m_fEntityRadius * 1.6f;
         pEffect->m_fWidth = fRadius * 0.5f;
     pEffect->SetInterval(1.0f / 60.0f);
-    pEffect->m_uUnk74 = 7;
-    pEffect->m_uUnk76 = 5;
-    pEffect->m_uColour = 0xF4E92BFF;
+    pEffect->m_usTailFadePoints = 7;
+    pEffect->m_usHeadFadePoints = 5;
+    pEffect->m_uiColour = 0xF4E92BFF;
     m_pRibbon = pEffect;
     UpdateTrail();
 }
@@ -170,7 +173,7 @@ void APickupSolid::CreateTrail()
 void APickupSolid::DestroyTrail()
 {
     if (m_pRibbon != TNULL) {
-        m_pRibbon->Unk7F229B44();
+        m_pRibbon->Finish();
         m_pRibbon = TNULL;
     }
 }

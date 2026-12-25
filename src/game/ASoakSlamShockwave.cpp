@@ -1,7 +1,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/ASoakSlamShockwave.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AEnemy.h"
 #include "game/APlayerEntity.h"
 #include "game/AParticle.h"

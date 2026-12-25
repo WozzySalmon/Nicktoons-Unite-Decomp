@@ -10,7 +10,7 @@
 #include "game/APickupSubquestToken.h"
 #include "game/ARewardPickups.h"
 #include "game/ANTEntityManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"

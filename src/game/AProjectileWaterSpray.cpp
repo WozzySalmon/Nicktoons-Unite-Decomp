@@ -11,7 +11,7 @@
 #include "game/ACollisionHitView.h"
 #include "game/ACollisionManager2.h"
 #include "game/AWaterSplashManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "toshi/TMath.h"
 
 extern TPString8 g_strExplosionWater;

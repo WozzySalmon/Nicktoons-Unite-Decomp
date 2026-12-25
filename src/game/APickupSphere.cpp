@@ -8,7 +8,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/APickupSphere.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
 

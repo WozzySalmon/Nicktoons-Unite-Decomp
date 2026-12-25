@@ -4,7 +4,7 @@
 
 #include <new>
 #include "toshi/TTextureFactory.h" // its inline functions write this unit's first strings
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ARandom.h"
 #include "game/AShieldTimmy.h"
 

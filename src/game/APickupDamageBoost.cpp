@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h" // its inline HAL names and TRenderName's "[ERROR] ..." string
 #include "toshi/TString8.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/APickupDamageBoost.h"
 

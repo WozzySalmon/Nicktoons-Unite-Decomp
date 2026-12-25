@@ -3,7 +3,7 @@
 
 #include "game/AParticle.h"
 #include "game/AProjectile.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 
 // A 0x60-byte projectile named by the unit's "AProjectileRemedy" string:

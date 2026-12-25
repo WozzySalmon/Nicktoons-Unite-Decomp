@@ -20,7 +20,7 @@
 #include "game/AExplosionManager.h"
 #include "game/APlayerManager.h"
 #include "game/ARandom.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8.h"

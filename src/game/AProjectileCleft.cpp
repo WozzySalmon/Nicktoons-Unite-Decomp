@@ -6,7 +6,7 @@
 // before this unit's floats and vtable.
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectileCleft.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
 #include "game/ARandom.h"

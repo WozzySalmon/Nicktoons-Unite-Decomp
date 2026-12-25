@@ -5,7 +5,7 @@
 #include <new>
 #include "game/AShieldDanny.h"
 #include "game/AShieldImpactEffect.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 // The original unit has the two inline TRenderName strings from this header.
 #include "toshi/TTextureFactory.h"

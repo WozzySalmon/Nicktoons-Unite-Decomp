@@ -7,7 +7,7 @@
 
 #include "game/AWeaponAirBlaster.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AApplication.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AProjectileAirBlast.h"

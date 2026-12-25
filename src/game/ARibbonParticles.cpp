@@ -5,6 +5,9 @@
 #include "game/ARibbonParticles.h"
 #include "game/AModelInstance.h"
 #include "toshi/TMath.h"
+#include "game/ARibbonParticlesInline.h"
+#include "game/AParticleManager.h"
+
 
 // --- "ribbon_particles" -------------------------------------------------------
 
@@ -149,7 +152,7 @@ void ARibbonParticles::Render()
     AParticleQuadBatch *pBatch;
     while (!iDone) {
         TINT iMin = GetDataSize(2);
-        pBatch = GetBatch(g_pParticleView, uiVertsLeft, iMin, m_iUnk24);
+        pBatch = g_pParticleManagerView->GetBatch(uiVertsLeft, iMin, m_pMaterial);
         if (!pBatch)
             break;
         TUINT uiVerts = pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices;

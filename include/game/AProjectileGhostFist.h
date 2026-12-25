@@ -1,16 +1,17 @@
 #ifndef GAME_APROJECTILEGHOSTFIST_H
 #define GAME_APROJECTILEGHOSTFIST_H
 
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AProjectile.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
-#include "game/ARibbonParticlesView.h"
 #include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
+
+class AInterpRibbonParticles;
 
 // The ghost fist's hit projectile (0xF0 bytes), named by the unit's
 // "AProjectileGhostFist" string. It is an AProjectile (constructor id 13) with
@@ -46,7 +47,7 @@ public:
     TUINT8 m_aUnkA4[0xC];         // 0xA4
     TVector4 m_vSpiralOffset;            // 0xB0
     TVector4 m_vVictimPosition;            // 0xC0
-    ARibbonParticlesEffectView *m_pRibbonEffect; // 0xD0: the ribbon effect
+    AInterpRibbonParticles *m_pRibbonEffect; // 0xD0: the ribbon effect
     AParticleEmitter *m_pEffect;    // 0xD4: the particle effect
     TINT m_iSpiralBackwards;                // 0xD8
     TFLOAT m_fSpiralStart;              // 0xDC

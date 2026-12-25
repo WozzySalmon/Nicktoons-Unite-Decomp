@@ -8,7 +8,7 @@
 #include "game/AModelManager.h"
 #include "game/ASoakSlamShockwave.h"
 #include "game/ANTWorldEntity.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "toshi/TModelSceneObject.h"
 #include "game/AMissileEffect.h"
 #include "game/AWeaponFlareGunImpl.h"

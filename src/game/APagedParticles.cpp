@@ -4,6 +4,7 @@
 #include "game/ARandom.h"
 #include "game/APagedParticles.h"
 #include "toshi/TMath.h"
+#include "game/AParticleManager.h"
 
 
 extern "C" TFLOAT sinf(TFLOAT a_fValue);
@@ -91,7 +92,7 @@ void APagedParticles::Render()
     TINT iFrame = 0;
     do {
         TINT iMin = GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pParticleView, uiVerticesLeft, iMin, m_iUnk24);
+        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -148,10 +149,10 @@ void APagedParticles::Render()
             pBatch->SetColour(iVertex2, rColour);
             pBatch->SetColour(iVertex3, rColour);
             TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-            vCorner0.Multiply(g_pParticleView->m_aCorners[0], fSize);
-            vCorner1.Multiply(g_pParticleView->m_aCorners[2], fSize);
-            vCorner2.Multiply(g_pParticleView->m_aCorners[1], fSize);
-            vCorner3.Multiply(g_pParticleView->m_aCorners[3], fSize);
+            vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
+            vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
+            vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);
+            vCorner3.Multiply(g_pParticleManagerView->m_vCornerTopRight, fSize);
             TVector4 &rPos = m_oPositions[i];
             i++;
             pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), rPos.AsVector3());

@@ -7,7 +7,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"

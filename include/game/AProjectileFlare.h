@@ -2,7 +2,7 @@
 #define GAME_APROJECTILEFLARE_H
 
 #include "game/AProjectile.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
 #include "game/AProjectileManager.h"

@@ -24,7 +24,7 @@
 #include "game/AProjectileDoomsdayLaser.h"
 #include "game/AProjectileManager.h"
 #include "game/AModelManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ADoomsdayTrooperData.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ADizzyStars.h"

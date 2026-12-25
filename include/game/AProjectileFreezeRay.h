@@ -4,7 +4,7 @@
 #include "game/AProjectile.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"

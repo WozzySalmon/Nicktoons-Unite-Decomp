@@ -5,7 +5,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AGameplayData.h"
 #include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"

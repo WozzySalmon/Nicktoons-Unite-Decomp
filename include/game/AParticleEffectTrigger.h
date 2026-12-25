@@ -1,7 +1,7 @@
 #ifndef GAME_APARTICLEEFFECTTRIGGER_H
 #define GAME_APARTICLEEFFECTTRIGGER_H
 
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "toshi/TPString8.h"

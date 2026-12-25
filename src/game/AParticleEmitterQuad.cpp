@@ -10,7 +10,7 @@
 #include "toshi/TVector3.h"
 #include "game/AParticleEmitStrategy.h"
 #include "game/ARandom.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"

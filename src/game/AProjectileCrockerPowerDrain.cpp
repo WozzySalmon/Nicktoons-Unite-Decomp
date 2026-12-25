@@ -8,7 +8,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/AProjectileCrockerPowerDrain.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACalamitous.h"
 #include "game/AEntityHash.h"
 #include "game/AGndMotorComponent.h"

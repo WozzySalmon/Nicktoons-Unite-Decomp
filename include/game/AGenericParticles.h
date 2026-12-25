@@ -40,15 +40,15 @@ public:
     AGenericParticles();
     virtual ~AGenericParticles();
 
-    virtual TBOOL IsVisible();                 // slot 8
+    virtual TBOOL IsInView();                 // slot 8
     virtual void InitParticles();                      // slot 11
     virtual void Reset();                      // slot 12
     virtual TBOOL Update(TFLOAT a_fDelta);      // slot 13
     virtual void Render();                      // slot 14
-    virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("ParticleSystemType") == 0; } // slot 15
-    virtual AParticleSystemBase *Create() { return new AGenericParticles(); }          // slot 16
-    virtual TINT GetType() { return 0x64; }                                // slot 17
-    virtual void *CreateSettings() { return new AGenericParticleSettings(); }                   // slot 18
+    virtual TBOOL IsType(const TString8 &a_rName); // slot 15
+    virtual AParticleSystemBase *Create();          // slot 16
+    virtual TINT GetType();                                // slot 17
+    virtual void *CreateSettings();                   // slot 18
     virtual void ApplySettings(void *a_pNode);         // slot 19
 
     AParticleSystemGeneric m_oSystem;      // 0x30

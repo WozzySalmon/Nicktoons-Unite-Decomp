@@ -1,7 +1,7 @@
 #ifndef GAME_APROPFLEABOSSGENERATOR_H
 #define GAME_APROPFLEABOSSGENERATOR_H
 
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AWorldPropStatic.h"

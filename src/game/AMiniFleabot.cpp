@@ -45,7 +45,7 @@
 #include "game/AIceCube.h"
 #include "game/ACollisionObject.h"
 #include "game/AAINode.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 
 extern TPString8 g_strMinifleabot;
 extern TPString8 g_strJumpDown;

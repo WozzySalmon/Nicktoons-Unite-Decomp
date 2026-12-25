@@ -10,7 +10,7 @@
 #include "game/AModelManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticleSystemGeneric.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ASoundManager.h"
 
 // The particle effect's name ("enemy_spawn", in game/APooledStrings.cpp).

@@ -4,7 +4,7 @@
 #include "game/APickupMega.h"
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AUnlimitedPowerEffect.h"
 #include "game/AWeaponWaterSprayImpl.h"
 

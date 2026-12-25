@@ -8,7 +8,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AApplication.h"
 #include "game/AConsoleVar.h"
 #include "game/AFreeCamera.h"

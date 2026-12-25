@@ -7,9 +7,7 @@ class TString8;
 class AParticleSystemBase;
 
 // A list node that owns one particle-system object (0x10 bytes). Its
-// destructor is inline, in game/AParticleSystemTypes.cpp (the class AParticleSystemBase has
-// two declarations, game/AParticleSystemBase.h and game/ASplashParticles.h, so this
-// header names neither).
+// destructor is inline, in game/AParticleSystemTypes.cpp.
 class AParticleSystemTypeNode : public TNodeList<AParticleSystemTypeNode>::TNode {
 public:
     AParticleSystemTypeNode(AParticleSystemBase *a_pType) : m_pType(a_pType) {}

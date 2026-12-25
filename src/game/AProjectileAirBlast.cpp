@@ -9,7 +9,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 #include "game/ATimmyWeapon.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
 #include "game/AProjectileAirBlast.h"

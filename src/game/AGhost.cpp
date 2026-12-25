@@ -31,14 +31,14 @@
 #include "game/AShadowManager.h"
 #include "game/AToshiAnimationInterface.h"
 #include "game/AEntityParams.h"
-#include "game/ARibbonParticlesView.h"
+#include "game/ABoneRibbonParticles.h"
 #include "game/APlayerBehaviour.h"
 #include "game/ADizzyStars.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACollisionManager2.h"
 #include "game/AExcludeEntityCallback.h"
 #include "game/AAnimationBreakpointFrame.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AEntityHash.h"
 #include "game/APlayerEntity.h"
 #include "game/AProjectileManager.h"
@@ -820,16 +820,16 @@ void AGhost::SetControlled(TINT a_iUnk, TObject *a_pOther)
     SetGhostState(0);
 }
 
-// Near miss (4 of 85): the original loads the effect name before the
-// manager, and 1.0 before 0.5.
+inline void ARibbonParticles::SetLifetime(TFLOAT a_fLifetime) { m_fAgeRate = 1.0f / a_fLifetime; }
+
 void AGhost::StartRibbon()
 {
     if (m_pRibbon == TNULL) {
         const TCHAR *szType = "bone_ribbon_particles";
-        ARibbonParticlesEffectView *pEffect = (ARibbonParticlesEffectView *)AParticleManager::ms_pSingleton->TakeEffect(szType, TNULL);
-        pEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghost_guard_batton"));
+        ABoneRibbonParticles *pEffect = (ABoneRibbonParticles *)AParticleManager::ms_pSingleton->TakeEffect(szType, TNULL);
+        pEffect->SetMaterial(AParticleManager::ms_pSingleton->FindMaterial("ghost_guard_batton"));
         m_pRibbon = pEffect;
-        pEffect->Unk7F22A928(0x64);
+        pEffect->SetCount(0x64);
         m_pRibbon->SetFlag(1, TTRUE);
         m_pRibbon->SetFlag(4, TTRUE);
         TFLOAT fHalf = 0.5f;
@@ -838,9 +838,9 @@ void AGhost::StartRibbon()
         m_pRibbon->m_fWidth = m_fRibbonScale * fHalf;
         m_pRibbon->SetInterval(1.0f / 60.0f);
         m_pRibbon->SetInterpFlag(TTRUE, TTRUE);
-        m_pRibbon->m_uUnk74 = 7;
-        m_pRibbon->m_uUnk76 = 5;
-        m_pRibbon->m_uColour = m_uiRibbonColour;
+        m_pRibbon->m_usTailFadePoints = 7;
+        m_pRibbon->m_usHeadFadePoints = 5;
+        m_pRibbon->m_uiColour = m_uiRibbonColour;
     }
 }
 
@@ -854,7 +854,7 @@ static TSTRIPPED TFLOAT AGhost_StrippedConstant()
 void AGhost::StopRibbon()
 {
     if (m_pRibbon != TNULL) {
-        m_pRibbon->Unk7F229B44();
+        m_pRibbon->Finish();
         m_pRibbon = TNULL;
     }
 }

@@ -6,7 +6,7 @@
 #include "toshi/TModel.h"
 #include "toshi/TMath.h"
 #include "game/AProjectileDoomsdayLaser.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ANTCharEntity.h"
 #include "game/AParticle.h"

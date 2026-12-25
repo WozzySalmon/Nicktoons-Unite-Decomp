@@ -8,7 +8,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AEntityParams.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AShieldCalamitous.h"
 #include "game/AShieldCalamitousVlad.h"

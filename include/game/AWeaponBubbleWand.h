@@ -5,7 +5,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/ABombManager.h"
 #include "game/APropBomb.h"

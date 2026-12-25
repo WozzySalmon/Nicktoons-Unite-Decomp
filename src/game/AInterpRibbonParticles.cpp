@@ -5,6 +5,8 @@
 #include "game/AInterpRibbonParticles.h"
 #include "game/AModelInstance.h"
 #include "toshi/TMath.h"
+#include "game/AInterpRibbonParticlesInline.h"
+
 
 // --- "interp_ribbon_particles" ------------------------------------------------
 

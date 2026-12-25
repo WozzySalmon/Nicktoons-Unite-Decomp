@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AFollowerEffectManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"

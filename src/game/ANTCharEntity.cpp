@@ -18,7 +18,7 @@
 #include "toshi/TScheduler.h"
 #include "game/AToshiAnimationRef.h"
 #include "toshi/TSkeleton.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AHudElementManager.h"
 #include "game/APowerupData.h"
 #include "game/ADefaultCollisionFlags.h"

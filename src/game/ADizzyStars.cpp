@@ -16,7 +16,7 @@
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;

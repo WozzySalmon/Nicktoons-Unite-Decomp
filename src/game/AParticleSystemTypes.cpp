@@ -6,59 +6,10 @@
 #include "toshi/TNodeList.h"
 #include "game/ASplashParticles.h"
 
-// The other particle-system classes, as far as this unit needs them (their
-// own units declare them in full): the constructor, the size and the
-// overrides of the base's pure virtual functions.
-#define PARTICLE_TYPE_OVERRIDES                    \
-    virtual void InitParticles();                          \
-    virtual TBOOL Update(TFLOAT a_fDelta);          \
-    virtual void Render();                          \
-    virtual TBOOL IsType(const TString8 &a_rName); \
-    virtual AParticleSystemBase *Create();                \
-    virtual TINT GetType();
-
-class AGenericParticles : public AParticleSystemBase {
-public:
-    AGenericParticles();
-    PARTICLE_TYPE_OVERRIDES
-    TUINT8 m_aUnk30[0x1E0 - 0x30];
-};
-
-class AMilkParticles : public AParticleSystemBase {
-public:
-    AMilkParticles();
-    PARTICLE_TYPE_OVERRIDES
-    TUINT8 m_aUnk30[0x1C0 - 0x30];
-};
-
-class ASmokeParticles : public AParticleSystemBase {
-public:
-    ASmokeParticles();
-    PARTICLE_TYPE_OVERRIDES
-    TUINT8 m_aUnk30[0xC0 - 0x30];
-};
-
-class ARibbonParticles : public AParticleSystemBase {
-public:
-    ARibbonParticles();
-    PARTICLE_TYPE_OVERRIDES
-    TUINT8 m_aUnk30[0x90 - 0x30];
-};
-
-class ABoneRibbonParticles : public AParticleSystemBase {
-public:
-    ABoneRibbonParticles();
-    PARTICLE_TYPE_OVERRIDES
-    TUINT8 m_aUnk30[0xC0 - 0x30];
-};
-
-class AInterpRibbonParticles : public AParticleSystemBase {
-public:
-    AInterpRibbonParticles();
-    PARTICLE_TYPE_OVERRIDES
-    TUINT8 m_aUnk30[0xB0 - 0x30];
-};
-
+#include "game/AGenericParticles.h"
+#include "game/AMilkParticles.h"
+#include "game/ASmokeParticles.h"
+#include "game/ABoneRibbonParticles.h"
 #include "game/AParticleSystemTypes.h"
 
 inline AParticleSystemTypeNode::~AParticleSystemTypeNode()

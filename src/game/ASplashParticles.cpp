@@ -21,13 +21,13 @@ void ASplashParticles::InitParticles()
 
     m_fUnk68 = pRandom->GetFloatSigned() * m_fEndSizeSpread + m_fUnk68;
     m_fUnk64 = pRandom->GetFloatSigned() * m_fStartSizeSpread + m_fUnk64;
-    Spawn(0, m_usCount);
+    Spawn(0, m_uiCount);
     m_fTime = 0.0f;
-    m_usMaxCount = m_usCount;
+    m_usMaxCount = m_uiCount;
     if (m_iUnkC4 == 0) {
-        m_usFirstNew = m_usCount;
+        m_usFirstNew = m_uiCount;
     } else {
-        m_usCount = 0;
+        m_uiCount = 0;
         m_usFirstNew = 0;
     }
 }
@@ -47,7 +47,7 @@ void ASplashParticles::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
         TVector4 vUnused3;
         TVector4 vColour;
 
-        rPosition = m_vPosition;
+        rPosition = m_vEmitPosition;
         rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
         rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
         rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
@@ -108,25 +108,25 @@ void ASplashParticles::SetColourStart(const TVector4 &a_rColour) { m_vColourStar
 
 void ASplashParticles::SetColourEnd(const TVector4 &a_rColour) { m_vColourEnd = a_rColour; }
 
-void ASplashParticles::SetCapacity(TINT a_iCount)
+void ASplashParticles::SetCount(TINT a_iCount)
 {
-    TUINT16 usOldCount = m_usCount;
-    APagedParticles::SetCapacity(a_iCount);
-    if (!m_oVelocities.SetCount(m_usCount))
-        m_usCount = m_oVelocities.GetCapacity();
-    if (m_usCount != a_iCount) {
-        if (!m_oPositions.SetCount(m_usCount))
-            m_usCount = m_oPositions.GetCapacity();
-        if (!m_oColours.SetCount(m_usCount))
-            m_usCount = m_oColours.GetCapacity();
-        if (!m_oAges.SetCount(m_usCount))
-            m_usCount = m_oAges.GetCapacity();
+    TUINT16 usOldCount = m_uiCount;
+    APagedParticles::SetCount(a_iCount);
+    if (!m_oVelocities.SetCount(m_uiCount))
+        m_uiCount = m_oVelocities.GetCapacity();
+    if (m_uiCount != a_iCount) {
+        if (!m_oPositions.SetCount(m_uiCount))
+            m_uiCount = m_oPositions.GetCapacity();
+        if (!m_oColours.SetCount(m_uiCount))
+            m_uiCount = m_oColours.GetCapacity();
+        if (!m_oAges.SetCount(m_uiCount))
+            m_uiCount = m_oAges.GetCapacity();
     }
-    m_usMaxCount = m_usCount;
-    if (m_usRenderCount > m_usCount)
-        m_usRenderCount = m_usCount;
-    if (usOldCount < m_usCount)
-        Spawn(usOldCount, m_usCount);
+    m_usMaxCount = m_uiCount;
+    if (m_uiRenderCount > m_uiCount)
+        m_uiRenderCount = m_uiCount;
+    if (usOldCount < m_uiCount)
+        Spawn(usOldCount, m_uiCount);
 }
 
 // Slot 13: the per-frame update. Returns TFALSE once every particle is gone.
@@ -145,42 +145,42 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
     m_fTime = m_fTime + a_fDelta;
     TFLOAT fStep = a_fDelta * m_fUnk60;
     if (m_fTime > m_fSpawnDuration) {
-        m_usCount = m_usMaxCount;
+        m_uiCount = m_usMaxCount;
     } else {
         if (m_usMaxCount == 0) {
-            m_usCount = 0;
+            m_uiCount = 0;
         } else {
             TFLOAT fT;
             switch (m_iUnkC4) {
             case 0:
-                m_usCount = m_usMaxCount;
+                m_uiCount = m_usMaxCount;
                 break;
             case 1:
-                m_usCount = (TINT)(m_fTime / m_fSpawnDuration * (TFLOAT)(m_usMaxCount - 1)) + 1;
+                m_uiCount = (TINT)(m_fTime / m_fSpawnDuration * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 2:
                 fT = m_fTime / m_fSpawnDuration;
                 fT = fT * fT;
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
+                m_uiCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 3:
                 fT = m_fTime / m_fSpawnDuration;
                 fT = 1.0f - fT;
                 fT = fT * fT;
                 fT = 1.0f - fT;
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
+                m_uiCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 4:
                 fT = m_fTime / m_fSpawnDuration;
                 fT = fT * (fT * fT);
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
+                m_uiCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 5:
                 fT = m_fTime / m_fSpawnDuration;
                 fT = 1.0f - fT;
                 fT = fT * (fT * fT);
                 fT = 1.0f - fT;
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
+                m_uiCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             }
         }
@@ -188,13 +188,13 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
     SetFlag(1, TTRUE);
     SetFlag(2, TTRUE);
 
-    if (m_usFirstNew < m_usCount) {
+    if (m_usFirstNew < m_uiCount) {
         TBOOL bFlat = IsFlagSet(4);
         TBOOL bNormalise = IsFlagSet(0x80);
-        for (i = m_usFirstNew; i < m_usCount; i++) {
+        for (i = m_usFirstNew; i < m_uiCount; i++) {
             TVector4 &rPosition = m_oPositions[i];
             TVector4 &rVelocity = m_oVelocities[i];
-            rPosition = m_vPosition;
+            rPosition = m_vEmitPosition;
             rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
             if (!bFlat)
                 rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
@@ -207,7 +207,7 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
                 rVelocity.Normalise();
             rVelocity.Multiply(m_fSpeedSpread * pRandom->GetFloatSigned() + m_fSpeed);
         }
-        m_usFirstNew = m_usCount;
+        m_usFirstNew = m_uiCount;
     }
 
     TFLOAT fFade = 1.0f;
@@ -225,7 +225,7 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
     TINT iEnd1 = (TINT)(m_vColourEnd.y * 255.0f);
     TINT iEnd2 = (TINT)(m_vColourEnd.z * 255.0f);
     TINT iEnd3 = (TINT)(m_vColourEnd.w * fFade255);
-    for (i = 0; i < m_usCount; i++) {
+    for (i = 0; i < m_uiCount; i++) {
         TVector4 &rPosition = m_oPositions[i];
         TVector4 &rVelocity = m_oVelocities[i];
         TFLOAT *pAge = &m_oAges[i];
@@ -237,7 +237,7 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
                 m_oColours[i] = 0;
                 continue;
             }
-            rPosition = m_vPosition;
+            rPosition = m_vEmitPosition;
             rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
             rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
             rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
@@ -275,10 +275,10 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
         if (IsFlagSet(0x10) == TTRUE && !IsFlagSet(0x20)) {
             if (m_fTime > m_fDuration) {
                 m_fTime = 0.0f;
-                for (i = 0; i < m_usCount; i++) {
+                for (i = 0; i < m_uiCount; i++) {
                     TVector4 &rPosition = m_oPositions[i];
                     TVector4 &rVelocity = m_oVelocities[i];
-                    rPosition = m_vPosition;
+                    rPosition = m_vEmitPosition;
                     rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
                     rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
                     rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
@@ -295,7 +295,7 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
         }
     }
     TBOOL bResult;
-    if (m_usCount == m_usMaxCount)
+    if (m_uiCount == m_usMaxCount)
         bResult = !bFinished;
     else
         bResult = TTRUE;

@@ -1,7 +1,7 @@
 #ifndef GAME_APROJECTILEWATERBOMB_H
 #define GAME_APROJECTILEWATERBOMB_H
 
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticle.h"
 #include "game/AProjectile.h"
 #include "game/ANTWorldEntity.h"

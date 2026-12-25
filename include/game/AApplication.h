@@ -32,7 +32,7 @@ class AGameState;
 #include "game/AVibratorManager.h"  // at AApplication+0x28
 #include "game/AVibrationManager.h"  // at AApplication+0x2C
 // The particle effect manager (0x160 bytes, at AApplication+0x30), in
-// AAnimationBreakpointParticles.h.
+// AParticleManager.h.
 class AParticleManager;
 class AInputMapManager;     // 0xFC bytes, at AApplication+0x3C
 class ASoundManager;         // 0xAAF60 bytes, at AApplication+0x48

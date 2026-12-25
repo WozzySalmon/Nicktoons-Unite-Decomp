@@ -11,6 +11,9 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TString8.h"
 #include "game/AGenericParticles.h"
+#include "game/AGenericParticlesInline.h"
+
+
 
 void AParticleSystemOwner::Unused() { this->AParticleSystemOwner::~AParticleSystemOwner(); }
 
@@ -36,7 +39,7 @@ void AGenericParticles::ApplySettings(void *a_pNode)
     pSystem->m_pType = pType;
     pSystem->Init(&oData);
     pType->AddSystem(pSystem);
-    SetUnk24(pType->m_oEmitterType.m_iMaterial);
+    SetMaterial(pType->m_oEmitterType.m_pMaterial);
     pSystem->Update(0.0f);
     pSystem->Start();
 }
@@ -51,7 +54,7 @@ AGenericParticles::~AGenericParticles()
     m_pNode = TNULL;
 }
 
-TBOOL AGenericParticles::IsVisible()
+TBOOL AGenericParticles::IsInView()
 {
     return m_oSystem.m_pEmitter->GetCount() > 0;
 }
@@ -70,15 +73,15 @@ void AGenericParticles::Reset()
     TVector4 vA = TVector4::VEC_ZERO;
     TVector4 vB = TVector4::VEC_POSX;
     m_oSystem.Reset();
-    m_usRenderCount = 0;
-    m_usCount = 0;
+    m_uiRenderCount = 0;
+    m_uiCount = 0;
     m_iUnk20 = 0;
 }
 
 void AGenericParticles::Render()
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
-    pSystem->m_pEmitter->SetRenderCount(m_usRenderCount);
+    pSystem->m_pEmitter->SetRenderCount(m_uiRenderCount);
     pSystem->Render();
 }
 
@@ -86,6 +89,6 @@ TBOOL AGenericParticles::Update(TFLOAT a_fDelta)
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
     pSystem->Update(a_fDelta);
-    m_usCount = pSystem->m_pEmitter->GetCount();
+    m_uiCount = pSystem->m_pEmitter->GetCount();
     return pSystem->m_bFinished ^ 1;
 }

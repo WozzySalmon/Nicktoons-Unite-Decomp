@@ -11,7 +11,7 @@
 #include "game/AShieldBob.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ARandom.h"
 #include "game/AAnimatableObject.h"
 #include "game/AParticle.h"

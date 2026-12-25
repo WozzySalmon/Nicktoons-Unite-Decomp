@@ -10,7 +10,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 
 // The pooled names of the three kinds of shockwave (game/APooledStrings.cpp).
 extern TPString8 g_strShockwave; // "shockwave"

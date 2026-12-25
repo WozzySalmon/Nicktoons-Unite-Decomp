@@ -5,7 +5,7 @@
 // from TTextureFactory.h after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "toshi/TPString8Static.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ARandom.h"
 #include "game/APopperShieldEffect.h"
 

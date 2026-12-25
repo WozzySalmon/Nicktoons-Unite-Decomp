@@ -15,7 +15,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AEntityParams.h"
 #include "game/ASpawnedEnemyView.h"
 #include "game/ARewardPickups.h"

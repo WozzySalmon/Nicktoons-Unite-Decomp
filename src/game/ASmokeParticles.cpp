@@ -3,6 +3,11 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ASmokeParticles.h"
 #include "game/ARandom.h"
+#include "game/AParticleManager.h"
+
+inline TBOOL ASmokeParticles::IsType(const TString8 &a_rName) { return a_rName.Compare("smoke_particles") == 0; }
+inline AParticleSystemBase *ASmokeParticles::Create() { return new ASmokeParticles(); }
+inline TINT ASmokeParticles::GetType() { return 10; }
 
 ASmokeParticles::ASmokeParticles()
     : m_oFrames(4, 10), m_oFrameTimes(4, 10)
@@ -62,7 +67,7 @@ void ASmokeParticles::Render()
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
     do {
         TINT iMin = GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pParticleView, uiVerticesLeft, iMin, m_iUnk24);
+        AParticleQuadBatch *pBatch = g_pParticleManagerView->GetBatch(uiVerticesLeft, iMin, m_pMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -102,10 +107,10 @@ void ASmokeParticles::Render()
             pBatch->SetColour(iVertex2, m_oColours[i]);
             pBatch->SetColour(iVertex3, m_oColours[i]);
             TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-            vCorner0.Multiply(g_pParticleView->m_aCorners[0], fSize);
-            vCorner1.Multiply(g_pParticleView->m_aCorners[2], fSize);
-            vCorner2.Multiply(g_pParticleView->m_aCorners[1], fSize);
-            vCorner3.Multiply(g_pParticleView->m_aCorners[3], fSize);
+            vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
+            vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
+            vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);
+            vCorner3.Multiply(g_pParticleManagerView->m_vCornerTopRight, fSize);
             pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), m_oPositions[i].AsVector3());
             pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), m_oPositions[i].AsVector3());
             pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), m_oPositions[i].AsVector3());

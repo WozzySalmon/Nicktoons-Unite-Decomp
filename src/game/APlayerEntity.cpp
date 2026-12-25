@@ -67,7 +67,7 @@
 #include "game/AAIBehaviour.h"
 #include "game/AZombieBase.h"
 #include "game/ABombManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ASnapToMarkers.h"
 #include "game/APickupInvulnerability.h"
 #include "game/APropSeesaw.h"

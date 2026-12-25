@@ -12,7 +12,7 @@
 #include "game/AParticle.h"
 #include "game/AShieldEffect.h"
 #include "game/ABobShieldImpact.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 
 ABobShieldImpact::ABobShieldImpact()
     : AShieldEffect(TString8("fx_sbshieldimpact", TNULL), 1.0f)

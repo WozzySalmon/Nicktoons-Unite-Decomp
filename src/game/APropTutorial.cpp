@@ -14,7 +14,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/APlayerEntity.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"

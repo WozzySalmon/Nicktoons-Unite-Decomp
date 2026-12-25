@@ -2,7 +2,7 @@
 // AAnimationBreakpointParticles (a file of its own: the original's
 // _GLOBAL_.I/.D pair of the next file is named after its GetClass).
 // No "bad_alloc": the original has no .rodata for this file.
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strSyncToEmitterPos __asm__("g_strTarget");

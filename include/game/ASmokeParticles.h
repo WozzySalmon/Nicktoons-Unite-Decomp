@@ -18,9 +18,9 @@ public:
     virtual void Reset();                         // slot 13
     virtual TBOOL Update(TFLOAT a_fDeltaTime);     // slot 14: moves the particles
     virtual void Render();                         // slot 15: writes the quads
-    virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("smoke_particles") == 0; } // slot 16
-    virtual AParticleSystemBase *Create() { return new ASmokeParticles(); } // slot 17
-    virtual TINT GetType() { return 10; }         // slot 18
+    virtual TBOOL IsType(const TString8 &a_rName); // slot 16
+    virtual AParticleSystemBase *Create(); // slot 17
+    virtual TINT GetType();         // slot 18
 
     TUnkBytePages m_oFrames;      // 0x70: sprite frame of each particle (0-3)
     TUnkFloatPages m_oFrameTimes; // 0x80: time into the frame (moves on at 1)

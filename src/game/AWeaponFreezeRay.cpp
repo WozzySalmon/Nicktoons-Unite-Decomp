@@ -6,7 +6,7 @@
 #include "game/AWeaponFreezeRay.h"
 #include "game/AAnimatableObject.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AGameplayData.h"

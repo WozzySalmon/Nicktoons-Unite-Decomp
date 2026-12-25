@@ -27,11 +27,13 @@ public:
     virtual void Reset();                         // slot 13
     virtual TBOOL Update(TFLOAT a_fDeltaTime);     // slot 14: ages the points
     virtual void Render();                         // slot 15: writes the strip
-    virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("ribbon_particles") == 0; } // slot 16
-    virtual AParticleSystemBase *Create() { return new ARibbonParticles(); } // slot 17
-    virtual TINT GetType() { return 20; }         // slot 18
+    virtual TBOOL IsType(const TString8 &a_rName); // slot 16
+    virtual AParticleSystemBase *Create(); // slot 17
+    virtual TINT GetType();         // slot 18
     virtual void Finish();                        // slot 21: let the ribbon run out
 
+    // Inline, defined in game/AGhost.cpp, the only user.
+    void SetLifetime(TFLOAT a_fLifetime);
     // Adds a point at the head; -1 when the ring is full.
     TINT AddPoint(const TVector4 &a_rPosition, const TVector4 &a_rDirection);
     void SetFlag(TUINT16 a_usFlag, TBOOL a_bSet);
@@ -50,7 +52,7 @@ public:
     TUnkVec4Pages m_oPositions;   // 0x30
     TUnkVec4Pages m_oDirections;  // 0x40
     TUnkFloatPages m_oAges;       // 0x50
-    TFLOAT m_fAgeRate;            // 0x60
+    TFLOAT m_fAgeRate;            // 0x60: one over the points' lifetime in seconds
     TFLOAT m_fWidth;              // 0x64
     TUINT m_uiHead;               // 0x68
     TUINT m_uiTail;               // 0x6C

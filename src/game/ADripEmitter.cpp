@@ -6,7 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ADripEmitter.h"
 #include "game/AProjectileDrip.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ARandom.h"
 #include "game/AProjectileManager.h"

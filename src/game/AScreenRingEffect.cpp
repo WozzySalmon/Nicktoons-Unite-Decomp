@@ -5,7 +5,7 @@
 inline const TCHAR *AScreenRingEffect::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
 inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
 #include "game/AApplication.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"

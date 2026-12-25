@@ -5,6 +5,11 @@
 #include "game/ABoneRibbonParticles.h"
 #include "game/AModelInstance.h"
 #include "toshi/TMath.h"
+#include "game/AInterpRibbonParticlesInline.h"
+
+inline TBOOL ABoneRibbonParticles::IsType(const TString8 &a_rName) { return a_rName.Compare("bone_ribbon_particles") == 0; }
+inline AParticleSystemBase *ABoneRibbonParticles::Create() { return new ABoneRibbonParticles(); }
+inline TINT ABoneRibbonParticles::GetType() { return 10; }
 
 // --- "bone_ribbon_particles" --------------------------------------------------
 

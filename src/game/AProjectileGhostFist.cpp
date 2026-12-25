@@ -6,6 +6,7 @@
 // before this unit's strings, floats and vtable.
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectileGhostFist.h"
+#include "game/AInterpRibbonParticles.h"
 
 // The two 4-byte objects the effect creators take as TPString8 names.
 extern TPString8 g_strGhostfistStartrail;
@@ -34,15 +35,15 @@ AProjectileGhostFist::AProjectileGhostFist()
 AProjectileGhostFist::~AProjectileGhostFist() {}
 
 // Creates the particle effect named a_szName (the name is a guess).
-static inline ARibbonParticlesEffectView *CreateEffect(const TCHAR *a_szName)
+static inline AInterpRibbonParticles *CreateEffect(const TCHAR *a_szName)
 {
-    return (ARibbonParticlesEffectView *)AParticleManager::ms_pSingleton->TakeEffect(a_szName, TFALSE);
+    return (AInterpRibbonParticles *)AParticleManager::ms_pSingleton->TakeEffect(a_szName, TFALSE);
 }
 
 // Sets an effect's rate from its duration (the name is a guess).
-static inline void SetDuration(ARibbonParticlesEffectView *a_pEffect, TFLOAT a_fDuration)
+static inline void SetDuration(AInterpRibbonParticles *a_pEffect, TFLOAT a_fDuration)
 {
-    a_pEffect->m_fFadeSpeed = 1.0f / a_fDuration;
+    a_pEffect->m_fAgeRate = 1.0f / a_fDuration;
 }
 
 void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
@@ -58,8 +59,8 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 
     m_pRibbonEffect = CreateEffect("ribbon_particles");
     if (m_pRibbonEffect) {
-        m_pRibbonEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghostfist_projectile"));
-        m_pRibbonEffect->Unk7F22A928(0x3C);
+        m_pRibbonEffect->SetMaterial(AParticleManager::ms_pSingleton->FindMaterial("ghostfist_projectile"));
+        m_pRibbonEffect->SetCount(0x3C);
         m_pRibbonEffect->SetFlag(1, TTRUE);
         m_pRibbonEffect->SetFlag(4, TTRUE);
         m_pRibbonEffect->SetFlag(2, TTRUE);
@@ -67,10 +68,10 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
         TFLOAT fHalf = 0.5f;
         SetDuration(m_pRibbonEffect, fHalf);
         m_pRibbonEffect->m_fWidth = 1.0f;
-        m_pRibbonEffect->m_uUnk74 = 5;
-        m_pRibbonEffect->m_uUnk76 = 5;
-        m_pRibbonEffect->m_uColour = 0xFFFFFFFF;
-        m_pRibbonEffect->m_vPosition = m_vPosition;
+        m_pRibbonEffect->m_usTailFadePoints = 5;
+        m_pRibbonEffect->m_usHeadFadePoints = 5;
+        m_pRibbonEffect->m_uiColour = 0xFFFFFFFF;
+        m_pRibbonEffect->m_vEmitPosition = m_vPosition;
 
         // The ribbon's direction is the flight direction flattened onto the
         // ground plane.
@@ -124,13 +125,13 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
         return;
 
     TFLOAT fMin = 1.0f;
-    if (m_pRibbonEffect->m_uNumPoints) {
-        TINT iPoint = m_pRibbonEffect->GetIndex(m_pRibbonEffect->m_uNumPoints - 1);
+    if (m_pRibbonEffect->m_uiCount) {
+        TINT iPoint = m_pRibbonEffect->GetIndex(m_pRibbonEffect->m_uiCount - 1);
         fMin = m_pRibbonEffect->GetAge(iPoint);
     }
 
     oPos.Add(m_vSpiralOffset);
-    m_pRibbonEffect->m_vPosition = oPos;
+    m_pRibbonEffect->m_vEmitPosition = oPos;
     ((AParticle *)m_pEffect->m_pData->m_pSystem)->m_vVelocity = oPos;
 
     TFLOAT fStep = g_fPi * (1.0f / 60.0f);
@@ -178,7 +179,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             m_fSpiralAngle += fStep;
         }
     }
-    for (TINT i = m_pRibbonEffect->m_uNumPoints - 1; i >= 0; --i)
+    for (TINT i = m_pRibbonEffect->m_uiCount - 1; i >= 0; --i)
         m_pRibbonEffect->SetPosition(m_pRibbonEffect->GetIndex(i), oPos);
 }
 
@@ -186,7 +187,7 @@ void AProjectileGhostFist::Finish()
 {
     AProjectile::Finish();
     if (m_pRibbonEffect) {
-        m_pRibbonEffect->Unk7F229B44();
+        m_pRibbonEffect->Finish();
         m_pRibbonEffect = TNULL;
     }
     if (m_pEffect) {

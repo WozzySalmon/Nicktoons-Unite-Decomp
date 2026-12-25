@@ -12,7 +12,7 @@
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 

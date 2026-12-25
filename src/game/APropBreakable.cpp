@@ -3,7 +3,7 @@
 #include <new>
 #include "game/APropBreakable.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "game/AProjectileDebris.h"
 #include "game/ANTWorldEntity.h"

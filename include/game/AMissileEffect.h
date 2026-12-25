@@ -5,7 +5,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AShockwave.h"
 
 // The missile's 0xC0-byte helper at projectile +0x80: a AShockwave member

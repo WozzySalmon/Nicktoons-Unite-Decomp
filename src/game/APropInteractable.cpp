@@ -21,7 +21,7 @@
 #include "game/ADefaultCollisionFlags.h"
 #include "game/ARandom.h"
 #include "game/AExplosionManager.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AEntityParams.h"
 #include "game/AModelManager.h"
 #include "game/ACollisionObject.h"

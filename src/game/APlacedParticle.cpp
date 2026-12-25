@@ -1,7 +1,7 @@
 // Unit 0x7F1E1E94-0x7F1E20F8: APlacedParticle (include/game/APlacedParticle.h), a
 // particle placed by hand each time it is updated.
 #include "game/APlacedParticle.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"

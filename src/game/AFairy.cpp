@@ -9,7 +9,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponWaterSprayImpl.h"

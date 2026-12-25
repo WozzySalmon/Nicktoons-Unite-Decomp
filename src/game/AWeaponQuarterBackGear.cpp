@@ -12,7 +12,7 @@
 #include "game/AWeaponQuarterBackGear.h"
 #include "game/AJimmy.h"
 #include "game/AGndMotorComponent.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/ACameraController.h"
 #include "game/AWeaponManager.h"

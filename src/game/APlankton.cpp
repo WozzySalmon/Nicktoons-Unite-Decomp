@@ -27,7 +27,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/ASpawnedEnemyView.h"
 #include "game/AEnemyManager.h"
 #include "game/ABossData.h"

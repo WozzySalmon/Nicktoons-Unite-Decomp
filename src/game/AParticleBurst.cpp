@@ -9,7 +9,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "game/AParticleBurst.h"
-#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticleManager.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
