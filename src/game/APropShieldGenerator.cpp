@@ -20,6 +20,13 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMathFunctions.h"
 
+extern TPString8 g_strGenCalamitous1;
+extern TPString8 g_strGenCalamitous2;
+extern TPString8 g_strGenCrocker1;
+extern TPString8 g_strGenCrocker2;
+extern TPString8 g_strGenPlankton1;
+extern TPString8 g_strGenPlankton2;
+
 extern const TFLOAT g_fTwoPi;
 
 TBOOL ModelEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
@@ -399,26 +406,26 @@ void APropShieldGenerator::StartGeneratorEffects()
         case 2:
             if (!m_apShieldEffects[0])
                 m_apShieldEffects[0] = AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strGenPlankton1, vPosition, TVector4::VEC_NEGY, TTRUE);
+                    g_strGenPlankton1, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apShieldEffects[1])
                 m_apShieldEffects[1] = AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strGenPlankton2, vPosition, TVector4::VEC_POSY, TTRUE);
+                    g_strGenPlankton2, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 4:
             if (!m_apShieldEffects[0])
                 m_apShieldEffects[0] = AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strGenCrocker1, vPosition, TVector4::VEC_NEGY, TTRUE);
+                    g_strGenCrocker1, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apShieldEffects[1])
                 m_apShieldEffects[1] = AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strGenCrocker2, vPosition, TVector4::VEC_POSY, TTRUE);
+                    g_strGenCrocker2, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 3:
             if (!m_apShieldEffects[0])
                 m_apShieldEffects[0] = AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strGenCalamitous1, vPosition, TVector4::VEC_NEGY, TTRUE);
+                    g_strGenCalamitous1, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apShieldEffects[1])
                 m_apShieldEffects[1] = AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strGenCalamitous2, vOtherPosition, TVector4::VEC_POSY, TTRUE);
+                    g_strGenCalamitous2, vOtherPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 1:
         default:

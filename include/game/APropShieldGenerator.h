@@ -52,12 +52,6 @@ public:
     TINT m_iOnDestroyedArg; // 0x1D8
     TUINT8 m_aUnk1DC[4]; // 0x1DC: tail padding
 
-    static TPString8 ms_strGenCalamitous1;
-    static TPString8 ms_strGenCalamitous2;
-    static TPString8 ms_strGenCrocker1;
-    static TPString8 ms_strGenCrocker2;
-    static TPString8 ms_strGenPlankton1;
-    static TPString8 ms_strGenPlankton2;
     static const TFLOAT ms_fShieldHeight;
 };
 

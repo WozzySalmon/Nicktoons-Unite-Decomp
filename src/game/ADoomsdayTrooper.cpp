@@ -132,14 +132,6 @@ extern const TFLOAT g_fTwoPi;
 
 extern const TINT g_uiSolidCollisionFlags;
 
-extern TFLOAT g_fTrooperAttackCos;
-
-extern TINT g_iTrooperAttackCosReady;
-
-extern TFLOAT g_fTrooperFrontCos;
-
-extern TINT g_iTrooperFrontCosReady;
-
 TDEFINE_CLASS(ADoomsdayTrooper, AEnemy, 0x10000, 16);
 
 inline const TCHAR *ADoomsdayTrooper::UnkStrippedEmpty() { return ""; }
@@ -396,21 +388,15 @@ void ADoomsdayTrooper::AttackFrontOrBack(TINT a_iUnk)
 {
     ANTCharEntity *pChar = this;
     TINT iBone = pChar->m_iPossessed != 0 ? 0x2F : 0x3E;
-    if (g_iTrooperAttackCosReady == 0) {
-        g_fTrooperAttackCos = cosf(DegreesToRadians(90.0f));
-        g_iTrooperAttackCosReady = 1;
-    }
+    static TFLOAT s_fAttackCos = cosf(DegreesToRadians(90.0f));
     TVector4 vDir = (a_iUnk == 1) ? pChar->GetFacing() : pChar->GetFacing() * -1.0f;
-    MeleeAttack(vDir, 1.7f, g_fTrooperAttackCos, iBone, 1, TVector4::VEC_ZERO);
+    MeleeAttack(vDir, 1.7f, s_fAttackCos, iBone, 1, TVector4::VEC_ZERO);
 }
 
 void ADoomsdayTrooper::AttackFront()
 {
-    if (g_iTrooperFrontCosReady == 0) {
-        g_fTrooperFrontCos = cosf(DegreesToRadians(45.0f));
-        g_iTrooperFrontCosReady = 1;
-    }
-    MeleeAttack(GetFacing(), 1.7f, g_fTrooperFrontCos, 0x40, 1, TVector4::VEC_ZERO);
+    static TFLOAT s_fFrontCos = cosf(DegreesToRadians(45.0f));
+    MeleeAttack(GetFacing(), 1.7f, s_fFrontCos, 0x40, 1, TVector4::VEC_ZERO);
 }
 
 void ADoomsdayTrooper::FireMissile()

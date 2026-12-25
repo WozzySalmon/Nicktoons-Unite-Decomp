@@ -6,31 +6,32 @@
 #include "toshi/TPString8.h"
 #include "toshi/TGUIStyle.h"
 
-// The pooled strings, in .sbss. Declared, not defined: this unit's
-// .sbss isn't split (no .dtors here, so they have no destructor where they are
-// defined).
-extern TPString8 g_strEast;
-extern TPString8 g_strLabel;
-extern TPString8 g_strMisc;
-extern TPString8 g_strNext;
-extern TPString8 g_strNorth;
-extern TPString8 g_strPrevious;
-extern TPString8 g_strSouth;
-extern TPString8 g_strWest;
-extern TPString8 g_strGUIAlpha;
-extern TPString8 g_strAnimSync;
-extern TPString8 g_strDefault;
-extern TPString8 g_strGUIHeight;
-extern TPString8 g_strLayout;
-extern TPString8 g_strGUIName;
-extern TPString8 g_strPersistent;
-extern TPString8 g_strState;
-extern TPString8 g_strStyle;
-extern TPString8 g_strGUIType;
-extern TPString8 g_strWidget;
-extern TPString8 g_strGUIWidth;
-extern TPString8 g_strXPos;
-extern TPString8 g_strYPos;
+// The pooled strings. Other files use them as TPString8 (extern TPString8 g_str...),
+// which has the same layout, one pointer. Here they are plain pointers: this file's
+// start-up code sets none of them, as TPString8's constructor would.
+TPooledString8 *g_strEast;
+TPooledString8 *g_strLabel;
+TPooledString8 *g_strMisc;
+TPooledString8 *g_strNext;
+TPooledString8 *g_strNorth;
+TPooledString8 *g_strPrevious;
+TPooledString8 *g_strSouth;
+TPooledString8 *g_strStyleParams;
+TPooledString8 *g_strWest;
+TPooledString8 *g_strGUIAlpha;
+TPooledString8 *g_strAnimSync;
+TPooledString8 *g_strDefault;
+TPooledString8 *g_strGUIHeight;
+TPooledString8 *g_strLayout;
+TPooledString8 *g_strGUIName;
+TPooledString8 *g_strPersistent;
+TPooledString8 *g_strState;
+TPooledString8 *g_strStyle;
+TPooledString8 *g_strGUIType;
+TPooledString8 *g_strWidget;
+TPooledString8 *g_strGUIWidth;
+TPooledString8 *g_strXPos;
+TPooledString8 *g_strYPos;
 
 static TPString8Initialiser::StringMap s_aStrings[] = {
     { &g_strEast, "East" },
@@ -40,7 +41,7 @@ static TPString8Initialiser::StringMap s_aStrings[] = {
     { &g_strNorth, "North" },
     { &g_strPrevious, "Previous" },
     { &g_strSouth, "South" },
-    { &TGUIStyleParameterInfo::ms_oStyleParams, "Style Params" },
+    { &g_strStyleParams, "Style Params" },
     { &g_strWest, "West" },
     { &g_strGUIAlpha, "alpha" },
     { &g_strAnimSync, "animsync" },

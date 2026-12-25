@@ -77,8 +77,6 @@ TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 extern TPString8 g_strFleabotbossDustJumpdown;
 extern TPString8 g_strFleabotbossDustJumpup;
 extern TPString8 g_strHarvesterCraterBubbles;
-extern TFLOAT g_fPlanktonBeamCos;
-extern TINT g_iPlanktonBeamCosReady;
 extern const TQuaternion g_oIdentityQuat;
 void *g_pPlanktonDebug = TNULL;
 
@@ -819,10 +817,7 @@ void APlankton::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_
 // and dipped, with a 50-degree spread.
 void APlankton::FireBeam()
 {
-    if (g_iPlanktonBeamCosReady == 0) {
-        g_fPlanktonBeamCos = cosf(DegreesToRadians(50.0f));
-        g_iPlanktonBeamCosReady = 1;
-    }
+    static TFLOAT s_fBeamCos = cosf(DegreesToRadians(50.0f));
     TVector4 vSide;
     TVector4 vUp;
     vUp = ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY;
@@ -834,7 +829,7 @@ void APlankton::FireBeam()
     vForward.Multiply(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed);
     vSide.Add(vForward);
     vSide.y -= ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed;
-    MeleeAttack(pChar->GetFacing(), 5.0f, g_fPlanktonBeamCos, 0x62, 0, vSide);
+    MeleeAttack(pChar->GetFacing(), 5.0f, s_fBeamCos, 0x62, 0, vSide);
 }
 
 TINT APlankton::GetNumMinions()

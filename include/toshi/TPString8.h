@@ -143,7 +143,7 @@ TString8 operator+(const TString8 &a_rString, const TPString8 &a_rPString);
 class TPString8Initialiser {
 public:
     struct StringMap {
-        TPString8 *m_pString8;   // 0x0
+        TPooledString8 **m_ppString; // 0x0: the pooled string goes here
         const TCHAR *m_szCString; // 0x4
     };
 

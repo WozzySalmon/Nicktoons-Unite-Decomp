@@ -160,8 +160,8 @@ void TPString8Initialiser::Initialise(TPString8Pool *a_pPool)
 
     if (m_bCanReinitialise) {
         for (i = 0; i < m_iCount; i++) {
-            if (m_pStrings[i].m_pString8)
-                m_pStrings[i].m_pString8->m_oRef.m_pPtr = TNULL;
+            if (m_pStrings[i].m_ppString)
+                *m_pStrings[i].m_ppString = TNULL;
         }
     }
 
@@ -170,7 +170,7 @@ void TPString8Initialiser::Initialise(TPString8Pool *a_pPool)
     for (i = 0; i < m_iCount; i++) {
         StringMap *pStrings = m_pStrings;
         TPString8 oString(a_pPool, pStrings[i].m_szCString);
-        *pStrings[i].m_pString8 = oString;
+        *(TPString8 *)pStrings[i].m_ppString = oString;
     }
 }
 
@@ -178,11 +178,11 @@ void TPString8Initialiser::Deinitialise(TPString8Pool *a_pPool)
 {
     TINT i;
     for (i = 0; i < m_iCount; i++) {
-        a_pPool->Unk7F29E6BC(m_pStrings[i].m_pString8);
-        *m_pStrings[i].m_pString8 = TPString8(TNULL);
+        a_pPool->Unk7F29E6BC((TPString8 *)m_pStrings[i].m_ppString);
+        *(TPString8 *)m_pStrings[i].m_ppString = TPString8(TNULL);
     }
     if (m_bCanReinitialise) {
         for (i = 0; i < m_iCount; i++)
-            m_pStrings[i].m_pString8->Decrement();
+            ((TPString8 *)m_pStrings[i].m_ppString)->Decrement();
     }
 }

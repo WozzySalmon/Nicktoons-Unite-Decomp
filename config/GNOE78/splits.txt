@@ -674,6 +674,7 @@ game/APooledStrings.cpp:
 	.rodata     start:0x8004A460 end:0x8004C160
 	.data       start:0x800B7098 end:0x800B7F78
 	.bss        start:0x800E8F54 end:0x800E8F70
+	.sbss       start:0x80196B84 end:0x801972F4 align:4
 
 game/ATerrainInterface.cpp:
 	.vmtext     start:0x7F045BDC end:0x7F046C78
@@ -1516,6 +1517,7 @@ game/ADoomsdayTrooper.cpp:
 	.dtors      start:0x7F31541C end:0x7F315420
 	.rodata     start:0x80061138 end:0x80061B60
 	.bss        start:0x8012823C end:0x801283F8
+	.sbss       start:0x801973B4 end:0x801973C4 align:4
 
 game/ADoomsdayTrooperBehaviour.cpp:
 	.vmtext     start:0x7F0D1874 end:0x7F0D2468
@@ -1719,6 +1721,7 @@ game/APhaseSoldierBehaviour.cpp:
 	.dtors      start:0x7F31548C end:0x7F315490
 	.rodata     start:0x80069810 end:0x80069AB8
 	.bss        start:0x80128FC8 end:0x80128FF8
+	.sbss       start:0x801973D0 end:0x801973D8 align:4
 
 game/APhaseSoldierSchedule.cpp:
 	.vmtext     start:0x7F0EDE60 end:0x7F0EE484
@@ -1796,6 +1799,7 @@ game/AJackFenton.cpp:
 	.dtors      start:0x7F3154B8 end:0x7F3154BC
 	.rodata     start:0x8006C340 end:0x8006CA30
 	.bss        start:0x80129410 end:0x80129440 align:4
+	.sbss       start:0x801973D8 end:0x801973E0 align:4
 
 game/AJackFentonBehaviour.cpp:
 	.vmtext     start:0x7F0FA87C end:0x7F0FAB60
@@ -1876,6 +1880,7 @@ game/APlankton.cpp:
 	.rodata     start:0x8006F1C8 end:0x8006FAE0
 	.bss        start:0x80129738 end:0x801298B8
 	.sdata      start:0x80195B10 end:0x80195B14 align:4
+	.sbss       start:0x801973EC end:0x801973F4 align:4
 
 game/APlanktonBehaviour.cpp:
 	.vmtext     start:0x7F109C5C end:0x7F10A73C
@@ -5018,6 +5023,7 @@ game/TGUIPooledStrings.cpp:
 	.rodata     start:0x800AD0DC end:0x800AD1AC
 	.data       start:0x800B8584 end:0x800B863C
 	.bss        start:0x8012EA28 end:0x8012EA38
+	.sbss       start:0x8019752C end:0x80197588 align:4
 
 toshi/TGUITextureAnimation.cpp:
 	.vmtext     start:0x7F284820 end:0x7F284E8C

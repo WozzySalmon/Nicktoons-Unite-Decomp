@@ -41,7 +41,6 @@ public:
     TSTRIPPED void SetType(const TClass *a_pType);
 
     // The pooled string every style-parameter spec uses as its category.
-    static TPString8 ms_oStyleParams;
 
     TPString8 m_strName;              // 0x0
     const TClass *m_pType;            // 0x4

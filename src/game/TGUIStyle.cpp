@@ -17,6 +17,8 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/PPropertyReader.h"
 
+extern TPString8 g_strStyleParams;
+
 TClass *TGUIStyle::GetClass() const { return &ms_oClass; }
 
 TObject *TGUIStyle::CreateTObject() { return new TGUIStyle(); }
@@ -30,7 +32,7 @@ TGUIDeserialisable::PropertySet *TGUIStyle::GetPropertyInfoOrderedSet() const { 
 TGUIStyleParameterInfo::TGUIStyleParameterInfo()
     : m_strName(TPString8()), m_pType(PPropertyValue::TYPE_UNDEF), m_iIndex(-1)
 {
-    m_pSpec = new TGUIStyleParameterSpec(TPString8(), PPropertyValue::TYPE_UNDEF, ms_oStyleParams,
+    m_pSpec = new TGUIStyleParameterSpec(TPString8(), PPropertyValue::TYPE_UNDEF, g_strStyleParams,
                                          TFALSE, &TGUIStyle::ms_oClass, 0,
                                          (t_Setter)&TGUIWidget::Set_style_parameter,
                                          (t_Getter)&TGUIWidget::Get_style_parameter);

@@ -18,8 +18,6 @@
 // are a function-local static and its guard: `static TFLOAT s_fDistanceSq =
 // m_fUnk8 * m_fUnk8;` compiles to the same code, but when the unit is linked
 // its two .sbss words move small data by 8 bytes (why isn't known).
-extern TFLOAT APhaseSoldierBehaviour_ms_fDistanceSq;
-extern TINT APhaseSoldierBehaviour_ms_iDistanceSqReady;
 
 TClass *APhaseSoldierBehaviour::GetClass() const { return &ms_oClass; }
 TObject *APhaseSoldierBehaviour::CreateTObject() { return new APhaseSoldierBehaviour(); }
@@ -240,14 +238,11 @@ TVector4 *APhaseSoldierBehaviour::GetTeleportPosition(TVector4 *a_pOut, APhaseSo
 TBOOL APhaseSoldierBehaviour::IsEnemyClose()
 {
     AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
-    if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
-        TFLOAT f = g_pPhaseSoldierData->m_pBehaviour->m_fCloseDistance;
-        APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;
-        APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
-    }
+    static TFLOAT s_fCloseDistanceSq =
+        g_pPhaseSoldierData->m_pBehaviour->m_fCloseDistance * g_pPhaseSoldierData->m_pBehaviour->m_fCloseDistance;
     TVector4 &rPlayer = pNode->m_pEnemy->m_vTranslation;
     TVector4 &rOwner = GetSoldier()->m_vTranslation;
-    return TVector4::DistanceSq(rPlayer, rOwner) >= APhaseSoldierBehaviour_ms_fDistanceSq;
+    return TVector4::DistanceSq(rPlayer, rOwner) >= s_fCloseDistanceSq;
 }
 
 TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fScale, ANTWorldEntity *a_pEntity)
