@@ -12,7 +12,7 @@
 #include "toshi/TString8.h"
 
 // Three colour words the constructor stores each time it runs.
-extern TUINT32 g_auiFlameColours[3];
+static TUINT32 s_auiFlameColours[3] = { 0, 0, 0 };
 
 AShieldFlame::AShieldFlame()
     : m_pModel(TNULL)
@@ -23,9 +23,9 @@ AShieldFlame::AShieldFlame()
         m_pModel = pManager->CreateInstance(oName);
     }
     m_pModel->SetBlendModeAlpha();
-    g_auiFlameColours[0] = 0xFF0000FF;
-    g_auiFlameColours[1] = 0x00FF00FF;
-    g_auiFlameColours[2] = 0x0000FFFF;
+    s_auiFlameColours[0] = 0xFF0000FF;
+    s_auiFlameColours[1] = 0x00FF00FF;
+    s_auiFlameColours[2] = 0x0000FFFF;
 }
 
 AShieldFlame::~AShieldFlame()

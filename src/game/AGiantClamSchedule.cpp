@@ -102,3 +102,7 @@ TClass AGiantClamSchedule::ms_oClass("AGiantClamSchedule", &AEnemySchedule::ms_o
                                       0x10000, sizeof(AGiantClamSchedule), 4);
 
 AAIScheduleTable<4> g_oGiantClamSchedules;
+
+// Declared at the top without a size: the code loads their full address.
+extern const AAITask g_aClamScareTasks[1] = { {0x5B, 0.9f} };
+extern const AAITask g_aClamIdleTasks[1] = { {0xF, 1.0f} };

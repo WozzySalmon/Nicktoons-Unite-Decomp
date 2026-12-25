@@ -198,7 +198,7 @@ template <>
 ACollisionHitBlock *&TStack<ACollisionHitBlock *, 0x80>::AtUnsafe(TINT a_iIndex);
 
 // The three axes, for the side of the box a sweep hit.
-extern const TVector4 *const s_apAxes[3];
+static const TVector4 *s_apAxes[3] = { &TVector4::VEC_POSX, &TVector4::VEC_POSY, &TVector4::VEC_POSZ };
 extern const TFLOAT g_fEpsilon;
 
 // The ray against a set of triangles: the nearest hit distance is stored.

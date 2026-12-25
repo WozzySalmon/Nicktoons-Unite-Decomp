@@ -10,8 +10,7 @@
 #include "game/ACrockerBehaviour.h"
 #include "game/ACrocker.h"
 
-// The task table at 0x80197ECC is built by another unit; these two small
-// constants are defined here, as the original's sda21 accesses show.
+// Defined at the end of the file.
 extern const AAITask g_aCrockerPattern2Tasks[];
 extern const TINT g_aiCrockerSpawnInterrupts[2];
 extern const TINT g_aiCrockerRecoilInterrupts[1];
@@ -324,3 +323,8 @@ TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClas
                                     0x10000, sizeof(ACrockerSchedule), 4);
 
 AAIScheduleTable<14> g_oUnkCrockerScheduleTable;
+
+// Declared at the top without a size: the code loads their full address.
+extern const AAITask g_aCrockerPattern2Tasks[1] = { {0xA1, 2.0f} };
+extern const TINT g_aiCrockerSpawnInterrupts[2] = { 0x97, 0x90 };
+extern const TINT g_aiCrockerRecoilInterrupts[1] = { 0x90 };

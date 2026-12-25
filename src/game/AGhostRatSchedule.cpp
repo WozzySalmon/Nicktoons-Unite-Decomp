@@ -13,8 +13,8 @@
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
 
-extern const TINT g_iGhostRatInterrupt;
 extern const AAITask g_aGhostRatIdleTasks[];
+extern const TINT g_iGhostRatInterrupt;
 
 TClass *AGhostRatSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGhostRatSchedule::CreateTObject() { return new AGhostRatSchedule(); }
@@ -164,3 +164,7 @@ TFLOAT AGhostRatSchedule::StrippedConstant()
     static const TFLOAT s_fNegOne[1] = {-1.0f};
     return s_fNegOne[0];
 }
+
+// Declared at the top without a size: the code loads their full address.
+extern const AAITask g_aGhostRatIdleTasks[1] = { {0xF, 4.83f} };
+extern const TINT g_iGhostRatInterrupt = 0x5E;

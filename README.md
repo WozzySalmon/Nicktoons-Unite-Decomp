@@ -20,12 +20,12 @@ No game files are included. You need your own copy of the game.
   using the original SN Systems ProDG compiler and linker.
 - **Toshi engine (`src/toshi/`):** 100% matched (1,826 / 1,826 functions), all
   108 files linked from source.
-- **Game code (`src/game/`):** 99.90% matched (13,845 / 13,846 functions), 801
-  of 802 files linked from source. Only one function remains non-matching
+- **Game code (`src/game/`):** 99.90% matched (13,845 / 13,846 functions), 819
+  of 820 files linked from source. Only one function remains non-matching
   (`AModelLighting::RenderWithSkin` in `src/game/ASkinRender.cpp`, differing by
   2 of 608 instructions; its file still links from the original bytes).
 - **Overall binary:** 15,671 of 17,953 functions match (79.1% of all code,
-  79.2% fuzzy; 909 of 1,078 files linked). The remainder is out-of-scope
+  79.2% fuzzy; 927 of 1,118 files linked). The remainder is out-of-scope
   middleware and libraries (Nintendo SDK, `libsn`, FMOD, Bink, OPCODE/Ice) that
   stay linked from the original bytes.
 - Units marked `Matching` in `configure.py` link from compiled source along

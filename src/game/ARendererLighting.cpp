@@ -68,8 +68,25 @@
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);
 
 TTRB *g_pLightingTRB = TNULL;
-extern TUINT8 g_aDefaultLightingData[];
-ALightingData *g_pLightingData = (ALightingData *)g_aDefaultLightingData;
+// ALightingData's fields with plain types, so that the file needs no start-up code for it.
+struct ADefaultLightingData {
+    TFLOAT m_afNormal[4];
+    TFLOAT m_fFogScale;
+    TFLOAT m_fFogEndScale;
+    TUINT32 m_auiColours[6]; // fog, first, background, second and two more
+    TUINT8 m_ucFogEnabled;
+    TUINT8 m_ucShowsSky;
+};
+
+ADefaultLightingData g_oDefaultLightingData = {
+    { 1.0f, 0.0f, 0.0f, 1.0f },
+    0.9f,
+    1.0f,
+    { 0x80FFFFFF, 0x646464FF, 0x80FFFFFF, 0xFF0000FF, 0x1E1E1EFF, 0x808080FF },
+    1,
+    1,
+};
+ALightingData *g_pLightingData = (ALightingData *)&g_oDefaultLightingData;
 
 // Loads the level's lighting file (its "Main" symbol is the lighting
 // object) and applies it; if the load fails the file is dropped again.
@@ -127,7 +144,7 @@ void ARenderer::UnloadLighting()
     if (g_pLightingTRB)
         delete g_pLightingTRB;
     g_pLightingTRB = TNULL;
-    g_pLightingData = (ALightingData *)g_aDefaultLightingData;
+    g_pLightingData = (ALightingData *)&g_oDefaultLightingData;
 }
 
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)

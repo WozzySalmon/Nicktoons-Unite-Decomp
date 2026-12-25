@@ -767,3 +767,21 @@ look at what is missing, extra, or in another order:
   that has, say, a `TVector3` in it as a 4-byte `blr` before the function
   (`__Q3...` in `tools/fnorder.py`). Declare the struct outside the function
   (TSkeleton's `TKeyframeLibraryInfo`).
+
+## Which file defines a variable
+
+- **Position:** `.sdata`, `.sdata2` and `.data` follow the link order, so the ranges of the
+  files around a variable leave a few candidates, often one.
+- **A lone `"bad_alloc"` that no code reads** is a file without code. Look at the string after
+  it: twelve such files hold only a settings pointer, its TRB and the TRB's name
+  (`game/AGhostData.cpp`), others a table of names (`game/AWeaponNames.cpp`).
+- **A constant's own file has its value built into its code,** unless it defines it after the
+  use. So a file that loads a constant it could own either isn't its home or defines it at the end.
+- **After all files' `.bss` or `.sbss`:** a static class member without a value (a common symbol).
+- **A 4-byte zero gap in `.sdata`:** give the next file's split `align:4`, else dtk drops the gap
+  and everything after it moves.
+- **Function-local `static T s_x = f();`** is a variable followed by its flag (`_.tmp_N`) in `.sbss`.
+- **A struct table before the lists it points to in `.rodata`:** both are `static const`; the
+  compiler writes the referenced ones first, then those that they refer to (`game/AHitAnimations.cpp`).
+- **A wrong starting value doesn't show** while the variable's bytes are linked from the
+  original. `tools/layoutcheck.py` finds these once the file has a range.

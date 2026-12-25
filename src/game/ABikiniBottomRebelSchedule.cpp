@@ -6,7 +6,7 @@
 #include "game/AAIBehaviour.h"
 
 // The value 0x7B, shared by the two custom interrupts this schedule adds.
-extern const TINT g_iSaluteInterrupt;
+extern const TINT g_iSaluteInterrupt = 0x7B;
 
 // The two tasks of "BikiniBottomRebel_Salute" (id 0x7B): id 7 waits 0
 // seconds, then id 0x93 waits 2 seconds.

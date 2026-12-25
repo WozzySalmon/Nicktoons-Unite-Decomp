@@ -27,10 +27,79 @@ TPString8Static g_strKnockDownForward("knock_down_forward");
 TPString8Static g_strKnockForward("knock_forward");
 TPString8Static g_strKnockForwardStand("knock_forward_stand");
 
-// The set of animation lists for each side and kind (g_apHitAnimationSets).
-extern AHitAnimationSet **g_apHitAnimationSets[2];
-// The marker Select leaves in a slot it has looked at and found nothing for.
-extern AHitAnimationNames g_oNoHitAnimations;
+// The names of the parts of each animation; a null ends a list.
+static TPString8Static *const s_apstrKnockDownBackFull[] = { &g_strKnockDownBackStart, &g_strKnockDownBackApex, &g_strKnockDownBackEnd, &g_strKnockDownBackStand, TNULL };
+static TPString8Static *const s_apstrKnockDownBackNoApex[] = { &g_strKnockDownBackStart, &g_strKnockDownBackEnd, &g_strKnockDownBackStand, TNULL };
+static TPString8Static *const s_apstrKnockDownBackStand[] = { &g_strKnockDownBack, &g_strKnockDownBackStand, TNULL };
+static TPString8Static *const s_apstrKnockDownForwardFull[] = { &g_strKnockDownForwardStart, &g_strKnockDownForwardApex, &g_strKnockDownForwardEnd, &g_strKnockDownForwardStand, TNULL };
+static TPString8Static *const s_apstrKnockDownForwardNoApex[] = { &g_strKnockDownForwardStart, &g_strKnockDownForwardEnd, &g_strKnockDownForwardStand, TNULL };
+static TPString8Static *const s_apstrKnockDownForwardStand[] = { &g_strKnockDownForward, &g_strKnockDownForwardStand, TNULL };
+static TPString8Static *const s_apstrKnockBackStand[] = { &g_strKnockBack, &g_strKnockBackStand, TNULL };
+static TPString8Static *const s_apstrKnockForwardStand[] = { &g_strKnockForward, &g_strKnockForwardStand, TNULL };
+static TPString8Static *const s_apstrKnockDownBack[] = { &g_strKnockDownBack, TNULL };
+static TPString8Static *const s_apstrNoHit[] = { TNULL };
+static TPString8Static *const s_apstrKnockDownForward[] = { &g_strKnockDownForward, TNULL };
+static TPString8Static *const s_apstrKnockBack[] = { &g_strKnockBack, TNULL };
+static TPString8Static *const s_apstrNoForwardHit[] = { TNULL };
+static TPString8Static *const s_apstrKnockForward[] = { &g_strKnockForward, TNULL };
+
+// The ways each hit can be played, most detailed first. Select leaves
+// s_oNoHitAnimations in a slot it has found nothing for.
+static const AHitAnimationNames s_oKnockDownBackFullAnimations = { s_apstrKnockDownBackFull, 4, 0 };
+static const AHitAnimationNames s_oKnockDownBackNoApexAnimations = { s_apstrKnockDownBackNoApex, 3, 0 };
+static const AHitAnimationNames s_oKnockDownBackStandAnimations = { s_apstrKnockDownBackStand, 2, 0 };
+static const AHitAnimationNames s_oKnockDownBackAnimations = { s_apstrKnockDownBack, 1, 0 };
+static const AHitAnimationNames s_oNoHitAnimations = { s_apstrNoHit, 0, 1 };
+static const AHitAnimationNames s_oKnockDownForwardFullAnimations = { s_apstrKnockDownForwardFull, 4, 0 };
+static const AHitAnimationNames s_oKnockDownForwardNoApexAnimations = { s_apstrKnockDownForwardNoApex, 3, 0 };
+static const AHitAnimationNames s_oKnockDownForwardStandAnimations = { s_apstrKnockDownForwardStand, 2, 0 };
+static const AHitAnimationNames s_oKnockDownForwardAnimations = { s_apstrKnockDownForward, 1, 0 };
+static const AHitAnimationNames s_oKnockBackStandAnimations = { s_apstrKnockBackStand, 2, 0 };
+static const AHitAnimationNames s_oKnockBackAnimations = { s_apstrKnockBack, 1, 0 };
+static const AHitAnimationNames s_oNoForwardHitAnimations = { s_apstrNoForwardHit, 0, 1 };
+static const AHitAnimationNames s_oKnockForwardStandAnimations = { s_apstrKnockForwardStand, 2, 0 };
+static const AHitAnimationNames s_oKnockForwardAnimations = { s_apstrKnockForward, 1, 0 };
+
+const AHitAnimationNames *g_apKnockDownBack[] = {
+    &s_oKnockDownBackFullAnimations,
+    &s_oKnockDownBackNoApexAnimations,
+    &s_oKnockDownBackStandAnimations,
+    &s_oKnockDownBackAnimations,
+    &s_oNoHitAnimations,
+};
+const AHitAnimationNames *g_apKnockDownForward[] = {
+    &s_oKnockDownForwardFullAnimations,
+    &s_oKnockDownForwardNoApexAnimations,
+    &s_oKnockDownForwardStandAnimations,
+    &s_oKnockDownForwardAnimations,
+    &s_oKnockDownBackFullAnimations,
+    &s_oKnockDownBackNoApexAnimations,
+    &s_oKnockDownBackStandAnimations,
+    &s_oKnockDownBackAnimations,
+    &s_oNoHitAnimations,
+};
+const AHitAnimationNames *g_apKnockBack[] = {
+    &s_oKnockBackStandAnimations,
+    &s_oKnockBackAnimations,
+    &s_oNoForwardHitAnimations,
+};
+const AHitAnimationNames *g_apKnockForward[] = {
+    &s_oKnockForwardStandAnimations,
+    &s_oKnockForwardAnimations,
+    &s_oKnockBackStandAnimations,
+    &s_oKnockBackAnimations,
+    &s_oNoForwardHitAnimations,
+};
+
+extern const AHitAnimationSet g_oKnockDownBackSet = { g_apKnockDownBack, 5 };
+extern const AHitAnimationSet g_oKnockDownForwardSet = { g_apKnockDownForward, 9 };
+extern const AHitAnimationSet g_oKnockBackSet = { g_apKnockBack, 3 };
+extern const AHitAnimationSet g_oKnockForwardSet = { g_apKnockForward, 5 };
+
+// For each kind of hit, from behind and from the front.
+const AHitAnimationSet *g_apBackSets[3] = { TNULL, &g_oKnockBackSet, &g_oKnockDownBackSet };
+const AHitAnimationSet *g_apForwardSets[3] = { TNULL, &g_oKnockForwardSet, &g_oKnockDownForwardSet };
+const AHitAnimationSet **g_apHitAnimationSets[2] = { g_apBackSets, g_apForwardSets };
 
 AHitAnimations::AHitAnimations(AEnemy *a_pOwner)
 {
@@ -113,17 +182,17 @@ TBOOL AHitAnimations::Select(TINT a_iKind, TINT a_iSide)
 {
     if (m_apAnims[a_iSide][a_iKind] != TNULL)
         return TTRUE;
-    m_apAnims[a_iSide][a_iKind] = &g_oNoHitAnimations;
+    m_apAnims[a_iSide][a_iKind] = &s_oNoHitAnimations;
     AAnimatableObject *pAnim = m_pOwner->m_pAnimatable;
     if (pAnim != TNULL) {
-        AHitAnimationSet *pSet = g_apHitAnimationSets[a_iSide][a_iKind];
+        const AHitAnimationSet *pSet = g_apHitAnimationSets[a_iSide][a_iKind];
         TINT iFound = -1;
         if (pSet != TNULL) {
             for (TINT i = 0; i < pSet->m_iCount; i++) {
-                AHitAnimationNames *pAnims = pSet->m_ppAnims[i];
+                const AHitAnimationNames *pAnims = pSet->m_ppAnims[i];
                 TBOOL bAll = TTRUE;
                 for (TINT j = 0; j < pAnims->m_iCount; j++) {
-                    TPString8Static **ppName = &pAnims->m_ppNames[j];
+                    TPString8Static *const *ppName = &pAnims->m_ppNames[j];
                     if (!pAnim->HasAnimation((*ppName)->m_oString))
                         bAll = TFALSE;
                 }
@@ -141,7 +210,7 @@ TBOOL AHitAnimations::Select(TINT a_iKind, TINT a_iSide)
 
 void AHitAnimations::Play()
 {
-    AHitAnimationNames *pAnims = m_apAnims[m_iSide][m_iKind];
+    const AHitAnimationNames *pAnims = m_apAnims[m_iSide][m_iKind];
     if (pAnims->m_iCount > m_iPart) {
         m_pOwner->m_pAnimatable->PlayAnimation(pAnims->m_ppNames[m_iPart]->m_oString);
         m_iPartEnded = 0;

@@ -12,7 +12,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 |---|---:|---:|---:|---|
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 372 | 23.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.6 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 787 | 48.7 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 544 | 37.0 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1654 | 103.9 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 430 | 27.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
@@ -276,6 +276,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:754` — `memset` plus stores in a static initialiser: a brace-initialised table of a plain struct
 - `rodata_linker.md:757` — the constant pool's order shows between which two statements a line stood that left no code (`tools/poolmap.py` on a match with a guessed line)
 - `rodata_linker.md:765` — a struct with a class member declared inside a function emits its constructor (a 4-byte `blr`, `__Q3...`): declare it outside
+- `rodata_linker.md:771` (new) — Which file defines a variable: position in `.sdata`/`.sdata2`, files without code, a lone `"bad_alloc"`, 4-byte gaps, tables that point at each other
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

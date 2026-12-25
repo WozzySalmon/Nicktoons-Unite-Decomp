@@ -175,6 +175,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    - `tools/trylink.py UNIT...` switches each fully matched unit to
      `Matching` and keeps it only if the build is OK, `check_link` passes and
      `tools/report_diff.py` says nothing got worse.
+   - `tools/layoutcheck.py` (after `ninja`) compares every file's variables with the
+     original: place, size and starting value. It must report 0 problems.
    - When a unit won't link: `tools/linkdiag.py UNIT` (first differing
      addresses), `tools/secdiff.py UNIT [SECTION] [--align | --find LO HI]`
      (section bytes vs the original), `tools/fnorder.py UNIT` (function

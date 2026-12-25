@@ -280,3 +280,5 @@ TClass ADoomsdayTrooperSchedule::ms_oClass("ADoomsdayTrooperSchedule", &AEnemySc
                                            ADoomsdayTrooperSchedule::InitialiseClass,
                                            ADoomsdayTrooperSchedule::DeinitialiseClass,
                                            0x10000, sizeof(ADoomsdayTrooperSchedule), 4);
+
+extern const AKnockbackInterrupts g_oKnockbackInterrupts = { { 5, 6 } };

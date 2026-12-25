@@ -195,3 +195,7 @@ TClass ACalamitousSchedule::ms_oClass("ACalamitousSchedule", &AEnemySchedule::ms
 
 // The schedule definition table at 0x80129E44 (eight records).
 AAIScheduleTable<8> g_oCalamitousSchedules;
+
+// Declared at the top without a size: the code loads their full address.
+extern const AAITask g_aCalamitousCycleTasks[1] = { {0xAD, 4.5f} };
+extern const AAITask g_aCalamitousSummonTasks[1] = { {0xB0, 22.0f} };

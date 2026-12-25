@@ -12,9 +12,8 @@
 #include "game/AGameplayData.h"
 #include "toshi/TVector4.h"
 
-// A task list built by another unit, used as the task override list of two
-// of this unit's schedules.
-extern const AAITask g_oJellyFishInterrupt;
+// What interrupts the stunned and the bouncing jellyfish: another bounce.
+extern const TINT g_iJellyFishInterrupt = 0x2C;
 
 // The int tables after the class name: the schedule lists of the first two
 // schedules, then the five-entry list (the constructor's and
@@ -57,8 +56,8 @@ void AJellyFishSchedule::InitialiseClass()
     g_oJellyFishSchedules.m_iFirstId = 0x29;
     g_oJellyFishSchedules.Get(0x29)->SetSchedule(0x29, s_aAJellyFishScheduleZapTasks, 2, pList, 3, "JellySchedule_ZapAttack");
     g_oJellyFishSchedules.Get(0x2A)->SetSchedule(0x2A, s_aAJellyFishScheduleRecoilTasks, 2, pList, 3, "JellySchedule_Recoil");
-    g_oJellyFishSchedules.Get(0x2B)->SetSchedule(0x2B, s_aAJellyFishScheduleStunTasks, 6, &g_oJellyFishInterrupt, 1, "JellySchedule_Stun");
-    g_oJellyFishSchedules.Get(0x2C)->SetSchedule(0x2C, s_aAJellyFishScheduleTrampolineTasks, 6, &g_oJellyFishInterrupt, 1, "JellySchedule_Trampoline");
+    g_oJellyFishSchedules.Get(0x2B)->SetSchedule(0x2B, s_aAJellyFishScheduleStunTasks, 6, &g_iJellyFishInterrupt, 1, "JellySchedule_Stun");
+    g_oJellyFishSchedules.Get(0x2C)->SetSchedule(0x2C, s_aAJellyFishScheduleTrampolineTasks, 6, &g_iJellyFishInterrupt, 1, "JellySchedule_Trampoline");
     g_oJellyFishSchedules.Get(0x2D)->SetSchedule(0x2D, s_aAJellyFishScheduleMoveTasks, 2, s_aiAJellyFishScheduleMoveToTasks, 4, "JELLYSCHEDULE_MoveTo");
     g_oJellyFishSchedules.Get(0x2E)->SetSchedule(0x2E, s_aAJellyFishScheduleMoveEntityTasks, 3, s_aiAJellyFishScheduleMoveToEntityTasks, 5, "JELLYSCHEDULE_MoveToEntity");
 }

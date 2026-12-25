@@ -439,8 +439,6 @@ template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(
     const T2DList<AAIWaypoint>::Iterator &, AAIWaypoint *);
 template TUINT T2DList<AAIWaypoint>::Size() const;
 
-const TFLOAT g_fSkipWaypointRangeSq = 16.0f;
-
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
 static TSTRIPPED TFLOAT AAINavigator_StrippedConstant()

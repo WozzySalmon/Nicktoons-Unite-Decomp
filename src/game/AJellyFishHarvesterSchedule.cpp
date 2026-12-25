@@ -108,3 +108,8 @@ TClass AJellyFishHarvesterSchedule::ms_oClass("AJellyFishHarvesterSchedule", &AE
                                               0x10000, sizeof(AJellyFishHarvesterSchedule), 4);
 
 AAIScheduleTable<3> g_oJellyFishHarvesterSchedules;
+
+// Declared at the top without a size: the code loads their full address.
+extern const AAITask g_aHarvesterFaceTasks[1] = { {0x62, 1.0f} };
+extern const AAITask g_aHarvesterChaseTasks[1] = { {0x61, 2.0f} };
+extern const AAITask g_aHarvesterSpitOutTasks[1] = { {0x63, 2.0f} };

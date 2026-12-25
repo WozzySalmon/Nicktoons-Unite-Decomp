@@ -197,3 +197,5 @@ TClass AVladSchedule::ms_oClass("AVladSchedule", &AEnemySchedule::ms_oClass,
 TPString8Static s_strL4CS2 = "L4_CS2";
 
 AAIScheduleTable<5> g_oVladSchedules;
+
+extern const TINT g_iVladTeleportInterrupt = 7;

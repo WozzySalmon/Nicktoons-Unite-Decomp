@@ -11,8 +11,8 @@
 
 // Tables in other units.
 extern AAIScheduleTable<1> g_oSandyEscortSchedules;
-extern const AAITask g_aEscortFleeInterrupts[1];
 extern const TINT g_aiEscortInterrupts[2];
+extern const AAITask g_aEscortFleeInterrupts[1];
 
 // Stand-in for a removed inline member whose empty string stays in the
 // original's .rodata right after "bad_alloc".
@@ -168,3 +168,6 @@ TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oC
 // Its constructor initialises the schedule id to -1; defined after the
 // TClass so the static initialiser matches the original order.
 AAIScheduleTable<1> g_oSandyEscortSchedules;
+
+extern const TINT g_aiEscortInterrupts[2] = { 0x79, 0x7 };
+extern const AAITask g_aEscortFleeInterrupts[1] = { {0x7, -8.0f} };

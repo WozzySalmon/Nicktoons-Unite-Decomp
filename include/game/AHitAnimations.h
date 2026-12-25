@@ -8,19 +8,18 @@
 class AEnemy;
 
 // The animations of one knock-back or knock-down: a null-ended list of the
-// names the parts are played in (lbl_8005DB68 and the like), how many there
-// are, and a flag (rodata 0x8005DAC0..0x8005DBD4, 0xC bytes each).
+// names the parts are played in, how many there
+// are, and a flag.
 struct AHitAnimationNames {
-    TPString8Static **m_ppNames; // 0x0
+    TPString8Static *const *m_ppNames; // 0x0
     TINT m_iCount;               // 0x4
     TINT m_iPlaying;               // 0x8
 };
 
-// The ways one kind of knock can go (the sets of lbl_800B8150 and
-// lbl_800B815C, which g_apHitAnimationSets points to): a set is a list of
+// The ways one kind of knock can go (g_apHitAnimationSets): a set is a list of
 // animation lists, and the first of them the enemy's model can play is used.
 struct AHitAnimationSet {
-    AHitAnimationNames **m_ppAnims; // 0x0
+    const AHitAnimationNames **m_ppAnims; // 0x0
     TINT m_iCount;                 // 0x4
 };
 
@@ -47,7 +46,7 @@ public:
     void OnAnimationEnded(const TPString8 &a_rName);
 
     AEnemy *m_pOwner;                       // 0x00
-    AHitAnimationNames *m_apAnims[2][3];     // 0x04: [side][kind]
+    const AHitAnimationNames *m_apAnims[2][3];     // 0x04: [side][kind]
     TINT m_iPart;                          // 0x1C: the part being played
     TINT m_iKind;                          // 0x20: the kind
     TINT m_iSide;                          // 0x24: the side

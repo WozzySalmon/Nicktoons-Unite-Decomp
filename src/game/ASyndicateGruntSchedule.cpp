@@ -13,7 +13,7 @@
 #include "game/ASyndicateGruntSchedule.h"
 #include "game/ASyndicateGruntData.h"
 
-// The follow schedule uses a task list built by another unit.
+// Declared here without a size and defined at the end of the file.
 extern const AAITask g_aGruntFollowTasks[];
 
 // The two interrupt lists after the class name.
@@ -222,3 +222,6 @@ TClass ASyndicateGruntSchedule::ms_oClass("ASyndicateGruntSchedule", &AEnemySche
                                           ASyndicateGruntSchedule::InitialiseClass,
                                           ASyndicateGruntSchedule::DeinitialiseClass,
                                           0x10000, sizeof(ASyndicateGruntSchedule), 4);
+
+// Declared at the top without a size: the code loads their full address.
+extern const AAITask g_aGruntFollowTasks[1] = { {0x37, 1.5f} };

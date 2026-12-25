@@ -15,7 +15,7 @@
 #include "game/APlayerManager.h"
 #include "game/ASSeqController.h"
 
-extern const TINT g_iPlanktonDashInterrupt;
+extern const TINT g_iPlanktonDashInterrupt = 0x8E;
 
 static TPString8Static s_strStunned = "stunned_flinch";
 extern AAIScheduleTable<5> g_oPlanktonSchedules;

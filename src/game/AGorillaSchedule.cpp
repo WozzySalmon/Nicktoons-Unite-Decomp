@@ -5,8 +5,8 @@
 #include "game/AGorillaSchedule.h"
 #include "game/AAIBehaviour.h"
 
-// A constant built by another unit: the default recoil tasks.
-extern const TINT g_iGorillaRecoilInterrupt;
+// What interrupts its schedules: being knocked back.
+extern const TINT g_iGorillaRecoilInterrupt = 0x88;
 
 TClass *AGorillaSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGorillaSchedule::CreateTObject() { return new AGorillaSchedule(); }

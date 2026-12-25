@@ -10,6 +10,22 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMathFunctions.h"
 
+// Constants that other files load. This file has several of them as literals.
+extern const TFLOAT g_fPi = 3.1415927f;
+extern const TFLOAT g_fHalfPi = 1.5707964f;
+extern const TFLOAT g_fTwoPi = 6.2831855f;
+extern const TFLOAT g_fOneOverPi = 0.31830987f;
+extern const TFLOAT g_fOneOverTwoPi = 0.15915494f;
+extern const TFLOAT g_fE = 2.7182817f;
+extern const TFLOAT g_fSqrt2 = 1.4142135f;
+extern const TFLOAT g_fSqrtHalf = 0.70710677f;
+extern const TFLOAT g_fMinFloat = 1.17549435e-38f;
+extern const TFLOAT g_fMaxFloat = 3.40282347e+38f;
+extern const TFLOAT g_fEpsilon = 1.1920929e-7f;
+extern const TINT g_iMinInt = 0x80000000;
+extern const TINT g_iMaxInt = 0x7FFFFFFF;
+extern const TUINT g_uiMaxUInt = 0xFFFFFFFF;
+
 // sqrtf, fmodf, sinf, cosf and atan2f, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
