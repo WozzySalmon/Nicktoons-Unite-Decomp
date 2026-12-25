@@ -17,7 +17,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AIceCube.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/APropBreakable.h"
 #include "game/ASyndicateGrunt.h"
@@ -261,9 +261,7 @@ void ASyndicateGrunt::ClearProjectile()
 {
     if (m_pBomb != TNULL) {
         m_fBombHoldTime = 0.0f;
-        // The shock is a projectile (its vtable pointer is AProjectileShotView's
-        // word at 0x8): Unk06 (vtable offset 0x38) ends it.
-        reinterpret_cast<AProjectile *>(m_pBomb)->Finish();
+        m_pBomb->Finish();
         m_pBomb = TNULL;
     }
 }
@@ -349,7 +347,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
         ClearProjectile();
-        m_pBomb = AProjectileManager::ms_pSingleton->Fire(0, vStart, vVelocity);
+        m_pBomb = (AProjectileGruntBomb *)AProjectileManager::ms_pSingleton->Fire(0, vStart, vVelocity);
         if (m_pBomb != TNULL) {
             m_fBombHoldTime = 0.0f;
             m_pBomb->m_pShooter = pChar;
@@ -361,7 +359,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
             vVelocity = GetFacing();
             vVelocity.y = -2.0f;
             vVelocity.Multiply(3.5f);
-            ((AProjectileGruntBomb *)m_pBomb)->Launch(vVelocity);
+            m_pBomb->Launch(vVelocity);
             m_pBomb = TNULL;
         }
     } else if (pFrame->m_strName == s_strGruntShockSG.m_oString) {

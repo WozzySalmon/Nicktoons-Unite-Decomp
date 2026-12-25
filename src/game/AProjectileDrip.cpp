@@ -8,7 +8,7 @@
 #include "toshi/TMath.h"
 #include "game/ASoundManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/AWaterSplashManager.h"
 #include "game/AProjectileDrip.h"
 

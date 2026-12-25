@@ -8,7 +8,6 @@
 #include "toshi/TVector2.h"
 #include "game/AApplication.h"
 #include "game/ACameraHelper.h"
-#include "game/AStickEventView.h"
 #include "game/AFreeCamera.h"
 
 template <> ACameraManager *TSingleton<ACameraManager>::ms_pSingleton = TNULL;
@@ -81,19 +80,19 @@ AFreeCamera::~AFreeCamera()
 {
 }
 
-TBOOL AFreeCamera::HandleSticks(AStickEventView *a_pObj)
+TBOOL AFreeCamera::HandleSticks(const TInputInterface::InputEvent *a_pEvent)
 {
     TVector2 vAxis;
 
-    vAxis.x = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 0);
-    vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 1);
+    vAxis.x = a_pEvent->m_pSource->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 0);
+    vAxis.y = -a_pEvent->m_pSource->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 1);
     TFLOAT fScale = 1.0f / 60.0f;
 
     Turn(vAxis.x * fScale);
     Tilt(-(vAxis.y * fScale));
 
-    vAxis.x = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 0);
-    vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 1);
+    vAxis.x = a_pEvent->m_pSource->GetAxisFloat(TInputDeviceController::STICK_LEFT, 0);
+    vAxis.y = -a_pEvent->m_pSource->GetAxisFloat(TInputDeviceController::STICK_LEFT, 1);
 
     MoveForward(vAxis.y * fScale);
     MoveRight(vAxis.x * fScale);

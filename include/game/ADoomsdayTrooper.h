@@ -114,9 +114,15 @@ public:
             }
             return TFALSE;
         }
+        // The constant is loaded after the count's store, as in the original.
+        void Restart()
+        {
+            m_iCount++;
+            m_fTime = 1.5f;
+        }
         TFLOAT m_fTime;         // 0x43C
         TINT m_iCount;          // 0x440
-    } m_oUnk43C;
+    } m_oStunTimer;
     TFLOAT m_fShieldUpDelay;           // 0x444
     TFLOAT m_fUnk448;           // 0x448
     TFLOAT m_fRecoil2;           // 0x44C

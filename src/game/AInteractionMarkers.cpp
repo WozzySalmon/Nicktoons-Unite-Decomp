@@ -12,14 +12,7 @@
 #include "game/AFairy.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
-
-// The 0x40-byte object slot 4 allocates (constructor AModelMarker::AModelMarker, in
-// game/ACharacterVoice.cpp).
-class AModelMarker {
-public:
-    AModelMarker(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12AModelMarkeriG9TPString8f");
-    TUINT8 m_aUnk00[0x40];
-};
+#include "game/AModelMarker.h"
 
 // The "Interaction_gc" name (the static at 0x80126D34).
 static TPString8Static s_strInteractionGc = "Interaction_gc";
@@ -33,7 +26,7 @@ AInteractionMarkers::~AInteractionMarkers() {}
 
 void *AInteractionMarkers::CreateMarker()
 {
-    return new AModelMarker(2, 1.0f, s_strInteractionGc.m_oString);
+    return new AModelMarker(2, s_strInteractionGc.m_oString, 1.0f);
 }
 
 TINT AInteractionMarkers::RateTarget(ANTWorldEntity &a_rTarget)

@@ -304,7 +304,7 @@ extern const TFLOAT g_fTwoPi;
 
 void ASyndicateGruntBehaviour::GetUnstuck()
 {
-    AMotorComponentView *pMotor = ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor;
     if (pMotor->IsOnGround())
         return;
 

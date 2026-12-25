@@ -12,6 +12,7 @@
 #include "game/AEnemyManager.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TString8.h"
+#include "game/ACrocker.h"
 
 // The manager singleton, and the two globals the collision call uses.
 extern const TQuaternion g_oIdentityQuat;
@@ -58,7 +59,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
 }
 
 // The enemy type the owner spawns: 2 while its m_iStage is 0, else 1.
-static inline TINT GetGruntType(ACrockerView *a_pOwner)
+static inline TINT GetGruntType(ACrocker *a_pOwner)
 {
     if (a_pOwner && a_pOwner->m_iStage == 0)
         return 2;
@@ -83,7 +84,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, vDirection, fDistance, &oHits, (ACollisionObject *)m_pShooter->m_pUnk30, TNULL, 0, -0x93, g_uiProjectileHitMask);
+            m_vPosition, vDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0, -0x93, g_uiProjectileHitMask);
         if (pHit) {
             TINT iType = GetGruntType(m_pShooter);
             if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))

@@ -3,8 +3,8 @@
 
 #include "game/ACamera.h"
 #include "toshi/Defines.h"
+#include "toshi/TInputInterface.h"
 
-class AStickEventView;
 
 // The debug free camera (0x110 bytes): no data of its own, all of it is in
 // ACamera. Its .rodata has the vtable, the class name and the camera input
@@ -17,7 +17,7 @@ public:
 
     AFreeCamera();
 
-    TBOOL HandleSticks(AStickEventView *a_pObj);
+    TBOOL HandleSticks(const TInputInterface::InputEvent *a_pEvent);
     void MoveForward(TFLOAT a_fDistance);
     void MoveRight(TFLOAT a_fDistance);
     void Turn(TFLOAT a_fAngle);

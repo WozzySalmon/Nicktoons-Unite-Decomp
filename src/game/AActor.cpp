@@ -10,8 +10,8 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ABossData.h"
 #include "game/AProjectileManager.h"
-#include "game/AAnimationEventsView.h"
 #include "toshi/TStringManager.h"
+#include "game/AToshiAnimationInterface.h"
 
 // The string table and the singleton objects are owned by other units.
 extern TPString8 g_strShoot;
@@ -70,11 +70,11 @@ TBOOL AActor::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pD
 
 TBOOL AActor::HandleAnimationEvents(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    AAnimationEventsView *pData = (AAnimationEventsView *)a_pData;
-    TINT iCount = pData->GetCount();
+    AAnimationEventList *pData = (AAnimationEventList *)a_pData;
+    TINT iCount = pData->Size();
     for (TINT i = 0; i < iCount; i++) {
-        if (pData->m_aEntries[i].m_iType == 2)
-            ((AActor *)a_pCaller)->OnHandBreakpoint((AAnimatableObject *)a_pOwner, pData->m_aEntries[i].m_pBreakpoint);
+        if (pData->m_aEvents[i].m_iKind == AAnimationEvent::BREAKPOINT)
+            ((AActor *)a_pCaller)->OnHandBreakpoint((AAnimatableObject *)a_pOwner, (AAnimationBreakpointFrame *)pData->m_aEvents[i].m_pBreakpoint);
     }
     return TTRUE;
 }

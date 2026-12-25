@@ -23,6 +23,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/ACharCollisionHits.h"
 #include "game/ACollisionManager2.h"
+#include "game/AActorComponent.h"
 
 // A small float (.sdata2); AAIMoveProbe.cpp names it the same way.
 extern const TFLOAT g_fEpsilon;
@@ -569,7 +570,7 @@ void AGndMotorComponent::MoveOwner(TFLOAT a_fDeltaTime)
 
 void AGndMotorComponent::UpdateWalk(TFLOAT a_fDeltaTime)
 {
-    if (GetOwner()->m_oComponents.GetUnk14()->m_iEnabled)
+    if (GetOwner()->m_oComponents.GetActorComponent()->m_iEnabled)
         UpdateAIVelocity(a_fDeltaTime);
     else
         UpdatePlayerVelocity(a_fDeltaTime);
@@ -603,8 +604,8 @@ void AGndMotorComponent::UpdateMovement(TFLOAT a_fDeltaTime)
         }
         m_fLastMoveTime = 0.0f;
     } else {
-        AAIBehaviour *pBehaviour = GetOwner()->m_oComponents.GetUnk14();
-        if (pBehaviour != TNULL && pBehaviour->m_iEnabled)
+        AActorComponent *pActor = GetOwner()->m_oComponents.GetActorComponent();
+        if (pActor != TNULL && pActor->m_iEnabled)
             UpdateAIVelocity(a_fDeltaTime);
         else
             UpdatePlayerVelocity(a_fDeltaTime);

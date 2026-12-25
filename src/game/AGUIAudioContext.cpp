@@ -6,6 +6,7 @@
 #include "toshi/TObject.h"
 #include "game/AGUIAudioContext.h"
 #include "game/AApplication.h"
+#include "game/ASoundManager.h"
 
 TDEFINE_CLASS(AGUIAudioContext, TGUIAudioContext, 0x10000, 4);
 
@@ -20,5 +21,5 @@ AGUIAudioContext::~AGUIAudioContext()
 void AGUIAudioContext::PlaySound(TINT16 a_iSoundID)
 {
     if (a_iSoundID >= 0)
-        ASoundManagerView::ms_pSingleton->PlayCue(a_iSoundID);
+        ASoundManager::ms_pSingleton->PlayCue(a_iSoundID);
 }

@@ -10,6 +10,7 @@
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AWeaponFlareGun.h"
 #include "toshi/TString8.h"
+#include "game/AProjectileFlare.h"
 
 TDEFINE_CLASS(AWeaponFlareGun, AWeapon, 0x10000, 4);
 
@@ -67,13 +68,13 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     oDirectionMatrix.GetTranslation() = vPosition;
     oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
 
-    AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
+    AProjectileFlare *pProjectile = (AProjectileFlare *)AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
-        void *pEffect = (void *)AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
-        pProjectile->SetUp(m_pEntity, m_iCharged, pEffect);
+        TINT iLevel = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
+        pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), m_iCharged, iLevel);
         if (a_pOffset) {
-            pProjectile->m_vOffset = *a_pOffset;
-            pProjectile->m_bUnkB4 = TTRUE;
+            pProjectile->m_vTargetPosition = *a_pOffset;
+            pProjectile->m_iHasTarget = TTRUE;
         }
     }
     GetShotCost(m_iCharged, 1);

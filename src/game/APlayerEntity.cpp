@@ -22,7 +22,7 @@
 #include "game/AJellyFishHarvester.h"
 #include "game/AWeapon.h"
 #include "game/AMotorComponent.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/APropBomb.h"
 #include "game/APlayerManager.h"
 #include "game/AAbilityPod.h"
@@ -97,6 +97,7 @@
 #include "game/APlayerMarkerHudElement.h"
 #include "game/ACharacterHud.h"
 #include "game/ACollisionModel.h"
+#include "game/AActorComponent.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -1396,7 +1397,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->SetJumpDisabled(0);
     }
 
-    if (m_oComponents.GetUnk14()->m_iEnabled == 0 && GetState() == 2 && m_iPlayingIdle == 0 && m_iAttackState == 0) {
+    if (m_oComponents.GetActorComponent()->m_iEnabled == 0 && GetState() == 2 && m_iPlayingIdle == 0 && m_iAttackState == 0) {
         m_fIdleTime += a_fDeltaTime;
         if (m_fIdleTime > 10.0f) {
             TINT iCount = GetNumIdleAnimations();
@@ -2477,7 +2478,7 @@ void APlayerEntity::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
 
 void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    AMotorComponentView *pMotor = m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = m_oComponents.m_pMotor;
     switch (GetState()) {
     case 1: {
         AToshiAnimationRef *pAnim;

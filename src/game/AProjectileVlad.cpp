@@ -18,7 +18,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/AModelManager.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
 #include "game/ABossData.h"

@@ -25,7 +25,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ADannyBehaviour.h"
 #include "game/APlayerSchedule.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "toshi/T2SList.h"
 #include "game/AVoiceData.h"
 #include "game/AConsoleVar.h"

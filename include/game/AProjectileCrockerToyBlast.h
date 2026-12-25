@@ -12,6 +12,8 @@
 // trajectory object at 0x50 and a list of the characters it has hit at 0xAC.
 // The code is in src/game/AProjectileCrockerToyBlast.cpp. The virtual
 // functions keep AProjectile's slot names.
+class ACrocker;
+
 class AProjectileCrockerToyBlast : public AProjectile {
     TDECLARE_CLASS();
 
@@ -30,7 +32,7 @@ public:
     void HitCharactersInBlast();
 
     TINT m_iStage;           // 0x40: 0 before launch, 1 in flight, 2 on impact
-    ANTWorldEntity *m_pShooter; // 0x44: the owner, set by ACrocker
+    ACrocker *m_pShooter; // 0x44: the owner, set by ACrocker
     TUINT8 m_aUnk48[0x8];     // 0x48..0x4F
     AAIJumpTrajectory m_oJump;   // 0x50..0x8F
     TRef<AModelInstance> m_pFlightModel1; // 0x90

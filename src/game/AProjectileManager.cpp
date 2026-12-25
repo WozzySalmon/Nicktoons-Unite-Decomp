@@ -230,7 +230,7 @@ void AProjectileManager::UpdateBillboards()
     }
 }
 
-AProjectileShotView *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
+AProjectile *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
 {
     T2DList<AProjectile> *pList = &m_aFree[a_iType];
     AProjectile *pProjectile = TNULL;
@@ -239,8 +239,7 @@ AProjectileShotView *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rP
         m_oActive.PushBack(pProjectile);
         pProjectile->FireFrom(a_rPos, a_rDirection);
     }
-    // The callers' view of the projectile's subclasses' fields.
-    return (AProjectileShotView *)pProjectile;
+    return pProjectile;
 }
 
 void AProjectileManager::Finish(AProjectile *a_pProjectile)

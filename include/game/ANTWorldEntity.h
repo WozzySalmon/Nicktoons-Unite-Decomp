@@ -3,7 +3,7 @@
 
 #include "toshi/T2SList.h"
 #include "game/ANTEntityComponent.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"

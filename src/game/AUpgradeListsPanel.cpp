@@ -158,7 +158,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pHint->SetTransform(0.0f, 15.0f, 0.0f);
     m_pPromptRow->AddChildTail(m_pHint);
 
-    ASoundManagerView::ms_pSingleton->PlayCue(0);
+    ASoundManager::ms_pSingleton->PlayCue(0);
 }
 
 AUpgradeListsPanel::~AUpgradeListsPanel()

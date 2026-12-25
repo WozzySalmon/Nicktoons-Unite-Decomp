@@ -304,13 +304,12 @@ void AIceCube::SpawnShards()
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
         oScale.Multiply(fScale);
 
-        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(7, oPosition, oVelocity);
+        AProjectileDebris *pProjectile = (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, oPosition, oVelocity);
         if (pProjectile) {
             TVector4 oProjectileScale = oScale;
             TVector4 oZero = TVector4::VEC_ZERO;
-            // AProjectileManager::Fire made an AProjectileDebris (type 7).
-            ((AProjectileDebris *)pProjectile)->SetModel(TString8("fx_iceshred"), oProjectileScale, oZero);
-            pProjectile->m_pShooter = this;
+            pProjectile->SetModel(TString8("fx_iceshred"), oProjectileScale, oZero);
+            pProjectile->m_pThrower = this;
         }
         oScale = oBaseScale;
     }

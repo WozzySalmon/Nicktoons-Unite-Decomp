@@ -12,13 +12,13 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AParticleEmitter.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "game/AEntityHash.h"
 #include "game/ANTCharEntity.h"
 #include "game/AGndMotorComponent.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AShield.h"
 #include "game/APropInteractable.h"
 #include "game/APropBreakable.h"
@@ -144,7 +144,7 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
             if (aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
                 if ((TINT)pChar->GetPhasedOut() == m_iPhase) {
-                    AMotorComponentView *pMotor = pChar->m_oComponents.m_pMotor;
+                    AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                         pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType,
                                            &m_pParticle->m_vPosition);

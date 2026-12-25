@@ -119,9 +119,9 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TVector4 oDirection = a_rVec * fSpeed;
     oDirection.w = 1.0f;
 
-    AProjectileShotView *pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
-    if (pOwner != TNULL) {
-        ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
+    AProjectilePocketPoofer *pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
+    if (pProjectile != TNULL) {
+        pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
         if (a_bUnk == 1)
             Rumble(1, 2, 4);
     }
@@ -140,7 +140,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         iMode = 0xE;
 
     if (HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pAiming->m_fStarReach, iMode, s_fSin) != 0) {
-        ((AProjectilePocketPoofer *)pOwner)->Finish();
+        pProjectile->Finish();
         SetFlingerState(2);
         GetShotCost(a_bUnk, 1);
         return;
@@ -157,16 +157,16 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
 
-        pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
-        if (pOwner != TNULL)
-            ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
+        pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
+        if (pProjectile != TNULL)
+            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
 
         oQuat.RotateAroundAxis(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
-        pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
-        if (pOwner != TNULL)
-            ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
+        pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
+        if (pProjectile != TNULL)
+            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
     }
     GetShotCost(a_bUnk, 1);
     SetFlingerState(2);

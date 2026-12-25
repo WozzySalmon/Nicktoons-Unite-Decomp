@@ -46,6 +46,7 @@
 #include "game/AGhostPirateSchedule.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/ACollisionObject.h"
+#include "game/AGndMotorComponent.h"
 
 // The three ribbon effect names follow the HAL names in the original's
 // .rodata, before this file's own data: strings of inline functions the
@@ -302,7 +303,7 @@ void AGhost::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
     }
 }
 
-void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
+void AGhost::OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a_pPosition)
 {
     if (GetGhostState() == 5 || GetGhostState() == 6) {
         {
@@ -326,11 +327,11 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         pBehaviour->SetEnabled(1);
         m_vPushDirection = TVector4::VEC_ZERO;
 
-        if (a_pVector != TNULL) {
-            TVector4 vDirection = *a_pVector - GHOST_CHAR->GetTranslation();
+        if (a_pPosition != TNULL) {
+            TVector4 vDirection = *a_pPosition - GHOST_CHAR->GetTranslation();
             vDirection.NormaliseXZ();
             GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vDirection);
-            m_vPushDirection = GHOST_CHAR->GetTranslation() - *a_pVector;
+            m_vPushDirection = GHOST_CHAR->GetTranslation() - *a_pPosition;
             m_vPushDirection.y = 0.0f;
             m_vPushDirection.NormaliseXZ();
         }
@@ -342,7 +343,7 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         if (fScale < 1.6f)
             fScale = 1.6f;
         m_vPushDirection.Multiply(fScale);
-        pBehaviour->OnShieldHit(a_iUnk1, a_iUnk2, a_pVector);
+        pBehaviour->OnPossessedHit(a_pAttacker, a_iAttack, a_pPosition);
     }
 }
 
@@ -380,7 +381,7 @@ void AGhost::SetFloating(TINT a_iUnk)
         ANTCharEntity *pOwner = GHOST_CHAR;
         GHOST_CHAR->m_oComponents.m_pMotor->SetMaxSpeed(pOwner->m_fMoveSpeed * pOwner->m_fSpeedBoost + pOwner->m_fMoveSpeed);
         GHOST_CHAR->m_oComponents.m_pMotor->StopImmediate();
-        AZombieMotorView *pMotor = (AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor;
+        AGndMotorComponent *pMotor = (AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
     }
 }
@@ -690,9 +691,9 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         SetGhostState(2);
         m_iFloatStep = 1;
         TFLOAT fSpeed = GetFreeDistanceAhead();
-        AZombieMotorView *pMotor = (AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor;
+        AGndMotorComponent *pMotor = (AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
-        ((AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iDashing = 1;
+        ((AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iDashing = 1;
         fSpeed *= 1.1764705f;
         TFLOAT fMax = AGhostData::ms_pSingleton->m_pAttack->m_fMaxChargeSpeed;
         TFLOAT fCharge;
@@ -706,7 +707,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         m_iFloatStep = 2;
         TVector4 vDirection = GHOST_CHAR->GetFacing();
         vDirection.NormaliseXZ();
-        ((AZombieMotorView *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iDashing = 0;
+        ((AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iDashing = 0;
         m_fPushSlowdown = GHOST_CHAR->m_oComponents.m_pMotor->GetCurrentSpeed() * 5.0f;
     } else if (pFrame->m_strName == s_strAGhostTrailStart.m_oString) {
         StartRibbon();

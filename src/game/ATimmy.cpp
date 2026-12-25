@@ -23,7 +23,7 @@
 #include "game/AVoiceData.h"
 #include "game/AModelManager.h"
 #include "game/AMissileEffect.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AActorComponent.h"
 #include "game/ACamera.h"
 #include "game/ACharacterHudElement.h"
@@ -671,14 +671,14 @@ void ATimmy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             !m_pAnimatable->IsPlayingAnimation(g_strAttackCombo3O.m_oString) &&
             m_pAnimatable->IsPlayingAnimation(g_strRunLp))
             m_pAnimatable->StopAnimation(g_strRunLp);
-        if (m_oComponents.GetUnk14()->m_iEnabled == 1 && !m_pAnimatable->IsPlayingAnimation(g_strIdleSS.m_oString)) {
+        if (m_oComponents.GetActorComponent()->m_iEnabled == 1 && !m_pAnimatable->IsPlayingAnimation(g_strIdleSS.m_oString)) {
             bHandled = TTRUE;
             m_pAnimatable->KillAllAnimations();
             m_pAnimatable->PlayAnimation(g_strIdleSS.m_oString);
         }
     }
 
-    if (m_oComponents.GetUnk14()->m_iEnabled == 1) {
+    if (m_oComponents.GetActorComponent()->m_iEnabled == 1) {
         switch (GetState()) {
         case 2:
             if (!m_pAnimatable->IsPlayingAnimation(g_strIdleSS.m_oString))

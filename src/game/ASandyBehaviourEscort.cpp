@@ -9,7 +9,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
 #include "game/ASandy.h"
-#include "game/AEscortWaypointView.h"
+#include "game/AWaypointEntity.h"
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
 #include "game/AShadowManager.h"
@@ -72,15 +72,15 @@ void ASandyBehaviourEscort::SelectSchedule()
     if (fDX * fDX + fDZ * fDZ <= g_fEscortReachDistance * g_fEscortReachDistance) {
         if (m_iEscorting != TNULL)
             return;
-        if (static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pTriggerTarget != TNULL) {
+        if (static_cast<AWaypointEntity *>(m_pNextEscortTarget)->m_pTriggerTarget != TNULL) {
             TINT iZero = 0;
             TINT aiUnk[2];
             aiUnk[0] = iZero;
             aiUnk[1] = iZero;
-            static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pTriggerTarget->OnTriggered(m_pNextEscortTarget, aiUnk);
+            static_cast<AWaypointEntity *>(m_pNextEscortTarget)->m_pTriggerTarget->OnTriggered(m_pNextEscortTarget, aiUnk);
         }
         m_pPreviousTarget = m_pNextEscortTarget;
-        m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pNextWaypoint;
+        m_pNextEscortTarget = static_cast<AWaypointEntity *>(m_pNextEscortTarget)->m_pNextWaypoint;
         if (m_pNextEscortTarget == TNULL) {
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;

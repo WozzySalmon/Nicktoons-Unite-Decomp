@@ -34,6 +34,11 @@ public:
     void SpawnExplosion();
     void IgniteNearby(TFLOAT a_fUnk);
 
+    // Sets up a flare: the firing entity, whether the gun was charged and the
+    // flare's level (AWeaponFlareGun and SpawnFallingFlares both read every
+    // argument before the first store, as an inline call does).
+    void SetUp(ANTWorldEntity *a_pShooter, TINT a_iCharged, TINT a_iLevel) TSTRIPPED;
+
     ANTWorldEntity *m_pShooter;    // 0x40
     AParticle *m_pFlame;             // 0x44: the flame's particle
     AParticleSystemGeneric *m_pFlameEffect;          // 0x48: the flame effect
@@ -54,5 +59,13 @@ public:
     TUINT8 m_aUnkB8[8];               // 0xB8..0xBF
     TVector4 m_vTargetPosition;                // 0xC0
 };
+
+inline void AProjectileFlare::SetUp(ANTWorldEntity *a_pShooter, TINT a_iCharged, TINT a_iLevel)
+{
+    m_pShooter = a_pShooter;
+    m_iCharged = a_iCharged;
+    m_iLevel = a_iLevel;
+    m_iHasTarget = 0;
+}
 
 #endif

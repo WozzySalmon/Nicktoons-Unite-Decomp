@@ -11,18 +11,8 @@
 #include "toshi/TMemory.h"
 #include "game/ATargetMarker.h"
 #include "toshi/TSingleton.h"
-
-// The unit declares only what it uses of the camera manager: the camera manager's current camera, whose world position is the
-// vector at 0x40 (AFreeCamera's matrix translation).
-struct ACameraMatrixView {
-    TUINT8 m_aUnk00[0x40];
-    TVector4 m_vTranslation; // 0x40
-};
-
-class ACameraManager : public TSingleton<ACameraManager> {
-public:
-    ACameraMatrixView *GetCurrentCamera();
-};
+#include "game/ACameraManager.h"
+#include "game/AFreeCamera.h"
 
 AConsoleVar ATargetMarker::cvIconMaxScale("icon_maxscale", 1.167f);
 AConsoleVar ATargetMarker::cvIconMaxRange("icon_maxrange", 20.0f);
@@ -51,7 +41,7 @@ void ATargetMarker::Reset()
 
 TFLOAT ATargetMarker::GetDistanceScale()
 {
-    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->m_vTranslation;
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
     TFLOAT fDistance = TVector4::Distance(vCamera, m_vPos);
     TFLOAT fScale;
     if (fDistance < cvIconMinRange.m_fValue) {

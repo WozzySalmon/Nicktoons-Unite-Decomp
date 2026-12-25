@@ -85,8 +85,8 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
 void ADripEmitter::EmitDrip()
 {
     TFLOAT fRandom;
-    AProjectileShotView *pProjectile;
-    AProjectileShotView *pObject;
+    AProjectileDrip *pProjectile;
+    AParticle *pParticle;
     TFLOAT fMin = m_fMinDripTime;
     TFLOAT fMax = m_fMaxDripTime;
 
@@ -98,7 +98,7 @@ void ADripEmitter::EmitDrip()
     TVector4 oPosition;
     oPosition = m_vTranslation;
     oPosition.y -= 2.0f * ((TVector4 *)GetHalfSize())->y;
-    pProjectile = AProjectileManager::ms_pSingleton->Fire(3, oPosition,
+    pProjectile = (AProjectileDrip *)AProjectileManager::ms_pSingleton->Fire(3, oPosition,
         TVector4::VEC_POSY * m_fInitSpeed);
     if (!pProjectile)
         return;
@@ -112,14 +112,14 @@ void ADripEmitter::EmitDrip()
             return;
     }
 
-    pObject = (AProjectileShotView *)((AParticleEmitter *)m_pEffect)->EmitOne();
-    if (pObject) {
+    pParticle = ((AParticleEmitter *)m_pEffect)->EmitOne();
+    if (pParticle) {
         TFLOAT fMinSize = m_fMinSize;
         TFLOAT fMaxSize = m_fMaxSize;
         fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
-        pObject->m_fDripScale = fMinSize + (fMaxSize - fMinSize) * fRandom;
-        ((AProjectileDrip *)pProjectile)->SetUp(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
+        pParticle->m_fSize = fMinSize + (fMaxSize - fMinSize) * fRandom;
+        pProjectile->SetUp(0, pParticle, m_fGravity, m_fFriction, m_iType);
     } else {
-        AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
+        AProjectileManager::ms_pSingleton->Finish(pProjectile);
     }
 }

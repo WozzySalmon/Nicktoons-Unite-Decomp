@@ -42,6 +42,7 @@
 #include "game/ARandom.h"
 #include "toshi/TRandom.h"
 #include "game/ACamera.h"
+#include "game/AGndMotorComponent.h"
 
 // Pooled strings held in other units.
 
@@ -289,7 +290,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
             TVector4 vPosition = m_vTranslation;
             vPosition.y = -g_pBossData->m_pTuning->m_fFleabotParticleColour;
             SetPosition(vPosition);
-        } else if (m_oComponents.GetMotor()->IsOnGround() || m_oComponents.GetMotor()->m_iMoveMode == 2) {
+        } else if (m_oComponents.GetMotor()->IsOnGround() || static_cast<AGndMotorComponent *>(m_oComponents.GetMotor())->m_iGroundState == 2) {
             // Landed: stomp.
             m_iHitsSinceLanding = 0;
             SetState(0x63, -1.0f);
@@ -540,7 +541,7 @@ void AFleabotBoss::SpawnMinions()
                 iBest = i;
             }
         }
-        AEnemyManager::ms_pSingleton->Unk7F0C4380Default(0x15, m_apWaypoints[iBest]->m_vTranslation,
+        AEnemyManager::ms_pSingleton->SpawnEnemyDefault(0x15, m_apWaypoints[iBest]->m_vTranslation,
                                                         g_oIdentityQuat, TNULL);
     }
 }

@@ -24,7 +24,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 
 extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fPi;
@@ -35,12 +35,12 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-static inline TBOOL HitIsCharacter(ACollisionHitView *a_pHit)
+static inline TBOOL HitIsCharacter(ACollisionObject *a_pHit)
 {
     if (a_pHit == TNULL)
         return 0;
     TClass *pClass = &ANTCharEntity::ms_oClass;
-    return a_pHit->m_pObject->GetClass()->IsA(pClass);
+    return a_pHit->m_pOwner->GetClass()->IsA(pClass);
 }
 
 AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
@@ -223,33 +223,33 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
     if (m_pOwner != TNULL)
         pIgnored = m_pOwner->m_pCollision;
     ACollisionHitList oHits;
-    ACollisionHitView *pHitA = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionObject *pHitA = ACollisionManager2::ms_pSingleton->CollideRay(
         a_vTarget, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    ACollisionHitView *pHitB = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionObject *pHitB = ACollisionManager2::ms_pSingleton->CollideRay(
         vLeft, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    ACollisionHitView *pHitC = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionObject *pHitC = ACollisionManager2::ms_pSingleton->CollideRay(
         vRight, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
 
     if (pHitA != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (pHitA->m_pObject->GetClass()->IsA(pClass)) {
-            pEntity = (ANTCharEntity *)((TUINT8 *)pHitA->m_pObject - 0x18);
+        if (pHitA->m_pOwner->GetClass()->IsA(pClass)) {
+            pEntity = (ANTCharEntity *)((TUINT8 *)pHitA->m_pOwner - 0x18);
             goto found;
         }
     }
     if (pHitB != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (pHitB->m_pObject->GetClass()->IsA(pClass)) {
-            pEntity = (ANTCharEntity *)((TUINT8 *)pHitB->m_pObject - 0x18);
+        if (pHitB->m_pOwner->GetClass()->IsA(pClass)) {
+            pEntity = (ANTCharEntity *)((TUINT8 *)pHitB->m_pOwner - 0x18);
             goto found;
         }
     }
     if (pHitC != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (pHitC->m_pObject->GetClass()->IsA(pClass))
-            pEntity = (ANTCharEntity *)((TUINT8 *)pHitC->m_pObject - 0x18);
+        if (pHitC->m_pOwner->GetClass()->IsA(pClass))
+            pEntity = (ANTCharEntity *)((TUINT8 *)pHitC->m_pOwner - 0x18);
     }
 found:
     if (pEntity != TNULL) {

@@ -9,7 +9,6 @@
 #include "game/AMotorComponent.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
-#include "game/AAnimatableObjectView.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
 
@@ -30,9 +29,9 @@ APropBall::APropBall()
 
 APropBall::~APropBall()
 {
-    AAnimatableObjectView *pD0 = (AAnimatableObjectView *)m_pAnimatable;
-    if (pD0) {
-        AAnimatableObjectManager::ms_pSingleton->DestroyObject(pD0);
+    AAnimatableObject *pAnimatable = m_pAnimatable;
+    if (pAnimatable) {
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(pAnimatable);
         m_pAnimatable = TNULL;
     }
     if (m_oRef258) {

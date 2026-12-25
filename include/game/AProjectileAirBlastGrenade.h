@@ -13,6 +13,7 @@
 // blast effect, and two update stages (flying and falling). The code is in
 // src/game/AProjectileAirBlastGrenade.cpp. The virtual functions keep the names
 // of AProjectile's slots.
+class ANTWorldEntity;
 class AProjectileAirBlastGrenade : public AProjectile {
     TDECLARE_CLASS();
 

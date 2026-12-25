@@ -3,6 +3,7 @@
 // rage projectile aimed at the nearest shield or player.
 
 #include <new>
+#include "game/AGndMotorComponent.h"
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
 // The original's .rodata has TTextureFactory.h's strings after "bad_alloc".
@@ -188,22 +189,22 @@ void AGhostPirate::MeleeSwing()
     m_vLastTargetPosition = TVector4::VEC_ZERO;
     m_iTargetIsShield = 0;
 
-    TBOOL bHit = MeleeAttack(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
+    TBOOL bHit = MeleeAttack(GetFacing(),
                              AGhostPirateData::ms_pSingleton->m_fMeleeRange, cosf(DegreesToRadians(180.0f)),
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
         if (m_iTargetIsShield != 0)
-            ((AGhostPirateBehaviour *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pBehaviour)->SwitchEnemy();
+            ((AGhostPirateBehaviour *)m_oComponents.m_pBehaviour)->SwitchEnemy();
 
         if (m_vLastTargetPosition.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
-            ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetVelocity(TVector4::VEC_ZERO);
-            TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetTranslation() - m_vLastTargetPosition;
+            m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
+            TVector4 vDelta = GetTranslation() - m_vLastTargetPosition;
             vDelta.NormaliseXZ();
-            ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
+            m_oComponents.m_pMotor
                 ->Push(vDelta * AGhostPirateData::ms_pSingleton->m_fPushScale, 0.5f, -15.0f);
             TVector2 vScale(0.2f, 0.2f);
-            ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetStick(vScale, 0.7f);
-            AZombieMotorView *pMotor = (AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
+            m_oComponents.m_pMotor->SetStick(vScale, 0.7f);
+            AGndMotorComponent *pMotor = (AGndMotorComponent *)m_oComponents.m_pMotor;
             pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
         }
     }
@@ -234,7 +235,7 @@ void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         } else {
             const TClass *pClass = &AShield::ms_oClass;
             if (a_pEntity->GetClass()->IsA(pClass)) {
-                void *pOwner = ((AGhostPirateTargetView *)a_pEntity)->m_pUnk160;
+                ANTWorldEntity *pOwner = ((AShield *)a_pEntity)->m_pProtected;
                 if (pOwner == ((AAIBehaviour *)pComponents->m_pBehaviour)->GetSelectedEnemy())
                     m_iTargetIsShield = 1;
             }

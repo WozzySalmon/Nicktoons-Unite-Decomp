@@ -7,7 +7,6 @@
 #include "game/AProjectileShadow.h"
 
 class ANTCharEntity;
-class APlayerEntity;
 class TPString8;
 
 // A 0x80-byte projectile named by the unit's "AProjectileGruntBomb" string.
@@ -37,7 +36,10 @@ public:
     TSTRIPPED TFLOAT StrippedConstant();
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    APlayerEntity *m_pShooter;       // 0x40: the entity that fired the projectile
+    // Attaches the bomb to the thrower's bone.
+    void SetBone(TINT a_iBone) TSTRIPPED;
+
+    ANTCharEntity *m_pShooter;       // 0x40: the entity that fired the projectile
     AParticleSystemGeneric *m_pEffect;     // 0x44: the particle effect
     AParticle *m_apParticles[2];       // 0x48, 0x4C: its two particles
     TINT m_iTrailActive;                 // 0x50: a second effect is active
@@ -52,5 +54,11 @@ public:
 };
 
 inline TFLOAT AProjectileGruntBomb::StrippedConstant() { return m_fPhase; }
+
+inline void AProjectileGruntBomb::SetBone(TINT a_iBone)
+{
+    m_iTrailActive = 1;
+    m_iBone = a_iBone;
+}
 
 #endif

@@ -23,7 +23,7 @@
 #include "game/AShield.h"
 #include "game/ASoundManager.h"
 #include "game/AEntityParams.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AHitAnimations.h"
 #include "game/AToyPool.h"
 #include "game/APropBreakable.h"
@@ -37,6 +37,7 @@
 #include "game/ACollisionObject.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
+#include "game/AGndMotorComponent.h"
 
 // The attack-kind tests (game/ANTCharEntity.cpp and its neighbours).
 TINT GetAttackPlayer(TINT a_iKind);
@@ -467,7 +468,7 @@ void AEnemy::OnDeath()
         // The motor's state picks the flags; both branches set both fields
         // (GCC merges the common stores).
         ANTCharEntity *pChar = this;
-        if (m_oComponents.m_pMotor->m_iMoveMode == 2) {
+        if (static_cast<AGndMotorComponent *>(m_oComponents.m_pMotor)->m_iGroundState == 2) {
             pChar->m_iCollisionFlags = -0xB1;
             pChar->m_pCollision->m_iFlags = 0;
         } else {
@@ -759,7 +760,7 @@ TINT AEnemy::CanBeFrozen()
 {
     TBOOL bResult = TFALSE;
     if (!IsDead() && m_pToy == TNULL && GetPossessed() == 0 &&
-        (m_oComponents.m_pMotor->IsOnGround() || m_oComponents.m_pMotor->m_iMoveMode == 2))
+        (m_oComponents.m_pMotor->IsOnGround() || static_cast<AGndMotorComponent *>(m_oComponents.m_pMotor)->m_iGroundState == 2))
         bResult = TTRUE;
     return bResult;
 }

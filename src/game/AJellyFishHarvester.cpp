@@ -328,7 +328,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
                 if (!pChar->GetPhasedOut() &&
                     ((rObject.IsA(&APlayerEntity::ms_oClass) && pChar->m_iPossessed == 0) ||
                      (rObject.IsA(&AEnemy::ms_oClass) && pChar->m_iPossessed != 0))) {
-                    AMotorComponentView *pMotor = pChar->m_oComponents.m_pMotor;
+                    AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround() &&
                         !IsHolding(pChar))
                         HoldCharacter(pChar);

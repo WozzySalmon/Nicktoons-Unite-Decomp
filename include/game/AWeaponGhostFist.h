@@ -12,28 +12,6 @@
 
 class TVector4;
 
-// The part of the entity at +0x9C that the fist asks for a damage value. Its
-// vtable slot at 0x5C is the eleventh virtual function, as in
-// AWaterMesh::Unk10.
-class AMotorSpeedViewBase {
-public:
-    virtual void Unk0() = 0;
-    virtual void Unk1() = 0;
-    virtual void Unk2() = 0;
-};
-
-class AMotorSpeedView : public AMotorSpeedViewBase {
-public:
-    virtual void Unk3() = 0;
-    virtual void Unk4() = 0;
-    virtual void Unk5() = 0;
-    virtual void Unk6() = 0;
-    virtual void Unk7() = 0;
-    virtual void Unk8() = 0;
-    virtual void Unk9() = 0;
-    virtual TFLOAT GetCurrentSpeed() = 0;
-};
-
 // A ghost enemy's fist (0x60 bytes). Its class is registered as a runtime
 // class, with TObject as TClass's parent, but the constructor calls AWeapon's:
 // its vtable has AWeapon's twelve entries plus one. No Toshi decomp has this

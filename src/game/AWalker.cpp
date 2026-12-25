@@ -21,20 +21,20 @@
 #include "game/AAIPathFinder.h"
 #include "game/AShield.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AExcludeEntityCallback.h"
 #include "game/ABossData.h"
 #include "game/AShadowManager.h"
 #include "game/ASSeqController.h"
 #include "game/AEnemyManager.h"
 #include "game/AWalkerBossBar.h"
-#include "game/ASpawnedEnemyView.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TRefCounted.h"
 #include "toshi/TRandom.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
+#include "game/AActorComponent.h"
 
 extern TPString8 g_strWalker;
 extern TPString8 g_strWalkerDustTrail;
@@ -699,7 +699,7 @@ void AWalker::SummonMinions()
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
         AEnemyManager::ms_pSingleton->SpawnEnemy(0xF, vTarget, g_oIdentityQuat, 1, 1, pGhost, 1, TNULL, iOne)
-            ->m_oComponents.m_pActorComponent->StartAlert();
+            ->m_oComponents.m_pBehaviour->StartAlert();
     }
 }
 

@@ -8,7 +8,7 @@
 #include "toshi/TSingleton.h"
 #include "game/AProjectileWaterSpray.h"
 #include "game/AProjectileCollisionFunctor.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "game/AWaterSplashManager.h"
 #include "game/AParticleManager.h"

@@ -11,6 +11,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
+#include "game/ACrocker.h"
 
 // The same label AProjectileCrockerSeekerMissile uses for its trace argument.
 extern TINT g_uiProjectileHitMask;
@@ -109,7 +110,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         // sequence, so the ray ignores nothing; the constructor doesn't set it).
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, oDirection, fDistance, &oHits, (ACollisionObject *)m_pShooter->m_iSeqAction, TNULL, 0,
+            m_vPosition, oDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0,
             -0x93, g_uiProjectileHitMask);
         if (m_oJump.IsFinished() || pRayHit != TNULL) {
             m_pFlightModel1->SetVisible(0);
@@ -120,7 +121,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             TFLOAT fGroundDistance = 3.0f;
             ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 m_vPosition, TVector4::VEC_POSY, fGroundDistance, &oHits,
-                (ACollisionObject *)m_pShooter->m_iSeqAction, TNULL, 1, -0xB1, 0x27);
+                m_pShooter->m_pCollision, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (pGroundHit != TNULL)
                 oPosition = m_vPosition + TVector4::VEC_POSY * fGroundDistance;
@@ -233,7 +234,7 @@ void AProjectileCrockerToyBlast::HitCharactersInBlast()
         iNext = i + 1;
         if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-            AMotorComponentView *pMotor = pEntity->m_oComponents.m_pMotor;
+            AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
             if (pMotor->IsA(&AGndMotorComponent::ms_oClass)) {
                 if (pMotor->IsOnGround()) {
                     TBOOL bFound = TFALSE;

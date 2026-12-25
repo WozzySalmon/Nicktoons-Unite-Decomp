@@ -220,7 +220,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pGhost->IsA(&AGhost::ms_oClass)) {
                 ANTCharEntity &rGhost = *m_pGhost;
                 AGhost &rG = static_cast<AGhost &>(rGhost);
-                rG.OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
+                rG.OnPossessedHit(a_pUnk, 0x8B, a_pOut);
                 SetGhost(TNULL);
             }
         } else {
@@ -233,7 +233,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 AddGhost(pSpawned);
                 pSpawned->AcceptsTarget(this);
                 pSpawned->SetGhostState(4);
-                pSpawned->OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
+                pSpawned->OnPossessedHit(a_pUnk, 0x8B, a_pOut);
                 pSpawned->m_oEnemyFlags2.Set(7, TTRUE);
                 pSpawned->ClearEntityBit6();
                 pSpawned->FindComponent<AGhostSchedule>()->StartSchedule(0x35);

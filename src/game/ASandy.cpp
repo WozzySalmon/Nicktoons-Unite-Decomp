@@ -15,7 +15,7 @@
 #include "game/AMotorComponent.h"
 #include "game/ASandyBehaviourEscort.h"
 #include "game/ASanyEscortSchedule.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AEntityParams.h"
 #include "game/AHudElementManager.h"

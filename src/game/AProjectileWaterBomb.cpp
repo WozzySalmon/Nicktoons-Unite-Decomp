@@ -9,7 +9,7 @@
 #include "game/ACalamitous.h"
 #include "game/ANTCharEntity.h"
 #include "game/ASoundManager.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "game/AWaterSplashManager.h"
 
@@ -151,14 +151,14 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
     ACollisionHitList oHits;
 
-    ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
         vStart, vDirection, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0, -0x93, g_uiProjectileHitMask);
-    if (pResult != TNULL && !pResult->m_pObject->IsA(&ACalamitous::ms_oClass)) {
+    if (pResult != TNULL && !pResult->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
         TVector4 vSound = vStart + vDirection * fDistance;
         ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-        if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
-            TObject &rObject = *pResult->m_pObject;
+        if (pResult->m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
+            TObject &rObject = *pResult->m_pOwner;
             ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
             if (rEntity.GetPhasedOut() == TNULL) {
                 rEntity.HandleMessage(m_pThrower ? static_cast<TObject *>(m_pThrower) : TNULL, 0x63, &vSound);

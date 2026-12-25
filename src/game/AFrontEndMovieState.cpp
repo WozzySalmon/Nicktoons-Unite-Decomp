@@ -15,17 +15,7 @@
 #include "game/ASoundManager.h"
 #include "game/AGameStateController.h"
 #include "game/AInputMapManager.h"
-
-// The classes AFrontEndMovieState uses, with only what it uses.
-
-// The render manager (AApplication.h's ARenderer).
-class ARenderer {
-public:
-    TUINT8 m_aUnk00[0x50];
-    TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
-
-    static ARenderer *ms_pSingleton __asm__("g_pRenderer");
-};
+#include "game/AApplication.h"
 
 // The pictures and movies, in the order they are shown. One array: six
 // separate pointers would be in .sdata.
@@ -82,7 +72,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_bSkip = TFALSE;
         m_iStep = 1;
         m_pPicture->m_uiFlags &= ~1;
-        ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
+        ARenderer::ms_pSingleton->m_bRenderWorld = TFALSE;
         AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[1], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
         break;
     case 1:
@@ -109,7 +99,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pPicture->DestroyPictures();
         m_pPicture->SetTexture(s_apszNames[3]);
         m_pPicture->m_uiFlags |= 1;
-        ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
+        ARenderer::ms_pSingleton->m_bRenderWorld = TTRUE;
         break;
     case 3:
         m_fTimer -= a_fDeltaTime;
@@ -165,7 +155,7 @@ void AFrontEndMovieState::OnDeactivate()
 {
     AFrontEndState::OnDeactivate();
 
-    ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
+    ARenderer::ms_pSingleton->m_bRenderWorld = TTRUE;
     AMoviePlayer::ms_pSingleton->StopMovie();
 
     AGUIBackdrop *pPicture = m_pPicture;

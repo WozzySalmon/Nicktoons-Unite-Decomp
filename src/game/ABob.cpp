@@ -21,7 +21,7 @@
 #include "game/AWeaponManager.h"
 #include "game/AGameplayData.h"
 #include "game/AVoiceData.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/APropWater.h"
 #include "game/AWeaponBubbleWand.h"
 #include "toshi/TRef.h"
@@ -41,6 +41,7 @@
 #include "game/ACameraController.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerInputComponent.h"
+#include "game/AActorComponent.h"
 
 // The pooled names of the two Bob models (normal and costume).
 extern TPString8 g_strBob;
@@ -777,14 +778,14 @@ void ABob::DripWater()
     }
     TVector4 vVelocity;
     m_oComponents.m_pMotor->GetVelocity(vVelocity);
-    AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
+    AProjectileDrip *pProjectile = (AProjectileDrip *)AProjectileManager::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
     if (pProjectile == TNULL)
         return;
     AParticle *pParticle = m_pDripEmitter->EmitOne();
     if (pParticle != TNULL)
-        ((AProjectileDrip *)pProjectile)->SetUp(m_pCollision, pParticle, 9.8f, 1.0f, 0);
+        pProjectile->SetUp(m_pCollision, pParticle, 9.8f, 1.0f, 0);
     else
-        AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
+        AProjectileManager::ms_pSingleton->Finish(pProjectile);
 }
 
 void ABob::UpdateStateAnimation(TFLOAT a_fDeltaTime)

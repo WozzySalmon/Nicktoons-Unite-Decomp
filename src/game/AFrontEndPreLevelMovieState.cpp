@@ -21,40 +21,9 @@
 #include "game/AGameStateController.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AInputMapManager.h"
+#include "game/AApplication.h"
+#include "game/AGoddardSaveState.h"
 
-// The classes AFrontEndPreLevelMovieState uses, with only what it uses.
-
-// The render manager (AApplication.h's ARenderer).
-class ARenderer {
-public:
-    TUINT8 m_aUnk00[0x50];
-    TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
-
-    static ARenderer *ms_pSingleton __asm__("g_pRenderer");
-};
-
-// g_oTheApp (AApplication, include/game/AApplication.h), with only its
-// state controller: one call here goes through it instead of the
-// controller's instance pointer.
-class AApplicationView {
-public:
-    TUINT8 m_aUnk00[0x58];
-    AGameStateController *m_pStateController; // 0x58
-};
-extern AApplicationView g_oTheApp;
-
-// The save state (game/ASlotSave.cpp, 0x6C bytes).
-class AGoddardSaveState : public ANTGameState {
-public:
-    AGoddardSaveState();
-    virtual ~AGoddardSaveState();
-
-    TUINT8 m_aUnk58[0x6C - 0x58];
-};
-
-
-// Returns a level's 0x50-byte entry in a table (ANickToonsWorldState's unit).
-// Loads that level (AGameLoader's unit).
 
 TDEFINE_CLASS(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
 
@@ -123,7 +92,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
                 m_bSkip = TFALSE;
                 PlayMovie(m_iMovie++);
             } else {
-                ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
+                ARenderer::ms_pSingleton->m_bRenderWorld = TTRUE;
 
                 if (m_iLevel == 3) {
                     AGameStateController::ms_pSingleton->Shutdown();
@@ -138,7 +107,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
         if (iAnswer == 0) {
             AGoddardSaveState *pSaveState = new AGoddardSaveState();
-            g_oTheApp.m_pStateController->PushState(pSaveState);
+            g_oTheApp.m_pGameStates->PushState(pSaveState);
             m_bAskFirst = TFALSE;
         } else if (iAnswer == 1) {
             PlayMovie(m_iMovie++);
@@ -159,7 +128,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AFrontEndPreLevelMovieState::PlayMovie(TINT a_iIndex)
 {
-    ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
+    ARenderer::ms_pSingleton->m_bRenderWorld = TFALSE;
 
     const TCHAR *szRegion = "_NTSC";
     TString8 strName;

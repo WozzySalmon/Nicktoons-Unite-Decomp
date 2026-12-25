@@ -22,10 +22,10 @@
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
-#include "game/AEscortWaypointView.h"
+#include "game/AWaypointEntity.h"
 #include "game/ACharacterSearchCallback.h"
 
 extern const TFLOAT g_fFollowRadiusMin;
@@ -44,10 +44,6 @@ void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk);
 
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk);
 
-
-ACollisionRayHit *CollideRaySolidFast(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
-                                TINT a_iUnk, void *a_pCallback, TINT a_iFlags1, TINT a_iFlags2,
-                                TINT a_iUnk9);
 
 TDEFINE_CLASS(AAIBehaviour, ANTEntityComponent, 0x10000, 16);
 
@@ -526,7 +522,7 @@ TVector4 AAIBehaviour::GetPathNodePosition()
 void AAIBehaviour::AdvancePathNode()
 {
     if (m_pNextEscortTarget != TNULL)
-        m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pNextWaypoint;
+        m_pNextEscortTarget = static_cast<AWaypointEntity *>(m_pNextEscortTarget)->m_pNextWaypoint;
 }
 
 void AAIBehaviour::ResetComponent()

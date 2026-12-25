@@ -14,7 +14,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;

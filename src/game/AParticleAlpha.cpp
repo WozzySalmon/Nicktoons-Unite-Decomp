@@ -9,15 +9,7 @@
 #include "game/AParticleTest.h"
 #include "game/AParticle.h"
 #include "toshi/PPropertyReader.h"
-
-// The emitter type (game/AParticleEmitter.cpp, 0xF0 bytes), with only what the
-// alpha uses: the low byte of a colour word at 0x74 (the alpha, as in
-// AParticle).
-class AParticleEmitterType {
-public:
-    TUINT8 m_aUnk00[0x77];
-    TUINT8 m_uiAlpha; // 0x77
-};
+#include "game/AParticleEmitterType.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
 extern TPString8 g_strAlpha;
@@ -35,7 +27,7 @@ void AParticleAlpha::Create(const PProperties *a_pProperties, AParticleEmitterTy
     TINT iAlpha;
 
     if (!a_pProperties->GetOptionalPropertyValue(iAlpha, g_strInitAlpha))
-        iAlpha = m_pEmitterType->m_uiAlpha;
+        iAlpha = (TUINT8)m_pEmitterType->m_uiStartColour;
     else
         iAlpha = TFLOAT(iAlpha);
 

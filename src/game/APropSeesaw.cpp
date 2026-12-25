@@ -180,7 +180,7 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
             (pNode->m_fPosition >= 0.0f && m_fTurnSpeed < 0.0f)) {
             TFLOAT fScale = TMath::Min(g_fSeesawMaxFollowSpeed, TMath::Abs(m_fTurnSpeed * pNode->m_fPosition));
             TVector4 oVec;
-            AMotorComponentView *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
+            AMotorComponent *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             TVector4 oPos;
             pMotor->GetVelocity(oPos);
             if (oPos.y > -fScale * g_fSeesawFollowSpeedScale) {
@@ -245,7 +245,7 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         pNode->m_fPosition = oVec.x;
 
-        AMotorComponentView *pMotor = static_cast<ANTWorldEntity &>(a_rObject).m_oComponents.m_pMotor;
+        AMotorComponent *pMotor = static_cast<ANTWorldEntity &>(a_rObject).m_oComponents.m_pMotor;
         TVector4 oOut;
         pMotor->GetVelocity(oOut);
         pNode->m_fImpactSpeed = 2.0f * oOut.y;

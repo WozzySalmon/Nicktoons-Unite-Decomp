@@ -7,7 +7,7 @@ class AAnimationBreakpoint;
 class AAnimationBreakpoint;
 class AAnimationBreakpointFrame;
 class TClass;
-class AProjectileShotView;
+class AProjectileGruntBomb;
 
 // ASyndicateGrunt (0x430 bytes) is registered in game/AToyPool.cpp. Its
 // main vtable is _vt.15ASyndicateGrunt, whose only differences from AEnemy's
@@ -56,7 +56,7 @@ public:
     TFLOAT m_fIdleDelay;        // 0x414
     TINT m_iUnk418;          // 0x418
     TFLOAT m_fBombHoldTime;        // 0x41C
-    AProjectileShotView *m_pBomb; // 0x420
+    AProjectileGruntBomb *m_pBomb; // 0x420
     TINT m_iUnk424;          // 0x424
     TINT m_iUnk428;          // 0x428
     TUINT8 m_aUnk42C[4];     // 0x42C..0x42F

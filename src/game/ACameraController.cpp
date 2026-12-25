@@ -30,11 +30,11 @@
 #include "game/ALevelWorld.h"
 #include "game/ALevelPieceManager.h"
 #include "game/AGUISystem.h"
+#include "game/AToshiAnimationInterface.h"
 
 extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 
-extern ARendererFogView *g_pRenderer;
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
 
@@ -513,11 +513,11 @@ TBOOL ACameraController::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iAct
         SetMatrix(oMatrix);
         SetVisible(0);
         ACamera *pCamera = (ACamera *)m_pCamera;
-        g_fSavedFogEnd = g_pRenderer->m_fFogEnd;
+        g_fSavedFogEnd = ARenderer::ms_pSingleton->m_fFogEnd;
         s_fSavedFOV = pCamera->m_oMatrix.m_fFOV;
         pCamera->m_oMatrix.m_fFOV = DegToRad(60.0f);
     } else {
-        g_pRenderer->m_fFogEnd = g_fSavedFogEnd;
+        ARenderer::ms_pSingleton->m_fFogEnd = g_fSavedFogEnd;
         m_pCamera->m_oMatrix.m_fNear = 1.0f;
         SetMode(2);
         m_iTeleported = 1;
@@ -529,34 +529,34 @@ TBOOL ACameraController::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iAct
 
 TBOOL ACameraController::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<ACameraController *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventsView *>(a_pData));
+    return static_cast<ACameraController *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventList *>(a_pData));
 }
 
-TBOOL ACameraController::HandleAnimationEvents(void *a_pOwner, AAnimationEventsView *a_pData)
+TBOOL ACameraController::HandleAnimationEvents(void *a_pOwner, AAnimationEventList *a_pData)
 {
-    TINT iCount = a_pData->GetCount();
+    TINT iCount = a_pData->Size();
     for (TINT i = 0; i < iCount; i++) {
-        AAnimationEventView *pEntry = &a_pData->m_aEntries[i];
-        switch (pEntry->m_iType) {
-        case 0:
-            Unk7F07196C(a_pOwner, pEntry);
+        AAnimationEvent *pEntry = &a_pData->m_aEvents[i];
+        switch (pEntry->m_iKind) {
+        case AAnimationEvent::STARTED:
+            OnAnimationStart(a_pOwner, pEntry);
             break;
-        case 1:
-            Unk7F071970(a_pOwner, pEntry);
+        case AAnimationEvent::ENDED:
+            OnAnimationEnd(a_pOwner, pEntry);
             break;
-        case 2:
-            Unk7F071974(a_pOwner, pEntry->m_pBreakpoint);
+        case AAnimationEvent::BREAKPOINT:
+            OnAnimationBreakpoint(a_pOwner, pEntry->m_pBreakpoint);
             break;
         }
     }
     return 1;
 }
 
-void ACameraController::Unk7F07196C(void *, void *) {}
+void ACameraController::OnAnimationStart(void *, void *) {}
 
-void ACameraController::Unk7F071970(void *, void *) {}
+void ACameraController::OnAnimationEnd(void *, void *) {}
 
-void ACameraController::Unk7F071974(void *, void *) {}
+void ACameraController::OnAnimationBreakpoint(void *, void *) {}
 
 TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut)
 {
@@ -822,12 +822,12 @@ TBOOL ACameraController::StartSeqCommand(TINT a_iType, void *a_pCommand)
         if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "clip", -1) == 0) {
             TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szData1);
             TFLOAT fFar = TStringManager::String8ToFloat(pCommand->m_szData2);
-            ARendererFogView *pRenderer = g_pRenderer;
+            ARenderer *pRenderer = ARenderer::ms_pSingleton;
             // DEADSTORE: a guess. Something stood between the pointer's load and
             // its use and left no instruction (it decides which of the two
             // pointers gets r9); nothing but the match shows what. Setting the
             // far distance twice, before and after the camera's load, matches too.
-            g_pRenderer = pRenderer;
+            ARenderer::ms_pSingleton = pRenderer;
             pRenderer->m_fFogEnd = fFar;
             m_pCamera->m_oMatrix.m_fNear = fNear;
         }

@@ -8,7 +8,7 @@
 #include "game/ACalamitous.h"
 #include "game/APlayerEntity.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/AAxisFrame.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).

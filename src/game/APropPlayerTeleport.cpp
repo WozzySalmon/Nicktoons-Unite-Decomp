@@ -157,7 +157,7 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
 
             TVector4 vDestination = GetPlayerSpot(pPlayer->m_iPlayerIndex);
 
-            AMotorComponentView *pMotor;
+            AMotorComponent *pMotor;
             if (pPlayer->m_pPossessedCharacter != TNULL) {
                 pPlayer->m_pPossessedCharacter->SetPosition(vDestination);
                 ANTCharEntity *pChar = pPlayer->m_pPossessedCharacter;

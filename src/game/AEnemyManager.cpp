@@ -8,7 +8,6 @@
 #include "game/AEnemy.h"
 #include "game/AEnemyTrigger.h"
 #include "game/ANTEntityManager.h"
-#include "game/ASpawnedEnemyView.h"
 #include "game/AToyPool.h"
 #include "game/ASpawnRingManager.h"
 #include "game/AWeaponShrinkGunTargets.h"
@@ -247,7 +246,7 @@ void AEnemyManager::CreateEnemies(TINT a_iKey, TINT a_iCount)
 
 // Spawns an enemy of a type (the first waiting one, or else the one that has
 // been out the longest and can be taken from its trigger).
-ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+AEnemy *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                                         TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                                         void *a_pUnk38, TINT a_iUnk)
 {
@@ -294,7 +293,7 @@ ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVe
         if (a_iUnk == 1)
             ASpawnRingManager::ms_pSingleton->Spawn(static_cast<ANTWorldEntity *>(pEnemy));
     }
-    return reinterpret_cast<ASpawnedEnemyView *>(pEnemy);
+    return pEnemy;
 }
 
 // Takes an enemy that was out in the level back into the waiting list of its type.

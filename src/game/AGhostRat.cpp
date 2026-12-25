@@ -117,7 +117,7 @@ AGhostRatBehaviour *AGhostRat::CreateBehaviour()
     pBehaviour->SetOwner(pChar);
     pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (AMotorComponentView.h).
+    // The six component pointers start at m_pMotor (AEntityComponentList.h).
     pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
@@ -130,7 +130,7 @@ void AGhostRat::CreateSchedule()
     pSchedule->SetOwner(pChar);
     pSchedule->m_pOwner = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (AMotorComponentView.h).
+    // The six component pointers start at m_pMotor (AEntityComponentList.h).
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 

@@ -236,7 +236,7 @@ void ADoomsdayTrooper::Reset(TINT a_iUnk)
         m_iSpineBone = oModel->GetBone(TString8("c_spine"));
     }
     AEnemy::Reset(a_iUnk);
-    m_oUnk43C.Reset();
+    m_oStunTimer.Reset();
     FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(1);
 }
 
@@ -244,11 +244,11 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
 
-    if (m_oUnk43C.Tick(a_fDeltaTime)) {
+    if (m_oStunTimer.Tick(a_fDeltaTime)) {
         ANTCharEntity *pChar = this;
         m_iLastAttack = -1;
         pChar->m_iKnockbackKind = 0;
-        m_oUnk43C.Reset();
+        m_oStunTimer.Reset();
     }
     ANTCharEntity *pChar = this;
 
@@ -370,7 +370,7 @@ void ADoomsdayTrooper::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     // (slot 25) contains its distance from this trooper (behaviour slot 54),
     // and which is no farther than this trooper's slot-60 range, sends the
     // schedule to state 0x1F.
-    if (m_oUnk43C.m_iCount > 1) {
+    if (m_oStunTimer.m_iCount > 1) {
         TFLOAT fMin;
         TFLOAT fMax;
         a_pEntity->m_oComponents.m_pBehaviour->GetAttackRange(&fMin, &fMax);

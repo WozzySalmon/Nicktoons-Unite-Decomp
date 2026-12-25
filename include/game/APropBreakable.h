@@ -4,7 +4,6 @@
 #include "game/APropPickupable.h"
 #include "game/ANTCharEntity.h"
 #include "game/AEnemy.h"
-#include "game/AAnimatableObjectView.h"
 #include "game/ATimmyWeapon.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TPString8.h"
@@ -26,15 +25,7 @@ struct ADamageTimer {
     TFLOAT m_fTime; // 0x4
 };
 
-// The enemy-like object whose slot 179 the breaking and
-// interactable props call (each keeps one, slots 93 and 94); named after
-// Unk94's address (the function that stores it). Slot 179 gets the props'
-// slot-33 arguments (APropInteractable passes them on unchanged).
-class APropHitListener : public AEnemy {
-public:
-    APropHitListener();
-    virtual void OnPropHit(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
-};
+class AGhost;
 
 // A prop that breaks after taking enough hits of particular kinds. It can
 // drop a pickup, and spawns debris when it finally breaks. Its unit is
@@ -57,8 +48,8 @@ public:
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
     virtual void ResetPickupState(); // slot 91
     virtual void CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk); // slot 92
-    virtual APropHitListener *GetHitListener(); // slot 93
-    virtual TBOOL SetHitListener(APropHitListener *a_pTarget); // slot 94
+    virtual AGhost *GetGhost(); // slot 93
+    virtual TBOOL SetGhost(AGhost *a_pGhost); // slot 94
     virtual void RestoreHealth(); // slot 95
     virtual void Break(); // slot 96
 
@@ -77,7 +68,7 @@ public:
     TINT m_iPickup; // 0x260
     TINT m_iHitPoints; // 0x264
     TINT m_iHitPointsLeft; // 0x268
-    APropHitListener *m_pHitListener; // 0x26C
+    AGhost *m_pGhost; // 0x26C
     T2DynamicVector<ADamageTimer> m_oVec270; // 0x270
     ANamedAnimation *m_pBreakAnimation; // 0x288
     TINT m_iBreakRequested; // 0x28C
@@ -89,7 +80,7 @@ public:
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
 inline TINT APropBreakable::IsAttackableProp() { return 1; }
-inline APropHitListener *APropBreakable::GetHitListener() { return m_pHitListener; }
+inline AGhost *APropBreakable::GetGhost() { return m_pGhost; }
 inline void APropBreakable::RestoreHealth() { m_iHitPointsLeft = m_iHitPoints; }
 inline TINT APropBreakable::IsDead() { return m_iHitPointsLeft <= 0 ? 1 : 0; }
 

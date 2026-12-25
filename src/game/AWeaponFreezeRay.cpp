@@ -127,7 +127,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     vPosition = oMatrix.GetTranslation();
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(GetEntity());
     // The shot gets part of the player's own speed.
-    AMotorSpeedView *pMotor = (AMotorSpeedView *)pEntity->m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
     TFLOAT fSpeed = pMotor->GetCurrentSpeed();
 
     if (a_bUnk) {
@@ -141,20 +141,18 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         TVector4 vExtra = vDirection * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeSpeed;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 1.0f;
-        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
+        AProjectileFreezeRayCharged *pProjectile = (AProjectileFreezeRayCharged *)AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
         if (pProjectile) {
-            // Type 0x11 is the charged freeze-ray projectile.
-            ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<ANTWorldEntity *>(m_pEntity));
+            pProjectile->StartCharging(static_cast<ANTWorldEntity *>(m_pEntity));
             Rumble(1, 2, 4);
         }
     }
     else {
         TVector4 vDirection = a_rVec * (fSpeed * 0.5f + AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed);
         vDirection.w = 1.0f;
-        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
+        AProjectileFreezeRay *pProjectile = (AProjectileFreezeRay *)AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)
-            // Type 0x10 is the freeze-ray projectile.
-            ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), 0);
+            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), 0);
     }
     GetShotCost(a_bUnk, 1);
 }

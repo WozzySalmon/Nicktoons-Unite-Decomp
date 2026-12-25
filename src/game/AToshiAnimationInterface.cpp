@@ -13,7 +13,7 @@
 #include "toshi/TUtil.h"
 #include "game/AToshiAnimationInterface.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/AAnimationRequest.h"
+#include "game/AAnimationEvent.h"
 #include "game/ANamedAnimation.h"
 #include "game/ANamedAnimationSet.h"
 
@@ -265,7 +265,7 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
     ANamedAnimation *pNamed = a_pRef->m_pNamedAnimation;
 
     if (a_pRef->m_iStarted == 0) {
-        a_rEvents.Push().Set(0, pNamed->m_iOverlay, pNamed->m_oName, 0.0f);
+        a_rEvents.Push().Set(AAnimationEvent::STARTED, pNamed->m_iOverlay, pNamed->m_oName, 0.0f);
         a_pRef->m_iStarted = TTRUE;
     }
 
@@ -281,7 +281,7 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
         for (; iCurrent < iNumBreakpoints; iCurrent++) {
             AAnimationBreakpoint *pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
             TFLOAT fFromBreakpoint = pNamed->m_fDuration - pBreakpoint->m_fTime + fTime;
-            a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iOverlay, pNamed->m_oName,
+            a_rEvents.Push().SetBreakpoint(pBreakpoint, pNamed->m_iOverlay, pNamed->m_oName,
                                          TMath::Max(0.0f, fFromBreakpoint));
         }
         iCurrent = 0;
@@ -295,7 +295,7 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
         if (fFromBreakpoint >= 0.0f) {
             do {
                 iCurrent++;
-                a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iOverlay, pNamed->m_oName, fFromBreakpoint);
+                a_rEvents.Push().SetBreakpoint(pBreakpoint, pNamed->m_iOverlay, pNamed->m_oName, fFromBreakpoint);
                 if (iCurrent >= iNumBreakpoints)
                     break;
                 pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
@@ -315,7 +315,7 @@ void AToshiAnimationInterface::SendEndEvent(TFLOAT a_fDeltaTime, AToshiAnimation
 {
     m_fTime = 0.0f;
     ANamedAnimation *pNamed = a_pRef->m_pNamedAnimation;
-    a_rEvents.Push().Set(1, pNamed->m_iOverlay, pNamed->m_oName, 0.0f);
+    a_rEvents.Push().Set(AAnimationEvent::ENDED, pNamed->m_iOverlay, pNamed->m_oName, 0.0f);
 }
 
 void AToshiAnimationInterface::SetSkeletonInstance(TSkeletonInstance *a_pInstance)
@@ -393,13 +393,13 @@ void AToshiAnimationInterface::KillAllAnimations(AAnimationEventList &a_rEvents)
         it->m_pSkeleton->UpdateState();
         it->GetTime();
         it->GetDuration();
-        a_rEvents.Push().Set(1, 0, it->m_pNamedAnimation->m_oName, 0.0f);
+        a_rEvents.Push().Set(AAnimationEvent::ENDED, 0, it->m_pNamedAnimation->m_oName, 0.0f);
     }
     for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; ++it) {
         it->m_pSkeleton->UpdateState();
         it->GetTime();
         it->GetDuration();
-        a_rEvents.Push().Set(1, 1, it->m_pNamedAnimation->m_oName, 0.0f);
+        a_rEvents.Push().Set(AAnimationEvent::ENDED, 1, it->m_pNamedAnimation->m_oName, 0.0f);
     }
 
     while (!m_llAnimRefs.IsEmpty())

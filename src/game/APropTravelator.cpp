@@ -9,7 +9,7 @@
 #include "game/APropTravelator.h"
 #include "game/ANTCharEntity.h"
 #include "game/AEntityParams.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
@@ -180,7 +180,7 @@ void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
         TVector4 oPosition = m_oEntries.At(i).m_pEntity->m_vTranslation + m_oEntries.At(i).m_vMoved;
 
         if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-            AMotorComponentView *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
+            AMotorComponent *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vMoved / m_oEntries.At(i).m_fTime;
             pMotor->Push(m_oEntries[i].m_vMoved, m_oEntries[i].m_fTime, -15.0f);
             if (m_oEntries.At(i).m_afOldSpeeds[0] > 0.0f) {

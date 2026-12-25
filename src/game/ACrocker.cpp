@@ -36,7 +36,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ALetterBoxHudElement.h"
@@ -52,6 +52,7 @@
 #include "toshi/TMath.h"
 #include "game/AGameStateController.h"
 #include "game/AProjectileCrockerPowerDrain.h"
+#include "game/AProjectileCrockerSeekerMissile.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;
@@ -518,7 +519,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
 
     UpdateShieldEffects();
     UpdateRechargeEffect(a_fDeltaTime);
-    if (m_oComponents.GetUnk14()->m_iEnabled == 0)
+    if (m_oComponents.GetActorComponent()->m_iEnabled == 0)
         UpdateHover(a_fDeltaTime);
     UpdateStateAnimation(a_fDeltaTime);
     UpdateFacing(a_fDeltaTime);
@@ -665,11 +666,10 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             vDirection.Negate3();
             vDirection.Multiply(10.0f);
-            AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
+            AProjectileCrockerSeekerMissile *pShot = (AProjectileCrockerSeekerMissile *)AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
             if (pShot) {
-                pShot->m_iUnk54 = (TINT)FindClosestFreePlayer();
-                ANTWorldEntity *pEntity = this;
-                pShot->m_iUnk50 = (TINT)pEntity;
+                pShot->m_pTarget = FindClosestFreePlayer();
+                pShot->m_pShooter = this;
                 StartWandEffect(1);
             }
         }
@@ -705,9 +705,9 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             }
             TVector4 vTarget;
             if (PickRandomPoint(m_pWaypointSearch, vTarget)) {
-                AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
+                AProjectileCrockerSpawnGrunt *pShot = (AProjectileCrockerSpawnGrunt *)AProjectileManager::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
-                    ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
+                    pShot->LaunchAt(vTarget);
                     pShot->m_pShooter = this;
                     StartWandEffect(3);
                     SayMaybe(0x25D, AVoiceData::ms_pSingleton->m_pCrocker->m_iSayChance2);
@@ -722,11 +722,11 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oMatrix;
             GetModelRef(this)->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             vPosition = oMatrix.GetTranslation();
-            AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
+            AProjectileCrockerToyBlast *pShot = (AProjectileCrockerToyBlast *)AProjectileManager::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
             if (pShot) {
-                ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
+                pShot->LaunchAt(
                     APlayerManager::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
-                pShot->m_pBoss = this;
+                pShot->m_pShooter = this;
                 StartWandEffect(2);
             }
         }
@@ -1207,7 +1207,7 @@ void ACrocker::FireMissile(TINT a_iHand)
     vDirection.y = 1.6f;
     vDirection.Normalise();
     vDirection.Multiply(7.5f);
-    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
+    AProjectileCrockerPowerDrain *pShot = (AProjectileCrockerPowerDrain *)AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
         TVector4 vVelocity;
         switch (a_iHand) {
@@ -1221,8 +1221,8 @@ void ACrocker::FireMissile(TINT a_iHand)
         vVelocity.Normalise();
         vVelocity.Multiply(3.0f);
         vVelocity.Add(m_vStrafeDirection * 13.0f * 0.3f);
-        pShot->m_pBoss = (ANTWorldEntity *)this;
-        ((AProjectileCrockerPowerDrain *)pShot)->SetVelocity(vVelocity);
+        pShot->m_pOwner = this;
+        pShot->SetVelocity(vVelocity);
     }
 }
 

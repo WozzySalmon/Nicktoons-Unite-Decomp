@@ -19,7 +19,7 @@
 #include "game/ARandom.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AMotorComponent.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/ACameraController.h"
 #include "game/AProjectileManager.h"
 #include "game/AProjectileVladFastAttackMissile.h"

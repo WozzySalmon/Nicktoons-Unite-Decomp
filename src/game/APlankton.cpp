@@ -28,7 +28,6 @@
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticleManager.h"
-#include "game/ASpawnedEnemyView.h"
 #include "game/AEnemyManager.h"
 #include "game/ABossData.h"
 #include "game/ACamera.h"
@@ -710,7 +709,7 @@ void APlankton::FirePulseGrenades()
         m_apGrenades[i] = (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(
             0x1F, avPositions[iEye], TVector4::VEC_ZERO);
         if (m_apGrenades[i]) {
-            m_apGrenades[i]->m_pShooter = (APulseGrenadeTargetView *)pChar;
+            m_apGrenades[i]->m_pShooter = pChar;
             m_apGrenades[i]->SetUp(aiEyes[iEye], 0);
             ASoundManager::ms_pSingleton->PlayCue3D(0x256, avPositions[iEye].AsVector3(), -1.0f);
         }

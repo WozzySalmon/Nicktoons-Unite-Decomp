@@ -5,6 +5,7 @@
 #include "game/AGhostPirateSchedule.h"
 #include "game/AGhostPirate.h"
 #include "toshi/TSkeleton.h"
+#include "game/AGndMotorComponent.h"
 
 extern const AAITask s_aAGhostPirateScheduleTasks[11] = {
     {0x4B, 0.0f}, {0x1A, 3.0f}, {0x21, 0.0f}, {0x56, 0.77f}, {0x4A, 0.0f},
@@ -59,7 +60,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iUnk);
     case 0x58: {
         static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
-        AZombieMotorView *pMotor = static_cast<AZombieMotorView *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor));
+        AGndMotorComponent *pMotor = static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor));
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
         return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x58);
     }
@@ -68,8 +69,8 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x59);
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(1);
-        (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_iCanRage = 1;
-        (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_fMoveSpeed = AGhostPirateData::ms_pSingleton->m_fRageSpeed;
+        ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->m_bCanRage = 1;
+        static_cast<ANTCharEntity *>(m_pOwner)->m_fMoveSpeed = AGhostPirateData::ms_pSingleton->m_fRageSpeed;
         TVector4 vPoint;
         if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0) {
             m_fAttackTimeLeft = GetRepathTime();
@@ -164,7 +165,7 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 
 TFLOAT AGhostPirateSchedule::GetAttackWaitTime()
 {
-    AGhostPirateOwnerView *pEntity = static_cast<AGhostPirateOwnerView *>(m_pOwner);
+    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pOwner);
     if (pEntity->m_iWeapon == 0xF)
         return AGhostPirateData::ms_pSingleton->m_fAttackWaitTime;
     return AGhostSchedule::GetAttackWaitTime();

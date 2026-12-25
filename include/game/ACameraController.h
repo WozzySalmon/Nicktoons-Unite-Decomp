@@ -3,12 +3,12 @@
 
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/ACameraShake.h"
-#include "game/AAnimationEventsView.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector2.h"
 #include "toshi/T2DList.h"
 #include "toshi/TEvent.h"
 #include "game/AConsoleVar.h"
+#include "game/AToshiAnimationInterface.h"
 
 class ANTWorldEntity;
 class ACamera;
@@ -38,13 +38,6 @@ public:
     void SetTouched(TINT a_iUnk10) { m_iTouched = a_iUnk10; }
 };
 class AAnimatableObject;
-
-// The object in g_pRenderer that Unk7F0729AC writes a float to at 0x14.
-class ARendererFogView {
-public:
-    TUINT8 m_aUnk00[0x14];
-    TFLOAT m_fFogEnd; // 0x14
-};
 
 class ALevelWorld;
 class ACameraController;
@@ -77,14 +70,14 @@ public:
 
     // The animation event callback connected to the listener at 0x1C0.
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL HandleAnimationEvents(void *a_pOwner, AAnimationEventsView *a_pData);
+    TBOOL HandleAnimationEvents(void *a_pOwner, AAnimationEventList *a_pData);
 
     // The first virtual functions of this class (slots 81..84 of _vt.17ACameraController;
     // the three events call 82..84, and the original defines them empty).
     virtual TVector4 GetForward(); // slot 81: the camera's position with w 1
-    virtual void Unk7F071974(void *a_pOwner, void *a_pData); // slot 82
-    virtual void Unk7F07196C(void *a_pOwner, void *a_pData); // slot 83
-    virtual void Unk7F071970(void *a_pOwner, void *a_pData); // slot 84
+    virtual void OnAnimationBreakpoint(void *a_pOwner, void *a_pData); // slot 82
+    virtual void OnAnimationStart(void *a_pOwner, void *a_pData); // slot 83
+    virtual void OnAnimationEnd(void *a_pOwner, void *a_pData); // slot 84
 
     // Slot 5 (a script command, an ASSeq::CustomCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.

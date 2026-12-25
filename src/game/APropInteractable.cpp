@@ -43,6 +43,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AProjectileDebris.h"
 #include "game/AIceCube.h"
+#include "game/AGhost.h"
 
 
 extern AModelManager *g_pModelManager;
@@ -149,7 +150,7 @@ inline void APropInteractable::SetHurtsOnTouch(TUnk7F16810C a_eOn) { m_oFlags1D0
 
 inline void APropInteractable::SetShielded(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
-inline APropHitListener *APropInteractable::GetHitListener() { return (APropHitListener *)m_iHitListener; }
+inline AGhost *APropInteractable::GetGhost() { return (AGhost *)m_iGhost; }
 
 inline TINT APropInteractable::CanBeFrozen()
 {
@@ -243,7 +244,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_fMaxRandomAnimTime(5.0f),
       m_fMinRandomAnimTime(8.0f),
       m_fInitialDelayRandomAnim(0.0f),
-      m_iHitListener(0),
+      m_iGhost(0),
       m_pAnimation304(TNULL),
       m_fGhostAlphaTime(0.0f),
       m_qTargetRotation(g_oIdentityQuat),
@@ -924,9 +925,9 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             }
             if (m_oFlags1D0.IsBitSet(19))
                 TriggerPropTargets();
-            if (GetHitListener()) {
-                GetHitListener()->OnPropHit(a_pUnk, a_iUnk, a_pOut);
-                SetHitListener(0);
+            if (GetGhost()) {
+                GetGhost()->OnPossessedHit(a_pUnk, a_iUnk, a_pOut);
+                SetGhost(0);
             }
         }
         if (a_iUnk == 0x68 || (m_iHitPointsLeft >= 0 && m_fHitCooldown <= 0.0f && IsHitBy((TObject *)a_pUnk))) {
@@ -1494,11 +1495,11 @@ done:
     return bFound;
 }
 
-TBOOL APropInteractable::SetHitListener(TINT a_iUnk)
+TBOOL APropInteractable::SetGhost(AGhost *a_pGhost)
 {
-    if (m_iHitListener != 0)
+    if (m_iGhost != 0)
         return 0;
-    m_iHitListener = a_iUnk;
+    m_iGhost = (TINT)a_pGhost;
     return 1;
 }
 

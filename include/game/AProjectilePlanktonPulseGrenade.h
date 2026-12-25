@@ -6,8 +6,6 @@
 #include "game/AWeaponWaterSprayImpl.h"
 
 class ANamedAnimation;
-class AAnimatableObjectView;
-class APulseGrenadeTargetView;
 class AAnimatableObject;
 
 // A 0x80-byte, 16-aligned projectile named by the unit's
@@ -38,8 +36,8 @@ public:
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    APulseGrenadeTargetView *m_pShooter;     // 0x40: the entity the projectile belongs to
-    AAnimatableObjectView *m_pPulse;     // 0x44
+    ANTWorldEntityAnimated *m_pShooter;     // 0x40: the entity the projectile belongs to
+    AAnimatableObject *m_pPulse;     // 0x44
     AAnimatableObject *m_pFollowedAnimatable; // 0x48: the animation whose bone the projectile follows
     ANamedAnimation *m_pPulseAnimation;     // 0x4C
     TINT m_iTracksTarget;              // 0x50: the target-tracking flag

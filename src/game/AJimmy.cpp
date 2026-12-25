@@ -27,13 +27,14 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerInputComponent.h"
 #include "game/AWeaponManager.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
 #include "game/AVoiceData.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/AShadowManager.h"
 #include "toshi/TModelSceneObject.h"
+#include "game/AGndMotorComponent.h"
 
 extern TINT g_iUseCutsceneModels;
 extern TPString8 g_strBlasterAttach; // "BlasterAttach"
@@ -601,7 +602,7 @@ void AJimmy::OnWeaponCharged()
             StartGear();
         break;
     case 2:
-        m_oComponents.m_pMotor->SetSkiddingDisabled(1);
+        static_cast<AGndMotorComponent *>(m_oComponents.m_pMotor)->SetSkiddingDisabled(1);
         m_pQuarterBackGear->StartRun();
         m_pAnimatable->KillAllAnimations();
         StartGear();
@@ -1292,7 +1293,7 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
     m_oComponents.m_pMotor->SetFaceVelocity(1);
     TVector4 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
     m_oComponents.m_pMotor->SetFacing(vForward);
-    m_oComponents.m_pMotor->SetSkiddingDisabled(0);
+    static_cast<AGndMotorComponent *>(m_oComponents.m_pMotor)->SetSkiddingDisabled(0);
     SetState(0xF, -1.0f);
     if (a_iUnk == 1) {
         m_iAttackOnRelease = 0;

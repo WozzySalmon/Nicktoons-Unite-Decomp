@@ -20,6 +20,7 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/TLevelEntry.h"
 #include "game/AGameStateController.h"
+#include "game/ASoundManager.h"
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -182,9 +183,9 @@ void AFrontEndMainMenuState::OnDeactivate()
         m_pPlasma = TNULL;
     }
 
-    TBOOL bSound = (ASoundManagerView::ms_pSingleton != TNULL);
+    TBOOL bSound = (ASoundManager::ms_pSingleton != TNULL);
     if (bSound == TTRUE && m_iStopsSounds == 1)
-        ASoundManagerView::ms_pSingleton->Unk05();
+        ASoundManager::ms_pSingleton->Reset();
 
     AFrontEndState::OnDeactivate();
     g_oTheApp.SetUnk74(0);

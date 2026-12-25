@@ -9,14 +9,7 @@
 #include "game/APlayerEntity.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
-
-// The 0x40-byte object slot 4 of the second component allocates
-// (constructor AModelMarker::AModelMarker, in game/ACharacterVoice.cpp).
-class AModelMarker {
-public:
-    AModelMarker(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12AModelMarkeriG9TPString8f");
-    TUINT8 m_aUnk00[0x40];
-};
+#include "game/AModelMarker.h"
 
 // The "Interaction" name (the static at 0x80126D4C).
 static TPString8Static s_strInteraction = "Interaction";
@@ -35,7 +28,7 @@ TFLOAT ASnapToMarkers_Stripped() { return 0.0f; }
 
 void *ASnapToMarkers::CreateMarker()
 {
-    return new AModelMarker(5, 1.0f, s_strInteraction.m_oString);
+    return new AModelMarker(5, s_strInteraction.m_oString, 1.0f);
 }
 
 TINT ASnapToMarkers::GetMode()

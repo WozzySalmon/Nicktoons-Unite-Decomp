@@ -77,7 +77,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     if (iState == 2)
         m_oRightFistEffect.Stop();
 
-    AMotorSpeedView *pMotor = *(AMotorSpeedView **)((char *)m_pEntity + 0x9C);
+    AMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor;
     TFLOAT fSpeed = pMotor->GetCurrentSpeed();
     TINT iUnk58 = m_iStrikeKind;
     TFLOAT fAngle;

@@ -10,7 +10,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AAINavigator.h"
 #include "toshi/T2Locale.h"
@@ -73,7 +73,7 @@ void *ABikiniBottomRebelEntity::CreateBehaviour()
     pBehaviour->SetOwner(this);
     pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (AMotorComponentView.h).
+    // The six component pointers start at m_pMotor (AEntityComponentList.h).
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
@@ -85,7 +85,7 @@ void ABikiniBottomRebelEntity::CreateSchedule()
     pSchedule->SetOwner(this);
     pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    // The six component pointers start at m_pMotor (AMotorComponentView.h).
+    // The six component pointers start at m_pMotor (AEntityComponentList.h).
     m_oComponents.AddComponent(pSchedule);
 }
 

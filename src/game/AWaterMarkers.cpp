@@ -10,14 +10,7 @@
 #include "game/AWeaponManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
-
-// The 0x40-byte object slot 4 allocates (constructor AModelMarker::AModelMarker, in
-// game/ACharacterVoice.cpp).
-class AModelMarker {
-public:
-    AModelMarker(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12AModelMarkeriG9TPString8f");
-    TUINT8 m_aUnk00[0x40];
-};
+#include "game/AModelMarker.h"
 
 // The "prop_wspray" name (the static at 0x80126D58).
 static TPString8Static s_strPropWspray = "prop_wspray";
@@ -42,7 +35,7 @@ TFLOAT AWaterMarkers::GetRange()
 
 void *AWaterMarkers::CreateMarker()
 {
-    return new AModelMarker(3, 1.0f, s_strPropWspray.m_oString);
+    return new AModelMarker(3, s_strPropWspray.m_oString, 1.0f);
 }
 
 TINT AWaterMarkers::GetMode()

@@ -66,7 +66,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
 
     m_vToGoal = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
 
-    AMotorComponentView *pMotor = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor;
     TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize()->x,
                                   static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize()->z) *
                        g_fSteerClearance;
@@ -156,7 +156,7 @@ TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rc
 // reaches its components (a static GetPathfinding()). Inlined, it also makes
 // the blockers loop big enough (over 100 insns and notes) that the first
 // scheduling pass moves nothing between its blocks, as in the original.
-static inline AMotorComponentView *GetMotor(ANTWorldEntity *a_pEntity)
+static inline AMotorComponent *GetMotor(ANTWorldEntity *a_pEntity)
 {
     return a_pEntity->m_oComponents.GetMotor();
 }
@@ -183,7 +183,7 @@ void AAISteer::AdjustSuggestions()
 
             // Don't follow what moves the same way.
             for (TINT j = 0; j < m_lMovingBlockers.Size(); j++) {
-                AMotorComponentView *pMotor = GetMotor(m_lMovingBlockers[j]);
+                AMotorComponent *pMotor = GetMotor(m_lMovingBlockers[j]);
 
                 if (pMotor != TNULL) {
                     TFLOAT fBlockerSpeed = pMotor->GetCurrentSpeed();

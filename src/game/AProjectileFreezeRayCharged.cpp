@@ -213,9 +213,9 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     TVector4 vShard(vShardStart);
                     vShard += vAxis * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeShardSpread;
                     vAxis *= AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed;
-                    AProjectileShotView *pShard = AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
+                    AProjectileFreezeRay *pShard = (AProjectileFreezeRay *)AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
                     if (pShard)
-                        ((AProjectileFreezeRay *)pShard)->SetUp(m_pCharger, 1);
+                        pShard->SetUp(m_pCharger, 1);
                 }
 
                 TVector4 vUp(TVector4::VEC_NEGY);

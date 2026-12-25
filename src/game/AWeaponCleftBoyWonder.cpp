@@ -268,7 +268,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
     m_pShot->StartShot(vPos, 0, 1.0f);
     vPos.y += AGameplayData::ms_pSingleton->m_pEffects->m_fCleftGroundHeight;
     vDirection.Multiply(AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotSpeed);
-    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x16, vPos, vDirection);
+    AProjectileCleft *pShot = (AProjectileCleft *)AProjectileManager::ms_pSingleton->Fire(0x16, vPos, vDirection);
     if (pShot) {
         AWeaponManager *pUpgrades = AWeaponManager::ms_pSingleton;
         TINT iWeapon = GetWeaponType();
@@ -277,7 +277,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
             fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fCleftUpgradedRange;
         else
             fRange = AGameplayData::ms_pSingleton->m_pWeapons->m_fCleftRange;
-        ((AProjectileCleft *)pShot)->SetUp(fRange / AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotSpeed, m_pEntity);
+        pShot->SetUp(fRange / AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotSpeed, m_pEntity);
         ShowTrail(3);
         Rumble(1, 2, 4);
     }

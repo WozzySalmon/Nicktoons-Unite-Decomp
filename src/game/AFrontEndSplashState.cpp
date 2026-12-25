@@ -20,8 +20,6 @@
 #include "game/AGameStateController.h"
 #include "game/AInputMapManager.h"
 
-// The classes AFrontEndSplashState uses, with only what it uses.
-
 TDEFINE_CLASS(AFrontEndSplashState, AFrontEndState, 0x10000, 4);
 
 AFrontEndSplashState::AFrontEndSplashState()

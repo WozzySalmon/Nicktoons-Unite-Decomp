@@ -149,7 +149,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AEnemyTrigger::SpawnEnemy(AEnemyTriggerPair *a_pPair, AEnemyTriggerEntry *a_pWave)
 {
-    AEnemy *pEnemy = (AEnemy *)AEnemyManager::ms_pSingleton->SpawnEnemy(
+    AEnemy *pEnemy = AEnemyManager::ms_pSingleton->SpawnEnemy(
         a_pWave->m_iEnemy, a_pWave->m_vPosition, a_pWave->m_qRotation,
         a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pNextWaypoint,
         a_pWave->m_ucPickup, a_pWave->m_pTarget, 1);

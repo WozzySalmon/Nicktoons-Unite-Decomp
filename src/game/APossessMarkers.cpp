@@ -11,14 +11,7 @@
 #include "game/AWeaponManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
-
-// The 0x40-byte object slot 4 allocates (constructor AModelMarker::AModelMarker, in
-// game/ACharacterVoice.cpp).
-class AModelMarker {
-public:
-    AModelMarker(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12AModelMarkeriG9TPString8f");
-    TUINT8 m_aUnk00[0x40];
-};
+#include "game/AModelMarker.h"
 
 extern TPString8 g_strOvershadowIcon;
 
@@ -31,7 +24,7 @@ APossessMarkers::~APossessMarkers() {}
 
 void *APossessMarkers::CreateMarker()
 {
-    return new AModelMarker(0, 0.87f, g_strOvershadowIcon);
+    return new AModelMarker(0, g_strOvershadowIcon, 0.87f);
 }
 
 TINT APossessMarkers::GetMode()

@@ -124,8 +124,8 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
 {
     switch (a_iUnk) {
     case 0x2C: {
-        ADoomsdayTrooperView *pEntity = static_cast<ADoomsdayTrooperView *>(m_pOwner);
-        switch (pEntity->m_iStunCount) {
+        ADoomsdayTrooper *pEntity = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
+        switch (pEntity->m_iDashStep) {
         case -1: {
             AEnemySchedule *pBase = this;
             pBase->OnTaskFailed(0x2C);
@@ -182,13 +182,16 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
             pEnemy->UpdateDeathFade(m_pManager->m_fTaskTime, m_pManager->GetTaskTimeLimit());
         }
         return;
-    case 0x35:
+    case 0x35: {
         if (((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->HasShield() != 0)
             return;
-        static_cast<ADoomsdayTrooperView *>(m_pOwner)->ClearUnk3AC();
-        static_cast<ADoomsdayTrooperView *>(m_pOwner)->ClearUnk42C();
+        ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
+        ((ADoomsdayTrooper *)((TUINT8 *)pChar - 0x10))->m_iLastAttack = -1;
+        pChar->m_iKnockbackKind = 0;
+        ((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->m_oStunTimer.Reset();
         OnTaskFinished(0x35, 0);
         return;
+    }
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() <=
                 g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance ||

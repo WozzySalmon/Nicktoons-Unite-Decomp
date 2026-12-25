@@ -1,28 +1,27 @@
-// Unit 0x7F022DFC-0x7F022F6C: the request an animated object is given to play
-// an animation (include/game/AAnimationRequest.h).
+// Unit 0x7F022DFC-0x7F022F6C: the events an animation update makes (include/game/AAnimationEvent.h).
 
 #include <new>
-#include "game/AAnimationRequest.h"
+#include "game/AAnimationEvent.h"
 
-AAnimationRequest::AAnimationRequest()
-    : m_iKind(3), m_iUnk4(0), m_iBreakpoint(0), m_fTime(0.0f)
+AAnimationEvent::AAnimationEvent()
+    : m_iKind(NONE), m_iOverlay(0), m_pBreakpoint(TNULL), m_fTime(0.0f)
 {
 }
 
-void AAnimationRequest::Set(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime)
+void AAnimationEvent::Set(TINT a_iKind, TINT a_iOverlay, const TPString8 &a_rName, TFLOAT a_fTime)
 {
     m_iKind = a_iKind;
-    m_iUnk4 = a_iUnk4;
+    m_iOverlay = a_iOverlay;
     m_oName = a_rName;
-    m_iBreakpoint = 0;
+    m_pBreakpoint = TNULL;
     m_fTime = a_fTime;
 }
 
-void AAnimationRequest::SetBreakpoint(TINT a_iUnkC, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime)
+void AAnimationEvent::SetBreakpoint(AAnimationBreakpoint *a_pBreakpoint, TINT a_iOverlay, const TPString8 &a_rName, TFLOAT a_fTime)
 {
-    m_iKind = 2;
-    m_iUnk4 = a_iUnk4;
+    m_iKind = BREAKPOINT;
+    m_iOverlay = a_iOverlay;
     m_oName = a_rName;
-    m_iBreakpoint = a_iUnkC;
+    m_pBreakpoint = a_pBreakpoint;
     m_fTime = a_fTime;
 }

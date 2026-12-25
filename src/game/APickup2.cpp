@@ -18,6 +18,7 @@
 #include "game/APlayerManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ACameraCollisionEdge.h"
+#include "game/ASoundManager.h"
 
 TDEFINE_CLASS_NORUNTIME(APickup2, AWorldPropStatic, 0x10000, 1);
 
@@ -183,7 +184,7 @@ void APickup2::OnCollected()
     if (m_uiCue == 0xFFFFFFFF)
         SetPickupCue(1);
     else
-        ASoundManagerView::ms_pSingleton->PlayCue(m_uiCue);
+        ASoundManager::ms_pSingleton->PlayCue(m_uiCue);
 
     pBase = static_cast<ATriggerUtil *>(this);
     if (pBase->GetFirstTarget() != TNULL) {

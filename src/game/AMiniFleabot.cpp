@@ -22,7 +22,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AModelInstance.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AModelManager.h"
 #include "game/AAIJumpTrajectory.h"
 #include "game/AParticleBurst.h"

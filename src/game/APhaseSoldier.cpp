@@ -28,6 +28,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
+#include "game/AProjectileDoomsdayLaser.h"
 
 
 extern TPString8 g_strPhaseSoldierExplodeDark;
@@ -216,9 +217,9 @@ void APhaseSoldier::StartSummon()
     oQuat.MatToQuat(pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
-    ASpawnedEnemyView *pSummoned = AEnemyManager::GetSingleton()->SpawnEnemy(
+    AEnemy *pSummoned = AEnemyManager::GetSingleton()->SpawnEnemy(
         iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
-    pBehaviour->AddClone(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
+    pBehaviour->AddClone(static_cast<APhaseSoldier *>(pSummoned));
 }
 
 void APhaseSoldier::CancelSummon()
@@ -290,16 +291,16 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(-5.0f);
-            AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
+            AProjectileDoomsdayLaser *pProjectile = (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
-                pProjectile->m_pSummoner = pChar;
+                pProjectile->m_pShooter = pChar;
             pChar->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
-            pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
+            pProjectile = (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
-                pProjectile->m_pSummoner = pChar;
+                pProjectile->m_pShooter = pChar;
         }
         if (pFrame->m_strName == s_strImpactStartPS.m_oString) {
             m_iAttackHit = 1;

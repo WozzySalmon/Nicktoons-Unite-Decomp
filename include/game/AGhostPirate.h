@@ -5,11 +5,10 @@
 #include "game/AGhostPirateBehaviour.h"
 #include "game/AGhostPirateSchedule.h"
 #include "game/AWeaponGhostCutlass.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 
 class AProjectile;
 class AGhostPirateBehaviour;
-class AProjectileShotView;
 class AGhostPirateTargetView;
 
 // The ghost pirate (0x4B0 bytes, align 16; TClass parent AGhost). Its main
@@ -62,14 +61,6 @@ public:
     TVector4 m_vLastTargetPosition;      // 0x490: the last target's position
     TINT m_iTargetIsShield;          // 0x4A0: the target is a shield
     TUINT8 m_aUnk4A4[0xC];   // 0x4A4..0x4AF
-};
-
-// A target of the ghost pirate's attack: the pointer at 0x160 is compared with
-// the behaviour's target (AGhostPirate::OnHitBy).
-class AGhostPirateTargetView : public ANTWorldEntityAnimated {
-public:
-    TUINT8 m_aUnk150[0x10]; // 0x150..0x15F
-    void *m_pUnk160;        // 0x160
 };
 
 #endif

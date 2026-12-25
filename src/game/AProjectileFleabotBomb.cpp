@@ -13,7 +13,7 @@
 #include "game/APropPlatform.h"
 #include "game/ASoundManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/AProjectileFleabotBomb.h"
 
@@ -184,19 +184,19 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
         TINT iMask = -0x93;
         ACollisionHitList oHits;
 
-        ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0, iMask, g_uiProjectileHitMask);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
-                TObject &rObject = *pResult->m_pObject;
+            if (pResult->m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pOwner;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
                     rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x54, &vSound);
-            } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
-                TObject &rObject = *pResult->m_pObject;
+            } else if (pResult->m_pOwner->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pOwner;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x54, &vSound);
             }

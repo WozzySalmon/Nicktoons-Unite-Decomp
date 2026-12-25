@@ -1,5 +1,5 @@
 // Unit 0x7F074A90-0x7F074BFC: AEntityComponentList, the list of an entity's
-// components by type (include/game/AMotorComponentView.h). Its .rodata holds only
+// components by type (include/game/AEntityComponentList.h). Its .rodata holds only
 // "bad_alloc".
 
 #include <new>
@@ -9,7 +9,7 @@
 #include "game/AAIBehaviour.h"
 #include "game/AActorComponent.h"
 #include "game/AMotorComponent.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 
 AEntityComponentList::AEntityComponentList()
 {

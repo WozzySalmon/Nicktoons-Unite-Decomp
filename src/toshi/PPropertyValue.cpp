@@ -10,11 +10,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector4.h"
 #include "toshi/TQuaternion.h"
-
-class TManagedPtr {
-public:
-    static TClass ms_oClass;
-};
+#include "toshi/TManagedPtr.h"
 
 TClass PPropertyValue::ms_oClassINT("INT", TNULL, TNULL, TNULL, TNULL, TNULL, 0x10000, sizeof(TINT), 4);
 TClass PPropertyValue::ms_oClassUINT32("UINT32", TNULL, TNULL, TNULL, TNULL, TNULL, 0x10000, sizeof(TUINT32), 4);

@@ -25,6 +25,7 @@
 #include "toshi/T2SList.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8Static.h"
+#include "game/AProjectileDoomsdayLaser.h"
 
 // Functions of other units.
 TINT IsPickupMessage(TINT a_iState);
@@ -316,9 +317,9 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     vDirection.y = 0.0f;
     vDirection.Multiply(g_pGoddardISDData->m_pTuning->m_afUnk04[4]);
     vDirection.w = 1.0f;
-    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
+    AProjectileDoomsdayLaser *pShot = (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
-        pShot->m_pSummoner = this;
+        pShot->m_pShooter = this;
 }
 
 void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)

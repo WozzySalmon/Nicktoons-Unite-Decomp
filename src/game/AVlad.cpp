@@ -15,7 +15,7 @@
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACamera.h"
 #include "game/AEnemyManager.h"
@@ -24,7 +24,6 @@
 #include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
 #include "game/AShadowManager.h"
-#include "game/ASpawnedEnemyView.h"
 #include "game/AVoiceData.h"
 #include "game/AEntityParams.h"
 #include "game/AAnimationBreakpointFrame.h"
@@ -35,6 +34,8 @@
 #include "game/ADefaultCollisionFlags.h"
 #include "game/AProjectileVlad.h"
 #include "game/AVladWalkBar.h"
+#include "game/APlayerBehaviour.h"
+#include "game/AActorComponent.h"
 
 extern TQuaternion g_oIdentityQuat;
 
@@ -639,9 +640,9 @@ void AVlad::SummonMinions()
         TINT iOne = 1;
         ANTWorldEntity *pJack = ANTWorldEntity::FindEntity(
             TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack04")));
-        ASpawnedEnemyView *pSummoned = AEnemyManager::ms_pSingleton->Unk7F0C4380Default(
+        AEnemy *pSummoned = AEnemyManager::ms_pSingleton->SpawnEnemyDefault(
             0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack, iOne);
-        pSummoned->m_oComponents.m_pActorComponent->StartAlert();
+        pSummoned->m_oComponents.m_pBehaviour->StartAlert();
     }
     SayMaybe(0x266, AVoiceData::ms_pSingleton->m_pVlad->m_iSayChance1);
 }

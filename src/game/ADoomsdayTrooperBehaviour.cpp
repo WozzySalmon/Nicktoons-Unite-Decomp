@@ -55,7 +55,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
 
 TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    static_cast<ADoomsdayTrooperView *>(m_pOwner)->m_oStunTimer.Restart();
+    ((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->m_oStunTimer.Restart();
     GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }

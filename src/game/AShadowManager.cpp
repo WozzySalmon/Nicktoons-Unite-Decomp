@@ -22,7 +22,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 

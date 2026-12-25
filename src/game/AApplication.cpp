@@ -852,7 +852,7 @@ template <> TINT T2DataVector<AAnimationBreakpoint *>::Size() const
 }
 
 // The animation events of an animated object (game/AToshiAnimationInterface.cpp calls them).
-AAnimationRequest &AAnimationEventList::Push()
+AAnimationEvent &AAnimationEventList::Push()
 {
     return m_aEvents[m_iNumEvents++];
 }

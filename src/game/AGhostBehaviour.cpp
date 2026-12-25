@@ -227,7 +227,7 @@ TBOOL AGhostBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
     return TTRUE;
 }
 
-void AGhostBehaviour::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { CancelPossession(); }
+void AGhostBehaviour::OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a_pPosition) { CancelPossession(); }
 
 void AGhostBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {

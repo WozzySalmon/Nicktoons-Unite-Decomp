@@ -24,7 +24,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 
 extern TPString8 g_strPlanktonLaserBubbles;
 extern TPString8 g_strPlanktonLaserExplosion;
@@ -134,11 +134,11 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         pIgnored = m_pOwner->m_pCollision;
     TVector4 vHitPosition;
     ACollisionHitList oHits;
-    ACollisionHitView *pHit = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         a_rStart, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
-        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pObject - 0x18);
+        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pOwner - 0x18);
         pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x60, &vHitPosition);
     }
 

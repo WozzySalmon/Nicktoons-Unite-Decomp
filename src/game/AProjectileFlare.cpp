@@ -162,9 +162,9 @@ void AProjectileFlare::SpawnFallingFlares()
         aDirs[1].RotateY(g_fHalfPi * 0.5f);
         aDirs[2].RotateY(g_fHalfPi * -0.5f);
         for (TINT i = 0; i < 3; i++) {
-            AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, m_vPosition, aDirs[i]);
+            AProjectileFlare *pProjectile = (AProjectileFlare *)AProjectileManager::ms_pSingleton->Fire(0xB, m_vPosition, aDirs[i]);
             if (pProjectile) {
-                pProjectile->SetUp(m_pShooter, 0, (void *)m_iLevel);
+                pProjectile->SetUp(m_pShooter, 0, m_iLevel);
             }
         }
     }
@@ -200,8 +200,9 @@ void AProjectileFlare::StopEffects()
 void AProjectileFlare::SpawnExplosion()
 {
     if ((m_iLevel == 1 && m_iCharged != 0) || m_iLevel == 2) {
-        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(
-            0xC, m_vPosition, TVector4::VEC_ZERO);
+        // Type 0xC is an AProjectileFlareFalling: this store lands on its
+        // m_iFalling (0x40, m_pShooter's place in a flare).
+        AProjectileFlare *pProjectile = (AProjectileFlare *)AProjectileManager::ms_pSingleton->Fire(0xC, m_vPosition, TVector4::VEC_ZERO);
         if (pProjectile)
             pProjectile->m_pShooter = m_pShooter;
     }

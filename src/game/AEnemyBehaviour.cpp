@@ -532,10 +532,10 @@ TBOOL AEnemyBehaviour::IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_p
 TVector4 AEnemyBehaviour::GetGroundPosition(ANTWorldEntity *a_pTarget)
 {
     TVector4 vPos = a_pTarget->m_vTranslation;
-    AMotorComponentView *pMotor = a_pTarget->m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = a_pTarget->m_oComponents.m_pMotor;
     TBOOL bOnGround = pMotor->IsOnGround();
     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && !bOnGround)
-        bOnGround = a_pTarget->m_oComponents.m_pMotor->m_iMoveMode == 2;
+        bOnGround = static_cast<AGndMotorComponent *>(a_pTarget->m_oComponents.m_pMotor)->m_iGroundState == 2;
     if (!bOnGround) {
         TFLOAT fDist = 6.0f;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vPos, TVector4::VEC_POSY, fDist,

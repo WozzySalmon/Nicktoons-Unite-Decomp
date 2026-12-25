@@ -11,6 +11,7 @@
 // three effects at 0x44, 0x4C and 0x50. The code is in
 // src/game/AProjectilePocketPoofer.cpp. The virtual functions keep the names of
 // AProjectile's slots.
+class ANTWorldEntity;
 class AProjectilePocketPoofer : public AProjectile {
     TDECLARE_CLASS();
 

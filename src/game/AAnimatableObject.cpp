@@ -13,6 +13,7 @@
 #include "toshi/TModelSceneObject.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TModel.h"
+#include "game/AAnimationEvent.h"
 
 // The model manager (AApplication+0x40).
 extern AModelManager *g_pModelManager;
@@ -63,12 +64,12 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
         m_oAnimations.Update(a_fDeltaTime, oEvents.m_oList);
         UpdateAnimControllers(a_fDeltaTime);
         AAnimationEventList *pEvents = &oEvents.m_oList;
-        AAnimationRequest *pEvent = pEvents->m_aEvents;
+        AAnimationEvent *pEvent = pEvents->m_aEvents;
         TINT iNumEvents = pEvents->Size();
         if (iNumEvents > 0) {
             for (TINT i = 0; i < iNumEvents; i++) {
-                if (pEvent[i].m_iKind == 2)
-                    ((AAnimationBreakpoint *)pEvent[i].m_iBreakpoint)->Execute(this, pEvent[i].m_fTime);
+                if (pEvent[i].m_iKind == AAnimationEvent::BREAKPOINT)
+                    pEvent[i].m_pBreakpoint->Execute(this, pEvent[i].m_fTime);
             }
             m_oEventEmitter.Throw(pEvents);
         }
@@ -186,12 +187,12 @@ void AAnimatableObject::KillAllAnimations()
     TUnk7F0206E8Events oEvents;
     m_oAnimations.KillAllAnimations(oEvents.m_oList);
     AAnimationEventList *pEvents = &oEvents.m_oList;
-    AAnimationRequest *pEvent = pEvents->m_aEvents;
+    AAnimationEvent *pEvent = pEvents->m_aEvents;
     TINT iNumEvents = pEvents->Size();
     if (iNumEvents > 0) {
         for (TINT i = 0; i < iNumEvents; i++) {
-            if (pEvent[i].m_iKind == 2)
-                ((AAnimationBreakpoint *)pEvent[i].m_iBreakpoint)->Execute(this, pEvent[i].m_fTime);
+            if (pEvent[i].m_iKind == AAnimationEvent::BREAKPOINT)
+                pEvent[i].m_pBreakpoint->Execute(this, pEvent[i].m_fTime);
         }
         m_oEventEmitter.Throw(pEvents);
     }

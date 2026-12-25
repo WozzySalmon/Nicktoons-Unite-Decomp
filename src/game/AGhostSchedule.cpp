@@ -15,12 +15,13 @@
 #include "game/AGhostBehaviour.h"
 #include "game/AGhostGuard.h"
 #include "game/AGhostPirateSchedule.h"
-#include "game/APossessionTargetView.h"
 #include "game/AAnimatableObject.h"
 #include "game/AParticleManager.h"
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
+#include "game/AZombieBase.h"
+#include "game/APropInteractable.h"
 
 extern const TPString8 g_strGhostDeath;
 
@@ -164,10 +165,10 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     case 0x47:
         return AEnemySchedule::StartTask(4);
     case 0x48: {
-        APossessionTargetView *pTarget = (APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget;
+        AZombieBase *pTarget = (AZombieBase *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget;
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) {
             if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 0) {
-                if (pTarget->HasUnk2F0())
+                if (pTarget->IsPossessed())
                     return TFALSE;
                 static_cast<AMotorComponent *>(pTarget->m_oComponents.m_pMotor)->SetMovementLocked(1);
             }
@@ -192,7 +193,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     case 0x52:
         GetGhost()->SetGhostState(6);
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 1)
-            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->Unk94(GetGhost());
+            ((APropInteractable *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->SetGhost(GetGhost());
         return TTRUE;
     case 0x53:
         static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->Push(GetGhost()->m_vPushDirection, 0.5f, -15.0f);
@@ -273,7 +274,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         }
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 0 &&
-            ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->HasUnk2F0()) {
+            ((AZombieBase *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->IsPossessed()) {
             OnTaskFailed(a_iUnk);
             return;
         }

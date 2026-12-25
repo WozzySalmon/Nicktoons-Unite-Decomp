@@ -10,7 +10,6 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimatableObjectView.h"
 #include "game/AModelManager.h"
 #include "game/AEntityParams.h"
 #include "game/ATriggerUtil.h"
@@ -141,7 +140,7 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(m_strAnimationOnIgnite, "AnimationOnIgnite");
     a_pProperties->GetString(m_strAnimationOnPutOut, "AnimationOnPutOut");
 
-    TRef<AModelInstance> oRef(((AAnimatableObjectView *)m_pAnimatable)->m_refModel);
+    TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
     m_iFlameBone = oRef->FindBone(TString8("flame", 0));
 }
 

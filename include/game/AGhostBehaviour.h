@@ -10,7 +10,6 @@ class AGhostSchedule;
 class TVector4;
 class AZombieBehaviour;
 class AGhostTuning;
-class APossessionTargetView;
 class AAIEnemyNode;
 
 // The behaviour of the ghosts (0x130 bytes), in
@@ -39,7 +38,7 @@ public:
     virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
     // Slot 67: AGhost's slot 179 passes its own arguments on; this ignores them.
-    virtual void OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
+    virtual void OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a_pPosition); // slot 67
 
     AEnemy *GetGhostEnemy();
     // The ghost that owns this behaviour (m_pUnk0C is its ANTCharEntity part,

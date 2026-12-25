@@ -17,7 +17,6 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AParticleManager.h"
 #include "game/AEntityParams.h"
-#include "game/ASpawnedEnemyView.h"
 #include "game/ARewardPickups.h"
 #include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
@@ -219,7 +218,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     } else if (m_pListener) {
         // The prop holds a ghost (its vtable is at +0x24, as in every AEnemy)
         // and passes the event on to it, then clears its target.
-        reinterpret_cast<AGhost *>(m_pListener)->OnShieldHit((TINT)a_pUnk, a_iUnk, a_pOut);
+        reinterpret_cast<AGhost *>(m_pListener)->OnPossessedHit(a_pUnk, a_iUnk, a_pOut);
         ClaimBy(TNULL);
     }
     m_iWasShaken = 1;

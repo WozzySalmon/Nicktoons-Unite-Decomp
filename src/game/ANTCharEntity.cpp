@@ -5,7 +5,6 @@
 #include "game/ANTCharEntity.h"
 #include "game/AConsoleVar.h"
 #include "game/AGameplayData.h"
-#include "game/AAnimationEventsView.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionFunctor.h"
@@ -50,6 +49,7 @@
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AGroundSearchFunctorBase.h"
+#include "game/AToshiAnimationInterface.h"
 
 // The AI state tests and maps (game/AAttackTables.cpp).
 TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
@@ -153,12 +153,6 @@ static inline void SetModelScale(AModelInstance *a_pModel, TVector4 a_vScale) { 
 // constructor loop, and its dynamic initialiser clears each entry first.
 struct AStateParams {
     TFLOAT x, y, z, w;
-};
-
-// An animation event record: its name is the pooled string at 0x8.
-struct ABreakpointEventView {
-    TUINT8 m_aUnk00[8];
-    TPString8 m_strName;
 };
 
 ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
@@ -474,7 +468,7 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    AMotorComponentView *pMotor = m_oComponents.GetMotor();
+    AMotorComponent *pMotor = m_oComponents.GetMotor();
     if (pMotor->IsOnGround() && pMotor->IsOnTerrain()) {
         if (m_oComponents.GetMoveProbe()->IsStandablePosition(GetCentre(), g_fGroundSkin, 0, 2.0f)) {
             GetPosition(m_vTeleportPosition);
@@ -567,7 +561,7 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_iState != GetState()) {
         ANTWorldEntity::SetState(a_iState, a_fTime);
-        AMotorComponentView *pMotor = m_oComponents.m_pMotor;
+        AMotorComponent *pMotor = m_oComponents.m_pMotor;
         switch (a_iState) {
         case 0:
             pMotor->SetMaxSpeed(m_fSpeed * m_fSpeedBoost + m_fSpeed);
@@ -651,21 +645,21 @@ void ANTCharEntity::TurnTowardsTarget()
 TBOOL ANTCharEntity::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
     return static_cast<ANTCharEntity *>(a_pCaller)->HandleAnimationEvents(static_cast<AAnimationBreakpoint *>(a_pOwner),
-                                                                static_cast<AAnimationEventsView *>(a_pData));
+                                                                static_cast<AAnimationEventList *>(a_pData));
 }
 
-TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, AAnimationEventsView *a_pList)
+TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, AAnimationEventList *a_pList)
 {
-    for (TINT i = 0, iCount = a_pList->GetCount(); i < iCount; i++) {
-        AAnimationEventView *pEntry = &a_pList->m_aEntries[i];
-        switch (pEntry->m_iType) {
-        case 0:
-            OnEntityBreakpoint(a_pBreakpoint, pEntry);
+    for (TINT i = 0, iCount = a_pList->Size(); i < iCount; i++) {
+        AAnimationEvent *pEntry = &a_pList->m_aEvents[i];
+        switch (pEntry->m_iKind) {
+        case AAnimationEvent::STARTED:
+            OnAnimationStart(a_pBreakpoint, pEntry);
             break;
-        case 1:
+        case AAnimationEvent::ENDED:
             OnAnimationEnd(a_pBreakpoint, pEntry);
             break;
-        case 2:
+        case AAnimationEvent::BREAKPOINT:
             OnAnimationBreakpoint(a_pBreakpoint, pEntry->m_pBreakpoint);
             break;
         }
@@ -763,7 +757,7 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     TINT iState = GetState();
     if (iState != 0x14) {
         if (iState == 0x17) {
-            const TPString8 &rName = static_cast<ABreakpointEventView *>(a_pEntry)->m_strName;
+            const TPString8 &rName = static_cast<AAnimationEvent *>(a_pEntry)->m_oName;
             if (rName == g_strJumpEndSTATIC || rName == g_strJumpEndKarateSTATIC) {
                 ReturnToIdle(1);
                 AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
@@ -783,12 +777,12 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             }
         }
     } else {
-        if (g_strJumpUp == static_cast<ABreakpointEventView *>(a_pEntry)->m_strName ||
-            g_strJumpUpSTATIC == static_cast<ABreakpointEventView *>(a_pEntry)->m_strName ||
-            g_strJumpUpKarateSTATIC == static_cast<ABreakpointEventView *>(a_pEntry)->m_strName)
+        if (g_strJumpUp == static_cast<AAnimationEvent *>(a_pEntry)->m_oName ||
+            g_strJumpUpSTATIC == static_cast<AAnimationEvent *>(a_pEntry)->m_oName ||
+            g_strJumpUpKarateSTATIC == static_cast<AAnimationEvent *>(a_pEntry)->m_oName)
             SetState(0x16, -1.0f);
     }
-    TPooledString8 *pName = static_cast<ABreakpointEventView *>(a_pEntry)->m_strName.GetPtr();
+    TPooledString8 *pName = static_cast<AAnimationEvent *>(a_pEntry)->m_oName.GetPtr();
     if (pName == s_strANTCharEntityKnockDown.m_oString.GetPtr()) {
         reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(s_strANTCharEntityRestart.m_oString);
         return;
@@ -964,7 +958,7 @@ void ANTCharEntity::OnStateTimedOut()
 
 void ANTCharEntity::UpdateStateAnimation(TFLOAT)
 {
-    AMotorComponentView *pMotor = m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = m_oComponents.m_pMotor;
     switch (GetState()) {
     case 1:
     case 14: {
@@ -1064,7 +1058,7 @@ TBOOL ANTCharEntity::StartSeqCommand(TINT a_iType, void *a_pCommand)
     }
     case ASSeq::COMMAND_ROTATE: {
         ASSeq::RotateCommand *pTurn = (ASSeq::RotateCommand *)a_pCommand;
-        ((AActorComponent *)m_oComponents.m_pActorComponent)->StartTurn(pTurn->m_fRotY, pTurn->m_fDuration);
+        m_oComponents.m_pActorComponent->StartTurn(pTurn->m_fRotY, pTurn->m_fDuration);
         m_iSeqAction = SEQACTION_TURN;
         break;
     }
@@ -1149,14 +1143,14 @@ TBOOL ANTCharEntity::UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_f
     TINT iValue;
     switch (m_iSeqAction) {
     case SEQACTION_MOVE:
-        iValue = ((AActorComponent *)m_oComponents.m_pActorComponent)->m_iMoving;
+        iValue = m_oComponents.m_pActorComponent->m_iMoving;
         if (iValue == 0) {
             m_iSeqAction = iValue;
             return TTRUE;
         }
         break;
     case SEQACTION_TURN:
-        iValue = ((AActorComponent *)m_oComponents.m_pActorComponent)->m_iTurning;
+        iValue = m_oComponents.m_pActorComponent->m_iTurning;
         if (iValue == 0) {
             m_iSeqAction = iValue;
             return TTRUE;
@@ -1756,7 +1750,7 @@ inline TINT ANTCharEntity::IsPlayer() { return 0; }
 
 inline void ANTCharEntity::OnAnimationBreakpoint(AAnimationBreakpoint *, void *) {}
 
-inline void ANTCharEntity::OnEntityBreakpoint(AAnimationBreakpoint *, void *) {}
+inline void ANTCharEntity::OnAnimationStart(AAnimationBreakpoint *, void *) {}
 
 inline void ANTCharEntity::StopActions(TINT, TINT, TINT) {}
 

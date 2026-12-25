@@ -19,6 +19,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TUtil.h"
 #include "game/APickup2.h"
+#include "game/AGhost.h"
 
 extern TPString8 g_strAnimShake;
 extern TPString8 g_strExplosionBarrel;
@@ -39,7 +40,7 @@ APropBreakable::APropBreakable()
       m_fMaxThrowSpeed(7.0f),
       m_str258(),
       m_iHitPoints(1),
-      m_pHitListener(TNULL),
+      m_pGhost(TNULL),
       m_oVec270(&g_oGlobalAllocator, 4, 4),
       m_pBreakAnimation(TNULL),
       m_iBreakRequested(0),
@@ -180,9 +181,9 @@ void APropBreakable::Break()
 
 void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
-    if (m_pHitListener) {
-        m_pHitListener->OnPropHit(a_pEntity, a_iUnk, 0);
-        SetHitListener(0);
+    if (m_pGhost) {
+        m_pGhost->OnPossessedHit(a_pEntity, a_iUnk, 0);
+        SetGhost(0);
     }
 }
 
@@ -199,11 +200,11 @@ void APropBreakable::DropPickup()
     }
 }
 
-TBOOL APropBreakable::SetHitListener(APropHitListener *a_pTarget)
+TBOOL APropBreakable::SetGhost(AGhost *a_pGhost)
 {
-    if (m_pHitListener != TNULL)
+    if (m_pGhost != TNULL)
         return TFALSE;
-    m_pHitListener = a_pTarget;
+    m_pGhost = a_pGhost;
     return TTRUE;
 }
 

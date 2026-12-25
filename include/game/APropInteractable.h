@@ -16,7 +16,7 @@ class ANamedAnimation;
 class AEntityParams;
 class ACollisionObject;
 class AModelInstance;
-class APropHitListener;
+class AGhost;
 
 enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
 
@@ -102,8 +102,8 @@ public:
     virtual TBOOL IsShakable(); // slot 90, inline
     virtual void SetHurtsOnTouch(TUnk7F16810C a_eUnk); // slot 91, inline
     virtual void SetShielded(TUnk7F16810C a_eUnk); // slot 92, inline
-    virtual APropHitListener *GetHitListener(); // slot 93, inline: m_iHitListener
-    virtual TBOOL SetHitListener(TINT a_iUnk); // slot 94: sets m_iHitListener if it's 0
+    virtual AGhost *GetGhost(); // slot 93, inline: m_iGhost
+    virtual TBOOL SetGhost(AGhost *a_pGhost); // slot 94: sets m_iGhost if it's 0
     virtual void SetFreezeable(TUnk7F16810C a_eUnk); // slot 95, inline
     // Tells the entities in the splash radius (m_fSplashDamageRadius) that it hit them.
     virtual void ApplySplashDamage(); // slot 96
@@ -197,10 +197,10 @@ public:
     TFLOAT m_fMaxRandomAnimTime; // 0x2CC, "MaxRandomAnimTime"
     TFLOAT m_fMinRandomAnimTime; // 0x2D0, "MinRandomAnimTime"
     TFLOAT m_fInitialDelayRandomAnim; // 0x2D4, "InitialDelayRandomAnim"
-    // 0x2D8: a APropHitListener told about slot-33 events (its slot 179). An
+    // 0x2D8: the ghost hiding in the prop (told when the prop is hit). An
     // integer, not a pointer: with a pointer member the constructor's code
     // differs (the flag stores lose their base register).
-    TINT m_iHitListener;
+    TINT m_iGhost;
     T2Array<TPString8, 5> m_aAnimations2DC; // 0x2DC..0x2EF, "RandomAnimations"
     ANamedAnimation *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
     ANamedAnimation *m_pAnimation304; // 0x304

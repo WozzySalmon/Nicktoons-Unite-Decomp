@@ -30,36 +30,7 @@ public:
     };
 };
 
-// Singletons the world state's command handler uses, with only what it
-// calls (AInputDeviceManager is in its own header).
-
 class TPString8;
-class ASoundBankView;
-
-class ASoundManagerView {
-public:
-    // The vtable slots the front end calls. Declared pure so this unit's
-    // users don't emit a second copy of the manager's vtable.
-    virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05() = 0;
-
-    void PlayCue(TINT a_iValue) __asm__("PlayCue__13ASoundManageri");
-    void PauseCategory(TPString8 *a_pName, TINT a_iUnk);
-    void PauseAllCues(TINT a_iUnk);
-    TINT IsPaused();
-    // Used by AApplication.
-    TBOOL Load(const TCHAR *a_szFile) __asm__("Load__13ASoundManagerPCc");
-    void UpdateSampleFrequencies(ASoundBankView *a_pUnk) __asm__("UpdateSampleFrequencies__13ASoundManagerP10ASoundBank");
-
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static ASoundManagerView *GetSingleton() { return ms_pSingleton; }
-    static ASoundManagerView *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
-};
-
 // ANickToonsWorldState is 0x12C bytes; the fields the functions in
 // game/ANickToonsWorldState.cpp use are declared. The virtual overrides are
 // in the same order as the inherited slots (AGameState's, then

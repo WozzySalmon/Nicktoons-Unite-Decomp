@@ -55,7 +55,9 @@ public:
     virtual void EndStun(); // slot 171
     virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
     virtual TINT CanBePossessed(); // slot 176: returns 0 or 1
-    virtual void OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 179
+    // The zombie or prop the ghost hides in was hit: the ghost comes out and is
+    // pushed away from a_pPosition.
+    virtual void OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a_pPosition); // slot 179
     virtual void SetFloating(TINT a_iUnk); // slot 180
     virtual void Unk7F0D9464(TINT a_iUnk); // slot 181: sets m_iUnk434
     virtual void CreateComponents(); // slot 182

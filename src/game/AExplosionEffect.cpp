@@ -342,13 +342,12 @@ void AExplosionEffect::ThrowDebris()
             // The returned vector's temporary is freed after this
             // statement, so oScale gets its stack slot.
             vVelocity = GetRandomThrowVelocity(2, 3.0f, 6.0f, 4);
-            AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(7, vPosition, vVelocity);
+            AProjectileDebris *pProjectile = (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, vPosition, vVelocity);
             if (pProjectile) {
                 TVector4 oScale = vScale;
                 TVector4 oZero = TVector4::VEC_ZERO;
-                AProjectileDebris *pDebris = (AProjectileDebris *)pProjectile;
-                pDebris->SetModel(ppNames[iName], oScale, oZero);
-                SetDebrisThrower(pDebris, TNULL);
+                pProjectile->SetModel(ppNames[iName], oScale, oZero);
+                SetDebrisThrower(pProjectile, TNULL);
                 do {
                     iName++;
                     if (iName > 3)

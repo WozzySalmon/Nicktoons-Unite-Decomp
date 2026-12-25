@@ -5,10 +5,10 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
 #include "toshi/TModelSceneObject.h"
-#include "game/AAnimationEventsView.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AEntityParams.h"
+#include "game/AToshiAnimationInterface.h"
 
 TDEFINE_CLASS(APropSprinkler, AWorldPropAnimated, 0x10000, 16);
 
@@ -87,15 +87,15 @@ void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
 
 TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventsView *>(a_pData));
+    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventList *>(a_pData));
 }
 
-TINT APropSprinkler::HandleAnimationEvents(void *a_pUnk, AAnimationEventsView *a_pData)
+TINT APropSprinkler::HandleAnimationEvents(void *a_pUnk, AAnimationEventList *a_pData)
 {
-    TINT iCount = a_pData->GetCount();
+    TINT iCount = a_pData->Size();
     for (TINT i = 0; i < iCount; i++) {
-        if (a_pData->m_aEntries[i].m_iType == 2)
-            OnFireBreakpoint(a_pUnk, a_pData->m_aEntries[i].m_pBreakpoint);
+        if (a_pData->m_aEvents[i].m_iKind == AAnimationEvent::BREAKPOINT)
+            OnFireBreakpoint(a_pUnk, (AAnimationBreakpointFrame *)a_pData->m_aEvents[i].m_pBreakpoint);
     }
     return 1;
 }

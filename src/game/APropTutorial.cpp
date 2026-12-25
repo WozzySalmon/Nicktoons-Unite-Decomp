@@ -24,6 +24,7 @@
 #include "game/AParticle.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
+#include "game/ASoundManager.h"
 
 // The pooled name of the effect and of the text used for the question mark.
 extern TPString8 g_strDropglowMegahealth;
@@ -192,7 +193,7 @@ void APropTutorial::ShowHint()
         T2Locale::ms_pSingleton->GetString(m_iText),
         AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime, 0);
 
-    ASoundManagerView::ms_pSingleton->PlayCue(5);
+    ASoundManager::ms_pSingleton->PlayCue(5);
     m_fHintTime = AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime;
 }
 

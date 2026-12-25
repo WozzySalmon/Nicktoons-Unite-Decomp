@@ -5,10 +5,6 @@
 
 #include <new>
 #include "toshi/TClass.h"
-
-class TManagedPtr {
-public:
-    static TClass ms_oClass;
-};
+#include "toshi/TManagedPtr.h"
 
 TClass TManagedPtr::ms_oClass("TManagedPtr", TNULL, TNULL, TNULL, TNULL, TNULL, 0x10000, 0, 1);

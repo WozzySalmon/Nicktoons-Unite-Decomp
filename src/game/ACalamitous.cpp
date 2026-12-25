@@ -9,7 +9,7 @@
 #include "game/ACalamitousTurret.h"
 #include "game/ACalamitousCollisionEntity.h"
 #include "game/ANTEntityManager.h"
-#include "game/AMotorComponentView.h"
+#include "game/AEntityComponentList.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
 #include "game/AShield.h"
@@ -31,8 +31,6 @@
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "toshi/TStringManager.h"
-#include "game/ASpawnedEnemyView.h"
-#include "game/AMarkerView.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRandom.h"
 #include "toshi/TMath.h"
@@ -55,6 +53,7 @@
 #include "game/AModelMarker.h"
 #include "game/AVoiceData.h"
 #include "game/AProjectileCrockerPowerDrain.h"
+#include "game/AProjectileCrockerSeekerMissile.h"
 
 TClass ACalamitous::ms_oClass("ACalamitous", &AEnemyBoss::ms_oClass, ACalamitous::CreateTObject, ACalamitous::CreateTObjectInPlace,
                               ACalamitous::InitialiseClass, ACalamitous::DeinitialiseClass, 0x10000, sizeof(ACalamitous), 16);
@@ -753,10 +752,10 @@ void ACalamitous::FireTurretShot()
     if (vToPlayer.MagnitudeSq() > g_pBossData->m_pAttackRanges->m_fCalamitousNear * g_pBossData->m_pAttackRanges->m_fCalamitousNear) {
         m_iStateFinished = 1;
     } else {
-        AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
+        AProjectileCrockerSeekerMissile *pShot = (AProjectileCrockerSeekerMissile *)AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
         if (pShot) {
-            pShot->m_iUnk54 = (TINT)pPlayer;
-            pShot->m_iUnk50 = (TINT) static_cast<ANTCharEntity *>(this);
+            pShot->m_pTarget = pPlayer;
+            pShot->m_pShooter = this;
             ASoundManager::ms_pSingleton->PlayCue3D(0x9E, vPosition.AsVector3(), -1.0f);
         }
     }
@@ -901,10 +900,10 @@ void ACalamitous::FireArcShot()
     vVelocity.Normalise();
     vVelocity.Multiply(3.0f);
     vVelocity.y = m_fTargetDistance * -0.3f;
-    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
+    AProjectileCrockerPowerDrain *pShot = (AProjectileCrockerPowerDrain *)AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
-        pShot->m_pBoss = static_cast<ANTCharEntity *>(this);
-        ((AProjectileCrockerPowerDrain *)pShot)->SetVelocity(vVelocity);
+        pShot->m_pOwner = this;
+        pShot->SetVelocity(vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9E, vPosition.AsVector3(), -1.0f);
     }
 }
@@ -1097,7 +1096,7 @@ void ACalamitous::LobPulseGrenade()
     AProjectilePlanktonPulseGrenade *pGrenade =
         (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(0x1F, vPosition, vVelocity);
     if (pGrenade) {
-        pGrenade->m_pShooter = (APulseGrenadeTargetView *)static_cast<ANTCharEntity *>(this);
+        pGrenade->m_pShooter = this;
         pGrenade->SetUp(m_aiMuzzleBones[m_iCharacter], (TINT)m_apTurret[m_iCharacter]->m_pAnimatable);
         pGrenade->Launch(vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9F, vPosition.AsVector3(), -1.0f);
@@ -1535,12 +1534,12 @@ ACalamitousTurret *ACalamitous::GetTurret(TINT a_iUnk)
 void ACalamitous::SetMarkersFlag(TINT a_iUnk)
 {
     // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
-    AMarkerView *pNode = (AMarkerView *)m_pMarker;
+    ATargetMarker *pNode = m_pMarker;
     if (pNode && pNode->m_iKind == 5)
-        pNode->Unk9(a_iUnk);
-    pNode = (AMarkerView *)m_pMarker2;
+        pNode->SetUnk18(a_iUnk);
+    pNode = m_pMarker2;
     if (pNode && pNode->m_iKind == 5)
-        pNode->Unk9(a_iUnk);
+        pNode->SetUnk18(a_iUnk);
 }
 
 inline TINT ACalamitous::GetEnemyType() { return 0x1A; }

@@ -5,7 +5,7 @@
 #include "game/AWeaponWaterSpray.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "toshi/TEvent.h"
-#include "game/AAnimationEventsView.h"
+#include "game/AToshiAnimationInterface.h"
 
 extern TPString8 g_strSplashShieldImpact __asm__("g_strSprinkler");
 extern TPString8 g_strAnimMove;
@@ -33,7 +33,7 @@ public:
     virtual void OnFrozen(TINT a_iUnk);                         // slot 58
     virtual void SetHalfSize(const TVector4 &a_rcColour);          // slot 66
 
-    TINT HandleAnimationEvents(void *a_pUnk, AAnimationEventsView *a_pData);
+    TINT HandleAnimationEvents(void *a_pUnk, AAnimationEventList *a_pData);
     void OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
     void Start();
     void Stop();

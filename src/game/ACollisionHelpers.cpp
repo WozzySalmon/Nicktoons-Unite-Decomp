@@ -3,8 +3,6 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ACollisionHitPool.h"
-#include "game/ACollisionHitView.h"
-#include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 

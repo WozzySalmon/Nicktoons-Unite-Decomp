@@ -15,8 +15,9 @@
 #include "game/AProjectileGruntBomb.h"
 #include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "game/AWeaponShrinkGunTargets.h"
+#include "game/ANTWorldEntity.h"
 
 // Pooled names filled in by a TPString8Initialiser table.
 extern TPString8 g_strExplosionSparks;
@@ -197,19 +198,19 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
 
-        ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
+        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0, iMask, g_uiProjectileHitMask);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
-                TObject &rObject = *pResult->m_pObject;
+            if (pResult->m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pOwner;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
                     rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x3B, &vSound);
-            } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
-                TObject &rObject = *pResult->m_pObject;
+            } else if (pResult->m_pOwner->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pOwner;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x3B, &vSound);
             }

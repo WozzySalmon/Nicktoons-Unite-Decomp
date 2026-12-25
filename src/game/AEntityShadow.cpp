@@ -16,7 +16,7 @@
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/ACollisionManager2.h"
-#include "game/ACollisionHitView.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 

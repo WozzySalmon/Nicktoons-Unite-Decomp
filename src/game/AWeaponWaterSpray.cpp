@@ -171,7 +171,7 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
 {
     if (m_pEmitter == TNULL)
         return;
-    AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(2,
+    AProjectileWaterSpray *pProjectile = (AProjectileWaterSpray *)AProjectileManager::ms_pSingleton->Fire(2,
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;
@@ -182,11 +182,11 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
         void *pEntity = TNULL;
         if (m_pEntity)
             pEntity = m_pEntity;
-        ((AProjectileWaterSpray *)pProjectile)->SetUp(
+        pProjectile->SetUp(
             pParticle, pEntity, a_iValue, m_iCycle == 0, a_rDirection, 0.2f);
     }
     else {
-        AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
+        AProjectileManager::ms_pSingleton->Finish(pProjectile);
     }
 }
 
