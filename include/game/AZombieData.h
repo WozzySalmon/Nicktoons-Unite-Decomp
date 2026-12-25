@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The zombies' tuning data (the "Main" symbol of
 // data/Enemies/ZombieData.trb, which AZombieBase::InitialiseClass loads; the
 // pointer is AZombieData::ms_pSingleton in .sdata). Its class is unknown, so it is named
@@ -18,5 +20,9 @@ public:
 
     static AZombieData *ms_pSingleton;
 };
+
+// The file they come from and its name (game/AZombieData.cpp).
+extern TTRB *g_pZombieDataTRB;
+extern const TCHAR *g_szZombieDataFile;
 
 #endif

@@ -35,7 +35,19 @@
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
 
-extern TFLOAT g_fSavedFogEnd;
+ACameraController *ACameraController::ms_pSingleton = TNULL;
+TFLOAT g_fUnk80195964 __asm__("lbl_80195964") = 4.0f; // not used by any code left in the game
+TFLOAT g_fUnk80195968 __asm__("lbl_80195968") = 1.5f; // not used by any code left in the game
+TFLOAT g_fDebugCameraSpeed = 20.0f;
+TFLOAT g_fUnk80195970 __asm__("lbl_80195970") = 0.75f; // not used by any code left in the game
+TINT g_iUnk80195974 __asm__("lbl_80195974") = 0; // not used by any code left in the game
+TINT g_iFollowAllPlayers = 0;
+TINT g_iUnk8019597C __asm__("lbl_8019597C") = 0; // not used by any code left in the game
+TFLOAT g_fCameraLookAbove = 4.0f;
+TFLOAT g_fSavedFogEnd = 70.0f;
+TFLOAT g_fViewRadiusScale = 3.0f;
+TFLOAT g_fUnk8019598C __asm__("lbl_8019598C") = 1.0f; // not used by any code left in the game
+TFLOAT g_fFarViewRadiusScale = 1.04f;
 
 extern const TFLOAT g_fEpsilon;
 
@@ -44,13 +56,9 @@ extern const TFLOAT g_fMaxFloat;
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 
 // Float globals of other units.
-extern TFLOAT g_fViewRadiusScale;
 
-extern TFLOAT g_fCameraLookAbove;
 
-extern TFLOAT g_fFarViewRadiusScale;
 
-extern TFLOAT g_fDebugCameraSpeed;
 
 // Set by the static initialiser: two camera values from g_fHalfPi, and
 // the "flythru" name.
@@ -94,7 +102,6 @@ static inline TFLOAT DistanceSq3(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return fDZ * fDZ + (fDX * fDX + fDY * fDY);
 }
 
-extern TINT g_iFollowAllPlayers;
 
 static inline TVector4 GetRespawnPos(APlayerEntity *a_pPlayer) { return a_pPlayer->m_vTeleportPosition; }
 

@@ -29,9 +29,11 @@
 #include "game/ACharacterSearchCallback.h"
 #include "game/AAttackTables.h"
 
-extern const TFLOAT g_fFollowRadiusMin;
+TINT g_iAIAlwaysReady = 0;
+TINT g_iFriendlyFireOff = 1;
+TFLOAT g_fFollowRadiusMin = 0.5f;
+TFLOAT g_fFollowRadiusMax = 1.0f;
 
-extern const TFLOAT g_fFollowRadiusMax;
 
 extern const TINT g_iMaxInt;
 

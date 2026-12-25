@@ -12,6 +12,9 @@
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
 
+void (*g_pfnMaterialCallback)(void *, void *, void *) = TNULL;
+TModel::t_ModelLoaderTRBCallback TModel::ms_cbModelLoaderTRB = TNULL;
+
 // What the model's TRB file has (the names are OpenBarnyard's).
 struct TTMDSkeletonHeader {
     TCHAR m_szTKLName[0x14]; // 0x0

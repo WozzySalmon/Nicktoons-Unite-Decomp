@@ -22,25 +22,25 @@ TDEFINE_CLASS(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
 // floats after the class's name.
 TVector4 s_vSeesawHalfSize(2.175f, 0.65f, 0.48f, 1.0f);
 
-extern const TFLOAT g_fSeesawRiderMass;
+TFLOAT g_fSeesawRiderMass = 50.0f;
 
-extern const TFLOAT g_fSeesawImpactThreshold;
+TFLOAT g_fSeesawImpactThreshold = 100.0f;
 
-extern const TFLOAT g_fSeesawMaxImpactForce;
+TFLOAT g_fSeesawMaxImpactForce = 400.0f;
 
-extern const TFLOAT g_fSeesawFollowSpeedScale;
+TFLOAT g_fSeesawFollowSpeedScale = 2.4f;
 
-extern const TFLOAT g_fSeesawFollowStep;
+TFLOAT g_fSeesawFollowStep = 4.0f;
 
-extern const TFLOAT g_fSeesawMaxFollowSpeed;
+TFLOAT g_fSeesawMaxFollowSpeed = 5.0f;
 
-extern const TFLOAT g_fSeesawMinRiderSpeedY;
+TFLOAT g_fSeesawMinRiderSpeedY = -12.0f;
 
 TFLOAT g_fSeesawFactorAtRest = 0.99f;
 
 TFLOAT g_fSeesawFactorMoving = 0.8f;
 
-extern const TFLOAT g_fSeesawMaxReaction;
+TFLOAT g_fSeesawMaxReaction = 5.0f;
 
 extern const TFLOAT g_fEpsilon;
 

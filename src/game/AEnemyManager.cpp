@@ -47,45 +47,14 @@
 #include "game/ADoomsdayTrooperData.h"
 #include "game/AMiniFleabotData.h"
 #include "game/APopperData.h"
+#include "game/AGhostData.h"
+#include "game/AGhostPirateData.h"
+#include "game/ASyndicateGruntData.h"
+
+template <> AEnemyManager *TSingleton<AEnemyManager>::ms_pSingleton = TNULL;
 
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
-extern TTRB *g_pGruntDataTRB;
-
-extern const TCHAR *g_szGruntDataFile;
-
-extern TTRB *g_pGhostPirateDataTRB;
-
-extern const TCHAR *g_szGhostPirateDataFile;
-
-extern TTRB *g_pGhostDataTRB;
-
-extern const TCHAR *g_szGhostDataFile;
-
-extern TTRB *g_pPhaseSoldierDataTRB;
-
-extern const TCHAR *g_szPhaseSoldierDataFile;
-
-extern TTRB *g_pGoddardISDDataTRB;
-
-extern const TCHAR *g_szGoddardISDDataFile;
-
-extern TTRB *g_pGhostRatDataTRB;
-
-extern const TCHAR *g_szGhostRatDataFile;
-
-extern TTRB *g_pDoomsdayTrooperDataTRB;
-
-extern const TCHAR *g_szDoomsdayTrooperDataFile;
-
-extern TTRB *g_pMiniFleabotDataTRB;
-
-extern const TCHAR *g_szMiniFleabotDataFile;
-
-extern TTRB *g_pPopperDataTRB;
-
-extern const TCHAR *g_szPopperDataFile;
-
 // The TRB file helpers (game/ATRBLoad.cpp).
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 

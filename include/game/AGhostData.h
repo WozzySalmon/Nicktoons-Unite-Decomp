@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object whose pointer is at AGhostData::ms_pSingleton (a pooled table of movement
 // offsets, to judge by the neighbouring unit AGhostBehaviour::GetPreferredRange). Only the fields
 // read here are declared.
@@ -39,5 +41,9 @@ public:
 
     static AGhostData *ms_pSingleton;
 };
+
+// The file they come from and its name (game/AGhostData.cpp).
+extern TTRB *g_pGhostDataTRB;
+extern const TCHAR *g_szGhostDataFile;
 
 #endif

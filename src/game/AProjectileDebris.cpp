@@ -9,7 +9,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
-extern const TFLOAT g_fDebrisGravity;
+TFLOAT g_fDebrisGravity = 9.8f;
 extern const TFLOAT g_fDebrisLifeTime;
 
 // Stand-in: the 0.0f the original has between "bad_alloc" and the

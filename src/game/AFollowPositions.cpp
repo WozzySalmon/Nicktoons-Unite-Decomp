@@ -11,7 +11,7 @@
 #include "toshi/TMemory.h"
 
 extern const TFLOAT g_fPi;
-extern const TFLOAT g_fFollowDistance;
+TFLOAT g_fFollowDistance = 1.5f;
 
 // The fan's angle (a static of this unit).
 static TFLOAT s_fFanAngle = g_fPi * 0.8f;

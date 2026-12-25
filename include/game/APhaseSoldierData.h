@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object behind the pointer at g_pPhaseSoldierData, as far as the phase-soldier
 // behaviour reads it: the three objects at 0, 4 and 8. The first holds an
 // int and two floats, the third two floats at 0 and 0x10 and two ints at
@@ -30,5 +32,9 @@ struct APhaseSoldierData {
 };
 
 extern APhaseSoldierData *g_pPhaseSoldierData;
+
+// The file they come from and its name (game/APhaseSoldierData.cpp).
+extern TTRB *g_pPhaseSoldierDataTRB;
+extern const TCHAR *g_szPhaseSoldierDataFile;
 
 #endif

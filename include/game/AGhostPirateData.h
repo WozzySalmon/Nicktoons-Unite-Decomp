@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object whose pointer is at AGhostPirateData::ms_pSingleton. Only the three floats read by
 // AGhostPirateBehaviour::GetPreferredRange are declared.
 class AGhostPirateData {
@@ -21,5 +23,9 @@ public:
 
     static AGhostPirateData *ms_pSingleton;
 };
+
+// The file they come from and its name (game/AGhostPirateData.cpp).
+extern TTRB *g_pGhostPirateDataTRB;
+extern const TCHAR *g_szGhostPirateDataFile;
 
 #endif

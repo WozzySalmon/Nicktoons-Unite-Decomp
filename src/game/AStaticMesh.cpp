@@ -61,6 +61,8 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
+AStaticMeshManager *AStaticMeshManager::ms_pSingleton = TNULL;
+
 // Finds the slot with a key (or TNULL).
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)

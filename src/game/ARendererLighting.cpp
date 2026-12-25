@@ -64,14 +64,12 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-extern ALightingData *g_pLightingData;
-
-extern TUINT8 g_aDefaultLightingData[];
-
 // Interpolates two matrices row by row.
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);
 
 TTRB *g_pLightingTRB = TNULL;
+extern TUINT8 g_aDefaultLightingData[];
+ALightingData *g_pLightingData = (ALightingData *)g_aDefaultLightingData;
 
 // Loads the level's lighting file (its "Main" symbol is the lighting
 // object) and applies it; if the load fails the file is dropped again.

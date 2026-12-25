@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object the sdata pointer at 0x80195B4C points at: the schedule reads
 // the pointer at +4, Goddard's behaviour the one at +8, and its slot 29
 // the one at +0. The float block behind each pointer is 0x34 bytes.
@@ -24,5 +26,9 @@ struct AGoddardISDTables {
 };
 
 extern AGoddardISDTables *g_pGoddardISDData;
+
+// The file they come from and its name (game/AGoddardISDData.cpp).
+extern TTRB *g_pGoddardISDDataTRB;
+extern const TCHAR *g_szGoddardISDDataFile;
 
 #endif

@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object whose pointer is at APopperData::ms_pSingleton (a table of attack ranges, to
 // judge by APopperBehaviour's slot 14 and AProjectilePopperMine). Only the
 // fields read here are declared.
@@ -30,5 +32,9 @@ public:
 
     static APopperData *ms_pSingleton;
 };
+
+// The file they come from and its name (game/APopperData.cpp).
+extern TTRB *g_pPopperDataTRB;
+extern const TCHAR *g_szPopperDataFile;
 
 #endif

@@ -100,13 +100,11 @@ public:
     AT2TextureNode *m_pRef;    // 0x74
 };
 
-extern TINT g_iMaxParticleDetail;
-
-extern TFLOAT g_fFullDetailShare;
-
-extern TINT g_iMaxParticlesPerEmitter;
-
-extern TINT g_iMaxFreeParticleMeshes;
+AParticleManager *AParticleManager::ms_pSingleton = TNULL;
+TINT g_iMaxParticleDetail = -1;
+TFLOAT g_fFullDetailShare = 0.7f;
+TINT g_iMaxParticlesPerEmitter = 2000;
+TINT g_iMaxFreeParticleMeshes = 20;
 
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *);
 
@@ -127,30 +125,32 @@ struct TParticleQuadElement {
 
 // The blocks the pools of the paged particle arrays start with: a count
 // and one allocation per element type.
-extern TINT s_iFloatBlocks;
-
-extern TParticleBlock<TFLOAT> *s_pFloatBlocks;
-
-extern TINT s_iVec4Blocks;
-
-extern TParticleBlock<TVector4> *s_pVec4Blocks;
-
-extern TINT s_iByteBlocks;
-
-extern TParticleBlock<TUINT8> *s_pByteBlocks;
-
-extern TINT s_iColourBlocks;
-
-extern TParticleBlock<TUINT32> *s_pColourBlocks;
-
-extern TINT s_iPage16Blocks;
-
-extern TParticleBlock<TParticleQuadElement> *s_pPage16Blocks;
+TINT s_iFloatBlocks = 0;
+TParticleBlock<TFLOAT> *s_pFloatBlocks = TNULL;
+TINT TFloatPageSize::sm_iShift = 0;
+TINT TFloatPageSize::sm_iMask = 0;
+TINT s_iVec4Blocks = 0;
+TParticleBlock<TVector4> *s_pVec4Blocks = TNULL;
+TINT TVec4PageSize::sm_iShift = 0;
+TINT TVec4PageSize::sm_iMask = 0;
+TINT s_iByteBlocks = 0;
+TParticleBlock<TUINT8> *s_pByteBlocks = TNULL;
+TINT TBytePageSize::sm_iShift = 0;
+TINT TBytePageSize::sm_iMask = 0;
+TINT s_iColourBlocks = 0;
+TParticleBlock<TUINT32> *s_pColourBlocks = TNULL;
+TINT TColourPageSize::sm_iShift = 0;
+TINT TColourPageSize::sm_iMask = 0;
+TINT s_iPage16Blocks = 0;
+TParticleBlock<TParticleQuadElement> *s_pPage16Blocks = TNULL;
 
 struct TQuadPageSize {
     static TINT sm_iShift;
     static TINT sm_iMask;
 };
+
+TINT TQuadPageSize::sm_iShift = 0;
+TINT TQuadPageSize::sm_iMask = 0;
 
 // The exponent of a_fValue: log2 of a power of two.
 static inline TINT GetFloatExponent(TFLOAT a_fValue)

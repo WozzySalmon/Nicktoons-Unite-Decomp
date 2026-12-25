@@ -122,10 +122,6 @@ void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 // The TRB file whose "Main" symbol AVoiceData::ms_pSingleton points to,
 // and its name ("data/Sound/Sound..."; an `@sda21` load, so a single
 // pointer: the words after it are other objects).
-extern TTRB *g_pVoiceDataTRB;
-
-extern const TCHAR *g_szVoiceDataFile;
-
 // This unit's .sdata: the singleton, the "local" file system and its name,
 // the counter that IsCuePaused steps, and the sound folder (read by
 // game/ASoundBank.cpp).

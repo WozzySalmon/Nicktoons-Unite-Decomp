@@ -16,6 +16,8 @@
 #include "game/APropCalamitousBarrier.h"
 #include "game/ACameraCollisionEdge.h"
 
+ABombManager *ABombManagerBase::ms_pSingleton = TNULL;
+
 ABombManager::ABombManager()
 {
     m_oArray8.m_iCount = 0;

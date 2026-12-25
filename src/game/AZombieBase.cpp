@@ -47,8 +47,6 @@ static TPString8Static s_strSummonStart = "summon_start";
 static TPString8Static s_strZombieMaleName = "zombie_male";
 
 // The zombies' tuning file (game/ATRBLoad.cpp's helpers load it).
-extern TTRB *g_pZombieDataTRB;
-extern const TCHAR *g_szZombieDataFile;
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 

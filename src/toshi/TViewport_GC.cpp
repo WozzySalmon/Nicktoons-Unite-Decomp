@@ -12,7 +12,7 @@
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (toshi/TRenderGCInterface.cpp).
-extern TINT g_iClearScreen;
+TINT g_iClearScreen = 1;
 // The depth of the clear quad.
 TFLOAT g_fClearDepth = 16777214.0f;
 

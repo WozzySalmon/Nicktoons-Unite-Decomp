@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object the sdata pointer at 0x80195B58 points at. MiniFleabot's
 // schedule reads the timing floats in the object it points to (the
 // "data/Enemies/MiniFleabotData.trb" table).
@@ -27,5 +29,9 @@ struct AMiniFleabotData {
 };
 
 extern AMiniFleabotData *g_pMiniFleabotData;
+
+// The file they come from and its name (game/AMiniFleabotData.cpp).
+extern TTRB *g_pMiniFleabotDataTRB;
+extern const TCHAR *g_szMiniFleabotDataFile;
 
 #endif

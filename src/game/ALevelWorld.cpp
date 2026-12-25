@@ -115,7 +115,9 @@ extern void *g_piPlayerAIParams;
 
 extern const TCHAR *g_szPlayerAIParamsFile;
 
-extern TINT g_iUseCutsceneModels;
+ALevelWorld *ALevelWorld::ms_pSingleton = TNULL;
+TINT g_iUnk8019591C __asm__("lbl_8019591C") = 0; // not used by any code left in the game
+TINT g_iUseCutsceneModels = 0;
 
 // Clears the global TRB and its symbol (UnloadTRB, game/ATRBLoad.cpp).
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);

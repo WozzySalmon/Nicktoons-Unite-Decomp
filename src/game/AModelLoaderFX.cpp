@@ -35,11 +35,12 @@
 #include "toshi/TTextureResourceHAL.h"
 #include "game/AFXMeshData.h"
 
-extern ASkinMaterial *g_pSkinMaterial;
+TTextureResourceHAL *g_pFXTexture1 = TNULL;
+TTextureResourceHAL *g_pFXTexture2 = TNULL;
+TINT g_iUnk801958B0 __asm__("lbl_801958B0") = 0; // not used by any code left in the game
+ASkinMaterial *g_pSkinMaterial = TNULL;
 
-extern TTextureResourceHAL *g_pFXTexture1;
 
-extern TTextureResourceHAL *g_pFXTexture2;
 
 void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo)
 {

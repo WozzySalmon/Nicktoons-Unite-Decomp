@@ -645,6 +645,10 @@ game/AMusicManager.cpp:
 	.rodata     start:0x80049860 end:0x80049A30
 	.sdata      start:0x80195710 end:0x80195714 align:4
 
+game/AVoiceData.cpp:
+	.rodata     start:0x80049A30 end:0x80049A58 align:4
+	.sdata      start:0x80195714 end:0x80195720 align:4
+
 game/ASoundManager.cpp:
 	.vmtext     start:0x7F03AE0C end:0x7F042AD0
 	.ctors      start:0x7F3149DC end:0x7F3149E0
@@ -853,7 +857,7 @@ game/ARenderer.cpp:
 game/ARendererLighting.cpp:
 	.vmtext     start:0x7F0574E4 end:0x7F057970
 	.rodata     start:0x8004EE48 end:0x8004EEF0
-	.sdata      start:0x80195860 end:0x80195864 align:4
+	.sdata      start:0x80195860 end:0x80195868 align:4
 
 game/ASkyDome.cpp:
 	.vmtext     start:0x7F057970 end:0x7F059C10
@@ -862,6 +866,7 @@ game/ASkyDome.cpp:
 game/AStaticMesh.cpp:
 	.vmtext     start:0x7F059C10 end:0x7F05A498
 	.rodata     start:0x8004F160 end:0x8004F1B8
+	.sdata      start:0x80195870 end:0x80195874 align:4
 
 game/ATextureLibraryManager.cpp:
 	.vmtext     start:0x7F05A498 end:0x7F05ABDC
@@ -900,6 +905,7 @@ game/AModelLoaderTRB.cpp:
 game/AModelLoaderFX.cpp:
 	.vmtext     start:0x7F060754 end:0x7F06095C
 	.rodata     start:0x8004F65C end:0x8004F6E0
+	.sdata      start:0x801958A8 end:0x801958B8 align:4
 
 game/AModelLoaderSkin.cpp:
 	.vmtext     start:0x7F06095C end:0x7F060AB4
@@ -977,6 +983,7 @@ game/ALevelWorld.cpp:
 	.dtors      start:0x7F31532C end:0x7F315330
 	.rodata     start:0x8004FFB8 end:0x800505F0
 	.bss        start:0x80126888 end:0x80126978
+	.sdata      start:0x80195918 end:0x80195924 align:4
 
 game/ALevelTable.cpp:
 	.vmtext     start:0x7F06D3C0 end:0x7F06D6E0
@@ -1012,12 +1019,13 @@ game/ACameraController.cpp:
 	.dtors      start:0x7F31533C end:0x7F315340
 	.rodata     start:0x80052BA8 end:0x80053058
 	.bss        start:0x80126A50 end:0x80126A8C
+	.sdata      start:0x80195960 end:0x80195994 align:4
 	.sbss       start:0x80197358 end:0x80197388
 
 game/AEntityData.cpp:
 	.vmtext     start:0x7F07496C end:0x7F074A30
 	.rodata     start:0x80053058 end:0x80053080
-	.sdata      start:0x80195998 end:0x8019599C align:4
+	.sdata      start:0x80195998 end:0x801959A0 align:4
 
 game/ACharStates.cpp:
 	.vmtext     start:0x7F074A30 end:0x7F074A90
@@ -1215,6 +1223,7 @@ game/AFollowPositions.cpp:
 	.vmtext     start:0x7F0A8010 end:0x7F0A87F4
 	.ctors      start:0x7F314AA4 end:0x7F314AA8
 	.rodata     start:0x800592E0 end:0x80059370
+	.sdata      start:0x80195A40 end:0x80195A44 align:4
 	.sbss       start:0x8019739C end:0x801973A0
 
 game/ASandy.cpp:
@@ -1412,6 +1421,7 @@ game/AEnemyBoss.cpp:
 game/AEnemyManager.cpp:
 	.vmtext     start:0x7F0C3DA8 end:0x7F0C4D80
 	.rodata     start:0x8005D8B0 end:0x8005D948
+	.sdata      start:0x80195AE0 end:0x80195AE4 align:4
 
 game/AHitAnimations.cpp:
 	.vmtext     start:0x7F0C4D80 end:0x7F0C5534
@@ -1513,6 +1523,10 @@ game/ADoomsdayTrooperBehaviour.cpp:
 	.dtors      start:0x7F315420 end:0x7F315424
 	.rodata     start:0x80061B60 end:0x80061E30
 	.bss        start:0x801283F8 end:0x80128438
+
+game/ADoomsdayTrooperData.cpp:
+	.rodata     start:0x80061E30 end:0x80061E68 align:4
+	.sdata      start:0x80195AF8 end:0x80195B04 align:4
 
 game/ADoomsdayTrooperSchedule.cpp:
 	.vmtext     start:0x7F0D2468 end:0x7F0D3174
@@ -1934,6 +1948,46 @@ game/ACalamitousTurret.cpp:
 	.rodata     start:0x80072640 end:0x80072978
 	.bss        start:0x80129EE8 end:0x80129F18
 
+game/ABossData.cpp:
+	.rodata     start:0x80072978 end:0x800729A4 align:4
+	.sdata      start:0x80195B18 end:0x80195B24 align:4
+
+game/AGhostData.cpp:
+	.rodata     start:0x800729A4 end:0x800729CC align:4
+	.sdata      start:0x80195B24 end:0x80195B30 align:4
+
+game/AGhostPirateData.cpp:
+	.rodata     start:0x800729CC end:0x800729FC align:4
+	.sdata      start:0x80195B30 end:0x80195B3C align:4
+
+game/AGhostRatData.cpp:
+	.rodata     start:0x800729FC end:0x80072A28 align:4
+	.sdata      start:0x80195B3C end:0x80195B48 align:4
+
+game/AGoddardISDData.cpp:
+	.rodata     start:0x80072A28 end:0x80072A54 align:4
+	.sdata      start:0x80195B48 end:0x80195B54 align:4
+
+game/AMiniFleabotData.cpp:
+	.rodata     start:0x80072A54 end:0x80072A84 align:4
+	.sdata      start:0x80195B54 end:0x80195B60 align:4
+
+game/APhaseSoldierData.cpp:
+	.rodata     start:0x80072A84 end:0x80072AB4 align:4
+	.sdata      start:0x80195B60 end:0x80195B6C align:4
+
+game/APopperData.cpp:
+	.rodata     start:0x80072AB4 end:0x80072ADC align:4
+	.sdata      start:0x80195B6C end:0x80195B78 align:4
+
+game/ASyndicateGruntData.cpp:
+	.rodata     start:0x80072ADC end:0x80072B04 align:4
+	.sdata      start:0x80195B78 end:0x80195B84 align:4
+
+game/AZombieData.cpp:
+	.rodata     start:0x80072B04 end:0x80072B30 align:4
+	.sdata      start:0x80195B84 end:0x80195B90 align:4
+
 game/AAbilityPod.cpp:
 	.vmtext     start:0x7F11C6BC end:0x7F1216B8
 	.ctors      start:0x7F314C2C end:0x7F314C30
@@ -1986,6 +2040,7 @@ game/APropBomb.cpp:
 game/ABombManager.cpp:
 	.vmtext     start:0x7F1277E8 end:0x7F127BD8
 	.rodata     start:0x80074A40 end:0x80074AA8
+	.sdata      start:0x80195B90 end:0x80195B94 align:4
 
 game/APropCalamitousBarrier.cpp:
 	.vmtext     start:0x7F127BD8 end:0x7F128C9C
@@ -2584,7 +2639,7 @@ game/APropSeesaw.cpp:
 	.dtors      start:0x7F315664 end:0x7F315668
 	.rodata     start:0x80085FC0 end:0x800863A0
 	.bss        start:0x8012B130 end:0x8012B170
-	.sdata      start:0x80195C0C end:0x80195C14 align:4
+	.sdata      start:0x80195BF0 end:0x80195C18 align:4
 
 game/APropTramp.cpp:
 	.vmtext     start:0x7F15C208 end:0x7F15D3E0
@@ -2620,6 +2675,7 @@ game/ADeathZone.cpp:
 	.dtors      start:0x7F315678 end:0x7F31567C
 	.rodata     start:0x80086FA8 end:0x800872E8
 	.bss        start:0x8012B230 end:0x8012B270
+	.sdata      start:0x80195C18 end:0x80195C1C align:4
 	.sbss       start:0x80197404 end:0x8019740C
 
 game/AHardDeathZone.cpp:
@@ -2795,6 +2851,7 @@ game/AProjectileDebris.cpp:
 	.dtors      start:0x7F3156D4 end:0x7F3156D8
 	.rodata     start:0x8008B0D0 end:0x8008B1E8
 	.bss        start:0x8012B7B0 end:0x8012B7E0
+	.sdata      start:0x80195C28 end:0x80195C2C align:4
 
 game/AProjectileDoodleBob.cpp:
 	.vmtext     start:0x7F17BA28 end:0x7F17DB40
@@ -3410,6 +3467,7 @@ game/AAIBehaviour.cpp:
 	.dtors      start:0x7F31580C end:0x7F315810
 	.rodata     start:0x80097678 end:0x800979B0
 	.bss        start:0x8012CB70 end:0x8012CBA0
+	.sdata      start:0x80195CC0 end:0x80195CD0 align:4
 
 game/AAIMoveProbe.cpp:
 	.vmtext     start:0x7F1B9EFC end:0x7F1BC44C
@@ -4338,6 +4396,7 @@ game/AParticleManager.cpp:
 	.ctors      start:0x7F315020 end:0x7F315024
 	.dtors      start:0x7F3158CC end:0x7F3158D0
 	.rodata     start:0x800A5460 end:0x800A5558
+	.sdata      start:0x80195DF0 end:0x80195E54 align:4
 
 game/AGenericParticles.cpp:
 	.vmtext     start:0x7F21FFD0 end:0x7F2204E4
@@ -5306,6 +5365,7 @@ toshi/TIndexPoolResourceInterface.cpp:
 toshi/TModel.cpp:
 	.vmtext     start:0x7F2A4DB4 end:0x7F2A5C84
 	.rodata     start:0x800AEFD0 end:0x800AF098
+	.sdata      start:0x801960D4 end:0x801960DC align:4
 
 toshi/TRenderContext.cpp:
 	.vmtext     start:0x7F2A5C84 end:0x7F2A64BC
@@ -5564,7 +5624,7 @@ toshi/TVertexPoolResource.cpp:
 toshi/TViewport_GC.cpp:
 	.vmtext     start:0x7F2B6120 end:0x7F2B66C0
 	.rodata     start:0x800B1908 end:0x800B1978
-	.sdata      start:0x8019613C end:0x80196140 align:4
+	.sdata      start:0x80196138 end:0x80196140 align:4
 
 game/LexerT.cpp:
 	.vmtext     start:0x7F2B66C0 end:0x7F2B9E7C

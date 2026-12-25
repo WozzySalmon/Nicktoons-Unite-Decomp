@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The voice settings of the characters (AVoiceData::ms_pSingleton). Only the fields
 // APatrick and ADanny read are declared. Danny reads m_pPlayers, Patrick
 // m_pPatrick: the inner type is assumed to be the same.
@@ -38,5 +40,9 @@ public:
 
     static AVoiceData *ms_pSingleton;
 };
+
+// The file they come from and its name (game/AVoiceData.cpp).
+extern TTRB *g_pVoiceDataTRB;
+extern const TCHAR *g_szVoiceDataFile;
 
 #endif

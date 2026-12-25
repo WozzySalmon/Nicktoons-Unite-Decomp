@@ -32,7 +32,7 @@ TVector4 s_vShrinkRate(-1.0f, -1.0f, -1.0f, 0.0f);
 
 TDeathZoneList s_aADeathZoneFreeList80197404;
 
-extern TINT g_iDeathZonesOff;
+TINT g_iDeathZonesOff = 0;
 
 ADeathZone::ADeathZone()
     : m_iState1C8(3)

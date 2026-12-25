@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The bosses' tuning, behind the pointer at 0x80195B1C. The original's names
 // are unknown: classes and members are named after what the code does with
 // them, and only what the code reads is here.
@@ -169,5 +171,9 @@ struct ABossData {
     ABossTuning *m_pTuning; // 0x0C
     ABossEffectTuning *m_pEffects; // 0x10: the aiming values read by the pulse grenade
 };
+
+// The file they come from and its name (game/ABossData.cpp).
+extern TTRB *g_pBossDataTRB;
+extern const TCHAR *g_szEnemyBossDataFile;
 
 #endif

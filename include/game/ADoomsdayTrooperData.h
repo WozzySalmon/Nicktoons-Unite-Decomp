@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // The object g_pDoomsdayTrooperData points to. Only the
 // members the Doomsday trooper's code reads are described here.
 struct ADoomsdayTrooperWaitTimes {
@@ -32,5 +34,9 @@ struct ADoomsdayTrooperData {
 };
 
 extern ADoomsdayTrooperData *g_pDoomsdayTrooperData;
+
+// The file they come from and its name (game/ADoomsdayTrooperData.cpp).
+extern TTRB *g_pDoomsdayTrooperDataTRB;
+extern const TCHAR *g_szDoomsdayTrooperDataFile;
 
 #endif

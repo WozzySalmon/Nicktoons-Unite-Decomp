@@ -8,6 +8,7 @@
 #include "game/AGameplayDataFile.h"
 
 TTRB *AGameplayDataFile::ms_pTRB = TNULL;
+AGameplayData *AGameplayData::ms_pSingleton = TNULL;
 
 void LoadEntityData();
 void LoadEntityData()

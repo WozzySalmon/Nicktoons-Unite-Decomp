@@ -92,13 +92,9 @@ void LoadFonts();
 void FreeFonts();
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
-extern TTRB *g_pBossDataTRB;
-
 // game/AEntityAnimUnitTest.cpp's two free functions.
 void LoadEntityData();
 void UnloadEntityData();
-extern const TCHAR *g_szEnemyBossDataFile;
-
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
 // OnRemoval also calls AGameLoader::StartFrontEnd. Its vtable (0x80042AF0) and
 // destructor (AStartupSaveLoad::~AStartupSaveLoad) and OnRemoval (AStartupSaveLoad::OnRemoval) are

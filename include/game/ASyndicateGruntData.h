@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TTRB;
+
 // What the grunt units show of the object pointed to by g_pGruntData:
 // the melee grunts read +4, the bombers +8.
 struct ASyndicateGruntHealth {
@@ -51,5 +53,9 @@ struct ASyndicateGruntData {
 };
 
 extern ASyndicateGruntData *g_pGruntData;
+
+// The file they come from and its name (game/ASyndicateGruntData.cpp).
+extern TTRB *g_pGruntDataTRB;
+extern const TCHAR *g_szGruntDataFile;
 
 #endif
