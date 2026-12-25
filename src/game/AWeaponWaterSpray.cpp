@@ -14,6 +14,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AWeaponWaterSpray.h"
 #include "game/AProjectileWaterSpray.h"
+#include "toshi/TMath.h"
 
 // The linker removed a function that used this string, but left the string.
 // What the function did is unknown.
@@ -125,7 +126,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
     m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
     TQuaternion qEnd;
     qEnd.MatToQuat(oMatrix);
-    TINT iCount = TMath_FloorToInt(m_fTime * 59.999996f);
+    TINT iCount = TMath::FloorToInt(m_fTime * 59.999996f);
     for (TINT i = 1; i <= iCount; i++) {
         TFLOAT fElapsed = (TFLOAT)i * 0.016666668f;
         TFLOAT fRatio = fElapsed / m_fTime;

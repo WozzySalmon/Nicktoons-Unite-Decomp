@@ -12,6 +12,7 @@
 #include "game/ACameraController.h"
 #include "game/TMathAABBVsAABB.h"
 #include "toshi/TPString8.h"
+#include "toshi/TMath.h"
 
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
@@ -62,7 +63,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     vPoint.y -= rChar.GetHalfSize()->y;
 
     TVector4 vNormal = GetCentre();
-    if (TMath_AABBVsAABB(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
+    if (TMath::AABBVsAABB(vNormal, *GetHalfSize(), vPoint, *rChar.GetHalfSize(), TNULL) != 0) {
         AddPlayers();
         if (m_iTriggerOnce == 1)
             m_iArmed = 0;

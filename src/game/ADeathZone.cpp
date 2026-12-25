@@ -23,6 +23,7 @@
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TMathAABBVsAABB.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TMath.h"
 
 TDEFINE_CLASS(ADeathZone, ANTWorldEntity, 0x10000, 16);
 
@@ -127,7 +128,7 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
         TVector4 oThisPos = GetCentre();
         TVector4 *pThisPos = GetHalfSize();
         TVector4 *pOtherPos = pChar->GetHalfSize();
-        if (TMath_AABBVsAABB(&oThisPos, pThisPos, &oVector, pOtherPos, 0) == 0)
+        if (TMath::AABBVsAABB(oThisPos, *pThisPos, oVector, *pOtherPos, TNULL) == 0)
             return;
 
         TDeathZoneNodeRef oIt = m_oList.Begin();

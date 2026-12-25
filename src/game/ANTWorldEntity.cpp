@@ -103,7 +103,7 @@ TINT ANTWorldEntity::TurnToDirection(const TVector4 &a_rcDirection, TFLOAT a_fDe
                                  TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
 {
     TVector4 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
-    TFLOAT fAngle = TMath_AngleBetweenXZ(vForward, a_rcDirection);
+    TFLOAT fAngle = TMath::AngleBetweenXZ(vForward, a_rcDirection);
     if (GetState() == 0x10 && fAngle < -a_f1)
         fAngle = g_fPi - fAngle;
     if (TMath::Abs(fAngle) > 0.08f && a_rfOut < a_f2)

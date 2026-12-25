@@ -3158,7 +3158,7 @@ void APlayerEntity::UpdateWalkTo(TFLOAT a_fDeltaTime)
             SetState(2, -1.0f);
             TFLOAT fAngle = 0.0f;
             if (m_vTurnDirection.w != -1.0f) {
-                fAngle = TMath_AngleBetweenXZ(GetFacing(), m_vTurnDirection);
+                fAngle = TMath::AngleBetweenXZ(GetFacing(), m_vTurnDirection);
             }
             if (fAngle > 0.1f || fAngle < -0.1f) {
                 m_oComponents.m_pMotor->SetFacing(m_vTurnDirection);

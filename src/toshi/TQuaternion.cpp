@@ -3,6 +3,7 @@
 
 #include <new>
 #include "toshi/TQuaternion.h"
+#include "toshi/TMath.h"
 
 // The original linker left out the functions nothing calls (TSTRIPPED in
 // include/toshi/Defines.h), but their float constants are still in the
@@ -14,7 +15,6 @@
 // acosf, sinf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
 extern "C" TFLOAT sinf(TFLOAT a_fValue);
-void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // Three globals built in the file's static initialiser. The first is
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the
@@ -84,7 +84,7 @@ void TQuaternion::RotateAroundAxis(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    SinCos(a_fAngle * 0.5f, fSin, fCos);
+    TMath::SinCos(a_fAngle * 0.5f, fSin, fCos);
     TQuaternion qRotation;
     qRotation.x = a_rcAxis.x * fSin;
     qRotation.y = a_rcAxis.y * fSin;
@@ -97,7 +97,7 @@ void TQuaternion::RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    SinCos(a_fAngle * 0.5f, fSin, fCos);
+    TMath::SinCos(a_fAngle * 0.5f, fSin, fCos);
     TQuaternion qRotation;
     qRotation.x = a_rcAxis.x * fSin;
     qRotation.y = a_rcAxis.y * fSin;
@@ -110,7 +110,7 @@ void TQuaternion::SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    SinCos(a_fAngle * 0.5f, fSin, fCos);
+    TMath::SinCos(a_fAngle * 0.5f, fSin, fCos);
     x = a_rcAxis.x * fSin;
     y = a_rcAxis.y * fSin;
     z = a_rcAxis.z * fSin;

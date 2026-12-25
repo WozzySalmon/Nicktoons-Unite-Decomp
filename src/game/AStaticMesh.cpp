@@ -64,7 +64,6 @@
 extern AModelManager *g_pModelManager;
 
 
-void DestroyInstance(AModelManager *a_pManager, TINT a_iKey) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
 // Finds the slot with a key (or TNULL).
 // The model an instance draws.
@@ -136,7 +135,7 @@ void AStaticMeshManager::ClearItems()
     for (it = pSingleton->m_oList328.Begin(), itEnd = pSingleton->m_oList328.End(); it != itEnd; it++) {
         AStaticMeshEntry *pEntry = pSingleton->FindEntry(it->m_iKey);
         if (--pEntry->m_sUsers == 0) {
-            DestroyInstance(g_pModelManager, pEntry->m_iKey);
+            g_pModelManager->DestroyInstance((AModelInstance *)pEntry->m_iKey);
             pEntry->m_iKey = 0;
         }
         it->m_iKey = 0;

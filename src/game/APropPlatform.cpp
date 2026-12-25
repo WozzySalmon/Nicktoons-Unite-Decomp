@@ -112,7 +112,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
             TVector4 vForward;
             vForward.Substract(m_oEntries.Data()[j].m_oPosition.m_oPos, m_oEntries.Data()[j + 1].m_oPosition.m_oPos);
             vForward.Normalise();
-            m_oEntries.Data()[j].m_afValues[4] = TMath_AngleBetweenXZ(vBack, vForward);
+            m_oEntries.Data()[j].m_afValues[4] = TMath::AngleBetweenXZ(vBack, vForward);
         }
     }
 

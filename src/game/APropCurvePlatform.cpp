@@ -5,9 +5,8 @@
 #include "game/APropCurvePlatform.h"
 #include "game/APlatformStop.h"
 #include "toshi/ACurve.h"
+#include "toshi/TMath.h"
 
-void TMath_HermitePosition(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1,
-                 const TVector4 &a_rP2, const TVector4 &a_rP3, TFLOAT a_fT) __asm__("HermitePosition__5TMathR8TVector4RC8TVector4N32f");
 
 extern TINT g_iCurvePlatformCount;
 
@@ -135,7 +134,7 @@ TBOOL APropCurvePlatform::GetCurvePosition(TVector4 a_vPos0, TVector4 a_vPos1, T
     v1 *= fScale;
     TVector4 v2 = a_vPos2 - a_vPos1;
     v2 *= fScale;
-    TMath_HermitePosition(a_rOut, a_vPos0, v1, a_vPos2, v2, a_fDeltaTime);
+    TMath::HermitePosition(a_rOut, a_vPos0, v1, a_vPos2, v2, a_fDeltaTime);
 
     if (a_vPos2.x > a_vPos0.x) {
         if (a_rOut.x >= a_vPos2.x) {

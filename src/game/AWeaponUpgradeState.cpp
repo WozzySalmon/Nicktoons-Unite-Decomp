@@ -52,7 +52,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_pBackground != TNULL) {
         m_fUpgradeMeter += 2.0f * a_fDeltaTime;
-        TMath_NormaliseAngle(&m_fUpgradeMeter);
+        TMath::NormaliseAngle(m_fUpgradeMeter);
 
         TFLOAT fValue = (cosf(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;

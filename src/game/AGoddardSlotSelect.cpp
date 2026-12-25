@@ -216,7 +216,7 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_fTextScale = pColours->m_fTextScale;
         oRecord.m_fSelectedTextScale = pColours->m_fSelectedTextScale;
         oRecord.m_fExtraHeight = pColours->m_fExtraHeight;
-        AddSaveSlotEntry(m_pMenu148, &oRecord, &SlotChosenCallback, &m_aCallback[i]);
+        m_pMenu148->AddSaveSlotEntry(&oRecord, (void (*)(void *))&SlotChosenCallback, &m_aCallback[i]);
     }
 
     m_pMenu148->m_pHighlightBar->m_iMoveToTop = 1;

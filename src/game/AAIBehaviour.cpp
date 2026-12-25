@@ -17,6 +17,7 @@
 #include "game/AAIEnemyNode.h"
 #include "game/AGhostData.h"
 #include "game/APlayerManager.h"
+#include "game/APlayerEntity.h"
 #include "game/AEntityHash.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ACameraCollisionEdge.h"
@@ -36,7 +37,6 @@ extern const TINT g_iMaxInt;
 TBOOL IsAttack(TINT a_iId);
 
 
-TINT GetClosestSlot(APlayerManager *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("GetClosestSlot__14APlayerManageriRC8TVector4");
 
 TFLOAT GetAngleDegrees(TVector4 &a_rvDirection);
 
@@ -44,7 +44,6 @@ void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk);
 
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk);
 
-ANTWorldEntity *GetClosestPlayer(APlayerManager *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("GetClosestPlayer__14APlayerManagerRC8TVector4i");
 
 ACollisionRayHit *CollideRaySolidFast(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
                                 TINT a_iUnk, void *a_pCallback, TINT a_iFlags1, TINT a_iFlags2,
@@ -192,7 +191,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
         pPlayers->m_aAttackSlots[m_iFollowSlot].ReleaseOwner(m_pOwner);
 
     if (pPlayer != TNULL) {
-        TINT iRange = GetClosestSlot(pPlayers, iFound, &((ANTWorldEntity *)m_pOwner)->m_vTranslation.x);
+        TINT iRange = pPlayers->GetClosestSlot(iFound, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
         TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_fFollowRadiusMin, g_fFollowRadiusMax);
         TVector4 vDir;
         if (ClaimSlot(pPlayers, iFound, vDir, iRange, m_pOwner, fRadius) != -1) {
@@ -269,7 +268,7 @@ static inline void SetOwner(ACharacterSearchCallback &a_rCallback, void *a_pOwne
 
 void AAIBehaviour::UpdateEnvironment()
 {
-    ANTWorldEntity *pNear = GetClosestPlayer(APlayerManager::ms_pSingleton, ((ANTWorldEntity *)m_pOwner)->m_vTranslation, 1);
+    ANTWorldEntity *pNear = APlayerManager::ms_pSingleton->GetClosestPlayer(((ANTWorldEntity *)m_pOwner)->m_vTranslation, 1);
     if (pNear != TNULL) {
         TFLOAT fDistSq = TVector4::DistanceSq(pNear->m_vTranslation, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
         m_oFlags1C.SetBit(0, fDistSq <= m_fNearDistance * m_fNearDistance);

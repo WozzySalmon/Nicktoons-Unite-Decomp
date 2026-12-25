@@ -39,7 +39,6 @@ extern TPString8 g_strFirePoofer;
 extern TPString8 g_strFireFreezeRay;
 extern TPString8 g_strRunLp;
 
-void APlayerEntity_SetVisible() __asm__("SetVisible__13APlayerEntityi");
 TBOOL IsJumpState(TINT a_iIndex);
 TBOOL IsMoveState(TINT a_iIndex);
 
@@ -742,7 +741,7 @@ void ATimmy::UpdateAttackState()
 
 void ATimmy::SetVisible(TINT a_iUnk)
 {
-    APlayerEntity_SetVisible();
+    APlayerEntity::SetVisible(a_iUnk);
     if (m_pActiveWeapon)
         m_pActiveWeapon->SetVisible(a_iUnk);
 }

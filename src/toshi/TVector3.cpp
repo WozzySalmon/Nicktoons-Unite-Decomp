@@ -3,11 +3,11 @@
 
 #include <new>
 #include "toshi/TVector3.h"
+#include "toshi/TMath.h"
 
 // sqrtf, acosf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
-void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // TMath::ONEOVER_SQRT_TWO (0.70710677f), with the other math constants in
 // .sdata2.
@@ -100,7 +100,7 @@ void TVector3::Lerp(const TVector3 &a_rcFinish, TFLOAT a_fT)
 void TVector3::RotateZ(TFLOAT a_fRotation)
 {
     TFLOAT fSin, fCos;
-    SinCos(a_fRotation, fSin, fCos);
+    TMath::SinCos(a_fRotation, fSin, fCos);
     TFLOAT fNewX = x * fCos - y * fSin;
     y = x * fSin + y * fCos;
     x = fNewX;

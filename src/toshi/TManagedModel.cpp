@@ -63,7 +63,7 @@ void TManagedModel::Destroy()
     }
 }
 
-TModelSceneObject *TManagedModel::CreateSceneObject()
+TModelSceneObject *TManagedModel::CreateSceneObject(const TCHAR *a_szName)
 {
     TModelSceneObject *pSceneObject = new TModelSceneObject();
     pSceneObject->Create(this);

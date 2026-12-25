@@ -21,8 +21,6 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 extern const TCHAR *g_apszTravelatorMoveKinds[3];
 
 // OPCODE's overlap test (its owner is in another unit).
-TBOOL TMath_AABBVsAABB(TVector4 *a_p1, TVector4 *a_p2, TVector4 *a_p3, TVector4 *a_p4,
-                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 
 TDEFINE_CLASS(APropTravelator, APropTrigger, 0x10000, 16);
 
@@ -222,7 +220,7 @@ TBOOL APropTravelator::IsTouching(ANTWorldEntity *a_pEntity)
     TVector4 *pTranslationOther = &a_pEntity->m_vTranslation;
     TVector4 *pUnkThis = GetHalfSize();
     TVector4 *pUnkOther = a_pEntity->GetHalfSize();
-    return TMath_AABBVsAABB(pTranslationThis, pUnkThis, pTranslationOther, pUnkOther, 0);
+    return TMath::AABBVsAABB(*pTranslationThis, *pUnkThis, *pTranslationOther, *pUnkOther, TNULL);
 }
 
 TBOOL APropTravelator::IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &a_rVec)

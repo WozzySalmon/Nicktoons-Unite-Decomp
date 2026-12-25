@@ -33,10 +33,6 @@ void MovieChosenCallback(void *a_pData);
 
 void AMoviesScreen::Open()
 {
-    // pScale is declared first and set just before the call: initialised
-    // at its declaration, GCC schedules its address one place earlier.
-    TFLOAT af[6];
-    TFLOAT *pScale;
 
     for (TINT i = 1; i <= 4; i++) {
         m_aEntries[i].m_pScreen = this;
@@ -47,17 +43,7 @@ void AMoviesScreen::Open()
 
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    TFLOAT fScale = 0.82f;
-    TFLOAT *pTransform = (TFLOAT *)&m_pMenu->m_pHighlightBar->m_oTransform;
-    T2GUITransform_Construct((TVector4 *)af);
-    af[0] = fScale;
-    af[1] = 0.0f;
-    af[2] = 0.0f;
-    af[3] = fScale;
-    af[4] = 0.0f;
-    af[5] = 0.0f;
-    pScale = af;
-    T2GUITransform_PreMultiply(pTransform, pScale);
+    m_pMenu->m_pHighlightBar->m_oTransform.Scale(0.82f, 0.82f);
 
     AMainMenuScreen::Open();
 }

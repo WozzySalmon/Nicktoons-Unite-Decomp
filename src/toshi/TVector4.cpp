@@ -5,13 +5,13 @@
 
 #include <new>
 #include "toshi/TVector4.h"
+#include "toshi/TMath.h"
 
 // sqrtf, acosf, cosf, sinf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
 extern "C" TFLOAT cosf(TFLOAT a_fValue);
 extern "C" TFLOAT sinf(TFLOAT a_fValue);
-void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // TMath::PI, with the other math constants in .sdata2.
 extern const TFLOAT g_fPi;
@@ -228,7 +228,7 @@ void TVector4::Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLO
 void TVector4::RotateX(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    SinCos(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT fNewY = y * fCos - z * fSin;
     z = z * fCos + y * fSin;
     y = fNewY;
@@ -237,7 +237,7 @@ void TVector4::RotateX(TFLOAT a_fAngle)
 void TVector4::RotateY(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    SinCos(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT fX = x;
     x = fX * fCos + z * fSin;
     z = z * fCos - fX * fSin;

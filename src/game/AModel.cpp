@@ -72,12 +72,11 @@ extern TINT g_iNextModelNumber;
 
 extern TINT g_iNextInstanceNumber;
 
-TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 // The name is passed as a TString8 (the original keeps the temporary's
 // address in a register for its destructor).
-inline TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TString8 &a_rName)
+static inline TModelSceneObject *CreateSceneObject(TManagedModel *a_pModel, const TString8 &a_rName)
 {
-    return TManagedModel_CreateSceneObject(a_pModel, a_rName.m_pBuffer);
+    return a_pModel->CreateSceneObject(a_rName.m_pBuffer);
 }
 
 // The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
@@ -184,7 +183,7 @@ TManagedModel *AModel::LoadModel(const TString8 &a_rPath)
 TRef<AModelInstance> AModel::CreateInstance()
 {
     TManagedModel *pModel = m_pModel;
-    TModelSceneObject *pScene = TManagedModel_CreateSceneObject(pModel, MakeInstanceName(m_oName));
+    TModelSceneObject *pScene = CreateSceneObject(pModel, MakeInstanceName(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;

@@ -154,7 +154,6 @@ static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return fX * fX + fZ * fZ;
 }
 
-void TMath_NormaliseAngle(TFLOAT *a_pValue) __asm__("NormaliseAngle__5TMathRf");
 
 TINT GetSpawnLimit(TINT a_iUnk);
 
@@ -170,11 +169,8 @@ static const TINT s_aiCalamitousSpawns[3][8] = {
 };
 
 
-// The sign of a_fValue (-1, 0 or 1).
-TFLOAT TMath_Sign(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 
 // Helpers from other units.
-void RotateY2(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
 
 TFLOAT atan2f(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_atan2f");
 
@@ -437,7 +433,7 @@ void ACalamitous::UpdateAttachments()
             TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_aiTurretBones[i], oMatrix);
         }
-        RotateY2(oMatrix, g_fPi);
+        oMatrix.RotateY2(g_fPi);
         m_apTurret[i]->SetMatrix(oMatrix);
     }
 }
@@ -1368,7 +1364,7 @@ void ACalamitous::UpdateAimBlend(TFLOAT a_fDeltaTime)
     if (TMath::Abs(fDiff) < a_fDeltaTime)
         m_fShownHealthFraction = m_fHealthFraction;
     else
-        m_fShownHealthFraction = TMath_Sign(fDiff) * a_fDeltaTime + m_fShownHealthFraction;
+        m_fShownHealthFraction = TMath::Sign(fDiff) * a_fDeltaTime + m_fShownHealthFraction;
 }
 
 // Aims the gun at a player and flags the attack as done (m_iUnk860) when the
@@ -1487,7 +1483,7 @@ void ACalamitous::ClampDirection(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOA
     TFLOAT fAngleOut = atan2f(a_rOut.z, a_rOut.x);
     TFLOAT fAngleDir = atan2f(a_rDir.z, a_rDir.x);
     TFLOAT fDiff = fAngleOut - fAngleDir;
-    TMath_NormaliseAngle(&fDiff);
+    TMath::NormaliseAngle(fDiff);
     TFLOAT fNeg = -a_fAngle;
     if (fDiff < fNeg)
         fDiff = fNeg;

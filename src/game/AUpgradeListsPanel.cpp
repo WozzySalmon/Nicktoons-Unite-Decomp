@@ -42,7 +42,7 @@ public:
         g_oUpgradeTextWander.Update(a_fDeltaTime);
         g_fShakeAngle = a_fDeltaTime * 4.0f + g_fShakeAngle;
         g_fShakeOffset = a_fDeltaTime * g_oUpgradeTextWander.m_fValue + g_fShakeOffset;
-        TMath_NormaliseAngle(&g_fShakeAngle);
+        TMath::NormaliseAngle(g_fShakeAngle);
     }
 };
 

@@ -12,6 +12,7 @@
 #include "game/ARandom.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
+#include "toshi/TMath.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strWidth;
@@ -24,8 +25,6 @@ extern TVector4 s_oCameraDirection;
 extern const TFLOAT g_fTwoPi;
 extern const TQuaternion g_oIdentityQuat;
 
-// Clamps a float into a range in place (toshi/TMath.cpp).
-void TMath_Clip(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 
 TDEFINE_CLASS(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);
 
@@ -86,7 +85,7 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
             vResult = vVelocity;
         } else {
             TFLOAT fDot = TVector4::DotProduct3(vVelocity, s_oCameraDirection);
-            TMath_Clip(fDot, -1.0f, 1.0f);
+            TMath::Clip(fDot, -1.0f, 1.0f);
 
             TVector4 vAxis;
             if (1.0f - __builtin_fabsf(fDot) < 0.001f) {

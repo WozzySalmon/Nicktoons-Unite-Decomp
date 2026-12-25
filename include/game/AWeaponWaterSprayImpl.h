@@ -14,8 +14,6 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AProjectileManager.h"
 
-// The floor-like helper in toshi/TMath.cpp.
-TINT TMath_FloorToInt(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 // The 16 pooled names in g_apszWeaponNames (the weapons' names).
 extern const TCHAR *g_apszWeaponNames[16];

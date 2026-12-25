@@ -124,7 +124,6 @@ public:
 
 // Free helpers in other units.
 void RemoveSelf();
-void TMath_NormaliseAngle(TFLOAT *a_pfValue) __asm__("NormaliseAngle__5TMathRf");
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // The weapon-upgrade menu state (0x78 bytes), a Goddard game state. Its virtual

@@ -19,8 +19,6 @@
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
 void DebugPrintf(const TCHAR *a_szFormat, ...);
-TBOOL TMath_AABBVsAABB(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
-                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
@@ -63,7 +61,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcCentre, co
             if (pObject->m_pList)
                 bHit = pObject->m_pList->TestBox((TVector4 *)&a_rcCentre, pBox, a_iMeshMask, a_pFilter);
             else
-                bHit = TMath_AABBVsAABB(a_rcCentre, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
+                bHit = TMath::AABBVsAABB(a_rcCentre, *pBox, pObject->m_vCentre, pObject->m_vHalfSize, TNULL);
             if (bHit) {
                 TBOOL bMatch = (pNode->m_iFlags & a_iMask) != 0;
                 if (bMatch || (a_pFilter && a_pFilter->HitNonSolidObject(pNode)))
@@ -104,7 +102,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcCentre, co
             if (pObject->m_pList)
                 bHit = pObject->m_pList->TestBox((TVector4 *)&a_rcCentre, pBox, a_iMeshMask, a_pFilter);
             else
-                bHit = TMath_AABBVsAABB(a_rcCentre, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
+                bHit = TMath::AABBVsAABB(a_rcCentre, *pBox, pObject->m_vCentre, pObject->m_vHalfSize, TNULL);
             if (bHit) {
                 TBOOL bMatch = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMatch || (a_pFilter && a_pFilter->HitNonSolidObject(pObject)))

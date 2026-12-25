@@ -194,8 +194,6 @@ TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_i
 
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
-// The normal of the triangle through three vertices.
-void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 // Defined at the end, in the original's order.
 template <>
@@ -627,7 +625,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
                 break;
             void *apVertices[3];
             pCollision->GetTriangleVertices(iFace, apVertices);
-            TMath_TriangleUnscaledNormalCounterClockwise(&vNormal, apVertices);
+            TMath::TriangleUnscaledNormalCounterClockwise(vNormal, (const TVector3 *const *)apVertices);
             TMatrix44::TransformVector(pTriangle->m_vVertex0, oMatrix, *(TVector3 *)apVertices[0]);
             TMatrix44::TransformVector(pTriangle->m_vVertex1, oMatrix, *(TVector3 *)apVertices[1]);
             TMatrix44::TransformVector(pTriangle->m_vVertex2, oMatrix, *(TVector3 *)apVertices[2]);
@@ -676,7 +674,7 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
             void *apVertices[3];
             TINT iFace = pFaces[i];
             pCollision->GetTriangleVertices(iFace, apVertices);
-            TMath_TriangleUnscaledNormalCounterClockwise(&vNormal, apVertices);
+            TMath::TriangleUnscaledNormalCounterClockwise(vNormal, (const TVector3 *const *)apVertices);
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
                 vWorld.Normalise();
@@ -762,7 +760,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->GetTriangleVertices(iFace, oHit.m_apVertices);
-            TMath_TriangleUnscaledNormalCounterClockwise(&oHit.m_vNormal, oHit.m_apVertices);
+            TMath::TriangleUnscaledNormalCounterClockwise(oHit.m_vNormal, (const TVector3 *const *)oHit.m_apVertices);
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
                 vWorld.Normalise();

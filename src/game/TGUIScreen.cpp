@@ -22,11 +22,6 @@ extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
 
 
-extern void TGUIWidget_WalkUpDownTree(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost) __asm__("WalkUpDownTree__10TGUIWidgetP10TGUIWidgetT1PFP10TGUIWidget_vT3");
-
-
-extern void TGUIWidget_PackChildren(void) __asm__("PackChildren__10TGUIWidget");
-
 void PointerExitCallback(TGUIWidget *a_pWidget);
 
 void PointerEnterCallback(TGUIWidget *a_pWidget);
@@ -138,7 +133,7 @@ void TGUIScreen::DeinitialiseClass()
 
 TGUIWidget *TGUIScreen::Clone() const { return new TGUIScreen(*this); }
 
-void TGUIScreen::Pack() { TGUIWidget_PackChildren(); }
+void TGUIScreen::Pack() { PackChildren(); }
 
 void TGUIScreen::Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) { m_bLayoutValid = TTRUE; }
 
@@ -272,8 +267,8 @@ void TGUIScreen::ReleasePointer(TGUIWidget *a_pWidget)
         TGUIInputManager *pManager = *(TGUIInputManager **)TStack_Top(&m_iInputManagerTop);
         pManager->DoRolloverUpdate();
     }
-    TGUIWidget_WalkUpDownTree(pParent, m_pWidgetUnderPointer,
-                (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
+    TGUIWidget::WalkUpDownTree(pParent, m_pWidgetUnderPointer,
+                PointerExitCallback, PointerEnterCallback);
     m_pPointerGrabWidget = TNULL;
 }
 
@@ -442,7 +437,7 @@ TBOOL TGUIScreen::UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
     if (pGrab && !pGrab->IsAncestorOf(pWidget))
         pWidget = this;
     if (pWidget != m_pWidgetUnderPointer) {
-        TGUIWidget_WalkUpDownTree(m_pWidgetUnderPointer, pWidget, (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
+        TGUIWidget::WalkUpDownTree(m_pWidgetUnderPointer, pWidget, PointerExitCallback, PointerEnterCallback);
         aEvent[0] = m_pWidgetUnderPointer;
         aEvent[1] = pWidget;
         m_pWidgetUnderPointer = pWidget;
@@ -490,8 +485,8 @@ void TGUIScreen::NotifyDescendantCantFocus(TGUIWidget *a_pWidget)
         ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
-        TGUIWidget_WalkUpDownTree(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
-                    (void *)&PointerEnterCallback);
+        TGUIWidget::WalkUpDownTree(m_pWidgetUnderPointer, a_pWidget->m_pParent, PointerExitCallback,
+                    PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
         m_oRolloverEmitter.Throw((void *)&oEvent);
@@ -523,8 +518,8 @@ void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
         ReleasePointer(m_pPointerGrabWidget);
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
-        TGUIWidget_WalkUpDownTree(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
-                    (void *)&PointerEnterCallback);
+        TGUIWidget::WalkUpDownTree(m_pWidgetUnderPointer, a_pWidget->m_pParent, PointerExitCallback,
+                    PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
         m_oRolloverEmitter.Throw((void *)&oEvent);
@@ -543,8 +538,8 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, pWidget);
         m_pWidgetUnderPointer = pWidget;
         m_oRolloverEmitter.Throw((void *)&oEvent);
-        TGUIWidget_WalkUpDownTree(a_pOldParent, m_pWidgetUnderPointer, (void *)&PointerExitCallback,
-                    (void *)&PointerEnterCallback);
+        TGUIWidget::WalkUpDownTree(a_pOldParent, m_pWidgetUnderPointer, PointerExitCallback,
+                    PointerEnterCallback);
     }
     TGUIWidget::NotifyDescendantRemoved(a_pWidget, a_pOldParent);
 }
