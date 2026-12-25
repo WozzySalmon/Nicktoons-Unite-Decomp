@@ -40,7 +40,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
 
     m_pSet = new ACollisionModelSet();
     m_pList = new ACollisionModelInstance();
-    m_pFilter = new TUnk7F06FA48(this, 8);
+    m_pFilter = new ACameraCollisionObject(this, 8);
 
     m_pSet->Create(*m_pObject->m_pEntity->m_ppModel);
     m_pList->Create(m_pSet, m_pObject->m_pEntity);

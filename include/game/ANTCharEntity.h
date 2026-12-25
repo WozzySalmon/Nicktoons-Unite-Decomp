@@ -11,7 +11,7 @@ class TVector4;
 class AEntityParams;
 class ACharCollisionHits;
 // The state block of a trail (0x30 bytes, cleared when made).
-struct TUnkTrailState {
+struct ATrailState {
     TINT m_iOn;          // 0x0
     TFLOAT m_fTimer;     // 0x4: counts down to the next sample
     TUINT8 m_aUnk08[8];  // 0x8
@@ -244,7 +244,7 @@ public:
     // T2Arrays: the destructor's loop index and UpdateTrail's list reloads
     // match only through operator[].
     // APropPlayerTeleport and AProjectileVlad test the second state.
-    T2Array<TUnkTrailState *, 2> m_apTrails; // 0x298
+    T2Array<ATrailState *, 2> m_apTrails; // 0x298
     T2Array<T2SList<AWeaponTrail> *, 2> m_apTrailPoints; // 0x2A0
     TFLOAT m_fInvulnerableDuration;        // 0x2A8
     TFLOAT m_fInvulnerableTime;        // 0x2AC

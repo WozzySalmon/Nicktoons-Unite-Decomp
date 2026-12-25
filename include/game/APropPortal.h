@@ -7,7 +7,7 @@
 #include "toshi/TRef.h"
 
 class AEntityParams;
-class TUnk7F1337D8;
+class APortalCommand;
 
 // A portal that opens and closes (0x1A0 bytes, 16-aligned). The "fx_portal"
 // model instance at 0x18C is scaled by a five-state animation driven by

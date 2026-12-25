@@ -117,13 +117,13 @@ public:
 };
 // The kernel (TKernelInterface, include/toshi/TKernelInterface.h), with
 // only what AApplication uses.
-class TUnk8019606C {
+class TKernelInterfaceView {
 public:
     TINT m_unk00;
     TGenericEmitter m_oUnk04; // 0x4
     TScheduler *m_pUnk10;
 };
-extern TUnk8019606C *lbl_8019606C __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
+extern TKernelInterfaceView *lbl_8019606C __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
 #define UNK_SINGLETON_STATICS(NAME, LABEL)                                \
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
@@ -206,10 +206,10 @@ void LoadFonts() __asm__("LoadFonts__Fv");
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
 // OnRemoval also calls AGameLoader::StartFrontEnd. Its vtable (0x80042AF0) and
 // destructor (fn_7F006340) and OnRemoval (fn_7F006370) are in this unit.
-class AUnk80042AF0 : public SaveLoadSKU {
+class AStartupSaveLoad : public SaveLoadSKU {
 public:
-    AUnk80042AF0() : SaveLoadSKU(g_oTheApp.m_pSaveFile, 1) {}
-    virtual ~AUnk80042AF0() {}
+    AStartupSaveLoad() : SaveLoadSKU(g_oTheApp.m_pSaveFile, 1) {}
+    virtual ~AStartupSaveLoad() {}
     virtual void OnRemoval()
     {
         SaveLoadSKU::OnRemoval();
@@ -333,7 +333,7 @@ void AApplication::InitApp()
     ASoundManagerView::GetSingleton()->Load("Data/Sound/Sound.trb");
     PrintMemInfo("sound_post_load", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    m_pUnk4C = new TUnk7F039648;
+    m_pUnk4C = new ASoundBankLoaderView;
     PrintMemInfo("sound_block", g_apPoolBlocks[1]);
     LoadEntityData();
     m_pProgress = new AGameProgress;
@@ -398,7 +398,7 @@ void AApplication::InitApp()
     ((TUnk7F2AC354 *)g_pT2GUI->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
     m_pDebugDisplay->SetAttachment(8, 8);
     m_pDebugDisplay->m_uiFlags &= ~1;
-    m_pUnk3C = new TUnk7F028A38;
+    m_pUnk3C = new AInputMapManagerStartView;
     m_pHudElements = new AHudElementManager;
     if (!m_pHudElements->Init())
         return;
@@ -435,7 +435,7 @@ void AApplication::InitApp()
         return;
 
     PrintMemInfo("24", TNULL);
-    m_pMoviePlayer = TUnk7F0516D4::Create();
+    m_pMoviePlayer = ABINKMoviePlayerView::Create();
     if (!m_pMoviePlayer || !m_pMoviePlayer->Init())
         return;
 
@@ -465,7 +465,7 @@ void AApplication::InitApp()
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
     m_pInputDevices->Update(0.1f);
-    AUnk80042AF0 *pUnk = new AUnk80042AF0;
+    AStartupSaveLoad *pUnk = new AStartupSaveLoad;
     pUnk->CheckCardAtStart();
     AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
     m_pLoadingIcon->Update(0.0f);
@@ -1021,7 +1021,7 @@ template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const
 
 // The block pointers of a block stack: the elements are pointers, so there
 // is nothing to destroy.
-void TUnk7F1ACPtrVec::Clear()
+void ABlockPointerVector::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
     {

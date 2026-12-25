@@ -48,7 +48,7 @@ public:
     void SetPaused(TINT a_iValue);
     void SetEnabled(TINT a_iValue);
     TVibrator *TakeVibrator();
-    TBOOL GetPattern(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
+    TBOOL GetPattern(TUINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount);
 
     static AVibratorManager *ms_pSingleton; // lbl_801956BC, this unit's .sdata
 

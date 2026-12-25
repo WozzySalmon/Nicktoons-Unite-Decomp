@@ -13,9 +13,9 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 // a_iItemSize bytes from the allocator every a_iBlockItems pushes, Pop frees
 // it again. The blocks are kept in a vector of pointers.
 
-class TUnkPointerVector : public T2GenericDynamicVector {
+class T2BlockPointerVector : public T2GenericDynamicVector {
 public:
-    TUnkPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
+    T2BlockPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
         : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(void *))
     {
     }
@@ -38,7 +38,7 @@ public:
     TINT m_iItemSize;           // 0x4
     TINT m_iBlockItems;         // 0x8
     TINT m_iCount;              // 0xC
-    TUnkPointerVector m_vBlocks; // 0x10
+    T2BlockPointerVector m_vBlocks; // 0x10
 };
 
 T2GenericDynamicStack::T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
@@ -75,19 +75,19 @@ void T2GenericDynamicStack::Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, 
     m_iCount = 0;
 }
 
-void TUnkPointerVector::PushBack(void *const &a_rValue)
+void T2BlockPointerVector::PushBack(void *const &a_rValue)
 {
     Grow(1, sizeof(void *));
     new (&((void **)m_poElements)[m_iNumElements]) (void *)(a_rValue);
     m_iNumElements++;
 }
 
-void *&TUnkPointerVector::Back()
+void *&T2BlockPointerVector::Back()
 {
     return ((void **)m_poElements)[m_iNumElements - 1];
 }
 
-void TUnkPointerVector::PopBack()
+void T2BlockPointerVector::PopBack()
 {
     m_iNumElements--;
 }

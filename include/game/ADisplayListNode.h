@@ -1,9 +1,9 @@
-#ifndef GAME_TUNK7F050818_H
-#define GAME_TUNK7F050818_H
+#ifndef GAME_ADISPLAYLISTNODE_H
+#define GAME_ADISPLAYLISTNODE_H
 
 #include "toshi/Defines.h"
 
-struct TUnk7F050818 {
+struct ADisplayListNode {
     TINT m_iDisplayList;
     TINT m_iDisplayListSize;
     TUINT8 m_aPad8[4];

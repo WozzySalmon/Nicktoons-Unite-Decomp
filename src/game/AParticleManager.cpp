@@ -167,14 +167,14 @@ extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__(
 
 // A block of a paged particle array: 32 elements.
 template <class T>
-struct TUnkParticleBlock {
+struct TParticleBlock {
     T m_aData[32];
 };
 
 // The fifth kind: 16-byte elements with a constructor, used by no particle
 // system in the game (its pages are never read).
-struct TUnkParticlePage16 {
-    TUnkParticlePage16() {}
+struct TParticleQuadElement {
+    TParticleQuadElement() {}
     TFLOAT m_afData[4];
 };
 
@@ -182,25 +182,25 @@ struct TUnkParticlePage16 {
 // and one allocation per element type.
 extern TINT s_iFloatBlocks __asm__("lbl_80195E04");
 
-extern TUnkParticleBlock<TFLOAT> *s_pFloatBlocks __asm__("lbl_80195E08");
+extern TParticleBlock<TFLOAT> *s_pFloatBlocks __asm__("lbl_80195E08");
 
 extern TINT s_iVec4Blocks __asm__("lbl_80195E14");
 
-extern TUnkParticleBlock<TVector4> *s_pVec4Blocks __asm__("lbl_80195E18");
+extern TParticleBlock<TVector4> *s_pVec4Blocks __asm__("lbl_80195E18");
 
 extern TINT s_iByteBlocks __asm__("lbl_80195E24");
 
-extern TUnkParticleBlock<TUINT8> *s_pByteBlocks __asm__("lbl_80195E28");
+extern TParticleBlock<TUINT8> *s_pByteBlocks __asm__("lbl_80195E28");
 
 extern TINT s_iColourBlocks __asm__("lbl_80195E34");
 
-extern TUnkParticleBlock<TUINT32> *s_pColourBlocks __asm__("lbl_80195E38");
+extern TParticleBlock<TUINT32> *s_pColourBlocks __asm__("lbl_80195E38");
 
 extern TINT s_iPage16Blocks __asm__("lbl_80195E44");
 
-extern TUnkParticleBlock<TUnkParticlePage16> *s_pPage16Blocks __asm__("lbl_80195E48");
+extern TParticleBlock<TParticleQuadElement> *s_pPage16Blocks __asm__("lbl_80195E48");
 
-struct TUnkPage16PageSize {
+struct TQuadPageSize {
     static TINT sm_iShift __asm__("lbl_80195E4C");
     static TINT sm_iMask __asm__("lbl_80195E50");
 };
@@ -653,38 +653,38 @@ TBOOL AParticleManager::CreatePools()
 {
     s_iFloatBlocks = 300;
     TPagedArrayBlocks<TFLOAT>::sm_oPool.SetNumElements(300);
-    s_pFloatBlocks = new TUnkParticleBlock<TFLOAT>[s_iFloatBlocks];
+    s_pFloatBlocks = new TParticleBlock<TFLOAT>[s_iFloatBlocks];
     for (TINT i = 0; i < s_iFloatBlocks; i++)
         TPagedArrayBlocks<TFLOAT>::sm_oPool[i] = s_pFloatBlocks[i].m_aData;
-    SetPageSize<TUnkFloatPageSize>(32);
+    SetPageSize<TFloatPageSize>(32);
 
     s_iVec4Blocks = 500;
     TPagedArrayBlocks<TVector4>::sm_oPool.SetNumElements(500);
-    s_pVec4Blocks = new TUnkParticleBlock<TVector4>[s_iVec4Blocks];
+    s_pVec4Blocks = new TParticleBlock<TVector4>[s_iVec4Blocks];
     for (TINT i = 0; i < s_iVec4Blocks; i++)
         TPagedArrayBlocks<TVector4>::sm_oPool[i] = s_pVec4Blocks[i].m_aData;
-    SetPageSize<TUnkVec4PageSize>(32);
+    SetPageSize<TVec4PageSize>(32);
 
     s_iByteBlocks = 128;
     TPagedArrayBlocks<TUINT8>::sm_oPool.SetNumElements(128);
-    s_pByteBlocks = new TUnkParticleBlock<TUINT8>[s_iByteBlocks];
+    s_pByteBlocks = new TParticleBlock<TUINT8>[s_iByteBlocks];
     for (TINT i = 0; i < s_iByteBlocks; i++)
         TPagedArrayBlocks<TUINT8>::sm_oPool[i] = s_pByteBlocks[i].m_aData;
-    SetPageSize<TUnkBytePageSize>(32);
+    SetPageSize<TBytePageSize>(32);
 
     s_iColourBlocks = 300;
     TPagedArrayBlocks<TUINT32>::sm_oPool.SetNumElements(300);
-    s_pColourBlocks = new TUnkParticleBlock<TUINT32>[s_iColourBlocks];
+    s_pColourBlocks = new TParticleBlock<TUINT32>[s_iColourBlocks];
     for (TINT i = 0; i < s_iColourBlocks; i++)
         TPagedArrayBlocks<TUINT32>::sm_oPool[i] = s_pColourBlocks[i].m_aData;
-    SetPageSize<TUnkColourPageSize>(32);
+    SetPageSize<TColourPageSize>(32);
 
     s_iPage16Blocks = 128;
-    TPagedArrayBlocks<TUnkParticlePage16>::sm_oPool.SetNumElements(128);
-    s_pPage16Blocks = new TUnkParticleBlock<TUnkParticlePage16>[s_iPage16Blocks];
+    TPagedArrayBlocks<TParticleQuadElement>::sm_oPool.SetNumElements(128);
+    s_pPage16Blocks = new TParticleBlock<TParticleQuadElement>[s_iPage16Blocks];
     for (TINT i = 0; i < s_iPage16Blocks; i++)
-        TPagedArrayBlocks<TUnkParticlePage16>::sm_oPool[i] = s_pPage16Blocks[i].m_aData;
-    SetPageSize<TUnkPage16PageSize>(32);
+        TPagedArrayBlocks<TParticleQuadElement>::sm_oPool[i] = s_pPage16Blocks[i].m_aData;
+    SetPageSize<TQuadPageSize>(32);
 
     m_oParticlePool.m_pValue = new AParticle[1024];
     for (TINT i = 0; i < 1024; i++)
@@ -723,7 +723,7 @@ void AParticleManager::Shutdown()
     delete[] s_pColourBlocks;
     s_iColourBlocks = 0;
     s_pColourBlocks = TNULL;
-    TPagedArrayBlocks<TUnkParticlePage16>::sm_oPool.FreeData();
+    TPagedArrayBlocks<TParticleQuadElement>::sm_oPool.FreeData();
     delete[] s_pPage16Blocks;
     s_iPage16Blocks = 0;
     s_pPage16Blocks = TNULL;

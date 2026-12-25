@@ -535,8 +535,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   type declares a destructor.
 - `delete p` of a class with a destructor, even an empty inline one, tests
   `p` first (`mr. r3,r3; beq` around the `TFree` call); without one it calls
-  `TFree` straight away. AModelLoader's `T2DList<TUnk7F05EBF0>::DeleteAll`
-  has the test, so the node type declares `~TUnk7F05EBF0() {}`.
+  `TFree` straight away. AModelLoader's `T2DList<AMaterialNodeRef>::DeleteAll`
+  has the test, so the node type declares `~AMaterialNodeRef() {}`.
 
 <!-- archive: L2272-L2281 -->
 - An empty inline constructor on the items matters even when the `new T[n]`

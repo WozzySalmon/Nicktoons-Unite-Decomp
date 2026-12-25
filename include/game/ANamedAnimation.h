@@ -33,7 +33,7 @@ public:
 };
 
 // The order of the breakpoints of a named animation: by time.
-struct TUnk7F022F6CSort {
+struct ABreakpointTimeSort {
     TINT operator()(AAnimationBreakpoint *const &a_rpFirst, AAnimationBreakpoint *const &a_rpSecond) const
     {
         return Unk7F28FD20(a_rpFirst->m_fTime - a_rpSecond->m_fTime);
@@ -47,7 +47,7 @@ struct TUnk7F022F6CSort {
 // is in game/Unk7F022F6C.cpp.
 class ANamedAnimation {
 public:
-    typedef T2SortedVector<AAnimationBreakpoint *, T2DataVector<AAnimationBreakpoint *>, TUnk7F022F6CSort>
+    typedef T2SortedVector<AAnimationBreakpoint *, T2DataVector<AAnimationBreakpoint *>, ABreakpointTimeSort>
         BreakpointList;
 
     ANamedAnimation(T2Allocator *a_pAllocator);

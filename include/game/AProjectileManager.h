@@ -15,7 +15,7 @@
 class AProjectile;
 
 // The object fn_7F16D5C4 allocates (fn_7F16D7CC) and fills in.
-class TUnk7F16D7CC {
+class AProjectileShotView {
 public:
     // Attaches the projectile to the thrower's bone (as
     // AProjectileFleabotBossBomb::SetBone).
@@ -76,7 +76,7 @@ public:
     void AddProjectiles(TINT a_iType, TINT a_iCount);
     void Update(TFLOAT a_fDeltaTime);
     void UpdateBillboards();
-    TUnk7F16D7CC *Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection);
+    AProjectileShotView *Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection);
     void Finish(AProjectile *a_pProjectile);
 
     T2DList<AProjectile> m_aFree[NUM_TYPES];   // 0x4

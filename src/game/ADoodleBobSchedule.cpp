@@ -81,4 +81,4 @@ TClass ADoodleBobSchedule::ms_oClass("ADoodleBobSchedule", &AAISchedule::ms_oCla
                        ADoodleBobSchedule::InitialiseClass, ADoodleBobSchedule::DeinitialiseClass, 0x10000,
                        sizeof(ADoodleBobSchedule), 4);
 
-TUnk801278F0 s_oDoodleBobSchedules;
+ADoodleBobScheduleTable s_oDoodleBobSchedules;

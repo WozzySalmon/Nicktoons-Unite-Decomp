@@ -168,7 +168,7 @@ void AWeatherManager::SpawnNearCamera()
 
 void AWeatherManager::SpawnAt(const TVector4 &a_rPosition)
 {
-    TUnk7F1FFB9CPair *pPair = TNULL;
+    AWeatherEmitterTimer *pPair = TNULL;
     for (TINT i = 0; i < 15; i++) {
         if (m_aPair0C[i].m_pTarget == TNULL) {
             pPair = &m_aPair0C[i];

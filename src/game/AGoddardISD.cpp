@@ -326,7 +326,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     vDirection.y = 0.0f;
     vDirection.Multiply(g_pGoddardISDData->m_pTuning->m_afUnk04[4]);
     vDirection.w = 1.0f;
-    TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
+    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
         pShot->m_pUnkA4 = this;
 }

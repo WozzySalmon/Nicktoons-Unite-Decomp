@@ -62,9 +62,9 @@ TDEFINE_CLASS_NORUNTIME(AEnemy, ANTCharEntity, 0x10000, 1);
 
 // Finds the entities a sweep hits (slot 173): the AI's own targets, or, for
 // an enemy on the player's side, the characters that are not.
-class TUnk7F0C09E0 : public AEntityHashCallback {
+class AEnemySweepCallback : public AEntityHashCallback {
 public:
-    TUnk7F0C09E0(AEnemy *a_pEnemy, AAIBehaviour *a_pBehaviour) : m_pEnemy(a_pEnemy), m_pBehaviour(a_pBehaviour) {}
+    AEnemySweepCallback(AEnemy *a_pEnemy, AAIBehaviour *a_pBehaviour) : m_pEnemy(a_pEnemy), m_pBehaviour(a_pBehaviour) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     AEnemy *m_pEnemy;           // 0x4
@@ -960,7 +960,7 @@ void AEnemy::SetState(TINT a_iState, TFLOAT a_fTime)
 TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1,
                           TINT a_iUnk2, TVector4 a_vVector)
 {
-    TUnk7F0C09E0 oCallback(this, (GetPossessed() != 0)
+    AEnemySweepCallback oCallback(this, (GetPossessed() != 0)
                                      ? reinterpret_cast<ANTWorldEntity *>(GetPossessor())->FindComponent<AAIBehaviour>()
                                      : m_oComponents.m_pBehaviour);
     TUINT32 uiCount = 0;
@@ -1053,7 +1053,7 @@ inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
 }
 
 // The sweep's filter, emitted after the inline functions of AEnemy.
-inline TBOOL TUnk7F0C09E0::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AEnemySweepCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
     if (m_pBehaviour->IsTargetValid((ANTCharEntity *)a_pEntity) ||

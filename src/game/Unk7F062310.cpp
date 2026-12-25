@@ -33,7 +33,7 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
 
-TBOOL TUnk7F062284::CreateRenderer()
+TBOOL ARendererSetup::CreateRenderer()
 {
     TRenderGCInterface *pRender = new TRenderGCInterface;
     pRender->m_bCreateSystemResources = TFALSE;
@@ -43,7 +43,7 @@ TBOOL TUnk7F062284::CreateRenderer()
     return TTRUE;
 }
 
-TBOOL TUnk7F062284::CreateResources()
+TBOOL ARendererSetup::CreateResources()
 {
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
     pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "VFactories", TNULL), 0);

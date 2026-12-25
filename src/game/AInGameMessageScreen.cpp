@@ -97,7 +97,7 @@ void AInGameMessageScreen::ShowMessage(const TWCHAR *a_wszText)
         m_pPrompt->SetFlag(1, TTRUE);
         m_pPrompt->SetPromptEnabled(0);
         m_iWaitingForInput = TTRUE;
-        TUnk8019565C30 *pColours = AHudData::ms_pSingleton->m_pMessageBox;
+        AHudMessageBoxData *pColours = AHudData::ms_pSingleton->m_pMessageBox;
         TUINT32 uiColour;
         if (m_iUnk120 == 0)
             uiColour = (TINT)(pColours->m_fBackRed3 * 255.0f) << 24 | (TINT)(pColours->m_fBackGreen3 * 255.0f) << 16 |

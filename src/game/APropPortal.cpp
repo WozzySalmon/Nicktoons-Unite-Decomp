@@ -8,7 +8,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelManager.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1337D8.h"
+#include "game/APortalCommand.h"
 #include "game/AAnimatableObject.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8.h"
@@ -195,7 +195,7 @@ void APropPortal::SetPortalScale(TFLOAT a_fScale)
 
 TBOOL APropPortal::StartInstruction(TINT a_iUnk, void *a_pUnk)
 {
-    TUnk7F1337D8 *pMessage = (TUnk7F1337D8 *)a_pUnk;
+    APortalCommand *pMessage = (APortalCommand *)a_pUnk;
     if (a_iUnk == 10) {
         if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "open") == 0) {
             Open();

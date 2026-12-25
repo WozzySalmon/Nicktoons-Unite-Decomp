@@ -5,14 +5,14 @@
 
 // What the grunt units show of the object pointed to by g_pGruntData:
 // the melee grunts read +4, the bombers +8.
-struct TUnk80195B7CA {
+struct ASyndicateGruntHealth {
     TINT m_iUnk0;    // 0x0: copied to the grunt's 0x190
     TINT m_iUnk4; // read by ASyndicateGruntMelee's constructor
     TINT m_iUnk8; // read by ASyndicateGruntBomber's constructor
     TINT m_iUnkC; // read by ASyndicateGruntW's constructor
 };
 
-struct TUnk80195B7CB {
+struct ASyndicateGruntRanges {
     TFLOAT m_fUnk0; // read by ASyndicateGruntBehaviour's slot 60/41
     TFLOAT m_fUnk4; // read by ASyndicateGruntMelee::GetAttackMemoryTime
     TFLOAT m_fUnk8; // read by ASyndicateGruntBomber::GetAttackMemoryTime
@@ -33,7 +33,7 @@ struct TUnk80195B7CB {
 };
 
 // The grunt schedule's slot 19 reads four floats from the object at +8.
-struct TUnk7F0CCF44Data {
+struct ASyndicateGruntTimes {
     TFLOAT m_fUnk0;
     TFLOAT m_fUnk4;
     TFLOAT m_fUnk8;
@@ -43,11 +43,11 @@ struct TUnk7F0CCF44Data {
 };
 
 struct ASyndicateGruntData {
-    TUnk80195B7CA *m_pUnk0;
-    TUnk80195B7CB *m_pMemory;
-    TUnk7F0CCF44Data *m_pWaitTimes; // ASyndicateGruntSchedule::GetAttackWaitTime
-    TUnk80195B7CB *m_pRanges; // ASyndicateGruntSchedule::UpdateTask
-    TUnk7F0CCF44Data *m_pAttack; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
+    ASyndicateGruntHealth *m_pUnk0;
+    ASyndicateGruntRanges *m_pMemory;
+    ASyndicateGruntTimes *m_pWaitTimes; // ASyndicateGruntSchedule::GetAttackWaitTime
+    ASyndicateGruntRanges *m_pRanges; // ASyndicateGruntSchedule::UpdateTask
+    ASyndicateGruntTimes *m_pAttack; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
 };
 
 extern ASyndicateGruntData *g_pGruntData __asm__("g_pGruntData");

@@ -1007,7 +1007,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   desirable" in pass 1 and "moved" in pass 2: the original's loop was a
   few RTL insns smaller in pass 1. An existing inline setter for two
   stores of the constant (`SetAttachment(4, 4)` instead of
-  `m_iUnk30 = m_iUnk2C = 4;`) was enough (TUnk7F1D06E4::Unk12).
+  `m_iUnk30 = m_iUnk2C = 4;`) was enough (AUpgradeMainPanel::Unk12).
 - **A local struct whose address a loop passes to calls** sits in a saved
   register (`addi r28,r1,8` before the loop, `mr r4,r28` at each call)
   when it is declared inside the loop body; declared before the loop,

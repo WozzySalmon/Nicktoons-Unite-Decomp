@@ -119,7 +119,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TVector4 oDirection = a_rVec * fSpeed;
     oDirection.w = 1.0f;
 
-    TUnk7F16D7CC *pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
+    AProjectileShotView *pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
     if (pOwner != TNULL) {
         ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
         if (a_bUnk == 1)

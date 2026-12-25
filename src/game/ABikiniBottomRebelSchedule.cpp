@@ -10,7 +10,7 @@ extern const TINT lbl_80197D44 __asm__("lbl_80197D44");
 
 // The two tasks of "BikiniBottomRebel_Salute" (id 0x7B): id 7 waits 0
 // seconds, then id 0x93 waits 2 seconds.
-extern const TUnk7F1C2378PairAligned s_aSaluteTasks[2] = {
+extern const AAlignedAITask s_aSaluteTasks[2] = {
     {{7, 0.0f}}, {{0x93, 2.0f}},
 };
 

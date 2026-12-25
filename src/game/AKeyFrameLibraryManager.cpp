@@ -21,9 +21,9 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 // GCC writes the map's members out of line in this unit, as in the original.
 // Only the copies the original emits are instantiated here.
-typedef T2Pair<TString8, TKeyframeLibrary *, Unk7F0534E4Comparator> PairUnk;
+typedef T2Pair<TString8, TKeyframeLibrary *, AKeyLibraryNameComparator> PairUnk;
 typedef T2RedBlackTree<PairUnk, PairUnk> TreeUnk;
-typedef T2Map<TString8, TKeyframeLibrary *, Unk7F0534E4Comparator> MapUnk;
+typedef T2Map<TString8, TKeyframeLibrary *, AKeyLibraryNameComparator> MapUnk;
 
 // The map's members are explicit specialisations: declared here, defined
 // after the manager's functions in the order the original has them.
@@ -55,7 +55,7 @@ static inline AKeyFrameLibraryManager::LibraryMap::Iterator FindLibrary(AKeyFram
 {
     AKeyFrameLibraryManager::LibraryMap::Node *pNode = static_cast<AKeyFrameLibraryManager::LibraryMap::Node *>(a_rLibraries.m_oRoot.m_pLeft);
     while (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        TINT iCmp = Unk7F0534E4Comparator::Compare(pNode->m_Value.m_First, a_szKey);
+        TINT iCmp = AKeyLibraryNameComparator::Compare(pNode->m_Value.m_First, a_szKey);
         if (iCmp == 0) {
             AKeyFrameLibraryManager::LibraryMap::Iterator it(pNode);
             return it;

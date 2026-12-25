@@ -232,7 +232,7 @@ void AGndMotorComponent::TrySpotAround(TINT &a_riTry)
 void AGndMotorComponent::CheckGround()
 {
     if (GetOwner()->GetState() != 20) {
-        TUnkGroundHit oHit;
+        AGroundHit oHit;
         if (FindGroundContact(g_fUnk80195AA0, &oHit)) {
             m_fGroundDistance = oHit.m_fDistance;
             if ((TUINT)(oHit.m_pHit->m_iOwnerKind - 1) <= 1) {
@@ -922,7 +922,7 @@ void AGndMotorComponent::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk)
 
 TINT AGndMotorComponent::FindGroundContact(TFLOAT a_fDistance, void *a_pResult)
 {
-    TUnkGroundHit *pResult = (TUnkGroundHit *)a_pResult;
+    AGroundHit *pResult = (AGroundHit *)a_pResult;
     TFLOAT fDistance = a_fDistance;
     TVector4 vNormal;
     AGndMotorGroundFilter oFilter(pResult != TNULL ? &pResult->m_strGroup : TNULL);

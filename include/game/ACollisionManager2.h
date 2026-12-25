@@ -76,12 +76,12 @@ class ACollisionManager2;
 
 // The empty base that stores the object in lbl_801958E8 before the vtable
 // pointer is set (the address-named static can't be TSingleton's own).
-class TUnk801958E8Singleton {
+class ACollisionManager2Singleton {
 public:
-    TUnk801958E8Singleton();
+    ACollisionManager2Singleton();
 };
 
-class ACollisionManager2 : public TUnk801958E8Singleton {
+class ACollisionManager2 : public ACollisionManager2Singleton {
 public:
     ACollisionManager2();
     virtual ~ACollisionManager2();
@@ -140,7 +140,7 @@ inline ACollisionManager2 *ACollisionManager2::GetSingleton()
     return ms_pSingleton;
 }
 
-inline TUnk801958E8Singleton::TUnk801958E8Singleton()
+inline ACollisionManager2Singleton::ACollisionManager2Singleton()
 {
     ACollisionManager2::ms_pSingleton = static_cast<ACollisionManager2 *>(this);
 }

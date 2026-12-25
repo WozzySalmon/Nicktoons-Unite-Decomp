@@ -11,7 +11,7 @@ class ACounterHudElement;
 // The end-of-level callback holder at AWorldStateView's 0x58. APropTriggerText
 // reaches ShowMessage through slot 12 of the vtable at 0, the slot
 // AGameState puts it in (compare ASBL1SandyEscortState).
-class TUnk80195958Inner {
+class ALevelWorldMessageView {
 public:
     TUINT8 m_aUnk00[0x8];
     TUINT m_uiLevel; // 0x08: the level
@@ -23,7 +23,7 @@ public:
 // The object in lbl_80195958. Only the members the decompiled units read.
 class AWorldStateView : public AGameState {
 public:
-    TUnk80195958Inner *m_pLevelWorld; // 0x58
+    ALevelWorldMessageView *m_pLevelWorld; // 0x58
     TUINT8 m_aUnk5C[4];          // 0x5C..0x5F
     ACounterHudElement *m_pCounter;      // 0x60: ATriggerCounter's counter HUD
     TUINT8 m_aUnk64[0x24];       // 0x64..0x87

@@ -170,7 +170,7 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
 {
     if (m_pEmitter == TNULL)
         return;
-    TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(2,
+    AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(2,
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;

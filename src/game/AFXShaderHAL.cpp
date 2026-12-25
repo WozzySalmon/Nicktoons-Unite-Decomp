@@ -12,8 +12,8 @@
 #include "toshi/TRenderPacket.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TMaterial.h"
-#include "game/TUnk7F050818.h"
-#include "game/TUnk7F050A5C.h"
+#include "game/ADisplayListNode.h"
+#include "game/AFXMeshData.h"
 #include "game/TUnk7F0508F4.h"
 #include "game/TUnk7F050A70.h"
 #include "toshi/TTexture.h"
@@ -334,7 +334,7 @@ void AFXMaterialHAL::PostRender()
 {
 }
 
-void LoadMatrices(TUnk7F050818 *p)
+void LoadMatrices(ADisplayListNode *p)
 {
     for (TINT i = 0; i <= 9 && p->m_aUnkC[i] != 0xFF; i++) {
         TUINT8 b = p->m_aUnkC[i];
@@ -419,7 +419,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     Unk8003BCB0(2, oWhite);
     Unk8003BD98(4, oWhite);
 
-    TUnk7F050A5C *pData = (TUnk7F050A5C *)pMesh->m_pMeshData;
+    AFXMeshData *pData = (AFXMeshData *)pMesh->m_pMeshData;
     Unk8003972C();
     Unk80038EA4(0, 1);
     Unk80038EA4(9, pData->m_iPositionStride);
@@ -459,14 +459,14 @@ TBOOL AFXMeshHAL::Create(void *a_pUnk)
     Validate();
     m_pMeshData = a_pUnk;
     TINT i = 0;
-    TINT count = ((TUnk7F050A5C *)m_pMeshData)->m_iCount;
+    TINT count = ((AFXMeshData *)m_pMeshData)->m_iCount;
     if (i < count) {
         do {
-            TUnk7F050A5C *pData = (TUnk7F050A5C *)m_pMeshData;
-            TUnk7F050818 *pNode = &pData->m_pNodes[i];
+            AFXMeshData *pData = (AFXMeshData *)m_pMeshData;
+            ADisplayListNode *pNode = &pData->m_pNodes[i];
             Unk80015714((void *)pNode->m_iDisplayList, (unsigned int)pNode->m_iDisplayListSize);
             i++;
-        } while (i < ((TUnk7F050A5C *)m_pMeshData)->m_iCount);
+        } while (i < ((AFXMeshData *)m_pMeshData)->m_iCount);
     }
     m_State |= 1;
     return TTRUE;

@@ -25,7 +25,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/AEscortWaypointView.h"
-#include "game/TUnk7F1B8028Callback.h"
+#include "game/ACharacterSearchCallback.h"
 
 extern const TFLOAT lbl_80195CC8;
 
@@ -47,7 +47,7 @@ TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorld
 
 ANTWorldEntity *GetClosestPlayer(APlayerManager *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("GetClosestPlayer__14APlayerManagerRC8TVector4i");
 
-TUnk7F063540Result *CollideRaySolidFast(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
+ACollisionRayHit *CollideRaySolidFast(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
                                 TINT a_iUnk, void *a_pCallback, TINT a_iFlags1, TINT a_iFlags2,
                                 TINT a_iUnk9);
 
@@ -256,14 +256,14 @@ TBOOL AAIBehaviour::GetEnemyPosition(TVector4 *a_pOut)
 
 // Gives the search callback its owner (the original passes the callback's
 // address around: a constructor or a setter; the name is a guess).
-inline TBOOL TUnk7F1B8028Callback::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL ACharacterSearchCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pOwner == (void *)a_pEntity || !a_pEntity->IsCharacter())
         return TFALSE;
     return TTRUE;
 }
 
-static inline void SetOwner(TUnk7F1B8028Callback &a_rCallback, void *a_pOwner)
+static inline void SetOwner(ACharacterSearchCallback &a_rCallback, void *a_pOwner)
 {
     a_rCallback.m_pOwner = a_pOwner;
 }
@@ -279,7 +279,7 @@ void AAIBehaviour::UpdateEnvironment()
         m_oFlags1C.SetBit(0, TFALSE);
         m_oFlags1C.SetBit(1, TFALSE);
     }
-    TUnk7F1B8028Callback oCallback;
+    ACharacterSearchCallback oCallback;
     ::SetOwner(oCallback, m_pOwner);
     TUINT32 uiCount;
     const TVector4 &rPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;

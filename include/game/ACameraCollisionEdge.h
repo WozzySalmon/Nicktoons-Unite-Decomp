@@ -23,7 +23,7 @@ class TModelCollisionData;
 class TMatrix44;
 class TModel;
 
-class TUnk7F05F25C {
+class AModelInstanceHolderView {
 public:
     TUINT8 m_aUnk00[0x4];
     AModelInstanceView *m_pEntity; // 0x4
@@ -53,8 +53,8 @@ public:
 // The singleton's lookup and unregister functions.
 class AModelManagerView {
 public:
-    TUnk7F05F25C *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
-    void DestroyInstance(TUnk7F05F25C *a_pObject) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
+    AModelInstanceHolderView *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
+    void DestroyInstance(AModelInstanceHolderView *a_pObject) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
     static AModelManagerView *ms_pSingleton __asm__("g_pModelManager");
 };
@@ -121,9 +121,9 @@ public:
 // ACameraCollisionEdge's filter. It declares no destructor: the one the
 // compiler writes (fn_7F06FA48, in its vtable lbl_80052B78) only calls the
 // base destructor.
-class TUnk7F06FA48 : public ACollisionObject {
+class ACameraCollisionObject : public ACollisionObject {
 public:
-    TUnk7F06FA48(TObject *a_pOwner, TINT a_iUnk)
+    ACameraCollisionObject(TObject *a_pOwner, TINT a_iUnk)
         : ACollisionObject(a_pOwner, a_iUnk)
     {
     }
@@ -136,9 +136,9 @@ public:
     ACameraCollisionEdge();
     virtual ~ACameraCollisionEdge();
 
-    TUnk7F05F25C *m_pObject;     // 0x04
+    AModelInstanceHolderView *m_pObject;     // 0x04
     TINT m_iUnk08;               // 0x08
-    TUnk7F06FA48 *m_pFilter;     // 0x0C
+    ACameraCollisionObject *m_pFilter;     // 0x0C
     ACollisionModelSet *m_pSet;        // 0x10
     ACollisionModelInstance *m_pList;       // 0x14
 };

@@ -36,7 +36,7 @@
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelManager.h"
 #include "game/AStaticMeshManager.h"
-#include "game/TUnk7F015928.h"
+#include "game/AHudShownState.h"
 #include "game/APowerupData.h"
 #include "game/ASubquestItemManager.h"
 #include "game/AMultiViewportManager.h"
@@ -107,7 +107,7 @@ static TPString8Static s_strMulticam("multicam");
 
 // The save-load unit's file reader (game/SaveLoad.cpp; its name lists four
 // arguments, the code reads five).
-void OpenPack(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, TUnk7F06A114Lists *a_pLists, TBOOL a_bUnk,
+void OpenPack(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, ALevelPackLists *a_pLists, TBOOL a_bUnk,
                  TBOOL a_bUnk2) __asm__("OpenPack__FPviii");
 
 TBOOL UpdatePack(void *a_pLoader);
@@ -129,13 +129,13 @@ void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPP
 
 // The skin textures of the two phase materials: the names of three textures
 // for each slot.
-struct TUnk7F06A114PhaseNames {
+struct APhaseTextureNames {
     const TCHAR *m_szSkin;
     const TCHAR *m_szTable;
     const TCHAR *m_szMask;
 };
 
-extern const TUnk7F06A114PhaseNames g_aPhaseTextureNames[2] __asm__("g_aPhaseTextureNames");
+extern const APhaseTextureNames g_aPhaseTextureNames[2] __asm__("g_aPhaseTextureNames");
 
 ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
@@ -253,7 +253,7 @@ ALevelWorld::~ALevelWorld()
     delete ASSeqController::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;
     delete AAINetwork::ms_pSingleton;
-    delete TUnk7F015928::ms_pSingleton;
+    delete AHudShownState::ms_pSingleton;
     delete AEffectManagers::ms_pSingleton;
     ARenderer::UnloadLighting();
     AStaticMeshManager::ms_pSingleton->ClearItems();
@@ -316,7 +316,7 @@ void ALevelWorld::RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVec
         m_pTerrain = TNULL;
     }
     TRenderInterface::GetSingleton()->FlushDyingResources();
-    TUnk7F04616C oNames;
+    AModelNameList oNames;
     oNames.m_apszNames00 = (const TCHAR **)a_pParams->m_iTerrainNames;
     oNames.m_iNumNames04 = a_pParams->m_iNumTerrainNames;
     oNames.m_pNameVector08 = a_pNames;
@@ -752,7 +752,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         break;
     case LOADINGSTATE_Misc:
         new APlayerManager();
-        new TUnk7F015928();
+        new AHudShownState();
         if (m_iCreatesPlayers != 0)
             CreatePlayers();
         new AMultiViewportManager();
@@ -880,7 +880,7 @@ void ALevelWorld::DestroyPhaseMaterials()
     }
 }
 
-TUnk7F06A114Phase *ALevelWorld::GetPhase(TINT a_iIndex)
+APhaseMaterialSlot *ALevelWorld::GetPhase(TINT a_iIndex)
 {
     return &m_aPhases[a_iIndex];
 }
@@ -903,7 +903,7 @@ inline ALevelCamera::~ALevelCamera()
 
 // The table is defined after the functions: the original writes its strings
 // after every function's constants.
-const TUnk7F06A114PhaseNames g_aPhaseTextureNames[2] = {
+const APhaseTextureNames g_aPhaseTextureNames[2] = {
     { "char\\danny_phase.tga", "char\\danny_phase_table.tga", "char\\danny_phase_mask.tga" },
     { "char\\Gen_phase.tga", "char\\danny_phase_table.tga", "char\\Gen_phase_mask.tga" },
 };

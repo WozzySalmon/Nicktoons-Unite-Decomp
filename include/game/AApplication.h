@@ -26,11 +26,11 @@ class AGameState;
 #include "game/AGUISystem.h"   // at AApplication+0x5C
 
 class TPString8;
-class TUnk7F03AE80Base { // vtable at 0, so the data is in the derived class
+class ASoundManagerViewBase { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
     virtual void Unk2();
-    virtual ~TUnk7F03AE80Base();
+    virtual ~ASoundManagerViewBase();
     virtual TBOOL Init();
     virtual void Unk5();
     virtual bool IsReady();
@@ -39,7 +39,7 @@ public:
     virtual void Unk9();
     virtual void Shutdown();
 };
-class ASoundManagerStartView : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication+0x48
+class ASoundManagerStartView : public ASoundManagerViewBase { // 0xAAF60 bytes, at AApplication+0x48
 public:
     ASoundManagerStartView() __asm__("__13ASoundManager");
     void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
@@ -99,26 +99,26 @@ public:
 // AAnimationBreakpointParticles.h.
 class AParticleManager;
 #include "game/ACameraManager.h"
-class TUnk7F028A38Base { // vtable at 0, so the data is in the derived class
+class AInputMapManagerStartViewBase { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
     virtual void Unk2();
-    virtual ~TUnk7F028A38Base();
+    virtual ~AInputMapManagerStartViewBase();
 };
-class TUnk7F028A38 : public TUnk7F028A38Base { // 0xFC bytes, at AApplication+0x3C
+class AInputMapManagerStartView : public AInputMapManagerStartViewBase { // 0xFC bytes, at AApplication+0x3C
 public:
-    TUnk7F028A38() __asm__("__16AInputMapManager");
+    AInputMapManagerStartView() __asm__("__16AInputMapManager");
     TINT m_unk04[(0xFC - 4) / 4];
 };
 class AEntityHash; // 0x16030 bytes, at AApplication+0x44 (game/AEntityHash.h)
-class TUnk7F039648 { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
+class ASoundBankLoaderView { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
 public:
-    TUnk7F039648() __asm__("__16ASoundBankLoader");
+    ASoundBankLoaderView() __asm__("__16ASoundBankLoader");
     // AWeaponGhostFist reads the first eight words as floats.
     TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
     TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
     TINT m_unk20[(0x34 - 0x20) / 4];
-    virtual ~TUnk7F039648();
+    virtual ~ASoundBankLoaderView();
 };
 class AAnimatableObject;
 class AAnimatableObjectType;
@@ -161,10 +161,10 @@ public:
     TTRB *m_pTrb18;           // 0x18
     Data *m_pMain1C; // 0x1C, the TRB symbol "Main"
 };
-class TUnk7F051598 { // base of TUnk7F0516D4 (constructor fn_7F051598); vtable at 0x20
+class AMoviePlayerView { // base of ABINKMoviePlayerView (constructor fn_7F051598); vtable at 0x20
 public:
     TINT m_unk00[8];
-    virtual ~TUnk7F051598();
+    virtual ~AMoviePlayerView();
     virtual void Unk2();
     virtual void Unk3();
     virtual void Unk4();
@@ -179,9 +179,9 @@ public:
     virtual TBOOL Init();
     virtual void Shutdown();
 };
-class TUnk7F0516D4 : public TUnk7F051598 { // 0x180 bytes, at AApplication+0x64
+class ABINKMoviePlayerView : public AMoviePlayerView { // 0x180 bytes, at AApplication+0x64
 public:
-    static TUnk7F0516D4 *Create() __asm__("Create__16ABINKMoviePlayer"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
+    static ABINKMoviePlayerView *Create() __asm__("Create__16ABINKMoviePlayer"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct AGameSettings {
@@ -392,17 +392,17 @@ public:
     AParticleManager *m_pParticles;
     ACameraManager *m_pCameras;
     ARandom *m_pRandom;
-    TUnk7F028A38 *m_pUnk3C;
+    AInputMapManagerStartView *m_pUnk3C;
     AModelManager *m_pModels;
     AEntityHash *m_pEntityHash;
     ASoundManagerStartView *m_pSoundManager;
-    TUnk7F039648 *m_pUnk4C;
+    ASoundBankLoaderView *m_pUnk4C;
     AAnimatableObjectManager *m_pAnimatables;
     AHudElementManager *m_pHudElements;
     AGameStateController *m_pGameStates;
     AGUISystem *m_pGUISystem;
     AInputDeviceManager *m_pInputDevices;
-    TUnk7F0516D4 *m_pMoviePlayer;
+    ABINKMoviePlayerView *m_pMoviePlayer;
     ASaveFile *m_pSaveFile;
     AGameProgress *m_pProgress;
     TINT m_iSaveSlot;

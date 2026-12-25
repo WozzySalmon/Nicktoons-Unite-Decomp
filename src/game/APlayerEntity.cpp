@@ -1956,51 +1956,51 @@ TINT ToggleInfiniteEnergy()
 // target finder for each kind of target). Each holds the searching player
 // at 4, and answers whether an entity is a valid target. GCC writes their
 // inline functions after the static initialiser.
-class TUnk7F0A77A4 : public AEntityHashCallback {
+class AInteractableCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A77A4(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AInteractableCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-class TUnk7F0A7864 : public AEntityHashCallback {
+class AOtherPlayerCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A7864(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AOtherPlayerCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-class TUnk7F0A78AC : public AEntityHashCallback {
+class AWaterCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A78AC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AWaterCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-class TUnk7F0A7938 : public AEntityHashCallback {
+class AAnyTouchableCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A7938(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AAnyTouchableCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-class TUnk7F0A7A64 : public AEntityHashCallback {
+class AHostileCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A7A64(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AHostileCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-class TUnk7F0A7B3C : public AEntityHashCallback {
+class AAttackablePropCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A7B3C(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AAttackablePropCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
-class TUnk7F0A7BC0 : public AEntityHashCallback {
+class AWeaponTargetCallback : public AEntityHashCallback {
 public:
-    TUnk7F0A7BC0(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    AWeaponTargetCallback(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
@@ -2009,7 +2009,7 @@ public:
 #include "game/TUnk7F0A7CCCPlayer.h"
 
 // The inline callback functions.
-inline TBOOL TUnk7F0A77A4::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AInteractableCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pPlayer == a_pEntity) {
         return 0;
@@ -2026,7 +2026,7 @@ inline TBOOL TUnk7F0A77A4::Accept(ANTWorldEntity *a_pEntity)
     return a_pEntity->CanInteract();
 }
 
-inline TBOOL TUnk7F0A7864::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AOtherPlayerCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pPlayer == a_pEntity) {
@@ -2037,7 +2037,7 @@ inline TBOOL TUnk7F0A7864::Accept(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
-inline TBOOL TUnk7F0A78AC::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AWaterCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pPlayer != a_pEntity) {
@@ -2057,7 +2057,7 @@ inline TBOOL TUnk7F0A78AC::Accept(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
-inline TBOOL TUnk7F0A7938::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AAnyTouchableCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pPlayer != a_pEntity) {
@@ -2073,7 +2073,7 @@ inline TBOOL TUnk7F0A7938::Accept(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
-inline TBOOL TUnk7F0A7A64::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AHostileCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     TClass *pPlayer = &APlayerEntity::ms_oClass;
@@ -2091,7 +2091,7 @@ inline TBOOL TUnk7F0A7A64::Accept(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
-inline TBOOL TUnk7F0A7B3C::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AAttackablePropCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pPlayer != a_pEntity) {
@@ -2105,7 +2105,7 @@ inline TBOOL TUnk7F0A7B3C::Accept(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
-inline TBOOL TUnk7F0A7BC0::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AWeaponTargetCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pPlayer != a_pEntity) {
@@ -2184,15 +2184,15 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
     TUINT32 uiCount = 0;
     AEntityHashResult *pFound = TNULL;
     if (a_iKind == 0) {
-        TUnk7F0A77A4 oCallback(this);
+        AInteractableCallback oCallback(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 6) {
-        TUnk7F0A7864 oCallback(this);
+        AOtherPlayerCallback oCallback(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 3) {
-        TUnk7F0A7938 oCallback(this);
+        AAnyTouchableCallback oCallback(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 5) {
@@ -2200,7 +2200,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         TFLOAT fReach = 0.0f;
         m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
-        TUnk7F0A7A64 oFirst(this);
+        AHostileCallback oFirst(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
             ATargetQuery oQuery = { 0.5f, fRadius };
@@ -2214,7 +2214,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         if (m_iWeapon == 0 && m_iPlayerIndex == 1) {
             fRadius = AGameplayData::ms_pSingleton->m_pPlayerRanges->m_fTimmyTarget;
         }
-        TUnk7F0A7B3C oSecond(this);
+        AAttackablePropCallback oSecond(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
     }
     if (a_iKind == 10) {
@@ -2222,7 +2222,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         TFLOAT fReach = 0.0f;
         m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
-        TUnk7F0A7B3C oFirst(this);
+        AAttackablePropCallback oFirst(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
             ATargetQuery oQuery = { 0.5f, fRadius };
@@ -2233,11 +2233,11 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
                 return oQuery.m_pBest;
             }
         }
-        TUnk7F0A7A64 oSecond(this);
+        AHostileCallback oSecond(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
     }
     if (a_iKind == 1) {
-        TUnk7F0A7BC0 oCallback(this);
+        AWeaponTargetCallback oCallback(this);
         TFLOAT fUnused = 0.0f;
         TFLOAT fReach = 0.0f;
         m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
@@ -2252,7 +2252,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 8) {
-        TUnk7F0A78AC oCallback(this);
+        AWaterCallback oCallback(this);
         pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 9) {
@@ -2360,7 +2360,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x7E: {
         APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
         ATokenManager *pCounters = ATokenManager::ms_pSingleton;
-        TUnk7F0124B0 *pText = &m_oMessage;
+        ATaggedText *pText = &m_oMessage;
         TINT iPlayer = m_iCharacterId;
         pCounters->AddTokens(iPlayer, pPickup->GetAmount());
         {
@@ -2792,7 +2792,7 @@ void APlayerEntity::ResetCommandButton()
 // Slot 166.
 void APlayerEntity::CommandTeam()
 {
-    TUnkGroundHit oHit;
+    AGroundHit oHit;
     if (m_oComponents.GetMotor()->FindGroundContact(0.2f, &oHit) && oHit.m_pHit != TNULL &&
         (oHit.m_pHit->m_iOwnerKind == 1 || oHit.m_pHit->m_iOwnerKind == 2) &&
         oHit.m_pHit->m_pOwner->IsExactly(&APropSeesaw::ms_oClass)) {

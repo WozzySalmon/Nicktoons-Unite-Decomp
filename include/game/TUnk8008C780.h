@@ -5,7 +5,7 @@
 #include "game/APropTrigger.h"
 #include "game/APropWater.h"
 #include "game/ACollisionHitView.h"
-#include "game/TUnk7F1808E0.h"
+#include "game/AFlareCollisionFunctor.h"
 #include "game/AProjectile.h"
 
 // The callback passed to the collision query fn_7F063540. It is the same
@@ -15,10 +15,10 @@
 // own functions are inline and there is no constructor (the original has
 // no out-of-line copy of one), so ProDG writes the vtable, the destructor
 // and Unk5 as local copies after the static initialiser.
-class TUnk8008C780Obj : public ACollisionFunctor {
+class AProjectileCollisionFunctor : public ACollisionFunctor {
 public:
     inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
-    virtual ~TUnk8008C780Obj() {}
+    virtual ~AProjectileCollisionFunctor() {}
 
     // The spray projectile: its TObject part (at +8) is passed to what it
     // hits.

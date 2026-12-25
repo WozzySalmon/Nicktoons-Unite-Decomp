@@ -141,7 +141,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         TVector4 vExtra = vDirection * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeSpeed;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 1.0f;
-        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
+        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
         if (pProjectile) {
             // Type 0x11 is the charged freeze-ray projectile.
             ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<TUnk7F183518 *>(m_pEntity));
@@ -151,7 +151,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     else {
         TVector4 vDirection = a_rVec * (fDamage * 0.5f + AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed);
         vDirection.w = 1.0f;
-        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
+        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)
             // Type 0x10 is the freeze-ray projectile.
             ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<TUnk7F1820F8Obj *>(m_pEntity), 0);

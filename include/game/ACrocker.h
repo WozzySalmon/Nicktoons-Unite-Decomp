@@ -4,7 +4,7 @@
 #include "game/AEnemyBoss.h"
 #include "game/AModelInstance.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F1E2298.h"
+#include "game/AWanderingOffset.h"
 #include "game/ALinearPair.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
@@ -119,7 +119,7 @@ public:
     AParticleSystemGeneric *m_pShieldEffectB;            // 0x590: shield effect
     TUINT8 m_aUnk594[0xC];                // 0x594..0x5AF
     TVector4 m_vFallTarget;                    // 0x5A0
-    TUnk7F1E2298 m_oWanderOffset;                // 0x5B0
+    AWanderingOffset m_oWanderOffset;                // 0x5B0
     TUINT8 m_aUnk5F4[0xC];                 // 0x5F4..0x5FF
     TVector4 m_vFallVelocity;                    // 0x600
     TVector4 m_vAimPoint;                    // 0x610: aim point

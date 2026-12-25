@@ -6,26 +6,26 @@
 
 // --- The pool of 0x50-byte blocks and its owners.
 
-typedef TStack<TUnk7F062634Block *, 0x80> BlockStack;
+typedef TStack<ACollisionHitBlock *, 0x80> BlockStack;
 
-typedef TStack<TUnk7F062758 *, 5> OwnerStack;
+typedef TStack<ACollisionHitBlockOwner *, 5> OwnerStack;
 
 TUnk7F062634Pool g_oCollisionHitPool(-1);
 
 // Defined at the end, in the original's order.
-template<> void TUnk7F062634Pool::Push(TUnk7F062634Block *const &a_rItem);
+template<> void TUnk7F062634Pool::Push(ACollisionHitBlock *const &a_rItem);
 template<> TBOOL TUnk7F062634Pool::IsEmpty() const;
-template<> TUnk7F062634Block *&TUnk7F062634Pool::Top();
-template<> TUnk7F062634Block *&TUnk7F062634Pool::Pop();
+template<> ACollisionHitBlock *&TUnk7F062634Pool::Top();
+template<> ACollisionHitBlock *&TUnk7F062634Pool::Pop();
 template<> TBOOL BlockStack::IsFull() const;
-template<> void BlockStack::Push(TUnk7F062634Block *const &a_rItem);
-template<> TUnk7F062634Block *&BlockStack::Pop();
+template<> void BlockStack::Push(ACollisionHitBlock *const &a_rItem);
+template<> ACollisionHitBlock *&BlockStack::Pop();
 template<> TBOOL BlockStack::IsEmpty() const;
-template<> TUnk7F062634Block *&BlockStack::Top();
-template<> void OwnerStack::Push(TUnk7F062758 *const &a_rItem);
+template<> ACollisionHitBlock *&BlockStack::Top();
+template<> void OwnerStack::Push(ACollisionHitBlockOwner *const &a_rItem);
 template<> TBOOL OwnerStack::IsEmpty() const;
-template<> TUnk7F062758 *&OwnerStack::Top();
-template<> TUnk7F062758 *&OwnerStack::Pop();
+template<> ACollisionHitBlockOwner *&OwnerStack::Top();
+template<> ACollisionHitBlockOwner *&OwnerStack::Pop();
 template<> TBOOL OwnerStack::IsFull() const;
 
 void CreateHitBlocks()
@@ -33,7 +33,7 @@ void CreateHitBlocks()
     for (TINT i = 0; i < 0x400; i++) {
         TINT *piBlock = static_cast<TINT *>(TMalloc(0x50, TNULL, TNULL, -1));
         *piBlock = 2;
-        TUnk7F062634Block *pBlock = reinterpret_cast<TUnk7F062634Block *>(piBlock);
+        ACollisionHitBlock *pBlock = reinterpret_cast<ACollisionHitBlock *>(piBlock);
         g_oCollisionHitPool.Push(pBlock);
     }
 }
@@ -69,22 +69,22 @@ TINT GetCollisionMask(const TCHAR *a_szName)
     return 0;
 }
 
-TUnk7F062758::TUnk7F062758(TINT a_iUnk00)
+ACollisionHitBlockOwner::ACollisionHitBlockOwner(TINT a_iUnk00)
 {
     m_iUnk00 = a_iUnk00;
     m_oFree.m_iTop = -1;
 }
 
-TUnk7F062758::~TUnk7F062758()
+ACollisionHitBlockOwner::~ACollisionHitBlockOwner()
 {
     ReturnAllBlocks();
 }
 
-TUnk7F062634Block *TUnk7F062758::NewBlock(TINT a_iValue)
+ACollisionHitBlock *ACollisionHitBlockOwner::NewBlock(TINT a_iValue)
 {
     if (g_oCollisionHitPool.IsEmpty() || m_oFree.IsFull())
         return TNULL;
-    TUnk7F062634Block *pBlock = TNULL;
+    ACollisionHitBlock *pBlock = TNULL;
     pBlock = g_oCollisionHitPool.Top();
     g_oCollisionHitPool.Pop();
     pBlock->m_iUnk00 = a_iValue;
@@ -92,7 +92,7 @@ TUnk7F062634Block *TUnk7F062758::NewBlock(TINT a_iValue)
     return pBlock;
 }
 
-void TUnk7F062758::ReturnBlocks()
+void ACollisionHitBlockOwner::ReturnBlocks()
 {
     while (!m_oFree.IsEmpty()) {
         g_oCollisionHitPool.Push(m_oFree.Top());
@@ -100,7 +100,7 @@ void TUnk7F062758::ReturnBlocks()
     }
 }
 
-void TUnk7F062758::ReturnAllBlocks()
+void ACollisionHitBlockOwner::ReturnAllBlocks()
 {
     while (!m_oFree.IsEmpty()) {
         g_oCollisionHitPool.Push(m_oFree.Top());
@@ -112,7 +112,7 @@ ACollisionHitPool::ACollisionHitPool()
     : m_oFree(-1), m_oInUse(-1)
 {
     for (TINT i = 0; i < 5; i++) {
-        TUnk7F062758 *pOwner = new TUnk7F062758(0);
+        ACollisionHitBlockOwner *pOwner = new ACollisionHitBlockOwner(0);
         m_oFree.Push(pOwner);
     }
 }
@@ -126,11 +126,11 @@ ACollisionHitPool::~ACollisionHitPool()
     }
 }
 
-TUnk7F062758 *ACollisionHitPool::NewOwner(TINT a_iUnk)
+ACollisionHitBlockOwner *ACollisionHitPool::NewOwner(TINT a_iUnk)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
-    TUnk7F062758 *pOwner = TNULL;
+    ACollisionHitBlockOwner *pOwner = TNULL;
     pOwner = m_oFree.Top();
     m_oFree.Pop();
     pOwner->m_iUnk00 = a_iUnk;
@@ -138,7 +138,7 @@ TUnk7F062758 *ACollisionHitPool::NewOwner(TINT a_iUnk)
     return pOwner;
 }
 
-void ACollisionHitPool::ReturnOwner(TUnk7F062758 *a_pOwner)
+void ACollisionHitPool::ReturnOwner(ACollisionHitBlockOwner *a_pOwner)
 {
     m_oInUse.Pop();
     a_pOwner->ReturnBlocks();
@@ -148,7 +148,7 @@ void ACollisionHitPool::ReturnOwner(TUnk7F062758 *a_pOwner)
 void ACollisionHitPool::ReturnOwners()
 {
     while (!m_oInUse.IsEmpty()) {
-        TUnk7F062758 *pOwner = m_oInUse.Top();
+        ACollisionHitBlockOwner *pOwner = m_oInUse.Top();
         m_oInUse.Pop();
         pOwner->ReturnBlocks();
         m_oFree.Push(pOwner);
@@ -158,7 +158,7 @@ void ACollisionHitPool::ReturnOwners()
 void ACollisionHitPool::Clear()
 {
     while (!m_oInUse.IsEmpty()) {
-        TUnk7F062758 *pOwner = m_oInUse.Top();
+        ACollisionHitBlockOwner *pOwner = m_oInUse.Top();
         m_oInUse.Pop();
         pOwner->ReturnBlocks();
         pOwner->ReturnAllBlocks();
@@ -167,7 +167,7 @@ void ACollisionHitPool::Clear()
 }
 
 // The instances, in the original's order.
-template<> void TUnk7F062634Pool::Push(TUnk7F062634Block *const &a_rItem)
+template<> void TUnk7F062634Pool::Push(ACollisionHitBlock *const &a_rItem)
 {
     m_iTop++;
     if (m_iTop <= 0x3FF)
@@ -179,12 +179,12 @@ template<> TBOOL TUnk7F062634Pool::IsEmpty() const
     return m_iTop < 0;
 }
 
-template<> TUnk7F062634Block *&TUnk7F062634Pool::Top()
+template<> ACollisionHitBlock *&TUnk7F062634Pool::Top()
 {
     return m_aItems[m_iTop];
 }
 
-template<> TUnk7F062634Block *&TUnk7F062634Pool::Pop()
+template<> ACollisionHitBlock *&TUnk7F062634Pool::Pop()
 {
     return m_aItems[m_iTop--];
 }
@@ -194,14 +194,14 @@ template<> TBOOL BlockStack::IsFull() const
     return m_iTop >= 0x7F;
 }
 
-template<> void BlockStack::Push(TUnk7F062634Block *const &a_rItem)
+template<> void BlockStack::Push(ACollisionHitBlock *const &a_rItem)
 {
     m_iTop++;
     if (m_iTop <= 0x7F)
         m_aItems[m_iTop] = a_rItem;
 }
 
-template<> TUnk7F062634Block *&BlockStack::Pop()
+template<> ACollisionHitBlock *&BlockStack::Pop()
 {
     return m_aItems[m_iTop--];
 }
@@ -211,12 +211,12 @@ template<> TBOOL BlockStack::IsEmpty() const
     return m_iTop < 0;
 }
 
-template<> TUnk7F062634Block *&BlockStack::Top()
+template<> ACollisionHitBlock *&BlockStack::Top()
 {
     return m_aItems[m_iTop];
 }
 
-template<> void OwnerStack::Push(TUnk7F062758 *const &a_rItem)
+template<> void OwnerStack::Push(ACollisionHitBlockOwner *const &a_rItem)
 {
     m_iTop++;
     if (m_iTop <= 4)
@@ -228,12 +228,12 @@ template<> TBOOL OwnerStack::IsEmpty() const
     return m_iTop < 0;
 }
 
-template<> TUnk7F062758 *&OwnerStack::Top()
+template<> ACollisionHitBlockOwner *&OwnerStack::Top()
 {
     return m_aItems[m_iTop];
 }
 
-template<> TUnk7F062758 *&OwnerStack::Pop()
+template<> ACollisionHitBlockOwner *&OwnerStack::Pop()
 {
     return m_aItems[m_iTop--];
 }

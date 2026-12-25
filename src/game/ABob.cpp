@@ -781,7 +781,7 @@ void ABob::DripWater()
     }
     TVector4 vVelocity;
     m_oComponents.m_pMotor->GetVelocity(vVelocity);
-    TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
+    AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
     if (pProjectile == TNULL)
         return;
     AParticle *pParticle = m_pDripEmitter->EmitOne();

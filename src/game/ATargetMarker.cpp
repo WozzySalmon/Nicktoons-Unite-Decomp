@@ -14,14 +14,14 @@
 
 // The unit declares only what it uses of the camera manager: the camera manager's current camera, whose world position is the
 // vector at 0x40 (AFreeCamera's matrix translation).
-struct TUnk7F0882E4Camera {
+struct ACameraMatrixView {
     TUINT8 m_aUnk00[0x40];
     TVector4 m_vTranslation; // 0x40
 };
 
 class ACameraManager : public TSingleton<ACameraManager> {
 public:
-    TUnk7F0882E4Camera *GetCurrentCamera();
+    ACameraMatrixView *GetCurrentCamera();
 };
 
 AConsoleVar ATargetMarker::cvIconMaxScale("icon_maxscale", 1.167f);

@@ -12,16 +12,16 @@
 #include "game/TUnk7F2A2D4C.h"
 
 // The 8-byte node inserted in ATerrainInterface's second list.
-class TUnk7F045FB4 : public T2SList<TUnk7F045FB4>::Node {
+class ATerrainModelNode : public T2SList<ATerrainModelNode>::Node {
 public:
-    TUnk7F05F25C *m_pModel; // 0x4
+    AModelInstanceHolderView *m_pModel; // 0x4
 };
 
 // The default skin colour is a function-local static in PreRenderCallback.
 
 // The descriptor passed to fn_7F046124: either an array of names, or a
 // T2DynamicVector<TString8> of names.
-class TUnk7F04616C {
+class AModelNameList {
 public:
     const TCHAR **m_apszNames00;                // 0x0
     TINT m_iNumNames04;                         // 0x4
@@ -29,10 +29,10 @@ public:
 };
 
 // The section's collision list. Its destructor releases the list with mode 2.
-class TUnk7F0468D0 : public ACollisionModelInstance {
+class ATerrainCollisionInstance : public ACollisionModelInstance {
 public:
-    TUnk7F0468D0() : ACollisionModelInstance() {}
-    ~TUnk7F0468D0() { Destruct(2); }
+    ATerrainCollisionInstance() : ACollisionModelInstance() {}
+    ~ATerrainCollisionInstance() { Destruct(2); }
 };
 
 // ATerrainSection (0x2960 bytes): a 4-byte list node, then TObject at 0x4.
@@ -53,7 +53,7 @@ public:
     TCHAR m_sName28D0[0xF];              // 0x28D0
     TUINT8 m_uiFlags28DF;              // 0x28DF
     ACollisionModelSet *m_pCollisionSet28E0; // 0x28E0
-    TUnk7F0468D0 m_oList28E4;    // 0x28E4
+    ATerrainCollisionInstance m_oList28E4;    // 0x28E4
     TUINT8 m_aUnk28F4[0xC];            // 0x28F4
     ACollisionObject m_oFilter2900;        // 0x2900
     TUINT8 m_aUnk2944[0xC];            // 0x2944
@@ -78,7 +78,7 @@ public:
 
     ATerrainSection *AddModel(const TCHAR *a_szName);
     void RemoveSection(T2GenericSList::Node *a_pNode);
-    void LoadSections(TUnk7F04616C *a_pArg);
+    void LoadSections(AModelNameList *a_pArg);
     void RemoveModel(T2GenericSList::Node *a_pNode);
     ATerrainSection *CreateSection(AModelInstanceView *a_pEntity, const TCHAR *a_szName);
     void UpdateSections();
@@ -90,7 +90,7 @@ public:
     TINT m_iUnk44;                 // 0x44
     TFLOAT m_fUnk48;               // 0x48
     TFLOAT m_fUnk4C;               // 0x4C
-    T2SList<TUnk7F045FB4> m_llModels50; // 0x50
+    T2SList<ATerrainModelNode> m_llModels50; // 0x50
     TINT m_iUnk54;                 // 0x54
     TBOOL m_bSectionsChanged;                // 0x58
 

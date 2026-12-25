@@ -392,7 +392,7 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
     m_pTitle->GetText()->SetText(a_wszText);
     SetBoxText(TS16_LITERAL("\000h\000e\000l\000l\000o\000:\000"));
 
-    TUnk8019565C30 *pHud = AHudData::ms_pSingleton->m_pMessageBox;
+    AHudMessageBoxData *pHud = AHudData::ms_pSingleton->m_pMessageBox;
     TFLOAT fScreenWidth, fScreenHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     m_fTextY = 50.0f;
@@ -533,4 +533,4 @@ inline AMessageBoxBack::AMessageBoxBack(const AMessageBoxBack &a_rOther)
     *this = a_rOther;
 }
 
-inline TUnk7F215A70Frame::TUnk7F215A70Frame() {}
+inline AMessageBoxFrame::AMessageBoxFrame() {}

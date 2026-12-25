@@ -9,14 +9,14 @@
 
 // The current view (the pointer lbl_80195E70): its clip planes and the four
 // corner offsets the particle quads are built from.
-struct TUnk7F221854View {
+struct AParticleViewInfo {
     TUINT8 m_aUnk00[0x80];        // 0x0
     TVector4 m_aPlanes[6];        // 0x80
     TUINT m_uiPlaneCount;         // 0xE0
     TUINT8 m_aUnkE4[0xC];         // 0xE4
     TVector4 m_aCorners[4];       // 0xF0: quad corners 0, 2, 1, 3
 };
-extern TUnk7F221854View *g_pUnk7F221854View __asm__("lbl_80195E70");
+extern AParticleViewInfo *g_pUnk7F221854View __asm__("lbl_80195E70");
 
 // One index of the batch's mesh: the position, colour and UV indices of a
 // vertex (all the same).
@@ -96,6 +96,6 @@ struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {
 // The particle manager's AParticleManager::GetBatch (the view is the
 // manager): the arguments are the fewest vertices a fresh mesh must hold,
 // the vertices wanted and the effect's material.
-AParticleQuadBatch *GetBatch(TUnk7F221854View *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("GetBatch__16AParticleManagerUiUiP10TUnkFxObjD");
+AParticleQuadBatch *GetBatch(AParticleViewInfo *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("GetBatch__16AParticleManagerUiUiP10TUnkFxObjD");
 
 #endif

@@ -4,7 +4,7 @@
 #include "toshi/TMaterial.h"
 
 class ASkinMeshHAL;
-class TUnk7F049C5CTex;
+class ASkinMeshData;
 
 // The skin material (0x58 bytes): as AFXMaterial
 // (include/game/AFXMaterial.h), with one more word. The new functions keep
@@ -30,7 +30,7 @@ public:
 
     BLENDMODE m_eBlendMode; // 0x48
     TINT m_iUnk4C;          // 0x4C
-    TUnk7F049C5CTex *m_pSkinData; // 0x50: the skin data
+    ASkinMeshData *m_pSkinData; // 0x50: the skin data
     ASkinMeshHAL *m_pMesh;    // 0x54: the mesh
 };
 

@@ -2,7 +2,7 @@
 #define TOSHI_TNATIVEFILE_H
 
 #include "toshi/TFile.h"
-#include "toshi/TUnk7F2BB44C.h"
+#include "toshi/TBufferedReader.h"
 #include "dolphin/dvd.h"
 
 // The GameCube's file system on the disc and its files (OpenBarnyard's
@@ -70,7 +70,7 @@ public:
     FileInfo m_oFileInfo;    // 0x8
     TINT m_iSize;            // 0x48
     TINT m_iPosition;        // 0x4C
-    TUnk7F2BB44C m_oReader;  // 0x50
+    TBufferedReader m_oReader;  // 0x50
 };
 
 #endif

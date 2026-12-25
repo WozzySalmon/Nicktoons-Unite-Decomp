@@ -62,7 +62,7 @@ struct AAIProbePolys {
     TINT m_iTop;
 };
 
-// An entry of the cache (TUnk7F062758): the collision object and its
+// An entry of the cache (ACollisionHitBlockOwner): the collision object and its
 // polygons.
 struct AAIProbeEntry {
     ACollisionObject *m_pObject; // 0x0
@@ -71,7 +71,7 @@ struct AAIProbeEntry {
 
 // The cache's entries in use (its TStack at 0x18), read through the
 // stack's Count() and AtUnsafe() (their copies are in game/APropStamper.cpp).
-typedef TStack<TUnk7F062758 *, 5> AAIProbeEntries;
+typedef TStack<ACollisionHitBlockOwner *, 5> AAIProbeEntries;
 
 // The collision callbacks of the probes (OpenToshi's StepFilter,
 // StandablePosCollideFunctor2 and GroundProbeCollideFunctor). Their slots
@@ -133,7 +133,7 @@ inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNo
 // The ray against the polygons of one cache entry: the nearest hit
 // distance is stored (game/ACollisionManager2.cpp).
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP15TUnk7F0672DCSetP21ACollisionFunctorView");
+                  AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP21ACollisionFunctorView");
 
 // The three axes (x, y and z) of the box tests, read as TVector4s (the
 // original's TVector4 is 16-aligned).

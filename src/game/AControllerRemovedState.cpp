@@ -177,17 +177,17 @@ void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)
     Unk7F013E48(a_pDevice);
 }
 
-TINT TUnk7F013FC0List::Size() const
+TINT AControllerRecordList::Size() const
 {
     return m_iLast + 1;
 }
 
-void *&TUnk7F013FC0List::At(TINT a_iIndex)
+void *&AControllerRecordList::At(TINT a_iIndex)
 {
     return m_apItems[a_iIndex];
 }
 
-void TUnk7F013FC0List::PushBack(void *const &a_rpItem)
+void AControllerRecordList::PushBack(void *const &a_rpItem)
 {
     m_iLast++;
     if (m_iLast <= 9)

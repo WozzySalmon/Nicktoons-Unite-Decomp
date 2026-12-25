@@ -1,14 +1,14 @@
-#ifndef GAME_TUNK7F050A5C_H
-#define GAME_TUNK7F050A5C_H
+#ifndef GAME_AFXMESHDATA_H
+#define GAME_AFXMESHDATA_H
 
-#include "game/TUnk7F050818.h"
+#include "game/ADisplayListNode.h"
 
-struct TUnk7F050A5C {
+struct AFXMeshData {
     TINT m_iPositions;
     TINT m_iColours;
     TINT m_iUVs;
     TINT m_iNormals;
-    TUnk7F050818 *m_pNodes; // 0x10
+    ADisplayListNode *m_pNodes; // 0x10
     TINT m_iCount;          // 0x14
     TUINT8 m_aPad18[4];     // 0x18
     TUINT8 m_iPositionFraction;        // 0x1C

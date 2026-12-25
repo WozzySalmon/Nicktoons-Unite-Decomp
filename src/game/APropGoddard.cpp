@@ -2,7 +2,7 @@
 // (include/game/APropGoddard.h).
 
 #include <new>
-#include "game/TUnk7F12FBC8.h"
+#include "game/APropGoddardStripped.h"
 #include "game/AAnimatableObject.h"
 #include "game/AApplication.h"
 #include "game/ANamedAnimationSet.h"

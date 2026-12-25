@@ -35,7 +35,7 @@ static inline ASubquestItem *Get(const ASubquestItemManager::Iterator &a_rIterat
 }
 
 // Adds an entry to the sorted table (after any with the same number).
-static inline void AddEntry(TUnk80195D08Table &a_rTable, TINT a_iNumber, const TUnk80195D08Info &a_rcInfo)
+static inline void AddEntry(ASubquestItemTable &a_rTable, TINT a_iNumber, const ASubquestItemInfo &a_rcInfo)
 {
     TBOOL bNotUnique = TFALSE;
     ASubquestItem oEntry(a_iNumber, a_rcInfo);
@@ -53,7 +53,7 @@ ASubquestItemManager::~ASubquestItemManager()
 
 void ASubquestItemManager::InitItems()
 {
-    TUnk80195D08Info oInfo;
+    ASubquestItemInfo oInfo;
 
     oInfo.m_szName = "GhostRat";
     oInfo.m_uiColour = 0x28E500FF;

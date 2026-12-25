@@ -7,7 +7,7 @@ class AAnimationBreakpoint;
 class AAnimationBreakpoint;
 class AAnimationBreakpointFrame;
 class TClass;
-class TUnk7F16D7CC;
+class AProjectileShotView;
 
 // ASyndicateGrunt (0x430 bytes) is registered in game/Unk7F0C877C.cpp. Its
 // main vtable is lbl_8005E500, whose only differences from AEnemy's
@@ -56,7 +56,7 @@ public:
     TFLOAT m_fIdleDelay;        // 0x414
     TINT m_iUnk418;          // 0x418
     TFLOAT m_fBombHoldTime;        // 0x41C
-    TUnk7F16D7CC *m_pBomb; // 0x420
+    AProjectileShotView *m_pBomb; // 0x420
     TINT m_iUnk424;          // 0x424
     TINT m_iUnk428;          // 0x428
     TUINT8 m_aUnk42C[4];     // 0x42C..0x42F

@@ -9,7 +9,7 @@
 // lbl_800A6170 at +0x2C; the base of that table is lbl_800A62E0, whose slots
 // 5, 9 and 20 have the same functions. No Toshi decomp names the class, so it
 // keeps the address of its vtable.
-class TUnk800A6170Data {
+class ARibbonParticlesViewData {
 public:
     TUINT16 m_uNumPoints;      // 0x0: AProjectileGhostFist reads it as a count
     TUINT8 m_aUnk02[0xE];  // 0x2..0xF
@@ -17,7 +17,7 @@ public:
     TUINT8 m_aUnk20[0xC];  // 0x20..0x2B
 };
 
-class ARibbonParticlesView : public TUnk800A6170Data {
+class ARibbonParticlesView : public ARibbonParticlesViewData {
 public:
     // Members whose code is still the original's, named after their own
     // functions; the pickup calls all three with the effect as r3.

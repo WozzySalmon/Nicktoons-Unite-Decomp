@@ -17,7 +17,7 @@
 #include "game/AEntityHash.h"
 #include "game/AProjectileManager.h"
 #include "game/AIceCubeManager.h"
-#include "game/TUnk8008BBF0.h"
+#include "game/AFreezableCallback.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
@@ -186,7 +186,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
             }
 
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f) {
-                TUnk8008BBF0 oCallback;
+                AFreezableCallback oCallback;
                 TUINT32 uiCount = 0;
                 AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&vHit, AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeRadius,
                         &uiCount, &oCallback, 0, 0x1F4, 0);
@@ -214,7 +214,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     TVector4 vShard(vShardStart);
                     vShard += vAxis * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeShardSpread;
                     vAxis *= AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed;
-                    TUnk7F16D7CC *pShard = AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
+                    AProjectileShotView *pShard = AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
                     if (pShard)
                         ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pCharger, 1);
                 }

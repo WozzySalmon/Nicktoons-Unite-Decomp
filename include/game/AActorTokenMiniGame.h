@@ -13,7 +13,7 @@ class AEntityParams;
 
 // The second argument of slot 43: a word at 0 and a world entity at 4. The
 // original reads both directly from the pointer it receives.
-class TUnk7F1A1D24Arg {
+class ATokenGameMessage {
 public:
     TINT m_iUnk0;
     ANTWorldEntity *m_pUnk4;

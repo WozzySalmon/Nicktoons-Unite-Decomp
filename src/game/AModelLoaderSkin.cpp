@@ -36,7 +36,7 @@
 
 // The data a mesh is made from: the name of its material is at one offset in
 // each kind.
-struct TUnkSkinMeshData {
+struct ASkinMeshFileView {
     TUINT8 m_aUnk00[0x14];
     const TCHAR *m_szMaterial; // 0x14
 };
@@ -55,9 +55,9 @@ void AModelLoader::LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, T
         // the original. See docs/prodg/loops_branches_sched.md.
         TMaterial *pMaterial = TNULL;
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
-        TUnkSkinMeshData *pData = static_cast<TUnkSkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
+        ASkinMeshFileView *pData = static_cast<ASkinMeshFileView *>(a_pTRB->GetSymbolAddress(szName));
         ASkinMesh *pMesh = pShader->CreateMesh(0);
-        static_cast<ASkinMeshHAL *>(pMesh)->Create(reinterpret_cast<TUnk7F049C5CTex *>(pData));
+        static_cast<ASkinMeshHAL *>(pMesh)->Create(reinterpret_cast<ASkinMeshData *>(pData));
         pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);

@@ -67,7 +67,7 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     oDirectionMatrix.GetTranslation() = vPosition;
     oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
 
-    TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
+    AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
         void *pEffect = (void *)AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
         pProjectile->SetUp(m_pEntity, m_iCharged, pEffect);

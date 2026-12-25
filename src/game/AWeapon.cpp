@@ -16,9 +16,9 @@ TDEFINE_CLASS(AWeapon, TObject, 0x10000, 4);
 
 // The callback the entity search calls for each candidate. Its vtable is the
 // table at 0x8008C9E8; the object keeps the weapon's entity at +4.
-class TUnk8008C9E8 : public AEntityHashCallback {
+class AWeaponHitCallback : public AEntityHashCallback {
 public:
-    TUnk8008C9E8(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
+    AWeaponHitCallback(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity; // 0x4
@@ -91,7 +91,7 @@ TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
 
 TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit)
 {
-    TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
+    AWeaponHitCallback oSearch((ANTWorldEntity *)m_pEntity);
 
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius((TUINT8 *)m_pEntity + 0x60, a_fMaxDist,
@@ -137,7 +137,7 @@ void AWeapon::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     }
 }
 
-inline TBOOL TUnk8008C9E8::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL AWeaponHitCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TBOOL bResult;
     if (m_pEntity == a_pEntity)

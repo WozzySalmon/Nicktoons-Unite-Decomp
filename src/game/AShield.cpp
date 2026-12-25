@@ -76,7 +76,7 @@ AShield::~AShield()
     if (m_pModel168) {
         AModelInstance *pModel = m_pModel168.Get();
         m_pModel168 = TNULL;
-        AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
+        AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);

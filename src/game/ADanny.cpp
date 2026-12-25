@@ -61,12 +61,12 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // after this unit's static initialiser. Defined here, after ADanny's class,
 // so its vtable comes first in .rodata (vtables come out in the reverse of
 // the classes' order).
-class TUnk7F095728 : public AEntityHashCallback {
+class APossessableCallback : public AEntityHashCallback {
 public:
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 };
 
-inline TBOOL TUnk7F095728::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL APossessableCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (a_pEntity->IsA(&AEnemy::ms_oClass)) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)a_pEntity - 0x10);
@@ -1120,7 +1120,7 @@ extern TFLOAT lbl_801959F4;
 TBOOL ADanny::CanUseSpecial()
 {
     if (CanPossess() == 1) {
-        TUnk7F095728 oCallback;
+        APossessableCallback oCallback;
         TUINT32 uiCount;
         AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, lbl_801959F4, &uiCount, &oCallback, 0, 500, 0);
         return uiCount != 0;
@@ -1134,7 +1134,7 @@ void ADanny::UseSpecial(TINT a_iUnk)
         return;
     if (CanPossess() == 0)
         return;
-    TUnk7F095728 oCallback;
+    APossessableCallback oCallback;
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, lbl_801959F8, &uiCount,
                                                                           &oCallback, 0, 500, 0);

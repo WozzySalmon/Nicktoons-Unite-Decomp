@@ -158,7 +158,7 @@ public:
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
 // bytes, T2GUITextBox in game/AGUIFadingText.h); only the fields this unit
 // writes are declared.
-class TUnk7F20E4B0Text {
+class T2GUITextBoxView {
 public:
     TUINT8 m_aUnk00[0x3C];
     TUINT32 m_uiColour; // 0x3C
@@ -182,7 +182,7 @@ public:
     TVector4 m_vUnk70;          // 0x70
     TVector4 m_vUnk80;          // 0x80
     TUINT8 m_aUnk90[0x28];      // 0x90..0xB7
-    TUnk7F20E4B0Text m_oText;   // 0xB8..0x11B
+    T2GUITextBoxView m_oText;   // 0xB8..0x11B
 };
 // A stand-in of the menu picture (game/AGUIPicture.h has the real class);
 // left out when that header came first.
@@ -299,7 +299,7 @@ public:
 
 // The rectangles the overlay-shadow element keeps its two parts inside
 // (ints at 0x8..0x14; PlaceArrow passes their widths and heights).
-class TUnk7F01DBCCRect {
+class AMarkerBounds {
 public:
     TFLOAT GetWidth() const { return m_iRight - m_iLeft; }
     TFLOAT GetHeight() const { return m_iBottom - m_iTop; }
@@ -355,8 +355,8 @@ public:
     TINT m_iTextShown;                // 0x30
     TINT m_iArrowShown;                // 0x34
     TINT m_iUnk38;                // 0x38
-    TUnk7F01DBCCRect *m_pArrowRect;   // 0x3C: set by the owner
-    TUnk7F01DBCCRect *m_pSecondArrowRect;   // 0x40
+    AMarkerBounds *m_pArrowRect;   // 0x3C: set by the owner
+    AMarkerBounds *m_pSecondArrowRect;   // 0x40
     AGUIPicture *m_pElement44;  // 0x44
     AGUIPicture *m_pElement48;  // 0x48
     const TINT *m_piArrowLayout;        // 0x4C: [0] an offset, [2] the scroll limit

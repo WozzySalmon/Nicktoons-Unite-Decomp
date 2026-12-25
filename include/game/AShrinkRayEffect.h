@@ -25,7 +25,7 @@ public:
 };
 
 // A hit from a character the shrink ray found: where it starts.
-struct TUnk7F1E28BCCandidate {
+struct AShrinkRayCandidate {
     TINT m_iIndex;      // 0x00: the beam it starts from, or -1
     TUINT8 m_aUnk04[0xC];
     TVector4 m_vPos;    // 0x10

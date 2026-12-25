@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TInputInterface.h"
-#include "game/TUnk7F0124B0.h"
+#include "game/ATaggedText.h"
 
 class AFrontEndMainMenuState;
 class AGUIMenu;
@@ -293,7 +293,7 @@ public:
     TUINT8 m_aUnk20[0xC0];    // 0x20
     Entry m_aEntries[3];      // 0xE0
     TBOOL m_bDisableEmpty;    // 0xF8
-    TUnk7F0124B0 m_aTexts[4]; // 0xFC: the entries' texts
+    ATaggedText m_aTexts[4]; // 0xFC: the entries' texts
 };
 
 // The save screen (0x308 bytes, game/ASaveGameScreen.cpp, title text 0xF6):

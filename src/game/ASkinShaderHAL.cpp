@@ -470,13 +470,13 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     }
     Unk8003972C();
 
-    TUnk7F049C5CTex *pTex = pMesh->m_pMeshData;
+    ASkinMeshData *pTex = pMesh->m_pMeshData;
     Unk80038EA4(0, 1);
     Unk80038EA4(9, pTex->m_bPositionStride);
     Unk80038EA4(0xA, pTex->m_bNormalStride);
     Unk80038EA4(0xD, pTex->m_bUVStride);
 
-    TUnk7F049C5CTex *pData = pMesh->m_pMeshData;
+    ASkinMeshData *pData = pMesh->m_pMeshData;
     Unk80039764(0, 9, 1, 3, pData->m_bPositionFraction);
     Unk80039764(0, 0xA, 0, 1, 6);
     Unk80039764(0, 0xD, 1, 3, 8);
@@ -486,12 +486,12 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;
-    TUnk7F049C5CTable *pTable = pMesh->m_pMeshData->m_pTable;
-    TUnk7F049C5CEntry *pEntries = pTable->m_pEntries;
+    ABoneWeightTable *pTable = pMesh->m_pMeshData->m_pTable;
+    ABoneWeights *pEntries = pTable->m_pEntries;
     TINT iNum = pTable->m_iCount;
 
     for (TINT i = 0; i < iNum; i++) {
-        TUnk7F049C5CEntry *pEntry = &pEntries[i];
+        ABoneWeights *pEntry = &pEntries[i];
         TGXMatrix oInverse;
         TMatrix44 oMatrix;
         TINT iCount = pEntry->m_uiNumBones;
@@ -522,7 +522,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         pData->m_pMatrices[i].LoadMatrices();
 }
 
-TBOOL ASkinMeshHAL::Create(TUnk7F049C5CTex *a_pData)
+TBOOL ASkinMeshHAL::Create(ASkinMeshData *a_pData)
 {
     Validate();
     m_pMeshData = a_pData;

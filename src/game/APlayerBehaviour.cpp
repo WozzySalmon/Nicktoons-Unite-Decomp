@@ -15,7 +15,7 @@
 #include "game/AEnemyBoss.h"
 #include "game/AGiantClam.h"
 #include "game/AAIPathFinder.h"
-#include "game/TUnk7F0B2760.h"
+#include "game/ATeleportBlockerFunctor.h"
 #include "game/AAIBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AGhostGuard.h"
@@ -194,7 +194,7 @@ TINT APlayerBehaviour::CheckOffScreen()
 {
     if (m_iUnkF0 != 0)
         return 0;
-    TUnk7F0B2760 oFilter;
+    ATeleportBlockerFunctor oFilter;
     oFilter.m_bBlocked = TFALSE;
     oFilter.m_iAllowsIntoArea = 1;
     oFilter.m_iAllowsOutOfArea = 0;
@@ -755,7 +755,7 @@ TBOOL ATeleportSearch::UpdateSearch()
     TINT iCount = 0;
     TVector4 vDelta;
     ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-    TUnk7F0B2760 oFilter;
+    ATeleportBlockerFunctor oFilter;
     for (; m_itCandidate != itEnd; ++m_itCandidate, iCount++) {
         if (iCount >= s_iAPlayerBehaviourMaxNodes)
             return TTRUE;
@@ -800,7 +800,7 @@ AAITargetRegistry s_aAPlayerBehaviourList;
 
 // Inline (only the vtable needs it), so GCC writes it after the static
 // initialiser, as in the original unit.
-inline TBOOL TUnk7F0B2760::HitNonSolidObject(ACollisionObject *a_pHit)
+inline TBOOL ATeleportBlockerFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pOwner->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(

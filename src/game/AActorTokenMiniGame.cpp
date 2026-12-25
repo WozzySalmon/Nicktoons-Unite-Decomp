@@ -215,7 +215,7 @@ void AActorTokenMiniGame::OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *
 void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (a_pUnk2) {
-        TUnk7F1A1D24Arg *pArg = static_cast<TUnk7F1A1D24Arg *>(a_pUnk2);
+        ATokenGameMessage *pArg = static_cast<ATokenGameMessage *>(a_pUnk2);
         if (pArg->m_iUnk0 == 2) {
             SetPosition(pArg->m_pUnk4->m_vTranslation);
             ResetComponents();

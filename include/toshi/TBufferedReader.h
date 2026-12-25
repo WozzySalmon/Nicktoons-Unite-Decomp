@@ -1,5 +1,5 @@
-#ifndef TOSHI_TUNK7F2BB44C_H
-#define TOSHI_TUNK7F2BB44C_H
+#ifndef TOSHI_TBUFFEREDREADER_H
+#define TOSHI_TBUFFEREDREADER_H
 
 #include "toshi/Defines.h"
 
@@ -7,7 +7,7 @@
 // file: TNativeFile (src/toshi/TNativeFile_GC.cpp) reads the disc through
 // it. Its code (0x7F2BB44C-0x7F2BB7EC) is in lib/vmtext_libs and isn't
 // decompiled; the functions keep their address names.
-class TUnk7F2BB44C {
+class TBufferedReader {
 public:
     // Reads a_iSize bytes into a_pBuffer and returns the count read.
     typedef TINT (*t_ReadFunc)(void *a_pBuffer, TINT a_iSize, void *a_pUserData);
@@ -16,8 +16,8 @@ public:
     typedef void (*t_SeekFunc)(TINT a_iOrigin, TINT a_iOffset, void *a_pUserData);
 
     // Allocates a buffer of a_iSize bytes aligned to a_iAlignment.
-    TUnk7F2BB44C(TINT a_iSize, TINT a_iAlignment) __asm__("fn_7F2BB44C");
-    ~TUnk7F2BB44C();
+    TBufferedReader(TINT a_iSize, TINT a_iAlignment) __asm__("fn_7F2BB44C");
+    ~TBufferedReader();
 
     void SetCallbacks(t_ReadFunc a_fnRead, t_SeekFunc a_fnSeek)
     {

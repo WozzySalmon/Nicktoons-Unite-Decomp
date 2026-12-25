@@ -6,7 +6,7 @@
 // The object whose pointer is at g_pPopperData (a table of attack ranges, to
 // judge by APopperBehaviour's slot 14 and AProjectilePopperMine). Only the
 // fields read here are declared.
-class TUnk80195B70Inner {
+class APopperTuning {
 public:
     union {
         TINT m_iUnk0;     // 0x0
@@ -25,8 +25,8 @@ public:
 
 class APopperData {
 public:
-    TUnk80195B70Inner *m_pTuning; // 0x0
-    TUnk80195B70Inner *m_pRanges; // 0x4
+    APopperTuning *m_pTuning; // 0x0
+    APopperTuning *m_pRanges; // 0x4
 
     static APopperData *ms_pSingleton __asm__("g_pPopperData");
 };

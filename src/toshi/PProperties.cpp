@@ -4,20 +4,20 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
-PProperties *TUnk7F284E8C::CreateProperties(void *a_pSymbol)
+PProperties *PRawPropertyReader::CreateProperties(void *a_pSymbol)
 {
     PProperties *pProperties = new PProperties();
     PProperties::LoadFromSymbol(a_pSymbol, *pProperties);
     return pProperties;
 }
 
-PPropertyName *TUnk7F284E8C::CreateName(const TUnk7F284EE0 &a_rcName)
+PPropertyName *PRawPropertyReader::CreateName(const PRawPropertyName &a_rcName)
 {
     return new PPropertyName(TPString8::Create(TStringPools::GetTPString8Pool(), a_rcName.m_szName),
                              TPString8::Create(TStringPools::GetTPString8Pool(), a_rcName.m_szSubName));
 }
 
-PPropertyValueArray *TUnk7F284E8C::CreateArray(const TUnk7F284FCC &a_rcValues)
+PPropertyValueArray *PRawPropertyReader::CreateArray(const PRawPropertyArray &a_rcValues)
 {
     PPropertyValueArray *pArray = new PPropertyValueArray(a_rcValues.m_iCount);
     for (TUINT32 i = 0; i < (TUINT32)a_rcValues.m_iCount; i++) {
@@ -28,12 +28,12 @@ PPropertyValueArray *TUnk7F284E8C::CreateArray(const TUnk7F284FCC &a_rcValues)
     return pArray;
 }
 
-TPString8 TUnk7F284E8C::CreateString(const TUnk7F285290 &a_rcString)
+TPString8 PRawPropertyReader::CreateString(const PRawPropertyString &a_rcString)
 {
     return TPString8::Create(TStringPools::GetTPString8Pool(), a_rcString.m_szString);
 }
 
-PPropertyValue *TUnk7F284E8C::CreateValue(const TUnk7F2852D8Value &a_rcValue)
+PPropertyValue *PRawPropertyReader::CreateValue(const PRawPropertyValue &a_rcValue)
 {
     PPropertyValue *pResult = TNULL;
     switch ((TUINT)a_rcValue.m_sRaw.m_iType) {
@@ -75,12 +75,12 @@ PPropertyValue *TUnk7F284E8C::CreateValue(const TUnk7F2852D8Value &a_rcValue)
 
 TBOOL PProperties::LoadFromSymbol(void *a_pSymbol, PProperties &a_rOut)
 {
-    TUnk7F284E8C &rSymbol = *static_cast<TUnk7F284E8C *>(a_pSymbol);
+    PRawPropertyReader &rSymbol = *static_cast<PRawPropertyReader *>(a_pSymbol);
     TQList<PProperty>::TNode &rRoot = a_rOut.m_llProperties.m_oRoot;
     TINT i = 0;
     while (i < rSymbol.m_iCount) {
-        PPropertyValue *pValue = TUnk7F284E8C::CreateValue(*rSymbol.m_pEntries[i].m_pValue);
-        PPropertyName *pName = TUnk7F284E8C::CreateName(*rSymbol.m_pEntries[i].m_pName);
+        PPropertyValue *pValue = PRawPropertyReader::CreateValue(*rSymbol.m_pEntries[i].m_pValue);
+        PPropertyName *pName = PRawPropertyReader::CreateName(*rSymbol.m_pEntries[i].m_pName);
         PProperty *pProperty = new PProperty(*pName, *pValue);
         pProperty->m_pNext = static_cast<PProperty *>(&rRoot);
         pProperty->m_pPrev = rRoot.m_pPrev;

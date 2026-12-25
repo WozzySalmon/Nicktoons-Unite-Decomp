@@ -6,7 +6,7 @@
 // original's .rodata.
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/TUnk7F1D4124.h"
+#include "game/AWeaponUpgradeInfoStripped.h"
 #include "game/AJimmyUpgradeList.h"
 #include "game/AWanderingValue.h"
 #include "game/T2GUITextBox.h"
@@ -33,9 +33,9 @@ inline void ShakeUpgradeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
 }
 
-class TUnk7F1D4F50 : public T2GUITextBox {
+class AShakingTextBox : public T2GUITextBox {
 public:
-    TUnk7F1D4F50() {}
+    AShakingTextBox() {}
     virtual void Render() { RenderWithCallback((void *)ShakeUpgradeTextCallback); }
     virtual void Tick(TFLOAT a_fDeltaTime)
     {
@@ -149,7 +149,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
 
     m_pPromptRow->GetDimensions(fWidth, fHeight);
 
-    m_pHint = new TUnk7F1D4F50();
+    m_pHint = new AShakingTextBox();
     Unk7F2AE9D0(m_pHint, AMenuFont::ms_pSingleton, fWidth);
     m_pHint->SetAttachment(3, 0);
     m_pHint->SetText(T2Locale::ms_pSingleton->GetString(0x407));

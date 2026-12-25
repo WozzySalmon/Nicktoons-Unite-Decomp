@@ -23,7 +23,7 @@ class TUnk7F23AB94;
 class ASSeqFade;
 
 // An actor of the actor list (Actors.ini): its id and its mesh.
-struct TUnk7F23B224Value {
+struct ASSeqActorInfo {
     // Inline accessors: the copies RemoveUnusedActors reads through them keep their
     // stack slots until the end of the statement.
     const TString8 &GetId() const { return m_strId; }
@@ -44,7 +44,7 @@ struct ASSeqControllerComparator {
 // The actor map: the actor's index in the list and its value. A template
 // instance: its members are written among the unit's other template
 // instances, in the order of first use.
-typedef T2Map<TINT, TUnk7F23B224Value, ASSeqControllerComparator> TUnk7F23C050;
+typedef T2Map<TINT, ASSeqActorInfo, ASSeqControllerComparator> TUnk7F23C050;
 typedef TUnk7F23C050::Pair TUnk7F23B224;
 
 // One of the controller's 16 slots (0x60 bytes). Each takes the next id.

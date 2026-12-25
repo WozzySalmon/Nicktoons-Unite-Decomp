@@ -13,7 +13,7 @@ class TTRB;
 
 // The sky file's "Main" record: two texture names, the dome's two sizes,
 // its rows and columns and eight packed colours.
-class TUnk7F057970File {
+class ASkyDomeFile {
 public:
     const TCHAR *m_szName0; // 0x0
     const TCHAR *m_szName1; // 0x4
@@ -71,7 +71,7 @@ public:
     TINT m_iBlending;
     TINT m_iBlendStarted;
     TTRB *m_pTRB;
-    TUnk7F057970File *m_pSkyData; // 0x1A4: the "Main" symbol of the sky file
+    ASkyDomeFile *m_pSkyData; // 0x1A4: the "Main" symbol of the sky file
     virtual ~ASkyDome();
 } __attribute__((aligned(8)));
 

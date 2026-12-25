@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F1E2298_H
-#define GAME_TUNK7F1E2298_H
+#ifndef GAME_AWANDERINGOFFSET_H
+#define GAME_AWANDERINGOFFSET_H
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
@@ -7,9 +7,9 @@
 // The object constructed by fn_7F1E2298 (its unit is still the original's
 // code). 0x44 bytes: two vectors at 0x20 and 0x30 and a float at 0x40 are
 // reset by fn_7F1E2310.
-class TUnk7F1E2298 {
+class AWanderingOffset {
 public:
-    TUnk7F1E2298(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC);
+    AWanderingOffset(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC);
 
     // Sets the four values at 0 to 0x10 (the last as 1 / a_fD), then resets.
     void Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD);

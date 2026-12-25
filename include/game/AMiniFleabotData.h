@@ -6,7 +6,7 @@
 // The object the sdata pointer at 0x80195B58 points at. MiniFleabot's
 // schedule reads the timing floats in the object it points to (the
 // "data/Enemies/MiniFleabotData.trb" table).
-struct TUnk80195B58Data {
+struct AMiniFleabotTuning {
     union { // 0x00: AMiniFleabotBehaviour's slot 29 returns the float;
         TFLOAT m_fUnk0; // AMiniFleabot's constructor reads it as an integer
         TINT m_iUnk0;
@@ -22,8 +22,8 @@ struct TUnk80195B58Data {
 };
 
 struct AMiniFleabotData {
-    TUnk80195B58Data *m_pTuning; // 0x00
-    TUnk80195B58Data *m_pRanges; // 0x04: the table AMiniFleabotBehaviour reads
+    AMiniFleabotTuning *m_pTuning; // 0x00
+    AMiniFleabotTuning *m_pRanges; // 0x04: the table AMiniFleabotBehaviour reads
 };
 
 extern AMiniFleabotData *g_pMiniFleabotData __asm__("g_pMiniFleabotData");

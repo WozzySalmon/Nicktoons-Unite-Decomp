@@ -11,7 +11,7 @@
 class AMiniFleabotBehaviour;
 class AModelInstance;
 class TPString8;
-class TUnk7F16D7CC;
+class AProjectileShotView;
 class AProjectileFleabotBomb;
 
 // The mini fleabot enemy (0x510 bytes, align 16; TClass parent AEnemy), in

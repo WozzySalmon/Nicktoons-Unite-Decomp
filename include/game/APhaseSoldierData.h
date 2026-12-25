@@ -7,7 +7,7 @@
 // behaviour reads it: the three objects at 0, 4 and 8. The first holds an
 // int and two floats, the third two floats at 0 and 0x10 and two ints at
 // 0x8 and 0xC.
-struct TUnk80195B64A {
+struct APhaseSoldierTuning {
     TINT m_iMaxAttacks;    // 0x0
     TFLOAT m_fUnk4;  // 0x4
     TFLOAT m_fCloseDistance;  // 0x8
@@ -15,7 +15,7 @@ struct TUnk80195B64A {
     TFLOAT m_fHitCooldown; // 0x10: APhaseSoldier's slot 121 stores it
 };
 
-struct TUnk80195B64B {
+struct APhaseSoldierAttackTuning {
     TFLOAT m_fMeleeRange;  // 0x0: APhaseSoldier's slot 11 passes it to AEnemy's slot 173
     TFLOAT m_fMeleeAngle;  // 0x4: an angle (APhaseSoldier's slot 11)
     TINT m_iUnk8;    // 0x8
@@ -24,9 +24,9 @@ struct TUnk80195B64B {
 };
 
 struct APhaseSoldierData {
-    TUnk80195B64A *m_pTuning; // 0x0
-    TUnk80195B64A *m_pBehaviour; // 0x4
-    TUnk80195B64B *m_pAttack; // 0x8
+    APhaseSoldierTuning *m_pTuning; // 0x0
+    APhaseSoldierTuning *m_pBehaviour; // 0x4
+    APhaseSoldierAttackTuning *m_pAttack; // 0x8
 };
 
 extern APhaseSoldierData *g_pPhaseSoldierData __asm__("g_pPhaseSoldierData");

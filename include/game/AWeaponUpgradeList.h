@@ -13,7 +13,7 @@
 // The weapon upgrade menu's list widgets (code in game/AWeaponUpgradeList.cpp).
 
 // A colour packed as 0xRRGGBBAA; fn_7F1D1780 replaces its alpha by a float's.
-struct TUnk7F1D1780 {
+struct APackedColour {
     TUINT32 m_uiValue;
     void SetAlpha(TFLOAT a_fAlpha);
 };

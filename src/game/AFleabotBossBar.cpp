@@ -5,7 +5,7 @@
 #include "game/AFloatHudElement.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk7F015928.h"
+#include "game/AHudShownState.h"
 #include "game/AWorldStateView.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"

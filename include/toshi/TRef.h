@@ -103,7 +103,7 @@ private:
 public:
     // Public: TPString8 holds its pooled string in a TRef, and code that
     // compares pooled pointers or empties a string without a release
-    // reaches it directly (APropShakable, TUnk7F16B0DC).
+    // reaches it directly (APropShakable, AShakableSpawn).
     T *m_pPtr;
 };
 

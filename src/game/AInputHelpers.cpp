@@ -97,13 +97,13 @@ void RumblePlayer(TINT a_iController)
 void RumbleDevice(TObject *a_pDevice)
 {
     if (a_pDevice != TNULL) {
-        const TUnk800B7048Float *pSounds = TNULL;
+        const AVibrationStep *pSounds = TNULL;
         TINT iCount = 0;
         if (AVibratorManager::ms_pSingleton->GetPattern(0, &pSounds, &iCount) == 1) {
             TVibrator *pEntry = reinterpret_cast<TVibrator *>(
                 AInputDeviceManager::ms_pSingleton->GetVibrator(static_cast<TInputDevice *>(a_pDevice)));
             pEntry->RunScript(
-                reinterpret_cast<TInputGCDeviceController::MotorCommand *>(const_cast<TUnk800B7048Float *>(pSounds)),
+                reinterpret_cast<TInputGCDeviceController::MotorCommand *>(const_cast<AVibrationStep *>(pSounds)),
                 iCount);
         }
     }

@@ -117,12 +117,12 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
 // The strafe lines: the number of each line's first point (its
 // "Stage%dstrafe_%.2d" entity) and its direction.
-struct TUnk80129B00 {
+struct AStrafeLine {
     TINT m_iPoint;                                      // 0x0
     TVector4 m_vDirection __attribute__((aligned(16))); // 0x10
 };
 
-static TUnk80129B00 s_aStrafeLines[3] = {
+static AStrafeLine s_aStrafeLines[3] = {
     { 3, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
     { 4, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
     { 5, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
@@ -209,7 +209,7 @@ TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
-void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
+void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 
@@ -670,7 +670,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             vDirection.Negate3();
             vDirection.Multiply(10.0f);
-            TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
+            AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
             if (pShot) {
                 pShot->m_iUnk54 = (TINT)FindClosestFreePlayer();
                 ANTWorldEntity *pEntity = this;
@@ -697,7 +697,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oMatrix;
             GetModelRef(this)->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             vPosition = oMatrix.GetTranslation();
-            TUnk80070460 oAnyPoint;
+            AAnyPositionTest oAnyPoint;
             AStrafePointTest oPastLine(vPosition, TVector4(0.0f, -42.0f, 0.0f, 1.0f), TVector4(3.5f, 6.5f, 2.0f, 1.0f));
             switch (m_iStage) {
             case 0:
@@ -710,7 +710,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             }
             TVector4 vTarget;
             if (PickRandomPoint(m_pWaypointSearch, vTarget)) {
-                TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
+                AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
                     ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
                     pShot->m_pUnk40 = this;
@@ -727,7 +727,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oMatrix;
             GetModelRef(this)->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             vPosition = oMatrix.GetTranslation();
-            TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
+            AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
             if (pShot) {
                 ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
                     APlayerManager::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
@@ -1225,7 +1225,7 @@ void ACrocker::FireMissile(TINT a_iHand)
     vDirection.y = 1.6f;
     vDirection.Normalise();
     vDirection.Multiply(7.5f);
-    TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
+    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
         TVector4 vVelocity;
         switch (a_iHand) {

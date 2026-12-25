@@ -5,11 +5,11 @@
 
 // Placeholder for the object whose pointer is at g_pDoomsdayTrooperData. Only the
 // members the Doomsday trooper's code reads are described here.
-struct TUnk80195AFCEntry {
+struct ADoomsdayTrooperRangesView {
     TFLOAT m_afUnk0[4]; // 0x00..0x0F: three axis values read by slot 19
 };
 
-struct TUnk80195AFCObject {
+struct ADoomsdayTrooperRanges {
     TFLOAT m_afPreferredRange1[4];   // 0x00..0x0F: the three target positions slot 60 reads
     TFLOAT m_fNearDistance;      // 0x10: near distance of the Doomsday trooper's attack
     TFLOAT m_fPreferredMin2;      // 0x14: its Chosen target
@@ -27,8 +27,8 @@ struct TUnk80195AFCObject {
 struct ADoomsdayTrooperData {
     TINT *m_pUnk0; // 0x00
     TINT m_iUnk4;               // 0x04
-    TUnk80195AFCEntry *m_pUnk8; // 0x08
-    TUnk80195AFCObject *m_pUnkC; // 0x0C
+    ADoomsdayTrooperRangesView *m_pUnk8; // 0x08
+    ADoomsdayTrooperRanges *m_pUnkC; // 0x0C
 };
 
 extern ADoomsdayTrooperData *g_pDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");

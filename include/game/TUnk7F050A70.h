@@ -1,12 +1,12 @@
 #ifndef GAME_TUNK7F050A70_H
 #define GAME_TUNK7F050A70_H
 
-#include "game/TUnk7F050A5C.h"
+#include "game/AFXMeshData.h"
 #include "toshi/TMatrix44.h"
 
 struct TUnk7F050A70 {
     TUINT8 m_aPad00[0x20];
-    TUnk7F050A5C *m_pUnk20;
+    AFXMeshData *m_pUnk20;
 };
 
 struct TUnk7F050A74 {

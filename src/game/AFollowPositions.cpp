@@ -132,7 +132,7 @@ AFollowPositionsIterator AFollowPositions::GetIterator(TINT a_iIndex)
 // The empty entry is of a type made from AFollowPosition: that class's
 // constructor gets `this` through a register, not as r1 + 8
 // (docs/prodg/regs_loads_stores.md). The type isn't known.
-struct TUnk7F0A8644Entry : public AFollowPosition {};
+struct AEmptyFollowPosition : public AFollowPosition {};
 
 AFollowPositionsIterator AFollowPositions::EraseEntry(const AFollowPositionsIterator &a_rcIterator)
 {
@@ -141,7 +141,7 @@ AFollowPositionsIterator AFollowPositions::EraseEntry(const AFollowPositionsIter
         m_aEntries[i] = m_aEntries[i + 1];
         i++;
     }
-    m_aEntries[m_iCount - 1] = TUnk7F0A8644Entry();
+    m_aEntries[m_iCount - 1] = AEmptyFollowPosition();
     m_iCount--;
     return AFollowPositionsIterator(this, a_rcIterator.m_iIndex);
 }

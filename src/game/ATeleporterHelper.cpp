@@ -47,7 +47,7 @@ void ATeleporterHelper::PostCreate()
 void ATeleporterHelper::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_pTargetEntity && m_pDestinationEntity) {
-        TUnk7F1AB474 oUnk;
+        ATeleportMessage oUnk;
         oUnk.m_iUnk0 = 2;
         oUnk.m_pDestination = m_pDestinationEntity;
         m_pTargetEntity->OnTriggered(this, &oUnk);

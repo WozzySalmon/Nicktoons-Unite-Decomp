@@ -60,9 +60,9 @@ void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__(
 void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__21AMessageBoxHudElementP12T2GUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP16ACameraWorldView");
-void SetCamera(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__17ACameraControllerP7ACamera");
-void SetFreeMode(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__17ACameraControlleri");
+ACameraControllerView *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP16ACameraWorldView");
+void SetCamera(ACameraControllerView *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__17ACameraControllerP7ACamera");
+void SetFreeMode(ACameraControllerView *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__17ACameraControlleri");
 void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
 void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__17ACameraControllerf");
 

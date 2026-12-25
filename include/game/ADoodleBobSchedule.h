@@ -7,8 +7,8 @@
 
 // The 0x18 bytes at 0x801278F0: a base id followed by one record of the
 // default-schedule table (the class registers the schedule numbered 0x7d).
-struct TUnk801278F0 {
-    TUnk801278F0() { m_iUnk0 = -1; }
+struct ADoodleBobScheduleTable {
+    ADoodleBobScheduleTable() { m_iUnk0 = -1; }
 
     TINT m_iUnk0;
     AAIScheduleRecord m_oRecord;
@@ -36,6 +36,6 @@ public:
 
 inline const TCHAR *ADoodleBobSchedule::UnkStripped() { return ""; }
 
-extern TUnk801278F0 s_oDoodleBobSchedules;
+extern ADoodleBobScheduleTable s_oDoodleBobSchedules;
 
 #endif

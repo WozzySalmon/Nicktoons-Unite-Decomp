@@ -22,7 +22,7 @@ public:
 
 // AGndMotorComponent's ground probe result (slot 14, read by fn_7F0B6F5C):
 // the same three fields and the distance to the ground after the group.
-class TUnkGroundHit {
+class AGroundHit {
 public:
     ACollisionObject *m_pHit;                         // 0x0
     TVector4 m_vNormal __attribute__((aligned(16))); // 0x10

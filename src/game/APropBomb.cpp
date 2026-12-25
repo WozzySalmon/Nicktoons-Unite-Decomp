@@ -3,7 +3,7 @@
 #include <new>
 // These headers' inline functions leave strings in this unit's .rodata.
 #include "toshi/TRenderName.h"
-#include "game/TUnk800745AC.h"
+#include "game/APropBombStripped.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8Static.h"
@@ -25,7 +25,7 @@
 #include "game/APlayerManager.h"
 #include "game/ABombManager.h"
 #include "game/ADefaultCollisionFlags.h"
-#include "game/TUnk7F127678.h"
+#include "game/ABombTargetCallback.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/APlayerEntity.h"
 #include "game/ANTCharEntity.h"
@@ -476,7 +476,7 @@ void APropBomb::HitEntitiesInBlast()
         iType = 0x6C;
         fRadius = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombThrownRadius;
     }
-    TUnk7F127678 oCallback(this);
+    ABombTargetCallback oCallback(this);
     TUINT32 iCount;
     AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &iCount,
                                                                           &oCallback, 0, 500, 0);
@@ -590,7 +590,7 @@ inline TBOOL APropBomb::IsBomb() { return TTRUE; }
 
 inline void APropBomb::SetHeldLook(TINT) { }
 
-inline TBOOL TUnk7F127678::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL ABombTargetCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pBomb == a_pEntity)
         return TFALSE;

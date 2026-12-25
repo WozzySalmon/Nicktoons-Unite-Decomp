@@ -65,7 +65,7 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-TBOOL CreateRenderer(ARenderer *) __asm__("CreateRenderer__12TUnk7F062284");
+TBOOL CreateRenderer(ARenderer *) __asm__("CreateRenderer__14ARendererSetup");
 
 // The movie player's slots up to the one this unit calls.
 class AMoviePlayerSlots {

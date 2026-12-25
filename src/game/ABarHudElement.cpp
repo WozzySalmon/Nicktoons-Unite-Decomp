@@ -107,14 +107,14 @@ void ABarHudElement::UpdateFlash()
     TFLOAT f3 = (TFLOAT)m_oColour90.GetBlue() * 0.00392156886f;
     if (f <= 0.0f) {
         f = 0.0f;
-        TUnk80195668::ms_iValue = 1;
+        ABarHudOrder::ms_iValue = 1;
     }
     TFLOAT fLow = m_oColour8C.GetAlpha() * 0.00392156886f;
     if (f >= fLow) {
         f = fLow;
-        TUnk80195668::ms_iValue = 0;
+        ABarHudOrder::ms_iValue = 0;
     }
-    if (TUnk80195668::ms_iValue == 1)
+    if (ABarHudOrder::ms_iValue == 1)
         f = f + 0.2f;
     else
         f = f - 0.2f;

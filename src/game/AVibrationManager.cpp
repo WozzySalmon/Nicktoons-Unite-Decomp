@@ -23,59 +23,59 @@ AVibratorManager *AVibratorManager::ms_pSingleton = TNULL;
 // The ten controller-glyph tables in this unit's .data. The first has four
 // records, the others two; the values are the floats the game uses for the
 // button prompts (0.25, 0.5, 0.75, 0.1, 0.2, 0.3, 0.4, 0.6, 0.3, 0.6, 0.9).
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs0[4] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs0[4] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.25f, { 0, 0, 0, 1 } },
     { 0.50f, { 0, 0, 0, 0 } },
     { 0.75f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs1[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs1[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.10f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs2[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs2[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.20f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs3[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs3[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.30f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs4[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs4[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.20f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs5[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs5[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.40f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs6[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs6[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.60f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs7[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs7[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.30f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs8[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs8[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.60f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Float s_aUnk7F02FAC8Glyphs9[2] = {
+static AVibrationStep s_aUnk7F02FAC8Glyphs9[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.90f, { 0, 0, 0, 2 } },
 };
 
-static TUnk800B7048Entry s_aUnk7F02FAC8Table[10] = {
+static AVibrationPattern s_aUnk7F02FAC8Table[10] = {
     { s_aUnk7F02FAC8Glyphs0, 4 },
     { s_aUnk7F02FAC8Glyphs1, 2 },
     { s_aUnk7F02FAC8Glyphs2, 2 },
@@ -287,16 +287,16 @@ TINT AVibrationManager::ChooseEffect(TINT a_i0, TINT a_i1)
 
 TFLOAT AVibrationManager::GetEffectLength(TINT a_iIndex)
 {
-    const TUnk800B7048Float *pSounds = TNULL;
+    const AVibrationStep *pSounds = TNULL;
     TINT iCount = 0;
     if (GetEffect(a_iIndex, &pSounds, &iCount) == 1) {
-        const TUnk800B7048Float *pEnd = pSounds + iCount;
+        const AVibrationStep *pEnd = pSounds + iCount;
         return pEnd[-1].m_fValue;
     }
     return -1.0f;
 }
 
-TBOOL AVibrationManager::GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
+TBOOL AVibrationManager::GetEffect(TINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount)
 {
     AVibratorManager *pSingleton = AVibratorManager::ms_pSingleton;
     if (pSingleton != TNULL)
@@ -375,7 +375,7 @@ TVibrator *AVibratorManager::TakeVibrator()
     return TNULL;
 }
 
-TBOOL AVibratorManager::GetPattern(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
+TBOOL AVibratorManager::GetPattern(TUINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount)
 {
     if (a_iIndex <= 9) {
         *a_ppSounds = s_aUnk7F02FAC8Table[a_iIndex].m_pSounds;

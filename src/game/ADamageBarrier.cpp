@@ -18,7 +18,7 @@ ADamageBarrier::~ADamageBarrier()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel != TNULL) {
         m_pModel = TNULL;
-        AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
+        AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pModel);
     }
 
     if (m_pCollision != TNULL) {
@@ -105,7 +105,7 @@ void ADamageBarrier::SetEnabled(TINT a_iUnk)
 
 void ADamageBarrier::TouchEntitiesInside()
 {
-    TUnk7F15E538 oCallback(this);
+    ABarrierTouchCallback oCallback(this);
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.5f, &uiCount,
                                                                          &oCallback, 1, 0x1F4, 0);

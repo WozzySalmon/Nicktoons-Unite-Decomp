@@ -24,8 +24,8 @@ enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
 // constructor clears it with a loop that counts down. The setter takes a bit
 // number and indexes the word with a_iBit / 32 (the original's
 // `li r9, 0; lwzx`); the test IsSet takes a mask.
-struct TUnk7F161D0 {
-    TUnk7F161D0()
+struct AFlagWord {
+    AFlagWord()
     {
         for (TINT i = 0; i >= 0; i--)
             m_au[i] = 0;
@@ -160,7 +160,7 @@ public:
     TUINT8 m_aUnk1C4[4]; // 0x1C4..0x1C7
     TFLOAT m_fDestructionDelay; // 0x1C8, "DestructionDelay"
     TFLOAT m_fDestructionTime; // 0x1CC
-    TUnk7F161D0 m_oFlags1D0; // 0x1D0: flags
+    AFlagWord m_oFlags1D0; // 0x1D0: flags
     TINT m_iType1D4; // 0x1D4
     TPString8 m_strAnimationOnDestroy; // 0x1D8: an animation name
     TPString8 m_strAnimationOnInteract; // 0x1DC

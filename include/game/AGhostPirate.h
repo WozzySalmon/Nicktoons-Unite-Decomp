@@ -9,8 +9,8 @@
 
 class AProjectile;
 class AGhostPirateBehaviour;
-class TUnk7F16D7CC;
-class TUnk7F0DDBACEntity;
+class AProjectileShotView;
+class AGhostPirateTargetView;
 
 // The ghost pirate (0x4B0 bytes, align 16; TClass parent AGhost). Its main
 // vtable is lbl_80065530, the ATriggerUtil base's lbl_80065510 and the
@@ -66,7 +66,7 @@ public:
 
 // A target of the ghost pirate's attack: the pointer at 0x160 is compared
 // with the behaviour's target (fn_7F0DD624). Its unit is still original code.
-class TUnk7F0DDBACEntity : public ANTWorldEntityAnimated {
+class AGhostPirateTargetView : public ANTWorldEntityAnimated {
 public:
     TUINT8 m_aUnk150[0x10]; // 0x150..0x15F
     void *m_pUnk160;        // 0x160

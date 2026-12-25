@@ -188,7 +188,7 @@ TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TF
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    TUnk80195B64B *pData = g_pPhaseSoldierData->m_pAttack;
+    APhaseSoldierAttackTuning *pData = g_pPhaseSoldierData->m_pAttack;
     switch (a_iUnk) {
     case 0x13:
         *a_pf1 = pData->m_fPreferredRange;

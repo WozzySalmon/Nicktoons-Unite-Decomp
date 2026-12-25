@@ -103,7 +103,7 @@ TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
 
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
-void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
+void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
 void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
@@ -766,7 +766,7 @@ void ACalamitous::FireTurretShot()
     if (vToPlayer.MagnitudeSq() > g_pBossData->m_pAttackRanges->m_fCalamitousNear * g_pBossData->m_pAttackRanges->m_fCalamitousNear) {
         m_iStateFinished = 1;
     } else {
-        TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
+        AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
         if (pShot) {
             pShot->m_iUnk54 = (TINT)pPlayer;
             pShot->m_iUnk50 = (TINT) static_cast<ANTCharEntity *>(this);
@@ -914,7 +914,7 @@ void ACalamitous::FireArcShot()
     vVelocity.Normalise();
     vVelocity.Multiply(3.0f);
     vVelocity.y = m_fTargetDistance * -0.3f;
-    TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
+    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
         pShot->m_pUnk44 = static_cast<ANTCharEntity *>(this);
         SetVelocity(pShot, vVelocity);
@@ -1110,7 +1110,7 @@ void ACalamitous::LobPulseGrenade()
     AProjectilePlanktonPulseGrenade *pGrenade =
         (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(0x1F, vPosition, vVelocity);
     if (pGrenade) {
-        pGrenade->m_pShooter = (TUnk7F177094 *)static_cast<ANTCharEntity *>(this);
+        pGrenade->m_pShooter = (APulseGrenadeTargetView *)static_cast<ANTCharEntity *>(this);
         pGrenade->SetUp(m_aiMuzzleBones[m_iCharacter], (TINT)m_apTurret[m_iCharacter]->m_pAnimD0);
         pGrenade->Launch(vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9F, vPosition.AsVector3(), -1.0f);

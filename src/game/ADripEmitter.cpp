@@ -85,8 +85,8 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
 void ADripEmitter::EmitDrip()
 {
     TFLOAT fRandom;
-    TUnk7F16D7CC *pProjectile;
-    TUnk7F16D7CC *pObject;
+    AProjectileShotView *pProjectile;
+    AProjectileShotView *pObject;
     TFLOAT fMin = m_fMinDripTime;
     TFLOAT fMax = m_fMaxDripTime;
 
@@ -112,7 +112,7 @@ void ADripEmitter::EmitDrip()
             return;
     }
 
-    pObject = (TUnk7F16D7CC *)((AParticleEmitter *)m_pEffect)->EmitOne();
+    pObject = (AProjectileShotView *)((AParticleEmitter *)m_pEffect)->EmitOne();
     if (pObject) {
         TFLOAT fMinSize = m_fMinSize;
         TFLOAT fMaxSize = m_fMaxSize;

@@ -30,17 +30,17 @@
 extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
 
 // The GUI system (AGUISystem, the object in lbl_801956D8); its 0x4 is the screen.
-class TUnk801956D8Local {
+class AGUISystemScreenView {
 public:
     TUINT8 m_aUnk00[4];
     TGUIScreen *m_pScreen; // 0x4
 };
 
-extern TUnk801956D8Local *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
+extern AGUISystemScreenView *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 
 void TeleportAIPlayers(APlayerManager *a_pPlayers) __asm__("TeleportAIPlayers__14APlayerManager");
 
-extern TUnk80195858Local *g_pRenderer;
+extern ARendererFogView *g_pRenderer;
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
 
@@ -51,19 +51,19 @@ extern TFLOAT lbl_80195984;
 extern const TFLOAT g_fEpsilon;
 
 // The object in lbl_80195C50: only the word at 0x50 is written.
-class TUnk80195C50Local {
+class ALevelPieceManagerView {
 public:
     TUINT8 m_aUnk00[0x50];
     TINT m_iUnk50;
 };
 
-extern TUnk80195C50Local *lbl_80195C50;
+extern ALevelPieceManagerView *lbl_80195C50;
 
 TINT FindRegion(ACameraWorldView *a_pWorld, TVector4 *a_pPosition) __asm__("FindRegion__11ALevelWorldRC8TVector4");
 
 // What fn_7F05BBAC returns: a table of names at 0x3C (a length byte, then the
 // characters) and its entry count at 0x8.
-class TUnk7F05BBACNames {
+class ASkeletonNamesView {
 public:
     TUINT8 m_aUnk00[0x8];
     TINT16 m_iCount; // 0x8
@@ -567,7 +567,7 @@ TBOOL ACameraController::HandleAnimationEvents(void *a_pOwner, AAnimationEventsV
 {
     TINT iCount = a_pData->GetCount();
     for (TINT i = 0; i < iCount; i++) {
-        TUnk7F19D954Entry *pEntry = &a_pData->m_aEntries[i];
+        AAnimationEventView *pEntry = &a_pData->m_aEntries[i];
         switch (pEntry->m_iType) {
         case 0:
             Unk7F07196C(a_pOwner, pEntry);
@@ -843,7 +843,7 @@ const TVector4 *ACameraController::GetLookAt() { return &m_vLookAt; }
 TBOOL ACameraController::StartInstruction(TINT a_iType, void *a_pCommand)
 {
     if (a_iType == 10) {
-        TUnk7F0729ACCommand *pCommand = (TUnk7F0729ACCommand *)a_pCommand;
+        ACameraScriptCommand *pCommand = (ACameraScriptCommand *)a_pCommand;
         if (TStringManager::String8CompareNoCase(pCommand->m_szName, "changeFOV", -1) == 0) {
             TFLOAT fAngle = TStringManager::String8ToFloat(pCommand->m_szValue1);
             if (fAngle < 180.0f && fAngle > 0.0f)
@@ -853,7 +853,7 @@ TBOOL ACameraController::StartInstruction(TINT a_iType, void *a_pCommand)
         if (TStringManager::String8CompareNoCase(pCommand->m_szName, "clip", -1) == 0) {
             TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szValue1);
             TFLOAT fFar = TStringManager::String8ToFloat(pCommand->m_szValue2);
-            TUnk80195858Local *pRenderer = g_pRenderer;
+            ARendererFogView *pRenderer = g_pRenderer;
             // DEADSTORE: a guess. Something stood between the pointer's load and
             // its use and left no instruction (it decides which of the two
             // pointers gets r9); nothing but the match shows what. Setting the
@@ -960,13 +960,13 @@ TINT ACameraController::PlayFlyThrough(const TPString8 &a_rName)
         TINT16 iNames;
         {
             TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-            iNames = ((TUnk7F05BBACNames *)oModel->GetSkeleton())->m_iCount;
+            iNames = ((ASkeletonNamesView *)oModel->GetSkeleton())->m_iCount;
         }
         for (TINT i = 0; i < iNames; i++) {
             TBOOL bMatch;
             {
                 TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-                const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->GetSkeleton())->m_ppNames[i];
+                const TUINT8 *pEntry = ((ASkeletonNamesView *)oModel->GetSkeleton())->m_ppNames[i];
                 const TString8 *pString = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
                 const TCHAR *szName = pString->m_pBuffer;
                 if (pEntry[0] == (TUINT8)TStringManager::String8Length(szName))
@@ -1192,7 +1192,7 @@ void ACameraController::UpdateOnPath(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TI
         TFLOAT fFrom = m_pWorld->GetCamera(a_iNode, 0)->m_fFOV;
         *a_pfOut = TMath::Lerp(fFrom, m_pWorld->GetCamera(a_iNode, a_iOther)->m_fFOV, m_fRegionBlend);
     } else {
-        TUnk7F06BDA4Node *pNode = m_pWorld->GetCamera(a_iNode, 0);
+        ACameraNode *pNode = m_pWorld->GetCamera(a_iNode, 0);
         m_vEye = pNode->m_vEye;
         *a_pfOut = m_pWorld->GetCamera(a_iNode, 0)->m_fFOV;
     }
@@ -1234,7 +1234,7 @@ void ACameraController::UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistan
         TFLOAT fFrom = m_pWorld->GetCamera(a_iA, 0)->m_fFOV;
         fFirstFOV = TMath::Lerp(fFrom, m_pWorld->GetCamera(a_iA, a_iOther)->m_fFOV, m_fRegionBlend);
     } else {
-        TUnk7F06BDA4Node *pNode = m_pWorld->GetCamera(a_iA, 0);
+        ACameraNode *pNode = m_pWorld->GetCamera(a_iA, 0);
         vFirst = pNode->m_vEye;
         fFirstFOV = m_pWorld->GetCamera(a_iA, 0)->m_fFOV;
     }
@@ -1246,7 +1246,7 @@ void ACameraController::UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistan
         TFLOAT fFrom = m_pWorld->GetCamera(a_iB, 0)->m_fFOV;
         fSecondFOV = TMath::Lerp(fFrom, m_pWorld->GetCamera(a_iB, a_iOther)->m_fFOV, m_fRegionBlend);
     } else {
-        TUnk7F06BDA4Node *pNode = m_pWorld->GetCamera(a_iB, 0);
+        ACameraNode *pNode = m_pWorld->GetCamera(a_iB, 0);
         vSecond = pNode->m_vEye;
         fSecondFOV = m_pWorld->GetCamera(a_iB, 0)->m_fFOV;
     }

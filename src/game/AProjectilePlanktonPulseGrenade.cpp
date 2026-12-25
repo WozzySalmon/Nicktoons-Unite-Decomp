@@ -11,8 +11,8 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F021524.h"
-#include "game/TUnk7F177094.h"
+#include "game/AAnimatableObjectView.h"
+#include "game/APulseGrenadeTargetView.h"
 #include "game/ACollisionManager2.h"
 #include "game/ABossData.h"
 #include "game/AWeaponShrinkGunTargets.h"
@@ -60,9 +60,9 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     AAnimatableObjectManagerView *pTable = lbl_80195678;
     void *pFound = pTable->FindType(&g_strFxLaserpulseeye);
     if (pFound == TNULL)
-        m_pPulse = (TUnk7F021524 *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
+        m_pPulse = (AAnimatableObjectView *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
     else
-        m_pPulse = (TUnk7F021524 *)pTable->CreateObjectFromType(pFound, 0, 0);
+        m_pPulse = (AAnimatableObjectView *)pTable->CreateObjectFromType(pFound, 0, 0);
 
     if (m_pPulse) {
         CreateAnimations();

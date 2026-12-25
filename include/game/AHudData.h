@@ -6,11 +6,11 @@
 // The object in lbl_8019565C (the "Main" symbol of huddata.trb, built in
 // game/AHudDataFile.cpp). Only the members the decompiled units read.
 class AHudBarData;
-class TUnk8019565C20;
+class AHudPlayerData;
 
 // The counter HUD's huddata block (AHudData+0x24, read by
 // game/AFloatHudElement.cpp's ACounterHudElement).
-class TUnk8019565C24 {
+class AHudCounterData {
 public:
     TFLOAT m_fFadeDelay; // 0x0: the icon's fade speeds and the timer's start
     TFLOAT m_fFadeSpeed; // 0x4
@@ -27,14 +27,14 @@ public:
     AHudBarData *m_pCrocker; // 0x14: Crocker's HUD block
     AHudBarData *m_pCalamitous; // 0x18: Calamitous's HUD block
     AHudBarData *m_pHarvester; // 0x1C: the JellyFishHarvester walk-bar's block
-    TUnk8019565C20 *m_pPlayers; // 0x20: the player colour/position data
-    TUnk8019565C24 *m_pCounter; // 0x24: the counter HUD's block
+    AHudPlayerData *m_pPlayers; // 0x20: the player colour/position data
+    AHudCounterData *m_pCounter; // 0x24: the counter HUD's block
     AHudBarData *m_pMarker; // 0x28
     class AHudMenuData *m_pMenu; // 0x2C: the front-end menu colours
-    class TUnk8019565C30 *m_pMessageBox; // 0x30: another block of huddata data
+    class AHudMessageBoxData *m_pMessageBox; // 0x30: another block of huddata data
     class AHudMenuColours *m_pColours; // 0x34: the option toggles' look
-    class TUnk8019565C38 *m_pPlayerIcons; // 0x38: the player icons' spacing and scales
-    class TUnk8019565C3C *m_pSaveSlots; // 0x3C: colour arrays read by the save-slot state
+    class AHudPlayerIconData *m_pPlayerIcons; // 0x38: the player icons' spacing and scales
+    class AHudSaveSlotData *m_pSaveSlots; // 0x3C: colour arrays read by the save-slot state
     TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
     TFLOAT m_fUnkDC;   // 0xDC
     TUINT8 m_aUnkE0[0x90]; // 0xE0..0x16F
@@ -57,7 +57,7 @@ public:
 
 // The huddata block at AHudData+0x38: the players' icon row
 // (AHudPlayerIconRow) and its icons (AHudPlayerIcon).
-class TUnk8019565C38 {
+class AHudPlayerIconData {
 public:
     TFLOAT m_fSpacing;     // 0x0: between the icons
     TFLOAT m_fNameScale;   // 0x4
@@ -335,7 +335,7 @@ public:
 // The huddata block at AHudData's 0x20: the walk-bar record pointers
 // ACamera's HUD elements copy, then the player colour and offset ASandy's
 // constructor reads.
-class TUnk8019565C20 {
+class AHudPlayerData {
 public:
     void *m_pBarX;        // 0x00
     void *m_pBarY;        // 0x04
@@ -355,7 +355,7 @@ public:
 
 // The huddata block at AHudData's 0x30. Only the members the decompiled
 // units read.
-class TUnk8019565C30 {
+class AHudMessageBoxData {
 public:
     // The message box's frame: how far the bars (0x00) and the top (0x08)
     // and bottom (0x10) corners of the background sit from the frame's

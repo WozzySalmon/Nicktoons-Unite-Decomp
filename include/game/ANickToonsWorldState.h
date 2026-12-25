@@ -14,17 +14,17 @@
 // The object at ANickToonsWorldState+0x64 (named after one of its
 // functions); its functions keep their addresses' names. Its 0x14-byte
 // data base is followed by a vtable whose slot 11 the world state calls.
-class TWorldStateUnk64Prefix {
+class ACameraControllerViewData {
 public:
     TUINT8 m_aUnk00[0x14];
 };
 
 // The first eleven slots of lbl_80052D98 (the world object's vtable at
-// TUnk7F071634+0x14), each named after the function in that slot. Only
+// ACameraControllerView+0x14), each named after the function in that slot. Only
 // slot 11 is called here; the others are declared to keep the slot numbers.
-class TWorldStateUnk64VTable : public TWorldStateUnk64Prefix {
+class ACameraControllerViewVTable : public ACameraControllerViewData {
 public:
-    virtual ~TWorldStateUnk64VTable(); // slot 1 (fn_7F070468): the world state deletes it
+    virtual ~ACameraControllerViewVTable(); // slot 1 (fn_7F070468): the world state deletes it
     virtual void Delete__7TObject() = 0; // slot 2
     virtual void SetActorName(const TCHAR *a_szName) = 0; // slot 3
     virtual void Unk7F0846D4() = 0;  // slot 4
@@ -37,7 +37,7 @@ public:
     virtual void Unk7F0705A8(TFLOAT a_fDeltaTime) = 0;  // slot 11: the world state passes its frame time
 };
 
-class TUnk7F071634 : public TWorldStateUnk64VTable {
+class ACameraControllerView : public ACameraControllerViewVTable {
 public:
     void TurnCamera(TFLOAT a_fValue) __asm__("TurnCamera__17ACameraControllerf");
     void TiltCamera(TFLOAT a_fValue) __asm__("TiltCamera__17ACameraControllerf");
@@ -55,10 +55,10 @@ public:
 // A pair of values that fn_7F06F36C builds from an input event. The
 // original copies the pair with word loads and stores, so the fields are
 // unions and its copy constructor copies the words.
-class TUnk7F06F36C {
+class AStickAxes {
 public:
-    TUnk7F06F36C() {}
-    TUnk7F06F36C(const TUnk7F06F36C &a_rOther)
+    AStickAxes() {}
+    AStickAxes(const AStickAxes &a_rOther)
         : m_uiUnk0(a_rOther.m_uiUnk0), m_uiUnk4(a_rOther.m_uiUnk4) {}
 
     union {
@@ -150,13 +150,13 @@ public:
     void TriggerEntitiesNamed(const TCHAR *a_szName);
     void TriggerRoomEntities();
     void AssignFirstDevice();
-    static TUnk7F06F36C GetStickAxes(ANTWorldGameState *a_pState,
+    static AStickAxes GetStickAxes(ANTWorldGameState *a_pState,
                                         const TInputInterface::InputEvent *a_pEvent,
                                         TINT a_iDoodad);
 
     // 0x5C: the empty TSingleton base still takes 4 bytes
     AHudElement *m_pUnk60;  // 0x60
-    TUnk7F071634 *m_pViewport; // 0x64
+    ACameraControllerView *m_pViewport; // 0x64
     TINT m_iUnk68;          // 0x68
     TFLOAT m_fPlayTime;        // 0x6C
     TFLOAT m_fUnk70;        // 0x70

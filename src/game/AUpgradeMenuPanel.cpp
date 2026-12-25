@@ -310,7 +310,7 @@ static TSTRIPPED TFLOAT AUpgradeMenuPanel_StrippedOne() { return 1.0f; }
 // 0.0f. The text's SetAttachment(4, 4) keeps the loop small enough for its
 // 4 to be hoisted in the first loop pass. The text is pushed by reference
 // (PushRef), which puts the slot's offset first in its address add.
-void TUnk7F1D06E4::Layout()
+void AUpgradeMainPanel::Layout()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
 
@@ -350,7 +350,7 @@ void TUnk7F1D06E4::Layout()
     AUpgradeMenuPanel::Layout();
 }
 
-TINT TUnk7F1D06E4::GetEntryAnswer(TINT a_iIndex)
+TINT AUpgradeMainPanel::GetEntryAnswer(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 0:
@@ -366,7 +366,7 @@ TINT TUnk7F1D06E4::GetEntryAnswer(TINT a_iIndex)
     }
 }
 
-void TUnk7F1D0704::Layout()
+void AUpgradeSavingPanel::Layout()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
 
@@ -406,7 +406,7 @@ void TUnk7F1D0704::Layout()
     AUpgradeMenuPanel::Layout();
 }
 
-TINT TUnk7F1D0704::GetEntryAnswer(TINT a_iIndex)
+TINT AUpgradeSavingPanel::GetEntryAnswer(TINT a_iIndex)
 {
     switch (a_iIndex) {
     case 0:

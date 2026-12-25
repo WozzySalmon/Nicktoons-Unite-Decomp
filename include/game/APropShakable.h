@@ -4,11 +4,11 @@
 #include "game/AWorldPropAnimated.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AEntityParamList.h"
-#include "game/TUnk7F16B0DC.h"
+#include "game/AShakableSpawn.h"
 #include "toshi/T2DynamicVector.h"
 
 class AEntityParams;
-class TUnk7F16A9E8;
+class AShakableEnemy;
 class ANamedAnimation;
 
 // A shakable world prop (0x1D0 bytes, 16-aligned). It builds pickups from the
@@ -42,8 +42,8 @@ public:
     TINT m_iNoOfPickups;                     // 0x178: "NoOfPickups"
     TINT m_iShaking;                     // 0x17C
     ANTWorldEntity *m_pListener;          // 0x180
-    T2DynamicVector<TUnk7F16B0DC> m_oVector; // 0x184..0x19B
-    TUnk7F16A9E8 *m_apSpawnedEnemies[3];        // 0x19C..0x1A7: the enemies it spawned
+    T2DynamicVector<AShakableSpawn> m_oVector; // 0x184..0x19B
+    AShakableEnemy *m_apSpawnedEnemies[3];        // 0x19C..0x1A7: the enemies it spawned
     TFLOAT m_fShakeTime;                   // 0x1A8
     TINT m_iNumSpawned;                     // 0x1AC
     TINT m_iNumToSpawn;                     // 0x1B0

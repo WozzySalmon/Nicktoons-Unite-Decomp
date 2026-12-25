@@ -72,33 +72,33 @@ public:
 // game/Unk7F1CAEC0.cpp). Their constructors are inlined where they are
 // used; TSTRIPPED keeps ProDG's out-of-line copies (written in the vtables'
 // unit) out of the code, as in the original.
-class TUnk7F1D06E4 : public AUpgradeMenuPanel {
+class AUpgradeMainPanel : public AUpgradeMenuPanel {
 public:
-    TUnk7F1D06E4(AWeaponUpgradeState *a_pState) TSTRIPPED;
+    AUpgradeMainPanel(AWeaponUpgradeState *a_pState) TSTRIPPED;
     virtual void Layout();
     virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 
-class TUnk7F1D0704 : public AUpgradeMenuPanel {
+class AUpgradeSavingPanel : public AUpgradeMenuPanel {
 public:
-    TUnk7F1D0704(AWeaponUpgradeState *a_pState) TSTRIPPED;
+    AUpgradeSavingPanel(AWeaponUpgradeState *a_pState) TSTRIPPED;
     virtual void Layout();
     virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 
-inline TUnk7F1D06E4::TUnk7F1D06E4(AWeaponUpgradeState *a_pState)
+inline AUpgradeMainPanel::AUpgradeMainPanel(AWeaponUpgradeState *a_pState)
     : AUpgradeMenuPanel(a_pState)
 {
 }
 
-inline TUnk7F1D0704::TUnk7F1D0704(AWeaponUpgradeState *a_pState)
+inline AUpgradeSavingPanel::AUpgradeSavingPanel(AWeaponUpgradeState *a_pState)
     : AUpgradeMenuPanel(a_pState)
 {
 }
 
 class AWeaponUpgradeList;
 class AButtonHint;
-class TUnk7F1D4F50;
+class AShakingTextBox;
 
 // The weapon upgrade screen's character selection (0x80 bytes, code in
 // game/AUpgradeLists.cpp; vtable lbl_80099FB0): a list of upgrades for each of
@@ -116,7 +116,7 @@ public:
 
     AWeaponUpgradeList *m_apLists[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
     AButtonHint *m_apPrompts[4];   // 0x60: the prompts
-    TUnk7F1D4F50 *m_pHint;       // 0x70: the hint
+    AShakingTextBox *m_pHint;       // 0x70: the hint
     T2GUIElement *m_pPromptRow;     // 0x74: the row the prompts are in
     TINT m_iResult;                // 0x78: 13, or the result 0 or 1
     TINT m_iLeaving;                // 0x7C: 1 once the screen is being left

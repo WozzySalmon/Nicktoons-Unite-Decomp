@@ -455,7 +455,7 @@ game/AAnimationBreakpointFrame.cpp:
 	.rodata     start:0x80047D60 end:0x80047E10
 	.bss        start:0x800E8BE4 end:0x800E8C14
 
-game/TUnk7F026294.cpp:
+game/AParticleTargetOption.cpp:
 	.vmtext     start:0x7F026294 end:0x7F02633C
 
 game/AAnimationBreakpointParticles.cpp:
@@ -607,7 +607,7 @@ game/AGUIText.cpp:
 	.vmtext     start:0x7F038DD8 end:0x7F038FAC
 	.rodata     start:0x80049590 end:0x80049658
 
-game/TUnk7F038FAC.cpp:
+game/ASelfRemovingRectangle.cpp:
 	.vmtext     start:0x7F038FAC end:0x7F038FFC
 	.rodata     start:0x80049658 end:0x80049708
 

@@ -5,9 +5,9 @@
 
 // Placeholder for the object the world states hold at 0x58: its vtable
 // pointer is at 0x560 and its first virtual slot is the destructor.
-class TUnkANTWorldGameState58 {
+class ALevelWorldUpdateView {
 public:
-    virtual ~TUnkANTWorldGameState58() = 0;
+    virtual ~ALevelWorldUpdateView() = 0;
     virtual void Unk2(TFLOAT a_fDeltaTime) = 0; // the per-frame update (ANickToonsWorldState::OnUpdate)
     virtual void Unk3(TFLOAT a_fValue) = 0;
 
@@ -26,7 +26,7 @@ public:
     ANTWorldGameState();
     virtual ~ANTWorldGameState();
 
-    TUnkANTWorldGameState58 *m_pLevelWorld; // 0x58
+    ALevelWorldUpdateView *m_pLevelWorld; // 0x58
 };
 
 #endif

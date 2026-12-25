@@ -291,7 +291,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(-5.0f);
-            TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
+            AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
             pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftHandBone, oMatrix);

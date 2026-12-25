@@ -40,7 +40,7 @@ void AGUITextureFactory::Texture::Validate()
         m_pMaterial = TNULL;
     }
 
-    m_pMaterial = TUnk801957D0::ms_pSingleton->Unk12(0);
+    m_pMaterial = ASpriteShaderView::ms_pSingleton->Unk12(0);
     m_pMaterial->Create();
     m_pMaterial->SetBlendMode(1);
 

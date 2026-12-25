@@ -714,7 +714,7 @@ void APlankton::FirePulseGrenades()
         m_apGrenades[i] = (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(
             0x1F, avPositions[iEye], TVector4::VEC_ZERO);
         if (m_apGrenades[i]) {
-            m_apGrenades[i]->m_pShooter = (TUnk7F177094 *)pChar;
+            m_apGrenades[i]->m_pShooter = (APulseGrenadeTargetView *)pChar;
             m_apGrenades[i]->SetUp(aiEyes[iEye], 0);
             ASoundManager::ms_pSingleton->PlayCue3D(0x256, avPositions[iEye].AsVector3(), -1.0f);
         }

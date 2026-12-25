@@ -63,7 +63,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     : m_pFont(TNULL), m_pNumber(TNULL), m_pPortrait(TNULL), m_pPortrait2(TNULL), m_pArrow(TNULL), m_pHolder(TNULL),
       m_iNumber(0), m_pPlayer(a_pPlayer), m_iLastController(4)
 {
-    TUnk8019565C38 *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
+    AHudPlayerIconData *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_pFont = AMenuFont::ms_pUnk801956C4;
     UpdateCount(a_pPlayer);
     Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));

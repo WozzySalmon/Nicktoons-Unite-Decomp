@@ -5,7 +5,7 @@
 #include "game/AFloatHudElement.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk7F015928.h"
+#include "game/AHudShownState.h"
 #include "game/AWorldStateView.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
@@ -141,7 +141,7 @@ void ACounterHudElement::OnDetach()
 TBOOL ACounterHudElement::Show()
 {
     ShowCounter(1);
-    TUnk7F015928::ms_pSingleton->m_iCounterShown = 1;
+    AHudShownState::ms_pSingleton->m_iCounterShown = 1;
     if (m_iComplete == 1)
         ShowComplete(1);
     m_bCurrentlyVisible = TTRUE;
@@ -151,7 +151,7 @@ TBOOL ACounterHudElement::Show()
 void ACounterHudElement::Hide()
 {
     ShowCounter(0);
-    TUnk7F015928::ms_pSingleton->m_iCounterShown = 0;
+    AHudShownState::ms_pSingleton->m_iCounterShown = 0;
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
     if (m_pIcon != TNULL) {
         TINT iSaved = m_iComplete;
@@ -243,7 +243,7 @@ void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iCounterShown != 1)
         return;
-    TBOOL bRaised = TUnk7F015928::ms_pSingleton->m_iPictureShown == 1 && TUnk7F015928::ms_pSingleton->m_iCounterShown == 1;
+    TBOOL bRaised = AHudShownState::ms_pSingleton->m_iPictureShown == 1 && AHudShownState::ms_pSingleton->m_iCounterShown == 1;
     if (bRaised == TTRUE) {
         T2GUITransform &rTransform = m_pFrame->m_oTransform;
         rTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y + AHudData::ms_pSingleton->m_pCounter->m_fRaisedY);

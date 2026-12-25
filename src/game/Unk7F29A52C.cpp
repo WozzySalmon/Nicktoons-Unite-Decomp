@@ -11,7 +11,7 @@
 
 // Init links a_iCount items of a_iStride bytes; Pop and Push take and give
 // back one item.
-class TUnk7F29A52C {
+class TItemFreeList {
 public:
     void Init(void *a_pMem, TINT a_iCount, TINT a_iStride);
     TINT Count() const;
@@ -22,7 +22,7 @@ public:
     void **m_ppHead;   // 0x4
 };
 
-void TUnk7F29A52C::Init(void *a_pMem, TINT a_iCount, TINT a_iStride)
+void TItemFreeList::Init(void *a_pMem, TINT a_iCount, TINT a_iStride)
 {
     m_ppHead = (void **)a_pMem;
     TUINT8 *pItem = (TUINT8 *)a_pMem;
@@ -38,7 +38,7 @@ void TUnk7F29A52C::Init(void *a_pMem, TINT a_iCount, TINT a_iStride)
     *(void **)pItem = TNULL;
 }
 
-TINT TUnk7F29A52C::Count() const
+TINT TItemFreeList::Count() const
 {
     TINT iCount = 0;
     for (void **ppItem = m_ppHead; ppItem; ppItem = (void **)*ppItem)
@@ -46,14 +46,14 @@ TINT TUnk7F29A52C::Count() const
     return iCount;
 }
 
-void *TUnk7F29A52C::Pop()
+void *TItemFreeList::Pop()
 {
     void **ppItem = m_ppHead;
     m_ppHead = (void **)*ppItem;
     return ppItem;
 }
 
-void TUnk7F29A52C::Push(void *a_pItem)
+void TItemFreeList::Push(void *a_pItem)
 {
     *(void **)a_pItem = m_ppHead;
     m_ppHead = (void **)a_pItem;

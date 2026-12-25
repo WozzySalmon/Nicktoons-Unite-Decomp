@@ -189,20 +189,20 @@ TBlockPointerArray<T *> TPagedArrayBlocks<T>::sm_oPool(10, 0);
 // each kind. The arrays are one template: a unit only sets up the pools of
 // the kinds whose SetCount it uses (a plain class's inline SetCount would
 // make GCC instantiate every kind's pool in every unit that includes this).
-struct TUnkVec4PageSize {
+struct TVec4PageSize {
     static TINT sm_iShift __asm__("lbl_80195E1C");
     static TINT sm_iMask __asm__("lbl_80195E20");
 };
-struct TUnkColourPageSize {
+struct TColourPageSize {
     static TINT sm_iShift __asm__("lbl_80195E3C");
     static TINT sm_iMask __asm__("lbl_80195E40");
 };
-struct TUnkFloatPageSize {
+struct TFloatPageSize {
     static TINT sm_iShift __asm__("lbl_80195E0C");
     static TINT sm_iMask __asm__("lbl_80195E10");
 };
 // Byte pages: 0x20 bytes a block.
-struct TUnkBytePageSize {
+struct TBytePageSize {
     static TINT sm_iShift __asm__("lbl_80195E2C");
     static TINT sm_iMask __asm__("lbl_80195E30");
 };
@@ -236,9 +236,9 @@ public:
     }
 };
 
-typedef TPagedArray<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
-typedef TPagedArray<TUINT32, TUnkColourPageSize> TUnkColourPages;
-typedef TPagedArray<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
-typedef TPagedArray<TUINT8, TUnkBytePageSize> TUnkBytePages;
+typedef TPagedArray<TVector4, TVec4PageSize> TUnkVec4Pages;
+typedef TPagedArray<TUINT32, TColourPageSize> TUnkColourPages;
+typedef TPagedArray<TFLOAT, TFloatPageSize> TUnkFloatPages;
+typedef TPagedArray<TUINT8, TBytePageSize> TUnkBytePages;
 
 #endif

@@ -15,7 +15,7 @@
 // model instance at 0x4 (whose TModel holds the bounding sphere the entities
 // cull with, and whose skeleton instance AAnimatableObject animates), the
 // transform at 0x10 and the flags at 0x70.
-class TUnk7F2A7624Base {
+class TModelSceneObjectViewBase {
 public:
     TManagedModel *m_pModelRef;       // 0x0
     TModelInstance *m_pModelInstance; // 0x4
@@ -23,7 +23,7 @@ public:
     TFLOAT m_fUnk0C;                  // 0xC
 };
 
-class TModelSceneObjectView : public TUnk7F2A7624Base, public TTransformObject {
+class TModelSceneObjectView : public TModelSceneObjectViewBase, public TTransformObject {
 public:
     // fn_7F053CF8 sets this on each model's transform object.
     TUINT32 m_uiFlags70;   // 0x70: AAnimatableObject sets bit 4

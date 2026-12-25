@@ -79,11 +79,11 @@ TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT
 
 // The record the box test adds to a hit list: a box centre and half size at
 // 0x10 and 0x20.
-struct TUnk7F0627ACRecord {
+struct ABoxHitRecord {
     TUINT8 m_aUnk00[0x10];
     TVector4 m_avBox[2]; // the centre, then the half size
 };
-TUnk7F0627ACRecord *NewBlock(void *a_pHits, TINT a_iUnk) __asm__("NewBlock__12TUnk7F062758i");
+ABoxHitRecord *NewBlock(void *a_pHits, TINT a_iUnk) __asm__("NewBlock__23ACollisionHitBlockOwneri");
 
 void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
 {
@@ -92,7 +92,7 @@ void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_r
         return;
     }
     if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vCentre, m_vHalfSize, TNULL)) {
-        TUnk7F0627ACRecord *pRecord = NewBlock(a_pHits, 1);
+        ABoxHitRecord *pRecord = NewBlock(a_pHits, 1);
         TVector4 *pCenter = &pRecord->m_avBox[0];
         *pCenter = m_vCentre;
         TVector4 *pHalf = pCenter + 1;

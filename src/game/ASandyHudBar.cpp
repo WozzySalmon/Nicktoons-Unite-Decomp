@@ -15,7 +15,7 @@ ASandyHudBar::ASandyHudBar(void *a_pUnk)
     : ABossBarHudElement(a_pUnk)
 {
     AHudRecord oRecord;
-    TUnk8019565C20 *pUnk = AHudData::ms_pSingleton->m_pPlayers;
+    AHudPlayerData *pUnk = AHudData::ms_pSingleton->m_pPlayers;
     oRecord.m_p1C = pUnk->m_pPictureX;
     oRecord.m_p20 = pUnk->m_pPictureY;
     oRecord.m_p0C = pUnk->m_pTextX;

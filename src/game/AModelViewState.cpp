@@ -87,7 +87,7 @@ void AModelViewState::OnInsertion()
         AModelManager::ms_pSingleton->LoadModel(pFile, TString8("worldmodel"));
         new ATerrainInterface;
         T2DynamicVector<TString8> oNames(&g_oGlobalAllocator, 2, 2);
-        TUnk7F04616C oTerrain;
+        AModelNameList oTerrain;
         oNames.Append(TString8("worldmodel"));
         oTerrain.m_pNameVector08 = &oNames;
         ATerrainInterface::GetSingleton()->LoadSections(&oTerrain);

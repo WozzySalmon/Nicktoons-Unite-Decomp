@@ -23,9 +23,9 @@ public:
 
 // What an effect hands its system back to (the object at 0x1D0 of the
 // effect; vtable lbl_800A5698).
-class TUnk7F2203C0 {
+class AParticleSystemOwner {
 public:
-    virtual ~TUnk7F2203C0() {}
+    virtual ~AParticleSystemOwner() {}
     virtual void V1(AParticleSystemGeneric *a_pSystem) = 0;
 
     // Nothing in the game calls this: the original has the destructor and
@@ -52,7 +52,7 @@ public:
     virtual void ApplySettings(void *a_pNode);         // slot 19
 
     AParticleSystemGeneric m_oSystem;      // 0x30
-    TUnk7F2203C0 *m_pNode;            // 0x1D0
+    AParticleSystemOwner *m_pNode;            // 0x1D0
     TUINT8 m_aUnk1D4[0xC];             // 0x1D4
 };
 

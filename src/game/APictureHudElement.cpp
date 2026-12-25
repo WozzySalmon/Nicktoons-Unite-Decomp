@@ -5,7 +5,7 @@
 #include "game/AFloatHudElement.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk7F015928.h"
+#include "game/AHudShownState.h"
 #include "game/AWorldStateView.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
@@ -125,8 +125,8 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
             if (m_pPair34->m_pShadow->IsVisible() == TFALSE)
                 m_pPair34->m_pShadow->Show();
         }
-        if (TUnk7F015928::IsSingletonCreated() == TTRUE)
-            TUnk7F015928::ms_pSingleton->m_iPictureShown = TTRUE;
+        if (AHudShownState::IsSingletonCreated() == TTRUE)
+            AHudShownState::ms_pSingleton->m_iPictureShown = TTRUE;
     } else {
         if (m_pShown && m_pShown->IsVisible() == TTRUE)
             m_pShown->SetFlag(1, TFALSE);
@@ -136,8 +136,8 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
             if (m_pPair34->m_pShadow->IsVisible() == TTRUE)
                 m_pPair34->m_pShadow->SetFlag(1, TFALSE);
         }
-        if (TUnk7F015928::IsSingletonCreated() == TTRUE)
-            TUnk7F015928::ms_pSingleton->m_iPictureShown = TFALSE;
+        if (AHudShownState::IsSingletonCreated() == TTRUE)
+            AHudShownState::ms_pSingleton->m_iPictureShown = TFALSE;
     }
 }
 

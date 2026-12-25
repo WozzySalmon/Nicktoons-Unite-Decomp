@@ -30,7 +30,7 @@ public:
 
 // The test that accepts every position (vtable lbl_80070460; its function
 // is emitted after the unit's static initialiser, so it is inline).
-class TUnk80070460 : public AWaypointTest {
+class AAnyPositionTest : public AWaypointTest {
 public:
     virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition) { return TTRUE; }
 };

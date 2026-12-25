@@ -7,8 +7,8 @@
 #include "toshi/TSingleton.h"
 
 // A name and a colour: the 8 bytes of a table entry.
-struct TUnk80195D08Info {
-    TUnk80195D08Info() : m_szName(TNULL), m_uiColour(0) {}
+struct ASubquestItemInfo {
+    ASubquestItemInfo() : m_szName(TNULL), m_uiColour(0) {}
 
     const char *m_szName; // 0x0: the name
     TUINT m_uiColour;      // 0x4: the colour (0xRRGGBBAA)
@@ -18,7 +18,7 @@ struct TUnk80195D08Info {
 struct ASubquestItem {
     ASubquestItem() {}
     ASubquestItem(TINT a_iNumber) : m_iNumber(a_iNumber) {}
-    ASubquestItem(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iNumber(a_iNumber), m_oInfo(a_rcInfo) {}
+    ASubquestItem(TINT a_iNumber, const ASubquestItemInfo &a_rcInfo) : m_iNumber(a_iNumber), m_oInfo(a_rcInfo) {}
     ~ASubquestItem() {}
     // Member by member: the info's two words are then copied after the
     // number is stored (ASubquestItemManager::InitItems's inserts).
@@ -30,11 +30,11 @@ struct ASubquestItem {
     }
 
     TINT m_iNumber;             // 0x0
-    TUnk80195D08Info m_oInfo; // 0x4
+    ASubquestItemInfo m_oInfo; // 0x4
 };
 
 // Orders the entries by their numbers.
-struct TUnk80195D08EntrySort {
+struct ASubquestItemSort {
     TINT operator()(const ASubquestItem &a_rcA, const ASubquestItem &a_rcB) const
     {
         return a_rcA.m_iNumber - a_rcB.m_iNumber;
@@ -42,10 +42,10 @@ struct TUnk80195D08EntrySort {
 };
 
 // The table: an array kept sorted by the entries' numbers.
-class TUnk80195D08Table : public TSortedArray<ASubquestItem, TUnk80195D08EntrySort> {
+class ASubquestItemTable : public TSortedArray<ASubquestItem, ASubquestItemSort> {
 public:
-    TUnk80195D08Table(TINT a_iGrowSize, TINT a_iSize)
-        : TSortedArray<ASubquestItem, TUnk80195D08EntrySort>(a_iGrowSize, a_iSize)
+    ASubquestItemTable(TINT a_iGrowSize, TINT a_iSize)
+        : TSortedArray<ASubquestItem, ASubquestItemSort>(a_iGrowSize, a_iSize)
     {
     }
 };
@@ -70,9 +70,9 @@ public:
     T2GUITextureSection *GetIcon();
     TINT GetIconColour();
 
-    typedef TUnk80195D08Table::Iterator Iterator;
+    typedef ASubquestItemTable::Iterator Iterator;
 
-    TUnk80195D08Table m_oItems; // 0x4
+    ASubquestItemTable m_oItems; // 0x4
     TINT m_iCurrentItem;                     // 0x14: the current item, 11 for none
 };
 

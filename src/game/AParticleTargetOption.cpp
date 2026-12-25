@@ -1,4 +1,4 @@
-// Unit 0x7F026294-0x7F02633C: TUnk7F026294, the emitter-position option of
+// Unit 0x7F026294-0x7F02633C: AParticleTargetOption, the emitter-position option of
 // AAnimationBreakpointParticles (a file of its own: the original's
 // _GLOBAL_.I/.D pair of the next file is named after its GetClass).
 // No "bad_alloc": the original has no .rodata for this file.
@@ -8,12 +8,12 @@
 extern TPString8 g_strSyncToEmitterPos __asm__("g_strTarget");
 extern TPString8 g_strThis __asm__("g_strThis");
 
-TUnk7F026294::TUnk7F026294()
+AParticleTargetOption::AParticleTargetOption()
 {
     m_strUnk04.m_oRef.m_pPtr = TNULL;
 }
 
-TBOOL TUnk7F026294::Create(const PProperties *a_pProperties)
+TBOOL AParticleTargetOption::Create(const PProperties *a_pProperties)
 {
     m_pUnk00 = TNULL;
     TPString8 strValue;
@@ -22,7 +22,7 @@ TBOOL TUnk7F026294::Create(const PProperties *a_pProperties)
     return TTRUE;
 }
 
-AAnimatableObject *TUnk7F026294::Unk7F026334(AAnimatableObject *a_pObject)
+AAnimatableObject *AParticleTargetOption::Unk7F026334(AAnimatableObject *a_pObject)
 {
     return a_pObject;
 }

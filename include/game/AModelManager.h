@@ -17,7 +17,7 @@
 class TManagedModel;
 
 // Orders the model map's TString8 keys with TString8::Compare.
-struct Unk7F05EF50Comparator {
+struct AModelNameComparator {
     static TINT Compare(const TString8 &a_rFirst, const TString8 &a_rSecond)
     {
         return a_rFirst.Compare(a_rSecond, -1);
@@ -35,7 +35,7 @@ public:
 
 class AModelManager : public AModelManagerBase {
 public:
-    typedef T2Map<TString8, AModel *, Unk7F05EF50Comparator> ModelMap;
+    typedef T2Map<TString8, AModel *, AModelNameComparator> ModelMap;
 
     AModelManager();
     ~AModelManager(); // fn_7F05EFD4

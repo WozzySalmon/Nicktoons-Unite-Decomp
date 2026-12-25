@@ -69,7 +69,7 @@ void AMiniFleabotBehaviour::SelectSchedule()
             vForward = ((ANTWorldEntity *)m_pOwner)->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
-            TUnk80195B58Data *pData = g_pMiniFleabotData->m_pRanges;
+            AMiniFleabotTuning *pData = g_pMiniFleabotData->m_pRanges;
             if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || fAngle > 0.3f * g_fPi)
                 iSchedule = 0x64;
             else

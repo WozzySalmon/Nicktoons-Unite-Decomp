@@ -260,7 +260,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iLastAttack(-1)
 {
     m_ucEntityBits |= 0x80;
-    TUnk7F161D0 &rFlags = m_oFlags1D0;
+    AFlagWord &rFlags = m_oFlags1D0;
     rFlags.Set(24, a_iUnk1);
     rFlags.Set(25, a_iUnk2);
     rFlags.m_au[0] = 2;
@@ -300,7 +300,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     if (m_iTouchKnockback != 0 || m_iTouchDamage > 0)
         m_oFlags1D0.Set(7, TTRUE);
-    TUnk7F161D0 &rFlags = m_oFlags1D0;
+    AFlagWord &rFlags = m_oFlags1D0;
     m_pFullSizeCollision = m_pCollision;
     a_pProperties->GetFloat(m_fObjectWeight, "ObjectWeight");
     TBOOL bThrow;

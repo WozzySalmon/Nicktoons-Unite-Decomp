@@ -23,7 +23,7 @@ AGUISoundFactory::~AGUISoundFactory()
 static inline AGUISoundFactory::SoundArray::Iterator FindSound(AGUISoundFactory::SoundArray &a_rSounds,
                                                                const PPropertyName &a_rcName)
 {
-    AGUISoundFactory::TUnk7F035610 oKey(a_rcName);
+    AGUISoundFactory::AGUISoundEntry oKey(a_rcName);
     return a_rSounds.Find(oKey);
 }
 

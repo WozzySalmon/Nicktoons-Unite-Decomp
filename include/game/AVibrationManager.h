@@ -25,7 +25,7 @@ public:
     TINT FindFreeRequest();
     TINT ChooseEffect(TINT a_i0, TINT a_i1);
     TFLOAT GetEffectLength(TINT a_iIndex);
-    TBOOL GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
+    TBOOL GetEffect(TINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount);
 
     // 0x000: the empty TSingleton base still takes 4 bytes
     T2Array<AVibrationEffect, 32> m_aEntries; // 0x004

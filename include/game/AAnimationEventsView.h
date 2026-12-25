@@ -8,7 +8,7 @@ class AAnimationBreakpointFrame;
 // One 0x14-byte animation event in the list the c_r_hand listener receives
 // (the count is at the start of the list, so the first event begins at +4).
 // The first word is the event's type; type 2 carries a breakpoint pointer.
-class TUnk7F19D954Entry {
+class AAnimationEventView {
 public:
     TINT m_iType; // 0x0
     TUINT8 m_aUnk4[0x8]; // 0x4..0xB
@@ -21,7 +21,7 @@ public:
 class AAnimationEventsView {
 public:
     TINT m_iCount; // 0x0
-    TUnk7F19D954Entry m_aEntries[1]; // 0x4..
+    AAnimationEventView m_aEntries[1]; // 0x4..
 
     TINT GetCount() __asm__("Size__19AAnimationEventList");
 };

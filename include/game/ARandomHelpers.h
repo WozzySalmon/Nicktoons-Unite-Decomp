@@ -15,7 +15,7 @@ TINT GetRandomInt(TINT a_iMin, TINT a_iMax);
 // Stand-in for a member of a class in this source file that the original
 // linker removed: its 0.0f is the four bytes before the next file's
 // "bad_alloc". Declared as an ordinary member as in AShieldCrockerValve.
-class TUnk7F1AA84C {
+class ARandomHelpersStripped {
 public:
     TSTRIPPED TFLOAT UnkStrippedZero();
 };

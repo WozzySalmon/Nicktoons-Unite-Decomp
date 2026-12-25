@@ -13,7 +13,7 @@ class TTRB;
 
 // Orders the manager's TString8 keys with TString8::Compare, as the
 // comparisons in LoadLibrary and the tree's Insert show.
-struct Unk7F0534E4Comparator {
+struct AKeyLibraryNameComparator {
     static TINT Compare(const TString8 &a_rFirst, const TString8 &a_rSecond)
     {
         return a_rFirst.Compare(a_rSecond, -1);
@@ -27,7 +27,7 @@ class AKeyFrameLibraryManager : public TObject, public TSingleton<AKeyFrameLibra
     TDECLARE_CLASS();
 
 public:
-    typedef T2Map<TString8, TKeyframeLibrary *, Unk7F0534E4Comparator> LibraryMap;
+    typedef T2Map<TString8, TKeyframeLibrary *, AKeyLibraryNameComparator> LibraryMap;
 
     AKeyFrameLibraryManager();
     virtual ~AKeyFrameLibraryManager();

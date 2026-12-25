@@ -9,7 +9,7 @@
 #include "game/AMotorComponent.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F021524.h"
+#include "game/AAnimatableObjectView.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
 
@@ -31,7 +31,7 @@ APropBall::APropBall()
 
 APropBall::~APropBall()
 {
-    TUnk7F021524 *pD0 = (TUnk7F021524 *)m_pAnimD0;
+    AAnimatableObjectView *pD0 = (AAnimatableObjectView *)m_pAnimD0;
     if (pD0) {
         lbl_80195678->DestroyObject(pD0);
         m_pAnimD0 = TNULL;

@@ -13,7 +13,7 @@
 #include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"
-#include "game/TUnk7F1972ACObject.h"
+#include "game/APlayerCollisionMaskView.h"
 #include "game/AWeaponWaterSpray.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AEntityParams.h"
@@ -442,35 +442,35 @@ void AWeaponManager::SetUnlockAllCheat(TINT a_iValue)
 
 // ---------------------------------------------------------------- helper classes
 
-TUnk7F196928::TUnk7F196928(T2Allocator *a_pAllocator)
+AWeaponNameMap::AWeaponNameMap(T2Allocator *a_pAllocator)
     : TUnk7F196928Base(a_pAllocator)
 {
 }
 
-TUnk7F196928::~TUnk7F196928()
+AWeaponNameMap::~AWeaponNameMap()
 {
 }
 
-TUnk7F1969A8::TUnk7F1969A8(T2Allocator *a_pAllocator)
-    : TUnk7F196928(a_pAllocator)
+AWeaponSlotMap::AWeaponSlotMap(T2Allocator *a_pAllocator)
+    : AWeaponNameMap(a_pAllocator)
 {
 }
 
-TUnk7F1969A8::~TUnk7F1969A8()
+AWeaponSlotMap::~AWeaponSlotMap()
 {
 }
 
-TUnk7F196928::Iterator TUnk7F196928::Begin()
+AWeaponNameMap::Iterator AWeaponNameMap::Begin()
 {
     return Iterator((T2GenericRedBlackTreeNode *)GetFirstNode());
 }
 
-TUnk7F196928::Iterator TUnk7F196928::End()
+AWeaponNameMap::Iterator AWeaponNameMap::End()
 {
     return Iterator(&m_oRoot);
 }
 
-void TUnk7F196928::Erase(Iterator a_oIt, Iterator a_oEnd)
+void AWeaponNameMap::Erase(Iterator a_oIt, Iterator a_oEnd)
 {
     Iterator oIt = a_oIt;
     while (oIt != a_oEnd) {
@@ -480,31 +480,31 @@ void TUnk7F196928::Erase(Iterator a_oIt, Iterator a_oEnd)
     }
 }
 
-void TUnk7F196928::Clear()
+void AWeaponNameMap::Clear()
 {
     Erase(Begin(), End());
 }
 
-TUnk7F196928::Iterator TUnk7F196928::InsertValue(const TUnk7F196C18 &a_rValue)
+AWeaponNameMap::Iterator AWeaponNameMap::InsertValue(const AWeaponNameKey &a_rValue)
 {
-    TUnk7F196928 *a_pTree = this;
-    const TUnk7F196C18 *pValue = &a_rValue;
-    T2RedBlackTreeNode<TUnk7F196C18> *pNode =
-        a_pTree->m_pAllocator->New<T2RedBlackTreeNode<TUnk7F196C18> >(*pValue);
+    AWeaponNameMap *a_pTree = this;
+    const AWeaponNameKey *pValue = &a_rValue;
+    T2RedBlackTreeNode<AWeaponNameKey> *pNode =
+        a_pTree->m_pAllocator->New<T2RedBlackTreeNode<AWeaponNameKey> >(*pValue);
     pNode->m_pRight = &ms_oNil;
     pNode->m_pLeft = &ms_oNil;
-    T2RedBlackTreeNode<TUnk7F196C18> *pInsertTo = (T2RedBlackTreeNode<TUnk7F196C18> *)&a_pTree->m_oRoot;
+    T2RedBlackTreeNode<AWeaponNameKey> *pInsertTo = (T2RedBlackTreeNode<AWeaponNameKey> *)&a_pTree->m_oRoot;
     if (a_pTree->m_oRoot.m_pLeft != &ms_oNil) {
-        T2RedBlackTreeNode<TUnk7F196C18> *pCurrent = (T2RedBlackTreeNode<TUnk7F196C18> *)a_pTree->m_oRoot.m_pLeft;
-        while (pCurrent != (T2RedBlackTreeNode<TUnk7F196C18> *)&ms_oNil) {
+        T2RedBlackTreeNode<AWeaponNameKey> *pCurrent = (T2RedBlackTreeNode<AWeaponNameKey> *)a_pTree->m_oRoot.m_pLeft;
+        while (pCurrent != (T2RedBlackTreeNode<AWeaponNameKey> *)&ms_oNil) {
             pInsertTo = pCurrent;
-            pCurrent = (T2RedBlackTreeNode<TUnk7F196C18> *)(TStringManager::String8CompareNoCase(pCurrent->m_Value.m_pzName, pValue->m_pzName, -1) > 0
+            pCurrent = (T2RedBlackTreeNode<AWeaponNameKey> *)(TStringManager::String8CompareNoCase(pCurrent->m_Value.m_pzName, pValue->m_pzName, -1) > 0
                                                 ? pCurrent->m_pLeft
                                                 : pCurrent->m_pRight);
         }
     }
     pNode->m_pParent = (T2GenericRedBlackTreeNode *)pInsertTo;
-    if (pInsertTo == (T2RedBlackTreeNode<TUnk7F196C18> *)&a_pTree->m_oRoot ||
+    if (pInsertTo == (T2RedBlackTreeNode<AWeaponNameKey> *)&a_pTree->m_oRoot ||
         TStringManager::String8CompareNoCase(pInsertTo->m_Value.m_pzName, pValue->m_pzName, -1) > 0)
         pInsertTo->m_pLeft = (T2GenericRedBlackTreeNode *)pNode;
     else
@@ -513,9 +513,9 @@ TUnk7F196928::Iterator TUnk7F196928::InsertValue(const TUnk7F196C18 &a_rValue)
     return Iterator((T2GenericRedBlackTreeNode *)pNode);
 }
 
-TUnk7F196928::Iterator TUnk7F196928::Insert(TCHAR *const &a_rpzName, const TINT &a_riIndex)
+AWeaponNameMap::Iterator AWeaponNameMap::Insert(TCHAR *const &a_rpzName, const TINT &a_riIndex)
 {
-    return InsertValue(TUnk7F196C18(a_rpzName, a_riIndex));
+    return InsertValue(AWeaponNameKey(a_rpzName, a_riIndex));
 }
 
 AWeaponSet::~AWeaponSet()

@@ -5,7 +5,7 @@
 class ASSeq;
 #include "game/AHudElement.h"
 #include "game/ALocationIcon.h"
-#include "game/TUnk7F0A95CC.h"
+#include "game/ASandyCommand.h"
 #include "game/ADizzyStars.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"

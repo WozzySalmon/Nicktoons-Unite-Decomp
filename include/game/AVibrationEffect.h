@@ -39,7 +39,7 @@ struct AVibrationEffect {
     TINT m_i14;
     // Filled in by AVibrationManager::GetEffect (the records the motor
     // commands are read from, and their number).
-    const TUnk800B7048Float *m_pSounds; // 0x18
+    const AVibrationStep *m_pSounds; // 0x18
     TINT m_iNumSounds;                  // 0x1C
 };
 

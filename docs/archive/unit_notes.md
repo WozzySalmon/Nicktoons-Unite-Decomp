@@ -1488,9 +1488,9 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `fncmp` reports a false `$$` difference for the constructor and destructor's vtable target: its data check treats relocations to this file's still-unrenamed local functions as pointers to data. After linking (with the functions renamed in `symbols.txt`) both are VERIFIED.
 - `game/ACameraCollisionEdge.cpp` (was `game/Unk7F06F61C.cpp`) is linked. ACameraCollisionEdge looks up the `"camera_collision"` entity through the singleton at `lbl_801958A0` (fn_7F05F25C), builds a 0x94 collision set, a 0x10 list and a 0x50 filter, and prepares an inverted matrix in `lbl_80126A10` (PI/2 about X, PI about Z).
 - Its `.rodata` is 0x80052AE0-0x80052BA8: the class name ends at 0x80052BA8 and the second `"bad_alloc"`, TRenderName's `[ERROR] ...` message, the two HAL names and the 1.0f at 0x80052C20 belong to `game/ACameraController.cpp`. `lbl_80052B90` had to be split at 0x80052BA8. All of this unit's strings and constants are emitted by four `static TSTRIPPED` stand-ins for code the original linker removed: an empty name (the four zero bytes at 0x80052AEC), the floats 0.5/10.0/1.0, the four `"Touched ..."` strings, and -1.0f. The empty name is a parse-time string, so the stand-in must be declared before `GetClass`; making the stand-ins `static` keeps GCC's `_GLOBAL_.I/.D` names based on `GetClass`.
-- The filter's vtable is at +0x40: a non-polymorphic 0x40-byte base (`ACollisionObject`) followed by a derived class with one virtual function (`TUnk7F06FA48`) is the layout that makes ProDG store the vtable at +0x40 after the base constructor and emit the virtual call without a base adjustment. The 0x50 allocation comes from a class-specific `operator new` on the derived class.
+- The filter's vtable is at +0x40: a non-polymorphic 0x40-byte base (`ACollisionObject`) followed by a derived class with one virtual function (`ACameraCollisionObject`) is the layout that makes ProDG store the vtable at +0x40 after the base constructor and emit the virtual call without a base adjustment. The 0x50 allocation comes from a class-specific `operator new` on the derived class.
 - The class cannot use `TDEFINE_CLASS` verbatim: that macro defines an empty `InitialiseClass`, while this unit's 0x12C-byte `InitialiseClass` builds the matrix. The same definitions the macro expands to are written out, with the real `InitialiseClass` body.
-- Unknown objects and functions are named after their constructor or the function that returns/uses them (`ACollisionModelSet`, `ACollisionModelInstance`, `ACollisionObject`, `TUnk7F06FA48`, `TUnk7F05F25C`, `AModelInstanceView`, etc.); no Toshi decomp names them. `AModelManagerView`, `TString8`, `TTransformObject` and `TMatrix44` come from existing project headers.
+- Unknown objects and functions are named after their constructor or the function that returns/uses them (`ACollisionModelSet`, `ACollisionModelInstance`, `ACollisionObject`, `ACameraCollisionObject`, `AModelInstanceHolderView`, `AModelInstanceView`, etc.); no Toshi decomp names them. `AModelManagerView`, `TString8`, `TTransformObject` and `TMatrix44` come from existing project headers.
 - `game/AParticleEmitLine.cpp` (was `game/Unk7F22FFEC.cpp`) has its real source
   but stays NonMatching: `Unk5` (fn_7F23015C) has the same operations in another
   register allocation (283 compiled instructions to the original's 290).
@@ -1586,7 +1586,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   moved out of `src/game/AProjectile.cpp` into
   `include/game/AProjectileManager.h`, with `Fire` added and the global
   written as `AProjectileManager::ms_pSingleton` (AProjectile's `Unk06` now uses
-  the same singleton name). The object it returns, `TUnk7F16D7CC`, lives in
+  the same singleton name). The object it returns, `AProjectileShotView`, lives in
   that header too. The free function at `fn_7F196500` is declared as
   `GetWeaponOwner` with an `__asm__` label: r3 is the projectile type, not an
   object.
@@ -1920,12 +1920,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     `include/game/ANTWorldEntity.h`. `include/game/APlayerEntity.h` declares
     `ms_oClass` and its own fields. `APlayerEntity` derives from `ANTCharEntity`,
     which sits on `ANTWorldEntityAnimated` and `ANTWorldEntity`.
-  - The table at 0x8008C9E8 is the vtable of `TUnk8008C9E8`, a one-virtual
+  - The table at 0x8008C9E8 is the vtable of `AWeaponHitCallback`, a one-virtual
     callback class: the search's callback object stores the weapon's entity at
     +4, and `fn_7F18BA20` is its `Unk1(ANTWorldEntity *)` (slot 1, vtable
     offset 0xC). The vtable is before AWeapon's in `.rodata` (0x18 bytes,
     relocation to `fn_7F18BA20` at +0xC) and was renamed to
-    `_vt.12TUnk8008C9E8`. The callback's two `goto done` edges give GCC the
+    `_vt.18AWeaponHitCallback`. The callback's two `goto done` edges give GCC the
     original's two `li r30,0` blocks.
   - `fn_7F18B4BC` and `fn_7F18B524` use `AWeaponManager::ms_pSingleton`;
     `fn_7F18B644` and `fn_7F18B8E0` use the singleton pointers declared in
@@ -2109,7 +2109,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   slot creates a hit through `AProjectileManager::Fire`, asks the entity's
   part at +0x9C for a damage value (vtable offset 0x5C, no argument, returns
   a float), then applies four sets of particle colour/scale parameters to
-  the returned `TUnk7F16D7CC`. No Toshi decomp has this class, so its own
+  the returned `AProjectileShotView`. No Toshi decomp has this class, so its own
   names are address names; the calls use the `Unk...` declarations already
   in `AWeapon.h`, `AWeaponFlareGunImpl.h`, `AWeaponManager.h` and
   `AProjectileManager.h`, never `fn_...` names.
@@ -3106,7 +3106,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   the filter at 0x10, slot 66 copies its argument into 0x20 and calls
   `fn_7F0827A0` (magnitude to 0x80). Its main vtable differs from
   `ANTWorldEntity`'s in slots 1, 14 and 66.
-  The shared `TUnk7F06FA48` is used for the filter: its existing class
+  The shared `ACameraCollisionObject` is used for the filter: its existing class
   allocator provides the 0x50-byte block, a `TObject *` constructor overload
   in its header calls `fn_7F068444`, and its virtual slot deletes the filter
   with flag 3. `m_vUnk10` was added at 0x10 to the existing `ACollisionObject`.
@@ -3322,7 +3322,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `fn_7F068444`); `<new>` is included first in the unit,
   and its ordinary `operator new` calls TMalloc(0x50) with no null check.
   No new `operator new` overload or member was added. The destructor calls the
-  virtual slot through main's `TUnk7F06FA48` (its vptr is at +0x40), so the
+  virtual slot through main's `ACameraCollisionObject` (its vptr is at +0x40), so the
   base need not be made polymorphic. The missing member `m_vUnk10` was added
   to main's `ACollisionObject` at 0x10.
 - The -1.0f and zero word between `"bad_alloc"` and this unit's vtable are the
@@ -3383,7 +3383,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   vtdiff.py against ANTWorldEntity gives only slots 1, 12, 14 and 34; all
   five non-registration functions are renamed to their mangled names in
   `symbols.txt`.
-- The filter is the 0x50-byte `TUnk7F06FA48`, but this unit constructs only its
+- The filter is the 0x50-byte `ACameraCollisionObject`, but this unit constructs only its
   0x40-byte base (fn_7F068444) and deletes through the base's vtable at +0x40.
   `include/game/ACameraCollisionEdge.h` is used as it is: its base's
   `operator new` allocating 0x50 is required by the asm. Removing it makes
@@ -4694,7 +4694,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   from `fn_7F1228B8` to `SetPosition__12ADripEmitterRC8TVector4` in `symbols.txt`.
 - The only other header changed here is `include/game/AProjectileManager.h`: it
   exposes `TFLOAT m_fUnk5C` at 0x5C (the random drip scale) and declares
-  `SetUp` on `TUnk7F16D7CC`. All other shared declarations and the
+  `SetUp` on `AProjectileShotView`. All other shared declarations and the
   symbols of other units come from main.
 - The constructor's four constants are `-1.0f` (timer and both drip times),
   `0.0f` (InitSpeed), `9.8f` (Gravity) and `1.0f` (Friction); the earlier
@@ -5671,7 +5671,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   (this unit stores its result), the `APlayerData` floats at 0x54..0x64
   and `TMatrix44::Unk7F293658`.
   The two helper objects are `AKeyframedSpeed` (0x44 bytes, constructor
-  fn_7F1E50DC) and `TUnk7F1E2298` (0x44 bytes, constructor fn_7F1E2298); both
+  fn_7F1E50DC) and `AWanderingOffset` (0x44 bytes, constructor fn_7F1E2298); both
   are named after their constructors' addresses. What still blocks a match is
   the destructor's `TRef<AModelInstance>` release sequence (before the
   null-assignment destructor in `TRef.h`, the original's second null check
@@ -6294,7 +6294,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   (slot 3, was fn_7F16FBB8) is 170 instructions from a match. Everything else in
   the unit verifies. No byte-offset casts remain: the owner is a
   `TUnk7F16D5C4 *` with `m_pUnk18`/`m_pUnk20`, the search result is main's
-  `TUnk7F063540Result` (its TObject base is at 0x34), the helper base converts
+  `ACollisionRayHit` (its TObject base is at 0x34), the helper base converts
   to the derived class with `static_cast`, and the hit entity is a
   `static_cast<ANTCharEntity &>` from a `TObject &`. All seven other functions written here, plus the
   constructor, destructor, helper constructor and vtable, are named by their
@@ -6572,14 +6572,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - Main's `AWeaponWaterSprayImpl.h`, `APropIgnitableBreakable.h` and
   `APropInteractable.h` are used as-is except for `TUnk7F22CF48Obj::m_vUnk30`
   at 0x30, which main lacks. `include/game/TUnk7F180558.h` only declares
-  `TUnk7F180914` (the callback argument) with its real `m_pObj34` member.
+  `AFlareHitView` (the callback argument) with its real `m_pObj34` member.
   All entity accesses use `static_cast<ANTWorldEntity &>` /
   `static_cast<TObject *>` and the real `HandleMessage` / `OnTouched` slots,
   as in AProjectileFlareFalling; there are no byte casts.
 - A local `TINT iActive = 1;` was needed in `Unk05` to keep the constant in
   r30 for both `m_iUnk30` and `m_iUnk7C`.
 - The callback object at `Unk03+0x70` uses the second vtable in this unit,
-  `_vt.12TUnk7F1808E0` (0x8008B688): seven inherited slots plus a deleting
+  `_vt.22AFlareCollisionFunctor` (0x8008B688): seven inherited slots plus a deleting
   destructor in slot 8.
 - AProjectileFlare's `.rodata` (0x8008B5D0-0x8008B750) has one 1.0f and one
   -1.0f constant whose producing inline members the original linker removed;
@@ -6590,7 +6590,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     0x14-byte records whose constructor loop is inlined). The old
     `TUnk7F0649HitArray` used 0x18-byte nodes and is deleted;
     AProjectileWaterCannon's `Unk03` had the same mistake and now matches too.
-  - The callback class `TUnk7F1808E0` has only inline virtuals (no
+  - The callback class `AFlareCollisionFunctor` has only inline virtuals (no
     asm-named `Unk7` declaration, which had made it the key function), so
     its destructor inlines in `Unk03` and its copies come after the static
     initialiser (see docs/prodg_notes.md "Functions after the static
@@ -6776,11 +6776,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     `AddAnimation` call keeps the old named animation set pointer from the first
     `TRef` copy.
   - Shared headers extended: `AModelInstance::SetFXBlendMode2` and
-    `TUnk7F021524::m_oRef28`/`GetNamedRef()`. Main's
+    `AAnimatableObjectView::m_oRef28`/`GetNamedRef()`. Main's
     `include/game/ABossData.h` was kept: its `m_fUnkE4` at 0xE4 and the other
     members are unchanged, and only `m_pUnk10` at 0x10 plus the three floats at
     0x64/0x68/0x6C were added (splitting `m_aUnk20` and its tail padding). New
-    placeholder `TUnk7F177094` is the owner entity with the word at 0xD0 that
+    placeholder `APulseGrenadeTargetView` is the owner entity with the word at 0xD0 that
     `SetUp` copies into the grenade's 0x48.
 - `game/AParticleEmitterSprite.cpp` (was `game/Unk7F236B6C.cpp`) has its real source but stays NonMatching: `Unk7__22AParticleEmitterSpritef` (683 vs 627 instructions, 677 differ) and `Unk10__22AParticleEmitterSpriteP9AParticlePvR8TVector4N33f` (383 vs 369, 366 differ) do not match yet. The other 11 functions verify; both `_GLOBAL_` functions are UNVERIFIED as usual.
   - AParticleEmitterSprite (0x20 bytes, the parent's layout) spawns particles like AParticleEmitterMesh but sets only two components of the particle's scale and rotation vectors, fills 0x6C with four floats from `AParticleEmitterType+0xC0` when flag 8 is set, and otherwise sets flag 1. `Unk8` returns 4 and is inline; Unk6 and Unk9 stay the parent's functions. Slot 11 (`Unk10`) takes a particle, an unread pointer (r5 is overwritten by `lwz r5,0x10(r4)`), four corner vectors and a float: it builds camera-facing sprite corners from a matrix copied from the camera when `fabs(dot) <= 0.99f`, or from the manager's four vectors at 0xF0/0x100/0x110/0x120 otherwise.
@@ -7286,7 +7286,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   pairs the missing OPCODE functions with the constructor, so only the explicit
   pairs for TGUIActionMap's own functions are meaningful.
 - `game/ADamageBarrier.cpp` (was `game/Unk7F15DC10.cpp`) has its real source but stays NonMatching: slot 34, fn_7F15E1E4 and slots 12/14 differ (the base calls in slots 12/14 now pass the original argument); slot 32 now verifies. The destructor verifies with TRef on the newest main; slot 34 still differs in the inline `TPString8::GetString8()` branch order and register allocation. Slot 32 uses main's four-argument declaration and passes `TNULL` as the last argument, which produces the original `li r7,0`.
-  - The unit's three own-address functions are real members now: `SetEnabled__14ADamageBarrieri`, `TouchEntitiesInside__14ADamageBarrier` and `Unk1__12TUnk7F15E538P14ANTWorldEntity`; Their `fn_` symbols are renamed in `symbols.txt`. No `__asm__` address labels remain on the unit's own functions.
+  - The unit's three own-address functions are real members now: `SetEnabled__14ADamageBarrieri`, `TouchEntitiesInside__14ADamageBarrier` and `Unk1__21ABarrierTouchCallbackP14ANTWorldEntity`; Their `fn_` symbols are renamed in `symbols.txt`. No `__asm__` address labels remain on the unit's own functions.
   - The counted model is a real `TRef<AModelInstance> m_pModel` at 0xD4: the constructor initialises `m_iUnkD0` in its member-initialiser list, slot 34 assigns the looked-up model with `m_pModel = pNew`, and the destructor releases it with `m_pModel = TNULL;` before unregistering it. No `IncRefCount`/`DecRefCount`/`m_iRefCount++` or null-standing `T *pNull` remains in the unit. The entity search converts its result with `static_cast<TObject *>(pEntity)` instead of a byte cast; the object at model+0x18 is main's `ANamedAnimation *m_pUnk18`; this unit reads its +0x44 int and converts it for fn_7F067E24 just as APropBall and APropShrinkable do (their sources and main's declarations are unchanged). The model manager is reached through AModelManagerView::ms_pSingleton, not a second extern declaration. The model manager is called through main's single `AModelManager::CreateInstance`/`DestroyInstance` declarations, not through duplicate names.
   - A 0xE0-byte ANTWorldEntity (TObject at 0x18) that reads the "Model" and "AABBDimensions" properties, keeps a reference-counted model at 0xD4 and a state flag at 0xD0, and manages a ACollisionObject collision filter at 0x20. vtdiff.py `lbl_80086D28 lbl_80054DD8` gives its eight overrides (slots 1, 11, 12, 14, 32, 34, 35, 43), all named after ANTWorldEntity's slots. Slot 43 and fn_7F15E184 toggle the flag; fn_7F15E1E4 runs an entity search through an inline callback whose vtable is `lbl_80086D10`.
   - The class needs 8 bytes of explicit padding at 0xD8: GCC's natural alignment rounds it to 0xD8, but TClass records size 0xE0 and alignment 16. On the newest main, AModelInstance already has m_pUnk18 at 0x18, m_vUnk20 at 0x20 and the slot-35 declarations; it is left untouched, as are APropBall.cpp and APropShrinkable.cpp. Those two units read m_iUnk44 as an int and cast it for fn_7F067E24; this unit does the same. main's AEntityHash::FindInRadius already takes the radius float; only InsertEntity was added there.
@@ -7295,7 +7295,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `game/APropDoor.cpp` (was `game/Unk7F13F35C.cpp`) has its real source but stays NonMatching: 13 functions verify, 2 `_GLOBAL_` constructors/destructors stay UNVERIFIED as usual, and 6 differ (the constructor, slots 11/12/14/34 and `fn_7F13FE44`). It is a door with a four-state machine (closed 0, opening 1, open 2, closing 3); slot 34 reads `AABBDimensions` (or a fixed box for `dp_l2_garagedoor`) and `StayOpen`, builds the two named animations in `fn_7F13FE44`, and slot 11 watches them and runs the close timer.
 - The destructor verifies when each `TRef` scope is written as a default-constructed local plus assignment (`TRef<ANamedAnimationSet> oSet; oSet = ...;`), not with a constructor argument; the same form reduces slot 11 to 29 and `fn_7F13FE44` to 149 differing instructions. Slot 34's second reference is still best with the constructor form.
 - `fn_7F13FA54` verifies once the subtraction is assigned to the result variable before the second `fn_7F024674` call (`fSpeed = fDuration - fTime;`); computing `(a-b)/c` in one expression swaps f30/f31. The declaration is main's `const TPString8 &`, so the symbol is `PlayDoorAnimation__9APropDoorRC9TPString8`.
-- No union or byte-offset cast is used: main's `TUnk7F2A7624Base` keeps `m_pUnk00`/`m_pUnk04` as `TModelSceneObjectView *`, with a real `TFLOAT m_fUnk0C` added at 0xC (the array at 0x8 shrank by four bytes, so the 0x10 layout is unchanged). Slot 34 walks `oRef->m_pUnk04->m_pUnk04->m_pUnk00` as typed pointers and doubles `m_fUnk0C` and `m_Matrix.m_f24` (0x2C), matching the original's three loads and two float stores. The separate placeholder header for the old cast target was deleted.
+- No union or byte-offset cast is used: main's `TModelSceneObjectViewBase` keeps `m_pUnk00`/`m_pUnk04` as `TModelSceneObjectView *`, with a real `TFLOAT m_fUnk0C` added at 0xC (the array at 0x8 shrank by four bytes, so the 0x10 layout is unchanged). Slot 34 walks `oRef->m_pUnk04->m_pUnk04->m_pUnk00` as typed pointers and doubles `m_fUnk0C` and `m_Matrix.m_f24` (0x2C), matching the original's three loads and two float stores. The separate placeholder header for the old cast target was deleted.
 - The float constants in slot 11 are `0.0f` for the timer comparison and `1.0f` for `fn_7F0246C8`, in that order in `.rodata`; writing the opposite shifts every later constant in the unit. With `-fno-weak` our compiler also merges the two 3.0f box constants that are separate in the game (0x8007A90C and 0x8007A914).
 - `game/APropShieldGenerator.cpp` has its real source but stays NonMatching: 16/23 functions are VERIFIED, the two compiler-generated global initialisers are UNVERIFIED as expected before a Matching link, and the constructor, destructor, property setup, update and particle-start functions still differ.
 - `APropShieldGenerator` is the animated world prop that reads a lower-cased `Type` (`vlad`, `plankton`, `crocker`, `calamitous`), loads six glow/pulse models and the named `powersource` animation, creates the corresponding Calamitous shield, and fades the models and shield through states 0, 2 and 3. The two breakpoint-particle names are static pooled strings in `.sbss`.
@@ -7688,10 +7688,10 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - The 13-slot vtable adds one virtual after AWeapon's twelve: slot 12 is
     `StartCharge` (state 1, timer 0), a real C++ name. The throw uses main's
     `AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity)`,
-    which returns `TUnk7F16D7CC *`; `m_pUnk1C` has that type and calls its
-    `Unk7F17DAE0` and `RequestEnd` (declared on main's TUnk7F16D7CC).
+    which returns `AProjectileShotView *`; `m_pUnk1C` has that type and calls its
+    `Unk7F17DAE0` and `RequestEnd` (declared on main's AProjectileShotView).
     There is no second definition of AProjectileDoodleBob here.
-  - The word at +0xB4 is main's `TUnk7F16D7CC::m_bUnkB4` (`TBOOL`, a whole
+  - The word at +0xB4 is main's `AProjectileShotView::m_bUnkB4` (`TBOOL`, a whole
     word): this unit ORs 0x20 into it, AWeaponFlareGun/AProjectileFlare store
     0/1. No union is needed and neither other unit was changed. The speed floats
     at +0x1C/+0x20/+0x24 of `AGameplayData::ms_pSingleton->m_pUnk08` are main's
@@ -7742,7 +7742,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - The original's slot-41/40 calls are preceded by slot 21, which the
     header declares as returning void*; the test in the asm is after that
     call, not after slot 37.
-- `game/AWeaponAirBlaster.cpp` (was `game/Unk7F18BB00.cpp`) has its real source but stays NonMatching: six functions still differ, mostly in ProDG's register allocation (the original keeps `this` in r31 in the destructor and the loop counters in r31 in the constructor, while this source gets r30/r31 swapped). All twelve inherited vtable slots match `AWeapon` and slot 13 is the blaster's own; its `TClass` is registered with `TObject` as parent, as in `AWeaponWaterSpray`. The weapon owns three 0x70-byte effects (`AGroundParticle`, the class main shares with APropTutorial), constructed as a real array at +0x40, +0xB0 and +0x120, three counted models (`TRef<AModelInstance>`, including AWeapon's `m_pUnk04`), and fires `StartCharge`/`UpdateGlowBillboard` directly from the player code. Against main's headers this uses `AModelInstance::SetMatrix(const TMatrix44 &)`, the projectile classes' `Start`/`Start` declarations, `AGroundParticle`'s argument order, `AParticleManager::Unk7F22CE88Ex` (r3 is the effect manager), and the split `m_fUnk44`/`m_fUnk48` of main's `APlayerData`. The object at `AGameplayData::m_pUnk4C` has its own class, `TUnk801959C4C`, in its own header: it is a larger object than the 0x38-byte `TUnk7F039648` at AApplication+0x4C, and main's `AApplication.h` is unchanged. The four zero bytes after "bad_alloc" are covered by `UnkStripped()`: it stands for an unknown inline member of AWeaponAirBlaster that returned the empty string and was removed by the original linker, so the original function's address is not known. The 2-pi value is the literal 6.2831855f; the one-shot value used by the second projectile call is a function-local static with its compiler guard (the original's lbl_80197410/14). Matrix rows are read with `GetTranslation3()`, `GetTranslation()` and `AsBasisVector4()` (the first two were added to main's TMatrix44.h from OpenBarnyard). Main's `TTextureFactory.h` and `AWeaponGhostFist.h` now bring two extra "ribbon" strings into this unit's .rodata that the original does not have; with a NonMatching link the original data is still used, but that would need stand-ins if this unit were switched to Matching.
+- `game/AWeaponAirBlaster.cpp` (was `game/Unk7F18BB00.cpp`) has its real source but stays NonMatching: six functions still differ, mostly in ProDG's register allocation (the original keeps `this` in r31 in the destructor and the loop counters in r31 in the constructor, while this source gets r30/r31 swapped). All twelve inherited vtable slots match `AWeapon` and slot 13 is the blaster's own; its `TClass` is registered with `TObject` as parent, as in `AWeaponWaterSpray`. The weapon owns three 0x70-byte effects (`AGroundParticle`, the class main shares with APropTutorial), constructed as a real array at +0x40, +0xB0 and +0x120, three counted models (`TRef<AModelInstance>`, including AWeapon's `m_pUnk04`), and fires `StartCharge`/`UpdateGlowBillboard` directly from the player code. Against main's headers this uses `AModelInstance::SetMatrix(const TMatrix44 &)`, the projectile classes' `Start`/`Start` declarations, `AGroundParticle`'s argument order, `AParticleManager::Unk7F22CE88Ex` (r3 is the effect manager), and the split `m_fUnk44`/`m_fUnk48` of main's `APlayerData`. The object at `AGameplayData::m_pUnk4C` has its own class, `TUnk801959C4C`, in its own header: it is a larger object than the 0x38-byte `ASoundBankLoaderView` at AApplication+0x4C, and main's `AApplication.h` is unchanged. The four zero bytes after "bad_alloc" are covered by `UnkStripped()`: it stands for an unknown inline member of AWeaponAirBlaster that returned the empty string and was removed by the original linker, so the original function's address is not known. The 2-pi value is the literal 6.2831855f; the one-shot value used by the second projectile call is a function-local static with its compiler guard (the original's lbl_80197410/14). Matrix rows are read with `GetTranslation3()`, `GetTranslation()` and `AsBasisVector4()` (the first two were added to main's TMatrix44.h from OpenBarnyard). Main's `TTextureFactory.h` and `AWeaponGhostFist.h` now bring two extra "ribbon" strings into this unit's .rodata that the original does not have; with a NonMatching link the original data is still used, but that would need stand-ins if this unit were switched to Matching.
 - `game/APickup2.cpp` (was `game/Unk7F142168.cpp`) has its real source but stays
   NonMatching: 20 of 26 functions verify, but the constructor, the reset in slot
   77, the slot-11 update and the movement function do not. The unit is linked
@@ -8039,11 +8039,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     TString8 names are a typed member array, the zero loop writes the typed
     pointer array, and the component-adding call is an inline member of
     ANTWorldEntity. The second definition of lbl_80195958 was removed and the
-    callback fields were added to main's TUnk80195958Inner; ShowBumpMessage no
+    callback fields were added to main's ALevelWorldMessageView; ShowBumpMessage no
     longer verifies after that structural change.
   - Built against main's headers: `AEntityParams`'s property getters,
     `ANTEntityManager::FindEntity(const TPString8 &)`,
-    `TUnk8019565C30::m_fUnk58`, `ANTWorldEntityAnimated::m_pAnimD0`,
+    `AHudMessageBoxData::m_fUnk58`, `ANTWorldEntityAnimated::m_pAnimD0`,
     `AAnimatableObject::GetAnimationDuration(name)`, `AEntityComponentList::AddComponent(owner)`,
     `AAINavigator::Stop`/ `FaceDirection`, `FindComponent<T>` and
     `T2SList<T>::Iterator`. The four zero bytes after "bad_alloc" come from
@@ -8275,14 +8275,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   reading it as a plain `extern` makes ProDG emit an absolute reloc rather
   than the original's `sda21`. The "centreway" string between TRenderName's
   message and TTextureFactory's strings comes from a `TSTRIPPED` stand-in
-  (`TUnk800745AC`); without it the constructor's float constants are four
+  (`APropBombStripped`); without it the constructor's float constants are four
   bytes too early and `fncmp` reports a wrong value at `lbl_80074620`.
 - Slot 11's first comparison has to be against 7.8f (not 8.0f): that is the
   first constant of its pool at 0x80074630, and getting it wrong shifts every
   later float by four bytes and makes `check_consts.py` read 0.75f where the
   original has 0.9090906f.
 - The animation object is used through `AAnimatableObject::GetModelRef()`
-  rather than a cast to `TUnk7F021524`, and the collision filter is built
+  rather than a cast to `AAnimatableObjectView`, and the collision filter is built
   with `static_cast<TObject *>(this)`: its constructor takes `TObject *`.
 - The static initialiser, five class-registration functions, slots 12, 14,
   18, 22, 90 and 84, the two reset helpers (fn_7F127444/7F1274CC) and
@@ -8291,7 +8291,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   release loop; only instruction scheduling keeps it from matching.
 - `game/AProjectilePopperMine.cpp` (was `game/Unk7F1875A8.cpp`) has its real source but stays NonMatching: 11 of 20 functions VERIFIED after the symbol renames. The class is a 0x80-byte AProjectile with three `TRef<AModelInstance>` models (body, pulse, glow), a five-state timer machine in `m_iUnk5C`, a `AProjectileShadow` particle emitter at 0x6C and an entity pointer at 0x7C. Its `.rodata` range 0x8008C2A0-0x8008C4B0 matches the original byte for byte; the seven differing function bodies are register-allocation/stack-layout differences plus a few search/effect argument lists.
 - Built against main's headers: `AEntityHash::FindInRadius` (seven arguments), `ACollisionManager2::CollideSweptAABB`/`CollideRayUp`, `TRef<AModelInstance>` assignment for release, main's `ANTCharEntity::m_iUnk2B4`, `ACollisionHitView::m_pUnk34` for the hit's TObject, and the four-argument `AParticleManager` (fn_7F21D4E8 reads only r3-r7; the extra registers the original leaves at the explosion call are ignored). lbl_801958A0 comes from main's `AWeaponGhostPhaseableImpl.h`; `TMatrix44::IDENTITY` replaced the extern matrix. No hand-written refcount code, null-local variables, byte casts or second names for one function remain.
-- `APopperData.h` (main's version) gained `m_fUnkC`, `m_fUnk10` and `m_fUnk20` inside `TUnk80195B70Inner` by splitting its padding: fn_7F1879F8 and fn_7F18870C read these floats through the pointer at lbl_80195B70+0. Unused `AProjectileShadow()` and the `(void)` expressions were removed.
+- `APopperData.h` (main's version) gained `m_fUnkC`, `m_fUnk10` and `m_fUnk20` inside `APopperTuning` by splitting its padding: fn_7F1879F8 and fn_7F18870C read these floats through the pointer at lbl_80195B70+0. Unused `AProjectileShadow()` and the `(void)` expressions were removed.
 - `AExplosionManager.h` was added for the object at lbl_80195DB8. `StartExplosion` is declared once, as its member; `APropCrockerValve.cpp` was changed from a free declaration with an explicit this to a call on that singleton, and its fncmp result is unchanged (16/19 VERIFIED, 1 differ). The APropCrockerValve pooled names are declared as TPString8 rather than TINT so the same addresses pass by const reference.
 - Two copies of 0.017453294f in the original `.rodata` are needed: one folds into the -90-degree rotation, the other stays separate for Unk05's random spread. The trailing stripped `-1.0f` comes from the TSTRIPPED `UnkStripped1()` member declared in the class.
 - The case-2 branch test was inverted (`if (fTime > 0.2f)` first) so ProDG emits the original's constant at lbl_8008C354 (0.75f) with lbl_8008C348 (0.5f) instead of swapping the two load addresses; the byte values themselves never differed.
@@ -8300,7 +8300,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   source but stays NonMatching: `Unk03__21AProjectileWaterSprayf`
   (`fn_7F18A578`) is 304 compiled instructions against 299 in the game (287
   differ — callee-saved register and stack-slot allocation, plus the order of
-  the collision-query setup), and `Unk5__15TUnk8008C780ObjP14ANTWorldEntity`
+  the collision-query setup), and `Unk5__27AProjectileCollisionFunctorP14ANTWorldEntity`
   (`fn_7F18AC54`) is 71 instructions against 73 (71 differ: the `+0x34`
   pointer's register, the class-address temporary and a remaining null check).
   Every other function, the static initialiser and the current `.rodata`
@@ -8396,9 +8396,9 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `include/game/ATimmyWeapon.h`: main now declares `Create` as returning `TBOOL`, so only `m_fUnk28` (0x28, split out of the pad) is added here. main's `include/game/AModelInstance.h` now has `GetSkeleton()`, the inline `Delete()` and the vtable at 0xB8, and main's `TRef` destructor releases by assigning null; both declarations are used as-is (the dropped local `AModelInstance` declaration is gone). `include/game/AWorldStateView.h` gets `m_iUnk98` (0x98) in the gap main leaves before `m_fUnk9C`; main's `APlayerManager.h` already declares `GetClosestPlayerWithin` (the dropped local declaration is gone).
 - The destructor writes its TRef block inline (no helper), slot 35 calls `oRef->GetSkeleton()` through the counted pointer, the inline equality is `m_iState188 == 2`, and the constructor passes `sizeof(m_apAnimation170)` directly. The constructor still differs only in the order of `li r4,0x18` and `addi r3,this,0x170` before `TUtil::MemClear` (the same scheduling problem as AFXMesh's constructor). The destructor's original keeps the `m_pAnimD0` test in cr4 across a countdown loop; the slot-35 original has two null tests and a dead TRef increment around the model instance's counted pointer, which `TRef<T>` here does not emit.
 - `ANTEntityManager::FindEntity` is not used here: the prop's player checks are `fn_7F1C67D4`, not the name lookup.
-- `include/game/TUnk7F12FBC8.h` (new) is a TSTRIPPED stand-in whose empty string gives the four zero bytes after "bad_alloc" before TRenderName's "[ERROR]" message. With it the unit's .rodata has the original bytes and layout (only the linker-filled vtable slots differ in the object); its .data animation table and .bss TClass/TPString8Static objects also have the original sizes.
+- `include/game/APropGoddardStripped.h` (new) is a TSTRIPPED stand-in whose empty string gives the four zero bytes after "bad_alloc" before TRenderName's "[ERROR]" message. With it the unit's .rodata has the original bytes and layout (only the linker-filled vtable slots differ in the object); its .data animation table and .bss TClass/TPString8Static objects also have the original sizes.
 
-- Synced with the newest main: only the gaps for `m_fUnk28` and `m_iUnk98` remain in shared headers, with each member's own offset in its comment. No use was found here for main's changed entity slots 14/31/32/66, `AAIBehaviour::m_uiUnk20`, platform slots or the other new declarations. The TSTRIPPED stand-in is address-named `TUnk7F12FBC8`. `TRef`/`AModelInstance` and `Create`'s `TBOOL` return are main's; the animation table and pooled-string globals are class-prefixed; no new use was found for main's `FindComponent<T>`, `HandleMessage` behaviour slot, `OnVisibilityChanged` entity slot, `FindEntity` name lookup, `SetMatrix`, schedule slot 17 or the pickup slots, and no `TMatrix44::IDENTITY` is used here. There are no operator-new overloads, placement-new member calls or static forcing helpers in this unit.
+- Synced with the newest main: only the gaps for `m_fUnk28` and `m_iUnk98` remain in shared headers, with each member's own offset in its comment. No use was found here for main's changed entity slots 14/31/32/66, `AAIBehaviour::m_uiUnk20`, platform slots or the other new declarations. The TSTRIPPED stand-in is address-named `APropGoddardStripped`. `TRef`/`AModelInstance` and `Create`'s `TBOOL` return are main's; the animation table and pooled-string globals are class-prefixed; no new use was found for main's `FindComponent<T>`, `HandleMessage` behaviour slot, `OnVisibilityChanged` entity slot, `FindEntity` name lookup, `SetMatrix`, schedule slot 17 or the pickup slots, and no `TMatrix44::IDENTITY` is used here. There are no operator-new overloads, placement-new member calls or static forcing helpers in this unit.
 - `game/APropIgnitableBreakable.cpp` (was `game/Unk7F1304F4.cpp`) has its real
   source but stays NonMatching: 22/30 functions verify, the destructor verifies
   by code, and five functions differ (constructor, slot 34 and three effect
@@ -8439,7 +8439,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     declarations changed the assigned registers but did not reproduce them.
 - `game/ANTEntityManager.cpp` (was `game/Unk7F0805A8.cpp`) has its real source but stays NonMatching: 22/37 functions VERIFIED, 2 UNVERIFIED (`_GLOBAL_.I/.D`), 13 differ (constructor/destructor, `fn_7F080878`, `fn_7F0809E4`, `fn_7F080B88`, `fn_7F0811DC`, `fn_7F08186C`, `fn_7F081990`, `fn_7F081A64`, and the tree's `fn_7F081C44`, `fn_7F081CE0`, `fn_7F081D34`, `fn_7F081E4C`).
 - The class owns the world-entity list at 0x8 (main's `T2SList<ANTWorldEntity>`) and a red-black tree of `{id, count, total}` at 0xC. It loads a level's TRB "Main" table (`ADetailInstanceMesh`, `AWorldSectionVolume`, `ALightAmbient`, `ALightPointSource`, entity classes), creates entities, connects trigger names to props/timers/counters, moves/updates entities, reports id counts at shutdown and creates model attachments for pooled names at `lbl_801959D8`.
-- `fn_7F081B60`/`fn_7F081B90` are the out-of-line `T2RedBlackTree<TUnk7F0805A8Value,TUnk7F0805A8Comparator>` constructor/destructor; `fn_7F081BB0`/`fn_7F081BE0` are `TUnk7F0805A8Tree(T2Allocator *)` and its destructor, in that order. Both pairs are renamed in `symbols.txt` so `-frepo` emits the template copies here. `Unk7F081C00` is static with `(Node **, T2GenericRedBlackTree *)`, like `Unk7F081C38`. The list root's `m_pNext` comes from `T2GenericSList::Node`'s inline constructor; a second explicit store adds a saved register.
+- `fn_7F081B60`/`fn_7F081B90` are the out-of-line `T2RedBlackTree<TUnk7F0805A8Value,AEntityIdComparator>` constructor/destructor; `fn_7F081BB0`/`fn_7F081BE0` are `TUnk7F0805A8Tree(T2Allocator *)` and its destructor, in that order. Both pairs are renamed in `symbols.txt` so `-frepo` emits the template copies here. `Unk7F081C00` is static with `(Node **, T2GenericRedBlackTree *)`, like `Unk7F081C38`. The list root's `m_pNext` comes from `T2GenericSList::Node`'s inline constructor; a second explicit store adds a saved register.
 - The entity-list node is a real base of `ANTWorldEntity` at 0x1C (`T2SList<ANTWorldEntity>::Node`), so main's `T2SList<ANTWorldEntity>::Iterator` is used directly — no hand-made iterator and no byte casts. `ANTWorldEntity::GetEntityNode()` returns `this` as that base: the member-function form makes ProDG emit a plain `addi rX,rY,0x1C` with no null check, which is what `fn_7F080774` and `fn_7F080828` need. `CreateEntity` converts `TClass::CreateObject()`'s `TObject *` with `static_cast<ANTWorldEntity &>(a_rObject)` via `EntityFromObject`; the reference form has no null check, unlike the pointer form.
 - The leftover `[ERROR] ...` string is a `TSTRIPPED` inline member (`UnkStripped00`) of ANTEntityManager, not a free function; `.rodata` 0x80054AE8-0x80054C38 matches the original except the three vtable words the linker fills. The original's `ADetailInstanceMesh` branch also copies `rEntry.m_pPosition` into a dead stack slot at 0x220; writing that assignment to a function-scope `TVector4 vPosition` supplies the ten instructions that align fncmp's colour-string loads, so `check_consts.py` is clean. `fn_7F080B88` is now 394 vs 405 instructions.
 - Main keeps `ANTWorldEntity`'s slot 2 as `void`, but `fn_7F081798` uses the `TString8 *` left in r3, so its return type was restored. Main's header also lacks `m_iUnk04` (0x04), `m_pUnk94` (0x94) and the 0x1C node, all added at those offsets. Main's `ANTEntityManager.h` is used by the Matching `AFlyThroughState`, so `fn_7F0809E4` and `lbl_801959D0` keep their original names. Main's `ATriggerCounter.h` is used unchanged, and `APickupLife::Unk7F148F78(TINT)` is declared for `APickupLife.cpp`.
@@ -8531,11 +8531,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   Findings worth keeping:
   - `m_pUnk48` is an `AAnimatableObject *`, as in main's AActorFlyingDutchmanShip/ACalamitousTurret: the countable model is read with `GetModelRef()` (the live ref at +0x3C) and the animation set with `m_oUnk18.m_pNamedAnimationSet` through `TRef<ANamedAnimationSet>`. That replaced the earlier `TUnk7F18AF44` view and all `(AModelInstance *)((TUnk7F18B0A0 *)...)` casts; it made `Unk04` verify exactly. `ATimmyWeapon.h` is back to main's version with no additions from this unit.
   - Main's `AModelInstance` is one class (count at 0, vptr at +0xB8, inline `Delete()`), so `TRef<AModelInstance>` releases match the original's `lwz r9,0xb8(rX)` call. `AModelInstance::m_fUnk30` at +0x30 was added to main's header for the charge spread.
-  - Entity-to-TObject uses are plain `pEntity->GetClass()` on `ANTWorldEntity *`; derived-class accesses use `static_cast<ANTCharEntity *>(pEntity)` and `static_cast<APlayerEntity *>(pEntity)`. The hit result is `TUnk7F063540VladResult` (added to `TUnk7F063540.h`), whose +0x34 member is the hit `ANTWorldEntity *`; `Unk03` reads its class and then `static_cast<ANTCharEntity *>(pHit->m_pEntity)->m_iUnk29C` — no cast through `void *`.
+  - Entity-to-TObject uses are plain `pEntity->GetClass()` on `ANTWorldEntity *`; derived-class accesses use `static_cast<ANTCharEntity *>(pEntity)` and `static_cast<APlayerEntity *>(pEntity)`. The hit result is `AVladHitView` (added to `TUnk7F063540.h`), whose +0x34 member is the hit `ANTWorldEntity *`; `Unk03` reads its class and then `static_cast<ANTCharEntity *>(pHit->m_pEntity)->m_iUnk29C` — no cast through `void *`.
   - Main's `AEntityHash::FindInRadius` already has the trailing radius float; `TMatrix44::IDENTITY` replaces the old `lbl_8012EE10` extern; main's `AWeaponWaterSprayImpl.h` already has `m_vUnk30`; main's `ANTCharEntity` already has `m_iUnk2B4` and `ABossData::m_pUnk10`, so those old additions were dropped.
   - Slot 44 needed `TBOOL` on both `ANTWorldEntity` and `ANTCharEntity`: fn_7F080540 returns 1 and `Unk03` tests the result.
   - The `.rodata` constants that look like 0.01/1/3/0.16/1.516 are really 0.02 (`lbl_8008A77C`), 2/3 (`lbl_8008A7E0`), 0.66 (`lbl_8008A7E4`) and 1.5151515 (`lbl_8008A7E8`).
-  - The closest hit of fn_7F063540 is a record holding a pointer to the hit entity at +0x34; `ACollisionHitView` in main already had a TObject pointer there, and `TUnk7F063540VladResult` declares it as `ANTWorldEntity *` for this unit.
+  - The closest hit of fn_7F063540 is a record holding a pointer to the hit entity at +0x34; `ACollisionHitView` in main already had a TObject pointer there, and `AVladHitView` declares it as `ANTWorldEntity *` for this unit.
   - Adding `default:` to the `switch` on the state word made this ProDG install emit a completely empty object (exit status 0, no functions) — do not do that here.
   - The constructor needs member initialisers plus four body assignments to `TNULL` on the counted-model array; the TRef temporaries' destructors must be left to the compiler.
   - The remaining differences are ProDG's register allocation (r29/r30/r31 and f11/f12) and the placement of TRef releases; `UpdateImpactRing` differs in only five lines, all float-register choices.
@@ -8711,7 +8711,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - GetIceCubeSize writes all four constants explicitly (a local `TVector4`
     with 0.5, 0.5, 1.4, 1.0 copied to `a_rOut`); it still verifies 22/22.
   - The callback data is main's `AAnimationEventsView` (`GetCount()`,
-    `TUnk7F19D954Entry::m_iType`/`m_pBreakpoint`) and the listener uses main's
+    `AAnimationEventView::m_iType`/`m_pBreakpoint`) and the listener uses main's
     `AAnimatableObject::m_oEmitter44`. HandleAnimationEvents/Unk7F138434 are members,
     AnimationEventCallback returns TBOOL, Unk7F0210AC is main's member, slots 57/58 have
     their real signatures.
@@ -8739,21 +8739,21 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `AWeaponPhaseShift`, Danny's 0x2C-byte weapon. The manager has two
   identical 0x288-byte blocks (at +4 and +0x28C): four players' 0x24-byte
   weapon descriptors, a growable array (`TUnk7F1952B4Buffer`) and a
-  red-black tree (`TUnk7F196928`, the generic tree with no data of its own).
+  red-black tree (`AWeaponNameMap`, the generic tree with no data of its own).
   `fn_7F196500`'s weapon-to-group mapping is a switch; the 16x3 int table
   at 0x8008DC58 is indexed by that group.
 - `fn_7F1969A8` calls the tree's destructor (`fn_7F196958`) with its own
   flag still in r4, which an explicit destructor call can't write; the
-  header declares `DestroyWithFlag(TINT) __asm__("_._12TUnk7F196928")`.
+  header declares `DestroyWithFlag(TINT) __asm__("_._14AWeaponNameMap")`.
 - The tree is a map from weapon name to index: `fn_7F196C18` is its
   insert by key and value (`Iterator Insert(TCHAR *const &, const TINT &)`,
   a T2Map::Insert) and `fn_7F196AFC` the tree's insert of the pair
-  (`Iterator InsertValue(const TUnk7F196C18 &)`); both return the iterator
+  (`Iterator InsertValue(const AWeaponNameKey &)`); both return the iterator
   by value (return slot in r3, the tree in r4). `InitNames` calls the
   first sixteen times and drops the result; it matches only when Iterator
   has a declared (empty) destructor, which keeps the discarded result's
   slot address in a saved register. The old pointer-out forms
-  (`TUnk7F196C18::Insert(tree, ...)` returning `this`) gave the same
+  (`AWeaponNameKey::Insert(tree, ...)` returning `this`) gave the same
   callee code but loaded r4 before r3 in the caller.
 - `AGameProgress` (AApplication+0x6C) holds 16 weapon-state bytes at 0x8
   (`stbx` in `fn_7F1966F4`) and 16 `TUINT16` timers at 0x18.
@@ -8784,11 +8784,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     AEnemy; that documented adjustment is the only byte cast in the source.
 - `game/APropShakable.cpp` (was `game/Unk7F16A238.cpp`) remains linked NonMatching, now 19/27 functions verified. It is an `AWorldPropAnimated` (0x1D0 bytes) that reads "Type", "NoOfPickups", "PickupType", "TriggerOnce" and "ParticleSystemType", builds 0x40-byte target records from type-8 "Target" entries, and spawns pickups when a player is near.
   - The union for the word at 0x1C0 is gone: the member is `TINT m_iUnk1C0`, and the byte the original copies into each record is its high byte (`m_iUnk1C0 >> 24`). Slot 34 still verifies after the last cleanup.
-  - Main's newest `T2DynamicVector<T>` has its own `Iterator` (with `Value`, `Get`, `Index`) and a `PushBack(const T&)` that assigns. Only the missing `Begin`/`End` definitions are added outside the class, so GCC emits Clear, PushBack, Size, Begin, End, then the static initialiser, in the original order. Because that PushBack assigns, the record needs an inline member-by-member `operator=` (with the zero at +0x34 that fn_7F16B0DC stores) to avoid a 28th, compiler-made `__as__12TUnk7F16B0DC...` function; AWalkerShield's own PushBack is unchanged and still verifies. The slot-33 walk uses main's `Iterator::Value()` and public fields. The destructor lets `m_oVector`'s own destructor do Clear/Reallocate, and the `Allocator`/`Elements`/`SetElements` accessors were removed from main's `T2DynamicVector.h` (the iterator uses the public `operator[]`). Slot 85 returns `ANTWorldEntity *`, and the input/key helpers take `void *`, not `TINT`. The null case in slot 35 now jumps to `m_pUnk38 = TNULL` before any string read.
+  - Main's newest `T2DynamicVector<T>` has its own `Iterator` (with `Value`, `Get`, `Index`) and a `PushBack(const T&)` that assigns. Only the missing `Begin`/`End` definitions are added outside the class, so GCC emits Clear, PushBack, Size, Begin, End, then the static initialiser, in the original order. Because that PushBack assigns, the record needs an inline member-by-member `operator=` (with the zero at +0x34 that fn_7F16B0DC stores) to avoid a 28th, compiler-made `__as__14AShakableSpawn...` function; AWalkerShield's own PushBack is unchanged and still verifies. The slot-33 walk uses main's `Iterator::Value()` and public fields. The destructor lets `m_oVector`'s own destructor do Clear/Reallocate, and the `Allocator`/`Elements`/`SetElements` accessors were removed from main's `T2DynamicVector.h` (the iterator uses the public `operator[]`). Slot 85 returns `ANTWorldEntity *`, and the input/key helpers take `void *`, not `TINT`. The null case in slot 35 now jumps to `m_pUnk38 = TNULL` before any string read.
   - The pooled strings are released by `TPString8` itself: `strFound` in slot 35 and the record's `m_strUnk34` are left to their destructors, and the destructor of `APropShakable` no longer calls `Decrement` by hand. The custom record `operator=` is a plain member-by-member copy: the zero at +0x34 is the default state of the destination's `TPString8` before assignment, as in fn_7F16B0DC. `UnkStripped1` was removed; the property calls already emit the original string order. Slot 35's duplicated `GetPickupKind` call was removed.
   - No type puns remain: `lbl_80196E78` is an `extern TPString8` passed directly to `PlayAnimation`, and the "PickupType" string is read into a local `TPString8` released by its destructor. The type-8 entries are plain `AEntityParams` property lists with named `m_szClassName`/`m_pMatrix`/`m_pVector` members; the matrix member is non-const, as `MatToQuat` takes a const reference. The explicit `template class` instantiation was removed; the template copies still come from the uses and match.
   - The fake pure-virtual slot class is gone. `fn_7F14AA28` picks a `ASpawnedEnemyView` (an `ANTCharEntity` subclass with named fields at 0x2F0, 0x3D4 and 0x400), so its calls use the real inherited slots from main's headers. Named fields at 0x70 and 0x118 were added to `ANTWorldEntity.h` / `ANTWorldEntityAnimated.h` without changing their layouts. Slot 74's real name is `AttachEntity`; main declares it with no arguments while this unit's call reads two, so the extra arguments are reported, not bound to another declaration.
-  - Main's `T2DynamicVector<T>::PushBack(const T&)` is used (the duplicate definition was deleted); an inlined `TUnk7F16B0DC::operator=` reproduces fn_7F16B0DC, so both APropShakable's PushBack and AWalkerShield's different element type verify. `Iterator`/`Begin`/`End` and the `Allocator`/`Elements`/`SetElements` accessors were added to main's template header.
+  - Main's `T2DynamicVector<T>::PushBack(const T&)` is used (the duplicate definition was deleted); an inlined `AShakableSpawn::operator=` reproduces fn_7F16B0DC, so both APropShakable's PushBack and AWalkerShield's different element type verify. `Iterator`/`Begin`/`End` and the `Allocator`/`Elements`/`SetElements` accessors were added to main's template header.
   - `.rodata` needs `TTextureFactory.h` and two `TSTRIPPED` stand-ins: one returns `""` for the four zero words after "bad_alloc", the other keeps the property literals in the original order. That made slot 34 and the vector copies match.
   - The singleton is main's `ANTEntityManager`, so the lookup and count message go through `ANTEntityManager::ms_pSingleton->FindEntity`/`ReserveEnemyType`. Main's `AEnemyManager::SpawnEnemy` keeps its argument list but returns `ASpawnedEnemyView *`: `stwx r3,...` at 0x7F16AD1C stores r3 from the call. The counted model is a scoped `TRef<AModelInstance>` and the lookup uses `ANTEntityManager::FindEntity`.
   - The constructor, destructor and three large slots still differ in register allocation and statement scheduling; the destructor's cleanup sequence is emitted twice here, and slot 33's final branch needs a virtual slot 179 not declared in a shared header.
@@ -8951,14 +8951,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `game/AWeaponStarFlinger.cpp` (was `game/Unk7F19B2BC.cpp`) is linked as NonMatching: its real class source is in place and 19 of 26 functions verify byte for byte. The five that differ (`CreateModels`, `SetFairyScale`, `Fire`, `AttachToBone` and `Unk74`) hold inline `TRef` temporaries and differ in register allocation and stack-slot addressing. The shared slots are `Unk68(TINT)` and `void *Unk6C()`; the asm proves the argument and the pointer return.
 - The class is Timmy's star flinger (0x34 bytes): the constructor loads two "PowerupData" objects ("Timmy_SF_W" and "Timmy_SF_C"), builds their Wanda/Cosmo animations and looks up the "ch_r_locator", "c_spine", "ch_flinger" and "nozzle" joints. State changes play pairs of animations and set `TUnk7F021188`; firing creates projectile type 6 and calls `AProjectilePocketPoofer::SetUp`.
 - The `.rodata` starts with `"bad_alloc"` and TRenderName's `[ERROR] ...` string; including `toshi/TRenderName.h` supplies it. The full `game/AProjectilePocketPoofer.h` emits TSTRIPPED ribbon strings that the original's `.rodata` does not have, so those strings are currently extra (the unit is NonMatching).
-- The statics at 0x8012BF70-0x8012BFE8 are ten `TPString8Static` names built after the `TClass` in the static initialiser; GCC emits them in the declaration order, so `TDEFINE_CLASS` must come before them. The sine cache at 0x80197458 is written once from `TUnk8019599C4C::m_fUnk48` (the object at the TRB pointer +0x4C has more floats than `AApplication.h`'s `TUnk7F039648`).
+- The statics at 0x8012BF70-0x8012BFE8 are ten `TPString8Static` names built after the `TClass` in the static initialiser; GCC emits them in the declaration order, so `TDEFINE_CLASS` must come before them. The sine cache at 0x80197458 is written once from `TUnk8019599C4C::m_fUnk48` (the object at the TRB pointer +0x4C has more floats than `AApplication.h`'s `ASoundBankLoaderView`).
 - The static initialiser is named after the file's first global (`GetClass__C18AWeaponStarFlinger`); `TDEFINE_CLASS` must stay first and `build/binutils/powerpc-eabi-objdump -t` shows the `_GLOBAL_.I`/`_GLOBAL_.D` names already agree with the original, so no rename for them is needed.
-- The entity at a weapon's `m_pEntity` is used through `ANTWorldEntityAnimated::m_pAnimD0` and `TUnk7F021524::m_oRef3C`; no byte-arithmetic casts are needed. `TUnk7F16D7CC::m_pUnk08` was added to main's `include/game/AProjectileManager.h` at 0x8 (the old padded array was split around it).
-- The unit uses main's `ANTWorldEntityAnimated::m_pAnimD0` and `TUnk7F021524::m_oRef3C`, main's `AWeaponGhostFist.h` declaration of `fn_7F312390`, and `m_pUnk08` was re-added to main's `TUnk7F16D7CC` (0x8). The counted models remain `TRef<AModelInstance>`; `SetMatrix` is called on the model, not through a helper.
-- `SetUp` is a member of `AProjectilePocketPoofer`; the projectile manager's owner object is only typed `TUnk7F16D7CC`, so the cast back to that class remains.
+- The entity at a weapon's `m_pEntity` is used through `ANTWorldEntityAnimated::m_pAnimD0` and `AAnimatableObjectView::m_oRef3C`; no byte-arithmetic casts are needed. `AProjectileShotView::m_pUnk08` was added to main's `include/game/AProjectileManager.h` at 0x8 (the old padded array was split around it).
+- The unit uses main's `ANTWorldEntityAnimated::m_pAnimD0` and `AAnimatableObjectView::m_oRef3C`, main's `AWeaponGhostFist.h` declaration of `fn_7F312390`, and `m_pUnk08` was re-added to main's `AProjectileShotView` (0x8). The counted models remain `TRef<AModelInstance>`; `SetMatrix` is called on the model, not through a helper.
+- `SetUp` is a member of `AProjectilePocketPoofer`; the projectile manager's owner object is only typed `AProjectileShotView`, so the cast back to that class remains.
 - `m_pUnk18`/`m_pUnk1C` are `AAnimatableObject *` (the powerup data is the animatable object), so `PlayAnimation`, `IsAnimationDone`, `SetVisible` and `GetModelInstance()` come from main's header; the duplicate declarations on `TUnk7F18AF44` were removed.
 
-- Main now defines `TUnk8019599CObject4C` for `AGameplayData::m_pUnk4C`; `m_fUnk44`/`m_fUnk48` were added to it at 0x44/0x48 and the earlier fields on `TUnk7F039648` were dropped. `TUnk801959CInner` gained `m_fUnk6C`/`m_fUnk70` at 0x6C/0x70.
+- Main now defines `TUnk8019599CObject4C` for `AGameplayData::m_pUnk4C`; `m_fUnk44`/`m_fUnk48` were added to it at 0x44/0x48 and the earlier fields on `ASoundBankLoaderView` were dropped. `TUnk801959CInner` gained `m_fUnk6C`/`m_fUnk70` at 0x6C/0x70.
 
 - `TUnk7F18AF44` was deleted: the powerup data is `AAnimatableObject`, `CreateModel` returns that type, `AddNamedAnimation` takes it and reads `m_oUnk18.m_pNamedAnimationSet` / `GetModelInstance()`. `AWeapon::HitEntitiesInFront` now takes `const TVector4 &`.
 
@@ -8984,13 +8984,13 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     and derived headers were changed to that virtual signature. Because
     AProjectileFlare.cpp's definition was changed to that signature and
     reads the entity from `a_pHit->m_pUnk34`; Flare's fncmp summary is
-    unchanged. WaterSpray's `TUnk8008C780Obj::Unk5` was changed the same way
+    unchanged. WaterSpray's `AProjectileCollisionFunctor::Unk5` was changed the same way
     and its symbol renamed; that unit is back to 13/17 VERIFIED.
     ProDG moves the vtable pointer to +0x14 for a polymorphic class that
     declares data; deriving keeps the inherited pointer at 0 and the owner
-    at +4, as in main's `TUnk7F1808E0`. Main's `TUnk7F063540Hit` was split
+    at +4, as in main's `AFlareCollisionFunctor`. Main's `TUnk7F063540Hit` was split
     at 0x34/0x38 (a `TObject *` and a halfword) while keeping its 0x40 size;
-    `TUnk7F180914` was left as main had it. The trace records use main's
+    `AFlareHitView` was left as main had it. The trace records use main's
     `TUnk7F0649HitArray`. The entity conversion is
     `static_cast<ANTWorldEntity &>`; no byte casts remain.
   - `Unk5` (slot 5) and the deleting destructor (slot 8) are written out of line
@@ -9150,7 +9150,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `T2SList<ATerrainSection>::Iterator` (no casts); the entity's `m_pUnk00`
   is `AModelInstanceView **`, and the no-op `(TResource *)pRoot` and `(T2Allocator
   *)0` casts were removed. The section's collision-list member is a
-  `TUnk7F0468D0` wrapper whose destructor calls fn_7F067DFC with mode 2:
+  `ATerrainCollisionInstance` wrapper whose destructor calls fn_7F067DFC with mode 2:
   GCC then emits the destructor calls in the original's order, and
   `fn_7F0468E0` matches exactly.
 - `fn_7F045D98` (`PreRenderCallback`) is a free function (`r3` is its entity
@@ -9167,7 +9167,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `T2DList<ACollisionObject>::Node` at +0, so the original's
   `filter->m_pNext == filter` test and `Remove()` are written with real
   members. The allocator vtable is declared as a `AMemoryPoolAllocator` object and
-  the lookup result as `TUnk7F05F25C`; no casts between unrelated types
+  the lookup result as `AModelInstanceHolderView`; no casts between unrelated types
   remain. `TResourceTree::Remove` now delegates the unlink to
   `TNodeTree<TResource>::Remove`/`Insert` instead of hand-writing it.
 - ProDG's member-function pointers are 8 bytes while the original's callback
@@ -9336,7 +9336,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - Shared declarations added/corrected for this unit: `APropPickupable`'s two-int constructor (`fn_7F16859C`) and `TINT Unk86()`; `AEntityParams::GetInt`; `TPString8::GetString8Ptr()` (slot 34 loads the empty string through its address before taking +4); `TString8::GetPackedLength()`; `TUnk801959D0::HideEntity`; `ANTWorldEntity::Unk7F0846C4` and `ANTCharEntity::IsShielding` return `TINT` (their callers subtract the result); `ANTWorldEntityAnimated::AttachEntity` takes `(ANTWorldEntity *, void *)` (its callee stores both arguments); `APropPickupable::Unk88` takes the six arguments `fn_7F168AB8` reads. `T2DynamicVector`'s data is now visible to `APropBreakable` through a friend declaration.
 - The vector helpers are now `T2DynamicVector<T>::Begin/End/Find/Erase`; `Find` and `Erase` were added to main's template as generic code and `Iterator` has a user-declared copy constructor and `operator==`. `Count()`/`SetCount()` and the old static helpers/Pair struct are gone. `APropPickupable`'s final pad now ends at 0x250 (the TClass size), so APropBreakable needs no pad of its own. `TString8` has no extra accessor, and the first slot-33 0.0f comes from `ADamageTimer`'s default constructor rather than a stand-in.
 - The enemy placeholder is named `APropHitListener` (Unk94's address, not the class's own slot 11); its virtual is a slot name because the concrete callee belongs to another unit's class.
-- The debris factory is used through main's real `AProjectileDebris *` cast (the same cast main's weapons use) and `AProjectileDebris::SetMaterial` from main's header; the temporary declaration added to `AProjectileManager.h` was removed. The named animation set and model in the destructor and slot 35 come from `AAnimatableObject::m_oUnk18.m_pNamedAnimationSet` and `GetModelRef()`, with no `TUnk7F021524` cast.
+- The debris factory is used through main's real `AProjectileDebris *` cast (the same cast main's weapons use) and `AProjectileDebris::SetMaterial` from main's header; the temporary declaration added to `AProjectileManager.h` was removed. The named animation set and model in the destructor and slot 35 come from `AAnimatableObject::m_oUnk18.m_pNamedAnimationSet` and `GetModelRef()`, with no `AAnimatableObjectView` cast.
 - Slot 74 follows main: `AttachEntity()` takes no arguments, matching APropShakable's call; the extra arguments we had were removed.
 - The entity in slot 33 is reached with `static_cast<TObject *>(a_pUnk)` and `static_cast<ANTWorldEntity &>(*pObject)`; no byte-arithmetic cast remains in the unit.
 - The parent destructor was renamed `_._15APropPickupable` in symbols.txt so `delete`/destructor calls compile; no `__asm__` label was put on it.
@@ -9491,7 +9491,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - The explicit specializations for 0x7F1C00BC/C4/D8 were deleted: this unit now uses main's generic `T2DList<AAIWaypoint>::Front` and `T2DynamicVector<AAINode *>::Begin`/`End`, and the original's three out-of-line helper copies are therefore not emitted (their names remain `fn_7F1C00BC/C4/D8` in `symbols.txt`). `T2DynamicVector.h` is main's file plus `operator!=` and prefix `operator--` on its Iterator, as OpenBarnyard writes them; the network loop uses those operators instead of editing `m_iIndex` directly. The class ends with `__attribute__((aligned(16)))`, which pads it to the 0xA0 TClass size (the original's `TVector4` is 16-aligned).
   - `Triangulate` now uses four `Multiply` calls and two explicit `IsBlocked` calls, matching the original's ten-call sequence; it is still shorter than the original because ProDG merges the vector temporaries. The repeated waypoint flag clear is one plain inline `AAIWaypoint::ClearFlags()` in main's `AAIWaypoint.h`, which assigns `m_uiFlags` and `m_aUnk29[0..2]`; the waypoint flag writes in `PathFindNetwork(start, node, path)` are direct member stores.
   - The closest-node AI network is main's `AAINetwork` singleton (`lbl_80195C58`), extended with `GetClosestNodes`, `FindPath` and the result struct. `AAINode` gained `m_uiUnk3C` at 0x3C. The search radius and refresh threshold are literals `4.0f` and `0.04f * 1.0000001f` (the original's float word is one ULP above 0.04f).
-  - `PathFindLocal_Imp` now writes the waypoint creation separately for the clear ground probe and the clear obstruction re-probe (as the asm does), plus the motor/speed comparison, detour magnitude and triangulate-before-obstruction-type order; the duplicated `if (!bAddGround)` is gone. The node cache is the address-named `TUnk7F1BF6C0`, not a descriptive name. It is still much smaller than the original because ProDG hoists and merges the vector temporaries differently.
+  - `PathFindLocal_Imp` now writes the waypoint creation separately for the clear ground probe and the clear obstruction re-probe (as the asm does), plus the motor/speed comparison, detour magnitude and triangulate-before-obstruction-type order; the duplicated `if (!bAddGround)` is gone. The node cache is the address-named `AAIPathNodeCache`, not a descriptive name. It is still much smaller than the original because ProDG hoists and merges the vector temporaries differently.
   - The three removed helpers still have names in `symbols.txt` (the unit is NonMatching, so their original bytes are linked); `fncmp --all` pairs those names with an unrelated compiled function, so use explicit `SYM=TGT` pairs when checking this unit.
 - `game/AShieldJimmy.cpp` (was `game/AShieldEffect.cpp`) has its real source
   but stays NonMatching; only its destructor still differs, in register
@@ -9930,7 +9930,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `game/AWalker.cpp` (was `game/Unk7F0F25A8.cpp`) has its real source but stays NonMatching: 14 of 35 functions verify (19 differ, 2 UNVERIFIED global initialisers); the constructor, destructor, slot 11, most state-machine slots and the four pooled-string/effect helpers still differ. The frequent causes are ProDG choosing `addi rN,rN,-1` where the original has `subi rN,rN,0x1`, different register allocation around the counted model/TPString8 temporaries, and different vtable-call/address-calculation order. The unit is linked as NonMatching so the build keeps the original bytes; its .rodata range starts at the preceding unit's "bad_alloc" (0x8006A9C0) because this file emits none of its own.
 - AWalker is the 0xB20-byte walking boss (parent AEnemyBoss). It owns two AWalkerShockwaves at 0x410, a state block at 0x6F0, an attack state block at 0x780, an AWalkerShield at 0x890, four named ghost points and teleport points at 0xA98/0xAA8, and a camera/search block at 0xAD0. Slot 11 drives the attack states (1/2/3/4/5/6); slot 133 handles animation events, slot 140 breakpoint events and slot 76 animation completion.
 - Shared header declarations proved wrong by this unit's code and changed: `ANTWorldEntityAnimated::UpdateSequenceAnimation` (slot 76) takes an event pointer and returns TBOOL; `ANTCharEntity`/`AEnemy`/`AGhost`/`ADoomsdayTrooper`/`ASyndicateGrunt` slot 140 `OnAnimationEnd` takes two pointers; `AEnemy` slot 150 takes `(TINT, void *, void *)`; slot 156 stays no-argument. Slot 138 `OnAnimationBreakpoint` now uses AGiantClam.h's `(AAnimationBreakpoint *, void *)` declaration; the original treats its second argument as an `AAnimationBreakpointFrame *`, which is why the code still differs. `AEnemy`'s slot-147 `Reset()` is still declared with no arguments because five existing decompiled sources define the no-argument override; AWalker's version reads its first argument in the original, so its code cannot match without changing those sources.
-- `AWalkerGrabBeam.h` (the 0x90-byte block at +0x6F0) names all 36 words so it is not a padded view; only +0x7C is read by this unit. `TUnk7F0F5A7C.h` is the slot-76 event object with a name pointer at +0x10; `AWalkerBossBar.h` is the 0xB8-byte element allocated at the end of the constructor.
+- `AWalkerGrabBeam.h` (the 0x90-byte block at +0x6F0) names all 36 words so it is not a padded view; only +0x7C is read by this unit. `AWalkerEvent.h` is the slot-76 event object with a name pointer at +0x10; `AWalkerBossBar.h` is the 0xB8-byte element allocated at the end of the constructor.
 - The first float constant used in slot 76 is 0.0f (`lbl_8006ABC8` is four zero bytes), not 0.35f.
 
 - The settings word at ABossTuning+0x4 is a plain `TINT m_iUnk04` (no union); AWalker slot 11 reads floats from +0x8/+0xC, not +0x4. The added node field at AToshiAnimationInterface+0x8 keeps the class 0x24 bytes; losing those 4 bytes shifted AAnimatableObject's model reference and broke vmtext.bin.
@@ -9994,7 +9994,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `AEnemyTriggerEntry::m_pUnk38` is `ANTWorldEntity *` (FindEntity returns it); PostCreate stores a looked-up entity or TNULL there, based on `m_strUnk34.GetString8().m_iStrLen == 0`.
   - ProcessParams (164->166 vs 187 insns) reads Target and NextWaypoint from the per-wave description (`pDesc`) into `oEntry.m_strUnk34` and `oEntry.m_pUnk40`; it still differs in structure/register allocation. PostCreate (118 vs 129 insns) now has the correct iStrLen branch and the m_szUnk1C0 fallback, but still differs in instruction sequence/register allocation. Tick keeps the dead `iOffset` removed; it still differs (93 vs 96). The other differs are UpdateSpawning, OnTriggered, ReserveEnemies and `__static_initialization_and_destruction_0`.
   - `.rodata` range is 0x8005E2F0-0x8005E348 (this file's `"bad_alloc"` block to the next one); earlier 0x8005DF94-0x8005E2E0 vtables/strings/floats are original bytes referenced by label.
-- `game/AGoddardISD.cpp` (was `game/Unk7F0E86AC.cpp`) has its real source but stays NonMatching: 13/34 functions are VERIFIED, 6 UNVERIFIED and 15 differ. The `m_pUnk0` float block has its own struct type (`TUnk80195B4C00`) with `TINT m_iUnk00` first, replacing the `Unk7F0E8744Word()` type-pun helper, and the const cast at the hit callback copies the vector instead.
+- `game/AGoddardISD.cpp` (was `game/Unk7F0E86AC.cpp`) has its real source but stays NonMatching: 13/34 functions are VERIFIED, 6 UNVERIFIED and 15 differ. The `m_pUnk0` float block has its own struct type (`AGoddardISDTuning`) with `TINT m_iUnk00` first, replacing the `Unk7F0E8744Word()` type-pun helper, and the const cast at the hit callback copies the vector instead.
 - The class is a 0x500-byte enemy with 18 pooled animation/effect names, an embedded path-finding object at 0x430, four bone indices at 0x408-0x414, a shield model at 0x4F0 and a looping sound handle at 0x4F4. Slot 134 creates `AGoddardISDBehaviour`, slot 136 creates `AGoddardISDSchedule`.
 - Slot 114 now follows main's `TFLOAT PossessedChargeAttack(TINT)` in this unit, with the compiled name mapped from `fn_7F0EA15C` in `symbols.txt`. Slots 138 and 140 use main's `(AAnimationBreakpoint *, void *)` list; the frame is obtained with `static_cast<AAnimationBreakpointFrame *>(a_pEntry)`, as in AJackFenton. Slot 154 returns `TBOOL`: `fn_7F0BDF80` leaves r3 = 0/1 (`fn_7F0D0DB0` at 0x7F0D0E2C) and this unit's caller tests it.
 - No unions remain; the tuning word uses a named typed accessor. `ANTWorldEntity::m_pMotor` has its real type; `lbl_80196F14/18` are `TPString8` externs; slot 138 calls `fn_7F312390`, slot 33 tests slot 42, and the dead locals/self-argument call are gone.
@@ -10011,7 +10011,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   jellyfish and tells one of them to react; the pool keeps 24 spare states.
 
   The animation holder is main's `AAnimatableObject`, not the duplicate
-  `TUnk7F021524` declarations: `AAnimatableObjectManagerView` is a typedef of
+  `AAnimatableObjectView` declarations: `AAnimatableObjectManagerView` is a typedef of
   `AAnimatableObjectManager`, whose creation helpers return `AAnimatableObject *` and whose
   `AddBreakpoints` takes one. The named animation set at 0x28 is
   `m_oUnk18.m_pNamedAnimationSet` and the model at 0x3C is `GetModelRef()`.
@@ -10059,7 +10059,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `fn_7F12A4F0` calls `TMalloc(0x48,...)`, `fn_7F12A528` and `fn_7F12A5AC` call
   `TFree`, and `fn_7F12A584`-`fn_7F12A594` copy the counted words one by one
   with `lwzx`/`stwx`. No `T2GenericDynamicVector` call appears in the function,
-  so the small `TUnk7F12A46CList` in include/game/TUnk7F12A46C.h is not a
+  so the small `AEntityResultList` in include/game/TUnk7F12A46C.h is not a
   replacement for a library container. `lbl_80196C24`, `lbl_80197124` and
   `lbl_80197298` are `.sbss` objects (symbols.txt), outside this unit's
   `.rodata` range, so they are extern declarations here, not definitions.
@@ -10209,12 +10209,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     follows those declarations. The manual tail insertion in both AddProperty
     cores and the TTRB loader matches; the list traversal/destructor functions
     do not yet match with main's `TDList` iterator and teardown.
-  - The converter owner is `TUnk7F284E8C`, not `PPropertyReader`. Its raw
-    TTRB records are address-named structs: `TUnk7F284EE0` (name/subname
-    char* pair), `TUnk7F285290` (string record), `TUnk7F2852D8Value` (8-byte
+  - The converter owner is `PRawPropertyReader`, not `PPropertyReader`. Its raw
+    TTRB records are address-named structs: `PRawPropertyName` (name/subname
+    char* pair), `PRawPropertyString` (string record), `PRawPropertyValue` (8-byte
     raw value: `m_iType` 0..7 at 0, typed payload union at 4, with an
-    `m_oString` overlay for case 7), and `TUnk7F284FCC` (array of raw
-    values). `CreateValue` takes `const TUnk7F2852D8Value &` and reads typed
+    `m_oString` overlay for case 7), and `PRawPropertyArray` (array of raw
+    values). `CreateValue` takes `const PRawPropertyValue &` and reads typed
     union members (no casts). Cases 4/6/7 use `new PPropertyValue(...)` and
     the compiled alloc-before-arg order matches the original asm.
   - `PPropertyValue` keeps `const TClass *m_pType;` at 0 (as in
@@ -10240,7 +10240,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     temporaries are released after the constructor); `CreateArray` matches
     once `TArray::GrowBy` tests `m_iNumElements + a_iGrowBy >
     m_iNumAllocElements` (no linked unit changed). `CreateValue`'s symbol now
-    has the source's argument type (`TUnk7F2852D8Value`).
+    has the source's argument type (`PRawPropertyValue`).
   - The list loops (`GetProperty`, `FindProperty`, `Clear`) keep both
     iterators on the stack and test them with a plain pointer compare at the
     bottom: OpenBarnyard's `T2Iterator` has a copy constructor and compares
@@ -10357,7 +10357,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `TUnk801959D0` is now `ANTEntityManager`; the trigger-name cleanup calls
   `FindEntity` on its singleton. The GUI element at +0xB4 is main's
   `T2GUIRectangle` member; no placement new is used. The 0x14-byte prefix of
-  `TUnk7F071634` carries the real first eleven slots of lbl_80052D98, slot 11
+  `ACameraControllerView` carries the real first eleven slots of lbl_80052D98, slot 11
   being fn_7F0705A8.
 - The original passes unused flag/float arguments to several of these effect
   hooks; their declarations include them because the call sites load those
@@ -10413,12 +10413,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   and the reference-node pool, and creates a default `ASkinMaterial`.
   `GetMaterial` builds a shader-prefixed name and looks it up under a mutex.
 - Its `.rodata` (0x8004F478-0x8004F588) holds two strings of stripped inline
-  members, `"SB_VolLight"` and `"SB_Caustics"` (`include/game/TUnk7F05DBBC.h`,
+  members, `"SB_VolLight"` and `"SB_Caustics"` (`include/game/AModelLoaderStripped.h`,
   TSTRIPPED). The 100-iteration delay in the static initialiser is a
   TSTRIPPED inline constructor of a 4-byte static at 0x80197338.
 - The unit holds its own copies of `T2DList` members (PushBack, IsEmpty,
   PopFront, Begin, End, PopBack, InsertAfter) for its two node types
-  (`AModelLoader::TUnk7F05EBC4`, `AModelLoader::TUnk7F05EBF0`); the two
+  (`AModelLoader::AMaterialNode`, `AModelLoader::AMaterialNodeRef`); the two
   Begin copies lack the original's `mr r9,r3`. The counted sprite material
   `ATextureLibrary` derives from `TRefCounted` (count at 0x18) and is held in
   `TRef`s.
@@ -10567,7 +10567,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   Findings worth keeping:
   - Deleted the numbered-slot classes. The three prop calls now go through
     main's APropBreakable (`SetVisible`, `Unk91`, `Unk92`), and the effect's
-    second vtable at TUnk7F16D7CC+8 is AProjectile's: ClearProjectile calls its
+    second vtable at AProjectileShotView+8 is AProjectile's: ClearProjectile calls its
     `Unk06()`. The spawner is now the `AToyPool(ANTEntityManager *)`
     constructor, renamed in symbols.txt.
   - Deleted TUnkEnemyClasses.h. Main's headers are included for the 22 enemy
@@ -10684,7 +10684,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   0x8012965C before the `TClass`; `.rodata` runs from `bad_alloc` at 0x8006E618
   to the next one at 0x8006ED30.
 - Members added in main's gaps: `m_pUnkB0`, `m_pUnkBCList`, `m_pUnkC0List`, `AEnemy`'s 0x3A0-0x3B8
-  fields, and `TUnk80195B70Inner`'s 0x14-0x1C floats. The motor calls use real
+  fields, and `APopperTuning`'s 0x14-0x1C floats. The motor calls use real
   `AMotorComponent` slots and `GetComponentBlock()`; effect searches are
   members of the `TPString8`/`AToshiAnimationInterface` objects passed in r3.
 - `Unk7F07C86CBase` and `PlayHitSound` are declarations with the original's
@@ -10693,7 +10693,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   is `40200000`, so the earlier -0.5f was the wrong constant.
 - Both unions are gone. `ANTWorldEntity` keeps main's `void *m_pUnk94`; the
   constructor clears bit 2 of the *inherited* `m_iUnk84` at APopper+0x94
-  (ANTWorldEntity+0x84). `TUnk80195B70Inner` keeps main's `TFLOAT m_fUnk0`,
+  (ANTWorldEntity+0x84). `APopperTuning` keeps main's `TFLOAT m_fUnk0`,
   proved by APopperBehaviour's `lfs f1,0(r11)`; the constructor converts it
   to the int it copies into m_iUnk17C/m_iUnk180 (that conversion is a further
   difference in an already-differing function).
@@ -11046,7 +11046,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   player entity. Its vtable is `lbl_80056C90` (`lbl_800572E0` is the TObject
   secondary vtable). The source is in the original's function order;
   `CanCharge`/`PlaysPhaseSound` and the enemy-search callback
-  (`TUnk7F095728::Unk1`) are inline, after the static initialiser.
+  (`APossessableCallback::Unk1`) are inline, after the static initialiser.
   - Every function is now written. The constructor, slots 6, 11, 25 and 138
     and `UpdateAttackState` verify. Left: slot 140 (`OnAnimationEnd`, 559
     instructions), slot 141 (`UpdateStateAnimation`) and `Attack` differ only
@@ -11327,7 +11327,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     object as a `A2GUIRenderer`. Which class it is is still open.
 - `game/APropInteractable.cpp` has real source for `APropInteractable` (an animated
   world prop driven by a large property set) but stays NonMatching: 33 of its
-  75 functions verify. Its flags are five words at 0x1D0 (`TUnk7F161D0`);
+  75 functions verify. Its flags are five words at 0x1D0 (`AFlagWord`);
   the functions that test or change one by an index load it with `lwzx`,
   which needs the index in a `TUnk7F16810C` local even when it is 0.
   - 24 functions are not written; the ones this source calls are declared
@@ -11529,7 +11529,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     `TWCHAR`s at 0x64 (`fn_7F0124B0` takes a `const PPropertyValue &`, so the
     temporary is built in place), 0xE8 is a `TVector2`. `SetCounterText` takes
     the text (symbol renamed to `...PCUs`). The huddata block at
-    `AHudData+0x24` is the counter's (`TUnk8019565C24`), and 0x14/0x18
+    `AHudData+0x24` is the counter's (`AHudCounterData`), and 0x14/0x18
     are Crocker's and Calamitous's blocks.
   - `T2GUITransform` got OpenBarnyard's `SetTranslation(x, y)` and a
     `GetTranslation(TVector2 &)` out-parameter form: both keep the
@@ -11579,9 +11579,9 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     (`fn_7F01AEE8` stores `fn_7F1C5104`'s result there).
   - `AInGameHud` moved from AApplication.cpp to its own header: the
     counter HUD reaches the root GUI element through its 0x4.
-- `game/AMultiViewportManager.cpp` has its real source but stays NonMatching, linked from the original bytes (objdiff pairs 20 of 33 functions). The unit holds two classes: `AMultiViewportManager` (four viewport/camera pairs, singleton at `lbl_80195850`) and the 0x24-byte split-screen viewfinder `AModelLighting` (singleton at `lbl_80195844`, 0x20-byte camera records `TUnk7F053E80`).
+- `game/AMultiViewportManager.cpp` has its real source but stays NonMatching, linked from the original bytes (objdiff pairs 20 of 33 functions). The unit holds two classes: `AMultiViewportManager` (four viewport/camera pairs, singleton at `lbl_80195850`) and the 0x24-byte split-screen viewfinder `AModelLighting` (singleton at `lbl_80195844`, 0x20-byte camera records `AModelLight`).
 - Not decompiled yet (empty bodies with the original size): `fn_7F053968`, `fn_7F053CF8`, `fn_7F053E80` (the record's constructor), `fn_7F054054`, `fn_7F054400`, `fn_7F054764`, `fn_7F055258`. In `fn_7F054400` the original reads a group array at `this+0x0` indexed by `this+0x14`, which doesn't fit the viewfinder's layout: that function's `this` is probably another class.
-- The viewfinder's constructor uses `new TVector4[n]` and `new TUnk7F053E80[n]`: the empty loops after the `TMalloc` calls are the elements' empty inline constructors. The middle array (`n * 4` bytes, no loop) is an array of pointers or ints.
+- The viewfinder's constructor uses `new TVector4[n]` and `new AModelLight[n]`: the empty loops after the `TMalloc` calls are the elements' empty inline constructors. The middle array (`n * 4` bytes, no loop) is an array of pointers or ints.
 - `fn_7F0543D8`/`fn_7F0543EC` return a two-word cursor (index, viewfinder) by value: the `mr r9, r3` is the return slot. They match only when the cursor is built by a constructor in the `return` (a local copied out goes through the stack).
 - `fn_7F053E48` matches with the record's `m_iUnk18` stored last in the source: the scheduler moves it first.
 - `TMatrixStack::Top`/`Pop` are defined here (`Top__12TMatrixStack`, `Pop__12TMatrixStack`); `Pop` returns the new top. `TRenderInterface` holds the stack at 0x190.
@@ -11596,7 +11596,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `game/ASSeqController.cpp` has its real source but stays NonMatching, linked from the original bytes. Every function is written; all but the constructor (`ASSeqActorSlot`'s inline constructor clears `m_apUnk50` with a counter and a pointer walking down, `subic.`/`bge`; the pointer loop is closest, two registers swapped) and `RemoveUnusedActors` (registers and frame size) match. The `T2DynamicVector<ANTWorldEntity *>` copies here (`fn_7F23C030`, `fn_7F23C20C`, `fn_7F23C4C0`, `fn_7F23C4D4`) keep address names because other units own those names.
 - `T2DynamicVector::Erase` takes its iterator by value: callers copy a named iterator to the stack first (`StartScript`, `Update`, `ATargetMarkers`), but pass `Find`'s result straight through (APropBreakable, APropStamper). The Erase symbols are renamed to the by-value mangling (`G` instead of `RC`).
 - `T2DynamicVector::Find` is `Iterator it; for (it = Begin(); it != End(); ++it) if (it.Value() == a_rValue) return it; return End();` (also verifies APropBreakable's and APropStamper's copies).
-- `TUnk7F23C050` (the actor tree) has out-of-line `Begin`/`End`/`Clear`/`Insert(const TINT &, const TUnk7F23B224Value &)`/`Size`; `Clear` calls `Begin`/`End`. Its element `TUnk7F23B224` is `{TINT index; {TString8 id; TString8 mesh}}`, copy-constructed member by member (not T2Pair, whose constructor assigns the value in its body). The comparator is `a == b ? 0 : (a < b ? -1 : 1)`. `GetSecond()` returns the value by value.
+- `TUnk7F23C050` (the actor tree) has out-of-line `Begin`/`End`/`Clear`/`Insert(const TINT &, const ASSeqActorInfo &)`/`Size`; `Clear` calls `Begin`/`End`. Its element `TUnk7F23B224` is `{TINT index; {TString8 id; TString8 mesh}}`, copy-constructed member by member (not T2Pair, whose constructor assigns the value in its body). The comparator is `a == b ? 0 : (a < b ? -1 : 1)`. `GetSecond()` returns the value by value.
 - `LoadList` (loads Actors.ini) declares two `TDList<PProperty>::Iterator`s it never uses (their zero stores at 0x40/0x44) and loops with two new ones; `pReader` is deleted once if `Load` fails and again at the end (the original's).
 - In `RemoveUnusedActors` the Calamitous tests read the id through an inline accessor (`GetSecond().GetId()`): a call to an inline member on a temporary keeps the temporary's stack slot until the end of the whole `if`/`else if` chain, which is why their copies sit at 0x48, 0x60 and 0x78. The dutchman, portal and suck tests use `m_strId.m_pBuffer` directly and reuse 0x20.
 - ANTWorldEntity slot 4 takes the frame time (`Unk4(TFLOAT)`; the controller's update passes it, and `fn_7F0846D4` passes f1 on to slot 11). ASSeq's three track functions and `StartCommand` call slot 5 with the instruction's type and the instruction (they called slot 4 with no arguments); the three small ones now verify. AAIBehaviour's `UpdateEnvironment` called slot 4 where the original calls nothing; the call is removed.
@@ -11651,7 +11651,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `fn_7F1B002C` (the segment assignment, 348 instructions, 18 differ: scheduling of two stores and the `TUINT8` counter's spill) floods the segments over two `T2DList<SegmentEntry>`s with a static table of 17 search offsets (`lbl_8012C9E0`, built once). Its `T2DList` copies `fn_7F1B129C`..`fn_7F1B135C` (PushBack, PopBack, IsEmpty, Begin, End, PopFront, DeleteAll) all VERIFY. `T2DList` now has an empty destructor (OpenBarnyard's only asserts): a local list then takes its stack slot where it is declared. `SegmentEntry` has one too: `DeleteAll` then tests each entry for `TNULL` before freeing it. The `0xFE` it stores is `li r0, -2`, which only an inline setter gives (`AAINode::SetSegmentID`); `TVector4 &rPosition = pNode->m_vPosition` before the search point's sum keeps the address in a saved register as the original does. An unused `T2DynamicVector<AAINode *>` and an unused `m_pNodes->Size()` are in the original.
   - `fn_7F1B0888` (11 differ, register choice for the triangle's middle) places a node at the middle of a floor triangle, or splits a triangle bigger than 4 square units in three (Heron's formula, sqrtf `fn_7F312088`). `TVector3` gets OpenBarnyard's inline `Add`, `+=` and `DistanceSq` (written per component: through a temporary vector GCC stores it to the stack). `fn_7F2935F4` (rotate a `TVector3` by a matrix) is declared in the unit with its three real arguments (`TMatrix44.h` keeps the skin shader's longer declaration; GCC refuses two members with one asm name). The area test is `!(fArea <= s_fMaxArea)`.
   - `fn_7F1B0C34` (Auto Place Nodes, 168 vs 167) deletes the nodes flagged 2, then walks the terrain sections (only `network_build_segment`, `lbl_8012DC1C`, unless -1) and their collision meshes: `ACollisionModelInstance` gets `m_pSet`/`m_pEntity` and the functions `GetCollisionData` (mesh i) and `GetTransformForBone` (a bone's world matrix), `ACollisionModelSet` its mesh array and count (0x88) and `ACollisionModelView` (a mesh entry) its accessor. The triangle count is a signed division of the index count.
-  - Found on the way: `T2DynamicObjectPool<T>`'s constructor stores the allocator, the count, then the size; `IsAddressInPool` tests `a_pAddress >= m_pData` first. The pool's ten virtual functions are the template's own (each T has a copy), and `T2GenericObjectPool` has no virtual destructor (the pool's destructor stores no base vtable). The free-list functions `fn_7F29A52C`..`fn_7F29A598` are `T2GenericObjectPool`'s; `game/Unk7F29A52C.cpp` (class `TUnk7F29A52C`) and AEntityHash's `TUnk7F0760B4` declare them too. `T2SList<T>` gains OpenBarnyard's destructor (`Clear()`), `DeleteAll()` and `Erase(Iterator)`, which takes the iterator by value (the copy on the stack is in the original). The link's constructor stores node A, node B, the flags, then the move type. A loop over a `T2SList` keeps both iterators on the stack; `FindNodeInList` declares `end` before `it`. `MoveCost`'s jump test is `(m_iUnk84 & a_iFlag) != 0` with the flag as an argument: with the constant inside, GCC folds the boolean into the branch.
+  - Found on the way: `T2DynamicObjectPool<T>`'s constructor stores the allocator, the count, then the size; `IsAddressInPool` tests `a_pAddress >= m_pData` first. The pool's ten virtual functions are the template's own (each T has a copy), and `T2GenericObjectPool` has no virtual destructor (the pool's destructor stores no base vtable). The free-list functions `fn_7F29A52C`..`fn_7F29A598` are `T2GenericObjectPool`'s; `game/Unk7F29A52C.cpp` (class `TItemFreeList`) and AEntityHash's `TUnk7F0760B4` declare them too. `T2SList<T>` gains OpenBarnyard's destructor (`Clear()`), `DeleteAll()` and `Erase(Iterator)`, which takes the iterator by value (the copy on the stack is in the original). The link's constructor stores node A, node B, the flags, then the move type. A loop over a `T2SList` keeps both iterators on the stack; `FindNodeInList` declares `end` before `it`. `MoveCost`'s jump test is `(m_iUnk84 & a_iFlag) != 0` with the flag as an argument: with the constant inside, GCC folds the boolean into the branch.
   - Shared: the node and the link derive from their `T2SList` node; the node gets its constructor (`fn_7F1B4744`), `AddLink`/`RemoveLink`/`GetLinkTo` labels and a destructor (`fn_7F1B47DC`, `_._7AAINode`); the link gets a constructor, `IsFlagged`, `SetStale` (`fn_7F1B4A4C`), `IsStaleImp` (`fn_7F1B4A70`), `m_uiMoveType` (0xD) and `m_fUnk10`. `fn_7F1B4E5C` is `_._11AAINodeHash`. New headers `include/game/AAINode.h`, `AAINetwork.h` and `include/toshi/T2ObjectPool.h`. `include/toshi/TUnk7F1B9D9C.h` (AAIBehaviour's pool placeholder) had the include guard `TOSHI_T2OBJECTPOOL_H`; it is `TOSHI_TUNK7F1B9D9C_H` now.
   - Differences from OpenToshi: `NormaliseContraints` is a member (the original passes `this`), `Solve` takes the suggestions by non-const reference (it calls `Begin`), and the solver is 0x30 bytes (this engine's `T2DynamicVector` is 0x18, with its vtable at 0x14). The float comparisons need `!(a <= b)`/`!(a >= b)` forms to get the original's unordered-aware branches; `YawDelta` needs `Max` and `Min` in two locals and a plain `<=`.
   - Shared: `T2DynamicVector::Iterator` gets `operator++`, and its `operator!=` compares the index, then the vector (`||`), as the original's loops show (no unit got worse); `TMath::Unk7F28FD48` (round to nearest) is declared; sinf and cosf are `fn_7F312518`/`fn_7F312390`.
@@ -11684,7 +11684,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `T2GUIElement::IsVisible()` (inline): `if (ms_pfnIsVisible && !ms_pfnIsVisible(this)) return TFALSE; return m_uiFlags & 1;`, with the hook `lbl_801960F0` as a static member. The `?:` form AApplication.cpp writes puts the `0` after the flag test; this one sets it before the branch, as the credits' original does.
   - `game/AExtrasScreen.cpp`, a two-entry screen (`AExtrasScreen`, 0x30 bytes): all 9 functions VERIFIED. Its callback data is three (screen, number) pairs at 0x18, filled in `Unk01` screen first; the entry pointer is one local reused for both entries (calling `SetEnabled` on the returned pointer directly, as the first screen does, gives different registers here).
   - `game/AUnlocksScreen.cpp`, a three-entry screen (`AUnlocksScreen`, 0x30 bytes): all 9 functions VERIFIED. As many entries are enabled as the save block has bits set in its byte at 0xCC (`ASaveFileData::m_uiUnkCC`, new; `AGameSettings` at 0xC0 is 0xC bytes, which `AGoddardSaveState`'s copy of it shows: putting the byte inside it un-matched `fn_7F1D73C0`). The texts are a local `TINT[3]` initialised from a constant (GCC copies it from `.rodata`). The (screen, number) entry pair is now the base's `AMainMenuScreen::Entry`, shared with `AExtrasScreen`.
-  - `game/Unk7F00B204.cpp`, a screen that only switches to the screen at 0x18 (`TUnk7F00B204`): all 7 functions VERIFIED. Nothing creates one; its constructor is declared but not defined.
+  - `game/Unk7F00B204.cpp`, a screen that only switches to the screen at 0x18 (`ARedirectMenuScreen`): all 7 functions VERIFIED. Nothing creates one; its constructor is declared but not defined.
   - `game/AGalleryScreen.cpp`, the abstract picture gallery (`AGalleryScreen`; slot 7 pure), and `game/AConceptArtScreen.cpp`, the concept-art gallery derived from it (`AConceptArtScreen`, 0x2C bytes, prefix `"bkg_Concept"`, 50 pictures): all 12 functions VERIFIED. The picture name is `Format("%s%02d_%s", prefix, count - index, "NTSC")`: `"NTSC"` comes before the format in `.rodata`, so it is a local declared first, and the original keeps the string's address in a saved register for the destructor (`TString8 *pName = &strName;` after `Format`, the buffer read through it). The gallery's constructor fills the caption's text record through a pointer to it (as the base's `Unk01` does) and passes it by value to `CreateCaption` (mangled `G16AButtonHintTexts`). New header `game/AButtonHintRow.h` (the caption element); `AHudMenuData` gets its float at 0x1C.
   - `game/AUnlockOptionScreen.cpp`, an on/off option screen (`AUnlockOptionScreen`, 0x30 bytes): all 11 functions VERIFIED. Its value is the global `lbl_80195920` (stored as `toggle value == 0`), which ADanny, ATimmy and ABob read to pick their model. The entry is built from a 0x30-byte record (`AGUIMenuToggleRecord`, in `game/AGoddardSlotSelect.h` with the menu) whose inline default constructor sets its members in declaration order; its empty texts are a cast `L""` (GCC's 4-byte `wchar_t`, which is what the original's `.rodata` holds). The toggle widget is `AGUIMenuToggle` (value at 0x7C, set with `fn_7F21130C`); the record's look comes from `AHudData::m_pUnk34` (new `AHudMenuColours`).
   - `game/AConceptArtScreen.cpp` doesn't include `toshi/TRenderName.h`: its `.rodata` has no `[ERROR]` string.
@@ -11711,7 +11711,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     - In the level switch, each case creates and pushes its own state; with one shared push after the switch, GCC doesn't merge the tails the way the original does.
     - The music loop passes 1.0f (`lbl_80045704`); the -1.0f after it in `.rodata` belongs to a stripped function (`AGameLoader_StrippedConstant`).
     - The unit needs its `.bss` range (`ms_oClass`, 0x800E8844-0x800E8874) as well as `.rodata`; without it the TClass is placed twice and every later `.bss` address moves by 0x30.
-    - Shared: `AWeaponManager::LoadFromSave` takes the save data (`const AGameProgress *`: its state bytes at 8, its timers at 0x18), not two arrays; `TUnk80195958Inner`'s word at 8 is the level (`m_uiUnk08`); `TGCBuffer::Unk7F2B3964` is static (called without an object); the GUI system (`AGUISystemView`, both copies) gets `Shutdown` (`fn_7F0366D4`) and its `AGUITextureFactory` at 0x38.
+    - Shared: `AWeaponManager::LoadFromSave` takes the save data (`const AGameProgress *`: its state bytes at 8, its timers at 0x18), not two arrays; `ALevelWorldMessageView`'s word at 8 is the level (`m_uiUnk08`); `TGCBuffer::Unk7F2B3964` is static (called without an object); the GUI system (`AGUISystemView`, both copies) gets `Shutdown` (`fn_7F0366D4`) and its `AGUITextureFactory` at 0x38.
   - `game/ASaveLoadScreen.cpp`, the save/load screen (`ASaveLoadScreen`, 0x2C bytes) and the object its load entry opens (`AFrontEndLoad`, a `TUnk7F240BBCGoddard`, 0xB4 bytes): all 16 functions VERIFIED, linked (Matching), `.rodata` 0x80044B18-0x80044D18. The load object's destructor is inline (`virtual ~AFrontEndLoad() {}`, written after the screen's code); its constructor and `Unk17` are out of line before the screen.
     - `Unk06`'s switch names the waiting steps 3, 5 and 10 as empty cases: without `case 10`, GCC splits the compare tree for 6-9 at 7 instead of 8.
     - The constructor's stores come out in the original order with `m_pMemory = TNULL;` first, then the two answers.
@@ -11837,7 +11837,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     device fails; then `"/%s"` with '/' separators).
   - TNativeFile (0x80 bytes): the SDK's `DVDFileInfo` at 0x8 with the read's
     result after it (0x44, set by the DVD callback), the size at 0x48, the
-    position at 0x4C, and a buffered reader at 0x50 (`TUnk7F2BB44C`, code in
+    position at 0x4C, and a buffered reader at 0x50 (`TBufferedReader`, code in
     lib/vmtext_libs: it reads through TNativeFile's read and seek callbacks).
     Reads wait for the drive in a loop: on the main thread (not a TThread) it
     runs `TLoadingCallback`'s callback and the reset watcher; on a TThread it
@@ -11848,7 +11848,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `TFile::GetCChar`/`GetWChar` return `TINT` here (-1 at the end, no sign
     or zero extension of the byte); LexerT's calls are unchanged by that.
   - `TResetMonitor::IsReset` takes an unused `TINT` (both callers pass 1).
-  - `fn_7F2BB4BC` is the reader's destructor (`_._12TUnk7F2BB44C`): it frees
+  - `fn_7F2BB4BC` is the reader's destructor (`_._15TBufferedReader`): it frees
     the buffer, then the object on flag 1.
   - `toshi/TFileManager_GC.cpp` now uses the real TNativeFileSystem.
 - `toshi/TBoundingBox.cpp` (was `game/Unk7F28DF4C.cpp`, 0x7F28DF4C-0x7F28E1AC)
@@ -12237,7 +12237,7 @@ them, probably `Unk7F21863C`, not to this unit.
 - Fourth round (swarm cm): the unit's `.rodata` (0x80052BA8-0x80053064) holds one `"bad_alloc"`, so it is one source file and is not split (the 0x80053064 block, `"data/EntityData.trb"` and the animation-name table after it, belongs to `game/AEntityAnimUnitTest.cpp`). 36 of 60 verify now. Newly verified: fn_7F06FAC0 (store `m_fTime` first and `m_fValue` last, after the vector copy), fn_7F070878 (take the camera position as a `const TVector4 &rPosition = pCamera->m_vUnk40;` before the multiply, and use `((ACamera *)m_pUnk164)` each time, not a local), fn_7F07188C (`for (i...) { pEntry = &data->m_aEntries[i]; ... }` instead of `pEntry++` swaps the two registers), fn_7F071FC8 (see below), fn_7F073730 (`TVector4 vAccel = vDelta - *a_pVelocity * 2.0f;` and `a_pPosition->Add(*a_pVelocity * fRatio);` as plain expressions, not three named temporaries; `a_pVelocity->Set(0.0f, 0.0f, 0.0f, 1.0f)` for the reset gives the stores in the order w, z, x, y).
   - fn_7F071FC8 (the camera shake): the three random numbers are a `TVector3 vShake` (z, x, y assigned in that order; it must be a local with an address, or the floats stay in registers and the frame is 8 bytes smaller), `TVector4 vDelta` is declared before `vCamera` at the top of the block (so the stack slots come out vShake 0x8, vDelta 0x18, vCamera 0x28, matrix 0x38) and is assigned in the loop, the entry is `ACameraShake *pShake = &m_aUnk1E0[i]` (without it the loop indexes `lfsx`), `MagnitudeSq` is called once and kept, and the final rumble loop uses its own counter `j`.
   - fn_7F072400 (the fade update) and fn_7F073A44 (the camera focus point) are written. fn_7F072400 has the same shape as the original (the three list loops, the node pool, `fn_7F063540` with a 256-entry `ACollisionHitList`), but ProDG keeps the `1.0f` of its `TMath::Max(1.0f, distance)` and the fade value as memory temporaries and the original's temporaries have other stack slots (0x1430 and 0x1458), so it still differs. `ACameraTargetNode` now has named fields (`m_pEntity`, `m_fValue`, `m_iUnk10`): the entity keeps its node at 0xBC (`ANTWorldEntity::m_pUnkBCList`, cast) and slot 23 (`SetOpacity`) takes the fade value. The list copies fn_7F074854 and fn_7F074864 are `Begin()` and `End()` of `T2DList` (out-of-line, called as `Begin(&it, list)`), not iterator constructors; with the list loops written as `Iterator it; Iterator end; it = list.Begin(); end = list.End();` (default-initialised first, assigned later) the first two loops match the original. The other list copies (fn_7F074788 PushBack, 7F0747B4 IsEmpty, 7F0747C8 PopFront, 7F0747FC DeleteAll, 7F07486C PopBack) match when instantiated; they only appear in the object once fn_7F072400 or the destructor uses them. fn_7F073A44: 21 of 174 differ, only the registers of the stack temporary for the `m_vUnk2D0` copy (the original keeps the temporary's address in r6 and the player array pointer in r7).
-  - fn_7F071978 now differs in 8 words: `afBest[2]` is a local array (the original keeps both best distances on the stack), the neighbour count is `pArea->m_oNeighbours.GetCount()` (a template copy, fn_7F07484C: `TUnk7F06BDA4Neighbours<N>`, a count then the indices), and the "no area found" branch is the `if` side (`if (uiArea >= uiAreas) {...} else {...}`). The remaining differences swap r25/r26 (the next neighbour index and the neighbour's area pointer) in the two neighbour loops.
+  - fn_7F071978 now differs in 8 words: `afBest[2]` is a local array (the original keeps both best distances on the stack), the neighbour count is `pArea->m_oNeighbours.GetCount()` (a template copy, fn_7F07484C: `ACameraAreaNeighbours<N>`, a count then the indices), and the "no area found" branch is the `if` side (`if (uiArea >= uiAreas) {...} else {...}`). The remaining differences swap r25/r26 (the next neighbour index and the neighbour's area pointer) in the two neighbour loops.
   - fn_7F0705A8 (slot 11): the original's switch tree for cases 3 and 4 (`cmpwi 4; beq; blt`) comes out when the switch also has an empty `case 5: break;` (mode 5 exists in fn_7F070FF4). One instruction is left over (`mr r27,r3`: mine keeps the address of `vMove` in a register across the loop, the original recomputes it).
   - Still differing: fn_7F06FB78 (constructor; `m_vUnk1B0(TVector2::VEC_ZERO)` copies floats because `TVector2` has a user copy constructor, the original copies words, plus the TRef code), fn_7F070468 (the destructor: vtable bytes), the four pans fn_7F0710F4/7F07123C/7F071384/7F0714CC (the original copies the sum into a named local at 0x18 and stores the camera's vector from registers; ours loads it back through a pointer), fn_7F0729AC (r9/r11 swapped), fn_7F072AA4 (the `addi r10,r1,8` and `lfs` swap places), fn_7F073118 (TRef registers), fn_7F073CFC, fn_7F074348 (6 words: the load order of the direction copy).
 - Not written: none of the 60 functions is missing now; the eight `T2DList` copies appear in the object only through their callers.
@@ -12295,7 +12295,7 @@ them, probably `Unk7F21863C`, not to this unit.
 - Not started: `fn_7F055958` (Update), `fn_7F055CD0` (second init, builds the shader HALs), `fn_7F055FC8` and everything from `fn_7F05724C` on, except the ones above.
 
 - `game/AModelManager.cpp` (0x7F05EF50-0x7F062D44, `NonMatching`; source started, first ~25 functions): the model manager `AModelManager` (AApplication+0x40), then `AModelLoader`'s TRB callbacks and the mesh makers; the rest (about 0x7F060BF0 onwards: a scene/"IFSYS" TRB loader with `VFactories`/`IFactories`/`Storage` strings) is not written yet.
-  - Layout: a 4-byte singleton base (`AModelManagerBase`, stores `lbl_801958A0`, not a `TSingleton` because the pointer is the main program's), `T2Map<TString8, AModel *, Unk7F05EF50Comparator> m_oModels` at 4, and two `T2SList<JobNode>` at 0x1C (jobs loading) and 0x20 (spare jobs). `JobNode` is 0x80 bytes: a list link, an `AModelLoaderJob` at 4 and the entry it loads at 0x7C. `AModel` (0x58 bytes, vtable at 0x54) is the map's entry; its code is still in the previous unit, so it keeps address names. Keys are lower-cased (`oName = oName.MakeLower()`).
+  - Layout: a 4-byte singleton base (`AModelManagerBase`, stores `lbl_801958A0`, not a `TSingleton` because the pointer is the main program's), `T2Map<TString8, AModel *, AModelNameComparator> m_oModels` at 4, and two `T2SList<JobNode>` at 0x1C (jobs loading) and 0x20 (spare jobs). `JobNode` is 0x80 bytes: a list link, an `AModelLoaderJob` at 4 and the entry it loads at 0x7C. `AModel` (0x58 bytes, vtable at 0x54) is the map's entry; its code is still in the previous unit, so it keeps address names. Keys are lower-cased (`oName = oName.MakeLower()`).
   - The map's out-of-line members (tree ctor/dtor, map ctor/dtor, `Begin`, `End`, `Erase`, `Clear`, tree `Insert`, map `Insert`, `Remove`) are written as explicit specialisations exactly as in `AKeyFrameLibraryManager.cpp`: all of them match the original's `fn_7F05FFCC`..`fn_7F060374`.
   - Matching so far (code identical; shown UNVERIFIED by fncmp only because the map members still have `fn_` names in symbols.txt): `fn_7F05EF50` (ctor), `~AModelManager`, `fn_7F05F088`, `fn_7F05F15C`, `fn_7F05F25C`, `fn_7F05F37C`, `fn_7F05F410`, `fn_7F05F5A4`, `fn_7F05F5F4`, `fn_7F05F640`, `fn_7F05F680`, `fn_7F05FAA0`, `fn_7F05FD70`, `fn_7F05FE2C`, `fn_7F05FF4C`.
   - Idioms: the loop tests that compile to a direct `cmpw`/`beq` are written on the node pointers (`it.m_pNode == oEnd.m_pNode`), while a `TBOOL` made from `it != oEnd` gives the `li 1 / li 0 / cmpwi` form the original has in `fn_7F05F15C`/`fn_7F05F25C`; `Find` goes into a named `oFound` local that is then assigned to `it` (the original's stack has `it`, the `Find` result and the `End` result in separate slots); map loops use the prefix `++it` (the postfix makes a copy on the stack). `fn_7F05F9DC`/`fn_7F05F45C` (T2SList iteration) and `fn_7F05F710`/`fn_7F05F858` (stack slot order of the `Find` temporary and the iterator) still differ by a few instructions.
@@ -12375,7 +12375,7 @@ them, probably `Unk7F21863C`, not to this unit.
 ### game/Unk7F055728.cpp, round nine (the screen-edge classifier)
 
 - `ConvertWorldToScreenClipped` (`fn_7F056B20`, 95.5%): where a world point is on screen. It returns 0 when the point is inside the margins, 1-8 for the side or corner it is off (left/right 1-2, top/bottom 3-4, corners 5-8), and 9 when the point is at the camera (screen position -1, -1, stored y first). The member now returns `TINT` (was `TBOOL`); its callers already kept the result in a `TINT` and their code did not change. Each axis takes `acos` (`Unk7F311134`) of the clipped dot product times the sign of a cross product; the in-range branch is written first (`if (!(a < -left) && !(a > right))`). The last return is `!bLeft ? 8 : 7` (the original loads 7 first). `TVector4` gained OpenToshi's two-argument `Substract(a, b)` (keeps a's w). Left: the original keeps one fewer float register live (frame 280 vs 288) and recomputes local addresses (`addi r,r1,0x28`) where mine keeps them in registers.
-- `UnloadLibrary__22ATextureLibraryManageri` (was `fn_7F05A778`, verified): unloads a texture library (the handle `LoadLibrary` returned): each record's user count drops, the record leaves the active list, lets its texture go and goes back to the free list; then the file is deleted, the library leaves its list and is deleted. The deletion inlines the record stack's destructor: `TTextureStack` now has `~TTextureStack() { Clear(); }` (`fn_7F0062A4`, pops every item) and its block vector is `TUnk7F1ACPtrVec` from `ALevelArea.h` (Clear `fn_7F006264`, then `Reallocate(0, 4)` or a cleared pointer). The two item lookups now read the blocks through `Blocks()`.
+- `UnloadLibrary__22ATextureLibraryManageri` (was `fn_7F05A778`, verified): unloads a texture library (the handle `LoadLibrary` returned): each record's user count drops, the record leaves the active list, lets its texture go and goes back to the free list; then the file is deleted, the library leaves its list and is deleted. The deletion inlines the record stack's destructor: `TTextureStack` now has `~TTextureStack() { Clear(); }` (`fn_7F0062A4`, pops every item) and its block vector is `ABlockPointerVector` from `ALevelArea.h` (Clear `fn_7F006264`, then `Reallocate(0, 4)` or a cleared pointer). The two item lookups now read the blocks through `Blocks()`.
 - `_._18AStaticMeshManager` (was `fn_7F059E14`, verified): the model manager's two lists are `T2SList`s (`T2SList<T2GenericSList::Node>` at 0x4, `T2SList<AStaticMeshItem>` at 0x328), whose inline destructors clear them; the destructor body only calls `fn_7F059E74` and `DestroyEntries`. With the clears written in the body, the singleton's null was loaded at the store; as member destructors, GCC loads it into r30 before the first call. `T2SList::Erase(Iterator)` hides the generic two-node `Erase`, so `fn_7F059FB8` calls `m_oList4.T2GenericSList::Erase`.
 
 ### game/AShadowManager.cpp (0x7F1D9410-0x7F1DFF10, NonMatching, first round)
@@ -12428,7 +12428,7 @@ them, probably `Unk7F21863C`, not to this unit.
 - Not written: `fn_7F21863C` (constructor needs the text box class `fn_7F038DD8`), `fn_7F218894`, `fn_7F219108`/`fn_7F219740` (the 0x4C-array widgets), the particle manager's constructor `fn_7F21C7A0` (list roots at 0x4..0x68 plus six dword loop), its destructor and the `fn_7F21C30C..fn_7F21FB20` loaders, the collision-based `fn_7F21B964/BC04`.
 - Shared headers changed: `AHudTimer.h` (real members and virtual dtor/Render; `ASSeqState` now calls `~AHudTimer()`), `AWeaponUpgradeInfoState.h` (the `AGUIFrame` class moved to its own header with real members and a constructor; `AWeaponUpgradeList.h`'s `AGUIFrame_NoScale` got a never-run constructor), `ALocationIcon.h`, `AGUIMessagePrompt.h`, `AAnimationBreakpointParticles.h` (manager's free-particle list at 0x58 and `GetEffectKind`).
 
-Follow-up (particle manager, same unit): the manager `AParticleManager` (include/game/AAnimationBreakpointParticles.h) now has its real layout: five `TNodeList`s of different node types at 0x04/0x14 (`AParticleMeshNode`, payload with virtual slots 4 and 7), 0x24 (`B`: name, a pointer array, a list of `C` and a list of `E`), 0x34 and 0x44 (`C`), the free-particle `TNodeList<AParticle>` at 0x58 and 0x68 (`D`: name, an object at 0x70 and a counted reference at 0x74), six axis `TVector4` at 0x80 and a float at 0x150. The node types live in the cpp. Verified: the constructor `fn_7F21C7A0` (an empty first base `AParticleManagerSingleton` stores `lbl_80195DF0` before the lists and clears it after them; two `TUnkFxZero` members give the `stw 0` at 0x54 and 0x78 in the middle of the list set-up, and the six-pass empty loop is the `TVector4[6]` constructor), the node destructors `fn_7F21CCB8/CC10/C980/FF20`, `fn_7F21FF74`, the list searches `fn_7F21D08C/D160/D230/D120/D1F4/EA54` (`Iterator it;` declared first, then `for (it = list.Begin(); it != list.End(); it++)`), `fn_7F21D598`, `fn_7F21FB20`; matching but unverified: the manager destructor `_._12TUnk7F21C7A0` (body is `fn_7F21E78C(); fn_7F21FB20(); fn_7F21F254();` and the member destructors do the rest), `fn_7F21C9A8` (node B: `delete[]` of the pointer array, then `RemoveAll` of the C list and `DeleteAll` of the E list), `fn_7F21E78C`. `fn_7F21D3C0` (take an effect from a definition) is 73 vs 74 instructions: the branch layout of the failure exits differs. Node E is abstract (vtable `lbl_800A5530`: dtor, `__pure_virtual`, an empty slot).
+Follow-up (particle manager, same unit): the manager `AParticleManager` (include/game/AAnimationBreakpointParticles.h) now has its real layout: five `TNodeList`s of different node types at 0x04/0x14 (`AParticleMeshNode`, payload with virtual slots 4 and 7), 0x24 (`B`: name, a pointer array, a list of `C` and a list of `E`), 0x34 and 0x44 (`C`), the free-particle `TNodeList<AParticle>` at 0x58 and 0x68 (`D`: name, an object at 0x70 and a counted reference at 0x74), six axis `TVector4` at 0x80 and a float at 0x150. The node types live in the cpp. Verified: the constructor `fn_7F21C7A0` (an empty first base `AParticleManagerSingleton` stores `lbl_80195DF0` before the lists and clears it after them; two `AZeroInt` members give the `stw 0` at 0x54 and 0x78 in the middle of the list set-up, and the six-pass empty loop is the `TVector4[6]` constructor), the node destructors `fn_7F21CCB8/CC10/C980/FF20`, `fn_7F21FF74`, the list searches `fn_7F21D08C/D160/D230/D120/D1F4/EA54` (`Iterator it;` declared first, then `for (it = list.Begin(); it != list.End(); it++)`), `fn_7F21D598`, `fn_7F21FB20`; matching but unverified: the manager destructor `_._12TUnk7F21C7A0` (body is `fn_7F21E78C(); fn_7F21FB20(); fn_7F21F254();` and the member destructors do the rest), `fn_7F21C9A8` (node B: `delete[]` of the pointer array, then `RemoveAll` of the C list and `DeleteAll` of the E list), `fn_7F21E78C`. `fn_7F21D3C0` (take an effect from a definition) is 73 vs 74 instructions: the branch layout of the failure exits differs. Node E is abstract (vtable `lbl_800A5530`: dtor, `__pure_virtual`, an empty slot).
 Also: `TUnk7F219FDC` (vtable `lbl_800A4F00`, include/game/TUnk7F219FDC.h): destructor (matching, unverified), `fn_7F21A460` and `fn_7F21A4CC` verified; its Tick `fn_7F21A2A8` is not written. `ASoundManager::PlayCue` now returns the sound handle (callers ignore it). `TakeEffect`'s second argument is now a bone name pointer (callers pass `TFALSE`, a null pointer). Not written: `fn_7F21D2C8`, `fn_7F21D4E8`, `fn_7F21D60C`, `fn_7F21D8F0`, `fn_7F21DC90`, `fn_7F21DF2C`, `fn_7F21E01C`, `fn_7F21E884`, `fn_7F21EAB0`, `fn_7F21F254` (these use the five paged-array pools whose element types are unknown), `fn_7F21F4E0`, `fn_7F21F6E0`, `fn_7F219108`, `fn_7F219740`.
 
 - `game/ANTCharEntity.cpp` (was `game/AAttackTables.cpp`, NonMatching, not linked from source): the character entity base class, 0x7F0768D4-0x7F0805A8. The source covers the class from `fn_7F078DE0` (constructor) on; the first 33 functions (0x7F0768D4-0x7F078DBC: a state-name switch, fixed arrays of TVector4 and of 0x30-byte records with pooled strings, `fn_7F077050`, `fn_7F078188`) are not written yet.
@@ -12453,15 +12453,15 @@ Also: `TUnk7F219FDC` (vtable `lbl_800A4F00`, include/game/TUnk7F219FDC.h): destr
 - `game/ANTCharEntity.cpp`, third pass: written but not matching: slot 7 `Unk7` (`fn_7F07D84C`; the original returns the base call's r3 and 0/1, the slot is declared `void`; 3 instructions over), `fn_7F07D8B4` (the experience/pending-points step: the `>0` branch adds the old pending value to 0x180 after clearing 0x294, the other branches use `(TINT)GetLifeStep()` as the step; 100 vs 98 instructions) and `fn_7F07F010` (allocates or frees the per-swing trail state: a 0x30-byte state block, a list root and 0x14 nodes of 0x30 bytes holding the entity position and the scheduler's total time at +0x20; 91 vs 101 instructions). Still not written: `fn_7F07B414`, and the three ground-search callback classes (to be declared locally with their own slot-1 signature).
 
 - `game/ANTCharEntity.cpp`, fourth pass (the collision helpers before the class, 0x7F077F10-0x7F078D44): verified `ACharCollisionHits::AddHit` (adds a hit unless the array is full or holds it), the array's `Clear`, `GetCount`, `GetCapacity` and `Add`, `fn_7F07802C` (pushes a move out along a normal by the collision pushback console variables; the normal is passed by value, the callers copy it), `ANTCharEntity::CentreToFeet` (a centre raised by the box's half height) and the three collision callbacks `TUnk800543D8`, `TUnk80054388`, `TUnk80054338` (vtables named after their addresses; slots 1, 5 and 6 and the destructors). Findings:
-  - `ACharCollisionHit` is `{ m_pHit; m_vNormal; m_strGroup; }` with the normal 16-byte aligned (`__attribute__((aligned(16)))` on the member): the original's Clear and Add copy only those three fields (a compiler-generated `operator=`), which explicit padding members would add to. The ground probe result of AGndMotorComponent's slot 14 (the distance at 0x24) is a separate `TUnkGroundHit`. `TUnkVectorArray`'s vectors are aligned the same way, so it sits at 0x10 in `TUnk80054338`. Stack slots don't move: GCC doesn't align locals past 8 bytes.
+  - `ACharCollisionHit` is `{ m_pHit; m_vNormal; m_strGroup; }` with the normal 16-byte aligned (`__attribute__((aligned(16)))` on the member): the original's Clear and Add copy only those three fields (a compiler-generated `operator=`), which explicit padding members would add to. The ground probe result of AGndMotorComponent's slot 14 (the distance at 0x24) is a separate `AGroundHit`. `AVectorArray`'s vectors are aligned the same way, so it sits at 0x10 in `TUnk80054338`. Stack slots don't move: GCC doesn't align locals past 8 bytes.
   - `fn_7F077F10` builds its record with a brace initialiser, `ACharCollisionHit oRecord = { a_pHit, a_rcNormal, a_rcGroup };`: GCC clears the whole object with a `memset` call (with `crclr`, as a library call) and then stores the fields, so the string's copy sees a null pointer. Writing `ACharCollisionHit oRecord; memset(...)` stores the string's null before the `memset`.
   - `memset` here is `extern "C" ... , ...)` (the variadic declaration gives the `crclr cr1eq`); it was declared as a C++ function and linked to `memset__FPviUi`.
   - The unit is two translation units: `lbl_800543D8` (now `_vt.12TUnk800543D8`, 0x50 bytes) was followed by "bad_alloc" at 0x80054428 (now `lbl_80054428`), the start of another unit's `.rodata`. So 0x7F0768D4-0x7F078DBC (the state tables and the collision code, ending with the callbacks' out-of-line functions) is its own source file, and ANTCharEntity's starts at `GetClass` (0x7F078DBC). Split it before linking this unit.
   - `fn_7F0777E4` (the move against the world, 1836 bytes) is written: a box cast along the move with `TUnk80054388` collecting hits; on a hit, a second cast lowered by the radius (raised on slopes by `(1 - up) / (1 - lbl_801981D0) * lbl_801984E0`) and, when it misses, a downward probe from the end with `TUnk800543D8` that settles the move on the ground (vertical pushback); otherwise the slide `fn_7F078188`. Same frame and code, 244 of 459 instructions differ (registers: the original keeps fLength in f30 and the slope in f31, and one zero in r27 for the null filter, the flags and the string destructor). The casts go through `ACollisionManager2::GetSingleton()`: an inline call in the object expression is evaluated with the other call arguments, before them, so the singleton is loaded into a saved register before `GetHalfSize()` as in the original; `ms_pSingleton->` loads it last (AGndMotorComponent fn_7F0B7290 went from 479 to 405 differing instructions with the same change).
-  - `fn_7F078188` (the slide, 1336 bytes) is written: up to four casts along what is left of the move; each hit pushes the move out along the hit's normal (or along every wall normal the callback collected that faces the move; straight up when all of them are floors) with `fn_7F07802C`, and gives up when the move turns back against the original (`collision_oscillate_dot`); a last cast decides the result. Same frame and code (the original even spills `&oFilter` to the same two slots, 0x140 and 0x144), 311 of 334 instructions differ: the original hoists the normals' base (0x48, from `TUnkVectorArray::operator[]` through a local pointer, as in the record array) out of the outer loop and recomputes `&vMoveDir`; ours keeps `&vMoveDir` in a register, which shifts every register by one. The loop's early exit is `if (fLength <= 0.0f) return` (branches to the shared return), the last test `if (!(fLength > 0.0f))` (`bgt` over the inline return).
+  - `fn_7F078188` (the slide, 1336 bytes) is written: up to four casts along what is left of the move; each hit pushes the move out along the hit's normal (or along every wall normal the callback collected that faces the move; straight up when all of them are floors) with `fn_7F07802C`, and gives up when the move turns back against the original (`collision_oscillate_dot`); a last cast decides the result. Same frame and code (the original even spills `&oFilter` to the same two slots, 0x140 and 0x144), 311 of 334 instructions differ: the original hoists the normals' base (0x48, from `AVectorArray::operator[]` through a local pointer, as in the record array) out of the outer loop and recomputes `&vMoveDir`; ours keeps `&vMoveDir` in a register, which shifts every register by one. The loop's early exit is `if (fLength <= 0.0f) return` (branches to the shared return), the last test `if (!(fLength > 0.0f))` (`bgt` over the inline return).
   - The callbacks have no constructor of their own: the users declare them and set `m_pHits`. A constructor taking the array, though inlined at both uses, is also emitted out of line by ProDG (`__12TUnk80054338P18ACharCollisionHits` and the other two), and the original has no such copies; the code of the users is the same either way.
 - `game/ANTCharEntity.cpp`, fifth pass: verified `fn_7F07B1D0` (turns the motor towards the entity at 0x16C unless the motor already moves away from it; the difference is `m_pUnk16C->GetTranslation() - GetTranslation()`, with the getters: on the members, ProDG keeps the pointers in other registers; the motor's velocity is a second local whose slot is the subtraction's temporary's) and `fn_7F07C1C8` (the animation of moves 20/22/23, two sets chosen by the motor's slot 11; `if (!(x < c))` puts the "not below" set first as in the original). `fn_7F07C2F0` (slot 133, plays a state's animation) is written, 8 of 330 instructions differ: in state 22 the original keeps `&m_oUnk18` in r30 and the found ref in r31 (ours the other way round; tried a local `pAnim`/`pAnims`, a named string, an `AAnimatableObject` inline, the inline's body written out). Its state 13 is a `switch` on 0x280 (5-6, 8-9) whose 5-6 body is merged with state 12/0x81's: case 12 must come before case 13 in the source, so that the copy kept is case 13's. `lbl_80126BA4`/`lbl_80126BB0` are `TPString8Static`s (0xC bytes, so `lis/addi` and not `r13`): declared as `TPString8` they were addressed through r13.
-- `game/ANTCharEntity.cpp`, sixth pass: verified slot 5 `Unk5` (fn_7F07CCA0, the scripted-sequence instructions: 0 places the character, 2 walks it to a position through its `AActorComponent` found with `FindComponent<AActorComponent>()`, 1 turns it through the component at 0xB0), slot 103 `LaunchKnockback` (a jump of a type, the state at 0x280 when 0: the offset's direction scaled by the tuning speed ratio, then the motor faces the other way), slot 112 `SetControlled` (hands the character to another entity and stops its schedule, behaviour, navigator and motor, or gives it back) and `fn_7F07DBD4` (returns the state). Signature fixes from the callers' registers: slot 103 takes the jump type (AEnemySchedule passes the enemy's 0x280, the state code passes 0; APopper's override follows), slot 112 takes `(TINT, TObject *)` (fn_7F07B414 passes 1 and an entity or 0 and TNULL; AEnemy's and AGhost's overrides pass r5 on untouched, so they take it too and were renamed), `AActorComponent::Unk12` takes two floats (its code reads f1 and f2, the only caller passes two), `fn_7F07DBD4` returns `TINT`. The two trails at 0x298/0x2A0 are now typed arrays `m_apUnk298[2]` (`TUnkTrailState *`) and `m_apUnk2A0[2]` (`T2SList<AWeaponTrail> *`); `m_iUnk29C` was the second state pointer (AProjectileVlad and APropPlayerTeleport test it). With them, the destructor went from 19 to 11 differing instructions and fn_7F07F010 from 94 to 57.
+- `game/ANTCharEntity.cpp`, sixth pass: verified slot 5 `Unk5` (fn_7F07CCA0, the scripted-sequence instructions: 0 places the character, 2 walks it to a position through its `AActorComponent` found with `FindComponent<AActorComponent>()`, 1 turns it through the component at 0xB0), slot 103 `LaunchKnockback` (a jump of a type, the state at 0x280 when 0: the offset's direction scaled by the tuning speed ratio, then the motor faces the other way), slot 112 `SetControlled` (hands the character to another entity and stops its schedule, behaviour, navigator and motor, or gives it back) and `fn_7F07DBD4` (returns the state). Signature fixes from the callers' registers: slot 103 takes the jump type (AEnemySchedule passes the enemy's 0x280, the state code passes 0; APopper's override follows), slot 112 takes `(TINT, TObject *)` (fn_7F07B414 passes 1 and an entity or 0 and TNULL; AEnemy's and AGhost's overrides pass r5 on untouched, so they take it too and were renamed), `AActorComponent::Unk12` takes two floats (its code reads f1 and f2, the only caller passes two), `fn_7F07DBD4` returns `TINT`. The two trails at 0x298/0x2A0 are now typed arrays `m_apUnk298[2]` (`ATrailState *`) and `m_apUnk2A0[2]` (`T2SList<AWeaponTrail> *`); `m_iUnk29C` was the second state pointer (AProjectileVlad and APropPlayerTeleport test it). With them, the destructor went from 19 to 11 differing instructions and fn_7F07F010 from 94 to 57.
   - Written, not matching: `fn_7F07EC88` (samples a trail: the oldest node takes the position and time and goes to the front, the state's 0x10 becomes the weighted mean of the steps between the samples, 0x20 its flattened copy when long enough), 11 of 226 instructions differ: the original reloads the list pointer for the end iterator but not for `itPrev` (tried every order of the iterator, end, `VEC_ZERO` and weight statements, `Begin()` twice, `&m_oRoot`); slot 98 `fn_7F07DD00` (the jumps 1-3 towards a target, the others through slot 102), 13 of 339 differ: in state 3 the original copies the jump vector into the facing one with stack offsets, ours through the vector's register.
   - Slot 131 (fn_7F079990 and the overrides of ABob, ADanny, AJimmy and ATimmy) now takes the delta time: slot 11 passes it in f1 and the overrides pass f1 on untouched (renamed to `...f`).
   - Slot 11 `fn_7F079B10` (the update) is written, 10 of 525 instructions differ (the load order of the respawn copy). What it took: the move probe and the motor read through `m_oComponents.GetMoveProbe()`/`GetMotor()` (the original keeps `&m_oComponents` in a saved register, computed before the trail loop), the camera-ring code through `GetTranslation()`, and the slot-29 centre and the respawn position passed through by-value setters (`SetCentre`, `SetRespawn`, static inlines in the unit: the original builds the call's result in a stack parameter and loads the collision object after the call).
@@ -12479,7 +12479,7 @@ Also: `TUnk7F219FDC` (vtable `lbl_800A4F00`, include/game/TUnk7F219FDC.h): destr
 - Verified with `fncmp.py --all` (80 of 168, counting the class registration functions, plus seven callbacks, see below): all the small slot overrides (`fn_7F0A7624`-`fn_7F0A772C`), the state tests, the shield/effect/sound slots (`fn_7F09BD5C`, `fn_7F09C7FC`, `fn_7F09B89C`, `fn_7F0A3E30`-`fn_7F0A433C`, `fn_7F0A33DC`), the `T2`-free helpers (`fn_7F0A0190`, `fn_7F0A0334`, ...) and the four calls through the `m_pUnk51C` object.
 - Idioms that fixed matches: a range test like "state 0-2 or 15-16" is a `switch` with those `case` labels (an `||` of comparisons gets merged into an unsigned range test); `subfic r0,r3,0 ; adde r30,r0,r3` is `x == 0` (m2c shows it as `(0 - x) + x + carry`); `fcmpu ... cror un,eq,gt ; bso` is `!(a < b)`; the constant stores of one function can come out in a different order than the source (use a permutation search; `fn_7F0A3240` needed `384, 380, 31C, 3B8`); a local `TClass *pClass = &X::ms_oClass;` declared in the branch where it is used keeps the `lis/addi` where the original has it; an `if (a == b) result = 0; else result = ...;` with a `TBOOL bResult` gives the original's block order where early `return`s don't.
 - **Slots whose code reads r4/r5 that no caller sets** (slot 21 `fn_7F0A5740`, 150 `fn_7F09D14C`, 151 `fn_7F0A2D5C`, 152 `fn_7F0A2DE0`): the existing callers (APlayerSchedule, APlayerInputComponent, ADanny and ABob overrides) compile without argument set-up, so the declaration keeps no parameters and the function is written as a free function with the label (`TINT OnShieldButtonImpl(APlayerEntity *, TINT, TINT) __asm__("fn_7F09D14C")`). A virtual call that needs the arguments (`fn_7F0A4EBC` calls slot 150 with 1, 1) can't be written, so that function is still the original's.
-- The nine entity-search callbacks of `fn_7F0A0CE8` (`TUnk7F0A77A4` ... `ASnapToCallback`, vtables `lbl_80058A20`-`lbl_80058AE0`) are written as inline `Unk1` functions after the class stubs; `fn_7F0A77A4`, `fn_7F0A7864`, `fn_7F0A78AC`, `fn_7F0A7A64`, `fn_7F0A7B3C`, `fn_7F0A7BC0` and `fn_7F0A7C68` verified with a temporary function that instantiated them (GCC only emits them when the class is used, so they don't appear until `fn_7F0A0CE8` is written). `fn_7F0A7938` differs only in where the `TClass` addresses are loaded; `fn_7F0A7CCC` is not written.
+- The nine entity-search callbacks of `fn_7F0A0CE8` (`AInteractableCallback` ... `ASnapToCallback`, vtables `lbl_80058A20`-`lbl_80058AE0`) are written as inline `Unk1` functions after the class stubs; `fn_7F0A77A4`, `fn_7F0A7864`, `fn_7F0A78AC`, `fn_7F0A7A64`, `fn_7F0A7B3C`, `fn_7F0A7BC0` and `fn_7F0A7C68` verified with a temporary function that instantiated them (GCC only emits them when the class is used, so they don't appear until `fn_7F0A0CE8` is written). `fn_7F0A7938` differs only in where the `TClass` addresses are loaded; `fn_7F0A7CCC` is not written.
 - Not matching, register or scheduling only: `fn_7F09F7A0` (the position argument is kept in r10), `fn_7F0A4044` (7 words), `fn_7F0A0374` (store order), `fn_7F09F718` (the returned vector's temporary), `fn_7F0A5740`.
 - Not written: the constructor `fn_7F09B190` (needs the five 0x3C-byte component classes `fn_7F0895D8`, `fn_7F087F70`, `fn_7F08A78C`, `fn_7F0899C0`, `fn_7F08B260`, each followed by `fn_7F08875C`, and a `T2DynamicVector<TINT>` with vtable `lbl_80058AF8` at 0x510), the destructor, `fn_7F09D9F8` (slot 11, 0x1400 bytes), `fn_7F09BDF0`, `fn_7F09C968`, `fn_7F09F0B0`, `fn_7F0A0CE8` (the target finder), `fn_7F0A13D8` and the static initialiser (the player's `TPString8Static` name table).
 - Calls through `m_pUnk320` (the carried `APropBomb`) to its slot 84 with an argument (`fn_7F0A55FC`, `fn_7F0A5498`, `fn_7F0A2564`) are blocked: `APropBomb::Unk84()` and `APropPickupable::Unk84()` are declared without the argument the callers pass.
@@ -12524,7 +12524,7 @@ Follow-up (same unit): `AFadeTransitionState::OnUpdate` (`fn_7F1C7A24`) verifies
 - `ASnapToMarkers` (vtable `lbl_80055ED8`, constructor `fn_7F08AB2C`) is **linked** (all 11 functions verify or are checked by the link). Slot 4 allocates a 0x40-byte object with `fn_7F087768(5, 1.0f, "Interaction")` (the pooled name is the file's `TPString8Static` at `lbl_80126D4C`, passed by value); slot 5 is `owner->0x340 == 1 ? 2 : 0` (`APlayerEntity::m_iUnk340`); slot 10 is `APropSnapTo` with `m_iUnkD0 != 0 || m_iUnkD4 == 0` (the active flag is inverted) gives 2. Idioms: the parameter of slot 10 is a reference (`ANTWorldEntity &`), which leaves out the null check on the cast `(APropSnapTo &)`; `if (c) { if (f) return 2; } return 0;` gives the original's block order. Rodata order is `"bad_alloc"`, `"[ERROR]..."` (via `toshi/TSkeleton.h`: its inline function has the string without the `""` that `TRenderName.h` adds), a 0.0f (a stripped function, `Unk7F08AB2CStripped`), 1.0f, the vtable, `"Interaction"` and the 0.1f of `Unk9` (defined in the class body, so its constant comes after the string).
 - `AShrinkMarkers` (vtable `lbl_80055E28`, constructor `fn_7F08A78C`) is **linked** (`.rodata` 0x80055DD8-0x80055E88): all slots verify. Slot 10 (`fn_7F08A954`, rates a target: Danny 0, an enemy by its slots 158, 45, 42, 40 with a jellyfish special case, other entities by slot 40) matched with early `return`s for Danny, the jellyfish case and the non-enemy case, then `if (!rEnemy.IsDead()) return !rEnemy.IsResized() && rEnemy.CanBeShrunk() ? 2 : 0;` inside `if (rEnemy.IsKnockedDown())` and a final `return 0;`. The combined condition keeps the enemy tail apart from the non-enemy `x ? 2 : 0` (written as two separate returns the two tails are cross-jumped into one) and keeps the first `li r3,0` block at the top. The unit uses `extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass")` instead of `game/ADanny.h`, whose header chain (`ARibbonParticlesView.h`) leaves the "ribbon_particles" strings in `.rodata`. A `TSTRIPPED` function returning `""` gives the empty string between `"bad_alloc"` and the `[ERROR]` text. `Unk8` and `Unk3` are defined last (object order = address order).
 
-  - Menu (third follow-up, 192 of 346 verify): `AGUIMenu` (the front-end menu, `include/game/AGUIMenu.h`) now has its real members: the entry array `m_pSlots` (12-byte `TUnk7F20EFA4Slot`: callback, data, entry; allocated with `new TUnk7F20EFA4Slot[n]`, whose constructor only clears the entry), count 0x4, capacity 0x8, the highlight bar `m_pUnkC` (a `AGUIHighlightBar`, which derives from `AGUIFrame` and adds 0xB8/0xBC), font 0x10, the title (`AGUIFrame`, 0x38, `SetColourB`), three `TString16` (0x3C, 0x48, 0x5C) and the texts and pictures at 0x2C/0x30/0x34/0x54/0x58/0x68. The object is 0x74 bytes: a non-polymorphic base `TUnk7F210220` holds everything and the vptr sits at 0x70. The base has an inline constructor `(capacity, f20)` whose init list stores the fields before the `TString16` constructors run (derived body then stores 0x68, 0x10, 0x6C). Verify: all four add-entry functions (`AddTextEntry` text box, `AddSliderEntry` slider, `AddToggleEntry` on/off, `AddSaveSlotEntry` save slot), `LayOut` (layout: sizes the bar and title, selects the first enabled entry; uses `TMath::Max` on two widths and separate `for (TINT i ...)` loops), `Update` (tick: runs the bar, finds the selected slot, calls its callback), `ProcessInput`, `GetCommand` (event to command switch: 0x10001/0x10011 -> 0x10, 0x10003/0x10013 -> 0x11, 0x10004/0x10014 -> 0x12, 0x10002/0x10012 -> 0x13), `SetEntryColour`, `GetEntry`, `Show`, `ShowEntries`, `SetHint`, `MoveHint`, `SetTitle`, `SetSubtitle`, `SetMargins`. Still differ: the constructor (register numbers, one float register for 0.0 kept across the body), the destructor (one `li r0,0` where the original reuses a register), `ProcessCommand` (the original hoists the `lbl_800A42BC` address to the top), `SetScrollText` (register numbers of the two stack floats).
+  - Menu (third follow-up, 192 of 346 verify): `AGUIMenu` (the front-end menu, `include/game/AGUIMenu.h`) now has its real members: the entry array `m_pSlots` (12-byte `AGUIMenuSlot`: callback, data, entry; allocated with `new AGUIMenuSlot[n]`, whose constructor only clears the entry), count 0x4, capacity 0x8, the highlight bar `m_pUnkC` (a `AGUIHighlightBar`, which derives from `AGUIFrame` and adds 0xB8/0xBC), font 0x10, the title (`AGUIFrame`, 0x38, `SetColourB`), three `TString16` (0x3C, 0x48, 0x5C) and the texts and pictures at 0x2C/0x30/0x34/0x54/0x58/0x68. The object is 0x74 bytes: a non-polymorphic base `TUnk7F210220` holds everything and the vptr sits at 0x70. The base has an inline constructor `(capacity, f20)` whose init list stores the fields before the `TString16` constructors run (derived body then stores 0x68, 0x10, 0x6C). Verify: all four add-entry functions (`AddTextEntry` text box, `AddSliderEntry` slider, `AddToggleEntry` on/off, `AddSaveSlotEntry` save slot), `LayOut` (layout: sizes the bar and title, selects the first enabled entry; uses `TMath::Max` on two widths and separate `for (TINT i ...)` loops), `Update` (tick: runs the bar, finds the selected slot, calls its callback), `ProcessInput`, `GetCommand` (event to command switch: 0x10001/0x10011 -> 0x10, 0x10003/0x10013 -> 0x11, 0x10004/0x10014 -> 0x12, 0x10002/0x10012 -> 0x13), `SetEntryColour`, `GetEntry`, `Show`, `ShowEntries`, `SetHint`, `MoveHint`, `SetTitle`, `SetSubtitle`, `SetMargins`. Still differ: the constructor (register numbers, one float register for 0.0 kept across the body), the destructor (one `li r0,0` where the original reuses a register), `ProcessCommand` (the original hoists the `lbl_800A42BC` address to the top), `SetScrollText` (register numbers of the two stack floats).
   - Text box `AGUIFramedText` (constructor `fn_7F214FF0`; the symbol `fn_7F215070` is its destructor, now `_._14AGUIFramedText`, vtable `_vt.14AGUIFramedText`; formerly mis-named `TUnk7F215070`; `include/game/AGUISpinEntry.h`): a text (`T2GUITextBox` at 0x64) over a three-piece frame (`AGUIAnimatedPicture`, 0xC8, built from the materials "zap1/zap2/zap3") and two "MenuKnob" pictures (0x5C, the second with mirrored texture coordinates). Verified: constructor, destructor, `Unk11/12/13/16/17/18/19`, `Render`, `GetDimensions`, `SetEnabled`, `SetTextColour`. `Unk12` (3 instructions of register choice), `SetText` (`fn_7F21515C`: right instructions, register numbers differ) and the shake callback `fn_7F2156A0` (original keeps `-1.0f` in a second float register across the second random call) do not.
   - Slider entry (`fn_7F213E64` constructor, `fn_7F213EE8` destructor, vtable `lbl_800A48F8`; `AGUIMenuSlider` in `AGUISpinEntry.h` and `TUnk7F20F76C` in `AGUIMenu.h` are the same 0x138-byte object): label and value texts (`AGUIMenuButton` at 0x70/0x74), a knob (0x7C, colour index at 0x94), track length 0x94, value 0xA4 (0 to 1), value text buffer 0xB8. Constructor, destructor, `Unk11/12/14`, `GetDimensions`, the step function (`fn_7F214DA4`, a `switch` on the direction), `PlaceKnob/EC4/F24` verify. Not written: its init from a record (`fn_7F214204`, 0x960 bytes), `fn_7F2121AC`, `fn_7F2109F4`.
   - On/off entry (`AGUIMenuToggle`): `Unk11`, `Unk12`, `SetEnabled` and `SetValue` (value 0/1) verify. `AGUIFader::StopPulse/E14C` (reset the animation and set a scale matrix) verify. Not written (checked, too large or odd): `fn_7F20366C` and its iterator helpers (`fn_7F203A4C`-`fn_7F203AF8` are inlined vector and iterator members of a template whose names are unknown), `fn_7F20A09C` (a colour step with a hidden struct-return register), the menu entries' record constructors, `fn_7F211828` (copies a 0x28-byte style by value into a dead stack slot).
@@ -12607,7 +12607,7 @@ The unit is the AI's helper code plus `AAIWaypoint`: `GetAngleDegrees` (yaw in d
 
 ## game/APlayerEntity.cpp: slot 33, slot 149, slot 83, the carried box, the target finder (round 3)
 
-- `fn_7F0A13D8` (slot 33, `HandleMessage`: what another entity did to the player) **verifies**, but for one `$$` (the `""` that `TString8("")` makes lives at 0x800586FC in the original and in the unit's own rodata here; it matches once the unit owns its rodata). A `switch` on the event: cases 4 and 0x6F return, 5 and 0x65 call `Shrink(1/0)` and return, the rest `break` to a common tail (event tests `fn_7F0777D0`/`7700`/`7714`, the `m_pUnk4E0` walker, then `ANTCharEntity::HandleMessage`). Case order in the source is the original's block order: 0x68, 5, 0x65, 0x84, 0x79, 0x77, 0x7A, 0x78, 0x7C-0x7E, 0x82, 0x80, 0x7F, 0x81, 0x5D. The sender is an `APickup2` (slot 73 is the amount); its pointer is made **inside each case** (`static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject))` from the `TObject &`), because one pointer made before the switch is hoisted and changes every register; a local made in the case keeps the original's `subi r11,r24,0x18` per case. In case 0x82 the strings, the vector and the colour sit in an inner `{ }` so that their destructors run before the `if (pEffect)` test (the original destroys them first). `AExplosionManager::StartExplosion` returns the effect it made in the original (`void` in the header and a stub body in ADPL1RatCatchingState.cpp), so the unit calls it through a free function under the same mangled label (`Unk7F1FF90CEffect`). `m_aUnk45C` became `TUnk7F0124B0 m_oUnk45C` (no constructor, same size); `TUnk7F0124B0::Unk7F0124B0(int, int, const PPropertyValue &)` and `AGlowManagerView::StartRing(void *, int, int)` are new.
+- `fn_7F0A13D8` (slot 33, `HandleMessage`: what another entity did to the player) **verifies**, but for one `$$` (the `""` that `TString8("")` makes lives at 0x800586FC in the original and in the unit's own rodata here; it matches once the unit owns its rodata). A `switch` on the event: cases 4 and 0x6F return, 5 and 0x65 call `Shrink(1/0)` and return, the rest `break` to a common tail (event tests `fn_7F0777D0`/`7700`/`7714`, the `m_pUnk4E0` walker, then `ANTCharEntity::HandleMessage`). Case order in the source is the original's block order: 0x68, 5, 0x65, 0x84, 0x79, 0x77, 0x7A, 0x78, 0x7C-0x7E, 0x82, 0x80, 0x7F, 0x81, 0x5D. The sender is an `APickup2` (slot 73 is the amount); its pointer is made **inside each case** (`static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject))` from the `TObject &`), because one pointer made before the switch is hoisted and changes every register; a local made in the case keeps the original's `subi r11,r24,0x18` per case. In case 0x82 the strings, the vector and the colour sit in an inner `{ }` so that their destructors run before the `if (pEffect)` test (the original destroys them first). `AExplosionManager::StartExplosion` returns the effect it made in the original (`void` in the header and a stub body in ADPL1RatCatchingState.cpp), so the unit calls it through a free function under the same mangled label (`Unk7F1FF90CEffect`). `m_aUnk45C` became `ATaggedText m_oUnk45C` (no constructor, same size); `ATaggedText::Unk7F0124B0(int, int, const PPropertyValue &)` and `AGlowManagerView::StartRing(void *, int, int)` are new.
 - `fn_7F09F0B0` (`UpdateCarryBox`, the box the player's collision object takes while carrying a bomb: the player's box and the bomb's box merged, stored as half sizes at 0x360, centre at 0x370 and the carry offset at 0x350) is written and differs only in scheduling at the start and at the end (404 vs 403 instructions). What fixed the middle: the six min/max pairs go in the order y, z, x (`vMax = (maxX, minY, maxZ)`, `vMin = (minX, maxY, minZ)`: the original keeps y flipped), `TMath::Min/Max` give the `cror un,eq,lt/gt ; bso` pairs, and the bomb's slot-29 position and slot-28 box are declared with their initialisers (`TVector4 vOffset = ...` writes straight into the slot; an assignment goes through a temporary). `TVector4::operator/(TFLOAT)` (a `Divide` into a local) is new; `m_vUnk350` is a named `TVector4` in `APlayerEntity.h`.
 - `fn_7F09C968` (slot 149, called every frame with 1 while the action button is held) is written and has the original's 415 instructions; 47 differ, all register numbering. The original saves `a_iPressed` in `r30` and keeps its compare in `cr0` across the slot-42 call (`cmpwi r30,0 ; mfcr r28 ... mtcrf`); here `a_iPressed` is `r28`, and nothing tried changes that. What mattered: `TMath::Max(m_vUnk330.x, m_vUnk330.z)` for the carried object's reach, `vForward`/`vBomb` declared with initialisers (direct writes of the vector results), the collision-world pointer in a local before the call, the vector for slot 29 as an **argument temporary** (not a named local), and the final `m_iUnk50C = 1` as the common tail of every failing test (`return` blocks that jump there give the original's block order). `if (!(dot >= 0))` gives the original's `cror un,eq,gt ; bso`.
 - `fn_7F0A4EBC` (slot 83) is written; it verifies (60 of 60) with slot 150 declared `(TINT, TINT)` and called `(1, 1)`. The header still has the old declaration (queued), so the source calls it with no arguments and shows 2 differing words.
@@ -12620,7 +12620,7 @@ The unit is the AI's helper code plus `AAIWaypoint`: `GetAngleDegrees` (yaw in d
 
 ## game/APlayerEntity.cpp: round 5 (eleven more; 117 of 168 verify)
 - `fn_7F0A00C4` builds the single-element HUD element (`ACharacterHudElement`, ACamera.cpp). Its two 8-byte arguments are `AHudPair`s passed by value (a position and a size: the callee copies each into a fresh stack copy before passing it on). The pair needs a user copy constructor that copies the whole object (`*this = a_rcOther`): as a plain struct GCC loads both words into registers at the entry; with a float-by-float copy constructor the copy is `lfs`/`stfs` instead of the original's `lwz`/`stw`. The three floats come before the three ints in the parameter lists of `ACharacterHudElement`'s and `ACharacterHud`'s constructors and of `fn_7F0A00C4` (the registers are the same either way; only the order the arguments are set up in before the call shows it, and several orders match). With that, `ACharacterHudElement`'s constructor verifies too (the element in a local, `m_iUnk2C` before `m_iUnk30`, `pRoot->AddChildTail(m_pElement)` and `SetTranslation`).
-- Also verify: `fn_7F0A61F8` (slot 98), `fn_7F0A6F44` (the `iReady` test of fn_7F0A0CE8's shape, then `iReady == 0 && a_iUnk != 0` returns), `fn_7F0A34A8` (a `const TVector4 &rPosition = m_vTranslation;` before slot 28 keeps the address in a register; the box test is the collision object's list or `TMath::AABBVsAABB`), `fn_7F0A2B08` (slot 146), `fn_7F0A2C20` (slot 46), `fn_7F0A2F74` (slot 166: the ground probe result is a `TUnkGroundHit`; `IsExactly` loads the class address before the call; the seesaw is the hit owner minus 0x18 with no null check), `fn_7F0A3BDC` (slot 155), `fn_7F0A01F4` (the 0.01 s timer that moves the pending amount at 0x2F4 into 0x2E4; `APlayerData`'s 0x20 is read as an int here), `fn_7F0A2758` (the respawn; void, like `fn_7F0A2940`; the last two stores are written in the reverse order).
+- Also verify: `fn_7F0A61F8` (slot 98), `fn_7F0A6F44` (the `iReady` test of fn_7F0A0CE8's shape, then `iReady == 0 && a_iUnk != 0` returns), `fn_7F0A34A8` (a `const TVector4 &rPosition = m_vTranslation;` before slot 28 keeps the address in a register; the box test is the collision object's list or `TMath::AABBVsAABB`), `fn_7F0A2B08` (slot 146), `fn_7F0A2C20` (slot 46), `fn_7F0A2F74` (slot 166: the ground probe result is a `AGroundHit`; `IsExactly` loads the class address before the call; the seesaw is the hit owner minus 0x18 with no null check), `fn_7F0A3BDC` (slot 155), `fn_7F0A01F4` (the 0.01 s timer that moves the pending amount at 0x2F4 into 0x2E4; `APlayerData`'s 0x20 is read as an int here), `fn_7F0A2758` (the respawn; void, like `fn_7F0A2940`; the last two stores are written in the reverse order).
 - `fn_7F0A2940` (the tokens dropped when knocked out) is written but 37 instructions off: the sum `m_vTranslation + TVector4::VEC_NEGY` is scheduled with all loads first in the original (and the call's vtable load before it), and the token-count pointer sits in `r3`.
 - The 24 static strings are now global `s_strAPlayerEntity*` (`lbl_80127410`..`lbl_80127524`, the static initialiser's order).
 - Still unwritten at the end of the unit: `fn_7F0A71B8` (a `T2DynamicVector<T *>::Clear`), the `T2Vector`/`T2DynamicVector<AAINode *>` helpers, and the three vector destructors `fn_7F0A7E68`/`7ED8`/`7F48` (`7F48` is `T2DynamicVector<AAINode *>`'s, the other two call `fn_7F0A71B8`); they depend on the source of fn_7F0A0CE8 and the AI functions.
@@ -12658,7 +12658,7 @@ The unit is the AI's helper code plus `AAIWaypoint`: `GetAngleDegrees` (yaw in d
 - `AParticleTrail`: constructor, `fn_7F1E382C` (starts the effect named `m_strName`, gives the emitter's velocity the direction, and finds the effect's `AParticleScale` affector to take its target size and rate), `fn_7F1E3988` (stop) verify; `fn_7F1E3E40/3E54` verify as `Begin__t8T2Vector2ZP17AParticleAffectori10` / `End__...` (explicit specialisations defined after the class, as in APropPlayerTeleport; the symbols aren't renamed yet, so `fn_7F1E382C` reads UNVERIFIED with 0 differing instructions). `fn_7F1E3D3C` (emit one particle, age it, move its scale) differs in the order of two loads (`lfs f13,0x58(r30)` before the -1.0f constant): tried locals, `-1.0f != x`, `!(x == -1.0f)`, a `fNever` local. `fn_7F1E39DC` (the sub-stepped trail) is 216 vs 216 instructions with only the stack offsets of three `TVector4` locals differing: the original has the final velocity copy at 0x38, `vDelta` at 0x48 and the divide result at 0x58, mine has them in the opposite order; `TVector4::operator/` was added for it (not used in the end).
 - `AFleabotShockwave` (0x60 bytes, four `TRef<AModelInstance>` at 0, a timer, growth speed and radius, a `ALinearPair` at 0x1C, a mode at 0x30, the position at 0x40, the owner at 0x50): constructor, destructor (`_._17AFleabotShockwave`, no `__asm__` on it: ProDG failed AFleabotBoss's array destruction with one), `fn_7F1E4D84` (gives the models back; the loop must be `for (TINT i = 0; i <= 3; i++)`, a pointer loop adds an entry test) and `fn_7F1E4E2C` verify. The two functions `fn_7F1E3FBC` (starts the ring: names the four models lazily, probes the floor with `CollideRayUp`, tilts the matrix, rotates the up and forward rows) and `fn_7F1E47F4` (the update and the player search, same loop as AWalkerShockwave's slot 11) are written but differ: 47F4 only in register numbers (the original keeps one more value in a saved register and strength-reduces the player index to a byte offset), 3FBC in where its vector locals sit (the original has the hit vector on the same slot as the `TString8`).
 - `!(a <= b)`, `!(a >= b)` and `if (a > b)` pick the original's `cror un,eq,..; bso` or `ble/bge`: in 47F4 `!(m_fUnk10 <= 2.0f)` and `!(m_fUnk10 >= 0.5f)` are what the original has (see AParticleScale).
-- `game/APlacedParticle.cpp` (0x7F1E1E94-0x7F1E37D8): its `.rodata` has four "bad_alloc" strings (0x8009B958, 0x8009B9C8, 0x8009BAA8, and the range before the first), so it is four source files (the shrink ray at 0x28BC-0x3154 with its vtable at 0x8009B9B0, a vtable at 0x8009BA98 whose class has `fn_7F1E3154` as its destructor and the unreferenced "fx_vladfattack*" strings, the Doomsday trooper's helper `ADashEffect` from 0x34B0); the unit is not split yet. Written and verified: `APlacedParticle` (constructor, the by-hand destructor `fn_7F1E1EE8(flags)`, its four setters, start, stop and update; `Unk7F1E1EE8` is declared as an ordinary member because AAbilityPod calls it with 2 and 3), `AWanderingValue` (new header: constructor, init; `fn_7F1E2168` and `fn_7F1E2180` differ, the first in the order of its three stores, the second in layout) and `TUnk7F1E2298` (constructor, `fn_7F1E22C8` init, `fn_7F1E2310` reset). GCC writes consecutive stores of the same kind in the reverse of the source order here: `a = TNULL; b = TNULL;` stores b first (fn_7F1E201C, fn_7F1F8380).
+- `game/APlacedParticle.cpp` (0x7F1E1E94-0x7F1E37D8): its `.rodata` has four "bad_alloc" strings (0x8009B958, 0x8009B9C8, 0x8009BAA8, and the range before the first), so it is four source files (the shrink ray at 0x28BC-0x3154 with its vtable at 0x8009B9B0, a vtable at 0x8009BA98 whose class has `fn_7F1E3154` as its destructor and the unreferenced "fx_vladfattack*" strings, the Doomsday trooper's helper `ADashEffect` from 0x34B0); the unit is not split yet. Written and verified: `APlacedParticle` (constructor, the by-hand destructor `fn_7F1E1EE8(flags)`, its four setters, start, stop and update; `Unk7F1E1EE8` is declared as an ordinary member because AAbilityPod calls it with 2 and 3), `AWanderingValue` (new header: constructor, init; `fn_7F1E2168` and `fn_7F1E2180` differ, the first in the order of its three stores, the second in layout) and `AWanderingOffset` (constructor, `fn_7F1E22C8` init, `fn_7F1E2310` reset). GCC writes consecutive stores of the same kind in the reverse of the source order here: `a = TNULL; b = TNULL;` stores b first (fn_7F1E201C, fn_7F1F8380).
 - `game/AShieldFlame.cpp` (0x7F1F8024-0x7F1F9CB0): `AShieldFlame` (the walker shield's flame model: constructor `fn_7F1F8024` now returns `this`, destructor-by-hand `fn_7F1F8128`, setters, the flame animation `fn_7F1F82B0`) and the new `AEntityFollowParticle` (an entity-following particle: 6 functions) verify. The class keeps its model in a raw pointer (AWalkerShield destroys the objects by hand and can't take a `TRef` member), so the code reaches the reference-counting through a `TRef` view of the pointer. The three colour words written by the constructor (`lbl_800B82A8`) are stored in index order 0, 1, 2. The rest (the 8-follower pool at 0x85B4, the effect slots `APowerupEffect`, the orbit effects with the "fx_damageboostorbits" strings, `anim_up`) is not written.
 ## Small-unit sweep, round 3
 
@@ -12708,7 +12708,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
 
 - **`game/APlacedParticle.cpp` is now six units** (the earlier note said four: its `.rodata` has "bad_alloc" at 0x8009B910, B930, B958, B9C8 and BAA8, and the first file has none). 0x7F1E1E94-0x7F1E20F8 `APlacedParticle` (rodata 0x8009B904-B910: its 1.0f, then a TSTRIPPED function leaves -1.0f and 0.0f; **linked**), 0x7F1E20F8-0x7F1E2298 `AWanderingValue.cpp`, 0x7F1E2298-0x7F1E28BC `Unk7F1E2298.cpp` (with `fn_7F1E2370`), 0x7F1E28BC-0x7F1E3154 the shrink ray (`AShrinkRayEffect.cpp`), 0x7F1E3154-0x7F1E34B0 the Vlad attack effect (`AVladAttackEffect.cpp`, **linked**) and 0x7F1E34B0-0x7F1E37D8 the Doomsday trooper's helper (not written; it owns the `.ctors` entry and the two statics at `lbl_801974E4`). The bad_alloc of a file is at the end of the previous file's data, so each range starts at its own "bad_alloc" and symbols.txt labels had to be split at B910, B930, B958, B9C8 and BAA8.
 - `AWanderingValue::Reset` verifies with the stores in the order 0x18, 0x10, 0x14 (GCC reverses them again). `Update` is 70 vs 70 instructions with `!(-a < v)`-style tests (`if (m_fUnk10 > -m_fUnk00)`) but the original's first test is `fcmpu -lim, v; blt` to the *second* test with the `iSign = 1` block falling through; every form tried (nested, early, ternary, `!(a >= b)`) puts that block elsewhere.
-- **`fn_7F1E2370` (`TUnk7F1E2298::Update`) is 340 vs 339 instructions**: the per-axis push is a static inline taking the random generator, written as `!(-lim < pos)` -> `GetFloat()`, `!(lim > pos)` -> `GetFloatMinMax(-1.0f, 0.0f)`, else `GetFloatMinMax(-1.0f, 1.0f)` (that is the `fadds f0,f0,f0; fadds f0,f0,f30` doubling and the -1.0f loaded in each branch; `GetFloat() + fMinusOne` or a literal `- 1.0f` hoists the constant or gives `fmsubs`). The loop is `if (!(m_fUnk10 >= m_fUnk40)) { do { ... } while (m_fUnk10 < m_fUnk40); }`. The only difference left is one extra `lfs f13,0x10(r29)` at the top of the loop body (the original reuses the test's register).
+- **`fn_7F1E2370` (`AWanderingOffset::Update`) is 340 vs 339 instructions**: the per-axis push is a static inline taking the random generator, written as `!(-lim < pos)` -> `GetFloat()`, `!(lim > pos)` -> `GetFloatMinMax(-1.0f, 0.0f)`, else `GetFloatMinMax(-1.0f, 1.0f)` (that is the `fadds f0,f0,f0; fadds f0,f0,f30` doubling and the -1.0f loaded in each branch; `GetFloat() + fMinusOne` or a literal `- 1.0f` hoists the constant or gives `fmsubs`). The loop is `if (!(m_fUnk10 >= m_fUnk40)) { do { ... } while (m_fUnk10 < m_fUnk40); }`. The only difference left is one extra `lfs f13,0x10(r29)` at the top of the loop body (the original reuses the test's register).
 - **`AVladAttackEffect` (Vlad attack effect)**: destructor `_._17AVladAttackEffect` verifies and the unit is linked. Its vtable pointer is after the data, at 0x48. The rodata needs `#include "toshi/TRenderName.h"` (bad_alloc, `""`, the `[ERROR]` string), the four "fx_vladfattack*" model names and four TSTRIPPED float functions: floats {0.0, 1.0}, {0.0}, {0.0, 0.5, 1.0} and {0.0, a random float: the int-to-float double and 2^-31}.
 - **`AShieldFlame.cpp` is now four units**: `AShieldFlame` (flame model, **linked**), `AEntityFollowParticle` (follower particle, **linked**), `AFollowerEffectManager.cpp` (`AFollowerEffectManager`, the manager of eight followers, singleton at `lbl_80195D88`, vtable at 0x48, destructor `fn_7F1F8834`; 6 of 7 verify, linked NonMatching) and 0x7F1F8870-0x7F1F9CB0 (effect slots and orbit effects, not written; it owns `.ctors`/`.dtors`).
 - `AFollowerEffectManager`: `FindFreeFollower` (first free follower) needs two pointers: `AEntityFollowParticle *pFollower = &m_aoFollowers[0];` returned, and `&m_aoFollowers[i]` used for `IsActive()`. The "count the active followers" loop inside `AddFollower` needs the same `AEntityFollowParticle *pCheck = &m_aoFollowers[i]; if (pCheck->IsActive())`. `RemoveFollower` (release by entity) is 42 vs 43: the original reads the entity with `lwzx` (base plus offset) *and* keeps one pointer for the call; none of 12 forms reproduces that split. The constructor needs `m_pEmitter(TNULL)` in the initialiser list (stored before the follower constructors) and the singleton in an empty first base (`AFollowerEffectManagerSingleton`, as `AParticleManagerSingleton`).
@@ -12717,7 +12717,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
 - `game/Unk7F016E88.cpp` (0x7F016E88-0x7F018898, first source; still NonMatching: 22 of 25 functions verify). The unit is two boss walk-bars that both derive from `APictureHudElement` (the 0x7C-byte score-label element of the next unit; the header now has that real base, moved to `include/game/APictureHudElement.h`, and `AHudRecord` to `include/game/AHudRecord.h`). `ABossBarHudElement` (0xB8 bytes) has a background ("WalkerBackground") and a bar ("WalkerBar"), both `AGUIPicture` pictures made with `new`; the bar's width and texture coordinates scale with `owner->m_iUnk180 / m_iUnk17C`. 0xA8 is a plain 16-byte rectangle copied word by word (its own struct `ABossBarRect`; `TGUIRectangle`'s `operator=` copies x, y, w, h in order and doesn't match). `AWalkBarHudElement` (0xC4 bytes) has four pictures (two backgrounds, two bars) and calls slot 179 of the boss through `(AEnemyBoss *)((TUINT8 *)m_pUnk88 - 0x10)`; `static_cast` adds a null test the original doesn't have. Three static colour indices (`lbl_80196B58/5C/60`, `TColor`) are set by the unit's static initialiser. Differences left: the constructor of `ABossBarHudElement` (its zero stores of the rectangle come after the three floats in the original and first here; 400 random orders of the other stores didn't fix it), and both `OnAttach` functions (`fn_7F016F84`, `fn_7F01795C`): same code, but the original's registers are one lower throughout (it ends with `stmw r23` and never uses r31, a pseudo that was allocated and then removed). Idioms that fixed other functions: the three `SetBarFraction`-style functions store x first from a pointer to the transform with `fY` loaded in a local first (the scheduler puts the later store first); the constructor's last stores come out rotated (the last two source stores are emitted first), so the source order is `B0 B4 B8 BC 94 C0 98`.
 - `game/TGUIElement.cpp` (0x7F27ADA4-0x7F27C82C, first source; 22 of 23 functions verify, the unit isn't linked): `TGUIElement` as in OpenBarnyard's `TGUIElement.cpp`, with the Nicktoons notes (the label is the address of the label pointer, the texture section and the font share 0x1C). `InitialiseStatic` and `DeinitialiseStatic` are empty: the strings are `TPString8Static` objects set by the unit's static initialiser (the four enumeration-name arrays are `TPString8StaticArray<N>`, a made-up wrapper whose constructor sets each string with `SetString` after the elements are constructed). `.rodata` is 0x800AC390-0x800AC7A8 (one "bad_alloc", inside `lbl_800AC384`, so link with `split_labels` 0x800AC390), `.data` 0x800B8550-0x800B8584, `.bss` 0x8012E564-0x8012E684, and the data symbols are renamed already. `TGUIColour` got OpenBarnyard's copy constructor and `operator=` (red, green, blue, then alpha: the original copies the colour bytes in that order), `operator*=`, `GetARGB` and `GetPacked`. `fn_7F27C218` (`PaintTextureSection`) still differs only in register allocation: the original moves the rectangle pointer to r12 and keeps `iHeight` in r6.
 ## game/AUpgradeLists.cpp and game/AUpgradeListsPanel.cpp (0x7F1D3A94-0x7F1D517C, the weapon upgrade screen's character selection)
-- The old unit was two source files: the four upgrade lists (0x7F1D3A94-0x7F1D41B4, `AJimmyUpgradeList`/`3AD0`/`3B0C`/`3B48`, one per character: Jimmy, Timmy, Danny, Bob/DoodleBob, derived from `AWeaponUpgradeList`) and the selection screen `AUpgradeListsPanel` with its jittering hint text `TUnk7F1D4F50` (0x7F1D41B4-0x7F1D517C, the only one with a static initialiser). Its `.rodata` starts at 0x80099C88 (its own `"bad_alloc"` is first; dtk's label at 0x80099C80 swallowed it), the second file's at 0x80099EB8, and the third file (`AUpgradeQuestionPanel`, the info box of `AWeaponUpgradeInfoState.cpp`) starts at 0x8009A0A8 (its own `"bad_alloc"`), not at 0x8009A188: the info box's floats at 0x8009A0F4 and vtable at 0x8009A108 are its own, not "emitted by the previous unit".
+- The old unit was two source files: the four upgrade lists (0x7F1D3A94-0x7F1D41B4, `AJimmyUpgradeList`/`3AD0`/`3B0C`/`3B48`, one per character: Jimmy, Timmy, Danny, Bob/DoodleBob, derived from `AWeaponUpgradeList`) and the selection screen `AUpgradeListsPanel` with its jittering hint text `AShakingTextBox` (0x7F1D41B4-0x7F1D517C, the only one with a static initialiser). Its `.rodata` starts at 0x80099C88 (its own `"bad_alloc"` is first; dtk's label at 0x80099C80 swallowed it), the second file's at 0x80099EB8, and the third file (`AUpgradeQuestionPanel`, the info box of `AWeaponUpgradeInfoState.cpp`) starts at 0x8009A0A8 (its own `"bad_alloc"`), not at 0x8009A188: the info box's floats at 0x8009A0F4 and vtable at 0x8009A108 are its own, not "emitted by the previous unit".
 - The lists: the character-name strings come from the in-class `GetPictureName` bodies (so they are parsed at the end of each class); the implicit destructors and those bodies are emitted after all the out-of-line functions, in class definition order (Jimmy, Danny, Timmy, Bob) while the vtables come out in reverse (Bob first). The ctor/title/`Unk5`/`GetPlayerIndex` out-of-line functions are in their original source order. A TSTRIPPED `UnkEmpty` defined in the .cpp leaves the empty string the original has after "Bob". All 20 functions verify except the four `Unk5` (`add r4,r29,r4` has its operands swapped in the original; every source form tried, incl. `i + p`, produces `add r4,r4,r29`).
 - `AUpgradeListsPanel` derives from `AUpgradePanel` (not `AUpgradeMenuPanel`, as the header said). `Tick`, `Unk11` (the "no list is moving" test is a value first: `bIdle` then `continue`), `Unk13`, the hint's `Tick`/`Render`/destructor, the random-offset callback (`GetFloatMinMax(-1.0f, 1.0f)`) and the static initialiser verify; `SetFlag(1, bAnySelected)` gives the shared store. Still differing: the 525-instruction constructor (register allocation: the original keeps 0x10/0x20/0x30 and the list offsets in registers, so the four list constructions were probably an unrolled/inline construct) and `fn_7F1D4E3C` (the neighbour table lookup keeps three induction variables in the original). The table is `.rodata` 0x8009A040 (`s_aNeighbours`).
 
@@ -12736,7 +12736,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
 - **`game/ADashEffect.cpp` (0x7F1E34B0-0x7F1E37D8) is linked, every function verifies.** `ADashEffect` is the Doomsday trooper's dash effect (the trooper embeds it at +0x400): two particle systems "charge1"/"charge2" (`lbl_80196EC8`/`lbl_80196ECC`, `(i == 0) ? A : B` copied into a `TPString8` local), their first particles in `m_apParticles[2]` (0x08), the state at 0x10 (1 while running) and the size at 0x14. `fn_7F1E350C` starts it (particle colour `lbl_801974E8`, scale `m_fSize * s_afScale[i]`), `fn_7F1E363C` stops it, `fn_7F1E36CC(pos, dt)` grows the size by `dt * 0.65f` (`if (!(m_fSize <= 1.0f)) m_fSize = 1.0f;` gives the `cror`/`bso` form), writes the scale and the position (`TVector4` copy) of both particles. The loop reads `s_afScale` through a pointer, so the two floats are one array `{2.5f, 0.9375f}` in `.sdata2` (global with an `__asm__("lbl_801982FC")` label; the symbol is 8 bytes and `lbl_80198300` was removed from symbols.txt: the original's end pointer is `lbl_801982FC+4`). The two statics `lbl_801974E4`/`E8` are `const TUINT32 = MakeColour(0xFF,0xFF,0xFF,0x00 / 0xFF)` (dynamic initialisers; `const` hoists the load of `E8` before the loop). The `.ctors` function is `_GLOBAL_.I.lbl_801982FC` because the first global of the file is the array; the constructor lost its `__asm__` label and the four methods are named by their mangled names now.
 - **`game/APowerupEffect.cpp` (0x7F1F8870-0x7F1F9CB0) is written, linked NonMatching: 6 of 10 functions verify** (slot constructor, destructor, `fn_7F1F8A7C` start, `__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D`). `APowerupEffect` (0x120 bytes) is one of the 16 effect slots of `APowerupEffectManager`: it **derives from `TNodeList<APowerupEffect>::TNode`** (nothing links the slots, but the node constructor is what stores `this` at 4 and 8 and 0 at 0 before the member constructors, which a hand-written initialiser list could not reorder), then the owner entity (0x0C), the type (0x10; 1 to 3 orbit effects with three models circling the owner, 4 to 11 particle effects: health and power pick-up light columns), `TRef<AModelInstance> m_aoModels[3]` (0x14), the system or emitter (0x20, a union), the first particle (0x24), two `AGroundParticle` (0x30, 0xA0), a spiral angle (0x110) and the time (0x114). The start function needs `case 0: break;` in its switch (12 cases give the compare tree the original has; without it GCC emits a linear chain); the update function's dispatch is `case 0: break; case 1 ... 3: ...; case 4 ... 11: ...` (a case range). `Start` returns void (the original leaves `r3` alone).
 - `fn_7F1F9684` (stop) is 93.6%, `fn_7F1F97E4` (orbit effect) 84.7%, `fn_7F1F9978` (pick-up effect) 95.9% and `fn_7F1F8D28` (update) 86.6%. What differs: register numbers in all four (the original numbers the TRef pointer `r31` and the model `r30`; mine the other way round), `fn_7F1F97E4`: the original is a loop **unswitched** on `a_rModel.Length() != 0` with an extra signed `srawi.` kept in `cr7` for the null-assignment's increment test (a `TINT iLen = a_rModel.Length(); for ... if (iLen != 0)` loop gets closest, 95 vs 101 instructions); `fn_7F1F8D28`: the original does not hoist the address of the sin/cos locals and the temporaries out of the spiral loop (mine hoists them into `r17`-`r21`), and its `TVector4` temporaries sit at 0x8/0x18/0x28... because `vPosition`/`vAround` are allocated first (declaring them before the loop reproduces the slots but hoists even more).
-- **Near misses, tried again (not fixed):** `TUnk7F1E2298::Update`: `if (m_fUnk40 > m_fUnk10) do { ... } while (m_fUnk40 > m_fUnk10);` (or with `<`) removes the extra `lfs` but changes the float registers of the push code (30 differ); the old form keeps one extra `lfs`. `AFollowerEffectManager::RemoveFollower`: direct `m_aoFollowers[i].m_pEntity` reads plus a separate `pFollower++` pointer give 46 instructions (the original has 43: the `lwzx` read and one pointer). `AWanderingValue::Update`: `if (!(-lim < v)) iSign = 1; else if (lim > v && GetInt(2) != 0) iSign = 1; else iSign = -1;` lays the blocks out like the original (20 differ instead of 23); the second test is `cror un,eq,lt; bso` in the original, which `lim <= v` gives only with a layout that adds one instruction. `fn_7F1E3D3C`: five more forms of the lifetime test (`!(a == -1.0f)`, `-1.0f != a`, a local, `&&`, empty-then) all load the constant first. Shrink ray `SpreadBeams`: the test is `iPlayers & (1 << k)` and the update `iPlayers &= ~(1 << k)` (two separate `1 << k`, no `iBit` local: 220 vs 220 instructions, 41 differ); `Update`: copying with `m_vUnk40 = GetBeamStart(i)` and passing `GetBeamEnd(i)` as a temporary (the original reuses one stack slot for both) makes GCC split `&m_vUnk40` into a second pointer (74 vs 72), so the two named vectors stay.
+- **Near misses, tried again (not fixed):** `AWanderingOffset::Update`: `if (m_fUnk40 > m_fUnk10) do { ... } while (m_fUnk40 > m_fUnk10);` (or with `<`) removes the extra `lfs` but changes the float registers of the push code (30 differ); the old form keeps one extra `lfs`. `AFollowerEffectManager::RemoveFollower`: direct `m_aoFollowers[i].m_pEntity` reads plus a separate `pFollower++` pointer give 46 instructions (the original has 43: the `lwzx` read and one pointer). `AWanderingValue::Update`: `if (!(-lim < v)) iSign = 1; else if (lim > v && GetInt(2) != 0) iSign = 1; else iSign = -1;` lays the blocks out like the original (20 differ instead of 23); the second test is `cror un,eq,lt; bso` in the original, which `lim <= v` gives only with a layout that adds one instruction. `fn_7F1E3D3C`: five more forms of the lifetime test (`!(a == -1.0f)`, `-1.0f != a`, a local, `&&`, empty-then) all load the constant first. Shrink ray `SpreadBeams`: the test is `iPlayers & (1 << k)` and the update `iPlayers &= ~(1 << k)` (two separate `1 << k`, no `iBit` local: 220 vs 220 instructions, 41 differ); `Update`: copying with `m_vUnk40 = GetBeamStart(i)` and passing `GetBeamEnd(i)` as a temporary (the original reuses one stack slot for both) makes GCC split `&m_vUnk40` into a second pointer (74 vs 72), so the two named vectors stay.
 
 ## Collision units split (swarm co)
 
@@ -12748,7 +12748,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   - `ACollisionHelpers.cpp` 0x7F069444-0x7F069724 (box/sphere tests of `ACollisionObject`, no data but `"bad_alloc"`; rodata 0x8004FE90-0x8004FEA0). `fn_7F069444` differs: the original copies `a_pOut` (`r7`) to `r31` first and reuses `r7` for the fourth word of the half-extent copy; ours puts that word in `r30`.
   - `ATeamFunctor.cpp` (**linked**), `ACollisionFunctor.cpp` (**linked**), `AEntityParams.cpp` (**linked**), see below.
   - `ALevelWorld.cpp` 0x7F06A114-0x7F06D3C0 (the level-loading world; ctors/dtors `0x7F314A44`/`0x7F31532C`): not changed. `fn_7F06CAD4`: the original's loop pointer is `&m_aPhases[0].m_pMaterialB` (`this+0x1E8`), ours `this+0x1E4`.
-- **`ACollisionManager2` constructor now verifies**: the singleton store comes before the vtable store, so it is an empty first base class with an inline constructor (`TUnk801958E8Singleton`), as `ACameraControllerSingleton` does. The base takes the 4 bytes at 0 that `m_iUnk0` used (nobody read it).
+- **`ACollisionManager2` constructor now verifies**: the singleton store comes before the vtable store, so it is an empty first base class with an inline constructor (`ACollisionManager2Singleton`), as `ACameraControllerSingleton` does. The base takes the 4 bytes at 0 that `m_iUnk0` used (nobody read it).
 - **`ACollisionObjectList::Begin()/End()` verify** (4 and 2 insns, no frame) with `return Iterator(m_oRoot.m_pNext);`: a local `Iterator` with a destructor gets a stack frame, the temporary built in the return slot doesn't. `Iterator` got a pointer constructor and an `operator*`.
 - **`ACollisionFunctor.cpp` (ground search callback, vtable `lbl_8004FF50`, linked)**: the class has only inline virtual functions, so the original's unit has `#pragma implementation` and emits the vtable first, then the four functions in declaration order (`Unk5`, `Unk7`, destructor, `Unk4`) and the `0.7f` after the vtable. Done with `include/game/AGroundSearchFunctorBase.h` (`#pragma interface`) and `#pragma implementation "AGroundSearchFunctorBase.h"` plus `inline` definitions after the class, so the functions can keep their `__asm__` labels. The header's `AGroundSearchFunctor` (no destructor slot, the base of the AI network's filter) is untouched; the real vtable symbol is `_vt.24AGroundSearchFunctorBase`.
 - **`ATeamFunctor.cpp` (team filter `ATeamFunctor`, vtable `lbl_8004FEF0`, linked)**: the base class's trivial slots (`fn_7F0698E0`..`fn_7F069900`) are emitted in this unit as inline members of the *filter* (declared with the same asm labels); defining them as `ACollisionFunctor::Unk1` makes the base's own 0x48-byte vtable appear, which the game doesn't have. The leftovers of a removed inline member (`""`, the `[ERROR]` text, `-1.0f`) are three non-inline `TSTRIPPED` static members defined at the end of the file: constants of an *inline* member land after the vtable, those of an ordinary function in function order, before it. `Unk5` needs `ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rObject);` as a named reference (the original adjusts the pointer first, then loads the vtable pointer at 0x14 of it; the unnamed cast folds to `-4(r31)`), and a single `if (a && (p = ..., IsA) && team == m_pTeam) return TTRUE; return TFALSE;`.
@@ -12769,7 +12769,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
 
 - **`AAnimationRequest.cpp` (0x7F022DFC-0x7F022F6C, linked, 3 of 3 verify)**: `AAnimationRequest` (`include/game/AAnimationRequest.h`), the 0x14-byte request an animated object is given to play an animation: kind (3 = empty, set by the constructor), an animation word, a pooled name (8), a count (0xC) and a blend time (0x10). The other two functions are not constructors: `fn_7F022E28` (kind a parameter) and `fn_7F022EC8` (kind 2, count a parameter) assign the name through `TPString8::operator=` without constructing it first. The constructor needs an initialiser list (`m_iKind(3), m_iUnk4(0), m_iUnkC(0), m_fTime(0.0f)`) to get the original's store order (`0xC, 0, 0x10, 4, 8`). Its `.rodata` is `"bad_alloc"` and the `0.0f`.
 - **`ANamedAnimation.cpp` (0x7F022F6C-0x7F0238EC, was `Unk7F022F6C.cpp`, linked, all 17 functions verify)**: `ANamedAnimation` is OpenBarnyard's `ANamedAnimation` (the retail game has no transition set): `"ExportedName"` at 0, `"Name"` at 4 (the old header had them the other way round; `ANamedAnimationSet` keys its map by the name at 4), the sequence number (a `TINT16`), the overlay flag from the sequence (0xC), `"Static"` (0x10), `"Loop"` (0x14), blend-out, blend-in, weight and speed (0x18-0x24), the duration (0x28), the allocator (0x2C), the breakpoints sorted by time (0x30) and a flag (0x44). `fn_7F02338C` is `Create` (reads the properties, reserves exactly the number of `"Breakpoint"` blocks, attaches each), `fn_7F02322C` fills it from a name with a `ANamedAnimationSettings` (blend-in 0.3, blend-out 0.3, weight 1, speed 1, loop 0; the game keeps a default one in `lbl_800E8B40`, made by this unit's static initialiser), `fn_7F02312C` resets it to the name `"null"`, `fn_7F0235F4` is `AttachBreakpoint` (sorted insert through `T2SortedVector::FindInsertionPoint`, growing by 2 first when full).
-  - The breakpoint list is `T2SortedVector<AAnimationBreakpoint *, T2DataVector<AAnimationBreakpoint *>, TUnk7F022F6CSort>`. `T2DataVector` (`include/toshi/T2DataVector.h`) is the dynamic vector without the virtual destructor (the object has no vtable pointer after the data: the word at 0x44 is a flag, set to 0 by the constructor). Its member functions are defined outside the class, so they are the out-of-line template instances at the end of the unit (`Clear`, `Reserve`, `Grow`, `Capacity`, `Iterator`, `InsertBefore`); `Size` is the instance in `AApplication`'s range (`fn_7F006204`, offered by `OfferTemplateInstances`). `T2SortedVector` got a default and a three-argument constructor (additive).
+  - The breakpoint list is `T2SortedVector<AAnimationBreakpoint *, T2DataVector<AAnimationBreakpoint *>, ABreakpointTimeSort>`. `T2DataVector` (`include/toshi/T2DataVector.h`) is the dynamic vector without the virtual destructor (the object has no vtable pointer after the data: the word at 0x44 is a flag, set to 0 by the constructor). Its member functions are defined outside the class, so they are the out-of-line template instances at the end of the unit (`Clear`, `Reserve`, `Grow`, `Capacity`, `Iterator`, `InsertBefore`); `Size` is the instance in `AApplication`'s range (`fn_7F006204`, offered by `OfferTemplateInstances`). `T2SortedVector` got a default and a three-argument constructor (additive).
   - **`GetSequenceID` through an inline wrapper returning `TINT16`** gives `extsh r3,r3; mr r11,r3; sth r3,8(r31); cmpwi r11,-1` (the original's shape in both `fn_7F02322C` and `fn_7F02338C`); a `TINT16` local or `(TINT16)` cast gives `extsh r3,r3; sth; cmpwi r3,-1` without the copy. `static inline TINT16 GetSequenceId(TSkeleton *, const TCHAR *)` and `m_iUnk8 = GetSequenceId(...); if (m_iUnk8 == -1)` match.
   - In `Create` the three default stores (`m_fUnk1C = 0.3f; m_fUnk18 = 0.3f; m_fUnk20 = 1.0f;` after the overlay and duration stores) fix which of `f12`/`f13` holds the 0.3 (the original loads 0.3 first).
   - The destructor deletes the breakpoints by index (`Size()` once, `At(i)` with the offset added to the base), then `Clear()`; the vector's own destructor does a second `Clear` and the `Reallocate(0, 4)`.
@@ -13047,7 +13047,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   as OpenToshi's `T2SortedVector::Push`/`FindInsertionPoint` on the plain
   `T2DynamicVector` (static inline helpers; the loop index is `TUINT`, the
   compare is `cmplw`). The comparison at 0x7F076214 is
-  `TUnk7F076214SortResults::operator()` (its `this` is a 1-byte temporary);
+  `ASortedRefSort::operator()` (its `this` is a 1-byte temporary);
   the old `T2DynamicVector::Unk7F076214` member is gone. `.rodata` is the
   "bad_alloc" at 0x80053D50.
 - `game/AFriendEntity.cpp` (0x7F07642C-0x7F0768D4, Matching): `Unk147` is an
@@ -13288,7 +13288,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   (the original keeps `&oEvents` and the events' address in registers
   across the calls; tried pointer loops, a static inline helper, a base
   class for the count, both count initializer forms).
-- TUnk7F021524 (include/game/TUnk7F021524.h) is this class seen through its
+- AAnimatableObjectView (include/game/AAnimatableObjectView.h) is this class seen through its
   private model ref; its SetVisible was removed and callers use
   AAnimatableObject's.
 
@@ -13423,7 +13423,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   making a `GCCheckCardState` (GCSaveLoadState's class, 0x7C) that OnUpdate runs
   until it returns TNULL. m_iResult (0x74, slot 0x120) is what the save menus
   switch on. `lbl_80195F24` is this unit's `"NToons05"` file-name pointer.
-- Replaces the copies of the class in AApplication.cpp (AUnk80042AF0 now
+- Replaces the copies of the class in AApplication.cpp (AStartupSaveLoad now
   derives from SaveLoadSKU and overrides OnRemoval) and AGoddardSaveState.h
   (TUnk7F240BBCGoddard): their users override OnRemoval, read m_iResult and
   call the operations one number lower (Unk34 -> Unk33 ...), since the old
@@ -13682,7 +13682,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   (0x8005C758-0x8005C7E7) and one a -1.0f (0x8005C7F8); the `.cpp` has
   `TSTRIPPED` stand-ins for them.
 - The `AEntityHash` callback of slot 173 is a file-local class
-  (`TUnk7F0C09E0`, vtable 0x8005C800) with a two-argument inline
+  (`AEnemySweepCallback`, vtable 0x8005C800) with a two-argument inline
   constructor: constructed in one statement, its stack slot comes before
   `FindComponent`'s iterator, as in the original.
 - Signature fixes in other units: slots 100/101 take `const TVector4 &`,
@@ -14467,7 +14467,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   initialisers. The vtable is 0x60 bytes and is the last thing of its
   source file: `"bad_alloc"` follows at 0x800493C8 (a new file's .rodata).
 - `fn_7F038FAC` is the destructor of an otherwise unused picture class
-  (`TUnk7F038FAC : T2GUIRectangle`, vtable `_vt.12TUnk7F038FAC` at
+  (`ASelfRemovingRectangle : T2GUIRectangle`, vtable `_vt.22ASelfRemovingRectangle` at
   0x800496A0, local to `Unk7F037D6C.cpp`): `RemoveFromParent()` and the base
   destructor. Verifies. Its vtable is again the last thing of a source file.
 - `AGUIBackdrop::LoadLibrary(name)` (`fn_7F038550`, not renamed) loads the
@@ -15219,7 +15219,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - **AAIPathFinder: constructor, IsBlocked and the three PathFindNetwork
   overloads verified.**
   - The constructor sets `m_pProbe` and `m_iUnk1C` in its initialiser
-    list. The caches (`TUnk7F1BF6C0`) got an inline constructor that zeroes
+    list. The caches (`AAIPathNodeCache`) got an inline constructor that zeroes
     `m_iFilledSize`. `lbl_80197624` is declared with its `__asm__` label,
     which gives the original's `li r4, lbl@sda21`.
   - IsBlocked is a switch: cases 0-4 return TRUE, Clear returns FALSE, the
@@ -15308,14 +15308,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - AJimmy.cpp's functions were in a different order from the original's (fncmp checks each function alone, so this didn't show); they are now in address order, which also puts the float constants in the original's order. Its `.rodata` (0x800575C8-0x80058108) starts with TTextureFactory.h's strings (`""`, `[ERROR]`, the two HAL names), so that header is now included first. A stripped stand-in at the end (`AJimmyUnkStripped`, `-1.0f` and `0.0f`) gives the two unreferenced constants after slot 188's `-1.0f`. `.bss` is 0x8012713C-0x801273B0 (the function-local `s_oColour` first), and the guard of that static is `.sbss` 0x80197394.
 - The static initialisers are renamed `_GLOBAL_.I/.D.GetClass__C6AJimmy` (AJimmy's first global symbol is now `GetClass`).
 - `game/APropShieldGenerator.cpp` (NonMatching) lost its `.sbss` range (0x80196EA8-0x80196EC0): with AJimmy owning `.sbss` 0x80197394, that range made dtk's link order cyclic (Unk7F135708 comes after AJimmy in the code but before it in `.sbss`). The original's `.sbss` has the pooled-string statics low (0x80196Bxx-0x80196Fxx) and the function-local statics and guards from 0x80197370 on, each part in link order.
-- Two destructors found by pairing unnamed compiled functions with same-size `fn_` originals of their unit (fncmp 0 differ, distinct code): 0x7F1DFEB0 is `_._14AColourMarkers` (Unk7F1D9410; stores `lbl_8009B488`) and 0x7F06D118 is `_._17TUnk7F06A114Lists` (Unk7F06A114; clears its five dynamic vectors).
+- Two destructors found by pairing unnamed compiled functions with same-size `fn_` originals of their unit (fncmp 0 differ, distinct code): 0x7F1DFEB0 is `_._14AColourMarkers` (Unk7F1D9410; stores `lbl_8009B488`) and 0x7F06D118 is `_._15ALevelPackLists` (Unk7F06A114; clears its five dynamic vectors).
 - Unk7F1D9410: `AGlowManager::StartStunRing(TINT)` (0x7F1D9870) is written: `StartRing(a_iKey, 2, 0)`. It matches; it stays UNVERIFIED only because `fn_7F1D9898` still differs and has no name. `AGlowManagerView.h` now calls it by its symbol name.
 
 ### game/AShadowManager.cpp split into twelve units (2026-12-05)
 
 - The old unit 0x7F1D9410-0x7F1DFF10 held twelve original files: its `.rodata` (0x8009AAF0-0x8009B4A8) has a `"bad_alloc"` at the start of each, and every class's vtable sits at the end of its own block. The classes are named after their constructors, so each class starts a unit: Unk7F1D9410 (0x8009AAF0), a code-less unit Unk8009AB30 (only header strings), Unk7F1D9754 (0x8009ABE8), Unk7F1D9EBC, Unk7F1DA5E4, Unk7F1DAB10, Unk7F1DB0E0, Unk7F1DB2C4, Unk7F1DB3D8, Unk7F1DC898 (ABeamEffect), Unk7F1DDAA8 (AShrinkAimEffect), Unk7F1DE9D0 and Unk7F1DF694 (with the static initialiser and the `.ctors` entry). Each file got the old preamble and its class's functions in address order (tool: `/dev/shm`-only script; the order came from symbols.txt). Labels that crossed the new `.rodata` boundaries were shrunk to the vtable or float they hold (`lbl_8009AB18`, `lbl_8009AC78`, `lbl_8009AD90`, `lbl_8009AE5C`, `lbl_8009AF08`, `lbl_8009AFB8`, `lbl_8009B060`, `lbl_8009B16C`, `lbl_8009B25C`, `lbl_8009B31C`, `lbl_8009B3D4`).
-- New: `game/Unk7F1DB2C4.cpp`, TUnk7F1DB2C4 (a ATwinEffect with a AWanderingValue at 0x24; its constructor was stripped, its vtable is `lbl_8009B060 + 8`). `Update` (0x7F1DB2C4) sets the particle size to the middle of the limits plus the wandering value, clipped; it matches when the wander pointer is a local and its value is read into a local before the sum. The destructor (0x7F1DB330) matches too.
-- `game/ATwinEffect.cpp` and `game/Unk7F1DB2C4.cpp` are linked (Matching). Both include `toshi/TTextureFactory.h` first (their `.rodata` starts `"bad_alloc"`, `""`, `[ERROR]`, the two HAL names). Unk7F1DAB10 ends with a stripped stand-in for the unreferenced `0.0f`, `-1.0f` after Update's constants (then 4 bytes of padding before the 8-aligned vtable). Unk7F1DB2C4 has a stripped constructor stand-in *before* Update: the unreferenced `0.5f, 8.0f, 60.0f` come first and Update's own `0.5f` is the one at 0x8009B060 (with the stand-in after Update, the bytes match but Update would load the wrong copy). `lbl_8009AF08` is `_vt.11ATwinEffect`, `lbl_8009B068` is `_vt.12TUnk7F1DB2C4`. The code-less `Unk8009AB30` also holds stripped functions' floats after its header strings, so it stays as original data.
+- New: `game/Unk7F1DB2C4.cpp`, AWanderingSizeEffect (a ATwinEffect with a AWanderingValue at 0x24; its constructor was stripped, its vtable is `lbl_8009B060 + 8`). `Update` (0x7F1DB2C4) sets the particle size to the middle of the limits plus the wandering value, clipped; it matches when the wander pointer is a local and its value is read into a local before the sum. The destructor (0x7F1DB330) matches too.
+- `game/ATwinEffect.cpp` and `game/Unk7F1DB2C4.cpp` are linked (Matching). Both include `toshi/TTextureFactory.h` first (their `.rodata` starts `"bad_alloc"`, `""`, `[ERROR]`, the two HAL names). Unk7F1DAB10 ends with a stripped stand-in for the unreferenced `0.0f`, `-1.0f` after Update's constants (then 4 bytes of padding before the 8-aligned vtable). Unk7F1DB2C4 has a stripped constructor stand-in *before* Update: the unreferenced `0.5f, 8.0f, 60.0f` come first and Update's own `0.5f` is the one at 0x8009B060 (with the stand-in after Update, the bytes match but Update would load the wrong copy). `lbl_8009AF08` is `_vt.11ATwinEffect`, `lbl_8009B068` is `_vt.20AWanderingSizeEffect`. The code-less `Unk8009AB30` also holds stripped functions' floats after its header strings, so it stays as original data.
 
 ### game/AParticleEmitter.cpp: the emitter type's loader and the state object (2026-12-05)
 
@@ -15337,7 +15337,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `AProjectileDoomsdayLaser`'s constructor verifies once every field is a member initialiser: the original calls `m_oUnkCC`'s constructor (the last member) after all the other stores, which only happens when those stores are initialisers, not body assignments.
 - `AProjectileFreezeRayCharged`: the two snowflake models are `TRef<AModelInstance> m_aSnowflakes[2]` (0x40; the constructor's `li r9,1 / cmpwi / bne` loop builds the array and a counted `li r28,2` loop loads and sets up both). The charge controller is built with `(1.0f, 0.1f, 30.0f)` (the old `0.1f, 8192.0f, 0.0f` was wrong), the parameters are re-read from `AGameplayData::ms_pSingleton->m_pUnk34` at each use, and the scale vector is built inside the call (the model pointer is loaded before the `Max`). The constructor has no differing instructions.
 - The crystals' slot 72 (`LoadModel`) takes the model name (`const TString8 &`): `ACrystal`'s passes `r4` on to `AStaticMeshManager::RegisterMesh(const TString8 *, ...)`, and its callers (`ACrystalPool`'s constructor, the freeze ray) build a `TString8` and pass it. `ACrystalCentre::LoadModelWithTime` takes the name too. The five symbols are renamed (`...RC8TString8`); `ACrystal`'s slot 72 now verifies.
-- Names from vtable slots (`tools/vtcheck.py` on every unit: our slot function has a name, the original slot still a `fn_` label): `SetCapacity`/`Unk11`/`Unk13`/`Unk14` of `AMilkParticles`, `_._8ASkyDome`, `Unk1__12TUnk7F0A7938P14ANTWorldEntity`, `Unk10__19AInteractionMarkersR14ANTWorldEntity`, `_._13AEnemyManager`, AInGameOptionsScreen/AInGamePlayerScreen `Unk01`/`Unk08`, AInGamePauseScreen `Unk01`/`Unk02`/`ProcessCommand`/`Unk08`, `_._17AInGameHintScreen`, `_._20AInGameMessageScreen`, `Update__19APopperShieldEffectf`, `Update__16AWeaponGhostWailf`, `Unk8__13AShrinkMarker`, `Unk8__12AModelMarker`, `PauseMovie__16ABINKMoviePlayeri`, `Render__18AWeaponUpgradeItem`, `Unk5__13ACleftMarkers`. Not renamed: APagedParticles's slots (game/ASplashParticles.h declares the class again with other slot names and `__asm__` labels, so the two declarations disagree), and slots where our vtable holds the parent's function (TGUIScreen 26/27, ANickToonsWorldState 7, AUpgradeListsPanel 13: those overrides are not written).
+- Names from vtable slots (`tools/vtcheck.py` on every unit: our slot function has a name, the original slot still a `fn_` label): `SetCapacity`/`Unk11`/`Unk13`/`Unk14` of `AMilkParticles`, `_._8ASkyDome`, `Unk1__21AAnyTouchableCallbackP14ANTWorldEntity`, `Unk10__19AInteractionMarkersR14ANTWorldEntity`, `_._13AEnemyManager`, AInGameOptionsScreen/AInGamePlayerScreen `Unk01`/`Unk08`, AInGamePauseScreen `Unk01`/`Unk02`/`ProcessCommand`/`Unk08`, `_._17AInGameHintScreen`, `_._20AInGameMessageScreen`, `Update__19APopperShieldEffectf`, `Update__16AWeaponGhostWailf`, `Unk8__13AShrinkMarker`, `Unk8__12AModelMarker`, `PauseMovie__16ABINKMoviePlayeri`, `Render__18AWeaponUpgradeItem`, `Unk5__13ACleftMarkers`. Not renamed: APagedParticles's slots (game/ASplashParticles.h declares the class again with other slot names and `__asm__` labels, so the two declarations disagree), and slots where our vtable holds the parent's function (TGUIScreen 26/27, ANickToonsWorldState 7, AUpgradeListsPanel 13: those overrides are not written).
 
 ## ACamera (unit 0x7F01CAE0-0x7F01FB44)
 
@@ -15540,20 +15540,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `~AKeyframeLibStreamJob`; `0x7F23F844` is `~ASaveLoadJob`, an abstract
   main-thread step (`_vt.12ASaveLoadJob`, was lbl_800A85C8). The six
   `Unk7F23F8E0__FP7TObjecti`-style stand-ins are the jobs' and steps'
-  destructors (`_._12TUnk7F23F294` etc.).
+  destructors (`_._19AStreamTexturesStep` etc.).
 - `ASaveLoadJob`: list node, flag at 0x8, vtable at 0xC, one pure virtual.
-  Steps TUnk7F23F294/F340/F3BC derive from it and point back at their job
-  (0x10). Jobs TUnk7F23F250 and TUnk7F23F2D8 are TTRBStreamJobs with a step
-  at 0x54; TUnk7F23F36C derives from TUnk7F23F2D8 (its Process calls
-  TUnk7F23F2D8::Process first) and adds a managed model at 0x68, a second
+  Steps AStreamTexturesStep/F340/F3BC derive from it and point back at their job
+  (0x10). Jobs AStreamTexturesJob and AStreamModelJob are TTRBStreamJobs with a step
+  at 0x54; AStreamManagedModelJob derives from AStreamModelJob (its Process calls
+  AStreamModelJob::Process first) and adds a managed model at 0x68, a second
   step at 0x6C and an optional extra node at 0x80.
 - All these destructors and AMainThreadJob's/AKeyframeLibStreamJob's are
   inline (the original emits them after everything else). The three jobs
   declare no destructor at all: a declared empty one gives different
   register numbers.
-- TUnk7F23F2D8::Process first makes its model with
-  `TRenderInterface::CreateModel(m_szFileName, 0)` (slot 0xE8); TUnk7F23F3BC
-  sets `m_bIsProcessed` (0x4) on its job, not 0x8; TUnk7F23F36C::Process
+- AStreamModelJob::Process first makes its model with
+  `TRenderInterface::CreateModel(m_szFileName, 0)` (slot 0xE8); AStreamManagedModelStep
+  sets `m_bIsProcessed` (0x4) on its job, not 0x8; AStreamManagedModelJob::Process
   reads the queue singleton once into a local.
 - AMainThreadJob has an inline constructor (`m_bIsFinished(TFALSE)`; the
   list node links to itself). AModelLoaderJob's layout is stream job (0x10),
@@ -15786,7 +15786,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   position of that member in the reverse member order. So both are probably
   `TArray<Pair>` (Pair with a declared destructor, hence the cookie).
 - With that, `fn_7F196C60` is `AWeaponSet`'s out-of-line destructor (body
-  empty: 0x260 `TUnk7F196928` via its destructor `Unk7F1969A8`, then the
+  empty: 0x260 `AWeaponNameMap` via its destructor `Unk7F1969A8`, then the
   TArray, then the 4x4 slot array), `~AWeaponManager` is
   `m_oUnk4.m_oUnk260.Clear();` plus member destructors, and
   `~AAbilityPod` becomes the four model releases. The current insert code
@@ -15905,7 +15905,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   off: in the body's loop the original loads the stored zero before the counter.
 
 ### APropInteractable flag setters (Unk87 and RespawnProp matched)
-- `TUnk7F161D0::SetFlag(mask, TUnk7F16810C)` is the shared helper behind Unk91/92/95:
+- `AFlagWord::SetFlag(mask, TUnk7F16810C)` is the shared helper behind Unk91/92/95:
   set in word 0, clear through `m_au[a_eOn]`. Unk87 and RespawnProp pass a local
   `TUnk7F16810C eOn = TUnk7F16810C_0` (a literal folds the index away).
 
@@ -16275,7 +16275,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `MirrorMatrix` (the left glove's mirrored matrix) now reflects the bone's rows across the plane of the holder's right vector, and the position relative to the holder's own translation (`GetTransform`'s row 3, subtracted and added back); the old code used the output matrix's third row for both. 151 vs 146: the original walks the rows with pointers and keeps each row's sum in one temporary that it copies twice; the forms tried (pointer loops, a block-local row, direct assignment) all come out longer.
 
 ### ASyndicateGrunt: projectile release and the three schedule handlers match
-- `ClearProjectile` verifies: the grunt's shock (`m_pUnk420`, a `TUnk7F16D7CC`) is a projectile whose vtable pointer is that stand-in's word at 0x8; the release calls its `AProjectile::Unk06` (vtable offset 0x38) through a cast. The old code read the vtable pointer as an `AProjectile *` and called through it.
+- `ClearProjectile` verifies: the grunt's shock (`m_pUnk420`, a `AProjectileShotView`) is a projectile whose vtable pointer is that stand-in's word at 0x8; the release calls its `AProjectile::Unk06` (vtable offset 0x38) through a cast. The old code read the vtable pointer as an `AProjectile *` and called through it.
 - `StartKnockback2`/`StartKnockback3` verify: the schedule found by `FindComponent` is used without a null test.
 - `StartKnockback1` verifies: slot 158 (`IsKnockedDown`) equal to 1 starts schedule 0x17, anything else 0x26 (the old code started 0x17 both ways).
 - `UpdateStateAnimation` verifies: in state 2 the grunt counts down `m_fUnk414` and, when it runs out (`!(t > 0)`) and "idle2" isn't playing, plays "idle2" and picks the next wait with `GetFloatMinMax(3.0f, 7.0f)`; otherwise it keeps "idle_lp" playing. The old code played "death" and "idle2" (it had the string objects' labels mixed up) and wrote the random range out by hand.
@@ -16301,7 +16301,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `ASyndicateGrunt::CheckShockContact`: the hit's owner is now converted through a `TObject &` first (no null test); left at 244 vs 245 (the original keeps the `ANTCharEntity` part's address in a second register).
 
 ### AProjectileWaterSpray: hit callback matches, update follows the original
-- The search callback (`TUnk8008C780Obj`) holds the spray projectile (`m_pUnk04`, now `AProjectile *`, set by a constructor in the update): the old code never set it. A trigger or water hit gets the hit entity's slot 32 (`OnTouched`) with the projectile's `TObject` part (null-tested pointer conversion) and three nulls; the old code called slot 31 with a vector. Verified.
+- The search callback (`AProjectileCollisionFunctor`) holds the spray projectile (`m_pUnk04`, now `AProjectile *`, set by a constructor in the update): the old code never set it. A trigger or water hit gets the hit entity's slot 32 (`OnTouched`) with the projectile's `TObject` part (null-tested pointer conversion) and three nulls; the old code called slot 31 with a vector. Verified.
 - `Unk03` follows the original (297 vs 299, register choice and the 4-float copy loop's pointer): the spray's y velocity (0x24, not w at 0x2C) grows by 3.92 per second; the particle's direction is the normalised velocity with w 1 plus `m_vUnk50`; a surface hit with |normal·down| >= 0.75 spawns the 0.5 effect at the hit point, otherwise the splash effect plays facing back along the spray; a hit entity gets slot 33 with id 0x22.
 
 ### AWalker: six more functions match
@@ -16447,7 +16447,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Later the same day: `ASyndicateGruntBehaviour::GetUnstuck` matches with the ray length as a local outside the loop (`TFLOAT fRange = 1.0f;`, then `TFLOAT fDistance = fRange;` inside the loop). Initialising `fDistance` with the literal costs an extra 8-byte stack slot. The unit is linked (Matching); `GetPreferredRange` had to move before `GetSightRange` in the file to get the original's function order.
 - `game/AWeaponFreezeRay.cpp`: `Unk74` matches with `TVector4 vPosition = oMatrix.GetTranslation(); return vPosition;`. `SetVisible` matches: the first model's `SetVisible` gets the on/off flag (the old source passed 0), the model reference is a temporary (`m_pUnk18->GetModelRef()->GetBoneMatrix(...)`, released straight after the call), and the effect starts at `oMatrix.GetTranslation()`. `Unk70` is 51 off with the temporary reference; the original copies the translation row through a pointer and stores the same registers into the effect.
 - `AWeaponFreezeRay::SetChargeScale` matches: the first model's scale is `TVector4(m_fUnk8C, m_fUnk90, m_fUnk8C, 1.0f) * a_fValue` (the old source multiplied by `m_fUnk90`), and the gun model's scale is set through the temporary `m_pUnk18->GetModelRef()`. `Fire` is 14 off (was 120): `vPosition = oMatrix.GetTranslation()`, the charged branch copies the matrix's forward row back into `vDirection` and builds `vFireDirection` and `vExtra` as initialised locals, and the plain branch is `TVector4 vDirection = a_rVec * (...)`. Left: the original stores the forward row into `vDirection` with r1-relative stores, ours through the variable's address register.
-- `game/APropBomb.cpp` (25 of 34 verify, was 20): `CreateCollision`, `CreateModel`, `IsExplodedBy`, `Unk92`, `HandleMessage` and `TUnk7F127678::Unk1` match. Fixes found on the way: the model references are temporaries (`m_pAnimD0->GetModelRef()->...`, released right after the call); `CreateCollision` clears the probe's 0x38 field even when the probe already exists; `CreateModel` passes `m_pAnimD0` to slot 72 and takes the name through `TPString8::GetString8()`; `Unk92` stores its argument and only uses state 2 (+2.0) when it is 1; `HandleMessage` returns without the base call for an ignored target and calls the base after setting state 6. `HitEntitiesInBlast` (10 off, was 209): the original copies the search results into a `TArray<ANTWorldEntity *>(iCount, iCount)` with `SetNumElements`, tests slot 17 (`IsVisible`, not 45) and hits through slot 33 (`HandleMessage(this as TObject, id, &m_vTranslation)`, not 58), and the search arguments are `0, 500, 0` (the old source had `0, 0, 500`). `TUnk7F127678` got a constructor taking the bomb. What is left there: the original computes the entity's `TObject` address before the slot 17 call. `HitEntitiesInFlight` is 1 off (`lwzx` operand order of `aResults[i]`), `UpdateFuseSpark` 22 and `GetReactionForce` 16 off (both the scheduling of an inline `TVector4` add/subtract: the original loads the right operand's x, y, z before the first store).
+- `game/APropBomb.cpp` (25 of 34 verify, was 20): `CreateCollision`, `CreateModel`, `IsExplodedBy`, `Unk92`, `HandleMessage` and `ABombTargetCallback::Unk1` match. Fixes found on the way: the model references are temporaries (`m_pAnimD0->GetModelRef()->...`, released right after the call); `CreateCollision` clears the probe's 0x38 field even when the probe already exists; `CreateModel` passes `m_pAnimD0` to slot 72 and takes the name through `TPString8::GetString8()`; `Unk92` stores its argument and only uses state 2 (+2.0) when it is 1; `HandleMessage` returns without the base call for an ignored target and calls the base after setting state 6. `HitEntitiesInBlast` (10 off, was 209): the original copies the search results into a `TArray<ANTWorldEntity *>(iCount, iCount)` with `SetNumElements`, tests slot 17 (`IsVisible`, not 45) and hits through slot 33 (`HandleMessage(this as TObject, id, &m_vTranslation)`, not 58), and the search arguments are `0, 500, 0` (the old source had `0, 0, 500`). `ABombTargetCallback` got a constructor taking the bomb. What is left there: the original computes the entity's `TObject` address before the slot 17 call. `HitEntitiesInFlight` is 1 off (`lwzx` operand order of `aResults[i]`), `UpdateFuseSpark` 22 and `GetReactionForce` 16 off (both the scheduling of an inline `TVector4` add/subtract: the original loads the right operand's x, y, z before the first store).
 - The PowerDrain permuter run (52752 tries) kept nothing.
 - `APropBomb` constructor and destructor match (27 of 34 now). Constructor: `m_fUnk270 = 0.0f; m_fUnk274 = 1.0f; m_vUnk280.Set(0.2f, 0.2f, 0.2f, 1.0f)` (the old source left w unset), and the off model (`m_oRef264`) also gets the 0x10 flag. Destructor: each model is released with `if (ref) { pModel = ref.Get(); ref = TNULL; DestroyInstance(pModel); }`.
 - `game/AWeaponRemedy.cpp` (20 of 24 verify, was 17): `ResetLocatorBone` and `SetOwner` match with the model reference and the bone name as temporaries in one statement (`m_iUnkBC = ...->GetModelRef()->GetBone(TString8("ch_r_locator", 0));`). `CreateAnimations` matches: the animation set is taken as a plain pointer from the temporary `m_pUnkA8->m_oUnk18.GetNamedAnimationSet()`, and before each `Create` the shared `ANamedAnimationSettings`'s `m_iUnk10` is set to 0 (the old source never set it). The constructor is 10 off (store order of the `m_fUnk118/11C` scale temporary, which reuses the earlier colour temporary's slot).
@@ -16570,7 +16570,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - All 22 functions match; linked as Matching.
 - `OnHitByAttack`: the two words at 0x42C/0x430 of the schedule's entity view
   (`ADoomsdayTrooperView`, i.e. ADoomsdayTrooper's `m_fUnk43C`/`m_iUnk440` seen
-  from 0x10 into it) are one struct, `TUnk42C {m_fTime, m_iCount}`, with
+  from 0x10 into it) are one struct, `ADoomsdayStunTimerView {m_fTime, m_iCount}`, with
   inline `Clear()` (the schedule's `ClearUnk42C`) and `Restart()` (count one,
   timer 1.5). The call through the inline gives the original's
   `addi r11, r10, 0x42c` and the late load of 1.5 (the permuter's hint was an
@@ -16657,7 +16657,7 @@ original's order. Not changed:
   <= hi;` (the last compare as `<=` gives `cror un, eq, lt`).
 - Near misses: the constructor (2 instructions: the original sets flag
   0x01000000 through the flags word's address register, like the second
-  flag; a `TUnk7F161D0 &` local fixes only the second) and `IsInClassList`
+  flag; a `AFlagWord &` local fixes only the second) and `IsInClassList`
   (the class-list search: the original's "found" jumps to the empty list's
   `bFound = TTRUE`; a `goto` past the loop matches, `break` doesn't).
 - Second batch: slots 48 (`CanInteract`), 49 (`CanBePickedUpBy`), 84
@@ -16756,7 +16756,7 @@ original's order. Not changed:
   other vtable). The 0x30C member is the entity the prop moves to.
 - `ProcessParams` (the property reader, 983 instructions) is written and has
   the original's exact shape; 155 lines differ only because the flags
-  reference (`TUnk7F161D0 &rFlags`, declared after the first `Set(7)`) gets
+  reference (`AFlagWord &rFlags`, declared after the first `Set(7)`) gets
   r31 where the original has r29, plus two store orders. Shapes: one
   uninitialised `TBOOL` for "BreakOnThrow"/"DamageEnemies", a separate one
   for "CanBeThrown" (set only when the read succeeds), and a shared
@@ -16791,12 +16791,12 @@ original's order. Not changed:
   sets up the five block pools behind their `__sn_` counters. The fifth
   pool (`lbl_8017FE60`, guard `lbl_80197C08`) holds 16-byte elements with
   a constructor that no particle system uses; it is named after the
-  placeholder `TUnkParticlePage16` (`_t17TPagedArrayBlocks1Z18TUnkParticlePage16.sm_oPool`,
+  placeholder `TParticleQuadElement` (`_t17TPagedArrayBlocks1Z20TParticleQuadElement.sm_oPool`,
   the split `+0xC` label merged).
 - `fn_7F21EAB0` (start-up, 109 differ) and `fn_7F21F254` (Shutdown, 30
   differ) are written. Start-up shapes: each kind is `count = N;
   pool.SetNumElements(N); TINT iPage = 32; blocks = new
-  TUnkParticleBlock<T>[count]; fill; shift from (TFLOAT)iPage`. The
+  TParticleBlock<T>[count]; fill; shift from (TFLOAT)iPage`. The
   32-element block struct gives the nested constructor loop for TVector4
   (a 2D `new T[n][32]` gives one flat loop). The page size must be a
   per-kind variable set once before the fill loop: the original converts
@@ -16867,7 +16867,7 @@ original's order. Not changed:
   `APlayerInputComponent::HandleDoodad`). `ANickToonsWorldState` now calls
   `ReleaseAllButtons` as a member.
 - Player manager, three more: `SetController` (the 0x24 words are a
-  `T2Array` of four 8-byte `TUnk80195D14Device` entries: the original adds
+  `T2Array` of four 8-byte `AInputDeviceView` entries: the original adds
   the array base first), `Update` (per-frame update; the timer test is
   an early `return` when `m_fUnk2E4 > 0.2f`, an `if (<= 0.2f)` block gives
   `cror`), `IsAnyControlled` (any player's `IsPlayerControlled`, no null check; the
@@ -16965,13 +16965,13 @@ original's order. Not changed:
   (the range end splits `lbl_8004C944`, a 0xA-byte string, from the next
   unit's `"bad_alloc"` block at 0x8004C950), `.bss` 0x800E9100–0x800E9190
   (the three `ms_oClass` objects).
-- `game/APropGoddard.cpp` links from source. Its `.rodata` was 0x20 too long: `AWeaponUpgradeState.h` included `TUnk7F1D4124.h`, whose stripped inline members return "Jimmy", "Danny", "Timmy" and "Bob", so every unit including the state header wrote those strings. Only `AWeaponUpgradeState.cpp` and `AUpgradeListsPanel.cpp` have them in the original; the include now sits in those two files (no unit's match count changed).
+- `game/APropGoddard.cpp` links from source. Its `.rodata` was 0x20 too long: `AWeaponUpgradeState.h` included `AWeaponUpgradeInfoStripped.h`, whose stripped inline members return "Jimmy", "Danny", "Timmy" and "Bob", so every unit including the state header wrote those strings. Only `AWeaponUpgradeState.cpp` and `AUpgradeListsPanel.cpp` have them in the original; the include now sits in those two files (no unit's match count changed).
 - `game/APropDoorElectric.cpp` was two source files. The electric beams (`AElectricBeam`, 0x7F14152C–0x7F141A64) are now `game/AElectricBeam.cpp`, with their own `.rodata` (0x8007BCF8–0x8007BD78, its own `"bad_alloc"` and no `[ERROR]` text) and `.data` (`s_apszDoorBeamModels`, the three `fx_doorbeam` model names, 0x800B819C). The beam unit's code all matches but it stays NonMatching. Its `.rodata` now matches up to the end: the zero word at +0x24 was the constructor's 0.0f (first used after 1/3: `Add(0.0f, (TFLOAT)i * (1.0f / 3.0f))`, the arguments evaluated right to left), and the empty string at +0xC is a stripped-inline stand-in in `TUnk7F14152C.h`. Still missing, at 0x8007BD60, an unreferenced second copy of the `T2DynamicVector<TUnk7F1F6A94>` vtable (its code uses the global one at 0x80056008; the repository offers the vtable to this unit, but taking it needs a second symbol with the same name).
 - `game/APropDoorElectric.cpp` (0x7F141A64 on) links from source. The beam heights are a class static member `ms_afBeamOffsets` defined after `TDEFINE_CLASS` (a file `static` array is written at the end of `.rodata`; defined before the class macro, it renames the static-initialiser wrappers after itself). The -1.0f after `SwitchOff`'s own -1.0f belongs to a function the linker removed (`TSTRIPPED UnkStripped`).
 - `game/Unk8009AB30.cpp` (no code, `.rodata` only) links from source: `toshi/TTextureFactory.h` gives `"bad_alloc"`, `""`, `[ERROR]` and the two HAL names, and three `TSTRIPPED` stand-ins write the removed functions' constants in order ({0.0, 0.6, 0.2, 8.0, 5/3}, {0.6, 0.2, 8.0, 0.0}, {1.5, -15, 2.0, 5/3, 0.45, 20/9, 255}). The compiled section is 0xB4; the last 4 bytes of the range are alignment padding the linker adds before the next unit's 8-aligned data.
 - The empty destructors of `AActorTokenMiniGame`, `ABikiniBottomRebelEntity` and `ATriggerCounter` (each destroys a `TString8` member array) are one register off: GCC's array-destruction loop computes the array's address with `addic. r0` and copies it to r29, where the original computes it straight into r29 (`addic. r29, r30, N`). Same in every ProDG version. AShieldJimmy's original has our form for its member array (its body uses r29 first), so this is a source difference not yet found; an implicit destructor is ruled out (these sit in their declared place).
-- `game/Unk7F202744.cpp`: the message box (`AMessageBoxHudElement`, 0x2F8 bytes, an `AHudElement`, vtable `lbl_800A4BD0`; `include/game/AMessageBoxHudElement.h`) is being written at the end of the unit. Its frame (`TUnk7F215A70Frame` at 0x30) is a background (`AMessageBoxBack`, 0x54 bytes, "textboxback", a `T2GUIPolygon`) and eight 0x48-byte pieces (`AMessageBoxPiece`: four "metalbar", four "metalcorner" pictures), named members, so the code that walks them is unrolled. Verified so far: constructor's helpers, destructor (`_._21AMessageBoxHudElement`), `FindSections` (texture sections), `SetVisible`, `ShowBox`, the by-value attach and place functions (`fn_7F2171B4/217220/21728C/2172EC`), `fn_7F21712C`, `fn_7F217B1C`, `fn_7F217B64`, Show/Hide/OnAttach/Update and the listener callbacks, and the two functions after the static initialiser: the frame's implicit constructor (`fn_7F218198`, too big for GCC to inline, so written out of line) and the background's `operator=` (`fn_7F2180E8`). The structs set and copy their 2D vectors by assignment (word copies; `TVector2`'s copy constructor copies floats and is needed by 27 other functions): each has a copy constructor `{ *this = o; }` and a member-by-member `operator=`; the piece's `operator=` comes first, so its copies are inlined, the background's comes after its copy constructor, so it stays out of line. Still off: the constructor (10, the width product's load order), `fn_7F216604` and `fn_7F2167FC` (register use in the inlined copy). Not written yet: the set-up (`fn_7F215C34`), the layout (`fn_7F2168E8`), `SetText` (`fn_7F2173A8`), `OnDetach` (`fn_7F217C88`) and `fn_7F217324`.
-- `game/Unk7F202744.cpp`, message box, later: the set-up (`Create`), `SetText`, `OnDetach` and `SetBoxText` now match, and all verified message box functions are named. `SetText` switches on the priority to pick the background colour from three RGB float triples in the huddata block (`TUnk8019565C30` 0x30, 0x3C, 0x48; packed as `(int)(c*255)` bytes with alpha 0xFF). The original keeps compares for the cases -2000, -1000, 2, 400 and 500 that land in the same code as `default`: they have their own (identical) body in the source, which the compiler merges with the default's; folding them into `default:` drops the compares. Its `"hello:"` is a 16-bit literal (`TS16_LITERAL`; `L"..."` has 4-byte characters in ProDG). `AGameState.cpp` now includes the real `AMessageBoxHudElement.h` and `AGUIPicture.h` instead of its stand-ins (the rectangle's colour is `m_oPicture.m_iUnk3C`). Still off: the constructor, `CreatePiece`, `CreateBack`; not written: the layout (`fn_7F2168E8`) and `fn_7F218080`.
+- `game/Unk7F202744.cpp`: the message box (`AMessageBoxHudElement`, 0x2F8 bytes, an `AHudElement`, vtable `lbl_800A4BD0`; `include/game/AMessageBoxHudElement.h`) is being written at the end of the unit. Its frame (`AMessageBoxFrame` at 0x30) is a background (`AMessageBoxBack`, 0x54 bytes, "textboxback", a `T2GUIPolygon`) and eight 0x48-byte pieces (`AMessageBoxPiece`: four "metalbar", four "metalcorner" pictures), named members, so the code that walks them is unrolled. Verified so far: constructor's helpers, destructor (`_._21AMessageBoxHudElement`), `FindSections` (texture sections), `SetVisible`, `ShowBox`, the by-value attach and place functions (`fn_7F2171B4/217220/21728C/2172EC`), `fn_7F21712C`, `fn_7F217B1C`, `fn_7F217B64`, Show/Hide/OnAttach/Update and the listener callbacks, and the two functions after the static initialiser: the frame's implicit constructor (`fn_7F218198`, too big for GCC to inline, so written out of line) and the background's `operator=` (`fn_7F2180E8`). The structs set and copy their 2D vectors by assignment (word copies; `TVector2`'s copy constructor copies floats and is needed by 27 other functions): each has a copy constructor `{ *this = o; }` and a member-by-member `operator=`; the piece's `operator=` comes first, so its copies are inlined, the background's comes after its copy constructor, so it stays out of line. Still off: the constructor (10, the width product's load order), `fn_7F216604` and `fn_7F2167FC` (register use in the inlined copy). Not written yet: the set-up (`fn_7F215C34`), the layout (`fn_7F2168E8`), `SetText` (`fn_7F2173A8`), `OnDetach` (`fn_7F217C88`) and `fn_7F217324`.
+- `game/Unk7F202744.cpp`, message box, later: the set-up (`Create`), `SetText`, `OnDetach` and `SetBoxText` now match, and all verified message box functions are named. `SetText` switches on the priority to pick the background colour from three RGB float triples in the huddata block (`AHudMessageBoxData` 0x30, 0x3C, 0x48; packed as `(int)(c*255)` bytes with alpha 0xFF). The original keeps compares for the cases -2000, -1000, 2, 400 and 500 that land in the same code as `default`: they have their own (identical) body in the source, which the compiler merges with the default's; folding them into `default:` drops the compares. Its `"hello:"` is a 16-bit literal (`TS16_LITERAL`; `L"..."` has 4-byte characters in ProDG). `AGameState.cpp` now includes the real `AMessageBoxHudElement.h` and `AGUIPicture.h` instead of its stand-ins (the rectangle's colour is `m_oPicture.m_iUnk3C`). Still off: the constructor, `CreatePiece`, `CreateBack`; not written: the layout (`fn_7F2168E8`) and `fn_7F218080`.
 - `game/Unk7F202744.cpp`, message box layout (`fn_7F2168E8`, NonMatching, 70 lines off ignoring register numbers): the background's corners are the title's translation minus/plus the huddata block's 0x00..0x2C offsets; the corner pieces get angles -pi/2, 0, pi, pi/2 (`lbl_801984CC`/`lbl_801984C8`, so the pieces' 0x08 is an angle); each bar is placed at the middle of its two ends, turned by `TVector3(d.x, d.y, 0).GetAngleBetweenVector(VEC_NEGX)` (left and right bars only) and stretched by `fn_7F21712C`. Bars: 0x84 top (`m_oBar0`), 0xCC left (`m_oBar1`), 0x114 bottom (`m_oBar2`), 0x15C right (`m_oBar3`). What fixed the stack slots: the direction as a named `TVector2` (its slot stays taken for the rest of the function) and the `TVector3` as a temporary (an inline helper with a local `TVector3` frees its slot differently); a named `TFLOAT` for each bar's scale (passing the expression straight to the call made GCC keep the four bars' addresses in saved registers from the function's start). Still off: the original zeroes the four corner vectors with plain stack offsets (`stw r11, 0x14(r1)`), while `v = TVector2::VEC_ZERO;` goes through the vector's address register for `.y`; copy-constructing them gives float copies and a local array adds a constructor loop.
 - `game/Unk7F202744.cpp`, message box `AttachToCorner` (0x7F218080, verified): attaches an element to the frame's first corner piece (`m_oFrame.m_oCorner0.m_pElement` at 0x1A4) and sets its 0x44 to 9. Its only caller, `ANickToonsWorldState::OnInsertion`, passes `m_pMessageBox` (AGameState's 0x38; the source had `g_oTheApp.m_pRandom`, the same offset in the wrong object). That unit declares the call by its symbol name because `game/ACamera.h` still has a stand-in `AGUIPicture` that clashes with the real header.
 - `game/Unk7F202744.cpp`, message box piece and background set-up (`CreatePiece`, `CreateBack`) match with the texture section's own getters (OpenBarnyard's `T2GUITextureSection::GetMaterial/GetWidth/GetHeight`, here without the `Abs`): `GetWidth()` returning `TFLOAT` creates the int-to-float conversion's registers in the original's order, where `pSection->m_iUnk10 - pSection->m_iUnk08` written inline gave 11 and 53 register differences. The same rewrite in game/AGUIFrame.cpp and game/Unk7F016E88.cpp changed nothing (those functions are off for other reasons), so they keep the inline subtraction.
@@ -17018,7 +17018,7 @@ original's order. Not changed:
   m_pDevice first).
 - `game/Unk7F1CAEC0.cpp`, `AInGamePauseScreen::Unk01` (the menu: title 0x168,
   entries 0x169/0x163/0x16A, the two name rows in the small font, the
-  player icon row AHudPlayerIconRow) matches. TUnk8019565C38's 0x28..0x34 are
+  player icon row AHudPlayerIconRow) matches. AHudPlayerIconData's 0x28..0x34 are
   now floats (the icon row's height share and the menu layout).
 - `game/Unk7F1CAEC0.cpp`, `AInGamePlayerScreen::Unk08` matches: `switch (m_iUnk08)`
   with cases 0 and 1 each ending in `SwitchTo(TNULL); SetUnk78(0);
@@ -17043,12 +17043,12 @@ original's order. Not changed:
   (`Unk11__21AUpgradeQuestionPaneliPCQ215TInputInterface10InputEvent`) and one more
   function of that unit verifies (19/24).
 - `game/Unk7F1CAEC0.cpp`, the upgrade info element's two variants
-  (`TUnk7F1D06E4`, `TUnk7F1D0704`; vtables `_vt.12TUnk7F1D06E4` 0x80099850 and
-  `_vt.12TUnk7F1D0704` 0x800997C8): `Unk12` (the upgrade text rows) is
+  (`AUpgradeMainPanel`, `AUpgradeSavingPanel`; vtables `_vt.17AUpgradeMainPanel` 0x80099850 and
+  `_vt.19AUpgradeSavingPanel` 0x800997C8): `Unk12` (the upgrade text rows) is
   written for both and is 50 instructions off (the original hoists the
   0.0f constant's address into r16; rewrites of the loop didn't move it).
   Writing them emits the vtables here, and with them the implicit
-  destructors `_._12TUnk7F1D06E4`/`_._12TUnk7F1D0704`, which match. The
+  destructors `_._17AUpgradeMainPanel`/`_._19AUpgradeSavingPanel`, which match. The
   constructors were inline in the class: ProDG then also wrote them out in
   this unit, which the original doesn't have, so they are now `TSTRIPPED`
   and defined `inline` after the class (game/AWeaponUpgradeState.cpp's
@@ -17160,7 +17160,7 @@ original's order. Not changed:
   record's through r1 (as `TColor` fields do). A plain first record and a
   `TColor` second one verifies, but only with a cast, so it stays off. The
   colours come from an inline `Colour(r, g, b, 1.0f)` (255 x each part), which
-  puts 1.0f first in the pool. `TUnk8019565C3C`'s 0x64..0x7C are floats
+  puts 1.0f first in the pool. `AHudSaveSlotData`'s 0x64..0x7C are floats
   (0x7C: the picture's turning speed, degrees per second). Unit: 279/346.
 - `game/Unk7F202744.cpp`: the save slot entry `AGUISaveSlot` (0xBC bytes)
   is written apart from its set-up (fn_7F2121AC), destructor and
@@ -17196,7 +17196,7 @@ original's order. Not changed:
   order but loads 255.0f at the bar (311 off). The half height is computed
   between the text record's width and its set-up call; the second text's
   `m_oText.SetUnk58(0)` and a transform pointer for the `+= huddata 0x64`
-  give the original's address forms. `TUnk8019565C3C` 0x84 (the frame's
+  give the original's address forms. `AHudSaveSlotData` 0x84 (the frame's
   0xA8) and 0x88 (glow colour) are typed. One colour helper
   (`Unk7F211480Colour`, AGUIPictureEntry.h) replaces the unit's static copy.
 - `game/AEntityHash.cpp`: `GetCellX` (a position's cell, rounding down)
@@ -17317,7 +17317,7 @@ original's order. Not changed:
 - `game/AProjectileFlare.cpp`: the constructor verifies with every member
   in the initialiser list (the original stores 0x40..0x54 before
   `m_oUnk70` is built and 0x84 before `m_oUnk88`, with 0 kept in r29).
-  The trigger callback `TUnk7F1808E0::Unk5` verifies: it takes the hit
+  The trigger callback `AFlareCollisionFunctor::Unk5` verifies: it takes the hit
   record (`ACollisionObject *`, as the base declares; the symbol said
   `ANTWorldEntity *`, renamed), keeps `&APropTrigger::ms_oClass` in a
   local, and calls slot 32 through `TObject &rObject = *hit->m_pUnk34;
@@ -17356,7 +17356,7 @@ original's order. Not changed:
   expands to (`Toshi/Defines.h`). Not used, since `do {} while (0)` is banned
   here; the `continue` form and an IsExactly read don't fix it.
 - `game/AControllerRemovedState.cpp`: the record list at 0x2C8 is
-  `TUnk7F013FC0List` (last index, -1 when empty, then 10 `void *` items),
+  `AControllerRecordList` (last index, -1 when empty, then 10 `void *` items),
   with Size/At/PushBack at the end of the unit (renamed from the free
   functions `Unk7F013FC0__FPi`, `Unk7F013FCC__FPPvi`, `Unk7F013FDC__FPiPPv`).
   The items being `void *` is what makes AddController's
@@ -17637,8 +17637,8 @@ original's order. Not changed:
 - `DrawTiledSection` (OpenBarnyard's `RenderTexture`: tiles a texture section over a rectangle) is written, 314 vs 314 with 4 differ: in the inner loops' `DrawTexturedQuad` calls the `li r4` (direction) is scheduled one place earlier than in the original. The tile corners must be four function-level `TFLOAT`s (declared per loop they get other registers); `MirrorUV` is a file-level inline helper, and `TGUITextureSection` gained OpenBarnyard's inline `GetTexture`, `GetMirrorX` and `GetMirrorY`. Unlike OpenBarnyard, it returns when the texture has no material, and the column order (`iNumX < iNumY`) comes first.
 
 ### game/AMultiViewportManager (camera record colour blend)
-- `fn_7F053E80` was named as a constructor of `TUnk7F053E80` (`__12TUnk7F053E80RC8TVector4fRUcN23`), but it returns nothing and only writes its three byte references: it is a method, now `TUnk7F053E80::GetColourAt` (the old name is in `rejected_renames.tsv`). It blends the record's colour (0x14) with the colour at `lbl_80195864` + 0x1C by distance: full record colour up to half the record's range (0x10), then fading to the global colour. It matches with `if (!(d <= fNear))` and the range `m_fUnk10 - fNear` in a local inside the `if` (written inline, the denominator is computed first). Its `TVector4` argument isn't used; the original's strange `mr rN, r11` copies come out of the compiler the same way.
-- `TUnk7F053E80::BlendWithGlobal` is written (224 vs 225): the same colour blend against the colour at 0x24 (the blend is `1 - (d / range - 0.5) * 2`, clipped to 0..1), then the output direction is the normalised mix of the record-to-position direction (divided by the distance) and the global light direction at `lbl_80195864`. The stack layout matches (direction at 0x8, the `operator-` temporary at 0x18 reused by the light vector); the original keeps both vectors' addresses in r19/r20 from the start and has one more saved register, which none of the declaration orders tried gives.
+- `fn_7F053E80` was named as a constructor of `AModelLight` (`__11AModelLightRC8TVector4fRUcN23`), but it returns nothing and only writes its three byte references: it is a method, now `AModelLight::GetColourAt` (the old name is in `rejected_renames.tsv`). It blends the record's colour (0x14) with the colour at `lbl_80195864` + 0x1C by distance: full record colour up to half the record's range (0x10), then fading to the global colour. It matches with `if (!(d <= fNear))` and the range `m_fUnk10 - fNear` in a local inside the `if` (written inline, the denominator is computed first). Its `TVector4` argument isn't used; the original's strange `mr rN, r11` copies come out of the compiler the same way.
+- `AModelLight::BlendWithGlobal` is written (224 vs 225): the same colour blend against the colour at 0x24 (the blend is `1 - (d / range - 0.5) * 2`, clipped to 0..1), then the output direction is the normalised mix of the record-to-position direction (divided by the distance) and the global light direction at `lbl_80195864`. The stack layout matches (direction at 0x8, the `operator-` temporary at 0x18 reused by the light vector); the original keeps both vectors' addresses in r19/r20 from the start and has one more saved register, which none of the declaration orders tried gives.
 - `AMultiViewportManager::Render` (renders each split-screen viewport: camera from the free camera, matrix stack reset, ambient colour 0.4 grey, terrain and particle passes) matches. The camera's matrix is copied, then the context's camera is set, then the translation row is copied again (`oMatrix.SetTranslation(GetMatrix().GetTranslation())`) — that order gives the original's registers. The renderer's current context is read once and not used. `lbl_80195DF0` is now typed as the particle manager (`AParticleManager *`).
 - `ACounterHudElement::UpdateFadeOut` (the counter HUD's fade-out) is written, 136 vs 138: the count's alpha goes down by the delta time times `AHudData`'s block speed (0x24 → 0x4), clipped to 0..1; at 0 it clears 0x5C and hides, otherwise it rebuilds the three grey colours (background, count, shadow) with the new alpha. The original converts the int 255 at run time (`li r10, 0xff; xoris`), so the source divides by an int variable or an inline's int parameter, and it copies an uninitialised register several times (likely the unused parts of an inline colour unpack). Not matched.
 - `AModelLighting::LightInstance` (per model: finds the nearest in-range ambient record (type 0) and sun record (type 1), then calls the two colour blends and stores the colours/direction at the model's 0x60/0x70/0x80) is written, 231 vs 228. The colour bytes and the vectors must be block-scoped (the ambient bytes at 0x18 come before the vector temporary at 0x20, which the sun branch's direction reuses). Still off: `this` and the loop index swap registers, and the original builds the colour vectors without keeping their address. `AModelInstance` has a second declaration of `fn_7F05BF24`, `Unk7F05BF24Out(TVector4 &)` (GCC 2.95 refuses two overloads with one assembler name).
@@ -17824,7 +17824,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 ### game/Unk7F1C27E4: ASubquestItemManager table fill fn_7F1C305C (near-miss, 2071 vs 2058)
 
 - Ten inserts into the sorted table (`TSortedArray<ASubquestItem, by
-  number>`): one named `TUnk80195D08Info` (name and colour, built once with
+  number>`): one named `ASubquestItemInfo` (name and colour, built once with
   its zeroing constructor) is set and pushed as `ASubquestItem(n,
   oInfo)` for ids 0-9: GhostRat (colour 0x28E500FF), GhostRat, zombie,
   fairy, resistance_fighter, prism, generator, ghost_pirate, goddard, lever
@@ -17946,14 +17946,14 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 
 ### game/AModelManager: the block and owner pools all verify
 
-- `TUnk7F062758`'s two drains (`ReturnBlocks`, `ReturnAllBlocks`) and
+- `ACollisionHitBlockOwner`'s two drains (`ReturnBlocks`, `ReturnAllBlocks`) and
   `ACollisionHitPool`'s (`ReturnOwners`, `Clear`) return `void`. With a
   stack pointer return the exit path gets its own `mr r3,rStack`; with
   `void` the scheduler hoists the loop body's `mr r3,rStack` above the
   `beq`, as in the original. Both `m_oFree.X()` and `pStack->X()` match.
 - `ACollisionHitPool::NewOwner` takes an owner from `m_oFree` (0x0) and
   pushes it on `m_oInUse` (0x18); the old source had the stacks swapped.
-  It and `TUnk7F062758::NewBlock` declare the result `= TNULL` after
+  It and `ACollisionHitBlockOwner::NewBlock` declare the result `= TNULL` after
   the early return and then assign it: the original stores the 0 (it is in
   memory because `Push` takes it by reference) before the `Top()` call.
 - The owner pool's constructor is `: m_oFree(-1), m_oInUse(-1)` with a
@@ -17975,7 +17975,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `AJellyFish::PlayLoopingAnimation`: `if (... == 0) { PlayAnimation(...); return
   TFALSE; } return TTRUE;` (an early `return TTRUE` puts the true block
   first and adds a branch). VERIFIED.
-- `TUnk7F1B8028Callback::Unk1` (AAIBehaviour): `if (m_pUnk04 == a_pEntity
+- `ACharacterSearchCallback::Unk1` (AAIBehaviour): `if (m_pUnk04 == a_pEntity
   || !a_pEntity->IsCharacter()) return TFALSE; return TTRUE;` (the slot 44
   call is skipped for the excluded entity). VERIFIED.
 - `ACrockerStages`'s "Unk7F112050" is its constructor (`: m_iUnk0(0) {}`):
@@ -17985,7 +17985,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `ACrockerBehaviour::CreateWaypoints` is then `m_pUnk128 = new
   ACrockerStages;` (plain `new`, no null test). Renamed to
   `__14ACrockerStages`; both VERIFIED.
-- Not fixed: `TUnk7F196928::Clear` (AWeaponPhaseShift) puts its two
+- Not fixed: `AWeaponNameMap::Clear` (AWeaponPhaseShift) puts its two
   tree iterators 8 bytes apart in a 0x28 frame (by-value `Begin()`/`End()`
   temporaries of a real `T2RedBlackTree` iterator, likely); the stand-in
   pointer locals give 4 apart.
@@ -18096,7 +18096,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 ### game/ACamera — APlayerMarkerHudElement (overlay-shadow HUD) scroll helpers (5 verified)
 - `PlaceArrow(x, y, dt)`: two locals `iX`, `iY` (an array keeps its base in a saved
   register). `m_pUnk3C`/`m_pUnk40` are rectangles with ints at 0x8..0x14 (new
-  `TUnk7F01DBCCRect`); their width/height pass through an inline returning `TFLOAT`
+  `AMarkerBounds`); their width/height pass through an inline returning `TFLOAT`
   into the `TINT` parameter (int -> float -> int). `m_piUnk4C` (was `TINT m_iUnk4C`)
   points at ints: `[0]` an offset, `[1]` the second part's offset, `[2]` the scroll limit.
 - `UpdateBob`: state 0 scrolls `m_iUnk54` down, 1 up, by the int at
@@ -18712,7 +18712,7 @@ copies differ and are not merged (75-85 instructions).
   `li r3,0` before the test); the search object goes through a pointer taken
   before the two `ACameraController` calls (`addi r30,r31,0x130` before the first
   call). 6 differ: the original's frame is 16 bytes larger (an unused local).
-- Same pass, also verified: `TUnk7F0B2760::Unk7F0B2760` (`IsExactly(&ATeleportBlocker::ms_oClass)`, the
+- Same pass, also verified: `ATeleportBlockerFunctor::Unk7F0B2760` (`IsExactly(&ATeleportBlocker::ms_oClass)`, the
   `TObject` inline that loads the class before `GetClass`), `StartUsePodSchedule`
   (one `FindComponent<AAISchedule>()->StartSchedule(0x72)`, no null test),
   `ShouldFollow` (rewritten: flags 4/0/5/3/1 of `m_oFlags1C`, the draft read
@@ -18734,9 +18734,9 @@ copies differ and are not merged (75-85 instructions).
   the original's store order; 3 differ, the original loads the FLT_MAX float
   after the first two stores.
 
-### APlayerBehaviour: CheckOffScreen and TUnk7F0B2760::Unk5 verified
+### APlayerBehaviour: CheckOffScreen and ATeleportBlockerFunctor::Unk5 verified
 
-- `TUnk7F0B2760` is a `ACollisionFunctor` filter subclass (vtable
+- `ATeleportBlockerFunctor` is a `ACollisionFunctor` filter subclass (vtable
   `lbl_8005B0F0`, fields `m_bUnk04`, `m_iUnk08`, `m_iUnk0C`); its one virtual
   is `Unk5(ACollisionObject *)` (renamed from `Unk7F0B2760(ANTWorldEntity *)`),
   which tests the hit with `IsExactly`.
@@ -18769,12 +18769,12 @@ copies differ and are not merged (75-85 instructions).
   test, the target's `m_apUnk298[0]->m_vUnk20` flattened, then per candidate:
   same segment and no flag 0x100, the flattened direction to the target dot
   that `>= -0.3`, outside the frustum, a path cheaper than `m_fUnkFD4`, and no
-  hit from `fn_7F062DA0` with a `TUnk7F0B2760` filter (0, 0, 1) built once
+  hit from `fn_7F062DA0` with a `ATeleportBlockerFunctor` filter (0, 0, 1) built once
   before the loop. `vDelta` declared before the loop and assigned (`vDelta =
   a - b`) gives the original's three-copy temporaries; the collision
   singleton is a local before the loop. Left: the original does not keep
   `&vDir` in a saved register in the loop (`addi r4,r1,0x50` each time), so
-  its frame is 8 bytes and one register smaller. `TUnkTrailState` moved from
+  its frame is 8 bytes and one register smaller. `ATrailState` moved from
   ANTCharEntity.cpp to ANTCharEntity.h for it.
 - APlayerBehaviour's static initialiser verified: the player-target list
   (`s_aAPlayerBehaviourList`, was `lbl_80127998`) is defined after
@@ -19239,7 +19239,7 @@ copies differ and are not merged (75-85 instructions).
   with `pChar` declared after it; CheckShockContact passes
   `oMatrix.GetTranslation()` directly (a `const TVector4 &` local changes
   the register order); the bomb's bone goes through the projectile view's
-  inline `TUnk7F16D7CC::SetBone` (0x50 = 1, then 0x54).
+  inline `AProjectileShotView::SetBone` (0x50 = 1, then 0x54).
 - ASyndicateGrunt: all 41 functions verify, but the unit is not linked. Its
   .rodata gap (0x8005E348-0x8005EBB0) has two `"bad_alloc"` blocks, at
   0x8005E348 and 0x8005E400: the original had two units here, a
@@ -19476,7 +19476,7 @@ copies differ and are not merged (75-85 instructions).
   `toshi/TTextureFactory.h` instead of `TRenderName.h` (the two HAL names
   follow the error string), a `TSTRIPPED` stand-in before the constructor
   for the pool (1.0f, 0.0f), another after `PlaySpecialSound` for the second
-  -1.0f, and the enemy-search callback `TUnk7F095728` moved from ADanny.h
+  -1.0f, and the enemy-search callback `APossessableCallback` moved from ADanny.h
   into ADanny.cpp after ADanny's class, so its vtable comes first
   (vtables of classes with only inline virtuals come out in the reverse of
   the class order).
@@ -19763,7 +19763,7 @@ copies differ and are not merged (75-85 instructions).
 
 - `game/ACollisionModel.cpp`: `fn_7F065644` (the sphere against a collision
   mesh, 418 instructions) is written, 88.4% fuzzy. It is OPCODE's sphere
-  query: the collider at query+0xA4 (`TUnk7F25A8CC`, now with OPCODE's
+  query: the collider at query+0xA4 (`OpcodeSphereCollider`, now with OPCODE's
   `SphereCollider` fields: flags at 0, `mTouchedPrimitives` at 0x10 after
   `Collider`'s vptr) clears flags 0x13, calls `Collide` (fn_7F25A954) with
   the cache at +0xE8, and the touched faces are pushed into a
@@ -19787,9 +19787,9 @@ copies differ and are not merged (75-85 instructions).
 - `game/ACollisionModel.cpp`: `fn_7F066200` (532 instructions) is written,
   83.0% fuzzy: a box (centre, half extents) swept along a direction for a
   time against the mesh. OPCODE's AABB collider at query+0x110
-  (`AABBColliderView`, now sharing a `TUnk80195910Collider` base with the
+  (`AABBColliderView`, now sharing a `OpcodeCollider` base with the
   sphere collider) collides a box around the whole sweep
-  (`TUnk80195910AABB`, two `TVector3`s copied as words); the touched
+  (`OpcodeAABB`, two `TVector3`s copied as words); the touched
   triangles facing the sweep go into the same sorted hit vector, then each
   is tested with `TMath::SweptAABBVsTriangle`. The earliest hit gives the
   time, the normal (the box side from the largest of the three
@@ -19805,7 +19805,7 @@ copies differ and are not merged (75-85 instructions).
 - `game/ACollisionModel.cpp`: `fn_7F066A50` (547 instructions) is written,
   83.2% fuzzy, same length as the original: a sphere swept from a start
   along a direction for a time. OPCODE's capsule collider at query+0x1C8
-  (`TUnk7F24F460`, `Collide` = fn_7F24F4CC, cache at +0x218) gathers the
+  (`OpcodeLSSCollider`, `Collide` = fn_7F24F4CC, cache at +0x218) gathers the
   faces; triangles facing the sweep go into a second sorted vector,
   `T2Vector<ASweptSphereHit, 100>` (group, plane, the start's distance from
   the plane, vertices; sorted by that distance), and each is tested with
@@ -20057,7 +20057,7 @@ copies differ and are not merged (75-85 instructions).
   - `fn_7F196C60` is the real destructor `_._10AWeaponSet` (98.7%, register
     choice only), so `~AWeaponManager` is just `m_oUnk260.Clear()` plus
     member destruction (verifies).
-  - The tree at 0x260 is `TUnk7F1969A8`, derived from `TUnk7F196928`, with an
+  - The tree at 0x260 is `AWeaponSlotMap`, derived from `AWeaponNameMap`, with an
     out-of-line constructor (`fn_7F196978`) and destructor (`fn_7F1969A8`);
     both verify.
   - `fn_7F1948BC` is not a constructor: it assigns the name with
@@ -20101,7 +20101,7 @@ copies differ and are not merged (75-85 instructions).
   - `.rodata` order: the random rotation is `fStep * GetFloatRange(0.0f, 1.0f)`. The folded `0.0f` argument still takes the pool slot at 0x8008BBE0, before `GetFloat`'s constant; plain `GetFloat()` gives the same code but swaps the two constants. The last constant, `-1.0f` at 0x8008BBEC, has no reader: `AProjectileFreezeRayChargedStripped()` (TSTRIPPED) returns it.
   - `Unk07` reads the effect timer through the new TSTRIPPED inline `AParticleBurst::GetTimeLeft()`. A getter with the `-1.0f` compare inside put that constant into AParticleBurst.cpp's `.rodata` and broke the build.
 - AProjectileAirBlastGrenade: both updates rewritten from the asm (`UpdateFlight` 464/464 with 2 instructions in swapped order, `UpdateExplosion` 282/282 with the player/enemy class registers r20/r21 swapped).
-  - `m_pUnk48` is the thrower, an `ANTWorldEntity *` (not `TUnk7F16D7CC *`): the code reads its collision object at 0x20 and its translation's y at 0x64, and passes it to the targets' slot 33 as a `TObject *` (+0x18, null-checked); the old draft passed `this`. The setter is now `Start(ANTWorldEntity *, TINT, TFLOAT)` (symbol renamed); ACalamitous and AWeaponAirBlaster pass their entity without the old casts (their fncmp results are unchanged).
+  - `m_pUnk48` is the thrower, an `ANTWorldEntity *` (not `AProjectileShotView *`): the code reads its collision object at 0x20 and its translation's y at 0x64, and passes it to the targets' slot 33 as a `TObject *` (+0x18, null-checked); the old draft passed `this`. The setter is now `Start(ANTWorldEntity *, TINT, TFLOAT)` (symbol renamed); ACalamitous and AWeaponAirBlaster pass their entity without the old casts (their fncmp results are unchanged).
   - The vortex helper `GetVortexPosition` takes its output vector (`(AProjectileAirBlastVortex *, TVector4 &)`, symbol renamed): the original passes the vortex in r3 and the vector in r4, which `fn_7F05BF24` fills in.
   - The 0x50 "position" copies are the direction matrix's translation row (`oDirection.SetTranslation(...)`); the matrix is declared before the direction vector. The trace uses the same forms as AProjectileFreezeRayCharged (`pHits`, `Begin`/`End`, the iterator's `operator->`/`operator==`, `DotProduct3`); the old draft tested the thrower's 0x3C instead of the hit's and had the second entity check inverted (`(A && B) || !A`).
   - `UpdateExplosion`: the scale test is against 0.0 (`!(fScale <= 0.0f)`), the size is computed as `fSize = m_fUnk4C / cfg; fSize = (m_fUnkCC - 1) * (1 - fSize) + 1`, and the hash loop uses `continue` for the height test and the inline `TObject::IsA` (with `GetClass()->IsA` ProDG does not lift the five class addresses' `lis` out of the loop).
@@ -20121,7 +20121,7 @@ copies differ and are not merged (75-85 instructions).
 - `game/AWeaponWaterSpray.cpp` is now linked **Matching**: `fn_7F19CBA0` (slot `Update`, the spray update) was rewritten from the asm. Each emitted drop's position is the rotation matrix's own translation row (`oRotation.GetTranslation().Lerp4(...)`, then `+=`), not a separate vector: the original's frame has the position at matrix + 0x30. The in-loop calls that form an address at the call instead of keeping it in a saved register go through inline member wrappers, added to the Toshi headers: `TQuaternion::Slerp(const TQuaternion &, TFLOAT)` (slerps in place: output and start are the same quaternion) and `TMatrix44::TransformVector(TVector4 &) const` (in place). The random object is one `TRandom &` read once per drop; the four rolls are `GetFloatMinMax(-0.2f, 0.2f)` and three `GetFloatMinMax(-0.0375f, 0.0375f)`. The last-drop test is `iCount == i` (the register order of the compare).
 - `game/AProjectilePocketPoofer.cpp` is now linked **Matching**. `Unk03` verifies once the entity search is the real member call `ACollisionManager2::ms_pSingleton->CollideSweptSphere(vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, owner filter, bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068)` (the hand-written free-function declaration with reordered parameters is gone), with the mask ternary written inside the call and `bBoth = iType == 2 && m_iUnk54 == 1` as a value (the original's `xori; subfic; adde`). The hit is used through `TObject &rObject = *pResult->m_pUnk34;` and `ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);` (no null test). The -1.0f after `Unk03`'s constants comes from a TSTRIPPED `StrippedNegOne()`, as in the other projectile units.
 - `game/AProjectileAirBlastVortex.cpp` is now linked **Matching**. `Unk03` needed: the rotation matrix's translation set to the spun offset inside the model loop (`oMatrix.SetTranslation(oPosition)`, which the old source left out); pointers to the fade and colour sub-objects (`AKeyframedValue *pFade = &m_oUnk48;`, `AKeyframedSpeed *pColour = &m_oUnk8C;`), because the original keeps their addresses in r30 and reads the values through them; the offset rotated in place through a new inline `TMatrix44::RotateVector(TVector4 &) const`; and the effect's position set through a new inline `AParticleSystemGeneric::SetPosition(const TVector4 &)`. With a plain `m_vPosition = oPosition` or the static `RotateVector(v, m, v)`, ProDG keeps `&oPosition` in a register and copies through it, where the original reads the vector straight from the frame.
-- `game/AWeaponFlareGun.cpp` is now linked **Matching**. `fn_7F18F8D0` (the fire slot) needed: the shot direction copy-constructed after the nozzle matrix is read (`TVector4 vDirection(a_rDirection);`, the original stores it straight to the frame) while the position is assigned (`vPosition = oMatrix.GetTranslation();`); the forward row copied out through a new inline `TMatrix44::GetBasisVector4(BASISVECTOR, TVector4 &) const`; and the projectile's owner and weapon value set through a new inline `TUnk7F16D7CC::SetOwner(void *, TINT)` (the original loads both values before the first store, which two plain assignments don't give: the second load would have to wait for the first store).
+- `game/AWeaponFlareGun.cpp` is now linked **Matching**. `fn_7F18F8D0` (the fire slot) needed: the shot direction copy-constructed after the nozzle matrix is read (`TVector4 vDirection(a_rDirection);`, the original stores it straight to the frame) while the position is assigned (`vPosition = oMatrix.GetTranslation();`); the forward row copied out through a new inline `TMatrix44::GetBasisVector4(BASISVECTOR, TVector4 &) const`; and the projectile's owner and weapon value set through a new inline `AProjectileShotView::SetOwner(void *, TINT)` (the original loads both values before the first store, which two plain assignments don't give: the second load would have to wait for the first store).
 - **game/AZombieBehaviour.cpp** (Matching): `ChooseFreeSchedule` returns `0x84`
   straight from the in-range test (`if (dist <= r * r) return 0x84;`, which
   puts `li r3, 0x84` after the `fcmpu`) and keeps an `iResult` if/else chain
@@ -20459,12 +20459,12 @@ copies differ and are not merged (75-85 instructions).
 
 - `Unk7F037D6C.cpp` was eleven source files: AGUIAnimatedPicture.cpp,
   AGUIBackdrop.cpp, AGUIHighlightBar.cpp, AGUIMenuEntry.cpp, AGUIPicture.cpp,
-  AGUIText.cpp, TUnk7F038FAC.cpp, A2GUIRenderer.cpp, ASoundBankLoader.cpp
+  AGUIText.cpp, ASelfRemovingRectangle.cpp, A2GUIRenderer.cpp, ASoundBankLoader.cpp
   (0x7F039648, the sound loader), AMusicManager.cpp (0x7F039DC4, the music
   manager) and ASoundManager.cpp (0x7F03AE0C). The two data-only files at
   the end stay in ASoundManager's range. Seven link at first (ASoundBankLoader
   later): AGUIAnimatedPicture,
-  AGUIHighlightBar, AGUIMenuEntry, AGUIPicture, AGUIText, TUnk7F038FAC and
+  AGUIHighlightBar, AGUIMenuEntry, AGUIPicture, AGUIText, ASelfRemovingRectangle and
   AMusicManager.
 - Not linked: AGUIBackdrop (`LoadLibrary`, 4 instructions),
   A2GUIRenderer (`SetTransform`, 10) and ASoundManager (5 functions).
@@ -20477,7 +20477,7 @@ copies differ and are not merged (75-85 instructions).
 - The `AGUIHighlightBar` class moved from AGUIMenu.h to its own header
   (AGUIMenu.h includes it). `AGUIMenuEntry::Unk16`-`Unk19` are inline
   in the class (T2GUIElement.h): the original has no out-of-line copies.
-- TUnk7F038FAC.cpp has two `TSTRIPPED` float stand-ins for removed
+- ASelfRemovingRectangle.cpp has two `TSTRIPPED` float stand-ins for removed
   functions whose constants are in its .rodata.
 - AMusicManager.cpp (music manager): the command classes have all their
   members inline in the class. Three `TSTRIPPED` stand-ins give the
@@ -20894,7 +20894,7 @@ Not fixed:
 ## game/ANTCharEntity split (GetAttackDamage, MoveAndCollide, ANTCharEntity)
 
 - Three original files (three `"bad_alloc"` blocks): the AI state tests
-  (0x7F0768D4, no constants; linked), ACharCollisionHits/TUnkVectorArray and the
+  (0x7F0768D4, no constants; linked), ACharCollisionHits/AVectorArray and the
   record finders (0x7F0777E4, block 0x800542B0), and ANTCharEntity (0x7F078DBC,
   block 0x80054428). Split with `tools/splitunit.py`.
 - Both data blocks start with `TRenderName.h` and `TTextureFactory.h`'s strings
@@ -20938,7 +20938,7 @@ Not fixed:
 - `ACrocker::ms_oClass` is defined before the TPString8Statics ("ACrocker"
   is the first static-initialiser string); a trailing -1.0f stand-in, and
   two inline `TSTRIPPED` members for the 0.9f/0.5f at the very end.
-- Still open: the deferred order of Unk145 and TUnk80070460::IsPositionAllowed.
+- Still open: the deferred order of Unk145 and AAnyPositionTest::IsPositionAllowed.
 
 ## game/AVlad (.rodata counted)
 
@@ -20959,7 +20959,7 @@ Not fixed:
 
 ## game/ALevelWorld (.rodata counted)
 
-- Original order (one-piece splitunit). `~TUnk7F06A114Lists` and
+- Original order (one-piece splitunit). `~ALevelPackLists` and
   `~ALevelCamera` are inline: the original writes them after the
   static initialiser, and with the camera's destructor inline its inline
   constructor is no longer written out. The `_GLOBAL_` functions are now
@@ -20977,9 +20977,9 @@ Not fixed:
 - The original's error text is TRenderName.h's ("is to long", after its
   `""`); TUnk7F0AFAF8.h's stand-ins ("is too long") are gone in favour of
   `TRenderName.h` and `TTextureFactory.h` after `<new>`.
-- `TUnk7F0B2760.h` is included after `AAIPathFinder.h`, so
+- `ATeleportBlockerFunctor.h` is included after `AAIPathFinder.h`, so
   `T2DynamicVector<AAINode *>` is instantiated first and its vtable copy
-  (0x8005B138, named) comes after TUnk7F0B2760's (vtables come out
+  (0x8005B138, named) comes after ATeleportBlockerFunctor's (vtables come out
   last-defined first). Vtables named; trailing -1.0f stand-in.
 - The `.sdata` statics are named (`s_fAPlayerBehaviourSpeed`...); the "no
   health" start value of `GetFollowPosition` is the shared `.sdata2` constant
@@ -21007,7 +21007,7 @@ Not fixed:
 ## game/AAIBehaviour (.rodata counted)
 
 - Original order (one-piece splitunit). `Unk7F1B889C` and `OnMoveBlocked` are
-  ordinary functions (in place); `TUnk7F1B8028Callback::Unk1` is `inline`
+  ordinary functions (in place); `ACharacterSearchCallback::Unk1` is `inline`
   (after the static initialiser). Trailing -1.0f stand-in.
 - `AAIBehaviour::IsUnkC4AtZero` (stripped inline, 0.0f) moved its body to
   `game/AAIBehaviourTarget.h`, included only by the five behaviours that
@@ -21614,7 +21614,7 @@ Not fixed:
   global names `_GLOBAL_.I/.D`).
 - Link order needed three swaps (`GetHealChance`/`ShouldSeekHealth` before
   `HandleMessage`, `OnFollowCommand` before `GetSightRange`, `Unk8` before
-  `SetUnk10`), and `TUnk7F0B2760::Unk5` is `inline` so it comes after the
+  `SetUnk10`), and `ATeleportBlockerFunctor::Unk5` is `inline` so it comes after the
   static initialiser.
 
 ### game/ARenderer: RenderGUIObject matches
@@ -21689,7 +21689,7 @@ Not fixed:
 
 - `tools/trysub.py` rewrote `v.Multiply(f);` as `v *= f;` and `v.Divide(f);`
   as `v /= f;` in the 59 units with differing functions; 9 places kept.
-  Matched: Unk7F0B6614 fn_7F0B856C (+1620), TUnk7F053E80::BlendWithGlobal
+  Matched: Unk7F0B6614 fn_7F0B856C (+1620), AModelLight::BlendWithGlobal
   (+900). Closer: TMath fn_7F290F14 (267 -> 19), AAIMoveProbe fn_7F1BC054
   (102 -> 45), AProjectileGhostFist Unk03, Unk7F0B6614 fn_7F0B7290,
   AFleabotBoss, Unk7F1DB3D8 fn_7F1DC20C, ABeamEffect::Update.

@@ -161,7 +161,7 @@ TINT APlayerMarkerHudElement::IsMarkerShown()
 void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
 {
     if (m_pElement28 != TNULL) {
-        TUnk7F20E4B0Text *pText = &m_pElement28->m_oText;
+        T2GUITextBoxView *pText = &m_pElement28->m_oText;
         pText->m_wszText = a_wszText;
         pText->m_iUnk5C = 1;
         Unk7F2AE9EC(&m_pElement28->m_oText, 1, Unk7F2AD250(m_pFont, a_wszText, 1.0f), Unk7F2AD1B8(m_pFont));

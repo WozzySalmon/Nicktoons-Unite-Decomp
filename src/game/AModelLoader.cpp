@@ -9,8 +9,8 @@
 #include "toshi/TMutex.h"
 #include "toshi/TTexture.h"
 #include "toshi/TRef.h"
-#include "game/TUnk8010DBA0.h"
-#include "game/TUnk7F05DBBC.h"
+#include "game/AMaterialTableEntry.h"
+#include "game/AModelLoaderStripped.h"
 #include "game/AGUITextureFactory.h"
 #include "game/AModelLoader.h"
 #include "game/ASkinShader.h"
@@ -39,14 +39,14 @@ TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader
                                AModelLoader::CreateTObjectInPlace, AModelLoader::InitialiseClass,
                                AModelLoader::DeinitialiseClass, 0x10000, sizeof(AModelLoader), 4);
 // The TRB material table of 100 entries and the 512 material records.
-TUnk8010DBA0 s_aMaterialEntries[100] __asm__("lbl_8010DBA0");
+AMaterialTableEntry s_aMaterialEntries[100] __asm__("lbl_8010DBA0");
 TUnk7F05EDC4 s_oUnk80197338 __asm__("lbl_80197338");
-AModelLoader::TUnk7F05EBC4 s_aNodes[0x200] __asm__("lbl_80114F40");
+AModelLoader::AMaterialNode s_aNodes[0x200] __asm__("lbl_80114F40");
 // The 0x20-byte .bss object that follows the material node array (its end).
 TUINT8 s_aUnk80125740[0x20] __asm__("lbl_80125740");
-static T2DList<AModelLoader::TUnk7F05EBC4> s_oFreeMaterials __asm__("lbl_8019733C");
-static T2DList<AModelLoader::TUnk7F05EBC4> s_oMaterialList __asm__("lbl_80197344");
-static T2DList<AModelLoader::TUnk7F05EBF0> s_oRefList __asm__("lbl_8019734C");
+static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials __asm__("lbl_8019733C");
+static T2DList<AModelLoader::AMaterialNode> s_oMaterialList __asm__("lbl_80197344");
+static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList __asm__("lbl_8019734C");
 
 // The first global symbol of the unit names its two static initialiser
 // wrappers (_GLOBAL_.I/.D.GetClass), as in the original.
@@ -96,7 +96,7 @@ AModelLoader::AModelLoader()
         s_oFreeMaterials.PushBack(&s_aNodes[i]);
 
     for (TINT i = 0; i < s_iNumRefNodes; i++) {
-        AModelLoader::TUnk7F05EBF0 *pNode = (AModelLoader::TUnk7F05EBF0 *)TMalloc(0xC, TNULL, TNULL, -1);
+        AModelLoader::AMaterialNodeRef *pNode = (AModelLoader::AMaterialNodeRef *)TMalloc(0xC, TNULL, TNULL, -1);
         pNode->m_pNext = pNode;
         pNode->m_pPrev = pNode;
         pNode->m_pMaterial = TNULL;
@@ -167,7 +167,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 
     // A material already handed out under this name: move its reference to
     // the front and count the use.
-    T2DList<AModelLoader::TUnk7F05EBF0>::Iterator itRef, itRefEnd;
+    T2DList<AModelLoader::AMaterialNodeRef>::Iterator itRef, itRefEnd;
     for (itRef = s_oRefList.Begin(), itRefEnd = s_oRefList.End(); itRef != itRefEnd; ++itRef) {
         if (itRef->m_pMaterial && oFullName.Compare(itRef->m_pMaterial->m_szName, -1) == 0) {
             itRef->Remove();
@@ -178,12 +178,12 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
     }
 
     // A material made before: give it a reference again.
-    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itMat = s_oMaterialList.Begin();
+    T2DList<AModelLoader::AMaterialNode>::Iterator itMat = s_oMaterialList.Begin();
     TMaterial *pResult = TNULL;
-    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itMatEnd = s_oMaterialList.End();
+    T2DList<AModelLoader::AMaterialNode>::Iterator itMatEnd = s_oMaterialList.End();
     while (itMat != itMatEnd) {
         if (oFullName.Compare(itMat->m_szName, -1) == 0) {
-            AModelLoader::TUnk7F05EBF0 *pRef = s_oRefList.PopBack();
+            AModelLoader::AMaterialNodeRef *pRef = s_oRefList.PopBack();
             pRef->m_pMaterial = itMat;
             s_oRefList.InsertAfter(pRef);
             pResult = itMat->m_pMaterial;
@@ -194,9 +194,9 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
     }
     if (pResult == TNULL) {
         // A new material from the table's record.
-        TUnk8010DBA0 *pEntry = TNULL;
+        AMaterialTableEntry *pEntry = TNULL;
         for (TINT i = 0; i < lbl_8017FE18[0]; i++) {
-            TUnk8010DBA0 *pTest = &s_aMaterialEntries[i];
+            AMaterialTableEntry *pTest = &s_aMaterialEntries[i];
             if (TStringManager::String8Compare(pTest->m_szName, a_szName, -1) == 0) {
                 pEntry = pTest;
                 break;
@@ -207,7 +207,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
             if (a_iType != 1 && (szTexName == TNULL || TStringManager::String8Length(szTexName) == 0))
                 return TNULL;
 
-            AModelLoader::TUnk7F05EBC4 *pNode = s_oFreeMaterials.PopFront();
+            AModelLoader::AMaterialNode *pNode = s_oFreeMaterials.PopFront();
             TINT iNumTextures = 1;
             ATextureLibraryManager *pTextures = ATextureLibraryManager::ms_pSingleton;
             const TCHAR *szTex2 = pEntry->m_aNames[2];
@@ -339,7 +339,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
             }
 
             s_oMaterialList.InsertAfter(pNode);
-            AModelLoader::TUnk7F05EBF0 *pRef = s_oRefList.PopBack();
+            AModelLoader::AMaterialNodeRef *pRef = s_oRefList.PopBack();
             pRef->m_pMaterial = pNode;
             s_oRefList.InsertAfter(pRef);
         }
@@ -350,12 +350,12 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
 {
     TMutexLock oLock(g_pModelLoaderMutex);
-    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator it = s_oMaterialList.Begin();
-    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itEnd = s_oMaterialList.End();
+    T2DList<AModelLoader::AMaterialNode>::Iterator it = s_oMaterialList.Begin();
+    T2DList<AModelLoader::AMaterialNode>::Iterator itEnd = s_oMaterialList.End();
     while (it != itEnd) {
         if (a_pMaterial == it->m_pMaterial) {
             it->ReleaseUse();
-            AModelLoader::TUnk7F05EBC4 *pNode = it;
+            AModelLoader::AMaterialNode *pNode = it;
             if (pNode->m_iUseCount <= 0) {
                 if (it->m_aRefs[0])
                     it->m_aRefs[0]->m_iUseCount--;
@@ -378,7 +378,7 @@ void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
                 delete pMaterial;
                 it->m_pMaterial = TNULL;
                 s_oFreeMaterials.InsertAfter(it);
-                T2DList<AModelLoader::TUnk7F05EBF0>::Iterator itRef, itRefEnd;
+                T2DList<AModelLoader::AMaterialNodeRef>::Iterator itRef, itRefEnd;
                 itRef = s_oRefList.Begin();
                 itRefEnd = s_oRefList.End();
                 while (itRef != itRefEnd) {

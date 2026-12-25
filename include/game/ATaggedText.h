@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0124B0_H
-#define GAME_TUNK7F0124B0_H
+#ifndef GAME_ATAGGEDTEXT_H
+#define GAME_ATAGGEDTEXT_H
 
 #include "toshi/Defines.h"
 
@@ -7,7 +7,7 @@
 // FormatTags and FormatTags. Named after the first function called on
 // them.
 class PPropertyValue;
-class TUnk7F0124B0 {
+class ATaggedText {
 public:
     // Sets the block from a property value (FormatTags).
     void Unk7F0124B0(TINT a_iUnk1, TINT a_iUnk2, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");

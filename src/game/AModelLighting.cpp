@@ -65,7 +65,7 @@ AModelLighting::AModelLighting(TINT a_iUnk04, TINT a_iUnk08)
     m_fUnk18 = 1.0f;
     m_pLightColours = new TVector4[m_iUnk04];
     m_pUnk14 = (TUnk7F054460 *)TMalloc(m_iUnk04 * 4);
-    m_pLights = new TUnk7F053E80[m_iMaxLights];
+    m_pLights = new AModelLight[m_iMaxLights];
 }
 
 void AModelLighting::Destruct(TINT a_iUnk)
@@ -85,7 +85,7 @@ void AModelLighting::AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec
                                TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3)
 {
     if (m_iNumLights < m_iMaxLights) {
-        TUnk7F053E80 *p = &m_pLights[m_iNumLights];
+        AModelLight *p = &m_pLights[m_iNumLights];
         m_iNumLights++;
         p->SetUp(a_iUnk, a_fUnk, a_rVec, a_ucUnk1, a_ucUnk2, a_ucUnk3);
     }
@@ -199,7 +199,7 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
 }
 
 // The 0x20-byte camera descriptions.
-void TUnk7F053E80::SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
+void AModelLight::SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
                                 TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16)
 {
     m_vec00 = a_rVec;
@@ -210,7 +210,7 @@ void TUnk7F053E80::SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
     m_iUnk18 = a_iUnk18;
 }
 
-void TUnk7F053E80::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
+void AModelLight::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
                                TUINT8 &a_ruBlue)
 {
     TFLOAT fNear = m_fUnk10 * 0.5f;
@@ -225,7 +225,7 @@ void TUnk7F053E80::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT
     a_ruBlue = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucSource0[2]);
 }
 
-void TUnk7F053E80::BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
+void AModelLight::BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
                                 TUINT8 &a_ruc1, TUINT8 &a_ruc2, TVector4 &a_rOut)
 {
     TFLOAT fBlend = 1.0f - (a_fUnk / m_fUnk10 - 0.5f) * 2.0f;

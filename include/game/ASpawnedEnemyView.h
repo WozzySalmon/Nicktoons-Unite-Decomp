@@ -8,7 +8,7 @@
 // (src/game/AEnemyManager.cpp), whose ANTCharEntity part is at +0x10, but its
 // callers here read the pointer as an ANTCharEntity at offset 0 (AVlad's
 // 0xB0 is then m_oComponents.m_pUnk14, really AEnemy's behaviour pointer).
-// APropShakable reads it as an AEnemy subclass (TUnk7F16A9E8).
+// APropShakable reads it as an AEnemy subclass (AShakableEnemy).
 class ASpawnedEnemyView : public ANTCharEntity {
 public:
     ASpawnedEnemyView(const TPString8 &a_rName) : ANTCharEntity(a_rName) {}

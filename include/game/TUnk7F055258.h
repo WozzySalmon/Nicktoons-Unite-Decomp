@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The ambient colour this source file passes to the render context.
-struct TUnk7F055258Colour {
+struct AAmbientColour {
     TFLOAT x, y, z, w;
 };
 

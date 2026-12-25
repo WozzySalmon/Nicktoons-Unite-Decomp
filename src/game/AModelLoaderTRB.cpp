@@ -36,7 +36,7 @@
 // The tables the model's "Materials" symbol is copied to.
 extern TUINT8 lbl_8010DBA0[] __asm__("lbl_8010DBA0");
 
-extern TUnk7F0605D0Materials lbl_8017FE10 __asm__("lbl_8017FE10");
+extern AMaterialTableHeader lbl_8017FE10 __asm__("lbl_8017FE10");
 
 void AModelLoader::CreateMaterials()
 {
@@ -83,8 +83,8 @@ TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser
 TBOOL AModelLoader::LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel)
 {
     TUINT32 uiLOD = 0;
-    TUnk7F0605D0Header *pHeader = static_cast<TUnk7F0605D0Header *>(a_pTRB->GetSymbolAddress("Header"));
-    TUnk7F0605D0Materials *pMaterials = static_cast<TUnk7F0605D0Materials *>(a_pTRB->GetSymbolAddress("Materials"));
+    AModelTRBHeader *pHeader = static_cast<AModelTRBHeader *>(a_pTRB->GetSymbolAddress("Header"));
+    AMaterialTableHeader *pMaterials = static_cast<AMaterialTableHeader *>(a_pTRB->GetSymbolAddress("Materials"));
     TUtil::MemCopy(lbl_8010DBA0, pMaterials + 1, pMaterials->m_uiSize);
     lbl_8017FE10 = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;

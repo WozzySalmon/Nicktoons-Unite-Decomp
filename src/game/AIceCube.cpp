@@ -305,7 +305,7 @@ void AIceCube::SpawnShards()
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
         oScale.Multiply(fScale);
 
-        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(7, oPosition, oVelocity);
+        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(7, oPosition, oVelocity);
         if (pProjectile) {
             TVector4 oProjectileScale = oScale;
             TVector4 oZero = TVector4::VEC_ZERO;

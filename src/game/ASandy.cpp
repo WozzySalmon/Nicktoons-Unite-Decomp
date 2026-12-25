@@ -293,7 +293,7 @@ TBOOL ASandy::IsPlayingFollowMe()
 void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     ASandyBehaviourEscort *pBehaviour = static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour));
-    TUnk7F0A95CC *pCommand = static_cast<TUnk7F0A95CC *>(a_pUnk2);
+    ASandyCommand *pCommand = static_cast<ASandyCommand *>(a_pUnk2);
     if (pCommand != TNULL) {
         switch (pCommand->m_iCommand) {
         case 0:

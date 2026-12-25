@@ -12,7 +12,7 @@
 #include "toshi/TString8.h"
 #include "game/AGenericParticles.h"
 
-void TUnk7F2203C0::Unused() { this->TUnk7F2203C0::~TUnk7F2203C0(); }
+void AParticleSystemOwner::Unused() { this->AParticleSystemOwner::~AParticleSystemOwner(); }
 
 void AGenericParticleSettings::V1(const PProperties *a_pProperties)
 {

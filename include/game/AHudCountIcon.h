@@ -23,7 +23,7 @@ public:
     T2GUIRectangle *m_pText2Holder;    // 0xC0
     AGUIFadingPicture *m_pPicture;    // 0xC4
     T2GUIRectangle *m_pPictureHolder;    // 0xC8
-    TUnk7F20E668Counter m_oCounter; // 0xCC
+    AHudRollingCounter m_oCounter; // 0xCC
 };
 
 #endif

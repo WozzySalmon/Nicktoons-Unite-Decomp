@@ -28,7 +28,7 @@ TPString8Static g_strKnockForward("knock_forward");
 TPString8Static g_strKnockForwardStand("knock_forward_stand");
 
 // The set of animation lists for each side and kind (lbl_80195AE4).
-extern TUnk7F0C4D80Set **lbl_80195AE4[2] __asm__("lbl_80195AE4");
+extern AHitAnimationSet **lbl_80195AE4[2] __asm__("lbl_80195AE4");
 // The marker Select leaves in a slot it has looked at and found nothing for.
 extern AHitAnimationNames lbl_8005DAF0 __asm__("lbl_8005DAF0");
 
@@ -116,7 +116,7 @@ TBOOL AHitAnimations::Select(TINT a_iKind, TINT a_iSide)
     m_apAnims[a_iSide][a_iKind] = &lbl_8005DAF0;
     AAnimatableObject *pAnim = m_pOwner->m_pAnimD0;
     if (pAnim != TNULL) {
-        TUnk7F0C4D80Set *pSet = lbl_80195AE4[a_iSide][a_iKind];
+        AHitAnimationSet *pSet = lbl_80195AE4[a_iSide][a_iKind];
         TINT iFound = -1;
         if (pSet != TNULL) {
             for (TINT i = 0; i < pSet->m_iCount; i++) {

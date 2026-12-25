@@ -8,7 +8,7 @@
 // +0x34 is the search hit's TObject, whose ANTWorldEntity owner is reached
 // with a reference cast in the source. Its own unit is still the original's
 // code, so the class is named after that function's address.
-class TUnk7F180914 {
+class AFlareHitView {
 public:
     TUINT8 m_aUnk[0x34]; // 0x0..0x33
     TObject *m_pObj34;   // 0x34

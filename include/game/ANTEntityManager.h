@@ -28,12 +28,12 @@ struct AEntityTypeCount {
     TINT m_iTotal;
 };
 
-struct TUnk7F0805A8Comparator {
+struct AEntityIdComparator {
     static TINT Compare(const TINT &a_rFirst, const TINT &a_rSecond) { return a_rFirst - a_rSecond; }
 };
 
 // Entity id to its data.
-typedef T2Map<TINT, AEntityTypeCount, TUnk7F0805A8Comparator> TUnk7F0805A8Tree;
+typedef T2Map<TINT, AEntityTypeCount, AEntityIdComparator> TUnk7F0805A8Tree;
 
 // Owns the world entities loaded from a level's TRB and indexes their ids.
 // 0x24 bytes: vtable, the empty TSingleton base (4 bytes), entity list,

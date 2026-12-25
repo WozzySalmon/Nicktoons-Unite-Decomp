@@ -50,7 +50,7 @@ public:
 
 // Creates the renderer and its system resources (the two functions at the
 // end of the unit, called when the application starts).
-class TUnk7F062284 {
+class ARendererSetup {
 public:
     TBOOL CreateRenderer();
     TBOOL CreateResources();

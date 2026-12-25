@@ -84,12 +84,12 @@ public:
 // g_oTheApp (AApplication, include/game/AApplication.h), with only its
 // state controller: one call here goes through it instead of the
 // controller's instance pointer.
-class TUnkApp {
+class AApplicationView {
 public:
     TUINT8 m_aUnk00[0x58];
     AGameStateController *m_pStateController; // 0x58
 };
-extern TUnkApp g_oTheApp;
+extern AApplicationView g_oTheApp;
 
 // The main menu (game/ATRBLoad.cpp, 0x78 bytes).
 class AFrontEndMainMenuState : public AFrontEndState {

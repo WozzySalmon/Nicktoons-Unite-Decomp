@@ -181,7 +181,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     TINT iFlag = pEnemy->TakeKnockbackFlag();
-    TUnk80195AFCObject *pTuning = g_pDoomsdayTrooperData->m_pUnkC;
+    ADoomsdayTrooperRanges *pTuning = g_pDoomsdayTrooperData->m_pUnkC;
     TFLOAT fSmall = pTuning->m_fNearDistance;
     TFLOAT fLarge = pTuning->m_fChargeMaxDistance + 5.0f;
     TINT iResult = iRoll;

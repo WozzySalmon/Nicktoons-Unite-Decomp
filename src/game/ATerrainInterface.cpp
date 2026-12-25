@@ -75,7 +75,7 @@ ATerrainInterface::~ATerrainInterface()
 
 ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
 {
-    TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
+    ATerrainModelNode *pNode = (ATerrainModelNode *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
     pNode->m_pNext = pNode;
     pNode->InsertAfter(&m_llModels50.m_oRoot);
     AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
@@ -117,7 +117,7 @@ void ATerrainInterface::RemoveSection(T2GenericSList::Node *a_pNode)
     }
 }
 
-void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
+void ATerrainInterface::LoadSections(AModelNameList *a_pArg)
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     m_fUnk48 = 10000.0f;
@@ -140,7 +140,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         else
             szName = a_pArg->m_pNameVector08->At(it.Index()).m_pBuffer;
         sName.Format("Terrain_%d", it.Index());
-        TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
+        ATerrainModelNode *pNode = (ATerrainModelNode *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
         pNode->m_pNext = pNode;
         pNode->InsertAfter(&m_llModels50.m_oRoot);
         {
@@ -200,7 +200,7 @@ void ATerrainInterface::DestroyResource()
         delete pSection;
     }
     while (!m_llModels50.IsEmpty()) {
-        TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
+        ATerrainModelNode *pNode = static_cast<ATerrainModelNode *>(m_llModels50.PopFront());
         AModelManagerView::ms_pSingleton->DestroyInstance(pNode->m_pModel);
         TFree(pNode);
     }
@@ -210,12 +210,12 @@ void ATerrainInterface::DestroyResource()
 
 void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
 {
-    T2SList<TUnk7F045FB4>::Iterator it(m_llModels50.Begin());
-    T2SList<TUnk7F045FB4>::Iterator end(m_llModels50.End());
+    T2SList<ATerrainModelNode>::Iterator it(m_llModels50.Begin());
+    T2SList<ATerrainModelNode>::Iterator end(m_llModels50.End());
     while (it != end) {
         T2GenericSList::Node *pNode = it;
         if (pNode == a_pNode) {
-            TUnk7F045FB4 *pFound = it;
+            ATerrainModelNode *pFound = it;
             m_llModels50.Erase(it);
             AModelManagerView::ms_pSingleton->DestroyInstance(pFound->m_pModel);
             TFree(pFound);

@@ -13,7 +13,7 @@
 #include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"
-#include "game/TUnk7F1972ACObject.h"
+#include "game/APlayerCollisionMaskView.h"
 #include "game/AWeaponWaterSpray.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AEntityParams.h"

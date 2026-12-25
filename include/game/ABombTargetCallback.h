@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F127678_H
-#define GAME_TUNK7F127678_H
+#ifndef GAME_ABOMBTARGETCALLBACK_H
+#define GAME_ABOMBTARGETCALLBACK_H
 
 #include "game/AEntityHash.h"
 
@@ -9,9 +9,9 @@ class APropBomb;
 // lbl_801959A0 (its vtable is lbl_800746D8; the slot is fn_7F127678, so
 // the class and the function are named after it). GCC writes the inline
 // function after this unit's static initialiser.
-class TUnk7F127678 : public AEntityHashCallback {
+class ABombTargetCallback : public AEntityHashCallback {
 public:
-    TUnk7F127678(APropBomb *a_pBomb) { m_pBomb = a_pBomb; }
+    ABombTargetCallback(APropBomb *a_pBomb) { m_pBomb = a_pBomb; }
 
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 

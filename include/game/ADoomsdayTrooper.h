@@ -96,7 +96,7 @@ public:
     // 0x43C: the behaviour's timed stun value and its counter (owner
     // pointer +0x430). The original clears both through the pair's address
     // (`addi rN,this,0x43C; ...; stw 0,4(rN)`), as an inline on the pair.
-    struct TUnk43C {
+    struct ADoomsdayStunTimer {
         // Reset is defined first: GCC 2.95 does not inline a member into an
         // inline defined before it in the class.
         void Reset()
@@ -104,7 +104,7 @@ public:
             m_fTime = 0.0f;
             m_iCount = 0;
         }
-        TUnk43C() { Reset(); }
+        ADoomsdayStunTimer() { Reset(); }
         // Counts a running time down; true once it drops below 0.
         TBOOL Tick(TFLOAT a_fDeltaTime)
         {

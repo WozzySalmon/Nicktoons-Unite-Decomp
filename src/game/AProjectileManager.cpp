@@ -231,7 +231,7 @@ void AProjectileManager::UpdateBillboards()
     }
 }
 
-TUnk7F16D7CC *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
+AProjectileShotView *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
 {
     T2DList<AProjectile> *pList = &m_aFree[a_iType];
     AProjectile *pProjectile = TNULL;
@@ -241,7 +241,7 @@ TUnk7F16D7CC *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rPos, con
         pProjectile->FireFrom(a_rPos, a_rDirection);
     }
     // The callers' view of the projectile's subclasses' fields.
-    return (TUnk7F16D7CC *)pProjectile;
+    return (AProjectileShotView *)pProjectile;
 }
 
 void AProjectileManager::Finish(AProjectile *a_pProjectile)

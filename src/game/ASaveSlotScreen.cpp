@@ -54,7 +54,7 @@ void SaveSlotChosenCallback(void *a_pData);
 
 void ASaveSlotScreen::Open()
 {
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
+    AHudSaveSlotData *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     AGUISaveSlotRecord oRecord;
 
     TUINT32 uiColour0 = (TINT)(pColours->m_fSelectedTextRed * 255.0f) << 24 |

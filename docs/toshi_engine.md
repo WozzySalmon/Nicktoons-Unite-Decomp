@@ -380,7 +380,7 @@ same order, most of them the same code (proof per class in Volcano Island's
 | `TResetMonitor`, `TResetThread`, `TTextureFactoryHAL`, `TTextureResourceHAL` | `TUnk80196104`, `TUnk7F2AF838`, `TUnk7F2B5658`, `TUnk7F2B45F4` |
 
 Similar only in role, so they keep their address: `AAnimatableObjectManager` (the model
-factory there) and `TUnk7F062758` (the entity factory).
+factory there) and `ACollisionHitBlockOwner` (the entity factory).
 
 ## Function names
 

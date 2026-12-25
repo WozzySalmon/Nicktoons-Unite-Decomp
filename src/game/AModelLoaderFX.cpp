@@ -39,7 +39,7 @@ extern TTextureResourceHAL *lbl_801958A8 __asm__("lbl_801958A8");
 
 extern TTextureResourceHAL *lbl_801958AC __asm__("lbl_801958AC");
 
-struct TUnkFXMeshData {
+struct AFXMeshFileView {
     TUINT8 m_aUnk00[0x18];
     const TCHAR *m_szMaterial; // 0x18
 };
@@ -58,7 +58,7 @@ void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMo
         // the original. See docs/prodg/loops_branches_sched.md.
         TMaterial *pMaterial = TNULL;
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
-        TUnkFXMeshData *pData = static_cast<TUnkFXMeshData *>(a_pTRB->GetSymbolAddress(szName));
+        AFXMeshFileView *pData = static_cast<AFXMeshFileView *>(a_pTRB->GetSymbolAddress(szName));
         AFXMesh *pMesh = pShader->CreateMesh(0);
         static_cast<AFXMeshHAL *>(pMesh)->Create(pData);
         pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);

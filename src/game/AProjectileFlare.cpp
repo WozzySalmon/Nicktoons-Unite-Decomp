@@ -17,7 +17,7 @@
 #include "game/AEnemy.h"
 #include "game/AProjectileManager.h"
 #include "game/AProjectileFlare.h"
-#include "game/TUnk7F1808E0.h"
+#include "game/AFlareCollisionFunctor.h"
 
 extern TPString8 g_strFlare;
 extern TPString8 g_strFlareSmoke;
@@ -133,7 +133,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection.Multiply(1.0f / fDistance);
 
-        TUnk7F1808E0 oCallback;
+        AFlareCollisionFunctor oCallback;
         oCallback.m_pOwner = this;
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(
@@ -163,7 +163,7 @@ void AProjectileFlare::SpawnFallingFlares()
         aDirs[1].RotateY(g_fHalfPi * 0.5f);
         aDirs[2].RotateY(g_fHalfPi * -0.5f);
         for (TINT i = 0; i < 3; i++) {
-            TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, m_vPosition, aDirs[i]);
+            AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, m_vPosition, aDirs[i]);
             if (pProjectile) {
                 pProjectile->SetUp(m_pShooter, 0, (void *)m_iLevel);
             }
@@ -201,7 +201,7 @@ void AProjectileFlare::StopEffects()
 void AProjectileFlare::SpawnExplosion()
 {
     if ((m_iLevel == 1 && m_iHitSomething != 0) || m_iLevel == 2) {
-        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(
+        AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(
             0xC, m_vPosition, TVector4::VEC_ZERO);
         if (pProjectile)
             pProjectile->m_pUnk40 = m_pShooter;
@@ -258,7 +258,7 @@ TFLOAT AProjectileFlare::GetShadowHeight()
     return 1.5625f;
 }
 
-inline TBOOL TUnk7F1808E0::HitNonSolidObject(ACollisionObject *a_pHit)
+inline TBOOL AFlareCollisionFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
     if (a_pHit->m_pOwner->GetClass()->IsA(pTriggerClass)) {

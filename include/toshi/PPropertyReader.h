@@ -181,20 +181,20 @@ public:
 };
 
 // The raw forms read from a TTRB property symbol.
-struct TUnk7F284EE0 {
+struct PRawPropertyName {
     const TCHAR *m_szName;     // 0x0
     const TCHAR *m_szSubName;  // 0x4
 };
 
-struct TUnk7F285290 {
+struct PRawPropertyString {
     TINT m_iUnk0;              // 0x0
     const TCHAR *m_szString;   // 0x4
 };
 
-// Raw property value record (8 bytes) converted by TUnk7F284E8C::CreateValue.
+// Raw property value record (8 bytes) converted by PRawPropertyReader::CreateValue.
 // m_iType is 0..7; the payload at +4 is read according to that tag.
 // The m_oString overlay covers the whole record (case 7 passes it to CreateString).
-struct TUnk7F2852D8Value {
+struct PRawPropertyValue {
     union {
         struct {
             TINT m_iType; // 0x0
@@ -203,35 +203,35 @@ struct TUnk7F2852D8Value {
                 TUINT32 m_uiValue;
                 TFLOAT m_fValue;
                 void *m_pSymbol;
-                TUnk7F284EE0 *m_pName;
-                struct TUnk7F284FCC *m_pArray;
+                PRawPropertyName *m_pName;
+                struct PRawPropertyArray *m_pArray;
                 const TCHAR *m_szString;
             } m_uValue; // 0x4
         } m_sRaw;
-        TUnk7F285290 m_oString; // 0x0: case 7
+        PRawPropertyString m_oString; // 0x0: case 7
     };
 };
 
-struct TUnk7F284FCC {
-    TUnk7F2852D8Value *m_pValues; // 0x0
+struct PRawPropertyArray {
+    PRawPropertyValue *m_pValues; // 0x0
     TINT m_iCount;                // 0x4
 };
 
-struct TUnk7F2854F0Entry {
-    const TUnk7F284EE0 *m_pName;       // 0x0
-    const TUnk7F2852D8Value *m_pValue; // 0x4
+struct PRawProperty {
+    const PRawPropertyName *m_pName;       // 0x0
+    const PRawPropertyValue *m_pValue; // 0x4
 };
 
-class TUnk7F284E8C {
+class PRawPropertyReader {
 public:
     static PProperties *CreateProperties(void *a_pSymbol);
-    static PPropertyName *CreateName(const TUnk7F284EE0 &a_rcName);
-    static PPropertyValueArray *CreateArray(const TUnk7F284FCC &a_rcValues);
-    static TPString8 CreateString(const TUnk7F285290 &a_rcString);
-    static PPropertyValue *CreateValue(const TUnk7F2852D8Value &a_rcValue);
+    static PPropertyName *CreateName(const PRawPropertyName &a_rcName);
+    static PPropertyValueArray *CreateArray(const PRawPropertyArray &a_rcValues);
+    static TPString8 CreateString(const PRawPropertyString &a_rcString);
+    static PPropertyValue *CreateValue(const PRawPropertyValue &a_rcValue);
 
     TINT m_iUnk0;                  // 0x0
-    TUnk7F2854F0Entry *m_pEntries; // 0x4
+    PRawProperty *m_pEntries; // 0x4
     TINT m_iCount;                  // 0x8
 };
 

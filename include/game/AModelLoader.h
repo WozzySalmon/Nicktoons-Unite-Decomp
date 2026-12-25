@@ -30,7 +30,7 @@ struct AModelFileHeader {
     TSphere m_oSphere;       // 0x10
 };
 
-struct TUnk7F0605D0Header {
+struct AModelTRBHeader {
     TUINT32 m_uiNumLODs;     // 0x0
     TFLOAT m_fUnk04;         // 0x4
     AModelFileHeader *m_pLODs; // 0x8
@@ -38,7 +38,7 @@ struct TUnk7F0605D0Header {
 
 // The "Materials" symbol: a header of four words and then the material
 // table that is copied to lbl_8010DBA0.
-struct TUnk7F0605D0Materials {
+struct AMaterialTableHeader {
     TUINT32 m_uiUnk00;       // 0x0
     TUINT32 m_uiUnk04;       // 0x4
     TINT m_iNumEntries;      // 0x8
@@ -53,9 +53,9 @@ class AModelLoader : public TObject, public TSingleton<AModelLoader> {
 
 public:
     // OpenBarnyard's MaterialNode: a 0x84-byte material record.
-    struct TUnk7F05EBC4 : public T2DList<TUnk7F05EBC4>::Node {
-        TUnk7F05EBC4() TSTRIPPED;
-        ~TUnk7F05EBC4() TSTRIPPED;
+    struct AMaterialNode : public T2DList<AMaterialNode>::Node {
+        AMaterialNode() TSTRIPPED;
+        ~AMaterialNode() TSTRIPPED;
 
         TMaterial *m_pMaterial;              // 0x8
         TCHAR m_szName[0x40];                // 0xC
@@ -68,11 +68,11 @@ public:
     };
 
     // The 0xC-byte record that points back at a MaterialNode.
-    struct TUnk7F05EBF0 : public T2DList<TUnk7F05EBF0>::Node {
+    struct AMaterialNodeRef : public T2DList<AMaterialNodeRef>::Node {
         // Empty, but it gives DeleteAll's delete its null test.
-        ~TUnk7F05EBF0() {}
+        ~AMaterialNodeRef() {}
 
-        TUnk7F05EBC4 *m_pMaterial; // 0x8
+        AMaterialNode *m_pMaterial; // 0x8
     };
 
     AModelLoader();
@@ -105,7 +105,7 @@ public:
     static ASpriteTexture *Unk7F060950();
 };
 
-inline AModelLoader::TUnk7F05EBC4::TUnk7F05EBC4()
+inline AModelLoader::AMaterialNode::AMaterialNode()
     : m_pMaterial(TNULL), m_iUseCount(0)
 {
     m_aRefs[0] = TNULL;
@@ -115,7 +115,7 @@ inline AModelLoader::TUnk7F05EBC4::TUnk7F05EBC4()
     m_aRefs[4] = TNULL;
 }
 
-inline AModelLoader::TUnk7F05EBC4::~TUnk7F05EBC4() {}
+inline AModelLoader::AMaterialNode::~AMaterialNode() {}
 
 // The 4-byte .sbss object before the material lists (AModelInstance
 // reads and sets it as a flag). Its constructor emits nothing, but it

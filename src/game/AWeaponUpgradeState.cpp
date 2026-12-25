@@ -8,7 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/AGUIPictureEntry.h"
-#include "game/TUnk7F1D4124.h"
+#include "game/AWeaponUpgradeInfoStripped.h"
 #include "game/AGameLoader.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "toshi/TTextureFactory.h"
@@ -78,7 +78,7 @@ void AWeaponUpgradeState::OnInsertion()
     m_pBackground->CreateMetalOverlay(&m_fUpgradeMeter);
     g_pT2GUI->m_pRootElement->InsertChildAfter(m_pBackground, m_pMetalBackground);
 
-    m_pPanel = new TUnk7F1D06E4(this);
+    m_pPanel = new AUpgradeMainPanel(this);
 
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
@@ -204,7 +204,7 @@ void AWeaponUpgradeState::ShowSavingPage()
         delete m_pPanel;
     }
 
-    m_pPanel = new TUnk7F1D0704(this);
+    m_pPanel = new AUpgradeSavingPanel(this);
 
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);

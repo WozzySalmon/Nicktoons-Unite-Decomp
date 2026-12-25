@@ -261,7 +261,7 @@ void ASyndicateGrunt::ClearProjectile()
 {
     if (m_pBomb != TNULL) {
         m_fBombHoldTime = 0.0f;
-        // The shock is a projectile (its vtable pointer is TUnk7F16D7CC's
+        // The shock is a projectile (its vtable pointer is AProjectileShotView's
         // word at 0x8): Unk06 (vtable offset 0x38) ends it.
         reinterpret_cast<AProjectile *>(m_pBomb)->Finish();
         m_pBomb = TNULL;

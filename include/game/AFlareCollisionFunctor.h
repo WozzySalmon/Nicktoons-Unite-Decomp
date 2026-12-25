@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F1808E0_H
-#define GAME_TUNK7F1808E0_H
+#ifndef GAME_AFLARECOLLISIONFUNCTOR_H
+#define GAME_AFLARECOLLISIONFUNCTOR_H
 
 #include "toshi/TClass.h"
 #include "toshi/TObject.h"
@@ -13,10 +13,10 @@ class AProjectileFlare;
 // functions are inline, so it has no key function: its vtable and the copies
 // of the destructor and Unk5 are local to AProjectileFlare's unit, emitted
 // after the static initialiser, and Unk03 inlines the destructor.
-class TUnk7F1808E0 : public ACollisionFunctor {
+class AFlareCollisionFunctor : public ACollisionFunctor {
 public:
     inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
-    virtual ~TUnk7F1808E0() {}
+    virtual ~AFlareCollisionFunctor() {}
 
     AProjectileFlare *m_pOwner; // 0x4
 };

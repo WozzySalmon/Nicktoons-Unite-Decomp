@@ -30,7 +30,7 @@
 #include "game/AEnemyManager.h"
 #include "game/AWalkerBossBar.h"
 #include "game/ASpawnedEnemyView.h"
-#include "game/TUnk7F0F5A7C.h"
+#include "game/AWalkerEvent.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TRefCounted.h"

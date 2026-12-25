@@ -1,4 +1,4 @@
-// Unit 0x7F0777E4-0x7F078DBC: ACharCollisionHits, TUnkVectorArray and the record finders.
+// Unit 0x7F0777E4-0x7F078DBC: ACharCollisionHits, AVectorArray and the record finders.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
@@ -107,9 +107,9 @@ extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
 // The array of plain vectors (up to 10) the ground search callback below
 // keeps (the vectors start at 0x10); the array of hit records is in
 // game/ACharCollisionHits.h.
-class TUnkVectorArray {
+class AVectorArray {
 public:
-    TUnkVectorArray() : m_iCount(0) {}
+    AVectorArray() : m_iCount(0) {}
     void Clear();
     TINT GetCount();
     TINT GetCapacity();
@@ -276,7 +276,7 @@ public:
         return TFALSE;
     }
 
-    TUnkVectorArray m_oNormals; // 0x10
+    AVectorArray m_oNormals; // 0x10
     TPString8 m_strGroup;       // 0xC0
     ACharCollisionHits *m_pHits;   // 0xC4
 };
@@ -393,17 +393,17 @@ void ACharCollisionHits::Add(const ACharCollisionHit &a_rcRecord)
     m_iCount++;
 }
 
-TINT TUnkVectorArray::GetCount() { return m_iCount; }
+TINT AVectorArray::GetCount() { return m_iCount; }
 
-TINT TUnkVectorArray::GetCapacity() { return 10; }
+TINT AVectorArray::GetCapacity() { return 10; }
 
-void TUnkVectorArray::Add(const TVector4 &a_rcVector)
+void AVectorArray::Add(const TVector4 &a_rcVector)
 {
     m_aVectors[m_iCount] = a_rcVector;
     m_iCount++;
 }
 
-void TUnkVectorArray::Clear()
+void AVectorArray::Clear()
 {
     for (TINT i = 0; i < m_iCount; i++)
         m_aVectors[i] = TVector4();

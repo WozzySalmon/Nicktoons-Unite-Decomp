@@ -35,64 +35,64 @@ void Unk7F24F49C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F24F49C");
 
 void Unk7F254618(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
 
-struct TUnk80195910Vec3 {
-    TUnk80195910Vec3() {}
-    TUnk80195910Vec3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) : m_fX(a_fX), m_fY(a_fY), m_fZ(a_fZ) {}
+struct OpcodePoint {
+    OpcodePoint() {}
+    OpcodePoint(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) : m_fX(a_fX), m_fY(a_fY), m_fZ(a_fZ) {}
     TFLOAT m_fX, m_fY, m_fZ;
 };
 
 // The base of the three collision settings objects (fn_7F2465C0 builds it).
-struct TUnk7F2465C0 {
-    TUnk7F2465C0() __asm__("fn_7F2465C0");
+struct OpcodeContainer {
+    OpcodeContainer() __asm__("fn_7F2465C0");
     TUINT8 m_aUnk00[0x10];
 };
 
-struct TUnk80195910SetA : public TUnk7F2465C0 {
-    TUnk80195910SetA() : m_vUnk14(0.0f, 0.0f, 0.0f)
+struct OpcodeSphereCache : public OpcodeContainer {
+    OpcodeSphereCache() : m_vUnk14(0.0f, 0.0f, 0.0f)
     {
         m_iUnk10 = 0;
         m_fUnk20 = 0.0f;
         m_fUnk24 = 1.1f;
     }
     TINT m_iUnk10;
-    TUnk80195910Vec3 m_vUnk14;
+    OpcodePoint m_vUnk14;
     TFLOAT m_fUnk20, m_fUnk24;
 };
 
-struct TUnk80195910SetB : public TUnk7F2465C0 {
-    TUnk80195910SetB() : m_vUnk14(0.0f, 0.0f, 0.0f), m_vUnk20(0.0f, 0.0f, 0.0f)
+struct OpcodeAABBCache : public OpcodeContainer {
+    OpcodeAABBCache() : m_vUnk14(0.0f, 0.0f, 0.0f), m_vUnk20(0.0f, 0.0f, 0.0f)
     {
         m_fUnk2C = 1.1f;
         m_iUnk10 = 0;
     }
     TINT m_iUnk10;
-    TUnk80195910Vec3 m_vUnk14;
-    TUnk80195910Vec3 m_vUnk20;
+    OpcodePoint m_vUnk14;
+    OpcodePoint m_vUnk20;
     TFLOAT m_fUnk2C;
 };
 
-struct TUnk80195910SetC : public TUnk7F2465C0 {
-    TUnk80195910SetC()
+struct OpcodeLSSCache : public OpcodeContainer {
+    OpcodeLSSCache()
     {
         m_iUnk10 = 0;
-        m_vUnk14 = TUnk80195910Vec3(0.0f, 0.0f, 0.0f);
-        m_vUnk20 = TUnk80195910Vec3(0.0f, 0.0f, 0.0f);
+        m_vUnk14 = OpcodePoint(0.0f, 0.0f, 0.0f);
+        m_vUnk20 = OpcodePoint(0.0f, 0.0f, 0.0f);
         m_fUnk30 = 1.1f;
         m_fUnk2C = 0.0f;
     }
     TINT m_iUnk10;
-    TUnk80195910Vec3 m_vUnk14;
-    TUnk80195910Vec3 m_vUnk20;
+    OpcodePoint m_vUnk14;
+    OpcodePoint m_vUnk20;
     TFLOAT m_fUnk2C, m_fUnk30;
 };
 
-struct TUnk7F2545B0 {
-    TUnk7F2545B0() __asm__("fn_7F2545B0");
+struct OpcodeRayCollider {
+    OpcodeRayCollider() __asm__("fn_7F2545B0");
     TUINT8 m_aUnk00[0x90];
 };
 
-struct TUnk7F25A8CC {
-    TUnk7F25A8CC() __asm__("fn_7F25A8CC");
+struct OpcodeSphereCollider {
+    OpcodeSphereCollider() __asm__("fn_7F25A8CC");
     TUINT8 m_aUnk00[0x44];
 };
 
@@ -101,39 +101,39 @@ struct AABBColliderView {
     TUINT8 m_aUnk00[0x88];
 };
 
-struct TUnk7F24F460 {
-    TUnk7F24F460() __asm__("fn_7F24F460");
+struct OpcodeLSSCollider {
+    OpcodeLSSCollider() __asm__("fn_7F24F460");
     TUINT8 m_aUnk00[0x50];
 };
 
-class ACollisionQuery : public TUnk7F2545B0 {
+class ACollisionQuery : public OpcodeRayCollider {
 public:
     static void *operator new(TUINT) { return TMalloc(0x24c, TNULL, TNULL, -1); }
     ACollisionQuery();
     ~ACollisionQuery();
 
-    TUnk7F2465C0 m_oUnk90;     // 0x90
+    OpcodeContainer m_oUnk90;     // 0x90
     TINT m_iUnkA0;             // 0xA0
-    TUnk7F25A8CC m_oUnkA4;   // 0xA4
-    TUnk80195910SetA m_oUnkE8; // 0xE8
+    OpcodeSphereCollider m_oUnkA4;   // 0xA4
+    OpcodeSphereCache m_oUnkE8; // 0xE8
     AABBColliderView m_oUnk110;   // 0x110
-    TUnk80195910SetB m_oUnk198; // 0x198
-    TUnk7F24F460 m_oUnk1C8;   // 0x1C8
-    TUnk80195910SetC m_oUnk218; // 0x218
+    OpcodeAABBCache m_oUnk198; // 0x198
+    OpcodeLSSCollider m_oUnk1C8;   // 0x1C8
+    OpcodeLSSCache m_oUnk218; // 0x218
 };
 
 // A collision mesh section: its two members are classes of the collision
 // library (still the original's code).
-struct TUnk7F24C23C;
+struct OpcodeCreate;
 
-struct TUnk7F251EE0 {
-    TUnk7F251EE0() __asm__("fn_7F251EE0");
-    TBOOL Unk7F251F84(TUnk7F24C23C *a_pSettings) __asm__("fn_7F251F84");
+struct OpcodeModel {
+    OpcodeModel() __asm__("fn_7F251EE0");
+    TBOOL Unk7F251F84(OpcodeCreate *a_pSettings) __asm__("fn_7F251F84");
     TUINT8 m_aUnk00[0x14];
 };
 
-struct TUnk7F251D94 {
-    TUnk7F251D94() __asm__("fn_7F251D94");
+struct OpcodeMeshInterface {
+    OpcodeMeshInterface() __asm__("fn_7F251D94");
     TBOOL Unk7F251EB4(TINT a_iUnk, TINT a_iUnk2) __asm__("fn_7F251EB4");
     TINT m_iUnk0;
     TINT m_iUnk4;
@@ -146,8 +146,8 @@ void Unk7F251F1C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
 void Unk7F251DB0(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
 
 // The settings object the collision library's build takes (0x1C bytes).
-struct TUnk7F24C23C {
-    TUnk7F24C23C() __asm__("fn_7F24C23C");
+struct OpcodeCreate {
+    OpcodeCreate() __asm__("fn_7F24C23C");
     void *m_pUnk0;
     TINT m_iUnk4;
     TINT m_iUnk8;
@@ -164,7 +164,7 @@ public:
     virtual ~ACollisionModel();
     void Reset() __asm__("Reset__15ACollisionModel");
     TBOOL Create(TINT a_iIndex, TModel *a_pSource) __asm__("Create__15ACollisionModeliP6TModel");
-    TUnk7F251EE0 *GetTree() __asm__("GetTree__15ACollisionModel");
+    OpcodeModel *GetTree() __asm__("GetTree__15ACollisionModel");
     void CollideBox(class ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pPool,
                      TINT a_iMask) __asm__("CollideBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pvi");
     TBOOL TestBox(class ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask,
@@ -179,8 +179,8 @@ public:
     TFLOAT m_fUnk10;         // and its radius
     TModel *m_pUnk14; // 0x14
     TINT m_iUnk18;
-    TUnk7F251EE0 m_oUnk1C;   // 0x1C
-    TUnk7F251D94 m_oUnk30;   // 0x30
+    OpcodeModel m_oUnk1C;   // 0x1C
+    OpcodeMeshInterface m_oUnk30;   // 0x30
 };
 
 // A fixed array of 0x20 collision mesh sections (vtable lbl_8004FC60).
@@ -252,7 +252,7 @@ TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, 
 
 // The record ACollisionManager2::CollectInBox reads: a box (centre at 0x10, extents at 0x20), the
 // query flags, the mask and the collision object to ignore.
-struct TUnk7F064734Query {
+struct ACollisionBoxQuery {
     TUINT8 m_aUnk00[0x10];
     TVector4 m_vUnk10;
     TVector4 m_vUnk20;
@@ -269,10 +269,10 @@ struct ACollisionCacheEntry {
     TUnk7F064A34 m_oUnk4;
 };
 
-class TUnk7F064734Cache {
+class ACollisionCacheView {
 public:
     ACollisionCacheEntry *NewOwner(ACollisionObject *a_pObject) __asm__("NewOwner__17ACollisionHitPooli");
-    void ReturnOwner(ACollisionCacheEntry *a_pEntry) __asm__("ReturnOwner__17ACollisionHitPoolP12TUnk7F062758");
+    void ReturnOwner(ACollisionCacheEntry *a_pEntry) __asm__("ReturnOwner__17ACollisionHitPoolP23ACollisionHitBlockOwner");
 };
 
 void CollideBox(ACollisionObject *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionCacheEntry *a_pEntry,
@@ -293,8 +293,8 @@ TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TV
 
 // The hit list the ground tests build on the stack: a count followed by
 // 0x100 empty records (each built by the record's constructor).
-struct TUnk7F063950Hits {
-    TUnk7F063950Hits() : m_iCount(0) {}
+struct AGroundTestHits {
+    AGroundTestHits() : m_iCount(0) {}
     TINT m_iCount;
     ACollisionHitRecord m_aHits[0x100];
 };
@@ -322,7 +322,7 @@ struct ACollisionQueryData {
 
 void Unk7F067DE0Bone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
 
-void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, TUnk7F251EE0 *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
+void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
 // A triangle of a collision mesh as the ray test sees it: three vertices
 // at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
@@ -335,14 +335,14 @@ struct ACollisionTriangle {
 };
 
 // The array the triangles are kept in (count first, then the pointers).
-struct TUnk7F0672DCArray {
+struct ACollisionTriangleArray {
     TINT Size() __asm__("Size__12TUnk7F064A34");
     ACollisionTriangle **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 };
 
-struct TUnk7F0672DCSet {
+struct ACollisionTriangleSet {
     TINT m_iUnk0;
-    TUnk7F0672DCArray m_oArray; // 0x4
+    ACollisionTriangleArray m_oArray; // 0x4
 };
 
 TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
@@ -350,33 +350,33 @@ TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOA
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  TUnk7F0672DCSet *a_pSet, ACollisionFunctorView *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP15TUnk7F0672DCSetP21ACollisionFunctorView");
+                  ACollisionTriangleSet *a_pSet, ACollisionFunctorView *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP21ACollisionFunctorView");
 
 // The box tests build the box in the 0x110 member of the query object: its
 // flags at 0x110, and the faces it found behind a pointer at 0x120.
-struct TUnk80195910Faces {
+struct OpcodeTouchedFaces {
     TINT m_iUnk0;
     TINT m_iCount;
     TINT *m_pItems;
 };
 
-struct TUnk80195910Box {
+struct ACollisionQueryBoxView {
     TUINT8 m_aUnk00[0x110];
     TINT m_iUnk110;
     TUINT8 m_aUnk114[0xC];
-    TUnk80195910Faces *m_pUnk120;
+    OpcodeTouchedFaces *m_pUnk120;
 };
 
-struct TUnk80195910BoxData {
+struct OpcodeBox {
     TFLOAT m_aCentre[3];
     TFLOAT m_aExtents[3];
 };
 
-void Unk7F2468BC(void *a_pBox, void *a_pUnk, TUnk80195910BoxData *a_pData, TUnk7F251EE0 *a_pMesh) __asm__("fn_7F2468BC");
+void Unk7F2468BC(void *a_pBox, void *a_pUnk, OpcodeBox *a_pData, OpcodeModel *a_pMesh) __asm__("fn_7F2468BC");
 
 void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
-ACollisionTriangle *NewBlock(void *a_pPool, TINT a_iUnk) __asm__("NewBlock__12TUnk7F062758i");
+ACollisionTriangle *NewBlock(void *a_pPool, TINT a_iUnk) __asm__("NewBlock__23ACollisionHitBlockOwneri");
 
 ACollisionManager2::ACollisionManager2()
     : m_oList()
@@ -645,7 +645,7 @@ TBOOL ACollisionManager2::CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilte
     if (fInitial <= 0.0f)
         return TFALSE;
     {
-        TUnk7F063950Hits oHits;
+        AGroundTestHits oHits;
         ACollisionObject *pHit = ms_pSingleton->CollideRay(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          10, -0xB1, 0x27);
         if (pHit && (TUINT32)(pHit->m_iOwnerKind - 1) <= 1U && *pfDistance >= 0.0f) {
@@ -660,7 +660,7 @@ TBOOL ACollisionManager2::CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilte
     }
     *pfDistance = fInitial;
     {
-        TUnk7F063950Hits oHits;
+        AGroundTestHits oHits;
         ACollisionObject *pHit = ms_pSingleton->CollideRay(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          1, -0xB1, 0x27);
         if (pHit) {
@@ -908,8 +908,8 @@ void ACollisionManager2::AddObject(ACollisionObject *a_pFilter)
 
 void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk)
 {
-    TUnk7F064734Cache *pCache = (TUnk7F064734Cache *)a_pCache;
-    TUnk7F064734Query *pQuery = (TUnk7F064734Query *)a_pQuery;
+    ACollisionCacheView *pCache = (ACollisionCacheView *)a_pCache;
+    ACollisionBoxQuery *pQuery = (ACollisionBoxQuery *)a_pQuery;
     TVector4 *pCentre = &pQuery->m_vUnk10;
     TVector4 *pExtents = &pQuery->m_vUnk20;
     ACollisionObject *pObject;

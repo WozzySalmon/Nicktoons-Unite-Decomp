@@ -78,7 +78,7 @@ public:
 // fields, and both constructors match only with the target set through a call
 // that takes a TINT. It isn't a member of the elements, which would write out
 // a copy of it with its constants.
-struct TUnk7F20E668Counter {
+struct AHudRollingCounter {
     void SetTarget(TINT a_iTarget) { m_fTarget = (TFLOAT)a_iTarget; }
 
     TFLOAT m_fTarget;         // 0x0
@@ -114,7 +114,7 @@ public:
     AGUIFadingPicture *m_pStar; // 0xD0: the star picture
     T2GUIRectangle *m_pFrameAfterStar; // 0xD4: a frame after the star
     APlayerEntity *m_pPlayer;  // 0xD8
-    TUnk7F20E668Counter m_oCounter; // 0xDC
+    AHudRollingCounter m_oCounter; // 0xDC
 };
 
 #endif

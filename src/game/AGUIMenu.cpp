@@ -86,7 +86,7 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     GetComponents(a_uiColour, iR, iG, iB, iA);
     iA = iA * 0.75f;
     m_pHighlightBar = new AGUIHighlightBar(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
-    m_pSlots = new TUnk7F20EFA4Slot[a_iCapacity];
+    m_pSlots = new AGUIMenuSlot[a_iCapacity];
     m_pHighlightBar->SetAttachment(a_iUnk2, a_iUnk3);
     m_pHighlightBar->SetDimensions(a_fWidth, a_fHeight);
     // White and opaque black as float colours: their 0.0f stays in f31 for
@@ -308,7 +308,7 @@ TINT AGUIMenu::Update(TFLOAT a_fDeltaTime)
 {
     TINT iResult = m_pHighlightBar->Update(a_fDeltaTime, &m_iInputFlags);
     m_iInputFlags = 0;
-    TUnk7F20EFA4Slot *pFound = TNULL;
+    AGUIMenuSlot *pFound = TNULL;
     void *pSelected = m_pHighlightBar->m_pSelected;
     for (TINT i = 0; i < m_iCapacity; i++) {
         if (m_pSlots[i].m_pEntry == pSelected)

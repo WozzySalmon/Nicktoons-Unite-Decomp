@@ -269,7 +269,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
     m_pShot->StartShot(vPos, 0, 1.0f);
     vPos.y += AGameplayData::ms_pSingleton->m_pEffects->m_fCleftGroundHeight;
     vDirection.Multiply(AGameplayData::ms_pSingleton->m_pEffects->m_fCleftShotSpeed);
-    TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x16, vPos, vDirection);
+    AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x16, vPos, vDirection);
     if (pShot) {
         AWeaponManager *pUpgrades = AWeaponManager::ms_pSingleton;
         TINT iWeapon = GetWeaponType();

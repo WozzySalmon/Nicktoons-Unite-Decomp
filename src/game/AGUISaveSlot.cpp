@@ -282,7 +282,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
 
     m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)g_apszFrameStyle);
     m_pFrame->m_fBorderScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fBorderScale;
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
+    AHudSaveSlotData *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_pFrame->SetColourB(Unk7F211480Colour(pColours->m_afSaveSlotGlow[0], pColours->m_afSaveSlotGlow[1], pColours->m_afSaveSlotGlow[2], 1.0f));
     m_pUnk9C->AddChildTail(m_pFrame);
     m_pLeftFrame->AddChildTail(m_pLeftHalf);
@@ -481,7 +481,7 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
 {
     m_wszText = TStringManager::String16Duplicate(a_pRecord->m_wszText, -1);
     m_wszText2 = TStringManager::String16Duplicate(a_pRecord->m_wszText2, -1);
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
+    AHudSaveSlotData *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_fMargin = a_pRecord->m_fMargin;
     TUINT32 uiSelected = Unk7F211480Colour(pColours->m_fSelectedTextRed, pColours->m_fSelectedTextGreen, pColours->m_fSelectedTextBlue, 1.0f);
     m_uiColour = Unk7F211480Colour(pColours->m_fTextRed, pColours->m_fTextGreen, pColours->m_fTextBlue, 1.0f);

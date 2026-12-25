@@ -154,7 +154,7 @@ void ASkyDome::Init(const TCHAR *a_szPath)
         m_pTRB = TNULL;
         return;
     }
-    m_pSkyData = (TUnk7F057970File *)m_pTRB->GetSymbolAddress("Main");
+    m_pSkyData = (ASkyDomeFile *)m_pTRB->GetSymbolAddress("Main");
     m_iRows = m_pSkyData->m_ucRows;
     m_iColumns = m_pSkyData->m_ucColumns;
     TINT iCount = m_iRows * m_iColumns;

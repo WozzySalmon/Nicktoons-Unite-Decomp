@@ -5,13 +5,13 @@
 
 // One of the ten controller-button records at lbl_800B7048: an array of
 // 8-byte sound/float records and the number of records.
-struct TUnk800B7048Float {
+struct AVibrationStep {
     TFLOAT m_fValue;
     TUINT8 m_aUnk04[4];
 };
 
-struct TUnk800B7048Entry {
-    const TUnk800B7048Float *m_pSounds;
+struct AVibrationPattern {
+    const AVibrationStep *m_pSounds;
     TINT m_iCount;
 };
 

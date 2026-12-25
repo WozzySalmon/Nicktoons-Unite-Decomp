@@ -5,7 +5,7 @@
 #include "toshi/T2DynamicVector.h"
 
 struct AHudPair;
-#include "game/TUnk7F0124B0.h"
+#include "game/ATaggedText.h"
 class AMissileEffect;
 class AShield;
 class ADizzyStars;
@@ -294,7 +294,7 @@ public:
     TFLOAT m_fHoldTime;                // 0x450: Danny's damage scale
     TINT m_iPossessionLocked;                  // 0x454
     APlayerMarkerHudElement *m_pPlayerMarker;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
-    TUnk7F0124B0 m_oMessage;          // 0x45C..0x4DB: the HUD message's property block
+    ATaggedText m_oMessage;          // 0x45C..0x4DB: the HUD message's property block
     TINT m_iTokens;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pChains;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
     TINT m_iJumped;                  // 0x4E4

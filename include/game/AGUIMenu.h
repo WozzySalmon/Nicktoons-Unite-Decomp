@@ -25,7 +25,7 @@ class PPropertyValue;
 class T2GUITextureSection;
 
 // The huddata colour block at AHudData+0x3C.
-class TUnk8019565C3C {
+class AHudSaveSlotData {
 public:
     TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
     TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
@@ -44,8 +44,8 @@ class AGUIHighlightBar;
 class AGUIMenuEntry;
 
 // One slot of the menu's entry array (12 bytes).
-struct TUnk7F20EFA4Slot {
-    TUnk7F20EFA4Slot() { m_pEntry = TNULL; }
+struct AGUIMenuSlot {
+    AGUIMenuSlot() { m_pEntry = TNULL; }
 
     void (*m_pCallback)(void *); // 0x0
     void *m_pData;               // 0x4
@@ -218,7 +218,7 @@ public:
     // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
     class AGUISaveSlot *AddSaveSlotEntry(const struct AGUISaveSlotRecord *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
 
-    TUnk7F20EFA4Slot *m_pSlots; // 0x0
+    AGUIMenuSlot *m_pSlots; // 0x0
     TINT m_iCount;              // 0x4: the entries added
     TINT m_iCapacity;           // 0x8
     AGUIHighlightBar *m_pHighlightBar;      // 0xC: the highlight bar

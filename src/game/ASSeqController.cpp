@@ -325,7 +325,7 @@ void ASSeqController::LoadList(const TCHAR *a_szFileName)
 {
     TString8 strUnused1;
     TString8 strUnused2("");
-    TUnk7F23B224Value oValue;
+    ASSeqActorInfo oValue;
     m_oTree.Clear();
     TQList<PProperty>::Iterator it;
     TQList<PProperty>::Iterator itEnd;

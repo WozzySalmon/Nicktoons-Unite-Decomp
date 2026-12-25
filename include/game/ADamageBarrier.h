@@ -46,15 +46,15 @@ inline const TCHAR *ADamageBarrier::UnkStripped() { return ""; }
 
 // The entity-search callback used by TouchEntitiesInside. Its vtable is the table at
 // 0x80086D10; it skips the barrier itself and accepts character entities.
-class TUnk7F15E538 : public AEntityHashCallback {
+class ABarrierTouchCallback : public AEntityHashCallback {
 public:
-    TUnk7F15E538(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
+    ABarrierTouchCallback(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity; // 0x4
 };
 
-inline TBOOL TUnk7F15E538::Accept(ANTWorldEntity *a_pEntity)
+inline TBOOL ABarrierTouchCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     if (m_pEntity == a_pEntity)
         return TFALSE;

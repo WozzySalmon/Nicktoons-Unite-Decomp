@@ -32,7 +32,7 @@ void T2Vector<AButtonHintText, 5>::PushBack(const AButtonHintText &a_rItem);
 
 // ---- AButtonHintRow: a row of menu lines from a text record ----
 
-struct TUnk7F2103A4Source {
+struct AButtonHintSource {
     const AButtonHintText *m_pLines;
     TINT m_iNumLines;
 };
@@ -43,7 +43,7 @@ extern const AButtonHintText g_aMenuText2[];
 extern const AButtonHintText g_aMenuText3[];
 extern const AButtonHintText g_aMenuText5[];
 extern const AButtonHintText g_aMenuText4[];
-extern const TUnk7F2103A4Source g_aMenuTexts[6];
+extern const AButtonHintSource g_aMenuTexts[6];
 
 // The text records GetMenuText copies: the button and text of each line
 // (global: the original has them before the functions' constants).
@@ -53,7 +53,7 @@ const AButtonHintText g_aMenuText2[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f } };
 const AButtonHintText g_aMenuText3[] = { { 1, 0x60, 1.0f } };
 const AButtonHintText g_aMenuText5[] = { { 6, 0x158, 1.0f }, { 1, 0x159, 1.0f }, { 2, 0x162, 1.0f } };
 const AButtonHintText g_aMenuText4[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f }, { 0, 0, 0.0f } };
-const TUnk7F2103A4Source g_aMenuTexts[6] = {
+const AButtonHintSource g_aMenuTexts[6] = {
     { g_aMenuText0, 2 }, { g_aMenuText1, 2 }, { g_aMenuText2, 2 }, { g_aMenuText3, 1 }, { g_aMenuText4, 3 }, { g_aMenuText5, 3 },
 };
 
@@ -116,7 +116,7 @@ void AButtonHintRow::Init(AButtonHintTexts a_oText)
 TBOOL GetMenuText(TUINT a_uiIndex, AButtonHintTexts *a_pText)
 {
     if (a_uiIndex <= 5) {
-        TUnk7F2103A4Source oSource = g_aMenuTexts[a_uiIndex];
+        AButtonHintSource oSource = g_aMenuTexts[a_uiIndex];
         const AButtonHintText *pLine = oSource.m_pLines;
         for (TINT i = 0; i < oSource.m_iNumLines; i++)
             a_pText->PushBack(pLine[i]);

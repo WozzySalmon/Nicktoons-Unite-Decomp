@@ -49,13 +49,13 @@ inline AEntityHashResult &AEntityHashResultAt(AEntityHashResult *a_pResults, TUI
 extern AEntityHash *s_pAEntityHashSingleton __asm__("lbl_801959A0");
 
 template <class T>
-class TUnk7F075134Singleton {
+class AEntityHashSingleton {
 protected:
-    TUnk7F075134Singleton() { s_pAEntityHashSingleton = static_cast<T *>(this); }
-    ~TUnk7F075134Singleton() { s_pAEntityHashSingleton = TNULL; }
+    AEntityHashSingleton() { s_pAEntityHashSingleton = static_cast<T *>(this); }
+    ~AEntityHashSingleton() { s_pAEntityHashSingleton = TNULL; }
 };
 
-class AEntityHash : public TObject, public TUnk7F075134Singleton<AEntityHash> {
+class AEntityHash : public TObject, public AEntityHashSingleton<AEntityHash> {
     TDECLARE_CLASS();
 
 public:

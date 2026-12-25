@@ -21,9 +21,9 @@ public:
 
     // A sound: its name and ID. The lookups search with a key built from
     // the name (a local of FindSound in AGUISoundFactory.cpp).
-    struct TUnk7F035610 {
-        TUnk7F035610() {}
-        TUnk7F035610(const PPropertyName &a_rcName) { m_oName0 = a_rcName; }
+    struct AGUISoundEntry {
+        AGUISoundEntry() {}
+        AGUISoundEntry(const PPropertyName &a_rcName) { m_oName0 = a_rcName; }
 
         PPropertyName m_oName0; // 0x0
         TUINT8 m_aUnk8[2];      // 0x8
@@ -32,13 +32,13 @@ public:
 
     // Ordered by name (TSortedArray negates it).
     struct SortResults {
-        TINT operator()(const TUnk7F035610 &a_rcA, const TUnk7F035610 &a_rcB) const
+        TINT operator()(const AGUISoundEntry &a_rcA, const AGUISoundEntry &a_rcB) const
         {
             return a_rcA.m_oName0.Compare(a_rcB.m_oName0);
         }
     };
 
-    typedef TSortedArray<TUnk7F035610, SortResults> SoundArray;
+    typedef TSortedArray<AGUISoundEntry, SortResults> SoundArray;
 
     SoundArray m_oSounds; // 0x4
 };

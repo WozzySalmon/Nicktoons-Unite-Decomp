@@ -164,7 +164,7 @@ void AStaticMeshManager::RemoveMesh(AStaticMesh *a_pNode)
         if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
             AStaticMeshEntry *pEntry = FindEntry((TINT)a_pNode->m_pModelInstance);
             if (--pEntry->m_sUsers == 0) {
-                AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pEntry->m_iKey);
+                AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pEntry->m_iKey);
                 pEntry->m_iKey = 0;
             }
             a_pNode->m_pModelInstance = TNULL;

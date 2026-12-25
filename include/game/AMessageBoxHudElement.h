@@ -121,11 +121,11 @@ struct AMessageBoxBack {
 
 // The background and the frame of the message box (0x294 bytes): four
 // "metalbar" pieces and four "metalcorner" pieces.
-struct TUnk7F215A70Frame {
+struct AMessageBoxFrame {
     // Defined at the end of game/AMessageBoxHudElement.cpp, after the background's
     // copy constructor: the message box's constructor calls it, and it is
     // written out of line after that copy constructor (0x7F218198).
-    TUnk7F215A70Frame();
+    AMessageBoxFrame();
 
     AMessageBoxBack m_oBack;      // 0x000
     AMessageBoxPiece m_oBar0;     // 0x054
@@ -182,7 +182,7 @@ public:
 
     TGenericListener m_oListener;   // 0x18
     TINT m_iShown;                  // 0x2C: what SetVisible was last given
-    TUnk7F215A70Frame m_oFrame;     // 0x30
+    AMessageBoxFrame m_oFrame;     // 0x30
     AMenuFont *m_pFont2C4;       // 0x2C4: the title's font
     AMenuFont *m_pFont2C8;       // 0x2C8: the text's font
     TINT m_iUnk2CC;                 // 0x2CC

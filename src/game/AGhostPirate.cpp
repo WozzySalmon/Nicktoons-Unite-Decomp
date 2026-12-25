@@ -234,7 +234,7 @@ void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         } else {
             const TClass *pClass = &AShield::ms_oClass;
             if (a_pEntity->GetClass()->IsA(pClass)) {
-                void *pOwner = ((TUnk7F0DDBACEntity *)a_pEntity)->m_pUnk160;
+                void *pOwner = ((AGhostPirateTargetView *)a_pEntity)->m_pUnk160;
                 if (pOwner == ((AAIBehaviour *)pComponents->m_pBehaviour)->GetSelectedEnemy())
                     m_iTargetIsShield = 1;
             }

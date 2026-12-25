@@ -12,17 +12,17 @@ struct AGoddardISDData {
     TFLOAT m_afUnk0[0xF]; // 0x00..0x38 (AGoddardISD::TraceBeam reads 0x38)
 };
 
-struct TUnk80195B4C00 {
+struct AGoddardISDTuning {
     TINT m_iUnk00;          // 0x00
     TFLOAT m_afUnk04[0xC];  // 0x04..0x30
 };
 
-struct TUnk80195B4C {
-    TUnk80195B4C00 *m_pTuning;   // 0x00
+struct AGoddardISDTables {
+    AGoddardISDTuning *m_pTuning;   // 0x00
     AGoddardISDData *m_pWaitTimes;   // 0x04
     AGoddardISDData *m_pRanges;   // 0x08
 };
 
-extern TUnk80195B4C *g_pGoddardISDData __asm__("g_pGoddardISDData");
+extern AGoddardISDTables *g_pGoddardISDData __asm__("g_pGoddardISDData");
 
 #endif

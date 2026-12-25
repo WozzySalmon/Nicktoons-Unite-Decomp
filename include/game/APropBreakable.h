@@ -4,7 +4,7 @@
 #include "game/APropPickupable.h"
 #include "game/ANTCharEntity.h"
 #include "game/AEnemy.h"
-#include "game/TUnk7F021524.h"
+#include "game/AAnimatableObjectView.h"
 #include "game/ATimmyWeapon.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TPString8.h"

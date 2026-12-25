@@ -4,7 +4,7 @@
 #include <new>
 #include "game/ASortedRef.h"
 
-TINT TUnk7F076214SortResults::operator()(ASortedRef *a_pFirst, ASortedRef *a_pSecond) const
+TINT ASortedRefSort::operator()(ASortedRef *a_pFirst, ASortedRef *a_pSecond) const
 {
     return Unk7F28FD20(a_pFirst->m_fDistance - a_pSecond->m_fDistance);
 }

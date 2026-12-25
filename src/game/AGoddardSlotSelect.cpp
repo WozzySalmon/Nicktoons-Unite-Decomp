@@ -65,7 +65,7 @@ void AGoddardSlotSelect::Init(AGoddardSaveState *a_pState, ASaveFile *a_pMemory)
     m_pSaveFile = a_pMemory;
 }
 
-void SlotChosenCallback(TUnk7F1D8838Data *a_pData);
+void SlotChosenCallback(AGoddardSlotCallback *a_pData);
 
 TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 {
@@ -144,7 +144,7 @@ void AGoddardSlotSelect::OnInsertion()
 {
     m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(0x151));
 
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
+    AHudSaveSlotData *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     AGUISaveSlotRecord oRecord;
 
     // The same code as the main menu's save-slot screens' (ASaveSlotScreen::Open).
@@ -274,7 +274,7 @@ void AGoddardSlotSelect::UpdateEmptySlots()
     m_pMenu148->LayOut(0, AHudData::ms_pSingleton->m_pSaveSlots->m_fMenuMargin, 0.0f, -1.0f, 50.0f);
 }
 
-void SlotChosenCallback(TUnk7F1D8838Data *a_pData)
+void SlotChosenCallback(AGoddardSlotCallback *a_pData)
 {
     TINT iIndex = a_pData->m_iIndex;
     AGoddardSlotSelect *pOwner = a_pData->m_pOwner;

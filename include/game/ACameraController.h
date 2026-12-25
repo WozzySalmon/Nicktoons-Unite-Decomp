@@ -42,7 +42,7 @@ class AAnimatableObject;
 
 // The script command Unk7F0729AC reads: three strings from 0xC (the name and
 // its two values).
-class TUnk7F0729ACCommand {
+class ACameraScriptCommand {
 public:
     TUINT8 m_aUnk00[0xC];
     const TCHAR *m_szName;   // 0xC
@@ -51,7 +51,7 @@ public:
 };
 
 // The object in g_pRenderer that Unk7F0729AC writes a float to at 0x14.
-class TUnk80195858Local {
+class ARendererFogView {
 public:
     TUINT8 m_aUnk00[0x14];
     TFLOAT m_fUnk14; // 0x14
@@ -65,7 +65,7 @@ public:
 // addresses' names.
 // The camera world (the constructor's argument, kept at 0x168): the scripted
 // camera nodes and the areas that choose between them.
-class TUnk7F06BDA4Node {
+class ACameraNode {
 public:
     TVector4 m_vTarget; // 0x00
     TVector4 m_vEye;   // 0x10
@@ -79,7 +79,7 @@ public:
 // Its functions are defined outside the class, so they are template copies
 // (fn_7F07484C is GetCount's).
 template <int N>
-class TUnk7F06BDA4Neighbours {
+class ACameraAreaNeighbours {
 public:
     TINT GetCount() const;
 
@@ -88,7 +88,7 @@ public:
 };
 
 template <int N>
-TINT TUnk7F06BDA4Neighbours<N>::GetCount() const
+TINT ACameraAreaNeighbours<N>::GetCount() const
 {
     return m_iCount;
 }
@@ -99,10 +99,10 @@ public:
 
     TINT m_iUnk00; // 0x00: matched against the nodes' 0x28
     TINT m_iId; // 0x04
-    TUnk7F06BDA4Neighbours<(0x160 - 0x0C) / 4> m_oNeighbours; // 0x08
+    ACameraAreaNeighbours<(0x160 - 0x0C) / 4> m_oNeighbours; // 0x08
 };
 
-class TUnk7F06BDA4Link {
+class ACameraLink {
 public:
     TUINT8 m_aUnk00[0x30];
     TINT m_iUnk30; // 0x30
@@ -111,11 +111,11 @@ public:
 
 class ACameraWorldView {
 public:
-    TUnk7F06BDA4Node *GetCamera(TINT a_iIndex, TINT a_iUnk) __asm__("GetCamera__11ALevelWorldii");
+    ACameraNode *GetCamera(TINT a_iIndex, TINT a_iUnk) __asm__("GetCamera__11ALevelWorldii");
 
     TUINT8 m_aUnk00[0x60];
     TINT m_iNodeCount; // 0x60
-    TUnk7F06BDA4Link *m_pLinks; // 0x64: 0x40-byte records
+    ACameraLink *m_pLinks; // 0x64: 0x40-byte records
     TUINT m_uiAreaCount; // 0x68
     ACameraArea *m_pAreas; // 0x6C
 };
@@ -159,7 +159,7 @@ public:
     virtual void Unk7F07196C(void *a_pOwner, void *a_pData); // slot 83
     virtual void Unk7F071970(void *a_pOwner, void *a_pData); // slot 84
 
-    // Slot 5 (a script command, a TUnk7F0729ACCommand for type 10): returns 1
+    // Slot 5 (a script command, a ACameraScriptCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.
     virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand);
 

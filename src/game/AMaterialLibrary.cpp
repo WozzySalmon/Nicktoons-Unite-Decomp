@@ -8,15 +8,15 @@
 
 // The "TTL" symbol of a graphics file: how many textures, then their 0x34-byte
 // descriptions (the name is at 4).
-struct TUnk7F061178Description {
+struct ATextureDescription {
     TINT m_iFormat;          // 0x0
     const TCHAR *m_szName;   // 0x4
     TUINT8 m_aUnk08[0x2C];
 };
 
-struct TUnk7F061178Textures {
+struct ATextureDescriptionList {
     TINT m_iNum;                       // 0x0
-    TUnk7F061178Description *m_pItems; // 0x4
+    ATextureDescription *m_pItems; // 0x4
 };
 
 ATexture::ATexture()
@@ -106,7 +106,7 @@ TBOOL AMaterialLibrary::Load(TTRB *a_pTRB)
 
 TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
 {
-    TUnk7F061178Textures *pTextures = static_cast<TUnk7F061178Textures *>(a_pTextures);
+    ATextureDescriptionList *pTextures = static_cast<ATextureDescriptionList *>(a_pTextures);
     TINT iCount = 0;
     Clear();
     AMaterialLibraryTextures *pArray;
@@ -115,7 +115,7 @@ TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
         AMaterialLibraryManagerList *pLoader = AMaterialLibraryManagerList::ms_pSingleton;
         pArray = &m_oTextures;
         for (; i < pTextures->m_iNum; i++) {
-            TUnk7F061178Description *pDesc = &pTextures->m_pItems[i];
+            ATextureDescription *pDesc = &pTextures->m_pItems[i];
             if (pLoader->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL)
                 iCount++;
         }
@@ -129,7 +129,7 @@ TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
     pArray->m_iCount = iCount;
     TINT iTexture = -1;
     for (TINT j = 0; j < pTextures->m_iNum; j++) {
-        TUnk7F061178Description *pDesc = &pTextures->m_pItems[j];
+        ATextureDescription *pDesc = &pTextures->m_pItems[j];
         if (AMaterialLibraryManagerList::ms_iUnk801958BC == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             AMaterialLibraryTexture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;

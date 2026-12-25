@@ -22,7 +22,7 @@
 #include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEntityParamList.h"
-#include "game/TUnk7F16B0DC.h"
+#include "game/AShakableSpawn.h"
 #include "game/AEnemyManager.h"
 #include "game/APlayerManager.h"
 #include "game/TUnk80196F54.h"
@@ -40,9 +40,9 @@ void GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TIN
 
 // The enemies the prop spawns (fn_7F16A9E8, slot 33): an AEnemy subclass
 // that keeps the prop at 0x400. Its real class is unknown.
-class TUnk7F16A9E8 : public AEnemy {
+class AShakableEnemy : public AEnemy {
 public:
-    TUnk7F16A9E8(const TPString8 &a_rName);
+    AShakableEnemy(const TPString8 &a_rName);
 
     APropShakable *m_pUnk400; // 0x400
 };
@@ -124,7 +124,7 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
         TClass *pClass = (TClass *)TClass::Find(pTarget->m_szClassName, &ANTWorldEntity::ms_oClass);
         if (!pClass)
             continue;
-        TUnk7F16B0DC record;
+        AShakableSpawn record;
         record.m_iEnemyType = GetEnemyType(pClass);
         record.m_qRotation.MatToQuat(*pTarget->m_pMatrix);
         record.m_vPosition = *pTarget->m_pVector;
@@ -191,8 +191,8 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     } else if (m_iNumSpawned < m_iNumToSpawn) {
         if (m_fShakeTime > 0.0f)
             return;
-        T2DynamicVector<TUnk7F16B0DC>::Iterator itStart = m_oVector.Begin();
-        T2DynamicVector<TUnk7F16B0DC>::Iterator itEnd = m_oVector.End();
+        T2DynamicVector<AShakableSpawn>::Iterator itStart = m_oVector.Begin();
+        T2DynamicVector<AShakableSpawn>::Iterator itEnd = m_oVector.End();
         TINT i = 0;
         for (;;) {
             TBOOL bDifferent = itStart != itEnd;
@@ -201,8 +201,8 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             i++;
             itStart.m_iIndex++;
         }
-        TUnk7F16B0DC *pRecord = &itStart.Value();
-        m_apSpawnedEnemies[m_iNumSpawned] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
+        AShakableSpawn *pRecord = &itStart.Value();
+        m_apSpawnedEnemies[m_iNumSpawned] = reinterpret_cast<AShakableEnemy *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
             pRecord->m_iEnemyType, pRecord->m_vPosition, pRecord->m_qRotation, (TINT8)pRecord->m_ucMinPickups,
             (TINT8)pRecord->m_ucMaxPickups, TNULL, (TINT8)pRecord->m_ucPickupType, pRecord->m_pTarget, 0));
         if (m_apSpawnedEnemies[m_iNumSpawned]) {

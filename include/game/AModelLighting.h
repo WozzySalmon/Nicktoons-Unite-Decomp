@@ -9,9 +9,9 @@ class ASkinRenderData;
 class TUnk7F054460;
 
 // The 0x20-byte camera description filled by fn_7F053E48.
-class TUnk7F053E80 {
+class AModelLight {
 public:
-    TUnk7F053E80() {}
+    AModelLight() {}
     void SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
                      TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16);
     // Blends the record's colour (0x14) with the global colour at
@@ -51,7 +51,7 @@ public:
     TVector4 *m_pLightColours; // 0x10
     TUnk7F054460 *m_pUnk14; // 0x14
     TFLOAT m_fUnk18;    // 0x18
-    TUnk7F053E80 *m_pLights; // 0x1C
+    AModelLight *m_pLights; // 0x1C
     TINT m_iNumLights;      // 0x20
 };
 

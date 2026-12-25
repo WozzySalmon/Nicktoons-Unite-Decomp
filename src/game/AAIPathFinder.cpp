@@ -312,7 +312,7 @@ TBOOL AAIPathFinder::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOut
     return TFALSE;
 }
 
-AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
+AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AAIPathNodeCache &a_rCache,
                                                 TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags)
 {
     if (a_rCache.m_iFilledSize == 0 ||

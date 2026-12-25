@@ -24,7 +24,7 @@ public:
 
 // The renderer's material library manager (fn_7F036BD4+0x60). Its slot 6
 // (+0x28) gives the sprite material that owns the texture resource.
-class TUnk7F036BD4Manager {
+class AMaterialLibraryManagerView {
 public:
     virtual void Unk00(); // slot 1
     virtual void Unk01(); // slot 2
@@ -50,7 +50,7 @@ public:
     static TTextureFactoryHALView *ms_pSingleton __asm__("g_pTextureFactory");
 };
 
-class TUnk801957D0 {
+class ASpriteShaderView {
 public:
     virtual void Unk00(); // slot 1
     virtual void Unk01(); // slot 2
@@ -65,7 +65,7 @@ public:
     virtual void Unk10(); // slot 11
     virtual ASpriteMaterial *Unk12(TINT); // slot 13
 
-    static TUnk801957D0 *ms_pSingleton __asm__("_t10TSingleton1Z13ASpriteShader.ms_pSingleton");
+    static ASpriteShaderView *ms_pSingleton __asm__("_t10TSingleton1Z13ASpriteShader.ms_pSingleton");
 };
 
 // The GUI's texture factory (0x24 bytes), in src/game/AGUITextureFactory.cpp.

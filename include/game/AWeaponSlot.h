@@ -34,13 +34,13 @@ public:
 // keeps the declaration readable; the class adds no data of its own.
 typedef T2GenericRedBlackTree TUnk7F196928Base;
 
-class TUnk7F196C18;
+class AWeaponNameKey;
 
-class TUnk7F196928 : public TUnk7F196928Base {
+class AWeaponNameMap : public TUnk7F196928Base {
 public:
-    TUnk7F196928() {}
-    TUnk7F196928(T2Allocator *a_pAllocator);
-    ~TUnk7F196928();
+    AWeaponNameMap() {}
+    AWeaponNameMap(T2Allocator *a_pAllocator);
+    ~AWeaponNameMap();
 
     // The tree's iterator, as in T2RedBlackTree: a node pointer with the
     // successor step. Only the functions below use it.
@@ -70,22 +70,22 @@ public:
     void Erase(Iterator a_oIt, Iterator a_oEnd);
     void Clear();
     // Inserts a copy of the value and returns its node.
-    Iterator InsertValue(const TUnk7F196C18 &a_rValue);
+    Iterator InsertValue(const AWeaponNameKey &a_rValue);
     // Inserts the name and index.
     Iterator Insert(TCHAR *const &a_rpzName, const TINT &a_riIndex);
 };
 
-// The tree the block keeps at 0x260: TUnk7F196928 with an out-of-line
+// The tree the block keeps at 0x260: AWeaponNameMap with an out-of-line
 // constructor (fn_7F196978) and destructor (fn_7F1969A8) of its own, which
 // only call the base's.
-class TUnk7F1969A8 : public TUnk7F196928 {
+class AWeaponSlotMap : public AWeaponNameMap {
 public:
-    TUnk7F1969A8(T2Allocator *a_pAllocator); // fn_7F196978
-    ~TUnk7F1969A8();
+    AWeaponSlotMap(T2Allocator *a_pAllocator); // fn_7F196978
+    ~AWeaponSlotMap();
 };
 
 // The 0x18-byte tree node: the generic node plus a name and an index.
-class TUnk7F196AFCNode {
+class AWeaponNameNode {
 public:
     T2GenericRedBlackTreeNode m_oBase; // 0x0
     const TCHAR *m_pzName; // 0x10
@@ -93,11 +93,11 @@ public:
 };
 
 // A tiny value object used by fn_7F196C18.
-class TUnk7F196C18 {
+class AWeaponNameKey {
 public:
-    TUnk7F196C18() {}
-    TUnk7F196C18(TCHAR *a_pzName, TINT a_iIndex) : m_pzName(a_pzName), m_iIndex(a_iIndex) {}
-    TUnk7F196C18(const TUnk7F196C18 &a_rOther) : m_pzName(a_rOther.m_pzName), m_iIndex(a_rOther.m_iIndex) {}
+    AWeaponNameKey() {}
+    AWeaponNameKey(TCHAR *a_pzName, TINT a_iIndex) : m_pzName(a_pzName), m_iIndex(a_iIndex) {}
+    AWeaponNameKey(const AWeaponNameKey &a_rOther) : m_pzName(a_rOther.m_pzName), m_iIndex(a_rOther.m_iIndex) {}
 
     TCHAR *m_pzName;
     TINT m_iIndex;
@@ -123,7 +123,7 @@ public:
     AWeaponSlot *m_apGroups[4]; // 0x240..0x250
     // 0x250: each group's first slot by its number (grows by 10).
     TKeyedArray<TINT, AWeaponSlot *> m_oGroups;
-    TUnk7F1969A8 m_oWeaponNames;      // 0x260..0x278
+    AWeaponSlotMap m_oWeaponNames;      // 0x260..0x278
     TINT m_aiCurrentWeapons[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };
 

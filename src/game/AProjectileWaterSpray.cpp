@@ -48,7 +48,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
         (&pParticle->m_fUnk6C)[i] = vDirection.AsArray()[i];
 
     TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
-    TUnk8008C780Obj oCallback;
+    AProjectileCollisionFunctor oCallback;
     oCallback.m_pProjectile = this;
     ACollisionHitList oHits;
 
@@ -131,7 +131,7 @@ void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
 }
 
 
-inline TBOOL TUnk8008C780Obj::HitNonSolidObject(ACollisionObject *a_pHit)
+inline TBOOL AProjectileCollisionFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pOwner->IsA(&APropTrigger::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pOwner;

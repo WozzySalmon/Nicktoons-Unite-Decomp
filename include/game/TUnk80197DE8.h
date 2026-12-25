@@ -5,10 +5,10 @@
 
 // The two task ids in .sdata2 that AEnemySchedule::SetKnockbackInterrupts registers as
 // interrupts of every schedule.
-struct TUnk7F0C591CInterrupts {
+struct AKnockbackInterrupts {
     TINT m_aiUnk[2];
 };
 
-extern const TUnk7F0C591CInterrupts lbl_80197DE8 __asm__("lbl_80197DE8");
+extern const AKnockbackInterrupts lbl_80197DE8 __asm__("lbl_80197DE8");
 
 #endif

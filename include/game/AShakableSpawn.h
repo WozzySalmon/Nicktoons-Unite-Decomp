@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F16B0DC_H
-#define GAME_TUNK7F16B0DC_H
+#ifndef GAME_ASHAKABLESPAWN_H
+#define GAME_ASHAKABLESPAWN_H
 
 #include "game/AEntityParamList.h"
 #include "toshi/TPString8.h"
@@ -12,17 +12,17 @@
 // The quaternion a new record starts with (in .bss).
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
-class TUnk7F16B0DC {
+class AShakableSpawn {
 public:
     // A new record. The string is built from a null pointer: that test of the
     // pointer, folded away, keeps the destructor's null apart from this one
     // (see TPString8(TPooledString8 *)).
-    TUnk7F16B0DC()
+    AShakableSpawn()
         : m_iEnemyType(-1), m_vPosition(TVector4::VEC_ZERO), m_qRotation(g_oIdentityQuat), m_ucMinPickups(1), m_ucMaxPickups(1), m_ucPickupType(2),
           m_strTargetName(TNULL), m_pTarget(TNULL)
     {
     }
-    TUnk7F16B0DC(const TUnk7F16B0DC &a_rOther)
+    AShakableSpawn(const AShakableSpawn &a_rOther)
         : m_iEnemyType(a_rOther.m_iEnemyType), m_vPosition(a_rOther.m_vPosition), m_qRotation(a_rOther.m_qRotation),
           m_ucMinPickups(a_rOther.m_ucMinPickups), m_ucMaxPickups(a_rOther.m_ucMaxPickups), m_ucPickupType(a_rOther.m_ucPickupType)
     {
@@ -31,8 +31,8 @@ public:
     }
     // Plain member-by-member copy: fn_7F16B0DC stores a 0 at +0x34 before
     // copying the pooled string. Defining it inline keeps GCC from emitting
-    // a separate __as__12TUnk7F16B0DC... for main's PushBack(const T&).
-    void operator=(const TUnk7F16B0DC &a_rOther)
+    // a separate __as__14AShakableSpawn... for main's PushBack(const T&).
+    void operator=(const AShakableSpawn &a_rOther)
     {
         m_iEnemyType = a_rOther.m_iEnemyType;
         m_vPosition = a_rOther.m_vPosition;

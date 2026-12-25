@@ -53,7 +53,7 @@ extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 
 extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
-static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
+static const AAmbientColour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 

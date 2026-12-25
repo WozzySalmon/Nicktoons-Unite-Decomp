@@ -23,9 +23,9 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The four lists the world keeps while it loads (0x60 bytes). Its implicit
 // destructor is out of line (0x7F06D118).
-class TUnk7F06A114Lists {
+class ALevelPackLists {
 public:
-    TUnk7F06A114Lists()
+    ALevelPackLists()
         : m_oModels(&g_oGlobalAllocator, 0x40, 0x40), m_oKeyLibraries(&g_oGlobalAllocator, 0x20, 0x20),
           m_oTextureLibraries(&g_oGlobalAllocator, 4, 4), m_oTerrainSections(&g_oGlobalAllocator, 4, 4)
     {
@@ -145,7 +145,7 @@ enum {
 
 // One phase material slot (0x14 bytes): two texture objects and three
 // textures.
-struct TUnk7F06A114Phase {
+struct APhaseMaterialSlot {
     ASkinMaterialHAL *m_pMaterialA; // 0x00
     ASkinMaterialHAL *m_pMaterialB; // 0x04
     ATextureLibrary *m_pTexture08;     // 0x08
@@ -154,7 +154,7 @@ struct TUnk7F06A114Phase {
 };
 
 // The time a loading step took and the memory it used.
-struct TUnk7F06A114Step {
+struct ALoadStepStats {
     TFLOAT m_fTime; // 0x0
     TUINT m_uiMem;  // 0x4
 };
@@ -194,7 +194,7 @@ public:
     // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
     void DestroyPhaseMaterials();
     // The phase material slot (fn_7F06CDA0).
-    TUnk7F06A114Phase *GetPhase(TINT a_iIndex);
+    APhaseMaterialSlot *GetPhase(TINT a_iIndex);
     // The camera of an index: with a_iMode 1 the one it hands over to, if any
     // (fn_7F06CDB0).
     ALevelCameraBase *GetCamera(TINT a_iIndex, TINT a_iMode);
@@ -208,11 +208,11 @@ public:
     TUINT32 m_uiNumRegions;            // 0x68
     ACameraRegion *m_pRegions;    // 0x6C
     TUINT8 m_aUnk70[4];                // 0x70
-    TUnk7F06A114Lists m_oLists;        // 0x74
+    ALevelPackLists m_oLists;        // 0x74
     TINT m_iLoadingStep;                     // 0xD4: the step the loader is at
-    TUnk7F06A114Step m_aSteps[33];     // 0xD8: each step's time and memory
+    ALoadStepStats m_aSteps[33];     // 0xD8: each step's time and memory
     TINT m_iCreatesPlayers;                    // 0x1E0
-    TUnk7F06A114Phase m_aPhases[2];    // 0x1E4
+    APhaseMaterialSlot m_aPhases[2];    // 0x1E4
     TINT m_iPhaseTextures;                    // 0x20C
     TINT m_iLevelTextures;                    // 0x210
     TUnk7F23FA40 *m_pLoader;          // 0x214: the NTA file being read

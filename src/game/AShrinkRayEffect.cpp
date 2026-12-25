@@ -73,7 +73,7 @@ void AShrinkRayEffect::UpdateSpread(TFLOAT a_fDeltaTime)
 
 TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
 {
-    TUnk7F1E28BCCandidate aoCandidates[4];
+    AShrinkRayCandidate aoCandidates[4];
     TINT iFound = 0;
     if (m_iCount == 0) {
         aoCandidates[0].m_iIndex = -1;

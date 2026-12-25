@@ -21,20 +21,20 @@
 
 
 // The object whose destructor is fn_7F013530; its vtable is in this unit.
-class TUnk7F013530Base {
+class AControllerListenerBase {
 public:
     TUINT32 m_auiUnk00[5]; // 0x0..0x13
 };
 
-class TUnk7F013530 : public TUnk7F013530Base {
+class TUnk7F013530 : public AControllerListenerBase {
 public:
     virtual ~TUnk7F013530();
 };
 
 // The device list node walked by fn_7F013228 (AInputDeviceManager's
 // m_oActiveDevices at 0xC).
-struct TUnk7F013228Node {
-    TUnk7F013228Node *m_pNext; // 0x0
+struct AInputDeviceNode {
+    AInputDeviceNode *m_pNext; // 0x0
     void *m_pUnk04;            // 0x4
     void *m_pUnk08;            // 0x8
 };
@@ -54,7 +54,7 @@ struct AControllerRecord {
 // pointers: AddController's record goes through a temporary (a conversion
 // to void *) before PushBack, and the list's address is taken before the
 // `new` in PushBack's argument.
-class TUnk7F013FC0List {
+class AControllerRecordList {
 public:
     TINT Size() const;
     void *&At(TINT a_iIndex);
@@ -107,7 +107,7 @@ public:
     TUINT8 m_aUnk6A[0x256];       // 0x6A..0x2BF
     TINT m_iResumesOnReturn;               // 0x2C0
     TINT m_iSoundWasPaused;               // 0x2C4
-    TUnk7F013FC0List m_oRecords;  // 0x2C8
+    AControllerRecordList m_oRecords;  // 0x2C8
 };
 
 inline AControllerRemovedState::AControllerRemovedState() { m_oRecords.m_iLast = -1; }
@@ -126,6 +126,6 @@ void RumbleAllDevices();
 void RumblePlayer(TINT a_iController);
 void RumbleDevice(TObject *a_pDevice);
 void *Begin(void *a_pOut, void *a_pHead);
-void End(TUnk7F013228Node **a_pOut, TUnk7F013228Node *a_pEnd);
+void End(AInputDeviceNode **a_pOut, AInputDeviceNode *a_pEnd);
 
 #endif

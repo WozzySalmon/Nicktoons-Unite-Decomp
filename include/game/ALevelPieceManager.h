@@ -58,7 +58,7 @@ public:
     TINT m_iItemSize;          // 0x4
     TINT m_iBlockItems;        // 0x8
     TINT m_iCount;             // 0xC
-    TUnk7F1ACPtrVec m_vBlocks; // 0x10
+    ABlockPointerVector m_vBlocks; // 0x10
 
     void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };

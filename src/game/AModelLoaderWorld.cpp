@@ -33,7 +33,7 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
 
-struct TUnkWorldMeshData {
+struct AWorldMeshFileView {
     TUINT8 m_aUnk00[0x28];
     const TCHAR *m_szMaterial; // 0x28
 };
@@ -47,7 +47,7 @@ void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
     for (; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
-        TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
+        AWorldMeshFileView *pData = static_cast<AWorldMeshFileView *>(a_pTRB->GetSymbolAddress(szName));
         AWorldMesh *pMesh = pShader->CreateMesh(0);
         static_cast<AWorldMeshHAL *>(pMesh)->Create(reinterpret_cast<AWorldMeshData *>(pData));
         TMaterial *pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, TNULL);

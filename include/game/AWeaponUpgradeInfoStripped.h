@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F1D4124_H
-#define GAME_TUNK7F1D4124_H
+#ifndef GAME_AWEAPONUPGRADEINFOSTRIPPED_H
+#define GAME_AWEAPONUPGRADEINFOSTRIPPED_H
 
 #include "toshi/Defines.h"
 
@@ -7,7 +7,7 @@
 // and removed by the original linker; their strings remain in this unit's
 // .rodata. Their addresses are the four functions that return them in
 // game/AUpgradeLists.cpp.
-class TUnk7F1D4124 {
+class AWeaponUpgradeInfoStripped {
 public:
     static const TCHAR *UnkStripped1() TSTRIPPED;
     static const TCHAR *UnkStripped2() TSTRIPPED;
@@ -15,9 +15,9 @@ public:
     static const TCHAR *UnkStripped4() TSTRIPPED;
 };
 
-inline const TCHAR *TUnk7F1D4124::UnkStripped1() { return "Jimmy"; }
-inline const TCHAR *TUnk7F1D4124::UnkStripped2() { return "Danny"; }
-inline const TCHAR *TUnk7F1D4124::UnkStripped3() { return "Timmy"; }
-inline const TCHAR *TUnk7F1D4124::UnkStripped4() { return "Bob"; }
+inline const TCHAR *AWeaponUpgradeInfoStripped::UnkStripped1() { return "Jimmy"; }
+inline const TCHAR *AWeaponUpgradeInfoStripped::UnkStripped2() { return "Danny"; }
+inline const TCHAR *AWeaponUpgradeInfoStripped::UnkStripped3() { return "Timmy"; }
+inline const TCHAR *AWeaponUpgradeInfoStripped::UnkStripped4() { return "Bob"; }
 
 #endif

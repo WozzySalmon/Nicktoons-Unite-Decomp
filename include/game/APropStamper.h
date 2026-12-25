@@ -11,8 +11,8 @@ class APropStamper : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
 public:
-    struct TUnk1B8 {
-        TBOOL operator==(const TUnk1B8 &a_rOther) const { return m_pEntity == a_rOther.m_pEntity; }
+    struct AStamperTarget {
+        TBOOL operator==(const AStamperTarget &a_rOther) const { return m_pEntity == a_rOther.m_pEntity; }
 
         ANTWorldEntity *m_pEntity; // 0x0
         TUINT8 m_aUnk4[0xC];     // 0x4
@@ -44,7 +44,7 @@ public:
     TUINT8 m_aUnk188[0x8];                                 // 0x188
     TVector4 m_vUnk190;                                    // 0x190
     T2DynamicVector<ANTWorldEntity *> m_oHitEntities;            // 0x1A0
-    T2DynamicVector<TUnk1B8> m_oRespawning;                     // 0x1B8
+    T2DynamicVector<AStamperTarget> m_oRespawning;                     // 0x1B8
     ACollisionHitPool m_oHitPool;                                 // 0x1D0
     TINT m_iStamperBone;                                         // 0x200
     TUINT8 m_aUnk204[0xC];                                  // 0x204

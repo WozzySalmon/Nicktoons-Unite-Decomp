@@ -23,7 +23,7 @@ const TCHAR *const s_apszLoadingScreens[4][4] = {
 ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass)
 {
     m_pLevelWorld = TNULL;
-    m_oLoadParams = *(TUnk5C *)a_pUnk;
+    m_oLoadParams = *(ALoadingScreenParams *)a_pUnk;
     m_iCreatesPlayers = a_iUnkAC;
     m_pClassB0 = a_pClass;
     m_pPictureB4 = TNULL;
@@ -256,7 +256,7 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_pLevelWorld->UpdateLoading(a_fDeltaTime)) {
         PrintLoadingTimes(m_pLevelWorld);
-        TUnk7F009CF8 *pNew = (TUnk7F009CF8 *)m_pClassB0->CreateObject();
+        ANextWorldStateView *pNew = (ANextWorldStateView *)m_pClassB0->CreateObject();
         pNew->m_pUnk58 = m_pLevelWorld;
         m_pLevelWorld = TNULL;
         AGameStateController::ms_pSingleton->Shutdown();

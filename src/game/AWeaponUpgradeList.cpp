@@ -303,7 +303,7 @@ void AWeaponUpgradeList::StartPanelFadeOut()
     }
 }
 
-void TUnk7F1D1780::SetAlpha(TFLOAT a_fAlpha)
+void APackedColour::SetAlpha(TFLOAT a_fAlpha)
 {
     TUINT32 uiColour = m_uiValue;
     TUINT32 uiR = uiColour >> 24;
@@ -340,7 +340,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
     m_pCursorText->m_uiFlags &= ~1;
     m_pFrame->SetColourA(m_iColourA);
     m_pFrame->SetColourB(m_iColourB);
-    TUnk7F1D1780 oColour;
+    APackedColour oColour;
     oColour.m_uiValue = m_iColourB;
     oColour.SetAlpha(m_fAlpha);
     for (TINT i = 0; i < m_iCount; i++)
@@ -876,7 +876,7 @@ void AWeaponUpgradeItem::UpdateUpgradeBars()
         TFLOAT fRatio = (TFLOAT)iHave / (TFLOAT)iTotal;
         if (i <= 2) {
             m_apProgressBars[i]->SetDimensions(m_aBarSizes[i].x * fRatio, m_aBarSizes[i].y);
-            TUnk7F1D1780 oColour;
+            APackedColour oColour;
             oColour.m_uiValue = g_uiUnk801974C4;
             oColour.SetAlpha(0.5f);
             m_apProgressBars[i]->m_iColour = oColour.m_uiValue;

@@ -14,8 +14,8 @@
 // network nodes being made into a path at 0x80. The class registration and
 // the functions below are in game/AAIPathFinder.cpp. The names of the path
 // entry points are the ones main's header already gives (OpenToshi's).
-struct TUnk7F1BF6C0 {
-    TUnk7F1BF6C0() : m_iFilledSize(0) {}
+struct AAIPathNodeCache {
+    AAIPathNodeCache() : m_iFilledSize(0) {}
 
     AAINode *m_apNodes[3]; // 0x00
     TUINT8 m_aUnk0C[4];         // 0x0C..0x0F
@@ -39,15 +39,15 @@ public:
     TINT PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode, AAIPath *a_pPath);
     TINT PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath);
     TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
-    AAINode *GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
+    AAINode *GetClosestReachableNode(const TVector4 &a_rvPosition, AAIPathNodeCache &a_rCache,
                                          TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags);
     TBOOL Triangulate(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind);
     TBOOL IsBlocked(TINT a_eProbeResult);
 
     AAIMoveProbe *m_pProbe;               // 0x18: found by ResetComponent
     TINT m_iMoveMask;                        // 0x1C: 0xFF at construction
-    TUnk7F1BF6C0 m_oStartCache;           // 0x20
-    TUnk7F1BF6C0 m_oEndCache;             // 0x50
+    AAIPathNodeCache m_oStartCache;           // 0x20
+    AAIPathNodeCache m_oEndCache;             // 0x50
     T2DynamicVector<AAINode *> m_oNodes; // 0x80
 } __attribute__((aligned(16))); // 0xA0 bytes: the original's TVector4 is 16-aligned
 

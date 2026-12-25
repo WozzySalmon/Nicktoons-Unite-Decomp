@@ -22,7 +22,7 @@ class ALevelWorld;
 // after their instance pointers or the functions that build them.
 
 // The 0x50 bytes copied from the source state into the loading screen.
-struct TUnk5C {
+struct ALoadingScreenParams {
     TUINT32 m_aWords[0x14];
 };
 
@@ -30,7 +30,7 @@ struct TUnk5C {
 
 // The state created from the class at ALoadingScreenState+0xB0: its
 // constructor leaves +0x58 clear, and OnUpdate puts the old world there.
-class TUnk7F009CF8 : public TObject {
+class ANextWorldStateView : public TObject {
 public:
     TUINT8 m_aUnk04[0x54];
     ALevelWorld *m_pUnk58; // 0x58
@@ -141,7 +141,7 @@ public:
     virtual void OnDeactivate();
 
     ALevelWorld *m_pLevelWorld;         // 0x58
-    TUnk5C m_oLoadParams;           // 0x5C
+    ALoadingScreenParams m_oLoadParams;           // 0x5C
     TINT m_iCreatesPlayers;                      // 0xAC
     TClass *m_pClassB0;                 // 0xB0
     AGUIBackdrop *m_pPictureB4;         // 0xB4

@@ -56,55 +56,55 @@ public:
 };
 
 // Builds the job's object from its TRB (fn_7F23F294).
-class TUnk7F23F294 : public ASaveLoadJob {
+class AStreamTexturesStep : public ASaveLoadJob {
 public:
-    virtual ~TUnk7F23F294() {}
+    virtual ~AStreamTexturesStep() {}
     virtual void Process();
 
-    class TUnk7F23F250 *m_pJob; // 0x10
+    class AStreamTexturesJob *m_pJob; // 0x10
 };
 
-class TUnk7F23F250 : public TTRBStreamJob {
+class AStreamTexturesJob : public TTRBStreamJob {
 public:
     virtual void Process();
 
     void *m_unk50;              // 0x50
-    TUnk7F23F294 m_oStep54;     // 0x54
+    AStreamTexturesStep m_oStep54;     // 0x54
 };
 
 // Loads the job's model from its TRB (fn_7F23F340).
-class TUnk7F23F340 : public ASaveLoadJob {
+class AStreamModelStep : public ASaveLoadJob {
 public:
-    virtual ~TUnk7F23F340() {}
+    virtual ~AStreamModelStep() {}
     virtual void Process();
 
-    class TUnk7F23F2D8 *m_pJob; // 0x10
+    class AStreamModelJob *m_pJob; // 0x10
 };
 
-class TUnk7F23F2D8 : public TTRBStreamJob {
+class AStreamModelJob : public TTRBStreamJob {
 public:
     virtual void Process();
 
     TModel *m_pModel50;         // 0x50: made by CreateModel from the file name
-    TUnk7F23F340 m_oStep54;     // 0x54
+    AStreamModelStep m_oStep54;     // 0x54
 };
 
 // Gives the loaded model to the job's managed model and marks the job done
 // (fn_7F23F3BC).
-class TUnk7F23F3BC : public ASaveLoadJob {
+class AStreamManagedModelStep : public ASaveLoadJob {
 public:
-    virtual ~TUnk7F23F3BC() {}
+    virtual ~AStreamManagedModelStep() {}
     virtual void Process();
 
-    class TUnk7F23F36C *m_pJob; // 0x10
+    class AStreamManagedModelJob *m_pJob; // 0x10
 };
 
-class TUnk7F23F36C : public TUnk7F23F2D8 {
+class AStreamManagedModelJob : public AStreamModelJob {
 public:
     virtual void Process();
 
     TManagedModel *m_pModelRef68;  // 0x68
-    TUnk7F23F3BC m_oStep6C;        // 0x6C
+    AStreamManagedModelStep m_oStep6C;        // 0x6C
     T2GenericDList::Node *m_pNextStep; // 0x80: another step to queue, if any
 };
 

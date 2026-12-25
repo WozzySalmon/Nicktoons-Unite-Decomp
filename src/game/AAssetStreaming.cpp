@@ -85,7 +85,7 @@ void AKeyframeLibStreamJob::Process()
 
 // fn_7F23F208 is AKeyframeLibStreamJob::Process above
 // fn_7F23F250
-void TUnk7F23F250::Process()
+void AStreamTexturesJob::Process()
 {
     m_oStep54.m_pJob = this;
     m_unk50 = 0;
@@ -94,13 +94,13 @@ void TUnk7F23F250::Process()
 }
 
 // fn_7F23F294
-void TUnk7F23F294::Process()
+void AStreamTexturesStep::Process()
 {
     m_pJob->m_unk50 = AMaterialLibraryManagerList::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
 }
 
 // fn_7F23F2D8
-void TUnk7F23F2D8::Process()
+void AStreamModelJob::Process()
 {
     m_pModel50 = TRenderInterface::ms_pSingleton->CreateModel(m_szFileName, 0);
     m_oStep54.m_pJob = this;
@@ -109,15 +109,15 @@ void TUnk7F23F2D8::Process()
 }
 
 // fn_7F23F340
-void TUnk7F23F340::Process()
+void AStreamModelStep::Process()
 {
     m_pJob->m_pModel50->LoadTRB(m_pJob->m_pTRB);
 }
 
 // fn_7F23F36C
-void TUnk7F23F36C::Process()
+void AStreamManagedModelJob::Process()
 {
-    TUnk7F23F2D8::Process();
+    AStreamModelJob::Process();
     AAssetStreaming *pQueue = AAssetStreaming::ms_pSingleton;
     pQueue->AddActiveJob(&m_oStep6C);
     if (m_pNextStep != TNULL)
@@ -125,7 +125,7 @@ void TUnk7F23F36C::Process()
 }
 
 // fn_7F23F3BC
-void TUnk7F23F3BC::Process()
+void AStreamManagedModelStep::Process()
 {
     m_pJob->m_pModelRef68->SetModel(m_pJob->m_pModel50);
     m_pJob->m_bIsProcessed = TTRUE;

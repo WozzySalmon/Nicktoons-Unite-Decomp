@@ -9,7 +9,7 @@ class AAnimatableObject;
 class TPString8;
 class ANTWorldEntity;
 class AProjectileDoodleBob;
-class TUnk7F021524;
+class AAnimatableObjectView;
 class ANamedAnimation;
 class AGeneralTuning;
 class ADoodleTargetList;

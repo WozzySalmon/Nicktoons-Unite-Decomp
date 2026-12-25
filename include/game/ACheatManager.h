@@ -7,7 +7,7 @@
 
 // The input sequences ACheatManager recognises: ten button IDs, their count
 // and the callback to run when the last ones match.
-struct TUnk80195698Sequence {
+struct ACheatSequence {
     TINT m_aDoodads[10]; // 0x0
     TINT m_iCount;       // 0x28
     void (*m_pCallback)(); // 0x2C

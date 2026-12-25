@@ -8,7 +8,7 @@
 
 // The property list's entries: 0x14 bytes each, the name and its length at
 // the start, the type at 8 and the value at 0x10 (a byte at 0x13).
-struct TUnk7F069E78Entry {
+struct AEntityParamEntry {
     const TCHAR *m_szName; // 0x0: TNULL for an empty entry
     TINT m_iLength;        // 0x4
     TINT m_iType;          // 0x8
@@ -25,7 +25,7 @@ struct TUnk7F069E78Entry {
 
 // Entry a_i of the list, with the offset first in the address as the
 // original has it.
-#define ENTRY(a_i) (*(TUnk7F069E78Entry *)((a_i) * sizeof(TUnk7F069E78Entry) + (TUINT)m_pUnk8))
+#define ENTRY(a_i) (*(AEntityParamEntry *)((a_i) * sizeof(AEntityParamEntry) + (TUINT)m_pUnk8))
 
 // Each reader below searches the list for the property with the name (the
 // same length and the same letters, ignoring the case) and reads its value.
@@ -38,7 +38,7 @@ AEntityParam *AEntityParams::FindParam(const char *a_pName) const
     TINT iLength = TStringManager::String8Length(a_pName);
     for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i))
-            return (AEntityParam *)&((TUnk7F069E78Entry *)m_pUnk8)[i];
+            return (AEntityParam *)&((AEntityParamEntry *)m_pUnk8)[i];
     }
     return TNULL;
 }

@@ -1,15 +1,15 @@
-// Unit 0x7F1E2298-0x7F1E28BC: TUnk7F1E2298 (include/game/TUnk7F1E2298.h) and
+// Unit 0x7F1E2298-0x7F1E28BC: AWanderingOffset (include/game/AWanderingOffset.h) and
 // the function at 0x7F1E2370.
 #include <new>
-#include "game/TUnk7F1E2298.h"
+#include "game/AWanderingOffset.h"
 #include "game/ARandom.h"
 
-TUnk7F1E2298::TUnk7F1E2298(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC)
+AWanderingOffset::AWanderingOffset(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC)
 {
     Init(a_f0, a_f4, a_f8, a_fC);
 }
 
-void TUnk7F1E2298::Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD)
+void AWanderingOffset::Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD)
 {
     m_fRange = a_f0;
     m_fMaxSpeedSq = a_f4 * a_f4;
@@ -19,14 +19,14 @@ void TUnk7F1E2298::Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD)
     Reset();
 }
 
-void TUnk7F1E2298::Reset()
+void AWanderingOffset::Reset()
 {
     m_fTimeSinceStep = 0.0f;
     m_vOffset = TVector4::VEC_ZERO;
     m_vVelocity = TVector4::VEC_ZERO;
 }
 
-void TUnk7F1E2298::Update(TFLOAT a_fDelta)
+void AWanderingOffset::Update(TFLOAT a_fDelta)
 {
     m_fTimeSinceStep += a_fDelta;
     while (m_fStepTime < m_fTimeSinceStep) {

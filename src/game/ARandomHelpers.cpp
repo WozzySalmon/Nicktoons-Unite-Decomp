@@ -60,7 +60,7 @@ TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TI
 
 // Stand-in, not code: the 0.0f follows the two helpers' int-to-float
 // constants in the original's .rodata.
-TFLOAT TUnk7F1AA84C::UnkStrippedZero()
+TFLOAT ARandomHelpersStripped::UnkStrippedZero()
 {
     return 0.0f;
 }

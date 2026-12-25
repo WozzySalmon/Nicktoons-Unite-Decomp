@@ -13,11 +13,11 @@ struct ASortedRef {
 };
 
 // The list's order: below 0, a_pFirst goes before a_pSecond.
-struct TUnk7F076214SortResults {
+struct ASortedRefSort {
     TINT operator()(ASortedRef *a_pFirst, ASortedRef *a_pSecond) const;
 };
 
-typedef T2SortedVector<ASortedRef *, T2DynamicVector<ASortedRef *>, TUnk7F076214SortResults> TUnk7F076240List;
+typedef T2SortedVector<ASortedRef *, T2DynamicVector<ASortedRef *>, ASortedRefSort> TUnk7F076240List;
 
 // Adds the a_iCount elements to the sorted list.
 void PushRefs(ASortedRef *a_pElems, TINT a_iCount, TUnk7F076240List *a_pList);

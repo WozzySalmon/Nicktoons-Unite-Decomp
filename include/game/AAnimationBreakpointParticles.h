@@ -26,8 +26,8 @@ class AParticleManager;
 struct AParticleQuadBatch;
 
 // An int that starts at 0 when its owner is made.
-struct TUnkFxZero {
-    TUnkFxZero() { m_iValue = 0; }
+struct AZeroInt {
+    AZeroInt() { m_iValue = 0; }
     union {
         TINT m_iValue;
         void *m_pValue;
@@ -107,10 +107,10 @@ public:
     TNodeList<AParticleLibraryNode> m_oListB24;     // 0x24
     TNodeList<AParticleDefinitionNode> m_oListC34;     // 0x34
     TNodeList<AParticleDefinitionNode> m_oListC44;     // 0x44
-    TUnkFxZero m_oParticlePool;                   // 0x54
+    AZeroInt m_oParticlePool;                   // 0x54
     TNodeList<AParticle> m_oFreeParticles; // 0x58
     TNodeList<AParticleMaterialNode> m_oListD68;     // 0x68
-    TUnkFxZero m_oDefinitionNodes;                   // 0x78
+    AZeroInt m_oDefinitionNodes;                   // 0x78
     TUINT8 m_aUnk7C[4];
     // 0x80: the six axis directions, then each frame the view's planes
     // turned around (fn_7F21F6E0).
@@ -141,9 +141,9 @@ inline AParticleManagerSingleton::~AParticleManagerSingleton()
 
 // The object at AAnimationBreakpointParticles+0x8. Its three functions only
 // need that address, so their names are their addresses.
-class TUnk7F026294 {
+class AParticleTargetOption {
 public:
-    TUnk7F026294();
+    AParticleTargetOption();
     TBOOL Create(const PProperties *a_pProperties);
     AAnimatableObject *Unk7F026334(AAnimatableObject *a_pObject);
 
@@ -164,7 +164,7 @@ public:
     virtual TBOOL Create(const PProperties *a_pProperties);
     virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
-    TUnk7F026294 m_oUnk08;             // 0x8
+    AParticleTargetOption m_oUnk08;             // 0x8
     TINT m_iMode;                      // 0x10
     TPString8 m_strBone;              // 0x14
     TPString8 m_strDoubleSided;              // 0x18

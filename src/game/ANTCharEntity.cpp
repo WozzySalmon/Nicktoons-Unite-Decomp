@@ -152,12 +152,12 @@ static inline void SetModelScale(AModelInstance *a_pModel, TVector4 a_vScale) { 
 // Slot 126's four values per state (the last four arguments of
 // fn_7F082520 in slot 144). A plain struct: the original's table has no
 // constructor loop, and its dynamic initialiser clears each entry first.
-struct TUnkStateParams {
+struct AStateParams {
     TFLOAT x, y, z, w;
 };
 
 // An animation event record: its name is the pooled string at 0x8.
-struct TUnkBreakpointEvent {
+struct ABreakpointEventView {
     TUINT8 m_aUnk00[8];
     TPString8 m_strName;
 };
@@ -658,7 +658,7 @@ TBOOL ANTCharEntity::AnimationEventCallback(void *a_pCaller, void *a_pOwner, voi
 TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, AAnimationEventsView *a_pList)
 {
     for (TINT i = 0, iCount = a_pList->GetCount(); i < iCount; i++) {
-        TUnk7F19D954Entry *pEntry = &a_pList->m_aEntries[i];
+        AAnimationEventView *pEntry = &a_pList->m_aEntries[i];
         switch (pEntry->m_iType) {
         case 0:
             OnEntityBreakpoint(a_pBreakpoint, pEntry);
@@ -764,7 +764,7 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     TINT iState = GetState();
     if (iState != 0x14) {
         if (iState == 0x17) {
-            const TPString8 &rName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName;
+            const TPString8 &rName = static_cast<ABreakpointEventView *>(a_pEntry)->m_strName;
             if (rName == g_strJumpEndSTATIC || rName == g_strJumpEndKarateSTATIC) {
                 ReturnToIdle(1);
                 AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
@@ -784,12 +784,12 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             }
         }
     } else {
-        if (g_strJumpUp == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
-            g_strJumpUpSTATIC == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
-            g_strJumpUpKarateSTATIC == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName)
+        if (g_strJumpUp == static_cast<ABreakpointEventView *>(a_pEntry)->m_strName ||
+            g_strJumpUpSTATIC == static_cast<ABreakpointEventView *>(a_pEntry)->m_strName ||
+            g_strJumpUpKarateSTATIC == static_cast<ABreakpointEventView *>(a_pEntry)->m_strName)
             SetState(0x16, -1.0f);
     }
-    TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
+    TPooledString8 *pName = static_cast<ABreakpointEventView *>(a_pEntry)->m_strName.GetPtr();
     if (pName == s_strANTCharEntityKnockDown.m_oString.GetPtr()) {
         reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(s_strANTCharEntityRestart.m_oString);
         return;
@@ -820,7 +820,7 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
 void ANTCharEntity::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
     static const TFLOAT s_fScale = g_fPi * 4.0f;
-    static TUnkStateParams s_aParams[3] = {
+    static AStateParams s_aParams[3] = {
         { g_fTwoPi, 0.1f, 18.0f, 18.0f },
         { s_fScale, 0.1f, 18.0f, 18.0f },
         { g_fPi, 0.1f, 21.0f, 19.0f },
@@ -1431,7 +1431,7 @@ TBOOL ANTCharEntity::CanStandOn(ANTWorldEntity *a_pOther)
 // direction becomes the weighted mean of the steps between the samples.
 void ANTCharEntity::UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime)
 {
-    TUnkTrailState *pState = m_apTrails[a_iIndex];
+    ATrailState *pState = m_apTrails[a_iIndex];
     pState->m_fTimer -= a_fDeltaTime;
     if (pState->m_fTimer > 0.0f)
         return;
@@ -1473,7 +1473,7 @@ void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
     if (m_apTrails[a_iIndex] == TNULL && a_iOn != 0) {
         TUINT8 *pState = new TUINT8[0x30];
         TUtil::MemClear(pState, 0x30);
-        m_apTrails[a_iIndex] = (TUnkTrailState *)pState;
+        m_apTrails[a_iIndex] = (ATrailState *)pState;
         m_apTrailPoints[a_iIndex] = new T2SList<AWeaponTrail>;
         for (TINT i = 0; i < 0x14; i++) {
             AWeaponTrail *pNode = new AWeaponTrail;
@@ -1484,7 +1484,7 @@ void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
         m_apTrails[a_iIndex]->m_iOn = 1;
         return;
     }
-    TUnkTrailState *pState = m_apTrails[a_iIndex];
+    ATrailState *pState = m_apTrails[a_iIndex];
     if (pState != TNULL && pState->m_iOn != 0 && a_iOn == 0) {
         T2SList<AWeaponTrail> *pList = m_apTrailPoints[a_iIndex];
         pList->DeleteAll();

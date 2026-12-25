@@ -216,7 +216,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A second base's vtable**: ProDG reuses the base's own vtable when the derived class overrides nothing from it, and a fresh copy has the subobject offset (e.g. `-0x18`) in slot 0. A local vtable with the base's exact slots and a 0 in slot 0 is an intermediate class; give it one `inline virtual` slot redeclared with the base function's `__asm__` name and no body (game/AAIMoveProbe.cpp, `TUnk80097BC0`). Local vtables of classes with only inline virtuals come out in the reverse order of the class declarations.
 
 <!-- archive: L1073-L1073 -->
-- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `AFreezeRayFunctor`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
+- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `AFreezeRayFunctor`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `AFlareCollisionFunctor`).
 
 <!-- archive: L1074-L1074 -->
 - **A class with only inline virtual functions** (`#pragma interface` header + `#pragma implementation "NAME.h"` in one unit): the unit emits the vtable, then the inline members in declaration order. Definitions with `__asm__` labels have to be `inline` outside the class body.
@@ -225,7 +225,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A base class that must not emit its own vtable**: don't define its virtuals as `Base::Fn` (that makes the base's vtable appear in `.rodata`). Declare the slots in the derived class (same asm labels) and define them `inline` after it: they are emitted with the derived vtable, in declaration order.
 
 <!-- archive: L1076-L1076 -->
-- **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`TUnk801958E8Singleton`).
+- **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`ACollisionManager2Singleton`).
 
 <!-- archive: L1077-L1078 -->
 - **Min of three floats through pointer variables** (`pfY = &v.y; pfZ = &v.z; pfMax = pfY; if (!(*pfY >= *pfZ)) pfMax = pfZ; pfR = &v.x; if (!(*pfR >= *pfMax)) pfR = pfMax;`) gives the original's loads-then-addresses order; the `&v.y`-then-`v.y >= v.z` form makes an `lfsu`.
@@ -626,7 +626,7 @@ look at what is missing, extra, or in another order:
   class's own constructor) is written before an inline defined later in the
   file (the background's copy constructor). The original has them the other
   way round: the constructor was declared and defined `inline` after the
-  copy constructor (`TUnk7F215A70Frame::TUnk7F215A70Frame() {}` at the end
+  copy constructor (`AMessageBoxFrame::AMessageBoxFrame() {}` at the end
   of game/AMessageBoxHudElement.cpp); its code is the same.
 
 <!-- archive: L2724-L2726 -->
@@ -726,7 +726,7 @@ look at what is missing, extra, or in another order:
   unit's functions, in the order they were first needed (AModelLoader's
   `DeleteAll` and its unnamed `Clear` copy).
   APropStamper linked the same way: its vector's explicit specialisations
-  (`T2DynamicVector<TUnk1B8>`, with an `operator==` on the element for
+  (`T2DynamicVector<AStamperTarget>`, with an `operator==` on the element for
   `Find`) and two stand-in stack functions became header template members
   (`TStack::Count()`/`AtUnsafe()`), and all fell into the original order.
 - **An empty inline constructor standing in for an out-of-line one** (`T()

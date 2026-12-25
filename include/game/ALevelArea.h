@@ -14,10 +14,10 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The vector of block pointers inside a block stack (0x14 bytes). Its
 // destructor is not virtual and is inline in every function that destroys a
-// stack: TUnk7F1ACPtrVec::Clear is the template's Clear (the elements are pointers).
-class TUnk7F1ACPtrVec : public T2GenericDynamicVector {
+// stack: ABlockPointerVector::Clear is the template's Clear (the elements are pointers).
+class ABlockPointerVector : public T2GenericDynamicVector {
 public:
-    ~TUnk7F1ACPtrVec()
+    ~ABlockPointerVector()
     {
         Clear();
         if (m_pAllocator != TNULL)
@@ -52,7 +52,7 @@ public:
     TINT m_iItemSize;        // 0x4
     TINT m_iBlockItems;      // 0x8
     TINT m_iCount;           // 0xC
-    TUnk7F1ACPtrVec m_vBlocks; // 0x10: the elements pointer is at 0x20
+    ABlockPointerVector m_vBlocks; // 0x10: the elements pointer is at 0x20
 
     void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };
@@ -89,7 +89,7 @@ public:
     TINT m_iItemSize;         // 0x4
     TINT m_iBlockItems;       // 0x8
     TINT m_iCount;            // 0xC
-    TUnk7F1ACPtrVec m_vBlocks; // 0x10: the elements pointer is at 0x20
+    ABlockPointerVector m_vBlocks; // 0x10: the elements pointer is at 0x20
 
     void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };

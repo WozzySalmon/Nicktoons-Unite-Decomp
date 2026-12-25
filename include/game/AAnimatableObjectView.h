@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F021524_H
-#define GAME_TUNK7F021524_H
+#ifndef GAME_AANIMATABLEOBJECTVIEW_H
+#define GAME_AANIMATABLEOBJECTVIEW_H
 
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"
@@ -9,7 +9,7 @@
 // counted model at 0x3C is the only part its code reads. (It is an
 // AAnimatableObject, include/game/AAnimatableObject.h, whose model ref is
 // private.)
-class TUnk7F021524 {
+class AAnimatableObjectView {
 public:
     TRef<ANamedAnimationSet> GetNamedRef() const { return m_oRef28; }
 

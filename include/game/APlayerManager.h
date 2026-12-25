@@ -14,7 +14,7 @@ class ANTWorldEntity;
 
 // The players and their controllers: the object in lbl_80195D14 (its unit
 // is not decompiled yet). Only the members decompiled units use.
-struct TUnk80195D14Device {
+struct AInputDeviceView {
     TINT m_iPort; // GetPortOf
     TINT m_iSubPort; // Unk7F027DA0Dev
 };
@@ -118,7 +118,7 @@ public:
     T2Array<TINT, 4> m_aiControllers; // 0x14
     // 0x24: per player, two words from AInputDeviceManager for its input device
     // (-1 for none; set by SetController).
-    T2Array<TUnk80195D14Device, 4> m_aDevices;
+    T2Array<AInputDeviceView, 4> m_aDevices;
     T2Array<TINT, 4> m_aiUnk44;    // 0x44: cleared by the constructor
     TUINT8 m_aUnk54[0x60 - 0x54];
     // 0x60: per player, the slots around that player that enemies claim

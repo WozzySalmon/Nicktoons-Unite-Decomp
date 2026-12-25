@@ -27,7 +27,7 @@ T2Vector<AHudPlayerIcon *, 4>::Iterator T2Vector<AHudPlayerIcon *, 4>::End();
 AHudPlayerIconRow::AHudPlayerIconRow(TFLOAT a_fSpacing)
     : m_fSpacing(a_fSpacing)
 {
-    TUnk8019565C38 *pScales = AHudData::ms_pSingleton->m_pPlayerIcons;
+    AHudPlayerIconData *pScales = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_aEntries[0].m_iPlayer = 3;
     m_aEntries[0].m_fScale = pScales->m_fIconScale0;
     m_aEntries[1].m_iPlayer = 1;
