@@ -21,7 +21,7 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 
     void DestroyViewports();
-    void Render();
+    void Render(TFLOAT a_fDeltaTime);
     TINT GetCurrentViewport() const;
     void SetUpCamera(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
                      const AFreeCamera &a_rInfo);

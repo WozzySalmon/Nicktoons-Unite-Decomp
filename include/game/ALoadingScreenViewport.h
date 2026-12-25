@@ -43,12 +43,4 @@ public:
     TINT m_iHeight;            // 0x538
 };
 
-// Creates the renderer and its system resources (the two functions at the
-// end of the unit, called when the application starts).
-class ARendererSetup {
-public:
-    TBOOL CreateRenderer();
-    TBOOL CreateResources();
-};
-
 #endif

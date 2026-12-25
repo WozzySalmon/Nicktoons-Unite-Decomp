@@ -74,7 +74,7 @@ void AMultiViewportManager::DestroyViewports()
     m_iCurrentViewport = 0;
 }
 
-void AMultiViewportManager::Render()
+void AMultiViewportManager::Render(TFLOAT a_fDeltaTime)
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     for (TINT i = 0; i < m_iNumViewports; i++) {

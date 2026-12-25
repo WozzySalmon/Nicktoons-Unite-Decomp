@@ -66,48 +66,15 @@
 #include "toshi/TGCBuffer.h"
 #include "game/ALoadingScreenViewport.h"
 #include "game/AEffectManagers.h"
+#include "game/AMoviePlayer.h"
+#include "game/AGUIRenderObject.h"
+#include "game/AParticleManager.h"
 
-
-// The movie player's slots up to the one this unit calls.
-class AMoviePlayerSlots {
-public:
-    TUINT8 m_aUnk00[0x20];
-    virtual ~AMoviePlayerSlots();
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual TBOOL Unk05() = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
-    virtual void Unk08() = 0;
-    virtual void Unk09() = 0;
-    virtual void Unk10(TFLOAT a_fDeltaTime) = 0;
-    static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
-};
 
 extern ALightingData *g_pLightingData;
 
-// The renderer's slots as the update uses them (slot 5 takes the frame time).
-class TRenderInterfaceSlots {
-public:
-    virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
-    virtual void Unk03() = 0;
-    virtual void Unk04() = 0;
-    virtual void Unk05(TFLOAT a_fDeltaTime) = 0;
-    virtual void Unk06() = 0;
-    virtual void Unk07() = 0;
-};
-
 
 void Unk7F2BA864(T2GUI *a_pGUI) __asm__("fn_7F2BA864");
-
-void Update(AModelManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__13AModelManagerf");
-
-// The viewport manager's update, which the original calls with the frame time in f1.
-void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Render__21AMultiViewportManager");
 
 extern AModelManager *g_pModelManager;
 
@@ -120,41 +87,6 @@ static inline void DestroyShader(T *a_pShader)
     delete a_pShader;
 }
 
-// What the GUI manager's render objects expose here (AGUIRenderObject.h
-// itself can't be included: ProDG stops silently on it in this unit).
-class AGUIRenderObject {
-public:
-    TViewport *GetViewport();
-};
-
-class AGUIRenderHandler {
-public:
-    void SetRenderObject(AGUIRenderObject *a_pUnk4);
-    // Declared (empty): with it a local is an ordinary stack object and
-    // each call forms its address again (addi r3,r1,8); without it the
-    // 8-byte local is a DImode candidate whose address GCC keeps in a
-    // saved register.
-    ~AGUIRenderHandler() {}
-    TUINT8 m_aUnk00[8];
-};
-
-void BeginGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("BeginGUI__17AGUIRenderHandler");
-
-void PaintGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("PaintGUI__17AGUIRenderHandler");
-
-void EndGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("EndGUI__17AGUIRenderHandler");
-
-
-void Render(AModelManager *a_pThis) __asm__("Render__13AModelManager");
-
-void Update(void *a_pThis) __asm__("Update__16AParticleManager");
-
-
-void Render(ASkyDome *a_pThis) __asm__("Render__8ASkyDome");
-
-extern void *g_pEffectManagers;
-
-extern void *g_pParticleManager;
 
 extern TINT g_iSceneInitialised;
 
@@ -214,23 +146,23 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         return;
     }
     TINT iUnk74 = g_oTheApp.m_iInGame;
-    TRenderInterfaceSlots *pRenderer = (TRenderInterfaceSlots *)TRenderInterface::ms_pSingleton;
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TBOOL bPlayer = TTRUE;
-    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
+    AMoviePlayer *pSingleton = AMoviePlayer::ms_pSingleton;
     if (pSingleton == TNULL)
         bPlayer = TFALSE;
-    AMoviePlayerSlots *pPlayer = TNULL;
+    AMoviePlayer *pPlayer = TNULL;
     if (bPlayer)
         pPlayer = pSingleton;
     TINT iMovie = 0;
     if (pPlayer != TNULL) {
-        if (pPlayer->Unk05() != 0)
+        if (pPlayer->IsMoviePlaying() != 0)
             iMovie = 1;
     }
     ThrowFrameEvent();
     TGCBuffer::Unk7F2B3964();
-    pRenderer->Unk05(a_fDeltaTime);
-    pRenderer->Unk06();
+    pRenderer->Update(a_fDeltaTime);
+    pRenderer->BeginScene();
     if (iMovie == 1)
         RenderMovie(a_fDeltaTime);
     if (iUnk74 == 1 && iMovie == 0) {
@@ -241,9 +173,9 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             if (g_oTheApp.m_iPaused == 0) {
                 TINT iData;
                 m_oEmitter.Throw(&iData);
-                ::Update(g_pModelManager, a_fDeltaTime);
+                g_pModelManager->Update(a_fDeltaTime);
             }
-            Render(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
+            AMultiViewportManager::ms_pSingleton->Render(a_fDeltaTime);
         } else {
             AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
@@ -269,13 +201,13 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         }
         Unk7F2BA864(g_pT2GUI);
     }
-    pRenderer->Unk07();
+    pRenderer->EndScene();
 }
 
 TBOOL ARenderer::Init()
 {
     TOrderTable::CreateStaticData(0x244, 0x7D0);
-    return ((ARendererSetup *)this)->CreateRenderer() == 1;
+    return CreateRenderer() == 1;
 }
 
 // The fog colour from 0 to 255. The name is made up.
@@ -384,7 +316,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     if (g_oTheApp.m_iPaused == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
-        ::Update(g_pModelManager, a_fDeltaTime);
+        g_pModelManager->Update(a_fDeltaTime);
     }
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TViewport *pViewport = m_pViewport;
@@ -437,11 +369,11 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bUnk1)
             AProjectileManager::ms_pSingleton->UpdateBillboards();
         TBOOL bUnk2 = TTRUE;
-        if (g_pEffectManagers == TNULL)
+        if (AEffectManagers::ms_pSingleton == TNULL)
             bUnk2 = TFALSE;
         if (bUnk2)
-            ((AEffectManagers *)g_pEffectManagers)->UpdateManagerBillboards();
-        Render(g_pModelManager);
+            AEffectManagers::ms_pSingleton->UpdateManagerBillboards();
+        g_pModelManager->Render();
         TBOOL bModels = TTRUE;
         if (AStaticMeshManager::ms_pSingleton == TNULL)
             bModels = TFALSE;
@@ -450,7 +382,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         ATerrainInterface::ms_pSingleton->UpdateSections();
         if (m_pSky != TNULL && g_pLightingData->m_ucShowsSky != 0) {
             m_pSky->Update(a_fDeltaTime);
-            Render(m_pSky);
+            m_pSky->Render();
         }
     }
     if (g_iSceneInitialised == 0) {
@@ -460,7 +392,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bTerrain == TTRUE)
             ATerrainInterface::ms_pSingleton->UpdateSections();
     }
-    ::Update(g_pParticleManager);
+    AParticleManager::ms_pSingleton->Update();
     pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
     pStack->Pop();
     pViewport->End();
@@ -480,11 +412,11 @@ void ARenderer::RenderGUIObject(TINT a_iIndex, TFLOAT)
     pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
     pViewport->m_pRenderCtx->SetAmbientColour(1.0f, 1.0f, 1.0f);
     pViewport->Begin();
-    AGUIRenderHandler oUnk;
-    oUnk.SetRenderObject(pObject);
-    BeginGUI(&oUnk, pViewport);
-    PaintGUI(&oUnk, pViewport);
-    EndGUI(&oUnk, pViewport);
+    AGUIRenderHandler oHandler;
+    oHandler.SetRenderObject(pObject);
+    oHandler.BeginGUI(pViewport);
+    oHandler.PaintGUI(pViewport);
+    oHandler.EndGUI(pViewport);
     pViewport->End();
     pRenderer->BeginEndSceneHAL();
     pRenderer->SetCurrentContext(pOld);
@@ -492,12 +424,12 @@ void ARenderer::RenderGUIObject(TINT a_iIndex, TFLOAT)
 
 void ARenderer::RenderMovie(TFLOAT a_fDeltaTime)
 {
-    TBOOL bPlayer = AMoviePlayerSlots::ms_pSingleton != TNULL;
-    AMoviePlayerSlots *pPlayer = TNULL;
+    TBOOL bPlayer = AMoviePlayer::ms_pSingleton != TNULL;
+    AMoviePlayer *pPlayer = TNULL;
     if (bPlayer)
-        pPlayer = AMoviePlayerSlots::ms_pSingleton;
+        pPlayer = AMoviePlayer::ms_pSingleton;
     if (pPlayer != TNULL)
-        pPlayer->Unk10(a_fDeltaTime);
+        pPlayer->Render(a_fDeltaTime);
 }
 
 void ARenderer::Unk7F056808(TFLOAT) {}

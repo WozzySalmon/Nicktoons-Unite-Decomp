@@ -78,7 +78,7 @@ AGUIRenderObject *AGUIRenderHandler::GetRenderObject()
     return m_pRenderObject;
 }
 
-TINT AGUIRenderHandler::BeginGUI()
+TINT AGUIRenderHandler::BeginGUI(TViewport *a_pViewport)
 {
     TGUIScreen *pScreen = GetRenderObject()->GetGUISystem();
     if (pScreen != TNULL)
@@ -86,7 +86,7 @@ TINT AGUIRenderHandler::BeginGUI()
     return 1;
 }
 
-TINT AGUIRenderHandler::PaintGUI()
+TINT AGUIRenderHandler::PaintGUI(TViewport *a_pViewport)
 {
     AGUIRenderObject *pRenderObject = GetRenderObject();
     TGUIScreen *pScreen = pRenderObject->GetGUISystem();
@@ -99,7 +99,7 @@ TINT AGUIRenderHandler::PaintGUI()
     return 1;
 }
 
-TINT AGUIRenderHandler::EndGUI()
+TINT AGUIRenderHandler::EndGUI(TViewport *a_pViewport)
 {
     TGUIScreen *pScreen = GetRenderObject()->GetGUISystem();
     if (pScreen != TNULL)

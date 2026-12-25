@@ -33,8 +33,9 @@
 #include "game/ASkinMaterial.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
+#include "game/AApplication.h"
 
-TBOOL ARendererSetup::CreateRenderer()
+TBOOL ARenderer::CreateRenderer()
 {
     TRenderGCInterface *pRender = new TRenderGCInterface;
     pRender->m_bCreateSystemResources = TFALSE;
@@ -44,7 +45,7 @@ TBOOL ARendererSetup::CreateRenderer()
     return TTRUE;
 }
 
-TBOOL ARendererSetup::CreateResources()
+TBOOL ARenderer::CreateResources()
 {
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
     pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "VFactories", TNULL), 0);

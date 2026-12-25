@@ -183,6 +183,8 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     TBOOL Init();
     TBOOL CreateShaders();
+    TBOOL CreateRenderer();
+    TBOOL CreateResources();
     void Shutdown();
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.

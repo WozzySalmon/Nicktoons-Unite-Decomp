@@ -13,11 +13,12 @@ class AGUIRenderObject;
 // render object. Its functions are in this unit.
 class AGUIRenderHandler {
 public:
+    ~AGUIRenderHandler() {}
     void SetRenderObject(AGUIRenderObject *a_pRenderObject);
     AGUIRenderObject *GetRenderObject();
-    TINT BeginGUI();
-    TINT PaintGUI();
-    TINT EndGUI();
+    TINT BeginGUI(TViewport *a_pViewport);
+    TINT PaintGUI(TViewport *a_pViewport);
+    TINT EndGUI(TViewport *a_pViewport);
 
     TUINT8 m_aUnk00[4];            // 0x0
     AGUIRenderObject *m_pRenderObject;    // 0x4
