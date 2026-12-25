@@ -55,6 +55,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
+#include "game/ACharacterHudElement.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
@@ -202,23 +203,23 @@ void ALevelWorld::CreatePlayers()
     pTimmy->CreateMessageBox();
     pDanny->CreateMessageBox();
     pBob->CreateMessageBox();
-    AHudPair oPosJimmy(pHud->m_fJimmyX, pHud->m_fJimmyY);
-    AHudPair oSizeJimmy(pHud->m_fJimmyNameX, pHud->m_fJimmyNameY);
+    TVector2 oPosJimmy(pHud->m_fJimmyX, pHud->m_fJimmyY);
+    TVector2 oSizeJimmy(pHud->m_fJimmyNameX, pHud->m_fJimmyNameY);
     pJimmy->CreateHUD(oPosJimmy, oSizeJimmy, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fJimmyAngle, 8, 8, 1);
-    ((ACharacterHudElement *)pJimmy->m_iHudElement)->SetWeaponAttachment(7, 7);
-    ((ACharacterHudElement *)pJimmy->m_iHudElement)->SetWeaponScale(pHud->m_fJimmyScale);
-    AHudPair oPosTimmy(pHud->m_fTimmyX, pHud->m_fTimmyY);
-    AHudPair oSizeTimmy(pHud->m_fTimmyNameX, pHud->m_fTimmyNameY);
+    ((ACharacterHudElement *)pJimmy->m_pHudElement)->SetWeaponAttachment(7, 7);
+    ((ACharacterHudElement *)pJimmy->m_pHudElement)->SetWeaponScale(pHud->m_fJimmyScale);
+    TVector2 oPosTimmy(pHud->m_fTimmyX, pHud->m_fTimmyY);
+    TVector2 oSizeTimmy(pHud->m_fTimmyNameX, pHud->m_fTimmyNameY);
     pTimmy->CreateHUD(oPosTimmy, oSizeTimmy, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fTimmyAngle, 2, 2, 0);
-    ((ACharacterHudElement *)pTimmy->m_iHudElement)->SetWeaponScale(pHud->m_fTimmyScale);
-    AHudPair oPosDanny(pHud->m_fDannyX, pHud->m_fDannyY);
-    AHudPair oSizeDanny(pHud->m_fDannyNameX, pHud->m_fDannyNameY);
+    ((ACharacterHudElement *)pTimmy->m_pHudElement)->SetWeaponScale(pHud->m_fTimmyScale);
+    TVector2 oPosDanny(pHud->m_fDannyX, pHud->m_fDannyY);
+    TVector2 oSizeDanny(pHud->m_fDannyNameX, pHud->m_fDannyNameY);
     pDanny->CreateHUD(oPosDanny, oSizeDanny, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fDannyAngle, 7, 7, 0);
-    ((ACharacterHudElement *)pDanny->m_iHudElement)->SetWeaponScale(pHud->m_fDannyScale);
-    AHudPair oPosBob(pHud->m_fBobX, pHud->m_fBobY);
-    AHudPair oSizeBob(pHud->m_fBobNameX, pHud->m_fBobNameY);
+    ((ACharacterHudElement *)pDanny->m_pHudElement)->SetWeaponScale(pHud->m_fDannyScale);
+    TVector2 oPosBob(pHud->m_fBobX, pHud->m_fBobY);
+    TVector2 oSizeBob(pHud->m_fBobNameX, pHud->m_fBobNameY);
     pBob->CreateHUD(oPosBob, oSizeBob, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fBobAngle, 5, 5, 1);
-    ((ACharacterHudElement *)pBob->m_iHudElement)->SetWeaponScale(pHud->m_fBobScale);
+    ((ACharacterHudElement *)pBob->m_pHudElement)->SetWeaponScale(pHud->m_fBobScale);
     pJimmy->SetHumanControlled(0);
     pBob->SetHumanControlled(0);
     pDanny->SetHumanControlled(0);

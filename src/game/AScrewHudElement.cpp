@@ -9,6 +9,9 @@
 #include "toshi/TRenderInterface.h"
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
+#include "game/AScrewHudElement.h"
+#include "game/AGUIMaterialPicture.h"
+#include "game/AInGameHud.h"
 
 AScrewHudElement::AScrewHudElement()
     : AHudElement(2)

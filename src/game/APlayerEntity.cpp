@@ -93,6 +93,9 @@
 #include "game/ASSeqController.h"
 #include "game/APropPlayerTeleport.h"
 #include "game/AHudData.h"
+#include "game/ACharacterHudElement.h"
+#include "game/APlayerMarkerHudElement.h"
+#include "game/ACharacterHud.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -402,7 +405,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_iDamageBoost(0)
     , m_fDamageBoostDuration(10.0f)
     , m_fDamageBoostTime(0.0f)
-    , m_iHudElement(0)
+    , m_pHudElement(TNULL)
     , m_iCharacterId(4)
     , m_iPlayerIndex(a_iPlayer)
     , m_iAttackState(0)
@@ -532,10 +535,10 @@ APlayerEntity::~APlayerEntity()
         delete m_pInvulnerability;
     if (m_pFollowPositions)
         m_pFollowPositions->Destruct(3);
-    if (m_iHudElement) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_iHudElement);
-        if (m_iHudElement)
-            delete (AHudElement *)m_iHudElement;
+    if (m_pHudElement) {
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pHudElement);
+        if (m_pHudElement)
+            delete m_pHudElement;
     }
     if (m_pPlayerMarker) {
         AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pPlayerMarker);
@@ -1154,8 +1157,8 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     UpdatePossession(a_fDeltaTime);
 
     if (IsDead() && GetState() != 0x83) {
-        if (m_iHudElement != 0)
-            ((ACharacterHudElement *)m_iHudElement)->ShowCharacterPicture();
+        if (m_pHudElement != TNULL)
+            m_pHudElement->ShowCharacterPicture();
         ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         ANickToonsWorldState::ms_pSingleton->ShowHUD();
         FindComponent<AAISchedule>()->SetEnabled(1);
@@ -1623,8 +1626,8 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         if (m_pLocationIcon != TNULL) {
             m_pLocationIcon->SetFrameColour(s_iIconColour);
         }
-        if (ANickToonsWorldState::IsSingletonCreated() == TTRUE && m_iHudElement != 0) {
-            ((ACharacterHudElement *)m_iHudElement)->ShowCharacterPicture();
+        if (ANickToonsWorldState::IsSingletonCreated() == TTRUE && m_pHudElement != TNULL) {
+            m_pHudElement->ShowCharacterPicture();
         }
         m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x88;
         if ((TINT)GetPhasedOut() == 1) {
@@ -1679,11 +1682,11 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
     ANTCharEntity::SetPlayerControlled(a_iUnk);
 }
 
-void APlayerEntity::CreateHUD(AHudPair a_oPos, AHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+void APlayerEntity::CreateHUD(TVector2 a_oPos, TVector2 a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                                 TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
 {
-    ACharacterHudElement *pElement = new ACharacterHudElement((TINT)this, a_oPos, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
-    m_iHudElement = (TINT)pElement;
+    ACharacterHudElement *pElement = new ACharacterHudElement(this, a_oPos, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
+    m_pHudElement = pElement;
     AHudElementManager::ms_pSingleton->AddMessageBox(pElement);
 }
 
@@ -3711,8 +3714,8 @@ TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
 // Slot 140.
 TBOOL APlayerEntity::SetWeapon(TINT a_iState)
 {
-    if (m_iHudElement != 0) {
-        ((ACharacterHudElement *)m_iHudElement)->ShowWeaponPicture();
+    if (m_pHudElement != TNULL) {
+        m_pHudElement->ShowWeaponPicture();
     }
     m_iWeapon = a_iState;
     return 1;
@@ -3746,7 +3749,7 @@ void APlayerEntity::Shrink(TINT a_iUnk)
 void APlayerEntity::SetCharacterId(TINT a_iId)
 {
     m_iCharacterId = a_iId;
-    reinterpret_cast<ACharacterHudElement *>(m_iHudElement)->m_pElement->UpdateName();
+    m_pHudElement->m_pElement->UpdateName();
 }
 
 // Slot 161.

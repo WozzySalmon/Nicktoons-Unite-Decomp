@@ -4,7 +4,7 @@
 #include "game/ANTCharEntity.h"
 #include "toshi/T2DynamicVector.h"
 
-struct AHudPair;
+class TVector2;
 #include "game/ATaggedText.h"
 class AMissileEffect;
 class AShield;
@@ -15,6 +15,7 @@ class AAbilityPod;
 struct ATargetQuery;
 class AAnimationBreakpoint;
 class APlayerMarkerHudElement;
+class ACharacterHudElement;
 class AFollowPositions;
 class ATargetMarkers;
 class ALocationIcon;
@@ -82,7 +83,7 @@ public:
     TINT StartPossession(ANTCharEntity *a_pTarget);
     TINT GetPossessionCost();
 
-    void CreateHUD(AHudPair a_oPos, AHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+    void CreateHUD(TVector2 a_oPos, TVector2 a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                      TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
     void AddEnergy(TINT a_iUnk);
     void ClearVoice();
@@ -234,7 +235,7 @@ public:
     TINT m_iDamageBoost;                // 0x304
     TFLOAT m_fDamageBoostDuration;              // 0x308
     TFLOAT m_fDamageBoostTime;              // 0x30C
-    TINT m_iHudElement;                // 0x310: read by APlayerInputComponent's camera-key handler
+    ACharacterHudElement *m_pHudElement; // 0x310
     TINT m_iCharacterId;                // 0x314: player id copied by APickup2
     TINT m_iPlayerIndex;                // 0x318: the player index used for respawns
     TINT m_iAttackState;                // 0x31C: animation state (ATimmy's weapon/attack state)

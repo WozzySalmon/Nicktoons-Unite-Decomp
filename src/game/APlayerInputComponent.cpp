@@ -20,6 +20,7 @@
 #include "toshi/TVector3.h"
 #include "game/AAnimatableObject.h"
 #include "game/ACamera.h"
+#include "game/ACharacterHudElement.h"
 
 // A pooled name used by the player's state check, and the input dead zone.
 extern TPString8 g_strJumpEnd;
@@ -272,13 +273,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
         if (a_pEvent->m_eEventType == 0) {
             AWeaponManager::ms_pSingleton->SelectNext(iPlayer);
             m_fNextWeaponTime = 0.3f;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
+            ACharacterHudElement *pHud = APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_pHudElement;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
             ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iNextWeaponHeld = 0;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
+            ACharacterHudElement *pHud = APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_pHudElement;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
             ANickToonsWorldState::ms_pSingleton->ShowHUD();
@@ -289,13 +290,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
         if (a_pEvent->m_eEventType == 0) {
             AWeaponManager::ms_pSingleton->SelectPrevious(iPlayer);
             m_fPreviousWeaponTime = 0.3f;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
+            ACharacterHudElement *pHud = APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_pHudElement;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
             ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iPreviousWeaponHeld = 0;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
+            ACharacterHudElement *pHud = APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_pHudElement;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
             ANickToonsWorldState::ms_pSingleton->ShowHUD();

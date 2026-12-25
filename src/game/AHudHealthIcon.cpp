@@ -55,19 +55,12 @@
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
+#include "game/ACharacterHudElement.h"
 
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.
-TINT GetHudWeaponIcon(TINT a_pHud) __asm__("GetWeaponIcon__20ACharacterHudElement");
-
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
-void StartFades(TINT a_pHud) __asm__("StartFades__20ACharacterHudElement");
-
-void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__20ACharacterHudElementi");
-
-TINT GetHudHealthIcon(TINT a_pHud) __asm__("GetHealthIcon__20ACharacterHudElement");
-
 // ---- AHudHealthIcon: a character's health icon ----
 
 AHudHealthIcon::AHudHealthIcon(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex)
@@ -90,8 +83,8 @@ void AHudHealthIcon::Tick(TFLOAT a_fDeltaTime)
         TBOOL bLow = (TFLOAT)m_pOwner->m_iHealth < (TFLOAT)m_pOwner->m_iMaxHealth * 0.5f;
         if (m_iWarnWhenLow == 1) {
             if (bLow == 1) {
-                StartFades(((APlayerEntity *)m_pOwner)->m_iHudElement);
-                SetFadesRunning(((APlayerEntity *)m_pOwner)->m_iHudElement, 1);
+                ((APlayerEntity *)m_pOwner)->m_pHudElement->StartFades();
+                ((APlayerEntity *)m_pOwner)->m_pHudElement->SetFadesRunning(1);
                 m_iWarnWhenLow = 0;
             }
         } else if (bLow == 0) {

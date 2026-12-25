@@ -9,13 +9,16 @@
 #include "toshi/TRenderInterface.h"
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
+#include "game/ACharacterHudElement.h"
+#include "game/ACharacterHud.h"
+#include "game/AInGameHud.h"
 
-ACharacterHudElement::ACharacterHudElement(TINT a_i0, AHudPair a_oPos, AHudPair a_oSize,
+ACharacterHudElement::ACharacterHudElement(APlayerEntity *a_pPlayer, TVector2 a_oPos, TVector2 a_oSize,
                            TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
     : AHudElement(2), m_pElement(TNULL)
 {
     T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
-    ACharacterHud *pElement = new ACharacterHud(a_i0, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
+    ACharacterHud *pElement = new ACharacterHud(a_pPlayer, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
     m_pElement = pElement;
     pElement->m_iAnchor = 0;
     pElement->m_iPivot = 0;
@@ -113,12 +116,12 @@ void ACharacterHudElement::SetWeaponScale(TFLOAT a_fScale)
         m_pElement->SetWeaponScale(a_fScale);
 }
 
-TINT ACharacterHudElement::GetWeaponIcon()
+AHudWeaponIcon *ACharacterHudElement::GetWeaponIcon()
 {
-    return m_pElement->m_iWeaponIcon;
+    return m_pElement->m_pWeaponIcon;
 }
 
-TINT ACharacterHudElement::GetHealthIcon()
+AHudIcon *ACharacterHudElement::GetHealthIcon()
 {
-    return m_pElement->m_iHealthIcon;
+    return m_pElement->m_pHealthIcon;
 }

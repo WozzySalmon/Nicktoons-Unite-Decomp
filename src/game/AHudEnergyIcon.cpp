@@ -55,19 +55,12 @@
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
+#include "game/ACharacterHudElement.h"
 
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.
-TINT GetHudWeaponIcon(TINT a_pHud) __asm__("GetWeaponIcon__20ACharacterHudElement");
-
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
-void StartFades(TINT a_pHud) __asm__("StartFades__20ACharacterHudElement");
-
-void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__20ACharacterHudElementi");
-
-TINT GetHudHealthIcon(TINT a_pHud) __asm__("GetHealthIcon__20ACharacterHudElement");
-
 // ---- AHudEnergyIcon: another character's icon ----
 
 AHudEnergyIcon::AHudEnergyIcon(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex)
@@ -91,8 +84,8 @@ void AHudEnergyIcon::Tick(TFLOAT a_fDeltaTime)
         TBOOL bBelowQuarter = fEnergy < fMax * 0.25f;
         if (m_iAboveHalf == 1) {
             if (bBelowHalf == TTRUE) {
-                StartFades(m_pOwner->m_iHudElement);
-                SetFadesRunning(m_pOwner->m_iHudElement, 1);
+                m_pOwner->m_pHudElement->StartFades();
+                m_pOwner->m_pHudElement->SetFadesRunning(1);
                 m_iAboveHalf = 0;
             }
         } else if (bBelowHalf == TFALSE) {
@@ -100,8 +93,8 @@ void AHudEnergyIcon::Tick(TFLOAT a_fDeltaTime)
         }
         if (m_iAboveQuarter == 1) {
             if (bBelowQuarter == TTRUE) {
-                StartFades(m_pOwner->m_iHudElement);
-                SetFadesRunning(m_pOwner->m_iHudElement, 1);
+                m_pOwner->m_pHudElement->StartFades();
+                m_pOwner->m_pHudElement->SetFadesRunning(1);
                 m_iAboveQuarter = 0;
             }
         } else if (bBelowQuarter == TFALSE) {

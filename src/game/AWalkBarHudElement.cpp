@@ -10,6 +10,8 @@
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
 #include "toshi/TColor.h"
+#include "game/AGUIPicture.h"
+#include "game/AInGameHud.h"
 
 // The three colour indices of the bars, set by the static initialiser.
 static TColor s_oColour80196B58 = TColor(0xA305FFFF);
@@ -71,7 +73,7 @@ TBOOL AWalkBarHudElement::OnAttach()
                       (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackgroundTop->SetSection(pSection);
     TINT iColour = s_oColour80196B60.m_uiValue;
-    m_pBackgroundTop->m_iColourIndex = iColour;
+    m_pBackgroundTop->m_oPicture.m_iColour = iColour;
     m_pBackgroundTop->SetEnabled(TTRUE);
     m_pBackgroundTop->m_uiVisibilityMask = 1;
     m_pBackgroundTop->m_uiFlags &= ~1;
@@ -80,7 +82,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pBackgroundBottom->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
                       (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackgroundBottom->SetSection(pSection);
-    m_pBackgroundBottom->m_iColourIndex = iColour;
+    m_pBackgroundBottom->m_oPicture.m_iColour = iColour;
     m_pBackgroundBottom->SetEnabled(TTRUE);
     m_pBackgroundBottom->m_uiVisibilityMask = 1;
     m_pBackgroundBottom->m_uiFlags &= ~1;
@@ -90,7 +92,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pLeftBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
                       (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pLeftBar->SetSection(pBarSection);
-    m_pLeftBar->m_iColourIndex = s_oColour80196B58.m_uiValue;
+    m_pLeftBar->m_oPicture.m_iColour = s_oColour80196B58.m_uiValue;
     m_pLeftBar->SetEnabled(TTRUE);
     m_pLeftBar->m_uiVisibilityMask = 1;
     m_pLeftBar->m_uiFlags &= ~1;
@@ -100,7 +102,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pRightBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
                       (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pRightBar->SetSection(pBarSection);
-    m_pRightBar->m_iColourIndex = s_oColour80196B5C.m_uiValue;
+    m_pRightBar->m_oPicture.m_iColour = s_oColour80196B5C.m_uiValue;
     m_pRightBar->m_uiVisibilityMask = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pRightBar->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);

@@ -17,6 +17,7 @@
 #include "game/ACamera.h"
 #include "game/AControllerRemovedState.h"
 #include "toshi/TInputGCDeviceController.h"
+#include "game/AGUIPicture.h"
 
 extern const TCHAR *g_apszFrameStyle[];
 
@@ -49,14 +50,14 @@ void AControllerMessageScreen::Open()
     m_pBox = new AGUIPicture();
     m_pBox->SetSize(fWidth * 0.85f, fTextHeight + 28.0f);
     m_pBox->m_iPivot = m_pBox->m_iAnchor = 4;
-    m_pBox->m_iColourIndex = uiBoxColour;
+    m_pBox->m_oPicture.m_iColour = uiBoxColour;
     m_pBox->SetEnabled(1);
     m_pBox->m_uiFlags |= 1;
     m_pGlow = new AGUIFrame(-1, 0xFF, 1, 1, g_apszFrameStyle);
     m_pBackground = new AGUIPicture();
     m_pBackground->SetSize(fScreenWidth, fScreenHeight);
     m_pBackground->m_iPivot = m_pBackground->m_iAnchor = 4;
-    m_pBackground->m_iColourIndex = uiBackgroundColour;
+    m_pBackground->m_oPicture.m_iColour = uiBackgroundColour;
     m_pBackground->SetEnabled(1);
     m_pBackground->m_uiFlags |= 1;
     SetMenuMusic(1);

@@ -11,6 +11,7 @@
 #include "toshi/TRenderInterface.h"
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
+#include "game/APlanktonWalkBar.h"
 
 APlanktonWalkBar::APlanktonWalkBar(void *a_pUnk)
     : AWalkBarHudElement(a_pUnk)

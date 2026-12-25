@@ -175,19 +175,6 @@ inline TBOOL T2GUIElement::IsVisible()
     return m_uiFlags & 1;
 }
 
-// The GUI elements with data after the vptr: the compiler puts the vptr at
-// 0x48, so these members begin at 0x4C in the derived object.
-class AGUIFaderView : public T2GUIElement {
-public:
-    TUINT8 m_aUnk4C[0x28]; // 0x4C..0x73
-    TFLOAT m_fTargetAlpha;       // 0x74: walk-bar scale
-    TUINT8 m_aUnk78[0x8];  // 0x78..0x7F
-    TFLOAT m_fAlphaSpeed;       // 0x80: walk-bar scale
-    TFLOAT m_fAlphaDelay;       // 0x84: walk-bar scale
-    TUINT8 m_aUnk88[0xC]; // 0x88..0x93
-    TINT m_iColourIndex;        // 0x94: colour index
-};
-
 // A GUI element with 9 more slots (0x58 bytes, in game/AGUIAnimatedPicture.cpp:
 // constructor AGUIMenuEntry::AGUIMenuEntry, vtable lbl_80049418), the base of the text box
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.

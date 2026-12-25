@@ -10,6 +10,9 @@
 #include "toshi/TRenderInterface.h"
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
+#include "game/ALivesHudElement.h"
+#include "game/AHudLivesCounter.h"
+#include "game/AInGameHud.h"
 
 // A colour from its channels, as 0xRRGGBBAA (see game/AWeaponUpgradeList.cpp).
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)

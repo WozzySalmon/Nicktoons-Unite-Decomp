@@ -57,6 +57,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 #include "game/AGameStateController.h"
+#include "game/ACharacterHudElement.h"
 
 // ---- AGUIFader: the base of the animated front-end elements ----
 
@@ -66,16 +67,8 @@ extern const TFLOAT g_fMaxFloat;
 
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.
-TINT GetHudWeaponIcon(TINT a_pHud) __asm__("GetWeaponIcon__20ACharacterHudElement");
-
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
-void StartFades(TINT a_pHud) __asm__("StartFades__20ACharacterHudElement");
-
-void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__20ACharacterHudElementi");
-
-TINT GetHudHealthIcon(TINT a_pHud) __asm__("GetHealthIcon__20ACharacterHudElement");
-
 // AFlyThroughState's class (its header defines classes this unit has too).
 extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
 
@@ -364,8 +357,8 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
     if (APlayerManager::IsSingletonCreated()) {
         for (TINT i = 0; i <= 3; i++) {
             pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-            if (pPlayer->m_iHudElement) {
-                AHudWeaponIcon *pBar = (AHudWeaponIcon *)GetHudWeaponIcon(pPlayer->m_iHudElement);
+            if (pPlayer->m_pHudElement) {
+                AHudWeaponIcon *pBar = pPlayer->m_pHudElement->GetWeaponIcon();
                 pPicture = pBar->m_pPicture1;
                 if ((TFLOAT)pPlayer->m_iHealth < (TFLOAT)pPlayer->m_iMaxHealth * AHudData::ms_pSingleton->m_pBars->m_fLowEnergy) {
                     if (pPicture->m_iColourRunning == 0) {
@@ -389,9 +382,9 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
             m_fFlashTime = AHudData::ms_pSingleton->m_pBars->m_fEnergyFlashTime;
             for (TINT i = 0; i <= 3; i++) {
                 pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-                if (pPlayer->m_iHudElement) {
-                    pPicture = ((AHudWeaponIcon *)GetHudWeaponIcon(pPlayer->m_iHudElement))->m_pPicture1;
-                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)GetHudHealthIcon(pPlayer->m_iHudElement))->m_pPicture2;
+                if (pPlayer->m_pHudElement) {
+                    pPicture = pPlayer->m_pHudElement->GetWeaponIcon()->m_pPicture1;
+                    AGUIFadingPicture *pPicture2 = pPlayer->m_pHudElement->GetHealthIcon()->m_pPicture1;
                     if (m_aiEnergyFlashing[i] == 1) {
                         pPicture->StartColourAnimation(1, iLoop);
                         pPicture2->StartColourAnimation(1, iLoop);

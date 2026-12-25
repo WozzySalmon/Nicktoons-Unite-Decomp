@@ -26,6 +26,7 @@
 #include "game/AMotorComponentView.h"
 #include "game/AActorComponent.h"
 #include "game/ACamera.h"
+#include "game/ACharacterHudElement.h"
 
 extern TINT g_iUseCutsceneModels;
 extern TPString8 g_strTimmy;
@@ -533,8 +534,8 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
     TBOOL bOne = a_iState == 1;
     ClearQueuedVoice();
     if (m_iWeapon == a_iState) {
-        if (m_iHudElement)
-            ((ACharacterHudElement *)m_iHudElement)->ShowWeaponPicture();
+        if (m_pHudElement)
+            m_pHudElement->ShowWeaponPicture();
         return TFALSE;
     }
 

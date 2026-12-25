@@ -44,6 +44,10 @@
 #include "game/ACameraController.h"
 #include "game/ACounterHudElement.h"
 #include "game/AGameStateController.h"
+#include "game/AScrewHudElement.h"
+#include "game/ACharacterHudElement.h"
+#include "game/ALivesHudElement.h"
+#include "game/APlayerMarkerHudElement.h"
 
 
 // Other units' data and functions.
@@ -98,7 +102,7 @@ void ANickToonsWorldState::OnActivate()
 void ANickToonsWorldState::OnDeactivate()
 {
     for (TINT i = 0; i <= 3; i++) {
-        ACharacterHudElement *pUnk = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(i)->m_iHudElement;
+        ACharacterHudElement *pUnk = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(i)->m_pHudElement;
         if (pUnk != TNULL)
             pUnk->ShowCharacterPicture();
     }
@@ -121,7 +125,7 @@ void ANickToonsWorldState::OnDeactivate()
         } else if (APlayerManager::IsSingletonCreated() == TTRUE) {
             for (TUINT i = 0; i <= 3; i++) {
                 APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-                if (pPlayer != TNULL && pPlayer->m_iHudElement != 0)
+                if (pPlayer != TNULL && pPlayer->m_pHudElement != TNULL)
                     pPlayer->m_pPlayerMarker->Hide();
             }
         }
@@ -396,7 +400,7 @@ void ANickToonsWorldState::StartPlayerHudFades(TINT a_iPlayer)
         for (TUINT i = 0; i <= 3; ++i) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL) {
-                ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_iHudElement;
+                ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_pHudElement;
                 if (pUnk != TNULL) {
                     pUnk->StartFades();
                     pUnk->StartFades();
@@ -406,7 +410,7 @@ void ANickToonsWorldState::StartPlayerHudFades(TINT a_iPlayer)
     } else {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(a_iPlayer);
         if (pPlayer != TNULL) {
-            ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_iHudElement;
+            ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_pHudElement;
             if (pUnk != TNULL) {
                 pUnk->StartFades();
                 pUnk->StartFades();
@@ -425,8 +429,8 @@ void ANickToonsWorldState::ShowHUD()
     TUINT j = 0;
     for (; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-        if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadesRunning(1);
+        if (pPlayer != TNULL && (void *)pPlayer->m_pHudElement != TNULL)
+            ((ACharacterHudElement *)pPlayer->m_pHudElement)->SetFadesRunning(1);
     }
     if (m_pLivesHud != TNULL)
         ((ALivesHudElement *)m_pLivesHud)->SetFadesRunning(1);
@@ -438,8 +442,8 @@ void ANickToonsWorldState::FadeOutHUD()
 {
     for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-        if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fWeaponAlpha);
+        if (pPlayer != TNULL && (void *)pPlayer->m_pHudElement != TNULL)
+            ((ACharacterHudElement *)pPlayer->m_pHudElement)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fWeaponAlpha);
     }
     if (m_pLivesHud != TNULL)
         ((ALivesHudElement *)m_pLivesHud)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fLivesAlpha);

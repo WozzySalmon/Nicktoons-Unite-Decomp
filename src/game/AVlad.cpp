@@ -34,6 +34,7 @@
 #include "game/AVladStrings.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/AProjectileVlad.h"
+#include "game/AVladWalkBar.h"
 
 extern TQuaternion g_oIdentityQuat;
 

@@ -11,6 +11,10 @@
 #include "toshi/TRenderInterface.h"
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
+#include "game/APlayerMarkerHudElement.h"
+#include "game/AGUIFadingText.h"
+#include "game/AGUIPicture.h"
+#include "game/AInGameHud.h"
 
 // A colour from its channels, as 0xRRGGBBAA (see game/AWeaponUpgradeList.cpp).
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
@@ -49,7 +53,7 @@ TBOOL APlayerMarkerHudElement::OnAttach()
     m_pText->SetAttachment(0, 4);
     m_pText->m_uiVisibilityMask = 1;
     m_pText->SetFlag(1, TFALSE);
-    m_pText->m_oText.m_uiColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
+    m_pText->m_oText.m_iColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
                                                          AGameplayData::ms_pSingleton->GetHud()->m_fMarkerGreen,
                                                          AGameplayData::ms_pSingleton->GetHud()->m_fMarkerBlue, 1.0f);
     SetMarkerText((const TWCHAR *)L"");
@@ -119,7 +123,7 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     if (m_iTextShown == 1)
         fValue = T2GUIElement_GetAlpha(&m_pText->m_oText);
     else if (m_iArrowShown == 1)
-        fValue = (TINT)(TUINT8)m_pPicture1->m_iColourIndex;
+        fValue = (TINT)(TUINT8)m_pPicture1->m_oPicture.m_iColour;
     else
         return;
     fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetHud()->m_fMarkerFadeSpeed;
@@ -161,9 +165,7 @@ TINT APlayerMarkerHudElement::IsMarkerShown()
 void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
 {
     if (m_pText != TNULL) {
-        T2GUITextBoxView *pText = &m_pText->m_oText;
-        pText->m_wszText = a_wszText;
-        pText->m_iUnk5C = 1;
+        m_pText->m_oText.SetText(a_wszText);
         T2GUITextBox_SetFixedSize(&m_pText->m_oText, 1, T2GUIFont_GetTextWidth(m_pFont, a_wszText, 1.0f), T2GUIFont_GetLineHeight(m_pFont));
     }
 }
@@ -196,12 +198,12 @@ void APlayerMarkerHudElement::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-AHudPair APlayerMarkerHudElement::GetHeadScreenPosition()
+TVector2 APlayerMarkerHudElement::GetHeadScreenPosition()
 {
     ANTCharEntity *pChar = reinterpret_cast<ANTCharEntity *>(m_iCharacter);
     TVector4 vPos = pChar->m_vTranslation;
     TVector4 vOffset = TVector4::VEC_NEGY * (pChar->GetHalfSize()->y * m_fHeightScale);
-    AHudPair vScreen(0.0f, 0.0f);
+    TVector2 vScreen(0.0f, 0.0f);
     TVector4 vTop = vPos + vOffset;
     if (ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
         ShowText(1);
@@ -252,7 +254,7 @@ void APlayerMarkerHudElement::ShowArrow(TINT a_iUnk)
             m_pPicture1->m_uiFlags &= ~1;
         if (a_iUnk == 1) {
             ShowText(0);
-            m_pPicture1->m_iColourIndex = -1;
+            m_pPicture1->m_oPicture.m_iColour = -1;
         }
     }
     if (m_pPicture2 != TNULL) {
@@ -261,7 +263,7 @@ void APlayerMarkerHudElement::ShowArrow(TINT a_iUnk)
         else
             m_pPicture2->m_uiFlags &= ~1;
         if (a_iUnk == 1)
-            m_pPicture2->m_iColourIndex = -1;
+            m_pPicture2->m_oPicture.m_iColour = -1;
     }
 }
 
@@ -290,9 +292,9 @@ void APlayerMarkerHudElement::PlaceArrow(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDel
 void APlayerMarkerHudElement::SetArrowOpacity(TFLOAT a_fUnk)
 {
     if (m_pPicture1 != TNULL)
-        m_pPicture1->m_iColourIndex = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
+        m_pPicture1->m_oPicture.m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
     if (m_pPicture2 != TNULL)
-        m_pPicture2->m_iColourIndex = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
+        m_pPicture2->m_oPicture.m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
 }
 
 void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)

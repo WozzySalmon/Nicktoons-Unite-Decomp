@@ -14,6 +14,8 @@
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
 #include "toshi/TColor.h"
+#include "game/AGUIPicture.h"
+#include "game/AInGameHud.h"
 
 ABossBarHudElement::ABossBarHudElement(void *a_pUnk)
     : APictureHudElement((TUINT32)a_pUnk)
@@ -37,13 +39,13 @@ ABossBarHudElement::~ABossBarHudElement()
 void ABossBarHudElement::SetBarColour(TINT a_iColour)
 {
     if (m_pBar != TNULL)
-        m_pBar->m_iColourIndex = a_iColour;
+        m_pBar->m_oPicture.m_iColour = a_iColour;
 }
 
 void ABossBarHudElement::SetBackgroundColour(TINT a_iColour)
 {
     if (m_pBackground != TNULL)
-        m_pBackground->m_iColourIndex = a_iColour;
+        m_pBackground->m_oPicture.m_iColour = a_iColour;
 }
 
 TBOOL ABossBarHudElement::OnAttach()
@@ -58,7 +60,7 @@ TBOOL ABossBarHudElement::OnAttach()
     m_pBackground->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
                       (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackground->SetSection(pSection);
-    m_pBackground->m_iColourIndex = m_iBackgroundColour;
+    m_pBackground->m_oPicture.m_iColour = m_iBackgroundColour;
     m_pBackground->SetEnabled(TTRUE);
     m_pBackground->m_uiVisibilityMask = 1;
     m_pBackground->m_uiFlags &= ~1;
@@ -68,7 +70,7 @@ TBOOL ABossBarHudElement::OnAttach()
     m_pBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
                       (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pBar->SetSection(pBarSection);
-    m_pBar->m_iColourIndex = m_uiBarColour;
+    m_pBar->m_oPicture.m_iColour = m_uiBarColour;
     m_pBar->m_uiVisibilityMask = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pBar->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);

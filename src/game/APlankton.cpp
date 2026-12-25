@@ -42,6 +42,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 #include "game/AGameStateController.h"
+#include "game/APlanktonWalkBar.h"
 
 TPString8Static s_strPlankton = "plankton";
 TPString8Static s_strPlanktonIdleLp = "idle_lp";

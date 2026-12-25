@@ -10,6 +10,7 @@
 #include "toshi/TRenderInterface.h"
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
+#include "game/AVladWalkBar.h"
 
 AVladWalkBar::AVladWalkBar(void *a_pUnk)
     : AWalkBarHudElement(a_pUnk)
