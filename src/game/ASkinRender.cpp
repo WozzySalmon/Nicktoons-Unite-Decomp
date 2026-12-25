@@ -126,6 +126,14 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
         rLOD.ppMeshes[i]->m_pMaterial = apMaterials[i];
 }
 
+// The material a mesh uses in state a_riState (the name is a guess). The state is
+// read through the reference, which gives the loop's two tests their registers.
+template <class Mesh>
+static inline TMaterial *GetMeshMaterial(const Mesh *a_pMesh, const TINT &a_riState)
+{
+    return a_pMesh->m_apMaterials[a_riState];
+}
+
 // The normal render callback: sets the lights from the instance's ambient
 // (m_vUnk60), sun (m_vUnk70 direction, m_vUnk80 colour) and extra (m_vUnk50)
 // colours, over the defaults in g_pLightingData, then renders the LOD under the
@@ -244,7 +252,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         if (bSkin) {
             ASkinMeshHAL *pMesh = (ASkinMeshHAL *)rLOD.ppMeshes[i];
-            TMaterial *pMaterial = pMesh->m_apMaterials[iMaterial];
+            TMaterial *pMaterial = GetMeshMaterial(pMesh, iMaterial);
             if (pMaterial)
                 pMesh->m_pMaterial = pMaterial;
         } else if (bEffects) {
@@ -254,8 +262,8 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
             if (pInstance->m_aiUnk98[4] == pInstance->m_aiUnk98[5])
                 bBlend = TFALSE;
             if (bBlend) {
-                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[iMaterial];
-                TMaterial *pNext = pMesh->m_apMaterials[pInstance->m_aiUnk98[5]];
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)GetMeshMaterial(pMesh, iMaterial);
+                TMaterial *pNext = GetMeshMaterial(pMesh, pInstance->m_aiUnk98[5]);
                 if (pMaterial && pNext) {
                     pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
                     pInstance = a_pData->m_pModel;
@@ -263,7 +271,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
                     pMesh->m_pMaterial = pMaterial;
                 }
             } else {
-                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[iMaterial];
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)GetMeshMaterial(pMesh, iMaterial);
                 if (pMaterial) {
                     pMaterial->m_fUnk98 = 0.0f;
                     pMesh->m_pMaterial = pMaterial;
