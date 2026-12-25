@@ -91,7 +91,7 @@ void APropTrigger::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void APropTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;

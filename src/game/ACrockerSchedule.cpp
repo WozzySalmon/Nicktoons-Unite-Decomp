@@ -103,30 +103,30 @@ ACrockerSchedule::ACrockerSchedule()
 
 ACrockerSchedule::~ACrockerSchedule() {}
 
-void ACrockerSchedule::OnTaskFailed(TINT a_iUnk)
+void ACrockerSchedule::OnTaskFailed(TINT a_iTask)
 {
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void ACrockerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void ACrockerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    if (a_iUnk >= 0x9D && a_iUnk <= 0x9E)
+    if (a_iTask >= 0x9D && a_iTask <= 0x9E)
         ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
-    AEnemySchedule::OnTaskFinished(a_iUnk, TFALSE);
+    AEnemySchedule::OnTaskFinished(a_iTask, TFALSE);
 }
 
-TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
+TBOOL ACrockerSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x9D: {
         ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)m_pBehaviour;
         TVector4 vUnk(0.0f, 0.0f, 0.0f, 1.0f);
         pBehaviour->PickNextWaypoint(&vUnk);
         if (((ACrockerBehaviour *)m_pBehaviour)->IsAtWaypoint()) {
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
             return TTRUE;
         }
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         break;
     }
@@ -183,7 +183,7 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0x98, -1.0f);
         break;
     case 0xA2:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(0x99, -1.0f);
         break;
     case 0xA3:
@@ -211,7 +211,7 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0x9D, -1.0f);
         break;
     case 0xA7:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(0x9E, -1.0f);
         break;
     case 0xA9:
@@ -223,16 +223,16 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0xA0, -1.0f);
         break;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
     return TTRUE;
 }
 
-void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ACrockerSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
     ACrocker *pBoss = (ACrocker *)((TUINT8 *)m_pOwner - 0x10);
 
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 9:
     case 0xF:
     case 0x9B:
@@ -245,49 +245,49 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xA6:
     case 0xAA:
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0x9A:
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit()) {
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         } else {
             TFLOAT fTime = m_pManager->m_fTaskTime;
             if (fTime > GetStageHeight(pBoss))
-                OnTaskFinished(a_iUnk, TFALSE);
+                OnTaskFinished(a_iTask, TFALSE);
         }
         break;
     case 0xA4:
         if (((ACrocker *)((TUINT8 *)m_pOwner - 0x10))->HasReachedHeight())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0xA5:
         if (pBoss->IsAtRechargePoint())
             OnTaskFinished(0xA5, TFALSE);
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0xA7:
         if (pBoss->IsAtStrafeEnd())
             OnTaskFinished(0xA7, TFALSE);
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0xA9:
         if (pBoss->IsStrafeDone())
             OnTaskFinished(0xA9, TFALSE);
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0x9D:
     case 0x9E:
     case 0xA8:
         if (((ACrockerBehaviour *)m_pBehaviour)->IsAtWaypoint())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         break;
     }
 }
@@ -296,14 +296,14 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 // original's .rodata after this function's constants.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
-void *ACrockerSchedule::GetScheduleData(TINT a_iUnk)
+void *ACrockerSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnkCrockerScheduleTable.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnkCrockerScheduleTable.m_iFirstId + 14);
+    if (a_iSchedule >= g_oUnkCrockerScheduleTable.m_iFirstId)
+        bInRange = (a_iSchedule < g_oUnkCrockerScheduleTable.m_iFirstId + 14);
     if (bInRange)
-        return g_oUnkCrockerScheduleTable.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oUnkCrockerScheduleTable.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 void ACrockerSchedule::FailCurrentTask()
@@ -311,9 +311,9 @@ void ACrockerSchedule::FailCurrentTask()
     OnTaskFailed(m_pManager->GetCurrentTask());
 }
 
-TBOOL ACrockerSchedule::StartSchedule(TINT a_iUnk)
+TBOOL ACrockerSchedule::StartSchedule(TINT a_iSchedule)
 {
-    return AEnemySchedule::StartSchedule(a_iUnk);
+    return AEnemySchedule::StartSchedule(a_iSchedule);
 }
 
 TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClass,

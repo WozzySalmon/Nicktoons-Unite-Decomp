@@ -12,7 +12,7 @@ class TUnk7F054460;
 class AModelLight {
 public:
     AModelLight() {}
-    void SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
+    void SetUp(TINT a_iKind, TFLOAT a_fRange, const TVector4 &a_rVec,
                      TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16);
     // Blends the record's colour (0x14) with the global colour at
     // g_pLightingData + 0x1C by the distance a_fDistance: all the record's
@@ -36,10 +36,10 @@ public:
 class AModel;
 class AModelLighting : public TSingleton<AModelLighting> {
 public:
-    AModelLighting(TINT a_iUnk04, TINT a_iUnk08);
+    AModelLighting(TINT a_iMaxColours, TINT a_iMaxLights);
     void Destruct(TINT a_iUnk);
-    void AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
-                     TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3);
+    void AddLight(TINT a_iParticle, TFLOAT a_fEntity, const TVector4 &a_rVec,
+                     TUINT8 a_ucUnk1, TUINT8 a_ucVec, TUINT8 a_ucUnk3);
     void ClearLights();
     void UpdateModels();
     void LightInstance(class AModelInstance *a_pObject);

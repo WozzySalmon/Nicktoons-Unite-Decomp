@@ -20,17 +20,17 @@ public:
     APlayerBehaviour();
     virtual ~APlayerBehaviour();
 
-    virtual void SetEnabled(TINT a_iUnk); // slot 4
+    virtual void SetEnabled(TINT a_iEnabled); // slot 4
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
-    virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleStarted(TINT a_iSchedule); // slot 11
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT GetSightRange(); // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35
     virtual void UpdateEnvironment(); // slot 36
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
     virtual AAIEnemyNode *ChooseEnemy(); // slot 41

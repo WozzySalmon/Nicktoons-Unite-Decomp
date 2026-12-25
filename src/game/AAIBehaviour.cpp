@@ -49,7 +49,7 @@ TDEFINE_CLASS(AAIBehaviour, ANTEntityComponent, 0x10000, 16);
 // The class's inline functions. They are here, before the functions that use the
 // enemy pool, because their copies come out ahead of the pool's (in the order
 // the bodies are first compiled).
-inline void AAIBehaviour::OnScheduleStarted(TINT a_iUnk) {}
+inline void AAIBehaviour::OnScheduleStarted(TINT a_iSchedule) {}
 
 inline void AAIBehaviour::SetPathNode(ANTWorldEntity *a_pEntity) { m_pNextEscortTarget = a_pEntity; }
 
@@ -130,9 +130,9 @@ void AAIBehaviour::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void AAIBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void AAIBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    if (a_pUnk != TNULL)
+    if (a_pFailed != TNULL)
         m_fThinkDelay = 0.1f;
 }
 
@@ -380,9 +380,9 @@ TBOOL AAIBehaviour::Unk7F1B889C() { return TTRUE; }
 
 TBOOL AAIBehaviour::OnMoveBlocked(TINT a_iMoveResult) { return TFALSE; }
 
-void AAIBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void AAIBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
-    if (IsAttack(a_iId) && a_iId != 4 && a_iId != 5) {
+    if (IsAttack(a_iMessage) && a_iMessage != 4 && a_iMessage != 5) {
         if (((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
             ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(4);
     }
@@ -537,14 +537,14 @@ void AAIBehaviour::ResetComponent()
     m_fThinkDelay = 0.3f;
 }
 
-void AAIBehaviour::GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AAIBehaviour::GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fAngle, TFLOAT a_fUnk2)
 {
     TFLOAT fMin, fMax;
     GetAttackRange(&fMin, &fMax);
     fMin += a_fUnk2;
     fMax += a_fUnk2;
     TVector4 vDir;
-    GetDirectionFromAngle(vDir, a_fUnk1);
+    GetDirectionFromAngle(vDir, a_fAngle);
     TVector4 vStart;
     if (fMin > 0.0f)
         vStart = a_rvTarget + vDir * fMin;

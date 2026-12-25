@@ -18,9 +18,9 @@ public:
     virtual ~APropBall(); // slot 1, after the static initialiser in the source
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetVisible(TINT a_iUnk); // slot 18
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void SetVisible(TINT a_iVisible); // slot 18
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49: inline, emitted after the static initialiser
 
     TFLOAT UnkStripped() TSTRIPPED;

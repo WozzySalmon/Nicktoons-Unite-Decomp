@@ -46,14 +46,14 @@ static inline void SetDuration(AInterpRibbonParticles *a_pEffect, TFLOAT a_fDura
     a_pEffect->m_fAgeRate = 1.0f / a_fDuration;
 }
 
-void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
+void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iKind)
 {
     m_pVictim = a_pEntity;
     m_iUnk48 = a_iUnk1;
     m_iActive = 1;
     m_fTime = 0.0f;
-    m_iKind = a_iUnk2;
-    m_fSpeedScale = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistSpeed : 1.0f;
+    m_iKind = a_iKind;
+    m_fSpeedScale = a_iKind ? AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistSpeed : 1.0f;
     m_vVelocity.Multiply(m_fSpeedScale * 0.2f);
     ((ANTWorldEntity *)m_pVictim)->GetPosition(m_vVictimPosition);
 
@@ -90,7 +90,7 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
         m_fSpiralSpeed = g_fTwoPi;
     }
     AParticleSystemGeneric *pSystem;
-    if (a_iUnk2 == 0)
+    if (a_iKind == 0)
         pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strGhostfistStartrail, m_vVictimPosition, TVector4::VEC_NEGY, TTRUE);
     else
         pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strGhostfistStartrailcharged, m_vVictimPosition, TVector4::VEC_NEGY, TTRUE);
@@ -201,9 +201,9 @@ void AProjectileGhostFist::OnLifeTimeEnd()
     Finish();
 }
 
-void AProjectileGhostFist::SetHand(TINT a_iUnk)
+void AProjectileGhostFist::SetHand(TINT a_iSpiralBackwards)
 {
-    m_iSpiralBackwards = a_iUnk;
+    m_iSpiralBackwards = a_iSpiralBackwards;
 }
 
 void AProjectileGhostFist::RollMatrix(TFLOAT a_fValue)

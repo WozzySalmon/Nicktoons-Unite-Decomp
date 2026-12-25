@@ -10,7 +10,7 @@
 // The code is in game/ACamera.cpp.
 class ASandyHudBar : public ABossBarHudElement {
 public:
-    ASandyHudBar(void *a_pUnk = TNULL);
+    ASandyHudBar(void *a_pTrackedCharacter = TNULL);
     virtual ~ASandyHudBar();
 
     // Slots 10 and 12, which AFriendEntity calls, are inherited from

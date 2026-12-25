@@ -24,7 +24,7 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform);
+    void Start(ANTWorldEntity *a_pEntity, TINT a_iFollowsTarget, const TMatrix44 &a_rcTransform);
     void CreateAnimations();
 
     AAnimatableObject *m_pAnimatable;       // 0x40: the animated model

@@ -35,9 +35,9 @@ void AMiniFleabotBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
     m_pSelectedEnemy = a_pTarget;
 }
 
-void AMiniFleabotBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void AMiniFleabotBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 void AMiniFleabotBehaviour::SelectSchedule()

@@ -19,11 +19,11 @@ public:
 
     virtual TINT GetWeaponType();                                  // slot 4
     virtual void Update(TFLOAT a_fDeltaTime);               // slot 5
-    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk); // slot 6
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged); // slot 6
     virtual void StopCharge();                                  // slot 10
-    virtual void SetVisible(TBOOL a_bUnk);                      // slot 11
-    virtual void AttachTo(void *a_pUnk);                            // slot 14
-    virtual void SetFiring(TINT a_iUnk);                             // slot 15
+    virtual void SetVisible(TBOOL a_bVisible);                      // slot 11
+    virtual void AttachTo(void *a_pEntity);                            // slot 14
+    virtual void SetFiring(TINT a_iFiring);                             // slot 15
     virtual void *GetWeaponModel();                                       // slot 16
     virtual void UpdateAttachments();                                        // slot 17
     virtual TVector4 GetMuzzlePosition();                                    // slot 18

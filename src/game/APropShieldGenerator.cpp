@@ -291,7 +291,7 @@ void APropShieldGenerator::PreRenderUpdate()
         m_pShield->PreRenderUpdate();
 }
 
-void APropShieldGenerator::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropShieldGenerator::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
 }
 
@@ -305,7 +305,7 @@ void APropShieldGenerator::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iShieldState == 0) {
         m_pAnimatable->KillAllAnimations();

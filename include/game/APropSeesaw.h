@@ -8,6 +8,7 @@
 #include "toshi/T2SList.h"
 #include "toshi/TVector4.h"
 
+class TPString8;
 class ANamedAnimation;
 
 // A seesaw (0x1B0 bytes). The two steering nodes at 0x18C/0x190 are joined
@@ -26,7 +27,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor);
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3);
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup);
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual void RemoveNetworkNodes(); // slot 37

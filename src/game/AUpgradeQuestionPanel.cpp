@@ -13,13 +13,13 @@
 // The GUI element's vtable pointer is the last word of its own data (0x48).
 extern TCHAR g_apszFrameStyle[];
 
-AUpgradeQuestionPanel::AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2)
-    : AUpgradePanel(a_pUnk), m_iWaitingForAnswer(1), m_iAnswer(0xD), m_iYesCommand(a_iUnk1), m_iNoCommand(a_iUnk2)
+AUpgradeQuestionPanel::AUpgradeQuestionPanel(void *a_pState, const TWCHAR *a_wszText, TINT a_iYesCommand, TINT a_iNoCommand)
+    : AUpgradePanel(a_pState), m_iWaitingForAnswer(1), m_iAnswer(0xD), m_iYesCommand(a_iYesCommand), m_iNoCommand(a_iNoCommand)
 {
     m_pFrame = TNULL;
     m_pText = TNULL;
     TUtil::MemClear(&m_pHint2, 8);
-    Create(1, a_wszText, a_iUnk1, a_iUnk2);
+    Create(1, a_wszText, a_iYesCommand, a_iNoCommand);
 }
 
 void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2)

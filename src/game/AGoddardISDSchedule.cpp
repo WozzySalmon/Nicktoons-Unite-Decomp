@@ -47,57 +47,57 @@ void AGoddardISDSchedule::InitialiseClass()
 
 void AGoddardISDSchedule::DeinitialiseClass() {}
 
-TBOOL AGoddardISDSchedule::StartTask(TINT a_iUnk)
+TBOOL AGoddardISDSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10:
     case 0x71:
     case 0x72:
     case 0x73:
     case 0x74:
     case 0x75:
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iTask);
     case 0xB:
         OnTaskFinished(0xB, 0);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void AGoddardISDSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGoddardISDSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10:
     case 0x71:
     case 0x73:
     case 0x74:
     case 0x75:
         if (IsTaskTimeUp())
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         return;
     case 0x72:
         if (IsTaskTimeUp())
             OnTaskFinished(0x72, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void AGoddardISDSchedule::OnTaskFailed(TINT a_iUnk)
+void AGoddardISDSchedule::OnTaskFailed(TINT a_iTask)
 {
-    if (a_iUnk == 0x72) {
+    if (a_iTask == 0x72) {
         ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
         static_cast<AGoddardISD &>(oEntity).StopBeam();
     }
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AGoddardISDSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x73: {
         ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
         static_cast<AGoddardISD &>(oEntity).m_iClawActive = 0;
@@ -111,7 +111,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         break;
     }
     }
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
 TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
@@ -129,14 +129,14 @@ TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
     }
 }
 
-void *AGoddardISDSchedule::GetScheduleData(TINT a_iUnk)
+void *AGoddardISDSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oGoddardISDSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oGoddardISDSchedules.m_iFirstId + 4);
+    if (a_iSchedule >= g_oGoddardISDSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oGoddardISDSchedules.m_iFirstId + 4);
     if (bInRange)
-        return g_oGoddardISDSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oGoddardISDSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AGoddardISDSchedule::StrippedNegOne() { return -1.0f; }

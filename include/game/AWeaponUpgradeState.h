@@ -148,7 +148,7 @@ public:
     void ShowUndoQuestion();
     void ShowKeepQuestion();
     void ShowSavingPage();
-    void ShowGoddardPage(TINT a_iUnk);
+    void ShowGoddardPage(TINT a_iSucceeded);
     void OnAnswer(TINT a_iUnk);
 
     // Stripped inline functions of this class left their strings in this

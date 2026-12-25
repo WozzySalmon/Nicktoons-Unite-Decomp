@@ -31,15 +31,15 @@ public:
 
     virtual void Tick(TFLOAT a_fDelta);                          // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition);             // slot 14
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3);      // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup);      // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties);              // slot 34
     virtual void PostCreate();                                         // slot 35
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);     // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData);     // slot 43
     virtual TBOOL CanInteract();                                        // slot 48
     virtual TINT IsWater();                                         // slot 51
     virtual TINT CanBeFrozen();                                         // slot 56
-    virtual void OnFrozen(TINT a_iUnk);                                         // slot 58
+    virtual void OnFrozen(TINT a_iFrozen);                                         // slot 58
     virtual TINT ShowsIceCube();                                         // slot 60
 
     // r4 goes to slot 14 (the position) and r5 to slot 66 (lha 0x70 and

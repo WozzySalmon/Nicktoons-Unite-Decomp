@@ -578,22 +578,22 @@ TBOOL AApplication::IsUnkReady()
     return bResult;
 }
 
-void AApplication::SetUnk74(TINT a_iUnk)
+void AApplication::SetUnk74(TINT a_iInGame)
 {
-    if (a_iUnk == 0) {
-        TINT iUnk = a_iUnk;
+    if (a_iInGame == 0) {
+        TINT iUnk = a_iInGame;
         GXSetCopyClear(*(GXColor *)&iUnk, 0xFFFFFF);
         GXDrawDone();
         fn_80041F0C();
     }
-    m_iInGame = a_iUnk;
+    m_iInGame = a_iInGame;
 }
 
-void AApplication::SetUnk78(TINT a_iUnk)
+void AApplication::SetUnk78(TINT a_iPaused)
 {
-    m_iPaused = a_iUnk;
+    m_iPaused = a_iPaused;
     if (AAnimatableObjectManager::IsSingletonCreated())
-        AAnimatableObjectManager::ms_pSingleton->m_iPaused = a_iUnk;
+        AAnimatableObjectManager::ms_pSingleton->m_iPaused = a_iPaused;
 }
 
 // Loads data\strpool.dat
@@ -635,9 +635,9 @@ void AApplication::CallbackAF8()
     DestroyPool(1);
 }
 
-void AApplication::SetUnk7C(TINT a_iUnk)
+void AApplication::SetUnk7C(TINT a_iInitialised)
 {
-    m_iInitialised = a_iUnk;
+    m_iInitialised = a_iInitialised;
 }
 
 TBOOL AApplication::OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData)

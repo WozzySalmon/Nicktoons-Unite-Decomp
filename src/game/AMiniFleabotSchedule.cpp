@@ -42,30 +42,30 @@ AMiniFleabotSchedule::AMiniFleabotSchedule()
 {
 }
 
-void AMiniFleabotSchedule::OnTaskFailed(TINT a_iUnk)
+void AMiniFleabotSchedule::OnTaskFailed(TINT a_iTask)
 {
-    if (a_iUnk == 0x63) {
+    if (a_iTask == 0x63) {
         // The owner is the enemy's entity part, 0x10 into AEnemy; a cast adds a
         // null check the original doesn't have (as in AFleabotBossSchedule).
         ((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->StopJumpEffect();
         return;
     }
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AMiniFleabotSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AMiniFleabotSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    if (a_iUnk == 0x10) {
+    if (a_iTask == 0x10) {
         TUINT8 *pBytes = (TUINT8 *)m_pOwner - 0x10;
         ((AEnemy *)pBytes)->NotifyRemoved();
         return;
     }
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
+TBOOL AMiniFleabotSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 4:
     case 0x86: {
         ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
@@ -90,26 +90,26 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AMiniFleabotSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 4:
     case 0x86:
         if (((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iJumping == 0
             && ((ANTWorldEntity *)m_pOwner)->GetState() == 0x63)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         // fall through
     case 0x87:
         if (m_pManager->m_fTaskTime > g_pMiniFleabotData->m_pTuning->m_fMissileTime)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         return;
     case 0x10:
         if (IsTaskTimeUp() != 0)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         return;
     case 0xF: {
         AAIScheduleManager *pManager = m_pManager;
@@ -121,21 +121,21 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
     case 0x1E:
         if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x1B)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void *AMiniFleabotSchedule::GetScheduleData(TINT a_iUnk)
+void *AMiniFleabotSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oMiniFleabotSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oMiniFleabotSchedules.m_iFirstId + 2);
+    if (a_iSchedule >= g_oMiniFleabotSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oMiniFleabotSchedules.m_iFirstId + 2);
     if (bInRange)
-        return g_oMiniFleabotSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oMiniFleabotSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AMiniFleabotSchedule::StrippedNegOne() { return -1.0f; }

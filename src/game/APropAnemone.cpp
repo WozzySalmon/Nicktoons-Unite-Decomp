@@ -79,17 +79,17 @@ void APropAnemone::AddNetworkNodes()
     SetLinksOpen(m_iAlive);
 }
 
-void APropAnemone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropAnemone::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (m_iAlive == 1)
-        APropTramp::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        APropTramp::OnTouched(a_rObject, a_pPosition, a_pNormal, a_pGroup);
 }
 
-void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropAnemone::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk == 0x22 && m_iAlive == 0) {
+    if (a_iMessage == 0x22 && m_iAlive == 0) {
         const TClass *pWaterSprayClass = &AProjectileWaterSpray::ms_oClass;
-        const TClass *pClass = ((const TObject *)a_pUnk)->GetClass();
+        const TClass *pClass = ((const TObject *)a_pSender)->GetClass();
         if (pClass->IsA(pWaterSprayClass)) {
             SetLinksOpen(1);
             m_iAlive = 1;

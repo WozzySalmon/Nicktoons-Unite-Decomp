@@ -276,7 +276,7 @@ void AGUIMenuSlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 }
 
 
-void AGUIMenuSlider::UpdateEntry(TFLOAT a_fUnk) { AGUIPictureEntry::UpdateEntry(a_fUnk); }
+void AGUIMenuSlider::UpdateEntry(TFLOAT a_fDeltaTime) { AGUIPictureEntry::UpdateEntry(a_fDeltaTime); }
 
 
 TINT AGUIMenuSlider::HandleButtons(const TUINT32 *a_puiFlags)

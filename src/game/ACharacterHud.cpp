@@ -238,7 +238,7 @@ void ACharacterHud::SetFadesRunning(TINT a_iRunning)
     m_pWeaponIcon->SetFadesRunning(a_iRunning);
 }
 
-void ACharacterHud::SetTargetAlphas(TFLOAT a_fUnk)
+void ACharacterHud::SetTargetAlphas(TFLOAT a_fAlpha)
 {
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     m_pCharacterIcon->SetFaceTargetAlpha(pBlock->m_fFaceAlpha);
@@ -249,7 +249,7 @@ void ACharacterHud::SetTargetAlphas(TFLOAT a_fUnk)
     m_pHealthIcon->SetBackTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
     m_pEnergyIcon->SetFrontTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
     m_pEnergyIcon->SetBackTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
-    m_pWeaponIcon->SetTargetAlpha(a_fUnk);
+    m_pWeaponIcon->SetTargetAlpha(a_fAlpha);
 }
 
 void ACharacterHud::SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot)

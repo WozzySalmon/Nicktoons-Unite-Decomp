@@ -46,7 +46,7 @@ void APropPlayerTeleport::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (m_iArmed != 1)
         return;
@@ -59,7 +59,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     }
 
     ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
-    TVector4 vPoint = *a_pUnk;
+    TVector4 vPoint = *a_pPosition;
     vPoint.y -= rChar.GetHalfSize()->y;
 
     TVector4 vNormal = GetCentre();
@@ -186,7 +186,7 @@ void APropPlayerTeleport::TeleportAll()
     UpdateTeleports(0.0f, 1);
 }
 
-void APropPlayerTeleport::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPlayerTeleport::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iArmed != 0) {
         AddPlayers();

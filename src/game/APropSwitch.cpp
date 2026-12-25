@@ -55,7 +55,7 @@ TBOOL APropSwitch::CanInteract()
     return bResult;
 }
 
-void APropSwitch::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSwitch::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     m_iActivated = 1;
 }
@@ -99,9 +99,9 @@ void APropSwitch::PreRenderUpdate()
     AWorldPropAnimated::PreRenderUpdate();
 }
 
-void APropSwitch::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropSwitch::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk == 0x71)
+    if (a_iMessage == 0x71)
         Press();
 }
 

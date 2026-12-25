@@ -62,7 +62,7 @@
 
 // ---- AHudCountIcon: the constructor ----
 
-AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
+AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_pText1 = TNULL;
     m_pText1Holder = TNULL;
@@ -70,7 +70,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText2Holder = TNULL;
     m_pPicture = TNULL;
     m_pPictureHolder = TNULL;
-    m_oCounter.SetTarget(a_iUnk);
+    m_oCounter.SetTarget(a_iTarget);
     m_oCounter.m_iSound = -1;
     m_oCounter.m_iRunning = 1;
     m_oCounter.m_fShown = 0.0f;

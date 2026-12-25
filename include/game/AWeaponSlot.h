@@ -16,7 +16,7 @@ public:
     AWeaponSlot() {}
     // Fills the slot: it assigns the name and returns nothing,
     // so it is not a constructor.
-    void SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
+    void SetUp(TINT a_iUnlocked, const TCHAR *a_szName, TINT a_iWeapon, TINT a_iSlot, TINT a_iSelectable);
 
     TINT m_iUnlocked;          // 0x0
     TString8 m_oName;      // 0x4

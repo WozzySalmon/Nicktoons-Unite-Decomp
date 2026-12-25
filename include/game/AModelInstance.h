@@ -66,7 +66,7 @@ public:
     // 0xB8: the vtable pointer
 
     // Stores its float on the model and sets a bit in its flags.
-    void SetOpacity(TFLOAT a_fUnk);
+    void SetOpacity(TFLOAT a_fOpacity);
     // Reads a float property from the model (AProjectileAirBlastGrenade).
     TFLOAT GetOpacity();
     // Writes the world transform from a matrix (AModelInstance::SetMatrix).
@@ -105,7 +105,7 @@ public:
     void SetAmbientColour(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;
-    void SetVisible(TINT a_iUnk);
+    void SetVisible(TINT a_iVisible);
     // Applies a vector to the model's FX state (AProjectileDebris).
     void SetDirection(const TVector4 &a_rVec);
     void Unk7F05D0AC();
@@ -151,7 +151,7 @@ public:
     void SetFXMeshValues(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
     // APropPrismMain's constructor and slot 34 call these three on its
     // two models; their arguments and return types come from those calls.
-    void SetUVWrap(TINT a_iUnk1, TINT a_iUnk2);
+    void SetUVWrap(TINT a_iUnk1, TINT a_iUVWrap);
     void SetFXMaterialFlag(TINT a_iUnk);
     // Scales the model's size (called by the two pickup helpers).
     void AddTurn(TFLOAT a_fUnk);

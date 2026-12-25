@@ -22,8 +22,8 @@ extern TPString8 g_strShieldBreakJimmy;
 
 TDEFINE_CLASS_NORUNTIME(AShieldJimmy, AShield, 0x10000, 1);
 
-AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
-    : AShield(g_strFxJnshield, TString8("fx_jnshieldglow", TNULL), a_pUnk, a_fUnk)
+AShieldJimmy::AShieldJimmy(void *a_pOwner, TFLOAT a_fSize)
+    : AShield(g_strFxJnshield, TString8("fx_jnshieldglow", TNULL), a_pOwner, a_fSize)
 {
     for (TINT i = 0; i < 3; i++)
         m_apEffects[i] = new AJimmyShieldImpact();

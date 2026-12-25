@@ -28,19 +28,19 @@ public:
     virtual ~AGiantClam(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32 (main)
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32 (main)
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TINT CanBeFrozen(); // slot 56
-    virtual void OnLODChanging(void *a_pUnk, TINT a_iUnk); // slot 65
-    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void OnLODChanging(TINT a_iOldLOD, TINT a_iNewLOD); // slot 65
+    virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134: returns the new behaviour
     virtual void *CreateMotor(); // slot 135: makes the AStaticMotor
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
 
     // Non-virtual helpers.
     void GrabCharacter(ANTCharEntity *a_pTarget);

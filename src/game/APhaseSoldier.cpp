@@ -137,13 +137,13 @@ void APhaseSoldier::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-void APhaseSoldier::Reset(TINT a_iUnk)
+void APhaseSoldier::Reset(TINT a_iOpaque)
 {
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     m_iAttackHit = 0;
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
     pBehaviour->ClearClones();
-    if (a_iUnk != 0)
+    if (a_iOpaque != 0)
         SetIdleMode(0);
 }
 
@@ -166,9 +166,9 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
         pSummon->APhaseSoldierSummon::Tick(a_fDeltaTime);
 }
 
-void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APhaseSoldier::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    switch (a_iUnk) {
+    switch (a_iMessage) {
     case 6:
     case 7:
         if (m_iIdleMode != 3) {
@@ -178,13 +178,13 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
         return;
     case 0x68:
-        AEnemy::HandleMessage(a_pUnk, 0x68, a_pOut);
+        AEnemy::HandleMessage(a_pSender, 0x68, a_pPosition);
         break;
     }
     if (m_iIdleMode == 3
-        || (a_pUnk != TNULL && ((TObject *)a_pUnk)->IsA(&ANTCharEntity::ms_oClass)
-            && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pUnk)))->GetPhasedOut())) {
-        AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        || (a_pSender != TNULL && ((TObject *)a_pSender)->IsA(&ANTCharEntity::ms_oClass)
+            && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pSender)))->GetPhasedOut())) {
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
     }
 }
 
@@ -246,9 +246,9 @@ TBOOL APhaseSoldier::CanSummon()
     return bResult;
 }
 
-void APhaseSoldier::PlayStateAnimation(TINT a_iUnk)
+void APhaseSoldier::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x1B: PlayLoopingAnimation(s_strIdleLP.m_oString); break;
     case 0x41: PlayLoopingAnimation(s_strStrike.m_oString); break;
     case 0x43: PlayLoopingAnimation(s_strSummon1.m_oString); break;
@@ -256,7 +256,7 @@ void APhaseSoldier::PlayStateAnimation(TINT a_iUnk)
     case 0x45: PlayLoopingAnimation(s_strSummon3.m_oString); break;
     case 0x42: PlayLoopingAnimation(s_strWave.m_oString); break;
     case 0x83: PlayLoopingAnimation(s_strIdle1.m_oString); break;
-    default: ANTCharEntity::PlayStateAnimation(a_iUnk); break;
+    default: ANTCharEntity::PlayStateAnimation(a_iState); break;
     }
 }
 

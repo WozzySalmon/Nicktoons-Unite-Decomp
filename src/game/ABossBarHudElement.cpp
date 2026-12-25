@@ -17,10 +17,10 @@
 #include "game/AGUIPicture.h"
 #include "game/AInGameHud.h"
 
-ABossBarHudElement::ABossBarHudElement(void *a_pUnk)
-    : APictureHudElement((TUINT32)a_pUnk)
+ABossBarHudElement::ABossBarHudElement(void *a_pTrackedCharacter)
+    : APictureHudElement((TUINT32)a_pTrackedCharacter)
 {
-    m_pTrackedCharacter = (ANTCharEntity *)a_pUnk;
+    m_pTrackedCharacter = (ANTCharEntity *)a_pTrackedCharacter;
     m_uiBarColour = 0x28FF19FF;
     m_iBackgroundColour = 0x7F;
     m_pBar = TNULL;
@@ -128,10 +128,10 @@ void ABossBarHudElement::Hide()
     APictureHudElement::Hide();
 }
 
-void ABossBarHudElement::ShowElement(TINT a_iUnk)
+void ABossBarHudElement::ShowElement(TINT a_iShow)
 {
     if (m_pBar != TNULL && m_pBackground != TNULL) {
-        if (a_iUnk == 1) {
+        if (a_iShow == 1) {
             if (m_pBar->IsVisible() == TFALSE)
                 m_pBar->SetFlag(1, TTRUE);
             if (m_pBackground->IsVisible() == TFALSE)
@@ -142,7 +142,7 @@ void ABossBarHudElement::ShowElement(TINT a_iUnk)
             if (m_pBackground->IsVisible() == TTRUE)
                 m_pBackground->SetFlag(1, TFALSE);
         }
-        APictureHudElement::ShowElement(a_iUnk);
+        APictureHudElement::ShowElement(a_iShow);
     }
 }
 

@@ -23,8 +23,8 @@ extern TPString8 g_strFxSbshield;
 
 TDEFINE_CLASS_NORUNTIME(AShieldBob, AShield, 0x10000, 1);
 
-AShieldBob::AShieldBob(void *a_pUnk)
-    : AShield(g_strFxSbshield, TString8("fx_sbshieldglow"), a_pUnk, 1.0f)
+AShieldBob::AShieldBob(void *a_pOwner)
+    : AShield(g_strFxSbshield, TString8("fx_sbshieldglow"), a_pOwner, 1.0f)
 {
     m_pParticleEmitter = TNULL;
     for (TINT i = 0; i < 3; i++)

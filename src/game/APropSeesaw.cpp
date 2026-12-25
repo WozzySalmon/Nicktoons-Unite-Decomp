@@ -201,20 +201,20 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         pAnim->SetTime(m_fSeesawPosition * m_fAnimationDuration);
 }
 
-void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (!a_rObject.IsA(&APlayerEntity::ms_oClass))
         return;
-    TPString8 *pMaterial = (TPString8 *)a_pUnk3;
+    TPString8 *pMaterial = a_pGroup;
     if (g_strPlank != *pMaterial)
         return;
-    TFLOAT fDot = ((TVector4 *)a_pUnk2)->DotProduct3(TVector4::VEC_NEGY);
+    TFLOAT fDot = a_pNormal->DotProduct3(TVector4::VEC_NEGY);
     if (TMath::Abs(fDot) < 0.1f)
         return;
     if (fDot <= 0.0f) {
         TMatrix44 oInverse;
         oInverse.InvertOrthogonal(GetTransform());
-        TVector4 oVec = *a_pUnk;
+        TVector4 oVec = *a_pPosition;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         // Same side (or still): the seesaw is set moving; the other
         // side: the push is added.
@@ -241,7 +241,7 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
         pNode->m_pEntity = &static_cast<ANTWorldEntity &>(a_rObject);
         TMatrix44 oInverse;
         oInverse.InvertOrthogonal(GetTransform());
-        TVector4 oVec = *a_pUnk;
+        TVector4 oVec = *a_pPosition;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         pNode->m_fPosition = oVec.x;
 

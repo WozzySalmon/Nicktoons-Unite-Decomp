@@ -33,9 +33,9 @@ AProjectileVladFastAttackMissile::~AProjectileVladFastAttackMissile()
 {
 }
 
-void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    AProjectile::FireFrom(a_rUnk10, a_rUnk20);
+    AProjectile::FireFrom(a_rcPosition, a_rcVelocity);
 
     m_iHasHit = 0;
     m_fFlyTime = 1.6f;
@@ -53,7 +53,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     }
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
-    m_pParticle->m_vPosition = a_rUnk10;
+    m_pParticle->m_vPosition = a_rcPosition;
     m_pParticle->m_fSize = ABossData::ms_pSingleton->m_pEffects->m_fFistMissileSize + m_oPulse.m_fValue;
     if (m_pParticle->m_uiFlags & 5)
         m_pParticle->m_vAngularSpeed.z = pZero->z;
@@ -66,15 +66,15 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
         g_strVladFastMissileTrail, m_vPosition, TVector4::VEC_POSY, TTRUE);
 }
 
-void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
+void AProjectileVladFastAttackMissile::SetUp(TINT a_iOwner, TINT a_iHitSound)
 {
-    m_iHitSound = a_iUnk144;
+    m_iHitSound = a_iHitSound;
     if (!m_pParticle) {
         Finish();
         return;
     }
-    m_iOwner = a_iUnk44;
-    m_oShockwave.SetEffectOwner(a_iUnk44);
+    m_iOwner = a_iOwner;
+    m_oShockwave.SetEffectOwner(a_iOwner);
 }
 
 void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)

@@ -126,10 +126,10 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         m_iBouncing = 0;
 }
 
-void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
-                             void *a_pUnk2, void *a_pUnk3)
+void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pPosition,
+                             TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
-    TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
+    TPString8 *pName = a_pGroup;
     TBOOL bMaterial = g_strMat != *pName;
     if (bMaterial)
         return;
@@ -144,7 +144,7 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
     const TVector4 &rPosition = m_vTranslation;
     if (!(static_cast<ANTCharEntity &>(a_rObject).m_vTranslation.y > rPosition.y)
-        && !(static_cast<TVector4 *>(a_pUnk2)->DotProduct3(TVector4::VEC_NEGY) <= 0.0f)) {
+        && !(a_pNormal->DotProduct3(TVector4::VEC_NEGY) <= 0.0f)) {
         m_aCharacters.PushBack(pEntity);
         if (m_pPlatform != TNULL) {
             if (m_pPlatform->IsA(&APropPlatform::ms_oClass))

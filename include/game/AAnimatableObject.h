@@ -62,7 +62,7 @@ public:
     // Stops every animation, sending their events.
     void KillAllAnimations();
     // Passes a_iUnk on to the model's SetVisible.
-    void SetVisible(TINT a_iUnk);
+    void SetVisible(TINT a_iVisible);
     // GCC 2.95 would write these out of line in AAnimatableObject.cpp (it
     // emits every inline member of a class whose vtable it writes); the
     // original has no copies.

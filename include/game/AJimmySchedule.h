@@ -13,7 +13,7 @@ class AJimmySchedule : public APlayerSchedule {
 public:
     AJimmySchedule();
 
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
 };
 
 #endif

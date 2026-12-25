@@ -51,7 +51,7 @@ public:
     virtual void OnInsertion();
     virtual void OnRemoval();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
     virtual void OnActivate();
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval();

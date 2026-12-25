@@ -63,18 +63,18 @@ ARingEffect::ARingEffect()
     m_oCurve2.AddKey(-20.0f, 0.0f);
 }
 
-void ARingEffect::Start(ANTCharEntity *a_pEntity, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
+void ARingEffect::Start(ANTCharEntity *a_pEntity, AParticle *a_pParticles, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fStartScale)
 {
     m_apParticles[1] = a_pUnk2;
     m_apParticles[2] = a_pUnk3;
     m_fTimer = 0.175f;
     m_fScale = 2.3f;
     m_pEntity = a_pEntity;
-    m_apParticles[0] = a_pUnk1;
-    m_fStartScale = a_fUnk;
-    a_pUnk1->m_fSize = a_fUnk * 2.3f;
-    m_apParticles[1]->m_fSize = m_fScale * a_fUnk;
-    m_apParticles[2]->m_fSize = a_fUnk * 1.6f;
+    m_apParticles[0] = a_pParticles;
+    m_fStartScale = a_fStartScale;
+    a_pParticles->m_fSize = a_fStartScale * 2.3f;
+    m_apParticles[1]->m_fSize = m_fScale * a_fStartScale;
+    m_apParticles[2]->m_fSize = a_fStartScale * 1.6f;
     TVector4 vPosition;
     a_pEntity->GetTargetBonePosition(vPosition);
     static TUINT32 s_uiColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);

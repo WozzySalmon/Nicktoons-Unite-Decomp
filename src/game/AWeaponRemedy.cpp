@@ -142,9 +142,9 @@ void AWeaponRemedy::SetOwner(void *a_pEntity)
     m_pEntity = a_pEntity;
 }
 
-void AWeaponRemedy::SetLocatorBone(TINT a_iUnk)
+void AWeaponRemedy::SetLocatorBone(TINT a_iLocatorBone)
 {
-    m_iLocatorBone = a_iUnk;
+    m_iLocatorBone = a_iLocatorBone;
 }
 
 void AWeaponRemedy::ResetLocatorBone()
@@ -293,10 +293,10 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
+void AWeaponRemedy::SetRemedyActive(TINT a_iActive)
 {
-    m_iActive = a_iUnk;
-    if (a_iUnk == 1) {
+    m_iActive = a_iActive;
+    if (a_iActive == 1) {
         m_pAnimatable->PlayAnimation(g_strAnimIdle);
         m_fHealTime = -AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
         return;

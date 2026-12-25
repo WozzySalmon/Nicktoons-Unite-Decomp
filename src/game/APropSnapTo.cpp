@@ -35,7 +35,7 @@ void APropSnapTo::Tick(TFLOAT a_fDeltaTime)
 {
 }
 
-void APropSnapTo::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSnapTo::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     m_iActive ^= 1;
 }

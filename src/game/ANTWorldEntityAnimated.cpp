@@ -108,10 +108,10 @@ TINT ANTWorldEntityAnimated::IsVisible()
     return 0;
 }
 
-void ANTWorldEntityAnimated::SetVisible(TINT a_iUnk)
+void ANTWorldEntityAnimated::SetVisible(TINT a_iVisible)
 {
     if (m_pAnimatable)
-        m_pAnimatable->SetVisible(a_iUnk);
+        m_pAnimatable->SetVisible(a_iVisible);
 }
 
 TBOOL ANTWorldEntityAnimated::OnModelEvent(void *a_pOwner, void *a_pData)
@@ -469,10 +469,10 @@ void ANTWorldEntityAnimated::StopParticleEffect(const TCHAR *a_szName)
     }
 }
 
-void ANTWorldEntityAnimated::SetOpacity(TFLOAT a_fUnk)
+void ANTWorldEntityAnimated::SetOpacity(TFLOAT a_fOpacity)
 {
     if (m_pAnimatable)
-        m_pAnimatable->GetModelRef()->SetOpacity(a_fUnk);
+        m_pAnimatable->GetModelRef()->SetOpacity(a_fOpacity);
 }
 
 void ANTWorldEntityAnimated::PreRenderUpdate()

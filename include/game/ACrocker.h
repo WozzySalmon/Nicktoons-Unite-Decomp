@@ -40,10 +40,10 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TVector4 GetCentre(); // slot 29
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void PostCreate(); // slot 35
     virtual void UpdateAttachments(); // slot 55
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138

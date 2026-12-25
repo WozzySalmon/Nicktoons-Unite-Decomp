@@ -29,15 +29,15 @@ static const TINT s_aPhaseShiftValues[16][3] = {
 
 // ---------------------------------------------------------------- slot descriptors
 
-void AWeaponSlot::SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20)
+void AWeaponSlot::SetUp(TINT a_iUnlocked, const TCHAR *a_szName, TINT a_iWeapon, TINT a_iSlot, TINT a_iSelectable)
 {
-    m_iUnlocked = a_iUnk0;
+    m_iUnlocked = a_iUnlocked;
     m_oName = a_szName;
-    m_iWeapon = a_iUnk10;
-    m_iSlot = a_iUnk14;
+    m_iWeapon = a_iWeapon;
+    m_iSlot = a_iSlot;
     m_iUses = 0;
     m_iLevel = 0;
-    m_iSelectable = a_iUnk20;
+    m_iSelectable = a_iSelectable;
 }
 
 AWeaponSet::AWeaponSet()

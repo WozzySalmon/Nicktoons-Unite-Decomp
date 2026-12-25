@@ -21,12 +21,12 @@ public:
     ABikiniBottomRebelEntity();
     virtual ~ABikiniBottomRebelEntity();
 
-    virtual void HandleMessage(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec); // slot 33
-    virtual void ProcessParams(AEntityParams *a_pUnk); // slot 34
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35: pooled names of the animations
     virtual TBOOL CanInteract() { return 1; } // slot 48
 
-    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134: adds a behaviour
     virtual void CreateSchedule(); // slot 136: adds a schedule
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141

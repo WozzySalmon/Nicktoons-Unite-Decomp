@@ -20,13 +20,13 @@ public:
     // the two names are kept at 0x1C and 0x20, the model is loaded by
     // a_rModel1's name.
     void Start(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
-                     const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
-                     const TVector4 &a_rColour, TFLOAT a_fUnk);
+                     const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iDebrisType,
+                     const TVector4 &a_rColour, TFLOAT a_fScale);
     void Update(TFLOAT a_fDeltaTime);
     void UpdateBillboards();
     TBOOL IsDone() const;
     void Stop();
-    void SetFollowed(void *a_pUnk);
+    void SetFollowed(void *a_pFollowed);
     void UpdateFlash();
     void UpdateFireball();
     void UpdateRing();

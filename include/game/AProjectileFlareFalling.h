@@ -23,14 +23,14 @@ public:
     virtual ~AProjectileFlareFalling();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight();
     virtual TFLOAT GetShadowScale();
 
     // The search after a collision, in Update. Its argument is unused there.
-    void IgniteNearby(TFLOAT a_fUnk);
+    void IgniteNearby(TFLOAT a_fRadius);
     // Stand-in for a stripped inline whose -1.0f follows GetShadowScale's constants.
     static TFLOAT UnkStripped() TSTRIPPED;
 

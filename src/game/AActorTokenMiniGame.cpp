@@ -158,33 +158,33 @@ void AActorTokenMiniGame::PlayIdleAnimation()
         m_pAnimatable->PlayAnimation(s_strIdleActorToken.m_oString);
 }
 
-void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorTokenMiniGame::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk != 0x8D)
+    if (a_iMessage != 0x8D)
         return;
 
-    SetTalkingPlayer((TObject *)a_pUnk);
+    SetTalkingPlayer((TObject *)a_pSender);
     switch (m_iTalkState) {
     case 0:
-        OnTalkIntro(a_pUnk, a_iUnk, a_pOut);
+        OnTalkIntro(a_pSender, a_iMessage, a_pPosition);
         break;
     case 1:
-        OnTalkInProgress(a_pUnk, a_iUnk, a_pOut);
+        OnTalkInProgress(a_pSender, a_iMessage, a_pPosition);
         break;
     case 2:
-        OnTalkComplete(a_pUnk, a_iUnk, a_pOut);
+        OnTalkComplete(a_pSender, a_iMessage, a_pPosition);
         break;
     case 3:
-        OnTalkFinished(a_pUnk, a_iUnk, a_pOut);
+        OnTalkFinished(a_pSender, a_iMessage, a_pPosition);
         break;
     case 4:
-        OnTalkAfterwards(a_pUnk, a_iUnk, a_pOut);
+        OnTalkAfterwards(a_pSender, a_iMessage, a_pPosition);
         break;
     }
 
 }
 
-void AActorTokenMiniGame::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorTokenMiniGame::OnTalkIntro(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut)
 {
     ShowDialog(m_iIntroDialog, 1);
     m_fDelay = m_fStartTargetTimeDelay;
@@ -195,13 +195,13 @@ void AActorTokenMiniGame::OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *
     ShowDialog(m_iInProgressDialog, 1);
 }
 
-void AActorTokenMiniGame::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorTokenMiniGame::OnTalkComplete(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut)
 {
     ShowDialog(m_iCompleteDialog, 0);
     m_iTalkState = 3;
 }
 
-void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorTokenMiniGame::OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut)
 {
     ShowDialog(m_iFinishedDialog, 1);
     m_fDelay = m_fCompletionTargetTimeDelay;
@@ -214,21 +214,21 @@ void AActorTokenMiniGame::OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *
     ShowDialog(m_iAfterwardsDialog, 1);
 }
 
-void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
-    if (a_pUnk2) {
-        ATokenGameMessage *pArg = static_cast<ATokenGameMessage *>(a_pUnk2);
+    if (a_pData) {
+        ATokenGameMessage *pArg = static_cast<ATokenGameMessage *>(a_pData);
         if (pArg->m_iCommand == 2) {
             SetPosition(pArg->m_pTarget->m_vTranslation);
             ResetComponents();
         }
     } else if (m_iTalkState == 0) {
-        Unk7F1A2284(a_pUnk, a_pUnk2);
+        Unk7F1A2284(a_pActivator, a_pData);
         TriggerStartTargets();
         SetTalkingPlayer(TNULL);
         OnTalkIntro(TNULL, -1, TNULL);
     } else if (m_iTalkState == 1) {
-        Unk7F1A2288(a_pUnk, a_pUnk2);
+        Unk7F1A2288(a_pActivator, a_pData);
         SetTalkingPlayer(TNULL);
         OnTalkComplete(TNULL, -1, TNULL);
     }

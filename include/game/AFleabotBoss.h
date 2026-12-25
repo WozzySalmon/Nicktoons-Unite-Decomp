@@ -32,11 +32,11 @@ public:
     virtual ~AFleabotBoss();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual void OnDeath(); // slot 46
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
@@ -44,8 +44,8 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
     virtual void NotifyRemoved(); // slot 146
-    virtual void Reset(TINT a_iUnk); // slot 147
-    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void Reset(TINT a_iOpaque); // slot 147
+    virtual void ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
 
     // Non-virtual helpers.
     void FindWaypoints();

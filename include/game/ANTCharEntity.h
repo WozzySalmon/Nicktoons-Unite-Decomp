@@ -52,7 +52,7 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42: AProjectileFlare tests the result
     // ANTCharEntity::IsCharacter returns 1 (AProjectileVlad tests the slot result).
@@ -63,11 +63,11 @@ public:
     virtual void GetTargetPosition(TVector4 &a_rOut); // slot 61
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void OnStateTimedOut(); // slot 67
-    virtual void StopActions(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(void *, TINT, const TVector4 *); // slot 68
 
     virtual TBOOL IsPlayerControlled(); // slot 81: AGameState tests it before adding a controller
     virtual TINT IsInvulnerable(); // slot 82
-    virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
+    virtual TBOOL SetInvulnerable(TINT a_iInvulnerable); // slot 83
     virtual TBOOL IsGuarded(); // slot 84
     virtual TINT GetPhasedOut(); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
     virtual TFLOAT GetAcceleration(); // slot 86: the original returns f1 (60.0f here)
@@ -85,7 +85,7 @@ public:
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95: returns 1
     virtual void SetScale(TFLOAT a_fScale); // slot 96
     virtual TINT IsShielding(); // slot 97: APropBreakable subtracts its result
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98
     virtual void StartKnockback1(); // slot 99
     virtual void StartKnockback2(const TVector4 &a_rcDirection); // slot 100: AEnemy passes a direction on
     virtual void StartKnockback3(const TVector4 &a_rcDirection); // slot 101: AEnemy passes a direction on
@@ -96,8 +96,8 @@ public:
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual TBOOL IsKnockedBack(); // slot 106
     virtual TINT Unk7F080474(); // slot 107: AGhost's Unk7F080474 and AGhostGuard's override return r3
-    virtual void SetHoverTime(TFLOAT a_fUnk); // slot 108
-    virtual void ShowPhased(TINT a_iUnk); // slot 109: ANTCharEntity::ShowPhased reads r4
+    virtual void SetHoverTime(TFLOAT a_fHoverTime); // slot 108
+    virtual void ShowPhased(TINT a_iState); // slot 109: ANTCharEntity::ShowPhased reads r4
     virtual TFLOAT GetFollowerSize(); // slot 110
     virtual TINT CanBeControlled(); // slot 111: the original returns 1
     // Slot 112: ANTCharEntity::HandleMessage passes 1 and the other entity, or 0 and TNULL;
@@ -105,22 +105,22 @@ public:
     virtual void SetControlled(TINT a_iOn, TObject *a_pOther); // slot 112
     virtual void PossessedAttack(); // slot 113
     // APlanktonSchedule::UpdateTask compares this slot's float result with the task's time.
-    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114: returns nothing (the overrides leave f1 alone)
+    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114: returns nothing (the overrides leave f1 alone)
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual TBOOL AttackDrawsHelp(); // slot 116: returns 1
     virtual TINT IsCallingForHelp(); // slot 117
-    virtual void SetCallingForHelp(TINT a_iUnk); // slot 118
+    virtual void SetCallingForHelp(TINT a_iCallingForHelp); // slot 118
     virtual TINT CanBeKnockedBack(); // slot 119
     virtual void OnPossessed(); // slot 120
     virtual void StartHitCooldown(); // slot 121
-    virtual void AddLife(TINT a_iUnk); // slot 122
+    virtual void AddLife(TINT a_iLife); // slot 122
     virtual void *GetLifeStep(); // slot 123
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125
     // ANTCharEntity::GetTurnSettings writes a four-float vector through r5 (the state in r4
     // selects which of two colour tables to copy); AGhostPirate's slot-126
     // override reads both.
-    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
     virtual TFLOAT GetTurnTolerance(); // slot 127
     virtual TVector4 GetHitFlashColour(); // slot 128
     virtual TBOOL IsBusy(); // slot 129: 0 in states 0-2 and 15-16, else 1
@@ -128,7 +128,7 @@ public:
     // Slot 11 passes the delta time; nothing reads it.
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133 (ANTCharEntity::PlayStateAnimation reads r4)
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133 (ANTCharEntity::PlayStateAnimation reads r4)
     virtual void *CreateBehaviour(); // slot 134: AGhostRat::CreateBehaviour returns the new behaviour
     virtual void *CreateMotor(); // slot 135
     virtual void CreateSchedule(); // slot 136
@@ -139,7 +139,7 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     // AGhostRat's override AGhostRat::SetPhasedOut tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
-    virtual void SetPhasedOut(TINT a_iUnk); // slot 142
+    virtual void SetPhasedOut(TINT a_iPhasedOut); // slot 142
     virtual TINT Unk7F080548(); // slot 143
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144: reads f1
     void StartHitFlash();

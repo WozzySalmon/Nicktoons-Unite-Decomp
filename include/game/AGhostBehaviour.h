@@ -24,8 +24,8 @@ public:
     AGhostBehaviour();
     virtual ~AGhostBehaviour();
 
-    virtual void OnScheduleStarted(TINT a_iUnk);          // slot 11
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleStarted(TINT a_iSchedule);          // slot 11
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
     virtual void SelectSchedule();                     // slot 14
     virtual TFLOAT GetSightRange();                   // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
@@ -34,9 +34,9 @@ public:
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT GetNumPointsAroundTarget();                     // slot 61
     virtual TFLOAT GetPersonalSpaceFactor();                  // slot 62
-    virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
-    virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
-    virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
+    virtual TINT OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 63
+    virtual TINT OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 65
+    virtual TBOOL OnHitFromPosition(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 66
     // Slot 67: AGhost's slot 179 passes its own arguments on; this ignores them.
     virtual void OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a_pPosition); // slot 67
 

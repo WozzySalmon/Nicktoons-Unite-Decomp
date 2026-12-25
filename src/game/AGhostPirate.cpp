@@ -121,9 +121,9 @@ void AGhostPirate::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void AGhostPirate::Reset(TINT a_iUnk)
+void AGhostPirate::Reset(TINT a_iOpaque)
 {
-    AGhost::Reset(a_iUnk);
+    AGhost::Reset(a_iOpaque);
     SetGhostly(0);
 }
 
@@ -168,14 +168,14 @@ struct TColour4 {
     TFLOAT x, y, z, w;
 };
 
-void AGhostPirate::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
+void AGhostPirate::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
     static TColour4 s_aColours[2] = {
         { g_fPi, 0.1f, 9.0f, 18.0f },
         { g_fPi * 4.0f, 0.1f, 118.0f, 18.0f },
     };
 
-    if (a_iUnk == 0x39)
+    if (a_iState == 0x39)
         a_rOut = *(const TVector4 *)&s_aColours[1];
     else
         a_rOut = *(const TVector4 *)&s_aColours[0];
@@ -208,9 +208,9 @@ void AGhostPirate::MeleeSwing()
     }
 }
 
-void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
-    (void)a_iUnk;
+    (void)a_iAttack;
 
     if (a_pEntity == TNULL)
         return;
@@ -294,30 +294,30 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
     pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
 }
 
-void AGhostPirate::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AGhostPirate::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    (void)a_iUnk;
-    (void)a_pOut;
+    (void)a_iMessage;
+    (void)a_pPosition;
 
-    if (a_iUnk == 0x68) {
-        AGhost::HandleMessage(a_pUnk, 0x68, a_pOut);
+    if (a_iMessage == 0x68) {
+        AGhost::HandleMessage(a_pSender, 0x68, a_pPosition);
         return;
     }
 
     if (GetState() != 0x39) {
         if (m_fAttackTime > 0.0f)
             SetStunned(0);
-        AGhost::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        AGhost::HandleMessage(a_pSender, a_iMessage, a_pPosition);
     }
 }
 
-void AGhostPirate::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AGhostPirate::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
-    (void)a_pUnk2;
+    (void)a_pData;
 
-    if (a_pUnk != TNULL) {
+    if (a_pActivator != TNULL) {
         const TClass *pClass = &ATriggerCounter::ms_oClass;
-        if (a_pUnk->GetClass()->IsA(pClass))
+        if (a_pActivator->GetClass()->IsA(pClass))
             m_iTouchedCounter = 1;
     }
 }
@@ -336,9 +336,9 @@ void AGhostPirate::Die()
     FindComponent<AGhostSchedule>()->StartSchedule(0x38);
 }
 
-void AGhostPirate::PlayStateAnimation(TINT a_iUnk)
+void AGhostPirate::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x38:
         PlayLoopingAnimation(s_strGhostRageStart.m_oString);
         break;
@@ -359,7 +359,7 @@ void AGhostPirate::PlayStateAnimation(TINT a_iUnk)
         PlayLoopingAnimation(s_strStunnedAwaken.m_oString);
         break;
     default:
-        AGhost::PlayStateAnimation(a_iUnk);
+        AGhost::PlayStateAnimation(a_iState);
         break;
     }
 }

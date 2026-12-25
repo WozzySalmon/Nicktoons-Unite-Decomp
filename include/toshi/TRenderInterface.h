@@ -129,7 +129,7 @@ public:
     // loaded data and from a TRB file.
     virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
     virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iLoad) = 0;
 #ifdef TRENDERINTERFACE_DEFINE_INLINES
     virtual void OnInitializationFailureDevice() {}
     virtual void OnInitializationFailureDisplay() {}

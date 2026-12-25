@@ -23,8 +23,8 @@ static TSTRIPPED const TCHAR *APickupSolid_StrippedString2() { return "interp_ri
 
 TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
 
-APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUnk110)
-    : APickup2(a_iUnk160, a_rName, 0, a_fUnk110)
+APickupSolid::APickupSolid(TINT a_iMessage, const TString8 &a_rName, TFLOAT a_fHeightOffset)
+    : APickup2(a_iMessage, a_rName, 0, a_fHeightOffset)
     , m_pRibbon(TNULL)
     , m_iBlinking(0)
     , m_iBlinkVisible(1)

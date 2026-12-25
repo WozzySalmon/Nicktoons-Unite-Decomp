@@ -34,7 +34,7 @@ void ATimer::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void ATimer::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ATimer::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iCounting == 0) {
         m_iCounting = 1;

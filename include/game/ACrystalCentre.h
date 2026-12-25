@@ -15,7 +15,7 @@ public:
     ACrystalCentre();
 
     virtual void Tick(TFLOAT a_fTime); // slot 11
-    virtual void Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2); // slot 73
+    virtual void Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rDirection); // slot 73
 
     void LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fTime);
     void Hide();

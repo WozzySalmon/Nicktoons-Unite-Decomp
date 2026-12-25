@@ -8,7 +8,7 @@
 // mode 2: squared). Its two functions are the first in game/ACameraController.cpp.
 class ACameraShake {
 public:
-    void Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fUnk14, TFLOAT a_fUnk18);
+    void Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fNearDistance, TFLOAT a_fFarDistance);
     // Adds the frame time and sets m_fValue; returns 0 when the time is up.
     TBOOL Update(TFLOAT a_fDeltaTime);
 

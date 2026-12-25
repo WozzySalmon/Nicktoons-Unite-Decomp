@@ -30,9 +30,9 @@ void AGorillaSchedule::InitialiseClass()
 
 void AGorillaSchedule::DeinitialiseClass() {}
 
-TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
+TBOOL AGorillaSchedule::StartTask(TINT a_iTask)
 {
-    TINT iId = a_iUnk;
+    TINT iId = a_iTask;
     m_pManager->m_fTaskTime = 0.0f;
 
     switch (iId) {
@@ -49,26 +49,26 @@ TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
     }
 }
 
-void AGorillaSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGorillaSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    if (a_iUnk == 9 || a_iUnk == 0x99) {
+    if (a_iTask == 9 || a_iTask == 0x99) {
         if (HasTaskTimedOut()) {
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
             return;
         }
     } else {
-        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void AGorillaSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AGorillaSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-void AGorillaSchedule::OnTaskFailed(TINT a_iUnk)
+void AGorillaSchedule::OnTaskFailed(TINT a_iTask)
 {
-    AAISchedule::OnTaskFailed(a_iUnk);
+    AAISchedule::OnTaskFailed(a_iTask);
 }
 
 TBOOL AGorillaSchedule::HasTaskTimedOut()
@@ -85,14 +85,14 @@ TBOOL AGorillaSchedule::HasTaskTimedOut()
     return bResult;
 }
 
-void *AGorillaSchedule::GetScheduleData(TINT a_iUnk)
+void *AGorillaSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oGorillaSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oGorillaSchedules.m_iFirstId + 1);
+    if (a_iSchedule >= g_oGorillaSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oGorillaSchedules.m_iFirstId + 1);
     if (bInRange)
-        return g_oGorillaSchedules.Get(a_iUnk);
-    return AAISchedule::GetScheduleData(a_iUnk);
+        return g_oGorillaSchedules.Get(a_iSchedule);
+    return AAISchedule::GetScheduleData(a_iSchedule);
 }
 
 TClass AGorillaSchedule::ms_oClass("AGorillaSchedule", &AAISchedule::ms_oClass,

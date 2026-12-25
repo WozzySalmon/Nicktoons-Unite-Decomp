@@ -152,10 +152,10 @@ TBOOL AEntityHash::AddIfInRange(ANTWorldEntity *a_pEntity, const TVector3 &a_rcP
     return bResult;
 }
 
-void AEntityHash::SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iUnk,
+void AEntityHash::SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iQueryUse3D,
                               TINT a_iMax, AEntityHashCallback *a_pCallback)
 {
-    m_iQueryUse3D = a_iUnk;
+    m_iQueryUse3D = a_iQueryUse3D;
     m_pQueryCount = a_pCount;
     m_iQueryMax = a_iMax;
     m_vQuery = *a_pPosition;
@@ -178,7 +178,7 @@ void AEntityHash::SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT
 }
 
 AEntityHashResult *AEntityHash::FindNearEntity(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
-                                              AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax)
+                                              AEntityHashCallback *a_pCallback, TINT a_iQueryUse3D, TINT a_iMax)
 {
     // DEADLOCAL: 16 bytes at 0x8, before vPos. No instruction touches them; the
     // type and the name are guesses. (FindInRadius has the same gap.)
@@ -193,13 +193,13 @@ AEntityHashResult *AEntityHash::FindNearEntity(ANTWorldEntity *a_pEntity, TUINT3
     AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
 
     if (pFirst == TNULL || pFirst->GetList() == &m_oRoot) {
-        SearchAll(&vPos, fRadius, a_pCount, a_iUnk, a_iMax, a_pCallback);
+        SearchAll(&vPos, fRadius, a_pCount, a_iQueryUse3D, a_iMax, a_pCallback);
     } else {
         AEntityHashCell::Iterator it = m_oRoot.Begin();
         while (it != m_oRoot.End()) {
             ANTWorldEntity *pOther = it->m_pEntity;
             if (a_pCallback == TNULL || a_pCallback->Accept(pOther) != TFALSE) {
-                if (AddIfInRange(pOther, vPos.AsVector3(), fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                if (AddIfInRange(pOther, vPos.AsVector3(), fRadius, a_iQueryUse3D, a_pCount, a_iMax) == TFALSE)
                     return m_apResults;
             }
             ++it;
@@ -210,7 +210,7 @@ AEntityHashResult *AEntityHash::FindNearEntity(ANTWorldEntity *a_pEntity, TUINT3
             for (it = pCell->Begin(); it != pCell->End(); ++it) {
                 ANTWorldEntity *pOther = it->m_pEntity;
                 if (a_pCallback == TNULL || a_pCallback->Accept(pOther) != TFALSE) {
-                    if (AddIfInRange(pOther, vPos.AsVector3(), fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                    if (AddIfInRange(pOther, vPos.AsVector3(), fRadius, a_iQueryUse3D, a_pCount, a_iMax) == TFALSE)
                         return m_apResults;
                 }
             }
@@ -221,7 +221,7 @@ AEntityHashResult *AEntityHash::FindNearEntity(ANTWorldEntity *a_pEntity, TUINT3
 }
 
 AEntityHashResult *AEntityHash::FindInRadius(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
-                                            AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2)
+                                            AEntityHashCallback *a_pCallback, TINT a_iQueryUse3D, TINT a_iMax, TINT a_iUnk2)
 {
     // DEADLOCAL: 16 bytes at 0x8, before the iterator. No instruction touches
     // them; the type and the name are guesses.
@@ -230,7 +230,7 @@ AEntityHashResult *AEntityHash::FindInRadius(const void *a_pKey, TFLOAT a_fRadiu
     *a_pCount = 0;
     const TVector4 &rcPosition = *(const TVector4 *)a_pKey;
     if (a_iUnk2 != 0) {
-        SearchAll(&rcPosition, a_fRadius, a_pCount, a_iUnk, a_iMax, a_pCallback);
+        SearchAll(&rcPosition, a_fRadius, a_pCount, a_iQueryUse3D, a_iMax, a_pCallback);
     } else {
         AEntityHashCell::Iterator it = m_oRoot.Begin();
         // DEADLOCAL: 16 bytes at 0x1C, after the iterator. No instruction
@@ -239,7 +239,7 @@ AEntityHashResult *AEntityHash::FindInRadius(const void *a_pKey, TFLOAT a_fRadiu
         while (it != m_oRoot.End()) {
             ANTWorldEntity *pOther = it->m_pEntity;
             if (a_pCallback == TNULL || a_pCallback->Accept(pOther) != TFALSE) {
-                if (AddIfInRange(pOther, rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                if (AddIfInRange(pOther, rcPosition.AsVector3(), a_fRadius, a_iQueryUse3D, a_pCount, a_iMax) == TFALSE)
                     return m_apResults;
             }
             ++it;
@@ -268,7 +268,7 @@ AEntityHashResult *AEntityHash::FindInRadius(const void *a_pKey, TFLOAT a_fRadiu
                 for (it = pCell->Begin(); it != pCell->End(); ++it) {
                     ANTWorldEntity *pOther = it->m_pEntity;
                     if (a_pCallback == TNULL || a_pCallback->Accept(pOther) != TFALSE) {
-                        if (AddIfInRange(pOther, rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                        if (AddIfInRange(pOther, rcPosition.AsVector3(), a_fRadius, a_iQueryUse3D, a_pCount, a_iMax) == TFALSE)
                             return m_apResults;
                     }
                 }

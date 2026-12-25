@@ -41,10 +41,10 @@ public:
 
     void CreateHelper();
     void SetHudElement(ASandyHudBar *a_pHudElement);
-    void ShowHudElement(TINT a_iUnk);
-    void SayMaybe(TINT a_iUnk, TINT a_iRange);
+    void ShowHudElement(TINT a_iShow);
+    void SayMaybe(TINT a_iCue, TINT a_iRange);
     void SetIdleCue(TINT a_iUnk);
-    void SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
+    void SetIdleSound(TINT a_iChance, TFLOAT a_f1, TFLOAT a_f2);
 
     ASandyHudBar *m_pHudElement;  // 0x2E0
     TINT m_iIntroOver;               // 0x2E4

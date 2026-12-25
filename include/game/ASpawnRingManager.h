@@ -13,7 +13,7 @@ public:
     ASpawnRingManager();
     virtual ~ASpawnRingManager();
     ASpawnRingEffect *Spawn(void *a_pPlayer);
-    void Update(TFLOAT a_fUnk);
+    void Update(TFLOAT a_fDeltaTime);
     void ReleaseAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes

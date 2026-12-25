@@ -68,10 +68,10 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
     }
 }
 
-void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -85,7 +85,7 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
             if (m_apParticles[i] == TNULL)
                 continue;
 
-            m_apParticles[i]->m_vPosition = a_rUnk10;
+            m_apParticles[i]->m_vPosition = a_rcPosition;
             m_apParticles[i]->m_fSize = m_fSize;
             SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * g_fPi);
         }
@@ -99,9 +99,9 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     m_oShadow.Start();
 }
 
-void AProjectileFleabotBomb::Launch(const TVector4 &a_rUnk20)
+void AProjectileFleabotBomb::Launch(const TVector4 &a_rVelocity)
 {
-    m_vVelocity = a_rUnk20;
+    m_vVelocity = a_rVelocity;
     m_iHeld = 0;
     m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strFleabotBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);

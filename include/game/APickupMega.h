@@ -20,7 +20,7 @@ class APickupMega : public APickupSphere {
     TDECLARE_CLASS();
 
 public:
-    APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 &a_rStr2,
+    APickupMega(TINT a_iMessage, const TString8 &a_rStr1, const TString8 &a_rStr2,
                 const TVector4 &a_rVector, TPString8 *a_pStr, const TString8 &a_rStr3,
                 TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     ~APickupMega();
@@ -32,7 +32,7 @@ public:
     virtual void OnCollected(); // slot 72
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
-    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
+    virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79
 
 private:
     void CreateAnimations();

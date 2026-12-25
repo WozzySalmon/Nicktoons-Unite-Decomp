@@ -62,7 +62,7 @@ void ADripEmitter::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntity::SetPosition(oPosition);
 }
 
-void ADripEmitter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ADripEmitter::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     m_bStartOn ^= 1;
 }

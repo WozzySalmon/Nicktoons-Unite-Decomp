@@ -9,7 +9,7 @@
 // adds slot 18, which starts or stops both pictures' animations.
 class AHudIcon : public AGUIFader {
 public:
-    AHudIcon(TINT a_iUnk, const TCHAR *a_szName);
+    AHudIcon(TINT a_iPlayerIndex, const TCHAR *a_szName);
     virtual ~AHudIcon();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnColourAnimationEnd();
@@ -22,7 +22,7 @@ public:
     void SetFraction(TINT a_iUnk, TFLOAT a_fUnk);
     void SetIconFadesRunning(TINT a_iRunning);
     void SetFrontTargetAlpha(TFLOAT a_fUnk);
-    void SetBackTargetAlpha(TFLOAT a_fUnk);
+    void SetBackTargetAlpha(TFLOAT a_fAlpha);
     void StartIconFades();
 
     TINT m_iPlayerIndex;               // 0xB4

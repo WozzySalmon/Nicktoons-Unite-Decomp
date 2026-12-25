@@ -64,8 +64,8 @@ public:
     virtual void Open();
     virtual void Close();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
-    virtual TBOOL OnDeviceInserted(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
+    virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void OnActivate();
     virtual void OnDeactivate();

@@ -19,7 +19,7 @@ public:
     // Slots 33, 34 and 48 of AWorldPropStatic (the declarations in
     // include/game/ANTWorldEntity.h). Slot 48 is inline: GCC writes it after
     // the static initialiser in the original.
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition);
     virtual void ProcessParams(AEntityParams *a_pProperties);
     TBOOL CanInteract() { return TTRUE; }
 

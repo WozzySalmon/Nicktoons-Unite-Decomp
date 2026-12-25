@@ -24,8 +24,8 @@ public:
     void AttachElements();
     void AttachText();
     void StartFades();
-    void SetFadesRunning(TINT a_iUnk);
-    void SetTargetAlphas(TFLOAT a_fUnk);
+    void SetFadesRunning(TINT a_iRunning);
+    void SetTargetAlphas(TFLOAT a_fAlpha);
     void SetAlphaSpeeds(TFLOAT a_fUnk);
     void SetAlphaDelays(TFLOAT a_fUnk);
 

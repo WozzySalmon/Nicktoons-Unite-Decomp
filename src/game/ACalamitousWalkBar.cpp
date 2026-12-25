@@ -25,8 +25,8 @@
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
 
-ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
-    : AWalkBarHudElement(a_pUnk)
+ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
+    : AWalkBarHudElement(a_pTrackedCharacter)
 {
     m_iWheelState = 1;
     m_iShownWheelState = 1;

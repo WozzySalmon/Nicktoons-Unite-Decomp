@@ -25,7 +25,7 @@ public:
 
     // Slot 11 (OpenToshi's TranslateSchedule): the schedule record of a
     // schedule id.
-    virtual void *GetScheduleData(TINT a_iUnk) = 0;
+    virtual void *GetScheduleData(TINT a_iSchedule) = 0;
 };
 
 // The custom interrupts of one schedule (OpenToshi's T2Vector of
@@ -75,20 +75,20 @@ public:
 
     // Slot 11: the default schedules' records (AEnemySchedule returns its own
     // tables' records).
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
     // Slot 12 (StartSchedule): returns the active flag at 0x1C.
-    virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12
+    virtual TBOOL StartSchedule(TINT a_iSchedule); // slot 12
     // Slot 13 (CanScheduleInterrupt): searches the schedule's own and custom
     // interrupt lists for a_iUnk.
     virtual TBOOL CanScheduleInterrupt(TINT a_iUnk); // slot 13
     // Slot 14 (OnTaskFailed).
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
     // Slot 15 (OnTaskFinished): AGiantClamSchedule passes (id, 0).
-    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext); // slot 15
     // Slot 16 (StartTask): AJimmySchedule passes 0x12.
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
     // Slot 17 (UpdateTask).
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
 
     // Registers the schedules allowed to interrupt a_eSchedule
     // (AppendCustomInterruptToSchedule); the game's derived schedules use it

@@ -242,10 +242,10 @@ TBOOL AInputDeviceManager::IsVibrationOn(TUINT a_uiIndex) const
     return m_apCommands[a_uiIndex]->m_uiFlags & 1;
 }
 
-void AInputDeviceManager::SetVibration(TINT a_iUnk, TUINT a_uiIndex)
+void AInputDeviceManager::SetVibration(TINT a_iEnable, TUINT a_uiIndex)
 {
     if (a_uiIndex <= 3 && m_apCommands[a_uiIndex])
-        m_apCommands[a_uiIndex]->Enable(a_iUnk);
+        m_apCommands[a_uiIndex]->Enable(a_iEnable);
 }
 
 TInputDevice *AInputDeviceManager::GetLastDevice() const

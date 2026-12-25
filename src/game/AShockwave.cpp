@@ -30,12 +30,12 @@
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
-AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
+AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fScale)
     : m_pParticle(TNULL), m_fTimeLeft(0.0f), m_iPhase(0), m_iMask(a_iMask),
       m_oDustRing(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
                AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
-    m_fScale = a_fUnk;
+    m_fScale = a_fScale;
     m_fDuration = 0.01f;
     m_fSpeed = -90.0f;
     m_fGrowDuration = 0.0f;
@@ -46,15 +46,15 @@ AShockwave::~AShockwave()
 {
 }
 
-void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
-                               TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4)
+void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iAttackType, const TVector4 &a_rPosition,
+                               TINT a_iPhase, TFLOAT a_fScale, TFLOAT a_fGrowth, TFLOAT a_fSpeed, TFLOAT a_fUnk4)
 {
-    m_iAttackType = a_iUnk1;
+    m_iAttackType = a_iAttackType;
     m_fSize = 0.1f;
-    m_iPhase = a_iUnk2;
-    m_fScale = a_fUnk1;
-    m_fSpeed = a_fUnk3;
-    m_fGrowth = a_fUnk2;
+    m_iPhase = a_iPhase;
+    m_fScale = a_fScale;
+    m_fSpeed = a_fSpeed;
+    m_fGrowth = a_fGrowth;
     m_pOwner = a_pEntity;
     m_pParticle = a_pParticle;
     m_fTimeLeft = a_fUnk4;

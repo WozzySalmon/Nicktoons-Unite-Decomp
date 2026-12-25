@@ -22,9 +22,9 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     void SetKind(const TString8 &a_rName);
     void SwitchOn();

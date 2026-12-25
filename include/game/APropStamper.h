@@ -26,7 +26,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     void CreateAnimations();

@@ -16,9 +16,9 @@ public:
     virtual ~ATargetMarker();
 
     virtual void SetPosition(const TVector4 &a_rcPos) { m_vPos = a_rcPos; }
-    virtual void SetOpacity(TFLOAT a_fUnk) { m_fOpacity = a_fUnk; }
-    virtual void SetUnk14(TINT a_iUnk) { m_iScalesWithDistance = a_iUnk; }
-    virtual void SetUnk1C(TINT a_iUnk) { m_iTarget = a_iUnk; }
+    virtual void SetOpacity(TFLOAT a_fOpacity) { m_fOpacity = a_fOpacity; }
+    virtual void SetUnk14(TINT a_iScalesWithDistance) { m_iScalesWithDistance = a_iScalesWithDistance; }
+    virtual void SetUnk1C(TINT a_iTarget) { m_iTarget = a_iTarget; }
     virtual void Reset();
     virtual void Update(TFLOAT a_fDeltaTime) {}
     virtual void UpdateModel() {}

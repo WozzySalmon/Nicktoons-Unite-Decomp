@@ -18,11 +18,11 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PreRenderUpdate(); // slot 22
-    virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual TINT CanBeFrozen(); // slot 56
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void StartHitCooldown(); // slot 121
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
@@ -32,7 +32,7 @@ public:
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
 
     // Direct calls into other units that the original makes with arguments.
 
@@ -42,7 +42,7 @@ public:
     void TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut);
     void StopBeam();
     void FireMissile(TINT a_iUnk);
-    void SetImmuneShield(TINT a_iUnk);
+    void SetImmuneShield(TINT a_iImmune);
 
     TINT m_iClawActive; // 0x400
     TINT m_iImmune; // 0x404

@@ -111,18 +111,18 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return TFALSE;
 }
 
-void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
-    if (IsEnemyAttack(a_iId) && m_iIgnoresAttacks == 0) {
+    if (IsEnemyAttack(a_iMessage) && m_iIgnoresAttacks == 0) {
         if (((ANTCharEntity *)m_pOwner)->m_ucEntityBits & 0x10)
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x79);
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         if (pOwner->m_fHitCooldown <= 0.0f) {
-            TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
+            TVector4 vec = a_rcPosition - pOwner->m_vTranslation;
             vec.NormaliseXZ();
             AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, pOwner->GetCentre(), vec, TTRUE);
             AGlowManager::ms_pSingleton->StartStunRing(pOwner);
-            pOwner->AddLife(-GetAttackDamage(a_iId));
+            pOwner->AddLife(-GetAttackDamage(a_iMessage));
         }
         if (((ANTCharEntity *)m_pOwner)->IsDead() && ((ANTCharEntity *)m_pOwner)->GetState() != 0x83) {
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(7);
@@ -131,7 +131,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
     }
 }
 
-void ASandyBehaviourEscort::OnScheduleFinished(TINT a_iUnk, void *a_pUnk) {}
+void ASandyBehaviourEscort::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed) {}
 
 TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 {

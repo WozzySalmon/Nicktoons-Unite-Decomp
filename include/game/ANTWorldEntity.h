@@ -134,27 +134,27 @@ public:
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TBOOL OnFellOutOfWorld() { return TFALSE; } // slot 15
-    virtual void OnPathObstructed(class ACollisionObject *a_pUnk) {} // slot 16: AAIPathFinder passes its probe's collision object
+    virtual void OnPathObstructed(class ACollisionObject *a_pObstacle) {} // slot 16: AAIPathFinder passes its probe's collision object
     virtual TINT IsVisible() { return 0; } // slot 17: APropSnapTo's override returns 1
-    virtual void SetVisible(TINT a_iUnk) {} // slot 18: AActorCarl passes 1
+    virtual void SetVisible(TINT a_iVisible) {} // slot 18: AActorCarl passes 1
     // Called by APropSeesaw's slot 34 after it has set up the animation.
     // Slot 19 sets or clears bit 4 of the byte at 0xB8 and passes the flag on
     // to every component.
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     // Slot 20: the per-frame visibility update (ANTEntityManager passes the
     // view planes and their count on).
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     // Slot 21: TTRUE when the entity's sphere (slot 29's centre, the radius
     // at 0x80) is inside all a_iCount planes.
     virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
     virtual void PreRenderUpdate(); // slot 22: moves the markers to the entity
-    virtual void SetOpacity(TFLOAT a_fUnk) {} // slot 23: ANTWorldEntityStaticMesh's override stores f1
+    virtual void SetOpacity(TFLOAT a_fOpacity) {} // slot 23: ANTWorldEntityStaticMesh's override stores f1
     virtual TINT GetState() { return m_iEntityState; } // slot 24: AFleabotBossSchedule compares it with 0x63
     // Slot 25 sets the state at 0x88 with its time, the time at 0x8C to 0
     // and clears bit 0 of m_ucEntityBits. Inline: AZombieBase's override calls
     // it by name and keeps the state in r4 only through it.
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual void SetStateTimeOut(TFLOAT a_fUnk) { m_fStateDuration = a_fUnk; } // slot 26
+    virtual void SetStateTimeOut(TFLOAT a_fStateDuration) { m_fStateDuration = a_fStateDuration; } // slot 26
     virtual TFLOAT GetGroundCheckRadius() { return 0.25f; } // slot 27
     // ABoxGhost reads the vector this returns (0x70).
     virtual TVector4 *GetHalfSize() { return &m_vEntityHalfSize; } // slot 28
@@ -169,8 +169,8 @@ public:
     // Slot 32: a_rObject is the other object (ANTWorldEntity's own version
     // hits it with slot 33 when it is an ANTCharEntity and this entity does
     // damage) and a_pUnk is passed on to its slot 33.
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {} // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition) {} // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34: reads the entity's properties
     virtual void PostCreate() {} // slot 35
     virtual TFLOAT GetEyeHeight(); // slot 36: the float at 0x74 times 1.9
@@ -187,7 +187,7 @@ public:
     // Slot 43: APropShrinkableWithTrigger calls it on another entity with
     // itself and 0; AActorTokenMiniGame's override reads a_pUnk2 as a
     // struct (a word, then an entity whose position it takes).
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) {} // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData) {} // slot 43
     // AProjectileVlad tests this slot's result.
     virtual TBOOL IsCharacter() { return TFALSE; } // slot 44
     virtual TINT IsDead() { return 1; } // slot 45: tested != 0 by ASBL1SandyEscortState
@@ -206,7 +206,7 @@ public:
     virtual TINT CanBeFrozen() { return 0; } // slot 56
     // Writes the vector of slot 28 scaled and turned to screen axes.
     virtual void GetIceCubeSize(TVector4 &a_rOut); // slot 57
-    virtual void OnFrozen(TINT a_iUnk) {} // slot 58 (overrides store or test r4)
+    virtual void OnFrozen(TINT a_iFrozen) {} // slot 58 (overrides store or test r4)
     virtual void OnIceCubeBroken() {} // slot 59
     virtual TINT ShowsIceCube() { return 1; } // slot 60
     // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
@@ -223,11 +223,11 @@ public:
     // at 0xCC changes (the old one in r4, the new one in r5); other callers
     // pass a vector (AFleabotBoss, APropDoorElectric) or a model and 0, so
     // the first argument stays untyped.
-    virtual void OnLODChanging(void *a_pUnk, TINT a_iUnk) {} // slot 65
+    virtual void OnLODChanging(TINT a_iOldLOD, TINT a_iNewLOD) {} // slot 65
     // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void OnStateTimedOut() {} // slot 67
-    virtual void StopActions(TINT, TINT, TINT) {} // slot 68: ABob's override reads r4-r6
+    virtual void StopActions(void *, TINT, const TVector4 *) {} // slot 68: ABob's override reads r4-r6
     // AActorCosmo returns 0.8f from its own constant in this slot.
     virtual TFLOAT GetMarkerHeight() { return 0.4f; } // slot 69
     // Slot 70: where the first marker goes (the centre lowered by 0x74 and
@@ -365,7 +365,7 @@ inline TBOOL ANTWorldEntity::TestEntityBits(TINT a_iMask) const { return (m_ucEn
 inline void ANTWorldEntity::SetEntityLOD(TINT a_iDetail)
 {
     if (a_iDetail != m_iLOD)
-        OnLODChanging((void *)m_iLOD, a_iDetail);
+        OnLODChanging(m_iLOD, a_iDetail);
     m_iLOD = a_iDetail;
 }
 

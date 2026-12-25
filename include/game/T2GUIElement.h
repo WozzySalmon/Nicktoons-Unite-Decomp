@@ -186,7 +186,7 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     // The text box's takes a time.
-    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0.
     virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     // Stores a_bEnabled at 0x54; the text box also switches

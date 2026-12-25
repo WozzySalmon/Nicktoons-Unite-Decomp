@@ -41,9 +41,9 @@ public:
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
     virtual void OnInputEvent(const TInputInterface::InputEvent *a_pEvent);
     // AInGameMainMenuState::OnDeviceRemoved passes its argument on (kind 5 only).
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
     // AInGameMainMenuState::OnDeviceInserted passes its argument on.
-    virtual TBOOL OnDeviceInserted(void *a_pUnk);
+    virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     // Called each frame with the frame time (AInGameMainMenuState passes f1).
     virtual void Update(TFLOAT a_fDeltaTime) = 0;
     virtual void OnActivate() = 0;

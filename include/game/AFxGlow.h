@@ -19,7 +19,7 @@ public:
     // Primary vtable slot 34 (the properties callback).
     virtual void ProcessParams(AEntityParams *a_pProperties);
     // Primary vtable slot 43: toggles StartOn and passes it on.
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData);
 
     const TCHAR *UnkStripped() TSTRIPPED; // stand-in for the original's ""
 

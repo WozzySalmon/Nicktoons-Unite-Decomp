@@ -57,11 +57,11 @@ void AGhostRatSchedule::InitialiseClass()
 
 void AGhostRatSchedule::DeinitialiseClass() {}
 
-TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
+TBOOL AGhostRatSchedule::StartTask(TINT a_iTask)
 {
     TFLOAT fZero = 0.0f;
     m_pManager->m_fTaskTime = fZero;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x6C: {
         TVector4 oDir = ((ANTCharEntity *)m_pOwner)->GetFacing();
         oDir.Multiply(-3.0f);
@@ -90,12 +90,12 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
     default:
         break;
     }
-    return AEnemySchedule::StartTask(a_iUnk);
+    return AEnemySchedule::StartTask(a_iTask);
 }
 
-void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGhostRatSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x6F:
         m_fWanderRepathTime -= a_fDeltaTime;
         if (m_fWanderRepathTime <= 0.0f) {
@@ -111,41 +111,41 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x6C:
     case 0x6D:
     case 0x6E:
-        OnTaskFinished(a_iUnk, TFALSE);
+        OnTaskFinished(a_iTask, TFALSE);
         return;
     case 0x0F:
         if (m_pManager->GetTaskTimeLimit() == 0.0f) {
             m_fHiddenTimeLeft -= a_fDeltaTime;
             if (m_fHiddenTimeLeft > 0.0f)
                 return;
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
             return;
         }
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         return;
     }
 }
 
-void AGhostRatSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostRatSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    if (a_iUnk == 0x0F) {
+    if (a_iTask == 0x0F) {
         TUINT32 uiRat = (TUINT32)GetRat() + 0x10;
         ((ANTCharEntity *)uiRat)->SetPhasedOut(1);
     }
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-void *AGhostRatSchedule::GetScheduleData(TINT a_iUnk)
+void *AGhostRatSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oGhostRatSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oGhostRatSchedules.m_iFirstId + 5);
+    if (a_iSchedule >= g_oGhostRatSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oGhostRatSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oGhostRatSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oGhostRatSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TClass AGhostRatSchedule::ms_oClass("AGhostRatSchedule", &AEnemySchedule::ms_oClass,

@@ -26,7 +26,7 @@ class ACarryableProp : public AWorldPropAnimated {
 public:
     virtual ~ACarryableProp() ACARRYABLEPROP_COPY; // slot 1
 
-    virtual void SetHeldLook(TINT a_iUnk) = 0; // slot 84
+    virtual void SetHeldLook(TINT a_iHeld) = 0; // slot 84
     virtual TBOOL CanBeThrown() = 0;           // slot 85
     virtual TBOOL IsHeld() = 0;           // slot 86
     virtual void OnReleased() = 0;            // slot 87

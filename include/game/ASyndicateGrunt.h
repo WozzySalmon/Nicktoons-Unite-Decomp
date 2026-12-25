@@ -20,12 +20,12 @@ class ASyndicateGrunt : public AEnemy {
 
 public:
 
-    ASyndicateGrunt(TINT a_iUnk0 = 0, TINT a_iUnk4 = 0);
+    ASyndicateGrunt(TINT a_iUnk0 = 0, TINT a_iGruntType = 0);
     virtual ~ASyndicateGrunt(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual void StartKnockback1(); // slot 99
     virtual void StartKnockback2(const TVector4 &a_rcDirection); // slot 100
@@ -33,17 +33,17 @@ public:
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void StartHitCooldown(); // slot 121
-    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145: returns 0
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual TFLOAT GetAttackMemoryTime(); // slot 179
 
     // Clears the grunt's active projectile.

@@ -13,12 +13,12 @@ class AProjectile : public T2GenericDList::Node, public TObject {
     TDECLARE_CLASS();
 
 public:
-    AProjectile(TINT a_iUnk38);
+    AProjectile(TINT a_iPool);
     virtual ~AProjectile();
 
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void UpdateBillboards();
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd() = 0;
     virtual TFLOAT GetShadowHeight();
@@ -41,10 +41,10 @@ public:
 inline void AProjectile::UpdateBillboards() {}
 inline TFLOAT AProjectile::GetShadowHeight() { return 0.0f; }
 inline TFLOAT AProjectile::GetShadowScale() { return 1.0f; }
-inline void AProjectile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+inline void AProjectile::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 }

@@ -197,9 +197,9 @@ void AAnimatableObject::KillAllAnimations()
     }
 }
 
-void AAnimatableObject::SetVisible(TINT a_iUnk)
+void AAnimatableObject::SetVisible(TINT a_iVisible)
 {
-    m_refModelInstance->SetVisible(a_iUnk);
+    m_refModelInstance->SetVisible(a_iVisible);
 }
 
 inline AAnimationEventList::~AAnimationEventList()

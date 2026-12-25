@@ -25,11 +25,11 @@ const TCHAR *const s_apszLoadingScreens[4][4] = {
     { "LoadIconJN", "LoadTrailJN", "LoadGoalJN", "data/matlibs/gui_LoadJN.ttl" },
 };
 
-ALoadingScreenState::ALoadingScreenState(void *a_pLevel, TINT a_iUnkAC, TClass *a_pClass)
+ALoadingScreenState::ALoadingScreenState(void *a_pLevel, TINT a_iCreatesPlayers, TClass *a_pClass)
 {
     m_pLevelWorld = TNULL;
     m_oLoadParams = *(const TLevelEntry *)a_pLevel;
-    m_iCreatesPlayers = a_iUnkAC;
+    m_iCreatesPlayers = a_iCreatesPlayers;
     m_pNextClass = a_pClass;
     m_pBackdrop = TNULL;
     m_pIcon1 = TNULL;

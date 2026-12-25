@@ -59,23 +59,23 @@ void AShieldPopper::Lower()
         AShield::Lower();
 }
 
-void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldPopper::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iShieldUp == 0)
         return;
 
     AEnemy *pOwner = (AEnemy *)((char *)m_pProtected - 0x10);
-    if (pOwner->Stun((TINT)a_pUnk, a_iUnk, (TINT)a_pOut, 0) != 0) {
+    if (pOwner->Stun(a_pSender, a_iMessage, a_pPosition, 0) != 0) {
         Lower();
         return;
     }
-    if (HasEffectFor(a_pUnk) != 0)
+    if (HasEffectFor(a_pSender) != 0)
         return;
     AShieldEffect *pEffect = FindFreeEffect();
     if (pEffect) {
         TVector4 oVec = m_vTranslation;
         oVec.y += APropShieldGenerator::ms_fShieldHeight * 1.4f;
-        pEffect->Start(oVec, a_pOut, a_pUnk);
+        pEffect->Start(oVec, a_pPosition, a_pSender);
     }
 }
 

@@ -61,7 +61,7 @@ void AWeaponDoodleBob::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
+void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bCharged)
 {
     if (m_pEntity) {
         TMatrix44 vPosition;
@@ -79,11 +79,11 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         // The pool hands out the plane as its element type.
         m_pPlane = (AProjectileDoodleBob *)AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity);
         if (m_pPlane) {
-            if (a_bUnk == 1)
+            if (a_bCharged == 1)
                 m_pPlane->m_oFlightFlags.Set(5, TTRUE);
             m_pPlane->SetThrower(m_pEntity);
         }
-        GetShotCost(a_bUnk, 1);
+        GetShotCost(a_bCharged, 1);
     }
 }
 

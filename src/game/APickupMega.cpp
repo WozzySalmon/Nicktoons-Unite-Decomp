@@ -21,10 +21,10 @@ TDEFINE_CLASS_NORUNTIME(APickupMega, APickupSphere, 0x10000, 1);
 // it because its value is not known there.
 extern const TFLOAT g_fMegaGlowPeriod;
 
-APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 &a_rStr2,
+APickupMega::APickupMega(TINT a_iMessage, const TString8 &a_rStr1, const TString8 &a_rStr2,
                          const TVector4 &a_rVector, TPString8 *a_pStr, const TString8 &a_rStr3,
                          TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
-    : APickupSphere(a_iUnk04, a_rStr1, a_rStr2,
+    : APickupSphere(a_iMessage, a_rStr1, a_rStr2,
                     TString8("", TNULL),
                     a_rVector, a_f1, a_f2, a_f3, 0.75f,
                     g_fTwoPi * 0.167f, g_fTwoPi * 0.167f,
@@ -144,17 +144,17 @@ void APickupMega::PreRenderUpdate()
     if (m_ucEntityBits & 0x10) m_pAnimatable->GetModelRef()->UpdateBillboard();
 }
 
-void APickupMega::SetPickupFrozen(TINT a_iUnk)
+void APickupMega::SetPickupFrozen(TINT a_iFrozen)
 {
-    APickupSphere::SetPickupFrozen(a_iUnk);
+    APickupSphere::SetPickupFrozen(a_iFrozen);
     TBOOL bUnk = (m_iPickupState != 4 && m_iPickupState != 1);
     if (bUnk) {
-        TINT iFlag = a_iUnk ^ 1;
+        TINT iFlag = a_iFrozen ^ 1;
         m_pAnimatable->SetVisible(iFlag);
         for (TINT i = 0; i < 7; i++)
             m_aGlows[i].SetVisible(iFlag);
         m_pAnimatable->KillAllAnimations();
-        if (a_iUnk == 0)
+        if (a_iFrozen == 0)
             m_pAnimatable->PlayAnimation(g_strAnimLoop);
     }
 }

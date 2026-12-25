@@ -190,7 +190,7 @@ void AParticleEmitterMesh::Render()
 }
 
 TINT AParticleEmitterMesh::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
-                                 TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk)
+                                 TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fAngle)
 {
     return 0;
 }

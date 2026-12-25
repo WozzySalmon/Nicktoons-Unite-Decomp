@@ -8,6 +8,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
 
+class TPString8;
 class AAnimatableObject;
 class AAnimationEvent;
 class AModelInstance;
@@ -39,21 +40,21 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void PostCreate(); // slot 35
     virtual void OnDeath(); // slot 46
     virtual void StartKnockback1(); // slot 99: inline
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual TINT CanBeKnockedBack(); // slot 119: inline
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145: inline
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual TINT IsKnockedDown(); // slot 158: inline
     virtual TFLOAT GetBossHealthFraction(); // slot 179
     virtual TINT KnockBack(TObject &a_rObject, TVector4 *a_pPosition); // slot 180

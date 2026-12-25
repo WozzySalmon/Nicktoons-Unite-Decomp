@@ -153,7 +153,7 @@ TBOOL AGoddardSaveState::ProcessCommand(TINT a_iCommand, const TInputInterface::
     return TTRUE;
 }
 
-void AGoddardSaveState::SetOpener(TINT a_iUnk)
+void AGoddardSaveState::SetOpener(TINT a_iPanel)
 {
-    m_iPanel = a_iUnk;
+    m_iPanel = a_iPanel;
 }

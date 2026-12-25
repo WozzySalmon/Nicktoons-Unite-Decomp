@@ -12,7 +12,7 @@ class AShieldBob : public AShield {
     TDECLARE_CLASS();
 
 public:
-    AShieldBob(void *a_pUnk);
+    AShieldBob(void *a_pOwner);
 
     virtual ~AShieldBob(); // slot 1
 

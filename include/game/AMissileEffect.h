@@ -27,13 +27,13 @@ public:
     virtual ~AMissileEffect() {}
 
     void SetEffectOwner(TINT a_iFlags);
-    void StartShot(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk);
+    void StartShot(const TVector4 &a_rPos, TINT a_iPhase, TFLOAT a_fScale);
     // Advances the shot and lets the effect go when it has ended.
     void Update(TFLOAT a_fDeltaTime);
     // The foam gloves start a ribbon effect on this helper.
     // The float comes before the two ints: the gloves' calls set f1 before
     // r5 and r6 (AWeaponFoamGloves::ReleaseGloves).
-    void StartRibbon(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2);
+    void StartRibbon(const TVector4 &a_rVec, TFLOAT a_fScale, TINT a_iUnk1, TINT a_iPhase);
     // The -1.0f in the original's .rodata before the vtable: an inline
     // function the linker removed (name and use unknown).
     TFLOAT UnkStripped() TSTRIPPED;

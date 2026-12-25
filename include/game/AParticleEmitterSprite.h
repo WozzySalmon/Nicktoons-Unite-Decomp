@@ -21,7 +21,7 @@ public:
     // has a pointer argument here that does not affect the result.
     virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
                        TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3,
-                       TFLOAT a_fUnk);
+                       TFLOAT a_fAngle);
 };
 
 // Inline: the original emits its out-of-line copy after the static

@@ -128,14 +128,14 @@ void AGhostSchedule::InitialiseClass()
 
 void AGhostSchedule::DeinitialiseClass() {}
 
-TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
+TBOOL AGhostSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x4C:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, TNULL)) {
             static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->StopImmediate();
-            return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+            return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
         }
         return TFALSE;
     case 0x4D: {
@@ -177,7 +177,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
             static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetMaxSpeed(fDistance / 1.2f);
             GetGhost()->SetGhostState(2);
             if (!m_pNavigator->BuildPath(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
-                GetBehaviour()->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+                GetBehaviour()->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
                 return TTRUE;
             }
         }
@@ -199,7 +199,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
         static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->Push(GetGhost()->m_vPushDirection, 0.5f, -15.0f);
         GetGhost()->Unk7F0D9464(0);
         GetGhost()->SetGhostState(0);
-        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
     case 0x54: {
         TVector4 vGoal = static_cast<AGhostBehaviour *>(GetBehaviour())->FindDashPosition();
         TVector4 vFacing = GetGhost()->GetFacing();
@@ -208,12 +208,12 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     case 0x55:
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x55);
     }
-    return AEnemySchedule::StartTask(a_iUnk);
+    return AEnemySchedule::StartTask(a_iTask);
 }
 
-void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGhostSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x0F:
         if (m_pBehaviour->m_oFlags1C.IsSet(4)) {
             if (m_pBehaviour->GetSelectedEnemy() == TNULL || m_pBehaviour->GetPathNode() != TNULL)
@@ -224,7 +224,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x53:
     case 0x55:
         if (IsTaskTimeUp())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         return;
     case 0x4F:
         switch (GetGhost()->m_iFloatStep) {
@@ -237,7 +237,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         case 1:
         case 2:
             if (IsTaskTimeUp())
-                OnTaskFinished(a_iUnk, TFALSE);
+                OnTaskFinished(a_iTask, TFALSE);
             return;
         }
         return;
@@ -251,7 +251,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFailed(0x46);
         if ((IsTaskTimeUp() && static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) ||
             static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(0.55f, pTarget))
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         else
             UpdateMoveTask(a_fDeltaTime);
         return;
@@ -260,12 +260,12 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x4A:
     case 0x4B:
     case 0x4D:
-        OnTaskFinished(a_iUnk, TFALSE);
+        OnTaskFinished(a_iTask, TFALSE);
         return;
     case 0x51:
     case 0x52:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget == TNULL)
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         return;
     case 0x48:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget == TNULL ||
@@ -275,11 +275,11 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 0 &&
             ((AZombieBase *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->IsPossessed()) {
-            OnTaskFailed(a_iUnk);
+            OnTaskFailed(a_iTask);
             return;
         }
         if (IsTaskTimeUp()) {
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
             return;
         }
         if (m_pManager->m_fTaskTime > 0.5f)
@@ -295,12 +295,12 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     }
-    AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+    AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
 }
 
-void AGhostSchedule::OnTaskFailed(TINT a_iUnk)
+void AGhostSchedule::OnTaskFailed(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x4F:
         static_cast<AGhost *>(GetGhost())->SetFloating(0);
         static_cast<AGhost *>(GetGhost())->SetGhostState(3);
@@ -315,14 +315,14 @@ void AGhostSchedule::OnTaskFailed(TINT a_iUnk)
         AEnemySchedule::OnTaskFailed(0x48);
         break;
     default:
-        AEnemySchedule::OnTaskFailed(a_iUnk);
+        AEnemySchedule::OnTaskFailed(a_iTask);
         break;
     }
 }
 
-void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x49:
         if (!GetGhost()->MatchTargetPhase())
             OnTaskFailed(0x49);
@@ -362,7 +362,7 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         }
         break;
     }
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
 TINT AGhostSchedule::Unk7F0DC1C0()
@@ -383,14 +383,14 @@ TFLOAT AGhostSchedule::GetAttackWaitTime()
     }
 }
 
-void *AGhostSchedule::GetScheduleData(TINT a_iUnk)
+void *AGhostSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oGhostSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oGhostSchedules.m_iFirstId + 9);
+    if (a_iSchedule >= g_oGhostSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oGhostSchedules.m_iFirstId + 9);
     if (bInRange)
-        return g_oGhostSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oGhostSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AGhostSchedule::StrippedNegOne() { return -1.0f; }

@@ -14,8 +14,8 @@
 #include "game/APlanktonWalkBar.h"
 #include "game/AFonts.h"
 
-APlanktonWalkBar::APlanktonWalkBar(void *a_pUnk)
-    : AWalkBarHudElement(a_pUnk)
+APlanktonWalkBar::APlanktonWalkBar(void *a_pTrackedCharacter)
+    : AWalkBarHudElement(a_pTrackedCharacter)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pPlankton;

@@ -38,26 +38,26 @@ public:
     virtual TFLOAT GetEyeHeight(); // slot 36
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void StopActions(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(void *, TINT, const TVector4 *); // slot 68
     virtual TINT GetTouchAttack(TINT a_iUnk); // slot 93
     virtual TINT IsAttacking(); // slot 94
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TFLOAT GetFollowerSize(); // slot 110
         virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual void SetHumanControlled(TINT a_iUnk = 0); // slot 145
-    virtual void OnActionButton(TINT a_iUnk); // slot 148
+    virtual void SetHumanControlled(TINT a_iControlled = 0); // slot 145
+    virtual void OnActionButton(TINT a_iPressed); // slot 148
     virtual void UpdateAttackButton(TINT); // slot 149
     virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150
-    virtual void OnCommandButton(TINT a_iUnk); // slot 151
+    virtual void OnCommandButton(TINT a_iPressed); // slot 151
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual void OnJumpPressed(); // slot 156
-    virtual void OnJumpButton(TINT a_iUnk); // slot 157
+    virtual void OnJumpButton(TINT a_iPressed); // slot 157
     virtual TFLOAT GetEffectHeight(); // slot 158
     virtual void OnKilledEnemy(); // slot 159
     virtual void Attack(TINT); // slot 162
@@ -101,7 +101,7 @@ public:
     void OnFistCharged();
     TINT CanGhostWail();
     void StopGhostWail();
-    TINT TrySetPhased(TINT a_iUnk);
+    TINT TrySetPhased(TINT a_iMode);
     TINT CanPossess();
     TINT TryPossess(void *a_pUnk);
 };

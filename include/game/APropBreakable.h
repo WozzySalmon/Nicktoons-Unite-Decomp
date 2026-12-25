@@ -40,21 +40,21 @@ public:
     virtual ~APropBreakable(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual TINT IsDead(); // slot 45
     virtual TBOOL IsAttackableProp(); // slot 47
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
     virtual void ResetPickupState(); // slot 91
-    virtual void CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk); // slot 92
+    virtual void CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iHitPoints); // slot 92
     virtual AGhost *GetGhost(); // slot 93
     virtual TBOOL SetGhost(AGhost *a_pGhost); // slot 94
     virtual void RestoreHealth(); // slot 95
     virtual void Break(); // slot 96
 
     void DropPickup();
-    void HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk);
+    void HitOwner(ANTWorldEntity *a_pEntity, TINT a_iAttack);
 
     // The "" after "bad_alloc" and the trailing zero float come from inline
     // members the original linker removed.

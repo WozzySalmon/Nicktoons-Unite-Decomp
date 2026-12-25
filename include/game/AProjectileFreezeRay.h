@@ -34,11 +34,11 @@ public:
     virtual ~AProjectileFreezeRay();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void SetUp(ANTWorldEntity *a_pShooter, TBOOL a_bUnk474);
+    void SetUp(ANTWorldEntity *a_pShooter, TBOOL a_bHit);
     TBOOL FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
 
     ANTWorldEntity *m_pShooter;     // 0x40

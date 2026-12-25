@@ -76,11 +76,11 @@ void AWalkerShockwave::CreateAnimations()
     pSet->AddAnimation(m_pAnim);
 }
 
-void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk)
+void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iPhase)
 {
     m_pOwner154 = a_pOwner;
     m_fTime = 0.0f;
-    m_iPhase = a_iUnk;
+    m_iPhase = a_iPhase;
     SetPosition(a_rVec);
 
     {
@@ -208,10 +208,10 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWalkerShockwave::SetVisible(TINT a_iUnk)
+void AWalkerShockwave::SetVisible(TINT a_iVisible)
 {
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    m_pModel->SetVisible(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
+    m_pModel->SetVisible(a_iVisible);
 }
 
 void AWalkerShockwave::SetMatrix(const TMatrix44 &a_rcTransform)

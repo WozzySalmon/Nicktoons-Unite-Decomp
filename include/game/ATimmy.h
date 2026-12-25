@@ -34,42 +34,42 @@ public:
 
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TFLOAT GetEyeHeight(); // slot 36
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
+    virtual void StopActions(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 68
     virtual TINT GetTouchAttack(TINT a_iState = 0); // slot 93
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual void SetHumanControlled(TINT a_iUnk = 0); // slot 145
-    virtual void UpdateAttackButton(TINT a_iUnk = 0); // slot 149
+    virtual void SetHumanControlled(TINT a_iControlled = 0); // slot 145
+    virtual void UpdateAttackButton(TINT a_iPressed = 0); // slot 149
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual TFLOAT GetEffectHeight(); // slot 158
     virtual void OnKilledEnemy(); // slot 159
     virtual TBOOL CanSwapPlayer(); // slot 160
-    virtual void Attack(TINT a_iUnk); // slot 162
+    virtual void Attack(TINT a_iCharged); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
-    virtual TINT UseTarget(void *a_pUnk); // slot 164
+    virtual TINT UseTarget(void *a_pValve); // slot 164
     virtual void PlayChargeAnimation(); // slot 167
     virtual void SetWeaponVisible(TINT); // slot 168
     virtual void UpdateAttackState(); // slot 171
     virtual void StopAttack(); // slot 176
     virtual void PlaySpecialSound(); // slot 188
     virtual TBOOL CanUseSpecial(); // slot 192
-    virtual void UseSpecial(TINT a_iUnk); // slot 193
+    virtual void UseSpecial(TINT a_iPressed); // slot 193
     virtual AWeapon * GetCurrentWeapon(); // slot 194
     virtual const TCHAR *GetCharacterName(); // slot 195
     virtual TINT GetNumIdleAnimations(); // slot 196
-    virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
+    virtual TINT PlayIdleAnimation(TINT a_iIdle); // slot 197
 
     // Non-virtual functions of this unit.
     void OnWeaponCharged();

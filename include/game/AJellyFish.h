@@ -5,6 +5,7 @@
 #include "game/AJellyFishSchedule.h"
 #include "game/AEntityParams.h"
 
+class TPString8;
 class ANTWorldEntity;
 class TPString8Static;
 class ADoodleLure;
@@ -20,7 +21,7 @@ public:
     AJellyFish();
     virtual ~AJellyFish(); // slot 1
 
-    void SetStage(TINT a_iUnk);
+    void SetStage(TINT a_iFishState);
     void CheckContact();
     TBOOL PlayLoopingAnimation(const class TPString8 &a_rName);
     TINT ChooseDestination();
@@ -28,9 +29,9 @@ public:
     void ClearLure(ADoodleLure *a_pUnk);
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetState(TINT a_iUnk1, TFLOAT a_fUnk); // slot 25
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void SetState(TINT a_iState, TFLOAT a_fUnk); // slot 25
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void OnSteppedOn(ANTWorldEntity *a_pEntity); // slot 89
     virtual void SelectSchedule(); // slot 90
@@ -38,10 +39,10 @@ public:
     virtual void CreateSchedule(); // slot 92
     virtual void CreateNavigator(); // slot 93
     virtual void CreateMotor(); // slot 94
-    virtual void SetLure(ADoodleLure *a_pUnk); // slot 95
+    virtual void SetLure(ADoodleLure *a_pLure); // slot 95
     virtual void StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut); // slot 96
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 97
-    virtual void PlayStateAnimation(TINT a_iUnk); // slot 98
+    virtual void PlayStateAnimation(TINT a_iState); // slot 98
     virtual void UpdateIdleAnimation(TFLOAT a_fDeltaTime); // slot 99
 
     ADoodleLure *m_pDoodleLure;   // 0x260: the DoodleBob state being used, TNULL when none

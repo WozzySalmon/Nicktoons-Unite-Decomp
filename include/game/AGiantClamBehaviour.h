@@ -20,7 +20,7 @@ public:
     virtual T2GenericDList::Node *FindBestEnemy(); // slot 22
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT GetSightRange(); // slot 29: inline, after the static initialiser
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35: inline, empty
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35: inline, empty
     virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
 

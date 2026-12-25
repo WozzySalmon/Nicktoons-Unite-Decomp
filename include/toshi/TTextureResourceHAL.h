@@ -14,10 +14,10 @@ public:
     GXTexObj m_oTexObj2; // 0x20: the second half of a two-palette texture
 
     TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
-                 void *a_pData, void *a_pUnk0, void *a_pUnk1);
+                 void *a_pData, void *a_pPalette, void *a_pPalette2);
 
     void Destruct(TINT a_iFlag);
-    void Bind(TINT a_iUnk0, TINT a_iUnk1);
+    void Bind(TINT a_iMap, TINT a_ia_ui0);
     void DestroySelf();
     void SetWrap(TUINT a_ui0, TUINT a_ui1);
     void SetFilter(TUINT a_ui0, TUINT a_ui1);

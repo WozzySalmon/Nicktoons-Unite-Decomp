@@ -27,7 +27,7 @@ public:
 
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     // Stand-in for an inline member the original linker removed: its 0.0f
     // constant is the four zero bytes after "bad_alloc" in this unit's

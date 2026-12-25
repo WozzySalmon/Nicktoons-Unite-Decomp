@@ -43,36 +43,36 @@ public:
     // are the parent's). Its unit is game/APlayerEntity.cpp; without these, a
     // player class's vtable would hold the parent's functions in these slots.
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
     virtual TVector4 *GetHalfSize(); // slot 28
     virtual TVector4 GetCentre(); // slot 29
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void PostCreate(); // slot 35
     virtual TINT IsPlayer(); // slot 50
     virtual TINT IsInvulnerable(); // slot 82
-    virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
+    virtual TBOOL SetInvulnerable(TINT a_iInvulnerable); // slot 83
     virtual TBOOL IsGuarded(); // slot 84
     virtual TINT IsAttacking(); // slot 94
     virtual TINT IsShielding(); // slot 97
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
-    virtual void ShowPhased(TINT a_iUnk); // slot 109
-    virtual void AddLife(TINT a_iUnk); // slot 122
+    virtual void ShowPhased(TINT a_iState); // slot 109
+    virtual void AddLife(TINT a_iLife); // slot 122
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125
     virtual void *CreateMotor(); // slot 135
 
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void StopActions(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(void *, TINT, const TVector4 *); // slot 68
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: the movement animation
@@ -87,14 +87,14 @@ public:
 
     void CreateHUD(TVector2 a_oPos, TVector2 a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                      TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
-    void AddEnergy(TINT a_iUnk);
+    void AddEnergy(TINT a_iEnergy);
     void ClearVoice();
     // The steps of using the ability pod at 0x410 (slot 11 calls it).
     void UpdatePodUse();
     TBOOL SetInfiniteEnergy(TINT a_iOn);
     TBOOL SetDamageBoost(TINT a_iOn);
     void ClearCarried();
-    void Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
+    void Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3);
     static void VoiceEndedCallback(void *a_pUnk, TINT a_iSound, void *a_pPlayer);
     void CommandFollow();
     void ResetCommandButton();
@@ -110,7 +110,7 @@ public:
     void ReleaseWeaponPicture();
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void StruggleAgainstChains();
-    void SetShielding(TINT a_iUnk);
+    void SetShielding(TINT a_iShielding);
     // Called by AGiantClam when it grabs and releases a player.
     void ReleaseBomb(TINT a_iUnk);
     TINT IsShieldUp();
@@ -126,7 +126,7 @@ public:
     void CommandAttackTarget();
     void CommandUseSeesaw(class APropSeesaw *a_pSeesaw);
     void SetCharacterId(TINT a_iId);
-    void Shrink(TINT a_iUnk);
+    void Shrink(TINT a_iShrink);
     // Room in front for the carried bomb.
     TINT CanPlaceBomb(TVector4 *a_pDirection);
     // Slot 149's action-button handling while Danny possesses a character.
@@ -167,19 +167,19 @@ public:
     // The aiming direction (see APlayerEntity.cpp).
     static TVector4 GetAimDirection(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom);
 
-    virtual void SetHumanControlled(TINT a_iUnk); // slot 145: ABob's constructor passes 0
+    virtual void SetHumanControlled(TINT a_iControlled); // slot 145: ABob's constructor passes 0
     virtual TBOOL CanJumpAttack(); // slot 146
     virtual TBOOL CanUseWeapon(); // slot 147
-    virtual void OnActionButton(TINT a_iUnk); // slot 148
+    virtual void OnActionButton(TINT a_iPressed); // slot 148
     virtual void UpdateAttackButton(TINT a_iPressed); // slot 149
     virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
-    virtual void OnCommandButton(TINT a_iUnk); // slot 151
+    virtual void OnCommandButton(TINT a_iPressed); // slot 151
     virtual void SwitchToPlayer(TINT a_iPlayer); // slot 152: 5 = none
-    virtual TBOOL TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
+    virtual TBOOL TryAttack(TINT a_iCharged, ANTWorldEntity *a_pOther); // slot 153
     virtual TINT IsStunEffectOn(); // slot 154
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual void OnJumpPressed(); // slot 156
-    virtual void OnJumpButton(TINT a_iUnk); // slot 157
+    virtual void OnJumpButton(TINT a_iPressed); // slot 157
     virtual TFLOAT GetEffectHeight() = 0; // slot 158: pure, returns a float (AJimmy's GetEffectHeight loads f1)
     virtual void OnKilledEnemy(); // slot 159
     virtual TBOOL CanSwapPlayer(); // slot 160
@@ -187,7 +187,7 @@ public:
     virtual void Attack(TINT); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
     virtual TINT UseTarget(void *a_pTarget); // slot 164: the player tries to use a_pTarget (1 when it did)
-    virtual void PickTarget(TINT a_iUnk); // slot 165: picks the target
+    virtual void PickTarget(TINT a_iCharged); // slot 165: picks the target
     virtual void CommandTeam(); // slot 166
     virtual void PlayChargeAnimation(); // slot 167
     virtual void SetWeaponVisible(TINT); // slot 168
@@ -212,7 +212,7 @@ public:
     virtual TBOOL RollQueuedVoiceChance(); // slot 184
     virtual void SayOutOfEnergy(); // slot 185
     virtual void PlayVoiceCue(); // slot 186
-    virtual void QueueVoice(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
+    virtual void QueueVoice(TINT a_iQueuedVoice, TFLOAT a_fQueuedVoiceTime); // slot 187: reads r4 and f1
     virtual void PlaySpecialSound(); // slot 188
     virtual void WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirection); // slot 189: walk to a position
     virtual void UpdateWalkTo(TFLOAT a_fDeltaTime); // slot 190

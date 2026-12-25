@@ -49,15 +49,15 @@ void AGhostPirateSchedule::InitialiseClass()
 
 void AGhostPirateSchedule::DeinitialiseClass() {}
 
-TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
+TINT AGhostPirateSchedule::StartTask(TINT a_iTask)
 {
     (m_pManager)->m_fTaskTime = 0.0f;
 
     // The schedule is a component; its owner's AEnemy subobject is at -0x10.
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x56:
     case 0x5A:
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iUnk);
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iTask);
     case 0x58: {
         static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         AGndMotorComponent *pMotor = static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor));
@@ -74,7 +74,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         TVector4 vPoint;
         if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0) {
             m_fAttackTimeLeft = GetRepathTime();
-            return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+            return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
         }
         return 0;
     }
@@ -82,13 +82,13 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(1);
         return AGhostSchedule::StartTask(0x2A);
     default:
-        return AGhostSchedule::StartTask(a_iUnk);
+        return AGhostSchedule::StartTask(a_iTask);
     }
 }
 
-void AGhostPirateSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGhostPirateSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    TINT iUnk = a_iUnk;
+    TINT iUnk = a_iTask;
     switch (iUnk) {
     case 0x56:
     case 0x58:
@@ -128,9 +128,9 @@ TFLOAT AGhostPirateSchedule::StrippedNegOne()
     return -1.0f;
 }
 
-void AGhostPirateSchedule::OnTaskFailed(TINT a_iUnk)
+void AGhostPirateSchedule::OnTaskFailed(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x57:
         OnTaskFinished(0x57, TFALSE);
         break;
@@ -139,14 +139,14 @@ void AGhostPirateSchedule::OnTaskFailed(TINT a_iUnk)
         break;
     case 0x59:
     default:
-        AGhostSchedule::OnTaskFailed(a_iUnk);
+        AGhostSchedule::OnTaskFailed(a_iTask);
         break;
     }
 }
 
-void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostPirateSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x57:
         if (IsTaskTimeUp() == 0)
             return;
@@ -160,7 +160,7 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetStunned(0);
         break;
     }
-    AGhostSchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AGhostSchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
 TFLOAT AGhostPirateSchedule::GetAttackWaitTime()
@@ -171,11 +171,11 @@ TFLOAT AGhostPirateSchedule::GetAttackWaitTime()
     return AGhostSchedule::GetAttackWaitTime();
 }
 
-void *AGhostPirateSchedule::GetScheduleData(TINT a_iUnk)
+void *AGhostPirateSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TINT iBase = s_oAGhostPirateScheduleTable.m_iFirstId;
-    TBOOL bFound = a_iUnk >= iBase && a_iUnk < iBase + 1;
+    TBOOL bFound = a_iSchedule >= iBase && a_iSchedule < iBase + 1;
     if (bFound)
-        return &s_oAGhostPirateScheduleTable.m_aRecords[a_iUnk - iBase];
-    return AGhostSchedule::GetScheduleData(a_iUnk);
+        return &s_oAGhostPirateScheduleTable.m_aRecords[a_iSchedule - iBase];
+    return AGhostSchedule::GetScheduleData(a_iSchedule);
 }

@@ -49,10 +49,10 @@ void APropValve::Tick(TFLOAT a_fDeltaTime)
     APropSwitch::Tick(a_fDeltaTime);
 }
 
-void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropValve::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iKey == 0x71 && (m_iSwitched == 0 || m_iTriggerOnce == 0)) {
-        TObject &rObject = *(TObject *)a_pUnk;
+    if (a_iMessage == 0x71 && (m_iSwitched == 0 || m_iTriggerOnce == 0)) {
+        TObject &rObject = *(TObject *)a_pSender;
         TClass *pTimmyClass = &ATimmy::ms_oClass;
         if (rObject.GetClass()->IsA(pTimmyClass)
             && static_cast<APlayerEntity &>(rObject).m_iWeapon == 2) {
@@ -60,7 +60,7 @@ void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
                 m_pAnimatable->PlayAnimation(s_strAPropValveValveOpen.m_oString);
                 m_fUseDelay = 1.0f;
             }
-            APropSwitch::HandleMessage(a_pUnk, a_iKey, a_pOut);
+            APropSwitch::HandleMessage(a_pSender, a_iMessage, a_pPosition);
             m_iSwitched = 1;
         }
     }

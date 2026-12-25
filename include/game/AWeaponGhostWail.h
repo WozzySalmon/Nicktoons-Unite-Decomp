@@ -27,7 +27,7 @@ public:
     void EndWail();
     // Stops the wail if it is active, and clears the state and m_fDrainTime.
     void CancelWail();
-    void SetWailState(TINT a_iUnk);
+    void SetWailState(TINT a_iWailState);
 
     TBOOL m_bActive;      // 0x10
     TINT m_iHeadBone;     // 0x14: the holder's "c_head" bone

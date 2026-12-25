@@ -23,7 +23,7 @@ AActorCosmo::AActorCosmo()
     m_strActorName = "cosmo";
 }
 
-void AActorCosmo::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorCosmo::OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut)
 {
     TString8 sName("L9_CS2");
     AGameStateController::ms_pSingleton->PushState(new ASSeqState(sName, 1));

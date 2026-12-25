@@ -55,7 +55,7 @@ public:
     void SetAllTimeStamps(TUINT a_uiUnk);
     void LoadEntities(const TString8 &a_rName);
     void LinkTargets();
-    void UpdateVisibility(void *a_pUnk, TINT a_iUnk);
+    void UpdateVisibility(void *a_pPlanes, TINT a_iCount);
     ANTWorldEntity *FindById(TINT a_iId);
     ANTWorldEntity *FindByName(const TString8 &a_rName);
     void ReserveEnemyType(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd);
@@ -64,7 +64,7 @@ public:
     // Empty in the retail build; both callers pass the matrix they are
     // about to give an entity (r3), so it is not a member call.
     static void Unk7F081A60(TMatrix44 &a_rMatrix);
-    void SetPickupsFrozen(TINT a_iUnk);
+    void SetPickupsFrozen(TINT a_iFrozen);
 
     // Stand-ins for members removed by the original linker. Their strings
     // and the two 6.0f constants remain in ANTEntityManager.cpp's .rodata

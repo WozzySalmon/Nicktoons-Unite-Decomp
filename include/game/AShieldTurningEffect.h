@@ -18,8 +18,8 @@ public:
     void Stop();
     void SetPosition(const TVector4 &a_rcVec);
     ~AShieldTurningEffect();
-    void SetPhase(TINT a_iUnk);
-    void Update(TFLOAT a_fUnk);
+    void SetPhase(TINT a_iAxisPair);
+    void Update(TFLOAT a_fDeltaTime);
 
     // The glow's ring model.
     TRef<AModelInstance> m_refModel; // 0x0

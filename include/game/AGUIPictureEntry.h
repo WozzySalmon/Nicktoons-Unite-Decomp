@@ -40,7 +40,7 @@ public:
     // Puts the picture in the entry, and takes it out (Unhighlight).
     virtual void Highlight();
     virtual void Unhighlight();
-    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();
     virtual TFLOAT GetMarginTop();

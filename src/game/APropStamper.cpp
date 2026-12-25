@@ -207,7 +207,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     m_oHitEntities.Clear();
 }
 
-void APropStamper::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk)
+void APropStamper::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pData)
 {
     ToggleState();
 }

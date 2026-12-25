@@ -29,10 +29,10 @@ void T2GUIRectangle::SetWholeTexture(TINT a_iValue)
     m_aUV[3].Set(0.0f, 1.0f);
 }
 
-void T2GUIRectangle::SetTextureAndUVs(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1, const TFLOAT *a_pf2,
+void T2GUIRectangle::SetTextureAndUVs(void *a_pTexture, const TFLOAT *a_pf0, const TFLOAT *a_pf1, const TFLOAT *a_pf2,
                                const TFLOAT *a_pf3)
 {
-    m_pTexture = a_pUnk;
+    m_pTexture = a_pTexture;
     m_aUV[0] = *(const TVector2 *)a_pf0;
     m_aUV[1] = *(const TVector2 *)a_pf1;
     m_aUV[2] = *(const TVector2 *)a_pf2;

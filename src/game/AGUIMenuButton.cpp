@@ -141,9 +141,9 @@ void AGUIMenuButton::SetEnabled(TBOOL a_bEnabled)
     m_oText.m_iColour = m_oStyle.m_uiDisabledColour;
 }
 
-void AGUIMenuButton::SetChosen(TINT a_iUnk)
+void AGUIMenuButton::SetChosen(TINT a_iChosen)
 {
-    m_iChosen = a_iUnk;
+    m_iChosen = a_iChosen;
     m_oText.m_iColour = m_oStyle.m_uiChosenColour;
 }
 
@@ -179,9 +179,9 @@ void AGUIMenuButton::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
-void AGUIMenuButton::UpdateEntry(TFLOAT a_fUnk)
+void AGUIMenuButton::UpdateEntry(TFLOAT a_fDeltaTime)
 {
-    AGUIMenuEntry::UpdateEntry(a_fUnk);
+    AGUIMenuEntry::UpdateEntry(a_fDeltaTime);
 }
 
 // The selected text's shake: a random offset from -1 to 1 on each axis (the

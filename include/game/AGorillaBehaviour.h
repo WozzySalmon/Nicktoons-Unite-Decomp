@@ -18,7 +18,7 @@ public:
 
     virtual void SelectSchedule(); // slot 14
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35
 
     // An inline member the original linker removed: its "" is the four
     // zero bytes after "bad_alloc" in this unit's .rodata (as in AActorGary.h).

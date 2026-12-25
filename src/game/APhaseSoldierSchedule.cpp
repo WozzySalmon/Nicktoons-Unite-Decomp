@@ -71,10 +71,10 @@ void APhaseSoldierSchedule::InitialiseClass()
 
 void APhaseSoldierSchedule::DeinitialiseClass() {}
 
-TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
+TBOOL APhaseSoldierSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x68: {
         TVector4 vec;
         APhaseSoldierBehaviour::GetTeleportPosition(&vec, GetSoldierBehaviour());
@@ -107,15 +107,15 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
     case 0x6A:
     case 0x6B:
     case 0x10:
-        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APhaseSoldierSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x66:
     case 0x67:
     case 0x69:
@@ -123,7 +123,7 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x6B:
     case 0x10:
         if (IsTaskTimeUp() != 0) {
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
             return;
         }
         return;
@@ -133,27 +133,27 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFailed(0x68);
             return;
         }
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     }
     case 0x64:
     case 0x65:
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         return;
     }
 }
 
-void *APhaseSoldierSchedule::GetScheduleData(TINT a_iUnk)
+void *APhaseSoldierSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oPhaseSoldierSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oPhaseSoldierSchedules.m_iFirstId + 4);
+    if (a_iSchedule >= g_oPhaseSoldierSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oPhaseSoldierSchedules.m_iFirstId + 4);
     if (bInRange)
-        return g_oPhaseSoldierSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oPhaseSoldierSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT APhaseSoldierSchedule::StrippedConstant()

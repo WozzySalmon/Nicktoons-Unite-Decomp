@@ -19,8 +19,8 @@ public:
 
     // Gives the particle back.
     ~APlacedParticle();
-    void SetSize(TFLOAT a_fUnk);
-    void SetColour(TINT a_iUnk);
+    void SetSize(TFLOAT a_fSize);
+    void SetColour(TINT a_iColour);
     void SetPosition(TVector4 &a_rVec);
     // Starts the effect, then places the particle.
     void Start();

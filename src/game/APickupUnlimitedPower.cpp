@@ -182,16 +182,16 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
+void APickupUnlimitedPower::SetPickupFrozen(TINT a_iFrozen)
 {
-    APickupMega::SetPickupFrozen(a_iUnk);
+    APickupMega::SetPickupFrozen(a_iFrozen);
     TBOOL bActive = TFALSE;
     if (m_iPickupState != 4 && m_iPickupState != 1)
         bActive = TTRUE;
     if (bActive) {
         for (TINT i = 0; i < 3; i++)
-            m_aHelpers[i].SetVisible(a_iUnk ^ 1);
-        if (a_iUnk != 0) {
+            m_aHelpers[i].SetVisible(a_iFrozen ^ 1);
+        if (a_iFrozen != 0) {
             if (m_ucEntityBits & 0x10) {
                 for (TINT i = 0; i < 2; i++) {
                     if (m_apEffects[i] != TNULL) {

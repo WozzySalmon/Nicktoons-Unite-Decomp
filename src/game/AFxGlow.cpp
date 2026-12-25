@@ -51,7 +51,7 @@ void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_iStartOn, "StartOn");
 }
 
-void AFxGlow::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AFxGlow::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     m_iStartOn ^= 1;
     SetVisible(m_iStartOn);

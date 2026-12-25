@@ -25,7 +25,7 @@ struct AGUIFrameStyle {
 
 class AGUIFrame : public T2GUIElement {
 public:
-    AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
+    AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iBorderShift, TINT a_iFillsParent,
                  const TCHAR **a_ppNames);
     virtual ~AGUIFrame();
     virtual void Render();

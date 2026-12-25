@@ -65,17 +65,17 @@ void AShieldCalamitousVlad::SetPosition(const TVector4 &a_rcVec)
         m_aGhostEffects[i].SetPosition(v);
 }
 
-void AShieldCalamitousVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitousVlad::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iShieldUp != 0) {
-        TObject *pObject = (TObject *)a_pUnk;
+        TObject *pObject = (TObject *)a_pSender;
         const TClass *pClass = &ACalamitous::ms_oClass;
         if (!pObject->GetClass()->IsA(pClass) && !HasEffectFor(pObject)) {
             AShieldEffect *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v = m_vTranslation;
                 v.Add(m_vecOffset);
-                pEffect->Start(v, a_pOut, a_pUnk);
+                pEffect->Start(v, a_pPosition, a_pSender);
             }
         }
     }

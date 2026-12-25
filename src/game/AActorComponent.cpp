@@ -53,17 +53,17 @@ void AActorComponent::Tick(TFLOAT a_fDeltaTime)
 }
 
 // Inline: GCC emits them after the static initialiser.
-inline void AActorComponent::StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk)
+inline void AActorComponent::StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iWalk)
 {
     m_vMoveTarget.Set(a_fUnk1, a_fUnk2, a_fUnk3, 1.0f);
-    m_iWalk = a_iUnk;
+    m_iWalk = a_iWalk;
     m_iMoving = 1;
 }
 
-inline void AActorComponent::StartTurn(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+inline void AActorComponent::StartTurn(TFLOAT a_fTurnAngle, TFLOAT a_fTurnDuration)
 {
-    m_fTurnAngle = a_fUnk1;
-    m_fTurnDuration = a_fUnk2;
+    m_fTurnAngle = a_fTurnAngle;
+    m_fTurnDuration = a_fTurnDuration;
     m_fTurnTime = 0.0f;
     m_iTurning = 1;
 }

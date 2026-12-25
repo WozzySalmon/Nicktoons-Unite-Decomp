@@ -61,9 +61,9 @@
 
 // ---- AHudIcon: the constructor ----
 
-AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
+AHudIcon::AHudIcon(TINT a_iPlayerIndex, const TCHAR *a_szName)
 {
-    m_iPlayerIndex = a_iUnk;
+    m_iPlayerIndex = a_iPlayerIndex;
     m_pPicture1 = TNULL;
     m_pPicture2 = TNULL;
     m_uiFrontColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
@@ -240,10 +240,10 @@ void AHudIcon::SetFrontTargetAlpha(TFLOAT a_fUnk)
         m_pPicture1->m_fTargetAlpha = a_fUnk;
 }
 
-void AHudIcon::SetBackTargetAlpha(TFLOAT a_fUnk)
+void AHudIcon::SetBackTargetAlpha(TFLOAT a_fAlpha)
 {
     if (m_pPicture2)
-        m_pPicture2->m_fTargetAlpha = a_fUnk;
+        m_pPicture2->m_fTargetAlpha = a_fAlpha;
 }
 
 void AHudIcon::StartIconFades()

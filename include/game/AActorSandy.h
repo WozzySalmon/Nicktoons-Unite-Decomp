@@ -16,7 +16,7 @@ public:
     AActorSandy();
     virtual ~AActorSandy();
 
-    virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
+    virtual void OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut); // slot 94
     virtual TINT GetPortrait(); // slot 96
 };
 

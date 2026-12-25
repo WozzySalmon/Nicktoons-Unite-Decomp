@@ -34,9 +34,9 @@ TDEFINE_CLASS_NORUNTIME(ASSeqState, ANTGameState, 0x10000, 1);
 
 template <> ASSeqState *TSingleton<ASSeqState>::ms_pSingleton = TNULL;
 
-ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
+ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iClearsEnemies)
     : m_strSequence(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iJustInserted(0), m_pSequence(TNULL),
-      m_iSequenceMode(0), m_iClearsEnemies(a_iUnk), m_iStarted(0), m_iTextShown(0), m_iTextStays(0), m_fSkipDelay(0.0f),
+      m_iSequenceMode(0), m_iClearsEnemies(a_iClearsEnemies), m_iStarted(0), m_iTextShown(0), m_iTextStays(0), m_fSkipDelay(0.0f),
       m_iSavedHudFlags(0), m_iWaitingForMusic(1), m_fMusicWaitTime(0.0f)
 {
     APlayerManager::ms_pSingleton->RespawnDead();
@@ -515,7 +515,7 @@ void ASSeqState::SetVibrationDisabled(TINT a_iValue)
         AVibrationManager::ms_pSingleton->m_iDisabled = a_iValue;
 }
 
-TBOOL ASSeqState::OnDeviceRemoved(void *a_pUnk)
+TBOOL ASSeqState::OnDeviceRemoved(void *a_pDevice)
 {
     return TTRUE;
 }

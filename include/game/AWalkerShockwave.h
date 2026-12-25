@@ -24,12 +24,12 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
 
     // Makes the wave's named animation.
     void CreateAnimations();
     // Called while the wave is being placed: its owner, position and shield type.
-    void StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk);
+    void StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iPhase);
 
     ANamedAnimation *m_pAnim;       // 0x150: the named animation
     ANTWorldEntity *m_pOwner154; // 0x154: the entity the wave is aimed at

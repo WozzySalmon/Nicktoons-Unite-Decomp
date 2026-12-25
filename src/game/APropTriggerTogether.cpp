@@ -15,7 +15,7 @@ APropTriggerTogether::APropTriggerTogether()
     ClearEntities();
 }
 
-void APropTriggerTogether::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerTogether::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (!a_rObject.GetClass()->IsA(pClass))

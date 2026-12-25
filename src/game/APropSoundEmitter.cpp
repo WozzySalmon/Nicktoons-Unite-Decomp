@@ -64,7 +64,7 @@ void APropSoundEmitter::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void APropSoundEmitter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSoundEmitter::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     m_bStartPlaying ^= 1;
 }

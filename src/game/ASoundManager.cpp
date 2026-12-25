@@ -707,18 +707,18 @@ TINT ASoundManager::PlayCue3D(TINT a_iSound, const TVector3 &a_rcPosition, TFLOA
     return PlayCue3DEx(a_iSound, (const TVector4 &)a_rcPosition, 1.0f, 0, 0.0f, a_fVolume);
 }
 
-TINT ASoundManager::PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq)
+TINT ASoundManager::PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_ia_i0, TFLOAT a_fPitch, TFLOAT a_fDistanceSq)
 {
     AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
-    TINT iVoice = PlayCueEx(a_iSound, a_fUnk1, a_iUnk, a_fUnk2, -1, -2, -1);
+    TINT iVoice = PlayCueEx(a_iSound, a_fVolume, a_ia_i0, a_fPitch, -1, -2, -1);
     if (iVoice == -1)
         return -1;
     ASoundDef *pSounds = m_oSounds.m_aSounds;
     if (!(pSounds[a_iSound].m_uiFlags & 4))
         return iVoice;
-    SetCuePosition(iVoice, a_rcPosition, a_fUnk2);
+    SetCuePosition(iVoice, a_rcPosition, a_fPitch);
     return iVoice;
 }
 

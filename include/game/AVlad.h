@@ -28,8 +28,8 @@ public:
 
     virtual TBOOL SetInSequence(TINT a_iStart, class ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual AVladBehaviour *CreateBehaviour(); // slot 134
@@ -38,8 +38,8 @@ public:
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
-    virtual void Reset(TINT a_iUnk); // slot 147
-    virtual void SetFrozen(TINT a_iUnk); // slot 156
+    virtual void Reset(TINT a_iOpaque); // slot 147
+    virtual void SetFrozen(TINT a_iFrozen); // slot 156
     virtual TINT IsKnockedDown(); // slot 158
     virtual TFLOAT GetBossHealthFraction(); // slot 179
     virtual void FindPoints(); // slot 180

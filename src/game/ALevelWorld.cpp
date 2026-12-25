@@ -133,9 +133,9 @@ struct APhaseTextureNames {
 
 extern const APhaseTextureNames g_aPhaseTextureNames[2];
 
-ALevelWorld::ALevelWorld(const TLevelEntry *a_pParams, TINT a_iUnk)
+ALevelWorld::ALevelWorld(const TLevelEntry *a_pParams, TINT a_iCreatesPlayers)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
-      m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iCreatesPlayers(a_iUnk), m_iPhaseTextures(0),
+      m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iCreatesPlayers(a_iCreatesPlayers), m_iPhaseTextures(0),
       m_iLevelTextures(0), m_pLoader(TNULL)
 {
     TUtil::MemCopy(&m_oParams, a_pParams, sizeof(m_oParams));

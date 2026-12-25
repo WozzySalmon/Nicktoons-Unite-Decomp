@@ -72,14 +72,14 @@ void APropBall::CreateModel(TPString8 &a_rName)
     m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
 }
 
-void APropBall::SetVisible(TINT a_iUnk)
+void APropBall::SetVisible(TINT a_iVisible)
 {
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
     if (m_pAnimatable)
-        m_pAnimatable->SetVisible(a_iUnk);
+        m_pAnimatable->SetVisible(a_iVisible);
 }
 
-void APropBall::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropBall::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TClass *pOtherClass = &ANTCharEntity::ms_oClass;
     TClass *pClass = a_rObject.GetClass();
@@ -90,9 +90,9 @@ void APropBall::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, v
     }
 }
 
-void APropBall::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropBall::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    APropPickupable::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
 // Stands in for a function the linker stripped: its -1.0f is the last

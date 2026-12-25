@@ -174,10 +174,10 @@ void APropTutorial::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(v);
 }
 
-void APropTutorial::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropTutorial::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk == 0x73) {
-        TObject *pObject = static_cast<TObject *>(a_pUnk);
+    if (a_iMessage == 0x73) {
+        TObject *pObject = static_cast<TObject *>(a_pSender);
         TClass *pEntityClass = &ANTWorldEntity::ms_oClass;
         TClass *pClass = pObject->GetClass();
         if (pClass->IsA(pEntityClass)) {

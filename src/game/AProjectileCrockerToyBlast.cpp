@@ -27,10 +27,10 @@ AProjectileCrockerToyBlast::~AProjectileCrockerToyBlast()
 {
 }
 
-void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -54,7 +54,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     }
     m_pFlightModel1->SetVisible(1);
     m_pFlightModel1->SetBlendModeByClass();
-    m_pFlightModel1->SetPosition(a_rUnk10);
+    m_pFlightModel1->SetPosition(a_rcPosition);
     m_pFlightModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
@@ -64,7 +64,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     }
     m_pFlightModel2->SetVisible(1);
     m_pFlightModel2->SetBlendModeByClass();
-    m_pFlightModel2->SetPosition(a_rUnk10);
+    m_pFlightModel2->SetPosition(a_rcPosition);
     m_pFlightModel2->SetMatrix(TMatrix44::IDENTITY);
     m_pFlightModel2->m_iFlags |= 0x10;
 

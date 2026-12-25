@@ -37,18 +37,18 @@ ABikiniBottomRebelSchedule::ABikiniBottomRebelSchedule()
 
 ABikiniBottomRebelSchedule::~ABikiniBottomRebelSchedule() {}
 
-TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iUnk)
+TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iTask)
 {
-    if (a_iUnk == 0x93) {
+    if (a_iTask == 0x93) {
         AAIScheduleManager *pManager = m_pManager;
         return m_pBehaviour->HandleTaskStart(pManager->m_ppTasks != TNULL ? pManager->m_iSchedule : -1, 0x93);
     }
-    return AAISchedule::StartTask(a_iUnk);
+    return AAISchedule::StartTask(a_iTask);
 }
 
-void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    if (a_iUnk == 0x93) {
+    if (a_iTask == 0x93) {
         TFLOAT fUnk = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_fTimeLimit : 0.0f;
         TFLOAT fZero = 0.0f;
         if (fUnk <= fZero)
@@ -57,20 +57,20 @@ void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fLimit = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_fTimeLimit : fZero;
         if (fTime <= fLimit)
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     }
-    AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+    AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
 }
 
-void *ABikiniBottomRebelSchedule::GetScheduleData(TINT a_iUnk)
+void *ABikiniBottomRebelSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oBikiniBottomRebelSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oBikiniBottomRebelSchedules.m_iFirstId + 1);
+    if (a_iSchedule >= g_oBikiniBottomRebelSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oBikiniBottomRebelSchedules.m_iFirstId + 1);
     if (bInRange)
-        return g_oBikiniBottomRebelSchedules.Get(a_iUnk);
-    return AAISchedule::GetScheduleData(a_iUnk);
+        return g_oBikiniBottomRebelSchedules.Get(a_iSchedule);
+    return AAISchedule::GetScheduleData(a_iSchedule);
 }
 
 TClass ABikiniBottomRebelSchedule::ms_oClass("ABikiniBottomRebelSchedule", &AAISchedule::ms_oClass,

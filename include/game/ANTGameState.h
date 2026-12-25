@@ -15,7 +15,7 @@ public:
     ANTGameState();
     virtual ~ANTGameState();
 
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
     // Opens the in-game menu on command 6.
     virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     // Called with a controller (TryJoin in game/AInputHelpers.cpp).

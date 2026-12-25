@@ -16,11 +16,11 @@ public:
     AExplosionManager();
     virtual ~AExplosionManager();
     // Starts an effect and returns it (APlayerEntity uses the result).
-    AExplosionEffect *StartExplosion(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
-                     const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
-                     const TString8 &a_rUnk5, TINT a_iUnk6,
-                     const TVector4 &a_rUnk7, TINT a_iUnk8,
-                     TFLOAT a_fUnk9);
+    AExplosionEffect *StartExplosion(const TVector4 &a_rPoint, const TPString8 &a_rName1,
+                     const TPString8 &a_rName2, const TString8 &a_rModel1,
+                     const TString8 &a_rModel2, TINT a_iDebrisType,
+                     const TVector4 &a_rColour, TINT a_iUnk8,
+                     TFLOAT a_fScale);
     void Update(TFLOAT a_fDeltaTime);
     void UpdateBillboards();
     void StopAll();

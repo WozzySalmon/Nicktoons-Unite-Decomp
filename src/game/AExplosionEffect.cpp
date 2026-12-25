@@ -56,12 +56,12 @@ AExplosionEffect::~AExplosionEffect()
 }
 
 void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
-                                const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
-                                const TVector4 &a_rColour, TFLOAT a_fUnk)
+                                const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iDebrisType,
+                                const TVector4 &a_rColour, TFLOAT a_fScale)
 {
     m_pEffectName1 = &a_rName1;
     m_pEffectName2 = &a_rName2;
-    m_iDebrisType = a_iUnk;
+    m_iDebrisType = a_iDebrisType;
 
     if (!m_aModels[0] && a_rModel1.Length()) {
         m_aModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rModel1);
@@ -108,15 +108,15 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         g_iNumExplosionEffects++;
         m_pShadowParticle = g_pExplosionGlowEmitter->EmitOne();
         if (m_pShadowParticle) {
-            m_pShadowParticle->m_fSize = a_fUnk * 0.5f;
+            m_pShadowParticle->m_fSize = a_fScale * 0.5f;
             m_oShadow.SetParticle(m_pShadowParticle);
         }
     }
     m_oShadow.Init(25.0f, 0.0f, a_rColour);
-    m_fScale = a_fUnk;
+    m_fScale = a_fScale;
     m_vPosition = a_rPosition;
     m_fTime = 0.0f;
-    m_fShadowSpeed = a_fUnk * 10.0f;
+    m_fShadowSpeed = a_fScale * 10.0f;
     m_oShadow.SetAlpha(1.0f);
     m_pFollowed = TNULL;
     ThrowDebris();
@@ -196,9 +196,9 @@ void AExplosionEffect::Stop()
     m_pFollowed = TNULL;
 }
 
-void AExplosionEffect::SetFollowed(void *a_pUnk)
+void AExplosionEffect::SetFollowed(void *a_pFollowed)
 {
-    m_pFollowed = static_cast<ANTWorldEntity *>(a_pUnk);
+    m_pFollowed = static_cast<ANTWorldEntity *>(a_pFollowed);
 }
 
 // The first model's squash and stretch: it widens over 0.132 seconds, then

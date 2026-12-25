@@ -99,7 +99,7 @@ void APropCalamitousBarrier::PostCreate()
     }
 }
 
-void APropCalamitousBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropCalamitousBarrier::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iBarrierState == 0) {
         m_iBarrierState = 1;

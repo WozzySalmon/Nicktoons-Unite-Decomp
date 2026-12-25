@@ -19,8 +19,8 @@ public:
     virtual ~ACrystalPool();
 
     void SpawnIce(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2);
-    void SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3);
-    void SpawnFireCrack(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3);
+    void SpawnFire(const TVector4 &a_rVec, const TVector4 &a_rDirection, const TVector4 &a_rUnk3);
+    void SpawnFireCrack(const TVector4 &a_rVec, const TVector4 &a_rDirection, const TVector4 &a_rUnk3);
     void Update(TFLOAT a_fDeltaTime);
     ACrystalIce *FindFreeIce();
     ACrystalFire *FindFreeFire();

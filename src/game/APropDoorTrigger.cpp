@@ -45,16 +45,16 @@ void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iOpened == 1) {
         APropDoor::Close();
-        if (a_pUnk) {
+        if (a_pActivator) {
             const TString8 &oThis = m_strPermanentTrigger.GetString8();
             TINT iResult;
             {
                 TPString8 strOther;
-                strOther = a_pUnk->m_strEntityName;
+                strOther = a_pActivator->m_strEntityName;
                 const TString8 &oOther = strOther.GetString8();
                 iResult = oThis.CompareNoCase(oOther.m_pBuffer, -1);
             }

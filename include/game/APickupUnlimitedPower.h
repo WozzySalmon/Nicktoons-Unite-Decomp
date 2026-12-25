@@ -26,7 +26,7 @@ public:
     virtual TINT GetAmount(); // slot 73, pure in APickup2
     virtual void Activate();
     virtual void Deactivate();
-    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
+    virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79
 
     AUnlimitedPowerEffect m_aHelpers[3];       // 0x2E0..0x327
     TINT m_aiBones[3];                // 0x328..0x333

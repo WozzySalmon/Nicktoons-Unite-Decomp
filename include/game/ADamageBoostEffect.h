@@ -16,8 +16,8 @@ public:
     ADamageBoostEffect();
     virtual ~ADamageBoostEffect();
 
-    void Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
-    void SetVisible(TINT a_iUnk);
+    void Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fTurnSpeed, TFLOAT a_fTurnSpeed2, TFLOAT a_fUnk3);
+    void SetVisible(TINT a_iVisible);
     void Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale);
     void PlaceModels(const TMatrix44 &a_rMatrix);
     void UpdateBillboards();

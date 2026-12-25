@@ -28,7 +28,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime);              // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition);     // slot 14
-    virtual void SetVisible(TINT a_iUnk);                      // slot 18
+    virtual void SetVisible(TINT a_iVisible);                      // slot 18
     virtual void PreRenderUpdate();                                 // slot 22
     virtual void StartSummon();                                       // slot 81
     virtual void StopSummon();                                       // slot 82
@@ -37,7 +37,7 @@ public:
 
     void CreateAnimations();
     void Stop();
-    void SetEffectOpacity(TFLOAT a_fUnk);
+    void SetEffectOpacity(TFLOAT a_fOpacity);
 
     TINT m_iPhase;                   // 0x150: summon phase
     TFLOAT m_fTime;                 // 0x154

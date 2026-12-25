@@ -27,7 +27,7 @@ public:
     // GCC writes these inline virtual functions after the static
     // initialiser, in this order.
     // APropCrockerValve::OnFrozen stores its argument.
-    virtual void OnFrozen(TINT a_iUnk) { m_iFrozen = a_iUnk; } // slot 58
+    virtual void OnFrozen(TINT a_iFrozen) { m_iFrozen = a_iFrozen; } // slot 58
     virtual TBOOL IsAttackableProp() { return !m_iOpened; } // slot 47
     virtual TINT IsDead() { return m_iOpened == 1; } // slot 45
     virtual TINT CanBeFrozen() { return m_iCanFreeze; } // slot 56

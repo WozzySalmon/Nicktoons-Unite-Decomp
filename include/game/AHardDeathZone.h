@@ -6,6 +6,7 @@
 // A death zone that pulls the players towards a point and darkens the screen.
 // Its unit is game/AHardDeathZone.cpp. The functions are in the order of the
 // original file; the ones after the static initialiser would be inline.
+class TPString8;
 class AHardDeathZone : public ADeathZone {
     TDECLARE_CLASS();
 
@@ -13,7 +14,7 @@ public:
     AHardDeathZone();
     virtual ~AHardDeathZone(); // slot 1
 
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     void RespawnPlayers();
     virtual void PostCreate(); // slot 35

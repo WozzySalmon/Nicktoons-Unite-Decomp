@@ -29,7 +29,7 @@ public:
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
     virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     virtual TBOOL UpdatesWhilePaused();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);

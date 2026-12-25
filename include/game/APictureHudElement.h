@@ -18,7 +18,7 @@ class AGUIText;
 // AWalkBarHudElement; the derived class's data begins at 0x18.
 class APictureHudElement : public AHudElement {
 public:
-    APictureHudElement(TUINT32 a_uiUnk);
+    APictureHudElement(TUINT32 a_uiCharacter);
     virtual ~APictureHudElement();
 
     virtual TBOOL OnAttach();
@@ -27,7 +27,7 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    virtual void ShowElement(TINT a_iUnk);
+    virtual void ShowElement(TINT a_iShow);
     // Shared with AWalkBarHudElement and ABossBarHudElement, which call it by label.
     virtual TBOOL IsElementShown();
 

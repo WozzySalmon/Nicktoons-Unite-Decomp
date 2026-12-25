@@ -21,7 +21,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     // Slot 43 starts the countdown on the entity addressed by the caller.
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData);
 
     TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TFLOAT m_fDelay; // 0xE0: initial delay

@@ -10,6 +10,7 @@
 // It plays one of two named animations according to whether a property is
 // set, and keeps the animation and model references of its AAnimatableObject
 // in sync with the objects it finds nearby.
+class TPString8;
 class APropAnemone : public APropTramp {
     TDECLARE_CLASS();
 
@@ -18,8 +19,8 @@ public:
     virtual ~APropAnemone();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34, ATriggerUtil slot 2
     virtual void RemoveNetworkNodes(); // slot 37
     virtual void UpdateNetworkEdit(TFLOAT a_fDeltaTime); // slot 38

@@ -19,7 +19,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PostCreate();                    // slot 35
-    virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);                    // slot 94
+    virtual void OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut);                    // slot 94
     virtual TINT GetPortrait();                    // slot 96
     virtual void GetTargetPosition(TVector4 &a_rOut); // slot 61: writes through r4
 

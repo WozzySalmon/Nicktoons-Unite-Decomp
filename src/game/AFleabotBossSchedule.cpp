@@ -75,21 +75,21 @@ AFleabotBossSchedule::AFleabotBossSchedule()
     AppendCustomInterruptToSchedule(4, &g_iFleabotBossInterrupt, 1);
 }
 
-void AFleabotBossSchedule::OnTaskFailed(TINT a_iUnk)
+void AFleabotBossSchedule::OnTaskFailed(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x88:
     case 0x89:
     case 0x8B:
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     }
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AFleabotBossSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10: {
         // The owner is the enemy's entity part, 0x10 into AEnemy. Every cast
         // form (pointer, or reference from the dereferenced owner) adds a null
@@ -102,16 +102,16 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
             pSingleton->PushState(pState);
             m_iSequencePushed = 1;
         }
-        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
         return;
     }
     }
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
+TBOOL AFleabotBossSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x88:
         ((ANTWorldEntity *)m_pOwner)->SetState(0x64, -1.0f);
         return TTRUE;
@@ -130,7 +130,7 @@ TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
     case 0x9:
     case 0xA:
     case 0xB:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
         return TTRUE;
     case 0x10:
@@ -138,21 +138,21 @@ TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AFleabotBossSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
     AFleabotBossSchedule *pThis = this;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x8C: {
         // As in OnTaskFinished: a cast adds a null check.
         AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pOwner - 0x10);
         if (pBoss->m_iStateAnimationPlaying == 0 && ((ANTWorldEntity *)pThis->m_pOwner)->GetState() == 0x63)
-            pThis->OnTaskFinished(a_iUnk, 0);
+            pThis->OnTaskFinished(a_iTask, 0);
         if (pThis->IsTaskTimeUp())
-            pThis->OnTaskFinished(a_iUnk, 0);
+            pThis->OnTaskFinished(a_iTask, 0);
         return;
     }
     case 0x10:
@@ -164,21 +164,21 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x8A:
     case 0x8B:
         if (pThis->IsTaskTimeUp())
-            pThis->OnTaskFinished(a_iUnk, 0);
+            pThis->OnTaskFinished(a_iTask, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void *AFleabotBossSchedule::GetScheduleData(TINT a_iUnk)
+void *AFleabotBossSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oFleabotBossSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oFleabotBossSchedules.m_iFirstId + 5);
+    if (a_iSchedule >= g_oFleabotBossSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oFleabotBossSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oFleabotBossSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oFleabotBossSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AFleabotBossSchedule::StrippedNegOne()

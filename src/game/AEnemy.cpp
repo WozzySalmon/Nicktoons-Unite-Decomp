@@ -113,7 +113,7 @@ void AEnemy::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
 }
 
-void AEnemy::Reset(TINT a_iUnk)
+void AEnemy::Reset(TINT a_iOpaque)
 {
     {
         TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
@@ -121,14 +121,14 @@ void AEnemy::Reset(TINT a_iUnk)
     }
     m_fSleepDelay = 0.0f;
     m_oEnemyFlags2.Set(6, TFALSE);
-    m_oEnemyFlags.SetBit(0, a_iUnk);
+    m_oEnemyFlags.SetBit(0, a_iOpaque);
     m_iLastAttack = -1;
     m_fHideTime = 0.0f;
     ANTCharEntity *pChar = this;
-    SetVisible(a_iUnk);
+    SetVisible(a_iOpaque);
     SetStunEffect(0);
     m_iAsleep = 0;
-    if (a_iUnk == 1) {
+    if (a_iOpaque == 1) {
         m_iHealth = m_iMaxHealth;
         m_oEnemyFlags2.Set(2, TFALSE);
         m_oEnemyFlags2.Set(3, TFALSE);
@@ -270,13 +270,13 @@ TINT AEnemy::CanBePossessed()
     return bResult;
 }
 
-void AEnemy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void AEnemy::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
     // CONSTLOCAL: the original loads the 0 for SetEntityLOD into r29 before the
     // base call; the function matches only with it in a local. The name is a
     // guess.
     TINT iZero = 0;
-    ANTWorldEntityAnimated::UpdateVisibility(a_pUnk, a_iCount);
+    ANTWorldEntityAnimated::UpdateVisibility(a_pPlanes, a_iCount);
     TBOOL bUnk = TTRUE;
     if (!(m_oComponents.m_pBehaviour->m_oFlags1C.m_Values[0] & 0x10))
         bUnk = TFALSE;
@@ -284,17 +284,17 @@ void AEnemy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
         SetEntityLOD(iZero);
 }
 
-void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AEnemy::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_pToy != TNULL || GetState() == 0x83 || m_oEnemyFlags2.IsSet(3))
         return;
-    switch (a_iUnk) {
+    switch (a_iMessage) {
     case 0x59:
     case 0x68:
         if (GetPossessed() != 0) {
             APlayerEntity *pPlayer = (APlayerEntity *)(void *)m_pPossessor;
             pPlayer->EndPossession();
-            pPlayer->HandleMessage(a_pUnk, a_iUnk, a_pOut);
+            pPlayer->HandleMessage(a_pSender, a_iMessage, a_pPosition);
         }
         OnDeath();
         Die();
@@ -324,7 +324,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x29:
     case 0x2A:
     case 0x2B:
-        if (m_iLastAttack == a_iUnk && IsInHitCooldown(a_iUnk))
+        if (m_iLastAttack == a_iMessage && IsInHitCooldown(a_iMessage))
             return;
         break;
     case 1:
@@ -334,35 +334,35 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         m_fGasHitDelay = 0.7f;
         break;
     }
-    if (TakesDamageFrom(a_iUnk)) {
+    if (TakesDamageFrom(a_iMessage)) {
         {
             ANTCharEntity *pChar = this;
             TRef<AModelInstance> ref(pChar->m_pAnimatable->GetModelRef());
             ref->SetUnk50(GetHitFlashColour());
         }
         m_fDamageFlashTime = 0.2f;
-        if (g_iEveryHitCounts == 1 || (g_iEveryHitCounts == 0 && !IsInHitCooldown(a_iUnk))) {
-            TakeDamage(a_pUnk, a_iUnk, a_pOut);
+        if (g_iEveryHitCounts == 1 || (g_iEveryHitCounts == 0 && !IsInHitCooldown(a_iMessage))) {
+            TakeDamage(a_pSender, a_iMessage, a_pPosition);
             if (GetPossessed() == 0) {
-                TINT iPlayer = GetAttackPlayer(a_iUnk);
+                TINT iPlayer = GetAttackPlayer(a_iMessage);
                 m_oEnemyFlags2.Set(0, TTRUE);
                 if (IsDead() == 1 && iPlayer != 5)
                     APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->OnKilledEnemy();
             } else {
-                KnockBackFrom(a_pUnk, a_iUnk, a_pOut);
+                KnockBackFrom(a_pSender, a_iMessage, a_pPosition);
             }
         }
     }
     ANTCharEntity *pChar = this;
-    if ((TUINT)(a_iUnk - 0x1A) <= 2) {
+    if ((TUINT)(a_iMessage - 0x1A) <= 2) {
         m_iLastAttack = -1;
         pChar->m_iKnockbackKind = 0;
     } else {
-        m_iLastAttack = a_iUnk;
+        m_iLastAttack = a_iMessage;
     }
-    if (IsPickupMessage(a_iUnk) && GetPossessed() != 0)
-        reinterpret_cast<ANTWorldEntity *>(pChar->m_pPossessor)->HandleMessage(a_pUnk, a_iUnk, a_pOut);
-    ANTCharEntity::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    if (IsPickupMessage(a_iMessage) && GetPossessed() != 0)
+        reinterpret_cast<ANTWorldEntity *>(pChar->m_pPossessor)->HandleMessage(a_pSender, a_iMessage, a_pPosition);
+    ANTCharEntity::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
 void AEnemy::KnockBackFrom(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
@@ -427,14 +427,14 @@ void AEnemy::TakeDamage(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
     }
 }
 
-void AEnemy::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AEnemy::ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     ANTCharEntity *pChar = this;
     if (IsResized() && GetAttackDamage(a_iKind) > 0) {
         pChar->ANTCharEntity::AddLife(-pChar->m_iHealth);
         return;
     }
-    ANTCharEntity::AddLife(a_iUnk);
+    ANTCharEntity::AddLife(a_iLifeChange);
 }
 
 void AEnemy::SetStunEffect(TINT a_iUnk)
@@ -492,10 +492,10 @@ void AEnemy::Die()
     SetState(0x83, -1.0f);
 }
 
-void AEnemy::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AEnemy::UpdateDeathFade(TFLOAT a_fTime, TFLOAT a_fDuration)
 {
-    if (a_fUnk1 <= a_fUnk2 && a_fUnk2 > 0.0f)
-        SetEnemyOpacity(1.0f - a_fUnk1 / a_fUnk2);
+    if (a_fTime <= a_fDuration && a_fDuration > 0.0f)
+        SetEnemyOpacity(1.0f - a_fTime / a_fDuration);
 }
 
 void AEnemy::DropPickups()
@@ -551,16 +551,16 @@ void AEnemy::DropPickups()
     }
 }
 
-TINT AEnemy::Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
+TINT AEnemy::Stun(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition, TINT a_iForce)
 {
     AStunTuning *pTimes = AGameplayData::ms_pSingleton->m_pStunTimes;
     m_fStunTime = 0.0f;
     TBOOL bStunned = TFALSE;
-    if (a_iUnk4 != 0)
+    if (a_iForce != 0)
         bStunned = TTRUE;
     if (!bStunned) {
         if (m_oEnemyFlags.IsSet(1) == TTRUE) {
-            switch (a_iUnk2) {
+            switch (a_iAttack) {
             case 0x28:
             case 0x29:
             case 0x2A:
@@ -595,7 +595,7 @@ TINT AEnemy::Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
             }
         }
         if (!bStunned && m_oEnemyFlags.IsSet(2) == TTRUE) {
-            switch (a_iUnk2) {
+            switch (a_iAttack) {
             case 0x1C:
                 m_fStunTime = pTimes->m_fUnk10;
                 bStunned = TTRUE;
@@ -619,8 +619,8 @@ TINT AEnemy::Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
         if (!bStunned && !IsKnockedDown())
             return 0;
     }
-    ChooseKnockbackState(GetAttackKnockback(a_iUnk2), 1, (const TVector4 *)a_iUnk3);
-    if (a_iUnk3 == 0)
+    ChooseKnockbackState(GetAttackKnockback(a_iAttack), 1, a_pPosition);
+    if (a_pPosition == 0)
         return 0;
     KnockDown();
     return 1;
@@ -733,10 +733,10 @@ void AEnemy::ReleaseFromPoofer()
     }
 }
 
-void AEnemy::SetControlled(TINT a_iUnk, TObject *a_pOther)
+void AEnemy::SetControlled(TINT a_iOn, TObject *a_pOther)
 {
-    ANTCharEntity::SetControlled(a_iUnk, a_pOther);
-    if (a_iUnk == 0) {
+    ANTCharEntity::SetControlled(a_iOn, a_pOther);
+    if (a_iOn == 0) {
         m_fStunTime = AGameplayData::ms_pSingleton->m_pStunTimes->m_fUnk00;
         KnockDown();
         SetStunEffect(1);
@@ -757,11 +757,11 @@ TINT AEnemy::CanBeFrozen()
     return bResult;
 }
 
-void AEnemy::OnFrozen(TINT a_iUnk)
+void AEnemy::OnFrozen(TINT a_iFrozen)
 {
-    m_oEnemyFlags2.SetBit(3, a_iUnk);
+    m_oEnemyFlags2.SetBit(3, a_iFrozen);
     SetStunEffect(0);
-    if (a_iUnk == 1) {
+    if (a_iFrozen == 1) {
         ANTCharEntity *pChar = this;
         pChar->m_iCollisionFlags = 0x240;
         pChar->m_pCollision->m_iFlags = 0;
@@ -781,9 +781,9 @@ void AEnemy::OnIceCubeBroken()
     }
 }
 
-void AEnemy::PlayStateAnimation(TINT a_iUnk)
+void AEnemy::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x1B:
         PlayLoopingAnimation(s_strEnemySpawn.m_oString);
         return;
@@ -795,10 +795,10 @@ void AEnemy::PlayStateAnimation(TINT a_iUnk)
     case 0xD:
     case 0x81:
         if (GetPossessed() != 0)
-            ANTCharEntity::PlayStateAnimation(a_iUnk);
+            ANTCharEntity::PlayStateAnimation(a_iState);
         return;
     }
-    ANTCharEntity::PlayStateAnimation(a_iUnk);
+    ANTCharEntity::PlayStateAnimation(a_iState);
 }
 
 void AEnemy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
@@ -822,18 +822,18 @@ TBOOL AEnemy::PlayLoopingAnimation(const TPString8 &a_rName)
     return TTRUE;
 }
 
-void AEnemy::SetFrozen(TINT a_iUnk)
+void AEnemy::SetFrozen(TINT a_iFrozen)
 {
     if (GetPossessed() == 0) {
-        FindComponent<AAISchedule>()->SetEnabled(a_iUnk ^ 1);
-        FindComponent<AAIBehaviour>()->SetEnabled(a_iUnk ^ 1);
-        m_iFrozen = a_iUnk;
+        FindComponent<AAISchedule>()->SetEnabled(a_iFrozen ^ 1);
+        FindComponent<AAIBehaviour>()->SetEnabled(a_iFrozen ^ 1);
+        m_iFrozen = a_iFrozen;
     }
 }
 
-void AEnemy::SetLure(ADoodleLure *a_pUnk)
+void AEnemy::SetLure(ADoodleLure *a_pLure)
 {
-    m_pDoodleLure = a_pUnk;
+    m_pDoodleLure = a_pLure;
     SetLureStarted(1);
     m_fLureTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fLuredTime;
 }
@@ -949,7 +949,7 @@ void AEnemy::SetState(TINT a_iState, TFLOAT a_fTime)
     }
 }
 
-TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1,
+TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fRadius, TFLOAT a_fUnk2, TINT a_iMessage,
                           TINT a_iUnk2, TVector4 a_vVector)
 {
     AEnemySweepCallback oCallback(this, (GetPossessed() != 0)
@@ -957,7 +957,7 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                                      : m_oComponents.m_pBehaviour);
     TUINT32 uiCount = 0;
     TINT iHits = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, a_fUnk1, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, a_fRadius, &uiCount,
                                                                           &oCallback, 0, 0x1F4, 0);
     TINT iMask;
     if (GetPhasedOut() != 0)
@@ -969,7 +969,7 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = pResults[i].m_pEntity;
         if (pEntity->m_pCollision != TNULL && pEntity->m_pCollision->HasCollisionFlags(iMask)) {
-            if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fEntityRadius < a_fUnk1) {
+            if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fEntityRadius < a_fRadius) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();
                 if (a_rDirection.DotProduct3(vDirection) > a_fUnk2) {
@@ -983,17 +983,17 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                         if (((APlayerEntity *)pEntity)->IsShieldUp()) {
                             if (a_iUnk2 != 0) {
                                 ((APlayerEntity *)pEntity)->GetShield()->HandleMessage(static_cast<TObject *>(this),
-                                                                                     a_iUnk1, &vHit);
+                                                                                     a_iMessage, &vHit);
                             } else {
                                 ((APlayerEntity *)pEntity)->GetShield()->Lower();
                                 ((APlayerEntity *)pEntity)->SetShielding(0);
-                                pEntity->HandleMessage(static_cast<TObject *>(this), a_iUnk1, &vHit);
+                                pEntity->HandleMessage(static_cast<TObject *>(this), a_iMessage, &vHit);
                             }
                         } else {
-                            pEntity->HandleMessage(static_cast<TObject *>(this), a_iUnk1, &vHit);
+                            pEntity->HandleMessage(static_cast<TObject *>(this), a_iMessage, &vHit);
                         }
                     } else {
-                        pEntity->HandleMessage(static_cast<TObject *>(this), a_iUnk1, &vHit);
+                        pEntity->HandleMessage(static_cast<TObject *>(this), a_iMessage, &vHit);
                     }
 
                     if ((a_vVector == TVector4::VEC_ZERO) != TTRUE) {
@@ -1001,7 +1001,7 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                         pEntity->SetState(3, -1.0f);
                     }
                     iHits++;
-                    OnHitBy(pEntity, a_iUnk1);
+                    OnHitBy(pEntity, a_iMessage);
                 }
             }
         }
@@ -1009,10 +1009,10 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
     return iHits;
 }
 
-void AEnemy::StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk)
+void AEnemy::StartKnockback(TINT a_iKind, const TVector4 *a_pDirection)
 {
     if (!IsHitAnimationDone())
-        ANTCharEntity::StartKnockback(a_iUnk, a_pUnk);
+        ANTCharEntity::StartKnockback(a_iKind, a_pDirection);
 }
 
 // Stand-in for a function the original linker removed: its -1.0f
@@ -1026,7 +1026,7 @@ inline void AEnemy::UpdateGetUp() {}
 inline TINT AEnemy::CanBeControlled() { return 1; }
 inline TBOOL AEnemy::IsPlayerControlled() { return GetPossessed(); }
 inline TBOOL AEnemy::IsHostile() { return TTRUE; }
-inline void AEnemy::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
+inline void AEnemy::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iAttack) {}
 inline TINT AEnemy::CanBeShrunk() { return 1; }
 inline TINT AEnemy::IsKnockedDown() { return m_iKnockedDown; }
 inline TBOOL AEnemy::HasLureStarted() { return m_oEnemyFlags2.IsSet(4) == TTRUE; }
@@ -1036,12 +1036,12 @@ inline void AEnemy::SetLureEnded(TBOOL a_bOn) { m_oEnemyFlags2.SetBit(5, a_bOn);
 inline TBOOL AEnemy::CanBeKnockedDown() { return TFALSE; }
 inline TBOOL AEnemy::CanBeLaunched() { return TFALSE; }
 inline TVector4 AEnemy::GetHitFlashColour() { return TVector4(1.0f, -1.0f, -1.0f, 1.0f); }
-inline void AEnemy::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
+inline void AEnemy::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack) {}
 inline void *AEnemy::GetLifeStep() { return *(void **)&AGameplayData::ms_pSingleton->m_pHud->m_fEnemyLifeStep; }
-inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
+inline void AEnemy::SetEnemyOpacity(TFLOAT a_fOpacity)
 {
     TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
-    ref->SetOpacity(a_fUnk);
+    ref->SetOpacity(a_fOpacity);
 }
 
 // The sweep's filter, emitted after the inline functions of AEnemy.

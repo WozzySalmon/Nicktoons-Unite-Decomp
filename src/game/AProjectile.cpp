@@ -104,10 +104,10 @@ TINT GetPieceCount(TINT a_iUnk)
 
 TDEFINE_CLASS_NORUNTIME(AProjectile, TObject, 0x10000, 1);
 
-AProjectile::AProjectile(TINT a_iUnk38)
+AProjectile::AProjectile(TINT a_iPool)
 {
     m_iActive = 0;
-    m_iPool = a_iUnk38;
+    m_iPool = a_iPool;
 }
 
 AProjectile::~AProjectile() {}

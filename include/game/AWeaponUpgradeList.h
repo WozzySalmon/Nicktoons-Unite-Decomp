@@ -31,7 +31,7 @@ public:
     virtual void Render();
 
     TBOOL IsFullyUpgraded();
-    void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0);
+    void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iWeapon, TINT a_iDisabled);
     TBOOL AddUpgradeTokens(TINT a_iUnk);
     void UpdateUpgradeBars();
     void SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour);
@@ -60,7 +60,7 @@ public:
 // the title's text and the text of the selection.
 class AWeaponUpgradeList {
 public:
-    AWeaponUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60,
+    AWeaponUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB,
                  TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~AWeaponUpgradeList();
     virtual void Tick(TFLOAT a_fDeltaTime);

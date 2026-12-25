@@ -5,13 +5,13 @@
 
 TDEFINE_CLASS(APropTriggerEndLevel, APropTrigger, 0x10000, 16);
 
-void APropTriggerEndLevel::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerEndLevel::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (AcceptsObject(a_rObject))
         ANickToonsWorldState::ms_pSingleton->FinishLevel(1);
 }
 
-void APropTriggerEndLevel::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTriggerEndLevel::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     ANickToonsWorldState::ms_pSingleton->FinishLevel(1);
 }

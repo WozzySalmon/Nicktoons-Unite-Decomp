@@ -30,9 +30,9 @@ void AActorHarvesterSuck::Tick(TFLOAT a_fDeltaTime)
     AActor::Tick(a_fDeltaTime);
 }
 
-void AActorHarvesterSuck::SetVisible(TINT a_iUnk)
+void AActorHarvesterSuck::SetVisible(TINT a_iVisible)
 {
-    if (a_iUnk != 0) {
+    if (a_iVisible != 0) {
         TVector4 vDir = GetFacing();
         APopperVacuum *pUnk = &m_oVacuum;
         vDir.y = 0.0f;

@@ -115,12 +115,12 @@ void AWeaponFoamGloves::SetOwner(void *a_pEntity)
     m_pEntity = a_pEntity;
 }
 
-void AWeaponFoamGloves::SetVisible(TBOOL a_bUnk)
+void AWeaponFoamGloves::SetVisible(TBOOL a_bVisible)
 {
     if (m_pLeftGlove)
-        m_pLeftGlove->SetVisible(a_bUnk);
+        m_pLeftGlove->SetVisible(a_bVisible);
     if (m_pRightGlove)
-        m_pRightGlove->SetVisible(a_bUnk);
+        m_pRightGlove->SetVisible(a_bVisible);
 }
 
 void AWeaponFoamGloves::SetGloveScale(TFLOAT a_fScale)
@@ -145,7 +145,7 @@ void AWeaponFoamGloves::SetGloveScale(TFLOAT a_fScale)
     }
 }
 
-void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 {
     // The aim limit: cosf of the tuning angle (degrees to radians), worked out once.
     if (s_iFoamGlovesAimInitialised == 0) {
@@ -249,14 +249,14 @@ void AWeaponFoamGloves::UpdateGloves()
     m_pLeftGlove->SetMatrix(oOut);
 }
 
-void AWeaponFoamGloves::StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)
+void AWeaponFoamGloves::StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fScaleSpeed)
 {
     m_iInflating = 1;
     if (a_bUnk2)
         InflateGlove(0);
     if (a_bUnk1)
         InflateGlove(1);
-    m_fScaleSpeed = a_fUnk;
+    m_fScaleSpeed = a_fScaleSpeed;
     m_iEffectsActive = 1;
 }
 

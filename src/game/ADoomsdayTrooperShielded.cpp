@@ -15,12 +15,12 @@ ADoomsdayTrooperShielded::ADoomsdayTrooperShielded(TINT a_iUnk)
 
 ADoomsdayTrooperShielded::~ADoomsdayTrooperShielded() {}
 
-void ADoomsdayTrooperShielded::Reset(TINT a_iUnk) { ADoomsdayTrooper::Reset(a_iUnk); }
+void ADoomsdayTrooperShielded::Reset(TINT a_iOpaque) { ADoomsdayTrooper::Reset(a_iOpaque); }
 void ADoomsdayTrooperShielded::Tick(TFLOAT a_fDeltaTime) { ADoomsdayTrooper::Tick(a_fDeltaTime); }
-void ADoomsdayTrooperShielded::UpdateVisibility(void *a_pUnk, TINT a_iCount) { ADoomsdayTrooper::UpdateVisibility(a_pUnk, a_iCount); }
-void ADoomsdayTrooperShielded::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ADoomsdayTrooperShielded::UpdateVisibility(void *a_pPlanes, TINT a_iCount) { ADoomsdayTrooper::UpdateVisibility(a_pPlanes, a_iCount); }
+void ADoomsdayTrooperShielded::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    ADoomsdayTrooper::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    ADoomsdayTrooper::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
 // After the static initialiser, in the original's emission order.

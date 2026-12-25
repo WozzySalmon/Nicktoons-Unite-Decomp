@@ -3,8 +3,8 @@
 #pragma implementation "AUpgradePanel.h"
 #include "game/AInGameMessageScreen.h"
 
-AUpgradePanel::AUpgradePanel(void *a_pUnk)
+AUpgradePanel::AUpgradePanel(void *a_pState)
 {
-    m_pState = (AWeaponUpgradeState *)a_pUnk;
+    m_pState = (AWeaponUpgradeState *)a_pState;
     m_uiVisibilityMask = 2;
 }

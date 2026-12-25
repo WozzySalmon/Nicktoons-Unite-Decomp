@@ -24,7 +24,7 @@ public:
     virtual ~AProjectileFlare();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight();
@@ -32,7 +32,7 @@ public:
     void SpawnFallingFlares();
     void StopEffects();
     void SpawnExplosion();
-    void IgniteNearby(TFLOAT a_fUnk);
+    void IgniteNearby(TFLOAT a_fRadius);
 
     // Sets up a flare: the firing entity, whether the gun was charged and the
     // flare's level (AWeaponFlareGun and SpawnFallingFlares both read every

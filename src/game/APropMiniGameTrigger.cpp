@@ -21,7 +21,7 @@ APropMiniGameTrigger::APropMiniGameTrigger() : m_iMiniGame(4), m_iStarted(0) {}
 
 APropMiniGameTrigger::~APropMiniGameTrigger() {}
 
-void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (!m_iStarted && AcceptsObject(a_rObject) && m_iMiniGame != 4) {
         OnTriggered(TNULL, TNULL);
@@ -29,7 +29,7 @@ void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void 
     }
 }
 
-void APropMiniGameTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropMiniGameTrigger::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     AGameState *pState = (AGameState *)ANickToonsWorldState::ms_pSingleton;
 

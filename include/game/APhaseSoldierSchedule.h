@@ -16,9 +16,9 @@ public:
     class APhaseSoldier *GetSoldier();
     class APhaseSoldierBehaviour *GetSoldierBehaviour();
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime);  // slot 17
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime);  // slot 17
 
     // Written out of line after the static initialiser.
     virtual TFLOAT GetAttackMoveTime(); // slot 23

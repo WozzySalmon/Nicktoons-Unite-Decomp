@@ -59,10 +59,10 @@ static inline TUINT32 PackColourBytes(TUINT8 a_uiR, TUINT8 a_uiG, TUINT8 a_uiB, 
 
 // --- AWeaponUpgradeList ---
 
-AWeaponUpgradeList::AWeaponUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60,
+AWeaponUpgradeList::AWeaponUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB,
                            TFLOAT a_fWidth, TFLOAT a_fHeight)
-    : m_ppItems(TNULL), m_iCount(0), m_iColourA(a_iUnk5C), m_iColourB(a_iUnk60), m_fWidth(a_fWidth),
-      m_fHeight(a_fHeight), m_iAnchor(a_iUnk6C), m_iPivot(a_iUnk70), m_pFrame(TNULL), m_pHolder(TNULL),
+    : m_ppItems(TNULL), m_iCount(0), m_iColourA(a_iColourA), m_iColourB(a_iColourB), m_fWidth(a_fWidth),
+      m_fHeight(a_fHeight), m_iAnchor(a_iAnchor), m_iPivot(a_iPivot), m_pFrame(TNULL), m_pHolder(TNULL),
       m_pHeader(TNULL), m_pItemHolder(TNULL), m_pCharacterPicture(TNULL), m_pTitleText(TNULL), m_pHintText(TNULL),
       m_pCursorText(TNULL), m_iHasPlayer(0), m_pTokensText(TNULL), m_pController(TNULL), m_iActive(0), m_iFadeState(0),
       m_fFadeTime(0.0f), m_fAlpha(0.0f), m_iSelected(0)
@@ -741,10 +741,10 @@ static inline void UpdateLevelText(AWeaponUpgradeItem *a_pThis)
     pLabel->m_iHeightDirty = 1;
 }
 
-void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
+void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iWeapon, TINT a_iDisabled)
 {
-    m_iDisabled = a_iUnkA0;
-    m_iWeapon = a_iUnk9C;
+    m_iDisabled = a_iDisabled;
+    m_iWeapon = a_iWeapon;
     m_strPictureName = a_szName;
     T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection(a_szName);
 

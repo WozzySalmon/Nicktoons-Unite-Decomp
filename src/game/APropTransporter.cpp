@@ -42,7 +42,7 @@ void APropTransporter::ProcessParams(AEntityParams *a_pProperties)
     }
 }
 
-void APropTransporter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTransporter::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();

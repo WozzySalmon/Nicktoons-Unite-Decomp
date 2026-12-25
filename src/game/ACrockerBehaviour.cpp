@@ -112,7 +112,7 @@ void ACrockerBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pOwner)->FindComponent<ACrockerSchedule>()->StartSchedule(iSchedule);
 }
 
-void ACrockerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void ACrockerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
     if (((ANTCharEntity *)m_pOwner)->m_iHealth == 0) {
         ((ANTWorldEntity *)m_pOwner)->FindComponent<ACrockerSchedule>()->StartSchedule(0x90);

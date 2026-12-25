@@ -45,7 +45,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime);                                // slot 11
     virtual void SetState(TINT a_iState, TFLOAT a_fTime);                      // slot 25
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties);                   // slot 34
     virtual void PostCreate();                                                   // slot 35
     virtual TINT IsDead();                                                   // slot 45
@@ -53,7 +53,7 @@ public:
     virtual TBOOL IsHostile();                                                  // slot 52
     virtual TFLOAT GetFollowerSize();                                                 // slot 110
     virtual TINT CanBeControlled();                                                   // slot 111
-    virtual void PlayStateAnimation(TINT a_iUnk);                                        // slot 133
+    virtual void PlayStateAnimation(TINT a_iState);                                        // slot 133
     virtual void *CreateBehaviour();                                                  // slot 134
     virtual void CreateSchedule();                                                   // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138

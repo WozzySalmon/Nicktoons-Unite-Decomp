@@ -14,7 +14,7 @@ public:
     APropSwitchSlam();
     virtual ~APropSwitchSlam();
 
-    virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void PostCreate();                                                                  // slot 35
     virtual TBOOL CanInteract() { return TFALSE; }                                               // slot 48
 

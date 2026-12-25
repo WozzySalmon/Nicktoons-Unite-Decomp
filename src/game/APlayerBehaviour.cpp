@@ -144,16 +144,16 @@ APlayerBehaviour::~APlayerBehaviour()
 {
 }
 
-void APlayerBehaviour::OnScheduleStarted(TINT a_iUnk)
+void APlayerBehaviour::OnScheduleStarted(TINT a_iSchedule)
 {
-    if (a_iUnk == 0x70)
+    if (a_iSchedule == 0x70)
         ((ANTCharEntity *)m_pOwner)->m_fSpeedBoost = 0.5f;
 }
 
-void APlayerBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void APlayerBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
     ((ANTCharEntity *)m_pOwner)->m_fSpeedBoost = 0.0f;
-    AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AAIBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 TINT APlayerBehaviour::CheckOffScreen()
@@ -307,18 +307,18 @@ TBOOL APlayerBehaviour::ShouldSeekHealth()
     return ARandom::GetSingleton()->m_oRandom.GetInt(100) < iThreshold;
 }
 
-void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
     if (m_iUnkF0 != 0)
         return;
-    if (IsEnemyAttack(a_iId) == 0)
+    if (IsEnemyAttack(a_iMessage) == 0)
         return;
     if (((ANTWorldEntity *)m_pOwner)->IsDead())
         return;
-    if (IsEnemyAttack(a_iId) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
+    if (IsEnemyAttack(a_iMessage) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
         MarkAttacked(5.0f);
     TBOOL bAvoid = ShouldSeekHealth();
-    if (a_iId == 0x4A || a_iId == 0x42 || a_iId == 0x52)
+    if (a_iMessage == 0x4A || a_iMessage == 0x42 || a_iMessage == 0x52)
         bAvoid = TFALSE;
     if (bAvoid && ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->CanScheduleInterrupt(0x73)) {
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x73);
@@ -333,31 +333,31 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     if (pChar->m_fHitCooldown > 0.0f)
         return;
     pChar->StartHitFlash();
-    TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
+    TVector4 vDir = a_rcPosition - pChar->m_vTranslation;
     vDir.NormaliseXZ();
     AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, pChar->GetCentre(), vDir, TTRUE);
     AGlowManager::ms_pSingleton->StartStunRing(pChar);
     if (!((ANTCharEntity *)m_pOwner)->IsInvulnerable()) {
-        switch (GetHitEffectKind(a_iId)) {
+        switch (GetHitEffectKind(a_iMessage)) {
         case 0:
             break;
         case 1:
-            pChar->AddLife(-GetAttackDamage(a_iId));
+            pChar->AddLife(-GetAttackDamage(a_iMessage));
             break;
         case 2:
             if (rObject.IsA(&APlayerEntity::ms_oClass))
-                ((APlayerEntity *)pChar)->AddEnergy(-GetAttackDamage(a_iId));
+                ((APlayerEntity *)pChar)->AddEnergy(-GetAttackDamage(a_iMessage));
             break;
         }
     }
     if (pChar->IsKnockedBack())
         return;
-    if (&a_rcUnk != TNULL) {
-        pChar->StartKnockback(GetAttackKnockback(a_iId), &(pChar->m_vTranslation - a_rcUnk));
+    if (&a_rcPosition != TNULL) {
+        pChar->StartKnockback(GetAttackKnockback(a_iMessage), &(pChar->m_vTranslation - a_rcPosition));
     } else {
         ANTWorldEntity *pSender = (ANTWorldEntity *)((TUINT8 *)a_pSender - 0x18);
         if (pSender != TNULL)
-            pChar->StartKnockback(GetAttackKnockback(a_iId), &(pChar->m_vTranslation - pSender->GetTranslation()));
+            pChar->StartKnockback(GetAttackKnockback(a_iMessage), &(pChar->m_vTranslation - pSender->GetTranslation()));
     }
 }
 
@@ -652,12 +652,12 @@ void APlayerBehaviour::ResetComponent()
     AAIBehaviour::ResetComponent();
 }
 
-void APlayerBehaviour::SetEnabled(TINT a_iUnk)
+void APlayerBehaviour::SetEnabled(TINT a_iEnabled)
 {
-    m_iEnabled = a_iUnk;
-    if (a_iUnk == 0 && m_pFollowedPlayer != TNULL) {
+    m_iEnabled = a_iEnabled;
+    if (a_iEnabled == 0 && m_pFollowedPlayer != TNULL) {
         ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
-        m_pFollowedPlayer = (void *)a_iUnk;
+        m_pFollowedPlayer = (void *)a_iEnabled;
     }
 }
 

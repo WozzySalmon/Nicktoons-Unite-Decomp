@@ -12,6 +12,7 @@
 #include "toshi/T2Array.h"
 #include "toshi/TQuaternion.h"
 
+class TPString8;
 class ANamedAnimation;
 class AEntityParams;
 class ACollisionObject;
@@ -71,29 +72,29 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TINT IsVisible(); // slot 17
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void PreRenderUpdate(); // slot 22
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void PostCreate(); // slot 35
     virtual TFLOAT GetEyeHeight(); // slot 36
     virtual TINT CanBeShrunk(); // slot 40
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual TINT IsDead(); // slot 45
     virtual TBOOL IsAttackableProp(); // slot 47
     virtual TBOOL CanInteract(); // slot 48
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
     virtual TINT CanBeFrozen(); // slot 56
     virtual void GetIceCubeSize(TVector4 &a_rOut); // slot 57
-    virtual void OnFrozen(TINT a_iUnk); // slot 58
+    virtual void OnFrozen(TINT a_iFrozen); // slot 58
     virtual void OnIceCubeBroken(); // slot 59
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual TFLOAT GetMarkerHeight(); // slot 69
 
-    virtual void SetHeldLook(TINT a_iUnk); // slot 84
+    virtual void SetHeldLook(TINT a_iHeld); // slot 84
     virtual TBOOL CanBeThrown(); // slot 85, inline
     virtual TBOOL IsHeld(); // slot 86, inline
     virtual void OnReleased(); // slot 87

@@ -111,7 +111,7 @@ void APropSprinkler::OnFireBreakpoint(AAnimatableObject *a_pObject, AAnimationBr
     }
 }
 
-void APropSprinkler::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSprinkler::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iSpraying)
         Stop();
@@ -133,9 +133,9 @@ TSTRIPPED TFLOAT APropSprinkler::UnkStripped()
     return -1.0f;
 }
 
-void APropSprinkler::OnFrozen(TINT a_iUnk)
+void APropSprinkler::OnFrozen(TINT a_iFrozen)
 {
-    if (a_iUnk) {
+    if (a_iFrozen) {
         Stop();
         m_iSpraying = 0;
     } else {

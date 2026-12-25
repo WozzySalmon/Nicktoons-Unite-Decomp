@@ -97,7 +97,7 @@ public:
     virtual TUnk7F2B0E04 *CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
     virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
     virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iLoad);
     virtual void CreateDebugText();
     virtual void DestroyDebugText();
 

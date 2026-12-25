@@ -52,15 +52,15 @@ AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
 
 AProjectileCrockerPowerDrain::~AProjectileCrockerPowerDrain() {}
 
-void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
     m_vSteerDirection = m_vVelocity;
 
-    TVector4 oDirection(a_rUnk20);
+    TVector4 oDirection(a_rcVelocity);
     oDirection.Normalise();
     m_pTrail = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerbazookatrail, m_vPosition, oDirection, TFALSE);
     m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -84,7 +84,7 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
 
     m_oModel = AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_missile", 0));
     m_oModel->SetVisible(0);
-    m_oModel->SetPosition(a_rUnk10);
+    m_oModel->SetPosition(a_rcPosition);
     m_oModel->SetMatrix(oMatrix);
     m_iStarBone = m_oModel->GetBone(TString8("ch_locator_star", 0));
     m_fTime = 0.0f;

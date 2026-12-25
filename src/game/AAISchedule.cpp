@@ -67,9 +67,9 @@ AAISchedule::~AAISchedule()
     delete m_pManager;
 }
 
-void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AAISchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 6: {
         TBOOL bTimedOut = (m_pManager->GetTaskTimeLimit() > 0.0f) && (m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit());
         TBOOL bNear = m_pNavigator->IsNearEndGoal(0.5f);
@@ -162,18 +162,18 @@ void AAISchedule::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void AAISchedule::OnTaskFailed(TINT a_iUnk)
+void AAISchedule::OnTaskFailed(TINT a_iTask)
 {
     m_iRunning = TFALSE;
     m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
-    if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iUnk, TTRUE))
+    if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TTRUE))
         ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
 }
 
-void AAISchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AAISchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    if (m_pManager->IsLastTask() || a_bUnk == TTRUE) {
-        if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iUnk, TFALSE))
+    if (m_pManager->IsLastTask() || a_bStartNext == TTRUE) {
+        if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TFALSE))
             ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
         m_iRunning = TFALSE;
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TNULL);
@@ -183,15 +183,15 @@ void AAISchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     if (!StartTask(m_pManager->GetCurrentTask())) {
         OnTaskFailed(m_pManager->GetCurrentTask());
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
-        if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iUnk, TTRUE))
+        if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TTRUE))
             ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
     }
 }
 
-TBOOL AAISchedule::StartTask(TINT a_iUnk)
+TBOOL AAISchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0: {
         AAINavigator *pNavigator = m_pNavigator;
         TVector4 vGoal = m_pBehaviour->GetWanderPosition(3.0f);
@@ -211,7 +211,7 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
         TFLOAT fX = vGoal.x - rOwner.x;
         TFLOAT fZ = rGoal.z - rOwner.z;
         if (fX * fX + fZ * fZ <= fMinDistance) {
-            OnTaskFinished(a_iUnk, TTRUE);
+            OnTaskFinished(a_iTask, TTRUE);
             return TTRUE;
         }
         TBOOL bMoving;
@@ -223,7 +223,7 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
             bMoving = TTRUE;
         }
         if (bMoving) {
-            if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+            if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
                 ((ANTWorldEntity *)m_pOwner)->SetState(GetMoveState(), -1.0f);
         }
         return bMoving;
@@ -231,10 +231,10 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
     case 4:
     case 5:
         if ((TUINT)(m_pNavigator->GetStateUnk18() - 1) > 1U) {
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
             return TTRUE;
         }
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(GetMoveState(), -1.0f);
         return TTRUE;
     case 15:
@@ -252,7 +252,7 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0x81, -1.0f);
         return TTRUE;
     case 11:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(0xB, -1.0f);
         return TTRUE;
     case 12:
@@ -260,7 +260,7 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0xC, -1.0f);
         return TTRUE;
     case 13:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
             ((ANTWorldEntity *)m_pOwner)->SetState(0xD, -1.0f);
         return TTRUE;
     case 14:
@@ -271,14 +271,14 @@ TBOOL AAISchedule::StartTask(TINT a_iUnk)
     return TFALSE;
 }
 
-TBOOL AAISchedule::StartSchedule(TINT a_iUnk)
+TBOOL AAISchedule::StartSchedule(TINT a_iSchedule)
 {
-    if (m_iRunning && !CanScheduleInterrupt(a_iUnk))
+    if (m_iRunning && !CanScheduleInterrupt(a_iSchedule))
         return TFALSE;
-    const AAITask **pTasks = (const AAITask **)GetScheduleData(a_iUnk);
-    m_pManager->SetScheduleList(pTasks, a_iUnk);
+    const AAITask **pTasks = (const AAITask **)GetScheduleData(a_iSchedule);
+    m_pManager->SetScheduleList(pTasks, a_iSchedule);
     m_iRunning = TTRUE;
-    m_pBehaviour->OnScheduleStarted(a_iUnk);
+    m_pBehaviour->OnScheduleStarted(a_iSchedule);
     if (!StartTask(m_pManager->GetCurrentTask())) {
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
         m_iRunning = TFALSE;
@@ -383,9 +383,9 @@ TINT AAISchedule::GetMoveState()
     return 1;
 }
 
-void *AAISchedule::GetScheduleData(TINT a_iUnk)
+void *AAISchedule::GetScheduleData(TINT a_iSchedule)
 {
-    return g_oDefaultSchedules.Get(a_iUnk);
+    return g_oDefaultSchedules.Get(a_iSchedule);
 }
 
 template <> InterruptTree::T2RedBlackTree(T2Allocator *a_pAllocator) : T2GenericRedBlackTree(a_pAllocator)

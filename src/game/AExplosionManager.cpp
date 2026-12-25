@@ -17,14 +17,14 @@ AExplosionManager::AExplosionManager()
     StopAll();
 }
 
-AExplosionEffect *AExplosionManager::StartExplosion(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
-                               const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
-                               const TString8 &a_rUnk5, TINT a_iUnk6,
-                               const TVector4 &a_rUnk7, TINT a_iUnk8,
-                               TFLOAT a_fUnk9)
+AExplosionEffect *AExplosionManager::StartExplosion(const TVector4 &a_rPoint, const TPString8 &a_rName1,
+                               const TPString8 &a_rName2, const TString8 &a_rModel1,
+                               const TString8 &a_rModel2, TINT a_iDebrisType,
+                               const TVector4 &a_rColour, TINT a_iUnk8,
+                               TFLOAT a_fScale)
 {
     AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
-    if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(a_rUnk1))
+    if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(a_rPoint))
         return TNULL;
 
     AExplosionEffect *pFree = TNULL;
@@ -37,9 +37,9 @@ AExplosionEffect *AExplosionManager::StartExplosion(const TVector4 &a_rUnk1, con
     if (pFree == TNULL)
         return TNULL;
 
-    pFree->Start(a_rUnk1, a_rUnk2, a_rUnk3, a_rUnk4, a_rUnk5, a_iUnk6, a_rUnk7, a_fUnk9);
+    pFree->Start(a_rPoint, a_rName1, a_rName2, a_rModel1, a_rModel2, a_iDebrisType, a_rColour, a_fScale);
     if (a_iUnk8 == 1)
-        ASoundManager::ms_pSingleton->PlayCue3D(0x11D, a_rUnk1.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x11D, a_rPoint.AsVector3(), -1.0f);
     return pFree;
 }
 

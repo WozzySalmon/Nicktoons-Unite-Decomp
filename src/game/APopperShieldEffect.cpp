@@ -26,9 +26,9 @@ APopperShieldEffect::~APopperShieldEffect()
     StopStars();
 }
 
-void APopperShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void APopperShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker)
 {
-    AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
+    AShieldEffect::Start(a_rcPosition, a_pUnk, a_pAttacker);
     m_fTimeLeft = 3.0f;
     m_vBurstDirection = *a_pUnk - a_rcPosition;
     m_vBurstDirection.Normalise();

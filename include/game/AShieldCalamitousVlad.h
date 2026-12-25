@@ -21,7 +21,7 @@ public:
     virtual void Lower(); // slot 82
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcVec); // slot 14
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
 
     // Stand-ins for functions the original's linker removed: their constants
     // stayed in .rodata between the constructor's 1.0f and the vtable.

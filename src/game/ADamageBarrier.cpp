@@ -69,10 +69,10 @@ void ADamageBarrier::PostCreate()
     m_pCollision->m_iFlags = 0;
 }
 
-void ADamageBarrier::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void ADamageBarrier::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (m_iEnabled == 1)
-        ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, TNULL);
+        ANTWorldEntity::OnTouched(a_rObject, a_pPosition, a_pNormal, TNULL);
 }
 
 void ADamageBarrier::Tick(TFLOAT a_fDeltaTime)
@@ -80,7 +80,7 @@ void ADamageBarrier::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void ADamageBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ADamageBarrier::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iEnabled == 1) {
         SetInHash(TTRUE);
@@ -91,11 +91,11 @@ void ADamageBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void ADamageBarrier::SetEnabled(TINT a_iUnk)
+void ADamageBarrier::SetEnabled(TINT a_iEnabled)
 {
-    if (a_iUnk == 1) {
+    if (a_iEnabled == 1) {
         SetInHash(TTRUE);
-        m_iEnabled = a_iUnk;
+        m_iEnabled = a_iEnabled;
         TouchEntitiesInside();
         return;
     }

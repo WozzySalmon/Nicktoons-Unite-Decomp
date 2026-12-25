@@ -15,11 +15,11 @@ public:
     ACharacterVoice(ANTCharEntity *a_pEntity);
     virtual ~ACharacterVoice();
 
-    virtual void Update(TFLOAT a_fUnk);
+    virtual void Update(TFLOAT a_fDeltaTime);
 
     // The second argument goes to TRandom::GetInt (r5).
-    void SayMaybe(TINT a_iUnk, TINT a_iRange);
-    void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void SayMaybe(TINT a_iCue, TINT a_iRange);
+    void SetIdleSound(TINT a_iChance, TFLOAT a_fMinDelay, TFLOAT a_fMaxDelay);
 
     // Plays sound a_iUnk at the entity's position, unless one of its
     // sounds is still playing (ACharacterVoice::Say).

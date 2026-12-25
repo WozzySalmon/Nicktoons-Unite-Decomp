@@ -10,8 +10,8 @@
 
 TDEFINE_CLASS_NORUNTIME(AShieldDoomsday, AShield, 0x10000, 1);
 
-AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
-    : AShield(g_strFxVladshield, TString8("fx_vladshieldglow", TNULL), a_pUnk, 1.25f)
+AShieldDoomsday::AShieldDoomsday(void *a_pOwner)
+    : AShield(g_strFxVladshield, TString8("fx_vladshieldglow", TNULL), a_pOwner, 1.25f)
 {
     AShieldEffect **pp = m_apEffects;
     for (TINT i = 3; i != 0; i--) {
@@ -59,11 +59,11 @@ void AShieldDoomsday::Lower()
         AShield::Lower();
 }
 
-void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2)
+void AShieldDoomsday::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (!m_iShieldUp)
         return;
-    switch (a_iUnk) {
+    switch (a_iMessage) {
     case 8:
     case 9:
     case 10:
@@ -76,14 +76,14 @@ void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2
     default:
         break;
     }
-    if (HasEffectFor(a_pUnk))
+    if (HasEffectFor(a_pSender))
         return;
     AShieldEffect *pEffect = FindFreeEffect();
     if (!pEffect)
         return;
     TVector4 vec = m_vTranslation;
     vec.y += APropShieldGenerator::ms_fShieldHeight * 1.25f;
-    pEffect->Start(vec, a_pUnk2, a_pUnk);
+    pEffect->Start(vec, a_pPosition, a_pSender);
 }
 
 TFLOAT AShieldDoomsday::UnkStrippedMinusOne()

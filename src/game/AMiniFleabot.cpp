@@ -234,13 +234,13 @@ void AMiniFleabot::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void AMiniFleabot::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AMiniFleabot::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if ((TUINT32)(a_iUnk - 6) > 1 && (m_iJumping == 0 || a_iUnk == 0x11))
-        AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    if ((TUINT32)(a_iMessage - 6) > 1 && (m_iJumping == 0 || a_iMessage == 0x11))
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
-void AMiniFleabot::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
+void AMiniFleabot::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
     // A plain four-float aggregate: its brace initialiser has a non-constant
     // member, so the guarded initialiser clears it with memset first.
@@ -291,12 +291,12 @@ void AMiniFleabot::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent 
     AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
-void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
+void AMiniFleabot::PlayStateAnimation(TINT a_iState)
 {
     if (m_pBomb != TNULL)
         StopJumpEffect();
 
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x65: {
         if (m_pAnimatable->IsPlayingAnimation(g_strFleabotMissile) == 0)
             m_pAnimatable->PlayAnimation(g_strFleabotMissile);
@@ -350,7 +350,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
     case 0x61:
         break;
     }
-    AEnemy::PlayStateAnimation(a_iUnk);
+    AEnemy::PlayStateAnimation(a_iState);
 }
 
 void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
@@ -525,9 +525,9 @@ void AMiniFleabot::OnDeath()
     AEnemy::OnDeath();
 }
 
-void AMiniFleabot::Reset(TINT a_iUnk)
+void AMiniFleabot::Reset(TINT a_iOpaque)
 {
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x13);
 }
 

@@ -144,10 +144,10 @@ void AJackFenton::CreateSchedule()
     pEntity->m_oComponents.AddComponent(pSchedule);
 }
 
-void AJackFenton::Reset(TINT a_iUnk)
+void AJackFenton::Reset(TINT a_iOpaque)
 {
     ANTWorldEntity *pEntity = this;
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     AEnemySchedule *pSchedule = pEntity->FindComponent<AEnemySchedule>();
     pSchedule->StartSchedule(1);
 }
@@ -262,14 +262,14 @@ void AJackFenton::PossessedAttack()
     }
 }
 
-void AJackFenton::PossessedChargeAttack(TINT a_iUnk)
+void AJackFenton::PossessedChargeAttack(TINT a_iPressed)
 {
     static_cast<AEnemy *>(this)->PossessedAttack();
 }
 
-void AJackFenton::PlayStateAnimation(TINT a_iUnk)
+void AJackFenton::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x5B:
         if (m_pAnimatable->IsPlayingAnimation(g_strFentonpunch1) == 0)
             m_pAnimatable->PlayAnimation(g_strFentonpunch1);
@@ -297,7 +297,7 @@ void AJackFenton::PlayStateAnimation(TINT a_iUnk)
     }
     default:
         m_oComponents.m_pMotor->SetSlidingDisabled(0);
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -319,20 +319,20 @@ void AJackFenton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-void AJackFenton::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AJackFenton::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    void *pArg = a_pUnk;
-    TVector4 *pOut = a_pOut;
-    if (a_iState == 0x10)
+    void *pArg = a_pSender;
+    TVector4 *pOut = a_pPosition;
+    if (a_iMessage == 0x10)
         return;
-    if (a_iState == 0x8B) {
+    if (a_iMessage == 0x8B) {
         ANTCharEntity *pChar = this;
         pChar->m_fSpeed = 3.0f;
         pChar->m_fMoveSpeed = 3.0f;
         AEnemy::HandleMessage(pArg, 0x8B, pOut);
         return;
     }
-    if (a_iState == 0x8C) {
+    if (a_iMessage == 0x8C) {
         ANTCharEntity *pChar = this;
         pChar->m_fSpeed = 1.0f;
         pChar->m_fMoveSpeed = 1.0f;
@@ -341,14 +341,14 @@ void AJackFenton::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         return;
     }
     if (static_cast<ANTCharEntity *>(this)->m_iPossessed != 0)
-        AEnemy::HandleMessage(pArg, a_iState, pOut);
+        AEnemy::HandleMessage(pArg, a_iMessage, pOut);
 }
 
-void AJackFenton::SetVisible(TINT a_iUnk)
+void AJackFenton::SetVisible(TINT a_iVisible)
 {
-    AEnemy::SetVisible(a_iUnk);
+    AEnemy::SetVisible(a_iVisible);
     for (TINT i = 0; i < 2; i++)
-        m_aGloves[i]->SetVisible(a_iUnk);
+        m_aGloves[i]->SetVisible(a_iVisible);
 }
 
 void AJackFenton::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
@@ -382,13 +382,13 @@ void AJackFenton::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *
     }
 }
 
-void AJackFenton::SetFrozen(TINT a_iUnk)
+void AJackFenton::SetFrozen(TINT a_iFrozen)
 {
-    AEnemy::SetFrozen(a_iUnk);
+    AEnemy::SetFrozen(a_iFrozen);
     ADizzyStars *pEffect = m_pDizzyStars;
     if (pEffect->m_iShown != 0)
         pEffect->Stop();
-    static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
+    static_cast<ANTWorldEntity *>(this)->SetVisible(a_iFrozen ^ 1);
 }
 
 // The rest are the original's inline virtual functions: GCC writes them

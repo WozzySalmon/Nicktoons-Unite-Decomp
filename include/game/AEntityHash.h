@@ -69,16 +69,16 @@ public:
     TBOOL AddIfInRange(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
                       TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax);
     // The radius is the second parameter (its callers set f1 up right after r4).
-    void SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
+    void SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iQueryUse3D, TINT a_iMax,
                      AEntityHashCallback *a_pCallback);
     // The entities near a_pEntity (its translation and its radius at 0x80).
     AEntityHashResult *FindNearEntity(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
-                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax);
+                                    AEntityHashCallback *a_pCallback, TINT a_iQueryUse3D, TINT a_iMax);
     // The radius is the second parameter, as SearchAll's: callers set f1 up
     // right after r4 (argument setups that tie follow the parameter order;
     // APlayerEntity's APlayerEntity::FindTarget, with eleven calls, shows it).
     AEntityHashResult *FindInRadius(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
-                                   AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2);
+                                   AEntityHashCallback *a_pCallback, TINT a_iQueryUse3D, TINT a_iMax, TINT a_iUnk2);
     TUINT32 NextTimeStamp();
     void Init(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
                      TFLOAT a_fMaxY, TINT a_iXDiv, TINT a_iYDiv);

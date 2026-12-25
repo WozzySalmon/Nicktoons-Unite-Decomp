@@ -72,11 +72,11 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     }
 }
 
-void AWeaponCleftBoyWonder::AttachTo(void *a_pUnk)
+void AWeaponCleftBoyWonder::AttachTo(void *a_pEntity)
 {
-    m_pShot->SetEffectOwner((TINT)a_pUnk);
-    m_pChin->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
-    m_pEntity = a_pUnk;
+    m_pShot->SetEffectOwner((TINT)a_pEntity);
+    m_pChin->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, a_pEntity);
+    m_pEntity = a_pEntity;
 }
 
 AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
@@ -103,7 +103,7 @@ void AWeaponCleftBoyWonder::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 {
     TINT iMode;
     TFLOAT fDist;
@@ -133,10 +133,10 @@ void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     HitEntitiesInFront(a_rVec, fDist, iMode, fDot);
 }
 
-void AWeaponCleftBoyWonder::SetFiring(TINT a_iUnk)
+void AWeaponCleftBoyWonder::SetFiring(TINT a_iFiring)
 {
-    m_bOut = a_iUnk;
-    if (a_iUnk == 0) {
+    m_bOut = a_iFiring;
+    if (a_iFiring == 0) {
         for (TINT i = 0; i < 4; i++) {
             if (m_aTrails[i])
                 m_aTrails[i]->SetVisible(0);

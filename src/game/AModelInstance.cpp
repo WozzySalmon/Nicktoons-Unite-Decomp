@@ -251,20 +251,20 @@ void AModelInstance::GetUpAxis(TVector4 &a_rOut)
 }
 
 // Shows or hides the model and tells the listeners (events 2 and 3).
-void AModelInstance::SetVisible(TINT a_iUnk)
+void AModelInstance::SetVisible(TINT a_iVisible)
 {
-    if (a_iUnk == 1 && (m_iFlags & 1) == 0) {
+    if (a_iVisible == 1 && (m_iFlags & 1) == 0) {
         TModelSceneObject *pObject = m_pSceneObject;
         pObject->m_eFlags |= 1;
         TINT iEvent = 2;
         m_oEmitter8.Throw(&iEvent);
-    } else if (a_iUnk == 0 && (m_iFlags & 1)) {
+    } else if (a_iVisible == 0 && (m_iFlags & 1)) {
         TModelSceneObject *pObject = m_pSceneObject;
         pObject->m_eFlags &= ~1;
         TINT iEvent = 3;
         m_oEmitter8.Throw(&iEvent);
     }
-    if (a_iUnk == 1)
+    if (a_iVisible == 1)
         m_iFlags |= 1;
     else
         m_iFlags &= ~1U;
@@ -518,7 +518,7 @@ void AModelInstance::SetFXMaterialFlag(TINT a_iUnk)
 }
 
 // Calls SetUVWrap / SetUVOffset on the FX materials of the meshes.
-void AModelInstance::SetUVWrap(TINT a_iUnk1, TINT a_iUnk2)
+void AModelInstance::SetUVWrap(TINT a_iUnk1, TINT a_iUVWrap)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -526,7 +526,7 @@ void AModelInstance::SetUVWrap(TINT a_iUnk1, TINT a_iUnk2)
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMesh *pMesh = pLOD->ppMeshes[iMesh];
             if (pMesh->IsA(&AFXMesh::ms_oClass)) {
-                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUVWrap];
                 if (pMaterial)
                     pMaterial->SetUVWrap(a_iUnk1, 1);
             }

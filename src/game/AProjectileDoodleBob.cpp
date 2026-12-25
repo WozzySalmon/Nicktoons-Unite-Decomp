@@ -216,10 +216,10 @@ void AProjectileDoodleBob::HideModel()
     oModel->SetVisible(0);
 }
 
-void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDoodleBob::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vStartPosition = a_rUnk10;
-    m_vDirection = a_rUnk20;
+    m_vStartPosition = a_rcPosition;
+    m_vDirection = a_rcVelocity;
     m_oFlightFlags.Set(1, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
@@ -227,8 +227,8 @@ void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     }
     m_pPlane->PlayAnimation(g_strPooledIdle);
     m_iUnk84 = 1;
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
     m_oFlightFlags.Set(3, FindSwitchBelow(m_vSwitchPosition, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius));

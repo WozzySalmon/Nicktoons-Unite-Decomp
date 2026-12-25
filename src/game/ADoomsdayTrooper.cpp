@@ -216,7 +216,7 @@ void ADoomsdayTrooper::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void ADoomsdayTrooper::Reset(TINT a_iUnk)
+void ADoomsdayTrooper::Reset(TINT a_iOpaque)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_iFrozenInIce = 0;
@@ -225,7 +225,7 @@ void ADoomsdayTrooper::Reset(TINT a_iUnk)
         TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iSpineBone = oModel->GetBone(TString8("c_spine"));
     }
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     m_oStunTimer.Reset();
     FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(1);
 }
@@ -321,7 +321,7 @@ void ADoomsdayTrooper::SetState(TINT a_iState, TFLOAT a_fTime)
     AEnemy::SetState(a_iState, a_fTime);
 }
 
-void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ADoomsdayTrooper::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     // While the shield is up the shield takes the hit. Otherwise the hit is
     // ignored in state 0x23 (unless its kind is 0x11 or 0x8C). When
@@ -330,15 +330,15 @@ void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
     // facing and the direction to the attacker passes both tests against
     // g_fHalfPi.
     if (m_oShield.IsUp()) {
-        m_oShield.HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        m_oShield.HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     }
-    if (GetState() == 0x23 && m_iImpacting == 1 && a_iUnk != 0x11 && a_iUnk != 0x8C)
+    if (GetState() == 0x23 && m_iImpacting == 1 && a_iMessage != 0x11 && a_iMessage != 0x8C)
         return;
     if (HasShield() != 0) {
-        if (a_pOut == TNULL)
+        if (a_pPosition == TNULL)
             return;
-        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->FindPlayerEntity(a_iUnk);
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->FindPlayerEntity(a_iMessage);
         if (pTarget == TNULL)
             return;
         TVector4 vDir = pTarget->GetTranslation() - GetTranslation();
@@ -348,13 +348,13 @@ void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDir);
         if (fAngle > -g_fHalfPi || fAngle < g_fHalfPi)
             return;
-        AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
     } else {
-        AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
     }
 }
 
-void ADoomsdayTrooper::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void ADoomsdayTrooper::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
     // Once the 0x440 counter is past 1, an entity whose behaviour range
     // (slot 25) contains its distance from this trooper (behaviour slot 54),
@@ -466,12 +466,12 @@ void ADoomsdayTrooper::Die()
     FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(0x10);
 }
 
-void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
+void ADoomsdayTrooper::PlayStateAnimation(TINT a_iState)
 {
     // Slot 137: entering a state plays its animation (PlayLoopingAnimation returns
     // false when it starts it).
     m_oDashEffect.Stop();
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x2B:
         PlayLoopingAnimation(s_strDashCharge.m_oString);
         break;
@@ -566,7 +566,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
         PlayLoopingAnimation(s_strStunnedFlinch.m_oString);
         break;
     default:
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -646,11 +646,11 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEv
     AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
-void ADoomsdayTrooper::SetDashing(TINT a_iUnk)
+void ADoomsdayTrooper::SetDashing(TINT a_iDashing)
 {
-    m_iDashing = a_iUnk;
+    m_iDashing = a_iDashing;
     m_fRecoil = 0.0f;
-    if (a_iUnk != 0) {
+    if (a_iDashing != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_iMoveProbeFlags = 0xF;
         pChar->m_oEntityFlags.Set(0, TFALSE);
@@ -683,9 +683,9 @@ void ADoomsdayTrooper::PossessedAttack()
     SetState(0x23, -1.0f);
 }
 
-void ADoomsdayTrooper::PossessedChargeAttack(TINT a_iUnk)
+void ADoomsdayTrooper::PossessedChargeAttack(TINT a_iPressed)
 {
-    if (a_iUnk == 0) {
+    if (a_iPressed == 0) {
         SetWeapon(0xA);
         SetState(0x27, -1.0f);
     } else if (GetState() == 0x28) {
@@ -774,9 +774,9 @@ void ADoomsdayTrooper::StopMissileEffect()
     }
 }
 
-void ADoomsdayTrooper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void ADoomsdayTrooper::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    AEnemy::UpdateVisibility(a_pUnk, a_iCount);
+    AEnemy::UpdateVisibility(a_pPlanes, a_iCount);
     if (m_oShield.IsUp())
         m_oShield.PreRenderUpdate();
 }
@@ -869,14 +869,14 @@ TINT ADoomsdayTrooper::GetStartHealth()
     }
 }
 
-void ADoomsdayTrooper::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void ADoomsdayTrooper::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
     // A player's kind-0x40 contact (when the player's 0x7F0A6F0C test or
     // slot 84 is set) sends the schedule to state 4.
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (pChar->m_iPossessed == 0 && a_pEntity != TNULL) {
         TClass *pClass = &APlayerEntity::ms_oClass;
-        if (a_pEntity->GetClass()->IsA(pClass) && a_iUnk == 0x40) {
+        if (a_pEntity->GetClass()->IsA(pClass) && a_iAttack == 0x40) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
             if (pPlayer->IsShieldUp() != 0 || pPlayer->IsGuarded() != 0)
                 FindComponent<AAISchedule>()->StartSchedule(4);
@@ -884,12 +884,12 @@ void ADoomsdayTrooper::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     }
 }
 
-void ADoomsdayTrooper::OnFrozen(TINT a_iUnk)
+void ADoomsdayTrooper::OnFrozen(TINT a_iFrozen)
 {
-    m_iFrozenInIce = a_iUnk;
-    if (a_iUnk != 0)
+    m_iFrozenInIce = a_iFrozen;
+    if (a_iFrozen != 0)
         StopMissileEffect();
-    AEnemy::OnFrozen(a_iUnk);
+    AEnemy::OnFrozen(a_iFrozen);
 }
 
 TINT ADoomsdayTrooper::CanBeFrozen()

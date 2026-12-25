@@ -43,9 +43,9 @@ void AShieldFlame::Set(TINT a_iIndex, TFLOAT a_fValue)
     m_iIndex = a_iIndex;
 }
 
-void AShieldFlame::SetVisible(TINT a_iUnk)
+void AShieldFlame::SetVisible(TINT a_iVisible)
 {
-    m_pModel->SetVisible(a_iUnk);
+    m_pModel->SetVisible(a_iVisible);
 }
 
 void AShieldFlame::SetMatrix(const TMatrix44 &a_rMatrix)

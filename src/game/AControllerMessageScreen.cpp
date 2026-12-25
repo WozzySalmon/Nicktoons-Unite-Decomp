@@ -133,9 +133,9 @@ void AControllerMessageScreen::ClosePauseCallback(AControllerMessageScreen **a_p
     g_oTheApp.SetUnk78(0);
 }
 
-TBOOL AControllerMessageScreen::OnDeviceInserted(void *a_pUnk)
+TBOOL AControllerMessageScreen::OnDeviceInserted(void *a_pInputEvent)
 {
-    TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
+    TInputDevice *pDevice = static_cast<TInputDevice *>(a_pInputEvent);
     ADeviceCommand oCommand = MakeNoDeviceCommand(pDevice);
     TBOOL bClose;
     if (AJoinManager::ms_pSingleton->m_iJoinMode == 0)
@@ -155,9 +155,9 @@ TBOOL AControllerMessageScreen::OnDeviceInserted(void *a_pUnk)
     return TTRUE;
 }
 
-TBOOL AControllerMessageScreen::OnDeviceRemoved(void *a_pUnk)
+TBOOL AControllerMessageScreen::OnDeviceRemoved(void *a_pDevice)
 {
-    TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
+    TInputDevice *pDevice = static_cast<TInputDevice *>(a_pDevice);
     AJoinManager *pManager = AJoinManager::ms_pSingleton;
     ADeviceCommand oCommand = MakeCommand(pDevice);
     if (pManager->m_iJoinMode == 0 || AJoinManager::ms_pSingleton->m_iJoinMode == 1) {

@@ -73,11 +73,11 @@ APlayerManager::~APlayerManager()
     }
 }
 
-void APlayerManager::SetPlayers(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
+void APlayerManager::SetPlayers(APlayerEntity *a_pPlayers, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
                                APlayerEntity *a_pUnk3)
 {
-    if (a_pUnk0 != TNULL)
-        m_apPlayers[0] = a_pUnk0;
+    if (a_pPlayers != TNULL)
+        m_apPlayers[0] = a_pPlayers;
     if (a_pUnk1 != TNULL)
         m_apPlayers[1] = a_pUnk1;
     if (a_pUnk2 != TNULL)
@@ -113,7 +113,7 @@ TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
     return TFALSE;
 }
 
-void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iUnk18)
+void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iCharacter)
 {
     TVector4 vPosition;
     if (m_apPlayers[a_iPlayer]->FindRegroupPosition(vPosition) == 2)
@@ -124,9 +124,9 @@ void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_
     m_apPlayers[a_iPlayer]->SetHumanControlled(1);
     m_aDevices[a_iPlayer].m_iSubPort = AInputDeviceManager::ms_pSingleton->GetSubPortOf(a_pDevice);
     m_aDevices[a_iPlayer].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
-    m_aJoinOrder[a_iUnk18] = a_iPlayer;
+    m_aJoinOrder[a_iCharacter] = a_iPlayer;
     m_apDevices[a_iPlayer] = a_pDevice;
-    m_oColourMarkers.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
+    m_oColourMarkers.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iCharacter);
 }
 
 void APlayerManager::OnDeviceRemoved(TInputDeviceController *a_pController)

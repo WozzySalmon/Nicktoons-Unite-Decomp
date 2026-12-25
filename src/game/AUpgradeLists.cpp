@@ -13,27 +13,27 @@ inline const TCHAR *ABobUpgradeList::UnkEmpty()
     return "";
 }
 
-AJimmyUpgradeList::AJimmyUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+AJimmyUpgradeList::AJimmyUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : AWeaponUpgradeList(a_iUnk6C, a_iUnk70, a_iUnk5C, a_iUnk60, a_fWidth, a_fHeight)
+    : AWeaponUpgradeList(a_iAnchor, a_iPivot, a_iColourA, a_iColourB, a_fWidth, a_fHeight)
 {
 }
 
-ATimmyUpgradeList::ATimmyUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+ATimmyUpgradeList::ATimmyUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : AWeaponUpgradeList(a_iUnk6C, a_iUnk70, a_iUnk5C, a_iUnk60, a_fWidth, a_fHeight)
+    : AWeaponUpgradeList(a_iAnchor, a_iPivot, a_iColourA, a_iColourB, a_fWidth, a_fHeight)
 {
 }
 
-ADannyUpgradeList::ADannyUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+ADannyUpgradeList::ADannyUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : AWeaponUpgradeList(a_iUnk6C, a_iUnk70, a_iUnk5C, a_iUnk60, a_fWidth, a_fHeight)
+    : AWeaponUpgradeList(a_iAnchor, a_iPivot, a_iColourA, a_iColourB, a_fWidth, a_fHeight)
 {
 }
 
-ABobUpgradeList::ABobUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+ABobUpgradeList::ABobUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : AWeaponUpgradeList(a_iUnk6C, a_iUnk70, a_iUnk5C, a_iUnk60, a_fWidth, a_fHeight)
+    : AWeaponUpgradeList(a_iAnchor, a_iPivot, a_iColourA, a_iColourB, a_fWidth, a_fHeight)
 {
 }
 

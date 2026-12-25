@@ -8,6 +8,7 @@
 // positions (0x280 bytes, 16-aligned). Its code is in
 // src/game/APropCurvePlatform.cpp. Its main vtable differs from
 // APropPlatform's in slots 1, 32, 90 and 91 only.
+class TPString8;
 class APropCurvePlatform : public APropPlatform {
     TDECLARE_CLASS();
 
@@ -16,7 +17,7 @@ public:
     virtual ~APropCurvePlatform(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     // The three curve points are passed by value (slot 11 copies them).
     virtual void MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
                        TFLOAT a_fDeltaTime); // slot 90

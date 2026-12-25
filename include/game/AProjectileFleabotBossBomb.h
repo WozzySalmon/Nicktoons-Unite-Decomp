@@ -21,13 +21,13 @@ public:
     virtual ~AProjectileFleabotBossBomb();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight() { return m_fSize; }
 
     // Sets the second vector and the second effect.
-    void Launch(const TVector4 &a_rUnk20);
+    void Launch(const TVector4 &a_rVelocity);
     // Inline; the linker dropped the unit's out-of-line copy.
     void SetBone(TINT a_iBone) TSTRIPPED;
 

@@ -108,15 +108,15 @@ AEnemyBehaviour *AEnemySchedule::GetEnemyBehaviour()
     return (AEnemyBehaviour *)m_pBehaviour;
 }
 
-TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
+TBOOL AEnemySchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10:
     case 0x1E:
     case 0x26:
     case 0x28:
-        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
     case 0x27:
         if (StartKnockbackTask())
             return StartTask(m_iKnockbackTask);
@@ -176,7 +176,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         if (!GetEnemyBehaviour()->FindPointAroundTarget(&vPoint, fRadius, -1, TNULL, TTRUE, TTRUE, TTRUE))
             break;
         m_fAttackTimeLeft = GetRepathTime();
-        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
     }
     case 0x1D: {
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pBehaviour->GetSelectedEnemy();
@@ -203,7 +203,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x25);
     case 0x20:
         m_fTaskTime = ARandom::GetSingleton()->m_oRandom.GetFloat();
-        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
     case 0x1F:
         m_pNavigator->Stop(1);
         m_fTaskTime = GetAttackWaitTime();
@@ -212,7 +212,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
     case 0x21:
         if (!GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pBehaviour->GetSelectedEnemy(), 0))
             break;
-        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
     case 0x29:
         GetEnemy()->EndStun();
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x29);
@@ -239,27 +239,27 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         return !pNavigator->BuildPath(m_pBehaviour->GetWanderPosition(3.0f), TNULL, 0.01f, TNULL);
     }
     default:
-        return AAISchedule::StartTask(a_iUnk);
+        return AAISchedule::StartTask(a_iTask);
     }
     return TFALSE;
 }
 
-void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AEnemySchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x18:
     case 0x19:
     case 0x1B:
     case 0x1C:
     case 0x21:
     case 0x24:
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     case 0x1E:
     case 0x25:
         if (!IsTaskTimeUp())
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     case 0x10:
         if (!IsTaskTimeUp() && (static_cast<ANTWorldEntity *>(m_pOwner)->m_ucEntityBits & 0x10))
@@ -275,7 +275,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x28:
         if (m_pManager->GetTaskTime() < GetTask28Time())
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     case 0x29:
         if (m_pManager->GetTaskTime() < GetTask29Time())
@@ -285,7 +285,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x1F:
     case 0x20:
         if (m_pManager->GetTaskTime() > m_fTaskTime) {
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
             return;
         }
         GetEnemyBehaviour()->FaceSelectedEnemy(0);
@@ -300,11 +300,11 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             m_fAttackTimeLeft = GetRepathTime();
             TVector4 oPoint;
             if (GetEnemyBehaviour()->FindPointAroundTarget(&oPoint, -1.0f, -1, TNULL, TTRUE, TTRUE, TTRUE)) {
-                m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+                m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
                 return;
             }
         }
-        OnTaskFailed(a_iUnk);
+        OnTaskFailed(a_iTask);
         return;
     case 0x2A: {
         TFLOAT fDistance = GetEnemyBehaviour()->GetBestEnemyDistanceSq();
@@ -321,10 +321,10 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
                 UpdateMoveTask(a_fDeltaTime);
                 return;
             }
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
             return;
         }
-        StartTask(a_iUnk);
+        StartTask(a_iTask);
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x22:
@@ -332,7 +332,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         if (!(static_cast<ANTWorldEntity *>(m_pOwner)->m_ucEntityBits & 0x10) ||
             m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit()) {
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
             return;
         }
         GetEnemy()->UpdateDeathFade(m_pManager->GetTaskTime(), m_pManager->GetTaskTimeLimit());
@@ -347,7 +347,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x26:
         if ((GetEnemy()->m_fStunTimeLeft > 0.0f || GetEnemy()->IsHitAnimationDone()) && !GetEnemy()->IsDead())
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     case 9:
         if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pOwner)->GetState() == 3)
@@ -381,14 +381,14 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     default:
-        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
         return;
     }
 }
 
-void AEnemySchedule::OnTaskFailed(TINT a_iUnk)
+void AEnemySchedule::OnTaskFailed(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x1D:
         m_pNavigator->Stop(1);
         static_cast<ANTWorldEntity *>(m_pOwner)->SetState(2, -1.0f);
@@ -409,7 +409,7 @@ void AEnemySchedule::OnTaskFailed(TINT a_iUnk)
         m_iRunning = 0;
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
     } else {
-        AAISchedule::OnTaskFailed(a_iUnk);
+        AAISchedule::OnTaskFailed(a_iTask);
     }
 }
 
@@ -424,11 +424,11 @@ static inline void ClearAttack(AEnemy *a_pEnemy)
     a_pEnemy->m_iKnockbackKind = 0;
 }
 
-void AEnemySchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AEnemySchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
     // Four case groups with the same code (the original's switch tree keeps
     // them apart; the compiler merges the copies).
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 9:
     case 0xA:
     case 0xB:
@@ -456,7 +456,7 @@ void AEnemySchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         m_pNavigator->Stop(1);
         break;
     }
-    AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
 TBOOL AEnemySchedule::StartKnockbackTask()
@@ -530,21 +530,21 @@ TBOOL AEnemySchedule::IsKnockbackDone(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-TBOOL AEnemySchedule::StartSchedule(TINT a_iUnk)
+TBOOL AEnemySchedule::StartSchedule(TINT a_iSchedule)
 {
-    if (m_iRunning != 0 && CanScheduleInterrupt(a_iUnk))
+    if (m_iRunning != 0 && CanScheduleInterrupt(a_iSchedule))
         OnTaskFailed(m_pManager->GetCurrentTask());
-    return AAISchedule::StartSchedule(a_iUnk);
+    return AAISchedule::StartSchedule(a_iSchedule);
 }
 
-void *AEnemySchedule::GetScheduleData(TINT a_iUnk)
+void *AEnemySchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oAEnemyScheduleSchedules.m_iFirstId)
-        bInRange = a_iUnk < g_oAEnemyScheduleSchedules.m_iFirstId + 0xB;
+    if (a_iSchedule >= g_oAEnemyScheduleSchedules.m_iFirstId)
+        bInRange = a_iSchedule < g_oAEnemyScheduleSchedules.m_iFirstId + 0xB;
     if (bInRange)
-        return g_oAEnemyScheduleSchedules.Get(a_iUnk);
-    return AAISchedule::GetScheduleData(a_iUnk);
+        return g_oAEnemyScheduleSchedules.Get(a_iSchedule);
+    return AAISchedule::GetScheduleData(a_iSchedule);
 }
 
 TClass AEnemySchedule::ms_oClass("AEnemySchedule", &AAISchedule::ms_oClass,

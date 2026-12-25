@@ -339,10 +339,10 @@ TBOOL ANTWorldEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
     return TTRUE;
 }
 
-void ANTWorldEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void ANTWorldEntity::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
     TVector4 vCentre = GetCentre();
-    TBOOL bVisible = IsInFrustum((const TVector4 *)a_pUnk, a_iCount);
+    TBOOL bVisible = IsInFrustum((const TVector4 *)a_pPlanes, a_iCount);
     TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation(), vCentre);
     m_fCameraDistanceSq = fDistSq;
     if (bVisible)
@@ -376,13 +376,13 @@ ANTWorldEntity *ANTWorldEntity::FindEntity(const TPString8 &a_rName)
     return TNULL;
 }
 
-void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TClass *pClass = &ANTCharEntity::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass)) {
         ANTWorldEntity &rOther = static_cast<ANTWorldEntity &>(a_rObject);
         if (m_iTouchKnockback != 0 || m_iTouchDamage > 0)
-            rOther.HandleMessage(static_cast<TObject *>(this), 0x69, a_pUnk);
+            rOther.HandleMessage(static_cast<TObject *>(this), 0x69, a_pPosition);
     }
 }
 

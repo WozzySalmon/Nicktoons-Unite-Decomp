@@ -185,9 +185,9 @@ void AFXMaterialHAL::SetBlendMode(AFXMaterial::BLENDMODE a_eBlendMode)
     AFXMaterial::SetBlendMode(a_eBlendMode);
 }
 
-void AFXMaterialHAL::SetUVMode(TINT a_iUnk)
+void AFXMaterialHAL::SetUVMode(TINT a_iUVMode)
 {
-    m_iUVMode = a_iUnk;
+    m_iUVMode = a_iUVMode;
 }
 
 void AFXMaterialHAL::SetUVOffset(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1)
@@ -196,9 +196,9 @@ void AFXMaterialHAL::SetUVOffset(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1)
     m_aUVOffsets[a_iIndex].y = a_fUnk1;
 }
 
-void AFXMaterialHAL::SetUVWrap(TINT a_iIndex, TINT a_iUnk)
+void AFXMaterialHAL::SetUVWrap(TINT a_iIndex, TINT a_iUVWrap)
 {
-    m_aUVWrap[a_iIndex] = a_iUnk;
+    m_aUVWrap[a_iIndex] = a_iUVWrap;
 }
 
 void AFXMaterialHAL::PreRender()
@@ -451,10 +451,10 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
         LoadMatrices(&pData->m_pNodes[i]);
 }
 
-TBOOL AFXMeshHAL::Create(void *a_pUnk)
+TBOOL AFXMeshHAL::Create(void *a_pMeshData)
 {
     Validate();
-    m_pMeshData = a_pUnk;
+    m_pMeshData = a_pMeshData;
     TINT i = 0;
     TINT count = ((AFXMeshData *)m_pMeshData)->m_iCount;
     if (i < count) {

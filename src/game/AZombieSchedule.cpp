@@ -73,14 +73,14 @@ void AZombieSchedule::InitialiseClass()
 
 void AZombieSchedule::DeinitialiseClass() {}
 
-TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
+TBOOL AZombieSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x95:
     case 0x96:
     case 0x97: {
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iTask);
     }
     case 0x26: {
         ((AZombieBase *)GetZombie())->SetStunned(1);
@@ -104,7 +104,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
         TFLOAT fMin = 2.0f;
         TFLOAT fMax = 5.0f;
         m_fDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iTask);
     }
     case 0: {
         // DEADLOCAL: the original's goal is at 0x18 in the frame and nothing
@@ -121,13 +121,13 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 4);
     }
     default:
-        return AAISchedule::StartTask(a_iUnk);
+        return AAISchedule::StartTask(a_iTask);
     }
 }
 
-void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AZombieSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0xF:
         if (m_fDelay < m_pManager->m_fTaskTime)
             FinishTask(0xF);
@@ -142,7 +142,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (fTask > fZero) {
             TFLOAT fTime = m_pManager->m_fTaskTime;
             if (fTime > m_pManager->GetTaskTimeLimit())
-                FinishTask(a_iUnk);
+                FinishTask(a_iTask);
         }
         return;
     }
@@ -155,32 +155,32 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             FinishTask(0x26);
         return;
     default:
-        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void AZombieSchedule::OnTaskFailed(TINT a_iUnk)
+void AZombieSchedule::OnTaskFailed(TINT a_iTask)
 {
-    if (a_iUnk == 0x26)
+    if (a_iTask == 0x26)
         ((AZombieBase *)GetZombie())->SetStunned(0);
-    AAISchedule::OnTaskFailed(a_iUnk);
+    AAISchedule::OnTaskFailed(a_iTask);
 }
 
-void AZombieSchedule::FinishTask(TINT a_iUnk)
+void AZombieSchedule::FinishTask(TINT a_iTask)
 {
-    if (a_iUnk == 0x26)
+    if (a_iTask == 0x26)
         ((AZombieBase *)GetZombie())->SetStunned(0);
-    AAISchedule::OnTaskFinished(a_iUnk, 0);
+    AAISchedule::OnTaskFinished(a_iTask, 0);
 }
 
-void *AZombieSchedule::GetScheduleData(TINT a_iUnk)
+void *AZombieSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oZombieSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oZombieSchedules.m_iFirstId + 8);
+    if (a_iSchedule >= g_oZombieSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oZombieSchedules.m_iFirstId + 8);
     if (bInRange)
-        return g_oZombieSchedules.Get(a_iUnk);
-    return AAISchedule::GetScheduleData(a_iUnk);
+        return g_oZombieSchedules.Get(a_iSchedule);
+    return AAISchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AZombieSchedule::StrippedNegOne() { return -1.0f; }

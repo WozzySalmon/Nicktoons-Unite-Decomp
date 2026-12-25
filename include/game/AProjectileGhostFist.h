@@ -29,8 +29,8 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2);
-    void SetHand(TINT a_iUnk);
+    void SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iKind);
+    void SetHand(TINT a_iSpiralBackwards);
     void RollMatrix(TFLOAT a_fValue);
     void SetOffset(const TVector4 &a_rVec);
     void SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2);

@@ -259,16 +259,16 @@ void AProjectileVlad::OnLifeTimeEnd()
     Finish();
 }
 
-void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileVlad::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
-    TVector4 vDirection(a_rUnk20);
+    TVector4 vDirection(a_rcVelocity);
     vDirection.Normalise();
-    m_vPosition = a_rUnk10;
+    m_vPosition = a_rcPosition;
 
     m_pSpawnEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strVladMissileTrail, m_vPosition, vDirection, TTRUE);
@@ -297,7 +297,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
         }
         {
             TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
-            oModel->SetPosition(a_rUnk10);
+            oModel->SetPosition(a_rcPosition);
         }
         {
             TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
@@ -312,7 +312,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
             m_apModels1[i]->SetBlendModeByClass();
             m_apModels1[i]->m_iFlags |= 0x10;
             m_apModels1[i]->SetVisible(1);
-            m_apModels1[i]->SetPosition(a_rUnk10);
+            m_apModels1[i]->SetPosition(a_rcPosition);
             m_apModels1[i]->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
     }

@@ -64,26 +64,26 @@ ACalamitousSchedule::ACalamitousSchedule() {}
 
 ACalamitousSchedule::~ACalamitousSchedule() {}
 
-void ACalamitousSchedule::OnTaskFailed(TINT a_iUnk)
+void ACalamitousSchedule::OnTaskFailed(TINT a_iTask)
 {
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void ACalamitousSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void ACalamitousSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-TBOOL ACalamitousSchedule::StartTask(TINT a_iUnk)
+TBOOL ACalamitousSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0xae:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xae))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa2, -1.0f);
         break;
     case 0xad:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iTask))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa1, -1.0f);
         break;
@@ -98,7 +98,7 @@ TBOOL ACalamitousSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa4, -1.0f);
         break;
     case 0xaf:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iTask))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa5, -1.0f);
         break;
@@ -114,14 +114,14 @@ TBOOL ACalamitousSchedule::StartTask(TINT a_iUnk)
         break;
     default:
 
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
     return TTRUE;
 }
 
-void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ACalamitousSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0xAB:
     case 0xAC: {
         if (((ACalamitous *)((TUINT8 *)m_pOwner - 0x10))->m_iStateFinished == 0) {
@@ -135,13 +135,13 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
                 return;
             }
         }
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     }
     case 0xAE:
         if (((ACalamitous *)((TUINT8 *)m_pOwner - 0x10))->m_iStateFinished == 0)
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         return;
     case 0xAF:
         if (m_pManager->m_fTaskTime > ABossData::ms_pSingleton->m_pTuning->m_fCalamitousTimeLimit)
@@ -155,7 +155,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             TFLOAT fTime = m_pManager->GetTaskTime();
             TFLOAT fLimit = m_pManager->GetTaskTimeLimit();
             if (fTime > fLimit) {
-                OnTaskFinished(a_iUnk, 0);
+                OnTaskFinished(a_iTask, 0);
                 return;
             }
         }
@@ -166,7 +166,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(0xB1, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         return;
     }
 }
@@ -176,14 +176,14 @@ TFLOAT ACalamitousSchedule::UnkStrippedConstant()
     return -1.0f;
 }
 
-void *ACalamitousSchedule::GetScheduleData(TINT a_iUnk)
+void *ACalamitousSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oCalamitousSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oCalamitousSchedules.m_iFirstId + 8);
+    if (a_iSchedule >= g_oCalamitousSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oCalamitousSchedules.m_iFirstId + 8);
     if (bInRange)
-        return g_oCalamitousSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oCalamitousSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TClass ACalamitousSchedule::ms_oClass("ACalamitousSchedule", &AEnemySchedule::ms_oClass,

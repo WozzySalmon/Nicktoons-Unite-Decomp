@@ -41,11 +41,11 @@ void ACharacterVoice::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void ACharacterVoice::SayMaybe(TINT a_iUnk, TINT a_iRange)
+void ACharacterVoice::SayMaybe(TINT a_iCue, TINT a_iRange)
 {
-    if (a_iUnk != -1) {
+    if (a_iCue != -1) {
         if (ARandom::ms_pSingleton->m_oRandom.GetInt(a_iRange) == 0)
-            Say(a_iUnk);
+            Say(a_iCue);
     }
 }
 
@@ -88,9 +88,9 @@ void ACharacterVoice::SoundEndedCallback(void *, TINT a_iUnk, void *a_pData)
     }
 }
 
-void ACharacterVoice::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void ACharacterVoice::SetIdleSound(TINT a_iChance, TFLOAT a_fMinDelay, TFLOAT a_fMaxDelay)
 {
-    m_iIdleChance = a_iUnk;
-    m_fMinIdleDelay = a_fUnk1;
-    m_fMaxIdleDelay = a_fUnk2;
+    m_iIdleChance = a_iChance;
+    m_fMinIdleDelay = a_fMinDelay;
+    m_fMaxIdleDelay = a_fMaxDelay;
 }

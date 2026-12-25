@@ -34,11 +34,11 @@ public:
     void AddNamedAnimation(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag);
 
     // AWeapon::SetVisible overridden with an empty body.
-    virtual void SetVisible(TBOOL a_bUnk);
+    virtual void SetVisible(TBOOL a_bVisible);
 
     virtual void *GetEntity();
-    virtual void AttachTo(void *a_pUnk);
-    virtual void SetFiring(TINT a_iUnk);
+    virtual void AttachTo(void *a_pEntity);
+    virtual void SetFiring(TINT a_iFiring);
     virtual void *GetWeaponModel();
     virtual void UpdateAttachments();
     virtual TVector4 GetMuzzlePosition();

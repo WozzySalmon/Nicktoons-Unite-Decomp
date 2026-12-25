@@ -25,7 +25,7 @@ public:
     virtual void PreRenderUpdate();                        // slot 22
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate();                        // slot 35
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     void SetHumSound(TINT a_iUnk);
     void Activate();

@@ -49,9 +49,9 @@ APowerupEffect::~APowerupEffect()
     Stop();
 }
 
-void APowerupEffect::Start(TINT a_iType, void *a_pUnk)
+void APowerupEffect::Start(TINT a_iType, void *a_pOwner)
 {
-    m_pOwner = (ANTCharEntity *)a_pUnk;
+    m_pOwner = (ANTCharEntity *)a_pOwner;
     m_uiType = a_iType;
     switch (a_iType) {
     case 0:

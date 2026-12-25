@@ -45,11 +45,11 @@ AWeaponStarFlinger::~AWeaponStarFlinger()
     DestroyModels();
 }
 
-void AWeaponStarFlinger::AttachTo(void *a_pUnk)
+void AWeaponStarFlinger::AttachTo(void *a_pEntity)
 {
-    m_pHolder = static_cast<ANTWorldEntityAnimated *>(a_pUnk)->m_pAnimatable;
+    m_pHolder = static_cast<ANTWorldEntityAnimated *>(a_pEntity)->m_pAnimatable;
     CreateModels();
-    m_pEntity = a_pUnk;
+    m_pEntity = a_pEntity;
 }
 
 void AWeaponStarFlinger::CreateModels()
@@ -107,7 +107,7 @@ void AWeaponStarFlinger::SetFairyScale(TFLOAT a_fValue)
     m_pCosmo->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
-void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 {
     m_pCosmo->PlayAnimation(s_strCosmoFire.m_oString);
 
@@ -121,8 +121,8 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     AProjectilePocketPoofer *pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
     if (pProjectile != TNULL) {
-        pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
-        if (a_bUnk == 1)
+        pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bCharged);
+        if (a_bCharged == 1)
             Rumble(1, 2, 4);
     }
 
@@ -132,9 +132,9 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
     TINT iMode;
-    if (iType == 2 && a_bUnk == 1)
+    if (iType == 2 && a_bCharged == 1)
         iMode = 0x10;
-    else if ((iType == 1 && a_bUnk == 1) || iType == 2)
+    else if ((iType == 1 && a_bCharged == 1) || iType == 2)
         iMode = 0xF;
     else
         iMode = 0xE;
@@ -142,11 +142,11 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     if (HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pAiming->m_fStarReach, iMode, s_fSin) != 0) {
         pProjectile->Finish();
         SetFlingerState(2);
-        GetShotCost(a_bUnk, 1);
+        GetShotCost(a_bCharged, 1);
         return;
     }
 
-    if ((a_bUnk != 0 && iType == 1) || (iType == 2 && a_bUnk == 0)) {
+    if ((a_bCharged != 0 && iType == 1) || (iType == 2 && a_bCharged == 0)) {
         TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pEffects->m_fStarAngle;
         fAngle *= 0.017453294f;
         TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->GetTransform();
@@ -159,16 +159,16 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
         pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pProjectile != TNULL)
-            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
+            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bCharged);
 
         oQuat.RotateAroundAxis(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
         pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pProjectile != TNULL)
-            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bUnk);
+            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bCharged);
     }
-    GetShotCost(a_bUnk, 1);
+    GetShotCost(a_bCharged, 1);
     SetFlingerState(2);
 }
 
@@ -222,9 +222,9 @@ void AWeaponStarFlinger::SetFlingerState(TINT a_iState)
     }
 }
 
-void AWeaponStarFlinger::SetVisible(TBOOL a_bUnk)
+void AWeaponStarFlinger::SetVisible(TBOOL a_bVisible)
 {
-    if (a_bUnk == 1) {
+    if (a_bVisible == 1) {
         SetFlingerState(2);
         return;
     }
@@ -235,9 +235,9 @@ void AWeaponStarFlinger::SetVisible(TBOOL a_bUnk)
     SetFlingerState(1);
 }
 
-void AWeaponStarFlinger::SetFiring(TINT a_iUnk)
+void AWeaponStarFlinger::SetFiring(TINT a_iFiring)
 {
-    if (a_iUnk == 1)
+    if (a_iFiring == 1)
         SetFlingerState(2);
     else
         SetFlingerState(0);

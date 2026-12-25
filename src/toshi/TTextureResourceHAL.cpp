@@ -53,7 +53,7 @@ void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
 }
 
 TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
-                            void *a_pData, void *a_pUnk0, void *a_pUnk1)
+                            void *a_pData, void *a_pPalette, void *a_pPalette2)
 {
     TUINT32 uiFlags = a_ui4;
     m_iPaletteFormat = a_ui1;
@@ -103,8 +103,8 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
         m_pData = (TUINT8 *)a_pData;
         m_uiFlags |= 0x08000000;
         if (m_uiFlags & 0x20000000) {
-            m_pPalette = a_pUnk0;
-            m_pPalette2 = a_pUnk1;
+            m_pPalette = a_pPalette;
+            m_pPalette2 = a_pPalette2;
             switch ((TINT)m_iTexelFormat) {
                 case 8: m_uiNumPaletteEntries = 0x10; break;
                 case 9: m_uiNumPaletteEntries = 0x100; break;
@@ -169,7 +169,7 @@ void TTextureResourceHAL::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType
     }
 }
 
-void TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
+void TTextureResourceHAL::Bind(TINT a_iMap, TINT a_ia_ui0)
 {
     GXSetNumTevStages(1);
     GXSetTevSwapMode(0, 0, 0);
@@ -184,12 +184,12 @@ void TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
         }
     }
     if (m_uiFlags & 0x10) {
-        GXLoadTexObj(&m_oTexObj, a_iUnk0);
+        GXLoadTexObj(&m_oTexObj, a_iMap);
         GXLoadTexObj(&m_oTexObj2, 1);
-        SetUpTwoTextureStages(a_iUnk1);
+        SetUpTwoTextureStages(a_ia_ui0);
         return;
     }
-    GXLoadTexObj(&m_oTexObj, a_iUnk0);
+    GXLoadTexObj(&m_oTexObj, a_iMap);
 }
 
 void TTextureResourceHAL::SetUpTwoTextureStages(TUINT a_ui0)

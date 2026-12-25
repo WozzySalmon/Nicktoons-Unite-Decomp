@@ -37,17 +37,17 @@ AProjectileFlare::AProjectileFlare()
 
 AProjectileFlare::~AProjectileFlare() {}
 
-void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFlare::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
     TINT iActive = 1;
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = iActive;
     ResetLifeTime();
 
     m_iFlareState = iActive;
-    m_vFlamePosition = a_rUnk10;
-    m_vDirection = a_rUnk20;
+    m_vFlamePosition = a_rcPosition;
+    m_vDirection = a_rcVelocity;
     m_fBoostTime = 0.5f;
 
     m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
@@ -55,12 +55,12 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     if (m_pFlameEffect) {
         m_pFlame = (AParticle *)((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(g_strFlare)->EmitOne();
         if (m_pFlame) {
-            m_pFlame->m_vPosition = a_rUnk10;
+            m_pFlame->m_vPosition = a_rcPosition;
             m_pFlame->m_fSize = 1.5625f;
         }
     }
 
-    TVector4 vDirection(a_rUnk20);
+    TVector4 vDirection(a_rcVelocity);
     vDirection.Normalise();
     m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strFlareTrail, m_vPosition, vDirection, TTRUE);
@@ -208,11 +208,11 @@ void AProjectileFlare::SpawnExplosion()
     }
 }
 
-void AProjectileFlare::IgniteNearby(TFLOAT a_fUnk)
+void AProjectileFlare::IgniteNearby(TFLOAT a_fRadius)
 {
     TVector4 vPosition(m_vPosition);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&vPosition, a_fUnk, &uiCount,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&vPosition, a_fRadius, &uiCount,
                                                                          TNULL, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {

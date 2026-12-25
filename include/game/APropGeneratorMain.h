@@ -9,6 +9,7 @@
 #include "toshi/TRef.h"
 #include "toshi/T2Array.h"
 
+class TPString8;
 class ADamageBarrier;
 class AIceCube;
 class APlayerEntity;
@@ -29,19 +30,19 @@ public:
 
     virtual void PreRenderUpdate(); // slot 22
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual TINT CanBeFrozen(); // slot 56
-    virtual void OnFrozen(TINT a_iUnk); // slot 58
+    virtual void OnFrozen(TINT a_iFrozen); // slot 58
 
     void Unk7F12CE78(AEntityParams *a_pProperties);
     void Unk7F12D230(TFLOAT a_fDeltaTime);
     void Unk7F12D868(TINT a_iUnk);
     void SetTargetsShielded(TINT a_iUnk);
-    void SetFastCycle(TINT a_iUnk);
+    void SetFastCycle(TINT a_iSaved258);
     void Unk7F12DA24();
     void CreateBeamModels();
     void TriggerGeneratorTargets();

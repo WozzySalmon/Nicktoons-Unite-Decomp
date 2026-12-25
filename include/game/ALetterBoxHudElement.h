@@ -22,7 +22,7 @@ class ALetterBoxHudElement : public AHudElement {
     TDECLARE_CLASS();
 
 public:
-    ALetterBoxHudElement(TFLOAT a_fUnk0 = 0.5625f, TFLOAT a_fUnk1 = 0.5625f);
+    ALetterBoxHudElement(TFLOAT a_fTopRatio = 0.5625f, TFLOAT a_fBottomRatio = 0.5625f);
     virtual ~ALetterBoxHudElement();
 
     virtual TBOOL OnAttach();
@@ -56,7 +56,7 @@ inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGU
 class AGUIPicture;
 class AWalkBarHudElement : public APictureHudElement {
 public:
-    AWalkBarHudElement(void *a_pUnk);
+    AWalkBarHudElement(void *a_pTrackedCharacter);
     virtual ~AWalkBarHudElement();
 
     virtual TBOOL OnAttach();                  // slot 6
@@ -64,7 +64,7 @@ public:
     virtual TBOOL Show();                      // slot 8
     virtual void Hide();                       // slot 9
     virtual void Update(TFLOAT a_fDeltaTime);  // slot 10
-    virtual void ShowElement(TINT a_iUnk);     // slot 12
+    virtual void ShowElement(TINT a_iShow);     // slot 12
 
     // Scale the background's and the bar's pictures to a_fFraction.
     void SetBackgroundFraction(TFLOAT a_fFraction);
@@ -94,7 +94,7 @@ public:
 // with 0 (attached) and 1 (damaged).
 class AHarvesterWalkBar : public AWalkBarHudElement {
 public:
-    AHarvesterWalkBar(void *a_pUnk);
+    AHarvesterWalkBar(void *a_pTrackedCharacter);
     virtual ~AHarvesterWalkBar();
 
     // Ignores its object: tests whether the current sequence state is an

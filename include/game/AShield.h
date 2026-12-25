@@ -25,13 +25,13 @@ public:
     // constructor), the glow effect's name, the value kept at 0x160 and the
     // float kept at 0x174.
     AShield(const TPString8 &a_rName, const TString8 &a_rEffectName, void *a_pOwner,
-            TFLOAT a_fUnk);
+            TFLOAT a_fSize);
     ~AShield(); // slot 1: AShield::~AShield (renamed _._7AShield)
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void PreRenderUpdate(); // slot 22
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     virtual void Raise(); // slot 81
@@ -39,7 +39,7 @@ public:
     // Slot 83: AShieldDanny's override spawns an effect at the position,
     // facing the direction (r4, r5); the base ignores both.
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
-    virtual void SetPhase(TINT a_iUnk); // slot 84
+    virtual void SetPhase(TINT a_iPhase); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
     virtual TBOOL GetPhase(); // slot 85
     // Returns m_iShieldUp.
@@ -71,7 +71,7 @@ public:
 // Inline in the header: ADoomsdayTrooper's slot 20 calls slot 86 on its
 // member shield and the original inlines it there. The out-of-line copies
 // come last in AShield's unit.
-inline void AShield::SetPhase(TINT a_iUnk) { m_iPhase = a_iUnk; }
+inline void AShield::SetPhase(TINT a_iPhase) { m_iPhase = a_iPhase; }
 inline TINT AShield::GetPhase() { return m_iPhase; }
 inline TBOOL AShield::IsUp() { return m_iShieldUp; }
 

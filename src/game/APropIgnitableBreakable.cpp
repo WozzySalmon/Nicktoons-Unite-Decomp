@@ -143,9 +143,9 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
     m_iFlameBone = oRef->FindBone(TString8("flame", 0));
 }
 
-void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropIgnitableBreakable::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    switch (a_iUnk) {
+    switch (a_iMessage) {
     case 6:
     case 7:
         if (m_iIgnited == 1)
@@ -363,7 +363,7 @@ void APropIgnitableBreakable::SetFireSound(TBOOL a_bOn)
     }
 }
 
-void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iTriggerOnce == 0 || (m_iTriggerOnce == 1 && m_iHasTriggered == 0)) {
         if (m_iIgnited != 1)

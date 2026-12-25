@@ -26,7 +26,7 @@ public:
     virtual TINT GetAmount(); // slot 73
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
-    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
+    virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79
 
     void CreateModel(const TString8 &a_rName);
     void CreateAnimations();

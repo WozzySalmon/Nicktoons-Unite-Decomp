@@ -52,10 +52,10 @@ APropSwitchPressure::~APropSwitchPressure()
     }
 }
 
-void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TBOOL bUnk = TTRUE;
-    if (g_strSwitch == *(TINT *)a_pUnk3)
+    if (g_strSwitch == *(TINT *)a_pGroup)
         bUnk = TFALSE;
     if (bUnk != TFALSE)
         return;
@@ -70,7 +70,7 @@ void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
         m_iPressState = 1;
         break;
     case 0:
-        APropSwitch::HandleMessage(&a_rObject, 0x71, a_pUnk);
+        APropSwitch::HandleMessage(&a_rObject, 0x71, a_pPosition);
         m_iSwitched = 1;
         break;
     }

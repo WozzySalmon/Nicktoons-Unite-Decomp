@@ -81,8 +81,8 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     Rumble(1, 2, 4);
 }
 
-void AWeaponFlareGun::SetVisible(TBOOL a_bUnk)
+void AWeaponFlareGun::SetVisible(TBOOL a_bVisible)
 {
-    m_pGoggles->SetVisible(a_bUnk);
-    AWeapon::SetVisible(a_bUnk);
+    m_pGoggles->SetVisible(a_bVisible);
+    AWeapon::SetVisible(a_bVisible);
 }

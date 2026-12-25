@@ -14,8 +14,8 @@ public:
     AActorTucker();
     virtual ~AActorTucker();
 
-    virtual void OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91: copies m_fUnk28C to m_fUnk288
-    virtual void OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93: stores 3 at 0x284
+    virtual void OnTalkIntro(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut); // slot 91: copies m_fUnk28C to m_fUnk288
+    virtual void OnTalkComplete(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut); // slot 93: stores 3 at 0x284
     virtual TINT GetPortrait(); // slot 96: returns 0x1d
 };
 
@@ -23,7 +23,7 @@ public:
 // order.
 inline AActorTucker::~AActorTucker() {}
 inline TINT AActorTucker::GetPortrait() { return 0x1d; }
-inline void AActorTucker::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_fDelay = m_fStartTargetTimeDelay; }
-inline void AActorTucker::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_iTalkState = 3; }
+inline void AActorTucker::OnTalkIntro(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut) { m_fDelay = m_fStartTargetTimeDelay; }
+inline void AActorTucker::OnTalkComplete(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut) { m_iTalkState = 3; }
 
 #endif

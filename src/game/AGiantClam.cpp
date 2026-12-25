@@ -162,25 +162,25 @@ void AGiantClam::CreateSchedule()
     static_cast<ANTWorldEntity &>(*this).m_oComponents.AddComponent(p);
 }
 
-void AGiantClam::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
+void AGiantClam::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
     static const TFLOAT s_afTurnSettings[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
     a_rOut = *(const TVector4 *)s_afTurnSettings;
 }
 
-void AGiantClam::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AGiantClam::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
-    if (g_strMat == *static_cast<TPString8 *>(a_pUnk3) && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
+    if (g_strMat == *a_pGroup && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
         static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3E);
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
         const TVector4 &rPosition = m_vTranslation;
         if (pEntity->m_vTranslation.y <= rPosition.y
-            && !(static_cast<TVector4 *>(a_pUnk2)->DotProduct3(TVector4::VEC_NEGY) <= 0.0f))
+            && !(a_pNormal->DotProduct3(TVector4::VEC_NEGY) <= 0.0f))
             m_vecPlayers.PushBack(pEntity);
     }
 }
 
-void AGiantClam::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {}
+void AGiantClam::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition) {}
 
 void AGiantClam::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
@@ -274,9 +274,9 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
 // constants, before the vtables.
 TFLOAT AGiantClam::UnkStripped() { return -1.0f; }
 
-void AGiantClam::PlayStateAnimation(TINT a_iUnk)
+void AGiantClam::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x3D:
         TurnTowardsSelectedEnemy();
         if (m_pAnimatable->IsPlayingAnimation(g_strGiantclamSnap) == 0)
@@ -291,7 +291,7 @@ void AGiantClam::PlayStateAnimation(TINT a_iUnk)
             m_pAnimatable->PlayAnimation(g_strAnimBounce);
         break;
     default:
-        ANTCharEntity::PlayStateAnimation(a_iUnk);
+        ANTCharEntity::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -307,19 +307,19 @@ void AGiantClam::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-void AGiantClam::Reset(TINT a_iUnk)
+void AGiantClam::Reset(TINT a_iOpaque)
 {
-    if (a_iUnk == 0) {
+    if (a_iOpaque == 0) {
         GrabCharacter(TNULL);
         m_vVictimPosition = TVector4::VEC_ZERO;
     }
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(1);
 }
 
-void AGiantClam::OnLODChanging(void *a_pUnk, TINT a_iUnk)
+void AGiantClam::OnLODChanging(TINT a_iOldLOD, TINT a_iNewLOD)
 {
-    if (a_iUnk != 0) {
+    if (a_iNewLOD != 0) {
         GrabCharacter(TNULL);
         m_vVictimPosition = TVector4::VEC_ZERO;
     }

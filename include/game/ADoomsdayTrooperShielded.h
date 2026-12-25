@@ -18,10 +18,10 @@ public:
     virtual ~ADoomsdayTrooperShielded(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TINT GetEnemyType(); // slot 145: returns 8
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual TINT IsShieldedType(); // slot 179: returns 1
 
 };

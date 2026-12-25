@@ -75,7 +75,7 @@ static inline void GetComponents(TUINT32 a_uiColour, TINT &a_riR, TINT &a_riG, T
     a_riA = a_uiColour & 0xFF;
 }
 
-AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
+AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iAnchor, TINT a_iPivot,
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
     : m_iCount(0), m_iCapacity(a_iCapacity), m_iInputFlags(0), m_fUnk20(a_fUnk6), m_fUnselectedScale(0.9f), m_fSelectedScale(1.0f),
@@ -87,7 +87,7 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     iA = iA * 0.75f;
     m_pHighlightBar = new AGUIHighlightBar(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
     m_pSlots = new AGUIMenuSlot[a_iCapacity];
-    m_pHighlightBar->SetAttachment(a_iUnk2, a_iUnk3);
+    m_pHighlightBar->SetAttachment(a_iAnchor, a_iPivot);
     m_pHighlightBar->SetDimensions(a_fWidth, a_fHeight);
     // White and opaque black as float colours: their 0.0f stays in f31 for
     // the fonts' widths below.
@@ -392,12 +392,12 @@ TINT AGUIMenu::GetCommand(const TInputInterface::InputEvent *a_pEvent)
     return iResult;
 }
 
-void AGUIMenu::SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2)
+void AGUIMenu::SetEntryColour(TINT a_iUnk0, TINT a_iColour, TINT a_iFixed)
 {
     if (a_iUnk0 >= 0 && a_iUnk0 < m_iCapacity) {
         AGUIMenuEntry *pEntry = m_pSlots[a_iUnk0].m_pEntry;
         if (pEntry->HasText())
-            ((AGUIFramedText *)m_pSlots[a_iUnk0].m_pEntry)->SetTextColour(a_iUnk1, a_iUnk2);
+            ((AGUIFramedText *)m_pSlots[a_iUnk0].m_pEntry)->SetTextColour(a_iColour, a_iFixed);
     }
 }
 

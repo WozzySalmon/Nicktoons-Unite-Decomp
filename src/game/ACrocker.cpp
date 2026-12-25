@@ -609,9 +609,9 @@ void ACrocker::CreateSchedule()
 // A hit: outside the attack and knockback states, the first hit after the
 // boss was opened up costs it health; at none left the valves close. The
 // behaviour hears about every hit.
-void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ACrocker::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (!IsPlayerAttack(a_iUnk))
+    if (!IsPlayerAttack(a_iMessage))
         return;
     switch (GetState()) {
     case 0x81:
@@ -629,12 +629,12 @@ void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (!m_bUnk630)
         return;
     m_bUnk630 = TFALSE;
-    m_iHealth -= GetAttackDamage(a_iUnk);
+    m_iHealth -= GetAttackDamage(a_iMessage);
     if (m_iHealth <= 0) {
         m_iHealth = 0;
         SetStageValves(0);
     }
-    GetBehaviour(this)->HandleMessage((TObject *)a_pUnk, a_iUnk, *a_pOut);
+    GetBehaviour(this)->HandleMessage((TObject *)a_pSender, a_iMessage, *a_pPosition);
 }
 
 // Slot 138: the attack animations' fire frames.

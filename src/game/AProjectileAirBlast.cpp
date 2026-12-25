@@ -78,10 +78,10 @@ AProjectileAirBlast::~AProjectileAirBlast()
         delete m_pAnimation;
 }
 
-void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform)
+void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iFollowsTarget, const TMatrix44 &a_rcTransform)
 {
     m_pHolder = a_pEntity;
-    m_iFollowsTarget = a_iUnk2;
+    m_iFollowsTarget = a_iFollowsTarget;
     m_vPosition = a_rcTransform.GetTranslation();
 
     m_pAnimatable->GetModelRef()->SetMatrix(a_rcTransform);

@@ -29,8 +29,8 @@
 // The 1.0f the score-text width function reads by address.
 static const TFLOAT s_f_800466DC = 1.0f;
 
-APictureHudElement::APictureHudElement(TUINT32 a_uiUnk)
-    : AHudElement(2), m_iShown(0), m_pCharacter((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
+APictureHudElement::APictureHudElement(TUINT32 a_uiCharacter)
+    : AHudElement(2), m_iShown(0), m_pCharacter((ANTCharEntity *)a_uiCharacter), m_pShown(TNULL),
       m_oPictures(10, 0), m_pShownText(TNULL), m_oTexts(10, 0), m_iUnk48(0)
 {
     m_iNormalColour = 0xFF;
@@ -114,10 +114,10 @@ void APictureHudElement::Hide()
     m_bCurrentlyVisible = TFALSE;
 }
 
-void APictureHudElement::ShowElement(TINT a_iUnk)
+void APictureHudElement::ShowElement(TINT a_iShow)
 {
-    m_iShown = a_iUnk;
-    if (a_iUnk == 1) {
+    m_iShown = a_iShow;
+    if (a_iShow == 1) {
         if (m_pShown && m_pShown->IsVisible() == TFALSE)
             m_pShown->Show();
         if (m_pShownText) {

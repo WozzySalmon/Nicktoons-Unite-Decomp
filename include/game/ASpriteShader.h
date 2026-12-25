@@ -65,7 +65,7 @@ public:
     virtual void Unk7F04C450(TINT a_iUnk) = 0;
     virtual void SetMaterial(ASpriteMaterial *a_pMaterial);
     virtual void SetColour(const void *a_pColour);
-    virtual void SetColourWord(TINT a_iUnk);
+    virtual void SetColourWord(TINT a_iColour);
     virtual void Unk7F04BD98(TINT a_iUnk);
     virtual void Unk7F04C4C4() = 0;
 
@@ -131,9 +131,9 @@ inline void ASpriteShader::SetColour(const void *a_pColour)
     m_uiColour = (p[1] << 24) | (p[2] << 16) | (p[3] << 8) | p[0];
 }
 
-inline void ASpriteShader::SetColourWord(TINT a_iUnk)
+inline void ASpriteShader::SetColourWord(TINT a_iColour)
 {
-    m_uiColour = a_iUnk;
+    m_uiColour = a_iColour;
 }
 
 #endif

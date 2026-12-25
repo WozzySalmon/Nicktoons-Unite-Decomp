@@ -29,10 +29,10 @@ AProjectileCrockerSpawnGrunt::~AProjectileCrockerSpawnGrunt()
 {
 }
 
-void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -43,7 +43,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     }
     m_pModel1->SetVisible(1);
     m_pModel1->SetBlendModeByClass();
-    m_pModel1->SetPosition(a_rUnk10);
+    m_pModel1->SetPosition(a_rcPosition);
     m_pModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
@@ -53,7 +53,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     }
     m_pModel2->SetVisible(1);
     m_pModel2->SetBlendModeAlpha();
-    m_pModel2->SetPosition(a_rUnk10);
+    m_pModel2->SetPosition(a_rcPosition);
     m_pModel2->SetMatrix(TMatrix44::IDENTITY);
     m_pModel2->m_iFlags |= 0x10;
 }

@@ -16,7 +16,7 @@ public:
 
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void PreRenderUpdate(); // slot 22
 
     // Stand-in for the empty string the original's .rodata keeps just after

@@ -44,7 +44,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PreRenderUpdate(); // slot 22
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TINT CanBeShrunk(); // slot 40
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42
@@ -52,19 +52,19 @@ public:
     virtual TINT CanBeFrozen(); // slot 56
     virtual TFLOAT GetAcceleration(); // slot 86
     virtual TFLOAT GetDeceleration(); // slot 87
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98
+    virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual TBOOL IsSpawned(); // slot 148
-    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
     virtual TINT IsKnockedDown(); // slot 158
     virtual TFLOAT GetBossHealthFraction(); // slot 179
 
@@ -79,7 +79,7 @@ public:
     void AimCannon();
     void ReleaseAll();
     void ReleaseLast();
-    void SetHarvesterState(TINT a_iUnk);
+    void SetHarvesterState(TINT a_iHarvesterState);
     static void AimCannonCallback(void *a_pArg);
 
     TINT m_iHarvesterState;             // 0x410: the harvester's state

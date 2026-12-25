@@ -9,7 +9,7 @@
 // in game/ACamera.cpp.
 class AWalkerBossBar : public ABossBarHudElement {
 public:
-    AWalkerBossBar(void *a_pUnk = TNULL);
+    AWalkerBossBar(void *a_pTrackedCharacter = TNULL);
     virtual ~AWalkerBossBar();
 };
 

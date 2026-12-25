@@ -29,10 +29,10 @@ AProjectileFlareFalling::AProjectileFlareFalling()
 
 AProjectileFlareFalling::~AProjectileFlareFalling() {}
 
-void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFlareFalling::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -43,7 +43,7 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(g_strFlare);
         m_pFlame = (AParticle *)pObj->EmitOne();
         if (m_pFlame) {
-            m_pFlame->m_vPosition = a_rUnk10;
+            m_pFlame->m_vPosition = a_rcPosition;
             m_pFlame->m_fSize = 1.5625f;
         }
     }
@@ -95,11 +95,11 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
     IgniteNearby(5.0f);
 }
 
-void AProjectileFlareFalling::IgniteNearby(TFLOAT a_fUnk)
+void AProjectileFlareFalling::IgniteNearby(TFLOAT a_fRadius)
 {
     TVector4 oBox(m_vPosition);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&oBox, a_fUnk, &uiCount, TNULL, 0, 500, 0);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&oBox, a_fRadius, &uiCount, TNULL, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||

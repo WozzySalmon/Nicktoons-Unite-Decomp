@@ -22,10 +22,10 @@
 
 TDEFINE_CLASS_NORUNTIME(APickup2, AWorldPropStatic, 0x10000, 1);
 
-APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110)
+APickup2::APickup2(TINT a_iMessage, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fHeightOffset)
 {
     AStaticMesh *pUnk = &m_oStaticMesh;
-    m_fHeightOffset = a_fUnk110;
+    m_fHeightOffset = a_fHeightOffset;
     m_vVelocity = TVector4::VEC_ZERO;
     m_iPickupState = 0;
     m_iUnk134 = 0;
@@ -38,7 +38,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_iFrozen = 0;
     m_pCollector = TNULL;
     m_pThrower = TNULL;
-    m_iMessage = a_iUnk160;
+    m_iMessage = a_iMessage;
 
     APickupTuning *pInner = AGameplayData::ms_pSingleton->m_pPickups;
     TFLOAT fRadius = pInner->m_fSearchRadius;
@@ -250,7 +250,7 @@ void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
 
 TSTRIPPED TFLOAT APickup2::UnkStripped() { return -1.0f; }
 
-void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TObject *pObject = &a_rObject;
     if (m_iFrozen != 0 || m_iPickupState == 4 || pObject == TNULL)
@@ -277,16 +277,16 @@ void APickup2::SetPickupCue(TINT a_iUnk)
         m_uiCue = 2;
 }
 
-void APickup2::SetPickupFrozen(TINT a_iUnk)
+void APickup2::SetPickupFrozen(TINT a_iFrozen)
 {
     if (m_pCollector != TNULL)
         CollectByPlayer();
 
     TINT iState = m_iPickupState;
-    m_iFrozen = a_iUnk;
+    m_iFrozen = a_iFrozen;
     TBOOL bSet = TFALSE;
     if (iState != 4 && iState != 1)
         bSet = TTRUE;
     if (bSet != TFALSE)
-        ANTWorldEntityStaticMesh::SetVisible(a_iUnk ^ 1);
+        ANTWorldEntityStaticMesh::SetVisible(a_iFrozen ^ 1);
 }

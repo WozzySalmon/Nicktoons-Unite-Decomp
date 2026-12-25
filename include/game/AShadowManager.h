@@ -23,7 +23,7 @@ class TString8;
 // the list head to itself and loads the shared model.
 class AEntityShadow {
 public:
-    AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fUnk);
+    AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fSize);
     void Update();
     // Clears the shared model pointer (g_pEntityShadowEmitter).
     static void ClearSharedModel();
@@ -80,7 +80,7 @@ class ARingEffect {
 public:
     ARingEffect();
     TINT Update(TFLOAT a_fDeltaTime);
-    void Start(ANTCharEntity *a_pEntity, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
+    void Start(ANTCharEntity *a_pEntity, AParticle *a_pParticles, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fStartScale);
     void Restart();
     void FollowEntity();
     // The ring is free while its timer is not above 0 (AGlowManager::FindFreeRing).

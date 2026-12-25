@@ -117,13 +117,13 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
     }
 }
 
-void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
-    if (a_pUnk != TNULL) {
+    if (a_pActivator != TNULL) {
         const TString8 &strSelf = m_strStopper.GetString8();
         TINT iCompare;
         {
-            TPString8 strOther(a_pUnk->m_strEntityName);
+            TPString8 strOther(a_pActivator->m_strEntityName);
             iCompare = strSelf.CompareNoCase(strOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {

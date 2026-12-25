@@ -14,7 +14,7 @@
 
 class AParticleBurst {
 public:
-    AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk);
+    AParticleBurst(const TPString8 &a_rName, TINT a_iCount, TFLOAT a_fDelay);
     virtual ~AParticleBurst() {}
 
     // Copies the matrix to +0x10 and starts the delay (or bursts at once

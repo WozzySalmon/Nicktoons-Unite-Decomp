@@ -13,8 +13,8 @@
 #include "game/AVladWalkBar.h"
 #include "game/AFonts.h"
 
-AVladWalkBar::AVladWalkBar(void *a_pUnk)
-    : AWalkBarHudElement(a_pUnk)
+AVladWalkBar::AVladWalkBar(void *a_pTrackedCharacter)
+    : AWalkBarHudElement(a_pTrackedCharacter)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pVlad;

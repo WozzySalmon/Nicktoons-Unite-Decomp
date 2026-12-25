@@ -74,7 +74,7 @@ void AFlyingDutchman::GetTargetPosition(TVector4 &a_rOut)
     }
 }
 
-void AFlyingDutchman::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AFlyingDutchman::OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut)
 {
     TString8 oName("L6_CS2", 0);
     AGameStateController::ms_pSingleton->PushState(new ASSeqState(oName, 1));

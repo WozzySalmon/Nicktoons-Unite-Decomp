@@ -21,17 +21,17 @@ public:
     virtual ~AEnemyBoss(); // slot 1, and slot 1 of ATriggerUtil
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TINT CanBeShrunk();                 // slot 40
     virtual TINT CanBeFrozen();                 // slot 56
     virtual void OnIceCubeBroken();                 // slot 59
     virtual void StartKnockback1();                 // slot 99
     virtual TINT CanBeControlled();                 // slot 111
-    virtual void Reset(TINT a_iUnk);                 // slot 147
-    virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
+    virtual void Reset(TINT a_iOpaque);                 // slot 147
+    virtual TINT Stun(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition, TINT a_iForce); // slot 157
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom);                 // slot 159
-    virtual void SetLure(class ADoodleLure *a_pUnk);                 // slot 160
+    virtual void SetLure(class ADoodleLure *a_pLure);                 // slot 160
     virtual TINT HasLureStarted();                 // slot 161
     virtual void SetLureStarted(TBOOL a_bOn);                 // slot 162
     virtual TINT HasLureEnded();                 // slot 163
@@ -47,9 +47,9 @@ public:
     TFLOAT GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius);
     TBOOL UpdateBar();
     void SetHudElement(AHarvesterWalkBar *a_pElement);
-    void SayMaybe(TINT a_iUnk, TINT a_iRange);
+    void SayMaybe(TINT a_iCue, TINT a_iRange);
     void SetBossIdleCue(TINT a_iUnk);
-    void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void SetIdleSound(TINT a_iChance, TFLOAT a_fMinDelay, TFLOAT a_fMaxDelay);
 
     TFLOAT m_fBarDelay;         // 0x400: starts at -1.0
     AHarvesterWalkBar *m_pBossBar;  // 0x404

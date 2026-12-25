@@ -510,9 +510,9 @@ TBOOL ARenderer::ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *
     return TTRUE;
 }
 
-TBOOL ARenderer::IsOnScreen(TVector4 *a_pUnk1, TVector4 *a_pUnk2)
+TBOOL ARenderer::IsOnScreen(TVector4 *a_pPoint, TVector4 *a_pScreen)
 {
-    return ConvertWorldToScreenClipped(a_pUnk1, a_pUnk2, 0.0f, 0.0f, 0.0f, 0.0f) == 0;
+    return ConvertWorldToScreenClipped(a_pPoint, a_pScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0;
 }
 
 // The side codes: 1/2 off the left/right edge, 3/4 off the top/bottom, 5-8

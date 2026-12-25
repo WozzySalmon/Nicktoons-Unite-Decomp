@@ -29,13 +29,13 @@ public:
 
     virtual TINT GetWeaponType();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk);
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged);
     virtual void SetOwner(void *a_pEntity);
-    virtual void SetVisible(TBOOL a_bUnk);
+    virtual void SetVisible(TBOOL a_bVisible);
 
     void SetGloveScale(TFLOAT a_fScale);
     void UpdateGloves();
-    void StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk);
+    void StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fScaleSpeed);
     void InflateGlove(TINT a_iIndex);
     void UpdateInflateEffects(TFLOAT a_fDeltaTime);
     void ReleaseGloves();

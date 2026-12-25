@@ -83,9 +83,9 @@ AVladSchedule::AVladSchedule()
     AppendCustomInterruptToSchedule(1, s_aiInterruptingSchedules, 14);
 }
 
-void AVladSchedule::OnTaskFailed(TINT a_iUnk)
+void AVladSchedule::OnTaskFailed(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x77:
     case 0x78:
     case 0x79:
@@ -94,12 +94,12 @@ void AVladSchedule::OnTaskFailed(TINT a_iUnk)
         ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->StopHelperEffect();
         break;
     }
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AVladSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AVladSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    if (a_iUnk == 0x10) {
+    if (a_iTask == 0x10) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
@@ -108,13 +108,13 @@ void AVladSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
                   ? &s_strL4CS2.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty),
             1));
     } else {
-        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
     }
 }
 
-TBOOL AVladSchedule::StartTask(TINT a_iUnk)
+TBOOL AVladSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x77:
         ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
         return TTRUE;
@@ -137,20 +137,20 @@ TBOOL AVladSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AVladSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x7A: {
         AAIScheduleManager *pManager = m_pManager;
         TFLOAT fTime = pManager->m_fTaskTime;
         TFLOAT fDelta = pManager->m_ppTasks != TNULL
             ? (*pManager->m_ppTasks)[pManager->m_iTaskIndex].m_fTimeLimit : 0.0f;
         if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->GetAttackDelay())
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
     }
     // fall through
     case 0x10:
@@ -160,26 +160,26 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x7B:
     case 0x7C:
         if (IsTaskTimeUp() != 0)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         break;
     case 9:
         if ((((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1) || IsTaskTimeUp() != 0)
             OnTaskFinished(9, 0);
         // fall through
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         break;
     }
 }
 
-void *AVladSchedule::GetScheduleData(TINT a_iUnk)
+void *AVladSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oVladSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oVladSchedules.m_iFirstId + 5);
+    if (a_iSchedule >= g_oVladSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oVladSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oVladSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oVladSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AVladSchedule::StrippedConstant()

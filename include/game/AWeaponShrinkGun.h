@@ -18,7 +18,7 @@ public:
 
     virtual TINT GetWeaponType();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk);
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged);
     void GetMaxTargets();
     void GetAimDirection(TVector4 &a_rVec);
     void StopRays();

@@ -16,7 +16,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual TINT IsVisible(); // slot 17, inline
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual TVector4 GetMarkerPosition(); // slot 70, inline
 
     // TTRUE when a prop may snap to it: its 0xD0 is set or its 0xD4 isn't

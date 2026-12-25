@@ -568,14 +568,14 @@ void ABob::PlayChargeAnimation() {
 
 }
 
-TBOOL ABob::CanAttack(TINT a_iUnk)
+TBOOL ABob::CanAttack(TINT a_iTarget)
 {
     if (m_pAnimatable->IsPlayingAnimation(s_strSwappose.m_oString) != 0
         || (m_iSoaked == 1
             && (m_iFloatingUp == 1 || m_iFloatingDown == 1 || GetState() == 0x90 || GetState() == 0x91
                 || GetState() == 0x8E)))
         return TFALSE;
-    return APlayerEntity::CanAttack(a_iUnk);
+    return APlayerEntity::CanAttack(a_iTarget);
 }
 
 TBOOL ABob::CanJumpAttack()
@@ -594,15 +594,15 @@ TBOOL ABob::CanJumpAttack()
     return APlayerEntity::CanJumpAttack();
 }
 
-void ABob::Attack(TINT a_iUnk)
+void ABob::Attack(TINT a_iCharged)
 {
-    m_iCharged = a_iUnk;
+    m_iCharged = a_iCharged;
     if (m_iSoaked == 0) {
         if (m_iAttackState == 1)
             return;
         switch (m_iWeapon) {
         case 1:
-            if (a_iUnk == 1) {
+            if (a_iCharged == 1) {
                 TBOOL bCharged = ((AWeaponBubbleWand *)m_pBubbleWand)->m_pBomb != TNULL;
                 if (bCharged) {
                     ((AWeaponBubbleWand *)m_pBubbleWand)->ReleaseBubble();
@@ -616,7 +616,7 @@ void ABob::Attack(TINT a_iUnk)
             }
             m_pAnimatable->StopAnimation(s_strWandCharging.m_oString);
             m_pAnimatable->StopAnimation(s_strWandCharged.m_oString);
-            if (!IsPlayerControlled() || a_iUnk == 0) {
+            if (!IsPlayerControlled() || a_iCharged == 0) {
                 m_iAttackState = 1;
                 m_pAnimatable->PlayAnimation(s_strWandFire01.m_oString);
             }
@@ -624,7 +624,7 @@ void ABob::Attack(TINT a_iUnk)
         case 3:
             m_pAnimatable->StopAnimation(s_strSpatulaCharging.m_oString);
             m_pAnimatable->StopAnimation(s_strSpatulaCharged.m_oString);
-            if (!IsPlayerControlled() || a_iUnk == 0) {
+            if (!IsPlayerControlled() || a_iCharged == 0) {
                 m_iAttackState = 1;
                 m_pAnimatable->KillAllAnimations();
                 m_pAnimatable->PlayAnimation(s_strSpatulaFire.m_oString);
@@ -634,7 +634,7 @@ void ABob::Attack(TINT a_iUnk)
             break;
         case 0: {
             TBOOL bCharged = TFALSE;
-            if (a_iUnk != 0 && m_pAnimatable->IsPlayingAnimation(s_strKarateCharged.m_oString))
+            if (a_iCharged != 0 && m_pAnimatable->IsPlayingAnimation(s_strKarateCharged.m_oString))
                 bCharged = TTRUE;
             m_pAnimatable->StopAnimation(s_strKarateCharging.m_oString);
             m_pAnimatable->StopAnimation(s_strKarateCharged.m_oString);
@@ -683,13 +683,13 @@ void ABob::Attack(TINT a_iUnk)
     }
 }
 
-TBOOL ABob::SetWeapon(TINT a_iUnk)
+TBOOL ABob::SetWeapon(TINT a_iState)
 {
     ClearQueuedVoice();
     if (m_pPossessedCharacter != TNULL)
         EndPossession();
 
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 1:
         ((AWeapon *)m_pFoamGloves)->SetVisible(TFALSE);
         ((AWeapon *)m_pBubbleWand)->SetVisible(TTRUE);
@@ -719,13 +719,13 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
         break;
     }
 
-    APlayerEntity::SetWeapon(a_iUnk);
+    APlayerEntity::SetWeapon(a_iState);
     if (GetState() == 2)
         PlayStateAnimation(2);
     return TTRUE;
 }
 
-void ABob::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void ABob::StopActions(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
     if (IsDead() != 0 || m_iThrowingWaterbomb != 0 || IsShielding() != 0)
         return;
@@ -761,7 +761,7 @@ void ABob::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     }
     m_oComponents.m_pMotor->SetMovementLocked(0);
     m_oComponents.m_pMotor->SetSlidingDisabled(0);
-    APlayerEntity::StopActions(a_iUnk1, a_iUnk2, a_iUnk3);
+    APlayerEntity::StopActions(a_pSender, a_iAttack, a_pPosition);
 }
 
 void ABob::DripWater()
@@ -874,12 +874,12 @@ void ABob::CreateSoakedModel()
     oModel->Unk7F05D0AC();
 }
 
-void ABob::PlayStateAnimation(TINT a_iUnk)
+void ABob::PlayStateAnimation(TINT a_iState)
 {
     if (m_iSoaked == 1) {
         if (m_iFloatingDown != 0 || m_iFloatingUp != 0)
             return;
-        switch (a_iUnk) {
+        switch (a_iState) {
         case 2:
             m_pSoakedModel->PlayAnimation(s_strIdleSoaked.m_oString);
             break;
@@ -903,24 +903,24 @@ void ABob::PlayStateAnimation(TINT a_iUnk)
         }
     } else if (m_iWeapon == 0) {
         TBOOL bMoving = m_oComponents.m_pMotor->GetCurrentSpeed() >= g_fKarateMovingSpeed;
-        if (a_iUnk == 2 && ASSeqController::IsSingletonCreated() == TTRUE &&
+        if (a_iState == 2 && ASSeqController::IsSingletonCreated() == TTRUE &&
             !ASSeqController::ms_pSingleton->IsPlaying() && m_pHeldProp == TNULL) {
             if (!m_pAnimatable->IsPlayingAnimation(s_strIdleKarate.m_oString))
                 m_pAnimatable->PlayAnimation(s_strIdleKarate.m_oString);
-        } else if (a_iUnk == 0x14 && !bMoving) {
+        } else if (a_iState == 0x14 && !bMoving) {
             if (!m_pAnimatable->IsPlayingAnimation(g_strJumpUpKarateSTATIC))
                 m_pAnimatable->PlayAnimation(g_strJumpUpKarateSTATIC);
-        } else if (a_iUnk == 0x16 && !bMoving) {
+        } else if (a_iState == 0x16 && !bMoving) {
             if (!m_pAnimatable->IsPlayingAnimation(g_strJumpDownKarateSTATIC))
                 m_pAnimatable->PlayAnimation(g_strJumpDownKarateSTATIC);
-        } else if (a_iUnk == 0x17 && !bMoving) {
+        } else if (a_iState == 0x17 && !bMoving) {
             if (!m_pAnimatable->IsPlayingAnimation(g_strJumpEndKarateSTATIC))
                 m_pAnimatable->PlayAnimation(g_strJumpEndKarateSTATIC);
         } else {
-            APlayerEntity::PlayStateAnimation(a_iUnk);
+            APlayerEntity::PlayStateAnimation(a_iState);
         }
     } else {
-        APlayerEntity::PlayStateAnimation(a_iUnk);
+        APlayerEntity::PlayStateAnimation(a_iState);
     }
 }
 
@@ -1013,21 +1013,21 @@ void ABob::OnDeath()
     APlayerEntity::OnDeath();
 }
 
-void ABob::SetVisible(TINT a_iUnk)
+void ABob::SetVisible(TINT a_iVisible)
 {
-    APlayerEntity::SetVisible(a_iUnk);
+    APlayerEntity::SetVisible(a_iVisible);
     if (m_oComponents.m_pActorComponent->m_iEnabled == 0)
-        SetWeaponVisible(a_iUnk);
+        SetWeaponVisible(a_iVisible);
 }
 
-void ABob::SetWeaponVisible(TINT a_iUnk)
+void ABob::SetWeaponVisible(TINT a_iVisible)
 {
     switch (m_iWeapon) {
     case 1:
-        ((AWeapon *)m_pBubbleWand)->SetVisible(a_iUnk);
+        ((AWeapon *)m_pBubbleWand)->SetVisible(a_iVisible);
         break;
     case 3:
-        ((AWeapon *)m_pDoodleBob)->SetVisible(a_iUnk);
+        ((AWeapon *)m_pDoodleBob)->SetVisible(a_iVisible);
         break;
     case 0:
         ((AWeapon *)m_pFoamGloves)->SetVisible(IsVisible());
@@ -1094,11 +1094,11 @@ void ABob::StopAttack()
     APlayerEntity::StopAttack();
 }
 
-void ABob::UpdateAttackButton(TINT a_iUnk)
+void ABob::UpdateAttackButton(TINT a_iPressed)
 {
-    if (m_iSoaked == 0 && a_iUnk != 0 && GetState() != 0x85 && GetState() != 0x92)
+    if (m_iSoaked == 0 && a_iPressed != 0 && GetState() != 0x85 && GetState() != 0x92)
         m_oComponents.m_pMotor->SetMovementLocked(0);
-    APlayerEntity::UpdateAttackButton(a_iUnk);
+    APlayerEntity::UpdateAttackButton(a_iPressed);
 }
 
 TBOOL ABob::CanAirAttack()
@@ -1280,9 +1280,9 @@ TBOOL ABob::CanUseSpecial()
     return TFALSE;
 }
 
-void ABob::UseSpecial(TINT a_iUnk)
+void ABob::UseSpecial(TINT a_iPressed)
 {
-    if (a_iUnk != 1 && m_iSoaked == 0) {
+    if (a_iPressed != 1 && m_iSoaked == 0) {
         m_oComponents.m_pMotor->StopImmediate();
         m_pAnimatable->PlayAnimation(s_strSwappose.m_oString);
         UseWater(0);
@@ -1318,18 +1318,18 @@ TINT ABob::GetNumIdleAnimations()
     return 0;
 }
 
-TINT ABob::PlayIdleAnimation(TINT a_iUnk)
+TINT ABob::PlayIdleAnimation(TINT a_iIdle)
 {
     switch (m_iWeapon) {
     case 0:
-        if (a_iUnk == 0) {
+        if (a_iIdle == 0) {
             m_pAnimatable->PlayAnimation(s_strKarate01.m_oString);
             return 1;
         }
         break;
     case 1:
     case 3:
-        switch (a_iUnk) {
+        switch (a_iIdle) {
         case 0:
             m_pAnimatable->PlayAnimation(s_strAmusing01.m_oString);
             return 1;

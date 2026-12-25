@@ -22,12 +22,12 @@ public:
     virtual ~AProjectileGruntBomb();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight() { return m_fPhase; }
 
-    void Launch(const TVector4 &a_rUnk20);
+    void Launch(const TVector4 &a_rVelocity);
     void SetFuseSound(TBOOL a_bStart);
     void UpdateFusePitch(TFLOAT a_fDeltaTime);
 

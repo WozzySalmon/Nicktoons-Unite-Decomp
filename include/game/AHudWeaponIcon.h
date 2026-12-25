@@ -9,7 +9,7 @@
 class AHudWeaponIcon : public AGUIFader {
 public:
     // a_pOwner has the weapon at 0x174 and the character at 0x318.
-    AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk);
+    AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle);
     virtual ~AHudWeaponIcon();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnColourAnimationEnd();
@@ -33,7 +33,7 @@ public:
     void SetCharacterAttachment(TINT a_iAnchor, TINT a_iPivot);
     // Switches the first picture between the character's two pictures.
     void SetCharacterMode(TINT a_iMode);
-    void SetTargetAlpha(TFLOAT a_fUnk);
+    void SetTargetAlpha(TFLOAT a_fAlpha);
 
     AGUIFadingPicture *m_pPicture1; // 0xB4
     AGUIFadingPicture *m_pPicture2; // 0xB8

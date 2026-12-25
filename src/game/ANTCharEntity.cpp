@@ -661,14 +661,14 @@ TBOOL ANTCharEntity::HandleAnimationEvents(AAnimatableObject *a_pObject, AAnimat
 // gives it back; otherwise a character that slot 81 says is not under AI
 // passes the hit to its behaviour, and the others flinch, take the
 // knockback (slot 98) and lose health.
-void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
+void ANTCharEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    switch (a_iId) {
+    switch (a_iMessage) {
     case 0x8B:
         if (CanBeControlled()) {
             m_pAnimatable->KillAllAnimations();
             m_oComponents.GetMotor()->SetMovementLocked(0);
-            SetControlled(1, reinterpret_cast<TObject *>(SenderEntity(a_pUnk)));
+            SetControlled(1, reinterpret_cast<TObject *>(SenderEntity(a_pSender)));
             SetState(2, -1.0f);
             return;
         }
@@ -678,44 +678,44 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         return;
     }
     if (!IsPlayerControlled()) {
-        m_oComponents.m_pBehaviour->HandleMessage((TObject *)a_pUnk, a_iId, *a_pOut);
+        m_oComponents.m_pBehaviour->HandleMessage((TObject *)a_pSender, a_iMessage, *a_pPosition);
         return;
     }
     if (IsKnockedBack() == 1)
         return;
-    if (m_fHitCooldown <= 0.0f && (IsEnemyAttack(a_iId) == 1 || IsPropAttack(a_iId) == 1) && !IsDead() &&
-        GetState() != 0x85 && GetState() != 0x86 && (!IsShielding() || ShowsHitEffect(a_iId) == 0)) {
+    if (m_fHitCooldown <= 0.0f && (IsEnemyAttack(a_iMessage) == 1 || IsPropAttack(a_iMessage) == 1) && !IsDead() &&
+        GetState() != 0x85 && GetState() != 0x86 && (!IsShielding() || ShowsHitEffect(a_iMessage) == 0)) {
         StartHitFlash();
-        TVector4 vDir = *a_pOut - GetTranslation();
+        TVector4 vDir = *a_pPosition - GetTranslation();
         vDir.NormaliseXZ();
         AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, GetCentre(), vDir, TTRUE);
         AGlowManager::ms_pSingleton->StartStunRing(this);
-        if (a_pOut != TNULL) {
-            if (a_iId == 0x69) {
-                if (SenderEntity(a_pUnk)->m_iTouchKnockback != 0)
-                    StartKnockback(SenderEntity(a_pUnk)->m_iTouchKnockback, &(GetTranslation() - *a_pOut));
+        if (a_pPosition != TNULL) {
+            if (a_iMessage == 0x69) {
+                if (SenderEntity(a_pSender)->m_iTouchKnockback != 0)
+                    StartKnockback(SenderEntity(a_pSender)->m_iTouchKnockback, &(GetTranslation() - *a_pPosition));
             } else {
-                StartKnockback(GetAttackKnockback(a_iId), &(GetTranslation() - *a_pOut));
+                StartKnockback(GetAttackKnockback(a_iMessage), &(GetTranslation() - *a_pPosition));
             }
-        } else if (SenderEntity(a_pUnk) != TNULL) {
-            if (a_iId == 0x69) {
-                if (SenderEntity(a_pUnk)->m_iTouchKnockback != 0)
-                    StartKnockback(SenderEntity(a_pUnk)->m_iTouchKnockback, &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
+        } else if (SenderEntity(a_pSender) != TNULL) {
+            if (a_iMessage == 0x69) {
+                if (SenderEntity(a_pSender)->m_iTouchKnockback != 0)
+                    StartKnockback(SenderEntity(a_pSender)->m_iTouchKnockback, &(GetTranslation() - SenderEntity(a_pSender)->GetTranslation()));
             } else {
-                StartKnockback(GetAttackKnockback(a_iId), &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
+                StartKnockback(GetAttackKnockback(a_iMessage), &(GetTranslation() - SenderEntity(a_pSender)->GetTranslation()));
             }
         }
-        StopActions((TINT)a_pUnk, a_iId, (TINT)a_pOut);
+        StopActions(a_pSender, a_iMessage, a_pPosition);
         TINT iDamage = 0;
         if (!IsInvulnerable()) {
-            if (a_iId == 0x69) {
-                if (SenderEntity(a_pUnk)->m_iTouchDamage > 0)
-                    iDamage = -SenderEntity(a_pUnk)->m_iTouchDamage;
+            if (a_iMessage == 0x69) {
+                if (SenderEntity(a_pSender)->m_iTouchDamage > 0)
+                    iDamage = -SenderEntity(a_pSender)->m_iTouchDamage;
             } else {
-                iDamage = -GetAttackDamage(a_iId);
+                iDamage = -GetAttackDamage(a_iMessage);
             }
         }
-        switch (GetHitEffectKind(a_iId)) {
+        switch (GetHitEffectKind(a_iMessage)) {
         case 1:
             AddLife(iDamage);
             break;
@@ -726,15 +726,15 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         case 0:
             break;
         }
-    } else if (IsShielding() == 1 && (IsEnemyAttack(a_iId) == 1 || IsPropAttack(a_iId) == 1) &&
+    } else if (IsShielding() == 1 && (IsEnemyAttack(a_iMessage) == 1 || IsPropAttack(a_iMessage) == 1) &&
                IsA(&APlayerEntity::ms_oClass)) {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(this);
         if (!pPlayer->HasUnk2F4()) {
-            TINT iDamage = a_iId == 0x69 ? -SenderEntity(a_pUnk)->m_iTouchDamage : -GetAttackDamage(a_iId);
+            TINT iDamage = a_iMessage == 0x69 ? -SenderEntity(a_pSender)->m_iTouchDamage : -GetAttackDamage(a_iMessage);
             pPlayer->AddEnergy((TINT)(AGameplayData::ms_pSingleton->m_pGeneral->m_fEnergyPerDamage * (TFLOAT)iDamage));
         }
     }
-    if (GetState() == 0x85 && a_iId == 0x68) {
+    if (GetState() == 0x85 && a_iMessage == 0x68) {
         SetState(0x86, -1.0f);
         SetState(2, -1.0f);
         AddLife(-GetAttackDamage(0x68));
@@ -1180,9 +1180,9 @@ void ANTCharEntity::UpdatePendingLife(TFLOAT a_fDeltaTime)
         m_iHealth = m_iMaxHealth;
 }
 
-void ANTCharEntity::AddLife(TINT a_iUnk)
+void ANTCharEntity::AddLife(TINT a_iLife)
 {
-    m_iPendingLife += a_iUnk;
+    m_iPendingLife += a_iLife;
     m_fHitCooldown = 0.75f;
 }
 
@@ -1197,14 +1197,14 @@ TVector4 ANTCharEntity::GetReactionForce(const TVector4 &a_rcVec, AMotorComponen
     return TVector4::VEC_ZERO;
 }
 
-TBOOL ANTCharEntity::SetInvulnerable(TINT a_iUnk)
+TBOOL ANTCharEntity::SetInvulnerable(TINT a_iInvulnerable)
 {
-    m_fInvulnerableTime = a_iUnk == 1 ? m_fInvulnerableDuration : 0.0f;
-    if (m_iInDeathZone == 1 && a_iUnk == 0) {
-        m_iInDeathZone = a_iUnk;
+    m_fInvulnerableTime = a_iInvulnerable == 1 ? m_fInvulnerableDuration : 0.0f;
+    if (m_iInDeathZone == 1 && a_iInvulnerable == 0) {
+        m_iInDeathZone = a_iInvulnerable;
         return 1;
     }
-    m_iInDeathZone = a_iUnk;
+    m_iInDeathZone = a_iInvulnerable;
     return 0;
 }
 
@@ -1541,13 +1541,13 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
     m_oComponents.m_pMotor->SetGravityDisabled(0);
 }
 
-void ANTCharEntity::SetPhasedOut(TINT a_iUnk)
+void ANTCharEntity::SetPhasedOut(TINT a_iPhasedOut)
 {
-    if (m_iPhasedOut != a_iUnk) {
+    if (m_iPhasedOut != a_iPhasedOut) {
         if (IsVisible() != 0)
             AGlowManager::ms_pSingleton->StartGlow(this);
     }
-    m_iPhasedOut = a_iUnk;
+    m_iPhasedOut = a_iPhasedOut;
 }
 
 void ANTCharEntity::ConnectAnimationEvents()
@@ -1556,18 +1556,18 @@ void ANTCharEntity::ConnectAnimationEvents()
     m_oListener210.Connect(&m_pAnimatable->m_oEventEmitter, this, AnimationEventCallback, 0);
 }
 
-void ANTCharEntity::ShowPhased(TINT a_iUnk)
+void ANTCharEntity::ShowPhased(TINT a_iState)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         AModelInstance *pModel = oModel;
-        if (a_iUnk != 0)
+        if (a_iState != 0)
             pModel->m_iFlags |= 8;
         else
             pModel->m_iFlags &= ~8;
     }
     if (m_ucEntityBits & 0x10) {
-        if (a_iUnk != 0)
+        if (a_iState != 0)
             AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
         else
             AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
@@ -1698,7 +1698,7 @@ inline TBOOL ANTCharEntity::CanBeLaunched() { return 0; }
 
 inline TINT ANTCharEntity::Unk7F080474() { return 0; }
 
-inline void ANTCharEntity::SetHoverTime(TFLOAT a_fUnk) { m_fHoverTime = a_fUnk; }
+inline void ANTCharEntity::SetHoverTime(TFLOAT a_fHoverTime) { m_fHoverTime = a_fHoverTime; }
 
 inline TINT ANTCharEntity::CanBeControlled() { return 0; }
 
@@ -1712,7 +1712,7 @@ inline TBOOL ANTCharEntity::AttackDrawsHelp() { return 1; }
 
 inline TINT ANTCharEntity::IsCallingForHelp() { return m_iCallingForHelp; }
 
-inline void ANTCharEntity::SetCallingForHelp(TINT a_iUnk) { m_iCallingForHelp = a_iUnk; }
+inline void ANTCharEntity::SetCallingForHelp(TINT a_iCallingForHelp) { m_iCallingForHelp = a_iCallingForHelp; }
 
 inline TINT ANTCharEntity::CanBeKnockedBack() { return 1; }
 
@@ -1741,7 +1741,7 @@ inline void ANTCharEntity::OnAnimationBreakpoint(AAnimatableObject *, AAnimation
 
 inline void ANTCharEntity::OnAnimationStart(AAnimatableObject *, AAnimationEvent *) {}
 
-inline void ANTCharEntity::StopActions(TINT, TINT, TINT) {}
+inline void ANTCharEntity::StopActions(void *, TINT, const TVector4 *) {}
 
 inline TBOOL ANTCharEntity::IsCharacter() { return 1; }
 

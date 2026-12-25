@@ -38,15 +38,15 @@ public:
     // The speed: the velocity's length in the XZ plane.
     virtual TFLOAT GetCurrentSpeed();
     virtual TFLOAT GetMaxSpeed();
-    virtual void SetMaxSpeed(TFLOAT a_fUnk);
-    virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk);
+    virtual void SetMaxSpeed(TFLOAT a_fMaxSpeed);
+    virtual TINT FindGroundContact(TFLOAT a_fDistance, void *a_pResult);
     virtual TBOOL IsOnGround();
     // m_iGroundState is 1.
     virtual TBOOL IsOnTerrain();
     virtual void GetVelocity(TVector4 &a_rOut);
     virtual void SetVelocity(const TVector4 &a_rVec);
-    virtual void SetGroundFriction(TFLOAT a_fUnk);
-    virtual void SetGroundTraction(TFLOAT a_fUnk);
+    virtual void SetGroundFriction(TFLOAT a_fFriction);
+    virtual void SetGroundTraction(TFLOAT a_fTraction);
     virtual TFLOAT GetFriction();
     virtual TFLOAT GetTraction();
     virtual const TVector4 &GetMoveDirection();
@@ -58,31 +58,31 @@ public:
     virtual TINT MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     // Stores the vector's two values at 0x40 and 0x48.
     virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
-    virtual void Jump(TINT a_iUnk);
-    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    virtual void Jump(TINT a_iForce);
+    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fLift);
     virtual TFLOAT GetPushTime();
     virtual TINT CanJump();
-    virtual void SetJumpDisabled(TINT a_iUnk);
-    virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
+    virtual void SetJumpDisabled(TINT a_iDisabled);
+    virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fTime);
     virtual const TVector4 &GetJumpOverride();
     virtual TINT IsMovementLocked();
-    virtual void SetMovementLocked(TINT a_iUnk);
+    virtual void SetMovementLocked(TINT a_iLocked);
     virtual TBOOL IsGravityEnabled();
-    virtual void SetGravityDisabled(bool a_bUnk);
+    virtual void SetGravityDisabled(bool a_bDisabled);
     virtual TBOOL IsSlidingEnabled();
-    virtual void SetSlidingDisabled(bool a_bUnk);
-    virtual void SetGravityScale(TFLOAT a_fUnk);
-    virtual void SetFaceVelocity(TINT a_iUnk);
-    virtual void SetSteeringEnabled(TINT a_iUnk);
+    virtual void SetSlidingDisabled(bool a_bDisabled);
+    virtual void SetGravityScale(TFLOAT a_fScale);
+    virtual void SetFaceVelocity(TINT a_iFaceVelocity);
+    virtual void SetSteeringEnabled(TINT a_iEnabled);
     virtual TINT IsSteeringEnabled();
     virtual TVector4 GetGroundNormal();
     // Slot 47: clears the push (0x110 and 0x120).
     virtual void ClearPush();
     // Slot 48: stores !a_iUnk at 0x140 (ADanny's state 0x13 turns it on and off).
-    virtual void SetSkiddingDisabled(bool a_bUnk);
+    virtual void SetSkiddingDisabled(bool a_bDisabled);
     virtual TINT IsSkiddingEnabled();
     virtual TINT IsJumpDisabled();
-    virtual void SetIgnoresPlayerSpeed(TINT a_iUnk);
+    virtual void SetIgnoresPlayerSpeed(TINT a_iIgnoresPlayerSpeed);
     virtual void CheckGround();
     // Slot 53: the walk of MoveToGoal (MoveToGoal passes its goal and delta time on):
     // turns and speeds up towards the goal, then asks the move probe
@@ -190,21 +190,21 @@ inline void AGndMotorComponent::ClearPush()
     m_vPush = TVector4::VEC_ZERO;
 }
 inline TINT AGndMotorComponent::IsMovementLocked() { return m_iMovementLocked; }
-inline void AGndMotorComponent::SetMovementLocked(TINT a_iUnk) { m_iMovementLocked = a_iUnk; }
-inline void AGndMotorComponent::SetGravityScale(TFLOAT a_fUnk) { m_fGravityScale = a_fUnk; }
-inline void AGndMotorComponent::SetFaceVelocity(TINT a_iUnk) { m_bFaceVelocity = a_iUnk; }
-inline void AGndMotorComponent::SetSteeringEnabled(TINT a_iUnk) { m_bSteering = a_iUnk; }
+inline void AGndMotorComponent::SetMovementLocked(TINT a_iLocked) { m_iMovementLocked = a_iLocked; }
+inline void AGndMotorComponent::SetGravityScale(TFLOAT a_fScale) { m_fGravityScale = a_fScale; }
+inline void AGndMotorComponent::SetFaceVelocity(TINT a_iFaceVelocity) { m_bFaceVelocity = a_iFaceVelocity; }
+inline void AGndMotorComponent::SetSteeringEnabled(TINT a_iEnabled) { m_bSteering = a_iEnabled; }
 inline TINT AGndMotorComponent::IsSteeringEnabled() { return m_bSteering; }
 inline TBOOL AGndMotorComponent::IsGravityEnabled() { return m_bGravity; }
-inline void AGndMotorComponent::SetGravityDisabled(bool a_bUnk) { m_bGravity = !a_bUnk; }
+inline void AGndMotorComponent::SetGravityDisabled(bool a_bDisabled) { m_bGravity = !a_bDisabled; }
 inline TBOOL AGndMotorComponent::IsSlidingEnabled() { return m_bSliding; }
-inline void AGndMotorComponent::SetSlidingDisabled(bool a_bUnk) { m_bSliding = !a_bUnk; }
-inline void AGndMotorComponent::SetSkiddingDisabled(bool a_bUnk) { m_bSkidding = !a_bUnk; }
+inline void AGndMotorComponent::SetSlidingDisabled(bool a_bDisabled) { m_bSliding = !a_bDisabled; }
+inline void AGndMotorComponent::SetSkiddingDisabled(bool a_bDisabled) { m_bSkidding = !a_bDisabled; }
 inline TINT AGndMotorComponent::IsSkiddingEnabled() { return m_bSkidding; }
-inline void AGndMotorComponent::SetJumpDisabled(TINT a_iUnk) { m_iJumpDisabled = a_iUnk; }
+inline void AGndMotorComponent::SetJumpDisabled(TINT a_iDisabled) { m_iJumpDisabled = a_iDisabled; }
 inline TINT AGndMotorComponent::IsJumpDisabled() { return m_iJumpDisabled; }
-inline void AGndMotorComponent::SetIgnoresPlayerSpeed(TINT a_iUnk) { m_iIgnoresPlayerSpeed = a_iUnk; }
-inline void AGndMotorComponent::SetMaxSpeed(TFLOAT a_fUnk) { m_fMaxSpeed = a_fUnk; }
+inline void AGndMotorComponent::SetIgnoresPlayerSpeed(TINT a_iIgnoresPlayerSpeed) { m_iIgnoresPlayerSpeed = a_iIgnoresPlayerSpeed; }
+inline void AGndMotorComponent::SetMaxSpeed(TFLOAT a_fMaxSpeed) { m_fMaxSpeed = a_fMaxSpeed; }
 inline TFLOAT AGndMotorComponent::GetFriction()
 {
     if (IsOnGround())
@@ -223,7 +223,7 @@ inline void AGndMotorComponent::SetVelocity(const TVector4 &a_rVec) { m_vVelocit
 inline TVector4 &AGndMotorComponent::GetFacing() { return m_vFacing; }
 inline TFLOAT AGndMotorComponent::GetCurrentSpeed() { return m_vVelocity.MagnitudeXZ(); }
 inline const TVector4 &AGndMotorComponent::GetMoveDirection() { return m_vMoveDirection; }
-inline void AGndMotorComponent::SetGroundFriction(TFLOAT a_fUnk) { m_fGroundFriction = a_fUnk; }
-inline void AGndMotorComponent::SetGroundTraction(TFLOAT a_fUnk) { m_fGroundTraction = a_fUnk; }
+inline void AGndMotorComponent::SetGroundFriction(TFLOAT a_fFriction) { m_fGroundFriction = a_fFriction; }
+inline void AGndMotorComponent::SetGroundTraction(TFLOAT a_fTraction) { m_fGroundTraction = a_fTraction; }
 
 #endif

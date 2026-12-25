@@ -33,18 +33,18 @@ ADoodleBobSchedule::ADoodleBobSchedule()
 
 ADoodleBobSchedule::~ADoodleBobSchedule() {}
 
-TBOOL ADoodleBobSchedule::StartTask(TINT a_iUnk)
+TBOOL ADoodleBobSchedule::StartTask(TINT a_iTask)
 {
-    if (a_iUnk == 0x94) {
+    if (a_iTask == 0x94) {
         return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x94);
     } else {
-        return AAISchedule::StartTask(a_iUnk);
+        return AAISchedule::StartTask(a_iTask);
     }
 }
 
-void ADoodleBobSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ADoodleBobSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    if (a_iUnk == 0x94) {
+    if (a_iTask == 0x94) {
         TFLOAT f = m_pManager->GetTaskTimeLimit();
 
         if (f > 0.0f) {
@@ -52,17 +52,17 @@ void ADoodleBobSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             TFLOAT fLimit = m_pManager->GetTaskTimeLimit();
 
             if (fTime > fLimit)
-                OnTaskFinished(a_iUnk, 0);
+                OnTaskFinished(a_iTask, 0);
         }
     } else {
-        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void *ADoodleBobSchedule::GetScheduleData(TINT a_iUnk)
+void *ADoodleBobSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TINT iBase = s_oDoodleBobSchedules.m_iUnk0;
-    TINT iId = a_iUnk;
+    TINT iId = a_iSchedule;
     TINT iFound = 0;
 
     if (iId >= iBase) {
@@ -73,7 +73,7 @@ void *ADoodleBobSchedule::GetScheduleData(TINT a_iUnk)
     if (iFound) {
         return &s_oDoodleBobSchedules.m_oRecord + (iId - iBase);
     } else {
-        return AAISchedule::GetScheduleData(a_iUnk);
+        return AAISchedule::GetScheduleData(a_iSchedule);
     }
 }
 

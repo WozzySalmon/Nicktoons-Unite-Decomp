@@ -144,7 +144,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 
 TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
                                    TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3,
-                                   TFLOAT a_fUnk)
+                                   TFLOAT a_fAngle)
 {
     TVector4 vPosition = a_pParticle->m_vPosition;
     if (m_pData->m_pType->m_uiFlags & 0x10) {
@@ -196,7 +196,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
         return 0;
     }
 
-    TFLOAT fSize = TMath::Lerp(0.70710678f, 1.0f, 2.0f * TMath::Abs(a_fUnk - 0.5f)) * a_pParticle->m_fSize;
+    TFLOAT fSize = TMath::Lerp(0.70710678f, 1.0f, 2.0f * TMath::Abs(a_fAngle - 0.5f)) * a_pParticle->m_fSize;
     AParticleManager *pManager = AParticleManager::ms_pSingleton;
     TVector4 v0, v1, v2, v3;
     v0.Multiply(pManager->m_vCornerBottomLeft, fSize);

@@ -37,11 +37,11 @@
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iUnk)
+ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iFlags)
 {
     m_vCentre = TVector4::VEC_ZERO;
     m_vHalfSize = TVector4::VEC_ZERO;
-    m_iFlags = a_iUnk;
+    m_iFlags = a_iFlags;
     m_pOwner = a_pOwner;
     m_pList = TNULL;
     if (a_pOwner->IsA(&ATerrainSection::ms_oClass) || m_pOwner->IsA(&ACameraCollisionEdge::ms_oClass)) {

@@ -19,11 +19,11 @@ public:
     virtual ~APhaseSoldierBehaviour();
 
     virtual void Tick(TFLOAT a_fDeltaTime);                          // slot 9
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk);             // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed);             // slot 12
     virtual void SelectSchedule();                                      // slot 14
     virtual TFLOAT GetSightRange();                                    // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2);           // slot 33
-    virtual TBOOL IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
+    virtual TBOOL IsWithinAttackRange(TFLOAT a_fScale, ANTWorldEntity *a_pEntity); // slot 56
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3,
                               TINT a_iUnk);                          // slot 60
     virtual TINT GetNumPointsAroundTarget();                                      // slot 61

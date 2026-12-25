@@ -16,7 +16,7 @@ public:
 
     virtual TFLOAT GetMarkerHeight(); // slot 69
     virtual void PlayTalkAnimation();   // slot 84
-    virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);   // slot 94
+    virtual void OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut);   // slot 94
     virtual TINT GetPortrait();   // slot 96
     virtual TINT Unk7F19EB20();   // slot 97
 };

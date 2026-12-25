@@ -80,13 +80,13 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
 
 void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour,
                                    const TCHAR *a_szCreator, const TVector4 &a_rUnk2,
-                                   const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,
-                                   TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
+                                   const TCHAR *a_szWaterProp, TINT a_iLevel, TINT a_iInfinite,
+                                   TFLOAT a_fa_f1, TFLOAT a_fa_f2, TFLOAT a_fa_f3)
 {
     m_fWaterOffset = 0.15f;
     m_pWater = (APropWater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWater::ms_oClass);
 
-    m_pWater->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
+    m_pWater->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iLevel, a_fa_f1, a_iInfinite, a_fa_f2, a_fa_f3);
 
     TString8 strCreator((T2Allocator *)TNULL);
     strCreator = a_szCreator;
@@ -129,10 +129,10 @@ void APropWaterCrater::SetMatrix(const TMatrix44 &a_rcTransform)
     AWorldPropStatic::SetMatrix(a_rcTransform);
 }
 
-void APropWaterCrater::SetVisible(TINT a_iUnk)
+void APropWaterCrater::SetVisible(TINT a_iVisible)
 {
-    m_pWater->SetVisible(a_iUnk);
-    AWorldPropStatic::SetVisible(a_iUnk);
+    m_pWater->SetVisible(a_iVisible);
+    AWorldPropStatic::SetVisible(a_iVisible);
 }
 
 // A stand-in for a function the original linker removed: the -1.0f just

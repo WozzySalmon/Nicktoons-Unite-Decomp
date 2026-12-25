@@ -225,17 +225,17 @@ TBOOL AInGameMainMenuState::OnDeviceInserted(void *a_pInputEvent)
     return TTRUE;
 }
 
-TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
+TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pDevice)
 {
     if (m_pMenu && m_iKind == 5 && AJoinManager::IsSingletonCreated() == TTRUE &&
-        AJoinManager::ms_pSingleton->m_iJoinMode == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
-        return m_pMenu->OnDeviceRemoved(a_pUnk);
+        AJoinManager::ms_pSingleton->m_iJoinMode == 0 && HasFreePlayer(static_cast<TObject *>(a_pDevice)) == TTRUE)
+        return m_pMenu->OnDeviceRemoved(a_pDevice);
     if (m_iKind != 0) {
-        TryJoin(static_cast<TObject *>(a_pUnk), this);
+        TryJoin(static_cast<TObject *>(a_pDevice), this);
         if (ANickToonsWorldState::IsSingletonCreated())
             ANickToonsWorldState::ms_pSingleton->m_iUnk94 = 0;
     } else {
-        return AGameState::OnDeviceRemoved(a_pUnk);
+        return AGameState::OnDeviceRemoved(a_pDevice);
     }
 }
 

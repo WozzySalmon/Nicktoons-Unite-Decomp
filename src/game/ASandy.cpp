@@ -220,13 +220,13 @@ void ASandy::SetState(TINT a_iState, TFLOAT a_fTime)
         m_pAnimatable->PlayAnimation(g_strDeathStart);
 }
 
-void ASandy::PlayStateAnimation(TINT a_iUnk)
+void ASandy::PlayStateAnimation(TINT a_iState)
 {
     if (GetState() == 2) {
         m_fIdleDelay = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
-    ANTCharEntity::PlayStateAnimation(a_iUnk);
+    ANTCharEntity::PlayStateAnimation(a_iState);
 }
 
 void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
@@ -269,7 +269,7 @@ TBOOL ASandy::IsPathOffNetwork()
     return TTRUE;
 }
 
-void ASandy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
+void ASandy::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
     static const TFLOAT s_afTurnSettings[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
     a_rOut = *(const TVector4 *)s_afTurnSettings;
@@ -288,10 +288,10 @@ TBOOL ASandy::IsPlayingFollowMe()
     return m_pAnimatable->IsPlayingAnimation(s_strFollowMe.m_oString);
 }
 
-void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ASandy::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     ASandyBehaviourEscort *pBehaviour = static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour));
-    ASandyCommand *pCommand = static_cast<ASandyCommand *>(a_pUnk2);
+    ASandyCommand *pCommand = static_cast<ASandyCommand *>(a_pData);
     if (pCommand != TNULL) {
         switch (pCommand->m_iCommand) {
         case 0:

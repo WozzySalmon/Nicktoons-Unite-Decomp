@@ -5,8 +5,8 @@
 
 extern const TCHAR *g_apszFrameStyle[];
 
-AGUIHighlightBar::AGUIHighlightBar(TUINT32 a_uiColour, TINT a_iUnk)
-    : AGUIFrame(a_iUnk, a_uiColour, 1, 0, g_apszFrameStyle), m_pFirst(TNULL), m_pSelected(TNULL), m_iMoveToTop(0)
+AGUIHighlightBar::AGUIHighlightBar(TUINT32 a_uiColour, TINT a_iIconColour)
+    : AGUIFrame(a_iIconColour, a_uiColour, 1, 0, g_apszFrameStyle), m_pFirst(TNULL), m_pSelected(TNULL), m_iMoveToTop(0)
 {
 }
 

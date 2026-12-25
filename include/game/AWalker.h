@@ -29,12 +29,12 @@ public:
 
     // Virtual slots, named after AEnemyBoss's / ANTWorldEntity's slot.
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual TBOOL UpdateSequenceAnimation(void *a_pUnk); // slot 76
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98 (inline)
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98 (inline)
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual AWalkerBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
@@ -42,12 +42,12 @@ public:
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145 (inline)
-    virtual void Reset(TINT a_iUnk); // slot 147
-    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
-    virtual void SetFrozen(TINT a_iUnk); // slot 156
+    virtual void Reset(TINT a_iOpaque); // slot 147
+    virtual void ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void SetFrozen(TINT a_iFrozen); // slot 156
 
     // Helpers, all before the unit's static initialiser.
-    void SetCaughtPlayer(TINT a_iUnk1, TINT a_iUnk2);
+    void SetCaughtPlayer(TINT a_iPlayerCaught, TINT a_iCaughtPlayer);
     void UpdatePhase(TFLOAT a_fDeltaTime);
     void SetPhase(TINT a_iState);
     void GrabPlayerInHand();

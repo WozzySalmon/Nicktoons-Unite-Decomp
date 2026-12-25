@@ -21,9 +21,9 @@ void AGorillaBehaviour::SelectSchedule()
     }
 }
 
-void AGorillaBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void AGorillaBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
-    if (IsEnemyAttack(a_iId) && a_iId != 0x37 && a_iId != 0x36) {
+    if (IsEnemyAttack(a_iMessage) && a_iMessage != 0x37 && a_iMessage != 0x36) {
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AGorillaSchedule>()->StartSchedule(0x88);
         AGlowManager::ms_pSingleton->StartStunRing((ANTCharEntity *)m_pOwner);
     }

@@ -39,13 +39,13 @@ public:
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TVector4 GetCentre(); // slot 29
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void PostCreate(); // slot 35
     virtual void UpdateAttachments(); // slot 55
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138

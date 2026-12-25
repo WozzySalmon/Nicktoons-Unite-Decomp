@@ -132,13 +132,13 @@ void APropPickupable::ProcessParams(AEntityParams *a_pProperties)
 }
 
 void APropPickupable::CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector,
-                            const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC)
+                            const TCHAR *a_szName, TINT a_iBreakOnThrow, TINT a_iCanBeThrown)
 {
     TMatrix44 oMatrix = *reinterpret_cast<const TMatrix44 *>(a_pVectors);
     TVector4 oVec = *a_pVector;
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
-    m_iBreakOnThrow = a_iUnk18C;
-    m_iCanBeThrown = a_iUnk1FC;
+    m_iBreakOnThrow = a_iBreakOnThrow;
+    m_iCanBeThrown = a_iCanBeThrown;
     PostCreate();
 }
 
@@ -280,13 +280,13 @@ static inline TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rc
     return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z;
 }
 
-void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
+void APropPickupable::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    switch (a_iId) {
+    switch (a_iMessage) {
     case 0x88:
         // Picked up: remember the holder.
         m_iPickupState = 1;
-        m_pThrower = &AsWorldEntity(*static_cast<TObject *>(a_pObject));
+        m_pThrower = &AsWorldEntity(*static_cast<TObject *>(a_pSender));
         return;
     case 0x89:
     case 0x8A: {
@@ -338,7 +338,7 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
             m_vPropVelocity = m_pThrower->GetFacing();
             m_vPropVelocity.w = 1.0f;
             m_vPropVelocity.NormaliseXZ();
-            if (a_iId == 0x89) {
+            if (a_iMessage == 0x89) {
                 m_vPropVelocity.x *= 1.5f;
                 m_vPropVelocity.z *= 1.5f;
                 m_vPropVelocity.y = -1.5f;
@@ -353,7 +353,7 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
     done:
         m_ucEntityBits |= 0x40;
         m_iOnGround = 0;
-        m_iThrown = a_iId == 0x8A;
+        m_iThrown = a_iMessage == 0x8A;
         m_iIgnoresThrower = 1;
         m_fRespawnTime = 5.0f;
         m_iRespawnState = 1;
@@ -367,10 +367,10 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
     }
 }
 
-void APropPickupable::SetHeldLook(TINT a_iUnk)
+void APropPickupable::SetHeldLook(TINT a_iHeld)
 {
-    m_iHeldLook = a_iUnk;
-    TINT iFlag = a_iUnk;
+    m_iHeldLook = a_iHeld;
+    TINT iFlag = a_iHeld;
     if (iFlag != 0) {
         TBOOL bPlain;
         {
@@ -388,7 +388,7 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
         else
             pModel->m_iFlags &= ~8;
     }
-    if (a_iUnk == 1) {
+    if (a_iHeld == 1) {
         m_pCollision->m_iFlags = 0x10;
         m_iCollisionFlags = 0x50;
     } else {

@@ -112,14 +112,14 @@ void APickupDamageBoost::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
+void APickupDamageBoost::SetPickupFrozen(TINT a_iFrozen)
 {
-    APickupSphere::SetPickupFrozen(a_iUnk);
+    APickupSphere::SetPickupFrozen(a_iFrozen);
     TBOOL bUnk = (m_iPickupState != 4 && m_iPickupState != 1);
     if (bUnk) {
         for (TINT i = 0; i < 3; i++)
-            m_aEffects[i].SetVisible(a_iUnk ^ 1);
-        if (a_iUnk != 0) {
+            m_aEffects[i].SetVisible(a_iFrozen ^ 1);
+        if (a_iFrozen != 0) {
             if (m_ucEntityBits & 0x10) {
                 for (TINT i = 0; i < 3; i++)
                     m_aEffects[i].SetVisible(0);

@@ -21,16 +21,16 @@ AProjectileRemedy::AProjectileRemedy()
 
 AProjectileRemedy::~AProjectileRemedy() {}
 
-void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileRemedy::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
     m_fTimeLeft = 1.0f;
 
-    TVector4 oDirection(a_rUnk20);
+    TVector4 oDirection(a_rcVelocity);
     oDirection.Normalise();
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strRemedyProjectile, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -38,7 +38,7 @@ void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strRemedyProjectile);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
-            m_pParticle->m_vPosition = a_rUnk10;
+            m_pParticle->m_vPosition = a_rcPosition;
             m_pParticle->m_uiColour = 0xFFFFFFFF;
         }
     }

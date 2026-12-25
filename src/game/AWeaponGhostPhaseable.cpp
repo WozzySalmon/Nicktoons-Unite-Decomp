@@ -49,14 +49,14 @@ void AWeaponGhostPhaseable::Update(TFLOAT a_fDeltaTime)
 {
 }
 
-void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
+void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bGhostly)
 {
-    m_bGhostly = a_bUnk;
+    m_bGhostly = a_bGhostly;
     if (m_bGhostly == TFALSE) {
         TINT iUnk14 = 0x41;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags &= ~8;
-        m_pRayCallback->m_iPhasedOut = a_bUnk;
+        m_pRayCallback->m_iPhasedOut = a_bGhostly;
         m_iCollisionMask = iUnk14;
     }
     else {

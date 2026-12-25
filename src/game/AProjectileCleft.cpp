@@ -128,18 +128,18 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileCleft::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
     m_iHasFireCrack = 0;
-    m_vLastFireCrack = a_rUnk10;
+    m_vLastFireCrack = a_rcPosition;
     m_fTrailTime = 0.0f;
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        g_strCleftguyFragments, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
+        g_strCleftguyFragments, a_rcPosition, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
         m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strCleftguyFragments);
         m_fEmitRemainder = 0.0f;
@@ -149,10 +149,10 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     }
 }
 
-void AProjectileCleft::SetUp(TFLOAT a_fUnk44, void *a_pUnk40)
+void AProjectileCleft::SetUp(TFLOAT a_fTimeLeft, void *a_pShooter)
 {
-    m_pShooter = (ANTWorldEntity *)a_pUnk40;
-    m_fTimeLeft = a_fUnk44;
+    m_pShooter = (ANTWorldEntity *)a_pShooter;
+    m_fTimeLeft = a_fTimeLeft;
 }
 
 void AProjectileCleft::Finish()

@@ -30,15 +30,15 @@ public:
     virtual void ResetComponent(); // slot 8
     // AGiantClamSchedule::GetScheduleData uses this slot's id and returns the schedule-table
     // record.
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual TBOOL StartSchedule(TINT a_iSchedule); // slot 12
     // AGiantClamSchedule::UpdateTask calls slot 15 with (id, 0).
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
     // Slots 15 and 16 are inherited from AAISchedule; this unit overrides
     // them.
-    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk);
-    virtual TBOOL StartTask(TINT a_iUnk);
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext);
+    virtual TBOOL StartTask(TINT a_iTask);
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
     // AGiantClamSchedule::UpdateTask calls slot 18 and tests its result.
     virtual TBOOL IsTaskTimeUp(); // slot 18
     virtual TFLOAT GetAttackWaitTime(); // slot 19: the original returns a float in f1

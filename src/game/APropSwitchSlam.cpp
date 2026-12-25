@@ -37,18 +37,18 @@ APropSwitchSlam::~APropSwitchSlam()
     }
 }
 
-void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropSwitchSlam::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iSwitched != 0)
         return;
-    switch (a_iKey) {
+    switch (a_iMessage) {
     case 0x28:
     case 0x29:
     case 0x2A:
     case 0x2B:
         if (m_pSlamAnimation)
             m_pAnimatable->PlayAnimation(g_strHit);
-        APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
+        APropSwitch::HandleMessage(a_pSender, 0x71, a_pPosition);
         m_iSwitched = 1;
         break;
     }

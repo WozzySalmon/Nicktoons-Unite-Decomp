@@ -31,10 +31,10 @@ public:
     void OnOpened();
     void EndRemedy();
     void CancelRemedy();
-    void SetLocatorBone(TINT a_iUnk);
+    void SetLocatorBone(TINT a_iLocatorBone);
     void ResetLocatorBone();
     void UpdateGlowBillboard();
-    void SetRemedyActive(TINT a_iUnk);
+    void SetRemedyActive(TINT a_iActive);
     void StartHealBeam();
     void SetRemedyVisible(TINT a_iUnk);
     void CreateAnimations();

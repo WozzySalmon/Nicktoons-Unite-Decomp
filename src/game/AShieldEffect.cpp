@@ -13,14 +13,14 @@
 
 extern const TFLOAT g_fPi;
 
-AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
-    : m_fEffectTime(0.0f), m_iRunning(0), m_iHitSound(-1), m_iAttacker(0), m_fRadius(a_fUnk)
+AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fRadius)
+    : m_fEffectTime(0.0f), m_iRunning(0), m_iHitSound(-1), m_iAttacker(0), m_fRadius(a_fRadius)
 {
     m_refModel0 = AModelManager::ms_pSingleton->CreateInstance(a_rName);
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
     m_refModel0->SetVisible(0);
     m_refModel0->SetBlendModeAlpha();
-    m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
+    m_refModel0->m_vScale = TVector4(a_fRadius, a_fRadius, a_fRadius, 1.0f);
     m_refModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_shieldflash", 0));
     m_refModel->SetMatrix(TMatrix44::IDENTITY);
     m_refModel->SetVisible(0);
@@ -47,7 +47,7 @@ void AShieldEffect::SetPosition(const TVector4 &a_rcPosition)
     m_refModel->SetPosition(a_rcPosition + m_vOffset);
 }
 
-void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker)
 {
     TVector4 vDir = *a_pUnk;
     vDir.Substract(a_rcPosition);
@@ -68,7 +68,7 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
     m_refModel->SetVisible(1);
     m_refModel->SetOpacity(0.0f);
     m_iRunning = 1;
-    m_iAttacker = (TINT)a_pUnk2;
+    m_iAttacker = (TINT)a_pAttacker;
     m_fEffectTime = 0.75f;
     if (m_iHitSound != -1)
         ASoundManager::ms_pSingleton->PlayCue3D(m_iHitSound, a_pUnk->AsVector3(), -1.0f);
@@ -127,8 +127,8 @@ TFLOAT AShieldEffect::GetOpacity()
     return fResult;
 }
 
-void AShieldEffect::SetScale(TFLOAT a_fUnk)
+void AShieldEffect::SetScale(TFLOAT a_fRadius)
 {
-    m_fRadius = a_fUnk;
-    m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
+    m_fRadius = a_fRadius;
+    m_refModel0->m_vScale = TVector4(a_fRadius, a_fRadius, a_fRadius, 1.0f);
 }

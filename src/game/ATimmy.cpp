@@ -448,12 +448,12 @@ void ATimmy::PlayChargeAnimation()
     }
 }
 
-TBOOL ATimmy::CanAttack(TINT a_iUnk)
+TBOOL ATimmy::CanAttack(TINT a_iTarget)
 {
-    return APlayerEntity::CanAttack(a_iUnk);
+    return APlayerEntity::CanAttack(a_iTarget);
 }
 
-void ATimmy::Attack(TINT a_iUnk)
+void ATimmy::Attack(TINT a_iCharged)
 {
     if (m_iChargeState == 1 && m_iWeapon == 3 &&
         !m_pAnimatable->IsPlayingAnimation(g_strFreezeCharging.m_oString) &&
@@ -468,7 +468,7 @@ void ATimmy::Attack(TINT a_iUnk)
     m_pAnimatable->StopAnimation(g_strSlamChargingO.m_oString);
     m_pAnimatable->StopAnimation(g_strSlamChargedO.m_oString);
     m_pAnimatable->StopAnimation(g_strSlamCharged.m_oString);
-    m_iCharged = a_iUnk;
+    m_iCharged = a_iCharged;
     if (IsPlayerControlled() && m_iChargeState != 0 && m_iWeapon != 0)
         return;
     switch (m_iWeapon) {
@@ -583,11 +583,11 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
     return APlayerEntity::SetWeapon(a_iState);
 }
 
-void ATimmy::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void ATimmy::StopActions(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
     if (!IsDead() && !IsShielding()) {
         StopAttack();
-        APlayerEntity::StopActions(a_iUnk1, a_iUnk2, a_iUnk3);
+        APlayerEntity::StopActions(a_pSender, a_iAttack, a_pPosition);
     }
 }
 
@@ -737,11 +737,11 @@ void ATimmy::UpdateAttackState()
     }
 }
 
-void ATimmy::SetVisible(TINT a_iUnk)
+void ATimmy::SetVisible(TINT a_iVisible)
 {
-    APlayerEntity::SetVisible(a_iUnk);
+    APlayerEntity::SetVisible(a_iVisible);
     if (m_pActiveWeapon)
-        m_pActiveWeapon->SetVisible(a_iUnk);
+        m_pActiveWeapon->SetVisible(a_iVisible);
 }
 
 void ATimmy::OnDeath()
@@ -754,13 +754,13 @@ void ATimmy::OnDeath()
     APlayerEntity::OnDeath();
 }
 
-void ATimmy::SetHumanControlled(TINT a_iUnk)
+void ATimmy::SetHumanControlled(TINT a_iControlled)
 {
     if (m_pRemedy560) {
         EndRemedy();
         m_fRemedyTime = -1.0f;
     }
-    APlayerEntity::SetHumanControlled(a_iUnk);
+    APlayerEntity::SetHumanControlled(a_iControlled);
 }
 
 void ATimmy::StopAttack()
@@ -800,10 +800,10 @@ void ATimmy::StopAttack()
     APlayerEntity::StopAttack();
 }
 
-void ATimmy::SetWeaponVisible(TBOOL a_bUnk)
+void ATimmy::SetWeaponVisible(TBOOL a_bVisible)
 {
     if (m_pActiveWeapon)
-        m_pActiveWeapon->SetVisible(a_bUnk);
+        m_pActiveWeapon->SetVisible(a_bVisible);
 }
 
 TINT ATimmy::GetTouchAttack(TINT a_iState)
@@ -885,16 +885,16 @@ TBOOL ATimmy::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
     return TFALSE;
 }
 
-void ATimmy::UpdateAttackButton(TINT a_iUnk)
+void ATimmy::UpdateAttackButton(TINT a_iPressed)
 {
-    if ((m_iComboStep == 1 || m_iComboStep == 2) && a_iUnk == 1 && IsJumpState(GetState()) == 0) {
+    if ((m_iComboStep == 1 || m_iComboStep == 2) && a_iPressed == 1 && IsJumpState(GetState()) == 0) {
         m_iCharging = 0;
         if (m_iChargeAnimation == 1)
             StopAttack();
         if (HasEnergy(GetCurrentWeapon()->GetShotCost(0, 0)) == 1)
             Attack(0);
     } else {
-        APlayerEntity::UpdateAttackButton(a_iUnk);
+        APlayerEntity::UpdateAttackButton(a_iPressed);
     }
 }
 
@@ -911,16 +911,16 @@ void ATimmy::SetState(TINT a_iState, TFLOAT a_fTime)
     }
 }
 
-void ATimmy::PlayStateAnimation(TINT a_iUnk)
+void ATimmy::PlayStateAnimation(TINT a_iState)
 {
-    if (m_iWeapon != 2 || a_iUnk != 0x84) {
-        if (a_iUnk == 0xAB) {
+    if (m_iWeapon != 2 || a_iState != 0x84) {
+        if (a_iState == 0xAB) {
             if (!m_pAnimatable->IsPlayingAnimation(g_strOpenValve.m_oString)) {
                 m_pAnimatable->PlayAnimation(g_strOpenValve.m_oString);
                 SetStateTimeOut(m_pAnimatable->GetAnimationDuration(g_strOpenValve.m_oString));
             }
         } else if (m_oComponents.m_pActorComponent->m_iEnabled != 0) {
-            switch (a_iUnk) {
+            switch (a_iState) {
             case 2:
                 if (!m_pAnimatable->IsPlayingAnimation(g_strIdleSS.m_oString)) { m_pAnimatable->PlayAnimation(g_strIdleSS.m_oString); return; }
                 break;
@@ -931,11 +931,11 @@ void ATimmy::PlayStateAnimation(TINT a_iUnk)
                 if (!m_pAnimatable->IsPlayingAnimation(g_strRunSS.m_oString)) { m_pAnimatable->PlayAnimation(g_strRunSS.m_oString); return; }
                 break;
             default:
-                APlayerEntity::PlayStateAnimation(a_iUnk);
+                APlayerEntity::PlayStateAnimation(a_iState);
                 return;
             }
         } else {
-            APlayerEntity::PlayStateAnimation(a_iUnk);
+            APlayerEntity::PlayStateAnimation(a_iState);
         }
     }
 }
@@ -1031,9 +1031,9 @@ TBOOL ATimmy::CanUseRemedy()
     return TFALSE;
 }
 
-TINT ATimmy::UseTarget(void *a_pUnk)
+TINT ATimmy::UseTarget(void *a_pValve)
 {
-    ANTWorldEntity *pValve = (ANTWorldEntity *)a_pUnk;
+    ANTWorldEntity *pValve = (ANTWorldEntity *)a_pValve;
     if (pValve != TNULL && pValve->IsA(&APropValve::ms_oClass) && m_iWeapon == 2) {
         TVector4 vDir = pValve->GetFacing();
         vDir.Normalise();
@@ -1044,10 +1044,10 @@ TINT ATimmy::UseTarget(void *a_pUnk)
         vDir.Multiply(-1.0f);
         WalkTo(&m_vValveTarget, &vDir);
         m_iTurningValve = 1;
-        m_pValve = a_pUnk;
+        m_pValve = a_pValve;
         return 1;
     }
-    return APlayerEntity::UseTarget(a_pUnk);
+    return APlayerEntity::UseTarget(a_pValve);
 }
 AWeapon *ATimmy::GetCurrentWeapon()
 {
@@ -1066,9 +1066,9 @@ TINT ATimmy::CanUseSpecial()
     return CanUseRemedy();
 }
 
-void ATimmy::UseSpecial(TINT a_iUnk)
+void ATimmy::UseSpecial(TINT a_iPressed)
 {
-    if (a_iUnk != 0) {
+    if (a_iPressed != 0) {
         EndRemedy();
         m_fRemedyTime = -1.0f;
     } else {
@@ -1091,14 +1091,14 @@ TINT ATimmy::GetNumIdleAnimations()
     }
 }
 
-TINT ATimmy::PlayIdleAnimation(TINT a_iUnk)
+TINT ATimmy::PlayIdleAnimation(TINT a_iIdle)
 {
     if (m_iWeapon == 2) {
         m_pAnimatable->PlayAnimation(g_strAmusing01.m_oString);
-        m_iShownModel = a_iUnk;
+        m_iShownModel = a_iIdle;
         return 1;
     }
-    switch (a_iUnk) {
+    switch (a_iIdle) {
     case 0:
         m_pAnimatable->PlayAnimation(g_strAmusing01.m_oString);
         return 1;

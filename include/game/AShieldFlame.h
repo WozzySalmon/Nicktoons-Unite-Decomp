@@ -14,7 +14,7 @@ public:
     AShieldFlame();
     ~AShieldFlame();
     void Set(TINT a_iIndex, TFLOAT a_fValue);
-    void SetVisible(TINT a_iUnk);
+    void SetVisible(TINT a_iVisible);
     void SetMatrix(const TMatrix44 &a_rMatrix);
     void UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond);
     void SetPosition(const TVector4 &a_rPosition);

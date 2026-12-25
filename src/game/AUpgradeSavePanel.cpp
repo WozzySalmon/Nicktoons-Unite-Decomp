@@ -13,8 +13,8 @@
 
 // --- AUpgradeSavePanel ---
 
-AUpgradeSavePanel::AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk)
-    : AUpgradePanel(a_pState), m_iPanelAnswer(13), m_iSaveSlot(g_oTheApp.m_iSaveSlot), m_iUnk94(0), m_iSucceeded(a_iUnk),
+AUpgradeSavePanel::AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iSucceeded)
+    : AUpgradePanel(a_pState), m_iPanelAnswer(13), m_iSaveSlot(g_oTheApp.m_iSaveSlot), m_iUnk94(0), m_iSucceeded(a_iSucceeded),
       m_pSaveState(TNULL), m_iAnswer(0)
 {
     OpenSaveState();

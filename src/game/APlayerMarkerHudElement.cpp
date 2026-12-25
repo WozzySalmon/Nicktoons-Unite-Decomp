@@ -24,12 +24,12 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-APlayerMarkerHudElement::APlayerMarkerHudElement(TINT a_iUnk)
+APlayerMarkerHudElement::APlayerMarkerHudElement(TINT a_iCharacter)
     : AHudElement(2)
 {
     m_iFadingOut = 0;
     m_fFadeOutDelay = 0.0f;
-    m_iCharacter = a_iUnk;
+    m_iCharacter = a_iCharacter;
     m_pText = TNULL;
     m_iMarkerShown = 0;
     m_iTextShown = 0;
@@ -106,17 +106,17 @@ void APlayerMarkerHudElement::Hide()
     m_bCurrentlyVisible = TFALSE;
 }
 
-void APlayerMarkerHudElement::ShowMarker(TINT a_iUnk)
+void APlayerMarkerHudElement::ShowMarker(TINT a_iMarkerShown)
 {
-    m_iMarkerShown = a_iUnk;
-    if (a_iUnk != 1 || AInGameHud::ms_pSingleton->IsFlyThroughPlaying() != 1)
-        ShowText(a_iUnk);
+    m_iMarkerShown = a_iMarkerShown;
+    if (a_iMarkerShown != 1 || AInGameHud::ms_pSingleton->IsFlyThroughPlaying() != 1)
+        ShowText(a_iMarkerShown);
 }
 
-void APlayerMarkerHudElement::StartFadeOut(TINT a_iUnk, TFLOAT a_fUnk)
+void APlayerMarkerHudElement::StartFadeOut(TINT a_iFadingOut, TFLOAT a_fFadeOutDelay)
 {
-    m_iFadingOut = a_iUnk;
-    m_fFadeOutDelay = a_fUnk;
+    m_iFadingOut = a_iFadingOut;
+    m_fFadeOutDelay = a_fFadeOutDelay;
 }
 
 void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
@@ -235,10 +235,10 @@ TFLOAT APlayerMarkerHudElement::UnkStripped(const TCHAR **a_ppTop, const TCHAR *
     return (TFLOAT)a_iValue;
 }
 
-void APlayerMarkerHudElement::ShowText(TINT a_iUnk)
+void APlayerMarkerHudElement::ShowText(TINT a_iTextShown)
 {
-    m_iTextShown = a_iUnk;
-    if (a_iUnk == 1) {
+    m_iTextShown = a_iTextShown;
+    if (a_iTextShown == 1) {
         ShowArrow(0);
         m_pText->m_uiFlags |= 1;
     } else {
@@ -246,25 +246,25 @@ void APlayerMarkerHudElement::ShowText(TINT a_iUnk)
     }
 }
 
-void APlayerMarkerHudElement::ShowArrow(TINT a_iUnk)
+void APlayerMarkerHudElement::ShowArrow(TINT a_iArrowShown)
 {
-    m_iArrowShown = a_iUnk;
+    m_iArrowShown = a_iArrowShown;
     if (m_pPicture1 != TNULL) {
-        if (a_iUnk == 1)
+        if (a_iArrowShown == 1)
             m_pPicture1->m_uiFlags |= 1;
         else
             m_pPicture1->m_uiFlags &= ~1;
-        if (a_iUnk == 1) {
+        if (a_iArrowShown == 1) {
             ShowText(0);
             m_pPicture1->m_oPicture.m_iColour = -1;
         }
     }
     if (m_pPicture2 != TNULL) {
-        if (a_iUnk == 1)
+        if (a_iArrowShown == 1)
             m_pPicture2->m_uiFlags |= 1;
         else
             m_pPicture2->m_uiFlags &= ~1;
-        if (a_iUnk == 1)
+        if (a_iArrowShown == 1)
             m_pPicture2->m_oPicture.m_iColour = -1;
     }
 }

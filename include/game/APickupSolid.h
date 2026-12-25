@@ -20,7 +20,7 @@ public:
     // forwarded arguments and a_iUnk = 0. The default one is inline: the
     // create functions call only AWorldPropStatic::AWorldPropStatic before setting this class's
     // three vtable pointers.
-    APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUnk110);
+    APickupSolid(TINT a_iMessage, const TString8 &a_rName, TFLOAT a_fHeightOffset);
     // TSTRIPPED keeps the out-of-line copy of this inline constructor out of
     // the unit: the original creates it inline in the two create functions,
     // with no separate function between the static initialiser and dtor.

@@ -18,7 +18,7 @@ public:
 
     virtual TINT GetWeaponType();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Fire(const TVector4 &a_rDirection, TBOOL a_bUnk);
+    virtual void Fire(const TVector4 &a_rDirection, TBOOL a_bCharged);
     virtual void SetOwner(void *a_pEntity);
     virtual void StopCharge();
     virtual void StartCharge();

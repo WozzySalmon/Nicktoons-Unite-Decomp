@@ -69,9 +69,9 @@ public:
     virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     void SetOrderTable(void *a_pUnk, TINT a_iUnk);
-    void SetUVMode(TINT a_iUnk);
+    void SetUVMode(TINT a_iUVMode);
     void SetUVOffset(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1);
-    void SetUVWrap(TINT a_iIndex, TINT a_iUnk);
+    void SetUVWrap(TINT a_iIndex, TINT a_iUVWrap);
 
     void *m_pOrderTable;             // 0x54
     TVector2 m_aUVOffsets[5];       // 0x58
@@ -89,7 +89,7 @@ public:
     virtual TBOOL Render();
     virtual void OnDestroy();
 
-    TBOOL Create(void *a_pUnk);
+    TBOOL Create(void *a_pMeshData);
 
     void *m_pMeshData;             // 0x20
     TUINT8 m_aUnk24[0x4];       // 0x24

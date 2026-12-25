@@ -21,7 +21,7 @@ public:
     // Slot 33 in the primary vtable. The original's override takes no
     // arguments that its code reads; its recorded signature is kept here so
     // that it replaces the parent's slot.
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition);
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual TBOOL CanInteract(); // slot 48
 

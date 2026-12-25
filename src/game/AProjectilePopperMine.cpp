@@ -379,7 +379,7 @@ void AProjectilePopperMine::StartFalling()
         g_strDustPuff, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectilePopperMine::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
     if (!m_pBody) {
         m_pBody = AModelManager::ms_pSingleton->CreateInstance(TString8("planktonpoppermine"));
@@ -402,8 +402,8 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a
     m_fSpinSpeedX = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
     m_fSpinSpeedY = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
 
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
     m_iMineState = 1;

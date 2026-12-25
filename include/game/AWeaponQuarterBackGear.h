@@ -23,14 +23,14 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void SetOwner(void *a_pEntity);
     virtual void StopCharge();
-    virtual void SetVisible(TBOOL a_bUnk);
+    virtual void SetVisible(TBOOL a_bVisible);
 
     void StartDash(const TVector4 &a_rDirection, TBOOL a_bUnk);
     void StartRun();
     void ResetGear();
     void StopRun();
     void TryDashAtTarget();
-    void SetEquipped(TINT a_iUnk);
+    void SetEquipped(TINT a_iEquipped);
     void PlayWearAnimation(TINT a_iUnk);
     void UpdateHelmet();
     void UpdateDashDust(TFLOAT a_fDeltaTime);

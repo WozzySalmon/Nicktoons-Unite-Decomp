@@ -22,18 +22,18 @@ extern TPString8 g_strDropglowMegahealth;
 // A free helper in game/ADoomsdayTrooper.cpp: the word at a_pUnk differs from
 // a_iUnk. The pickup passes the address of each model pointer.
 
-APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TString8 &a_rName2,
+APickupSphere::APickupSphere(TINT a_iMessage, const TString8 &a_rName, const TString8 &a_rName2,
                              const TString8 &a_rName3, const TVector4 &a_rVector,
-                             TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4,
-                             TFLOAT a_fUnk5, TFLOAT a_fUnk6, TFLOAT a_fUnk7, TFLOAT a_fUnk8)
-    : APickup2(a_iUnk160, a_rName, 1, a_fUnk4)
+                             TFLOAT a_fParticleScale, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fHeightOffset,
+                             TFLOAT a_fSpin1, TFLOAT a_fSpin2, TFLOAT a_fTurnSpeed1, TFLOAT a_fTurnSpeed2)
+    : APickup2(a_iMessage, a_rName, 1, a_fHeightOffset)
     , m_oHover(a_fUnk2, a_fUnk3, 30.0f)
     , m_oGroundParticle()
-    , m_fParticleScale(a_fUnk1)
-    , m_fSpin1(a_fUnk5)
-    , m_fSpin2(a_fUnk6)
-    , m_fTurnSpeed1(a_fUnk7)
-    , m_fTurnSpeed2(a_fUnk8)
+    , m_fParticleScale(a_fParticleScale)
+    , m_fSpin1(a_fSpin1)
+    , m_fSpin2(a_fSpin2)
+    , m_fTurnSpeed1(a_fTurnSpeed1)
+    , m_fTurnSpeed2(a_fTurnSpeed2)
     , m_iEffectRunning(1)
 {
     m_aModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
@@ -236,15 +236,15 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void APickupSphere::SetPickupFrozen(TINT a_iUnk)
+void APickupSphere::SetPickupFrozen(TINT a_iFrozen)
 {
-    APickup2::SetPickupFrozen(a_iUnk);
+    APickup2::SetPickupFrozen(a_iFrozen);
     TINT iState = m_iPickupState;
     TBOOL bValid = (iState == 4 || iState == 1) ? TFALSE : TTRUE;
     if (bValid == 0)
         return;
 
-    if (a_iUnk != 0) {
+    if (a_iFrozen != 0) {
         if ((m_ucEntityBits & 0x10) != 0 && g_pPickupGlowEmitter != TNULL) {
             AGroundParticle *pObj = &m_oGroundParticle;
             TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
@@ -301,19 +301,19 @@ void APickupSphere::PreRenderUpdate()
     }
 }
 
-void APickupSphere::SetFade(TFLOAT a_fUnk)
+void APickupSphere::SetFade(TFLOAT a_fOpacity)
 {
-    m_oStaticMesh.m_fOpacity = a_fUnk;
+    m_oStaticMesh.m_fOpacity = a_fOpacity;
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_aModels[i]))
-            m_aModels[i]->SetOpacity(a_fUnk);
+            m_aModels[i]->SetOpacity(a_fOpacity);
     }
-    m_oGroundParticle.SetAlpha(a_fUnk);
+    m_oGroundParticle.SetAlpha(a_fOpacity);
 }
 
-void APickupSphere::SetRippleFade(TFLOAT a_fUnk)
+void APickupSphere::SetRippleFade(TFLOAT a_fAlpha)
 {
-    m_oGroundParticle.SetAlpha(a_fUnk);
+    m_oGroundParticle.SetAlpha(a_fAlpha);
 }
 
 void APickupSphere::SetMeshFade(TFLOAT a_fUnk)

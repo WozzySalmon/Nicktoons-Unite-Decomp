@@ -19,7 +19,7 @@ public:
     virtual ~APropTransporter();
 
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     static TBOOL MoveEntityTo(ANTWorldEntity *a_pEntity, TVector4 *a_pUnk);
 

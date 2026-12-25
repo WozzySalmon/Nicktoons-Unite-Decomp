@@ -42,9 +42,9 @@ AShieldTurningEffect::~AShieldTurningEffect()
     }
 }
 
-void AShieldTurningEffect::SetPhase(TINT a_iUnk)
+void AShieldTurningEffect::SetPhase(TINT a_iAxisPair)
 {
-    m_uiAxisPair = a_iUnk;
+    m_uiAxisPair = a_iAxisPair;
 }
 
 void AShieldTurningEffect::Start(const TVector4 &a_rcVec)
@@ -61,9 +61,9 @@ void AShieldTurningEffect::Stop()
     m_refModel->SetVisible(0);
 }
 
-void AShieldTurningEffect::Update(TFLOAT a_fUnk)
+void AShieldTurningEffect::Update(TFLOAT a_fDeltaTime)
 {
-    m_fTurnTime += a_fUnk;
+    m_fTurnTime += a_fDeltaTime;
     if (m_fTurnTime >= 1.6f) {
         m_fTurnTime -= 1.6f;
         TurnToNextDirection();

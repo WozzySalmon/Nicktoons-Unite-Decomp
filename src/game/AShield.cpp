@@ -27,9 +27,9 @@ extern const TFLOAT g_fShieldRaisedOpacity;
 
 TDEFINE_CLASS_NORUNTIME(AShield, ANTWorldEntityAnimated, 0x10000, 1);
 
-AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_pOwner, TFLOAT a_fUnk)
+AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_pOwner, TFLOAT a_fSize)
     : ANTWorldEntityAnimated(a_rName), m_iShieldUp(0), m_pProtected(static_cast<ANTWorldEntity *>(a_pOwner)), m_iPhase(0),
-      m_iSound(-1), m_iHumCue(-1), m_fSize(a_fUnk)
+      m_iSound(-1), m_iHumCue(-1), m_fSize(a_fSize)
 {
     ANTWorldEntityAnimated::SetMatrix(TMatrix44::IDENTITY);
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
@@ -52,7 +52,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     ANTWorldEntityAnimated::SetVisible(0);
     m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
     m_pAnimatable->GetModelRef()->SetFXMaterialFlag(1);
-    TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
+    TVector4 vUnk(a_fSize, a_fSize, a_fSize, 1.0f);
     m_pAnimatable->GetModelRef()->SetScale(vUnk);
 
     CreateAnimations();
@@ -154,23 +154,23 @@ void AShield::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDir
     pOwner->SetState(2, -1.0f);
 }
 
-void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShield::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iShieldUp != 0) {
-        TObject *pObject = static_cast<TObject *>(a_pUnk);
-        if (!pObject->IsA(&APlayerEntity::ms_oClass) && !HasEffectFor(a_pUnk)) {
+        TObject *pObject = static_cast<TObject *>(a_pSender);
+        if (!pObject->IsA(&APlayerEntity::ms_oClass) && !HasEffectFor(a_pSender)) {
             AShieldEffect *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v(m_vTranslation);
                 v.y += m_fSize * -0.65f;
-                pEffect->Start(v, a_pOut, a_pUnk);
+                pEffect->Start(v, a_pPosition, a_pSender);
                 if (m_pProtected->IsA(&APlayerEntity::ms_oClass)) {
-                    if (IsEnemyAttack(a_iUnk) == 1) {
-                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * AGameplayData::ms_pSingleton->m_pGeneral->m_fEnergyPerDamage);
+                    if (IsEnemyAttack(a_iMessage) == 1) {
+                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iMessage) * AGameplayData::ms_pSingleton->m_pGeneral->m_fEnergyPerDamage);
                         static_cast<APlayerEntity *>(m_pProtected)->AddEnergy(iDamage);
                     }
-                    if (a_iUnk == 0x4A) {
-                        TVector4 vDirection = *a_pOut - v;
+                    if (a_iMessage == 0x4A) {
+                        TVector4 vDirection = *a_pPosition - v;
                         vDirection.Normalise();
                         TVector4 vHit = v + vDirection * g_fShieldForwardOffset;
                         OnShieldBroken(vHit, vDirection);

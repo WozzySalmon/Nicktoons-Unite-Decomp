@@ -46,15 +46,15 @@ void APropLever::Tick(TFLOAT a_fDeltaTime)
     APropSwitch::Tick(a_fDeltaTime);
 }
 
-void APropLever::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropLever::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iKey == 0x71) {
+    if (a_iMessage == 0x71) {
         if (m_pLeverAnimation) {
             m_pAnimatable->PlayAnimation(s_strPulled.m_oString);
             m_fUseDelay = 1.0f;
         }
         if (!m_iSwitched || !m_iTriggerOnce) {
-            APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
+            APropSwitch::HandleMessage(a_pSender, 0x71, a_pPosition);
             m_iSwitched = 1;
         }
     }

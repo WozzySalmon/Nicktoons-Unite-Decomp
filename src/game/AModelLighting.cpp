@@ -40,10 +40,10 @@ template <> AModelLighting *TSingleton<AModelLighting>::ms_pSingleton = TNULL;
 TFLOAT g_fShadeCoefficient = 1.0f;
 
 // The viewfinder.
-AModelLighting::AModelLighting(TINT a_iUnk04, TINT a_iUnk08)
+AModelLighting::AModelLighting(TINT a_iMaxColours, TINT a_iMaxLights)
 {
-    m_iMaxLights = a_iUnk08;
-    m_iMaxColours = a_iUnk04;
+    m_iMaxLights = a_iMaxLights;
+    m_iMaxColours = a_iMaxColours;
     m_iUnk0C = 0;
     m_iNumLights = 0;
     m_fUnk18 = 1.0f;
@@ -65,13 +65,13 @@ void AModelLighting::Destruct(TINT a_iUnk)
         TFree(this);
 }
 
-void AModelLighting::AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
-                               TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3)
+void AModelLighting::AddLight(TINT a_iParticle, TFLOAT a_fEntity, const TVector4 &a_rVec,
+                               TUINT8 a_ucUnk1, TUINT8 a_ucVec, TUINT8 a_ucUnk3)
 {
     if (m_iNumLights < m_iMaxLights) {
         AModelLight *p = &m_pLights[m_iNumLights];
         m_iNumLights++;
-        p->SetUp(a_iUnk, a_fUnk, a_rVec, a_ucUnk1, a_ucUnk2, a_ucUnk3);
+        p->SetUp(a_iParticle, a_fEntity, a_rVec, a_ucUnk1, a_ucVec, a_ucUnk3);
     }
 }
 
@@ -183,15 +183,15 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
 }
 
 // The 0x20-byte camera descriptions.
-void AModelLight::SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
+void AModelLight::SetUp(TINT a_iKind, TFLOAT a_fRange, const TVector4 &a_rVec,
                                 TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16)
 {
     m_vPosition = a_rVec;
-    m_fRange = a_fUnk10;
+    m_fRange = a_fRange;
     m_aUnk14[0] = a_ucUnk14;
     m_aUnk14[1] = a_ucUnk15;
     m_aUnk14[2] = a_ucUnk16;
-    m_iKind = a_iUnk18;
+    m_iKind = a_iKind;
 }
 
 void AModelLight::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,

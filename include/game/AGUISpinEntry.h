@@ -150,7 +150,7 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TFLOAT GetMarginTop();
@@ -202,7 +202,7 @@ public:
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void Highlight();
     virtual void Unhighlight();
-    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();
     virtual TFLOAT GetMarginTop();

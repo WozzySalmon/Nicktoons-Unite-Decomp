@@ -51,7 +51,7 @@ public:
     virtual void OnActivate() = 0;
     virtual void OnDeactivate() = 0;
     virtual TBOOL HasIdleTimeout();
-    virtual void SetStep(TINT a_iUnk);
+    virtual void SetStep(TINT a_iStep);
     virtual TBOOL HasScrollText();
 };
 

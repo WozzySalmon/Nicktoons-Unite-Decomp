@@ -22,7 +22,7 @@ public:
 
     virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand); // slot 5
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table
     virtual void PostCreate(); // slot 35
 

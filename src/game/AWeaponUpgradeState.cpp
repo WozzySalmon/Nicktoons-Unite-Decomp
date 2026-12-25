@@ -216,13 +216,13 @@ void AWeaponUpgradeState::ShowSavingPage()
     m_iLastPage = 2;
 }
 
-void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
+void AWeaponUpgradeState::ShowGoddardPage(TINT a_iSucceeded)
 {
     if (m_pPanel != TNULL) {
         m_pPanel->RemoveFromParent();
         delete m_pPanel;
     }
-    m_pPanel = new AUpgradeSavePanel(this, a_iUnk);
+    m_pPanel = new AUpgradeSavePanel(this, a_iSucceeded);
 
     TFLOAT fWidth, fHeight;
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);

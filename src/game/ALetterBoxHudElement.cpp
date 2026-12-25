@@ -6,9 +6,9 @@
 
 TDEFINE_CLASS(ALetterBoxHudElement, AHudElement, 0x10000, 4);
 
-ALetterBoxHudElement::ALetterBoxHudElement(TFLOAT a_fUnk0, TFLOAT a_fUnk1)
+ALetterBoxHudElement::ALetterBoxHudElement(TFLOAT a_fTopRatio, TFLOAT a_fBottomRatio)
     : AHudElement(0x20), m_iUnk2C(0), m_oTopBar(0, 0, 0, 0), m_oBottomBar(0, 0, 0, 0),
-      m_fTopRatio(a_fUnk0), m_fBottomRatio(a_fUnk1)
+      m_fTopRatio(a_fTopRatio), m_fBottomRatio(a_fBottomRatio)
 {
 }
 

@@ -51,7 +51,7 @@ public:
     APlayerEntity *GetFirstControlled();
     // Gives player a_iPlayer the device and slot a_iSlot (AJoinManager's
     // command entries: 0x10, 0x14 and 0x18).
-    void JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iUnk18);
+    void JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iCharacter);
     // The character (APlayerEntity's 0x314) of the player on a controller, or 4.
     TINT GetCharacterOfController(TInputDevice *a_pController);
     // The colour of a character (the table at 0x30C).
@@ -88,7 +88,7 @@ public:
     void TeleportAIPlayers();
     void TickPlayers();
     // Sets the players that are not null (slots 0 to 3).
-    void SetPlayers(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
+    void SetPlayers(APlayerEntity *a_pPlayers, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
                      APlayerEntity *a_pUnk3);
     // Takes player a_iIndex's device away (AssignDevice in reverse).
     void ReleasePlayer(TINT a_iIndex);

@@ -126,7 +126,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
 
 const TCHAR *g_apszTravelatorMoveKinds[3] = { "alwaysMove", "trigger", "touch" };
 
-void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (MovesObject(a_rObject) != 1)
         return;
@@ -162,7 +162,7 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
     m_oEntries.PushBack(oEntry);
 }
 
-void APropTravelator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTravelator::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     switch (m_iCanTrigger) {
     case 0:

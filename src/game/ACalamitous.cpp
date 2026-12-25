@@ -437,27 +437,27 @@ void ACalamitous::UpdateAttachmentsCallback(void *a_pArg)
 // A hit: the current character's shield takes it when it is up; otherwise
 // the character loses health (m_aiUnk4F0) and the boss reacts. The behaviour
 // always hears about it.
-void ACalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ACalamitous::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (m_fHitDelay <= 0.0f && IsPlayerAttack(a_iUnk) && GetState() != 0xA1 && GetState() != 0xA2 &&
-        GetState() != 0xA9 && !((TObject *)a_pUnk)->IsA(&ACalamitous::ms_oClass)) {
+    if (m_fHitDelay <= 0.0f && IsPlayerAttack(a_iMessage) && GetState() != 0xA1 && GetState() != 0xA2 &&
+        GetState() != 0xA9 && !((TObject *)a_pSender)->IsA(&ACalamitous::ms_oClass)) {
         TBOOL bShieldUp = m_apShield[m_iCharacter]->IsUp();
         if (bShieldUp) {
-            m_apShield[m_iCharacter]->HandleMessage(a_pUnk, a_iUnk, a_pOut);
+            m_apShield[m_iCharacter]->HandleMessage(a_pSender, a_iMessage, a_pPosition);
         } else {
             TINT iCharacter = m_iCharacter;
             m_fHitDelay = 0.5f;
-            m_aiCharacterHealth[iCharacter] -= GetAttackDamage(a_iUnk);
+            m_aiCharacterHealth[iCharacter] -= GetAttackDamage(a_iMessage);
             if (m_aiCharacterHealth[m_iCharacter] < 0)
                 m_aiCharacterHealth[m_iCharacter] = 0;
             ANTCharEntity *pChar = this;
             pChar->m_iPendingLife = 0;
             AddLife(m_aiCharacterHealth[m_iCharacter] - m_iHealth);
             m_apTurret[m_iCharacter]->PlayHitAnimation();
-            PlayCharacterSound(m_iCharacter, (const TVector3 *)a_pOut);
+            PlayCharacterSound(m_iCharacter, (const TVector3 *)a_pPosition);
         }
     }
-    ((ACalamitousBehaviour *)m_oComponents.GetBehaviour())->HandleMessage((TObject *)a_pUnk, a_iUnk, *a_pOut);
+    ((ACalamitousBehaviour *)m_oComponents.GetBehaviour())->HandleMessage((TObject *)a_pSender, a_iMessage, *a_pPosition);
 }
 
 void ACalamitous::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint) {}
@@ -625,15 +625,15 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
     AEnemyBoss::SetState(a_iState, a_fTime);
 }
 
-void ACalamitous::PlayStateAnimation(TINT a_iUnk)
+void ACalamitous::PlayStateAnimation(TINT a_iState)
 {
     // Locals, not literals: the original tests 0xA5 (bgt), 0xA3 (bge) and
     // 0xA1 (blt), which GCC would fold into > 0xA2 and <= 0xA0 for literals.
     TINT iFirst = 0xA1;
     TINT iLast = 0xA3;
-    if (a_iUnk <= 0xA5) {
-        if (a_iUnk < iLast) {
-            if (a_iUnk >= iFirst) {
+    if (a_iState <= 0xA5) {
+        if (a_iState < iLast) {
+            if (a_iState >= iFirst) {
                 switch (m_iCharacter) {
                 case 0:
                     m_pAnimatable->PlayAnimation(s_strACalamitousVladOut.m_oString);
@@ -1108,9 +1108,9 @@ TMatrix44 ACalamitous::GetGunMatrix()
     return oMatrix;
 }
 
-void ACalamitous::UpdateVisibility(void *a_pUnk, TINT a_iUnk)
+void ACalamitous::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    this->AEnemyBoss::UpdateVisibility(a_pUnk, a_iUnk);
+    this->AEnemyBoss::UpdateVisibility(a_pPlanes, a_iCount);
     for (TINT i = 0; i < 4; i++) {
         if (m_apShield[i] && m_apShield[i]->IsUp())
             m_apShield[i]->PreRenderUpdate();

@@ -44,7 +44,7 @@ public:
     void StopPulse();
     void SetPulseScale(TFLOAT a_fScale);
     void SetPulseLimits(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC);
-    void SetPulsing(TINT a_iUnk);
+    void SetPulsing(TINT a_iPulsing);
 
     TINT m_iColourRunning;             // 0x4C: the colour animation is running
     TINT m_iColourLoops;             // 0x50: it loops

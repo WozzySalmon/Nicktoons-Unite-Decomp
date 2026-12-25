@@ -81,7 +81,7 @@ void ACalamitousBehaviour::SelectSchedule()
 // NonMatching (1 instruction): the original reads and writes the used-attack
 // word with `lwzx`/`stwx` and registers known to be 0 as the index (the
 // m_iUnk128 value and the IsBitSet result); ProDG folds the index here.
-void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pOwner - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;

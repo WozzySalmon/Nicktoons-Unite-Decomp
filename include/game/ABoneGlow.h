@@ -24,7 +24,7 @@ public:
     ABoneGlow();
     virtual ~ABoneGlow();
 
-    void CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk);
+    void CreateGlow(const TString8 &a_rName, AStaticMesh *a_pModel, TINT a_iBone, TFLOAT a_fPhaseOffset);
     void FollowBone();
     void SetVisible(TINT a_iShow); // passes a_iShow to the model's AModelInstance::SetVisible
     void UpdateGlow(TFLOAT a_fUnk);

@@ -71,7 +71,7 @@ public:
     virtual TBOOL Render();
     virtual void OnDestroy();
 
-    TBOOL Create(AWorldMeshData *a_pUnk);
+    TBOOL Create(AWorldMeshData *a_pMeshData);
 
     AWorldMeshData *m_pMeshData; // 0x14
     TUINT8 m_bNoCulling; // 0x18

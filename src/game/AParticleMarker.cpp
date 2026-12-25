@@ -10,11 +10,11 @@
 #include "game/AModelInstance.h"
 #include "game/AModelManager.h"
 
-AParticleMarker::AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fUnk60)
+AParticleMarker::AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fScale)
     : ATargetMarker(a_iKind)
     , m_oCurve(a_fDuration)
 {
-    m_fScale = a_fUnk60;
+    m_fScale = a_fScale;
     TFLOAT fStep = 1.0f / (TFLOAT)(TUINT)a_iCount;
     for (TUINT i = 0; i < (TUINT)a_iCount; i++)
         m_oCurve.Add((TFLOAT)i * fStep, 0.0f);

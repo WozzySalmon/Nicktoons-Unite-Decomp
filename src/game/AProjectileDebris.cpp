@@ -163,10 +163,10 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
 
 }
 
-void AProjectileDebris::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDebris::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
     m_fSpin = 0.0f;

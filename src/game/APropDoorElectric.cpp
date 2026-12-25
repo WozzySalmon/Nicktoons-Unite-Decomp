@@ -28,7 +28,7 @@ APropDoorElectric::~APropDoorElectric()
 {
 }
 
-void APropDoorElectric::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorElectric::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iSwitchedOff == 0)
         SwitchOff();
@@ -101,9 +101,9 @@ void APropDoorElectric::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropDoorElectric::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void APropDoorElectric::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    ANTWorldEntityStaticMesh::UpdateVisibility(a_pUnk, a_iCount);
+    ANTWorldEntityStaticMesh::UpdateVisibility(a_pPlanes, a_iCount);
 
     if (m_iSwitchedOff == 0 && (m_ucEntityBits & 0x10)) {
         for (TINT i = 0; i < 3; i++)

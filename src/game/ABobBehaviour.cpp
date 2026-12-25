@@ -17,18 +17,18 @@ ABobBehaviour::ABobBehaviour() {}
 
 ABobBehaviour::~ABobBehaviour() {}
 
-void ABobBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void ABobBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    if (a_pUnk != TNULL) {
-        if (a_iUnk == 2) {
+    if (a_pFailed != TNULL) {
+        if (a_iSchedule == 2) {
             TFLOAT fMin = 0.1f;
             TFLOAT fMax = 0.25f;
             m_fThinkDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
-            APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+            APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
         }
     }
-    APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 TBOOL ABobBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)

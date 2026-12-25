@@ -109,9 +109,9 @@ TBOOL AGoddardISDBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 TFLOAT AGoddardISDBehaviour::UnkStripped() { return -1.0f; }
 
-void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 TBOOL AGoddardISDBehaviour::NeedsNewEnemy()

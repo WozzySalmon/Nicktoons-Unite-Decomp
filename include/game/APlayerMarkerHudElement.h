@@ -26,7 +26,7 @@ public:
 // The overlay-shadow HUD element built by APlayerMarkerHudElement::APlayerMarkerHudElement.
 class APlayerMarkerHudElement : public AHudElement {
 public:
-    APlayerMarkerHudElement(TINT a_iUnk);
+    APlayerMarkerHudElement(TINT a_iCharacter);
     virtual ~APlayerMarkerHudElement();
 
     virtual TBOOL OnAttach();
@@ -35,8 +35,8 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void ShowMarker(TINT a_iUnk);
-    void StartFadeOut(TINT a_iUnk, TFLOAT a_fUnk);
+    void ShowMarker(TINT a_iMarkerShown);
+    void StartFadeOut(TINT a_iFadingOut, TFLOAT a_fFadeOutDelay);
     void UpdateFadeOut(TFLOAT a_fDeltaTime);
     void SetTextX(TINT a_iUnk);
     void SetTextY(TINT a_iUnk);
@@ -50,8 +50,8 @@ public:
     // Stand-in for a stripped member whose two element names and int-to-float
     // conversion constant stay in .rodata after FlashText's constants.
     static TFLOAT UnkStripped(const TCHAR **a_ppTop, const TCHAR **a_ppBottom, TINT a_iValue) TSTRIPPED;
-    void ShowText(TINT a_iUnk);
-    void ShowArrow(TINT a_iUnk);
+    void ShowText(TINT a_iTextShown);
+    void ShowArrow(TINT a_iArrowShown);
     void PlaceArrow(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
     void SetArrowOpacity(TFLOAT a_fUnk);
     void UpdateBob(TINT &a_rValue, TFLOAT a_fUnk);

@@ -18,10 +18,10 @@
 
 extern TPString8 g_strAnimDefault;
 
-AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
+AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fSizeFactor)
     : ATargetMarker(a_iKind)
 {
-    m_fSizeFactor = a_fUnk30;
+    m_fSizeFactor = a_fSizeFactor;
     CreateModel(a_oName);
 }
 

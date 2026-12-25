@@ -64,8 +64,8 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     // Slot 11 records a task id in the history (m_aTasks).
-    virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleStarted(TINT a_iSchedule); // slot 11
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
     virtual TBOOL CheckLure(); // slot 13
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
@@ -75,7 +75,7 @@ public:
     AAIEnemyNode *FindPlayerNode(TINT a_iId);
     // The entity of that node, or TNULL.
     ANTCharEntity *FindPlayerEntity(TINT a_iId);
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35
     virtual TBOOL NeedsNewEnemy(); // slot 39
     TBOOL NeedsNewTarget() TSTRIPPED;
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
@@ -93,7 +93,7 @@ public:
     virtual TBOOL FaceSelectedEnemy(TINT a_iUnk); // slot 50
     // Slot 51 picks a point around the target (slot 21's by default) and
     // writes it through a_pOut.
-    virtual TBOOL FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iIndex, ANTWorldEntity *a_pTarget,
+    virtual TBOOL FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fPreferredDistance, TINT a_iIndex, ANTWorldEntity *a_pTarget,
                               TBOOL a_bUnk1, TBOOL a_bUnk2, TBOOL a_bUnk3); // slot 51
     virtual TVector4 GetPersonalSpace(); // slot 52
     // ASyndicateGruntSchedule's slot 17 reads the float this returns in f1.
@@ -101,7 +101,7 @@ public:
     // Slot 54: the squared distance to the entity (-1 without one).
     virtual TFLOAT GetDistanceSqTo(ANTWorldEntity *a_pEntity); // slot 54
     virtual TFLOAT GetWantedDistanceSq(); // slot 55
-    virtual TBOOL IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
+    virtual TBOOL IsWithinAttackRange(TFLOAT a_fScale, ANTWorldEntity *a_pEntity); // slot 56
     virtual void OnLureStarted(); // slot 57
     virtual void ResetReselectTime(); // slot 58
     virtual TBOOL TurnsToAttacker(); // slot 59
@@ -112,17 +112,17 @@ public:
     virtual TFLOAT GetPersonalSpaceFactor(); // slot 62
     // Slots 63-66 take slot 35's arguments (AEnemyBehaviour::HandleMessage passes them on):
     // the sender, the event id and the vector's address.
-    virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
-    virtual TINT Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 64
-    virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
+    virtual TINT OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 63
+    virtual TINT Unk7F0C3608(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 64
+    virtual TINT OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 65
     // Slot 66 reads its third argument as a vector (the hit's origin):
     // with a TINT parameter cast to a pointer, two float loads swap registers.
-    virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
+    virtual TBOOL OnHitFromPosition(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 66
 
     TBOOL FindRetreatPoint(TVector4 *a_pOut, ANTWorldEntity *a_pTarget, TFLOAT a_fDist);
     TFLOAT GetBestEnemyDistanceSq();
     TBOOL IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pUnk);
-    TBOOL IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_pfOut, TFLOAT a_fUnk);
+    TBOOL IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_pfOut, TFLOAT a_fPreferredDistance);
     TVector4 GetGroundPosition(ANTWorldEntity *a_pTarget);
     void Unk7F0C2D54(TVector4 *a_pOut, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);
     void OnLureEnded();

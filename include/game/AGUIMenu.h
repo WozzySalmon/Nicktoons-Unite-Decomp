@@ -101,7 +101,7 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     virtual TFLOAT GetMarginTop();
@@ -186,7 +186,7 @@ struct TUnk7F20EFA4Unk18 {
 
 class AGUIMenu {
 public:
-    AGUIMenu(TINT a_iUnk0, T2GUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
+    AGUIMenu(TINT a_iUnk0, T2GUIElement *a_pElement, TINT a_iAnchor, TINT a_iPivot,
                  TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6,
                  TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~AGUIMenu();
@@ -208,7 +208,7 @@ public:
     AGUIMenuEntry *AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
                               T2GUIFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     // The question dialog calls it (0, -1, 1) after adding its text.
-    void SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
+    void SetEntryColour(TINT a_iUnk0, TINT a_iColour, TINT a_iFixed);
     TINT Update(TFLOAT a_fDeltaTime);
     void Show(TINT a_bOn);
     AGUIMenuEntry *GetEntry(TINT a_iIndex);

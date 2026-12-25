@@ -28,7 +28,7 @@ public:
     virtual TINT GetAmount(); // slot 73
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
-    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
+    virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79
 
     ADamageBoostEffect m_aEffects[3]; // 0x250..0x3CF: three 0x80-byte helpers
     TMatrix44 m_mSpin;           // 0x3D0 (translation row at 0x400)

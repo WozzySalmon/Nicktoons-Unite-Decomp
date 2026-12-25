@@ -20,7 +20,7 @@ public:
 // their offsets; the code is in src/game/AStaticMesh.cpp.
 class AStaticMesh {
 public:
-    AStaticMesh(void *a_pUnk4, void *a_pUnk8);
+    AStaticMesh(void *a_pRotation, void *a_pTranslation);
     // The two setters APropGlowStatic calls on the object at 0xD0.
     void SetUpMeshOpacity(TFLOAT a_fValue);
     void SetMeshOpacity(TFLOAT a_fValue);

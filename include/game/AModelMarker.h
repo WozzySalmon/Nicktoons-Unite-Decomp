@@ -13,7 +13,7 @@ class ANamedAnimation;
 // (game/APossessMarkers.cpp: kind 0, "Interaction": kind 5 ...).
 class AModelMarker : public ATargetMarker {
 public:
-    AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30);
+    AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fSizeFactor);
     virtual ~AModelMarker();
 
     virtual void Reset();

@@ -17,7 +17,7 @@ public:
     APropDoorToggle();
     virtual ~APropDoorToggle();                                     // slot 1
     virtual void Tick(TFLOAT a_fDeltaTime);              // slot 11
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);              // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData);              // slot 43
 };
 
 #endif

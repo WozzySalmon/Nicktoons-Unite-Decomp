@@ -20,7 +20,7 @@ public:
     virtual void Unk6();
     virtual void OnVisibilityChanged(TBOOL a_bVisible);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void SetOwner(void *a_pUnk);
+    virtual void SetOwner(void *a_pOwner);
 
     void ResetAxes();
     void ClearShoulderHeld();

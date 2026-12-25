@@ -16,7 +16,7 @@ class ANTEntityComponent : public TObject, public T2GenericSList::Node {
 public:
     ANTEntityComponent();
     virtual ~ANTEntityComponent() {}
-    virtual void SetEnabled(TINT a_iUnk); // slot 4
+    virtual void SetEnabled(TINT a_iEnabled); // slot 4
     virtual void Unk5(); // slot 5
     virtual void Unk6(); // slot 6
     // Slot 7: the owner became visible (TTRUE) or hidden (ANTWorldEntity's
@@ -25,7 +25,7 @@ public:
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     // AGhostRat::CreateBehaviour passes the owner as r4 to this slot.
-    virtual void SetOwner(void *a_pUnk); // slot 10
+    virtual void SetOwner(void *a_pOwner); // slot 10
 
 
     T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4
@@ -43,13 +43,13 @@ public:
 // The inline virtual functions, defined outside the class. They are emitted
 // once, with the vtable, in the unit that defines GetClass
 // (src/game/ANTEntityComponent.cpp); derived classes' vtables point there.
-inline void ANTEntityComponent::SetEnabled(TINT a_iUnk) { m_iEnabled = a_iUnk; }
+inline void ANTEntityComponent::SetEnabled(TINT a_iEnabled) { m_iEnabled = a_iEnabled; }
 inline void ANTEntityComponent::Unk5() {}
 inline void ANTEntityComponent::Unk6() {}
 inline void ANTEntityComponent::OnVisibilityChanged(TBOOL a_bVisible) {}
 inline void ANTEntityComponent::ResetComponent() {}
 inline void ANTEntityComponent::Tick(TFLOAT a_fDeltaTime) {}
-inline void ANTEntityComponent::SetOwner(void *a_pUnk) {}
+inline void ANTEntityComponent::SetOwner(void *a_pOwner) {}
 inline T2GenericSList::Node *ANTEntityComponent::GetListNode() { return this; }
 
 #endif

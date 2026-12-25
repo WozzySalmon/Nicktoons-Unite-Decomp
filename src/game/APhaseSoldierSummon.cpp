@@ -169,18 +169,18 @@ void APhaseSoldierSummon::PreRenderUpdate()
     m_pModel->UpdateBillboard();
 }
 
-void APhaseSoldierSummon::SetVisible(TINT a_iUnk)
+void APhaseSoldierSummon::SetVisible(TINT a_iVisible)
 {
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    m_pModel->SetVisible(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
+    m_pModel->SetVisible(a_iVisible);
 }
 
-void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fUnk)
+void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fOpacity)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
-        oModel->SetOpacity(a_fUnk);
+        oModel->SetOpacity(a_fOpacity);
     }
-    m_pModel->SetOpacity(a_fUnk);
-    m_oGroundParticle.SetAlpha(a_fUnk);
+    m_pModel->SetOpacity(a_fOpacity);
+    m_oGroundParticle.SetAlpha(a_fOpacity);
 }

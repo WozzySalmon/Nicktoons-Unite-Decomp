@@ -21,7 +21,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     TINT m_iBarrierState;             // 0x170: 0 idle, 1 fading, 2 opened
     TFLOAT m_fFadeTime;           // 0x174: time in the fade

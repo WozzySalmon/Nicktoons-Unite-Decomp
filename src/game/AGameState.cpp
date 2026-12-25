@@ -89,24 +89,24 @@ TBOOL AGameState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
     return TFALSE;
 }
 
-TBOOL AGameState::OnDeviceRemoved(void *a_pUnk)
+TBOOL AGameState::OnDeviceRemoved(void *a_pDevice)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        if (it->OnDeviceRemoved(a_pUnk) == TTRUE)
+        if (it->OnDeviceRemoved(a_pDevice) == TTRUE)
             return TTRUE;
     }
 
     return TFALSE;
 }
 
-TBOOL AGameState::OnDeviceInserted(void *a_pUnk)
+TBOOL AGameState::OnDeviceInserted(void *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        if (it->OnDeviceInserted(a_pUnk) == TTRUE)
+        if (it->OnDeviceInserted(a_pInputEvent) == TTRUE)
             return TTRUE;
     }
 

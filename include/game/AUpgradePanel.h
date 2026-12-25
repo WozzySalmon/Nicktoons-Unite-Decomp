@@ -15,7 +15,7 @@ class AWeaponUpgradeState;
 // #pragma interface here and #pragma implementation in that unit give that.
 class AUpgradePanel : public T2GUIElement {
 public:
-    AUpgradePanel(void *a_pUnk);
+    AUpgradePanel(void *a_pState);
 
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     virtual void Layout() {}

@@ -68,7 +68,7 @@ public:
 // ---- AHudWeaponIcon: the constructor ----
 
 
-AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
+AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
 {
     m_fShownTime = 0.0f;
     m_iSlot = -1;
@@ -110,7 +110,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     TFLOAT fW, fH;
     m_pPicture2->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
-    m_oTransform.Rotate(a_fUnk);
+    m_oTransform.Rotate(a_fAngle);
     m_pPicture1->m_pOwner = this;
 }
 
@@ -262,10 +262,10 @@ void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)
     }
 }
 
-void AHudWeaponIcon::SetTargetAlpha(TFLOAT a_fUnk)
+void AHudWeaponIcon::SetTargetAlpha(TFLOAT a_fAlpha)
 {
-    m_pPicture1->m_fTargetAlpha = a_fUnk;
-    m_pPicture2->m_fTargetAlpha = a_fUnk;
+    m_pPicture1->m_fTargetAlpha = a_fAlpha;
+    m_pPicture2->m_fTargetAlpha = a_fAlpha;
 }
 
 void AHudWeaponIcon::OnColourAnimationEnd()

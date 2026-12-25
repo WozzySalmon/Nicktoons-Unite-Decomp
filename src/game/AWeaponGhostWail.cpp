@@ -138,7 +138,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponGhostWail::SetWailState(TINT a_iUnk)
+void AWeaponGhostWail::SetWailState(TINT a_iWailState)
 {
-    m_iWailState = a_iUnk;
+    m_iWailState = a_iWailState;
 }

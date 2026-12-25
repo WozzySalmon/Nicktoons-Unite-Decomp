@@ -14,10 +14,10 @@ static const TFLOAT s_aAPickupSmallInterpTable[] = { 0.25f, 0.2f };
 
 TDEFINE_CLASS_NORUNTIME(APickupSmall, APickupSphere, 0x10000, 1);
 
-APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 &a_rName2,
+APickupSmall::APickupSmall(TINT a_iMessage, const TString8 &a_rName, const TString8 &a_rName2,
                            const TString8 &a_rName3, const TVector4 &a_rVector,
                            TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
-    : APickupSphere(a_iUnk, a_rName, a_rName2, a_rName3, a_rVector, a_f1, a_f2, a_f3, 0.67f,
+    : APickupSphere(a_iMessage, a_rName, a_rName2, a_rName3, a_rVector, a_f1, a_f2, a_f3, 0.67f,
                     0.125f * g_fTwoPi, -0.125f * g_fTwoPi,
                     0.1f * g_fTwoPi, -0.12f * g_fTwoPi)
 {

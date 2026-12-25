@@ -168,9 +168,9 @@ void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)
     m_iCollisionMask = a_iUnk == 1 ? 0x10 : 0xC1;
 }
 
-void AWeaponGhostFist::SetStrike(TINT a_iUnk)
+void AWeaponGhostFist::SetStrike(TINT a_iStrikeKind)
 {
-    m_iStrikeKind = a_iUnk;
+    m_iStrikeKind = a_iStrikeKind;
 }
 
 inline TINT AWeaponGhostFist::GetWeaponType()

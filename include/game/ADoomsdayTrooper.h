@@ -28,14 +28,14 @@ public:
     virtual ~ADoomsdayTrooper(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TFLOAT GetGroundCheckRadius(); // slot 27
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual TINT CanBeFrozen(); // slot 56
-    virtual void OnFrozen(TINT a_iUnk); // slot 58
+    virtual void OnFrozen(TINT a_iFrozen); // slot 58
     virtual void OnIceCubeBroken(); // slot 59
     virtual void GetShieldOffset(TVector4 &a_rOut); // slot 77
     virtual TFLOAT GetDeceleration(); // slot 87
@@ -43,22 +43,22 @@ public:
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
-    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual TINT GetEnemyType(); // slot 145 (pure in AEnemy)
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual void UpdateGetUp(); // slot 149
     virtual TBOOL TakesDamageFrom(TINT a_iKind); // slot 154
-    virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
+    virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iAttack); // slot 155
     virtual void Die(); // slot 166
     virtual void PutInPoofer(); // slot 167
     virtual void KnockDown(); // slot 170
-    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
+    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack); // slot 174
     virtual TINT IsShieldedType(); // slot 179 (new): ADoomsdayTrooper::IsShieldedType returns 0 in r3
 
     // Stand-ins for inline members removed by the original linker; their
@@ -67,7 +67,7 @@ public:
     static TSTRIPPED TFLOAT UnkStrippedMinusOne();
 
     // Non-virtual helpers, all emitted before the static initialiser.
-    void SetDashing(TINT a_iUnk);
+    void SetDashing(TINT a_iDashing);
     TBOOL HasShield();
     TINT TakeKnockbackFlag();
     TINT IsTrooperShieldUp();

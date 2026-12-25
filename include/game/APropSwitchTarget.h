@@ -15,7 +15,7 @@ public:
     virtual ~APropSwitchTarget();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void PostCreate(); // slot 35
     virtual TBOOL IsAttackableProp() { return APropSwitch::CanInteract(); } // slot 47
     virtual TINT IsDead() { return APropSwitch::CanInteract() ^ 1; } // slot 45

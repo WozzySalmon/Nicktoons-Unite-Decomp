@@ -19,8 +19,8 @@ public:
     // Shows the overlay right away (a_bOpaque) or prepares fading in
     // from a clear screen.
     void Reset(TBOOL a_bOpaque);
-    void FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk);
-    void FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk);
+    void FadeIn(TFLOAT a_fDuration, TFLOAT a_fAmount);
+    void FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fAmount);
     void Update(TFLOAT a_fDeltaTime);
     TBOOL IsFadedOut() const;
 

@@ -282,13 +282,13 @@ void AAbilityPod::SetPodState(TINT a_iState)
     }
 }
 
-void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
+void AAbilityPod::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iId == 0x75) {
+    if (a_iMessage == 0x75) {
         if (m_iForAnyPlayer == 0) {
             TClass *pClass = &APlayerEntity::ms_oClass;
-            if (((TObject *)a_pUnk)->GetClass()->IsA(pClass) != 0) {
-                TObject &oObject = *static_cast<TObject *>(a_pUnk);
+            if (((TObject *)a_pSender)->GetClass()->IsA(pClass) != 0) {
+                TObject &oObject = *static_cast<TObject *>(a_pSender);
                 APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(oObject));
                 if (pPlayer->m_iPlayerIndex == m_iAbilityOwner) {
                     m_pPlayer194 = pPlayer;

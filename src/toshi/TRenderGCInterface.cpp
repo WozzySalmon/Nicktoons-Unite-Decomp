@@ -154,11 +154,11 @@ TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
     return pResult;
 }
 
-TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iLoad)
 {
     TModelHAL *p = new TModelHAL();
     TModelHAL *pResult = p;
-    if (p->CreateTRB(a_szName, a_iUnk) == 0) {
+    if (p->CreateTRB(a_szName, a_iLoad) == 0) {
         p->Delete();
         pResult = TNULL;
     }

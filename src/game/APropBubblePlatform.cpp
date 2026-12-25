@@ -53,14 +53,14 @@ APropBubblePlatform::~APropBubblePlatform()
     delete m_pTramp;
 }
 
-void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
-    TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
+    TPString8 *pName = a_pGroup;
     if (g_strMat != *pName)
         return;
     if (m_iTriggered != 1)
         return;
-    m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+    m_pTramp->OnTouched(a_rObject, a_pPosition, a_pNormal, a_pGroup);
     Bounce();
 }
 
@@ -82,7 +82,7 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(s_vAPropBubblePlatformUnk);
 }
 
-void APropBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropBubblePlatform::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iTriggered == 0) {
         m_iTriggered = 1;

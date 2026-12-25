@@ -19,11 +19,11 @@ struct AAIObstruction {
     // Records an obstruction (CheckJumpMove: its distance call comes before
     // every store and the normal is read through a register; the other
     // probes write the fields themselves, each in its own order).
-    void Set(ACollisionObject *a_pObject, const TVector4 &a_rvNormal, TFLOAT a_fUnk20, TFLOAT a_fUnk24)
+    void Set(ACollisionObject *a_pObject, const TVector4 &a_rvNormal, TFLOAT a_fDistance, TFLOAT a_fHeight)
     {
         m_vNormal = a_rvNormal;
-        m_fDistance = a_fUnk20;
-        m_fHeight = a_fUnk24;
+        m_fDistance = a_fDistance;
+        m_fHeight = a_fHeight;
         m_pObject = a_pObject;
     }
 

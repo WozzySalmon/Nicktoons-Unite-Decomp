@@ -21,7 +21,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual TBOOL CanInteract(); // slot 48
 

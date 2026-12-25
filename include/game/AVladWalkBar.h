@@ -6,7 +6,7 @@
 // "Vlad": the walk-bar derived class built by AVladWalkBar::AVladWalkBar.
 class AVladWalkBar : public AWalkBarHudElement {
 public:
-    AVladWalkBar(void *a_pUnk);
+    AVladWalkBar(void *a_pTrackedCharacter);
     virtual ~AVladWalkBar();
 };
 

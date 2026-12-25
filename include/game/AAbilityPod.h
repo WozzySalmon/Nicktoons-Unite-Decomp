@@ -40,7 +40,7 @@ public:
     // slot 35 (the original vtable has it there, not in slot 23)
     virtual void PostCreate();
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut);        // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition);        // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties);                            // slot 34
     virtual TBOOL CanInteract();                         // slot 48
     virtual TINT PushesCharacters();                          // slot 54

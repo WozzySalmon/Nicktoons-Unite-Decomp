@@ -57,23 +57,23 @@ AEnemy *AGhostBehaviour::GetGhostEnemy()
     return (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
 }
 
-void AGhostBehaviour::OnScheduleStarted(TINT a_iUnk)
+void AGhostBehaviour::OnScheduleStarted(TINT a_iSchedule)
 {
-    switch (a_iUnk) {
+    switch (a_iSchedule) {
     case 0x30:
     case 0x31:
     case 0x33:
     case 0x34:
-        AEnemyBehaviour::OnScheduleStarted(a_iUnk);
+        AEnemyBehaviour::OnScheduleStarted(a_iSchedule);
         break;
     }
 }
 
-void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    if (a_iUnk == 0x34 && a_pUnk != TNULL)
+    if (a_iSchedule == 0x34 && a_pFailed != TNULL)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
-    if (a_iUnk == 0x33 && a_pUnk != TNULL) {
+    if (a_iSchedule == 0x33 && a_pFailed != TNULL) {
         if (m_pPossessTarget != TNULL) {
             if (static_cast<TObject *>((ANTWorldEntity *)m_pPossessTarget)->IsA(&AZombieBase::ms_oClass))
                 ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
@@ -84,17 +84,17 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         }
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
     }
-    switch (a_iUnk) {
+    switch (a_iSchedule) {
     case 0x11:
     case 0x12:
         ResetTaskHistory();
         break;
     case 0x30:
-        AEnemyBehaviour::OnScheduleFinished(0x30, a_pUnk);
+        AEnemyBehaviour::OnScheduleFinished(0x30, a_pFailed);
         break;
     case 0x31:
         ((AGndMotorComponent *)GetOwner()->m_oComponents.m_pMotor)->m_iDashing = 0;
-        AEnemyBehaviour::OnScheduleFinished(0x31, a_pUnk);
+        AEnemyBehaviour::OnScheduleFinished(0x31, a_pFailed);
         break;
     case 0x33:
     case 0x34: {
@@ -105,7 +105,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         break;
     }
     default:
-        AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+        AAIBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
         break;
     }
 }
@@ -203,16 +203,16 @@ TBOOL AGhostBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 TBOOL AGhostBehaviour::HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
 
-TINT AGhostBehaviour::OnHitByAttack(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
+TINT AGhostBehaviour::OnHitByAttack(void *a_iArg1, TINT a_iArg2, const TVector4 *a_iArg3)
 {
     if ((TUINT)((AGhost *)GetGhostEnemy())->m_iGhostState > 1 && a_iArg2 != 0x11)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(0);
     return AEnemyBehaviour::OnHitByAttack(a_iArg1, a_iArg2, a_iArg3);
 }
 
-TINT AGhostBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT AGhostBehaviour::OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
-    AAIEnemyNode *p = FindPlayerNode(a_iUnk2);
+    AAIEnemyNode *p = FindPlayerNode(a_iAttack);
     if (p != TNULL && !g_oAGhostBehaviourTasks.IsTaken(p->m_pEnemy)) {
         SetSelectedEnemy(p);
         return TTRUE;
@@ -220,7 +220,7 @@ TINT AGhostBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk
     return TFALSE;
 }
 
-TBOOL AGhostBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3)
+TBOOL AGhostBehaviour::OnHitFromPosition(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
     AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10); // the enemy owner starts 0x10 before its behaviour component
     pEnemy->Die();

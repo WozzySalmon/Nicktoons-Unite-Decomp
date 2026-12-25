@@ -55,7 +55,7 @@ AActorBoxGhost::~AActorBoxGhost()
     }
 }
 
-void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorBoxGhost::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iGameWon == 0) {
         if (m_iHasTalked == 0) {

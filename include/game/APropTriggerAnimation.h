@@ -15,7 +15,7 @@ public:
     virtual ~APropTriggerAnimation();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
     TPString8 m_strAnimationName; // 0x100

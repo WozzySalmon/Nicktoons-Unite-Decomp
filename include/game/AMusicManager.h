@@ -55,7 +55,7 @@ public:
 
     void FadeOut(TFLOAT a_fUnk);
     // The first argument is the music id AMusicTrigger stores at +0xC.
-    void Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void Play(TINT a_iTrack, TFLOAT a_fUnk1, TFLOAT a_fMaxGap);
     void Update(TFLOAT a_fDeltaTime);
     void SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk);
     TINT IsPaused();
@@ -91,7 +91,7 @@ public:
     // TTRUE while a sound is playing.
     TBOOL IsPlaying();
     void SetPaused(TINT a_iPause);
-    void PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
+    void PlayStreamed(TINT a_iTrack, TINT a_ia_i1, TINT a_ia_i2);
 
     // TTRUE while the list at 0x24 holds something or 0x1C is set; the
     // front end updates the manager until it is not.

@@ -18,12 +18,12 @@ public:
     AJellyFishHarvesterBehaviour();
     virtual ~AJellyFishHarvesterBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F0E7E58(); // slot 67, inline
     virtual TFLOAT Unk7F0E7E68(); // slot 68, inline
     virtual TFLOAT GetSightRange(); // slot 29, inline
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35
 
     void UpdateGoal();
     TVector4 GetGoal();

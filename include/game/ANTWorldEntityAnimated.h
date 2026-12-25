@@ -54,11 +54,11 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TINT IsVisible(); // slot 17
     // Passes its argument on to the object at 0xD0.
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     // The visibility test against the view planes (a_iCount TVector4s).
     virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     virtual void PreRenderUpdate(); // slot 22
-    virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
+    virtual void SetOpacity(TFLOAT a_fOpacity); // slot 23
     // Reads "Model", "Animation" and "Speed" from the properties.
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35

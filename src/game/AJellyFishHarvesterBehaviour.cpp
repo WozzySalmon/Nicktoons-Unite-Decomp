@@ -37,9 +37,9 @@ TClass AJellyFishHarvesterBehaviour::ms_oClass("AJellyFishHarvesterBehaviour", &
                                                AJellyFishHarvesterBehaviour::DeinitialiseClass, 0x10000,
                                                sizeof(AJellyFishHarvesterBehaviour), 16);
 
-void AJellyFishHarvesterBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void AJellyFishHarvesterBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 void AJellyFishHarvesterBehaviour::UpdateGoal()
@@ -149,9 +149,9 @@ TBOOL AJellyFishHarvesterBehaviour::NeedsToTurn()
 // follows the other float constants in this unit's .rodata.
 TFLOAT AJellyFishHarvesterBehaviour::UnkStripped() { return -1.0f; }
 
-void AJellyFishHarvesterBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void AJellyFishHarvesterBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
-    AEnemyBehaviour::HandleMessage(a_pSender, a_iId, a_rcUnk);
+    AEnemyBehaviour::HandleMessage(a_pSender, a_iMessage, a_rcPosition);
     SetHarvestState(3);
 }
 

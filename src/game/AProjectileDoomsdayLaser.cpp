@@ -26,8 +26,8 @@ extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS_NORUNTIME(AProjectileDoomsdayLaser, AProjectile, 0x10000, 1);
 
-AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4, TINT a_iUnkC8)
-    : AProjectile(a_iUnk38),
+AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iPool, TINT a_iNormalFilter, TINT a_iPhasedFilter)
+    : AProjectile(a_iPool),
       m_pModel(TNULL),
       m_pMissile(TNULL),
       m_pMissileAnimation(TNULL),
@@ -41,8 +41,8 @@ AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4,
       m_iShotState(0),
       m_fTime(0.0f),
       m_iPhased(0),
-      m_iNormalFilter(a_iUnkC4),
-      m_iPhasedFilter(a_iUnkC8),
+      m_iNormalFilter(a_iNormalFilter),
+      m_iPhasedFilter(a_iPhasedFilter),
       m_oShadow(this, 0x561588FF, 3.0f)
 {
 }
@@ -52,16 +52,16 @@ AProjectileDoomsdayLaser::~AProjectileDoomsdayLaser()
     Finish();
 }
 
-void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
     m_iShotState = 1;
     m_fTime = 0.0f;
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
-    m_vLastPosition = a_rUnk10;
+    m_vLastPosition = a_rcPosition;
 
     {
         AModelManager *pMgr = AModelManager::ms_pSingleton;
@@ -335,9 +335,9 @@ inline TINT AProjectileDoomsdayLaser::IsPhased()
     return m_iPhased;
 }
 
-inline void AProjectileDoomsdayLaser::SetPhased(TINT a_iUnk)
+inline void AProjectileDoomsdayLaser::SetPhased(TINT a_iPhased)
 {
-    m_iPhased = a_iUnk;
+    m_iPhased = a_iPhased;
 }
 
 // An unread -1.0f at the end of the original constants.

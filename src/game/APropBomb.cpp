@@ -115,11 +115,11 @@ APropBomb::~APropBomb()
     }
 }
 
-void APropBomb::StartFuse(TINT a_iUnk)
+void APropBomb::StartFuse(TINT a_iFuseKind)
 {
-    m_iFuseKind = a_iUnk;
+    m_iFuseKind = a_iFuseKind;
     m_fFuseTime = AGameplayData::ms_pSingleton->m_pWeapons->m_fBombPickupTime;
-    if (a_iUnk == 1) {
+    if (a_iFuseKind == 1) {
         m_iBombState = 2;
         m_fFuseTime += 2.0f;
     } else {
@@ -430,11 +430,11 @@ void APropBomb::SetPosition(const TVector4 &a_rcPosition)
     UpdateFuseSpark();
 }
 
-void APropBomb::SetVisible(TINT a_iUnk)
+void APropBomb::SetVisible(TINT a_iVisible)
 {
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
     if (m_pAnimatable)
-        m_pAnimatable->SetVisible(a_iUnk);
+        m_pAnimatable->SetVisible(a_iVisible);
 }
 
 void APropBomb::PreRenderUpdate()
@@ -517,18 +517,18 @@ TBOOL APropBomb::IsExplodedBy(ANTWorldEntity *a_pEntity) const
     return bResult;
 }
 
-void APropBomb::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropBomb::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     ANTWorldEntity *pOther = m_pHitEntity;
     if (pOther && !pOther->IsA(&APlankton::ms_oClass)) {
         if (!IsExplodedBy(pOther) || IsExploding() == TTRUE)
             return;
-        if (a_iUnk == 0x6E) {
+        if (a_iMessage == 0x6E) {
             m_iBombState = 6;
             m_fFuseTime = 0.0f;
         }
     }
-    APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    APropPickupable::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
 TBOOL APropBomb::CanBePickedUpBy(ANTWorldEntity *)

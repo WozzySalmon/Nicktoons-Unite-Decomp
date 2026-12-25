@@ -19,10 +19,10 @@
 
 TDEFINE_CLASS(AControllerRemovedState, AGameState, 0x0, 4);
 
-AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
+AControllerRemovedState::AControllerRemovedState(TINT a_iKind, TINT a_iResumesOnReturn)
 {
-    m_iKind = a_iUnk1;
-    m_iResumesOnReturn = a_iUnk2;
+    m_iKind = a_iKind;
+    m_iResumesOnReturn = a_iResumesOnReturn;
     m_oRecords.m_iLast = -1;
     m_pPrompt = TNULL;
     m_pBackground = TNULL;

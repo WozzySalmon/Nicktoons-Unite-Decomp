@@ -30,7 +30,7 @@ public:
     virtual TFLOAT GetEyeHeight(); // slot 36
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void StopActions(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(void *, TINT, const TVector4 *); // slot 68
     // Inline: GCC writes it after the static initialiser, and its 0.4f
     // after the static initialiser's constants.
     virtual TFLOAT GetMarkerHeight() // slot 69

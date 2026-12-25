@@ -18,7 +18,7 @@ void AGUIMenuEntry::Highlight() {}
 
 void AGUIMenuEntry::Unhighlight() {}
 
-void AGUIMenuEntry::UpdateEntry(TFLOAT a_fUnk) {}
+void AGUIMenuEntry::UpdateEntry(TFLOAT a_fDeltaTime) {}
 
 TINT AGUIMenuEntry::HandleButtons(const TUINT32 *a_puiFlags)
 {

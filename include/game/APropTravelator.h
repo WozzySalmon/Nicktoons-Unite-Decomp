@@ -9,6 +9,7 @@
 // the travelator, an offset and the seven floats the "Direction" property
 // gives each entry. The class is not in the Toshi decomps; its size comes from
 // the vector's 0x40-byte stride and the fields from the code that copies it.
+class TPString8;
 class ATravelatorEntry {
 public:
     ATravelatorEntry() {}
@@ -63,9 +64,9 @@ public:
     virtual ~APropTravelator();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     TINT GetMoveKind(const TCHAR *a_szName) const;
     void MoveEntities(TFLOAT a_fDeltaTime);

@@ -71,10 +71,10 @@ AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
     }
 }
 
-void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -82,12 +82,12 @@ void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVecto
         g_strAirTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50)
+void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pThrower, TINT a_iAttackType, TFLOAT a_fModelScale)
 {
-    m_fModelScale = a_fUnk50;
+    m_fModelScale = a_fModelScale;
     m_iStage = 1;
-    m_iAttackType = a_iUnkC8;
-    m_pThrower = a_pUnk48;
+    m_iAttackType = a_iAttackType;
+    m_pThrower = a_pThrower;
     m_refSphere->SetOpacity(1.0f);
     m_refGlow->SetOpacity(1.0f);
     TVector4 &vSphere = m_refSphere->m_vScale;

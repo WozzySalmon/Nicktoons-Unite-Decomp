@@ -4,8 +4,8 @@
 #include "game/AShieldDanny.h" // its stripped inline adds the "" after "bad_alloc"
 #include "game/AShieldImpactEffect.h"
 
-AShieldImpactEffect::AShieldImpactEffect(TFLOAT a_fUnk)
-    : AShieldEffect(TString8("fx_dpshieldimpact"), a_fUnk)
+AShieldImpactEffect::AShieldImpactEffect(TFLOAT a_fRadius)
+    : AShieldEffect(TString8("fx_dpshieldimpact"), a_fRadius)
 {
     m_iHitSound = 0x44;
 }

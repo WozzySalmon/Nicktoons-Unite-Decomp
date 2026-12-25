@@ -64,14 +64,14 @@ void APickupLife::Deactivate()
     APickupSphere::Deactivate();
 }
 
-void APickupLife::SetPickupFrozen(TINT a_iUnk)
+void APickupLife::SetPickupFrozen(TINT a_iFrozen)
 {
-    APickupSphere::SetPickupFrozen(a_iUnk);
+    APickupSphere::SetPickupFrozen(a_iFrozen);
     TBOOL bFlag = TFALSE;
     if (m_iPickupState != 4 && m_iPickupState != 1)
         bFlag = TTRUE;
     if (bFlag)
-        m_pAnimatable->SetVisible(a_iUnk ^ 1);
+        m_pAnimatable->SetVisible(a_iFrozen ^ 1);
 }
 
 void APickupLife::CreateModel(const TString8 &a_rName)

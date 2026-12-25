@@ -63,23 +63,23 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
     m_pAnimatable = TNULL;
 }
 
-void AWeaponFreezeRay::AttachTo(void *a_pUnk)
+void AWeaponFreezeRay::AttachTo(void *a_pEntity)
 {
     {
         TRef<AModelInstance> oRef = m_pAnimatable->GetModelRef();
-        ((AModelInstance *)oRef.Get())->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
+        ((AModelInstance *)oRef.Get())->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, a_pEntity);
     }
-    m_pEntity = a_pUnk;
+    m_pEntity = a_pEntity;
 }
 
-void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
+void AWeaponFreezeRay::SetVisible(TBOOL a_bVisible)
 {
-    if (m_iVisible == a_bUnk)
+    if (m_iVisible == a_bVisible)
         return;
-    m_pSnowflake->SetVisible(a_bUnk);
-    m_pGlowModel->SetVisible(a_bUnk);
-    m_iVisible = a_bUnk;
-    if (a_bUnk) {
+    m_pSnowflake->SetVisible(a_bVisible);
+    m_pGlowModel->SetVisible(a_bVisible);
+    m_iVisible = a_bVisible;
+    if (a_bVisible) {
         TMatrix44 oMatrix;
         m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
         m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
@@ -119,7 +119,7 @@ void AWeaponFreezeRay::SetChargeScale(TFLOAT a_fValue)
     m_pAnimatable->GetModelRef()->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
-void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
@@ -130,7 +130,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
     TFLOAT fSpeed = pMotor->GetCurrentSpeed();
 
-    if (a_bUnk) {
+    if (a_bCharged) {
         TVector4 vDirection = a_rVec;
         vDirection.NormaliseXZ();
         TMatrix44 oDirectionMatrix;
@@ -154,7 +154,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         if (pProjectile)
             pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), 0);
     }
-    GetShotCost(a_bUnk, 1);
+    GetShotCost(a_bCharged, 1);
 }
 
 TVector4 AWeaponFreezeRay::GetMuzzlePosition()

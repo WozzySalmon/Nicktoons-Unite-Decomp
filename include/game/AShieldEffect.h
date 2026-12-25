@@ -11,17 +11,17 @@
 // unit. The two models are counted pointers.
 class AShieldEffect {
 public:
-    AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk);
+    AShieldEffect(const TString8 &a_rName, TFLOAT a_fRadius);
     virtual ~AShieldEffect(); // slot 0
 
     // AShieldDoomsday's slot-33 call passes the effect's position, a second
     // vector and a word stored at 0x14 (read by AShieldEffect::Start).
-    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2); // slot 1
+    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker); // slot 1
     virtual void Stop(); // slot 2
     virtual void Update(TFLOAT a_fDeltaTime); // slot 3: AShield's slot 11 passes the frame time (f1)
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 4: AShield's slot 14 passes the position (r4)
 
-    void SetScale(TFLOAT a_fUnk);
+    void SetScale(TFLOAT a_fRadius);
     TFLOAT GetOpacity();
 
     TRef<AModelInstance> m_refModel0;  // 0x0

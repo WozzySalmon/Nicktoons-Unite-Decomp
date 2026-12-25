@@ -112,7 +112,7 @@ public:
     // The first argument isn't used (the menu passes a command's second word).
     TInputDevice *FindDevice(TINT a_iUnk, TINT a_iPort);
     TBOOL IsVibrationOn(TUINT a_uiIndex) const;
-    void SetVibration(TINT a_iUnk, TUINT a_uiIndex);
+    void SetVibration(TINT a_iEnable, TUINT a_uiIndex);
     TInputDevice *GetLastDevice() const;
     // Counts the enabled GameCube controllers (`this` is not used).
     TINT CountControllers();

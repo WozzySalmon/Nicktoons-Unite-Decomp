@@ -31,7 +31,7 @@ AHardDeathZone::AHardDeathZone()
 
 AHardDeathZone::~AHardDeathZone() {}
 
-void AHardDeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AHardDeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (!m_oList.IsEmpty())
         return;

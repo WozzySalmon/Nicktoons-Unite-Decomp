@@ -82,10 +82,10 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileGhostWail::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileGhostWail::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -95,12 +95,12 @@ void AProjectileGhostWail::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_fScale = 0.15f;
 }
 
-void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
+void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pShooter, TFLOAT a_f94,
                                        TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1,
                                        TFLOAT a_fTime1, TFLOAT a_fUnk2, TFLOAT a_fTime2,
-                                       TFLOAT a_f98, TINT a_iUnk9C)
+                                       TFLOAT a_f98, TINT a_iKind)
 {
-    m_pShooter = a_pUnk44;
+    m_pShooter = a_pShooter;
     m_pModel->SetMatrix(a_rMatrix);
     m_fScaleDrag = a_f94;
     m_fScaleSpeed = a_f90;
@@ -108,7 +108,7 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
     m_oOpacity.AddKey(a_fUnk1, a_fTime1);
     m_oOpacity.AddKey(a_fUnk2, a_fTime2);
     m_fUnk98 = a_f98;
-    m_iKind = a_iUnk9C;
+    m_iKind = a_iKind;
 }
 
 void AProjectileGhostWail::Finish()

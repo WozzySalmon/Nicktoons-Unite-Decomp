@@ -89,10 +89,10 @@ void ABikiniBottomRebelEntity::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
+void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pProperties)
 {
-    AEntityParams *pProps = a_pUnk;
-    ANTWorldEntity::ProcessParams(a_pUnk);
+    AEntityParams *pProps = a_pProperties;
+    ANTWorldEntity::ProcessParams(a_pProperties);
 
     pProps->GetString(m_strTargetPath, "TargetPath");
 
@@ -129,13 +129,13 @@ void ABikiniBottomRebelEntity::PostCreate()
     ANTWorldEntityAnimated::PostCreate();
 }
 
-void ABikiniBottomRebelEntity::HandleMessage(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec)
+void ABikiniBottomRebelEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_pPlayer == TNULL)
+    if (a_pSender == TNULL)
         return;
 
-    // a_pPlayer points at the entity's TObject base (0x18 into it).
-    TObject &rOther = *(TObject *)a_pPlayer;
+    // a_pSender points at the entity's TObject base (0x18 into it).
+    TObject &rOther = *(TObject *)a_pSender;
     if (!rOther.IsA(&APlayerEntity::ms_oClass))
         return;
 
@@ -155,9 +155,9 @@ void ABikiniBottomRebelEntity::HandleMessage(void *a_pPlayer, TINT a_iUnk, TVect
     }
 }
 
-void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iUnk)
+void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x6D:
         PlayIfNotPlaying(s_strABikiniBottomRebelEntitySalute.m_oString);
         return;
@@ -178,7 +178,7 @@ void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iUnk)
         return;
     }
     default:
-        ANTCharEntity::PlayStateAnimation(a_iUnk);
+        ANTCharEntity::PlayStateAnimation(a_iState);
         return;
     }
 }

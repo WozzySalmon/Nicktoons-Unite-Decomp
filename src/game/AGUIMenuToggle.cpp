@@ -208,9 +208,9 @@ void AGUIMenuToggle::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 }
 
 
-void AGUIMenuToggle::UpdateEntry(TFLOAT a_fUnk)
+void AGUIMenuToggle::UpdateEntry(TFLOAT a_fDeltaTime)
 {
-    AGUIPictureEntry::UpdateEntry(a_fUnk);
+    AGUIPictureEntry::UpdateEntry(a_fDeltaTime);
 }
 
 

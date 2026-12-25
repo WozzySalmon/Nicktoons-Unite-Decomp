@@ -564,9 +564,9 @@ void *APlayerEntity::CreateMotor()
 // nearest target (kind 9) when it is in front, else straight ahead; otherwise
 // the player uses the nearest usable thing (slot 164), or with nothing to use
 // starts a charge (slot 192) when not possessing.
-void APlayerEntity::OnActionButton(TINT a_iUnk)
+void APlayerEntity::OnActionButton(TINT a_iPressed)
 {
-    if (a_iUnk == 1) {
+    if (a_iPressed == 1) {
         if (m_iUsingSpecial != 0) {
             UseSpecial(1);
             m_iUsingSpecial = 0;
@@ -626,23 +626,23 @@ void APlayerEntity::OnActionButton(TINT a_iUnk)
         return;
     }
     TBOOL bCharge = CanUseSpecial();
-    if (bCharge == 1 && a_iUnk == 0 && (m_pPossessedCharacter == TNULL || m_iPossessionLocked == 0)) {
+    if (bCharge == 1 && a_iPressed == 0 && (m_pPossessedCharacter == TNULL || m_iPossessionLocked == 0)) {
         UseSpecial(0);
         m_iUsingSpecial = bCharge;
     }
 }
 
 // Slot 18.
-void APlayerEntity::SetVisible(TINT a_iUnk)
+void APlayerEntity::SetVisible(TINT a_iVisible)
 {
     if (IsDead() != 0) {
-        if (a_iUnk == 1 && m_pPlayerDizzyStars->m_iShown == 0) {
+        if (a_iVisible == 1 && m_pPlayerDizzyStars->m_iShown == 0) {
             m_pPlayerDizzyStars->Start();
-        } else if (a_iUnk == 0 && m_pPlayerDizzyStars->m_iShown == 1) {
+        } else if (a_iVisible == 0 && m_pPlayerDizzyStars->m_iShown == 1) {
             m_pPlayerDizzyStars->Stop();
         }
     }
-    ANTCharEntity::SetVisible(a_iUnk);
+    ANTCharEntity::SetVisible(a_iVisible);
 }
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
@@ -755,7 +755,7 @@ TINT APlayerEntity::UseTarget(void *a_pTargetVoid)
 // Slot 153: uses the weapon in hand on a_pOther when slot 163 allows it (an
 // enemy target is told first, through its slot 155); otherwise the aiming
 // stops (slot 176, or just the flag at 0x380).
-TBOOL APlayerEntity::TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther)
+TBOOL APlayerEntity::TryAttack(TINT a_iCharged, ANTWorldEntity *a_pOther)
 {
     if (!CanAttack((TINT)a_pOther)) {
         if (m_iChargeAnimation != 0) {
@@ -770,7 +770,7 @@ TBOOL APlayerEntity::TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther)
         AEnemy &rEnemy = static_cast<AEnemy &>(*a_pOther);
         rEnemy.OnPlayerAttack(this, m_iWeapon);
     }
-    Attack(a_iUnk);
+    Attack(a_iCharged);
     return 1;
 }
 
@@ -1014,9 +1014,9 @@ TINT APlayerEntity::OnShieldButton(TINT a_iOn, TINT a_iRetry)
 // the behaviour's range (slot 25), within 60 degrees of the motor's facing,
 // not busy (slot 45) and a target (slot 52 or 47), else a new one (kind 5);
 // then slot 153 with it.
-void APlayerEntity::PickTarget(TINT a_iUnk)
+void APlayerEntity::PickTarget(TINT a_iCharged)
 {
-    if (GetCurrentWeapon() != TNULL && !HasEnergy(GetCurrentWeapon()->GetShotCost(a_iUnk, 0))) {
+    if (GetCurrentWeapon() != TNULL && !HasEnergy(GetCurrentWeapon()->GetShotCost(a_iCharged, 0))) {
         SayOutOfEnergy();
         return;
     }
@@ -1034,7 +1034,7 @@ void APlayerEntity::PickTarget(TINT a_iUnk)
     } else {
         m_pAttackTarget = FindTarget(5, 0);
     }
-    TryAttack(a_iUnk, m_pAttackTarget);
+    TryAttack(a_iCharged, m_pAttackTarget);
 }
 
 // Slot 173: a_pEntity becomes the query's best target when it is closer (and,
@@ -1581,7 +1581,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 // attack stops, a possession ends, the AI walk starts, and a held prop is
 // put down in the first of g_iPutDownSteps directions around the player where
 // it fits (else dropped at the player's feet).
-void APlayerEntity::SetHumanControlled(TINT a_iUnk)
+void APlayerEntity::SetHumanControlled(TINT a_iControlled)
 {
     if (m_pShield != TNULL) {
         m_pShield->Lower();
@@ -1589,7 +1589,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
     if (m_iShielding == 1) {
         SetShielding(0);
     }
-    if (a_iUnk == 1) {
+    if (a_iControlled == 1) {
         if (ANickToonsWorldState::IsSingletonCreated() == TTRUE) {
             ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
             ANickToonsWorldState::ms_pSingleton->ShowHUD();
@@ -1660,7 +1660,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         m_fQueuedJumpTime = 0.0f;
     }
     m_oComponents.m_pMotor->SetFaceVelocity(1);
-    ANTCharEntity::SetPlayerControlled(a_iUnk);
+    ANTCharEntity::SetPlayerControlled(a_iControlled);
 }
 
 void APlayerEntity::CreateHUD(TVector2 a_oPos, TVector2 a_oSize, TFLOAT a_f0, TFLOAT a_f1,
@@ -1671,15 +1671,15 @@ void APlayerEntity::CreateHUD(TVector2 a_oPos, TVector2 a_oSize, TFLOAT a_f0, TF
     AHudElementManager::ms_pSingleton->AddMessageBox(pElement);
 }
 
-void APlayerEntity::AddEnergy(TINT a_iUnk)
+void APlayerEntity::AddEnergy(TINT a_iEnergy)
 {
     TINT bBusy = 0;
     if (m_iInfiniteEnergy != 0 || m_iFreeEnergy != 0 || g_iInfinitePower != 0) {
         bBusy = 1;
     }
-    if (bBusy != 1 || a_iUnk >= 0) {
-        m_iPendingEnergy += a_iUnk;
-        if (a_iUnk <= 0 && m_iRecharging == 1) {
+    if (bBusy != 1 || a_iEnergy >= 0) {
+        m_iPendingEnergy += a_iEnergy;
+        if (a_iEnergy <= 0 && m_iRecharging == 1) {
             m_iRecharging = 0;
         }
     }
@@ -1752,10 +1752,10 @@ TBOOL APlayerEntity::SetDamageBoost(TINT a_iOn)
 
 // Slot 133: the animation for the state a_iUnk (the pickup ones while a prop
 // is held at 0x340); others go to ANTCharEntity's.
-void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
+void APlayerEntity::PlayStateAnimation(TINT a_iState)
 {
     if (m_iHoldingProp == 1) {
-        switch (a_iUnk) {
+        switch (a_iState) {
         case 2:
             if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString))
                 m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
@@ -1774,12 +1774,12 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
             m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupThrow.m_oString);
             break;
         default:
-            ANTCharEntity::PlayStateAnimation(a_iUnk);
+            ANTCharEntity::PlayStateAnimation(a_iState);
             break;
         }
         return;
     }
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x84:
         m_pAnimatable->StopAnimation(g_strWalkLp);
         m_pAnimatable->StopAnimation(g_strRunLp);
@@ -1837,7 +1837,7 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
             m_pAnimatable->PlayAnimation(g_strIdleLp);
         break;
     default:
-        ANTCharEntity::PlayStateAnimation(a_iUnk);
+        ANTCharEntity::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -2253,13 +2253,13 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
 
 // Slot 33: an entity (a pickup, an enemy...) tells the player what it did
 // to it. a_pUnk is the other entity's TObject part.
-void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_oComponents.m_pActorComponent->m_iEnabled == 1) {
         return;
     }
-    TObject &rObject = *static_cast<TObject *>(a_pUnk);
-    switch (a_iUnk) {
+    TObject &rObject = *static_cast<TObject *>(a_pSender);
+    switch (a_iMessage) {
     case 4:
     case 0x6F:
         return;
@@ -2268,7 +2268,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             APropBomb *pBomb = m_pHeldProp;
             ReleaseBomb(0);
             SetWeaponVisible(1);
-            pBomb->HandleMessage(a_pUnk, 0x68, a_pOut);
+            pBomb->HandleMessage(a_pSender, 0x68, a_pPosition);
             PlayStateAnimation(2);
         }
         break;
@@ -2403,11 +2403,11 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
         break;
     }
-    if (IsPickupMessage(a_iUnk) != 0) {
+    if (IsPickupMessage(a_iMessage) != 0) {
         ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         ANickToonsWorldState::ms_pSingleton->ShowHUD();
     }
-    if (IsEnemyAttack(a_iUnk) != 0) {
+    if (IsEnemyAttack(a_iMessage) != 0) {
         if (m_pChains != TNULL) {
             AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pChains);
             TBOOL bActive = pWalker->m_iChainState != 0;
@@ -2420,8 +2420,8 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iPodUseStep == 0 && m_iPullingLever == 0) {
         if (GetState() != 6
             && (m_iInDeathZone == 0 || IsGuarded() == 0
-                || (IsEnemyAttack(a_iUnk) == 0 && IsPropAttack(a_iUnk) == 0))) {
-            ANTCharEntity::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+                || (IsEnemyAttack(a_iMessage) == 0 && IsPropAttack(a_iMessage) == 0))) {
+            ANTCharEntity::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         }
     }
 }
@@ -2603,7 +2603,7 @@ void APlayerEntity::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent
 }
 
 // Slot 68: stops the player's motor and drops the carried prop.
-void APlayerEntity::StopActions(TINT, TINT, TINT)
+void APlayerEntity::StopActions(void *, TINT, const TVector4 *)
 {
     m_fHoverTime = 0.0f;
     m_oComponents.m_pMotor->SetGravityScale(1.0f);
@@ -2727,9 +2727,9 @@ void APlayerEntity::OnDeath()
 }
 
 // Slot 151.
-void APlayerEntity::OnCommandButton(TINT a_iUnk)
+void APlayerEntity::OnCommandButton(TINT a_iPressed)
 {
-    if (a_iUnk == 0) {
+    if (a_iPressed == 0) {
         m_iCommandHeld = 1;
         m_fCommandHoldTime = 0.0f;
     } else if (m_iCommandHeld != 0) {
@@ -2842,10 +2842,10 @@ void APlayerEntity::StartJumpAttack()
 }
 
 // Slot 122.
-void APlayerEntity::AddLife(TINT a_iUnk)
+void APlayerEntity::AddLife(TINT a_iLife)
 {
     if (!g_cvGodMode.GetBool()) {
-        ANTCharEntity::AddLife(a_iUnk);
+        ANTCharEntity::AddLife(a_iLife);
     }
 }
 
@@ -2980,9 +2980,9 @@ void APlayerEntity::OnJumpPressed()
 }
 
 // Slot 157: a_iUnk 0 sets 0x2B0 when the player falls fast enough with 0x4E4 set; otherwise clears it.
-void APlayerEntity::OnJumpButton(TINT a_iUnk)
+void APlayerEntity::OnJumpButton(TINT a_iPressed)
 {
-    if (a_iUnk == 0) {
+    if (a_iPressed == 0) {
         if (m_iJumpCut == 0 && g_iCutJumpOnRelease == 1) {
             TFLOAT fSpeed = 0.25f;
             TVector4 vVelocity;
@@ -3076,11 +3076,11 @@ void APlayerEntity::PlayVoiceCue()
 }
 
 // Slot 187.
-void APlayerEntity::QueueVoice(TINT a_iUnk, TFLOAT a_fUnk)
+void APlayerEntity::QueueVoice(TINT a_iQueuedVoice, TFLOAT a_fQueuedVoiceTime)
 {
-    if (RollQueuedVoiceChance() == 1 && a_iUnk != -1) {
-        m_iQueuedVoice = a_iUnk;
-        m_fQueuedVoiceTime = a_fUnk;
+    if (RollQueuedVoiceChance() == 1 && a_iQueuedVoice != -1) {
+        m_iQueuedVoice = a_iQueuedVoice;
+        m_fQueuedVoiceTime = a_fQueuedVoiceTime;
     }
 }
 
@@ -3170,28 +3170,28 @@ void APlayerEntity::EndWalkTo()
 }
 
 // Slot 109.
-void APlayerEntity::ShowPhased(TINT a_iUnk)
+void APlayerEntity::ShowPhased(TINT a_iState)
 {
-    ANTCharEntity::ShowPhased(a_iUnk);
-    GetShield()->SetPhase(a_iUnk);
+    ANTCharEntity::ShowPhased(a_iState);
+    GetShield()->SetPhase(a_iState);
 }
 
 // Slot 83.
-TBOOL APlayerEntity::SetInvulnerable(TINT a_iUnk)
+TBOOL APlayerEntity::SetInvulnerable(TINT a_iInvulnerable)
 {
-    if (a_iUnk == 1 && m_iInDeathZone == 0) {
+    if (a_iInvulnerable == 1 && m_iInDeathZone == 0) {
         OnShieldButton(1, 1);
         m_pInvulnerability->Raise();
-    } else if (a_iUnk == 0 && m_pInvulnerability != TNULL) {
+    } else if (a_iInvulnerable == 0 && m_pInvulnerability != TNULL) {
         if (m_pInvulnerability->IsUp() != 0) {
             m_pInvulnerability->Lower();
             if (m_iPowerupEffect != 0) {
                 ((APowerupEffect *)m_iPowerupEffect)->Stop();
-                m_iPowerupEffect = a_iUnk;
+                m_iPowerupEffect = a_iInvulnerable;
             }
         }
     }
-    return ANTCharEntity::SetInvulnerable(a_iUnk);
+    return ANTCharEntity::SetInvulnerable(a_iInvulnerable);
 }
 
 void APlayerEntity::ClearCarried()
@@ -3307,10 +3307,10 @@ AShield *APlayerEntity::GetShield()
     return m_pShield;
 }
 
-void APlayerEntity::SetShielding(TINT a_iUnk)
+void APlayerEntity::SetShielding(TINT a_iShielding)
 {
-    m_iShielding = a_iUnk;
-    m_oComponents.m_pMotor->SetMovementLocked(a_iUnk);
+    m_iShielding = a_iShielding;
+    m_oComponents.m_pMotor->SetMovementLocked(a_iShielding);
 }
 
 // Slot 160.
@@ -3338,9 +3338,9 @@ TBOOL APlayerEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 }
 
 // Slot 20.
-void APlayerEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void APlayerEntity::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    ANTWorldEntity::UpdateVisibility(a_pUnk, a_iCount);
+    ANTWorldEntity::UpdateVisibility(a_pPlanes, a_iCount);
     if (m_pShield != TNULL) {
         if (m_pShield->IsUp() != 0) {
             m_pShield->PreRenderUpdate();
@@ -3470,10 +3470,10 @@ void APlayerEntity::EndPossession()
     }
 }
 
-void APlayerEntity::StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk)
+void APlayerEntity::StartKnockback(TINT a_iKind, const TVector4 *a_pDirection)
 {
     if (CanBeKnockedBack()) {
-        switch (ChooseKnockbackState(a_iUnk, 1, a_pUnk)) {
+        switch (ChooseKnockbackState(a_iKind, 1, a_pDirection)) {
         case 1:
             Rumble(2, 2, 5);
             break;
@@ -3488,13 +3488,13 @@ void APlayerEntity::StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk)
             Rumble(0, 0, 5);
             break;
         }
-        ANTCharEntity::StartKnockback(a_iUnk, a_pUnk);
+        ANTCharEntity::StartKnockback(a_iKind, a_pDirection);
     }
 }
 
-void APlayerEntity::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void APlayerEntity::Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3)
 {
-    AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, a_ia_i1, a_ia_i2, a_ia_i3, 0);
 }
 
 // Spawns the enemy of kind 0 at the player when it has none (AEnemyManager::SpawnEnemy
@@ -3706,14 +3706,14 @@ TINT APlayerEntity::IsShieldUp()
     return GetShield()->IsUp();
 }
 
-void APlayerEntity::Shrink(TINT a_iUnk)
+void APlayerEntity::Shrink(TINT a_iShrink)
 {
     if (IsResized() != 0) {
         TINT iReady = 0;
         if (m_iUnk52C != 0 && CanGrow() != 0) {
             iReady = 1;
         }
-        if (iReady == 0 && a_iUnk != 0) {
+        if (iReady == 0 && a_iShrink != 0) {
             return;
         }
     }
@@ -3721,7 +3721,7 @@ void APlayerEntity::Shrink(TINT a_iUnk)
         return;
     m_fShrunkTime = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkTime;
     SetScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkScale);
-    m_iUnk52C = a_iUnk;
+    m_iUnk52C = a_iShrink;
     AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 0, 2, 4, 0);
 }
 

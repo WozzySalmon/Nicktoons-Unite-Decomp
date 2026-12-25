@@ -16,7 +16,7 @@ class T2GUIElement;
 // until then. It has no TClass of its own.
 class AQuestionDialogState : public AGameState {
 public:
-    AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iUnk84);
+    AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iDefaultEntry);
     virtual ~AQuestionDialogState();
 
     void Unk7F014A7C();

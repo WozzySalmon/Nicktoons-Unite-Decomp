@@ -17,17 +17,17 @@ public:
     APlayerSchedule();
     virtual ~APlayerSchedule() {}
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
-    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext); // slot 15
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
 
     TBOOL IsEnemyInRange();
     TBOOL FindFreeDistance(const TVector4 &a_rDirection, TFLOAT *a_pfRadius, TFLOAT a_fLimit);
     TBOOL GetSideStep(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget, TVector4 *a_pOut);
     TBOOL FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget);
-    TBOOL StartMoveToNode(AAINode *a_pUnk);
+    TBOOL StartMoveToNode(AAINode *a_pSteerNode);
 
     AAINode *m_pSteerNode; // 0x40: steering node used by the see-saw task
     TUINT8 m_aUnk44[0xC];  // 0x44..0x4F

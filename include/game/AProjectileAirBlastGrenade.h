@@ -23,11 +23,11 @@ public:
 
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void UpdateBillboards();
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50);
+    void Start(ANTWorldEntity *a_pThrower, TINT a_iAttackType, TFLOAT a_fModelScale);
     void UpdateFlight(TFLOAT a_fDeltaTime);
     void UpdateExplosion(TFLOAT a_fDeltaTime);
 

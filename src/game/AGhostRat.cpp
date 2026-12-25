@@ -130,23 +130,23 @@ void AGhostRat::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void AGhostRat::Reset(TINT a_iUnk)
+void AGhostRat::Reset(TINT a_iOpaque)
 {
-    AEnemy::Reset(a_iUnk);
-    static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iUnk);
-    if (a_iUnk != 0) {
+    AEnemy::Reset(a_iOpaque);
+    static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iOpaque);
+    if (a_iOpaque != 0) {
         m_fChaseTime = g_pGhostRatData->m_fChaseTime;
         m_pChased = TNULL;
     }
     FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
 }
 
-void AGhostRat::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AGhostRat::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    (void)a_pUnk;
-    (void)a_pOut;
+    (void)a_pSender;
+    (void)a_pPosition;
 
-    if (IsPlayerAttack((TINT)a_iUnk) || IsPropAttack((TINT)a_iUnk)) {
+    if (IsPlayerAttack((TINT)a_iMessage) || IsPropAttack((TINT)a_iMessage)) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         if (pChar->m_iPossessed == 0 && IsInHitCooldown(-1) == TFALSE) {
             OnDeath();
@@ -165,14 +165,14 @@ void AGhostRat::OnDeath()
     AEnemy::OnDeath();
 }
 
-void AGhostRat::SetPhasedOut(TINT a_iUnk)
+void AGhostRat::SetPhasedOut(TINT a_iPhasedOut)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
-    ANTCharEntity::SetPhasedOut(a_iUnk);
-    ShowPhased(a_iUnk);
+    ANTCharEntity::SetPhasedOut(a_iPhasedOut);
+    ShowPhased(a_iPhasedOut);
 
-    if (a_iUnk != 0) {
+    if (a_iPhasedOut != 0) {
         pChar->m_pCollision->m_iFlags = 0;
         pChar->m_iCollisionFlags = 0x40;
         return;
@@ -186,9 +186,9 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
     pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
 }
 
-void AGhostRat::PlayStateAnimation(TINT a_iUnk)
+void AGhostRat::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0:
     case 1:
     case 2:
@@ -196,7 +196,7 @@ void AGhostRat::PlayStateAnimation(TINT a_iUnk)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnRight.m_oString);
         pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
     }

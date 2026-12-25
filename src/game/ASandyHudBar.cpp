@@ -12,8 +12,8 @@
 #include "game/AGUIPictureEntry.h"
 #include "game/AFonts.h"
 
-ASandyHudBar::ASandyHudBar(void *a_pUnk)
-    : ABossBarHudElement(a_pUnk)
+ASandyHudBar::ASandyHudBar(void *a_pTrackedCharacter)
+    : ABossBarHudElement(a_pTrackedCharacter)
 {
     AHudRecord oRecord;
     AHudPlayerData *pUnk = AHudData::ms_pSingleton->m_pPlayers;

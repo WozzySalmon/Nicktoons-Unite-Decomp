@@ -43,9 +43,9 @@ ASanyEscortSchedule::ASanyEscortSchedule()
     AppendCustomInterruptToSchedule(0x78, g_aiEscortInterrupts, 2);
 }
 
-void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
+void *ASanyEscortSchedule::GetScheduleData(TINT a_iSchedule)
 {
-    switch (a_iUnk) {
+    switch (a_iSchedule) {
     case 0x77:
         return g_oDefaultSchedules.Get(3);
     case 0x78:
@@ -53,19 +53,19 @@ void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
     }
 
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oSandyEscortSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oSandyEscortSchedules.m_iFirstId + 1);
+    if (a_iSchedule >= g_oSandyEscortSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oSandyEscortSchedules.m_iFirstId + 1);
     if (bInRange)
-        return g_oSandyEscortSchedules.Get(a_iUnk);
-    return AAISchedule::GetScheduleData(a_iUnk);
+        return g_oSandyEscortSchedules.Get(a_iSchedule);
+    return AAISchedule::GetScheduleData(a_iSchedule);
 }
 
-TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
+TBOOL ASanyEscortSchedule::StartTask(TINT a_iTask)
 {
     TVector4 vec;
     AAIBehaviour *pUnk20 = m_pBehaviour;
     TBOOL bFound = 0;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x90:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->GetEscortGoal(vec);
         if (bFound != 0 && ((AAINavigator *)m_pNavigator)->BuildPath(vec, 0, 0.01f, 0) == 0)
@@ -87,11 +87,11 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
-        return AAISchedule::StartTask(a_iUnk);
+        return AAISchedule::StartTask(a_iTask);
     }
 }
 
-void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ASanyEscortSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
     AAIBehaviour *pUnk20 = m_pBehaviour;
     AFriendEntity *pFriend = 0;
@@ -99,7 +99,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     if (((TObject *)((TUINT8 *)m_pOwner + 0x18))->IsA(&AFriendEntity::ms_oClass) == TTRUE)
         pFriend = (AFriendEntity *)m_pOwner;
 
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10:
         break;
     case 0x90:
@@ -122,7 +122,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
                 if (pFriend != 0)
                     pFriend->Unk148();
             } else {
-                AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+                AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
             }
         } else {
             AAISchedule::UpdateTask(4, a_fDeltaTime);
@@ -143,19 +143,19 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     default:
-        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
         break;
     }
 }
 
-void ASanyEscortSchedule::OnTaskFailed(TINT a_iUnk)
+void ASanyEscortSchedule::OnTaskFailed(TINT a_iTask)
 {
-    if (a_iUnk == 4) {
+    if (a_iTask == 4) {
         OnTaskFinished(4, 0);
         StartSchedule(0x78);
         static_cast<ASandyBehaviourEscort *>(m_pBehaviour)->m_fCountdown = 2.0f;
     }
-    AAISchedule::OnTaskFailed(a_iUnk);
+    AAISchedule::OnTaskFailed(a_iTask);
 }
 
 TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oClass,

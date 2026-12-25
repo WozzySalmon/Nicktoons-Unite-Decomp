@@ -67,10 +67,10 @@ void AWalkerSchedule::InitialiseClass()
 
 void AWalkerSchedule::DeinitialiseClass() {}
 
-void AWalkerSchedule::OnTaskFailed(TINT a_iUnk)
+void AWalkerSchedule::OnTaskFailed(TINT a_iTask)
 {
     AWalkerSchedule *pThis = this;
-    TINT iUnk = a_iUnk;
+    TINT iUnk = a_iTask;
     switch (iUnk) {
     case 0x7D:
     case 0x7E:
@@ -86,11 +86,11 @@ void AWalkerSchedule::OnTaskFailed(TINT a_iUnk)
     AEnemySchedule::OnTaskFailed(iUnk);
 }
 
-void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AWalkerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
     AWalkerSchedule *pThis = this;
     pThis->m_fWalkerTaskTime = -1.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10: {
         // The owner is the enemy's entity part, 0x10 into AEnemy. The
         // pointer step is written out to avoid a compiler null check.
@@ -103,19 +103,19 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     }
     case 0x7E:
         pThis->m_fWalkerTaskTime = ABossData::ms_pSingleton->m_pTuning->m_fWalkerTaskTime1;
-        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
         return;
     case 0x82:
         pThis->m_fWalkerTaskTime = ABossData::ms_pSingleton->m_pTuning->m_fWalkerTaskTime2;
-        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
         return;
     }
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
+TBOOL AWalkerSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x7D:
         ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
         return TTRUE;
@@ -172,14 +172,14 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     }
-    return AEnemySchedule::StartTask(a_iUnk);
+    return AEnemySchedule::StartTask(a_iTask);
 }
 
 // The original has one call each of IsTaskTimeUp and OnTaskFinished(a_iUnk, 0),
 // shared by the cases in this block order: the labels reproduce it.
-void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AWalkerSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 9:
         if (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1)
             OnTaskFinished(9, 0);
@@ -204,10 +204,10 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (!IsTaskTimeUp())
             return;
     change:
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         break;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         break;
     }
 }
@@ -217,14 +217,14 @@ void AWalkerSchedule::OnCatchMissed()
     this->StartSchedule(0x56);
 }
 
-void *AWalkerSchedule::GetScheduleData(TINT a_iUnk)
+void *AWalkerSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oWalkerSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oWalkerSchedules.m_iFirstId + 5);
+    if (a_iSchedule >= g_oWalkerSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oWalkerSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oWalkerSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oWalkerSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AWalkerSchedule::StrippedNegOne()

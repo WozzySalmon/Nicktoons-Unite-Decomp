@@ -276,7 +276,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-TBOOL ANickToonsWorldState::OnDeviceRemoved(void *a_pUnk)
+TBOOL ANickToonsWorldState::OnDeviceRemoved(void *a_pDevice)
 {
     return TTRUE;
 }
@@ -286,7 +286,7 @@ TBOOL ANickToonsWorldState::OnPlayerDeviceRemoved(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::OnDeviceInserted(void *a_pUnk)
+TBOOL ANickToonsWorldState::OnDeviceInserted(void *a_pInputEvent)
 {
     return TTRUE;
 }

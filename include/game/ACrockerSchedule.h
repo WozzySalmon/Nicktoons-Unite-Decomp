@@ -17,12 +17,12 @@ public:
     ACrockerSchedule();
     virtual ~ACrockerSchedule();
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
-    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual TBOOL StartSchedule(TINT a_iSchedule); // slot 12
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext); // slot 15
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
 
     // Passes the current task's id to slot 14.
     void FailCurrentTask();

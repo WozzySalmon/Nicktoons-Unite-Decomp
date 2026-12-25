@@ -31,14 +31,14 @@ extern const TFLOAT g_fPi;
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fMaxTilt = DegreesToRadians(50.0f);
 
-AEntityShadow::AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fUnk)
+AEntityShadow::AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fSize)
 {
     m_pOwner = a_pOwner;
     m_oLink.m_pUnk4 = this;
     m_oLink.m_pUnk8 = this;
     m_oLink.m_pUnk0 = TNULL;
     m_pParticle = TNULL;
-    m_fSize = a_fUnk;
+    m_fSize = a_fSize;
     if (g_pEntityShadowEmitter == TNULL) {
         AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             g_strPooledShadow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);

@@ -16,7 +16,7 @@ APropSectionRespawnPoint::APropSectionRespawnPoint()
 
 APropSectionRespawnPoint::~APropSectionRespawnPoint() {}
 
-void APropSectionRespawnPoint::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSectionRespawnPoint::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TObject *pObject = &a_rObject;
     if (m_iReached == 0 && AcceptsObject(a_rObject))
@@ -36,10 +36,10 @@ void APropSectionRespawnPoint::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(m_vRespawnPoint, "RespawnPoint");
 }
 
-void APropSectionRespawnPoint::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSectionRespawnPoint::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
-    if (a_pUnk->GetClass()->IsA(pClass))
+    if (a_pActivator->GetClass()->IsA(pClass))
     {
         APlayerManager::ms_pSingleton->m_vSpawnPosition = m_vRespawnPoint;
     }

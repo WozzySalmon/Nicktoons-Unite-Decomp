@@ -25,10 +25,10 @@ APropCurvePlatform::~APropCurvePlatform()
 {
 }
 
-void APropCurvePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropCurvePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(&a_rObject);
-    pEntity->HandleMessage(static_cast<TObject *>(this), 0x58, a_pUnk);
+    pEntity->HandleMessage(static_cast<TObject *>(this), 0x58, a_pPosition);
 }
 
 void APropCurvePlatform::Tick(TFLOAT a_fDeltaTime)

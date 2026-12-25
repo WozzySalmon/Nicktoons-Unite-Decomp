@@ -284,10 +284,10 @@ void AGUIFader::SetPulseLimits(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
     m_fPulseMax = a_fC;
 }
 
-void AGUIFader::SetPulsing(TINT a_iUnk)
+void AGUIFader::SetPulsing(TINT a_iPulsing)
 {
-    m_iPulsing = a_iUnk;
-    if (a_iUnk == 0)
+    m_iPulsing = a_iPulsing;
+    if (a_iPulsing == 0)
         StopPulse();
 }
 

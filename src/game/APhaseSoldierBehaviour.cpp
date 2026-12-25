@@ -106,11 +106,11 @@ void APhaseSoldierBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pOwner)->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
 }
 
-void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    switch (a_iUnk) {
+    switch (a_iSchedule) {
     case 0x45:
-        if ((TINT)a_pUnk == 1) {
+        if ((TINT)a_pFailed == 1) {
             m_iAttackCount++;
             if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
                 m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
@@ -120,7 +120,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         GetSoldier()->CancelSummon();
         break;
     case 0x46:
-        if ((TINT)a_pUnk == 0) {
+        if ((TINT)a_pFailed == 0) {
             m_iAttackCount++;
             if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
                 m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
@@ -139,7 +139,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         m_iAttackCount = 0;
         break;
     }
-    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
@@ -250,9 +250,9 @@ TBOOL APhaseSoldierBehaviour::IsEnemyClose()
     return TVector4::DistanceSq(rPlayer, rOwner) >= APhaseSoldierBehaviour_ms_fDistanceSq;
 }
 
-TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity)
+TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fScale, ANTWorldEntity *a_pEntity)
 {
-    TFLOAT fUnk = a_fUnk;
+    TFLOAT fUnk = a_fScale;
     APhaseSoldier *pOwner = GetSoldier();
     if (pOwner->m_iWeapon == 0x13)
         return 0;

@@ -10,7 +10,7 @@
 // _vt.13AHudCountIcon).
 class AHudCountIcon : public AGUIFader {
 public:
-    AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight);
+    AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~AHudCountIcon();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();

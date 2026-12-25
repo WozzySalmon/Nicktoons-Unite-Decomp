@@ -40,7 +40,7 @@ struct AInputDeviceNode {
 
 // The two-word controller records in the state's list at 0x2C8.
 struct AControllerRecord {
-    AControllerRecord(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iState(a_iUnk) {}
+    AControllerRecord(TInputDeviceController *a_pDevice, TINT a_iState) : m_pDevice(a_pDevice), m_iState(a_iState) {}
 
     TInputDeviceController *m_pDevice; // 0x0
     TINT m_iState;                     // 0x4
@@ -74,7 +74,7 @@ public:
     // Only the create functions use it (inlined; the linker dropped the
     // out-of-line copy).
     AControllerRemovedState() TSTRIPPED;
-    AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2);
+    AControllerRemovedState(TINT a_iKind, TINT a_iResumesOnReturn);
     virtual ~AControllerRemovedState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);

@@ -3,6 +3,7 @@
 
 #include "game/APropTrigger.h"
 
+class TPString8;
 class AEntityParams;
 
 // An APropTrigger that creates one of the three mini-game states when it is
@@ -17,9 +18,9 @@ public:
     APropMiniGameTrigger();
     virtual ~APropMiniGameTrigger();
 
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     // Compares the property with the three mini-game names in g_apszMiniGameNames.
     TINT GetMiniGameType(const TCHAR *a_szName);

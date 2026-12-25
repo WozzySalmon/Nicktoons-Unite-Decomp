@@ -69,11 +69,11 @@ AGorilla::AGorilla()
 
 AGorilla::~AGorilla() {}
 
-void AGorilla::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
+void AGorilla::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (IsPickupMessage(a_iId) && m_iPossessed != 0)
-        reinterpret_cast<ANTCharEntity *>(m_pPossessor)->HandleMessage(a_pUnk, a_iId, a_pOut);
-    ANTCharEntity::HandleMessage(a_pUnk, a_iId, a_pOut);
+    if (IsPickupMessage(a_iMessage) && m_iPossessed != 0)
+        reinterpret_cast<ANTCharEntity *>(m_pPossessor)->HandleMessage(a_pSender, a_iMessage, a_pPosition);
+    ANTCharEntity::HandleMessage(a_pSender, a_iMessage, a_pPosition);
     AddLife(m_iMaxHealth);
 }
 
@@ -86,7 +86,7 @@ void AGorilla::SmashGround()
     HitCharactersInFront(GetFacing(), 3.5f, s_fSin, 0x36);
 }
 
-TINT AGorilla::HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk)
+TINT AGorilla::HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iMessage)
 {
     TUINT32 uiCount = 0;
     TINT iHits = 0;
@@ -101,7 +101,7 @@ TINT AGorilla::HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, 
                 if (TVector4::DotProduct3(a_rcDirection, vDirection) > a_f2) {
                     iHits++;
                     TVector4 vHit = pEntity->m_vTranslation - vDirection * pEntity->m_fEntityRadius;
-                    pEntity->HandleMessage(static_cast<TObject *>(this), a_iUnk, &vHit);
+                    pEntity->HandleMessage(static_cast<TObject *>(this), a_iMessage, &vHit);
                 }
             }
         }
@@ -165,9 +165,9 @@ void AGorilla::PossessedAttack()
     SetState(0x6F, -1.0f);
 }
 
-void AGorilla::PossessedChargeAttack(TINT a_iUnk)
+void AGorilla::PossessedChargeAttack(TINT a_iPressed)
 {
-    if (a_iUnk == 0) {
+    if (a_iPressed == 0) {
         SetWeapon(0x16);
         SetState(0x6F, -1.0f);
     }

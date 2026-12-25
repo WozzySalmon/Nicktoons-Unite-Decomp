@@ -210,17 +210,17 @@ void AZombieBase::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         PlayZombieAnimation(s_strZombieIdleLp.m_oString, TFALSE);
 }
 
-void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AZombieBase::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (!IsPossessed())
         return;
-    if (a_iUnk == 0x8B && m_iStunned) {
+    if (a_iMessage == 0x8B && m_iStunned) {
         ANTCharEntity *pGhost = m_pGhost;
         if (pGhost != TNULL) {
             if (pGhost->IsA(&AGhost::ms_oClass)) {
                 ANTCharEntity &rGhost = *m_pGhost;
                 AGhost &rG = static_cast<AGhost &>(rGhost);
-                rG.OnPossessedHit(a_pUnk, 0x8B, a_pOut);
+                rG.OnPossessedHit(a_pSender, 0x8B, a_pPosition);
                 SetGhost(TNULL);
             }
         } else {
@@ -233,7 +233,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 AddGhost(pSpawned);
                 pSpawned->AcceptsTarget(this);
                 pSpawned->SetGhostState(4);
-                pSpawned->OnPossessedHit(a_pUnk, 0x8B, a_pOut);
+                pSpawned->OnPossessedHit(a_pSender, 0x8B, a_pPosition);
                 pSpawned->m_oEnemyFlags2.Set(7, TTRUE);
                 pSpawned->ClearEntityBit6();
                 pSpawned->FindComponent<AGhostSchedule>()->StartSchedule(0x35);
@@ -245,7 +245,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         m_fPossessDelay = AZombieData::ms_pSingleton->m_fStunTime;
         SetStunned(TFALSE);
         FindComponent<AZombieSchedule>()->StartSchedule(0x80);
-    } else if (StartStun(a_iUnk)) {
+    } else if (StartStun(a_iMessage)) {
         FindComponent<AZombieSchedule>()->StartSchedule(0x86);
     } else {
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
@@ -431,10 +431,10 @@ void AZombieBase::SetState(TINT a_iState, TFLOAT a_fTime)
 
 TFLOAT AZombieBase::StrippedNegOne() { return -1.0f; }
 
-void AZombieBase::PlayStateAnimation(TINT a_iUnk)
+void AZombieBase::PlayStateAnimation(TINT a_iState)
 {
     if (IsPossessed()) {
-        switch (a_iUnk) {
+        switch (a_iState) {
         case 2:
             PlayZombieAnimation(s_strIdleZombie.m_oString, TFALSE);
             break;
@@ -449,11 +449,11 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
             PlayZombieAnimation(s_strSummon.m_oString, TFALSE);
             break;
         default:
-            PlayStateAnimation(a_iUnk);
+            PlayStateAnimation(a_iState);
             break;
         }
     } else {
-        switch (a_iUnk) {
+        switch (a_iState) {
         case 0:
             PlayZombieAnimation(s_strWalkLp.m_oString, TFALSE);
             break;
@@ -478,7 +478,7 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
             PlayZombieAnimation(s_strZombieIdleLp.m_oString, TFALSE);
             break;
         default:
-            PlayStateAnimation(a_iUnk);
+            PlayStateAnimation(a_iState);
             break;
         }
     }

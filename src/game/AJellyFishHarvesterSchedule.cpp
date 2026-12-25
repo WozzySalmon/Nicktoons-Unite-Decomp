@@ -39,19 +39,19 @@ AJellyFishHarvesterSchedule::AJellyFishHarvesterSchedule()
     AppendCustomInterruptToSchedule(1, s_aiUnkTasksJF, 12);
 }
 
-void AJellyFishHarvesterSchedule::OnTaskFailed(TINT a_iUnk)
+void AJellyFishHarvesterSchedule::OnTaskFailed(TINT a_iTask)
 {
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AJellyFishHarvesterSchedule::FinishTask(TINT a_iUnk)
+void AJellyFishHarvesterSchedule::FinishTask(TINT a_iTask)
 {
-    AEnemySchedule::OnTaskFinished(a_iUnk, TFALSE);
+    AEnemySchedule::OnTaskFinished(a_iTask, TFALSE);
 }
 
-TBOOL AJellyFishHarvesterSchedule::StartTask(TINT a_iUnk)
+TBOOL AJellyFishHarvesterSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x61:
         ((ANTWorldEntity *)m_pOwner)->SetState(0x46, -1.0f);
         return TTRUE;
@@ -62,13 +62,13 @@ TBOOL AJellyFishHarvesterSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0x48, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x61:
         UpdateMoveTask(a_fDeltaTime);
         // fall through
@@ -76,22 +76,22 @@ void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x63: {
         TFLOAT fValue = m_pManager->GetTaskTimeLimit();
         if (fValue > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            FinishTask(a_iUnk);
+            FinishTask(a_iTask);
         return;
     }
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void *AJellyFishHarvesterSchedule::GetScheduleData(TINT a_iUnk)
+void *AJellyFishHarvesterSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oJellyFishHarvesterSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oJellyFishHarvesterSchedules.m_iFirstId + 3);
+    if (a_iSchedule >= g_oJellyFishHarvesterSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oJellyFishHarvesterSchedules.m_iFirstId + 3);
     if (bInRange)
-        return g_oJellyFishHarvesterSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oJellyFishHarvesterSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AJellyFishHarvesterSchedule::StrippedConstant()

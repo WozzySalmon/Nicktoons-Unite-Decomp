@@ -21,24 +21,24 @@ public:
     virtual ~APopper(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual TINT CanBeFrozen(); // slot 56
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98
     virtual void LaunchKnockback(TINT a_iType); // slot 103
     virtual TINT CanBeControlled(); // slot 111
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
-    virtual void PlayStateAnimation(TINT a_iUnk);
+    virtual void PlayStateAnimation(TINT a_iState);
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
 
     TFLOAT m_fFacingAngle;         // 0x400: facing angle

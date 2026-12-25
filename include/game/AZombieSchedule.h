@@ -17,11 +17,11 @@ public:
     AZombieSchedule();
     virtual ~AZombieSchedule(); // slot 7: inline, its code is in this unit
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual void FinishTask(TINT a_iUnk); // slot 18
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
+    virtual void FinishTask(TINT a_iTask); // slot 18
 
     // The two one-instruction helpers in this unit.
     void *GetZombie();

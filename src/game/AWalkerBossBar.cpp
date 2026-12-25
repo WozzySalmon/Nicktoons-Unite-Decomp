@@ -12,8 +12,8 @@
 #include "game/AGUIPictureEntry.h"
 #include "game/AFonts.h"
 
-AWalkerBossBar::AWalkerBossBar(void *a_pUnk)
-    : ABossBarHudElement(a_pUnk)
+AWalkerBossBar::AWalkerBossBar(void *a_pTrackedCharacter)
+    : ABossBarHudElement(a_pTrackedCharacter)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pWalker;

@@ -6,8 +6,8 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AFonts.h"
 
-AHarvesterWalkBar::AHarvesterWalkBar(void *a_pUnk)
-    : AWalkBarHudElement(a_pUnk)
+AHarvesterWalkBar::AHarvesterWalkBar(void *a_pTrackedCharacter)
+    : AWalkBarHudElement(a_pTrackedCharacter)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pHarvester;

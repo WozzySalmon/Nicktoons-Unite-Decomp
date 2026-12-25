@@ -96,7 +96,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     }
 }
 
-void APropPrism::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPrism::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iActive != 1) {
         Activate();

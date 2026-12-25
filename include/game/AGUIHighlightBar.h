@@ -9,7 +9,7 @@
 // movies screen scales it through its transform at 0xC.
 class AGUIHighlightBar : public AGUIFrame {
 public:
-    AGUIHighlightBar(TUINT32 a_uiColour, TINT a_iUnk);
+    AGUIHighlightBar(TUINT32 a_uiColour, TINT a_iIconColour);
     virtual ~AGUIHighlightBar();
 
     // Ticks the entries and gives the selected one the buttons pressed

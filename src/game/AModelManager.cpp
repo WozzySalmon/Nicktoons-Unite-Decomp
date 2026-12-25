@@ -218,7 +218,7 @@ void AModelManager::UnloadModel(const TString8 &a_rName)
     }
 }
 
-void AModelManager::Update(TFLOAT a_fUnk)
+void AModelManager::Update(TFLOAT a_fDeltaTime)
 {
     ModelMap::Iterator it;
     ModelMap::Iterator oEnd;
@@ -226,7 +226,7 @@ void AModelManager::Update(TFLOAT a_fUnk)
     oEnd = m_oModels.End();
     while (it != oEnd) {
         if (it->m_Second->m_iFromFile == 0)
-            it->m_Second->UpdateInstances(a_fUnk);
+            it->m_Second->UpdateInstances(a_fDeltaTime);
         ++it;
     }
     AModelLighting::ms_pSingleton->UpdateModels();

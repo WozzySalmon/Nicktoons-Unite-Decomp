@@ -26,7 +26,7 @@ void APropDoorToggle::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropDoorToggle::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorToggle::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iDoorState == 1)
         APropDoor::Open();

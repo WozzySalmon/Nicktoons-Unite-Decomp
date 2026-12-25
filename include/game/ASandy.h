@@ -26,12 +26,12 @@ public:
     virtual void PostCreate(); // slot 35
     void *CreateBehaviour();
     virtual void CreateSchedule(); // slot 136: adds the escort schedule
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual void OnDeath(); // slot 46
     virtual TFLOAT GetAcceleration(); // slot 86
     virtual TFLOAT GetDeceleration(); // slot 87
-    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL IsIgnoredByEnemies(); // slot 145

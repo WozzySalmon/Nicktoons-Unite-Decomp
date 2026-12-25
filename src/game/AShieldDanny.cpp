@@ -20,8 +20,8 @@ extern TPString8 g_strShieldBreakDanny;
 
 TDEFINE_CLASS_NORUNTIME(AShieldDanny, AShield, 0x10000, 1);
 
-AShieldDanny::AShieldDanny(void *a_pUnk)
-    : AShield(g_strFxDpshield, TString8("fx_dpshieldglow", TNULL), a_pUnk, 1.0f)
+AShieldDanny::AShieldDanny(void *a_pOwner)
+    : AShield(g_strFxDpshield, TString8("fx_dpshieldglow", TNULL), a_pOwner, 1.0f)
 {
     AShieldGhostEffect *p0 = &m_aGhost[0];
     AShieldGhostEffect *p1 = &m_aGhost[1];

@@ -55,7 +55,7 @@ public:
     TBOOL LoadModel(const TString8 &a_rName, const TString8 &a_rFile);
     AModel *LoadModelAsync(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc);
     void UnloadModel(const TString8 &a_rName);
-    void Update(TFLOAT a_fUnk);
+    void Update(TFLOAT a_fDeltaTime);
     void Render();
     void ForEachModel(void (*a_pFunc)(AModel *));
     void DestroyInstance(AModelInstance *a_pModel);

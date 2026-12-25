@@ -106,16 +106,16 @@ static inline TVector4 GetRespawnPos(APlayerEntity *a_pPlayer) { return a_pPlaye
 
 typedef T2DList<ACameraTargetNode> TFadeList;
 
-void ACameraShake::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fUnk14, TFLOAT a_fUnk18)
+void ACameraShake::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fNearDistance, TFLOAT a_fFarDistance)
 {
     m_vPosition = a_rcVec;
     m_fTime = 0.0f;
     m_fStart = a_fStart;
-    m_fNearDistance = a_fUnk14;
-    m_fDurationSq = a_fUnk18 * a_fUnk18;
+    m_fNearDistance = a_fNearDistance;
+    m_fDurationSq = a_fFarDistance * a_fFarDistance;
     m_fDuration = a_fDuration;
     m_iMode = a_iMode;
-    m_fFarDistance = a_fUnk18;
+    m_fFarDistance = a_fFarDistance;
     m_fValue = 0.0f;
 }
 
@@ -423,10 +423,10 @@ void ACameraController::SetMode(TINT a_iMode)
         m_pCameraAnimatable->SetVisible(0);
 }
 
-void ACameraController::SetFreeMode(TINT a_iUnk)
+void ACameraController::SetFreeMode(TINT a_iFreeMode)
 {
-    m_iFreeMode = a_iUnk;
-    if (a_iUnk != 0)
+    m_iFreeMode = a_iFreeMode;
+    if (a_iFreeMode != 0)
         SetMode(2);
 }
 

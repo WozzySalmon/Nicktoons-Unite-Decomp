@@ -32,8 +32,8 @@ class TModel;
 // only calls the base destructor.
 class ACameraCollisionObject : public ACollisionObject {
 public:
-    ACameraCollisionObject(TObject *a_pOwner, TINT a_iUnk)
-        : ACollisionObject(a_pOwner, a_iUnk)
+    ACameraCollisionObject(TObject *a_pOwner, TINT a_iFlags)
+        : ACollisionObject(a_pOwner, a_iFlags)
     {
     }
 };

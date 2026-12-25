@@ -19,7 +19,7 @@ public:
     // vector and eight floats (the ones beyond the third are read from
     // f4..f8 by APickupSphere::APickupSphere). The old four-argument declaration did not
     // match what the constructor's code reads.
-    APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TString8 &a_rName2,
+    APickupSphere(TINT a_iMessage, const TString8 &a_rName, const TString8 &a_rName2,
                   const TString8 &a_rName3, const TVector4 &a_rVector,
                   TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4,
                   TFLOAT a_f5, TFLOAT a_f6, TFLOAT a_f7, TFLOAT a_f8);
@@ -33,9 +33,9 @@ public:
     virtual void OnCollected(); // slot 72
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
-    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
-    virtual void SetFade(TFLOAT a_fUnk); // slot 80
-    virtual void SetRippleFade(TFLOAT a_fUnk); // slot 81
+    virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79
+    virtual void SetFade(TFLOAT a_fOpacity); // slot 80
+    virtual void SetRippleFade(TFLOAT a_fAlpha); // slot 81
     virtual void SetMeshFade(TFLOAT a_fUnk); // slot 82
 
     void UpdateSpherePosition(TFLOAT a_fUnk);

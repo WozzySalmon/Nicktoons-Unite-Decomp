@@ -47,8 +47,8 @@ public:
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent); // In game/ANTWorldGameState.cpp
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
-    virtual TBOOL OnDeviceInserted(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
+    virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     virtual void HideMessage();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();

@@ -73,12 +73,12 @@ void ATriggerCounter::PostCreate()
     }
 }
 
-void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
-    if (!a_pUnk)
+    if (!a_pActivator)
         return;
 
-    if (a_pUnk == m_pActivator) {
+    if (a_pActivator == m_pActivator) {
         if (m_iCounting == 0) {
             m_iCounting = 1;
             ASubquestItemManager::ms_pSingleton->m_iCurrentItem = m_iCounterType;
@@ -103,11 +103,11 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         // Each entity counts once: its name is kept in the first free slot.
         TINT i;
         for (i = 0; i < 16 && m_astrTriggerNames[i].Length(); i++) {
-            if (m_astrTriggerNames[i].CompareNoCase(TPString8(a_pUnk->m_strEntityName).GetString(), -1) == 0)
+            if (m_astrTriggerNames[i].CompareNoCase(TPString8(a_pActivator->m_strEntityName).GetString(), -1) == 0)
                 return;
         }
         if (i < 16)
-            m_astrTriggerNames[i] = TPString8(a_pUnk->m_strEntityName).GetString();
+            m_astrTriggerNames[i] = TPString8(a_pActivator->m_strEntityName).GetString();
         m_iCounter--;
         APlayerManager::ms_pSingleton->GetPlayer(0)->m_iTokens++;
         if (m_bShowCounterHud)

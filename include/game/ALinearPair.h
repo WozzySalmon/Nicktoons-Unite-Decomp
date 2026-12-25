@@ -32,7 +32,7 @@ inline TFLOAT AAnimatedPair::GetValue2() const { return m_fValue2; }
 class ALinearPair : public AAnimatedPair {
 public:
     ALinearPair();
-    ALinearPair(TFLOAT a_fUnk0, TFLOAT a_fUnk4);
+    ALinearPair(TFLOAT a_fSpeed1, TFLOAT a_fSpeed2);
     void Update(TFLOAT a_fDelta); // slot 2 override
     void Set(TFLOAT a_fFirst, TFLOAT a_fSecond);
     TFLOAT GetSpeed1() const;

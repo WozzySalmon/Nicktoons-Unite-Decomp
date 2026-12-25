@@ -54,7 +54,7 @@ void ACrystalPool::SpawnIce(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
         pIce->Spawn(a_rUnk1, a_rUnk2);
 }
 
-void ACrystalPool::SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
+void ACrystalPool::SpawnFire(const TVector4 &a_rVec, const TVector4 &a_rDirection, const TVector4 &a_rUnk3)
 {
     ACrystalFire *pFire = FindFreeFire();
     if (!pFire)
@@ -70,15 +70,15 @@ void ACrystalPool::SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, c
     if (m_pEmitter) {
         AParticle *pParticle = m_pEmitter->EmitOne();
         if (pParticle)
-            pFire->Spawn(a_rUnk1, a_rUnk2, a_rUnk3, pParticle);
+            pFire->Spawn(a_rVec, a_rDirection, a_rUnk3, pParticle);
     }
 }
 
-void ACrystalPool::SpawnFireCrack(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
+void ACrystalPool::SpawnFireCrack(const TVector4 &a_rVec, const TVector4 &a_rDirection, const TVector4 &a_rUnk3)
 {
     ACrystalFireCrack *pCrack = FindFreeFireCrack();
     if (pCrack)
-        pCrack->Spawn(a_rUnk1, a_rUnk2, a_rUnk3);
+        pCrack->Spawn(a_rVec, a_rDirection, a_rUnk3);
 }
 
 void ACrystalPool::Update(TFLOAT a_fDeltaTime)

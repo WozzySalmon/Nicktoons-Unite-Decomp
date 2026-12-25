@@ -24,10 +24,10 @@ public:
     // Advances the shot and the trails while the weapon is out.
     virtual void Update(TFLOAT a_fDeltaTime);                  // slot 5
     // Hits what is in front during the slam or the first two combo hits.
-    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk); // slot 6
-    virtual void AttachTo(void *a_pUnk);                               // slot 14
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged); // slot 6
+    virtual void AttachTo(void *a_pEntity);                               // slot 14
     // Takes the weapon out (1) or puts it away (0, hides the trails).
-    virtual void SetFiring(TINT a_iUnk);                                // slot 15
+    virtual void SetFiring(TINT a_iFiring);                                // slot 15
     virtual void *GetWeaponModel();                                          // slot 16
 
     // Shows trail a_iIndex (0-3) for a moment.

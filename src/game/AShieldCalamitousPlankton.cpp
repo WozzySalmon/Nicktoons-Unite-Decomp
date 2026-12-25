@@ -16,13 +16,13 @@ TDEFINE_CLASS_NORUNTIME(AShieldCalamitousPlankton, AShield, 0x10000, 1);
 
 extern TPString8 g_strFxPlanktonshield;
 
-AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk)
-    : AShield(g_strFxPlanktonshield, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
+AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pOwner, const TVector4 &a_rcOffset)
+    : AShield(g_strFxPlanktonshield, TString8("fx_planktonshieldglow", TNULL), a_pOwner, 1.0f)
 {
     UpdateRadius();
     for (TINT i = 0; i < 3; i++)
         m_apEffects[i] = new ACrockerShieldEffect();
-    m_vOffset = a_rcUnk;
+    m_vOffset = a_rcOffset;
     m_iHumCue = -1;
 }
 
@@ -62,21 +62,21 @@ void AShieldCalamitousPlankton::SetPosition(const TVector4 &a_rcPosition)
     AShield::SetPosition(vPosition);
 }
 
-void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitousPlankton::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iShieldUp == 0)
         return;
     const TClass *pClass = &ACalamitous::ms_oClass;
-    if (((TObject *)a_pUnk)->GetClass()->IsA(pClass))
+    if (((TObject *)a_pSender)->GetClass()->IsA(pClass))
         return;
-    if (HasEffectFor(a_pUnk))
+    if (HasEffectFor(a_pSender))
         return;
     AShieldEffect *p = FindFreeEffect();
     if (!p)
         return;
     TVector4 v = m_vTranslation;
     v.y = m_fSize * APropShieldGenerator::ms_fShieldHeight + v.y;
-    p->Start(v, a_pOut, a_pUnk);
+    p->Start(v, a_pPosition, a_pSender);
 }
 
 TFLOAT AShieldCalamitousPlankton::UnkStrippedNegOne() { return -1.0f; }

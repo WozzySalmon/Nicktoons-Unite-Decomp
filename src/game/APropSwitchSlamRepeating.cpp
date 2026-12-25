@@ -40,11 +40,11 @@ APropSwitchSlamRepeating::~APropSwitchSlamRepeating()
     }
 }
 
-void APropSwitchSlamRepeating::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropSwitchSlamRepeating::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iSwitched != 0 && m_iTriggerOnce != 0)
         return;
-    switch (a_iKey) {
+    switch (a_iMessage) {
     case 0x28:
     case 0x29:
     case 0x2A:
@@ -53,7 +53,7 @@ void APropSwitchSlamRepeating::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4
             m_pAnimatable->KillAllAnimations();
             m_pAnimatable->PlayAnimation(g_strHit);
         }
-        APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
+        APropSwitch::HandleMessage(a_pSender, 0x71, a_pPosition);
         m_iSwitched = 1;
         if (m_iTriggerOnce != 0) {
             m_iRepeatState = 2;

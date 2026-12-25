@@ -26,22 +26,22 @@ public:
     virtual ~AGhostPirate(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual void UpdateAttachments(); // slot 55
     virtual TINT CanBeFrozen(); // slot 56
     virtual TINT CanBeControlled(); // slot 111
     virtual void StartHitCooldown(); // slot 121
-    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual AGhostPirateBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual void Die(); // slot 166
     virtual void EndStun(); // slot 171
-    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
+    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack); // slot 174
     virtual void CreateComponents(); // slot 182
 
     // Helpers before the static initialiser.

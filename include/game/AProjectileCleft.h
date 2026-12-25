@@ -19,11 +19,11 @@ public:
     virtual ~AProjectileCleft();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void SetUp(TFLOAT a_fUnk44, void *a_pUnk40);
+    void SetUp(TFLOAT a_fTimeLeft, void *a_pShooter);
 
     ANTWorldEntity *m_pShooter;          // 0x40
     TFLOAT m_fTimeLeft;                   // 0x44

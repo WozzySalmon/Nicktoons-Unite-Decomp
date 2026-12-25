@@ -175,11 +175,11 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropPortal::SetVisible(TINT a_iUnk)
+void APropPortal::SetVisible(TINT a_iVisible)
 {
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
     if (m_iGhostPortal != 1 && m_pPortalModel.Get())
-        m_pPortalModel->SetVisible(a_iUnk);
+        m_pPortalModel->SetVisible(a_iVisible);
 }
 
 void APropPortal::SetPortalScale(TFLOAT a_fScale)

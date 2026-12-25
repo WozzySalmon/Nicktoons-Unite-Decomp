@@ -23,14 +23,14 @@ public:
 
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void UpdateBillboards();
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight();
 
-    void Launch(const TVector4 &a_rUnk20);
+    void Launch(const TVector4 &a_rVelocity);
     void CreateAnimations();
-    void SetUp(TINT a_iUnk1, TINT a_iUnk2);
+    void SetUp(TINT a_iBone, TINT a_iFollowedAnimatable);
 
     // Stand-in for a function the original's linker removed. Its -1.0
     // constant stays in .rodata before the vtable.

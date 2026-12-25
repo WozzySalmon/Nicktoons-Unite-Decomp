@@ -21,18 +21,18 @@ ADannyBehaviour::ADannyBehaviour() {}
 
 ADannyBehaviour::~ADannyBehaviour() {}
 
-void ADannyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void ADannyBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    if (a_pUnk != TNULL) {
-        if (a_iUnk == 2) {
+    if (a_pFailed != TNULL) {
+        if (a_iSchedule == 2) {
             TFLOAT fMin = 0.1f;
             TFLOAT fMax = 0.25f;
             m_fThinkDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
-            APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+            APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
         }
     } else {
-        APlayerBehaviour::OnScheduleFinished(a_iUnk, TNULL);
+        APlayerBehaviour::OnScheduleFinished(a_iSchedule, TNULL);
     }
 }
 

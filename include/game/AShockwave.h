@@ -19,13 +19,13 @@ public:
     // r4 is the mask stored at 0x1C, r5 the effect's pooled name and f1 the
     // value stored at 0x84. The shockwave pool's array of shots
     // (AShockwaveManager) is built with the default arguments: "dust_ring".
-    AShockwave(TINT a_iMask = -0x93, const TPString8 &a_rName = ms_strDustRing, TFLOAT a_fUnk = 1.0f);
+    AShockwave(TINT a_iMask = -0x93, const TPString8 &a_rName = ms_strDustRing, TFLOAT a_fScale = 1.0f);
     ~AShockwave();
     // Starts the shot (a ray cast down from the position lays the effect on
     // the floor); the derived helper calls it with its owner and the
     // particle it made.
-    void Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
-                     TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4);
+    void Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iAttackType, const TVector4 &a_rPosition,
+                     TINT a_iPhase, TFLOAT a_fScale, TFLOAT a_fGrowth, TFLOAT a_fSpeed, TFLOAT a_fUnk4);
     // Advances the shot; TFALSE when it has ended (AShockwave::Update).
     TBOOL Update(TFLOAT a_fDeltaTime);
 

@@ -7,6 +7,7 @@
 // pointers at 0x100). It overrides slot 11 (the frame update) and slot 32
 // (a player-related callback). Its destructor is inline, so its vtable is
 // written in this unit.
+class TPString8;
 class APropTriggerTogether : public APropTrigger {
     TDECLARE_CLASS();
 
@@ -16,7 +17,7 @@ public:
     APropTriggerTogether();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
 
     void ClearEntities();
 

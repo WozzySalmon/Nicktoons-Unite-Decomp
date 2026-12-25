@@ -21,9 +21,9 @@ APropEndLevel::~APropEndLevel()
 {
 }
 
-void APropEndLevel::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropEndLevel::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk == 0x8E)
+    if (a_iMessage == 0x8E)
         ANickToonsWorldState::ms_pSingleton->FinishLevel(m_iShowGoddard);
 }
 

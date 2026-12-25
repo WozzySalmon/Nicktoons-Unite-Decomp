@@ -20,18 +20,18 @@ class AProjectileDoomsdayLaser : public AProjectile {
     TDECLARE_CLASS();
 
 public:
-    AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4, TINT a_iUnkC8);
+    AProjectileDoomsdayLaser(TINT a_iPool, TINT a_iNormalFilter, TINT a_iPhasedFilter);
     virtual ~AProjectileDoomsdayLaser();
 
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void UpdateBillboards();
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight();
     virtual TFLOAT GetShadowScale();
     virtual TINT IsPhased();
-    virtual void SetPhased(TINT a_iUnk);
+    virtual void SetPhased(TINT a_iPhased);
 
     ACollisionObject *CheckHit(TINT a_iUnk);
     void CreateAnimations();

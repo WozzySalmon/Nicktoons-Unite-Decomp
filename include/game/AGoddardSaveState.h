@@ -72,7 +72,7 @@ public:
     void StartSave();
     void SetStep(TINT a_iStep);
     void DeleteMemory();
-    void SetOpener(TINT a_iUnk);
+    void SetOpener(TINT a_iPanel);
 
     TINT m_iStep;                 // 0x58
     ASaveFile *m_pSaveFile;       // 0x5C

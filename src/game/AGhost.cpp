@@ -160,11 +160,11 @@ void AGhost::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void AGhost::Reset(TINT a_iUnk)
+void AGhost::Reset(TINT a_iOpaque)
 {
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     m_pPossessed = TNULL;
-    if (a_iUnk == 1) {
+    if (a_iOpaque == 1) {
         SetGhostState(0);
         SetState(2, -1.0f);
     } else {
@@ -172,9 +172,9 @@ void AGhost::Reset(TINT a_iUnk)
     }
 
     if (m_pWeapon != TNULL) {
-        m_pWeapon->SetVisible(a_iUnk);
+        m_pWeapon->SetVisible(a_iOpaque);
         m_pWeapon->GetModel()->SetOpacity(1.0f);
-        if (a_iUnk != 0)
+        if (a_iOpaque != 0)
             UpdateAttachments();
     }
 }
@@ -219,14 +219,14 @@ void AGhost::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AGhost::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    TObject &rObject = *static_cast<TObject *>(a_pUnk);
+    TObject &rObject = *static_cast<TObject *>(a_pSender);
     ANTCharEntity *pChar = GHOST_CHAR;
     if (GHOST_CHAR->GetState() == 0x83 || m_iGhostState == 5 || m_iGhostState == 6)
         return;
 
-    switch (a_iState) {
+    switch (a_iMessage) {
     case 6:
     case 7:
         if (GetPhasedOut() && pChar->GetPossessed() == 0)
@@ -234,7 +234,7 @@ void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         break;
     case 0x68:
     case 0x8C:
-        AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     }
 
@@ -249,16 +249,16 @@ void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if (rObject.GetClass()->IsA(pClass)) {
             ANTCharEntity *pOther = static_cast<ANTCharEntity *>(&rObject);
             if (pOther->GetPhasedOut()) {
-                AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+                AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
                 return;
             }
         }
-        if (IsPickupMessage(a_iState) == 1)
-            AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+        if (IsPickupMessage(a_iMessage) == 1)
+            AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     }
     default:
-        AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         m_oEnemyFlags2.Toggle(0);
         if (!m_oEnemyFlags2.IsSet(0)) {
             StopRibbon();
@@ -279,7 +279,7 @@ TINT AGhost::CanBePossessed()
     return iResult;
 }
 
-void AGhost::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void AGhost::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
     if (GHOST_CHAR->GetState() == 3 && m_iGhostState != 1) {
         TVector4 vFacing = a_pEntity->GetFacing();
@@ -293,12 +293,12 @@ void AGhost::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     }
 }
 
-void AGhost::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AGhost::UpdateDeathFade(TFLOAT a_fTime, TFLOAT a_fDuration)
 {
-    AEnemy::UpdateDeathFade(a_fUnk1, a_fUnk2);
+    AEnemy::UpdateDeathFade(a_fTime, a_fDuration);
     if (m_pWeapon != TNULL) {
         AModelInstance *pModel = m_pWeapon->GetModel();
-        pModel->SetOpacity(1.0f - a_fUnk1 / a_fUnk2);
+        pModel->SetOpacity(1.0f - a_fTime / a_fDuration);
     }
 }
 
@@ -414,11 +414,11 @@ TFLOAT AGhost::GetFreeDistanceAhead()
     return fDistance - 0.5f;
 }
 
-void AGhost::SetPhased(TINT a_iUnk)
+void AGhost::SetPhased(TINT a_iPhased)
 {
     GHOST_CHAR->m_oEntityFlags.Set(0, TTRUE);
     ANTCharEntity *pChar = GHOST_CHAR;
-    if (a_iUnk) {
+    if (a_iPhased) {
         if (m_pWeapon) {
             m_pWeapon->SetVisible(TTRUE);
             m_pWeapon->SetGhostly(TTRUE);
@@ -449,13 +449,13 @@ void AGhost::OnPossessed()
         m_pCollision->m_iFlags = 0x10;
 }
 
-void AGhost::SetGhostState(TINT a_iUnk)
+void AGhost::SetGhostState(TINT a_iGhostState)
 {
-    if (a_iUnk == m_iGhostState)
+    if (a_iGhostState == m_iGhostState)
         return;
 
-    m_iGhostState = a_iUnk;
-    switch (a_iUnk) {
+    m_iGhostState = a_iGhostState;
+    switch (a_iGhostState) {
     case 0: {
         ANTCharEntity *pChar = GHOST_CHAR;
         pChar->m_iMoveProbeFlags = 7;
@@ -587,9 +587,9 @@ TBOOL AGhost::SetWeapon(TINT a_iState)
     return TTRUE;
 }
 
-TINT AGhost::Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
+TINT AGhost::Stun(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition, TINT a_iForce)
 {
-    if (AEnemy::Stun(a_iUnk1, a_iUnk2, a_iUnk3, a_iUnk4) == 0)
+    if (AEnemy::Stun(a_pSender, a_iAttack, a_pPosition, a_iForce) == 0)
         return 0;
     SetGhostState(1);
     return 1;
@@ -601,9 +601,9 @@ void AGhost::EndStun()
     SetGhostState(3);
 }
 
-void AGhost::PlayStateAnimation(TINT a_iUnk)
+void AGhost::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x32:
         PlayLoopingAnimation(s_strAGhostSwing.m_oString);
         break;
@@ -637,7 +637,7 @@ void AGhost::PlayStateAnimation(TINT a_iUnk)
         PlayLoopingAnimation(s_strAGhostRecoil.m_oString);
         break;
     default:
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -749,11 +749,11 @@ void AGhost::MeleeSwing()
     }
 }
 
-void AGhost::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void AGhost::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
     if (GHOST_CHAR->m_iPossessed == 0 && a_pEntity != TNULL) {
         TClass *pClass = &APlayerEntity::ms_oClass;
-        if (!a_pEntity->GetClass()->IsA(pClass) || a_iUnk != 0x44)
+        if (!a_pEntity->GetClass()->IsA(pClass) || a_iAttack != 0x44)
             return;
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
         if (pPlayer->IsShieldUp() || pPlayer->IsGuarded())
@@ -782,7 +782,7 @@ void AGhost::PossessedAttack()
     GHOST_CHAR->TurnTowardsTarget();
 }
 
-void AGhost::PossessedChargeAttack(TINT a_iUnk)
+void AGhost::PossessedChargeAttack(TINT a_iPressed)
 {
     if (m_iGhostState != 3)
         SetGhostState(3);
@@ -790,11 +790,11 @@ void AGhost::PossessedChargeAttack(TINT a_iUnk)
     SetState(0x33, -1.0f);
 }
 
-void AGhost::SetControlled(TINT a_iUnk, TObject *a_pOther)
+void AGhost::SetControlled(TINT a_iOn, TObject *a_pOther)
 {
-    TINT iState = a_iUnk;
+    TINT iState = a_iOn;
 
-    AEnemy::SetControlled(a_iUnk, a_pOther);
+    AEnemy::SetControlled(a_iOn, a_pOther);
     if (iState == 0) {
         SetGhostState(3);
         return;
@@ -841,10 +841,10 @@ void AGhost::StopRibbon()
     }
 }
 
-void AGhost::OnPathObstructed(ACollisionObject *a_pUnk)
+void AGhost::OnPathObstructed(ACollisionObject *a_pObstacle)
 {
     // The original flips bit 0x10 and tests it (`xori` then `andi.`).
-    if (m_iGhostState != 0 && a_pUnk->m_iOwnerKind != 0 && ((a_pUnk->m_iFlags ^ 0x10) & 0x10))
+    if (m_iGhostState != 0 && a_pObstacle->m_iOwnerKind != 0 && ((a_pObstacle->m_iFlags ^ 0x10) & 0x10))
         SetGhostState(0);
 }
 

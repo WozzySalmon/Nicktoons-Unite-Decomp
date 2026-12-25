@@ -3,6 +3,7 @@
 
 #include "game/AWorldPropStatic.h"
 
+class TPString8;
 class TString8;
 
 // The base of the pickups (0x180 bytes; APickupSolid and APickupSphere derive
@@ -22,12 +23,12 @@ public:
     // TSTRIPPED: a unit that includes this header must not emit an
     // out-of-line copy of the inline default constructor.
     APickup2() TSTRIPPED;
-    APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110);
+    APickup2(TINT a_iMessage, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fHeightOffset);
     virtual ~APickup2(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
@@ -39,7 +40,7 @@ public:
     virtual void SetRespawn(TFLOAT a_fValue); // slot 76: writes f1
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
-    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79: every override reads r4
+    virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79: every override reads r4
 
     TFLOAT m_fHeightOffset;                // 0x110: read as a float by APickupSphere
     TUINT8 m_aUnk114[0xC];           // 0x114..0x11F

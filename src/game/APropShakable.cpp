@@ -159,15 +159,15 @@ void APropShakable::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 }
 
-void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropShakable::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iTriggerOnce != 0 && !(m_iTriggerOnce == 1 && m_iWasShaken == 0))
         return;
     if (m_pShakeAnimation)
         m_pAnimatable->PlayAnimation(g_strAnimShake);
-    if (m_iShaking == 0 && IsPlayerAttack(a_iUnk)) {
+    if (m_iShaking == 0 && IsPlayerAttack(a_iMessage)) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-        APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iMessage));
         TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
         vecDir.Normalise();
         for (TINT i = 0; i < m_iNoOfPickups; i++) {
@@ -217,7 +217,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     } else if (m_pListener) {
         // The prop holds a ghost (its vtable is at +0x24, as in every AEnemy)
         // and passes the event on to it, then clears its target.
-        reinterpret_cast<AGhost *>(m_pListener)->OnPossessedHit(a_pUnk, a_iUnk, a_pOut);
+        reinterpret_cast<AGhost *>(m_pListener)->OnPossessedHit(a_pSender, a_iMessage, a_pPosition);
         ClaimBy(TNULL);
     }
     m_iWasShaken = 1;

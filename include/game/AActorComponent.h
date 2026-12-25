@@ -16,9 +16,9 @@ public:
     virtual ~AActorComponent();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk);
+    virtual void StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iWalk);
     // Reads f1 and f2 only; ANTCharEntity's slot 5 passes two floats.
-    virtual void StartTurn(TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    virtual void StartTurn(TFLOAT a_fTurnAngle, TFLOAT a_fTurnDuration);
 
     TINT m_iTurning;       // 0x18
     TFLOAT m_fTurnTime;     // 0x1C

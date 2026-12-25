@@ -59,15 +59,15 @@ void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
     }
 }
 
-void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorHold::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     TINT i;
-    if (a_pUnk) {
+    if (a_pActivator) {
         const TClass *pClass = &APropSwitchPressure::ms_oClass;
-        if (a_pUnk->GetClass()->IsA(pClass)) {
+        if (a_pActivator->GetClass()->IsA(pClass)) {
             for (i = 0; i < m_iNumHolders; i++) {
                 TINT iCompare = TPString8(m_apHolders[i]->m_strEntityName).GetString8().CompareNoCase(
-                    TPString8(a_pUnk->m_strEntityName).GetString8().m_pBuffer, -1);
+                    TPString8(a_pActivator->m_strEntityName).GetString8().m_pBuffer, -1);
                 if (iCompare == 0)
                     m_afHoldTimes[i] = g_fDoorHoldTime;
             }

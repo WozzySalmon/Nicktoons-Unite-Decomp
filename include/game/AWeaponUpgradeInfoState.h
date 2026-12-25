@@ -21,7 +21,7 @@
 // game/AUpgradeSavePanel.cpp). It holds a copy of the save slot's data.
 class AUpgradeSavePanel : public AUpgradePanel {
 public:
-    AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk);
+    AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iSucceeded);
     virtual ~AUpgradeSavePanel();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
@@ -43,7 +43,7 @@ public:
 
 class AUpgradeQuestionPanel : public AUpgradePanel {
 public:
-    AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
+    AUpgradeQuestionPanel(void *a_pState, const TWCHAR *a_wszText, TINT a_iYesCommand, TINT a_iNoCommand);
     virtual ~AUpgradeQuestionPanel();
     virtual void Layout();
     virtual void Tick(TFLOAT a_fDeltaTime);

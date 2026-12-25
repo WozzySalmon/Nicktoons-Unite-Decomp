@@ -210,10 +210,10 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     AEnemyBoss::Tick(a_fDeltaTime);
 }
 
-void AWalker::SetCaughtPlayer(TINT a_iUnk1, TINT a_iUnk2)
+void AWalker::SetCaughtPlayer(TINT a_iPlayerCaught, TINT a_iCaughtPlayer)
 {
-    m_iPlayerCaught = a_iUnk1;
-    m_iCaughtPlayer = a_iUnk2;
+    m_iPlayerCaught = a_iPlayerCaught;
+    m_iCaughtPlayer = a_iCaughtPlayer;
 }
 
 void AWalker::UpdatePhase(TFLOAT a_fDeltaTime)
@@ -357,7 +357,7 @@ void AWalker::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AWalker::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     switch (m_iPhase) {
     case 2:
@@ -368,20 +368,20 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if (m_iAttacking == 1 || m_iHitCount >= ABossData::ms_pSingleton->m_pTuning->m_iWalkerMaxHits)
             return;
     default:
-        if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
+        if (IsPlayerAttack(a_iMessage) != 0 && a_iMessage != 4 && a_iMessage != 5) {
             if (GetState() != 0x56 && m_oShield890.IsActive())
                 m_oShield890.LowerShield();
             m_oTrail.Stop();
-            AEnemyBoss::HandleMessage(a_pUnk, a_iState, a_pOut);
+            AEnemyBoss::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         }
     }
 }
 
-void AWalker::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AWalker::ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iHitCount++;
-    m_iDamageLeft -= a_iUnk;
-    AEnemy::ApplyDamage(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
+    m_iDamageLeft -= a_iLifeChange;
+    AEnemy::ApplyDamage(a_iLifeChange, a_pAttacker, a_iKind, a_pPosition);
 }
 
 // Whether a shockwave is unused. Not a member: its -1.0f would then also be
@@ -657,11 +657,11 @@ void AWalker::OnDeath()
     m_oTrail.Stop();
 }
 
-void AWalker::Reset(TINT a_iUnk)
+void AWalker::Reset(TINT a_iOpaque)
 {
-    AEnemyBoss::Reset(a_iUnk);
+    AEnemyBoss::Reset(a_iOpaque);
     FindComponent<AWalkerSchedule>()->StartSchedule(1);
-    if (a_iUnk != 0)
+    if (a_iOpaque != 0)
         SetPhase(1);
 }
 
@@ -718,12 +718,12 @@ void AWalker::FindPoints()
     m_pRoofPoint = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL));
 }
 
-void AWalker::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void AWalker::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    (void)a_pUnk;
+    (void)a_pPlanes;
     (void)a_iCount;
 
-    AEnemyBoss::UpdateVisibility(a_pUnk, a_iCount);
+    AEnemyBoss::UpdateVisibility(a_pPlanes, a_iCount);
     AWalkerGrabBeam *pStates = &m_oGrabBeam;
     TINT iUnk = 1;
     if (pStates->m_iPhase == 0)
@@ -784,11 +784,11 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
     return bDone;
 }
 
-void AWalker::SetFrozen(TINT a_iUnk)
+void AWalker::SetFrozen(TINT a_iFrozen)
 {
     AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(this);
-    pBoss->SetVisible(a_iUnk ^ 1);
-    AEnemy::SetFrozen(a_iUnk);
+    pBoss->SetVisible(a_iFrozen ^ 1);
+    AEnemy::SetFrozen(a_iFrozen);
 }
 
 // The original's last constant, -1.0f, is read by no code: a constant of a

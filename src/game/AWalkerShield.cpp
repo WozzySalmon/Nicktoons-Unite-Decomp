@@ -76,13 +76,13 @@ void AWalkerShield::BuildAnimation()
     pSet->AddAnimation(m_pAnimation154);
 }
 
-void AWalkerShield::SetVisible(TINT a_iUnk)
+void AWalkerShield::SetVisible(TINT a_iVisible)
 {
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    m_oModel15C->SetVisible(a_iUnk);
-    m_oModel178->SetVisible(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
+    m_oModel15C->SetVisible(a_iVisible);
+    m_oModel178->SetVisible(a_iVisible);
     for (TINT i = 0; i < 3; i++)
-        m_aObjects17C[i].SetVisible(a_iUnk);
+        m_aObjects17C[i].SetVisible(a_iVisible);
 }
 
 void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)

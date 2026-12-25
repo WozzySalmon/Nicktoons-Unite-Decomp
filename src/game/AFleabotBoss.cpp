@@ -503,26 +503,26 @@ void AFleabotBoss::CreateSchedule()
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.AddComponent(pSchedule);
 }
-void AFleabotBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AFleabotBoss::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iPhase != 4 && m_iStateAnimationPlaying == 0) {
-        switch (a_iState) {
+        switch (a_iMessage) {
         case 4:
         case 5:
         case 6:
         case 7:
             break;
         default:
-            AEnemyBoss::HandleMessage(a_pUnk, a_iState, a_pOut);
+            AEnemyBoss::HandleMessage(a_pSender, a_iMessage, a_pPosition);
             break;
         }
     }
 }
-void AFleabotBoss::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AFleabotBoss::ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iHitsSinceLanding++;
-    m_iDamageLeft -= a_iUnk;
-    AEnemy::ApplyDamage(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
+    m_iDamageLeft -= a_iLifeChange;
+    AEnemy::ApplyDamage(a_iLifeChange, a_pAttacker, a_iKind, a_pPosition);
 }
 void AFleabotBoss::SpawnMinions()
 {
@@ -629,10 +629,10 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimatio
         SpawnMinions();
     }
 }
-void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
+void AFleabotBoss::PlayStateAnimation(TINT a_iState)
 {
     RemoveLaser();
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x64: {
         // Turn towards the behaviour's target (or keep facing ahead): the
         // turn animation depends on the side the target is on.
@@ -755,7 +755,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         break;
     }
     default:
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -794,7 +794,7 @@ void AFleabotBoss::RemoveLaser()
         m_pBomb = TNULL;
     }
 }
-void AFleabotBoss::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AFleabotBoss::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_fShakeTime < 0.0f) {
         m_iShakeStep = 1;
@@ -819,10 +819,10 @@ void AFleabotBoss::NotifyRemoved()
 }
 
 
-void AFleabotBoss::Reset(TINT a_iUnk)
+void AFleabotBoss::Reset(TINT a_iOpaque)
 {
-    AEnemyBoss::Reset(a_iUnk);
-    if (a_iUnk != 0) {
+    AEnemyBoss::Reset(a_iOpaque);
+    if (a_iOpaque != 0) {
         if (ANTWorldEntity::FindEntity(s_strFleaBotBoss.m_oString) == TNULL) {
             ANTWorldEntity *pEntity = this;
             ANTWorldEntity::ms_oNameMap.Insert(s_strFleaBotBoss.m_oString, pEntity);

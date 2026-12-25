@@ -41,9 +41,9 @@ void AGiantClamSchedule::DeinitialiseClass() {}
 
 AGiantClamSchedule::AGiantClamSchedule() {}
 
-TBOOL AGiantClamSchedule::StartTask(TINT a_iUnk)
+TBOOL AGiantClamSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x5E:
         ((ANTWorldEntity *)m_pOwner)->SetState(0x3F, -1.0f);
         return TTRUE;
@@ -59,33 +59,33 @@ TBOOL AGiantClamSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0x3E, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void AGiantClamSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGiantClamSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x5B:
     case 0x5C:
     case 0x5D:
     case 0x5E:
         if (IsTaskTimeUp() != 0)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
-void *AGiantClamSchedule::GetScheduleData(TINT a_iUnk)
+void *AGiantClamSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oGiantClamSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oGiantClamSchedules.m_iFirstId + 4);
+    if (a_iSchedule >= g_oGiantClamSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oGiantClamSchedules.m_iFirstId + 4);
     if (bInRange)
-        return g_oGiantClamSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oGiantClamSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT AGiantClamSchedule::StrippedConstant()

@@ -78,20 +78,20 @@ void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
         m_fBarDelay -= a_fDeltaTime;
 }
 
-void AEnemyBoss::Reset(TINT a_iUnk)
+void AEnemyBoss::Reset(TINT a_iOpaque)
 {
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
 }
 
-void AEnemyBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AEnemyBoss::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iState == 3 && UpdateBar())
+    if (a_iMessage == 3 && UpdateBar())
         return;
-    if ((TUINT32)(a_iState - 4) <= 1 || a_iState == 0x10 || a_iState == 0x11 || a_iState == 6 || a_iState == 7)
+    if ((TUINT32)(a_iMessage - 4) <= 1 || a_iMessage == 0x10 || a_iMessage == 0x11 || a_iMessage == 6 || a_iMessage == 7)
         return;
 
     TVector4 vDirection = GetFacing();
-    AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+    AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
     m_oComponents.m_pMotor->SetFacing(vDirection);
     SetFacingDirection(vDirection);
 }
@@ -115,21 +115,21 @@ void AEnemyBoss::SetHudElement(AHarvesterWalkBar *a_pElement)
 // The shape of an inlined setter (`if (m_pUnkCC != a_pNew) release the old
 // one; m_pUnkCC = a_pNew;`) called with TNULL: the plain `if (m_pUnkCC)`
 // form compiles one instruction shorter.
-void AEnemyBoss::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void AEnemyBoss::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
     ANTWorldEntity *p = this;
     TINT iZero = 0;
-    AEnemy::UpdateVisibility(a_pUnk, a_iCount);
-    TINT iUnk = p->m_iLOD;
-    if (iZero != iUnk)
-        p->OnLODChanging((void *)iUnk, 0);
+    AEnemy::UpdateVisibility(a_pPlanes, a_iCount);
+    TINT iOldLOD = p->m_iLOD;
+    if (iZero != iOldLOD)
+        p->OnLODChanging(iOldLOD, 0);
     p->m_iLOD = iZero;
 }
 
-void AEnemyBoss::SayMaybe(TINT a_iUnk, TINT a_iRange)
+void AEnemyBoss::SayMaybe(TINT a_iCue, TINT a_iRange)
 {
     if (m_pVoice != TNULL)
-        m_pVoice->SayMaybe(a_iUnk, a_iRange);
+        m_pVoice->SayMaybe(a_iCue, a_iRange);
 }
 
 void AEnemyBoss::SetBossIdleCue(TINT a_iUnk)
@@ -138,10 +138,10 @@ void AEnemyBoss::SetBossIdleCue(TINT a_iUnk)
         m_pVoice->m_iIdleCue = a_iUnk;
 }
 
-void AEnemyBoss::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AEnemyBoss::SetIdleSound(TINT a_iChance, TFLOAT a_fMinDelay, TFLOAT a_fMaxDelay)
 {
     if (m_pVoice != TNULL)
-        m_pVoice->SetIdleSound(a_iUnk, a_fUnk1, a_fUnk2);
+        m_pVoice->SetIdleSound(a_iChance, a_fMinDelay, a_fMaxDelay);
 }
 
 // The rest are the original's inline virtual functions: GCC writes them
@@ -150,7 +150,7 @@ void AEnemyBoss::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 inline TINT AEnemyBoss::CanBeShrunk() { return 0; }
 inline TINT AEnemyBoss::CanBeFrozen() { return 0; }
 inline void AEnemyBoss::JumpAwayFrom(const TVector4 &a_rcFrom) {}
-inline void AEnemyBoss::SetLure(ADoodleLure *a_pUnk) {}
+inline void AEnemyBoss::SetLure(ADoodleLure *a_pLure) {}
 inline TINT AEnemyBoss::HasLureStarted() { return 0; }
 inline void AEnemyBoss::SetLureStarted(TBOOL a_bOn) {}
 inline TINT AEnemyBoss::HasLureEnded() { return 0; }
@@ -158,7 +158,7 @@ inline void AEnemyBoss::SetLureEnded(TBOOL a_bOn) {}
 inline void AEnemyBoss::ClearLure() {}
 inline TFLOAT AEnemyBoss::GetBossHealthFraction() { return 0.0f; }
 inline TINT AEnemyBoss::CanBeControlled() { return 0; }
-inline TINT AEnemyBoss::Stun(TINT, TINT, TINT, TINT) { return 0; }
+inline TINT AEnemyBoss::Stun(void *, TINT, const TVector4 *, TINT) { return 0; }
 inline void AEnemyBoss::OnIceCubeBroken() {}
 inline void AEnemyBoss::PutInPoofer() {}
 inline void AEnemyBoss::ReleaseFromPoofer() {}

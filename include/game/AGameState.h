@@ -52,8 +52,8 @@ public:
     // each command the input event maps to. Each child is called with its
     // own input map pushed.
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
-    virtual TBOOL OnDeviceInserted(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
+    virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     virtual TBOOL Unk9(void *a_pUnk1, void *a_pUnk2);
 
     // The message box: shown for a time, unless a message with a higher

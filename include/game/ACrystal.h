@@ -15,7 +15,7 @@ class ACrystal : public ANTWorldEntityStaticMesh {
 
 public:
     ACrystal();
-    ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    ACrystal(TFLOAT a_fGrowScale, TFLOAT a_fOpacity);
     virtual ~ACrystal() {}
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11

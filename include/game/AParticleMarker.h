@@ -13,7 +13,7 @@ class AModelInstance;
 // player component's sibling in game/ACharacterVoice.cpp creates it.
 class AParticleMarker : public ATargetMarker {
 public:
-    AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fUnk60);
+    AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fScale);
     virtual ~AParticleMarker();
 
     virtual void Reset();

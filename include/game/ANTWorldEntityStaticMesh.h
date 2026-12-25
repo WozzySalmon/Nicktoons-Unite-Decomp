@@ -26,12 +26,12 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TINT IsVisible(); // slot 17
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void PreRenderUpdate(); // slot 22
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
 
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
+    virtual void SetOpacity(TFLOAT a_fOpacity); // slot 23
 
     AStaticMesh m_oStaticMesh; // 0xD0..0xFF
 };

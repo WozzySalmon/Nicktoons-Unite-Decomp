@@ -46,12 +46,12 @@ void APropSwitchTarget::Tick(TFLOAT a_fDeltaTime)
         UpdateGlow(a_fDeltaTime);
 }
 
-void APropSwitchTarget::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropSwitchTarget::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if ((a_iKey == 0xE || a_iKey == 0xF) && (m_iTriggerOnce == 0 || m_iSwitched == 0)) {
+    if ((a_iMessage == 0xE || a_iMessage == 0xF) && (m_iTriggerOnce == 0 || m_iSwitched == 0)) {
         if (m_pTargetAnimation)
             m_pAnimatable->PlayAnimation(g_strHit);
-        APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
+        APropSwitch::HandleMessage(a_pSender, 0x71, a_pPosition);
         m_iSwitched = 1;
     }
 }

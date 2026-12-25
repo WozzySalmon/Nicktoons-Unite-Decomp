@@ -46,12 +46,12 @@ APatrick::APatrick()
     m_strActorName = "patrick";
 }
 
-void APatrick::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk2)
+void APatrick::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pData)
 {
     TClass *pClass = &APropInteractable::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pClass))
         m_fAnimationTime = 0.0f;
-    ASandy::OnTriggered(a_pEntity, a_pUnk2);
+    ASandy::OnTriggered(a_pEntity, a_pData);
 }
 
 void APatrick::Tick(TFLOAT a_fDeltaTime)

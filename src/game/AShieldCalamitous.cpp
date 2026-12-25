@@ -16,8 +16,8 @@
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitous, AShield, 0x10000, 1);
 
-AShieldCalamitous::AShieldCalamitous(void *a_pUnk, const TVector4 &a_rVec)
-    : AShieldJimmy(a_pUnk, 1.0f)
+AShieldCalamitous::AShieldCalamitous(void *a_pOwner, const TVector4 &a_rVec)
+    : AShieldJimmy(a_pOwner, 1.0f)
 {
     UpdateRadius();
     m_iHumCue = -1;
@@ -66,22 +66,22 @@ void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
     } while (--i);
 }
 
-void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitous::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iShieldUp == 0)
         return;
     const TClass *pBossClass = &ACalamitous::ms_oClass;
-    TObject *pObject = (TObject *)a_pUnk;
+    TObject *pObject = (TObject *)a_pSender;
     if (pObject->GetClass()->IsA(pBossClass))
         return;
-    if (HasEffectFor((TObject *)a_pUnk))
+    if (HasEffectFor((TObject *)a_pSender))
         return;
     AShieldEffect *pEffect = FindFreeEffect();
     if (!pEffect)
         return;
     TVector4 v = m_vTranslation;
     v.y += m_fSize * APropShieldGenerator::ms_fShieldHeight;
-    pEffect->Start(v, a_pOut, a_pUnk);
+    pEffect->Start(v, a_pPosition, a_pSender);
 }
 
 TFLOAT AShieldCalamitous::UnkStrippedNegOne() { return -1.0f; }

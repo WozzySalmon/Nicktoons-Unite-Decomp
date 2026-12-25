@@ -125,9 +125,9 @@ TBOOL AMainMenuScreen::HasIdleTimeout()
     return TFALSE;
 }
 
-void AMainMenuScreen::SetStep(TINT a_iUnk)
+void AMainMenuScreen::SetStep(TINT a_iStep)
 {
-    m_iStep = a_iUnk;
+    m_iStep = a_iStep;
 }
 
 TBOOL AMainMenuScreen::HasScrollText()

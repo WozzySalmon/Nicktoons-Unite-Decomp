@@ -8,8 +8,8 @@ ALinearPair::ALinearPair()
 {
 }
 
-ALinearPair::ALinearPair(TFLOAT a_fUnk0, TFLOAT a_fUnk4)
-    : AAnimatedPair(), m_fSpeed1(a_fUnk0), m_fSpeed2(a_fUnk4)
+ALinearPair::ALinearPair(TFLOAT a_fSpeed1, TFLOAT a_fSpeed2)
+    : AAnimatedPair(), m_fSpeed1(a_fSpeed1), m_fSpeed2(a_fSpeed2)
 {
 }
 

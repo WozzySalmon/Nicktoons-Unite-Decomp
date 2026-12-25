@@ -98,9 +98,9 @@ void SetMatrix(void *a_pAnim, TFLOAT a_fTime);
 // their shared declarations lack; the address-named declarations are for the
 // calls made through the objects' own code.
 
-ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
+ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iGruntType)
     : AEnemy(a_iUnk0 == 0 ? s_strGruntgSG.m_oString : s_strGruntwSG.m_oString),
-      m_iGruntType(a_iUnk4), m_iShockActive(0), m_iWantsRetreat(0), m_fIdleDelay(0.0f), m_iUnk418(0),
+      m_iGruntType(a_iGruntType), m_iShockActive(0), m_iWantsRetreat(0), m_fIdleDelay(0.0f), m_iUnk418(0),
       m_fBombHoldTime(0.0f), m_pBomb(TNULL), m_iUnk424(0), m_iUnk428(0)
 {
     ANTWorldEntityAnimated::SetVisible(1);
@@ -163,10 +163,10 @@ void ASyndicateGrunt::CreateSchedule()
     ((AEntityComponentList *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pSchedule);
 }
 
-void ASyndicateGrunt::Reset(TINT a_iUnk)
+void ASyndicateGrunt::Reset(TINT a_iOpaque)
 {
-    m_iUnk418 = a_iUnk ^ 1;
-    AEnemy::Reset(a_iUnk);
+    m_iUnk418 = a_iOpaque ^ 1;
+    AEnemy::Reset(a_iOpaque);
 }
 
 void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
@@ -220,10 +220,10 @@ void ASyndicateGrunt::CheckShockContact()
     }
 }
 
-void ASyndicateGrunt::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ASyndicateGrunt::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     ClearProjectile();
-    AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
 void ASyndicateGrunt::OnDeath()

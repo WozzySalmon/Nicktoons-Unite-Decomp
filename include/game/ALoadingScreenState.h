@@ -94,7 +94,7 @@ class ALoadingScreenState : public ANTGameState {
 
 public:
     ALoadingScreenState() TSTRIPPED;
-    ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass);
+    ALoadingScreenState(void *a_pUnk, TINT a_iCreatesPlayers, TClass *a_pClass);
     virtual ~ALoadingScreenState();
 
     virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent);

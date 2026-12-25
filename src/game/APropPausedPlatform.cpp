@@ -17,7 +17,7 @@ APropPausedPlatform::~APropPausedPlatform()
 {
 }
 
-void APropPausedPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPausedPlatform::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     m_iTriggered = 1;
 }

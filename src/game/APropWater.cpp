@@ -80,7 +80,7 @@ void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour
     pModel->m_pModelInstance->SetBoundingSphere(v);
 }
 
-void APropWater::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropWater::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     TClass *pSprayClass = &AProjectileWaterSpray::ms_oClass;
     if (a_rObject.GetClass()->IsA(pSprayClass)) {
@@ -95,9 +95,9 @@ void APropWater::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
     a_rObject.GetClass()->IsA(pBobClass);
 }
 
-void APropWater::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2)
+void APropWater::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    switch (a_iId) {
+    switch (a_iMessage) {
     case 0x85:
         if (m_iHasWater == 1 && m_iInfiniteWater == 0) {
             m_fChangeDelayLeft = m_fChangeDelay;
@@ -294,7 +294,7 @@ void APropWater::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropStatic::SetPosition(a_rcPosition);
 }
 
-void APropWater::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropWater::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     SetVisible(1);
     TINT iLevel = m_iToggle;
@@ -313,7 +313,7 @@ void APropWater::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 // Inline: the original emits them after the static initialiser, in this order.
 inline TBOOL APropWater::CanInteract() { return 0; }
 inline TINT APropWater::IsWater() { return 1; }
-inline void APropWater::OnFrozen(TINT a_iUnk) { m_iFrozen = a_iUnk; }
+inline void APropWater::OnFrozen(TINT a_iFrozen) { m_iFrozen = a_iFrozen; }
 inline TINT APropWater::CanBeFrozen() { return 1; }
 inline TINT APropWater::ShowsIceCube() { return 0; }
 

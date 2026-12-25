@@ -66,7 +66,7 @@ struct AAIScheduleManager {
     // Moves on to the next task pair (unless the last is current).
     void AdvanceTask();
     // Sets the task table and its index, then resets the time.
-    void SetScheduleList(const AAITask **a_ppUnk4, TINT a_iUnk8);
+    void SetScheduleList(const AAITask **a_ppUnk4, TINT a_iSchedule);
 };
 
 inline TFLOAT AAIScheduleManager::GetTaskTime() const

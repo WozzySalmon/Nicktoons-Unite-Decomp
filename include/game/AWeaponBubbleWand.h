@@ -29,7 +29,7 @@ public:
     // static initialiser, as in the original.
     virtual TINT GetWeaponType() { return 4; }
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void SetVisible(TBOOL a_bUnk);
+    virtual void SetVisible(TBOOL a_bVisible);
     virtual void StartBubble(TINT a_iUnk); // slot 13: ABob passes 0
 
     void ReleaseBubble();

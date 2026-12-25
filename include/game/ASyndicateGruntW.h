@@ -16,16 +16,16 @@ public:
     TDECLARE_CLASS();
 
 public:
-    ASyndicateGruntW(TINT a_iUnk = 0);
+    ASyndicateGruntW(TINT a_iGruntType = 0);
     virtual ~ASyndicateGruntW(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void PreRenderUpdate(); // slot 22
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual TINT GetEnemyType(); // slot 145: returns 3
-    virtual void Reset(TINT a_iUnk); // slot 147
-    virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
+    virtual void Reset(TINT a_iOpaque); // slot 147
+    virtual void SetEnemyOpacity(TFLOAT a_fOpacity); // slot 175
 
     TRef<AModelInstance> m_pModel430; // 0x430: a counted model instance
     TINT m_iBone434;             // 0x434

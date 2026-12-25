@@ -185,7 +185,7 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
     }
 }
 
-void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     StopBeam(0);
     m_pAnimatable->KillAllAnimations();
@@ -291,9 +291,9 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropGeneratorMain::OnFrozen(TINT a_iUnk)
+void APropGeneratorMain::OnFrozen(TINT a_iFrozen)
 {
-    if (a_iUnk == 1) {
+    if (a_iFrozen == 1) {
         m_iState1E0 = 3;
         StopBeam(0);
         m_pAnimatable->KillAllAnimations();
@@ -319,10 +319,10 @@ void APropGeneratorMain::SetTargetsShielded(TINT a_iUnk)
     }
 }
 
-void APropGeneratorMain::SetFastCycle(TINT a_iUnk)
+void APropGeneratorMain::SetFastCycle(TINT a_iSaved258)
 {
-    if (a_iUnk == 1) {
-        m_iSaved258 = a_iUnk;
+    if (a_iSaved258 == 1) {
+        m_iSaved258 = a_iSaved258;
         m_iSaved254 = m_iIndex1F8;
         m_fSaved248 = m_fMaxChargeTime;
         m_fSaved24C = m_fMaxUnChargeTime;
@@ -715,7 +715,7 @@ TINT APropGeneratorMain::GetNumVisibleTargets()
     return iCount;
 }
 
-void APropGeneratorMain::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropGeneratorMain::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_iState1E0 == 3 && m_pIceCube) {
         m_pIceCube->Explode();
@@ -723,8 +723,8 @@ void APropGeneratorMain::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pO
     }
 }
 
-void APropGeneratorMain::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropGeneratorMain::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (m_iState1E0 != 0)
-        ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, TNULL);
+        ANTWorldEntity::OnTouched(a_rObject, a_pPosition, a_pNormal, TNULL);
 }

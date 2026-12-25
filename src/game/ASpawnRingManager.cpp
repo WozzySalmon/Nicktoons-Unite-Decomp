@@ -53,12 +53,12 @@ ASpawnRingEffect *ASpawnRingManager::Spawn(void *a_pPlayer)
     return pFree;
 }
 
-void ASpawnRingManager::Update(TFLOAT a_fUnk)
+void ASpawnRingManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 10; i++) {
         ASpawnRingEffect *pRat = &m_aEffects[i];
         if (pRat->m_iInUse != 0)
-            pRat->Update(a_fUnk);
+            pRat->Update(a_fDeltaTime);
     }
 }
 

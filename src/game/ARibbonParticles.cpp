@@ -251,7 +251,7 @@ void ARibbonParticles::Render()
     }
 }
 
-void ARibbonParticles::SetAlphaScale(TFLOAT a_fUnk) { m_fAlphaScale = a_fUnk; }
+void ARibbonParticles::SetAlphaScale(TFLOAT a_fAlphaScale) { m_fAlphaScale = a_fAlphaScale; }
 
 void ARibbonParticles::Finish() { m_iFinishing = 1; }
 

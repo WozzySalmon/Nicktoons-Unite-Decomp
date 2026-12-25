@@ -43,10 +43,10 @@ TBOOL AWeapon::IsVisible()
     return TFALSE;
 }
 
-void AWeapon::SetVisible(TBOOL a_bUnk)
+void AWeapon::SetVisible(TBOOL a_bVisible)
 {
     if (m_pWeaponModel)
-        m_pWeaponModel->SetVisible(a_bUnk);
+        m_pWeaponModel->SetVisible(a_bVisible);
 }
 
 TBOOL AWeapon::IsUnlocked()
@@ -129,12 +129,12 @@ TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT
     return iHandled;
 }
 
-void AWeapon::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void AWeapon::Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
         AVibrationManager::ms_pSingleton->PlayByStrength(((APlayerEntity *)m_pEntity)->m_iPlayerIndex,
-                                                  a_iUnk1, a_iUnk2, a_iUnk3, 0);
+                                                  a_ia_i1, a_ia_i2, a_ia_i3, 0);
     }
 }
 

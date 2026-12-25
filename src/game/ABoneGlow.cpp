@@ -18,11 +18,11 @@ ABoneGlow::~ABoneGlow()
     }
 }
 
-void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
+void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pModel, TINT a_iBone, TFLOAT a_fPhaseOffset)
 {
-    m_pModel = a_pUnk;
+    m_pModel = a_pModel;
     m_iBone = a_iBone;
-    m_fPhaseOffset = a_fUnk;
+    m_fPhaseOffset = a_fPhaseOffset;
     m_refModel = AModelManager::ms_pSingleton->CreateInstance(a_rName);
     m_refModel->SetVisible(1);
     m_refModel->SetBlendModeAlpha();

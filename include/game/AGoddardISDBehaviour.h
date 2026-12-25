@@ -19,7 +19,7 @@ public:
     AGoddardISDBehaviour();
     virtual ~AGoddardISDBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk);   // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed);   // slot 12
     virtual void SelectSchedule();                            // slot 14
     virtual TFLOAT GetSightRange();                          // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33

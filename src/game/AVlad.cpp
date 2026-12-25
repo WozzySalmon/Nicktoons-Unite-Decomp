@@ -411,15 +411,15 @@ void AVlad::CreateSchedule()
     pChar->m_oComponents.AddComponent(pSchedule);
 }
 
-void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AVlad::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (GetState() == 0x83)
         return;
 
     if (m_iAttackState == 2) {
-        m_pShield410->HandleMessage(a_pUnk, a_iUnk, a_pOut);
-        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iStunDamage < ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage) {
-            m_iStunDamage += GetAttackDamage(a_iUnk);
+        m_pShield410->HandleMessage(a_pSender, a_iMessage, a_pPosition);
+        if (a_iMessage >= 0x1D && a_iMessage <= 0x1F && m_iStunDamage < ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage) {
+            m_iStunDamage += GetAttackDamage(a_iMessage);
             if (m_iStunDamage >= ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage) {
                 SetPhase(8);
                 return;
@@ -429,7 +429,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
     }
 
-    if (IsPlayerAttack(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->IsUp() == 0) {
+    if (IsPlayerAttack(a_iMessage) && a_iMessage != 4 && a_iMessage != 5 && m_pShield410->IsUp() == 0) {
         if (GetPhasedOut()) {
             m_iPhaseActive = 1;
             if (m_iAttackState != 1)
@@ -444,7 +444,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetPhasedOut(1);
             FindComponent<AVladSchedule>()->StartSchedule(4);
         } else {
-            AEnemyBoss::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+            AEnemyBoss::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         }
     }
 }
@@ -623,9 +623,9 @@ void AVlad::OnDeath()
         m_pShield410->Lower();
 }
 
-void AVlad::Reset(TINT a_iUnk)
+void AVlad::Reset(TINT a_iOpaque)
 {
-    AEnemyBoss::Reset(a_iUnk);
+    AEnemyBoss::Reset(a_iOpaque);
     AVladSchedule *pSchedule = static_cast<ANTWorldEntity *>(static_cast<ANTCharEntity *>(this))->FindComponent<AVladSchedule>();
     pSchedule->StartSchedule(1);
 }
@@ -689,9 +689,9 @@ void AVlad::ChoosePosition()
     }
 }
 
-void AVlad::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void AVlad::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    AEnemyBoss::UpdateVisibility(a_pUnk, a_iCount);
+    AEnemyBoss::UpdateVisibility(a_pPlanes, a_iCount);
     if (m_pShield410 != TNULL) {
         if (m_pShield410->IsUp() != 0)
             m_pShield410->PreRenderUpdate();
@@ -730,15 +730,15 @@ TBOOL AVlad::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
     return ANTCharEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
-void AVlad::SetFrozen(TINT a_iUnk)
+void AVlad::SetFrozen(TINT a_iFrozen)
 {
-    static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
+    static_cast<ANTWorldEntity *>(this)->SetVisible(a_iFrozen ^ 1);
     if (m_pShield410->IsUp() != 0)
         m_pShield410->Lower();
     ADizzyStars *pEffect = m_pStunStars;
     if (pEffect->m_iShown != 0)
         pEffect->Stop();
-    AEnemy::SetFrozen(a_iUnk);
+    AEnemy::SetFrozen(a_iFrozen);
 }
 
 inline TINT AVlad::GetEnemyType() { return 0x11; }

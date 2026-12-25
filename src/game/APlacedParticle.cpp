@@ -22,15 +22,15 @@ APlacedParticle::~APlacedParticle()
     Stop();
 }
 
-void APlacedParticle::SetSize(TFLOAT a_fUnk)
+void APlacedParticle::SetSize(TFLOAT a_fSize)
 {
-    m_fSize = a_fUnk;
+    m_fSize = a_fSize;
     UpdateParticle();
 }
 
-void APlacedParticle::SetColour(TINT a_iUnk)
+void APlacedParticle::SetColour(TINT a_iColour)
 {
-    m_iColour = a_iUnk;
+    m_iColour = a_iColour;
     UpdateParticle();
 }
 

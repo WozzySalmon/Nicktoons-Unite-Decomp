@@ -142,9 +142,9 @@ void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
     AWorldPropStatic::Tick(a_fDeltaTime);
 }
 
-void APropShrinkable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropShrinkable::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    switch (a_iUnk) {
+    switch (a_iMessage) {
     case 4:
     case 5:
         if (m_iShrinkState == 0) {

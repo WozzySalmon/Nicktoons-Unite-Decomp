@@ -50,9 +50,9 @@ void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pN
 
 // Inline: the original emits these after the static initialiser.
 inline void *ATimmyWeapon::GetEntity() { return m_pEntity; }
-inline void ATimmyWeapon::AttachTo(void *a_pUnk) { m_pEntity = a_pUnk; }
-inline void ATimmyWeapon::SetVisible(TBOOL a_bUnk) {}
-inline void ATimmyWeapon::SetFiring(TINT a_iUnk) {}
+inline void ATimmyWeapon::AttachTo(void *a_pEntity) { m_pEntity = a_pEntity; }
+inline void ATimmyWeapon::SetVisible(TBOOL a_bVisible) {}
+inline void ATimmyWeapon::SetFiring(TINT a_iFiring) {}
 inline void *ATimmyWeapon::GetWeaponModel() { return TNULL; }
 inline void ATimmyWeapon::UpdateAttachments() {}
 inline TVector4 ATimmyWeapon::GetMuzzlePosition() { const TVector4 *p = &TVector4::VEC_ZERO; return *p; }

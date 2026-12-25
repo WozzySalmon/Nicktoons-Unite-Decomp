@@ -38,7 +38,7 @@ struct ABossBarRect {
 // scales by the boss's health. Its child classes only change the destructor.
 class ABossBarHudElement : public APictureHudElement {
 public:
-    ABossBarHudElement(void *a_pUnk);
+    ABossBarHudElement(void *a_pTrackedCharacter);
     virtual ~ABossBarHudElement();
 
     virtual TBOOL OnAttach();                   // slot 6
@@ -47,7 +47,7 @@ public:
     virtual void Hide();                        // slot 9
     virtual void Update(TFLOAT a_fDeltaTime);   // slot 10
     // Slot 12 (the parent's ShowElement): shows or hides both pictures.
-    virtual void ShowElement(TINT a_iUnk);
+    virtual void ShowElement(TINT a_iShow);
     // Slot 13 is the parent's IsElementShown.
     // Slot 14: the parent's record setter, by value.
     virtual void SetRecord(AHudRecord a_oRecord);
@@ -58,7 +58,7 @@ public:
     virtual void SetBarRect(const ABossBarRect &a_rRect);
 
     // The old name of slot 12 (AFriendEntity calls it).
-    void Unk7F017438(TINT a_iUnk) TSTRIPPED;
+    void Unk7F017438(TINT a_iShow) TSTRIPPED;
 
     // Scales the bar to a_fFraction of its length.
     void SetBarFraction(TFLOAT a_fFraction);
@@ -76,7 +76,7 @@ public:
     ABossBarRect m_oMargins;     // 0xA8
 };
 
-inline void ABossBarHudElement::Unk7F017438(TINT a_iUnk) { ShowElement(a_iUnk); }
+inline void ABossBarHudElement::Unk7F017438(TINT a_iShow) { ShowElement(a_iShow); }
 
 // The child walk-bars' constructors pass the record and the rectangle through
 // by-value copies, as if through inline setters (game/AFloatHudElement.cpp,

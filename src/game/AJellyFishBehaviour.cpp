@@ -60,9 +60,9 @@ void AJellyFishBehaviour::SelectSchedule()
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(1);
 }
 
-void AJellyFishBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void AJellyFishBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AAIBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 TINT AJellyFishBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)

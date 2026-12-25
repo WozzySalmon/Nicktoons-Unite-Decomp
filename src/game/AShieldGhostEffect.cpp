@@ -61,15 +61,15 @@ void AShieldGhostEffect::Stop()
     m_pModel0->SetVisible(0);
 }
 
-void AShieldGhostEffect::Update(TFLOAT a_fUnk)
+void AShieldGhostEffect::Update(TFLOAT a_fDeltaTime)
 {
-    m_fTime += a_fUnk;
+    m_fTime += a_fDeltaTime;
     if (m_fTime >= 1.6f)
         m_fTime -= 1.6f;
     m_pModel0->SetOpacity(GetOpacity());
     TMatrix44 matrix;
     m_pModel0->GetMatrix(matrix);
-    matrix.RotateX2(g_fHalfPi * a_fUnk);
+    matrix.RotateX2(g_fHalfPi * a_fDeltaTime);
     m_pModel0->SetMatrix(matrix);
 }
 TFLOAT AShieldGhostEffect::GetOpacity()

@@ -24,9 +24,9 @@ APopperBehaviour::APopperBehaviour()
 
 APopperBehaviour::~APopperBehaviour() {}
 
-void APopperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void APopperBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
 }
 
 void APopperBehaviour::SelectSchedule()

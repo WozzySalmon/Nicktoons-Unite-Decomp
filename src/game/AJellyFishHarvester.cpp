@@ -516,7 +516,7 @@ void AJellyFishHarvester::AimCannon()
     m_pModel558->SetPosition(vPos);
 }
 
-void AJellyFishHarvester::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
+void AJellyFishHarvester::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 {
     static const TFLOAT s_afTurnSettings[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
     a_rOut = *(const TVector4 *)s_afTurnSettings;
@@ -699,9 +699,9 @@ void AJellyFishHarvester::ReleaseLast()
     }
 }
 
-void AJellyFishHarvester::SetHarvesterState(TINT a_iUnk)
+void AJellyFishHarvester::SetHarvesterState(TINT a_iHarvesterState)
 {
-    switch (a_iUnk) {
+    switch (a_iHarvesterState) {
     case 1:
         ReleaseAll();
         break;
@@ -715,13 +715,13 @@ void AJellyFishHarvester::SetHarvesterState(TINT a_iUnk)
     default:
         return;
     }
-    m_iHarvesterState = a_iUnk;
+    m_iHarvesterState = a_iHarvesterState;
     m_fRechargeTime = 0.0f;
 }
 
-void AJellyFishHarvester::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AJellyFishHarvester::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (IsResizing() == 0 && (TUINT)(a_iUnk - 4) <= 1) {
+    if (IsResizing() == 0 && (TUINT)(a_iMessage - 4) <= 1) {
         SetHarvesterState(1);
         if (FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
             FindComponent<AAISchedule>()->StartSchedule(4);
@@ -729,13 +729,13 @@ void AJellyFishHarvester::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
         return;
     }
     if (GetState() != 0x83 && IsDead() == 0 && IsResized() != 0)
-        AEnemyBoss::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        AEnemyBoss::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
-void AJellyFishHarvester::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AJellyFishHarvester::ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     if (IsResized() != 0)
-        static_cast<ANTCharEntity &>(*this).ANTCharEntity::AddLife(a_iUnk);
+        static_cast<ANTCharEntity &>(*this).ANTCharEntity::AddLife(a_iLifeChange);
 }
 
 void AJellyFishHarvester::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
@@ -754,9 +754,9 @@ void AJellyFishHarvester::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimatio
     AEnemyBoss::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
-void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
+void AJellyFishHarvester::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x47: {
         TVector4 v;
         TVector4 vTarget;
@@ -803,7 +803,7 @@ void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
         }
         return;
     default:
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -852,19 +852,19 @@ void AJellyFishHarvester::OnDeath()
     SetSuckSound(0);
 }
 
-void AJellyFishHarvester::Reset(TINT a_iUnk)
+void AJellyFishHarvester::Reset(TINT a_iOpaque)
 {
-    AEnemyBoss::Reset(a_iUnk);
+    AEnemyBoss::Reset(a_iOpaque);
     FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(1);
-    m_pBottom->SetVisible(a_iUnk);
-    m_pModel550->SetVisible(a_iUnk);
-    m_pModel554->SetVisible(a_iUnk);
+    m_pBottom->SetVisible(a_iOpaque);
+    m_pModel550->SetVisible(a_iOpaque);
+    m_pModel554->SetVisible(a_iOpaque);
     m_vec460 = GetFacing();
     m_pModel550->SetDirection(GetFacing());
     m_pModel554->SetDirection(GetFacing());
     // Each branch works on the ANTCharEntity base through its own pointer
     // (the original keeps a second copy of this + 0x10 for the first one).
-    if (a_iUnk == 1) {
+    if (a_iOpaque == 1) {
         SetSuckSound(1);
         SetModelUnk20(m_pBottom->m_pAnimatable->GetModelRef(), 1.0f);
         ANTCharEntity *pChar = this;

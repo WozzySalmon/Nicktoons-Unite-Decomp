@@ -62,12 +62,12 @@ void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
     m_pEntity = a_pEntity;
 }
 
-void AWeaponQuarterBackGear::SetVisible(TBOOL a_bUnk)
+void AWeaponQuarterBackGear::SetVisible(TBOOL a_bVisible)
 {
     if (RefDiffers(0, &m_pWeaponModel))
-        m_pWeaponModel->SetVisible(a_bUnk);
+        m_pWeaponModel->SetVisible(a_bVisible);
     if (RefDiffers(0, &m_pHelmet))
-        m_pHelmet->SetVisible(a_bUnk);
+        m_pHelmet->SetVisible(a_bVisible);
 }
 
 void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
@@ -232,12 +232,12 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
     }
 }
 
-void AWeaponQuarterBackGear::SetEquipped(TINT a_iUnk)
+void AWeaponQuarterBackGear::SetEquipped(TINT a_iEquipped)
 {
-    m_iEquipped = a_iUnk;
-    SetVisible(a_iUnk);
-    PlayWearAnimation(a_iUnk);
-    if (a_iUnk == 0)
+    m_iEquipped = a_iEquipped;
+    SetVisible(a_iEquipped);
+    PlayWearAnimation(a_iEquipped);
+    if (a_iEquipped == 0)
         ResetGear();
 }
 

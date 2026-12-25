@@ -35,10 +35,10 @@ struct TWalkerLayout {
     TINT m_iRightBarY;
 };
 
-AWalkBarHudElement::AWalkBarHudElement(void *a_pUnk)
-    : APictureHudElement((TUINT32)a_pUnk)
+AWalkBarHudElement::AWalkBarHudElement(void *a_pTrackedCharacter)
+    : APictureHudElement((TUINT32)a_pTrackedCharacter)
 {
-    m_pTrackedCharacter = (ANTCharEntity *)a_pUnk;
+    m_pTrackedCharacter = (ANTCharEntity *)a_pTrackedCharacter;
     m_iUnk7C = 0;
     m_fUnk80 = 0.0f;
     m_iBarX = 0;
@@ -190,10 +190,10 @@ void AWalkBarHudElement::Hide()
     APictureHudElement::Hide();
 }
 
-void AWalkBarHudElement::ShowElement(TINT a_iUnk)
+void AWalkBarHudElement::ShowElement(TINT a_iShow)
 {
     if (m_pRightBar != TNULL && m_pLeftBar != TNULL && m_pBackgroundTop != TNULL && m_pBackgroundBottom != TNULL) {
-        if (a_iUnk == 1) {
+        if (a_iShow == 1) {
             if (m_pRightBar->IsVisible() == TFALSE)
                 m_pRightBar->SetFlag(1, TTRUE);
             if (m_pLeftBar->IsVisible() == TFALSE)
@@ -212,7 +212,7 @@ void AWalkBarHudElement::ShowElement(TINT a_iUnk)
             if (m_pBackgroundBottom->IsVisible() == TTRUE)
                 m_pBackgroundBottom->SetFlag(1, TFALSE);
         }
-        APictureHudElement::ShowElement(a_iUnk);
+        APictureHudElement::ShowElement(a_iShow);
     }
 }
 

@@ -3,6 +3,7 @@
 
 #include "game/APropSwitch.h"
 
+class TPString8;
 class ANamedAnimation;
 
 // The quarter-back-smash switch (0x1A0 bytes): a switch that fires when a
@@ -15,7 +16,7 @@ public:
     APropSwitchQuarterBackSmash();
     virtual ~APropSwitchQuarterBackSmash();
 
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void PostCreate(); // slot 35
     virtual TBOOL CanInteract() { return TFALSE; } // slot 48
 

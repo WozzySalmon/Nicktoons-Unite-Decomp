@@ -447,7 +447,7 @@ void APropPlatform::SetHalfSize(const TVector4 &a_rcColour)
     m_fEntityRadius = a_rcColour.Magnitude();
 }
 
-void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (m_iMoveMode == 2)
         m_iTriggered = 1;
@@ -457,7 +457,7 @@ void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
     }
 }
 
-void APropPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPlatform::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iMoveMode == 1)
         m_iTriggered = 1;

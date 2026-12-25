@@ -172,10 +172,10 @@ void AHudLivesCounter::StartFades()
     m_pNumber->StartFade();
 }
 
-void AHudLivesCounter::SetTargetAlpha(TFLOAT a_fUnk)
+void AHudLivesCounter::SetTargetAlpha(TFLOAT a_fAlpha)
 {
-    m_pPicture->m_fTargetAlpha = a_fUnk;
-    m_pNumber->m_fTargetAlpha = a_fUnk;
+    m_pPicture->m_fTargetAlpha = a_fAlpha;
+    m_pNumber->m_fTargetAlpha = a_fAlpha;
 }
 
 void AHudLivesCounter::SetTextColour(TUINT32 a_uiColour)

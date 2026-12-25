@@ -23,9 +23,9 @@ ANTGameState::~ANTGameState()
 {
 }
 
-TBOOL ANTGameState::OnDeviceRemoved(void *a_pUnk)
+TBOOL ANTGameState::OnDeviceRemoved(void *a_pDevice)
 {
-    return AGameState::OnDeviceRemoved(a_pUnk);
+    return AGameState::OnDeviceRemoved(a_pDevice);
 }
 
 TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)

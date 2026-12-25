@@ -38,20 +38,20 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual TBOOL OnFellOutOfWorld(); // slot 15
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     // Slot 33: a hit. a_pUnk is the attacker (its position at 0x48 is the
     // knock-back origin), a_iUnk the kind of attack and a_pOut its position.
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual TINT CanBeShrunk(); // slot 40
     virtual void OnDeath(); // slot 46
     virtual TBOOL IsHostile(); // slot 52
     virtual TINT CanBeFrozen(); // slot 56: the original returns 0 or 1
-    virtual void OnFrozen(TINT a_iUnk); // slot 58
+    virtual void OnFrozen(TINT a_iFrozen); // slot 58
     virtual void OnIceCubeBroken(); // slot 59
     virtual TBOOL IsPlayerControlled(); // slot 81
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void StartKnockback(TINT a_iKind, const TVector4 *a_pDirection); // slot 98
     virtual void StartKnockback1(); // slot 99
     virtual void StartKnockback2(const TVector4 &a_rcDirection); // slot 100
     virtual void StartKnockback3(const TVector4 &a_rcDirection); // slot 101
@@ -59,10 +59,10 @@ public:
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual TINT CanBeControlled(); // slot 111
-    virtual void SetControlled(TINT a_iUnk, TObject *a_pOther); // slot 112: AGhost reads r4 and passes both on
+    virtual void SetControlled(TINT a_iOn, TObject *a_pOther); // slot 112: AGhost reads r4 and passes both on
     virtual void *GetLifeStep(); // slot 123
     virtual TVector4 GetHitFlashColour(); // slot 128
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
 
     // Plays a reachable animation on the object at 0xE0.
@@ -76,25 +76,25 @@ public:
 
     virtual TINT GetEnemyType() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void NotifyRemoved(); // slot 146
-    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iOpaque); // slot 147
     virtual TBOOL IsSpawned(); // slot 148: the phase soldier tests it
     virtual void UpdateGetUp(); // slot 149
-    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
     virtual void TurnTowardsSelectedEnemy(); // slot 151
-    virtual void UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
+    virtual void UpdateDeathFade(TFLOAT a_fTime, TFLOAT a_fDuration); // slot 152
     virtual TBOOL CanAttackTarget(ANTCharEntity *a_pTarget); // slot 153
     virtual TBOOL TakesDamageFrom(TINT a_iKind); // slot 154
-    virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155: AGhost reads an entity in r4; APlayerEntity slot 153 passes itself and its weapon state (0x174)
-    virtual void SetFrozen(TINT a_iUnk); // slot 156
+    virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iAttack); // slot 155: AGhost reads an entity in r4; APlayerEntity slot 153 passes itself and its weapon state (0x174)
+    virtual void SetFrozen(TINT a_iFrozen); // slot 156
     // Slots 40, 52, 81, 104, 105, 111, 123, 128, 146, 148, 149, 155, 158,
     // 161-164, 174 and 175 are inline: src/game/AEnemy.cpp defines them in
     // the original's order.
     // Slot 157 takes four values in r4-r7 (r5, r6 and r7 are read; AShieldPopper passes the
     // arguments of its slot 33 and a 0): the original returns 0 or 1.
-    virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
+    virtual TINT Stun(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition, TINT a_iForce); // slot 157
     virtual TINT IsKnockedDown(); // slot 158: the schedules test its result
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
-    virtual void SetLure(class ADoodleLure *a_pUnk); // slot 160
+    virtual void SetLure(class ADoodleLure *a_pLure); // slot 160
     virtual TBOOL HasLureStarted(); // slot 161
     virtual void SetLureStarted(TBOOL a_bOn); // slot 162
     virtual TBOOL HasLureEnded(); // slot 163
@@ -113,11 +113,11 @@ public:
     // The parameter order is the one that schedules all five callers'
     // argument set-up like the original (ADoomsdayTrooper, APhaseSoldier,
     // AGhost).
-    virtual TBOOL MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2,
-                             TINT a_iUnk1, TINT a_iUnk2, TVector4 a_vVector); // slot 173
+    virtual TBOOL MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fRadius, TFLOAT a_fUnk2,
+                             TINT a_iMessage, TINT a_iUnk2, TVector4 a_vVector); // slot 173
     // AGhost::OnHitBy reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
-    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
-    virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
+    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack); // slot 174
+    virtual void SetEnemyOpacity(TFLOAT a_fOpacity); // slot 175
     virtual TINT CanBePossessed(); // slot 176: AGhost's override returns 0/1
     virtual void GoToSleep(); // slot 177
     virtual void MarkForSleep(); // slot 178

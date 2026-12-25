@@ -15,11 +15,11 @@
 
 extern const TFLOAT g_fTwoPi;
 
-AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
+AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iCount, TFLOAT a_fDelay)
 {
     m_strEffect = a_rName;
-    m_iCount = a_iUnk;
-    m_fDelay = a_fUnk;
+    m_iCount = a_iCount;
+    m_fDelay = a_fDelay;
     m_fTimeLeft = -1.0f;
 }
 

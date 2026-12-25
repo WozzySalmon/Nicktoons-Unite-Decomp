@@ -16,7 +16,7 @@ public:
     virtual ~AWeaponGhostPhaseable();
 
     virtual void Update(TFLOAT a_fDeltaTime); // does nothing
-    void SetGhostly(TBOOL a_bUnk);
+    void SetGhostly(TBOOL a_bGhostly);
 
     TBOOL m_bGhostly; // 0x10
     TINT m_iCollisionMask;  // 0x14: 0x41 at first

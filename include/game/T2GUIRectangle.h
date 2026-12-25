@@ -21,7 +21,7 @@ public:
     // Sets the texture and the whole texture: (0, 0) to (1, 1).
     void SetWholeTexture(TINT a_iValue);
     // Sets the texture and the four corners' texture coordinates.
-    void SetTextureAndUVs(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
+    void SetTextureAndUVs(void *a_pTexture, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
                      const TFLOAT *a_pf2, const TFLOAT *a_pf3);
     void SetUV(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,
                      const TVector2 *a_pUV3);

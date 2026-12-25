@@ -47,7 +47,7 @@ void APropTriggerAnimation::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetFloat(m_fDelay, "Delay");
 }
 
-void APropTriggerAnimation::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerAnimation::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     ATriggerUtil *pList = this;
     if (pList->GetFirstTarget() == TNULL)

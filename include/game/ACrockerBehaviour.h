@@ -19,7 +19,7 @@ public:
     virtual ~ACrockerBehaviour();
 
     virtual void SelectSchedule(); // slot 14
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35
 
     void PickNextWaypoint(TVector4 *a_pUnk);
     void GoToNearestWaypoint(TVector4 *a_pUnk);

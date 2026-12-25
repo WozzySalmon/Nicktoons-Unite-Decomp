@@ -43,9 +43,9 @@ void APopperSchedule::DeinitialiseClass() {}
 
 APopperSchedule::APopperSchedule() {}
 
-TBOOL APopperSchedule::StartTask(TINT a_iUnk)
+TBOOL APopperSchedule::StartTask(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x8e:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8e) == 0)
@@ -74,22 +74,22 @@ TBOOL APopperSchedule::StartTask(TINT a_iUnk)
             static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x1e, -1.0f);
             return TTRUE;
         }
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
 }
 
-void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APopperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x10:
     case 0x8d:
     case 0x8e:
     case 0x8f:
         if (IsTaskTimeUp() != 0)
-            OnTaskFinished(a_iUnk, 0);
+            OnTaskFinished(a_iTask, 0);
         return;
     case 9:
     case 0xA:
@@ -102,7 +102,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
                 OnTaskFinished(m_pManager->m_ppTasks != TNULL ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_iTask : -1, 0);
             }
         } else {
-            AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+            AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         }
         return;
     }
@@ -110,21 +110,21 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(0x29, 0);
         return;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         return;
     }
 }
 
-void *APopperSchedule::GetScheduleData(TINT a_iUnk)
+void *APopperSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TINT iBase = g_oPopperSchedules.m_iFirstId;
     TBOOL bInRange = 0;
 
-    if (a_iUnk >= iBase)
-        bInRange = (a_iUnk < iBase + 3);
+    if (a_iSchedule >= iBase)
+        bInRange = (a_iSchedule < iBase + 3);
     if (bInRange)
-        return g_oPopperSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oPopperSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT APopperSchedule::StrippedConstant()

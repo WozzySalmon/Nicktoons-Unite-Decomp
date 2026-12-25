@@ -22,7 +22,7 @@ public:
     void SetFaceTargetAlpha(TFLOAT a_fUnk);
     void SetTokenTargetAlpha(TFLOAT a_fUnk);
     void SetCountTargetAlpha(TFLOAT a_fUnk);
-    void SetBackTargetAlpha(TFLOAT a_fUnk);
+    void SetBackTargetAlpha(TFLOAT a_fAlpha);
 
     APlayerEntity *m_pPlayer;     // 0xB4
     TINT m_iShownCharacter;               // 0xB8

@@ -57,11 +57,11 @@ public:
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
 
-    virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
+    virtual void OnScheduleStarted(TINT a_iSchedule); // slot 11
     // The arguments are shown by ATimmyBehaviour's slot-12 override: its
     // call to the APlayerBehaviour version passes both, and AAIBehaviour::OnScheduleFinished
     // tests the second one.
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
     virtual TBOOL CheckLure(); // slot 13
     virtual void SelectSchedule(); // slot 14
     virtual void SetPathNode(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pNextEscortTarget (stw r4, 0xc8(r3))
@@ -120,7 +120,7 @@ public:
     // ANTCharEntity), a_iId an event id (the overrides test it with
     // IsAttack or IsEnemyAttack), and AEnemyBehaviour reads a vector from
     // the third argument.
-    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35
     virtual void UpdateEnvironment(); // slot 36
     // Slot 37: slot 36 asks it about each entity it finds near the owner
     // (r4) and stops looking when it returns non-zero.
@@ -156,7 +156,7 @@ public:
     void StartAlert();
     TBOOL IsInEnemyList(ANTWorldEntity *a_pEntity);
     void AddEnemy(ANTWorldEntity *a_pEntity);
-    void GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fAngle, TFLOAT a_fUnk2);
 
     TFLOAT m_fThinkDelay; // 0x18: set by ATimmyBehaviour's slot-12 override
     TBitField<32> m_oFlags1C;         // 0x1C

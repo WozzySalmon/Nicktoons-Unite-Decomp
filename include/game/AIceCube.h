@@ -5,6 +5,7 @@
 #include "game/AKeyframedValue.h"
 #include "toshi/TRef.h"
 
+class TPString8;
 class AModelInstance;
 
 // A temporary ice cube (0x250 bytes). It attaches to a world entity, grows
@@ -18,8 +19,8 @@ public:
     virtual ~AIceCube();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TFLOAT GetEyeHeight(); // slot 36
     virtual TBOOL IsAttackableProp(); // slot 47
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66

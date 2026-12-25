@@ -58,9 +58,9 @@ TINT ANTWorldEntityStaticMesh::IsVisible()
     return m_oStaticMesh.m_iVisible;
 }
 
-void ANTWorldEntityStaticMesh::SetVisible(TINT a_iUnk)
+void ANTWorldEntityStaticMesh::SetVisible(TINT a_iVisible)
 {
-    m_oStaticMesh.m_iVisible = a_iUnk;
+    m_oStaticMesh.m_iVisible = a_iVisible;
 }
 
 void ANTWorldEntityStaticMesh::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -125,10 +125,10 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
 }
 
-void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fUnk)
+void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fOpacity)
 {
     if (m_oStaticMesh.Unk2C())
-        m_oStaticMesh.m_fOpacity = a_fUnk;
+        m_oStaticMesh.m_fOpacity = a_fOpacity;
 }
 
 void ANTWorldEntityStaticMesh::PreRenderUpdate()

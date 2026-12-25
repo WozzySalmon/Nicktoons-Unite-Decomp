@@ -25,7 +25,7 @@ void APropTriggerText::ProcessParams(AEntityParams *a_pProperties)
     m_iTextFound = m_iText >= 0;
 }
 
-void APropTriggerText::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerText::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (AcceptsObject(a_rObject) && m_iTextFound != 0 && m_iShowing == 0) {
         m_iShowing = 1;
@@ -33,7 +33,7 @@ void APropTriggerText::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_p
     }
 }
 
-void APropTriggerText::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTriggerText::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     ShowText();
 }

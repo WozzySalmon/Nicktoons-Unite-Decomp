@@ -67,22 +67,22 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileDrip::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileDrip::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 }
 
-void AProjectileDrip::SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+void AProjectileDrip::SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pParticle, TFLOAT a_fGravity, TFLOAT a_fDrag, TINT a_iSplashType)
 {
     m_pIgnoredObject = a_pIgnoredObject;
-    m_fGravity = a_fUnk1;
-    m_fDrag = a_fUnk2;
-    m_iSplashType = a_iUnk2;
-    m_pParticle = a_pUnk;
-    a_pUnk->m_vPosition = m_vPosition;
+    m_fGravity = a_fGravity;
+    m_fDrag = a_fDrag;
+    m_iSplashType = a_iSplashType;
+    m_pParticle = a_pParticle;
+    a_pParticle->m_vPosition = m_vPosition;
 }
 
 void AProjectileDrip::Finish()

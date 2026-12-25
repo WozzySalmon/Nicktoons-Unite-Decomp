@@ -64,7 +64,7 @@ void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue);
 // (ACalamitousWalkBar::ACalamitousWalkBar, vtable _vt.18ACalamitousWalkBar).
 class ACalamitousWalkBar : public AWalkBarHudElement {
 public:
-    ACalamitousWalkBar(void *a_pUnk);
+    ACalamitousWalkBar(void *a_pTrackedCharacter);
     virtual ~ACalamitousWalkBar();
 
     virtual void Update(TFLOAT a_fDeltaTime);

@@ -26,7 +26,7 @@ public:
     // Copies the transform into the renderer.
     virtual void SetTransform(const T2GUITransform &a_rTransform);
     // Stores the value at 0x18.
-    virtual void SetColour(TINT a_iUnk);
+    virtual void SetColour(TINT a_iColour);
     // Draws the rectangle between two corners with the texture coordinates of
     // two opposite corners.
     virtual void RenderRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,

@@ -26,8 +26,8 @@ ACrystal::ACrystal()
     m_iActive = 0;
 }
 
-ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
-    : m_oGrowScale(a_fUnk1), m_oOpacity(a_fUnk2)
+ACrystal::ACrystal(TFLOAT a_fGrowScale, TFLOAT a_fOpacity)
+    : m_oGrowScale(a_fGrowScale), m_oOpacity(a_fOpacity)
 {
     m_iActive = 0;
 }

@@ -15,7 +15,7 @@ class AFrontEndMainMenuState : public AFrontEndState {
     TDECLARE_CLASS();
 
 public:
-    AFrontEndMainMenuState(TBOOL a_bUnk = TFALSE);
+    AFrontEndMainMenuState(TBOOL a_bShowsCredits = TFALSE);
     virtual ~AFrontEndMainMenuState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
@@ -34,7 +34,7 @@ public:
     void SetPicture(const TCHAR *a_szName);
     void HideBackground();
     void SetMenu(AMainMenuScreen *a_pMenu);
-    void StartLevel(TINT a_iUnk);
+    void StartLevel(TINT a_iLevel);
 
     AMainMenuScreen *m_pScreen;   // 0x58
     TINT m_iStartingLevel;            // 0x5C

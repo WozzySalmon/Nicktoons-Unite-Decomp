@@ -60,10 +60,10 @@ void APlanktonSchedule::DeinitialiseClass() {}
 
 APlanktonSchedule::APlanktonSchedule() {}
 
-TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
+TBOOL APlanktonSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0xB2:
     case 0xB3:
     case 0xB4:
@@ -74,7 +74,7 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
     case 0xB9:
     case 0xBA:
     case 0xBB:
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iTask);
     case 0x21:
         // Aim at the behaviour's target, or at the singleton's pick when
         // the enemy behaviour refuses it.
@@ -83,15 +83,15 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
         GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)APlayerManager::ms_pSingleton->GetFirstControlled(), 0);
         return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x21);
     }
-    return AEnemySchedule::StartTask(a_iUnk);
+    return AEnemySchedule::StartTask(a_iTask);
 }
 
-void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APlanktonSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
     if (ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return;
     // m_pUnk0C is the boss's ANTCharEntity part, 0x10 into the APlankton.
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x28:
     case 0x29:
     case 0xB2:
@@ -103,7 +103,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         if (((ANTCharEntity *)m_pOwner)->m_pAnimatable->IsPlayingAnimation(s_strStunned.m_oString))
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         break;
     case 0x26: {
         TFLOAT fLimit = m_pManager->m_fTaskTime;
@@ -128,7 +128,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xBA:
         if (!IsTaskTimeUp())
             return;
-        OnTaskFinished(a_iUnk, 0);
+        OnTaskFinished(a_iTask, 0);
         break;
     case 0xB5: {
         ANTCharEntity &rOwner = *(ANTCharEntity *)m_pOwner;
@@ -142,7 +142,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AEnemySchedule::UpdateTask(0x1F, a_fDeltaTime);
         break;
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
     }
 }
 
@@ -159,19 +159,19 @@ TFLOAT APlanktonSchedule::GetAttackWaitTime()
     }
 }
 
-void APlanktonSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void APlanktonSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-void *APlanktonSchedule::GetScheduleData(TINT a_iUnk)
+void *APlanktonSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oPlanktonSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oPlanktonSchedules.m_iFirstId + 5);
+    if (a_iSchedule >= g_oPlanktonSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oPlanktonSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oPlanktonSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oPlanktonSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT APlanktonSchedule::StrippedConstant()

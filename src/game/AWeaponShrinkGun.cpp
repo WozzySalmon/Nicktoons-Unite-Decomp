@@ -110,7 +110,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 {
     AShrinkAimEffect *pEffect = m_aRays;
     TINT iActive = pEffect->m_iPhase != 0;
@@ -128,7 +128,7 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
             m_iCurrentTarget = iActive;
             m_aTargets[0] = pTarget;
             pTarget->HandleMessage(pEntity ? &rObject : TNULL, 5, pPos);
-            GetShotCost(a_bUnk, TTRUE);
+            GetShotCost(a_bCharged, TTRUE);
         }
     }
 }

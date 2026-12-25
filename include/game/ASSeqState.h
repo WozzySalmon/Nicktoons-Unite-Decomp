@@ -24,12 +24,12 @@ class ASSeqState : public ANTGameState, public TSingleton<ASSeqState> {
     TDECLARE_CLASS();
 
 public:
-    ASSeqState(const TString8 &a_rName, TINT a_iUnk);
+    ASSeqState(const TString8 &a_rName, TINT a_iClearsEnemies);
     virtual ~ASSeqState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
+    virtual TBOOL OnDeviceRemoved(void *a_pDevice);
     virtual TBOOL IsMessageShown();
     virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority);
     virtual void HideMessage();

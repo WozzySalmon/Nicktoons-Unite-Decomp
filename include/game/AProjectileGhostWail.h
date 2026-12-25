@@ -21,14 +21,14 @@ public:
     virtual ~AProjectileGhostWail();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
     // f1 is passed by the callers but this function never reads it.
-    void SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
+    void SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pShooter, TFLOAT a_f94,
                      TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1, TFLOAT a_fTime1,
-                     TFLOAT a_fUnk2, TFLOAT a_fTime2, TFLOAT a_f98, TINT a_iUnk9C);
+                     TFLOAT a_fUnk2, TFLOAT a_fTime2, TFLOAT a_f98, TINT a_iKind);
 
     TRef<AModelInstance> m_pModel; // 0x40: counted "fx_ghostwail" model
     ANTWorldEntity *m_pShooter;  // 0x44: the entity that fired it

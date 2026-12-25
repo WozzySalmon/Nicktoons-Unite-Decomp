@@ -53,16 +53,16 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pOwner)->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
 }
 
-TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ADoomsdayTrooperBehaviour::OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
     ((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->m_oStunTimer.Restart();
-    GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    GetEnemy()->Stun(a_pSender, a_iAttack, a_pPosition, 0);
     return 0;
 }
 
-TINT ADoomsdayTrooperBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ADoomsdayTrooperBehaviour::OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
-    void *pFound = FindPlayerNode(a_iUnk2);
+    void *pFound = FindPlayerNode(a_iAttack);
     if (pFound) {
         SetSelectedEnemy((AAIEnemyNode *)pFound);
         return 1;
@@ -70,7 +70,7 @@ TINT ADoomsdayTrooperBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, T
     return 0;
 }
 
-TBOOL ADoomsdayTrooperBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
+TBOOL ADoomsdayTrooperBehaviour::OnHitFromPosition(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition) { return TTRUE; }
 
 void ADoomsdayTrooperBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
@@ -234,10 +234,10 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
     }
 }
 
-void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
+void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 {
-    if (a_iUnk == 0x19 && a_pUnk == (void *)1) {
-        m_iLastAttack = (TINT)a_pUnk;
+    if (a_iSchedule == 0x19 && a_pFailed == (void *)1) {
+        m_iLastAttack = (TINT)a_pFailed;
         m_fThinkDelay = 1.0f;
     }
 }

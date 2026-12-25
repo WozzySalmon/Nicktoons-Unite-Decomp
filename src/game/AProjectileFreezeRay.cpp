@@ -92,10 +92,10 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectileFreezeRay::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
 
@@ -104,7 +104,7 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     TFLOAT fMax = pCfg->m_fFreezeTrailMaxTime;
     m_fTrailTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
 
-    TVector4 vDirection(a_rUnk20);
+    TVector4 vDirection(a_rcVelocity);
     vDirection.Normalise();
     m_vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
@@ -116,11 +116,11 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_iNextMatrix = 0;
 }
 
-void AProjectileFreezeRay::SetUp(ANTWorldEntity *a_pShooter, TBOOL a_bUnk474)
+void AProjectileFreezeRay::SetUp(ANTWorldEntity *a_pShooter, TBOOL a_bHit)
 {
     m_pShooter = a_pShooter;
-    m_iHit = a_bUnk474;
-    if (a_bUnk474) {
+    m_iHit = a_bHit;
+    if (a_bHit) {
         m_fTraceTime = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceTime;
     } else {
         m_fTraceTime = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceTime2;

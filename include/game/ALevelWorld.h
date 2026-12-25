@@ -139,7 +139,7 @@ struct ALoadStepStats {
 // Its loader runs one step per call (UpdateLoading) and times each step.
 class ALevelWorld : public TStaticSingletonCleared<ALevelWorld> {
 public:
-    ALevelWorld(const TLevelEntry *a_pParams, TINT a_iUnk);
+    ALevelWorld(const TLevelEntry *a_pParams, TINT a_iCreatesPlayers);
     virtual ~ALevelWorld();
     // The per-frame update of the world's systems.
     virtual void Update(TFLOAT a_fDeltaTime);

@@ -29,10 +29,10 @@ void AAIScheduleManager::AdvanceTask()
     m_fTaskTime = 0.0f;
 }
 
-void AAIScheduleManager::SetScheduleList(const AAITask **a_ppUnk4, TINT a_iUnk8)
+void AAIScheduleManager::SetScheduleList(const AAITask **a_ppUnk4, TINT a_iSchedule)
 {
     m_ppTasks = a_ppUnk4;
-    m_iSchedule = a_iUnk8;
+    m_iSchedule = a_iSchedule;
     Reset();
 }
 

@@ -27,15 +27,15 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void PreRenderUpdate(); // slot 22
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
-    virtual void SetHeldLook(TINT a_iUnk); // slot 84
+    virtual void SetHeldLook(TINT a_iHeld); // slot 84
     virtual TBOOL IsBomb(); // slot 90
     // AWeaponBubbleWand passes its state (unused here).
-    virtual void StartFuse(TINT a_iUnk); // slot 92
+    virtual void StartFuse(TINT a_iFuseKind); // slot 92
     virtual void Deactivate(); // slot 93: called by the bomb manager
 
     void PickUp();

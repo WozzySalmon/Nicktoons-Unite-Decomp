@@ -25,11 +25,11 @@ class AGhostPirateSchedule : public AGhostSchedule {
 public:
     AGhostPirateSchedule();
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
-    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
-    virtual TINT StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext); // slot 15
+    virtual TINT StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT GetAttackWaitTime(); // slot 19
     virtual TFLOAT GetTask28Time(); // slot 25
     virtual TFLOAT GetTask29Time(); // slot 26

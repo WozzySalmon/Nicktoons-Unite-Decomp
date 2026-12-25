@@ -7,6 +7,7 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
 
+class TPString8;
 class AEntityParams;
 
 // A trigger volume for a group of classes (read from the "CanTrigger"
@@ -29,7 +30,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     // APropTrigger::AcceptsObject returns 0/1; APropTriggerEndLevel's slot 32 tests it.

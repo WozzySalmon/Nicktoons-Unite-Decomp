@@ -16,8 +16,8 @@ extern TPString8 g_strFxCrockershield;
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousCrocker, AShield, 0x10000, 1);
 
-AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 &a_rUnk)
-    : AShield(g_strFxCrockershield, TString8("fx_crockershieldglow"), a_pUnk, 1.0f)
+AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pOwner, const TVector4 &a_rOffset)
+    : AShield(g_strFxCrockershield, TString8("fx_crockershieldglow"), a_pOwner, 1.0f)
 {
     UpdateRadius();
     AShieldEffect **pp = m_apEffects;
@@ -26,7 +26,7 @@ AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 
         *pp = new ACrockerShieldEffect();
         pp++;
     } while (--i);
-    m_vOffset = a_rUnk;
+    m_vOffset = a_rOffset;
     m_iHumCue = -1;
 }
 
@@ -66,9 +66,9 @@ void AShieldCalamitousCrocker::SetPosition(const TVector4 &a_rcPosition)
     AShield::SetPosition(vPosition);
 }
 
-void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitousCrocker::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    TObject *pObject = (TObject *)a_pUnk;
+    TObject *pObject = (TObject *)a_pSender;
     if (m_iShieldUp != 0) {
         TClass *pClass = &ACalamitous::ms_oClass;
         if (!pObject->GetClass()->IsA(pClass) && !HasEffectFor(pObject)) {
@@ -76,7 +76,7 @@ void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4
             if (p) {
                 TVector4 v = m_vTranslation;
                 v.y += m_fSize * APropShieldGenerator::ms_fShieldHeight;
-                p->Start(v, a_pOut, a_pUnk);
+                p->Start(v, a_pPosition, a_pSender);
             }
         }
     }

@@ -112,7 +112,7 @@ void ASyndicateGruntBehaviour::ChooseRetreat()
     }
 }
 
-void ASyndicateGruntBehaviour::OnScheduleFinished(TINT a_iId, void *a_pUnk)
+void ASyndicateGruntBehaviour::OnScheduleFinished(TINT a_iId, void *a_pFailed)
 {
     if (a_iId != 0x24) {
         if (a_iId == 0x25)
@@ -120,7 +120,7 @@ void ASyndicateGruntBehaviour::OnScheduleFinished(TINT a_iId, void *a_pUnk)
     } else {
         SetAttackState((ANTCharEntity *)GetSelectedEnemy(), 0);
     }
-    AEnemyBehaviour::OnScheduleFinished(a_iId, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iId, a_pFailed);
 }
 
 TBOOL ASyndicateGruntBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
@@ -157,16 +157,16 @@ TBOOL ASyndicateGruntBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return 1;
 }
 
-TINT ASyndicateGruntBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ASyndicateGruntBehaviour::OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
     static_cast<ASyndicateGrunt *>(GetEnemy())->ClearProjectile();
-    GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    GetEnemy()->Stun(a_pSender, a_iAttack, a_pPosition, 0);
     return 0;
 }
 
-TINT ASyndicateGruntBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ASyndicateGruntBehaviour::OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
-    AAIEnemyNode *pNode = (AAIEnemyNode *)FindPlayerNode(a_iUnk2);
+    AAIEnemyNode *pNode = (AAIEnemyNode *)FindPlayerNode(a_iAttack);
     if (pNode != TNULL) {
         if (CountAttackers((ANTCharEntity *)GetSelectedEnemy()) <= 1)
             static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat = 1;

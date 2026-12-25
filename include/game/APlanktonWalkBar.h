@@ -7,7 +7,7 @@
 // constructor is APlanktonWalkBar::APlanktonWalkBar. It changes only its destructor.
 class APlanktonWalkBar : public AWalkBarHudElement {
 public:
-    APlanktonWalkBar(void *a_pUnk);
+    APlanktonWalkBar(void *a_pTrackedCharacter);
     virtual ~APlanktonWalkBar();
 };
 

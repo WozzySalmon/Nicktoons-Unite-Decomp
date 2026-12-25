@@ -16,11 +16,11 @@ extern const AGUIFrameStyle g_apszFrameStyle = {
     2.0f, 2.0f, 5.0f
 };
 
-AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
+AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iBorderShift, TINT a_iFillsParent,
                            const TCHAR **a_ppNames)
 {
-    m_iBorderShift = a_iUnk98;
-    m_iFillsParent = a_iUnkA0;
+    m_iBorderShift = a_iBorderShift;
+    m_iFillsParent = a_iFillsParent;
     m_ppStyle = a_ppNames;
     m_fBorderScale = 1.0f;
     m_iKeepsWidth = 0;

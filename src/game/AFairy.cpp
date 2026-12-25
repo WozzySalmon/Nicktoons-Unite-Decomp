@@ -153,9 +153,9 @@ void AFairy::PreRenderUpdate()
     }
 }
 
-void AFairy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AFairy::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (m_iCanInteract == 1 && a_iUnk == 0x8E) {
+    if (m_iCanInteract == 1 && a_iMessage == 0x8E) {
         m_iCanInteract = 0;
         m_pAnimatable->KillAllAnimations();
         m_pAnimatable->PlayAnimation(s_strAnimDestAFairy.m_oString);

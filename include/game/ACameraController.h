@@ -37,7 +37,7 @@ public:
     ANTWorldEntity *GetEntity() const { return m_pEntity; }
     void SetEntity(ANTWorldEntity *a_pEntity) { m_pEntity = a_pEntity; }
     TINT IsTouched() const { return m_iTouched; }
-    void SetTouched(TINT a_iUnk10) { m_iTouched = a_iUnk10; }
+    void SetTouched(TINT a_iTouched) { m_iTouched = a_iTouched; }
 };
 class AAnimatableObject;
 
@@ -108,7 +108,7 @@ public:
     void ApplyShakes();
     void UpdateSeeThroughEntities(TFLOAT a_fDeltaTime);
     void SetCamera(ACamera *a_pCamera);
-    void SetFreeMode(TINT a_iUnk);
+    void SetFreeMode(TINT a_iFreeMode);
     void MoveBack(TFLOAT a_fValue);
     void MoveForward(TFLOAT a_fValue);
     void MoveLeft(TFLOAT a_fValue);

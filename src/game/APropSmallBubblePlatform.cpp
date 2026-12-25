@@ -27,12 +27,12 @@ APropSmallBubblePlatform::APropSmallBubblePlatform()
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}
 
-void APropSmallBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSmallBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (m_iTriggered == 1) {
         if (m_pAnimatable->IsPlayingAnimation(g_strAnimIdle))
             m_pAnimatable->StopAnimation(g_strAnimIdle);
-        APropPlatform::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        APropPlatform::OnTouched(a_rObject, a_pPosition, a_pNormal, a_pGroup);
     }
 }
 
@@ -45,7 +45,7 @@ void APropSmallBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(*GetHalfSize() * TVector4(m_fScale, m_fScale, m_fScale, 1.0f));
 }
 
-void APropSmallBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSmallBubblePlatform::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iTriggered == 0) {
         m_iTriggered = 1;

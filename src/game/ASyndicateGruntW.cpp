@@ -14,8 +14,8 @@
 
 TDEFINE_CLASS(ASyndicateGruntW, ASyndicateGrunt, 0x10000, 16);
 
-ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
-    : ASyndicateGrunt(1, a_iUnk)
+ASyndicateGruntW::ASyndicateGruntW(TINT a_iGruntType)
+    : ASyndicateGrunt(1, a_iGruntType)
 {
     AModelManager *pManager = AModelManager::ms_pSingleton;
     // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
@@ -63,25 +63,25 @@ void ASyndicateGruntW::PreRenderUpdate()
     m_pModel430->SetMatrix(oMatrix);
 }
 
-void ASyndicateGruntW::SetVisible(TINT a_iUnk)
+void ASyndicateGruntW::SetVisible(TINT a_iVisible)
 {
-    m_pModel430->SetVisible(a_iUnk);
-    ANTWorldEntityAnimated::SetVisible(a_iUnk);
+    m_pModel430->SetVisible(a_iVisible);
+    ANTWorldEntityAnimated::SetVisible(a_iVisible);
 }
 
-void ASyndicateGruntW::SetEnemyOpacity(TFLOAT a_fUnk)
+void ASyndicateGruntW::SetEnemyOpacity(TFLOAT a_fOpacity)
 {
     {
         TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
-        ref->SetOpacity(a_fUnk);
+        ref->SetOpacity(a_fOpacity);
     }
-    m_pModel430->SetOpacity(a_fUnk);
+    m_pModel430->SetOpacity(a_fOpacity);
 }
 
-void ASyndicateGruntW::Reset(TINT a_iUnk)
+void ASyndicateGruntW::Reset(TINT a_iOpaque)
 {
-    ASyndicateGrunt::Reset(a_iUnk);
-    SetVisible(a_iUnk);
+    ASyndicateGrunt::Reset(a_iOpaque);
+    SetVisible(a_iOpaque);
 }
 
 void ASyndicateGruntW::UpdateScale(TFLOAT a_fDeltaTime)

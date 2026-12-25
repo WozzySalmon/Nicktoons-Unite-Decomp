@@ -13,10 +13,10 @@ class ASyndicateGruntSchedule : public AEnemySchedule {
 public:
     ASyndicateGruntSchedule();
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
     // The original's slot-17 code also reads a delta time in f1, which the
     // shared declaration does not have; its body is kept under its address.
     void Unk7F0CCB68(TINT a_iUnk, TFLOAT a_fUnk);

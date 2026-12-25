@@ -74,9 +74,9 @@ void AGUIPictureEntry::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_pPicture->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-void AGUIPictureEntry::UpdateEntry(TFLOAT a_fUnk)
+void AGUIPictureEntry::UpdateEntry(TFLOAT a_fDeltaTime)
 {
-    AGUIMenuEntry::UpdateEntry(a_fUnk);
+    AGUIMenuEntry::UpdateEntry(a_fDeltaTime);
 }
 
 TINT AGUIPictureEntry::HasText()

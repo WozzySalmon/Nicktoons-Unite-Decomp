@@ -24,11 +24,11 @@ public:
     virtual ~AProjectileVladFastAttackMissile();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight();
 
-    void SetUp(TINT a_iUnk44, TINT a_iUnk144);
+    void SetUp(TINT a_iOwner, TINT a_iHitSound);
     void UpdateExplosion(TFLOAT a_fDeltaTime);
     void StopEffects();
     void UpdateFlight(TFLOAT a_fDeltaTime);

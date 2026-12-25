@@ -21,10 +21,10 @@ public:
     virtual ~AGorilla();
 
     virtual TFLOAT GetGroundCheckRadius(); // slot 27
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual TINT CanBeControlled(); // slot 111, inline after the static initialiser
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
@@ -32,7 +32,7 @@ public:
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL IsIgnoredByEnemies(); // slot 145, inline after the static initialiser
-    virtual TINT HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk); // slot 150
+    virtual TINT HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iMessage); // slot 150
     // Stripped; only its -1.0f survives in the original's .rodata.
     TFLOAT UnkStripped() TSTRIPPED;
 

@@ -254,18 +254,18 @@ void APopper::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APopper::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk == 3) {
+    if (a_iMessage == 3) {
         if (m_fShotTime >= 0.0f)
             return;
         m_fShotTime = 3.0f;
     }
     if (m_pPopperShield != TNULL && m_pPopperShield->IsUp() != 0) {
-        m_pPopperShield->HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        m_pPopperShield->HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     }
-    AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
 }
 
 void APopper::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
@@ -365,11 +365,11 @@ void APopper::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pE
     }
 }
 
-void APopper::PlayStateAnimation(TINT a_iUnk)
+void APopper::PlayStateAnimation(TINT a_iState)
 {
     // Slot 137: entering a state plays its animation; turning (0x69) picks
     // the left or right turn by the side the motor's goal is on.
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x69: {
         ANTCharEntity *pChar = this;
         if (m_oComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
@@ -433,13 +433,13 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
             m_pAnimatable->PlayAnimation(g_strIdleLp);
         break;
     default:
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
     // The gun animation stops in state 0x68 and runs otherwise.
     if (m_pAnimatable->IsPlayingAnimation(g_strFacing) == 1) {
         AToshiAnimationRef *pNode = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFacing);
-        if (a_iUnk == 0x68) {
+        if (a_iState == 0x68) {
             if (pNode != TNULL)
                 pNode->SetWeight(0.0f);
         } else if (pNode != TNULL) {
@@ -470,12 +470,12 @@ void APopper::OnDeath()
     AEnemy::OnDeath();
 }
 
-void APopper::Reset(TINT a_iUnk)
+void APopper::Reset(TINT a_iOpaque)
 {
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
     APopperSchedule *pSchedule = FindComponent<APopperSchedule>();
     pSchedule->StartSchedule(1);
-    if (a_iUnk != 0) {
+    if (a_iOpaque != 0) {
         m_pPopperShield = new AShieldPopper((ANTWorldEntity *)this);
         m_pPopperShield->Raise();
         return;
@@ -499,11 +499,11 @@ void APopper::PossessedAttack()
     SetState(0x67, -1.0f);
 }
 
-void APopper::PossessedChargeAttack(TINT a_iUnk)
+void APopper::PossessedChargeAttack(TINT a_iPressed)
 {
     // Each branch reads the motor through its own ANTCharEntity pointer, so
     // this + 0x10 is set up before the first motor call in both.
-    if (a_iUnk == 1) {
+    if (a_iPressed == 1) {
         ANTCharEntity *pChar = this;
         pChar->m_oComponents.GetMotor()->SetSteeringEnabled(1);
         SetState(2, -1.0f);
@@ -516,9 +516,9 @@ void APopper::PossessedChargeAttack(TINT a_iUnk)
     SetState(0x68, -1.0f);
 }
 
-void APopper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
+void APopper::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    AEnemy::UpdateVisibility(a_pUnk, a_iCount);
+    AEnemy::UpdateVisibility(a_pPlanes, a_iCount);
     if (m_pPopperShield != TNULL && m_pPopperShield->IsUp() != 0)
         m_pPopperShield->PreRenderUpdate();
 }

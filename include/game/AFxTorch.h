@@ -25,7 +25,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual void PreRenderUpdate(); // slot 22
     virtual TINT IsVisible(); // slot 17
 

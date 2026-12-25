@@ -17,7 +17,7 @@ public:
     // Inline: emitted after the static initialiser.
     TINT GetWeaponType() { return 0xA; }
     void Update(TFLOAT a_fDeltaTime);
-    void SetVisible(TBOOL a_bUnk);
+    void SetVisible(TBOOL a_bVisible);
     virtual void FireFlare(const TVector4 &a_rDirection, const TVector4 *a_pOffset);
 
     TINT m_iCharged;              // 0x10

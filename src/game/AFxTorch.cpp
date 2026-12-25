@@ -123,7 +123,7 @@ void AFxTorch::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void AFxTorch::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AFxTorch::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
 }
 

@@ -20,17 +20,17 @@ public:
     virtual ~APropPickupable(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void PostCreate(); // slot 35
     virtual TBOOL CanInteract(); // slot 48
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
 
-    virtual void SetHeldLook(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
+    virtual void SetHeldLook(TINT a_iHeld); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
     virtual TBOOL CanBeThrown(); // slot 85: returns m_iCanBeThrown ("CanBeThrown")
     virtual TBOOL IsHeld(); // slot 86: APropBomb's slot 49 tests it
     virtual void OnReleased(); // slot 87
-    virtual void CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88
+    virtual void CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iBreakOnThrow, TINT a_iCanBeThrown); // slot 88
     virtual TINT IsThrown(); // slot 89
     virtual TBOOL IsBomb(); // slot 90: APropBomb's override returns 1
     virtual void ResetPickupState(); // slot 91

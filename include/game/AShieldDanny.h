@@ -11,7 +11,7 @@ class AShieldDanny : public AShield {
     TDECLARE_CLASS();
 
 public:
-    AShieldDanny(void *a_pUnk);
+    AShieldDanny(void *a_pOwner);
     ~AShieldDanny(); // slot 1 of the primary vtable
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11

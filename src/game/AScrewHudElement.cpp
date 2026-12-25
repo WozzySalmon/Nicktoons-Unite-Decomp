@@ -117,25 +117,25 @@ void AScrewHudElement::StartFades()
         m_pWire->StartFade();
 }
 
-void AScrewHudElement::SetFadesRunning(TINT a_iUnk)
+void AScrewHudElement::SetFadesRunning(TINT a_iRunning)
 {
     // The elements are TUnk7F20DA24s (slot 14: the alpha animation).
     for (TINT i = 0; i < 6; i++) {
         if (m_apScrews[i] != TNULL)
-            ((AGUIFader *)m_apScrews[i])->SetAlphaAnimation(a_iUnk, 0, 1);
+            ((AGUIFader *)m_apScrews[i])->SetAlphaAnimation(a_iRunning, 0, 1);
     }
     if (m_pWire != TNULL)
-        ((AGUIFader *)m_pWire)->SetAlphaAnimation(a_iUnk, 0, 1);
+        ((AGUIFader *)m_pWire)->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
-void AScrewHudElement::SetTargetAlphas(TFLOAT a_fUnk)
+void AScrewHudElement::SetTargetAlphas(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apScrews[i] != TNULL)
-            m_apScrews[i]->m_fTargetAlpha = a_fUnk;
+            m_apScrews[i]->m_fTargetAlpha = a_fAlpha;
     }
     if (m_pWire != TNULL)
-        m_pWire->m_fTargetAlpha = a_fUnk;
+        m_pWire->m_fTargetAlpha = a_fAlpha;
 }
 
 void AScrewHudElement::SetAlphaSpeeds(TFLOAT a_fUnk)

@@ -18,8 +18,8 @@
 
 TDEFINE_CLASS_NORUNTIME(AShieldVlad, AShield, 0x10000, 1);
 
-AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
-    : AShield(g_strFxVladshield, TString8("fx_vladshieldglow", TNULL), (void *)a_iUnk, a_fUnk)
+AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fLevel)
+    : AShield(g_strFxVladshield, TString8("fx_vladshieldglow", TNULL), (void *)a_iUnk, a_fLevel)
 {
     AShieldGhostEffect *pGhost0 = m_aGhostEffects;
     AShieldGhostEffect *pGhost1 = m_aGhostEffects + 1;
@@ -27,26 +27,26 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     AShieldEffect **pp = m_apEffects;
     AShieldEffect **ppEnd = m_apEffects + 2;
     do {
-        *pp = new AShieldImpactEffect(a_fUnk);
+        *pp = new AShieldImpactEffect(a_fLevel);
         pp++;
     } while ((TINT)pp <= (TINT)ppEnd);
 
     TMatrix44 m;
     m = TMatrix44::IDENTITY;
     pGhost0->SetModel(TString8("fx_vladshieldghost", TNULL));
-    pGhost0->SetUp(m, 0.0f, a_fUnk);
+    pGhost0->SetUp(m, 0.0f, a_fLevel);
 
     m = TMatrix44::IDENTITY;
     m.RotateZ2(g_fPi * 0.33333334f);
     m.RotateX2(2.0f * g_fPi * 0.33333334f);
     pGhost1->SetModel(TString8("fx_vladshieldghost", TNULL));
-    pGhost1->SetUp(m, 0.33333334f, a_fUnk);
+    pGhost1->SetUp(m, 0.33333334f, a_fLevel);
 
     m = TMatrix44::IDENTITY;
     m.RotateZ2(2.0f * g_fPi * 0.33333334f);
     m.RotateX2(g_fPi * -0.66666669f);
     pGhost2->SetModel(TString8("fx_vladshieldghost", TNULL));
-    pGhost2->SetUp(m, 0.66666669f, a_fUnk);
+    pGhost2->SetUp(m, 0.66666669f, a_fLevel);
     m_iHumCue = 0x43;
 }
 
@@ -80,15 +80,15 @@ void AShieldVlad::Lower()
     }
 }
 
-void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldVlad::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (m_iShieldUp != 0 && !HasEffectFor(a_pUnk)) {
+    if (m_iShieldUp != 0 && !HasEffectFor(a_pSender)) {
         AShieldEffect *pEffect = FindFreeEffect();
         if (pEffect != TNULL) {
             TVector4 v = m_vTranslation;
             v.y += m_fSize * APropShieldGenerator::ms_fShieldHeight;
-            pEffect->m_iHitSound = ((TUINT32)(a_iUnk - 0x1D) <= 2) ? 0xAB : 0x44;
-            pEffect->Start(v, a_pOut, a_pUnk);
+            pEffect->m_iHitSound = ((TUINT32)(a_iMessage - 0x1D) <= 2) ? 0xAB : 0x44;
+            pEffect->Start(v, a_pPosition, a_pSender);
         }
     }
 }

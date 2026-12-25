@@ -24,7 +24,7 @@ AAlarmLight::~AAlarmLight()
 {
 }
 
-void AAlarmLight::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AAlarmLight::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     if (m_iPulsing == 0) {
         m_iPulsing = 1;

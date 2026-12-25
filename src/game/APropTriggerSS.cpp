@@ -19,13 +19,13 @@ void APropTriggerSS::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_iEndLevel, "EndLevel");
 }
 
-void APropTriggerSS::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerSS::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (AcceptsObject(a_rObject))
         StartSequence();
 }
 
-void APropTriggerSS::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTriggerSS::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     StartSequence();
 }

@@ -336,30 +336,30 @@ TFLOAT APlankton::GetMinionTime() const
     return ABossData::ms_pSingleton->m_pTuning->m_fPlanktonMinionTime;
 }
 
-void APlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APlankton::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (IsKnockedDown()) {
-        AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         PlayLoopingAnimation(s_strPlanktonStunnedFlinch.m_oString);
     }
 }
 
 // In state 0x77 a bomb that touches the boss sticks to it.
-void APlankton::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APlankton::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (GetState() == 0x77 && a_rObject.IsA(&APropBomb::ms_oClass)) {
         m_pStuckBomb = static_cast<APropBomb *>(&a_rObject);
         m_pStuckBomb->SetPosition(m_vTranslation);
         m_pStuckBomb->m_iFuseKind = 1;
-        KnockBack(a_rObject, a_pUnk);
+        KnockBack(a_rObject, a_pPosition);
         m_iBombStuck = 1;
     }
 }
 
 // Plays the animation for a new state.
-void APlankton::PlayStateAnimation(TINT a_iUnk)
+void APlankton::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 0x14:
     case 0x16:
         break;
@@ -407,7 +407,7 @@ void APlankton::PlayStateAnimation(TINT a_iUnk)
         PlayLoopingAnimation(s_strPlanktonFlee.m_oString);
         break;
     default:
-        AEnemy::PlayStateAnimation(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
@@ -597,9 +597,9 @@ TINT APlankton::HasArrived()
     return TVector4::DistanceSq(m_vTranslation, m_vDestination) <= 0.25f;
 }
 
-void APlankton::Reset(TINT a_iUnk)
+void APlankton::Reset(TINT a_iOpaque)
 {
-    AEnemyBoss::Reset(a_iUnk);
+    AEnemyBoss::Reset(a_iOpaque);
     FindComponent<APlanktonSchedule>()->StartSchedule(0x8D);
 }
 

@@ -12,7 +12,7 @@ class AShieldJimmy : public AShield {
     TDECLARE_CLASS();
 
 public:
-    AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk);
+    AShieldJimmy(void *a_pOwner, TFLOAT a_fSize);
     virtual ~AShieldJimmy(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11

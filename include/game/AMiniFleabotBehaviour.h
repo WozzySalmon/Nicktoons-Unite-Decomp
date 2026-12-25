@@ -17,7 +17,7 @@ public:
     AMiniFleabotBehaviour();
     virtual ~AMiniFleabotBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT GetSightRange(); // slot 29
     // The original's AEnemyBehaviour::SetSelectedEnemy stores its second argument at 0xC4, so

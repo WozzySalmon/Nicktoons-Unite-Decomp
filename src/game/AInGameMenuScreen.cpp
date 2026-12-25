@@ -215,12 +215,12 @@ void AInGameMenuScreen::OnInputEvent(const TInputInterface::InputEvent *a_pEvent
 {
 }
 
-TBOOL AInGameMenuScreen::OnDeviceRemoved(void *a_pUnk)
+TBOOL AInGameMenuScreen::OnDeviceRemoved(void *a_pDevice)
 {
     return TFALSE;
 }
 
-TBOOL AInGameMenuScreen::OnDeviceInserted(void *a_pUnk)
+TBOOL AInGameMenuScreen::OnDeviceInserted(void *a_pInputEvent)
 {
     return TFALSE;
 }

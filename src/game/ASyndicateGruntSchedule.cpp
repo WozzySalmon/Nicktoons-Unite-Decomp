@@ -67,10 +67,10 @@ void ASyndicateGruntSchedule::InitialiseClass()
 
 void ASyndicateGruntSchedule::DeinitialiseClass() {}
 
-TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
+TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x38:
         if (!IsEnemyInMeleeRange()) {
             TVector4 oPoint;
@@ -93,25 +93,25 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x3B:
     case 0x3C:
-        m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
+        m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
         return TTRUE;
     default:
-        return AEnemySchedule::StartTask(a_iUnk);
+        return AEnemySchedule::StartTask(a_iTask);
     }
     return TFALSE;
 }
 
-void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ASyndicateGruntSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x38:
     case 0x3A:
-        OnTaskFinished(a_iUnk, TFALSE);
+        OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0x9:
     case 0x3C:
         if (IsTaskTimeUp())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         else
             ((AEnemyBehaviour *)m_pBehaviour)->FaceSelectedEnemy(0);
         break;
@@ -123,7 +123,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
     case 0x39:
         if (IsTaskTimeUp())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         // Fall through: both tasks hand the delta time to the base class.
     case 0x37:
         AAISchedule::UpdateMoveTask(a_fDeltaTime);
@@ -139,16 +139,16 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     default:
-        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iTask, a_fDeltaTime);
         break;
     }
 }
 
-void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iUnk)
+void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iTask)
 {
-    if (a_iUnk == 0x38)
+    if (a_iTask == 0x38)
         ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
-    AEnemySchedule::OnTaskFailed(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
 TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
@@ -202,14 +202,14 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
     }
 }
 
-void *ASyndicateGruntSchedule::GetScheduleData(TINT a_iUnk)
+void *ASyndicateGruntSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oSyndicateGruntSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oSyndicateGruntSchedules.m_iFirstId + 6);
+    if (a_iSchedule >= g_oSyndicateGruntSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oSyndicateGruntSchedules.m_iFirstId + 6);
     if (bInRange)
-        return g_oSyndicateGruntSchedules.Get(a_iUnk);
-    return AEnemySchedule::GetScheduleData(a_iUnk);
+        return g_oSyndicateGruntSchedules.Get(a_iSchedule);
+    return AEnemySchedule::GetScheduleData(a_iSchedule);
 }
 
 TFLOAT ASyndicateGruntSchedule::StrippedNegOne() { return -1.0f; }

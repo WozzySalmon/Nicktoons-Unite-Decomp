@@ -16,7 +16,7 @@ public:
     TSTRIPPED static const TCHAR *UnkStripped1();
 
     virtual ~ACalamitousShieldEffect(); // slot 0
-    virtual void Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2); // slot 1
+    virtual void Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pAttacker); // slot 1
     virtual void Update(TFLOAT a_fDeltaTime); // slot 3
 };
 

@@ -187,12 +187,12 @@ public:
 // sound manager) and fades it in over m_fDuration.
 class AMusicStreamCommand : public AMusicCommand {
 public:
-    AMusicStreamCommand(AMusicManager *a_pManager, TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
+    AMusicStreamCommand(AMusicManager *a_pManager, TINT a_iTrack, TINT a_iArg3, TINT a_iArg2, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
-        m_iArg3 = a_iUnk10;
-        m_iArg2 = a_iUnk1C;
+        m_iArg3 = a_iArg3;
+        m_iArg2 = a_iArg2;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
     }
@@ -325,11 +325,11 @@ void AMusicManager::DeleteCommands()
     m_pCommand = TNULL;
 }
 
-void AMusicManager::Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AMusicManager::Play(TINT a_iTrack, TFLOAT a_fUnk1, TFLOAT a_fMaxGap)
 {
-    m_fMaxGap = a_fUnk2;
-    m_iTrack = a_iUnk;
-    QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iUnk, a_fUnk1));
+    m_fMaxGap = a_fMaxGap;
+    m_iTrack = a_iTrack;
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iTrack, a_fUnk1));
 }
 
 void AMusicManager::UnkStripped0(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
@@ -409,10 +409,10 @@ void AMusicManager::SetPaused(TINT a_iPause)
     }
 }
 
-void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
+void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_ia_i1, TINT a_ia_i2)
 {
     m_iTrack = a_iTrack;
-    m_iVoice = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_iUnk1, a_iUnk2);
+    m_iVoice = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_ia_i1, a_ia_i2);
     if (m_iVoice != -1)
         m_iState = 1;
     else

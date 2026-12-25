@@ -120,7 +120,7 @@ void AParticleEffectTrigger::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void AParticleEffectTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AParticleEffectTrigger::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
     TBOOL bStartOn = m_bStartOn ^ 1;
 

@@ -148,9 +148,9 @@ void APropGoddard::SetGoddardState(TINT a_iState)
     m_iState188 = a_iState;
 }
 
-void APropGoddard::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropGoddard::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
-    if (a_iUnk == 0x72 && m_iState188 == 2)
+    if (a_iMessage == 0x72 && m_iState188 == 2)
         SetGoddardState(3);
 }
 

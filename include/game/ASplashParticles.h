@@ -33,14 +33,14 @@ public:
     virtual TBOOL IsType(const TString8 &a_rName);        // slot 15
     virtual AParticleSystemBase *Create();                       // slot 16
     virtual TINT GetType();                               // slot 17
-    virtual void SetUnk98(TFLOAT a_fUnk);                 // slot 20
+    virtual void SetUnk98(TFLOAT a_fGravityScale);                 // slot 20
     virtual void SetColourStart(const TVector4 &a_rColour); // slot 21
     virtual void SetColourEnd(const TVector4 &a_rColour); // slot 22
     virtual void SetFlag8(TBOOL a_bSet);                  // slot 23
     virtual void SetFlag(TUINT16 a_usFlag, TBOOL a_bSet); // slot 24
     virtual void SetFlag10(TBOOL a_bSet);                 // slot 25
     virtual void SetFlag20(TBOOL a_bSet);                 // slot 26
-    virtual void SetUnkC0(TFLOAT a_fUnk);                 // slot 27
+    virtual void SetUnkC0(TFLOAT a_fDuration);                 // slot 27
 
     void Spawn(TUINT a_uiFrom, TUINT a_uiTo);
     // Inline in ASplashParticlesInline.h; TSTRIPPED: the original has no copy.

@@ -15,7 +15,7 @@ public:
     virtual ~AAlarmLight();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     TINT m_iPulsing;        // 0xD0: the pulse is active
     TFLOAT m_fOverlay;      // 0xD4: the current overlay value

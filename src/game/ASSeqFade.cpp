@@ -49,19 +49,19 @@ void ASSeqFade::Reset(TBOOL a_bOpaque)
     SetOverlayAlpha(m_fAlpha);
 }
 
-void ASSeqFade::FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk)
+void ASSeqFade::FadeIn(TFLOAT a_fDuration, TFLOAT a_fAmount)
 {
     if (m_bFadingIn == 0 || m_fTime >= m_fDuration) {
         m_bFadingIn = 1;
         m_fTime = 0.0f;
         m_fDuration = a_fDuration;
-        m_fAmount = a_fUnk;
+        m_fAmount = a_fAmount;
         m_fStartAlpha = m_fAlpha;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
 
-void ASSeqFade::FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk)
+void ASSeqFade::FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fAmount)
 {
     if (m_bFadingIn != 0 || m_fTime >= m_fDuration) {
         if (a_bReset) {
@@ -73,7 +73,7 @@ void ASSeqFade::FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk)
                 m_fDuration = a_fDuration;
         }
         m_bFadingIn = 0;
-        m_fAmount = a_fUnk;
+        m_fAmount = a_fAmount;
         m_fStartAlpha = m_fAlpha;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }

@@ -277,12 +277,12 @@ void ANTEntityManager::LinkTargets()
     }
 }
 
-void ANTEntityManager::UpdateVisibility(void *a_pUnk, TINT a_iUnk)
+void ANTEntityManager::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++)
-        it->UpdateVisibility(a_pUnk, a_iUnk);
+        it->UpdateVisibility(a_pPlanes, a_iCount);
 }
 
 ANTWorldEntity *ANTEntityManager::FindById(TINT a_iId)
@@ -360,12 +360,12 @@ void ANTEntityManager::Unk7F081A60(TMatrix44 &a_rMatrix) {}
 TFLOAT ANTEntityManager::UnkStripped04() { return 6.0f; }
 TFLOAT ANTEntityManager::UnkStripped05() { return 6.0f; }
 
-void ANTEntityManager::SetPickupsFrozen(TINT a_iUnk)
+void ANTEntityManager::SetPickupsFrozen(TINT a_iFrozen)
 {
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
         if (it->GetClass()->IsA(&APickup2::ms_oClass) && it->TestEntityBits(4))
-            ((APickup2 *)(ANTWorldEntity *)it)->SetPickupFrozen(a_iUnk);
+            ((APickup2 *)(ANTWorldEntity *)it)->SetPickupFrozen(a_iFrozen);
     }
 }

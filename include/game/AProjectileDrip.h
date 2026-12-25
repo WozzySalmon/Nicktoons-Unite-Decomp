@@ -17,7 +17,7 @@ public:
     virtual ~AProjectileDrip();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
@@ -28,7 +28,7 @@ public:
 
     // ADripEmitter passes 0, the particle, its gravity, friction and type
     // (the type is evaluated first, so it is the last argument).
-    void SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+    void SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pParticle, TFLOAT a_fGravity, TFLOAT a_fDrag, TINT a_iSplashType);
 
     ACollisionObject *m_pIgnoredObject;        // 0x40
     AParticle *m_pParticle;   // 0x44

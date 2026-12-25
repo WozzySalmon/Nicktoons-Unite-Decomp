@@ -416,12 +416,12 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     ((AWorldShaderHAL *)pUnk)->ApplyLight();
 }
 
-TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pUnk)
+TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pMeshData)
 {
     m_bNoCulling = 0;
     Validate();
-    m_pMeshData = a_pUnk;
-    DCFlushRange(a_pUnk->m_pCacheStart, a_pUnk->m_uiCacheSize);
+    m_pMeshData = a_pMeshData;
+    DCFlushRange(a_pMeshData->m_pCacheStart, a_pMeshData->m_uiCacheSize);
     m_State |= State_Created;
     return TTRUE;
 }

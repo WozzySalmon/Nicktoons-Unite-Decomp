@@ -14,9 +14,9 @@
 #include "game/AGUISystem.h"
 #include "toshi/T2Locale.h"
 
-AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iUnk84)
+AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iDefaultEntry)
     : m_iAnswer(2), m_pMenu(TNULL), m_pElement(TNULL), m_iStyle(3), m_iNumAnswers(a_iNumAnswers),
-      m_pAnswer(a_pAnswer), m_iText(a_iText), m_iDefaultEntry(a_iUnk84)
+      m_pAnswer(a_pAnswer), m_iText(a_iText), m_iDefaultEntry(a_iDefaultEntry)
 {
     AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));

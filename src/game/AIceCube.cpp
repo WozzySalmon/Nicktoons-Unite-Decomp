@@ -271,20 +271,20 @@ void AIceCube::Explode()
     Reset();
 }
 
-void AIceCube::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AIceCube::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
-    ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+    ANTWorldEntity::OnTouched(a_rObject, a_pPosition, a_pNormal, a_pGroup);
 }
 
-void AIceCube::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AIceCube::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     TBOOL bActive = m_iPhase != -1;
     if (bActive) {
-        if (a_iUnk == 0x11) {
+        if (a_iMessage == 0x11) {
             Shatter();
             return;
         }
-        if (IsPlayerAttack(a_iUnk) || IsPropAttack(a_iUnk))
+        if (IsPlayerAttack(a_iMessage) || IsPropAttack(a_iMessage))
             Explode();
     }
 }

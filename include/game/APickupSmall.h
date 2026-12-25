@@ -14,7 +14,7 @@ class APickupSmall : public APickupSphere {
 public:
     TDECLARE_CLASS();
 
-    APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 &a_rName2,
+    APickupSmall(TINT a_iMessage, const TString8 &a_rName, const TString8 &a_rName2,
                  const TString8 &a_rName3, const TVector4 &a_rVector,
                  TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
     virtual ~APickupSmall() {}

@@ -22,12 +22,12 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void SetMatrix(const TMatrix44 &a_rcTransform);
     virtual void SetPosition(const TVector4 &a_rcPosition);
-    virtual void SetVisible(TINT a_iUnk);
+    virtual void SetVisible(TINT a_iVisible);
     virtual void ProcessParams(AEntityParams *a_pProperties);
 
     void Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour, const TCHAR *a_szCreator,
-                     const TVector4 &a_rUnk2, const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,
-                     TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
+                     const TVector4 &a_rUnk2, const TCHAR *a_szWaterProp, TINT a_iLevel, TINT a_iInfinite,
+                     TFLOAT a_fa_f1, TFLOAT a_fa_f2, TFLOAT a_fa_f3);
 
     APropWater *m_pWater;           // 0x110: the water prop this crater belongs to
     TFLOAT m_fWaterOffset;                // 0x114: the WaterOffset property

@@ -13,12 +13,12 @@ class AShieldVlad : public AShield {
     TDECLARE_CLASS();
 
 public:
-    AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk);
+    AShieldVlad(TINT a_iUnk, TFLOAT a_fLevel);
     virtual ~AShieldVlad(); // slot 1: AShieldVlad::~AShieldVlad (renamed _._11AShieldVlad)
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcVec); // slot 14
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void Raise(); // slot 81
     virtual void Lower(); // slot 82
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83

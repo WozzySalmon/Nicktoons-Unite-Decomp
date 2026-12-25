@@ -170,16 +170,16 @@ void AJellyFish::CheckContact()
         rEntity.HandleMessage(static_cast<TObject *>(this), 0x41, &m_vTranslation);
 }
 
-void AJellyFish::SetStage(TINT a_iUnk)
+void AJellyFish::SetStage(TINT a_iFishState)
 {
-    m_iFishState = a_iUnk;
-    if (a_iUnk == 2) {
+    m_iFishState = a_iFishState;
+    if (a_iFishState == 2) {
         m_pTramp->SetMatrix(GetTransform());
         m_pTramp->SetPosition(m_vTranslation);
     }
 }
 
-void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     const TClass *pCharClass = &ANTCharEntity::ms_oClass;
     if (a_rObject.GetClass()->IsA(pCharClass) == 0)
@@ -199,10 +199,10 @@ void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
         break;
     }
     case 2:
-        if (s_strAJellyFishMat.m_oString.GetPtr() != ((TPString8 *)a_pUnk3)->GetPtr())
+        if (s_strAJellyFishMat.m_oString.GetPtr() != (a_pGroup)->GetPtr())
             break;
         m_pTramp->SetPosition(m_vTranslation);
-        m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        m_pTramp->OnTouched(a_rObject, a_pPosition, a_pNormal, a_pGroup);
         if (m_pTramp->m_iBouncing == 1) {
             m_pTramp->m_iBouncing = iState;
 
@@ -225,20 +225,20 @@ void AJellyFish::OnSteppedOn(ANTWorldEntity *a_pEntity)
     a_pEntity->HandleMessage(static_cast<TObject *>(this), 0x41, &m_vTranslation);
 }
 
-void AJellyFish::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AJellyFish::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (GetState() == 0x83)
         return;
-    m_oComponents.m_pBehaviour->HandleMessage((TObject *)a_pUnk, a_iUnk, *a_pOut);
+    m_oComponents.m_pBehaviour->HandleMessage((TObject *)a_pSender, a_iMessage, *a_pPosition);
 }
 
-void AJellyFish::SetState(TINT a_iUnk1, TFLOAT a_fUnk)
+void AJellyFish::SetState(TINT a_iState, TFLOAT a_fUnk)
 {
-    if (a_iUnk1 == GetState())
+    if (a_iState == GetState())
         return;
 
-    ANTWorldEntity::SetState(a_iUnk1, a_fUnk);
-    PlayStateAnimation(a_iUnk1);
+    ANTWorldEntity::SetState(a_iState, a_fUnk);
+    PlayStateAnimation(a_iState);
 }
 
 void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
@@ -265,9 +265,9 @@ void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVect
     m_oComponents.m_pMotor->SetFacing(vDir);
 }
 
-void AJellyFish::PlayStateAnimation(TINT a_iUnk)
+void AJellyFish::PlayStateAnimation(TINT a_iState)
 {
-    switch (a_iUnk) {
+    switch (a_iState) {
     case 2:
         switch (m_iFishState) {
         case 2: PlayLoopingAnimation(s_strAJellyFishStunnedLp.m_oString); break;
@@ -351,10 +351,10 @@ void AJellyFish::EndMove(TINT a_iUnk)
     SetState(2, -1.0f);
 }
 
-void AJellyFish::SetLure(ADoodleLure *a_pUnk)
+void AJellyFish::SetLure(ADoodleLure *a_pLure)
 {
     if (m_pDoodleLure == TNULL) {
-        m_pDoodleLure = a_pUnk;
+        m_pDoodleLure = a_pLure;
         m_iUnk1F0 = 0;
 
         ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
@@ -362,14 +362,14 @@ void AJellyFish::SetLure(ADoodleLure *a_pUnk)
         return;
     }
 
-    TVector4 vNew = a_pUnk->GetDoodlePosition();
+    TVector4 vNew = a_pLure->GetDoodlePosition();
     TFLOAT fNew = TVector4::DistanceSq(vNew, m_vTranslation);
     TVector4 vOld = m_pDoodleLure->GetDoodlePosition();
     TFLOAT fOld = TVector4::DistanceSq(vOld, m_vTranslation);
     if (fNew >= fOld)
         return;
 
-    m_pDoodleLure = a_pUnk;
+    m_pDoodleLure = a_pLure;
     m_iUnk1F0 = 0;
 
     ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();

@@ -130,14 +130,14 @@ void AGoddardISD::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-void AGoddardISD::Reset(TINT a_iUnk)
+void AGoddardISD::Reset(TINT a_iOpaque)
 {
-    if (a_iUnk)
+    if (a_iOpaque)
         SetImmuneShield(1);
     else
         SetHoverSound(0);
     m_oLaser.Stop();
-    AEnemy::Reset(a_iUnk);
+    AEnemy::Reset(a_iOpaque);
 }
 
 void AGoddardISD::OnDeath()
@@ -320,15 +320,15 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
         pShot->m_pShooter = this;
 }
 
-void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AGoddardISD::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     if (m_oEnemyFlags2.IsSet(3)) {
-        if (TakesDamageFrom(a_iState) != 0) {
+        if (TakesDamageFrom(a_iMessage) != 0) {
             Die();
             return;
         }
     }
-    switch (a_iState) {
+    switch (a_iMessage) {
     case 4:
     case 5:
     case 6:
@@ -340,7 +340,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 0x8B:
     case 0x8C:
         StopBeam();
-        AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+        AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     case 0x1A:
     case 0x1B:
@@ -353,29 +353,29 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         break;
     }
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_iPossessed != 0 && IsPickupMessage(a_iState) != 0) {
-        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor)->HandleMessage(a_pUnk, a_iState, a_pOut);
+    if (pEntity->m_iPossessed != 0 && IsPickupMessage(a_iMessage) != 0) {
+        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor)->HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     }
-    if (TakesDamageFrom(a_iState) == 0) {
-        ANTCharEntity::HandleMessage(a_pUnk, a_iState, a_pOut);
+    if (TakesDamageFrom(a_iMessage) == 0) {
+        ANTCharEntity::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     }
     TVector4 vDirection;
     TVector4 vFacing;
     if (m_iImmune == 0) {
-        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->FindPlayerEntity(a_iState);
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->FindPlayerEntity(a_iMessage);
         if (pTarget != TNULL)
             vDirection = pTarget->m_vTranslation - GetTranslation();
         else
-            vDirection = *a_pOut;
+            vDirection = *a_pPosition;
         vFacing = GetFacing();
         vFacing.NormaliseXZ();
         vDirection.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if ((fAngle >= -g_fHalfPi && fAngle <= g_fHalfPi) || IsResized() != 0) {
             StopBeam();
-            AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
+            AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
             AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
         }
     } else {
@@ -383,12 +383,12 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
 }
 
-void AGoddardISD::SetImmuneShield(TINT a_iUnk)
+void AGoddardISD::SetImmuneShield(TINT a_iImmune)
 {
-    m_iImmune = a_iUnk;
+    m_iImmune = a_iImmune;
     if (m_pModel4F0 != TNULL) {
-        m_pModel4F0->SetVisible(a_iUnk);
-        m_pModel4F0->SetInHash(a_iUnk);
+        m_pModel4F0->SetVisible(a_iImmune);
+        m_pModel4F0->SetInHash(a_iImmune);
     }
 }
 
@@ -398,9 +398,9 @@ void AGoddardISD::PossessedAttack()
     SetState(0x4B, -1.0f);
 }
 
-void AGoddardISD::PossessedChargeAttack(TINT a_iUnk)
+void AGoddardISD::PossessedChargeAttack(TINT a_iPressed)
 {
-    if (a_iUnk == 1) {
+    if (a_iPressed == 1) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_pAnimatable->m_oAnimations.FindRef(pEntity->m_pAnimatable->m_oAnimations.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
             pEntity->m_pAnimatable->KillAllAnimations();

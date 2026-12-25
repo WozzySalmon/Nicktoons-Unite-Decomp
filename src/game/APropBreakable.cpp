@@ -77,7 +77,7 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_bPickupable, "Pickupable");
 }
 
-void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk)
+void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iHitPoints)
 {
     TMatrix44 oMatrix = a_rcMatrix;
     TVector4 oVec = a_rcVec;
@@ -86,8 +86,8 @@ void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector
     PickRandomPickup(GetPickupKind("empty"));
     m_iPickup = 2;
     m_iBreakSound = 0x11C;
-    m_iHitPoints = a_iUnk;
-    m_iHitPointsLeft = a_iUnk;
+    m_iHitPoints = a_iHitPoints;
+    m_iHitPointsLeft = a_iHitPoints;
     m_str258 = g_strExplosionBarrel;
     m_bPickupable = TTRUE;
 }
@@ -100,28 +100,28 @@ TBOOL APropBreakable::CanBePickedUpBy(ANTWorldEntity *)
     return bResult;
 }
 
-void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropBreakable::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     // The shared slot's first argument is a void * to a TObject; the
     // entity's TObject base sits at 0x18.
-    if (IsHeld() && a_iUnk != 0x89 && a_iUnk != 0x8A)
+    if (IsHeld() && a_iMessage != 0x89 && a_iMessage != 0x8A)
         return;
 
     // Each kind of hit counts once while its timer runs.
     ADamageTimer oEntry;
-    oEntry.m_iAttacker = a_iUnk;
+    oEntry.m_iAttacker = a_iMessage;
     oEntry.m_fTime = 0.75f;
     T2DynamicVector<ADamageTimer>::Iterator itFound = m_oVec270.Find(oEntry);
     if (m_oVec270.End() == itFound) {
         m_oVec270.PushBack(oEntry);
-        m_iHitPointsLeft -= GetAttackDamage(a_iUnk);
+        m_iHitPointsLeft -= GetAttackDamage(a_iMessage);
     }
 
-    switch (a_iUnk) {
+    switch (a_iMessage) {
     case 0x88:
     case 0x89:
     case 0x8A:
-        APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
+        APropPickupable::HandleMessage(a_pSender, a_iMessage, a_pPosition);
         return;
     case 0x1A:
     case 0x1B:
@@ -134,7 +134,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x6A:
     case 0x6B:
     case 0x6C: {
-        TObject &rObject = *static_cast<TObject *>(a_pUnk);
+        TObject &rObject = *static_cast<TObject *>(a_pSender);
         ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rObject);
         m_iHitPointsLeft -= rChar.IsShielding();
         break;
@@ -142,7 +142,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     if (m_iHitPointsLeft <= 0 && m_iHitPoints > 0 && Unk7F0846C4() == 0) {
         m_iBreakRequested = 1;
-        HitOwner((ANTWorldEntity *)a_pUnk, a_iUnk);
+        HitOwner((ANTWorldEntity *)a_pSender, a_iMessage);
     }
 }
 
@@ -179,10 +179,10 @@ void APropBreakable::Break()
     ANTEntityManager::ms_pSingleton->HideEntity(this);
 }
 
-void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
     if (m_pGhost) {
-        m_pGhost->OnPossessedHit(a_pEntity, a_iUnk, 0);
+        m_pGhost->OnPossessedHit(a_pEntity, a_iAttack, 0);
         SetGhost(0);
     }
 }

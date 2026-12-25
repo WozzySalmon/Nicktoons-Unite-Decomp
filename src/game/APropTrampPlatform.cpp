@@ -49,11 +49,11 @@ void APropTrampPlatform::Tick(TFLOAT a_fDeltaTime)
     APropPlatform::Tick(a_fDeltaTime);
 }
 
-void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
-    TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
+    TPString8 *pName = a_pGroup;
     if (g_strMat == *pName) {
-        m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        m_pTramp->OnTouched(a_rObject, a_pPosition, a_pNormal, a_pGroup);
         Bounce();
     }
 }
@@ -79,13 +79,13 @@ void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(m_strStopper, "Stopper");
 }
 
-void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
-    if (a_pUnk != TNULL) {
+    if (a_pActivator != TNULL) {
         TINT iCompare;
         {
             const TString8 *pOur = &m_strStopper.GetString8();
-            TPString8 oOther(a_pUnk->m_strEntityName);
+            TPString8 oOther(a_pActivator->m_strEntityName);
             iCompare = pOur->CompareNoCase(oOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {
@@ -94,7 +94,7 @@ void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             return;
         }
     }
-    APropLift::OnTriggered(a_pUnk, a_pUnk2);
+    APropLift::OnTriggered(a_pActivator, a_pData);
 }
 
 void APropTrampPlatform::SetMatrix(const TMatrix44 &a_rcTransform)

@@ -229,10 +229,10 @@ void AGUIFramedText::SetEntryWidth(TFLOAT a_fWidth)
     SetDimensions(a_fWidth, fHeight);
 }
 
-void AGUIFramedText::UpdateEntry(TFLOAT a_fUnk)
+void AGUIFramedText::UpdateEntry(TFLOAT a_fDeltaTime)
 {
-    AGUIMenuEntry::UpdateEntry(a_fUnk);
-    m_pFrame->UpdateEntry(a_fUnk);
+    AGUIMenuEntry::UpdateEntry(a_fDeltaTime);
+    m_pFrame->UpdateEntry(a_fDeltaTime);
 }
 
 TINT AGUIFramedText::HasText()

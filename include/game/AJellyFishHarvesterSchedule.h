@@ -13,11 +13,11 @@ class AJellyFishHarvesterSchedule : public AEnemySchedule {
 public:
     AJellyFishHarvesterSchedule();
 
-    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
-    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
-    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual void FinishTask(TINT a_iUnk); // slot 27 (new)
+    virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
+    virtual void OnTaskFailed(TINT a_iTask); // slot 14
+    virtual TBOOL StartTask(TINT a_iTask); // slot 16
+    virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
+    virtual void FinishTask(TINT a_iTask); // slot 27 (new)
 
     // Stand-in for an inline member removed by the linker.
     static TSTRIPPED TFLOAT StrippedConstant();

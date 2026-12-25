@@ -845,9 +845,9 @@ void AGndMotorComponent::ResetComponent()
     CheckGround();
 }
 
-void AGndMotorComponent::Jump(TINT a_iUnk)
+void AGndMotorComponent::Jump(TINT a_iForce)
 {
-    if (!a_iUnk && !CanJump())
+    if (!a_iForce && !CanJump())
         return;
     if (m_iJumpDisabled != 0 || IsMovementLocked())
         return;
@@ -901,24 +901,24 @@ TINT AGndMotorComponent::CanJump()
     return 0;
 }
 
-void AGndMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AGndMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fLift)
 {
-    if (a_fUnk1 > 0.0f) {
+    if (a_fTime > 0.0f) {
         m_vPush = a_rVec;
-        if (m_vVelocity.y + m_vPush.y < a_fUnk2)
-            m_vPush.y = a_fUnk2 - m_vVelocity.y;
-        m_fPushTime = a_fUnk1;
+        if (m_vVelocity.y + m_vPush.y < a_fLift)
+            m_vPush.y = a_fLift - m_vVelocity.y;
+        m_fPushTime = a_fTime;
     } else {
         m_vVelocity.Add(a_rVec);
-        if (m_vVelocity.y < a_fUnk2)
-            m_vVelocity.y = a_fUnk2;
+        if (m_vVelocity.y < a_fLift)
+            m_vVelocity.y = a_fLift;
     }
 }
 
-void AGndMotorComponent::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk)
+void AGndMotorComponent::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fTime)
 {
     m_vJumpOverride = a_rVec;
-    m_fJumpOverrideTime = a_fUnk;
+    m_fJumpOverrideTime = a_fTime;
 }
 
 TINT AGndMotorComponent::FindGroundContact(TFLOAT a_fDistance, void *a_pResult)

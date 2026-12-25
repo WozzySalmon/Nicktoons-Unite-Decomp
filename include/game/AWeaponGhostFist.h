@@ -35,7 +35,7 @@ public:
     void MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1);
     void MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2);
     void SetCollisionMask(TINT a_iUnk);
-    void SetStrike(TINT a_iUnk);
+    void SetStrike(TINT a_iStrikeKind);
 
     ATwinParticleEffect m_oLeftFistEffect;
     ATwinParticleEffect m_oRightFistEffect;

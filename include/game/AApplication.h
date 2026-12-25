@@ -208,7 +208,7 @@ public:
                      TVector3 *a_pOrigin, TVector3 *a_pDir);
     void Unk7F056808(TFLOAT a_fDeltaTime);
     void GetScreenSize(TFLOAT *a_pOut);
-    TBOOL IsOnScreen(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
+    TBOOL IsOnScreen(TVector4 *a_pPoint, TVector4 *a_pScreen);
     // Where a world point is on the screen (0 on it, 1-8 the side it is
     // off, 9 at the camera); a_pScreen gets the position, kept inside the
     // margins when it is off screen.
@@ -270,9 +270,9 @@ public:
     TBOOL CreateUnk5A60();
 
     void Shutdown(TBOOL a_bUnk);
-    void SetUnk74(TINT a_iUnk);
-    void SetUnk78(TINT a_iUnk);
-    void SetUnk7C(TINT a_iUnk);
+    void SetUnk74(TINT a_iInGame);
+    void SetUnk78(TINT a_iPaused);
+    void SetUnk7C(TINT a_iInitialised);
     TBOOL IsUnkReady();
     void SetUnkD0Flag(TINT a_iEnable);
     TBOOL GetUnkD0Flag();

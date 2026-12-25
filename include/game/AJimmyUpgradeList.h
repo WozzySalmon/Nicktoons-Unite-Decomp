@@ -14,7 +14,7 @@
 
 class AJimmyUpgradeList : public AWeaponUpgradeList {
 public:
-    AJimmyUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+    AJimmyUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                  TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
@@ -24,7 +24,7 @@ public:
 
 class ADannyUpgradeList : public AWeaponUpgradeList {
 public:
-    ADannyUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+    ADannyUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                  TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
@@ -34,7 +34,7 @@ public:
 
 class ATimmyUpgradeList : public AWeaponUpgradeList {
 public:
-    ATimmyUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+    ATimmyUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                  TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
@@ -44,7 +44,7 @@ public:
 
 class ABobUpgradeList : public AWeaponUpgradeList {
 public:
-    ABobUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
+    ABobUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA, TINT a_iColourB, TFLOAT a_fWidth,
                  TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();

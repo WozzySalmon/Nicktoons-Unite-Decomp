@@ -38,9 +38,9 @@ void ACrystalCentre::LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fT
     m_fScaleFactor = a_fTime;
 }
 
-void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
+void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rDirection)
 {
-    ACrystalIce::Spawn(a_rUnk1, a_rUnk2);
+    ACrystalIce::Spawn(a_rUnk1, a_rDirection);
 
     AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFreezeDecalCentre, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
@@ -52,7 +52,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
             v.y += -0.02f;
             pObj->m_vPosition = v;
 
-            m_mtx1A0.LookAtDirection(a_rUnk2, TVector4::VEC_POSX);
+            m_mtx1A0.LookAtDirection(a_rDirection, TVector4::VEC_POSX);
             TFLOAT fScale = g_fTwoPi;
             m_mtx1A0.RotateZ2(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
             m_mtx1A0.SetTranslation(v);

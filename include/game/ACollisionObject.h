@@ -20,7 +20,7 @@ struct ACollisionHitList;
 class ACollisionObject {
 public:
     static void *operator new(unsigned int) TSTRIPPED;
-    ACollisionObject(TObject *a_pOwner, TINT a_iUnk);
+    ACollisionObject(TObject *a_pOwner, TINT a_iFlags);
     virtual ~ACollisionObject();
 
     T2DList<ACollisionObject>::Node m_oNode; // 0x0

@@ -255,9 +255,9 @@ void AHudCharacterIcon::SetCountTargetAlpha(TFLOAT a_fUnk)
     m_pArrowBar->m_fTargetAlpha = a_fUnk;
 }
 
-void AHudCharacterIcon::SetBackTargetAlpha(TFLOAT a_fUnk)
+void AHudCharacterIcon::SetBackTargetAlpha(TFLOAT a_fAlpha)
 {
-    m_pCircle->m_fTargetAlpha = a_fUnk;
+    m_pCircle->m_fTargetAlpha = a_fAlpha;
 }
 
 void AHudCharacterIcon::OnColourAnimationEnd()

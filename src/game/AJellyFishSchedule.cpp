@@ -70,11 +70,11 @@ AJellyFish *AJellyFishSchedule::GetJellyFish() const
     return (AJellyFish *)m_pOwner;
 }
 
-TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
+TBOOL AJellyFishSchedule::StartTask(TINT a_iTask)
 {
     m_pManager->m_fTaskTime = 0.0f;
 
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x3D:
         GetJellyFish()->SetStage(0);
         ((AJellyFish *)m_pOwner)->SetState(0x2D, -1.0f);
@@ -121,13 +121,13 @@ TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
         ((AJellyFish *)m_pOwner)->SetState(2, -1.0f);
         return TTRUE;
     default:
-        return AAISchedule::StartTask(a_iUnk);
+        return AAISchedule::StartTask(a_iTask);
     }
 }
 
-void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AJellyFishSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x09:
     case 0x3D:
     case 0x3E:
@@ -137,10 +137,10 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x44:
     case 0x45:
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
-            OnTaskFinished(a_iUnk, TFALSE);
+            OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0x42:
-        OnTaskFinished(a_iUnk, TFALSE);
+        OnTaskFinished(a_iTask, TFALSE);
         break;
     case 0x0F:
         if (m_pManager->m_fTaskTime >= AGameplayData::ms_pSingleton->m_pGeneral->m_fLuredTime)
@@ -154,7 +154,7 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         break;
     default:
-        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iTask, a_fDeltaTime);
         break;
     }
 }
@@ -163,9 +163,9 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 // original's .rodata after this function's constants.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
-void AJellyFishSchedule::OnTaskFailed(TINT a_iUnk)
+void AJellyFishSchedule::OnTaskFailed(TINT a_iTask)
 {
-    switch (a_iUnk) {
+    switch (a_iTask) {
     case 0x3D:
     case 0x3E:
     case 0x3F:
@@ -173,33 +173,33 @@ void AJellyFishSchedule::OnTaskFailed(TINT a_iUnk)
     case 0x45:
         return;
     default:
-        AAISchedule::OnTaskFailed(a_iUnk);
+        AAISchedule::OnTaskFailed(a_iTask);
     }
 }
 
-void AJellyFishSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
+void AJellyFishSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
-    if (a_iUnk != 0x43) {
-        if (a_iUnk > 0x43) {
-            if (a_iUnk == 0x44) {
-            } else if (a_iUnk == 0x45) {
+    if (a_iTask != 0x43) {
+        if (a_iTask > 0x43) {
+            if (a_iTask == 0x44) {
+            } else if (a_iTask == 0x45) {
                 GetJellyFish()->SetStage(0);
             }
         }
     } else {
         GetJellyFish()->EndMove(1);
     }
-    AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
+    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
 }
 
-void *AJellyFishSchedule::GetScheduleData(TINT a_iUnk)
+void *AJellyFishSchedule::GetScheduleData(TINT a_iSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oJellyFishSchedules.m_iFirstId)
-        bInRange = (a_iUnk < g_oJellyFishSchedules.m_iFirstId + 6);
+    if (a_iSchedule >= g_oJellyFishSchedules.m_iFirstId)
+        bInRange = (a_iSchedule < g_oJellyFishSchedules.m_iFirstId + 6);
     if (bInRange)
-        return g_oJellyFishSchedules.Get(a_iUnk);
-    return AAISchedule::GetScheduleData(a_iUnk);
+        return g_oJellyFishSchedules.Get(a_iSchedule);
+    return AAISchedule::GetScheduleData(a_iSchedule);
 }
 
 TClass AJellyFishSchedule::ms_oClass("AJellyFishSchedule", &AAISchedule::ms_oClass,

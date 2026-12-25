@@ -43,10 +43,10 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual TBOOL CanInteract(); // slot 48
     virtual void PlayTalkAnimation(); // slot 84
     virtual TBOOL HasTalkFinished(TFLOAT a_fUnk); // slot 85
@@ -55,10 +55,10 @@ public:
     virtual void Unk7F1A2288(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 88
     virtual void TriggerStartTargets(); // slot 89
     virtual void TriggerCompleteTargets(); // slot 90
-    virtual void OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91
+    virtual void OnTalkIntro(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut); // slot 91
     virtual void OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 92
-    virtual void OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93
-    virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
+    virtual void OnTalkComplete(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut); // slot 93
+    virtual void OnTalkFinished(void *a_pSender, TINT a_iMessage, TVector4 *a_pOut); // slot 94
     virtual void OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 95
     virtual TINT GetPortrait(); // slot 96
 

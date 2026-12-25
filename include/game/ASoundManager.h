@@ -403,7 +403,7 @@ public:
     TINT PlayCue3D(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume);
     // Plays sound a_iSound at a_rcPosition, unless the camera is further away
     // than a_fDistanceSq (squared; -1: always). Returns the voice, or -1.
-    TINT PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq);
+    TINT PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_ia_i0, TFLOAT a_fPitch, TFLOAT a_fDistanceSq);
     void StopCue(TINT a_iSound);
     // The air blaster changes a playing sound's pitch and reads its step.
     // Plays a sound at a position with an explicit volume (AActor's slot 11).

@@ -47,10 +47,10 @@ AProjectilePlanktonPulseGrenade::AProjectilePlanktonPulseGrenade()
 
 AProjectilePlanktonPulseGrenade::~AProjectilePlanktonPulseGrenade() {}
 
-void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_rcVelocity)
 {
-    m_vPosition = a_rUnk10;
-    m_vVelocity = a_rUnk20;
+    m_vPosition = a_rcPosition;
+    m_vVelocity = a_rcVelocity;
     m_iActive = 1;
     ResetLifeTime();
     AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
@@ -77,7 +77,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
         }
         {
             TRef<AModelInstance> oRef(m_pPulse->GetModelRef());
-            oRef->SetPosition(a_rUnk10);
+            oRef->SetPosition(a_rcPosition);
         }
         {
             TRef<AModelInstance> oRef(m_pPulse->GetModelRef());
@@ -96,9 +96,9 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     m_oShadow.Start();
 }
 
-void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
+void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rVelocity)
 {
-    m_vVelocity = a_rUnk20;
+    m_vVelocity = a_rVelocity;
     m_iTracksTarget = 0;
     if (m_pPulse) {
         TRef<AModelInstance> oRef(m_pPulse->GetModelRef());
@@ -256,12 +256,12 @@ void AProjectilePlanktonPulseGrenade::CreateAnimations()
     pSet->AddAnimation(m_pPulseAnimation);
 }
 
-void AProjectilePlanktonPulseGrenade::SetUp(TINT a_iUnk1, TINT a_iUnk2)
+void AProjectilePlanktonPulseGrenade::SetUp(TINT a_iBone, TINT a_iFollowedAnimatable)
 {
-    m_iBone = a_iUnk1;
+    m_iBone = a_iBone;
     m_iTracksTarget = 1;
-    m_pFollowedAnimatable = (AAnimatableObject *)a_iUnk2;
-    if (a_iUnk2 == 0)
+    m_pFollowedAnimatable = (AAnimatableObject *)a_iFollowedAnimatable;
+    if (a_iFollowedAnimatable == 0)
         m_pFollowedAnimatable = m_pShooter->m_pAnimatable;
 }
 

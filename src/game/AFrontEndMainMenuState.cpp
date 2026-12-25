@@ -37,9 +37,9 @@ TObject *AFrontEndMainMenuState::CreateTObjectInPlace(void *a_pPtr) { return new
 void AFrontEndMainMenuState::InitialiseClass() {}
 void AFrontEndMainMenuState::DeinitialiseClass() {}
 
-AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
+AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bShowsCredits)
 {
-    m_bShowsCredits = a_bUnk;
+    m_bShowsCredits = a_bShowsCredits;
     m_pScreen = TNULL;
     m_iStartingLevel = 0;
     m_pPicture = TNULL;
@@ -259,9 +259,9 @@ void AFrontEndMainMenuState::SetMenu(AMainMenuScreen *a_pMenu)
     m_pScreen = a_pMenu;
 }
 
-void AFrontEndMainMenuState::StartLevel(TINT a_iUnk)
+void AFrontEndMainMenuState::StartLevel(TINT a_iLevel)
 {
-    m_iLevel = a_iUnk;
+    m_iLevel = a_iLevel;
     m_iStartingLevel = 1;
 }
 

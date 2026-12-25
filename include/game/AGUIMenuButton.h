@@ -73,7 +73,7 @@ public:
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual void Highlight() __asm__("fn_7F2119B4");
     virtual void Unhighlight();
-    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();
     virtual TFLOAT GetMarginTop();
@@ -83,7 +83,7 @@ public:
     void Create(const AGUIMenuButtonRecord *a_pRecord);
     // Sets the text and keeps a copy of it.
     void SetText(const TWCHAR *a_wszText);
-    void SetChosen(TINT a_iUnk);
+    void SetChosen(TINT a_iChosen);
 
     T2GUITextBox m_oText;    // 0x58
     TINT m_iHighlighted;           // 0xBC
