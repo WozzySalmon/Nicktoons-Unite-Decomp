@@ -11,8 +11,8 @@ Scripts: `tools/swarm/` (this repo). Data: `NU_SWARM_DATA`, default
 logs; outside git, several GB).
 
 The runs so far (2026-11-28 to 12-14) are packed: every session, job folder, review and
-patch is in `/root/projects/nu-swarm/nu-swarm-logs.tar.xz` (its `README.md` says how to
-read it). Before a new run: `mkdir -p /root/projects/nu-swarm/fn`.
+patch is in `/mnt/nas/backups/nicktoons-unite-swarm-logs/` on pi (its `README.md` says how
+to read it). Before a new run: `mkdir -p /root/projects/nu-swarm/fn`.
 
 ## Running it
 

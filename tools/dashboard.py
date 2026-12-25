@@ -41,8 +41,8 @@ TEMPLATE = ROOT / "tools/dashboard_template.html"
 # Claude Code keeps a project's transcripts under its path with every other character as "-"
 CLAUDE_TRANSCRIPTS = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 SWARM_DIR = Path(os.environ.get("NU_SWARM_ROOT", "/root/projects/nu-swarm"))
-# Token counts of the swarm sessions that are packed away in SWARM_DIR's archive (same form as scan_pi's result)
-SWARM_TOKENS = SWARM_DIR / "tokens.json"
+# Token counts of the swarm sessions that are packed away (docs/swarm.md), in the form of scan_pi's result
+SWARM_TOKENS = ph.DIR / "swarm_tokens.json"
 PACIFIC = "America/Los_Angeles"
 CLAUDE_LABEL = "Claude + Nov. unit swarm"
 BANDS = [(0, 64), (65, 128), (129, 256), (257, 512), (513, 1024), (1025, 2048), (2049, 4096), (4097, 10 ** 9)]
