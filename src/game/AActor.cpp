@@ -26,16 +26,16 @@ AActor::~AActor()
 {
 }
 
-TBOOL AActor::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL AActor::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     if (TStringManager::String8CompareNoCase(m_strActorName.m_pBuffer, "harvester_SS") == 0 ||
         TStringManager::String8CompareNoCase(m_strActorName.m_pBuffer, "harvester_SS_02") == 0) {
-        if (a_iUnk1 == 1)
+        if (a_iStart == 1)
             SetSoundPlaying(1, 0x104);
         else
             SetSoundPlaying(0, -1);
     }
-    return ANTWorldEntityAnimated::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTWorldEntityAnimated::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
 TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)

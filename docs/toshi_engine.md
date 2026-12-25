@@ -392,6 +392,14 @@ purpose isn't clear. The middleware units aren't counted.
 - Names shared with OpenToshi, OpenBarnyard or Volcano Island (`ResetComponent`,
   `HitNonSolidObject`, `MoveToGoal`) are the engine's own. The rest describe
   what the code does, in our words; they are not Blue Tongue's.
+- **The cutscene commands are Blue Tongue's own too.** The Polar Express (PC,
+  2004) isn't built on Toshi (it uses RenderWare), but its script player reads
+  the same commands with the same numbers and nearly the same sizes, and a debug
+  function in `PolarExpress.exe` (`0x4506E0`) prints each command, flag and
+  field by name. `ASSeq::CommandType`, `CommandFlag`, `ActorFlag` and most
+  fields of the command structs in `include/game/ASSeq.h` come from there.
+  Its other strings share nothing useful with ours, and it has no symbols or
+  class names.
 - A virtual function has one name in all classes that override it, so
   `CanBeFrozen` on a water prop and on an enemy is the same slot.
 - A new name can change the compiled code without an error. Before renaming,

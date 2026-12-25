@@ -1155,9 +1155,9 @@ void ADanny::UseSpecial(TINT a_iUnk)
     SetState(0x13, -1.0f);
 }
 
-TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ADanny::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (a_iUnk1 != 0 && m_pPossessedCharacter != TNULL) {
+    if (a_iStart != 0 && m_pPossessedCharacter != TNULL) {
         // Let go of the possessed entity: put Danny back beside it.
         m_pCollision->m_iFlags = g_uiCharacterCollisionFlags;
         {
@@ -1196,8 +1196,8 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (m_pGhostFist != TNULL)
         m_pGhostFist->StopCharge();
     if (m_iWeapon == 1)
-        m_pPhaseShift->SetPhased(a_iUnk1 ^ 1);
-    return APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+        m_pPhaseShift->SetPhased(a_iStart ^ 1);
+    return APlayerEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
 TFLOAT ADanny::GetFollowerSize()

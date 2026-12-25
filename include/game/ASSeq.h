@@ -11,15 +11,43 @@ class ANTWorldEntity;
 class ASSeqFade;
 
 // A scripted sequence (0x60 bytes), as in OpenBarnyard's ASSeq (Source/Units/
-// ASSeq.h): a file with one track of instructions per actor, run in parallel
+// ASSeq.h): a file with one track of commands per actor, run in parallel
 // and synchronised through ASSeqFlag's bits. This version has no UI or
-// transform, and the commands are the game's own. Its code is in
+// transform. Its code is in
 // src/game/ASSeq.cpp.
 class ASSeq : public TObject {
     TDECLARE_CLASS();
 
 public:
-    enum { NUM_TRACKS_TABLE = 13 };
+    // The commands of a script, in the file's numbering. The names of the
+    // commands, of their flags and of most of their fields are Blue Tongue's
+    // own: The Polar Express (PC, 2004) has the same command stream and a debug
+    // function that prints it (0x4506E0 in PolarExpress.exe). That game has no
+    // SetFlag and no Subtitle.
+    enum CommandType {
+        COMMAND_SPAWN,
+        COMMAND_ROTATE,
+        COMMAND_GOTO,
+        COMMAND_WAITFOREVENT,
+        COMMAND_PLAYANIM,
+        COMMAND_PLAYSOUND,
+        COMMAND_DISPLAYTEXT,
+        COMMAND_FADE, // "FadeIn" and "FadeOut"
+        COMMAND_SETACTORFLAG,
+        COMMAND_SETFLAG,
+        COMMAND_CUSTOM,
+        COMMAND_SUBTITLE,
+        COMMAND_END,
+        NUM_COMMANDS
+    };
+    enum CommandFlag {
+        COMMANDFLAG_NOWAIT = 1,
+        COMMANDFLAG_EVENTALERT_BEG = 2, // raise the event when it begins
+        COMMANDFLAG_EVENTALERT_END = 4, // raise the event when it ends
+        COMMANDFLAG_INACTIVE = 8
+    };
+    // The actor isn't put back where it was after the sequence.
+    enum ActorFlag { ACTOR_FLAG_NORESTOREPOS = 0 };
 
     // The file header and the script, right after it (both as in
     // OpenBarnyard; the offsets in the header are relative to the script).
@@ -38,91 +66,95 @@ public:
         TINT *m_apTrackActors;   // 0xC
         TUINT32 *m_aTrackOffsets;// 0x10
     };
-    // The common part of every instruction; the fields after it depend on
-    // the instruction type, so each handler casts to its own struct.
-    struct Instruction {
-        TINT m_iType;      // 0x0
-        TUINT32 m_uiFlags; // 0x4: bits 1 and 2 raise the flag
-        TINT m_iFlagIndex;     // 0x8
-        TINT m_iFlag;      // 0xC: a flag, or the command/name argument
+    // The common part of every command; the fields after it depend on
+    // the type, so each handler casts to its own struct.
+    struct Command {
+        TINT m_iType;            // 0x0: CommandType
+        TUINT32 m_uiFlags;       // 0x4: CommandFlag
+        TINT m_iGenerateEventID; // 0x8: the event the two EVENTALERT flags raise
+        TINT m_iFlag;            // 0xC: the first argument
     };
-    struct WaitInstruction : Instruction {
+    // m_iFlag is the event's "id"; 0 waits for the duration instead.
+    struct WaitForEventCommand : Command {
         TFLOAT m_fDuration; // 0x10
         TUINT8 m_aUnk14[0x3C];
     };
-    struct FadeInstruction : Instruction {
+    // m_iFlag is 0 for FadeIn and 1 for FadeOut.
+    struct FadeCommand : Command {
         TFLOAT m_fDuration; // 0x10
-        TFLOAT m_fUnk;      // 0x14
+        TFLOAT m_fUnk;      // 0x14: new in this game
         TUINT8 m_aUnk18[0x38];
     };
-    struct VoiceInstruction : Instruction {
-        TINT m_iSound;      // 0x10
-        TINT m_iSoundType;  // 0x14
-        TINT m_iEnabled;      // 0x18
+    struct PlaySoundCommand : Command {
+        TINT m_iSoundID;        // 0x10
+        TINT m_iSoundType;      // 0x14
+        TINT m_iEnabled;        // 0x18: from here on new in this game
         TINT m_iShowsText;      // 0x1C
-        const TCHAR *m_szName; // 0x20
+        const TCHAR *m_szTextID; // 0x20
     };
-    struct MessageInstruction {
-        TINT m_iType;       // 0x0
-        TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
-        const TCHAR *m_szName; // 0xC
-        TFLOAT m_fTime;     // 0x10
-        TUINT8 m_aUnk14[0x3C];
+    struct DisplayTextCommand {
+        TINT m_iType;            // 0x0
+        TUINT32 m_uiFlags;       // 0x4
+        TINT m_iGenerateEventID; // 0x8
+        const TCHAR *m_szTextID; // 0xC: a number in The Polar Express
+        TFLOAT m_fDuration;      // 0x10
+        TINT m_iDisplayID;       // 0x14
+        TUINT8 m_aUnk18[0x38];
     };
-    // Event 4 for the actors: an animation, played a_iLoops times (-1:
-    // until stopped).
-    struct AnimationInstruction {
-        TINT m_iType;       // 0x0
-        TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
-        TINT m_iUnk0C;      // 0xC
-        const TCHAR *m_szName; // 0x10
-        TINT m_iLoops;      // 0x14
+    // An animation, played m_iLoop times (-1: until stopped).
+    struct PlayAnimCommand {
+        TINT m_iType;            // 0x0
+        TUINT32 m_uiFlags;       // 0x4
+        TINT m_iGenerateEventID; // 0x8
+        TINT m_iID;              // 0xC
+        const TCHAR *m_szAnimName; // 0x10
+        TINT m_iLoop;            // 0x14
+        TINT m_iRootNode;        // 0x18
     };
-    // Events 0 (place the actor) and 2 (walk it there) for the actors: a
-    // position in the file's axes and, for 0, a yaw in degrees.
-    struct PlaceInstruction {
-        TINT m_iType;       // 0x0
-        TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
-        TFLOAT m_fX;        // 0xC
-        TFLOAT m_fY;        // 0x10
-        TFLOAT m_fZ;        // 0x14
-        TFLOAT m_fYaw;      // 0x18
+    // Places the actor: a position in the file's axes and a direction in
+    // degrees.
+    struct SpawnCommand {
+        TINT m_iType;            // 0x0
+        TUINT32 m_uiFlags;       // 0x4
+        TINT m_iGenerateEventID; // 0x8
+        TFLOAT m_fX;             // 0xC
+        TFLOAT m_fY;             // 0x10
+        TFLOAT m_fZ;             // 0x14
+        TFLOAT m_fDir;           // 0x18
     };
-    // Event 2 as ANTCharEntity's slot 5 reads it: the position, then a
-    // word at 0x18 tested against 1 (passed to AActorComponent's slot 11).
-    struct WalkInstruction {
-        TINT m_iType;       // 0x0
-        TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
-        TFLOAT m_fX;        // 0xC
-        TFLOAT m_fY;        // 0x10
-        TFLOAT m_fZ;        // 0x14
-        TINT m_iStopAtTarget;      // 0x18
+    // Sends the actor to a position, walking or running.
+    struct GotoCommand {
+        TINT m_iType;            // 0x0
+        TUINT32 m_uiFlags;       // 0x4
+        TINT m_iGenerateEventID; // 0x8
+        TFLOAT m_fX;             // 0xC
+        TFLOAT m_fY;             // 0x10
+        TFLOAT m_fZ;             // 0x14
+        TINT m_iWalk;            // 0x18
     };
-    // Event 1 for the actors: a turn by an angle in degrees over a time.
-    struct TurnInstruction {
-        TINT m_iType;       // 0x0
-        TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
-        TFLOAT m_fAngle;    // 0xC
-        TFLOAT m_fTime;     // 0x10
+    // Turns the actor by an angle in degrees over a time.
+    struct RotateCommand {
+        TINT m_iType;            // 0x0
+        TUINT32 m_uiFlags;       // 0x4
+        TINT m_iGenerateEventID; // 0x8
+        TFLOAT m_fRotY;          // 0xC
+        TFLOAT m_fDuration;      // 0x10
     };
-    struct CommandInstruction {
-        TINT m_iType;       // 0x0
-        TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
+    // A command by name, with up to three arguments.
+    struct CustomCommand {
+        TINT m_iType;            // 0x0
+        TUINT32 m_uiFlags;       // 0x4
+        TINT m_iGenerateEventID; // 0x8
         const TCHAR *m_szCommand; // 0xC
-        const TCHAR *m_szArg1;    // 0x10
-        const TCHAR *m_szArg2;    // 0x14
-        TUINT8 m_aUnk18[0x34];
+        const TCHAR *m_szData1;  // 0x10
+        const TCHAR *m_szData2;  // 0x14
+        const TCHAR *m_szData3;  // 0x18
+        TUINT8 m_aUnk1C[0x30];
     };
-    struct SubtitleInstruction {
+    struct SubtitleCommand {
         TINT m_iType;       // 0x0
         TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
+        TINT m_iGenerateEventID; // 0x8
         const TCHAR *m_szName; // 0xC
         TFLOAT m_fTime;     // 0x10
         TINT m_iUnk14;      // 0x14
@@ -131,18 +163,18 @@ public:
         TINT m_iTimedBySound;      // 0x48
         TINT m_iVoice;      // 0x4C
     };
-    struct MiniGameInstruction {
+    struct MiniGameCommand {
         TINT m_iType;       // 0x0
         TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
+        TINT m_iGenerateEventID; // 0x8
         const TCHAR *m_szCommand; // 0xC
-        const TCHAR *m_szClass;   // 0x10
+        const TCHAR *m_szData1;   // 0x10: the state class to create
         TUINT8 m_aUnk14[0x3C];
     };
-    struct VoiceUpdateInstruction {
+    struct PlaySoundUpdateCommand {
         TINT m_iType;       // 0x0
         TUINT32 m_uiFlags;  // 0x4
-        TINT m_aUnk08;      // 0x8
+        TINT m_iGenerateEventID; // 0x8
         TINT m_iFlag;       // 0xC
         TINT m_aUnk10;      // 0x10
         TINT m_iSoundType;  // 0x14
@@ -176,37 +208,36 @@ public:
     void Stop(TBOOL a_bUnk);
     void Update(TFLOAT a_fDeltaTime);
 
-    // The instruction handlers. The three copies of the actor event and its
-    // update are kept under their addresses: they are identical in the game.
-    void StartActorInstruction(TINT a_iTrack);
-    void Unk7F239360(TINT a_iUnk);
-    void StartPlace(TINT a_iTrack);
-    void StartWalk(TINT a_iTrack);
-    void StartVoice(TINT a_iTrack);
-    void ShowMessage(TINT a_iTrack);
+    // The commands' handlers: how each starts, and its update (TTRUE when done).
+    void StartActorCommand(TINT a_iTrack);
+    void StartWaitForEvent(TINT a_iUnk);
+    void StartSpawn(TINT a_iTrack);
+    void StartGoto(TINT a_iTrack);
+    void StartPlaySound(TINT a_iTrack);
+    void StartDisplayText(TINT a_iTrack);
     void StartFade(TINT a_iTrack);
-    void StartActorFlag(TINT a_iTrack);
-    void Unk7F2396B8(TINT a_iUnk);
-    void StartCommand(TINT a_iTrack);
+    void StartSetActorFlag(TINT a_iTrack);
+    void StartSetFlag(TINT a_iUnk);
+    void StartCustom(TINT a_iTrack);
     void StartEnd(TINT a_iUnk);
-    void ShowSubtitle(TINT a_iTrack);
-    TBOOL UpdateActorInstruction(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL UpdateReturnTrue(TINT a_iUnk, TFLOAT a_fDeltaTime);
-    TBOOL IsMessageDone(TINT a_iUnk, TFLOAT a_fDeltaTime);
-    TBOOL UpdatePlace(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL UpdateWalk(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL UpdateWait(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL IsFadeDone(TINT a_iUnk, TFLOAT a_fDeltaTime);
-    TBOOL UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    void StartSubtitle(TINT a_iTrack);
+    TBOOL UpdateActorCommand(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateSetActorFlag(TINT a_iUnk, TFLOAT a_fDeltaTime);
+    TBOOL UpdateDisplayText(TINT a_iUnk, TFLOAT a_fDeltaTime);
+    TBOOL UpdateSpawn(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateGoto(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateWaitForEvent(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateFade(TINT a_iUnk, TFLOAT a_fDeltaTime);
+    TBOOL UpdatePlaySound(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL SetFlag(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL UpdateMiniGame(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL UpdateReturnFalse(TINT a_iUnk, TFLOAT a_fDeltaTime);
+    TBOOL UpdateCustom(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateEnd(TINT a_iUnk, TFLOAT a_fDeltaTime);
     TBOOL UpdateSubtitle(TINT a_iTrack, TFLOAT a_fDeltaTime);
 
     TCHAR *m_szFileName;              // 0x04, TMalloc'd
     TUINT8 *m_pData;                  // 0x08, TMalloc'd
     Script *m_pScript;                // 0x0C
-    Instruction **m_ppTracks;         // 0x10, current instruction of each track
+    Command **m_ppTracks;         // 0x10, current command of each track
     Script *m_pScriptHeader;          // 0x14
     TBOOL m_bPlaying;                 // 0x18
     ASSeqFlag m_oFlags;               // 0x1C
@@ -225,9 +256,9 @@ public:
     TINT m_iSound;                    // 0x58, -1 when none
     TFLOAT m_fSoundTime;                  // 0x5C
 
-    static TINT ms_aInstructionSizes[NUM_TRACKS_TABLE]; // 0x800B82D4
-    static StartFunction ms_apfnStart[NUM_TRACKS_TABLE]; // 0x800B8308
-    static UpdateFunction ms_apfnUpdate[NUM_TRACKS_TABLE]; // 0x800B8370
+    static TINT ms_aCommandSizes[NUM_COMMANDS]; // 0x800B82D4
+    static StartFunction ms_apfnStart[NUM_COMMANDS]; // 0x800B8308
+    static UpdateFunction ms_apfnUpdate[NUM_COMMANDS]; // 0x800B8370
 };
 
 #endif

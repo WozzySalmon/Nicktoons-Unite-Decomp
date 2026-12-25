@@ -31,7 +31,7 @@ public:
     // g_pBossData's object (APlanktonSchedule calls it on the boss).
     TFLOAT GetMinionTime() const;
 
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14

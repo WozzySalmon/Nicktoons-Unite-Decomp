@@ -32,7 +32,7 @@ void AActorComponent::Tick(TFLOAT a_fDeltaTime)
             m_iTurning = 0;
     }
     if (m_iMoving) {
-        if (m_iStopAtTarget)
+        if (m_iWalk)
             ((ANTWorldEntity *)m_pOwner)->SetState(0, -1.0f);
         else
             ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
@@ -56,7 +56,7 @@ void AActorComponent::Tick(TFLOAT a_fDeltaTime)
 inline void AActorComponent::StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk)
 {
     m_vMoveTarget.Set(a_fUnk1, a_fUnk2, a_fUnk3, 1.0f);
-    m_iStopAtTarget = a_iUnk;
+    m_iWalk = a_iUnk;
     m_iMoving = 1;
 }
 

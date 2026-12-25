@@ -1552,15 +1552,15 @@ void APlayerEntity::CreateMessageBox()
     m_pPlayerMarker->ShowMarker(0);
 }
 
-// Slot 6: the player's reset (a_iUnk1 1: a restart). A held prop is put
+// Slot 6: a sequence takes (a_iStart != 0) or gives back the player. A held prop is put
 // down where the player stands (a bomb goes back to the bomb manager, any
 // other prop gets its slot 18), else the player picks the prop up again;
 // then the collision flags, the model's offset, the HUD, the shield and the
 // hand effect are reset before ANTCharEntity's slot 6.
-TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL APlayerEntity::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     StopAttack();
-    if (a_iUnk1 == 1) {
+    if (a_iStart == 1) {
         if (m_iHoldingProp == 1) {
             m_iHoldingProp = 0;
             m_iCarryingBox = 0;
@@ -1588,7 +1588,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     ResetPlayerState();
     m_iCharging = 0;
     if (m_pPlayerMarker != TNULL) {
-        m_pPlayerMarker->ShowMarker(a_iUnk1 ^ 1);
+        m_pPlayerMarker->ShowMarker(a_iStart ^ 1);
     }
     if (m_pShield->IsUp()) {
         m_pShield->Lower();
@@ -1597,7 +1597,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (m_pPlayerDizzyStars->m_iShown != 0) {
         m_pPlayerDizzyStars->Stop();
     }
-    return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
 // Slot 145: a_iUnk 1 hands the player to a human (the camera's key 5, the

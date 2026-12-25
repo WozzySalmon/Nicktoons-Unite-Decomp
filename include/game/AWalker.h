@@ -11,7 +11,6 @@
 #include "toshi/TVector4.h"
 
 class AAnimationBreakpointFrame;
-class AWalkerEvent;
 
 // The walking boss (0xB20 bytes, align 16, TClass parent AEnemyBoss). It
 // owns two shockwaves, a shield, a movement helper, an attack state block

@@ -12,6 +12,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "game/ASSeq.h"
 
 // The pooled strings are this unit's own TPString8Statics, in the order of
 // the original's static initialiser. Declared here and defined at the end so
@@ -138,18 +139,18 @@ void AActorFlyingDutchmanShip::Tick(TFLOAT a_fDeltaTime)
     oModel->GetSkeletonInstance()->UpdateState();
 }
 
-TBOOL AActorFlyingDutchmanShip::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL AActorFlyingDutchmanShip::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    m_pAnchor->SetVisible(a_iUnk1);
-    m_pSails->SetVisible(a_iUnk1);
-    return ANTWorldEntityAnimated::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    m_pAnchor->SetVisible(a_iStart);
+    m_pSails->SetVisible(a_iStart);
+    return ANTWorldEntityAnimated::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
-TBOOL AActorFlyingDutchmanShip::StartInstruction(TINT a_iUnk, void *a_pUnk)
+TBOOL AActorFlyingDutchmanShip::StartSeqCommand(TINT a_iType, void *a_pCommand)
 {
-    if (a_iUnk == 4)
+    if (a_iType == ASSeq::COMMAND_PLAYANIM)
         m_pAnchor->PlayAnimation(s_strL6CS2.m_oString);
-    return ANTWorldEntityAnimated::StartInstruction(a_iUnk, a_pUnk);
+    return ANTWorldEntityAnimated::StartSeqCommand(a_iType, a_pCommand);
 }
 
 TPString8Static s_strDutchmanShipRig = "dutchmanShip_rig";

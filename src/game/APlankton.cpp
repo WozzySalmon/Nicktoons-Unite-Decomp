@@ -872,10 +872,10 @@ void APlankton::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-TBOOL APlankton::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL APlankton::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    TBOOL bResult = ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
-    if (a_iUnk1 == 0)
+    TBOOL bResult = ANTCharEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
+    if (a_iStart == 0)
         SetVisible(1);
     return bResult;
 }

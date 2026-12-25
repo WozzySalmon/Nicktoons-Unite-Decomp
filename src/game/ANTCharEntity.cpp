@@ -1031,15 +1031,15 @@ TINT ANTCharEntity::CanGrow()
     return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, pExtent, m_pCollision, &oFilter, 0, -0xB1, 0x27) == TNULL;
 }
 
-// The scripted sequence instructions (slot 5): 0 places the character, 2
-// walks it to a position (through its actor component), 1 turns it.
-TBOOL ANTCharEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
+// A sequence's commands (slot 5): Spawn places the character, Goto walks or
+// runs it to a position (through its actor component), Rotate turns it.
+TBOOL ANTCharEntity::StartSeqCommand(TINT a_iType, void *a_pCommand)
 {
     if (!IsIdle())
         return TFALSE;
     switch (a_iType) {
-    case 0: {
-        ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
+    case ASSeq::COMMAND_SPAWN: {
+        ASSeq::SpawnCommand *pPlace = (ASSeq::SpawnCommand *)a_pCommand;
         TVector4 vPos(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
         vPos.Multiply(-1.0f);
         vPos.x = -vPos.x;
@@ -1048,37 +1048,37 @@ TBOOL ANTCharEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
         m_vTeleportPosition = vPos;
         m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         TMatrix44 mTransform = GetTransform();
-        mTransform.RotateY2(pPlace->m_fYaw * 0.017453294f);
+        mTransform.RotateY2(pPlace->m_fDir * 0.017453294f);
         SetMatrix(mTransform);
         m_oComponents.m_pMotor->SetFacing(GetFacing());
-        m_iInstruction = a_iType;
+        m_iSeqAction = a_iType;
         break;
     }
-    case 2: {
-        ASSeq::WalkInstruction *pWalk = (ASSeq::WalkInstruction *)a_pInstruction;
-        TVector4 vPos(pWalk->m_fX, pWalk->m_fY, pWalk->m_fZ, 1.0f);
+    case ASSeq::COMMAND_GOTO: {
+        ASSeq::GotoCommand *pGoto = (ASSeq::GotoCommand *)a_pCommand;
+        TVector4 vPos(pGoto->m_fX, pGoto->m_fY, pGoto->m_fZ, 1.0f);
         vPos.Multiply(-1.0f);
         vPos.x = -vPos.x;
-        FindComponent<AActorComponent>()->StartMove(vPos.x, vPos.y, vPos.z, pWalk->m_iStopAtTarget == 1);
-        m_iInstruction = 1;
+        FindComponent<AActorComponent>()->StartMove(vPos.x, vPos.y, vPos.z, pGoto->m_iWalk == 1);
+        m_iSeqAction = SEQACTION_MOVE;
         break;
     }
-    case 1: {
-        ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
-        ((AActorComponent *)m_oComponents.m_pActorComponent)->StartTurn(pTurn->m_fAngle, pTurn->m_fTime);
-        m_iInstruction = 2;
+    case ASSeq::COMMAND_ROTATE: {
+        ASSeq::RotateCommand *pTurn = (ASSeq::RotateCommand *)a_pCommand;
+        ((AActorComponent *)m_oComponents.m_pActorComponent)->StartTurn(pTurn->m_fRotY, pTurn->m_fDuration);
+        m_iSeqAction = SEQACTION_TURN;
         break;
     }
     default:
-        return ANTWorldEntityAnimated::StartInstruction(a_iType, a_pInstruction);
+        return ANTWorldEntityAnimated::StartSeqCommand(a_iType, a_pCommand);
     }
     return TTRUE;
 }
 
 // Slot 6, as ACrocker's and ACalamitous's: a scripted sequence takes
-// (a_iUnk1 != 0) or gives back control. It first drops the attachments and
+// (a_iStart != 0) or gives back control. It first drops the attachments and
 // particle effects, as ANTWorldEntityAnimated's does.
-TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ANTCharEntity::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_pEntity = TNULL;
@@ -1092,7 +1092,7 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_aParticles[j].m_iBone = -1;
     }
     m_iNumParticles = 0;
-    if (a_iUnk1 != 0) {
+    if (a_iStart != 0) {
         if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             if (IsVisible())
@@ -1104,7 +1104,7 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_pActorSlot->m_iSavedCollisionFlags = m_iCollisionFlags;
             m_iCollisionFlags = 0x240;
             SetVisible(1);
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
@@ -1117,14 +1117,14 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             return TTRUE;
         }
     } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
-        m_iInstruction = 0;
+        m_iSeqAction = SEQACTION_NONE;
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
             it->SetEnabled(m_pActorSlot->m_oSavedComponents.IsBitSet(i));
             i++;
         }
-        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
+        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iActor, ASSeq::ACTOR_FLAG_NORESTOREPOS)) {
             SetMatrix(m_pActorSlot->m_oSavedTransform);
             TVector4 vDirection = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
@@ -1145,26 +1145,26 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return TFALSE;
 }
 
-TBOOL ANTCharEntity::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
+TBOOL ANTCharEntity::UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime)
 {
     TINT iValue;
-    switch (m_iInstruction) {
-    case 1:
-        iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pActorComponent + 0x44);
+    switch (m_iSeqAction) {
+    case SEQACTION_MOVE:
+        iValue = ((AActorComponent *)m_oComponents.m_pActorComponent)->m_iMoving;
         if (iValue == 0) {
-            m_iInstruction = iValue;
+            m_iSeqAction = iValue;
             return TTRUE;
         }
         break;
-    case 2:
-        iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pActorComponent + 0x18);
+    case SEQACTION_TURN:
+        iValue = ((AActorComponent *)m_oComponents.m_pActorComponent)->m_iTurning;
         if (iValue == 0) {
-            m_iInstruction = iValue;
+            m_iSeqAction = iValue;
             return TTRUE;
         }
         break;
     default:
-        return ANTWorldEntityAnimated::UpdateInstruction(a_iMode, a_pInstance, a_fUnk);
+        return ANTWorldEntityAnimated::UpdateSeqCommand(a_iType, a_pCommand, a_fDeltaTime);
     }
     return TFALSE;
 }

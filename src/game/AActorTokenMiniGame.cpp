@@ -107,7 +107,7 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (ASSeqController::ms_pSingleton->IsPlaying() == 1) {
-        if (m_iInstruction != 3)
+        if (m_iSeqAction != SEQACTION_ANIM)
             PlayIdleAnimation();
     } else {
         if (HasTalkFinished(a_fDeltaTime))

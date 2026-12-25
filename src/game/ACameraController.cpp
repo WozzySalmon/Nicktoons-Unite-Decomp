@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/ACameraController.h"
+#include "game/ASSeq.h"
 #include "game/ACamera.h"
 #include "game/AAnimatableObject.h"
 #include "game/APlayerEntity.h"
@@ -533,11 +534,11 @@ void ACameraController::TiltCamera(TFLOAT a_fValue)
         ((ACamera *)m_pCamera)->RotateAroundRight(-a_fValue, 0.01f);
 }
 
-TBOOL ACameraController::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ACameraController::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     static TFLOAT s_fSavedFOV = DegToRad(60.0f);
-    TBOOL bResult = ANTWorldEntityAnimated::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
-    if (a_iUnk1 != 0) {
+    TBOOL bResult = ANTWorldEntityAnimated::SetInSequence(a_iStart, a_pSeq, a_iActor);
+    if (a_iStart != 0) {
         SetMode(3);
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.RotateY(DegToRad(180.0f));
@@ -840,19 +841,19 @@ TFLOAT ACameraController::GetViewRadius()
 
 const TVector4 *ACameraController::GetLookAt() { return &m_vLookAt; }
 
-TBOOL ACameraController::StartInstruction(TINT a_iType, void *a_pCommand)
+TBOOL ACameraController::StartSeqCommand(TINT a_iType, void *a_pCommand)
 {
-    if (a_iType == 10) {
-        ACameraScriptCommand *pCommand = (ACameraScriptCommand *)a_pCommand;
-        if (TStringManager::String8CompareNoCase(pCommand->m_szName, "changeFOV", -1) == 0) {
-            TFLOAT fAngle = TStringManager::String8ToFloat(pCommand->m_szValue1);
+    if (a_iType == ASSeq::COMMAND_CUSTOM) {
+        ASSeq::CustomCommand *pCommand = (ASSeq::CustomCommand *)a_pCommand;
+        if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "changeFOV", -1) == 0) {
+            TFLOAT fAngle = TStringManager::String8ToFloat(pCommand->m_szData1);
             if (fAngle < 180.0f && fAngle > 0.0f)
                 ((ACamera *)m_pCamera)->m_oMatrix.m_fFOV = fAngle * 0.017453294f;
             return 1;
         }
-        if (TStringManager::String8CompareNoCase(pCommand->m_szName, "clip", -1) == 0) {
-            TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szValue1);
-            TFLOAT fFar = TStringManager::String8ToFloat(pCommand->m_szValue2);
+        if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "clip", -1) == 0) {
+            TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szData1);
+            TFLOAT fFar = TStringManager::String8ToFloat(pCommand->m_szData2);
             ARendererFogView *pRenderer = g_pRenderer;
             // DEADSTORE: a guess. Something stood between the pointer's load and
             // its use and left no instruction (it decides which of the two
@@ -863,7 +864,7 @@ TBOOL ACameraController::StartInstruction(TINT a_iType, void *a_pCommand)
             ((ACamera *)m_pCamera)->m_oMatrix.m_fNear = fNear;
         }
     }
-    return ANTWorldEntityAnimated::StartInstruction(a_iType, a_pCommand);
+    return ANTWorldEntityAnimated::StartSeqCommand(a_iType, a_pCommand);
 }
 
 TVector4 ACameraController::GetForward()

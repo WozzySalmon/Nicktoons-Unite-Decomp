@@ -103,9 +103,13 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         oDirection.Normalise();
         TFLOAT fDistance = TVector4::Distance(oTarget, m_vPosition);
 
+        // The fifth argument is the object the ray ignores. Other projectiles
+        // pass the shooter's m_pCollision (0x20); the original reads 0x30 here
+        // and in AProjectileCrockerSpawnGrunt, which holds no pointer (it is 0
+        // outside a sequence, so the ray ignores nothing).
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
+            m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iSeqAction, TNULL, 0,
             -0x93, g_uiProjectileHitMask);
         if (m_oJump.IsFinished() || pRayHit != TNULL) {
             m_pFlightModel1->SetVisible(0);
@@ -116,7 +120,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             TFLOAT fGroundDistance = 3.0f;
             ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 m_vPosition, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
-                (void *)m_pShooter->m_iInstruction, TNULL, 1, -0xB1, 0x27);
+                (void *)m_pShooter->m_iSeqAction, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (pGroundHit != TNULL)
                 oPosition = m_vPosition + TVector4::VEC_POSY * fGroundDistance;

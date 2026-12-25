@@ -33,7 +33,7 @@ public:
     ACalamitous();
     virtual ~ACalamitous(); // slot 1: fn_7F1147F4
 
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F114EA0
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F119610
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20: fn_7F1180B4

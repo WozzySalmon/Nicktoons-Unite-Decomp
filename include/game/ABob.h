@@ -19,7 +19,7 @@ public:
 
     // Overrides of shared slots, in vtable order. The parent function is
     // named in the comment; the types are the parent's declarations.
-    virtual TBOOL SetInSequence(TINT, ASSeq *, TINT); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT); // slot 11
     virtual TINT IsVisible(); // slot 17
     virtual void SetVisible(TINT); // slot 18

@@ -125,9 +125,9 @@ void APatrick::SayFollowMe()
 }
 
 // Inline: the original emits these after the static initialiser.
-inline TBOOL APatrick::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+inline TBOOL APatrick::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
 inline TBOOL APatrick::IsPathOffNetwork()

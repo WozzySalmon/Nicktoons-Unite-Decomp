@@ -250,7 +250,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
 }
 
-TBOOL ANTWorldEntityAnimated::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ANTWorldEntityAnimated::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_pEntity = TNULL;
@@ -264,18 +264,18 @@ TBOOL ANTWorldEntityAnimated::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a
         m_aParticles[j].m_iBone = -1;
     }
     m_iNumParticles = 0;
-    return ANTWorldEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTWorldEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
-TBOOL ANTWorldEntityAnimated::StartInstruction(TINT a_iEvent, void *a_pEvent)
+TBOOL ANTWorldEntityAnimated::StartSeqCommand(TINT a_iType, void *a_pCommand)
 {
     if (!IsIdle())
         return TFALSE;
 
-    switch (a_iEvent) {
-    case 4: {
-        const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pEvent;
-        TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
+    switch (a_iType) {
+    case ASSeq::COMMAND_PLAYANIM: {
+        const ASSeq::PlayAnimCommand *pAnim = (const ASSeq::PlayAnimCommand *)a_pCommand;
+        TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szAnimName);
         ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
         TBOOL bFound = TFALSE;
         TINT iCount = pSet->GetNumLoaded();
@@ -286,54 +286,54 @@ TBOOL ANTWorldEntityAnimated::StartInstruction(TINT a_iEvent, void *a_pEvent)
         if (!bFound) {
             pSet->RemoveAnimation(m_pSequenceAnimation);
             m_pSequenceAnimation->Create(&strName, m_pAnimatable->GetModelRef()->GetSkeleton(), g_oDefaultAnimationSettings);
-            m_pSequenceAnimation->m_iLoop = pAnim->m_iLoops == -1;
+            m_pSequenceAnimation->m_iLoop = pAnim->m_iLoop == -1;
             pSet->AddAnimation(m_pSequenceAnimation);
         }
         m_pAnimatable->KillAllAnimations();
         if (m_pAnimatable->PlayAnimation(strName)) {
-            m_iSequenceLoops = pAnim->m_iLoops;
-            m_iSequenceEndless = pAnim->m_iLoops == -1;
-            m_iInstruction = 3;
+            m_iSequenceLoops = pAnim->m_iLoop;
+            m_iSequenceEndless = pAnim->m_iLoop == -1;
+            m_iSeqAction = SEQACTION_ANIM;
             SetState(4, -1.0f);
         }
         break;
     }
-    case 10: {
-        const ASSeq::CommandInstruction *pCommand = (const ASSeq::CommandInstruction *)a_pEvent;
+    case ASSeq::COMMAND_CUSTOM: {
+        const ASSeq::CustomCommand *pCommand = (const ASSeq::CustomCommand *)a_pCommand;
         if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "particleStart") == 0) {
-            StartParticleEffect(pCommand->m_szArg1, pCommand->m_szArg2);
+            StartParticleEffect(pCommand->m_szData1, pCommand->m_szData2);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "particleStop") == 0) {
-            StopParticleEffect(pCommand->m_szArg1);
+            StopParticleEffect(pCommand->m_szData1);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "Hide") == 0) {
             SetVisible(0);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "show") == 0) {
             SetVisible(1);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "attachToParentNode") == 0) {
             ANTWorldEntityAnimated *pParent = static_cast<ANTWorldEntityAnimated *>(
-                ANTEntityManager::ms_pSingleton->FindByName(TString8(pCommand->m_szArg1)));
+                ANTEntityManager::ms_pSingleton->FindByName(TString8(pCommand->m_szData1)));
             if (pParent)
-                pParent->AttachEntity(pCommand->m_szArg2, this);
+                pParent->AttachEntity(pCommand->m_szData2, this);
         }
         break;
     }
     default:
-        return ANTWorldEntity::StartInstruction(a_iEvent, a_pEvent);
+        return ANTWorldEntity::StartSeqCommand(a_iType, a_pCommand);
     }
     return TTRUE;
 }
 
-TBOOL ANTWorldEntityAnimated::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
+TBOOL ANTWorldEntityAnimated::UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime)
 {
-    if (m_iInstruction == 3)
-        return UpdateSequenceAnimation(a_pInstance);
-    return ANTWorldEntity::UpdateInstruction(a_iMode, a_pInstance, a_fUnk);
+    if (m_iSeqAction == SEQACTION_ANIM)
+        return UpdateSequenceAnimation(a_pCommand);
+    return ANTWorldEntity::UpdateSeqCommand(a_iType, a_pCommand, a_fDeltaTime);
 }
 
 TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
 {
-    const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pEvent;
+    const ASSeq::PlayAnimCommand *pAnim = (const ASSeq::PlayAnimCommand *)a_pEvent;
     TBOOL bDone = TFALSE;
-    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
+    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szAnimName);
     if (m_pAnimatable->IsPlayingAnimation(strName)) {
         AToshiAnimationRef *pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
@@ -359,7 +359,7 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
         bDone = TTRUE;
     }
     if (bDone)
-        m_iInstruction = 0;
+        m_iSeqAction = SEQACTION_NONE;
     return bDone;
 }
 

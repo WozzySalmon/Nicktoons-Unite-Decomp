@@ -320,10 +320,10 @@ void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ASandy::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (a_iUnk1 == TNULL) {
-        const TCHAR *szName = a_pUnk2->GetName();
+    if (a_iStart == TNULL) {
+        const TCHAR *szName = a_pSeq->GetName();
         if (TStringManager::String8CompareNoCase(szName, "L5_CS_TXT2") == 0) {
             ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(),
                                                           "NToons Entity Instance05", 0));
@@ -340,7 +340,7 @@ TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             }
         }
     }
-    return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
 void ASandy::OnIntroOver()

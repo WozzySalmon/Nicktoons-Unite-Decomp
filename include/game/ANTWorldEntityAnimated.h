@@ -44,9 +44,9 @@ public:
     TBOOL OnModelEvent(void *a_pOwner, void *a_pData);
 
     // The sequence events: 4 plays an animation, 10 runs a command.
-    virtual TBOOL StartInstruction(TINT a_iEvent, void *a_pEvent); // slot 5
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk); // slot 7
+    virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand); // slot 5
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
+    virtual TBOOL UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime); // slot 7
     // Detaches the entity attached at a bone.
     virtual void DetachEntity(ANTWorldEntity *a_pEntity); // slot 10
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11

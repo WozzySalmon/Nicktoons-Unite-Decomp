@@ -1305,21 +1305,21 @@ void AHoverOffset::Start() { m_iHovering = 1; }
 
 void AHoverOffset::Stop() { m_iHovering = 0; }
 
-// Slot 6, as ACalamitous's: a scripted sequence takes (a_iUnk1 != 0) or
+// Slot 6, as ACalamitous's: a scripted sequence takes (a_iStart != 0) or
 // gives back control. Taking it saves the transform and which components
 // were on in an ASSeqController slot and turns them off; giving it back
-// restores them, and the transform unless actor a_iUnk3 keeps its sequence
+// restores them, and the transform unless actor a_iActor keeps its sequence
 // position.
-TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ACrocker::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (a_iUnk1 != 0) {
+    if (a_iStart != 0) {
         if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
             m_pActorSlot->m_oSavedTransform = GetTransform();
             SetVisible(1);
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
@@ -1331,14 +1331,14 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             return TTRUE;
         }
     } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
-        m_iInstruction = 0;
+        m_iSeqAction = SEQACTION_NONE;
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
             it->SetEnabled(m_pActorSlot->m_oSavedComponents.IsBitSet(i));
             i++;
         }
-        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
+        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iActor, ASSeq::ACTOR_FLAG_NORESTOREPOS)) {
             SetMatrix(m_pActorSlot->m_oSavedTransform);
             TVector4 vDirection = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
@@ -1423,21 +1423,21 @@ TVector4 ACrocker::GetCentre()
     return v;
 }
 
-// Slot 7: a script's move instruction (mode 2) walks the boss towards the
-// instruction's point at up to 3 units a second; it is done once the boss is
+// Slot 7: a sequence's Goto command walks the boss towards the
+// command's point at up to 3 units a second; it is done once the boss is
 // within 0.1 of it on the ground plane.
-TBOOL ACrocker::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
+TBOOL ACrocker::UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime)
 {
-    if (a_iMode == 2) {
-        const TFLOAT *pfData = (const TFLOAT *)a_pInstance;
-        TVector4 vMove(pfData[3], pfData[4], pfData[5], 1.0f);
+    if (a_iType == ASSeq::COMMAND_GOTO) {
+        const ASSeq::GotoCommand *pGoto = (const ASSeq::GotoCommand *)a_pCommand;
+        TVector4 vMove(pGoto->m_fX, pGoto->m_fY, pGoto->m_fZ, 1.0f);
         ANTWorldEntity *pEntity = this;
         vMove.Multiply(-1.0f);
         vMove.x = -vMove.x;
         const TVector4 &rcPosition = pEntity->m_vTranslation;
         vMove -= rcPosition;
         if (vMove.MagnitudeSqXZ() < 0.010000001f) {
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             return TTRUE;
         }
         vMove.ClampLength(a_fDeltaTime * 3.0f);
@@ -1445,7 +1445,7 @@ TBOOL ACrocker::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fDel
         SetPosition(vMove);
         return TFALSE;
     }
-    return ANTCharEntity::UpdateInstruction(a_iMode, a_pInstance, a_fDeltaTime);
+    return ANTCharEntity::UpdateSeqCommand(a_iType, a_pCommand, a_fDeltaTime);
 }
 
 void ACrocker::SetHoverSound(TBOOL a_bOn)

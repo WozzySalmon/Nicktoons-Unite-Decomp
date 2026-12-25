@@ -61,7 +61,7 @@ public:
     virtual TFLOAT Unk7F0804EC(); // slot 125
     virtual void *CreateMotor(); // slot 135
 
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25

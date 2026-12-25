@@ -17,7 +17,7 @@ public:
     ASandy(const TCHAR *a_szName);
     virtual ~ASandy();
 
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetState(TINT a_iState, TFLOAT a_fTime = -1.0f); // slot 25
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34

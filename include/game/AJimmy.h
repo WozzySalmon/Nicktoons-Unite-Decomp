@@ -24,7 +24,7 @@ public:
     AJimmy();
     virtual ~AJimmy(); // slot 1
 
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20

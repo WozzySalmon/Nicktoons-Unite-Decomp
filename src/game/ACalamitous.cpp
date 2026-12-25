@@ -1313,20 +1313,20 @@ TBOOL ACalamitous::HasReachedMoveStart()
     return vDiff.MagnitudeSq() < 0.1f * 0.1f;
 }
 
-// Slot 6: a scripted sequence takes (a_iUnk1 != 0) or gives back control.
+// Slot 6: a scripted sequence takes (a_iStart != 0) or gives back control.
 // Taking it saves the transform and which components were on in an
 // ASSeqController slot and turns them off; giving it back restores them,
-// and the transform unless actor a_iUnk3 keeps its sequence position.
-TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+// and the transform unless actor a_iActor keeps its sequence position.
+TBOOL ACalamitous::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (a_iUnk1 != 0) {
+    if (a_iStart != 0) {
         if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
             m_pActorSlot->m_oSavedTransform = GetTransform();
             SetVisible(1);
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
@@ -1338,14 +1338,14 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             return TTRUE;
         }
     } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
-        m_iInstruction = 0;
+        m_iSeqAction = SEQACTION_NONE;
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
             it->SetEnabled(m_pActorSlot->m_oSavedComponents.IsBitSet(i));
             i++;
         }
-        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
+        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iActor, ASSeq::ACTOR_FLAG_NORESTOREPOS)) {
             SetMatrix(m_pActorSlot->m_oSavedTransform);
             TVector4 vDirection = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;

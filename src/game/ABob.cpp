@@ -1230,10 +1230,10 @@ void ABob::UpdateAttachments()
     APlayerEntity::UpdateAttachments();
 }
 
-TBOOL ABob::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ABob::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3) == TTRUE) {
-        if (a_iUnk1 != 0) {
+    if (APlayerEntity::SetInSequence(a_iStart, a_pSeq, a_iActor) == TTRUE) {
+        if (a_iStart != 0) {
             if (m_iSoaked == 1) {
                 m_iFloatingDown = 0;
                 m_iFloatingUp = 0;

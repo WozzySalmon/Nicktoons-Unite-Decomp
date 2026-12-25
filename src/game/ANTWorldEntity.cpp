@@ -1,6 +1,6 @@
 // Unit 0x7F081F8C-0x7F0848B4 (was game/ANTWorldEntity.cpp): ANTWorldEntity,
 // the base of the game's world entities (include/game/ANTWorldEntity.h):
-// its components, its sequence instructions, its markers, its level of
+// its components, its sequence commands, its markers, its level of
 // detail, and the map of named entities.
 #include <new>
 
@@ -225,55 +225,55 @@ TVector4 ANTWorldEntity::GetEyePosition()
 
 TFLOAT ANTWorldEntity::GetEyeHeight() { return m_vEntityHalfSize.y * 1.9f; }
 
-TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
+TBOOL ANTWorldEntity::StartSeqCommand(TINT a_iType, void *a_pCommand)
 {
     if (!IsIdle())
         return TFALSE;
     switch (a_iType) {
-        case 0: {
-            ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
+        case ASSeq::COMMAND_SPAWN: {
+            ASSeq::SpawnCommand *pPlace = (ASSeq::SpawnCommand *)a_pCommand;
             TVector4 vPos(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
             vPos.Multiply(-1.0f);
             vPos.x = -vPos.x;
             SetMatrix(TMatrix44::IDENTITY);
             SetPosition(vPos);
             TMatrix44 mTransform = GetTransform();
-            mTransform.RotateY2(pPlace->m_fYaw * 0.017453294f);
+            mTransform.RotateY2(pPlace->m_fDir * 0.017453294f);
             SetMatrix(mTransform);
-            m_iInstruction = a_iType;
+            m_iSeqAction = a_iType;
             break;
         }
-        case 10: {
-            ASSeq::CommandInstruction *pCommand = (ASSeq::CommandInstruction *)a_pInstruction;
+        case ASSeq::COMMAND_CUSTOM: {
+            ASSeq::CustomCommand *pCommand = (ASSeq::CustomCommand *)a_pCommand;
             if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "Hide", -1) == 0)
                 SetVisible(0);
             else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "show", -1) == 0)
                 SetVisible(1);
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             break;
         }
-        case 1:
-            m_iInstruction = 2;
+        case ASSeq::COMMAND_ROTATE:
+            m_iSeqAction = SEQACTION_TURN;
             m_fTurnTime = 0.0f;
             break;
-        case 2: {
-            ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
-            TVector4 vPos(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
+        case ASSeq::COMMAND_GOTO: {
+            ASSeq::GotoCommand *pGoto = (ASSeq::GotoCommand *)a_pCommand;
+            TVector4 vPos(pGoto->m_fX, pGoto->m_fY, pGoto->m_fZ, 1.0f);
             vPos.Multiply(-1.0f);
-            m_iInstruction = 1;
+            m_iSeqAction = SEQACTION_MOVE;
             vPos.x = -vPos.x;
             break;
         }
         default:
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             break;
     }
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ANTWorldEntity::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (a_iUnk1) {
+    if (a_iStart) {
         m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
         if (IsVisible())
             m_ucEntityBits |= 8;
@@ -281,14 +281,14 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_ucEntityBits &= ~8;
         m_pActorSlot->m_oSavedTransform = GetTransform();
         SetState(5, -1.0f);
-        m_iInstruction = 0;
+        m_iSeqAction = SEQACTION_NONE;
         SetVisible(1);
         m_pActorSlot->m_iSavedCollisionFlags = m_iCollisionFlags;
         m_iCollisionFlags = 0x240;
         return TTRUE;
     }
-    m_iInstruction = a_iUnk1;
-    if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
+    m_iSeqAction = a_iStart;
+    if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iActor, ASSeq::ACTOR_FLAG_NORESTOREPOS)) {
         SetMatrix(m_pActorSlot->m_oSavedTransform);
         TVector4 vForward = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
@@ -301,24 +301,24 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTime)
+TBOOL ANTWorldEntity::UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime)
 {
-    if (a_iMode == 1) {
-        ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
+    if (a_iType == ASSeq::COMMAND_ROTATE) {
+        ASSeq::RotateCommand *pTurn = (ASSeq::RotateCommand *)a_pCommand;
         m_fTurnTime += a_fDeltaTime;
         TMatrix44 mTransform = GetTransform();
-        mTransform.RotateY2(pTurn->m_fAngle * 0.017453294f / pTurn->m_fTime * a_fDeltaTime);
+        mTransform.RotateY2(pTurn->m_fRotY * 0.017453294f / pTurn->m_fDuration * a_fDeltaTime);
         SetMatrix(mTransform);
-        return m_fTurnTime >= pTurn->m_fTime;
+        return m_fTurnTime >= pTurn->m_fDuration;
     }
-    if (a_iMode == 2) {
-        ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
-        TVector4 vMove(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
+    if (a_iType == ASSeq::COMMAND_GOTO) {
+        ASSeq::GotoCommand *pGoto = (ASSeq::GotoCommand *)a_pCommand;
+        TVector4 vMove(pGoto->m_fX, pGoto->m_fY, pGoto->m_fZ, 1.0f);
         vMove.Multiply(-1.0f);
         vMove.x = -vMove.x;
         vMove -= GetTranslation();
         if (vMove.MagnitudeSqXZ() < 0.010000001f) {
-            m_iInstruction = 0;
+            m_iSeqAction = SEQACTION_NONE;
             return TTRUE;
         }
         vMove.ClampLength(a_fDeltaTime * 3.0f);
@@ -329,7 +329,7 @@ TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLO
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::IsIdle() { return m_iInstruction == 0; }
+TBOOL ANTWorldEntity::IsIdle() { return m_iSeqAction == SEQACTION_NONE; }
 
 TBOOL ANTWorldEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 {

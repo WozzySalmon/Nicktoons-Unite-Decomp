@@ -710,15 +710,15 @@ TFLOAT AVlad::GetAttackDelay()
     return (fHigh - fLow) * (1.0f - (fCurrent - 0.1f) / fMax + 0.1f) + fLow;
 }
 
-TBOOL AVlad::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL AVlad::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
-    if (a_iUnk1 != 0) {
+    if (a_iStart != 0) {
         if (m_pShield410->IsUp() != 0)
             m_pShield410->Lower();
     } else if (m_pShield410->IsUp() == 0) {
         m_pShield410->Raise();
     }
-    return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::SetInSequence(a_iStart, a_pSeq, a_iActor);
 }
 
 void AVlad::SetFrozen(TINT a_iUnk)

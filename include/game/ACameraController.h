@@ -40,16 +40,6 @@ public:
 };
 class AAnimatableObject;
 
-// The script command Unk7F0729AC reads: three strings from 0xC (the name and
-// its two values).
-class ACameraScriptCommand {
-public:
-    TUINT8 m_aUnk00[0xC];
-    const TCHAR *m_szName;   // 0xC
-    const TCHAR *m_szValue1; // 0x10
-    const TCHAR *m_szValue2; // 0x14
-};
-
 // The object in g_pRenderer that Unk7F0729AC writes a float to at 0x14.
 class ARendererFogView {
 public:
@@ -159,15 +149,15 @@ public:
     virtual void Unk7F07196C(void *a_pOwner, void *a_pData); // slot 83
     virtual void Unk7F071970(void *a_pOwner, void *a_pData); // slot 84
 
-    // Slot 5 (a script command, a ACameraScriptCommand for type 10): returns 1
+    // Slot 5 (a script command, an ASSeq::CustomCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.
-    virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand);
+    virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand);
 
     // Not called outside the unit.
     ACameraController(ACameraWorldView *a_pWorld);
     virtual ~ACameraController(); // slot 1: fn_7F070468
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the per-frame update
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: starts and ends the fly-through mode
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6: starts and ends the fly-through mode
     void UpdateAnimationMode(TFLOAT a_fDeltaTime);
     void UpdateFlyThroughMode(TFLOAT a_fDeltaTime);
     // Eases a_pPosition towards a_pTarget with a_pVelocity (a damped spring).

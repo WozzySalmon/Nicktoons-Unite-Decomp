@@ -8,7 +8,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelManager.h"
 #include "game/AEntityParams.h"
-#include "game/APortalCommand.h"
+#include "game/ASSeq.h"
 #include "game/AAnimatableObject.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8.h"
@@ -193,20 +193,20 @@ void APropPortal::SetPortalScale(TFLOAT a_fScale)
         SetModelUnk20(m_pPortalModel.Get(), a_fScale);
 }
 
-TBOOL APropPortal::StartInstruction(TINT a_iUnk, void *a_pUnk)
+TBOOL APropPortal::StartSeqCommand(TINT a_iType, void *a_pCommand)
 {
-    APortalCommand *pMessage = (APortalCommand *)a_pUnk;
-    if (a_iUnk == 10) {
-        if (TStringManager::String8CompareNoCase(pMessage->m_pCommand, "open") == 0) {
+    ASSeq::CustomCommand *pCommand = (ASSeq::CustomCommand *)a_pCommand;
+    if (a_iType == ASSeq::COMMAND_CUSTOM) {
+        if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "open") == 0) {
             Open();
             return TTRUE;
         }
-        if (TStringManager::String8CompareNoCase(pMessage->m_pCommand, "close") == 0) {
+        if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "close") == 0) {
             Close();
             return TTRUE;
         }
     }
-    return ANTWorldEntityAnimated::StartInstruction(a_iUnk, a_pUnk);
+    return ANTWorldEntityAnimated::StartSeqCommand(a_iType, a_pCommand);
 }
 
 void APropPortal::Open()

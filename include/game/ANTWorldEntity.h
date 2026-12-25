@@ -46,16 +46,14 @@ public:
     // Slot 4 takes the frame time (ANTWorldEntity's passes f1 on to slot 11;
     // ASSeqController's update passes it to the actors).
     virtual void TickActor(TFLOAT a_fDeltaTime) = 0;
-    // Slot 5 starts a sequence instruction for the actor (the type, then the
-    // instruction, ASSeq.h); TTRUE when the actor takes it.
-    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk) = 0;
+    // Slot 5 starts a sequence's command for the actor (its type, then the
+    // command, ASSeq.h); TTRUE when the actor takes it.
+    virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand) = 0;
     // Slot 6 starts (a_iUnk1 != 0) or ends a sequence for the actor.
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
-    // Slot 7 updates the running instruction (its type in r4, the
-    // instruction in r5, the frame time in f1). It returns TTRUE once the
-    // instruction is done (ANTCharEntity's and ACrocker's set r3; ASSeq
-    // ignores it).
-    virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor) = 0;
+    // Slot 7 updates the running command (its type, the command, the frame
+    // time). It returns TTRUE once the command is done.
+    virtual TBOOL UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime) = 0;
     // TTRUE when the entity is idle (fn_7F083348 tests the state at 0x30).
     virtual TBOOL IsIdle() = 0;
     virtual TINT Unk7F23A158(); // slot 9
@@ -122,9 +120,9 @@ public:
     void NormaliseRotation();
     virtual ~ANTWorldEntity(); // slot 1
 
-    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk); // slot 5
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
-    virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk); // slot 7
+    virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand); // slot 5
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
+    virtual TBOOL UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime); // slot 7
     virtual TBOOL IsIdle(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the overrides read f1
     // Slot 12 sets the rotation (0x50) and the translation (0x60) from a
@@ -279,8 +277,10 @@ public:
     // 0x2C: the ASSeqController slot that keeps the entity's state while a
     // scripted sequence runs (slot 6).
     struct ASSeqActorSlot *m_pActorSlot;
-    // 0x30: the running sequence instruction (0 none, 1 move, 2 turn).
-    TINT m_iInstruction;
+    // 0x30: what the running sequence has the entity do (not the command's
+    // number: a Goto command is SEQACTION_MOVE).
+    enum SeqAction { SEQACTION_NONE, SEQACTION_MOVE, SEQACTION_TURN, SEQACTION_ANIM };
+    TINT m_iSeqAction;
     TFLOAT m_fCameraDistanceSq;               // 0x34: the squared distance to the camera
     // APropCrockerValve's fn_7F129380 calls Explode on this effect.
     AIceCube *m_pIceCube;           // 0x38

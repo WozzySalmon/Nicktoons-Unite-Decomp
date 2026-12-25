@@ -30,7 +30,6 @@
 #include "game/AEnemyManager.h"
 #include "game/AWalkerBossBar.h"
 #include "game/ASpawnedEnemyView.h"
-#include "game/AWalkerEvent.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TRefCounted.h"
@@ -762,9 +761,9 @@ static void Unk7F5A44(void *a_pArg)
 // animation.
 TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
 {
-    const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pUnk;
+    const ASSeq::PlayAnimCommand *pAnim = (const ASSeq::PlayAnimCommand *)a_pUnk;
     TBOOL bDone = TFALSE;
-    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
+    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szAnimName);
     if (m_pAnimatable->IsPlayingAnimation(strName)) {
         AToshiAnimationRef *pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
@@ -784,7 +783,7 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
         bDone = TTRUE;
     }
     if (bDone)
-        m_iInstruction = 0;
+        m_iSeqAction = SEQACTION_NONE;
     return bDone;
 }
 

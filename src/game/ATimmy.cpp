@@ -866,12 +866,12 @@ void ATimmy::UpdateAttachments()
     APlayerEntity::UpdateAttachments();
 }
 
-TBOOL ATimmy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ATimmy::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     m_pRemedy560->SetRemedyVisible(0);
     m_pRemedy560->CancelRemedy();
-    if (APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
-        if (a_iUnk1 != 0) {
+    if (APlayerEntity::SetInSequence(a_iStart, a_pSeq, a_iActor) == 1) {
+        if (a_iStart != 0) {
             m_pActiveWeapon->SetVisible(0);
             m_pActiveWeapon->SetFiring(0);
             m_pAnimatable->SetVisible(0);

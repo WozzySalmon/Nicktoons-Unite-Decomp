@@ -7,7 +7,6 @@
 #include "toshi/TRef.h"
 
 class AEntityParams;
-class APortalCommand;
 
 // A portal that opens and closes (0x1A0 bytes, 16-aligned). The "fx_portal"
 // model instance at 0x18C is scaled by a five-state animation driven by
@@ -21,7 +20,7 @@ public:
     APropPortal();
     virtual ~APropPortal(); // slot 1
 
-    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk); // slot 5
+    virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand); // slot 5
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table

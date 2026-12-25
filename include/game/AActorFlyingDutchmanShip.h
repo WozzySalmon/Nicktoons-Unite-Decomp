@@ -15,8 +15,8 @@ public:
     AActorFlyingDutchmanShip();
     virtual ~AActorFlyingDutchmanShip();
 
-    virtual TBOOL StartInstruction(TINT a_iUnk, void *a_pUnk);
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3);
+    virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand);
+    virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor);
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PostCreate();                    // slot 35
     virtual void UpdateAttachments();                    // slot 55
