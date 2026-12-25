@@ -98,7 +98,7 @@ static TPString8Static s_strEntityInstance15("NToons Entity Instance15");
 static TPString8Static s_strEntityInstance111("NToons Entity Instance111");
 
 // Entity-hash callback used by the interactable's searches (UpdatePhysics,
-// Unk96). Its vtable is _vt.21ASplashDamageCallback (slot 1 is ASplashDamageCallback::Accept,
+// ApplySplashDamage). Its vtable is _vt.21ASplashDamageCallback (slot 1 is ASplashDamageCallback::Accept,
 // Unk1). The other callback, AThrownPropFunctor (include/game/AThrownPropFunctor.h, vtable
 // _vt.18AThrownPropFunctor), filters the sweep tests.
 class ASplashDamageCallback : public AEntityHashCallback {
@@ -135,9 +135,9 @@ inline TBOOL APropInteractable::IsShakable()
     return 0;
 }
 
-inline void APropInteractable::SetHurtsOnTouch(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
+inline void APropInteractable::SetHurtsOnTouch(EOnOff a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
 
-inline void APropInteractable::SetShielded(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
+inline void APropInteractable::SetShielded(EOnOff a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
 inline AGhost *APropInteractable::GetGhost() { return (AGhost *)m_iGhost; }
 
@@ -148,7 +148,7 @@ inline TINT APropInteractable::CanBeFrozen()
     return 0;
 }
 
-inline void APropInteractable::SetFreezeable(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
+inline void APropInteractable::SetFreezeable(EOnOff a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
 
 inline TINT APropInteractable::GetSplashDamage() { return m_iSplashDamage; }
 

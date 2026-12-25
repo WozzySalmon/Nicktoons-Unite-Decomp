@@ -6,7 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AWalkerShockwave.h"
 #include "game/AAnimatableObject.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AShield.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"

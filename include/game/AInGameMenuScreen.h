@@ -25,7 +25,7 @@ public:
 
     AInGameMainMenuState *m_pState; // 0x0
     AGUIMenu *m_pMenu;          // 0x4
-    TINT m_iUnk08;                  // 0x8
+    TINT m_iChoice;                  // 0x8
     T2GUIElement *m_pElement;     // 0xC
     TInputDevice *m_pDevice;        // 0x10
     const TWCHAR *m_wszName;        // 0x14

@@ -128,7 +128,7 @@ AJimmy::AJimmy()
     , m_iHeadBone(-1)
     , m_pShrinkGun(TNULL)
     , m_fOverchargeTime(0.0f)
-    , m_iUnk560(0)
+    , m_iDashStarted(0)
     , m_fShrinkGunTime(0.0f)
 {
     m_iMaxHealth = AGameplayData::ms_pSingleton->m_pHealth->m_iJimmy;
@@ -476,7 +476,7 @@ void AJimmy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEv
         }
     } else if (a_pEvent->m_strName == g_strQBackCharging.m_oString) {
         if (m_iCharging == 0) {
-            if (m_iUnk560 == 0) {
+            if (m_iDashStarted == 0) {
                 m_iAttackState = 1;
                 m_pQuarterBackGear->StopCharge();
                 m_pAnimatable->PlayAnimation(g_strQBackFire01.m_oString);
@@ -488,7 +488,7 @@ void AJimmy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEv
                 m_pQuarterBackGear->StartDash(vDirection, TFALSE);
                 SetFacingDirection(vDirection);
                 SetCallingForHelp(0);
-                m_iUnk560 = 1;
+                m_iDashStarted = 1;
             }
         } else {
             OnWeaponCharged();
@@ -1175,7 +1175,7 @@ void AJimmy::UpdateAttackButton(TINT a_iPressed)
                 m_pQuarterBackGear->StartDash(vDirection, 0);
                 SetFacingDirection(vDirection);
                 SetCallingForHelp(0);
-                m_iUnk560 = a_iPressed;
+                m_iDashStarted = a_iPressed;
             }
         }
     } else if (m_fOverchargeTime > 0.0f) {

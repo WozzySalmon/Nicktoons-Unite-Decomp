@@ -14,7 +14,6 @@
 #include "game/AGameplayData.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"
-#include "game/AWeaponFlareGunImpl.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ANTWorldEntityAnimated.h"

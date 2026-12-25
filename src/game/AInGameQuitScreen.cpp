@@ -23,7 +23,7 @@
 AInGameQuitScreen::AInGameQuitScreen(AInGameMainMenuState *a_pState)
     : AInGameMenuScreen(a_pState, 1), m_pPictures(TNULL), m_pBar(TNULL), m_fShownTime(0.0f), m_pControllerPicture(TNULL)
 {
-    m_iUnk08 = 1;
+    m_iChoice = 1;
     m_pSelf = this;
 }
 
@@ -117,7 +117,7 @@ void AInGameQuitScreen::Close()
 TBOOL AInGameQuitScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_iCommand == 1 && m_fShownTime > 1.0f) {
-        m_iUnk08 = 0;
+        m_iChoice = 0;
         return TTRUE;
     }
     return TTRUE;
@@ -126,8 +126,8 @@ TBOOL AInGameQuitScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::
 void AInGameQuitScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
-    if (m_iUnk08 == 0) {
+        m_iChoice = 0;
+    if (m_iChoice == 0) {
         ASoundManager::ms_pSingleton->Reset();
         AMusicManager::ms_pSingleton->CheckPlaying();
         m_pState->RequestClose();
@@ -155,5 +155,5 @@ void AInGameQuitScreen::OnDeactivate()
 
 void AInGameQuitScreen::MessageOkCallback(AInGameQuitScreen **a_ppScreen)
 {
-    (*a_ppScreen)->m_iUnk08 = 0;
+    (*a_ppScreen)->m_iChoice = 0;
 }

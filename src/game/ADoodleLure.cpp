@@ -85,7 +85,7 @@ void ADoodleLure::CreateAnimations()
     m_pAnimations = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     ANamedAnimation *pFirst = m_pAnimations;
-    oVec.m_iUnk10 = 0;
+    oVec.m_iLoop = 0;
 
     {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
@@ -95,7 +95,7 @@ void ADoodleLure::CreateAnimations()
 
     ANamedAnimation *pAnim = new ANamedAnimation(&g_oGlobalAllocator);
     m_pLureAnimation = pAnim;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         pAnim->Create(&g_strLure, oRef.Get()->GetSkeleton(), oVec);

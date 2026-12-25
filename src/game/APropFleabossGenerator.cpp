@@ -8,7 +8,6 @@
 #include "game/APropFleabossGenerator.h"
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AModelManager.h"
 
 extern TPString8 g_strGeneratorSparks;

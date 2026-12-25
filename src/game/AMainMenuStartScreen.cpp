@@ -13,7 +13,7 @@
 #include "game/AGameStateController.h"
 
 // The save/load menu object the third step opens (0xB0 bytes, vtable
-// 0x80044700). Its code is inline: only its destructor and Unk17 are out
+// 0x80044700). Its code is inline: only its destructor and OnRemoval are out
 // of line, after the screen's code.
 class AFrontEndCardCheck : public SaveLoadSKU {
 public:

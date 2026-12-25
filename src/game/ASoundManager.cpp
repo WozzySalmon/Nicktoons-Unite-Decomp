@@ -1164,10 +1164,10 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
         pCommand->m_iType = a_iType;
         pCommand->m_pSample = a_pSample;
         pCommand->m_pPart = a_pPart;
-        pCommand->m_iUnk10 = a_iUnk1;
+        pCommand->m_iFlags = a_iUnk1;
         pCommand->m_pVoice = a_pVoice;
         pCommand->m_fEndTime = GetDelta() + a_fTime;
-        pCommand->m_iUnk2C = a_iUnk2;
+        pCommand->m_iTrack = a_iUnk2;
         AddEventToCue(a_pVoice, pCommand);
     }
     return pCommand;
@@ -1182,11 +1182,11 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
         pCommand->m_iType = a_iType;
         pCommand->m_pSample = a_pSample;
         pCommand->m_pPart = a_pPart;
-        pCommand->m_iUnk10 = a_iUnk1;
+        pCommand->m_iFlags = a_iUnk1;
         pCommand->m_vValue.x = a_fValue;
         pCommand->m_pVoice = a_pVoice;
         pCommand->m_fEndTime = GetDelta() + a_fTime;
-        pCommand->m_iUnk2C = a_iUnk2;
+        pCommand->m_iTrack = a_iUnk2;
         AddEventToCue(a_pVoice, pCommand);
     }
     return pCommand;
@@ -1201,13 +1201,13 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
         pCommand->m_iType = a_iType;
         pCommand->m_pSample = a_pSample;
         pCommand->m_pPart = a_pPart;
-        pCommand->m_iUnk10 = a_iUnk1;
+        pCommand->m_iFlags = a_iUnk1;
         pCommand->m_pVoice = a_pVoice;
         pCommand->m_vValue.x = a_rcPosition.x;
         pCommand->m_vValue.y = a_rcPosition.y;
         pCommand->m_vValue.z = a_rcPosition.z;
         pCommand->m_fEndTime = GetDelta() + a_fTime;
-        pCommand->m_iUnk2C = a_iUnk2;
+        pCommand->m_iTrack = a_iUnk2;
         AddEventToCue(a_pVoice, pCommand);
     }
     return pCommand;
@@ -1471,7 +1471,7 @@ void ASoundManager::EventHandler_PlayAudio(ASoundCommand *a_pCommand)
         pPart->m_fVolume = a_pCommand->m_vValue.x * pVoice->m_fVolume;
         TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
         ASoundSample *pSample = pPart->m_pSample;
-        pPart->m_iFlags = a_pCommand->m_iUnk10;
+        pPart->m_iFlags = a_pCommand->m_iFlags;
         pPart->m_iFrequency = pSample->m_iFrequency * a_pCommand->m_vValue.y;
         TINT iHandle = pSample->m_pBank->GetRawHandle(pSample->m_iIndex);
         fn_7F2DBDB4(iHandle, (pPart->m_iFlags & 2) ? 2 : 1);
@@ -1501,14 +1501,14 @@ void ASoundManager::EventHandler_PlayAudio(ASoundCommand *a_pCommand)
             }
             for (T2DList<ASoundCallback>::Iterator it = pVoice->m_aCallbacks[0].Begin(); it != pVoice->m_aCallbacks[0].End(); ++it)
                 it->m_pfnCallback(TNULL, pVoice - m_oVoices.m_aVoices, it->m_pData);
-            if (a_pCommand->m_iUnk2C != -1) {
+            if (a_pCommand->m_iTrack != -1) {
                 TINT *pLoops = pVoice->m_oLoops.m_aItems;
-                TINT iLoops = pLoops[a_pCommand->m_iUnk2C];
+                TINT iLoops = pLoops[a_pCommand->m_iTrack];
                 if (iLoops == -1) {
                     TINT iFirst = 0;
-                    for (TINT i = 0; a_pCommand->m_iUnk2C > i; i++)
+                    for (TINT i = 0; a_pCommand->m_iTrack > i; i++)
                         iFirst += pSound->m_oTrackSizes.m_aItems[i];
-                    TINT iEnd = iFirst + pSound->m_oTrackSizes.m_aItems[a_pCommand->m_iUnk2C];
+                    TINT iEnd = iFirst + pSound->m_oTrackSizes.m_aItems[a_pCommand->m_iTrack];
                     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
                         if (!fn_7F2DA198(it->m_iChannel)) {
                             ASoundVoicePart *pDone = it;
@@ -1517,13 +1517,13 @@ void ASoundManager::EventHandler_PlayAudio(ASoundCommand *a_pCommand)
                             m_oPartPool.Delete(pDone);
                         }
                     }
-                    CreatePlaySoundEvent(pVoice, a_pCommand->m_iUnk2C, iFirst, iEnd, a_pCommand->m_iUnk10, 0.1f, 0);
+                    CreatePlaySoundEvent(pVoice, a_pCommand->m_iTrack, iFirst, iEnd, a_pCommand->m_iFlags, 0.1f, 0);
                 } else if (iLoops > 0) {
-                    pLoops[a_pCommand->m_iUnk2C] = iLoops - 1;
+                    pLoops[a_pCommand->m_iTrack] = iLoops - 1;
                     TINT iFirst = 0;
-                    for (TINT i = 0; a_pCommand->m_iUnk2C > i; i++)
+                    for (TINT i = 0; a_pCommand->m_iTrack > i; i++)
                         iFirst += pSound->m_oTrackSizes.m_aItems[i];
-                    CreatePlaySoundEvent(pVoice, a_pCommand->m_iUnk2C, iFirst, iFirst + pSound->m_oTrackSizes.m_aItems[a_pCommand->m_iUnk2C], a_pCommand->m_iUnk10, -1.0f, 0);
+                    CreatePlaySoundEvent(pVoice, a_pCommand->m_iTrack, iFirst, iFirst + pSound->m_oTrackSizes.m_aItems[a_pCommand->m_iTrack], a_pCommand->m_iFlags, -1.0f, 0);
                 }
             }
         } else {
@@ -1545,7 +1545,7 @@ void ASoundManager::EventHandler_PlayStream(ASoundCommand *a_pCommand)
         pPart->m_fVolume = a_pCommand->m_vValue.x * pVoice->m_fVolume;
         TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
         pPart->m_iFrequency = pPart->m_pSample->m_iFrequency;
-        pPart->m_iFlags = a_pCommand->m_iUnk10 & ~0x20;
+        pPart->m_iFlags = a_pCommand->m_iFlags & ~0x20;
         if (m_oStreamPool.HasFreeObjects()) {
             ASoundStream *pStream = m_oStreamPool.New<ASoundStream>();
             pPart->m_iChannel = -1;
@@ -1656,7 +1656,7 @@ void ASoundManager::ShutdownFMOD()
 }
 
 ASoundCommand::ASoundCommand()
-    : m_iType(0), m_fEndTime(0.0f), m_iUnk10(0), m_pVoice(TNULL), m_pSample(TNULL), m_pPart(TNULL), m_iUnk2C(-1)
+    : m_iType(0), m_fEndTime(0.0f), m_iFlags(0), m_pVoice(TNULL), m_pSample(TNULL), m_pPart(TNULL), m_iTrack(-1)
 {
 }
 

@@ -19,7 +19,7 @@
 #include "game/AVibrationManager.h"
 #include "game/AEnemy.h"
 #include "game/AEnemyBoss.h"
-#include "game/AJellyFishHarvester.h"
+#include "game/AWeaponShrinkGunTargets.h"
 #include "game/AWeapon.h"
 #include "game/AMotorComponent.h"
 #include "game/AEntityComponentList.h"
@@ -30,7 +30,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AAINavigator.h"
-#include "game/TMathAngleBetweenXZ.h"
+#include "toshi/TVector4.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/AVoiceData.h"
@@ -830,7 +830,7 @@ void APlayerEntity::UpdateAttackButton(TINT a_iPressed)
     if (IsResized() != 0) {
         if (a_iPressed == 0) {
             TINT iReady = 0;
-            if (m_iUnk52C != 0 && CanGrow() != 0) {
+            if (m_iGrowsBack != 0 && CanGrow() != 0) {
                 iReady = 1;
             }
             if (iReady == 0) {
@@ -961,7 +961,7 @@ TBOOL APlayerEntity::CanUseWeapon()
     }
     if (IsResized()) {
         TBOOL bAllowed = TFALSE;
-        if (m_iUnk52C != 0 && ANTCharEntity::CanGrow()) {
+        if (m_iGrowsBack != 0 && ANTCharEntity::CanGrow()) {
             bAllowed = TTRUE;
         }
         if (!bAllowed) {
@@ -1874,7 +1874,7 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
     }
     if (!IsMoveState(a_iState) && !IsJumpState(a_iState) && a_iState != 2 && IsResized()) {
         TBOOL bAllowed = TFALSE;
-        if (m_iUnk52C != 0 && ANTCharEntity::CanGrow()) {
+        if (m_iGrowsBack != 0 && ANTCharEntity::CanGrow()) {
             bAllowed = TTRUE;
         }
         if (bAllowed) {
@@ -2150,7 +2150,7 @@ ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
     TINT iFlag = 0;
     if (IsResized() != 0) {
         TINT iReady = 0;
-        if (m_iUnk52C != 0 && CanGrow() != 0) {
+        if (m_iGrowsBack != 0 && CanGrow() != 0) {
             iReady = 1;
         }
         if (iReady != 0) {
@@ -3710,7 +3710,7 @@ void APlayerEntity::Shrink(TINT a_iShrink)
 {
     if (IsResized() != 0) {
         TINT iReady = 0;
-        if (m_iUnk52C != 0 && CanGrow() != 0) {
+        if (m_iGrowsBack != 0 && CanGrow() != 0) {
             iReady = 1;
         }
         if (iReady == 0 && a_iShrink != 0) {
@@ -3721,7 +3721,7 @@ void APlayerEntity::Shrink(TINT a_iShrink)
         return;
     m_fShrunkTime = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkTime;
     SetScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkScale);
-    m_iUnk52C = a_iShrink;
+    m_iGrowsBack = a_iShrink;
     AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 0, 2, 4, 0);
 }
 

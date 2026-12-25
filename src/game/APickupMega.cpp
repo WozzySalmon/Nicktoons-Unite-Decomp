@@ -88,7 +88,7 @@ void APickupMega::CreateAnimations()
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }

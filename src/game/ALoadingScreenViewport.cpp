@@ -87,7 +87,7 @@ ALoadingScreenViewport::ALoadingScreenViewport()
 }
 
 // The empty overrides are in the order of the vtable slots they fill
-// (Unk05, Unk06, BeginSKU; ChangeSKU after EndSKU).
+// (ChangeSKU after EndSKU).
 void ALoadingScreenViewport::InitialiseSKU()
 {
 }

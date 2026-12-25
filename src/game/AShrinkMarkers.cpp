@@ -15,7 +15,7 @@ const char *AShrinkMarkers_Stripped() { return ""; }
 #include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AEnemy.h"
-#include "game/AJellyFishHarvester.h"
+#include "game/AWeaponShrinkGunTargets.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
 #include "game/AGameplayData.h"
@@ -23,7 +23,7 @@ const char *AShrinkMarkers_Stripped() { return ""; }
 #include "game/AShrinkMarker.h"
 
 // ADanny::ms_oClass. Not through game/ADanny.h: its headers leave the
-// ARibbonParticlesView effect names in this unit's .rodata, which the original's
+// ARibbonParticles effect names in this unit's .rodata, which the original's
 // doesn't have.
 
 AShrinkMarkers::AShrinkMarkers(ANTWorldEntity *a_pOwner)

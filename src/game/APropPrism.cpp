@@ -6,7 +6,7 @@
 // header that does.
 #include "toshi/TRenderName.h"
 #include "game/APropPrism.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ASoundManager.h"
 #include "game/AApplication.h"

@@ -70,7 +70,7 @@ public:
     TINT m_iDamageLeft;                          // 0xA70
     TINT m_iCurrentPoint;                          // 0xA74: the current point index
     TFLOAT m_fPhaseTime;                        // 0xA78
-    TFLOAT m_fUnkA7C;                        // 0xA7C
+    TFLOAT m_fFidgetTime;                        // 0xA7C
     TVector4 m_vStepDirection;                      // 0xA80
     TINT m_iCaughtPlayer;                          // 0xA90
     ANTWorldEntity *m_pRoofPoint;            // 0xA94

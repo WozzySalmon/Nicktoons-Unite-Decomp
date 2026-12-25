@@ -4,7 +4,7 @@
 #include "game/APickupSmall.h"
 
 // A small health pickup (0x250 bytes, same size as APickupSmall). It adds one
-// virtual override, Unk73, which returns 10. The code is in
+// virtual override, GetAmount, which returns 10. The code is in
 // src/game/APickupHealth.cpp.
 class APickupHealth : public APickupSmall {
     TDECLARE_CLASS();

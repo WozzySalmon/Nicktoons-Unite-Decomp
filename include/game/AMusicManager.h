@@ -46,7 +46,7 @@ struct AMusicPosition {
     TINT m_iUnk14;
 };
 
-// The manager at g_pMusicManagerView (0x48 bytes): it plays one music track at a
+// The manager at AMusicManager::ms_pSingleton (0x48 bytes): it plays one music track at a
 // time through the sound manager and runs a queue of fade commands.
 class AMusicManager : public TStaticSingletonCleared<AMusicManager> {
 public:

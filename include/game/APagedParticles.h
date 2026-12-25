@@ -11,8 +11,8 @@ public:
     virtual void SetCount(TINT a_iCount);   // slot 6
     virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB) // slot 8
     {
-        m_fUnk68 = a_fA;
-        m_fUnk64 = a_fB;
+        m_fEndSize = a_fA;
+        m_fStartSize = a_fB;
     }
     virtual void InitParticles(); // slot 12: pure in the base
     virtual void Reset();                   // slot 13
@@ -26,9 +26,9 @@ public:
     TUnkVec4Pages m_oPositions;   // 0x30
     TUnkFloatPages m_oAges;       // 0x40
     TUnkColourPages m_oColours;   // 0x50
-    TFLOAT m_fUnk60;              // 0x60
-    TFLOAT m_fUnk64;              // 0x64
-    TFLOAT m_fUnk68;              // 0x68
+    TFLOAT m_fAgeSpeed;              // 0x60
+    TFLOAT m_fStartSize;              // 0x64
+    TFLOAT m_fEndSize;              // 0x68
     TINT m_iUnk6C;                // 0x6C
 };
 

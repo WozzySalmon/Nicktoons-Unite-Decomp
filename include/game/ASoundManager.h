@@ -219,12 +219,12 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
 
     TINT m_iType;                // 0x8
     TFLOAT m_fEndTime;           // 0xC
-    TINT m_iUnk10;               // 0x10
+    TINT m_iFlags;               // 0x10
     struct ASoundVoice *m_pVoice; // 0x14
     ASoundSample *m_pSample;     // 0x18
     ASoundVoicePart *m_pPart;    // 0x1C
     TVector3 m_vValue;           // 0x20: the new volume or pitch (x), or position
-    TINT m_iUnk2C;               // 0x2C
+    TINT m_iTrack;               // 0x2C
 };
 
 // Orders a voice's commands by start time (OpenBarnyard's

@@ -9,7 +9,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 #include "game/APropPrismMain.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ASoundManager.h"
 #include "game/AApplication.h"

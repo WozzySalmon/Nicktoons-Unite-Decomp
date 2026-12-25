@@ -57,7 +57,7 @@ public:
 
 // The first screen of the main menu (0x20 bytes, game/AMainMenuStartScreen.cpp):
 // three entries (text 0x119, 0xFA and 0x10F); each sets m_iStep to the
-// step Unk06 takes next.
+// step Update takes next.
 class AMainMenuStartScreen : public AMainMenuScreen {
 public:
     AMainMenuStartScreen(AFrontEndMainMenuState *a_pState);
@@ -270,7 +270,7 @@ class ASaveFile;
 // The save-slot screens' base (game/ASaveSlotScreen.cpp): a menu of the three
 // slots of a_pMemory's save data, each showing its level, its icon and
 // two numbers. Choosing a slot stores its number in m_iSlot and calls
-// Unk12. When the menu closes, it deletes a_pMemory and goes back to
+// OnSlotChosen. When the menu closes, it deletes a_pMemory and goes back to
 // ASaveLoadScreen. With a_bDisableEmpty, empty slots can't be chosen.
 class ASaveSlotScreen : public AMainMenuScreen {
 public:
@@ -374,8 +374,8 @@ public:
 
 // The save/load screen (0x2C bytes, game/ASaveLoadScreen.cpp): two entries,
 // save (text 0xF6) and load (0x11C), under the title 0xF5. Each makes new
-// save data (m_pMemory) and opens a save/load object on it, which calls
-// Unk10 with the next step when it is done. With a_bCheck, the save
+// save data (m_pMemory) and opens a save/load object on it, which reports
+// the next step to this screen when it is done. With a_bCheck, the save
 // entry's step (2) starts at once.
 class ASaveLoadScreen : public AMainMenuScreen {
 public:

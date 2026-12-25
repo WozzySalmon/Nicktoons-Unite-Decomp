@@ -42,7 +42,7 @@
 AInGamePauseScreen::AInGamePauseScreen(AInGameMainMenuState *a_pState)
     : AInGameMenuScreen(a_pState, 5), m_pPlayerIcons(TNULL)
 {
-    m_iUnk08 = 3;
+    m_iChoice = 3;
     m_pSelf = this;
 }
 
@@ -105,7 +105,7 @@ TBOOL AInGamePauseScreen::ProcessCommand(TINT a_iCommand, const TInputInterface:
     TInputDevice *pSource = a_pEvent->m_pSource;
     if (m_pDevice == pSource) {
         if (a_iCommand == 7)
-            m_iUnk08 = 0;
+            m_iChoice = 0;
         return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
     }
     return TFALSE;
@@ -114,9 +114,9 @@ TBOOL AInGamePauseScreen::ProcessCommand(TINT a_iCommand, const TInputInterface:
 void AInGamePauseScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iChoice = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iChoice) {
     case 0:
         SetMenuMusic(0);
         SetMenuPaused(0);
@@ -151,17 +151,17 @@ void AInGamePauseScreen::OnDeactivate()
 
 void AInGamePauseScreen::OnEntry0(AInGameOptionsEntry *a_pEntry)
 {
-    a_pEntry->m_pScreen->m_iUnk08 = 0;
+    a_pEntry->m_pScreen->m_iChoice = 0;
 }
 
 void AInGamePauseScreen::OnEntry1(AInGameOptionsEntry *a_pEntry)
 {
-    a_pEntry->m_pScreen->m_iUnk08 = 1;
+    a_pEntry->m_pScreen->m_iChoice = 1;
 }
 
 void AInGamePauseScreen::OnEntry2(AInGameOptionsEntry *a_pEntry)
 {
-    a_pEntry->m_pScreen->m_iUnk08 = 2;
+    a_pEntry->m_pScreen->m_iChoice = 2;
 }
 
 TFLOAT AInGamePauseScreen::UnkStripped(TFLOAT a_fValue)

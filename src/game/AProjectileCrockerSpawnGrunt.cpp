@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectileCrockerSpawnGrunt.h"
 #include "game/ANTWorldEntity.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/AEnemyManager.h"
 #include "toshi/TQuaternion.h"

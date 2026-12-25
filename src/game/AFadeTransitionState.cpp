@@ -27,10 +27,10 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
     m_fStepTime = m_fStepTime + a_fDeltaTime;
     switch (m_iStep) {
     case 0:
-        m_iUnk60 = 0;
+        m_iFadeInStarted = 0;
         break;
     case 1:
-        m_iUnk60 = 0;
+        m_iFadeInStarted = 0;
         SetFadeAlpha(m_fStepTime * 1.4285715f);
         if (m_fStepTime >= 0.7f) {
             OnFadeOutDone();
@@ -40,7 +40,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        m_iUnk60 = 0;
+        m_iFadeInStarted = 0;
         m_fStepTime = 0.0f;
         g_oTheApp.SetPaused(1);
         ALevelWorld::ms_pSingleton->Update(a_fDeltaTime);
@@ -48,9 +48,9 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iStep = 3;
         break;
     case 3:
-        if (m_iUnk60 == 0) {
+        if (m_iFadeInStarted == 0) {
             OnFadeInStart();
-            m_iUnk60 = 1;
+            m_iFadeInStarted = 1;
         }
         SetFadeAlpha(1.0f - m_fStepTime * 1.4285715f);
         if (m_fStepTime >= 0.7f) {

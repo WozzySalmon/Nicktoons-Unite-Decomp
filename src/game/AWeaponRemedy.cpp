@@ -5,14 +5,12 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AGameplayData.h"
 #include "game/AModelManager.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"
 #include "game/AEntityHash.h"
 #include "game/APowerupEffectManager.h"
 #include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AWeaponFlareGunImpl.h"
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
@@ -352,17 +350,17 @@ void AWeaponRemedy::CreateAnimations()
 
     m_pIdleAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oUnk;
-    oUnk.m_iUnk10 = 0;
+    oUnk.m_iLoop = 0;
     m_pIdleAnimation->Create(&g_strAnimIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pIdleAnimation);
 
     m_pLoopAnimation = new ANamedAnimation(&g_oGlobalAllocator);
-    oUnk.m_iUnk10 = 0;
+    oUnk.m_iLoop = 0;
     m_pLoopAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pLoopAnimation);
 
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
-    oUnk.m_iUnk10 = 0;
+    oUnk.m_iLoop = 0;
     m_pAnimation->Create(&g_strAnimOpen, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pAnimation);
 }

@@ -72,7 +72,7 @@ public:
     TINT m_iLoop;           // 0x174
     TINT m_iSnap;           // 0x178
     TUINT8 m_aUnk17C[4];      // 0x17C
-    TVector4 m_vUnk180;       // 0x180
+    TVector4 m_vStepOffset;       // 0x180
     TFLOAT m_fSpeed;         // 0x190
     TINT m_iEntry;           // 0x194
     TINT m_iMoving;           // 0x198
@@ -83,7 +83,7 @@ public:
     TINT m_iMoveMode;           // 0x1D0
     AAxisArrival m_oArrived; // 0x1D4
     TVector4 m_vStep;       // 0x1E0
-    TINT m_iUnk1F0;           // 0x1F0
+    TINT m_iMoved;           // 0x1F0
     TINT m_iNumSteps;           // 0x1F4
     TINT m_iTurningBack;           // 0x1F8
     TINT m_iWaiting;           // 0x1FC

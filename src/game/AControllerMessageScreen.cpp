@@ -186,7 +186,7 @@ TBOOL AControllerMessageScreen::RejoinDevice(ADeviceCommand a_oCommand)
     TINT iPlayer = 5;
     pManager->TakeLost(a_oCommand, &iPlayer);
     if (APlayerManager::IsSingletonCreated() == TTRUE)
-        APlayerManager::ms_pSingleton->SetController(iPlayer, AInputDeviceManager::ms_pSingleton->FindDevice(a_oCommand.m_iUnk04, a_oCommand.m_iPort));
+        APlayerManager::ms_pSingleton->SetController(iPlayer, AInputDeviceManager::ms_pSingleton->FindDevice(a_oCommand.m_iSubPort, a_oCommand.m_iPort));
     ADeviceCommand oNext;
     ClearCommand(&oNext);
     if (pManager->m_oLostDevices.IsEmpty() == TTRUE)

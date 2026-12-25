@@ -22,7 +22,7 @@
 #include "game/ABossData.h"
 #include "game/AProjectileManager.h"
 #include "game/AEnemyManager.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/APlayerManager.h"
 #include "game/ACameraController.h"
 #include "game/ACrockerStages.h"
@@ -225,7 +225,7 @@ ACrocker::ACrocker()
     , m_pShieldEffectA(TNULL)
     , m_pShieldEffectB(TNULL)
     , m_oWanderOffset(1.2f, 3.0f, 0.3f, 30.0f)
-    , m_bUnk630(TTRUE)
+    , m_bVulnerable(TTRUE)
     , m_iUnk634(0)
     , m_iStageComplete(0)
     , m_pWaypoints(TNULL)
@@ -448,10 +448,10 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     case 0x98:
     case 0x99:
     case 0x9A:
-        m_bUnk630 = TFALSE;
+        m_bVulnerable = TFALSE;
         break;
     case 0x97:
-        m_bUnk630 = TTRUE;
+        m_bVulnerable = TTRUE;
         break;
     case 0x9B:
         m_vAimPoint.y -= a_fDeltaTime * 7.0f;
@@ -626,9 +626,9 @@ void ACrocker::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosi
     case 0xA0:
         return;
     }
-    if (!m_bUnk630)
+    if (!m_bVulnerable)
         return;
-    m_bUnk630 = TFALSE;
+    m_bVulnerable = TFALSE;
     m_iHealth -= GetAttackDamage(a_iMessage);
     if (m_iHealth <= 0) {
         m_iHealth = 0;
@@ -776,13 +776,13 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 2:
         m_iAction = 0;
-        m_bUnk630 = TTRUE;
+        m_bVulnerable = TTRUE;
         m_pHover->Start();
         m_bFacingLocked = TFALSE;
         break;
     case 1: {
         // Flies left or right, whichever side the behaviour's target is on.
-        m_bUnk630 = TTRUE;
+        m_bVulnerable = TTRUE;
         TVector4 vTarget;
         GetBehaviour(this)->GetWaypointPosition(vTarget);
         const TVector4 &rcPosition = m_vTranslation;

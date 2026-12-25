@@ -4,8 +4,8 @@
 #include "game/ANTGameState.h"
 
 // The base of the mini-game states (0x5C bytes). While m_bRunning is set
-// (from the start), OnUpdate stops when the pure Unk27 returns TFALSE
-// (the derived classes' Unk27 use the frame time).
+// (from the start), OnUpdate stops when the pure UpdateGame returns TFALSE
+// (the derived classes' UpdateGame use the frame time).
 // OnUpdate is inline, emitted after the static initialiser. The code is
 // in src/game/AMiniGameState.cpp.
 class AMiniGameState : public ANTGameState {

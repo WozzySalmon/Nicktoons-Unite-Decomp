@@ -37,8 +37,8 @@ TBOOL AInGameTwoEntryScreen::ProcessCommand(TINT a_iCommand, const TInputInterfa
 void AInGameTwoEntryScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
-    if (m_iUnk08 == 0) {
+        m_iChoice = 0;
+    if (m_iChoice == 0) {
         m_pState->RequestQuit();
         SwitchTo(TNULL);
         g_oTheApp.SetPaused(0);
@@ -56,5 +56,5 @@ void AInGameTwoEntryScreen::OnDeactivate()
 
 void AInGameTwoEntryScreen::ResumeCallback(AInGameTwoEntryScreen **a_ppScreen)
 {
-    (*a_ppScreen)->m_iUnk08 = 0;
+    (*a_ppScreen)->m_iChoice = 0;
 }

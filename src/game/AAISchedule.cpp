@@ -10,7 +10,7 @@
 #include "game/AAIDefaultSchedules.h"
 #include "game/AAINavigator.h"
 #include "game/AEnemy.h"
-#include "game/AJellyFishHarvester.h"
+#include "game/AWeaponShrinkGunTargets.h"
 #include "game/AMotorComponent.h"
 #include "game/ANTCharEntity.h"
 #include "game/APlayerEntity.h"

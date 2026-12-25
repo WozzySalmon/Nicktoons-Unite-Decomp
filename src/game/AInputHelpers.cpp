@@ -10,7 +10,7 @@
 // Fills in a command for no device (the first word is set by the caller).
 static inline void InitNoDevice(ADeviceCommand *a_pCommand)
 {
-    a_pCommand->m_iUnk04 = -1;
+    a_pCommand->m_iSubPort = -1;
     a_pCommand->m_iCommand = 7;
     a_pCommand->m_pDevice = TNULL;
 }

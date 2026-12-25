@@ -12,7 +12,6 @@
 #include "game/AParticle.h"
 #include "game/ARandom.h"
 #include "game/ATimmyWeapon.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 
@@ -310,7 +309,7 @@ void AProjectileDoomsdayLaser::CreateAnimations()
 {
     m_pMissileAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pMissileAnimation->Create(&g_strAnimLoop, m_pMissile->GetModelRef()->GetSkeleton(), oVec);
     m_pMissile->m_oAnimations.GetNamedAnimationSet()->AddAnimation(m_pMissileAnimation);
 }

@@ -270,6 +270,6 @@ inline TBOOL AFlareCollisionFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 }
 
 
-// Stand-in for a stripped function: its -1.0f sits after Unk08's constant,
+// Stand-in for a stripped function: its -1.0f sits after GetShadowHeight's constant,
 // before the vtables.
 static TSTRIPPED void AProjectileFlare_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

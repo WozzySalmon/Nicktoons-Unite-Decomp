@@ -8,7 +8,7 @@
 #include "game/AFxTorch.h"
 #include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ASoundManager.h"
 #include "game/AEntityParams.h"
 #include "game/AApplication.h"

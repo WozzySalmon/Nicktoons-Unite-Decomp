@@ -5,7 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TUtil.h"
 #include "toshi/TPString8.h"
-#include "game/AWeaponFlareGunImpl.h"
+#include "game/AGameplayData.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/AWeaponManager.h"

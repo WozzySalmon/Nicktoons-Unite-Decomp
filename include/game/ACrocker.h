@@ -126,7 +126,7 @@ public:
     TVector4 m_vFallVelocity;                    // 0x600
     TVector4 m_vAimPoint;                    // 0x610: aim point
     TVector4 m_vAimDirection;                    // 0x620: aim direction
-    TBOOL m_bUnk630;                       // 0x630
+    TBOOL m_bVulnerable;                       // 0x630
     TINT m_iUnk634;                        // 0x634
     TINT m_iStageComplete;                        // 0x638
     TFLOAT m_fTargetHeight;                      // 0x63C

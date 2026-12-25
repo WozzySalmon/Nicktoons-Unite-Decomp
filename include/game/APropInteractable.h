@@ -19,7 +19,7 @@ class ACollisionObject;
 class AModelInstance;
 class AGhost;
 
-enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
+enum EOnOff { EOnOff_Off = 0, EOnOff_On = 1 };
 
 // The flags word at 0x1D0 (a one-word bit set, Toshi's TBitField<32>). The
 // constructor clears it with a loop that counts down. The setter takes a bit
@@ -101,11 +101,11 @@ public:
     virtual TINT CanBePickedUp(); // slot 88 (AInteractionMarkers tests the result)
     virtual TBOOL IsPickupHitAttack(TINT a_iAttack); // slot 89
     virtual TBOOL IsShakable(); // slot 90, inline
-    virtual void SetHurtsOnTouch(TUnk7F16810C a_eUnk); // slot 91, inline
-    virtual void SetShielded(TUnk7F16810C a_eUnk); // slot 92, inline
+    virtual void SetHurtsOnTouch(EOnOff a_eUnk); // slot 91, inline
+    virtual void SetShielded(EOnOff a_eUnk); // slot 92, inline
     virtual AGhost *GetGhost(); // slot 93, inline: m_iGhost
     virtual TBOOL SetGhost(AGhost *a_pGhost); // slot 94: sets m_iGhost if it's 0
-    virtual void SetFreezeable(TUnk7F16810C a_eUnk); // slot 95, inline
+    virtual void SetFreezeable(EOnOff a_eUnk); // slot 95, inline
     // Tells the entities in the splash radius (m_fSplashDamageRadius) that it hit them.
     virtual void ApplySplashDamage(); // slot 96
     virtual TINT GetSplashDamage(); // slot 97, inline
@@ -222,7 +222,5 @@ public:
     TUINT8 m_aUnk364[0xC]; // 0x364..0x36F
 };
 
-
-// Unk87 and the inline Unk91/92/95 are defined in game/APropInteractable.cpp.
 
 #endif

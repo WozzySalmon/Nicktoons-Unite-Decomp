@@ -9,7 +9,7 @@
 #include "toshi/TPString8.h"
 #include "game/ABobShieldImpact.h"
 #include "game/AShieldBob.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AParticleManager.h"
 #include "game/ARandom.h"

@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TRef.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AProjectileManager.h"
 #include "game/AGameplayData.h"
 #include "game/ADoodleBobPool.h"

@@ -230,6 +230,6 @@ void AProjectileGhostFist::SetSpiralSpeed(TFLOAT a_fValue)
     m_fSpiralSpeed = a_fValue;
 }
 
-// Stand-in for a stripped function: its -1.0f sits after Unk03's constants,
+// Stand-in for a stripped function: its -1.0f sits after Update's constants,
 // before the vtable.
 static TSTRIPPED void AProjectileGhostFist_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

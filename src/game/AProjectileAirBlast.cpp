@@ -199,7 +199,7 @@ void AProjectileAirBlast::CreateAnimations()
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 0;
+    oVec.m_iLoop = 0;
     m_pAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }

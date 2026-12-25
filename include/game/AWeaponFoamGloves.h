@@ -11,7 +11,6 @@
 #include "game/AParticleManager.h"
 #include "toshi/TModelSceneObject.h"
 #include "game/AMissileEffect.h"
-#include "game/AWeaponFlareGunImpl.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"

@@ -3,8 +3,8 @@
 
 #include "game/AGameState.h"
 
-// The base of the front end's states (0x58 bytes, no members of its own). Unk13
-// is inline, emitted after the static initialiser; Unk25 is the same test as
+// The base of the front end's states (0x58 bytes, no members of its own). UpdatesWhilePaused
+// is inline, emitted after the static initialiser; IsNotGameState is the same test as
 // ANTGameState::IsNotGameState. The code is in src/game/AFrontEndState.cpp.
 class AFrontEndState : public AGameState {
     TDECLARE_CLASS();

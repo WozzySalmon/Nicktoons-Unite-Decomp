@@ -3,7 +3,7 @@
 
 #include "game/AApplication.h"
 #include "game/AWeapon.h"
-#include "game/AWeaponFlareGunImpl.h"
+#include "game/AGameplayData.h"
 #include "game/AProjectileGhostFist.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"

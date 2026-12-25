@@ -50,7 +50,7 @@ public:
     ACollisionModelSet *m_pCollision;        // 0x44: the 0x94-byte collision set
     TINT m_iUsed;                     // 0x48
     TINT m_iFromFile;                     // 0x4C
-    TINT m_iUnk50;                     // 0x50
+    TINT m_iIsFromFile;                     // 0x50
 };
 
 // The reference vector's Size() is the template instance AApplication.o

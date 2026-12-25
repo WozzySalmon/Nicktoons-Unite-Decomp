@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AWalkerShield.h"
 #include "game/AAnimatableObject.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/AKeyframedPair.h"
@@ -71,7 +71,7 @@ void AWalkerShield::BuildAnimation()
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pAnimation154 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pAnimation154->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation154);
 }

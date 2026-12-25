@@ -54,9 +54,9 @@ class AGUIFrame;
 
 // A message screen (0x7F1C8B04, 0x39C bytes): a text box with the text at
 // 0x134 in a box (0x394) with a glow (0x390), over a background (0x398).
-// It keeps the command that opened the menu. Unk06 and Unk07 take the
-// device an input came from: a controller that isn't in play (Unk06) or a
-// pause from no device (Unk07) opens a new AControllerLostScreen for it.
+// It keeps the command that opened the menu. Input from a controller that
+// isn't in play, or a pause from no device, opens a new
+// AControllerLostScreen for it.
 class AControllerMessageScreen : public AInGameMenuScreen {
 public:
     AControllerMessageScreen(AInGameMainMenuState *a_pState, ADeviceCommand a_oCommand);
@@ -83,7 +83,7 @@ public:
     AGUIPicture *m_pBackground;  // 0x398
 };
 
-// The message screen for a command (0x7F1C9628): Unk01 sets the text from
+// The message screen for a command (0x7F1C9628): Open sets the text from
 // the command (4: player n's controller, 6: no controller).
 class AControllerLostScreen : public AControllerMessageScreen {
 public:

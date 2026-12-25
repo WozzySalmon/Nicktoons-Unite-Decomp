@@ -19,14 +19,14 @@ class TVibrator;
 // no device) and word 3 the device itself.
 struct ADeviceCommand {
     TINT m_iPort;   // 0x0
-    TINT m_iUnk04;   // 0x4
+    TINT m_iSubPort;   // 0x4
     TINT m_iCommand; // 0x8
     TInputDevice *m_pDevice; // 0xC: the device the command came from
 
     // The same device and index (the command queue compares copies).
     TBOOL operator==(ADeviceCommand a_oOther) const
     {
-        return m_iPort == a_oOther.m_iPort && m_iUnk04 == a_oOther.m_iUnk04;
+        return m_iPort == a_oOther.m_iPort && m_iSubPort == a_oOther.m_iSubPort;
     }
     ADeviceCommand GetCommand() const { return *this; }
     // Returns by value: every assignment also copies the result to a stack
@@ -35,7 +35,7 @@ struct ADeviceCommand {
     ADeviceCommand operator=(const ADeviceCommand &a_rOther)
     {
         m_iPort = a_rOther.m_iPort;
-        m_iUnk04 = a_rOther.m_iUnk04;
+        m_iSubPort = a_rOther.m_iSubPort;
         m_iCommand = a_rOther.m_iCommand;
         m_pDevice = a_rOther.m_pDevice;
         return *this;
@@ -47,7 +47,7 @@ struct ADeviceCommand {
 inline void ClearCommand(ADeviceCommand *a_pCommand)
 {
     a_pCommand->m_iPort = -1;
-    a_pCommand->m_iUnk04 = -1;
+    a_pCommand->m_iSubPort = -1;
     a_pCommand->m_iCommand = 7;
     a_pCommand->m_pDevice = TNULL;
 }

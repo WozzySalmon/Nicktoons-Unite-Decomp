@@ -51,13 +51,13 @@ public:
     // The same for the angular speed (the sprite emitter's Unk7).
     void SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) TSTRIPPED;
     // Copies the four floats at 0x6C out through TVector4's out-of-line copy
-    // (TVector4::Copy). An inline: the sprite emitter's Unk10 forms the local's
+    // (TVector4::Copy). An inline: the sprite emitter's Render forms the local's
     // address again at each later call, which a direct call doesn't give.
     // Stripped and defined after the class, like SetPosition.
     void GetAxis(TVector4 &a_rOut) const TSTRIPPED;
     // The emitters' rotation angles. Read through this, the emitters' copies
     // of it load and store in the original's order (AParticleEmitterQuad and
-    // AParticleEmitterSprite Unk10). Stripped and defined after the class.
+    // AParticleEmitterSprite Render). Stripped and defined after the class.
     const TVector4 &GetAngles() const TSTRIPPED;
     TVector4 m_vPosition;    // 0x10
     TVector4 m_vVelocity;    // 0x20

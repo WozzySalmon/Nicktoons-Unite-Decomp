@@ -19,7 +19,7 @@ AInGamePlayerScreen::AInGamePlayerScreen(AInGameMainMenuState *a_pState, TINT a_
 {
     m_iPlayer = 5;
     m_iSavedHudFlags = 0;
-    m_iUnk08 = 2;
+    m_iChoice = 2;
     m_pSelf = this;
     if (ANickToonsWorldState::IsSingletonCreated() == TTRUE)
         m_iPlayer = ANickToonsWorldState::ms_pSingleton->m_iUnk124;
@@ -140,9 +140,9 @@ TBOOL AInGamePlayerScreen::ProcessCommand(TINT a_iCommand, const TInputInterface
 void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iChoice = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iChoice) {
     case 0:
         AMusicManager::ms_pSingleton->FadeOut(1.0f);
         ALivesManager::ms_pSingleton->Reset();
@@ -207,12 +207,12 @@ void AInGamePlayerScreen::OnDeactivate()
 
 void AInGamePlayerScreen::OnEntry0(AInGameOptionsEntry *a_pEntry)
 {
-    a_pEntry->m_pScreen->m_iUnk08 = 0;
+    a_pEntry->m_pScreen->m_iChoice = 0;
 }
 
 void AInGamePlayerScreen::OnEntry1(AInGameOptionsEntry *a_pEntry)
 {
-    a_pEntry->m_pScreen->m_iUnk08 = 1;
+    a_pEntry->m_pScreen->m_iChoice = 1;
 }
 
 TBOOL AInGamePlayerScreen::HasScrollText()

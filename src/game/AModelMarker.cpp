@@ -55,7 +55,7 @@ void AModelMarker::CreateAnimation()
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pDefaultAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pDefaultAnimation->Create(&g_strAnimDefault, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pDefaultAnimation);
 }

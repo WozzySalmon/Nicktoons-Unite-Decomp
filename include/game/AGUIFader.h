@@ -13,7 +13,7 @@ class T2GUIRectangle;
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
 // code is at the start of game/AGUIMessagePrompt.cpp). Its base AGUIFader
 // (code in game/AGUIFader.cpp) is a colour and alpha animation: it fades
-// the colour from m_uiColourCurrent towards what Unk12 returns, and the
+// the colour from m_uiColourCurrent towards what GetBaseColour returns, and the
 // alpha up or down by a speed. It adds slots 11 to 17.
 class AGUIFader : public T2GUIElement {
 public:

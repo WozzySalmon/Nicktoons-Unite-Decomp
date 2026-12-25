@@ -21,7 +21,7 @@ public:
     // Adds an entry at the end of the ring.
     void AddEntry(AGUIMenuEntry *a_pEntry);
     // Stacks the entries downwards from a_fTop (each takes its height and
-    // its Unk17/Unk18 margins), sizes the bar to them (its width a_fWidth
+    // its GetMarginTop/GetMarginBottom margins), sizes the bar to them (its width a_fWidth
     // unless that is -1; its height the stack plus a_fUnk and a_fTop) and
     // selects the first.
     void LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth);

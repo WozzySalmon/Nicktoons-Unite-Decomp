@@ -10,7 +10,7 @@
 AControllerLostScreen::AControllerLostScreen(AInGameMainMenuState *a_pState, ADeviceCommand a_oCommand)
     : AControllerMessageScreen(a_pState, a_oCommand)
 {
-    m_iUnk08 = 0;
+    m_iChoice = 0;
     m_pSelf = this;
 }
 

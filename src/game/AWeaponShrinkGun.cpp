@@ -7,7 +7,7 @@
 // this unit's strings, so the file includes its header.
 #include "toshi/TRenderName.h"
 #include "toshi/TRef.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponShrinkGun.h"
 #include "game/AEnemyInRangeCallback.h"
 #include "game/AJimmy.h"

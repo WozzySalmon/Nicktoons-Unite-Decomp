@@ -1,7 +1,7 @@
 #ifndef GAME_APROJECTILEMANAGER_H
 #define GAME_APROJECTILEMANAGER_H
 
-// The projectile manager. AProjectile's Unk06 hands completed projectiles
+// The projectile manager. AProjectile's Finish hands completed projectiles
 // back to it.
 
 #include "toshi/Defines.h"

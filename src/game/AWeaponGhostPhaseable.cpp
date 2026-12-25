@@ -6,7 +6,7 @@
 // "bad_alloc" (TRenderName.h's message, then the two HAL names), so the file
 // includes it or a header that does.
 #include "toshi/TTextureFactory.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponGhostPhaseable.h"
 #include "game/APhaseFunctor.h"
 

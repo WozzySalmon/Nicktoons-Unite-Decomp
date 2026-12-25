@@ -19,8 +19,8 @@ void ASplashParticles::InitParticles()
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
-    m_fUnk68 = pRandom->GetFloatSigned() * m_fEndSizeSpread + m_fUnk68;
-    m_fUnk64 = pRandom->GetFloatSigned() * m_fStartSizeSpread + m_fUnk64;
+    m_fEndSize = pRandom->GetFloatSigned() * m_fEndSizeSpread + m_fEndSize;
+    m_fStartSize = pRandom->GetFloatSigned() * m_fStartSizeSpread + m_fStartSize;
     Spawn(0, m_uiCount);
     m_fTime = 0.0f;
     m_usMaxCount = m_uiCount;
@@ -85,7 +85,7 @@ void ASplashParticles::Reset()
     m_vUnkF0 = TVector4::VEC_ZERO;
     m_vUnk100 = TVector4::VEC_NEGY;
     m_fEndSizeSpread = 0.0f;
-    m_fUnk60 = 0.4f;
+    m_fAgeSpeed = 0.4f;
     m_fStartSizeSpread = 0.0f;
     m_fAgeSpread = 0.0f;
     m_fVelocitySpread = 0.0f;
@@ -143,7 +143,7 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
     TVector4 vStep;
 
     m_fTime = m_fTime + a_fDelta;
-    TFLOAT fStep = a_fDelta * m_fUnk60;
+    TFLOAT fStep = a_fDelta * m_fAgeSpeed;
     if (m_fTime > m_fSpawnDuration) {
         m_uiCount = m_usMaxCount;
     } else {
@@ -211,7 +211,7 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
     }
 
     TFLOAT fFade = 1.0f;
-    TFLOAT fFadeTime = 1.0f / m_fUnk60 * 0.1f;
+    TFLOAT fFadeTime = 1.0f / m_fAgeSpeed * 0.1f;
     if (m_fTime < fFadeTime)
         fFade = m_fTime / fFadeTime;
     TBOOL bRespawn = IsFlagSet(0x20);

@@ -78,7 +78,7 @@ TBOOL AMilkParticles::Update(TFLOAT a_fDelta)
 }
 
 
-// APagedParticles::Unk15 with the corners moved along the curve.
+// APagedParticles::Render with the corners moved along the curve.
 void AMilkParticles::Render()
 {
     if (m_uiRenderCount == 0)
@@ -147,7 +147,7 @@ void AMilkParticles::Render()
             pBatch->SetColour(iVertex1, rColour);
             pBatch->SetColour(iVertex2, rColour);
             pBatch->SetColour(iVertex3, rColour);
-            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
+            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fStartSize - m_fEndSize) + m_fEndSize;
             vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
             vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
             vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);

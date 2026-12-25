@@ -81,18 +81,18 @@ void AProjectileDoodleBob::CreateAnimations()
     }
     m_pIdleAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pIdleAnimation->Create(&g_strPooledIdle, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pIdleAnimation);
 
     m_pLoopAnimation = new ANamedAnimation(&g_oGlobalAllocator);
-    oVec.m_iUnk10 = 0;
+    oVec.m_iLoop = 0;
     m_pLoopAnimation->Create(&g_strLoop, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pLoopAnimation);
 
     m_pOpenAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_oVec.y = 0.13f;
-    oVec.m_iUnk10 = 0;
+    oVec.m_iLoop = 0;
     m_pOpenAnimation->Create(&g_strOpen, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pOpenAnimation);
 }

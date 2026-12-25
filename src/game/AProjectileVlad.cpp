@@ -354,7 +354,7 @@ void AProjectileVlad::CreateAnimations()
     m_pChargeAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pChargeAnimation->Create(&g_strAnimLoop, m_pChargeAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pChargeAnimation);
 }

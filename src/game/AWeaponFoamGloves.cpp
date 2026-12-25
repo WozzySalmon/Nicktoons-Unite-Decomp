@@ -18,7 +18,7 @@ static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedHAL2() { return "TTextur
 static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedRibbon1() { return "ribbon_particles"; }
 static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedRibbon2() { return "interp_ribbon_particles"; }
 static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedRibbon3() { return "bone_ribbon_particles"; }
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "toshi/TString8.h"
 

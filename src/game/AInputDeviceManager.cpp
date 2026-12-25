@@ -183,7 +183,7 @@ ADeviceCommand AInputDeviceManager::GetCommandFor(TInputDevice *a_pDevice)
         iPort = static_cast<TInputGCDeviceController *>(a_pDevice)->GetPortIndex();
     oCommand.m_iPort = iPort;
     oCommand.m_pDevice = a_pDevice;
-    oCommand.m_iUnk04 = -1;
+    oCommand.m_iSubPort = -1;
     return oCommand;
 }
 

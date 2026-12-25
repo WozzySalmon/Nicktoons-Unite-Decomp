@@ -203,7 +203,7 @@ TBOOL AWalkerBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 }
 
 // Stand-in for a function the original linker removed: its -1.0f follows
-// Unk67's constants, before the vtable.
+// the last function's constants, before the vtable.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TFLOAT AWalkerBehaviour::GetSightRange()

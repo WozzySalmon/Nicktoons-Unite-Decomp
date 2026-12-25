@@ -8,7 +8,6 @@
 #include "game/AProjectilePocketPoofer.h"
 #include "game/ACollisionObject.h"
 #include "game/APlayerEntity.h"
-#include "game/AWeaponFlareGunImpl.h"
 #include "game/AGameplayData.h"
 #include "game/AWeaponManager.h"
 #include "game/ACollisionManager2.h"

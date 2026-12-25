@@ -57,11 +57,11 @@ void AInGameOptionsScreen::OnQuestionDone(TINT a_iFlag)
 {
     ShowEntries(1);
     if (a_iFlag == 1) {
-        m_iUnk08 = 3;
+        m_iChoice = 3;
     } else {
         if (m_pState->m_pPlasma)
             m_pState->m_pPlasma->m_uiFlags |= 1;
-        m_iUnk08 = 5;
+        m_iChoice = 5;
     }
 }
 
@@ -70,7 +70,7 @@ AInGameOptionsScreen::AInGameOptionsScreen(AInGameMainMenuState *a_pState, TINT 
       m_pVibrationToggle(TNULL), m_fUpdateTime(0.0f), m_fOldMusicVolume(0.0f), m_fOldSoundVolume(0.0f), m_iFirstUpdate(1), m_iOpenedFromPause(a_iFlag),
       m_iOldSpeakerOption(0), m_iOldVibrationOption(0)
 {
-    m_iUnk08 = 5;
+    m_iChoice = 5;
     m_pSelf = this;
     if (a_iFlag == 0)
         RebuildMenu(4);
@@ -234,7 +234,7 @@ TBOOL AInGameOptionsScreen::ProcessInput(const TInputInterface::InputEvent *a_pE
 void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 4;
+        m_iChoice = 4;
 
     // The music plays only while its slider is not selected.
     if (m_iOpenedFromPause == 1) {
@@ -252,7 +252,7 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    switch (m_iUnk08) {
+    switch (m_iChoice) {
     case 2:
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"),
                                                   GetSoundVolume(), 0.0f);
@@ -349,7 +349,7 @@ void AInGameOptionsScreen::OnDeactivate()
 
 void AInGameOptionsScreen::BackCallback(AInGameOptionsEntry *a_pEntry)
 {
-    a_pEntry->m_pScreen->m_iUnk08 = 2;
+    a_pEntry->m_pScreen->m_iChoice = 2;
 }
 
 TFLOAT AInGameOptionsScreen::GetSoundVolume()

@@ -9,7 +9,7 @@
 
 // A 0x70-byte projectile named by the unit's "AProjectileGhostRageVortex"
 // string: an AProjectile with two ghost-blower models, an effect, and a
-// three-stage animation/timer driven by Unk03. The code is in
+// three-stage animation/timer driven by Update. The code is in
 // src/game/AProjectileGhostRageVortex.cpp.
 class AProjectileGhostRageVortex : public AProjectile {
     TDECLARE_CLASS();

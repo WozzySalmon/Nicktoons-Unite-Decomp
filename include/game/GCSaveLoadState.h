@@ -7,7 +7,7 @@ class SaveLoadSKU;
 class AGUIMenu;
 
 // A memory-card job state (game/GCSaveLoadState.cpp, 0x78 bytes): it runs
-// one step of a save or load operation; SaveLoadSKU::OnUpdate calls Unk27
+// one step of a save or load operation; SaveLoadSKU::OnUpdate calls RunStep
 // until it returns TNULL. The base class shows a question menu over the
 // save message box: AskTwo, AskThree and AskFour build one
 // with two, three or four answers (each answer's text is a locale text,

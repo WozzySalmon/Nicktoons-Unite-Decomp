@@ -169,7 +169,7 @@ TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a
         pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oVec;
         ANamedAnimation *pAnimation = m_pDefaultAnimation;
-        oVec.m_iUnk10 = a_bLoop;
+        oVec.m_iLoop = a_bLoop;
         oVec.m_oVec.w = a_fSpeed;
         TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
@@ -239,7 +239,7 @@ ANamedAnimation *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, T
     ANamedAnimation *pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = a_fSpeed;
-    oVec.m_iUnk10 = a_bLoop;
+    oVec.m_iLoop = a_bLoop;
     TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     if (bResult == 1) {
         pSet->AddAnimation(pAnimation);

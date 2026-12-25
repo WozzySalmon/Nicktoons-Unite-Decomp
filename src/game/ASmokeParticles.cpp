@@ -12,7 +12,7 @@ inline TINT ASmokeParticles::GetType() { return 10; }
 ASmokeParticles::ASmokeParticles()
     : m_oFrames(4, 10), m_oFrameTimes(4, 10)
 {
-    m_fUnk60 = 0.2f;
+    m_fAgeSpeed = 0.2f;
     m_fSpawnRadius = 2.0f;
     m_fFrameRate = 0.5f;
 }
@@ -23,7 +23,7 @@ ASmokeParticles::~ASmokeParticles() {}
 // they age), a random age, frame and frame time.
 void ASmokeParticles::InitParticles()
 {
-    TFLOAT fLifeTime = 1.0f / m_fUnk60;
+    TFLOAT fLifeTime = 1.0f / m_fAgeSpeed;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
@@ -106,7 +106,7 @@ void ASmokeParticles::Render()
             pBatch->SetColour(iVertex1, m_oColours[i]);
             pBatch->SetColour(iVertex2, m_oColours[i]);
             pBatch->SetColour(iVertex3, m_oColours[i]);
-            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
+            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fStartSize - m_fEndSize) + m_fEndSize;
             vCorner0.Multiply(g_pParticleManagerView->m_vCornerBottomLeft, fSize);
             vCorner1.Multiply(g_pParticleManagerView->m_vCornerTopLeft, fSize);
             vCorner2.Multiply(g_pParticleManagerView->m_vCornerBottomRight, fSize);
@@ -127,7 +127,7 @@ void ASmokeParticles::Render()
 // their sprite frames. Always TTRUE.
 TBOOL ASmokeParticles::Update(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fAge = a_fDeltaTime * m_fUnk60;
+    TFLOAT fAge = a_fDeltaTime * m_fAgeSpeed;
     TFLOAT fFrame = a_fDeltaTime * m_fFrameRate;
     TFLOAT fRise = a_fDeltaTime * 6.0f;
     // DEADSTORE: nothing reads this 0.0f. The match shows it, and the constants'

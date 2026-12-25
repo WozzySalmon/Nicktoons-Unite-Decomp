@@ -10,7 +10,7 @@
 #include "game/AEntityParams.h"
 #include "game/APlayerManager.h"
 #include "game/ACameraController.h"
-#include "game/TMathAABBVsAABB.h"
+#include "game/ANTWorldEntity.h"
 #include "toshi/TPString8.h"
 #include "toshi/TMath.h"
 #include "game/ADefaultCollisionFlags.h"

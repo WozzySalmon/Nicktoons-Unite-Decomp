@@ -38,8 +38,8 @@ APropShieldGenerator::APropShieldGenerator()
     m_pShield = TNULL;
     m_iToggledCallback = 0;
     m_iToggledOwner = 0;
-    m_pUnk1D4 = TNULL;
-    m_iUnk1D8 = 0;
+    m_pfnOnDestroyed = TNULL;
+    m_iOnDestroyedArg = 0;
     for (TINT i = 1; i >= 0; i--)
         m_apShieldEffects[i] = TNULL;
 }
@@ -313,8 +313,8 @@ void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pDa
         SwitchOff();
         m_iShieldState = 2;
         m_fShieldTime = 0.0f;
-        if (m_pUnk1D4)
-            m_pUnk1D4(this, m_iUnk1D8);
+        if (m_pfnOnDestroyed)
+            m_pfnOnDestroyed(this, m_iOnDestroyedArg);
     }
 }
 

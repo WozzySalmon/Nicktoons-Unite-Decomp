@@ -72,12 +72,12 @@ void ACalamitousTurret::CreateAnimations()
 
     m_pFlinchAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
-    oVec.m_iUnk10 = 0;
+    oVec.m_iLoop = 0;
     m_pFlinchAnimation->Create(&g_strFlinch, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pFlinchAnimation);
 
     ANamedAnimation *pSecond = new ANamedAnimation(&g_oGlobalAllocator);
-    oVec.m_iUnk10 = 1;
+    oVec.m_iLoop = 1;
     m_pDestroyedAnimation = pSecond;
     pSecond->Create(&g_strSpin, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pDestroyedAnimation);

@@ -344,7 +344,7 @@ void AJellyFish::EndMove(TINT a_iUnk)
     }
     ResetArrival();
     m_iWaypoint = -1;
-    m_iUnk1F0 = 0;
+    m_iMoved = 0;
     m_vStep = TVector4::VEC_ZERO;
     m_vMoveFrom = TVector4::VEC_ZERO;
     m_vMoveTo = TVector4::VEC_ZERO;
@@ -355,7 +355,7 @@ void AJellyFish::SetLure(ADoodleLure *a_pLure)
 {
     if (m_pDoodleLure == TNULL) {
         m_pDoodleLure = a_pLure;
-        m_iUnk1F0 = 0;
+        m_iMoved = 0;
 
         ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
         ((AJellyFishSchedule *)pComponent)->StartSchedule(0x2E);
@@ -370,7 +370,7 @@ void AJellyFish::SetLure(ADoodleLure *a_pLure)
         return;
 
     m_pDoodleLure = a_pLure;
-    m_iUnk1F0 = 0;
+    m_iMoved = 0;
 
     ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
     ((AJellyFishSchedule *)pComponent)->StartSchedule(0x2E);

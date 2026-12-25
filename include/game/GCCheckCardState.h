@@ -4,7 +4,7 @@
 #include "game/GCSaveLoadState.h"
 
 // The ten memory-card jobs (GCSaveLoadStates), each in its own file before
-// game/GCSaveLoadState.cpp (0x7F24187C-0x7F2443F8). A job's Unk27 runs one step
+// game/GCSaveLoadState.cpp (0x7F24187C-0x7F2443F8). A job's RunStep runs one step
 // and returns the job to run next: itself, a new job (after deleting itself) or
 // TNULL.
 

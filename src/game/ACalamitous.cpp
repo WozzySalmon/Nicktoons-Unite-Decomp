@@ -295,32 +295,32 @@ void ACalamitous::PostCreate()
     oName.Format("generator_01");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
-    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_pfnOnDestroyed = (void (*)(void *, TINT))OnGeneratorDestroyed;
+    pGenerator->m_iOnDestroyedArg = (TINT)this;
     pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
     pGenerator->m_iToggledOwner = (TINT)this;
 
     oName.Format("generator_02");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
-    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_pfnOnDestroyed = (void (*)(void *, TINT))OnGeneratorDestroyed;
+    pGenerator->m_iOnDestroyedArg = (TINT)this;
     pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
     pGenerator->m_iToggledOwner = (TINT)this;
 
     oName.Format("generator_03");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
-    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_pfnOnDestroyed = (void (*)(void *, TINT))OnGeneratorDestroyed;
+    pGenerator->m_iOnDestroyedArg = (TINT)this;
     pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
     pGenerator->m_iToggledOwner = (TINT)this;
 
     oName.Format("generator_04");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
-    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_pfnOnDestroyed = (void (*)(void *, TINT))OnGeneratorDestroyed;
+    pGenerator->m_iOnDestroyedArg = (TINT)this;
     pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
     pGenerator->m_iToggledOwner = (TINT)this;
 

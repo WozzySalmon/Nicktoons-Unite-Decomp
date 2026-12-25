@@ -2,7 +2,7 @@
 #define GAME_AWEAPONBUBBLEWAND_H
 
 #include "game/AWeapon.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticleManager.h"

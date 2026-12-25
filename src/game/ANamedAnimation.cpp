@@ -63,7 +63,7 @@ TBOOL ANamedAnimation::Create(TPString8 *a_pString, TSkeleton *a_pObj, const ANa
     TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
     m_oName = *a_pString;
     m_oExportedName = *a_pString;
-    m_iLoop = a_rVec.m_iUnk10;
+    m_iLoop = a_rVec.m_iLoop;
     m_fBlendIn = a_rVec.m_oVec.x;
     m_fBlendOut = a_rVec.m_oVec.y;
     m_fWeight = a_rVec.m_oVec.z;
@@ -136,7 +136,7 @@ ANamedAnimationSettings::ANamedAnimationSettings()
     m_oVec.y = 0.3f;
     m_oVec.z = 1.0f;
     m_oVec.w = 1.0f;
-    m_iUnk10 = 0;
+    m_iLoop = 0;
 }
 
 void ANamedAnimation::ListBreakpoints()

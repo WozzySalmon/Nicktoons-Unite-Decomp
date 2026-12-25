@@ -6,7 +6,7 @@
 #include "toshi/TTextureFactory.h"
 
 #include "game/AWeaponAirBlaster.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AParticleManager.h"
 #include "game/AApplication.h"
 #include "game/ANTWorldEntity.h"
@@ -14,7 +14,6 @@
 #include "game/AProjectileAirBlastGrenade.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/AWeaponGhostFist.h"
-#include "game/AWeaponFlareGunImpl.h"
 #include "game/AGameplayData.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponManager.h"

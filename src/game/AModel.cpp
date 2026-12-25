@@ -88,7 +88,7 @@ AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rNam
     m_pCollision = TNULL;
     m_iUsed = 0;
     m_iFromFile = a_iFromFile;
-    m_iUnk50 = a_iFromFile;
+    m_iIsFromFile = a_iFromFile;
     if (a_iFromFile == 0) {
         m_pModel = LoadModel(a_rPath);
     } else {
@@ -111,7 +111,7 @@ AModel::AModel(TFile *a_pFile, const TString8 &a_rPath)
     m_pCollision = TNULL;
     m_iUsed = 0;
     m_iFromFile = 0;
-    m_iUnk50 = 0;
+    m_iIsFromFile = 0;
     m_pModel = LoadModel(a_pFile, a_rPath);
     g_iNextModelNumber++;
     CreateCollision();

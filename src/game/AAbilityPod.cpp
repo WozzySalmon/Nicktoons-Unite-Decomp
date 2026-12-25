@@ -218,7 +218,7 @@ void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim
 
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = 1.0f;
-    oVec.m_iUnk10 = a_iUnk;
+    oVec.m_iLoop = a_iUnk;
 
     pAnimation->Create(a_pName, a_pAnim->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(pAnimation);

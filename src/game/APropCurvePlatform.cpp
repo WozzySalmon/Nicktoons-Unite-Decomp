@@ -75,15 +75,15 @@ void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVec
             vStart.x = m_vCurvePoint.x - fStep * m_vStep.x;
             vStart.y = m_vCurvePoint.y - fStep * m_vStep.y;
             vStart.z = m_vCurvePoint.z - fStep * m_vStep.z;
-            TBOOL bDone = StepTowards(vClosest, vStart, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
+            TBOOL bDone = StepTowards(vClosest, vStart, m_vStep * a_fDeltaTime, vPos, m_vStepOffset);
             SetPosition(vPos);
             if (bDone) {
-                m_iUnk1F0 = 0;
+                m_iMoved = 0;
                 m_iReachedCurve = 1;
             }
         } else {
             GetStep(vClosest, m_vMoveTo, &m_vStep, m_fSpeed);
-            TBOOL bDone = StepTowards(vClosest, m_vMoveTo, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
+            TBOOL bDone = StepTowards(vClosest, m_vMoveTo, m_vStep * a_fDeltaTime, vPos, m_vStepOffset);
             SetPosition(vPos);
             if (bDone)
                 m_iMoving = 0;
@@ -101,7 +101,7 @@ void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVec
             vStart = vPos;
         } else {
             GetStep(a_vPos1, m_vCurvePoint, &m_vStep, m_fSpeed);
-            m_iUnk1F0 = bMoved;
+            m_iMoved = bMoved;
             TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
             vStart = TVector4::VEC_ZERO;
             vStart.x = m_vCurvePoint.x - fStep * m_vStep.x;
@@ -110,7 +110,7 @@ void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVec
         }
 
         GetStep(m_vCurvePoint, m_vMoveTo, &m_vStep, m_fSpeed);
-        m_iUnk1F0 = 0;
+        m_iMoved = 0;
         TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
         TVector4 vEnd = TVector4::VEC_ZERO;
         vEnd.x = m_vCurvePoint.x + fStep * m_vStep.x;
@@ -178,7 +178,7 @@ TBOOL APropCurvePlatform::GetCurvePosition(TVector4 a_vPos0, TVector4 a_vPos1, T
 
     if (m_oArrived.m_iX == 1 && m_oArrived.m_iY == 1 && m_oArrived.m_iZ == 1) {
         ResetArrival();
-        m_iUnk1F0 = 0;
+        m_iMoved = 0;
         return 1;
     }
     return 0;

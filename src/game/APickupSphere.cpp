@@ -7,7 +7,7 @@
 // "bad_alloc", so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
 #include "game/APickupSphere.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AParticleManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"

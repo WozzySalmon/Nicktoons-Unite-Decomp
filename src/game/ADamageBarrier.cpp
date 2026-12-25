@@ -3,7 +3,7 @@
 #include <new>
 #include "game/ADamageBarrier.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
 

@@ -8,7 +8,6 @@
 #include "game/AProjectileGhostWail.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AModelManager.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"

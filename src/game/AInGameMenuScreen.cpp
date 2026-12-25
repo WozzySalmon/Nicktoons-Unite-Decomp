@@ -43,7 +43,7 @@
 AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNumItems)
 {
     m_pState = a_pState;
-    m_iUnk08 = -1;
+    m_iChoice = -1;
     m_pMenu = TNULL;
     m_pElement = TNULL;
     m_pDevice = TNULL;

@@ -3,7 +3,7 @@
 
 #include <new>
 #include "game/AProjectileDebris.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ARandom.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
@@ -193,7 +193,7 @@ void AProjectileDebris::OnLifeTimeEnd()
 }
 
 // The original linker removed a function whose only remaining data was this
-// constant, between Unk05's constants and the vtable.
+// constant, between FireFrom's constants and the vtable.
 TSTRIPPED TFLOAT AProjectileDebris::UnkStripped2()
 {
     return -1.0f;

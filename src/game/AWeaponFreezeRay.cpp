@@ -7,7 +7,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AParticleManager.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AGameplayData.h"
 #include "game/AProjectileFreezeRayCharged.h"

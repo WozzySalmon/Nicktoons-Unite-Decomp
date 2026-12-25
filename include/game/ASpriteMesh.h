@@ -23,7 +23,7 @@ public:
     virtual TBOOL Lock(void *a_pLockBuffer);
     virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);
 
-    TUINT32 m_iUnk10;                              // 0x10
+    TUINT32 m_uiFlags;                              // 0x10
     TUINT16 m_uiNumVertices;                       // 0x14
     TUINT16 m_uiNumIndices;                        // 0x16
     TVertexPoolResourceInterface *m_pVertexPool;   // 0x18

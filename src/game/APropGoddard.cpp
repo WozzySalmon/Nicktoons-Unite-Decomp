@@ -161,7 +161,7 @@ void APropGoddard::PostCreate()
 
     for (TINT i = 0; i < 6; i++) {
         m_apAnimation170[i] = new ANamedAnimation(&g_oGlobalAllocator);
-        oVec.m_iUnk10 = (i == 0 || i == 2);
+        oVec.m_iLoop = (i == 0 || i == 2);
 
         ANamedAnimation *pAnimation = m_apAnimation170[i];
         TBOOL bResult;

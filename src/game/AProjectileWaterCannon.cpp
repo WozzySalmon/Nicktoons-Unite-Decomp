@@ -6,7 +6,7 @@
 // "bad_alloc", before this unit's floats and vtable.
 #include "game/AProjectileWaterCannon.h"
 #include "game/AParticleManager.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ACalamitous.h"
 #include "game/AWeaponShrinkGunTargets.h"

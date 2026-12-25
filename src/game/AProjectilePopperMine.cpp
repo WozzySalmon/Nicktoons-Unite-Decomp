@@ -15,7 +15,6 @@
 #include "game/AShield.h"
 #include "game/AShieldPopper.h"
 #include "game/AModelManager.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityHash.h"
@@ -411,7 +410,7 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rcPosition, const TVector
     m_oShadow.Start();
 }
 
-// A -1.0f follows Unk05's constants in the original .rodata but no code
+// A -1.0f follows FireFrom's constants in the original .rodata but no code
 // reads it: a constant of a function the original linker removed. This
 // stand-in gives it; the function itself is unknown.
 TFLOAT AProjectilePopperMine::UnkStripped1() { return -1.0f; }

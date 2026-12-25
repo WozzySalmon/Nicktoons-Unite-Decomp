@@ -176,7 +176,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
         ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oParams;
-        oParams.m_iUnk10 = 1;
+        oParams.m_iLoop = 1;
         a_pProperties->GetFloat(oParams.m_oVec.w, "Speed");
         if (oParams.m_oVec.w < 0.0f)
             oParams.m_oVec.w = 1.0f;

@@ -82,7 +82,7 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 AWalker::AWalker()
     : AEnemyBoss(g_strWalker)
     , m_oGrabBeam(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), g_strGhostBlastFlash, 1.5f, 2.5f, 0.57f)
-    , m_iPlayerCaught(0), m_iAttacking(0), m_iHitCount(0), m_iDamageLeft(0), m_iCurrentPoint(0), m_fPhaseTime(-1.0f), m_fUnkA7C(-1.0f)
+    , m_iPlayerCaught(0), m_iAttacking(0), m_iHitCount(0), m_iDamageLeft(0), m_iCurrentPoint(0), m_fPhaseTime(-1.0f), m_fFidgetTime(-1.0f)
     , m_oTrail(g_strWalkerDustTrail, ABossData::ms_pSingleton->m_pEffects->m_fWalkerTrailStep)
 {
     ANTWorldEntityAnimated::SetVisible(1);
@@ -202,8 +202,8 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         FindComponent<AWalkerSchedule>()->StartSchedule(0x10);
     }
 
-    if (m_fUnkA7C > 0.0f)
-        m_fUnkA7C -= a_fDeltaTime;
+    if (m_fFidgetTime > 0.0f)
+        m_fFidgetTime -= a_fDeltaTime;
     TVector4 vPosition = GetTranslation();
     vPosition.y += -0.2f;
     m_oTrail.Update(vPosition, a_fDeltaTime);
@@ -258,7 +258,7 @@ void AWalker::SetPhase(TINT a_iState)
     case 3: {
         TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(ABossData::ms_pSingleton->m_pTuning->m_fState3TimeLow,
                                                                         ABossData::ms_pSingleton->m_pTuning->m_fState3TimeHigh);
-        m_fUnkA7C = -1.0f;
+        m_fFidgetTime = -1.0f;
         m_fPhaseTime = fTime;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         SetPhasedOut(1);
@@ -288,7 +288,7 @@ void AWalker::SetPhase(TINT a_iState)
     }
     case 6:
         m_fPhaseTime = 2.0f;
-        m_fUnkA7C = -1.0f;
+        m_fFidgetTime = -1.0f;
         break;
     }
 }
@@ -588,10 +588,10 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         m_pAnimatable->PlayAnimation(g_strFacing);
     if (GetState() == 2) {
         if (m_iPhase == 3 || m_iPhase == 6) {
-            if (m_fUnkA7C < 0.0f) {
+            if (m_fFidgetTime < 0.0f) {
                 if (m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0)
                     m_pAnimatable->PlayAnimation(g_strIdle1);
-                m_fUnkA7C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.5f, 4.0f);
+                m_fFidgetTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.5f, 4.0f);
             } else if (m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0) {
                 m_pAnimatable->PlayAnimation(g_strIdleLp);
             }

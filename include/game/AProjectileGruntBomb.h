@@ -11,8 +11,8 @@ class TPString8;
 
 // A 0x80-byte projectile named by the unit's "AProjectileGruntBomb" string.
 // It derives from AProjectile (a T2GenericDList::Node at 0 and a TObject at
-// +8). Unk05 starts a particle effect with two particles, Unk03 steers them
-// and traces for a hit, and Unk06 releases them. The code is in
+// +8). FireFrom starts a particle effect with two particles, Update steers them
+// and traces for a hit, and Finish releases them. The code is in
 // src/game/AProjectileGruntBomb.cpp.
 class AProjectileGruntBomb : public AProjectile {
     TDECLARE_CLASS();

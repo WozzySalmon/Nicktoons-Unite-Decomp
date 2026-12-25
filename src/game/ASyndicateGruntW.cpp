@@ -7,7 +7,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TMatrix44.h"
 #include "game/AAnimatableObject.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/ASyndicateGruntW.h"
 #include "game/ASyndicateGruntData.h"
 

@@ -21,7 +21,7 @@
 #include "game/ASSeqController.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TMathAABBVsAABB.h"
+#include "game/ANTWorldEntity.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TMath.h"
 #include "game/ADefaultCollisionFlags.h"

@@ -12,7 +12,7 @@ class T2GUIFont;
 // The HUD of a character (constructor ACharacterHud::ACharacterHud, code in
 // game/ACharacterHud.cpp; vtable _vt.13ACharacterHud): the icons of AHudCharacterIcon,
 // two AHudIcon and AHudWeaponIcon, which its functions pass the orders
-// on to. ACamera.h has an older partial declaration of this class.
+// on to.
 class ACharacterHud : public T2GUIElement {
 public:
     // a_vNameOffset moves the name; a_fAngle turns the icons (the power

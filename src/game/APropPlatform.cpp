@@ -11,7 +11,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
-#include "game/TMathAngleBetweenXZ.h"
+#include "toshi/TVector4.h"
 #include "game/ASoundManager.h"
 #include "game/AAnimatableObject.h"
 #include "game/APropDoor.h"
@@ -26,10 +26,10 @@ TDEFINE_CLASS(APropPlatform, AWorldPropAnimated, 0x10000, 16);
 
 APropPlatform::APropPlatform()
     : AWorldPropAnimated(),
-      m_iTriggered(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
+      m_iTriggered(0), m_iLoop(1), m_iSnap(0), m_vStepOffset(TVector4::VEC_ZERO),
       m_fSpeed(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
       m_vMoveFrom(TVector4::VEC_ZERO), m_vMoveTo(TVector4::VEC_ZERO), m_iMoveMode(0),
-      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iTurningBack(0), m_iWaiting(0),
+      m_vStep(TVector4::VEC_ZERO), m_iMoved(0), m_iTurningBack(0), m_iWaiting(0),
       m_fWaypointDelay(0.0f), m_fWaitTime(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
       m_iRotationStarted(0), m_iRotationDone(1), m_iWaitDone(0), m_iBlocked(0),
@@ -41,10 +41,10 @@ APropPlatform::APropPlatform()
 
 APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
     : AWorldPropAnimated(a_rName),
-      m_iTriggered(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
+      m_iTriggered(0), m_iLoop(1), m_iSnap(0), m_vStepOffset(TVector4::VEC_ZERO),
       m_fSpeed(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
       m_vMoveFrom(TVector4::VEC_ZERO), m_vMoveTo(TVector4::VEC_ZERO), m_iMoveMode(0),
-      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iTurningBack(0), m_iWaiting(0),
+      m_vStep(TVector4::VEC_ZERO), m_iMoved(0), m_iTurningBack(0), m_iWaiting(0),
       m_fWaypointDelay(0.0f), m_fWaitTime(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
       m_iRotationStarted(0), m_iRotationDone(1), m_iWaitDone(0), m_iBlocked(0),
@@ -225,7 +225,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
 
     m_iMoving = 1;
     TVector4 vPos = m_vTranslation;
-    TBOOL bArrived = StepTowards(a_vFrom, a_vTo, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
+    TBOOL bArrived = StepTowards(a_vFrom, a_vTo, m_vStep * a_fDeltaTime, vPos, m_vStepOffset);
 
     TVector4 vDirection = m_vStep;
     TFLOAT fDistance = m_vStep.Magnitude();
@@ -243,7 +243,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
         if (rObject.IsA(&APropDoor::ms_oClass)) {
             m_iMoving = 2;
             m_iTurningBack = 1;
-            m_iUnk1F0 = 0;
+            m_iMoved = 0;
             return;
         }
         if (!rObject.IsA(&APropTramp::ms_oClass)) {
@@ -338,7 +338,7 @@ void APropPlatform::ReverseRotations()
 void APropPlatform::GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
                                 TVector4 *a_pOut, TFLOAT a_fStep)
 {
-    if (m_iUnk1F0 != 1) {
+    if (m_iMoved != 1) {
         const TVector4 &a_rcFrom = a_oFrom.m_oPos;
         const TVector4 &a_rcTo = a_oTo.m_oPos;
         TFLOAT fX = a_rcTo.x - a_rcFrom.x;
@@ -355,7 +355,7 @@ void APropPlatform::GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
         a_pOut->x = fX / (TFLOAT)m_iNumSteps;
         a_pOut->y = fY / (TFLOAT)m_iNumSteps;
         a_pOut->z = fZ / (TFLOAT)m_iNumSteps;
-        m_iUnk1F0 = 1;
+        m_iMoved = 1;
     }
 }
 
@@ -424,7 +424,7 @@ TBOOL APropPlatform::StepTowards(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
 
     if (m_oArrived.m_iX == 1 && m_oArrived.m_iY == 1 && m_oArrived.m_iZ == 1) {
         ResetArrival();
-        m_iUnk1F0 = 0;
+        m_iMoved = 0;
         m_vStep = TVector4::VEC_ZERO;
         return TTRUE;
     }

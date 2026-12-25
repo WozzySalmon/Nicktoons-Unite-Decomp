@@ -318,7 +318,7 @@ public:
     TFLOAT m_fIdleTime;                // 0x520
     TINT m_iPlayingIdle;                  // 0x524
     TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone
-    TINT m_iUnk52C;                  // 0x52C
+    TINT m_iGrowsBack;                  // 0x52C
     TFLOAT m_fQueuedJumpTime;                // 0x530
     TFLOAT m_fActionDelay;                // 0x534
     TUINT8 m_aUnk538[0x540 - 0x538]; // 0x538..0x53F (the TClass size is 0x540)

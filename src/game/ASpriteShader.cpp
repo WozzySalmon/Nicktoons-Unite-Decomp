@@ -444,7 +444,7 @@ void ASpriteMaterial::SetPrimitiveType(TINT a_ePrimitiveType)
 }
 
 ASpriteMesh::ASpriteMesh()
-    : m_iUnk10(0), m_uiNumVertices(0), m_uiNumIndices(0), m_pVertexPool(TNULL), m_pIndexPool(TNULL)
+    : m_uiFlags(0), m_uiNumVertices(0), m_uiNumIndices(0), m_pVertexPool(TNULL), m_pIndexPool(TNULL)
 {
 }
 

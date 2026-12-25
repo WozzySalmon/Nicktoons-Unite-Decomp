@@ -20,7 +20,7 @@ const TWCHAR *GetPlayerName(TINT a_iPlayer);
 
 ADropOutScreen::ADropOutScreen(AInGameMainMenuState *a_pState) : AInGameMenuScreen(a_pState, 3)
 {
-    m_iUnk08 = 2;
+    m_iChoice = 2;
     m_pSelf = this;
 }
 
@@ -63,8 +63,8 @@ TBOOL ADropOutScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::Inp
 void ADropOutScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 1;
-    switch (m_iUnk08) {
+        m_iChoice = 1;
+    switch (m_iChoice) {
     case 0:
         if (APlayerManager::ms_pSingleton->GetNumControlled() > 1) {
             APlayerManager::ms_pSingleton->OnDeviceRemoved((TInputDeviceController *)m_pDevice);
@@ -100,10 +100,10 @@ void ADropOutScreen::OnDeactivate()
 
 void ADropOutScreen::QuitNoCallback(ADropOutScreen **a_ppScreen)
 {
-    (*a_ppScreen)->m_iUnk08 = 0;
+    (*a_ppScreen)->m_iChoice = 0;
 }
 
 void ADropOutScreen::QuitYesCallback(ADropOutScreen **a_ppScreen)
 {
-    (*a_ppScreen)->m_iUnk08 = 1;
+    (*a_ppScreen)->m_iChoice = 1;
 }

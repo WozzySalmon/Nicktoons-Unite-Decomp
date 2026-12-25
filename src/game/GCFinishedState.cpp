@@ -23,7 +23,7 @@ GCFinishedState::GCFinishedState(TBOOL a_bSucceeded)
 }
 
 // A function with no callers (dead-stripped) sat here: the .rodata has a
-// second 0.0f, 5.0f pair between the constructor's and Unk27's 1.5f. Its
+// second 0.0f, 5.0f pair between the constructor's and RunStep's 1.5f. Its
 // body is a guess (the success message without the text) that uses the two
 // constants in that order.
 GCFinishedState::GCFinishedState()

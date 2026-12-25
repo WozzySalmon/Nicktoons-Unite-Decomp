@@ -29,7 +29,7 @@ class AWeaponUpgradeState;
 
 // The 0xEC-byte elements the state puts at 0x60 (code in
 // game/AInGameMenuScreen.cpp). Base T2GUIElement's virtuals are slots 1-11;
-// AUpgradePanel adds slots 12-14, this class implements Unk11 and Unk13 and
+// AUpgradePanel adds slots 12-14, this class implements ProcessCommand and Layout and
 // adds a pure slot 15.
 class AUpgradeMenuPanel : public AUpgradePanel {
 public:

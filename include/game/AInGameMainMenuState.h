@@ -47,7 +47,7 @@ public:
     void Unk7F1CA1DC();
     // Closes the state (OnUpdate, once the last screen is gone).
     TBOOL Close();
-    // Starts a_pMenu (its Unk01) and keeps it at 0x5C.
+    // Opens a_pMenu and keeps it at 0x5C.
     void SetMenu(AInGameMenuScreen *a_pMenu);
     // Set the flags at 0x64 and 0x6C.
     void RequestClose();

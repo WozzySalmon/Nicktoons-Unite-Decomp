@@ -5,9 +5,10 @@
 // Nothing here uses them, but the original's .rodata has these strings after
 // "bad_alloc", so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/AModelManager.h"
 #include "game/AProjectileManager.h"
-#include "game/AWeaponFlareGunImpl.h"
+#include "game/AGameplayData.h"
+#include "game/AWeaponManager.h"
 #include "game/AWeaponFlareGun.h"
 #include "toshi/TString8.h"
 #include "game/AProjectileFlare.h"

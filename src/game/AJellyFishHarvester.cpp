@@ -9,7 +9,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TClass.h"
-#include "game/AJellyFishHarvester.h"
+#include "game/AWeaponShrinkGunTargets.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AJellyFishHarvesterBehaviour.h"

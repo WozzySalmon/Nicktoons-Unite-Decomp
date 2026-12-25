@@ -141,7 +141,7 @@ ASpriteMeshHAL::~ASpriteMeshHAL() {}
 
 TBOOL ASpriteMeshHAL::Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices)
 {
-    m_iUnk10 = a_uiFlags;
+    m_uiFlags = a_uiFlags;
     m_State |= State_Created;
     return TTRUE;
 }

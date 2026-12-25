@@ -8,7 +8,6 @@
 #include "game/AWeaponManager.h"
 #include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
-#include "game/AWeaponFlareGunImpl.h"
 #include "game/AEnemyBoss.h"
 #include "game/AModelInstance.h"
 #include "game/AJellyFishHarvesterBottom.h"

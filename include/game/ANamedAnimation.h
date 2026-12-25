@@ -23,7 +23,7 @@ public:
     ANamedAnimationSettings();
 
     TVector4 m_oVec; // 0x0
-    TINT m_iUnk10;   // 0x10
+    TINT m_iLoop;   // 0x10
 };
 
 // The order of the breakpoints of a named animation: by time.

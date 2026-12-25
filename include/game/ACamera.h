@@ -17,9 +17,6 @@
 #include "toshi/TPlane.h"
 #include "toshi/TMath.h"
 #include "toshi/TMathFunctions.h"
-#include "game/T2GUITransformFunctions.h"
-#include "game/T2GUIElementAlpha.h"
-#include "game/T2GUITextBoxFixedSize.h"
 #include "game/AScreenConversion.h"
 #include "game/ACameraCollisionEdge.h"
 

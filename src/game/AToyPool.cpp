@@ -21,7 +21,7 @@
 #include "game/ADoomsdayTrooperShieldedUW.h"
 #include "game/AGhostPirate.h"
 #include "game/AGiantClam.h"
-#include "game/AJellyFishHarvester.h"
+#include "game/AWeaponShrinkGunTargets.h"
 #include "game/APhaseSoldier.h"
 #include "game/AGoddardISD.h"
 #include "game/AGhostGuard.h"

@@ -34,7 +34,7 @@ public:
 
     TINT m_iStep;   // 0x58: the state number
     TFLOAT m_fStepTime; // 0x5C: the time in this state
-    TINT m_iUnk60;   // 0x60
+    TINT m_iFadeInStarted;   // 0x60
 };
 
 #endif

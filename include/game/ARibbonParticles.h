@@ -45,7 +45,7 @@ public:
     TUINT GetIndex(TUINT a_uiOffset);
 
 private:
-    // Zeroes the ring and the state (Unk12's and Reset's tail).
+    // Zeroes the ring and the state (the end of Reset).
     void ClearState() TSTRIPPED; // inline below; no copy in the original
 
 public:

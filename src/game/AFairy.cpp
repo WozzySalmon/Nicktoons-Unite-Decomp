@@ -11,7 +11,6 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AParticleManager.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
 #include "game/ARandom.h"

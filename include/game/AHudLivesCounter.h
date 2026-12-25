@@ -8,8 +8,7 @@ class T2GUIFont;
 
 // A HUD counter (0x118 bytes, constructor AHudLivesCounter::AHudLivesCounter, code in
 // game/AHudLivesCounter.cpp; vtable _vt.16AHudLivesCounter): a number in a text element
-// (0xB8) over a picture (0xBC) with a holder (0xC0). ACamera.h has an
-// older partial declaration of this class.
+// (0xB8) over a picture (0xBC) with a holder (0xC0).
 class AHudLivesCounter : public AGUIFader {
 public:
     AHudLivesCounter();

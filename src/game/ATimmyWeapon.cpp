@@ -42,7 +42,7 @@ void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pN
 
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = 1.0f;
-    oVec.m_iUnk10 = a_bFlag;
+    oVec.m_iLoop = a_bFlag;
     pObj->Create(a_pName, a_pData->GetModelRef()->GetSkeleton(), oVec);
 
     pSet->AddAnimation(pObj);

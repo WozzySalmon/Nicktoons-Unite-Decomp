@@ -7,7 +7,6 @@
 // game/ABoneGlow.cpp.
 
 #include "game/AModelInstance.h"
-#include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AStaticMesh.h"
 #include "game/AModelManager.h"
 #include "toshi/TRef.h"
