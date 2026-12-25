@@ -27,7 +27,7 @@ TBOOL IsPickupMessage(TINT a_iType) __asm__("IsPickupMessage__Fi");
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
-extern TFLOAT lbl_80195C4C;
+extern TFLOAT g_fGorillaGroundRadius;
 
 // The TClass is built first, then the pooled animation and breakpoint
 // names (the bss block at 0x8012C7AC), as in the original's static
@@ -245,7 +245,7 @@ TSTRIPPED TFLOAT AGorilla::UnkStripped()
 
 TFLOAT AGorilla::GetGroundCheckRadius()
 {
-    return lbl_80195C4C;
+    return g_fGorillaGroundRadius;
 }
 
 void *AGorilla::CreateBehaviour()

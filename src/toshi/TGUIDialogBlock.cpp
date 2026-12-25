@@ -11,7 +11,7 @@
 #include "toshi/TGUIManager.h"
 #include "toshi/TStringManager.h"
 
-extern TPString8Static s_strSkuFunction __asm__("lbl_8012E938");
+extern TPString8Static s_strSkuFunction __asm__("s_strSkuFunction");
 
 TDEFINE_CLASS_NORUNTIME(TGUIDialogBlock, PPropertyBlock, 0x10000, 1);
 

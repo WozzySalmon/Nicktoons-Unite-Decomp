@@ -58,9 +58,9 @@
 
 // ---- APlasmaBackground: the plasma background ----
 
-extern TFLOAT lbl_80195DD8;
+extern TFLOAT g_fCloudSpinSpeed;
 
-extern TFLOAT lbl_80195DDC;
+extern TFLOAT g_fCloudScrollSpeed;
 
 APlasmaBackground::APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive)
 {
@@ -153,7 +153,7 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     }
     case 1: {
-        m_fCloudAngle = a_fDeltaTime * lbl_80195DD8 + m_fCloudAngle;
+        m_fCloudAngle = a_fDeltaTime * g_fCloudSpinSpeed + m_fCloudAngle;
         TMath::NormaliseAngle(m_fCloudAngle);
         TVector2 vOffset;
         vOffset.Set(0.0f, 1.0f);
@@ -171,7 +171,7 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     }
     case 2: {
-        TFLOAT fScroll = a_fDeltaTime * lbl_80195DDC + m_fCloudOffset;
+        TFLOAT fScroll = a_fDeltaTime * g_fCloudScrollSpeed + m_fCloudOffset;
         m_fCloudOffset = fScroll;
         if (fScroll >= 1.0f)
             m_fCloudOffset = 0.0f;

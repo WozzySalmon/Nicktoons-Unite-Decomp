@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// One 0x128-byte record of the table at lbl_8010DBA0, which the TRB loading
+// One 0x128-byte record of the table at g_aMaterialTable, which the TRB loading
 // callbacks in Unk7F05EF50's unit fill. The seven 0x20-byte names start at
 // 0x48; records 2 and 3 are the two texture names.
 class AMaterialTableEntry {

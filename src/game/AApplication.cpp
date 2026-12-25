@@ -81,8 +81,8 @@ void CreateTGUIManager(void) __asm__("CreateTGUIManager__Fv");
 void fn_7F2BA7A4(TINT);
 TBOOL fn_7F2ADC30(void);
 }
-extern TINT lbl_801958BC;
-extern TUnk800E86DC *(*lbl_801960A8)();
+extern TINT g_iTextureNameCheck __asm__("_27AMaterialLibraryManagerList.ms_iTextureNameCheck");
+extern TUnk800E86DC *(*g_pfnGetAllocator)();
 extern TUnk800E86DC *(*g_pfnStringAllocator)();
 
 class ATextureLibraryManager { // 0x1C bytes
@@ -149,7 +149,7 @@ public:
     AMusicManager() __asm__("__13AMusicManager"); // fn_7F039DC4, 0x48 bytes
     ~AMusicManager();                  // fn_7F039E38
     void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
-    UNK_SINGLETON_STATICS(AMusicManager, "lbl_80195710");
+    UNK_SINGLETON_STATICS(AMusicManager, "_13AMusicManager.ms_pSingleton");
     TINT m_unk00[0x48 / 4];
 };
 class ACheatManager {
@@ -162,7 +162,7 @@ public:
 class ALivesManager { // vtable at 0x8
 public:
     ALivesManager() __asm__("__13ALivesManager"); // fn_7F1C5420, 0xC bytes
-    UNK_SINGLETON_STATICS(ALivesManager, "lbl_80195D0C");
+    UNK_SINGLETON_STATICS(ALivesManager, "_13ALivesManager.ms_pSingleton");
     TINT m_unk00[2];
     virtual ~ALivesManager();
 };
@@ -175,7 +175,7 @@ void UnloadTRB(TINT *, TINT *) __asm__("UnloadTRB__FPP4TTRBPPv");
 void FreeHudData(void);
 }
 void DestroyHitBlocks();
-extern TINT lbl_80195B18;
+extern TINT g_pBossDataTRB;
 extern TINT g_pBossData;
 
 // Used by AApplication::InitApp.
@@ -245,7 +245,7 @@ public:
 
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
-extern TFreeList lbl_8012E274;
+extern TFreeList g_oPooledStringList;
 void CreateHitBlocks();
 
 AApplication g_oTheApp;
@@ -278,11 +278,11 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     new TResetMonitor(AApplicationExit);
     ParseCommandLine(argc, argv);
     TDebug_FinalPrintf("Starting Nicktoons...\n");
-    lbl_801958BC = 1;
+    g_iTextureNameCheck = 1;
     CreatePool(2);
     CreatePool(0);
     g_pfnStringAllocator = GetUnk800E86DC;
-    lbl_801960A8 = GetUnk800E86DC;
+    g_pfnGetAllocator = GetUnk800E86DC;
 
     PrintMemInfo("1", TNULL);
     if (!CreateUnk59C4())
@@ -369,7 +369,7 @@ void AApplication::InitApp()
 
     PrintMemInfo("11", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    LoadTRB(&lbl_80195B18, &g_pBossData, g_szEnemyBossDataFile);
+    LoadTRB(&g_pBossDataTRB, &g_pBossData, g_szEnemyBossDataFile);
     LoadHudData();
     new ALivesManager;
     new ATokenManager;
@@ -687,7 +687,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pProgress;
         m_pProgress = TNULL;
         UnloadEntityData();
-        UnloadTRB(&lbl_80195B18, &g_pBossData);
+        UnloadTRB(&g_pBossDataTRB, &g_pBossData);
         FreeHudData();
         DestroyHitBlocks();
         CallbackAF8();
@@ -740,7 +740,7 @@ TBOOL AApplication::CreateUnk59C4()
 // fn_7F005A60
 TBOOL AApplication::CreateUnk5A60()
 {
-    lbl_8012E274.SetCapacity(0x40);
+    g_oPooledStringList.SetCapacity(0x40);
     TPooledString16::ms_oFreeList.SetCapacity(0x40);
     TPooledString8::ms_oFreeList.SetCapacity(0x40);
     CreateHitBlocks();

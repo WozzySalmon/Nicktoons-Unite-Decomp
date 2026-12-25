@@ -36,13 +36,13 @@ TDEFINE_CLASS(AAISteer, ANTEntityComponent, 0x10000, 16);
 // The diagonal factors of AttemptSteer's bounding boxes (1.414, in .sdata:
 // statics the original could change).
 extern T2GlobalAllocator g_oGlobalAllocator;
-extern TFLOAT lbl_80195CAC;
+extern TFLOAT g_fSteerClearance;
 
-extern TFLOAT lbl_80195CB0;
+extern TFLOAT g_fBlockerRadiusScale;
 
 // The weight kept by a suggestion that turns back on the last solution
 // (0.1, in .sdata: a static the original could change).
-extern TFLOAT lbl_80195CB4;
+extern TFLOAT g_fSteerRepeatWeight;
 
 AAISteer::AAISteer()
     : m_lSuggestions(&g_oGlobalAllocator, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL), m_fLastSolution(-10000.0f)
@@ -69,7 +69,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
     AMotorComponentView *pMotor = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor;
     TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize()->x,
                                   static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize()->z) *
-                       lbl_80195CAC;
+                       g_fSteerClearance;
     AAIObstruction &rObstruction = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMoveProbe->m_oObstruction;
 
     m_uiBlockerSide = 0;
@@ -85,7 +85,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
             return TNULL;
         }
 
-        fDistance += TMath::Max(pBlocker->GetHalfSize()->x, pBlocker->GetHalfSize()->z) * lbl_80195CB0;
+        fDistance += TMath::Max(pBlocker->GetHalfSize()->x, pBlocker->GetHalfSize()->z) * g_fBlockerRadiusScale;
 
         TVector4 vToBlocker = pBlocker->m_vTranslation - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
         {
@@ -175,7 +175,7 @@ void AAISteer::AdjustSuggestions()
 
         // Don't turn back on the last solution while the same entity blocks.
         if (bSameBlocker && AAIMoveSolver::YawDelta(pSuggestion->m_oArc.m_fCenter, m_fLastSolution) > 100.0f)
-            pSuggestion->m_fWeight *= lbl_80195CB4;
+            pSuggestion->m_fWeight *= g_fSteerRepeatWeight;
 
         if (pSuggestion->m_fWeight > 0.0f) {
             TVector4 vDirection;

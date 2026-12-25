@@ -234,7 +234,7 @@ public:
 
     void DestroyPictures();
     // Loads the texture library "data/matlibs/<a_szName>.ttl" into 0x4C
-    // (with lbl_80195708 set, which nothing does, "<name>16<ext>.ttl").
+    // (with g_iUse16BitBackdrops set, which nothing does, "<name>16<ext>.ttl").
     void LoadLibrary(const TCHAR *a_szName);
     // a_szName is a texture name ("bkg_...").
     void SetTexture(const TCHAR *a_szName);

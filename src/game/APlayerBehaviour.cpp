@@ -89,7 +89,7 @@ TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("Do
 
 // Globals read by this unit (sdata).
 extern TINT *g_piPlayerAIParams __asm__("g_piPlayerAIParams");
-extern TINT lbl_80195CC0 __asm__("lbl_80195CC0");
+extern TINT g_iAIAlwaysReady __asm__("g_iAIAlwaysReady");
 
 
 
@@ -107,8 +107,8 @@ extern AAITargetRegistry s_aAPlayerBehaviourList;
 // The three enemy classes whose attributes modify the behaviour's speed,
 // followed by the pointer to the matching values. The original's table has
 // four words; only the first three are iterated over.
-static const TFLOAT s_afAPlayerBehaviourValues[3] __asm__("lbl_8005B30C") = { 1.0f, 0.5f, 0.75f };
-static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable __asm__("lbl_8005B2FC") = {
+static const TFLOAT s_afAPlayerBehaviourValues[3] __asm__("s_afAPlayerBehaviourValues") = { 1.0f, 0.5f, 0.75f };
+static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable __asm__("s_oAPlayerBehaviourEnemyTable") = {
     { &AEnemyBoss::ms_oClass, &ASyndicateGrunt::ms_oClass, &AGhostGuard::ms_oClass },
     s_afAPlayerBehaviourValues,
 };
@@ -123,10 +123,10 @@ TFLOAT s_fAPlayerBehaviourSpeed = 2.0f;
 TFLOAT s_fAPlayerBehaviourBound = 2.0f;
 TFLOAT s_fAPlayerBehaviourAccel = 3.0f;
 // The classes slot 27 tests the entity against.
-TClass *lbl_80195A68[1] = { &AEnemy::ms_oClass };
+TClass *g_apTargetClasses[1] = { &AEnemy::ms_oClass };
 TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
 // The most candidate nodes of the target search.
-TINT lbl_80195A70 = 100;
+TINT g_iReturnMaxNodes = 100;
 TFLOAT lbl_80195A74 = 0.5f;
 TFLOAT lbl_80195A78 = 1.0f;
 ATeleportSearch *g_pTeleportSearch __asm__("g_pTeleportSearch") = TNULL;
@@ -296,7 +296,7 @@ TINT APlayerBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
     if (a_pEntity->IsA(&AGiantClam::ms_oClass) || a_pEntity->IsA(&AJackFenton::ms_oClass))
         return 0;
     for (TINT i = 0; i < 1; i++) {
-        if (a_pEntity->IsA(lbl_80195A68[i]))
+        if (a_pEntity->IsA(g_apTargetClasses[i]))
             return 1;
     }
     return 0;
@@ -542,7 +542,7 @@ void APlayerBehaviour::ChooseSchedule()
     TBOOL bReady = TFALSE;
     TINT iSchedule;
     if (m_oFlags20.IsSet(2) == TTRUE || m_oFlags1C.IsSet(4) == TTRUE || m_oFlags1C.IsSet(3) == TTRUE ||
-        lbl_80195CC0 == 1)
+        g_iAIAlwaysReady == 1)
         bReady = TTRUE;
     if (m_oFlags20.IsSet(0) == TTRUE && !m_oFlags1C.IsSet(1) && GetSelectedEnemy() && bReady) {
         m_oFlags20.SetBit(2, TFALSE);
@@ -634,7 +634,7 @@ TINT APlayerBehaviour::StartReturnSearch()
         ATeleportSearch *pSearch = &m_oTeleportSearch;
         const TVector4 *pPosition = ACameraController::ms_pSingleton->GetLookAt();
         TFLOAT fRange = ACameraController::ms_pSingleton->GetViewRadius();
-        pSearch->StartSearch(pPosition, lbl_80195A70, pTarget, fRange, m_pOwner);
+        pSearch->StartSearch(pPosition, g_iReturnMaxNodes, pTarget, fRange, m_pOwner);
     }
     return 0;
 }

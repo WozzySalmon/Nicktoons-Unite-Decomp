@@ -7,7 +7,7 @@
 #include "game/ASysMesh.h"
 #include "toshi/TNodeList.h"
 
-// The current view (the pointer lbl_80195E70): its clip planes and the four
+// The current view (the pointer g_pParticleManagerView): its clip planes and the four
 // corner offsets the particle quads are built from.
 struct AParticleViewInfo {
     TUINT8 m_aUnk00[0x80];        // 0x0
@@ -16,7 +16,7 @@ struct AParticleViewInfo {
     TUINT8 m_aUnkE4[0xC];         // 0xE4
     TVector4 m_aCorners[4];       // 0xF0: quad corners 0, 2, 1, 3
 };
-extern AParticleViewInfo *g_pUnk7F221854View __asm__("lbl_80195E70");
+extern AParticleViewInfo *g_pParticleView __asm__("g_pParticleManagerView");
 
 // One index of the batch's mesh: the position, colour and UV indices of a
 // vertex (all the same).

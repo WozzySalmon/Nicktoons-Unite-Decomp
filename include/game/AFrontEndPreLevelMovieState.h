@@ -39,8 +39,8 @@ public:
     // The levels that have movies before them, and their movies. Class
     // members (or other names with external linkage): GCC writes a static
     // const of the file at the end of its .rodata, and these come first.
-    static const TINT ms_aiLevels[4] __asm__("lbl_80043524");
-    static const LevelMovies ms_aLevelMovies[4] __asm__("lbl_80043564");
+    static const TINT ms_aiLevels[4] __asm__("_27AFrontEndPreLevelMovieState.ms_aiLevels");
+    static const LevelMovies ms_aLevelMovies[4] __asm__("_27AFrontEndPreLevelMovieState.ms_aLevelMovies");
 
     TINT m_iLevel;                 // 0x58: index in the level table, -1 none
     TINT m_iMovie;                 // 0x5C: the next movie

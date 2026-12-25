@@ -21,11 +21,11 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 }
 
 // The scale of the two effects (in .sdata2).
-extern const TFLOAT s_afScale[2] __asm__("lbl_801982FC");
+extern const TFLOAT s_afScale[2] __asm__("s_afScale");
 const TFLOAT s_afScale[2] = { 2.5f, 0.9375f };
 
-const TUINT32 g_uiUnk801974E4 __asm__("lbl_801974E4") = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
-const TUINT32 g_uiUnk801974E8 __asm__("lbl_801974E8") = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
+const TUINT32 g_uiDashClearColour __asm__("g_uiDashClearColour") = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
+const TUINT32 g_uiDashColour __asm__("g_uiDashColour") = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
 
 ADashEffect::ADashEffect()
 {
@@ -51,7 +51,7 @@ void ADashEffect::Start()
         if (m_apSystems[i]) {
             m_apParticles[i] = m_apSystems[i]->GetEmitter(oName)->EmitOne();
             if (m_apParticles[i]) {
-                m_apParticles[i]->m_uiColour = g_uiUnk801974E8;
+                m_apParticles[i]->m_uiColour = g_uiDashColour;
                 m_apParticles[i]->m_fSize = m_fSize * s_afScale[i];
             }
         }

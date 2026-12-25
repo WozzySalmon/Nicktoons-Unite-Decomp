@@ -46,11 +46,11 @@ extern TPString8 g_strRunLp __asm__("g_strRunLp");
 extern TPString8 g_strDustRing __asm__("g_strDustRing");
 extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
 
-extern TFLOAT lbl_801959F8 __asm__("lbl_801959F8");
-extern TFLOAT lbl_801959F0 __asm__("lbl_801959F0");
-extern const TFLOAT lbl_80198190 __asm__("lbl_80198190");
-extern const TUINT32 lbl_80197CF8 __asm__("lbl_80197CF8");
-extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
+extern TFLOAT g_fPossessRadius __asm__("g_fPossessRadius");
+extern TFLOAT g_fGhostSpeed __asm__("g_fGhostSpeed");
+extern const TFLOAT g_fSpecialReadyTime __asm__("g_fSpecialReadyTime");
+extern const TUINT32 g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
+extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // A .bss object whose first float OnActionButton reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
@@ -277,7 +277,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
     if (GetState() == 0x13 && m_pSpecialTarget != TNULL) {
         // Overshadowing: Danny flies into the enemy at m_pUnk578.
         m_fSpecialTime += a_fDeltaTime;
-        if (m_fSpecialTime >= lbl_80198190)
+        if (m_fSpecialTime >= g_fSpecialReadyTime)
             ShowPhased(1);
         if (m_iPossessAnimationDone == 1) {
             if (m_fSpecialTime > 3.0f || m_pSpecialTarget->IsDead() == 1) {
@@ -979,8 +979,8 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         if (m_pSpecialTarget != TNULL)
             return;
         ShowPhased(0);
-        m_pCollision->m_iFlags = lbl_80197CF8;
-        m_iCollisionFlags = lbl_80197CFC | 8;
+        m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
+        m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
         SetPhasedOut(0);
         m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
         FindComponent<APlayerInputComponent>()->SetEnabled(1);
@@ -992,7 +992,7 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         m_pCollision->m_iFlags = 0x10;
         m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
-        m_oComponents.m_pMotor->SetMaxSpeed(lbl_801959F0);
+        m_oComponents.m_pMotor->SetMaxSpeed(g_fGhostSpeed);
         TVector4 vDirection = m_pSpecialTarget->m_vTranslation - m_vTranslation;
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->StopImmediate();
@@ -1116,13 +1116,13 @@ TINT ADanny::CanPossess()
     return iResult;
 }
 
-extern TFLOAT lbl_801959F4;
+extern TFLOAT g_fPossessCheckRadius;
 TBOOL ADanny::CanUseSpecial()
 {
     if (CanPossess() == 1) {
         APossessableCallback oCallback;
         TUINT32 uiCount;
-        AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, lbl_801959F4, &uiCount, &oCallback, 0, 500, 0);
+        AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, g_fPossessCheckRadius, &uiCount, &oCallback, 0, 500, 0);
         return uiCount != 0;
     }
     return TFALSE;
@@ -1136,7 +1136,7 @@ void ADanny::UseSpecial(TINT a_iUnk)
         return;
     APossessableCallback oCallback;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, lbl_801959F8, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, g_fPossessRadius, &uiCount,
                                                                           &oCallback, 0, 500, 0);
     if (uiCount == 0)
         return;
@@ -1159,7 +1159,7 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0 && m_pPossessedCharacter != TNULL) {
         // Let go of the possessed entity: put Danny back beside it.
-        m_pCollision->m_iFlags = lbl_80197CFC;
+        m_pCollision->m_iFlags = g_uiCharacterCollisionFlags;
         {
             ANTCharEntity *pPossessed = m_pPossessedCharacter;
             const TVector4 &rPosition = pPossessed->m_vTranslation;

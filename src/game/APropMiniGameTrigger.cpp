@@ -13,7 +13,7 @@
 #include "game/AEntityParams.h"
 
 // The three mini-game names, followed by one more string in another unit.
-extern const TCHAR *lbl_800B81B4[4];
+extern const TCHAR *g_apszMiniGameNames[4];
 
 TDEFINE_CLASS(APropMiniGameTrigger, APropTrigger, 0x10000, 16);
 
@@ -58,7 +58,7 @@ void APropMiniGameTrigger::ProcessParams(AEntityParams *a_pProperties)
 TINT APropMiniGameTrigger::GetMiniGameType(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 3; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B81B4[i], a_szName, -1) == 0)
+        if (TStringManager::String8CompareNoCase(g_apszMiniGameNames[i], a_szName, -1) == 0)
             return i;
     }
     return 4;

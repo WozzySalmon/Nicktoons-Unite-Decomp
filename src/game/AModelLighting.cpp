@@ -43,7 +43,7 @@ TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 
 template <> AModelLighting *TSingleton<AModelLighting>::ms_pSingleton = TNULL;
-TFLOAT lbl_80195848 = 1.0f;
+TFLOAT g_fShadeCoefficient = 1.0f;
 
 // The viewfinder.
 AModelLighting::AModelLighting(TINT a_iUnk04, TINT a_iUnk08)
@@ -173,7 +173,7 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
     for (AModel::RefVector::Iterator it = a_pModel->m_oRefs.Begin(); it != itEnd; ++it) {
         AModelInstance *pInstance = it.Value();
         if (pInstance->m_iFlags & 1) {
-            pInstance->m_pSceneObject->m_fUnk8C = lbl_80195848;
+            pInstance->m_pSceneObject->m_fUnk8C = g_fShadeCoefficient;
             TBOOL bFlag = TTRUE;
             if (!(pInstance->m_iFlags & 0x40))
                 bFlag = TFALSE;

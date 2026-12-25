@@ -45,7 +45,7 @@ void ABobShieldImpact::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void
     vDir.Substract(a_rPosition);
     vDir.Normalise();
     vDir.w = 1.0f;
-    TVector4 vPos = a_rPosition + vDir * lbl_80198388;
+    TVector4 vPos = a_rPosition + vDir * g_fShieldForwardOffset;
     AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strPooledSplashShieldImpact, vPos, vDir, 1);
     if (pEffect != TNULL) {
         m_pEmitter = pEffect->GetEmitter(g_strPooledSplashShieldImpact);

@@ -54,11 +54,11 @@ void ARewardPickups::CreatePickups()
 {
     m_iCount = 0;
     for (TINT i = 0; i < 9; i++)
-        m_iCount += lbl_8007FB74[i];
+        m_iCount += g_aiPickupPoolSizes[i];
     m_apPickups = (ANTWorldEntity **)TMalloc(m_iCount * 4);
     TINT iIndex = 0;
     for (TINT i = 0; i < 9; i++) {
-        for (TINT j = 0; j < lbl_8007FB74[i]; j++) {
+        for (TINT j = 0; j < g_aiPickupPoolSizes[i]; j++) {
             m_apPickups[iIndex] = CreateRewardPickup(i, 0);
             if (m_apPickups[iIndex] != TNULL) {
                 ((APickup2 *)m_apPickups[iIndex])->Deactivate();
@@ -83,8 +83,8 @@ ANTWorldEntity *ARewardPickups::TakePickup(TINT a_iIndex)
         return TNULL;
     TINT iStart = 0;
     for (TINT i = 0; a_iIndex > i; i++)
-        iStart += lbl_8007FB74[i];
-    TINT iEnd = iStart + lbl_8007FB74[a_iIndex];
+        iStart += g_aiPickupPoolSizes[i];
+    TINT iEnd = iStart + g_aiPickupPoolSizes[a_iIndex];
     for (TINT i = iStart; i < iEnd; i++) {
         if (m_apPickups[i] != TNULL && ((APickup2 *)m_apPickups[i])->m_iPickupState == 1) {
             m_apPickups[i]->SetInHash(TTRUE);

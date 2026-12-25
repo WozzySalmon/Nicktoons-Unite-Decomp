@@ -22,8 +22,8 @@ void ACameraCollisionEdge::InitialiseClass()
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.RotateX(g_fHalfPi);
     oMatrix.RotateZ(g_fPi);
-    lbl_80126A10 = oMatrix;
-    lbl_80126A10.InvertOrthogonal();
+    g_mWorldToCollision = oMatrix;
+    g_mWorldToCollision.InvertOrthogonal();
 }
 
 void ACameraCollisionEdge::DeinitialiseClass() {}

@@ -69,7 +69,7 @@ public:
     TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
     void SetUpText(const void *a_pUnk, TFLOAT a_fUnk) __asm__("SetUpText__14AGUIFadingTextiPCUsf");
 
-    static ALargeFont *ms_pSingleton __asm__("lbl_801956CC");
+    static ALargeFont *ms_pSingleton __asm__("g_pLargeFont");
 };
 
 // The text table is T2Locale.h's T2Locale.

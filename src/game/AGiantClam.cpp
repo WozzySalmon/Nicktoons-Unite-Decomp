@@ -165,8 +165,8 @@ void AGiantClam::CreateSchedule()
 
 void AGiantClam::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
-    static const TFLOAT s_afUnk800667A8[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
-    a_rOut = *(const TVector4 *)s_afUnk800667A8;
+    static const TFLOAT s_afTurnSettings[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
+    a_rOut = *(const TVector4 *)s_afTurnSettings;
 }
 
 void AGiantClam::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

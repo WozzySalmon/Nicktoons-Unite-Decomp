@@ -78,10 +78,10 @@ extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
 extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
 extern TPString8 g_strHarvesterCraterBubbles __asm__("g_strHarvesterCraterBubbles");
-extern TFLOAT lbl_801973EC __asm__("lbl_801973EC");
-extern TINT lbl_801973F0 __asm__("lbl_801973F0");
+extern TFLOAT g_fPlanktonBeamCos __asm__("g_fPlanktonBeamCos");
+extern TINT g_iPlanktonBeamCosReady __asm__("g_iPlanktonBeamCosReady");
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern void *lbl_80195B10 __asm__("lbl_80195B10");
+extern void *g_pPlanktonDebug __asm__("g_pPlanktonDebug");
 
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
@@ -480,7 +480,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     AEnemyBoss::Tick(a_fDeltaTime);
     if (ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return;
-    if (lbl_80195B10)
+    if (g_pPlanktonDebug)
         Unk7F1080C8();
     m_fMoveDelay -= a_fDeltaTime;
     for (TINT i = 0; i < 2; i++)
@@ -825,9 +825,9 @@ void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
 // and dipped, with a 50-degree spread.
 void APlankton::FireBeam()
 {
-    if (lbl_801973F0 == 0) {
-        lbl_801973EC = cosf(DegreesToRadians(50.0f));
-        lbl_801973F0 = 1;
+    if (g_iPlanktonBeamCosReady == 0) {
+        g_fPlanktonBeamCos = cosf(DegreesToRadians(50.0f));
+        g_iPlanktonBeamCosReady = 1;
     }
     TVector4 vSide;
     TVector4 vUp;
@@ -840,7 +840,7 @@ void APlankton::FireBeam()
     vForward.Multiply(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed);
     vSide.Add(vForward);
     vSide.y -= ABossData::ms_pSingleton->m_pTuning->m_fPlanktonGrenadeSpeed;
-    MeleeAttack(pChar->GetFacing(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
+    MeleeAttack(pChar->GetFacing(), 5.0f, g_fPlanktonBeamCos, 0x62, 0, vSide);
 }
 
 TINT APlankton::GetNumMinions()

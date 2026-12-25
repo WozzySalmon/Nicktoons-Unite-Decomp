@@ -178,7 +178,7 @@ void AAbilityPod::CreateModels()
     AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
     AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimD0, 0);
-    m_pCollision = new ACollisionObject(this, lbl_80197CF8);
+    m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
     ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();

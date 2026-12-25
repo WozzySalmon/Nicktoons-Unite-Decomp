@@ -59,10 +59,10 @@ extern TFLOAT g_fMinParticleLifeTime __asm__("g_fMinParticleLifeTime");
 
 // The scales of the initial colour's red, green, blue and alpha (all 1.0f;
 // defined at the end of the file so they are loaded from .sdata2).
-extern const TFLOAT lbl_801984AC;
-extern const TFLOAT lbl_801984B0;
-extern const TFLOAT lbl_801984B4;
-extern const TFLOAT lbl_801984B8;
+extern const TFLOAT g_fParticleColourScaleR;
+extern const TFLOAT g_fParticleColourScaleG;
+extern const TFLOAT g_fParticleColourScaleB;
+extern const TFLOAT g_fParticleColourScaleA;
 // 2 pi (in another unit's .sdata2).
 extern const TFLOAT g_fTwoPi;
 
@@ -211,10 +211,10 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
                 TINT iG = pArray->GetValue(1)->GetInteger();
                 TINT iB = pArray->GetValue(2)->GetInteger();
                 TINT iA = pArray->GetValue(3)->GetInteger();
-                iR = TINT(lbl_801984AC * TFLOAT(iR));
-                iG = TINT(lbl_801984B0 * TFLOAT(iG));
-                iB = TINT(lbl_801984B4 * TFLOAT(iB));
-                iA = TINT(lbl_801984B8 * TFLOAT(iA));
+                iR = TINT(g_fParticleColourScaleR * TFLOAT(iR));
+                iG = TINT(g_fParticleColourScaleG * TFLOAT(iG));
+                iB = TINT(g_fParticleColourScaleB * TFLOAT(iB));
+                iA = TINT(g_fParticleColourScaleA * TFLOAT(iA));
                 TMath::Clip(iR, 0, 255);
                 TMath::Clip(iG, 0, 255);
                 TMath::Clip(iB, 0, 255);
@@ -229,10 +229,10 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
                 TINT iG = pArray->GetValue(5)->GetInteger();
                 TINT iB = pArray->GetValue(6)->GetInteger();
                 TINT iA = pArray->GetValue(7)->GetInteger();
-                iR = TINT(lbl_801984AC * TFLOAT(iR));
-                iG = TINT(lbl_801984B0 * TFLOAT(iG));
-                iB = TINT(lbl_801984B4 * TFLOAT(iB));
-                iA = TINT(lbl_801984B8 * TFLOAT(iA));
+                iR = TINT(g_fParticleColourScaleR * TFLOAT(iR));
+                iG = TINT(g_fParticleColourScaleG * TFLOAT(iG));
+                iB = TINT(g_fParticleColourScaleB * TFLOAT(iB));
+                iA = TINT(g_fParticleColourScaleA * TFLOAT(iA));
                 TMath::Clip(iR, 0, 255);
                 TMath::Clip(iG, 0, 255);
                 TMath::Clip(iB, 0, 255);
@@ -626,7 +626,7 @@ void AParticleEmitter::Render()
     it = m_oParticleList.Begin();
     do {
         TINT iVertices = ((AParticleSystemBase *)m_pData->m_pSystem->m_pOwner)->GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pData->m_pType->m_iMaterial);
+        AParticleQuadBatch *pBatch = GetBatch(g_pParticleView, uiVerticesLeft, iVertices, m_pData->m_pType->m_iMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -850,7 +850,7 @@ void AParticleEmitter::FaceCamera()
     }
 }
 
-const TFLOAT lbl_801984AC = 1.0f;
-const TFLOAT lbl_801984B0 = 1.0f;
-const TFLOAT lbl_801984B4 = 1.0f;
-const TFLOAT lbl_801984B8 = 1.0f;
+const TFLOAT g_fParticleColourScaleR = 1.0f;
+const TFLOAT g_fParticleColourScaleG = 1.0f;
+const TFLOAT g_fParticleColourScaleB = 1.0f;
+const TFLOAT g_fParticleColourScaleA = 1.0f;

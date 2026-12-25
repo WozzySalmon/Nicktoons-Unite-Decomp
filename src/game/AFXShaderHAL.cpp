@@ -20,17 +20,17 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
 
-static TMatrix44 s_aUnk800EF800 = TMatrix44::IDENTITY;
+static TMatrix44 s_mWorldView = TMatrix44::IDENTITY;
 
-static TGXMatrix s_aUnk800EF8D0[0x500];
+static TGXMatrix s_aFXMatrices[0x500];
 
-static TGXMatrix s_aUnk800FE8D0[0x500];
+static TGXMatrix s_aFXNormalMatrices[0x500];
 
-extern TINT lbl_80195820 __asm__("lbl_80195820");
+extern TINT g_iFXFogEnabled __asm__("g_iFXFogEnabled");
 
 extern TUINT8 g_pRenderer[] __asm__("g_pRenderer");
 
-extern TFLOAT lbl_80195824 __asm__("lbl_80195824");
+extern TFLOAT g_fMinAlphaFX __asm__("g_fMinAlphaFX");
 
 TDEFINE_CLASS(AFXShaderHAL, AFXShader, 0x10000, 16);
 
@@ -100,7 +100,7 @@ void AFXShaderHAL::StartFlush()
     Unk8003DAD4(0, 0, 0, 4);
     Unk8003DAD4(1, 1, 1, 4);
     Unk8003DAD4(2, 2, 2, 4);
-    if (lbl_80195820) {
+    if (g_iFXFogEnabled) {
         TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
         TFLOAT fOne = 1.0f;
         TVector4 oFogColour = pContext->m_FogColor;
@@ -336,8 +336,8 @@ void LoadMatrices(ADisplayListNode *p)
 {
     for (TINT i = 0; i <= 9 && p->m_aUnkC[i] != 0xFF; i++) {
         TUINT8 b = p->m_aUnkC[i];
-        Unk8003E4B8(&s_aUnk800EF8D0[b], i * 3);
-        Unk8003E508(&s_aUnk800FE8D0[b], i * 3);
+        Unk8003E4B8(&s_aFXMatrices[b], i * 3);
+        Unk8003E508(&s_aFXNormalMatrices[b], i * 3);
     }
     Unk8003E2D0(p->m_iDisplayList, p->m_iDisplayListSize);
 }
@@ -351,7 +351,7 @@ TBOOL AFXMeshHAL::Render()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TRenderContext *pContext = pRenderer->GetCurrentContext();
-    if (lbl_80195824 >= pContext->m_fAlphaBlend)
+    if (g_fMinAlphaFX >= pContext->m_fAlphaBlend)
         return TTRUE;
 
     TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
@@ -362,7 +362,7 @@ TBOOL AFXMeshHAL::Render()
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetAlpha(pContext->m_fAlphaBlend);
-    s_aUnk800EF800 = pContext->m_oWorldViewMatrix;
+    s_mWorldView = pContext->m_oWorldViewMatrix;
     return TTRUE;
 }
 
@@ -405,7 +405,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     // takes the packet's direction itself); the stores are still there.
     TVector3 vDir(0.47f, 0.74f, 0.47f);
     vDir = pPacket->m_oLightDirection;
-    TMatrix44::RotateVector(vViewDir, s_aUnk800EF800, pPacket->m_oLightDirection);
+    TMatrix44::RotateVector(vViewDir, s_mWorldView, pPacket->m_oLightDirection);
     vViewDir.x = vViewDir.x * s_fDistance;
     vViewDir.y = -(vViewDir.y * s_fDistance);
     vViewDir.z = -(vViewDir.z * s_fDistance);
@@ -439,15 +439,15 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     for (TINT i = 0; i < iNumBones; i++) {
         TMatrix44 oMatrix;
         oMatrix.Multiply(rModelView, pSkeleton->m_pBones[i].m_Transform);
-        MakeGXMatrix(&s_aUnk800EF8D0[i], &oMatrix);
-        Unk8001FA6C(&s_aUnk800EF8D0[i], &oScratch.oInverse);
+        MakeGXMatrix(&s_aFXMatrices[i], &oMatrix);
+        Unk8001FA6C(&s_aFXMatrices[i], &oScratch.oInverse);
         for (TINT j = 0; j < 3; j++)
             for (TINT k = 0; k < 3; k++)
-                s_aUnk800FE8D0[i].m_af[j][k] = oScratch.oInverse.m_af[k][j];
+                s_aFXNormalMatrices[i].m_af[j][k] = oScratch.oInverse.m_af[k][j];
     }
 
-    Unk80015744(s_aUnk800EF8D0, iNumBones * 0x30);
-    Unk80015744(s_aUnk800FE8D0, iNumBones * 0x30);
+    Unk80015744(s_aFXMatrices, iNumBones * 0x30);
+    Unk80015744(s_aFXNormalMatrices, iNumBones * 0x30);
     for (TINT i = 0; i < pData->m_iCount; i++)
         LoadMatrices(&pData->m_pNodes[i]);
 }

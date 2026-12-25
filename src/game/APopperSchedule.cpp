@@ -9,7 +9,7 @@
 #include "game/AAIBehaviour.h"
 #include "game/AEnemy.h"
 
-extern AAIScheduleTable<3> g_oUnk801296F8;
+extern AAIScheduleTable<3> g_oPopperSchedules;
 
 // The task lists, in the original's .rodata order.
 extern const AAITask s_aFastMissileTasks[3] = {
@@ -33,10 +33,10 @@ TObject *APopperSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 void APopperSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksPopper;
-    g_oUnk801296F8.m_iFirstId = 0x6c;
-    g_oUnk801296F8.Get(0x6c)->SetSchedule(0x6c, s_aTurnTasksPopper, 2, pList, 12, "Popper_Turn");
-    g_oUnk801296F8.Get(0x6e)->SetSchedule(0x6e, s_aSlowMissileTasks, 3, pList, 12, "Popper_SlowMissile");
-    g_oUnk801296F8.Get(0x6d)->SetSchedule(0x6d, s_aFastMissileTasks, 3, pList, 12, "Popper_FastMissile");
+    g_oPopperSchedules.m_iFirstId = 0x6c;
+    g_oPopperSchedules.Get(0x6c)->SetSchedule(0x6c, s_aTurnTasksPopper, 2, pList, 12, "Popper_Turn");
+    g_oPopperSchedules.Get(0x6e)->SetSchedule(0x6e, s_aSlowMissileTasks, 3, pList, 12, "Popper_SlowMissile");
+    g_oPopperSchedules.Get(0x6d)->SetSchedule(0x6d, s_aFastMissileTasks, 3, pList, 12, "Popper_FastMissile");
 }
 
 void APopperSchedule::DeinitialiseClass() {}
@@ -117,13 +117,13 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
 void *APopperSchedule::GetScheduleData(TINT a_iUnk)
 {
-    TINT iBase = g_oUnk801296F8.m_iFirstId;
+    TINT iBase = g_oPopperSchedules.m_iFirstId;
     TBOOL bInRange = 0;
 
     if (a_iUnk >= iBase)
         bInRange = (a_iUnk < iBase + 3);
     if (bInRange)
-        return g_oUnk801296F8.Get(a_iUnk);
+        return g_oPopperSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -140,4 +140,4 @@ TClass APopperSchedule::ms_oClass("APopperSchedule", &AEnemySchedule::ms_oClass,
                                   APopperSchedule::DeinitialiseClass,
                                   0x10000, sizeof(APopperSchedule), 4);
 
-AAIScheduleTable<3> g_oUnk801296F8;
+AAIScheduleTable<3> g_oPopperSchedules;

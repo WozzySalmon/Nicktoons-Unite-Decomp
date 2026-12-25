@@ -9,9 +9,9 @@
 #include "game/AJellyFishHarvesterSchedule.h"
 
 // Task lists built by other units.
-extern const AAITask lbl_80197E28[] __asm__("lbl_80197E28");
-extern const AAITask lbl_80197E30[] __asm__("lbl_80197E30");
-extern const AAITask lbl_80197E38[] __asm__("lbl_80197E38");
+extern const AAITask g_aHarvesterFaceTasks[] __asm__("g_aHarvesterFaceTasks");
+extern const AAITask g_aHarvesterChaseTasks[] __asm__("g_aHarvesterChaseTasks");
+extern const AAITask g_aHarvesterSpitOutTasks[] __asm__("g_aHarvesterSpitOutTasks");
 
 // The int table after the vtable and the class name.
 static const TINT s_aiUnkTasksJF[12] = {
@@ -25,10 +25,10 @@ TObject *AJellyFishHarvesterSchedule::CreateTObjectInPlace(void *a_pPtr) { retur
 void AJellyFishHarvesterSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksJF;
-    g_oUnk80128CDC.m_iFirstId = 0x41;
-    g_oUnk80128CDC.Get(0x41)->SetSchedule(0x41, lbl_80197E28, 1, pList, 12, "JFHarvesterSchedule_Face");
-    g_oUnk80128CDC.Get(0x42)->SetSchedule(0x42, lbl_80197E30, 1, pList, 12, "JFHarvesterSchedule_Chase");
-    g_oUnk80128CDC.Get(0x43)->SetSchedule(0x43, lbl_80197E38, 1, TNULL, 0, "JFHarvesterSchedule_SpitOut");
+    g_oJellyFishHarvesterSchedules.m_iFirstId = 0x41;
+    g_oJellyFishHarvesterSchedules.Get(0x41)->SetSchedule(0x41, g_aHarvesterFaceTasks, 1, pList, 12, "JFHarvesterSchedule_Face");
+    g_oJellyFishHarvesterSchedules.Get(0x42)->SetSchedule(0x42, g_aHarvesterChaseTasks, 1, pList, 12, "JFHarvesterSchedule_Chase");
+    g_oJellyFishHarvesterSchedules.Get(0x43)->SetSchedule(0x43, g_aHarvesterSpitOutTasks, 1, TNULL, 0, "JFHarvesterSchedule_SpitOut");
 }
 
 void AJellyFishHarvesterSchedule::DeinitialiseClass() {}
@@ -87,10 +87,10 @@ void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AJellyFishHarvesterSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnk80128CDC.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80128CDC.m_iFirstId + 3);
+    if (a_iUnk >= g_oJellyFishHarvesterSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oJellyFishHarvesterSchedules.m_iFirstId + 3);
     if (bInRange)
-        return g_oUnk80128CDC.Get(a_iUnk);
+        return g_oJellyFishHarvesterSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -107,4 +107,4 @@ TClass AJellyFishHarvesterSchedule::ms_oClass("AJellyFishHarvesterSchedule", &AE
                                               AJellyFishHarvesterSchedule::DeinitialiseClass,
                                               0x10000, sizeof(AJellyFishHarvesterSchedule), 4);
 
-AAIScheduleTable<3> g_oUnk80128CDC;
+AAIScheduleTable<3> g_oJellyFishHarvesterSchedules;

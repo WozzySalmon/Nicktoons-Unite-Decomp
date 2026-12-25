@@ -17,7 +17,7 @@ static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 // The camera's static data, built by the unit's static initialiser: a
 // point, the down direction, and a 60 degree field of view in radians.
-TFLOAT lbl_80196B64 = DegToRad(60.0f);
+TFLOAT g_fDefaultFOV = DegToRad(60.0f);
 TVector4 s_afCameraTuning(1339.0f, -10.0f, 1495.0f, 1.0f);
 TVector4 s_oCameraDirection(0.0f, -1.0f, 0.0f, 1.0f);
 

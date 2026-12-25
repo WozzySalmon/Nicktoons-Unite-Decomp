@@ -18,7 +18,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 // The travelator's three "TriggerBy" names (the table after
 // APropMiniGameTrigger's), defined below ProcessParams: its strings follow
 // that function's constants.
-extern const TCHAR *lbl_800B81C0[3];
+extern const TCHAR *g_apszTravelatorMoveKinds[3];
 
 // OPCODE's overlap test (its owner is in another unit).
 TBOOL TMath_AABBVsAABB(TVector4 *a_p1, TVector4 *a_p2, TVector4 *a_p3, TVector4 *a_p4,
@@ -90,7 +90,7 @@ void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
 TINT APropTravelator::GetMoveKind(const TCHAR *a_szName) const
 {
     for (TINT i = 0; i < 3; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B81C0[i], a_szName, -1) == 0)
+        if (TStringManager::String8CompareNoCase(g_apszTravelatorMoveKinds[i], a_szName, -1) == 0)
             return i;
     }
     return 0;
@@ -126,7 +126,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-const TCHAR *lbl_800B81C0[3] = { "alwaysMove", "trigger", "touch" };
+const TCHAR *g_apszTravelatorMoveKinds[3] = { "alwaysMove", "trigger", "touch" };
 
 void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {

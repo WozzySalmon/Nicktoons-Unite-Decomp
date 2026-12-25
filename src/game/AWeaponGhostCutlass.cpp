@@ -5,7 +5,7 @@
 #include "game/AWeaponGhostCutlass.h"
 #include "toshi/TPString8Static.h"
 
-static TPString8Static s_oModelName __asm__("lbl_8012BD78") = "ghostpirate_cutlass";
+static TPString8Static s_oModelName __asm__("s_oModelName_AWeaponGhostCutlass") = "ghostpirate_cutlass";
 
 TDEFINE_CLASS(AWeaponGhostCutlass, AWeaponGhostPhaseable, 0x10000, 4);
 

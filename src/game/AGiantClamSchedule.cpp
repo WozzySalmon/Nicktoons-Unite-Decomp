@@ -8,8 +8,8 @@
 #include "game/AGiantClamSchedule.h"
 
 // Globals built by other units.
-extern const AAITask lbl_80197E18[] __asm__("lbl_80197E18");
-extern const AAITask lbl_80197E20[] __asm__("lbl_80197E20");
+extern const AAITask g_aClamScareTasks[] __asm__("g_aClamScareTasks");
+extern const AAITask g_aClamIdleTasks[] __asm__("g_aClamIdleTasks");
 
 // The constants the original holds in this unit's .rodata, in emission order.
 extern const AAITask s_aSnapTasks[4] = {
@@ -30,11 +30,11 @@ TObject *AGiantClamSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_
 void AGiantClamSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasks;
-    g_oUnk80128BBC.m_iFirstId = 0x3C;
-    g_oUnk80128BBC.Get(0x3C)->SetSchedule(0x3C, lbl_80197E18, 1, pList, 13, "GClamSchedule_Scare");
-    g_oUnk80128BBC.Get(0x3D)->SetSchedule(0x3D, s_aSnapTasks, 4, TNULL, 0, "GClamSchedule_Snap");
-    g_oUnk80128BBC.Get(0x3E)->SetSchedule(0x3E, s_aTrampolineTasks, 2, TNULL, 0, "GClamSchedule_Trampoline");
-    g_oUnk80128BBC.Get(0x3F)->SetSchedule(0x3F, lbl_80197E20, 1, pList, 13, "GClamSchedule_Idle");
+    g_oGiantClamSchedules.m_iFirstId = 0x3C;
+    g_oGiantClamSchedules.Get(0x3C)->SetSchedule(0x3C, g_aClamScareTasks, 1, pList, 13, "GClamSchedule_Scare");
+    g_oGiantClamSchedules.Get(0x3D)->SetSchedule(0x3D, s_aSnapTasks, 4, TNULL, 0, "GClamSchedule_Snap");
+    g_oGiantClamSchedules.Get(0x3E)->SetSchedule(0x3E, s_aTrampolineTasks, 2, TNULL, 0, "GClamSchedule_Trampoline");
+    g_oGiantClamSchedules.Get(0x3F)->SetSchedule(0x3F, g_aClamIdleTasks, 1, pList, 13, "GClamSchedule_Idle");
 }
 
 void AGiantClamSchedule::DeinitialiseClass() {}
@@ -81,10 +81,10 @@ void AGiantClamSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AGiantClamSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128BBC.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80128BBC.m_iFirstId + 4);
+    if (a_iUnk >= g_oGiantClamSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oGiantClamSchedules.m_iFirstId + 4);
     if (bInRange)
-        return g_oUnk80128BBC.Get(a_iUnk);
+        return g_oGiantClamSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -101,5 +101,5 @@ TClass AGiantClamSchedule::ms_oClass("AGiantClamSchedule", &AEnemySchedule::ms_o
                                       AGiantClamSchedule::DeinitialiseClass,
                                       0x10000, sizeof(AGiantClamSchedule), 4);
 
-AAIScheduleTable<4> g_oUnk80128BBC;
+AAIScheduleTable<4> g_oGiantClamSchedules;
 

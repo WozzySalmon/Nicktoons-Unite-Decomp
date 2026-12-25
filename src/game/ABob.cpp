@@ -53,7 +53,7 @@ extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
 
 extern TINT g_iUseCutsceneModels;
 
-extern TINT lbl_801959E8;
+extern TINT g_iSoakAnywhere;
 
 extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
@@ -66,7 +66,7 @@ extern TPString8 g_strDripWater;
 extern TPString8 g_strFireBubbles;
 
 // The motor speed below which Bob's karate idles and turns play.
-extern TFLOAT lbl_801959EC;
+extern TFLOAT g_fKarateMovingSpeed;
 
 // The pooled names of the shared turn and step animations.
 extern TPString8 g_strJumpDownKarateSTATIC __asm__("g_strJumpDownKarateSTATIC");
@@ -906,7 +906,7 @@ void ABob::PlayStateAnimation(TINT a_iUnk)
             break;
         }
     } else if (m_iWeapon == 0) {
-        TBOOL bMoving = m_oComponents.m_pMotor->GetCurrentSpeed() >= lbl_801959EC;
+        TBOOL bMoving = m_oComponents.m_pMotor->GetCurrentSpeed() >= g_fKarateMovingSpeed;
         if (a_iUnk == 2 && ASSeqController::IsSingletonCreated() == TTRUE &&
             !ASSeqController::ms_pSingleton->IsPlaying() && m_pHeldProp == TNULL) {
             if (!m_pAnimD0->IsPlayingAnimation(s_strIdleKarate.m_oString))
@@ -1154,7 +1154,7 @@ void ABob::UseWater(TINT a_iUnk)
 TBOOL ABob::CanSoak()
 {
     TBOOL bResult = TFALSE;
-    if ((IsAtWater() || lbl_801959E8 != 0) && m_oComponents.m_pMotor->IsOnGround() != 0
+    if ((IsAtWater() || g_iSoakAnywhere != 0) && m_oComponents.m_pMotor->IsOnGround() != 0
         && GetState() != 0x84) {
         AWeaponManager *pWeapons = AWeaponManager::ms_pSingleton;
         if (pWeapons->IsUnlocked(AWeaponManager::GetWeaponOwner(5), 5) == 1)

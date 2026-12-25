@@ -29,6 +29,6 @@ public:
     TFLOAT m_fWanderRepathTime; // 0x5C
 };
 
-extern AAIScheduleTable<6> g_oUnk80129390;
+extern AAIScheduleTable<6> g_oGhostRatSchedules;
 
 #endif

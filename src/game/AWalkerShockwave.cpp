@@ -24,7 +24,7 @@ extern TPString8 g_strFxWalkershockwave __asm__("g_strFxWalkershockwave");
 
 extern TPString8 g_strAnimMain __asm__("g_strAnimMain");
 
-extern const TFLOAT lbl_80198388;
+extern const TFLOAT g_fShieldForwardOffset;
 
 TDEFINE_CLASS_NORUNTIME(AWalkerShockwave, ANTWorldEntityAnimated, 0x10000, 1);
 
@@ -199,7 +199,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
                 vDir.Substract(vShield);
                 vDir.w = 0.0f;
                 vDir.Normalise();
-                TVector4 vTarget = vShield + vDir * lbl_80198388;
+                TVector4 vTarget = vShield + vDir * g_fShieldForwardOffset;
                 pShield->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
             }
         } else if ((TINT)pPlayer->GetPhasedOut() == m_iPhase) {

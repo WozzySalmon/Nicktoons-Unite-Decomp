@@ -86,7 +86,7 @@ public:
 // The flag at lbl_80195668 (which bar is greater than the other).
 class ABarHudOrder {
 public:
-    static TINT ms_iValue __asm__("lbl_80195668");
+    static TINT ms_iValue __asm__("_12ABarHudOrder.ms_iValue");
 };
 
 #endif

@@ -11,8 +11,8 @@
 #include "toshi/Defines.h"
 
 // The profile's file name (in .sdata, 0x80196034). Its name is unknown.
-extern const TCHAR *lbl_80196034 __asm__("lbl_80196034");
-const TCHAR *lbl_80196034 = "TProfile.txt";
+extern const TCHAR *g_szProfileFile __asm__("g_szProfileFile");
+const TCHAR *g_szProfileFile = "TProfile.txt";
 
 TSTRIPPED void TProfiler_Stripped(const TCHAR **a_ppszOut, TFLOAT *a_pfOut, TINT a_iValue, double *a_pdOut)
 {

@@ -38,15 +38,15 @@ block_relocations:
 # through a symbol; dtk only finds relocations into sections.
 add_relocations:
 # AModelLoader's static initialiser: the end pointer of the s_aNodes
-# constructor loop (lbl_80114F40 + 0x10800) is the address of the next
-# object, lbl_80125740, which dtk names instead.
+# constructor loop (s_aNodes + 0x10800) is the address of the next
+# object, s_aFrameTextures, which dtk names instead.
 - source: .vmtext:0x7F05EEBC
   type: ha
-  target: lbl_80114F40
+  target: s_aNodes
   addend: 0x10800
 - source: .vmtext:0x7F05EEC0
   type: l
-  target: lbl_80114F40
+  target: s_aNodes
   addend: 0x10800
 # Raw `lis` loads dtk could not pair with their @l (hoisted, or on one of
 # two paths into a shared lfs/addi); the target is the @l use that follows.

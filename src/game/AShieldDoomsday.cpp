@@ -43,7 +43,7 @@ void AShieldDoomsday::Raise()
 
     {
         TRef<AModelInstance> refModel(m_pAnimD0->GetModelRef());
-        refModel->SetOpacity(lbl_80198398);
+        refModel->SetOpacity(g_fShieldRaisedOpacity);
     }
 
     TVector4 vec;
@@ -82,7 +82,7 @@ void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2
     if (!pEffect)
         return;
     TVector4 vec = m_vTranslation;
-    vec.y += lbl_80198384 * 1.25f;
+    vec.y += g_fShieldHeight * 1.25f;
     pEffect->Start(vec, a_pUnk2, a_pUnk);
 }
 

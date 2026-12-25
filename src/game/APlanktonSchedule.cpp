@@ -15,10 +15,10 @@
 #include "game/APlayerManager.h"
 #include "game/ASSeqController.h"
 
-extern const TINT lbl_80197E5C __asm__("lbl_80197E5C");
+extern const TINT g_iPlanktonDashInterrupt __asm__("g_iPlanktonDashInterrupt");
 
 static TPString8Static s_strStunned = "stunned_flinch";
-extern AAIScheduleTable<5> g_oUnk80129924;
+extern AAIScheduleTable<5> g_oPlanktonSchedules;
 
 TClass *APlanktonSchedule::GetClass() const { return &ms_oClass; }
 TObject *APlanktonSchedule::CreateTObject() { return new APlanktonSchedule(); }
@@ -45,15 +45,15 @@ extern const AAITask s_aPlanktonStunnedTasks[4] = {
 void APlanktonSchedule::InitialiseClass()
 {
     const void *pList = TNULL;
-    g_oUnk80129924.m_iFirstId = 0x8A;
-    g_oUnk80129924.Get(0x8A)->SetSchedule(0x8A, s_aPlanktonBombardTasks, 3, pList, 0, "PlanktonSchedule_Bombard");
+    g_oPlanktonSchedules.m_iFirstId = 0x8A;
+    g_oPlanktonSchedules.Get(0x8A)->SetSchedule(0x8A, s_aPlanktonBombardTasks, 3, pList, 0, "PlanktonSchedule_Bombard");
     pList = TNULL;
-    g_oUnk80129924.Get(0x8B)->SetSchedule(0x8B, s_aPlanktonLaserTasks, 2, pList, 0, "PlanktonSchedule_Laser");
-    g_oUnk80129924.Get(0x8C)->SetSchedule(0x8C, s_aPlanktonDashTasks, 6, &lbl_80197E5C, 1, "PlanktonSchedule_Dash");
+    g_oPlanktonSchedules.Get(0x8B)->SetSchedule(0x8B, s_aPlanktonLaserTasks, 2, pList, 0, "PlanktonSchedule_Laser");
+    g_oPlanktonSchedules.Get(0x8C)->SetSchedule(0x8C, s_aPlanktonDashTasks, 6, &g_iPlanktonDashInterrupt, 1, "PlanktonSchedule_Dash");
     pList = TNULL;
-    g_oUnk80129924.Get(0x8D)->SetSchedule(0x8D, s_aPlanktonFleeTasks, 2, pList, 0, "PlanktonSchedule_Flee");
+    g_oPlanktonSchedules.Get(0x8D)->SetSchedule(0x8D, s_aPlanktonFleeTasks, 2, pList, 0, "PlanktonSchedule_Flee");
     pList = TNULL;
-    g_oUnk80129924.Get(0x8E)->SetSchedule(0x8E, s_aPlanktonStunnedTasks, 4, pList, 0, "PlanktonSchedule_Stunned");
+    g_oPlanktonSchedules.Get(0x8E)->SetSchedule(0x8E, s_aPlanktonStunnedTasks, 4, pList, 0, "PlanktonSchedule_Stunned");
 }
 
 void APlanktonSchedule::DeinitialiseClass() {}
@@ -167,10 +167,10 @@ void APlanktonSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 void *APlanktonSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129924.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80129924.m_iFirstId + 5);
+    if (a_iUnk >= g_oPlanktonSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oPlanktonSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oUnk80129924.Get(a_iUnk);
+        return g_oPlanktonSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -187,6 +187,6 @@ TClass APlanktonSchedule::ms_oClass("APlanktonSchedule", &AEnemySchedule::ms_oCl
                                      APlanktonSchedule::DeinitialiseClass,
                                      0x10000, sizeof(APlanktonSchedule), 4);
 
-AAIScheduleTable<5> g_oUnk80129924;
+AAIScheduleTable<5> g_oPlanktonSchedules;
 // The table's base id is set in InitialiseClass; its constructor runs after
 // the TClass's.

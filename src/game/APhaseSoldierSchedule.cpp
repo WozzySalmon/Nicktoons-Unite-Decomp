@@ -14,7 +14,7 @@
 #include "toshi/TVector4.h"
 
 // Globals built by other units.
-extern AAIScheduleTable<4> g_oUnk80129028;
+extern AAIScheduleTable<4> g_oPhaseSoldierSchedules;
 
 // The task tables, in the original's .rodata order. These are definitions:
 // GCC writes them before the strings of InitialiseClass.
@@ -61,12 +61,12 @@ APhaseSoldierBehaviour *APhaseSoldierSchedule::GetSoldierBehaviour()
 void APhaseSoldierSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksPS;
-    g_oUnk80129028.m_iFirstId = 0x45;
+    g_oPhaseSoldierSchedules.m_iFirstId = 0x45;
     const char *pName = "PSOLDIERSCHEDULE_Summon";
-    g_oUnk80129028.Get(0x45)->SetSchedule(0x45, s_aPhaseSoldierSummonTasks, 8, pList, 10, pName);
-    g_oUnk80129028.Get(0x46)->SetSchedule(0x46, s_aPhaseSoldierTeleportTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Teleport");
-    g_oUnk80129028.Get(0x47)->SetSchedule(0x47, s_aPhaseSoldierThirdTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Strike");
-    g_oUnk80129028.Get(0x48)->SetSchedule(0x48, s_aPhaseSoldierStrikeTasks, 2, pList, 10, pName);
+    g_oPhaseSoldierSchedules.Get(0x45)->SetSchedule(0x45, s_aPhaseSoldierSummonTasks, 8, pList, 10, pName);
+    g_oPhaseSoldierSchedules.Get(0x46)->SetSchedule(0x46, s_aPhaseSoldierTeleportTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Teleport");
+    g_oPhaseSoldierSchedules.Get(0x47)->SetSchedule(0x47, s_aPhaseSoldierThirdTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Strike");
+    g_oPhaseSoldierSchedules.Get(0x48)->SetSchedule(0x48, s_aPhaseSoldierStrikeTasks, 2, pList, 10, pName);
 }
 
 void APhaseSoldierSchedule::DeinitialiseClass() {}
@@ -149,10 +149,10 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *APhaseSoldierSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129028.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80129028.m_iFirstId + 4);
+    if (a_iUnk >= g_oPhaseSoldierSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oPhaseSoldierSchedules.m_iFirstId + 4);
     if (bInRange)
-        return g_oUnk80129028.Get(a_iUnk);
+        return g_oPhaseSoldierSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -169,4 +169,4 @@ TClass APhaseSoldierSchedule::ms_oClass("APhaseSoldierSchedule", &AEnemySchedule
                                         APhaseSoldierSchedule::DeinitialiseClass,
                                         0x10000, sizeof(APhaseSoldierSchedule), 4);
 
-AAIScheduleTable<4> g_oUnk80129028;
+AAIScheduleTable<4> g_oPhaseSoldierSchedules;

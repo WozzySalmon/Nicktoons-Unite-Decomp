@@ -58,8 +58,8 @@ AJellyFish::AJellyFish()
     m_pTramp->m_fBounceSpeed = 3.5f;
     m_pTramp->SetVisible(0);
     m_pTramp->SetInHash(0);
-    m_pTramp->m_pCollision->m_iFlags = lbl_80197CF8;
-    m_pTramp->m_iCollisionFlags = lbl_80197CF8;
+    m_pTramp->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
+    m_pTramp->m_iCollisionFlags = g_uiSolidCollisionFlags;
     m_pDoodleLure = TNULL;
     AShadowManagerView::ms_pSingleton->AddShadow(this, 1.85f);
 }

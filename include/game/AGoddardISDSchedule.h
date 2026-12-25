@@ -32,6 +32,6 @@ public:
 };
 
 // The schedule definitions filled by InitialiseClass.
-extern AAIScheduleTable<4> g_oUnk80128E84;
+extern AAIScheduleTable<4> g_oGoddardISDSchedules;
 
 #endif

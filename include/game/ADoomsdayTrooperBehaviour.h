@@ -12,7 +12,7 @@
 #include "game/AAITargetRegistry.h"
 #include "toshi/T2DList.h"
 
-extern AAITargetRegistry g_oUnk801283F8;
+extern AAITargetRegistry g_oDoomsdayTrooperTargets;
 
 class ADoomsdayTrooperBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();

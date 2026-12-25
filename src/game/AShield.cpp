@@ -25,8 +25,8 @@ TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("IsEnemyAttack__Fi");
 
 extern TPString8 g_strAnimLoop;
 extern T2GlobalAllocator g_oGlobalAllocator;
-extern const TFLOAT lbl_80198388;
-extern const TFLOAT lbl_80198398;
+extern const TFLOAT g_fShieldForwardOffset;
+extern const TFLOAT g_fShieldRaisedOpacity;
 
 TDEFINE_CLASS_NORUNTIME(AShield, ANTWorldEntityAnimated, 0x10000, 1);
 
@@ -51,7 +51,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
         m_pCollision->m_pList = pList;
     }
 
-    SetHalfSize(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
+    SetHalfSize(TVector4(g_fShieldForwardOffset, g_fShieldForwardOffset, g_fShieldForwardOffset, 1.0f));
     ANTWorldEntityAnimated::SetVisible(0);
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     m_pAnimD0->GetModelRef()->SetFXMaterialFlag(1);
@@ -113,7 +113,7 @@ void AShield::Raise()
     m_pCollision->m_iFlags = 0x20;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->SetOpacity(lbl_80198398);
+        oModel->SetOpacity(g_fShieldRaisedOpacity);
     }
     FollowOwner();
     m_pModel168->SetVisible(1);
@@ -175,7 +175,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                     if (a_iUnk == 0x4A) {
                         TVector4 vDirection = *a_pOut - v;
                         vDirection.Normalise();
-                        TVector4 vHit = v + vDirection * lbl_80198388;
+                        TVector4 vHit = v + vDirection * g_fShieldForwardOffset;
                         OnShieldBroken(vHit, vDirection);
                     }
                 }

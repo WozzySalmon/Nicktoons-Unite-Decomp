@@ -22,9 +22,9 @@ static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
     return (void *)(((TUINT)a_pPtr + a_uiAlignment - 1) & ~(a_uiAlignment - 1));
 }
 
-const TCHAR *lbl_80196074 = "_unused";
-const TCHAR *lbl_80196078 = "xxxxxxx";
-const TCHAR *lbl_8019607C = "#MB_uID";
+const TCHAR *g_szUnusedBlockName = "_unused";
+const TCHAR *g_szFreedSignature = "xxxxxxx";
+const TCHAR *g_szBlockSignature = "#MB_uID";
 
 template <> TMemory *TSingleton<TMemory>::ms_pSingleton = TNULL;
 TMutex *TMemory::ms_pGlobalMutex = TNULL;
@@ -360,7 +360,7 @@ TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, 
 
         pBlock->m_pNextBlock = pBlock;
         pBlock->m_uiTotalSize2 = a_uiSize;
-        TStringManager::String8Copy(pMemBlock->m_szSignature, lbl_8019607C, -1);
+        TStringManager::String8Copy(pMemBlock->m_szSignature, g_szBlockSignature, -1);
         TStringManager::String8Copy(pMemBlock->m_szName, a_szName, -1);
     }
     else
@@ -375,8 +375,8 @@ TBOOL TMemory::FreeMemBlock(MemBlock *a_pMemBlock)
 
     a_pMemBlock->m_pSlot->Remove();
     m_FreeBlocks.InsertHead(a_pMemBlock->m_pSlot);
-    CreateMemBlockInPlace(a_pMemBlock, a_pMemBlock->m_uiTotalSize1, lbl_80196074);
-    TStringManager::String8Copy(a_pMemBlock->m_szSignature, lbl_80196078, -1);
+    CreateMemBlockInPlace(a_pMemBlock, a_pMemBlock->m_uiTotalSize1, g_szUnusedBlockName);
+    TStringManager::String8Copy(a_pMemBlock->m_szSignature, g_szFreedSignature, -1);
 
     a_pMemBlock->m_pSlot->Remove();
     m_FreeBlocks.InsertHead(a_pMemBlock->m_pSlot);

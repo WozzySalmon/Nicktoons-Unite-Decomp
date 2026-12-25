@@ -14,7 +14,7 @@
 #include "game/ASyndicateGruntData.h"
 
 // The follow schedule uses a task list built by another unit.
-extern const AAITask lbl_80197DE0[] __asm__("lbl_80197DE0");
+extern const AAITask g_aGruntFollowTasks[] __asm__("g_aGruntFollowTasks");
 
 // The two interrupt lists after the class name.
 static const TINT s_aiASyndicateGruntScheduleFollowTasks[11] = {
@@ -55,14 +55,14 @@ void ASyndicateGruntSchedule::InitialiseClass()
     };
 
     const void *pList = s_aiASyndicateGruntScheduleFollowTasks;
-    g_oUnk80128100.m_iFirstId = 0x22;
-    g_oUnk80128100.Get(0x22)->SetSchedule(0x22, lbl_80197DE0, 1, pList, 0xB, "GruntSchedule_FollowMobSequence");
-    g_oUnk80128100.Get(0x23)->SetSchedule(0x23, s_aASyndicateGruntScheduleFleeTasks, 5, pList, 0xB, "GruntSchedule_FleeSequence");
-    g_oUnk80128100.Get(0x24)->SetSchedule(0x24, s_aASyndicateGruntScheduleShockTasks, 4, pList, 0xB, "GruntSchedule_ShockSequence");
-    g_oUnk80128100.Get(0x25)->SetSchedule(0x25, s_aASyndicateGruntScheduleSparkTasks, 4, pList, 0xB, "GruntSchedule_SparkSequence");
+    g_oSyndicateGruntSchedules.m_iFirstId = 0x22;
+    g_oSyndicateGruntSchedules.Get(0x22)->SetSchedule(0x22, g_aGruntFollowTasks, 1, pList, 0xB, "GruntSchedule_FollowMobSequence");
+    g_oSyndicateGruntSchedules.Get(0x23)->SetSchedule(0x23, s_aASyndicateGruntScheduleFleeTasks, 5, pList, 0xB, "GruntSchedule_FleeSequence");
+    g_oSyndicateGruntSchedules.Get(0x24)->SetSchedule(0x24, s_aASyndicateGruntScheduleShockTasks, 4, pList, 0xB, "GruntSchedule_ShockSequence");
+    g_oSyndicateGruntSchedules.Get(0x25)->SetSchedule(0x25, s_aASyndicateGruntScheduleSparkTasks, 4, pList, 0xB, "GruntSchedule_SparkSequence");
     const void *pKnockList = s_aiASyndicateGruntScheduleKnockTasks;
-    g_oUnk80128100.Get(0x26)->SetSchedule(0x26, s_aASyndicateGruntScheduleRecoilTasks, 2, pKnockList, 9, "GruntSchedule_Recoil");
-    g_oUnk80128100.Get(0x27)->SetSchedule(0x27, s_aASyndicateGruntScheduleKnockDownTasks, 2, pKnockList, 9, "GruntSchedule_KnockDown");
+    g_oSyndicateGruntSchedules.Get(0x26)->SetSchedule(0x26, s_aASyndicateGruntScheduleRecoilTasks, 2, pKnockList, 9, "GruntSchedule_Recoil");
+    g_oSyndicateGruntSchedules.Get(0x27)->SetSchedule(0x27, s_aASyndicateGruntScheduleKnockDownTasks, 2, pKnockList, 9, "GruntSchedule_KnockDown");
 }
 
 void ASyndicateGruntSchedule::DeinitialiseClass() {}
@@ -205,16 +205,16 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
 void *ASyndicateGruntSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128100.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80128100.m_iFirstId + 6);
+    if (a_iUnk >= g_oSyndicateGruntSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oSyndicateGruntSchedules.m_iFirstId + 6);
     if (bInRange)
-        return g_oUnk80128100.Get(a_iUnk);
+        return g_oSyndicateGruntSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT ASyndicateGruntSchedule::StrippedNegOne() { return -1.0f; }
 
-AAIScheduleTable<6> g_oUnk80128100;
+AAIScheduleTable<6> g_oSyndicateGruntSchedules;
 
 TClass ASyndicateGruntSchedule::ms_oClass("ASyndicateGruntSchedule", &AEnemySchedule::ms_oClass,
                                           ASyndicateGruntSchedule::CreateTObject,

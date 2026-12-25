@@ -36,7 +36,7 @@
 const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
 
 // Two of the game's fonts.
-extern T2GUIFont *lbl_801956C4 __asm__("lbl_801956C4");
+extern T2GUIFont *g_pMediumFont __asm__("g_pMediumFont");
 
 extern T2GUIFont *g_pElektronFont __asm__("g_pElektronFont");
 
@@ -94,7 +94,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
 
     // The counter.
     FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
-    m_oCounter.m_pFont = lbl_801956C4;
+    m_oCounter.m_pFont = g_pMediumFont;
     TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afScoreCountColour[0], pData->m_afScoreCountColour[1], pData->m_afScoreCountColour[2], 1.0f);
     m_pCounter = new AGUIFadingText();
     m_pCounter->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));

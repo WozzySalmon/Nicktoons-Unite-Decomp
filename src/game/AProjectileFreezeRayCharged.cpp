@@ -29,8 +29,8 @@
 extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
 extern TPString8 g_strIceRing __asm__("g_strIceRing");
 extern TPString8 g_strAirPuffFreezeHit __asm__("g_strAirPuffFreezeHit");
-extern const TFLOAT lbl_8019806C __asm__("lbl_8019806C");
-extern TINT lbl_80198068 __asm__("lbl_80198068");
+extern const TFLOAT g_fDebrisLifeTime __asm__("g_fDebrisLifeTime");
+extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
@@ -126,7 +126,7 @@ void AProjectileFreezeRayCharged::OnLifeTimeEnd()
 
 void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 {
-    if (lbl_8019806C == m_fLifeTime) {
+    if (g_fDebrisLifeTime == m_fLifeTime) {
         m_aSnowflakes[0]->SetVisible(1);
         m_aSnowflakes[1]->SetVisible(1);
         m_pChargeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
@@ -165,7 +165,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vStart, vDirection, fDistance, &oHits, m_pCharger->m_pCollision, TNULL, 0x28, 0xC1, lbl_80198068);
+        vStart, vDirection, fDistance, &oHits, m_pCharger->m_pCollision, TNULL, 0x28, 0xC1, g_uiProjectileHitMask);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {

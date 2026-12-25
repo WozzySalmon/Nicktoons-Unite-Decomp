@@ -42,7 +42,7 @@ extern TCHAR g_apszFrameStyle[];
 
 // The angle where the element is fully open (pi - 0.9, set up when the game
 // starts; defined at the end of the unit).
-extern TFLOAT g_fUnk80197494 __asm__("lbl_80197494");
+extern TFLOAT g_fGrowAngleEnd __asm__("g_fGrowAngleEnd");
 
 // The sine (main.dol's maths library).
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
@@ -61,7 +61,7 @@ static inline void AUpgradeMenuPanel_Resize(AUpgradeMenuPanel *a_pThis)
 }
 
 // Built when the game starts (fn_7F1D06AC).
-TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = g_fPi - 0.9f;
+TFLOAT g_fGrowAngleEnd __asm__("g_fGrowAngleEnd") = g_fPi - 0.9f;
 
 AUpgradeMenuPanel::AUpgradeMenuPanel(AWeaponUpgradeState *a_pState)
     : AUpgradePanel(a_pState), m_iAnswer(13), m_pPrompt(TNULL), m_fPulseAngle(0.0f), m_pFrame(TNULL),
@@ -102,8 +102,8 @@ void AUpgradeMenuPanel::Tick(TFLOAT a_fDeltaTime)
     switch (m_iPanelState) {
     case 0:
         m_fGrowAngle += a_fDeltaTime * 8.0f;
-        if (m_fGrowAngle > g_fUnk80197494) {
-            m_fGrowAngle = g_fUnk80197494;
+        if (m_fGrowAngle > g_fGrowAngleEnd) {
+            m_fGrowAngle = g_fGrowAngleEnd;
             m_iPanelState = 1;
             m_fPulseAngle = 0.0f;
             m_pTitleBox->SetDimensions(m_fTitleWidth, m_fTitleHeight);
@@ -130,7 +130,7 @@ void AUpgradeMenuPanel::Tick(TFLOAT a_fDeltaTime)
         if (m_fPulseAngle < 0.0f) {
             m_fPulseAngle = 0.0f;
             m_iPanelState = 4;
-            m_fGrowAngle = g_fUnk80197494;
+            m_fGrowAngle = g_fGrowAngleEnd;
         }
         SetStackAlpha(m_fPulseAngle);
         break;
@@ -197,10 +197,10 @@ void AUpgradeMenuPanel::CreateNameBar()
 
     TFLOAT fMaxWidth = 0.0f;
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x14B);
-    TFLOAT fWidth = AMenuFont::ms_pUnk801956CC->GetWidth(wszText, 1.3f);
+    TFLOAT fWidth = AMenuFont::ms_pLargeFont->GetWidth(wszText, 1.3f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pTitleText1 = new T2GUITextBox();
-    m_pTitleText1->SetFont(AMenuFont::ms_pUnk801956CC, fWidth);
+    m_pTitleText1->SetFont(AMenuFont::ms_pLargeFont, fWidth);
     m_pTitleText1->SetText(wszText);
     m_pTitleText1->SetScale(1.3f);
     TFLOAT fTextWidth, fTextHeight;
@@ -208,21 +208,21 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pTitleText1->SetColour(0x0BD87BFF);
     m_pTitleText1->m_iPivot = m_pTitleText1->m_iAnchor = 1;
     m_pTitleBox->m_pContent->AddChildTail(m_pTitleText1);
-    TFLOAT fHeight = AMenuFont::ms_pUnk801956CC->GetLineHeight() * 1.3f;
+    TFLOAT fHeight = AMenuFont::ms_pLargeFont->GetLineHeight() * 1.3f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText1);
 
     wszText = T2Locale::ms_pSingleton->GetString(0x14C);
-    fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(wszText, 0.75f);
+    fWidth = AMenuFont::ms_pMediumFont->GetWidth(wszText, 0.75f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pTitleText2 = new T2GUITextBox();
-    m_pTitleText2->SetFont(AMenuFont::ms_pUnk801956C4, fWidth);
+    m_pTitleText2->SetFont(AMenuFont::ms_pMediumFont, fWidth);
     m_pTitleText2->SetText(wszText);
     m_pTitleText2->SetScale(0.75f);
     m_pTitleText2->GetDimensions(fTextWidth, fTextHeight);
     m_pTitleText2->SetColour(0x0BD87BFF);
     m_pTitleText2->m_iPivot = m_pTitleText2->m_iAnchor = 7;
     m_pTitleBox->m_pContent->AddChildTail(m_pTitleText2);
-    fHeight += AMenuFont::ms_pUnk801956C4->GetLineHeight() * 0.75f;
+    fHeight += AMenuFont::ms_pMediumFont->GetLineHeight() * 0.75f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText2);
 
     m_pTitleBox->SetDimensions(fMaxWidth * 1.25f, fHeight * 2.3f);

@@ -46,7 +46,7 @@ struct AMusicPosition {
     TINT m_iUnk14;
 };
 
-// The manager at lbl_80195710 (0x48 bytes): it plays one music track at a
+// The manager at g_pMusicManagerView (0x48 bytes): it plays one music track at a
 // time through the sound manager and runs a queue of fade commands.
 class AMusicManager : public TStaticSingletonCleared<AMusicManager> {
 public:
@@ -97,7 +97,7 @@ public:
     // front end updates the manager until it is not.
     TBOOL IsBusy() const { return !m_oCommands.IsEmpty() || m_pCommand != TNULL; }
 
-    static AMusicManager *ms_pSingleton __asm__("lbl_80195710");
+    static AMusicManager *ms_pSingleton __asm__("_13AMusicManager.ms_pSingleton");
     // As TSingleton<T>'s (ASSeqState::OnUpdate tests it against TTRUE).
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
 

@@ -88,10 +88,10 @@ void AInGamePlayerScreen::Open()
     }
 
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))OnEntry1, &m_pSelf,
-                         AMenuFont::ms_pUnk801956C4, 10.0f, -1.0f)
+                         AMenuFont::ms_pMediumFont, 10.0f, -1.0f)
         ->SetEnabled(TTRUE);
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))OnEntry0, &m_pSelf,
-                         AMenuFont::ms_pUnk801956C4, -1.0f, -1.0f);
+                         AMenuFont::ms_pMediumFont, -1.0f, -1.0f);
     if (m_iMode == 0)
         m_pMenu->LayOut(2, pColours->m_fPlayerMenuMargin, 0.0f, pColours->m_fPlayerMenuWidth1, 50.0f);
     else if (m_iMode == 2)
@@ -107,7 +107,7 @@ void AInGamePlayerScreen::Open()
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x15B);
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
-    AMenuFont *pTextFont = AMenuFont::ms_pUnk801956CC;
+    AMenuFont *pTextFont = AMenuFont::ms_pLargeFont;
     m_pMessage = new AGUIFadingText();
     m_pMessage->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
     m_pMessage->SetBaseColour(Unk7F211480Colour(pColours->m_afPauseMessageColour[0], pColours->m_afPauseMessageColour[1], pColours->m_afPauseMessageColour[2], 1.0f));

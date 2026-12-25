@@ -61,8 +61,8 @@ struct TGUIWidgetPaintEvent {
 // the static initialiser of the widget creates.
 class TGUIWidgetAction : public TDList<TGUIWidgetAction>::TNode {
 public:
-    // The list is lbl_8012E274 in the game (AApplication grows it).
-    TDECLARE_FREELIST_ALLOCATOR(TGUIWidgetAction) __asm__("lbl_8012E274");
+    // The list is g_oPooledStringList in the game (AApplication grows it).
+    TDECLARE_FREELIST_ALLOCATOR(TGUIWidgetAction) __asm__("g_oPooledStringList");
 
     TGUIWidgetAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand, TBOOL a_bEnabled)
         : m_oEmitter(this), m_iDoodad(a_iDoodad), m_pLabel(a_wszLabel), m_iCommand(a_iCommand), m_bEnabled(a_bEnabled)
@@ -271,8 +271,8 @@ public:
     TDList<StateSlaveInfo> &GetStateSlaveList() TSTRIPPED;
     const TDList<StateSlaveInfo> &GetStateSlaveList() const TSTRIPPED;
 
-    static PropertySet *ms_oPropertySet __asm__("lbl_80195F8C");
-    static PropertySet *ms_oPropertySetOrdered __asm__("lbl_80195F90");
+    static PropertySet *ms_oPropertySet __asm__("_10TGUIWidget.ms_oPropertySet");
+    static PropertySet *ms_oPropertySetOrdered __asm__("_10TGUIWidget.ms_oPropertySetOrdered");
     // OpenBarnyard's name tables. The pointers aren't const (the original
     // keeps the tables in .data and .sdata), and the sizes are left out here
     // so that the code reaches the .sdata ones with lis/addi, not r13.
@@ -280,9 +280,9 @@ public:
     static const TCHAR *ms_csaPlaceModeNameStr[];
     static const TCHAR *ms_csaOrientationNameStr[];
     static const TCHAR *ms_csaPlacementNameStr[];
-    static TGUIWidgetInfo ms_oWidgetInfo __asm__("lbl_8012E28C");
-    static TINT ms_iNumInstances __asm__("lbl_80195FAC");
-    static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF] __asm__("lbl_8012E3E0");
+    static TGUIWidgetInfo ms_oWidgetInfo __asm__("_10TGUIWidget.ms_oWidgetInfo");
+    static TINT ms_iNumInstances __asm__("_10TGUIWidget.ms_iNumInstances");
+    static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF] __asm__("_10TGUIWidget.ms_apDirectionNames");
 
     TEmitter<TGUIWidget, TGUIWidgetInputEvent> m_oInputEmitter; // 0x10
     TEmitter<TGUIWidget, TGUIWidgetPaintEvent> m_oPaintEmitter; // 0x1C

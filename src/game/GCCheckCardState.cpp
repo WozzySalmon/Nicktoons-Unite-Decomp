@@ -17,7 +17,7 @@ TINT fn_80033560(TINT a_iChannel, void *a_pCallback);
 }
 
 // The memory-card library's work area.
-extern TUINT8 lbl_80175DE0[];
+extern TUINT8 g_aMemoryCardWorkArea[];
 
 GCCheckCardState::GCCheckCardState()
 {
@@ -57,7 +57,7 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             m_iStep = 3;
         } else if (!m_pSKU->m_bUnmount) {
             m_pSKU->m_iUnmountResult =
-                fn_80033D5C(0, lbl_80175DE0, SaveLoadSKU::OnCardDetached, SaveLoadSKU::OnCardMounted);
+                fn_80033D5C(0, g_aMemoryCardWorkArea, SaveLoadSKU::OnCardDetached, SaveLoadSKU::OnCardMounted);
             m_iStep = 1;
         } else {
             m_pSKU->m_iUnmountResult = fn_80033560(0, TNULL);

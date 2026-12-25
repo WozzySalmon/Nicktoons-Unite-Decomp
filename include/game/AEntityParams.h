@@ -69,8 +69,8 @@ public:
 };
 
 // fn_7F0626F4 maps one collision group name to its bit mask; it is called
-// with a plain C string. lbl_80197CF8 in .sdata2 holds the default mask, 7.
-extern const TINT lbl_80197CF8;
+// with a plain C string. g_uiSolidCollisionFlags in .sdata2 holds the default mask, 7.
+extern const TINT g_uiSolidCollisionFlags;
 TINT GetCollisionMask(const char *a_szName);
 
 #endif

@@ -392,7 +392,7 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
         m_pCollision->m_iFlags = 0x10;
         m_iCollisionFlags = 0x50;
     } else {
-        m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }

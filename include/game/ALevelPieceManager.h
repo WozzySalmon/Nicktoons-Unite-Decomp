@@ -7,7 +7,7 @@
 #include "game/ALevelArea.h"
 
 // The streaming areas (game/ALevelPieceManager.cpp): boxes with the names of the
-// terrain pieces that belong in them. The singleton is at lbl_80195C50;
+// terrain pieces that belong in them. The singleton is at g_pLevelPieceManager;
 // nothing in the game or in a string names it. Terrain pieces are loaded
 // (a material library and a model, "NAME.ttl" and "NAME.trb") when the
 // camera moves into an area that lists them, and let go when it leaves.
@@ -16,7 +16,7 @@
 class ALoadedPiece;
 class ALoadingPiece;
 
-// An empty base like TSingleton, whose static keeps the name lbl_80195C50.
+// An empty base like TSingleton, whose static keeps the name g_pLevelPieceManager.
 class ALevelPieceManager;
 class ALevelPieceManagerBase {
 public:
@@ -87,7 +87,7 @@ public:
     T2SList<ALoadingPiece> m_oLoading;  // 0x4C: the pieces that are loading
     TINT m_iPaused;                            // 0x50
 
-    static ALevelPieceManager *ms_pSingleton __asm__("lbl_80195C50");
+    static ALevelPieceManager *ms_pSingleton __asm__("_18ALevelPieceManager.ms_pSingleton");
 };
 
 inline ALevelPieceManagerBase::ALevelPieceManagerBase()

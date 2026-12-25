@@ -13,7 +13,7 @@ AInGameTwoEntryScreen::~AInGameTwoEntryScreen() {}
 
 void AInGameTwoEntryScreen::Open()
 {
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956CC;
+    AMenuFont *pFont = AMenuFont::ms_pLargeFont;
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0, -1, 1);
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))ResumeCallback, &m_pSelf, TNULL,

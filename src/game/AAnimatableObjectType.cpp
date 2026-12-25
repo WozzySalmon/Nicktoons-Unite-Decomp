@@ -41,8 +41,8 @@ AAnimatableObjectType::~AAnimatableObjectType()
 }
 
 // The model and model type folders.
-const TCHAR *g_szUnk80195688 __asm__("lbl_80195688") = "data\\models\\";
-const TCHAR *g_szUnk8019568C __asm__("lbl_8019568C") = "data\\modeltypes\\";
+const TCHAR *g_szModelsFolder __asm__("g_szModelsFolder") = "data\\models\\";
+const TCHAR *g_szModelTypeFolder __asm__("g_szModelTypeFolder") = "data\\modeltypes\\";
 
 TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
 {
@@ -75,7 +75,7 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
         TPString8 strInclude;
         if (pType->GetOptionalPropertyValue(strInclude, g_strInclude)) {
             TString8 strPath;
-            strPath.Format("%s%s.ini", g_szUnk8019568C, strInclude.GetString8().m_pBuffer);
+            strPath.Format("%s%s.ini", g_szModelTypeFolder, strInclude.GetString8().m_pBuffer);
             PPropertyReader oReader;
             PProperties oIncluded;
             if (oReader.Load(strPath, oIncluded, TFALSE)) {
@@ -96,7 +96,7 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
             CreateSet(TNULL);
     } else {
         TString8 strPath;
-        strPath.Format("%s%s", g_szUnk80195688, m_strName.GetString8().m_pBuffer);
+        strPath.Format("%s%s", g_szModelsFolder, m_strName.GetString8().m_pBuffer);
         TPString8 strPooled;
         strPooled = TPString8::Create(TStringPools::GetTPString8Pool(), strPath, 0);
         m_pModel = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));

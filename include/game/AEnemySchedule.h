@@ -80,6 +80,6 @@ inline TBOOL AEnemySchedule::IsTaskTimeUp()
 }
 
 // AGiantClamSchedule's table of schedule definitions.
-extern AAIScheduleTable<4> g_oUnk80128BBC;
+extern AAIScheduleTable<4> g_oGiantClamSchedules;
 
 #endif

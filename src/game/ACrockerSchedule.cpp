@@ -12,9 +12,9 @@
 
 // The task table at 0x80197ECC is built by another unit; these two small
 // constants are defined here, as the original's sda21 accesses show.
-extern const AAITask lbl_80197ECC[] __asm__("lbl_80197ECC");
-extern const TINT lbl_80197ED4[2] __asm__("lbl_80197ED4");
-extern const TINT lbl_80197EDC[1] __asm__("lbl_80197EDC");
+extern const AAITask g_aCrockerPattern2Tasks[] __asm__("g_aCrockerPattern2Tasks");
+extern const TINT g_aiCrockerSpawnInterrupts[2] __asm__("g_aiCrockerSpawnInterrupts");
+extern const TINT g_aiCrockerRecoilInterrupts[1] __asm__("g_aiCrockerRecoilInterrupts");
 
 // The 13 interrupt ids the constructor registers (lbl_8007133C).
 static const TINT s_aCrockerInterruptTasks[13] = {
@@ -79,19 +79,19 @@ void ACrockerSchedule::InitialiseClass()
     g_oUnkCrockerScheduleTable.m_iFirstId = 0x90;
     g_oUnkCrockerScheduleTable.Get(0x90)->SetSchedule(0x90, s_aCrockerFallTasks, 5, TNULL, 0, pszFall);
     g_oUnkCrockerScheduleTable.Get(0x91)->SetSchedule(0x91, s_aCrockerFallTasks2, 3, TNULL, 0, pszFall);
-    g_oUnkCrockerScheduleTable.Get(0x92)->SetSchedule(0x92, s_aCrockerSpawnTasks, 2, lbl_80197ED4, 2, "Crocker_SpawnGrunts");
+    g_oUnkCrockerScheduleTable.Get(0x92)->SetSchedule(0x92, s_aCrockerSpawnTasks, 2, g_aiCrockerSpawnInterrupts, 2, "Crocker_SpawnGrunts");
     const char *pszPattern1 = "Crocker_Pattern1";
-    g_oUnkCrockerScheduleTable.Get(0x93)->SetSchedule(0x93, s_aCrockerPattern1Tasks, 8, lbl_80197ED4, 2, pszPattern1);
-    g_oUnkCrockerScheduleTable.Get(0x94)->SetSchedule(0x94, s_aCrockerPattern3Tasks, 2, lbl_80197ED4, 2, pszPattern1);
-    g_oUnkCrockerScheduleTable.Get(0x95)->SetSchedule(0x95, lbl_80197ECC, 1, TNULL, 0, "Crocker_Pattern2");
+    g_oUnkCrockerScheduleTable.Get(0x93)->SetSchedule(0x93, s_aCrockerPattern1Tasks, 8, g_aiCrockerSpawnInterrupts, 2, pszPattern1);
+    g_oUnkCrockerScheduleTable.Get(0x94)->SetSchedule(0x94, s_aCrockerPattern3Tasks, 2, g_aiCrockerSpawnInterrupts, 2, pszPattern1);
+    g_oUnkCrockerScheduleTable.Get(0x95)->SetSchedule(0x95, g_aCrockerPattern2Tasks, 1, TNULL, 0, "Crocker_Pattern2");
     g_oUnkCrockerScheduleTable.Get(0x96)->SetSchedule(0x96, s_aCrockerStage1Tasks, 8, TNULL, 0, "Crocker_Pattern3");
-    g_oUnkCrockerScheduleTable.Get(0x97)->SetSchedule(0x97, s_aCrockerRecoilTasks, 2, lbl_80197EDC, 1, "Crocker_Recoil");
-    g_oUnkCrockerScheduleTable.Get(0x98)->SetSchedule(0x98, s_aCrockerStage1Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage1PatternA");
-    g_oUnkCrockerScheduleTable.Get(0x99)->SetSchedule(0x99, s_aCrockerStage1Tasks3, 6, lbl_80197ED4, 2, "Crocker_Stage1PatternB");
-    g_oUnkCrockerScheduleTable.Get(0x9A)->SetSchedule(0x9A, s_aCrockerStage2Tasks, 6, lbl_80197ED4, 2, "Crocker_Stage2PatternA");
-    g_oUnkCrockerScheduleTable.Get(0x9B)->SetSchedule(0x9B, s_aCrockerStage2Tasks2, 12, lbl_80197ED4, 2, "Crocker_Stage2PatternB");
-    g_oUnkCrockerScheduleTable.Get(0x9C)->SetSchedule(0x9C, s_aCrockerStage3Tasks, 8, lbl_80197ED4, 2, "Crocker_Stage3PatternA");
-    g_oUnkCrockerScheduleTable.Get(0x9D)->SetSchedule(0x9D, s_aCrockerStage3Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage3PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x97)->SetSchedule(0x97, s_aCrockerRecoilTasks, 2, g_aiCrockerRecoilInterrupts, 1, "Crocker_Recoil");
+    g_oUnkCrockerScheduleTable.Get(0x98)->SetSchedule(0x98, s_aCrockerStage1Tasks2, 2, g_aiCrockerSpawnInterrupts, 2, "Crocker_Stage1PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x99)->SetSchedule(0x99, s_aCrockerStage1Tasks3, 6, g_aiCrockerSpawnInterrupts, 2, "Crocker_Stage1PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x9A)->SetSchedule(0x9A, s_aCrockerStage2Tasks, 6, g_aiCrockerSpawnInterrupts, 2, "Crocker_Stage2PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x9B)->SetSchedule(0x9B, s_aCrockerStage2Tasks2, 12, g_aiCrockerSpawnInterrupts, 2, "Crocker_Stage2PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x9C)->SetSchedule(0x9C, s_aCrockerStage3Tasks, 8, g_aiCrockerSpawnInterrupts, 2, "Crocker_Stage3PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x9D)->SetSchedule(0x9D, s_aCrockerStage3Tasks2, 2, g_aiCrockerSpawnInterrupts, 2, "Crocker_Stage3PatternB");
 }
 
 void ACrockerSchedule::DeinitialiseClass() {}

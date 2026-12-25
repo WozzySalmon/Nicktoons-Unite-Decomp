@@ -30,6 +30,6 @@ public:
 inline const TCHAR *AGorillaSchedule::UnkStripped() { return ""; }
 
 // The single schedule definition built by InitialiseClass.
-extern AAIScheduleTable<1> g_oUnk8012C884;
+extern AAIScheduleTable<1> g_oGorillaSchedules;
 
 #endif

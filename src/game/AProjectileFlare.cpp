@@ -22,7 +22,7 @@
 extern TPString8 g_strFlare;
 extern TPString8 g_strFlareSmoke;
 extern TPString8 g_strFlareTrail;
-extern TINT lbl_80198068;
+extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
 
@@ -138,7 +138,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(
                 vStart, vDirection, fDistance, &oHits, (void *)m_pShooter->m_pCollision,
-                &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
+                &oCallback, 0x20, 0xC1, g_uiProjectileHitMask) != 0) {
             SpawnFallingFlares();
         }
         return;

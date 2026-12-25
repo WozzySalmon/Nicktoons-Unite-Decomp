@@ -36,6 +36,6 @@ public:
 
 // The name passed to the particle effect and the impact-effect constant.
 extern TPString8 g_strPooledSplashShieldImpact __asm__("g_strPooledSplashShieldImpact");
-extern const TFLOAT lbl_80198388;
+extern const TFLOAT g_fShieldForwardOffset;
 
 #endif

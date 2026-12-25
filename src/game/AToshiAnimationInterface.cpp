@@ -24,11 +24,11 @@ extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
 extern const TFLOAT g_fEpsilon;
 
 // The free refs: the interface takes its refs from here and puts them back.
-T2DList<AToshiAnimationRef> lbl_80196B68;
+T2DList<AToshiAnimationRef> g_oFreeAnimationRefs;
 
 // Nothing in the game sets it: the interface's destructor clears it when it
 // is the one it points to.
-AToshiAnimationInterface *lbl_80195690 = TNULL;
+AToshiAnimationInterface *g_pAnimationInterface = TNULL;
 
 void CreateRefPool();
 
@@ -111,13 +111,13 @@ AToshiAnimationInterface::AToshiAnimationInterface(T2Allocator *a_pAllocator)
 
 AToshiAnimationInterface::~AToshiAnimationInterface()
 {
-    if (this == lbl_80195690)
-        lbl_80195690 = TNULL;
+    if (this == g_pAnimationInterface)
+        g_pAnimationInterface = TNULL;
 
     while (!m_llAnimRefs.IsEmpty())
-        lbl_80196B68.PushBack(m_llAnimRefs.PopBack());
+        g_oFreeAnimationRefs.PushBack(m_llAnimRefs.PopBack());
     while (!m_llOverlayAnimRefs.IsEmpty())
-        lbl_80196B68.PushBack(m_llOverlayAnimRefs.PopBack());
+        g_oFreeAnimationRefs.PushBack(m_llOverlayAnimRefs.PopBack());
     // m_pNamedAnimationSet's own destructor releases the set.
 }
 
@@ -246,14 +246,14 @@ void AToshiAnimationInterface::UpdateAnimations(RefList &a_rList, TFLOAT a_fDelt
             ANamedAnimation *pNext = pRef->m_pNextAnimation;
             if (pNext) {
                 TFLOAT fWeight = pRef->m_fWeight;
-                AToshiAnimationRef *pNew = lbl_80196B68.PopBack();
+                AToshiAnimationRef *pNew = g_oFreeAnimationRefs.PopBack();
                 PlayAnimImpl(pNext, fWeight, pNew);
                 a_rList.PushBack(pNew);
             }
             pRef->m_pSkeleton->UpdateState();
             ++it;
             pRef->Remove();
-            lbl_80196B68.PushBack(pRef);
+            g_oFreeAnimationRefs.PushBack(pRef);
         } else {
             ++it;
         }
@@ -378,7 +378,7 @@ AToshiAnimationRef *AToshiAnimationInterface::CreateOverlayAnimationRef(ANamedAn
 AToshiAnimationRef *AToshiAnimationInterface::CreateRef(RefList &a_rList, ANamedAnimation *a_pAnimation, TFLOAT a_fWeight)
 {
     if (FindAnimationRef(a_pAnimation->m_oName) == TNULL) {
-        AToshiAnimationRef *pRef = lbl_80196B68.PopBack();
+        AToshiAnimationRef *pRef = g_oFreeAnimationRefs.PopBack();
         PlayAnimImpl(a_pAnimation, a_fWeight, pRef);
         a_rList.PushBack(pRef);
         return pRef;
@@ -404,9 +404,9 @@ void AToshiAnimationInterface::KillAllAnimations(AAnimationEventList &a_rEvents)
     }
 
     while (!m_llAnimRefs.IsEmpty())
-        lbl_80196B68.PushBack(m_llAnimRefs.PopBack());
+        g_oFreeAnimationRefs.PushBack(m_llAnimRefs.PopBack());
     while (!m_llOverlayAnimRefs.IsEmpty())
-        lbl_80196B68.PushBack(m_llOverlayAnimRefs.PopBack());
+        g_oFreeAnimationRefs.PushBack(m_llOverlayAnimRefs.PopBack());
 
     m_pSkeletonInstance->RemoveAllAnimations(0.0f);
 }
@@ -477,10 +477,10 @@ void AToshiAnimationInterface::Unk7F0257F0()
 void CreateRefPool()
 {
     for (TINT i = 0; i < 0x200; i++)
-        lbl_80196B68.PushBack(new AToshiAnimationRef);
+        g_oFreeAnimationRefs.PushBack(new AToshiAnimationRef);
 }
 
 void DestroyRefPool()
 {
-    lbl_80196B68.DeleteAll();
+    g_oFreeAnimationRefs.DeleteAll();
 }

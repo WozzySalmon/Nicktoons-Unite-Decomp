@@ -26,6 +26,6 @@ public:
 };
 
 // The schedule's own definition table.
-extern AAIScheduleTable<5> g_oUnk801295F4;
+extern AAIScheduleTable<5> g_oFleabotBossSchedules;
 
 #endif

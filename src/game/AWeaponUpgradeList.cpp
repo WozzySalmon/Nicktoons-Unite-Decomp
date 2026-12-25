@@ -27,19 +27,19 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 
 // The colours (0xRRGGBBAA) and the float the lists share, built when the
 // game starts.
-TUINT32 g_uiUnk801974B8 __asm__("lbl_801974B8") = MakeColour(0x80, 0x80, 0x80, 0xFF);
+TUINT32 g_uiPanelIdleColour __asm__("g_uiPanelIdleColour") = MakeColour(0x80, 0x80, 0x80, 0xFF);
 
-TUINT32 g_uiUnk801974BC __asm__("lbl_801974BC") = MakeColour(0x04, 0x3B, 0x3E, 0xBF);
+TUINT32 g_uiPanelIdleBackColour __asm__("g_uiPanelIdleBackColour") = MakeColour(0x04, 0x3B, 0x3E, 0xBF);
 
-TFLOAT g_fUnk801974C0 __asm__("lbl_801974C0") = g_fPi - 0.9f;
+TFLOAT g_fListFadeEnd __asm__("g_fListFadeEnd") = g_fPi - 0.9f;
 
-const TUINT32 g_uiUnk801974C4 __asm__("lbl_801974C4") = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+const TUINT32 g_uiBarFullColour __asm__("g_uiBarFullColour") = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
 
-const TUINT32 g_uiUnk801974C8 __asm__("lbl_801974C8") = MakeColour(0xFF, 0xFF, 0x00, 0x4C);
+const TUINT32 g_uiBarFrameColour __asm__("g_uiBarFrameColour") = MakeColour(0xFF, 0xFF, 0x00, 0x4C);
 
 // The one-character string { 0x017D, 0 } in .sdata2: declared with its size,
 // it is reached through r13 like the original.
-extern TWCHAR lbl_80198208[2];
+extern TWCHAR g_wszEmptyCursorText[2];
 
 // Pack the channels into 0xRRGGBBAA (they are passed by reference, so the
 // locals sit in memory and are read back a byte at a time).
@@ -130,8 +130,8 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     TINT iCharacter = pPlayers->GetPlayer(GetPlayerIndex())->m_iCharacterId;
     TINT iColourB;
     if (iCharacter == 4) {
-        iColourA = g_uiUnk801974B8;
-        iColourB = g_uiUnk801974BC;
+        iColourA = g_uiPanelIdleColour;
+        iColourB = g_uiPanelIdleBackColour;
         m_iHasPlayer = 0;
         m_iController = 0;
     } else {
@@ -238,9 +238,9 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_oStack.Push((T2GUIElement *const *)&m_apArrows[1]);
 
     m_pCursorText = new T2GUITextBox();
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
-    T2GUITextBox_SetFont(m_pCursorText, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
-    m_pCursorText->SetText(lbl_80198208);
+    AMenuFont *pFont = AMenuFont::ms_pMediumFont;
+    T2GUITextBox_SetFont(m_pCursorText, pFont, pFont->GetWidth(g_wszEmptyCursorText, 1.0f));
+    m_pCursorText->SetText(g_wszEmptyCursorText);
     m_pCursorText->SetAttachment(iAnchorA, iAnchorB);
     m_pHolder->AddChildTail(m_pCursorText);
     m_oStack.Push((T2GUIElement *const *)&m_pCursorText);
@@ -333,7 +333,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
         SetCaption(TNULL);
         SetHint(TS16_LITERAL("\000-\000"));
         m_pTokensText->m_iColour = 0xE53333FF;
-        SetPanelColours(g_uiUnk801974B8, g_uiUnk801974BC);
+        SetPanelColours(g_uiPanelIdleColour, g_uiPanelIdleBackColour);
         for (TINT i = 0; i < 2; i++)
             m_apArrows[i]->m_uiFlags &= ~1;
     }
@@ -352,8 +352,8 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
     switch (m_iFadeState) {
     case 0:
         m_fFadeTime += a_fDeltaTime * 8.0f;
-        if (m_fFadeTime > g_fUnk801974C0) {
-            m_fFadeTime = g_fUnk801974C0;
+        if (m_fFadeTime > g_fListFadeEnd) {
+            m_fFadeTime = g_fListFadeEnd;
             m_iFadeState = 2;
             m_fAlpha = fZero;
             m_pHolder->SetDimensions(m_fWidth, m_fHeight);
@@ -380,7 +380,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
         if (m_fAlpha < fZero) {
             m_fAlpha = fZero;
             m_iFadeState = 1;
-            m_fFadeTime = g_fUnk801974C0;
+            m_fFadeTime = g_fListFadeEnd;
         }
         SetPanelAlpha(m_fAlpha);
         break;
@@ -597,8 +597,8 @@ TBOOL AWeaponUpgradeList::ProcessCommand(TINT a_iCommand, const TInputInterface:
 
 void AWeaponUpgradeList::ClearPlayer()
 {
-    m_pFrame->SetColourA(g_uiUnk801974B8);
-    m_pFrame->SetColourB(g_uiUnk801974BC);
+    m_pFrame->SetColourA(g_uiPanelIdleColour);
+    m_pFrame->SetColourB(g_uiPanelIdleBackColour);
     m_ppItems[m_iSelected]->SetSelected(TFALSE, 0);
     m_iController = 0;
     m_iUnkB4 = 0;
@@ -721,9 +721,9 @@ TBOOL AWeaponUpgradeItem::IsFullyUpgraded()
 }
 
 // Two pointers in .sdata; their strings sit here in .rodata.
-const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20") = TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
+const TWCHAR *g_pwszMaximumWeaponName __asm__("g_pwszMaximumWeaponName") = TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
 
-const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24") = TS16_LITERAL("\000?\000?\000?\000");
+const TWCHAR *g_pwszUnknownWeapon __asm__("g_pwszUnknownWeapon") = TS16_LITERAL("\000?\000?\000?\000");
 
 // Shows the level string in the level text and sets the text's width to
 // fit it. Each branch of UpdateUpgradeBars calls it: the original has the code
@@ -767,10 +767,10 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     if (IsWeaponUnlocked())
         m_pName->SetText(wszName);
     else
-        m_pName->SetText(g_pwszUnk80195D24);
+        m_pName->SetText(g_pwszUnknownWeapon);
     m_pName->m_iAlignment = 0;
     TFLOAT fWidth = AMenuFont::ms_pSingleton->GetWidth(wszName, 0.75f);
-    m_pName->SetLayoutWidth(TMath::Min(fWidth, AMenuFont::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f)));
+    m_pName->SetLayoutWidth(TMath::Min(fWidth, AMenuFont::ms_pSingleton->GetWidth(g_pwszMaximumWeaponName, 0.75f)));
     AddChildTail(m_pName);
 
     T2GUITextureSection *pBar = T2GUITextureSectionManager_GetTextureSection("WeaponProgressBar");
@@ -786,7 +786,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
         SetMaterial(m_apProgressBars[i], pBar);
         m_apProgressBars[i]->m_iPivot = m_apProgressBars[i]->m_iAnchor = 3;
         m_apProgressBars[i]->SetTransform(fX + 2.0f, fY, 0.0f);
-        m_apProgressBars[i]->SetColour(g_uiUnk801974C4);
+        m_apProgressBars[i]->SetColour(g_uiBarFullColour);
         m_aBarSizes[i].Set(fBarWidth, fBarHeight);
 
         m_apBarFrames[i] = new T2GUIRectangle();
@@ -794,7 +794,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
         SetMaterial(m_apBarFrames[i], pBar);
         m_apBarFrames[i]->m_iPivot = m_apBarFrames[i]->m_iAnchor = 3;
         m_apBarFrames[i]->SetTransform(fX, fY, 0.0f);
-        m_apBarFrames[i]->SetColour(g_uiUnk801974C8);
+        m_apBarFrames[i]->SetColour(g_uiBarFrameColour);
         fX += 46.0f;
         AddChildTail(m_apProgressBars[i]);
         AddChildTail(m_apBarFrames[i]);
@@ -868,8 +868,8 @@ void AWeaponUpgradeItem::UpdateUpgradeBars()
         TINT i = 0;
         for (i = 0; i < m_iLevel; i++) {
             m_apProgressBars[i]->SetDimensions(m_aBarSizes[i].x, m_aBarSizes[i].y);
-            m_apProgressBars[i]->m_iColour = g_uiUnk801974C4;
-            m_apBarFrames[i]->m_iColour = g_uiUnk801974C8;
+            m_apProgressBars[i]->m_iColour = g_uiBarFullColour;
+            m_apBarFrames[i]->m_iColour = g_uiBarFrameColour;
         }
         TINT iTotal = AWeaponManager::ms_pSingleton->GetPhaseShiftValue(m_iWeapon, m_iLevel);
         TINT iHave = AWeaponManager::ms_pSingleton->GetUses(m_pList->GetPlayerIndex(), m_iWeapon);
@@ -877,15 +877,15 @@ void AWeaponUpgradeItem::UpdateUpgradeBars()
         if (i <= 2) {
             m_apProgressBars[i]->SetDimensions(m_aBarSizes[i].x * fRatio, m_aBarSizes[i].y);
             APackedColour oColour;
-            oColour.m_uiValue = g_uiUnk801974C4;
+            oColour.m_uiValue = g_uiBarFullColour;
             oColour.SetAlpha(0.5f);
             m_apProgressBars[i]->m_iColour = oColour.m_uiValue;
-            m_apBarFrames[i]->m_iColour = g_uiUnk801974C8;
+            m_apBarFrames[i]->m_iColour = g_uiBarFrameColour;
         }
         TINT iRemaining = iTotal - iHave;
         for (i++; i <= 2; i++) {
             m_apProgressBars[i]->SetDimensions(0.0f, m_aBarSizes[i].y);
-            m_apBarFrames[i]->m_iColour = g_uiUnk801974C8;
+            m_apBarFrames[i]->m_iColour = g_uiBarFrameColour;
         }
         if (IsWeaponUnlocked())
             m_strLevelString.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);

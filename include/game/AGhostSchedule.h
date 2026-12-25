@@ -47,6 +47,6 @@ public:
     TVector4 m_vEnemyPosition; // 0x70
 };
 
-extern AAIScheduleTable<10> g_oUnk801288B0;
+extern AAIScheduleTable<10> g_oGhostSchedules;
 
 #endif

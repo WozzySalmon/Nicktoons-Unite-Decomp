@@ -22,7 +22,7 @@ TUINT TOrderTable::s_uiMaxNumRenderPackets = 0;
 TUINT TOrderTable::s_uiPeakRenderPackets = 0;
 // A word nothing in the game reads (OpenBarnyard's TOrderTable has one more
 // counter, s_uiNumRegisteredMaterials; here the lists count themselves).
-TUINT TOrderTable::s_uiUnk8019612C = 0;
+TUINT TOrderTable::ms_uiNumTables = 0;
 TUINT TOrderTable::s_uiOrigMaxRenderPackets;
 TNodeList<TRegMaterial> TOrderTable::s_llRegMatRegisteredList;
 TNodeList<TRegMaterial> TOrderTable::s_llRegMatFreeList;

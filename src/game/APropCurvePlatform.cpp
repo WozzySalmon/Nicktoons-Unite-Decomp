@@ -9,7 +9,7 @@
 void TMath_HermitePosition(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1,
                  const TVector4 &a_rP2, const TVector4 &a_rP3, TFLOAT a_fT) __asm__("HermitePosition__5TMathR8TVector4RC8TVector4N32f");
 
-extern TINT g_iUnk80195BE0 __asm__("lbl_80195BE0");
+extern TINT g_iCurvePlatformCount __asm__("g_iCurvePlatformCount");
 
 TDEFINE_CLASS(APropCurvePlatform, APropPlatform, 0x10000, 16);
 
@@ -90,8 +90,8 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
                 m_iMoving = 0;
         }
     } else {
-        TINT iCount = g_iUnk80195BE0;
-        g_iUnk80195BE0 = iCount + 1;
+        TINT iCount = g_iCurvePlatformCount;
+        g_iCurvePlatformCount = iCount + 1;
         TFLOAT fT = iCount * 0.5f * m_fSpeed * a_fDeltaTime;
         if (fT >= 1.0f)
             fT = 1.0f;
@@ -122,7 +122,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         if (bDone) {
             m_iMoving = 0;
             m_iUnk270 = 0;
-            g_iUnk80195BE0 = 1;
+            g_iCurvePlatformCount = 1;
         }
     }
 }

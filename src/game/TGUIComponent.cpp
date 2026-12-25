@@ -12,7 +12,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TClass.h"
 
-extern TPString8 lbl_80197568 __asm__("lbl_80197568");
+extern TPString8 g_strPersistent __asm__("g_strPersistent");
 
 const TCHAR *TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_NUMOF] = { "alpha", "size" };
 
@@ -138,7 +138,7 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
     pValue = a_pProperties->GetRequiredProperty(str_marginbottom.m_oString, PPropertyValue::TYPE_INT);
     if (pValue) m_iMarginBottom = (TINT8)pValue->GetInteger();
 
-    pValue = a_pProperties->GetRequiredProperty(lbl_80197568, PPropertyValue::TYPE_BOOL);
+    pValue = a_pProperties->GetRequiredProperty(g_strPersistent, PPropertyValue::TYPE_BOOL);
     if (pValue) m_bOptimise = pValue->GetBoolean();
 
     TINT iNumElements = GetComponentInfo()->GetElementCount();
@@ -212,7 +212,7 @@ TBOOL TGUIComponent::Serialise(PProperties *a_pProperties, TGUIStyle *a_pStyle)
     if (m_iMarginBottom != 0)
         a_pProperties->AddProperty(str_marginbottom.m_oString, PPropertyValue((TINT)m_iMarginBottom));
     if (m_bOptimise == 1)
-        a_pProperties->AddProperty(lbl_80197568, PPropertyValue((unsigned char)TTRUE));
+        a_pProperties->AddProperty(g_strPersistent, PPropertyValue((unsigned char)TTRUE));
 
     TINT iNumElements = GetComponentInfo()->GetElementCount();
     TGUIElement *pElements = GetElements();

@@ -190,21 +190,21 @@ TBlockPointerArray<T *> TPagedArrayBlocks<T>::sm_oPool(10, 0);
 // the kinds whose SetCount it uses (a plain class's inline SetCount would
 // make GCC instantiate every kind's pool in every unit that includes this).
 struct TVec4PageSize {
-    static TINT sm_iShift __asm__("lbl_80195E1C");
-    static TINT sm_iMask __asm__("lbl_80195E20");
+    static TINT sm_iShift __asm__("_13TVec4PageSize.sm_iShift");
+    static TINT sm_iMask __asm__("_13TVec4PageSize.sm_iMask");
 };
 struct TColourPageSize {
-    static TINT sm_iShift __asm__("lbl_80195E3C");
-    static TINT sm_iMask __asm__("lbl_80195E40");
+    static TINT sm_iShift __asm__("_15TColourPageSize.sm_iShift");
+    static TINT sm_iMask __asm__("_15TColourPageSize.sm_iMask");
 };
 struct TFloatPageSize {
-    static TINT sm_iShift __asm__("lbl_80195E0C");
-    static TINT sm_iMask __asm__("lbl_80195E10");
+    static TINT sm_iShift __asm__("_14TFloatPageSize.sm_iShift");
+    static TINT sm_iMask __asm__("_14TFloatPageSize.sm_iMask");
 };
 // Byte pages: 0x20 bytes a block.
 struct TBytePageSize {
-    static TINT sm_iShift __asm__("lbl_80195E2C");
-    static TINT sm_iMask __asm__("lbl_80195E30");
+    static TINT sm_iShift __asm__("_13TBytePageSize.sm_iShift");
+    static TINT sm_iMask __asm__("_13TBytePageSize.sm_iMask");
 };
 
 template <class T, class Size>

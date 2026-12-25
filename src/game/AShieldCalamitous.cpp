@@ -12,7 +12,7 @@
 #include "game/AShieldCalamitous.h"
 #include "game/AShieldEffect.h"
 
-extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitous, AShield, 0x10000, 1);
 
@@ -57,7 +57,7 @@ void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
     TVector4 v = a_rcPosition;
     v.Add(m_vOffset);
     AShield::SetPosition(v);
-    v.y += m_fSize * lbl_80198384;
+    v.y += m_fSize * g_fShieldHeight;
     AShieldTurningEffect *pUnk = m_aTurningEffects;
     TINT i = 3;
     do {
@@ -80,7 +80,7 @@ void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
     if (!pEffect)
         return;
     TVector4 v = m_vTranslation;
-    v.y += m_fSize * lbl_80198384;
+    v.y += m_fSize * g_fShieldHeight;
     pEffect->Start(v, a_pOut, a_pUnk);
 }
 

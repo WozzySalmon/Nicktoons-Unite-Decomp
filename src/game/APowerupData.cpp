@@ -7,9 +7,9 @@
 
 // The folder format of the table files (.sdata, pointing at this unit's
 // .rodata, right after "bad_alloc").
-const TCHAR *g_pszUnk80195BDC __asm__("lbl_80195BDC") = "data\\common\\%s";
+const TCHAR *g_szCommonDataPath __asm__("g_szCommonDataPath") = "data\\common\\%s";
 
-extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
+extern TFLOAT *g_pfPowerupData __asm__("g_pfPowerupData");
 
 void LoadPowerupData(const TCHAR *a_szFile) __asm__("LoadPowerupData__FPCc");
 
@@ -32,14 +32,14 @@ APowerupData::~APowerupData()
 TINT APowerupData::Load(const TCHAR *a_szFile)
 {
     TString8 str;
-    str.Format(g_pszUnk80195BDC, a_szFile);
+    str.Format(g_szCommonDataPath, a_szFile);
     LoadPowerupData(str);
     TFLOAT fValue;
-    fValue = g_pfUnk80195C34[0];
+    fValue = g_pfPowerupData[0];
     SetValue(6, &fValue);
-    fValue = g_pfUnk80195C34[1];
+    fValue = g_pfPowerupData[1];
     SetValue(7, &fValue);
-    fValue = g_pfUnk80195C34[2];
+    fValue = g_pfPowerupData[2];
     SetValue(8, &fValue);
     return 1;
 }

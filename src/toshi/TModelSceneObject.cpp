@@ -12,10 +12,10 @@
 
 // The distances at which the render context's two distance fades start and
 // end (OpenBarnyard's).
-static TFLOAT s_fContextFade1Start __asm__("lbl_801960C4") = 17.0f;
-static TFLOAT s_fContextFade1End __asm__("lbl_801960C8") = 23.0f;
-static TFLOAT s_fContextFade2Start __asm__("lbl_801960CC") = 19.5f;
-static TFLOAT s_fContextFade2End __asm__("lbl_801960D0") = 23.0f;
+static TFLOAT s_fContextFade1Start __asm__("s_fContextFade1Start") = 17.0f;
+static TFLOAT s_fContextFade1End __asm__("s_fContextFade1End") = 23.0f;
+static TFLOAT s_fContextFade2Start __asm__("s_fContextFade2Start") = 19.5f;
+static TFLOAT s_fContextFade2End __asm__("s_fContextFade2End") = 23.0f;
 
 // TMath::Max: the code takes the values through references.
 template <class T>

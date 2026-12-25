@@ -31,7 +31,7 @@ extern TPString8 g_strPlayerUnlimitedPower;
 
 // The string at the end of the unit is built when the game starts and nothing
 // in the unit reads it.
-TPString8Static g_strUnk8012D340 __asm__("lbl_8012D340") = "anim_up";
+TPString8Static g_strUnusedAnimUp __asm__("g_strUnusedAnimUp") = "anim_up";
 
 APowerupEffect::APowerupEffect()
     : m_pOwner(TNULL)

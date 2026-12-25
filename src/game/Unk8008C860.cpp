@@ -6,4 +6,4 @@
 #include <new>
 #include "toshi/Defines.h"
 
-TINT lbl_80195C38[2] = { 0, 0 };
+TINT g_aiUnusedPair[2] = { 0, 0 };

@@ -30,9 +30,9 @@ TObject *AMiniFleabotSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObj
 void AMiniFleabotSchedule::InitialiseClass()
 {
     const void *pList = s_aiMiniFleabotTasks;
-    g_oUnk80129520.m_iFirstId = 0x63;
-    g_oUnk80129520.Get(0x63)->SetSchedule(0x63, s_aMiniFleabotMoveTasks, 3, pList, 10, "MiniFleabot_Missile");
-    g_oUnk80129520.Get(0x64)->SetSchedule(0x64, s_aMiniFleabotMissileTasks, 3, pList, 10, "MiniFleabot_Move");
+    g_oMiniFleabotSchedules.m_iFirstId = 0x63;
+    g_oMiniFleabotSchedules.Get(0x63)->SetSchedule(0x63, s_aMiniFleabotMoveTasks, 3, pList, 10, "MiniFleabot_Missile");
+    g_oMiniFleabotSchedules.Get(0x64)->SetSchedule(0x64, s_aMiniFleabotMissileTasks, 3, pList, 10, "MiniFleabot_Move");
 }
 
 void AMiniFleabotSchedule::DeinitialiseClass() {}
@@ -131,10 +131,10 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AMiniFleabotSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129520.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80129520.m_iFirstId + 2);
+    if (a_iUnk >= g_oMiniFleabotSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oMiniFleabotSchedules.m_iFirstId + 2);
     if (bInRange)
-        return g_oUnk80129520.Get(a_iUnk);
+        return g_oMiniFleabotSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -147,4 +147,4 @@ TClass AMiniFleabotSchedule::ms_oClass("AMiniFleabotSchedule", &AEnemySchedule::
                                        AMiniFleabotSchedule::DeinitialiseClass,
                                        0x10000, sizeof(AMiniFleabotSchedule), 4);
 
-AAIScheduleTable<2> g_oUnk80129520;
+AAIScheduleTable<2> g_oMiniFleabotSchedules;

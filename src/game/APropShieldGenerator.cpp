@@ -161,7 +161,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     TVector4 vShieldPosition = mBone.GetTranslation();
     TFLOAT fY = vShieldPosition.y;
-    vShieldPosition.y = -vShieldPosition.z - ms_fUnk80198384;
+    vShieldPosition.y = -vShieldPosition.z - ms_fShieldHeight;
     vShieldPosition.z = fY;
 
     switch (m_iBoss) {
@@ -398,26 +398,26 @@ void APropShieldGenerator::StartGeneratorEffects()
         case 2:
             if (!m_apShieldEffects[0])
                 m_apShieldEffects[0] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strUnk80196EB8, vPosition, TVector4::VEC_NEGY, TTRUE);
+                    ms_strGenPlankton1, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apShieldEffects[1])
                 m_apShieldEffects[1] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strUnk80196EBC, vPosition, TVector4::VEC_POSY, TTRUE);
+                    ms_strGenPlankton2, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 4:
             if (!m_apShieldEffects[0])
                 m_apShieldEffects[0] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strUnk80196EB0, vPosition, TVector4::VEC_NEGY, TTRUE);
+                    ms_strGenCrocker1, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apShieldEffects[1])
                 m_apShieldEffects[1] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strUnk80196EB4, vPosition, TVector4::VEC_POSY, TTRUE);
+                    ms_strGenCrocker2, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 3:
             if (!m_apShieldEffects[0])
                 m_apShieldEffects[0] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strUnk80196EA8, vPosition, TVector4::VEC_NEGY, TTRUE);
+                    ms_strGenCalamitous1, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apShieldEffects[1])
                 m_apShieldEffects[1] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    ms_strUnk80196EAC, vOtherPosition, TVector4::VEC_POSY, TTRUE);
+                    ms_strGenCalamitous2, vOtherPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 1:
         default:

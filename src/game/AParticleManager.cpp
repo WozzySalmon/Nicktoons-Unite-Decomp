@@ -149,11 +149,11 @@ public:
     AParticleTextureRefView *m_pRef;    // 0x74
 };
 
-extern void *lbl_80195E70 __asm__("lbl_80195E70");
+extern void *g_pParticleManagerView __asm__("g_pParticleManagerView");
 
-extern TINT lbl_80195DF4 __asm__("lbl_80195DF4");
+extern TINT g_iMaxParticleDetail __asm__("g_iMaxParticleDetail");
 
-extern TFLOAT lbl_80195DF8 __asm__("lbl_80195DF8");
+extern TFLOAT g_fFullDetailShare __asm__("g_fFullDetailShare");
 
 extern TINT g_iMaxParticlesPerEmitter __asm__("g_iMaxParticlesPerEmitter");
 
@@ -178,29 +178,29 @@ struct TParticleQuadElement {
 
 // The blocks the pools of the paged particle arrays start with: a count
 // and one allocation per element type.
-extern TINT s_iFloatBlocks __asm__("lbl_80195E04");
+extern TINT s_iFloatBlocks __asm__("s_iFloatBlocks");
 
-extern TParticleBlock<TFLOAT> *s_pFloatBlocks __asm__("lbl_80195E08");
+extern TParticleBlock<TFLOAT> *s_pFloatBlocks __asm__("s_pFloatBlocks");
 
-extern TINT s_iVec4Blocks __asm__("lbl_80195E14");
+extern TINT s_iVec4Blocks __asm__("s_iVec4Blocks");
 
-extern TParticleBlock<TVector4> *s_pVec4Blocks __asm__("lbl_80195E18");
+extern TParticleBlock<TVector4> *s_pVec4Blocks __asm__("s_pVec4Blocks");
 
-extern TINT s_iByteBlocks __asm__("lbl_80195E24");
+extern TINT s_iByteBlocks __asm__("s_iByteBlocks");
 
-extern TParticleBlock<TUINT8> *s_pByteBlocks __asm__("lbl_80195E28");
+extern TParticleBlock<TUINT8> *s_pByteBlocks __asm__("s_pByteBlocks");
 
-extern TINT s_iColourBlocks __asm__("lbl_80195E34");
+extern TINT s_iColourBlocks __asm__("s_iColourBlocks");
 
-extern TParticleBlock<TUINT32> *s_pColourBlocks __asm__("lbl_80195E38");
+extern TParticleBlock<TUINT32> *s_pColourBlocks __asm__("s_pColourBlocks");
 
-extern TINT s_iPage16Blocks __asm__("lbl_80195E44");
+extern TINT s_iPage16Blocks __asm__("s_iPage16Blocks");
 
-extern TParticleBlock<TParticleQuadElement> *s_pPage16Blocks __asm__("lbl_80195E48");
+extern TParticleBlock<TParticleQuadElement> *s_pPage16Blocks __asm__("s_pPage16Blocks");
 
 struct TQuadPageSize {
-    static TINT sm_iShift __asm__("lbl_80195E4C");
-    static TINT sm_iMask __asm__("lbl_80195E50");
+    static TINT sm_iShift __asm__("_13TQuadPageSize.sm_iShift");
+    static TINT sm_iMask __asm__("_13TQuadPageSize.sm_iMask");
 };
 
 // The exponent of a_fValue: log2 of a power of two.
@@ -241,7 +241,7 @@ AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
     m_avWorldPlanes[3] = TVector4::VEC_NEGY;
     m_avWorldPlanes[4] = TVector4::VEC_POSZ;
     m_avWorldPlanes[5] = TVector4::VEC_NEGZ;
-    lbl_80195E70 = this;
+    g_pParticleManagerView = this;
 }
 
 AParticleDefinitionNode::~AParticleDefinitionNode() {}
@@ -769,12 +769,12 @@ TINT AParticleManager::UpdateEffects()
 
 void AParticleManager::SetLimits(TINT a_iUnk)
 {
-    lbl_80195DF4 = a_iUnk;
+    g_iMaxParticleDetail = a_iUnk;
     // Summed up from 0 (a plain assignment gives the count another register;
     // the step from 0 leaves no instruction).
     g_iMaxFreeParticleMeshes = 0;
     g_iMaxFreeParticleMeshes += m_oListD68.Count();
-    lbl_80195DF8 = 0.7f;
+    g_fFullDetailShare = 0.7f;
     g_iMaxParticlesPerEmitter = 2000;
 }
 
@@ -796,7 +796,7 @@ void AParticleManager::Update()
         rPlane.w = -rPlane.w;
     }
     TVector4 vCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
-    TFLOAT fFull = lbl_80195DF8;
+    TFLOAT fFull = g_fFullDetailShare;
     TFLOAT fScale = 1.0f / fFull;
     TNodeList<AParticleDefinitionNode>::Iterator it;
     for (it = m_oListC34.Begin(); it != m_oListC34.End(); it++) {

@@ -6,7 +6,7 @@
 #include "game/AAIBehaviour.h"
 
 // The value 0x7B, shared by the two custom interrupts this schedule adds.
-extern const TINT lbl_80197D44 __asm__("lbl_80197D44");
+extern const TINT g_iSaluteInterrupt __asm__("g_iSaluteInterrupt");
 
 // The two tasks of "BikiniBottomRebel_Salute" (id 0x7B): id 7 waits 0
 // seconds, then id 0x93 waits 2 seconds.
@@ -15,7 +15,7 @@ extern const AAlignedAITask s_aSaluteTasks[2] = {
 };
 
 // Defined after the TClass so its constructor runs after the class's one.
-extern AAIScheduleTable<1> g_oUnk80127818;
+extern AAIScheduleTable<1> g_oBikiniBottomRebelSchedules;
 
 TClass *ABikiniBottomRebelSchedule::GetClass() const { return &ms_oClass; }
 TObject *ABikiniBottomRebelSchedule::CreateTObject() { return new ABikiniBottomRebelSchedule(); }
@@ -23,16 +23,16 @@ TObject *ABikiniBottomRebelSchedule::CreateTObjectInPlace(void *a_pPtr) { return
 
 void ABikiniBottomRebelSchedule::InitialiseClass()
 {
-    g_oUnk80127818.m_iFirstId = 0x7B;
-    g_oUnk80127818.Get(0x7B)->SetSchedule(0x7B, s_aSaluteTasks, 2, TNULL, 0, "BikiniBottomRebel_Salute");
+    g_oBikiniBottomRebelSchedules.m_iFirstId = 0x7B;
+    g_oBikiniBottomRebelSchedules.Get(0x7B)->SetSchedule(0x7B, s_aSaluteTasks, 2, TNULL, 0, "BikiniBottomRebel_Salute");
 }
 
 void ABikiniBottomRebelSchedule::DeinitialiseClass() {}
 
 ABikiniBottomRebelSchedule::ABikiniBottomRebelSchedule()
 {
-    AppendCustomInterruptToSchedule(0, &lbl_80197D44, 1);
-    AppendCustomInterruptToSchedule(1, &lbl_80197D44, 1);
+    AppendCustomInterruptToSchedule(0, &g_iSaluteInterrupt, 1);
+    AppendCustomInterruptToSchedule(1, &g_iSaluteInterrupt, 1);
 }
 
 ABikiniBottomRebelSchedule::~ABikiniBottomRebelSchedule() {}
@@ -66,10 +66,10 @@ void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *ABikiniBottomRebelSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80127818.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80127818.m_iFirstId + 1);
+    if (a_iUnk >= g_oBikiniBottomRebelSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oBikiniBottomRebelSchedules.m_iFirstId + 1);
     if (bInRange)
-        return g_oUnk80127818.Get(a_iUnk);
+        return g_oBikiniBottomRebelSchedules.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);
 }
 
@@ -81,4 +81,4 @@ TClass ABikiniBottomRebelSchedule::ms_oClass("ABikiniBottomRebelSchedule", &AAIS
                                              0x10000, sizeof(ABikiniBottomRebelSchedule), 4);
 
 // The schedule definition table at lbl_80127818 (one record, id 0x7B).
-AAIScheduleTable<1> g_oUnk80127818;
+AAIScheduleTable<1> g_oBikiniBottomRebelSchedules;

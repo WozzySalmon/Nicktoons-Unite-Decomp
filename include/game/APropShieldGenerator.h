@@ -52,13 +52,13 @@ public:
     TINT m_iUnk1D8; // 0x1D8
     TUINT8 m_aUnk1DC[4]; // 0x1DC: tail padding
 
-    static TPString8 ms_strUnk80196EA8;
-    static TPString8 ms_strUnk80196EAC;
-    static TPString8 ms_strUnk80196EB0;
-    static TPString8 ms_strUnk80196EB4;
-    static TPString8 ms_strUnk80196EB8;
-    static TPString8 ms_strUnk80196EBC;
-    static const TFLOAT ms_fUnk80198384 __asm__("lbl_80198384");
+    static TPString8 ms_strGenCalamitous1;
+    static TPString8 ms_strGenCalamitous2;
+    static TPString8 ms_strGenCrocker1;
+    static TPString8 ms_strGenCrocker2;
+    static TPString8 ms_strGenPlankton1;
+    static TPString8 ms_strGenPlankton2;
+    static const TFLOAT ms_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
     static const TFLOAT ms_fTwoPi __asm__("g_fTwoPi");
 };
 

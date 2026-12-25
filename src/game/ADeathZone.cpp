@@ -26,13 +26,13 @@
 
 TDEFINE_CLASS(ADeathZone, ANTWorldEntity, 0x10000, 16);
 
-TVector4 s_aADeathZoneUnk8012B260(-1.0f, -1.0f, -1.0f, 0.0f);
+TVector4 s_vShrinkRate(-1.0f, -1.0f, -1.0f, 0.0f);
 
 TDeathZoneList s_aADeathZoneFreeList80197404;
 
-extern TINT lbl_80195C18 __asm__("lbl_80195C18");
+extern TINT g_iDeathZonesOff __asm__("g_iDeathZonesOff");
 
-extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
+extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 ADeathZone::ADeathZone()
     : m_iState1C8(3)
@@ -212,7 +212,7 @@ void ADeathZone::RemovePlayers()
         s_aADeathZoneFreeList80197404.PushBack(pOld);
     }
     m_ucEntityBits &= ~0x40;
-    lbl_80195C18 = 1;
+    g_iDeathZonesOff = 1;
 }
 
 void ADeathZone::RemoveAllVictims()
@@ -223,7 +223,7 @@ void ADeathZone::RemoveAllVictims()
         s_aADeathZoneFreeList80197404.PushBack(pOld);
     }
     m_ucEntityBits &= (TUINT8)~0x40;
-    lbl_80195C18 = 1;
+    g_iDeathZonesOff = 1;
 }
 
 void ADeathZone::Tick(TFLOAT a_fDeltaTime)
@@ -231,11 +231,11 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
     TINT iUnk = ASSeqController::ms_pSingleton->IsPlaying();
     if (iUnk != 0) {
-        if (lbl_80195C18 == 0)
+        if (g_iDeathZonesOff == 0)
             RemoveAllVictims();
         return;
     }
-    lbl_80195C18 = iUnk;
+    g_iDeathZonesOff = iUnk;
     TDeathZoneNodeRef oIt = m_oList.Begin();
     while (oIt != m_oList.End()) {
         ADeathZoneEntry *pEntry = oIt.m_pNode;
@@ -256,13 +256,13 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
                 if (pEntry->m_pVictim->IsA(&APlayerEntity::ms_oClass)) {
                     pEntry->m_pVictim->ReturnToSafePosition();
                     static_cast<APlayerEntity *>(pEntry->m_pVictim)->m_uiFlags528 = 0;
-                    pEntry->m_pVictim->m_iCollisionFlags = lbl_80197CFC | 0x108;
+                    pEntry->m_pVictim->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
                 } else {
                     pEntry->m_pVictim->ReturnToSafePosition();
                     if (pEntry->m_pVictim->IsA(&AEnemy::ms_oClass))
-                        pEntry->m_pVictim->m_iCollisionFlags = lbl_80197CFC | 0xA;
+                        pEntry->m_pVictim->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xA;
                     else
-                        pEntry->m_pVictim->m_iCollisionFlags = lbl_80197CFC | 8;
+                        pEntry->m_pVictim->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
                 }
                 if (pEntry->m_pVictim->IsPlayerControlled()) {
                     APlayerInputComponent *pInput = pEntry->m_pVictim->FindComponent<APlayerInputComponent>();
@@ -284,7 +284,7 @@ void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
 {
     a_pEntry->m_fSinkTime += a_fDeltaTime + a_fDeltaTime;
     TFLOAT fScale = -cosf(a_pEntry->m_fSinkTime * g_fTwoPi);
-    TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
+    TVector4 oVector = s_vShrinkRate * fScale;
     a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = oVector;
     if (a_pEntry->m_fSinkTime >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {
         a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;

@@ -164,7 +164,7 @@ extern void *g_pEffectManagers __asm__("g_pEffectManagers");
 
 extern void *g_pParticleManager __asm__("g_pParticleManager");
 
-extern TINT lbl_8019585C __asm__("lbl_8019585C");
+extern TINT g_iSceneInitialised __asm__("g_iSceneInitialised");
 
 // The second viewport (the GUI's): the 0x540-byte object made by fn_7F0613D4.
 class ALoadingScreenViewport : public TViewport {
@@ -173,9 +173,9 @@ public:
     TUINT8 m_aUnk440[0x100];
 };
 
-extern const TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
+extern const TFLOAT g_fMainViewportMaxZ __asm__("g_fMainViewportMaxZ");
 
-extern const TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
+extern const TFLOAT g_fMainViewportMinZ __asm__("g_fMainViewportMinZ");
 
 ARenderer::ARenderer()
     : m_iUnk04(0), m_pViewport(TNULL), m_pCameraObject(TNULL), m_pViewport2(TNULL), m_fFogEnd(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
@@ -468,7 +468,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
             Render(m_pSky);
         }
     }
-    if (lbl_8019585C == 0) {
+    if (g_iSceneInitialised == 0) {
         TBOOL bTerrain = TTRUE;
         if (ATerrainInterface::ms_pSingleton == TNULL)
             bTerrain = TFALSE;
@@ -744,9 +744,9 @@ void ARenderer::CreateMainViewport()
     m_pViewport->SetY(0.0f);
     m_pViewport->SetWidth((TFLOAT)((TINT *)pMode)[0]);
     m_pViewport->SetHeight((TFLOAT)((TINT *)pMode)[1]);
-    TFLOAT fMinZ = lbl_80197CB0;
+    TFLOAT fMinZ = g_fMainViewportMinZ;
     m_pViewport->SetMinZ(fMinZ);
-    TFLOAT fMaxZ = lbl_80197CAC;
+    TFLOAT fMaxZ = g_fMainViewportMaxZ;
     m_pViewport->SetMaxZ(fMaxZ);
     m_pViewport->AllowBackgroundClear(TTRUE);
     m_pViewport->AllowDepthClear(TTRUE);

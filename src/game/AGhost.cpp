@@ -378,7 +378,7 @@ void AGhost::SetFloating(TINT a_iUnk)
         ANTCharEntity *pChar = GHOST_CHAR;
         pChar->m_iMoveProbeFlags = 1;
         GHOST_CHAR->m_oEntityFlags.Set(0, TTRUE);
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
         // The flags are stored in each branch: the two stores are merged
         // only after scheduling, so the motor load after them is free to
         // go first in its block.
@@ -444,7 +444,7 @@ void AGhost::SetPhased(TINT a_iUnk)
         }
         GHOST_CHAR->SetPhasedOut(0);
         GHOST_CHAR->ShowPhased(0);
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         if (pChar->m_iPossessed != 0)
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
         else

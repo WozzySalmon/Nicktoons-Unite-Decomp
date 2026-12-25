@@ -5,7 +5,7 @@
 #include "game/AWeaponGhostBaton.h"
 #include "toshi/TPString8Static.h"
 
-static TPString8Static s_oModelName __asm__("lbl_8012BD3C") = "GhostGrd_Baton";
+static TPString8Static s_oModelName __asm__("s_oModelName_AWeaponGhostBaton") = "GhostGrd_Baton";
 
 TDEFINE_CLASS(AWeaponGhostBaton, AWeaponGhostPhaseable, 0x10000, 4);
 

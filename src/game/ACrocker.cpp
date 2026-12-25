@@ -133,11 +133,11 @@ extern const TFLOAT g_fPi __asm__("g_fPi");
 // The two turn speeds of AHoverOffset (radians per second), set by the
 // static initialiser. As const, Update reads them in the original's
 // order.
-extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
-const TFLOAT lbl_801973F8 = g_fPi * 0.9f;
+extern const TFLOAT g_fHoverSpeed1 __asm__("g_fHoverSpeed1");
+const TFLOAT g_fHoverSpeed1 = g_fPi * 0.9f;
 
-extern const TFLOAT lbl_801973FC __asm__("lbl_801973FC");
-const TFLOAT lbl_801973FC = g_fPi * 0.5f;
+extern const TFLOAT g_fHoverSpeed2 __asm__("g_fHoverSpeed2");
+const TFLOAT g_fHoverSpeed2 = g_fPi * 0.5f;
 
 
 extern TPString8 g_strCrockerstarseekerFiringglow __asm__("g_strCrockerstarseekerFiringglow");
@@ -176,7 +176,7 @@ extern TPString8 g_strCrockerspawnFiringglow __asm__("g_strCrockerspawnFiringglo
 
 extern TPString8 g_strCrockerfootFire __asm__("g_strCrockerfootFire");
 
-extern ACameraController *lbl_80195960 __asm__("lbl_80195960");
+extern ACameraController *g_pCameraController __asm__("_17ACameraController.ms_pSingleton");
 
 
 void InitPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName);
@@ -1282,11 +1282,11 @@ void AHoverOffset::Update(TFLOAT a_fDeltaTime)
             m_fStrength = 1.0f;
         break;
     }
-    m_fAngle1 += a_fDeltaTime * lbl_801973F8;
+    m_fAngle1 += a_fDeltaTime * g_fHoverSpeed1;
     TFLOAT fTwoPi = g_fPi * 2.0f;
     if (m_fAngle1 > fTwoPi)
         m_fAngle1 -= fTwoPi;
-    m_fAngle2 += a_fDeltaTime * lbl_801973FC;
+    m_fAngle2 += a_fDeltaTime * g_fHoverSpeed2;
     if (m_fAngle2 > fTwoPi)
         m_fAngle2 -= fTwoPi;
 }
@@ -1479,7 +1479,7 @@ static void StartNextStage(ACrocker *a_pBoss)
     AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
     AEnemyManager::ms_pSingleton->RemoveAllOfType(2);
     AEnemyManager::ms_pSingleton->RemoveAllOfType(1);
-    lbl_80195960->m_iTeleported = 1;
+    g_pCameraController->m_iTeleported = 1;
     switch (a_pBoss->m_iStage) {
     case 0:
     case 1: {

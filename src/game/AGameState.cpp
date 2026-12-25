@@ -40,7 +40,7 @@ public:
 TDEFINE_CLASS(AGameState, TObject, 0x10000, 4);
 
 // The rectangle's colour for each colour index.
-static TColor s_aColours[2] __asm__("lbl_80196B50") = { TColor(0), TColor(0x4C004C00) };
+static TColor s_aColours[2] __asm__("s_aColours") = { TColor(0), TColor(0x4C004C00) };
 
 AGameState::AGameState()
 {

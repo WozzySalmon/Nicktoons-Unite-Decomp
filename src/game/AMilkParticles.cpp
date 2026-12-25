@@ -61,10 +61,10 @@ void AMilkParticles::Reset()
 
 void AMilkParticles::CopyViewCorners()
 {
-    m_vCornerAxis2 = g_pUnk7F221854View->m_aCorners[2];
-    m_vCornerAxis0 = g_pUnk7F221854View->m_aCorners[0];
-    m_vCornerAxis3 = g_pUnk7F221854View->m_aCorners[3];
-    m_vCornerAxis1 = g_pUnk7F221854View->m_aCorners[1];
+    m_vCornerAxis2 = g_pParticleView->m_aCorners[2];
+    m_vCornerAxis0 = g_pParticleView->m_aCorners[0];
+    m_vCornerAxis3 = g_pParticleView->m_aCorners[3];
+    m_vCornerAxis1 = g_pParticleView->m_aCorners[1];
     m_vCornerAxis2.Normalise();
     m_vCornerAxis0.Normalise();
     m_vCornerAxis3.Normalise();
@@ -122,7 +122,7 @@ void AMilkParticles::Render()
     do {
         ASysMesh::LockBuffer oLock;
         TINT iMin = GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
+        AParticleQuadBatch *pBatch = GetBatch(g_pParticleView, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -178,10 +178,10 @@ void AMilkParticles::Render()
             pBatch->SetColour(iVertex2, rColour);
             pBatch->SetColour(iVertex3, rColour);
             TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-            vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
-            vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
-            vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
-            vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
+            vCorner0.Multiply(g_pParticleView->m_aCorners[0], fSize);
+            vCorner1.Multiply(g_pParticleView->m_aCorners[2], fSize);
+            vCorner2.Multiply(g_pParticleView->m_aCorners[1], fSize);
+            vCorner3.Multiply(g_pParticleView->m_aCorners[3], fSize);
             if (m_iCurved != 0) {
                 TFLOAT fTime = m_fTime - m_oSpawnTimes[i];
                 vCorner0 = GetCurvePosition(fTime, m_vCornerAxis0, vCorner0);

@@ -481,7 +481,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             }
             ShowPhased(0);
             SetPhasedOut(0);
-            pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+            pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
             if (m_iAttackState == 1)
                 SetPhase(2);
@@ -495,7 +495,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         } else if (GetState() == 0x53) {
             ShowPhased(0);
             SetPhasedOut(0);
-            pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+            pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
             TVector4 vDestination = m_vStartPosition;
             if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)

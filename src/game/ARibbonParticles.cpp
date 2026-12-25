@@ -149,7 +149,7 @@ void ARibbonParticles::Render()
     AParticleQuadBatch *pBatch;
     while (!iDone) {
         TINT iMin = GetDataSize(2);
-        pBatch = GetBatch(g_pUnk7F221854View, uiVertsLeft, iMin, m_iUnk24);
+        pBatch = GetBatch(g_pParticleView, uiVertsLeft, iMin, m_iUnk24);
         if (!pBatch)
             break;
         TUINT uiVerts = pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices;

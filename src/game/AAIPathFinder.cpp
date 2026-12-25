@@ -17,7 +17,7 @@ extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 
 // The cache search's node range (4.0f in .sdata2, outside this unit's data:
 // declared only, so that it is loaded rather than folded).
-extern const TFLOAT lbl_801981C4;
+extern const TFLOAT g_fDestinationNodeRange;
 
 TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
 
@@ -317,7 +317,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AA
 {
     if (a_rCache.m_iFilledSize == 0 ||
         TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) > 0.04f * 1.0000001f) {
-        AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 4, lbl_801981C4, 0xFF);
+        AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 4, g_fDestinationNodeRange, 0xFF);
         for (TINT i = 0; i < rNodes.Size(); i++)
             a_rCache.m_apNodes[i] = rNodes.At(i).pNode;
         a_rCache.m_iFilledSize = rNodes.Size();

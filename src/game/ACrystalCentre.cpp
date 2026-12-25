@@ -14,7 +14,7 @@
 
 // Pooled string (a TPString8Initialiser table fills it in).
 extern TPString8 g_strFreezeDecalCentre __asm__("g_strFreezeDecalCentre");
-extern const TFLOAT lbl_80198460 __asm__("lbl_80198460");
+extern const TFLOAT g_fCrystalMinScale __asm__("g_fCrystalMinScale");
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 TDEFINE_CLASS(ACrystalCentre, ACrystalIce, 0x10000, 16);
@@ -101,7 +101,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         AKeyframedValue *pObj100 = &m_oGrowScale;
         pObj100->Update(a_fTime);
         TFLOAT fScaled = pObj100->m_fValue;
-        TMath::Clip(fScaled, lbl_80198460, 1.0f);
+        TMath::Clip(fScaled, g_fCrystalMinScale, 1.0f);
         fScaled *= m_fScaleFactor;
         m_oStaticMesh.m_vScale.Set(fScaled, fScaled, fScaled, 1.0f);
     }

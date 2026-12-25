@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The object in lbl_8019565C (the "Main" symbol of huddata.trb, built in
+// The object in g_pHudDataView (the "Main" symbol of huddata.trb, built in
 // game/AHudDataFile.cpp). Only the members the decompiled units read.
 class AHudBarData;
 class AHudPlayerData;
@@ -51,7 +51,7 @@ public:
     TFLOAT m_fUnk1DC;  // 0x1DC
 
 
-    static AHudData *ms_pSingleton __asm__("lbl_8019565C");
+    static AHudData *ms_pSingleton __asm__("_8AHudData.ms_pSingleton");
 };
 
 

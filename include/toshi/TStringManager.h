@@ -28,7 +28,7 @@ public:
     static TPString8Pool *GetTPString8Pool();
     static TPString16Pool *GetTPString16Pool();
 
-    static TStringPools *ms_pInstance __asm__("lbl_80196050");
+    static TStringPools *ms_pInstance __asm__("_12TStringPools.ms_pInstance");
 
     TINT m_iUnk00;                   // 0x0: not used here
     TPString8Pool *m_pString8Pool;   // 0x4

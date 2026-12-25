@@ -18,7 +18,7 @@
 extern TPString8 g_strFxJnshield __asm__("g_strFxJnshield");
 extern TPString8 g_strShieldBreakJimmy __asm__("g_strShieldBreakJimmy");
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 extern const TFLOAT g_fPi __asm__("g_fPi");
 
 
@@ -51,7 +51,7 @@ void AShieldJimmy::Raise()
 {
     AShield::Raise();
     TVector4 v = m_vTranslation;
-    v.y += lbl_80198384;
+    v.y += g_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aTurningEffects[i].Start(v);
 }
@@ -78,7 +78,7 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
 {
     AShield::SetPosition(a_rcPosition);
     TVector4 v = a_rcPosition;
-    v.y += lbl_80198384;
+    v.y += g_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aTurningEffects[i].SetPosition(v);
 }

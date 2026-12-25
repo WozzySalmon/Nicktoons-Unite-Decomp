@@ -31,28 +31,28 @@
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 
-static TPString8Static s_strUnk8012C4F8 __asm__("lbl_8012C4F8") = "idle_zombie";
-static TPString8Static s_strUnk8012C504 __asm__("lbl_8012C504") = "walk_zombie";
-static TPString8Static s_strUnk8012C510 __asm__("lbl_8012C510") = "flinch_zombie";
-static TPString8Static s_strUnk8012C51C __asm__("lbl_8012C51C") = "idle_lp";
-static TPString8Static s_strUnk8012C528 __asm__("lbl_8012C528") = "walk_lp";
-static TPString8Static s_strUnk8012C534 __asm__("lbl_8012C534") = "run_lp";
-static TPString8Static s_strUnk8012C540 __asm__("lbl_8012C540") = "flinch";
-static TPString8Static s_strUnk8012C54C __asm__("lbl_8012C54C") = "fidget1";
-static TPString8Static s_strUnk8012C558 __asm__("lbl_8012C558") = "fidget2";
-static TPString8Static s_strUnk8012C564 __asm__("lbl_8012C564") = "cower";
-static TPString8Static s_strUnk8012C570 __asm__("lbl_8012C570") = "summon";
-static TPString8Static s_strUnk8012C57C __asm__("lbl_8012C57C") = "summon_start";
-static TPString8Static s_strUnk8012C588 __asm__("lbl_8012C588") = "zombie_male";
+static TPString8Static s_strIdleZombie __asm__("s_strIdleZombie") = "idle_zombie";
+static TPString8Static s_strWalkZombie __asm__("s_strWalkZombie") = "walk_zombie";
+static TPString8Static s_strFlinchZombie __asm__("s_strFlinchZombie") = "flinch_zombie";
+static TPString8Static s_strZombieIdleLp __asm__("s_strZombieIdleLp") = "idle_lp";
+static TPString8Static s_strWalkLp __asm__("s_strWalkLp") = "walk_lp";
+static TPString8Static s_strRunLp __asm__("s_strRunLp") = "run_lp";
+static TPString8Static s_strZombieFlinch __asm__("s_strZombieFlinch") = "flinch";
+static TPString8Static s_strFidget1 __asm__("s_strFidget1") = "fidget1";
+static TPString8Static s_strFidget2 __asm__("s_strFidget2") = "fidget2";
+static TPString8Static s_strCower __asm__("s_strCower") = "cower";
+static TPString8Static s_strSummon __asm__("s_strSummon") = "summon";
+static TPString8Static s_strSummonStart __asm__("s_strSummonStart") = "summon_start";
+static TPString8Static s_strZombieMaleName __asm__("s_strZombieMaleName") = "zombie_male";
 
 // The zombies' tuning file (game/ATRBLoad.cpp's helpers load it).
-extern TTRB *lbl_80195B84 __asm__("lbl_80195B84");
-extern const TCHAR *lbl_80195B8C __asm__("lbl_80195B8C");
+extern TTRB *g_pZombieDataTRB __asm__("g_pZombieDataTRB");
+extern const TCHAR *g_szZombieDataFile __asm__("g_szZombieDataFile");
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
 
-extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
-extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+extern const TINT g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TClass *AZombieBase::GetClass() const { return &ms_oClass; }
 TObject *AZombieBase::CreateTObject() { return new AZombieBase(); }
@@ -73,8 +73,8 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     FindComponent<AAIPathFinder>()->m_iMoveMask = 2;
     m_fSpeed = AZombieData::ms_pSingleton->m_fSpeed;
     m_fMoveSpeed = AZombieData::ms_pSingleton->m_fPossessedSpeed;
-    m_pCollision->m_iFlags = lbl_80197CF8;
-    m_iCollisionFlags = lbl_80197CFC | 0xC1;
+    m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
+    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xC1;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(0, 0.0f);
@@ -92,12 +92,12 @@ AZombieBase::~AZombieBase()
 
 void AZombieBase::InitialiseClass()
 {
-    LoadTRB(&lbl_80195B84, (void **)&AZombieData::ms_pSingleton, lbl_80195B8C);
+    LoadTRB(&g_pZombieDataTRB, (void **)&AZombieData::ms_pSingleton, g_szZombieDataFile);
 }
 
 void AZombieBase::DeinitialiseClass()
 {
-    UnloadTRB(&lbl_80195B84, (void **)&AZombieData::ms_pSingleton);
+    UnloadTRB(&g_pZombieDataTRB, (void **)&AZombieData::ms_pSingleton);
 }
 
 void *AZombieBase::CreateBehaviour()
@@ -198,17 +198,17 @@ void AZombieBase::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (IsPossessed() || GetState() != 2)
         return;
     m_fFidgetTime -= a_fDeltaTime;
-    if (m_fFidgetTime <= 0.0f && !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C54C.m_oString) &&
-        !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C558.m_oString)) {
+    if (m_fFidgetTime <= 0.0f && !m_pAnimD0->IsPlayingAnimation(s_strFidget1.m_oString) &&
+        !m_pAnimD0->IsPlayingAnimation(s_strFidget2.m_oString)) {
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 5)
-            m_pAnimD0->PlayAnimation(s_strUnk8012C54C.m_oString);
+            m_pAnimD0->PlayAnimation(s_strFidget1.m_oString);
         else
-            m_pAnimD0->PlayAnimation(s_strUnk8012C558.m_oString);
+            m_pAnimD0->PlayAnimation(s_strFidget2.m_oString);
         m_fFidgetTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(4.0f, 7.0f);
         return;
     }
-    if (!m_pAnimD0->IsPlayingAnimation(s_strUnk8012C54C.m_oString) && !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C558.m_oString))
-        PlayZombieAnimation(s_strUnk8012C51C.m_oString, TFALSE);
+    if (!m_pAnimD0->IsPlayingAnimation(s_strFidget1.m_oString) && !m_pAnimD0->IsPlayingAnimation(s_strFidget2.m_oString))
+        PlayZombieAnimation(s_strZombieIdleLp.m_oString, TFALSE);
 }
 
 void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -258,7 +258,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
     m_pGhost = a_pGhost;
     if (a_pGhost != TNULL) {
         m_fMoveSpeed = AZombieData::ms_pSingleton->m_fPossessedSpeed;
-        m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
+        m_pAnimD0->StopAnimation(s_strWalkLp.m_oString);
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
             ref->BlendToState(0, 0.0f);
@@ -437,17 +437,17 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
     if (IsPossessed()) {
         switch (a_iUnk) {
         case 2:
-            PlayZombieAnimation(s_strUnk8012C4F8.m_oString, TFALSE);
+            PlayZombieAnimation(s_strIdleZombie.m_oString, TFALSE);
             break;
         case 0:
         case 1:
-            PlayZombieAnimation(s_strUnk8012C504.m_oString, TFALSE);
+            PlayZombieAnimation(s_strWalkZombie.m_oString, TFALSE);
             break;
         case 3:
-            PlayZombieAnimation(s_strUnk8012C510.m_oString, TTRUE);
+            PlayZombieAnimation(s_strFlinchZombie.m_oString, TTRUE);
             break;
         case 0x4E:
-            PlayZombieAnimation(s_strUnk8012C570.m_oString, TFALSE);
+            PlayZombieAnimation(s_strSummon.m_oString, TFALSE);
             break;
         default:
             PlayStateAnimation(a_iUnk);
@@ -456,27 +456,27 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
     } else {
         switch (a_iUnk) {
         case 0:
-            PlayZombieAnimation(s_strUnk8012C528.m_oString, TFALSE);
+            PlayZombieAnimation(s_strWalkLp.m_oString, TFALSE);
             break;
         case 1:
-            PlayZombieAnimation(s_strUnk8012C534.m_oString, TFALSE);
+            PlayZombieAnimation(s_strRunLp.m_oString, TFALSE);
             break;
         case 3:
-            PlayZombieAnimation(s_strUnk8012C540.m_oString, TFALSE);
+            PlayZombieAnimation(s_strZombieFlinch.m_oString, TFALSE);
             break;
         case 0x71:
-            PlayZombieAnimation(s_strUnk8012C54C.m_oString, TFALSE);
+            PlayZombieAnimation(s_strFidget1.m_oString, TFALSE);
             break;
         case 0x72:
-            PlayZombieAnimation(s_strUnk8012C558.m_oString, TFALSE);
+            PlayZombieAnimation(s_strFidget2.m_oString, TFALSE);
             break;
         case 0x73:
-            PlayZombieAnimation(s_strUnk8012C564.m_oString, TFALSE);
+            PlayZombieAnimation(s_strCower.m_oString, TFALSE);
             break;
         case 2:
-            m_pAnimD0->StopAnimation(s_strUnk8012C534.m_oString);
-            m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
-            PlayZombieAnimation(s_strUnk8012C51C.m_oString, TFALSE);
+            m_pAnimD0->StopAnimation(s_strRunLp.m_oString);
+            m_pAnimD0->StopAnimation(s_strWalkLp.m_oString);
+            PlayZombieAnimation(s_strZombieIdleLp.m_oString, TFALSE);
             break;
         default:
             PlayStateAnimation(a_iUnk);
@@ -490,7 +490,7 @@ void AZombieBase::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass &&
-        pFrame->m_strName == s_strUnk8012C57C.m_oString)
+        pFrame->m_strName == s_strSummonStart.m_oString)
         SummonGhosts();
 }
 

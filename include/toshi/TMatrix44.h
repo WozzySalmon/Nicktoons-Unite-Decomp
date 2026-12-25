@@ -64,7 +64,7 @@ public:
     // The identity matrix and the zero matrix, in .bss: the file's static
     // initialiser (fn_7F293C00) writes them.
     static TMatrix44 IDENTITY;
-    static TMatrix44 ZERO __asm__("lbl_8012EE50");
+    static TMatrix44 ZERO __asm__("g_mSkinLightMatrix");
 
     void Identity();
     // this = the inverse of a_rcMatrix, which has no scale.

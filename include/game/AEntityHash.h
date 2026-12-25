@@ -46,7 +46,7 @@ inline AEntityHashResult &AEntityHashResultAt(AEntityHashResult *a_pResults, TUI
     return *(AEntityHashResult *)(a_uiIndex * sizeof(AEntityHashResult) + (TUINT)a_pResults);
 }
 
-extern AEntityHash *s_pAEntityHashSingleton __asm__("lbl_801959A0");
+extern AEntityHash *s_pAEntityHashSingleton __asm__("_11AEntityHash.ms_pSingleton");
 
 template <class T>
 class AEntityHashSingleton {
@@ -84,8 +84,8 @@ public:
     void Init(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
                      TFLOAT a_fMaxY, TINT a_iXDiv, TINT a_iYDiv);
 
-    static TUINT32 ms_uiTimeStamp __asm__("lbl_801959A4");
-    static AEntityHash *ms_pSingleton __asm__("lbl_801959A0");
+    static TUINT32 ms_uiTimeStamp __asm__("_11AEntityHash.ms_uiTimeStamp");
+    static AEntityHash *ms_pSingleton __asm__("_11AEntityHash.ms_pSingleton");
 
     // Scratch fields of the brute-force query, in the padding after TObject.
     TUINT32 *m_pQueryCount;       // 0x8

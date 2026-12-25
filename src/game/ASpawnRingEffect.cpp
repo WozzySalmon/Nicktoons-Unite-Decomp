@@ -19,7 +19,7 @@ extern TPString8 g_strEnemySpawn;
 // AModelInstance's translation getter (it writes the translation row into r4).
 void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
-TPString8Static s_strUnk8012D46C("anim_up");
+TPString8Static s_strAnimUp("anim_up");
 
 ASpawnRingEffect::ASpawnRingEffect() : m_pTarget(TNULL), m_iInUse(0)
 {

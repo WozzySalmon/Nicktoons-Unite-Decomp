@@ -28,7 +28,7 @@ extern TPString8 g_strPlanktonBallTrail __asm__("g_strPlanktonBallTrail");
 extern TPString8 g_strPlanktonExplosionSparks __asm__("g_strPlanktonExplosionSparks");
 extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
-extern TINT lbl_80198068 __asm__("lbl_80198068");
+extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
@@ -198,7 +198,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-            vStart, vDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0, iMask, lbl_80198068);
+            vStart, vDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0, iMask, g_uiProjectileHitMask);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);

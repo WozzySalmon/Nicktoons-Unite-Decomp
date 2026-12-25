@@ -12,7 +12,7 @@
 #include "toshi/T2Locale.h"
 
 // The fourth option.
-extern TINT lbl_80195A14 __asm__("lbl_80195A14");
+extern TINT g_iRibbonShotCheat __asm__("g_iRibbonShotCheat");
 
 AOptionsScreen::AOptionsScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 5)
@@ -26,7 +26,7 @@ void AOptionsScreen::Open()
 {
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIMenuToggleRecord oEntry;
-    oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
+    oEntry.m_pFont = AMenuFont::ms_pMediumFont;
     oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
@@ -61,7 +61,7 @@ AOptionsScreen::~AOptionsScreen()
 
 void AOptionsScreen::ShowValues()
 {
-    if (ALivesManager::ms_bUnk80195D10) {
+    if (ALivesManager::ms_bInfiniteLives) {
         m_apToggles[0]->SetValue(0, 0);
         m_aiOldValues[0] = 0;
     } else {
@@ -82,7 +82,7 @@ void AOptionsScreen::ShowValues()
         m_apToggles[2]->SetValue(1, 0);
         m_aiOldValues[2] = 1;
     }
-    if (lbl_80195A14) {
+    if (g_iRibbonShotCheat) {
         m_apToggles[3]->SetValue(0, 0);
         m_aiOldValues[3] = 0;
     } else {
@@ -96,7 +96,7 @@ void AOptionsScreen::StoreValues()
     ALivesManager::SetInfiniteLives(m_apToggles[0]->m_iValue == 0);
     g_iInfinitePower = m_apToggles[1]->m_iValue == 0;
     AWeaponManager::ms_pSingleton->SetUnlockAllCheat(m_apToggles[2]->m_iValue == 0);
-    lbl_80195A14 = m_apToggles[3]->m_iValue == 0;
+    g_iRibbonShotCheat = m_apToggles[3]->m_iValue == 0;
 }
 
 void AOptionsScreen::Close()

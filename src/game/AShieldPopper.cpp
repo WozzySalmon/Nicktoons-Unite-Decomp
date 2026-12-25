@@ -12,8 +12,8 @@ TDEFINE_CLASS_NORUNTIME(AShieldPopper, AShield, 0x10000, 1);
 // The pooled name of all the popper shields (an sdata TPString8) and the
 // sdata2 constants the original loads by address.
 extern TPString8 g_strFxVladshield __asm__("g_strFxVladshield");
-extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
-extern const TFLOAT lbl_80198398 __asm__("lbl_80198398");
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
+extern const TFLOAT g_fShieldRaisedOpacity __asm__("g_fShieldRaisedOpacity");
 
 AShieldPopper::AShieldPopper(void *a_pOwner)
     : AShield(g_strFxVladshield, "fx_vladshieldglow", a_pOwner, 1.4f)
@@ -43,7 +43,7 @@ void AShieldPopper::Raise()
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->SetOpacity(lbl_80198398);
+        oRef->SetOpacity(g_fShieldRaisedOpacity);
     }
 
     TVector4 oVec;
@@ -74,7 +74,7 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     AShieldEffect *pEffect = FindFreeEffect();
     if (pEffect) {
         TVector4 oVec = m_vTranslation;
-        oVec.y += lbl_80198384 * 1.4f;
+        oVec.y += g_fShieldHeight * 1.4f;
         pEffect->Start(oVec, a_pOut, a_pUnk);
     }
 }

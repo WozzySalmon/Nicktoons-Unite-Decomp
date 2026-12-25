@@ -64,7 +64,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     }
     m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(iRow, -1, 1);
-    AMenuFont *pAnswerFont = AMenuFont::ms_pUnk801956C4;
+    AMenuFont *pAnswerFont = AMenuFont::ms_pMediumFont;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
@@ -118,7 +118,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     }
     m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(iRow, -1, 1);
-    AMenuFont *pAnswerFont = AMenuFont::ms_pUnk801956C4;
+    AMenuFont *pAnswerFont = AMenuFont::ms_pMediumFont;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
@@ -184,7 +184,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     }
     m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(iRow, -1, 1);
-    AMenuFont *pAnswerFont = AMenuFont::ms_pUnk801956C4;
+    AMenuFont *pAnswerFont = AMenuFont::ms_pMediumFont;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);

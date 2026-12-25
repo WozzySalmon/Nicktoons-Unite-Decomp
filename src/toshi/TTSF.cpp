@@ -15,14 +15,14 @@ int memcmp(const void *a_pA, const void *a_pB, unsigned int a_uiSize);
 
 // The tags at the start of a little-endian and a big-endian file (4 bytes
 // each, in .sdata2, without a terminating 0).
-extern const TCHAR lbl_80198518[4] = { 'T', 'S', 'F', 'L' };
-extern const TCHAR lbl_8019851C[4] = { 'T', 'S', 'F', 'B' };
+extern const TCHAR g_achTSFLMagic[4] = { 'T', 'S', 'F', 'L' };
+extern const TCHAR g_achTSFBMagic[4] = { 'T', 'S', 'F', 'B' };
 
 // What ReadAlignmentPad reads the padding into.
-TCHAR lbl_80196060[4] = { 0, 0, 0, 0 };
+TCHAR g_achPaddingRead[4] = { 0, 0, 0, 0 };
 // The next 4 bytes of .sdata are zero and nothing uses them. Whose they are
 // is a guess: OpenToshi's TTSFO writes its padding from such a buffer.
-TCHAR lbl_80196064[4] = { 0, 0, 0, 0 };
+TCHAR g_achPaddingWrite[4] = { 0, 0, 0, 0 };
 
 TTSFI::TTSFI()
 {
@@ -60,11 +60,11 @@ TUINT32 TTSFI::Open(TFile *a_pFile)
     m_pFile->Read(&m_oHeader, sizeof(m_oHeader));
     m_uiReadPos = 0;
 
-    if (memcmp(&m_oHeader, lbl_80198518, 4) == 0) {
+    if (memcmp(&m_oHeader, g_achTSFLMagic, 4) == 0) {
         m_eEndianess = Endianess_Little;
         m_oHeader.m_uiMagic = TFOURCC('T', 'S', 'F', 'L');
     } else {
-        if (memcmp(&m_oHeader, lbl_8019851C, 4) != 0)
+        if (memcmp(&m_oHeader, g_achTSFBMagic, 4) != 0)
             return 7;
         m_eEndianess = Endianess_Big;
         m_oHeader.m_uiMagic = TFOURCC('T', 'S', 'F', 'B');
@@ -131,7 +131,7 @@ TUINT32 TTSFI::ReadAlignmentPad()
     TUINT32 uiPad = m_pFile->Tell() & 3;
     if (uiPad != 0) {
         uiPad = 4 - uiPad;
-        m_uiReadPos += m_pFile->Read(lbl_80196060, uiPad);
+        m_uiReadPos += m_pFile->Read(g_achPaddingRead, uiPad);
     }
     return uiPad;
 }

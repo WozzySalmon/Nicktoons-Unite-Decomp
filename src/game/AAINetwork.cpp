@@ -972,7 +972,7 @@ void AAINetwork::DeleteNodeAutoLinks(AAINode *a_pNode)
     }
 }
 
-extern const TFLOAT g_fUnk801981C0 __asm__("lbl_801981C0");
+extern const TFLOAT g_fNearbyNodeRangeSq __asm__("g_fNearbyNodeRangeSq");
 
 void AAINetwork::FindUnlinkedNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby)
 {
@@ -983,7 +983,7 @@ void AAINetwork::FindUnlinkedNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby)
 
         if (pNode == a_pNode || pNode->IsFlagged(0x10))
             continue;
-        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > g_fUnk801981C0)
+        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > g_fNearbyNodeRangeSq)
             continue;
         if (a_pNode->GetLinkTo(pNode) != TNULL)
             continue;

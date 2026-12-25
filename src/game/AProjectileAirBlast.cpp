@@ -25,7 +25,7 @@ extern TPString8 g_strAirPuffMovingBig;
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern TINT lbl_80198068 __asm__("lbl_80198068");
+extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 
 extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
@@ -168,7 +168,7 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
     vPos.w = fRadius;
 
     ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->CollideSphere(
-        &vPos, &fDist, aUnk10, m_pHolder->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
+        &vPos, &fDist, aUnk10, m_pHolder->m_pCollision, TNULL, 0x20, 0xC1, g_uiProjectileHitMask);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iOwnerKind - 1) <= 1U) {
             TVector4 vSum = vPos + vDirection * fDist;

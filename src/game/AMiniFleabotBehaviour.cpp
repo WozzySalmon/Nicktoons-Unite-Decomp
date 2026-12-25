@@ -22,16 +22,16 @@ AMiniFleabotBehaviour::AMiniFleabotBehaviour() : m_iUnk120(0) {}
 
 AMiniFleabotBehaviour::~AMiniFleabotBehaviour() {}
 
-void AMiniFleabotBehaviour::InitialiseClass() { g_oUnk801294E0.CreatePool(); }
+void AMiniFleabotBehaviour::InitialiseClass() { g_oMiniFleabotTargets.CreatePool(); }
 
-void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.DestroyPool(); }
+void AMiniFleabotBehaviour::DeinitialiseClass() { g_oMiniFleabotTargets.DestroyPool(); }
 
 void AMiniFleabotBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
     if (m_pSelectedEnemy != TNULL)
-        g_oUnk801294E0.RemoveRef(m_pSelectedEnemy->m_pEnemy);
+        g_oMiniFleabotTargets.RemoveRef(m_pSelectedEnemy->m_pEnemy);
     if (a_pTarget != TNULL)
-        g_oUnk801294E0.AddRef(a_pTarget->m_pEnemy);
+        g_oMiniFleabotTargets.AddRef(a_pTarget->m_pEnemy);
     m_pSelectedEnemy = a_pTarget;
 }
 
@@ -101,4 +101,4 @@ TClass AMiniFleabotBehaviour::ms_oClass("AMiniFleabotBehaviour", &AEnemyBehaviou
                                         AMiniFleabotBehaviour::DeinitialiseClass, 0x10000,
                                         sizeof(AMiniFleabotBehaviour), 16);
 
-AAITargetRegistry g_oUnk801294E0;
+AAITargetRegistry g_oMiniFleabotTargets;

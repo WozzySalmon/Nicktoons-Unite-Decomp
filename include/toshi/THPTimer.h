@@ -20,8 +20,8 @@ public:
     TFLOAT GetDelta() const;
     TUINT32 GetRaw32() { return fn_8001C050(); }
 
-    static TBOOL ms_bUseFixedDelta __asm__("lbl_80196004");
-    static TFLOAT ms_fFixedDelta __asm__("lbl_80196008");
+    static TBOOL ms_bUseFixedDelta __asm__("_8THPTimer.ms_bUseFixedDelta");
+    static TFLOAT ms_fFixedDelta __asm__("_8THPTimer.ms_fFixedDelta");
 
     TFLOAT m_fCurrent;       // 0x0: seconds since the time base started
     TUINT32 m_uiOldTime;     // 0x4

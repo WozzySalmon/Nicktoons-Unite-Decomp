@@ -108,7 +108,7 @@ void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
         ((ANTWorldEntity *)m_pEntity)->m_iCollisionFlags = 0x50;
         return;
     }
-    ((ANTWorldEntity *)m_pEntity)->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+    ((ANTWorldEntity *)m_pEntity)->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
     ((ANTWorldEntity *)m_pEntity)->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x188;
 }
 

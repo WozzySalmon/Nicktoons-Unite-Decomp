@@ -117,10 +117,10 @@ TDEFINE_CLASS(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
 
 const TINT AFrontEndPreLevelMovieState::ms_aiLevels[4] = { 14, 4, 17, 18 };
 
-static const TCHAR *s_apszMovies0[3] __asm__("lbl_800B6F78") = { "L0_CS1", "Intro", "L0_CS3" };
-static const TCHAR *s_apszMovies1[1] __asm__("lbl_80195640") = { "L5_CS1" };
-static const TCHAR *s_apszMovies2[1] __asm__("lbl_80195644") = { "L12_CS1" };
-static const TCHAR *s_apszMovies3[1] __asm__("lbl_80195648") = { "L14_CS2" };
+static const TCHAR *s_apszMovies0[3] __asm__("s_apszMovies0") = { "L0_CS1", "Intro", "L0_CS3" };
+static const TCHAR *s_apszMovies1[1] __asm__("s_apszMovies1") = { "L5_CS1" };
+static const TCHAR *s_apszMovies2[1] __asm__("s_apszMovies2") = { "L12_CS1" };
+static const TCHAR *s_apszMovies3[1] __asm__("s_apszMovies3") = { "L14_CS2" };
 
 const AFrontEndPreLevelMovieState::LevelMovies AFrontEndPreLevelMovieState::ms_aLevelMovies[4] = {
     { s_apszMovies0, 3 },

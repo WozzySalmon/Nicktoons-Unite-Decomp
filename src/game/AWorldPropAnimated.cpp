@@ -28,7 +28,7 @@ TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
 // Two colours (no names are known): APropCrockerValve and APropGeneratorMain
 // use the first; the glow of a phaseable prop is the second.
 TVector4 g_vPropPulseColour(-0.25f, -0.25f, 1.0f, 0.0f);
-TVector4 lbl_8012A6E0(0.0f, 1.0f, 0.0f, 0.0f);
+TVector4 g_vGlowColour(0.0f, 1.0f, 0.0f, 0.0f);
 
 AWorldPropAnimated::AWorldPropAnimated()
 {
@@ -64,7 +64,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
     }
 
     if (m_pCollision == TNULL) {
-        m_pCollision = new ACollisionObject(this, lbl_80197CF8);
+        m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
         ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
@@ -114,7 +114,7 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
     UpdateRadius();
 
     if (m_pCollision == TNULL) {
-        m_pCollision = new ACollisionObject(this, lbl_80197CF8);
+        m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
         ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
@@ -208,7 +208,7 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
         if (bNear == TTRUE) {
             m_fGlowTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - cosf(m_fGlowTime * g_fTwoPi)) * 0.5f;
-            TVector4 vColour = lbl_8012A6E0 * fGlow;
+            TVector4 vColour = g_vGlowColour * fGlow;
             m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
         } else if (m_fGlowTime != 0.0f) {
             m_fGlowTime += a_fDeltaTime;
@@ -217,7 +217,7 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
                 m_fGlowTime = 0.0f;
                 return;
             }
-            TVector4 vColour = lbl_8012A6E0 * fGlow;
+            TVector4 vColour = g_vGlowColour * fGlow;
             m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
         } else {
             m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;

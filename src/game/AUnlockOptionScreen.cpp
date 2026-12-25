@@ -30,7 +30,7 @@ void AUnlockOptionScreen::Open()
 
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIMenuToggleRecord oEntry;
-    oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
+    oEntry.m_pFont = AMenuFont::ms_pMediumFont;
     oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |

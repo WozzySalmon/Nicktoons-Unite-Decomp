@@ -385,7 +385,7 @@ TINT APlayerManager::TakeColourSlot()
     return iSlot;
 }
 
-extern TFLOAT lbl_80195D18 __asm__("lbl_80195D18");
+extern TFLOAT g_fPlayerNodeRadius __asm__("g_fPlayerNodeRadius");
 
 void APlayerManager::FreeColourSlot(TINT a_iSlot)
 {
@@ -531,7 +531,7 @@ void APlayerManager::MarkClosestNodes(TINT a_iPlayer)
     if (pPlayer == TNULL)
         return;
     AAINetwork::ClosestNodes &rNodes =
-        AAINetwork::GetSingleton()->GetClosestNodes2(pPlayer->m_vTranslation, 5, lbl_80195D18, 0xFF);
+        AAINetwork::GetSingleton()->GetClosestNodes2(pPlayer->m_vTranslation, 5, g_fPlayerNodeRadius, 0xFF);
     AAINetwork::ClosestNodes::Iterator it;
     AAINetwork::ClosestNodes::Iterator itEnd;
     itEnd = rNodes.End();

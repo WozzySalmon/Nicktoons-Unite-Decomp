@@ -65,9 +65,9 @@ void AButtonHint::UpdateIcon()
         m_strLabel += TS16_LITERAL("\000 \000");
         m_strLabel += m_strText;
     }
-    TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strLabel.GetString(0), m_fScale);
+    TFLOAT fWidth = AMenuFont::ms_pMediumFont->GetWidth(m_strLabel.GetString(0), m_fScale);
     m_pText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
+    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pMediumFont, fWidth);
     T2GUITextBox *pText = m_pText;
     pText->m_iPivot = pText->m_iAnchor = 0;
     m_pText->SetText(m_strLabel.GetString(0));

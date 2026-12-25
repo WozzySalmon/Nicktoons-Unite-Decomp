@@ -15,7 +15,7 @@
 #include "toshi/TMath.h"
 
 extern TPString8 g_strExplosionWater;
-extern TINT lbl_80198068;
+extern TINT g_uiProjectileHitMask;
 
 TDEFINE_CLASS(AProjectileWaterSpray, AProjectile, 0x10000, 16);
 
@@ -58,7 +58,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
         pIgnore = m_pSource->m_pCollision;
 
     ACollisionObject *pResult = pManager->CollideRay(
-        vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, lbl_80198068);
+        vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, g_uiProjectileHitMask);
     if (pResult != TNULL) {
         TVector4 vHit = vStart + vDir * fDistance;
         if (m_iUnk64 != 0) {

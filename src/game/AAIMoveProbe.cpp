@@ -30,13 +30,13 @@ extern const TFLOAT g_fSqrt2 __asm__("g_fSqrt2");
 // Not static: AGameLoader calls it too.
 ACollisionHitPool *g_pCollisionCache __asm__("g_pCollisionCache") = TNULL;
 // How far below the start the walk test looks for the ground.
-static TFLOAT s_fGroundProbe __asm__("lbl_80195CD8") = 0.2f;
+static TFLOAT s_fGroundProbe __asm__("s_fGroundProbe") = 0.2f;
 // TTRUE: a clear walk's goal is lowered by the box's half height.
-static TBOOL s_bLowerGoal __asm__("lbl_80195CDC") = TTRUE;
+static TBOOL s_bLowerGoal __asm__("s_bLowerGoal") = TTRUE;
 // The time step of the jump test.
-static TFLOAT s_fJumpTimeStep __asm__("lbl_80195CE0") = 0.05f;
+static TFLOAT s_fJumpTimeStep __asm__("s_fJumpTimeStep") = 0.05f;
 // A jump may land on the ground only in its last part.
-static TFLOAT s_fJumpLandTime __asm__("lbl_80195CE4") = 0.98f;
+static TFLOAT s_fJumpLandTime __asm__("s_fJumpLandTime") = 0.98f;
 // Toshi's FLT_EPSILON.
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 

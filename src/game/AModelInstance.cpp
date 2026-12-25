@@ -96,13 +96,13 @@ void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject
         RenderWithSkin(a_pInstance, a_pObject);
 }
 
-extern TINT lbl_80197338 __asm__("lbl_80197338");
+extern TINT g_iModelMatricesReady __asm__("g_iModelMatricesReady");
 
-extern TMatrix44 lbl_8010DA40 __asm__("lbl_8010DA40");
+extern TMatrix44 g_mRotatedTransform __asm__("g_mRotatedTransform");
 
-extern TMatrix44 lbl_8010DAF0 __asm__("lbl_8010DAF0");
+extern TMatrix44 g_mModelToWorld __asm__("g_mModelToWorld");
 
-extern TMatrix44 lbl_8010DB30 __asm__("lbl_8010DB30");
+extern TMatrix44 g_mWorldToModel __asm__("g_mWorldToModel");
 
 // Builds a matrix that looks along a direction (LookAlong).
 void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir);
@@ -121,9 +121,9 @@ TVector4 lbl_8010DAA0(0.0f, 0.0f, 1.0f, 1.0f);
 
 TMatrix44 lbl_8010DAB0(0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
-TMatrix44 lbl_8010DAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mModelToWorld(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
-TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mWorldToModel(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 // Sets the two words at 0x98 from the entry the manager at g_pLevelWorld gives.
 class ALevelWorldView {
@@ -207,11 +207,11 @@ TString8 *AModelInstance::GetModelName()
 // constant one, with the translation kept.
 void AModelInstance::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    if (lbl_80197338 == 0)
-        lbl_80197338 = 1;
-    lbl_8010DA40 = a_rcTransform * lbl_8010DAF0;
-    lbl_8010DA40.GetTranslation() = a_rcTransform.GetTranslation();
-    ((TTransformObject *)((TUINT8 *)m_pSceneObject + 0x10))->SetMatrix(lbl_8010DA40);
+    if (g_iModelMatricesReady == 0)
+        g_iModelMatricesReady = 1;
+    g_mRotatedTransform = a_rcTransform * g_mModelToWorld;
+    g_mRotatedTransform.GetTranslation() = a_rcTransform.GetTranslation();
+    ((TTransformObject *)((TUINT8 *)m_pSceneObject + 0x10))->SetMatrix(g_mRotatedTransform);
 }
 
 // Places the model at a position looking along a direction.
@@ -229,7 +229,7 @@ void AModelInstance::GetMatrix(TMatrix44 &a_rMatrix)
 {
     ((TTransformObject *)((TUINT8 *)m_pSceneObject + 0x10))->GetLocalMatrixImp(a_rMatrix);
     TVector4 vTranslation = a_rMatrix.GetTranslation();
-    a_rMatrix.Multiply(lbl_8010DB30);
+    a_rMatrix.Multiply(g_mWorldToModel);
     a_rMatrix.GetTranslation() = vTranslation;
 }
 

@@ -12,7 +12,7 @@
 
 // The shield's pooled name.
 extern TPString8 g_strFxCrockershield __asm__("g_strFxCrockershield");
-extern const TFLOAT lbl_80198384;
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousCrocker, AShield, 0x10000, 1);
 
@@ -75,7 +75,7 @@ void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4
             AShieldEffect *p = FindFreeEffect();
             if (p) {
                 TVector4 v = m_vTranslation;
-                v.y += m_fSize * lbl_80198384;
+                v.y += m_fSize * g_fShieldHeight;
                 p->Start(v, a_pOut, a_pUnk);
             }
         }

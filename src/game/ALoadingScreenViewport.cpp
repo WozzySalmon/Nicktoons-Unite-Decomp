@@ -41,41 +41,41 @@ void Unk8003DFD0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3);
 
 extern "C" void GXInitTexCacheRegion(TUINT8 *a_pRegion, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
 
-extern TUINT8 lbl_80125780[] __asm__("lbl_80125780");
+extern TUINT8 g_aTexCacheRegions[] __asm__("g_aTexCacheRegions");
 
-extern TUINT8 lbl_801257E0[] __asm__("lbl_801257E0");
+extern TUINT8 g_aFrameTexRegions[] __asm__("g_aFrameTexRegions");
 
-extern TUINT8 lbl_801257F0[] __asm__("lbl_801257F0");
+extern TUINT8 g_aBackFrameTexRegion[] __asm__("g_aBackFrameTexRegion");
 
 // The settings of the screen copy (the loading screen turns it on): the four
 // optional blur passes and their offsets.
-extern TINT lbl_801958C0 __asm__("lbl_801958C0");
+extern TINT g_iScreenEffectsOn __asm__("g_iScreenEffectsOn");
 
-extern TINT lbl_801958C4 __asm__("lbl_801958C4");
+extern TINT g_iScreenEffectsAlt __asm__("g_iScreenEffectsAlt");
 
-extern TINT lbl_801958C8 __asm__("lbl_801958C8");
+extern TINT g_iBlurOn __asm__("g_iBlurOn");
 
-extern TFLOAT lbl_801958CC __asm__("lbl_801958CC");
+extern TFLOAT g_fBlurOffset4 __asm__("g_fBlurOffset4");
 
-extern TINT lbl_801958D0 __asm__("lbl_801958D0");
+extern TINT g_iBlurPass3On __asm__("g_iBlurPass3On");
 
-extern TFLOAT lbl_801958D4 __asm__("lbl_801958D4");
+extern TFLOAT g_fBlurOffset3 __asm__("g_fBlurOffset3");
 
-extern TINT lbl_801958D8 __asm__("lbl_801958D8");
+extern TINT g_iBlurPass2On __asm__("g_iBlurPass2On");
 
-extern TFLOAT lbl_801958DC __asm__("lbl_801958DC");
+extern TFLOAT g_fBlurOffset2 __asm__("g_fBlurOffset2");
 
-extern TINT lbl_801958E0 __asm__("lbl_801958E0");
+extern TINT g_iBlurPass1On __asm__("g_iBlurPass1On");
 
-extern TFLOAT lbl_801958E4 __asm__("lbl_801958E4");
+extern TFLOAT g_fBlurOffset1 __asm__("g_fBlurOffset1");
 
 // The texture region callback EndSKU replaces while it draws.
-void *lbl_80197354;
+void *g_pfnOldTexRegionCallback;
 
 // The two texture objects of the screen's halves and their cache regions.
-extern TUINT8 lbl_80125740[2][0x20] __asm__("lbl_80125740");
+extern TUINT8 s_aFrameTextures[2][0x20] __asm__("s_aFrameTextures");
 
-extern TUINT8 lbl_80125760[] __asm__("lbl_80125760");
+extern TUINT8 g_aBackFrameTexture[] __asm__("g_aBackFrameTexture");
 
 void *Unk8003CBD0(void *a_pCallback) __asm__("fn_8003CBD0");
 
@@ -89,7 +89,7 @@ void Unk8003CA5C(TUINT8 *a_pRegion) __asm__("fn_8003CA5C");
 
 TUINT8 *ALoadingScreenViewport::ResetTextureRegions()
 {
-    TUINT8 *pRegion = lbl_80125780;
+    TUINT8 *pRegion = g_aTexCacheRegions;
     Unk8003CA5C(pRegion);
     return pRegion;
 }
@@ -98,15 +98,15 @@ ALoadingScreenViewport::ALoadingScreenViewport()
     : TViewport(TTRUE)
 {
     for (TINT i = 0; i <= 5; i++)
-        GXInitTexCacheRegion(lbl_80125780 + i * 0x10, 0, i * 0x8000, 0, 0x80000 + i * 0x8000, 0);
+        GXInitTexCacheRegion(g_aTexCacheRegions + i * 0x10, 0, i * 0x8000, 0, 0x80000 + i * 0x8000, 0);
     m_iWidth = 0x280;
     m_iHeight = 0x1C0;
     // DEADCODE: nothing uses the ratio. The original loads the int-to-float
     // constants here, before the calls, so an unused conversion was here; what
     // it computed and its name are guesses (docs/prodg/floats_math.md).
     TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;
-    Unk8003C9A0(lbl_801257E0, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
-    Unk8003C9A0(lbl_801257F0, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
+    Unk8003C9A0(g_aFrameTexRegions, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
+    Unk8003C9A0(g_aBackFrameTexRegion, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
     m_aiX[0] = 0;
     m_aiY[0] = 0;
     m_aiWidth[0] = m_iWidth;
@@ -147,9 +147,9 @@ void ALoadingScreenViewport::BeginSKU()
 // smaller passes and draws it back.
 void ALoadingScreenViewport::EndSKU()
 {
-    if (lbl_801958C0 != 0) {
+    if (g_iScreenEffectsOn != 0) {
         m_iFrameBuffer = ((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F;
-        lbl_80197354 = Unk8003CBD0((void *)ResetTextureRegions);
+        g_pfnOldTexRegionCallback = Unk8003CBD0((void *)ResetTextureRegions);
         Unk8003A720();
         Unk8003E050(1);
         for (TINT i = 0; i < 2; i++) {
@@ -157,16 +157,16 @@ void ALoadingScreenViewport::EndSKU()
             Unk8003B018(0xF0, m_iHeight * 0.5f, 6, 0);
             Unk8003B8C4(m_iFrameBuffer, 0);
             Unk8003A6FC();
-            Unk8003C1F4(lbl_80125740[i], m_iFrameBuffer, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
-            Unk8003C488(lbl_80125740[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
-            Unk8003CBF8(lbl_80125740[i], lbl_801257E0 + i * 0x10);
+            Unk8003C1F4(s_aFrameTextures[i], m_iFrameBuffer, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
+            Unk8003C488(s_aFrameTextures[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+            Unk8003CBF8(s_aFrameTextures[i], g_aFrameTexRegions + i * 0x10);
         }
         SetUpPieceDrawing();
         CopyPiece(0, 0, 1);
         Unk8003DFD0(1, 4, 0, 0xF);
-        if (lbl_801958C4 != 0) {
+        if (g_iScreenEffectsAlt != 0) {
             DrawPiece(1, 0.0f, 0.0f, 0xFF);
-            Unk8003CBD0(lbl_80197354);
+            Unk8003CBD0(g_pfnOldTexRegionCallback);
             Unk8003A67C();
             TOrderTable::ReturnPacketMemory();
             return;
@@ -174,40 +174,40 @@ void ALoadingScreenViewport::EndSKU()
         for (TINT j = 0; j < 4; j++)
             DrawPiece(j + 1, 0.0f, 0.0f, 0xFF);
         Unk8003DFD0(1, 4, 1, 0xF);
-        if (lbl_801958C8 != 0) {
+        if (g_iBlurOn != 0) {
             CopyPiece(4, 1, 0);
-            DrawPiece(4, lbl_801958CC, 0.0f, 0x7F);
-            DrawPiece(4, -lbl_801958CC, -lbl_801958CC, 0x55);
-            DrawPiece(5, -lbl_801958CC, lbl_801958CC, 0x3F);
+            DrawPiece(4, g_fBlurOffset4, 0.0f, 0x7F);
+            DrawPiece(4, -g_fBlurOffset4, -g_fBlurOffset4, 0x55);
+            DrawPiece(5, -g_fBlurOffset4, g_fBlurOffset4, 0x3F);
         }
-        if (lbl_801958D0 != 0) {
+        if (g_iBlurPass3On != 0) {
             CopyPiece(4, 0, 0);
-            DrawPiece(3, lbl_801958D4, 0.0f, 0x7F);
-            DrawPiece(3, -lbl_801958D4, -lbl_801958D4, 0x55);
-            DrawPiece(3, -lbl_801958D4, lbl_801958D4, 0x3F);
+            DrawPiece(3, g_fBlurOffset3, 0.0f, 0x7F);
+            DrawPiece(3, -g_fBlurOffset3, -g_fBlurOffset3, 0x55);
+            DrawPiece(3, -g_fBlurOffset3, g_fBlurOffset3, 0x3F);
         }
-        if (lbl_801958D8 != 0) {
+        if (g_iBlurPass2On != 0) {
             CopyPiece(3, 0, 0);
-            DrawPiece(2, lbl_801958DC, 0.0f, 0x7F);
-            DrawPiece(2, -lbl_801958DC, -lbl_801958DC, 0x55);
-            DrawPiece(2, -lbl_801958DC, lbl_801958DC, 0x3F);
+            DrawPiece(2, g_fBlurOffset2, 0.0f, 0x7F);
+            DrawPiece(2, -g_fBlurOffset2, -g_fBlurOffset2, 0x55);
+            DrawPiece(2, -g_fBlurOffset2, g_fBlurOffset2, 0x3F);
         }
-        if (lbl_801958E0 != 0) {
+        if (g_iBlurPass1On != 0) {
             CopyPiece(2, 0, 0);
-            DrawPiece(1, lbl_801958E4, 0.0f, 0x7F);
-            DrawPiece(1, -lbl_801958E4, -lbl_801958E4, 0x55);
-            DrawPiece(1, -lbl_801958E4, lbl_801958E4, 0x3F);
+            DrawPiece(1, g_fBlurOffset1, 0.0f, 0x7F);
+            DrawPiece(1, -g_fBlurOffset1, -g_fBlurOffset1, 0x55);
+            DrawPiece(1, -g_fBlurOffset1, g_fBlurOffset1, 0x3F);
         }
         CopyPiece(1, 1, 0);
         Unk8003DFD0(1, 1, 0, 0xF);
-        Unk8003C60C(lbl_80125740, lbl_801257E0, 0);
+        Unk8003C60C(s_aFrameTextures, g_aFrameTexRegions, 0);
         DrawQuad(0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
-        Unk8003C60C(lbl_80125760, lbl_801257F0, 0);
+        Unk8003C60C(g_aBackFrameTexture, g_aBackFrameTexRegion, 0);
         DrawQuad(0xF0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
         Unk8003C788(m_aObjects[1], 0);
         Unk8003DFD0(1, 1, 1, 0xF);
         DrawQuad(0, 0, 0x280, m_iHeight, 0.0f, 0.0f, 0xFF);
-        Unk8003CBD0(lbl_80197354);
+        Unk8003CBD0(g_pfnOldTexRegionCallback);
         TOrderTable::ReturnPacketMemory();
     }
 }

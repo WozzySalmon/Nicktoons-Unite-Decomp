@@ -38,7 +38,7 @@ static const TINT s_aiInterruptTasks[5] = {
 };
 
 // An interrupt list built by another unit.
-extern const TINT lbl_80197E50 __asm__("lbl_80197E50");
+extern const TINT g_iFleabotBossInterrupt __asm__("g_iFleabotBossInterrupt");
 
 TClass AFleabotBossSchedule::ms_oClass("AFleabotBossSchedule", &AEnemySchedule::ms_oClass,
                                        AFleabotBossSchedule::CreateTObject,
@@ -56,12 +56,12 @@ TObject *AFleabotBossSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (
 void AFleabotBossSchedule::InitialiseClass()
 {
     const void *pList = s_aiScheduleTasks;
-    g_oUnk801295F4.m_iFirstId = 0x66;
-    g_oUnk801295F4.Get(0x66)->SetSchedule(0x66, s_aTurnTasks, 2, pList, 12, "FleabotBoss_Turn");
-    g_oUnk801295F4.Get(0x67)->SetSchedule(0x67, s_aMissileTasks, 2, pList, 12, "FleabotBoss_Missile");
-    g_oUnk801295F4.Get(0x69)->SetSchedule(0x69, s_aRechargeTasks, 2, &lbl_80197E50, 1, "FleabotBoss_Recharge");
-    g_oUnk801295F4.Get(0x6A)->SetSchedule(0x6A, s_aSummonTasks, 2, pList, 12, "FleabotBoss_Summon");
-    g_oUnk801295F4.Get(0x68)->SetSchedule(0x68, s_aJumpTasks, 2, TNULL, 0, "FleabotBoss_Jump");
+    g_oFleabotBossSchedules.m_iFirstId = 0x66;
+    g_oFleabotBossSchedules.Get(0x66)->SetSchedule(0x66, s_aTurnTasks, 2, pList, 12, "FleabotBoss_Turn");
+    g_oFleabotBossSchedules.Get(0x67)->SetSchedule(0x67, s_aMissileTasks, 2, pList, 12, "FleabotBoss_Missile");
+    g_oFleabotBossSchedules.Get(0x69)->SetSchedule(0x69, s_aRechargeTasks, 2, &g_iFleabotBossInterrupt, 1, "FleabotBoss_Recharge");
+    g_oFleabotBossSchedules.Get(0x6A)->SetSchedule(0x6A, s_aSummonTasks, 2, pList, 12, "FleabotBoss_Summon");
+    g_oFleabotBossSchedules.Get(0x68)->SetSchedule(0x68, s_aJumpTasks, 2, TNULL, 0, "FleabotBoss_Jump");
 }
 
 void AFleabotBossSchedule::DeinitialiseClass() {}
@@ -71,7 +71,7 @@ AFleabotBossSchedule::AFleabotBossSchedule()
     m_iSequencePushed = 0;
     AppendCustomInterruptToSchedule(0, s_aiInterruptTasks, 5);
     AppendCustomInterruptToSchedule(1, s_aiInterruptTasks, 5);
-    AppendCustomInterruptToSchedule(4, &lbl_80197E50, 1);
+    AppendCustomInterruptToSchedule(4, &g_iFleabotBossInterrupt, 1);
 }
 
 void AFleabotBossSchedule::OnTaskFailed(TINT a_iUnk)
@@ -173,10 +173,10 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AFleabotBossSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk801295F4.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk801295F4.m_iFirstId + 5);
+    if (a_iUnk >= g_oFleabotBossSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oFleabotBossSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oUnk801295F4.Get(a_iUnk);
+        return g_oFleabotBossSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -187,4 +187,4 @@ TFLOAT AFleabotBossSchedule::StrippedNegOne()
 }
 
 // The schedule definition table at 0x801295F4 (five records, ids 0x66-0x6A).
-AAIScheduleTable<5> g_oUnk801295F4;
+AAIScheduleTable<5> g_oFleabotBossSchedules;

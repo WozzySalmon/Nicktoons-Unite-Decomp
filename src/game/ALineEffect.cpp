@@ -184,7 +184,7 @@ void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 
 // The two stretch weights (.sdata2: a file-level table; a function-local
 // one would also leave its initialiser in .rodata).
-static const TFLOAT s_afUnk7F1DE9D0Weights[2] = {0.5f, 1.0f};
+static const TFLOAT s_afLineStretchWeights[2] = {0.5f, 1.0f};
 
 void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
@@ -193,7 +193,7 @@ void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     vDirection.Normalise();
     TFLOAT fStretch = fLength / (TFLOAT)m_iCount * 0.33333334f;
     for (TINT i = 0; i < 2; i++) {
-        m_aoValues[i].Set(s_afUnk7F1DE9D0Weights[i] / fStretch, 0.0f);
+        m_aoValues[i].Set(s_afLineStretchWeights[i] / fStretch, 0.0f);
         m_aoValues[i].Update(a_fDeltaTime);
     }
     for (TINT i = 0; i < m_iCount; i++) {

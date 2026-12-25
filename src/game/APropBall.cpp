@@ -15,7 +15,7 @@
 
 extern TPString8 g_strBubbleBomb __asm__("g_strBubbleBomb");
 extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
-extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
+extern TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
@@ -51,7 +51,7 @@ void APropBall::Tick(TFLOAT a_fDeltaTime)
 void APropBall::CreateCollision()
 {
     if (!m_pCollision) {
-        m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
+        m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, g_uiCharacterCollisionFlags);
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();

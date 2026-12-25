@@ -23,7 +23,7 @@
 #include "game/TUnk7F056B20.h"
 #include "game/ACameraCollisionEdge.h"
 
-extern TFLOAT lbl_80196B64;
+extern TFLOAT g_fDefaultFOV;
 
 // A camera: its view (CameraMatrix at 0x10: the matrix, the shake matrix
 // and the projection settings, as in de Blob's ACamera) and the six planes
@@ -68,7 +68,7 @@ public:
             m_mShakeMatrix = TMatrix44::IDENTITY;
             m_fNear = 1.0f;
             m_fFar = 200.0f;
-            m_fFOV = lbl_80196B64;
+            m_fFOV = g_fDefaultFOV;
             m_fProjectionCentreX = 0.5f;
             m_fProjectionCentreY = 0.5f;
         }

@@ -13,8 +13,8 @@
 #include "game/AZombieSchedule.h"
 
 // Interrupt lists built by other units, in .sdata2.
-extern const TINT lbl_801981A4[2] __asm__("lbl_801981A4");
-extern const TINT lbl_801981AC __asm__("lbl_801981AC");
+extern const TINT g_aiZombieInterrupts[2] __asm__("g_aiZombieInterrupts");
+extern const TINT g_iZombieStunnedInterrupt __asm__("g_iZombieStunnedInterrupt");
 
 // The task lists, in the order they appear in the original's .rodata.
 extern const AAITask s_aAZombieScheduleWanderTasks[3] = {
@@ -48,10 +48,10 @@ TObject *AZombieSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 
 AZombieSchedule::AZombieSchedule()
 {
-    AppendCustomInterruptToSchedule(1, lbl_801981A4, 2);
-    AppendCustomInterruptToSchedule(0, lbl_801981A4, 2);
-    AppendCustomInterruptToSchedule(0xD, lbl_801981A4, 2);
-    AppendCustomInterruptToSchedule(0xE, lbl_801981A4, 2);
+    AppendCustomInterruptToSchedule(1, g_aiZombieInterrupts, 2);
+    AppendCustomInterruptToSchedule(0, g_aiZombieInterrupts, 2);
+    AppendCustomInterruptToSchedule(0xD, g_aiZombieInterrupts, 2);
+    AppendCustomInterruptToSchedule(0xE, g_aiZombieInterrupts, 2);
 }
 
 void *AZombieSchedule::GetZombie() { return m_pOwner; }
@@ -60,15 +60,15 @@ AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pBehaviour; }
 
 void AZombieSchedule::InitialiseClass()
 {
-    g_oUnk8012C6D8.m_iFirstId = 0x7F;
-    g_oUnk8012C6D8.Get(0x7F)->SetSchedule(0x7F, s_aAZombieScheduleRecoilTasks, 2, lbl_801981A4, 2, "ZombieSchedule_Recoil");
-    g_oUnk8012C6D8.Get(0x80)->SetSchedule(0x80, s_aAZombieScheduleExorcisedTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Exorcised");
-    g_oUnk8012C6D8.Get(0x81)->SetSchedule(0x81, s_aAZombieScheduleWanderTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Wander");
-    g_oUnk8012C6D8.Get(0x82)->SetSchedule(0x82, s_aAZombieScheduleRubEyesTasks, 2, lbl_801981A4, 2, "ZombieSchedule_RubEyes");
-    g_oUnk8012C6D8.Get(0x83)->SetSchedule(0x83, s_aAZombieScheduleScratchHeadTasks, 2, lbl_801981A4, 2, "ZombieSchedule_ScratchHead");
-    g_oUnk8012C6D8.Get(0x84)->SetSchedule(0x84, s_aAZombieScheduleCowerTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Cower");
-    g_oUnk8012C6D8.Get(0x85)->SetSchedule(0x85, s_aAZombieScheduleSummonTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Summon");
-    g_oUnk8012C6D8.Get(0x86)->SetSchedule(0x86, s_aAZombieScheduleStunnedTasks, 3, &lbl_801981AC, 1, "ZombieSchedule_Stunned");
+    g_oZombieSchedules.m_iFirstId = 0x7F;
+    g_oZombieSchedules.Get(0x7F)->SetSchedule(0x7F, s_aAZombieScheduleRecoilTasks, 2, g_aiZombieInterrupts, 2, "ZombieSchedule_Recoil");
+    g_oZombieSchedules.Get(0x80)->SetSchedule(0x80, s_aAZombieScheduleExorcisedTasks, 5, g_aiZombieInterrupts, 2, "ZombieSchedule_Exorcised");
+    g_oZombieSchedules.Get(0x81)->SetSchedule(0x81, s_aAZombieScheduleWanderTasks, 3, g_aiZombieInterrupts, 2, "ZombieSchedule_Wander");
+    g_oZombieSchedules.Get(0x82)->SetSchedule(0x82, s_aAZombieScheduleRubEyesTasks, 2, g_aiZombieInterrupts, 2, "ZombieSchedule_RubEyes");
+    g_oZombieSchedules.Get(0x83)->SetSchedule(0x83, s_aAZombieScheduleScratchHeadTasks, 2, g_aiZombieInterrupts, 2, "ZombieSchedule_ScratchHead");
+    g_oZombieSchedules.Get(0x84)->SetSchedule(0x84, s_aAZombieScheduleCowerTasks, 3, g_aiZombieInterrupts, 2, "ZombieSchedule_Cower");
+    g_oZombieSchedules.Get(0x85)->SetSchedule(0x85, s_aAZombieScheduleSummonTasks, 5, g_aiZombieInterrupts, 2, "ZombieSchedule_Summon");
+    g_oZombieSchedules.Get(0x86)->SetSchedule(0x86, s_aAZombieScheduleStunnedTasks, 3, &g_iZombieStunnedInterrupt, 1, "ZombieSchedule_Stunned");
 }
 
 void AZombieSchedule::DeinitialiseClass() {}
@@ -176,10 +176,10 @@ void AZombieSchedule::FinishTask(TINT a_iUnk)
 void *AZombieSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk8012C6D8.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk8012C6D8.m_iFirstId + 8);
+    if (a_iUnk >= g_oZombieSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oZombieSchedules.m_iFirstId + 8);
     if (bInRange)
-        return g_oUnk8012C6D8.Get(a_iUnk);
+        return g_oZombieSchedules.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);
 }
 
@@ -192,4 +192,4 @@ TClass AZombieSchedule::ms_oClass("AZombieSchedule", &AAISchedule::ms_oClass,
                                   AZombieSchedule::DeinitialiseClass,
                                   0x10000, sizeof(AZombieSchedule), 4);
 
-AAIScheduleTable<8> g_oUnk8012C6D8;
+AAIScheduleTable<8> g_oZombieSchedules;

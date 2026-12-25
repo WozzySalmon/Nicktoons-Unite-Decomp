@@ -341,7 +341,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         ANTCharEntity *pChar = this;
         pChar->m_iMoveProbeFlags = 1;
         ShowPhased(0);
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
         SetPhasedOut(0);
         break;

@@ -122,7 +122,7 @@ public:
     TBOOL CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilter,
                       TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled);
 
-    static ACollisionManager2 *ms_pSingleton __asm__("lbl_801958E8");
+    static ACollisionManager2 *ms_pSingleton __asm__("_18ACollisionManager2.ms_pSingleton");
     // Inline everywhere; the original writes no copy of it (defined after
     // the class: GCC ignores the section attribute on an in-class body).
     static TSTRIPPED ACollisionManager2 *GetSingleton();

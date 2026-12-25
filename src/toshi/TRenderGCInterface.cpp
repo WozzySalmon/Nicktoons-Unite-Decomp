@@ -15,7 +15,7 @@
 // names are addresses because no Toshi decompilation gives them one.
 extern void Unk80041DFC(void) __asm__("fn_80041DFC");
 extern void Unk80041F0C(void) __asm__("fn_80041F0C");
-extern TINT lbl_80196138 __asm__("lbl_80196138");
+extern TINT g_iClearScreen __asm__("g_iClearScreen");
 
 TDEFINE_CLASS(TRenderGCInterface, TRenderInterface, 0x10000, 16);
 
@@ -59,8 +59,8 @@ TUnk7F2B0E04 *TRenderGCInterface::CreateUnknown(const TCHAR *a_szName, TINT a_iU
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oMode6A0.m_ui04 = lbl_800E8550.m_uUnk1C;
-    m_oMode6A0.m_ui00 = lbl_800E8550.m_uUnk18;
+    m_oMode6A0.m_ui04 = g_oVideoMode.m_uUnk1C;
+    m_oMode6A0.m_ui00 = g_oVideoMode.m_uUnk18;
     m_bDisplayCreated = TTRUE;
     return 1;
 }
@@ -84,7 +84,7 @@ TINT TRenderGCInterface::BeginScene()
 {
     if (TRenderInterface::BeginScene() == 1) {
         m_bInScene = TTRUE;
-        lbl_80196138 = 1;
+        g_iClearScreen = 1;
 
         TBeginSceneEvent oData;
 

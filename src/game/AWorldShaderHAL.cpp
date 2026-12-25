@@ -18,15 +18,15 @@
 #include "game/AWorldMeshData.h"
 #include "toshi/TRenderPacket.h"
 
-TPlane lbl_800EF4D0[6] __asm__("lbl_800EF4D0");
+TPlane g_aObjectFrustum[6] __asm__("g_aObjectFrustum");
 extern TMutex *g_pWorldShaderMutex __asm__("g_pWorldShaderMutex");
-extern TINT lbl_801957E8 __asm__("lbl_801957E8");
-extern TINT lbl_801957F0 __asm__("lbl_801957F0");
-extern TINT lbl_801957F4 __asm__("lbl_801957F4");
-extern TINT lbl_801957F8 __asm__("lbl_801957F8");
-extern TINT lbl_801957FC __asm__("lbl_801957FC");
-extern TINT lbl_80195800 __asm__("lbl_80195800");
-extern TINT lbl_80195804 __asm__("lbl_80195804");
+extern TINT g_iWorldTextureChanged __asm__("g_iWorldTextureChanged");
+extern TINT g_iWorldRenderState __asm__("g_iWorldRenderState");
+extern TINT g_iWorldForceStateReset __asm__("g_iWorldForceStateReset");
+extern TINT g_iUntexturedBlend0 __asm__("g_iUntexturedBlend0");
+extern TINT g_iUntexturedBlend1 __asm__("g_iUntexturedBlend1");
+extern TINT g_iUntexturedBlend2 __asm__("g_iUntexturedBlend2");
+extern TINT g_iUntexturedBlend3 __asm__("g_iUntexturedBlend3");
 extern TINT lbl_80195808 __asm__("lbl_80195808");
 
 TClass *AWorldShaderHAL::GetClass() const { return &ms_oClass; }
@@ -112,7 +112,7 @@ void AWorldShaderHAL::Flush()
 
 void AWorldShaderHAL::StartFlush()
 {
-    lbl_801957F0 = 1;
+    g_iWorldRenderState = 1;
     Unk8003E1E4(1, 0);
     Unk8003E07C(1, 3, 1);
     Unk8003DFD0(1, 4, 5, 0xF);
@@ -211,15 +211,15 @@ void AWorldMaterialHAL::PreRender()
 {
     TTexture *pTexture = m_pTextures[0];
 
-    lbl_801957E8 = 0;
+    g_iWorldTextureChanged = 0;
     Unk8003DC70(1);
     Unk8003D640(0, 0);
     Unk8003DAD4(0, 0, 0, 4);
     pTexture->Bind(0, 0);
     Unk8003A21C(1);
     Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-    if (lbl_801957F4 != 0)
-        lbl_801957F0 = 1;
+    if (g_iWorldForceStateReset != 0)
+        g_iWorldRenderState = 1;
 
     switch (m_eBlendMode) {
     case 0: {
@@ -227,48 +227,48 @@ void AWorldMaterialHAL::PreRender()
             if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
                 ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
                  (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0))) {
-                if (lbl_801957F0 != 2) {
+                if (g_iWorldRenderState != 2) {
                     Unk8003E0B0(0);
                     Unk8003DA04(4, 0x7F, 1, 0, 0);
-                    lbl_801957F0 = 2;
+                    g_iWorldRenderState = 2;
                 }
-            } else if (lbl_801957F0 != 8) {
+            } else if (g_iWorldRenderState != 8) {
                 Unk8003E0B0(1);
-                lbl_801957F0 = 8;
+                g_iWorldRenderState = 8;
             }
-        } else if (lbl_801957F0 != 4) {
+        } else if (g_iWorldRenderState != 4) {
             Unk8003E0B0(1);
-            lbl_801957F0 = 4;
+            g_iWorldRenderState = 4;
         }
-        if (lbl_801957F8 != 0)
+        if (g_iUntexturedBlend0 != 0)
             Unk8003DAD4(0, 0xFF, 0xFF, 4);
         return;
     }
     case 4:
-        if (lbl_801957F0 != 0x10) {
+        if (g_iWorldRenderState != 0x10) {
             Unk8003E0B0(0);
             Unk8003DA04(6, 1, 1, 0, 0);
             Unk8003E07C(1, 3, 0);
             Unk8003DFD0(1, 4, 5, 0xF);
-            lbl_801957F0 = 0x10;
+            g_iWorldRenderState = 0x10;
         }
         return;
     case 1: {
-        if (lbl_801957F0 != 0x20) {
+        if (g_iWorldRenderState != 0x20) {
             Unk8003E0B0(0);
             Unk8003DA04(6, 1, 1, 0, 0);
             Unk8003E07C(1, 3, 0);
             Unk8003AD0C(0);
             Unk8003DFD0(1, 4, 5, 0xF);
-            TINT iFlag = lbl_801957FC;
-            lbl_801957F0 = 0x20;
+            TINT iFlag = g_iUntexturedBlend1;
+            g_iWorldRenderState = 0x20;
             if (iFlag != 0)
                 Unk8003DAD4(0, 0xFF, 0xFF, 4);
         }
         return;
     }
     case 2: {
-        if (lbl_801957F0 != 0x40) {
+        if (g_iWorldRenderState != 0x40) {
             Unk8003E0B0(0);
             Unk8003DA04(6, 1, 1, 0, 0);
             Unk8003E07C(1, 3, 1);
@@ -276,40 +276,40 @@ void AWorldMaterialHAL::PreRender()
             Unk8003DFD0(1, 4, 5, 0xF);
             Unk8003D710(0, 7, 4, 1, 7);
             Unk8003D7BC(0, 0, 0, 0, 1, 0);
-            TINT iFlag = lbl_80195800;
-            lbl_801957F0 = 0x40;
+            TINT iFlag = g_iUntexturedBlend2;
+            g_iWorldRenderState = 0x40;
             if (iFlag != 0)
                 Unk8003DAD4(0, 0xFF, 0xFF, 4);
         }
         return;
     }
     case 6: {
-        if (lbl_801957F0 != 0x80) {
+        if (g_iWorldRenderState != 0x80) {
             Unk8003E0B0(0);
             Unk8003DA04(6, 1, 1, 0, 0);
             Unk8003E07C(1, 3, 1);
             Unk8003DFD0(1, 4, 5, 0xF);
-            TINT iFlag = lbl_80195804;
-            lbl_801957F0 = 0x80;
+            TINT iFlag = g_iUntexturedBlend3;
+            g_iWorldRenderState = 0x80;
             if (iFlag != 0)
                 Unk8003DAD4(0, 0xFF, 0xFF, 4);
         }
         return;
     }
     case 3:
-        if (lbl_801957F0 != 0x100) {
+        if (g_iWorldRenderState != 0x100) {
             Unk8003E0B0(0);
             Unk8003DA04(6, 1, 1, 0, 0);
             Unk8003E07C(1, 3, 0);
-            lbl_801957F0 = 0x100;
+            g_iWorldRenderState = 0x100;
         }
         return;
     case 5:
-        if (lbl_801957F0 != 0x200) {
+        if (g_iWorldRenderState != 0x200) {
             Unk8003E0B0(0);
             Unk8003DA04(6, 1, 1, 0, 0);
             Unk8003E07C(1, 3, 0);
-            lbl_801957F0 = 0x200;
+            g_iWorldRenderState = 0x200;
         }
         return;
     }
@@ -339,17 +339,17 @@ TBOOL AWorldMeshHAL::Render()
             TMatrix44 oInverse;
             oInverse.InvertOrthogonal(*pMatrix);
 
-            TPlane *pPlane = lbl_800EF4D0;
+            TPlane *pPlane = g_aObjectFrustum;
             TPlane *pWorldPlane = &pContext->m_aFrustumPlanes[0];
             for (TINT i = 0; i < TRenderContext::NUM_PLANES; i++) {
                 TMatrix44::TransformPlane(pPlane[i], oInverse, pWorldPlane[i]);
             }
         }
 
-        lbl_801957E8 = 1;
+        g_iWorldTextureChanged = 1;
         TSphere oSphere(m_pMeshData->m_oSphere.m_Origin.x, m_pMeshData->m_oSphere.m_Origin.y,
                         m_pMeshData->m_oSphere.m_Origin.z, m_pMeshData->m_oSphere.m_fRadius);
-        iClip = TRenderContext::CullSphereToFrustum(oSphere, lbl_800EF4D0, 0x3F, -1);
+        iClip = TRenderContext::CullSphereToFrustum(oSphere, g_aObjectFrustum, 0x3F, -1);
         if (iClip == -1)
             return TTRUE;
     }

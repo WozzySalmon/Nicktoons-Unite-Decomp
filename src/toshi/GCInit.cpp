@@ -19,8 +19,8 @@ void fn_80031BF0();
 }
 
 // A library's memory functions (not in a game unit).
-extern void *(*lbl_801968A0)(TUINT a_uiSize);
-extern void (*lbl_801968A4)(void *a_pMem);
+extern void *(*g_pfnLibraryAlloc)(TUINT a_uiSize);
+extern void (*g_pfnLibraryFree)(void *a_pMem);
 
 // Makes one OS heap of the whole arena and makes it the current heap.
 void GCInitHeap();
@@ -51,7 +51,7 @@ void GCInit()
     fn_80026D18();
     fn_80031BF0();
     GCInitHeap();
-    lbl_801968A0 = GCAlloc;
-    lbl_801968A4 = TFree;
+    g_pfnLibraryAlloc = GCAlloc;
+    g_pfnLibraryFree = TFree;
     fn_800163A8("\nGCInit Done...\n====================\n");
 }

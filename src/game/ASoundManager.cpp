@@ -124,17 +124,17 @@ void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPP
 // The TRB file whose "Main" symbol AVoiceData::ms_pSingleton points to,
 // and its name ("data/Sound/Sound..."; an `@sda21` load, so a single
 // pointer: the words after it are other objects).
-extern TTRB *g_pUnk80195714 __asm__("lbl_80195714");
+extern TTRB *g_pVoiceDataTRB __asm__("g_pVoiceDataTRB");
 
-extern const TCHAR *g_szUnk8019571C __asm__("lbl_8019571C");
+extern const TCHAR *g_szVoiceDataFile __asm__("g_szVoiceDataFile");
 
 // This unit's .sdata: the singleton, the "local" file system and its name,
 // the counter that IsCuePaused steps, and the sound folder (read by
 // game/ASoundBank.cpp).
 template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
-TINT ASoundManager::ms_iUnk80195738 = 0;
-const TCHAR *g_szUnk8019573C __asm__("lbl_8019573C") = "local";
+TINT ASoundManager::ms_iPauseCount = 0;
+const TCHAR *g_szLocalFileSystem __asm__("g_szLocalFileSystem") = "local";
 const TCHAR *g_szSoundPath __asm__("g_szSoundPath") = "Data/Sound/";
 
 inline ASoundManager::CommandHandlers::CommandHandlers()
@@ -175,7 +175,7 @@ ASoundManager::ASoundManager()
       m_iLastVoice(-1), m_fTime(0.0f), m_iMuted(0), m_iUseMinHardwareChannels(1), m_iMinHWChannels(0x20), m_iNumChannels(0x20),
       m_iGlobalFrequency(22050), m_iMusicMode(4)
 {
-    ms_pFileSystem = TFileManager::GetSingleton()->FindFileSystem(TString8(g_szUnk8019573C));
+    ms_pFileSystem = TFileManager::GetSingleton()->FindFileSystem(TString8(g_szLocalFileSystem));
     m_oHandlers.Set(COMMAND_PlaySound, &ASoundManager::EventHandler_PlayAudio);
     m_oHandlers.Set(COMMAND_PlayStream, &ASoundManager::EventHandler_PlayStream);
     m_oHandlers.Set(COMMAND_Stop, &ASoundManager::EventHandler_StopAudio);
@@ -273,7 +273,7 @@ static inline void CopyAxis(TVector4 &a_rDst, const TVector4 &a_rAxis)
 // (OpenBarnyard's OnUpdate).
 TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (ms_iUnk80195738 == 0) {
+    if (ms_iPauseCount == 0) {
         TFLOAT fTime = GetDelta();
         ASoundVoiceBuffer *pBuffer;
         while (!m_oCommandVoices.IsEmpty() && (pBuffer = m_oCommandVoices.Front())->m_pCommands->Front()->m_fEndTime <= fTime) {
@@ -1061,7 +1061,7 @@ void ASoundManager::PauseCategory(const TPString8 &a_rName, TINT a_bPause)
 void ASoundManager::PauseAllCues(TINT a_bPause)
 {
     if (a_bPause == 1) {
-        if (ms_iUnk80195738 == 0) {
+        if (ms_iPauseCount == 0) {
             for (TINT i = 0; i < 128; i++) {
                 ASoundVoice *pVoices = m_oVoices.m_aVoices;
                 ASoundVoice *pVoice = &pVoices[i];
@@ -1071,9 +1071,9 @@ void ASoundManager::PauseAllCues(TINT a_bPause)
                 }
             }
         }
-        ms_iUnk80195738++;
-    } else if (ms_iUnk80195738 > 0) {
-        if (--ms_iUnk80195738 == 0) {
+        ms_iPauseCount++;
+    } else if (ms_iPauseCount > 0) {
+        if (--ms_iPauseCount == 0) {
             for (TINT i = 0; i < 128; i++) {
                 ASoundVoice *pVoices = m_oVoices.m_aVoices;
                 ASoundVoice *pVoice = &pVoices[i];
@@ -1103,7 +1103,7 @@ TINT ASoundManager::IsCuePaused(TINT a_iSound)
 
 TBOOL ASoundManager::IsPaused()
 {
-    return ms_iUnk80195738 > 0;
+    return ms_iPauseCount > 0;
 }
 
 TINT ASoundManager::IsCueActive(TINT a_iSound)
@@ -1980,12 +1980,12 @@ TINT ASoundManager::FindSample(ASoundDef *a_pSound, TINT a_iIndex)
 
 void ASoundManager::LoadSoundData()
 {
-    LoadTRB(&g_pUnk80195714, (void **)&AVoiceData::ms_pSingleton, g_szUnk8019571C);
+    LoadTRB(&g_pVoiceDataTRB, (void **)&AVoiceData::ms_pSingleton, g_szVoiceDataFile);
 }
 
 void ASoundManager::UnloadSoundData()
 {
-    UnloadTRB(&g_pUnk80195714, (void **)&AVoiceData::ms_pSingleton);
+    UnloadTRB(&g_pVoiceDataTRB, (void **)&AVoiceData::ms_pSingleton);
 }
 
 TFLOAT ASoundManager::GetDelta()

@@ -64,7 +64,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
       m_iNumber(0), m_pPlayer(a_pPlayer), m_iLastController(4)
 {
     AHudPlayerIconData *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
-    m_pFont = AMenuFont::ms_pUnk801956C4;
+    m_pFont = AMenuFont::ms_pMediumFont;
     UpdateCount(a_pPlayer);
     FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);

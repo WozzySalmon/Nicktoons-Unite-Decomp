@@ -99,9 +99,9 @@ TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf"); // sqrt
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 
-static TVector4 lbl_8012B330(4.0f, -8.0f, 4.0f, 1.0f);
+static TVector4 s_vThrowImpulse(4.0f, -8.0f, 4.0f, 1.0f);
 
-static TVector4 lbl_8012B340(1.0f, 1.0f, 1.0f, 1.0f);
+static TVector4 s_vFullScale(1.0f, 1.0f, 1.0f, 1.0f);
 
 static TPString8Static s_strCarShrink("dw_02_carshrinkl");
 
@@ -587,7 +587,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             m_fScaleProgress += a_fDeltaTime;
             TFLOAT fProgress = m_fScaleProgress;
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
-            TVector4 vScale = lbl_8012B340 - (lbl_8012B340 - m_vShrunkenScale) * fT;
+            TVector4 vScale = s_vFullScale - (s_vFullScale - m_vShrunkenScale) * fT;
             m_pAnimD0->GetModelRef()->m_vScale = vScale;
             if (*m_pAnimD0->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
                 if (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString)
@@ -611,7 +611,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             m_fScaleProgress += a_fDeltaTime;
             TFLOAT fProgress = m_fScaleProgress + m_fScaleProgress;
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
-            TVector4 vScale = m_vShrunkenScale + (lbl_8012B340 - m_vShrunkenScale) * fT;
+            TVector4 vScale = m_vShrunkenScale + (s_vFullScale - m_vShrunkenScale) * fT;
             m_pAnimD0->GetModelRef()->m_vScale = vScale;
         } else {
             m_iShrinkState = 0;
@@ -854,9 +854,9 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 m_vPropVelocity.z *= 1.5f;
                 m_vPropVelocity.y = -1.5f;
             } else {
-                TFLOAT fX = lbl_8012B330.x / m_fObjectWeight;
-                TFLOAT fZ = lbl_8012B330.z / m_fObjectWeight;
-                m_vPropVelocity.y = lbl_8012B330.y / m_fObjectWeight;
+                TFLOAT fX = s_vThrowImpulse.x / m_fObjectWeight;
+                TFLOAT fZ = s_vThrowImpulse.z / m_fObjectWeight;
+                m_vPropVelocity.y = s_vThrowImpulse.y / m_fObjectWeight;
                 m_vPropVelocity.x *= fX;
                 m_vPropVelocity.z *= fZ;
             }
@@ -1104,7 +1104,7 @@ void APropInteractable::SetHeldLook(TINT a_iUnk)
         m_pCollision->m_iFlags = 0x10;
         m_iCollisionFlags = 0x50;
     } else {
-        m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }

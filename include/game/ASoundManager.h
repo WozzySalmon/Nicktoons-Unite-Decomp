@@ -549,8 +549,8 @@ public:
     void EventHandler_Position(ASoundCommand *a_pCommand);
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
-    static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
-    static TINT ms_iUnk80195738 __asm__("lbl_80195738");
+    static const TFLOAT ms_fVolume3 __asm__("_13ASoundManager.ms_fVolume3");
+    static TINT ms_iPauseCount __asm__("_13ASoundManager.ms_iPauseCount");
     // The "local" file system (OpenBarnyard's ms_pFileSystem).
     static class TFileSystem *ms_pFileSystem __asm__("g_pSoundFileSystem");
 

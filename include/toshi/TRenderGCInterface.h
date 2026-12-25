@@ -20,7 +20,7 @@ struct AVideoModeView {
     TUINT8 m_aUnk1A[2];
     TUINT16 m_uUnk1C;
 };
-extern AVideoModeView lbl_800E8550 __asm__("lbl_800E8550");
+extern AVideoModeView g_oVideoMode __asm__("g_oVideoMode");
 
 // A 0xC-byte object made by fn_7F2B9FB4 and released by fn_7F2BA00C.
 class TTextureFactoryHAL {

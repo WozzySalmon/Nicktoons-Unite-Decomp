@@ -16,7 +16,7 @@
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 g_strGruntBall;
 extern TPString8 g_strGruntBallTrail;
-extern const TUINT32 lbl_80198068;
+extern const TUINT32 g_uiProjectileHitMask;
 extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(AProjectileWaterBomb, AProjectile, 0x10000, 16);
@@ -152,7 +152,7 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-        vStart, vDirection, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0, -0x93, lbl_80198068);
+        vStart, vDirection, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0, -0x93, g_uiProjectileHitMask);
     if (pResult != TNULL && !pResult->m_pObject->IsA(&ACalamitous::ms_oClass)) {
         TVector4 vSound = vStart + vDirection * fDistance;
         ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);

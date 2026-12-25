@@ -11,9 +11,9 @@
 
 // Tables in other units.
 extern AAIScheduleTable<12> g_oDefaultSchedules __asm__("g_oDefaultSchedules");
-extern AAIScheduleTable<1> g_oUnk80127AB4;
-extern const AAITask lbl_80197D70[1] __asm__("lbl_80197D70");
-extern const TINT lbl_80197D68[2] __asm__("lbl_80197D68");
+extern AAIScheduleTable<1> g_oSandyEscortSchedules;
+extern const AAITask g_aEscortFleeInterrupts[1] __asm__("g_aEscortFleeInterrupts");
+extern const TINT g_aiEscortInterrupts[2] __asm__("g_aiEscortInterrupts");
 
 // Stand-in for a removed inline member whose empty string stays in the
 // original's .rodata right after "bad_alloc".
@@ -32,8 +32,8 @@ void ASanyEscortSchedule::InitialiseClass()
     static const AAITask s_aTasks[6] = {
         {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
     };
-    g_oUnk80127AB4.m_iFirstId = 0x79;
-    g_oUnk80127AB4.Get(0x79)->SetSchedule(0x79, s_aTasks, 6, lbl_80197D70, 1, "Sandy_Escort_Flee");
+    g_oSandyEscortSchedules.m_iFirstId = 0x79;
+    g_oSandyEscortSchedules.Get(0x79)->SetSchedule(0x79, s_aTasks, 6, g_aEscortFleeInterrupts, 1, "Sandy_Escort_Flee");
 }
 
 void ASanyEscortSchedule::DeinitialiseClass() {}
@@ -41,7 +41,7 @@ void ASanyEscortSchedule::DeinitialiseClass() {}
 ASanyEscortSchedule::ASanyEscortSchedule()
 {
     AppendCustomInterruptToSchedule(0x77, s_aiConstructorTasks, 3);
-    AppendCustomInterruptToSchedule(0x78, lbl_80197D68, 2);
+    AppendCustomInterruptToSchedule(0x78, g_aiEscortInterrupts, 2);
 }
 
 void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
@@ -54,10 +54,10 @@ void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
     }
 
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80127AB4.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80127AB4.m_iFirstId + 1);
+    if (a_iUnk >= g_oSandyEscortSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oSandyEscortSchedules.m_iFirstId + 1);
     if (bInRange)
-        return g_oUnk80127AB4.Get(a_iUnk);
+        return g_oSandyEscortSchedules.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);
 }
 
@@ -168,4 +168,4 @@ TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oC
 
 // Its constructor initialises the schedule id to -1; defined after the
 // TClass so the static initialiser matches the original order.
-AAIScheduleTable<1> g_oUnk80127AB4;
+AAIScheduleTable<1> g_oSandyEscortSchedules;

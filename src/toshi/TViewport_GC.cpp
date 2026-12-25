@@ -21,9 +21,9 @@ extern GXRenderModeObj g_oRenderMode __asm__("g_oRenderMode");
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (toshi/TRenderGCInterface.cpp).
-extern TINT lbl_80196138 __asm__("lbl_80196138");
+extern TINT g_iClearScreen __asm__("g_iClearScreen");
 // The depth of the clear quad.
-extern TFLOAT lbl_8019613C __asm__("lbl_8019613C");
+extern TFLOAT g_fClearDepth __asm__("g_fClearDepth");
 
 // More of Nintendo's GX and matrix libraries; no names are known.
 void Unk8003E728(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)
@@ -96,12 +96,12 @@ void TViewport::BeginSKU()
     if (iClear == 0)
         return;
 
-    if (lbl_80196138) {
+    if (g_iClearScreen) {
         TUINT8 r, g, b, a;
         GetBackgroundColor(r, g, b, a);
         GXColor oColour = { r, g, b };
         Unk8003B4C8(oColour, 0xFFFFFF);
-        lbl_80196138 = 0;
+        g_iClearScreen = 0;
         return;
     }
 
@@ -139,13 +139,13 @@ void TViewport::BeginSKU()
     Unk8003AAEC(0x80, 1, 4);
 
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
-    GXPosition3f32(0.0f, 0.0f, lbl_8019613C);
+    GXPosition3f32(0.0f, 0.0f, g_fClearDepth);
     GXColor1u32(uiColour);
-    GXPosition3f32(fWidth, 0.0f, lbl_8019613C);
+    GXPosition3f32(fWidth, 0.0f, g_fClearDepth);
     GXColor1u32(uiColour);
-    GXPosition3f32(fWidth, fHeight, lbl_8019613C);
+    GXPosition3f32(fWidth, fHeight, g_fClearDepth);
     GXColor1u32(uiColour);
-    GXPosition3f32(0.0f, fHeight, lbl_8019613C);
+    GXPosition3f32(0.0f, fHeight, g_fClearDepth);
     GXColor1u32(uiColour);
 
     Unk8003E3E4(afSavedProjection);

@@ -156,7 +156,7 @@ void ALevelSelectScreen::BuildPage()
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
         AGUIMenuEntry *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
-                                                   LevelChosenCallback, pEntry, AMenuFont::ms_pUnk801956C4,
+                                                   LevelChosenCallback, pEntry, AMenuFont::ms_pMediumFont,
                                                    AHudData::ms_pSingleton->m_pMenu->m_fLevelTextScale, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
             pItem->SetEnabled(TTRUE);

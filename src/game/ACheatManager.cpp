@@ -36,7 +36,7 @@ void CheatSkipLevel();
 void CheatExtraLife();
 void CheatOpenLevels();
 
-static const ACheatSequence s_aTUnk80195698Sequences[] = {
+static const ACheatSequence s_aCheatSequences[] = {
     {{16, 17, 17, 17, 2, 2, 0, 0, 0, 0}, 6, GiveTokens},
     {{2, 17, 18, 18, 33, 1, 0, 0, 0, 0}, 6, UnlockDannyWeapons},
     {{2, 17, 18, 18, 31, 1, 0, 0, 0, 0}, 6, UnlockJimmyWeapons},
@@ -51,7 +51,7 @@ static const ACheatSequence s_aTUnk80195698Sequences[] = {
     {{2, 18, 2, 19, 2, 18, 0, 0, 0, 0}, 6, CheatExtraLife},
 };
 
-static const ACheatSequence s_aTUnk80195698Sequence = {
+static const ACheatSequence s_oOpenLevelsSequence = {
     {2, 2, 2, 16, 16, 16, 0, 0, 0, 0}, 6, CheatOpenLevels
 };
 
@@ -112,10 +112,10 @@ TINT ACheatManager::GetButtonCode(const TInputDevice::Doodad &a_rDoodad)
 
 void ACheatManager::CheckSequences()
 {
-    const ACheatSequence *pSequences = s_aTUnk80195698Sequences;
+    const ACheatSequence *pSequences = s_aCheatSequences;
     TINT iNumSequences = 12;
     if (m_iMode == 0) {
-        pSequences = &s_aTUnk80195698Sequence;
+        pSequences = &s_oOpenLevelsSequence;
         iNumSequences = 1;
     }
 

@@ -18,19 +18,19 @@
 
 // The 0.2f the skin mesh's Render tests is a shared writable global in
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
-extern TFLOAT lbl_801957BC __asm__("lbl_801957BC");
+extern TFLOAT g_fTwoPassAlphaSkin __asm__("g_fTwoPassAlphaSkin");
 
-extern TGXMatrix s_aSkinMatrices[] __asm__("lbl_800E9260");
+extern TGXMatrix s_aSkinMatrices[] __asm__("s_aSkinMatrices");
 
-extern TGXMatrix s_aSkinEndMatrices[] __asm__("lbl_800EC230");
+extern TGXMatrix s_aSkinEndMatrices[] __asm__("s_aSkinEndMatrices");
 
 TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 
 // The skin render's light distance and two light colours: shared writable
 // globals in .sdata (sda21 loads), not literals.
-extern TFLOAT s_fLightDistance __asm__("lbl_801957C0");
-extern GXColor s_oLight1Colour __asm__("lbl_801957C4");
-extern GXColor s_oLight0Colour __asm__("lbl_801957C8");
+extern TFLOAT s_fLightDistance __asm__("s_fLightDistance");
+extern GXColor s_oLight1Colour __asm__("s_oLight1Colour");
+extern GXColor s_oLight0Colour __asm__("s_oLight0Colour");
 
 TDEFINE_CLASS(ASkinShaderHAL, ASkinShader, 0x10000, 16);
 
@@ -382,8 +382,8 @@ TBOOL ASkinMeshHAL::Render()
     TRenderContext *pContext = pRenderer->GetCurrentContext();
 
     // The original tests the shared 0.2f global, not a literal: it is in
-    // .sdata (lbl_801957BC), reached with sda21.
-    if (lbl_801957BC >= pContext->m_fAlphaBlend)
+    // .sdata (g_fTwoPassAlphaSkin), reached with sda21.
+    if (g_fTwoPassAlphaSkin >= pContext->m_fAlphaBlend)
         return TTRUE;
 
     TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;

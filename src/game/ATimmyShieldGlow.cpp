@@ -10,7 +10,7 @@
 extern TPString8 g_strStarsShieldImpact __asm__("g_strStarsShieldImpact");
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
-extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
+extern const TFLOAT g_fShieldForwardOffset __asm__("g_fShieldForwardOffset");
 
 // The entries the sparks use (lbl_801974F0): all sixteen made at the level's start.
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
@@ -94,7 +94,7 @@ void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
                 TVector4 vDirection(fX, fY, fZ, 1.0f);
                 vDirection.Add(m_vSparkDirection);
                 vDirection.Normalise();
-                TVector4 vOffset = vDirection * lbl_80198388;
+                TVector4 vOffset = vDirection * g_fShieldForwardOffset;
                 pParticle->SetPosition(vBase + vOffset);
                 ATimmyShieldSpark *pEntry = g_oShieldTimmySparkPool.PopBack();
                 pEntry->m_pParticle = pParticle;

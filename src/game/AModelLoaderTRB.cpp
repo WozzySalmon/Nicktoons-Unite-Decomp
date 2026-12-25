@@ -34,9 +34,9 @@
 #include "toshi/TTextureResourceHAL.h"
 
 // The tables the model's "Materials" symbol is copied to.
-extern TUINT8 lbl_8010DBA0[] __asm__("lbl_8010DBA0");
+extern TUINT8 g_aMaterialTable[] __asm__("g_aMaterialTable");
 
-extern AMaterialTableHeader lbl_8017FE10 __asm__("lbl_8017FE10");
+extern AMaterialTableHeader g_oMaterialTableHeader __asm__("g_oMaterialTableHeader");
 
 void AModelLoader::CreateMaterials()
 {
@@ -54,8 +54,8 @@ TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser
 {
     TUINT uiLOD = 0;
     TUINT uiPosition = a_pFile->Tell();
-    a_pFile->Read(&lbl_8017FE10, 0x10);
-    a_pFile->Read(lbl_8010DBA0, lbl_8017FE10.m_uiSize);
+    a_pFile->Read(&g_oMaterialTableHeader, 0x10);
+    a_pFile->Read(g_aMaterialTable, g_oMaterialTableHeader.m_uiSize);
     struct AModelLODHeader {
         TUINT32 m_uiNumLODs;
         TFLOAT m_fUnk04;
@@ -85,8 +85,8 @@ TBOOL AModelLoader::LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel)
     TUINT32 uiLOD = 0;
     AModelTRBHeader *pHeader = static_cast<AModelTRBHeader *>(a_pTRB->GetSymbolAddress("Header"));
     AMaterialTableHeader *pMaterials = static_cast<AMaterialTableHeader *>(a_pTRB->GetSymbolAddress("Materials"));
-    TUtil::MemCopy(lbl_8010DBA0, pMaterials + 1, pMaterials->m_uiSize);
-    lbl_8017FE10 = *pMaterials;
+    TUtil::MemCopy(g_aMaterialTable, pMaterials + 1, pMaterials->m_uiSize);
+    g_oMaterialTableHeader = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
     a_pModel->m_fUnk0C = pHeader->m_fUnk04;
     AModelFileHeader *pInfo = pHeader->m_pLODs;

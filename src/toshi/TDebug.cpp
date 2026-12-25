@@ -10,11 +10,11 @@ extern "C" TINT fn_800091F8(TCHAR *a_szBuffer, const TCHAR *a_szFormat, va_list 
 extern "C" void fn_800163A8(const TCHAR *a_szFormat, ...);
 
 // The scratch buffer (OpenBarnyard's TDebug_ScratchMem); TString16 uses it too.
-extern TCHAR lbl_801759E0[0x400];
+extern TCHAR g_szDebugScratch[0x400];
 
 void TDebug_FinalPrintf(const TCHAR *a_szFormat, ...)
 {
-    TCHAR *pBuffer = lbl_801759E0;
+    TCHAR *pBuffer = g_szDebugScratch;
     va_list vArgs;
     va_start(vArgs, a_szFormat);
     fn_800091F8(pBuffer, a_szFormat, vArgs);

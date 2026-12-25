@@ -67,7 +67,7 @@
 
 extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
-extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
+extern TUINT8 g_aDefaultLightingData[] __asm__("g_aDefaultLightingData");
 
 // Interpolates two matrices row by row.
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);
@@ -130,7 +130,7 @@ void ARenderer::UnloadLighting()
     if (g_pLightingTRB)
         delete g_pLightingTRB;
     g_pLightingTRB = TNULL;
-    g_pLightingData = (ALightingData *)lbl_800B7FA0;
+    g_pLightingData = (ALightingData *)g_aDefaultLightingData;
 }
 
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)

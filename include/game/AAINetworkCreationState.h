@@ -167,7 +167,7 @@ public:
     // Finds the node or link under the pointer.
     void UpdateHover();
 
-    static TINT ms_iNumInstances __asm__("lbl_80195C88");
+    static TINT ms_iNumInstances __asm__("_23AAINetworkCreationState.ms_iNumInstances");
 
     TINT m_iMode;                              // 0x58
     AFreeCamera *m_pCamera;                    // 0x5C

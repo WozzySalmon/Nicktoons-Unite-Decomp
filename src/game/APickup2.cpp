@@ -41,7 +41,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
 
     APickupTuning *pInner = AGameplayData::ms_pSingleton->m_pPickups;
     TFLOAT fRadius = pInner->m_fSearchRadius;
-    lbl_80195BC0 = fRadius * fRadius;
+    g_fPickupMagnetRangeSq = fRadius * fRadius;
 
     m_pCollision->m_iFlags = 0;
     AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
@@ -131,7 +131,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
         if (m_pCollector == TNULL) {
             if ((m_ucEntityBits & 0x10) != 0) {
                 m_pCollector = APlayerManager::ms_pSingleton->GetClosestPlayerWithin(
-                    m_vTranslation, TTRUE, TTRUE, lbl_80195BC0);
+                    m_vTranslation, TTRUE, TTRUE, g_fPickupMagnetRangeSq);
                 if (m_pCollector != TNULL)
                     m_iCharacter = m_pCollector->m_iCharacterId;
             }

@@ -166,7 +166,7 @@ public:
     TGenericListener m_oListener;           // 0x664
 };
 
-extern void *lbl_801956C4;
+extern void *g_pMediumFont;
 
 typedef TINT TUnk48Offset;
 

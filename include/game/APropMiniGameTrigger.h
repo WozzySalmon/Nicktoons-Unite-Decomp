@@ -21,7 +21,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34, fn_7F1520BC
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43, fn_7F152004
 
-    // Compares the property with the three mini-game names in lbl_800B81B4.
+    // Compares the property with the three mini-game names in g_apszMiniGameNames.
     TINT GetMiniGameType(const TCHAR *a_szName); // fn_7F152164
 
     TINT m_iMiniGame; // 0x100: 0..2 (or 4 when the name is unknown)

@@ -49,7 +49,7 @@ APropTutorial::APropTutorial()
 
 APropTutorial::~APropTutorial()
 {
-    ms_pUnk80195BB8 = TNULL;
+    ms_pArrowEmitter = TNULL;
     ms_iUnkBBC = 0;
 }
 
@@ -63,16 +63,16 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
             if (m_pFollowParticle)
                 m_pFollowParticle->SetAlpha(0.15f);
 
-            if (!ms_pUnk80195BB8) {
+            if (!ms_pArrowEmitter) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect)
-                    ms_pUnk80195BB8 = pEffect->GetEmitter(g_strDropglowMegahealth);
+                    ms_pArrowEmitter = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
-            if (ms_pUnk80195BB8) {
+            if (ms_pArrowEmitter) {
                 ms_iUnkBBC++;
 
-                AParticle *pParticle = ms_pUnk80195BB8->EmitOne();
+                AParticle *pParticle = ms_pArrowEmitter->EmitOne();
                 if (pParticle) {
                     pParticle->m_fSize = 1.2f;
                     m_oGroundParticle.SetParticle(pParticle);
@@ -83,7 +83,7 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
             AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
             m_pFollowParticle = (AEntityFollowParticle *)a_bOn;
 
-            if (ms_pUnk80195BB8) {
+            if (ms_pArrowEmitter) {
                 AGroundParticle *pObj = &m_oGroundParticle;
                 TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
                 if (bUnk)
@@ -91,8 +91,8 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
 
                 ms_iUnkBBC--;
                 if (ms_iUnkBBC == 0) {
-                    ms_pUnk80195BB8->m_pData->m_pSystem->Kill();
-                    ms_pUnk80195BB8 = TNULL;
+                    ms_pArrowEmitter->m_pData->m_pSystem->Kill();
+                    ms_pArrowEmitter = TNULL;
                 }
             }
         }
@@ -220,5 +220,5 @@ TSTRIPPED TFLOAT APropTutorial::UnkStripped()
     return -1.0f;
 }
 
-AParticleEmitter *APropTutorial::ms_pUnk80195BB8 = TNULL;
+AParticleEmitter *APropTutorial::ms_pArrowEmitter = TNULL;
 TINT APropTutorial::ms_iUnkBBC = 0;

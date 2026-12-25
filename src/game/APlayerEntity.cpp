@@ -101,24 +101,24 @@ TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 // initialiser's wrappers take). No code reads the first two words,
 // 0x80195A08 and 0x80195A18.
 TINT lbl_801959FC = 0;
-const TCHAR *lbl_80195A00 = "SelectArrow";
-TINT lbl_80195A04 = 0;
+const TCHAR *g_szSelectArrow = "SelectArrow";
+TINT g_iInvulnerable = 0;
 TINT lbl_80195A08 = 0;
 TINT g_iInfinitePower = 0; // the infinite ability power toggle (Unk7F009F24's menu)
-TINT lbl_80195A10 = 0;
-TINT lbl_80195A14 = 0;
+TINT g_iCutJumpOnRelease = 0;
+TINT g_iRibbonShotCheat = 0;
 TINT lbl_80195A18 = 0;
-TINT lbl_80195A1C = 18;
-TFLOAT lbl_80195A20 = 0.15f;
+TINT g_iPodPlaceSteps = 18;
+TFLOAT g_fPodPlaceGap = 0.15f;
 // How many directions, and how far past both boxes, slot 145 tries when it
 // puts a held prop down.
-TINT lbl_80195A24 = 16;
-TFLOAT lbl_80195A28 = 0.3f;
-TFLOAT lbl_80195A2C = 0.4f;
-TFLOAT lbl_80195A30 = 0.4f;
-TFLOAT lbl_80195A34 = 0.3f;
-TFLOAT lbl_80195A38 = 0.3f;
-TINT lbl_80195A3C = 150; // how many nodes fn_7F0A6A28 searches
+TINT g_iPutDownSteps = 16;
+TFLOAT g_fPutDownLift = 0.3f;
+TFLOAT g_fMinPlayerRunAnimSpeed = 0.4f;
+TFLOAT g_fMinPlayerWalkAnimSpeed = 0.4f;
+TFLOAT g_fDropBombLift = 0.3f;
+TFLOAT g_fCommandTapTime = 0.3f;
+TINT g_iRegroupMaxNodes = 150; // how many nodes fn_7F0A6A28 searches
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -173,9 +173,9 @@ TBOOL IsMoveState(TINT a_iState);
 TBOOL IsJumpState(TINT a_iState);
 
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
-extern const TINT lbl_80197CF8;
+extern const TINT g_uiSolidCollisionFlags;
 
-extern const TINT lbl_80197CFC;
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 extern const TFLOAT g_fTwoPi;
 
@@ -226,7 +226,7 @@ TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANT
 using TMath::AABBVsAABB;
 
 // The game's "PowerupData" (game/APowerupDataFile.cpp): the energy floats.
-extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
+extern TFLOAT *g_pfPowerupData __asm__("g_pfPowerupData");
 
 TINT ToggleInfiniteEnergy();
 
@@ -300,7 +300,7 @@ inline void APlayerEntity::OnKilledEnemy()
 inline TINT APlayerEntity::IsInvulnerable()
 {
     TINT iResult = 0;
-    if (lbl_80195A04 != 0 || m_iInDeathZone != 0) {
+    if (g_iInvulnerable != 0 || m_iInDeathZone != 0) {
         iResult = 1;
     }
     return iResult;
@@ -500,7 +500,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     pComponent = new AWaterMarkers(this);
     pComponent->CreateMarkers();
     AddComponent(pComponent);
-    m_pCollision->m_iFlags = (lbl_80197CF8 & ~0x10) | 0x100;
+    m_pCollision->m_iFlags = (g_uiSolidCollisionFlags & ~0x10) | 0x100;
     m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
     m_pFollowPositions = new AFollowPositions(this);
     SetWeapon(0);
@@ -718,15 +718,15 @@ TINT APlayerEntity::UseTarget(void *a_pTargetVoid)
             TINT i = 0;
             TVector4 vStep = GetTranslation() - a_pTarget->GetTranslation();
             vStep.NormaliseXZ();
-            while (m_iWalkFinished == 1 && i < lbl_80195A1C) {
+            while (m_iWalkFinished == 1 && i < g_iPodPlaceSteps) {
                 i++;
-                m_vPodPosition = a_pTarget->GetTranslation() + vStep * (a_pTarget->m_fEntityRadius + lbl_80195A20);
+                m_vPodPosition = a_pTarget->GetTranslation() + vStep * (a_pTarget->m_fEntityRadius + g_fPodPlaceGap);
                 TVector4 vFace = a_pTarget->GetTranslation() - m_vPodPosition;
                 vFace.NormaliseXZ();
                 WalkTo(&m_vPodPosition, &vFace);
-                vStep.RotateY(g_fTwoPi / (TFLOAT)lbl_80195A1C);
+                vStep.RotateY(g_fTwoPi / (TFLOAT)g_iPodPlaceSteps);
             }
-            if (i == lbl_80195A1C && m_iWalkFinished == 1) {
+            if (i == g_iPodPlaceSteps && m_iWalkFinished == 1) {
                 m_iPodUseStep = 0;
                 m_pAbilityPod = TNULL;
             } else {
@@ -1224,12 +1224,12 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         if (IsEmpty() == TTRUE)
             OnShieldButton(1, 1);
     } else if (m_iPendingEnergy == 0) {
-        if (m_iEnergy < g_pfUnk80195C34[4] * 100.0f) {
+        if (m_iEnergy < g_pfPowerupData[4] * 100.0f) {
             m_fRechargeTimer -= a_fDeltaTime;
             if (m_iRecharging != 0 && m_fRechargeTimer < 0.0f) {
-                m_fRechargeTimer = g_pfUnk80195C34[5] * 0.01f + m_fRechargeTimer;
+                m_fRechargeTimer = g_pfPowerupData[5] * 0.01f + m_fRechargeTimer;
                 AddEnergy(1);
-            } else if (m_fRechargeTimer < -g_pfUnk80195C34[3]) {
+            } else if (m_fRechargeTimer < -g_pfPowerupData[3]) {
                 m_iRecharging = 1;
                 m_fRechargeTimer = 0.0f;
             }
@@ -1583,7 +1583,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_pHeldProp->SetVisible(1);
         SetWeaponVisible(0);
     }
-    m_iCollisionFlags = lbl_80197CFC | 0x108;
+    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
     m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
     ResetPlayerState();
     m_iCharging = 0;
@@ -1603,7 +1603,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 // Slot 145: a_iUnk 1 hands the player to a human (the camera's key 5, the
 // player's own icon colour), else to the AI: the HUD element hides, a jump
 // attack stops, a possession ends, the AI walk starts, and a held prop is
-// put down in the first of lbl_80195A24 directions around the player where
+// put down in the first of g_iPutDownSteps directions around the player where
 // it fits (else dropped at the player's feet).
 void APlayerEntity::SetHumanControlled(TINT a_iUnk)
 {
@@ -1622,7 +1622,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             m_pCollision->m_iFlags = 0x10;
             m_iCollisionFlags = 0xD0;
         } else {
-            m_iCollisionFlags = lbl_80197CFC | 0x188;
+            m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x188;
         }
         if (m_pLocationIcon != TNULL) {
             m_pLocationIcon->SetFrameColour(APlayerManager::ms_pSingleton->GetColour(m_iCharacterId));
@@ -1634,12 +1634,12 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         if (AWorldStateView::IsSingletonCreated() == TTRUE && m_iHudElement != 0) {
             ((ACharacterHudElement *)m_iHudElement)->ShowCharacterPicture();
         }
-        m_iCollisionFlags = lbl_80197CFC | 0x88;
+        m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x88;
         if ((TINT)GetPhasedOut() == 1) {
             m_pCollision->m_iFlags = 0x10;
             m_iCollisionFlags = 0x1D0;
         } else {
-            m_iCollisionFlags = lbl_80197CFC | 0x180;
+            m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x180;
         }
         if (m_iCharging != 0) {
             StopAttack();
@@ -1661,7 +1661,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             TVector4 vDirection = GetFacing();
             TBOOL bPlaced = TFALSE;
             vDirection.NormaliseXZ();
-            for (TINT i = 0; i < lbl_80195A24; i++) {
+            for (TINT i = 0; i < g_iPutDownSteps; i++) {
                 if (CanPlaceBomb(&vDirection)) {
                     bPlaced = TTRUE;
                     m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -1669,14 +1669,14 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
                     SetState(9, -1.0f);
                     break;
                 }
-                vDirection.RotateY(g_fTwoPi / (TFLOAT)lbl_80195A24);
+                vDirection.RotateY(g_fTwoPi / (TFLOAT)g_iPutDownSteps);
             }
             if (!bPlaced) {
                 APropBomb *pProp = m_pHeldProp;
                 ReleaseBomb(0);
                 SetWeaponVisible(1);
                 TVector4 vPosition = GetCentre();
-                vPosition.y -= GetHalfSize()->y + pProp->GetHalfSize()->y + lbl_80195A28;
+                vPosition.y -= GetHalfSize()->y + pProp->GetHalfSize()->y + g_fPutDownLift;
                 pProp->SetPosition(vPosition);
             }
         }
@@ -1907,7 +1907,7 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
     }
     if (a_iState == 0x86) {
         m_oComponents.m_pMotor->SetGravityScale(1.0f);
-        if (lbl_80195A14 != 0) {
+        if (g_iRibbonShotCheat != 0) {
             m_pRibbonEffect->StartShot(m_vTranslation, (TINT)GetPhasedOut(), 3.0f);
         } else {
             m_pRibbonEffect->StartShot(m_vTranslation, (TINT)GetPhasedOut(), 1.0f);
@@ -2503,7 +2503,7 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
-            pAnim->SetSpeed(TMath::Max(fRatio, lbl_80195A2C));
+            pAnim->SetSpeed(TMath::Max(fRatio, g_fMinPlayerRunAnimSpeed));
         }
         break;
     }
@@ -2524,7 +2524,7 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
-            pAnim->SetSpeed(TMath::Max(fRatio, lbl_80195A30));
+            pAnim->SetSpeed(TMath::Max(fRatio, g_fMinPlayerWalkAnimSpeed));
         }
         break;
     }
@@ -2743,7 +2743,7 @@ void APlayerEntity::OnDeath()
         APropBomb *pBomb = m_pHeldProp;
         ReleaseBomb(0);
         TVector4 vPosition = GetCentre();
-        vPosition.y -= GetHalfSize()->y + pBomb->GetHalfSize()->y + lbl_80195A34;
+        vPosition.y -= GetHalfSize()->y + pBomb->GetHalfSize()->y + g_fDropBombLift;
         pBomb->SetPosition(vPosition);
         SetWeaponVisible(1);
     }
@@ -2759,7 +2759,7 @@ void APlayerEntity::OnCommandButton(TINT a_iUnk)
         m_fCommandHoldTime = 0.0f;
     } else if (m_iCommandHeld != 0) {
         m_iCommandHeld = 0;
-        if (m_fCommandHoldTime <= lbl_80195A38) {
+        if (m_fCommandHoldTime <= g_fCommandTapTime) {
             CommandTeam();
         } else {
             m_iUnk39C = 0;
@@ -3008,7 +3008,7 @@ void APlayerEntity::OnJumpPressed()
 void APlayerEntity::OnJumpButton(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
-        if (m_iUnk2B0 == 0 && lbl_80195A10 == 1) {
+        if (m_iUnk2B0 == 0 && g_iCutJumpOnRelease == 1) {
             TFLOAT fSpeed = 0.25f;
             TVector4 vVelocity;
             m_oComponents.m_pMotor->GetVelocity(vVelocity);
@@ -3434,7 +3434,7 @@ TINT APlayerEntity::StartPossession(ANTCharEntity *a_pTarget)
     m_oComponents.GetBehaviour()->SetEnabled(0);
     m_pAnimD0->KillAllAnimations();
     SetVisible(0);
-    m_pPossessedCharacter->m_pCollision->m_iFlags = (lbl_80197CF8 | 0x100) & ~0x10;
+    m_pPossessedCharacter->m_pCollision->m_iFlags = (g_uiSolidCollisionFlags | 0x100) & ~0x10;
     m_pPossessedCharacter->OnPossessed();
     ResetComponents();
     for (TUINT i = 0; i < 4; i++) {
@@ -3460,14 +3460,14 @@ void APlayerEntity::EndPossession()
     if (m_pPossessedCharacter == TNULL) {
         return;
     }
-    m_pCollision->m_iFlags = (lbl_80197CF8 & ~0x10) | 0x100;
-    m_iCollisionFlags = lbl_80197CFC | 0x108;
+    m_pCollision->m_iFlags = (g_uiSolidCollisionFlags & ~0x10) | 0x100;
+    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
     TVector4 vPosition = m_pPossessedCharacter->m_vTranslation;
     TVector4 *pExtent = m_pPossessedCharacter->GetHalfSize();
     vPosition.y -= pExtent->y + pExtent->y - g_cvCollisionVerticalPushback.m_fValue;
     SetPosition(vPosition);
     m_pPossessedCharacter->HandleMessage(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
-    m_pPossessedCharacter->m_iCollisionFlags = lbl_80197CFC | 0xA;
+    m_pPossessedCharacter->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xA;
     FindComponent<APlayerInputComponent>()->m_pMotor = m_oComponents.m_pMotor;
     m_oComponents.m_pMotor->SetEnabled(1);
     m_oComponents.m_pMotor->SetMovementLocked(0);
@@ -3655,7 +3655,7 @@ void *APlayerEntity::GetFollowerPosition(ANTCharEntity *a_pTarget)
 // Where an AI-controlled player regroups (into a_rPosition, which starts as
 // the player's own position): 0 when the player is visible or a spot was
 // found, 1 when no player is visible to lead, 2 when no path node is near
-// the leader or none of the lbl_80195A3C nodes around the leader is on
+// the leader or none of the g_iRegroupMaxNodes nodes around the leader is on
 // camera, reachable and free for the player's box (the cheapest path wins).
 TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
 {
@@ -3674,7 +3674,7 @@ TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
         }
         TFLOAT fRange = ACameraController::ms_pSingleton->GetExactViewRadius();
         AAINetwork::ClosestNodes &rNodes =
-            AAINetwork::GetSingleton()->GetClosestNodes2(pLeader->m_vTranslation, lbl_80195A3C, fRange, 0x80);
+            AAINetwork::GetSingleton()->GetClosestNodes2(pLeader->m_vTranslation, g_iRegroupMaxNodes, fRange, 0x80);
         AAINetwork::ClosestNodes::Iterator it;
         AAINetwork::ClosestNodes::Iterator itEnd;
         itEnd = rNodes.End();

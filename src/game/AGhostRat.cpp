@@ -51,7 +51,7 @@ TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 // Collision group masks (the world state holds the other one).
-extern const TINT lbl_80197CFC;
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 AGhostRat::AGhostRat()
     : AEnemy(s_strAGhostRatName.m_oString), m_pChased(TNULL)
@@ -186,8 +186,8 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
     if (bHasSoundManager == 1)
         ASoundManager::ms_pSingleton->PlayCue3D(0x3B, m_vTranslation.AsVector3(), -1.0f);
 
-    pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
-    pChar->m_iCollisionFlags = lbl_80197CFC | 8;
+    pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
+    pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
 }
 
 void AGhostRat::PlayStateAnimation(TINT a_iUnk)

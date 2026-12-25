@@ -60,8 +60,8 @@ extern TPString8 g_strSlam __asm__("g_strSlam");
 extern TPString8 g_strSummon __asm__("g_strSummon");
 extern TPString8 g_strGhostBlastFlash __asm__("g_strGhostBlastFlash");
 extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
-extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
+extern const TINT g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
 
 static void Unk7F5A44(void *a_pArg);
 
@@ -138,7 +138,7 @@ AWalker::AWalker()
         oModel->SetCallback(Unk7F5A44, this);
     }
     pChar->m_pCollision->m_iFlags = 3;
-    pChar->m_iCollisionFlags = lbl_80197CFC | 2;
+    pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
     SetHudElement((AHarvesterWalkBar *)new AWalkerBossBar(pChar));
 }
 
@@ -282,7 +282,7 @@ void AWalker::SetPhase(TINT a_iState)
         ShowPhased(0);
         pChar->m_iMoveProbeFlags = a_iState;
         pChar->m_pCollision->m_iFlags = 3;
-        pChar->m_iCollisionFlags = lbl_80197CFC | 2;
+        pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
         PickFarthestPoint();
         TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
@@ -454,8 +454,8 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     const void *iId = pFrame->m_strName.GetPtr();
     if (iId == g_strWalkerDash.GetPtr()) {
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
-        pChar->m_iCollisionFlags = lbl_80197CFC | 2;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
+        pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
         m_aFlagsAB8[m_iCurrentPoint] = 1;
         PickFarthestPoint();
     } else if (iId == g_strWalkerJumpslam.GetPtr()) {

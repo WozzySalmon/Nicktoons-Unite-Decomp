@@ -177,7 +177,7 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     AEntityParams *pProps = a_pProperties;
     pProps->GetValue(v, szDims);
     SetHalfSize(v);
-    m_pCollision->m_iFlags = lbl_80197CF8 | 0x10;
+    m_pCollision->m_iFlags = g_uiSolidCollisionFlags | 0x10;
 }
 
 void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
@@ -186,7 +186,7 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
     TMatrix44 oMatrix = *a_pTransform;
     TVector4 oVec = *a_pAABB;
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
-    m_pCollision->m_iFlags = lbl_80197CF8 | 0x10;
+    m_pCollision->m_iFlags = g_uiSolidCollisionFlags | 0x10;
     m_iBounceSound = 0x46;
     CreateAnimations();
 }

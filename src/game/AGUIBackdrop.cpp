@@ -7,12 +7,12 @@
 #include "game/AFreeCamera.h"
 
 // The picture's offsets (1.0 each; their use is unknown).
-extern TFLOAT lbl_80195700;
+extern TFLOAT g_fTexelOffsetX;
 
-extern TFLOAT lbl_80195704;
+extern TFLOAT g_fTexelOffsetY;
 
 // Never set (0): with 1, LoadLibrary loads the "16" libraries.
-extern TINT lbl_80195708 __asm__("lbl_80195708");
+extern TINT g_iUse16BitBackdrops __asm__("g_iUse16BitBackdrops");
 
 // ---- AGUIBackdrop: a picture ----
 
@@ -27,8 +27,8 @@ AGUIBackdrop::~AGUIBackdrop()
 }
 
 // External, so it is written here (a static one waits for the end of the unit).
-extern const TINT s_aiTUnk7F03800CColumnWidths[3] = { 256, 256, 128 };
-static const TINT s_aiTUnk7F03800CRowHeights[2] = { 256, 192 };
+extern const TINT s_aiColumnWidths[3] = { 256, 256, 128 };
+static const TINT s_aiRowHeights[2] = { 256, 192 };
 
 // Fills the element with its texture "<a_szName>_1.tga" to "_6.tga", cut in
 // three columns and two rows of 256 x 256 (the last column 128 wide, the
@@ -47,14 +47,14 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
     TFLOAT fTotalHeight = 0.0f;
     TFLOAT fTotalWidth = 0.0f;
     for (TINT i = 0; i < 2; i++)
-        fTotalHeight += s_aiTUnk7F03800CRowHeights[i];
+        fTotalHeight += s_aiRowHeights[i];
     for (TINT i = 0; i < 3; i++)
-        fTotalWidth += s_aiTUnk7F03800CColumnWidths[i];
+        fTotalWidth += s_aiColumnWidths[i];
     for (TINT iRow = 0; iRow < 2; iRow++) {
-        TINT iHeight = TMath::Round(fHeight * (s_aiTUnk7F03800CRowHeights[iRow] / fTotalHeight));
+        TINT iHeight = TMath::Round(fHeight * (s_aiRowHeights[iRow] / fTotalHeight));
         TINT iX = 0;
         for (TINT iColumn = 0; iColumn < 3; iColumn++) {
-            TINT iWidth = TMath::Round(fWidth * (s_aiTUnk7F03800CColumnWidths[iColumn] / fTotalWidth));
+            TINT iWidth = TMath::Round(fWidth * (s_aiColumnWidths[iColumn] / fTotalWidth));
             strName.Format("%s_%d.tga", a_szName, iTile + 1);
             m_apPictures[iTile] = new T2GUIPolygon();
             m_apPictures[iTile]->CreateBuffers(4);
@@ -72,8 +72,8 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
             pUVs[2].Set(0.0f, fV);
             pUVs[3].Set(1.0f, fV);
             TINT iRight = iX + iWidth;
-            TFLOAT fLeft = iX - lbl_80195700;
-            TFLOAT fTop = iY - lbl_80195704;
+            TFLOAT fLeft = iX - g_fTexelOffsetX;
+            TFLOAT fTop = iY - g_fTexelOffsetY;
             TFLOAT fRight = iRight;
             TINT iBottom = iY + iHeight;
             TFLOAT fBottom = iBottom;
@@ -112,7 +112,7 @@ void AGUIBackdrop::LoadLibrary(const TCHAR *a_szName)
     TString8 strName(a_szName);
     ATextureLibraryManager *pLibs = ATextureLibraryManager::ms_pSingleton;
     TCHAR szPath[0x100];
-    if (lbl_80195708 == 1) {
+    if (g_iUse16BitBackdrops == 1) {
         TINT iDot = strName.FindReverse('.', -1);
         TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s%s%s.ttl", strName.Mid(0, iDot).m_pBuffer,
                                       strSuffix.m_pBuffer, strName.Mid(iDot, strName.Length()).m_pBuffer);

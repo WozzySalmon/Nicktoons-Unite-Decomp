@@ -64,11 +64,11 @@ TINT GetAttackPlayer(TINT a_iState) __asm__("GetAttackPlayer__Fi");
 TINT GetAttackKnockback(TINT a_iState) __asm__("GetAttackKnockback__Fi");
 
 // The shared 0.0f in .sdata2, reached through r13.
-extern const TFLOAT lbl_80197CDC;
+extern const TFLOAT g_fHitCooldownTime;
 
 TDEFINE_CLASS_NORUNTIME(ANTCharEntity, ANTWorldEntityAnimated, 0x10000, 1);
 
-extern const TINT lbl_80197CF8;
+extern const TINT g_uiSolidCollisionFlags;
 
 extern const TFLOAT g_fMaxFloat;
 
@@ -114,11 +114,11 @@ extern TPString8 g_strKnockDown __asm__("g_strKnockDown");
 
 extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC");
 
-extern TFLOAT lbl_801959C0 __asm__("lbl_801959C0");
+extern TFLOAT g_fRunningJumpSpeed __asm__("g_fRunningJumpSpeed");
 
-extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
+extern TFLOAT g_fMinRunAnimSpeed __asm__("g_fMinRunAnimSpeed");
 
-extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
+extern TFLOAT g_fMinWalkAnimSpeed __asm__("g_fMinWalkAnimSpeed");
 
 extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
 
@@ -206,7 +206,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
 {
     TUtil::MemClear(m_apTrails.GetArray(), 8);
     TUtil::MemClear(m_apTrailPoints.GetArray(), 8);
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), g_uiSolidCollisionFlags);
 
     TINT iSet;
     {
@@ -477,7 +477,7 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
     }
     AMotorComponentView *pMotor = m_oComponents.GetMotor();
     if (pMotor->IsOnGround() && pMotor->IsOnTerrain()) {
-        if (m_oComponents.GetMoveProbe()->IsStandablePosition(GetCentre(), g_fUnk80195A9C, 0, 2.0f)) {
+        if (m_oComponents.GetMoveProbe()->IsStandablePosition(GetCentre(), g_fGroundSkin, 0, 2.0f)) {
             GetPosition(m_vTeleportPosition);
             m_vTeleportPosition.y -= 0.2f;
             if (m_iPossessed != 0) {
@@ -853,10 +853,10 @@ void ANTCharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
 }
 
 // The animation of a move (a_iMove 20, 22 or 23): one set unless the motor's
-// slot 11 is below lbl_801959C0, another then; none for other moves.
+// slot 11 is below g_fRunningJumpSpeed, another then; none for other moves.
 TPString8 ANTCharEntity::GetJumpAnimation(TINT a_iMove)
 {
-    if (m_oComponents.m_pMotor->GetCurrentSpeed() >= lbl_801959C0) {
+    if (m_oComponents.m_pMotor->GetCurrentSpeed() >= g_fRunningJumpSpeed) {
         switch (a_iMove) {
         case 20:
             return g_strJumpUp;
@@ -976,7 +976,7 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
             strAnim = g_strFleeLp;
         if (m_pAnimD0->IsPlayingAnimation(strAnim) != 0) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
-            TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C4);
+            TFLOAT fSpeed = TMath::Max(fRatio, g_fMinRunAnimSpeed);
             m_pAnimD0->SetAnimationSpeed(strAnim, fSpeed);
         } else {
             m_pAnimD0->PlayAnimation(strAnim);
@@ -986,7 +986,7 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
     case 0:
         if (m_pAnimD0->IsPlayingAnimation(g_strWalkLp) != 0) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
-            TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C8);
+            TFLOAT fSpeed = TMath::Max(fRatio, g_fMinWalkAnimSpeed);
             m_pAnimD0->SetAnimationSpeed(g_strWalkLp, fSpeed);
             return;
         }
@@ -1736,7 +1736,7 @@ inline TINT ANTCharEntity::CanBeKnockedBack() { return 1; }
 
 inline void ANTCharEntity::OnPossessed() {}
 
-inline void ANTCharEntity::StartHitCooldown() { m_fHitCooldown = lbl_80197CDC; }
+inline void ANTCharEntity::StartHitCooldown() { m_fHitCooldown = g_fHitCooldownTime; }
 
 // The word at 0x24 of the object at 0xC of the tuning-data singleton: the
 // other units read it as a float (ADannyBehaviour), this one as a word.

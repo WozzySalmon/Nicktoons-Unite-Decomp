@@ -15,7 +15,7 @@ extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
 extern TPString8 g_strFxWalkershield __asm__("g_strFxWalkershield");
 
 // .sdata2 float 0.5 (followed by 1.0, 1.65 and 0.33 that no code reads).
-extern const TFLOAT lbl_80198450 __asm__("lbl_80198450");
+extern const TFLOAT g_fWalkerRipplePeriod __asm__("g_fWalkerRipplePeriod");
 
 TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
 
@@ -41,7 +41,7 @@ AWalkerShield::AWalkerShield()
         TString8 oName;
         oName.Format("dummy0%d", i + 1);
         m_aiIndices1A0[i] = m_pAnimD0->GetModelRef()->GetBone(oName.m_pBuffer);
-        m_aObjects17C[i].Set(i, lbl_80198450 * (TFLOAT)i * (1.0f / 3.0f));
+        m_aObjects17C[i].Set(i, g_fWalkerRipplePeriod * (TFLOAT)i * (1.0f / 3.0f));
     }
     SetVisible(0);
 }
@@ -168,11 +168,11 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
     m_oModel178->SetOpacity(fStrength);
 
     m_fRippleTime += a_fDelta;
-    if (lbl_80198450 <= m_fRippleTime) {
+    if (g_fWalkerRipplePeriod <= m_fRippleTime) {
         TFLOAT fValue = m_fRippleTime;
         do {
-            fValue -= lbl_80198450;
-        } while (lbl_80198450 <= fValue);
+            fValue -= g_fWalkerRipplePeriod;
+        } while (g_fWalkerRipplePeriod <= fValue);
         m_fRippleTime = fValue;
     }
     for (TINT i = 0; i < 3; i++)

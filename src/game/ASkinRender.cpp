@@ -30,9 +30,9 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
-extern TINT lbl_80197304 __asm__("lbl_80197304");
+extern TINT g_iSkinPassMatrixReady __asm__("g_iSkinPassMatrixReady");
 
-extern TINT lbl_80197308 __asm__("lbl_80197308");
+extern TINT g_iSkinMatrixReady __asm__("g_iSkinMatrixReady");
 
 extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
@@ -40,11 +40,11 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
-extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
+extern TMatrix44 g_mSkinPassModelView __asm__("g_mSkinPassModelView");
 
-extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
+extern TMatrix44 g_mSkinModelView __asm__("g_mSkinModelView");
 
-extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
+extern TMatrix44 g_mSkinLightMatrix __asm__("g_mSkinLightMatrix");
 
 extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
@@ -101,21 +101,21 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
             break;
         }
 
-        if (lbl_80197304 == 0)
-            lbl_80197304 = 1;
+        if (g_iSkinPassMatrixReady == 0)
+            g_iSkinPassMatrixReady = 1;
 
         TBOOL bScale = a_pData != TNULL;
         if (bScale) {
             TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-            lbl_8010D990 = pContext->m_oModelViewMatrix;
-            TMatrix44 mScaled = lbl_8010D990;
+            g_mSkinPassModelView = pContext->m_oModelViewMatrix;
+            TMatrix44 mScaled = g_mSkinPassModelView;
             mScaled.Scale(*a_pData->m_pScale);
             pContext->SetModelViewMatrix(mScaled);
         }
         for (TINT i = 0; i < rLOD.iNumMeshes; i++)
             rLOD.ppMeshes[i]->Render();
         if (bScale)
-            TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(lbl_8010D990);
+            TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(g_mSkinPassModelView);
     }
 
     for (TINT i = 0; i < rLOD.iNumMeshes; i++)
@@ -153,7 +153,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         return;
 
     {
-        TMatrix44 mColour = lbl_8012EE50;
+        TMatrix44 mColour = g_mSkinLightMatrix;
         TVector4 vAmbient;
         ALightingData *pDefaults = g_pLightingData;
         TUINT32 uiAmbient = pDefaults->m_uiDest1;
@@ -178,7 +178,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
             iSunR = (TINT)(rSun.x * 255.0f);
             iSunG = (TINT)(rSun.y * 255.0f);
             iSunB = (TINT)(rSun.z * 255.0f);
-            TMatrix44 mDirection = lbl_8012EE50;
+            TMatrix44 mDirection = g_mSkinLightMatrix;
             TVector4 vDirection = a_pData->m_pModel->m_vSunDirection;
             vDirection.w = 0.0f;
             vDirection.Normalise();
@@ -220,13 +220,13 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         }
     }
 
-    if (lbl_80197308 == 0)
-        lbl_80197308 = 1;
+    if (g_iSkinMatrixReady == 0)
+        g_iSkinMatrixReady = 1;
 
     if (a_pData) {
         TRenderContext *pCurrent = TRenderInterface::GetSingleton()->GetCurrentContext();
-        lbl_8010D9D0 = pCurrent->m_oModelViewMatrix;
-        TMatrix44 mScaled = lbl_8010D9D0;
+        g_mSkinModelView = pCurrent->m_oModelViewMatrix;
+        TMatrix44 mScaled = g_mSkinModelView;
         mScaled.Scale(*a_pData->m_pScale);
         pCurrent->SetModelViewMatrix(mScaled);
     }
@@ -278,5 +278,5 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
     }
 
     if (a_pData)
-        TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(lbl_8010D9D0);
+        TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(g_mSkinModelView);
 }

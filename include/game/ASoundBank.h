@@ -55,8 +55,8 @@ public:
     typedef T2DynamicVector<ASoundBankEntry> EntryVector;
 
     // The banks by name, and the text a bank's extension gets when it has none.
-    static BankMap ms_oBanks __asm__("lbl_800E8F3C");
-    static TString8 ms_strExtension __asm__("lbl_800E8F30");
+    static BankMap ms_oBanks __asm__("_10ASoundBank.ms_oBanks");
+    static TString8 ms_strExtension __asm__("_10ASoundBank.ms_strExtension");
 
     TPString8 m_strName;        // 0x0
     TPString8 m_strPath;        // 0x4

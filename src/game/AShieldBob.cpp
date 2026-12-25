@@ -19,9 +19,9 @@
 
 extern TFLOAT GetOpacity(AShieldEffect *a_pUnk) __asm__("GetOpacity__13AShieldEffect");
 extern TPString8 g_strBubblesShield __asm__("g_strBubblesShield");
-extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
-extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
-extern const TFLOAT lbl_80198398 __asm__("lbl_80198398");
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
+extern const TFLOAT g_fShieldForwardOffset __asm__("g_fShieldForwardOffset");
+extern const TFLOAT g_fShieldRaisedOpacity __asm__("g_fShieldRaisedOpacity");
 extern TPString8 g_strShieldBreakBob __asm__("g_strShieldBreakBob");
 extern TPString8 g_strFxSbshield __asm__("g_strFxSbshield");
 
@@ -107,7 +107,7 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
         if (fMax < f)
             fMax = f;
     }
-    if (lbl_80198398 == fMax)
+    if (g_fShieldRaisedOpacity == fMax)
         fMax = GetGlowOpacity();
     {
         TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
@@ -128,8 +128,8 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vDir(fX, fY, fZ, 1.0f);
                 vDir.Normalise();
                 TVector4 vPos = GetTranslation();
-                vPos.y += lbl_80198384;
-                pParticle->SetPosition(vPos + vDir * lbl_80198388);
+                vPos.y += g_fShieldHeight;
+                pParticle->SetPosition(vPos + vDir * g_fShieldForwardOffset);
             }
         }
     }

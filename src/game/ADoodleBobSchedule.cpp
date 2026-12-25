@@ -4,7 +4,7 @@
 #include <new>
 #include "game/ADoodleBobSchedule.h"
 
-extern const TINT lbl_80197D48 __asm__("lbl_80197D48");
+extern const TINT g_iDoodleBobInterrupt __asm__("g_iDoodleBobInterrupt");
 
 // Data of this unit at 0x8005AC30: three (id, float) pairs. External
 // linkage keeps the array before the unit's strings and vtable.
@@ -28,7 +28,7 @@ void ADoodleBobSchedule::DeinitialiseClass() {}
 
 ADoodleBobSchedule::ADoodleBobSchedule()
 {
-    AppendCustomInterruptToSchedule(1, &lbl_80197D48, 1);
+    AppendCustomInterruptToSchedule(1, &g_iDoodleBobInterrupt, 1);
 }
 
 ADoodleBobSchedule::~ADoodleBobSchedule() {}

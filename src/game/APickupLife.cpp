@@ -16,16 +16,16 @@ TINT GetRandomInt(TINT a_iMin, TINT a_iMax); // game/ARandomHelpers.cpp
 extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
 // The colour the pickup's constructor passes to APickupSphere. It is
 // initialised after the TClass (the definition follows TDEFINE_CLASS).
-extern TVector4 g_vUnk8012A970;
+extern TVector4 g_vLifePickupColour;
 
 TDEFINE_CLASS(APickupLife, APickupSphere, 0x10000, 16);
 
-TVector4 g_vUnk8012A970(0.52f, 0.96f, 0.0f, 1.0f);
+TVector4 g_vLifePickupColour(0.52f, 0.96f, 0.0f, 1.0f);
 
 APickupLife::APickupLife()
     : APickupSphere(0x82, TString8("LifePickUp"), TString8("LifePickUpGlow"),
                     TString8(""),
-                    g_vUnk8012A970, 1.75f, 0.0f, 0.02f,
+                    g_vLifePickupColour, 1.75f, 0.0f, 0.02f,
                     0.5f, 0.0f, 0.0f, 0.0f, 0.0f)
 {
     m_fGlow = 1.0f;

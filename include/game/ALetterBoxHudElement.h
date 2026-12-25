@@ -93,7 +93,7 @@ public:
 
 class ATitleFont {
 public:
-    static void *ms_pValue __asm__("lbl_801956C4");
+    static void *ms_pValue __asm__("g_pMediumFont");
 };
 
 // The walk-bar's parent (game/AWalkBarHudElement.cpp): a APictureHudElement-derived

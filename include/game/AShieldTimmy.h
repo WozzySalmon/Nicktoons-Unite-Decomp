@@ -3,8 +3,8 @@
 
 #include "game/AParticle.h"
 #include "game/AShield.h"
-#include "game/AShieldDoomsday.h" // main declares lbl_80198384
-#include "game/ABobShieldImpact.h"     // main declares lbl_80198388 (a float: lfs)
+#include "game/AShieldDoomsday.h" // main declares g_fShieldHeight
+#include "game/ABobShieldImpact.h"     // main declares g_fShieldForwardOffset (a float: lfs)
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ATimmyShieldGlow.h"
 #include "toshi/T2DList.h"

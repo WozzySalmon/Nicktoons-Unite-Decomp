@@ -11,10 +11,10 @@
 
 // Untouched units' functions and globals used by the projectile and by its
 // collision-query callback; all of them keep their addresses' names.
-extern TINT lbl_80198068;
+extern TINT g_uiProjectileHitMask;
 extern TPString8 g_strAirPuffFreezeHit;
 extern TPString8 g_strFreezeDecal;
-extern const TFLOAT lbl_8019847C;
+extern const TFLOAT g_fFreezeGroundCos;
 
 TDEFINE_CLASS(AProjectileFreezeRay, AProjectile, 0x10000, 16);
 
@@ -46,7 +46,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOldPosition, vDirection, fDistance,
-                                 m_pShooter->m_pCollision, &oQuery, 0x20, 0xC1, lbl_80198068);
+                                 m_pShooter->m_pCollision, &oQuery, 0x20, 0xC1, g_uiProjectileHitMask);
         if (pHit != TNULL || m_iHitFreezable) {
             if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
                 TObject &rObject = *pHit->m_pOwner;
@@ -175,7 +175,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
             if (oCur != pHits->End()) {
                 a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
                 a_rNormal = GetHitNormal(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
-                if (lbl_8019847C <= a_rNormal.DotProduct3(TVector4::VEC_NEGY))
+                if (g_fFreezeGroundCos <= a_rNormal.DotProduct3(TVector4::VEC_NEGY))
                     return 1;
             }
         }

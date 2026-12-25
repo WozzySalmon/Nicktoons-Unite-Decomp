@@ -16,7 +16,7 @@
 #include "toshi/TRandom.h"
 
 extern TPString8 g_strCleftguyFragments;
-extern TINT lbl_80198068;
+extern TINT g_uiProjectileHitMask;
 
 TDEFINE_CLASS(AProjectileCleft, AProjectile, 0x10000, 16);
 
@@ -36,7 +36,7 @@ AProjectileCleft::~AProjectileCleft()
     }
 }
 
-extern const TFLOAT lbl_80198468;
+extern const TFLOAT g_fCleftGroundCos;
 
 void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 {
@@ -54,7 +54,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     vDelta.Multiply(1.0f / fMag);
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(
-        vStart, vDelta, fMag, m_pShooter->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
+        vStart, vDelta, fMag, m_pShooter->m_pCollision, TNULL, 0x20, 0xC1, g_uiProjectileHitMask);
     if (pHit != TNULL) {
         if (pHit->m_iOwnerKind - 1 <= 1U) {
             TVector4 vHit = vStart + vDelta * fMag;
@@ -70,7 +70,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     TFLOAT fRange = AGameplayData::ms_pSingleton->m_pEffects->m_fCleftHitDistance;
     TBOOL bHit = TFALSE;
     if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pShooter->m_pCollision, &vStart, &vHit, &vNormal))
-        bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
+        bHit = g_fCleftGroundCos <= vNormal.DotProduct3(TVector4::VEC_NEGY);
 
     if (bHit == TTRUE) {
         if (m_pEffect != TNULL) {

@@ -9,11 +9,11 @@
 #include <string.h>
 
 // Two strings nothing uses (in .sdata, after THPTimer's globals).
-const TCHAR *lbl_8019600C = "DefUser";
-const TCHAR *lbl_80196010 = "DefSys";
+const TCHAR *g_szDefUser = "DefUser";
+const TCHAR *g_szDefSys = "DefSys";
 
 // The type names (OpenBarnyard's TUtil::LogTypeToString).
-static const TCHAR *s_aszLogTypes[] __asm__("lbl_800B863C") = { "Info", "Warning", "Error" };
+static const TCHAR *s_aszLogTypes[] __asm__("s_aszLogTypes") = { "Info", "Warning", "Error" };
 
 TLogFile::~TLogFile()
 {

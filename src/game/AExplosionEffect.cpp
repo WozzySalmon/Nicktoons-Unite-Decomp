@@ -32,7 +32,7 @@ extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 // The debris model names of each rat type (ThrowDebris picks a row); the
 // strings are in this file's .rodata.
-ADebrisModelNames lbl_800B82B4[2] = {
+ADebrisModelNames g_aDebrisModelNames[2] = {
     { { "mechdebris_01", "mechdebris_02", "mechdebris_03", "mechdebris_04" } },
     { { "fx_iceshred", TNULL, TNULL, TNULL } },
 };
@@ -339,7 +339,7 @@ void AExplosionEffect::ThrowDebris()
         TVector4 vPosition = m_vec00;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         TVector4 vScale(1.5f, 1.5f, 1.5f, 1.0f);
-        const TCHAR **ppNames = lbl_800B82B4[iType].m_apNames;
+        const TCHAR **ppNames = g_aDebrisModelNames[iType].m_apNames;
         TINT iName = 0;
         for (TINT i = 0; i < 10; i++) {
             // The returned vector's temporary is freed after this

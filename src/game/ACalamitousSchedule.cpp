@@ -31,14 +31,14 @@ extern const AAITask s_aStunnedTasks[3] = {
     {0xB1, 0.0f}, {0xAE, 0.0f}, {0xAF, 0.0f},
 };
 
-extern const AAITask lbl_80197EE0[] __asm__("lbl_80197EE0");
-extern const AAITask lbl_80197EE8[] __asm__("lbl_80197EE8");
+extern const AAITask g_aCalamitousCycleTasks[] __asm__("g_aCalamitousCycleTasks");
+extern const AAITask g_aCalamitousSummonTasks[] __asm__("g_aCalamitousSummonTasks");
 
 // The interrupts the stages and the summon can be interrupted by.
 static const TINT s_aiCalamitousTasks[3] = {0xA4, 0xA5, 0xA6};
 
 // The table of schedule definitions at 0x80129E44.
-extern AAIScheduleTable<8> g_oUnk80129E44;
+extern AAIScheduleTable<8> g_oCalamitousSchedules;
 
 TClass *ACalamitousSchedule::GetClass() const { return &ms_oClass; }
 TObject *ACalamitousSchedule::CreateTObject() { return new ACalamitousSchedule(); }
@@ -47,15 +47,15 @@ TObject *ACalamitousSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a
 void ACalamitousSchedule::InitialiseClass()
 {
     const void *pList = s_aiCalamitousTasks;
-    g_oUnk80129E44.m_iFirstId = 0x9F;
-    g_oUnk80129E44.Get(0x9F)->SetSchedule(0x9F, s_aStage1Tasks, 5, pList, 3, "Calamitous_Stage1");
-    g_oUnk80129E44.Get(0xA0)->SetSchedule(0xA0, s_aStage2Tasks, 4, pList, 3, "Calamitous_Stage2");
-    g_oUnk80129E44.Get(0xA1)->SetSchedule(0xA1, s_aStage3Tasks, 3, pList, 3, "Calamitous_Stage3");
-    g_oUnk80129E44.Get(0xA2)->SetSchedule(0xA2, s_aStage4ATasks, 3, pList, 3, "Calamitous_Stage4A");
-    g_oUnk80129E44.Get(0xA3)->SetSchedule(0xA3, s_aStage4BTasks, 2, pList, 3, "Calamitous_Stage4B");
-    g_oUnk80129E44.Get(0xA4)->SetSchedule(0xA4, lbl_80197EE0, 1, TNULL, 0, "Calamitous_Cycle");
-    g_oUnk80129E44.Get(0xA5)->SetSchedule(0xA5, s_aStunnedTasks, 3, pList, 3, "Calamitous_Stunned");
-    g_oUnk80129E44.Get(0xA6)->SetSchedule(0xA6, lbl_80197EE8, 1, pList, 3, "Calamitous_Summon");
+    g_oCalamitousSchedules.m_iFirstId = 0x9F;
+    g_oCalamitousSchedules.Get(0x9F)->SetSchedule(0x9F, s_aStage1Tasks, 5, pList, 3, "Calamitous_Stage1");
+    g_oCalamitousSchedules.Get(0xA0)->SetSchedule(0xA0, s_aStage2Tasks, 4, pList, 3, "Calamitous_Stage2");
+    g_oCalamitousSchedules.Get(0xA1)->SetSchedule(0xA1, s_aStage3Tasks, 3, pList, 3, "Calamitous_Stage3");
+    g_oCalamitousSchedules.Get(0xA2)->SetSchedule(0xA2, s_aStage4ATasks, 3, pList, 3, "Calamitous_Stage4A");
+    g_oCalamitousSchedules.Get(0xA3)->SetSchedule(0xA3, s_aStage4BTasks, 2, pList, 3, "Calamitous_Stage4B");
+    g_oCalamitousSchedules.Get(0xA4)->SetSchedule(0xA4, g_aCalamitousCycleTasks, 1, TNULL, 0, "Calamitous_Cycle");
+    g_oCalamitousSchedules.Get(0xA5)->SetSchedule(0xA5, s_aStunnedTasks, 3, pList, 3, "Calamitous_Stunned");
+    g_oCalamitousSchedules.Get(0xA6)->SetSchedule(0xA6, g_aCalamitousSummonTasks, 1, pList, 3, "Calamitous_Summon");
 }
 
 void ACalamitousSchedule::DeinitialiseClass() {}
@@ -179,10 +179,10 @@ TFLOAT ACalamitousSchedule::UnkStrippedConstant()
 void *ACalamitousSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129E44.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80129E44.m_iFirstId + 8);
+    if (a_iUnk >= g_oCalamitousSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oCalamitousSchedules.m_iFirstId + 8);
     if (bInRange)
-        return g_oUnk80129E44.Get(a_iUnk);
+        return g_oCalamitousSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -194,4 +194,4 @@ TClass ACalamitousSchedule::ms_oClass("ACalamitousSchedule", &AEnemySchedule::ms
                                       0x10000, sizeof(ACalamitousSchedule), 4);
 
 // The schedule definition table at 0x80129E44 (eight records).
-AAIScheduleTable<8> g_oUnk80129E44;
+AAIScheduleTable<8> g_oCalamitousSchedules;

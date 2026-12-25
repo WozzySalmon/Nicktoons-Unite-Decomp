@@ -32,7 +32,7 @@ const TFLOAT AWalkerChains::ms_afHeights[3] = { -0.1f, -0.2f, 0.0f };
 
 // The emitter all chains share and the number of chains using it.
 AParticleEmitter *g_pWalkerChainsEmitter = TNULL;
-TINT lbl_80195D84 = 0;
+TINT g_iChainSoundCounter = 0;
 
 // The rings' tilts: evaluated by the unit's static initialiser.
 TFLOAT g_afChainTilts[3] = { -g_fPi * 0.125f, 0.0f, g_fPi * 0.125f };
@@ -64,7 +64,7 @@ AWalkerChains::AWalkerChains()
 
 AWalkerChains::~AWalkerChains()
 {
-    lbl_80195D84 = 0;
+    g_iChainSoundCounter = 0;
     g_pWalkerChainsEmitter = TNULL;
 }
 
@@ -92,7 +92,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
             // 3 start with the same line.
             m_fTimer -= a_fDeltaTime;
             StartChains(0.5f, ms_afSpeeds);
-            lbl_80195D84++;
+            g_iChainSoundCounter++;
             if (g_pWalkerChainsEmitter == TNULL) {
                 AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     g_strWalkerChainsOrbit, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -143,7 +143,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                         m_apChains[i] = TNULL;
                     }
                 }
-                if (--lbl_80195D84 == 0 && g_pWalkerChainsEmitter) {
+                if (--g_iChainSoundCounter == 0 && g_pWalkerChainsEmitter) {
                     g_pWalkerChainsEmitter->m_pData->m_pSystem->Kill();
                     g_pWalkerChainsEmitter = TNULL;
                 }

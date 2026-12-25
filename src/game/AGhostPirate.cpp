@@ -43,7 +43,7 @@ TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
-extern const TINT lbl_80197CFC;
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);
 
@@ -291,8 +291,8 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
     pChar->m_iMoveProbeFlags = 1;
-    pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
-    pChar->m_iCollisionFlags = lbl_80197CFC | 8;
+    pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
+    pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
 }
 
 void AGhostPirate::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

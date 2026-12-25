@@ -7,7 +7,7 @@
 class ANTWorldEntity;
 
 // The nine counts are another unit's .rodata table (see notes.md).
-extern const TINT lbl_8007FB74[9];
+extern const TINT g_aiPickupPoolSizes[9];
 
 // The singleton at lbl_80195BD0: it owns the array of the six pickups a
 // power pickup can turn into. The functions that build and use it are static
@@ -23,7 +23,7 @@ public:
     ANTWorldEntity **m_apPickups; // 0x4
     TINT m_iCount;                // 0x8
 
-    static ARewardPickups *ms_pSingleton __asm__("lbl_80195BD0");
+    static ARewardPickups *ms_pSingleton __asm__("_14ARewardPickups.ms_pSingleton");
 };
 
 #endif

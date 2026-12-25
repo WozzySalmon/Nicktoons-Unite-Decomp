@@ -14,7 +14,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TPString8.h"
 
-extern const TINT lbl_80197CFC;
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 typedef T2Vector<ATeleportEntry, 8> APropPlayerTeleportList;
 
@@ -170,7 +170,7 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
                 pPlayer->SetTeleportPosition(vDestination);
                 pMotor = pPlayer->m_oComponents.m_pMotor;
             }
-            pPlayer->m_iCollisionFlags = lbl_80197CFC | 0x108;
+            pPlayer->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
             pMotor->SetFacing(GetFacing());
             pMotor->SetMovementLocked(0);
 

@@ -43,8 +43,8 @@ struct ACollisionMaskName {
     TINT m_iValue;         // 0x4
 };
 
-extern const ACollisionMaskName lbl_8004FAB4[] __asm__("lbl_8004FAB4");
-const ACollisionMaskName lbl_8004FAB4[] = {
+extern const ACollisionMaskName g_aCollisionMaskNames[] __asm__("g_aCollisionMaskNames");
+const ACollisionMaskName g_aCollisionMaskNames[] = {
     { "CollisionMask_Allies", 0x1 },
     { "CollisionMask_Enemies", 0x2 },
     { "CollisionMask_Phased", 0x10 },
@@ -63,8 +63,8 @@ void DestroyHitBlocks()
 TINT GetCollisionMask(const TCHAR *a_szName)
 {
     for (TINT i = 0; i <= 4; i++) {
-        if (TStringManager::String8CompareNoCase(a_szName, lbl_8004FAB4[i].m_szName, -1) == 0)
-            return lbl_8004FAB4[i].m_iValue;
+        if (TStringManager::String8CompareNoCase(a_szName, g_aCollisionMaskNames[i].m_szName, -1) == 0)
+            return g_aCollisionMaskNames[i].m_iValue;
     }
     return 0;
 }

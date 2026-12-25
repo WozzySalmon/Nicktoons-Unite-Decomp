@@ -75,8 +75,8 @@ TINT g_iGUIMarginTop = 16;
 TINT g_iGUIMarginLeft = 16;
 TINT g_iGUIMarginRight = 16;
 TINT g_iGUIMarginBottom = 16;
-const TCHAR *lbl_801956EC = "Data/GUI/MngrMenu.ini";
-const TCHAR *lbl_801956F0 = "Data/GUI/StrtMenu.ini";
+const TCHAR *g_szManagerMenuFile = "Data/GUI/MngrMenu.ini";
+const TCHAR *g_szStartMenuFile = "Data/GUI/StrtMenu.ini";
 
 AGUISystem::AGUISystem()
     : m_pScreen(TNULL), m_iUnk8(0), m_iUnk2C(0), m_iUnk30(0), m_pDisplayContext(TNULL),
@@ -283,10 +283,10 @@ TBOOL AGUISystem::IsElementVisible(T2GUIElement *a_pElement)
 }
 
 // Copies of the margins.
-TINT lbl_80196B70 = g_iGUIMarginTop;
-TINT lbl_80196B74 = g_iGUIMarginLeft;
-TINT lbl_80196B78 = g_iGUIMarginRight;
-TINT lbl_80196B7C = g_iGUIMarginBottom;
+TINT g_iMarginTopCopy = g_iGUIMarginTop;
+TINT g_iMarginLeftCopy = g_iGUIMarginLeft;
+TINT g_iMarginRightCopy = g_iGUIMarginRight;
+TINT g_iMarginBottomCopy = g_iGUIMarginBottom;
 
 TMatrix44 lbl_800E8E30(0.47f, -0.74f, 0.47f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 0.0f);

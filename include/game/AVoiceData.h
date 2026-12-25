@@ -37,7 +37,7 @@ public:
     ACharacterVoiceData *m_pPlankton;    // 0x10: APlankton reads it
     ACharacterVoiceData *m_pVlad;    // 0x14: AVlad reads it
 
-    static AVoiceData *ms_pSingleton __asm__("lbl_80195718");
+    static AVoiceData *ms_pSingleton __asm__("_10AVoiceData.ms_pSingleton");
 };
 
 #endif

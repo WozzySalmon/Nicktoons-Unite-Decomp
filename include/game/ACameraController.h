@@ -57,7 +57,7 @@ public:
     TFLOAT m_fUnk14; // 0x14
 };
 
-// The camera controller whose pointer is at lbl_80195960 (ASBL1SandyEscortState
+// The camera controller whose pointer is at g_pCameraController (ASBL1SandyEscortState
 // calls it the state controller). It is an animated world entity: its
 // constructor (fn_7F06FB78) starts with ANTWorldEntityAnimated's, and its code
 // is in game/ACameraController.cpp. It follows the players with the game camera
@@ -123,7 +123,7 @@ public:
 class ACameraController;
 
 // The empty second base of ACameraController, which stores the object in
-// lbl_80195960 after ANTWorldEntityAnimated's constructor and clears it
+// g_pCameraController after ANTWorldEntityAnimated's constructor and clears it
 // after the members' destructors, as TSingleton<T> does (its static member
 // has the address name here, so it can't be TSingleton<ACameraController> itself).
 class ACameraControllerSingleton {
@@ -259,7 +259,7 @@ public:
     TFLOAT m_fRegionBlend; // 0x54C
     TINT m_aiVibrations[4]; // 0x550
 
-    static ACameraController *ms_pSingleton __asm__("lbl_80195960");
+    static ACameraController *ms_pSingleton __asm__("_17ACameraController.ms_pSingleton");
 };
 
 inline ACameraControllerSingleton::ACameraControllerSingleton() { ACameraController::ms_pSingleton = static_cast<ACameraController *>(this); }

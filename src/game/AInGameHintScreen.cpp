@@ -46,7 +46,7 @@ AInGameHintScreen::~AInGameHintScreen()
 void AInGameHintScreen::ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
 {
     if (m_pHintText && m_pFrame && m_pHolder && a_wszHint) {
-        AMenuFont *pFont = AMenuFont::ms_pUnk801956CC;
+        AMenuFont *pFont = AMenuFont::ms_pLargeFont;
         m_pHintText->SetText(pFont, pFont->GetWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
         TFLOAT fWidth, fHeight;
         m_pHintText->GetDimensions(fWidth, fHeight);

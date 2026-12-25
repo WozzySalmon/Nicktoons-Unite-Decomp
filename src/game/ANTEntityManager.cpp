@@ -32,7 +32,7 @@ extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__
 extern void GetEnemyClass(TINT a_iKey);
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern const TFLOAT lbl_80197CF0[2] __asm__("lbl_80197CF0");
+extern const TFLOAT g_afBoundingRadiusScales[2] __asm__("g_afBoundingRadiusScales");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 
@@ -232,7 +232,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     for (TINT i = 0; i < s_iNumModels; i++) {
         if (pModels->HasModel(TString8(s_aszModels[i]))) {
             AModelInstance *pInstance = g_pModelManager->CreateInstance(TString8(s_aszModels[i]));
-            ScaleBoundingRadius(pInstance, lbl_80197CF0[i]);
+            ScaleBoundingRadius(pInstance, g_afBoundingRadiusScales[i]);
             g_pModelManager->DestroyInstance(pInstance);
         }
     }

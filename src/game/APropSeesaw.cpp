@@ -20,27 +20,27 @@ TDEFINE_CLASS(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
 
 // The vector at lbl_8012B160, built in the static initialiser from the four
 // floats after the class's name.
-TVector4 s_vecSeesawUnk8012B160(2.175f, 0.65f, 0.48f, 1.0f);
+TVector4 s_vSeesawHalfSize(2.175f, 0.65f, 0.48f, 1.0f);
 
-extern const TFLOAT g_fUnk80195BF0 __asm__("lbl_80195BF0");
+extern const TFLOAT g_fSeesawRiderMass __asm__("g_fSeesawRiderMass");
 
-extern const TFLOAT g_fUnk80195BF4 __asm__("lbl_80195BF4");
+extern const TFLOAT g_fSeesawImpactThreshold __asm__("g_fSeesawImpactThreshold");
 
-extern const TFLOAT g_fUnk80195BF8 __asm__("lbl_80195BF8");
+extern const TFLOAT g_fSeesawMaxImpactForce __asm__("g_fSeesawMaxImpactForce");
 
-extern const TFLOAT g_fUnk80195BFC __asm__("lbl_80195BFC");
+extern const TFLOAT g_fSeesawFollowSpeedScale __asm__("g_fSeesawFollowSpeedScale");
 
-extern const TFLOAT g_fUnk80195C00 __asm__("lbl_80195C00");
+extern const TFLOAT g_fSeesawFollowStep __asm__("g_fSeesawFollowStep");
 
-extern const TFLOAT g_fUnk80195C04 __asm__("lbl_80195C04");
+extern const TFLOAT g_fSeesawMaxFollowSpeed __asm__("g_fSeesawMaxFollowSpeed");
 
-extern const TFLOAT g_fUnk80195C08 __asm__("lbl_80195C08");
+extern const TFLOAT g_fSeesawMinRiderSpeedY __asm__("g_fSeesawMinRiderSpeedY");
 
-extern TFLOAT g_fUnk80195C0C __asm__("lbl_80195C0C");
+extern TFLOAT g_fSeesawFactorAtRest __asm__("g_fSeesawFactorAtRest");
 
-extern TFLOAT g_fUnk80195C10 __asm__("lbl_80195C10");
+extern TFLOAT g_fSeesawFactorMoving __asm__("g_fSeesawFactorMoving");
 
-extern const TFLOAT g_fUnk80195C14 __asm__("lbl_80195C14");
+extern const TFLOAT g_fSeesawMaxReaction __asm__("g_fSeesawMaxReaction");
 
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
@@ -149,13 +149,13 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
     T2SList<SNode>::Iterator itEnd(m_oList1A0.List()->End());
     for (; it != itEnd; it++) {
         pNode = it;
-        TFLOAT fWeight = g_fUnk80195BF0 * 9.8f;
+        TFLOAT fWeight = g_fSeesawRiderMass * 9.8f;
         fTotal += pNode->m_fPosition * fWeight * a_fDeltaTime;
         if (pNode->m_fImpactSpeed > 0.0f) {
             TFLOAT fTime = pNode->m_fImpactSpeed / a_fDeltaTime;
-            if (fTime > g_fUnk80195BF4) {
-                fTime -= g_fUnk80195BF4;
-                fTime = TMath::Min(g_fUnk80195BF8, fTime);
+            if (fTime > g_fSeesawImpactThreshold) {
+                fTime -= g_fSeesawImpactThreshold;
+                fTime = TMath::Min(g_fSeesawMaxImpactForce, fTime);
                 if (pNode->m_fPosition < 0.0f)
                     fTime = -fTime;
                 fTotal += fTime;
@@ -178,19 +178,19 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         pNode = (SNode *)m_oList1A0.List()->PopBack();
         if ((pNode->m_fPosition < 0.0f && m_fTurnSpeed >= 0.0f) ||
             (pNode->m_fPosition >= 0.0f && m_fTurnSpeed < 0.0f)) {
-            TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fTurnSpeed * pNode->m_fPosition));
+            TFLOAT fScale = TMath::Min(g_fSeesawMaxFollowSpeed, TMath::Abs(m_fTurnSpeed * pNode->m_fPosition));
             TVector4 oVec;
             AMotorComponentView *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             TVector4 oPos;
             pMotor->GetVelocity(oPos);
-            if (oPos.y > -fScale * g_fUnk80195BFC) {
-                oPos.y = -fScale * g_fUnk80195BFC;
-                if (oPos.y < g_fUnk80195C08)
-                    oPos.y = g_fUnk80195C08;
+            if (oPos.y > -fScale * g_fSeesawFollowSpeedScale) {
+                oPos.y = -fScale * g_fSeesawFollowSpeedScale;
+                if (oPos.y < g_fSeesawMinRiderSpeedY)
+                    oPos.y = g_fSeesawMinRiderSpeedY;
                 pMotor->SetVelocity(oPos);
             }
             pNode->m_pEntity->GetPosition(oVec);
-            oVec.y -= fScale * a_fDeltaTime * g_fUnk80195C00;
+            oVec.y -= fScale * a_fDeltaTime * g_fSeesawFollowStep;
             pNode->m_pEntity->SetPosition(oVec);
         }
         m_oList19C.List()->PushBack(pNode);
@@ -273,10 +273,10 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
 
     SetVisible(1);
     ResetComponents();
-    SetHalfSize(s_vecSeesawUnk8012B160);
+    SetHalfSize(s_vSeesawHalfSize);
 
     m_pBarrier = static_cast<AAvoidanceBarrier *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AAvoidanceBarrier::ms_oClass));
-    m_pBarrier->SetHalfSize(s_vecSeesawUnk8012B160 * 1.2f);
+    m_pBarrier->SetHalfSize(s_vSeesawHalfSize * 1.2f);
 }
 
 void APropSeesaw::PostCreate()
@@ -377,13 +377,13 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
     bool bPositive = (oVec.x >= 0.0f && fUnk174 > 0.0f) || (oVec.x < 0.0f && fUnk174 < 1.0f);
     if (bPositive && !bNegative) {
         if (fabs(m_fTurnSpeed) <= g_fEpsilon)
-            fFactor = g_fUnk80195C0C;
+            fFactor = g_fSeesawFactorAtRest;
         else
-            fFactor = g_fUnk80195C10;
+            fFactor = g_fSeesawFactorMoving;
     }
     fDiff = fDiff * (1.0f - fFactor);
-    fDiff = TMath::Max(fDiff, -g_fUnk80195C14);
-    fDiff = TMath::Min(fDiff, g_fUnk80195C14);
+    fDiff = TMath::Max(fDiff, -g_fSeesawMaxReaction);
+    fDiff = TMath::Min(fDiff, g_fSeesawMaxReaction);
     return TVector4(0.0f, fDiff, 0.0f, -1.0f);
 }
 

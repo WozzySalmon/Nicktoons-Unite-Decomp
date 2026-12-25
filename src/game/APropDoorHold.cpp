@@ -12,7 +12,7 @@
 TDEFINE_CLASS(APropDoorHold, APropDoor, 0x10000, 16);
 
 extern TPString8 g_strAnimOpen __asm__("g_strAnimOpen");
-extern const TFLOAT g_fUnk80197FF0 __asm__("lbl_80197FF0");
+extern const TFLOAT g_fDoorHoldTime __asm__("g_fDoorHoldTime");
 
 APropDoorHold::APropDoorHold()
 {
@@ -69,7 +69,7 @@ void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
                 TINT iCompare = TPString8(m_apHolders[i]->m_strEntityName).GetString8().CompareNoCase(
                     TPString8(a_pUnk->m_strEntityName).GetString8().m_pBuffer, -1);
                 if (iCompare == 0)
-                    m_afHoldTimes[i] = g_fUnk80197FF0;
+                    m_afHoldTimes[i] = g_fDoorHoldTime;
             }
         }
     }

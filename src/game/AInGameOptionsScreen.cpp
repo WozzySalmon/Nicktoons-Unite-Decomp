@@ -94,7 +94,7 @@ void AInGameOptionsScreen::Open()
 
     if (m_iOpenedFromPause == 1) {
         AGUIMenuToggleRecord oEntry;
-        oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
+        oEntry.m_pFont = AMenuFont::ms_pMediumFont;
         oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
@@ -110,7 +110,7 @@ void AInGameOptionsScreen::Open()
 
     {
         AGUIMenuToggleRecord oEntry;
-        oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
+        oEntry.m_pFont = AMenuFont::ms_pMediumFont;
         oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
@@ -140,7 +140,7 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
         oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
-        oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_pFont = AMenuFont::ms_pMediumFont;
         oRecord.m_fTextScale = pLook->m_fTextScale;
         oRecord.m_fScale = pLook->m_fHeightScale;
         m_pSoundVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
@@ -164,7 +164,7 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
         oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
-        oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_pFont = AMenuFont::ms_pMediumFont;
         oRecord.m_fTextScale = pLook->m_fTextScale;
         oRecord.m_fScale = pLook->m_fHeightScale;
         m_pMusicVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);

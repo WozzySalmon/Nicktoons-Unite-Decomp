@@ -37,7 +37,7 @@ struct AModelTRBHeader {
 };
 
 // The "Materials" symbol: a header of four words and then the material
-// table that is copied to lbl_8010DBA0.
+// table that is copied to g_aMaterialTable.
 struct AMaterialTableHeader {
     TUINT32 m_uiUnk00;       // 0x0
     TUINT32 m_uiUnk04;       // 0x4
@@ -79,7 +79,7 @@ public:
     virtual ~AModelLoader();
 
     // The two callbacks TModel installs (OpenToshi's names): plain function
-    // pointers (lbl_801960D4, lbl_801960D8), so they are static members.
+    // pointers (g_pfnMaterialCallback, g_pfnTextureCallback), so they are static members.
     static void AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser);
     static TBOOL AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel);
     TBOOL LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser);

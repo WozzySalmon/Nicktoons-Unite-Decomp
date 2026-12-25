@@ -46,9 +46,9 @@ extern TPString8 g_strStunnedLp __asm__("g_strStunnedLp");
 
 extern TPString8 g_strStunnedWalk __asm__("g_strStunnedWalk");
 
-extern TFLOAT lbl_801973D8 __asm__("lbl_801973D8");
+extern TFLOAT g_fFentonAttackCos __asm__("g_fFentonAttackCos");
 
-extern TINT lbl_801973DC __asm__("lbl_801973DC");
+extern TINT g_iFentonAttackCosReady __asm__("g_iFentonAttackCosReady");
 
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 
@@ -230,11 +230,11 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
             iType = 0x1F;
         vUp.Multiply(3.0f);
         m_oComponents.m_pMotor->Push(vUp, 0.15f, -15.0f);
-        if (lbl_801973DC == 0) {
-            lbl_801973D8 = cosf(DegreesToRadians(35.0f));
-            lbl_801973DC = 1;
+        if (g_iFentonAttackCosReady == 0) {
+            g_fFentonAttackCos = cosf(DegreesToRadians(35.0f));
+            g_iFentonAttackCosReady = 1;
         }
-        MeleeAttack(GetFacing(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);
+        MeleeAttack(GetFacing(), 2.0f, g_fFentonAttackCos, iType, 1, TVector4::VEC_ZERO);
     } else if (pEvent->m_strName == g_strImpactEnd) {
         m_oComponents.m_pMotor->SetSlidingDisabled(1);
     }

@@ -71,7 +71,7 @@ TDEFINE_CLASS(AInputMapManager, TObject, 0x10000, 4);
 template <> AInputMapManager *TSingleton<AInputMapManager>::ms_pSingleton = TNULL;
 
 // The controls file, read by ReadControlsData.
-const TCHAR *lbl_801956B0 = "Data/Options/Controls_GC.ini";
+const TCHAR *g_szControlsFile = "Data/Options/Controls_GC.ini";
 
 // "Controls" follows that string in the original's .rodata, and no code
 // reads it: a string of a function the linker removed (TSTRIPPED,
@@ -118,7 +118,7 @@ TBOOL AInputMapManager::ReadControlsData()
     PPropertyReader oReader;
     PProperties oProperties;
 
-    TBOOL bLoaded = oReader.Load(TString8(lbl_801956B0), oProperties, TFALSE);
+    TBOOL bLoaded = oReader.Load(TString8(g_szControlsFile), oProperties, TFALSE);
     if (!bLoaded)
         return TFALSE;
 

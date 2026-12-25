@@ -19,10 +19,10 @@
 // --- The hint text (0x64 bytes): the text of the GUI, drawn with a jitter ---
 
 // The wobble the hint is drawn with: every frame it moves the two offsets
-// (lbl_80195D28 and lbl_80195D2C).
-AWanderingValue g_oUnk8012CEF4(8.0f, 2.0f, 2.0f, 30.0f);
-TFLOAT g_fUnk80195D28 __asm__("lbl_80195D28") = 0.0f;
-TFLOAT g_fUnk80195D2C __asm__("lbl_80195D2C") = 0.0f;
+// (g_fShakeAngle and g_fShakeOffset).
+AWanderingValue g_oUpgradeTextWander(8.0f, 2.0f, 2.0f, 30.0f);
+TFLOAT g_fShakeAngle __asm__("g_fShakeAngle") = 0.0f;
+TFLOAT g_fShakeOffset __asm__("g_fShakeOffset") = 0.0f;
 
 // Two random offsets in [-1, 1) for the drawing of the text. Inline: only
 // the drawing callback's address is taken, so GCC writes it out at the end
@@ -39,10 +39,10 @@ public:
     virtual void Render() { RenderWithCallback((void *)ShakeUpgradeTextCallback); }
     virtual void Tick(TFLOAT a_fDeltaTime)
     {
-        g_oUnk8012CEF4.Update(a_fDeltaTime);
-        g_fUnk80195D28 = a_fDeltaTime * 4.0f + g_fUnk80195D28;
-        g_fUnk80195D2C = a_fDeltaTime * g_oUnk8012CEF4.m_fValue + g_fUnk80195D2C;
-        TMath_NormaliseAngle(&g_fUnk80195D28);
+        g_oUpgradeTextWander.Update(a_fDeltaTime);
+        g_fShakeAngle = a_fDeltaTime * 4.0f + g_fShakeAngle;
+        g_fShakeOffset = a_fDeltaTime * g_oUpgradeTextWander.m_fValue + g_fShakeOffset;
+        TMath_NormaliseAngle(&g_fShakeAngle);
     }
 };
 
@@ -301,4 +301,4 @@ TINT AUpgradeListsPanel::GetAnswer()
     return m_iResult;
 }
 
-// The original's static initialiser also makes the wobble (g_oUnk8012CEF4).
+// The original's static initialiser also makes the wobble (g_oUpgradeTextWander).

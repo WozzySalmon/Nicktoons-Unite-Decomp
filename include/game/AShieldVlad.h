@@ -34,7 +34,7 @@ public:
 
 // The shield's pooled name and the height offset used by its slots.
 extern TPString8 g_strFxVladshield __asm__("g_strFxVladshield");
-extern const TFLOAT lbl_80198384;
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 inline const TCHAR *AShieldVlad::UnkStripped() { return ""; }
 

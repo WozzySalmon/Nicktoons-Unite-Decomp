@@ -27,9 +27,9 @@
 #include "game/AEscortWaypointView.h"
 #include "game/ACharacterSearchCallback.h"
 
-extern const TFLOAT lbl_80195CC8;
+extern const TFLOAT g_fFollowRadiusMin;
 
-extern const TFLOAT lbl_80195CCC;
+extern const TFLOAT g_fFollowRadiusMax;
 
 extern const TINT g_iMaxInt;
 
@@ -194,7 +194,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
 
     if (pPlayer != TNULL) {
         TINT iRange = GetClosestSlot(pPlayers, iFound, &((ANTWorldEntity *)m_pOwner)->m_vTranslation.x);
-        TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(lbl_80195CC8, lbl_80195CCC);
+        TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_fFollowRadiusMin, g_fFollowRadiusMax);
         TVector4 vDir;
         if (ClaimSlot(pPlayers, iFound, vDir, iRange, m_pOwner, fRadius) != -1) {
             m_iFollowSlot = iFound;

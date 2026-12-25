@@ -6,7 +6,7 @@
 #include "game/AAIBehaviour.h"
 
 // A constant built by another unit: the default recoil tasks.
-extern const TINT lbl_801981B0 __asm__("lbl_801981B0");
+extern const TINT g_iGorillaRecoilInterrupt __asm__("g_iGorillaRecoilInterrupt");
 
 TClass *AGorillaSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGorillaSchedule::CreateTObject() { return new AGorillaSchedule(); }
@@ -14,8 +14,8 @@ TObject *AGorillaSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pP
 
 AGorillaSchedule::AGorillaSchedule()
 {
-    AppendCustomInterruptToSchedule(1, &lbl_801981B0, 1);
-    AppendCustomInterruptToSchedule(0, &lbl_801981B0, 1);
+    AppendCustomInterruptToSchedule(1, &g_iGorillaRecoilInterrupt, 1);
+    AppendCustomInterruptToSchedule(0, &g_iGorillaRecoilInterrupt, 1);
 }
 
 void AGorillaSchedule::InitialiseClass()
@@ -24,8 +24,8 @@ void AGorillaSchedule::InitialiseClass()
     static const AAITask s_aRecoilTasks[5] = {
         {7, 0.0f}, {9, 0.8f}, {0x99, 1.67f}, {0, 0.0f}, {5, 3.0f},
     };
-    g_oUnk8012C884.m_iFirstId = 0x88;
-    g_oUnk8012C884.Get(0x88)->SetSchedule(0x88, s_aRecoilTasks, 5, &lbl_801981B0, 1, "GorillaSchedule_Recoil");
+    g_oGorillaSchedules.m_iFirstId = 0x88;
+    g_oGorillaSchedules.Get(0x88)->SetSchedule(0x88, s_aRecoilTasks, 5, &g_iGorillaRecoilInterrupt, 1, "GorillaSchedule_Recoil");
 }
 
 void AGorillaSchedule::DeinitialiseClass() {}
@@ -88,10 +88,10 @@ TBOOL AGorillaSchedule::HasTaskTimedOut()
 void *AGorillaSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk8012C884.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk8012C884.m_iFirstId + 1);
+    if (a_iUnk >= g_oGorillaSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oGorillaSchedules.m_iFirstId + 1);
     if (bInRange)
-        return g_oUnk8012C884.Get(a_iUnk);
+        return g_oGorillaSchedules.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);
 }
 
@@ -102,4 +102,4 @@ TClass AGorillaSchedule::ms_oClass("AGorillaSchedule", &AAISchedule::ms_oClass,
                                    AGorillaSchedule::DeinitialiseClass,
                                    0x10000, sizeof(AGorillaSchedule), 4);
 
-AAIScheduleTable<1> g_oUnk8012C884;
+AAIScheduleTable<1> g_oGorillaSchedules;

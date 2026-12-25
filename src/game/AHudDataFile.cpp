@@ -8,7 +8,7 @@
 #include "toshi/TMemory.h"
 
 TTRB *g_pHudDataTRB = TNULL;
-void *lbl_8019565C = TNULL;
+void *g_pHudDataView __asm__("_8AHudData.ms_pSingleton") = TNULL;
 
 extern "C" void LoadHudData()
 {
@@ -18,7 +18,7 @@ extern "C" void LoadHudData()
             delete g_pHudDataTRB;
         g_pHudDataTRB = TNULL;
     } else {
-        lbl_8019565C = g_pHudDataTRB->GetSymbolAddress("Main");
+        g_pHudDataView = g_pHudDataTRB->GetSymbolAddress("Main");
     }
 }
 
@@ -27,5 +27,5 @@ extern "C" void FreeHudData()
     if (g_pHudDataTRB)
         delete g_pHudDataTRB;
     g_pHudDataTRB = TNULL;
-    lbl_8019565C = TNULL;
+    g_pHudDataView = TNULL;
 }

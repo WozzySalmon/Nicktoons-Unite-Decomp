@@ -15,7 +15,7 @@
 
 // The manager singleton, and the two globals the collision call uses.
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern const TINT lbl_80198068 __asm__("lbl_80198068");
+extern const TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 
 TDEFINE_CLASS(AProjectileCrockerSpawnGrunt, AProjectile, 0x10000, 16);
 
@@ -83,7 +83,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, vDirection, fDistance, &oHits, m_pShooter->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
+            m_vPosition, vDirection, fDistance, &oHits, m_pShooter->m_pUnk30, TNULL, 0, -0x93, g_uiProjectileHitMask);
         if (pHit) {
             TINT iType = GetGruntType(m_pShooter);
             if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))

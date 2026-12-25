@@ -23,9 +23,9 @@ extern TPString8 g_strAirRing;
 
 extern TPString8 g_strAirTrail;
 
-extern TINT lbl_80198068;
+extern TINT g_uiProjectileHitMask;
 
-extern const TFLOAT lbl_8019806C;
+extern const TFLOAT g_fDebrisLifeTime;
 
 extern const TFLOAT g_fHalfPi;
 
@@ -119,7 +119,7 @@ void AProjectileAirBlastGrenade::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 {
-    if (lbl_8019806C == m_fLifeTime) {
+    if (g_fDebrisLifeTime == m_fLifeTime) {
         m_oRef40->SetVisible(1);
         m_oRef44->SetVisible(1);
     }
@@ -156,7 +156,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vPrev, vDelta, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0x28, iFlags, lbl_80198068);
+        vPrev, vDelta, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0x28, iFlags, g_uiProjectileHitMask);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {

@@ -158,7 +158,7 @@ extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 
 extern const TFLOAT g_fSqrt2 __asm__("g_fSqrt2");
 
-extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
+extern TFLOAT g_fCollisionSkin __asm__("g_fCollisionSkin");
 
 void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 
@@ -208,7 +208,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
         if (pHit == TNULL) {
             ASteepMoveFunctor oGroundFilter;
             oGroundFilter.m_pHits = a_pHits;
-            fRadius += g_fUnk801959A8;
+            fRadius += g_fCollisionSkin;
             pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
                 vEnd, *GetHalfSize(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pCollision, &oGroundFilter, 0,
                 m_iCollisionFlags, 4);

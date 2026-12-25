@@ -96,8 +96,8 @@ void AShieldTimmy::Tick(TFLOAT a_fDeltaTime)
                     vDirection.Normalise();
 
                     TVector4 vPosition = GetTranslation();
-                    vPosition.y += lbl_80198384;
-                    TVector4 vOffset = vDirection * lbl_80198388;
+                    vPosition.y += g_fShieldHeight;
+                    TVector4 vOffset = vDirection * g_fShieldForwardOffset;
                     pParticle->SetPosition(vPosition + vOffset);
 
                     ATimmyImpactSpark *pEntry = g_oShieldTimmyFreeList.PopBack();
@@ -115,7 +115,7 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
     AShield::SetPosition(a_rcPosition);
 
     TVector4 vPosition = a_rcPosition;
-    vPosition.y += lbl_80198384;
+    vPosition.y += g_fShieldHeight;
     ATimmySparkList::Iterator it = m_oList.Begin();
     while (it != m_oList.End()) {
         AParticle *pParticle = it->m_pParticle;

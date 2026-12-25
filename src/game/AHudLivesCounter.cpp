@@ -77,7 +77,7 @@ AHudLivesCounter::AHudLivesCounter()
     FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
 
     m_pNumber = new AGUIFadingText();
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
+    AMenuFont *pFont = AMenuFont::ms_pMediumFont;
     m_iFont = (TINT)pFont;
     m_pNumber->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszNumber, 1.0f));
     m_pNumber->SetAttachment(4, 4);

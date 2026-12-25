@@ -11,7 +11,7 @@
 #include "toshi/TMemory.h"
 
 extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT lbl_80195A40 __asm__("lbl_80195A40");
+extern const TFLOAT g_fFollowDistance __asm__("g_fFollowDistance");
 
 // The fan's angle (a static of this unit).
 static TFLOAT s_fFanAngle = g_fPi * 0.8f;
@@ -77,9 +77,9 @@ void AFollowPositions::UpdatePositions()
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
     if (fReach > 0.15f)
-        vForward *= fReach + lbl_80195A40;
+        vForward *= fReach + g_fFollowDistance;
     else
-        vForward *= lbl_80195A40;
+        vForward *= g_fFollowDistance;
     if (GetNumFollowers() <= 1)
         vForward.RotateY(g_fPi);
     else

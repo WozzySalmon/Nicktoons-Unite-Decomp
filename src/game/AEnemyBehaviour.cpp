@@ -30,8 +30,8 @@ TBOOL IsAnyInChains(APlayerManager *a_pPlayers) __asm__("IsAnyInChains__14APlaye
 TBOOL AreAllControlledDead(APlayerManager *a_pPlayers) __asm__("AreAllControlledDead__14APlayerManager");
 TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPossessing__14APlayerManager");
 
-extern TINT g_iUnk80195CC4 __asm__("lbl_80195CC4");
-extern TFLOAT g_fUnk80195ADC __asm__("lbl_80195ADC");
+extern TINT g_iFriendlyFireOff __asm__("g_iFriendlyFireOff");
+extern TFLOAT g_fForgiveAttackTime __asm__("g_fForgiveAttackTime");
 extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 extern const TFLOAT g_fPi __asm__("g_fPi");
 
@@ -76,12 +76,12 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
                 return a_pEntity->IsDead();
             return a_pEntity->IsDead();
         }
-        if (g_iUnk80195CC4 == 0) {
+        if (g_iFriendlyFireOff == 0) {
             if (!GetOwner()->IsA(&AEnemyBoss::ms_oClass)) {
                 TBOOL bFlag = IsBehaviourFlagSet(4);
                 if (bFlag)
                     return a_pEntity->IsDead();
-                if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fTimeSinceAttack > g_fUnk80195ADC) &&
+                if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fTimeSinceAttack > g_fForgiveAttackTime) &&
                     a_pEntity->IsDead() == 0)
                     goto players;
                 goto friends;
@@ -338,7 +338,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
         if (pSender != TNULL)
             pEnemy->StartKnockback(GetAttackKnockback(a_iId), &(pEnemy->GetTranslation() - pSender->GetTranslation()));
     }
-    if (g_iUnk80195CC4 == 1)
+    if (g_iFriendlyFireOff == 1)
         SetSelectedEnemy(FindPlayerNode(a_iId));
     if ((TUINT)(a_iId - 8) > 5)
         OnAttackedByPlayer((TINT)a_pSender, a_iId, (TINT)&a_rcUnk);

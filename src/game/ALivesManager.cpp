@@ -43,7 +43,7 @@ void ALivesManager::AddLives(TINT a_iValue)
 
 void ALivesManager::RemoveLives(TINT a_iValue)
 {
-    if (ms_bUnk80195D10 == 0) {
+    if (ms_bInfiniteLives == 0) {
         m_iLives -= a_iValue;
         StoreToSave();
     }
@@ -67,12 +67,12 @@ TBOOL ALivesManager::IsOut()
 
 TINT ALivesManager::GetLives()
 {
-    return ms_bUnk80195D10 != 0 ? 99 : m_iLives;
+    return ms_bInfiniteLives != 0 ? 99 : m_iLives;
 }
 
 void ALivesManager::SetInfiniteLives(TBOOL a_bValue)
 {
-    ms_bUnk80195D10 = a_bValue;
+    ms_bInfiniteLives = a_bValue;
 }
 
 void ALivesManager::StoreToSave()

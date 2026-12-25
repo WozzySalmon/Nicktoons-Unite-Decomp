@@ -174,9 +174,9 @@ void AGoddardSlotSelect::OnInsertion()
             iLevel = 12;
 
         oRecord = AGUISaveSlotRecord();
-        oRecord.m_p00 = AMenuFont::ms_pUnk801956CC;
-        oRecord.m_p04 = AMenuFont::ms_pUnk801956C4;
-        oRecord.m_p08 = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_p00 = AMenuFont::ms_pLargeFont;
+        oRecord.m_p04 = AMenuFont::ms_pMediumFont;
+        oRecord.m_p08 = AMenuFont::ms_pMediumFont;
         oRecord.m_p0C = AMenuFont::ms_pSingleton;
         oRecord.m_p10 = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
         oRecord.m_p14 = T2GUITextureSectionManager_GetTextureSection(GetLevelIcon(iLevel));

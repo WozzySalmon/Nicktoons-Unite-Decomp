@@ -21,9 +21,9 @@ struct ASaveSlotLevel {
     const TCHAR *m_szIcon;
 };
 
-extern const ASaveSlotLevel g_aUnk80045010[16];
+extern const ASaveSlotLevel g_aSaveSlotLevels[16];
 
-const ASaveSlotLevel g_aUnk80045010[16] = {
+const ASaveSlotLevel g_aSaveSlotLevels[16] = {
     { 0x9A, 0, "DP1" },
     { 0x9B, 1, "DP2" },
     { 0x9C, 2, "DP3" },
@@ -82,9 +82,9 @@ void ASaveSlotScreen::Open()
             iLevel = 12;
 
         oRecord = AGUISaveSlotRecord();
-        oRecord.m_p00 = AMenuFont::ms_pUnk801956CC;
-        oRecord.m_p04 = AMenuFont::ms_pUnk801956C4;
-        oRecord.m_p08 = AMenuFont::ms_pUnk801956C4;
+        oRecord.m_p00 = AMenuFont::ms_pLargeFont;
+        oRecord.m_p04 = AMenuFont::ms_pMediumFont;
+        oRecord.m_p08 = AMenuFont::ms_pMediumFont;
         oRecord.m_p0C = AMenuFont::ms_pSingleton;
         oRecord.m_p10 = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
         oRecord.m_p14 = T2GUITextureSectionManager_GetTextureSection(GetLevelIcon(iLevel));
@@ -198,7 +198,7 @@ void SaveSlotChosenCallback(void *a_pData)
 
 TINT GetLevelText(TINT a_iLevel)
 {
-    const ASaveSlotLevel *pLevel = g_aUnk80045010;
+    const ASaveSlotLevel *pLevel = g_aSaveSlotLevels;
     for (TINT i = 0; i < 16; i++, pLevel++) {
         if (pLevel->m_iLevel == a_iLevel)
             return pLevel->m_iText;
@@ -208,7 +208,7 @@ TINT GetLevelText(TINT a_iLevel)
 
 const TCHAR *GetLevelIcon(TINT a_iLevel)
 {
-    const ASaveSlotLevel *pLevel = g_aUnk80045010;
+    const ASaveSlotLevel *pLevel = g_aSaveSlotLevels;
     for (TINT i = 0; i < 16; i++, pLevel++) {
         if (pLevel->m_iLevel == a_iLevel)
             return pLevel->m_szIcon;

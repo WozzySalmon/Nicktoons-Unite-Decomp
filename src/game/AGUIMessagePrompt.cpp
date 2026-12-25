@@ -102,8 +102,8 @@ void AGUIMessagePrompt::UpdatePrompt()
         m_strPrompt = TS16_LITERAL("\000 \000");
         m_strPrompt += (const TWCHAR *)iAction;
     }
-    TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strPrompt.GetString(0), 1.0f);
-    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
+    TFLOAT fWidth = AMenuFont::ms_pMediumFont->GetWidth(m_strPrompt.GetString(0), 1.0f);
+    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pMediumFont, fWidth);
     m_pText->SetText(m_strPrompt.GetString(0));
 }
 

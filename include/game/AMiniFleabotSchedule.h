@@ -29,6 +29,6 @@ public:
 };
 
 // The schedule definitions filled by InitialiseClass.
-extern AAIScheduleTable<2> g_oUnk80129520;
+extern AAIScheduleTable<2> g_oMiniFleabotSchedules;
 
 #endif

@@ -73,7 +73,7 @@ public:
 
 // The pictures and movies, in the order they are shown. One array: six
 // separate pointers would be in .sdata.
-static const TCHAR *s_apszNames[6] __asm__("lbl_800B6F60") = {
+static const TCHAR *s_apszNames[6] __asm__("s_apszNames") = {
     "bkg_Legal_NTU_NTSC_ENG",
     "Nick_NTSC",
     "THQ_NTSC",

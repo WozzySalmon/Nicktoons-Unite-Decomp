@@ -23,69 +23,69 @@ AVibratorManager *AVibratorManager::ms_pSingleton = TNULL;
 // The ten controller-glyph tables in this unit's .data. The first has four
 // records, the others two; the values are the floats the game uses for the
 // button prompts (0.25, 0.5, 0.75, 0.1, 0.2, 0.3, 0.4, 0.6, 0.3, 0.6, 0.9).
-static AVibrationStep s_aUnk7F02FAC8Glyphs0[4] = {
+static AVibrationStep s_aVibrationWave[4] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.25f, { 0, 0, 0, 1 } },
     { 0.50f, { 0, 0, 0, 0 } },
     { 0.75f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs1[2] = {
+static AVibrationStep s_aVibration100ms[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.10f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs2[2] = {
+static AVibrationStep s_aVibration200ms[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.20f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs3[2] = {
+static AVibrationStep s_aVibration300ms[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.30f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs4[2] = {
+static AVibrationStep s_aVibration200msB[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.20f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs5[2] = {
+static AVibrationStep s_aVibration400ms[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.40f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs6[2] = {
+static AVibrationStep s_aVibration600ms[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.60f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs7[2] = {
+static AVibrationStep s_aVibration300msB[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.30f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs8[2] = {
+static AVibrationStep s_aVibration600msB[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.60f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationStep s_aUnk7F02FAC8Glyphs9[2] = {
+static AVibrationStep s_aVibration900ms[2] = {
     { 0.00f, { 0, 0, 0, 0 } },
     { 0.90f, { 0, 0, 0, 2 } },
 };
 
-static AVibrationPattern s_aUnk7F02FAC8Table[10] = {
-    { s_aUnk7F02FAC8Glyphs0, 4 },
-    { s_aUnk7F02FAC8Glyphs1, 2 },
-    { s_aUnk7F02FAC8Glyphs2, 2 },
-    { s_aUnk7F02FAC8Glyphs3, 2 },
-    { s_aUnk7F02FAC8Glyphs4, 2 },
-    { s_aUnk7F02FAC8Glyphs5, 2 },
-    { s_aUnk7F02FAC8Glyphs6, 2 },
-    { s_aUnk7F02FAC8Glyphs7, 2 },
-    { s_aUnk7F02FAC8Glyphs8, 2 },
-    { s_aUnk7F02FAC8Glyphs9, 2 },
+static AVibrationPattern s_aVibrationPatterns[10] = {
+    { s_aVibrationWave, 4 },
+    { s_aVibration100ms, 2 },
+    { s_aVibration200ms, 2 },
+    { s_aVibration300ms, 2 },
+    { s_aVibration200msB, 2 },
+    { s_aVibration400ms, 2 },
+    { s_aVibration600ms, 2 },
+    { s_aVibration300msB, 2 },
+    { s_aVibration600msB, 2 },
+    { s_aVibration900ms, 2 },
 };
 
 void RunScript(TINT a_i0, TINT a_i1) __asm__("RunScript__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
@@ -378,8 +378,8 @@ TVibrator *AVibratorManager::TakeVibrator()
 TBOOL AVibratorManager::GetPattern(TUINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount)
 {
     if (a_iIndex <= 9) {
-        *a_ppSounds = s_aUnk7F02FAC8Table[a_iIndex].m_pSounds;
-        *a_pCount = s_aUnk7F02FAC8Table[a_iIndex].m_iCount;
+        *a_ppSounds = s_aVibrationPatterns[a_iIndex].m_pSounds;
+        *a_pCount = s_aVibrationPatterns[a_iIndex].m_iCount;
         return TTRUE;
     }
     *a_ppSounds = TNULL;

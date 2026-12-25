@@ -19,11 +19,11 @@
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
-extern const TFLOAT lbl_80198388;
+extern const TFLOAT g_fShieldForwardOffset;
 
 // The animated value every wave's update reads in one place (a static of
 // this unit).
-static ALinearPair s_oUnk7F1E8978(0.0f, -0.5f);
+static ALinearPair s_oPlanktonScrollCurve(0.0f, -0.5f);
 
 APlanktonShockwave::APlanktonShockwave()
     : m_fTime(0.0f), m_fGrowth(0.0f), m_fRadius(0.0f), m_oScroll(0.25f, 0.0f)
@@ -122,7 +122,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
         fValue = 0.0f;
     m_oScroll.Set(fValue, 0.0f);
     m_oScroll.Update(a_fDeltaTime);
-    m_aoRefs[0]->SetFXMeshValues(s_oUnk7F1E8978.m_fValue1, 0, s_oUnk7F1E8978.m_fValue2, 0);
+    m_aoRefs[0]->SetFXMeshValues(s_oPlanktonScrollCurve.m_fValue1, 0, s_oPlanktonScrollCurve.m_fValue2, 0);
 
     TFLOAT fRadius = m_fRadius * 2.4974401f;
     TFLOAT fMin;
@@ -146,7 +146,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
                 vDir -= vShield;
                 vDir.w = 0.0f;
                 vDir.Normalise();
-                TVector4 vTarget = vShield + vDir * lbl_80198388;
+                TVector4 vTarget = vShield + vDir * g_fShieldForwardOffset;
                 pShield->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &vTarget);
             }
         } else if (pPlayer->GetPhasedOut() == TNULL) {
@@ -176,7 +176,7 @@ TBOOL APlanktonShockwave::IsActive()
 
 void UpdateWaveScroll(TFLOAT a_fDeltaTime)
 {
-    s_oUnk7F1E8978.Update(a_fDeltaTime);
+    s_oPlanktonScrollCurve.Update(a_fDeltaTime);
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

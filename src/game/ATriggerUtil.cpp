@@ -9,7 +9,7 @@
 #include "game/ANTWorldEntity.h"
 
 // The free target nodes.
-T2SList<ATriggerUtilNode> lbl_80197400;
+T2SList<ATriggerUtilNode> g_oFreeTriggerNodes;
 
 ATriggerUtilNode *NewTriggerNode();
 
@@ -26,7 +26,7 @@ ATriggerUtil::ATriggerUtil()
 ATriggerUtil::~ATriggerUtil()
 {
     while (!m_oList.IsEmpty())
-        lbl_80197400.PushBack(m_oList.PopBack());
+        g_oFreeTriggerNodes.PushBack(m_oList.PopBack());
 }
 
 void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
@@ -110,7 +110,7 @@ void ATriggerUtil::ClearTargets()
         it++;
     }
     while (!m_oList.IsEmpty())
-        lbl_80197400.PushBack(m_oList.PopBack());
+        g_oFreeTriggerNodes.PushBack(m_oList.PopBack());
 }
 
 void InitNodePool()
@@ -122,20 +122,20 @@ void InitNodePool()
 void FillNodePool()
 {
     for (TINT i = 0; i < 0x80; i++)
-        lbl_80197400.PushBack(new ATriggerUtilNode);
+        g_oFreeTriggerNodes.PushBack(new ATriggerUtilNode);
 }
 
 void DestroyNodePool()
 {
-    while (!lbl_80197400.IsEmpty())
-        delete static_cast<ATriggerUtilNode *>(lbl_80197400.PopBack());
+    while (!g_oFreeTriggerNodes.IsEmpty())
+        delete static_cast<ATriggerUtilNode *>(g_oFreeTriggerNodes.PopBack());
 }
 
 ATriggerUtilNode *NewTriggerNode()
 {
-    if (lbl_80197400.IsEmpty())
+    if (g_oFreeTriggerNodes.IsEmpty())
         FillNodePool();
-    return static_cast<ATriggerUtilNode *>(lbl_80197400.PopBack());
+    return static_cast<ATriggerUtilNode *>(g_oFreeTriggerNodes.PopBack());
 }
 
 ANTWorldEntity *ATriggerUtil::GetFirstTarget()

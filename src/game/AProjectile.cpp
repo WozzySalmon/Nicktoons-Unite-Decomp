@@ -9,8 +9,8 @@
 
 // Tables of projectile names in the game's .data; their strings are the
 // ones the two lookups compare.
-extern const TCHAR *lbl_800B81FC[10];
-extern const TCHAR *lbl_800B8224[3];
+extern const TCHAR *g_apszPickupKinds[10];
+extern const TCHAR *g_apszMaterialKinds[3];
 
 TINT PickRandomPickup(TINT a_iUnk);
 TINT GetPickupKind(const TCHAR *a_szName);
@@ -73,7 +73,7 @@ TINT GetPickupKind(const TCHAR *a_szName)
         return 0;
 
     for (TINT i = 0; i <= 9; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B81FC[i], a_szName) == 0)
+        if (TStringManager::String8CompareNoCase(g_apszPickupKinds[i], a_szName) == 0)
             return i;
     }
     return 0;
@@ -82,7 +82,7 @@ TINT GetPickupKind(const TCHAR *a_szName)
 TINT GetMaterialKind(const TCHAR *a_szName)
 {
     for (TINT i = 0; i <= 2; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B8224[i], a_szName) == 0)
+        if (TStringManager::String8CompareNoCase(g_apszMaterialKinds[i], a_szName) == 0)
             return i;
     }
     return 0xC;

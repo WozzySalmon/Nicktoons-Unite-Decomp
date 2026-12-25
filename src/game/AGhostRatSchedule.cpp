@@ -13,8 +13,8 @@
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
 
-extern const TINT lbl_80197E4C __asm__("lbl_80197E4C");
-extern const AAITask lbl_80197E44[] __asm__("lbl_80197E44");
+extern const TINT g_iGhostRatInterrupt __asm__("g_iGhostRatInterrupt");
+extern const AAITask g_aGhostRatIdleTasks[] __asm__("g_aGhostRatIdleTasks");
 
 TClass *AGhostRatSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGhostRatSchedule::CreateTObject() { return new AGhostRatSchedule(); }
@@ -22,9 +22,9 @@ TObject *AGhostRatSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_p
 
 AGhostRatSchedule::AGhostRatSchedule()
 {
-    AppendCustomInterruptToSchedule(1, &lbl_80197E4C, 1);
-    AppendCustomInterruptToSchedule(4, &lbl_80197E4C, 1);
-    AppendCustomInterruptToSchedule(0, &lbl_80197E4C, 1);
+    AppendCustomInterruptToSchedule(1, &g_iGhostRatInterrupt, 1);
+    AppendCustomInterruptToSchedule(4, &g_iGhostRatInterrupt, 1);
+    AppendCustomInterruptToSchedule(0, &g_iGhostRatInterrupt, 1);
 }
 
 void *AGhostRatSchedule::GetRat()
@@ -47,12 +47,12 @@ void AGhostRatSchedule::InitialiseClass()
     static const AAITask s_aHideTasks[3] = {
         {0x6D, 0.0f}, {4, 0.0f}, {0x6E, 0.0f},
     };
-    g_oUnk80129390.m_iFirstId = 0x5B;
-    g_oUnk80129390.Get(0x5B)->SetSchedule(0x5B, lbl_80197E44, 1, &lbl_80197E4C, 1, "GhostRatSchedule_Idle");
-    g_oUnk80129390.Get(0x5C)->SetSchedule(0x5C, s_aIdleTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Wander");
-    g_oUnk80129390.Get(0x5D)->SetSchedule(0x5D, s_aWanderTasks, 2, &lbl_80197E4C, 1, "GhostRatSchedule_WanderBack");
-    g_oUnk80129390.Get(0x5F)->SetSchedule(0x5F, s_aHideTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Hide");
-    g_oUnk80129390.Get(0x5E)->SetSchedule(0x5E, s_aDeathTasks, 3, TNULL, 0, "GhostRatSchedule_Death");
+    g_oGhostRatSchedules.m_iFirstId = 0x5B;
+    g_oGhostRatSchedules.Get(0x5B)->SetSchedule(0x5B, g_aGhostRatIdleTasks, 1, &g_iGhostRatInterrupt, 1, "GhostRatSchedule_Idle");
+    g_oGhostRatSchedules.Get(0x5C)->SetSchedule(0x5C, s_aIdleTasks, 3, &g_iGhostRatInterrupt, 1, "GhostRatSchedule_Wander");
+    g_oGhostRatSchedules.Get(0x5D)->SetSchedule(0x5D, s_aWanderTasks, 2, &g_iGhostRatInterrupt, 1, "GhostRatSchedule_WanderBack");
+    g_oGhostRatSchedules.Get(0x5F)->SetSchedule(0x5F, s_aHideTasks, 3, &g_iGhostRatInterrupt, 1, "GhostRatSchedule_Hide");
+    g_oGhostRatSchedules.Get(0x5E)->SetSchedule(0x5E, s_aDeathTasks, 3, TNULL, 0, "GhostRatSchedule_Death");
 }
 
 void AGhostRatSchedule::DeinitialiseClass() {}
@@ -141,10 +141,10 @@ void AGhostRatSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 void *AGhostRatSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129390.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80129390.m_iFirstId + 5);
+    if (a_iUnk >= g_oGhostRatSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oGhostRatSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oUnk80129390.Get(a_iUnk);
+        return g_oGhostRatSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -155,7 +155,7 @@ TClass AGhostRatSchedule::ms_oClass("AGhostRatSchedule", &AEnemySchedule::ms_oCl
                                      AGhostRatSchedule::DeinitialiseClass, 0x10000,
                                      sizeof(AGhostRatSchedule), 4);
 
-AAIScheduleTable<6> g_oUnk80129390;
+AAIScheduleTable<6> g_oGhostRatSchedules;
 
 // Stand-in for an inline member removed by the original linker: it leaves
 // the -1.0f after UpdateTask's 0.01f in this unit's .rodata (TSTRIPPED).

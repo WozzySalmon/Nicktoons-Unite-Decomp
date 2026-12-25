@@ -69,16 +69,16 @@ extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
-extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 // Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
 void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("LookAlongWithUp__FP9TMatrix44PC8TVector4T1");
 
-static const TFLOAT s_fUnk80067B08 = 60.0f;
+static const TFLOAT s_fAcceleration = 60.0f;
 
-static const TFLOAT s_fUnk80067B0C = 60.0f;
+static const TFLOAT s_fDeceleration = 60.0f;
 
 typedef char AssertBossSize[sizeof(AEnemyBoss) == 0x410 ? 1 : -1];
 
@@ -524,8 +524,8 @@ void AJellyFishHarvester::AimCannon()
 
 void AJellyFishHarvester::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
-    static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
-    a_rOut = *(const TVector4 *)s_oUnk8006743C;
+    static const TFLOAT s_afTurnSettings[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
+    a_rOut = *(const TVector4 *)s_afTurnSettings;
 }
 
 void *AJellyFishHarvester::CreateBehaviour()
@@ -683,8 +683,8 @@ void AJellyFishHarvester::ReleaseLast()
         pEntity->SetFacingDirection(vDir);
         TVector4 vPos = m_vTranslation;
         pEntity->SetVisible(1);
-        pEntity->m_pCollision->m_iFlags = lbl_80197CFC;
-        pEntity->m_iCollisionFlags = lbl_80197CFC | 0x108;
+        pEntity->m_pCollision->m_iFlags = g_uiCharacterCollisionFlags;
+        pEntity->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
         pEntity->m_oComponents.m_pMotor->SetEnabled(1);
         if (pEntity->IsPlayerControlled()) {
             if (pEntity->IsHostile() && pEntity->m_iPossessed) {
@@ -913,9 +913,9 @@ inline TINT AJellyFishHarvester::GetEnemyType() { return 0xC; }
 
 inline TFLOAT AJellyFishHarvester::GetBossHealthFraction() { return m_fHealthFraction; }
 
-inline TFLOAT AJellyFishHarvester::GetAcceleration() { return s_fUnk80067B08; }
+inline TFLOAT AJellyFishHarvester::GetAcceleration() { return s_fAcceleration; }
 
-inline TFLOAT AJellyFishHarvester::GetDeceleration() { return s_fUnk80067B0C; }
+inline TFLOAT AJellyFishHarvester::GetDeceleration() { return s_fDeceleration; }
 
 inline TINT AJellyFishHarvester::CanBeShrunk() { return 1; }
 

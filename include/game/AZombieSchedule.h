@@ -36,6 +36,6 @@ public:
 
 inline AZombieSchedule::~AZombieSchedule() {}
 
-extern AAIScheduleTable<8> g_oUnk8012C6D8;
+extern AAIScheduleTable<8> g_oZombieSchedules;
 
 #endif

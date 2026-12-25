@@ -55,7 +55,7 @@ public:
     ABombManagerBase() { ms_pSingleton = (ABombManager *)this; }
     ~ABombManagerBase() { ms_pSingleton = TNULL; }
 
-    static ABombManager *ms_pSingleton __asm__("lbl_80195B90");
+    static ABombManager *ms_pSingleton __asm__("_16ABombManagerBase.ms_pSingleton");
 
     TUINT8 m_aUnk00[8];        // 0x00..0x07
     ABombArray m_oArray8;  // 0x08

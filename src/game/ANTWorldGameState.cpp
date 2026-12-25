@@ -8,7 +8,7 @@
 #include <new> // placement new in the class's create function
 
 // The 1/60f multiplier in the preceding unit's .rodata.
-extern const TFLOAT lbl_800529CC[];
+extern const TFLOAT g_afCameraStickScale[];
 
 extern ASoundManagerView *g_pSoundManager __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 
@@ -57,7 +57,7 @@ end:
 TBOOL ANickToonsWorldState::HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent)
 {
     AStickAxes oAxes = GetStickAxes(this, a_pEvent, 0x1001A);
-    TFLOAT fScale = lbl_800529CC[0];
+    TFLOAT fScale = g_afCameraStickScale[0];
 
     m_pViewport->TurnCamera(oAxes.m_fX * fScale);
     m_pViewport->TiltCamera(-(oAxes.m_fY * fScale));

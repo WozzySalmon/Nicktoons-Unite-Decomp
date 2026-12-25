@@ -38,11 +38,11 @@ void AGoddardISDSchedule::InitialiseClass()
 };
 
     const void *pList = s_aiGoddardTasks;
-    g_oUnk80128E84.m_iFirstId = 0x4A;
-    g_oUnk80128E84.Get(0x4B)->SetSchedule(0x4B, s_aPulseTasks, 4, pList, 9, "GoddardISD_PulseAttack");
-    g_oUnk80128E84.Get(0x4C)->SetSchedule(0x4C, s_aBeamTasks, 4, pList, 9, "GoddardISD_BeamAttack");
-    g_oUnk80128E84.Get(0x4D)->SetSchedule(0x4D, s_aClawTasks, 4, pList, 9, "GoddardISD_ClawAttack");
-    g_oUnk80128E84.Get(0x4A)->SetSchedule(0x4A, s_aSpawnTasks, 3, pList, 9, "GoddardISD_Spawn");
+    g_oGoddardISDSchedules.m_iFirstId = 0x4A;
+    g_oGoddardISDSchedules.Get(0x4B)->SetSchedule(0x4B, s_aPulseTasks, 4, pList, 9, "GoddardISD_PulseAttack");
+    g_oGoddardISDSchedules.Get(0x4C)->SetSchedule(0x4C, s_aBeamTasks, 4, pList, 9, "GoddardISD_BeamAttack");
+    g_oGoddardISDSchedules.Get(0x4D)->SetSchedule(0x4D, s_aClawTasks, 4, pList, 9, "GoddardISD_ClawAttack");
+    g_oGoddardISDSchedules.Get(0x4A)->SetSchedule(0x4A, s_aSpawnTasks, 3, pList, 9, "GoddardISD_Spawn");
 }
 
 void AGoddardISDSchedule::DeinitialiseClass() {}
@@ -132,10 +132,10 @@ TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
 void *AGoddardISDSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128E84.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80128E84.m_iFirstId + 4);
+    if (a_iUnk >= g_oGoddardISDSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oGoddardISDSchedules.m_iFirstId + 4);
     if (bInRange)
-        return g_oUnk80128E84.Get(a_iUnk);
+        return g_oGoddardISDSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -149,4 +149,4 @@ TClass AGoddardISDSchedule::ms_oClass("AGoddardISDSchedule", &AEnemySchedule::ms
                                        AGoddardISDSchedule::DeinitialiseClass,
                                        0x10000, sizeof(AGoddardISDSchedule), 4);
 
-AAIScheduleTable<4> g_oUnk80128E84;
+AAIScheduleTable<4> g_oGoddardISDSchedules;

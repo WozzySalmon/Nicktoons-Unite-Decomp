@@ -11,7 +11,7 @@ public:
 
 class ADebugFont {
 public:
-    static void *ms_pSingleton __asm__("lbl_801956D0");
+    static void *ms_pSingleton __asm__("_10ADebugFont.ms_pSingleton");
 };
 
 #endif

@@ -110,7 +110,7 @@ TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
     TINT iCount = 0;
     Clear();
     AMaterialLibraryTextures *pArray;
-    if (AMaterialLibraryManagerList::ms_iUnk801958BC == 1) {
+    if (AMaterialLibraryManagerList::ms_iTextureNameCheck == 1) {
         TINT i = 0;
         AMaterialLibraryManagerList *pLoader = AMaterialLibraryManagerList::ms_pSingleton;
         pArray = &m_oTextures;
@@ -130,7 +130,7 @@ TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
     TINT iTexture = -1;
     for (TINT j = 0; j < pTextures->m_iNum; j++) {
         ATextureDescription *pDesc = &pTextures->m_pItems[j];
-        if (AMaterialLibraryManagerList::ms_iUnk801958BC == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
+        if (AMaterialLibraryManagerList::ms_iTextureNameCheck == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             AMaterialLibraryTexture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;
             pTexture->m_oTexture.Init(pDesc);

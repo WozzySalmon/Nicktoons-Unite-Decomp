@@ -40,7 +40,7 @@ public:
 
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    static AParticleEmitter *ms_pUnk80195BB8;
+    static AParticleEmitter *ms_pArrowEmitter;
     static TINT ms_iUnkBBC;
 
     TUINT8 m_aUnk170[4];            // 0x170..0x173

@@ -55,20 +55,20 @@ ADoomsdayTrooperSchedule::ADoomsdayTrooperSchedule()
     AppendCustomInterruptToSchedule(1, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
     AppendCustomInterruptToSchedule(0, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
     AppendCustomInterruptToSchedule(4, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12);
-    SetKnockbackInterrupts(&lbl_80197DE8);
+    SetKnockbackInterrupts(&g_oKnockbackInterrupts);
 }
 
 void ADoomsdayTrooperSchedule::InitialiseClass()
 {
     const void *pList = s_aiADoomsdayTrooperScheduleAllInterrupts;
-    g_oUnk80128438.m_iFirstId = 0x19;
-    g_oUnk80128438.Get(0x19)->SetSchedule(0x19, s_aADoomsdayTrooperScheduleChargeTasks, 7, pList, 14, "DoomSchedule_ChargeSequence");
-    g_oUnk80128438.Get(0x1A)->SetSchedule(0x1A, s_aADoomsdayTrooperScheduleSpinTasks, 4, pList, 14, "DoomSchedule_SpinSequence");
-    g_oUnk80128438.Get(0x1C)->SetSchedule(0x1C, s_aADoomsdayTrooperScheduleJavelinTasks, 10, pList, 14, "DoomSchedule_JavelinSequence");
-    g_oUnk80128438.Get(0x1D)->SetSchedule(0x1D, s_aADoomsdayTrooperScheduleKnockDownTasks, 2, TNULL, 0, "DoomSchedule_KnockDown");
-    g_oUnk80128438.Get(0x1E)->SetSchedule(0x1E, s_aADoomsdayTrooperScheduleRecoilTasks, 2, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12, "DoomSchedule_Recoil");
-    g_oUnk80128438.Get(0x1F)->SetSchedule(0x1F, s_aADoomsdayTrooperScheduleRetaliateTasks, 4, TNULL, 0, "DoomSchedule_Retaliate");
-    g_oUnk80128438.Get(0x20)->SetSchedule(0x20, s_aADoomsdayTrooperScheduleBlockTasks, 4, pList, 14, "DoomSchedule_Block");
+    g_oDoomsdayTrooperSchedules.m_iFirstId = 0x19;
+    g_oDoomsdayTrooperSchedules.Get(0x19)->SetSchedule(0x19, s_aADoomsdayTrooperScheduleChargeTasks, 7, pList, 14, "DoomSchedule_ChargeSequence");
+    g_oDoomsdayTrooperSchedules.Get(0x1A)->SetSchedule(0x1A, s_aADoomsdayTrooperScheduleSpinTasks, 4, pList, 14, "DoomSchedule_SpinSequence");
+    g_oDoomsdayTrooperSchedules.Get(0x1C)->SetSchedule(0x1C, s_aADoomsdayTrooperScheduleJavelinTasks, 10, pList, 14, "DoomSchedule_JavelinSequence");
+    g_oDoomsdayTrooperSchedules.Get(0x1D)->SetSchedule(0x1D, s_aADoomsdayTrooperScheduleKnockDownTasks, 2, TNULL, 0, "DoomSchedule_KnockDown");
+    g_oDoomsdayTrooperSchedules.Get(0x1E)->SetSchedule(0x1E, s_aADoomsdayTrooperScheduleRecoilTasks, 2, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12, "DoomSchedule_Recoil");
+    g_oDoomsdayTrooperSchedules.Get(0x1F)->SetSchedule(0x1F, s_aADoomsdayTrooperScheduleRetaliateTasks, 4, TNULL, 0, "DoomSchedule_Retaliate");
+    g_oDoomsdayTrooperSchedules.Get(0x20)->SetSchedule(0x20, s_aADoomsdayTrooperScheduleBlockTasks, 4, pList, 14, "DoomSchedule_Block");
 }
 
 void ADoomsdayTrooperSchedule::DeinitialiseClass() {}
@@ -255,10 +255,10 @@ TFLOAT ADoomsdayTrooperSchedule::GetAttackWaitTime()
 void *ADoomsdayTrooperSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128438.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk80128438.m_iFirstId + 8);
+    if (a_iUnk >= g_oDoomsdayTrooperSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oDoomsdayTrooperSchedules.m_iFirstId + 8);
     if (bInRange)
-        return g_oUnk80128438.Get(a_iUnk);
+        return g_oDoomsdayTrooperSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -269,7 +269,7 @@ TFLOAT ADoomsdayTrooperSchedule::UnkStrippedNegOne()
 
 inline ADoomsdayTrooperSchedule::~ADoomsdayTrooperSchedule() {}
 
-AAIScheduleTable<8> g_oUnk80128438;
+AAIScheduleTable<8> g_oDoomsdayTrooperSchedules;
 
 TClass ADoomsdayTrooperSchedule::ms_oClass("ADoomsdayTrooperSchedule", &AEnemySchedule::ms_oClass,
                                            ADoomsdayTrooperSchedule::CreateTObject,

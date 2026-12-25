@@ -62,7 +62,7 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern TPooledString8 *g_strShoot __asm__("g_strShoot");
 extern TPooledString8 *g_strSpawn __asm__("g_strSpawn");
 extern const TFLOAT g_fPi;
-extern TINT lbl_80195B08 __asm__("lbl_80195B08");
+extern TINT g_iFleabotJumpMaxNodes __asm__("g_iFleabotJumpMaxNodes");
 
 TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 
@@ -427,7 +427,7 @@ void AMiniFleabot::PlanJump()
         AAINetwork::ClosestNodes::Iterator it;
         AAINetwork::ClosestNodes::Iterator itEnd;
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(
-            vSearch, lbl_80195B08, g_pMiniFleabotData->m_pTuning->m_fUnk4, 0xFF);
+            vSearch, g_iFleabotJumpMaxNodes, g_pMiniFleabotData->m_pTuning->m_fUnk4, 0xFF);
         itEnd = rNodes.End();
         it = rNodes.Begin();
         for (; it != itEnd; ++it) {

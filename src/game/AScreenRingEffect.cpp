@@ -24,8 +24,8 @@ public:
     APackedColourConstant(TUINT32 a_uiValue) { m_uiValue = a_uiValue; }
     TUINT32 m_uiValue;
 };
-APackedColourConstant s_oUnk80197500(0xFFFFFF00);
-APackedColourConstant s_oUnk80197504(0xFFFFFFFF);
+APackedColourConstant s_oWhiteClear(0xFFFFFF00);
+APackedColourConstant s_oWhite(0xFFFFFFFF);
 
 AScreenRingEffect::AScreenRingEffect()
 {

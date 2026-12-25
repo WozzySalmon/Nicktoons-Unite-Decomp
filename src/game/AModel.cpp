@@ -71,7 +71,7 @@ extern TINT g_iNextModelNumber __asm__("g_iNextModelNumber");
 
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
-extern TINT lbl_8019587C __asm__("lbl_8019587C");
+extern TINT g_iNextInstanceNumber __asm__("g_iNextInstanceNumber");
 
 TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 // The name is passed as a TString8 (the original keeps the temporary's
@@ -249,7 +249,7 @@ TString8 AModel::MakeInstanceName(const TString8 &a_rPath)
     TString8 oShort((T2Allocator *)TNULL);
     TString8 oName((T2Allocator *)TNULL);
     GetShortName(a_rPath, oShort);
-    TINT iNumber = lbl_8019587C++;
+    TINT iNumber = g_iNextInstanceNumber++;
     TString8 &rShort = oShort;
     oName.Format("%s%i", rShort.m_pBuffer, iNumber % 1000);
     return oName;

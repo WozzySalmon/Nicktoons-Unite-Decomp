@@ -59,9 +59,9 @@
 // Two colours the message box's set-up (Create) copies: the text's
 // and the background's. TColor has a constructor, so the unit's static
 // initialiser sets them.
-TColor lbl_80197508 __asm__("lbl_80197508") = 0x00FF00FF;
+TColor g_oMessageBoxTextColour __asm__("g_oMessageBoxTextColour") = 0x00FF00FF;
 
-TColor lbl_8019750C __asm__("lbl_8019750C") = 0x7F;
+TColor g_oMessageBoxBackColour __asm__("g_oMessageBoxBackColour") = 0x7F;
 
 // The message box (include/game/AMessageBoxHudElement.h).
 AMessageBoxHudElement::AMessageBoxHudElement()
@@ -71,7 +71,7 @@ AMessageBoxHudElement::AMessageBoxHudElement()
     m_pTitle = TNULL;
     m_pText = TNULL;
     m_pFont2C4 = AMenuFont::ms_pSingleton;
-    m_pFont2C8 = AMenuFont::ms_pUnk801956C4;
+    m_pFont2C8 = AMenuFont::ms_pMediumFont;
     m_fWidth = AGUISystemView::ms_pSingleton->m_pUnk4->GetWidth() * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
 }
 
@@ -106,7 +106,7 @@ void AMessageBoxHudElement::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wsz
     m_pText->SetUpText(m_pFont2C8, a_wszText, m_fWidth);
     m_pText->SetEnabled(TTRUE);
 
-    SetColours(lbl_80197508, lbl_8019750C);
+    SetColours(g_oMessageBoxTextColour, g_oMessageBoxBackColour);
 
     if (a_iUnk == 5) {
         m_pTitle->RemoveFromParent();

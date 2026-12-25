@@ -562,7 +562,7 @@ public:
 void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 // The three axes, for the side of the box a sweep hit.
-extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
+extern const TVector4 *const s_apAxes[3] __asm__("s_apAxes");
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // A triangle of a collision mesh as the ray test sees it: three vertices
@@ -1196,9 +1196,9 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
             TVector4 vDelta;
             vDelta.Substract(vPoint, rcCentre);
             if (vDelta.MagnitudeSq() > g_fEpsilon) {
-                afAxis[0] = TVector4::DotProduct3(vDelta, *s_apUnk800B7FEC[0]) / rcExtents.x;
-                afAxis[1] = vDelta.DotProduct3(*s_apUnk800B7FEC[1]) / rcExtents.y;
-                afAxis[2] = vDelta.DotProduct3(*s_apUnk800B7FEC[2]) / rcExtents.z;
+                afAxis[0] = TVector4::DotProduct3(vDelta, *s_apAxes[0]) / rcExtents.x;
+                afAxis[1] = vDelta.DotProduct3(*s_apAxes[1]) / rcExtents.y;
+                afAxis[2] = vDelta.DotProduct3(*s_apAxes[2]) / rcExtents.z;
                 TINT iAxis;
                 TFLOAT fX = TMath::Abs(afAxis[0]);
                 TFLOAT fY = TMath::Abs(afAxis[1]);
@@ -1209,7 +1209,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
                 } else
                     iAxis = (fZ > fY) ? 2 : 1;
                 TFLOAT fSign = -TMath::Sign(afAxis[iAxis]);
-                vNormal = *s_apUnk800B7FEC[iAxis] * fSign;
+                vNormal = *s_apAxes[iAxis] * fSign;
             } else {
                 vNormal = rHit.m_vNormal;
             }

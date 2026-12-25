@@ -48,7 +48,7 @@ TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");
 TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 
 // 1 when every hit counts (the cheat).
-extern TINT lbl_80195ACC __asm__("lbl_80195ACC");
+extern TINT g_iEveryHitCounts __asm__("g_iEveryHitCounts");
 extern const TFLOAT g_fPi __asm__("g_fPi");
 
 static TPString8Static s_strEnemyPersistant = "Persistant";
@@ -97,7 +97,7 @@ AEnemy::AEnemy(const TPString8 &a_rName)
     m_oEnemyFlags2.Clear();
     m_oEntityFlags.Set(2, TFALSE);
     ANTCharEntity *pChar = this;
-    pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+    pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
     pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
 }
 
@@ -147,7 +147,7 @@ void AEnemy::Reset(TINT a_iUnk)
         pChar->m_iPendingLife = 0;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         SetEnemyOpacity(1.0f);
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
         m_oComponents.m_pMotor->SetFacing(pChar->GetFacing());
         pChar->ResetComponents();
@@ -348,7 +348,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             ref->SetUnk50(GetHitFlashColour());
         }
         m_fDamageFlashTime = 0.2f;
-        if (lbl_80195ACC == 1 || (lbl_80195ACC == 0 && !IsInHitCooldown(a_iUnk))) {
+        if (g_iEveryHitCounts == 1 || (g_iEveryHitCounts == 0 && !IsInHitCooldown(a_iUnk))) {
             TakeDamage(a_pUnk, a_iUnk, a_pOut);
             if (GetPossessed() == 0) {
                 TINT iPlayer = GetAttackPlayer(a_iUnk);
@@ -708,7 +708,7 @@ void AEnemy::PutInPoofer()
         m_pToy->SetPosition(m_vTranslation);
         m_pToy->SetVisible(1);
         m_pToy->SetInHash(1);
-        m_pToy->m_pCollision->m_iFlags = lbl_80197CF8;
+        m_pToy->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
         m_pToy->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
         FindComponent<AEnemySchedule>()->SetEnabled(0);
         ANTCharEntity *pChar = this;
@@ -733,7 +733,7 @@ void AEnemy::ReleaseFromPoofer()
         m_pToy->m_iCollisionFlags = 0;
         FindComponent<AAISchedule>()->SetEnabled(1);
         ANTCharEntity *pChar = this;
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
         AToyPool::ms_pSingleton->ReturnToy(m_pToy);
         m_pToy = TNULL;
@@ -777,7 +777,7 @@ void AEnemy::OnFrozen(TINT a_iUnk)
     }
     ANTCharEntity *pChar = this;
     pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 2;
-    pChar->m_pCollision->m_iFlags = lbl_80197CF8 | 2;
+    pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags | 2;
 }
 
 void AEnemy::OnIceCubeBroken()

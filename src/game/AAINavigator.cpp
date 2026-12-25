@@ -12,15 +12,15 @@
 #include "toshi/TMath.h"
 
 // Shared pathfinding epsilon used by CheckProgress.
-extern TFLOAT lbl_80195CE8 __asm__("lbl_80195CE8");
+extern TFLOAT g_fGoalReachedSq __asm__("g_fGoalReachedSq");
 // How far the entity must move in a frame to reset the stuck time (squared).
-extern TFLOAT lbl_80195CEC __asm__("lbl_80195CEC");
+extern TFLOAT g_fStuckDistanceSq __asm__("g_fStuckDistanceSq");
 // The local search's range, squared (.sdata2, defined at the end of the
 // file so that it is loaded rather than folded).
-extern const TFLOAT lbl_801981C8;
+extern const TFLOAT g_fSkipWaypointRangeSq;
 // 1/60 (the update interval), read from .sdata2 at 0x80197D78 (followed by
 // two 0.3f words); the owner of that word is not known yet.
-extern const TFLOAT lbl_80197D78 __asm__("lbl_80197D78");
+extern const TFLOAT g_fNavigatorTickInterval __asm__("g_fNavigatorTickInterval");
 
 
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);
@@ -54,7 +54,7 @@ void AAINavigator::OnReachedGoal()
     if (m_pCurrentWaypoint == m_pPath->m_Path.Back()) {
         m_eResult = RESULT_Reached;
         m_eState = STATE_Finished;
-        m_fTickInterval = lbl_80197D78;
+        m_fTickInterval = g_fNavigatorTickInterval;
         m_pMotor->StopImmediate();
         m_pCurrentWaypoint = TNULL;
         m_uiFlags &= ~1;
@@ -114,7 +114,7 @@ void AAINavigator::CheckProgress()
         const TVector4 &rvTranslation = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
         TFLOAT fX = rvTranslation.x - vGoal.x;
         TFLOAT fZ = rvTranslation.z - vGoal.z;
-        if (fX * fX + fZ * fZ <= TMath::Max(lbl_80195CE8, m_CurrentGoal.m_fRadius))
+        if (fX * fX + fZ * fZ <= TMath::Max(g_fGoalReachedSq, m_CurrentGoal.m_fRadius))
             OnReachedGoal();
         break;
     }
@@ -131,7 +131,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
 {
     m_fTimeSincePathBuilt += a_fDeltaTime;
     if (m_eState == STATE_Moving) {
-        m_fTickInterval = lbl_80197D78;
+        m_fTickInterval = g_fNavigatorTickInterval;
         if (cvShowWaypoints.GetBool())
             DrawWaypoints();
         if (cvShowGoal.GetBool())
@@ -143,7 +143,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
         TINT eMoveResult = m_pMotor->MoveToGoal(m_CurrentGoal, a_fDeltaTime, m_CurrentGoal.m_eMoveType);
         m_fStuckTime += a_fDeltaTime;
         if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation,
-                                   m_vLastPosition) > lbl_80195CEC)
+                                   m_vLastPosition) > g_fStuckDistanceSq)
             m_fStuckTime = 0.0f;
         if (m_fStuckTime >= 5.0f) {
             m_eResult = RESULT_Failed;
@@ -171,7 +171,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
             break;
         }
     } else {
-        m_fTickInterval = lbl_80197D78;
+        m_fTickInterval = g_fNavigatorTickInterval;
     }
     m_vLastPosition = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
 }
@@ -294,7 +294,7 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
     TVector4 vStart;
     static_cast<ANTWorldEntity *>(m_pOwner)->GetPosition(vStart);
     TINT eResult;
-    if (TVector4::DistanceSq(a_pGoalNode->m_vPosition, vStart) <= lbl_801981C8) {
+    if (TVector4::DistanceSq(a_pGoalNode->m_vPosition, vStart) <= g_fSkipWaypointRangeSq) {
         eResult = m_pPathFinder->PathFindLocal(vStart, a_pGoalNode->m_vPosition, m_pPath, a_fRadius);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -347,7 +347,7 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
     TVector4 vStart;
     static_cast<ANTWorldEntity *>(m_pOwner)->GetPosition(vStart);
     TINT eResult;
-    if (TVector4::DistanceSq(vGoal, vStart) <= lbl_801981C8) {
+    if (TVector4::DistanceSq(vGoal, vStart) <= g_fSkipWaypointRangeSq) {
         eResult = m_pPathFinder->PathFindLocal(vStart, vGoal, m_pPath, a_fRadius);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -440,7 +440,7 @@ template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(
     const T2DList<AAIWaypoint>::Iterator &, AAIWaypoint *);
 template TUINT T2DList<AAIWaypoint>::Size() const;
 
-const TFLOAT lbl_801981C8 = 16.0f;
+const TFLOAT g_fSkipWaypointRangeSq = 16.0f;
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

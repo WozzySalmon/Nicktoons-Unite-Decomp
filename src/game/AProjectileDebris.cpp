@@ -9,8 +9,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
-extern const TFLOAT lbl_80195C28 __asm__("lbl_80195C28");
-extern const TFLOAT lbl_8019806C __asm__("lbl_8019806C");
+extern const TFLOAT g_fDebrisGravity __asm__("g_fDebrisGravity");
+extern const TFLOAT g_fDebrisLifeTime __asm__("g_fDebrisLifeTime");
 
 // Stand-in: the 0.0f the original has between "bad_alloc" and the
 // constructor's constants is the leftover data of a function the linker
@@ -107,7 +107,7 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
         return;
 
     m_pModel->SetVisible(1);
-    m_vVelocity.y += lbl_80195C28 * a_fDeltaTime;
+    m_vVelocity.y += g_fDebrisGravity * a_fDeltaTime;
     TVector4 oDirection = m_vVelocity;
     TFLOAT fDistance = m_vVelocity.Magnitude() * a_fDeltaTime;
     ACollisionObject *pHit;
@@ -125,7 +125,7 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
             return;
         }
     }
-    if (lbl_8019806C - 3.0f > m_fLifeTime) {
+    if (g_fDebrisLifeTime - 3.0f > m_fLifeTime) {
         Finish();
         return;
     }

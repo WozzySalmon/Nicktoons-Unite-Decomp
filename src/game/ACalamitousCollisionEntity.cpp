@@ -4,20 +4,20 @@
 #include <new>
 #include "game/ACalamitousCollisionEntity.h"
 
-extern TINT lbl_80197CF8;
-extern const TINT lbl_80197CFC;
+extern TINT g_uiSolidCollisionFlags;
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(ACalamitousCollisionEntity, ANTWorldEntity, 0x10000, 16);
 
 ACalamitousCollisionEntity::ACalamitousCollisionEntity()
 {
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), g_uiSolidCollisionFlags);
 
     TVector4 oVector(3.5f, 10.0f, 3.0f, 1.0f);
     ACalamitousCollisionEntity::SetHalfSize(oVector);
 
     m_pCollision->m_iFlags = 0x211;
-    m_iCollisionFlags = lbl_80197CFC | 0xA;
+    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xA;
 }
 
 ACalamitousCollisionEntity::~ACalamitousCollisionEntity()

@@ -51,7 +51,7 @@ static const TINT s_aiDefaultTasks[11] = {
 };
 
 // The schedules to which the constructor lets schedules 0 and 1 interrupt.
-static const TINT s_aiUnk8006A984[14] = {
+static const TINT s_aiInterruptingSchedules[14] = {
     0x52, 0x51, 0x53, 0x4F, 0x50, 4, 0x16, 0x17, 0x10, 9, 0xA, 0xB, 0x13, 0x14,
 };
 
@@ -66,20 +66,20 @@ TObject *AVladSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr)
 void AVladSchedule::InitialiseClass()
 {
     const TINT *pList = s_aiDefaultTasks;
-    g_oUnk8012913C.m_iFirstId = 0x4F;
-    g_oUnk8012913C.Get(0x4F)->SetSchedule(0x4F, s_aVladSummonTasks, 2, pList, 11, "Vlad_Summon");
-    g_oUnk8012913C.Get(0x50)->SetSchedule(0x50, s_aVladShieldTasks, 2, TNULL, 0, "Vlad_Shield");
-    g_oUnk8012913C.Get(0x53)->SetSchedule(0x53, s_aVladTeleportTasks, 3, &lbl_80197E40, 1, "Vlad_Teleport");
-    g_oUnk8012913C.Get(0x52)->SetSchedule(0x52, s_aVladClusterTasks, 5, pList, 11, "Vlad_Cluster");
-    g_oUnk8012913C.Get(0x51)->SetSchedule(0x51, s_aVladMissileTasks, 3, pList, 11, "Vlad_Missile");
+    g_oVladSchedules.m_iFirstId = 0x4F;
+    g_oVladSchedules.Get(0x4F)->SetSchedule(0x4F, s_aVladSummonTasks, 2, pList, 11, "Vlad_Summon");
+    g_oVladSchedules.Get(0x50)->SetSchedule(0x50, s_aVladShieldTasks, 2, TNULL, 0, "Vlad_Shield");
+    g_oVladSchedules.Get(0x53)->SetSchedule(0x53, s_aVladTeleportTasks, 3, &g_iVladTeleportInterrupt, 1, "Vlad_Teleport");
+    g_oVladSchedules.Get(0x52)->SetSchedule(0x52, s_aVladClusterTasks, 5, pList, 11, "Vlad_Cluster");
+    g_oVladSchedules.Get(0x51)->SetSchedule(0x51, s_aVladMissileTasks, 3, pList, 11, "Vlad_Missile");
 }
 
 void AVladSchedule::DeinitialiseClass() {}
 
 AVladSchedule::AVladSchedule()
 {
-    AppendCustomInterruptToSchedule(0, s_aiUnk8006A984, 14);
-    AppendCustomInterruptToSchedule(1, s_aiUnk8006A984, 14);
+    AppendCustomInterruptToSchedule(0, s_aiInterruptingSchedules, 14);
+    AppendCustomInterruptToSchedule(1, s_aiInterruptingSchedules, 14);
 }
 
 void AVladSchedule::OnTaskFailed(TINT a_iUnk)
@@ -174,10 +174,10 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AVladSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk8012913C.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk8012913C.m_iFirstId + 5);
+    if (a_iUnk >= g_oVladSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oVladSchedules.m_iFirstId + 5);
     if (bInRange)
-        return g_oUnk8012913C.Get(a_iUnk);
+        return g_oVladSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -196,4 +196,4 @@ TClass AVladSchedule::ms_oClass("AVladSchedule", &AEnemySchedule::ms_oClass,
 
 TPString8Static s_strL4CS2 = "L4_CS2";
 
-AAIScheduleTable<5> g_oUnk8012913C;
+AAIScheduleTable<5> g_oVladSchedules;

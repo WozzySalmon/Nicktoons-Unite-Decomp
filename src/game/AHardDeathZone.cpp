@@ -13,8 +13,8 @@
 #include "game/ASSeqController.h"
 #include "toshi/TPString8.h"
 
-extern TINT lbl_80195C18 __asm__("lbl_80195C18");
-extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+extern TINT g_iDeathZonesOff __asm__("g_iDeathZonesOff");
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 // Loaded into f30/f31 in fn_7F160038.
 static const TFLOAT s_fZero = 0.0f;
@@ -70,7 +70,7 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity::Tick(a_fDeltaTime);
     if (ASSeqController::ms_pSingleton->IsPlaying() != 0) {
-        if (lbl_80195C18 == 0)
+        if (g_iDeathZonesOff == 0)
             RemovePlayers();
         return;
     }
@@ -101,7 +101,7 @@ void AHardDeathZone::RespawnPlayers()
         return;
 
     m_pEntity1D4->m_uiFlags528 = 0;
-    m_pEntity1D4->m_iCollisionFlags = lbl_80197CFC | 0x108;
+    m_pEntity1D4->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
     TVector4 vPos = GetClosestRespawnPoint();
     APlayerManager::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
     APlayerManager::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));

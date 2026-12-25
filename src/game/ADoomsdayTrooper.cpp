@@ -48,71 +48,71 @@ static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon2() { return "inter
 static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon3() { return "bone_ribbon_particles"; }
 
 // The pooled animation names, in the order of this unit's static initialiser.
-static TPString8Static s_strDoomsdayName __asm__("lbl_8012823C") = "doomsday";
+static TPString8Static s_strDoomsdayName __asm__("s_strDoomsdayName") = "doomsday";
 
-static TPString8Static s_strDoomsdayUWName __asm__("lbl_80128248") = "doomsdayuw";
+static TPString8Static s_strDoomsdayUWName __asm__("s_strDoomsdayUWName") = "doomsdayuw";
 
-static TPString8Static s_strRecoil __asm__("lbl_80128254") = "recoil";
+static TPString8Static s_strRecoil __asm__("s_strRecoil_ADoomsdayTrooper") = "recoil";
 
-static TPString8Static s_strSpin __asm__("lbl_80128260") = "spin";
+static TPString8Static s_strSpin __asm__("s_strSpin_ADoomsdayTrooper") = "spin";
 
-static TPString8Static s_strDeath __asm__("lbl_8012826C") = "death";
+static TPString8Static s_strDeath __asm__("s_strDeath_ADoomsdayTrooper") = "death";
 
-static TPString8Static s_strRestart __asm__("lbl_80128278") = "restart";
+static TPString8Static s_strRestart __asm__("s_strRestart") = "restart";
 
-static TPString8Static s_strKnockDown __asm__("lbl_80128284") = "knockDown";
+static TPString8Static s_strKnockDown __asm__("s_strKnockDown") = "knockDown";
 
-static TPString8Static s_strKnockStand __asm__("lbl_80128290") = "knockStand";
+static TPString8Static s_strKnockStand __asm__("s_strKnockStand") = "knockStand";
 
-static TPString8Static s_strKnockBStart __asm__("lbl_8012829C") = "knockBStart";
+static TPString8Static s_strKnockBStart __asm__("s_strKnockBStart") = "knockBStart";
 
-static TPString8Static s_strKnockDBHit __asm__("lbl_801282A8") = "knockDB_Hit";
+static TPString8Static s_strKnockDBHit __asm__("s_strKnockDBHit") = "knockDB_Hit";
 
-static TPString8Static s_strKnockDownBack __asm__("lbl_801282B4") = "knock_down_back";
+static TPString8Static s_strKnockDownBack __asm__("s_strKnockDownBack") = "knock_down_back";
 
-static TPString8Static s_strImpactStart __asm__("lbl_801282C0") = "ImpactStart";
+static TPString8Static s_strImpactStart __asm__("s_strImpactStart_ADoomsdayTrooper") = "ImpactStart";
 
-static TPString8Static s_strImpactEnd __asm__("lbl_801282CC") = "ImpactEnd";
+static TPString8Static s_strImpactEnd __asm__("s_strImpactEnd_ADoomsdayTrooper") = "ImpactEnd";
 
-static TPString8Static s_strSoundImpact __asm__("lbl_801282D8") = "SoundImpact";
+static TPString8Static s_strSoundImpact __asm__("s_strSoundImpact_ADoomsdayTrooper") = "SoundImpact";
 
-static TPString8Static s_strTriggerFront __asm__("lbl_801282E4") = "TriggerFront";
+static TPString8Static s_strTriggerFront __asm__("s_strTriggerFront") = "TriggerFront";
 
-static TPString8Static s_strTriggerBack __asm__("lbl_801282F0") = "TriggerBack";
+static TPString8Static s_strTriggerBack __asm__("s_strTriggerBack") = "TriggerBack";
 
-static TPString8Static s_strTrigger __asm__("lbl_801282FC") = "Trigger";
+static TPString8Static s_strTrigger __asm__("s_strTrigger") = "Trigger";
 
-static TPString8Static s_strMissileAim __asm__("lbl_80128308") = "doomsday_missile_aim";
+static TPString8Static s_strMissileAim __asm__("s_strMissileAim") = "doomsday_missile_aim";
 
-static TPString8Static s_strMissileCharge __asm__("lbl_80128314") = "doomsday_missile_charge";
+static TPString8Static s_strMissileCharge __asm__("s_strMissileCharge") = "doomsday_missile_charge";
 
-static TPString8Static s_strMissileFire __asm__("lbl_80128320") = "doomsday_missile_fire";
+static TPString8Static s_strMissileFire __asm__("s_strMissileFire") = "doomsday_missile_fire";
 
-static TPString8Static s_strMissileEnd __asm__("lbl_8012832C") = "doomsday_missile_end";
+static TPString8Static s_strMissileEnd __asm__("s_strMissileEnd") = "doomsday_missile_end";
 
-static TPString8Static s_strDashHold __asm__("lbl_80128338") = "dash_hold";
+static TPString8Static s_strDashHold __asm__("s_strDashHold") = "dash_hold";
 
-static TPString8Static s_strDashCharge __asm__("lbl_80128344") = "dash_charge";
+static TPString8Static s_strDashCharge __asm__("s_strDashCharge") = "dash_charge";
 
-static TPString8Static s_strDashSlowdown __asm__("lbl_80128350") = "dash_slowdown";
+static TPString8Static s_strDashSlowdown __asm__("s_strDashSlowdown") = "dash_slowdown";
 
-static TPString8Static s_strDashBrake __asm__("lbl_8012835C") = "dash_brake";
+static TPString8Static s_strDashBrake __asm__("s_strDashBrake") = "dash_brake";
 
-static TPString8Static s_strDoomsdayDash __asm__("lbl_80128368") = "doomsday_dash";
+static TPString8Static s_strDoomsdayDash __asm__("s_strDoomsdayDash") = "doomsday_dash";
 
-static TPString8Static s_strBlockStart __asm__("lbl_80128374") = "doomsday_blockstart";
+static TPString8Static s_strBlockStart __asm__("s_strBlockStart") = "doomsday_blockstart";
 
-static TPString8Static s_strBlockLoop __asm__("lbl_80128380") = "doomsday_blockloop";
+static TPString8Static s_strBlockLoop __asm__("s_strBlockLoop") = "doomsday_blockloop";
 
-static TPString8Static s_strBlockEnd __asm__("lbl_8012838C") = "doomsday_blockend";
+static TPString8Static s_strBlockEnd __asm__("s_strBlockEnd") = "doomsday_blockend";
 
-static TPString8Static s_strStunned __asm__("lbl_80128398") = "stunned";
+static TPString8Static s_strStunned __asm__("s_strStunned_ADoomsdayTrooper") = "stunned";
 
-static TPString8Static s_strStunnedAwaken __asm__("lbl_801283A4") = "stunnedAwaken";
+static TPString8Static s_strStunnedAwaken __asm__("s_strStunnedAwaken_ADoomsdayTrooper") = "stunnedAwaken";
 
-static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlinch";
+static TPString8Static s_strStunnedFlinch __asm__("s_strStunnedFlinch_ADoomsdayTrooper") = "stunnedFlinch";
 
-static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
+static TPString8Static s_strIdle __asm__("s_strIdle_ADoomsdayTrooper") = "idle_lp";
 
 // Entry points in units that are still the original's code, named by address.
 void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
@@ -141,17 +141,17 @@ extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
-extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
+extern const TINT g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
 
-extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
-extern TFLOAT lbl_801973B4 __asm__("lbl_801973B4");
+extern TFLOAT g_fTrooperAttackCos __asm__("g_fTrooperAttackCos");
 
-extern TINT lbl_801973B8 __asm__("lbl_801973B8");
+extern TINT g_iTrooperAttackCosReady __asm__("g_iTrooperAttackCosReady");
 
-extern TFLOAT lbl_801973BC __asm__("lbl_801973BC");
+extern TFLOAT g_fTrooperFrontCos __asm__("g_fTrooperFrontCos");
 
-extern TINT lbl_801973C0 __asm__("lbl_801973C0");
+extern TINT g_iTrooperFrontCosReady __asm__("g_iTrooperFrontCosReady");
 
 TDEFINE_CLASS(ADoomsdayTrooper, AEnemy, 0x10000, 16);
 
@@ -409,22 +409,22 @@ void ADoomsdayTrooper::AttackFrontOrBack(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TINT iBone = pChar->m_iPossessed != 0 ? 0x2F : 0x3E;
-    if (lbl_801973B8 == 0) {
-        lbl_801973B4 = cosf(DegreesToRadians(90.0f));
-        lbl_801973B8 = 1;
+    if (g_iTrooperAttackCosReady == 0) {
+        g_fTrooperAttackCos = cosf(DegreesToRadians(90.0f));
+        g_iTrooperAttackCosReady = 1;
     }
     TVector4 vDir = (a_iUnk == 1) ? pChar->GetFacing() : pChar->GetFacing() * -1.0f;
-    MeleeAttack(vDir, 1.7f, lbl_801973B4, iBone, 1, TVector4::VEC_ZERO);
+    MeleeAttack(vDir, 1.7f, g_fTrooperAttackCos, iBone, 1, TVector4::VEC_ZERO);
 }
 
 void ADoomsdayTrooper::AttackFront()
 {
-    if (lbl_801973C0 == 0) {
-        lbl_801973BC = cosf(DegreesToRadians(45.0f));
-        lbl_801973C0 = 1;
+    if (g_iTrooperFrontCosReady == 0) {
+        g_fTrooperFrontCos = cosf(DegreesToRadians(45.0f));
+        g_iTrooperFrontCosReady = 1;
     }
     // Near miss: the original loads the first float argument before r7.
-    MeleeAttack(static_cast<ANTCharEntity *>(this)->GetFacing(), 1.7f, lbl_801973BC, 0x40, 1, TVector4::VEC_ZERO);
+    MeleeAttack(static_cast<ANTCharEntity *>(this)->GetFacing(), 1.7f, g_fTrooperFrontCos, 0x40, 1, TVector4::VEC_ZERO);
 }
 
 void ADoomsdayTrooper::FireMissile()
@@ -677,8 +677,8 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_iMoveProbeFlags = 1;
         pChar->m_oEntityFlags.Set(0, TTRUE);
-        pChar->m_pCollision->m_iFlags = lbl_80197CF8;
-        pChar->m_iCollisionFlags = lbl_80197CFC | 8;
+        pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
+        pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
         m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fMoveSpeed + pChar->m_fMoveSpeed * pChar->m_fSpeedBoost);
         m_fRecoil2 = 0.0f;
         m_iDashStep = -1;

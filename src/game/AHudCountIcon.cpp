@@ -96,7 +96,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText1Holder->m_iColour = 0;
 
     FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
-    m_oCounter.m_pFont = (T2GUIFont *)AMenuFont::ms_pUnk801956C4;
+    m_oCounter.m_pFont = (T2GUIFont *)AMenuFont::ms_pMediumFont;
     m_pText2 = new AGUIFadingText();
     m_pText2->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
     m_pText2->SetAttachment(5, 5);

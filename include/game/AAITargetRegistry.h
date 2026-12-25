@@ -38,7 +38,7 @@ public:
     T2DList<AAITargetRegistryNode> m_oSpare; // 0x8
 };
 
-extern AAITargetRegistry g_oUnk801294E0;
-extern AAITargetRegistry g_oUnk80128060;
+extern AAITargetRegistry g_oMiniFleabotTargets;
+extern AAITargetRegistry g_oSyndicateGruntTargets;
 
 #endif

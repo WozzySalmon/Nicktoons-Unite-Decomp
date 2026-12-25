@@ -113,16 +113,16 @@ AAIBehaviour *AGhostSchedule::GetBehaviour()
 void AGhostSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksGhost;
-    g_oUnk801288B0.m_iFirstId = 0x30;
-    g_oUnk801288B0.Get(0x30)->SetSchedule(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
-    g_oUnk801288B0.Get(0x31)->SetSchedule(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
-    g_oUnk801288B0.Get(0x32)->SetSchedule(0x32, s_aAGhostScheduleSideStepTasks, 2, s_aiSideStepTasks, 9, "GHOSTSCHEDULE_SideStep");
-    g_oUnk801288B0.Get(0x33)->SetSchedule(0x33, s_aAGhostSchedulePossessEntityTasks, 4, pList, 0xB, "GHOSTSCHEDULE_PossessEntity");
-    g_oUnk801288B0.Get(0x34)->SetSchedule(0x34, s_aAGhostScheduleHideInPropTasks, 4, pList, 0xB, "GHOSTSCHEDULE_HideInProp");
-    g_oUnk801288B0.Get(0x35)->SetSchedule(0x35, s_aAGhostScheduleInitExorcisedTasks, 1, pList, 0xB, "GHOSTSCHEDULE_InitExorcised");
-    g_oUnk801288B0.Get(0x36)->SetSchedule(0x36, s_aAGhostScheduleHitShieldTasks, 2, s_aiHitShieldTasks, 0xA, "GHOSTSCHEDULE_HitShield");
-    g_oUnk801288B0.Get(0x37)->SetSchedule(0x37, s_aAGhostScheduleRetreatTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Retreat");
-    g_oUnk801288B0.Get(0x38)->SetSchedule(0x38, s_aAGhostScheduleDeathTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Death");
+    g_oGhostSchedules.m_iFirstId = 0x30;
+    g_oGhostSchedules.Get(0x30)->SetSchedule(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
+    g_oGhostSchedules.Get(0x31)->SetSchedule(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
+    g_oGhostSchedules.Get(0x32)->SetSchedule(0x32, s_aAGhostScheduleSideStepTasks, 2, s_aiSideStepTasks, 9, "GHOSTSCHEDULE_SideStep");
+    g_oGhostSchedules.Get(0x33)->SetSchedule(0x33, s_aAGhostSchedulePossessEntityTasks, 4, pList, 0xB, "GHOSTSCHEDULE_PossessEntity");
+    g_oGhostSchedules.Get(0x34)->SetSchedule(0x34, s_aAGhostScheduleHideInPropTasks, 4, pList, 0xB, "GHOSTSCHEDULE_HideInProp");
+    g_oGhostSchedules.Get(0x35)->SetSchedule(0x35, s_aAGhostScheduleInitExorcisedTasks, 1, pList, 0xB, "GHOSTSCHEDULE_InitExorcised");
+    g_oGhostSchedules.Get(0x36)->SetSchedule(0x36, s_aAGhostScheduleHitShieldTasks, 2, s_aiHitShieldTasks, 0xA, "GHOSTSCHEDULE_HitShield");
+    g_oGhostSchedules.Get(0x37)->SetSchedule(0x37, s_aAGhostScheduleRetreatTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Retreat");
+    g_oGhostSchedules.Get(0x38)->SetSchedule(0x38, s_aAGhostScheduleDeathTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Death");
 }
 
 void AGhostSchedule::DeinitialiseClass() {}
@@ -385,10 +385,10 @@ TFLOAT AGhostSchedule::GetAttackWaitTime()
 void *AGhostSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk801288B0.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk801288B0.m_iFirstId + 9);
+    if (a_iUnk >= g_oGhostSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oGhostSchedules.m_iFirstId + 9);
     if (bInRange)
-        return g_oUnk801288B0.Get(a_iUnk);
+        return g_oGhostSchedules.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
@@ -402,4 +402,4 @@ TClass AGhostSchedule::ms_oClass("AGhostSchedule", &AEnemySchedule::ms_oClass,
                                   AGhostSchedule::DeinitialiseClass,
                                   0x10000, sizeof(AGhostSchedule), 16);
 
-AAIScheduleTable<10> g_oUnk801288B0;
+AAIScheduleTable<10> g_oGhostSchedules;

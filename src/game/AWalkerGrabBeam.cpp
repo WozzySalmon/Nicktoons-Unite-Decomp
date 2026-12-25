@@ -287,7 +287,7 @@ found:
 
 // The two stretch weights (.sdata2: a file-level table; a function-local
 // one would also leave its initialiser in .rodata).
-static const TFLOAT s_afUnk7F1DB3D8Weights[2] = {0.5f, 1.0f};
+static const TFLOAT s_afStretchWeights[2] = {0.5f, 1.0f};
 
 void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
 {
@@ -296,7 +296,7 @@ void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTi
     vDirection.Normalise();
     TFLOAT fStretch = fLength * 0.33333334f;
     for (TINT i = 0; i < 2; i++) {
-        m_aoValues[i].Set(s_afUnk7F1DB3D8Weights[i] / fStretch, 0.0f);
+        m_aoValues[i].Set(s_afStretchWeights[i] / fStretch, 0.0f);
         m_aoValues[i].Update(a_fDeltaTime);
     }
     TFLOAT fMin = 0.0001f;

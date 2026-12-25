@@ -22,7 +22,7 @@ extern TPString8 g_strFleabotbossBall;
 extern TPString8 g_strFleabotbossBallImpact;
 extern TPString8 g_strFleabotbossBallTrail;
 extern TPString8 g_strFleabotbossExplosionSparks;
-extern const TUINT32 lbl_80198068;
+extern const TUINT32 g_uiProjectileHitMask;
 extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(AProjectileFleabotBossBomb, AProjectile, 0x10000, 16);
@@ -195,7 +195,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-            vStart, vDirection, fDistance, &oHits, m_pHolder->m_pCollision, TNULL, 0, iMask, lbl_80198068);
+            vStart, vDirection, fDistance, &oHits, m_pHolder->m_pCollision, TNULL, 0, iMask, g_uiProjectileHitMask);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);

@@ -71,7 +71,7 @@ AAnimatableObjectManager::~AAnimatableObjectManager()
 }
 
 // The model types folder (nothing left in the code reads it).
-const TCHAR *g_szUnk8019567C __asm__("lbl_8019567C") = "data\\modeltypes\\";
+const TCHAR *g_szModelTypesFolder __asm__("g_szModelTypesFolder") = "data\\modeltypes\\";
 
 TBOOL AAnimatableObjectManager::Init(const TCHAR *a_szFile)
 {
@@ -85,7 +85,7 @@ TBOOL AAnimatableObjectManager::Init(const TCHAR *a_szFile)
 
 // The sound breakpoints' dump file and a null after it (nothing left in the
 // code reads them).
-const TCHAR *g_aszUnk80195680[2] __asm__("lbl_80195680") = { "CurrentSoundBPs.txt", TNULL };
+const TCHAR *g_aszCurrentSoundBPs[2] __asm__("g_aszCurrentSoundBPs") = { "CurrentSoundBPs.txt", TNULL };
 
 // The original's .rodata has these strings next, from a debug dump of the
 // sound breakpoints that the linker stripped.

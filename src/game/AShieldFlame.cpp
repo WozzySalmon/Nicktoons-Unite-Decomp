@@ -13,7 +13,7 @@
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 // Three colour words the constructor stores each time it runs.
-extern TUINT32 lbl_800B82A8[3] __asm__("lbl_800B82A8");
+extern TUINT32 g_auiFlameColours[3] __asm__("g_auiFlameColours");
 
 AShieldFlame::AShieldFlame()
     : m_pModel(TNULL)
@@ -24,9 +24,9 @@ AShieldFlame::AShieldFlame()
         m_pModel = pManager->CreateInstance(oName);
     }
     m_pModel->SetBlendModeAlpha();
-    lbl_800B82A8[0] = 0xFF0000FF;
-    lbl_800B82A8[1] = 0x00FF00FF;
-    lbl_800B82A8[2] = 0x0000FFFF;
+    g_auiFlameColours[0] = 0xFF0000FF;
+    g_auiFlameColours[1] = 0x00FF00FF;
+    g_auiFlameColours[2] = 0x0000FFFF;
 }
 
 AShieldFlame::~AShieldFlame()

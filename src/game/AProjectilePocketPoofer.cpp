@@ -19,7 +19,7 @@ extern TPString8 g_strPooferStar;
 extern TPString8 g_strPooferStarExplosion;
 extern TPString8 g_strStarTrail;
 
-extern TINT lbl_80198068 __asm__("lbl_80198068");
+extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 
 TDEFINE_CLASS(AProjectilePocketPoofer, AProjectile, 0x10000, 16);
 
@@ -135,7 +135,7 @@ void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
     void *pUnk;
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideSweptSphere(
         vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pShooter->m_pCollision,
-        bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
+        bBoth ? 0xD1 : 0xC1, 0x20, g_uiProjectileHitMask);
     if (pResult) {
         if ((TUINT32)(pResult->m_iOwnerKind - 1) <= 1U) {
             TObject &rObject = *pResult->m_pOwner;

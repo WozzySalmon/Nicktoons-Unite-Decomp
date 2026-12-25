@@ -47,7 +47,7 @@
 
 // Other units' functions, with their addresses as names.
 extern TPString8 g_strANickToonsIngameState __asm__("g_strANickToonsIngameState");
-extern TINT lbl_80195F34;
+extern TINT g_iWorldStateActive;
 extern TINT g_pMenuInputDevice;
 
 // ACounterHudElement's constructor (game/AFloatHudElement.cpp).
@@ -171,7 +171,7 @@ void ANickToonsWorldState::OnInsertion()
     ((AWorldStateView *)this)->ShowHUD();
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
-    lbl_80195F34 = 1;
+    g_iWorldStateActive = 1;
     APlayerManager::ms_pSingleton->m_vSpawnPosition = APlayerManager::ms_pSingleton->GetCentre();
     StartOpeningSequence();
     AJoinManager::ms_pSingleton->m_iJoinMode = 0;
@@ -189,7 +189,7 @@ void ANickToonsWorldState::OnRemoval()
     AMusicManager::ms_pSingleton->FadeOut(0.0f);
     AVibrationManager::ms_pSingleton->Reset();
     AJoinManager::ms_pSingleton->m_iJoinMode = 2;
-    lbl_80195F34 = 0;
+    g_iWorldStateActive = 0;
     g_oTheApp.SetUnk74(0);
     AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk60);
     delete m_pUnk60;

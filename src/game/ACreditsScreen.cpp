@@ -52,9 +52,9 @@ ACreditsScreen::ACreditsScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirs
     for (TINT i = 19; i >= 0; i--)
         m_apLines[i] = TNULL;
 
-    m_aStyles[0].m_pFont = AMenuFont::ms_pUnk801956CC;
+    m_aStyles[0].m_pFont = AMenuFont::ms_pLargeFont;
     m_aStyles[0].m_fSpacing = 30.0f;
-    m_aStyles[1].m_pFont = AMenuFont::ms_pUnk801956C4;
+    m_aStyles[1].m_pFont = AMenuFont::ms_pMediumFont;
     m_aStyles[1].m_fSpacing = 15.0f;
     m_aStyles[2].m_pFont = AMenuFont::ms_pSingleton;
     m_aStyles[2].m_fSpacing = 0.0f;

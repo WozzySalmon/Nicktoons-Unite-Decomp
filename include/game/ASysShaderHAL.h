@@ -40,7 +40,7 @@ public:
     TOrderTable m_oOrderTable2; // 0x38
     TOrderTable m_oOrderTable3; // 0x4C
 
-    static TUINT32 ms_uiState __asm__("lbl_801957A8");
+    static TUINT32 ms_uiState __asm__("_13ASysShaderHAL.ms_uiState");
 };
 
 class ASysMaterialHAL : public ASysMaterial {

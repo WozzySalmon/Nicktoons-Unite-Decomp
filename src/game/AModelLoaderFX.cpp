@@ -35,9 +35,9 @@
 
 extern ASkinMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
-extern TTextureResourceHAL *lbl_801958A8 __asm__("lbl_801958A8");
+extern TTextureResourceHAL *g_pFXTexture1 __asm__("g_pFXTexture1");
 
-extern TTextureResourceHAL *lbl_801958AC __asm__("lbl_801958AC");
+extern TTextureResourceHAL *g_pFXTexture2 __asm__("g_pFXTexture2");
 
 struct AFXMeshFileView {
     TUINT8 m_aUnk00[0x18];
@@ -86,10 +86,10 @@ void AModelLoader::CreateSkinMaterial()
 
 void AModelLoader::DestroyTextures()
 {
-    lbl_801958A8->DestroySelf();
-    lbl_801958A8 = TNULL;
-    lbl_801958AC->DestroySelf();
-    lbl_801958AC = TNULL;
+    g_pFXTexture1->DestroySelf();
+    g_pFXTexture1 = TNULL;
+    g_pFXTexture2->DestroySelf();
+    g_pFXTexture2 = TNULL;
 }
 
 ASpriteTexture *AModelLoader::Unk7F060948()

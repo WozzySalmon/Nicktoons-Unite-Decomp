@@ -18,8 +18,8 @@
 // are a function-local static and its guard: `static TFLOAT s_fDistanceSq =
 // m_fUnk8 * m_fUnk8;` compiles to the same code, but when the unit is linked
 // its two .sbss words move small data by 8 bytes (open; see tmp/todo.md).
-extern TFLOAT APhaseSoldierBehaviour_ms_fDistanceSq __asm__("lbl_801973D0");
-extern TINT APhaseSoldierBehaviour_ms_iDistanceSqReady __asm__("lbl_801973D4");
+extern TFLOAT APhaseSoldierBehaviour_ms_fDistanceSq __asm__("APhaseSoldierBehaviour_ms_fDistanceSq");
+extern TINT APhaseSoldierBehaviour_ms_iDistanceSqReady __asm__("APhaseSoldierBehaviour_ms_iDistanceSqReady");
 
 TClass *APhaseSoldierBehaviour::GetClass() const { return &ms_oClass; }
 TObject *APhaseSoldierBehaviour::CreateTObject() { return new APhaseSoldierBehaviour(); }

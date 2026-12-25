@@ -12,7 +12,7 @@ class AAIMoveProbe;
 
 // cos 50 degrees (0.6427876), and a tuning value (0.05) in .sdata.
 extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
-extern TFLOAT g_fUnk80195A9C __asm__("lbl_80195A9C");
+extern TFLOAT g_fGroundSkin __asm__("g_fGroundSkin");
 
 // The motor component at AActor::m_pMotor, and the component the owner's
 // list is searched for (0x190 bytes): it moves its owner (an
@@ -177,7 +177,7 @@ inline TBOOL AGndMotorComponent::IsOnGround()
 {
     TBOOL bResult = TFALSE;
     if (m_iGroundState > 0)
-        bResult = m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C;
+        bResult = m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin;
     return bResult;
 }
 inline TBOOL AGndMotorComponent::IsOnTerrain() { return m_iGroundState == 1; }

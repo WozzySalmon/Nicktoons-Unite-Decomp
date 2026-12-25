@@ -24,7 +24,7 @@ static TSTRIPPED const TCHAR *AWeaponWaterSpray_StrippedString()
 
 extern TPString8 g_strMouthSpray __asm__("g_strMouthSpray");
 extern TPString8 g_strWaterSpray __asm__("g_strWaterSpray");
-extern const TFLOAT lbl_80198124 __asm__("lbl_80198124");
+extern const TFLOAT g_fWaterGravity __asm__("g_fWaterGravity");
 
 TINT GetWeaponSlotOf(TINT a_iValue)
 {
@@ -53,7 +53,7 @@ TINT GetWeaponSlotOf(TINT a_iValue)
 TINT GetWeaponByName(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 0x10; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B8230[i], a_szName, -1) == 0)
+        if (TStringManager::String8CompareNoCase(g_apszWeaponNames[i], a_szName, -1) == 0)
             return i;
     }
     return 0x11;
@@ -141,7 +141,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
 
         TFLOAT fRemaining = m_fTime - fElapsed;
         TVector4 vVelocity = oRotation.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
-        vVelocity.y += lbl_80198124 * fRemaining;
+        vVelocity.y += g_fWaterGravity * fRemaining;
 
         TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
         TVector4 vSide;

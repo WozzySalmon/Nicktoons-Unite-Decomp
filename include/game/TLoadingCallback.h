@@ -17,7 +17,7 @@ public:
     // Calls the callback, if there is one.
     void RunCallback();
 
-    static TLoadingCallback *ms_pInstance __asm__("lbl_80195FFC");
+    static TLoadingCallback *ms_pInstance __asm__("_16TLoadingCallback.ms_pInstance");
 
     TINT m_iUnk00;            // 0x0: not used here
     t_Callback m_fnCallback;  // 0x4

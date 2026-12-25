@@ -18,7 +18,7 @@ static TSTRIPPED TFLOAT AWeaponGhostMace_StrippedConstant()
     return -1.0f;
 }
 
-static TPString8Static s_oModelName __asm__("lbl_8012BDE4") = "GhostGen_Mace";
+static TPString8Static s_oModelName __asm__("s_oModelName_AWeaponGhostMace") = "GhostGen_Mace";
 
 TDEFINE_CLASS(AWeaponGhostMace, AWeaponGhostPhaseable, 0x10000, 4);
 

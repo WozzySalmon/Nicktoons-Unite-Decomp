@@ -49,7 +49,7 @@ void DecompressQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut)
 // defined as plain data under the same name.
 struct TSkeletonScaleData {
     TFLOAT x, y, z, w;
-} s_vTranslationScale __asm__("lbl_800B8680") = { 1.0f / 256, 1.0f / 256, 1.0f / 256, 0.0f };
+} s_vTranslationScale __asm__("_16TKeyframeLibrary.ms_vTranslationScale") = { 1.0f / 256, 1.0f / 256, 1.0f / 256, 0.0f };
 
 // The compressing functions the linker left out (their constants are in
 // .rodata, TSTRIPPED in include/toshi/Defines.h; what they did is a guess).
@@ -512,10 +512,10 @@ void TSkeletonInstance::UpdateTime(TFLOAT a_fDeltaTime)
 }
 
 // Set while the state of the skeleton being looked at is updated
-// (lbl_801960B8 is that skeleton; lbl_801960BC turns it on for all).
-TINT lbl_801960B4 = 0;
-TSkeletonInstance *lbl_801960B8 = TNULL;
-TINT lbl_801960BC = 0;
+// (g_pDebugSkeleton is that skeleton; g_iDebugAllSkeletons turns it on for all).
+TINT g_iDebugSkeletonUpdate = 0;
+TSkeletonInstance *g_pDebugSkeleton = TNULL;
+TINT g_iDebugAllSkeletons = 0;
 
 // Blends the animations into each bone's rotation and position and builds
 // the bone matrices (OpenBarnyard's UpdateState, without the force flag).
@@ -555,10 +555,10 @@ void TSkeletonInstance::UpdateState()
     const TAnimTranslationKey *pFromTrans;
     const TAnimTranslationKey *pToTrans;
 
-    if (lbl_801960B8 == this || lbl_801960BC)
-        lbl_801960B4 = TTRUE;
+    if (g_pDebugSkeleton == this || g_iDebugAllSkeletons)
+        g_iDebugSkeletonUpdate = TTRUE;
     else
-        lbl_801960B4 = TFALSE;
+        g_iDebugSkeletonUpdate = TFALSE;
 
     TFLOAT fOneOverTotalWeight;
     if (m_fTotalWeight > 1.0f)

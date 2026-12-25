@@ -210,12 +210,12 @@ extern TPString8 g_strBubbleBombExplosion;
 extern TPString8 g_strBubbleTrail;
 extern TPString8 g_strBubbles;
 extern TPString8 g_strBubblesShield;
-extern TPString8 pstr_80196EA8 __asm__("_20APropShieldGenerator.ms_strUnk80196EA8");
-extern TPString8 pstr_80196EAC __asm__("_20APropShieldGenerator.ms_strUnk80196EAC");
-extern TPString8 pstr_80196EB0 __asm__("_20APropShieldGenerator.ms_strUnk80196EB0");
-extern TPString8 pstr_80196EB4 __asm__("_20APropShieldGenerator.ms_strUnk80196EB4");
-extern TPString8 pstr_80196EB8 __asm__("_20APropShieldGenerator.ms_strUnk80196EB8");
-extern TPString8 pstr_80196EBC __asm__("_20APropShieldGenerator.ms_strUnk80196EBC");
+extern TPString8 pstr_GenCalamitous1 __asm__("_20APropShieldGenerator.ms_strGenCalamitous1");
+extern TPString8 pstr_GenCalamitous2 __asm__("_20APropShieldGenerator.ms_strGenCalamitous2");
+extern TPString8 pstr_GenCrocker1 __asm__("_20APropShieldGenerator.ms_strGenCrocker1");
+extern TPString8 pstr_GenCrocker2 __asm__("_20APropShieldGenerator.ms_strGenCrocker2");
+extern TPString8 pstr_GenPlankton1 __asm__("_20APropShieldGenerator.ms_strGenPlankton1");
+extern TPString8 pstr_GenPlankton2 __asm__("_20APropShieldGenerator.ms_strGenPlankton2");
 extern TPString8 g_strChained;
 extern TPString8 g_strChainedStruggle;
 extern TPString8 g_strCharge1;
@@ -688,12 +688,12 @@ static TPString8Initialiser::StringMap s_aNameStrings[] = {
     { &g_strBubbleTrail, "bubble_trail" },
     { &g_strBubbles, "bubbles" },
     { &g_strBubblesShield, "bubbles_shield" },
-    { &pstr_80196EA8, "calamitous_gen_calamitous1" },
-    { &pstr_80196EAC, "calamitous_gen_calamitous2" },
-    { &pstr_80196EB0, "calamitous_gen_crocker1" },
-    { &pstr_80196EB4, "calamitous_gen_crocker2" },
-    { &pstr_80196EB8, "calamitous_gen_plankton1" },
-    { &pstr_80196EBC, "calamitous_gen_plankton2" },
+    { &pstr_GenCalamitous1, "calamitous_gen_calamitous1" },
+    { &pstr_GenCalamitous2, "calamitous_gen_calamitous2" },
+    { &pstr_GenCrocker1, "calamitous_gen_crocker1" },
+    { &pstr_GenCrocker2, "calamitous_gen_crocker2" },
+    { &pstr_GenPlankton1, "calamitous_gen_plankton1" },
+    { &pstr_GenPlankton2, "calamitous_gen_plankton2" },
     { &g_strChained, "chained" },
     { &g_strChainedStruggle, "chained_struggle" },
     { &g_strCharge1, "charge1" },

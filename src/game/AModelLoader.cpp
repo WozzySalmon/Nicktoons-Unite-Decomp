@@ -28,10 +28,10 @@
 
 // Data outside this unit.
 // The used entries of the TRB material table (the second word is unused here).
-extern TINT lbl_8017FE18[] __asm__("lbl_8017FE18");
+extern TINT g_aiNumUsedMaterials[] __asm__("g_aiNumUsedMaterials");
 extern TMutex *g_pModelLoaderMutex __asm__("g_pModelLoaderMutex");
-extern void (*lbl_801960D4)(void *, void *, void *) __asm__("lbl_801960D4");
-extern TBOOL (*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
+extern void (*g_pfnMaterialCallback)(void *, void *, void *) __asm__("g_pfnMaterialCallback");
+extern TBOOL (*g_pfnTextureCallback)(void *, void *) __asm__("_6TModel.ms_cbModelLoaderTRB");
 
 // This unit's statics.
 
@@ -39,14 +39,14 @@ TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader
                                AModelLoader::CreateTObjectInPlace, AModelLoader::InitialiseClass,
                                AModelLoader::DeinitialiseClass, 0x10000, sizeof(AModelLoader), 4);
 // The TRB material table of 100 entries and the 512 material records.
-AMaterialTableEntry s_aMaterialEntries[100] __asm__("lbl_8010DBA0");
-TUnk7F05EDC4 s_oUnk80197338 __asm__("lbl_80197338");
-AModelLoader::AMaterialNode s_aNodes[0x200] __asm__("lbl_80114F40");
+AMaterialTableEntry s_aMaterialEntries[100] __asm__("g_aMaterialTable");
+TUnk7F05EDC4 g_iModelMatricesReady __asm__("g_iModelMatricesReady");
+AModelLoader::AMaterialNode s_aNodes[0x200] __asm__("s_aNodes");
 // The 0x20-byte .bss object that follows the material node array (its end).
-TUINT8 s_aUnk80125740[0x20] __asm__("lbl_80125740");
-static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials __asm__("lbl_8019733C");
-static T2DList<AModelLoader::AMaterialNode> s_oMaterialList __asm__("lbl_80197344");
-static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList __asm__("lbl_8019734C");
+TUINT8 s_aFrameTextures[0x20] __asm__("s_aFrameTextures");
+static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials __asm__("s_oFreeMaterials");
+static T2DList<AModelLoader::AMaterialNode> s_oMaterialList __asm__("s_oMaterialList");
+static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList __asm__("s_oRefList");
 
 // The first global symbol of the unit names its two static initialiser
 // wrappers (_GLOBAL_.I/.D.GetClass), as in the original.
@@ -55,12 +55,12 @@ TClass *AModelLoader::GetClass() const { return &ms_oClass; }
 // After GetClass: as the first global definition, the specialisation would
 // name the static initialiser wrappers instead of GetClass.
 template <> AModelLoader *TSingleton<AModelLoader>::ms_pSingleton = TNULL;
-TINT s_iNumRefNodes __asm__("lbl_8019588C") = 10;
-TMaterial *s_pDefaultMaterial __asm__("lbl_80195890") = TNULL;
+TINT s_iNumRefNodes __asm__("s_iNumRefNodes") = 10;
+TMaterial *s_pDefaultMaterial __asm__("s_pDefaultMaterial") = TNULL;
 // The materials made with blend mode 5/4/3 when their texture has alpha.
-const TCHAR *s_apNames[2] __asm__("lbl_80195894") = { "SB_VolLight", "SB_Caustics" };
+const TCHAR *s_apNames[2] __asm__("s_apNames") = { "SB_VolLight", "SB_Caustics" };
 // A zero word after the names that no code reads.
-TINT s_iUnk8019589C __asm__("lbl_8019589C") = 0;
+TINT s_iUnusedWord __asm__("s_iUnusedWord") = 0;
 
 TObject *AModelLoader::CreateTObject() { return new AModelLoader(); }
 TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AModelLoader(); }
@@ -89,8 +89,8 @@ TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel)
 
 AModelLoader::AModelLoader()
 {
-    lbl_801960D4 = AModelLoader::AModelLoaderLoadTRBCallback2;
-    lbl_801960D8 = AModelLoader::AModelLoaderLoadTRBCallback;
+    g_pfnMaterialCallback = AModelLoader::AModelLoaderLoadTRBCallback2;
+    g_pfnTextureCallback = AModelLoader::AModelLoaderLoadTRBCallback;
 
     for (TINT i = 0; i <= 0x1FF; i++)
         s_oFreeMaterials.PushBack(&s_aNodes[i]);
@@ -103,7 +103,7 @@ AModelLoader::AModelLoader()
         s_oRefList.PushBack(pNode);
     }
 
-    lbl_8017FE18[0] = 0;
+    g_aiNumUsedMaterials[0] = 0;
     TMaterial *pDefault = s_pDefaultMaterial;
 
     if (pDefault == TNULL) {
@@ -195,7 +195,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
     if (pResult == TNULL) {
         // A new material from the table's record.
         AMaterialTableEntry *pEntry = TNULL;
-        for (TINT i = 0; i < lbl_8017FE18[0]; i++) {
+        for (TINT i = 0; i < g_aiNumUsedMaterials[0]; i++) {
             AMaterialTableEntry *pTest = &s_aMaterialEntries[i];
             if (TStringManager::String8Compare(pTest->m_szName, a_szName, -1) == 0) {
                 pEntry = pTest;

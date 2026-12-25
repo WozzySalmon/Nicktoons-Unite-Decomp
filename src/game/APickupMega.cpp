@@ -19,7 +19,7 @@ TDEFINE_CLASS_NORUNTIME(APickupMega, APickupSphere, 0x10000, 1);
 
 // A .sdata2 constant defined at the end of the unit: the constructor loads
 // it because its value is not known there.
-extern const TFLOAT lbl_80197FA8;
+extern const TFLOAT g_fMegaGlowPeriod;
 
 APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 &a_rStr2,
                          const TVector4 &a_rVector, TPString8 *a_pStr, const TString8 &a_rStr3,
@@ -57,7 +57,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
             TString8 sName(sLocator.m_pBuffer, 0);
             iBone = pBones->m_pModelInstance->GetBone(sName);
         }
-        m_aGlows[i].CreateGlow(a_rStr3, pBones, iBone, lbl_80197FA8 * (TFLOAT)i * (1.0f / 7.0f));
+        m_aGlows[i].CreateGlow(a_rStr3, pBones, iBone, g_fMegaGlowPeriod * (TFLOAT)i * (1.0f / 7.0f));
     }
 }
 
@@ -131,8 +131,8 @@ void APickupMega::Tick(TFLOAT a_fDeltaTime)
         m_pAnimatable->GetModelRef()->SetPosition(m_vTranslation);
         m_pAnimatable->Update(a_fDeltaTime);
         m_fGlowTime += a_fDeltaTime;
-        if (lbl_80197FA8 <= m_fGlowTime)
-            m_fGlowTime -= lbl_80197FA8;
+        if (g_fMegaGlowPeriod <= m_fGlowTime)
+            m_fGlowTime -= g_fMegaGlowPeriod;
         for (TINT i = 0; i < 7; i++)
             m_aGlows[i].UpdateGlow(m_fGlowTime);
     }
@@ -159,4 +159,4 @@ void APickupMega::SetPickupFrozen(TINT a_iUnk)
     }
 }
 
-const TFLOAT lbl_80197FA8 = 2.0f;
+const TFLOAT g_fMegaGlowPeriod = 2.0f;

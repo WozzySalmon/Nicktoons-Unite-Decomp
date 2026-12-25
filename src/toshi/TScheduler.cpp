@@ -10,7 +10,7 @@
 #include "toshi/TMemory.h"
 
 // Set by the first update (OpenBarnyard's TSystemManager::ms_bWasEverUpdated).
-extern TBOOL lbl_8019604C;
+extern TBOOL g_bWasEverUpdated;
 
 TScheduler::TScheduler()
 {
@@ -41,8 +41,8 @@ void TScheduler::DestroyAllTasks()
 
 void TScheduler::Update()
 {
-    if (!lbl_8019604C)
-        lbl_8019604C = TTRUE;
+    if (!g_bWasEverUpdated)
+        g_bWasEverUpdated = TTRUE;
 
     TFLOAT fDeltaTime = g_pKernel->GetSystemTimer()->GetDelta();
     m_TotalTime += fDeltaTime;

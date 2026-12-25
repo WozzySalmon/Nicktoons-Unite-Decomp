@@ -13,7 +13,7 @@ extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__
 
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
-extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
+extern const TFLOAT g_fShieldForwardOffset __asm__("g_fShieldForwardOffset");
 
 static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";
 
@@ -87,7 +87,7 @@ void APopperShieldEffect::Update(TFLOAT a_fDeltaTime)
                 TVector4 vDirection(fX, fY, fZ, 1.0f);
                 vDirection.Add(m_vBurstDirection);
                 vDirection.Normalise();
-                TVector4 vOffset = vDirection * lbl_80198388;
+                TVector4 vOffset = vDirection * g_fShieldForwardOffset;
                 pParticle->SetPosition(vBase + vOffset);
             }
         }

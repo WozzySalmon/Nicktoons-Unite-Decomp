@@ -39,7 +39,7 @@ void ABarrier::ProcessParams(AEntityParams *a_pProperties)
         }
         m_pCollision->m_iFlags = iMask;
     } else {
-        m_pCollision->m_iFlags = lbl_80197CF8;
+        m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
     }
 }
 

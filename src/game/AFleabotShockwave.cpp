@@ -16,9 +16,9 @@
 #include "toshi/TString8.h"
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern const TFLOAT lbl_80198388;
+extern const TFLOAT g_fShieldForwardOffset;
 
-static ALinearPair s_oUnk7F1E3E68(0.0f, -0.5f);
+static ALinearPair s_oScrollCurve(0.0f, -0.5f);
 
 AFleabotShockwave::AFleabotShockwave()
     : m_fAge(0.0f)
@@ -199,7 +199,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
         m_oScroll.Update(a_fDeltaTime);
         m_aModels[1]->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
     }
-    m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fValue1, 0, s_oUnk7F1E3E68.m_fValue2, 0);
+    m_aModels[2]->SetFXMeshValues(s_oScrollCurve.m_fValue1, 0, s_oScrollCurve.m_fValue2, 0);
 
     TFLOAT fRadius = g_pBossData->m_pEffects->m_fFleabotShockwaveSize * 1.65f;
         TFLOAT fMax = m_fRadius * fRadius;
@@ -226,7 +226,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
                 vDirection -= vShield;
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
-                TVector4 vTarget = vShield + vDirection * lbl_80198388;
+                TVector4 vTarget = vShield + vDirection * g_fShieldForwardOffset;
                 pShield->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pOwner)), 0x57, &vTarget);
             }
         } else if (!pPlayer->GetPhasedOut()) {
@@ -253,7 +253,7 @@ TBOOL AFleabotShockwave::HasModels()
 
 void AFleabotShockwave::UpdateScrollCurve(TFLOAT a_fDeltaTime)
 {
-    s_oUnk7F1E3E68.Update(a_fDeltaTime);
+    s_oScrollCurve.Update(a_fDeltaTime);
 }
 
 // Stand-in for the constant of a function stripped from the retail build.

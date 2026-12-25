@@ -30,7 +30,7 @@ public:
 };
 
 // The schedule definitions filled by InitialiseClass (six records).
-extern AAIScheduleTable<6> g_oUnk801286BC;
+extern AAIScheduleTable<6> g_oJellyFishSchedules;
 
 // The goal position attached to a schedule id; AJellyFish reads it in its
 // slot 11 and its movement helper (fn_7F12A1E4).

@@ -13,7 +13,7 @@
 #include "game/AEntityHash.h"
 
 // The same label AProjectileCrockerSeekerMissile uses for its trace argument.
-extern TINT lbl_80198068 __asm__("lbl_80198068");
+extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 
 TDEFINE_CLASS(AProjectileCrockerToyBlast, AProjectile, 0x10000, 16);
 
@@ -106,7 +106,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
-            -0x93, lbl_80198068);
+            -0x93, g_uiProjectileHitMask);
         if (m_oJump.IsFinished() || pRayHit != TNULL) {
             m_pFlightModel1->SetVisible(0);
             m_pFlightModel2->SetVisible(0);

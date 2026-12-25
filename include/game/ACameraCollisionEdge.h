@@ -9,7 +9,7 @@
 #include "toshi/TVector4.h"
 #include "game/ACollisionObject.h"
 
-extern TMatrix44 lbl_80126A10;
+extern TMatrix44 g_mWorldToCollision;
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;
 

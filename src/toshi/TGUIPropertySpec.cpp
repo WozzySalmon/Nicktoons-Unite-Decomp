@@ -18,10 +18,10 @@
 // TGUIPropertySpec
 // ---------------------------------------------------------------------------
 
-extern TPString8 lbl_80197534 __asm__("lbl_80197534");
+extern TPString8 g_strMisc __asm__("g_strMisc");
 
 TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName)
-    : m_pType(PPropertyValue::TYPE_UNDEF), m_strName(a_rName), m_strUnknown(lbl_80197534)
+    : m_pType(PPropertyValue::TYPE_UNDEF), m_strName(a_rName), m_strUnknown(g_strMisc)
 {
     m_bAutoInstall = TFALSE;
     m_pSourceClass = TNULL;

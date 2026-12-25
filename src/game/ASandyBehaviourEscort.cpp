@@ -27,7 +27,7 @@ TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
 TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
 void TMath_DistancePointToLineSq(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT g_fPi;
-extern TFLOAT lbl_80195A90 __asm__("lbl_80195A90");
+extern TFLOAT g_fEscortReachDistance __asm__("g_fEscortReachDistance");
 extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
 TDEFINE_CLASS(ASandyBehaviourEscort, AAIBehaviour, 0x10000, 16);
@@ -69,7 +69,7 @@ void ASandyBehaviourEscort::SelectSchedule()
                  ((ANTCharEntity *)m_pOwner)->m_vTranslation.x;
     TFLOAT fDZ = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.z -
                  ((ANTCharEntity *)m_pOwner)->m_vTranslation.z;
-    if (fDX * fDX + fDZ * fDZ <= lbl_80195A90 * lbl_80195A90) {
+    if (fDX * fDX + fDZ * fDZ <= g_fEscortReachDistance * g_fEscortReachDistance) {
         if (m_iEscorting != TNULL)
             return;
         if (static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pTriggerTarget != TNULL) {

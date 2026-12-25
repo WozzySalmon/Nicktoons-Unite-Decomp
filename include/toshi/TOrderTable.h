@@ -75,7 +75,7 @@ public:
     static TRegMaterial *s_pRegMaterials;
     static TUINT s_uiMaxNumRenderPackets;
     static TUINT s_uiPeakRenderPackets;
-    static TUINT s_uiUnk8019612C;
+    static TUINT ms_uiNumTables;
     static TUINT s_uiOrigMaxRenderPackets;
     static TNodeList<TRegMaterial> s_llRegMatRegisteredList;
     static TNodeList<TRegMaterial> s_llRegMatFreeList;

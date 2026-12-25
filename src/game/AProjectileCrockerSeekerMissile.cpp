@@ -20,7 +20,7 @@ extern TPString8 g_strCrockerstarseekerPuff;
 
 extern TPString8 g_strCrockerstarseekerTrail;
 
-extern TINT lbl_80198068 __asm__("lbl_80198068");
+extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
 
 extern const TFLOAT g_fEpsilon;
 
@@ -97,7 +97,7 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
 
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             oPrevious, oDirection, fDistance, &oHits, m_pShooter->m_pCollision,
-            TNULL, 0, iMask, lbl_80198068);
+            TNULL, 0, iMask, g_uiProjectileHitMask);
         if (pRayHit) {
             if (!pRayHit->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
                 if (pRayHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {

@@ -14,7 +14,7 @@
 
 // A task list built by another unit, used as the task override list of two
 // of this unit's schedules.
-extern const AAITask lbl_80197DF0 __asm__("lbl_80197DF0");
+extern const AAITask g_oJellyFishInterrupt __asm__("g_oJellyFishInterrupt");
 
 // The int tables after the class name: the schedule lists of the first two
 // schedules, then the five-entry list (the constructor's and
@@ -54,13 +54,13 @@ void AJellyFishSchedule::InitialiseClass()
     };
 
     const void *pList = s_aiAJellyFishScheduleTasks;
-    g_oUnk801286BC.m_iFirstId = 0x29;
-    g_oUnk801286BC.Get(0x29)->SetSchedule(0x29, s_aAJellyFishScheduleZapTasks, 2, pList, 3, "JellySchedule_ZapAttack");
-    g_oUnk801286BC.Get(0x2A)->SetSchedule(0x2A, s_aAJellyFishScheduleRecoilTasks, 2, pList, 3, "JellySchedule_Recoil");
-    g_oUnk801286BC.Get(0x2B)->SetSchedule(0x2B, s_aAJellyFishScheduleStunTasks, 6, &lbl_80197DF0, 1, "JellySchedule_Stun");
-    g_oUnk801286BC.Get(0x2C)->SetSchedule(0x2C, s_aAJellyFishScheduleTrampolineTasks, 6, &lbl_80197DF0, 1, "JellySchedule_Trampoline");
-    g_oUnk801286BC.Get(0x2D)->SetSchedule(0x2D, s_aAJellyFishScheduleMoveTasks, 2, s_aiAJellyFishScheduleMoveToTasks, 4, "JELLYSCHEDULE_MoveTo");
-    g_oUnk801286BC.Get(0x2E)->SetSchedule(0x2E, s_aAJellyFishScheduleMoveEntityTasks, 3, s_aiAJellyFishScheduleMoveToEntityTasks, 5, "JELLYSCHEDULE_MoveToEntity");
+    g_oJellyFishSchedules.m_iFirstId = 0x29;
+    g_oJellyFishSchedules.Get(0x29)->SetSchedule(0x29, s_aAJellyFishScheduleZapTasks, 2, pList, 3, "JellySchedule_ZapAttack");
+    g_oJellyFishSchedules.Get(0x2A)->SetSchedule(0x2A, s_aAJellyFishScheduleRecoilTasks, 2, pList, 3, "JellySchedule_Recoil");
+    g_oJellyFishSchedules.Get(0x2B)->SetSchedule(0x2B, s_aAJellyFishScheduleStunTasks, 6, &g_oJellyFishInterrupt, 1, "JellySchedule_Stun");
+    g_oJellyFishSchedules.Get(0x2C)->SetSchedule(0x2C, s_aAJellyFishScheduleTrampolineTasks, 6, &g_oJellyFishInterrupt, 1, "JellySchedule_Trampoline");
+    g_oJellyFishSchedules.Get(0x2D)->SetSchedule(0x2D, s_aAJellyFishScheduleMoveTasks, 2, s_aiAJellyFishScheduleMoveToTasks, 4, "JELLYSCHEDULE_MoveTo");
+    g_oJellyFishSchedules.Get(0x2E)->SetSchedule(0x2E, s_aAJellyFishScheduleMoveEntityTasks, 3, s_aiAJellyFishScheduleMoveToEntityTasks, 5, "JELLYSCHEDULE_MoveToEntity");
 }
 
 void AJellyFishSchedule::DeinitialiseClass() {}
@@ -195,10 +195,10 @@ void AJellyFishSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 void *AJellyFishSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnk801286BC.m_iFirstId)
-        bInRange = (a_iUnk < g_oUnk801286BC.m_iFirstId + 6);
+    if (a_iUnk >= g_oJellyFishSchedules.m_iFirstId)
+        bInRange = (a_iUnk < g_oJellyFishSchedules.m_iFirstId + 6);
     if (bInRange)
-        return g_oUnk801286BC.Get(a_iUnk);
+        return g_oJellyFishSchedules.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);
 }
 
@@ -209,4 +209,4 @@ TClass AJellyFishSchedule::ms_oClass("AJellyFishSchedule", &AAISchedule::ms_oCla
                                      AJellyFishSchedule::DeinitialiseClass,
                                      0x10000, sizeof(AJellyFishSchedule), 4);
 
-AAIScheduleTable<6> g_oUnk801286BC;
+AAIScheduleTable<6> g_oJellyFishSchedules;

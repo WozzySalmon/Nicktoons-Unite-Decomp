@@ -142,7 +142,7 @@ struct AGUIMenuSliderRecord {
         m_fTextWidth = 0.0f;
         m_fUnk38 = 0.0f;
         m_wszLabel = (const TWCHAR *)L"";
-        m_pFont = AMenuFont::ms_pUnk801956C4;
+        m_pFont = AMenuFont::ms_pMediumFont;
         m_fTextScale = 1.0f;
         m_fScale = 1.2f;
     }
@@ -249,9 +249,9 @@ struct AGUISaveSlotRecord {
         TUINT32 uiRed = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
         TUINT32 uiWhite = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
         TUINT32 uiGreen = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_p00 = AMenuFont::ms_pUnk801956C4;
-        m_p04 = AMenuFont::ms_pUnk801956C4;
-        m_p08 = AMenuFont::ms_pUnk801956C4;
+        m_p00 = AMenuFont::ms_pMediumFont;
+        m_p04 = AMenuFont::ms_pMediumFont;
+        m_p08 = AMenuFont::ms_pMediumFont;
         m_p0C = AMenuFont::ms_pSingleton;
         m_p10 = TNULL;
         m_p14 = TNULL;

@@ -58,7 +58,7 @@ public:
     T2Array<AStaticMeshEntry, 100> m_aEntries; // 0x8
     T2SList<AStaticMeshItem> m_oList328;  // 0x328
 
-    static AStaticMeshManager *ms_pSingleton __asm__("lbl_80195870");
+    static AStaticMeshManager *ms_pSingleton __asm__("_18AStaticMeshManager.ms_pSingleton");
 
 
     // fn_7F059F60 takes the model's name (r4) and the mesh to set up (r5).
@@ -71,6 +71,6 @@ inline AStaticMeshManagerSingleton::AStaticMeshManagerSingleton() { AStaticMeshM
 inline AStaticMeshManagerSingleton::~AStaticMeshManagerSingleton() { AStaticMeshManager::ms_pSingleton = TNULL; }
 
 // Square of the nearest-player search radius.
-extern TFLOAT lbl_80195BC0;
+extern TFLOAT g_fPickupMagnetRangeSq;
 
 #endif

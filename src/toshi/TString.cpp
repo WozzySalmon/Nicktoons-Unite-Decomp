@@ -28,9 +28,9 @@ TBOOL TPString8Static::ms_bInitialised = TFALSE;
 // The empty string every TString16 points at when it has no buffer, and
 // TString16's default allocator callback, then the same two for TString8.
 // AApplication::OnCreate replaces the callbacks.
-TWCHAR lbl_801960A4[2] = { 0 };
-T2Allocator *(*lbl_801960A8)() = TString16::GetDefaultAllocatorCB;
-TCHAR lbl_801960AC[4] = { 0 };
+TWCHAR g_wszEmpty[2] = { 0 };
+T2Allocator *(*g_pfnGetAllocator)() = TString16::GetDefaultAllocatorCB;
+TCHAR g_szEmpty[4] = { 0 };
 T2Allocator *(*g_pfnStringAllocator)() = TString8::GetDefaultAllocatorCB;
 
 TPString8Static::TPString8Static(const TCHAR *a_szString)
@@ -76,7 +76,7 @@ void TPString8Static::SetString(const TCHAR *a_szString)
 }
 
 // The buffer TString16::ConvertToStaticBuffer converts into.
-extern TCHAR lbl_801759E0[0x400];
+extern TCHAR g_szDebugScratch[0x400];
 
 // SN's C library (main.dol): wcschr, wcslen, wcsncpy.
 extern "C" TWCHAR *fn_8000B0BC(const TWCHAR *a_wszString, TWCHAR a_wcFind);
@@ -98,12 +98,12 @@ T2Allocator *TString16::GetDefaultAllocatorCB()
 
 T2Allocator *TString16::GetAllocator()
 {
-    return lbl_801960A8();
+    return g_pfnGetAllocator();
 }
 
 TString16::TString16(T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801960A4;
+    m_pBuffer = g_wszEmpty;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator;
@@ -112,7 +112,7 @@ TString16::TString16(T2Allocator *a_pAllocator)
 
 TString16::TString16(TINT a_iLength, T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801960A4;
+    m_pBuffer = g_wszEmpty;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator;
@@ -164,7 +164,7 @@ TBOOL TString16::AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory)
             if (a_bFreeMemory == TTRUE) {
                 TSTRING16_FREE(m_pBuffer);
             }
-            m_pBuffer = lbl_801960A4;
+            m_pBuffer = g_wszEmpty;
             m_iExcessLen = 0;
             bAllocated = TTRUE;
         } else {
@@ -208,7 +208,7 @@ void TString16::FreeBuffer()
 
 void TString16::Reset()
 {
-    m_pBuffer = lbl_801960A4;
+    m_pBuffer = g_wszEmpty;
     m_iStrLen = 0;
     m_iExcessLen = 0;
 }
@@ -360,7 +360,7 @@ TString16 &TString16::Concat(const TWCHAR *a_wszString, TINT a_iSize)
 
 TString16 &TString16::ConvertToStaticBuffer()
 {
-    TCHAR *pBuffer = lbl_801759E0;
+    TCHAR *pBuffer = g_szDebugScratch;
     TStringManager::StringUnicodeToChar(pBuffer, GetString(), 0x400);
     return *this;
 }
@@ -411,7 +411,7 @@ T2Allocator *TString8::GetAllocator()
 
 TString8::TString8(T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801960AC;
+    m_pBuffer = g_szEmpty;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator == TNULL ? GetAllocator() : a_pAllocator;
@@ -420,7 +420,7 @@ TString8::TString8(T2Allocator *a_pAllocator)
 
 TString8::TString8(TINT a_iLength, T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801960AC;
+    m_pBuffer = g_szEmpty;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator == TNULL ? GetAllocator() : a_pAllocator;
@@ -465,7 +465,7 @@ TBOOL TString8::AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory)
             if (a_bFreeMemory == TTRUE) {
                 m_pAllocator->Free(m_pBuffer);
             }
-            m_pBuffer = lbl_801960AC;
+            m_pBuffer = g_szEmpty;
             m_iExcessLen = 0;
             bAllocated = TTRUE;
         } else {
@@ -503,7 +503,7 @@ void TString8::FreeBuffer()
 
 void TString8::Reset()
 {
-    m_pBuffer = lbl_801960AC;
+    m_pBuffer = g_szEmpty;
     m_iStrLen = 0;
     m_iExcessLen = 0;
 }

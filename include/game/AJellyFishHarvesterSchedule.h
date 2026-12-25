@@ -24,6 +24,6 @@ public:
 };
 
 // The schedule's own definition table.
-extern AAIScheduleTable<3> g_oUnk80128CDC;
+extern AAIScheduleTable<3> g_oJellyFishHarvesterSchedules;
 
 #endif

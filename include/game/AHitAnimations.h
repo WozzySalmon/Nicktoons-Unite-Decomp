@@ -17,7 +17,7 @@ struct AHitAnimationNames {
 };
 
 // The ways one kind of knock can go (the sets of lbl_800B8150 and
-// lbl_800B815C, which lbl_80195AE4 points to): a set is a list of
+// lbl_800B815C, which g_apHitAnimationSets points to): a set is a list of
 // animation lists, and the first of them the enemy's model can play is used.
 struct AHitAnimationSet {
     AHitAnimationNames **m_ppAnims; // 0x0

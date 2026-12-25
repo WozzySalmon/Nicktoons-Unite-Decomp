@@ -29,33 +29,33 @@ extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // Tuning values in .sdata: how far below the owner slot 14 looks (0.2), and
 // the height of its box (0.05).
-extern TFLOAT g_fUnk80195AA0 __asm__("lbl_80195AA0");
+extern TFLOAT g_fGroundCheckDistance __asm__("g_fGroundCheckDistance");
 
-extern TFLOAT g_fUnk80195AC0 __asm__("lbl_80195AC0");
+extern TFLOAT g_fGroundProbeHeight __asm__("g_fGroundProbeHeight");
 
 // The share of the jump's time after which landing ends it (.sdata).
-extern TFLOAT g_fUnk80195ABC __asm__("lbl_80195ABC");
+extern TFLOAT g_fJumpLandShare __asm__("g_fJumpLandShare");
 
 // Tuning values of AGndMotorComponent::UpdatePlayerVelocity (.sdata): the speeds below which it stops
 // on the ground and on a platform, the time before a player's turn starts
 // a skid, and the margin of the slide test.
-extern TFLOAT g_fUnk80195AA4 __asm__("lbl_80195AA4");
+extern TFLOAT g_fStopSpeedGround __asm__("g_fStopSpeedGround");
 
-extern TFLOAT g_fUnk80195AA8 __asm__("lbl_80195AA8");
+extern TFLOAT g_fStopSpeedPlatform __asm__("g_fStopSpeedPlatform");
 
-extern TFLOAT g_fUnk80195AAC __asm__("lbl_80195AAC");
+extern TFLOAT g_fSkidMinMoveTime __asm__("g_fSkidMinMoveTime");
 
-extern TFLOAT g_fUnk80195AB0 __asm__("lbl_80195AB0");
+extern TFLOAT g_fSlideTestMargin __asm__("g_fSlideTestMargin");
 
 // The speed below which AGndMotorComponent::UpdateAIVelocity stops on a moving platform (.sdata).
-extern TFLOAT g_fUnk80195AB4 __asm__("lbl_80195AB4");
+extern TFLOAT g_fAIStopPushSpeed __asm__("g_fAIStopPushSpeed");
 
 // The shortest step the walk tries (.sdata).
-extern TFLOAT g_fUnk80195AB8 __asm__("lbl_80195AB8");
+extern TFLOAT g_fMinWalkStep __asm__("g_fMinWalkStep");
 
 // The steepest ground the filter below accepts (.sdata, set from
 // g_fProbeGroundCos by the static initialiser; defined at the end).
-extern TFLOAT g_fUnk801973AC __asm__("lbl_801973AC");
+extern TFLOAT g_fMotorGroundCos __asm__("g_fMotorGroundCos");
 
 // AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable lbl_8005BEA0, a function-local
 // static): slot 7 ignores everything but the entities whose slot 54
@@ -91,7 +91,7 @@ TDEFINE_CLASS(AGndMotorComponent, AMotorComponent, 0x10000, 16);
 
 // cos 50 degrees: the steepest ground the probes accept (the collision
 // callbacks read this copy).
-TFLOAT g_fUnk801973AC = g_fProbeGroundCos;
+TFLOAT g_fMotorGroundCos = g_fProbeGroundCos;
 
 AGndMotorComponent::AGndMotorComponent()
     : m_vFacing(TVector4::VEC_POSX), m_vVelocity(TVector4::VEC_POSX), m_vAcceleration(TVector4::VEC_POSX),
@@ -233,7 +233,7 @@ void AGndMotorComponent::CheckGround()
 {
     if (GetOwner()->GetState() != 20) {
         AGroundHit oHit;
-        if (FindGroundContact(g_fUnk80195AA0, &oHit)) {
+        if (FindGroundContact(g_fGroundCheckDistance, &oHit)) {
             m_fGroundDistance = oHit.m_fDistance;
             if ((TUINT)(oHit.m_pHit->m_iOwnerKind - 1) <= 1) {
                 TVector4 vCentre = GetOwner()->GetCentre();
@@ -298,16 +298,16 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
     if (m_vVelocity.y >= 0.0f && m_fGroundDistance >= 0.0f) {
         if (m_iGroundState == 1) {
-            if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C)
+            if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled) {
                 if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                     bStop = TTRUE;
-            } else if (fPushSq <= g_fUnk80195AA4 * g_fUnk80195AA4) {
+            } else if (fPushSq <= g_fStopSpeedGround * g_fStopSpeedGround) {
                 bStop = TTRUE;
             }
-        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C) {
+        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin) {
             TVector4 vPlatform = m_pGroundEntity->GetReactionForce(TVector4::VEC_POSY, this);
             if (vPlatform.w < -0.95f) {
                 m_vVelocity.y += vPlatform.y;
@@ -322,14 +322,14 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             if (pNavigator->m_iEnabled) {
                 if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                     bStop = TTRUE;
-            } else if (fPushSq <= g_fUnk80195AA8 * g_fUnk80195AA8) {
+            } else if (fPushSq <= g_fStopSpeedPlatform * g_fStopSpeedPlatform) {
                 bStop = TTRUE;
             }
             vCarry.w = 1.0f;
         }
     }
     if (m_bSkidding == TTRUE) {
-        if (GetOwner()->IsPlayerControlled() && m_fMovingTime > g_fUnk80195AAC && IsOnGround() && bStop &&
+        if (GetOwner()->IsPlayerControlled() && m_fMovingTime > g_fSkidMinMoveTime && IsOnGround() && bStop &&
             GetOwner()->IsA(&APlayerEntity::ms_oClass)) {
             if (IsMoveState(GetOwner()->GetState()) || GetOwner()->GetState() == 2)
                 GetOwner()->SetState(15, -1.0f);
@@ -390,7 +390,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     if (pHit == TNULL && vMove.MagnitudeSqXZ() > 0.0f) {
         TVector4 vDirection = vMove;
         TVector4 vNormal;
-        fDistance = (vDirection.NormaliseMag() + g_fUnk80195AB0) * a_fDeltaTime;
+        fDistance = (vDirection.NormaliseMag() + g_fSlideTestMargin) * a_fDeltaTime;
         TINT iUnk;
         pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
             GetOwner()->GetCentre(), *GetOwner()->GetHalfSize(), vDirection, &fDistance, &vNormal, 0.0f, &iUnk,
@@ -478,12 +478,12 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
     if (m_vVelocity.y >= 0.0f && m_fGroundDistance >= 0.0f) {
         if (m_iGroundState == 1) {
-            if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C)
+            if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled && (TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                 bStop = TTRUE;
-        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fUnk80195A9C) {
+        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin) {
             {
                 TVector4 vPlatform = m_pGroundEntity->GetReactionForce(m_vVelocity, this);
                 vCarry = vPlatform;
@@ -499,7 +499,7 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
             if (pNavigator->m_iEnabled) {
                 if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                     bStop = TTRUE;
-            } else if (fPushSq <= g_fUnk80195AB4 * g_fUnk80195AB4) {
+            } else if (fPushSq <= g_fAIStopPushSpeed * g_fAIStopPushSpeed) {
                 bStop = TTRUE;
             }
             vCarry.w = 1.0f;
@@ -722,7 +722,7 @@ TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
         m_vVelocity.z *= fScale;
     }
     TFLOAT fStep = m_fSpeed * a_fDeltaTime;
-    vToGoal *= TMath::Max(fStep, g_fUnk80195AB8);
+    vToGoal *= TMath::Max(fStep, g_fMinWalkStep);
     vToGoal.ClampLength(fDistance);
     TVector4 vStart;
     TVector4 vGoal = TVector4::VEC_ZERO;
@@ -798,7 +798,7 @@ TINT AGndMotorComponent::JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
     if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, (void *)GetOwner()->GetHalfSize(), GetOwner()->m_pCollision,
                                                   TNULL, 2, GetOwner()->m_iCollisionFlags, 0x27) != TNULL) {
         m_oJump.Cancel();
-        if (m_oJump.GetTime() <= m_oJump.GetTotalTime() * g_fUnk80195ABC)
+        if (m_oJump.GetTime() <= m_oJump.GetTotalTime() * g_fJumpLandShare)
             return 2;
     }
     return 3;
@@ -928,8 +928,8 @@ TINT AGndMotorComponent::FindGroundContact(TFLOAT a_fDistance, void *a_pResult)
     AGndMotorGroundFilter oFilter(pResult != TNULL ? &pResult->m_strGroup : TNULL);
     TVector4 vBox = *GetOwner()->GetHalfSize();
     TVector4 vStart = GetOwner()->GetCentre();
-    vStart.y = vStart.y + vBox.y - g_fUnk80195AC0;
-    vBox.y = g_fUnk80195AC0;
+    vStart.y = vStart.y + vBox.y - g_fGroundProbeHeight;
+    vBox.y = g_fGroundProbeHeight;
     fDistance = a_fDistance;
     TINT iUnk;
     ANTCharEntity *pOwner = GetOwner();
@@ -1002,22 +1002,22 @@ inline ACharCollisionHits::~ACharCollisionHits() {}
 
 inline TBOOL AGndMotorGroundFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
 {
-    return -a_rcNormal.y < g_fUnk801973AC;
+    return -a_rcNormal.y < g_fMotorGroundCos;
 }
 
 inline TBOOL AGndMotorGroundFilter::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal)
 {
-    return -a_rcNormal.y < g_fUnk801973AC;
+    return -a_rcNormal.y < g_fMotorGroundCos;
 }
 
 inline TBOOL AGndMotorGroundFilter::PreFilterSpherePoly(const TVector4 &a_rcNormal)
 {
-    return -a_rcNormal.y < g_fUnk801973AC;
+    return -a_rcNormal.y < g_fMotorGroundCos;
 }
 
 inline TBOOL AGndMotorGroundFilter::PreFilterAABBPoly(const TVector4 &a_rcNormal)
 {
-    return -a_rcNormal.y < g_fUnk801973AC;
+    return -a_rcNormal.y < g_fMotorGroundCos;
 }
 
 inline void AGndMotorGroundFilter::HitGroup(const TPString8 &a_rName)

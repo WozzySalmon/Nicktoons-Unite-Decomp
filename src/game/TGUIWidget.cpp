@@ -21,23 +21,23 @@
 
 // The pooled strings of the property names, in .sbss. They are registered in
 // the unit at 0x7F2847A4 (game/Unk7F2847A4.cpp) and have no names yet.
-extern TPString8 s_strEast __asm__("lbl_8019752C");
-extern TPString8 s_strNext __asm__("lbl_80197538");
-extern TPString8 s_strNorth __asm__("lbl_8019753C");
-extern TPString8 s_strPrevious __asm__("lbl_80197540");
-extern TPString8 s_strSouth __asm__("lbl_80197544");
-extern TPString8 s_strWest __asm__("lbl_8019754C");
-extern TPString8 s_strAlpha __asm__("lbl_80197550");
-extern TPString8 s_strAnimSync __asm__("lbl_80197554");
-extern TPString8 s_strHeight __asm__("lbl_8019755C");
-extern TPString8 s_strLayout __asm__("lbl_80197560");
-extern TPString8 s_strName __asm__("lbl_80197564");
-extern TPString8 s_strStyle __asm__("lbl_80197570");
-extern TPString8 s_strType __asm__("lbl_80197574");
-extern TPString8 s_strWidget __asm__("lbl_80197578");
-extern TPString8 s_strWidth __asm__("lbl_8019757C");
-extern TPString8 s_strXPos __asm__("lbl_80197580");
-extern TPString8 s_strYPos __asm__("lbl_80197584");
+extern TPString8 s_strEast __asm__("g_strEast");
+extern TPString8 s_strNext __asm__("g_strNext");
+extern TPString8 s_strNorth __asm__("g_strNorth");
+extern TPString8 s_strPrevious __asm__("g_strPrevious");
+extern TPString8 s_strSouth __asm__("g_strSouth");
+extern TPString8 s_strWest __asm__("g_strWest");
+extern TPString8 s_strAlpha __asm__("g_strGUIAlpha");
+extern TPString8 s_strAnimSync __asm__("g_strAnimSync");
+extern TPString8 s_strHeight __asm__("g_strGUIHeight");
+extern TPString8 s_strLayout __asm__("g_strLayout");
+extern TPString8 s_strName __asm__("g_strGUIName");
+extern TPString8 s_strStyle __asm__("g_strStyle");
+extern TPString8 s_strType __asm__("g_strGUIType");
+extern TPString8 s_strWidget __asm__("g_strWidget");
+extern TPString8 s_strWidth __asm__("g_strGUIWidth");
+extern TPString8 s_strXPos __asm__("g_strXPos");
+extern TPString8 s_strYPos __asm__("g_strYPos");
 
 TClass *TGUIWidget::GetClass() const { return &ms_oClass; }
 TObject *TGUIWidget::CreateTObject() { return TNULL; }
@@ -149,8 +149,8 @@ TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
 
 // The two stacks of ancestors of FindCommonAncestor (lbl_8012E2D8 and
 // lbl_8012E35C), of the same type as the screen's focus path.
-static TCountedStack<TGUIWidget *, 32> s_oAncestors1 __asm__("lbl_8012E2D8");
-static TCountedStack<TGUIWidget *, 32> s_oAncestors2 __asm__("lbl_8012E35C");
+static TCountedStack<TGUIWidget *, 32> s_oAncestors1 __asm__("s_oAncestors1");
+static TCountedStack<TGUIWidget *, 32> s_oAncestors2 __asm__("s_oAncestors2");
 
 // The direction names' pooled strings are plain data in the string table's
 // unit (game/Unk7F2847A4.cpp has no destructors), reached through inline

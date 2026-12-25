@@ -9,7 +9,7 @@
 #include "game/ACameraCollisionEdge.h"
 
 // The shared -0.65f in .sdata2, reached through r13.
-extern const TFLOAT lbl_80198384;
+extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 // Written first so GetClass is the file's first global symbol and the
 // _GLOBAL_.I/.D names match the original's.
@@ -62,7 +62,7 @@ void AShieldCalamitousVlad::SetPosition(const TVector4 &a_rcVec)
     TVector4 v = a_rcVec;
     v.Add(m_vecOffset);
     AShield::SetPosition(v);
-    v.y += m_fSize * lbl_80198384;
+    v.y += m_fSize * g_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aGhostEffects[i].SetPosition(v);
 }
