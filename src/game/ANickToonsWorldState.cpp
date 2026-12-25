@@ -1,5 +1,4 @@
-// game/ANickToonsWorldState.cpp (0x7F06D6E0-0x7F06F144, was
-// game/ANickToonsWorldState.cpp): ANickToonsWorldState (include/game/ANickToonsWorldState.h).
+// game/ANickToonsWorldState.cpp (0x7F06D6E0-0x7F06F144): ANickToonsWorldState (include/game/ANickToonsWorldState.h).
 // The level-table functions before it are src/game/ALevelTable.cpp.
 
 #define ANICKTOONSWORLDSTATE_SOURCE 1
@@ -34,7 +33,6 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AMusicManager.h"
-#include "game/AWorldStateView.h"
 #include "game/ANTEntityManager.h"
 #include "game/AWeaponManager.h"
 #include "game/ALevelPieceManager.h"
@@ -43,6 +41,8 @@
 #include "game/ALevelWorld.h"
 #include "toshi/T2Locale.h"
 #include "game/TLevelEntry.h"
+#include "game/ACameraController.h"
+#include "game/ACounterHudElement.h"
 
 
 // Other units' data and functions.
@@ -50,31 +50,22 @@ extern TPString8 g_strANickToonsIngameState;
 extern TINT g_iWorldStateActive;
 extern TINT g_pMenuInputDevice;
 
-// ACounterHudElement's constructor (game/AFloatHudElement.cpp).
-void *ACounterHudElement_Construct(void) __asm__("__18ACounterHudElement");
-// AScrewHudElement's constructor (game/ACamera.cpp).
-void *ConstructScrewHud(void) __asm__("__16AScrewHudElement");
 void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk);
 // The message box's AttachToCorner (game/AMessageBoxHudElement.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of AGUIPicture.
 void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__21AMessageBoxHudElementP12T2GUIElement");
 void T2GUITransform_Rotate(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-ACameraControllerView *ACameraController_Construct(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP11ALevelWorld");
-void SetCamera(ACameraControllerView *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__17ACameraControllerP7ACamera");
-void SetFreeMode(ACameraControllerView *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__17ACameraControlleri");
-void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
-void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__17ACameraControllerf");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 
-// The singleton pointer is ANickToonsWorldState::ms_pSingleton (AWorldStateView in other units).
+// The singleton pointer is ANickToonsWorldState::ms_pSingleton.
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()
-    : m_pCounterHud(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fPlayTime(0.0f), m_fUnk70(0.0f), m_iQuitLevel(0),
+    : m_pCounterHud(TNULL), m_pCameraController(TNULL), m_iUnk68(0), m_fPlayTime(0.0f), m_fUnk70(0.0f), m_iQuitLevel(0),
       m_fFade(0.0f), m_iFadeMode(0), m_fUnk84(5.0f), m_iLevelCompleted(0), m_iRestartLevel(0), m_iShowWeaponUpgrades(1), m_iUnk94(0),
-      m_iUnk98(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLivesHud(TNULL), m_pScrew(TNULL)
+      m_iActiveGoddards(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLivesHud(TNULL), m_pScrew(TNULL)
 {
     m_iUnk124 = 5;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strANickToonsIngameState);
@@ -89,7 +80,7 @@ ANickToonsWorldState::~ANickToonsWorldState()
 void ANickToonsWorldState::OnActivate()
 {
     g_oTheApp.SetUnk74(1);
-    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
+    m_pCameraController->SetCamera(g_oTheApp.m_pCameras->GetCurrentCamera());
     if (m_iLevelCompleted == 0 && m_iRestartLevel == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
         AGUISystem::ms_pSingleton->m_uiVisibleMask = 1;
@@ -156,19 +147,18 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
-    m_pViewport = ACameraController_Construct(TMalloc(0x560, TNULL, TNULL, -1), m_pLevelWorld);
+    m_pCameraController = new ACameraController(m_pLevelWorld);
     ASSeqController::ms_pSingleton->FindActors();
-    SetFreeMode(m_pViewport, APlayerManager::ms_pSingleton->GetPlayer(0));
-    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
+    m_pCameraController->SetFreeMode((TINT)APlayerManager::ms_pSingleton->GetPlayer(0));
+    m_pCameraController->SetCamera(g_oTheApp.m_pCameras->GetCurrentCamera());
     AssignFirstDevice();
     CreateLivesHUD();
     CreateScrewHUD();
-    TMalloc(0xF4, TNULL, TNULL, -1);
-    m_pCounterHud = (AHudElement *)ACounterHudElement_Construct();
+    m_pCounterHud = new ACounterHudElement();
     AHudElementManager::ms_pSingleton->AddMessageBox(m_pCounterHud);
     m_pCounterHud->Hide();
     FadeOutHUD();
-    ((AWorldStateView *)this)->ShowHUD();
+    ShowHUD();
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
     g_iWorldStateActive = 1;
@@ -194,15 +184,15 @@ void ANickToonsWorldState::OnRemoval()
     AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pCounterHud);
     delete m_pCounterHud;
     m_pCounterHud = TNULL;
-    delete m_pViewport;
-    m_pViewport = TNULL;
+    delete m_pCameraController;
+    m_pCameraController = TNULL;
     if (m_pLivesHud != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pLivesHud);
-        delete (AHudElement *)m_pLivesHud;
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pLivesHud);
+        delete m_pLivesHud;
     }
     if (m_pScrew != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pScrew);
-        delete (AHudElement *)m_pScrew;
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pScrew);
+        delete m_pScrew;
     }
     AGameState::OnRemoval();
 }
@@ -220,8 +210,8 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
         m_HUDParams.SetFlags(0);
         AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     }
-    if (m_pViewport != TNULL)
-        m_pViewport->m_iUnk178 = 1;
+    if (m_pCameraController != TNULL)
+        m_pCameraController->m_iTeleported = 1;
 }
 
 TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
@@ -229,7 +219,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fEndDelay > 0.0f) {
         m_fEndDelay -= a_fDeltaTime;
         if (m_fEndDelay <= 0.0f) {
-            if (m_pLevelWorld->m_uiLevel == 0xC) {
+            if (m_pLevelWorld->m_oParams.m_iLevel == 0xC) {
                 g_oTheApp.SetUnk74(0);
                 AGameLoader::EndLevel(0x12, 1);
                 return TTRUE;
@@ -247,7 +237,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iScoresShown = 1;
             return TTRUE;
         }
-        TINT iCmd = GetLevelOrder(m_pLevelWorld->m_uiLevel);
+        TINT iCmd = GetLevelOrder(m_pLevelWorld->m_oParams.m_iLevel);
         if (m_iUpgradesShown == 0) {
             g_oTheApp.m_pProgress->ReachLevel(iCmd);
             if (m_iShowWeaponUpgrades != 0)
@@ -261,7 +251,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (m_iRestartLevel != 0) {
-        TINT iLevel = m_pLevelWorld->m_uiLevel;
+        TINT iLevel = m_pLevelWorld->m_oParams.m_iLevel;
         g_oTheApp.SetUnk74(0);
         AGameLoader::EndLevel(iLevel, 0);
         m_iUpgradesShown = 0;
@@ -275,7 +265,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iUnk68 != 0)
         return TTRUE;
 
-    m_pLevelWorld->Unk2(a_fDeltaTime);
+    m_pLevelWorld->Update(a_fDeltaTime);
     m_fPlayTime += a_fDeltaTime;
     UpdateCamera(a_fDeltaTime);
     switch (m_iFadeMode) {
@@ -302,7 +292,7 @@ TBOOL ANickToonsWorldState::OnDeviceInserted(void *a_pUnk)
 
 void ANickToonsWorldState::UpdateCamera(TFLOAT a_fDeltaTime)
 {
-    m_pViewport->Unk7F0705A8(a_fDeltaTime);
+    m_pCameraController->Tick(a_fDeltaTime);
 }
 
 TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
@@ -310,16 +300,16 @@ TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
     TFLOAT fTime = g_pKernel->m_pScheduler->m_DeltaTime;
     switch (a_iCommand) {
     case 0x14:
-        m_pViewport->MoveForward(fTime);
+        m_pCameraController->MoveForward(fTime);
         break;
     case 0x16:
-        m_pViewport->MoveBack(fTime);
+        m_pCameraController->MoveBack(fTime);
         break;
     case 0x12:
-        m_pViewport->MoveLeft(fTime);
+        m_pCameraController->MoveLeft(fTime);
         break;
     case 0x13:
-        m_pViewport->MoveRight(fTime);
+        m_pCameraController->MoveRight(fTime);
         break;
     default:
         return TFALSE;
@@ -330,20 +320,20 @@ TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
 TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     TINT iUnk = 1;
-    if (m_iUnk98 <= 0)
+    if (m_iActiveGoddards <= 0)
         iUnk = 0;
     if (iUnk != 0)
         return TTRUE;
 
     TINT iResult = 0;
-    if (m_pViewport->m_iUnk160 == 0)
+    if (m_pCameraController->m_iMode == 0)
         iResult = HandleCameraSticks(a_pInputEvent);
     if (iResult == 0)
         return AGameState::ProcessInput(a_pInputEvent);
     return TTRUE;
 }
 
-TBOOL AWorldStateView::OpenPauseMenu(TInputDevice *a_pDevice)
+TBOOL ANickToonsWorldState::OpenPauseMenu(TInputDevice *a_pDevice)
 {
     AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
     pMenu->SetInputEvent(a_pDevice);
@@ -399,7 +389,7 @@ TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
+void ANickToonsWorldState::StartPlayerHudFades(TINT a_iPlayer)
 {
     if (a_iPlayer == 5) {
         for (TUINT i = 0; i <= 3; ++i) {
@@ -428,7 +418,7 @@ void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
         ((AScrewHudElement *)m_pScrew)->StartFades();
 }
 
-void AWorldStateView::ShowHUD()
+void ANickToonsWorldState::ShowHUD()
 {
     TUINT i = 0;
     TUINT j = 0;
@@ -488,10 +478,10 @@ void ANickToonsWorldState::UpdateFadeFromBlack(TFLOAT a_fDeltaTime)
 
 TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
 {
-    if (AWorldStateView::ms_pSingleton->m_pLevelWorld->m_uiLevel == 0xC)
-        AWorldStateView::ms_pSingleton->m_fEndDelay = 0.001f;
+    if (ANickToonsWorldState::ms_pSingleton->m_pLevelWorld->m_oParams.m_iLevel == 0xC)
+        ANickToonsWorldState::ms_pSingleton->m_fEndDelay = 0.001f;
     else
-        AWorldStateView::ms_pSingleton->FinishLevel(1);
+        ANickToonsWorldState::ms_pSingleton->FinishLevel(1);
     return TTRUE;
 }
 
@@ -500,14 +490,13 @@ void ANickToonsWorldState::CreateLivesHUD()
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
     TVector2 vPosition(pUnk->m_fLivesHudX, pUnk->m_fLivesHudY);
     m_pLivesHud = new ALivesHudElement(vPosition, pUnk->m_fLivesHudWidth, pUnk->m_fLivesHudHeight);
-    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pLivesHud);
+    AHudElementManager::ms_pSingleton->AddMessageBox(m_pLivesHud);
 }
 
 void ANickToonsWorldState::CreateScrewHUD()
 {
-    TMalloc(0x48, TNULL, TNULL, -1);
-    m_pScrew = (AHudElement *)ConstructScrewHud();
-    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pScrew);
+    m_pScrew = new AScrewHudElement();
+    AHudElementManager::ms_pSingleton->AddMessageBox(m_pScrew);
 }
 
 void ANickToonsWorldState::StartOpeningSequence()
@@ -515,7 +504,7 @@ void ANickToonsWorldState::StartOpeningSequence()
     if (g_oTheApp.m_iScripted != 0)
         return;
     ASSeqState *pState = TNULL;
-    switch ((TINT)m_pLevelWorld->m_uiLevel) {
+    switch (m_pLevelWorld->m_oParams.m_iLevel) {
     case 0: pState = new ASSeqState(TString8("L1_CS1"), 0); break;
     case 1: pState = new ASSeqState(TString8("L2_CS1"), 0); break;
     case 2: {
@@ -574,7 +563,7 @@ void ANickToonsWorldState::HideMessage()
     AGameState::HideMessage();
 }
 
-void AWorldStateView::FinishLevel(TINT a_iValue)
+void ANickToonsWorldState::FinishLevel(TINT a_iValue)
 {
     m_iShowWeaponUpgrades = a_iValue;
     m_iLevelCompleted = 1;

@@ -8,7 +8,7 @@
 #include "game/AMusicManager.h"
 #include "game/ALivesManager.h"
 #include "game/AGUIFadingText.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 
 // --- AInGamePlayerScreen ---
 
@@ -20,8 +20,8 @@ AInGamePlayerScreen::AInGamePlayerScreen(AInGameMainMenuState *a_pState, TINT a_
     m_iSavedHudFlags = 0;
     m_iUnk08 = 2;
     m_pSelf = this;
-    if (AWorldStateView::IsSingletonCreated() == TTRUE)
-        m_iPlayer = AWorldStateView::ms_pSingleton->m_iUnk124;
+    if (ANickToonsWorldState::IsSingletonCreated() == TTRUE)
+        m_iPlayer = ANickToonsWorldState::ms_pSingleton->m_iUnk124;
 }
 
 AInGamePlayerScreen::~AInGamePlayerScreen()
@@ -193,15 +193,15 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
 
 void AInGamePlayerScreen::OnActivate()
 {
-    AWorldStateView *pObject = AWorldStateView::ms_pSingleton;
-    m_iSavedHudFlags = pObject->m_HUDParams.m_uiFlags;
-    pObject->m_HUDParams.SetFlags(0);
+    ANickToonsWorldState *pWorldState = ANickToonsWorldState::ms_pSingleton;
+    m_iSavedHudFlags = pWorldState->m_HUDParams.m_uiFlags;
+    pWorldState->m_HUDParams.SetFlags(0);
     g_oTheApp.SetUnk78(1);
 }
 
 void AInGamePlayerScreen::OnDeactivate()
 {
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
+    ANickToonsWorldState::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
 }
 
 void AInGamePlayerScreen::OnEntry0(AInGameOptionsEntry *a_pEntry)

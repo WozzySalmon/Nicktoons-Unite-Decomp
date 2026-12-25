@@ -21,7 +21,6 @@
 #include "game/AHudElementManager.h"
 #include "game/APlayerManager.h"
 #include "game/AShadowManagerView.h"
-#include "game/AWorldStateView.h"
 #include "game/AAINetwork.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AGameplayData.h"
@@ -282,7 +281,7 @@ void ASandy::OnDeath()
     if (m_pDizzyStars->m_iShown == 0)
         m_pDizzyStars->Start();
     AFriendEntity::OnDeath();
-    ((ANickToonsWorldState *)AWorldStateView::ms_pSingleton)->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
+    ANickToonsWorldState::ms_pSingleton->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
 }
 
 TBOOL ASandy::IsPlayingFollowMe()

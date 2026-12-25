@@ -8,7 +8,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ADPL1RatCatchingState.h"
 #include "game/AShadowManagerView.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
@@ -59,16 +59,16 @@ void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iGameWon == 0) {
         if (m_iHasTalked == 0) {
-            AWorldStateView::ms_pSingleton->AddChildState(new ADPL1RatCatchingState());
+            ANickToonsWorldState::ms_pSingleton->AddChildState(new ADPL1RatCatchingState());
             m_iHasTalked = 1;
         } else {
-            AWorldStateView::ms_pSingleton->ShowMessage(
+            ANickToonsWorldState::ms_pSingleton->ShowMessage(
                 T2Locale::ms_pSingleton->GetString(0xAE),
                 AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
         }
     } else {
         m_pAnimatable->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
-        AWorldStateView::ms_pSingleton->ShowMessage(
+        ANickToonsWorldState::ms_pSingleton->ShowMessage(
             T2Locale::ms_pSingleton->GetString(0xB0),
             AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
     }

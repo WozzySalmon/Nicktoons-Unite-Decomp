@@ -24,7 +24,6 @@
 #include "game/APlayerManager.h"
 #include "game/AGUISystem.h"
 #include "game/AHudData.h"
-#include "game/AWorldStateView.h"
 #include "game/ACheatManager.h"
 #include "toshi/TMath.h"
 #include "game/AGoddardSaveState.h"

@@ -3,18 +3,7 @@
 
 #include "game/ANTGameState.h"
 
-// The object the world states hold at 0x58: its vtable
-// pointer is at 0x560 and its first virtual slot is the destructor.
-class ALevelWorldUpdateView {
-public:
-    virtual ~ALevelWorldUpdateView() = 0;
-    virtual void Unk2(TFLOAT a_fDeltaTime) = 0; // the per-frame update (ANickToonsWorldState::OnUpdate)
-    virtual void Unk3(TFLOAT a_fValue) = 0;
-
-    TUINT8 m_aUnk00[0x8];
-    TUINT32 m_uiLevel; // 0x8
-    TUINT8 m_aUnk0C[0x560 - 0xC];
-};
+class ALevelWorld;
 
 // The base of the world states (0x5C bytes). Its only own member is a
 // pointer to the large world object, deleted by the destructor. The code
@@ -26,7 +15,7 @@ public:
     ANTWorldGameState();
     virtual ~ANTWorldGameState();
 
-    ALevelWorldUpdateView *m_pLevelWorld; // 0x58
+    ALevelWorld *m_pLevelWorld; // 0x58
 };
 
 #endif

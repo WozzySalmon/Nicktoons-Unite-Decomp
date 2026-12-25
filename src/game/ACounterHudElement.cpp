@@ -6,7 +6,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
 #include "game/AHudShownState.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIManager.h"
@@ -152,7 +152,7 @@ void ACounterHudElement::Hide()
 {
     ShowCounter(0);
     AHudShownState::ms_pSingleton->m_iCounterShown = 0;
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
+    ANickToonsWorldState::ms_pSingleton->m_HUDParams.SetFlags(ANickToonsWorldState::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
     if (m_pIcon != TNULL) {
         TINT iSaved = m_iComplete;
         ShowComplete(0);
@@ -261,7 +261,7 @@ void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
 
 void ACounterHudElement::UpdateCounter()
 {
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
+    ANickToonsWorldState::ms_pSingleton->m_HUDParams.SetFlags(ANickToonsWorldState::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (ASubquestItemManager::IsSingletonCreated() == TTRUE) {
         m_iTokens = ASubquestItemManager::ms_pSingleton->GetTokenTotal();
         FormatTagsValue(m_wszText, 0x40, 0x5E, PPropertyValue(m_iTokens));

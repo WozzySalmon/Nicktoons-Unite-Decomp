@@ -8,7 +8,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/T2Locale.h"
 #include "game/AHudShownState.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIManager.h"

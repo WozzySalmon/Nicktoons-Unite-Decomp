@@ -10,7 +10,7 @@
 #include "game/AMotorComponent.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/ACameraController.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
@@ -255,7 +255,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     }
 
     case 0x39:
-        AWorldStateView::ms_pSingleton->OpenPauseMenu(a_pEvent->m_pSource);
+        ANickToonsWorldState::ms_pSingleton->OpenPauseMenu(a_pEvent->m_pSource);
         ReleaseAllButtons();
         break;
 
@@ -275,13 +275,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
-            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+            ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iNextWeaponHeld = 0;
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
-            AWorldStateView::ms_pSingleton->ShowHUD();
+            ANickToonsWorldState::ms_pSingleton->ShowHUD();
         }
         break;
 
@@ -292,13 +292,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
-            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
+            ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iPreviousWeaponHeld = 0;
             ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
-            AWorldStateView::ms_pSingleton->ShowHUD();
+            ANickToonsWorldState::ms_pSingleton->ShowHUD();
         }
         break;
 

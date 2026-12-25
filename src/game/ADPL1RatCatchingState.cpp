@@ -38,9 +38,9 @@ ADPL1RatCatchingState::~ADPL1RatCatchingState() {}
 
 void ADPL1RatCatchingState::OnInsertion()
 {
-    AWorldStateView::ms_pSingleton->m_pCounter->Show();
-    AWorldStateView::ms_pSingleton->m_pCounter->UpdateCounter();
-    AWorldStateView::ms_pSingleton->m_pCounter->ShowCounter(1);
+    ANickToonsWorldState::ms_pSingleton->m_pCounterHud->Show();
+    ANickToonsWorldState::ms_pSingleton->m_pCounterHud->UpdateCounter();
+    ANickToonsWorldState::ms_pSingleton->m_pCounterHud->ShowCounter(1);
     AMiniGameState::OnInsertion();
 }
 
@@ -48,7 +48,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:
-        AWorldStateView::ms_pSingleton->m_pCounter->UpdateCounter();
+        ANickToonsWorldState::ms_pSingleton->m_pCounterHud->UpdateCounter();
         if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
             {
                 PPropertyValue value(10);
@@ -67,7 +67,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
         if (m_fTimer <= 0.0f) {
             if (m_pBoxGhost != TNULL)
                 m_pBoxGhost->OnGameWon();
-            AWorldStateView::ms_pSingleton->m_pCounter->ShowCounter(0);
+            ANickToonsWorldState::ms_pSingleton->m_pCounterHud->ShowCounter(0);
             ASubquestItemManager::ms_pSingleton->m_iCurrentItem = 0xB;
             ASubquestItemManager::ms_pSingleton->ClearTokens();
             m_pOwnerState->RemoveChildState(this);

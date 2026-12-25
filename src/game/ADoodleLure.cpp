@@ -11,7 +11,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ADoodleLure.h"
 #include "game/ADoodleBobPool.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/AEntityResultList.h"

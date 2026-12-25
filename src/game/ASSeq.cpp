@@ -14,7 +14,7 @@
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
 #include "game/ALocaleEnumMap.h"
@@ -275,7 +275,7 @@ void ASSeq::OnFinished()
         m_pFinishedCallback(this, m_pOnFinishedUserData);
     if (m_bEndsLevel) {
         m_bEndsLevel = 0;
-        AWorldStateView::ms_pSingleton->FinishLevel(1);
+        ANickToonsWorldState::ms_pSingleton->FinishLevel(1);
     }
     m_pController->OnScriptEnded(this);
 }
@@ -520,8 +520,8 @@ TBOOL ASSeq::UpdateCustom(TINT a_iTrack, TFLOAT a_fDeltaTime)
         pMiniGame->m_szData1 != TNULL) {
         const TClass *pClass = TClass::Find(pMiniGame->m_szData1, TNULL);
         if (pClass != TNULL) {
-            if (AWorldStateView::IsSingletonCreated())
-                AWorldStateView::ms_pSingleton->AddChildState((AGameState *)pClass->CreateObject());
+            if (ANickToonsWorldState::IsSingletonCreated())
+                ANickToonsWorldState::ms_pSingleton->AddChildState((AGameState *)pClass->CreateObject());
         }
     }
     return TTRUE;

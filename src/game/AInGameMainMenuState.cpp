@@ -15,7 +15,7 @@
 #include "game/T2GUIPolygon.h"
 #include "game/AHudData.h"
 #include "game/AJoinManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AGUISystem.h"
 #include "game/AGameLoader.h"
 #include "game/AGoddardSaveState.h"
@@ -232,8 +232,8 @@ TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
         return m_pMenu->OnDeviceRemoved(a_pUnk);
     if (m_iKind != 0) {
         TryJoin(static_cast<TObject *>(a_pUnk), this);
-        if (AWorldStateView::IsSingletonCreated())
-            AWorldStateView::ms_pSingleton->m_iUnk94 = 0;
+        if (ANickToonsWorldState::IsSingletonCreated())
+            ANickToonsWorldState::ms_pSingleton->m_iUnk94 = 0;
     } else {
         return AGameState::OnDeviceRemoved(a_pUnk);
     }

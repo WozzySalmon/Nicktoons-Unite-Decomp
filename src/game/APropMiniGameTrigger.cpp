@@ -9,7 +9,7 @@
 #include "game/ADPL1RatCatchingState.h"
 #include "game/ASBL1RebelFindingState.h"
 #include "game/ASBL1SandyEscortState.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AEntityParams.h"
 
 // The three mini-game names, followed by one more string in another unit.
@@ -31,7 +31,7 @@ void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void 
 
 void APropMiniGameTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    AGameState *pState = (AGameState *)AWorldStateView::ms_pSingleton;
+    AGameState *pState = (AGameState *)ANickToonsWorldState::ms_pSingleton;
 
     switch (m_iMiniGame) {
     case 0:

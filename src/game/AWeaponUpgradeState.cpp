@@ -85,8 +85,8 @@ void AWeaponUpgradeState::OnInsertion()
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
 
-    m_iSavedHudFlags = (TINT)AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags;
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(0);
+    m_iSavedHudFlags = (TINT)ANickToonsWorldState::ms_pSingleton->m_HUDParams.m_uiFlags;
+    ANickToonsWorldState::ms_pSingleton->m_HUDParams.SetFlags(0);
 
     AMusicManager::ms_pSingleton->m_iPlaysNext = 0;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 1);
@@ -121,7 +121,7 @@ void AWeaponUpgradeState::OnRemoval()
         m_pPanel = TNULL;
     }
 
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
+    ANickToonsWorldState::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
 
     AMusicManager::ms_pSingleton->m_iPlaysNext = 1;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 0);

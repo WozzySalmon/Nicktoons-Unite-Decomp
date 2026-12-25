@@ -11,46 +11,6 @@
 #include "game/APlayerManager.h"
 #include "game/AInputDeviceManager.h"
 
-// The object at ANickToonsWorldState+0x64. Its 0x14-byte
-// data base is followed by a vtable whose slot 11 the world state calls.
-class ACameraControllerViewData {
-public:
-    TUINT8 m_aUnk00[0x14];
-};
-
-// The first eleven slots of _vt.17ACameraController (the world object's vtable at
-// ACameraControllerView+0x14), each named after the function in that slot. Only
-// slot 11 is called here; the others are declared to keep the slot numbers.
-class ACameraControllerViewVTable : public ACameraControllerViewData {
-public:
-    virtual ~ACameraControllerViewVTable(); // slot 1 (ACameraController::~ACameraController): the world state deletes it
-    virtual void Delete__7TObject() = 0; // slot 2
-    virtual void SetActorName(const TCHAR *a_szName) = 0; // slot 3
-    virtual void Unk7F0846D4() = 0;  // slot 4
-    virtual void Unk7F0729AC() = 0;  // slot 5
-    virtual void Unk7F07169C() = 0;  // slot 6
-    virtual void Unk7F085E9C() = 0;  // slot 7
-    virtual void Unk7F083348() = 0;  // slot 8
-    virtual void Unk7F23A158() = 0;  // slot 9
-    virtual void Unk7F08621C() = 0;  // slot 10
-    virtual void Unk7F0705A8(TFLOAT a_fDeltaTime) = 0;  // slot 11: the world state passes its frame time
-};
-
-class ACameraControllerView : public ACameraControllerViewVTable {
-public:
-    void TurnCamera(TFLOAT a_fValue) __asm__("TurnCamera__17ACameraControllerf");
-    void TiltCamera(TFLOAT a_fValue) __asm__("TiltCamera__17ACameraControllerf");
-    void MoveForward(TFLOAT a_fValue) __asm__("MoveForward__17ACameraControllerf");
-    void MoveRight(TFLOAT a_fValue) __asm__("MoveRight__17ACameraControllerf");
-    void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
-    void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__17ACameraControllerf");
-
-    TUINT8 m_aUnk18[0x148]; // 0x18
-    TINT m_iUnk160;        // 0x160
-    TUINT8 m_aUnk164[0x14]; // 0x164..0x177
-    TINT m_iUnk178;        // 0x178
-};
-
 // A pair of values that ANickToonsWorldState::GetStickAxes builds from an input event. The
 // original copies the pair with word loads and stores, so the fields are
 // unions and its copy constructor copies the words.
@@ -106,6 +66,7 @@ public:
 // ANTGameState's); GetClass and the destructor come from TDECLARE_CLASS and
 // ANTWorldGameState.
 class T2GUIRectangle;
+class ACameraController;
 class ANickToonsWorldState : public ANTWorldGameState, public TSingleton<ANickToonsWorldState> {
     TDECLARE_CLASS();
 
@@ -129,9 +90,10 @@ public:
     virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
 
     // Non-virtual members.
-    TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("OpenPauseMenu__15AWorldStateViewP12TInputDevice");
-    void StartPlayerHudFades(TINT a_iValue) __asm__("StartPlayerHudFades__15AWorldStateViewi");
-    void ShowHUD() __asm__("ShowHUD__15AWorldStateView");
+    TBOOL OpenPauseMenu(TInputDevice *a_pDevice);
+    void StartPlayerHudFades(TINT a_iValue);
+    void ShowHUD();
+    void FinishLevel(TINT a_iShowWeaponUpgrades);
     TBOOL HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent);
     TBOOL HandleCameraCommand(TINT a_iCommand);
     void UpdateCamera(TFLOAT a_fDeltaTime);
@@ -154,8 +116,8 @@ public:
                                         TINT a_iDoodad);
 
     // 0x5C: the empty TSingleton base still takes 4 bytes
-    AHudElement *m_pCounterHud;  // 0x60
-    ACameraControllerView *m_pViewport; // 0x64
+    class ACounterHudElement *m_pCounterHud;  // 0x60
+    ACameraController *m_pCameraController; // 0x64
     TINT m_iUnk68;          // 0x68
     TFLOAT m_fPlayTime;        // 0x6C
     TFLOAT m_fUnk70;        // 0x70
@@ -168,13 +130,13 @@ public:
     TINT m_iRestartLevel;          // 0x8C
     TINT m_iShowWeaponUpgrades;          // 0x90
     TINT m_iUnk94;          // 0x94
-    TINT m_iUnk98;          // 0x98
+    TINT m_iActiveGoddards;         // 0x98
     TFLOAT m_fEndDelay;        // 0x9C
     TINT m_iUpgradesShown;          // 0xA0
     TINT m_iScoresShown;          // 0xA4
     TINT m_iSavedHudFlags;          // 0xA8
-    void *m_pLivesHud;         // 0xAC
-    void *m_pScrew;         // 0xB0
+    class ALivesHudElement *m_pLivesHud;         // 0xAC
+    class AScrewHudElement *m_pScrew;        // 0xB0
 #ifdef ANICKTOONSWORLDSTATE_SOURCE
     T2GUIRectangle m_oUnkB4; // 0xB4
 #else

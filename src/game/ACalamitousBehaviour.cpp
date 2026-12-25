@@ -12,7 +12,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/ACalamitousView.h"
 #include "game/ACalamitous.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/APropShieldGenerator.h"
 #include "toshi/TStringManager.h"
 
@@ -138,7 +138,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
     }
 
     if (CountUnusedCharacters() == 0) {
-        AWorldStateView::ms_pSingleton->m_fEndDelay = 1.0f;
+        ANickToonsWorldState::ms_pSingleton->m_fEndDelay = 1.0f;
         m_iDefeated = 1;
     }
     pEntity->PlayTurretDestroyed();

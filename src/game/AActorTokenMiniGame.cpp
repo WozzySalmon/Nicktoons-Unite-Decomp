@@ -15,7 +15,7 @@
 #include "game/AEntityParams.h"
 #include "game/AInGameMainMenuStateView.h"
 #include "game/AHudData.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/ANTEntityManager.h"
 #include "game/AShadowManagerView.h"
 #include "game/ASSeqController.h"
@@ -126,7 +126,7 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
         if (m_pTalkingPlayer && m_iDialogActive == 1) {
             m_fTalkTime -= a_fDeltaTime;
             if (TVector4::DistanceSq(m_vTranslation, m_pTalkingPlayer->m_vTranslation) > 25.0f) {
-                AWorldStateView::ms_pSingleton->HideMessage();
+                ANickToonsWorldState::ms_pSingleton->HideMessage();
                 ClearTalkingPlayer();
             } else if (m_fTalkTime <= 0.0f) {
                 ClearTalkingPlayer();

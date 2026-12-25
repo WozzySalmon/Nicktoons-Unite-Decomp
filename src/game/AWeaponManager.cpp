@@ -9,7 +9,7 @@
 #include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"

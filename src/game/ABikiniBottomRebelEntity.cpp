@@ -17,7 +17,7 @@
 #include "game/AShadowManagerView.h"
 #include "game/ALocaleEnumMap.h"
 #include "game/ANTEntityManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AHudData.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
@@ -250,7 +250,7 @@ void ABikiniBottomRebelEntity::ShowBumpMessage()
     if (iUnk < 0)
         return;
 
-    AWorldStateView::ms_pSingleton->ShowMessage(
+    ANickToonsWorldState::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(iUnk),
         AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime,
         400);

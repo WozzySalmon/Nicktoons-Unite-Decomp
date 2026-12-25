@@ -9,7 +9,7 @@
 #include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"
@@ -60,8 +60,8 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
             AWeaponManager::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_iPlayerIndex);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
-            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
-            AWorldStateView::ms_pSingleton->ShowHUD();
+            ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
+            ANickToonsWorldState::ms_pSingleton->ShowHUD();
         }
     }
     if (m_iSecondMode == 1) {

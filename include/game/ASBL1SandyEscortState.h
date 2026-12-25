@@ -4,7 +4,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AMiniGameState.h"
 #include "game/ANTWorldEntity.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/ACameraController.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TPString8Static.h"

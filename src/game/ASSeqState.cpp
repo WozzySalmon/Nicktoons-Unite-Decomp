@@ -15,7 +15,7 @@
 #include "game/ASSeqFade.h"
 #include "game/AFreeCamera.h"
 #include "game/AVibrationManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEnemyManager.h"
@@ -110,7 +110,7 @@ TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
 void ASSeqState::OnInsertion()
 {
     SetVibrationDisabled(1);
-    AWorldStateView::ms_pSingleton->HideMessage();
+    ANickToonsWorldState::ms_pSingleton->HideMessage();
     m_iSavedHudFlags = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
@@ -162,7 +162,7 @@ void ASSeqState::OnRemoval()
     if (m_strSequence.CompareNoCase("L1_CS1", -1) == 0) {
         SetColourIndex(1);
         SetColour(1, 0xFF);
-        AWorldStateView::ms_pSingleton->SetColourIndex(1);
+        ANickToonsWorldState::ms_pSingleton->SetColourIndex(1);
         SetColour(1, 0xFF);
     }
     m_HUDParams.SetFlags(m_iSavedHudFlags);
@@ -253,11 +253,11 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         if (bFadingIn == TTRUE || g_oTheApp.m_iPR) {
             const TCHAR *szName = m_strSequence.m_pBuffer;
             if (m_strSequence.CompareNoCase("L1_CS1", -1) == 0) {
-                AWorldStateView::ms_pSingleton->SetColourIndex(1);
+                ANickToonsWorldState::ms_pSingleton->SetColourIndex(1);
                 SetColour(1, 0xFF);
             }
             if (m_strSequence.CompareNoCase("L1_CS_TXT1", -1) == 0) {
-                AWorldStateView::ms_pSingleton->SetColourIndex(0);
+                ANickToonsWorldState::ms_pSingleton->SetColourIndex(0);
                 SetColour(1, 0);
             }
             m_iJustInserted = 0;

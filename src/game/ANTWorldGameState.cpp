@@ -6,16 +6,17 @@
 #include "game/ANickToonsWorldState.h"
 
 #include <new> // placement new in the class's create function
+#include "game/ALevelWorld.h"
+#include "game/ACameraController.h"
+#include "game/ASoundManager.h"
 
 // The 1/60f multiplier in the preceding unit's .rodata.
 extern const TFLOAT g_afCameraStickScale[];
 
-extern ASoundManagerView *g_pSoundManager __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
-
 TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     TClass *pClass;
-    TBOOL bUnk = m_iUnk98 > 0;
+    TBOOL bUnk = m_iActiveGoddards > 0;
     if (bUnk)
         goto end;
 
@@ -29,12 +30,12 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
                 ShowHUD();
                 goto end;
             }
-            g_pSoundManager->PlayCue(1);
+            ASoundManager::ms_pSingleton->PlayCue(1);
         }
     }
 
     TBOOL bResult;
-    if (m_pViewport->m_iUnk160 == 0) {
+    if (m_pCameraController->m_iMode == 0) {
         bResult = HandleCameraCommand(a_iCommand);
         if (bResult != 0)
             a_pEvent->StartRepeat();
@@ -59,12 +60,12 @@ TBOOL ANickToonsWorldState::HandleCameraSticks(const TInputInterface::InputEvent
     AStickAxes oAxes = GetStickAxes(this, a_pEvent, 0x1001A);
     TFLOAT fScale = g_afCameraStickScale[0];
 
-    m_pViewport->TurnCamera(oAxes.m_fX * fScale);
-    m_pViewport->TiltCamera(-(oAxes.m_fY * fScale));
+    m_pCameraController->TurnCamera(oAxes.m_fX * fScale);
+    m_pCameraController->TiltCamera(-(oAxes.m_fY * fScale));
 
     oAxes = GetStickAxes(this, a_pEvent, 0x10019);
-    m_pViewport->MoveForward(oAxes.m_fY * fScale);
-    m_pViewport->MoveRight(oAxes.m_fX * fScale);
+    m_pCameraController->MoveForward(oAxes.m_fY * fScale);
+    m_pCameraController->MoveRight(oAxes.m_fX * fScale);
 
     return TFALSE;
 }

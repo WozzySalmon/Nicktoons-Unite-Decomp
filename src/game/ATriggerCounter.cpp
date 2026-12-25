@@ -8,7 +8,7 @@
 #include "game/ATriggerCounter.h"
 #include "game/APlayerEntity.h"
 #include "game/ACounterHudElement.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/ANTEntityManager.h"
 #include "game/ASubquestItemManager.h"
 #include "game/APlayerManager.h"
@@ -84,7 +84,7 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             ASubquestItemManager::ms_pSingleton->m_iCurrentItem = m_iCounterType;
             ASubquestItemManager::ms_pSingleton->ClearTokens();
             if (m_bShowCounterHud) {
-                AWorldStateView::ms_pSingleton->m_pCounter->ShowComplete(0);
+                ANickToonsWorldState::ms_pSingleton->m_pCounterHud->ShowComplete(0);
                 ShowCounterHud(1);
             }
             TINT i = 0;
@@ -111,13 +111,13 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         m_iCounter--;
         APlayerManager::ms_pSingleton->GetPlayer(0)->m_iTokens++;
         if (m_bShowCounterHud)
-            AWorldStateView::ms_pSingleton->m_pCounter->UpdateCounter();
+            ANickToonsWorldState::ms_pSingleton->m_pCounterHud->UpdateCounter();
         if (m_iCounter == 0) {
             ATriggerUtil::TriggerAllTargets(this);
             if (!HasHud())
                 ShowCounterHud(0);
             else if (m_bShowCounterHud)
-                AWorldStateView::ms_pSingleton->m_pCounter->ShowComplete(1);
+                ANickToonsWorldState::ms_pSingleton->m_pCounterHud->ShowComplete(1);
         }
     }
 }
@@ -142,7 +142,7 @@ TBOOL ATriggerCounter::HasHud()
 void ATriggerCounter::ShowCounterHud(TBOOL a_bShow)
 {
     m_bShowCounterHud = a_bShow;
-    ACounterHudElement *pHud = AWorldStateView::ms_pSingleton->m_pCounter;
+    ACounterHudElement *pHud = ANickToonsWorldState::ms_pSingleton->m_pCounterHud;
     if (a_bShow) {
         pHud->UpdateCounter();
         pHud->ShowCounter(1);

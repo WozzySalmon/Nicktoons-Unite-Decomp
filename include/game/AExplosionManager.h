@@ -2,7 +2,7 @@
 #define GAME_AEXPLOSIONMANAGER_H
 
 #include "game/AExplosionEffect.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 #include "toshi/TSingleton.h"

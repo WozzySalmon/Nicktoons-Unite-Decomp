@@ -9,7 +9,7 @@
 #include "game/ASoundManager.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AMusicManager.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
 #include "toshi/T2Locale.h"

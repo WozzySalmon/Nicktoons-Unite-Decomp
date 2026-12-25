@@ -80,7 +80,6 @@
 #include "game/ATokenManager.h"
 #include "game/AGlowManagerView.h"
 #include "game/AExplosionManager.h"
-#include "game/AWorldStateView.h"
 #include "game/APowerupEffectManager.h"
 #include "game/AWalkerChains.h"
 #include "game/APickup2.h"
@@ -1157,8 +1156,8 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (IsDead() && GetState() != 0x83) {
         if (m_iHudElement != 0)
             ((ACharacterHudElement *)m_iHudElement)->ShowCharacterPicture();
-        AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
-        AWorldStateView::ms_pSingleton->ShowHUD();
+        ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
+        ANickToonsWorldState::ms_pSingleton->ShowHUD();
         FindComponent<AAISchedule>()->SetEnabled(1);
         FindComponent<AAIBehaviour>()->SetEnabled(1);
         FindComponent<AAINavigator>()->SetEnabled(1);
@@ -1607,9 +1606,9 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         SetShielding(0);
     }
     if (a_iUnk == 1) {
-        if (AWorldStateView::IsSingletonCreated() == TTRUE) {
-            AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
-            AWorldStateView::ms_pSingleton->ShowHUD();
+        if (ANickToonsWorldState::IsSingletonCreated() == TTRUE) {
+            ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
+            ANickToonsWorldState::ms_pSingleton->ShowHUD();
         }
         if ((TINT)GetPhasedOut() == 1) {
             m_pCollision->m_iFlags = 0x10;
@@ -1624,7 +1623,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         if (m_pLocationIcon != TNULL) {
             m_pLocationIcon->SetFrameColour(s_iIconColour);
         }
-        if (AWorldStateView::IsSingletonCreated() == TTRUE && m_iHudElement != 0) {
+        if (ANickToonsWorldState::IsSingletonCreated() == TTRUE && m_iHudElement != 0) {
             ((ACharacterHudElement *)m_iHudElement)->ShowCharacterPicture();
         }
         m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x88;
@@ -2421,8 +2420,8 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     }
     if (IsPickupEvent(a_iUnk) != 0) {
-        AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
-        AWorldStateView::ms_pSingleton->ShowHUD();
+        ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
+        ANickToonsWorldState::ms_pSingleton->ShowHUD();
     }
     if (IsEnemyAttackEvent(a_iUnk) != 0) {
         if (m_pChains != TNULL) {
@@ -2555,11 +2554,11 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     } else if (pEntry->m_strName == s_strAPlayerEntityDeathStart.m_oString) {
         pAnim->PlayAnimation(s_strAPlayerEntityDeathIdle.m_oString);
         if (APlayerManager::ms_pSingleton->AreAllDead()) {
-            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)AWorldStateView::ms_pSingleton;
+            ANickToonsWorldState *pWorld = ANickToonsWorldState::ms_pSingleton;
             pWorld->m_iUnk124 = m_iPlayerIndex;
             pWorld->OnAllPlayersDead((TInputDevice *)APlayerManager::ms_pSingleton->m_aiControllers[m_iPlayerIndex]);
         } else if (ALivesManager::ms_pSingleton->IsOut() == 1) {
-            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)AWorldStateView::ms_pSingleton;
+            ANickToonsWorldState *pWorld = ANickToonsWorldState::ms_pSingleton;
             pWorld->m_iUnk124 = m_iPlayerIndex;
             pWorld->OnOutOfLives((TInputDevice *)APlayerManager::ms_pSingleton->m_aiControllers[m_iPlayerIndex]);
         }
@@ -2661,8 +2660,8 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
         m_pPlayerDizzyStars->Stop();
     TINT iHealth = m_iMaxHealth * AGameplayData::ms_pSingleton->m_pGeneral->m_fRespawnHealth;
     AddLife(iHealth - (m_iHealth + m_iPendingLife));
-    AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
-    AWorldStateView::ms_pSingleton->ShowHUD();
+    ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
+    ANickToonsWorldState::ms_pSingleton->ShowHUD();
     m_pAnimatable->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     AExplosionEffect *pEffect;
     {

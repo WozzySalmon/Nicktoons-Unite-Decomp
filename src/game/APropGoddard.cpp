@@ -9,7 +9,7 @@
 #include "game/APropGoddard.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ATimmyWeapon.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/APlayerManager.h"
 #include "game/AShadowManagerView.h"
 #include "game/ASSeqController.h"
@@ -87,7 +87,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 4:
         if (m_fTimer18C > 0.0f)
             break;
-        AWorldStateView::ms_pSingleton->m_iActiveGoddards--;
+        ANickToonsWorldState::ms_pSingleton->m_iActiveGoddards--;
         SetGoddardState(5);
         break;
     case 1:
@@ -126,7 +126,7 @@ void APropGoddard::SetGoddardState(TINT a_iState)
         m_fTimer18C = 0.2f;
         break;
     case 3:
-        AWorldStateView::ms_pSingleton->m_iActiveGoddards++;
+        ANickToonsWorldState::ms_pSingleton->m_iActiveGoddards++;
         m_pAnimatable->PlayAnimation(m_apAnimation170[3]->m_oName);
         m_fTimer18C = m_apAnimation170[3]->m_fDuration;
         break;

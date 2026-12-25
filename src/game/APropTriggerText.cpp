@@ -9,7 +9,7 @@
 #include "game/APropTriggerText.h"
 #include "game/AEntityParams.h"
 #include "game/ALocaleEnumMap.h"
-#include "game/AWorldStateView.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 
@@ -42,7 +42,7 @@ void APropTriggerText::ShowText()
 {
     TriggerAllTargets(this);
 
-    AWorldStateView::ms_pSingleton->ShowMessage(
+    ANickToonsWorldState::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iText),
         AHudData::ms_pSingleton->m_pMessageBox->m_fTriggerTextTime,
         2);

@@ -19,7 +19,6 @@
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "game/AHudData.h"
-#include "game/AWorldStateView.h"
 #include "game/AEntityParams.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AParticle.h"
@@ -124,7 +123,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
 
     if (m_pMarkedEntity && TVector4::DistanceSq(m_pMarkedEntity->m_vTranslation, m_vTranslation) >= 25.0f) {
         m_pMarkedEntity = TNULL;
-        AWorldStateView::ms_pSingleton->HideMessage();
+        ANickToonsWorldState::ms_pSingleton->HideMessage();
         m_fHintTime = 0.0f;
     }
 
@@ -189,7 +188,7 @@ void APropTutorial::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropTutorial::ShowHint()
 {
-    AWorldStateView::ms_pSingleton->ShowMessage(
+    ANickToonsWorldState::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iText),
         AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime, 0);
 

@@ -10,6 +10,7 @@ inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 #include "game/ACameraController.h"
 #include "toshi/TMath.h"
 #include "game/ACamera.h"
+#include "game/ALevelWorld.h"
 
 
 TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
@@ -109,7 +110,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
 
         if (m_fElapsedTime > 10.0f) {
-            AGameLoader::EndLevel(AWorldStateView::ms_pSingleton->m_pLevelWorld->m_uiLevel, 0);
+            AGameLoader::EndLevel(ANickToonsWorldState::ms_pSingleton->m_pLevelWorld->m_oParams.m_iLevel, 0);
             return TFALSE;
         }
         return TTRUE;
