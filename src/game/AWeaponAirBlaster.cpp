@@ -25,7 +25,6 @@
 #include "toshi/TVector4.h"
 
 extern TPString8 g_strAirBlastGround;
-extern const TFLOAT g_fTwoPi;
 extern TPString8 g_strAirPuff;
 
 TDEFINE_CLASS(AWeaponAirBlaster, TObject, 0x10000, 16);

@@ -39,7 +39,6 @@ extern TPString8 g_strVladMissileTrail;
 
 // The model manager.
 extern AModelManager *g_pModelManager;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(AProjectileVlad, AProjectile, 0x10000, 16);
 

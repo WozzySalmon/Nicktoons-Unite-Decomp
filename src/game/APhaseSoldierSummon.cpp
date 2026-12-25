@@ -25,7 +25,6 @@ extern TPString8 g_strAnimLoop;
 extern TPString8 g_strDropglowMegahealth;
 extern TPString8 g_strPhaseSoldierSummon;
 extern TPString8 g_strPhaseSoldierSummonChargeup;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1);
 

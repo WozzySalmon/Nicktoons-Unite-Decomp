@@ -27,7 +27,6 @@ extern TINT g_uiProjectileHitMask;
 
 extern const TFLOAT g_fDebrisLifeTime;
 
-extern const TFLOAT g_fHalfPi;
 
 extern const TFLOAT g_fTwoPi;
 

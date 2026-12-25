@@ -55,9 +55,6 @@ extern TINT g_iUseCutsceneModels;
 
 extern TINT g_iSoakAnywhere;
 
-extern const TFLOAT g_fHalfPi;
-
-extern const TFLOAT g_fPi;
 
 // The pooled "drip_water" (game/APooledStrings.cpp).
 extern TPString8 g_strDripWater;

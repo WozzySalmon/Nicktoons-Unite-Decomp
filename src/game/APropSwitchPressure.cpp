@@ -16,7 +16,6 @@
 extern TPString8 g_strAnimOff;
 extern TPString8 g_strAnimOn;
 extern TINT g_strSwitch;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropSwitchPressure, APropSwitch, 0x10000, 16);
 

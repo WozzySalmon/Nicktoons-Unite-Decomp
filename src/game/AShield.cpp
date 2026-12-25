@@ -24,7 +24,6 @@ TINT GetAttackDamage(TINT a_iUnk);
 TBOOL IsEnemyAttack(TINT a_iUnk);
 
 extern TPString8 g_strAnimLoop;
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern const TFLOAT g_fShieldForwardOffset;
 extern const TFLOAT g_fShieldRaisedOpacity;
 

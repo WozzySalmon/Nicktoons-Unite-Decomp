@@ -14,7 +14,6 @@
 #include "game/AEntityHash.h"
 #include "game/AGameplayData.h"
 #include "game/ANTEntityManager.h"
-#include "game/AEntityHash.h"
 #include "game/AProjectileManager.h"
 #include "game/AIceCubeManager.h"
 #include "game/AFreezableCallback.h"

@@ -17,7 +17,6 @@
 extern TPString8 g_strAwaken;
 extern TPString8 g_strAnimBounce;
 extern TPString8 g_strPooledIdle;
-extern T2GlobalAllocator g_oGlobalAllocator;
 TDEFINE_CLASS(APropAnemone, APropTramp, 0x10000, 16);
 
 // Read as a 16-aligned TVector4. A class static is written where it is

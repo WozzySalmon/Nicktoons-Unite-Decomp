@@ -24,7 +24,6 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
@@ -36,7 +35,6 @@ extern TPString8 g_strDropglowMegahealth;
 extern TPString8 g_strRemedyRain;
 extern TPString8 g_strRemedySparks;
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TClass *AWeaponRemedy::GetClass() const { return &ms_oClass; }
 TObject *AWeaponRemedy::CreateTObject() { return TNULL; }

@@ -19,7 +19,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pooled name passed to the parent's constructor.
 extern TPString8Static s_strAPropGoddard;

@@ -23,7 +23,6 @@ extern TPString8 g_strFlare;
 extern TPString8 g_strFlareSmoke;
 extern TPString8 g_strFlareTrail;
 extern TINT g_uiProjectileHitMask;
-extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(AProjectileFlare, AProjectile, 0x10000, 16);

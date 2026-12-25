@@ -51,7 +51,6 @@ extern const TCHAR *g_szZombieDataFile;
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
-extern const TINT g_uiSolidCollisionFlags;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TClass *AZombieBase::GetClass() const { return &ms_oClass; }

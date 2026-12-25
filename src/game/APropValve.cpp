@@ -15,7 +15,6 @@
 #include "game/ATimmy.h"
 #include "game/APropValve.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pooled animation name. Its definition is after TDEFINE_CLASS so GCC
 // writes the class name before it in .rodata and in .bss.

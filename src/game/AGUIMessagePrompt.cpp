@@ -10,7 +10,6 @@
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/ALetterBoxHudElement.h"
 #include "game/ALocationIcon.h"
 #include "game/AGUIMessagePrompt.h"
 #include "game/AGUIFader.h"

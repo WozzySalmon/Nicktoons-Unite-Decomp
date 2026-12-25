@@ -29,7 +29,6 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TINT g_pExplosionManager __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 
 extern TPString8 g_strPhaseSoldierExplodeDark;
 

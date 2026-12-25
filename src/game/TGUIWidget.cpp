@@ -16,7 +16,6 @@
 #include "toshi/TGUIComponentCache.h"
 #include "toshi/TGUIDisplayContext.h"
 #include "toshi/TGUITextureSection.h"
-#include "toshi/TGUIStyle.h"
 #include "toshi/PPropertyReader.h"
 
 // The pooled strings of the property names, in .sbss. They are registered in

@@ -28,9 +28,6 @@
 #include "toshi/TVector3.h"
 
 
-// The global allocator (OpenToshi's GetGlobalAllocator()).
-extern T2GlobalAllocator g_oGlobalAllocator;
-
 // Tests one of the entity's flags (bit 2: it can jump).
 static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
 {

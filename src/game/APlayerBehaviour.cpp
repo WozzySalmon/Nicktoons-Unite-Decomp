@@ -16,7 +16,6 @@
 #include "game/AGiantClam.h"
 #include "game/AAIPathFinder.h"
 #include "game/ATeleportBlockerFunctor.h"
-#include "game/AAIBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AGhostGuard.h"
 #include "game/APlayerSchedule.h"

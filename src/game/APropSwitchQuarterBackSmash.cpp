@@ -16,7 +16,6 @@
 #include "game/APropSwitchQuarterBackSmash.h"
 
 extern TPString8 g_strHit;
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern TINT g_strSwitch;
 
 TDEFINE_CLASS(APropSwitchQuarterBackSmash, APropSwitch, 0x10000, 16);

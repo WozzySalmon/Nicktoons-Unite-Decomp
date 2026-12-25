@@ -127,8 +127,6 @@ static AStrafeLine s_aStrafeLines[3] = {
     { 5, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
 };
 
-// TMath::PI, read from memory.
-extern const TFLOAT g_fPi;
 
 // The two turn speeds of AHoverOffset (radians per second), set by the
 // static initialiser. As const, Update reads them in the original's

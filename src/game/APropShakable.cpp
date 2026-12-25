@@ -50,7 +50,6 @@ public:
 // the spawn records and the global allocator.
 extern TPString8 g_strAnimShake;
 extern TPString8 g_strEmpty;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Helpers in other units (names from their addresses).
 TINT PickRandomPickup(TINT a_iType);

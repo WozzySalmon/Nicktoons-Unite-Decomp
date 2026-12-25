@@ -26,7 +26,6 @@
 
 TDEFINE_CLASS(APropStamper, AWorldPropAnimated, 0x10000, 16);
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strAnimIdle;
 extern TPString8 g_strAnimStamp;
 

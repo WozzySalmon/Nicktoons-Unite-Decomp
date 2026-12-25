@@ -35,7 +35,6 @@
 #include "game/AMenuFont.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
-#include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 
 extern TCHAR g_apszFrameStyle[];

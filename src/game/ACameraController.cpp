@@ -45,7 +45,6 @@ extern ARendererFogView *g_pRenderer;
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern TFLOAT g_fSavedFogEnd;
 
@@ -88,7 +87,6 @@ extern TFLOAT g_fFarViewRadiusScale;
 
 extern TFLOAT g_fDebugCameraSpeed;
 
-extern const TFLOAT g_fHalfPi;
 
 // Set by the static initialiser: two camera values from g_fHalfPi, and
 // the "flythru" name.

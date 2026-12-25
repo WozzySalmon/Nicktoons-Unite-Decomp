@@ -28,15 +28,11 @@
 // Other units' functions and data, kept under the original's names.
 extern const TFLOAT g_fMaxFloat;
 
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 extern ALightingData *g_pLightingData;
 
 extern AModelManager *g_pModelManager;
 
-extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
-
-extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 

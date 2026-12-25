@@ -17,7 +17,6 @@
 #include "toshi/TStringManager.h"
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
-extern const TFLOAT g_fHalfPi;
 void CreateStaticCache();
 void DestroyStaticCache();
 static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP15ASkinRenderData");

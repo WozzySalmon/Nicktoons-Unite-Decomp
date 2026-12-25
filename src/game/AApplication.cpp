@@ -19,7 +19,6 @@ template <> TUINT T2DList<ASoundCommand>::Size() const;
 template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() const;
 template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/AApplication.h"
-#include "toshi/T2DataVector.h"
 #include "game/AGameLoader.h"
 #include "game/T2GUIFontManager.h"
 #include "game/AJoinManager.h"
@@ -180,7 +179,6 @@ public:
 // game/AEntityAnimUnitTest.cpp's two free functions.
 void LoadEntityData();
 void UnloadEntityData();
-extern TMemory::MemBlock *g_apPoolBlocks[];
 extern TINT g_szEnemyBossDataFile;
 extern "C" {
 void LoadTRB(TINT *, TINT *, TINT) __asm__("LoadTRB__FPP4TTRBPPvPCc");

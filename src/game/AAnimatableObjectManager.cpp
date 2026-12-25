@@ -48,13 +48,7 @@ template <> void T2DList<AAnimatableObjectType>::PushBack(AAnimatableObjectType 
 template <> AAnimatableObjectType *T2DList<AAnimatableObjectType>::PopBack();
 
 // The pooled property names, filled in by TPString8Initialiser tables.
-extern TPString8 g_strInclude __asm__("g_strInclude");
-extern TPString8 g_strName __asm__("g_strName");
-extern TPString8 g_strNamedAnimation __asm__("g_strModel");
-extern TPString8 g_strNamedAnimationSet __asm__("g_strNamedAnimationSet");
 extern TPString8 g_strSound;
-extern TPString8 g_strType __asm__("g_strType");
-extern TPString8 g_strTime __asm__("g_strTime");
 
 AAnimatableObjectManager::AAnimatableObjectManager()
 {

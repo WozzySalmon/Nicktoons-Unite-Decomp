@@ -30,18 +30,11 @@ TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
 
 inline const TCHAR *AMultiViewportManager::UnkStripped() { return ""; }
 
-// Other units' functions and data, kept under the original's names.
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
-
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
-
-extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
 extern AModelManager *g_pModelManager;
 
 extern AParticleManager *g_pParticleManager;
 
-extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 static const AAmbientColour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 

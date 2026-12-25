@@ -13,7 +13,6 @@
 #define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
-extern const TFLOAT g_fEpsilon;
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance,

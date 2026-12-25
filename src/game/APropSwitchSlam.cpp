@@ -15,7 +15,6 @@
 #include "game/APropSwitchSlam.h"
 
 extern TPString8 g_strHit;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropSwitchSlam, APropSwitch, 0x10000, 16);
 

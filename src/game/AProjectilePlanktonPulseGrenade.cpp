@@ -27,7 +27,6 @@ extern TPString8 g_strPlanktonBallImpact;
 extern TPString8 g_strPlanktonBallTrail;
 extern TPString8 g_strPlanktonExplosionSparks;
 extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fTwoPi;
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");

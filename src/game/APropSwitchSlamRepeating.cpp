@@ -18,7 +18,6 @@
 #include "game/APropSwitchSlamRepeating.h"
 
 extern TPString8 g_strHit;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropSwitchSlamRepeating, APropSwitch, 0x10000, 16);
 

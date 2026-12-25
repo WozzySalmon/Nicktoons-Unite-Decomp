@@ -10,7 +10,6 @@
 extern TPString8 g_strStarsShieldImpact;
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 extern AParticleManager *g_pParticleManager;
-extern const TFLOAT g_fShieldForwardOffset;
 
 // The entries the sparks use (g_oShieldTimmySparkPool): all sixteen made at the level's start.
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;

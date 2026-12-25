@@ -35,7 +35,6 @@
 #include "game/AMenuFont.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
-#include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 
 AInGameCharacterScreen::AInGameCharacterScreen(AInGameMainMenuState *a_pState)

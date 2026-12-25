@@ -26,24 +26,12 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionHitView.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
-extern TPString8 g_strFlashPickupCommon __asm__("g_strFlashPickupCommon");
-extern TPString8 g_strFlashPickupHealth __asm__("g_strFlashPickupHealth");
-extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
-extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
-extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
-extern AGameplayData *g_pGameplayData;
-extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
 extern TPString8 g_strPlanktonLaserBubbles;
 extern TPString8 g_strPlanktonLaserExplosion;
 extern TPString8 g_strPlanktonLaserFlash;
 extern TPString8 g_strPlanktonLaserGround;
-extern TPString8 g_strSelection __asm__("g_strSelection");
 extern AModelManager *g_pModelManager;
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
-extern const TFLOAT g_fTwoPi;
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fHalfPi;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {

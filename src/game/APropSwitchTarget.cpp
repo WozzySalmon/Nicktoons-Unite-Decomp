@@ -15,7 +15,6 @@
 #include "game/APropSwitchTarget.h"
 
 extern TPString8 g_strHit;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropSwitchTarget, APropSwitch, 0x10000, 16);
 

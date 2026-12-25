@@ -11,7 +11,6 @@
 #include "game/APlayerManager.h"
 #include "game/ACameraController.h"
 #include "game/TMathAABBVsAABB.h"
-#include "toshi/TRenderName.h"
 #include "toshi/TPString8.h"
 
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");

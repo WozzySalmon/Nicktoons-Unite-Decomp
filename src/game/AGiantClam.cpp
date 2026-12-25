@@ -31,7 +31,6 @@ extern TPString8 g_strGiantclamSpit;
 extern TPString8 g_strAnimBounce;
 extern TPString8 g_strBreakpoint;
 extern TPString8 g_strMat;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Other units' functions.
 

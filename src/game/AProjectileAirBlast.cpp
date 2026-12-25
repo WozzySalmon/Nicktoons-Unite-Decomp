@@ -23,7 +23,6 @@ extern TPString8 g_strAirPuffMoving;
 
 extern TPString8 g_strAirPuffMovingBig;
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern TINT g_uiProjectileHitMask;
 

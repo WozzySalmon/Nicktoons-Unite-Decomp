@@ -32,7 +32,6 @@ extern TPString8 g_strPooledIdle;
 
 extern TPString8 g_strOpen;
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Free functions in game/ADoodleLure.cpp, which keeps the original's code.
 

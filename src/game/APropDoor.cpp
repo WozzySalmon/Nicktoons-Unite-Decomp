@@ -20,7 +20,6 @@
 // The pooled animation names, filled in by TPString8Initialiser.
 extern TPString8 g_strAnimClose;
 extern TPString8 g_strAnimOpen;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 TDEFINE_CLASS_NORUNTIME(APropDoor, AWorldPropAnimated, 0x10000, 1);

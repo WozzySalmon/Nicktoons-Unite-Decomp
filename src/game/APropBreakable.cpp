@@ -20,7 +20,6 @@
 #include "toshi/TUtil.h"
 #include "game/APickup2.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strAnimShake;
 extern TPString8 g_strExplosionBarrel;
 

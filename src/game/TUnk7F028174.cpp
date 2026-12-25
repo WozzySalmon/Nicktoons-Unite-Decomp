@@ -7,7 +7,6 @@
 #include "game/TUnk7F028174.h"
 #include "game/ACheatManager.h"
 #include "game/AVibratorManager.h"
-#include "game/AVibratorManager.h"
 #include "game/AGUISystemView.h"
 #include "game/AWeaponManager.h"
 #include "game/ALivesManager.h"

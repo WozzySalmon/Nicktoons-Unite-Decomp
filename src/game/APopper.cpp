@@ -58,7 +58,6 @@ extern TPooledString8 *g_strShootLeft;
 
 extern TPooledString8 *g_strShootRight;
 
-extern const TFLOAT g_fHalfPi;
 
 static TPString8Static s_strSoundImpact __asm__("s_strSoundImpact_APopper") = "SoundImpact";
 

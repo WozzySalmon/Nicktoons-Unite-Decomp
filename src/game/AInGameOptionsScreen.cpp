@@ -36,7 +36,6 @@
 #include "game/AMenuFont.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
-#include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 #include "toshi/TColor.h"
 

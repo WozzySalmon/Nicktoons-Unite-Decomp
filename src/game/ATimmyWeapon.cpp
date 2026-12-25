@@ -13,7 +13,6 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AToshiAnimationInterface.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 

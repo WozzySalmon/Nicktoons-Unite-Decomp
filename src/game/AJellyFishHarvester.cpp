@@ -39,7 +39,6 @@
 #include "game/AGameplayData.h"
 #include "game/AShield.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern TPString8 g_strJellyfishharvester;
 
@@ -63,9 +62,6 @@ extern TPString8 g_strDdtrooperExplodeDark;
 
 extern TPString8 g_strDdtrooperExplodeLight;
 
-extern const TFLOAT g_fPi;
-
-extern const TFLOAT g_fHalfPi;
 
 extern const TFLOAT g_fTwoPi;
 

@@ -10,7 +10,6 @@
 extern const TCHAR *g_szSoundPath;
 // The memory pools' allocators (game/AMemoryPools.cpp); the banks use the
 // sound pool's.
-extern AMemoryPoolAllocator g_aPoolAllocators[3];
 extern TMemory::MemBlock *g_apPoolBlocks[3];
 extern T2GlobalAllocator g_oGlobalAllocator;
 

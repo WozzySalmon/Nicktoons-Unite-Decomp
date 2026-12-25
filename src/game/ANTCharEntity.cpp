@@ -72,7 +72,6 @@ extern const TINT g_uiSolidCollisionFlags;
 
 extern const TFLOAT g_fMaxFloat;
 
-extern const TFLOAT g_fPi;
 
 extern const TFLOAT g_fTwoPi;
 

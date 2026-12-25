@@ -95,7 +95,6 @@ public:
     OpcodeMeshInterface m_oUnk30;   // 0x30
 };
 
-extern ACollisionQuery *g_pCollisionQuery __asm__("g_pCollisionQuery");
 
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.

@@ -15,7 +15,6 @@
 #include "game/ATimmyWeapon.h"
 #include "game/APropLever.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropLever, APropSwitch, 0x10000, 16);
 

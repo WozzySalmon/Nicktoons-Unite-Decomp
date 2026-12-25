@@ -17,7 +17,6 @@
 
 extern TPString8 g_strAnimBounce;
 extern TPString8 g_strMat;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
 

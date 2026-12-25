@@ -10,7 +10,6 @@
 #include "game/ASanyEscortSchedule.h"
 
 // Tables in other units.
-extern AAIScheduleTable<12> g_oDefaultSchedules;
 extern AAIScheduleTable<1> g_oSandyEscortSchedules;
 extern const AAITask g_aEscortFleeInterrupts[1];
 extern const TINT g_aiEscortInterrupts[2];

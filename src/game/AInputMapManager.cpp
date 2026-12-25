@@ -9,7 +9,6 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 typedef AInputMapManager::DoodadNameMap NameMap;
 typedef AInputMapManager::KeyMap KeyMap;
 typedef AInputMapManager::CommandMap CommandMap;

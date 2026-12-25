@@ -35,7 +35,6 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Stand-in for code the original's linker removed: its -1.0f stays in the
 // unit's .rodata, after TRenderName.h's two strings.

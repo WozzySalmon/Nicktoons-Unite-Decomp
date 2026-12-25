@@ -8,8 +8,6 @@
 #include "game/AShieldCalamitousVlad.h"
 #include "game/ACameraCollisionEdge.h"
 
-// The shared -0.65f in .sdata2, reached through r13.
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 // Written first so GetClass is the file's first global symbol and the
 // _GLOBAL_.I/.D names match the original's.

@@ -8,7 +8,6 @@
 #include "game/ASSeqController.h"
 #include "game/ANTWorldEntity.h"
 
-#include "game/ANTWorldEntity.h"
 #include "game/ASSeqFade.h"
 #include "game/AApplication.h"
 #include "game/ASSeqState.h"

@@ -22,9 +22,6 @@ extern TPString8 g_strInclude;
 extern TPString8 g_strName;
 extern TPString8 g_strNamedAnimation __asm__("g_strModel");
 extern TPString8 g_strNamedAnimationSet;
-extern TPString8 g_strSound __asm__("g_strSound");
-extern TPString8 g_strType __asm__("g_strType");
-extern TPString8 g_strTime __asm__("g_strTime");
 extern TPString8 g_strAnimatableObjectType;
 
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::PushBack(const TRef<ANamedAnimationSet> &a_rItem);

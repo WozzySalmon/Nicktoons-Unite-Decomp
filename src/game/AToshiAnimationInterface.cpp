@@ -11,7 +11,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 #include "toshi/TUtil.h"
-#include "toshi/TSkeleton.h"
 #include "game/AToshiAnimationInterface.h"
 #include "game/AToshiAnimationRef.h"
 #include "game/AAnimationRequest.h"

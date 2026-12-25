@@ -30,7 +30,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);

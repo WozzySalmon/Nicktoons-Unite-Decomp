@@ -137,7 +137,6 @@ extern TPString8 g_strDdtrooperExplodeLight;
 
 extern TPString8 g_strDdtrooperFiringglow;
 
-extern const TFLOAT g_fHalfPi;
 
 extern const TFLOAT g_fTwoPi;
 

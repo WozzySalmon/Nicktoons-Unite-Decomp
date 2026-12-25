@@ -15,7 +15,6 @@
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
 extern AModelManager *g_pModelManager;
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 AUnlimitedPowerEffect::AUnlimitedPowerEffect()
 {

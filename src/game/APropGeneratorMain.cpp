@@ -17,7 +17,6 @@
 #include "game/ALinearPair.h"
 #include "game/ACameraController.h"
 #include "game/AGameplayData.h"
-#include "game/AGameplayData.h"
 #include "game/AExplosionManager.h"
 #include "game/APlayerManager.h"
 #include "game/ARandom.h"

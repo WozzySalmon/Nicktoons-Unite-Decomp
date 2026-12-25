@@ -11,7 +11,6 @@
 #include "toshi/TRef.h"
 #include "toshi/TPString8.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern TPString8 g_strFlinch;
 extern TPString8 g_strSpin;
 

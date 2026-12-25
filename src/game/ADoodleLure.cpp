@@ -26,7 +26,6 @@
 
 extern TPString8 g_strLure;
 extern TPString8 g_strUnfold;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Stand-in for an inline member the original linker removed.
 TSTRIPPED const TCHAR *ADoodleLure::UnkStripped() { return "centreway"; }

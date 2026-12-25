@@ -172,8 +172,6 @@ TBOOL IsMoveState(TINT a_iState);
 
 TBOOL IsJumpState(TINT a_iState);
 
-// The collision flag constants (ACalamitousCollisionEntity uses them too).
-extern const TINT g_uiSolidCollisionFlags;
 
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
@@ -232,9 +230,6 @@ TINT ToggleInfiniteEnergy();
 
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
-extern T2GlobalAllocator g_oGlobalAllocator;
-
-extern const TFLOAT g_fTwoPi;
 
 // The entity-state tests (the original's small functions in ANTCharEntity's
 // unit).
@@ -254,8 +249,6 @@ static inline APropSeesaw *SeesawOf(TObject *a_pObject)
 // before the unit's "" in .rodata).
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
-// The largest float (the first path's cost always wins in APlayerEntity::FindRegroupPosition).
-extern const TFLOAT g_fMaxFloat;
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,

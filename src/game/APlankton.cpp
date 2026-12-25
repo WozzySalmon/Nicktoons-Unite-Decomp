@@ -73,8 +73,6 @@ TPString8Static s_strL8CS2 = "L8_CS2";
 
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
-extern AGameStateController *g_pGameStateController __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-extern const TFLOAT g_fHalfPi;
 extern TPString8 g_strFleabotbossDustJumpdown;
 extern TPString8 g_strFleabotbossDustJumpup;
 extern TPString8 g_strHarvesterCraterBubbles;

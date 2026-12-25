@@ -44,7 +44,6 @@
 #include "game/AProjectileDebris.h"
 #include "game/AIceCube.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern AModelManager *g_pModelManager;
 
@@ -54,7 +53,6 @@ extern const TFLOAT g_fMaxFloat;
 
 extern const TFLOAT g_fEpsilon;
 
-extern const TFLOAT g_fTwoPi; // 2 pi
 
 extern const TVector4 g_vPropPulseColour; // the glow colour
 

@@ -27,7 +27,6 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 // The identity quaternion and (0, 0, 1, 1) (src/toshi/TQuaternion.cpp).
 extern const TQuaternion g_oIdentityQuat;
 extern const TVector4 g_vQuatForward;
-extern const TFLOAT g_fPi;
 extern const TFLOAT g_fMaxFloat;
 // The square root (in the maths code at the end of .vmtext).
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");

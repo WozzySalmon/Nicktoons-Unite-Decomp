@@ -92,7 +92,6 @@ extern const TFLOAT g_fMaxFloat;
 
 extern const TFLOAT g_fTwoPi;
 
-extern const TFLOAT g_fPi;
 
 extern const TQuaternion g_oIdentityQuat;
 
@@ -183,8 +182,6 @@ TFLOAT TMath_Sign(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 void RotateY2(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
 
 TFLOAT atan2f(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_atan2f");
-
-extern const TFLOAT g_fPi;
 
 
 // Written out rather than TDEFINE_CLASS: the constructor and destructor sit

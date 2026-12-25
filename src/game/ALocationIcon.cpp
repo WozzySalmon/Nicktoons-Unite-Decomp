@@ -10,7 +10,6 @@
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/ALetterBoxHudElement.h"
 #include "game/ALocationIcon.h"
 #include "game/AGUIMessagePrompt.h"
 #include "game/AGUIFader.h"
@@ -25,9 +24,6 @@
 #include "game/ACollisionManager2.h"
 #include "game/AFreeCamera.h"
 
-extern const TFLOAT g_fPi;
-
-extern const TFLOAT g_fHalfPi;
 
 // ---- ALocationIcon: the location icon ----
 

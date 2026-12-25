@@ -19,9 +19,6 @@
 
 extern TFLOAT GetOpacity(AShieldEffect *a_pUnk) __asm__("GetOpacity__13AShieldEffect");
 extern TPString8 g_strBubblesShield;
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
-extern const TFLOAT g_fShieldForwardOffset;
-extern const TFLOAT g_fShieldRaisedOpacity;
 extern TPString8 g_strShieldBreakBob;
 extern TPString8 g_strFxSbshield;
 

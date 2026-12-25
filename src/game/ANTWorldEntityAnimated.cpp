@@ -32,8 +32,6 @@ extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 extern ANamedAnimationSettings g_oDefaultAnimationSettings;
 // The animation played when a sequence animation ends ("idle", pooled).
 extern TPString8 g_strIdleLp;
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fHalfPi;
 
 TClass *ANTWorldEntityAnimated::GetClass() const { return &ms_oClass; }
 TObject *ANTWorldEntityAnimated::CreateTObject() { return new ANTWorldEntityAnimated(); }

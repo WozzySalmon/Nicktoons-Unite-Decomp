@@ -28,7 +28,6 @@ static TGXMatrix s_aFXNormalMatrices[0x500];
 
 extern TINT g_iFXFogEnabled;
 
-extern TUINT8 g_pRenderer[];
 
 extern TFLOAT g_fMinAlphaFX;
 

@@ -30,8 +30,6 @@
 extern TINT g_iUseCutsceneModels;
 extern TPString8 g_strTimmy;
 extern TPString8 g_strTimmycs;
-extern const TFLOAT g_fPi; // pi
-extern const TFLOAT g_fHalfPi; // pi / 2
 extern TPString8 g_strTimmyHealBox;
 extern TPString8 g_strDustRing;
 extern TPString8 g_strJumpSlam;
