@@ -38,7 +38,7 @@ static const TINT s_aiInterruptTasks[5] = {
 };
 
 // An interrupt list built by another unit.
-extern const TINT g_iFleabotBossInterrupt __asm__("g_iFleabotBossInterrupt");
+extern const TINT g_iFleabotBossInterrupt;
 
 TClass AFleabotBossSchedule::ms_oClass("AFleabotBossSchedule", &AEnemySchedule::ms_oClass,
                                        AFleabotBossSchedule::CreateTObject,

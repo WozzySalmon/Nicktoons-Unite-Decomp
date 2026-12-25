@@ -15,9 +15,9 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AAnimationBreakpointParticles.h"
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
 // The pooled "walker_chains_explosion" and "walker_chains_orbit"
 // (game/APooledStrings.cpp).

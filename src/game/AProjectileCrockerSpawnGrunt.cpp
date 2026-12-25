@@ -14,8 +14,8 @@
 #include "toshi/TString8.h"
 
 // The manager singleton, and the two globals the collision call uses.
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern const TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
+extern const TQuaternion g_oIdentityQuat;
+extern const TINT g_uiProjectileHitMask;
 
 TDEFINE_CLASS(AProjectileCrockerSpawnGrunt, AProjectile, 0x10000, 16);
 

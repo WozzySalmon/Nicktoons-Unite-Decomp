@@ -51,25 +51,25 @@
 
 
 // FLT_MAX, in .sdata2 (another unit's constant).
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 // 0x7FFFFFFF, in .sdata2 (another unit's constant, next to FLT_MAX).
-extern const TINT g_iMaxInt __asm__("g_iMaxInt");
+extern const TINT g_iMaxInt;
 
 // Functions of other units.
 
 
-TINT GetAttackDamage(TINT a_iId) __asm__("GetAttackDamage__Fi");
-TBOOL IsEnemyAttack(TINT a_iId) __asm__("IsEnemyAttack__Fi");
-TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
-TINT GetHitEffectKind(TINT a_iId) __asm__("GetHitEffectKind__Fi");
+TINT GetAttackDamage(TINT a_iId);
+TBOOL IsEnemyAttack(TINT a_iId);
+TINT GetAttackKnockback(TINT a_iId);
+TINT GetHitEffectKind(TINT a_iId);
 
-TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("DotProduct3__C8TVector4RC8TVector4");
+TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2);
 
 // Globals read by this unit (sdata).
-extern TINT *g_piPlayerAIParams __asm__("g_piPlayerAIParams");
-extern TINT g_iAIAlwaysReady __asm__("g_iAIAlwaysReady");
+extern TINT *g_piPlayerAIParams;
+extern TINT g_iAIAlwaysReady;
 
-extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
+extern TPString8 g_strFlashSparks;
 
 // The 0x10-byte root of the player-target list, in this unit's .bss after
 // ms_oClass (defined there, so it is constructed after the class).
@@ -78,8 +78,8 @@ extern AAITargetRegistry s_aAPlayerBehaviourList;
 // The three enemy classes whose attributes modify the behaviour's speed,
 // followed by the pointer to the matching values. The original's table has
 // four words; only the first three are iterated over.
-static const TFLOAT s_afAPlayerBehaviourValues[3] __asm__("s_afAPlayerBehaviourValues") = { 1.0f, 0.5f, 0.75f };
-static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable __asm__("s_oAPlayerBehaviourEnemyTable") = {
+static const TFLOAT s_afAPlayerBehaviourValues[3] = { 1.0f, 0.5f, 0.75f };
+static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable = {
     { &AEnemyBoss::ms_oClass, &ASyndicateGrunt::ms_oClass, &AGhostGuard::ms_oClass },
     s_afAPlayerBehaviourValues,
 };
@@ -100,7 +100,7 @@ TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
 TINT g_iReturnMaxNodes = 100;
 TFLOAT lbl_80195A74 = 0.5f;
 TFLOAT lbl_80195A78 = 1.0f;
-ATeleportSearch *g_pTeleportSearch __asm__("g_pTeleportSearch") = TNULL;
+ATeleportSearch *g_pTeleportSearch = TNULL;
 TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
 TFLOAT lbl_80195A84 = 40.0f;
 TINT s_iAPlayerBehaviourMaxNodes = 20;

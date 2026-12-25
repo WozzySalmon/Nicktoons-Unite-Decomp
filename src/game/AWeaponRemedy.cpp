@@ -24,17 +24,17 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern AModelManager *g_pModelManager;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
-extern TPString8 g_strAnimIdle __asm__("g_strAnimIdle");
-extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
-extern TPString8 g_strAnimOpen __asm__("g_strAnimOpen");
-extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
-extern TPString8 g_strRemedyRain __asm__("g_strRemedyRain");
-extern TPString8 g_strRemedySparks __asm__("g_strRemedySparks");
+extern TPString8 g_strAnimIdle;
+extern TPString8 g_strAnimLoop;
+extern TPString8 g_strAnimOpen;
+extern TPString8 g_strDropglowMegahealth;
+extern TPString8 g_strRemedyRain;
+extern TPString8 g_strRemedySparks;
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 

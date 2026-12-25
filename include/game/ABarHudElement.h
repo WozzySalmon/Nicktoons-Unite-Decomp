@@ -86,7 +86,7 @@ public:
 // The flag at ABarHudOrder::ms_iValue (which bar is greater than the other).
 class ABarHudOrder {
 public:
-    static TINT ms_iValue __asm__("_12ABarHudOrder.ms_iValue");
+    static TINT ms_iValue;
 };
 
 #endif

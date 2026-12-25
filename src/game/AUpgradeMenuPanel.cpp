@@ -42,7 +42,7 @@ extern TCHAR g_apszFrameStyle[];
 
 // The angle where the element is fully open (pi - 0.9, set up when the game
 // starts; defined at the end of the unit).
-extern TFLOAT g_fGrowAngleEnd __asm__("g_fGrowAngleEnd");
+extern TFLOAT g_fGrowAngleEnd;
 
 // The sine (main.dol's maths library).
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
@@ -61,7 +61,7 @@ static inline void AUpgradeMenuPanel_Resize(AUpgradeMenuPanel *a_pThis)
 }
 
 // Built when the game starts (fn_7F1D06AC).
-TFLOAT g_fGrowAngleEnd __asm__("g_fGrowAngleEnd") = g_fPi - 0.9f;
+TFLOAT g_fGrowAngleEnd = g_fPi - 0.9f;
 
 AUpgradeMenuPanel::AUpgradeMenuPanel(AWeaponUpgradeState *a_pState)
     : AUpgradePanel(a_pState), m_iAnswer(13), m_pPrompt(TNULL), m_fPulseAngle(0.0f), m_pFrame(TNULL),

@@ -24,14 +24,14 @@
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 
 // Other units' functions.
-void InitNodePool() __asm__("InitNodePool__Fv");
-void DestroyNodePool() __asm__("DestroyNodePool__Fv");
+void InitNodePool();
+void DestroyNodePool();
 void CreateSparkPool();
 void DestroySparkPool();
-void CreateRefPool() __asm__("CreateRefPool__Fv");
-void DestroyRefPool() __asm__("DestroyRefPool__Fv");
-void CreateStreamPools() __asm__("CreateStreamPools__Fv");
-void DestroyStreamPools() __asm__("DestroyStreamPools__Fv");
+void CreateRefPool();
+void DestroyRefPool();
+void CreateStreamPools();
+void DestroyStreamPools();
 
 // AAIMoveProbe.cpp's collision cache (g_pCollisionCache).
 class ACollisionCacheResetView {

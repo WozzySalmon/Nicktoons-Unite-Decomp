@@ -66,7 +66,7 @@ public:
 class ALargeFont {
 public:
     TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
-    void SetUpText(const void *a_pUnk, TFLOAT a_fUnk) __asm__("SetUpText__14AGUIFadingTextiPCUsf");
+    void SetUpText(const void *a_pUnk, TFLOAT a_fUnk);
 
     static ALargeFont *ms_pSingleton __asm__("g_pLargeFont");
 };
@@ -113,7 +113,7 @@ void PrintLoadingTimes(void *a_pWorld) __asm__("PrintLoadingTimes__11ALevelWorld
 void TMath_Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
 void SetMaterial(void *a_pElement, void *a_pEntry) __asm__("SetMaterial__14T2GUIRectanglePC19T2GUITextureSection");
-void SetUV(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("SetUV__14T2GUIRectanglePC8TVector2N31");
+void SetUV(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3);
 void T2GUITextBox_SetFont(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
 TFLOAT T2GUIFont_GetTextWidth(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
 T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");

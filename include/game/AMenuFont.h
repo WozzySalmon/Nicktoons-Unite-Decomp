@@ -14,7 +14,7 @@ public:
     TFLOAT GetLineHeight() __asm__("GetLineHeight__9T2GUIFont");
     TFLOAT GetLinesMargin() __asm__("GetLinesMargin__9T2GUIFont");
 
-    static AMenuFont *ms_pSingleton __asm__("_9AMenuFont.ms_pSingleton");
+    static AMenuFont *ms_pSingleton;
     // The game's two other fonts (the credits use all three).
     static AMenuFont *ms_pMediumFont __asm__("g_pMediumFont");
     static AMenuFont *ms_pElektronFont __asm__("g_pElektronFont");

@@ -17,13 +17,13 @@ struct GXRenderModeObj {
     TUINT16 xfbHeight;   // 0x8
     TUINT8 m_aUnkA[0x36]; // 0xA
 };
-extern GXRenderModeObj g_oRenderMode __asm__("g_oRenderMode");
+extern GXRenderModeObj g_oRenderMode;
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (toshi/TRenderGCInterface.cpp).
-extern TINT g_iClearScreen __asm__("g_iClearScreen");
+extern TINT g_iClearScreen;
 // The depth of the clear quad.
-extern TFLOAT g_fClearDepth __asm__("g_fClearDepth");
+extern TFLOAT g_fClearDepth;
 
 // More of Nintendo's GX and matrix libraries; no names are known.
 void Unk8003E728(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)

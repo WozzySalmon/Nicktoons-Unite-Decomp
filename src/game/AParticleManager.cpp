@@ -31,25 +31,25 @@
 
 // ---- The particle effect manager (AParticleManager) ----
 
-extern TPString8 g_strOpaque __asm__("g_strOpaque");
+extern TPString8 g_strOpaque;
 
-extern TPString8 g_strTranslucent __asm__("g_strTranslucent");
+extern TPString8 g_strTranslucent;
 
-extern TPString8 g_strModulate __asm__("g_strModulate");
+extern TPString8 g_strModulate;
 
-extern TPString8 g_strAdditive __asm__("g_strAdditive");
+extern TPString8 g_strAdditive;
 
-extern TPString8 g_strSubtractive __asm__("g_strSubtractive");
+extern TPString8 g_strSubtractive;
 
-extern TPString8 g_strParticleMaterial __asm__("g_strParticleMaterial"); // "ParticleMaterial"
+extern TPString8 g_strParticleMaterial; // "ParticleMaterial"
 
-extern TPString8 g_strName __asm__("g_strName"); // "Name"
+extern TPString8 g_strName; // "Name"
 
-extern TPString8 g_strTextureFileName __asm__("g_strTextureFileName"); // "TextureFileName"
+extern TPString8 g_strTextureFileName; // "TextureFileName"
 
-extern TPString8 g_strBlendMode __asm__("g_strBlendMode"); // "BlendMode"
+extern TPString8 g_strBlendMode; // "BlendMode"
 
-extern TPString8 g_strPooledDoubleSided __asm__("g_strPooledDoubleSided"); // "DoubleSided"
+extern TPString8 g_strPooledDoubleSided; // "DoubleSided"
 
 // Node types of the manager's lists. The payloads' classes are not known;
 // only what their destructors call is.
@@ -149,19 +149,19 @@ public:
     AParticleTextureRefView *m_pRef;    // 0x74
 };
 
-extern void *g_pParticleManagerView __asm__("g_pParticleManagerView");
+extern void *g_pParticleManagerView;
 
-extern TINT g_iMaxParticleDetail __asm__("g_iMaxParticleDetail");
+extern TINT g_iMaxParticleDetail;
 
-extern TFLOAT g_fFullDetailShare __asm__("g_fFullDetailShare");
+extern TFLOAT g_fFullDetailShare;
 
-extern TINT g_iMaxParticlesPerEmitter __asm__("g_iMaxParticlesPerEmitter");
+extern TINT g_iMaxParticlesPerEmitter;
 
-extern TINT g_iMaxFreeParticleMeshes __asm__("g_iMaxFreeParticleMeshes");
+extern TINT g_iMaxFreeParticleMeshes;
 
-extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
+extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *);
 
-extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("FreePool2__FUcPvsUlT1");
+extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *);
 
 // A block of a paged particle array: 32 elements.
 template <class T>
@@ -178,29 +178,29 @@ struct TParticleQuadElement {
 
 // The blocks the pools of the paged particle arrays start with: a count
 // and one allocation per element type.
-extern TINT s_iFloatBlocks __asm__("s_iFloatBlocks");
+extern TINT s_iFloatBlocks;
 
-extern TParticleBlock<TFLOAT> *s_pFloatBlocks __asm__("s_pFloatBlocks");
+extern TParticleBlock<TFLOAT> *s_pFloatBlocks;
 
-extern TINT s_iVec4Blocks __asm__("s_iVec4Blocks");
+extern TINT s_iVec4Blocks;
 
-extern TParticleBlock<TVector4> *s_pVec4Blocks __asm__("s_pVec4Blocks");
+extern TParticleBlock<TVector4> *s_pVec4Blocks;
 
-extern TINT s_iByteBlocks __asm__("s_iByteBlocks");
+extern TINT s_iByteBlocks;
 
-extern TParticleBlock<TUINT8> *s_pByteBlocks __asm__("s_pByteBlocks");
+extern TParticleBlock<TUINT8> *s_pByteBlocks;
 
-extern TINT s_iColourBlocks __asm__("s_iColourBlocks");
+extern TINT s_iColourBlocks;
 
-extern TParticleBlock<TUINT32> *s_pColourBlocks __asm__("s_pColourBlocks");
+extern TParticleBlock<TUINT32> *s_pColourBlocks;
 
-extern TINT s_iPage16Blocks __asm__("s_iPage16Blocks");
+extern TINT s_iPage16Blocks;
 
-extern TParticleBlock<TParticleQuadElement> *s_pPage16Blocks __asm__("s_pPage16Blocks");
+extern TParticleBlock<TParticleQuadElement> *s_pPage16Blocks;
 
 struct TQuadPageSize {
-    static TINT sm_iShift __asm__("_13TQuadPageSize.sm_iShift");
-    static TINT sm_iMask __asm__("_13TQuadPageSize.sm_iMask");
+    static TINT sm_iShift;
+    static TINT sm_iMask;
 };
 
 // The exponent of a_fValue: log2 of a power of two.

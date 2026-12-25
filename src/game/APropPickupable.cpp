@@ -36,7 +36,7 @@ TDEFINE_CLASS(APropPickupable, AWorldPropAnimated, 0x10000, 16);
 extern TQuaternion g_oIdentityQuat;
 
 extern TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TFLOAT g_fEpsilon;
 
 // The static initialiser builds this search volume from (4, -8, 4, 1).
 static TVector4 s_vAPropPickupable(4.0f, -8.0f, 4.0f, 1.0f);

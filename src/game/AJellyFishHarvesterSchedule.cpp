@@ -9,9 +9,9 @@
 #include "game/AJellyFishHarvesterSchedule.h"
 
 // Task lists built by other units.
-extern const AAITask g_aHarvesterFaceTasks[] __asm__("g_aHarvesterFaceTasks");
-extern const AAITask g_aHarvesterChaseTasks[] __asm__("g_aHarvesterChaseTasks");
-extern const AAITask g_aHarvesterSpitOutTasks[] __asm__("g_aHarvesterSpitOutTasks");
+extern const AAITask g_aHarvesterFaceTasks[];
+extern const AAITask g_aHarvesterChaseTasks[];
+extern const AAITask g_aHarvesterSpitOutTasks[];
 
 // The int table after the vtable and the class name.
 static const TINT s_aiUnkTasksJF[12] = {

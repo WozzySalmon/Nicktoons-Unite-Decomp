@@ -1085,4 +1085,4 @@ TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
 }
 
 TThreadManager *TThreadManager::ms_pSingleton;
-TThreadManager g_oThreadManager __asm__("g_oThreadManager");
+TThreadManager g_oThreadManager;

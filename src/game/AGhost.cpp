@@ -79,9 +79,9 @@ static TPString8Static s_strAGhostTrigger = "Trigger";
 TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 
 // Functions of other units.
-extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
+extern const TFLOAT g_fProbeSkin;
 
-TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
+TBOOL IsPickupMessage(TINT a_iState);
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))

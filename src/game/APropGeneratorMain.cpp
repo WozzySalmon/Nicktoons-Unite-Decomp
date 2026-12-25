@@ -32,15 +32,15 @@
 // Free function in AWeaponGhostFist's unit (game/AWeaponGhostFist.h).
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeDark;
 
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
+extern TPString8 g_strDdtrooperExplodeLight;
 
-extern const TVector4 g_vPropPulseColour __asm__("g_vPropPulseColour");
+extern const TVector4 g_vPropPulseColour;
 
-extern TPString8 g_strGeneratorSparks __asm__("g_strGeneratorSparks");
+extern TPString8 g_strGeneratorSparks;
 
 TDEFINE_CLASS(APropGeneratorMain, AWorldPropAnimated, 0x10000, 16);
 

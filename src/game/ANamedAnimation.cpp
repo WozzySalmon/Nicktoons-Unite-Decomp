@@ -10,18 +10,18 @@
 #include "toshi/TUtil.h"
 
 // The pooled property names, filled in by TPString8Initialiser tables.
-extern TPString8 g_strName __asm__("g_strName");
-extern TPString8 g_strExportedName __asm__("g_strExportedName");
-extern TPString8 g_strLoop __asm__("g_strLoop");
-extern TPString8 g_strDefaultBlendInTime __asm__("g_strDefaultBlendInTime");
-extern TPString8 g_strDefaultBlendOutTime __asm__("g_strDefaultBlendOutTime");
-extern TPString8 g_strDefaultWeight __asm__("g_strDefaultWeight");
-extern TPString8 g_strDefaultSpeed __asm__("g_strDefaultSpeed");
-extern TPString8 g_strSpeed __asm__("g_strSpeed");
-extern TPString8 g_strStatic __asm__("g_strStatic");
-extern TPString8 g_strDefaultFinishType __asm__("g_strDefaultFinishType");
-extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
-extern TPString8 g_strNull __asm__("g_strNull");
+extern TPString8 g_strName;
+extern TPString8 g_strExportedName;
+extern TPString8 g_strLoop;
+extern TPString8 g_strDefaultBlendInTime;
+extern TPString8 g_strDefaultBlendOutTime;
+extern TPString8 g_strDefaultWeight;
+extern TPString8 g_strDefaultSpeed;
+extern TPString8 g_strSpeed;
+extern TPString8 g_strStatic;
+extern TPString8 g_strDefaultFinishType;
+extern TPString8 g_strBreakpoint;
+extern TPString8 g_strNull;
 
 // The skeleton's number for a sequence name: a short, as the sequence number
 // is stored.

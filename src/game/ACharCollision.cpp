@@ -154,11 +154,11 @@ public:
 };
 
 // The collision's skin and step constants.
-extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
+extern const TFLOAT g_fProbeSkin;
 
-extern const TFLOAT g_fSqrt2 __asm__("g_fSqrt2");
+extern const TFLOAT g_fSqrt2;
 
-extern TFLOAT g_fCollisionSkin __asm__("g_fCollisionSkin");
+extern TFLOAT g_fCollisionSkin;
 
 void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 

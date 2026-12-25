@@ -15,8 +15,8 @@
 #include "game/AWeaponWaterSprayImpl.h"
 
 // The effect base's vtable also doubles as its empty model name.
-extern TPString8 g_strFxJnshield __asm__("g_strFxJnshield");
-extern TPString8 g_strShieldBreakJimmy __asm__("g_strShieldBreakJimmy");
+extern TPString8 g_strFxJnshield;
+extern TPString8 g_strShieldBreakJimmy;
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 extern const TFLOAT g_fPi __asm__("g_fPi");

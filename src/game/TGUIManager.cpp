@@ -105,21 +105,21 @@ TGUIManager::~TGUIManager()
 }
 
 // Makes the manager (AApplication::OnCreate).
-void CreateTGUIManager() __asm__("CreateTGUIManager__Fv");
+void CreateTGUIManager();
 void CreateTGUIManager()
 {
     new TGUIManager;
 }
 
 // Deletes the manager (AApplication's shutdown).
-void DestroyTGUIManager() __asm__("DestroyTGUIManager__Fv");
+void DestroyTGUIManager();
 void DestroyTGUIManager()
 {
     delete TGUIManager::GetSingleton();
 }
 
 // (AApplication.cpp has callbacks with the same names: these keep their labels.)
-static TBOOL InitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData) __asm__("InitialiseGUIClassCallback__FP6TClassPv");
+static TBOOL InitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData);
 static TBOOL InitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData)
 {
     if (!a_pClass->IsInitialized())
@@ -140,7 +140,7 @@ void TGUIManager::InitialiseClass()
     s_bStaticsInitialised = TTRUE;
 }
 
-static TBOOL DeinitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData) __asm__("DeinitialiseGUIClassCallback__FP6TClassPv");
+static TBOOL DeinitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData);
 static TBOOL DeinitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData)
 {
     if (a_pClass->IsInitialized())
@@ -335,7 +335,7 @@ struct FindReferencesData {
 };
 
 // Adds the widget to the list when it uses the style.
-static TBOOL FindStyleReferencesCallback(TGUIWidget *a_pWidget, void *a_pUserData) __asm__("FindStyleReferencesCallback__FP10TGUIWidgetPv");
+static TBOOL FindStyleReferencesCallback(TGUIWidget *a_pWidget, void *a_pUserData);
 static TBOOL FindStyleReferencesCallback(TGUIWidget *a_pWidget, void *a_pUserData)
 {
     FindReferencesData *pData = (FindReferencesData *)a_pUserData;

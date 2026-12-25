@@ -110,7 +110,7 @@ extern TVector4 s_afCameraTuning;
 // in other units; the sizes are the ones those constructors allocate.
 class AGUIMaterialPicture : public AGUIFaderView {
 public:
-    AGUIMaterialPicture(const TCHAR *a_szName) __asm__("__19AGUIMaterialPicturePCc");
+    AGUIMaterialPicture(const TCHAR *a_szName);
     void StartFade() __asm__("StartFade__9AGUIFader");
     TUINT8 m_aUnk98[0x124 - 0x98];
 };
@@ -129,17 +129,17 @@ class ACharacterHud : public T2GUIElement {
 public:
     ACharacterHud(TINT a_i0, AHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
                  TINT a_i4, TINT a_i5, TINT a_i6) __asm__("__13ACharacterHudP13APlayerEntityG8TVector2fffiii");
-    void ShowWeapon() __asm__("ShowWeapon__13ACharacterHud");
-    void ShowWeaponHeld() __asm__("ShowWeaponHeld__13ACharacterHud");
-    void ReleaseWeapon() __asm__("ReleaseWeapon__13ACharacterHud");
-    void ShowCharacter() __asm__("ShowCharacter__13ACharacterHud");
-    void StartFades() __asm__("StartFades__13ACharacterHud");
-    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__13ACharacterHudi");
-    void SetTargetAlphas(TFLOAT a_fValue) __asm__("SetTargetAlphas__13ACharacterHudf");
-    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot) __asm__("SetWeaponAttachment__13ACharacterHudii");
-    void SetWeaponScale(TFLOAT a_fScale) __asm__("SetWeaponScale__13ACharacterHudf");
+    void ShowWeapon();
+    void ShowWeaponHeld();
+    void ReleaseWeapon();
+    void ShowCharacter();
+    void StartFades();
+    void SetFadesRunning(TINT a_iFlag);
+    void SetTargetAlphas(TFLOAT a_fValue);
+    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot);
+    void SetWeaponScale(TFLOAT a_fScale);
     // Refreshes the element from its player's id (0x4C->0x314).
-    void UpdateName() __asm__("UpdateName__13ACharacterHud");
+    void UpdateName();
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
     TINT m_iHealthIcon;     // 0x58
     TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
@@ -149,10 +149,10 @@ public:
 class AHudLivesCounter : public AGUIFaderView {
 public:
     AHudLivesCounter();
-    void StartFades() __asm__("StartFades__16AHudLivesCounter");
-    void SetTextColour(TUINT32 a_uiColour) __asm__("SetTextColour__16AHudLivesCounterUl");
-    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__16AHudLivesCounteri");
-    void SetTargetAlpha(TFLOAT a_fValue) __asm__("SetTargetAlpha__16AHudLivesCounterf");
+    void StartFades();
+    void SetTextColour(TUINT32 a_uiColour);
+    void SetFadesRunning(TINT a_iFlag);
+    void SetTargetAlpha(TFLOAT a_fValue);
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
@@ -171,7 +171,7 @@ public:
 
 class AGUIFadingText : public T2GUIElement {
 public:
-    AGUIFadingText() __asm__("__14AGUIFadingText");
+    AGUIFadingText();
     virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__14AGUIFadingTextRfT1");
     // Sets the font, the text and the scale.
     void SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
@@ -189,11 +189,11 @@ public:
 #ifndef GAME_AGUIPICTURE_H
 class AGUIPicture : public AGUIFaderView {
 public:
-    AGUIPicture() __asm__("__11AGUIPicture");
+    AGUIPicture();
     // Set the size and the texture section of the picture (AGUIPicture::SetSize,
     // AGUIPicture::SetSection); the picture is the T2GUIRectangle member at 0x58.
-    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__11AGUIPictureff");
-    void SetSection(class T2GUITextureSection *a_pSection) __asm__("SetSection__11AGUIPictureP19T2GUITextureSection");
+    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight);
+    void SetSection(class T2GUITextureSection *a_pSection);
     class T2GUIRectangle *GetPicture() { return (class T2GUIRectangle *)((TUINT8 *)this + 0x58); }
     virtual void Highlight();
     virtual void Unhighlight();

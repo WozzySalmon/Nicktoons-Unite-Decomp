@@ -27,18 +27,18 @@
 #include "game/AActorComponent.h"
 #include "game/ACamera.h"
 
-extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
-extern TPString8 g_strTimmy __asm__("g_strTimmy");
-extern TPString8 g_strTimmycs __asm__("g_strTimmycs");
+extern TINT g_iUseCutsceneModels;
+extern TPString8 g_strTimmy;
+extern TPString8 g_strTimmycs;
 extern const TFLOAT g_fPi; // pi
 extern const TFLOAT g_fHalfPi; // pi / 2
-extern TPString8 g_strTimmyHealBox __asm__("g_strTimmyHealBox");
-extern TPString8 g_strDustRing __asm__("g_strDustRing");
-extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
-extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
-extern TPString8 g_strFirePoofer __asm__("g_strFirePoofer");
-extern TPString8 g_strFireFreezeRay __asm__("g_strFireFreezeRay");
-extern TPString8 g_strRunLp __asm__("g_strRunLp");
+extern TPString8 g_strTimmyHealBox;
+extern TPString8 g_strDustRing;
+extern TPString8 g_strJumpSlam;
+extern TPString8 g_strImpactStart;
+extern TPString8 g_strFirePoofer;
+extern TPString8 g_strFireFreezeRay;
+extern TPString8 g_strRunLp;
 
 void APlayerEntity_SetVisible() __asm__("SetVisible__13APlayerEntityi");
 TBOOL IsJumpState(TINT a_iIndex);

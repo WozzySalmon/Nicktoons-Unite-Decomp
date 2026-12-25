@@ -24,12 +24,12 @@
 #include "toshi/TString8.h"
 
 extern TPString8 g_strCleftDecal __asm__("g_strCleftDecal");
-extern TPString8 g_strFxIcecube __asm__("g_strFxIcecube");
-extern TPString8 g_strIceShredsFreeze __asm__("g_strIceShredsFreeze");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern TPString8 g_strFxIcecube;
+extern TPString8 g_strIceShredsFreeze;
+extern AModelManager *g_pModelManager;
 
-TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
-TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
+TINT IsPlayerAttack(TINT a_iUnk);
+TINT IsPropAttack(TINT a_iUnk);
 
 // Its static initialiser is named after this, the file's first global.
 template <> ACrystalPool *TSingleton<ACrystalPool>::ms_pSingleton = TNULL;

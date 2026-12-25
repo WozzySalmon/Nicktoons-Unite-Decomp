@@ -20,7 +20,7 @@ extern TPString8 g_strCrockerstarseekerPuff;
 
 extern TPString8 g_strCrockerstarseekerTrail;
 
-extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
+extern TINT g_uiProjectileHitMask;
 
 extern const TFLOAT g_fEpsilon;
 

@@ -22,9 +22,9 @@ static TSTRIPPED const TCHAR *AWeaponWaterSpray_StrippedString()
     return "ParticleSystemType";
 }
 
-extern TPString8 g_strMouthSpray __asm__("g_strMouthSpray");
-extern TPString8 g_strWaterSpray __asm__("g_strWaterSpray");
-extern const TFLOAT g_fWaterGravity __asm__("g_fWaterGravity");
+extern TPString8 g_strMouthSpray;
+extern TPString8 g_strWaterSpray;
+extern const TFLOAT g_fWaterGravity;
 
 TINT GetWeaponSlotOf(TINT a_iValue)
 {

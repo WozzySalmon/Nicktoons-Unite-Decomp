@@ -91,9 +91,9 @@ class ATextureLibraryManager { // 0x1C bytes
 public:
     ATextureLibraryManager() __asm__("__22ATextureLibraryManager");
     ~ATextureLibraryManager();
-    TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__22ATextureLibraryManagerPCc");
+    TINT LoadLibrary(const TCHAR *a_szName);
     void UnloadLibrary(TINT a_iUnk);
-    void Init() __asm__("Init__22ATextureLibraryManager");
+    void Init();
     static ATextureLibraryManager *ms_pSingleton __asm__("_t10TSingleton1Z22ATextureLibraryManager.ms_pSingleton");
     TINT m_unk00[0x1C / 4];
 };
@@ -138,7 +138,7 @@ public:
 };
 class AMusicManager {
 public:
-    AMusicManager() __asm__("__13AMusicManager"); // 0x48 bytes
+    AMusicManager(); // 0x48 bytes
     ~AMusicManager();
     void Update(TFLOAT a_fDeltaTime);
     UNK_SINGLETON_STATICS(AMusicManager, "_13AMusicManager.ms_pSingleton");
@@ -146,7 +146,7 @@ public:
 };
 class ALivesManager { // vtable at 0x8
 public:
-    ALivesManager() __asm__("__13ALivesManager"); // 0xC bytes
+    ALivesManager(); // 0xC bytes
     UNK_SINGLETON_STATICS(ALivesManager, "_13ALivesManager.ms_pSingleton");
     TINT m_unk00[2];
     virtual ~ALivesManager();

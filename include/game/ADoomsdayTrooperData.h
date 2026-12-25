@@ -31,6 +31,6 @@ struct ADoomsdayTrooperData {
     ADoomsdayTrooperRanges *m_pRanges; // 0x0C
 };
 
-extern ADoomsdayTrooperData *g_pDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");
+extern ADoomsdayTrooperData *g_pDoomsdayTrooperData;
 
 #endif

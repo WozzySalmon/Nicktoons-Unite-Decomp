@@ -27,7 +27,7 @@
 #include "toshi/TVector4.h"
 
 // The pooled name of the effect and of the text used for the question mark.
-extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
+extern TPString8 g_strDropglowMegahealth;
 
 TDEFINE_CLASS(APropTutorial, AWorldPropAnimated, 0x10000, 16);
 

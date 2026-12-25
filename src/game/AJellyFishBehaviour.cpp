@@ -16,7 +16,7 @@
 #include "game/AEnemy.h"
 
 // A free function in game/ANTCharEntity.cpp (r3 is an int).
-TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
+TINT IsPlayerAttack(TINT a_iUnk);
 
 // Written out instead of TDEFINE_CLASS: the original puts the constructor and
 // the destructor before the initialise functions.

@@ -39,42 +39,42 @@
 #include "game/AGameplayData.h"
 #include "game/AShield.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern TPString8 g_strJellyfishharvester __asm__("g_strJellyfishharvester");
+extern TPString8 g_strJellyfishharvester;
 
-extern TPString8 g_strJfharvestAttack __asm__("g_strJfharvestAttack");
+extern TPString8 g_strJfharvestAttack;
 
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strIdleLp;
 
-extern TPString8 g_strJfharvestChase __asm__("g_strJfharvestChase");
+extern TPString8 g_strJfharvestChase;
 
-extern TPString8 g_strRecoil __asm__("g_strRecoil");
+extern TPString8 g_strRecoil;
 
-extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
+extern TPString8 g_strTurnLeft;
 
-extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
+extern TPString8 g_strTurnRight;
 
-extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
+extern TPString8 g_strWalkLp;
 
-extern TPString8 g_strFacing __asm__("g_strFacing");
+extern TPString8 g_strFacing;
 
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeDark;
 
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
+extern TPString8 g_strDdtrooperExplodeLight;
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fPi;
 
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fHalfPi;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
 // Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
-void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("LookAlongWithUp__FP9TMatrix44PC8TVector4T1");
+void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir);
 
 static const TFLOAT s_fAcceleration = 60.0f;
 

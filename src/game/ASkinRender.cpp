@@ -28,25 +28,25 @@
 // Other units' functions and data, kept under the original's names.
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TFLOAT g_fEpsilon;
 
-extern TINT g_iSkinPassMatrixReady __asm__("g_iSkinPassMatrixReady");
+extern TINT g_iSkinPassMatrixReady;
 
-extern TINT g_iSkinMatrixReady __asm__("g_iSkinMatrixReady");
+extern TINT g_iSkinMatrixReady;
 
-extern ALightingData *g_pLightingData __asm__("g_pLightingData");
+extern ALightingData *g_pLightingData;
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
-extern TMatrix44 g_mSkinPassModelView __asm__("g_mSkinPassModelView");
+extern TMatrix44 g_mSkinPassModelView;
 
-extern TMatrix44 g_mSkinModelView __asm__("g_mSkinModelView");
+extern TMatrix44 g_mSkinModelView;
 
-extern TMatrix44 g_mSkinLightMatrix __asm__("g_mSkinLightMatrix");
+extern TMatrix44 g_mSkinLightMatrix;
 
-extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
+extern TMaterial *g_pSkinMaterial;
 
 void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 

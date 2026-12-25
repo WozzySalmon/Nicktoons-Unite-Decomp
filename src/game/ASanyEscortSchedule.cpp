@@ -10,10 +10,10 @@
 #include "game/ASanyEscortSchedule.h"
 
 // Tables in other units.
-extern AAIScheduleTable<12> g_oDefaultSchedules __asm__("g_oDefaultSchedules");
+extern AAIScheduleTable<12> g_oDefaultSchedules;
 extern AAIScheduleTable<1> g_oSandyEscortSchedules;
-extern const AAITask g_aEscortFleeInterrupts[1] __asm__("g_aEscortFleeInterrupts");
-extern const TINT g_aiEscortInterrupts[2] __asm__("g_aiEscortInterrupts");
+extern const AAITask g_aEscortFleeInterrupts[1];
+extern const TINT g_aiEscortInterrupts[2];
 
 // Stand-in for a removed inline member whose empty string stays in the
 // original's .rodata right after "bad_alloc".

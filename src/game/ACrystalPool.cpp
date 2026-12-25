@@ -23,7 +23,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
-extern TPString8 g_strCleftDecal __asm__("g_strCleftDecal");
+extern TPString8 g_strCleftDecal;
 extern TPString8 g_strFxIcecube __asm__("g_strFxIcecube");
 extern TPString8 g_strIceShredsFreeze __asm__("g_strIceShredsFreeze");
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");

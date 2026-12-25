@@ -12,7 +12,7 @@
 #include "toshi/PPropertyReader.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strGravity __asm__("g_strGravity");
+extern TPString8 g_strGravity;
 
 TDEFINE_CLASS(AParticleGravity, AParticleAffector, 0x10000, 16);
 

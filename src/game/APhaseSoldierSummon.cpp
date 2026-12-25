@@ -20,11 +20,11 @@
 #include "toshi/TString8.h"
 #include "toshi/TTextureFactory.h"
 
-extern TPString8 g_strFxPhasesoldiercharge __asm__("g_strFxPhasesoldiercharge");
-extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
-extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
-extern TPString8 g_strPhaseSoldierSummon __asm__("g_strPhaseSoldierSummon");
-extern TPString8 g_strPhaseSoldierSummonChargeup __asm__("g_strPhaseSoldierSummonChargeup");
+extern TPString8 g_strFxPhasesoldiercharge;
+extern TPString8 g_strAnimLoop;
+extern TPString8 g_strDropglowMegahealth;
+extern TPString8 g_strPhaseSoldierSummon;
+extern TPString8 g_strPhaseSoldierSummonChargeup;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1);

@@ -31,14 +31,14 @@
 
 // Pooled names, filled in by a TPString8Initialiser table.
 extern TPString8 g_strAnimLoop;
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 extern TPString8 g_strFxVladchargemissile;
 extern TPString8 g_strVladMissileExplosionSparks;
 extern TPString8 g_strVladMissileImpact;
 extern TPString8 g_strVladMissileTrail;
 
 // The model manager.
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(AProjectileVlad, AProjectile, 0x10000, 16);

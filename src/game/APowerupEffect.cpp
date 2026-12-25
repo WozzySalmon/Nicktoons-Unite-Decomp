@@ -16,8 +16,8 @@
 #include "game/ANTCharEntity.h"
 #include "game/AModelManager.h"
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fTwoPi;
 
 extern TPString8 g_strDropglowMegahealth;
 extern TPString8 g_strMegahealthPickupGround;
@@ -31,7 +31,7 @@ extern TPString8 g_strPlayerUnlimitedPower;
 
 // The string at the end of the unit is built when the game starts and nothing
 // in the unit reads it.
-TPString8Static g_strUnusedAnimUp __asm__("g_strUnusedAnimUp") = "anim_up";
+TPString8Static g_strUnusedAnimUp = "anim_up";
 
 APowerupEffect::APowerupEffect()
     : m_pOwner(TNULL)

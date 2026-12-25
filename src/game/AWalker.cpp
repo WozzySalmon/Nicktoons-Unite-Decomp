@@ -37,34 +37,34 @@
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 
-extern TPString8 g_strWalker __asm__("g_strWalker");
-extern TPString8 g_strWalkerDustTrail __asm__("g_strWalkerDustTrail");
-extern TPString8 g_strWalkerDash __asm__("g_strWalkerDash");
-extern TPString8 g_strWalkerDashcharge __asm__("g_strWalkerDashcharge");
-extern TPString8 g_strWalkerGhostblast __asm__("g_strWalkerGhostblast");
-extern TPString8 g_strWalkerJumpslam __asm__("g_strWalkerJumpslam");
-extern TPString8 g_strWalkerSlam __asm__("g_strWalkerSlam");
-extern TPString8 g_strPhaseout __asm__("g_strPhaseout");
-extern TPString8 g_strPhasein __asm__("g_strPhasein");
-extern TPString8 g_strRecoil __asm__("g_strRecoil");
-extern TPString8 g_strPooledSummon __asm__("g_strPooledSummon");
-extern TPString8 g_strFacing __asm__("g_strFacing");
-extern TPString8 g_strIdle1 __asm__("g_strIdle1");
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
-extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
-extern TPString8 g_strChargeShield __asm__("g_strChargeShield");
-extern TPString8 g_strDeactivateShield __asm__("g_strDeactivateShield");
-extern TPString8 g_strGhostBlast __asm__("g_strGhostBlast");
-extern TPString8 g_strSlam __asm__("g_strSlam");
-extern TPString8 g_strSummon __asm__("g_strSummon");
-extern TPString8 g_strGhostBlastFlash __asm__("g_strGhostBlastFlash");
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern TPString8 g_strWalker;
+extern TPString8 g_strWalkerDustTrail;
+extern TPString8 g_strWalkerDash;
+extern TPString8 g_strWalkerDashcharge;
+extern TPString8 g_strWalkerGhostblast;
+extern TPString8 g_strWalkerJumpslam;
+extern TPString8 g_strWalkerSlam;
+extern TPString8 g_strPhaseout;
+extern TPString8 g_strPhasein;
+extern TPString8 g_strRecoil;
+extern TPString8 g_strPooledSummon;
+extern TPString8 g_strFacing;
+extern TPString8 g_strIdle1;
+extern TPString8 g_strIdleLp;
+extern TPString8 g_strBreakpoint;
+extern TPString8 g_strChargeShield;
+extern TPString8 g_strDeactivateShield;
+extern TPString8 g_strGhostBlast;
+extern TPString8 g_strSlam;
+extern TPString8 g_strSummon;
+extern TPString8 g_strGhostBlastFlash;
+extern TQuaternion g_oIdentityQuat;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
-extern const TINT g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
+extern const TINT g_uiSolidCollisionFlags;
 
 static void Unk7F5A44(void *a_pArg);
 
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
+TBOOL IsPlayerAttack(TINT a_iState);
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 

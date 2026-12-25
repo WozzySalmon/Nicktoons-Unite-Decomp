@@ -57,7 +57,7 @@ public:
     T2Array<AStaticMeshEntry, 100> m_aEntries; // 0x8
     T2SList<AStaticMeshItem> m_oList328;  // 0x328
 
-    static AStaticMeshManager *ms_pSingleton __asm__("_18AStaticMeshManager.ms_pSingleton");
+    static AStaticMeshManager *ms_pSingleton;
 
 
     // AStaticMeshManager::RegisterMesh takes the model's name (r4) and the mesh to set up (r5).

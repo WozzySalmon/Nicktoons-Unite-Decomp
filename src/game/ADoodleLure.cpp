@@ -24,8 +24,8 @@
 #include "toshi/TVector4.h"
 #include "toshi/TArray.h"
 
-extern TPString8 g_strLure __asm__("g_strLure");
-extern TPString8 g_strUnfold __asm__("g_strUnfold");
+extern TPString8 g_strLure;
+extern TPString8 g_strUnfold;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Stand-in for an inline member the original linker removed.

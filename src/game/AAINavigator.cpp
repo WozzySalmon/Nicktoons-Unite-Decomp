@@ -12,15 +12,15 @@
 #include "toshi/TMath.h"
 
 // Shared pathfinding epsilon used by CheckProgress.
-extern TFLOAT g_fGoalReachedSq __asm__("g_fGoalReachedSq");
+extern TFLOAT g_fGoalReachedSq;
 // How far the entity must move in a frame to reset the stuck time (squared).
-extern TFLOAT g_fStuckDistanceSq __asm__("g_fStuckDistanceSq");
+extern TFLOAT g_fStuckDistanceSq;
 // The local search's range, squared (.sdata2, defined at the end of the
 // file so that it is loaded rather than folded).
 extern const TFLOAT g_fSkipWaypointRangeSq;
 // 1/60 (the update interval), read from .sdata2 at 0x80197D78 (followed by
 // two 0.3f words); the owner of that word is not known yet.
-extern const TFLOAT g_fNavigatorTickInterval __asm__("g_fNavigatorTickInterval");
+extern const TFLOAT g_fNavigatorTickInterval;
 
 
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);

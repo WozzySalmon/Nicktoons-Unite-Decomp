@@ -40,6 +40,6 @@ inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aRays[0].IsAiming(); 
 inline TINT AWeaponShrinkGun::GetWeaponType() { return 9; }
 
 // g_pModelManager is a pointer to the model manager at AApplication+0x40.
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 #endif

@@ -6,7 +6,7 @@
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strSyncToEmitterPos __asm__("g_strTarget");
-extern TPString8 g_strThis __asm__("g_strThis");
+extern TPString8 g_strThis;
 
 AParticleTargetOption::AParticleTargetOption()
 {

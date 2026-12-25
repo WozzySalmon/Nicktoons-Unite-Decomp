@@ -12,7 +12,7 @@ public:
     // two are ACalamitous's functions, called by their names there.
     TBOOL HasReachedMoveStart() __asm__("HasReachedMoveStart__11ACalamitous");
     // Fires the turret: reads the attack index at 0x41C of r3.
-    void PlayTurretDestroyed() __asm__("PlayTurretDestroyed__11ACalamitous");
+    void PlayTurretDestroyed();
 
     TUINT8 m_aUnkD0[0x41C - 0xD0];   // 0xD0..0x41B
     TINT m_iCharacter;                  // 0x41C: the current attack index

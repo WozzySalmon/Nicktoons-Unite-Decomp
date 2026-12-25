@@ -14,15 +14,15 @@
 #include "toshi/TQuaternion.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strWidth __asm__("g_strWidth");
-extern TPString8 g_strLength __asm__("g_strLength");
-extern TPString8 g_strHeight __asm__("g_strHeight");
-extern TPString8 g_strEmitFromCenter __asm__("g_strEmitFromCenter");
-extern TPString8 g_strHalfAngle __asm__("g_strHalfAngle");
+extern TPString8 g_strWidth;
+extern TPString8 g_strLength;
+extern TPString8 g_strHeight;
+extern TPString8 g_strEmitFromCenter;
+extern TPString8 g_strHalfAngle;
 
 extern TVector4 s_oCameraDirection;
 extern const TFLOAT g_fTwoPi;
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 // Clamps a float into a range in place (toshi/TMath.cpp).
 void TMath_Clip(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");

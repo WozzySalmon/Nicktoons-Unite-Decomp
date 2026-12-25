@@ -24,16 +24,16 @@ public:
     AParticleSystemBase() __asm__("__19AParticleSystemBase");
     virtual ~AParticleSystemBase();
 
-    virtual TINT GetDataSize(TINT a_iUnk) __asm__("GetDataSize__19AParticleSystemBasei");           // slot 1: a_iUnk * 4
-    virtual TUINT16 GetCount() __asm__("GetCount__19AParticleSystemBase");               // slot 2
-    virtual TINT Unk7F2220C4() __asm__("Unk7F2220C4__19AParticleSystemBase");                      // slot 3: 0
-    virtual void SetUnk2(TUINT16 a_usUnk) __asm__("SetUnk2__19AParticleSystemBaseUs");    // slot 4
+    virtual TINT GetDataSize(TINT a_iUnk);           // slot 1: a_iUnk * 4
+    virtual TUINT16 GetCount();               // slot 2
+    virtual TINT Unk7F2220C4();                      // slot 3: 0
+    virtual void SetUnk2(TUINT16 a_usUnk);    // slot 4
     virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__19AParticleSystemBasei");  // slot 5
-    virtual TFLOAT GetDistanceFalloff() __asm__("GetDistanceFalloff__19AParticleSystemBase");                    // slot 6
-    virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__19AParticleSystemBaseff"); // slot 7
+    virtual TFLOAT GetDistanceFalloff();                    // slot 6
+    virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 7
     virtual TBOOL IsVisible() __asm__("IsInView__19AParticleSystemBase");                // slot 8
-    virtual void SetUnk24(TINT a_iUnk) __asm__("SetUnk24__19AParticleSystemBasei");           // slot 9
-    virtual TINT Unk7F2220E4() __asm__("Unk7F2220E4__19AParticleSystemBase");                     // slot 10: 0
+    virtual void SetUnk24(TINT a_iUnk);           // slot 9
+    virtual TINT Unk7F2220E4();                     // slot 10: 0
     virtual void InitParticles() = 0;                                        // slot 11
     virtual void Reset() __asm__("Reset__19AParticleSystemBase");                     // slot 12
     virtual TBOOL Update(TFLOAT a_fDelta) = 0;                       // slot 13
@@ -41,7 +41,7 @@ public:
     virtual TBOOL IsType(const TString8 &a_rName) = 0;               // slot 15
     virtual AParticleSystemBase *Create() = 0;                              // slot 16
     virtual TINT GetType() = 0;                                      // slot 17
-    virtual void *CreateSettings() __asm__("CreateSettings__19AParticleSystemBase");                    // slot 18: 0 (the effect classes return a list node)
+    virtual void *CreateSettings();                    // slot 18: 0 (the effect classes return a list node)
     virtual void ApplySettings(void *a_pNode) __asm__("ApplySettings__19AParticleSystemBase");          // slot 19: ignores its argument (the effect classes take the list node)
 
     // Tests the sphere of radius a_fRadius round a_pvPosition against the
@@ -70,9 +70,9 @@ public:
     virtual ~APagedParticles();
 
     virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__15APagedParticlesi"); // slot 5
-    virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__15APagedParticlesff"); // slot 7
+    virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 7
     virtual void InitParticles();                           // slot 11
-    virtual void Reset() __asm__("Reset__15APagedParticles");                 // slot 12
+    virtual void Reset();                 // slot 12
     virtual TBOOL Update(TFLOAT a_fDelta);         // slot 13
     virtual void Render();                           // slot 14
 

@@ -7,7 +7,7 @@
 // collision filter and its helpers.
 class ADefaultCollisionFlags {
 public:
-    static const TINT ms_iFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
+    static const TINT ms_iFlags;
 };
 
 #endif

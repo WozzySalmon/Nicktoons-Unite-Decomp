@@ -18,7 +18,7 @@ TDEFINE_CLASS(ATriggerCounter, ANTWorldEntity, 0x10000, 16);
 
 // GetItemByName maps the string property "CounterType" to a number, 0xB when
 // no name matches.
-TINT GetItemByName(const TCHAR *a_szName) __asm__("GetItemByName__FPCc");
+TINT GetItemByName(const TCHAR *a_szName);
 
 ATriggerCounter::ATriggerCounter()
     : m_iCounter(0)

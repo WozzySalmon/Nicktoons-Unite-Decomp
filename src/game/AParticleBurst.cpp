@@ -13,8 +13,8 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
-extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern AParticleManager *g_pParticleManager;
+extern const TFLOAT g_fTwoPi;
 
 AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
 {

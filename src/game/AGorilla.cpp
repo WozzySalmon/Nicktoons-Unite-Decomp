@@ -23,7 +23,7 @@
 #include "game/AGorillaSchedule.h"
 
 // Free helpers in other units.
-TBOOL IsPickupMessage(TINT a_iType) __asm__("IsPickupMessage__Fi");
+TBOOL IsPickupMessage(TINT a_iType);
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.

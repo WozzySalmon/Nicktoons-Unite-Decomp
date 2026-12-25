@@ -128,21 +128,21 @@ static AStrafeLine s_aStrafeLines[3] = {
 };
 
 // TMath::PI, read from memory.
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fPi;
 
 // The two turn speeds of AHoverOffset (radians per second), set by the
 // static initialiser. As const, Update reads them in the original's
 // order.
-extern const TFLOAT g_fHoverSpeed1 __asm__("g_fHoverSpeed1");
+extern const TFLOAT g_fHoverSpeed1;
 const TFLOAT g_fHoverSpeed1 = g_fPi * 0.9f;
 
-extern const TFLOAT g_fHoverSpeed2 __asm__("g_fHoverSpeed2");
+extern const TFLOAT g_fHoverSpeed2;
 const TFLOAT g_fHoverSpeed2 = g_fPi * 0.5f;
 
 
-extern TPString8 g_strCrockerstarseekerFiringglow __asm__("g_strCrockerstarseekerFiringglow");
+extern TPString8 g_strCrockerstarseekerFiringglow;
 
-extern TPString8 g_strCrockertoyzapFiringglow __asm__("g_strCrockertoyzapFiringglow");
+extern TPString8 g_strCrockertoyzapFiringglow;
 
 // The boss's behaviour, through the entity (an inline the original
 // expands with its own copy of the base pointer).
@@ -172,9 +172,9 @@ static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
         a_pEntity->m_ucEntityBits &= ~8;
 }
 
-extern TPString8 g_strCrockerspawnFiringglow __asm__("g_strCrockerspawnFiringglow");
+extern TPString8 g_strCrockerspawnFiringglow;
 
-extern TPString8 g_strCrockerfootFire __asm__("g_strCrockerfootFire");
+extern TPString8 g_strCrockerfootFire;
 
 extern ACameraController *g_pCameraController __asm__("_17ACameraController.ms_pSingleton");
 
@@ -203,9 +203,9 @@ static void RemoveIndex(AWaypointIndexList *a_pList, TINT a_iIndex);
 
 static void StartNextStage(ACrocker *a_pBoss);
 
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
+TBOOL IsPlayerAttack(TINT a_iUnk);
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
+TINT GetAttackDamage(TINT a_iUnk);
 
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
 void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");

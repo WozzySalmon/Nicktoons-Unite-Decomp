@@ -29,6 +29,6 @@ struct APhaseSoldierData {
     APhaseSoldierAttackTuning *m_pAttack; // 0x8
 };
 
-extern APhaseSoldierData *g_pPhaseSoldierData __asm__("g_pPhaseSoldierData");
+extern APhaseSoldierData *g_pPhaseSoldierData;
 
 #endif

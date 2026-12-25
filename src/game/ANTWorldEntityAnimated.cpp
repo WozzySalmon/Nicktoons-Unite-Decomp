@@ -26,14 +26,14 @@
 
 // The model instance's world position (GetModelPosition; AModelInstance.h
 // declares it without the output vector).
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
 // The default parameters of a named animation (game/ANamedAnimation.h).
 extern ANamedAnimationSettings g_oDefaultAnimationSettings;
 // The animation played when a sequence animation ends ("idle", pooled).
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern TPString8 g_strIdleLp;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
 
 TClass *ANTWorldEntityAnimated::GetClass() const { return &ms_oClass; }
 TObject *ANTWorldEntityAnimated::CreateTObject() { return new ANTWorldEntityAnimated(); }

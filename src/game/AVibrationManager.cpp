@@ -89,7 +89,7 @@ static AVibrationPattern s_aVibrationPatterns[10] = {
     { s_aVibration900ms, 2 },
 };
 
-void RunScript(TINT a_i0, TINT a_i1) __asm__("RunScript__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
+void RunScript(TINT a_i0, TINT a_i1);
 
 TBOOL Create(TVibrator *a_pEntry) __asm__("Create__9TVibratorP24TInputGCDeviceController");
 

@@ -17,8 +17,8 @@
 #include "game/ACameraController.h"
 #include "game/AWeaponManager.h"
 
-extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
-extern TPString8 g_strQBackHair __asm__("g_strQBackHair");
+extern TPString8 g_strDustPuff;
+extern TPString8 g_strQBackHair;
 
 TDEFINE_CLASS(AWeaponQuarterBackGear, AWeapon, 0x10000, 4);
 

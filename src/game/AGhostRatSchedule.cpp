@@ -13,8 +13,8 @@
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
 
-extern const TINT g_iGhostRatInterrupt __asm__("g_iGhostRatInterrupt");
-extern const AAITask g_aGhostRatIdleTasks[] __asm__("g_aGhostRatIdleTasks");
+extern const TINT g_iGhostRatInterrupt;
+extern const AAITask g_aGhostRatIdleTasks[];
 
 TClass *AGhostRatSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGhostRatSchedule::CreateTObject() { return new AGhostRatSchedule(); }

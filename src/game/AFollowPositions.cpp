@@ -10,8 +10,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fFollowDistance __asm__("g_fFollowDistance");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fFollowDistance;
 
 // The fan's angle (a static of this unit).
 static TFLOAT s_fFanAngle = g_fPi * 0.8f;

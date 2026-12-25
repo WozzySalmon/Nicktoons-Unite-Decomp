@@ -35,7 +35,7 @@
 #include "game/ADefaultCollisionFlags.h"
 #include "game/AProjectileVlad.h"
 
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern TQuaternion g_oIdentityQuat;
 
 // The three pooled strings built in this unit's static initialiser.
 static TPString8Static s_strVladCapeLp("cape_lp");
@@ -44,16 +44,16 @@ static TPString8Static s_strVladFastMissileFire("FastMissileFire");
 
 static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fHalfPi;
 
 // Helpers from other units.
 
 // The damage of a hit of type a_iType (from the tuning values at
 // g_pGameplayData).
-TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
+TINT GetAttackDamage(TINT a_iType);
 
 // Whether a hit type is one of the attacks (1 to 0x38).
-TBOOL IsPlayerAttack(TINT a_iType) __asm__("IsPlayerAttack__Fi");
+TBOOL IsPlayerAttack(TINT a_iType);
 
 TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
 

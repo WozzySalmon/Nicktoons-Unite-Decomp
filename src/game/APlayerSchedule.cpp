@@ -18,7 +18,7 @@
 #include "game/AConsoleVar.h"
 #include "toshi/TMath.h"
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fPi;
 
 // The game's square-in-a-box intersection test (toshi/TMath.cpp).
 static const TINT s_aAPlayerScheduleInterruptIds[6] = {4, 5, 6, 9, 10, 11};

@@ -13,9 +13,9 @@
 #include "toshi/TMath.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strFreezeDecalCentre __asm__("g_strFreezeDecalCentre");
-extern const TFLOAT g_fCrystalMinScale __asm__("g_fCrystalMinScale");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern TPString8 g_strFreezeDecalCentre;
+extern const TFLOAT g_fCrystalMinScale;
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(ACrystalCentre, ACrystalIce, 0x10000, 16);
 

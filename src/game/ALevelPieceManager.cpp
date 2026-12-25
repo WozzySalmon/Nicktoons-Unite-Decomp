@@ -17,14 +17,14 @@
 
 // The memory functions the terrain's files are loaded with.
 void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
-                  void *a_pUserData) __asm__("MallocDefault__FUcUlsUlPv");
+                  void *a_pUserData);
 void FreeDefault(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
-                 void *a_pUserData) __asm__("FreeDefault__FUcPvsUlT1");
+                 void *a_pUserData);
 
 // The renderer's function (TRenderGCInterface's) that the singleton is used with.
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
-extern ALevelWorld *g_pLevelWorld __asm__("g_pLevelWorld");
+extern ALevelWorld *g_pLevelWorld;
 
 // A terrain piece that is in (0x18 bytes).
 class ALoadedPiece : public T2SList<ALoadedPiece>::Node {

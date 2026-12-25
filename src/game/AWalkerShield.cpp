@@ -10,12 +10,12 @@
 #include "game/AToshiAnimationRef.h"
 #include "toshi/TStringManager.h"
 
-extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
+extern TPString8 g_strAnimLoop;
 
-extern TPString8 g_strFxWalkershield __asm__("g_strFxWalkershield");
+extern TPString8 g_strFxWalkershield;
 
 // .sdata2 float 0.5 (followed by 1.0, 1.65 and 0.33 that no code reads).
-extern const TFLOAT g_fWalkerRipplePeriod __asm__("g_fWalkerRipplePeriod");
+extern const TFLOAT g_fWalkerRipplePeriod;
 
 TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
 

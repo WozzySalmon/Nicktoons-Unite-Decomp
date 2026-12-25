@@ -87,7 +87,7 @@ public:
     T2SList<ALoadingPiece> m_oLoading;  // 0x4C: the pieces that are loading
     TINT m_iPaused;                            // 0x50
 
-    static ALevelPieceManager *ms_pSingleton __asm__("_18ALevelPieceManager.ms_pSingleton");
+    static ALevelPieceManager *ms_pSingleton;
 };
 
 inline ALevelPieceManagerBase::ALevelPieceManagerBase()

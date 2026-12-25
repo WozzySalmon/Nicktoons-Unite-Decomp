@@ -6,7 +6,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"
 
-extern TPString8 g_strAbilityPodGlowShadow __asm__("g_strAbilityPodGlowShadow");
+extern TPString8 g_strAbilityPodGlowShadow;
 
 APlacedParticle::APlacedParticle()
     : m_pParticle(TNULL)

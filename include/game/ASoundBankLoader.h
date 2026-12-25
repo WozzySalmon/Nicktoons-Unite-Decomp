@@ -28,7 +28,7 @@ public:
     ASoundBankLoader();
     virtual ~ASoundBankLoader();
 
-    static ASoundBankLoader *ms_pSingleton __asm__("_16ASoundBankLoader.ms_pSingleton");
+    static ASoundBankLoader *ms_pSingleton;
 
     // Remembers a bank (once).
     void AddLevelBank(void *a_pBank, TINT a_iFlag);

@@ -19,9 +19,9 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
+extern TPString8 g_strAnimBounce;
 
-extern TPString8 g_strMat __asm__("g_strMat");
+extern TPString8 g_strMat;
 
 // A helper in the named-animation unit; the matrix is built from the prop's
 // transform and the model is taken from its animatable object.

@@ -10,7 +10,7 @@
 #include "toshi/TRenderName.h"
 
 // TQuaternion's identity (in toshi/TQuaternion.cpp).
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 // The renderer's matrix stack.
 static inline TMatrixStack &GetTransforms(TRenderInterface *a_pRender)

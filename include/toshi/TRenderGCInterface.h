@@ -20,7 +20,7 @@ struct AVideoModeView {
     TUINT8 m_aUnk1A[2];
     TUINT16 m_uFrameBufferHeight;
 };
-extern AVideoModeView g_oVideoMode __asm__("g_oVideoMode");
+extern AVideoModeView g_oVideoMode;
 
 // A 0xC-byte object made by TRenderGCInterface::Create and released by TRenderGCInterface::Destroy.
 class TTextureFactoryHAL {

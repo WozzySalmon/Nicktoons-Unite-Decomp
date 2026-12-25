@@ -7,8 +7,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 
-extern const TFLOAT g_fMinFloat __asm__("g_fMinFloat");
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMinFloat;
+extern const TFLOAT g_fMaxFloat;
 
 T2GUIPolygon::T2GUIPolygon()
 {

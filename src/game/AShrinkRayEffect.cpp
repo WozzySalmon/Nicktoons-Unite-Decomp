@@ -11,7 +11,7 @@
 #include "game/ABossData.h"
 #include "game/APlayerManager.h"
 
-extern TPString8 g_strLaserFlash __asm__("g_strLaserFlash");
+extern TPString8 g_strLaserFlash;
 
 AShrinkRayEffect::AShrinkRayEffect()
 {

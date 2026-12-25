@@ -20,8 +20,8 @@ public:
 };
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strAlpha __asm__("g_strAlpha");
-extern TPString8 g_strInitAlpha __asm__("g_strInitAlpha");
+extern TPString8 g_strAlpha;
+extern TPString8 g_strInitAlpha;
 
 TDEFINE_CLASS(AParticleAlpha, AParticleAffector, 0x10000, 4);
 

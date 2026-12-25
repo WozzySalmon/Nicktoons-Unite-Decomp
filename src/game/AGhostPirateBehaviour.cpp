@@ -19,7 +19,7 @@
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 TDEFINE_CLASS(AGhostPirateBehaviour, AGhostBehaviour, 0x10000, 16);
 

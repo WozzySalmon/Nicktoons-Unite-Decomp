@@ -22,8 +22,8 @@ TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 }
-extern const TFLOAT g_fMinFloat __asm__("g_fMinFloat");
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TFLOAT g_fMinFloat;
+extern TQuaternion g_oIdentityQuat;
 
 TClass *AParticleEmitterQuad::GetClass() const { return &ms_oClass; }
 

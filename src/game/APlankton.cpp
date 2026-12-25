@@ -74,14 +74,14 @@ TPString8Static s_strL8CS2 = "L8_CS2";
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
 extern AGameStateController *g_pGameStateController __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
-extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
-extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
-extern TPString8 g_strHarvesterCraterBubbles __asm__("g_strHarvesterCraterBubbles");
-extern TFLOAT g_fPlanktonBeamCos __asm__("g_fPlanktonBeamCos");
-extern TINT g_iPlanktonBeamCosReady __asm__("g_iPlanktonBeamCosReady");
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern void *g_pPlanktonDebug __asm__("g_pPlanktonDebug");
+extern const TFLOAT g_fHalfPi;
+extern TPString8 g_strFleabotbossDustJumpdown;
+extern TPString8 g_strFleabotbossDustJumpup;
+extern TPString8 g_strHarvesterCraterBubbles;
+extern TFLOAT g_fPlanktonBeamCos;
+extern TINT g_iPlanktonBeamCosReady;
+extern const TQuaternion g_oIdentityQuat;
+extern void *g_pPlanktonDebug;
 
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {

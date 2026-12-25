@@ -8,7 +8,7 @@
 #include "game/ASoundManager.h"
 
 // The pooled string "Sound" (a TPString8Initialiser table fills it in).
-extern TPString8 g_strSound __asm__("g_strSound");
+extern TPString8 g_strSound;
 
 TDEFINE_CLASS(AAnimationBreakpointSound, AAnimationBreakpoint, 0x10000, 4);
 

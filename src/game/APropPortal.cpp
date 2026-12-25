@@ -14,7 +14,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(APropPortal, AWorldPropAnimated, 0x10000, 16);

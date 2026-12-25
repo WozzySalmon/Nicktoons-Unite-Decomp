@@ -88,13 +88,13 @@ TPString8Static s_strACalamitousB4("calamitousb4");
 
 TPString8Static s_strACalamitousInteraction("Interaction");
 
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fPi;
 
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
@@ -105,11 +105,11 @@ TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
 void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
+TBOOL IsPlayerAttack(TINT a_iUnk);
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
+TINT GetAttackDamage(TINT a_iUnk);
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 

@@ -18,16 +18,16 @@
 #include "game/AWorldMeshData.h"
 #include "toshi/TRenderPacket.h"
 
-TPlane g_aObjectFrustum[6] __asm__("g_aObjectFrustum");
-extern TMutex *g_pWorldShaderMutex __asm__("g_pWorldShaderMutex");
-extern TINT g_iWorldTextureChanged __asm__("g_iWorldTextureChanged");
-extern TINT g_iWorldRenderState __asm__("g_iWorldRenderState");
-extern TINT g_iWorldForceStateReset __asm__("g_iWorldForceStateReset");
-extern TINT g_iUntexturedBlend0 __asm__("g_iUntexturedBlend0");
-extern TINT g_iUntexturedBlend1 __asm__("g_iUntexturedBlend1");
-extern TINT g_iUntexturedBlend2 __asm__("g_iUntexturedBlend2");
-extern TINT g_iUntexturedBlend3 __asm__("g_iUntexturedBlend3");
-extern TINT lbl_80195808 __asm__("lbl_80195808");
+TPlane g_aObjectFrustum[6];
+extern TMutex *g_pWorldShaderMutex;
+extern TINT g_iWorldTextureChanged;
+extern TINT g_iWorldRenderState;
+extern TINT g_iWorldForceStateReset;
+extern TINT g_iUntexturedBlend0;
+extern TINT g_iUntexturedBlend1;
+extern TINT g_iUntexturedBlend2;
+extern TINT g_iUntexturedBlend3;
+extern TINT lbl_80195808;
 
 TClass *AWorldShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *AWorldShaderHAL::CreateTObject() { return new AWorldShaderHAL(); }

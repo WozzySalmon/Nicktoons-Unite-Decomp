@@ -16,9 +16,9 @@
 void FormatTagsValue(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 // The rats' shared particle emitter and how many rats use it.
-extern AParticleEmitter *g_pExplosionGlowEmitter __asm__("g_pExplosionGlowEmitter");
+extern AParticleEmitter *g_pExplosionGlowEmitter;
 
-extern TINT g_iNumExplosionEffects __asm__("g_iNumExplosionEffects");
+extern TINT g_iNumExplosionEffects;
 
 // 2 pi, a constant in .sdata2 that several units read.
 extern const TFLOAT g_fTwoPi;
@@ -27,7 +27,7 @@ extern const TFLOAT g_fTwoPi;
 extern TPString8 g_strAmbientBubbles;
 
 // The name of the rats' shadow emitter.
-extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
+extern TPString8 g_strDropglowMegahealth;
 
 // The debris model names of each rat type (ThrowDebris picks a row); the
 // strings are in this file's .rodata.

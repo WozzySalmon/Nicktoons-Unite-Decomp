@@ -12,7 +12,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TClass.h"
 
-extern TPString8 g_strPersistent __asm__("g_strPersistent");
+extern TPString8 g_strPersistent;
 
 const TCHAR *TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_NUMOF] = { "alpha", "size" };
 

@@ -26,11 +26,11 @@ static TGXMatrix s_aFXMatrices[0x500];
 
 static TGXMatrix s_aFXNormalMatrices[0x500];
 
-extern TINT g_iFXFogEnabled __asm__("g_iFXFogEnabled");
+extern TINT g_iFXFogEnabled;
 
-extern TUINT8 g_pRenderer[] __asm__("g_pRenderer");
+extern TUINT8 g_pRenderer[];
 
-extern TFLOAT g_fMinAlphaFX __asm__("g_fMinAlphaFX");
+extern TFLOAT g_fMinAlphaFX;
 
 TDEFINE_CLASS(AFXShaderHAL, AFXShader, 0x10000, 16);
 

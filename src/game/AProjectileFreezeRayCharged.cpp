@@ -26,13 +26,13 @@
 
 // Pooled names filled in by TPString8Initialiser tables, and the debug
 // globals the collision query takes.
-extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
-extern TPString8 g_strIceRing __asm__("g_strIceRing");
-extern TPString8 g_strAirPuffFreezeHit __asm__("g_strAirPuffFreezeHit");
-extern const TFLOAT g_fDebrisLifeTime __asm__("g_fDebrisLifeTime");
-extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern TPString8 g_strGloveSnowflake;
+extern TPString8 g_strIceRing;
+extern TPString8 g_strAirPuffFreezeHit;
+extern const TFLOAT g_fDebrisLifeTime;
+extern TINT g_uiProjectileHitMask;
+extern const TFLOAT g_fTwoPi;
+extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(AProjectileFreezeRayCharged, AProjectile, 0x10000, 16);
 

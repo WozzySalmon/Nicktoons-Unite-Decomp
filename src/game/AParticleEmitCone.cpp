@@ -14,13 +14,13 @@
 #include "toshi/TRandom.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strConeHalfAngle __asm__("g_strConeHalfAngle");
+extern TPString8 g_strConeHalfAngle;
 
 // Globals built by other units.
-extern const TVector4 s_oCameraDirection __asm__("s_oCameraDirection");
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TVector4 s_oCameraDirection;
+extern TQuaternion g_oIdentityQuat;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
 // The constants the original holds in this unit's .rodata.
 

@@ -87,7 +87,7 @@ public:
     static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-extern ALightingData *g_pLightingData __asm__("g_pLightingData");
+extern ALightingData *g_pLightingData;
 
 // The renderer's slots as the update uses them (slot 5 takes the frame time).
 class TRenderInterfaceSlots {
@@ -111,7 +111,7 @@ void Update(AModelManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__13A
 // The viewport manager's update, which the original calls with the frame time in f1.
 void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Render__21AMultiViewportManager");
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 void DestroyMaterials() __asm__("DestroyMaterials__13AModelManager");
 
@@ -127,12 +127,12 @@ static inline void DestroyShader(T *a_pShader)
 // itself can't be included: ProDG stops silently on it in this unit).
 class AGUIRenderObject {
 public:
-    TViewport *GetViewport() __asm__("GetViewport__16AGUIRenderObject");
+    TViewport *GetViewport();
 };
 
 class AGUIRenderHandler {
 public:
-    void SetRenderObject(AGUIRenderObject *a_pUnk4) __asm__("SetRenderObject__17AGUIRenderHandlerP16AGUIRenderObject");
+    void SetRenderObject(AGUIRenderObject *a_pUnk4);
     // Declared (empty): with it a local is an ordinary stack object and
     // each call forms its address again (addi r3,r1,8); without it the
     // 8-byte local is a DImode candidate whose address GCC keeps in a
@@ -157,15 +157,15 @@ void UpdateMeshes(AStaticMeshManager *a_pThis) __asm__("UpdateMeshes__18AStaticM
 
 void Render(ASkyDome *a_pThis) __asm__("Render__8ASkyDome");
 
-extern void *g_pEffectManagers __asm__("g_pEffectManagers");
+extern void *g_pEffectManagers;
 
-extern void *g_pParticleManager __asm__("g_pParticleManager");
+extern void *g_pParticleManager;
 
-extern TINT g_iSceneInitialised __asm__("g_iSceneInitialised");
+extern TINT g_iSceneInitialised;
 
-extern const TFLOAT g_fMainViewportMaxZ __asm__("g_fMainViewportMaxZ");
+extern const TFLOAT g_fMainViewportMaxZ;
 
-extern const TFLOAT g_fMainViewportMinZ __asm__("g_fMainViewportMinZ");
+extern const TFLOAT g_fMainViewportMinZ;
 
 ARenderer::ARenderer()
     : m_iUnk04(0), m_pViewport(TNULL), m_pCameraObject(TNULL), m_pViewport2(TNULL), m_fFogEnd(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),

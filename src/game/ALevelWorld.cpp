@@ -110,18 +110,18 @@ static TPString8Static s_strMulticam("multicam");
 
 
 // Loads the global TRB and its symbol (LoadTRB, game/ATRBLoad.cpp).
-void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 
-extern TTRB *g_pPlayerAIParamsTRB __asm__("g_pPlayerAIParamsTRB");
+extern TTRB *g_pPlayerAIParamsTRB;
 
-extern void *g_piPlayerAIParams __asm__("g_piPlayerAIParams");
+extern void *g_piPlayerAIParams;
 
-extern const TCHAR *g_szPlayerAIParamsFile __asm__("g_szPlayerAIParamsFile");
+extern const TCHAR *g_szPlayerAIParamsFile;
 
-extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
+extern TINT g_iUseCutsceneModels;
 
 // Clears the global TRB and its symbol (UnloadTRB, game/ATRBLoad.cpp).
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
 
 // The skin textures of the two phase materials: the names of three textures
@@ -132,7 +132,7 @@ struct APhaseTextureNames {
     const TCHAR *m_szMask;
 };
 
-extern const APhaseTextureNames g_aPhaseTextureNames[2] __asm__("g_aPhaseTextureNames");
+extern const APhaseTextureNames g_aPhaseTextureNames[2];
 
 ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),

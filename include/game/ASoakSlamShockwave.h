@@ -7,8 +7,8 @@
 
 // The pooled effect names owned by game/ASoakSlamShockwave.cpp: the shockwave's
 // ring particles (AWeaponFoamGloves reads the same name) and its splashes.
-extern TPString8 g_strSoakSlamImpact __asm__("g_strSoakSlamImpact");
-extern TPString8 g_strSoakSlamRipples __asm__("g_strSoakSlamRipples");
+extern TPString8 g_strSoakSlamImpact;
+extern TPString8 g_strSoakSlamRipples;
 
 class APlayerEntity;
 class AParticleEmitter;

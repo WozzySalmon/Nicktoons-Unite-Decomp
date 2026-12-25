@@ -41,7 +41,7 @@ public:
 
     static AAIWaypoint *GetFreeWaypoint();
     // OpenToshi's global free list of waypoints.
-    static AAIWaypointFreeList sm_FreeList __asm__("_11AAIWaypoint.sm_FreeList");
+    static AAIWaypointFreeList sm_FreeList;
 };
 
 // The zeroing sequence used by every waypoint maker in AAIPathFinder and

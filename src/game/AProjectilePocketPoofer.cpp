@@ -19,7 +19,7 @@ extern TPString8 g_strPooferStar;
 extern TPString8 g_strPooferStarExplosion;
 extern TPString8 g_strStarTrail;
 
-extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
+extern TINT g_uiProjectileHitMask;
 
 TDEFINE_CLASS(AProjectilePocketPoofer, AProjectile, 0x10000, 16);
 

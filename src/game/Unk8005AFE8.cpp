@@ -11,6 +11,6 @@
 
 class TTRB;
 
-TTRB *g_pPlayerAIParamsTRB __asm__("g_pPlayerAIParamsTRB") = TNULL;
-void *g_piPlayerAIParams __asm__("g_piPlayerAIParams") = TNULL;
-const TCHAR *g_szPlayerAIParamsFile __asm__("g_szPlayerAIParamsFile") = "data/Common/playerAIParams.trb";
+TTRB *g_pPlayerAIParamsTRB = TNULL;
+void *g_piPlayerAIParams = TNULL;
+const TCHAR *g_szPlayerAIParamsFile = "data/Common/playerAIParams.trb";

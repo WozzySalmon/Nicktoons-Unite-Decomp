@@ -30,7 +30,7 @@ TVector4 s_vShrinkRate(-1.0f, -1.0f, -1.0f, 0.0f);
 
 TDeathZoneList s_aADeathZoneFreeList80197404;
 
-extern TINT g_iDeathZonesOff __asm__("g_iDeathZonesOff");
+extern TINT g_iDeathZonesOff;
 
 extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 

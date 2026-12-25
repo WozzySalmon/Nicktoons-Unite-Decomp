@@ -42,7 +42,7 @@ static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);

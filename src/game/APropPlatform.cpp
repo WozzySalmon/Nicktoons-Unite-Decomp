@@ -71,7 +71,7 @@ APropPlatform::~APropPlatform()
     StopMoveSound();
 }
 
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TFLOAT g_fEpsilon;
 
 void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
 {

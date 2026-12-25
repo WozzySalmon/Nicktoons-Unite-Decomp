@@ -7,11 +7,11 @@
 #include "toshi/TTRB.h"
 #include "game/ASoundManager.h"
 
-extern const TCHAR *g_szSoundPath __asm__("g_szSoundPath");
+extern const TCHAR *g_szSoundPath;
 // The memory pools' allocators (game/AMemoryPools.cpp); the banks use the
 // sound pool's.
-extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("g_aPoolAllocators");
-extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
+extern AMemoryPoolAllocator g_aPoolAllocators[3];
+extern TMemory::MemBlock *g_apPoolBlocks[3];
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 ASoundBank::ASoundBank(const TPString8 &a_rName, const TPString8 &a_rPath, TINT a_iStream)

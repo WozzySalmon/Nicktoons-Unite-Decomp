@@ -23,7 +23,7 @@ void fn_7F2D7C44(TFLOAT);
 }
 
 // The sound manager's memory blocks (the sound block is the second).
-extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
+extern TMemory::MemBlock *g_apPoolBlocks[3];
 
 // The music commands (their create functions are the manager's
 // Play, FadeOut and SetPausedOverTime, the constructors inline).

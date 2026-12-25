@@ -15,7 +15,7 @@
 // names are addresses because no Toshi decompilation gives them one.
 extern void Unk80041DFC(void) __asm__("fn_80041DFC");
 extern void Unk80041F0C(void) __asm__("fn_80041F0C");
-extern TINT g_iClearScreen __asm__("g_iClearScreen");
+extern TINT g_iClearScreen;
 
 TDEFINE_CLASS(TRenderGCInterface, TRenderInterface, 0x10000, 16);
 

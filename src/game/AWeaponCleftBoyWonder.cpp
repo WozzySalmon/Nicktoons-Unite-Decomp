@@ -34,9 +34,9 @@ TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 extern const TFLOAT g_fPi;
 
 // Pooled names (AApplication's table in game/APooledStrings.cpp).
-extern TPString8 g_strTimmychin __asm__("g_strTimmychin"); // "timmychin"
-extern TPString8 g_strJumpSlamCleft __asm__("g_strJumpSlamCleft"); // "jump_slam_cleft"
-extern TPString8 g_strDustRing __asm__("g_strDustRing");
+extern TPString8 g_strTimmychin; // "timmychin"
+extern TPString8 g_strJumpSlamCleft; // "jump_slam_cleft"
+extern TPString8 g_strDustRing;
 
 TDEFINE_CLASS(AWeaponCleftBoyWonder, AWeapon, 0x10000, 4);
 

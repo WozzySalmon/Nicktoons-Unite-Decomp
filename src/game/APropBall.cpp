@@ -13,10 +13,10 @@
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
 
-extern TPString8 g_strBubbleBomb __asm__("g_strBubbleBomb");
+extern TPString8 g_strBubbleBomb;
 extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
 

@@ -27,10 +27,10 @@
 #include "toshi/TPString8Static.h"
 
 // Functions of other units.
-TINT IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
+TINT IsPickupMessage(TINT a_iState);
 
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
+extern TPString8 g_strDdtrooperExplodeDark;
+extern TPString8 g_strDdtrooperExplodeLight;
 
 // The pooled names built by the static initialiser, in the original's order.
 static TPString8Static s_strGoddardisd("goddardisd");

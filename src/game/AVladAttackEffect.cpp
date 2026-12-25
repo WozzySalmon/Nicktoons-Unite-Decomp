@@ -8,7 +8,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TRandom.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 AVladAttackEffect::~AVladAttackEffect()
 {

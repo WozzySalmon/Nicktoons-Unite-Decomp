@@ -9,7 +9,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TFile.h"
 
-extern const TUINT8 g_acCharTypes[] __asm__("g_acCharTypes");
+extern const TUINT8 g_acCharTypes[];
 
 TINT Unk80009374(const TCHAR *a_szString) __asm__("fn_80009374");
 

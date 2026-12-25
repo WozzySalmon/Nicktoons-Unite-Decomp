@@ -26,6 +26,6 @@ struct AMiniFleabotData {
     AMiniFleabotTuning *m_pRanges; // 0x04: the table AMiniFleabotBehaviour reads
 };
 
-extern AMiniFleabotData *g_pMiniFleabotData __asm__("g_pMiniFleabotData");
+extern AMiniFleabotData *g_pMiniFleabotData;
 
 #endif

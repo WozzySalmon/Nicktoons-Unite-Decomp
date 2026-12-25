@@ -23,7 +23,7 @@ extern const TCHAR g_acCharTypes[];
 #define MAX_NUM_TAG_TOKENS 4
 
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, TINT a_iNumArgs,
-                const PPropertyValue *a_pArgs) __asm__("FormatTags__FPUsiPCUsiPC14PPropertyValue");
+                const PPropertyValue *a_pArgs);
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, const PPropertyValue &a_rcArg1);
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iLocaleId);
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iLocaleId, const PPropertyValue &a_rcArg1);

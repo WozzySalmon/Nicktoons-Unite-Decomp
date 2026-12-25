@@ -13,7 +13,7 @@ const TCHAR *g_szDefUser = "DefUser";
 const TCHAR *g_szDefSys = "DefSys";
 
 // The type names (OpenBarnyard's TUtil::LogTypeToString).
-static const TCHAR *s_aszLogTypes[] __asm__("s_aszLogTypes") = { "Info", "Warning", "Error" };
+static const TCHAR *s_aszLogTypes[] = { "Info", "Warning", "Error" };
 
 TLogFile::~TLogFile()
 {

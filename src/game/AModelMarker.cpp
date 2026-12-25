@@ -16,8 +16,8 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
-extern TPString8 g_strAnimDefault __asm__("g_strAnimDefault");
+extern T2GlobalAllocator g_oGlobalAllocator;
+extern TPString8 g_strAnimDefault;
 
 AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
     : ATargetMarker(a_iKind)

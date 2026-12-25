@@ -14,7 +14,7 @@
 class TPString8;
 class T2GUITextureSection;
 
-extern TPString8 g_strDialogInputMap __asm__("g_strDialogInputMap");
+extern TPString8 g_strDialogInputMap;
 extern TBOOL (*g_pfnIsVisible)(void *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
 // The scripted-sequence state (0x3AC bytes). Its constructor takes the

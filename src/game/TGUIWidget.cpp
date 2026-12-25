@@ -149,8 +149,8 @@ TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
 
 // The two stacks of ancestors of FindCommonAncestor (s_oAncestors1 and
 // s_oAncestors2), of the same type as the screen's focus path.
-static TCountedStack<TGUIWidget *, 32> s_oAncestors1 __asm__("s_oAncestors1");
-static TCountedStack<TGUIWidget *, 32> s_oAncestors2 __asm__("s_oAncestors2");
+static TCountedStack<TGUIWidget *, 32> s_oAncestors1;
+static TCountedStack<TGUIWidget *, 32> s_oAncestors2;
 
 // The direction names' pooled strings are plain data in the string table's
 // unit (game/Unk7F2847A4.cpp has no destructors), reached through inline

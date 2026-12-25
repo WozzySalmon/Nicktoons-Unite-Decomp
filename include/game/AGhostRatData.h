@@ -18,6 +18,6 @@ struct AGhostRatData {
     TFLOAT m_fMaxHiddenTime;       // 0x20
 };
 
-extern AGhostRatData *g_pGhostRatData __asm__("g_pGhostRatData");
+extern AGhostRatData *g_pGhostRatData;
 
 #endif

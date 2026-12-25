@@ -7,7 +7,7 @@
 
 
 // g_pModelManager is a pointer to the model manager at AApplication+0x40.
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 // The vtable slots of the 8-byte object the weapon creates for its ghost
 // form: seven functions, then the deleting destructor (ATeamFunctor::~ATeamFunctor) in slot 7.

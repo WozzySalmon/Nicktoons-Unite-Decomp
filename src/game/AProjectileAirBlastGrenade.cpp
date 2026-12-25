@@ -31,13 +31,13 @@ extern const TFLOAT g_fHalfPi;
 
 extern const TFLOAT g_fTwoPi;
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
 void GetVortexPosition(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
 
-extern AGameplayData *g_pGameplayData __asm__("g_pGameplayData");
+extern AGameplayData *g_pGameplayData;
 
 TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
 

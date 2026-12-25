@@ -9,7 +9,7 @@
 #include "game/AModelManager.h"
 #include "game/AElectricBeam.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 
 // The beam state's destructor is inline here (out of line in

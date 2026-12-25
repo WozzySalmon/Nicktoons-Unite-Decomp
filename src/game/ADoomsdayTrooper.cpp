@@ -48,9 +48,9 @@ static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon2() { return "inter
 static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon3() { return "bone_ribbon_particles"; }
 
 // The pooled animation names, in the order of this unit's static initialiser.
-static TPString8Static s_strDoomsdayName __asm__("s_strDoomsdayName") = "doomsday";
+static TPString8Static s_strDoomsdayName = "doomsday";
 
-static TPString8Static s_strDoomsdayUWName __asm__("s_strDoomsdayUWName") = "doomsdayuw";
+static TPString8Static s_strDoomsdayUWName = "doomsdayuw";
 
 static TPString8Static s_strRecoil __asm__("s_strRecoil_ADoomsdayTrooper") = "recoil";
 
@@ -58,17 +58,17 @@ static TPString8Static s_strSpin __asm__("s_strSpin_ADoomsdayTrooper") = "spin";
 
 static TPString8Static s_strDeath __asm__("s_strDeath_ADoomsdayTrooper") = "death";
 
-static TPString8Static s_strRestart __asm__("s_strRestart") = "restart";
+static TPString8Static s_strRestart = "restart";
 
-static TPString8Static s_strKnockDown __asm__("s_strKnockDown") = "knockDown";
+static TPString8Static s_strKnockDown = "knockDown";
 
-static TPString8Static s_strKnockStand __asm__("s_strKnockStand") = "knockStand";
+static TPString8Static s_strKnockStand = "knockStand";
 
-static TPString8Static s_strKnockBStart __asm__("s_strKnockBStart") = "knockBStart";
+static TPString8Static s_strKnockBStart = "knockBStart";
 
-static TPString8Static s_strKnockDBHit __asm__("s_strKnockDBHit") = "knockDB_Hit";
+static TPString8Static s_strKnockDBHit = "knockDB_Hit";
 
-static TPString8Static s_strKnockDownBack __asm__("s_strKnockDownBack") = "knock_down_back";
+static TPString8Static s_strKnockDownBack = "knock_down_back";
 
 static TPString8Static s_strImpactStart __asm__("s_strImpactStart_ADoomsdayTrooper") = "ImpactStart";
 
@@ -76,35 +76,35 @@ static TPString8Static s_strImpactEnd __asm__("s_strImpactEnd_ADoomsdayTrooper")
 
 static TPString8Static s_strSoundImpact __asm__("s_strSoundImpact_ADoomsdayTrooper") = "SoundImpact";
 
-static TPString8Static s_strTriggerFront __asm__("s_strTriggerFront") = "TriggerFront";
+static TPString8Static s_strTriggerFront = "TriggerFront";
 
-static TPString8Static s_strTriggerBack __asm__("s_strTriggerBack") = "TriggerBack";
+static TPString8Static s_strTriggerBack = "TriggerBack";
 
-static TPString8Static s_strTrigger __asm__("s_strTrigger") = "Trigger";
+static TPString8Static s_strTrigger = "Trigger";
 
-static TPString8Static s_strMissileAim __asm__("s_strMissileAim") = "doomsday_missile_aim";
+static TPString8Static s_strMissileAim = "doomsday_missile_aim";
 
-static TPString8Static s_strMissileCharge __asm__("s_strMissileCharge") = "doomsday_missile_charge";
+static TPString8Static s_strMissileCharge = "doomsday_missile_charge";
 
-static TPString8Static s_strMissileFire __asm__("s_strMissileFire") = "doomsday_missile_fire";
+static TPString8Static s_strMissileFire = "doomsday_missile_fire";
 
-static TPString8Static s_strMissileEnd __asm__("s_strMissileEnd") = "doomsday_missile_end";
+static TPString8Static s_strMissileEnd = "doomsday_missile_end";
 
-static TPString8Static s_strDashHold __asm__("s_strDashHold") = "dash_hold";
+static TPString8Static s_strDashHold = "dash_hold";
 
-static TPString8Static s_strDashCharge __asm__("s_strDashCharge") = "dash_charge";
+static TPString8Static s_strDashCharge = "dash_charge";
 
-static TPString8Static s_strDashSlowdown __asm__("s_strDashSlowdown") = "dash_slowdown";
+static TPString8Static s_strDashSlowdown = "dash_slowdown";
 
-static TPString8Static s_strDashBrake __asm__("s_strDashBrake") = "dash_brake";
+static TPString8Static s_strDashBrake = "dash_brake";
 
-static TPString8Static s_strDoomsdayDash __asm__("s_strDoomsdayDash") = "doomsday_dash";
+static TPString8Static s_strDoomsdayDash = "doomsday_dash";
 
-static TPString8Static s_strBlockStart __asm__("s_strBlockStart") = "doomsday_blockstart";
+static TPString8Static s_strBlockStart = "doomsday_blockstart";
 
-static TPString8Static s_strBlockLoop __asm__("s_strBlockLoop") = "doomsday_blockloop";
+static TPString8Static s_strBlockLoop = "doomsday_blockloop";
 
-static TPString8Static s_strBlockEnd __asm__("s_strBlockEnd") = "doomsday_blockend";
+static TPString8Static s_strBlockEnd = "doomsday_blockend";
 
 static TPString8Static s_strStunned __asm__("s_strStunned_ADoomsdayTrooper") = "stunned";
 
@@ -117,7 +117,7 @@ static TPString8Static s_strIdle __asm__("s_strIdle_ADoomsdayTrooper") = "idle_l
 // Entry points in other units.
 void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
-void *CreateInstance(void *a_pUnk, const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
+void *CreateInstance(void *a_pUnk, const TString8 &a_rName);
 
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
@@ -127,31 +127,31 @@ TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 TFLOAT sqrtf(TFLOAT a_fUnk) __asm__("__ieee754_sqrtf");
 
-ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk) __asm__("FindPlayerEntity__15AEnemyBehaviouri"); // AEnemyBehaviour::FindPlayerEntity
+ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk); // AEnemyBehaviour::FindPlayerEntity
 
-extern void *g_pModelManager __asm__("g_pModelManager");
+extern void *g_pModelManager;
 
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeDark;
 
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
+extern TPString8 g_strDdtrooperExplodeLight;
 
-extern TPString8 g_strDdtrooperFiringglow __asm__("g_strDdtrooperFiringglow");
+extern TPString8 g_strDdtrooperFiringglow;
 
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fHalfPi;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
-extern const TINT g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
+extern const TINT g_uiSolidCollisionFlags;
 
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
-extern TFLOAT g_fTrooperAttackCos __asm__("g_fTrooperAttackCos");
+extern TFLOAT g_fTrooperAttackCos;
 
-extern TINT g_iTrooperAttackCosReady __asm__("g_iTrooperAttackCosReady");
+extern TINT g_iTrooperAttackCosReady;
 
-extern TFLOAT g_fTrooperFrontCos __asm__("g_fTrooperFrontCos");
+extern TFLOAT g_fTrooperFrontCos;
 
-extern TINT g_iTrooperFrontCosReady __asm__("g_iTrooperFrontCosReady");
+extern TINT g_iTrooperFrontCosReady;
 
 TDEFINE_CLASS(ADoomsdayTrooper, AEnemy, 0x10000, 16);
 

@@ -53,7 +53,7 @@ TClass AAISchedule::ms_oClass("AAISchedule", &AAISchedulePure::ms_oClass, AAISch
 TDEFINE_CLASS_NORUNTIME(AAISchedulePure, ANTEntityComponent, 0x10000, 1);
 
 // TTRUE stops every schedule's task (only this unit reads it).
-TBOOL g_bPauseSchedules __asm__("g_bPauseSchedules") = TFALSE;
+TBOOL g_bPauseSchedules = TFALSE;
 
 AAISchedule::AAISchedule()
     : m_pManager(TNULL), m_iRunning(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL), m_oCustomInterrupts(&g_oGlobalAllocator)

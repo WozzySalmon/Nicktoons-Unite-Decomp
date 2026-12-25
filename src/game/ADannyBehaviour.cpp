@@ -13,7 +13,7 @@
 #include "game/AGameplayData.h"
 
 // The largest distance accepted by the search in slot 22.
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 TDEFINE_CLASS(ADannyBehaviour, APlayerBehaviour, 0x10000, 16);
 

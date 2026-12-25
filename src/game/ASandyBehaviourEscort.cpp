@@ -23,12 +23,12 @@ inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureReso
 inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 
 // Free helpers in other units.
-TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
-TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
+TBOOL IsEnemyAttack(TINT a_iType);
+TINT GetAttackDamage(TINT a_iType);
 void TMath_DistancePointToLineSq(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT g_fPi;
-extern TFLOAT g_fEscortReachDistance __asm__("g_fEscortReachDistance");
-extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
+extern TFLOAT g_fEscortReachDistance;
+extern TPString8 g_strFlashSparks;
 
 TDEFINE_CLASS(ASandyBehaviourEscort, AAIBehaviour, 0x10000, 16);
 

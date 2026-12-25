@@ -11,7 +11,7 @@
 #include "game/ACameraCollisionEdge.h"
 
 // The shield's pooled name.
-extern TPString8 g_strFxCrockershield __asm__("g_strFxCrockershield");
+extern TPString8 g_strFxCrockershield;
 extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousCrocker, AShield, 0x10000, 1);

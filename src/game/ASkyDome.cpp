@@ -71,9 +71,9 @@ TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf");
 
 TFLOAT sinf(TFLOAT a_fAngle) __asm__("sinf");
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
-void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("BlendMatrices__FP9TMatrix44PC9TMatrix44T1f");
+void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);
 
 // The sky's constructor: the four sky texture names and its default state.
 ASkyDome::ASkyDome() : m_iNumResources(0), m_iNumLayers(0), m_ppResources(TNULL)

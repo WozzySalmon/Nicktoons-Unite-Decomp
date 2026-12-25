@@ -13,7 +13,7 @@
 #include "game/AEntityHash.h"
 
 // The same label AProjectileCrockerSeekerMissile uses for its trace argument.
-extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
+extern TINT g_uiProjectileHitMask;
 
 TDEFINE_CLASS(AProjectileCrockerToyBlast, AProjectile, 0x10000, 16);
 

@@ -6,7 +6,7 @@
 // The object at a player's 0x554, whose only function AWeaponPhaseShift calls.
 class APlayerCollisionMaskView {
 public:
-    void SetCollisionMask(TINT a_iUnk) __asm__("SetCollisionMask__16AWeaponGhostFisti");
+    void SetCollisionMask(TINT a_iUnk);
 };
 
 #endif

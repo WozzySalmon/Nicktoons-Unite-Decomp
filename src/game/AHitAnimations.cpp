@@ -28,9 +28,9 @@ TPString8Static g_strKnockForward("knock_forward");
 TPString8Static g_strKnockForwardStand("knock_forward_stand");
 
 // The set of animation lists for each side and kind (g_apHitAnimationSets).
-extern AHitAnimationSet **g_apHitAnimationSets[2] __asm__("g_apHitAnimationSets");
+extern AHitAnimationSet **g_apHitAnimationSets[2];
 // The marker Select leaves in a slot it has looked at and found nothing for.
-extern AHitAnimationNames g_oNoHitAnimations __asm__("g_oNoHitAnimations");
+extern AHitAnimationNames g_oNoHitAnimations;
 
 AHitAnimations::AHitAnimations(AEnemy *a_pOwner)
 {

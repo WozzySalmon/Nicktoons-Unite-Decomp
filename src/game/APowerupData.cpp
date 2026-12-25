@@ -7,13 +7,13 @@
 
 // The folder format of the table files (.sdata, pointing at this unit's
 // .rodata, right after "bad_alloc").
-const TCHAR *g_szCommonDataPath __asm__("g_szCommonDataPath") = "data\\common\\%s";
+const TCHAR *g_szCommonDataPath = "data\\common\\%s";
 
-extern TFLOAT *g_pfPowerupData __asm__("g_pfPowerupData");
+extern TFLOAT *g_pfPowerupData;
 
-void LoadPowerupData(const TCHAR *a_szFile) __asm__("LoadPowerupData__FPCc");
+void LoadPowerupData(const TCHAR *a_szFile);
 
-void UnloadPowerupData() __asm__("UnloadPowerupData__Fv");
+void UnloadPowerupData();
 
 // ---------------------------------------------------------------------------
 // APowerupData: the "Powerup.trb" table.

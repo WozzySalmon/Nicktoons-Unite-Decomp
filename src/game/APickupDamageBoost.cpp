@@ -9,8 +9,8 @@
 
 TDEFINE_CLASS(APickupDamageBoost, APickupSmall, 0x10000, 16);
 
-extern TPString8 g_strPickupDamage __asm__("g_strPickupDamage");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern TPString8 g_strPickupDamage;
+extern const TFLOAT g_fTwoPi;
 
 APickupDamageBoost::APickupDamageBoost()
     : APickupSmall(0x81, TString8("damageboost"), TString8("damageboostrays"),

@@ -103,8 +103,8 @@ public:
     TINT IsInsideObstacle();
     void ResetHeldPropLook();
     // ACharacterHudElement's functions (game/ACamera.cpp), called on this object.
-    void ShowWeaponPictureHeld() __asm__("ShowWeaponPictureHeld__20ACharacterHudElement");
-    void ReleaseWeaponPicture() __asm__("ReleaseWeaponPicture__20ACharacterHudElement");
+    void ShowWeaponPictureHeld();
+    void ReleaseWeaponPicture();
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void StruggleAgainstChains();
     void SetShielding(TINT a_iUnk);

@@ -105,13 +105,13 @@ struct AHitStackView {
 // The iterators over the hit list the ray casts return (see
 // ACollisionHitIteratorView in ACollisionManager2.h).
 struct ACollisionHitBegin {
-    ACollisionHitBegin(ACollisionHitArray *a_pList) __asm__("__18ACollisionHitBeginP18ACollisionHitArray");
+    ACollisionHitBegin(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
     ACollisionHitArray *m_pUnk4;
 };
 
 struct ACollisionHitEnd {
-    ACollisionHitEnd(ACollisionHitArray *a_pList) __asm__("__16ACollisionHitEndP18ACollisionHitArray");
+    ACollisionHitEnd(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
     ACollisionHitArray *m_pUnk4;
 };

@@ -8,8 +8,8 @@
 #include "game/AGiantClamSchedule.h"
 
 // Globals built by other units.
-extern const AAITask g_aClamScareTasks[] __asm__("g_aClamScareTasks");
-extern const AAITask g_aClamIdleTasks[] __asm__("g_aClamIdleTasks");
+extern const AAITask g_aClamScareTasks[];
+extern const AAITask g_aClamIdleTasks[];
 
 // The constants the original holds in this unit's .rodata, in emission order.
 extern const AAITask s_aSnapTasks[4] = {

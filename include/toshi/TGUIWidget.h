@@ -271,8 +271,8 @@ public:
     TDList<StateSlaveInfo> &GetStateSlaveList() TSTRIPPED;
     const TDList<StateSlaveInfo> &GetStateSlaveList() const TSTRIPPED;
 
-    static PropertySet *ms_oPropertySet __asm__("_10TGUIWidget.ms_oPropertySet");
-    static PropertySet *ms_oPropertySetOrdered __asm__("_10TGUIWidget.ms_oPropertySetOrdered");
+    static PropertySet *ms_oPropertySet;
+    static PropertySet *ms_oPropertySetOrdered;
     // OpenBarnyard's name tables. The pointers aren't const (the original
     // keeps the tables in .data and .sdata), and the sizes are left out here
     // so that the code reaches the .sdata ones with lis/addi, not r13.
@@ -280,9 +280,9 @@ public:
     static const TCHAR *ms_csaPlaceModeNameStr[];
     static const TCHAR *ms_csaOrientationNameStr[];
     static const TCHAR *ms_csaPlacementNameStr[];
-    static TGUIWidgetInfo ms_oWidgetInfo __asm__("_10TGUIWidget.ms_oWidgetInfo");
-    static TINT ms_iNumInstances __asm__("_10TGUIWidget.ms_iNumInstances");
-    static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF] __asm__("_10TGUIWidget.ms_apDirectionNames");
+    static TGUIWidgetInfo ms_oWidgetInfo;
+    static TINT ms_iNumInstances;
+    static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF];
 
     TEmitter<TGUIWidget, TGUIWidgetInputEvent> m_oInputEmitter; // 0x10
     TEmitter<TGUIWidget, TGUIWidgetPaintEvent> m_oPaintEmitter; // 0x1C

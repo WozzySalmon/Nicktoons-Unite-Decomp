@@ -16,7 +16,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern TPString8 g_strHarvesterCraterBubbles __asm__("g_strHarvesterCraterBubbles");
+extern TPString8 g_strHarvesterCraterBubbles;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(APropWaterCrater, AWorldPropStatic, 0x10000, 16);

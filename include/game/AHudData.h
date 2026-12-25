@@ -51,7 +51,7 @@ public:
     TFLOAT m_fUnk1DC;  // 0x1DC
 
 
-    static AHudData *ms_pSingleton __asm__("_8AHudData.ms_pSingleton");
+    static AHudData *ms_pSingleton;
 };
 
 

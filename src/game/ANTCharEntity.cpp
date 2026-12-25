@@ -53,15 +53,15 @@
 
 // The AI state tests and maps (game/AAttackTables.cpp).
 TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
-TBOOL IsEnemyAttack(TINT a_iState) __asm__("IsEnemyAttack__Fi");
-TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");
+TBOOL IsEnemyAttack(TINT a_iState);
+TBOOL IsPropAttack(TINT a_iState);
 TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 TBOOL IsAttack(TINT a_iState) __asm__("IsAttack__Fi");
-TBOOL ShowsHitEffect(TINT a_iState) __asm__("ShowsHitEffect__Fi");
-TINT GetHitEffectKind(TINT a_iState) __asm__("GetHitEffectKind__Fi");
-TINT GetAttackDamage(TINT a_iState) __asm__("GetAttackDamage__Fi");
+TBOOL ShowsHitEffect(TINT a_iState);
+TINT GetHitEffectKind(TINT a_iState);
+TINT GetAttackDamage(TINT a_iState);
 TINT GetAttackPlayer(TINT a_iState) __asm__("GetAttackPlayer__Fi");
-TINT GetAttackKnockback(TINT a_iState) __asm__("GetAttackKnockback__Fi");
+TINT GetAttackKnockback(TINT a_iState);
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern const TFLOAT g_fHitCooldownTime;
@@ -76,31 +76,31 @@ extern const TFLOAT g_fPi;
 
 extern const TFLOAT g_fTwoPi;
 
-extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
+extern TPString8 g_strFlashSparks;
 
-extern TPString8 g_strFleeLp __asm__("g_strFleeLp");
+extern TPString8 g_strFleeLp;
 
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strIdleLp;
 
-extern TPString8 g_strRunLp __asm__("g_strRunLp");
+extern TPString8 g_strRunLp;
 
-extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
+extern TPString8 g_strWalkLp;
 
-extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
+extern TPString8 g_strJumpEnd;
 
-extern TPString8 g_strJumpEndKarateSTATIC __asm__("g_strJumpEndKarateSTATIC");
+extern TPString8 g_strJumpEndKarateSTATIC;
 
-extern TPString8 g_strJumpEndSTATIC __asm__("g_strJumpEndSTATIC");
+extern TPString8 g_strJumpEndSTATIC;
 
-extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
+extern TPString8 g_strJumpUp;
 
-extern TPString8 g_strJumpUpKarateSTATIC __asm__("g_strJumpUpKarateSTATIC");
+extern TPString8 g_strJumpUpKarateSTATIC;
 
-extern TPString8 g_strJumpUpSTATIC __asm__("g_strJumpUpSTATIC");
+extern TPString8 g_strJumpUpSTATIC;
 
-extern TPString8 g_strPooledKnockBack __asm__("g_strPooledKnockBack");
+extern TPString8 g_strPooledKnockBack;
 
-extern TPString8 g_strRecoil __asm__("g_strRecoil");
+extern TPString8 g_strRecoil;
 
 // Two global pooled strings with their text (another unit builds them).
 // The animation names the knock-down handling plays (slot 140, ANTCharEntity::PlayStateAnimation).
@@ -108,19 +108,19 @@ TPString8Static s_strANTCharEntityRestart("restart");
 
 TPString8Static s_strANTCharEntityKnockDown("knockDown");
 
-extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
+extern TPString8 g_strJumpDown;
 
-extern TPString8 g_strKnockDown __asm__("g_strKnockDown");
+extern TPString8 g_strKnockDown;
 
-extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC");
+extern TPString8 g_strJumpDownSTATIC;
 
-extern TFLOAT g_fRunningJumpSpeed __asm__("g_fRunningJumpSpeed");
+extern TFLOAT g_fRunningJumpSpeed;
 
-extern TFLOAT g_fMinRunAnimSpeed __asm__("g_fMinRunAnimSpeed");
+extern TFLOAT g_fMinRunAnimSpeed;
 
-extern TFLOAT g_fMinWalkAnimSpeed __asm__("g_fMinWalkAnimSpeed");
+extern TFLOAT g_fMinWalkAnimSpeed;
 
-extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
+extern TPString8 g_strDustPuff;
 
 // A trail kept per weapon swing: two lists of position nodes (0x2A0) and two
 // state blocks (0x298), all freed by the destructor.
@@ -134,7 +134,7 @@ public:
 
 // Per trail: the time between two samples and the weight lost per step
 // (external: the original writes it where it is defined, not at the end).
-extern const TFLOAT g_aTrailTimes[2][2] __asm__("g_aTrailTimes");
+extern const TFLOAT g_aTrailTimes[2][2];
 const TFLOAT g_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
 
 // The original copies the position into a parameter on the stack before

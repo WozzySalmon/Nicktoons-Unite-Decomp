@@ -50,6 +50,6 @@ struct ASyndicateGruntData {
     ASyndicateGruntTimes *m_pAttack; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
 };
 
-extern ASyndicateGruntData *g_pGruntData __asm__("g_pGruntData");
+extern ASyndicateGruntData *g_pGruntData;
 
 #endif

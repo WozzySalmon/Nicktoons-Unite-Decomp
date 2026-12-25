@@ -14,7 +14,7 @@
 #include "toshi/TStringManager.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS_NORUNTIME(AAnimatableObject, TObject, 0x10000, 1);
 

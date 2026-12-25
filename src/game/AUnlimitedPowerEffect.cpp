@@ -14,7 +14,7 @@
 // argument; the code here passes 0 and the address of a model reference.
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 AUnlimitedPowerEffect::AUnlimitedPowerEffect()

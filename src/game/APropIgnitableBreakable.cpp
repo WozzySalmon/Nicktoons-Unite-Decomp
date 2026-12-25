@@ -20,9 +20,9 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 
-extern TPString8 g_strFireTorch __asm__("g_strFireTorch");
-extern TPString8 g_strSmokeTorch __asm__("g_strSmokeTorch");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern TPString8 g_strFireTorch;
+extern TPString8 g_strSmokeTorch;
+extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 

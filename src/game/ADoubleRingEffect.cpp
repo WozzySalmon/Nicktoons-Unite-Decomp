@@ -8,7 +8,7 @@ inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResou
 #include "toshi/TVector4.h"
 
 // The start effect's name (a pooled string set elsewhere).
-extern TPString8 g_strFlareExplosion __asm__("g_strFlareExplosion");
+extern TPString8 g_strFlareExplosion;
 
 ADoubleRingEffect::ADoubleRingEffect() {}
 

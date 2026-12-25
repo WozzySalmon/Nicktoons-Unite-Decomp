@@ -13,7 +13,7 @@
 class AAnimatableObject;
 class AParticle;
 
-extern TPString8 g_strPickupInvul __asm__("g_strPickupInvul");
+extern TPString8 g_strPickupInvul;
 
 // The node types of the manager's lists (defined in game/AGUIMessagePrompt.cpp).
 class AParticleMeshNode;

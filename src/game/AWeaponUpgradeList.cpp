@@ -27,15 +27,15 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 
 // The colours (0xRRGGBBAA) and the float the lists share, built when the
 // game starts.
-TUINT32 g_uiPanelIdleColour __asm__("g_uiPanelIdleColour") = MakeColour(0x80, 0x80, 0x80, 0xFF);
+TUINT32 g_uiPanelIdleColour = MakeColour(0x80, 0x80, 0x80, 0xFF);
 
-TUINT32 g_uiPanelIdleBackColour __asm__("g_uiPanelIdleBackColour") = MakeColour(0x04, 0x3B, 0x3E, 0xBF);
+TUINT32 g_uiPanelIdleBackColour = MakeColour(0x04, 0x3B, 0x3E, 0xBF);
 
-TFLOAT g_fListFadeEnd __asm__("g_fListFadeEnd") = g_fPi - 0.9f;
+TFLOAT g_fListFadeEnd = g_fPi - 0.9f;
 
-const TUINT32 g_uiBarFullColour __asm__("g_uiBarFullColour") = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+const TUINT32 g_uiBarFullColour = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
 
-const TUINT32 g_uiBarFrameColour __asm__("g_uiBarFrameColour") = MakeColour(0xFF, 0xFF, 0x00, 0x4C);
+const TUINT32 g_uiBarFrameColour = MakeColour(0xFF, 0xFF, 0x00, 0x4C);
 
 // The one-character string { 0x017D, 0 } in .sdata2: declared with its size,
 // it is reached through r13 like the original.
@@ -721,9 +721,9 @@ TBOOL AWeaponUpgradeItem::IsFullyUpgraded()
 }
 
 // Two pointers in .sdata; their strings sit here in .rodata.
-const TWCHAR *g_pwszMaximumWeaponName __asm__("g_pwszMaximumWeaponName") = TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
+const TWCHAR *g_pwszMaximumWeaponName = TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
 
-const TWCHAR *g_pwszUnknownWeapon __asm__("g_pwszUnknownWeapon") = TS16_LITERAL("\000?\000?\000?\000");
+const TWCHAR *g_pwszUnknownWeapon = TS16_LITERAL("\000?\000?\000?\000");
 
 // Shows the level string in the level text and sets the text's width to
 // fit it. Each branch of UpdateUpgradeBars calls it: the original has the code

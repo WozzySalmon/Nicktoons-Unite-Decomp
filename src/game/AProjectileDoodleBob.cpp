@@ -24,13 +24,13 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 
-extern TPString8 g_strLoop __asm__("g_strLoop");
+extern TPString8 g_strLoop;
 
-extern TPString8 g_strBobPaperplane __asm__("g_strBobPaperplane");
+extern TPString8 g_strBobPaperplane;
 
-extern TPString8 g_strPooledIdle __asm__("g_strPooledIdle");
+extern TPString8 g_strPooledIdle;
 
-extern TPString8 g_strOpen __asm__("g_strOpen");
+extern TPString8 g_strOpen;
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 

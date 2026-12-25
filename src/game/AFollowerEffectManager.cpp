@@ -8,7 +8,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"
 
-extern TPString8 g_strPhaseGlow __asm__("g_strPhaseGlow");
+extern TPString8 g_strPhaseGlow;
 
 AFollowerEffectManager::AFollowerEffectManager()
     : AFollowerEffectManagerSingleton(this)

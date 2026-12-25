@@ -20,9 +20,9 @@
 #include "toshi/TRef.h"
 #include "toshi/TMath.h"
 
-extern TPString8 g_strFxWalkershockwave __asm__("g_strFxWalkershockwave");
+extern TPString8 g_strFxWalkershockwave;
 
-extern TPString8 g_strAnimMain __asm__("g_strAnimMain");
+extern TPString8 g_strAnimMain;
 
 extern const TFLOAT g_fShieldForwardOffset;
 

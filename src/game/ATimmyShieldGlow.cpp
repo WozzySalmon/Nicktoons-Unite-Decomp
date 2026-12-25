@@ -7,10 +7,10 @@
 #include "game/ARandom.h"
 #include "game/AShieldTimmy.h"
 
-extern TPString8 g_strStarsShieldImpact __asm__("g_strStarsShieldImpact");
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
-extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
-extern const TFLOAT g_fShieldForwardOffset __asm__("g_fShieldForwardOffset");
+extern TPString8 g_strStarsShieldImpact;
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
+extern AParticleManager *g_pParticleManager;
+extern const TFLOAT g_fShieldForwardOffset;
 
 // The entries the sparks use (g_oShieldTimmySparkPool): all sixteen made at the level's start.
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;

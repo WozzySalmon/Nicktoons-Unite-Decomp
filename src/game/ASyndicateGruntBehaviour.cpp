@@ -300,7 +300,7 @@ TINT ASyndicateGruntBehaviour::GetRangeZone(TFLOAT a_fDistance)
     return iResult;
 }
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 void ASyndicateGruntBehaviour::GetUnstuck()
 {

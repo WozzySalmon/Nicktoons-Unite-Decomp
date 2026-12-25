@@ -20,15 +20,15 @@
 #include "toshi/TUtil.h"
 #include "game/APickup2.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
-extern TPString8 g_strAnimShake __asm__("g_strAnimShake");
-extern TPString8 g_strExplosionBarrel __asm__("g_strExplosionBarrel");
+extern T2GlobalAllocator g_oGlobalAllocator;
+extern TPString8 g_strAnimShake;
+extern TPString8 g_strExplosionBarrel;
 
-TINT PickRandomPickup(TINT iType) __asm__("PickRandomPickup__Fi");
-TINT GetPickupKind(const TCHAR *a_szName) __asm__("GetPickupKind__FPCc");
-TINT GetMaterialKind(const TCHAR *a_szName) __asm__("GetMaterialKind__FPCc");
-TINT GetPieceCount(TINT a_iUnk) __asm__("GetPieceCount__Fi");
-TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
+TINT PickRandomPickup(TINT iType);
+TINT GetPickupKind(const TCHAR *a_szName);
+TINT GetMaterialKind(const TCHAR *a_szName);
+TINT GetPieceCount(TINT a_iUnk);
+TINT GetAttackDamage(TINT a_iUnk);
 // The random-vector helper (game/ARandomHelpers.cpp) returns the vector by
 // value: the caller passes the result's address as a hidden first argument.
 TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);

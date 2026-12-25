@@ -22,31 +22,31 @@ TDEFINE_CLASS(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
 // floats after the class's name.
 TVector4 s_vSeesawHalfSize(2.175f, 0.65f, 0.48f, 1.0f);
 
-extern const TFLOAT g_fSeesawRiderMass __asm__("g_fSeesawRiderMass");
+extern const TFLOAT g_fSeesawRiderMass;
 
-extern const TFLOAT g_fSeesawImpactThreshold __asm__("g_fSeesawImpactThreshold");
+extern const TFLOAT g_fSeesawImpactThreshold;
 
-extern const TFLOAT g_fSeesawMaxImpactForce __asm__("g_fSeesawMaxImpactForce");
+extern const TFLOAT g_fSeesawMaxImpactForce;
 
-extern const TFLOAT g_fSeesawFollowSpeedScale __asm__("g_fSeesawFollowSpeedScale");
+extern const TFLOAT g_fSeesawFollowSpeedScale;
 
-extern const TFLOAT g_fSeesawFollowStep __asm__("g_fSeesawFollowStep");
+extern const TFLOAT g_fSeesawFollowStep;
 
-extern const TFLOAT g_fSeesawMaxFollowSpeed __asm__("g_fSeesawMaxFollowSpeed");
+extern const TFLOAT g_fSeesawMaxFollowSpeed;
 
-extern const TFLOAT g_fSeesawMinRiderSpeedY __asm__("g_fSeesawMinRiderSpeedY");
+extern const TFLOAT g_fSeesawMinRiderSpeedY;
 
-extern TFLOAT g_fSeesawFactorAtRest __asm__("g_fSeesawFactorAtRest");
+extern TFLOAT g_fSeesawFactorAtRest;
 
-extern TFLOAT g_fSeesawFactorMoving __asm__("g_fSeesawFactorMoving");
+extern TFLOAT g_fSeesawFactorMoving;
 
-extern const TFLOAT g_fSeesawMaxReaction __asm__("g_fSeesawMaxReaction");
+extern const TFLOAT g_fSeesawMaxReaction;
 
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TFLOAT g_fEpsilon;
 
 extern TPString8 g_strPlank;
 
-extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
+extern TPString8 g_strAnimMove;
 
 APropSeesaw::APropSeesaw()
     : AWorldPropAnimated()

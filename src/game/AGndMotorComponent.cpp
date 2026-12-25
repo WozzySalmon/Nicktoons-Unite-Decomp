@@ -25,37 +25,37 @@
 #include "game/ACollisionManager2.h"
 
 // A small float (.sdata2); AAIMoveProbe.cpp names it the same way.
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TFLOAT g_fEpsilon;
 
 // Tuning values in .sdata: how far below the owner slot 14 looks (0.2), and
 // the height of its box (0.05).
-extern TFLOAT g_fGroundCheckDistance __asm__("g_fGroundCheckDistance");
+extern TFLOAT g_fGroundCheckDistance;
 
-extern TFLOAT g_fGroundProbeHeight __asm__("g_fGroundProbeHeight");
+extern TFLOAT g_fGroundProbeHeight;
 
 // The share of the jump's time after which landing ends it (.sdata).
-extern TFLOAT g_fJumpLandShare __asm__("g_fJumpLandShare");
+extern TFLOAT g_fJumpLandShare;
 
 // Tuning values of AGndMotorComponent::UpdatePlayerVelocity (.sdata): the speeds below which it stops
 // on the ground and on a platform, the time before a player's turn starts
 // a skid, and the margin of the slide test.
-extern TFLOAT g_fStopSpeedGround __asm__("g_fStopSpeedGround");
+extern TFLOAT g_fStopSpeedGround;
 
-extern TFLOAT g_fStopSpeedPlatform __asm__("g_fStopSpeedPlatform");
+extern TFLOAT g_fStopSpeedPlatform;
 
-extern TFLOAT g_fSkidMinMoveTime __asm__("g_fSkidMinMoveTime");
+extern TFLOAT g_fSkidMinMoveTime;
 
-extern TFLOAT g_fSlideTestMargin __asm__("g_fSlideTestMargin");
+extern TFLOAT g_fSlideTestMargin;
 
 // The speed below which AGndMotorComponent::UpdateAIVelocity stops on a moving platform (.sdata).
-extern TFLOAT g_fAIStopPushSpeed __asm__("g_fAIStopPushSpeed");
+extern TFLOAT g_fAIStopPushSpeed;
 
 // The shortest step the walk tries (.sdata).
-extern TFLOAT g_fMinWalkStep __asm__("g_fMinWalkStep");
+extern TFLOAT g_fMinWalkStep;
 
 // The steepest ground the filter below accepts (.sdata, set from
 // g_fProbeGroundCos by the static initialiser; defined at the end).
-extern TFLOAT g_fMotorGroundCos __asm__("g_fMotorGroundCos");
+extern TFLOAT g_fMotorGroundCos;
 
 // AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable
 // _vt.21AGndMotorEntityFilter, a function-local static): slot 7 ignores everything but the entities
@@ -84,7 +84,7 @@ public:
 TBOOL IsMoveState(TINT a_iState);
 
 // The largest float (.sdata2).
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 
 TDEFINE_CLASS(AGndMotorComponent, AMotorComponent, 0x10000, 16);

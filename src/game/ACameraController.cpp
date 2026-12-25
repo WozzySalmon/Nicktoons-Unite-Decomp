@@ -92,9 +92,9 @@ extern const TFLOAT g_fHalfPi;
 
 // Set by the static initialiser: two camera values from g_fHalfPi, and
 // the "flythru" name.
-TFLOAT g_fFlyThruAngle1 __asm__("g_fFlyThruAngle1") = g_fHalfPi;
-TFLOAT g_fFlyThruAngle2 __asm__("g_fFlyThruAngle2") = g_fHalfPi * 0.75f;
-TPString8Static s_strFlyThru __asm__("s_strFlyThru") = "flythru";
+TFLOAT g_fFlyThruAngle1 = g_fHalfPi;
+TFLOAT g_fFlyThruAngle2 = g_fHalfPi * 0.75f;
+TPString8Static s_strFlyThru = "flythru";
 
 static inline TFLOAT Dot3(const TVector4 &a_rcA, const TVector4 &a_rcB)
 {
@@ -114,7 +114,7 @@ static inline TBOOL IsNotId4(APlayerEntity *a_pPlayer)
     return bResult;
 }
 
-extern TUINT8 g_oDefaultAnimationSettings[] __asm__("g_oDefaultAnimationSettings");
+extern TUINT8 g_oDefaultAnimationSettings[];
 
 static inline TBOOL IsLinked(ACameraWorldView *a_pWorld, TINT a_iIndex)
 {

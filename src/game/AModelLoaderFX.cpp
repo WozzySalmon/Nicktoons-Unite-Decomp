@@ -33,11 +33,11 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
 
-extern ASkinMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
+extern ASkinMaterial *g_pSkinMaterial;
 
-extern TTextureResourceHAL *g_pFXTexture1 __asm__("g_pFXTexture1");
+extern TTextureResourceHAL *g_pFXTexture1;
 
-extern TTextureResourceHAL *g_pFXTexture2 __asm__("g_pFXTexture2");
+extern TTextureResourceHAL *g_pFXTexture2;
 
 struct AFXMeshFileView {
     TUINT8 m_aUnk00[0x18];

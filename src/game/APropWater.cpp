@@ -13,7 +13,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropWater, AWorldPropStatic, 0x10000, 16);
 

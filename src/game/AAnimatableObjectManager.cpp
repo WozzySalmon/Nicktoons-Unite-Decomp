@@ -52,7 +52,7 @@ extern TPString8 g_strInclude __asm__("g_strInclude");
 extern TPString8 g_strName __asm__("g_strName");
 extern TPString8 g_strNamedAnimation __asm__("g_strModel");
 extern TPString8 g_strNamedAnimationSet __asm__("g_strNamedAnimationSet");
-extern TPString8 g_strSound __asm__("g_strSound");
+extern TPString8 g_strSound;
 extern TPString8 g_strType __asm__("g_strType");
 extern TPString8 g_strTime __asm__("g_strTime");
 
@@ -70,7 +70,7 @@ AAnimatableObjectManager::~AAnimatableObjectManager()
 }
 
 // The model types folder (nothing left in the code reads it).
-const TCHAR *g_szModelTypesFolder __asm__("g_szModelTypesFolder") = "data\\modeltypes\\";
+const TCHAR *g_szModelTypesFolder = "data\\modeltypes\\";
 
 TBOOL AAnimatableObjectManager::Init(const TCHAR *a_szFile)
 {
@@ -84,7 +84,7 @@ TBOOL AAnimatableObjectManager::Init(const TCHAR *a_szFile)
 
 // The sound breakpoints' dump file and a null after it (nothing left in the
 // code reads them).
-const TCHAR *g_aszCurrentSoundBPs[2] __asm__("g_aszCurrentSoundBPs") = { "CurrentSoundBPs.txt", TNULL };
+const TCHAR *g_aszCurrentSoundBPs[2] = { "CurrentSoundBPs.txt", TNULL };
 
 // The original's .rodata has these strings next, from a debug dump of the
 // sound breakpoints that the linker stripped.

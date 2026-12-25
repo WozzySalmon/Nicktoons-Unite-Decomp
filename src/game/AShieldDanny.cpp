@@ -14,9 +14,9 @@
 extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 extern const TFLOAT g_fPi;
 // The shield's pooled name, passed to AShield's constructor.
-extern TPString8 g_strFxDpshield __asm__("g_strFxDpshield");
+extern TPString8 g_strFxDpshield;
 // The pooled name of the effect OnShieldBroken starts.
-extern TPString8 g_strShieldBreakDanny __asm__("g_strShieldBreakDanny");
+extern TPString8 g_strShieldBreakDanny;
 
 TDEFINE_CLASS_NORUNTIME(AShieldDanny, AShield, 0x10000, 1);
 

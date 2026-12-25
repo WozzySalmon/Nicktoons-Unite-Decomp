@@ -20,12 +20,12 @@ void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the
 // second is (0, 0, 1) and the third (0, 0, 1, 1), which the game passes to
 // RotateVector as a TVector4. Their names are unknown.
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
-extern TVector3 lbl_8012EED0 __asm__("lbl_8012EED0");
+extern TQuaternion g_oIdentityQuat;
+extern TVector3 lbl_8012EED0;
 // The original's TVector4 is 16-byte aligned; ours isn't yet (headers with
 // padding made by hand need it), so it is said here.
 typedef TVector4 TVector4Aligned __attribute__((aligned(16)));
-extern TVector4Aligned g_vQuatForward __asm__("g_vQuatForward");
+extern TVector4Aligned g_vQuatForward;
 TQuaternion g_oIdentityQuat(0.0f, 0.0f, 0.0f, 1.0f);
 TVector3 lbl_8012EED0(0.0f, 0.0f, 1.0f);
 TVector4Aligned g_vQuatForward(0.0f, 0.0f, 1.0f, 1.0f);

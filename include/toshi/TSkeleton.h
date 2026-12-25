@@ -54,7 +54,7 @@ public:
 
     // The scale of the compressed translations (TKeyframeLibrary::ms_vTranslationScale, 1/256 at
     // first): TSkeleton::DecompressKeys sets it from the skeleton's library.
-    static TVector4 ms_vTranslationScale __asm__("_16TKeyframeLibrary.ms_vTranslationScale");
+    static TVector4 ms_vTranslationScale;
 
     TUINT8 m_iNameLength;           // 0x8
     TCHAR m_szName[31];             // 0x9

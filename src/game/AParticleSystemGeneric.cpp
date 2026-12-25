@@ -12,7 +12,7 @@
 #include "toshi/PPropertyReader.h"
 
 // The particle manager's particle limit (game/AParticleManager.cpp sets it).
-extern TINT g_iMaxParticlesPerEmitter __asm__("g_iMaxParticlesPerEmitter");
+extern TINT g_iMaxParticlesPerEmitter;
 
 // Property names (game/APooledStrings.cpp).
 extern TPString8 g_strName; // "Name"

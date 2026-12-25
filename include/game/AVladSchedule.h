@@ -29,6 +29,6 @@ public:
 
 // The schedule-definition table at g_oVladSchedules (five records, ids 0x4F-0x53).
 extern AAIScheduleTable<5> g_oVladSchedules;
-extern const TINT g_iVladTeleportInterrupt __asm__("g_iVladTeleportInterrupt");
+extern const TINT g_iVladTeleportInterrupt;
 
 #endif

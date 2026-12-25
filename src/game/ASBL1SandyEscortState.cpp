@@ -14,7 +14,7 @@ inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
 
 // Declared after the class's TClass so the string is constructed second.
-static TPString8Static s_strSandy __asm__("s_strSandy") = "sandy";
+static TPString8Static s_strSandy = "sandy";
 
 ASBL1SandyEscortState::ASBL1SandyEscortState()
     : m_pSandy(TNULL)

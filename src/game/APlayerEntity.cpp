@@ -181,18 +181,18 @@ extern const TFLOAT g_fTwoPi;
 
 // The pooled animation names "run", "walk" and "idle" (game/APooledStrings.cpp's
 // table), and the slowest a walk or run animation plays.
-extern TPString8 g_strRunLp __asm__("g_strRunLp");
+extern TPString8 g_strRunLp;
 
-extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
+extern TPString8 g_strWalkLp;
 
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strIdleLp;
 
-extern TPString8 g_strChained __asm__("g_strChained");
+extern TPString8 g_strChained;
 
 // "chained_struggle" and the particle effect "dust_skid".
-extern TPString8 g_strChainedStruggle __asm__("g_strChainedStruggle");
+extern TPString8 g_strChainedStruggle;
 
-extern TPString8 g_strDustSkid __asm__("g_strDustSkid");
+extern TPString8 g_strDustSkid;
 
 // The player's animation a_rcName if it is playing, else TNULL.
 static inline AToshiAnimationRef *FindPlayingAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName)
@@ -221,12 +221,12 @@ struct ATargetQuery {
 };
 
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
-                  TFLOAT a_fRadius) __asm__("HasLineOfSight__FP14ANTWorldEntityRC8TVector4T0f");
+                  TFLOAT a_fRadius);
 
 using TMath::AABBVsAABB;
 
 // The game's "PowerupData" (game/APowerupDataFile.cpp): the energy floats.
-extern TFLOAT *g_pfPowerupData __asm__("g_pfPowerupData");
+extern TFLOAT *g_pfPowerupData;
 
 TINT ToggleInfiniteEnergy();
 
@@ -255,13 +255,13 @@ static inline APropSeesaw *SeesawOf(TObject *a_pObject)
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 // The largest float (the first path's cost always wins in APlayerEntity::FindRegroupPosition).
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
                   void *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceiiii");
 
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern TQuaternion g_oIdentityQuat;
 
 // The original has these small virtuals after the static initialiser, as
 // inline functions (written out with the vtable), so they are defined inline.

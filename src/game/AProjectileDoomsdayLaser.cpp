@@ -16,13 +16,13 @@
 #include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 
-extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
+extern TPString8 g_strAnimLoop;
 
-extern TPString8 g_strDdtrooperTrail __asm__("g_strDdtrooperTrail");
+extern TPString8 g_strDdtrooperTrail;
 
-extern TPString8 g_strFxDdaytroopermissile __asm__("g_strFxDdaytroopermissile");
+extern TPString8 g_strFxDdaytroopermissile;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS_NORUNTIME(AProjectileDoomsdayLaser, AProjectile, 0x10000, 1);
 

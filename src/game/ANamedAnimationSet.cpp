@@ -10,7 +10,7 @@
 #include "game/ANamedAnimationSet.h"
 
 // The pooled strings this unit reads (filled in by TPString8Initialiser).
-extern TPString8 g_strName __asm__("g_strName");
+extern TPString8 g_strName;
 extern TPString8 g_strPooledNamedAnimation;
 extern TPString8 g_strNull;
 extern T2GlobalAllocator g_oGlobalAllocator;

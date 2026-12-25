@@ -10,7 +10,7 @@
 // type, two vectors, three flag bytes, a pooled name and the entity found by that
 // name.
 // The quaternion a new record starts with (in .bss).
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 class AShakableSpawn {
 public:

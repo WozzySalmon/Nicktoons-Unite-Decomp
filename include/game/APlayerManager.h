@@ -133,7 +133,7 @@ public:
     TVector4 m_vSpawnPosition;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
     TArray<TINT> m_aColours;       // 0x300: the characters' colours (GetColour)
 
-    static APlayerManager *ms_pSingleton __asm__("_14APlayerManager.ms_pSingleton");
+    static APlayerManager *ms_pSingleton;
 };
 
 inline TBOOL APlayerManager::IsSingletonCreated() { return ms_pSingleton != TNULL; }

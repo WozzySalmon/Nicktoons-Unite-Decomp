@@ -94,7 +94,7 @@ public:
     ASSeqActorSlot *TakeSlot();
     void FreeSlot(ASSeqActorSlot *a_pSlot);
 
-    static TUINT8 ms_iNextSlotId __asm__("_15ASSeqController.ms_iNextSlotId");
+    static TUINT8 ms_iNextSlotId;
 
     T2DynamicVector<ASSeq *> m_vecScripts;         // 0x08
     T2DynamicVector<ASSeq *> m_vecPlaying;         // 0x20

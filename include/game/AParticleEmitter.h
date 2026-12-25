@@ -14,7 +14,7 @@ class AParticleSystemGeneric;
 class AParticleSystemCreateData;
 
 // The game's three memory blocks (the particle block is the first).
-extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
+extern TMemory::MemBlock *g_apPoolBlocks[3];
 
 // The object the particle system passes to AParticleEmitStrategy::PickDirectionAndPosition as
 // its first argument. Only the offsets the emit strategies and the mesh

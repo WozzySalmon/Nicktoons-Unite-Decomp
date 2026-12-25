@@ -56,8 +56,8 @@ public:
             S1Vector *m_pVector;
         };
 
-        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("Erase__Q219TModelCollisionData8S1VectorGQ319TModelCollisionData8S1Vector8IteratorT1");
-        void SetSize(TINT a_iNewSize) __asm__("SetSize__Q219TModelCollisionData8S1Vectori");
+        Iterator Erase(Iterator a_itFrom, Iterator a_itTo);
+        void SetSize(TINT a_iNewSize);
         S1 &operator[](TINT a_iIndex) { return *(S1 *)(a_iIndex * sizeof(S1) + (TUINT)m_poElements); }
     };
 
@@ -84,7 +84,7 @@ public:
                 m_poElements = TNULL;
         }
 
-        void Clear() __asm__("Clear__Q219TModelCollisionData15CollGroupVector");
+        void Clear();
         // T2DynamicVector<T>::Size, a copy in AApplication.
         TINT Size() const;
         struct Iterator {
@@ -94,8 +94,8 @@ public:
             CollGroupVector *m_pVector;
         };
 
-        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("Erase__Q219TModelCollisionData15CollGroupVectorGQ319TModelCollisionData15CollGroupVector8IteratorT1");
-        void SetSize(TINT a_iNewSize) __asm__("SetSize__Q219TModelCollisionData15CollGroupVectori");
+        Iterator Erase(Iterator a_itFrom, Iterator a_itTo);
+        void SetSize(TINT a_iNewSize);
         // OpenBarnyard's Data(): the element pointer (indexing it adds the
         // element pointer first, operator[] the offset first).
         CollGroup *Data() { return (CollGroup *)m_poElements; }
@@ -170,7 +170,7 @@ public:
     // No inline member functions: ~TModel is the class's first non-inline
     // virtual, so TModel.cpp would emit every inline member out of line,
     // and the original's TModel.cpp has none (callers read m_LODs).
-    static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB __asm__("_6TModel.ms_cbModelLoaderTRB");
+    static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB;
 
     TUINT32 m_eFlags;                          // 0x0
     TINT m_iNumInstances;                      // 0x4

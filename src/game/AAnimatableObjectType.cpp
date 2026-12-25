@@ -18,14 +18,14 @@
 #include "toshi/T2DList.h"
 
 // The pooled property names, filled in by TPString8Initialiser tables.
-extern TPString8 g_strInclude __asm__("g_strInclude");
-extern TPString8 g_strName __asm__("g_strName");
+extern TPString8 g_strInclude;
+extern TPString8 g_strName;
 extern TPString8 g_strNamedAnimation __asm__("g_strModel");
-extern TPString8 g_strNamedAnimationSet __asm__("g_strNamedAnimationSet");
+extern TPString8 g_strNamedAnimationSet;
 extern TPString8 g_strSound __asm__("g_strSound");
 extern TPString8 g_strType __asm__("g_strType");
 extern TPString8 g_strTime __asm__("g_strTime");
-extern TPString8 g_strAnimatableObjectType __asm__("g_strAnimatableObjectType");
+extern TPString8 g_strAnimatableObjectType;
 
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::PushBack(const TRef<ANamedAnimationSet> &a_rItem);
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::Clear();
@@ -41,8 +41,8 @@ AAnimatableObjectType::~AAnimatableObjectType()
 }
 
 // The model and model type folders.
-const TCHAR *g_szModelsFolder __asm__("g_szModelsFolder") = "data\\models\\";
-const TCHAR *g_szModelTypeFolder __asm__("g_szModelTypeFolder") = "data\\modeltypes\\";
+const TCHAR *g_szModelsFolder = "data\\models\\";
+const TCHAR *g_szModelTypeFolder = "data\\modeltypes\\";
 
 TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
 {

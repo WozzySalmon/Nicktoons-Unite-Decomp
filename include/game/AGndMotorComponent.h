@@ -11,8 +11,8 @@ class ANTWorldEntity;
 class AAIMoveProbe;
 
 // cos 50 degrees (0.6427876), and a tuning value (0.05) in .sdata.
-extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
-extern TFLOAT g_fGroundSkin __asm__("g_fGroundSkin");
+extern const TFLOAT g_fProbeGroundCos;
+extern TFLOAT g_fGroundSkin;
 
 // The motor component at AActor::m_pMotor, and the component the owner's
 // list is searched for (0x190 bytes): it moves its owner (an

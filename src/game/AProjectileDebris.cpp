@@ -9,8 +9,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
-extern const TFLOAT g_fDebrisGravity __asm__("g_fDebrisGravity");
-extern const TFLOAT g_fDebrisLifeTime __asm__("g_fDebrisLifeTime");
+extern const TFLOAT g_fDebrisGravity;
+extern const TFLOAT g_fDebrisLifeTime;
 
 // Stand-in: the 0.0f the original has between "bad_alloc" and the
 // constructor's constants is the leftover data of a function the linker

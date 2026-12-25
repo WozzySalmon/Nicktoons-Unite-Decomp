@@ -9,7 +9,7 @@
 #include "toshi/TString8.h"
 
 // The pooled-name global whose address AParticleManager::StartEffect receives.
-extern TPString8 g_strBubbleTrail __asm__("g_strBubbleTrail");
+extern TPString8 g_strBubbleTrail;
 
 TDEFINE_CLASS(AWeaponBubbleWand, TObject, 0x10000, 4);
 

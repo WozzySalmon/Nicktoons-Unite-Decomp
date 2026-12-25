@@ -34,9 +34,9 @@
 #include "toshi/TTextureResourceHAL.h"
 
 // The tables the model's "Materials" symbol is copied to.
-extern TUINT8 g_aMaterialTable[] __asm__("g_aMaterialTable");
+extern TUINT8 g_aMaterialTable[];
 
-extern AMaterialTableHeader g_oMaterialTableHeader __asm__("g_oMaterialTableHeader");
+extern AMaterialTableHeader g_oMaterialTableHeader;
 
 void AModelLoader::CreateMaterials()
 {

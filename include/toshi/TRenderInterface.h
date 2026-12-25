@@ -205,7 +205,7 @@ public:
     TUINT8 m_aUnk184[0xC];                             // 0x184
     TMatrixStack m_oMatrixStack;                       // 0x190..0x69F
 
-    static TRenderInterface *ms_pSingleton __asm__("_16TRenderInterface.ms_pSingleton");
+    static TRenderInterface *ms_pSingleton;
 };
 
 // The resource tree's destructor (it deletes the whole tree through

@@ -26,7 +26,7 @@
 #include "game/ASoundManager.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     : m_pOwner(a_pOwner)

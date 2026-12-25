@@ -15,7 +15,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fShieldForwardOffset;
 
 static ALinearPair s_oScrollCurve(0.0f, -0.5f);

@@ -48,21 +48,21 @@
 #include "game/AAnimationBreakpointParticles.h"
 
 extern TPString8 g_strMinifleabot;
-extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
-extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
-extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
-extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
-extern TPString8 g_strIdle1 __asm__("g_strIdle1");
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
-extern TPString8 g_strFleabotMissile __asm__("g_strFleabotMissile");
+extern TPString8 g_strJumpDown;
+extern TPString8 g_strJumpEnd;
+extern TPString8 g_strJumpUp;
+extern TPString8 g_strDustPuff;
+extern TPString8 g_strIdle1;
+extern TPString8 g_strIdleLp;
+extern TPString8 g_strFleabotMissile;
 extern TPString8 g_strDustRing;
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern TPooledString8 *g_strShoot __asm__("g_strShoot");
-extern TPooledString8 *g_strSpawn __asm__("g_strSpawn");
+extern TPString8 g_strDdtrooperExplodeDark;
+extern TPString8 g_strDdtrooperExplodeLight;
+extern AModelManager *g_pModelManager;
+extern TPooledString8 *g_strShoot;
+extern TPooledString8 *g_strSpawn;
 extern const TFLOAT g_fPi;
-extern TINT g_iFleabotJumpMaxNodes __asm__("g_iFleabotJumpMaxNodes");
+extern TINT g_iFleabotJumpMaxNodes;
 
 TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 

@@ -63,7 +63,7 @@ extern TPString8 g_strVoice;
 extern "C" TBOOL fn_7F2D8F24(TINT);
 
 // The sound manager's memory blocks (the sound block is the second).
-extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
+extern TMemory::MemBlock *g_apPoolBlocks[3];
 
 inline ASoundVoiceBuffer::ASoundVoiceBuffer()
 {
@@ -117,16 +117,16 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 // FMOD's FSOUND_SetReserved.
 extern "C" signed char fn_7F2D9D7C(TINT a_iChannel, signed char a_bReserved);
 
-void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
 // The TRB file whose "Main" symbol AVoiceData::ms_pSingleton points to,
 // and its name ("data/Sound/Sound..."; an `@sda21` load, so a single
 // pointer: the words after it are other objects).
-extern TTRB *g_pVoiceDataTRB __asm__("g_pVoiceDataTRB");
+extern TTRB *g_pVoiceDataTRB;
 
-extern const TCHAR *g_szVoiceDataFile __asm__("g_szVoiceDataFile");
+extern const TCHAR *g_szVoiceDataFile;
 
 // This unit's .sdata: the singleton, the "local" file system and its name,
 // the counter that IsCuePaused steps, and the sound folder (read by
@@ -134,8 +134,8 @@ extern const TCHAR *g_szVoiceDataFile __asm__("g_szVoiceDataFile");
 template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
 TINT ASoundManager::ms_iPauseCount = 0;
-const TCHAR *g_szLocalFileSystem __asm__("g_szLocalFileSystem") = "local";
-const TCHAR *g_szSoundPath __asm__("g_szSoundPath") = "Data/Sound/";
+const TCHAR *g_szLocalFileSystem = "local";
+const TCHAR *g_szSoundPath = "Data/Sound/";
 
 inline ASoundManager::CommandHandlers::CommandHandlers()
 {
@@ -368,27 +368,27 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedConstant()
 }
 
 // The sound definition file's block and key names (.sdata pointers).
-const TCHAR *g_szSoundKeySounds __asm__("g_szSoundKeySounds") = "Sounds";
-const TCHAR *g_szSoundKeySound __asm__("g_szSoundKeySound") = "Sound";
-const TCHAR *g_szSoundKeyVersion __asm__("g_szSoundKeyVersion") = "version";
-const TCHAR *g_szSoundKeyCategory __asm__("g_szSoundKeyCategory") = "category";
-const TCHAR *g_szSoundKeyFlags __asm__("g_szSoundKeyFlags") = "flags";
-const TCHAR *g_szSoundKeyBanks __asm__("g_szSoundKeyBanks") = "banks";
-const TCHAR *g_szSoundKeyWaves __asm__("g_szSoundKeyWaves") = "waves";
-const TCHAR *g_szSoundKeyVolumes __asm__("g_szSoundKeyVolumes") = "volumes";
-const TCHAR *g_szSoundKeyPitches __asm__("g_szSoundKeyPitches") = "pitches";
-const TCHAR *g_szSoundKeyStarts __asm__("g_szSoundKeyStarts") = "starts";
-const TCHAR *g_szSoundKeyMinDist __asm__("g_szSoundKeyMinDist") = "mindist";
-const TCHAR *g_szSoundKeyPriority __asm__("g_szSoundKeyPriority") = "priority";
-const TCHAR *g_szSoundKeyVolRand __asm__("g_szSoundKeyVolRand") = "volrand";
-const TCHAR *g_szSoundKeyPitchRand __asm__("g_szSoundKeyPitchRand") = "pitchrand";
-const TCHAR *g_szSoundKeyPlaylistType __asm__("g_szSoundKeyPlaylistType") = "playlisttype";
-const TCHAR *g_szSoundKeyVarDelays __asm__("g_szSoundKeyVarDelays") = "vardelays";
-const TCHAR *g_szSoundKeyTracks __asm__("g_szSoundKeyTracks") = "tracks";
-const TCHAR *g_szSoundKeyWeights __asm__("g_szSoundKeyWeights") = "weights";
-const TCHAR *g_szSoundKeyTrackLoop __asm__("g_szSoundKeyTrackLoop") = "trackloop";
-const TCHAR *g_szSoundKeyLoopStarts __asm__("g_szSoundKeyLoopStarts") = "loopstarts";
-const TCHAR *g_szSoundKeyId __asm__("g_szSoundKeyId") = "id";
+const TCHAR *g_szSoundKeySounds = "Sounds";
+const TCHAR *g_szSoundKeySound = "Sound";
+const TCHAR *g_szSoundKeyVersion = "version";
+const TCHAR *g_szSoundKeyCategory = "category";
+const TCHAR *g_szSoundKeyFlags = "flags";
+const TCHAR *g_szSoundKeyBanks = "banks";
+const TCHAR *g_szSoundKeyWaves = "waves";
+const TCHAR *g_szSoundKeyVolumes = "volumes";
+const TCHAR *g_szSoundKeyPitches = "pitches";
+const TCHAR *g_szSoundKeyStarts = "starts";
+const TCHAR *g_szSoundKeyMinDist = "mindist";
+const TCHAR *g_szSoundKeyPriority = "priority";
+const TCHAR *g_szSoundKeyVolRand = "volrand";
+const TCHAR *g_szSoundKeyPitchRand = "pitchrand";
+const TCHAR *g_szSoundKeyPlaylistType = "playlisttype";
+const TCHAR *g_szSoundKeyVarDelays = "vardelays";
+const TCHAR *g_szSoundKeyTracks = "tracks";
+const TCHAR *g_szSoundKeyWeights = "weights";
+const TCHAR *g_szSoundKeyTrackLoop = "trackloop";
+const TCHAR *g_szSoundKeyLoopStarts = "loopstarts";
+const TCHAR *g_szSoundKeyId = "id";
 
 // Reads every "Sound" block of the TRB file's properties into the next
 // sound definition (OpenBarnyard's LoadSoundBank, which looks the keys up

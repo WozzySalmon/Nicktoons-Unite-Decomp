@@ -19,7 +19,7 @@ public:
 // strings). Its callback slots are at +0x8 and +0xC.
 class TModelInstanceView {
 public:
-    void UpdateState() __asm__("UpdateState__17TSkeletonInstance");
+    void UpdateState();
 
     TModelMeshCountView *m_pModel;                 // 0x0
     AModelInstanceView *m_pSkeletonInstance;                // 0x4

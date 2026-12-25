@@ -12,7 +12,7 @@ extern TFLOAT g_fTexelOffsetX;
 extern TFLOAT g_fTexelOffsetY;
 
 // Never set (0): with 1, LoadLibrary loads the "16" libraries.
-extern TINT g_iUse16BitBackdrops __asm__("g_iUse16BitBackdrops");
+extern TINT g_iUse16BitBackdrops;
 
 // ---- AGUIBackdrop: a picture ----
 

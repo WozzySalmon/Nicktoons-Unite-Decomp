@@ -7,8 +7,8 @@
 #include "string.h"
 
 // The memory functions the game gives its TRB files (game/AMemoryPools.cpp).
-void *MallocPool2Too(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("MallocPool2Too__FUcUlsUlPv");
-void FreePool2Too(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("FreePool2Too__FUcPvsUlT1");
+void *MallocPool2Too(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+void FreePool2Too(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
 
 ALocaleEnumMap *ALocaleEnumMap::ms_pSingleton = TNULL;
 

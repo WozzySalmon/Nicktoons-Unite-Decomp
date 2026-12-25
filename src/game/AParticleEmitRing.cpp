@@ -14,10 +14,10 @@
 #include "game/ARandom.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strRadius __asm__("g_strRadius");
+extern TPString8 g_strRadius;
 
 // 2 * PI, in .sdata2.
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 
 TDEFINE_CLASS(AParticleEmitRing, AParticleEmitStrategy, 0x10000, 4);

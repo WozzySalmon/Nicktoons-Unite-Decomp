@@ -65,8 +65,8 @@ public:
 
     class DeviceList : public T2DList<DeviceNode> {
     public:
-        Iterator Begin() const __asm__("Begin__CQ219AInputDeviceManager10DeviceList");
-        Iterator End() const __asm__("End__CQ219AInputDeviceManager10DeviceList");
+        Iterator Begin() const;
+        Iterator End() const;
         void PushBack(DeviceNode *a_pNode);
         TBOOL IsEmpty() const;
         DeviceNode *PopFront();
@@ -105,7 +105,7 @@ public:
     void TakeVibrator(TInputDevice *a_pDevice, TINT a_iIndex);
     TINT GetPort(const ADeviceCommand &a_rCommand);
     TVibrator *GetVibrator(TInputDevice *a_pDevice);
-    void RunScript(void *a_pUnk1, void *a_pUnk2) __asm__("RunScript__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
+    void RunScript(void *a_pUnk1, void *a_pUnk2);
     static TINT Unk7F027DA0();
     // The same function called as a member with the device (APlayerManager::SetController does).
     TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__19AInputDeviceManager");

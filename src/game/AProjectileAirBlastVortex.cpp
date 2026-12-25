@@ -12,8 +12,8 @@
 #include "toshi/TString8.h"
 
 // Pooled names, filled in by another unit's TPString8Initialiser table.
-extern TPString8 g_strAirVortex __asm__("g_strAirVortex");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern TPString8 g_strAirVortex;
+extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
 

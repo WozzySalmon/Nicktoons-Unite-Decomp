@@ -22,7 +22,7 @@ public:
     ANTWorldEntity **m_apPickups; // 0x4
     TINT m_iCount;                // 0x8
 
-    static ARewardPickups *ms_pSingleton __asm__("_14ARewardPickups.ms_pSingleton");
+    static ARewardPickups *ms_pSingleton;
 };
 
 #endif

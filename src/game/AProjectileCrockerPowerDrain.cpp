@@ -31,14 +31,14 @@ extern TPString8 g_strCrockerimplodeRing;
 extern TPString8 g_strCrockerimplodeSphere;
 extern TPString8 g_strFlare;
 
-extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
+extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fTwoPi;
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 // AModelInstance's GetModelPosition with its output: the translation of the
 // model's world transform (AModelInstance.h declares it with no argument for
 // AProjectileAirBlastVortex, and both can't share the label in the class).
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
 TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 

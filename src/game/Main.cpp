@@ -40,7 +40,7 @@ public:
 // The GameCube start-up (toshi/GCInit.cpp).
 void GCInit(TINT argc, TCHAR **argv) __asm__("GCInit__Fv");
 // Frees one of the game's memory pools (game/AMemoryPools.cpp).
-void DestroyPool(TINT a_iPool) __asm__("DestroyPool__Fi");
+void DestroyPool(TINT a_iPool);
 // TString8's default allocator callback (toshi/TString.cpp reads it).
 extern T2Allocator *(*g_pfnStringAllocator)();
 

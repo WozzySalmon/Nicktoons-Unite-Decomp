@@ -24,8 +24,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 extern const TFLOAT s_afScale[2] __asm__("s_afScale");
 const TFLOAT s_afScale[2] = { 2.5f, 0.9375f };
 
-const TUINT32 g_uiDashClearColour __asm__("g_uiDashClearColour") = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
-const TUINT32 g_uiDashColour __asm__("g_uiDashColour") = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
+const TUINT32 g_uiDashClearColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
+const TUINT32 g_uiDashColour = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
 
 ADashEffect::ADashEffect()
 {

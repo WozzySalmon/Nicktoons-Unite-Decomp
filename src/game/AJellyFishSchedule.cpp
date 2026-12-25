@@ -14,7 +14,7 @@
 
 // A task list built by another unit, used as the task override list of two
 // of this unit's schedules.
-extern const AAITask g_oJellyFishInterrupt __asm__("g_oJellyFishInterrupt");
+extern const AAITask g_oJellyFishInterrupt;
 
 // The int tables after the class name: the schedule lists of the first two
 // schedules, then the five-entry list (the constructor's and

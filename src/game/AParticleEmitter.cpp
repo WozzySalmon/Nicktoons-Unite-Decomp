@@ -26,35 +26,35 @@
 #include "toshi/TRenderInterface.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strClassName __asm__("g_strClassName");
-extern TPString8 g_strMaterialName __asm__("g_strMaterialName");
-extern TPString8 g_strModel __asm__("g_strModel");
-extern TPString8 g_strCanBeCulled __asm__("g_strCanBeCulled");
-extern TPString8 g_strEmitStartTime __asm__("g_strEmitStartTime");
-extern TPString8 g_strEmitEndTime __asm__("g_strEmitEndTime");
-extern TPString8 g_strEmitRate __asm__("g_strEmitRate");
-extern TPString8 g_strEmitStrategy __asm__("g_strEmitStrategy");
-extern TPString8 g_strAnimateUVs __asm__("g_strAnimateUVs");
-extern TPString8 g_strLoopUVs __asm__("g_strLoopUVs");
-extern TPString8 g_strUVFramesPerSecond __asm__("g_strUVFramesPerSecond");
-extern TPString8 g_strNumToPreEmit __asm__("g_strNumToPreEmit");
-extern TPString8 g_strParticleLifeTime __asm__("g_strParticleLifeTime");
-extern TPString8 g_strParticleInitSpeed __asm__("g_strParticleInitSpeed");
-extern TPString8 g_strParticleInitAngle __asm__("g_strParticleInitAngle");
-extern TPString8 g_strParticleInitAngularSpeed __asm__("g_strParticleInitAngularSpeed");
-extern TPString8 g_strParticleInitColour __asm__("g_strParticleInitColour");
-extern TPString8 g_strParticleSize __asm__("g_strParticleSize");
-extern TPString8 g_strAffector __asm__("g_strAffector");
-extern TPString8 g_strUV __asm__("g_strUV");
-extern TPString8 g_strSyncToEmitterPos __asm__("g_strSyncToEmitterPos");
-extern TPString8 g_strMaxEmitCount __asm__("g_strMaxEmitCount");
-extern TPString8 g_strBillboard __asm__("g_strBillboard");
-extern TPString8 g_strDisableAmbientEffect __asm__("g_strDisableAmbientEffect");
-extern TPString8 g_strAxis __asm__("g_strAxis");
+extern TPString8 g_strClassName;
+extern TPString8 g_strMaterialName;
+extern TPString8 g_strModel;
+extern TPString8 g_strCanBeCulled;
+extern TPString8 g_strEmitStartTime;
+extern TPString8 g_strEmitEndTime;
+extern TPString8 g_strEmitRate;
+extern TPString8 g_strEmitStrategy;
+extern TPString8 g_strAnimateUVs;
+extern TPString8 g_strLoopUVs;
+extern TPString8 g_strUVFramesPerSecond;
+extern TPString8 g_strNumToPreEmit;
+extern TPString8 g_strParticleLifeTime;
+extern TPString8 g_strParticleInitSpeed;
+extern TPString8 g_strParticleInitAngle;
+extern TPString8 g_strParticleInitAngularSpeed;
+extern TPString8 g_strParticleInitColour;
+extern TPString8 g_strParticleSize;
+extern TPString8 g_strAffector;
+extern TPString8 g_strUV;
+extern TPString8 g_strSyncToEmitterPos;
+extern TPString8 g_strMaxEmitCount;
+extern TPString8 g_strBillboard;
+extern TPString8 g_strDisableAmbientEffect;
+extern TPString8 g_strAxis;
 
 // The shortest particle life (a frame at 30 frames a second); the variable
 // is in another unit's .sdata.
-extern TFLOAT g_fMinParticleLifeTime __asm__("g_fMinParticleLifeTime");
+extern TFLOAT g_fMinParticleLifeTime;
 
 // The scales of the initial colour's red, green, blue and alpha (all 1.0f;
 // defined at the end of the file so they are loaded from .sdata2).

@@ -22,7 +22,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern const TPString8 g_strGhostDeath __asm__("g_strGhostDeath");
+extern const TPString8 g_strGhostDeath;
 
 // The schedules' task tables have external linkage and are first declared
 // without a size: InitialiseClass reaches the 8-byte one (in .sdata2) with

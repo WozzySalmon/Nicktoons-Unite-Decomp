@@ -28,8 +28,8 @@
 
 // Data outside this unit.
 // The used entries of the TRB material table (the second word is unused here).
-extern TINT g_aiNumUsedMaterials[] __asm__("g_aiNumUsedMaterials");
-extern TMutex *g_pModelLoaderMutex __asm__("g_pModelLoaderMutex");
+extern TINT g_aiNumUsedMaterials[];
+extern TMutex *g_pModelLoaderMutex;
 extern void (*g_pfnMaterialCallback)(void *, void *, void *) __asm__("g_pfnMaterialCallback");
 extern TBOOL (*g_pfnTextureCallback)(void *, void *) __asm__("_6TModel.ms_cbModelLoaderTRB");
 
@@ -40,13 +40,13 @@ TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader
                                AModelLoader::DeinitialiseClass, 0x10000, sizeof(AModelLoader), 4);
 // The TRB material table of 100 entries and the 512 material records.
 AMaterialTableEntry s_aMaterialEntries[100] __asm__("g_aMaterialTable");
-TUnk7F05EDC4 g_iModelMatricesReady __asm__("g_iModelMatricesReady");
-AModelLoader::AMaterialNode s_aNodes[0x200] __asm__("s_aNodes");
+TUnk7F05EDC4 g_iModelMatricesReady;
+AModelLoader::AMaterialNode s_aNodes[0x200];
 // The 0x20-byte .bss object that follows the material node array (its end).
-TUINT8 s_aFrameTextures[0x20] __asm__("s_aFrameTextures");
-static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials __asm__("s_oFreeMaterials");
-static T2DList<AModelLoader::AMaterialNode> s_oMaterialList __asm__("s_oMaterialList");
-static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList __asm__("s_oRefList");
+TUINT8 s_aFrameTextures[0x20];
+static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials;
+static T2DList<AModelLoader::AMaterialNode> s_oMaterialList;
+static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList;
 
 // The first global symbol of the unit names its two static initialiser
 // wrappers (_GLOBAL_.I/.D.GetClass), as in the original.
@@ -55,12 +55,12 @@ TClass *AModelLoader::GetClass() const { return &ms_oClass; }
 // After GetClass: as the first global definition, the specialisation would
 // name the static initialiser wrappers instead of GetClass.
 template <> AModelLoader *TSingleton<AModelLoader>::ms_pSingleton = TNULL;
-TINT s_iNumRefNodes __asm__("s_iNumRefNodes") = 10;
-TMaterial *s_pDefaultMaterial __asm__("s_pDefaultMaterial") = TNULL;
+TINT s_iNumRefNodes = 10;
+TMaterial *s_pDefaultMaterial = TNULL;
 // The materials made with blend mode 5/4/3 when their texture has alpha.
-const TCHAR *s_apNames[2] __asm__("s_apNames") = { "SB_VolLight", "SB_Caustics" };
+const TCHAR *s_apNames[2] = { "SB_VolLight", "SB_Caustics" };
 // A zero word after the names that no code reads.
-TINT s_iUnusedWord __asm__("s_iUnusedWord") = 0;
+TINT s_iUnusedWord = 0;
 
 TObject *AModelLoader::CreateTObject() { return new AModelLoader(); }
 TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AModelLoader(); }

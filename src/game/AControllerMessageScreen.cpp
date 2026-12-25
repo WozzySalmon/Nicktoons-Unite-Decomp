@@ -18,7 +18,7 @@
 #include "game/AControllerRemovedState.h"
 #include "toshi/TInputGCDeviceController.h"
 
-extern const TCHAR *g_apszFrameStyle[] __asm__("g_apszFrameStyle");
+extern const TCHAR *g_apszFrameStyle[];
 
 AControllerMessageScreen::AControllerMessageScreen(AInGameMainMenuState *a_pState, ADeviceCommand a_oCommand)
     : AInGameMenuScreen(a_pState, 0), m_oCommand(a_oCommand), m_pText(TNULL), m_pGlow(TNULL), m_pBox(TNULL),

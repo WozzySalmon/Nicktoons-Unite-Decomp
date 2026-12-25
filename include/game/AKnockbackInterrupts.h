@@ -9,6 +9,6 @@ struct AKnockbackInterrupts {
     TINT m_aiUnk[2];
 };
 
-extern const AKnockbackInterrupts g_oKnockbackInterrupts __asm__("g_oKnockbackInterrupts");
+extern const AKnockbackInterrupts g_oKnockbackInterrupts;
 
 #endif

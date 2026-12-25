@@ -16,7 +16,7 @@
 #include "game/AFreeCamera.h"
 #include "game/AStaticMesh.h"
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(APropPrismMain, AWorldPropStatic, 0x10000, 16);
 

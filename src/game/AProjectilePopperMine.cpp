@@ -28,7 +28,7 @@ extern TPString8 g_strPopperMineExplodeDark;
 extern TPString8 g_strPopperMineExplodeLight;
 extern TPString8 g_strPopperMineShockwave;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 // Degrees to radians. An inline, because the original multiplies the two
 // constants at run time (each function has its own copy of pi / 180 in its

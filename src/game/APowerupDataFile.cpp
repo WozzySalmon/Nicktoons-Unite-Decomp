@@ -8,7 +8,7 @@
 #include "toshi/TMemory.h"
 #include "game/ATimmyWeapon.h"
 
-TTRB *s_pTRB __asm__("s_pTRB") = TNULL;
+TTRB *s_pTRB = TNULL;
 void *s_pPowerupData __asm__("g_pfPowerupData") = TNULL;
 
 void LoadPowerupData(const TCHAR *a_szFile)

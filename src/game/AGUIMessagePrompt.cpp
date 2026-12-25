@@ -25,7 +25,7 @@
 
 // ---- AGUIMessagePrompt: the button prompt ----
 
-extern const TCHAR *g_apszFrameStyle[] __asm__("g_apszFrameStyle");
+extern const TCHAR *g_apszFrameStyle[];
 
 AGUIMessagePrompt::AGUIMessagePrompt()
     : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, g_apszFrameStyle),

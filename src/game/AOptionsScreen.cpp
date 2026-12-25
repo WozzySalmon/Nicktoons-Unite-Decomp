@@ -12,7 +12,7 @@
 #include "toshi/T2Locale.h"
 
 // The fourth option.
-extern TINT g_iRibbonShotCheat __asm__("g_iRibbonShotCheat");
+extern TINT g_iRibbonShotCheat;
 
 AOptionsScreen::AOptionsScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 5)

@@ -767,7 +767,7 @@ TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 #include "game/AAINetworkProbeEntity.h"
 
 // cos(50 degrees), read from .sdata2 and negated at run time.
-extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
+extern const TFLOAT g_fProbeGroundCos;
 
 // The link builder's ground search: only floors flatter than 50 degrees.
 // The original's vtable (_vt.22AAINetworkGroundFilter) has a null destructor slot.
@@ -972,7 +972,7 @@ void AAINetwork::DeleteNodeAutoLinks(AAINode *a_pNode)
     }
 }
 
-extern const TFLOAT g_fNearbyNodeRangeSq __asm__("g_fNearbyNodeRangeSq");
+extern const TFLOAT g_fNearbyNodeRangeSq;
 
 void AAINetwork::FindUnlinkedNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby)
 {
@@ -1023,7 +1023,7 @@ static TFLOAT s_fMaxArea = 4.0f;
 
 // The distance within which a node stops PlaceNodeOnTriangle placing another (read
 // from .sdata2).
-extern const TFLOAT g_fPlaceNodeRange __asm__("g_fPlaceNodeRange");
+extern const TFLOAT g_fPlaceNodeRange;
 
 static inline void SetPosition(AAINode *a_pNode, const TVector4 &a_rPosition) { a_pNode->m_vPosition = a_rPosition; }
 

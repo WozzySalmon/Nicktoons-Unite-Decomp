@@ -12,8 +12,8 @@ class ANTWorldEntity;
 class AMotorComponentView : public AMotorComponent {
 public:
     // The ground motor's first two own functions (slots 47 and 48).
-    virtual void ClearPush() __asm__("ClearPush__18AGndMotorComponent");
-    virtual void SetSkiddingDisabled(TINT a_iDisabled) __asm__("SetSkiddingDisabled__18AGndMotorComponentb");
+    virtual void ClearPush();
+    virtual void SetSkiddingDisabled(TINT a_iDisabled);
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24

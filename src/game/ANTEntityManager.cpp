@@ -25,14 +25,14 @@
 #include "toshi/TTRB.h"
 #include "toshi/TStringManager.h"
 
-extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
-extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("FreePool2__FUcPvsUlT1");
+extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *);
+extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *);
 extern void *AStaticMeshItem_Construct(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("ScaleBoundingRadius__14AModelInstancef");
 extern void GetEnemyClass(TINT a_iKey);
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern const TFLOAT g_afBoundingRadiusScales[2] __asm__("g_afBoundingRadiusScales");
+extern AModelManager *g_pModelManager;
+extern const TFLOAT g_afBoundingRadiusScales[2];
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 

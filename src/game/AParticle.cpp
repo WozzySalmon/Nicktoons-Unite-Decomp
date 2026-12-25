@@ -15,7 +15,7 @@ TDEFINE_CLASS(AParticle, TObject, 0x10000, 16);
 // constant to GCC (a TColor here; the real expression is unknown). It is a
 // plain word: read from a TColor, the load is scheduled before the float
 // constants' in the constructor, which the original's isn't.
-static TUINT32 s_uiStartColour __asm__("s_uiStartColour") = TColor(0xFFFFFFFF).m_uiValue;
+static TUINT32 s_uiStartColour = TColor(0xFFFFFFFF).m_uiValue;
 
 AParticle::AParticle()
 {

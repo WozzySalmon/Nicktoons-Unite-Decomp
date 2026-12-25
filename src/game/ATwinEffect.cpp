@@ -32,7 +32,7 @@ extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
 extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
 extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
 extern AGameplayData *g_pGameplayData __asm__("g_pGameplayData");
-extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
+extern TPString8 g_strLaserExplosion;
 extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
 extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosion");
 extern TPString8 g_strPlanktonLaserFlash __asm__("g_strPlanktonLaserFlash");

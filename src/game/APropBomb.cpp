@@ -34,17 +34,17 @@
 #include "game/AIceCube.h"
 #include "game/APropInteractable.h"
 
-extern TPString8 g_strBubbleBomb __asm__("g_strBubbleBomb");
+extern TPString8 g_strBubbleBomb;
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 extern TFLOAT sinf(TFLOAT a_fUnk) __asm__("sinf");
 
-extern TPString8 g_strBubbleBombCharged __asm__("g_strBubbleBombCharged");
+extern TPString8 g_strBubbleBombCharged;
 
-extern TPString8 g_strBubbleBombExplosion __asm__("g_strBubbleBombExplosion");
+extern TPString8 g_strBubbleBombExplosion;
 
 static const TFLOAT s_fPickupScale0 = 0.9f;
 

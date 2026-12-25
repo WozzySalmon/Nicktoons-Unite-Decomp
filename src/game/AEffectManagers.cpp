@@ -57,10 +57,10 @@ public:
     virtual ~AExplosionManagerView();
 };
 
-extern AIceCubeManagerView *g_pIceCubeManager __asm__("g_pIceCubeManager");
+extern AIceCubeManagerView *g_pIceCubeManager;
 extern ACrystalPoolView *g_pCrystalPool __asm__("_t10TSingleton1Z12ACrystalPool.ms_pSingleton");
 extern AWaterSplashManagerView *g_pWaterSplashManager __asm__("_t10TSingleton1Z19AWaterSplashManager.ms_pSingleton");
-extern AFollowerEffectManagerView *g_pFollowerEffectManager __asm__("g_pFollowerEffectManager");
+extern AFollowerEffectManagerView *g_pFollowerEffectManager;
 extern AGlowManagerViewPart *g_pGlowManager __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
 extern AShadowManagerViewPart *g_pShadowManager __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
 extern APowerupEffectManagerView *g_pPowerupEffectManager __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");

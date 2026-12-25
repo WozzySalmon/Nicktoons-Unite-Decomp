@@ -18,9 +18,9 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AAnimationBreakpointParticles.h"
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
 
 // The pooled "head_stars" and "head_stars_orbit" (game/APooledStrings.cpp).
 extern TPString8 g_strHeadStars;

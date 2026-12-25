@@ -13,8 +13,8 @@
 #include "game/AZombieSchedule.h"
 
 // Interrupt lists built by other units, in .sdata2.
-extern const TINT g_aiZombieInterrupts[2] __asm__("g_aiZombieInterrupts");
-extern const TINT g_iZombieStunnedInterrupt __asm__("g_iZombieStunnedInterrupt");
+extern const TINT g_aiZombieInterrupts[2];
+extern const TINT g_iZombieStunnedInterrupt;
 
 // The task lists, in the order they appear in the original's .rodata.
 extern const AAITask s_aAZombieScheduleWanderTasks[3] = {

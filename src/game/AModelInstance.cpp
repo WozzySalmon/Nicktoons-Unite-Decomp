@@ -79,7 +79,7 @@ static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_r
     return a_rPlane.x * a_rPoint.x + a_rPlane.y * a_rPoint.y + a_rPlane.z * a_rPoint.z - a_rPlane.w;
 }
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject);
 
@@ -96,13 +96,13 @@ void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject
         RenderWithSkin(a_pInstance, a_pObject);
 }
 
-extern TINT g_iModelMatricesReady __asm__("g_iModelMatricesReady");
+extern TINT g_iModelMatricesReady;
 
-extern TMatrix44 g_mRotatedTransform __asm__("g_mRotatedTransform");
+extern TMatrix44 g_mRotatedTransform;
 
-extern TMatrix44 g_mModelToWorld __asm__("g_mModelToWorld");
+extern TMatrix44 g_mModelToWorld;
 
-extern TMatrix44 g_mWorldToModel __asm__("g_mWorldToModel");
+extern TMatrix44 g_mWorldToModel;
 
 // Builds a matrix that looks along a direction (LookAlong).
 void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir);

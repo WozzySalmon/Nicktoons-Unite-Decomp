@@ -170,6 +170,6 @@ struct ABossData {
     ABossEffectTuning *m_pEffects; // 0x10: the aiming values read by the pulse grenade
 };
 
-extern ABossData *g_pBossData __asm__("g_pBossData");
+extern ABossData *g_pBossData;
 
 #endif

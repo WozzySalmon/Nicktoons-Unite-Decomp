@@ -13,7 +13,7 @@
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousPlankton, AShield, 0x10000, 1);
 
-extern TPString8 g_strFxPlanktonshield __asm__("g_strFxPlanktonshield");
+extern TPString8 g_strFxPlanktonshield;
 extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk)

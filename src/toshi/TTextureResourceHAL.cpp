@@ -17,7 +17,7 @@
 
 // DMA and the GX calls this unit makes; address names, as no Toshi
 // decompilation gives them one.
-extern TTextureFactoryHAL *g_pTextureFactory __asm__("g_pTextureFactory");
+extern TTextureFactoryHAL *g_pTextureFactory;
 
 void TTextureResourceHAL::Destruct(TINT a_iFlag)
 {

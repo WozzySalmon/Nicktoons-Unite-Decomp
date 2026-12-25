@@ -44,31 +44,31 @@
 #include "game/AProjectileDebris.h"
 #include "game/AIceCube.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TFLOAT g_fEpsilon;
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi"); // 2 pi
+extern const TFLOAT g_fTwoPi; // 2 pi
 
-extern const TVector4 g_vPropPulseColour __asm__("g_vPropPulseColour"); // the glow colour
+extern const TVector4 g_vPropPulseColour; // the glow colour
 
 TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf"); // cos
 
-extern TPString8 g_strAnimShake __asm__("g_strAnimShake");
+extern TPString8 g_strAnimShake;
 
-extern TPString8 g_strExplosionBarrel __asm__("g_strExplosionBarrel");
+extern TPString8 g_strExplosionBarrel;
 
-extern TPString8 g_strExplosionGlass __asm__("g_strExplosionGlass");
+extern TPString8 g_strExplosionGlass;
 
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeDark;
 
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
+extern TPString8 g_strDdtrooperExplodeLight;
 
 // Helpers in other units (names from their addresses).
 
@@ -85,15 +85,15 @@ TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TI
 
 TINT GetRandomInt(TINT a_iMin, TINT a_iMax);
 
-TINT GetAttackPlayer(TINT a_iUnk) __asm__("GetAttackPlayer__Fi");
+TINT GetAttackPlayer(TINT a_iUnk);
 
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
+TBOOL IsPlayerAttack(TINT a_iUnk);
 
-TBOOL IsAttack(TINT a_iUnk) __asm__("IsAttack__Fi");
+TBOOL IsAttack(TINT a_iUnk);
 
-TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
+TBOOL IsPropAttack(TINT a_iUnk);
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi"); // an attack's damage
+TINT GetAttackDamage(TINT a_iUnk); // an attack's damage
 
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf"); // sqrt
 

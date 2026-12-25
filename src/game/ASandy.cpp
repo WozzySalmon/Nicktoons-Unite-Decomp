@@ -68,9 +68,9 @@ TClass ASandy::ms_oClass("ASandy", &AFriendEntity::ms_oClass, ASandy::CreateTObj
 
 // Sandy's animation names, and the colour of her icon (set by the static
 // initialiser, after the strings).
-static TPString8Static s_strEscortIdleLp __asm__("s_strEscortIdleLp") = "escort_idle_lp";
-static TPString8Static s_strFollowMe __asm__("s_strFollowMe") = "follow_me";
-static TPString8Static s_strIdleLp __asm__("s_strIdleLp") = "idle_lp";
+static TPString8Static s_strEscortIdleLp = "escort_idle_lp";
+static TPString8Static s_strFollowMe = "follow_me";
+static TPString8Static s_strIdleLp = "idle_lp";
 static TINT s_iIconColour __asm__("s_iIconColour_ASandy") = TColor(0xFFC4007F).m_uiValue;
 
 ASandy::ASandy(const TCHAR *a_szName)
@@ -255,8 +255,8 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 }
 
 // The node search of IsPathOffNetwork: at most 10 nodes within 6.0 of a waypoint.
-static TINT s_iWaypointMaxNodes __asm__("s_iWaypointMaxNodes") = 10;
-static TFLOAT s_fWaypointNodeRange __asm__("s_fWaypointNodeRange") = 6.0f;
+static TINT s_iWaypointMaxNodes = 10;
+static TFLOAT s_fWaypointNodeRange = 6.0f;
 
 TBOOL ASandy::IsPathOffNetwork()
 {

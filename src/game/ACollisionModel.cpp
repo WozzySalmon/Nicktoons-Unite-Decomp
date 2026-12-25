@@ -188,7 +188,7 @@ class ACollisionModelSet {
 public:
     ACollisionModelSet();
     virtual ~ACollisionModelSet();
-    TINT Size() __asm__("Size__18ACollisionModelSet");
+    TINT Size();
     ACollisionModel **At(TINT a_iIndex);
     void Clear();
     void PushBack(ACollisionModel **a_ppItem);
@@ -201,10 +201,10 @@ public:
     TINT m_iUnk8C;                  // 0x8C
 };
 
-extern ACollisionQuery *g_pCollisionQuery __asm__("g_pCollisionQuery");
+extern ACollisionQuery *g_pCollisionQuery;
 
 // FLT_MAX (in .sdata2).
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
@@ -390,8 +390,8 @@ public:
 void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 // The three axes, for the side of the box a sweep hit.
-extern const TVector4 *const s_apAxes[3] __asm__("s_apAxes");
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern const TVector4 *const s_apAxes[3];
+extern const TFLOAT g_fEpsilon;
 
 TBOOL TMath_RayVsTriangle(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
                   TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");

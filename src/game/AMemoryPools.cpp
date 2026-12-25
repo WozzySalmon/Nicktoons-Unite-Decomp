@@ -7,8 +7,8 @@
 #include "toshi/TTRB.h"
 
 // The virtual-memory area that main.dol maps (address and size).
-extern void *g_pVirtualMemory __asm__("g_pVirtualMemory");
-extern TUINT g_uiVirtualMemorySize __asm__("g_uiVirtualMemorySize");
+extern void *g_pVirtualMemory;
+extern TUINT g_uiVirtualMemorySize;
 
 // Returns 1 (toshi/TMemory.cpp); the pools start with it until created.
 TMemory::MemBlock *Unk7F29C820() __asm__("fn_7F29C820");
@@ -28,8 +28,8 @@ static const APoolInfo s_aPools[3] = {
 // Not used by any code left in the game.
 TINT g_iUnk8019562C __asm__("lbl_8019562C") = 1;
 
-TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks") = { Unk7F29C820(), Unk7F29C820(), Unk7F29C820() };
-AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("g_aPoolAllocators");
+TMemory::MemBlock *g_apPoolBlocks[3] = { Unk7F29C820(), Unk7F29C820(), Unk7F29C820() };
+AMemoryPoolAllocator g_aPoolAllocators[3];
 
 void CreatePool(TINT a_iPool);
 void DestroyPool(TINT a_iPool);

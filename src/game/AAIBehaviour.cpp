@@ -33,17 +33,17 @@ extern const TFLOAT g_fFollowRadiusMax;
 
 extern const TINT g_iMaxInt;
 
-TBOOL IsAttack(TINT a_iId) __asm__("IsAttack__Fi");
+TBOOL IsAttack(TINT a_iId);
 
 APlayerEntity *GetLeastFollowedPlayer(APlayerManager *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("GetLeastFollowedPlayer__14APlayerManageriPii");
 
 TINT GetClosestSlot(APlayerManager *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("GetClosestSlot__14APlayerManageriRC8TVector4");
 
-TFLOAT GetAngleDegrees(TVector4 &a_rvDirection) __asm__("GetAngleDegrees__FR8TVector4");
+TFLOAT GetAngleDegrees(TVector4 &a_rvDirection);
 
-void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("GetDirectionFromAngle__FR8TVector4f");
+void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk);
 
-TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("HasLineOfSight__FP14ANTWorldEntityRC8TVector4T0f");
+TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk);
 
 ANTWorldEntity *GetClosestPlayer(APlayerManager *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("GetClosestPlayer__14APlayerManagerRC8TVector4i");
 

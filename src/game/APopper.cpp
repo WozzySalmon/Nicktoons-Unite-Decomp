@@ -26,39 +26,39 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TPString8 g_strPopper __asm__("g_strPopper");
+extern TPString8 g_strPopper;
 
-extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeDark;
 
-extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
+extern TPString8 g_strDdtrooperExplodeLight;
 
-extern TPString8 g_strFacing __asm__("g_strFacing");
+extern TPString8 g_strFacing;
 
-extern TPString8 g_strFastMissile __asm__("g_strFastMissile");
+extern TPString8 g_strFastMissile;
 
-extern TPString8 g_strIdle1 __asm__("g_strIdle1");
+extern TPString8 g_strIdle1;
 
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strIdleLp;
 
-extern TPString8 g_strRecoil __asm__("g_strRecoil");
+extern TPString8 g_strRecoil;
 
-extern TPString8 g_strSlowMissile __asm__("g_strSlowMissile");
+extern TPString8 g_strSlowMissile;
 
-extern TPString8 g_strStunnedFlinch __asm__("g_strStunnedFlinch");
+extern TPString8 g_strStunnedFlinch;
 
-extern TPString8 g_strStunnedLp __asm__("g_strStunnedLp");
+extern TPString8 g_strStunnedLp;
 
-extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
+extern TPString8 g_strTurnLeft;
 
-extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
+extern TPString8 g_strTurnRight;
 
-extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
+extern TPString8 g_strWalkLp;
 
-extern TPooledString8 *g_strShootLeft __asm__("g_strShootLeft");
+extern TPooledString8 *g_strShootLeft;
 
-extern TPooledString8 *g_strShootRight __asm__("g_strShootRight");
+extern TPooledString8 *g_strShootRight;
 
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fHalfPi;
 
 static TPString8Static s_strSoundImpact __asm__("s_strSoundImpact_APopper") = "SoundImpact";
 

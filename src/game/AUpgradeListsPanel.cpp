@@ -22,7 +22,7 @@
 // (g_fShakeAngle and g_fShakeOffset).
 AWanderingValue g_oUpgradeTextWander(8.0f, 2.0f, 2.0f, 30.0f);
 TFLOAT g_fShakeAngle __asm__("g_fShakeAngle") = 0.0f;
-TFLOAT g_fShakeOffset __asm__("g_fShakeOffset") = 0.0f;
+TFLOAT g_fShakeOffset = 0.0f;
 
 // Two random offsets in [-1, 1) for the drawing of the text. Inline: only
 // the drawing callback's address is taken, so GCC writes it out at the end

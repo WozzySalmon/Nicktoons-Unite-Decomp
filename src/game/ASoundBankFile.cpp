@@ -55,8 +55,8 @@ public:
     virtual TBOOL ToNative(const TString8 &a_rcPath, TNativeFileInfo &a_rOutInfo) = 0;
 };
 
-extern ASoundFileSystem *g_pSoundFileSystem __asm__("g_pSoundFileSystem");
-extern TINT g_iNoSample __asm__("g_iNoSample");
+extern ASoundFileSystem *g_pSoundFileSystem;
+extern TINT g_iNoSample;
 
 // Gives the other threads and the loading screen their turn while FMOD works.
 #define SOUNDBANK_WAIT() \

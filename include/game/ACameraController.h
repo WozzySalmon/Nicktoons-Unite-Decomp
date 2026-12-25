@@ -248,7 +248,7 @@ public:
     TFLOAT m_fRegionBlend; // 0x54C
     TINT m_aiVibrations[4]; // 0x550
 
-    static ACameraController *ms_pSingleton __asm__("_17ACameraController.ms_pSingleton");
+    static ACameraController *ms_pSingleton;
 };
 
 inline ACameraControllerSingleton::ACameraControllerSingleton() { ACameraController::ms_pSingleton = static_cast<ACameraController *>(this); }

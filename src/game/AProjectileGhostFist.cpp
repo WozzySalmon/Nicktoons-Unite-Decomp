@@ -8,11 +8,11 @@
 #include "game/AProjectileGhostFist.h"
 
 // The two 4-byte objects the effect creators take as TPString8 names.
-extern TPString8 g_strGhostfistStartrail __asm__("g_strGhostfistStartrail");
-extern TPString8 g_strGhostfistStartrailcharged __asm__("g_strGhostfistStartrailcharged");
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern TPString8 g_strGhostfistStartrail;
+extern TPString8 g_strGhostfistStartrailcharged;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fTwoPi;
+extern const TQuaternion g_oIdentityQuat;
 
 TDEFINE_CLASS(AProjectileGhostFist, AProjectile, 0x10000, 16);
 

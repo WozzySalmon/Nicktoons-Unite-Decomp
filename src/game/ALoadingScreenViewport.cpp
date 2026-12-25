@@ -41,41 +41,41 @@ void Unk8003DFD0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3);
 
 extern "C" void GXInitTexCacheRegion(TUINT8 *a_pRegion, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
 
-extern TUINT8 g_aTexCacheRegions[] __asm__("g_aTexCacheRegions");
+extern TUINT8 g_aTexCacheRegions[];
 
-extern TUINT8 g_aFrameTexRegions[] __asm__("g_aFrameTexRegions");
+extern TUINT8 g_aFrameTexRegions[];
 
-extern TUINT8 g_aBackFrameTexRegion[] __asm__("g_aBackFrameTexRegion");
+extern TUINT8 g_aBackFrameTexRegion[];
 
 // The settings of the screen copy (the loading screen turns it on): the four
 // optional blur passes and their offsets.
-extern TINT g_iScreenEffectsOn __asm__("g_iScreenEffectsOn");
+extern TINT g_iScreenEffectsOn;
 
-extern TINT g_iScreenEffectsAlt __asm__("g_iScreenEffectsAlt");
+extern TINT g_iScreenEffectsAlt;
 
-extern TINT g_iBlurOn __asm__("g_iBlurOn");
+extern TINT g_iBlurOn;
 
-extern TFLOAT g_fBlurOffset4 __asm__("g_fBlurOffset4");
+extern TFLOAT g_fBlurOffset4;
 
-extern TINT g_iBlurPass3On __asm__("g_iBlurPass3On");
+extern TINT g_iBlurPass3On;
 
-extern TFLOAT g_fBlurOffset3 __asm__("g_fBlurOffset3");
+extern TFLOAT g_fBlurOffset3;
 
-extern TINT g_iBlurPass2On __asm__("g_iBlurPass2On");
+extern TINT g_iBlurPass2On;
 
-extern TFLOAT g_fBlurOffset2 __asm__("g_fBlurOffset2");
+extern TFLOAT g_fBlurOffset2;
 
-extern TINT g_iBlurPass1On __asm__("g_iBlurPass1On");
+extern TINT g_iBlurPass1On;
 
-extern TFLOAT g_fBlurOffset1 __asm__("g_fBlurOffset1");
+extern TFLOAT g_fBlurOffset1;
 
 // The texture region callback EndSKU replaces while it draws.
 void *g_pfnOldTexRegionCallback;
 
 // The two texture objects of the screen's halves and their cache regions.
-extern TUINT8 s_aFrameTextures[2][0x20] __asm__("s_aFrameTextures");
+extern TUINT8 s_aFrameTextures[2][0x20];
 
-extern TUINT8 g_aBackFrameTexture[] __asm__("g_aBackFrameTexture");
+extern TUINT8 g_aBackFrameTexture[];
 
 void *Unk8003CBD0(void *a_pCallback) __asm__("fn_8003CBD0");
 

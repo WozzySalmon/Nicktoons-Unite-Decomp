@@ -26,12 +26,12 @@
 #include "game/ACollisionHitView.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
-extern TPString8 g_strFlashPickupCommon __asm__("g_strFlashPickupCommon");
-extern TPString8 g_strFlashPickupHealth __asm__("g_strFlashPickupHealth");
-extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
-extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
-extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
-extern AGameplayData *g_pGameplayData __asm__("g_pGameplayData");
+extern TPString8 g_strFlashPickupCommon;
+extern TPString8 g_strFlashPickupHealth;
+extern TPString8 g_strFlashPickupMisc;
+extern TPString8 g_strFlashPickupPower;
+extern TPString8 g_strFlashPickupToken;
+extern AGameplayData *g_pGameplayData;
 extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
 extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
 extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosion");

@@ -15,7 +15,7 @@ class AAILink;
 class ANTWorldEntity;
 
 // The debug buttons' frame style (game/ADebugButton.cpp).
-extern const AGUIFrameStyle g_oDebugButtonStyle __asm__("g_oDebugButtonStyle");
+extern const AGUIFrameStyle g_oDebugButtonStyle;
 
 // The debug button of the AI network editor (0xDC bytes, code in
 // game/ADebugButton.cpp): a GUI element with a
@@ -165,7 +165,7 @@ public:
     // Finds the node or link under the pointer.
     void UpdateHover();
 
-    static TINT ms_iNumInstances __asm__("_23AAINetworkCreationState.ms_iNumInstances");
+    static TINT ms_iNumInstances;
 
     TINT m_iMode;                              // 0x58
     AFreeCamera *m_pCamera;                    // 0x5C

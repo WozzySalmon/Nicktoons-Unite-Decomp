@@ -74,9 +74,9 @@ public:
     AMaterialLibrary *LoadTextures(TTRB *a_pTRB, const TCHAR *a_szName);
     AMaterialLibraryTexture *FindTexture(const TCHAR *a_szName, AMaterialLibrary **a_ppFile, TINT *a_piIndex);
 
-    static AMaterialLibraryManagerList *ms_pSingleton __asm__("_27AMaterialLibraryManagerList.ms_pSingleton");
+    static AMaterialLibraryManagerList *ms_pSingleton;
     // 0 or 1: the textures a file shares with an earlier one are skipped.
-    static TINT ms_iTextureNameCheck __asm__("_27AMaterialLibraryManagerList.ms_iTextureNameCheck");
+    static TINT ms_iTextureNameCheck;
 
     TINT m_iUnk00;                   // 0x0
     T2DList<AMaterialLibrary> m_oFiles;  // 0x4

@@ -43,7 +43,7 @@ struct ACollisionMaskName {
     TINT m_iValue;         // 0x4
 };
 
-extern const ACollisionMaskName g_aCollisionMaskNames[] __asm__("g_aCollisionMaskNames");
+extern const ACollisionMaskName g_aCollisionMaskNames[];
 const ACollisionMaskName g_aCollisionMaskNames[] = {
     { "CollisionMask_Allies", 0x1 },
     { "CollisionMask_Enemies", 0x2 },

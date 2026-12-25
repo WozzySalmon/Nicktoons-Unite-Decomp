@@ -71,7 +71,7 @@ public:
     virtual ~ATerrainInterface();
 
     virtual void DestroyResource();
-    void DestroyStaticCache() __asm__("DestroyStaticCache__Fv");
+    void DestroyStaticCache();
 
     static TSTRIPPED const TCHAR *UnkStripped1();
     static TSTRIPPED const TCHAR *UnkStripped2();

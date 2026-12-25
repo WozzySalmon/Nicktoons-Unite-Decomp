@@ -16,7 +16,7 @@ inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResou
 #include "toshi/TVector2.h"
 
 // The ring's effect name (a pooled string set elsewhere).
-extern TPString8 g_strFlareFlash __asm__("g_strFlareFlash");
+extern TPString8 g_strFlareFlash;
 
 // Two colour words set by this unit's static initialiser; nothing reads them.
 class APackedColourConstant {

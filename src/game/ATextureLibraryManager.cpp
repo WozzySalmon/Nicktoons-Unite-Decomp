@@ -87,7 +87,7 @@ public:
     ATexture();
     ~ATexture();
     void Init(const void *a_pEntry) __asm__("Init__8ATexturePv");
-    void Destroy() __asm__("Destroy__8ATexture");
+    void Destroy();
 
     TINT m_iUnk0;
     TINT m_iUnk4;

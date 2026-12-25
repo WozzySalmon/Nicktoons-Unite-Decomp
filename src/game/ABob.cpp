@@ -44,20 +44,20 @@
 #include "game/APlayerInputComponent.h"
 
 // The pooled names of the two Bob models (normal and costume).
-extern TPString8 g_strBob __asm__("g_strBob");
+extern TPString8 g_strBob;
 
-extern TPString8 g_strBobcs __asm__("g_strBobcs");
+extern TPString8 g_strBobcs;
 
 // The two ribbon-effect names the karate trail is built with.
-extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
+extern TPString8 g_strJumpSlam;
 
 extern TINT g_iUseCutsceneModels;
 
 extern TINT g_iSoakAnywhere;
 
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fHalfPi;
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fPi;
 
 // The pooled "drip_water" (game/APooledStrings.cpp).
 extern TPString8 g_strDripWater;
@@ -69,15 +69,15 @@ extern TPString8 g_strFireBubbles;
 extern TFLOAT g_fKarateMovingSpeed;
 
 // The pooled names of the shared turn and step animations.
-extern TPString8 g_strJumpDownKarateSTATIC __asm__("g_strJumpDownKarateSTATIC");
+extern TPString8 g_strJumpDownKarateSTATIC;
 
-extern TPString8 g_strJumpEndKarateSTATIC __asm__("g_strJumpEndKarateSTATIC");
+extern TPString8 g_strJumpEndKarateSTATIC;
 
-extern TPString8 g_strJumpUpKarateSTATIC __asm__("g_strJumpUpKarateSTATIC");
+extern TPString8 g_strJumpUpKarateSTATIC;
 
-extern TPString8 g_strRunLp __asm__("g_strRunLp");
+extern TPString8 g_strRunLp;
 
-extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
+extern TPString8 g_strWalkLp;
 
 TDEFINE_CLASS(ABob, APlayerEntity, 0x10000, 16);
 

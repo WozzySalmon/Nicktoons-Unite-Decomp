@@ -36,22 +36,22 @@ extern TBOOL IsMoveState(TINT);
 // initialiser (their addresses are in config/GNOE78/symbols.txt).
 
 
-extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
-extern TPString8 g_strDanny __asm__("g_strDanny");
-extern TPString8 g_strDannycs __asm__("g_strDannycs");
-extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
-extern TPString8 g_strReleaseGhostFist __asm__("g_strReleaseGhostFist");
-extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
-extern TPString8 g_strRunLp __asm__("g_strRunLp");
-extern TPString8 g_strDustRing __asm__("g_strDustRing");
-extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
+extern TINT g_iUseCutsceneModels;
+extern TPString8 g_strDanny;
+extern TPString8 g_strDannycs;
+extern TPString8 g_strImpactStart;
+extern TPString8 g_strReleaseGhostFist;
+extern TPString8 g_strIdleLp;
+extern TPString8 g_strRunLp;
+extern TPString8 g_strDustRing;
+extern TPString8 g_strJumpSlam;
 
-extern TFLOAT g_fPossessRadius __asm__("g_fPossessRadius");
-extern TFLOAT g_fPossessFlySpeed __asm__("g_fPossessFlySpeed");
-extern const TFLOAT g_fSpecialReadyTime __asm__("g_fSpecialReadyTime");
-extern const TUINT32 g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
+extern TFLOAT g_fPossessRadius;
+extern TFLOAT g_fPossessFlySpeed;
+extern const TFLOAT g_fSpecialReadyTime;
+extern const TUINT32 g_uiSolidCollisionFlags;
 extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 // A .bss object whose first float OnActionButton reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
 

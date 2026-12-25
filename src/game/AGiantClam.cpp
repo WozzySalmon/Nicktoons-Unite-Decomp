@@ -24,14 +24,14 @@
 #include "game/APlayerBehaviour.h"
 
 // Pooled strings built by another unit.
-extern TPString8 g_strGiantclam __asm__("g_strGiantclam");
-extern TPString8 g_strGiantclamRumble __asm__("g_strGiantclamRumble");
-extern TPString8 g_strGiantclamSnap __asm__("g_strGiantclamSnap");
-extern TPString8 g_strGiantclamSpit __asm__("g_strGiantclamSpit");
-extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
-extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
-extern TPString8 g_strMat __asm__("g_strMat");
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern TPString8 g_strGiantclam;
+extern TPString8 g_strGiantclamRumble;
+extern TPString8 g_strGiantclamSnap;
+extern TPString8 g_strGiantclamSpit;
+extern TPString8 g_strAnimBounce;
+extern TPString8 g_strBreakpoint;
+extern TPString8 g_strMat;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Other units' functions.
 

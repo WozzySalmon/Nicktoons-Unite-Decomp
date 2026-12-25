@@ -45,31 +45,31 @@
 // Pooled strings held in other units.
 
 
-extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
-extern const TFLOAT g_fPi __asm__("g_fPi");
-extern TPString8 g_strFleabotboss __asm__("g_strFleabotboss");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
-extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
-extern TPString8 g_strFleabotbossRecharge __asm__("g_strFleabotbossRecharge");
-extern const TPString8 g_strIdle1 __asm__("g_strIdle1");
-extern const TPString8 g_strIdleLp __asm__("g_strIdleLp");
-extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
-extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
-extern TPString8 g_strJumpStart __asm__("g_strJumpStart");
-extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
-extern TPString8 g_strRecoil __asm__("g_strRecoil");
-extern TPString8 g_strPooledShadow __asm__("g_strPooledShadow");
-extern TPString8 g_strShoot __asm__("g_strShoot");
-extern TPString8 g_strStartRecharge __asm__("g_strStartRecharge");
-extern TPString8 g_strStartTurn __asm__("g_strStartTurn");
-extern TPString8 g_strStopRecharge __asm__("g_strStopRecharge");
-extern TPString8 g_strPooledSummon __asm__("g_strPooledSummon");
-extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
-extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
-extern TPString8 g_strFleabotMissile __asm__("g_strFleabotMissile");
+extern TPString8 g_strBreakpoint;
+extern const TFLOAT g_fPi;
+extern TPString8 g_strFleabotboss;
+extern AModelManager *g_pModelManager;
+extern TPString8 g_strFleabotbossDustJumpdown;
+extern TPString8 g_strFleabotbossDustJumpup;
+extern TPString8 g_strFleabotbossRecharge;
+extern const TPString8 g_strIdle1;
+extern const TPString8 g_strIdleLp;
+extern TPString8 g_strJumpDown;
+extern TPString8 g_strJumpEnd;
+extern TPString8 g_strJumpStart;
+extern TPString8 g_strJumpUp;
+extern TPString8 g_strRecoil;
+extern TPString8 g_strPooledShadow;
+extern TPString8 g_strShoot;
+extern TPString8 g_strStartRecharge;
+extern TPString8 g_strStartTurn;
+extern TPString8 g_strStopRecharge;
+extern TPString8 g_strPooledSummon;
+extern TPString8 g_strTurnLeft;
+extern TPString8 g_strTurnRight;
+extern TPString8 g_strFleabotMissile;
 
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 static TPString8Static s_strFleaBotBoss = "FleaBotBoss";
 

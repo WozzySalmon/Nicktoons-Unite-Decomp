@@ -31,9 +31,9 @@
 
 extern TINT g_pExplosionManager __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 
-extern TPString8 g_strPhaseSoldierExplodeDark __asm__("g_strPhaseSoldierExplodeDark");
+extern TPString8 g_strPhaseSoldierExplodeDark;
 
-extern TPString8 g_strPhaseSoldierExplodeLight __asm__("g_strPhaseSoldierExplodeLight");
+extern TPString8 g_strPhaseSoldierExplodeLight;
 
 TFLOAT acosf(TFLOAT a_fAngle) __asm__("__ieee754_acosf");
 
@@ -73,7 +73,7 @@ TDEFINE_CLASS(APhaseSoldier, AEnemy, 0x10000, 16);
 
 // The characters CanSummon tries as targets, in order (external: the
 // original writes it here, before the functions' constants).
-extern const TINT g_aiPhaseSoldierTargets[4] __asm__("g_aiPhaseSoldierTargets");
+extern const TINT g_aiPhaseSoldierTargets[4];
 const TINT g_aiPhaseSoldierTargets[4] = {0, 2, 1, 3};
 
 // The model of the entity's animation object (an inline the original's

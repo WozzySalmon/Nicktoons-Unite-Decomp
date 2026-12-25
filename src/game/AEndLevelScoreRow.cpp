@@ -33,12 +33,12 @@
 // ---- AEndLevelScoreRow ----
 
 // The player's name (game/AInGameHud.cpp).
-const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
+const TWCHAR *GetPlayerName(TINT a_iPlayer);
 
 // Two of the game's fonts.
-extern T2GUIFont *g_pMediumFont __asm__("g_pMediumFont");
+extern T2GUIFont *g_pMediumFont;
 
-extern T2GUIFont *g_pElektronFont __asm__("g_pElektronFont");
+extern T2GUIFont *g_pElektronFont;
 
 AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount)
     : m_pName(TNULL), m_pFrame(TNULL), m_pCharacter(TNULL), m_pFrameAfterCharacter(TNULL), m_pFrameAfterCounter(TNULL), m_pCounter(TNULL),

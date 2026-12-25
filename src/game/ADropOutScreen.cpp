@@ -15,7 +15,7 @@
 #include "toshi/TInputGCDeviceController.h"
 
 // The player's name (game/AInGameHud.cpp).
-const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
+const TWCHAR *GetPlayerName(TINT a_iPlayer);
 
 ADropOutScreen::ADropOutScreen(AInGameMainMenuState *a_pState) : AInGameMenuScreen(a_pState, 3)
 {

@@ -14,7 +14,7 @@
 #include "game/ABossData.h"
 #include "game/AEntityHash.h"
 
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern const TFLOAT g_fPi;
 
 TClass *AFleabotBossBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AFleabotBossBehaviour::CreateTObject() { return new AFleabotBossBehaviour(); }

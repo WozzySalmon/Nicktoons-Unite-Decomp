@@ -22,8 +22,8 @@
 #include "game/ACamera.h"
 
 // A pooled name used by the player's state check, and the input dead zone.
-extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
-extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
+extern TPString8 g_strJumpEnd;
+extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS(APlayerInputComponent, ANTEntityComponent, 0x10000, 16);
 

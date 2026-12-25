@@ -4,7 +4,7 @@
 #include <new>
 #include "game/ADoodleBobSchedule.h"
 
-extern const TINT g_iDoodleBobInterrupt __asm__("g_iDoodleBobInterrupt");
+extern const TINT g_iDoodleBobInterrupt;
 
 // Data of this unit at 0x8005AC30: three (id, float) pairs. External
 // linkage keeps the array before the unit's strings and vtable.

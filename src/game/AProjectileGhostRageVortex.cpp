@@ -9,7 +9,7 @@
 #include "game/AModelManager.h"
 #include "game/ASoundManager.h"
 
-extern TPString8 g_strAirVortex __asm__("g_strAirVortex");
+extern TPString8 g_strAirVortex;
 
 TDEFINE_CLASS(AProjectileGhostRageVortex, AProjectile, 0x10000, 16);
 

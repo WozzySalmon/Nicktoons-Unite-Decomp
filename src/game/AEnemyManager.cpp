@@ -45,64 +45,64 @@
 
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
-extern TTRB *g_pGruntDataTRB __asm__("g_pGruntDataTRB");
+extern TTRB *g_pGruntDataTRB;
 
 extern void *g_pvGruntData __asm__("g_pGruntData");
 
-extern const TCHAR *g_szGruntDataFile __asm__("g_szGruntDataFile");
+extern const TCHAR *g_szGruntDataFile;
 
-extern TTRB *g_pGhostPirateDataTRB __asm__("g_pGhostPirateDataTRB");
+extern TTRB *g_pGhostPirateDataTRB;
 
 extern void *g_pvGhostPirateData __asm__("g_pGhostPirateData");
 
-extern const TCHAR *g_szGhostPirateDataFile __asm__("g_szGhostPirateDataFile");
+extern const TCHAR *g_szGhostPirateDataFile;
 
-extern TTRB *g_pGhostDataTRB __asm__("g_pGhostDataTRB");
+extern TTRB *g_pGhostDataTRB;
 
 extern void *g_pvGhostData __asm__("g_pGhostData");
 
-extern const TCHAR *g_szGhostDataFile __asm__("g_szGhostDataFile");
+extern const TCHAR *g_szGhostDataFile;
 
-extern TTRB *g_pPhaseSoldierDataTRB __asm__("g_pPhaseSoldierDataTRB");
+extern TTRB *g_pPhaseSoldierDataTRB;
 
 extern void *g_pvPhaseSoldierData __asm__("g_pPhaseSoldierData");
 
-extern const TCHAR *g_szPhaseSoldierDataFile __asm__("g_szPhaseSoldierDataFile");
+extern const TCHAR *g_szPhaseSoldierDataFile;
 
-extern TTRB *g_pGoddardISDDataTRB __asm__("g_pGoddardISDDataTRB");
+extern TTRB *g_pGoddardISDDataTRB;
 
 extern void *g_pvGoddardISDData __asm__("g_pGoddardISDData");
 
-extern const TCHAR *g_szGoddardISDDataFile __asm__("g_szGoddardISDDataFile");
+extern const TCHAR *g_szGoddardISDDataFile;
 
-extern TTRB *g_pGhostRatDataTRB __asm__("g_pGhostRatDataTRB");
+extern TTRB *g_pGhostRatDataTRB;
 
 extern void *g_pvGhostRatData __asm__("g_pGhostRatData");
 
-extern const TCHAR *g_szGhostRatDataFile __asm__("g_szGhostRatDataFile");
+extern const TCHAR *g_szGhostRatDataFile;
 
-extern TTRB *g_pDoomsdayTrooperDataTRB __asm__("g_pDoomsdayTrooperDataTRB");
+extern TTRB *g_pDoomsdayTrooperDataTRB;
 
 extern void *g_pvDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");
 
-extern const TCHAR *g_szDoomsdayTrooperDataFile __asm__("g_szDoomsdayTrooperDataFile");
+extern const TCHAR *g_szDoomsdayTrooperDataFile;
 
-extern TTRB *g_pMiniFleabotDataTRB __asm__("g_pMiniFleabotDataTRB");
+extern TTRB *g_pMiniFleabotDataTRB;
 
 extern void *g_pvMiniFleabotData __asm__("g_pMiniFleabotData");
 
-extern const TCHAR *g_szMiniFleabotDataFile __asm__("g_szMiniFleabotDataFile");
+extern const TCHAR *g_szMiniFleabotDataFile;
 
-extern TTRB *g_pPopperDataTRB __asm__("g_pPopperDataTRB");
+extern TTRB *g_pPopperDataTRB;
 
 extern void *g_pvPopperData __asm__("g_pPopperData");
 
-extern const TCHAR *g_szPopperDataFile __asm__("g_szPopperDataFile");
+extern const TCHAR *g_szPopperDataFile;
 
 // The TRB file helpers (game/ATRBLoad.cpp).
-void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
 AEnemyManager::AEnemyManager()
 {

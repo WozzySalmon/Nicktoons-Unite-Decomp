@@ -6,7 +6,7 @@
 #include "game/AAIBehaviour.h"
 
 // A constant built by another unit: the default recoil tasks.
-extern const TINT g_iGorillaRecoilInterrupt __asm__("g_iGorillaRecoilInterrupt");
+extern const TINT g_iGorillaRecoilInterrupt;
 
 TClass *AGorillaSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGorillaSchedule::CreateTObject() { return new AGorillaSchedule(); }

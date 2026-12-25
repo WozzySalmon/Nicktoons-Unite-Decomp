@@ -59,9 +59,9 @@
 // Two colours the message box's set-up (Create) copies: the text's
 // and the background's. TColor has a constructor, so the unit's static
 // initialiser sets them.
-TColor g_oMessageBoxTextColour __asm__("g_oMessageBoxTextColour") = 0x00FF00FF;
+TColor g_oMessageBoxTextColour = 0x00FF00FF;
 
-TColor g_oMessageBoxBackColour __asm__("g_oMessageBoxBackColour") = 0x7F;
+TColor g_oMessageBoxBackColour = 0x7F;
 
 // The message box (include/game/AMessageBoxHudElement.h).
 AMessageBoxHudElement::AMessageBoxHudElement()

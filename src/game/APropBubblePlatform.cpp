@@ -16,15 +16,15 @@
 #include "game/AModelInstance.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strBubble __asm__("g_strBubble");
+extern TPString8 g_strBubble;
 
-extern TPString8 g_strAnimIdle __asm__("g_strAnimIdle");
+extern TPString8 g_strAnimIdle;
 
-extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
+extern TPString8 g_strAnimMove;
 
-extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
+extern TPString8 g_strAnimBounce;
 
-extern TPString8 g_strMat __asm__("g_strMat");
+extern TPString8 g_strMat;
 
 extern TVector4 s_vAPropBubblePlatformUnk;
 

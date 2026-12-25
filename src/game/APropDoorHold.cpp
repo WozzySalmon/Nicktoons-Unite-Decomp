@@ -11,8 +11,8 @@
 
 TDEFINE_CLASS(APropDoorHold, APropDoor, 0x10000, 16);
 
-extern TPString8 g_strAnimOpen __asm__("g_strAnimOpen");
-extern const TFLOAT g_fDoorHoldTime __asm__("g_fDoorHoldTime");
+extern TPString8 g_strAnimOpen;
+extern const TFLOAT g_fDoorHoldTime;
 
 APropDoorHold::APropDoorHold()
 {

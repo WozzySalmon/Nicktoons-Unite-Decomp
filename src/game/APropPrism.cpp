@@ -15,7 +15,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(APropPrism, AWorldPropStatic, 0x10000, 16);
 

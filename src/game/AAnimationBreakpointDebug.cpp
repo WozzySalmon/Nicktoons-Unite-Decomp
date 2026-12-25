@@ -5,7 +5,7 @@
 #include "game/AAnimationBreakpointDebug.h"
 
 // The pooled string "Message" (a TPString8Initialiser table fills it in).
-extern TPString8 g_strMessage __asm__("g_strMessage");
+extern TPString8 g_strMessage;
 
 TDEFINE_CLASS(AAnimationBreakpointDebug, AAnimationBreakpoint, 0x10000, 4);
 

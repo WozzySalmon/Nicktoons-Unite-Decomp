@@ -9,8 +9,8 @@
 #include "toshi/PPropertyReader.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strMinAge __asm__("g_strMinAge");
-extern TPString8 g_strMaxAge __asm__("g_strMaxAge");
+extern TPString8 g_strMinAge;
+extern TPString8 g_strMaxAge;
 
 TDEFINE_CLASS(AParticleAgeTest, AParticleTest, 0x10000, 4);
 

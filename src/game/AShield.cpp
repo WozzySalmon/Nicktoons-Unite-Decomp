@@ -20,8 +20,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
-TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("IsEnemyAttack__Fi");
+TINT GetAttackDamage(TINT a_iUnk);
+TBOOL IsEnemyAttack(TINT a_iUnk);
 
 extern TPString8 g_strAnimLoop;
 extern T2GlobalAllocator g_oGlobalAllocator;

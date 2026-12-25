@@ -26,29 +26,29 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 
-extern TPString8 g_strJackfenton __asm__("g_strJackfenton");
+extern TPString8 g_strJackfenton;
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
-extern TPString8 g_strFentonpunch1 __asm__("g_strFentonpunch1");
+extern TPString8 g_strFentonpunch1;
 
-extern TPString8 g_strFentonpunch2 __asm__("g_strFentonpunch2");
+extern TPString8 g_strFentonpunch2;
 
-extern TPString8 g_strFentonpunch3 __asm__("g_strFentonpunch3");
+extern TPString8 g_strFentonpunch3;
 
-extern TPString8 g_strImpactEnd __asm__("g_strImpactEnd");
+extern TPString8 g_strImpactEnd;
 
-extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
+extern TPString8 g_strImpactStart;
 
-extern TPString8 g_strRecoil __asm__("g_strRecoil");
+extern TPString8 g_strRecoil;
 
-extern TPString8 g_strStunnedLp __asm__("g_strStunnedLp");
+extern TPString8 g_strStunnedLp;
 
-extern TPString8 g_strStunnedWalk __asm__("g_strStunnedWalk");
+extern TPString8 g_strStunnedWalk;
 
-extern TFLOAT g_fFentonAttackCos __asm__("g_fFentonAttackCos");
+extern TFLOAT g_fFentonAttackCos;
 
-extern TINT g_iFentonAttackCosReady __asm__("g_iFentonAttackCosReady");
+extern TINT g_iFentonAttackCosReady;
 
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 

@@ -181,7 +181,7 @@ void APlayerManager::ClearController(TINT a_iValue)
 void Respawn(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("Respawn__13APlayerEntityP14ANTWorldEntity");
 
 // The largest float (FLT_MAX), shared by many units.
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
 {
@@ -385,7 +385,7 @@ TINT APlayerManager::TakeColourSlot()
     return iSlot;
 }
 
-extern TFLOAT g_fPlayerNodeRadius __asm__("g_fPlayerNodeRadius");
+extern TFLOAT g_fPlayerNodeRadius;
 
 void APlayerManager::FreeColourSlot(TINT a_iSlot)
 {

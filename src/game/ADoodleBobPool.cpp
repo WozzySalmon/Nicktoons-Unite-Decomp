@@ -6,7 +6,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
 
-extern TPString8 g_strDoodleBob __asm__("g_strDoodleBob");
+extern TPString8 g_strDoodleBob;
 
 // The stack's Push and Pop are written out after the manager's functions.
 template<> void TUnk7F12AD64List::Push(ADoodleLure *const &a_rItem);

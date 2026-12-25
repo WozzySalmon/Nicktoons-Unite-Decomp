@@ -54,15 +54,15 @@ public:
     // The object at +4 is the current game state: callers of
     // AGameStateController::GetCurrentState use it with AGameState's SetColourIndex
     // (ASSeqFade).
-    AGameState *GetCurrentState() __asm__("GetCurrentState__20AGameStateController");
-    TBOOL Init() __asm__("Init__20AGameStateController");
-    void Update(TFLOAT a_fDeltaTime) __asm__("Update__20AGameStateControllerf");
+    AGameState *GetCurrentState();
+    TBOOL Init();
+    void Update(TFLOAT a_fDeltaTime);
     void PushState(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");
-    void Unk7F012120() __asm__("Unk7F012120__20AGameStateController");
-    void DestroyCurrentState() __asm__("DestroyCurrentState__20AGameStateController");
-    void ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
-    TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInactiveDeviceInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
-    void Shutdown() __asm__("Shutdown__20AGameStateController");
+    void Unk7F012120();
+    void DestroyCurrentState();
+    void ProcessInput(const TInputInterface::InputEvent *a_pEvent);
+    TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent);
+    void Shutdown();
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 

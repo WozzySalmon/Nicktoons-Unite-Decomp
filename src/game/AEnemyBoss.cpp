@@ -16,7 +16,7 @@
 #include "toshi/TMemory.h"
 
 // The largest distance returned when the search finds no other character.
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 TDEFINE_CLASS_NORUNTIME(AEnemyBoss, AEnemy, 0x10000, 1);
 

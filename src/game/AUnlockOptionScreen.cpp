@@ -10,7 +10,7 @@
 #include "toshi/T2Locale.h"
 
 // The option's value: TTRUE when the toggle shows 0.
-extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
+extern TINT g_iUseCutsceneModels;
 
 AUnlockOptionScreen::AUnlockOptionScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 2)

@@ -9,11 +9,11 @@
 #include "game/ARandom.h"
 #include "game/APopperShieldEffect.h"
 
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
-extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
+extern AParticleManager *g_pParticleManager;
 
-extern const TFLOAT g_fShieldForwardOffset __asm__("g_fShieldForwardOffset");
+extern const TFLOAT g_fShieldForwardOffset;
 
 static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";
 

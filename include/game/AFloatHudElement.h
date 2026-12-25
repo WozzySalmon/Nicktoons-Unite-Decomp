@@ -56,7 +56,7 @@ public:
 
 // The display context is TGUIDisplayContext (toshi/TGUIDisplayContext.h).
 
-void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue) __asm__("ProjectToScreen__9ARendererP8TVector3");
+void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue);
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
 // (ACalamitousWalkBar::ACalamitousWalkBar, vtable _vt.18ACalamitousWalkBar).
@@ -80,11 +80,11 @@ public:
     TINT m_iShownCharacter;                    // 0xD8
 };
 
-void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("SetTransform__12T2GUIElementfff");
+void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
 // Formats text a_iText of the locale into a_wszOut (as in AGUIMenu.h).
 void FormatTagsValue(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 void T2GUIElement_SetAlpha(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__12T2GUIElementf");
-void T2GUITransform_Construct(TFLOAT *a_pf) __asm__("__14T2GUITransform");
+void T2GUITransform_Construct(TFLOAT *a_pf);
 void T2GUITransform_PreMultiply(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
 
 // Crocker's and FleeBot's walk bars (ACrockerBossBar::ACrockerBossBar and

@@ -39,17 +39,17 @@
 #include "toshi/TPString8Static.h"
 
 // The attack-kind tests (game/ANTCharEntity.cpp and its neighbours).
-TINT GetAttackPlayer(TINT a_iKind) __asm__("GetAttackPlayer__Fi");
-TINT GetAttackKnockback(TINT a_iKind) __asm__("GetAttackKnockback__Fi");
-TINT GetAttackDamage(TINT a_iKind) __asm__("GetAttackDamage__Fi");
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
-TBOOL IsEnemyAttack(TINT a_iState) __asm__("IsEnemyAttack__Fi");
-TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");
-TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
+TINT GetAttackPlayer(TINT a_iKind);
+TINT GetAttackKnockback(TINT a_iKind);
+TINT GetAttackDamage(TINT a_iKind);
+TBOOL IsPlayerAttack(TINT a_iState);
+TBOOL IsEnemyAttack(TINT a_iState);
+TBOOL IsPropAttack(TINT a_iState);
+TBOOL IsPickupMessage(TINT a_iState);
 
 // 1 when every hit counts (the cheat).
-extern TINT g_iEveryHitCounts __asm__("g_iEveryHitCounts");
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern TINT g_iEveryHitCounts;
+extern const TFLOAT g_fPi;
 
 static TPString8Static s_strEnemyPersistant = "Persistant";
 static TPString8Static s_strEnemyRecoil = "recoil";

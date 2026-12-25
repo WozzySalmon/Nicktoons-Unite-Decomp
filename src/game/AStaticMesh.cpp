@@ -62,7 +62,7 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 
 void DestroyInstance(AModelManager *a_pManager, TINT a_iKey) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");

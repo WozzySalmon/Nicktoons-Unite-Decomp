@@ -23,17 +23,17 @@
 
 // The player index an event id belongs to (GetAttackPlayer), and the hit kind
 // the entity's slot 98 takes (GetAttackKnockback).
-TINT GetAttackPlayer(TINT a_iId) __asm__("GetAttackPlayer__Fi");
-TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
+TINT GetAttackPlayer(TINT a_iId);
+TINT GetAttackKnockback(TINT a_iId);
 // Functions of the players object (APlayerManager::ms_pSingleton) not in APlayerManager.h.
 TBOOL IsAnyInChains(APlayerManager *a_pPlayers) __asm__("IsAnyInChains__14APlayerManager");
 TBOOL AreAllControlledDead(APlayerManager *a_pPlayers) __asm__("AreAllControlledDead__14APlayerManager");
 TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPossessing__14APlayerManager");
 
-extern TINT g_iFriendlyFireOff __asm__("g_iFriendlyFireOff");
-extern TFLOAT g_fRecentAttackTime __asm__("g_fRecentAttackTime");
-extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern TINT g_iFriendlyFireOff;
+extern TFLOAT g_fRecentAttackTime;
+extern const TFLOAT g_fProbeSkin;
+extern const TFLOAT g_fPi;
 
 AEnemyLOSCollisionFunctor *AEnemyBehaviour::ms_pLOSCallback;
 

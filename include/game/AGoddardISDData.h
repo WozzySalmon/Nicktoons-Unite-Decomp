@@ -23,6 +23,6 @@ struct AGoddardISDTables {
     AGoddardISDData *m_pRanges;   // 0x08
 };
 
-extern AGoddardISDTables *g_pGoddardISDData __asm__("g_pGoddardISDData");
+extern AGoddardISDTables *g_pGoddardISDData;
 
 #endif

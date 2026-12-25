@@ -24,7 +24,7 @@ extern TPString8Static s_strFDutchman;
 extern TPString8Static s_strL6CS2;
 extern TPString8Static s_strSails;
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern ANamedAnimationSettings g_oDefaultAnimationSettings;
 
 TDEFINE_CLASS(AActorFlyingDutchmanShip, ANTWorldEntityAnimated, 0x10000, 16);

@@ -39,7 +39,7 @@ extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosio
 extern TPString8 g_strPlanktonLaserFlash __asm__("g_strPlanktonLaserFlash");
 extern TPString8 g_strPlanktonLaserGround __asm__("g_strPlanktonLaserGround");
 extern TPString8 g_strSelection __asm__("g_strSelection");
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT g_fTwoPi;
 extern const TFLOAT g_fPi;

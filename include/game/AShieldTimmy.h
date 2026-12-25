@@ -9,9 +9,9 @@
 #include "game/ATimmyShieldGlow.h"
 #include "toshi/T2DList.h"
 
-extern TPString8 g_strFxTtshield __asm__("g_strFxTtshield");
-extern TPString8 g_strShieldBreakTimmy __asm__("g_strShieldBreakTimmy");
-extern TPString8 g_strStarsShield __asm__("g_strStarsShield");
+extern TPString8 g_strFxTtshield;
+extern TPString8 g_strShieldBreakTimmy;
+extern TPString8 g_strStarsShield;
 
 class ATimmyImpactSpark;
 

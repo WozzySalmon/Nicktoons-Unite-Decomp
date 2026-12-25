@@ -11,9 +11,9 @@ TDEFINE_CLASS_NORUNTIME(AShieldPopper, AShield, 0x10000, 1);
 
 // The pooled name of all the popper shields (an sdata TPString8) and the
 // sdata2 constants the original loads by address.
-extern TPString8 g_strFxVladshield __asm__("g_strFxVladshield");
+extern TPString8 g_strFxVladshield;
 extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
-extern const TFLOAT g_fShieldRaisedOpacity __asm__("g_fShieldRaisedOpacity");
+extern const TFLOAT g_fShieldRaisedOpacity;
 
 AShieldPopper::AShieldPopper(void *a_pOwner)
     : AShield(g_strFxVladshield, "fx_vladshieldglow", a_pOwner, 1.4f)

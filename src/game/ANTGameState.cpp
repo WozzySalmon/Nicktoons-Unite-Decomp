@@ -10,7 +10,7 @@
 #include "game/AApplication.h"
 
 // The first function of game/AInputHelpers.cpp: a command 7 for any event.
-ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent) __asm__("MakeNoDeviceCommand__FPv");
+ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent);
 
 TDEFINE_CLASS(ANTGameState, AGameState, 0x10000, 4);
 

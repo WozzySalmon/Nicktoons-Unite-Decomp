@@ -17,7 +17,7 @@
 #include "game/ARandom.h"
 
 // The model manager at AApplication+0x40.
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
 

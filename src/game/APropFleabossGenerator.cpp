@@ -11,7 +11,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AModelManager.h"
 
-extern TPString8 g_strGeneratorSparks __asm__("g_strGeneratorSparks");
+extern TPString8 g_strGeneratorSparks;
 
 TDEFINE_CLASS(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
 

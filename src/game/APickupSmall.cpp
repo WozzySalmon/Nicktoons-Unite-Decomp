@@ -9,7 +9,7 @@
 #include "game/APickupSphere.h"
 #include "game/APickupSmall.h"
 
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern const TFLOAT g_fTwoPi;
 static const TFLOAT s_aAPickupSmallInterpTable[] = { 0.25f, 0.2f };
 
 TDEFINE_CLASS_NORUNTIME(APickupSmall, APickupSphere, 0x10000, 1);

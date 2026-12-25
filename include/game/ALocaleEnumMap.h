@@ -31,7 +31,7 @@ public:
     ~ALocaleEnumMap();
     TINT FindName(const char *a_pName);
 
-    static ALocaleEnumMap *ms_pSingleton __asm__("_14ALocaleEnumMap.ms_pSingleton");
+    static ALocaleEnumMap *ms_pSingleton;
 
     TTRB m_oTRB;     // 0x4
     Names *m_pNames; // 0x1C4

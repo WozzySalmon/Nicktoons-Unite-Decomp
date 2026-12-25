@@ -13,7 +13,7 @@
 #include "game/ANTWorldEntity.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The cache search's node range (4.0f in .sdata2, outside this unit's data:
 // declared only, so that it is loaded rather than folded).

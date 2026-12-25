@@ -72,4 +72,4 @@ TClass AAIDefaultSchedules::ms_oClass("AAIDefaultSchedules", &TObject::ms_oClass
                                       AAIDefaultSchedules::DeinitialiseClass,
                                       0x10000, sizeof(AAIDefaultSchedules), 4);
 
-AAIScheduleTable<12> g_oDefaultSchedules __asm__("g_oDefaultSchedules");
+AAIScheduleTable<12> g_oDefaultSchedules;

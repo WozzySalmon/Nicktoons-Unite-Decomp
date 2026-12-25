@@ -14,7 +14,7 @@
 #include "game/ASyndicateGruntData.h"
 
 // The follow schedule uses a task list built by another unit.
-extern const AAITask g_aGruntFollowTasks[] __asm__("g_aGruntFollowTasks");
+extern const AAITask g_aGruntFollowTasks[];
 
 // The two interrupt lists after the class name.
 static const TINT s_aiASyndicateGruntScheduleFollowTasks[11] = {

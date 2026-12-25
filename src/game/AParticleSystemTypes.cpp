@@ -26,35 +26,35 @@ public:
 
 class AMilkParticles : public AParticleSystemBase {
 public:
-    AMilkParticles() __asm__("__14AMilkParticles");
+    AMilkParticles();
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0x1C0 - 0x30];
 };
 
 class ASmokeParticles : public AParticleSystemBase {
 public:
-    ASmokeParticles() __asm__("__15ASmokeParticles");
+    ASmokeParticles();
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0xC0 - 0x30];
 };
 
 class ARibbonParticles : public AParticleSystemBase {
 public:
-    ARibbonParticles() __asm__("__16ARibbonParticles");
+    ARibbonParticles();
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0x90 - 0x30];
 };
 
 class ABoneRibbonParticles : public AParticleSystemBase {
 public:
-    ABoneRibbonParticles() __asm__("__20ABoneRibbonParticles");
+    ABoneRibbonParticles();
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0xC0 - 0x30];
 };
 
 class AInterpRibbonParticles : public AParticleSystemBase {
 public:
-    AInterpRibbonParticles() __asm__("__22AInterpRibbonParticles");
+    AInterpRibbonParticles();
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0xB0 - 0x30];
 };

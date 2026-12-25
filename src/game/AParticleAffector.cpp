@@ -10,10 +10,10 @@
 #include "toshi/PPropertyReader.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strAffectsPrimary __asm__("g_strAffectsPrimary");
-extern TPString8 g_strAffectsSecondary __asm__("g_strAffectsSecondary");
-extern TPString8 g_strClassName __asm__("g_strClassName");
-extern TPString8 g_strTest __asm__("g_strTest");
+extern TPString8 g_strAffectsPrimary;
+extern TPString8 g_strAffectsSecondary;
+extern TPString8 g_strClassName;
+extern TPString8 g_strTest;
 
 TDEFINE_CLASS_NORUNTIME(AParticleAffector, TObject, 0x10000, 1);
 

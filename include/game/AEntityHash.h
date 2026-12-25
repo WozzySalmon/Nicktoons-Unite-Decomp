@@ -84,8 +84,8 @@ public:
     void Init(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
                      TFLOAT a_fMaxY, TINT a_iXDiv, TINT a_iYDiv);
 
-    static TUINT32 ms_uiTimeStamp __asm__("_11AEntityHash.ms_uiTimeStamp");
-    static AEntityHash *ms_pSingleton __asm__("_11AEntityHash.ms_pSingleton");
+    static TUINT32 ms_uiTimeStamp;
+    static AEntityHash *ms_pSingleton;
 
     // Scratch fields of the brute-force query, in the padding after TObject.
     TUINT32 *m_pQueryCount;       // 0x8

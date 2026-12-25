@@ -19,10 +19,10 @@ public:
     // Copies the value (not below 0) to the application's 0x6C object.
     void StoreToSave();
     static TBOOL IsSingletonCreated() TSTRIPPED;
-    static ALivesManager *ms_pSingleton __asm__("_13ALivesManager.ms_pSingleton");
+    static ALivesManager *ms_pSingleton;
     // The first option of the main menu's options screen (AOptionsScreen).
     static void SetInfiniteLives(TBOOL a_bValue);
-    static TBOOL ms_bInfiniteLives __asm__("_13ALivesManager.ms_bInfiniteLives");
+    static TBOOL ms_bInfiniteLives;
 
     TINT m_iLives; // 0x4: the value
 };

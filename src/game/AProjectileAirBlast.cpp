@@ -25,7 +25,7 @@ extern TPString8 g_strAirPuffMovingBig;
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern TINT g_uiProjectileHitMask __asm__("g_uiProjectileHitMask");
+extern TINT g_uiProjectileHitMask;
 
 extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 

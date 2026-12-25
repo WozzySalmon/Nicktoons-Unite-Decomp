@@ -21,8 +21,8 @@
 #include "toshi/TMatrix44.h"
 
 // The marker's shared particle emitter (kept by the first marker made).
-extern AParticleEmitter *g_pEntityShadowEmitter __asm__("g_pEntityShadowEmitter");
-extern TPString8 g_strPooledShadow __asm__("g_strPooledShadow");
+extern AParticleEmitter *g_pEntityShadowEmitter;
+extern TPString8 g_strPooledShadow;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;
 TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");

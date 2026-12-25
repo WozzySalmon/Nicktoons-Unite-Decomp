@@ -12,11 +12,11 @@
 #include "toshi/TColor.h"
 
 // The three colour indices of the bars, set by the static initialiser.
-static TColor s_oColour80196B58 __asm__("s_oColour80196B58") = TColor(0xA305FFFF);
+static TColor s_oColour80196B58 = TColor(0xA305FFFF);
 
-static TColor s_oColour80196B5C __asm__("s_oColour80196B5C") = TColor(0x28FF19FF);
+static TColor s_oColour80196B5C = TColor(0x28FF19FF);
 
-static TColor s_oColour80196B60 __asm__("s_oColour80196B60") = TColor(0x7F);
+static TColor s_oColour80196B60 = TColor(0x7F);
 
 // The record block the second walk-bar reads its layout from
 // (AHudData::m_pUnk04), as integers.

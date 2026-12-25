@@ -12,9 +12,9 @@
 
 // The task table at 0x80197ECC is built by another unit; these two small
 // constants are defined here, as the original's sda21 accesses show.
-extern const AAITask g_aCrockerPattern2Tasks[] __asm__("g_aCrockerPattern2Tasks");
-extern const TINT g_aiCrockerSpawnInterrupts[2] __asm__("g_aiCrockerSpawnInterrupts");
-extern const TINT g_aiCrockerRecoilInterrupts[1] __asm__("g_aiCrockerRecoilInterrupts");
+extern const AAITask g_aCrockerPattern2Tasks[];
+extern const TINT g_aiCrockerSpawnInterrupts[2];
+extern const TINT g_aiCrockerRecoilInterrupts[1];
 
 // The 13 interrupt ids the constructor registers (lbl_8007133C).
 static const TINT s_aCrockerInterruptTasks[13] = {

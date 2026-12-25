@@ -13,7 +13,7 @@
 #include "game/AShockwave.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 // Left out by the original linker: only its constant (0.0f, before the
 // model names) is left.

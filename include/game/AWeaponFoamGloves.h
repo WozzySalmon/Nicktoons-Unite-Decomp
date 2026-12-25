@@ -78,7 +78,7 @@ extern TVector4 s_oFoamGloveScale;
 extern TFLOAT s_fFoamGlovesAimCache;
 extern TINT s_iFoamGlovesAimInitialised;
 // 4-byte pooled names in .sbss (the code reaches them through r13).
-extern TPString8 g_strJumpSlamBob __asm__("g_strJumpSlamBob");
-extern TPString8 g_strDustRing __asm__("g_strDustRing");
+extern TPString8 g_strJumpSlamBob;
+extern TPString8 g_strDustRing;
 
 #endif

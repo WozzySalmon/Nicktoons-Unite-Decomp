@@ -11,9 +11,9 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 // Three colour words the constructor stores each time it runs.
-extern TUINT32 g_auiFlameColours[3] __asm__("g_auiFlameColours");
+extern TUINT32 g_auiFlameColours[3];
 
 AShieldFlame::AShieldFlame()
     : m_pModel(TNULL)

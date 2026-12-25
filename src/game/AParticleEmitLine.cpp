@@ -15,13 +15,13 @@
 #include "toshi/TQuaternion.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strWidth __asm__("g_strWidth");
-extern TPString8 g_strHalfAngle __asm__("g_strHalfAngle");
+extern TPString8 g_strWidth;
+extern TPString8 g_strHalfAngle;
 
-extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
+extern const TFLOAT g_fHalfPi;
 // The vector the angle is measured against (an up vector kept in .bss).
-extern TVector4 s_oCameraDirection __asm__("s_oCameraDirection");
-extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern TVector4 s_oCameraDirection;
+extern TQuaternion g_oIdentityQuat;
 
 TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
 

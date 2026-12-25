@@ -22,10 +22,10 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TString8.h"
 
-extern TPString8 g_strExplosionFairy __asm__("g_strExplosionFairy");
-extern TPString8 g_strPooferStarExplosion __asm__("g_strPooferStarExplosion");
-extern TPString8 g_strStarsShield __asm__("g_strStarsShield");
-extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
+extern TPString8 g_strExplosionFairy;
+extern TPString8 g_strPooferStarExplosion;
+extern TPString8 g_strStarsShield;
+extern const TFLOAT g_fTwoPi;
 
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 

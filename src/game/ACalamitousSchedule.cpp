@@ -31,8 +31,8 @@ extern const AAITask s_aStunnedTasks[3] = {
     {0xB1, 0.0f}, {0xAE, 0.0f}, {0xAF, 0.0f},
 };
 
-extern const AAITask g_aCalamitousCycleTasks[] __asm__("g_aCalamitousCycleTasks");
-extern const AAITask g_aCalamitousSummonTasks[] __asm__("g_aCalamitousSummonTasks");
+extern const AAITask g_aCalamitousCycleTasks[];
+extern const AAITask g_aCalamitousSummonTasks[];
 
 // The interrupts the stages and the summon can be interrupted by.
 static const TINT s_aiCalamitousTasks[3] = {0xA4, 0xA5, 0xA6};

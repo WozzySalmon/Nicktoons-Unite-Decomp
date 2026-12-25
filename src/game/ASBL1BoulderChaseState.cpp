@@ -11,7 +11,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/APlayerBehaviour.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(ASBL1BoulderChaseState, AMiniGameState, 0, 4);
 

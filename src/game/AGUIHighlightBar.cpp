@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AGUIHighlightBar.h"
 
-extern const TCHAR *g_apszFrameStyle[] __asm__("g_apszFrameStyle");
+extern const TCHAR *g_apszFrameStyle[];
 
 AGUIHighlightBar::AGUIHighlightBar(TUINT32 a_uiColour, TINT a_iUnk)
     : AGUIFrame(a_iUnk, a_uiColour, 1, 0, g_apszFrameStyle), m_pFirst(TNULL), m_pSelected(TNULL), m_iMoveToTop(0)

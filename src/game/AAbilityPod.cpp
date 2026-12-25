@@ -35,7 +35,7 @@
 #include "toshi/TVector4.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
-extern TINT GetWeaponByName(const char *a_szName) __asm__("GetWeaponByName__FPCc");
+extern TINT GetWeaponByName(const char *a_szName);
 extern void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 

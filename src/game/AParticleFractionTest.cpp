@@ -10,7 +10,7 @@
 #include "game/ARandom.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strPassFraction __asm__("g_strPassFraction");
+extern TPString8 g_strPassFraction;
 
 TDEFINE_CLASS(AParticleFractionTest, AParticleTest, 0x10000, 4);
 

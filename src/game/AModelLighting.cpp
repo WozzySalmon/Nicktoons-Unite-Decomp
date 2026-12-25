@@ -26,13 +26,13 @@
 #include "toshi/TModel.h"
 
 // Other units' functions and data, kept under the original's names.
-extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
+extern const TFLOAT g_fMaxFloat;
 
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
-extern ALightingData *g_pLightingData __asm__("g_pLightingData");
+extern ALightingData *g_pLightingData;
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 

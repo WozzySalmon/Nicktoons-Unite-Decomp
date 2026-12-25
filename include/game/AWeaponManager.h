@@ -56,6 +56,6 @@ public:
 };
 
 // The global flag read by AWeapon's entity checks.
-extern TINT g_iInfinitePower __asm__("g_iInfinitePower");
+extern TINT g_iInfinitePower;
 
 #endif

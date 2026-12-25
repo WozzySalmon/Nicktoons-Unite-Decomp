@@ -31,9 +31,9 @@ public:
     struct ClipStack {
         ClipStack() : m_iTop(0) {}
 
-        void Push(const TGUIRectangle &a_rcRect) __asm__("Push__Q218TGUIDisplayContext9ClipStackRC13TGUIRectangle");
-        void Push() __asm__("Push__Q218TGUIDisplayContext9ClipStack");
-        TGUIRectangle &Pop() __asm__("Pop__Q218TGUIDisplayContext9ClipStack");
+        void Push(const TGUIRectangle &a_rcRect);
+        void Push();
+        TGUIRectangle &Pop();
         TGUIRectangle &Top();
 
         TINT m_iTop;                             // 0x0

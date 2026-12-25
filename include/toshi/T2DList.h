@@ -17,9 +17,9 @@ public:
 
         TBOOL IsLinked() const { return m_pNext != this; }
 
-        void InsertBefore(Node *a_pInsertBefore) __asm__("InsertBefore__Q214T2GenericDList4NodePQ214T2GenericDList4Node");
-        void InsertAfter(Node *a_pInsertAfter) __asm__("InsertAfter__Q214T2GenericDList4NodePQ214T2GenericDList4Node");
-        void Remove() __asm__("Remove__Q214T2GenericDList4Node");
+        void InsertBefore(Node *a_pInsertBefore);
+        void InsertAfter(Node *a_pInsertAfter);
+        void Remove();
 
         Node *m_pNext; // 0x0
         Node *m_pPrev; // 0x4

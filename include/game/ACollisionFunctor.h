@@ -40,7 +40,7 @@ public:
 // declared: an asm name on a virtual destructor breaks the derived classes' destructors.
 class AGroundSearchFunctor : public ACollisionFunctor {
 public:
-    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterAABBPoly__24AGroundSearchFunctorBaseRC8TVector4");
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__24AGroundSearchFunctorBaseP16ACollisionObject");
     virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity) __asm__("HitIgnorableObject__24AGroundSearchFunctorBaseP14ANTWorldEntity");
 };

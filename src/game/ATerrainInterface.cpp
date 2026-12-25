@@ -19,10 +19,10 @@
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 extern const TFLOAT g_fHalfPi;
 void CreateStaticCache();
-void DestroyStaticCache() __asm__("DestroyStaticCache__Fv");
+void DestroyStaticCache();
 static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP15ASkinRenderData");
 
-extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
+extern TMemory::MemBlock *g_apPoolBlocks[3];
 
 TDEFINE_CLASS(ATerrainInterface, TResource, 0x10000, 4);
 inline ATerrainSection::ATerrainSection(TINT a_iMode)

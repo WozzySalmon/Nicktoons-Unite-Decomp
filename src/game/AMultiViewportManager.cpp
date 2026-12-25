@@ -37,9 +37,9 @@ extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
+extern AModelManager *g_pModelManager;
 
-extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
+extern AParticleManager *g_pParticleManager;
 
 extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 

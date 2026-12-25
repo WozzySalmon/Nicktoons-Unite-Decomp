@@ -11,8 +11,8 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-extern const TFLOAT g_fPi __asm__("g_fPi");
+extern AModelManager *g_pModelManager;
+extern const TFLOAT g_fPi;
 
 AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
     : m_fEffectTime(0.0f), m_iRunning(0), m_iHitSound(-1), m_iAttacker(0), m_fRadius(a_fUnk)

@@ -38,22 +38,22 @@
 #include "game/AShadowManager.h"
 #include "game/TModelSceneObjectView.h"
 
-extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
-extern TPString8 g_strBlasterAttach __asm__("g_strBlasterAttach"); // "BlasterAttach"
-extern TPString8 g_strBlasterDetach __asm__("g_strBlasterDetach"); // "BlasterDetach"
-extern TPString8 g_strFireBlaster __asm__("g_strFireBlaster"); // "FireBlaster"
-extern TPString8 g_strJimmy __asm__("g_strJimmy");
-extern TPString8 g_strJimmycs __asm__("g_strJimmycs");
-extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
-extern TPString8 g_strDustRing __asm__("g_strDustRing");
-extern TPString8 g_strJumpDown __asm__("g_strJumpDown"); // "jumpDown"
-extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC"); // "jumpDown_STATIC"
-extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd"); // "jumpEnd"
-extern TPString8 g_strJumpEndSTATIC __asm__("g_strJumpEndSTATIC"); // "jumpEnd_STATIC"
-extern TPString8 g_strJumpStart __asm__("g_strJumpStart"); // "jumpStart"
-extern TPString8 g_strJumpStartSTATIC __asm__("g_strJumpStartSTATIC"); // "jumpStart_STATIC"
-extern TPString8 g_strJumpUp __asm__("g_strJumpUp"); // "jumpUp"
-extern TPString8 g_strJumpUpSTATIC __asm__("g_strJumpUpSTATIC"); // "jumpUp_STATIC"
+extern TINT g_iUseCutsceneModels;
+extern TPString8 g_strBlasterAttach; // "BlasterAttach"
+extern TPString8 g_strBlasterDetach; // "BlasterDetach"
+extern TPString8 g_strFireBlaster; // "FireBlaster"
+extern TPString8 g_strJimmy;
+extern TPString8 g_strJimmycs;
+extern TPString8 g_strJumpSlam;
+extern TPString8 g_strDustRing;
+extern TPString8 g_strJumpDown; // "jumpDown"
+extern TPString8 g_strJumpDownSTATIC; // "jumpDown_STATIC"
+extern TPString8 g_strJumpEnd; // "jumpEnd"
+extern TPString8 g_strJumpEndSTATIC; // "jumpEnd_STATIC"
+extern TPString8 g_strJumpStart; // "jumpStart"
+extern TPString8 g_strJumpStartSTATIC; // "jumpStart_STATIC"
+extern TPString8 g_strJumpUp; // "jumpUp"
+extern TPString8 g_strJumpUpSTATIC; // "jumpUp_STATIC"
 TBOOL IsMoveState(TINT a_iIndex);
 
 TDEFINE_CLASS(AJimmy, APlayerEntity, 0x10000, 16);

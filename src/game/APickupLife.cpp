@@ -13,7 +13,7 @@
 
 TINT GetRandomInt(TINT a_iMin, TINT a_iMax); // game/ARandomHelpers.cpp
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
+extern TPString8 g_strAnimLoop;
 // The colour the pickup's constructor passes to APickupSphere. It is
 // initialised after the TClass (the definition follows TDEFINE_CLASS).
 extern TVector4 g_vLifePickupColour;

@@ -46,7 +46,7 @@
 
 
 // Other units' data and functions.
-extern TPString8 g_strANickToonsIngameState __asm__("g_strANickToonsIngameState");
+extern TPString8 g_strANickToonsIngameState;
 extern TINT g_iWorldStateActive;
 extern TINT g_pMenuInputDevice;
 
@@ -54,7 +54,7 @@ extern TINT g_pMenuInputDevice;
 void *ACounterHudElement_Construct(void) __asm__("__18ACounterHudElement");
 // AScrewHudElement's constructor (game/ACamera.cpp).
 void *ConstructScrewHud(void) __asm__("__16AScrewHudElement");
-void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
+void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk);
 // The message box's AttachToCorner (game/AMessageBoxHudElement.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of AGUIPicture.
 void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)

@@ -87,7 +87,7 @@ typedef T2DataVector<ASoundSample> ASoundSampleVector;
 
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
 // links it into the list of the group it belongs to.
-extern AMemoryPoolAllocator g_aPoolAllocators[3] __asm__("g_aPoolAllocators");
+extern AMemoryPoolAllocator g_aPoolAllocators[3];
 
 struct ASoundDef {
     ASoundDef()
@@ -549,8 +549,8 @@ public:
     void EventHandler_Position(ASoundCommand *a_pCommand);
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
-    static const TFLOAT ms_fVolume3 __asm__("_13ASoundManager.ms_fVolume3");
-    static TINT ms_iPauseCount __asm__("_13ASoundManager.ms_iPauseCount");
+    static const TFLOAT ms_fVolume3;
+    static TINT ms_iPauseCount;
     // The "local" file system (OpenBarnyard's ms_pFileSystem).
     static class TFileSystem *ms_pFileSystem __asm__("g_pSoundFileSystem");
 

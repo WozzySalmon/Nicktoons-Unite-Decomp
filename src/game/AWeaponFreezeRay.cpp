@@ -21,7 +21,7 @@ TDEFINE_CLASS(AWeaponFreezeRay, ATimmyWeapon, 0x10000, 4);
 
 TPString8Static g_oAWeaponFreezeRayName = "timmyfreeze";
 
-extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
+extern TPString8 g_strGloveSnowflake;
 
 AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect(TNULL), m_iVisible(0)

@@ -6,8 +6,8 @@
 #include "game/AAnimationBreakpoint.h"
 
 // The pooled property names, filled in by TPString8Initialiser tables.
-extern TPString8 g_strType __asm__("g_strType");
-extern TPString8 g_strTime __asm__("g_strTime");
+extern TPString8 g_strType;
+extern TPString8 g_strTime;
 
 TDEFINE_CLASS_NORUNTIME(AAnimationBreakpoint, TObject, 0x10000, 1);
 

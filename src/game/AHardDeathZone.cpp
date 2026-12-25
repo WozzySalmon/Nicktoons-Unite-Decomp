@@ -13,7 +13,7 @@
 #include "game/ASSeqController.h"
 #include "toshi/TPString8.h"
 
-extern TINT g_iDeathZonesOff __asm__("g_iDeathZonesOff");
+extern TINT g_iDeathZonesOff;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 // Loaded into f30/f31 in AHardDeathZone::RespawnPlayers.

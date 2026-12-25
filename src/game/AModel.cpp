@@ -67,11 +67,11 @@
 #include "game/ALevelArea.h"
 
 // The game's running number for these models.
-extern TINT g_iNextModelNumber __asm__("g_iNextModelNumber");
+extern TINT g_iNextModelNumber;
 
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
-extern TINT g_iNextInstanceNumber __asm__("g_iNextInstanceNumber");
+extern TINT g_iNextInstanceNumber;
 
 TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 // The name is passed as a TString8 (the original keeps the temporary's

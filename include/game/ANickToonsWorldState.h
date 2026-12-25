@@ -88,9 +88,9 @@ public:
     virtual void Unk05() = 0;
 
     void PlayCue(TINT a_iValue) __asm__("PlayCue__13ASoundManageri");
-    void PauseCategory(TPString8 *a_pName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
-    void PauseAllCues(TINT a_iUnk) __asm__("PauseAllCues__13ASoundManageri");
-    TINT IsPaused() __asm__("IsPaused__13ASoundManager");
+    void PauseCategory(TPString8 *a_pName, TINT a_iUnk);
+    void PauseAllCues(TINT a_iUnk);
+    TINT IsPaused();
     // Used by AApplication.
     TBOOL Load(const TCHAR *a_szFile) __asm__("Load__13ASoundManagerPCc");
     void UpdateSampleFrequencies(ASoundBankView *a_pUnk) __asm__("UpdateSampleFrequencies__13ASoundManagerP10ASoundBank");

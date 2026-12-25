@@ -31,27 +31,27 @@
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 
-static TPString8Static s_strIdleZombie __asm__("s_strIdleZombie") = "idle_zombie";
-static TPString8Static s_strWalkZombie __asm__("s_strWalkZombie") = "walk_zombie";
-static TPString8Static s_strFlinchZombie __asm__("s_strFlinchZombie") = "flinch_zombie";
-static TPString8Static s_strZombieIdleLp __asm__("s_strZombieIdleLp") = "idle_lp";
-static TPString8Static s_strWalkLp __asm__("s_strWalkLp") = "walk_lp";
-static TPString8Static s_strRunLp __asm__("s_strRunLp") = "run_lp";
-static TPString8Static s_strZombieFlinch __asm__("s_strZombieFlinch") = "flinch";
-static TPString8Static s_strFidget1 __asm__("s_strFidget1") = "fidget1";
-static TPString8Static s_strFidget2 __asm__("s_strFidget2") = "fidget2";
-static TPString8Static s_strCower __asm__("s_strCower") = "cower";
-static TPString8Static s_strSummon __asm__("s_strSummon") = "summon";
-static TPString8Static s_strSummonStart __asm__("s_strSummonStart") = "summon_start";
-static TPString8Static s_strZombieMaleName __asm__("s_strZombieMaleName") = "zombie_male";
+static TPString8Static s_strIdleZombie = "idle_zombie";
+static TPString8Static s_strWalkZombie = "walk_zombie";
+static TPString8Static s_strFlinchZombie = "flinch_zombie";
+static TPString8Static s_strZombieIdleLp = "idle_lp";
+static TPString8Static s_strWalkLp = "walk_lp";
+static TPString8Static s_strRunLp = "run_lp";
+static TPString8Static s_strZombieFlinch = "flinch";
+static TPString8Static s_strFidget1 = "fidget1";
+static TPString8Static s_strFidget2 = "fidget2";
+static TPString8Static s_strCower = "cower";
+static TPString8Static s_strSummon = "summon";
+static TPString8Static s_strSummonStart = "summon_start";
+static TPString8Static s_strZombieMaleName = "zombie_male";
 
 // The zombies' tuning file (game/ATRBLoad.cpp's helpers load it).
-extern TTRB *g_pZombieDataTRB __asm__("g_pZombieDataTRB");
-extern const TCHAR *g_szZombieDataFile __asm__("g_szZombieDataFile");
-void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
+extern TTRB *g_pZombieDataTRB;
+extern const TCHAR *g_szZombieDataFile;
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
-extern const TINT g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
+extern const TINT g_uiSolidCollisionFlags;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TClass *AZombieBase::GetClass() const { return &ms_oClass; }

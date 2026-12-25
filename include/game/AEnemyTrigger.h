@@ -14,7 +14,7 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 // One 0x50-byte entry of the waves vector. The first word holds the enemy
 // type number (GetEnemyType) until the enemy is spawned, then its AEnemy

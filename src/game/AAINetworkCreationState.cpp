@@ -290,7 +290,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
 }
 
 // The identity quaternion (in .bss, set by the quaternion unit).
-extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
+extern const TQuaternion g_oIdentityQuat;
 
 // Unless the free camera has the input, the commands move the camera
 // (repeated while the key is held) and the selected node up and down.
@@ -812,7 +812,7 @@ void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
 
 // The grid size, 4.0f, a constant in .sdata2 that the code reads (the
 // division isn't folded); this compile can't place it there.
-extern const TFLOAT g_fNetworkGridSize __asm__("g_fNetworkGridSize");
+extern const TFLOAT g_fNetworkGridSize;
 
 void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
 {
