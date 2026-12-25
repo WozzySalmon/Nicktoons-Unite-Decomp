@@ -53,6 +53,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   Run it early; read a match before using it.
 - `tools/evolve.py UNIT FUNC [SECONDS] [SEED]` goes further: it keeps a pool
   of versions and combines those rewrites over many rounds.
+- `tools/manyvar.py UNIT PRELUDE TARGET VARIANTS` compiles thousands of versions
+  of one function in seconds (as free functions in one file): write a small
+  script that prints every combination of helpers, locals and statements.
 - `tools/branchscan.py [UNIT [FUNC]]` finds branches that land on another
   instruction than the original's (different logic: a missing `else`).
 - `tools/inlinemut.py UNIT FUNC` rewrites the inline functions a function calls;

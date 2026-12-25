@@ -161,7 +161,7 @@ public:
 
     // Slot 5 (a script command, a TUnk7F0729ACCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.
-    virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand) __asm__("fn_7F0729AC");
+    virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand);
 
     // Not called outside the unit.
     ACameraController(ACameraWorldView *a_pWorld);

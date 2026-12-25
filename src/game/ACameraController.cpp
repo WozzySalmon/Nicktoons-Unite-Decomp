@@ -852,7 +852,14 @@ TBOOL ACameraController::StartInstruction(TINT a_iType, void *a_pCommand)
         }
         if (TStringManager::String8CompareNoCase(pCommand->m_szName, "clip", -1) == 0) {
             TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szValue1);
-            g_pRenderer->m_fUnk14 = TStringManager::String8ToFloat(pCommand->m_szValue2);
+            TFLOAT fFar = TStringManager::String8ToFloat(pCommand->m_szValue2);
+            TUnk80195858Local *pRenderer = g_pRenderer;
+            // DEADSTORE: a guess. Something stood between the pointer's load and
+            // its use and left no instruction (it decides which of the two
+            // pointers gets r9); nothing but the match shows what. Setting the
+            // far distance twice, before and after the camera's load, matches too.
+            g_pRenderer = pRenderer;
+            pRenderer->m_fUnk14 = fFar;
             ((ACamera *)m_pCamera)->m_oMatrix.m_fNear = fNear;
         }
     }
