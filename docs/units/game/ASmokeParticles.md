@@ -10,25 +10,36 @@ PS2 version of the game (417 of 417, [`tools/ps2`](../../../tools/ps2/README.md)
 its lines are a stand-in: something was worked out from the particle and its result
 was never used, so both compilers threw it away.
 
-The two versions left different traces of it, and the PS2's say more. Astra's 690
-GameCube-exact versions of 2026-12-24 (a next frame with `% 4`, turned corner offsets) have
-neither of the last two points below; none of those kinds is exact on the PS2. What the
-original had, in this order:
+The two versions left different traces of it, and the PS2's say more. Of the 690
+GameCube-exact versions Astra found on 2026-12-24 (a next frame with `% 4`, turned corner offsets), no
+kind that was tried is exact on the PS2.
 
-1. The particle's age (`m_oAges[i]`), read before the frame (both versions: the order of the
-   addresses set up before the loop).
-2. After `iVertex = j * 4` and before the frame is read: `i` turned into a float. The PS2 has no
-   instruction for an unsigned number, so it tests the sign bit with a branch, which leaves no
-   instruction once its two sides are gone. Without it the frame's code starts in another order
-   (PS2: 8 differ).
-3. The frame, `m_oFrames[i]`, in a `TUINT` of its own, and a test `== 1` on it (GameCube:
-   `cmpwi r0,1`; PS2: `li a1,1`, which rules out `< 2` and `> 1`).
-4. A second use of the frame in one of the test's arms, again as a float: that puts the PS2's frame
-   value in v0 (without it: 13 differ). A test `uiFrame < 0` does the same, but is less likely.
+Well supported:
 
-480 of 20,520 short versions of that shape are exact on both, with different meanings (what is
-added, the arms, the factors), so by the project's rule (CLAUDE.md, `DEADCODE`) none of them is
-written without the owner's decision.
+- The particle's age (`m_oAges[i]`) was read before its frame (both versions: the order of the
+  addresses set up before the loop).
+- The frame, `m_oFrames[i]`, was compared with 1 by `==` or `!=` (GameCube: `cmpwi r0,1`; PS2:
+  `li a1,1`, which rules out `< 2` and `> 1`).
+- Between `iVertex = j * 4` and the frame's read stood something that split the block on the PS2 and
+  left no instruction. An unsigned number turned into a float does that: the PS2 tests its sign bit
+  with a branch. Without it 260 of 417 differ in place. No other cause was found.
+- The frame was used again after the test's compare: the PS2's frame value is in v0 (without a second
+  use: 13 differ).
+
+Not known:
+
+- Which unsigned number: `i` fits, but so does the batch's size (`(TUINT)iSize`).
+- Where the frame was used again and how: in an arm of the test or after both; as a float from an
+  unsigned value (a signed one: 12 differ) or in a test `< 0`. So the variable can be a `TUINT` or a
+  `TINT` with a cast.
+- The formula. 480 of 20,520 short versions are exact on both consoles, and 234 of 2,250 that
+  use the frame only after the test (Astra, 2026-12-25). A turn by quarters is a plausible one,
+  `fPhase = (uiFrame + fPhase) * 0.25f` with `fPhase = m_oAges[i] * 4.0f + i` and a minus sign for frame 1, but
+  either way round of the minus matches, and nothing in the class or its siblings says why
+  frame 1 would turn back.
+
+So by the project's rule (CLAUDE.md, `DEADCODE`) none is written. Astra, asked for a second
+opinion, recommends the same.
 
 Also shown by the PS2 version: `iVertex` is declared at the top of the function, one `TUINT16`
 holds first the batch's free vertices and at the end the written ones, and
