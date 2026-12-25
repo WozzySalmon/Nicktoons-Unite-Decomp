@@ -25,6 +25,19 @@ struct AWeaponGhostWailKeys {
     TFLOAT fTime2;
 };
 
+// Both wails' keyframes. The update reads them through an operator[] as
+// T2Array has (its address comes from the array's start); T2Array itself can't
+// be filled in place.
+class AWeaponGhostWailKeyTable {
+public:
+    const AWeaponGhostWailKeys &operator[](TINT a_iIndex) const { return m_aKeys[a_iIndex]; }
+
+    AWeaponGhostWailKeys m_aKeys[2];
+};
+
+// The level picks the speed through an inline test; the name is a guess.
+static inline TBOOL IsFirstLevel(TINT a_iLevel) { return a_iLevel == 0; }
+
 static const TFLOAT s_afSpeed[2] = { 3.0f, 4.0f };
 static const TFLOAT s_afSpeedUpgraded[2] = { 6.0f, 7.5f };
 static const TFLOAT s_afUnk168[2] = { 2.9f, 4.5f };
@@ -36,11 +49,11 @@ TDEFINE_CLASS(AWeaponGhostWail, TObject, 0x10000, 4);
 
 // Written in place in .rodata (a static table would go to the end), after
 // GetClass so that the static initialiser keeps its GetClass name.
-extern const AWeaponGhostWailKeys s_aAWeaponGhostWailKeys[2];
-const AWeaponGhostWailKeys s_aAWeaponGhostWailKeys[2] = {
+extern const AWeaponGhostWailKeyTable s_aAWeaponGhostWailKeys;
+const AWeaponGhostWailKeyTable s_aAWeaponGhostWailKeys = { {
     { 3.0f, 1.125f, -0.87f, 0.0f },
     { 2.1f, 0.89f, -1.127f, 0.0f },
-};
+} };
 
 AWeaponGhostWail::AWeaponGhostWail()
 {
@@ -87,8 +100,7 @@ void AWeaponGhostWail::SetOwner(void *a_pEntity)
 void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bActive == TTRUE) {
-        const AWeaponGhostWailKeys *pKeys = s_aAWeaponGhostWailKeys;
-        for (TINT i = 0; i < 2; pKeys++, i++) {
+        for (TINT i = 0; i < 2; i++) {
             m_afTimers[i] += a_fDeltaTime;
             TFLOAT fInterval = AGameplayData::ms_pSingleton->m_pEffects->m_afWailIntervals[i];
             if (fInterval < m_afTimers[i]) {
@@ -102,18 +114,15 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                 oMatrix.RotateX2(-g_fHalfPi);
                 const TVector4 &rPosition = oMatrix.GetTranslation();
 
-                TINT iUpgraded = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(3), 3);
-                // Left: the original tests this in a block of its own (mr r28;
-                // cmpwi), as if a test that GCC finds certain only in its combine
-                // pass stood between. `if ((iUpgraded & 511) < 0)` here gives
-                // every instruction but one swapped pair; what it was isn't known.
+                TINT iLevel = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(3), 3);
                 AProjectileGhostWail *pWail = (AProjectileGhostWail *)AProjectileManager::ms_pSingleton->Fire(
                     0xE, rPosition,
-                    oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (iUpgraded == 0 ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
+                    oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (IsFirstLevel(iLevel) ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
                 if (pWail) {
                     pWail->SetUp(s_afUnk168[i], (ANTWorldEntity *)m_pEntity, s_afUnk170[i], oMatrix,
-                                       s_afUnk178[i], pKeys->fUnk1, pKeys->fTime1, pKeys->fUnk2,
-                                       pKeys->fTime2, s_afUnk180[i], iUpgraded);
+                                       s_afUnk178[i], s_aAWeaponGhostWailKeys[i].fUnk1, s_aAWeaponGhostWailKeys[i].fTime1,
+                                       s_aAWeaponGhostWailKeys[i].fUnk2, s_aAWeaponGhostWailKeys[i].fTime2,
+                                       s_afUnk180[i], iLevel);
                     Rumble(1, 2, 2);
                 }
                 ACameraController::ms_pSingleton->AddShake(2, 0.06f, fInterval * 0.5f);

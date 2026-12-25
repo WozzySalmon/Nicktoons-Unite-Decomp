@@ -1444,3 +1444,13 @@ constructor or setter that takes a null first.
   the first one lives longer when registers are given out. A store that puts
   back what is there does it (it goes away only after that); so does anything
   between its load and its use (ACameraController::StartInstruction).
+- **`mr r28,r3` and later `cmpwi r28,0` in one block (we get `mr. r28,r3`):**
+  the value was tested by an inline yes/no function inside a `?:`
+  (`IsFirstLevel(iLevel) ? a[i] : b[i]`). Its result keeps a block edge until
+  combine, which can't merge across it (AWeaponGhostWail::Update). The other
+  source of this pair: the value was set in both arms of an `if`.
+- **A loop over a constant table with one step pointer and a countdown, its
+  address set up after the other loop addresses:** `table[i].field` where the
+  table is a class with `operator[] const` (T2Array's way). A plain array gives
+  a second base register and a compare of the pointer; a pointer stepped by hand
+  sets the address up first.
