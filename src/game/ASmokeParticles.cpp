@@ -113,12 +113,13 @@ void ASmokeParticles::Render()
 // their sprite frames. Always TTRUE.
 TBOOL ASmokeParticles::Update(TFLOAT a_fDeltaTime)
 {
-    // DEADSTORE: nothing reads this 0.0f. A guess: only the match shows it, and
-    // fFrame or fRise starting at 0.0f instead matches as well.
-    TFLOAT fAge = 0.0f;
-    fAge = a_fDeltaTime * m_fUnk60;
+    TFLOAT fAge = a_fDeltaTime * m_fUnk60;
     TFLOAT fFrame = a_fDeltaTime * m_fFrameRate;
     TFLOAT fRise = a_fDeltaTime * 6.0f;
+    // DEADSTORE: nothing reads this 0.0f. The match shows it, and the constants'
+    // order (6.0f, then 0.0f) that it comes after fRise. That the variable is
+    // fAlpha is a guess: fGrey, fLevel and fAgeNow match as well.
+    TFLOAT fAlpha = 0.0f;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
@@ -136,7 +137,6 @@ TBOOL ASmokeParticles::Update(TFLOAT a_fDeltaTime)
         TFLOAT fAgeNow = m_oAges[i];
         TFLOAT fGrey = fAgeNow * 0.25f;
         TFLOAT fLevel = fGrey + 0.15f;
-        TFLOAT fAlpha;
         if (fAgeNow > 0.7f) {
             fAlpha = 0.3f - (1.0f - fAgeNow);
             fAlpha *= 0.9166667f;

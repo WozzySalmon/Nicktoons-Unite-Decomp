@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare thousands of versions of one function in seconds.
 
-Usage: tools/manyvar.py UNIT PRELUDE TARGET VARIANTS [--top N] [--per N] [-j N] [--flags "..."]
+Usage: tools/manyvar.py UNIT PRELUDE TARGET VARIANTS [--top N] [--per N] [-j N] [--align] [--flags "..."]
        (UNIT as in splits.txt: game/ACameraController.cpp; TARGET the name in
        symbols.txt)
 
@@ -24,6 +24,7 @@ in the unit itself with fncmp: this is a search, not proof, and a match by a
 line that does nothing is a hint, not source (CLAUDE.md, "Rules").
 """
 import argparse
+import difflib
 import os
 import re
 import shutil
@@ -38,9 +39,22 @@ os.chdir(ROOT)
 import fncmp  # noqa: E402
 
 
+def aligned(ours, theirs):
+    """Instructions left over when both lists are lined up (an extra one doesn't shift the rest)."""
+    def key(item):
+        word, kind = item[0], item[1]
+        if kind:
+            word &= ~fncmp.KIND_MASKS.get(kind, 0)
+        elif word >> 26 in (16, 18):  # a branch inside the function: its distance shifts too
+            word &= 0xFFFF0000 if word >> 26 == 16 else 0xFC000003
+        return word, kind
+    blocks = difflib.SequenceMatcher(None, [key(a) for a in ours], [key(b) for b in theirs], False).get_matching_blocks()
+    return max(len(ours), len(theirs)) - sum(b.size for b in blocks)
+
+
 def compile_chunk(job):
     """[(differing, instructions, result, name)] for one file of versions; halves the file when it doesn't compile."""
-    key, versions, prelude, unit, target, flags, outdir = job
+    key, versions, prelude, unit, target, flags, outdir, align = job
     cpp, obj = f"{outdir}/m{key}.cpp", f"{outdir}/m{key}.o"
     with open(cpp, "w") as f:
         f.write(prelude)
@@ -55,8 +69,8 @@ def compile_chunk(job):
         if len(versions) == 1:
             return [(9999, 0, "ERROR " + fncmp.short_error(str(log)), versions[0][1][0])]
         half = len(versions) // 2
-        return (compile_chunk((f"{key}a", versions[:half], prelude, unit, target, flags, outdir))
-                + compile_chunk((f"{key}b", versions[half:], prelude, unit, target, flags, outdir)))
+        return (compile_chunk((f"{key}a", versions[:half], prelude, unit, target, flags, outdir, align))
+                + compile_chunk((f"{key}b", versions[half:], prelude, unit, target, flags, outdir, align)))
     elf, texts = fncmp.Elf(obj), fncmp.disassemble_all(obj)
     theirs = fncmp.target_words(target)
     names = {}
@@ -67,6 +81,8 @@ def compile_chunk(job):
     for i, (label, _) in versions:
         ours = fncmp.object_words(elf, obj, names[i], texts)
         code, differing, _ = fncmp.compare(elf, ours, theirs, False, target)
+        if align and code != fncmp.VERIFIED:
+            differing = aligned(ours, theirs)
         results.append((differing, len(ours), {fncmp.VERIFIED: "VERIFIED", fncmp.UNVERIFIED: "UNVERIFIED"}.get(code, "differs"), label))
     os.unlink(cpp)
     os.unlink(obj)
@@ -83,12 +99,14 @@ def main():
     ap.add_argument("--per", type=int, default=60, help="versions in one file")
     ap.add_argument("-j", type=int, default=20)
     ap.add_argument("--flags", default="")
+    ap.add_argument("--align", action="store_true",
+                    help="line both sides up first, for versions with another number of instructions")
     a = ap.parse_args()
     parts = re.split(r"^=== (.*)$", Path(a.variants).read_text(), flags=re.M)
     prelude = Path(a.prelude).read_text() + "\n" + parts[0]
     versions = list(enumerate(zip([n.strip() for n in parts[1::2]], parts[2::2])))
     outdir = tempfile.mkdtemp(prefix="manyvar_", dir="/dev/shm")
-    jobs = [(k, versions[i:i + a.per], prelude, a.unit, a.target, a.flags.split(), outdir)
+    jobs = [(k, versions[i:i + a.per], prelude, a.unit, a.target, a.flags.split(), outdir, a.align)
             for k, i in enumerate(range(0, len(versions), a.per))]
     try:
         # An error in the shared part would fail every version, one by one.
@@ -99,7 +117,7 @@ def main():
         if not ok:
             sys.exit(f"the prelude or the shared helpers don't compile:\n{log[-1500:]}")
         # The first versions alone, so that a mistake in all of them shows at once.
-        first = [compile_chunk((f"first{k}", [v], prelude, a.unit, a.target, a.flags.split(), outdir))[0]
+        first = [compile_chunk((f"first{k}", [v], prelude, a.unit, a.target, a.flags.split(), outdir, a.align))[0]
                  for k, v in enumerate(versions[:3])]
         if all(r[0] == 9999 for r in first):
             sys.exit(f"the first {len(first)} versions don't compile: {first[0][2]}")
