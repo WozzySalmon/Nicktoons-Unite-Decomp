@@ -21,12 +21,12 @@
 
 
 // The object whose destructor is fn_7F013530; its vtable is in this unit.
-class AControllerListenerBase {
+class TUnk7F013530Base {
 public:
     TUINT32 m_auiUnk00[5]; // 0x0..0x13
 };
 
-class TUnk7F013530 : public AControllerListenerBase {
+class TUnk7F013530 : public TUnk7F013530Base {
 public:
     virtual ~TUnk7F013530();
 };

@@ -1,4 +1,4 @@
-// Unit 0x7F26245C-0x7F262DB4: Toshi's GUI font text layout (TGUIFont) and the small TUnk7F26245C listener, split from toshi/TGUIInputContext.cpp.
+// Unit 0x7F26245C-0x7F262DB4: Toshi's GUI font (TGUIFont) and its text layout, split from toshi/TGUIInputContext.cpp.
 #include <new>
 
 #include "toshi/TGUIManager.h"
@@ -11,7 +11,6 @@
 #include "toshi/TRef.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TMath.h"
-#include "toshi/TUnk7F26245C.h"
 
 // Stand-in for a function the original linker removed (a character's
 // printable form): its format strings stay in .rodata after "bad_alloc".
@@ -40,27 +39,27 @@ inline TGUIFormattedTextSegment::TGUIFormattedTextSegment(TUINT16 a_uiWidth, TUI
     m_eAlignment = a_eAlignment;
 }
 
-// ---- Functions of the 0x14-byte listener object (FMOD) ----
+// ---- TGUIFont: construction ----
 
-TUnk7F26245C::TUnk7F26245C()
-    : m_pUnk00(TNULL), m_pUnk04(TNULL)
+TGUIFont::TGUIFont()
+    : m_poData(TNULL), m_pMaterial(TNULL)
 {
 }
 
-TUnk7F26245C::~TUnk7F26245C() {}
+TGUIFont::~TGUIFont() {}
 
-TINT TUnk7F26245C::Unk7F2624F8() { return 0; }
+TINT TGUIFont::Unk7F2624F8() { return 0; }
 
-TBOOL TUnk7F26245C::CopyFrom(const TUnk7F26245C &a_rOther)
+TBOOL TGUIFont::CopyFrom(const TGUIFont &a_rOther)
 {
-    m_pUnk00 = a_rOther.m_pUnk00;
-    m_pUnk04 = a_rOther.m_pUnk04;
+    m_poData = a_rOther.m_poData;
+    m_pMaterial = a_rOther.m_pMaterial;
     return TTRUE;
 }
 
-TINT TUnk7F26245C::Unk7F26251C() { return 0; }
+TINT TGUIFont::Unk7F26251C() { return 0; }
 
-TINT TUnk7F26245C::Unk7F262524() { return 0; }
+TINT TGUIFont::Unk7F262524() { return 0; }
 
 // ---- TGUIInputContext ----
 

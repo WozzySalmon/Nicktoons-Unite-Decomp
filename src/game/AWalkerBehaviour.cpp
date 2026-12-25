@@ -13,7 +13,7 @@
 #include "game/AEntityHash.h"
 #include "game/ABossData.h"
 #include "game/AExcludeEntityCallback.h"
-#include "game/TUnk7F0F5E48.h"
+#include "game/AWalkerView.h"
 #include "game/ACameraCollisionEdge.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
@@ -57,7 +57,7 @@ void AWalkerBehaviour::SelectSchedule()
     UpdateEnvironment();
     SetSelectedEnemy(ChooseEnemy());
 
-    switch (((TUnk7F0F5E48 *)m_pOwner)->m_iPhase) {
+    switch (((AWalkerView *)m_pOwner)->m_iPhase) {
     case 1:
         if (m_oFlags20.IsSet(0) && GetSelectedEnemy() != TNULL) {
             TVector4 oTarget;
@@ -70,11 +70,11 @@ void AWalkerBehaviour::SelectSchedule()
                 iTask = 0xD;
             } else {
                 TFLOAT fFar = g_pBossData->m_pAttackRanges->m_fWalkerNear;
-                if (fDistSq < fFar * fFar || ((TUnk7F0F5E48 *)m_pOwner)->IsUnk864() || !IsFacingEnemy()) {
+                if (fDistSq < fFar * fFar || ((AWalkerView *)m_pOwner)->HasChains() || !IsFacingEnemy()) {
                     iTask = 0x56;
                 } else {
                     iTask = 0x58;
-                    if (((TUnk7F0F5E48 *)m_pOwner)->m_iHitCount >= g_pBossData->m_pTuning->m_iUnk00)
+                    if (((AWalkerView *)m_pOwner)->m_iHitCount >= g_pBossData->m_pTuning->m_iUnk00)
                         iTask = 0x56;
                 }
             }

@@ -85,7 +85,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     if (pPath != TNULL && pPath->m_iType == 7) {
         const TFLOAT *pData = (const TFLOAT *)pPath->m_pNames;
         for (TINT i = 0; i < pPath->m_iCount; i += 7) {
-            TUnk7F14E150 oEntry;
+            APlatformStop oEntry;
             oEntry.m_i00 = i;
             TVector4 vPosition;
             vPosition.x = pData[i];
@@ -265,7 +265,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     }
 }
 
-void APropPlatform::UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
+void APropPlatform::UpdateRotation(APlatformStop a_oEntry, TFLOAT a_fDeltaTime)
 {
     TFLOAT fUnk = fabs(m_fRotationAngle);
     m_iRotationDone = 0;
@@ -297,7 +297,7 @@ void APropPlatform::UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
     SetMatrix(oMatrix);
 }
 
-void APropPlatform::UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
+void APropPlatform::UpdateDelay(APlatformStop a_oEntry, TFLOAT a_fDeltaTime)
 {
     if (m_iMoving == 3) {
         TFLOAT fDelay = a_oEntry.m_af20[1];
@@ -328,9 +328,9 @@ void APropPlatform::UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 
 void APropPlatform::ReverseRotations()
 {
-    T2DynamicVector<TUnk7F14E150> *pVector = &m_oEntries;
+    T2DynamicVector<APlatformStop> *pVector = &m_oEntries;
     for (TINT i = 0; i < pVector->Size(); i++) {
-        TUnk7F14E150 *pEntry = (TUnk7F14E150 *)(i * 0x40 + (TUINT)pVector->m_pEntries);
+        APlatformStop *pEntry = (APlatformStop *)(i * 0x40 + (TUINT)pVector->m_pEntries);
         pEntry->m_af20[4] = -pEntry->m_af20[4];
     }
 }

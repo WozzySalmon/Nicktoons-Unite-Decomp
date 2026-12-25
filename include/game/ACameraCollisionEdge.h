@@ -16,7 +16,7 @@ extern const TFLOAT g_fHalfPi;
 // The objects of this unit have no constructors in Toshi decomps, so they
 // are named after the functions that make or use them.
 class ACameraCollisionEdge;
-class TUnk7F2A2D4C;
+class TModelInstanceView;
 class TResource;
 class AModelInstanceView;
 class TModelCollisionData;
@@ -40,7 +40,7 @@ public:
     TVector2 &GetFadeParams() { return m_vFadeParams; }
 
     TModel **m_ppModel;               // 0x0: the model (its collision count at 0xD0)
-    TUnk7F2A2D4C *m_pSkeleton04;      // 0x4
+    TModelInstanceView *m_pModelInstance;      // 0x4
     TINT m_iMeshIndex14;              // 0x8
     TResource **m_apMeshes18;         // 0xC
     TTransformObject m_oTransform;    // 0x10

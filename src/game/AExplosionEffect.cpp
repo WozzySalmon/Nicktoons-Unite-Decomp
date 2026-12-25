@@ -6,7 +6,7 @@
 #include "game/AWeatherManager.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
-#include "game/TUnk800B82B4.h"
+#include "game/ADebrisModelNames.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AProjectileDebris.h"
 #include "game/ARandomHelpers.h"
@@ -32,7 +32,7 @@ extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 // The debris model names of each rat type (ThrowDebris picks a row); the
 // strings are in this file's .rodata.
-TUnk800B82B4 lbl_800B82B4[2] = {
+ADebrisModelNames lbl_800B82B4[2] = {
     { { "mechdebris_01", "mechdebris_02", "mechdebris_03", "mechdebris_04" } },
     { { "fx_iceshred", TNULL, TNULL, TNULL } },
 };

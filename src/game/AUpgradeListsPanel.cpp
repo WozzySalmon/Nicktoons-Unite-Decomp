@@ -49,7 +49,7 @@ public:
 // --- AUpgradeListsPanel ---
 
 // Where a list goes: its place on the screen and the two colours it takes.
-struct TUnk7F1D41B4Slot {
+struct AUpgradeListPlace {
     TFLOAT m_fX;
     TFLOAT m_fY;
     TINT m_iColourA;
@@ -69,7 +69,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     TFLOAT fMargin = fHeight * 0.05f;
     fWidth *= 0.45f;
     fHeight *= 0.4f;
-    TUnk7F1D41B4Slot aSlots[4] = {
+    AUpgradeListPlace aSlots[4] = {
         { -fWidth * 0.5f, -fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0x408080FF },
         { fWidth * 0.5f, -fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0xE8E863FF },
         { fWidth * 0.5f, fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0xE169B0FF },
@@ -270,11 +270,11 @@ TBOOL AUpgradeListsPanel::ProcessCommand(TINT a_iCommand, const TInputInterface:
 }
 
 // For each list the lists a move left, right, up or down goes to.
-struct TUnk7F1D4E3CTable {
+struct AUpgradeListNeighbours {
     TINT m_iList;
     TINT m_aiNeighbours[4];
 };
-static const TUnk7F1D4E3CTable s_aNeighbours[4] = {
+static const AUpgradeListNeighbours s_aNeighbours[4] = {
     { 3, { 0, 3, 3, 2 } }, { 2, { 1, 2, 3, 2 } }, { 0, { 0, 3, 0, 1 } }, { 1, { 1, 2, 0, 1 } },
 };
 

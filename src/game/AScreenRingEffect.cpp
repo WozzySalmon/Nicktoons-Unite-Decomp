@@ -19,13 +19,13 @@ inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResou
 extern TPString8 g_strFlareFlash __asm__("g_strFlareFlash");
 
 // Two colour words set by this unit's static initialiser; nothing reads them.
-class TUnk80197500 {
+class APackedColourConstant {
 public:
-    TUnk80197500(TUINT32 a_uiValue) { m_uiValue = a_uiValue; }
+    APackedColourConstant(TUINT32 a_uiValue) { m_uiValue = a_uiValue; }
     TUINT32 m_uiValue;
 };
-TUnk80197500 s_oUnk80197500(0xFFFFFF00);
-TUnk80197500 s_oUnk80197504(0xFFFFFFFF);
+APackedColourConstant s_oUnk80197500(0xFFFFFF00);
+APackedColourConstant s_oUnk80197504(0xFFFFFFFF);
 
 AScreenRingEffect::AScreenRingEffect()
 {

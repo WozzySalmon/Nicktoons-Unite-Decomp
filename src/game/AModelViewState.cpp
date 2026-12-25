@@ -132,5 +132,5 @@ void AModelViewState::OnDeactivate()
 
 TBOOL AModelViewState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    return ACameraManager::GetSingleton()->GetCurrentCamera()->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent);
+    return ACameraManager::GetSingleton()->GetCurrentCamera()->HandleSticks((AStickEventView *)a_pInputEvent);
 }

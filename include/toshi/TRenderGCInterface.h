@@ -5,8 +5,8 @@
 #include "toshi/TDList.h"
 #include "toshi/TOrderTable.h"
 #include "toshi/TEvent.h"
-#include "toshi/TUnk7F2BA158.h"
-#include "toshi/TUnk7F2BA1AC.h"
+#include "toshi/TBeginSceneEvent.h"
+#include "toshi/TEndSceneEvent.h"
 
 // The GameCube renderer: the concrete TRenderInterface. Its constructor calls
 // the abstract renderer's constructor and then fills the last
@@ -14,13 +14,13 @@
 // src/game/TRenderGCInterface.cpp.
 
 // The two 16-bit video mode values the renderer reads at fn_7F2BA0A8.
-struct TUnk800E8550 {
+struct AVideoModeView {
     TUINT8 m_aUnk00[0x18];
     TUINT16 m_uUnk18;
     TUINT8 m_aUnk1A[2];
     TUINT16 m_uUnk1C;
 };
-extern TUnk800E8550 lbl_800E8550 __asm__("lbl_800E8550");
+extern AVideoModeView lbl_800E8550 __asm__("lbl_800E8550");
 
 // A 0xC-byte object made by fn_7F2B9FB4 and released by fn_7F2BA00C.
 class TTextureFactoryHAL {
@@ -35,9 +35,9 @@ public:
     class TTextureResourceHAL *m_pUnk08; // 0x8
 };
 
-class TUnk7F2BD170 {
+class TRenderCaptureGC {
 public:
-    TUnk7F2BD170() __asm__("fn_7F2BD170");
+    TRenderCaptureGC() __asm__("fn_7F2BD170");
 
     TUINT8 m_aUnk00[0x1C];
 };
@@ -49,9 +49,9 @@ public:
     TUINT8 m_aUnk00[0xDC];
 };
 
-class TUnk7F2BCCAC : public TStubBaseDC {
+class TModelGCView : public TStubBaseDC {
 public:
-    TUnk7F2BCCAC() __asm__("fn_7F2BCCAC");
+    TModelGCView() __asm__("fn_7F2BCCAC");
 
     virtual TBOOL Unk00(TINT a_i1, TINT a_i2);
     virtual TBOOL Unk01(TINT a_i1, TINT a_i2);
@@ -61,7 +61,7 @@ public:
 };
 
 // The object fn_7F2BA23C releases: its vtable pointer is at 0.
-class TUnk7F2BA23C {
+class TRenderCaptureView {
 public:
     virtual void Unk00(TINT a_iFlag);
     virtual void Unk01();

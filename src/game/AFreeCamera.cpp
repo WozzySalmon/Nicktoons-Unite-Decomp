@@ -8,7 +8,7 @@
 #include "toshi/TVector2.h"
 #include "game/AApplication.h"
 #include "game/ACameraHelper.h"
-#include "game/TUnk7F01FFD8.h"
+#include "game/AStickEventView.h"
 #include "game/AFreeCamera.h"
 
 template <> ACameraManager *TSingleton<ACameraManager>::ms_pSingleton = TNULL;
@@ -81,7 +81,7 @@ AFreeCamera::~AFreeCamera()
 {
 }
 
-TBOOL AFreeCamera::HandleSticks(TUnk7F01FFD8 *a_pObj)
+TBOOL AFreeCamera::HandleSticks(AStickEventView *a_pObj)
 {
     TVector2 vAxis;
 

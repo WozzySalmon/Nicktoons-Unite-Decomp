@@ -998,7 +998,7 @@ config.libs = [
             Object(Matching, "game/APropPickupable.cpp"),
             Object(Matching, "game/APropStamper.cpp"),
             Object(Matching, "game/AAssetStreaming.cpp"),
-            Object(Matching, "game/TUnk7F23FA40.cpp"),
+            Object(Matching, "game/ALevelPackLoader.cpp"),
             Object(Matching, "game/AGameProgress.cpp"),
             Object(Matching, "game/ASaveFile.cpp"),
             Object(Matching, "game/SaveLoad.cpp"),

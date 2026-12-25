@@ -6,15 +6,15 @@
 // The two objects ACalamitous's SetMarkersFlag reads at the entity's 0x3C and
 // 0x40. The word at 0x20 is a state (5 selects the second virtual call), and
 // the vtable pointer is at 0x24; the function called is slot 9.
-class TUnk7F11A3C0Base {
+class AMarkerViewBase {
 public:
     TUINT8 m_aUnk00[0x20]; // 0x00..0x1F
     TINT m_iUnk20;         // 0x20
 };
 
-class TUnk7F11A3C0Node : public TUnk7F11A3C0Base {
+class AMarkerView : public AMarkerViewBase {
 public:
-    virtual ~TUnk7F11A3C0Node(); // slot 1
+    virtual ~AMarkerView(); // slot 1
     virtual void Unk2(); // slot 2
     virtual void Unk3(); // slot 3
     virtual void Unk4(); // slot 4

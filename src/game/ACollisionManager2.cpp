@@ -204,7 +204,7 @@ public:
 extern ACollisionQuery *g_pCollisionQuery __asm__("g_pCollisionQuery");
 
 // A reference count whose reader adds one (called by the section loops).
-struct TUnk7F064A34 {
+struct AHitStackView {
     TINT Size();
     TINT m_iUnk0;
 };
@@ -216,17 +216,17 @@ void DebugPrintf(const TCHAR *a_szFormat, ...);
 // Iterators and counters of the other arrays the unit uses (template copies
 // for other element types; each keeps an index and the array).
 // The iterators over the hit list the ray casts return (see
-// TUnk7F0649Iterator in ACollisionManager2.h).
-struct TUnk7F0649E0Iterator {
-    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList);
+// ACollisionHitIteratorView in ACollisionManager2.h).
+struct ACollisionHitBegin {
+    ACollisionHitBegin(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
+    ACollisionHitArray *m_pUnk4;
 };
 
-struct TUnk7F0649F4Iterator {
-    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList);
+struct ACollisionHitEnd {
+    ACollisionHitEnd(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
+    ACollisionHitArray *m_pUnk4;
 };
 
 // The object that tells a collision query which collision objects to skip
@@ -266,7 +266,7 @@ struct ACollisionBoxQuery {
 // The cache of per-object results (NewOwner finds or makes an entry).
 struct ACollisionCacheEntry {
     TINT m_iUnk0;
-    TUnk7F064A34 m_oUnk4;
+    AHitStackView m_oUnk4;
 };
 
 class ACollisionCacheView {
@@ -336,7 +336,7 @@ struct ACollisionTriangle {
 
 // The array the triangles are kept in (count first, then the pointers).
 struct ACollisionTriangleArray {
-    TINT Size() __asm__("Size__12TUnk7F064A34");
+    TINT Size() __asm__("Size__13AHitStackView");
     ACollisionTriangle **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 };
 
@@ -980,12 +980,12 @@ ACollisionObjectList::Iterator ACollisionObjectList::End() const
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
 
-TUnk7F0649E0Iterator::TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList)
+ACollisionHitBegin::ACollisionHitBegin(ACollisionHitArray *a_pList)
     : m_iUnk0(0), m_pUnk4(a_pList)
 {
 }
 
-TUnk7F0649F4Iterator::TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList)
+ACollisionHitEnd::ACollisionHitEnd(ACollisionHitArray *a_pList)
     : m_iUnk0(a_pList->m_iUnk0), m_pUnk4(a_pList)
 {
 }
@@ -995,7 +995,7 @@ void ACollisionObjectList::PushBack(ACollisionObject *a_pItem)
     a_pItem->m_oNode.InsertBefore(&m_oRoot);
 }
 
-TINT TUnk7F064A34::Size()
+TINT AHitStackView::Size()
 {
     return m_iUnk0 + 1;
 }

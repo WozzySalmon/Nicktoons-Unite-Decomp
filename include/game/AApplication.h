@@ -49,7 +49,7 @@ public:
 };
 
 // Returned by AGameStateController::GetUnk. A Toshi TObject (GetClass is its first virtual).
-class TUnk7F011E50Object {
+class AGameStateView {
 public:
     TBOOL IsA(TClass *a_pClass) { return GetClass()->IsA(a_pClass); }
 
@@ -72,7 +72,7 @@ public:
 class AGameStateController { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
 public:
     AGameStateController() __asm__("__20AGameStateController");
-    TUnk7F011E50Object *GetUnk() __asm__("GetCurrentState__20AGameStateController");      // fn_7F011E50
+    AGameStateView *GetUnk() __asm__("GetCurrentState__20AGameStateController");      // fn_7F011E50
     // The object at +4 is the current game state: callers of
     // fn_7F011E50 use it with AGameState's fn_7F011158 (ASSeqFade).
     AGameState *GetCurrentState() __asm__("GetCurrentState__20AGameStateController");

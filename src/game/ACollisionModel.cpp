@@ -297,8 +297,8 @@ extern ACollisionQuery *g_pCollisionQuery __asm__("g_pCollisionQuery");
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 // A reference count whose reader adds one (called by the section loops).
-struct TUnk7F064A34 {
-    TINT Size() __asm__("Size__12TUnk7F064A34");
+struct AHitStackView {
+    TINT Size() __asm__("Size__13AHitStackView");
     TINT m_iUnk0;
 };
 
@@ -364,17 +364,17 @@ inline TUnk7F065644Hits::Iterator TUnk7F065644Hits::FindInsertionPoint(const ASp
 }
 
 // The iterators over the hit list the ray casts return (see
-// TUnk7F0649Iterator in ACollisionManager2.h).
-struct TUnk7F0649E0Iterator {
-    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
+// ACollisionHitIteratorView in ACollisionManager2.h).
+struct ACollisionHitBegin {
+    ACollisionHitBegin(ACollisionHitArray *a_pList) __asm__("__18ACollisionHitBeginP18ACollisionHitArray");
     TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
+    ACollisionHitArray *m_pUnk4;
 };
 
-struct TUnk7F0649F4Iterator {
-    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
+struct ACollisionHitEnd {
+    ACollisionHitEnd(ACollisionHitArray *a_pList) __asm__("__16ACollisionHitEndP18ACollisionHitArray");
     TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
+    ACollisionHitArray *m_pUnk4;
 };
 
 template <>
@@ -491,7 +491,7 @@ struct ACollisionBoxQuery {
 // The cache of per-object results (NewOwner finds or makes an entry).
 struct ACollisionCacheEntry {
     TINT m_iUnk0;
-    TUnk7F064A34 m_oUnk4;
+    AHitStackView m_oUnk4;
 };
 
 class ACollisionCacheView {
@@ -582,7 +582,7 @@ struct ACollisionTriangle {
 
 // The array the triangles are kept in (count first, then the pointers).
 struct ACollisionTriangleArray {
-    TINT Size() __asm__("Size__12TUnk7F064A34");
+    TINT Size() __asm__("Size__13AHitStackView");
     ACollisionTriangle **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 };
 

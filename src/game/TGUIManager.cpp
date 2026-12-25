@@ -222,7 +222,7 @@ TGUITextureSection *TGUIManager::FindTextureSection(const TPString8 &a_rcName)
 
 TGUIFont *TGUIManager::FindFont(const TPString8 &a_rcName)
 {
-    return (TGUIFont *)T2GUIFontManager::FindFontUnk(static_cast<const TString8 *>(a_rcName)->m_pBuffer);
+    return T2GUIFontManager::FindGUIFont(static_cast<const TString8 *>(a_rcName)->m_pBuffer);
 }
 
 void TGUIManager::AddStyleInstance(TGUIStyle *a_pStyle)
@@ -284,7 +284,7 @@ void TGUIManager::DeleteAllTextureSections()
 
 void TGUIManager::DeleteAllFonts()
 {
-    T2GUIFontManager::DestroyFontUnks();
+    T2GUIFontManager::DestroyGUIFonts();
 }
 
 TNodeList<TGUIStyle> *TGUIManager::GetStyleInstanceList()

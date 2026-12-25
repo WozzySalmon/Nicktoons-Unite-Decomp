@@ -38,12 +38,14 @@ def main():
                            capture_output=True, text=True, check=True).stdout.split()
     texts = {f: (ROOT / f).read_text(errors="surrogateescape") for f in files}
     code = "\n".join(re.sub(r"//[^\n]*", "", t) for f, t in texts.items() if f.endswith((".h", ".cpp")))
+    classes = set(re.findall(r"\b(?:class|struct|union)\s+(\w+)", code))
+    taken = classes | set(re.findall(r"\benum\s+(\w+)", code)) | set(re.findall(r"\btypedef\b[^;]*\b(\w+);", code))
     for old, new in pairs.items():
         if not re.fullmatch(r"[A-Za-z_]\w*", new):
             sys.exit(f"{new!r} isn't a class name")
-        if not re.search(rf"\b(class|struct)\s+{old}\b", code):
+        if old not in classes:
             sys.exit(f"no class {old}")
-        if re.search(rf"\b(class|struct|enum|union)\s+{new}\b|\btypedef\b[^;]*\b{new};", code):
+        if new in taken:
             sys.exit(f"{new} is already in the source")
     if len(set(pairs.values())) != len(pairs):
         sys.exit("two classes with one new name")

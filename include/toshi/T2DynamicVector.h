@@ -8,7 +8,7 @@
 // unit is still the original code; the name is unknown).
 TINT Unk7F28FD20(TFLOAT a_fValue) __asm__("Compare__5TMathf");
 
-struct TUnk7F14E150;
+struct APlatformStop;
 class TClass;
 
 // Toshi's growable array. The field layout is OpenBarnyard's: the element count
@@ -56,7 +56,7 @@ public:
     TINT m_iAllocSize;         // 0xC
     union {
         void *m_poElements;        // 0x10
-        TUnk7F14E150 *m_pEntries;  // 0x10
+        APlatformStop *m_pEntries;  // 0x10
     };
 };
 

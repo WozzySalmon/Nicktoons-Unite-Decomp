@@ -8,7 +8,7 @@
 #include "toshi/TMemory.h"
 #include "game/T2GUIFont.h"
 #include "game/T2GUIFontManager.h"
-#include "toshi/TUnk7F26245C.h"
+#include "toshi/TGUIFont.h"
 #include <string.h>
 #include "toshi/TStringManager.h"
 #include "game/T2GUIRenderer.h"

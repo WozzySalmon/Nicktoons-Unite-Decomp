@@ -4519,7 +4519,7 @@ game/AAssetStreaming.cpp:
 	.vmtext     start:0x7F23EF68 end:0x7F23FA40
 	.rodata     start:0x800A83F0 end:0x800A85E8
 
-game/TUnk7F23FA40.cpp:
+game/ALevelPackLoader.cpp:
 	.vmtext     start:0x7F23FA40 end:0x7F2402A8
 	.rodata     start:0x800A85E8 end:0x800A8668
 	.sdata      start:0x80195F18 end:0x80195F20

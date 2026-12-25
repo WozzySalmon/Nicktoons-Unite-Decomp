@@ -3,7 +3,7 @@
 
 #include <new>
 #include "game/APropCurvePlatform.h"
-#include "game/TUnk7F14E150.h"
+#include "game/APlatformStop.h"
 #include "toshi/ACurve.h"
 
 void Unk7F28FEE8(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1,

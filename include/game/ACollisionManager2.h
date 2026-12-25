@@ -158,18 +158,18 @@ struct ACollisionHitRecord {
     TINT m_iEntity;
 };
 
-struct TUnk7F0649Node {
+struct ACollisionHitArray {
     TINT m_iUnk0;
     ACollisionHitRecord m_oHit;
 };
 
-struct TUnk7F0649Iterator {
+struct ACollisionHitIteratorView {
     TINT m_iUnk0;
-    TUnk7F0649Node *m_pUnk4;
+    ACollisionHitArray *m_pUnk4;
 };
 
 struct TUnk7F0649List {
-    TUnk7F0649Node *m_pUnk0;
+    ACollisionHitArray *m_pUnk0;
 };
 
 // The count followed by 0x100 records passed to fn_7F063540 by the crocker
@@ -208,8 +208,8 @@ struct ACollisionHitListIterator {
 
 struct ACollisionHitList {
     ACollisionHitList() : m_iCount(0) {}
-    ACollisionHitListIterator Begin() __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
-    ACollisionHitListIterator End() __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
+    ACollisionHitListIterator Begin() __asm__("__18ACollisionHitBeginP18ACollisionHitArray");
+    ACollisionHitListIterator End() __asm__("__16ACollisionHitEndP18ACollisionHitArray");
     ACollisionHitListIterator GetIterator(TINT i);
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
@@ -227,8 +227,8 @@ inline ACollisionHitRecord *ACollisionHitListIterator::operator->() const
     return &m_pHits->m_aHits[m_iIndex];
 }
 
-void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
-void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
+void Unk7F0649E0(ACollisionHitIteratorView *a_pOut, void *a_pList) __asm__("__18ACollisionHitBeginP18ACollisionHitArray");
+void Unk7F0649F4(ACollisionHitIteratorView *a_pOut, void *a_pList) __asm__("__16ACollisionHitEndP18ACollisionHitArray");
 // fn_7F18A578 passes the search's list here, AProjectileDrip passes a hit.
 TVector4 GetHitNormal(void *a_pUnk);
 

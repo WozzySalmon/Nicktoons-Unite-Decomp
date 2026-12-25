@@ -21,7 +21,7 @@
 #include "toshi/TKernelInterface.h"
 #include "game/AWeatherManager.h"
 #include "game/ASoundBankLoader.h"
-#include "game/TUnk7F23FA40.h"
+#include "game/ALevelPackLoader.h"
 #include "game/AJoinManager.h"
 #include "game/AHudData.h"
 #include "game/ACamera.h"
@@ -107,7 +107,7 @@ static TPString8Static s_strMulticam("multicam");
 
 // The save-load unit's file reader (game/SaveLoad.cpp; its name lists four
 // arguments, the code reads five).
-void OpenPack(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, ALevelPackLists *a_pLists, TBOOL a_bUnk,
+void OpenPack(ALevelPackLoader *a_pLoader, const TCHAR *a_szFileName, ALevelPackLists *a_pLists, TBOOL a_bUnk,
                  TBOOL a_bUnk2) __asm__("OpenPack__FPviii");
 
 TBOOL UpdatePack(void *a_pLoader);
@@ -648,7 +648,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         break;
     case LOADINGSTATE_NTARead1a:
     {
-        m_pLoader = new TUnk7F23FA40();
+        m_pLoader = new ALevelPackLoader();
         TBOOL bNoDirectory = m_oParams.m_szDirectory == TNULL;
         if (g_iUseCutsceneModels == 0)
             OpenPack(m_pLoader, m_oParams.m_apszPacks[0], &m_oLists, bNoDirectory, TFALSE);
@@ -657,12 +657,12 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
     }
         break;
     case LOADINGSTATE_NTARead2: {
-        TUnk7F23FA40 oLoader;
+        ALevelPackLoader oLoader;
         OpenPack(&oLoader, m_oParams.m_apszPacks[2], &m_oLists, m_oParams.m_szDirectory == TNULL, TTRUE);
         break;
     }
     case LOADINGSTATE_NTARead3a:
-        m_pLoader = new TUnk7F23FA40();
+        m_pLoader = new ALevelPackLoader();
         OpenPack(m_pLoader, m_oParams.m_apszPacks[3], &m_oLists, m_oParams.m_szDirectory == TNULL, TFALSE);
         break;
     case LOADINGSTATE_NTARead1b:

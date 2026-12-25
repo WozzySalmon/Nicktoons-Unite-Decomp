@@ -1548,10 +1548,10 @@ ACalamitousTurret *ACalamitous::GetTurret(TINT a_iUnk)
 void ACalamitous::SetMarkersFlag(TINT a_iUnk)
 {
     // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
-    TUnk7F11A3C0Node *pNode = (TUnk7F11A3C0Node *)m_pMarker;
+    AMarkerView *pNode = (AMarkerView *)m_pMarker;
     if (pNode && pNode->m_iUnk20 == 5)
         pNode->Unk9(a_iUnk);
-    pNode = (TUnk7F11A3C0Node *)m_pMarker2;
+    pNode = (AMarkerView *)m_pMarker2;
     if (pNode && pNode->m_iUnk20 == 5)
         pNode->Unk9(a_iUnk);
 }

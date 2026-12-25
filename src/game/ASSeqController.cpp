@@ -127,7 +127,7 @@ void ASSeqController::DeleteScripts()
 }
 
 // A script pack: a count, then the offset and size of each script.
-struct TUnk7F23A89CEntry {
+struct ASSeqPackEntry {
     TUINT32 m_uiOffset;
     TUINT32 m_uiSize;
 };
@@ -149,9 +149,9 @@ TBOOL ASSeqController::LoadScript(const TCHAR *a_szFileName)
 
     TUINT32 uiCount = 0;
     pFile->Read(&uiCount, sizeof(uiCount));
-    TUnk7F23A89CEntry *pEntries = new TUnk7F23A89CEntry[uiCount];
+    ASSeqPackEntry *pEntries = new ASSeqPackEntry[uiCount];
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (pFile->Read(&pEntries[i], sizeof(TUnk7F23A89CEntry)) != sizeof(TUnk7F23A89CEntry)) {
+        if (pFile->Read(&pEntries[i], sizeof(ASSeqPackEntry)) != sizeof(ASSeqPackEntry)) {
             delete[] pEntries;
             TFile::Destroy(pFile);
             return TFALSE;

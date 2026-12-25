@@ -5,7 +5,7 @@
 #include "toshi/TViewport.h"
 
 class TGUIScreenView;
-class TUnk7F035CA8;
+class TGUIDisplayContextView;
 
 class TGUIWidget;
 
@@ -23,14 +23,14 @@ public:
     TINT16 m_iUnk6C;             // 0x6c
     TINT16 m_iUnk6E;             // 0x6e
     TUINT8 m_aUnk70[0x5C];       // 0x70
-    TUnk7F035CA8 *m_pUnkCC;    // 0xcc
+    TGUIDisplayContextView *m_pUnkCC;    // 0xcc
     TUINT8 m_aUnkD0[0x74];       // 0xd0
     TGUIWidget *m_pUnk144;      // 0x144
 };
 
 // The object at that resource's 0xcc: the two floats at 0x21c/0x220 are
 // written here, and virtual slots 13 and 14 are called.
-class TUnk7F035CA8Base {
+class TGUIDisplayContextViewBase {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -49,7 +49,7 @@ public:
     virtual void Unk14();
 };
 
-class TUnk7F035CA8 : public TUnk7F035CA8Base {
+class TGUIDisplayContextView : public TGUIDisplayContextViewBase {
 public:
     TUINT8 m_aUnk04[0x218];       // 0x4
     TFLOAT m_fUnk21C;             // 0x21c

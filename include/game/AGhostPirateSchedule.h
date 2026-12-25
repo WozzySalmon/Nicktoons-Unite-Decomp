@@ -31,14 +31,14 @@ public:
 // The entity in AAISchedule's slot at 0x0C. The ANTWorldEntity part and
 // the fields read by the ghost schedules are declared here; its unit is
 // not decompiled.
-class TUnk7F0DAF60Entity : public ANTWorldEntity {
+class AGhostPirateOwnerView : public ANTWorldEntity {
 public:
     TUINT8 m_aUnkD0[0x8C]; // 0xD0..0x15B
-    TFLOAT m_fUnk15C;     // 0x15C
+    TFLOAT m_fMoveSpeed;     // 0x15C
     TUINT8 m_aUnk160[0x14]; // 0x160..0x173
-    TINT m_iUnk174;       // 0x174
+    TINT m_iWeapon;       // 0x174
     TUINT8 m_aUnk178[0x2F0]; // 0x178..0x467
-    TINT m_iUnk468;       // 0x468
+    TINT m_iCanRage;       // 0x468
 };
 
 // A ghost's attack schedule (0x90 bytes). It maps the ghost's attacks to

@@ -3,9 +3,9 @@
 
 #include "game/AWorldPropAnimated.h"
 #include "toshi/T2DynamicVector.h"
-#include "game/TUnk7F14E150.h"
+#include "game/APlatformStop.h"
 #include "game/APlatformPosition.h"
-#include "game/TUnk7F14FDE4.h"
+#include "game/APlatformStopData.h"
 
 // The 0xC-byte scalar group at APropPlatform's 0x1D4. Its out-of-line
 // constructor (it returns this) clears the three words in the order 8, 0, 4.
@@ -28,8 +28,8 @@ public:
     APropPlatform(const TPString8 &a_rName, TINT a_iUnk);
     virtual ~APropPlatform(); // slot 1
 
-    void UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
-    void UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
+    void UpdateDelay(APlatformStop a_oEntry, TFLOAT a_fDeltaTime);
+    void UpdateRotation(APlatformStop a_oEntry, TFLOAT a_fDeltaTime);
     void ReverseRotations();
     void ResetArrival();
 
@@ -102,7 +102,7 @@ public:
     TINT m_iBlocked;           // 0x22C
     // The path's points. Its Size() is instanced in game/AJellyFish.cpp,
     // Clear() and PushBack() here.
-    T2DynamicVector<TUnk7F14E150> m_oEntries; // 0x230
+    T2DynamicVector<APlatformStop> m_oEntries; // 0x230
     TINT m_iSound;            // 0x248
     TINT m_iSoundCue;           // 0x24C
     TFLOAT m_fMaxSoundDistance;         // 0x250

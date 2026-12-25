@@ -126,9 +126,9 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     vPosition = oMatrix.GetTranslation();
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(GetEntity());
-    // The motor is also the part whose slot 11 gives the damage value.
-    TUnk7F193680Part *pPart = (TUnk7F193680Part *)pEntity->m_oComponents.m_pMotor;
-    TFLOAT fDamage = pPart->Unk5C();
+    // The shot gets part of the player's own speed.
+    AMotorSpeedView *pMotor = (AMotorSpeedView *)pEntity->m_oComponents.m_pMotor;
+    TFLOAT fSpeed = pMotor->GetCurrentSpeed();
 
     if (a_bUnk) {
         TVector4 vDirection = a_rVec;
@@ -137,7 +137,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
         oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pEffects->m_fFreezePitch * 0.017453294f);
         oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
-        TVector4 vFireDirection = vDirection * (fDamage * 0.5f);
+        TVector4 vFireDirection = vDirection * (fSpeed * 0.5f);
         TVector4 vExtra = vDirection * AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeSpeed;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 1.0f;
@@ -149,7 +149,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         }
     }
     else {
-        TVector4 vDirection = a_rVec * (fDamage * 0.5f + AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed);
+        TVector4 vDirection = a_rVec * (fSpeed * 0.5f + AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed);
         vDirection.w = 1.0f;
         AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)

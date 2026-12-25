@@ -13,7 +13,7 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 // The vtable slots of the 8-byte object the weapon creates for its ghost
 // form: seven functions, then the deleting destructor (fn_7F069904) in slot 7.
-class TUnk7F069724Base {
+class ATeamFunctorViewBase {
 public:
     virtual void Unk0();
     virtual void Unk1();
@@ -22,14 +22,14 @@ public:
     virtual void Unk4();
     virtual void Unk5();
     virtual void Unk6();
-    virtual ~TUnk7F069724Base();
+    virtual ~ATeamFunctorViewBase();
 };
 
 // The object itself: its constructor is out of line (fn_7F069724), and the
 // vptr is at 0 because the virtual functions are inherited.
-class TUnk7F069724 : public TUnk7F069724Base {
+class ATeamFunctorView : public ATeamFunctorViewBase {
 public:
-    TUnk7F069724() __asm__("__12ATeamFunctor");
+    ATeamFunctorView() __asm__("__12ATeamFunctor");
 
     TINT m_iGhostly; // 0x4
 };

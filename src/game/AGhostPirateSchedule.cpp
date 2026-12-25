@@ -70,8 +70,8 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x59);
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(1);
-        (static_cast<TUnk7F0DAF60Entity *>(m_pOwner))->m_iUnk468 = 1;
-        (static_cast<TUnk7F0DAF60Entity *>(m_pOwner))->m_fUnk15C = AGhostPirateData::ms_pSingleton->m_fUnk14;
+        (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_iCanRage = 1;
+        (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_fMoveSpeed = AGhostPirateData::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
         if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0) {
             m_fAttackTimeLeft = GetRepathTime();
@@ -166,8 +166,8 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 
 TFLOAT AGhostPirateSchedule::GetAttackWaitTime()
 {
-    TUnk7F0DAF60Entity *pEntity = static_cast<TUnk7F0DAF60Entity *>(m_pOwner);
-    if (pEntity->m_iUnk174 == 0xF)
+    AGhostPirateOwnerView *pEntity = static_cast<AGhostPirateOwnerView *>(m_pOwner);
+    if (pEntity->m_iWeapon == 0xF)
         return AGhostPirateData::ms_pSingleton->m_fAttackWaitTime;
     return AGhostSchedule::GetAttackWaitTime();
 }

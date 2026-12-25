@@ -38,13 +38,13 @@ void CreateHitBlocks()
     }
 }
 
-struct TUnk7F0626F4Entry {
+struct ACollisionMaskName {
     const TCHAR *m_szName; // 0x0
     TINT m_iValue;         // 0x4
 };
 
-extern const TUnk7F0626F4Entry lbl_8004FAB4[] __asm__("lbl_8004FAB4");
-const TUnk7F0626F4Entry lbl_8004FAB4[] = {
+extern const ACollisionMaskName lbl_8004FAB4[] __asm__("lbl_8004FAB4");
+const ACollisionMaskName lbl_8004FAB4[] = {
     { "CollisionMask_Allies", 0x1 },
     { "CollisionMask_Enemies", 0x2 },
     { "CollisionMask_Phased", 0x10 },

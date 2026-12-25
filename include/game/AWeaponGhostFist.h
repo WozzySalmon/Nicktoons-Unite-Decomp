@@ -16,14 +16,14 @@ class TVector4;
 // Its vtable slot at 0x5C is the eleventh virtual function, as in
 // AWaterMesh::Unk10. The class is not decompiled, so the slots are named
 // after their offsets.
-class TUnk7F193680PartBase {
+class AMotorSpeedViewBase {
 public:
     virtual void Unk0() = 0;
     virtual void Unk1() = 0;
     virtual void Unk2() = 0;
 };
 
-class TUnk7F193680Part : public TUnk7F193680PartBase {
+class AMotorSpeedView : public AMotorSpeedViewBase {
 public:
     virtual void Unk3() = 0;
     virtual void Unk4() = 0;
@@ -32,7 +32,7 @@ public:
     virtual void Unk7() = 0;
     virtual void Unk8() = 0;
     virtual void Unk9() = 0;
-    virtual TFLOAT Unk5C() = 0;
+    virtual TFLOAT GetCurrentSpeed() = 0;
 };
 
 // A ghost enemy's fist (0x60 bytes). Its class is registered as a runtime

@@ -9,7 +9,7 @@ public:
     static void *ms_pSingleton __asm__("g_pElektronFont");
 };
 
-class TUnk801956D0 {
+class ADebugFont {
 public:
     static void *ms_pSingleton __asm__("lbl_801956D0");
 };

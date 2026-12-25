@@ -10,7 +10,6 @@
 #include "toshi/TPString16.h"
 #include "toshi/TRef.h"
 #include "toshi/TStringManager.h"
-#include "toshi/TUnk7F26245C.h"
 
 TDEFINE_CLASS_NORUNTIME(TGUIInputContext, TObject, 0x10000, 1);
 

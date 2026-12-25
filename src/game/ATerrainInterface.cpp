@@ -85,15 +85,15 @@ ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
     }
     pNode->m_pModel->m_uiFlags14 |= 4;
     AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
-    TUnk7F2A2D4C *pB = pEntity->m_pSkeleton04;
-    if (pB->m_pUnk00->m_iUnk8 > 0 && pB->m_pUnk00->m_iUnk30 > 0) {
-        pB->m_pUnk10 = TNULL;
-        pB->m_pfnUnk0C = RenderModelCallback;
+    TModelInstanceView *pB = pEntity->m_pModelInstance;
+    if (pB->m_pModel->m_iNumLODs > 0 && pB->m_pModel->m_iNumMeshes > 0) {
+        pB->m_pCustomRenderCbUserData = TNULL;
+        pB->m_fnCustomRenderCb = RenderModelCallback;
     } else {
-        TUnk7F2A2D4C *pOther = pEntity->m_pSkeleton04;
-        pOther->m_pfnUnk0C = TNULL;
-        pOther->m_pUnk10 = TNULL;
-        pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
+        TModelInstanceView *pOther = pEntity->m_pModelInstance;
+        pOther->m_fnCustomRenderCb = TNULL;
+        pOther->m_pCustomRenderCbUserData = TNULL;
+        pEntity->m_pModelInstance->m_fnPreRenderCb = TNULL;
     }
     ATerrainSection *pSection = CreateSection(pEntity, 0);
     pSection->m_pNode2950 = pNode;
@@ -149,15 +149,15 @@ void ATerrainInterface::LoadSections(AModelNameList *a_pArg)
             pNode->m_pModel->m_uiFlags14 |= 4;
         }
         AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
-        TUnk7F2A2D4C *pSkeleton = pEntity->m_pSkeleton04;
-        if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
-            pSkeleton->m_pfnUnk0C = RenderModelCallback;
-            pSkeleton->m_pUnk10 = TNULL;
+        TModelInstanceView *pSkeleton = pEntity->m_pModelInstance;
+        if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_iNumMeshes > 0) {
+            pSkeleton->m_fnCustomRenderCb = RenderModelCallback;
+            pSkeleton->m_pCustomRenderCbUserData = TNULL;
         } else {
-            TUnk7F2A2D4C *pSkeleton2 = pEntity->m_pSkeleton04;
-            pSkeleton2->m_pfnUnk0C = TNULL;
-            pSkeleton2->m_pUnk10 = TNULL;
-            pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
+            TModelInstanceView *pSkeleton2 = pEntity->m_pModelInstance;
+            pSkeleton2->m_fnCustomRenderCb = TNULL;
+            pSkeleton2->m_pCustomRenderCbUserData = TNULL;
+            pEntity->m_pModelInstance->m_fnPreRenderCb = TNULL;
         }
         ATerrainSection *pSection = CreateSection(pEntity, sName);
         pSection->m_pNode2950 = pNode;
@@ -232,16 +232,16 @@ ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity,
     TVector3 vEuler(g_fHalfPi, 0.0f, 0.0f);
     pTransform->SetEuler(vEuler);
     pTransform->SetTranslate(TVector3::VEC_ZERO);
-    TUnk7F2A2D4C *pSkeleton = a_pEntity->m_pSkeleton04;
-    if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
+    TModelInstanceView *pSkeleton = a_pEntity->m_pModelInstance;
+    if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_iNumMeshes > 0) {
         a_pEntity->GetFadeDistances().y = 1.0f;
         a_pEntity->m_iFlags70 |= 5;
-        pSkeleton->m_pfnUnk08 = PreRenderCallback;
+        pSkeleton->m_fnPreRenderCb = PreRenderCallback;
     } else {
-        TUnk7F2A2D4C *pSkeleton2 = a_pEntity->m_pSkeleton04;
-        pSkeleton2->m_pfnUnk0C = TNULL;
-        pSkeleton2->m_pUnk10 = TNULL;
-        a_pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
+        TModelInstanceView *pSkeleton2 = a_pEntity->m_pModelInstance;
+        pSkeleton2->m_fnCustomRenderCb = TNULL;
+        pSkeleton2->m_pCustomRenderCbUserData = TNULL;
+        a_pEntity->m_pModelInstance->m_fnPreRenderCb = TNULL;
     }
     pSection->m_uiFlags28DF |= 1;
     ATerrainInterface::GetSingleton()->m_bSectionsChanged = 1;

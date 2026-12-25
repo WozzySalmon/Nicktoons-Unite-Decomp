@@ -49,7 +49,7 @@ T2GUITextureSection *T2GUITextureSectionManager::GetTextureSection(const TCHAR *
     return TNULL;
 }
 
-extern TUnk7F2BA68C *g_pT2GUI;
+extern T2GUI *g_pT2GUI;
 
 void T2GUITextureSectionManager::CreateMaterials()
 {

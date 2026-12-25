@@ -131,9 +131,9 @@ public:
 //
 // Vtable lbl_800543D8: slot 1 accepts the polygons whose normal points
 // down less than g_fProbeGroundCos, slot 6 keeps the group hit.
-class TUnk800543D8 : public ACollisionFunctor {
+class ASteepMoveFunctor : public ACollisionFunctor {
 public:
-    virtual ~TUnk800543D8() {}
+    virtual ~ASteepMoveFunctor() {}
     virtual void HitGroup(const TPString8 &a_rName) { m_strGroup = a_rName; }
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit)
     {
@@ -151,9 +151,9 @@ public:
 };
 
 // Vtable lbl_80054388: only collects the hits.
-class TUnk80054388 : public ACollisionFunctor {
+class AHitCollectFunctor : public ACollisionFunctor {
 public:
-    virtual ~TUnk80054388() {}
+    virtual ~AHitCollectFunctor() {}
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit)
     {
         if (m_pHits)
@@ -191,7 +191,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
     vDir /= fLength;
     TINT iUnk;
     TFLOAT fRadius = GetGroundCheckRadius();
-    TUnk80054388 oHitFilter;
+    AHitCollectFunctor oHitFilter;
     oHitFilter.m_pHits = a_pHits;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
         vStart, *GetHalfSize(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pCollision, &oHitFilter, 0, m_iCollisionFlags, 4);
@@ -217,7 +217,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
         pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
             vStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pCollision, TNULL, 0, m_iCollisionFlags, 4);
         if (pHit == TNULL) {
-            TUnk800543D8 oGroundFilter;
+            ASteepMoveFunctor oGroundFilter;
             oGroundFilter.m_pHits = a_pHits;
             fRadius += g_fUnk801959A8;
             pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
@@ -259,9 +259,9 @@ inline void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, T
 
 // Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
 // 10), slot 6 the group.
-class TUnk80054338 : public ACollisionFunctor {
+class ASlideFunctor : public ACollisionFunctor {
 public:
-    virtual ~TUnk80054338() {}
+    virtual ~ASlideFunctor() {}
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
     {
         if (m_oNormals.GetCount() < m_oNormals.GetCapacity())
@@ -316,7 +316,7 @@ void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
 TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, ACharCollisionHits *a_pHits)
 {
     TVector4 vOriginal = a_rvMove;
-    TUnk80054338 oFilter;
+    ASlideFunctor oFilter;
     oFilter.m_pHits = a_pHits;
     TFLOAT fDist;
     TVector4 vDir;

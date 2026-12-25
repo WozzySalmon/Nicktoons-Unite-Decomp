@@ -28,14 +28,14 @@ extern "C" void fn_800420C8();
 
 // The video mode (a GXRenderModeObj, 0x3C bytes, so not in small data): the
 // frame buffer's height at 0x6.
-struct TUnk800E8564 {
+struct ARenderModeView {
     TUINT16 m_uiUnk00;
     TUINT16 m_uiUnk02;
     TUINT16 m_uiUnk04;
     TUINT16 m_uiHeight;  // 0x6
     TUINT8 m_aUnk08[0x34];
 };
-extern "C" TUnk800E8564 g_oRenderMode;
+extern "C" ARenderModeView g_oRenderMode;
 
 // FMOD: FSOUND_Update, FSOUND_IsPlaying, FSOUND_GetPaused and
 // FSOUND_SetPaused.

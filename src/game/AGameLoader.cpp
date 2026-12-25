@@ -34,11 +34,11 @@ void CreateStreamPools() __asm__("CreateStreamPools__Fv");
 void DestroyStreamPools() __asm__("DestroyStreamPools__Fv");
 
 // AAIMoveProbe.cpp's collision cache (g_pCollisionCache).
-class TUnk80195CD4 {
+class ACollisionCacheResetView {
 public:
     void Clear() __asm__("Clear__17ACollisionHitPool");
 
-    static TUnk80195CD4 *ms_pSingleton __asm__("g_pCollisionCache");
+    static ACollisionCacheResetView *ms_pSingleton __asm__("g_pCollisionCache");
 };
 
 void AGameLoader::Unk7F00FCF4()
@@ -78,7 +78,7 @@ void AGameLoader::CreateLevelPools()
 void AGameLoader::DestroyLevelPools()
 {
     ADeathZone::DeleteVictims();
-    TUnk80195CD4::ms_pSingleton->Clear();
+    ACollisionCacheResetView::ms_pSingleton->Clear();
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
     ATimmySparkList::DestroyPool();

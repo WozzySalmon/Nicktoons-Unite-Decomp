@@ -13,7 +13,7 @@
 #include "game/TStaticSingleton.h"
 
 class ATerrainInterface;
-struct TUnk7F23FA40;
+struct ALevelPackLoader;
 class ATextureLibrary;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
@@ -215,7 +215,7 @@ public:
     APhaseMaterialSlot m_aPhases[2];    // 0x1E4
     TINT m_iPhaseTextures;                    // 0x20C
     TINT m_iLevelTextures;                    // 0x210
-    TUnk7F23FA40 *m_pLoader;          // 0x214: the NTA file being read
+    ALevelPackLoader *m_pLoader;          // 0x214: the NTA file being read
     TUnk7F028174 m_oUnk218;            // 0x218 (its vptr is at 0x540)
     TUINT8 m_aUnk544[4];               // 0x544
     // 0x548: a guess. The game allocates the world with 0x568 bytes, so

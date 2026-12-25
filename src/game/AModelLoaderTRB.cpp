@@ -56,7 +56,7 @@ TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser
     TUINT uiPosition = a_pFile->Tell();
     a_pFile->Read(&lbl_8017FE10, 0x10);
     a_pFile->Read(lbl_8010DBA0, lbl_8017FE10.m_uiSize);
-    struct TUnkHeader {
+    struct AModelLODHeader {
         TUINT32 m_uiNumLODs;
         TFLOAT m_fUnk04;
     } oHeader;

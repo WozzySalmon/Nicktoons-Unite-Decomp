@@ -4,7 +4,7 @@
 #include "game/T2GUIFont.h"
 #include "toshi/TTRB.h"
 
-class TUnk7F26245C;
+class TGUIFont;
 
 // A loaded font file (0x1C8 bytes; OpenBarnyard's T2GUIFontResource).
 struct T2GUIFontResource {
@@ -21,14 +21,14 @@ struct T2GUIFontRef {
     {
         m_szName = TNULL;
         m_pFont = TNULL;
-        m_pUnk1 = TNULL;
+        m_pGUIFont = TNULL;
         m_pResource = TNULL;
         m_iNumRefs = 0;
     }
 
     TCHAR *m_szName;                // 0x0
     T2GUIFont *m_pFont;             // 0x4
-    TUnk7F26245C *m_pUnk1;          // 0x8
+    TGUIFont *m_pGUIFont;          // 0x8
     T2GUIFontResource *m_pResource; // 0xC
     TINT m_iNumRefs;                // 0x10
 };
@@ -43,9 +43,9 @@ public:
     static void ReleaseFont(T2GUIFont *a_pFont);
     static T2GUIFontRef *FindFontRef(const TCHAR *a_szFontName);
     static T2GUIFontResource *FindFontResource(const TCHAR *a_szFileName);
-    static TUnk7F26245C *FindFontUnk(const TCHAR *a_szFontName);
+    static TGUIFont *FindGUIFont(const TCHAR *a_szFontName);
 
-    static void DestroyFontUnks();
+    static void DestroyGUIFonts();
     static T2GUIFontRef *FindFontRefOfFont(T2GUIFont *a_pFont);
     static T2GUIFontRef *FindUnusedFontRef();
     static T2GUIFontResource *FindUnusedFontResource();

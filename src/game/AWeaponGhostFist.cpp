@@ -77,8 +77,8 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     if (iState == 2)
         m_oRightFistEffect.Stop();
 
-    TUnk7F193680Part *pPart = *(TUnk7F193680Part **)((char *)m_pEntity + 0x9C);
-    TFLOAT fDamage = pPart->Unk5C();
+    AMotorSpeedView *pMotor = *(AMotorSpeedView **)((char *)m_pEntity + 0x9C);
+    TFLOAT fSpeed = pMotor->GetCurrentSpeed();
     TINT iUnk58 = m_iUnk58;
     TFLOAT fAngle;
     TFLOAT fVec;
@@ -118,7 +118,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     HitEntitiesInFront(a_rVec, fVec, iAnim, fAngle);
 
     m_pHit = (AProjectileGhostFist *)AProjectileManager::ms_pSingleton->Fire(
-        0xD, m_vec40, a_rVec * (fDamage + AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistShotSpeed));
+        0xD, m_vec40, a_rVec * (fSpeed + AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistShotSpeed));
     if (m_pHit != 0) {
         m_pHit->SetUp(m_pEntity, m_iCollisionMask, m_iStrike);
         if (m_iStrike == 1)

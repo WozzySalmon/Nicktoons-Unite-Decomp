@@ -7,7 +7,7 @@
 #include "toshi/TMemory.h"
 #include "game/T2GUIFont.h"
 #include "game/T2GUIFontManager.h"
-#include "toshi/TUnk7F26245C.h"
+#include "toshi/TGUIFont.h"
 #include <string.h>
 #include "toshi/TStringManager.h"
 #include "game/T2GUIRenderer.h"
@@ -79,25 +79,25 @@ void T2GUIFontManager::ReleaseFont(T2GUIFont *a_pFont)
     }
 }
 
-TUnk7F26245C *T2GUIFontManager::FindFontUnk(const TCHAR *a_szFontName)
+TGUIFont *T2GUIFontManager::FindGUIFont(const TCHAR *a_szFontName)
 {
     T2GUIFontRef *pRef = FindFontRef(a_szFontName);
     if (pRef) {
-        if (pRef->m_pUnk1 == TNULL) {
-            pRef->m_pUnk1 = new TUnk7F26245C();
-            pRef->m_pUnk1->CopyFrom(*(const TUnk7F26245C *)pRef->m_pFont);
+        if (pRef->m_pGUIFont == TNULL) {
+            pRef->m_pGUIFont = new TGUIFont();
+            pRef->m_pGUIFont->CopyFrom(*(const TGUIFont *)pRef->m_pFont);
         }
-        return pRef->m_pUnk1;
+        return pRef->m_pGUIFont;
     }
     return TNULL;
 }
 
-void T2GUIFontManager::DestroyFontUnks()
+void T2GUIFontManager::DestroyGUIFonts()
 {
     for (TINT i = 0; i < 16; i++) {
-        if (s_fontrefs[i].m_pUnk1)
-            delete s_fontrefs[i].m_pUnk1;
-        s_fontrefs[i].m_pUnk1 = TNULL;
+        if (s_fontrefs[i].m_pGUIFont)
+            delete s_fontrefs[i].m_pGUIFont;
+        s_fontrefs[i].m_pGUIFont = TNULL;
     }
 }
 
@@ -163,7 +163,7 @@ void T2GUIFontManager::CreateFontFromResource(T2GUIFontResource *a_pResource)
             pRef->m_pFont = new T2GUIFont();
             pRef->m_pFont->Create((T2GUIFontDef *)pTRB->GetSymbolAddress(pRef->m_szName));
             pRef->m_pResource = a_pResource;
-            pRef->m_pUnk1 = TNULL;
+            pRef->m_pGUIFont = TNULL;
         }
     }
 }
@@ -172,9 +172,9 @@ TBOOL T2GUIFontManager::DestroyFontRefs(T2GUIFontResource *a_pResource)
 {
     for (TINT i = 0; i < 16; i++) {
         if (s_fontrefs[i].m_pResource == a_pResource) {
-            if (s_fontrefs[i].m_pUnk1) {
-                delete s_fontrefs[i].m_pUnk1;
-                s_fontrefs[i].m_pUnk1 = TNULL;
+            if (s_fontrefs[i].m_pGUIFont) {
+                delete s_fontrefs[i].m_pGUIFont;
+                s_fontrefs[i].m_pGUIFont = TNULL;
             }
             if (s_fontrefs[i].m_iNumRefs > 0)
                 s_fontrefs[i].m_iNumRefs = 0;

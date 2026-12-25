@@ -32,7 +32,7 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
     m_pWeaponModel->m_iFlags &= ~8;
     m_pWeaponModel->SetBlendModeAlpha();
     m_pWeaponModel->SetVisible(1);
-    m_pRayCallback = new TUnk7F069724();
+    m_pRayCallback = new ATeamFunctorView();
 }
 
 AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
@@ -41,7 +41,7 @@ AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
     m_pWeaponModel = TNULL;
     g_pModelManager->DestroyInstance(pModel);
     if (m_pRayCallback)
-        delete (TUnk7F069724 *)m_pRayCallback;
+        delete (ATeamFunctorView *)m_pRayCallback;
 }
 
 void AWeaponGhostPhaseable::Update(TFLOAT a_fDeltaTime)
@@ -55,7 +55,7 @@ void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
         TINT iUnk14 = 0x41;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags &= ~8;
-        ((TUnk7F069724 *)m_pRayCallback)->m_iGhostly = a_bUnk;
+        ((ATeamFunctorView *)m_pRayCallback)->m_iGhostly = a_bUnk;
         m_iCollisionMask = iUnk14;
     }
     else {
@@ -63,7 +63,7 @@ void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
         TINT iUnk14 = 0x10;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags |= 8;
-        ((TUnk7F069724 *)m_pRayCallback)->m_iGhostly = iValue;
+        ((ATeamFunctorView *)m_pRayCallback)->m_iGhostly = iValue;
         m_iCollisionMask = iUnk14;
     }
 }

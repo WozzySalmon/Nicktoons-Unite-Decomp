@@ -15,15 +15,15 @@
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
-struct TUnk80045010 {
+struct ASaveSlotLevel {
     TINT m_iText;
     TINT m_iLevel;
     const TCHAR *m_szIcon;
 };
 
-extern const TUnk80045010 g_aUnk80045010[16];
+extern const ASaveSlotLevel g_aUnk80045010[16];
 
-const TUnk80045010 g_aUnk80045010[16] = {
+const ASaveSlotLevel g_aUnk80045010[16] = {
     { 0x9A, 0, "DP1" },
     { 0x9B, 1, "DP2" },
     { 0x9C, 2, "DP3" },
@@ -198,7 +198,7 @@ void SaveSlotChosenCallback(void *a_pData)
 
 TINT GetLevelText(TINT a_iLevel)
 {
-    const TUnk80045010 *pLevel = g_aUnk80045010;
+    const ASaveSlotLevel *pLevel = g_aUnk80045010;
     for (TINT i = 0; i < 16; i++, pLevel++) {
         if (pLevel->m_iLevel == a_iLevel)
             return pLevel->m_iText;
@@ -208,7 +208,7 @@ TINT GetLevelText(TINT a_iLevel)
 
 const TCHAR *GetLevelIcon(TINT a_iLevel)
 {
-    const TUnk80045010 *pLevel = g_aUnk80045010;
+    const ASaveSlotLevel *pLevel = g_aUnk80045010;
     for (TINT i = 0; i < 16; i++, pLevel++) {
         if (pLevel->m_iLevel == a_iLevel)
             return pLevel->m_szIcon;

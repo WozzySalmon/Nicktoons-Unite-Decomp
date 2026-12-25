@@ -1,9 +1,9 @@
-// Unit 0x7F23FA40-0x7F2402A8: TUnk7F23FA40.
+// Unit 0x7F23FA40-0x7F2402A8: ALevelPackLoader.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/SaveLoad.h"
-#include "game/TUnk7F23FA40.h"
+#include "game/ALevelPackLoader.h"
 #include "game/AApplication.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/ALoadingScreenState.h"
@@ -12,7 +12,7 @@
 static const TCHAR *s_apszNTAHeaders[2] = { "NTA-File", TNULL };
 
 // --- Unk7F23FA40 ---
-TUnk7F23FA40::TUnk7F23FA40()
+ALevelPackLoader::ALevelPackLoader()
 {
     m_uiUnk0 = 0;
     m_uiUnk4 = 0;

@@ -22,7 +22,7 @@ void AKeyframedPair::SetElapsed(TFLOAT a_fElapsed)
 
 void AKeyframedPair::Add(TFLOAT a_fFirst, TFLOAT a_fSecond)
 {
-    TUnk7F1F6A94 oPair;
+    AFloatPair oPair;
     oPair.m_fFirst = a_fFirst;
     oPair.m_fSecond = a_fSecond;
     m_oVector.PushBack(oPair);

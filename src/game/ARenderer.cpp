@@ -107,7 +107,7 @@ public:
 
 void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
 
-void Unk7F2BA864(TUnk7F2BA68C *a_pGUI) __asm__("fn_7F2BA864");
+void Unk7F2BA864(T2GUI *a_pGUI) __asm__("fn_7F2BA864");
 
 void Update(AModelManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__13AModelManagerf");
 

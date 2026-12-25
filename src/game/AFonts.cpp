@@ -15,7 +15,7 @@ AMenuFont *AMenuFont::ms_pSingleton = TNULL;
 void *ATitleFont::ms_pValue = TNULL;
 void *AElektronFont::ms_pSingleton = TNULL;
 ALargeFont *ALargeFont::ms_pSingleton = TNULL;
-void *TUnk801956D0::ms_pSingleton = TNULL;
+void *ADebugFont::ms_pSingleton = TNULL;
 
 void LoadFonts()
 {
@@ -23,7 +23,7 @@ void LoadFonts()
     ATitleFont::ms_pValue = Unk7F2ADD64("CCThatsAllFolks_18");
     AElektronFont::ms_pSingleton = Unk7F2ADD64("Elektron");
     ALargeFont::ms_pSingleton = static_cast<ALargeFont *>(Unk7F2ADD64("CCThatsAllFolks_28"));
-    TUnk801956D0::ms_pSingleton = Unk7F2ADD64("DebugFont");
+    ADebugFont::ms_pSingleton = Unk7F2ADD64("DebugFont");
 }
 
 void FreeFonts()
@@ -36,6 +36,6 @@ void FreeFonts()
     AElektronFont::ms_pSingleton = TNULL;
     Unk7F2ADDA4(ALargeFont::ms_pSingleton);
     ALargeFont::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(TUnk801956D0::ms_pSingleton);
-    TUnk801956D0::ms_pSingleton = TNULL;
+    Unk7F2ADDA4(ADebugFont::ms_pSingleton);
+    ADebugFont::ms_pSingleton = TNULL;
 }

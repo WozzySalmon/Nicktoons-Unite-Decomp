@@ -96,6 +96,6 @@ struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {
 // The particle manager's AParticleManager::GetBatch (the view is the
 // manager): the arguments are the fewest vertices a fresh mesh must hold,
 // the vertices wanted and the effect's material.
-AParticleQuadBatch *GetBatch(AParticleViewInfo *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("GetBatch__16AParticleManagerUiUiP10TUnkFxObjD");
+AParticleQuadBatch *GetBatch(AParticleViewInfo *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("GetBatch__16AParticleManagerUiUiP21AParticleMaterialView");
 
 #endif

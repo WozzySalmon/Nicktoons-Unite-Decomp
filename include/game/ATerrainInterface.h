@@ -9,7 +9,7 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/Unk7F2A7E70.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F2A2D4C.h"
+#include "game/TModelInstanceView.h"
 
 // The 8-byte node inserted in ATerrainInterface's second list.
 class ATerrainModelNode : public T2SList<ATerrainModelNode>::Node {

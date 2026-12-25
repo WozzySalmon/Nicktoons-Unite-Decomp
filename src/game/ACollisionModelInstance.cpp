@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F2A2D4C.h"
+#include "game/TModelInstanceView.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
@@ -138,7 +138,7 @@ void ACollisionModelInstance::GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOu
         return;
     }
     TMatrix44 oBone;
-    ((TSkeletonInstance *)m_pEntity->m_pSkeleton04->m_pUnk04)->GetBoneTransformCurrent(a_iBone, oBone);
+    ((TSkeletonInstance *)m_pEntity->m_pModelInstance->m_pSkeletonInstance)->GetBoneTransformCurrent(a_iBone, oBone);
     m_pEntity->m_oTransform.GetLocalMatrixImp(*a_pOut);
     Multiply(*a_pOut, oBone);
 }

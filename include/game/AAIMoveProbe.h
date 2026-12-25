@@ -45,7 +45,7 @@ struct AAIObstruction {
 // vtable). A class whose virtual functions are all inline has its vtable
 // written in every unit that uses it, so slot 5 is redeclared inline
 // with the base's function.
-class TUnk80097BC0 : public ACollisionFunctor {
+class AMoveProbeFunctor : public ACollisionFunctor {
 public:
     inline virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__24AGroundSearchFunctorBaseP16ACollisionObject");
 };
@@ -55,7 +55,7 @@ public:
 // what blocks the move is kept in m_oObstruction. It is also a collision
 // callback (the base at 0x18) whose slots are the base's own. The code is
 // in src/game/AAIMoveProbe.cpp.
-class AAIMoveProbe : public ANavigatingComponent, public TUnk80097BC0 {
+class AAIMoveProbe : public ANavigatingComponent, public AMoveProbeFunctor {
     TDECLARE_CLASS();
 
 public:

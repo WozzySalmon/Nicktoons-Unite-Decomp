@@ -11,7 +11,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 // compiled in another unit; the template copies this unit needs are
 // Clear (fn_7F088208) and the vtable lbl_80056008 (game/AParticleMarker.cpp
 // emits the vtable; Clear is in game/ACleftMarkers.cpp).
-struct TUnk7F1F6A94 {
+struct AFloatPair {
     TFLOAT m_fFirst;
     TFLOAT m_fSecond;
 };
@@ -30,7 +30,7 @@ public:
     void SetIndex(TINT a_iIndex);
     virtual void Update(TFLOAT a_fDelta); // slot 2
 
-    T2DynamicVector<TUnk7F1F6A94> m_oVector; // 0xC
+    T2DynamicVector<AFloatPair> m_oVector; // 0xC
     TFLOAT m_fDuration;                      // 0x24
     TFLOAT m_fElapsed;                       // 0x28
     TINT m_iIndex;                           // 0x2C

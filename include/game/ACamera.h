@@ -108,7 +108,7 @@ extern TVector4 s_afCameraTuning;
 
 // The GUI elements the HUD elements below allocate. Their constructors are
 // in other units; the sizes are the ones those constructors allocate.
-class AGUIMaterialPicture : public TUnk7F204B5CData {
+class AGUIMaterialPicture : public AGUIFaderView {
 public:
     AGUIMaterialPicture(const TCHAR *a_szName) __asm__("__19AGUIMaterialPicturePCc");
     void StartFade() __asm__("StartFade__9AGUIFader");
@@ -146,7 +146,7 @@ public:
     TINT m_iWeaponIcon;     // 0x64
     TUINT8 m_aUnk68[0x80 - 0x68]; // 0x68..0x7F
 };
-class AHudLivesCounter : public TUnk7F204B5CData {
+class AHudLivesCounter : public AGUIFaderView {
 public:
     AHudLivesCounter();
     void StartFades() __asm__("StartFades__16AHudLivesCounter");
@@ -187,7 +187,7 @@ public:
 // A stand-in of the menu picture (game/AGUIPicture.h has the real class);
 // left out when that header came first.
 #ifndef GAME_AGUIPICTURE_H
-class AGUIPicture : public TUnk7F204B5CData {
+class AGUIPicture : public AGUIFaderView {
 public:
     AGUIPicture() __asm__("__11AGUIPicture");
     // Set the size and the texture section of the picture (fn_7F038D1C,

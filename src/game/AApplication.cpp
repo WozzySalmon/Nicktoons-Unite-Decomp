@@ -97,11 +97,11 @@ public:
 };
 
 
-class TUnk7F2AC354 {
+class T2GUIRootView {
 public:
     void Unk7F2AC354(ADebugDisplay *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 };
-// TUnk7F2BA68C (made by fn_7F2BA7A4, kept in g_pT2GUI) is declared in
+// T2GUI (made by fn_7F2BA7A4, kept in g_pT2GUI) is declared in
 // game/T2GUIElement.h: a second definition here made ProDG write an empty
 // object.
 
@@ -236,10 +236,10 @@ public:
     static TFreeList ms_oFreeList;
 };
 
-class TUnk7F29DA70 { // 0x1C bytes
+class TPString16PoolView { // 0x1C bytes
 public:
     // TPString16Pool (toshi/TPString16.h).
-    TUnk7F29DA70(TUnk800E86DC *a_pUnk) __asm__("__14TPString16PoolP11T2Allocator");
+    TPString16PoolView(TUnk800E86DC *a_pUnk) __asm__("__14TPString16PoolP11T2Allocator");
     TINT m_unk00[0x1C / 4];
 };
 
@@ -395,7 +395,7 @@ void AApplication::InitApp()
     PrintMemInfo("16", TNULL);
     m_pLoadingIcon->Update(0.0f);
     m_pDebugDisplay = new ADebugDisplay;
-    ((TUnk7F2AC354 *)g_pT2GUI->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
+    ((T2GUIRootView *)g_pT2GUI->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
     m_pDebugDisplay->SetAttachment(8, 8);
     m_pDebugDisplay->m_uiFlags &= ~1;
     m_pUnk3C = new AInputMapManagerStartView;
@@ -555,7 +555,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pMoviePlayer)
                     m_pMoviePlayer->Update(a_fDeltaTime);
             } else {
-                TUnk7F011E50Object *pUnk = m_pGameStates->GetUnk();
+                AGameStateView *pUnk = m_pGameStates->GetUnk();
                 if (pUnk && pUnk->Unk14()) {
                     AMusicManager::GetSingleton()->Update(a_fDeltaTime);
                     m_pSoundManager->Update(a_fDeltaTime);
@@ -731,7 +731,7 @@ TBOOL AApplication::CreateUnk59C4()
 {
     TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &g_oPoolAllocators, 0);
     TStringPools::ms_pInstance->SetTPString8Pool(pUnk);
-    TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&g_oPoolAllocators);
+    TPString16PoolView *pUnk2 = new TPString16PoolView(&g_oPoolAllocators);
     TStringPools::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
     pUnk->Unk7F29F190();
     return TTRUE;

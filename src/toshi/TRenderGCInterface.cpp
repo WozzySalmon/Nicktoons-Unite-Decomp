@@ -86,7 +86,7 @@ TINT TRenderGCInterface::BeginScene()
         m_bInScene = TTRUE;
         lbl_80196138 = 1;
 
-        TUnk7F2BA158 oData;
+        TBeginSceneEvent oData;
 
         m_BeginSceneEmitter.Throw(&oData);
         Unk80041DFC();
@@ -96,7 +96,7 @@ TINT TRenderGCInterface::BeginScene()
 
 TINT TRenderGCInterface::EndScene()
 {
-    TUnk7F2BA1AC oData;
+    TEndSceneEvent oData;
 
     m_EndSceneEmitter.Throw(&oData);
     Unk80041F0C();
@@ -109,11 +109,11 @@ TRenderDevice *TRenderGCInterface::GetCurrentDevice() { return TNULL; }
 
 TRenderDisplayMode *TRenderGCInterface::GetCurrentDisplayParams() { return (TRenderDisplayMode *)&m_oMode6A0; }
 
-void *TRenderGCInterface::CreateCapture() { return new TUnk7F2BD170; }
+void *TRenderGCInterface::CreateCapture() { return new TRenderCaptureGC; }
 
 void TRenderGCInterface::DestroyCapture(void *a_pCapture)
 {
-    TUnk7F2BA23C *p = (TUnk7F2BA23C *)a_pCapture;
+    TRenderCaptureView *p = (TRenderCaptureView *)a_pCapture;
     p->Unk02(p);
     if (p != TNULL)
         p->Unk00(3);
@@ -128,7 +128,7 @@ void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 
 TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TUnk7F2BCCAC *p = new TUnk7F2BCCAC();
+    TModelGCView *p = new TModelGCView();
     if (p != TNULL && p->Unk00((TINT)a_szName, a_iUnk) == 0) {
         p->Unk02();
         return TNULL;
@@ -138,8 +138,8 @@ TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iUnk)
 
 TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
 {
-    TUnk7F2BCCAC *p = new TUnk7F2BCCAC();
-    TUnk7F2BCCAC *pResult = p;
+    TModelGCView *p = new TModelGCView();
+    TModelGCView *pResult = p;
     if (p->Unk01((TINT)a_pUnk, a_iUnk) == 0) {
         p->Unk02();
         pResult = TNULL;
@@ -149,8 +149,8 @@ TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
 
 TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TUnk7F2BCCAC *p = new TUnk7F2BCCAC();
-    TUnk7F2BCCAC *pResult = p;
+    TModelGCView *p = new TModelGCView();
+    TModelGCView *pResult = p;
     if (p->Unk7F2BCE00((TINT)a_szName, a_iUnk) == 0) {
         p->Unk02();
         pResult = TNULL;

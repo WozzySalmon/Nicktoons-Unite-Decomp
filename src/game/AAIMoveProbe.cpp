@@ -56,7 +56,7 @@ struct AAIProbePoly {
 
 // The polygons of one collision object (a TStack: the top, then the items).
 struct AAIProbePolys {
-    TINT Size() __asm__("Size__12TUnk7F064A34");
+    TINT Size() __asm__("Size__13AHitStackView");
     AAIProbePoly **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 
     TINT m_iTop;

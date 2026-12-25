@@ -73,7 +73,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   owner's out-of-line constructor or destructor), so the original has it
   after them. Its non-inline members (`Clear`, `PushBack`, `Size`) also sit
   in the template-instance slot just before a static initialiser. The
-  platforms' `TUnk7F0D5074` was `T2DynamicVector<TUnk7F14E150>`: once
+  platforms' `TUnk7F0D5074` was `T2DynamicVector<APlatformStop>`: once
   converted, APropPlatform linked (its `Size()` instance is in AJellyFish).
 
 - **`inline` on a virtual member defined outside the class moves its code

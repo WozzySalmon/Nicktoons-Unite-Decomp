@@ -57,10 +57,10 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_pModel2->m_iFlags |= 0x10;
 }
 
-// The enemy type the owner spawns: 2 while its m_iUnk410 is 0, else 1.
-static inline TINT GetGruntType(TUnk7F170758 *a_pOwner)
+// The enemy type the owner spawns: 2 while its m_iStage is 0, else 1.
+static inline TINT GetGruntType(ACrockerView *a_pOwner)
 {
-    if (a_pOwner && a_pOwner->m_iUnk410 == 0)
+    if (a_pOwner && a_pOwner->m_iStage == 0)
         return 2;
     return 1;
 }

@@ -177,7 +177,7 @@ inline TBOOL T2GUIElement::IsVisible()
 
 // The GUI elements with data after the vptr: the compiler puts the vptr at
 // 0x48, so these members begin at 0x4C in the derived object.
-class TUnk7F204B5CData : public T2GUIElement {
+class AGUIFaderView : public T2GUIElement {
 public:
     TUINT8 m_aUnk4C[0x28]; // 0x4C..0x73
     TFLOAT m_fTargetAlpha;       // 0x74: walk-bar scale
@@ -248,7 +248,7 @@ public:
 
 // Kept in g_pT2GUI (as in AApplication.cpp): the root GUI element is at 0x4.
 class A2GUIRenderer;
-class TUnk7F2BA68C {
+class T2GUI {
 public:
     void *m_pUnk00;
     T2GUIElement *m_pRootElement; // 0x4
@@ -262,7 +262,7 @@ public:
     void PopTransform() __asm__("fn_7F2BAA34");
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA838");
 };
-extern TUnk7F2BA68C *g_pT2GUI;
+extern T2GUI *g_pT2GUI;
 
 // Screen bounds in g_iGUIMarginTop/E0/E4/E8, used by the GUI's scroll helpers.
 extern TINT g_iGUIMarginTop;

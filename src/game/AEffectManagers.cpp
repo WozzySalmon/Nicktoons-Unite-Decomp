@@ -11,61 +11,61 @@
 // that `delete` calls (its vtable pointer is the last word of the object) and
 // the constructor and update function the manager calls. Other units still
 // have these as the original's code.
-class TUnkFxMgr14 { // g_pIceCubeManager
+class AIceCubeManagerView { // g_pIceCubeManager
 public:
     TUINT8 m_aUnk00[0x14];
-    virtual ~TUnkFxMgr14();
+    virtual ~AIceCubeManagerView();
 };
-class TUnkFxMgr204 { // lbl_80195D60
+class AWaterSplashManagerView { // lbl_80195D60
 public:
     TUINT8 m_aUnk00[0x204];
-    virtual ~TUnkFxMgr204();
+    virtual ~AWaterSplashManagerView();
 };
-class TUnkFxMgr48 { // g_pFollowerEffectManager
+class AFollowerEffectManagerView { // g_pFollowerEffectManager
 public:
     TUINT8 m_aUnk00[0x48];
-    virtual ~TUnkFxMgr48();
+    virtual ~AFollowerEffectManagerView();
 };
-class TUnkFxMgr1170 { // AGlowManager (singleton at 0x80195D48)
+class AGlowManagerViewPart { // AGlowManager (singleton at 0x80195D48)
 public:
     TUINT8 m_aUnk00[0x1170];
-    virtual ~TUnkFxMgr1170();
+    virtual ~AGlowManagerViewPart();
 };
-class TUnkFxMgr1C { // lbl_80195D40
+class AShadowManagerViewPart { // lbl_80195D40
 public:
     TUINT8 m_aUnk00[0x1C];
-    virtual ~TUnkFxMgr1C();
+    virtual ~AShadowManagerViewPart();
 };
-class TUnkFxMgr288 { // the crystals
+class ACrystalPoolView { // the crystals
 public:
     TUINT8 m_aUnk00[0x288];
-    virtual ~TUnkFxMgr288();
+    virtual ~ACrystalPoolView();
 };
-class TUnkFxMgr1210 { // the pickups
+class APowerupEffectManagerView { // the pickups
 public:
     TUINT8 m_aUnk00[0x1210];
-    virtual ~TUnkFxMgr1210();
+    virtual ~APowerupEffectManagerView();
 };
-class TUnkFxMgr5F4 { // lbl_80195DA8
+class ASpawnRingManagerView { // lbl_80195DA8
 public:
     TUINT8 m_aUnk00[0x5F4];
-    virtual ~TUnkFxMgr5F4();
+    virtual ~ASpawnRingManagerView();
 };
-class TUnkFxMgr610 { // lbl_80195DB8
+class AExplosionManagerView { // lbl_80195DB8
 public:
     TUINT8 m_aUnk00[0x610];
-    virtual ~TUnkFxMgr610();
+    virtual ~AExplosionManagerView();
 };
 
-extern TUnkFxMgr14 *g_pIceCubeManager __asm__("g_pIceCubeManager");
-extern TUnkFxMgr288 *lbl_7F1FBFBC __asm__("_t10TSingleton1Z12ACrystalPool.ms_pSingleton");
-extern TUnkFxMgr204 *lbl_80195D60 __asm__("_t10TSingleton1Z19AWaterSplashManager.ms_pSingleton");
-extern TUnkFxMgr48 *g_pFollowerEffectManager __asm__("g_pFollowerEffectManager");
-extern TUnkFxMgr1170 *lbl_80195D48 __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
-extern TUnkFxMgr1C *lbl_80195D40 __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
-extern TUnkFxMgr1210 *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");
-extern TUnkFxMgr5F4 *lbl_80195DA8 __asm__("_t10TSingleton1Z17ASpawnRingManager.ms_pSingleton");
-extern TUnkFxMgr610 *lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
+extern AIceCubeManagerView *g_pIceCubeManager __asm__("g_pIceCubeManager");
+extern ACrystalPoolView *lbl_7F1FBFBC __asm__("_t10TSingleton1Z12ACrystalPool.ms_pSingleton");
+extern AWaterSplashManagerView *lbl_80195D60 __asm__("_t10TSingleton1Z19AWaterSplashManager.ms_pSingleton");
+extern AFollowerEffectManagerView *g_pFollowerEffectManager __asm__("g_pFollowerEffectManager");
+extern AGlowManagerViewPart *lbl_80195D48 __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
+extern AShadowManagerViewPart *lbl_80195D40 __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
+extern APowerupEffectManagerView *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");
+extern ASpawnRingManagerView *lbl_80195DA8 __asm__("_t10TSingleton1Z17ASpawnRingManager.ms_pSingleton");
+extern AExplosionManagerView *lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 extern AWeatherManager *lbl_80195DC0 __asm__("_t10TSingleton1Z15AWeatherManager.ms_pSingleton");
 
 void *Unk7F1D9410Ctor(void *) __asm__("__14AShadowManager");

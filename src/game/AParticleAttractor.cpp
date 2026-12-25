@@ -20,29 +20,29 @@ extern TPString8 g_strRadius __asm__("g_strRadius");
 
 // The object the particle keeps at 0x50, with the emitter it points to at
 // 0xC. No Toshi decomp has them, so the members keep their offsets.
-class TUnkAttractorHolder {
+class AEmitterHolderView {
 public:
     TUINT8 m_aUnk00[0x20];
     TVector4 m_vUnk20;
 };
 
-class TUnkAttractorEmitter {
+class AAttractorEmitterView {
 public:
-    TUnkAttractorHolder *m_pHolder; // 0x0
+    AEmitterHolderView *m_pHolder; // 0x0
     TUINT8 m_aUnk04[0x8C];
     TVector4 m_vUnk90; // 0x90
 };
 
-class TUnkAttractorParticleData {
+class AParticleEmitterRefView {
 public:
     TUINT8 m_aUnk00[0xC];
-    TUnkAttractorEmitter *m_pEmitter; // 0xC
+    AAttractorEmitterView *m_pEmitter; // 0xC
 };
 
 // The emitter the particle came from.
-static inline TUnkAttractorEmitter *GetEmitter(AParticle *a_pParticle)
+static inline AAttractorEmitterView *GetEmitter(AParticle *a_pParticle)
 {
-    return ((TUnkAttractorParticleData *)a_pParticle->m_pEmitter)->m_pEmitter;
+    return ((AParticleEmitterRefView *)a_pParticle->m_pEmitter)->m_pEmitter;
 }
 
 TDEFINE_CLASS(AParticleAttractor, AParticleAffector, 0x10000, 16);

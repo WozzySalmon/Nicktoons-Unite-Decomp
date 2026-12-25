@@ -2,6 +2,7 @@
 #define TOSHI_TGUIFONT_H
 
 #include "toshi/Defines.h"
+#include "toshi/TPString8.h"
 #include "toshi/TGUIAlignment.h"
 
 class TString16;
@@ -54,10 +55,21 @@ struct TGUIFontData {
 // (GetStringDimensions, GetCharacterDimensions, GetGlyph, BreakString), with
 // their addresses here. GetLineSpacing is the signed byte at 0x9 of the data,
 // which TGUIDisplayContext::DrawFormattedText adds to each line's height.
-class TPString8;
-
+//
+// The object is 0x14 bytes: the vtable pointer comes after the data, at 0x10.
+// The font manager makes one from a T2GUIFont (T2GUIFontManager::FindGUIFont),
+// whose first two members are the same.
 class TGUIFont {
 public:
+    TGUIFont();
+    virtual ~TGUIFont();
+    // Three virtual functions that only return 0 (OpenBarnyard's font has
+    // Deserialise, Serialise and others here; which these are isn't known).
+    virtual TINT Unk7F2624F8();
+    virtual TINT Unk7F26251C();
+    virtual TINT Unk7F262524();
+    TBOOL CopyFrom(const TGUIFont &a_rOther);
+
     // The pooled name at 0xC. The function is the one in
     // toshi/TGUIInputContext.cpp (a TGUIInputContext member at that
     // address returns the same offset), so it has that label.
@@ -83,6 +95,8 @@ public:
     // The material of the font's texture: DrawLabel sets it on the sprite
     // shader and asks the GUI texture factory for its size.
     void *m_pMaterial;      // 0x4
+    void *m_pUnk08;         // 0x8
+    TPString8 m_strName;    // 0xC
 };
 
 #endif

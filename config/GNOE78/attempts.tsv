@@ -625,7 +625,7 @@ Draw__16AFloatHudElementPvT1	game/AFloatHudElement	7F01BC98	deepseek-v4.1-flash	
 __15ACrockerBossBarP14ANTWorldEntity	game/AFloatHudElement	7F01B184	muse-ember-1.1-free	2026-12-10	rejected	job:game_AFloatHudElement_r2 rejected header change broke 1 functions in other units
 __15AFleabotBossBarP14ANTWorldEntity	game/AFloatHudElement	7F01B398	muse-ember-1.1-free	2026-12-10	rejected	job:game_AFloatHudElement_r2 rejected header change broke 1 functions in other units
 UpdateFadeOut__18ACounterHudElementf	game/AFloatHudElement	7F01AB70	muse-ember-1.1-free	2026-12-10	rejected	job:game_AFloatHudElement_r2 rejected header change broke 1 functions in other units
-HandleSticks__11AFreeCameraP12TUnk7F01FFD8	game/AFreeCamera	7F01FFD8	muse-ember-1.1-free	2026-12-10	matched	job:game_AFreeCamera landed d6c44cf03
+HandleSticks__11AFreeCameraP15AStickEventView	game/AFreeCamera	7F01FFD8	muse-ember-1.1-free	2026-12-10	matched	job:game_AFreeCamera landed d6c44cf03
 MoveForward__11AFreeCameraf	game/AFreeCamera	7F020110	muse-ember-1.1-free	2026-12-10	nochange	job:game_AFreeCamera
 MoveRight__11AFreeCameraf	game/AFreeCamera	7F020248	muse-ember-1.1-free	2026-12-10	nochange	job:game_AFreeCamera
 MoveForward__11AFreeCameraf	game/AFreeCamera	7F020110	deepseek-v4.1-flash	2026-12-10	matched	job:game_AFreeCamera_ds landed 903abe4b3

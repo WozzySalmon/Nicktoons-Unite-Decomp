@@ -134,7 +134,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new ADebugButton(&g_oDebugButtonStyle, TUnk801956D0::ms_pSingleton);
+        m_apButtons[i] = new ADebugButton(&g_oDebugButtonStyle, ADebugFont::ms_pSingleton);
         m_apButtons[i]->SetVisible(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((ADebugButton::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
@@ -217,7 +217,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
         (*(TGUIInputManager **)Unk7F0060D4(&pScreen->m_iInputManagerTop))->DoRolloverUpdate();
 
     if (pScreen == pScreen->m_pWidgetUnderPointer) {
-        if (m_bFreeCamera && m_pCamera->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent))
+        if (m_bFreeCamera && m_pCamera->HandleSticks((AStickEventView *)a_pInputEvent))
             return TTRUE;
 
         for (TINT i = 0; i < NUM_BUTTONS; i++) {

@@ -20,8 +20,8 @@ class AParticleMeshNode;
 class AParticleLibraryNode;
 class AParticleDefinitionNode;
 class AParticleMaterialNode;
-class TUnkFxObjD;
-class TUnkFxObjC;
+class AParticleMaterialView;
+class AParticleSystemView;
 class AParticleManager;
 struct AParticleQuadBatch;
 
@@ -52,7 +52,7 @@ public:
     // Look a list's entry up by name (TNULL: none).
     AParticleLibraryNode *FindLibraryEntry(const TCHAR *a_szName);
     // The object of the a_iIndex-th entry of the list at 0x68.
-    TUnkFxObjD *GetDefinitionAt(TINT a_iIndex);
+    AParticleMaterialView *GetDefinitionAt(TINT a_iIndex);
     // The a_iIndex-th entry of the list at 0x24.
     AParticleLibraryNode *GetLibraryEntryAt(TINT a_iIndex);
     // The object of the entry with this name in the list at 0x68, as a number.
@@ -73,7 +73,7 @@ public:
     void CreateMeshes();
     // A batch with room for a_uiVertices vertices of the effects drawn with
     // a_pMaterial (the particle systems' render functions).
-    AParticleQuadBatch *GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
+    AParticleQuadBatch *GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, AParticleMaterialView *a_pMaterial);
     // Start-up: fills the five block pools of the paged particle arrays
     // and makes the 1024 particles (AApplication calls it).
     TBOOL CreatePools();
@@ -89,9 +89,9 @@ public:
     void Shutdown();
     AParticleSystemGeneric *StartEffect(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk);
     // APickupSolid looks up an effect by name and then a bone inside it.
-    TUnkFxObjC *TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart);
+    AParticleSystemView *TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart);
     // The entry of the list at 0x68 that holds this object.
-    AParticleMaterialNode *FindDefinitionNode(TUnkFxObjD *a_pObj);
+    AParticleMaterialNode *FindDefinitionNode(AParticleMaterialView *a_pObj);
     // Puts a finished effect back in its home list.
     void ReturnEffect(AParticleDefinitionNode *a_pNode);
     // Takes back a particle (AParticleEmitter's destructor passes each of
