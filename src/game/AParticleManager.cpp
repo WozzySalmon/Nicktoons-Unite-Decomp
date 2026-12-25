@@ -30,6 +30,7 @@
 #include "game/AParticleSystemTypes.h"
 #include "game/AGenericParticlesInline.h"
 #include "toshi/TRenderGCInterface.h"
+#include "game/AT2TextureNode.h"
 
 // ---- The particle effect manager (AParticleManager) ----
 
@@ -97,7 +98,7 @@ public:
     TString8 m_strName;   // 0xC
     AParticleQuadBatch m_oBatch; // 0x18
     ASysMaterial *m_pObj;   // 0x70
-    ATextureLibrary *m_pRef;    // 0x74
+    AT2TextureNode *m_pRef;    // 0x74
 };
 
 
@@ -218,9 +219,9 @@ AParticleMaterialNode::~AParticleMaterialNode()
         pObj->OnDestroy();
         delete pObj;
     }
-    ATextureLibrary *pRef = m_pRef;
+    AT2TextureNode *pRef = m_pRef;
     if (pRef) {
-        pRef->m_iUseCount--;
+        pRef->m_iNumUsers--;
         m_pRef = TNULL;
     }
 }
@@ -288,20 +289,20 @@ ASysMaterial *AParticleManager::FindMaterial(const TCHAR *a_szName)
     return TNULL;
 }
 
-ATextureLibrary *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMaterial, const TCHAR *a_szName)
+AT2TextureNode *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMaterial, const TCHAR *a_szName)
 {
     *a_ppMaterial = ASysShader::ms_pSingleton->CreateMaterial(TNULL);
     (*a_ppMaterial)->Create(0);
     TString8 oName;
     oName.Format("%s.tga", a_szName);
-    ATextureLibrary *pTexture = ATextureLibraryManager::ms_pSingleton->FindTexture((const TCHAR *)oName);
-    TTexture *pUsed = (TTexture *)pTexture->m_pTexture;
+    AT2TextureNode *pTexture = ATextureLibraryManager::ms_pSingleton->FindTexture((const TCHAR *)oName);
+    TTextureResourceHAL *pUsed = pTexture->m_pTextureHAL;
     if (pUsed == TNULL)
-        pUsed = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
+        pUsed = TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
     (*a_ppMaterial)->m_iNumTex = 1;
     (*a_ppMaterial)->m_pTextures[0] = pUsed;
     if (pTexture)
-        pTexture->m_iUseCount++;
+        pTexture->m_iNumUsers++;
     return pTexture;
 }
 
@@ -496,7 +497,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
         TPString8 strTexture(TNULL);
         pMaterialProperties->GetRequiredPropertyValue(strName, g_strName);
         ASysMaterial *pMaterial = TNULL;
-        ATextureLibrary *pTexture = TNULL;
+        AT2TextureNode *pTexture = TNULL;
         if (pMaterialProperties->GetOptionalPropertyValue(strTexture, g_strTextureFileName)) {
             pTexture = CreateTextureMaterial(&pMaterial, *(const TString8 *)strTexture);
             TPString8 strBlendMode(TNULL);

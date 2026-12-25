@@ -122,7 +122,7 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
             continue;
         AShakableSpawn record;
         record.m_iEnemyType = GetEnemyType(pClass);
-        record.m_qRotation.MatToQuat(*pTarget->m_pMatrix);
+        TMatrix44::MatToQuat(record.m_qRotation, *pTarget->m_pMatrix);
         record.m_vPosition = *pTarget->m_pVector;
         pTarget->GetBool((TBOOL &)record.m_ucMinPickups, "MinPickups");
         pTarget->GetBool((TBOOL &)record.m_ucMaxPickups, "MaxPickups");

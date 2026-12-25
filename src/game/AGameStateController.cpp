@@ -44,12 +44,7 @@ inline void AGameStateControllerEvent::ThrowGlobal() const
     TGlobalEmitter<TGenericGlobalEvent>::Throw(*(const TGenericGlobalEvent *)this);
 }
 
-// Declared in game/AInputMapManager.h.
-inline AInputCommandArray::AInputCommandArray(TINT *a_pBuffer, TINT a_iSize) : m_oCommands(a_pBuffer, a_iSize, 0)
-{
-}
-
-AGameStateController::AGameStateController() : m_oCommands(m_aCommandBuffer, 5)
+AGameStateController::AGameStateController() : m_oCommands(m_aCommandBuffer, 5, 0)
 {
     m_pPushedState = TNULL;
 }
@@ -184,8 +179,8 @@ TBOOL AGameStateController::ProcessInput(const TInputInterface::InputEvent *a_pE
     AInputMapManager::ms_pSingleton->PushInputMap(pState->m_pInputMap);
     AInputMapManager::ms_pSingleton->GetEventCommands(a_pEvent, m_oCommands);
 
-    for (TINT i = 0; i < m_oCommands.m_oCommands.Size(); i++) {
-        if (pState->ProcessCommand(m_oCommands.m_oCommands.At(i), a_pEvent) == TTRUE) {
+    for (TINT i = 0; i < m_oCommands.Size(); i++) {
+        if (pState->ProcessCommand(m_oCommands.At(i), a_pEvent) == TTRUE) {
             AInputMapManager::ms_pSingleton->PopInputMap();
             return TTRUE;
         }

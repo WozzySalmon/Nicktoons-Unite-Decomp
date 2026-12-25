@@ -16,10 +16,9 @@ public:
 
 // The two custom render callbacks RenderModelCallback chooses between by the
 // model's flag 8 (a TModelInstance's m_fnCustomRenderCb gets the instance
-// and the user data). Their symbols still name them as AModelLighting
-// members, an earlier guess.
-void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
-    __asm__("RenderSkinInTwoPasses__14AModelLightingP15ASkinRenderData");
+// and the user data). RenderWithSkin's symbol still names it as an
+// AModelLighting member, an earlier guess.
+void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData);
 void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
     __asm__("RenderWithSkin__14AModelLightingP15ASkinRenderData");
 

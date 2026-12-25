@@ -24,10 +24,10 @@
 #include "toshi/TModel.h"
 #include "toshi/TTRB.h"
 #include "toshi/TStringManager.h"
+#include "game/AStaticMeshManager.h"
 
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *);
 extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *);
-extern void *AStaticMeshItem_Construct(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
 extern void GetEnemyClass(TINT a_iKey);
 
 extern const TFLOAT g_afBoundingRadiusScales[2];
@@ -158,8 +158,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 i++;
                 TMatrix44 transform = *rEntry.m_pMatrix;
                 transform.SetTranslation(*rEntry.m_pVector);
-                void *pMesh = TMalloc(0x60, TNULL, TNULL, -1);
-                AStaticMeshItem_Construct(pMesh, szModel, transform);
+                new AStaticMeshItem(szModel, transform);
             } else if (TStringManager::String8CompareNoCase("AWorldSectionVolume", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vDimensions;
                 TVector4 vPosition = *rEntry.m_pVector;

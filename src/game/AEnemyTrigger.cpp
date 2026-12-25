@@ -198,7 +198,7 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 
         AEnemyTriggerEntry oEntry;
         oEntry.m_iEnemy = GetEnemyType(pClass);
-        oEntry.m_qRotation.MatToQuat(*pDesc->m_pMatrix);
+        TMatrix44::MatToQuat(oEntry.m_qRotation, *pDesc->m_pMatrix);
         oEntry.m_vPosition = *pDesc->m_pVector;
         oEntry.m_ucUnk30 = 1;
         oEntry.m_ucUnk31 = 1;

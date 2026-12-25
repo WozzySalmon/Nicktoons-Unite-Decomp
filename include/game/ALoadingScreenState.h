@@ -28,7 +28,6 @@ class T2GUIFont;
 // The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the
 // constructor stores the singleton before the lists are set up.
-class ATextureLibrary;
 class AT2TextureNode;
 class TTextureLibrary;
 class ATextureLibraryManager : public TSingleton<ATextureLibraryManager> {
@@ -41,8 +40,8 @@ public:
     // Unloads a library loaded by LoadLibrary (the handle is its record).
     void UnloadLibrary(TINT a_iLibrary);
     // Looks a name up in its tables (ATextureLibraryManager::FindTexture), used by AGUITextureFactory.
-    ATextureLibrary *FindTexture(const TCHAR *a_szName);
-    ATextureLibrary *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
+    AT2TextureNode *FindTexture(const TCHAR *a_szName);
+    AT2TextureNode *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
     void *RegisterLibrary(TTRB *a_pTRB);
 
     T2DList<AT2TextureNode> m_oActive;  // 0x4: the texture records in use
@@ -87,11 +86,6 @@ public:
 // and the picture T2GUIRectangle in game/T2GUIRectangle.h.
 
 // T2GUITextBox is in game/T2GUITextBox.h.
-
-void PrintLoadingTimes(void *a_pWorld) __asm__("PrintLoadingTimes__11ALevelWorld");
-void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
-void SetMaterial(void *a_pElement, void *a_pEntry) __asm__("SetMaterial__14T2GUIRectanglePC19T2GUITextureSection");
-void SetUV(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3);
 
 // The loading screen (0xE0 bytes). The overrides take their names from
 // AGameState. The code is in src/game/ALoadingScreenState.cpp.

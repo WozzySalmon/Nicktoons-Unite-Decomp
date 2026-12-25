@@ -33,7 +33,6 @@ public:
     void ResetArrival();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("SetPosition__18AWorldPropAnimatedRC8TVector4"); // slot 14
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
@@ -52,7 +51,7 @@ public:
                               TVector4 &a_rPos, TVector4 &a_rOffset); // slot 87
     // Both positions are passed by value (the callers copy them).
     virtual void GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
-                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("GetStep__13APropPlatform"); // slot 88
+                             TVector4 *a_pOut, TFLOAT a_fStep); // slot 88
     // AJellyFish::OnSteppedOn reads the other entity in r4.
     virtual void OnSteppedOn(ANTWorldEntity *a_pEntity) {} // slot 89
 

@@ -30,9 +30,6 @@ public:
 
     void Grow(TINT a_iNumElements, TINT a_iElementSize);
     void Reallocate(TINT a_iNewSize, TINT a_iElementSize);
-    // T2DynamicVector<TString8>::Append (game/AModelViewState.cpp), for the
-    // vectors still declared as T2GenericDynamicVector.
-    void Append(TString8 *a_pStr) __asm__("Append__t15T2DynamicVector1Z8TString8RC8TString8");
     // Copies a_rOther's elements (reallocating when the sizes differ). The
     // name is unknown.
     void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize);

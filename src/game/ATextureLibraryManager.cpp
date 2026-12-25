@@ -64,24 +64,7 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 #include "game/ATexture.h"
-
-// A texture record of ATextureLibraryManager's lists (0x20 bytes).
-class TTextureEntry;
-
-class AT2TextureNode : public T2GenericDList::Node {
-public:
-    AT2TextureNode() : m_pTexture(TNULL), m_iNumUsers(0), m_pTextureHAL(TNULL) {}
-
-    // Sets the record up from a library entry.
-    void SetUp(TTextureEntry *a_pEntry);
-    // Lets the texture go and clears the name.
-    void Release();
-
-    ATexture *m_pTexture;  // 0x8
-    TString8 m_oName;    // 0xC
-    TINT m_iNumUsers;       // 0x18: the number of users
-    TTextureResourceHAL *m_pTextureHAL; // 0x1C: m_pTexture's texture object
-};
+#include "game/AT2TextureNode.h"
 
 // One entry of a texture library's "TTL" table (0x34 bytes).
 class TTextureEntry {
@@ -121,7 +104,7 @@ ATextureLibraryManager::~ATextureLibraryManager()
 }
 
 // Finds the record of the texture with a name (TNULL if there is none).
-ATextureLibrary *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
+AT2TextureNode *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
 {
     if (TStringManager::String8Length(a_szName) <= 0)
         return TNULL;
@@ -129,7 +112,7 @@ ATextureLibrary *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
     T2DList<AT2TextureNode>::Iterator itEnd;
     for (it = m_oActive.Begin(), itEnd = m_oActive.End(); it != itEnd; ++it) {
         if (TStringManager::String8CompareNoCase(it->m_oName.m_pBuffer, a_szName, -1) == 0)
-            return (ATextureLibrary *)(AT2TextureNode *)it;
+            return it;
     }
     return TNULL;
 }

@@ -791,8 +791,8 @@ template <> void T2DynamicVector<TString8>::Clear()
     m_iNumElements = 0;
 }
 
-class ATextureLibrary;
-template <> void T2DynamicVector<ATextureLibrary *>::Clear()
+class AT2TextureNode;
+template <> void T2DynamicVector<AT2TextureNode *>::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
     {

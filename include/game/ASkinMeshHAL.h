@@ -2,7 +2,7 @@
 #define GAME_ASKINMESHHAL_H
 
 #include "game/ASkinMesh.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 
 class ASkinMeshData;
 

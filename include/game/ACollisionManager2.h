@@ -152,11 +152,6 @@ struct ACollisionHitRecord {
     TINT m_iEntity;
 };
 
-struct ACollisionHitArray {
-    TINT m_iCount;
-    ACollisionHitRecord m_oHit;
-};
-
 // The count followed by 0x100 records passed to ACollisionManager2::CollideRay by the crocker
 // projectiles, the flare and the water cannon (constructed on the stack: the
 // records' constructor loop is inlined).
@@ -193,8 +188,8 @@ struct ACollisionHitListIterator {
 
 struct ACollisionHitList {
     ACollisionHitList() : m_iCount(0) {}
-    ACollisionHitListIterator Begin() __asm__("__18ACollisionHitBeginP18ACollisionHitArray");
-    ACollisionHitListIterator End() __asm__("__16ACollisionHitEndP18ACollisionHitArray");
+    ACollisionHitListIterator Begin();
+    ACollisionHitListIterator End();
     ACollisionHitListIterator GetIterator(TINT i);
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.

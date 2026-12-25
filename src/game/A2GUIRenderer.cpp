@@ -34,6 +34,8 @@
 #include "game/AVoiceData.h"
 #include "game/TLoadingCallback.h"
 #include "game/T2GUIRectangle.h"
+#include "game/AT2TextureNode.h"
+#include "toshi/TTextureResourceHAL.h"
 
 // ---- A2GUIRenderer: the GUI renderer ----
 
@@ -50,7 +52,7 @@ void *A2GUIRenderer::CreateMaterial(void *a_pTexture)
 {
     TMaterial *pMaterial = m_pShader->CreateMaterial(TNULL);
     pMaterial->Create();
-    pMaterial->SetTexture(0, (TTexture *)a_pTexture);
+    pMaterial->SetTexture(0, (TTextureResourceHAL *)a_pTexture);
     pMaterial->m_iNumTex = 1;
     return pMaterial;
 }
@@ -72,20 +74,20 @@ void A2GUIRenderer::DestroyMaterial(void *a_pMaterial)
 
 void *A2GUIRenderer::GetTexture(const TCHAR *a_szName)
 {
-    ATextureLibrary *pRecord = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szName);
+    AT2TextureNode *pRecord = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szName);
     if (pRecord)
-        return pRecord->m_pTexture;
+        return pRecord->m_pTextureHAL;
     return TNULL;
 }
 
 TINT A2GUIRenderer::GetWidth(void *a_pMaterial)
 {
-    return ((ASpriteTexture *)((TMaterial *)a_pMaterial)->m_pTextures[0])->m_iWidth;
+    return (((TMaterial *)a_pMaterial)->m_pTextures[0])->m_uiWidth;
 }
 
 TINT A2GUIRenderer::GetHeight(void *a_pMaterial)
 {
-    return ((ASpriteTexture *)((TMaterial *)a_pMaterial)->m_pTextures[0])->m_iHeight;
+    return (((TMaterial *)a_pMaterial)->m_pTextures[0])->m_uiHeight;
 }
 
 void A2GUIRenderer::ScaleCoords(TFLOAT *a_pfX, TFLOAT *a_pfY)

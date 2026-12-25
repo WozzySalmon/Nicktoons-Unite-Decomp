@@ -5,7 +5,7 @@
 #include "toshi/TTextureFactory.h"
 #include "dolphin/gx.h"
 #include "game/AApplication.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TRenderPacket.h"
 #include "game/ASkinShaderHAL.h"
 #include "game/ASkinMaterialHAL.h"
@@ -200,9 +200,9 @@ void ASkinMaterialHAL::PreRender()
     TBOOL bLit = TFALSE;
     TBOOL bLight0 = TFALSE;
     TINT iNumStages = 1;
-    TTexture **ppTextures = m_pTextures;
-    TTexture *pLight0 = ppTextures[1];
-    TTexture *pLight1 = ppTextures[2];
+    TTextureResourceHAL **ppTextures = m_pTextures;
+    TTextureResourceHAL *pLight0 = ppTextures[1];
+    TTextureResourceHAL *pLight1 = ppTextures[2];
 
     if (m_iMultiTexture != 0) {
         if (pLight0 != TNULL) {
@@ -223,7 +223,7 @@ void ASkinMaterialHAL::PreRender()
         }
     }
 
-    TTexture *pTexture = m_pTextures[0];
+    TTextureResourceHAL *pTexture = m_pTextures[0];
     if (pTexture != TNULL) {
         Unk8003DC70(1);
         Unk8003DAD4(0, 0, 0, 4);
@@ -247,7 +247,7 @@ void ASkinMaterialHAL::PreRender()
         }
     }
     else {
-        pTexture = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
+        pTexture = TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
     }
 
     if (bLit) {

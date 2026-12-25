@@ -28,7 +28,7 @@ void AGUIPictureEntry::CreatePicture(const AGUIPictureEntryRecord *a_pRecord)
     m_fMargin = a_pRecord->m_fMargin;
     m_pPicture = new T2GUIRectangle();
     m_pPicture->Create(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
-    SetMaterial(m_pPicture, a_pRecord->m_pMaterial);
+    m_pPicture->SetMaterial(a_pRecord->m_pMaterial);
     m_pPicture->m_iColour = a_pRecord->m_uiColour;
     m_pPicture->m_iPivot = m_pPicture->m_iAnchor = 4;
     m_pPicture->m_uiFlags |= 1;

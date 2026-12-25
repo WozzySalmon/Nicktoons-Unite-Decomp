@@ -97,20 +97,6 @@ struct OpcodeCreate {
     TINT m_iUnk18;
 };
 
-// The iterators over the hit list the ray casts return (see
-// ACollisionHitListIterator in ACollisionManager2.h).
-struct ACollisionHitBegin {
-    ACollisionHitBegin(ACollisionHitArray *a_pList);
-    TINT m_iUnk0;
-    ACollisionHitArray *m_pUnk4;
-};
-
-struct ACollisionHitEnd {
-    ACollisionHitEnd(ACollisionHitArray *a_pList);
-    TINT m_iUnk0;
-    ACollisionHitArray *m_pUnk4;
-};
-
 // The hit list the ground tests build on the stack: a count followed by
 // 0x100 empty records (each built by the record's constructor).
 struct AGroundTestHits {

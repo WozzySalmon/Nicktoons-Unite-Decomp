@@ -810,8 +810,8 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 m_oFlags1D0.Set(31, TTRUE);
                 m_pMovingTo = pTarget;
                 if (fTime > 0.3f) {
-                    m_qStartRotation.MatToQuat(GetTransform());
-                    m_qTargetRotation.MatToQuat(pTarget->GetTransform());
+                    TMatrix44::MatToQuat(m_qStartRotation, GetTransform());
+                    TMatrix44::MatToQuat(m_qTargetRotation, pTarget->GetTransform());
                     m_fPullTime = 0.0f;
                     m_fPullRate = 1.0f / fTime;
                 } else {
@@ -1135,8 +1135,8 @@ void APropInteractable::PostCreate()
     if (m_strAnimationOnFrozen.GetString8().Length() > 0)
         m_pAnimation33C = CreateNamedAnimation(m_strAnimationOnFrozen, 1.0f, 0);
     AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);
-    m_qStartRotation.MatToQuat(GetTransform());
-    m_qTargetRotation.MatToQuat(GetTransform());
+    TMatrix44::MatToQuat(m_qStartRotation, GetTransform());
+    TMatrix44::MatToQuat(m_qTargetRotation, GetTransform());
 }
 
 TINT APropInteractable::IsBusy()

@@ -27,9 +27,6 @@ public:
     TINT m_iIndex;                      // 0x4
 };
 
-typedef void (*TUnk7F1D8838CallbackFn)(AGoddardSlotCallback *);
-void AddSaveSlotEntry(AGUIMenu *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, AGoddardSlotCallback *a_pData) __asm__("AddSaveSlotEntry__8AGUIMenuPC18AGUISaveSlotRecordPFPv_vPv");
-
 // The save-slot selection state of a Goddard game (0x354 bytes). Its code is
 // in src/game/AGoddardSlotSelect.cpp. The overrides take their names from
 // AGameState.

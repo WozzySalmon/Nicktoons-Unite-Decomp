@@ -214,7 +214,7 @@ void APhaseSoldier::StartSummon()
     vDir.y = 0.0f;
     vDir.Multiply(pChar->m_fEntityRadius);
     TQuaternion oQuat;
-    oQuat.MatToQuat(pChar->GetTransform());
+    TMatrix44::MatToQuat(oQuat, pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
     AEnemy *pSummoned = AEnemyManager::GetSingleton()->SpawnEnemy(

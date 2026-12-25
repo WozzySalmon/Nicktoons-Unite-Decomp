@@ -23,7 +23,7 @@ public:
     virtual TBOOL Create(BLENDMODE a_eBlendMode);
     virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
-    TTexture *m_pTexture;   // 0x48
+    TTextureResourceHAL *m_pTexture;   // 0x48
     TUINT m_uiUnk4C;        // 0x4C
     TUINT m_uiUnk50;        // 0x50
     TUINT m_uiUnk54;        // 0x54

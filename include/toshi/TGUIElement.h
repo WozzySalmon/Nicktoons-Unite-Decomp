@@ -49,9 +49,8 @@ public:
 
     // The element's properties: the colour, the alignments and the fills,
     // then one of the texture, label and solid blocks (OpenBarnyard's
-    // Deserialise). Its old name here was GetParameter.
+    // Deserialise).
     TBOOL Deserialise(const PProperties *a_pProperties);
-    TBOOL GetParameter(PProperties *a_pProperties) __asm__("Deserialise__11TGUIElementPC11PProperties");
     TBOOL DeserialiseTexture(const PProperties *a_pProperties);
     TBOOL DeserialiseLabel(const PProperties *a_pProperties);
     TBOOL DeserialiseSolid(const PProperties *a_pProperties);

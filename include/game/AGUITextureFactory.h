@@ -7,19 +7,8 @@
 #include "toshi/TRefCounted.h"
 
 class ASpriteMaterial;
-class ASpriteTexture;
+class TTextureResourceHAL;
 class AGUIDisplayContext;
-
-class ATextureLibrary : public TRefCounted {
-public:
-    TUINT8 m_aUnk04[0x14];      // 0x4..0x17
-    TINT m_iUseCount;              // 0x18: the loading world counts its uses
-    ASpriteTexture *m_pTexture; // 0x1C
-
-    // TRef calls Delete when the count reaches zero; AT2TextureNode::Release is the
-    // original's release of this object.
-    void Delete() __asm__("Release__14AT2TextureNode");
-};
 
 // The GUI's texture factory (0x24 bytes), in src/game/AGUITextureFactory.cpp.
 // The texture list and its methods are OpenJPOG's
@@ -44,7 +33,7 @@ public:
         TPString8 m_sName;                // 0x0
         AGUITextureFactory *m_pFactory;   // 0x4
         ASpriteMaterial *m_pMaterial;     // 0x8
-        ASpriteTexture *m_pTextureResource; // 0xC
+        TTextureResourceHAL *m_pTextureResource; // 0xC
         TINT m_iWidth;                    // 0x10
         TINT m_iHeight;                   // 0x14
         TUINT32 m_eFlags;                 // 0x18

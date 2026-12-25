@@ -13,7 +13,7 @@
 #include "game/ASpriteShader.h"
 #include "game/ASpriteMaterial.h"
 #include "game/ASpriteMesh.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 
 TDEFINE_CLASS_NORUNTIME(ASpriteShader, TShader, 0x10000, 1);
 
@@ -130,7 +130,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
     Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
 
-    TTexture *pTexture = m_pMaterial->m_pTextures[0];
+    TTextureResourceHAL *pTexture = m_pMaterial->m_pTextures[0];
     Unk8003E024(1);
     if (pTexture != TNULL) {
         pTexture->Bind(0, 3);
@@ -221,7 +221,7 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
         break;
     }
 
-    TTexture *pTexture = m_pMaterial->m_pTextures[0];
+    TTextureResourceHAL *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
         pTexture->Bind(0, 3);
         Unk8003BE80(1);
@@ -291,7 +291,7 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
         break;
     }
 
-    TTexture *pTexture = m_pMaterial->m_pTextures[0];
+    TTextureResourceHAL *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
         pTexture->Bind(0, 3);
         Unk8003BE80(1);

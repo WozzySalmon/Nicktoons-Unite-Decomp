@@ -619,14 +619,14 @@ ACollisionObjectList::Iterator ACollisionObjectList::End() const
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
 
-ACollisionHitBegin::ACollisionHitBegin(ACollisionHitArray *a_pList)
-    : m_iUnk0(0), m_pUnk4(a_pList)
+ACollisionHitListIterator ACollisionHitList::Begin()
 {
+    return ACollisionHitListIterator(0, this);
 }
 
-ACollisionHitEnd::ACollisionHitEnd(ACollisionHitArray *a_pList)
-    : m_iUnk0(a_pList->m_iCount), m_pUnk4(a_pList)
+ACollisionHitListIterator ACollisionHitList::End()
 {
+    return ACollisionHitListIterator(m_iCount, this);
 }
 
 void ACollisionObjectList::PushBack(ACollisionObject *a_pItem)

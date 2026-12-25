@@ -101,6 +101,7 @@
 #include "toshi/TMathFunctions.h"
 #include "game/ADanny.h"
 #include "game/AAttackTables.h"
+#include "game/ATextFormat.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -2340,7 +2341,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         pCounters->AddTokens(iPlayer, pPickup->GetAmount());
         {
             PPropertyValue oValue(ATokenManager::ms_pSingleton->GetTokens(m_iCharacterId));
-            pText->FormatTagsValue(0x40, 0x5D, oValue);
+            FormatTags(pText->m_wszText, 0x40, 0x5D, oValue);
         }
         m_pPlayerMarker->SetMarkerText(pText->m_wszText);
         m_pPlayerMarker->FlashText();

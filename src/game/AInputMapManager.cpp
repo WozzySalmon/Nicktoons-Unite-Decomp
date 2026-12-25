@@ -326,9 +326,9 @@ void AInputMapManager::GetEventCommands(const TInputInterface::InputEvent *a_pEv
 
             TBOOL bAllowed = itCommand != m_oCommandMap.End() && (itCommand->GetSecond().m_iEventType & uiEventFlag);
             if (bAllowed) {
-                if (a_rCommands.Size() < a_rCommands.m_oCommands.Capacity()) {
+                if (a_rCommands.Size() < a_rCommands.Capacity()) {
                     TINT iNewCommand = it->m_iCommand;
-                    a_rCommands.m_oCommands.PushBack(iNewCommand);
+                    a_rCommands.PushBack(iNewCommand);
                 }
             }
 

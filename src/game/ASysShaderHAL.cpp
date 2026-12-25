@@ -10,7 +10,7 @@
 #include "toshi/TRenderPacket.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TVertexPoolResource.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "dolphin/gx.h"
 #include "game/AApplication.h"
 #include "game/ASysShaderHAL.h"
@@ -203,7 +203,7 @@ void ASysMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable)
 
 void ASysMaterialHAL::PreRender()
 {
-    TTexture *pTexture = m_pTextures[0];
+    TTextureResourceHAL *pTexture = m_pTextures[0];
 
     if (pTexture) {
         Unk8003D640(0, 0);

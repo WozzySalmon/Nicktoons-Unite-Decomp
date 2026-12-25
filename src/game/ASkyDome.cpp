@@ -65,6 +65,7 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 #include "toshi/TMathFunctions.h"
+#include "game/AT2TextureNode.h"
 
 
 
@@ -97,7 +98,7 @@ ASkyDome::ASkyDome() : m_iNumResources(0), m_iNumLayers(0), m_ppResources(TNULL)
     m_oBottomTo = m_oTopTo;
     for (TINT i = 0; i < 4; i++) {
         m_apTextureLibraries[i] = TNULL;
-        m_aiTextures[i] = 0;
+        m_apTextures[i] = TNULL;
         m_apMaterials[i] = TNULL;
     }
     m_astrSky[0] = "data/sky/skysunny.ppm";
@@ -123,7 +124,7 @@ ASkyDome::~ASkyDome()
     delete pShader;
     for (TINT i = 0; i < 4; i++) {
         if (m_apTextureLibraries[i] != TNULL) {
-            m_apTextureLibraries[i]->m_iUseCount--;
+            m_apTextureLibraries[i]->m_iNumUsers--;
             m_apTextureLibraries[i] = TNULL;
         }
     }
@@ -204,18 +205,18 @@ void ASkyDome::Init(const TCHAR *a_szPath)
         TString8 oName(m_pSkyData->m_szName0, TNULL);
         oName.Concat(".tga", -1);
         m_apTextureLibraries[2] = pTextures->FindTexture(oName);
-        m_apTextureLibraries[2]->m_iUseCount++;
-        m_aiTextures[2] = (TINT)m_apTextureLibraries[2]->m_pTexture;
+        m_apTextureLibraries[2]->m_iNumUsers++;
+        m_apTextures[2] = m_apTextureLibraries[2]->m_pTextureHAL;
     }
     {
         TString8 oName(m_pSkyData->m_szName1, TNULL);
         oName.Concat(".tga", -1);
         m_apTextureLibraries[0] = pTextures->FindTexture(oName);
-        m_apTextureLibraries[0]->m_iUseCount++;
-        m_aiTextures[0] = (TINT)m_apTextureLibraries[2]->m_pTexture;
+        m_apTextureLibraries[0]->m_iNumUsers++;
+        m_apTextures[0] = m_apTextureLibraries[2]->m_pTextureHAL;
     }
-    m_apMaterials[2]->m_pTextures[0] = (TTexture *)m_aiTextures[2];
-    m_apMaterials[0]->m_pTextures[0] = (TTexture *)m_aiTextures[0];
+    m_apMaterials[2]->m_pTextures[0] = m_apTextures[2];
+    m_apMaterials[0]->m_pTextures[0] = m_apTextures[0];
     m_apMaterials[2]->m_iNumTex = 1;
     m_apMaterials[0]->m_iNumTex = 1;
     TVector4 vColour0;
@@ -468,7 +469,7 @@ void ASkyDome::SetSkyMaterial(TINT a_iMaterial)
     TUINT16 uiIndices = iRows * 4 + uiColumns * iPerRow - 4;
     ASysMaterial *pMaterial = m_apMaterials[a_iMaterial];
     pMaterial->SetBlendMode(5);
-    pMaterial->m_pTextures[0] = (TTexture *)m_aiTextures[a_iMaterial];
+    pMaterial->m_pTextures[0] = m_apTextures[a_iMaterial];
     pMaterial->m_iNumTex = 1;
     ((ASysMesh *)m_ppResources[0])->m_pMaterial = pMaterial;
     ASysMesh::LockBuffer oLock;

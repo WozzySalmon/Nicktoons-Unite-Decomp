@@ -11,9 +11,9 @@
 #include "toshi/TRefCounted.h"
 
 class TMaterial;
-class ASpriteTexture;
+class TTextureResourceHAL;
 class TShader;
-class ATextureLibrary;
+class AT2TextureNode;
 class ATextureLibraryManager;
 class TTRB;
 class TFile;
@@ -60,7 +60,7 @@ public:
         TMaterial *m_pMaterial;              // 0x8
         TCHAR m_szName[0x40];                // 0xC
         TINT m_iUseCount;                    // 0x4C
-        ATextureLibrary *m_aRefs[5];            // 0x50..0x60
+        AT2TextureNode *m_aRefs[5];            // 0x50..0x60
         TCHAR m_szName2[0x20];               // 0x64
 
         void AddUse() { m_iUseCount++; }
@@ -101,8 +101,8 @@ public:
 
     // OpenToshi's name: called by the meshes' OnDestroy.
     static void DestroyMaterial(TMaterial *a_pMaterial);
-    static ASpriteTexture *Unk7F060948();
-    static ASpriteTexture *Unk7F060950();
+    static TTextureResourceHAL *Unk7F060948();
+    static TTextureResourceHAL *Unk7F060950();
 };
 
 inline AModelLoader::AMaterialNode::AMaterialNode()

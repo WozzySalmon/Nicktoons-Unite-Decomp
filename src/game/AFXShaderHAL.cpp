@@ -14,7 +14,7 @@
 #include "toshi/TMaterial.h"
 #include "game/ADisplayListNode.h"
 #include "game/AFXMeshData.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "game/AFXMaterial.h"
 #include "game/AFXMesh.h"
 #include "game/ACameraCollisionEdge.h"
@@ -203,8 +203,8 @@ void AFXMaterialHAL::SetUVWrap(TINT a_iIndex, TINT a_iUnk)
 
 void AFXMaterialHAL::PreRender()
 {
-    TTexture *pTexture1 = m_pTextures[1];
-    TTexture *pTexture = m_pTextures[0];
+    TTextureResourceHAL *pTexture1 = m_pTextures[1];
+    TTextureResourceHAL *pTexture = m_pTextures[0];
 
     if (pTexture1 == TNULL && m_fFade <= 0.0f) {
         Unk8003D640(0, 0);

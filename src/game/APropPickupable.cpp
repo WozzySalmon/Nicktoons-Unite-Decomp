@@ -317,8 +317,8 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
                 m_iPullingTarget = 1;
                 m_pPulledTarget = pEntity;
                 if (fTime > 0.3f) {
-                    m_qStartRotation.MatToQuat(GetTransform());
-                    m_qTargetRotation.MatToQuat(pEntity->GetTransform());
+                    TMatrix44::MatToQuat(m_qStartRotation, GetTransform());
+                    TMatrix44::MatToQuat(m_qTargetRotation, pEntity->GetTransform());
                     m_fPullTime = 0.0f;
                     m_fPullRate = 1.0f / fTime;
                 } else {

@@ -2,8 +2,20 @@
 #define GAME_ASKINMESHDATA_H
 
 #include "toshi/TMatrix44.h"
-#include "toshi/TTexture.h"
 #include "toshi/Defines.h"
+
+// A part of a skinned mesh that uses at most ten bones (0x18 bytes): a
+// display list and the matrices it needs.
+class ASkinSubMesh {
+public:
+    // Loads the position and normal matrix of each bone in m_auiBones, then
+    // draws the display list.
+    void Render();
+    void *m_pDisplayList;       // 0x0
+    TUINT m_uiDisplayListSize;  // 0x4
+    TUINT8 m_aUnk08[0x4];       // 0x8..0xB
+    TUINT8 m_auiBones[0xA];     // 0xC..0x15: 0xFF ends the list
+};
 
 // Objects read by ASkinShaderHAL::Render (ASkinShaderHAL::Render). Their code is in
 // other units; these hold only the fields that function uses.

@@ -60,7 +60,7 @@ public:
     ASysMaterial *FindMaterial(const TCHAR *a_szName);
     // Makes the material of a texture "NAME.tga" and returns the texture's
     // record (AParticleManager::CreateTextureMaterial; it doesn't use the manager).
-    class ATextureLibrary *CreateTextureMaterial(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
+    class AT2TextureNode *CreateTextureMaterial(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
     // Adds a_fDelta to the time at 0x150 and returns 1.
     TINT AddTime(TFLOAT a_fDelta);
     // Steps the running effects by that time and clears it (returns 1).

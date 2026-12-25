@@ -349,7 +349,7 @@ Update__11ALinearPairf	game/AWalkerShield	7F1F6ED4	claude	2026-12-11	closer	back
 Tick__13AWalkerShieldf	game/AWalkerShield	7F1F7C84	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (172 vs 172 insns, 39 differ)
 OnTouched__10ADeathZoneR7TObjectP8TVector4PvT3	game/ADeathZone	7F15EA80	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (284 vs 277 insns, 241 differ)
 OnInsertion__18AGoddardSlotSelect	game/AGoddardSlotSelect	7F1D7E78	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (510 vs 513 insns, 497 differ)
-Create__16ASkinMaterialHALP8TTexture	game/ASkinShaderHAL	7F04A264	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (39 vs 39 insns, 2 differ)
+Create__16ASkinMaterialHALP19TTextureResourceHAL	game/ASkinShaderHAL	7F04A264	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (39 vs 39 insns, 2 differ)
 fn_7F1E3FBC	game/AFleabotShockwave	7F1E3FBC	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (530 vs 526 insns, 227 differ)
 fn_7F1E47F4	game/AFleabotShockwave	7F1E47F4	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (355 vs 356 insns, 308 differ)
 LureNearby__11ADoodleLure	game/ADoodleLure	7F12A46C	claude	2026-12-11	closer	backfilled: tried before 2026-12-11, see docs/unit_notes.md (263 vs 248 insns, 258 differ)
@@ -517,7 +517,7 @@ _GLOBAL_.I.GetClass__C29AAnimationBreakpointParticles	game/AAnimationBreakpointP
 _GLOBAL_.D.GetClass__C29AAnimationBreakpointParticles	game/AAnimationBreakpointParticles	7F026978	deepseek-v4.1-flash	2026-12-10	nochange	job:game_AAnimationBreakpointParticles_ds
 fn_7F026500	game/AAnimationBreakpointParticles	7F026500	muse-ember-1.1-free	2026-12-10	nochange	job:game_AAnimationBreakpointParticles_r2
 fn_7F0060D4	game/AApplication	7F0060D4	muse-ember-1.1-free	2026-12-10	matched	job:game_AApplication landed d1be7957e
-Clear__t15T2DynamicVector1ZP15ATextureLibrary	game/AApplication	7F006150	muse-ember-1.1-free	2026-12-10	matched	job:game_AApplication landed d1be7957e
+Clear__t15T2DynamicVector1ZP14AT2TextureNode	game/AApplication	7F006150	muse-ember-1.1-free	2026-12-10	matched	job:game_AApplication landed d1be7957e
 fn_7F0061DC	game/AApplication	7F0061DC	muse-ember-1.1-free	2026-12-10	matched	job:game_AApplication landed d1be7957e
 fn_7F0061FC	game/AApplication	7F0061FC	muse-ember-1.1-free	2026-12-10	matched	job:game_AApplication landed d1be7957e
 fn_7F00620C	game/AApplication	7F00620C	muse-ember-1.1-free	2026-12-10	matched	job:game_AApplication landed d1be7957e
@@ -957,14 +957,14 @@ CreateAnimations__7AShield	game/AShield	7F1EC8E0	muse-ember-1.1-free	2026-12-10	
 HandleMessage__7AShieldPviP8TVector4	game/AShield	7F1ECDA0	muse-ember-1.1-free	2026-12-10	matched	job:game_AShield_r2 landed de8879f8c
 StartFlush__14ASkinShaderHAL	game/ASkinShaderHAL	7F048E08	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
 SetBlendMode__16ASkinMaterialHALi	game/ASkinShaderHAL	7F049120	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
-Create__16ASkinMaterialHALP8TTexture	game/ASkinShaderHAL	7F04A264	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
+Create__16ASkinMaterialHALP19TTextureResourceHAL	game/ASkinShaderHAL	7F04A264	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
 __static_initialization_and_destruction_0	game/ASkinShaderHAL	7F04A320	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
 __12ASkinSubMesh	game/ASkinShaderHAL	7F049A14	muse-ember-1.1-free	2026-12-10	nochange	job:game_ASkinShaderHAL
 Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F049AF4	muse-ember-1.1-free	2026-12-10	nochange	job:game_ASkinShaderHAL
 StartFlush__14ASkinShaderHAL	game/ASkinShaderHAL	7F048E08	deepseek-v4.1-flash	2026-12-10	matched	job:game_ASkinShaderHAL_ds landed cc52080cc
 SetBlendMode__16ASkinMaterialHALi	game/ASkinShaderHAL	7F049120	deepseek-v4.1-flash	2026-12-10	matched	job:game_ASkinShaderHAL_ds landed cc52080cc
 __12ASkinSubMesh	game/ASkinShaderHAL	7F049A14	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
-Create__16ASkinMaterialHALP8TTexture	game/ASkinShaderHAL	7F04A264	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
+Create__16ASkinMaterialHALP19TTextureResourceHAL	game/ASkinShaderHAL	7F04A264	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
 Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F049AF4	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
 RenderOutlineRectangle__13ASpriteShaderRC8TVector2T1f	game/ASpriteShader	7F04B6F8	muse-ember-1.1-free	2026-12-10	matched	job:game_ASpriteShader landed c049c789f
 Create__13ASpriteShader	game/ASpriteShader	7F04A8E0	muse-ember-1.1-free	2026-12-10	nochange	job:game_ASpriteShader

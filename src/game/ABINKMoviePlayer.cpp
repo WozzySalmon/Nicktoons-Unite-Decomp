@@ -191,7 +191,7 @@ TBOOL ABINKMoviePlayer::CreateSurfaces()
     m_pTexture = ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->m_p6B4->CreateTexture(6, 1, 1024, 512, 8, 0, TNULL, TNULL, TNULL);
     m_pMaterial = (ASpriteMaterial *)pShader->CreateMaterial(TNULL);
     m_pMaterial->Create();
-    m_pMaterial->m_pTextures[0] = (TTexture *)m_pTexture;
+    m_pMaterial->m_pTextures[0] = m_pTexture;
     m_pMaterial->SetBlendMode(6);
     m_oRect.Pos1.x = 0.0f;
     m_oRect.Pos1.y = 0.0f;

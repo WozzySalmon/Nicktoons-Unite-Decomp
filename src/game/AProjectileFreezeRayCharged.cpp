@@ -196,7 +196,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                 m_pCrystals->Spawn(vHit, vNormal);
 
                 TQuaternion oRotation;
-                oRotation.MatToQuat(TMatrix44::IDENTITY);
+                TMatrix44::MatToQuat(oRotation, TMatrix44::IDENTITY);
                 TINT iShards = AGameplayData::ms_pSingleton->m_pEffects->m_iFreezeShards;
                 TFLOAT fTwoPi = g_fTwoPi;
                 TFLOAT fStep = fTwoPi / iShards;

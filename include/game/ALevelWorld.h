@@ -15,7 +15,7 @@
 
 class ATerrainInterface;
 class ALevelPackLoader;
-class ATextureLibrary;
+class AT2TextureNode;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The camera data of a level (levelnfo.trb) and the loading world that
@@ -34,7 +34,7 @@ public:
 
     T2DynamicVector<TString8> m_oModels;     // 0x00
     T2DynamicVector<TString8> m_oKeyLibraries;     // 0x18
-    T2DynamicVector<ATextureLibrary *> m_oTextureLibraries; // 0x30
+    T2DynamicVector<AT2TextureNode *> m_oTextureLibraries; // 0x30
     T2DynamicVector<TString8> m_oTerrainSections;     // 0x48
 };
 
@@ -124,9 +124,9 @@ enum {
 struct APhaseMaterialSlot {
     ASkinMaterialHAL *m_pMaterialA; // 0x00
     ASkinMaterialHAL *m_pMaterialB; // 0x04
-    ATextureLibrary *m_pSkin;     // 0x08
-    ATextureLibrary *m_pTable;     // 0x0C
-    ATextureLibrary *m_pMask;     // 0x10
+    AT2TextureNode *m_pSkin;     // 0x08
+    AT2TextureNode *m_pTable;     // 0x0C
+    AT2TextureNode *m_pMask;     // 0x10
 };
 
 // The time a loading step took and the memory it used.

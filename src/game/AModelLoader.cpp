@@ -7,7 +7,7 @@
 #include "toshi/TShader.h"
 #include "toshi/TMaterial.h"
 #include "toshi/TMutex.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TRef.h"
 #include "game/AMaterialTableEntry.h"
 #include "game/AModelLoaderStripped.h"
@@ -26,6 +26,7 @@
 #include "game/AFXMaterial.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderGCInterface.h"
+#include "game/AT2TextureNode.h"
 
 // Data outside this unit.
 // The used entries of the TRB material table (the second word is unused here).
@@ -110,7 +111,7 @@ AModelLoader::AModelLoader()
         ASkinMaterial *pMaterial = ASkinShader::ms_pSingleton->CreateMaterial(0);
         pMaterial->Create(9);
         pMaterial->SetFlags(1, 0);
-        pMaterial->m_pTextures[0] = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
+        pMaterial->m_pTextures[0] = TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
         pMaterial->m_iNumTex = 1;
         s_pDefaultMaterial = pMaterial;
     }
@@ -212,29 +213,29 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
             ATextureLibraryManager *pTextures = ATextureLibraryManager::ms_pSingleton;
             const TCHAR *szTex2 = pEntry->m_aNames[2];
             const TCHAR *szTex3 = pEntry->m_aNames[3];
-            ASpriteTexture *pTex2 = TNULL, *pTex3 = TNULL;
-            ATextureLibrary *pMain = pTextures->FindTexture(szTexName);
-            TTexture *pTex = TNULL;
-            ATextureLibrary *pRef3 = TNULL;
-            ATextureLibrary *pRef2 = TNULL;
+            TTextureResourceHAL *pTex2 = TNULL, *pTex3 = TNULL;
+            AT2TextureNode *pMain = pTextures->FindTexture(szTexName);
+            TTextureResourceHAL *pTex = TNULL;
+            AT2TextureNode *pRef3 = TNULL;
+            AT2TextureNode *pRef2 = TNULL;
             if (pMain) {
-                pMain->m_iUseCount++;
-                pTex = (TTexture *)pMain->m_pTexture;
+                pMain->m_iNumUsers++;
+                pTex = pMain->m_pTextureHAL;
             }
             if (TStringManager::String8Length(szTex2) != 0) {
                 pRef2 = pTextures->FindTexture(szTex2);
                 iNumTextures = 2;
-                pRef2->m_iUseCount++;
-                pTex2 = pRef2->m_pTexture;
+                pRef2->m_iNumUsers++;
+                pTex2 = pRef2->m_pTextureHAL;
             }
             if (TStringManager::String8Length(szTex3) != 0) {
                 pRef3 = pTextures->FindTexture(szTex3);
                 iNumTextures++;
-                pRef3->m_iUseCount++;
-                pTex3 = pRef3->m_pTexture;
+                pRef3->m_iNumUsers++;
+                pTex3 = pRef3->m_pTextureHAL;
             }
             if (pTex == TNULL)
-                pTex = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
+                pTex = TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
 
             TBOOL bAlpha = TFALSE;
             if (pTex->GetGXFormat() == 5 || pTex->GetGXFormat() == 6 ||
@@ -270,8 +271,8 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 
                 pSkin->SetTexture(0, pTex);
                 pSkin->SetTextureNum(3);
-                pSkin->SetTexture(1, (TTexture *)pTex3);
-                pSkin->SetTexture(2, (TTexture *)pTex2);
+                pSkin->SetTexture(1, pTex3);
+                pSkin->SetTexture(2, pTex2);
                 if (iNumTextures > 1)
                     pSkin->m_iMultiTexture = 1;
                 pResult = pSkin;
@@ -358,15 +359,15 @@ void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
             AModelLoader::AMaterialNode *pNode = it;
             if (pNode->m_iUseCount <= 0) {
                 if (it->m_aRefs[0])
-                    it->m_aRefs[0]->m_iUseCount--;
+                    it->m_aRefs[0]->m_iNumUsers--;
                 if (it->m_aRefs[3])
-                    it->m_aRefs[3]->m_iUseCount--;
+                    it->m_aRefs[3]->m_iNumUsers--;
                 if (it->m_aRefs[4])
-                    it->m_aRefs[4]->m_iUseCount--;
+                    it->m_aRefs[4]->m_iNumUsers--;
                 if (it->m_aRefs[1])
-                    it->m_aRefs[1]->m_iUseCount--;
+                    it->m_aRefs[1]->m_iNumUsers--;
                 if (it->m_aRefs[2])
-                    it->m_aRefs[2]->m_iUseCount--;
+                    it->m_aRefs[2]->m_iNumUsers--;
                 it->m_aRefs[0] = TNULL;
                 it->m_aRefs[3] = TNULL;
                 it->m_aRefs[4] = TNULL;

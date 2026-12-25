@@ -11,6 +11,8 @@
 #include "toshi/TRenderGCInterface.h"
 #include "game/ASpriteMaterial.h"
 #include "game/ASpriteShader.h"
+#include "game/AT2TextureNode.h"
+#include "toshi/TTextureResourceHAL.h"
 
 extern const TUINT8 g_acCharTypes[];
 
@@ -47,18 +49,18 @@ void AGUITextureFactory::Texture::Validate()
     m_pMaterial->Create();
     m_pMaterial->SetBlendMode(1);
 
-    ATextureLibrary *pFound = ATextureLibraryManager::ms_pSingleton->FindTexture(m_sName.GetString8().m_pBuffer);
+    AT2TextureNode *pFound = ATextureLibraryManager::ms_pSingleton->FindTexture(m_sName.GetString8().m_pBuffer);
     if (!pFound)
         return;
-    ASpriteTexture *pTex = pFound->m_pTexture;
+    TTextureResourceHAL *pTex = pFound->m_pTextureHAL;
     if (!pTex)
         return;
 
     m_pTextureResource = pTex;
-    m_pMaterial->m_pTextures[0] = (TTexture *)pTex;
+    m_pMaterial->m_pTextures[0] = pTex;
     m_pMaterial->m_iNumTex = 1;
-    m_iWidth = ((ASpriteTexture *)m_pMaterial->m_pTextures[0])->m_iWidth;
-    m_iHeight = ((ASpriteTexture *)m_pMaterial->m_pTextures[0])->m_iHeight;
+    m_iWidth = m_pMaterial->m_pTextures[0]->m_uiWidth;
+    m_iHeight = m_pMaterial->m_pTextures[0]->m_uiHeight;
 }
 
 void AGUITextureFactory::Texture::Invalidate(TBOOL a_bMode)

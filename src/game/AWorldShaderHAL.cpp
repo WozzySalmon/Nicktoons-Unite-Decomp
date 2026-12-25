@@ -6,7 +6,7 @@
 // strings and the two HAL names after "bad_alloc", so the file includes it
 // or a header that does.
 #include "toshi/TTextureFactory.h"
-#include "toshi/TTexture.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TOrderTable.h"
 #include "toshi/TMutex.h"
@@ -209,7 +209,7 @@ void AWorldMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
 
 void AWorldMaterialHAL::PreRender()
 {
-    TTexture *pTexture = m_pTextures[0];
+    TTextureResourceHAL *pTexture = m_pTextures[0];
 
     g_iWorldTextureChanged = 0;
     Unk8003DC70(1);

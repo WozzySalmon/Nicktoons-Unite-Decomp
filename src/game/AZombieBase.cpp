@@ -225,7 +225,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             }
         } else {
             TQuaternion qRotation;
-            qRotation.MatToQuat(GetTransform());
+            TMatrix44::MatToQuat(qRotation, GetTransform());
             AGhost *pSpawned = (AGhost *)AEnemyManager::ms_pSingleton->SpawnEnemy(
                 m_oSpawn.m_iType, m_vTranslation, qRotation, m_oSpawn.m_iMinPickups, m_oSpawn.m_iMinPickups,
                 TNULL, m_oSpawn.m_cPickupType, (void *)m_iUnk308, (TINT)pGhost);
@@ -342,7 +342,7 @@ void AZombieBase::SummonGhosts()
     vForward.NormaliseXZ();
     vForward.y = 0.0f;
     TQuaternion qRotation;
-    qRotation.MatToQuat(GetTransform());
+    TMatrix44::MatToQuat(qRotation, GetTransform());
     TVector4 vSide = TVector4::GetPerpendicular(vForward);
     vSide.Multiply(0.5f);
 

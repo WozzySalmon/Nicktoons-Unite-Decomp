@@ -41,6 +41,7 @@ public:
     TMatrix44 m_oMatrix;   // 0x10
     TINT m_iKey;           // 0x50
     TINT m_iVisible;         // 0x54
+    TUINT8 m_aUnk58[8];      // 0x58..0x5F: the entity manager allocates 0x60 bytes
 };
 
 class AStaticMeshManager : public AStaticMeshManagerSingleton {

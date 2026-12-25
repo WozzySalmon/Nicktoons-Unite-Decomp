@@ -24,7 +24,7 @@ public:
     TUINT8 m_aucColours[8][4]; // 0x12
 };
 class ASysMaterial;
-class ATextureLibrary;
+class AT2TextureNode;
 
 // The sky (0x1B0 bytes) the render manager (ARenderer) owns at 0x4C; its
 // four texture names are "data/sky/skysunny.ppm", "skylrain.ppm",
@@ -62,8 +62,8 @@ public:
     TResource *m_pMesh;
     ASysMaterial *m_pMaterial;
     ASysMaterial *m_apMaterials[4];
-    ATextureLibrary *m_apTextureLibraries[4]; // reference counted
-    TINT m_aiTextures[4];
+    AT2TextureNode *m_apTextureLibraries[4]; // reference counted
+    class TTextureResourceHAL *m_apTextures[4];
     TString8 m_astrSky[4]; // 0x15C
     TVector3 *m_pVertices; // 0x18C: the dome's vertices (rows * columns, 0xC bytes each)
     TFLOAT m_fBlendDuration;

@@ -56,6 +56,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 #include "game/ACharacterHudElement.h"
+#include "game/AT2TextureNode.h"
 
 
 extern const TFLOAT g_fEpsilon;
@@ -823,25 +824,25 @@ void ALevelWorld::CreatePhaseMaterials()
         m_aPhases[i].m_pSkin = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szSkin);
         m_aPhases[i].m_pTable = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szTable);
         m_aPhases[i].m_pMask = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szMask);
-        ASpriteTexture *pSkinTexture = m_aPhases[i].m_pSkin->m_pTexture;
-        ASpriteTexture *pTableTexture = m_aPhases[i].m_pTable->m_pTexture;
-        ASpriteTexture *pMaskTexture = m_aPhases[i].m_pMask->m_pTexture;
-        m_aPhases[i].m_pSkin->m_iUseCount++;
-        m_aPhases[i].m_pTable->m_iUseCount++;
-        m_aPhases[i].m_pMask->m_iUseCount++;
+        TTextureResourceHAL *pSkinTexture = m_aPhases[i].m_pSkin->m_pTextureHAL;
+        TTextureResourceHAL *pTableTexture = m_aPhases[i].m_pTable->m_pTextureHAL;
+        TTextureResourceHAL *pMaskTexture = m_aPhases[i].m_pMask->m_pTextureHAL;
+        m_aPhases[i].m_pSkin->m_iNumUsers++;
+        m_aPhases[i].m_pTable->m_iNumUsers++;
+        m_aPhases[i].m_pMask->m_iNumUsers++;
         ASkinShader *pShader = ASkinShader::GetSingleton();
         m_aPhases[i].m_pMaterialA = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
         m_aPhases[i].m_pMaterialA->Create(7);
         m_aPhases[i].m_pMaterialA->SetTextureNum(3);
-        m_aPhases[i].m_pMaterialA->SetTexture(0, (TTexture *)pSkinTexture);
+        m_aPhases[i].m_pMaterialA->SetTexture(0, pSkinTexture);
         m_aPhases[i].m_pMaterialA->SetTexture(1, TNULL);
-        m_aPhases[i].m_pMaterialA->SetTexture(2, (TTexture *)pTableTexture);
+        m_aPhases[i].m_pMaterialA->SetTexture(2, pTableTexture);
         m_aPhases[i].m_pMaterialA->SetFlags(8, 1);
         m_aPhases[i].m_pMaterialA->m_iMultiTexture = 1;
         m_aPhases[i].m_pMaterialB = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
         m_aPhases[i].m_pMaterialB->Create(8);
         m_aPhases[i].m_pMaterialB->SetTextureNum(1);
-        m_aPhases[i].m_pMaterialB->SetTexture(0, (TTexture *)pMaskTexture);
+        m_aPhases[i].m_pMaterialB->SetTexture(0, pMaskTexture);
     }
 }
 
@@ -860,15 +861,15 @@ void ALevelWorld::DestroyPhaseMaterials()
             delete pMaterialB;
             m_aPhases[i].m_pMaterialB = TNULL;
         }
-        ATextureLibrary *pTexture08 = m_aPhases[i].m_pSkin;
+        AT2TextureNode *pTexture08 = m_aPhases[i].m_pSkin;
         if (pTexture08 != TNULL)
-            pTexture08->m_iUseCount--;
-        ATextureLibrary *pTexture0C = m_aPhases[i].m_pTable;
+            pTexture08->m_iNumUsers--;
+        AT2TextureNode *pTexture0C = m_aPhases[i].m_pTable;
         if (pTexture0C != TNULL)
-            pTexture0C->m_iUseCount--;
-        ATextureLibrary *pTexture10 = m_aPhases[i].m_pMask;
+            pTexture0C->m_iNumUsers--;
+        AT2TextureNode *pTexture10 = m_aPhases[i].m_pMask;
         if (pTexture10 != TNULL)
-            pTexture10->m_iUseCount--;
+            pTexture10->m_iNumUsers--;
         m_aPhases[i].m_pSkin = TNULL;
         m_aPhases[i].m_pTable = TNULL;
         m_aPhases[i].m_pMask = TNULL;
@@ -888,7 +889,7 @@ ALevelCameraBase *ALevelWorld::GetCamera(TINT a_iIndex, TINT a_iMode)
 }
 
 // The ptr list's size, which the world's destructor loops over.
-template TINT T2DynamicVector<ATextureLibrary *>::Size() const;
+template TINT T2DynamicVector<AT2TextureNode *>::Size() const;
 
 inline ALevelCamera::~ALevelCamera()
 {

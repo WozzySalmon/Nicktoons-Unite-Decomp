@@ -117,7 +117,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
             AParticleManager::ms_pSingleton->StartEffect(g_strMouthSpray, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
-        m_qRotation.MatToQuat(oMatrix);
+        TMatrix44::MatToQuat(m_qRotation, oMatrix);
         m_vPosition = oMatrix.GetTranslation();
         return;
     }
@@ -125,7 +125,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime;
     m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
     TQuaternion qEnd;
-    qEnd.MatToQuat(oMatrix);
+    TMatrix44::MatToQuat(qEnd, oMatrix);
     TINT iCount = TMath::FloorToInt(m_fTime * 59.999996f);
     for (TINT i = 1; i <= iCount; i++) {
         TFLOAT fElapsed = (TFLOAT)i * 0.016666668f;
