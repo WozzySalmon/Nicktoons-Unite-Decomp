@@ -7,6 +7,7 @@
 #include "game/AApplication.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/ALoadingScreenState.h"
+#include "game/ALevelWorld.h"
 
 // The texture file headers OpenPack accepts (a null-ended list in .sdata).
 static const TCHAR *s_apszNTAHeaders[2] = { "NTA-File", TNULL };
@@ -19,9 +20,9 @@ ALevelPackLoader::ALevelPackLoader()
     m_iState = 0;
 }
 
-void ALevelPackLoader::Open(const TCHAR *a_szFileName, struct ALevelPackLists *a_pLists, TBOOL a_bLoadAll, TBOOL a_bNow)
+void ALevelPackLoader::Open(const TCHAR *a_szFileName, ALevelPackLists *a_pLists, TBOOL a_bLoadAll, TBOOL a_bNow)
 {
-    m_pLists = (ALevelPackListsView *)a_pLists;
+    m_pLists = a_pLists;
     m_iLoadAll = a_bLoadAll;
     m_iState = 0;
 
@@ -38,7 +39,7 @@ void ALevelPackLoader::Open(const TCHAR *a_szFileName, struct ALevelPackLists *a
         for (TUINT32 i = 0; i < oHeader.m_uiCount; i++) {
             if (oHeader.m_aEntries[i].m_iOptional != 1 || a_bLoadAll) {
                 if (m_pLists) {
-                    m_pLists->m_oTerrainSections.Append(&TString8(oHeader.m_aEntries[i].m_szName));
+                    m_pLists->m_oTerrainSections.Append(TString8(oHeader.m_aEntries[i].m_szName));
                 }
             }
         }
@@ -108,10 +109,10 @@ void ALevelPackLoader::LoadModel()
     if (oEntry.m_uiType == 0 || oEntry.m_uiType == 2 || (oEntry.m_uiType == 1 && m_iLoadAll == 1)) {
         TBOOL bOk = AModelManager::ms_pSingleton->LoadModel(m_pFile, TString8(oEntry.m_szName));
         if (bOk == TFALSE) {
-            ALevelPackListsView *pLists = m_pLists;
+            ALevelPackLists *pLists = m_pLists;
             if (pLists) {
                 TString8 str(oEntry.m_szName);
-                pLists->m_oModels.Append(&str);
+                pLists->m_oModels.Append(str);
             }
         }
         else {
@@ -161,7 +162,7 @@ void ALevelPackLoader::LoadKeyLibraries()
             m_pFile->Seek(uiPos, TSEEK_SET);
         }
         if (m_pLists) {
-            m_pLists->m_oKeyLibraries.Append(&TString8(oEntry.m_szName));
+            m_pLists->m_oKeyLibraries.Append(TString8(oEntry.m_szName));
         }
         i++;
     }

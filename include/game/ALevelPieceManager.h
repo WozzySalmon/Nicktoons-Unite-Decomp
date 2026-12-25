@@ -39,13 +39,14 @@ public:
 };
 
 // The block stack of areas (0x24 bytes, like AStringStack's).
-class ALevelAreaStack {
+class ALevelAreaStack : public T2GenericDynamicStack {
 public:
-    ALevelAreaStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
+    ALevelAreaStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+        : T2GenericDynamicStack(a_pAllocator, a_iBlockItems, a_iItemSize)
+    {
+    }
     ~ALevelAreaStack() { Clear(); }
 
-    void PushRaw() __asm__("Push__21T2GenericDynamicStack");
-    void PopRaw() __asm__("Pop__21T2GenericDynamicStack");
     // The out-of-line copies of the stack's functions for this item size.
     void Pop();
     void Clear();
@@ -53,14 +54,6 @@ public:
     ALevelArea *Push();
     TINT Size() const;
     ALevelArea *At(TINT a_iIndex);
-
-    TINT m_iUnk00;
-    TINT m_iItemSize;          // 0x4
-    TINT m_iBlockItems;        // 0x8
-    TINT m_iCount;             // 0xC
-    ABlockPointerVector m_vBlocks; // 0x10
-
-    void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };
 
 class ALevelPieceManager : public ALevelPieceManagerBase {

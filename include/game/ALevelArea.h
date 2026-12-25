@@ -7,38 +7,23 @@
 #include "toshi/TVector3.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/T2DynamicVector.h"
+#include "game/T2GenericDynamicStack.h"
 #include "toshi/T2GlobalAllocator.h"
 
 // The global allocator object, in toshi/TMemory.cpp.
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-// The vector of block pointers inside a block stack (0x14 bytes). Its
-// destructor is not virtual and is inline in every function that destroys a
-// stack: ABlockPointerVector::Clear is the template's Clear (the elements are pointers).
-class ABlockPointerVector : public T2GenericDynamicVector {
-public:
-    ~ABlockPointerVector()
-    {
-        Clear();
-        if (m_pAllocator != TNULL)
-            Reallocate(0, sizeof(void *));
-        else
-            m_poElements = TNULL;
-    }
-
-    void Clear();
-};
-
 // A block stack (game/T2GenericDynamicStack.cpp's class, 0x24 bytes) of TString8s.
 // AStringStack::Back and AStringStack::PushBack are this unit's copies of the two functions
 // that look at its last item and push a string.
-class AStringStack {
+class AStringStack : public T2GenericDynamicStack {
 public:
-    AStringStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__21T2GenericDynamicStackP11T2Allocatorii");
+    AStringStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
+        : T2GenericDynamicStack(a_pAllocator, a_iBlockItems, a_iItemSize)
+    {
+    }
     ~AStringStack() { Clear(); }
 
-    void Push() __asm__("Push__21T2GenericDynamicStack");
-    void Pop() __asm__("Pop__21T2GenericDynamicStack");
     void *Back();
     void PushBack(const TString8 &a_rString);
     // Pops every string (in game/ALevelPieceManager.cpp, with the next two).
@@ -47,14 +32,6 @@ public:
     void PopBack();
     TINT Size() const;
     TString8 *At(TINT a_iIndex);
-
-    TINT m_iUnk00;
-    TINT m_iItemSize;        // 0x4
-    TINT m_iBlockItems;      // 0x8
-    TINT m_iCount;           // 0xC
-    ABlockPointerVector m_vBlocks; // 0x10: the elements pointer is at 0x20
-
-    void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };
 
 // A box (TBoundingBox: centre and half extents) with a list of names after
@@ -78,22 +55,6 @@ public:
 // (game/ATextureLibraryManager.cpp, a stack of record pointers in each library) the
 // other four, between its T2DList instances in the order they are first
 // needed.
-// The non-template part (its code is in game/T2GenericDynamicStack.cpp).
-class T2GenericDynamicStack {
-public:
-    T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
-    void Push();
-    void Pop();
-
-    TINT m_iUnk00;
-    TINT m_iItemSize;         // 0x4
-    TINT m_iBlockItems;       // 0x8
-    TINT m_iCount;            // 0xC
-    ABlockPointerVector m_vBlocks; // 0x10: the elements pointer is at 0x20
-
-    void **Blocks() { return (void **)m_vBlocks.m_poElements; }
-};
-
 template <class T>
 class T2DynamicStack : public T2GenericDynamicStack {
 public:

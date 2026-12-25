@@ -887,7 +887,7 @@ template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const
 
 // The block pointers of a block stack: the elements are pointers, so there
 // is nothing to destroy.
-void ABlockPointerVector::Clear()
+void T2BlockPointerVector::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
     {

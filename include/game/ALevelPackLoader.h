@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/T2DynamicVector.h"
 
+class ALevelPackLists;
 class TFile;
 
 // The names in a pack's header: the terrain sections it holds.
@@ -17,18 +18,6 @@ struct ALevelPackHeader {
     TUINT8 m_aUnk8[4];               // 0x08
     TUINT32 m_uiCount;               // 0x0C
     ALevelPackSection m_aEntries[64]; // 0x10
-};
-
-// The world's lists a pack adds to (ALevelPackLists in game/ALevelWorld.h,
-// seen as untyped vectors).
-struct ALevelPackListsView {
-    T2GenericDynamicVector m_oModels;           // 0x00
-    TUINT8 m_aUnk14[4];                         // 0x14
-    T2GenericDynamicVector m_oKeyLibraries;     // 0x18
-    TUINT8 m_aUnk2C[4];                         // 0x2C
-    T2GenericDynamicVector m_oTextureLibraries; // 0x30
-    TUINT8 m_aUnk44[4];                         // 0x44
-    T2GenericDynamicVector m_oTerrainSections;  // 0x48
 };
 
 // What stands before each file in a pack.
@@ -52,7 +41,7 @@ public:
 
     // a_bLoadAll also loads what the level normally loads from its own
     // folder; a_bNow loads the whole pack before returning.
-    void Open(const TCHAR *a_szFileName, struct ALevelPackLists *a_pLists, TBOOL a_bLoadAll, TBOOL a_bNow);
+    void Open(const TCHAR *a_szFileName, ALevelPackLists *a_pLists, TBOOL a_bLoadAll, TBOOL a_bNow);
     // Loads the next part; TTRUE when the pack is finished.
     TBOOL Update();
     void LoadModelPart();
@@ -62,7 +51,7 @@ public:
     void LoadTerrain();
 
     TFile *m_pFile;                 // 0x00
-    ALevelPackListsView *m_pLists;  // 0x04
+    ALevelPackLists *m_pLists;  // 0x04
     TINT m_iLoadAll;                // 0x08
     TINT m_iState;                  // 0x0C
     TUINT32 m_uiNumModels;          // 0x10

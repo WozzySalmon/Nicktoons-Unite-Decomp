@@ -3,43 +3,10 @@
 // in the other Toshi games: the names are unknown.
 
 #include <new>
-#include "toshi/T2DynamicVector.h"
-#include "toshi/T2GlobalAllocator.h"
+#include "game/T2GenericDynamicStack.h"
 
 // The global allocator object, in toshi/TMemory.cpp.
 extern T2GlobalAllocator g_oGlobalAllocator;
-
-// The block stack: Push takes a new block of a_iBlockItems items of
-// a_iItemSize bytes from the allocator every a_iBlockItems pushes, Pop frees
-// it again. The blocks are kept in a vector of pointers.
-
-class T2BlockPointerVector : public T2GenericDynamicVector {
-public:
-    T2BlockPointerVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
-        : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(void *))
-    {
-    }
-
-    // The template's functions (T2DynamicVector<T>, T a pointer type).
-    void PushBack(void *const &a_rValue);
-    void *&Back();
-    void PopBack();
-};
-
-class T2GenericDynamicStack {
-public:
-    T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
-
-    void Push();
-    void Pop();
-    void Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
-
-    T2Allocator *m_pAllocator;  // 0x0
-    TINT m_iItemSize;           // 0x4
-    TINT m_iBlockItems;         // 0x8
-    TINT m_iCount;              // 0xC
-    T2BlockPointerVector m_vBlocks; // 0x10
-};
 
 T2GenericDynamicStack::T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
     : m_pAllocator(a_pAllocator), m_iItemSize(0), m_iBlockItems(0), m_iCount(0),

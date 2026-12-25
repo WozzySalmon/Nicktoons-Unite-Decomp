@@ -279,7 +279,7 @@ void ALevelAreaStack::Pop()
     ALevelArea *pArea = (ALevelArea *)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems]
                                            + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
     pArea->~ALevelArea();
-    PopRaw();
+    T2GenericDynamicStack::Pop();
 }
 
 void ALevelAreaStack::Clear()
@@ -303,7 +303,7 @@ ALevelArea *ALevelAreaStack::Back()
 
 ALevelArea *ALevelAreaStack::Push()
 {
-    PushRaw();
+    T2GenericDynamicStack::Push();
     ALevelArea *pArea = Back();
     if (pArea != TNULL)
         new (pArea) ALevelArea;
