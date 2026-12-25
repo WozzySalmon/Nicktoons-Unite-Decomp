@@ -1629,3 +1629,12 @@ match in about 250,000 such spellings. What found it (2026-12-23):
   the global one. Which value is copied first matters (key first: match; node
   first: 13 off). More than 20 instructions in the loop's test and it isn't
   copied to the loop's entry any more (166 instructions instead of 171).
+- **A field read again although nothing changed it, and an empty `do {} while
+  (0)` makes it match: look for a comparison by reference.** A value (a
+  `TRef`'s pointer, a key passed by value) bound to a `const T &` parameter of
+  an inline function gets a temporary in memory during the first CSE pass.
+  Storing it makes that pass forget every field it has read; the temporary
+  becomes a register before global CSE, so no trace of it is left. This matched
+  AModel::RemoveInstance (`TComparator<AModelInstance *>::IsEqual(it.Value(),
+  a_pInstance)` instead of `it.Value() == a_pInstance`) and AInputMap's
+  `FindLast`, both open for a long time.

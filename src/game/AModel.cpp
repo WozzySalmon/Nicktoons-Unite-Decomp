@@ -20,6 +20,7 @@
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
+#include "toshi/TComparator.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
@@ -202,7 +203,7 @@ void AModel::RemoveInstance(AModelInstance *a_pInstance)
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it) {
-        if (it.Value() == a_pInstance) {
+        if (TComparator<AModelInstance *>::IsEqual(it.Value(), a_pInstance)) {
             m_oRefs.At(it.Index()) = m_oRefs.Back();
             m_oRefs.PopBack();
             return;

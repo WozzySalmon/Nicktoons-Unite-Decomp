@@ -1098,7 +1098,7 @@ config.libs = [
             Object(Matching, "game/ASkyDome.cpp"),
             Object(Matching, "game/AStaticMesh.cpp"),
             Object(Matching, "game/ATextureLibraryManager.cpp"),
-            Object(NonMatching, "game/AModel.cpp"),
+            Object(Matching, "game/AModel.cpp"),
             Object(Matching, "game/AModelInstance.cpp"),
             Object(Matching, "game/APlankton.cpp"),
             Object(Matching, "game/ASSeqActor.cpp"),

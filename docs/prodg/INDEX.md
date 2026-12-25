@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.6 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1631 | 102.2 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1640 | 102.8 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 430 | 27.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1436 | 91.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
@@ -499,7 +499,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1605` — a first test outside the loop, then a loop with its own `next` pointer: load in r0 at the entry, straight into r9 in the loop
 - `loops_branches_sched.md:1611` — which constants leave a loop: `threshold * savings * lifetime >= insns`, 3 less for each one moved
 - `loops_branches_sched.md:1618` — a stepped pointer or an index: benefit times threshold against the loop's size
-- `loops_branches_sched.md:1621` — `lwz r0; cmpw r0; mr r9,r0; beq`: the field is read again in the next block, hidden from the first CSE pass by a by-value argument's copy (global CSE adds the `mr`)
+- `loops_branches_sched.md:1622` — `lwz r0; cmpw r0; mr r9,r0; beq`: the field is read again in the next block, hidden from the first CSE pass by a by-value argument's copy (global CSE adds the `mr`)
+- `loops_branches_sched.md:1632` — a field read again although nothing changed it (an empty `do {} while (0)` matches): a value compared through `const T &` parameters (`TComparator<T>::IsEqual`)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

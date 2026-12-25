@@ -30,7 +30,7 @@ public:
     AModel(TFile *a_pFile, const TString8 &a_rPath);
     // Makes a new model instance of the model and keeps a reference.
     TRef<AModelInstance> CreateInstance();
-    void RemoveInstance(AModelInstance *a_pInstance) __asm__("fn_7F05B290");
+    void RemoveInstance(AModelInstance *a_pInstance);
     void UpdateInstances(TFLOAT a_fDeltaTime);
     void RenderInstances();
     // A unique instance name: the short name and a running number below 1000.
