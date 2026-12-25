@@ -384,7 +384,7 @@ factory there) and `ACollisionHitBlockOwner` (the entity factory).
 
 ## Function names
 
-The disc has no names except the ones in strings. Of the 15,646 functions of
+The disc has no names except the ones in strings. Of the 15,672 functions of
 the game and the engine, 155 still have an address or a slot number for a name:
 empty functions, slots that return a constant nobody reads, and code whose
 purpose isn't clear. The middleware units aren't counted.

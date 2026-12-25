@@ -19,3 +19,4 @@ One line per entry: `- YYYY-MM-DD: text`.
 - 2026-12-25: The PS2 version of the game becomes a second witness (tools/ps2). ASmokeParticles links with a marked guess for code nothing uses; one function is left, RenderWithSkin.
 - 2026-12-25: Real names from another Blue Tongue game: The Polar Express (PC) prints the cutscene commands by name, and Unite uses the same ones (Spawn, Goto, WaitForEvent, PlayAnim...).
 - 2026-12-25: The names are nearly complete: 1,600 more class variables, 330 classes, 430 globals and the C math library (newlib's libm). Left: 155 functions, 24 classes and 879 variables whose code doesn't show what they are.
+- 2026-12-25: The game's own code in main.dol matches too: 26 C functions (start-up, disc error text, video set-up) that were counted as Nintendo's library.

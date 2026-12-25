@@ -24,7 +24,10 @@ SECTIONS
 
 	. = 0x80003100;
 	.init : { *(.init) }
-	.text : { *(.text) }
+	/* The startup files' code comes last, in an order of its own: toshi/TGFX_GC is
+	 * in .text2, after game/DiscErrorText, although its data comes before
+	 * (splits.txt, `rename:`). */
+	.text : { *(.text) *(.text2) }
 	.rodata : { *(.rodata) }
 	.data : { *(.data) }
 	.bss : { *(.bss) }

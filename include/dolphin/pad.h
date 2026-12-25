@@ -2,14 +2,9 @@
 #define DOLPHIN_PAD_H
 
 // The part of Nintendo's PAD library (dolphin/pad.h) the game code uses. The
-// library itself stays the original's code in main.dol; its functions aren't
-// named in symbols.txt yet, so they are declared with their addresses.
+// library itself stays the original's code in main.dol.
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned long u32;
-typedef signed char s8;
-typedef long s32;
+#include "dolphin/types.h"
 
 #define PAD_MAX_CONTROLLERS 4
 

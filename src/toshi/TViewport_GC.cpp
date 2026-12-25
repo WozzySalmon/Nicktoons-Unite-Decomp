@@ -6,10 +6,9 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TViewport.h"
+#include "toshi/TGFX_GC.h"
 #include "dolphin/gx.h"
 #include "dolphin/mtx.h"
-
-extern GXRenderModeObj g_oRenderMode;
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (toshi/TRenderGCInterface.cpp).
@@ -35,7 +34,8 @@ void TViewport::BeginSKU()
     if (m_aUnk14 != TTRUE)
         return;
 
-    TFLOAT fScale = (TFLOAT)g_oRenderMode.efbHeight / (TFLOAT)g_oRenderMode.xfbHeight;
+    const GXRenderModeObj &rcMode = g_oVideoState.m_oMode;
+    TFLOAT fScale = (TFLOAT)rcMode.efbHeight / (TFLOAT)rcMode.xfbHeight;
     TINT iX = (TINT)GetX();
     TINT iY = (TINT)GetY();
     TINT iWidth = (TINT)GetWidth();

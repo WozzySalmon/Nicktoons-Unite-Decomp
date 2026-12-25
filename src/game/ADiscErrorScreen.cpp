@@ -11,23 +11,9 @@
 #include "game/ABINKMoviePlayer.h"
 #include "game/AVibratorManager.h"
 #include "game/TResetMonitor.h"
-#include "dolphin/gx.h"
-
-// Nintendo's DVD library (main.dol): the drive's status, and whether the
-// drive is ready again.
-extern "C" TINT DVDGetDriveStatus();
-extern "C" TINT DVDCheckDisk();
-
-// The C screen functions in main.dol (game/TGFX): set up, start a frame,
-// print a text at a position, end the frame, and finish.
-extern "C" void fn_80041F58();
-extern "C" void fn_80041A44();
-extern "C" void fn_80041DFC();
-extern "C" void fn_80041AAC(TINT a_iX, TINT a_iY, const TCHAR *a_szText);
-extern "C" void fn_80041F0C();
-extern "C" void fn_800420C8();
-
-extern GXRenderModeObj g_oRenderMode;
+#include "game/initvm.h"
+#include "toshi/TGFX_GC.h"
+#include "dolphin/dvd.h"
 
 // FMOD: FSOUND_Update, FSOUND_IsPlaying, FSOUND_GetPaused and
 // FSOUND_SetPaused.
@@ -35,10 +21,6 @@ extern "C" void fn_7F2D77C0();
 extern "C" TBOOL fn_7F2DA198(TINT a_iChannel);
 extern "C" signed char fn_7F2D9B9C(TINT a_iChannel);
 extern "C" signed char fn_7F2D9A88(TINT a_iChannel, signed char a_bPause);
-
-// The messages for each row: cover open, no disc, wrong disc, retry and
-// fatal error (main.dol's .data, the texts in its .rodata).
-extern "C" const TCHAR *g_apszDiscErrors[][5];
 
 // Whether each of the 64 sound channels was paused (or not playing) when
 // the screen came up.
@@ -70,11 +52,11 @@ void ADiscErrorScreen::Check()
 TBOOL ADiscErrorScreen::IsError()
 {
     switch (DVDGetDriveStatus()) {
-        case -1:
-        case 4:
-        case 5:
-        case 6:
-        case 11:
+        case DVD_STATE_FATAL_ERROR:
+        case DVD_STATE_NO_DISK:
+        case DVD_STATE_COVER_OPEN:
+        case DVD_STATE_WRONG_DISK:
+        case DVD_STATE_RETRY:
             return TTRUE;
         default:
             return TFALSE;
@@ -87,17 +69,18 @@ void ADiscErrorScreen::Show()
     ResetLanguage();
     PauseEverything();
 
+    const GXRenderModeObj &rcMode = g_oVideoState.m_oMode;
     do {
         TINT iStatus = DVDGetDriveStatus();
         const TCHAR *szStatus = GetMessage(iStatus);
         if (szStatus)
             szMessage = szStatus;
-        if (iStatus != -1)
+        if (iStatus != DVD_STATE_FATAL_ERROR)
             TResetMonitor::ms_pSingleton->CheckReset(1);
         fn_7F2D77C0();
-        fn_80041DFC();
-        fn_80041AAC(45, (g_oRenderMode.efbHeight >> 1) - 36, szMessage);
-        fn_80041F0C();
+        TGFXBeforeRender();
+        DrawDiscErrorText(45, (rcMode.efbHeight >> 1) - 36, szMessage);
+        TGFXDoneRender();
     } while (DVDCheckDisk() == 0);
 
     ResumeEverything();
@@ -111,16 +94,16 @@ void ADiscErrorScreen::ResetLanguage()
 const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
-        case 5:
-            return g_apszDiscErrors[m_iMessageRow][0];
-        case 4:
-            return g_apszDiscErrors[m_iMessageRow][1];
-        case 6:
-            return g_apszDiscErrors[m_iMessageRow][2];
-        case 11:
-            return g_apszDiscErrors[m_iMessageRow][3];
-        case -1:
-            return g_apszDiscErrors[m_iMessageRow][4];
+        case DVD_STATE_COVER_OPEN:
+            return g_aszDiscMessages[m_iMessageRow][0];
+        case DVD_STATE_NO_DISK:
+            return g_aszDiscMessages[m_iMessageRow][1];
+        case DVD_STATE_WRONG_DISK:
+            return g_aszDiscMessages[m_iMessageRow][2];
+        case DVD_STATE_RETRY:
+            return g_aszDiscMessages[m_iMessageRow][3];
+        case DVD_STATE_FATAL_ERROR:
+            return g_aszDiscMessages[m_iMessageRow][4];
         default:
             return TNULL;
     }
@@ -128,8 +111,8 @@ const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 
 void ADiscErrorScreen::PauseEverything()
 {
-    fn_80041F58();
-    fn_80041A44();
+    TGFXBeginText();
+    InitDiscErrorText();
 
     for (TINT i = 0; i < 64; i++) {
         s_abChannelPaused[i] = 1;
@@ -157,7 +140,7 @@ void ADiscErrorScreen::PauseEverything()
 
 void ADiscErrorScreen::ResumeEverything()
 {
-    fn_800420C8();
+    TGFXEndText();
 
     for (TINT i = 0; i < 64; i++) {
         if (!s_abChannelPaused[i])

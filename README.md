@@ -18,14 +18,14 @@ No game files are included. You need your own copy of the game.
 
 - Both `main.dol` and `vmtext.bin` rebuild byte-identical to the retail disc
   using the original SN Systems ProDG compiler and linker.
-- **Toshi engine (`src/toshi/`):** 100% matched (1,814 / 1,814 functions), all
-  109 files linked from source.
-- **Game code (`src/game/`):** 99.90% matched (13,831 / 13,832 functions), 797
-  of 798 files linked from source. Only one function remains non-matching
+- **Toshi engine (`src/toshi/`):** 100% matched (1,826 / 1,826 functions), all
+  108 files linked from source.
+- **Game code (`src/game/`):** 99.90% matched (13,845 / 13,846 functions), 801
+  of 802 files linked from source. Only one function remains non-matching
   (`AModelLighting::RenderWithSkin` in `src/game/ASkinRender.cpp`, differing by
   2 of 608 instructions; its file still links from the original bytes).
-- **Overall binary:** 15,645 of 17,953 functions match (79.0% of all code,
-  79.1% fuzzy; 906 of 1,078 files linked). The remainder is out-of-scope
+- **Overall binary:** 15,671 of 17,953 functions match (79.1% of all code,
+  79.2% fuzzy; 909 of 1,078 files linked). The remainder is out-of-scope
   middleware and libraries (Nintendo SDK, `libsn`, FMOD, Bink, OPCODE/Ice) that
   stay linked from the original bytes.
 - Units marked `Matching` in `configure.py` link from compiled source along
@@ -34,7 +34,7 @@ No game files are included. You need your own copy of the game.
   checked).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
-- The disc has no symbol map. 15,491 of the 15,646 game and engine functions
+- The disc has no symbol map. 15,517 of the 15,672 game and engine functions
   are named, along with 1,893 of 1,917 classes, about nine in ten class
   variables, and nearly all globals. Names shared with other Toshi
   decompilations or recovered from strings are Blue Tongue's own; the rest
@@ -42,10 +42,10 @@ No game files are included. You need your own copy of the game.
 
 ## The unusual part: vmtext.bin
 
-`main.dol` holds only about 1,070 functions (startup, libsn, Nintendo SDK, some
-engine code). About 13,500 more are in `files/vmtext.bin`. At startup the game
+`main.dol` holds only about 1,070 functions (startup, libsn, Nintendo SDK,
+and 26 of the game's own, in three C files). About 13,500 more are in `files/vmtext.bin`. At startup the game
 uses Nintendo's VM library (virtual memory backed by the GameCube's ARAM) to map
-that file at address `0x7F004000` (`fn_800414E0` sets this up).
+that file at address `0x7F004000` (`InitVM` in `src/game/initvm.c` sets this up).
 
 The tools here expect one executable, so `tools/vmdol.py` makes a "combined" DOL:
 `main.dol` with `vmtext.bin` added as three extra sections: its code (`.vmtext`),

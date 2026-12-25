@@ -10,6 +10,8 @@
 #   Dragon Ball Z: Sagas decomp (github.com/thebabyhippo303/dbzsagas-decomp, CC0).
 # - A fix for this game: dtk's section alignment guess looped forever on the
 #   gap between .vmtext (0x7F004000) and .init (0x80003100).
+# - Another one: the startup files' code isn't in the link order of their data
+#   (config/GNOE78/ldscript.ld), so splits with another `rename:` don't set the order.
 set -eu
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"

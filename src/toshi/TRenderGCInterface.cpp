@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TViewport.h"
+#include "toshi/TGFX_GC.h"
 // The original's .rodata has "" and "[ERROR] %s is to long..." after
 // "bad_alloc" (the "" hides in the padding): TRenderName.h's inline SetName
 // writes them. Including it puts our vtable and class name at the same
@@ -11,19 +12,7 @@
 #include "toshi/TRenderName.h"
 #include "dolphin/gx.h"
 
-// Helpers in other units, called directly by the renderer's code. Their
-// names are addresses because no Toshi decompilation gives them one.
-extern void Unk80041DFC(void) __asm__("fn_80041DFC");
-extern void Unk80041F0C(void) __asm__("fn_80041F0C");
 extern TINT g_iClearScreen;
-
-// The video start-up's state, with the render mode in it: other units use the
-// mode's own label, g_oRenderMode.
-struct AVideoState {
-    TUINT8 m_aUnk00[0x14];
-    GXRenderModeObj m_oRenderMode; // 0x14
-};
-extern AVideoState g_oVideoMode;
 
 TDEFINE_CLASS(TRenderGCInterface, TRenderInterface, 0x10000, 16);
 
@@ -67,8 +56,8 @@ TUnk7F2B0E04 *TRenderGCInterface::CreateUnknown(const TCHAR *a_szName, TINT a_iU
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oMode6A0.m_uiHeight = g_oVideoMode.m_oRenderMode.xfbHeight;
-    m_oMode6A0.m_uiWidth = g_oVideoMode.m_oRenderMode.fbWidth;
+    m_oMode6A0.m_uiHeight = g_oVideoState.m_oMode.xfbHeight;
+    m_oMode6A0.m_uiWidth = g_oVideoState.m_oMode.fbWidth;
     m_bDisplayCreated = TTRUE;
     return 1;
 }
@@ -97,7 +86,7 @@ TINT TRenderGCInterface::BeginScene()
         TBeginSceneEvent oData;
 
         m_BeginSceneEmitter.Throw(&oData);
-        Unk80041DFC();
+        TGFXBeforeRender();
     }
     return 1;
 }
@@ -107,7 +96,7 @@ TINT TRenderGCInterface::EndScene()
     TEndSceneEvent oData;
 
     m_EndSceneEmitter.Throw(&oData);
-    Unk80041F0C();
+    TGFXDoneRender();
     m_bInScene = TFALSE;
     TRenderInterface::EndScene();
     return 1;

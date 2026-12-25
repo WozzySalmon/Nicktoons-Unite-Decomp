@@ -11,6 +11,23 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
+game/initvm.c:
+	.text       start:0x800414E0 end:0x80041990
+	.rodata     start:0x80042480 end:0x80042520
+	.bss        start:0x800E8500 end:0x800E8550
+	.sbss       start:0x80196B40 end:0x80196B4C
+
+toshi/TGFX_GC.c:
+	.text       start:0x80041D90 end:0x80042480 rename:.text2
+	.rodata     start:0x80042520 end:0x80042598
+	.bss        start:0x800E8550 end:0x800E85B8
+	.sbss       start:0x80196B4C end:0x80196B50
+
+game/DiscErrorText.c:
+	.text       start:0x80041990 end:0x80041D90
+	.rodata     start:0x80042598 end:0x80042728
+	.data       start:0x800B6F40 end:0x800B6F60
+
 game/AApplication.cpp:
 	.vmtext     start:0x7F004000 end:0x7F0063EC
 	.ctors      start:0x7F314924 end:0x7F314928

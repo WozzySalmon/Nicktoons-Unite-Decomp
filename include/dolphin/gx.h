@@ -2,6 +2,7 @@
 #define DOLPHIN_GX_H
 
 #include "toshi/TMatrix44.h"
+#include "dolphin/gxvi.h"
 
 class TTextureResourceHAL;
 
@@ -67,15 +68,6 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
 // The renderer's copy of a TMatrix44 as a 3x4 matrix (toshi/TRenderGCInterface.cpp).
 void MakeGXMatrix(TGXMatrix *a_pOut, const TMatrix44 *a_pMatrix);
 void Bind(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2);
-// Nintendo's video mode description (GXRenderModeObj), with only the
-// sizes the game reads.
-struct GXRenderModeObj {
-    TUINT32 viTVmode;    // 0x0
-    TUINT16 fbWidth;     // 0x4
-    TUINT16 efbHeight;   // 0x6
-    TUINT16 xfbHeight;   // 0x8
-    TUINT8 m_aUnkA[0x36]; // 0xA
-};
 
 extern "C" {
 // Vertices.

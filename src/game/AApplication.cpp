@@ -56,16 +56,16 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "toshi/TPString8Static.h"
 #include "toshi/TPString16.h"
 #include "game/ABossData.h"
+#include "toshi/TGFX_GC.h"
 #include "dolphin/gx.h"
 #include "dolphin/os.h"
 #include "dolphin/vi.h"
 
-// Library functions whose names their code doesn't show: two of FMOD's, which
-// stop the sound before a reset, and one of the text display's.
+// Two of FMOD's functions, whose names their code doesn't show; they stop the
+// sound before a reset.
 extern "C" {
 void fn_7F2DA810(void);
 void fn_7F2D75BC(void);
-void fn_80041F0C(void);
 }
 
 // Used by AApplication::OnCreate.
@@ -579,7 +579,7 @@ void AApplication::SetInGame(TINT a_iInGame)
         TINT iUnk = a_iInGame;
         GXSetCopyClear(*(GXColor *)&iUnk, 0xFFFFFF);
         GXDrawDone();
-        fn_80041F0C();
+        TGFXDoneRender();
     }
     m_iInGame = a_iInGame;
 }

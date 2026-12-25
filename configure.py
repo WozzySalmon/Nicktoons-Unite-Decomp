@@ -332,6 +332,32 @@ def GameLib(lib_name: str, objects: List[Object], category: str = "game") -> Dic
     }
 
 
+# The game's few C files, whose code is in main.dol. They are C, not C++: the
+# strings of a table are written in reverse, and memset with a constant size is
+# called without a prototype. Their globals sit in each file's own .bss and .sbss,
+# not in the common area, so the original had -fno-common for C (g++ never uses it).
+cflags_game_c = [
+    "-O2",
+    "-ffast-math",
+    "-fno-common",
+    "-Iinclude",
+    f"-Ibuild/{config.version}/include",
+    f"-DBUILD_VERSION={version_num}",
+    f"-DVERSION_{config.version}",
+]
+
+
+def GameCLib(lib_name: str, objects: List[Object], category: str = "game", section: str = ".text") -> Dict[str, Any]:
+    return {
+        "lib": lib_name,
+        "mw_version": PRODG_VERSION,
+        "cflags": cflags_game_c,
+        "progress_category": category,
+        "rename_sections": {".text": section},
+        "objects": objects,
+    }
+
+
 # Helper function for Dolphin libraries
 def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
@@ -1284,6 +1310,12 @@ config.libs = [
         ],
         category="toshi",
     ),
+    GameCLib("startup", [
+        Object(Matching, "game/initvm.c"),
+        Object(Matching, "game/DiscErrorText.c"),
+    ]),
+    # Code that the linker script puts after the other .text (config/GNOE78/ldscript.ld).
+    GameCLib("tgfx", [Object(Matching, "toshi/TGFX_GC.c")], category="toshi", section=".text2"),
 ]
 
 

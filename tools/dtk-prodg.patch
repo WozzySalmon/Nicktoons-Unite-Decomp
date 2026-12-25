@@ -195,3 +195,18 @@ index bb809a3..6bd1108 100644
              continue;
          }
          obj.known_functions.extend(entries.into_iter().map(|addr| (addr, None)));
+diff --git a/src/util/split.rs b/src/util/split.rs
+index 8fa3c99..1efe26b 100644
+--- a/src/util/split.rs
++++ b/src/util/split.rs
+@@ -1241,7 +1241,9 @@ fn resolve_link_order(obj: &ObjInfo) -> Result<Vec<ObjUnit>> {
+                 continue;
+             }
+ 
+-            if a.unit != b.unit {
++            // Splits that go to differently named sections (rename:) are placed by the
++            // linker script, not by the link order.
++            if a.unit != b.unit && a.rename == b.rename {
+                 log::debug!(
+                     "Adding dependency {} ({:#010X}) -> {} ({:#010X})",
+                     a.unit,

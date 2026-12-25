@@ -19,6 +19,12 @@ write_asm: true
 # first screen's .rodata (TUnk7F00BC4C's vtable, at odd offsets); they are
 # binary data, and with game/AMainMenuStartScreen.cpp linked they can't resolve.
 block_relocations:
+# __start clears .bss and .sbss: these are the sections' starts, not the first
+# variables in them (game/initvm.c).
+- source: .init:0x80003134
+- source: .init:0x80003138
+- source: .init:0x80003150
+- source: .init:0x80003154
 - source: .data:0x800B8B94
 - source: .data:0x800B8EE0
 # A word in the same kind of data blob that equals 0x8009C282, inside
@@ -37,6 +43,12 @@ block_relocations:
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.
 add_relocations:
+- source: .text:0x800417D0
+  type: ha
+  target: __OSBusClock
+- source: .text:0x800417D8
+  type: l
+  target: __OSBusClock
 # AModelLoader's static initialiser: the end pointer of the s_aNodes
 # constructor loop (s_aNodes + 0x10800) is the address of the next
 # object, s_aFrameTextures, which dtk names instead.

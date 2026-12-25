@@ -5,10 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TTRB.h"
-
-// The virtual-memory area that main.dol maps (address and size).
-extern void *g_pVirtualMemory;
-extern TUINT g_uiVirtualMemorySize;
+#include "game/initvm.h"
 
 // Returns 1 (toshi/TMemory.cpp); the pools start with it until created.
 TMemory::MemBlock *Unk7F29C820() __asm__("fn_7F29C820");

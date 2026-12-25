@@ -199,6 +199,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   engine code, mapped at startup by Nintendo's VM library.
 - `.init` / `.text` (`0x80003100` / `0x800034A0`): `main.dol` code (startup,
   libsn, Nintendo SDK, some engine code).
+- The game's own code in `main.dol` is C, at the end of `.text` (`0x800414E0` to
+  `0x80042480`): `src/game/initvm.c`, `src/game/DiscErrorText.c`,
+  `src/toshi/TGFX_GC.c` (`GameCLib` in `configure.py`; the last one links as
+  `.text2`, see `ldscript.ld`). C files take their Nintendo declarations from
+  `include/dolphin/dolphin.h` and `gxvi.h`, C++ files from the other headers there.
 - `.rodata` `0x80042480`, `.data` `0x800B6F40`, `.bss` `0x800E8500`,
   `.sdata` `0x80195620`, `.sbss` `0x80196B40`, `.sdata2` `0x80197C40`.
 - `r13` = `_SDA_BASE_` = `0x8019D620` (`.sdata`, `.sbss`, and `.sdata2` are
