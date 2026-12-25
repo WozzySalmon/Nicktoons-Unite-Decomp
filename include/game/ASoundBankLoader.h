@@ -20,7 +20,7 @@ struct APreloadedSound {
 
 // The sound loader at ASoundBankLoader::ms_pSingleton (0x38 bytes): it loads the sound banks
 // a level asks for and remembers them, so that they can be freed together.
-// The code is in game/AGUIAnimatedPicture.cpp.
+// The code is in game/ASoundBankLoader.cpp.
 class ASoundBankLoader : public TStaticSingletonCleared<ASoundBankLoader> {
 public:
     typedef T2DynamicVector<APreloadedSound> Vector;
@@ -31,21 +31,21 @@ public:
     static ASoundBankLoader *ms_pSingleton;
 
     // Remembers a bank (once).
-    void AddLevelBank(void *a_pBank, TINT a_iFlag);
-    void AddCommonBank(void *a_pBank);
+    void AddCommonBank(void *a_pBank, TINT a_iFlag);
+    void AddLevelBank(void *a_pBank);
     // Load the named banks and remember them in the first / second list.
-    void LoadLevelBanks(const TCHAR **a_ppNames, TINT a_iCount);
-    void LoadCommonBanks(const TCHAR **a_ppNames, TINT a_iCount);
+    void LoadCommonBanks(const TCHAR *const *a_ppNames, TINT a_iCount);
+    void LoadLevelBanks(const TCHAR *const *a_ppNames, TINT a_iCount);
     // Unload the banks of the first / second list (and empty it for 1).
-    void UnloadLevelBanks(TINT a_iClear);
     void UnloadCommonBanks(TINT a_iClear);
+    void UnloadLevelBanks(TINT a_iClear);
     // A stand-in for a function the original linker removed: it used the
     // vector's Size before the other vector functions, so the Size
     // instance comes right after Clear (it returned the first list's size).
     TINT UnkStripped() TSTRIPPED;
 
-    Vector m_oLevelBanks;  // 0x4: loaded for a level
-    Vector m_oCommonBanks; // 0x1C
+    Vector m_oCommonBanks; // 0x4: the banks every level has
+    Vector m_oLevelBanks;  // 0x1C: the level's own
 };
 
 #endif

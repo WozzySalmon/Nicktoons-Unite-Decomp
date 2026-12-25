@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/AWaterSplashManager.h"
-#include "game/ALevelWorldView.h"
+#include "game/ALevelWorld.h"
 
 template <> AWaterSplashManager *TSingleton<AWaterSplashManager>::ms_pSingleton = TNULL;
 
@@ -13,7 +13,7 @@ AWaterSplashManager::AWaterSplashManager()
     AWaterSplash *pSplashes = m_aSplashes.GetArray();
     for (TINT i = 0; i <= 15; i++)
         pSplashes[i].Init(AWaterSplash::KIND_WATER);
-    if (ALevelWorldView::ms_pSingleton->m_iToxicWater) {
+    if (ALevelWorld::ms_pSingleton->m_oParams.m_bToxicWater) {
         for (TINT i = 0; i < NUM_PER_KIND; i++)
             pSplashes[NUM_PER_KIND + i].Init(AWaterSplash::KIND_TOXIC);
     }

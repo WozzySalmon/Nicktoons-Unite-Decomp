@@ -3,30 +3,29 @@
 
 #include "toshi/Defines.h"
 
-// The table's 0x50-byte entry. The level paths and TRB names are the words
-// used by the front-end level loader; the other words are read by the game's
-// world loader, so they keep their offsets' names.
+// One level of the level table (0x50 bytes): its directory and asset files.
+// The loading screen copies the entry and hands it to the world.
 struct TLevelEntry {
-    TINT m_iLevel;              // 0x00
-    const TCHAR *m_pszDirectory; // 0x04
-    const TCHAR *m_pszWorldFile; // 0x08
-    const void *m_pPacks;        // 0x0C: the four asset packs (ALevelPackLoader)
-    TINT m_iUnk10;              // 0x10
-    TINT m_iUnk14;              // 0x14
-    const void *m_pUnk18;       // 0x18
-    const TCHAR *m_pszNetwork;  // 0x1C
-    const TCHAR *m_pszCamera;   // 0x20
-    const TCHAR *m_pszEntities; // 0x24
-    const TCHAR *m_pszParticles;// 0x28
-    const TCHAR *m_pszSky;      // 0x2C
-    const void *m_pCommonSounds; // 0x30: the sound banks every level has
-    TINT m_iNumCommonSounds;    // 0x34
-    const void *m_pLevelSounds; // 0x38: the level's own
-    TINT m_iNumLevelSounds;     // 0x3C
-    const void *m_pSequences;   // 0x40: the ASSeqController file
-    const TCHAR *m_pszRender;   // 0x44
-    const void *m_pProjectileCounts; // 0x48: how many of each projectile
-    TINT m_iUnk4C;              // 0x4C
+    TINT m_iLevel;                    // 0x00: the level's number (the weather depends on it too)
+    const TCHAR *m_szDirectory;       // 0x04: ("%slevelnfo.trb")
+    const TCHAR *m_szTextures;        // 0x08: its texture library
+    const TCHAR *const *m_apszPacks;  // 0x0C: the four asset packs (ALevelPackLoader)
+    TINT m_iUnk10;                    // 0x10
+    const TCHAR *const *m_apszTerrainNames; // 0x14
+    TINT m_iNumTerrainNames;          // 0x18
+    const TCHAR *m_szNetwork;         // 0x1C: the AI network
+    const TCHAR *m_szLevelInfo;       // 0x20: the cameras and regions
+    const TCHAR *m_szEntities;        // 0x24: the entity manager's file
+    const TCHAR *m_szParticles;       // 0x28
+    const TCHAR *m_szSky;             // 0x2C
+    const TCHAR *const *m_apszCommonSounds; // 0x30: the sound banks every level has
+    TINT m_iNumCommonSounds;          // 0x34
+    const TCHAR *const *m_apszLevelSounds;  // 0x38: the level's own
+    TINT m_iNumLevelSounds;           // 0x3C
+    const TCHAR *m_szSequences;       // 0x40: the ASSeqController file
+    const TCHAR *m_szLightingFile;    // 0x44
+    const TINT *m_piProjectileCounts; // 0x48: how many of each projectile (AProjectileManager)
+    TBOOL m_bToxicWater;              // 0x4C: water splashes use the toxic effect
 };
 
 // The level-table functions (game/ALevelTable.cpp, the file before

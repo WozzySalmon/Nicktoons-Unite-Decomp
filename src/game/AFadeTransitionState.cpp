@@ -6,7 +6,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
 #include "game/AFadeTransitionState.h"
-#include "game/ALevelWorldView.h"
+#include "game/ALevelWorld.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
 
@@ -19,15 +19,6 @@ AFadeTransitionState::AFadeTransitionState()
 }
 
 AFadeTransitionState::~AFadeTransitionState() {}
-
-// The world in g_pLevelWorld (ALevelWorld): its vptr is at 0x560.
-class ALevelWorldDeleteView {
-public:
-    virtual ~ALevelWorldDeleteView();
-    virtual void Unk2(TFLOAT a_fDeltaTime);
-
-    TUINT8 m_aUnk00[0x560];
-};
 
 TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
 {
@@ -51,7 +42,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk60 = 0;
         m_fStepTime = 0.0f;
         g_oTheApp.SetUnk78(1);
-        ((ALevelWorldDeleteView *)ALevelWorldView::ms_pSingleton)->Unk2(a_fDeltaTime);
+        ALevelWorld::ms_pSingleton->Update(a_fDeltaTime);
         ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
         m_iStep = 3;
         break;

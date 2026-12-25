@@ -26,14 +26,13 @@ extern TPString8 g_strAirPuffMovingBig;
 
 extern TINT g_uiProjectileHitMask;
 
-extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
 AProjectileAirBlast::AProjectileAirBlast()
     : AProjectile(8)
 {
-    AAnimatableObjectManagerView *pUnk = s_pUnk;
+    AAnimatableObjectManager *pUnk = AAnimatableObjectManager::ms_pSingleton;
     m_iFollowsTarget = 0;
     m_fTimeLeft = -1.0f;
     void *pFound = pUnk->FindType(&g_strJimmyWpncone);
@@ -73,7 +72,7 @@ AProjectileAirBlast::~AProjectileAirBlast()
             oSet = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pAnimation);
         }
-        s_pUnk->DestroyObject(m_pAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimatable);
     }
     if (m_pAnimation)
         delete m_pAnimation;

@@ -19,6 +19,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
+#include "game/ACamera.h"
 
 TDEFINE_CLASS(ASSeq, TObject, 0x10000, 4);
 
@@ -372,7 +373,7 @@ void ASSeq::StartCustom(TINT a_iTrack)
     if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "changeFOV", -1) == 0) {
         TFLOAT fValue = TStringManager::String8ToFloat(pInst->m_szData1);
         if (!(fValue >= 180.0f || fValue <= 0.0f))
-            ACameraController::ms_pSingleton->m_pCamera->m_fFOV = fValue * 0.017453294f;
+            ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_fFOV = fValue * 0.017453294f;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "endLevel", -1) == 0) {
         m_bEndsLevel = TTRUE;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "camShake", -1) == 0) {

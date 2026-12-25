@@ -223,8 +223,8 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     switch (a_iDoodad) {
     case 0xF: {
         if (m_iUseCamera == 1) {
-            m_vCameraForward = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecForward;
-            m_vCameraRight = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecRight;
+            m_vCameraForward = ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector3(BASISVECTOR_FORWARD);
+            m_vCameraRight = ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             m_vCameraForward.y = 0.0f;
             m_vCameraRight.y = 0.0f;
             m_vCameraForward.Normalize();

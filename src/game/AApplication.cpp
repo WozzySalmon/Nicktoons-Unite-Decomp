@@ -59,14 +59,6 @@ TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
 }
 extern TBOOL (*g_pfnIsVisible)(ADebugDisplay *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
-class AAnimatableObjectManagerView {
-public:
-    TINT m_unk00[5];
-    TINT m_iPaused;
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static AAnimatableObjectManagerView *ms_pSingleton __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
-};
-
 // Globals from other files, not identified yet.
 // In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
 // Declared incomplete so the compiler doesn't use small-data addressing.
@@ -697,8 +689,8 @@ void AApplication::SetUnk74(TINT a_iUnk)
 void AApplication::SetUnk78(TINT a_iUnk)
 {
     m_iPaused = a_iUnk;
-    if (AAnimatableObjectManagerView::IsSingletonCreated())
-        AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = a_iUnk;
+    if (AAnimatableObjectManager::IsSingletonCreated())
+        AAnimatableObjectManager::ms_pSingleton->m_iPaused = a_iUnk;
 }
 
 // Loads data\strpool.dat

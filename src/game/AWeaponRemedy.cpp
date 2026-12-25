@@ -62,7 +62,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     , m_fEffectDelay(0.0f)
 {
 
-    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pObj = pManager->FindType(a_pString);
     if (pObj == TNULL) {
         m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(a_pString->GetString(), 0, 0);
@@ -108,7 +108,7 @@ AWeaponRemedy::~AWeaponRemedy()
     }
 
     if (m_pAnimatable != TNULL) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimatable);
         m_pAnimatable = TNULL;
     }
 }

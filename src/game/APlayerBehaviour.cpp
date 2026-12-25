@@ -175,12 +175,12 @@ TINT APlayerBehaviour::CheckOffScreen()
         return 0;
     if (((ANTWorldEntity *)m_pOwner)->TestEntityBits(0x10) || m_fReturnDelay > 0.0f)
         return 0;
-    const TVector4 *pPlanes = ACameraController::ms_pSingleton->m_pCamera->m_aBoxes;
+    const TPlane *pPlanes = ACameraController::ms_pSingleton->m_pCamera->m_aViewPlanes;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < 4; i++) {
-        const TVector4 &rPlane = pPlanes[i];
+        const TPlane &rPlane = pPlanes[i];
         const TVector4 &rPos = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
-        TFLOAT fDist = (rPos.x * rPlane.x + rPos.y * rPlane.y + rPos.z * rPlane.z) - rPlane.w;
+        TFLOAT fDist = rPlane.GetDistance(rPos);
         fBest = TMath::Max(fDist, fBest);
     }
     if (fBest > s_fAPlayerBehaviourBound) {

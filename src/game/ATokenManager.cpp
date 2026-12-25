@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
-#include "game/ALevelWorldView.h"
+#include "game/ALevelWorld.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
 #include "game/AAIScheduleManager.h"

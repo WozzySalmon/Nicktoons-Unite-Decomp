@@ -14,13 +14,12 @@
 #include "game/AToshiAnimationInterface.h"
 
 
-extern AAnimatableObjectManagerView *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 
 AAnimatableObject *ATimmyWeapon::CreateModel(TPString8 *a_pString)
 {
-    AAnimatableObjectManagerView *pUnk = s_pUnk;
+    AAnimatableObjectManager *pUnk = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pUnk->FindType(a_pString);
     if (pFound == TNULL) {
         const TCHAR *szName = a_pString->GetString8().m_pBuffer;
@@ -32,7 +31,7 @@ AAnimatableObject *ATimmyWeapon::CreateModel(TPString8 *a_pString)
 void ATimmyWeapon::DestroyModel(void *a_pObj)
 {
     if (a_pObj)
-        s_pUnk->DestroyObject(a_pObj);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(a_pObj);
 }
 
 void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag)

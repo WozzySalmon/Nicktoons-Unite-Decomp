@@ -229,7 +229,7 @@ void AProjectileVlad::Finish()
         delete m_pChargeAnimation;
         m_pChargeAnimation = TNULL;
         m_pChargeAnimatable->SetVisible(0);
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pChargeAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pChargeAnimatable);
         m_pChargeAnimatable = TNULL;
     }
     for (TINT i = 0; i < 2; ++i) {
@@ -274,7 +274,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     m_pSpawnEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strVladMissileTrail, m_vPosition, vDirection, TTRUE);
 
-    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pManager->FindType(&g_strFxVladchargemissile);
     if (pFound == TNULL)
         m_pChargeAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);

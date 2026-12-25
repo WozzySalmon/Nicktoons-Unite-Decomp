@@ -92,8 +92,8 @@ void AWeaponUpgradeState::OnInsertion()
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 1);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 1);
 
-    if (AAnimatableObjectManagerView::IsSingletonCreated())
-        AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = 1;
+    if (AAnimatableObjectManager::IsSingletonCreated())
+        AAnimatableObjectManager::ms_pSingleton->m_iPaused = 1;
 
     AInputMapManagerView::ms_pSingleton->PopInputMap();
     AWeaponManager::ms_pSingleton->SaveState();
@@ -127,8 +127,8 @@ void AWeaponUpgradeState::OnRemoval()
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 0);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
 
-    if (AAnimatableObjectManagerView::IsSingletonCreated())
-        AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = 0;
+    if (AAnimatableObjectManager::IsSingletonCreated())
+        AAnimatableObjectManager::ms_pSingleton->m_iPaused = 0;
 
     AGameState::OnRemoval();
 }

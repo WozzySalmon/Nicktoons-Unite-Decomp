@@ -10,7 +10,6 @@
 #include "toshi/TEvent.h"
 #include "game/AConsoleVar.h"
 
-class ACameraView;
 class ANTWorldEntity;
 class ACamera;
 class ANamedAnimation;
@@ -47,68 +46,7 @@ public:
     TFLOAT m_fFogEnd; // 0x14
 };
 
-// The camera controller whose pointer is at g_pCameraController (ASBL1SandyEscortState
-// calls it the state controller). It is an animated world entity: its
-// constructor (ACameraController::ACameraController) starts with ANTWorldEntityAnimated's, and its
-// code is in game/ACameraController.cpp. It follows the players with the game camera
-// (m_pCamera) in one of five modes (m_iMode).
-// The camera world (the constructor's argument, kept at 0x168): the scripted
-// camera nodes and the areas that choose between them.
-class ACameraNode {
-public:
-    TVector4 m_vTarget; // 0x00
-    TVector4 m_vEye;   // 0x10
-    TFLOAT m_fFOV;        // 0x20
-    TINT m_iCameraType;        // 0x24
-    TINT m_iArea;        // 0x28
-    TUINT8 m_aUnk2C[0x4];
-};
-
-// The list of neighbouring areas inside an area: a count and the indices.
-// Its functions are defined outside the class, so they are template copies
-// (fn_7F07484C is GetCount's).
-template <int N>
-class ACameraAreaNeighbours {
-public:
-    TINT GetCount() const;
-
-    TINT m_iCount; // 0x00
-    TINT m_aiItems[N]; // 0x04
-};
-
-template <int N>
-TINT ACameraAreaNeighbours<N>::GetCount() const
-{
-    return m_iCount;
-}
-
-class ACameraArea {
-public:
-    TBOOL ContainsPoint(const TVector4 *a_pPosition) __asm__("ContainsPoint__C13ACameraRegionRC8TVector4");
-
-    TINT m_iArea; // 0x00: matched against the nodes' 0x28
-    TINT m_iId; // 0x04
-    ACameraAreaNeighbours<(0x160 - 0x0C) / 4> m_oNeighbours; // 0x08
-};
-
-class ACameraLink {
-public:
-    TUINT8 m_aUnk00[0x30];
-    TINT m_iLinked; // 0x30
-    TUINT8 m_aUnk34[0x40 - 0x34];
-};
-
-class ACameraWorldView {
-public:
-    ACameraNode *GetCamera(TINT a_iIndex, TINT a_iUnk) __asm__("GetCamera__11ALevelWorldii");
-
-    TUINT8 m_aUnk00[0x60];
-    TINT m_iNodeCount; // 0x60
-    ACameraLink *m_pLinks; // 0x64: 0x40-byte records
-    TUINT m_uiAreaCount; // 0x68
-    ACameraArea *m_pAreas; // 0x6C
-};
-
+class ALevelWorld;
 class ACameraController;
 
 // The empty second base of ACameraController, which stores the object in
@@ -153,7 +91,7 @@ public:
     virtual TBOOL StartSeqCommand(TINT a_iType, void *a_pCommand);
 
     // Not called outside the unit.
-    ACameraController(ACameraWorldView *a_pWorld);
+    ACameraController(ALevelWorld *a_pWorld);
     virtual ~ACameraController(); // slot 1
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the per-frame update
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6: starts and ends the fly-through mode
@@ -190,8 +128,8 @@ public:
 
     TUINT8 m_aUnk154[0x160 - 0x154];
     TINT m_iMode; // 0x160: the mode (0 to 4)
-    ACameraView *m_pCamera; // 0x164: the camera (ACamera)
-    ACameraWorldView *m_pWorld; // 0x168: the constructor's argument
+    ACamera *m_pCamera; // 0x164: the camera
+    ALevelWorld *m_pWorld; // 0x168: the constructor's argument
     TINT m_iFreeMode; // 0x16C
     TINT m_iUnk170; // 0x170
     TINT m_iSequenceBone; // 0x174: the bone "ss_cam" of the model at 0xD0

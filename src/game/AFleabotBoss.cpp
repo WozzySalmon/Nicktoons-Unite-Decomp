@@ -41,6 +41,7 @@
 #include "game/ASBL1SandyEscortState.h"
 #include "game/ARandom.h"
 #include "toshi/TRandom.h"
+#include "game/ACamera.h"
 
 // Pooled strings held in other units.
 

@@ -91,7 +91,7 @@ APropBomb::APropBomb()
 APropBomb::~APropBomb()
 {
     if (m_pAnimatable) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimatable);
         m_pAnimatable = TNULL;
     }
     if (m_oRef260) {
@@ -409,7 +409,7 @@ void APropBomb::CreateCollision()
 
 void APropBomb::CreateModel(TPString8 &a_rName)
 {
-    AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
         m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);

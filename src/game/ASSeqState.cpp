@@ -127,7 +127,7 @@ void ASSeqState::OnInsertion()
     if (m_pSequence && m_iClearsEnemies)
         m_pSequence->m_bEndsLevel = m_iClearsEnemies;
 
-    m_fSavedFarClip = ACameraController::ms_pSingleton->m_pCamera->m_fFOV;
+    m_fSavedFOV = ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_fFOV;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strDialogInputMap);
     m_fPlayTime = 0.0f;
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
@@ -185,7 +185,7 @@ void ASSeqState::OnRemoval()
     pOverlay->Unk7F2AC218();
     pOverlay->m_pParent = TNULL;
     AEnemyManager::ms_pSingleton->SetAllFrozen(0);
-    ACameraController::ms_pSingleton->m_pCamera->m_fFOV = m_fSavedFarClip;
+    ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_fFOV = m_fSavedFOV;
     AHudElementManager::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
     AMusicManager::ms_pSingleton->SetPausedOverTime(0, 1.0f);
     SetVibrationDisabled(0);

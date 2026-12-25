@@ -10,6 +10,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "game/APlayerBehaviour.h"
+#include "game/ACamera.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
@@ -160,7 +161,7 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     } while (fDistance < fLimit);
 
     TVector4 vFinal = m_vecTargets[m_iCamera].m_oCurve.GetPoint(m_fCurvePosition);
-    ((ACameraView *)ACameraManager::ms_pSingleton->GetCurrentCamera())->LookAtPoint(vEnd, vFinal);
+    ACameraManager::ms_pSingleton->GetCurrentCamera()->LookAtPoint(vEnd, vFinal);
 
     m_fCameraTime -= a_fDeltaTime;
     if (m_fCameraTime > 0.0f) {

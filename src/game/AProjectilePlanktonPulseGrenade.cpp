@@ -26,7 +26,6 @@ extern TPString8 g_strFxLaserpulseeye;
 extern TPString8 g_strPlanktonBallImpact;
 extern TPString8 g_strPlanktonBallTrail;
 extern TPString8 g_strPlanktonExplosionSparks;
-extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fTwoPi;
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
@@ -56,7 +55,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
     ResetLifeTime();
-    AAnimatableObjectManagerView *pTable = g_pAnimatableObjectManager;
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&g_strFxLaserpulseeye);
     if (pFound == TNULL)
         m_pPulse = (AAnimatableObjectView *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
@@ -131,7 +130,7 @@ void AProjectilePlanktonPulseGrenade::Finish()
             delete m_pPulseAnimation;
         m_pPulseAnimation = TNULL;
         ((AAnimatableObject *)m_pPulse)->SetVisible(0);
-        g_pAnimatableObjectManager->DestroyObject(m_pPulse);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pPulse);
         m_pPulse = TNULL;
     }
     if (m_pEffect) {

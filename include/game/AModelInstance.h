@@ -56,7 +56,11 @@ public:
     TVector4 m_vSunColour;     // 0x80
     TVector4 *m_pvScale;    // 0x90: set to 0x20 (the transform object's hook)
     AModelInstance *m_pUnk94; // 0x94
-    TINT m_aiStages[6];     // 0x98..0xAF
+    class ASkinMaterialHAL *m_apPhaseMaterials[2]; // 0x98: set by SetPhase0 and SetPhase1
+    void (*m_pfCallback)(void *);  // 0xA0: RunCallback calls it with m_pCallbackArg
+    void *m_pCallbackArg;          // 0xA4
+    TINT m_iLightState;            // 0xA8: the state the blend starts from
+    TINT m_iTargetLightState;      // 0xAC: the state it goes to
     TFLOAT m_fLightBlend;       // 0xB0
     TFLOAT m_fLightBlendSpeed;       // 0xB4
     // 0xB8: the vtable pointer

@@ -9,6 +9,7 @@ inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy"); }
 inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 #include "game/ACameraController.h"
 #include "toshi/TMath.h"
+#include "game/ACamera.h"
 
 
 TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
@@ -82,7 +83,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
         m_vCameraPosition.x += 1.0f;
         m_vCameraPosition.z += 1.0f;
 
-        ((ACameraView *)pController->m_pCamera)->LookAtPoint(m_vCameraPosition, m_pSandy->m_vTranslation);
+        pController->m_pCamera->LookAtPoint(m_vCameraPosition, m_pSandy->m_vTranslation);
 
         m_vCameraDirection = m_pSandy->m_vTranslation - m_vCameraPosition;
         m_vCameraDirection.Normalise();
@@ -102,7 +103,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 
         if (TVector4::Distance(m_vCameraPosition, m_pSandy->m_vTranslation) < 10.0f) {
             m_vCameraPosition -= m_vCameraDirection * a_fDeltaTime;
-            ((ACameraView *)pController->m_pCamera)->LookAtPoint(m_vCameraPosition, m_pSandy->m_vTranslation);
+            pController->m_pCamera->LookAtPoint(m_vCameraPosition, m_pSandy->m_vTranslation);
         }
 
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);

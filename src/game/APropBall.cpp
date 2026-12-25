@@ -14,7 +14,6 @@
 #include "game/AModelManager.h"
 
 extern TPString8 g_strBubbleBomb;
-extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 extern AModelManager *g_pModelManager;
 
@@ -33,7 +32,7 @@ APropBall::~APropBall()
 {
     AAnimatableObjectView *pD0 = (AAnimatableObjectView *)m_pAnimatable;
     if (pD0) {
-        g_pAnimatableObjectManager->DestroyObject(pD0);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(pD0);
         m_pAnimatable = TNULL;
     }
     if (m_oRef258) {
@@ -65,7 +64,7 @@ void APropBall::CreateCollision()
 
 void APropBall::CreateModel(TPString8 &a_rName)
 {
-    AAnimatableObjectManagerView *pTable = g_pAnimatableObjectManager;
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
         m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);

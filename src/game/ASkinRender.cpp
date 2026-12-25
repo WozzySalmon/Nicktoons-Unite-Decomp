@@ -24,6 +24,7 @@
 #include "toshi/TRenderContext.h"
 #include "toshi/TMesh.h"
 #include "toshi/TModel.h"
+#include "game/ASkinMaterialHAL.h"
 
 
 extern const TFLOAT g_fEpsilon;
@@ -74,7 +75,7 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
     TMesh *pMesh;
     TMaterial *apMaterials[8];
     TMaterial *pFirstMaterial = g_pSkinMaterial;
-    TMaterial *pSecondMaterial = (TMaterial *)a_pData->m_pModel->m_aiStages[0];
+    TMaterial *pSecondMaterial = a_pData->m_pModel->m_apPhaseMaterials[0];
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         pMesh = rLOD.ppMeshes[i];
         apMaterials[i] = pMesh->m_pMaterial;
@@ -239,7 +240,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         bEffects = TTRUE;
     }
 
-    TINT iMaterial = a_pData->m_pModel->m_aiStages[4];
+    TINT iMaterial = a_pData->m_pModel->m_iLightState;
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         if (bSkin) {
             ASkinMeshHAL *pMesh = (ASkinMeshHAL *)rLOD.ppMeshes[i];
@@ -250,11 +251,11 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
             AModelInstance *pInstance = a_pData->m_pModel;
             AFXMeshHAL *pMesh = (AFXMeshHAL *)rLOD.ppMeshes[i];
             TBOOL bBlend = TTRUE;
-            if (pInstance->m_aiStages[4] == pInstance->m_aiStages[5])
+            if (pInstance->m_iLightState == pInstance->m_iTargetLightState)
                 bBlend = TFALSE;
             if (bBlend) {
                 AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)GetMeshMaterial(pMesh, iMaterial);
-                TMaterial *pNext = GetMeshMaterial(pMesh, pInstance->m_aiStages[5]);
+                TMaterial *pNext = GetMeshMaterial(pMesh, pInstance->m_iTargetLightState);
                 if (pMaterial && pNext) {
                     pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
                     pInstance = a_pData->m_pModel;

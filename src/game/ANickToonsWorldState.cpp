@@ -40,7 +40,7 @@
 #include "game/ALevelPieceManager.h"
 #include "game/APlayerManager.h"
 #include "game/ASSeqController.h"
-#include "game/ALevelWorldView.h"
+#include "game/ALevelWorld.h"
 #include "toshi/T2Locale.h"
 #include "game/TLevelEntry.h"
 
@@ -60,7 +60,7 @@ void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk);
 void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__21AMessageBoxHudElementP12T2GUIElement");
 void T2GUITransform_Rotate(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-ACameraControllerView *ACameraController_Construct(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP16ACameraWorldView");
+ACameraControllerView *ACameraController_Construct(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP11ALevelWorld");
 void SetCamera(ACameraControllerView *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__17ACameraControllerP7ACamera");
 void SetFreeMode(ACameraControllerView *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__17ACameraControlleri");
 void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
@@ -560,7 +560,7 @@ void ANickToonsWorldState::TriggerEntitiesNamed(const TCHAR *a_szName)
 
 void ANickToonsWorldState::TriggerRoomEntities()
 {
-    TINT iValue = ALevelWorldView::ms_pSingleton->m_iLevel;
+    TINT iValue = ALevelWorld::ms_pSingleton->m_oParams.m_iLevel;
     switch (iValue) {
     case 16: TriggerEntitiesNamed("NTroom_1"); break;
     case 17: TriggerEntitiesNamed("NTroom_2"); break;

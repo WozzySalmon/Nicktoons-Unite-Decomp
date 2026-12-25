@@ -48,7 +48,7 @@ AProjectileDoodleBob::AProjectileDoodleBob()
 {
     m_oFlightFlags.Clear();
 
-    AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&g_strBobPaperplane);
     if (!pFound) {
         m_pPlane = (AAnimatableObject *)pTable->CreateObjectFromModel(g_strBobPaperplane.GetString(), 0, 0);
@@ -63,7 +63,7 @@ AProjectileDoodleBob::AProjectileDoodleBob()
 AProjectileDoodleBob::~AProjectileDoodleBob()
 {
     if (m_pPlane) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pPlane);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pPlane);
         m_pPlane = TNULL;
     }
     if (m_pLure) {

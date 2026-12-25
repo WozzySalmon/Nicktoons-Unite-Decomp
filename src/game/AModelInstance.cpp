@@ -64,6 +64,7 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
+#include "game/ALevelWorld.h"
 
 // Finds the slot with a key (or TNULL).
 // The model an instance draws.
@@ -125,13 +126,6 @@ TMatrix44 g_mModelToWorld(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f
 
 TMatrix44 g_mWorldToModel(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
-// Sets the two words at 0x98 from the entry the manager at g_pLevelWorld gives.
-class ALevelWorldView {
-public:
-    TINT *GetPhase(TINT a_iIndex) __asm__("GetPhase__11ALevelWorldi");
-    static ALevelWorldView *ms_pSingleton __asm__("g_pLevelWorld");
-};
-
 // The same plus the texture stages and alphas, and an opacity (the header's
 // member has no argument: its callers leave f1 alone).
 void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity);
@@ -162,12 +156,12 @@ AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTrans
       m_vHitColour(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
       m_vSunDirection(0.0f, 0.0f, 0.0f, 1.0f), m_vSunColour(0.0f, 0.0f, 0.0f, 1.0f)
 {
-    m_aiStages[0] = 0;
-    m_aiStages[1] = 0;
-    m_aiStages[2] = 0;
-    m_aiStages[3] = 0;
-    m_aiStages[4] = 0;
-    m_aiStages[5] = 0;
+    m_apPhaseMaterials[0] = TNULL;
+    m_apPhaseMaterials[1] = TNULL;
+    m_pfCallback = TNULL;
+    m_pCallbackArg = TNULL;
+    m_iLightState = 0;
+    m_iTargetLightState = 0;
     m_fLightBlend = 1.0f;
     m_iFlags |= 1;
     m_fLightBlendSpeed = 0.0f;
@@ -741,16 +735,16 @@ void AModelInstance::FaceCamera()
 
 void AModelInstance::SetPhase0()
 {
-    TINT *pEntry = ALevelWorldView::ms_pSingleton->GetPhase(0);
-    m_aiStages[0] = pEntry[0];
-    m_aiStages[1] = pEntry[1];
+    APhaseMaterialSlot *pPhase = ALevelWorld::ms_pSingleton->GetPhase(0);
+    m_apPhaseMaterials[0] = pPhase->m_pMaterialA;
+    m_apPhaseMaterials[1] = pPhase->m_pMaterialB;
 }
 
 void AModelInstance::SetPhase1()
 {
-    TINT *pEntry = ALevelWorldView::ms_pSingleton->GetPhase(1);
-    m_aiStages[0] = pEntry[0];
-    m_aiStages[1] = pEntry[1];
+    APhaseMaterialSlot *pPhase = ALevelWorld::ms_pSingleton->GetPhase(1);
+    m_apPhaseMaterials[0] = pPhase->m_pMaterialA;
+    m_apPhaseMaterials[1] = pPhase->m_pMaterialB;
 }
 
 // Turns the model to face the camera.
@@ -765,13 +759,13 @@ void AModelInstance::UpdateBillboard()
 // Moves the blend of the state at 0xA8 towards the one at 0xAC.
 void AModelInstance::UpdateStateBlend(TFLOAT a_fDeltaTime)
 {
-    TINT iTarget = m_aiStages[5];
-    if (m_aiStages[4] != iTarget) {
+    TINT iTarget = m_iTargetLightState;
+    if (m_iLightState != iTarget) {
         TFLOAT fBlend = m_fLightBlendSpeed * a_fDeltaTime + m_fLightBlend;
         m_fLightBlend = fBlend;
         if (fBlend >= 1.0f) {
             m_fLightBlend = 1.0f;
-            m_aiStages[4] = iTarget;
+            m_iLightState = iTarget;
             m_fLightBlendSpeed = 0.0f;
         }
     }
@@ -782,28 +776,28 @@ void AModelInstance::SetCallback(void (*a_pCallback)(void *), void *a_pArg)
 {
     if (a_pCallback != TNULL)
         MarkModelUsed();
-    m_aiStages[2] = (TINT)a_pCallback;
-    m_aiStages[3] = (TINT)a_pArg;
+    m_pfCallback = a_pCallback;
+    m_pCallbackArg = a_pArg;
 }
 
 void AModelInstance::RunCallback()
 {
-    void (*pCallback)(void *) = (void (*)(void *))m_aiStages[2];
+    void (*pCallback)(void *) = m_pfCallback;
     if (pCallback != TNULL)
-        pCallback((void *)m_aiStages[3]);
+        pCallback(m_pCallbackArg);
 }
 
-// Starts a blend to a state over a time (m_aiUnk98[4] is the current state).
+// Starts a blend to a state over a time.
 void AModelInstance::BlendToState(TINT a_iState, TFLOAT a_fTime)
 {
-    if (a_fTime > 0.0f && a_iState != m_aiStages[4]) {
+    if (a_fTime > 0.0f && a_iState != m_iLightState) {
         m_fLightBlend = 0.0f;
-        m_aiStages[5] = a_iState;
+        m_iTargetLightState = a_iState;
         m_fLightBlendSpeed = 1.0f / a_fTime;
         return;
     }
-    m_aiStages[4] = a_iState;
-    m_aiStages[5] = a_iState;
+    m_iLightState = a_iState;
+    m_iTargetLightState = a_iState;
     m_fLightBlend = 1.0f;
     m_fLightBlendSpeed = 0.0f;
 }

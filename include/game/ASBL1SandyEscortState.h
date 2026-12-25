@@ -11,30 +11,6 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 
-// The camera (ACamera) the controller keeps at +0x164. The three functions
-// are ACamera's inline ones, which the original calls out of line; the first
-// writes its vector at +0x40. APlayerInputComponent reads its camera directions at
-// 0x10 and 0x30 (APlayerInputComponent::HandleDoodad).
-class ACameraView {
-public:
-    void LookAtPoint(const TVector4 &a_rFrom, const TVector4 &a_rTo) __asm__("LookAtPoint__7ACameraRC8TVector4T1");
-    // ACrockerBehaviour's waypoint search calls this on the object at
-    // ACameraController::m_pUnk164, passing a waypoint position.
-    TBOOL IsPointInsideFrustum(const TVector4 &a_rcPosition) __asm__("IsPointInsideFrustum__7ACameraRC8TVector4");
-    void SetShakeMatrix(const TMatrix44 &a_rcTransform) __asm__("SetShakeMatrix__7ACameraRC9TMatrix44");
-
-    TUINT8 m_aUnk00[0x10];  // 0x00..0x0F
-    TVector3 m_vecRight;    // 0x10: camera direction
-    TUINT8 m_aUnk1C[0x14];  // 0x1C..0x2F
-    TVector3 m_vecForward;    // 0x30: camera direction
-    TUINT8 m_aUnk3C[0x4];   // 0x3C..0x3F
-    TVector4 m_vecUnk40;    // 0x40
-    TUINT8 m_aUnk50[0x48];  // 0x50..0x97
-    TFLOAT m_fFOV;        // 0x98
-    TUINT8 m_aUnk9C[0x14]; // 0x9C
-    TVector4 m_aBoxes[4]; // 0xB0: read by APlayerBehaviour
-};
-
 // 0x90 bytes, as in the game. The code is in
 // src/game/ASBL1SandyEscortState.cpp.
 class ASBL1SandyEscortState : public AMiniGameState {

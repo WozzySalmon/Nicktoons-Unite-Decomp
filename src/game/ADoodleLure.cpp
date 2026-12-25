@@ -47,7 +47,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     m_fScale = 1.0f;
     m_iBig = 0;
 
-    AAnimatableObjectManager *pSingleton = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pSingleton = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pSingleton->FindType(a_pName);
     if (pFound == TNULL) {
         m_pModel = pSingleton->CreateObjectFromModel(a_pName->GetString(), 0, 0);
@@ -65,7 +65,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     }
 
     CreateAnimations();
-    AAnimatableObjectManagerView::ms_pSingleton->AddBreakpoints(m_pModel);
+    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pModel);
     m_pData = AGameplayData::ms_pSingleton->m_pGeneral;
     SetDoodlePosition(a_rVec);
 }
@@ -74,7 +74,7 @@ ADoodleLure::~ADoodleLure()
 {
     AAnimatableObject *pModel = m_pModel;
     if (pModel != TNULL) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(pModel);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(pModel);
         m_pModel = TNULL;
     }
 }

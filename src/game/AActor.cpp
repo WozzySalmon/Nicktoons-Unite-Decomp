@@ -41,7 +41,7 @@ TBOOL AActor::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
 {
     TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_rString);
-    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pManager->FindType(&strName);
 
     if (pFound == TNULL) {

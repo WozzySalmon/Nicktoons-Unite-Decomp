@@ -20,11 +20,6 @@ class ALevelWorld;
 
 // The objects the loading screen uses, with only what it uses.
 
-// The 0x50 bytes copied from the source state into the loading screen.
-struct ALoadingScreenParams {
-    TUINT32 m_aWords[0x14];
-};
-
 // The 0x568-byte world (ALevelWorld) is in game/ALevelWorld.h.
 
 // The state created from the class at ALoadingScreenState+0xB0: its
@@ -138,7 +133,7 @@ public:
     virtual void OnDeactivate();
 
     ALevelWorld *m_pLevelWorld;         // 0x58
-    ALoadingScreenParams m_oLoadParams;           // 0x5C
+    TLevelEntry m_oLoadParams;           // 0x5C
     TINT m_iCreatesPlayers;                      // 0xAC
     TClass *m_pNextClass;                 // 0xB0
     AGUIBackdrop *m_pBackdrop;         // 0xB4

@@ -20,10 +20,10 @@ const TCHAR *const s_apszLoadingScreens[4][4] = {
     { "LoadIconJN", "LoadTrailJN", "LoadGoalJN", "data/matlibs/gui_LoadJN.ttl" },
 };
 
-ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass)
+ALoadingScreenState::ALoadingScreenState(void *a_pLevel, TINT a_iUnkAC, TClass *a_pClass)
 {
     m_pLevelWorld = TNULL;
-    m_oLoadParams = *(ALoadingScreenParams *)a_pUnk;
+    m_oLoadParams = *(const TLevelEntry *)a_pLevel;
     m_iCreatesPlayers = a_iUnkAC;
     m_pNextClass = a_pClass;
     m_pBackdrop = TNULL;
@@ -61,7 +61,7 @@ void ALoadingScreenState::OnInsertion()
     m_iSavedFlag = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
-    m_pLevelWorld = new ALevelWorld((const ALevelLoadParams *)&m_oLoadParams, m_iCreatesPlayers);
+    m_pLevelWorld = new ALevelWorld(&m_oLoadParams, m_iCreatesPlayers);
     AAssetStreaming::ms_pSingleton->m_iCancelled = iZero;
 
     pRoot = g_pT2GUI->m_pRootElement;
@@ -79,7 +79,7 @@ void ALoadingScreenState::OnInsertion()
 
     TString8 oString((T2Allocator *)TNULL);
 
-    switch (*((TINT *)&m_oLoadParams)) {
+    switch (m_oLoadParams.m_iLevel) {
     case 0:
     case 1:
     case 2:
@@ -148,7 +148,7 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pIcon2);
     pParent->AddChildTail(m_pIcon1);
 
-    void *pName = GetLevelName(*((TINT *)&m_oLoadParams));
+    void *pName = GetLevelName(m_oLoadParams.m_iLevel);
     ALargeFont *pFontCC = ALargeFont::ms_pSingleton;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pNameText = pText;

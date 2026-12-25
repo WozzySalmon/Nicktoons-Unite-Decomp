@@ -134,7 +134,7 @@ struct APhaseTextureNames {
 
 extern const APhaseTextureNames g_aPhaseTextureNames[2];
 
-ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
+ALevelWorld::ALevelWorld(const TLevelEntry *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
       m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iCreatesPlayers(a_iUnk), m_iPhaseTextures(0),
       m_iLevelTextures(0), m_pLoader(TNULL)
@@ -306,7 +306,7 @@ void ALevelWorld::Update(TFLOAT a_fDeltaTime)
     ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
 }
 
-void ALevelWorld::RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVector<TString8> *a_pNames)
+void ALevelWorld::RebuildTerrain(const TLevelEntry *a_pParams, T2DynamicVector<TString8> *a_pNames)
 {
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
@@ -314,7 +314,7 @@ void ALevelWorld::RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVec
     }
     TRenderInterface::GetSingleton()->FlushDyingResources();
     AModelNameList oNames;
-    oNames.m_apszNames = (const TCHAR **)a_pParams->m_iTerrainNames;
+    oNames.m_apszNames = (const TCHAR **)a_pParams->m_apszTerrainNames;
     oNames.m_iNumNames = a_pParams->m_iNumTerrainNames;
     oNames.m_pNameVector = a_pNames;
     TResource &rResource = *TRenderInterface::GetSingleton()->CreateResource(&ATerrainInterface::ms_oClass, TNULL, TNULL);
@@ -709,20 +709,20 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         break;
     case LOADINGSTATE_CommonSound:
         m_oUnk218.Unk7F02816C();
-        ASoundBankLoader::ms_pSingleton->UnloadLevelBanks(1);
         ASoundBankLoader::ms_pSingleton->UnloadCommonBanks(1);
-        ASoundBankLoader::ms_pSingleton->LoadLevelBanks(m_oParams.m_apszCommonSounds, m_oParams.m_iNumCommonSounds);
+        ASoundBankLoader::ms_pSingleton->UnloadLevelBanks(1);
+        ASoundBankLoader::ms_pSingleton->LoadCommonBanks(m_oParams.m_apszCommonSounds, m_oParams.m_iNumCommonSounds);
         PrintMemInfo("LOADINGSTATE_CommonSound", TNULL);
         break;
     case LOADINGSTATE_LevelSound:
-        ASoundBankLoader::ms_pSingleton->LoadCommonBanks(m_oParams.m_apszLevelSounds, m_oParams.m_iNumLevelSounds);
+        ASoundBankLoader::ms_pSingleton->LoadLevelBanks(m_oParams.m_apszLevelSounds, m_oParams.m_iNumLevelSounds);
         PrintMemInfo("LOADINGSTATE_LevelSound", TNULL);
         break;
     case LOADINGSTATE_EntityManager:
         m_oUnk218.Unk7F028164();
         new ANTEntityManager();
         new AEffectManagers();
-        AWeatherManager::ms_pSingleton->SetWeather(m_oParams.m_iWeather);
+        AWeatherManager::ms_pSingleton->SetWeather(m_oParams.m_iLevel);
         PrintMemInfo("LOADINGSTATE_EntityManager", TNULL);
         break;
     case LOADINGSTATE_SS:
@@ -754,7 +754,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
             CreatePlayers();
         new AMultiViewportManager();
         new ASubquestItemManager();
-        ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szLoadingScreen);
+        ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szSky);
         LoadTRB(&g_pPlayerAIParamsTRB, &g_piPlayerAIParams, g_szPlayerAIParamsFile);
         (new ARewardPickups())->CreatePickups();
         m_oUnk218.Unk7F02816C();

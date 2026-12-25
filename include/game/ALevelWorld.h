@@ -11,6 +11,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F028174.h"
 #include "game/TStaticSingleton.h"
+#include "game/TLevelEntry.h"
 
 class ATerrainInterface;
 class ALevelPackLoader;
@@ -81,31 +82,6 @@ public:
     TUINT8 m_aUnk15C[4];                  // 0x15C
 };
 
-// The 0x50 bytes the loading screen hands to the world (its copy of the
-// state's request).
-struct ALevelLoadParams {
-    TINT m_iWeather;              // 0x00: passed to AWeatherManager::SetWeather
-    const TCHAR *m_szDirectory;     // 0x04: the level's directory ("%slevelnfo.trb")
-    const TCHAR *m_szTextures;     // 0x08: a texture file
-    const TCHAR **m_apszPacks;  // 0x0C: the four files of the NTA steps
-    TINT m_iUnk10;              // 0x10
-    TINT m_iTerrainNames;              // 0x14
-    TINT m_iNumTerrainNames;              // 0x18
-    const TCHAR *m_szNetwork;     // 0x1C: the AI network
-    const TCHAR *m_szLevelInfo;     // 0x20: levelnfo
-    const TCHAR *m_szEntities;     // 0x24: entity manager's file
-    const TCHAR *m_szParticles;     // 0x28: the particles file
-    const TCHAR *m_szLoadingScreen;     // 0x2C
-    const TCHAR **m_apszCommonSounds;  // 0x30: the common sounds
-    TINT m_iNumCommonSounds;              // 0x34: their count
-    const TCHAR **m_apszLevelSounds;  // 0x38: the level's sounds
-    TINT m_iNumLevelSounds;              // 0x3C: their count
-    const TCHAR *m_szSequences;     // 0x40: the ASSeqController file
-    const TCHAR *m_szLightingFile;     // 0x44
-    const TINT *m_piProjectileCounts;      // 0x48: AProjectileManager's counts
-    TINT m_iUnk4C;              // 0x4C
-};
-
 // The loading steps, in order: the names PrintLoadingTimes prints.
 enum {
     LOADINGSTATE_Collision,
@@ -163,7 +139,7 @@ struct ALoadStepStats {
 // Its loader runs one step per call (UpdateLoading) and times each step.
 class ALevelWorld : public TStaticSingletonCleared<ALevelWorld> {
 public:
-    ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk);
+    ALevelWorld(const TLevelEntry *a_pParams, TINT a_iUnk);
     virtual ~ALevelWorld();
     // The per-frame update of the world's systems.
     virtual void Update(TFLOAT a_fDeltaTime);
@@ -180,7 +156,7 @@ public:
     void FindNeighbours();
     // Rebuilds the terrain from the names in the parameters;
     // a_pNames is the second list, or TNULL.
-    void RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVector<TString8> *a_pNames);
+    void RebuildTerrain(const TLevelEntry *a_pParams, T2DynamicVector<TString8> *a_pNames);
     // Prints the time of each loading step.
     void PrintLoadingTimes();
     // Reads the cameras of levelnfo.trb's "cameras" block.
@@ -199,7 +175,7 @@ public:
     ALevelCameraBase *GetCamera(TINT a_iIndex, TINT a_iMode);
 
     ATerrainInterface *m_pTerrain;     // 0x4
-    ALevelLoadParams m_oParams;      // 0x8
+    TLevelEntry m_oParams;      // 0x8
     void *m_pLevelInfo;                    // 0x58: the "Main" symbol of levelnfo.trb
     TTRB *m_pTRB;                      // 0x5C
     TUINT32 m_uiNumCameras;            // 0x60

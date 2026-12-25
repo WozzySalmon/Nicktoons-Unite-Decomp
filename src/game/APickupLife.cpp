@@ -44,7 +44,7 @@ APickupLife::APickupLife()
 APickupLife::~APickupLife()
 {
     if (m_pAnimatable != TNULL) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimatable);
         m_pAnimatable = TNULL;
     }
 }
@@ -76,7 +76,7 @@ void APickupLife::SetPickupFrozen(TINT a_iUnk)
 
 void APickupLife::CreateModel(const TString8 &a_rName)
 {
-    AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pFound;
     {
         TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_rName.m_pBuffer, 0);
@@ -132,7 +132,7 @@ void APickupLife::Tick(TFLOAT a_fDeltaTime)
 void APickupLife::OnCollected()
 {
     if (m_pAnimatable != TNULL) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimatable);
         m_pAnimatable = TNULL;
     }
     APickupSphere::OnCollected();

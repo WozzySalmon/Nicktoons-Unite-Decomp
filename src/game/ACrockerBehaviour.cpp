@@ -17,6 +17,7 @@
 #include "game/ACameraController.h"
 #include "game/ABossData.h"
 #include "toshi/TStringManager.h"
+#include "game/ACamera.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the constructor and
 // destructor right after the initialise functions, before the TClass.
@@ -132,7 +133,7 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
         iWaypoint = m_pStages->PickNeighbour();
         ACrockerStageWaypoint *pWaypoint = m_pStages->GetWaypoint(iWaypoint);
         if (TVector4::DistanceSq(ACameraController::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
-            if (((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->IsPointInsideFrustum(pWaypoint->m_vecPosition) == 1)
+            if (ACameraController::ms_pSingleton->m_pCamera->IsPointInsideFrustum(pWaypoint->m_vecPosition) == 1)
                 bFound = TTRUE;
         }
         iTry++;

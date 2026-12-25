@@ -33,7 +33,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
 {
     m_fGlowTime = 0.0f;
 
-    AAnimatableObjectManagerView *pStrings = AAnimatableObjectManagerView::ms_pSingleton;
+    AAnimatableObjectManager *pStrings = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pStrings->FindType(a_pStr);
     if (pFound == TNULL) {
         const TCHAR *szName = a_pStr->GetString8().m_pBuffer;
@@ -76,7 +76,7 @@ APickupMega::~APickupMega()
 {
     if (m_pAnimatable) {
         m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation);
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimatable);
     }
     delete m_pAnimation;
 

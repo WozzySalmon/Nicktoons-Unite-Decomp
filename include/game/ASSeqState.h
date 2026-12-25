@@ -56,7 +56,7 @@ public:
     ALetterBoxHudElement m_oLetterBox; // 0x68
     TINT m_iJustInserted;                  // 0xC0
     ASSeq *m_pSequence;                // 0xC4: the sequence being played
-    TFLOAT m_fSavedFarClip;                // 0xC8
+    TFLOAT m_fSavedFOV;                // 0xC8
     TFLOAT m_fPlayTime;                // 0xCC
     AHudTimer m_oTimer;          // 0xD0
     TINT m_iSequenceMode;                 // 0x12C: the sequence mode (0 or 1)
