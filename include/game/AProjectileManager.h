@@ -19,14 +19,14 @@ public:
     // Attaches the projectile to the thrower's bone (as
     // AProjectileFleabotBossBomb::SetBone).
     void SetBone(TINT a_iBone) { m_iUnk50 = 1; m_iUnk54 = a_iBone; }
-    // Sets up a flare: the firing entity, the weapon's 0x10 value and the
-    // flare's effect (AWeaponFlareGun and AProjectileFlare::SpawnFallingFlares both
+    // Sets up a flare: the firing entity, whether the gun was
+    // charged and the flare's level (AWeaponFlareGun and AProjectileFlare::SpawnFallingFlares both
     // read every argument before the first store, as an inline call does).
-    void SetUp(void *a_pOwner, TINT a_iUnk84, void *a_pUnkB0)
+    void SetUp(void *a_pOwner, TINT a_iCharged, void *a_pLevel)
     {
         m_pShooter = a_pOwner;
-        m_iShotLevel = a_iUnk84;
-        m_pFlareLevel = a_pUnkB0;
+        m_iCharged = a_iCharged;
+        m_pFlareLevel = a_pLevel;
         m_bUnkB4 = TFALSE;
     }
 
@@ -46,7 +46,7 @@ public:
     TUINT8 m_aUnk60[0x4];  // 0x60..0x63
     TFLOAT m_fUnk64;       // 0x64: compared with each entity's translation.y
     TUINT8 m_aUnk68[0x1C]; // 0x68..0x83
-    TINT m_iShotLevel;         // 0x84
+    TINT m_iCharged;         // 0x84
     TUINT8 m_aUnk88[0x1C]; // 0x88..0xA3
     class ANTWorldEntity *m_pSummoner; // 0xA4: the summoning enemy
     TUINT8 m_aUnkA8[0x8];  // 0xA8..0xAF

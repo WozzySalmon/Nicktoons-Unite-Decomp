@@ -10,7 +10,7 @@ struct TLevelEntry {
     TINT m_iLevel;              // 0x00
     const TCHAR *m_pszDirectory; // 0x04
     const TCHAR *m_pszWorldFile; // 0x08
-    const void *m_pAssetTable;   // 0x0C
+    const void *m_pPacks;        // 0x0C: the four asset packs (ALevelPackLoader)
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14
     const void *m_pUnk18;       // 0x18
@@ -19,13 +19,13 @@ struct TLevelEntry {
     const TCHAR *m_pszEntities; // 0x24
     const TCHAR *m_pszParticles;// 0x28
     const TCHAR *m_pszSky;      // 0x2C
-    const void *m_pUnk30;       // 0x30
-    TINT m_iUnk34;              // 0x34
-    const void *m_pUnk38;       // 0x38
-    TINT m_iUnk3C;              // 0x3C
-    const void *m_pUnk40;       // 0x40
+    const void *m_pCommonSounds; // 0x30: the sound banks every level has
+    TINT m_iNumCommonSounds;    // 0x34
+    const void *m_pLevelSounds; // 0x38: the level's own
+    TINT m_iNumLevelSounds;     // 0x3C
+    const void *m_pSequences;   // 0x40: the ASSeqController file
     const TCHAR *m_pszRender;   // 0x44
-    const void *m_pUnk48;       // 0x48
+    const void *m_pProjectileCounts; // 0x48: how many of each projectile
     TINT m_iUnk4C;              // 0x4C
 };
 

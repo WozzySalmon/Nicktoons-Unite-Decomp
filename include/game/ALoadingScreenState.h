@@ -151,7 +151,7 @@ public:
     T2GUITextureSection *m_pIconSection;   // 0xC8
     T2GUITextureSection *m_pEntryCC;   // 0xCC: the first icon's texture section
     T2GUITextBox *m_pNameText;         // 0xD0
-    T2GUITextBox *m_pHintText;         // 0xD4
+    T2GUITextBox *m_pSecondText;         // 0xD4
     TINT m_iSavedFlag;                      // 0xD8
     TINT m_iSavedJoinMode;                      // 0xDC
 };

@@ -30,7 +30,7 @@ public:
     TINT m_iLevelCompleted;               // 0x88
     TUINT8 m_aUnk8C[4];          // 0x8C..0x8F
     TINT m_iShowWeaponUpgrades;               // 0x90
-    TINT m_iJoining;               // 0x94
+    TINT m_iUnk94;               // 0x94
     // APropGoddard's state 4 decrements it and the animation's state 3
     // increments it before playing.
     TINT m_iActiveGoddards;               // 0x98

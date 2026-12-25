@@ -35,8 +35,9 @@ No game files are included. You need your own copy of the game.
   `config/GNOE78/class_stubs.txt`).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
-- The disc has no symbol map. 15,420 of the 15,646 game and engine functions
-  have a name by now. Names shared with other Toshi decompilations are the
+- The disc has no symbol map. 15,491 of the 15,646 game and engine functions
+  have a name by now, and so do 1,893 of 1,917 classes, about nine in ten
+  class variables and nearly all globals. Names shared with other Toshi decompilations are the
   engine's own; the others describe what the code does, in our words.
 - Scope: the game and its Toshi engine. Nintendo's SDK and the middleware
   (FMOD, Bink, SN's libsn) stay as original bytes unless the game code needs them.

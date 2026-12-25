@@ -45,7 +45,7 @@ public:
     ADoubleRingEffect m_oRings;            // 0x70
     TINT m_iFlareState;                    // 0x7C
     TFLOAT m_fBoostTime;                  // 0x80
-    TINT m_iHitSomething;                    // 0x84
+    TINT m_iCharged;                    // 0x84: fired with a charged gun
     AProjectileShadow m_oShadow;            // 0x88
     TUINT8 m_aUnk98[8];               // 0x98..0x9F
     TVector4 m_vDirection;                // 0xA0

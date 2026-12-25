@@ -47,7 +47,7 @@ extern TPString8 g_strDustRing __asm__("g_strDustRing");
 extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
 
 extern TFLOAT g_fPossessRadius __asm__("g_fPossessRadius");
-extern TFLOAT g_fGhostSpeed __asm__("g_fGhostSpeed");
+extern TFLOAT g_fPossessFlySpeed __asm__("g_fPossessFlySpeed");
 extern const TFLOAT g_fSpecialReadyTime __asm__("g_fSpecialReadyTime");
 extern const TUINT32 g_uiSolidCollisionFlags __asm__("g_uiSolidCollisionFlags");
 extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
@@ -992,7 +992,7 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         m_pCollision->m_iFlags = 0x10;
         m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
-        m_oComponents.m_pMotor->SetMaxSpeed(g_fGhostSpeed);
+        m_oComponents.m_pMotor->SetMaxSpeed(g_fPossessFlySpeed);
         TVector4 vDirection = m_pSpecialTarget->m_vTranslation - m_vTranslation;
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->StopImmediate();

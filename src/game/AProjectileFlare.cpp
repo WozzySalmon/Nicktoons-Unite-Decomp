@@ -30,7 +30,7 @@ TDEFINE_CLASS(AProjectileFlare, AProjectile, 0x10000, 16);
 
 AProjectileFlare::AProjectileFlare()
     : AProjectile(0xB), m_pShooter(TNULL), m_pFlame(TNULL), m_pFlameEffect(TNULL), m_pEffect1(TNULL), m_pEffect2(TNULL),
-      m_fSpiralAngle(0.0f), m_oRings(), m_iFlareState(0), m_iHitSomething(0), m_oShadow(this, 0xFFD3FCFF, 3.0f), m_iLevel(0),
+      m_fSpiralAngle(0.0f), m_oRings(), m_iFlareState(0), m_iCharged(0), m_oShadow(this, 0xFFD3FCFF, 3.0f), m_iLevel(0),
       m_iHasTarget(0)
 {
     m_vTargetPosition = TVector4::VEC_ZERO;
@@ -155,7 +155,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileFlare::SpawnFallingFlares()
 {
-    if (m_iLevel == 2 && m_iHitSomething != 0) {
+    if (m_iLevel == 2 && m_iCharged != 0) {
         TVector4 aDirs[3];
         aDirs[0] = m_vDirection;
         aDirs[1] = m_vDirection;
@@ -200,7 +200,7 @@ void AProjectileFlare::StopEffects()
 
 void AProjectileFlare::SpawnExplosion()
 {
-    if ((m_iLevel == 1 && m_iHitSomething != 0) || m_iLevel == 2) {
+    if ((m_iLevel == 1 && m_iCharged != 0) || m_iLevel == 2) {
         AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(
             0xC, m_vPosition, TVector4::VEC_ZERO);
         if (pProjectile)

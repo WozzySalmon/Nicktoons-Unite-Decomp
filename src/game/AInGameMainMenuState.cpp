@@ -34,7 +34,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
     m_pPlasma = TNULL;
     m_pMenu = TNULL;
     m_iCloseRequested = 0;
-    m_iReturnToGame = 0;
+    m_iUnk68 = 0;
     m_iQuitRequested = 0;
     m_pDevice = TNULL;
     ClearCommand(&m_oCommand);
@@ -50,7 +50,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
 }
 
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_oCommand)
-    : m_pPlasma(TNULL), m_pMenu(TNULL), m_iCloseRequested(0), m_iReturnToGame(0), m_iQuitRequested(0), m_pDevice(TNULL),
+    : m_pPlasma(TNULL), m_pMenu(TNULL), m_iCloseRequested(0), m_iUnk68(0), m_iQuitRequested(0), m_pDevice(TNULL),
       m_iKind(a_iKind), m_oCommand(a_oCommand), m_iBackgroundMade(0), m_iFadingIn(0), m_fFadeDelay(0.0f),
       m_pMetalBackground(TNULL), m_pPulse(TNULL), m_fPulseAngle(0.0f)
 {
@@ -139,7 +139,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu == TNULL) {
-        if (m_iCloseRequested == 1 || m_iReturnToGame == 1) {
+        if (m_iCloseRequested == 1 || m_iUnk68 == 1) {
             Close();
             return TTRUE;
         } else if (m_iQuitRequested == 1) {
@@ -233,7 +233,7 @@ TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
     if (m_iKind != 0) {
         TryJoin(static_cast<TObject *>(a_pUnk), this);
         if (AWorldStateView::IsSingletonCreated())
-            AWorldStateView::ms_pSingleton->m_iJoining = 0;
+            AWorldStateView::ms_pSingleton->m_iUnk94 = 0;
     } else {
         return AGameState::OnDeviceRemoved(a_pUnk);
     }

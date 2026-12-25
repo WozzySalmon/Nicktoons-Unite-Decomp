@@ -31,7 +31,7 @@ TBOOL AreAllControlledDead(APlayerManager *a_pPlayers) __asm__("AreAllControlled
 TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPossessing__14APlayerManager");
 
 extern TINT g_iFriendlyFireOff __asm__("g_iFriendlyFireOff");
-extern TFLOAT g_fForgiveAttackTime __asm__("g_fForgiveAttackTime");
+extern TFLOAT g_fRecentAttackTime __asm__("g_fRecentAttackTime");
 extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 extern const TFLOAT g_fPi __asm__("g_fPi");
 
@@ -81,7 +81,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
                 TBOOL bFlag = IsBehaviourFlagSet(4);
                 if (bFlag)
                     return a_pEntity->IsDead();
-                if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fTimeSinceAttack > g_fForgiveAttackTime) &&
+                if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fTimeSinceAttack > g_fRecentAttackTime) &&
                     a_pEntity->IsDead() == 0)
                     goto players;
                 goto friends;

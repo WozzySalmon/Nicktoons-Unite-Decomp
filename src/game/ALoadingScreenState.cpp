@@ -34,7 +34,7 @@ ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_
     m_pIconSection = TNULL;
     m_pEntryCC = TNULL;
     m_pNameText = TNULL;
-    m_pHintText = TNULL;
+    m_pSecondText = TNULL;
     m_iSavedFlag = 0;
     m_iSavedJoinMode = 2;
 }
@@ -163,13 +163,13 @@ void ALoadingScreenState::OnInsertion()
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
     T2GUITextBox *pText2 = new T2GUITextBox();
     AMenuFont *pFontC0 = AMenuFont::ms_pSingleton;
-    m_pHintText = pText2;
+    m_pSecondText = pText2;
     T2GUITextBox_SetFont(pText2, pFontC0, T2GUIFont_GetTextWidth(pFontC0, pString, fOne));
-    m_pHintText->SetText((const TWCHAR *)pString);
-    m_pHintText->SetTransform(0.0f, fScale * 0.75f, 0.0f);
-    m_pHintText->SetUnk58(1);
-    pParent->AddChildTail(m_pHintText);
-    m_pHintText->m_iColour = iColour;
+    m_pSecondText->SetText((const TWCHAR *)pString);
+    m_pSecondText->SetTransform(0.0f, fScale * 0.75f, 0.0f);
+    m_pSecondText->SetUnk58(1);
+    pParent->AddChildTail(m_pSecondText);
+    m_pSecondText->m_iColour = iColour;
 
     m_iSavedJoinMode = AJoinManager::ms_pSingleton->m_iJoinMode;
     AJoinManager::ms_pSingleton->m_iJoinMode = 1;
@@ -185,10 +185,10 @@ void ALoadingScreenState::OnRemoval()
         delete m_pNameText;
         m_pNameText = TNULL;
     }
-    if (m_pHintText) {
-        m_pHintText->RemoveFromParent();
-        delete m_pHintText;
-        m_pHintText = TNULL;
+    if (m_pSecondText) {
+        m_pSecondText->RemoveFromParent();
+        delete m_pSecondText;
+        m_pSecondText = TNULL;
     }
     if (m_pBackdrop) {
         m_pBackdrop->RemoveFromParent();

@@ -39,7 +39,7 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 
     TINT m_iHasHit;                  // 0x40
-    TINT m_iShotKind;                  // 0x44
+    TINT m_iOwner;                  // 0x44
     AParticle *m_pParticle;            // 0x48
     AParticleSystemGeneric *m_pEffect;         // 0x4C
     AProjectileShadow m_oShadow;          // 0x50

@@ -19,7 +19,7 @@ extern TPString8 g_strVladFastMissileTrail;
 TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
-    : AProjectile(0x14), m_iHasHit(0), m_iShotKind(0), m_pParticle(TNULL), m_pEffect(TNULL),
+    : AProjectile(0x14), m_iHasHit(0), m_iOwner(0), m_pParticle(TNULL), m_pEffect(TNULL),
       m_oShadow(this, 0xFFD3FCFF, 5.0f),
       m_oPulse(g_pBossData->m_pEffects->m_fFistMissilePulse, g_pBossData->m_pEffects->m_fFistMissilePulsePull, 30.0f),
       m_pTrail(TNULL),
@@ -73,7 +73,7 @@ void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
         Finish();
         return;
     }
-    m_iShotKind = a_iUnk44;
+    m_iOwner = a_iUnk44;
     m_oShockwave.SetEffectOwner(a_iUnk44);
 }
 
@@ -116,7 +116,7 @@ void AProjectileVladFastAttackMissile::StopEffects()
         m_pTrail->StopEmitting(0, 1);
         m_pTrail = TNULL;
     }
-    m_iShotKind = 0;
+    m_iOwner = 0;
 }
 
 void AProjectileVladFastAttackMissile::OnLifeTimeEnd()

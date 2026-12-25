@@ -385,7 +385,7 @@ factory there) and `ACollisionHitBlockOwner` (the entity factory).
 ## Function names
 
 The disc has no names except the ones in strings. Of the 15,646 functions of
-the game and the engine, 235 still have an address or a slot number for a name:
+the game and the engine, 155 still have an address or a slot number for a name:
 empty functions, slots that return a constant nobody reads, and code whose
 purpose isn't clear. The middleware units aren't counted.
 
@@ -405,7 +405,8 @@ purpose isn't clear. The middleware units aren't counted.
 
 ## Variable names
 
-6,238 of 9,377 class variables have a name; of the rest, about 780 are padding.
+7,393 of 9,038 class variables have a name; of the rest, 766 are padding and
+879 have no use that shows what they are (most are only set in a constructor).
 
 - **The best proof is a string:** `GetFloat(m_fShrinkTime, "ShrinkTime")` reads
   a level property, so the variable has the property's name.
@@ -422,8 +423,15 @@ purpose isn't clear. The middleware units aren't counted.
 - **Globals:** a shared string is `g_str` and its text (`g_strFlame` holds
   `"flame"`), from the table in `game/APooledStrings.cpp`; `g_strPooled...` when
   a file already has that name. An enemy's data is `g_pPopperData`, after its
-  file `PopperData.trb`. 551 `lbl_` labels are left in the source, most of them
-  used once or twice.
+  file `PopperData.trb`. A name in the symbol list is also the one in the
+  source: `s_` for a file's own, `_9AHudData.ms_pSingleton` for a class's. A
+  symbol can also be named in `config/GNOE78/config.yml` (its relocation
+  overrides): a rename has to change it there too, or objdiff compares with the
+  old name.
+- **Partial copies:** a class ending in `View` is a second, partial declaration
+  of a real one, from when that class wasn't known. Its offsets show which
+  (often 0x10 less: the real object starts 0x10 before its entity). Prefer the
+  real class when its header can be included.
 - Two files may declare one label with different types; under a real name that
   becomes an error. Give the odd one its own C++ name and keep the label:
   `extern void *g_pvGruntData __asm__("g_pGruntData");`.
