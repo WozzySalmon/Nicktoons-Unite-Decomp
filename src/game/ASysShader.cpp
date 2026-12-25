@@ -1,4 +1,4 @@
-// Unit 0x7F046C78-0x7F047534 (was game/Unk7F046C78.cpp): the simple
+// Unit 0x7F046C78-0x7F047534 (was game/ASysShader.cpp): the simple
 // textured shader, its material and its mesh (include/game/ASysShader.h,
 // ASysMaterial.h, ASysMesh.h), in one file.
 

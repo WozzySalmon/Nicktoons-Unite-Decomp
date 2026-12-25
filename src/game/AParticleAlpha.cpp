@@ -1,4 +1,4 @@
-// Unit 0x7F22D41C-0x7F22D7C4 (was game/Unk7F22D41C.cpp): AParticleAlpha
+// Unit 0x7F22D41C-0x7F22D7C4 (was game/AParticleAlpha.cpp): AParticleAlpha
 // (include/game/AParticleAlpha.h).
 
 #include <new>
@@ -10,7 +10,7 @@
 #include "game/AParticle.h"
 #include "toshi/PPropertyReader.h"
 
-// The emitter type (game/Unk7F231408.cpp, 0xF0 bytes), with only what the
+// The emitter type (game/AParticleEmitter.cpp, 0xF0 bytes), with only what the
 // alpha uses: the low byte of a colour word at 0x74 (the alpha, as in
 // AParticle).
 class AParticleEmitterType {

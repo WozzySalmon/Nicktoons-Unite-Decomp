@@ -188,7 +188,7 @@ public:
     TINT m_iColourIndex;        // 0x94: colour index
 };
 
-// A GUI element with 9 more slots (0x58 bytes, in game/Unk7F037D6C.cpp:
+// A GUI element with 9 more slots (0x58 bytes, in game/AGUIAnimatedPicture.cpp:
 // constructor fn_7F038B90, vtable lbl_80049418), the base of the text box
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
 class AGUIMenuEntry : public T2GUIElement {
@@ -222,7 +222,7 @@ public:
     TBOOL m_bEnabled;  // 0x54: TTRUE at first
 };
 
-// A picture (0x68 bytes, code in game/Unk7F037D6C.cpp). Its destructor is
+// A picture (0x68 bytes, code in game/AGUIAnimatedPicture.cpp). Its destructor is
 // renamed _._12AGUIBackdrop: AFrontEndSplashState has one as a member, and
 // GCC can't destroy a member whose destructor has an __asm__ name.
 class T2GUIPolygon;

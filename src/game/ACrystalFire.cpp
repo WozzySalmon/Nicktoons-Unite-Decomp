@@ -1,4 +1,4 @@
-// Unit 0x7F1FA970-0x7F1FB0D0 (was game/Unk7F1FA970.cpp): ACrystalFire
+// Unit 0x7F1FA970-0x7F1FB0D0 (was game/ACrystalFire.cpp): ACrystalFire
 // (include/game/ACrystalFire.h).
 
 #include <new>

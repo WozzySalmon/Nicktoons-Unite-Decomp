@@ -1,4 +1,4 @@
-// Unit 0x7F19FF80-0x7F1A01E8 (was game/Unk7F19FF80.cpp): AActorGoddard
+// Unit 0x7F19FF80-0x7F1A01E8 (was game/AActorGoddard.cpp): AActorGoddard
 // (include/game/AActorGoddard.h).
 
 #include <new>

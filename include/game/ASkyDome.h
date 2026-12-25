@@ -29,7 +29,7 @@ class ATextureLibrary;
 // The sky (0x1B0 bytes) the render manager (ARenderer) owns at 0x4C; its
 // four texture names are "data/sky/skysunny.ppm", "skylrain.ppm",
 // "skyhrain.ppm" and "skyheat.ppm". vtable at 0x1A8. The constructor is
-// fn_7F057970 and the destructor fn_7F057C4C (game/Unk7F055728.cpp); the
+// fn_7F057970 and the destructor fn_7F057C4C (game/ARenderer.cpp); the
 // object is 8-aligned (its size is 0x1B0).
 class ASkyDome {
 public:

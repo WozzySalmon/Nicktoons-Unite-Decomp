@@ -3,11 +3,11 @@
 
 #include "toshi/TMaterial.h"
 
-// The effects material (0x54 bytes): OpenBarnyard's without the texture
-// array (TMaterial has its own here). The new functions keep their
-// addresses' names (the names are OpenBarnyard's). Both Create functions are
-// inline, emitted after the shader's inline functions in the order of their
-// definitions below. The code is in src/game/AFXShader.cpp.
+// The effects material (0x54 bytes): OpenBarnyard's without the texture array
+// (TMaterial has its own here). The names of the new functions are
+// OpenBarnyard's. Both Create functions are inline, emitted after the shader's
+// inline functions in the order of their definitions below. The code is in
+// src/game/AFXShader.cpp.
 class AFXMaterial : public TMaterial {
     TDECLARE_CLASS();
 

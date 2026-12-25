@@ -1,4 +1,4 @@
-// Unit 0x7F15A8FC-0x7F15C208 (was game/Unk7F15A8FC.cpp): APropSeesaw
+// Unit 0x7F15A8FC-0x7F15C208 (was game/APropSeesaw.cpp): APropSeesaw
 // (include/game/APropSeesaw.h).
 #include <new>
 #include "toshi/TRenderName.h"

@@ -1,4 +1,4 @@
-// Unit 0x7F143A68-0x7F143D58 (game/Unk7F143A68.cpp): APickupHealth.
+// Unit 0x7F143A68-0x7F143D58 (game/APickupHealth.cpp): APickupHealth.
 
 #include <new>
 #include "toshi/TRenderName.h" // its inline SetName puts "[ERROR] ..." in .rodata

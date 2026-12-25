@@ -1,4 +1,4 @@
-// Unit 0x7F175460-0x7F175D88 (was game/Unk7F175460.cpp):
+// Unit 0x7F175460-0x7F175D88 (was game/AProjectileWaterBomb.cpp):
 // AProjectileWaterBomb (include/game/AProjectileWaterBomb.h).
 
 #include <new>

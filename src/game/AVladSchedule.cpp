@@ -1,4 +1,4 @@
-// Unit 0x7F0F1E5C-0x7F0F25A8 (was game/Unk7F0F1E5C.cpp): AVladSchedule
+// Unit 0x7F0F1E5C-0x7F0F25A8 (was game/AVladSchedule.cpp): AVladSchedule
 // (include/game/AVladSchedule.h).
 
 #include <new>

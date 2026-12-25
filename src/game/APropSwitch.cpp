@@ -1,4 +1,4 @@
-// Unit 0x7F156B48-0x7F157324 (was game/Unk7F156B48.cpp): APropSwitch
+// Unit 0x7F156B48-0x7F157324 (was game/APropSwitch.cpp): APropSwitch
 // (include/game/APropSwitch.h).
 
 #include <new>

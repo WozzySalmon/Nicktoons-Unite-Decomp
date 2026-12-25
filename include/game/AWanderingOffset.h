@@ -4,9 +4,8 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
-// The object constructed by fn_7F1E2298 (its unit is still the original's
-// code). 0x44 bytes: two vectors at 0x20 and 0x30 and a float at 0x40 are
-// reset by fn_7F1E2310.
+// The object constructed by fn_7F1E2298. 0x44 bytes: two vectors at 0x20 and
+// 0x30 and a float at 0x40 are reset by fn_7F1E2310.
 class AWanderingOffset {
 public:
     AWanderingOffset(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC);

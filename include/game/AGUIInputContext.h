@@ -3,10 +3,9 @@
 
 #include "toshi/TGUIInputContext.h"
 
-// The game's GUI input context: both its functions do nothing (as
-// Barnyard's SetContextCommand in OpenBarnyard's GUI/AGUIInputContext.h;
-// there JPOG's is said to show the commands in its HUD). The
-// overrides keep their addresses' names. The code is in
+// The game's GUI input context: both its functions do nothing (as Barnyard's
+// SetContextCommand in OpenBarnyard's GUI/AGUIInputContext.h; there JPOG's is
+// said to show the commands in its HUD). The code is in
 // src/game/AGUIInputContext.cpp.
 class AGUIInputContext : public TGUIInputContext {
     TDECLARE_CLASS();

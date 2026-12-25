@@ -95,7 +95,7 @@ public:
     TINT m_iPlaysPhaseSound;
     TINT m_iUnk58C; // 0x58C: the object is 0x590 bytes (CreateTObject)
 
-    // Helper functions of this unit (their names are their addresses).
+    // Helper functions of this unit.
     void OnFistCharged();
     TINT CanGhostWail();
     void StopGhostWail();

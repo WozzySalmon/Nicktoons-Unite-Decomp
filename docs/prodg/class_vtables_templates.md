@@ -104,7 +104,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the vtable uses come with it. A unit with only a code range in
   `splits.txt` builds those functions as missing (`fncmp` maps them to
   something else) even though their names are in `symbols.txt`. Giving
-  `game/Unk7F037D6C.cpp` its `.rodata` range (from the previous unit's end
+  `game/AGUIAnimatedPicture.cpp` its `.rodata` range (from the previous unit's end
   to the next `"bad_alloc"`, splitting the label that crossed it) emitted
   its four object pools' 33 methods, all matching.
 

@@ -1,4 +1,4 @@
-// Unit 0x7F191D90-0x7F192F74 (was game/Unk7F191D90.cpp): AWeaponFreezeRay
+// Unit 0x7F191D90-0x7F192F74 (was game/AWeaponFreezeRay.cpp): AWeaponFreezeRay
 // (include/game/AWeaponFreezeRay.h).
 
 #include <new>

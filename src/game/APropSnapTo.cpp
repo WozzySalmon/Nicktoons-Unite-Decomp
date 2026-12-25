@@ -1,4 +1,4 @@
-// Unit 0x7F1375A0-0x7F1378E4 (was game/Unk7F1375A0.cpp): APropSnapTo
+// Unit 0x7F1375A0-0x7F1378E4 (was game/APropSnapTo.cpp): APropSnapTo
 // (include/game/APropSnapTo.h).
 
 #include <new>

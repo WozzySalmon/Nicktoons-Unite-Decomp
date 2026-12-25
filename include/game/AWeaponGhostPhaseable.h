@@ -5,10 +5,9 @@
 #include "toshi/TPString8.h"
 
 // A ghost enemy's weapon (0x1C bytes), the base of AWeaponGhostBaton,
-// AWeaponGhostCutlass and AWeaponGhostMace. Only declared as far as they
-// need: its unit (game/Unk7F193E84.cpp) is still the original's code. The
-// constructor takes the name of the weapon's model (each subclass passes
-// a TPString8Static of its own).
+// AWeaponGhostCutlass and AWeaponGhostMace. Only declared as far as they need:
+// its unit is game/AWeaponGhostPhaseable.cpp. The constructor takes the name of the
+// weapon's model (each subclass passes a TPString8Static of its own).
 class AWeaponGhostPhaseable : public AWeapon {
     TDECLARE_CLASS();
 

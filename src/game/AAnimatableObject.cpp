@@ -1,4 +1,4 @@
-// Unit 0x7F0204C4-0x7F02132C (was game/Unk7F0204C4.cpp): AAnimatableObject
+// Unit 0x7F0204C4-0x7F02132C (was game/AAnimatableObject.cpp): AAnimatableObject
 // (include/game/AAnimatableObject.h), as in OpenBarnyard's
 // Animation/AAnimatableObject.cpp.
 #include <new>

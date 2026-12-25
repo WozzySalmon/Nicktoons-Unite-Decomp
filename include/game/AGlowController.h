@@ -3,10 +3,10 @@
 
 #include "toshi/Defines.h"
 
-// The glow controller APropGlowStatic holds at 0x110 (0x18 bytes). Its
-// functions keep their addresses' names; fn_7F1E6CB4 and fn_7F1E6DA4 are
-// called from the property setter and the update; fn_7F1E6CA0 is its
-// constructor, invoked by the member at APropGlowStatic+0x110.
+// The glow controller APropGlowStatic holds at 0x110 (0x18 bytes). fn_7F1E6CB4
+// and fn_7F1E6DA4 are called from the property setter and the update;
+// fn_7F1E6CA0 is its constructor, invoked by the member at
+// APropGlowStatic+0x110.
 class AGlowController {
 public:
     AGlowController();

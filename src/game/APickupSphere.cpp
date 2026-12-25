@@ -19,7 +19,7 @@ extern AParticleEmitter *g_pPickupGlowEmitter __asm__("g_pPickupGlowEmitter");
 extern TINT g_iNumPickupGlows __asm__("g_iNumPickupGlows");
 extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
-// A free helper in game/Unk7F0CDF68.cpp: the word at a_pUnk differs from
+// A free helper in game/ADoomsdayTrooper.cpp: the word at a_pUnk differs from
 // a_iUnk. The pickup passes the address of each model pointer.
 
 APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TString8 &a_rName2,

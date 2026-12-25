@@ -6,7 +6,7 @@
 #include "game/AShieldEffect.h"
 
 // AShieldCalamitousVlad (0x1B0 bytes), a shield whose effect colours are
-// offset by the vector at 0x1A0. Its unit is game/Unk7F1F429C.cpp; its main
+// offset by the vector at 0x1A0. Its unit is game/AShieldCalamitousVlad.cpp; its main
 // vtable is lbl_8009FC70 and its TObject vtable lbl_8009FF30. The six
 // overridden slots are the differences from AShieldVlad's lbl_8009E3A0.
 class AShieldCalamitousVlad : public AShieldVlad {

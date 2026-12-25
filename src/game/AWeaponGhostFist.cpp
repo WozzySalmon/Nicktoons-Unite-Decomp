@@ -1,4 +1,4 @@
-// Unit 0x7F193344-0x7F193C9C (was game/Unk7F193344.cpp): AWeaponGhostFist.
+// Unit 0x7F193344-0x7F193C9C (was game/AWeaponGhostFist.cpp): AWeaponGhostFist.
 
 #include <new>
 #include "game/AWeaponGhostFist.h"

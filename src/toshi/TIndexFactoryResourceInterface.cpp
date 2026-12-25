@@ -1,4 +1,4 @@
-// Unit 0x7F2A49DC-0x7F2A4BBC (was the end of game/Unk7F2A3C18.cpp):
+// Unit 0x7F2A49DC-0x7F2A4BBC (was the end of toshi/TCameraObject.cpp):
 // TIndexFactoryResourceInterface (include/toshi/TIndexFactoryResourceInterface.h),
 // as in OpenBarnyard.
 

@@ -10,10 +10,9 @@
 class AEntityParams;
 class ANTCharEntity;
 
-// A trampoline prop (0x1A0 bytes): its unit, game/Unk7F15C208.cpp, is not
-// decompiled yet. Its TClass parent is AWorldPropAnimated and its main vtable
-// is lbl_80086480. Only the slots and members that APropAnemone's code reads
-// are declared here.
+// A trampoline prop (0x1A0 bytes): its unit is game/APropTramp.cpp. Its TClass
+// parent is AWorldPropAnimated and its main vtable is lbl_80086480. Only the
+// slots and members that APropAnemone's code reads are declared here.
 class APropTramp : public AWorldPropAnimated {
     TDECLARE_CLASS();
 

@@ -7,7 +7,7 @@
 class AGUIMenuSlider;
 class AGUIMenuToggle;
 
-// The in-game options screen (0x150 bytes, game/Unk7F1CAEC0.cpp): two
+// The in-game options screen (0x150 bytes, game/AInGameMenuScreen.cpp): two
 // sliders (volume), two on/off entries and a quit entry. Its vtable is
 // lbl_80099180; the name is its constructor's address.
 class AInGameOptionsScreen;
@@ -70,8 +70,7 @@ public:
     AInGameOptionsScreen *m_pScreen; // 0xAC
 };
 
-// The in-game menu's second screen (0x1BC bytes, vtable lbl_80099278;
-// named after its constructor, fn_7F1CD46C).
+// The in-game menu's second screen (0x1BC bytes, vtable lbl_80099278).
 class AInGamePlayerScreen : public AInGameMenuScreen {
 public:
     AInGamePlayerScreen(AInGameMainMenuState *a_pState, TINT a_iFlag);
@@ -98,8 +97,7 @@ public:
     TINT m_iSavedHudFlags;              // 0x1B8
 };
 
-// The in-game menu's third screen (vtable lbl_80099358; named after its
-// constructor, fn_7F1CDE44).
+// The in-game menu's third screen (vtable lbl_80099358).
 class AInGamePauseScreen : public AInGameMenuScreen {
 public:
     AInGamePauseScreen(AInGameMainMenuState *a_pState);

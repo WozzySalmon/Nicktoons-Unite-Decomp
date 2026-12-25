@@ -1,4 +1,4 @@
-// Unit 0x7F292AE8-0x7F293CE8 (was game/Unk7F292AE8.cpp): TMatrix44
+// Unit 0x7F292AE8-0x7F293CE8 (was toshi/TMatrix44.cpp): TMatrix44
 // (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). LookAtDirection
 // (LookAtDirection) sets the three rows with the inline SetBasisVector, as
 // OpenToshi does.

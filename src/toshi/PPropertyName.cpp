@@ -1,4 +1,4 @@
-// Unit 0x7F2869F8-0x7F287130 (was game/Unk7F2869F8.cpp): OpenBarnyard's
+// Unit 0x7F2869F8-0x7F287130 (was toshi/PPropertyName.cpp): OpenBarnyard's
 // PPropertyName.cpp without the comparison operators the game didn't keep.
 
 #include <new>

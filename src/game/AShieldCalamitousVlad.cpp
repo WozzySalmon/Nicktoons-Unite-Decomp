@@ -1,6 +1,6 @@
 // Unit 0x7F1F429C-0x7F1F4734: AShieldCalamitousVlad
 // (include/game/AShieldCalamitousVlad.h). Its parent AShieldVlad is in
-// game/Unk7F1F1AF4.cpp; the Calamitous boss is in game/Unk7F11399C.cpp.
+// game/ABobShieldImpact.cpp; the Calamitous boss is in game/ACalamitous.cpp.
 
 #include <new>
 // The original has TRenderName.h's "" and "[ERROR] ..." after "bad_alloc".

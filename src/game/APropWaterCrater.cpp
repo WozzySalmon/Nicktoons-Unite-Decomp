@@ -1,4 +1,4 @@
-// Unit 0x7F13C34C-0x7F13CC30 (was game/Unk7F13C34C.cpp): APropWaterCrater
+// Unit 0x7F13C34C-0x7F13CC30 (was game/APropWaterCrater.cpp): APropWaterCrater
 // (include/game/APropWaterCrater.h).
 
 #include <new>

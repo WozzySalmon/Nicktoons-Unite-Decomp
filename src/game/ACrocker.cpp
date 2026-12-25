@@ -1,4 +1,4 @@
-// Unit 0x7F10AF08-0x7F111658 (was game/Unk7F10AF08.cpp): ACrocker.
+// Unit 0x7F10AF08-0x7F111658 (was game/ACrocker.cpp): ACrocker.
 // The wand-wielding boss. The stage changes the pattern of power drains,
 // missiles, toy blasts and grunt spawns; the wand has bone-attached effects.
 #include <new>

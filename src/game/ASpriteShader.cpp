@@ -1,4 +1,4 @@
-// Unit 0x7F04A5A8-0x7F04BF88 (was game/Unk7F04A5A8.cpp): the sprite
+// Unit 0x7F04A5A8-0x7F04BF88 (was game/ASpriteShader.cpp): the sprite
 // shader, its material and its mesh (include/game/ASpriteShader.h,
 // ASpriteMaterial.h, ASpriteMesh.h), in one file. The platform's classes
 // derive from these in game/ASpriteShaderHAL.cpp.

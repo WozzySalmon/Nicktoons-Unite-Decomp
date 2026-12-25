@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TPlane.h"
 
-// TMath::TriangleNormalCounterClockwise (in game/Unk7F28F5D8.cpp, not
+// TMath::TriangleNormalCounterClockwise (in toshi/TMath.cpp, not
 // identified yet): the normalised cross product of the two edges from
 // a_rcVertex1.
 void TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2, const TVector3 &a_rcVertex3) __asm__("TriangleNormalCounterClockwise__5TMathR8TVector3RC8TVector3N22");

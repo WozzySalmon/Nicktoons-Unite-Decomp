@@ -1,4 +1,4 @@
-// Unit 0x7F2A7224-0x7F2A73BC (was game/Unk7F2A7224.cpp): TTextureResource,
+// Unit 0x7F2A7224-0x7F2A73BC (was toshi/TTextureResource.cpp): TTextureResource,
 // OpenBarnyard's TTexture (include/toshi/TTextureResource.h). Its
 // constructor isn't in the game.
 

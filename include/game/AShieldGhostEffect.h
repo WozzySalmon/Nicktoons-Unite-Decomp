@@ -7,9 +7,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-// The small "fx_dpshieldghost" effect (8 bytes) the Danny shield keeps three
-// of at 0x180. Its functions are in AShieldGhostEffect.cpp; the names are the
-// addresses because no Toshi decomp has them. The model is counted.
+// The small "fx_dpshieldghost" effect (8 bytes) the Danny shield keeps three of
+// at 0x180. Its functions are in AShieldGhostEffect.cpp. The model is counted.
 class AShieldGhostEffect {
 public:
     AShieldGhostEffect();

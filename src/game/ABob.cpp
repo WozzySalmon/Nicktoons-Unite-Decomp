@@ -1,4 +1,4 @@
-// Unit 0x7F08B5CC-0x7F090440 (was game/Unk7F08B5CC.cpp): ABob.
+// Unit 0x7F08B5CC-0x7F090440 (was game/ABob.cpp): ABob.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"

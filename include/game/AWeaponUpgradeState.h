@@ -27,7 +27,7 @@ class AWeaponUpgradeState;
 // T2GUIPolygon is in game/T2GUIPolygon.h.
 
 // The 0xEC-byte elements the state puts at 0x60 (code in
-// game/Unk7F1CAEC0.cpp). Base T2GUIElement's virtuals are slots 1-11;
+// game/AInGameMenuScreen.cpp). Base T2GUIElement's virtuals are slots 1-11;
 // AUpgradePanel adds slots 12-14, this class implements Unk11 and Unk13 and
 // adds a pure slot 15.
 class AUpgradeMenuPanel : public AUpgradePanel {
@@ -69,7 +69,7 @@ public:
 };
 
 // The two variants (vtables at 0x80099850 and 0x800997C8; code in
-// game/Unk7F1CAEC0.cpp). Their constructors are inlined where they are
+// game/AInGameMenuScreen.cpp). Their constructors are inlined where they are
 // used; TSTRIPPED keeps ProDG's out-of-line copies (written in the vtables'
 // unit) out of the code, as in the original.
 class AUpgradeMainPanel : public AUpgradeMenuPanel {
@@ -122,14 +122,13 @@ public:
     TINT m_iLeaving;                // 0x7C: 1 once the screen is being left
 };
 
-// Free helpers in other units, named after their addresses.
+// Free helpers in other units.
 void RemoveSelf() __asm__("RemoveSelf__10AGameState");
 void TMath_NormaliseAngle(TFLOAT *a_pfValue) __asm__("NormaliseAngle__5TMathRf");
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
-// The weapon-upgrade menu state (0x78 bytes), a Goddard game state. Its
-// virtual functions are the overrides in slots 7, 15-17, 20-21 and 24;
-// the rest keep their addresses' names. The code is in
+// The weapon-upgrade menu state (0x78 bytes), a Goddard game state. Its virtual
+// functions are the overrides in slots 7, 15-17, 20-21 and 24. The code is in
 // src/game/AWeaponUpgradeState.cpp.
 class AWeaponUpgradeState : public ANTGameState {
     TDECLARE_CLASS();

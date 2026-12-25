@@ -1,4 +1,4 @@
-// Unit 0x7F12378C-0x7F1240DC (was game/Unk7F12378C.cpp): AParticleEffectTrigger
+// Unit 0x7F12378C-0x7F1240DC (was game/AParticleEffectTrigger.cpp): AParticleEffectTrigger
 // (include/game/AParticleEffectTrigger.h).
 
 #include <new>

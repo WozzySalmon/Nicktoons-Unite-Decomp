@@ -1,4 +1,4 @@
-// Unit 0x7F230D0C-0x7F2312C4 (was game/Unk7F230D0C.cpp): AParticleEmitSphere
+// Unit 0x7F230D0C-0x7F2312C4 (was game/AParticleEmitSphere.cpp): AParticleEmitSphere
 // (include/game/AParticleEmitSphere.h).
 
 #include <new>

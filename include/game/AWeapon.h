@@ -7,9 +7,9 @@
 
 class TVector4;
 
-// Base class of the weapons (0x10 bytes), in game/AWeapon.cpp. The virtual
-// functions keep their addresses' names: neither Toshi decomp has this class,
-// and the argument types come from the code and the subclasses' overrides.
+// Base class of the weapons (0x10 bytes), in game/AWeapon.cpp. Neither Toshi
+// decomp has this class; the argument types come from the code and the
+// subclasses' overrides.
 class AWeapon : public TObject {
     TDECLARE_CLASS();
 

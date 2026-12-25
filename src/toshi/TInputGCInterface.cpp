@@ -1,4 +1,4 @@
-// Unit 0x7F2ABC10-0x7F2ABEBC (was game/Unk7F2ABC10.cpp): TInputGCInterface
+// Unit 0x7F2ABC10-0x7F2ABEBC (was toshi/TInputGCInterface.cpp): TInputGCInterface
 // (include/toshi/TInputGCInterface.h).
 
 #include <new>

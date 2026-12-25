@@ -66,8 +66,7 @@ public:
     ASaveFile *m_pMemory;   // 0xB0
 };
 
-// The state that saves and loads a Goddard game (0x6C bytes). Its own
-// functions keep their addresses' names. The code is in
+// The state that saves and loads a Goddard game (0x6C bytes). The code is in
 // src/game/AGoddardSaveState.cpp.
 class AGoddardSaveState : public ANTGameState {
     TDECLARE_CLASS();

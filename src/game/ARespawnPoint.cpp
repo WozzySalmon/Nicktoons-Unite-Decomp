@@ -1,4 +1,4 @@
-// Unit 0x7F1603D4-0x7F1605DC (was game/Unk7F1603D4.cpp): ARespawnPoint
+// Unit 0x7F1603D4-0x7F1605DC (was game/ARespawnPoint.cpp): ARespawnPoint
 // (include/game/ARespawnPoint.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F128C9C-0x7F129738 (was game/Unk7F128C9C.cpp): APropCrockerValve
+// Unit 0x7F128C9C-0x7F129738 (was game/APropCrockerValve.cpp): APropCrockerValve
 // (include/game/APropCrockerValve.h). The prop raises Crocker's shield when a
 // player is near it.
 #include <new>
@@ -22,7 +22,7 @@ extern const TFLOAT g_fTwoPi;
 // A static vector of AWorldPropAnimated's unit (0x8012A6D0).
 extern TVector4 g_vPropPulseColour;
 
-// Free functions in units that are still the original's code.
+// Free functions in other units.
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS(APropCrockerValve, ANTWorldEntityAnimated, 0x10000, 16);

@@ -564,7 +564,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `if (...) break;` and everything before it ends up in TEST. A block such
   as `{ i = -1; break; }` is not a conditional jump to the end, so the
   rotation runs on to a later `break` and the layout changes. The voice
-  search `GetFreeCue` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
+  search `GetFreeCue` (game/AGUIAnimatedPicture.cpp) needed `if (i == iLast)
   break;` with the found case as `goto found;` past the `i = -1`.
   The scan stops at insn 30 from the loop's top once an exit is found, so a
   `{ bFound = TTRUE; break; }` in the body is part of the rotated code too

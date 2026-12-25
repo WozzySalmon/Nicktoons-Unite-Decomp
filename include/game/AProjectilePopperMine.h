@@ -9,11 +9,10 @@
 class ANTWorldEntity;
 
 // A 0x80-byte, 16-aligned projectile named by the unit's
-// "AProjectilePopperMine" string: a mine with three models, a countdown and
-// a state machine in m_iMineState. The code is in
+// "AProjectilePopperMine" string: a mine with three models, a countdown and a
+// state machine in m_iMineState. The code is in
 // src/game/AProjectilePopperMine.cpp. The virtual functions keep the names of
-// AProjectile's slots; the new slot and the other functions are named after
-// their addresses.
+// AProjectile's slots.
 class AProjectilePopperMine : public AProjectile {
     TDECLARE_CLASS();
 

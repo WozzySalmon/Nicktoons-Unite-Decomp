@@ -1,4 +1,4 @@
-// Unit 0x7F22DEA4-0x7F22E53C (was game/Unk7F22DEA4.cpp): AParticleColour
+// Unit 0x7F22DEA4-0x7F22E53C (was game/AParticleColour.cpp): AParticleColour
 // (include/game/AParticleColour.h).
 
 #include <new>

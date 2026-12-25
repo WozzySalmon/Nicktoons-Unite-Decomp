@@ -1,4 +1,4 @@
-// Unit 0x7F1AB218-0x7F1AB5C4 (was game/Unk7F1AB218.cpp): ATeleporterHelper
+// Unit 0x7F1AB218-0x7F1AB5C4 (was game/ATeleporterHelper.cpp): ATeleporterHelper
 // (include/game/ATeleporterHelper.h).
 
 #include <new>

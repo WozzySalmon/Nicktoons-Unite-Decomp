@@ -1,4 +1,4 @@
-// Unit 0x7F00879C-0x7F008F88 (was game/Unk7F00879C.cpp): AFrontEndSplashState
+// Unit 0x7F00879C-0x7F008F88 (was game/AFrontEndSplashState.cpp): AFrontEndSplashState
 // (include/game/AFrontEndSplashState.h).
 
 #include <new>
@@ -12,8 +12,7 @@
 #include "toshi/T2Locale.h"
 #include "game/AMenuFont.h"
 
-// The classes AFrontEndSplashState uses, named after their constructors or
-// their instance pointers, with only what it uses.
+// The classes AFrontEndSplashState uses, with only what it uses.
 
 // A text box (0xEC bytes, in game/AGUIFramedText.cpp).
 class AGUIFramedText : public AGUIMenuEntry {
@@ -48,7 +47,7 @@ public:
     static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-// The sound manager (game/Unk7F037D6C.cpp).
+// The sound manager (game/AGUIAnimatedPicture.cpp).
 class ASoundManager {
 public:
     // Plays sound a_iSound?

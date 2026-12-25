@@ -56,8 +56,8 @@ public:
     virtual TBOOL IsDown(Doodad a_iDoodad) const;
 
     // OpenBarnyard's names for these two slots; this game's code doesn't
-    // confirm them (the base ones are empty, and no caller shows
-    // SetVibration's arguments), so they keep their addresses' names.
+    // confirm them (the base ones are empty, and no caller shows SetVibration's
+    // arguments).
     virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown);
     virtual TBOOL WasDown(Doodad a_iDoodad) const;
     virtual TINT GetPortIndex() = 0;

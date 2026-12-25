@@ -1,4 +1,4 @@
-// Unit 0x7F2867F0-0x7F2869F8 (was game/Unk7F2867F0.cpp): PPropertyBlock
+// Unit 0x7F2867F0-0x7F2869F8 (was toshi/PPropertyBlock.cpp): PPropertyBlock
 // (include/toshi/PPropertyBlock.h), as in OpenBarnyard.
 
 #include <new>

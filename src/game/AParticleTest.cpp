@@ -1,4 +1,4 @@
-// Unit 0x7F238528-0x7F238680 (was game/Unk7F238528.cpp): AParticleTest
+// Unit 0x7F238528-0x7F238680 (was game/AParticleTest.cpp): AParticleTest
 // (include/game/AParticleTest.h). The unit has no "bad_alloc" string in
 // .rodata, so it doesn't include <new>.
 

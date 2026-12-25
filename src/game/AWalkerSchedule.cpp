@@ -1,4 +1,4 @@
-// Unit 0x7F0F69C8-0x7F0F73B0 (was game/Unk7F0F69C8.cpp):
+// Unit 0x7F0F69C8-0x7F0F73B0 (was game/AWalkerSchedule.cpp):
 // AWalkerSchedule (include/game/AWalkerSchedule.h).
 
 #include <new>

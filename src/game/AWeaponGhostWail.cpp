@@ -1,4 +1,4 @@
-// Unit 0x7F19421C-0x7F1948BC (was game/Unk7F19421C.cpp): AWeaponGhostWail
+// Unit 0x7F19421C-0x7F1948BC (was game/AWeaponGhostWail.cpp): AWeaponGhostWail
 // (include/game/AWeaponGhostWail.h).
 #include <new>
 // TRenderName.h's "[ERROR]" string follows "bad_alloc" in this unit's .rodata.

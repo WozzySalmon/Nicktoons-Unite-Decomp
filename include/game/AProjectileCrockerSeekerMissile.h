@@ -12,8 +12,8 @@ class AProjectileCrockerSeekerMissile;
 
 // The 0x10-byte second base of the seeker missile. It keeps two distances
 // computed from the projectile's last and current positions and a flag that
-// says whether they have been computed. Its functions keep their addresses'
-// names; its unit is game/AProjectileCrockerSeekerMissile.cpp.
+// says whether they have been computed. Its unit is
+// game/AProjectileCrockerSeekerMissile.cpp.
 class AHomingMissile {
 public:
     AHomingMissile();

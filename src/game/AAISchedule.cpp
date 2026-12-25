@@ -1,4 +1,4 @@
-// Unit 0x7F1C01DC-0x7F1C2378 (was game/Unk7F1C01DC.cpp): AAISchedule and
+// Unit 0x7F1C01DC-0x7F1C2378 (was game/AAISchedule.cpp): AAISchedule and
 // AAISchedulePure (include/game/AAISchedule.h), OpenToshi's
 // Entities/AI/Schedule/AAISchedule.cpp in an older form (no path-build
 // jobs; the behaviour's slots 33 and 34 start the owner's states).
@@ -19,7 +19,7 @@
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 // TTRUE if the owner's state a_iState is a moving one (in
-// game/Unk7F074AB4.cpp).
+// game/AEntityComponentList.cpp).
 TBOOL IsJumpState(TINT a_iState);
 
 typedef AAISchedule::CustomInterruptMap InterruptMap;

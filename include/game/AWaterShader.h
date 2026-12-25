@@ -4,13 +4,12 @@
 #include "toshi/TShader.h"
 #include "toshi/TSingleton.h"
 
-// The water shader (0x34 bytes). No Toshi decomp has it, so its own
-// functions keep their addresses' names and their arguments are unknown;
-// its members aren't used in its unit. No code stores its vtable, its
-// material's or its mesh's. The file defines the shader first (the vtables
-// come out in the reverse order). Its destructor and own functions are
-// inline, emitted after the static initialiser in the order of their
-// definitions below. The code is in src/game/AWaterShader.cpp.
+// The water shader (0x34 bytes). No Toshi decomp has it; the arguments of its
+// own functions are unknown, and its members aren't used in its unit. No code
+// stores its vtable, its material's or its mesh's. The file defines the shader
+// first (the vtables come out in the reverse order). Its destructor and own
+// functions are inline, emitted after the static initialiser in the order of
+// their definitions below. The code is in src/game/AWaterShader.cpp.
 class AWaterShader : public TShader, public TSingleton<AWaterShader> {
     TDECLARE_CLASS();
 

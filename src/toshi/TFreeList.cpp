@@ -1,4 +1,4 @@
-// Unit 0x7F28E91C-0x7F28EBC8 (split from game/Unk7F28DF4C.cpp): Toshi's free
+// Unit 0x7F28E91C-0x7F28EBC8 (split from toshi/TBoundingBox.cpp): Toshi's free
 // list (OpenJPOG's TFreeList.cpp without the free counts), with a global chain
 // of every list.
 

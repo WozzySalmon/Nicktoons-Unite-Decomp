@@ -1,4 +1,4 @@
-// Unit 0x7F18A464-0x7F18ADD0 (was game/Unk7F18A464.cpp): AProjectileWaterSpray
+// Unit 0x7F18A464-0x7F18ADD0 (was game/AProjectileWaterSpray.cpp): AProjectileWaterSpray
 // (include/game/AProjectileWaterSpray.h).
 
 #include <new>

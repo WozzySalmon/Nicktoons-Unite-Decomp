@@ -1,4 +1,4 @@
-// Unit 0x7F1896A4-0x7F18A464 (was game/Unk7F1896A4.cpp): AProjectileWaterCannon.
+// Unit 0x7F1896A4-0x7F18A464 (was game/AProjectileWaterCannon.cpp): AProjectileWaterCannon.
 
 #include <new>
 #include "toshi/TTextureFactory.h"

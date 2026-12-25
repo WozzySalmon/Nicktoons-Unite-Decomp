@@ -1,4 +1,4 @@
-// Unit 0x7F2AF4A0-0x7F2AF70C (was the start of game/Unk7F2AF4A0.cpp):
+// Unit 0x7F2AF4A0-0x7F2AF70C (was the start of toshi/T2Locale.cpp):
 // T2Locale (include/toshi/T2Locale.h), OpenToshi's (de Blob) without the
 // game hooks in GetString.
 

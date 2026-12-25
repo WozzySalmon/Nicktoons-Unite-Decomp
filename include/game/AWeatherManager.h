@@ -17,7 +17,7 @@ struct AWeatherEmitterTimer {
     TFLOAT m_fTimer; // 0x4
 };
 
-// The 0x90-byte owner of fifteen timed targets, a TSingleton; the functions keep their addresses' names.
+// The 0x90-byte owner of fifteen timed targets, a TSingleton.
 class AWeatherManager : public TSingleton<AWeatherManager> {
 public:
     AWeatherManager();

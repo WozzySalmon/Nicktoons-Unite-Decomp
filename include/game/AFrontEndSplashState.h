@@ -6,10 +6,9 @@
 
 class AGUIFramedText;
 
-// The start screen (0x14C bytes): plays the intro movie, then shows the
-// start screen picture and a text for 30 seconds; command 7 there opens
-// the main menu. The new functions keep their addresses' names. The code
-// is in src/game/AFrontEndSplashState.cpp.
+// The start screen (0x14C bytes): plays the intro movie, then shows the start
+// screen picture and a text for 30 seconds; command 7 there opens the main
+// menu. The code is in src/game/AFrontEndSplashState.cpp.
 class AFrontEndSplashState : public AFrontEndState {
     TDECLARE_CLASS();
 

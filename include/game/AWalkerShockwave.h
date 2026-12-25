@@ -12,7 +12,7 @@ class ANamedAnimation;
 // A walking shockwave (0x170 bytes): it is made for a shield effect, keeps
 // the model at 0x15C and animates it while it searches the players for a
 // shield of the type given at 0x160. The code is in
-// src/game/AWalkerShockwave.cpp (was game/Unk7F1EB0BC.cpp). Its main vtable
+// src/game/AWalkerShockwave.cpp (was game/AWalkerShockwave.cpp). Its main vtable
 // is lbl_8009C928 and its TObject vtable lbl_8009CBB8.
 class AWalkerShockwave : public ANTWorldEntityAnimated {
     TDECLARE_CLASS();

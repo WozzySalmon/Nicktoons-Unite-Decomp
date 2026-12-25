@@ -1,4 +1,4 @@
-// Unit 0x7F193E84-0x7F19421C (was game/Unk7F193E84.cpp): AWeaponGhostPhaseable
+// Unit 0x7F193E84-0x7F19421C (was game/AWeaponGhostPhaseable.cpp): AWeaponGhostPhaseable
 // (include/game/AWeaponGhostPhaseable.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F1891C8-0x7F1896A4 (was game/Unk7F1891C8.cpp): AProjectileRemedy
+// Unit 0x7F1891C8-0x7F1896A4 (was game/AProjectileRemedy.cpp): AProjectileRemedy
 // (include/game/AProjectileRemedy.h).
 
 #include <new>

@@ -11,8 +11,8 @@
 // A 0xD0-byte projectile named by the unit's "AProjectileAirBlastGrenade"
 // string: a Jimmy air-blast grenade with a sphere and a glow model, an air
 // blast effect, and two update stages (flying and falling). The code is in
-// src/game/AProjectileAirBlastGrenade.cpp. The virtual functions keep the
-// names of AProjectile's slots; the others keep their addresses' names.
+// src/game/AProjectileAirBlastGrenade.cpp. The virtual functions keep the names
+// of AProjectile's slots.
 class AProjectileAirBlastGrenade : public AProjectile {
     TDECLARE_CLASS();
 

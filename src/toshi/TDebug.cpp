@@ -1,4 +1,4 @@
-// Unit 0x7F28E518-0x7F28E5DC (split from game/Unk7F28E518.cpp): Toshi's
+// Unit 0x7F28E518-0x7F28E5DC (split from toshi/TDebug.cpp): Toshi's
 // debug print, as in OpenBarnyard (TDebug_FinalPrintf).
 
 #include <new>

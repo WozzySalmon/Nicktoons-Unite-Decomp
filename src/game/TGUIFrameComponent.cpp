@@ -1,4 +1,4 @@
-// Unit 0x7F27C82C-0x7F27DB0C (was game/Unk7F27C82C.cpp): TGUIFrameComponent
+// Unit 0x7F27C82C-0x7F27DB0C (was game/TGUIFrameComponent.cpp): TGUIFrameComponent
 // (include/toshi/TGUIFrameComponent.h), the "3x3 Frame" GUI component.
 #include <new>
 

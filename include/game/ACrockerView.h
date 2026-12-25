@@ -4,9 +4,7 @@
 #include "toshi/Defines.h"
 
 // The object stored at AProjectileCrockerSpawnGrunt+0x40: only the two fields
-// the projectile's update reads are known. Its own unit is still the
-// original's code, so it keeps the address of the function that reads it as
-// its name.
+// the projectile's update reads are known.
 class ACrockerView {
 public:
     TUINT8 m_aUnk00[0x30];

@@ -1,4 +1,4 @@
-// Unit 0x7F155BD0-0x7F15648C (was game/Unk7F155BD0.cpp): ATriggerCounter
+// Unit 0x7F155BD0-0x7F15648C (was game/ATriggerCounter.cpp): ATriggerCounter
 // (include/game/ATriggerCounter.h).
 
 #include <new>

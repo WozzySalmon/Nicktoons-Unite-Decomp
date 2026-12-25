@@ -53,7 +53,7 @@ public:
     virtual TINT IsKnockedDown(); // slot 158: fn_7F11A71C
     virtual TFLOAT GetBossHealthFraction(); // slot 179: fn_7F11A714
 
-    // Non-virtual functions, named after the address of their original code.
+    // Non-virtual functions.
     void MoveToCurrentCharacter();
     static void UpdateAttachmentsCallback(void *a_pArg);
     class APlayerEntity *FindClosestFreePlayer();

@@ -1,4 +1,4 @@
-// Unit 0x7F04BF88-0x7F04C7F8 (was game/Unk7F04BF88.cpp): the GameCube sprite
+// Unit 0x7F04BF88-0x7F04C7F8 (was game/ASpriteShaderHAL.cpp): the GameCube sprite
 // shader, its material and its mesh (include/game/ASpriteShaderHAL.h).
 
 #include <new>

@@ -17,7 +17,7 @@ class AWalkerEvent;
 // owns two shockwaves, a shield, a movement helper, an attack state block
 // and a camera/search effect. Its main vtable is lbl_8006ABF0, the
 // ATriggerUtil base's lbl_8006ABD0 and its TObject vtable lbl_8006B198.
-// The code is in src/game/AWalker.cpp (was game/Unk7F0F25A8.cpp).
+// The code is in src/game/AWalker.cpp (was game/AWalker.cpp).
 class AWalker : public AEnemyBoss {
     TDECLARE_CLASS();
 

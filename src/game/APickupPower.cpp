@@ -1,4 +1,4 @@
-// Unit 0x7F14717C-0x7F14746C (game/Unk7F14717C.cpp): APickupPower.
+// Unit 0x7F14717C-0x7F14746C (game/APickupPower.cpp): APickupPower.
 
 #include <new>
 #include "toshi/TRenderName.h" // its inline SetName puts "[ERROR] ..." in .rodata

@@ -1,4 +1,4 @@
-// Unit 0x7F170D7C-0x7F1720E8 (was game/Unk7F170D7C.cpp):
+// Unit 0x7F170D7C-0x7F1720E8 (was game/AProjectileCrockerToyBlast.cpp):
 // AProjectileCrockerToyBlast (include/game/AProjectileCrockerToyBlast.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F2965EC-0x7F296B00 (split from game/Unk7F295128.cpp): the
+// Unit 0x7F2965EC-0x7F296B00 (split from toshi/TRandom.cpp): the
 // scheduler's task, as in OpenBarnyard.
 
 #include <new>

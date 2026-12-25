@@ -1,4 +1,4 @@
-// Unit 0x7F22D138-0x7F22D41C (was game/Unk7F22D138.cpp): AParticleAffector
+// Unit 0x7F22D138-0x7F22D41C (was game/AParticleAffector.cpp): AParticleAffector
 // (include/game/AParticleAffector.h).
 
 #include <new>

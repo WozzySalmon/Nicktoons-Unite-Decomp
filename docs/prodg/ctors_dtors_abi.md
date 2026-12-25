@@ -10,7 +10,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   destructors before the base's `ms_pSingleton = TNULL`: list members that
   clear themselves (`T2SList`, `~T2SList() { Clear(); }`), not `Clear()`
   calls written in the body (those leave `li r0,0` next to the store).
-  (game/Unk7F055728.cpp `_._18AStaticMeshManager`, game/Unk7F037D6C.cpp.)
+  (game/ARenderer.cpp `_._18AStaticMeshManager`, game/AGUIAnimatedPicture.cpp.)
 
 <!-- archive: L114-L119 -->
 - **Constructors return `this`:** `m_p = new T; if (!m_p->Init()) return;`

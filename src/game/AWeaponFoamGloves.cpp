@@ -1,4 +1,4 @@
-// Unit 0x7F18FBD8-0x7F191D90 (was game/Unk7F18FBD8.cpp): AWeaponFoamGloves
+// Unit 0x7F18FBD8-0x7F191D90 (was game/AWeaponFoamGloves.cpp): AWeaponFoamGloves
 // (include/game/AWeaponFoamGloves.h).
 
 #include <new>

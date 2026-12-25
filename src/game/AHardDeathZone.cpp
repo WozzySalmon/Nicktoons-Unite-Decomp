@@ -1,4 +1,4 @@
-// Unit 0x7F15FB5C-0x7F1603D4 (was game/Unk7F15FB5C.cpp): AHardDeathZone.
+// Unit 0x7F15FB5C-0x7F1603D4 (was game/AHardDeathZone.cpp): AHardDeathZone.
 // The strings after "bad_alloc" in this unit's .rodata come from
 // TTextureFactory.h, as in game/AParticleGravity.cpp.
 #include <new>

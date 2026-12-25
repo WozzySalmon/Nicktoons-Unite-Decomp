@@ -12,11 +12,11 @@ inline TFLOAT AAIScheduleManager::GetTaskTimeLimit() const
     return 0.0f;
 }
 
-// The two schedule base classes, both in game/Unk7F1C01DC.cpp (not
-// decompiled yet). AAISchedulePure (0x18 bytes, no runtime class) adds no
-// data to ANTEntityComponent; its vtable is never stored (AAISchedule's
-// constructor overwrites it), so the slots it introduces can't be told
-// apart from AAISchedule's and are all declared in AAISchedule.
+// The two schedule base classes, both in game/AAISchedule.cpp. AAISchedulePure
+// (0x18 bytes, no runtime class) adds no data to ANTEntityComponent; its vtable
+// is never stored (AAISchedule's constructor overwrites it), so the slots it
+// introduces can't be told apart from AAISchedule's and are all declared in
+// AAISchedule.
 class AAISchedulePure : public ANTEntityComponent {
     TDECLARE_CLASS();
 
@@ -48,11 +48,10 @@ struct AAIScheduleComparator {
 };
 
 // A schedule (0x40 bytes, OpenToshi's AAISchedule): APlayerSchedule and
-// AEnemySchedule derive from it. It runs the tasks of the current schedule
-// (the manager at 0x18 keeps the task table and the task's time) and asks
-// the behaviour at 0x20 to pick a new one when it is over. Its vtable is
-// _vt.11AAISchedule; the slots keep their address names (11-17 are new). The
-// code is in src/game/AAISchedule.cpp.
+// AEnemySchedule derive from it. It runs the tasks of the current schedule (the
+// manager at 0x18 keeps the task table and the task's time) and asks the
+// behaviour at 0x20 to pick a new one when it is over. Its vtable is
+// _vt.11AAISchedule. The code is in src/game/AAISchedule.cpp.
 class AAISchedule : public AAISchedulePure {
     TDECLARE_CLASS();
 

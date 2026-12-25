@@ -1,4 +1,4 @@
-// Unit 0x7F28E3DC-0x7F28E518 (split from game/Unk7F28E3DC.cpp): Toshi's bit
+// Unit 0x7F28E3DC-0x7F28E518 (split from toshi/TBitArray.cpp): Toshi's bit
 // array, as in OpenBarnyard.
 
 #include <new>

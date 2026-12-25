@@ -1,4 +1,4 @@
-// Unit 0x7F17BA28-0x7F17DB40 (was game/Unk7F17BA28.cpp): AProjectileDoodleBob
+// Unit 0x7F17BA28-0x7F17DB40 (was game/AProjectileDoodleBob.cpp): AProjectileDoodleBob
 // (include/game/AProjectileDoodleBob.h).
 #include <new>
 // The original's .rodata has TTextureFactory's strings after "bad_alloc",
@@ -36,7 +36,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Free functions in game/ADoodleLure.cpp, which keeps the original's code.
 
-// The vector template's functions (game/Unk7F138780.cpp).
+// The vector template's functions (game/APropStamper.cpp).
 
 // A proximity test on an entity (game/ADirectionHelpers.cpp).
 

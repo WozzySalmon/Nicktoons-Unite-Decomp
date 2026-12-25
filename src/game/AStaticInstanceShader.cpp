@@ -1,4 +1,4 @@
-// Unit 0x7F04F180-0x7F04F4F8 (was game/Unk7F04F180.cpp): the static
+// Unit 0x7F04F180-0x7F04F4F8 (was game/AStaticInstanceShader.cpp): the static
 // instance shader, its material and its mesh
 // (include/game/AStaticInstanceShader.h), in one file.
 

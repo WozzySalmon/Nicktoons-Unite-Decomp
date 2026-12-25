@@ -15,9 +15,8 @@ enum BASISVECTOR {
     BASISVECTOR_TRANSLATION
 };
 
-// Toshi's 4x4 matrix (0x40 bytes), as in OpenToshi (de Blob). The code is
-// in src/toshi/TMatrix44.cpp, in the order of the declarations below; the
-// functions not verified yet keep their address names.
+// Toshi's 4x4 matrix (0x40 bytes), as in OpenToshi (de Blob). The code is in
+// src/toshi/TMatrix44.cpp, in the order of the declarations below.
 class TMatrix44 {
 public:
     // Defined first: GCC 2.95 doesn't inline a member function into an

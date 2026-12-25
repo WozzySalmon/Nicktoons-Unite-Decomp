@@ -1,4 +1,4 @@
-// Unit 0x7F23D16C-0x7F23EF68 (was game/Unk7F23D16C.cpp): ASSeqState
+// Unit 0x7F23D16C-0x7F23EF68 (was game/ASSeqState.cpp): ASSeqState
 // (include/game/ASSeqState.h), the state that plays a scripted sequence.
 
 #include <new>

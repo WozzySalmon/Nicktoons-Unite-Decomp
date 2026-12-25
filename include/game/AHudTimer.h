@@ -3,9 +3,8 @@
 
 #include "game/T2GUIElement.h"
 
-// The 0x68-byte object embedded in ASSeqState at 0xD0: a GUI element that
-// owns the chapter title (fn_7F218D74) and a fading overlay. Its unit is
-// still the original's code; the functions keep their addresses' names.
+// The 0x68-byte object embedded in ASSeqState at 0xD0: a GUI element that owns
+// the chapter title (fn_7F218D74) and a fading overlay.
 class T2GUITextBox;
 class T2GUITextBox;
 class AHudTimer : public T2GUIElement {

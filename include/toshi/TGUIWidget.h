@@ -134,8 +134,7 @@ public:
     virtual PropertySet *GetPropertyInfoOrderedSet() const;
     virtual void *GetWidgetInfo(); // slot 12
 
-    // Slots 13-43, from OpenBarnyard's TGUIWidget.h; the ones this game does
-    // not name keep their addresses.
+    // Slots 13-43, from OpenBarnyard's TGUIWidget.h.
     virtual void ResetParameters();
     virtual TGUIWidget *Clone() const = 0; // slot 14, pure in this game
     // Sets the unknown flag at 0x90 of the widget and its descendants.

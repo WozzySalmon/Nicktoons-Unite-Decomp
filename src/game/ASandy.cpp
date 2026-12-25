@@ -1,4 +1,4 @@
-// Unit 0x7F0A87F4-0x7F0A9A08 (was game/Unk7F0A87F4.cpp): ASandy
+// Unit 0x7F0A87F4-0x7F0A9A08 (was game/ASandy.cpp): ASandy
 // (include/game/ASandy.h).
 
 #include <new>

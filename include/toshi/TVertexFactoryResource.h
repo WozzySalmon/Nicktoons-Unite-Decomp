@@ -5,7 +5,7 @@
 
 // The GameCube vertex factory: it overrides Create and makes vertex pools
 // through the renderer, as OpenBarnyard's and OpenJPOG's platform factories
-// do. The code is in game/Unk7F2B38EC.cpp.
+// do. The code is in toshi/TGCBuffer.cpp.
 class TVertexFactoryResource : public TVertexFactoryResourceInterface {
     TDECLARE_CLASS();
 

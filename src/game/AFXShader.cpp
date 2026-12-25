@@ -1,4 +1,4 @@
-// Unit 0x7F04F4F8-0x7F04F9F8 (was game/Unk7F04F4F8.cpp): the effects
+// Unit 0x7F04F4F8-0x7F04F9F8 (was game/AFXShader.cpp): the effects
 // shader, its material and its mesh (include/game/AFXShader.h), in one file.
 
 #include <new>

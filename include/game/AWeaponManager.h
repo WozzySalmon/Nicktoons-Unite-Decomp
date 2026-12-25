@@ -8,9 +8,8 @@
 class AGameProgress;
 
 // The weapon-state manager (0x520 bytes), a TSingleton (pointer at
-// lbl_80195C40).
-// Its vtable pointer is at 0x51C, after the two blocks of data. Its functions
-// keep their addresses' names; their code is in src/game/AWeaponPhaseShift.cpp.
+// lbl_80195C40). Its vtable pointer is at 0x51C, after the two blocks of data.
+// Their code is in src/game/AWeaponPhaseShift.cpp.
 class AWeaponManager : public TSingleton<AWeaponManager> {
 public:
     AWeaponManager();

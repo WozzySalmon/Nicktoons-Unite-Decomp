@@ -10,9 +10,8 @@ class AParticleEmitterType;
 
 // Changes particles (0x14 bytes, abstract): the base of AParticleAlpha,
 // AParticleAttractor, AParticleColour, AParticleDrag, AParticleGravity and
-// AParticleScale. No Toshi decomp has it, so the new functions keep their
-// addresses' names, and the C++ names are guesses. The code is in
-// src/game/AParticleAffector.cpp.
+// AParticleScale. No Toshi decomp has it, so the names are guesses. The code is
+// in src/game/AParticleAffector.cpp.
 class AParticleAffector : public TObject {
     TDECLARE_CLASS();
 
@@ -22,7 +21,7 @@ public:
 
     // Reads the affector's properties, and makes its test from the
     // optional "Test" block (an AParticleTest named by its "ClassName").
-    // The emitter type that reads the affector (game/Unk7F231408.cpp's
+    // The emitter type that reads the affector (game/AParticleEmitter.cpp's
     // AParticleEmitterType::Create) passes itself: kept at 0x10 and passed on to the test.
     virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     // Changes a particle (the subclasses check the test first).

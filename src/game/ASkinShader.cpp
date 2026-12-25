@@ -1,4 +1,4 @@
-// Unit 0x7F0484D0-0x7F0489D4 (was game/Unk7F0484D0.cpp): the skin shader,
+// Unit 0x7F0484D0-0x7F0489D4 (was game/ASkinShader.cpp): the skin shader,
 // its material and its mesh (include/game/ASkinShader.h), in one file: the
 // code of game/AFXShader.cpp.
 

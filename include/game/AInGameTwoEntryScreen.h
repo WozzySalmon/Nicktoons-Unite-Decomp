@@ -4,10 +4,9 @@
 #include "game/AInGameMenuScreen.h"
 
 // Five screens of the in-game (pause) menu, each in its own file before
-// game/AInGameMainMenuState.cpp (0x7F1C84DC-0x7F1C9F80; every file has its
-// own "bad_alloc"). They are TUnk7F1CAEC0s; the names are the addresses of
-// their first functions. A screen passes the address of m_pSelf (0x120) as
-// its entries' callback data, so a callback gets the screen back.
+// game/AInGameMainMenuState.cpp (0x7F1C84DC-0x7F1C9F80; every file has its own
+// "bad_alloc"). A screen passes the address of m_pSelf (0x120) as its entries'
+// callback data, so a callback gets the screen back.
 
 // A two-entry screen (0x7F1C84DC). No retained code builds one.
 class AInGameTwoEntryScreen : public AInGameMenuScreen {

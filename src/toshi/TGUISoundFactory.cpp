@@ -1,4 +1,4 @@
-// Unit 0x7F268718-0x7F268898 (was game/Unk7F268718.cpp): TGUISoundFactory
+// Unit 0x7F268718-0x7F268898 (was toshi/TGUISoundFactory.cpp): TGUISoundFactory
 // (include/toshi/TGUISoundFactory.h), as in OpenBarnyard.
 
 #include <new>

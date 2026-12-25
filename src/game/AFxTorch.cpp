@@ -1,4 +1,4 @@
-// Unit 0x7F122D24-0x7F12378C (was game/Unk7F122D24.cpp): AFxTorch.
+// Unit 0x7F122D24-0x7F12378C (was game/AFxTorch.cpp): AFxTorch.
 
 #include <new>
 // The original's .rodata has these strings after "bad_alloc", and no code

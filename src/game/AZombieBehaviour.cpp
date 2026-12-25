@@ -1,4 +1,4 @@
-// Unit 0x7F1A6730-0x7F1A6F54 (was game/Unk7F1A6730.cpp): AZombieBehaviour
+// Unit 0x7F1A6730-0x7F1A6F54 (was game/AZombieBehaviour.cpp): AZombieBehaviour
 // (include/game/AZombieBehaviour.h).
 
 #include <new>

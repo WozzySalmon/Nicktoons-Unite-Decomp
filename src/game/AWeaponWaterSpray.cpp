@@ -1,4 +1,4 @@
-// Unit 0x7F19C7C0-0x7F19D478 (was game/Unk7F19C7C0.cpp): AWeaponWaterSpray
+// Unit 0x7F19C7C0-0x7F19D478 (was game/AWeaponWaterSpray.cpp): AWeaponWaterSpray
 // (include/game/AWeaponWaterSpray.h), Jimmy's water spray.
 
 #include <new>

@@ -19,9 +19,8 @@ extern TBOOL (*g_pfnIsVisible)(void *) __asm__("_12T2GUIElement.ms_pfnIsVisible"
 
 // The scripted-sequence state (0x3AC bytes). Its constructor takes the
 // sequence's name and a flag; the code is in src/game/ASSeqState.cpp (was
-// game/Unk7F23D16C.cpp). The virtual overrides keep their parents' names.
-// The other functions keep their addresses' names; those that are inline in
-// the original are defined after the class.
+// game/ASSeqState.cpp). The virtual overrides keep their parents' names. The
+// functions that are inline in the original are defined after the class.
 class ASSeqState : public ANTGameState, public TSingleton<ASSeqState> {
     TDECLARE_CLASS();
 

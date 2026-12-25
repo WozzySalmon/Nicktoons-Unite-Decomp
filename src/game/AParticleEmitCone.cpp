@@ -1,4 +1,4 @@
-// Unit 0x7F22F9FC-0x7F22FFEC (was game/Unk7F22F9FC.cpp): AParticleEmitCone
+// Unit 0x7F22F9FC-0x7F22FFEC (was game/AParticleEmitCone.cpp): AParticleEmitCone
 // (include/game/AParticleEmitCone.h).
 
 #include <new>

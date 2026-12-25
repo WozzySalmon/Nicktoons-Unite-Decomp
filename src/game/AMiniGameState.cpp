@@ -1,4 +1,4 @@
-// Unit 0x7F200984-0x7F200B7C (was game/Unk7F200984.cpp): AMiniGameState
+// Unit 0x7F200984-0x7F200B7C (was game/AMiniGameState.cpp): AMiniGameState
 // (include/game/AMiniGameState.h).
 
 #include <new>

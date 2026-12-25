@@ -15,7 +15,7 @@ class ACollisionModelSet;
 
 // A loaded model with its list of AModelInstance references (0x58 bytes,
 // vtable at 0x54), made from a model file name. Its code is in
-// game/Unk7F055728.cpp (fn_7F05ABDC, the constructor with the first
+// game/ARenderer.cpp (fn_7F05ABDC, the constructor with the first
 // argument, and fn_7F05AD30, the one without). The name is from the
 // address; nothing in the game names it.
 class AModel {

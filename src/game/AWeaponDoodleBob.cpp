@@ -1,4 +1,4 @@
-// Unit 0x7F18ED84-0x7F18F4EC (was game/Unk7F18ED84.cpp): AWeaponDoodleBob
+// Unit 0x7F18ED84-0x7F18F4EC (was game/AWeaponDoodleBob.cpp): AWeaponDoodleBob
 // (include/game/AWeaponDoodleBob.h), DoodleBob's paper-plane weapon.
 
 #include <new>

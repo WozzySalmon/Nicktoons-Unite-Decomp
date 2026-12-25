@@ -1,4 +1,4 @@
-// Unit 0x7F284820-0x7F284E8C (was game/Unk7F284820.cpp):
+// Unit 0x7F284820-0x7F284E8C (was toshi/TGUITextureAnimation.cpp):
 // TGUITextureAnimation (include/toshi/TGUITextureAnimation.h).
 
 #include <new>

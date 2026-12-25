@@ -1,4 +1,4 @@
-// Unit 0x7F17031C-0x7F170D7C (was game/Unk7F17031C.cpp):
+// Unit 0x7F17031C-0x7F170D7C (was game/AProjectileCrockerSpawnGrunt.cpp):
 // AProjectileCrockerSpawnGrunt (include/game/AProjectileCrockerSpawnGrunt.h).
 
 #include <new>

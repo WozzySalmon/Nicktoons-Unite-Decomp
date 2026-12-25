@@ -1,4 +1,4 @@
-// Unit 0x7F2817AC-0x7F281CE0 (was game/Unk7F2817AC.cpp): TGUIDialogBlock,
+// Unit 0x7F2817AC-0x7F281CE0 (was toshi/TGUIDialogBlock.cpp): TGUIDialogBlock,
 // as in OpenBarnyard (TGUI/TGUIDialogBlock.cpp).
 
 #include <new>

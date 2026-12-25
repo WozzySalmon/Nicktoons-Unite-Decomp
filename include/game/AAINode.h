@@ -8,10 +8,9 @@
 
 class AAINode;
 
-// A link between two AI nodes (OpenToshi's AAILink), 0x14 bytes: an
-// element of the network's link list (game/AAINetwork.cpp) and of each
-// node's link vector. Its own functions are in game/AAISteer.cpp and not
-// decompiled yet.
+// A link between two AI nodes (OpenToshi's AAILink), 0x14 bytes: an element of
+// the network's link list (game/AAINetwork.cpp) and of each node's link vector.
+// Its own functions are in game/AAISteer.cpp.
 class AAILink : public T2SList<AAILink>::Node {
 public:
     // m_iMoveType
@@ -53,9 +52,9 @@ public:
     TFLOAT m_fStaleTime; // 0x10: the scheduler's time when it stops being stale
 };
 
-// A node of the AI network (OpenToshi's AAINode), 0x40 bytes: an element
-// of the network's node list (game/AAINetwork.cpp). Its own functions are
-// in game/AAISteer.cpp and not decompiled yet.
+// A node of the AI network (OpenToshi's AAINode), 0x40 bytes: an element of the
+// network's node list (game/AAINetwork.cpp). Its own functions are in
+// game/AAISteer.cpp.
 class AAINode : public T2SList<AAINode>::Node {
 public:
     // m_uiFlags (the path searches' list marks)

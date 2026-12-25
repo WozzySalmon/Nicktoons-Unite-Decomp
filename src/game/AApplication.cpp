@@ -935,7 +935,7 @@ template <> void T2DynamicVector<ATextureLibrary *>::Clear()
     m_iNumElements = 0;
 }
 
-// The sound manager's command list and sample vector (game/Unk7F037D6C.cpp
+// The sound manager's command list and sample vector (game/AGUIAnimatedPicture.cpp
 // calls them).
 template <> ASoundCommand *T2DList<ASoundCommand>::Front() const
 {

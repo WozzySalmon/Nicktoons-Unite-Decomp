@@ -1,4 +1,4 @@
-// Unit 0x7F154964-0x7F154BB0 (was game/Unk7F154964.cpp): APropTriggerReverb
+// Unit 0x7F154964-0x7F154BB0 (was game/APropTriggerReverb.cpp): APropTriggerReverb
 // (include/game/APropTriggerReverb.h). It overrides three virtual functions
 // and changes nothing else about APropTrigger.
 

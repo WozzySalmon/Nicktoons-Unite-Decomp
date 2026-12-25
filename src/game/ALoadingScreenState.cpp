@@ -1,4 +1,4 @@
-// Unit 0x7F0091A0-0x7F009F24 (was game/Unk7F0091A0.cpp): ALoadingScreenState
+// Unit 0x7F0091A0-0x7F009F24 (was game/ALoadingScreenState.cpp): ALoadingScreenState
 // (include/game/ALoadingScreenState.h).
 #include <new>
 #include "toshi/TRenderName.h"

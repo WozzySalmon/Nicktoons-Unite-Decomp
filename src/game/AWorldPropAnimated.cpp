@@ -1,4 +1,4 @@
-// Unit 0x7F13CFA8-0x7F13E6EC (was game/Unk7F13CFA8.cpp): AWorldPropAnimated
+// Unit 0x7F13CFA8-0x7F13E6EC (was game/AWorldPropAnimated.cpp): AWorldPropAnimated
 // (include/game/AWorldPropAnimated.h), the animated sibling of
 // AWorldPropStatic (game/AWorldPropStatic.cpp).
 #include <new>

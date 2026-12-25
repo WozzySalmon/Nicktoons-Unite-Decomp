@@ -1,4 +1,4 @@
-// Unit 0x7F27E5B4-0x7F27ECA8 (was game/Unk7F27E5B4.cpp):
+// Unit 0x7F27E5B4-0x7F27ECA8 (was game/TGUIIconComponent.cpp):
 // TGUIIconComponent, as in OpenBarnyard (Toshi/Source/TGUI/TGUIIconComponent.cpp).
 
 #include <new>

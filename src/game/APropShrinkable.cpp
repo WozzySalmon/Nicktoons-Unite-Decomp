@@ -1,4 +1,4 @@
-// Unit 0x7F16B3A8-0x7F16BF6C (was game/Unk7F16B3A8.cpp): APropShrinkable
+// Unit 0x7F16B3A8-0x7F16BF6C (was game/APropShrinkable.cpp): APropShrinkable
 // (include/game/APropShrinkable.h).
 
 #include <new>

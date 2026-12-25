@@ -1,4 +1,4 @@
-// Unit 0x7F261408-0x7F261908 (was game/Unk7F261408.cpp): the abstract
+// Unit 0x7F261408-0x7F261908 (was toshi/TGUIDisplayContext.cpp): the abstract
 // TGUIDisplayContext (include/toshi/TGUIDisplayContext.h), as in
 // OpenBarnyard's Toshi/Source/TGUI/TGUIDisplayContext.cpp.
 

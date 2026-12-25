@@ -1,4 +1,4 @@
-// Unit 0x7F1A9D0C-0x7F1AA064 (was game/Unk7F1A9D0C.cpp): AAlarmLight
+// Unit 0x7F1A9D0C-0x7F1AA064 (was game/AAlarmLight.cpp): AAlarmLight
 // (include/game/AAlarmLight.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F265318-0x7F26546C (was game/Unk7F265318.cpp): TGUI's memory, as
+// Unit 0x7F265318-0x7F26546C (was toshi/TGUIMemory.cpp): TGUI's memory, as
 // in OpenJPOG's TGUIMemory.cpp (TGUISetUseMemoryPile was left out by the
 // linker). Its .rodata is only "bad_alloc" (0x800AB0C0).
 

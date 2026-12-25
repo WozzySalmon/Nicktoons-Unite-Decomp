@@ -1,4 +1,4 @@
-// Unit 0x7F2A5C84-0x7F2A64BC (in the old game/Unk7F2A4DB4.cpp):
+// Unit 0x7F2A5C84-0x7F2A64BC (in the old toshi/TModel.cpp):
 // TRenderContext (include/toshi/TRenderContext.h), as in OpenBarnyard.
 
 #define TOSHI_TRENDERCONTEXT_CPP

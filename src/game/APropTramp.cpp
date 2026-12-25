@@ -1,4 +1,4 @@
-// Unit 0x7F15C208-0x7F15D3E0 (was game/Unk7F15C208.cpp): APropTramp
+// Unit 0x7F15C208-0x7F15D3E0 (was game/APropTramp.cpp): APropTramp
 // (include/game/APropTramp.h), a trampoline world prop.
 #include <new>
 // The original's .rodata has these strings after "bad_alloc".

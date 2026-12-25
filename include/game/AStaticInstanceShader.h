@@ -11,7 +11,7 @@ class AStaticInstanceMesh;
 // singleton's 4 bytes), as in OpenBarnyard. The platform's shader that
 // derives from it isn't in this game: no code stores the shader's, the
 // material's or the mesh's vtable, so none of them has a constructor here.
-// The render manager (game/Unk7F055728.cpp, AApplication's ARenderer)
+// The render manager (game/ARenderer.cpp, AApplication's ARenderer)
 // reads the singleton when it destroys the shaders. The code is
 // in src/game/AStaticInstanceShader.cpp, which defines the shader before
 // the material and the mesh: vtables come out in the reverse order of the

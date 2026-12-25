@@ -1,4 +1,4 @@
-// Unit 0x7F22EFC8-0x7F22F9FC (was game/Unk7F22EFC8.cpp): AParticleEmitBox
+// Unit 0x7F22EFC8-0x7F22F9FC (was game/AParticleEmitBox.cpp): AParticleEmitBox
 // (include/game/AParticleEmitBox.h).
 
 #include <new>
@@ -24,7 +24,7 @@ extern TVector4 s_oCameraDirection;
 extern const TFLOAT g_fTwoPi;
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
-// Clamps a float into a range in place (game/Unk7F28F5D8.cpp).
+// Clamps a float into a range in place (toshi/TMath.cpp).
 void TMath_Clip(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 
 TDEFINE_CLASS(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);

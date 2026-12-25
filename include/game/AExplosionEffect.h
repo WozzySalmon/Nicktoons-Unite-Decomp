@@ -10,9 +10,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-// A 0xC0-byte rat of the eight-slot array in TUnk7F1FF8A8. The methods are
-// named after their addresses: this class has no TClass and no name in a
-// Toshi decompilation.
+// A 0xC0-byte rat of the eight-slot array in TUnk7F1FF8A8. The class has no
+// TClass and no name in a Toshi decompilation.
 class AExplosionEffect {
 public:
     AExplosionEffect();

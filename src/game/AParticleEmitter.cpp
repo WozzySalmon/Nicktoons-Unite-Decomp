@@ -1,6 +1,5 @@
 // AParticleEmitter and AParticleEmitterType, and the template copies of the
-// type's affector vector and list. No Toshi decomp has these classes; the
-// functions without a known name keep their addresses' names.
+// type's affector vector and list. No Toshi decomp has these classes.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"

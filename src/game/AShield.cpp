@@ -1,4 +1,4 @@
-// Unit 0x7F1EC14C-0x7F1ED53C (was game/Unk7F1EC14C.cpp): AShield
+// Unit 0x7F1EC14C-0x7F1ED53C (was game/AShield.cpp): AShield
 // (include/game/AShield.h), the base of the game's shields.
 
 #include <new>

@@ -44,7 +44,7 @@ struct ABreakpointTimeSort {
 // transition set): built by fn_7F022F6C (its constructor takes an allocator)
 // and filled by fn_7F02338C from a "NamedAnimation" property block, or by
 // fn_7F02322C from a name. ANamedAnimationSet keeps them by name. The code
-// is in game/Unk7F022F6C.cpp.
+// is in game/ANamedAnimation.cpp.
 class ANamedAnimation {
 public:
     typedef T2SortedVector<AAnimationBreakpoint *, T2DataVector<AAnimationBreakpoint *>, ABreakpointTimeSort>

@@ -1,4 +1,4 @@
-// Unit 0x7F261908-0x7F26245C (was game/Unk7F261908.cpp): TGUIEffectManager
+// Unit 0x7F261908-0x7F26245C (was toshi/TGUIEffectManager.cpp): TGUIEffectManager
 // and the TGUIFunction hierarchy (include/toshi/TGUIEffectManager.h,
 // include/toshi/TGUIFunction.h), as in OpenJPOG's TGuiInterface.
 

@@ -14,7 +14,7 @@ class APossessionTargetView;
 class AAIEnemyNode;
 
 // The behaviour of the ghosts (0x130 bytes), in
-// src/game/AGhostBehaviour.cpp (was game/Unk7F0D9524.cpp). Its vtable is
+// src/game/AGhostBehaviour.cpp (was game/AGhostBehaviour.cpp). Its vtable is
 // lbl_80064748: tools/vtdiff.py against AEnemyBehaviour's vtable lists the
 // overrides below and the new slot 67. The class owns a target (a zombie or
 // another world entity) at 0x124 and its pursuit state at 0x120.

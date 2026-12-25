@@ -1,4 +1,4 @@
-// Unit 0x7F142FB4-0x7F143A68 (game/Unk7F142FB4.cpp): APickupDamageBoost.
+// Unit 0x7F142FB4-0x7F143A68 (game/APickupDamageBoost.cpp): APickupDamageBoost.
 
 #include <new>
 #include "toshi/TTextureFactory.h" // its inline HAL names and TRenderName's "[ERROR] ..." string

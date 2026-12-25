@@ -11,7 +11,7 @@
 // The GameCube renderer: the concrete TRenderInterface. Its constructor calls
 // the abstract renderer's constructor and then fills the last
 // 0x20 bytes of the 0x6C0-byte object. The code is in
-// src/game/TRenderGCInterface.cpp.
+// src/toshi/TRenderGCInterface.cpp.
 
 // The two 16-bit video mode values the renderer reads at fn_7F2BA0A8.
 struct AVideoModeView {

@@ -1,4 +1,4 @@
-// Unit 0x7F1412E4-0x7F14152C (was game/Unk7F1412E4.cpp):
+// Unit 0x7F1412E4-0x7F14152C (was game/APropDoorTriggerOnce.cpp):
 // APropDoorTriggerOnce (include/game/APropDoorTriggerOnce.h).
 
 #include <new>

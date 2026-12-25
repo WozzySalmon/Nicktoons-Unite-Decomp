@@ -11,12 +11,11 @@ class TPString8;
 class TUnk7F18AF44;
 class ANamedAnimation;
 
-// The 0x2E0-byte parent of APickupMegaHealth. Its unit,
-// game/Unk7F14562C.cpp, is not decompiled yet; its constructor is
-// fn_7F145650 and its destructor fn_7F145BCC (renamed to
+// The 0x2E0-byte parent of APickupMegaHealth. Its unit is game/APickupMega.cpp;
+// its constructor is fn_7F145650 and its destructor fn_7F145BCC (renamed to
 // _._11APickupMega). Its vtable is lbl_8007D3B0: the overrides below are the
-// ones tools/vtdecl.py prints against APickupSphere's lbl_8007F3A0. Its
-// TClass is configured with APickupSphere as the parent.
+// ones tools/vtdecl.py prints against APickupSphere's lbl_8007F3A0. Its TClass
+// is configured with APickupSphere as the parent.
 class APickupMega : public APickupSphere {
     TDECLARE_CLASS();
 

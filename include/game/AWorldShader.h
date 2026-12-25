@@ -9,12 +9,11 @@ class AWorldMesh;
 
 // The world shader (0x1C bytes), as in OpenBarnyard; the same code as
 // AGrassShader (include/game/AGrassShader.h). The platform's classes derive
-// from the three classes in another unit, so they have constructors here.
-// The file defines the shader first (the vtables come out in the reverse
-// order). Its own functions are inline, emitted after the static
-// initialiser in the order of their definitions below, and keep their
-// addresses' names (the names are OpenBarnyard's). The code is in
-// src/game/AWorldShader.cpp.
+// from the three classes in another unit, so they have constructors here. The
+// file defines the shader first (the vtables come out in the reverse order).
+// Its own functions are inline, emitted after the static initialiser in the
+// order of their definitions below; the names are OpenBarnyard's. The code is
+// in src/game/AWorldShader.cpp.
 class AWorldShader : public TShader, public TSingleton<AWorldShader> {
     TDECLARE_CLASS();
 

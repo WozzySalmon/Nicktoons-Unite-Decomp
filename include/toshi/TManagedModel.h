@@ -7,9 +7,8 @@ class TModel;
 class TModelSceneObject;
 
 // Holds one model (4 bytes). Named after OpenBarnyard's TManagedModel, whose
-// CreateSceneObject is the same; the rest is older (no model manager here).
-// The code is in src/toshi/TManagedModel.cpp; the functions whose names are
-// unknown keep their address names.
+// CreateSceneObject is the same; the rest is older (no model manager here). The
+// code is in src/toshi/TManagedModel.cpp.
 class TManagedModel {
 public:
     TManagedModel();

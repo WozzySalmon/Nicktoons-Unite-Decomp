@@ -1,4 +1,4 @@
-// Unit 0x7F240B04-0x7F24187C (was game/Unk7F240B04.cpp): SaveLoadSKU, the
+// Unit 0x7F240B04-0x7F24187C (was game/SaveLoadSKU.cpp): SaveLoadSKU, the
 // GameCube's save/load state (include/game/SaveLoadSKU.h).
 #include <new>
 // The original's .rodata has TRenderName.h's "" and "[ERROR]" message after

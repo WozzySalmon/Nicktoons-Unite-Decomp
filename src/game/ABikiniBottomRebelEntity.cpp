@@ -1,4 +1,4 @@
-// Unit 0x7F1216B8-0x7F122540 (was game/Unk7F1216B8.cpp): the Bikini Bottom
+// Unit 0x7F1216B8-0x7F122540 (was game/ABikiniBottomRebelEntity.cpp): the Bikini Bottom
 // rebel, a friend entity that walks between waypoints and salutes players.
 
 #include <new>

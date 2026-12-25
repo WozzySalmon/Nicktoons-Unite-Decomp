@@ -3,8 +3,8 @@
 
 #include "toshi/Defines.h"
 
-// The flags word in .sdata2 at g_uiCharacterCollisionFlags, read by the bomb's collision
-// filter and its helpers. The object's unit is still the original's code.
+// The flags word in .sdata2 at g_uiCharacterCollisionFlags, read by the bomb's
+// collision filter and its helpers.
 class ADefaultCollisionFlags {
 public:
     static const TINT ms_iFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");

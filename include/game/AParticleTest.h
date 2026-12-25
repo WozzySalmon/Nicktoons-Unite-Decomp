@@ -9,9 +9,8 @@ class AParticleAffector;
 class AParticleEmitterType;
 
 // A test of a particle (8 bytes), the base of AParticleAgeTest and
-// AParticleAgeFractionTest. No Toshi decomp has it, so the functions keep
-// their addresses' names, and the C++ names are guesses from the
-// subclasses' versions. The code is in src/game/AParticleTest.cpp.
+// AParticleAgeFractionTest. No Toshi decomp has it, so the names are guesses
+// from the subclasses' versions. The code is in src/game/AParticleTest.cpp.
 class AParticleTest : public TObject {
     TDECLARE_CLASS();
 

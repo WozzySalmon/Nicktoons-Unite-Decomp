@@ -22,7 +22,7 @@
 #include "game/AGorillaBehaviour.h"
 #include "game/AGorillaSchedule.h"
 
-// Free helpers in units that are still the original's code.
+// Free helpers in other units.
 TBOOL IsPickupMessage(TINT a_iType) __asm__("IsPickupMessage__Fi");
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 

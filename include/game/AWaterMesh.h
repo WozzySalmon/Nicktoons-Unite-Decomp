@@ -4,11 +4,10 @@
 #include "toshi/TMesh.h"
 #include "toshi/TVector3.h"
 
-// The water mesh (0x24 bytes). Its new functions keep their addresses'
-// names; Create takes flags and a vector, as OpenBarnyard's meshes' Create
-// takes flags and sizes. The last two are inline (emitted after the
-// material's destructor). The destructor stores only TMesh's vtable (as
-// AStaticInstanceMesh's). The code is in src/game/AWaterShader.cpp.
+// The water mesh (0x24 bytes). Create takes flags and a vector, as
+// OpenBarnyard's meshes' Create takes flags and sizes. The last two are inline
+// (emitted after the material's destructor). The destructor stores only TMesh's
+// vtable (as AStaticInstanceMesh's). The code is in src/game/AWaterShader.cpp.
 class AWaterMesh : public TMesh {
     TDECLARE_CLASS();
 

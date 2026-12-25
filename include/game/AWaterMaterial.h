@@ -3,9 +3,8 @@
 
 #include "toshi/TMaterial.h"
 
-// The water material (0x54 bytes). Its destructor is implicit (emitted
-// after the shader's inline functions); its one new function keeps its
-// address's name. The code is in src/game/AWaterShader.cpp.
+// The water material (0x54 bytes). Its destructor is implicit (emitted after
+// the shader's inline functions). The code is in src/game/AWaterShader.cpp.
 class AWaterMaterial : public TMaterial {
     TDECLARE_CLASS();
 

@@ -1,4 +1,4 @@
-// Unit 0x7F12C2EC-0x7F12F818 (was game/Unk7F12C2EC.cpp): APropGeneratorMain
+// Unit 0x7F12C2EC-0x7F12F818 (was game/APropGeneratorMain.cpp): APropGeneratorMain
 // (include/game/APropGeneratorMain.h).
 #include <new>
 // The original's .rodata has TRenderName's "[ERROR]" message and the two

@@ -10,11 +10,10 @@ class TGUIPropertySpec;
 
 // A description of one property of a TGUIDeserialisable, as in OpenBarnyard's
 // TGUI/TGUIPropertySpec.h (which notes the vtable pointer is after the fields
-// in Nicktoons). The base class's functions live in another unit and keep
-// their addresses; this unit calls set/get and reads the fields directly.
-// The vtable pointer is at +0x24: g++ 2.95 puts it after the fields of the
-// class that declares the first virtual function. The constructors write it
-// before they construct the fields.
+// in Nicktoons). The base class's functions live in another unit; this unit
+// calls set/get and reads the fields directly. The vtable pointer is at +0x24:
+// g++ 2.95 puts it after the fields of the class that declares the first
+// virtual function. The constructors write it before they construct the fields.
 class TGUIPropertySpec {
 public:
     enum Kind {
@@ -41,7 +40,7 @@ public:
 
 public:
     // The constructors, destructor and assignment are defined with the
-    // property specifications in game/Unk7F26546C.cpp.
+    // property specifications in toshi/TGUIPropertySpec.cpp.
     TGUIPropertySpec(const TPString8 &a_rName);
     TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pType, const TPString8 &a_rcUnknown,
                      TBOOL a_bAutoInstall, const TClass *a_pSourceClass, TINT a_iSortHint);

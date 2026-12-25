@@ -1,4 +1,4 @@
-// Unit 0x7F0D38A4-0x7F0D531C (was game/Unk7F0D38A4.cpp): AJellyFish
+// Unit 0x7F0D38A4-0x7F0D531C (was game/AJellyFish.cpp): AJellyFish
 // (include/game/AJellyFish.h).
 
 #include <new>

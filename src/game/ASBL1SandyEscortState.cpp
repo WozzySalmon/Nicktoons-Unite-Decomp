@@ -10,7 +10,6 @@ inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 #include "game/ACameraController.h"
 #include "toshi/TMath.h"
 
-// Unknown functions keep their addresses as names.
 
 TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
 

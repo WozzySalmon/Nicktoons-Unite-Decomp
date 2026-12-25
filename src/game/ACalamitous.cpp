@@ -179,8 +179,7 @@ void UpdateBillboards(void *a_pOut) __asm__("UpdateBillboards__15AVladFistAttack
 // The sign of a_fValue (-1, 0 or 1).
 TFLOAT TMath_Sign(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 
-// External helpers from units that are still original code. They keep the
-// names of their addresses.
+// External helpers from other units. They keep the names of their addresses.
 void RotateY2(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
 
 TFLOAT atan2f(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_atan2f");

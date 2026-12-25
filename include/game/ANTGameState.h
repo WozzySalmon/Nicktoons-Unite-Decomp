@@ -5,10 +5,9 @@
 
 class TInputDevice;
 
-// The base of most of the game's states (0x58 bytes, no members of its
-// own). It opens the in-game menu on the pause command and adds two
-// virtual functions; the new ones keep their addresses' names. The code
-// is in src/game/ANTGameState.cpp.
+// The base of most of the game's states (0x58 bytes, no members of its own). It
+// opens the in-game menu on the pause command and adds two virtual functions.
+// The code is in src/game/ANTGameState.cpp.
 class ANTGameState : public AGameState {
     TDECLARE_CLASS();
 

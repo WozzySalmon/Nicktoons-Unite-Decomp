@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 
 // The index-data buffers the GameCube TIndexPoolResource creates (the code
-// is in game/Unk7F2B38EC.cpp). The first 0x18 bytes are an intrusive list
+// is in toshi/TGCBuffer.cpp). The first 0x18 bytes are an intrusive list
 // node; the virtual functions start after it, at 0x18. The names of the
 // overrides come from the calls in TIndexPoolResource/TVertexPoolResource
 // (Unk08, Unk18, Unk10) and the vtable slots used there (Unk20, Unk28).

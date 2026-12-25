@@ -1,4 +1,4 @@
-// Unit 0x7F2A7E70-0x7F2A7F80 (the start of the old game/Unk7F2A7E70.cpp):
+// Unit 0x7F2A7E70-0x7F2A7F80 (the start of the old toshi/Unk7F2A7E70.cpp):
 // TUnk7F2A7E70 (include/toshi/Unk7F2A7E70.h), an unknown engine class.
 
 #include <new>

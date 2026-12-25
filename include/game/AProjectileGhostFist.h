@@ -13,11 +13,10 @@
 #include "toshi/TVector4.h"
 
 // The ghost fist's hit projectile (0xF0 bytes), named by the unit's
-// "AProjectileGhostFist" string. It is an AProjectile (constructor id 13)
-// with a ribbon effect at +0xD0 and a particle effect at +0xD4; its update
-// moves the ribbon's sample points along a quaternion-rotated line. No
-// Toshi decomp has this class, so its own functions keep their addresses'
-// names. The code is in src/game/AProjectileGhostFist.cpp.
+// "AProjectileGhostFist" string. It is an AProjectile (constructor id 13) with
+// a ribbon effect at +0xD0 and a particle effect at +0xD4; its update moves the
+// ribbon's sample points along a quaternion-rotated line. No Toshi decomp has
+// this class. The code is in src/game/AProjectileGhostFist.cpp.
 class AProjectileGhostFist : public AProjectile {
     TDECLARE_CLASS();
 

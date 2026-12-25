@@ -1,4 +1,4 @@
-// Unit 0x7F051598-0x7F0516D4 (split from game/Unk7F051598.cpp): the movie
+// Unit 0x7F051598-0x7F0516D4 (split from game/AMoviePlayer.cpp): the movie
 // player's base class (include/game/AMoviePlayer.h), as in OpenBarnyard's
 // AMoviePlayer.cpp.
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F192F74-0x7F19315C (was game/Unk7F192F74.cpp): AWeaponGhostBaton
+// Unit 0x7F192F74-0x7F19315C (was game/AWeaponGhostBaton.cpp): AWeaponGhostBaton
 // (include/game/AWeaponGhostBaton.h).
 
 #include <new>

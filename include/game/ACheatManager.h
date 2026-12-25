@@ -14,7 +14,7 @@ struct ACheatSequence {
 };
 
 // The button-sequence recogniser constructed by AApplication. Its fields and
-// method names are not identified; the methods keep their addresses' names.
+// method names are not identified.
 class ACheatManager { // 0x38 bytes, as in AApplication.cpp
 public:
     ACheatManager(); // fn_7F026E40, defined in this unit

@@ -52,7 +52,7 @@ inline void ClearCommand(ADeviceCommand *a_pCommand)
     a_pCommand->m_pDevice = TNULL;
 }
 
-// The input map singleton at lbl_801956A0 (its unit is game/Unk7F026E40.cpp),
+// The input map singleton at lbl_801956A0 (its unit is game/ACheatManager.cpp),
 // with only what the game states call.
 class AInputDeviceManager : public TSingleton<AInputDeviceManager> { // 0x70 bytes, vtable at 0x6C
 public:

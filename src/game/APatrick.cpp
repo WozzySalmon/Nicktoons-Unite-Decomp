@@ -1,4 +1,4 @@
-// Unit 0x7F09A928-0x7F09B16C (was game/Unk7F09A928.cpp): APatrick
+// Unit 0x7F09A928-0x7F09B16C (was game/APatrick.cpp): APatrick
 // (include/game/APatrick.h).
 #include <new>
 #include "game/APatrick.h"

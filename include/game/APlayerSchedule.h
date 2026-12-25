@@ -6,10 +6,10 @@
 
 class ANTWorldEntity;
 
-// The players' schedule (0x60 bytes). Its unit, src/game/Unk7F0B2868.cpp, is
-// not decompiled yet; its constructor is fn_7F0B2A40. Its vtable is
-// _vt.15APlayerSchedule: the slots below are the ones whose function differs
-// from AAISchedule's (tools/vtdecl.py); it adds none.
+// The players' schedule (0x60 bytes). Its unit is src/game/APlayerSchedule.cpp; its
+// constructor is fn_7F0B2A40. Its vtable is _vt.15APlayerSchedule: the slots
+// below are the ones whose function differs from AAISchedule's
+// (tools/vtdecl.py); it adds none.
 class APlayerSchedule : public AAISchedule {
     TDECLARE_CLASS();
 

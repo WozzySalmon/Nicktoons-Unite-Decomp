@@ -9,7 +9,7 @@ class TVector3;
 class TVector4;
 
 // Toshi's maths helpers, as in OpenToshi's (de Blob) TMath.cpp and
-// TMathInline.h. The out-of-line functions are in game/Unk7F28F5D8.cpp, in
+// TMathInline.h. The out-of-line functions are in toshi/TMath.cpp, in
 // the order of the declarations below.
 namespace TMath {
 

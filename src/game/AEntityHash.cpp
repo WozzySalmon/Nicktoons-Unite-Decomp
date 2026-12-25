@@ -1,4 +1,4 @@
-// Unit 0x7F075134-0x7F076214 (was game/Unk7F075134.cpp): AEntityHash,
+// Unit 0x7F075134-0x7F076214 (was game/AEntityHash.cpp): AEntityHash,
 // the spatial hash of the world entities, as in OpenToshi (de Blob).
 
 #pragma implementation "AEntityHashCallback.h"

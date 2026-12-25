@@ -1,4 +1,4 @@
-// Unit 0x7F19B2BC-0x7F19C7C0 (was game/Unk7F19B2BC.cpp): AWeaponStarFlinger
+// Unit 0x7F19B2BC-0x7F19C7C0 (was game/AWeaponStarFlinger.cpp): AWeaponStarFlinger
 // (include/game/AWeaponStarFlinger.h).
 
 #include <new>

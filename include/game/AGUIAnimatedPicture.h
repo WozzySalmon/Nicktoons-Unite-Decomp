@@ -7,7 +7,7 @@
 class T2GUITextureSection;
 
 // An animated picture (0xDC bytes, vtable lbl_80049118, code in
-// game/Unk7F037D6C.cpp): a menu element showing one of a_iNumFrames
+// game/AGUIAnimatedPicture.cpp): a menu element showing one of a_iNumFrames
 // pictures at a time, the next one every a_fFrameTime seconds (the HUD's
 // "zap1" to "zap3").
 class AGUIAnimatedPicture : public AGUIMenuEntry {

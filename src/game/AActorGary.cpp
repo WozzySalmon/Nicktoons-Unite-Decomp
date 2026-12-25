@@ -1,4 +1,4 @@
-// Unit 0x7F19FD18-0x7F19FF80 (was game/Unk7F19FD18.cpp): AActorGary
+// Unit 0x7F19FD18-0x7F19FF80 (was game/AActorGary.cpp): AActorGary
 // (include/game/AActorGary.h).
 
 #include <new>

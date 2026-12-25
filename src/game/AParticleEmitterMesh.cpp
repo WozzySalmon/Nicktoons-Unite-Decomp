@@ -1,4 +1,4 @@
-// Unit 0x7F234504-0x7F235448 (was game/Unk7F234504.cpp):
+// Unit 0x7F234504-0x7F235448 (was game/AParticleEmitterMesh.cpp):
 // AParticleEmitterMesh (include/game/AParticleEmitterMesh.h).
 
 #include <new>

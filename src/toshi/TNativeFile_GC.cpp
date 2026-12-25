@@ -1,4 +1,4 @@
-// Unit 0x7F2AF938-0x7F2B0324 (was game/Unk7F2AF938.cpp): the GameCube's
+// Unit 0x7F2AF938-0x7F2B0324 (was toshi/TNativeFile_GC.cpp): the GameCube's
 // TNativeFileSystem and TNativeFile (include/toshi/TNativeFile.h), which
 // read the game's files from the disc. The file name is ours.
 

@@ -3,11 +3,11 @@
 
 #include "toshi/TMaterial.h"
 
-// The material of the static instance meshes (0x5C bytes), as in
-// OpenBarnyard with the same 4 textures. The new functions keep their
-// addresses' names (the names are OpenBarnyard's). Both Create functions are
-// inline, emitted after the static initialiser in the order of their
-// definitions below. The code is in src/game/AStaticInstanceShader.cpp.
+// The material of the static instance meshes (0x5C bytes), as in OpenBarnyard
+// with the same 4 textures. The names of the new functions are OpenBarnyard's.
+// Both Create functions are inline, emitted after the static initialiser in the
+// order of their definitions below. The code is in
+// src/game/AStaticInstanceShader.cpp.
 class AStaticInstanceMaterial : public TMaterial {
     TDECLARE_CLASS();
 

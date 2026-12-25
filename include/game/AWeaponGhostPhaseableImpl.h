@@ -2,8 +2,6 @@
 #define GAME_AWEAPONGHOSTPHASEABLEIMPL_H
 
 // Placeholders for the engine objects used by game/AWeaponGhostPhaseable.cpp.
-// Their units are still the original's code, so their functions keep their
-// addresses' names.
 
 #include "game/AModelManager.h"
 

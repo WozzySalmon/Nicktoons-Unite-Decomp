@@ -2,9 +2,9 @@
 #define GAME_ABONEGLOW_H
 
 // The 0x14-byte helper the mega pickup keeps an array of: a named model
-// instance (fn_7F1475A4's name is passed to the model manager), two values
-// used to build its transform, and a phase used for its scale. Its unit is
-// game/ABoneGlow.cpp, so the functions keep their addresses' names.
+// instance (fn_7F1475A4's name is passed to the model manager), two values used
+// to build its transform, and a phase used for its scale. Its unit is
+// game/ABoneGlow.cpp.
 
 #include "game/AModelInstance.h"
 #include "game/AWeaponGhostPhaseableImpl.h"

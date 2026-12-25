@@ -16,7 +16,7 @@
 // listener at 0x24 watches the GUI redraw event, and the two rectangles and
 // the four colours at 0x8C..0x9C are the bar and its background. Only the
 // slots that differ from AHudElement's vtable are overridden. The code is in
-// src/game/ABarHudElement.cpp (was game/Unk7F015BD8.cpp).
+// src/game/ABarHudElement.cpp (was game/TUnk7F015BD8.cpp).
 class ABarHudElement : public AHudElement {
     TDECLARE_CLASS();
 

@@ -1,4 +1,4 @@
-// Unit 0x7F296B70-0x7F296ED8 (split from game/Unk7F296B00.cpp): TTimer, a
+// Unit 0x7F296B70-0x7F296ED8 (split from toshi/TMutexLock.cpp): TTimer, a
 // task that sends timed events (include/toshi/TTimer.h). All functions
 // match and the unit is linked.
 

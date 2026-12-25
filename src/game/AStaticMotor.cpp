@@ -1,4 +1,4 @@
-// Unit 0x7F0BC670-0x7F0BC9B8 (was game/Unk7F0BC670.cpp): AStaticMotor
+// Unit 0x7F0BC670-0x7F0BC9B8 (was game/AStaticMotor.cpp): AStaticMotor
 // (include/game/AStaticMotor.h).
 
 #include <new>

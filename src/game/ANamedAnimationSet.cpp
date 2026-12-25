@@ -1,4 +1,4 @@
-// Unit 0x7F0238EC-0x7F024610 (was game/Unk7F0238EC.cpp): ANamedAnimationSet
+// Unit 0x7F0238EC-0x7F024610 (was game/ANamedAnimationSet.cpp): ANamedAnimationSet
 // (include/game/ANamedAnimationSet.h), a set of named animations as in
 // OpenBarnyard, with the T2Map template copies GCC writes in this unit.
 

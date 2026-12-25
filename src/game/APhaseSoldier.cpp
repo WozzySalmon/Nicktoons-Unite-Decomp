@@ -1,4 +1,4 @@
-// Unit 0x7F0EB888-0x7F0ED2B0 (was game/Unk7F0EB888.cpp): APhaseSoldier,
+// Unit 0x7F0EB888-0x7F0ED2B0 (was game/APhaseSoldier.cpp): APhaseSoldier,
 // an AEnemy with two locator bones and a summon helper.
 #include <new>
 // The original's .rodata has TRenderName.h's message after "bad_alloc".

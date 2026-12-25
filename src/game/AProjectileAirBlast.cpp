@@ -1,4 +1,4 @@
-// Unit 0x7F1771B4-0x7F17845C (was game/Unk7F1771B4.cpp): AProjectileAirBlast
+// Unit 0x7F1771B4-0x7F17845C (was game/AProjectileAirBlast.cpp): AProjectileAirBlast
 // (include/game/AProjectileAirBlast.h).
 #include <new>
 // The original's .rodata has TTextureFactory's strings after "bad_alloc",

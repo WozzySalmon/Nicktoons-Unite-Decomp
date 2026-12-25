@@ -1,4 +1,4 @@
-// Unit 0x7F185EE4-0x7F186D10 (was game/Unk7F185EE4.cpp): AProjectileGruntBomb
+// Unit 0x7F185EE4-0x7F186D10 (was game/AProjectileGruntBomb.cpp): AProjectileGruntBomb
 // (include/game/AProjectileGruntBomb.h).
 
 #include <new>

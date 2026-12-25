@@ -1,4 +1,4 @@
-// Unit 0x7F2B2E24-0x7F2B38EC (was game/Unk7F2B2E24.cpp): OpenBarnyard's
+// Unit 0x7F2B2E24-0x7F2B38EC (was toshi/TOrderTable.cpp): OpenBarnyard's
 // TOrderTable, TRegMaterial and the out-of-line TRenderPacket functions.
 
 // No <new> here: the original's .rodata starts with its first string, not

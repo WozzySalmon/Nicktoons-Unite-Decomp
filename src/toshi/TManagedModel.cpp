@@ -1,4 +1,4 @@
-// Unit 0x7F2A4778-0x7F2A49DC (was part of game/Unk7F2A3C18.cpp):
+// Unit 0x7F2A4778-0x7F2A49DC (was part of toshi/TCameraObject.cpp):
 // TManagedModel (include/toshi/TManagedModel.h).
 
 #include <new>

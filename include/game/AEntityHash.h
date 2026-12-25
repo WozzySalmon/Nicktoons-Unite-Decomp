@@ -12,10 +12,10 @@ class ANTWorldEntity;
 class AEntityHash;
 
 // A spatial hash of the world entities (0x16030 bytes), the same class as
-// OpenToshi's AEntityHash (de Blob). This engine's copy has 4096 cells, a
-// pool of 1024 refs and 501 result pointers. Only the names of the functions
-// that can be identified from that decomp are kept; everything else is named
-// after its address. The code is in src/game/AEntityHash.cpp.
+// OpenToshi's AEntityHash (de Blob). This engine's copy has 4096 cells, a pool
+// of 1024 refs and 501 result pointers. Only the names of the functions that
+// can be identified from that decomp are kept. The code is in
+// src/game/AEntityHash.cpp.
 
 // A link of an entity into one cell (0x14 bytes): a node of the cell's list,
 // the entity and the entity's next link.

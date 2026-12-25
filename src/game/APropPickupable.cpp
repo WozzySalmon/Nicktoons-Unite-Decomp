@@ -1,4 +1,4 @@
-// Unit 0x7F1684F4-0x7F16A238 (was game/Unk7F1684F4.cpp): APropPickupable.
+// Unit 0x7F1684F4-0x7F16A238 (was game/APropPickupable.cpp): APropPickupable.
 // The original's .rodata has second copies of these three headers' vtables
 // (game/APropInteractable.cpp has the first) but not of their destructors, which
 // the linker left out: compile those TSTRIPPED here.

@@ -20,7 +20,7 @@ struct APreloadedSound {
 
 // The sound loader at lbl_8019570C (0x38 bytes): it loads the sound banks
 // a level asks for and remembers them, so that they can be freed together.
-// The code is in game/Unk7F037D6C.cpp.
+// The code is in game/AGUIAnimatedPicture.cpp.
 class ASoundBankLoader : public TStaticSingletonCleared<ASoundBankLoader> {
 public:
     typedef T2DynamicVector<APreloadedSound> Vector;

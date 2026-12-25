@@ -39,13 +39,12 @@ public:
     TFLOAT m_fDistanceSq;     // 0x14
 };
 
-// The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
-// game/Unk7F1B73E4.cpp, is not decompiled yet; its constructor is
-// fn_7F1B7454. Its vtable is lbl_800977B0: the first slots below are the
-// ones whose function differs from ANTEntityComponent's (tools/vtdecl.py
-// wrote them), then its new slots, 11-46. The types are guesses (void, no
-// arguments) unless a comment gives the code that shows them: fix a slot's
-// type here when your code calls it.
+// The base of the AI behaviours (0xE0 bytes), an entity component. Its unit is
+// game/AAIBehaviour.cpp; its constructor is fn_7F1B7454. Its vtable is
+// lbl_800977B0: the first slots below are the ones whose function differs from
+// ANTEntityComponent's (tools/vtdecl.py wrote them), then its new slots, 11-46.
+// The types are guesses (void, no arguments) unless a comment gives the code
+// that shows them: fix a slot's type here when your code calls it.
 class AAIBehaviour : public ANTEntityComponent {
     TDECLARE_CLASS();
 

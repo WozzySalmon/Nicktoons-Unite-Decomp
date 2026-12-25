@@ -1,4 +1,4 @@
-// Unit 0x7F296B00-0x7F296B70 (split from game/Unk7F296B00.cpp): the out-of-line
+// Unit 0x7F296B00-0x7F296B70 (split from toshi/TMutexLock.cpp): the out-of-line
 // part of Toshi's TMutexLock (OpenBarnyard's).
 
 #include <new>

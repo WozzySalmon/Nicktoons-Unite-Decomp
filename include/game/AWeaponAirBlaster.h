@@ -9,9 +9,8 @@
 #include "toshi/TVector4.h"
 
 // Jimmy's air blaster (0x1A0 bytes). Its TClass is registered with TObject as
-// parent, although its C++ base is AWeapon. No Toshi decomp has this class,
-// so its own functions keep their addresses' names. The code is in
-// src/game/AWeaponAirBlaster.cpp.
+// parent, although its C++ base is AWeapon. No Toshi decomp has this class. The
+// code is in src/game/AWeaponAirBlaster.cpp.
 class AWeaponAirBlaster : public AWeapon {
     TDECLARE_CLASS();
 

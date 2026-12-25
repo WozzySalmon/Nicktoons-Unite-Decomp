@@ -15,10 +15,9 @@ class TModelSceneObjectView;
 class AModel; // the model cache that made the instance
 class TSkeletonInstance;
 
-// A model instance (its unit, game/Unk7F055728.cpp, is not decompiled yet).
-// It is reference counted (TRefCounted, the count at 0; TRef<AModelInstance>
-// holds it: the destructor sets the count to -1 after the emitter's) and
-// has one virtual function, its destructor (the only entry of
+// A model instance. It is reference counted (TRefCounted, the count at 0;
+// TRef<AModelInstance> holds it: the destructor sets the count to -1 after the
+// emitter's) and has one virtual function, its destructor (the only entry of
 // its vtable lbl_8004F450). The class itself introduces the virtual, so GCC
 // puts the vtable pointer after its data, at 0xB8: `delete pModel` reads it
 // there with no offset (the constructor stores it at 0xB8).

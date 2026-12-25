@@ -1,4 +1,4 @@
-// Unit 0x7F0BB31C-0x7F0BB4EC (was game/Unk7F0BB31C.cpp): ANTEntityComponent
+// Unit 0x7F0BB31C-0x7F0BB4EC (was game/ANTEntityComponent.cpp): ANTEntityComponent
 // (include/game/ANTEntityComponent.h), the base of the entity components.
 
 #include <new>

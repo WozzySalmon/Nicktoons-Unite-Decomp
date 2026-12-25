@@ -1,4 +1,4 @@
-// Unit 0x7F29A5A8-0x7F29ACF0 (split from game/Unk7F29999C.cpp): the generic
+// Unit 0x7F29A5A8-0x7F29ACF0 (split from toshi/TKernelInterface.cpp): the generic
 // part of Toshi's red-black tree (OpenBarnyard's T2RedBlackTree.cpp).
 
 #include "toshi/T2RedBlackTree.h"

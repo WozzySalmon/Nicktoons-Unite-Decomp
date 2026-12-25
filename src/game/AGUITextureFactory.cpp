@@ -1,4 +1,4 @@
-// Unit 0x7F036A68-0x7F037D6C (was game/Unk7F036A68.cpp): AGUITextureFactory
+// Unit 0x7F036A68-0x7F037D6C (was game/AGUITextureFactory.cpp): AGUITextureFactory
 // (include/game/AGUITextureFactory.h). The texture list and the Texture class
 // are OpenJPOG's PGUITRTextureFactory; LoadTTexture reads a PNM header.
 // The error message and the two HAL names after "bad_alloc" come from

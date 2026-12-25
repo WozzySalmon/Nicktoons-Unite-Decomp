@@ -8,7 +8,7 @@ class TPString8Pool;
 class TPString16Pool;
 
 // Holds the game's two string pools (0xC bytes); its one instance is in
-// lbl_80196050. game/Unk7F298260.cpp creates and destroys it, and
+// lbl_80196050. toshi/TUtil.cpp creates and destroys it, and
 // AApplication::CreateUnk59C4 gives it the pools. Not in the other Toshi
 // games (OpenBarnyard keeps the 8-bit pool in TUtil): the names are unknown.
 // The code is at the start of src/toshi/TStringManager.cpp.

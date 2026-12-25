@@ -28,9 +28,8 @@ public:
     TINT m_iDashing;        // 0x180: AGhost sets it while charging
 };
 
-// The entity in AAISchedule's slot at 0x0C. The ANTWorldEntity part and
-// the fields read by the ghost schedules are declared here; its unit is
-// not decompiled.
+// The entity in AAISchedule's slot at 0x0C. The ANTWorldEntity part and the
+// fields read by the ghost schedules are declared here.
 class AGhostPirateOwnerView : public ANTWorldEntity {
 public:
     TUINT8 m_aUnkD0[0x8C]; // 0xD0..0x15B

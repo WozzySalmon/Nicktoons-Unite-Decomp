@@ -8,7 +8,7 @@
 // destructor, so no vtable pointer follows the data. The member functions
 // are defined outside the class: GCC then makes them out-of-line template
 // instances (the original's ANamedAnimation breakpoint list calls each of
-// them, game/Unk7F022F6C.cpp).
+// them, game/ANamedAnimation.cpp).
 template <class T>
 class T2DataVector : public T2DynamicVectorData {
 public:

@@ -1,4 +1,4 @@
-// Unit 0x7F1A3D20-0x7F1A43FC (was game/Unk7F1A3D20.cpp): AFlyingDutchman
+// Unit 0x7F1A3D20-0x7F1A43FC (was game/AFlyingDutchman.cpp): AFlyingDutchman
 // (include/game/AFlyingDutchman.h).
 
 #include <new>

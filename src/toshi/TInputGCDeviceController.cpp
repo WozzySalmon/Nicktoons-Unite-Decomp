@@ -1,4 +1,4 @@
-// Unit 0x7F2AAF18-0x7F2ABC10 (was game/Unk7F2AAF18.cpp): TInputGCDeviceController
+// Unit 0x7F2AAF18-0x7F2ABC10 (was toshi/TInputGCDeviceController.cpp): TInputGCDeviceController
 // (include/toshi/TInputGCDeviceController.h), the GameCube pad.
 
 #include <new>

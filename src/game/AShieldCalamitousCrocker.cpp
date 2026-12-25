@@ -1,4 +1,4 @@
-// Unit 0x7F1F399C-0x7F1F3E1C (was game/Unk7F1F399C.cpp):
+// Unit 0x7F1F399C-0x7F1F3E1C (was game/AShieldCalamitousCrocker.cpp):
 // AShieldCalamitousCrocker (include/game/AShieldCalamitousCrocker.h).
 #include <new>
 // Nothing here uses it, but the original's .rodata has its

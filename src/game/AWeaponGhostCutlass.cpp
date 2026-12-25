@@ -1,4 +1,4 @@
-// Unit 0x7F19315C-0x7F193344 (was game/Unk7F19315C.cpp): AWeaponGhostCutlass
+// Unit 0x7F19315C-0x7F193344 (was game/AWeaponGhostCutlass.cpp): AWeaponGhostCutlass
 // (include/game/AWeaponGhostCutlass.h).
 
 #include <new>

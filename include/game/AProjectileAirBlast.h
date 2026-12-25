@@ -7,12 +7,12 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AProjectile.h"
 
-// A 0x60-byte, 16-aligned projectile named by the unit's
-// "AProjectileAirBlast" string: Jimmy's air-blast cone. It owns an
-// AAnimatableObject and a named animation, follows a target matrix while it
-// is alive and traces a cone through the world as its timer runs down. The
-// code is in src/game/AProjectileAirBlast.cpp. The virtual functions keep the
-// names of AProjectile's slots; the other two are named after their addresses.
+// A 0x60-byte, 16-aligned projectile named by the unit's "AProjectileAirBlast"
+// string: Jimmy's air-blast cone. It owns an AAnimatableObject and a named
+// animation, follows a target matrix while it is alive and traces a cone
+// through the world as its timer runs down. The code is in
+// src/game/AProjectileAirBlast.cpp. The virtual functions keep the names of
+// AProjectile's slots.
 class AProjectileAirBlast : public AProjectile {
     TDECLARE_CLASS();
 

@@ -1,6 +1,6 @@
 // Unit 0x7F1F1F3C-0x7F1F2734: AShieldVlad (include/game/AShieldVlad.h).
 // The other three shield-glow handles and the impact effect AShieldVlad
-// allocates are in game/Unk7F1F0768.cpp; AShieldBob's impact effect is the
+// allocates are in game/AShieldGhostEffect.cpp; AShieldBob's impact effect is the
 // unit before this one (game/ABobShieldImpact.cpp).
 
 #include <new>

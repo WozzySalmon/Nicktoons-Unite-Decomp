@@ -10,9 +10,9 @@ class ANTWorldEntity;
 class ACameraManager;
 class AAINode;
 
-// The 0xFE0-byte object at APlayerBehaviour+0x130: the target search state.
-// It has no vtable of its own. Its name comes from its compiler-written
-// destructor, fn_7F0B2034; the functions are named after their addresses.
+// The 0xFE0-byte object at APlayerBehaviour+0x130: the target search state. It
+// has no vtable of its own. Its name comes from its compiler-written
+// destructor, fn_7F0B2034.
 class ATeleportSearch {
 public:
     ATeleportSearch();

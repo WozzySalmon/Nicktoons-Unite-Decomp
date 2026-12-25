@@ -1,4 +1,4 @@
-// Unit 0x7F22C4AC-0x7F22D138 (was game/Unk7F22C4AC.cpp): the particle system
+// Unit 0x7F22C4AC-0x7F22D138 (was game/AParticleSystemGeneric.cpp): the particle system
 // (include/game/AParticleSystemGeneric.h): AParticleSystemCreateData, the
 // "ParticleSystemType" effect type AParticleSystemType and the system,
 // AParticleSystemGeneric.

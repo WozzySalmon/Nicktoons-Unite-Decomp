@@ -3,12 +3,11 @@
 
 #include "game/AMotorComponent.h"
 
-// A motor that doesn't move (0x30 bytes): every function gives a zero or
-// does nothing, except a vector at 0x20 (VEC_POSZ at first) that can be set
-// and read. Its functions are all inline, emitted after the static
-// initialiser in the order of their definitions below (not the vtable's),
-// and keep their addresses' names, so they are defined after the class. The code is in
-// src/game/AStaticMotor.cpp.
+// A motor that doesn't move (0x30 bytes): every function gives a zero or does
+// nothing, except a vector at 0x20 (VEC_POSZ at first) that can be set and
+// read. Its functions are all inline, emitted after the static initialiser in
+// the order of their definitions below (not the vtable's), so they are defined
+// after the class. The code is in src/game/AStaticMotor.cpp.
 class AStaticMotor : public AMotorComponent {
     TDECLARE_CLASS();
 

@@ -1,4 +1,4 @@
-// Unit 0x7F22EBE8-0x7F22EFC8 (was game/Unk7F22EBE8.cpp): AParticleScale
+// Unit 0x7F22EBE8-0x7F22EFC8 (was game/AParticleScale.cpp): AParticleScale
 // (include/game/AParticleScale.h).
 
 #include <new>

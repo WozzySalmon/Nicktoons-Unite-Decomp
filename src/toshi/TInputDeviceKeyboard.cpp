@@ -1,4 +1,4 @@
-// Unit 0x7F2A92EC-0x7F2AA200 (was game/Unk7F2A92EC.cpp): TInputDeviceKeyboard
+// Unit 0x7F2A92EC-0x7F2AA200 (was toshi/TInputDeviceKeyboard.cpp): TInputDeviceKeyboard
 // (include/toshi/TInputDeviceKeyboard.h), as in OpenBarnyard. The game makes
 // no keyboard, so its constructor and UpdateVirtualButtons are left out;
 // GetAxisCount and the axis getters are out of line here, and a virtual

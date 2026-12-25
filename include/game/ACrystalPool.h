@@ -10,10 +10,9 @@ class ACrystalFire;
 class ACrystalFireCrack;
 class AParticleEmitter;
 
-// The crystal pools built by fn_7F1FBA84 (0x28C bytes), named after their
-// destructor at fn_7F1FBFBC. A TSingleton (its empty base takes 0x0-0x3);
-// the destructor is its only virtual function, so GCC 2.95 puts the vtable
-// pointer after the data, at 0x288.
+// The crystal pools built by fn_7F1FBA84 (0x28C bytes). A TSingleton (its empty
+// base takes 0x0-0x3); the destructor is its only virtual function, so GCC 2.95
+// puts the vtable pointer after the data, at 0x288.
 class ACrystalPool : public TSingleton<ACrystalPool> {
 public:
     ACrystalPool();

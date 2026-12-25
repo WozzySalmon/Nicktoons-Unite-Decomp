@@ -114,7 +114,7 @@ static TPString8Static s_strStunnedFlinch __asm__("s_strStunnedFlinch_ADoomsdayT
 
 static TPString8Static s_strIdle __asm__("s_strIdle_ADoomsdayTrooper") = "idle_lp";
 
-// Entry points in units that are still the original's code, named by address.
+// Entry points in other units.
 void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
 void *CreateInstance(void *a_pUnk, const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");

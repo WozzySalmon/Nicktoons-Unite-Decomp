@@ -6,10 +6,10 @@
 class TPString8;
 
 
-// The base of the collision callbacks (OpenToshi's ACollisionFunctor):
-// seven slots. The functions a callback doesn't override belong to
-// game/ACollisionModelInstance.cpp and game/ACollisionFunctor.cpp and keep their addresses'
-// names; the base's own vtable isn't in the game.
+// The base of the collision callbacks (OpenToshi's ACollisionFunctor): seven
+// slots. The functions a callback doesn't override belong to
+// game/ACollisionModelInstance.cpp and game/ACollisionFunctor.cpp; the base's
+// own vtable isn't in the game.
 class ACollisionFunctor {
 public:
     // Slot 1 filters a polygon by its normal and corners (OpenToshi's

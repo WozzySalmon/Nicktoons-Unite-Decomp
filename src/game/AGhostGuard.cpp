@@ -1,4 +1,4 @@
-// Unit 0x7F0DC3B4-0x7F0DCBC4 (was game/Unk7F0DC3B4.cpp): AGhostGuard
+// Unit 0x7F0DC3B4-0x7F0DCBC4 (was game/AGhostGuard.cpp): AGhostGuard
 // (include/game/AGhostGuard.h, include/game/AGhost.h).
 
 #include <new>

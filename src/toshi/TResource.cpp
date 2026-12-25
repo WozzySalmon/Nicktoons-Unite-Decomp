@@ -1,4 +1,4 @@
-// Unit 0x7F2A64BC-0x7F2A692C (the end of the old game/Unk7F2A4DB4.cpp):
+// Unit 0x7F2A64BC-0x7F2A692C (the end of the old toshi/TModel.cpp):
 // TResource and TNullResource (include/toshi/TResource.h), as in
 // OpenBarnyard.
 

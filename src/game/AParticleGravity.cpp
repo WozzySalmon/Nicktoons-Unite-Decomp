@@ -1,4 +1,4 @@
-// Unit 0x7F22E870-0x7F22EBE8 (was game/Unk7F22E870.cpp): AParticleGravity
+// Unit 0x7F22E870-0x7F22EBE8 (was game/AParticleGravity.cpp): AParticleGravity
 // (include/game/AParticleGravity.h).
 
 #include <new>

@@ -9,14 +9,13 @@ class TVector3;
 class ASkinMaterial;
 class ASkinMesh;
 
-// The skin shader (0x30 bytes), as in OpenBarnyard; the same code as
-// AFXShader (include/game/AFXShader.h). Its members are 4 bytes further on,
-// after the singleton's 4 bytes. The platform's shader
-// derives from it in another unit, so it has a constructor here. The file
-// defines the shader first (the vtables come out in the reverse order). Its
-// own functions are inline, emitted after the static initialiser in the
-// order of their definitions below, and keep their addresses' names (the
-// names are OpenBarnyard's). The code is in src/game/ASkinShader.cpp.
+// The skin shader (0x30 bytes), as in OpenBarnyard; the same code as AFXShader
+// (include/game/AFXShader.h). Its members are 4 bytes further on, after the
+// singleton's 4 bytes. The platform's shader derives from it in another unit,
+// so it has a constructor here. The file defines the shader first (the vtables
+// come out in the reverse order). Its own functions are inline, emitted after
+// the static initialiser in the order of their definitions below; the names are
+// OpenBarnyard's. The code is in src/game/ASkinShader.cpp.
 class ASkinShader : public TShader, public TSingleton<ASkinShader> {
     TDECLARE_CLASS();
 

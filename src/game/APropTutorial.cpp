@@ -1,4 +1,4 @@
-// Unit 0x7F13A40C-0x7F13AFD4 (was game/Unk7F13A40C.cpp): APropTutorial
+// Unit 0x7F13A40C-0x7F13AFD4 (was game/APropTutorial.cpp): APropTutorial
 // (include/game/APropTutorial.h).
 
 #include <new>

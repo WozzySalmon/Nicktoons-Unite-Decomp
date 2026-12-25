@@ -1,4 +1,4 @@
-// Unit 0x7F235448-0x7F236B6C (was game/Unk7F235448.cpp):
+// Unit 0x7F235448-0x7F236B6C (was game/AParticleEmitterQuad.cpp):
 // AParticleEmitterQuad (include/game/AParticleEmitterQuad.h).
 
 #include <new>
@@ -15,8 +15,8 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 
-// The maths functions and constants of the C runtime/Toshi maths unit, which
-// is still the original's code. The names come from their addresses.
+// The maths functions and constants of the C runtime/Toshi maths unit. The
+// names come from their addresses.
 namespace TMath {
 TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");

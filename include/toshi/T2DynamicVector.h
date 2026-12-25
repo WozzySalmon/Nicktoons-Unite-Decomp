@@ -4,8 +4,7 @@
 #include "toshi/T2Allocator.h"
 #include "toshi/TUtil.h"
 
-// TMath::Compare turns a float difference into a comparison result (its own
-// unit is still the original code; the name is unknown).
+// TMath::Compare turns a float difference into a comparison result.
 TINT TMath_Compare(TFLOAT a_fValue) __asm__("Compare__5TMathf");
 
 struct APlatformStop;
@@ -189,7 +188,7 @@ T *T2DynamicVector<T>::PushBack()
 }
 
 // OpenBarnyard's PushBack(const T&): copy-constructs the new last element
-// (the TRef<AModelInstance> copy in game/Unk7F055728.cpp compares the
+// (the TRef<AModelInstance> copy in game/ARenderer.cpp compares the
 // pointer; the animated-value vector in game/AWalkerShield.cpp copies a
 // word pair).
 template <class T>

@@ -1,4 +1,4 @@
-// Unit 0x7F2A4BBC-0x7F2A4DB4 (was game/Unk7F2A4BBC.cpp):
+// Unit 0x7F2A4BBC-0x7F2A4DB4 (was toshi/TIndexPoolResourceInterface.cpp):
 // TIndexPoolResourceInterface (include/toshi/TIndexPoolResourceInterface.h),
 // as in OpenBarnyard.
 

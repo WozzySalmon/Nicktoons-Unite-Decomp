@@ -9,11 +9,11 @@ class AMessageBoxHudElement;
 class AGUIPicture;
 
 // OpenBarnyard's AGameState::HUDParams with one word less (0x24 bytes). Its
-// code is a source file of its own (game/Unk7F034AE8.cpp, which isn't
-// decompiled yet) among the GUI files, between AGUIEffectManager's and
-// AGUIGameHudChange's, so it is likely a class of its own here: the name is
-// its constructor's address. Apply calls a function of the GUI system
-// (fn_7F03682C) without using the parameters; Remove does nothing.
+// code is a source file of its own (game/AGUIGameHudChange.cpp) among the GUI files,
+// between AGUIEffectManager's and AGUIGameHudChange's, so it is likely a class
+// of its own here: the name is its constructor's address. Apply calls a
+// function of the GUI system (fn_7F03682C) without using the parameters; Remove
+// does nothing.
 class AHUDParams {
 public:
     AHUDParams();
@@ -28,15 +28,13 @@ public:
     TUINT32 m_aUnk14[4];   // 0x14
 };
 
-// The base of the game states (0x58 bytes), as in OpenBarnyard: a state is
-// in its owner's list of child states, and most of its virtual functions
-// call the same function of each child. This version also has a timed
-// message box (0x38) and a GUI rectangle over the screen (0x54). The own
-// virtual functions keep their addresses' names; the names after
-// OnUpdate are OpenBarnyard's (the order and what they do agree), the
-// others are guesses or Unk. Those emitted after the static initialiser
-// are inline, defined after the class in that order. The code is in
-// src/game/AGameState.cpp.
+// The base of the game states (0x58 bytes), as in OpenBarnyard: a state is in
+// its owner's list of child states, and most of its virtual functions call the
+// same function of each child. This version also has a timed message box (0x38)
+// and a GUI rectangle over the screen (0x54). The names after OnUpdate are
+// OpenBarnyard's (the order and what they do agree), the others are guesses or
+// Unk. Those emitted after the static initialiser are inline, defined after the
+// class in that order. The code is in src/game/AGameState.cpp.
 class AGameState : public TObject, public T2GenericDList::Node {
     TDECLARE_CLASS();
 

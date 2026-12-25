@@ -1,4 +1,4 @@
-// Unit 0x7F2A7C78-0x7F2A7E70 (was game/Unk7F2A7C78.cpp):
+// Unit 0x7F2A7C78-0x7F2A7E70 (was toshi/TVertexPoolResourceInterface.cpp):
 // TVertexPoolResourceInterface
 // (include/toshi/TVertexPoolResourceInterface.h), as in OpenBarnyard.
 

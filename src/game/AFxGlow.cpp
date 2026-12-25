@@ -1,4 +1,4 @@
-// Unit 0x7F1AA064-0x7F1AA454 (was game/Unk7F1AA064.cpp): AFxGlow.
+// Unit 0x7F1AA064-0x7F1AA454 (was game/AFxGlow.cpp): AFxGlow.
 
 #include <new>
 #include "game/AFxGlow.h"

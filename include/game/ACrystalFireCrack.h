@@ -4,11 +4,11 @@
 #include "game/ACrystal.h"
 #include "toshi/TVector4.h"
 
-// A crack in a fire crystal (0x190 bytes): an ACrystal whose keyframed
-// values make it flare up and then shatter. Its code is in
+// A crack in a fire crystal (0x190 bytes): an ACrystal whose keyframed values
+// make it flare up and then shatter. Its code is in
 // src/game/ACrystalFireCrack.cpp. The overrides keep the slot names of
-// ANTWorldEntity.h and ACrystal.h; Spawn has no name in the game or
-// in a Toshi decompilation, so it keeps its address.
+// ANTWorldEntity.h and ACrystal.h; Spawn has no name in the game or in a Toshi
+// decompilation.
 class ACrystalFireCrack : public ACrystal {
     TDECLARE_CLASS();
 

@@ -1,4 +1,4 @@
-// Unit 0x7F28DF4C-0x7F28E1AC (was game/Unk7F28DF4C.cpp): an axis-aligned box
+// Unit 0x7F28DF4C-0x7F28E1AC (was toshi/TBoundingBox.cpp): an axis-aligned box
 // (include/toshi/TBoundingBox.h).
 
 #include <new>

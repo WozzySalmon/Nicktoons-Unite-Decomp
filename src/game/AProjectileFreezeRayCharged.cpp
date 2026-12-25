@@ -1,4 +1,4 @@
-// Unit 0x7F183040-0x7F1841C4 (was game/Unk7F183040.cpp):
+// Unit 0x7F183040-0x7F1841C4 (was game/AProjectileFreezeRayCharged.cpp):
 // AProjectileFreezeRayCharged (include/game/AProjectileFreezeRayCharged.h).
 
 #include <new>

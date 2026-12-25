@@ -15,12 +15,11 @@ class TFile;
 class TSkeleton;
 class TSkeletonInstance;
 
-// Toshi's keyframe animation (OpenBarnyard's TAnimation.h and TSkeleton.h),
-// in an older form: the keys are compressed (a quaternion is 4 TINT16s, a
-// translation 3 TINT16s scaled by TKeyframeLibrary::ms_vTranslationScale)
-// and the skeleton data is relocated by hand (TSkeleton::Relocate). The
-// code is in src/toshi/TSkeleton.cpp. Names as in OpenBarnyard; the ones it
-// doesn't have keep their address names.
+// Toshi's keyframe animation (OpenBarnyard's TAnimation.h and TSkeleton.h), in
+// an older form: the keys are compressed (a quaternion is 4 TINT16s, a
+// translation 3 TINT16s scaled by TKeyframeLibrary::ms_vTranslationScale) and
+// the skeleton data is relocated by hand (TSkeleton::Relocate). The code is in
+// src/toshi/TSkeleton.cpp. Names as in OpenBarnyard.
 
 // The compressed keys.
 struct TAnimQuaternionKey {

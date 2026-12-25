@@ -13,11 +13,9 @@
 class ANTWorldEntity;
 class ANTCharEntity;
 
-// The 0x90-byte "glow green" block the walker builds at +0x6F0: two models
-// that follow a line, a third that marks the end of it and a pulsing particle
-// effect. Constructor fn_7F1DB3D8, destructor fn_7F1DB770, the other
-// functions are named after their addresses; the walker still calls the
-// originals.
+// The 0x90-byte "glow green" block the walker builds at +0x6F0: two models that
+// follow a line, a third that marks the end of it and a pulsing particle
+// effect. Constructor fn_7F1DB3D8, destructor fn_7F1DB770.
 class AWalkerGrabBeam {
 public:
     AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,

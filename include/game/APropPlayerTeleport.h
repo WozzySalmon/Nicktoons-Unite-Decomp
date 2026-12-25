@@ -15,10 +15,9 @@ public:
     TFLOAT m_fDelay;          // 0x4
 };
 
-// A teleport prop (0x140 bytes, alignment 16): its T2Vector holds the
-// players waiting to be teleported, with a delay for each. The names of the
-// virtual functions are the shared slot names; the other functions are named
-// after their addresses.
+// A teleport prop (0x140 bytes, alignment 16): its T2Vector holds the players
+// waiting to be teleported, with a delay for each. The names of the virtual
+// functions are the shared slot names.
 class APropPlayerTeleport : public ANTWorldEntity {
     TDECLARE_CLASS();
 

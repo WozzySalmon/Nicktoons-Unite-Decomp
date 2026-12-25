@@ -1,4 +1,4 @@
-// Unit 0x7F15D3E0-0x7F15D79C: AAvoidanceBarrier (was game/Unk7F15D3E0.cpp).
+// Unit 0x7F15D3E0-0x7F15D79C: AAvoidanceBarrier (was game/AAvoidanceBarrier.cpp).
 
 #include <new>
 #include "game/AAvoidanceBarrier.h"

@@ -1,4 +1,4 @@
-// Unit 0x7F0DFAB0-0x7F0E16B8 (was game/Unk7F0DFAB0.cpp): AGiantClam.
+// Unit 0x7F0DFAB0-0x7F0E16B8 (was game/AGiantClam.cpp): AGiantClam.
 // A trap enemy: it lists the players nearby, grabs the closest one in front
 // of it, throws him when he struggles, and changes its animation and
 // schedules with the state of the grab.

@@ -6,11 +6,10 @@
 class ASkinMeshHAL;
 class ASkinMeshData;
 
-// The skin material (0x58 bytes): as AFXMaterial
-// (include/game/AFXMaterial.h), with one more word. The new functions keep
-// their addresses' names (the names are OpenBarnyard's). Both Create
-// functions are inline, emitted after the shader's inline functions in the
-// order of their definitions below. The code is in
+// The skin material (0x58 bytes): as AFXMaterial (include/game/AFXMaterial.h),
+// with one more word. The names of the new functions are OpenBarnyard's. Both
+// Create functions are inline, emitted after the shader's inline functions in
+// the order of their definitions below. The code is in
 // src/game/ASkinShader.cpp.
 class ASkinMaterial : public TMaterial {
     TDECLARE_CLASS();

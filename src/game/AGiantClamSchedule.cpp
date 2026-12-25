@@ -1,4 +1,4 @@
-// Unit 0x7F0E2164-0x7F0E25F8 (was game/Unk7F0E2164.cpp):
+// Unit 0x7F0E2164-0x7F0E25F8 (was game/AGiantClamSchedule.cpp):
 // AGiantClamSchedule (include/game/AGiantClamSchedule.h).
 
 #include <new>

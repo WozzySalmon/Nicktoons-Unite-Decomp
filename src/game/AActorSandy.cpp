@@ -1,4 +1,4 @@
-// Unit 0x7F1A1094-0x7F1A1360 (was game/Unk7F1A1094.cpp): AActorSandy
+// Unit 0x7F1A1094-0x7F1A1360 (was game/AActorSandy.cpp): AActorSandy
 // (include/game/AActorSandy.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F276650-0x7F279570 (was game/Unk7F276650.cpp): TGUIWindow,
+// Unit 0x7F276650-0x7F279570 (was game/TGUIWindow.cpp): TGUIWindow,
 // as in OpenBarnyard (Toshi/Source/TGUI/TGUIWindow.cpp). The class is
 // abstract in this game (its create functions return TNULL).
 

@@ -145,7 +145,7 @@ When replacing a stub with real source:
 
 ## Counted models: `AModelInstance` and `TRef`
 
-`AModelInstance` (`include/game/AModelInstance.h`, unit `game/Unk7F055728.cpp`)
+`AModelInstance` (`include/game/AModelInstance.h`, unit `game/ARenderer.cpp`)
 derives from `TRefCounted` (its count at offset `0`; the constructor's first
 store is 0 and the destructor's last store is -1, after the member
 destructors) and has one virtual function, its destructor

@@ -4,9 +4,9 @@
 #include "toshi/TVector4.h"
 
 // A curve through four control points (0x4C bytes) that keeps its length and
-// 1 / length; game/Unk7F200B7C.cpp uses it. The evaluation and the length
+// 1 / length; game/ASBL1BoulderChaseState.cpp uses it. The evaluation and the length
 // (TMath::HermitePosition, fn_7F29015C, with a basis matrix) are in
-// game/Unk7F28F5D8.cpp. Not in the other Toshi games: the names are made up.
+// toshi/TMath.cpp. Not in the other Toshi games: the names are made up.
 // The code is in src/toshi/ACurve.cpp.
 class ACurve {
 public:

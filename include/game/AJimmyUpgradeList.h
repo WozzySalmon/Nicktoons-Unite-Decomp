@@ -4,13 +4,13 @@
 #include "game/AWeaponUpgradeList.h"
 
 // The four upgrade lists of the weapon upgrade screen, one for each character
-// (each 0xCC bytes, as AWeaponUpgradeList; code in game/AUpgradeLists.cpp). Each fills
-// its list with four items in Unk5 (the text id, the picture's name, the slot
-// and whether the player has no upgrade yet). The classes are named after
-// their constructors, and defined in the order of the original, which sets the
-// order of the out-of-line inline functions and of the vtables.
-// The names of the characters are in the header so the unit that makes the
-// lists has them after its "bad_alloc" as the original has.
+// (each 0xCC bytes, as AWeaponUpgradeList; code in game/AUpgradeLists.cpp).
+// Each fills its list with four items in Unk5 (the text id, the picture's name,
+// the slot and whether the player has no upgrade yet). The classes are defined
+// in the order of the original, which sets the order of the out-of-line inline
+// functions and of the vtables. The names of the characters are in the header
+// so the unit that makes the lists has them after its "bad_alloc" as the
+// original has.
 
 class AJimmyUpgradeList : public AWeaponUpgradeList {
 public:

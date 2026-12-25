@@ -1,4 +1,4 @@
-// Unit 0x7F29AEA0-0x7F29BE50 (split from game/Unk7F29ACF0.cpp): Toshi's
+// Unit 0x7F29AEA0-0x7F29BE50 (split from toshi/T2SList.cpp): Toshi's
 // TFileManager, TFileSystem and TFile (include/toshi/TFile.h), as in
 // OpenBarnyard's TFileManager.cpp, TFileSystem.cpp and TFile.cpp.
 

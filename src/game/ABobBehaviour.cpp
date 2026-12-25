@@ -1,4 +1,4 @@
-// Unit 0x7F0AE578-0x7F0AE928 (was game/Unk7F0AE578.cpp): ABobBehaviour
+// Unit 0x7F0AE578-0x7F0AE928 (was game/ABobBehaviour.cpp): ABobBehaviour
 // (include/game/ABobBehaviour.h).
 
 #include <new>

@@ -1,5 +1,5 @@
 // Unit 0x7F014F30-0x7F015224 (the third file of the old
-// game/Unk7F014118.cpp): ADialogHudElement (include/game/ADialogHudElement.h).
+// game/AModelViewState.cpp): ADialogHudElement (include/game/ADialogHudElement.h).
 #include <new>
 #include "game/ADialogHudElement.h"
 #include "game/AGUISystem.h"

@@ -4,10 +4,9 @@
 #include "game/ACrystal.h"
 #include "toshi/TVector4.h"
 
-// An ice crystal (0x190 bytes): an ACrystal whose two keyframed values make
-// it grow and melt. Its code is in src/game/ACrystalIce.cpp. The overrides
-// keep the slot names of ACrystal.h and ANTWorldEntity.h; the new slot has no
-// name in the game or in a Toshi decompilation, so it keeps its address.
+// An ice crystal (0x190 bytes): an ACrystal whose two keyframed values make it
+// grow and melt. Its code is in src/game/ACrystalIce.cpp. The overrides keep
+// the slot names of ACrystal.h and ANTWorldEntity.h.
 class ACrystalIce : public ACrystal {
     TDECLARE_CLASS();
 

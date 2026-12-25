@@ -1,4 +1,4 @@
-// Unit 0x7F0AF900-0x7F0AFAF8 (was game/Unk7F0AF900.cpp): AJimmySchedule
+// Unit 0x7F0AF900-0x7F0AFAF8 (was game/AJimmySchedule.cpp): AJimmySchedule
 // (include/game/AJimmySchedule.h).
 
 #include <new>

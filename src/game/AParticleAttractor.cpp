@@ -1,4 +1,4 @@
-// Unit 0x7F22D7C4-0x7F22DEA4 (was game/Unk7F22D7C4.cpp): AParticleAttractor
+// Unit 0x7F22D7C4-0x7F22DEA4 (was game/AParticleAttractor.cpp): AParticleAttractor
 // (include/game/AParticleAttractor.h).
 
 #include <new>

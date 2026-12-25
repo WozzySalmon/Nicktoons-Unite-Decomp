@@ -1,4 +1,4 @@
-// Unit 0x7F28210C-0x7F283730 (was game/Unk7F28210C.cpp):
+// Unit 0x7F28210C-0x7F283730 (was toshi/TGUITextureAnimationBlock.cpp):
 // TGUITextureAnimationBlock, as in OpenBarnyard
 // (TGUI/TGUITextureAnimationBlock.cpp).
 

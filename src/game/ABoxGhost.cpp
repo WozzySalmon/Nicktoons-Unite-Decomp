@@ -1,4 +1,4 @@
-// Unit 0x7F1A2A30-0x7F1A2F4C (was game/Unk7F1A2A30.cpp): ABoxGhost
+// Unit 0x7F1A2A30-0x7F1A2F4C (was game/ABoxGhost.cpp): ABoxGhost
 // (include/game/ABoxGhost.h).
 
 #include <new>

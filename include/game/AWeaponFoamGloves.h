@@ -21,9 +21,8 @@
 // ribbon strings twice in this unit's .rodata.
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
-// Jimmy's foam gloves (0x74 bytes). No Toshi decomp has this class, so its
-// own functions keep their addresses' names. It keeps two glove models and
-// two effects, and trails the fists with a ribbon effect.
+// Jimmy's foam gloves (0x74 bytes). No Toshi decomp has this class. It keeps
+// two glove models and two effects, and trails the fists with a ribbon effect.
 class AWeaponFoamGloves : public AWeapon {
     TDECLARE_CLASS();
 

@@ -1,4 +1,4 @@
-// Unit 0x7F27DB0C-0x7F27E5B4 (was game/Unk7F27DB0C.cpp): the "1x3
+// Unit 0x7F27DB0C-0x7F27E5B4 (was game/TGUIHorizontalTripletComponent.cpp): the "1x3
 // Horizontal Stretch" GUI component (OpenBarnyard's
 // TGUI/TGUIHorizontalTripletComponent.cpp), in
 // include/game/TGUIHorizontalTripletComponent.h.

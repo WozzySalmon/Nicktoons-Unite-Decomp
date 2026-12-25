@@ -38,7 +38,7 @@ struct TSoundExtra {
 
 // Twelve ints and how many are used (0x34 bytes): T2Vector<TINT, 12>. Its
 // out-of-line functions are template copies at the end of
-// game/Unk7F037D6C.cpp.
+// game/AGUIAnimatedPicture.cpp.
 typedef T2Vector<TINT, 12> TSoundIntArray;
 
 // One of a sound's tracks (0x38 bytes): its play mode (-1: none; 1-3: its
@@ -247,7 +247,7 @@ typedef T2SortedList<ASoundCommand, T2DList<ASoundCommand>, ASoundCommandSortRes
 // A voice's timed commands (0xC bytes): the list is allocated from the sound
 // memory block; the node links the voice into the manager's list of voices
 // with commands, sorted by their first command's end time. The constructor
-// is in game/Unk7F037D6C.cpp.
+// is in game/AGUIAnimatedPicture.cpp.
 struct ASoundVoiceBuffer : public T2DList<ASoundVoiceBuffer>::Node {
     inline ASoundVoiceBuffer();
     ~ASoundVoiceBuffer()
@@ -319,7 +319,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TUINT8 m_aUnk354[0xC];        // 0x354
 };
 
-// The sound manager (game/Unk7F037D6C.cpp), a task of 0xAAF5C bytes. Its
+// The sound manager (game/AGUIAnimatedPicture.cpp), a task of 0xAAF5C bytes. Its
 // layout is only partly known: the 0x2B3 sound definitions (0x348 bytes
 // each) start at 0xB4, the 128 playing voices (0x360 bytes each) at
 // 0x8DC50. Functions this unit doesn't write yet are the original's code;
@@ -365,7 +365,7 @@ public:
 
     // OpenBarnyard's SoundEventManager: a handler for each command type.
     struct CommandHandlers {
-        // Inline, in game/Unk7F037D6C.cpp (it clears the table with memset).
+        // Inline, in game/AGUIAnimatedPicture.cpp (it clears the table with memset).
         CommandHandlers();
         void Set(TINT a_iType, CommandHandler a_fnHandler) { m_aHandlers[a_iType] = a_fnHandler; }
         void Execute(TINT a_iType, ASoundManager *a_pManager, ASoundCommand *a_pCommand)

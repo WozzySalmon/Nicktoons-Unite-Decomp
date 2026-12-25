@@ -1,4 +1,4 @@
-// Unit 0x7F04EA24-0x7F04EDF0 (was game/Unk7F04EA24.cpp): the water shader,
+// Unit 0x7F04EA24-0x7F04EDF0 (was game/AWaterShader.cpp): the water shader,
 // its material and its mesh (include/game/AWaterShader.h), in one file.
 
 #include <new>

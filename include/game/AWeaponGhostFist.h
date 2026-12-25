@@ -12,10 +12,9 @@
 
 class TVector4;
 
-// The part of the entity at +0x9C that the fist asks for a damage value.
-// Its vtable slot at 0x5C is the eleventh virtual function, as in
-// AWaterMesh::Unk10. The class is not decompiled, so the slots are named
-// after their offsets.
+// The part of the entity at +0x9C that the fist asks for a damage value. Its
+// vtable slot at 0x5C is the eleventh virtual function, as in
+// AWaterMesh::Unk10.
 class AMotorSpeedViewBase {
 public:
     virtual void Unk0() = 0;
@@ -36,10 +35,9 @@ public:
 };
 
 // A ghost enemy's fist (0x60 bytes). Its class is registered as a runtime
-// class, with TObject as TClass's parent, but the constructor calls
-// AWeapon's: its vtable has AWeapon's twelve entries plus one. No Toshi
-// decomp has this class, so its own functions keep their addresses' names.
-// The code is in src/game/AWeaponGhostFist.cpp.
+// class, with TObject as TClass's parent, but the constructor calls AWeapon's:
+// its vtable has AWeapon's twelve entries plus one. No Toshi decomp has this
+// class. The code is in src/game/AWeaponGhostFist.cpp.
 class AWeaponGhostFist : public AWeapon {
     TDECLARE_CLASS();
 
@@ -72,7 +70,7 @@ public:
     TUINT8 m_aUnk5C[4];
 };
 
-// Free function in a unit that is still the original's code.
+// Free function in other units.
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 // cosf also reads a second float (r4): ADeathZone's fn_7F15F584
 // passes the doubled time step there.

@@ -7,7 +7,7 @@
 // The generic ghost enemy (0x470 bytes, the same size as AGhost, which owns
 // all the data at 0x400..0x46F). It is a ghost with a mace, a locator bone
 // and a callback on the counted object at 0xE0. The code is in
-// src/game/AGhostGeneric.cpp (was game/Unk7F0DF328.cpp).
+// src/game/AGhostGeneric.cpp (was game/AGhostGeneric.cpp).
 class AGhostGeneric : public AGhost {
 public:
 

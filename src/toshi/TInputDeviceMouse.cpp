@@ -1,4 +1,4 @@
-// Unit 0x7F2AA200-0x7F2AA514 (was game/Unk7F2AA200.cpp): TInputDeviceMouse
+// Unit 0x7F2AA200-0x7F2AA514 (was toshi/TInputDeviceMouse.cpp): TInputDeviceMouse
 // (include/toshi/TInputDeviceMouse.h), as in OpenBarnyard. Its constructor
 // isn't in the game: nothing makes a mouse, so the linker left it out.
 

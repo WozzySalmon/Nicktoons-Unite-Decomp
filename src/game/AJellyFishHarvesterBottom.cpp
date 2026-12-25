@@ -1,4 +1,4 @@
-// Unit 0x7F0E7EE0-0x7F0E81A0 (was game/Unk7F0E7EE0.cpp):
+// Unit 0x7F0E7EE0-0x7F0E81A0 (was game/AJellyFishHarvesterBottom.cpp):
 // AJellyFishHarvesterBottom (include/game/AJellyFishHarvesterBottom.h).
 
 #include <new>

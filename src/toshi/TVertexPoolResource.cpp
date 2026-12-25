@@ -1,4 +1,4 @@
-// Unit 0x7F2B5AB4-0x7F2B6120 (was game/Unk7F2B5AB4.cpp): the GameCube
+// Unit 0x7F2B5AB4-0x7F2B6120 (was toshi/TVertexPoolResource.cpp): the GameCube
 // TVertexPoolResource (include/toshi/TVertexPoolResource.h).
 
 #include <new>

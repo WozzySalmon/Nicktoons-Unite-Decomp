@@ -7,10 +7,9 @@
 
 class TMatrix44;
 
-// A particle (0x80 bytes), also a node of a TNodeList. No Toshi decomp has
-// this particle system, so the functions keep their addresses' names and
-// most members are unnamed. The particle tests (AParticleTest) read its age
-// and lifetime. The code is in src/game/AParticle.cpp.
+// A particle (0x80 bytes), also a node of a TNodeList. No Toshi decomp has this
+// particle system, so the names are ours. The particle tests (AParticleTest)
+// read its age and lifetime. The code is in src/game/AParticle.cpp.
 class AParticle : public TObject, public TNodeList<AParticle>::TNode {
     TDECLARE_CLASS();
 

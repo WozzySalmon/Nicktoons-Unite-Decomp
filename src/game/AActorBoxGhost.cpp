@@ -1,4 +1,4 @@
-// Unit 0x7F19DE10-0x7F19E3C4 (was game/Unk7F19DE10.cpp): AActorBoxGhost
+// Unit 0x7F19DE10-0x7F19E3C4 (was game/AActorBoxGhost.cpp): AActorBoxGhost
 // (include/game/AActorBoxGhost.h).
 
 #include <new>

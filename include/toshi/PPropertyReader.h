@@ -136,8 +136,8 @@ public:
     // The type's name, or "TNULL".
     static const TCHAR *ToString(const TClass *a_pType);
 
-    // Two no-op casts of GetTObject() used by Serialise. Their names are the
-    // addresses: no Toshi decomp has them. Defined in TGUIDeserialisable.cpp.
+    // Two no-op casts of GetTObject() used by Serialise. No Toshi decomp has
+    // them. Defined in TGUIDeserialisable.cpp.
     TObject *GetTextureSection() const;
     TObject *GetStyle() const;
 

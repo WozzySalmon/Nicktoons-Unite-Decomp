@@ -20,7 +20,6 @@ public:
     AJellyFish();
     virtual ~AJellyFish(); // slot 1
 
-    // The non-virtual helpers keep their addresses' names.
     void SetStage(TINT a_iUnk);
     void CheckContact();
     TBOOL PlayLoopingAnimation(const class TPString8 &a_rName);

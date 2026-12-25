@@ -40,10 +40,9 @@ public:
     TFLOAT m_fTimeSinceTick; // 0x14: 0
 };
 
-// The inline virtual functions, defined outside the class so that they can
-// keep their address names. They are emitted once, with the vtable, in the
-// unit that defines GetClass (src/game/ANTEntityComponent.cpp); derived
-// classes' vtables point there.
+// The inline virtual functions, defined outside the class. They are emitted
+// once, with the vtable, in the unit that defines GetClass
+// (src/game/ANTEntityComponent.cpp); derived classes' vtables point there.
 inline void ANTEntityComponent::SetEnabled(TINT a_iUnk) { m_iEnabled = a_iUnk; }
 inline void ANTEntityComponent::Unk5() {}
 inline void ANTEntityComponent::Unk6() {}

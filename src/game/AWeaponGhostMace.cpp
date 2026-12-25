@@ -1,4 +1,4 @@
-// Unit 0x7F193C9C-0x7F193E84 (was game/Unk7F193C9C.cpp): AWeaponGhostMace
+// Unit 0x7F193C9C-0x7F193E84 (was game/AWeaponGhostMace.cpp): AWeaponGhostMace
 // (include/game/AWeaponGhostMace.h).
 
 #include <new>

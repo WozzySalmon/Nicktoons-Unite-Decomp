@@ -17,7 +17,7 @@ public:
 // The 0x30-byte object at ANTWorldEntityStaticMesh's 0xD0. Its constructor
 // (fn_7F059C10) takes the two owner vectors the mesh passes it and zeroes
 // the pointer at 0x2C. Only the members this unit reads are named, from
-// their offsets; the code is in game/Unk7F055728.cpp (not decompiled).
+// their offsets; the code is in game/ARenderer.cpp (not decompiled).
 class AStaticMesh {
 public:
     AStaticMesh(void *a_pUnk4, void *a_pUnk8);

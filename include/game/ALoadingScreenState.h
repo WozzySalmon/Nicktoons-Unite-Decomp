@@ -121,9 +121,8 @@ T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a
 void T2GUITextureSectionManager_UpdateMaterials() __asm__("UpdateMaterials__26T2GUITextureSectionManager");
 TFLOAT T2GUIFont_GetLineHeight(void *a_pFont) __asm__("GetLineHeight__9T2GUIFont");
 
-// The loading screen (0xE0 bytes). The new functions keep their addresses'
-// names except for the overrides, which take their names from AGameState.
-// The code is in src/game/ALoadingScreenState.cpp.
+// The loading screen (0xE0 bytes). The overrides take their names from
+// AGameState. The code is in src/game/ALoadingScreenState.cpp.
 class ALoadingScreenState : public ANTGameState {
     TDECLARE_CLASS();
 

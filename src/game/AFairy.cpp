@@ -1,4 +1,4 @@
-// Unit 0x7F1A2F4C-0x7F1A3D20 (was game/Unk7F1A2F4C.cpp): AFairy
+// Unit 0x7F1A2F4C-0x7F1A3D20 (was game/AFairy.cpp): AFairy
 // (include/game/AFairy.h).
 
 #include <new>

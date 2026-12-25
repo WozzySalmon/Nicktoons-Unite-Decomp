@@ -20,7 +20,7 @@
 
 extern const TFLOAT g_fPi __asm__("g_fPi");
 
-// The game's square-in-a-box intersection test (game/Unk7F28F5D8.cpp).
+// The game's square-in-a-box intersection test (toshi/TMath.cpp).
 static const TINT s_aAPlayerScheduleInterruptIds[6] = {4, 5, 6, 9, 10, 11};
 
 extern AAIScheduleTable<6> g_oAPlayerScheduleDefinitions;

@@ -1,4 +1,4 @@
-// Unit 0x7F2A73BC-0x7F2A7A04 (split from game/Unk7F2A73BC.cpp):
+// Unit 0x7F2A73BC-0x7F2A7A04 (split from toshi/TTransformObject.cpp):
 // TTransformObject (include/toshi/TTransformObject.h), as in OpenBarnyard
 // with the constructor written through the setters.
 

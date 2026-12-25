@@ -1,4 +1,4 @@
-// Unit 0x7F1856EC-0x7F185EE4 (was game/Unk7F1856EC.cpp): AProjectileGhostWail
+// Unit 0x7F1856EC-0x7F185EE4 (was game/AProjectileGhostWail.cpp): AProjectileGhostWail
 // (include/game/AProjectileGhostWail.h).
 
 #include <new>

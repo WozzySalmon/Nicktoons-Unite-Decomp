@@ -1,5 +1,5 @@
 // Unit 0x7F0BB4EC-0x7F0BC670: APlayerInputComponent (was
-// game/Unk7F0BB4EC.cpp), the player's controller-to-entity input component.
+// game/APlayerInputComponent.cpp), the player's controller-to-entity input component.
 
 #include <new>
 // This file's .rodata has TRenderName.h's "[ERROR] ..." string between

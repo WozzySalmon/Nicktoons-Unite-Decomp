@@ -9,7 +9,7 @@ class TModelInstance;
 // A model instance placed in the world (0x90 bytes), made by
 // TManagedModel::CreateSceneObject: OpenBarnyard's TSceneObject (there with
 // the transform at 0x8 and a byte for the flags). Here TSceneObject is
-// another class (a TObject, game/Unk7F2B1AA0.cpp), so this one keeps an
+// another class (a TObject, toshi/TSceneObject.cpp), so this one keeps an
 // address name. The code is in src/toshi/TModelSceneObject.cpp.
 class TModelSceneObject {
 public:

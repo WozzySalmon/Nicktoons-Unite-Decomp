@@ -1,4 +1,4 @@
-// Unit 0x7F010164-0x7F0115C4 (was game/Unk7F010164.cpp): AGameState
+// Unit 0x7F010164-0x7F0115C4 (was game/AGameState.cpp): AGameState
 // (include/game/AGameState.h) and T2DList<AGameState>'s template copies.
 
 #include <new>
@@ -17,8 +17,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMessageBoxHudElement.h"
 
-// The classes AGameState uses, named after their constructors or their
-// instance pointers, with only what it uses.
+// The classes AGameState uses, with only what it uses.
 
 // The input map manager (AApplication.cpp's AInputMapManagerView).
 class AInputMapManagerView {

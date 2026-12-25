@@ -15,8 +15,7 @@
 #include "game/ALevelWorld.h"
 #include "game/ALevelPieceManager.h"
 
-// The memory functions the terrain's files are loaded with (their unit is
-// still the original's code).
+// The memory functions the terrain's files are loaded with.
 void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                   void *a_pUserData) __asm__("MallocDefault__FUcUlsUlPv");
 void FreeDefault(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,

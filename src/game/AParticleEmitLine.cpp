@@ -1,4 +1,4 @@
-// Unit 0x7F22FFEC-0x7F230704 (was game/Unk7F22FFEC.cpp): AParticleEmitLine
+// Unit 0x7F22FFEC-0x7F230704 (was game/AParticleEmitLine.cpp): AParticleEmitLine
 // (include/game/AParticleEmitLine.h).
 
 #include <new>

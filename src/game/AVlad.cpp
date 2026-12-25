@@ -1,4 +1,4 @@
-// Unit 0x7F0EE484-0x7F0F16A4 (was game/Unk7F0EE484.cpp): AVlad
+// Unit 0x7F0EE484-0x7F0F16A4 (was game/AVlad.cpp): AVlad
 // (include/game/AVlad.h), the vampire boss.
 #include <new>
 // The original's .rodata has this header's "[ERROR] ..." string and two ""
@@ -46,8 +46,8 @@ static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
 extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
-// Helpers whose units are still the original's code. Their names are the
-// addresses of the functions (no Toshi decomp names them).
+// Helpers from other units. Their names are the addresses of the functions (no
+// Toshi decomp names them).
 
 // The damage of a hit of type a_iType (from the tuning values at
 // g_pGameplayData).

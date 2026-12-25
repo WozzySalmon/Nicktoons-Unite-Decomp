@@ -26,7 +26,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TPString8Static.h"
 
-// Functions of units that are still the original's code.
+// Functions of other units.
 TINT IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 
 extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");

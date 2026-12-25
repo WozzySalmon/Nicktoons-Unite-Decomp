@@ -8,9 +8,8 @@ class ANamedAnimation;
 
 // The pressure switch (0x1B0 bytes, alignment 16), in
 // src/game/APropSwitchPressure.cpp. Slot 32 counts down a press, slot 11
-// advances it, and slot 35 builds its two named animations. The names of
-// the slots come from ANTWorldEntity.h; the other functions are named
-// after their addresses.
+// advances it, and slot 35 builds its two named animations. The names of the
+// slots come from ANTWorldEntity.h.
 class APropSwitchPressure : public APropSwitch {
     TDECLARE_CLASS();
 

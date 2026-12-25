@@ -1,4 +1,4 @@
-// Unit 0x7F007F68-0x7F00879C (was game/Unk7F007F68.cpp):
+// Unit 0x7F007F68-0x7F00879C (was game/AFrontEndPreLevelMovieState.cpp):
 // AFrontEndPreLevelMovieState (include/game/AFrontEndPreLevelMovieState.h).
 
 #include <new>
@@ -16,8 +16,7 @@
 #include "game/TLevelEntry.h"
 #include "game/AQuestionDialogState.h"
 
-// The classes AFrontEndPreLevelMovieState uses, named after their
-// constructors or their instance pointers, with only what it uses.
+// The classes AFrontEndPreLevelMovieState uses, with only what it uses.
 
 // The plasma background (0x64 bytes, game/APlasmaBackground.cpp): a material
 // library and three of its materials.
@@ -43,7 +42,7 @@ public:
     static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-// The sound manager (game/Unk7F037D6C.cpp).
+// The sound manager (game/AGUIAnimatedPicture.cpp).
 class ASoundManager {
 public:
     // Looks a_rName up in a tree and returns a float of that entry (the
@@ -100,7 +99,7 @@ public:
     TUINT8 m_aUnk58[0x78 - 0x58];
 };
 
-// The save state (game/Unk7F1D7108.cpp, 0x6C bytes).
+// The save state (game/ASlotSave.cpp, 0x6C bytes).
 class AGoddardSaveState : public ANTGameState {
 public:
     AGoddardSaveState() __asm__("__17AGoddardSaveState");

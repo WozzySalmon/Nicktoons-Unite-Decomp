@@ -51,13 +51,11 @@ inline void ADebugButton::SetCallback(t_Callback a_pfnCallback, void *a_pUserDat
     m_pfnCallback = a_pfnCallback;
 }
 
-// The AI network editor, a game state with a free camera and 18 debug
-// buttons. The pointer selects and drags the nodes of the AI network
-// (AAINetwork) and links them; the buttons delete, create and build them.
-// OpenBarnyard's interior network editor (AInteriorNetworkPlacementState,
-// written after this one) gives the meaning of the fields. The names of
-// the functions are unknown: those that aren't a button's keep their
-// addresses' names.
+// The AI network editor, a game state with a free camera and 18 debug buttons.
+// The pointer selects and drags the nodes of the AI network (AAINetwork) and
+// links them; the buttons delete, create and build them. OpenBarnyard's
+// interior network editor (AInteriorNetworkPlacementState, written after this
+// one) gives the meaning of the fields.
 class AAINetworkCreationState : public AGameState {
     TDECLARE_CLASS();
 

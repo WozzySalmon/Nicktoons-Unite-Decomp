@@ -7,7 +7,7 @@ class AGUIDisplayContext;
 class ASpriteShader;
 
 // The game's GUI renderer (0x30 bytes, vtable lbl_800497A0, code in
-// game/Unk7F037D6C.cpp): T2GUIRenderer drawn through the sprite shader of a
+// game/AGUIAnimatedPicture.cpp): T2GUIRenderer drawn through the sprite shader of a
 // GUI display context. Its materials are sprite materials, its textures
 // the texture manager's (lbl_80195874).
 class A2GUIRenderer : public T2GUIRenderer {

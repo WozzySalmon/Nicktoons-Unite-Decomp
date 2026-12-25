@@ -12,8 +12,8 @@
 class APlayerEntity;
 class ANTWorldEntity;
 
-// The players and their controllers: the object in lbl_80195D14 (its unit
-// is not decompiled yet). Only the members decompiled units use.
+// The players and their controllers: the object in lbl_80195D14. Only the
+// members decompiled units use.
 struct AInputDeviceView {
     TINT m_iPort; // GetPortOf
     TINT m_iSubPort; // Unk7F027DA0Dev

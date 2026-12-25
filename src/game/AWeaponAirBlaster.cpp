@@ -1,4 +1,4 @@
-// Unit 0x7F18BB00-0x7F18CDDC (was game/Unk7F18BB00.cpp): AWeaponAirBlaster.
+// Unit 0x7F18BB00-0x7F18CDDC (was game/AWeaponAirBlaster.cpp): AWeaponAirBlaster.
 
 #include <new>
 // Nothing here uses these strings, but the original's .rodata has them just

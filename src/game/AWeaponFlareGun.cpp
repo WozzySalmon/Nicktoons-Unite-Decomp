@@ -1,4 +1,4 @@
-// Unit 0x7F18F4EC-0x7F18FBD8 (was game/Unk7F18F4EC.cpp): AWeaponFlareGun
+// Unit 0x7F18F4EC-0x7F18FBD8 (was game/AWeaponFlareGun.cpp): AWeaponFlareGun
 // (include/game/AWeaponFlareGun.h).
 
 #include <new>

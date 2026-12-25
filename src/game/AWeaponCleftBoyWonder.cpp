@@ -1,4 +1,4 @@
-// Unit 0x7F18D698-0x7F18ED84 (was game/Unk7F18D698.cpp): AWeaponCleftBoyWonder
+// Unit 0x7F18D698-0x7F18ED84 (was game/AWeaponCleftBoyWonder.cpp): AWeaponCleftBoyWonder
 // (include/game/AWeaponCleftBoyWonder.h).
 
 #include <new>

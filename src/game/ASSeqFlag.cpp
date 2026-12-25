@@ -1,4 +1,4 @@
-// Unit 0x7F23CECC-0x7F23D16C (was game/Unk7F23CECC.cpp): ASSeqFlag
+// Unit 0x7F23CECC-0x7F23D16C (was game/ASSeqFlag.cpp): ASSeqFlag
 // (include/game/ASSeqFlag.h).
 
 #include <new>

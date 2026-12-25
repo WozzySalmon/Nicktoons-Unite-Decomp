@@ -1,4 +1,4 @@
-// game/AShieldJimmy.cpp (0x7F1EDFF8-0x7F1EE4F8, was game/Unk7F1EDFF8.cpp):
+// game/AShieldJimmy.cpp (0x7F1EDFF8-0x7F1EE4F8, was game/AShieldJimmy.cpp):
 // AShieldJimmy (include/game/AShieldJimmy.h). The effect classes before it
 // are game/AShieldEffect.cpp and game/AJimmyShieldImpact.cpp.
 

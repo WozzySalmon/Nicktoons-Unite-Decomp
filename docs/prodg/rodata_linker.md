@@ -186,7 +186,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   sign).
   Defining a class under a name an included header already defines does the
   same (a local `ACollisionModelSet` next to `ACameraCollisionEdge.h` in
-  `game/Unk7F055728.cpp`); rename the local class.
+  `game/ARenderer.cpp`); rename the local class.
 
 ## Naming discipline and C library (`newlib`)
 

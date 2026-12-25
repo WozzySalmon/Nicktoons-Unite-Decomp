@@ -1,4 +1,4 @@
-// Unit 0x7F1A43FC-0x7F1A6730 (was game/Unk7F1A43FC.cpp): AZombieBase
+// Unit 0x7F1A43FC-0x7F1A6730 (was game/AZombieBase.cpp): AZombieBase
 // (include/game/AZombieBase.h).
 #include <new>
 #include "toshi/TRenderName.h"

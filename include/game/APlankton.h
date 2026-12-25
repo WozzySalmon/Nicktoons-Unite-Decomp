@@ -15,7 +15,7 @@ class TVector4;
 class ASSeq;
 
 // The plankton boss (0x770 bytes, align 16). Its TClass parent is AEnemyBoss.
-// The code is in src/game/APlankton.cpp (was game/Unk7F106104.cpp).
+// The code is in src/game/APlankton.cpp (was game/APlankton.cpp).
 class APlankton : public AEnemyBoss {
     TDECLARE_CLASS();
 

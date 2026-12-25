@@ -6,7 +6,7 @@
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "game/ASpriteMeshLockBuffer.h"
 
-// The sprite mesh (0x20 bytes) from game/Unk7F04A5A8.cpp. It is one mesh of
+// The sprite mesh (0x20 bytes) from game/ASpriteShader.cpp. It is one mesh of
 // the shader's pool; its pools stay in the shader's lock buffer. TMesh's
 // slots are in toshi/TMesh.h; Create, Lock and Unlock are OpenToshi's.
 class ASpriteMesh : public TMesh {

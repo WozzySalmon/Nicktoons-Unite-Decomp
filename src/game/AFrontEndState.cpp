@@ -1,4 +1,4 @@
-// Unit 0x7F008F88-0x7F0091A0 (was game/Unk7F008F88.cpp): AFrontEndState
+// Unit 0x7F008F88-0x7F0091A0 (was game/AFrontEndState.cpp): AFrontEndState
 // (include/game/AFrontEndState.h).
 
 #include <new>

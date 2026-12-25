@@ -1,4 +1,4 @@
-// Unit 0x7F2A3C18-0x7F2A40E0 (was the start of game/Unk7F2A3C18.cpp):
+// Unit 0x7F2A3C18-0x7F2A40E0 (was the start of toshi/TCameraObject.cpp):
 // TCameraObject (include/toshi/TCameraObject.h), as in OpenBarnyard. All 15
 // functions match and the unit is linked.
 

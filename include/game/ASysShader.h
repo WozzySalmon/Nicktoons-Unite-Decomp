@@ -8,13 +8,13 @@ class ASysMaterial;
 class ASysMesh;
 
 // The shader of the simple textured meshes (0x10 bytes: TShader and the
-// singleton's 4 bytes), as in OpenBarnyard. The platform's shader derives
-// from it in another unit, so the shader, its material and its mesh have
+// singleton's 4 bytes), as in OpenBarnyard. The platform's shader derives from
+// it in another unit, so the shader, its material and its mesh have
 // constructors. The file defines the shader first: vtables come out in the
-// reverse order of the class definitions, and the original's are the
-// mesh's, the material's, then the shader's. Its own functions are inline,
-// emitted after the static initialiser, and keep their addresses' names
-// (the names are OpenBarnyard's). The code is in src/game/ASysShader.cpp.
+// reverse order of the class definitions, and the original's are the mesh's,
+// the material's, then the shader's. Its own functions are inline, emitted
+// after the static initialiser; the names are OpenBarnyard's. The code is in
+// src/game/ASysShader.cpp.
 class ASysShader : public TShader, public TSingleton<ASysShader> {
     TDECLARE_CLASS();
 

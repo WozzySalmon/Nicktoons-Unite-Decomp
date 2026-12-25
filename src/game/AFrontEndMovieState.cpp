@@ -1,4 +1,4 @@
-// Unit 0x7F0077A0-0x7F007F68 (was game/Unk7F0077A0.cpp): AFrontEndMovieState
+// Unit 0x7F0077A0-0x7F007F68 (was game/AFrontEndMovieState.cpp): AFrontEndMovieState
 // (include/game/AFrontEndMovieState.h).
 
 #include <new>
@@ -12,10 +12,9 @@
 #include "game/AFrontEndSplashState.h"
 #include "game/T2GUIElement.h"
 
-// The classes AFrontEndMovieState uses, named after their constructors or
-// their instance pointers, with only what it uses.
+// The classes AFrontEndMovieState uses, with only what it uses.
 
-// The movie player (game/Unk7F0516D4.cpp, which has "Data/Movies/%s.bik"):
+// The movie player (game/ABINKMoviePlayer.cpp, which has "Data/Movies/%s.bik"):
 // its slots are OpenBarnyard's AMoviePlayer's, but it isn't a TTask. Its
 // vtable pointer comes after its first 0x20 bytes (a TGenericEmitter at 0x4).
 class AMoviePlayer {
@@ -32,7 +31,7 @@ public:
     static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-// The sound manager (game/Unk7F037D6C.cpp).
+// The sound manager (game/AGUIAnimatedPicture.cpp).
 class ASoundManager {
 public:
     // Looks a_rName up in a tree and returns a float of that entry (the

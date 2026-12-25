@@ -1,4 +1,4 @@
-// Unit 0x7F184DDC-0x7F1856EC (was game/Unk7F184DDC.cpp):
+// Unit 0x7F184DDC-0x7F1856EC (was game/AProjectileGhostRageVortex.cpp):
 // AProjectileGhostRageVortex (include/game/AProjectileGhostRageVortex.h).
 
 #include <new>

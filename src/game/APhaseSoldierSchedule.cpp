@@ -1,4 +1,4 @@
-// Unit 0x7F0EDE60-0x7F0EE484 (was game/Unk7F0EDE60.cpp):
+// Unit 0x7F0EDE60-0x7F0EE484 (was game/APhaseSoldierSchedule.cpp):
 // APhaseSoldierSchedule (include/game/APhaseSoldierSchedule.h).
 
 #include <new>

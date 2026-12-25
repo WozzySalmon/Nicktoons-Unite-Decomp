@@ -7,14 +7,13 @@
 #include "toshi/TModel.h"
 #include "toshi/TTransformObject.h"
 
-// The transform object at AModelInstance's 0x4, which a bone matrix is
-// read from (its unit is not decompiled). Only what the ghost units use is
-// declared.
-// It is the scene object of toshi/TModelSceneObject.h (TModelSceneObject, OpenBarnyard's
-// TSceneObject) declared a second time: the managed model at 0x0, the Toshi
-// model instance at 0x4 (whose TModel holds the bounding sphere the entities
-// cull with, and whose skeleton instance AAnimatableObject animates), the
-// transform at 0x10 and the flags at 0x70.
+// The transform object at AModelInstance's 0x4, which a bone matrix is read
+// from. Only what the ghost units use is declared. It is the scene object of
+// toshi/TModelSceneObject.h (TModelSceneObject, OpenBarnyard's TSceneObject)
+// declared a second time: the managed model at 0x0, the Toshi model instance at
+// 0x4 (whose TModel holds the bounding sphere the entities cull with, and whose
+// skeleton instance AAnimatableObject animates), the transform at 0x10 and the
+// flags at 0x70.
 class TModelSceneObjectViewBase {
 public:
     TManagedModel *m_pModelRef;       // 0x0

@@ -1,4 +1,4 @@
-// Unit 0x7F295128-0x7F2955DC (split from game/Unk7F295128.cpp): Toshi's
+// Unit 0x7F295128-0x7F2955DC (split from toshi/TRandom.cpp): Toshi's
 // random number generator, ISAAC as in OpenBarnyard's TRandom.cpp.
 
 #include <new>

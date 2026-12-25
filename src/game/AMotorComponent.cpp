@@ -1,4 +1,4 @@
-// Unit 0x7F0BB024-0x7F0BB1D8 (was game/Unk7F0BB024.cpp): AMotorComponent
+// Unit 0x7F0BB024-0x7F0BB1D8 (was game/AMotorComponent.cpp): AMotorComponent
 // (include/game/AMotorComponent.h).
 
 #include <new>

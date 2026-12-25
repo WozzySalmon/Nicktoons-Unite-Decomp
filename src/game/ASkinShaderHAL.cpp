@@ -1,4 +1,4 @@
-// Unit 0x7F0489D4-0x7F04A5A8 (was game/Unk7F0489D4.cpp): the GameCube
+// Unit 0x7F0489D4-0x7F04A5A8 (was game/ASkinShaderHAL.cpp): the GameCube
 // skin shader, material and mesh (include/game/ASkinShaderHAL.h,
 // ASkinMaterialHAL.h and ASkinMeshHAL.h).
 #include <new>

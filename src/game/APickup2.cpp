@@ -1,4 +1,4 @@
-// Unit 0x7F142168-0x7F142FB4 (was game/Unk7F142168.cpp): APickup2, the
+// Unit 0x7F142168-0x7F142FB4 (was game/APickup2.cpp): APickup2, the
 // base of the game's pickups. The functions are in the original's order.
 
 #include <new>

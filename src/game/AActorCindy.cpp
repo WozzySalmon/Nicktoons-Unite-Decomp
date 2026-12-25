@@ -1,4 +1,4 @@
-// Unit 0x7F19E62C-0x7F19E894 (was game/Unk7F19E62C.cpp): AActorCindy
+// Unit 0x7F19E62C-0x7F19E894 (was game/AActorCindy.cpp): AActorCindy
 // (include/game/AActorCindy.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F111658-0x7F1125A0 (was game/Unk7F111658.cpp): ACrockerBehaviour
+// Unit 0x7F111658-0x7F1125A0 (was game/ACrockerBehaviour.cpp): ACrockerBehaviour
 // (include/game/ACrockerBehaviour.h) and the waypoint table it allocates
 // (include/game/ACrockerStages.h).
 

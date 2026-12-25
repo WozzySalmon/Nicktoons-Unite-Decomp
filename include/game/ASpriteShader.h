@@ -38,7 +38,7 @@ struct ASpriteShaderFlags {
 // generate sprites directly into the GameCube's GX FIFO. The names of
 // CreateMaterial, CreateMesh, CreateMeshPool, SetMaterial, SetColour and the
 // render functions are OpenToshi's; the other slots are named after their
-// first functions. The code is in src/game/Unk7F04A5A8.cpp.
+// first functions. The code is in src/game/ASpriteShader.cpp.
 class ASpriteShader : public TShader, public TSingleton<ASpriteShader> {
     TDECLARE_CLASS();
 

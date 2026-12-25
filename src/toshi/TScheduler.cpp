@@ -1,4 +1,4 @@
-// Unit 0x7F2955DC-0x7F295EE8 (split from game/Unk7F2955DC.cpp): Toshi's
+// Unit 0x7F2955DC-0x7F295EE8 (split from toshi/TScheduler.cpp): Toshi's
 // scheduler, as in OpenBarnyard. TNodeTree<TTask>::DeleteRecurse, its
 // template copy, comes last.
 

@@ -1,4 +1,4 @@
-// Unit 0x7F1448EC-0x7F14562C (was game/Unk7F1448EC.cpp):
+// Unit 0x7F1448EC-0x7F14562C (was game/APickupLife.cpp):
 // APickupLife (include/game/APickupLife.h), an extra-life pickup.
 
 #include <new>

@@ -17,7 +17,7 @@ class ANTWorldEntity;
 // players near it, a position to aim at and a target. Its main vtable is
 // lbl_800667E8, its TObject vtable lbl_80066D88, its ATriggerUtil vtable
 // lbl_800667C8 and its vector's vtable lbl_80066DB0. The code is in
-// src/game/AGiantClam.cpp (was game/Unk7F0DFAB0.cpp).
+// src/game/AGiantClam.cpp (was game/AGiantClam.cpp).
 class AGiantClam : public AEnemy {
     TDECLARE_CLASS();
 

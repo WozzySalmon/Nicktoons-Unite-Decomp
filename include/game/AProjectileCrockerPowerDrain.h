@@ -13,13 +13,12 @@ class AParticle;
 class AParticleSystemGeneric;
 
 // A 0x140-byte projectile named by the unit's string: Crocker's power-drain
-// missile ("crocker_missile"). It flies and steers until it hits something
-// or its time runs out (state 1), then grows two "fx_spawnring" rings where
-// it landed, hurts the players on the ground near it and starts a burst
-// effect (state 2), and removes itself once the rings have faded and the
-// burst is over (state 3). The code is in
-// src/game/AProjectileCrockerPowerDrain.cpp. The virtual functions keep
-// AProjectile's slot names; the others keep their addresses' names.
+// missile ("crocker_missile"). It flies and steers until it hits something or
+// its time runs out (state 1), then grows two "fx_spawnring" rings where it
+// landed, hurts the players on the ground near it and starts a burst effect
+// (state 2), and removes itself once the rings have faded and the burst is over
+// (state 3). The code is in src/game/AProjectileCrockerPowerDrain.cpp. The
+// virtual functions keep AProjectile's slot names.
 class AProjectileCrockerPowerDrain : public AProjectile {
     TDECLARE_CLASS();
 

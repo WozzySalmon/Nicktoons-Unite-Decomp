@@ -1,4 +1,4 @@
-// Unit 0x7F27ECA8-0x7F27F8F4 (was game/Unk7F27ECA8.cpp):
+// Unit 0x7F27ECA8-0x7F27F8F4 (was game/TGUIStretch1x5Component.cpp):
 // TGUIStretch1x5Component (include/toshi/TGUIStretch1x5Component.h), as in
 // OpenBarnyard's Toshi/Source/TGUI/TGUIStretch1x5Component.cpp.
 

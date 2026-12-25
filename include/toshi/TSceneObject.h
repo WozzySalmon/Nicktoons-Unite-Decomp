@@ -14,7 +14,7 @@ public:
 
 // A resource that can be attached to a scene, as in OpenJPOG's TSceneObject:
 // four bytes of flags after TResource, and four virtual functions that walk
-// its children. The code is in src/game/TSceneObject.cpp.
+// its children. The code is in src/toshi/TSceneObject.cpp.
 class TSceneObject : public TResource {
     TDECLARE_CLASS();
 

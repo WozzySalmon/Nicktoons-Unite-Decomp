@@ -1,4 +1,4 @@
-// Unit 0x7F1A22EC-0x7F1A255C (was game/Unk7F1A22EC.cpp): AActorTucker
+// Unit 0x7F1A22EC-0x7F1A255C (was game/AActorTucker.cpp): AActorTucker
 // (include/game/AActorTucker.h).
 
 #include <new>

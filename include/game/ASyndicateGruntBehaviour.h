@@ -33,7 +33,7 @@ public:
     virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     virtual TBOOL GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk); // slot 67
 
-    // The helpers below keep their addresses: no Toshi decomp has them.
+    // No Toshi decomp has the helpers below.
     void ChooseRetreat();
     void SetAttackState(ANTCharEntity *a_pTarget, TINT a_iState);
     TINT GetRangeZone(TFLOAT a_fDistance);

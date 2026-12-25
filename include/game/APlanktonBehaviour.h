@@ -6,7 +6,7 @@
 class ANTWorldEntity;
 
 // The plankton boss's AI behaviour (0x120 bytes, like AEnemyBehaviour). Its
-// unit is src/game/APlanktonBehaviour.cpp (was game/Unk7F109C5C.cpp).
+// unit is src/game/APlanktonBehaviour.cpp (was game/APlanktonBehaviour.cpp).
 // tools/vtdiff.py against _vt.15AEnemyBehaviour shows overrides of slots 14,
 // 29, 33, 41, 49, 59 and 60; the names are those of the shared declarations.
 class APlanktonBehaviour : public AEnemyBehaviour {

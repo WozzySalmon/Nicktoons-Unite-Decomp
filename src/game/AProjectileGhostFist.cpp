@@ -1,4 +1,4 @@
-// Unit 0x7F1841C4-0x7F184DDC (was game/Unk7F1841C4.cpp): AProjectileGhostFist
+// Unit 0x7F1841C4-0x7F184DDC (was game/AProjectileGhostFist.cpp): AProjectileGhostFist
 // (include/game/AProjectileGhostFist.h).
 
 #include <new>

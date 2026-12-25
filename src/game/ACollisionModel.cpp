@@ -197,7 +197,7 @@ public:
 };
 
 // A collision mesh section: its two members are classes of the collision
-// library (still the original's code).
+// library.
 struct OpcodeCreate;
 struct OpcodeModel {
     OpcodeModel() __asm__("fn_7F251EE0");

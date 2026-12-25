@@ -1,4 +1,4 @@
-// Unit 0x7F19A674-0x7F19B2BC (was game/Unk7F19A674.cpp): AWeaponShrinkGun
+// Unit 0x7F19A674-0x7F19B2BC (was game/AWeaponShrinkGun.cpp): AWeaponShrinkGun
 // (include/game/AWeaponShrinkGun.h).
 
 #pragma implementation "AEnemyInRangeCallback.h"

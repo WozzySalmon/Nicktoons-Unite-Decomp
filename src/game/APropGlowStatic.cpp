@@ -1,4 +1,4 @@
-// Unit 0x7F12F818-0x7F12FBC8 (was game/Unk7F12F818.cpp): APropGlowStatic
+// Unit 0x7F12F818-0x7F12FBC8 (was game/APropGlowStatic.cpp): APropGlowStatic
 // (include/game/APropGlowStatic.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F1FB584-0x7F1FBA84 (was game/Unk7F1FB584.cpp):
+// Unit 0x7F1FB584-0x7F1FBA84 (was game/ACrystalIce.cpp):
 // ACrystalIce (include/game/ACrystalIce.h).
 // An ice crystal whose keyframed values drive its growth and whose slot 73
 // orients its mesh with a random tilt.

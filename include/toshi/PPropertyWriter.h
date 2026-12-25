@@ -15,7 +15,7 @@
 // Writes PProperties in the text format read by PPropertyReader and the
 // "[name]" blocks of the registered definition blocks (OpenBarnyard's
 // Plugins/PPropertyParser/PPropertyWriter). The game's writer is 0x24 bytes.
-// The code is in src/toshi/PPropertyWriter.cpp.
+// The code is in src/game/PPropertyWriter.cpp.
 class PPropertyWriter : public TObject {
     TDECLARE_CLASS();
 

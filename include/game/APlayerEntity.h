@@ -19,7 +19,7 @@ class AFollowPositions;
 class ATargetMarkers;
 class ALocationIcon;
 
-// A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
+// A player entity (0x540 bytes; its unit is game/APlayerEntity.cpp, its
 // constructor __13APlayerEntityiRC9TPString8). Its own virtual functions, after
 // ANTCharEntity's 144, are declared in the order of its main vtable
 // (lbl_80058B28, slots 145-198), each under the name of the function in that
@@ -37,9 +37,8 @@ public:
     virtual ~APlayerEntity(); // slot 1 (symbols.txt: _._13APlayerEntity)
 
     // APlayerEntity's overrides of ANTCharEntity's slots (the argument lists
-    // are the parent's). Its unit, game/Unk7F09B16C.cpp, is still the
-    // original's code; without these, a player class's vtable would hold
-    // the parent's functions in these slots.
+    // are the parent's). Its unit is game/APlayerEntity.cpp; without these, a
+    // player class's vtable would hold the parent's functions in these slots.
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21

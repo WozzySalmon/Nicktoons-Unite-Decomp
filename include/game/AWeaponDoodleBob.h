@@ -6,10 +6,9 @@
 #include "game/AProjectileManager.h"
 #include "toshi/TVector4.h"
 
-// DoodleBob's paper-plane weapon (0x20 bytes). It holds a model, a timer,
-// the state of the throw and the plane it has spawned. Its unit is
-// src/game/AWeaponDoodleBob.cpp. The virtual functions keep the address names
-// from AWeapon.h; the last slot is new in this class.
+// DoodleBob's paper-plane weapon (0x20 bytes). It holds a model, a timer, the
+// state of the throw and the plane it has spawned. Its unit is
+// src/game/AWeaponDoodleBob.cpp. The last slot is new in this class.
 class AWeaponDoodleBob : public AWeapon {
     TDECLARE_CLASS();
 

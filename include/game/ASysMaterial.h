@@ -4,11 +4,10 @@
 #include "toshi/TMaterial.h"
 #include "toshi/TVector4.h"
 
-// The material of ASysShader (0x70 bytes), as in OpenBarnyard. The new
-// functions keep their addresses' names (the names are OpenBarnyard's).
-// Both Create functions are inline, emitted after the static initialiser
-// in the order of their definitions below; neither uses the blend mode.
-// The code is in src/game/ASysShader.cpp.
+// The material of ASysShader (0x70 bytes), as in OpenBarnyard. The names of the
+// new functions are OpenBarnyard's. Both Create functions are inline, emitted
+// after the static initialiser in the order of their definitions below; neither
+// uses the blend mode. The code is in src/game/ASysShader.cpp.
 class ASysMaterial : public TMaterial {
     TDECLARE_CLASS();
 

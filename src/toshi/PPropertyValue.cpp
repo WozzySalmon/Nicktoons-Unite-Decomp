@@ -1,4 +1,4 @@
-// Unit 0x7F28A998-0x7F28CCCC (was game/Unk7F28A998.cpp): the property
+// Unit 0x7F28A998-0x7F28CCCC (was toshi/PPropertyValue.cpp): the property
 // parser's PPropertyValue and the parts of PPropertyValueArray kept with it
 // (OpenBarnyard's Plugins/PPropertyParser/PPropertyValue.cpp and
 // PPropertyValueArray.cpp), and the TClass objects that are the plain

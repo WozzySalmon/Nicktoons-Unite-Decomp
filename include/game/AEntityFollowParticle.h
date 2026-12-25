@@ -6,10 +6,9 @@
 class ANTWorldEntity;
 class AParticle;
 
-// A particle that follows an entity (8 bytes): the entity at 0 and the
-// particle at 4, which is moved to the entity's position each time FollowEntity
-// is called. The code is in game/AShieldFlame.cpp; the functions keep their
-// addresses' names.
+// A particle that follows an entity (8 bytes): the entity at 0 and the particle
+// at 4, which is moved to the entity's position each time FollowEntity is
+// called. The code is in game/AShieldFlame.cpp.
 class AEntityFollowParticle {
 public:
     AEntityFollowParticle();

@@ -1,4 +1,4 @@
-// Unit 0x7F1A27C8-0x7F1A2A30 (was game/Unk7F1A27C8.cpp): AActorWorld
+// Unit 0x7F1A27C8-0x7F1A2A30 (was game/AActorWorld.cpp): AActorWorld
 // (include/game/AActorWorld.h).
 
 #include <new>

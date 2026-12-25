@@ -9,8 +9,7 @@
 
 // Jimmy's water spray (0x60 bytes). Only the parts the code reads are named;
 // the rest is padding. Its TClass is registered with TObject as parent,
-// although the C++ base is AWeapon. The virtual functions from AWeapon keep
-// their addresses' names; the last slot is this class's own.
+// although the C++ base is AWeapon. The last slot is this class's own.
 class AWeaponWaterSpray : public AWeapon {
     TDECLARE_CLASS();
 

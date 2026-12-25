@@ -30,7 +30,7 @@ struct TLevelEntry {
 };
 
 // The level-table functions (game/ALevelTable.cpp, the file before
-// ANickToonsWorldState's). Their names are their addresses.
+// ANickToonsWorldState's).
 
 // The table entry of a level (the table is the 18 entries at 0x80051A48).
 const TLevelEntry *GetLevelEntry(TINT a_iLevel);

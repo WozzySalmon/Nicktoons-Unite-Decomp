@@ -1,4 +1,4 @@
-// Unit 0x7F2B2894-0x7F2B2E24 (was game/Unk7F2B2894.cpp): the GameCube
+// Unit 0x7F2B2894-0x7F2B2E24 (was toshi/TIndexPoolResource.cpp): the GameCube
 // TIndexPoolResource (include/toshi/TIndexPoolResource.h).
 
 #include <new>

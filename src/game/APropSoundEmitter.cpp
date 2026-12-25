@@ -1,4 +1,4 @@
-// Unit 0x7F1378E4-0x7F137CA0 (was game/Unk7F1378E4.cpp): APropSoundEmitter
+// Unit 0x7F1378E4-0x7F137CA0 (was game/APropSoundEmitter.cpp): APropSoundEmitter
 // (include/game/APropSoundEmitter.h).
 
 #include <new>

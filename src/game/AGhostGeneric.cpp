@@ -1,4 +1,4 @@
-// Unit 0x7F0DF328-0x7F0DFAB0 (was game/Unk7F0DF328.cpp): AGhostGeneric
+// Unit 0x7F0DF328-0x7F0DFAB0 (was game/AGhostGeneric.cpp): AGhostGeneric
 // (include/game/AGhostGeneric.h, include/game/AGhost.h).
 
 #include <new>

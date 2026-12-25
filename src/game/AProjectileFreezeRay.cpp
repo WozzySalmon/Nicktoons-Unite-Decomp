@@ -1,4 +1,4 @@
-// Unit 0x7F1820F8-0x7F183040 (was game/Unk7F1820F8.cpp): AProjectileFreezeRay
+// Unit 0x7F1820F8-0x7F183040 (was game/AProjectileFreezeRay.cpp): AProjectileFreezeRay
 // (include/game/AProjectileFreezeRay.h).
 
 #include <new>
@@ -9,8 +9,8 @@
 #include "game/AParticle.h"
 #include "game/AWeaponGhostFist.h"
 
-// Untouched units' functions and globals used by the projectile and by its
-// collision-query callback; all of them keep their addresses' names.
+// Other units' functions and globals used by the projectile and by its
+// collision-query callback.
 extern TINT g_uiProjectileHitMask;
 extern TPString8 g_strAirPuffFreezeHit;
 extern TPString8 g_strFreezeDecal;

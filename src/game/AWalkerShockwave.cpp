@@ -1,5 +1,5 @@
 // Unit 0x7F1EB0BC-0x7F1EC14C: AWalkerShockwave
-// (include/game/AWalkerShockwave.h, was game/Unk7F1EB0BC.cpp).
+// (include/game/AWalkerShockwave.h, was game/AWalkerShockwave.cpp).
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names between "bad_alloc" and this unit's first string.

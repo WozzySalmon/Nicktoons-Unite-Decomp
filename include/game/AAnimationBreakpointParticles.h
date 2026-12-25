@@ -43,8 +43,8 @@ public:
     inline ~AParticleManagerSingleton();
 };
 
-// The manager of particle effects (0x160 bytes; AApplication's 0x30). Most of its unit is in
-// game/AGUIMessagePrompt.cpp; the other functions keep their address names.
+// The manager of particle effects (0x160 bytes; AApplication's 0x30). Most of
+// its unit is in game/AGUIMessagePrompt.cpp.
 class AParticleManager : public AParticleManagerSingleton {
 public:
     AParticleManager();
@@ -140,7 +140,7 @@ inline AParticleManagerSingleton::~AParticleManagerSingleton()
 }
 
 // The object at AAnimationBreakpointParticles+0x8. Its three functions only
-// need that address, so their names are their addresses.
+// need that address.
 class AParticleTargetOption {
 public:
     AParticleTargetOption();

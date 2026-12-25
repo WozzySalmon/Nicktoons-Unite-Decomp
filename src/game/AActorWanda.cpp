@@ -1,4 +1,4 @@
-// Unit 0x7F1A255C-0x7F1A27C8 (was game/Unk7F1A255C.cpp): AActorWanda
+// Unit 0x7F1A255C-0x7F1A27C8 (was game/AActorWanda.cpp): AActorWanda
 // (include/game/AActorWanda.h).
 
 #include <new>

@@ -50,7 +50,7 @@ public:
     TBOOL HasEffectFor(void *a_pUnk);
     AShieldEffect *FindFreeEffect();
 
-    // The other functions defined in the unit, named after their addresses.
+    // The other functions defined in the unit.
     void CreateAnimations();
     void SetHumSound(TBOOL a_bSet);
     void UpdateHumSound();

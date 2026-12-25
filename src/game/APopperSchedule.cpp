@@ -1,4 +1,4 @@
-// Unit 0x7F105A7C-0x7F106104 (was game/Unk7F105A7C.cpp):
+// Unit 0x7F105A7C-0x7F106104 (was game/APopperSchedule.cpp):
 // APopperSchedule (include/game/APopperSchedule.h).
 
 #include <new>

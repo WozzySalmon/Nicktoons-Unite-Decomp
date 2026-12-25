@@ -9,7 +9,7 @@
 #include "toshi/TString8.h"
 
 // A life pickup (0x250 bytes, 16-byte aligned). The code is in
-// src/game/APickupLife.cpp (was game/Unk7F1448EC.cpp). The 0x240 object is an
+// src/game/APickupLife.cpp (was game/APickupLife.cpp). The 0x240 object is an
 // AAnimatableObject; its model instance and named animation set are used to
 // play "LifePickUpGlow" while the pickup's glow fades.
 class APickupLife : public APickupSphere {

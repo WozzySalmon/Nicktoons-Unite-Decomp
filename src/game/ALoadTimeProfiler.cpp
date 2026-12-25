@@ -1,4 +1,4 @@
-// Unit 0x7F0063EC-0x7F00668C (was game/Unk7F0063EC.cpp): ALoadTimeProfiler
+// Unit 0x7F0063EC-0x7F00668C (was game/ALoadTimeProfiler.cpp): ALoadTimeProfiler
 // (include/game/ALoadTimeProfiler.h), as in OpenBarnyard.
 
 #include <new>

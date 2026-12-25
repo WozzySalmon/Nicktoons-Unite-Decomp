@@ -1,4 +1,4 @@
-// Unit 0x7F2A6EC8-0x7F2A7224 (was game/Unk7F2A6EC8.cpp): TTextureFactory
+// Unit 0x7F2A6EC8-0x7F2A7224 (was toshi/TTextureFactory.cpp): TTextureFactory
 // (include/toshi/TTextureFactory.h), as in OpenBarnyard.
 
 #include <new>

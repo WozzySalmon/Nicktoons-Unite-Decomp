@@ -1,7 +1,7 @@
 // Unit 0x7F299E00-0x7F299EC0: the out-of-line functions of T2GenericDList
 // (include/toshi/T2DList.h), OpenBarnyard's doubly linked list (inline there).
 // The four units 0x7F299E00-0x7F29A5A8 were the end of the old
-// game/Unk7F29999C.cpp; each has its own "bad_alloc" in .rodata.
+// toshi/TKernelInterface.cpp; each has its own "bad_alloc" in .rodata.
 
 #include <new>
 #include "toshi/T2DList.h"

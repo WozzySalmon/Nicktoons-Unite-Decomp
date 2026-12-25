@@ -1,4 +1,4 @@
-// Unit 0x7F29BE50-0x7F29C090 (split from game/Unk7F29ACF0.cpp): Toshi's file
+// Unit 0x7F29BE50-0x7F29C090 (split from toshi/T2SList.cpp): Toshi's file
 // stream thread and its TRB loading job (include/toshi/TFileStream.h), as in
 // OpenBarnyard's TFileStream.cpp.
 

@@ -4,9 +4,9 @@
 #include "game/GCSaveLoadState.h"
 
 // The ten memory-card jobs (GCSaveLoadStates), each in its own file before
-// game/GCSaveLoadState.cpp (0x7F24187C-0x7F2443F8). The names are the
-// addresses of their constructors. A job's Unk27 runs one step and returns
-// the job to run next: itself, a new job (after deleting itself) or TNULL.
+// game/GCSaveLoadState.cpp (0x7F24187C-0x7F2443F8). A job's Unk27 runs one step
+// and returns the job to run next: itself, a new job (after deleting itself) or
+// TNULL.
 
 // The first job of every operation (0x7C bytes): it checks the card in slot
 // A and mounts it, then starts the job for SaveLoadSKU's mode.
@@ -121,10 +121,10 @@ public:
     TBOOL m_bWrongGame;       // 0x90: the file is another game's
 };
 
-// A question job whose constructor no code calls (it was dead-stripped, so
-// the class keeps the address of its destructor). While the card stays
-// unmounted it waits for an answer: 1 goes on to GCSaveFileState(1), 2 ends
-// with -7; once the card is back it starts again (GCCheckCardState).
+// A question job whose constructor no code calls (it was dead-stripped). While
+// the card stays unmounted it waits for an answer: 1 goes on to
+// GCSaveFileState(1), 2 ends with -7; once the card is back it starts again
+// (GCCheckCardState).
 class GCCardRemovedState : public GCSaveLoadState {
 public:
     TSTRIPPED GCCardRemovedState();

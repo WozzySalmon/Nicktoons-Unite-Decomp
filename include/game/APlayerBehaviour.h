@@ -10,7 +10,7 @@ class AGhostTuning;
 class APropSeesaw;
 
 // The base of the player behaviours (0x1110 bytes), still an un-decompiled
-// unit (game/Unk7F0AFAF8.cpp). Its vtable is lbl_8005B150; the declarations
+// unit (game/APlayerBehaviour.cpp). Its vtable is lbl_8005B150; the declarations
 // below are the slots that differ from AAIBehaviour (tools/vtdecl.py). Only
 // the members this unit reads are named. The slot signatures are main's.
 class APlayerBehaviour : public AAIBehaviour {
@@ -46,8 +46,7 @@ public:
     virtual TBOOL OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw); // slot 48
     virtual TBOOL OnAttackCommand(TINT a_iUnk, void *a_pEntity); // slot 49
 
-    // Non-virtual functions, in the order of the original unit, named after
-    // their addresses.
+    // Non-virtual functions, in the order of the original unit.
     TINT GetHealChance();
     TBOOL ShouldSeekHealth();
     TINT CheckOffScreen();

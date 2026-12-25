@@ -1,4 +1,4 @@
-// Unit 0x7F1509F8-0x7F150F1C (was game/Unk7F1509F8.cpp): the small bubble
+// Unit 0x7F1509F8-0x7F150F1C (was game/APropSmallBubblePlatform.cpp): the small bubble
 // platform (include/game/APropSmallBubblePlatform.h).
 
 #include <new>

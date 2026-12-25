@@ -7,10 +7,10 @@
 #include "game/AWeaponWaterSprayImpl.h"
 
 // A 0x60-byte, 16-aligned projectile named by the unit's
-// "AProjectilePocketPoofer" string: an AProjectile with a countdown at 0x40
-// and three effects at 0x44, 0x4C and 0x50. The code is in
-// src/game/AProjectilePocketPoofer.cpp. The virtual functions keep the names
-// of AProjectile's slots; the other function is named after its address.
+// "AProjectilePocketPoofer" string: an AProjectile with a countdown at 0x40 and
+// three effects at 0x44, 0x4C and 0x50. The code is in
+// src/game/AProjectilePocketPoofer.cpp. The virtual functions keep the names of
+// AProjectile's slots.
 class AProjectilePocketPoofer : public AProjectile {
     TDECLARE_CLASS();
 

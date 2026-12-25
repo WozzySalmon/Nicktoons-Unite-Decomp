@@ -9,7 +9,7 @@ class AAnimationBreakpointFrame;
 class TClass;
 class AProjectileShotView;
 
-// ASyndicateGrunt (0x430 bytes) is registered in game/Unk7F0C877C.cpp. Its
+// ASyndicateGrunt (0x430 bytes) is registered in game/AToyPool.cpp. Its
 // main vtable is lbl_8005E500, whose only differences from AEnemy's
 // lbl_8005C838 are the overrides below (tools/vtdiff.py). Its constructor is
 // fn_7F0C90A4 and its destructor fn_7F0C9508.

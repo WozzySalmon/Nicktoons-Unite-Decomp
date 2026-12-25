@@ -6,7 +6,7 @@
 class AParticleEmitter;
 
 // Bob, one of the four player characters (0x5C0 bytes, parent
-// APlayerEntity). Its unit, game/Unk7F08B5CC.cpp, registers the class with
+// APlayerEntity). Its unit, game/ABob.cpp, registers the class with
 // TClass. No Toshi decomp has this class, so its own functions are named
 // after their vtable slots or their addresses. The overrides keep the
 // shared slot names and argument lists from the parent headers.

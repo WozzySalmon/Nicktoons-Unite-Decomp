@@ -1,4 +1,4 @@
-// Unit 0x7F0AFAF8-0x7F0B2868 (was game/Unk7F0AFAF8.cpp):
+// Unit 0x7F0AFAF8-0x7F0B2868 (was game/APlayerBehaviour.cpp):
 // APlayerBehaviour (include/game/APlayerBehaviour.h) and the target
 // search object at +0x130 (include/game/ATeleportSearch.h).
 
@@ -55,7 +55,7 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // 0x7FFFFFFF, in .sdata2 (another unit's constant, next to FLT_MAX).
 extern const TINT g_iMaxInt __asm__("g_iMaxInt");
 
-// Functions of other units, named after their addresses.
+// Functions of other units.
 
 
 TINT GetAttackDamage(TINT a_iId) __asm__("GetAttackDamage__Fi");

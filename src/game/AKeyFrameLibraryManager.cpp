@@ -1,6 +1,5 @@
-// Unit 0x7F052BAC-0x7F053798 (was game/Unk7F051598.cpp): the
-// AKeyFrameLibraryManager part of this unit. The other functions in this
-// unit are still the original's code.
+// Unit 0x7F052BAC-0x7F053798 (was game/AMoviePlayer.cpp): the
+// AKeyFrameLibraryManager part of this unit.
 
 #include <new>
 #include "toshi/TRenderName.h"

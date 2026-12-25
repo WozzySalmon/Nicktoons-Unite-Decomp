@@ -5,7 +5,7 @@
 #include "game/T2GUITextBox.h"
 
 // A menu text (0xC0 bytes, vtable lbl_800495A8, code in
-// game/Unk7F037D6C.cpp): the menu element base with a font (0x58) and a
+// game/AGUIAnimatedPicture.cpp): the menu element base with a font (0x58) and a
 // text element (0x5C), drawn bigger (1.1) and tinted 0xFFFF8080 while
 // highlighted.
 class AGUIText : public AGUIMenuEntry {

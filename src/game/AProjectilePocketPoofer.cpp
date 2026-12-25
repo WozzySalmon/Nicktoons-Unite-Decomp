@@ -1,4 +1,4 @@
-// Unit 0x7F186D10-0x7F1875A8 (was game/Unk7F186D10.cpp): the
+// Unit 0x7F186D10-0x7F1875A8 (was game/AProjectilePocketPoofer.cpp): the
 // AProjectilePocketPoofer projectile (include/game/AProjectilePocketPoofer.h).
 
 #include <new>

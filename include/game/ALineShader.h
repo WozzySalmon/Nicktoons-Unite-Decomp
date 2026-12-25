@@ -8,20 +8,18 @@
 
 class TVector3;
 
-// The shader that draws debug lines (0x10 bytes), its material and its mesh,
-// as in OpenBarnyard (one header there too). The platform's classes derive
-// from them in another unit (ALineShaderHAL, ALineMaterialHAL,
-// ALineMeshHAL), so all three have constructors here. The file defines the
-// shader first: the vtables come out in the reverse order. The own
-// functions keep their addresses' names (the names are OpenBarnyard's).
-// Unlike OpenBarnyard's, FlushLines isn't pure (it does nothing) and
-// AddLines is. The code is in src/game/ALineShader.cpp.
-//
-// The platform shader's slot after FlushLines does nothing, the next one
-// draws one line from four arguments (AddLineDirect), and the last does
-// nothing. So AddLineDirect is second here, not first as in OpenBarnyard;
-// which of the other two is AddLines and which AddTriangle, and their
-// arguments, are OpenBarnyard's guesses (nothing else calls them).
+// The shader that draws debug lines (0x10 bytes), its material and its mesh, as
+// in OpenBarnyard (one header there too). The platform's classes derive from
+// them in another unit (ALineShaderHAL, ALineMaterialHAL, ALineMeshHAL), so all
+// three have constructors here. The file defines the shader first: the vtables
+// come out in the reverse order. The names of the new functions are
+// OpenBarnyard's. Unlike OpenBarnyard's, FlushLines isn't pure (it does
+// nothing) and AddLines is. The code is in src/game/ALineShader.cpp. The
+// platform shader's slot after FlushLines does nothing, the next one draws one
+// line from four arguments (AddLineDirect), and the last does nothing. So
+// AddLineDirect is second here, not first as in OpenBarnyard; which of the
+// other two is AddLines and which AddTriangle, and their arguments, are
+// OpenBarnyard's guesses (nothing else calls them).
 class ALineShader : public TShader, public TSingleton<ALineShader> {
     TDECLARE_CLASS();
 

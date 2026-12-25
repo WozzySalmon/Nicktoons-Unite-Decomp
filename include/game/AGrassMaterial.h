@@ -4,11 +4,10 @@
 #include "toshi/TMaterial.h"
 
 // The grass material (0x5C bytes), as in OpenBarnyard; the same code as
-// AStaticInstanceMaterial (include/game/AStaticInstanceMaterial.h). The new
-// functions keep their addresses' names (the names are OpenBarnyard's).
-// Both Create functions are inline, emitted after the shader's inline
-// functions in the order of their definitions below. The code is in
-// src/game/AGrassShader.cpp.
+// AStaticInstanceMaterial (include/game/AStaticInstanceMaterial.h). The names
+// of the new functions are OpenBarnyard's. Both Create functions are inline,
+// emitted after the shader's inline functions in the order of their definitions
+// below. The code is in src/game/AGrassShader.cpp.
 class AGrassMaterial : public TMaterial {
     TDECLARE_CLASS();
 

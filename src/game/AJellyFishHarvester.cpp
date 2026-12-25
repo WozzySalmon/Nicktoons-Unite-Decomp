@@ -1,4 +1,4 @@
-// Unit 0x7F0E25F8-0x7F0E76A0 (was game/Unk7F0E25F8.cpp): AJellyFishHarvester
+// Unit 0x7F0E25F8-0x7F0E76A0 (was game/AJellyFishHarvester.cpp): AJellyFishHarvester
 // (include/game/AJellyFishHarvester.h).
 #include <new>
 // These two headers emit the strings that follow "bad_alloc" in this unit's

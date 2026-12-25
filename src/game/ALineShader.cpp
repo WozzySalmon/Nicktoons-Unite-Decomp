@@ -1,4 +1,4 @@
-// Unit 0x7F04C7F8-0x7F04CB98 (was game/Unk7F04C7F8.cpp): the line shader,
+// Unit 0x7F04C7F8-0x7F04CB98 (was game/ALineShader.cpp): the line shader,
 // its material and its mesh (include/game/ALineShader.h).
 
 #include <new>

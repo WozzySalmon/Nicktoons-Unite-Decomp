@@ -1,4 +1,4 @@
-// game/APropEndLevel.cpp (0x7F12ADAC-0x7F12B05C, was game/Unk7F12ADAC.cpp):
+// game/APropEndLevel.cpp (0x7F12ADAC-0x7F12B05C, was game/APropEndLevel.cpp):
 // APropEndLevel (include/game/APropEndLevel.h). The DoodleBob state objects
 // before it are another source file (game/ADoodleLure.cpp).
 

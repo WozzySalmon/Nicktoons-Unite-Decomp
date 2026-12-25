@@ -5,11 +5,10 @@
 
 class AGUIBackdrop;
 
-// The front end's first state (0x68 bytes). It shows the legal screen for
-// five seconds, plays the Nick and THQ movies, shows the Blue Tongue, Bink
-// and FMOD logos for five seconds each, then replaces every state with the
-// splash state. Command 7 skips a movie or logo (not the legal screen).
-// The new functions keep their addresses' names. The code is in
+// The front end's first state (0x68 bytes). It shows the legal screen for five
+// seconds, plays the Nick and THQ movies, shows the Blue Tongue, Bink and FMOD
+// logos for five seconds each, then replaces every state with the splash state.
+// Command 7 skips a movie or logo (not the legal screen). The code is in
 // src/game/AFrontEndMovieState.cpp.
 class AFrontEndMovieState : public AFrontEndState {
     TDECLARE_CLASS();

@@ -7,8 +7,8 @@
 class ANTCharEntity;
 
 // Placeholder for the object whose pointer is at g_pShadowManager. Only the
-// function APickupSolid's constructor calls on it is known; its own unit is
-// still the original's code. The name is the singleton's address.
+// function APickupSolid's constructor calls on it is known. The name is the
+// singleton's address.
 class AShadowManagerView {
 public:
     // The caller passes the pickup and 2.0f; fn_7F1D947C uses only its this

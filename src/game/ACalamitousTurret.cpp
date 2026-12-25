@@ -1,4 +1,4 @@
-// Unit 0x7F11BE1C-0x7F11C6BC (was game/Unk7F11BE1C.cpp): ACalamitousTurret
+// Unit 0x7F11BE1C-0x7F11C6BC (was game/ACalamitousTurret.cpp): ACalamitousTurret
 // (include/game/ACalamitousTurret.h).
 
 #include <new>

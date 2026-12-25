@@ -1,4 +1,4 @@
-// Unit 0x7F1A1360-0x7F1A22EC (was game/Unk7F1A1360.cpp): AActorTokenMiniGame
+// Unit 0x7F1A1360-0x7F1A22EC (was game/AActorTokenMiniGame.cpp): AActorTokenMiniGame
 // (include/game/AActorTokenMiniGame.h).
 
 #include <new>

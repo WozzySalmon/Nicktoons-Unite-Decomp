@@ -1,4 +1,4 @@
-// Unit 0x7F122540-0x7F122D24 (was game/Unk7F122540.cpp): ADripEmitter
+// Unit 0x7F122540-0x7F122D24 (was game/ADripEmitter.cpp): ADripEmitter
 // (include/game/ADripEmitter.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F1FA3A8-0x7F1FA970 (was game/Unk7F1FA3A8.cpp): ACrystalCentre
+// Unit 0x7F1FA3A8-0x7F1FA970 (was game/ACrystalCentre.cpp): ACrystalCentre
 // (include/game/ACrystalCentre.h).
 
 #include <new>

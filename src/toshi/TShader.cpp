@@ -1,4 +1,4 @@
-// Unit 0x7F2A692C-0x7F2A6EC8 (was game/Unk7F2A692C.cpp): one source file
+// Unit 0x7F2A692C-0x7F2A6EC8 (was toshi/TShader.cpp): one source file
 // with TShader, TMaterial and TMesh (include/toshi/TShader.h, TMaterial.h,
 // TMesh.h), as in OpenBarnyard. TMaterial's PreRender/PostRender and all of
 // TMesh's virtual functions are inline: they come after the static

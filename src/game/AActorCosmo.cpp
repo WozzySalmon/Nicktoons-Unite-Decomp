@@ -1,4 +1,4 @@
-// Unit 0x7F19E894-0x7F19EB88 (was game/Unk7F19E894.cpp): AActorCosmo
+// Unit 0x7F19E894-0x7F19EB88 (was game/AActorCosmo.cpp): AActorCosmo
 // (include/game/AActorCosmo.h).
 
 #include <new>

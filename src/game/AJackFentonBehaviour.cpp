@@ -1,4 +1,4 @@
-// Unit 0x7F0FA87C-0x7F0FAB60 (was game/Unk7F0FA87C.cpp): AJackFentonBehaviour
+// Unit 0x7F0FA87C-0x7F0FAB60 (was game/AJackFentonBehaviour.cpp): AJackFentonBehaviour
 // (include/game/AJackFentonBehaviour.h).
 
 #include <new>

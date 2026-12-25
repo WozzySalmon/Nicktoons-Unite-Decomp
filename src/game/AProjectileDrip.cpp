@@ -1,4 +1,4 @@
-// Unit 0x7F17F2C4-0x7F17F9E4 (was game/Unk7F17F2C4.cpp): AProjectileDrip
+// Unit 0x7F17F2C4-0x7F17F9E4 (was game/AProjectileDrip.cpp): AProjectileDrip
 // (include/game/AProjectileDrip.h).
 
 #include <new>

@@ -64,8 +64,8 @@ public:
     TUINT8 m_aUnk4A4[0xC];   // 0x4A4..0x4AF
 };
 
-// A target of the ghost pirate's attack: the pointer at 0x160 is compared
-// with the behaviour's target (fn_7F0DD624). Its unit is still original code.
+// A target of the ghost pirate's attack: the pointer at 0x160 is compared with
+// the behaviour's target (fn_7F0DD624).
 class AGhostPirateTargetView : public ANTWorldEntityAnimated {
 public:
     TUINT8 m_aUnk150[0x10]; // 0x150..0x15F

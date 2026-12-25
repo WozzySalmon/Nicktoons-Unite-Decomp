@@ -1,4 +1,4 @@
-// Unit 0x7F1BC44C-0x7F1BDB3C (was game/Unk7F1BC44C.cpp): AAINavigator
+// Unit 0x7F1BC44C-0x7F1BDB3C (was game/AAINavigator.cpp): AAINavigator
 // (include/game/AAINavigator.h).
 
 #include <new>

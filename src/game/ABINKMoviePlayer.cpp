@@ -1,4 +1,4 @@
-// Unit 0x7F0516D4-0x7F052674 (split from game/Unk7F051598.cpp): the Bink
+// Unit 0x7F0516D4-0x7F052674 (split from game/AMoviePlayer.cpp): the Bink
 // movie player (OpenBarnyard's ABINKMoviePlayer, include/game/ABINKMoviePlayer.h).
 // It decodes each frame into a 1024x512 texture and draws it over the whole
 // screen with the sprite shader. The Bink functions are RAD's library, called

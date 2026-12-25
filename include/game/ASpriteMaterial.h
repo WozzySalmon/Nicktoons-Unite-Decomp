@@ -4,7 +4,7 @@
 #include "toshi/TMaterial.h"
 #include "toshi/TTextureResource.h"
 
-// The sprite material (0x54 bytes) from game/Unk7F04A5A8.cpp, as in
+// The sprite material (0x54 bytes) from game/ASpriteShader.cpp, as in
 // OpenToshi. TMaterial's slots are in toshi/TMaterial.h.
 class ASpriteMaterial : public TMaterial {
     TDECLARE_CLASS();

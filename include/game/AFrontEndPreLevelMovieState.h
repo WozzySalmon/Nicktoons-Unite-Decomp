@@ -5,11 +5,10 @@
 
 class APlasmaBackground;
 
-// Plays the movies before a level (0x70 bytes), then loads the level (or,
-// after the last one, opens the main menu). With a_bAskFirst, a dialog
-// over a plasma background asks first: answer 0 opens the save state,
-// answer 1 plays the movies. Command 7 skips a movie. The new functions
-// keep their addresses' names. The code is in
+// Plays the movies before a level (0x70 bytes), then loads the level (or, after
+// the last one, opens the main menu). With a_bAskFirst, a dialog over a plasma
+// background asks first: answer 0 opens the save state, answer 1 plays the
+// movies. Command 7 skips a movie. The code is in
 // src/game/AFrontEndPreLevelMovieState.cpp.
 class AFrontEndPreLevelMovieState : public AFrontEndState {
     TDECLARE_CLASS();

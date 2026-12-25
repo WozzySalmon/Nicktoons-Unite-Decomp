@@ -1,4 +1,4 @@
-// Unit 0x7F1974E8-0x7F198E30 (was game/Unk7F1974E8.cpp):
+// Unit 0x7F1974E8-0x7F198E30 (was game/AWeaponQuarterBackGear.cpp):
 // AWeaponQuarterBackGear (include/game/AWeaponQuarterBackGear.h).
 
 #include <new>

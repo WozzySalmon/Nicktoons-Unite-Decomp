@@ -5,8 +5,8 @@
 
 class TFile;
 
-// Toshi's compressed data (OpenBarnyard's TCompress): only what TTSFI uses.
-// The code is in another unit (fn_7F2BAB9C), not decompiled yet.
+// Toshi's compressed data (OpenBarnyard's TCompress): only what TTSFI uses. The
+// code is in another unit (fn_7F2BAB9C).
 class TCompress {
 public:
     // The header of a compressed block, as in the file (0x10 bytes; TTSFI

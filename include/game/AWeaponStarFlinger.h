@@ -7,9 +7,9 @@ class AAnimatableObject;
 
 // Timmy's star flinger (0x34 bytes): two powerup-data objects (the Wanda and
 // Cosmo parts), the current state, five animation/joint indices and the last
-// attack's parameter. Its unit is src/game/AWeaponStarFlinger.cpp.
-// The inherited virtual functions keep their parents' slot names; the last
-// slot is this class's own and is named after its address.
+// attack's parameter. Its unit is src/game/AWeaponStarFlinger.cpp. The
+// inherited virtual functions keep their parents' slot names; the last slot is
+// this class's own.
 class AWeaponStarFlinger : public ATimmyWeapon {
     TDECLARE_CLASS();
 

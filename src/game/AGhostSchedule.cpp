@@ -1,4 +1,4 @@
-// Unit 0x7F0DADD4-0x7F0DC3B4 (was game/Unk7F0DADD4.cpp):
+// Unit 0x7F0DADD4-0x7F0DC3B4 (was game/AGhostSchedule.cpp):
 // AGhostSchedule (include/game/AGhostSchedule.h).
 
 #include <new>

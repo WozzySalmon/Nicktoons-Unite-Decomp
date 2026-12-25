@@ -12,11 +12,10 @@
 #include "toshi/T2DynamicVector.h"
 #include "game/ACurveElement.h"
 
-// A mini-game state (0x98 bytes) that follows the curves named BoulderCam0
-// and BoulderCamTarget0 with the boulders, using the controllers' positions
-// and the objects named Bstart and Bend. The strings in the code give those
-// names; the rest keep their addresses. The code is in
-// src/game/ASBL1BoulderChaseState.cpp.
+// A mini-game state (0x98 bytes) that follows the curves named BoulderCam0 and
+// BoulderCamTarget0 with the boulders, using the controllers' positions and the
+// objects named Bstart and Bend. The strings in the code give those names. The
+// code is in src/game/ASBL1BoulderChaseState.cpp.
 class ASBL1BoulderChaseState : public AMiniGameState {
     TDECLARE_CLASS();
 

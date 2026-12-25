@@ -6,7 +6,7 @@
 // A state that fades the screen to black and back (0x64 bytes): the state
 // number at 0x58 runs 0 (idle), 1 (fading out), 2 (switch), 3 (fading in),
 // and the time in the state is at 0x5C. The code is in
-// src/game/Unk7F1C27E4.cpp.
+// src/game/AAIScheduleRecord.cpp.
 class AFadeTransitionState : public ANTGameState {
     TDECLARE_CLASS();
 

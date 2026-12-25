@@ -12,8 +12,7 @@ class ANamedAnimation; // game/ATimmyWeapon.h: the named animation
 
 // A set of named animations (0x28 bytes), as in OpenBarnyard's
 // ANamedAnimationSet: a TRefCounted count at 0, TObject at 4, the name at 8,
-// the map of named animations at 0xC and the allocator at 0x24. The methods
-// without a name in OpenBarnyard keep their addresses' names.
+// the map of named animations at 0xC and the allocator at 0x24.
 class ANamedAnimationSet : public TRefCounted, public TObject {
     TDECLARE_CLASS();
 

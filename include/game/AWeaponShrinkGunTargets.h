@@ -66,7 +66,7 @@ public:
     virtual TINT IsKnockedDown(); // slot 158
     virtual TFLOAT GetBossHealthFraction(); // slot 179
 
-    // Non-virtual helpers; they keep their addresses' names.
+    // Non-virtual helpers.
     void SetSuckSound(TINT a_iUnk);
     void UpdateBubble(TFLOAT a_fDeltaTime);
     TBOOL ShouldReleaseHeld();

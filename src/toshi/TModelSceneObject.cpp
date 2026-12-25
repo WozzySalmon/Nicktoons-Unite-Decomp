@@ -1,4 +1,4 @@
-// Unit 0x7F2A40E0-0x7F2A4778 (was part of game/Unk7F2A3C18.cpp):
+// Unit 0x7F2A40E0-0x7F2A4778 (was part of toshi/TCameraObject.cpp):
 // TModelSceneObject (include/toshi/TModelSceneObject.h), OpenBarnyard's TSceneObject.
 
 #include <new>

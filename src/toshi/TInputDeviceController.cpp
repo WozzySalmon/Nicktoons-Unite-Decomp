@@ -1,4 +1,4 @@
-// Unit 0x7F2A872C-0x7F2A92EC (was game/Unk7F2A872C.cpp):
+// Unit 0x7F2A872C-0x7F2A92EC (was toshi/TInputDeviceController.cpp):
 // TInputDeviceController (include/toshi/TInputDeviceController.h), as in
 // OpenBarnyard.
 

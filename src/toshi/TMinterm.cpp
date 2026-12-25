@@ -1,4 +1,4 @@
-// Unit 0x7F293CE8-0x7F293F68 (was toshi/Unk7F293CE8.cpp): OpenBarnyard's
+// Unit 0x7F293CE8-0x7F293F68 (was toshi/TMinterm.cpp): OpenBarnyard's
 // TMinterm.cpp and the part of TSumOfMinterms.cpp the game kept, in one file
 // (one "bad_alloc" in .rodata).
 

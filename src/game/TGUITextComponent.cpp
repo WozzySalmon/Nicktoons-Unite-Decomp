@@ -1,4 +1,4 @@
-// Unit 0x7F2804F8-0x7F280CDC (was game/Unk7F2804F8.cpp): TGUITextComponent,
+// Unit 0x7F2804F8-0x7F280CDC (was game/TGUITextComponent.cpp): TGUITextComponent,
 // the "Multiline Text" GUI component (OpenBarnyard's TGUITextComponent.cpp).
 // The functions are in the original's order: dtk resolves the vtable's
 // relocations against this object's function offsets.

@@ -1,4 +1,4 @@
-// Unit 0x7F06F144-0x7F06F61C (was game/Unk7F06F144.cpp): ANTWorldGameState
+// Unit 0x7F06F144-0x7F06F61C (was game/ANTWorldGameState.cpp): ANTWorldGameState
 // (include/game/ANTWorldGameState.h), plus members of ANickToonsWorldState
 // that are emitted in this file.
 

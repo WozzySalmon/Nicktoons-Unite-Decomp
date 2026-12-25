@@ -1,4 +1,4 @@
-// Unit 0x7F1A06D4-0x7F1A09D8 (was game/Unk7F1A06D4.cpp): AActorJorgen
+// Unit 0x7F1A06D4-0x7F1A09D8 (was game/AActorJorgen.cpp): AActorJorgen
 // (include/game/AActorJorgen.h).
 
 #include <new>

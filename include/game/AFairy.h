@@ -10,7 +10,7 @@ class ANamedAnimation;
 
 // The fairy (0x190 bytes, 16-aligned): an animated world prop with a named
 // animation, a counted model, a bone index and a glow effect. Its code is in
-// src/game/AFairy.cpp (was game/Unk7F1A2F4C.cpp).
+// src/game/AFairy.cpp (was game/AFairy.cpp).
 class AFairy : public AWorldPropAnimated {
     TDECLARE_CLASS();
 

@@ -7,11 +7,10 @@
 #include "game/AModelInstance.h"
 #include "game/ALinearPair.h"
 
-// One of the fleabot boss's two shockwave rings (0x60 bytes): four models
-// (the "fx_flearobotshockwave", "fx_fleabossvolumelight",
-// "fx_fleabossshockwave" and "fx_fleabossshockwaveadd" effects), a timer, a
-// growth rate and a radius, and the shield-pushing search over the players.
-// The functions keep their addresses' names; the code is in
+// One of the fleabot boss's two shockwave rings (0x60 bytes): four models (the
+// "fx_flearobotshockwave", "fx_fleabossvolumelight", "fx_fleabossshockwave" and
+// "fx_fleabossshockwaveadd" effects), a timer, a growth rate and a radius, and
+// the shield-pushing search over the players. The code is in
 // game/AFleabotShockwave.cpp.
 class AFleabotShockwave {
 public:

@@ -1,4 +1,4 @@
-// Unit 0x7F12FBC8-0x7F1304F4 (was game/Unk7F12FBC8.cpp): APropGoddard
+// Unit 0x7F12FBC8-0x7F1304F4 (was game/APropGoddard.cpp): APropGoddard
 // (include/game/APropGoddard.h).
 
 #include <new>

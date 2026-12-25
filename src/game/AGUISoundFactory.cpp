@@ -1,4 +1,4 @@
-// Unit 0x7F035548-0x7F035CA8 (was game/Unk7F035548.cpp): AGUISoundFactory
+// Unit 0x7F035548-0x7F035CA8 (was game/AGUISoundFactory.cpp): AGUISoundFactory
 // (include/game/AGUISoundFactory.h), the game's TGUISoundFactory.
 
 #include <new>

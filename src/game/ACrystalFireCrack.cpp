@@ -1,4 +1,4 @@
-// Unit 0x7F1FB0D0-0x7F1FB584 (was game/Unk7F1FB0D0.cpp):
+// Unit 0x7F1FB0D0-0x7F1FB584 (was game/ACrystalFireCrack.cpp):
 // ACrystalFireCrack (include/game/ACrystalFireCrack.h).
 // It is a crystal that builds up and collapses: two keyframed values drive
 // its scale/fade, and it asks its owner to spawn crack effects.

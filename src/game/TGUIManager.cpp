@@ -1,4 +1,4 @@
-// Unit 0x7F263650-0x7F265318 (was game/Unk7F263650.cpp): TGUIManager, the
+// Unit 0x7F263650-0x7F265318 (was game/TGUIManager.cpp): TGUIManager, the
 // owner of the GUI definitions (include/toshi/TGUIManager.h), after
 // OpenBarnyard's TGUI/TGUIManager.cpp.
 #include <new>

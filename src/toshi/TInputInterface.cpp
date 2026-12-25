@@ -1,4 +1,4 @@
-// Unit 0x7F2AA514-0x7F2AAF18 (was game/Unk7F2AA514.cpp): TInputInterface
+// Unit 0x7F2AA514-0x7F2AAF18 (was toshi/TInputInterface.cpp): TInputInterface
 // and its events (include/toshi/TInputInterface.h), as in OpenBarnyard.
 // ProcessEvents reads the GameCube pads before the devices' updates and
 // resets the ports with no pad after them; ReleaseAllDevices returns TTRUE and only

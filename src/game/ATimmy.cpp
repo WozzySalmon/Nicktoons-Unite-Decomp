@@ -1,4 +1,4 @@
-// Timmy's player entity (was game/Unk7F0A9A08.cpp).
+// Timmy's player entity (was game/ATimmy.cpp).
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TPString8Static.h"

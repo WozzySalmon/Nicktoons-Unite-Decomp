@@ -1,4 +1,4 @@
-// Unit 0x7F16E12C-0x7F16F954 (was game/Unk7F16E12C.cpp):
+// Unit 0x7F16E12C-0x7F16F954 (was game/AProjectileCrockerPowerDrain.cpp):
 // AProjectileCrockerPowerDrain (include/game/AProjectileCrockerPowerDrain.h).
 
 #include <new>

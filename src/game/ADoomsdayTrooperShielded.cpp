@@ -1,4 +1,4 @@
-// Unit 0x7F0D33B8-0x7F0D3674 (was game/Unk7F0D33B8.cpp): ADoomsdayTrooperShielded.
+// Unit 0x7F0D33B8-0x7F0D3674 (was game/ADoomsdayTrooperShielded.cpp): ADoomsdayTrooperShielded.
 
 #include <new>
 // No code here uses this string, but the original's .rodata has TRenderName's

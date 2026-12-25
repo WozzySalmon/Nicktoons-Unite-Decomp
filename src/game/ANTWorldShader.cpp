@@ -1,4 +1,4 @@
-// Unit 0x7F0511F0-0x7F051598 (was game/Unk7F0511F0.cpp): the NT world
+// Unit 0x7F0511F0-0x7F051598 (was game/ANTWorldShader.cpp): the NT world
 // shader, its material and its mesh (include/game/ANTWorldShader.h), in one
 // file: the same code as game/AGrassShader.cpp, except the mesh's OnDestroy.
 

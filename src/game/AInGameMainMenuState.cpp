@@ -1,7 +1,7 @@
 // Unit 0x7F1C9F80-0x7F1CAEC0: AInGameMainMenuState
 // (include/game/AInGameMainMenuState.h), the in-game (pause) menu state.
 // Its screens are in the files before it (include/game/AInGameTwoEntryScreen.h) and
-// in game/Unk7F1CAEC0.cpp.
+// in game/AInGameMenuScreen.cpp.
 
 #include <new>
 #include "toshi/TRenderName.h"

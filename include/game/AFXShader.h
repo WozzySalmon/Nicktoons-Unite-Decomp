@@ -9,13 +9,13 @@ class TVector3;
 class AFXMaterial;
 class AFXMesh;
 
-// The effects shader (0x30 bytes), as in OpenBarnyard; its members are 4
-// bytes further on, after the singleton's 4 bytes. The platform's shader
-// derives from it in another unit, so it has a constructor here. The file
-// defines the shader first (the vtables come out in the reverse order). Its
-// own functions are inline, emitted after the static initialiser in the
-// order of their definitions below, and keep their addresses' names (the
-// names are OpenBarnyard's). The code is in src/game/AFXShader.cpp.
+// The effects shader (0x30 bytes), as in OpenBarnyard; its members are 4 bytes
+// further on, after the singleton's 4 bytes. The platform's shader derives from
+// it in another unit, so it has a constructor here. The file defines the shader
+// first (the vtables come out in the reverse order). Its own functions are
+// inline, emitted after the static initialiser in the order of their
+// definitions below; the names are OpenBarnyard's. The code is in
+// src/game/AFXShader.cpp.
 class AFXShader : public TShader, public TSingleton<AFXShader> {
     TDECLARE_CLASS();
 

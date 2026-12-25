@@ -1,4 +1,4 @@
-// Unit 0x7F04D188-0x7F04D634 (was game/Unk7F04D188.cpp): the world shader,
+// Unit 0x7F04D188-0x7F04D634 (was game/AWorldShader.cpp): the world shader,
 // its material and its mesh (include/game/AWorldShader.h), in one file: the
 // code of game/AGrassShader.cpp with the constructors.
 

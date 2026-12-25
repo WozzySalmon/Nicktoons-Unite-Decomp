@@ -1,4 +1,4 @@
-// Unit 0x7F14E698-0x7F1509F8 (was game/Unk7F14E698.cpp): APropPlatform.
+// Unit 0x7F14E698-0x7F1509F8 (was game/APropPlatform.cpp): APropPlatform.
 
 #include <new>
 #include "toshi/TRenderName.h"

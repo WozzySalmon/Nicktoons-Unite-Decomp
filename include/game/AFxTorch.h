@@ -29,7 +29,7 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual TINT IsVisible(); // slot 17
 
-    // Helpers in this unit; their names are their addresses in the original.
+    // Helpers in this unit.
     void StartEffects();
     void StopEffects();
     void SetFireSound(TINT a_iOn);

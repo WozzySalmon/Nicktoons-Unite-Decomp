@@ -1,8 +1,7 @@
 // Unit 0x7F2A178C-0x7F2A1950: the GameCube's versions of three Microsoft C
-// library functions that Toshi's PC code calls (_wcsnicmp, _wcsicmp and
-// _itoa: OpenBarnyard's T2String16::CompareNoCase and T2String8::IntToString
-// call them). Their real names and linkage aren't known, so they keep their
-// address names.
+// library functions that Toshi's PC code calls (_wcsnicmp, _wcsicmp and _itoa:
+// OpenBarnyard's T2String16::CompareNoCase and T2String8::IntToString call
+// them). Their real names and linkage aren't known.
 
 #include <new>
 #include "toshi/Defines.h"

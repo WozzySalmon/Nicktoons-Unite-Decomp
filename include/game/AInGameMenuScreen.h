@@ -6,7 +6,7 @@ class AGUIMenu;
 #include "game/T2GUIElement.h"
 #include "toshi/TInputInterface.h"
 
-// The base of the in-game menu's screens (game/Unk7F1CAEC0.cpp): the front
+// The base of the in-game menu's screens (game/AInGameMenuScreen.cpp): the front
 // end's AMainMenuScreen for the pause menu. Its data comes first, so the vtable
 // pointer is at 0x11C. The name is the constructor's address.
 class AInGameMenuScreen {

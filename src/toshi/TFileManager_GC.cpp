@@ -1,4 +1,4 @@
-// Unit 0x7F29C090-0x7F29C358 (split from game/Unk7F29ACF0.cpp): the
+// Unit 0x7F29C090-0x7F29C358 (split from toshi/T2SList.cpp): the
 // GameCube's TFileManager::Create and Destroy, which mount and unmount the
 // game's file systems (OpenBarnyard's TFileManager_Win.cpp and
 // TFileManager::Destroy). The file name is ours.

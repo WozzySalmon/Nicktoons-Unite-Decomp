@@ -8,11 +8,11 @@
 class AParticle;
 class AParticleEmitter;
 
-// A particle placed by hand each time it is updated (0x28 bytes): it starts
-// an effect (g_strAbilityPodGlowShadow), keeps the effect's emitter at 0 and the one
-// particle it makes at 4, and gives that particle a position, a colour word
+// A particle placed by hand each time it is updated (0x28 bytes): it starts an
+// effect (g_strAbilityPodGlowShadow), keeps the effect's emitter at 0 and the
+// one particle it makes at 4, and gives that particle a position, a colour word
 // and a size. AAbilityPod's glow uses it. The code is in
-// game/APlacedParticle.cpp; the functions keep their addresses' names.
+// game/APlacedParticle.cpp.
 class APlacedParticle {
 public:
     APlacedParticle();

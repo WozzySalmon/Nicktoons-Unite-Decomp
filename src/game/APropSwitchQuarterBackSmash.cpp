@@ -1,4 +1,4 @@
-// Unit 0x7F157BDC-0x7F1582C8 (was game/Unk7F157BDC.cpp):
+// Unit 0x7F157BDC-0x7F1582C8 (was game/APropSwitchQuarterBackSmash.cpp):
 // APropSwitchQuarterBackSmash (include/game/APropSwitchQuarterBackSmash.h).
 
 #include <new>

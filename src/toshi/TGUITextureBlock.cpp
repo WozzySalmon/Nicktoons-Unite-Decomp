@@ -1,4 +1,4 @@
-// Unit 0x7F283730-0x7F2839A4 (was game/Unk7F283730.cpp): TGUITextureBlock
+// Unit 0x7F283730-0x7F2839A4 (was toshi/TGUITextureBlock.cpp): TGUITextureBlock
 // (include/toshi/TGUITextureBlock.h), as in OpenBarnyard.
 
 #include <new>

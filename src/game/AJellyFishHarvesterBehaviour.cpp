@@ -10,7 +10,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AWeaponShrinkGunTargets.h"
 
-// A free function in game/Unk7F0E25F8.cpp: it tests whether the harvester
+// A free function in game/AJellyFishHarvester.cpp: it tests whether the harvester
 // (the entity at m_pUnk0C minus its 0x10-byte AEnemy list-node base) can be
 // harpooned.
 

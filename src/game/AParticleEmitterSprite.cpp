@@ -1,4 +1,4 @@
-// Unit 0x7F236B6C-0x7F237CD4 (was game/Unk7F236B6C.cpp):
+// Unit 0x7F236B6C-0x7F237CD4 (was game/AParticleEmitterSprite.cpp):
 // AParticleEmitterSprite (include/game/AParticleEmitterSprite.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F280CDC-0x7F2817AC (was game/Unk7F280CDC.cpp):
+// Unit 0x7F280CDC-0x7F2817AC (was game/TGUIVerticalTripletComponent.cpp):
 // TGUIVerticalTripletComponent (include/game/TGUIVerticalTripletComponent.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F26D928-0x7F276650 (was game/Unk7F26D928.cpp): TGUIWidget and its widget description
+// Unit 0x7F26D928-0x7F276650 (was game/TGUIWidget.cpp): TGUIWidget and its widget description
 // (TGUIWidgetInfo), as in OpenBarnyard (Toshi/Source/TGUI/TGUIWidget.cpp and
 // TGUIWidgetInfo.cpp). The class is abstract in this game (its create
 // functions return TNULL).

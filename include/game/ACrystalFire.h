@@ -7,8 +7,7 @@
 
 // A fire crystal (0x1E0 bytes): an ACrystal that grows, sheds a particle and
 // fades out. Its code is in src/game/ACrystalFire.cpp. The two overrides keep
-// the slot names of ACrystal.h; the other functions have no name in a Toshi
-// decompilation, so they keep their addresses.
+// the slot names of ACrystal.h.
 class ACrystalFire : public ACrystal {
     TDECLARE_CLASS();
 

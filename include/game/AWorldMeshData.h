@@ -4,9 +4,8 @@
 #include "toshi/Defines.h"
 #include "toshi/TRenderContext.h"
 
-// The model data a world mesh gets in AWorldMeshHAL::Create, with only
-// the fields the mesh and the shader read. Its implementation is in another
-// unit, which is still the original's code.
+// The model data a world mesh gets in AWorldMeshHAL::Create, with only the
+// fields the mesh and the shader read. Its implementation is in another unit.
 class AWorldMeshData {
 public:
     TSphere m_oSphere;         // 0x0: the cull sphere

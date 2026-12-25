@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // An unknown engine class (0x28C4 bytes: ATerrainSection has one at 0xC and
-// its next field at 0x28D0, game/Unk7F045BDC.cpp): 100 entries and a list
+// its next field at 0x28D0, game/ATerrainInterface.cpp): 100 entries and a list
 // of 12-byte records, each naming an item of the object at 0x0 by index.
 // The entries' constructor is empty, so 0x68 bytes each is only the most
 // that fits before 0x28A4. The code is in src/toshi/Unk7F2A7E70.cpp.

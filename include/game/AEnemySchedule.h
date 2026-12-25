@@ -13,7 +13,7 @@ class AEnemyBehaviour;
 // the slots below are the ones whose function differs from its vtable
 // _vt.11AAISchedule (tools/vtdecl.py against _vt.14AEnemySchedule), with the
 // signatures the derived schedules' code proves. The constructor's code is
-// in src/game/Unk7F0C5534.cpp.
+// in src/game/AEnemySchedule.cpp.
 class AEnemySchedule : public AAISchedule {
     TDECLARE_CLASS();
 

@@ -9,7 +9,7 @@
 // An entity component that turns the player's controller events into movement
 // of its entity (0xA0 bytes). Its unit registers the class in game/
 // Unk7F0BB4EC.cpp. The virtual functions keep the names of the slots they
-// override in ANTEntityComponent; the rest keep their addresses' names.
+// override in ANTEntityComponent.
 class APlayerInputComponent : public ANTEntityComponent {
     TDECLARE_CLASS();
 

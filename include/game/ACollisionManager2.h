@@ -39,8 +39,8 @@ struct ACollisionManager2BoxQuery {
     TVector4 m_vUnk50;        // 0x50
 };
 
-// The OPCODE collision world in lbl_801958E8 (game/ACollisionManager2.cpp), still
-// the original's code. Only the trace called by the projectiles is declared.
+// The OPCODE collision world in lbl_801958E8 (game/ACollisionManager2.cpp).
+// Only the trace called by the projectiles is declared.
 class ACollisionObject;
 
 class TObject;

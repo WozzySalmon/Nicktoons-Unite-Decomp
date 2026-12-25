@@ -1,4 +1,4 @@
-// Unit 0x7F0B5D84-0x7F0B6108 (was game/Unk7F0B5D84.cpp): ATimmyBehaviour
+// Unit 0x7F0B5D84-0x7F0B6108 (was game/ATimmyBehaviour.cpp): ATimmyBehaviour
 // (include/game/ATimmyBehaviour.h).
 
 #include <new>

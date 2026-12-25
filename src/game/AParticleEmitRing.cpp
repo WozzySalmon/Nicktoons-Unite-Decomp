@@ -1,4 +1,4 @@
-// Unit 0x7F230704-0x7F230D0C (was game/Unk7F230704.cpp): AParticleEmitRing
+// Unit 0x7F230704-0x7F230D0C (was game/AParticleEmitRing.cpp): AParticleEmitRing
 // (include/game/AParticleEmitRing.h).
 
 #include <new>

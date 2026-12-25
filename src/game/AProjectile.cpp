@@ -1,4 +1,4 @@
-// Unit 0x7F16C240-0x7F16C7F8 (was game/Unk7F16C240.cpp): AProjectile
+// Unit 0x7F16C240-0x7F16C7F8 (was game/AProjectile.cpp): AProjectile
 // (include/game/AProjectile.h).
 
 #include <new>

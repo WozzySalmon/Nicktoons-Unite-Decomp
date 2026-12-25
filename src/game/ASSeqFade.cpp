@@ -1,4 +1,4 @@
-// Unit 0x7F23C9A4-0x7F23CECC (was game/Unk7F23C9A4.cpp): ASSeqFade
+// Unit 0x7F23C9A4-0x7F23CECC (was game/ASSeqFade.cpp): ASSeqFade
 // (include/game/ASSeqFade.h), as in OpenBarnyard but with a float overlay
 // alpha.
 

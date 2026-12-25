@@ -1,4 +1,4 @@
-// Unit 0x7F04EDF0-0x7F04F180 (was game/Unk7F04EDF0.cpp): the grass shader,
+// Unit 0x7F04EDF0-0x7F04F180 (was game/AGrassShader.cpp): the grass shader,
 // its material and its mesh (include/game/AGrassShader.h), in one file.
 
 #include <new>

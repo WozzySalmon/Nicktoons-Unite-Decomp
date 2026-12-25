@@ -1,4 +1,4 @@
-// Unit 0x7F01FB44-0x7F01FCE8 (was game/Unk7F01FB44.cpp): ACameraHelper
+// Unit 0x7F01FB44-0x7F01FCE8 (was game/ACameraHelper.cpp): ACameraHelper
 // (include/game/ACameraHelper.h). Its .rodata has no "bad_alloc" string,
 // so the unit doesn't include <new>.
 

@@ -17,9 +17,9 @@
 class ANTWorldEntity;
 class TString8;
 
-// One 0x30-byte element of the list the singleton at g_pShadowManager keeps. Its
-// constructor is fn_7F1D8D04 (unit game/AEffectManagers.cpp, still original code),
-// which links the list head to itself and loads the shared model.
+// One 0x30-byte element of the list the singleton at g_pShadowManager keeps.
+// Its constructor is fn_7F1D8D04 (unit game/AEffectManagers.cpp), which links
+// the list head to itself and loads the shared model.
 class AEntityShadow {
 public:
     AEntityShadow(void *a_pOwner, TFLOAT a_fUnk);
@@ -55,8 +55,8 @@ public:
 void GetTargetBonePosition(TINT a_iKey, TVector4 *a_pColour) __asm__("GetTargetBonePosition__13ANTCharEntityR8TVector4");
 
 // One of the six 0x124-byte phase glow effects of AGlowManager (constructor
-// fn_7F1D9EBC). The unit is original code still; only what the manager reads
-// is named. A glow is free when its timer at 0x4 has run out.
+// fn_7F1D9EBC). Only what the manager reads is named. A glow is free when its
+// timer at 0x4 has run out.
 class APhaseGlow {
 public:
     APhaseGlow();

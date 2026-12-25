@@ -7,7 +7,7 @@
 // The GameCube vertex pool (0x60 bytes). Like OpenBarnyard's platform
 // TVertexPoolResource it keeps the eight stream offsets at 0x3C, but here
 // they are relative to the buffer object at 0x5C (the three GameCube
-// vertex-data buffers of game/Unk7F2B38EC.cpp). The code is in
+// vertex-data buffers of toshi/TGCBuffer.cpp). The code is in
 // toshi/TVertexPoolResource.cpp.
 class TVertexPoolResource : public TVertexPoolResourceInterface {
     TDECLARE_CLASS();

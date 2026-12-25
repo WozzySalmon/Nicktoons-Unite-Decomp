@@ -6,7 +6,7 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
-// The base of the pickupable props. Its unit, game/Unk7F1684F4.cpp, is being
+// The base of the pickupable props. Its unit, game/APropPickupable.cpp, is being
 // decompiled as game/APropPickupable.cpp; the constructor is fn_7F16877C and
 // the destructor fn_7F168968. The main vtable is lbl_80088D08;
 // tools/vtdiff.py against AWorldPropAnimated's gives the overrides below and

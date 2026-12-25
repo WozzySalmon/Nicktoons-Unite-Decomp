@@ -1,4 +1,4 @@
-// Unit 0x7F17A2F4-0x7F17AE9C (was game/Unk7F17A2F4.cpp): AProjectileCleft
+// Unit 0x7F17A2F4-0x7F17AE9C (was game/AProjectileCleft.cpp): AProjectileCleft
 // (include/game/AProjectileCleft.h).
 
 #include <new>

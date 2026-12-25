@@ -43,11 +43,10 @@ public:
 };
 
 // The game's GUI display context (0xAD0 bytes), the platform half of
-// TGUIDisplayContext. It draws the GUI with the sprite shader, with stacks
-// of transforms and of modulate/additive colours. The names of the drawing
-// functions are OpenBarnyard's PGUITRDisplayContext (which describes the
-// same class); the remaining functions are named after their addresses.
-// The code is in src/game/AGUIDisplayContext.cpp.
+// TGUIDisplayContext. It draws the GUI with the sprite shader, with stacks of
+// transforms and of modulate/additive colours. The names of the drawing
+// functions are OpenBarnyard's PGUITRDisplayContext (which describes the same
+// class). The code is in src/game/AGUIDisplayContext.cpp.
 class AGUIDisplayContext : public TGUIDisplayContext {
     TDECLARE_CLASS();
 

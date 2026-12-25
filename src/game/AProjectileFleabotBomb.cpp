@@ -1,4 +1,4 @@
-// Unit 0x7F18146C-0x7F1820F8 (was game/Unk7F18146C.cpp):
+// Unit 0x7F18146C-0x7F1820F8 (was game/AProjectileFleabotBomb.cpp):
 // AProjectileFleabotBomb (include/game/AProjectileFleabotBomb.h).
 
 #include <new>

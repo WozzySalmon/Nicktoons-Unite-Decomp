@@ -8,7 +8,7 @@
 
 // The renderer's scene (0x590 bytes, as in OpenJPOG): a resource with a
 // stack of render matrices, a viewport root and five cameras. The code is
-// in src/toshi/TScene.cpp (was game/Unk7F2B17C0.cpp). The fields at 0x34-0x40
+// in src/toshi/TScene.cpp (was toshi/TScene.cpp). The fields at 0x34-0x40
 // and the five words after the cameras are not used by this unit, so their
 // names are unknown.
 class TScene : public TResource {

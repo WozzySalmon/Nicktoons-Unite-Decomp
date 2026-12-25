@@ -1,4 +1,4 @@
-// Unit 0x7F22C128-0x7F22C4AC (was game/Unk7F22C128.cpp): AParticle
+// Unit 0x7F22C128-0x7F22C4AC (was game/AParticle.cpp): AParticle
 // (include/game/AParticle.h).
 
 #include <new>

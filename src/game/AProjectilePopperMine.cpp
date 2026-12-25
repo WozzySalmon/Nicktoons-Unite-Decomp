@@ -1,4 +1,4 @@
-// Unit 0x7F1875A8-0x7F1891C8 (was game/Unk7F1875A8.cpp):
+// Unit 0x7F1875A8-0x7F1891C8 (was game/AProjectilePopperMine.cpp):
 // AProjectilePopperMine (include/game/AProjectilePopperMine.h).
 
 #include <new>

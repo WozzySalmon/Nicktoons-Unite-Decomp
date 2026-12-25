@@ -9,7 +9,7 @@
 // table has 8 bytes per image (the offsets of its header and of its
 // palette header) and an image header holds the offset of the image data
 // at 8. Code in game/ATPLFile.cpp; the save game code uses it to read
-// the memory card's icon and banner (game/Unk7F240B04.cpp).
+// the memory card's icon and banner (game/SaveLoadSKU.cpp).
 class ATPLFile {
 public:
     // The header of image a_iImage (TNULL if there is none).

@@ -9,8 +9,7 @@
 #include "game/ASoundManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 
-// Functions and data defined in other files (some still the original's
-// code, so named by address).
+// Functions and data defined in other files.
 
 void FormatTagsValue(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 

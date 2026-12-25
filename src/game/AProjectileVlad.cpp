@@ -1,4 +1,4 @@
-// Unit 0x7F172DD0-0x7F174AB4 (was game/Unk7F172DD0.cpp): AProjectileVlad
+// Unit 0x7F172DD0-0x7F174AB4 (was game/AProjectileVlad.cpp): AProjectileVlad
 // (include/game/AProjectileVlad.h).
 
 #include <new>

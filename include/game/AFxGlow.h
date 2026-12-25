@@ -8,7 +8,7 @@ class AEntityParams;
 // A glowing world entity (0x110 bytes, 16-aligned). "GlowOffset",
 // "GlowSize", "AABBDimensions" and "StartOn" are read from the properties;
 // the last one is toggled by fn_7F1AA324. The code is in
-// src/game/Unk7F1AA064.cpp.
+// src/game/AFxGlow.cpp.
 class AFxGlow : public ANTWorldEntityStaticMesh {
     TDECLARE_CLASS();
 

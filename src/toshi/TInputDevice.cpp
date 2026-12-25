@@ -1,4 +1,4 @@
-// Unit 0x7F2A7F80-0x7F2A872C (the end of the old game/Unk7F2A7E70.cpp):
+// Unit 0x7F2A7F80-0x7F2A872C (the end of the old toshi/Unk7F2A7E70.cpp):
 // TInputDevice (include/toshi/TInputInterface.h), as in OpenBarnyard.
 
 #include <new>

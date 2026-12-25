@@ -1,4 +1,4 @@
-// Unit 0x7F1C7E78-0x7F1C84DC (was game/Unk7F1C7E78.cpp): AFlyThroughState
+// Unit 0x7F1C7E78-0x7F1C84DC (was game/AFlyThroughState.cpp): AFlyThroughState
 // (include/game/AFlyThroughState.h).
 
 #include <new>

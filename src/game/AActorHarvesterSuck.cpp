@@ -1,4 +1,4 @@
-// Unit 0x7F1A01E8-0x7F1A06D4 (was game/Unk7F1A01E8.cpp):
+// Unit 0x7F1A01E8-0x7F1A06D4 (was game/AActorHarvesterSuck.cpp):
 // AActorHarvesterSuck (include/game/AActorHarvesterSuck.h).
 
 #include <new>

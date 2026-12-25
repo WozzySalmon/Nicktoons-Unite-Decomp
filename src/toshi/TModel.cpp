@@ -1,4 +1,4 @@
-// Unit 0x7F2A4DB4-0x7F2A5C84 (the start of the old game/Unk7F2A4DB4.cpp):
+// Unit 0x7F2A4DB4-0x7F2A5C84 (the start of the old toshi/TModel.cpp):
 // TModelCollisionData, TModel and TModelInstance (include/toshi/TModel.h),
 // as in OpenBarnyard, then the collision vectors' template copies.
 

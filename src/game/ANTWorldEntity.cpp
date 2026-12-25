@@ -1,4 +1,4 @@
-// Unit 0x7F081F8C-0x7F0848B4 (was game/Unk7F081F8C.cpp): ANTWorldEntity,
+// Unit 0x7F081F8C-0x7F0848B4 (was game/ANTWorldEntity.cpp): ANTWorldEntity,
 // the base of the game's world entities (include/game/ANTWorldEntity.h):
 // its components, its sequence instructions, its markers, its level of
 // detail, and the map of named entities.

@@ -21,7 +21,7 @@ class AWaypointSearch;
 // missiles, toy blasts and grunt spawning. It is 0x690 bytes, aligned to 16,
 // and its parent is AEnemyBoss. Its vtable is lbl_80070A40, its main table
 // lbl_80070498 and its ATriggerUtil table lbl_80070478. The code is in
-// src/game/ACrocker.cpp (was game/Unk7F10AF08.cpp).
+// src/game/ACrocker.cpp (was game/ACrocker.cpp).
 class ASSeq;
 
 class ACrocker : public AEnemyBoss {

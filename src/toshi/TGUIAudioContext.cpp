@@ -1,4 +1,4 @@
-// Unit 0x7F25FB18-0x7F25FC98 (was game/Unk7F25FB18.cpp): TGUIAudioContext
+// Unit 0x7F25FB18-0x7F25FC98 (was toshi/TGUIAudioContext.cpp): TGUIAudioContext
 // (include/toshi/TGUIAudioContext.h), as in OpenBarnyard.
 
 #include <new>

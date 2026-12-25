@@ -1,4 +1,4 @@
-// Unit 0x7F28E1AC-0x7F28E3DC (split from game/Unk7F28DF4C.cpp): Toshi's
+// Unit 0x7F28E1AC-0x7F28E3DC (split from toshi/TBoundingBox.cpp): Toshi's
 // application base class, as in OpenJPOG.
 
 #include "toshi/TApplication.h"

@@ -1,4 +1,4 @@
-// Unit 0x7F1339CC-0x7F134934 (was game/Unk7F1339CC.cpp): APropPrism
+// Unit 0x7F1339CC-0x7F134934 (was game/APropPrism.cpp): APropPrism
 // (include/game/APropPrism.h).
 #include <new>
 // Nothing here uses it, but the original's .rodata has its

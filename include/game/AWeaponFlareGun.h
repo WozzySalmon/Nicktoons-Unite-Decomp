@@ -4,11 +4,9 @@
 #include "game/AWeapon.h"
 #include "toshi/TVector4.h"
 
-// Jimmy's flare gun (0x1C bytes). The two model instances are the gun and
-// the goggles; the third field is the "nozzle" joint of the gun, looked up
-// once in the constructor. The code is in src/game/AWeaponFlareGun.cpp.
-// The base class's unit is still the original's code, so the inherited
-// virtual functions keep their addresses' names.
+// Jimmy's flare gun (0x1C bytes). The two model instances are the gun and the
+// goggles; the third field is the "nozzle" joint of the gun, looked up once in
+// the constructor. The code is in src/game/AWeaponFlareGun.cpp.
 class AWeaponFlareGun : public AWeapon {
     TDECLARE_CLASS();
 

@@ -5,7 +5,7 @@
 #include "toshi/ACurve.h"
 #include "toshi/TMemory.h"
 
-// In game/Unk7F28F5D8.cpp: the point at a_fT, and the curve's length.
+// In toshi/TMath.cpp: the point at a_fT, and the curve's length.
 void HermitePosition(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,
                  const TVector4 &a_rP3, TFLOAT a_fT) __asm__("HermitePosition__5TMathR8TVector4RC8TVector4N32f");
 TFLOAT fn_7F29015C(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,

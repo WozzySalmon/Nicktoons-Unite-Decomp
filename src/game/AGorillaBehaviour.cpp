@@ -1,4 +1,4 @@
-// Unit 0x7F1A938C-0x7F1A9868 (was game/Unk7F1A938C.cpp):
+// Unit 0x7F1A938C-0x7F1A9868 (was game/AGorillaBehaviour.cpp):
 // AGorillaBehaviour (include/game/AGorillaBehaviour.h).
 
 #include <new>

@@ -1,4 +1,4 @@
-// Unit 0x7F1A7188-0x7F1A73BC (was game/Unk7F1A7188.cpp): AZombieFemale2
+// Unit 0x7F1A7188-0x7F1A73BC (was game/AZombieFemale2.cpp): AZombieFemale2
 // (include/game/AZombieFemale2.h).
 
 #include <new>

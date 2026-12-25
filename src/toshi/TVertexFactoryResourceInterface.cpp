@@ -1,4 +1,4 @@
-// Unit 0x7F2A7A04-0x7F2A7C78 (the end of the old game/Unk7F2A73BC.cpp):
+// Unit 0x7F2A7A04-0x7F2A7C78 (the end of the old toshi/TTransformObject.cpp):
 // TVertexFactoryResourceInterface
 // (include/toshi/TVertexFactoryResourceInterface.h), as in OpenBarnyard.
 

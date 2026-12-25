@@ -1,4 +1,4 @@
-// Unit 0x7F0B48CC-0x7F0B56B0 (was game/Unk7F0B48CC.cpp):
+// Unit 0x7F0B48CC-0x7F0B56B0 (was game/ASandyBehaviourEscort.cpp):
 // ASandyBehaviourEscort (include/game/ASandyBehaviourEscort.h).
 
 #include <new>

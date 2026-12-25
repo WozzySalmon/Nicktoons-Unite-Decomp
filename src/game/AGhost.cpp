@@ -78,7 +78,7 @@ static TPString8Static s_strAGhostTrigger = "Trigger";
 
 TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 
-// Functions of still-undecompiled units; their names are their addresses.
+// Functions of other units.
 extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 
 TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");

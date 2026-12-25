@@ -1,4 +1,4 @@
-// Unit 0x7F155894-0x7F155BD0 (was game/Unk7F155894.cpp): APropTriggerWaypoint
+// Unit 0x7F155894-0x7F155BD0 (was game/APropTriggerWaypoint.cpp): APropTriggerWaypoint
 // (include/game/APropTriggerWaypoint.h).
 #include <new>
 // TRenderName.h's "[ERROR]" string follows "bad_alloc" in this unit's .rodata.

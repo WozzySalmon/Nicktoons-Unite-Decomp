@@ -1,4 +1,4 @@
-// Unit 0x7F13E6EC-0x7F13ED24 (was game/Unk7F13E6EC.cpp): AWorldPropStatic
+// Unit 0x7F13E6EC-0x7F13ED24 (was game/AWorldPropStatic.cpp): AWorldPropStatic
 // (include/game/AWorldPropStatic.h). Linked as Matching.
 
 #include <new>
