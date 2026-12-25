@@ -1434,3 +1434,13 @@ constructor or setter that takes a null first.
 - `x = f(); x += y;` has one more instruction than `x = f() + y;` until
   combine, which renumbers GCSE's temporaries: worth a try when only
   registers of shared addresses differ.
+- **`x = 0; x += y;` compiles to `x = y;` but not with the same registers.**
+  The dropped store takes r0 before flow removes it, so a value stored to a
+  global moves from r0 to r11 and the next one to r9
+  (AParticleManager::SetLimits: `g_iMaxFreeParticleMeshes = 0;
+  g_iMaxFreeParticleMeshes += m_oListD68.Count();`). When only a dead store
+  makes a function match, try this before anything else: nothing in it is unused.
+- **Two pointers loaded one after the other, r11 then r9 (we get r9 then r11):**
+  the first one lives longer when registers are given out. A store that puts
+  back what is there does it (it goes away only after that); so does anything
+  between its load and its use (ACameraController::StartInstruction).

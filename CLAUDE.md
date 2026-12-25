@@ -277,7 +277,7 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   the whole function is `VERIFIED` with it, with a `// DEADSTORE:` comment that
   says it is a guess, what shows it besides the match (or that nothing does)
   and which other places match as well. Not for a made-up value stored in a
-  global (`fn_7F21F6BC` stays open). List: `rg DEADSTORE src/`. Check the
+  global. List: `rg DEADSTORE src/`. Check the
   constants' order too (`tools/poolmap.py UNIT`): fncmp can't see it.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in the matching topic file

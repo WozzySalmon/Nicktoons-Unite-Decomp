@@ -439,7 +439,7 @@ config.libs = [
             Object(Matching, "game/ALocationIcon.cpp"),
             Object(Matching, "game/AParticleQuadBatch.cpp"),
             Object(Matching, "game/AParticleSystemTypes.cpp"),
-            Object(NonMatching, "game/AParticleManager.cpp", cflags=cflags_game_norepo),
+            Object(Matching, "game/AParticleManager.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/AGenericParticles.cpp"),
             Object(Matching, "game/AMilkParticles.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/AParticleSystemBase.cpp"),

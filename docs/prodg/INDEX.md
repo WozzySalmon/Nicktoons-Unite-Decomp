@@ -17,7 +17,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1640 | 102.8 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 430 | 27.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1436 | 91.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1446 | 92.2 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -917,6 +917,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1421` — both branches store the same field, then a fresh `li r0,0` and `r9` again: write the stores in both branches
 - `regs_loads_stores.md:1427` — the same registers for a value in every copy of an inlined block: a variable of the whole function
 - `regs_loads_stores.md:1434` — `x = f(); x += y;` adds an instruction that renumbers GCSE's temporaries
+- `regs_loads_stores.md:1437` — `x = 0; x += y;` (a sum from 0) leaves no instruction but shifts r0/r11/r9: the natural form of a match that needs a dead store
+- `regs_loads_stores.md:1443` — two pointers loaded one after the other in r11 then r9, ours r9 then r11: something stood between the first load and its use
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

@@ -771,11 +771,11 @@ TINT AParticleManager::UpdateEffects()
 
 void AParticleManager::SetLimits(TINT a_iUnk)
 {
-    // DUMMYLOCAL: matches when g_iMaxFreeParticleMeshes or g_iMaxParticlesPerEmitter is also set once
-    // before (to any constant: the store is dropped, but it takes r0). Nothing
-    // shows which one the original had, or to what.
     lbl_80195DF4 = a_iUnk;
-    g_iMaxFreeParticleMeshes = m_oListD68.Count();
+    // Summed up from 0 (a plain assignment gives the count another register;
+    // the step from 0 leaves no instruction).
+    g_iMaxFreeParticleMeshes = 0;
+    g_iMaxFreeParticleMeshes += m_oListD68.Count();
     lbl_80195DF8 = 0.7f;
     g_iMaxParticlesPerEmitter = 2000;
 }

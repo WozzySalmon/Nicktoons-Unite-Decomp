@@ -78,7 +78,7 @@ public:
     // and makes the 1024 particles (AApplication calls it).
     TBOOL CreatePools();
     // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
-    void SetLimits(TINT a_iUnk) __asm__("fn_7F21F6BC");
+    void SetLimits(TINT a_iUnk);
     // Loads an effect file and the library inside it (fn_7F21DF2C); the
     // second reads the library from the properties (AParticleManager::ReadLibrary).
     TINT LoadLibrary(const TCHAR *a_szFile);
