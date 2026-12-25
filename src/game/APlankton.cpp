@@ -156,7 +156,7 @@ APlankton::APlankton()
     Reset(1);
     m_oComponents.m_pMotor->SetEnabled(0);
     CreateVoice();
-    Unk7F0C3BF4(0x260);
+    SetBossIdleCue(0x260);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pPlankton->m_iIdleChance, AVoiceData::ms_pSingleton->m_pPlankton->m_fMinIdleDelay,
                 AVoiceData::ms_pSingleton->m_pPlankton->m_fMaxIdleDelay);
     TModel *pModel;

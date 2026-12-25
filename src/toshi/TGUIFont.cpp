@@ -61,11 +61,7 @@ TINT TGUIFont::Unk7F26251C() { return 0; }
 
 TINT TGUIFont::Unk7F262524() { return 0; }
 
-// ---- TGUIInputContext ----
-
-void *TGUIInputContext::Unk7F26252C() { return &m_oCommands.m_oRoot.m_pNext; }
-
-// ---- TGUIFont ----
+const TPString8 &TGUIFont::GetName() const { return m_strName; }
 
 TUINT8 TGUIFont::GetFontHeight() const { return m_poData->m_uiFontHeight; }
 

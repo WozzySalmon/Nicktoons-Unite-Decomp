@@ -51,7 +51,7 @@ public:
     virtual void Unk7F2220C4() = 0; // slot 3
     virtual void Unk7F2220CC() = 0; // slot 4
     virtual void Unk7F22A928(TINT a_iUnk) = 0; // slot 5: gets 0x64
-    virtual void Unk7F2220D4() = 0; // slot 6
+    virtual void GetDistanceFalloff() = 0; // slot 6
     virtual void Unk7F2220E0() = 0; // slot 7
     virtual void IsInView() = 0; // slot 8
     virtual void Unk7F2218E0(TINT a_iUnk) = 0; // slot 9: gets a bone index

@@ -31,10 +31,10 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     virtual void UpdateEntry(TFLOAT a_fDeltaTime);
-    virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     // Sets the second text and sizes it.
     void SetSecondText(const TWCHAR *a_wszText);
@@ -111,10 +111,10 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     virtual void UpdateEntry(TFLOAT a_fDeltaTime);
-    virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     void Init(const AGUISpinEntryRecord *a_pRecord);
     // Turns the picture by its speed (huddata) times a_fDeltaTime.
@@ -149,10 +149,10 @@ public:
     virtual void Unhighlight();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void UpdateEntry(TFLOAT a_fUnk);
-    virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     // Sets the entry up from a record.
     void Init(const AGUIMenuSliderRecord *a_pRecord);
@@ -203,8 +203,8 @@ public:
     virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
     virtual void SetEntryWidth(TFLOAT a_fWidth);
 
     // Sets the font and the text, and builds the frame and knobs.

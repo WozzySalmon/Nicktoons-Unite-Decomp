@@ -76,8 +76,8 @@ public:
     virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     // Sets the entry up from a style.
     void Create(const AGUIMenuButtonRecord *a_pRecord);

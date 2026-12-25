@@ -224,7 +224,7 @@ void AProjectileGhostFist::SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2)
     m_fSpiralAngle = a_fValue1;
 }
 
-void AProjectileGhostFist::Unk7F184CE4(TFLOAT a_fValue)
+void AProjectileGhostFist::SetSpiralSpeed(TFLOAT a_fValue)
 {
     m_fSpiralSpeed = a_fValue;
 }

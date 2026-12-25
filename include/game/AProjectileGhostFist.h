@@ -34,7 +34,7 @@ public:
     void RollMatrix(TFLOAT a_fValue);
     void SetOffset(const TVector4 &a_rVec);
     void SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2);
-    void Unk7F184CE4(TFLOAT a_fValue);
+    void SetSpiralSpeed(TFLOAT a_fValue);
 
     TFLOAT m_fTime;              // 0x40: -1.0 at construction, 1.0 at SetUp
     void *m_pVictim;               // 0x44: the entity being hit

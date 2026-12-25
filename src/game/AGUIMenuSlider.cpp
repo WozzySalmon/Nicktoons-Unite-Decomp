@@ -263,10 +263,10 @@ void AGUIMenuSlider::SetEnabled(TBOOL a_bEnabled) { AGUIPictureEntry::SetEnabled
 void AGUIMenuSlider::Render() { AGUIPictureEntry::Render(); }
 
 
-TFLOAT AGUIMenuSlider::Unk17() { return m_fEntryMargin; }
+TFLOAT AGUIMenuSlider::GetMarginTop() { return m_fEntryMargin; }
 
 
-TFLOAT AGUIMenuSlider::Unk18() { return m_fEntryMargin; }
+TFLOAT AGUIMenuSlider::GetMarginBottom() { return m_fEntryMargin; }
 
 
 void AGUIMenuSlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
@@ -278,7 +278,7 @@ void AGUIMenuSlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 void AGUIMenuSlider::UpdateEntry(TFLOAT a_fUnk) { AGUIPictureEntry::UpdateEntry(a_fUnk); }
 
 
-TINT AGUIMenuSlider::Unk14(const TUINT32 *a_puiFlags)
+TINT AGUIMenuSlider::HandleButtons(const TUINT32 *a_puiFlags)
 {
     switch (*a_puiFlags) {
     case 4:
@@ -288,7 +288,7 @@ TINT AGUIMenuSlider::Unk14(const TUINT32 *a_puiFlags)
         Step(1);
         break;
     }
-    return AGUIMenuEntry::Unk14(a_puiFlags);
+    return AGUIMenuEntry::HandleButtons(a_puiFlags);
 }
 
 

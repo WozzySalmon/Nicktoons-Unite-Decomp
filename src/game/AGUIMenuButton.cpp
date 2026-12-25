@@ -158,12 +158,12 @@ void AGUIMenuButton::Render()
     m_oText.RenderWithCallback(TNULL);
 }
 
-TFLOAT AGUIMenuButton::Unk17()
+TFLOAT AGUIMenuButton::GetMarginTop()
 {
     return T2GUIFont_GetLinesMargin(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
 }
 
-TFLOAT AGUIMenuButton::Unk18()
+TFLOAT AGUIMenuButton::GetMarginBottom()
 {
     return T2GUIFont_GetLinesMargin(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
 }

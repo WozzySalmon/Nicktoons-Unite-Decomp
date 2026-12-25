@@ -70,10 +70,7 @@ public:
     virtual TINT Unk7F262524();
     TBOOL CopyFrom(const TGUIFont &a_rOther);
 
-    // The pooled name at 0xC. The function is the one in
-    // toshi/TGUIInputContext.cpp (a TGUIInputContext member at that
-    // address returns the same offset), so it has that label.
-    const TPString8 &GetName() const __asm__("Unk7F26252C__16TGUIInputContext");
+    const TPString8 &GetName() const;
     TUINT8 GetFontHeight() const;
     TINT GetSpacing() const;
     TINT GetLineSpacing() const;

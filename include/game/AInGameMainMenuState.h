@@ -31,7 +31,7 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL OnDeviceRemoved(void *a_pUnk);
     virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
-    virtual TBOOL Unk13();
+    virtual TBOOL UpdatesWhilePaused();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -85,7 +85,7 @@ public:
     TFLOAT m_fPulseAngle;              // 0xA0: its pulse angle
 };
 
-inline TBOOL AInGameMainMenuState::Unk13() { return TTRUE; }
+inline TBOOL AInGameMainMenuState::UpdatesWhilePaused() { return TTRUE; }
 inline TINT AInGameMainMenuState::CheckForControllerRemoval() { return 1; }
 
 #endif

@@ -30,9 +30,9 @@ public:
 
     // Defined in the class: GCC writes in-class inline virtuals out before
     // the implicit destructors at the end of the unit, as the original has.
-    virtual TINT Unk22() { return -1; }
-    virtual void Unk23() {}
-    virtual void Unk24() {}
+    virtual TINT AddLight() { return -1; }
+    virtual void SetLight() {}
+    virtual void RemoveLight() {}
 
     void ApplyLight();
 

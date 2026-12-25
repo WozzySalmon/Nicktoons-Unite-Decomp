@@ -145,7 +145,7 @@ class AParticleTargetOption {
 public:
     AParticleTargetOption();
     TBOOL Create(const PProperties *a_pProperties);
-    AAnimatableObject *Unk7F026334(AAnimatableObject *a_pObject);
+    AAnimatableObject *GetTarget(AAnimatableObject *a_pObject);
 
     TPooledString8 *m_pUnk00;
     TPString8 m_strUnk04;

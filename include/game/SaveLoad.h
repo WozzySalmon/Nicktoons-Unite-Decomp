@@ -78,7 +78,7 @@ public:
     virtual void SaveOptions() = 0;
     virtual void LoadGame() = 0;
     virtual void LoadForNewGame() = 0;
-    virtual void Unk32() = 0;
+    virtual void StartSaving() = 0;
     virtual void SaveGame() = 0;
     virtual void Unk34() {}
     virtual TINT GetResult() = 0;

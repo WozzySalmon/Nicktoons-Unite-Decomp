@@ -41,12 +41,12 @@ void AGUIText::Render()
     T2GUIElement::Render();
 }
 
-TFLOAT AGUIText::Unk17()
+TFLOAT AGUIText::GetMarginTop()
 {
     return ((T2GUIFont *)m_pFont)->GetLinesMargin();
 }
 
-TFLOAT AGUIText::Unk18()
+TFLOAT AGUIText::GetMarginBottom()
 {
     return ((T2GUIFont *)m_pFont)->GetLinesMargin();
 }

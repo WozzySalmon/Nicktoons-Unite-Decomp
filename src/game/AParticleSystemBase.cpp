@@ -216,7 +216,7 @@ inline TINT AParticleSystemBase::GetDataSize(TINT a_iCount) { return a_iCount * 
 inline TUINT16 AParticleSystemBase::GetCount() { return m_uiCount; }
 inline TINT AParticleSystemBase::Unk7F2220C4() { return 0; }
 inline void AParticleSystemBase::SetUnk2(TUINT16 a_uiValue) { m_uiRenderCount = a_uiValue; }
-inline TFLOAT AParticleSystemBase::Unk7F2220D4() { return 1.0f / 90000.0f; }
+inline TFLOAT AParticleSystemBase::GetDistanceFalloff() { return 1.0f / 90000.0f; }
 inline void AParticleSystemBase::Unk7F2220E0(TFLOAT, TFLOAT) {}
 inline TINT AParticleSystemBase::Unk7F2220E4() { return 0; }
 inline void *AParticleSystemBase::CreateSettings() { return TNULL; }

@@ -35,7 +35,7 @@ public:
     virtual void SaveOptions();
     virtual void LoadGame();
     virtual void LoadForNewGame();
-    virtual void Unk32();
+    virtual void StartSaving();
     virtual void SaveGame();
     virtual TINT GetResult();
 

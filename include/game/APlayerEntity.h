@@ -189,7 +189,7 @@ public:
     virtual void PlayChargeAnimation(); // slot 167
     virtual void SetWeaponVisible(TINT); // slot 168
     virtual TBOOL IsIgnored(ANTWorldEntity *a_pEntity); // slot 169
-    virtual TINT Unk7F0A76F0(); // slot 170
+    virtual TINT IsFiringShrinker(); // slot 170
     virtual void UpdateAttackState(); // slot 171
     virtual TINT IgnoresTarget(ANTWorldEntity *a_pOther); // slot 172: AJimmy calls the entity's slots 40 and 42
     // slot 173: scores a_pEntity against the target-finder query (the 16-byte

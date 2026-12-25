@@ -198,7 +198,7 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     virtual void UpdateEntry();
-    virtual void Unk14();
+    virtual void HandleButtons();
     // Slot 16: AGUIMenuEntry::SetEnabled.
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual void HasText(TINT a_iUnk);

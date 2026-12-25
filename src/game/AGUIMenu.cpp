@@ -249,8 +249,8 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
             if (m_pSlots[i].m_pEntry->m_bEnabled)
                 fWidthB = TMath::Max(fWidth, fWidthB);
             fTotal += fHeight;
-            fTotal += m_pSlots[i].m_pEntry->Unk18();
-            fTotal += m_pSlots[i].m_pEntry->Unk17();
+            fTotal += m_pSlots[i].m_pEntry->GetMarginBottom();
+            fTotal += m_pSlots[i].m_pEntry->GetMarginTop();
         }
     }
     fWidthA += 20.0f;

@@ -97,7 +97,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
     }
 friends:
     if (a_pEntity->IsA(&AFriendEntity::ms_oClass))
-        return static_cast<AFriendEntity *>(a_pEntity)->Unk145() == 0;
+        return static_cast<AFriendEntity *>(a_pEntity)->IsIgnoredByEnemies() == 0;
     return AAIBehaviour::IsEnemy(a_pEntity);
 }
 
@@ -134,7 +134,7 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
             }
         }
     }
-    Unk7F0C35D4();
+    ResetReselectTime();
     TBOOL bFlag = IsBehaviourFlagSet(4);
     if (bFlag) {
         if (pPlayer != TNULL)
@@ -480,7 +480,7 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TI
             }
             if (pNavigator->BuildPath(vPoint, TNULL, 0.01f, TNULL) == 0) {
                 Unk7F0C2D54(a_pOut, &vPoint, 1, 0);
-                Unk7F0C35D4();
+                ResetReselectTime();
                 *a_pOut = vPoint;
                 return TTRUE;
             }
@@ -607,7 +607,7 @@ TClass AEnemyBehaviour::ms_oClass("AEnemyBehaviour", &AAIBehaviour::ms_oClass, A
 
 inline TFLOAT AEnemyBehaviour::GetSelectedEnemyDistanceSq() { return GetDistanceSqTo((ANTWorldEntity *)GetSelectedEnemy()); }
 inline TFLOAT AEnemyBehaviour::GetWantedDistanceSq() { return m_fPreferredDistance * m_fPreferredDistance; }
-inline void AEnemyBehaviour::Unk7F0C35D4() { m_fReselectTime = 12.0f; }
+inline void AEnemyBehaviour::ResetReselectTime() { m_fReselectTime = 12.0f; }
 inline TBOOL AEnemyBehaviour::TurnsToAttacker() { return TTRUE; }
 inline TINT AEnemyBehaviour::GetNumPointsAroundTarget() { return 6; }
 inline TFLOAT AEnemyBehaviour::GetPersonalSpaceFactor() { return 1.75f; }

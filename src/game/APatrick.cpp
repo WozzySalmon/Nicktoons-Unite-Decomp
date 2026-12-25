@@ -31,7 +31,7 @@ APatrick::APatrick()
     pBehaviour->m_iUnkF4 = 0;
     SetFacingDirection(m_oComponents.m_pMotor->GetFacing());
     CreateHelper();
-    Unk7F07678C(0x289);
+    SetIdleCue(0x289);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pPatrick->m_iIdleChance,
                 AVoiceData::ms_pSingleton->m_pPatrick->m_fMinIdleDelay,
                 AVoiceData::ms_pSingleton->m_pPatrick->m_fMaxIdleDelay);
@@ -97,21 +97,21 @@ TBOOL APatrick::IsPlayingFlyThrough()
         || !TStringManager::String8CompareNoCase(sz, "patpoint14")
         || !TStringManager::String8CompareNoCase(sz, "patpoint15")
         || !TStringManager::String8CompareNoCase(sz, "patpoint16")) {
-        AGameStateView *pObject = AGameStateController::ms_pSingleton->GetUnk();
+        AGameState *pObject = AGameStateController::ms_pSingleton->GetCurrentState();
         TClass *pClass = &AFlyThroughState::ms_oClass;
         return pObject->IsA(pClass);
     }
     return TFALSE;
 }
 
-void APatrick::Unk149()
+void APatrick::SayFollowMe()
 {
     TINT b = 0;
     TVector4 vUnk = m_oComponents.m_pBehaviour->GetPathNodePosition();
     if (vUnk.IsEqual(TVector4::VEC_ZERO) != 1)
         b = m_iIntroLinePending == 1;
     if (b != 0) {
-        AGameStateView *pObject = AGameStateController::ms_pSingleton->GetUnk();
+        AGameState *pObject = AGameStateController::ms_pSingleton->GetCurrentState();
         TClass *pClass = &AFlyThroughState::ms_oClass;
         if (pObject->IsA(pClass)) {
             SayMaybe(0x28A, 1);

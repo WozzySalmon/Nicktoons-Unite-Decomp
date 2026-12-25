@@ -124,7 +124,7 @@ void AControllerMessageScreen::ClosePauseCallback(AControllerMessageScreen **a_p
     AControllerMessageScreen *pScreen = *a_ppScreen;
     pScreen->SetMenuMusic(0);
     pScreen->SetMenuPaused(0);
-    AMusicManager::ms_pSingleton->Unk7F03A5C8();
+    AMusicManager::ms_pSingleton->CheckPlaying();
     AJoinManager::ms_pSingleton->ClearLost();
     AJoinManager::ms_pSingleton->JoinAllDevices(0);
     pScreen->m_pState->RequestClose();

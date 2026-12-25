@@ -330,12 +330,12 @@ void AProjectileDoomsdayLaser::OnLifeTimeEnd()
     Finish();
 }
 
-inline TINT AProjectileDoomsdayLaser::Unk11()
+inline TINT AProjectileDoomsdayLaser::IsPhased()
 {
     return m_iUnkC0;
 }
 
-inline void AProjectileDoomsdayLaser::Unk12(TINT a_iUnk)
+inline void AProjectileDoomsdayLaser::SetPhased(TINT a_iUnk)
 {
     m_iUnkC0 = a_iUnk;
 }

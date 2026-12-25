@@ -287,7 +287,7 @@ ACalamitous::ACalamitous()
     GetModelRef(pChar)->Unk7F05D0AC();
     pChar->ANTWorldEntity::AddMarker(new AModelMarker(5, s_strACalamitousInteraction.m_oString, 1.0f));
     CreateVoice();
-    Unk7F0C3BF4(0x267);
+    SetBossIdleCue(0x267);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pCalamitous->m_iIdleChance, AVoiceData::ms_pSingleton->m_pCalamitous->m_fMinIdleDelay,
                 AVoiceData::ms_pSingleton->m_pCalamitous->m_fMaxIdleDelay);
 }
@@ -548,7 +548,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         s_strACalamitousCrockerOut.m_oString == pFrame->m_strName ||
         s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
         s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName)
-        ((ACalamitousWalkBar *)m_pBossBar)->Unk7F01A130();
+        ((ACalamitousWalkBar *)m_pBossBar)->StopWheelSpin();
 }
 
 // Enters a state: resets the timers and counters of the attack or move it
@@ -570,7 +570,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0xA1:
-        ((ACalamitousWalkBar *)m_pBossBar)->Unk7F01A118();
+        ((ACalamitousWalkBar *)m_pBossBar)->StartWheelSpin();
         break;
     case 0xA3:
         m_iStateFinished = 0;

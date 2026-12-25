@@ -29,7 +29,7 @@ public:
     virtual TINT Unk7F2220C4() __asm__("Unk7F2220C4__19AParticleSystemBase");                      // slot 3: 0
     virtual void SetUnk2(TUINT16 a_usUnk) __asm__("SetUnk2__19AParticleSystemBaseUs");    // slot 4
     virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__19AParticleSystemBasei");  // slot 5
-    virtual TFLOAT Unk7F2220D4() __asm__("Unk7F2220D4__19AParticleSystemBase");                    // slot 6
+    virtual TFLOAT GetDistanceFalloff() __asm__("GetDistanceFalloff__19AParticleSystemBase");                    // slot 6
     virtual void Unk7F2220E0(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__19AParticleSystemBaseff"); // slot 7
     virtual TBOOL IsVisible() __asm__("IsInView__19AParticleSystemBase");                // slot 8
     virtual void SetUnk24(TINT a_iUnk) __asm__("SetUnk24__19AParticleSystemBasei");           // slot 9

@@ -43,8 +43,8 @@ public:
     virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     void CreatePicture(const AGUIPictureEntryRecord *a_pRecord);
 

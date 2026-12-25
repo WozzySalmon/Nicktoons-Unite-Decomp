@@ -14,13 +14,13 @@ public:
     AFrontEndState();
     virtual ~AFrontEndState();
 
-    virtual TBOOL Unk13();
+    virtual TBOOL UpdatesWhilePaused();
     virtual void OnInsertion();
     virtual void OnRemoval();
     // TTRUE unless a_pObject is a game state.
     virtual TBOOL IsNotGameState(TObject *a_pObject);
 };
 
-inline TBOOL AFrontEndState::Unk13() { return TTRUE; }
+inline TBOOL AFrontEndState::UpdatesWhilePaused() { return TTRUE; }
 
 #endif

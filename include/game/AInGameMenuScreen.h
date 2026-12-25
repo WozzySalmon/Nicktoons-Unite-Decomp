@@ -50,7 +50,7 @@ public:
     virtual void OnDeactivate() = 0;
     // Takes the device a player uses and names it.
     virtual void SetDevice(TInputDevice *a_pDevice);
-    virtual TBOOL Unk12();
+    virtual TBOOL HasScrollText();
 };
 
 #endif

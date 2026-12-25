@@ -31,7 +31,7 @@ public:
     virtual TBOOL IsHeld(); // slot 86: APropBomb's slot 49 tests it
     virtual void OnReleased(); // slot 87
     virtual void CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88
-    virtual TINT Unk89(); // slot 89
+    virtual TINT IsThrown(); // slot 89
     virtual TBOOL IsBomb(); // slot 90: APropBomb's override returns 1
     virtual void ResetPickupState(); // slot 91
 

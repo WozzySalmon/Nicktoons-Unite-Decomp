@@ -351,9 +351,9 @@ void AGUISaveSlot::SetEnabled(TBOOL a_bEnabled)
 
 void AGUISaveSlot::Render() { AGUIPictureEntry::Render(); }
 
-TFLOAT AGUISaveSlot::Unk17() { return m_fUnk8C; }
+TFLOAT AGUISaveSlot::GetMarginTop() { return m_fUnk8C; }
 
-TFLOAT AGUISaveSlot::Unk18() { return m_fUnk90; }
+TFLOAT AGUISaveSlot::GetMarginBottom() { return m_fUnk90; }
 
 void AGUISaveSlot::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
@@ -372,7 +372,7 @@ void AGUISaveSlot::UpdateEntry(TFLOAT a_fDeltaTime)
         UpdatePulse(a_fDeltaTime);
 }
 
-TINT AGUISaveSlot::Unk14(const TUINT32 *a_puiFlags) { return AGUIMenuEntry::Unk14(a_puiFlags); }
+TINT AGUISaveSlot::HandleButtons(const TUINT32 *a_puiFlags) { return AGUIMenuEntry::HandleButtons(a_puiFlags); }
 
 void AGUISaveSlot::SetSecondText(const TWCHAR *a_wszText)
 {
@@ -591,9 +591,9 @@ void AGUISpinEntry::SetEnabled(TBOOL a_bEnabled)
 
 void AGUISpinEntry::Render() { T2GUIElement::Render(); }
 
-TFLOAT AGUISpinEntry::Unk17() { return m_fMargin; }
+TFLOAT AGUISpinEntry::GetMarginTop() { return m_fMargin; }
 
-TFLOAT AGUISpinEntry::Unk18() { return m_fMargin; }
+TFLOAT AGUISpinEntry::GetMarginBottom() { return m_fMargin; }
 
 void AGUISpinEntry::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
@@ -607,7 +607,7 @@ void AGUISpinEntry::UpdateEntry(TFLOAT a_fDeltaTime)
         UpdateSpin(a_fDeltaTime);
 }
 
-TINT AGUISpinEntry::Unk14(const TUINT32 *a_puiFlags) { return AGUIMenuEntry::Unk14(a_puiFlags); }
+TINT AGUISpinEntry::HandleButtons(const TUINT32 *a_puiFlags) { return AGUIMenuEntry::HandleButtons(a_puiFlags); }
 
 void AGUISpinEntry::UpdateSpin(TFLOAT a_fDeltaTime)
 {

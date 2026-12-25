@@ -35,7 +35,7 @@ public:
     // Non-virtual helpers, all before the static initialiser.
     TBOOL CanSteal();
     void Disappear();
-    void Unk7F0F7FA0();
+    void StartChase();
 
     ANTCharEntity *m_pChased; // 0x400: the character being chased
     TUINT8 m_aUnk404[0x1C];   // 0x404..0x41F

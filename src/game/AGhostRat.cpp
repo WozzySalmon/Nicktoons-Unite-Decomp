@@ -228,7 +228,7 @@ void AGhostRat::Disappear()
     m_pChased->m_iChasers -= (m_pChased->m_iChasers > 0 ? 1 : 0);
 }
 
-void AGhostRat::Unk7F0F7FA0()
+void AGhostRat::StartChase()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 

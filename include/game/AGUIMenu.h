@@ -100,9 +100,9 @@ public:
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual TINT Unk14(const TUINT32 *a_puiFlags);
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     // Sets the entry up from a record.
     void Create(const struct AGUIMenuToggleRecord &a_rEntry);

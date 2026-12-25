@@ -22,7 +22,7 @@ TBOOL AParticleTargetOption::Create(const PProperties *a_pProperties)
     return TTRUE;
 }
 
-AAnimatableObject *AParticleTargetOption::Unk7F026334(AAnimatableObject *a_pObject)
+AAnimatableObject *AParticleTargetOption::GetTarget(AAnimatableObject *a_pObject)
 {
     return a_pObject;
 }

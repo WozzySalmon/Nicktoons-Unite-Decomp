@@ -99,12 +99,12 @@ public:
     virtual void OnReleased(); // slot 87
     virtual TINT CanBePickedUp(); // slot 88 (AInteractionMarkers tests the result)
     virtual TBOOL IsPickupHitAttack(TINT a_iAttack); // slot 89
-    virtual TBOOL Unk90(); // slot 90, inline
-    virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
-    virtual void Unk92(TUnk7F16810C a_eUnk); // slot 92, inline
+    virtual TBOOL IsShakable(); // slot 90, inline
+    virtual void SetHurtsOnTouch(TUnk7F16810C a_eUnk); // slot 91, inline
+    virtual void SetShielded(TUnk7F16810C a_eUnk); // slot 92, inline
     virtual APropHitListener *GetHitListener(); // slot 93, inline: m_iHitListener
     virtual TBOOL SetHitListener(TINT a_iUnk); // slot 94: sets m_iHitListener if it's 0
-    virtual void Unk95(TUnk7F16810C a_eUnk); // slot 95, inline
+    virtual void SetFreezeable(TUnk7F16810C a_eUnk); // slot 95, inline
     // Tells the entities in the splash radius (m_fSplashDamageRadius) that it hit them.
     virtual void ApplySplashDamage(); // slot 96
     virtual TINT GetSplashDamage(); // slot 97, inline

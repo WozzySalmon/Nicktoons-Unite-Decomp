@@ -64,7 +64,7 @@ public:
     virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority);
     virtual void HideMessage();
 
-    virtual TBOOL Unk13();
+    virtual TBOOL UpdatesWhilePaused();
     // Opens the controller-removed state instead while a controller is
     // missing (AreControllersPresent).
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -107,7 +107,7 @@ public:
 
 inline void AGameState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent) {}
 inline TBOOL AGameState::IsMessageShown() { return m_fMessageTime > 0.0f; }
-inline TBOOL AGameState::Unk13() { return TFALSE; }
+inline TBOOL AGameState::UpdatesWhilePaused() { return TFALSE; }
 inline TINT AGameState::CheckForControllerRemoval() { return 0; }
 inline TINT AGameState::PauseOnControllerReinserted() { return 0; }
 

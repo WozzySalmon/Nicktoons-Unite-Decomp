@@ -62,7 +62,7 @@ void APropSmallBubblePlatform::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropSmallBubblePlatform::Unk7F1505B0() {}
+void APropSmallBubblePlatform::ClearTrigger() {}
 
 // The original's .rodata has a -1.0f after the functions' constants that no
 // function here uses: a function the linker removed left it behind.

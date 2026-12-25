@@ -140,16 +140,16 @@ inline TBOOL APropInteractable::IsHeld()
 
 inline TINT APropInteractable::IsDead() { return m_iHitPointsLeft <= 0; }
 
-inline TBOOL APropInteractable::Unk90()
+inline TBOOL APropInteractable::IsShakable()
 {
     if (m_oFlags1D0.m_au[0] & 0x20)
         return 1;
     return 0;
 }
 
-inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
+inline void APropInteractable::SetHurtsOnTouch(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
 
-inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
+inline void APropInteractable::SetShielded(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
 inline APropHitListener *APropInteractable::GetHitListener() { return (APropHitListener *)m_iHitListener; }
 
@@ -160,7 +160,7 @@ inline TINT APropInteractable::CanBeFrozen()
     return 0;
 }
 
-inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
+inline void APropInteractable::SetFreezeable(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
 
 inline TINT APropInteractable::GetSplashDamage() { return m_iSplashDamage; }
 

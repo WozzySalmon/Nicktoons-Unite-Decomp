@@ -25,7 +25,7 @@ public:
     virtual TINT Unk7F2220C4();                   // slot 4
     virtual void SetUnk2(TUINT16 a_uiValue);      // slot 5
     virtual void SetCount(TINT a_iCount);     // slot 6
-    virtual TFLOAT Unk7F2220D4();                 // slot 7
+    virtual TFLOAT GetDistanceFalloff();                 // slot 7
     virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB); // slot 8
     virtual TBOOL IsInView();                  // slot 9
     virtual void SetUnk24(TINT a_iValue);         // slot 10

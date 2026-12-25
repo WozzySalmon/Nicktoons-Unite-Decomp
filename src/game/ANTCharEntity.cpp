@@ -1716,7 +1716,7 @@ inline TBOOL ANTCharEntity::CanBeLaunched() { return 0; }
 
 inline TINT ANTCharEntity::Unk7F080474() { return 0; }
 
-inline void ANTCharEntity::Unk7F08047C(TFLOAT a_fUnk) { m_fHoverTime = a_fUnk; }
+inline void ANTCharEntity::SetHoverTime(TFLOAT a_fUnk) { m_fHoverTime = a_fUnk; }
 
 inline TINT ANTCharEntity::CanBeControlled() { return 0; }
 

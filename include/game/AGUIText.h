@@ -17,8 +17,8 @@ public:
     virtual void Highlight();
     virtual void Unhighlight();
     // The font's line margin, twice.
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
+    virtual TFLOAT GetMarginTop();
+    virtual TFLOAT GetMarginBottom();
 
     // Sets the font, the text and the width the text is laid out in.
     void SetUpText(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth);

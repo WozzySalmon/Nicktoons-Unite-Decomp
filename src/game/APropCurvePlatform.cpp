@@ -51,11 +51,11 @@ void APropCurvePlatform::Tick(TFLOAT a_fDeltaTime)
                 m_vCurvePoint = TVector4::VEC_ZERO;
             }
         }
-        Unk90(m_vMoveFrom, m_vCurvePoint, m_vMoveTo, a_fDeltaTime);
+        MoveAlongCurve(m_vMoveFrom, m_vCurvePoint, m_vMoveTo, a_fDeltaTime);
     }
 }
 
-void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
+void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
                                TFLOAT a_fDeltaTime)
 {
     m_iMoving = 1;
@@ -117,7 +117,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         vEnd.x = m_vCurvePoint.x + fStep * m_vStep.x;
         vEnd.y = m_vCurvePoint.y + fStep * m_vStep.y;
         vEnd.z = m_vCurvePoint.z + fStep * m_vStep.z;
-        TBOOL bDone = Unk91(vStart, m_vCurvePoint, vEnd, vPos, fT);
+        TBOOL bDone = GetCurvePosition(vStart, m_vCurvePoint, vEnd, vPos, fT);
         SetPosition(vPos);
         if (bDone) {
             m_iMoving = 0;
@@ -127,7 +127,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     }
 }
 
-TBOOL APropCurvePlatform::Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_vPos2,
+TBOOL APropCurvePlatform::GetCurvePosition(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_vPos2,
                                  TVector4 &a_rOut, TFLOAT a_fDeltaTime)
 {
     TFLOAT fScale = 0.8f;

@@ -18,10 +18,10 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     // The three curve points are passed by value (slot 11 copies them).
-    virtual void Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
+    virtual void MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
                        TFLOAT a_fDeltaTime); // slot 90
-    // The three curve points are passed by value (Unk90 copies them).
-    virtual TBOOL Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_vPos2,
+    // The three curve points are passed by value (MoveAlongCurve copies them).
+    virtual TBOOL GetCurvePosition(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_vPos2,
                         TVector4 &a_rOut, TFLOAT a_fDeltaTime); // slot 91
 
     TVector4 m_vCurvePoint; // 0x260: the point of the curve it starts from

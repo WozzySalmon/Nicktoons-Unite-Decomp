@@ -242,7 +242,7 @@ void APictureHudElement::SetText(TINT a_iIndex)
 // game/ALetterBoxHudElement.h, with the label).
 TBOOL AHarvesterWalkBar::IsNotInSequence()
 {
-    return AGameStateController::ms_pSingleton->GetUnk()->IsA(&ASSeqState::ms_oClass) == TFALSE;
+    return AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass) == TFALSE;
 }
 
 void *APictureHudElement::IsElementShown()

@@ -55,7 +55,7 @@ void AGhostRatBehaviour::SelectSchedule()
 void AGhostRatBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x5F && a_pUnk != TNULL)
-        ((AGhostRat *)((TUINT8 *)m_pOwner - 0x10))->Unk7F0F7FA0();
+        ((AGhostRat *)((TUINT8 *)m_pOwner - 0x10))->StartChase();
 }
 
 TClass AGhostRatBehaviour::ms_oClass("AGhostRatBehaviour", &AEnemyBehaviour::ms_oClass,

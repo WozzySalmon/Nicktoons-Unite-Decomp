@@ -104,7 +104,7 @@ public:
     virtual TFLOAT GetWantedDistanceSq(); // slot 55
     virtual TBOOL IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
     virtual void OnLureStarted(); // slot 57
-    virtual void Unk7F0C35D4(); // slot 58
+    virtual void ResetReselectTime(); // slot 58
     virtual TBOOL TurnsToAttacker(); // slot 59
     // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.

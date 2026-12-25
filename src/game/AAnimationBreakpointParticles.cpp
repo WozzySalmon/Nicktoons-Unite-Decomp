@@ -42,7 +42,7 @@ TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
 void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime)
 {
     if (m_iMode == 0) {
-        AAnimatableObject *pTarget = m_oUnk08.Unk7F026334(a_pObject);
+        AAnimatableObject *pTarget = m_oUnk08.GetTarget(a_pObject);
         if (pTarget) {
             TINT iBone = pTarget->GetModelRef()->FindBone(TString8(m_strBone.GetString8().m_pBuffer));
             if (iBone != -1) {

@@ -28,7 +28,7 @@ public:
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual TBOOL Unk145(); // slot 145, inline after the static initialiser
+    virtual TBOOL IsIgnoredByEnemies(); // slot 145, inline after the static initialiser
     virtual TINT HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk); // slot 150
     // Stripped; only its -1.0f survives in the original's .rodata.
     TFLOAT UnkStripped() TSTRIPPED;
@@ -43,6 +43,6 @@ public:
 };
 
 inline TINT AGorilla::CanBeControlled() { return 1; }
-inline TBOOL AGorilla::Unk145() { return TTRUE; }
+inline TBOOL AGorilla::IsIgnoredByEnemies() { return TTRUE; }
 
 #endif

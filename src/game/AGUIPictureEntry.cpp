@@ -59,12 +59,12 @@ void AGUIPictureEntry::Render()
     T2GUIElement::Render();
 }
 
-TFLOAT AGUIPictureEntry::Unk17()
+TFLOAT AGUIPictureEntry::GetMarginTop()
 {
     return m_fMargin;
 }
 
-TFLOAT AGUIPictureEntry::Unk18()
+TFLOAT AGUIPictureEntry::GetMarginBottom()
 {
     return m_fMargin;
 }

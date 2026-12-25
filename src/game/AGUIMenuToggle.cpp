@@ -189,13 +189,13 @@ void AGUIMenuToggle::Render()
 }
 
 
-TFLOAT AGUIMenuToggle::Unk17()
+TFLOAT AGUIMenuToggle::GetMarginTop()
 {
     return m_fEntryMargin;
 }
 
 
-TFLOAT AGUIMenuToggle::Unk18()
+TFLOAT AGUIMenuToggle::GetMarginBottom()
 {
     return m_fEntryMargin;
 }
@@ -215,7 +215,7 @@ void AGUIMenuToggle::UpdateEntry(TFLOAT a_fUnk)
 
 
 // Inputs 4 and 8 flip the value.
-TINT AGUIMenuToggle::Unk14(const TUINT32 *a_puiFlags)
+TINT AGUIMenuToggle::HandleButtons(const TUINT32 *a_puiFlags)
 {
     switch (*a_puiFlags) {
     case 4:
@@ -231,7 +231,7 @@ TINT AGUIMenuToggle::Unk14(const TUINT32 *a_puiFlags)
             SetValue(1, 1);
         break;
     }
-    return AGUIPictureEntry::Unk14(a_puiFlags);
+    return AGUIPictureEntry::HandleButtons(a_puiFlags);
 }
 
 

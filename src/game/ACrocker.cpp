@@ -287,7 +287,7 @@ ACrocker::ACrocker()
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     m_oWanderOffset.Reset();
     CreateVoice();
-    Unk7F0C3BF4(0x25B);
+    SetBossIdleCue(0x25B);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pCrocker->m_iIdleChance, AVoiceData::ms_pSingleton->m_pCrocker->m_fMinIdleDelay,
                 AVoiceData::ms_pSingleton->m_pCrocker->m_fMaxIdleDelay);
 }

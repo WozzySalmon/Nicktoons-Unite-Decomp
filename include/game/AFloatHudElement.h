@@ -68,8 +68,8 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
 
     void SetFrame(TINT a_iIndex);
-    void Unk7F01A118();
-    void Unk7F01A130();
+    void StartWheelSpin();
+    void StopWheelSpin();
     void UpdateFrame(TFLOAT a_fDeltaTime);
 
     TFLOAT m_fWheelPosition;                  // 0xC4

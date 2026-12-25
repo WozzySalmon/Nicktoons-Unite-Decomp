@@ -193,7 +193,7 @@ void SaveLoadSKU::LoadForNewGame()
     m_pJob = new GCCheckCardState();
 }
 
-void SaveLoadSKU::Unk32()
+void SaveLoadSKU::StartSaving()
 {
     m_iMode = 3;
     m_pJob = new GCCheckCardState();

@@ -80,7 +80,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
     case 0x2C: {
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
-        pEnemy->Unk7F0D0260(1);
+        pEnemy->SetDashing(1);
         (static_cast<AEnemyBehaviour *>(m_pBehaviour))->FaceSelectedEnemy(0);
         return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x2C);
     }
@@ -211,7 +211,7 @@ void ADoomsdayTrooperSchedule::OnTaskFailed(TINT a_iUnk)
     if (a_iUnk == 0x2C) {
         (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
-        ((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->Unk7F0D0260(0);
+        ((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->SetDashing(0);
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);
 }
@@ -224,7 +224,7 @@ void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     switch (a_iUnk) {
     case 0x2C: {
         ADoomsdayTrooper *pTarget = m_pOwner != TNULL ? pEnemy : TNULL;
-        pTarget->Unk7F0D0260(0);
+        pTarget->SetDashing(0);
         AGndMotorComponent *pMotor = ((ANTWorldEntity *)pThis->m_pOwner)->FindComponent<AGndMotorComponent>();
         pMotor->SetGroundFriction(10.0f);
         break;

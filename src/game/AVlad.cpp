@@ -111,7 +111,7 @@ AVlad::AVlad()
     if (AEnemyManager::ms_pSingleton->GetNumWaiting(0xF) <= 3)
         AEnemyManager::ms_pSingleton->CreateEnemies(0xF, 4);
     CreateVoice();
-    Unk7F0C3BF4(0x265);
+    SetBossIdleCue(0x265);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pVlad->m_iIdleChance, AVoiceData::ms_pSingleton->m_pVlad->m_fMinIdleDelay,
                 AVoiceData::ms_pSingleton->m_pVlad->m_fMaxIdleDelay);
 }

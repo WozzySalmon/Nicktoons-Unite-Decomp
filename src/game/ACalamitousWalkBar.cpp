@@ -218,13 +218,13 @@ void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
     AWalkBarHudElement::Update(a_fDeltaTime);
 }
 
-void ACalamitousWalkBar::Unk7F01A118()
+void ACalamitousWalkBar::StartWheelSpin()
 {
     if (m_iWheelState == 1)
         m_iWheelState = 2;
 }
 
-void ACalamitousWalkBar::Unk7F01A130()
+void ACalamitousWalkBar::StopWheelSpin()
 {
     if (m_iWheelState == 2)
         m_iWheelState = 3;

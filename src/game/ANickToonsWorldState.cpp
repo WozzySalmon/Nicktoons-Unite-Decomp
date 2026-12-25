@@ -240,7 +240,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_iLevelCompleted != 0) {
         if (m_iScoresShown == 0) {
-            AGameStateController::ms_pSingleton->GetUnk()->Unk13();
+            AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
             AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
             pMenu->SetInputEvent(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
             AGameStateController::ms_pSingleton->PushState(pMenu);
@@ -359,7 +359,7 @@ TBOOL ANickToonsWorldState::OnAllPlayersDead(TInputDevice *a_pDevice)
             bUnk = 0;
         if (bUnk == 1)
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
-        AGameStateController::ms_pSingleton->GetUnk()->Unk13();
+        AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(2);
         pMenu->SetInputEvent(a_pDevice);
         AGameStateController::ms_pSingleton->PushState(pMenu);
@@ -375,7 +375,7 @@ TBOOL ANickToonsWorldState::OnEscortFailed(TInputDevice *a_pDevice)
             bUnk = 0;
         if (bUnk == 1)
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
-        AGameStateController::ms_pSingleton->GetUnk()->Unk13();
+        AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(4);
         pMenu->SetInputEvent(a_pDevice);
         AGameStateController::ms_pSingleton->PushState(pMenu);
@@ -391,7 +391,7 @@ TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
             bUnk = 0;
         if (bUnk == 1)
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
-        AGameStateController::ms_pSingleton->GetUnk()->Unk13();
+        AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(3);
         pMenu->SetInputEvent(a_pDevice);
         AGameStateController::ms_pSingleton->PushState(pMenu);

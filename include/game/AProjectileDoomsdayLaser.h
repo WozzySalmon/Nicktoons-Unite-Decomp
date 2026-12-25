@@ -30,8 +30,8 @@ public:
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight();
     virtual TFLOAT GetShadowScale();
-    virtual TINT Unk11();
-    virtual void Unk12(TINT a_iUnk);
+    virtual TINT IsPhased();
+    virtual void SetPhased(TINT a_iUnk);
 
     ACollisionObject *CheckHit(TINT a_iUnk);
     void CreateAnimations();

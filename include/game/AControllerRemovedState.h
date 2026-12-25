@@ -83,7 +83,7 @@ public:
     virtual void OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL Unk13();
+    virtual TBOOL UpdatesWhilePaused();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -115,7 +115,7 @@ inline TBOOL AControllerRemovedState::ProcessInput(const TInputInterface::InputE
 inline void AControllerRemovedState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent) {}
 inline TBOOL AControllerRemovedState::ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
 inline TBOOL AControllerRemovedState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
-inline TBOOL AControllerRemovedState::Unk13() { return TTRUE; }
+inline TBOOL AControllerRemovedState::UpdatesWhilePaused() { return TTRUE; }
 
 // Helpers in this source file, named after their first address.
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent);

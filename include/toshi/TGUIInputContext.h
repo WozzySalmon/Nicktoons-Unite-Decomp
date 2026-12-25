@@ -45,7 +45,6 @@ public:
 
     void SetScreen(TGUIScreen *a_pScreen);
     void AddContextCommand(TINT a_iCommand) TSTRIPPED;
-    void *Unk7F26252C();
 
     TGUIScreen *m_pScreen;                       // 0x4
     TNodeList<ContextCommandInfo> m_oCommands;    // 0x8

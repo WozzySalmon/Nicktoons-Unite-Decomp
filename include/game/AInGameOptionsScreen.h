@@ -82,7 +82,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void OnActivate();
     virtual void OnDeactivate();
-    virtual TBOOL Unk12();
+    virtual TBOOL HasScrollText();
 
     // Callbacks (the screen is the entry's data).
     static void OnEntry0(AInGameOptionsEntry *a_pEntry);

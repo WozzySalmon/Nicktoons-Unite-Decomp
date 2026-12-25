@@ -98,7 +98,7 @@ void AInGameMenuScreen::Open()
                          (TINT)(pColours->m_afBarColour[2] * 255.0f) << 8 | 0xFF;
     }
 
-    if (Unk12())
+    if (HasScrollText())
         UpdateScrollText();
 }
 
@@ -226,7 +226,7 @@ TBOOL AInGameMenuScreen::OnDeviceInserted(void *a_pUnk)
     return TFALSE;
 }
 
-TBOOL AInGameMenuScreen::Unk12()
+TBOOL AInGameMenuScreen::HasScrollText()
 {
     return TTRUE;
 }

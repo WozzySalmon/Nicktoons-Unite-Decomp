@@ -152,7 +152,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
         if (m_iTurningBack == 0) {
             if (m_iMoving == 0) {
                 if (m_iUnk20C == 0 && m_iEntry == 0 && m_iSnap == 0)
-                    Unk7F1505B0();
+                    ClearTrigger();
 
                 if (m_iEntry < m_oEntries.Size() - 1) {
                     m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
@@ -163,7 +163,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
                     m_iUnk20C = 0;
                     if (m_iLoop == 1) {
                         if (m_iSnap == 1) {
-                            Unk7F1505B0();
+                            ClearTrigger();
                             SetPosition(m_vFirstPoint);
                             m_iEntry = 0;
                             m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
@@ -504,7 +504,7 @@ void APropPlatform::PostCreate()
     SetPosition(m_oEntries.m_pEntries[0].m_oUnk10.m_oPos);
 }
 
-void APropPlatform::Unk7F1505B0()
+void APropPlatform::ClearTrigger()
 {
     if (m_iTriggerOnce == 0)
         m_iUnk170 = 0;

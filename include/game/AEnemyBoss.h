@@ -48,7 +48,7 @@ public:
     TBOOL UpdateBar();
     void SetHudElement(AHarvesterWalkBar *a_pElement);
     void SayMaybe(TINT a_iUnk, TINT a_iRange);
-    void Unk7F0C3BF4(TINT a_iUnk);
+    void SetBossIdleCue(TINT a_iUnk);
     void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fBarDelay;         // 0x400: starts at -1.0

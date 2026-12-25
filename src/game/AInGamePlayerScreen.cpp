@@ -214,7 +214,7 @@ void AInGamePlayerScreen::OnEntry1(AInGameOptionsEntry *a_pEntry)
     a_pEntry->m_pScreen->m_iUnk08 = 1;
 }
 
-TBOOL AInGamePlayerScreen::Unk12()
+TBOOL AInGamePlayerScreen::HasScrollText()
 {
     return TFALSE;
 }

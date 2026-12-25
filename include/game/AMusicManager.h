@@ -87,7 +87,7 @@ public:
     // Sets the sound's volume to a_fVolume times the group's.
     void SetTrackVolume(TFLOAT a_fVolume);
     // Same as IsPlaying (nothing uses the result).
-    void Unk7F03A5C8();
+    void CheckPlaying();
     // TTRUE while a sound is playing.
     TBOOL IsPlaying();
     void SetPaused(TINT a_iPause);

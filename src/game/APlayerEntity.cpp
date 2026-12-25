@@ -340,7 +340,7 @@ inline void APlayerEntity::SetWeaponVisible(TINT)
 }
 
 // Slot 170.
-inline TINT APlayerEntity::Unk7F0A76F0()
+inline TINT APlayerEntity::IsFiringShrinker()
 {
     return m_iFiringShrinker;
 }
@@ -3140,7 +3140,7 @@ void APlayerEntity::WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirec
     m_iWalkFinished = 0;
     m_iWalkReached = 0;
     ResetComponents();
-    FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(1);
+    FindComponent<AGndMotorComponent>()->SetIgnoresPlayerSpeed(1);
     FindComponent<APlayerInputComponent>()->SetEnabled(0);
     if (m_oComponents.GetNavigator()->m_iEnabled == 0) {
         m_oComponents.GetNavigator()->SetEnabled(1);
@@ -3190,7 +3190,7 @@ void APlayerEntity::EndWalkTo()
     FindComponent<APlayerInputComponent>()->ClearShoulderHeld();
     FindComponent<APlayerInputComponent>()->SetEnabled(1);
     FindComponent<AGndMotorComponent>()->SetFacing(GetFacing());
-    FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(0);
+    FindComponent<AGndMotorComponent>()->SetIgnoresPlayerSpeed(0);
     FindComponent<AAINavigator>()->SetEnabled(0);
 }
 

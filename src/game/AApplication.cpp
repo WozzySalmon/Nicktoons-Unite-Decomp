@@ -484,8 +484,8 @@ void AApplicationExit()
 void AApplication::Shutdown(TBOOL a_bUnk)
 {
     if (AGameStateController::IsSingletonCreated()) {
-        if (AGameStateController::ms_pSingleton->GetUnk()->IsA(&SaveLoad::ms_oClass) == TTRUE)
-            ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetUnk())->CancelJob();
+        if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&SaveLoad::ms_oClass) == TTRUE)
+            ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetCurrentState())->CancelJob();
     }
     fn_8003A4B4();
     fn_80025D44(1);
@@ -555,8 +555,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pMoviePlayer)
                     m_pMoviePlayer->Update(a_fDeltaTime);
             } else {
-                AGameStateView *pUnk = m_pGameStates->GetUnk();
-                if (pUnk && pUnk->Unk14()) {
+                AGameState *pUnk = m_pGameStates->GetCurrentState();
+                if (pUnk && pUnk->UpdatesWhilePaused()) {
                     AMusicManager::GetSingleton()->Update(a_fDeltaTime);
                     m_pSoundManager->Update(a_fDeltaTime);
                     m_pGameStates->Update(a_fDeltaTime);

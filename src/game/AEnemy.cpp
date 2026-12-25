@@ -230,7 +230,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
         } else if (m_fHideTime > 0.0f) {
             m_fHideTime -= a_fDeltaTime;
             SetPosition(m_pToy->m_vTranslation);
-        } else if (!m_pToy->IsHeld() && !m_pToy->Unk89()) {
+        } else if (!m_pToy->IsHeld() && !m_pToy->IsThrown()) {
             ReleaseFromPoofer();
         }
     }

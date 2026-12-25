@@ -298,7 +298,7 @@ void APropGeneratorMain::OnFrozen(TINT a_iUnk)
         m_iState1E0 = 3;
         StopBeam(0);
         m_pAnimD0->KillAllAnimations();
-        m_apTargets170[m_iIndex1F8]->Unk91(TUnk7F16810C_0);
+        m_apTargets170[m_iIndex1F8]->SetHurtsOnTouch(TUnk7F16810C_0);
         SetTargetsShielded(0);
         if (m_apBarriers190[m_iIndex1F8])
             m_apBarriers190[m_iIndex1F8]->SetEnabled(0);
@@ -316,7 +316,7 @@ void APropGeneratorMain::SetTargetsShielded(TINT a_iUnk)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apTargets170[i])
-            m_apTargets170[i]->Unk92((TUnk7F16810C)a_iUnk);
+            m_apTargets170[i]->SetShielded((TUnk7F16810C)a_iUnk);
     }
 }
 
@@ -362,7 +362,7 @@ void APropGeneratorMain::PostCreate()
         ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
             TPString8::Create(TStringPools::GetTPString8Pool(), strBarrier));
         if (pTarget) {
-            pTarget->Unk92(TUnk7F16810C_1);
+            pTarget->SetShielded(TUnk7F16810C_1);
             SetTargetAt(pTarget, i);
             if (pBarrier)
                 SetBarrierAt(pBarrier, i);
@@ -539,7 +539,7 @@ void APropGeneratorMain::AimBeam()
     }
     TINT iIndex = GetCurrentTarget();
     APropInteractable *pTarget = m_apTargets170[iIndex];
-    pTarget->Unk91(TUnk7F16810C_1);
+    pTarget->SetHurtsOnTouch(TUnk7F16810C_1);
     if (m_apBarriers190[iIndex])
         m_apBarriers190[iIndex]->SetEnabled(1);
 
@@ -672,7 +672,7 @@ void APropGeneratorMain::UpdateBeam(TFLOAT a_fDeltaTime)
 void APropGeneratorMain::StopBeam(TINT a_iUnk)
 {
     TINT iIndex = GetCurrentTarget();
-    m_apTargets170[iIndex]->Unk91(TUnk7F16810C_0);
+    m_apTargets170[iIndex]->SetHurtsOnTouch(TUnk7F16810C_0);
     if (m_apBarriers190[iIndex])
         m_apBarriers190[iIndex]->SetEnabled(0);
     if (m_pModel1C4) m_pModel1C4->SetVisible(0);

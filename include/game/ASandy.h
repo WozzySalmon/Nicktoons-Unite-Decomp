@@ -32,7 +32,7 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual TBOOL Unk145(); // slot 145
+    virtual TBOOL IsIgnoredByEnemies(); // slot 145
     virtual TBOOL IsPathOffNetwork(); // slot 150
     virtual void OnIntroOver(); // slot 151
     virtual const TCHAR *GetFaceName(); // slot 152
@@ -54,7 +54,7 @@ public:
     TUINT8 m_aUnk30C[0x4];       // 0x30C..0x30F
 };
 
-inline TBOOL ASandy::Unk145() { return TTRUE; }
+inline TBOOL ASandy::IsIgnoredByEnemies() { return TTRUE; }
 inline TFLOAT ASandy::GetAcceleration() { return (m_ucEntityBits & 0x10) ? 8.0f : 30.0f; }
 inline TFLOAT ASandy::GetDeceleration() { return (m_ucEntityBits & 0x10) ? 16.0f : 50.0f; }
 inline const TCHAR *ASandy::UnkStrippedEmpty() { return ""; }

@@ -199,12 +199,12 @@ void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
 }
 
-TFLOAT AGUIFramedText::Unk17()
+TFLOAT AGUIFramedText::GetMarginTop()
 {
     return m_iFixedHeight != 0 ? m_fMargin : T2GUIFont_GetLinesMargin(m_pFont) + m_fMargin;
 }
 
-TFLOAT AGUIFramedText::Unk18()
+TFLOAT AGUIFramedText::GetMarginBottom()
 {
     return m_iFixedHeight != 0 ? m_fMargin : T2GUIFont_GetLinesMargin(m_pFont) + m_fMargin;
 }

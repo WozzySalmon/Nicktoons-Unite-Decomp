@@ -148,7 +148,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
         m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
         m_pHit->SetSpiral(g_fPi * 1.75f, g_fPi * 4.0f);
-        m_pHit->Unk7F184CE4(g_fTwoPi + g_fTwoPi);
+        m_pHit->SetSpiralSpeed(g_fTwoPi + g_fTwoPi);
         break;
     }
     case 3: {

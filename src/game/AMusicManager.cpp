@@ -393,7 +393,7 @@ void AMusicManager::SetTrackVolume(TFLOAT a_fVolume)
     }
 }
 
-void AMusicManager::Unk7F03A5C8()
+void AMusicManager::CheckPlaying()
 {
     IsPlaying();
 }

@@ -83,7 +83,7 @@ public:
     virtual void SetSkiddingDisabled(bool a_bUnk);
     virtual TINT IsSkiddingEnabled();
     virtual TINT IsJumpDisabled();
-    virtual void Unk7F0BAC6C(TINT a_iUnk);
+    virtual void SetIgnoresPlayerSpeed(TINT a_iUnk);
     virtual void CheckGround();
     // Slot 53: the walk of MoveToGoal (MoveToGoal passes its goal and delta time on):
     // turns and speeds up towards the goal, then asks the move probe
@@ -203,7 +203,7 @@ inline void AGndMotorComponent::SetSkiddingDisabled(bool a_bUnk) { m_bSkidding =
 inline TINT AGndMotorComponent::IsSkiddingEnabled() { return m_bSkidding; }
 inline void AGndMotorComponent::SetJumpDisabled(TINT a_iUnk) { m_iJumpDisabled = a_iUnk; }
 inline TINT AGndMotorComponent::IsJumpDisabled() { return m_iJumpDisabled; }
-inline void AGndMotorComponent::Unk7F0BAC6C(TINT a_iUnk) { m_iIgnoresPlayerSpeed = a_iUnk; }
+inline void AGndMotorComponent::SetIgnoresPlayerSpeed(TINT a_iUnk) { m_iIgnoresPlayerSpeed = a_iUnk; }
 inline void AGndMotorComponent::SetMaxSpeed(TFLOAT a_fUnk) { m_fMaxSpeed = a_fUnk; }
 inline TFLOAT AGndMotorComponent::GetFriction()
 {

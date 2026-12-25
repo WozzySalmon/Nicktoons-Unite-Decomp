@@ -122,7 +122,7 @@ inline void AFadeTransitionState::OnFadeOutDone()
 inline void AFadeTransitionState::OnFadeInStart()
 {
 }
-inline TBOOL AFadeTransitionState::Unk13()
+inline TBOOL AFadeTransitionState::UpdatesWhilePaused()
 {
     return TTRUE;
 }

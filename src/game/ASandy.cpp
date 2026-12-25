@@ -243,7 +243,7 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
                 TVector4 vDiff = APlayerManager::ms_pSingleton->GetCentre() - GetTranslation();
                 vDiff.NormaliseXZ();
                 m_oComponents.m_pMotor->SetFacing(vDiff);
-                Unk149();
+                SayFollowMe();
             }
         } else if (m_pAnimD0->IsPlayingAnimation(s_strEscortIdleLp.m_oString) == 0 &&
                    m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {

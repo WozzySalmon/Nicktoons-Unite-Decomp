@@ -17,7 +17,7 @@ public:
     // Slot 7: ignores every command.
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     // Slot 14.
-    virtual TBOOL Unk13();
+    virtual TBOOL UpdatesWhilePaused();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();

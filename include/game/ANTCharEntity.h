@@ -94,7 +94,7 @@ public:
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual TBOOL IsKnockedBack(); // slot 106
     virtual TINT Unk7F080474(); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
-    virtual void Unk7F08047C(TFLOAT a_fUnk); // slot 108
+    virtual void SetHoverTime(TFLOAT a_fUnk); // slot 108
     virtual void ShowPhased(TINT a_iUnk); // slot 109: fn_7F07F678 reads r4
     virtual TFLOAT GetFollowerSize(); // slot 110
     virtual TINT CanBeControlled(); // slot 111: the original returns 1

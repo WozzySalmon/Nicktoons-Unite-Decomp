@@ -17,12 +17,12 @@ public:
     AVideoHudElement();
     virtual ~AVideoHudElement();
 
-    virtual TBOOL Unk03();
-    virtual void Unk04();
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
     virtual void Show();
     virtual void Hide();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void Update();
+    virtual void Reset();
 
     TUINT32 m_uiShown;      // 0xC
     TUINT32 m_uiUnk10;      // 0x10

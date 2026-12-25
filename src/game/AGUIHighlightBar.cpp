@@ -33,7 +33,7 @@ void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
         do {
             TFLOAT fWidth, fHeight;
             pEntry->GetDimensions(fWidth, fHeight);
-            fY += fHeight * 0.5f + pEntry->Unk17();
+            fY += fHeight * 0.5f + pEntry->GetMarginTop();
             pEntry->m_oTransform.SetTranslation(0.0f, fY);
             pEntry->m_iAnchor = 1;
             pEntry->m_iPivot = 1;
@@ -41,7 +41,7 @@ void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
             if (fMax < fWidth)
                 fMax = fWidth;
             m_fWidth = fMax;
-            fY += fHeight * 0.5f + pEntry->Unk18();
+            fY += fHeight * 0.5f + pEntry->GetMarginBottom();
             pEntry = pEntry->m_pPrevEntry;
         } while (pEntry != m_pFirst);
         SelectEntry(pEntry);
@@ -75,7 +75,7 @@ TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                     pEntry = pEntry->m_pPrevEntry;
                 } while (pEntry != m_pFirst);
             }
-            iResult = m_pSelected->Unk14((const TUINT32 *)a_piButtons);
+            iResult = m_pSelected->HandleButtons((const TUINT32 *)a_piButtons);
             if (iResult == 0) {
                 if (*a_piButtons & 1) {
                     AGUIMenuEntry *pSelected = m_pSelected;

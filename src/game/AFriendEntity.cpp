@@ -81,7 +81,7 @@ void AFriendEntity::SayMaybe(TINT a_iUnk, TINT a_iRange)
         m_pHelper->SayMaybe(a_iUnk, a_iRange);
 }
 
-void AFriendEntity::Unk7F07678C(TINT a_iUnk)
+void AFriendEntity::SetIdleCue(TINT a_iUnk)
 {
     if (m_pHelper != TNULL)
         m_pHelper->m_iIdleCue = a_iUnk;

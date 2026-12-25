@@ -129,7 +129,7 @@ void AInGameQuitScreen::Update(TFLOAT a_fDeltaTime)
         m_iUnk08 = 0;
     if (m_iUnk08 == 0) {
         ASoundManager::ms_pSingleton->Reset();
-        AMusicManager::ms_pSingleton->Unk7F03A5C8();
+        AMusicManager::ms_pSingleton->CheckPlaying();
         m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);

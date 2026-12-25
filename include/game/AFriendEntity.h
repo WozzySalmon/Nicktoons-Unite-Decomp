@@ -31,9 +31,9 @@ public:
     void CreateAIComponents() __asm__("CreateAIComponents__13ANTCharEntity");
     void SetPlayerControlled(TINT a_iUnk) __asm__("SetPlayerControlled__13ANTCharEntityi");
     void UpdatePendingLife(TFLOAT a_fDeltaTime) __asm__("UpdatePendingLife__13ANTCharEntityf");
-    // Unk149's out-of-line copy: the original calls it directly, which a
+    // SayFollowMe's out-of-line copy: the original calls it directly, which a
     // qualified call to the inline empty function would not.
-    void Unk7F076878() __asm__("Unk149__13AFriendEntity");
+    void Unk7F076878() __asm__("SayFollowMe__13AFriendEntity");
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnDeath();                     // slot 46
@@ -42,17 +42,17 @@ public:
     // Main's void guesses for slots 145/146 are corrected here: fn_7F076864
     // returns r3=0, and PlayIfNotPlaying forwards its argument to fn_7F020E64, whose
     // other asm callers pass pooled-string addresses.
-    virtual TBOOL Unk145();                         // slot 145
+    virtual TBOOL IsIgnoredByEnemies();                         // slot 145
     virtual TBOOL PlayIfNotPlaying(const TPString8 &a_rName); // slot 146
     virtual void HideHudElement();                          // slot 147
     virtual void Unk148();                          // slot 148
-    virtual void Unk149();                          // slot 149
+    virtual void SayFollowMe();                          // slot 149
 
     void CreateHelper();
     void SetHudElement(ASandyHudBar *a_pHudElement);
     void ShowHudElement(TINT a_iUnk);
     void SayMaybe(TINT a_iUnk, TINT a_iRange);
-    void Unk7F07678C(TINT a_iUnk);
+    void SetIdleCue(TINT a_iUnk);
     void SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
 
     ASandyHudBar *m_pHudElement;  // 0x2E0
@@ -62,9 +62,9 @@ public:
 };
 
 // The original emits these after the static initialiser, in this order.
-inline TBOOL AFriendEntity::Unk145() { return TFALSE; }
+inline TBOOL AFriendEntity::IsIgnoredByEnemies() { return TFALSE; }
 inline TBOOL AFriendEntity::IsPlayerControlled() { return m_iPossessed; }
 inline void AFriendEntity::Unk148() {}
-inline void AFriendEntity::Unk149() {}
+inline void AFriendEntity::SayFollowMe() {}
 
 #endif

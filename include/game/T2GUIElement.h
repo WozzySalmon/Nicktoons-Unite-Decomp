@@ -202,7 +202,7 @@ public:
     virtual void UpdateEntry(TFLOAT a_fUnk);
     // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0
     // (fn_7F038C18).
-    virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
     // Stores a_bEnabled at 0x54 (fn_7F038C5C); the text box also switches
     // its colour between 0x00FF00FF and the dimmer 0x007F00FF.
     virtual void SetEnabled(TBOOL a_bEnabled);
@@ -210,8 +210,8 @@ public:
     // the menu entries return their size or margins. Inline: the original
     // writes them (and their 0.0f constants) after the vtable.
     virtual TINT HasText() { return 0; }
-    virtual TFLOAT Unk17() { return 0.0f; }
-    virtual TFLOAT Unk18() { return 0.0f; }
+    virtual TFLOAT GetMarginTop() { return 0.0f; }
+    virtual TFLOAT GetMarginBottom() { return 0.0f; }
     virtual void SetEntryWidth(TFLOAT a_fWidth) {}
 
     // Links the element into a_pOther's ring, after it.

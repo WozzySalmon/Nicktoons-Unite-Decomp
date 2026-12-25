@@ -65,7 +65,7 @@ public:
     static TSTRIPPED TFLOAT UnkStrippedMinusOne();
 
     // Non-virtual helpers, all emitted before the static initialiser.
-    void Unk7F0D0260(TINT a_iUnk);
+    void SetDashing(TINT a_iUnk);
     TBOOL HasShield();
     TINT TakeKnockbackFlag();
     TINT IsTrooperShieldUp();

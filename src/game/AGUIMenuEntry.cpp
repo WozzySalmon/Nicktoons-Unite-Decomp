@@ -20,7 +20,7 @@ void AGUIMenuEntry::Unhighlight() {}
 
 void AGUIMenuEntry::UpdateEntry(TFLOAT a_fUnk) {}
 
-TINT AGUIMenuEntry::Unk14(const TUINT32 *a_puiFlags)
+TINT AGUIMenuEntry::HandleButtons(const TUINT32 *a_puiFlags)
 {
     TUINT32 uiFlags = *a_puiFlags;
     if (uiFlags & 0x20)

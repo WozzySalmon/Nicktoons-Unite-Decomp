@@ -77,7 +77,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
     case 0: {
         m_pSaveFile = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         ASlotSave *pList = new ASlotSave(this, m_pSaveFile);
-        pList->Unk32();
+        pList->StartSaving();
         AGameStateController::ms_pSingleton->PushState(pList);
         m_iStep = 1;
         break;

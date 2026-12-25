@@ -43,7 +43,7 @@ public:
     virtual TINT PushesCharacters() { return m_iMoving == 1; } // slot 54
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
-    virtual void Unk7F1505B0(); // slot 84
+    virtual void ClearTrigger(); // slot 84
     virtual void Bounce() {} // slot 85
     // The from/to positions are passed by value (the callers copy them).
     virtual void MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDeltaTime); // slot 86

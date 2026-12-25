@@ -122,7 +122,7 @@ void AInGamePauseScreen::Update(TFLOAT a_fDeltaTime)
     case 0:
         SetMenuMusic(0);
         SetMenuPaused(0);
-        AMusicManager::ms_pSingleton->Unk7F03A5C8();
+        AMusicManager::ms_pSingleton->CheckPlaying();
         m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);

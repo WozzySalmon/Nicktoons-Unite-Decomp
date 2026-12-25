@@ -136,7 +136,7 @@ AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
         return pBest;
     if (pAlternate != TNULL)
         return pAlternate;
-    Unk7F0C35D4();
+    ResetReselectTime();
     return (AAIEnemyNode *)FindBestEnemy();
 }
 

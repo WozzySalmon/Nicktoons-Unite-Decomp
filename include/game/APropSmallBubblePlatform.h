@@ -17,7 +17,7 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void ProcessParams(class AEntityParams *a_pProperties);           // slot 34 and ATriggerUtil slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);       // slot 43
-    virtual void Unk7F1505B0();                                            // slot 84
+    virtual void ClearTrigger();                                            // slot 84
 
     TFLOAT m_fScale;        // 0x260: 0.67
     TUINT8 m_aUnk264[0xC];   // 0x264..0x26F

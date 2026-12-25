@@ -546,7 +546,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             AProjectileDoomsdayLaser *pShot =
                 (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, vStart, vVelocity);
             if (pShot != TNULL) {
-                pShot->Unk12((TINT)GetPhasedOut());
+                pShot->SetPhased((TINT)GetPhasedOut());
                 pShot->m_pShooter = pChar;
             }
             StartMissileEffect();
@@ -661,7 +661,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
     AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
 
-void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
+void ADoomsdayTrooper::SetDashing(TINT a_iUnk)
 {
     m_iUnk418 = a_iUnk;
     m_fRecoil = 0.0f;

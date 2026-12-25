@@ -132,7 +132,7 @@ void AEnemyBoss::SayMaybe(TINT a_iUnk, TINT a_iRange)
         m_pVoice->SayMaybe(a_iUnk, a_iRange);
 }
 
-void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)
+void AEnemyBoss::SetBossIdleCue(TINT a_iUnk)
 {
     if (m_pVoice != TNULL)
         m_pVoice->m_iIdleCue = a_iUnk;

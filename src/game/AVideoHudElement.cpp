@@ -15,9 +15,9 @@ AVideoHudElement::AVideoHudElement()
 
 AVideoHudElement::~AVideoHudElement() {}
 
-TBOOL AVideoHudElement::Unk03() { return TTRUE; }
-void AVideoHudElement::Unk04() {}
+TBOOL AVideoHudElement::OnAttach() { return TTRUE; }
+void AVideoHudElement::OnDetach() {}
 void AVideoHudElement::Show() { m_uiShown = 1; }
 void AVideoHudElement::Hide() { m_uiShown = 0; }
-void AVideoHudElement::Unk07() {}
-void AVideoHudElement::Unk08() {}
+void AVideoHudElement::Update() {}
+void AVideoHudElement::Reset() {}

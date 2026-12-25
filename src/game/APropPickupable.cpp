@@ -501,7 +501,7 @@ inline TBOOL APropPickupable::IsHeld()
     return m_iPickupState;
 }
 
-inline TINT APropPickupable::Unk89()
+inline TINT APropPickupable::IsThrown()
 {
     return m_iThrown;
 }
