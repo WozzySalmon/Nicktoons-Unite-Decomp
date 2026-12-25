@@ -13,6 +13,7 @@
 #include "toshi/T2Locale.h"
 #include "game/AGUISpinEntry.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "game/ATextFormat.h"
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
@@ -96,11 +97,11 @@ void ASaveSlotScreen::Open()
         oRecord.m_uiChosenColour = uiColour1;
         oRecord.m_uiBarColour = uiColour3;
 
-        FormatTagsValue(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
+        FormatTags(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
         oRecord.m_wszName = m_aTexts[0].m_wszText;
         FormatTags(m_aTexts[1].m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wszLevelName = m_aTexts[1].m_wszText;
-        FormatTagsValue(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
+        FormatTags(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
         oRecord.m_wszLives = m_aTexts[2].m_wszText;
         oRecord.m_wszLivesMark = TS16_LITERAL("\000X\000");
 
@@ -111,7 +112,7 @@ void ASaveSlotScreen::Open()
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aProgress[3] & 1)
             iPercent = 100;
-        FormatTagsValue(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
+        FormatTags(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wszPercent = m_aTexts[3].m_wszText;
         oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(0x11B);
 

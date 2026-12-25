@@ -13,6 +13,7 @@
 #include "game/AGUISpinEntry.h"
 #include "game/AGameStateController.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "game/ATextFormat.h"
 
 
 TDEFINE_CLASS(AGoddardSlotSelect, ANTGameState, 0, 4);
@@ -189,11 +190,11 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_uiChosenColour = uiColour1;
         oRecord.m_uiBarColour = uiColour3;
 
-        FormatTagsValue(m_oProp150.m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
+        FormatTags(m_oProp150.m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
         oRecord.m_wszName = m_oProp150.m_wszText;
         FormatTags(m_oProp1D0.m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wszLevelName = m_oProp1D0.m_wszText;
-        FormatTagsValue(m_oProp250.m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
+        FormatTags(m_oProp250.m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
         oRecord.m_wszLives = m_oProp250.m_wszText;
         oRecord.m_wszLivesMark = TS16_LITERAL("\000X\000");
 
@@ -204,7 +205,7 @@ void AGoddardSlotSelect::OnInsertion()
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aProgress[3] & 1)
             iPercent = 100;
-        FormatTagsValue(m_oProp2D0.m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
+        FormatTags(m_oProp2D0.m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wszPercent = m_oProp2D0.m_wszText;
         oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(0x11B);
 

@@ -9,8 +9,6 @@
 #include "game/ARandom.h"
 #include "game/APopperShieldEffect.h"
 
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
 
 extern const TFLOAT g_fShieldForwardOffset;
 
@@ -78,7 +76,7 @@ void APopperShieldEffect::Update(TFLOAT a_fDeltaTime)
             AParticle *pParticle = m_pStarEmitter->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
-                GetModelPosition(m_refModel0, vBase);
+                m_refModel0->GetModelPosition(vBase);
                 TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
                 TFLOAT fX = rRandom.GetFloatMinMax(-0.5f, 0.5f);
                 TFLOAT fY = rRandom.GetFloatMinMax(-0.5f, 0.5f);
@@ -97,5 +95,5 @@ void APopperShieldEffect::SetPosition(const TVector4 &a_rcPosition)
 {
     AShieldEffect::SetPosition(a_rcPosition);
     TVector4 vBase;
-    GetModelPosition(m_refModel0, vBase);
+    m_refModel0->GetModelPosition(vBase);
 }

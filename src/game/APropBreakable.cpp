@@ -20,6 +20,7 @@
 #include "toshi/TUtil.h"
 #include "game/APickup2.h"
 #include "game/AGhost.h"
+#include "game/AAttackTables.h"
 
 extern TPString8 g_strAnimShake;
 extern TPString8 g_strExplosionBarrel;
@@ -28,7 +29,6 @@ TINT PickRandomPickup(TINT iType);
 TINT GetPickupKind(const TCHAR *a_szName);
 TINT GetMaterialKind(const TCHAR *a_szName);
 TINT GetPieceCount(TINT a_iUnk);
-TINT GetAttackDamage(TINT a_iUnk);
 // The random-vector helper (game/ARandomHelpers.cpp) returns the vector by
 // value: the caller passes the result's address as a hidden first argument.
 TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);

@@ -10,6 +10,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponShrinkGun.h"
 #include "game/AEnemyInRangeCallback.h"
+#include "game/AJimmy.h"
 
 TDEFINE_CLASS(AWeaponShrinkGun, AWeapon, 0x10000, 16);
 
@@ -66,7 +67,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
     }
 
     if (bWasAiming && !m_aRays[0].IsAiming() && m_pEntity != TNULL)
-        (static_cast<ANTCharEntity *>(m_pEntity))->EndShrinkGun();
+        ((AJimmy *)m_pEntity)->EndShrinkGun();
 
     if (m_iCurrentTarget > -1) {
         AShrinkAimEffect &rEffect = m_aRays[m_iCurrentTarget];

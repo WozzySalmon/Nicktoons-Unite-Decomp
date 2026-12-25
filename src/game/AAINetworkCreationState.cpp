@@ -30,7 +30,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 
-void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
@@ -213,7 +212,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
     TBOOL bHandled = TTRUE;
     TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
     if (!pScreen->m_bRolloverUpdated)
-        (*(TGUIInputManager **)TStack_Top(&pScreen->m_iInputManagerTop))->DoRolloverUpdate();
+        pScreen->m_oInputManagers.Top()->DoRolloverUpdate();
 
     if (pScreen == pScreen->m_pWidgetUnderPointer) {
         if (m_bFreeCamera && m_pCamera->HandleSticks(a_pInputEvent))

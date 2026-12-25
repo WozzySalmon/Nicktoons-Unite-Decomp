@@ -3,10 +3,9 @@
 
 #include "toshi/T2Allocator.h"
 #include "toshi/TUtil.h"
+#include "toshi/TMath.h"
 
 // TMath::Compare turns a float difference into a comparison result.
-TINT TMath_Compare(TFLOAT a_fValue) __asm__("Compare__5TMathf");
-
 struct APlatformStop;
 class TClass;
 

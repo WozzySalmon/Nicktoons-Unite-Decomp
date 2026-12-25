@@ -19,9 +19,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
-
-TINT GetAttackDamage(TINT a_iUnk);
-TBOOL IsEnemyAttack(TINT a_iUnk);
+#include "game/AAttackTables.h"
 
 extern TPString8 g_strAnimLoop;
 extern const TFLOAT g_fShieldForwardOffset;

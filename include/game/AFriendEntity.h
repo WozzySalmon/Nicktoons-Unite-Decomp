@@ -26,15 +26,6 @@ public:
 
     virtual ~AFriendEntity(); // slot 1
 
-    // Other units' functions called directly by ABikiniBottomRebelEntity.
-    void CreateBaseComponents() __asm__("CreateBaseComponents__13ANTCharEntity");
-    void CreateAIComponents() __asm__("CreateAIComponents__13ANTCharEntity");
-    void SetPlayerControlled(TINT a_iUnk) __asm__("SetPlayerControlled__13ANTCharEntityi");
-    void UpdatePendingLife(TFLOAT a_fDeltaTime) __asm__("UpdatePendingLife__13ANTCharEntityf");
-    // SayFollowMe's out-of-line copy: the original calls it directly, which a
-    // qualified call to the inline empty function would not.
-    void Unk7F076878() __asm__("SayFollowMe__13AFriendEntity");
-
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnDeath();                     // slot 46
     virtual TBOOL IsPlayerControlled();                    // slot 81

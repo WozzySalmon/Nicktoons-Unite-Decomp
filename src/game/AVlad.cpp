@@ -35,6 +35,7 @@
 #include "game/AVladWalkBar.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AActorComponent.h"
+#include "game/AAttackTables.h"
 
 // Pooled strings (game/APooledStrings.cpp).
 extern TPString8 g_strVlad; // "vlad"
@@ -64,13 +65,6 @@ static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
 
 // Helpers from other units.
-
-// The damage of a hit of type a_iType (from the tuning values at
-// AGameplayData::ms_pSingleton).
-TINT GetAttackDamage(TINT a_iType);
-
-// Whether a hit type is one of the attacks (1 to 0x38).
-TBOOL IsPlayerAttack(TINT a_iType);
 
 TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
 

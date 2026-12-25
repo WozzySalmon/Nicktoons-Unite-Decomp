@@ -16,9 +16,6 @@
 // The particle effect's name ("enemy_spawn", in game/APooledStrings.cpp).
 extern TPString8 g_strEnemySpawn;
 
-// AModelInstance's translation getter (it writes the translation row into r4).
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
 TPString8Static s_strAnimUp("anim_up");
 
 ASpawnRingEffect::ASpawnRingEffect() : m_pTarget(TNULL), m_iInUse(0)
@@ -151,7 +148,7 @@ void ASpawnRingEffect::Stop(TINT a_bRelease)
 void ASpawnRingEffect::RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing)
 {
     TVector4 vPos;
-    GetModelPosition(m_aModels[a_iRing], vPos);
+    m_aModels[a_iRing]->GetModelPosition(vPos);
     m_afSpeed[a_iRing] += a_fDeltaTime * -2.0f;
     if (m_afSpeed[a_iRing] < 0.0f)
         m_afSpeed[a_iRing] = 0.0f;

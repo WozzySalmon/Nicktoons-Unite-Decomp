@@ -19,7 +19,7 @@
 
 // The cheat that opens every level (game/ALevelSelectScreen.cpp).
 void OpenAllLevels();
-void ToggleInfiniteEnergy(TINT a_iValue) __asm__("ToggleInfiniteEnergy__Fv");
+TINT ToggleInfiniteEnergy(TINT a_iValue);
 
 void GiveTokens();
 void UnlockDannyWeapons();

@@ -189,7 +189,7 @@ ADeviceCommand AInputDeviceManager::GetCommandFor(TInputDevice *a_pDevice)
 
 void AInputDeviceManager::TakeVibrator(TInputDevice *a_pDevice, TINT a_iIndex)
 {
-    m_apCommands[a_iIndex] = AVibratorManager::ms_pSingleton->TakeVibrator();
+    m_apCommands[a_iIndex] = AVibratorManager::ms_pSingleton->TakeVibrator(static_cast<TInputGCDeviceController *>(a_pDevice));
 }
 
 TINT AInputDeviceManager::GetPort(const ADeviceCommand &a_rCommand)

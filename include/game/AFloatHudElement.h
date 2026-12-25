@@ -23,6 +23,7 @@
 #include "toshi/TNodeList.h"
 #include "toshi/TSortedArray.h"
 #include "game/AFonts.h"
+#include "game/ATextFormat.h"
 
 // A floating score record (0x38 bytes). The first 0x18 bytes are screen-space
 // data, then an intrusive list node and the world position.
@@ -82,8 +83,6 @@ public:
 };
 
 void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
-// Formats text a_iText of the locale into a_wszOut (as in AGUIMenu.h).
-void FormatTagsValue(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 void T2GUITransform_Construct(TFLOAT *a_pf);
 
 // Crocker's and FleeBot's walk bars (ACrockerBossBar::ACrockerBossBar and

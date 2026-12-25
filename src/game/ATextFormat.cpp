@@ -13,19 +13,13 @@
 #include "toshi/TMath.h"
 #include "toshi/PPropertyReader.h"
 #include "game/AInputMapManager.h"
-
-// TSingleton<AInputMapManager>::ms_pSingleton (defined in game/AInputMapManager.cpp).
+#include "game/ATextFormat.h"
 
 // newlib's ctype table (_ctype_ + 1); 4 marks the digits.
 extern const TCHAR g_acCharTypes[];
 
 #define MAX_NUM_TAG_TOKENS 4
 
-void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, TINT a_iNumArgs,
-                const PPropertyValue *a_pArgs);
-void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, const PPropertyValue &a_rcArg1);
-void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iLocaleId);
-void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iLocaleId, const PPropertyValue &a_rcArg1);
 void FormatValue(const PPropertyValue &a_rcValue, const TString8 &a_rcSpec, TString16 &a_rOutString);
 
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, const PPropertyValue &a_rcArg1)

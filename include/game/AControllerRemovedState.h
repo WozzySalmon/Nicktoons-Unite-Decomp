@@ -101,8 +101,7 @@ public:
     T2GUIRectangle *m_pBackground;       // 0x5C
     TINT m_iKind;                // 0x60
     TINT m_iWasInGame;                // 0x64
-    TUINT16 m_uiUnk68;            // 0x68
-    TUINT8 m_aUnk6A[0x256];       // 0x6A..0x2BF
+    TWCHAR m_wszMessage[0x12C];        // 0x68: the prompt's text
     TINT m_iResumesOnReturn;               // 0x2C0
     TINT m_iSoundWasPaused;               // 0x2C4
     AControllerRecordList m_oRecords;  // 0x2C8

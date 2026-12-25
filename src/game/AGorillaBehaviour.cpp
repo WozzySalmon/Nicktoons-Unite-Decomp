@@ -7,9 +7,7 @@
 #include "game/AGorillaSchedule.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AShadowManager.h"
-
-// A free helper in game/ANTCharEntity.cpp: true for ids in [0x3b, 0x64].
-TBOOL IsEnemyAttack(TINT a_iType);
+#include "game/AAttackTables.h"
 
 TDEFINE_CLASS(AGorillaBehaviour, AAIBehaviour, 0x10000, 16);
 

@@ -9,10 +9,10 @@
 #include "game/ANTEntityManager.h"
 #include "game/ASubquestItemManager.h"
 #include "game/AActorBoxGhost.h"
+#include "game/ATextFormat.h"
 
 // Functions and data defined in other files.
 
-void FormatTagsValue(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 
 TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
@@ -51,11 +51,9 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
         ANickToonsWorldState::ms_pSingleton->m_pCounterHud->UpdateCounter();
         if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
             {
-                PPropertyValue value(10);
-                void *pVec = &m_wszMessage;
-                FormatTagsValue(pVec, 0x80, 0xAF, &value);
+                FormatTags(m_wszMessage, 0x80, 0xAF, PPropertyValue(10));
             }
-            ShowMessage((const TWCHAR *)&m_wszMessage, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
+            ShowMessage(m_wszMessage, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
             m_iState = 1;
             m_fTimer = 4.0f;
             if (m_pBoxDoor != TNULL)

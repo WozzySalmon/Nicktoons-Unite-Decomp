@@ -44,8 +44,9 @@ void *GCAlloc(TUINT a_uiSize)
     return TMalloc(a_uiSize, TNULL, TNULL, -1);
 }
 
-void GCInit();
-void GCInit()
+// main passes its arguments; nothing here reads them.
+void GCInit(TINT argc, TCHAR **argv);
+void GCInit(TINT /*argc*/, TCHAR ** /*argv*/)
 {
     fn_800163A8("\nGCInit...\n====================\n");
     fn_80026D18();

@@ -8,8 +8,6 @@
 #include "game/AShieldTimmy.h"
 
 extern TPString8 g_strStarsShieldImpact;
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
 // The entries the sparks use (g_oShieldTimmySparkPool): all sixteen made at the level's start.
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
 
@@ -81,7 +79,7 @@ void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
             AParticle *pParticle = m_pSparkEmitter->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
-                GetModelPosition(m_refModel0, vBase);
+                m_refModel0->GetModelPosition(vBase);
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                 TFLOAT fMinusX = -0.5f;
                 TFLOAT fX = fMinusX + pRandom->GetFloat();
@@ -107,7 +105,7 @@ void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
 {
     AShieldEffect::SetPosition(a_rcPosition);
     TVector4 vBase;
-    GetModelPosition(m_refModel0, vBase);
+    m_refModel0->GetModelPosition(vBase);
     T2DList<ATimmyShieldSpark>::Iterator it = m_oSparks.Begin();
     while (it != m_oSparks.End()) {
         AParticle *pParticle = it->m_pParticle;

@@ -24,6 +24,7 @@
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
+#include "game/ATextFormat.h"
 
 ACounterHudElement::ACounterHudElement()
     : AHudElement(0x100), m_iCounterShown(0), m_pFrame(TNULL), m_pBackground(TNULL), m_pIcon(TNULL)
@@ -36,7 +37,7 @@ ACounterHudElement::ACounterHudElement()
     m_iComplete = 0;
     m_pCount = TNULL;
     m_pCountShadow = TNULL;
-    FormatTagsValue(m_wszText, 0x40, 0x5E, PPropertyValue(0));
+    FormatTags(m_wszText, 0x40, 0x5E, PPropertyValue(0));
 }
 
 ACounterHudElement::~ACounterHudElement()
@@ -264,7 +265,7 @@ void ACounterHudElement::UpdateCounter()
     ANickToonsWorldState::ms_pSingleton->m_HUDParams.SetFlags(ANickToonsWorldState::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (ASubquestItemManager::IsSingletonCreated() == TTRUE) {
         m_iTokens = ASubquestItemManager::ms_pSingleton->GetTokenTotal();
-        FormatTagsValue(m_wszText, 0x40, 0x5E, PPropertyValue(m_iTokens));
+        FormatTags(m_wszText, 0x40, 0x5E, PPropertyValue(m_iTokens));
         SetCounterText(m_wszText);
         m_oStyle.m_pIcon = ASubquestItemManager::ms_pSingleton->GetIcon();
         m_oStyle.m_uiColour = ASubquestItemManager::ms_pSingleton->GetIconColour();

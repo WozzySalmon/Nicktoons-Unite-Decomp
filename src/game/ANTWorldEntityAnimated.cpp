@@ -26,10 +26,6 @@
 #include "toshi/TSphere.h"
 #include "toshi/TModel.h"
 
-// The model instance's world position (GetModelPosition; AModelInstance.h
-// declares it without the output vector).
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
 // The default parameters of a named animation (game/ANamedAnimation.h).
 extern ANamedAnimationSettings g_oDefaultAnimationSettings;
 // The animation played when a sequence animation ends ("idle", pooled).
@@ -207,7 +203,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
     TVector4 vCentre;
     AModelInstance *pModel = m_pAnimatable->GetModelRef();
-    GetModelPosition(pModel, vCentre);
+    pModel->GetModelPosition(vCentre);
     TBOOL bVisible = TTRUE;
     TModelSceneObject *pSceneObject = pModel->m_pSceneObject;
     // The model's bounding sphere, turned from the file's z-up axes.

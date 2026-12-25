@@ -15,6 +15,7 @@
 #include "game/AShadowManager.h"
 #include "game/AParticleManager.h"
 #include "toshi/TMath.h"
+#include "game/AAttackTables.h"
 
 // Stand-ins defined here so that only this unit emits their strings.
 inline const TCHAR *ASandyBehaviourEscort::UnkStripped3() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
@@ -22,9 +23,6 @@ inline const TCHAR *ASandyBehaviourEscort::UnkStripped4() { return "TTextureFact
 inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureResourceHAL"; }
 inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 
-// Free helpers in other units.
-TBOOL IsEnemyAttack(TINT a_iType);
-TINT GetAttackDamage(TINT a_iType);
 void TMath_DistancePointToLineSq(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT g_fPi;
 extern TFLOAT g_fEscortReachDistance;

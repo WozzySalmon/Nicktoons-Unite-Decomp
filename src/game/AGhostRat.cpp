@@ -23,6 +23,7 @@
 #include "game/AGhostRatData.h"
 #include "game/AShadowManager.h"
 #include "game/ADefaultCollisionFlags.h"
+#include "game/AAttackTables.h"
 
 // The pooled strings are this unit's TPString8Statics at 0x801292A8,
 // 0x801292B4, 0x801292C0, 0x801292CC, 0x801292D8, 0x801292E4 and
@@ -45,11 +46,6 @@ TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
 
 // Sets a component slot on the character: the list at 0xAC holds the motor,
 // behaviour, move probe and navigator in that order.
-
-// The character-state tests in game/ANTCharEntity.cpp.
-TBOOL IsPlayerAttack(TINT a_iUnk);
-
-TBOOL IsPropAttack(TINT a_iUnk);
 
 // Collision group masks (the world state holds the other one).
 

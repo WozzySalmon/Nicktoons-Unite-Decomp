@@ -67,8 +67,6 @@ extern TPString8 g_strDdtrooperExplodeLight;
 extern const TFLOAT g_fTwoPi;
 
 
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
 // Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
 void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir);
 
@@ -509,7 +507,7 @@ void AJellyFishHarvester::AimCannon()
     }
     TMatrix44 oBarrel;
     m_pModel554->GetBoneMatrix(m_iCannonNozzleBone, oBarrel);
-    GetModelPosition(m_pModel554, vPos);
+    m_pModel554->GetModelPosition(vPos);
     oBarrel.GetTranslation(vFacing);
     vFacing -= vPos;
     vFacing.Normalise();
@@ -577,7 +575,7 @@ void AJellyFishHarvester::FireCannon()
     if (IsDead() == 0) {
         vShot = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vStart;
     } else {
-        GetModelPosition(m_pModel554, vStart);
+        m_pModel554->GetModelPosition(vStart);
         oMatrix.GetTranslation(vShot);
         vShot -= vStart;
     }

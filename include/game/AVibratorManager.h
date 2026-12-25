@@ -47,7 +47,7 @@ public:
     void DestroyVibrators();
     void SetPaused(TINT a_iValue);
     void SetEnabled(TINT a_iValue);
-    TVibrator *TakeVibrator();
+    TVibrator *TakeVibrator(TInputGCDeviceController *a_pController);
     TBOOL GetPattern(TUINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount);
 
     static AVibratorManager *ms_pSingleton; // AVibratorManager::ms_pSingleton, this unit's .sdata

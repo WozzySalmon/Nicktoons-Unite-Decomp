@@ -13,6 +13,7 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TInputGCDeviceController.h"
+#include "game/ATextFormat.h"
 
 // The player's name (game/AInGameHud.cpp).
 const TWCHAR *GetPlayerName(TINT a_iPlayer);
@@ -34,7 +35,7 @@ void ADropOutScreen::Open()
     if (iPlayer == 4) {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
     } else {
-        FormatTagsValue(m_wszTitle, 0x40, 0x155, PPropertyValue((TWCHAR *)GetPlayerName(iPlayer), TFALSE));
+        FormatTags(m_wszTitle, 0x40, 0x155, PPropertyValue((TWCHAR *)GetPlayerName(iPlayer), TFALSE));
         iColour = APlayerManager::ms_pSingleton->GetColour(iPlayer);
         m_pMenu->AddTextEntry(m_wszTitle, TNULL, TNULL, TNULL, -1.0f, -1.0f);
     }

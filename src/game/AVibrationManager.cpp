@@ -91,7 +91,6 @@ static AVibrationPattern s_aVibrationPatterns[10] = {
 
 void RunScript(TINT a_i0, TINT a_i1);
 
-TBOOL Create(TVibrator *a_pEntry) __asm__("Create__9TVibratorP24TInputGCDeviceController");
 
 
 
@@ -359,11 +358,11 @@ void AVibratorManager::SetEnabled(TINT a_iValue)
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 1) : (m_iFlags & ~1);
 }
 
-TVibrator *AVibratorManager::TakeVibrator()
+TVibrator *AVibratorManager::TakeVibrator(TInputGCDeviceController *a_pController)
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController == TNULL) {
-            if (Create(&m_pEntries[i]) != 0) {
+            if (m_pEntries[i].Create(a_pController) != 0) {
                 m_pEntries[i].Enable(m_iFlags & 1);
                 return &m_pEntries[i];
             }

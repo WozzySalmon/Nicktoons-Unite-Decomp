@@ -54,6 +54,7 @@
 #include "game/AProjectileCrockerPowerDrain.h"
 #include "game/AProjectileCrockerSeekerMissile.h"
 #include "toshi/TMathFunctions.h"
+#include "game/AAttackTables.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;
@@ -197,10 +198,6 @@ static TINT GetIndex(const AWaypointIndexList *a_pList, TINT a_iIndex);
 static void RemoveIndex(AWaypointIndexList *a_pList, TINT a_iIndex);
 
 static void StartNextStage(ACrocker *a_pBoss);
-
-TBOOL IsPlayerAttack(TINT a_iUnk);
-
-TINT GetAttackDamage(TINT a_iUnk);
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 

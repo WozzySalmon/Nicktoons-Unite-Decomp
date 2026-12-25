@@ -38,15 +38,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
 #include "game/AGndMotorComponent.h"
-
-// The attack-kind tests (game/ANTCharEntity.cpp and its neighbours).
-TINT GetAttackPlayer(TINT a_iKind);
-TINT GetAttackKnockback(TINT a_iKind);
-TINT GetAttackDamage(TINT a_iKind);
-TBOOL IsPlayerAttack(TINT a_iState);
-TBOOL IsEnemyAttack(TINT a_iState);
-TBOOL IsPropAttack(TINT a_iState);
-TBOOL IsPickupMessage(TINT a_iState);
+#include "game/AAttackTables.h"
 
 // 1 when every hit counts (the cheat).
 extern TINT g_iEveryHitCounts;

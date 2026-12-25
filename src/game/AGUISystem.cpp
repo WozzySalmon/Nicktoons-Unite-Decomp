@@ -30,7 +30,6 @@ inline void AGUITextureFactory::SetPath(const TString8 &a_rPath)
 }
 
 // The top of a TStack's items (an instance in game/AApplication.cpp).
-void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 // The pooled strings "ParkManager" and "Start" (game/APooledStrings.cpp).
 extern TPString8 g_strParkManager;
@@ -173,7 +172,7 @@ void AGUISystem::Update(TFLOAT a_fDeltaTime)
 
 TBOOL AGUISystem::OnButtonPress(const TInputInterface::InputEvent *a_pEvent)
 {
-    TGUIInputManager *pManager = *(TGUIInputManager **)TStack_Top(&m_pScreen->m_iInputManagerTop);
+    TGUIInputManager *pManager = m_pScreen->m_oInputManagers.Top();
     if (pManager == m_pScreen)
         return m_pScreen->NotifyInputEvent(const_cast<TInputInterface::InputEvent *>(a_pEvent));
     if (!m_pScreen->NotifyInputEvent(const_cast<TInputInterface::InputEvent *>(a_pEvent)))

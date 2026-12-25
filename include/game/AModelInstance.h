@@ -72,14 +72,14 @@ public:
     // Writes the world transform from a matrix (AModelInstance::SetMatrix).
     void GetMatrix(TMatrix44 &a_rMatrix);
     // The model's position in the world.
-    void GetModelPosition(TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+    void GetModelPosition(TVector4 &a_rOut);
     void GetUpAxis(TVector4 &a_rOut);
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT FindBone(const TString8 &a_rName);
     // Marks its skin materials (AModelInstance::Unk7F05D180 reads no arguments but this).
     void Unk7F05D180();
-    void SetUpOpacity() __asm__("SetUpOpacity__FP14AModelInstancef");
+    void SetUpOpacity(TFLOAT a_fOpacity);
     void SetObjectOpacity(TFLOAT a_fUnk);
     void SetPhase1();
     void SetBlendModeOpaque();

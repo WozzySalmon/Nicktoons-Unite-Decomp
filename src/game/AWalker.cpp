@@ -36,6 +36,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/AActorComponent.h"
 #include "game/ADefaultCollisionFlags.h"
+#include "game/AAttackTables.h"
 
 extern TPString8 g_strWalker;
 extern TPString8 g_strWalkerDustTrail;
@@ -62,8 +63,6 @@ extern TQuaternion g_oIdentityQuat;
 extern const TINT g_uiSolidCollisionFlags;
 
 static void Unk7F5A44(void *a_pArg);
-
-TBOOL IsPlayerAttack(TINT a_iState);
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 

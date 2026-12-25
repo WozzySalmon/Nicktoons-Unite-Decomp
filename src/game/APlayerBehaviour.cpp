@@ -47,6 +47,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMath.h"
 #include <string.h>
+#include "game/AAttackTables.h"
 
 
 // FLT_MAX, in .sdata2 (another unit's constant).
@@ -56,11 +57,6 @@ extern const TINT g_iMaxInt;
 
 // Functions of other units.
 
-
-TINT GetAttackDamage(TINT a_iId);
-TBOOL IsEnemyAttack(TINT a_iId);
-TINT GetAttackKnockback(TINT a_iId);
-TINT GetHitEffectKind(TINT a_iId);
 
 TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2);
 

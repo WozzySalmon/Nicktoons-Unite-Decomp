@@ -22,9 +22,7 @@
 #include "game/AGorillaBehaviour.h"
 #include "game/AGorillaSchedule.h"
 #include "toshi/TMathFunctions.h"
-
-// Free helpers in other units.
-TBOOL IsPickupMessage(TINT a_iType);
+#include "game/AAttackTables.h"
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
 extern TFLOAT g_fGorillaGroundRadius;

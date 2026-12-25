@@ -14,9 +14,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AEnemy.h"
-
-// A free function in game/ANTCharEntity.cpp (r3 is an int).
-TINT IsPlayerAttack(TINT a_iUnk);
+#include "game/AAttackTables.h"
 
 // Written out instead of TDEFINE_CLASS: the original puts the constructor and
 // the destructor before the initialise functions.

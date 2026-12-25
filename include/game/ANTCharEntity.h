@@ -205,7 +205,6 @@ public:
     TFLOAT m_fSpeedBoost;        // 0x160 (read by the player behaviours)
     // AWeaponShrinkGun reads the aiming target here and calls this function
     // on the entity when no effect is active.
-    void EndShrinkGun() __asm__("EndShrinkGun__6AJimmy"); // AJimmy's (game/AJimmy.cpp)
 
     TINT m_iMoveProbeFlags;                // 0x164
     TFLOAT m_fTimeSinceAttack;              // 0x168

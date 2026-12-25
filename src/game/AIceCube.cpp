@@ -22,12 +22,10 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
+#include "game/AAttackTables.h"
 
 extern TPString8 g_strFxIcecube;
 extern TPString8 g_strIceShredsFreeze;
-
-TINT IsPlayerAttack(TINT a_iUnk);
-TINT IsPropAttack(TINT a_iUnk);
 
 // Its static initialiser is named after this, the file's first global.
 template <> ACrystalPool *TSingleton<ACrystalPool>::ms_pSingleton = TNULL;

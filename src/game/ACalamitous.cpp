@@ -55,6 +55,7 @@
 #include "game/AProjectileCrockerPowerDrain.h"
 #include "game/AProjectileCrockerSeekerMissile.h"
 #include "toshi/TMathFunctions.h"
+#include "game/AAttackTables.h"
 
 TClass ACalamitous::ms_oClass("ACalamitous", &AEnemyBoss::ms_oClass, ACalamitous::CreateTObject, ACalamitous::CreateTObjectInPlace,
                               ACalamitous::InitialiseClass, ACalamitous::DeinitialiseClass, 0x10000, sizeof(ACalamitous), 16);
@@ -99,12 +100,6 @@ extern const TQuaternion g_oIdentityQuat;
 
 
 
-
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
-TBOOL IsPlayerAttack(TINT a_iUnk);
-
-TINT GetAttackDamage(TINT a_iUnk);
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
@@ -1457,7 +1452,7 @@ void ACalamitous::MoveShrinkRay(TVector4 &a_rPosition)
     TVector4 vModelPosition;
     {
         TRef<AModelInstance> oModel(GetModelRef(this));
-        GetModelPosition(oModel, vModelPosition);
+        oModel->GetModelPosition(vModelPosition);
     }
     vOffset.Substract(vModelPosition);
     SetPosition(m_vBasePosition + vOffset);

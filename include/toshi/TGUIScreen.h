@@ -10,6 +10,7 @@
 #include "toshi/TClass.h"
 
 #include "toshi/TCountedStack.h"
+#include "toshi/TStack.h"
 
 class TGUIInputContext;
 class TGUIDisplayContext;
@@ -122,11 +123,8 @@ public:
     TBOOL UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY);
     void ApplyPointerAccel(TINT &a_rX, TINT &a_rY);
     void NotifyDescendantCantFocus(TGUIWidget *a_pWidget);
-    TGUIWidget *HitTestDeepest(TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY,
-                            TINT a_iMask1, TINT a_iMask2) __asm__("HitTestDeepest__10TGUIWidgetiiRiT3UiUi");
-    void NotifyFocusGained();
-    // The same function (a four-byte one) called with the widget.
-    void NotifyDescendantCanFocus(TGUIWidget *a_pWidget) __asm__("NotifyFocusGained__10TGUIScreen");
+    // Empty in this game.
+    void NotifyDescendantCanFocus(TGUIWidget *a_pWidget);
 
     // Inline, defined in game/AMessageBoxHudElement.cpp: defined here, its
     // int-to-float constant would join TGUIScreen.cpp's .rodata.
@@ -138,8 +136,7 @@ public:
     TGUIDisplayContext *m_pDisplayContext;   // 0xCC
     TGUIAudioContext *m_pAudioContext;       // 0xD0
     TGUIInputContext *m_pInputContext;       // 0xD4
-    TINT m_iInputManagerTop;                 // 0xD8
-    TGUIInputManager *m_apInputManagers[MAX_INPUT_MANAGERS]; // 0xDC
+    TStack<TGUIInputManager *, MAX_INPUT_MANAGERS> m_oInputManagers; // 0xD8
     TGUIWidget *m_pFocusedWindow;            // 0xFC
     TGUIWidget *m_pFocusedWidget;            // 0x100
     TGUIWidget *m_pPointerGrabWidget;        // 0x104

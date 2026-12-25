@@ -13,6 +13,7 @@
 #include "toshi/TVector4.h"
 #include "game/AConsoleVar.h"
 #include "game/AAINode.h"
+#include "toshi/TMath.h"
 
 class TVector3;
 class TMatrix44;
@@ -58,7 +59,7 @@ public:
     struct SortNodeByDist {
         TINT operator()(const SortedNodeRef &a_rcVal1, const SortedNodeRef &a_rcVal2) const
         {
-            return TMath_Compare(a_rcVal1.fDistSq - a_rcVal2.fDistSq);
+            return TMath::Compare(a_rcVal1.fDistSq - a_rcVal2.fDistSq);
         }
     };
 

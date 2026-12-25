@@ -100,6 +100,7 @@
 #include "game/AActorComponent.h"
 #include "toshi/TMathFunctions.h"
 #include "game/ADanny.h"
+#include "game/AAttackTables.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -159,12 +160,6 @@ TPString8Static s_strAPlayerEntityShakeCamera = "ShakeCamera";
 TPString8Static s_strAPlayerEntityEndJumpAttack = "EndJumpAttack";
 // The colour of the "LocationIcon" frame (0xFFC4007F), set by the static initialiser.
 static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
-
-// The original's callers leave the argument of these virtuals in r4; their
-// code reads it, so they are written as functions that take it.
-void SwitchToPlayerImpl(APlayerEntity *a_pPlayer, TINT a_iPlayer);
-
-TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry);
 
 // The dot product of the x and z parts.
 static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
@@ -229,15 +224,7 @@ using TMath::AABBVsAABB;
 // The game's "PowerupData" (game/APowerupDataFile.cpp): the energy floats.
 extern TFLOAT *g_pfPowerupData;
 
-TINT ToggleInfiniteEnergy();
-
-// The entity-state tests (the original's small functions in ANTCharEntity's
-// unit).
-TBOOL IsEnemyAttackEvent(TINT a_iEvent) __asm__("IsEnemyAttack__Fi");
-
-TBOOL IsPropAttackEvent(TINT a_iEvent) __asm__("IsPropAttack__Fi");
-
-TBOOL IsPickupEvent(TINT a_iEvent) __asm__("IsPickupMessage__Fi");
+TINT ToggleInfiniteEnergy(TINT a_iValue);
 
 // The seesaw whose TObject part is a_pObject (no null check in the original).
 static inline APropSeesaw *SeesawOf(TObject *a_pObject)
@@ -997,26 +984,26 @@ TBOOL APlayerEntity::CanUseWeapon()
 }
 
 // Slot 150.
-TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
+TINT APlayerEntity::OnShieldButton(TINT a_iOn, TINT a_iRetry)
 {
     if (a_iOn == 1) {
-        if (a_pPlayer->m_iShielding == 0) {
-            a_pPlayer->m_iShieldQueued = 0;
+        if (m_iShielding == 0) {
+            m_iShieldQueued = 0;
         } else {
-            a_pPlayer->SetShielding(0);
-            a_pPlayer->SetState(2, -1.0f);
-            a_pPlayer->m_pShield->Lower();
+            SetShielding(0);
+            SetState(2, -1.0f);
+            m_pShield->Lower();
         }
-    } else if (a_pPlayer->GetState() != 0x92 && a_pPlayer->m_iShielding == 0) {
-        if (a_pPlayer->CanUseWeapon() == 0) {
+    } else if (GetState() != 0x92 && m_iShielding == 0) {
+        if (CanUseWeapon() == 0) {
             if (a_iRetry != 0) {
-                a_pPlayer->m_iShieldQueued = 1;
+                m_iShieldQueued = 1;
             }
             return 0;
         }
-        a_pPlayer->SetState(0x92, -1.0f);
-        a_pPlayer->SetShielding(1);
-        a_pPlayer->m_pShield->Raise();
+        SetState(0x92, -1.0f);
+        SetShielding(1);
+        m_pShield->Raise();
     }
     return 1;
 }
@@ -1934,7 +1921,7 @@ TBOOL APlayerEntity::HasEnergy(TINT a_iCost)
     return bResult;
 }
 
-TINT ToggleInfiniteEnergy()
+TINT ToggleInfiniteEnergy(TINT /*a_iValue*/)
 {
     g_iInfinitePower ^= 1;
     return 1;
@@ -2415,11 +2402,11 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
         break;
     }
-    if (IsPickupEvent(a_iUnk) != 0) {
+    if (IsPickupMessage(a_iUnk) != 0) {
         ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
         ANickToonsWorldState::ms_pSingleton->ShowHUD();
     }
-    if (IsEnemyAttackEvent(a_iUnk) != 0) {
+    if (IsEnemyAttack(a_iUnk) != 0) {
         if (m_pChains != TNULL) {
             AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pChains);
             TBOOL bActive = pWalker->m_iChainState != 0;
@@ -2432,7 +2419,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iPodUseStep == 0 && m_iPullingLever == 0) {
         if (GetState() != 6
             && (m_iInDeathZone == 0 || IsGuarded() == 0
-                || (IsEnemyAttackEvent(a_iUnk) == 0 && IsPropAttackEvent(a_iUnk) == 0))) {
+                || (IsEnemyAttack(a_iUnk) == 0 && IsPropAttack(a_iUnk) == 0))) {
             ANTCharEntity::HandleMessage(a_pUnk, a_iUnk, a_pOut);
         }
     }
@@ -2755,13 +2742,13 @@ void APlayerEntity::OnCommandButton(TINT a_iUnk)
 }
 
 // Slot 152.
-void SwitchToPlayerImpl(APlayerEntity *a_pPlayer, TINT a_iPlayer)
+void APlayerEntity::SwitchToPlayer(TINT a_iPlayer)
 {
-    if (a_iPlayer != a_pPlayer->m_iPlayerIndex && a_iPlayer != 5) {
+    if (a_iPlayer != m_iPlayerIndex && a_iPlayer != 5) {
         if (APlayerManager::ms_pSingleton->GetPlayer(a_iPlayer)->IsDead() != 1) {
-            a_pPlayer->m_iChosenPlayer = a_iPlayer;
-            if (APlayerManager::ms_pSingleton->HasChosen(a_iPlayer, a_pPlayer->m_iPlayerIndex) != 0) {
-                APlayerManager::ms_pSingleton->SetSwapChoice(a_iPlayer, a_pPlayer->m_iPlayerIndex);
+            m_iChosenPlayer = a_iPlayer;
+            if (APlayerManager::ms_pSingleton->HasChosen(a_iPlayer, m_iPlayerIndex) != 0) {
+                APlayerManager::ms_pSingleton->SetSwapChoice(a_iPlayer, m_iPlayerIndex);
             }
         }
     }

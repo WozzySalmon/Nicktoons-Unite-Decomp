@@ -9,6 +9,7 @@
 #include "game/ALivesManager.h"
 #include "game/AGUIFadingText.h"
 #include "game/ANickToonsWorldState.h"
+#include "game/ATextFormat.h"
 
 // --- AInGamePlayerScreen ---
 
@@ -59,7 +60,7 @@ void AInGamePlayerScreen::Open()
         iSound = 0x23;
         break;
     }
-    FormatTagsValue(m_wszPlayerName, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
+    FormatTags(m_wszPlayerName, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
 
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afPauseEntryColour[0], pColours->m_afPauseEntryColour[1], pColours->m_afPauseEntryColour[2], 1.0f);
     T2GUIFont *pFont = g_pMenuFont;

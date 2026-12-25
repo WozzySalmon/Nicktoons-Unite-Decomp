@@ -22,11 +22,9 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
+#include "game/AAttackTables.h"
 
 extern TPString8 g_strCleftDecal;
-
-TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
-TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 ACrystalPool::ACrystalPool()
 {

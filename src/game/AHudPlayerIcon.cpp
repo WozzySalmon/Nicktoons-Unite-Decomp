@@ -56,6 +56,7 @@
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
+#include "game/ATextFormat.h"
 
 // ---- AHudPlayerIcon: a player's HUD icon ----
 
@@ -66,7 +67,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     AHudPlayerIconData *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_pFont = g_pMediumFont;
     UpdateCount(a_pPlayer);
-    FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
+    FormatTags(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
 
     m_pNumber = new AGUIFadingText();

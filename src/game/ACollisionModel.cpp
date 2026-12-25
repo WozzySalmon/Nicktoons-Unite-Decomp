@@ -54,7 +54,7 @@ extern const TFLOAT g_fMaxFloat;
 
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
-void DebugPrintf(const TCHAR *a_szFormat, ...) __asm__("DebugPrintf__FPCce");
+void DebugPrintf(const TCHAR *a_szFormat, ...);
 
 // A triangle the sphere test (ACollisionModel::CollideSphere) touches: its collision group,
 // its plane's normal and its three vertices. 0x30 bytes and 16-aligned, so

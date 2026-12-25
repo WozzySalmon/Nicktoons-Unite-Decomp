@@ -11,12 +11,11 @@
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/AGameStateController.h"
+#include "game/ATextFormat.h"
 
 // Other units' objects and functions, with only what this unit uses.
 
 
-void FormatTags(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
-void FormatTagsValue(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 TDEFINE_CLASS(AControllerRemovedState, AGameState, 0x0, 4);
 
@@ -29,7 +28,7 @@ AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
     m_pBackground = TNULL;
     m_iWasInGame = 0;
     m_iSoundWasPaused = 0;
-    m_uiUnk68 = 0;
+    m_wszMessage[0] = 0;
 }
 
 AControllerRemovedState::~AControllerRemovedState()
@@ -145,23 +144,23 @@ TINT AControllerRemovedState::Unk7F013E58(TINT a_iValue) { return 0; }
 
 void AControllerRemovedState::ClearMessage(TINT a_iValue)
 {
-    m_uiUnk68 = 0;
-    void *pRecord = &m_uiUnk68;
-    m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
+    m_wszMessage[0] = 0;
+    TWCHAR *wszMessage = m_wszMessage;
+    m_pPrompt->SetMessage(wszMessage, 0);
 }
 
 void AControllerRemovedState::ShowReinsertMessage(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
-    void *pRecord = &m_uiUnk68;
-    FormatTagsValue(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
-    m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
+    TWCHAR *wszMessage = m_wszMessage;
+    FormatTags(wszMessage, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
+    m_pPrompt->SetMessage(wszMessage, 0);
 }
 
 void AControllerRemovedState::ShowContinueMessage()
 {
-    void *pRecord = &m_uiUnk68;
-    FormatTags(pRecord, 0x12C, 0x3E9);
-    m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
+    TWCHAR *wszMessage = m_wszMessage;
+    FormatTags(wszMessage, 0x12C, 0x3E9);
+    m_pPrompt->SetMessage(wszMessage, 0);
 }
 
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)

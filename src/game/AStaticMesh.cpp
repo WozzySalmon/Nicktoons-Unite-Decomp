@@ -107,7 +107,7 @@ void AStaticMesh::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
 
 void AStaticMesh::SetUpMeshOpacity(TFLOAT a_fValue)
 {
-    m_pModelInstance->SetUpOpacity();
+    m_pModelInstance->SetUpOpacity(a_fValue);
     m_fOpacity = a_fValue;
 }
 

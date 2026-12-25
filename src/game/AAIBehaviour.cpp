@@ -27,14 +27,13 @@
 #include "toshi/TMath.h"
 #include "game/AWaypointEntity.h"
 #include "game/ACharacterSearchCallback.h"
+#include "game/AAttackTables.h"
 
 extern const TFLOAT g_fFollowRadiusMin;
 
 extern const TFLOAT g_fFollowRadiusMax;
 
 extern const TINT g_iMaxInt;
-
-TBOOL IsAttack(TINT a_iId);
 
 
 

@@ -172,9 +172,9 @@ public:
     virtual TBOOL CanUseWeapon(); // slot 147
     virtual void OnActionButton(TINT a_iUnk); // slot 148
     virtual void UpdateAttackButton(TINT a_iPressed); // slot 149
-    virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry) __asm__("OnShieldButtonImpl__FP13APlayerEntityii"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
+    virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
     virtual void OnCommandButton(TINT a_iUnk); // slot 151
-    virtual void SwitchToPlayer(TINT a_iPlayer) __asm__("SwitchToPlayerImpl__FP13APlayerEntityi"); // slot 152: SwitchToPlayerImpl reads the player index in r4 (5 = none)
+    virtual void SwitchToPlayer(TINT a_iPlayer); // slot 152: 5 = none
     virtual TBOOL TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
     virtual TINT IsStunEffectOn(); // slot 154
     virtual TBOOL CanSwitchWeapon(); // slot 155

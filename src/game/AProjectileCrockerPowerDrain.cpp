@@ -35,11 +35,6 @@ extern TPString8 g_strFlare;
 extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fTwoPi;
-// AModelInstance's GetModelPosition with its output: the translation of the
-// model's world transform (AModelInstance.h declares it with no argument for
-// AProjectileAirBlastVortex, and both can't share the label in the class).
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-
 TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 
 AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
@@ -194,7 +189,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
         if (m_fTime > 0.5f) {
             m_iState = 3;
             TVector4 oPosition;
-            GetModelPosition(m_aRings[0], oPosition);
+            m_aRings[0]->GetModelPosition(oPosition);
             oPosition.y += -0.25f;
             AParticleManager::ms_pSingleton->StartEffect(g_strCrockerimplodeRing, oPosition, TVector4::VEC_NEGY, TTRUE);
             UpdateRing(a_fDeltaTime, 1);

@@ -107,10 +107,6 @@ extern TMatrix44 g_mWorldToModel;
 // Builds a matrix that looks along a direction (LookAlong).
 void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir);
 
-// The model's translation (the member in the header has no argument: three
-// callers leave r4 alone, so this is the same function with its argument).
-void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut);
-
 // The unit's static vectors and matrices: their constructors are the
 // unit's static initialiser (fn_7F05DA2C, called by fn_7F05DB90).
 TVector4 lbl_8010DA80(0.0f, -1.0f, 0.0f, 1.0f);
@@ -124,10 +120,6 @@ TMatrix44 lbl_8010DAB0(0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.
 TMatrix44 g_mModelToWorld(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 TMatrix44 g_mWorldToModel(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-
-// The same plus the texture stages and alphas, and an opacity (the header's
-// member has no argument: its callers leave f1 alone).
-void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity);
 
 // Hands the model's transform to the next function (fn_7F05D254 is empty).
 void Unk7F05D254(AModelInstance *a_pThis, TMatrix44 &a_rMatrix) __asm__("fn_7F05D254");
@@ -235,10 +227,10 @@ void AModelInstance::SetPosition(const TVector4 &a_rVec)
     SetMatrix(mTransform);
 }
 
-void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut)
+void AModelInstance::GetModelPosition(TVector4 &a_rOut)
 {
     TMatrix44 mTransform;
-    a_pThis->GetMatrix(mTransform);
+    GetMatrix(mTransform);
     a_rOut = mTransform.GetTranslation();
 }
 
@@ -246,7 +238,7 @@ void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut)
 void AModelInstance::SetDirection(const TVector4 &a_rVec)
 {
     TVector4 vPosition;
-    ::GetModelPosition(this, vPosition);
+    GetModelPosition(vPosition);
     SetPositionAndDirection(vPosition, a_rVec);
 }
 
@@ -639,12 +631,12 @@ void AModelInstance::SetMaterialFlag8()
     SetMeshMaterialFlag8(ModelOf(this));
 }
 
-void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity)
+void AModelInstance::SetUpOpacity(TFLOAT a_fOpacity)
 {
-    SetMeshMaterialFlag8(ModelOf(a_pThis));
-    a_pThis->m_pSceneObject->SetTextureStages(0, -1, -1, -1);
-    a_pThis->m_pSceneObject->SetTextureAlphas(0x80, 0, 0, 0);
-    a_pThis->m_pSceneObject->SetOpacity(a_fOpacity);
+    SetMeshMaterialFlag8(ModelOf(this));
+    m_pSceneObject->SetTextureStages(0, -1, -1, -1);
+    m_pSceneObject->SetTextureAlphas(0x80, 0, 0, 0);
+    m_pSceneObject->SetOpacity(a_fOpacity);
 }
 
 // Stores an opacity on the scene object and flags it (the same as
@@ -685,7 +677,7 @@ void AModelInstance::FaceCamera()
     TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vDirection = vCamera;
     TVector4 vPosition;
-    ::GetModelPosition(this, vPosition);
+    GetModelPosition(vPosition);
     vDirection.x -= vPosition.x;
     vDirection.y -= vPosition.y;
     vDirection.z -= vPosition.z;
@@ -720,7 +712,7 @@ void AModelInstance::FaceCamera()
     }
     if (m_fTurn != 0.0f)
         mTurn.RotateZ2(m_fTurn);
-    ::GetModelPosition(this, mTurn.GetTranslation());
+    GetModelPosition(mTurn.GetTranslation());
     SetMatrix(mTurn);
 }
 

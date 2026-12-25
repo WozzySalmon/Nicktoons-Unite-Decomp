@@ -48,6 +48,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMathFunctions.h"
+#include "game/AAttackTables.h"
 
 // The three ribbon effect names follow the HAL names in the original's
 // .rodata, before this file's own data: strings of inline functions the
@@ -82,8 +83,6 @@ TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 
 // Functions of other units.
 extern const TFLOAT g_fProbeSkin;
-
-TBOOL IsPickupMessage(TINT a_iState);
 
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))
 

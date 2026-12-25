@@ -56,6 +56,7 @@
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
+#include "game/ATextFormat.h"
 
 // ---- AHudCountIcon: a HUD icon with six children ----
 
@@ -95,7 +96,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText1Holder->SetFlag(1, TTRUE);
     m_pText1Holder->m_iColour = 0;
 
-    FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
+    FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = g_pMediumFont;
     m_pText2 = new AGUIFadingText();
     m_pText2->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, ((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f));
@@ -186,7 +187,7 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / AHudData::ms_pSingleton->m_pMenu->m_fRollUpTime;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         SetCountSound(1);
-        FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
+        FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         m_pText2->GetText()->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;

@@ -5,8 +5,7 @@
 
 // OpenBarnyard's object pools: an allocator that hands out fixed-size
 // objects from a free list. The free-list functions are out of line here,
-// in game/Unk7F29A52C.cpp (its unnamed class TItemFreeList is this one, and
-// its vtable of pure virtual functions this class's). Unlike OpenBarnyard,
+// in game/Unk7F29A52C.cpp. Unlike OpenBarnyard,
 // the allocator functions are the template's: the game has a copy of each
 // for every T.
 class T2GenericObjectPool : public T2Allocator {
@@ -20,12 +19,12 @@ public:
     // Users test this, not the virtual CanAllocate (the sound manager's unit
     // has its CanAllocate copies among the unused virtuals').
     TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
-    TUINT GetNumFreeObjects() const __asm__("Count__C13TItemFreeList");
+    TUINT GetNumFreeObjects() const;
 
 protected:
-    void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize) __asm__("Init__13TItemFreeListPvii");
-    UnusedObject *GetObject() __asm__("Pop__13TItemFreeList");
-    void ReturnObject(UnusedObject *a_pObject) __asm__("Push__13TItemFreeListPv");
+    void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize);
+    UnusedObject *GetObject();
+    void ReturnObject(UnusedObject *a_pObject);
 
     UnusedObject *m_pHead; // 0x4
 };

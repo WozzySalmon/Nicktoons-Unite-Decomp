@@ -37,6 +37,7 @@
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
+#include "game/ATextFormat.h"
 
 
 AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNumItems)
@@ -120,8 +121,8 @@ void AInGameMenuScreen::SetDevice(TInputDevice *a_pDevice)
                 TClass *pGCClass = &TInputGCDeviceController::ms_oClass;
                 if (a_pDevice->GetClass()->IsA(pGCClass) == TTRUE) {
                     TInputDeviceController *pController = (TInputDeviceController *)a_pDevice;
-                    FormatTagsValue(m_wszPortText, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
-                    FormatTagsValue(m_wszTitleText, 0x40, 0x3E7, PPropertyValue(m_wszPortText, 0));
+                    FormatTags(m_wszPortText, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
+                    FormatTags(m_wszTitleText, 0x40, 0x3E7, PPropertyValue(m_wszPortText, 0));
                 }
             }
         }

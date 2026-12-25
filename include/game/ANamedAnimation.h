@@ -7,6 +7,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
 #include "game/AAnimationBreakpoint.h"
+#include "toshi/TMath.h"
 
 class PProperties;
 class TSkeleton;
@@ -29,7 +30,7 @@ public:
 struct ABreakpointTimeSort {
     TINT operator()(AAnimationBreakpoint *const &a_rpFirst, AAnimationBreakpoint *const &a_rpSecond) const
     {
-        return TMath_Compare(a_rpFirst->m_fTime - a_rpSecond->m_fTime);
+        return TMath::Compare(a_rpFirst->m_fTime - a_rpSecond->m_fTime);
     }
 };
 
@@ -49,8 +50,6 @@ public:
     // Fills in the animation of the sequence a_pString names (the exported
     // name) in the skeleton, with the settings a_rVec; returns 1 on success.
     TBOOL Create(TPString8 *a_pString, TSkeleton *a_pObj, const ANamedAnimationSettings &a_rVec);
-    // AWalkerShockwave passes its animation to this function when it is placed.
-    void SetSpeed(TFLOAT a_fUnk) __asm__("SetSpeed__18AToshiAnimationReff");
     // Gives the animation the name "null" and no sequence.
     TBOOL CreateNull();
     // Reads the "NamedAnimation" properties.
@@ -62,8 +61,6 @@ public:
     // Adds the breakpoint to this named animation, in time order (the
     // second argument isn't used).
     void AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused);
-    TFLOAT GetDuration() __asm__("GetDuration__18AToshiAnimationRef");
-    TFLOAT GetTime() __asm__("GetTime__18AToshiAnimationRef");
     // Lists the sound breakpoints (the original linker left it out; only its
     // text is in .rodata).
     void ListBreakpoints() TSTRIPPED;

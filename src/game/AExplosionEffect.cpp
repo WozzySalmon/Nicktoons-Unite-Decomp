@@ -10,10 +10,10 @@
 #include "game/AParticleManager.h"
 #include "game/AProjectileDebris.h"
 #include "game/ARandomHelpers.h"
+#include "game/ATextFormat.h"
 
 // Functions and data defined in other files.
 
-void FormatTagsValue(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 // The rats' shared particle emitter and how many rats use it.
 extern AParticleEmitter *g_pExplosionGlowEmitter;

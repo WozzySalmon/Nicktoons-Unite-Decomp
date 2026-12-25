@@ -25,8 +25,7 @@ public:
     ANTWorldEntity *m_pRatRoomDoor; // 0x64: "RatRoomDoor"
     ANTWorldEntity *m_pBoxDoor; // 0x68: "OvershadowBoxDoor"
     AActorBoxGhost *m_pBoxGhost; // 0x6C: "BoxGhost"
-    TWCHAR m_wszMessage[8];    // 0x70: the property-receiver buffer
-    TUINT8 m_aUnk80[0xF0];    // 0x80..0x16F
+    TWCHAR m_wszMessage[0x80]; // 0x70: the formatted message
 };
 
 #endif

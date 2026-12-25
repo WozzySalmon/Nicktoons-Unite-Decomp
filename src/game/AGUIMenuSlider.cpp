@@ -6,6 +6,7 @@
 #include "game/AGUISpinEntry.h"
 #include "toshi/TMath.h"
 #include "toshi/PPropertyReader.h"
+#include "game/ATextFormat.h"
 
 AGUIMenuSlider::AGUIMenuSlider()
 {
@@ -199,7 +200,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pValueHolder->m_iColour = 0;
     m_pValueHolder->SetAttachment(5, 5);
     m_pValueHolder->m_uiFlags |= 1;
-    FormatTagsValue(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
+    FormatTags(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
 
     m_pValueText = new AGUIMenuButton();
     {
@@ -336,7 +337,7 @@ void AGUIMenuSlider::SetValue(TFLOAT a_fValue)
 
 void AGUIMenuSlider::UpdateValueText()
 {
-    FormatTagsValue(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
+    FormatTags(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
     m_pValueText->SetText(m_wszValue);
     TFLOAT fWidth = m_pFont->GetTextWidth(m_wszValue, 1.0f);
     m_pValueText->SetDimensions(fWidth, m_pFont->GetLineHeight());

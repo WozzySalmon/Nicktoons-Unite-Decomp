@@ -2,7 +2,7 @@
 #define GAME_APPROPGLOWSTATIC_H
 
 #include "game/AWorldPropStatic.h"
-#include "game/AGlowController.h"
+#include "game/AOscillatingValue.h"
 
 class AEntityParams;
 
@@ -24,7 +24,7 @@ public:
 
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    AGlowController m_oGlowController; // 0x110
+    AOscillatingValue m_oGlowController; // 0x110
     TFLOAT m_fMeanGlow;       // 0x128
     TUINT8 m_aUnk12C[4];    // 0x12C
 };

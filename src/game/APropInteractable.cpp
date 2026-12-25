@@ -45,6 +45,7 @@
 #include "game/AIceCube.h"
 #include "game/AGhost.h"
 #include "toshi/TMathFunctions.h"
+#include "game/AAttackTables.h"
 
 
 
@@ -82,16 +83,6 @@ void GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TIN
 TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
 TINT GetRandomInt(TINT a_iMin, TINT a_iMax);
-
-TINT GetAttackPlayer(TINT a_iUnk);
-
-TBOOL IsPlayerAttack(TINT a_iUnk);
-
-TBOOL IsAttack(TINT a_iUnk);
-
-TBOOL IsPropAttack(TINT a_iUnk);
-
-TINT GetAttackDamage(TINT a_iUnk); // an attack's damage
 
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);

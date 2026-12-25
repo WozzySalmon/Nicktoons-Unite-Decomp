@@ -7,54 +7,41 @@
 // the vtable is taken to be that other file's.
 
 #include <new>
-#include "toshi/Defines.h"
+#include "toshi/T2ObjectPool.h"
 
-// Init links a_iCount items of a_iStride bytes; Pop and Push take and give
-// back one item.
-class TItemFreeList {
-public:
-    void Init(void *a_pMem, TINT a_iCount, TINT a_iStride);
-    TINT Count() const;
-    void *Pop();
-    void Push(void *a_pItem);
-
-    TINT m_iUnk00;     // 0x0
-    void **m_ppHead;   // 0x4
-};
-
-void TItemFreeList::Init(void *a_pMem, TINT a_iCount, TINT a_iStride)
+void T2GenericObjectPool::Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize)
 {
-    m_ppHead = (void **)a_pMem;
-    TUINT8 *pItem = (TUINT8 *)a_pMem;
-    if (a_iCount > 1) {
-        TUINT8 *pNext = (TUINT8 *)(a_iStride + (TUINT)pItem);
-        TINT i = a_iCount - 1;
+    m_pHead = a_pObjects;
+    TUINT8 *pItem = (TUINT8 *)a_pObjects;
+    if ((TINT)a_uiMaxNumber > 1) {
+        TUINT8 *pNext = (TUINT8 *)(a_uiObjectSize + (TUINT)pItem);
+        TINT i = a_uiMaxNumber - 1;
         do {
-            *(void **)pItem = pNext;
+            ((UnusedObject *)pItem)->pNextObject = (UnusedObject *)pNext;
             pItem = pNext;
-            pNext = pItem + a_iStride;
+            pNext = pItem + a_uiObjectSize;
         } while (--i);
     }
-    *(void **)pItem = TNULL;
+    ((UnusedObject *)pItem)->pNextObject = TNULL;
 }
 
-TINT TItemFreeList::Count() const
+TUINT T2GenericObjectPool::GetNumFreeObjects() const
 {
     TINT iCount = 0;
-    for (void **ppItem = m_ppHead; ppItem; ppItem = (void **)*ppItem)
+    for (UnusedObject *pObject = m_pHead; pObject; pObject = pObject->pNextObject)
         iCount++;
     return iCount;
 }
 
-void *TItemFreeList::Pop()
+T2GenericObjectPool::UnusedObject *T2GenericObjectPool::GetObject()
 {
-    void **ppItem = m_ppHead;
-    m_ppHead = (void **)*ppItem;
-    return ppItem;
+    UnusedObject *pObject = m_pHead;
+    m_pHead = pObject->pNextObject;
+    return pObject;
 }
 
-void TItemFreeList::Push(void *a_pItem)
+void T2GenericObjectPool::ReturnObject(UnusedObject *a_pObject)
 {
-    *(void **)a_pItem = m_ppHead;
-    m_ppHead = (void **)a_pItem;
+    a_pObject->pNextObject = m_pHead;
+    m_pHead = a_pObject;
 }

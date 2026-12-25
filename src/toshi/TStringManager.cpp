@@ -24,7 +24,7 @@ extern const TCHAR g_acCharTypes[];
 
 // In src/toshi/TWideString.cpp: the case-insensitive wcsncmp and wcscmp, and the
 // integer to text conversion.
-TINT CompareWideNoCaseN(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("CompareWideNoCaseN__FPCUsT0Ui");
+TINT CompareWideNoCaseN(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount);
 TINT CompareWideNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB);
 TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix);
 

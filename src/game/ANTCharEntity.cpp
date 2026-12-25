@@ -50,18 +50,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AGroundSearchFunctorBase.h"
 #include "game/AToshiAnimationInterface.h"
-
-// The AI state tests and maps (game/AAttackTables.cpp).
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
-TBOOL IsEnemyAttack(TINT a_iState);
-TBOOL IsPropAttack(TINT a_iState);
-TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
-TBOOL IsAttack(TINT a_iState) __asm__("IsAttack__Fi");
-TBOOL ShowsHitEffect(TINT a_iState);
-TINT GetHitEffectKind(TINT a_iState);
-TINT GetAttackDamage(TINT a_iState);
-TINT GetAttackPlayer(TINT a_iState) __asm__("GetAttackPlayer__Fi");
-TINT GetAttackKnockback(TINT a_iState);
+#include "game/AAttackTables.h"
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern const TFLOAT g_fHitCooldownTime;

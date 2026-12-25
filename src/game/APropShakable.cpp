@@ -28,6 +28,7 @@
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
 #include "game/APickup2.h"
+#include "game/AAttackTables.h"
 
 // Declared void here, as in game/APropInteractable.cpp: this TU's caller saw it so
 // in the original (the definition returns the vector), and only the void
@@ -53,8 +54,6 @@ extern TPString8 g_strEmpty;
 // Helpers in other units (names from their addresses).
 TINT PickRandomPickup(TINT a_iType);
 TINT GetPickupKind(const TCHAR *a_szName);
-TINT GetAttackPlayer(TINT a_iValue);
-TBOOL IsPlayerAttack(TINT a_iValue);
 TINT GetEnemyType(const TClass *a_pClass);
 
 TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);

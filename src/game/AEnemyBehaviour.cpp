@@ -20,11 +20,7 @@
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
 #include "game/AShadowManager.h"
-
-// The player index an event id belongs to (GetAttackPlayer), and the hit kind
-// the entity's slot 98 takes (GetAttackKnockback).
-TINT GetAttackPlayer(TINT a_iId);
-TINT GetAttackKnockback(TINT a_iId);
+#include "game/AAttackTables.h"
 
 extern TINT g_iFriendlyFireOff;
 extern TFLOAT g_fRecentAttackTime;

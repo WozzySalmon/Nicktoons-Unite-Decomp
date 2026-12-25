@@ -26,9 +26,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TPString8Static.h"
 #include "game/AProjectileDoomsdayLaser.h"
-
-// Functions of other units.
-TINT IsPickupMessage(TINT a_iState);
+#include "game/AAttackTables.h"
 
 extern TPString8 g_strDdtrooperExplodeDark;
 extern TPString8 g_strDdtrooperExplodeLight;

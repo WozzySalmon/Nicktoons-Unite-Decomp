@@ -181,7 +181,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     TFLOAT fTime = m_fSkippedTime + a_fDeltaTime;
     m_fSkippedTime = 0.0f;
 
-    ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimatable->m_oAnimations.GetMainAnimation();
+    AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
     TFLOAT fVar;
     if (pAnim != TNULL) {
         fVar = pAnim->GetDuration() - pAnim->GetTime();
@@ -199,7 +199,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     }
 
     m_pAnimatable->PlayAnimation(g_strAnimStamp);
-    ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimatable->m_oAnimations.GetMainAnimation();
+    AToshiAnimationRef *pAnim2 = m_pAnimatable->m_oAnimations.GetMainAnimation();
     if (pAnim2 != TNULL) {
         pAnim2->SetSpeed(m_fStampAnimSpeed);
     }

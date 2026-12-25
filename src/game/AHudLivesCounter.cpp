@@ -56,6 +56,7 @@
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
+#include "game/ATextFormat.h"
 
 // ---- AHudLivesCounter: a HUD counter ----
 
@@ -74,7 +75,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_fFlashTime = 0.0f;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     m_iShownLives = ALivesManager::ms_pSingleton->GetLives();
-    FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
+    FormatTags(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
 
     m_pNumber = new AGUIFadingText();
     T2GUIFont *pFont = g_pMediumFont;
@@ -196,7 +197,7 @@ void AHudLivesCounter::UpdateLives()
     m_iShownLives = iLives;
     if (iLives < 0)
         m_iShownLives = 0;
-    FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
+    FormatTags(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
     m_pNumber->GetText()->SetText(m_awszNumber);
     m_pNumber->GetText()->SetLayoutWidth(m_pFont->GetTextWidth(m_awszNumber, 1.0f));
 }

@@ -14,6 +14,7 @@
 #include "toshi/T2Vector.h"
 #include "game/AButtonHintTexts.h"
 #include "game/AGUIHighlightBar.h"
+#include "game/ATextFormat.h"
 
 class T2GUIFont;
 
@@ -285,10 +286,6 @@ struct AGUISaveSlotRecord {
     TFLOAT m_fWidth, m_fMarginTop, m_fMarginBottom, m_fNameScale, m_fAlpha, m_fTextScale, m_fSelectedTextScale, m_fExtraHeight;
 };
 
-// Writes text a_iText into a_wszOut (a_iSize characters), formatted with a_rValue.
-void FormatTagsValue(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
-// Copies text a_iText into a_wszOut (a_iSize characters).
-void FormatTags(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText);
 // A level's name text and icon material name (game/ASaveSlotScreen.cpp).
 TINT GetLevelText(TINT a_iLevel);
 const TCHAR *GetLevelIcon(TINT a_iLevel);

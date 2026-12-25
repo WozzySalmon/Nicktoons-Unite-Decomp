@@ -1,29 +1,7 @@
 // Unit 0x7F0768D4-0x7F0777E4: the AI state helpers before ACharCollisionHits (no constants).
 #include <new>
 #include "game/AGameplayData.h"
-
-// The character-state tests (other units call them by their addresses).
-TBOOL IsPlayerAttack(TINT a_iState);
-
-TBOOL IsEnemyAttack(TINT a_iState);
-
-TBOOL IsPropAttack(TINT a_iState);
-
-TBOOL IsPickupMessage(TINT a_iState);
-
-TBOOL IsAttack(TINT a_iState);
-
-TBOOL ShowsHitEffect(TINT a_iState);
-
-TINT GetHitEffectKind(TINT a_iState);
-
-// The tuning-table lookup: a character state's id selects a word of the
-// table at +4 of the tuning-data singleton (the table's layout is unknown).
-TINT GetAttackDamage(TINT a_iState);
-
-TINT GetAttackPlayer(TINT a_iState);
-
-TINT GetAttackKnockback(TINT a_iState);
+#include "game/AAttackTables.h"
 
 TINT GetAttackDamage(TINT a_iState)
 {

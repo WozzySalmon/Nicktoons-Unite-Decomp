@@ -3,16 +3,17 @@
 
 #include "toshi/Defines.h"
 
-// The 0x18-byte value the question-mark prop holds at +0x1F0. Its unit,
-// game/AOscillatingValue.cpp, is written. Update advances it by a frame's time
+// A value pulled back and forth by a spring (0x18 bytes): the pulse of a
+// glow, a charge or the question-mark prop. The code is in
+// src/game/AOscillatingValue.cpp. Update advances it by a frame's time
 // and leaves the current value at +8.
 class AOscillatingValue {
 public:
+    AOscillatingValue();
     AOscillatingValue(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
-    // The setter AGlowController also has (the same function, AGlowController::Init).
-    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Init__15AGlowControllerfff");
+    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
     void StartAtMaximum();
-    void Update(TFLOAT a_fDelta) __asm__("Update__15AGlowControllerf");
+    void Update(TFLOAT a_fDelta);
     // Sets a mode (0 or 1) and the current value read through m_fValue.
     void StartAt(TINT a_iMode, TFLOAT a_fValue);
     // The current value (an inline read: the charged freeze ray keeps the
