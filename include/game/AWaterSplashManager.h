@@ -29,7 +29,7 @@ public:
     TINT m_iKind;                  // 0xC
 };
 
-// The water splashes (0x208 bytes, in lbl_80195D60): 16 plain ones, then 16
+// The water splashes (0x208 bytes, in g_pWaterSplashManager): 16 plain ones, then 16
 // toxic ones when the level has toxic water. Its vtable pointer is last. The
 // array is a T2Array<AWaterSplash, 32> (same layout as a plain array; the
 // inlined T2Array destructor gives the original destructor's `addic.` loop).

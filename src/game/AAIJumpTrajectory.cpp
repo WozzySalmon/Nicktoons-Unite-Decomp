@@ -12,7 +12,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TRenderContext.h"
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 void ALevelArea::Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
                         TINT a_iNumNames)
@@ -82,11 +82,11 @@ void AAIJumpTrajectory::Create(TVector4 &a_rOut, const TVector4 &a_rStart, const
     m_fTime = 0.0f;
     TFLOAT fA = a_rOut.y * (a_rStart.y - a_fValue);
     TFLOAT fB = a_rOut.y * (a_rEnd.y - a_fValue);
-    TFLOAT fUp = Unk7F312088(fA);
-    TFLOAT fDown = Unk7F312088(fB);
+    TFLOAT fUp = sqrtf(fA);
+    TFLOAT fDown = sqrtf(fB);
     m_fDuration = (1.0f / a_rOut.y) * (fUp + fDown);
     m_vHalfGravity.y = a_rOut.y;
-    m_vStartVelocity.y = Unk7F312088(a_rOut.y * (a_rStart.y - a_fValue)) * -2.0f;
+    m_vStartVelocity.y = sqrtf(a_rOut.y * (a_rStart.y - a_fValue)) * -2.0f;
     TFLOAT fInvTime = 1.0f / m_fDuration;
     m_vStartVelocity.x = fInvTime * (a_rEnd.x - a_rStart.x);
     m_vStartVelocity.z = fInvTime * (a_rEnd.z - a_rStart.z);

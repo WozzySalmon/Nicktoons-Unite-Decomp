@@ -96,11 +96,11 @@ extern const TFLOAT g_fPi __asm__("g_fPi");
 
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
-TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
+TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
 
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
 void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
@@ -183,7 +183,7 @@ TFLOAT TMath_Sign(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 // names of their addresses.
 void RotateY2(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
 
-TFLOAT Unk7F3115AC(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F3115AC");
+TFLOAT atan2f(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_atan2f");
 
 extern const TFLOAT g_fPi;
 
@@ -902,7 +902,7 @@ void ACalamitous::FireArcShot()
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
-    TVector4 vDirection(Unk7F312390(m_fShotAngle), 0.3f, Unk7F312518(m_fShotAngle), 1.0f);
+    TVector4 vDirection(cosf(m_fShotAngle), 0.3f, sinf(m_fShotAngle), 1.0f);
     TFLOAT fDot = vDirection.DotProduct3(GetFacing());
     if (fDot < 0.0f) {
         TVector4 vOffset = GetFacing() * fDot;
@@ -993,7 +993,7 @@ void ACalamitous::FireStraightShot()
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
-    TVector4 vDirection(Unk7F312390(m_fShotAngle), 0.0f, Unk7F312518(m_fShotAngle), 1.0f);
+    TVector4 vDirection(cosf(m_fShotAngle), 0.0f, sinf(m_fShotAngle), 1.0f);
     vDirection.Multiply(g_pBossData->m_pEffects->m_fVladShotSpeed);
     AProjectileVlad *pProjectile =
         (AProjectileVlad *)AProjectileManager::ms_pSingleton->Fire(0x13, vPosition, vDirection);
@@ -1397,7 +1397,7 @@ void ACalamitous::AimAtPlayer(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
         m_iStateFinished = 1;
     if (vToTarget.MagnitudeSq() <= a_fMinRange * a_fMinRange)
         m_iStateFinished = 1;
-    m_fShotAngle = Unk7F3115AC(vToTarget.z, vToTarget.x);
+    m_fShotAngle = atan2f(vToTarget.z, vToTarget.x);
     m_fTargetDistance = vToTarget.Magnitude();
 }
 
@@ -1427,7 +1427,7 @@ void ACalamitous::DropAirBlastGrenade()
     if (pTarget == TNULL) {
         TFLOAT fTwoPi = g_fTwoPi;
         TFLOAT fAngle = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        TVector4 vRandom(Unk7F312390(fAngle), -1.0f, Unk7F312518(fAngle), 1.0f);
+        TVector4 vRandom(cosf(fAngle), -1.0f, sinf(fAngle), 1.0f);
         vRandom.Normalise();
     } else {
         vDirection = pTarget->m_vTranslation - GetTranslation();
@@ -1493,8 +1493,8 @@ TFLOAT ACalamitous::GetDirectionAndDistance(TVector4 &a_rOut, const TVector4 &a_
 
 void ACalamitous::ClampDirection(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a_fAngle)
 {
-    TFLOAT fAngleOut = Unk7F3115AC(a_rOut.z, a_rOut.x);
-    TFLOAT fAngleDir = Unk7F3115AC(a_rDir.z, a_rDir.x);
+    TFLOAT fAngleOut = atan2f(a_rOut.z, a_rOut.x);
+    TFLOAT fAngleDir = atan2f(a_rDir.z, a_rDir.x);
     TFLOAT fDiff = fAngleOut - fAngleDir;
     TMath_NormaliseAngle(&fDiff);
     TFLOAT fNeg = -a_fAngle;

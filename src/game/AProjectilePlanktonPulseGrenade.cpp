@@ -26,11 +26,11 @@ extern TPString8 g_strFxLaserpulseeye __asm__("g_strFxLaserpulseeye");
 extern TPString8 g_strPlanktonBallImpact __asm__("g_strPlanktonBallImpact");
 extern TPString8 g_strPlanktonBallTrail __asm__("g_strPlanktonBallTrail");
 extern TPString8 g_strPlanktonExplosionSparks __asm__("g_strPlanktonExplosionSparks");
-extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
+extern AAnimatableObjectManagerView *g_pAnimatableObjectManager __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern T2GlobalAllocator g_oGlobalAllocator __asm__("g_oGlobalAllocator");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS(AProjectilePlanktonPulseGrenade, AProjectile, 0x10000, 16);
 
@@ -57,7 +57,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
     ResetLifeTime();
-    AAnimatableObjectManagerView *pTable = lbl_80195678;
+    AAnimatableObjectManagerView *pTable = g_pAnimatableObjectManager;
     void *pFound = pTable->FindType(&g_strFxLaserpulseeye);
     if (pFound == TNULL)
         m_pPulse = (AAnimatableObjectView *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
@@ -132,7 +132,7 @@ void AProjectilePlanktonPulseGrenade::Finish()
             delete m_pPulseAnimation;
         m_pPulseAnimation = TNULL;
         ((AAnimatableObject *)m_pPulse)->SetVisible(0);
-        lbl_80195678->DestroyObject(m_pPulse);
+        g_pAnimatableObjectManager->DestroyObject(m_pPulse);
         m_pPulse = TNULL;
     }
     if (m_pEffect) {
@@ -180,7 +180,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
     } else {
         m_fSpinTime += a_fDeltaTime;
         if (m_pPulse) {
-            TFLOAT fScale = Unk7F312390(m_fSpinTime * g_fTwoPi * 3.0f);
+            TFLOAT fScale = cosf(m_fSpinTime * g_fTwoPi * 3.0f);
             SetScale(((AAnimatableObject *)m_pPulse)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
         }
 

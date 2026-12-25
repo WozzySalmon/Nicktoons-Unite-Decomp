@@ -40,7 +40,7 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
-extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
+extern TFLOAT sinf(TFLOAT a_fUnk) __asm__("sinf");
 
 extern TPString8 g_strBubbleBombCharged __asm__("g_strBubbleBombCharged");
 
@@ -246,7 +246,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 fScale = fAnim * 0.39999998f + 0.5f;
             } else {
                 TFLOAT fPulse = 0.9f;
-                fScale = (Unk7F312518(m_fFuseTime * 4.0f * g_fTwoPi) * 0.1f + fPulse) * fPulse;
+                fScale = (sinf(m_fFuseTime * 4.0f * g_fTwoPi) * 0.1f + fPulse) * fPulse;
             }
             if (m_iFuseKind == 1)
                 fScale *= 1.8f;

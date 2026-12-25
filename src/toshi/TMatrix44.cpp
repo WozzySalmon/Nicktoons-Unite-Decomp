@@ -11,7 +11,7 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 
-extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 
 TMatrix44 TMatrix44::IDENTITY(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                               0.0f, 1.0f);
@@ -400,7 +400,7 @@ void TMatrix44::MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 {
     TFLOAT fTrace = a_rcMatrix.m_f11 + a_rcMatrix.m_f22 + a_rcMatrix.m_f33;
     if (fTrace > 0.0f) {
-        TFLOAT fRoot = fn_7F312088(fTrace + 1.0f) * 0.5f;
+        TFLOAT fRoot = __ieee754_sqrtf(fTrace + 1.0f) * 0.5f;
         a_rOut.w = fRoot;
         TFLOAT fScale = 0.25f / fRoot;
         a_rOut.x = (a_rcMatrix.m_f23 - a_rcMatrix.m_f32) * fScale;
@@ -414,7 +414,7 @@ void TMatrix44::MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
     if (a_rcMatrix.m_f22 > a_rcMatrix.m_f11) {
         if (a_rcMatrix.m_f33 > a_rcMatrix.m_f22) {
         caseZ:
-            fRoot = fn_7F312088(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
+            fRoot = __ieee754_sqrtf(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
             a_rOut.z = fRoot;
             fScale = 0.25f / fRoot;
             a_rOut.w = (a_rcMatrix.m_f12 - a_rcMatrix.m_f21) * fScale;
@@ -422,7 +422,7 @@ void TMatrix44::MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
             a_rOut.y = (a_rcMatrix.m_f32 + a_rcMatrix.m_f23) * fScale;
             return;
         }
-        fRoot = fn_7F312088(a_rcMatrix.m_f22 - a_rcMatrix.m_f33 - a_rcMatrix.m_f11 + 1.0f) * 0.5f;
+        fRoot = __ieee754_sqrtf(a_rcMatrix.m_f22 - a_rcMatrix.m_f33 - a_rcMatrix.m_f11 + 1.0f) * 0.5f;
         a_rOut.y = fRoot;
         fScale = 0.25f / fRoot;
         a_rOut.w = (a_rcMatrix.m_f31 - a_rcMatrix.m_f13) * fScale;
@@ -433,7 +433,7 @@ void TMatrix44::MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
     if (a_rcMatrix.m_f33 >= a_rcMatrix.m_f11)
         goto caseZ;
 
-    fRoot = fn_7F312088(a_rcMatrix.m_f11 - a_rcMatrix.m_f22 - a_rcMatrix.m_f33 + 1.0f) * 0.5f;
+    fRoot = __ieee754_sqrtf(a_rcMatrix.m_f11 - a_rcMatrix.m_f22 - a_rcMatrix.m_f33 + 1.0f) * 0.5f;
     a_rOut.x = fRoot;
     fScale = 0.25f / fRoot;
     a_rOut.w = (a_rcMatrix.m_f23 - a_rcMatrix.m_f32) * fScale;

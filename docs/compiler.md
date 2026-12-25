@@ -210,3 +210,25 @@ What to know when a loop is near the limit:
   https://github.com/thebabyhippo303/dbzsagas-decomp
 - LEGO Star Wars decomp (ProDG game code, Metrowerks SDK):
   https://github.com/ellierocks767/lsw1-decomp
+
+## The C math library (newlib's libm)
+
+`0x7F310084`-`0x7F31491C` is newlib 1.8.2's `libm` (38 functions). Eight match
+its source byte for byte when compiled with ProDG 3.9.3 `-O2` (`__ieee754_sqrt`,
+`__ieee754_sqrtf`, `fabs`, `fabsf`, `finite`, `finitef`, `copysign`,
+`copysignf`). The others differ only in how registers are saved and addresses
+are formed (an unknown compiler version or setting), and are named from this
+proof:
+
+- The instruction sequence (mnemonics and large constants, without register
+  numbers) is closest to one newlib function for each, by a wide margin
+  (0.74-0.99, the next unrelated function at most 0.5-0.6; the double, float,
+  sine and cosine twins of a function are the only close seconds).
+- In address order they are the files of newlib's archive in its order: the
+  `e_*` and `s_*` double functions, then the `ef_*` and `sf_*` float ones,
+  then `libm/common`, then the kernels.
+- Their calls fit: `cosf`, `sinf` and `tanf` call `__ieee754_rem_pio2f` and the
+  `__kernel_*f` functions, and compare with 0x3F490FD8 and 0x7F7FFFFF.
+
+The game calls the `__ieee754_` functions directly (`sqrtf` in the source is
+`__ieee754_sqrtf`), so its headers defined the wrappers away.

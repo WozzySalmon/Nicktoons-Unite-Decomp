@@ -16,7 +16,7 @@ public:
     TUINT8 m_aUnk00[0x14];
     virtual ~AIceCubeManagerView();
 };
-class AWaterSplashManagerView { // lbl_80195D60
+class AWaterSplashManagerView { // g_pWaterSplashManager
 public:
     TUINT8 m_aUnk00[0x204];
     virtual ~AWaterSplashManagerView();
@@ -31,7 +31,7 @@ public:
     TUINT8 m_aUnk00[0x1170];
     virtual ~AGlowManagerViewPart();
 };
-class AShadowManagerViewPart { // lbl_80195D40
+class AShadowManagerViewPart { // g_pShadowManager
 public:
     TUINT8 m_aUnk00[0x1C];
     virtual ~AShadowManagerViewPart();
@@ -46,27 +46,27 @@ public:
     TUINT8 m_aUnk00[0x1210];
     virtual ~APowerupEffectManagerView();
 };
-class ASpawnRingManagerView { // lbl_80195DA8
+class ASpawnRingManagerView { // g_pSpawnRingManager
 public:
     TUINT8 m_aUnk00[0x5F4];
     virtual ~ASpawnRingManagerView();
 };
-class AExplosionManagerView { // lbl_80195DB8
+class AExplosionManagerView { // g_pExplosionManager
 public:
     TUINT8 m_aUnk00[0x610];
     virtual ~AExplosionManagerView();
 };
 
 extern AIceCubeManagerView *g_pIceCubeManager __asm__("g_pIceCubeManager");
-extern ACrystalPoolView *lbl_7F1FBFBC __asm__("_t10TSingleton1Z12ACrystalPool.ms_pSingleton");
-extern AWaterSplashManagerView *lbl_80195D60 __asm__("_t10TSingleton1Z19AWaterSplashManager.ms_pSingleton");
+extern ACrystalPoolView *g_pCrystalPool __asm__("_t10TSingleton1Z12ACrystalPool.ms_pSingleton");
+extern AWaterSplashManagerView *g_pWaterSplashManager __asm__("_t10TSingleton1Z19AWaterSplashManager.ms_pSingleton");
 extern AFollowerEffectManagerView *g_pFollowerEffectManager __asm__("g_pFollowerEffectManager");
-extern AGlowManagerViewPart *lbl_80195D48 __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
-extern AShadowManagerViewPart *lbl_80195D40 __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
-extern APowerupEffectManagerView *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");
-extern ASpawnRingManagerView *lbl_80195DA8 __asm__("_t10TSingleton1Z17ASpawnRingManager.ms_pSingleton");
-extern AExplosionManagerView *lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
-extern AWeatherManager *lbl_80195DC0 __asm__("_t10TSingleton1Z15AWeatherManager.ms_pSingleton");
+extern AGlowManagerViewPart *g_pGlowManager __asm__("_t10TSingleton1Z12AGlowManager.ms_pSingleton");
+extern AShadowManagerViewPart *g_pShadowManager __asm__("_t10TSingleton1Z14AShadowManager.ms_pSingleton");
+extern APowerupEffectManagerView *g_pPowerupEffectManager __asm__("_t10TSingleton1Z21APowerupEffectManager.ms_pSingleton");
+extern ASpawnRingManagerView *g_pSpawnRingManager __asm__("_t10TSingleton1Z17ASpawnRingManager.ms_pSingleton");
+extern AExplosionManagerView *g_pExplosionManager __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
+extern AWeatherManager *g_pWeatherManager __asm__("_t10TSingleton1Z15AWeatherManager.ms_pSingleton");
 
 void *AShadowManager_Construct(void *) __asm__("__14AShadowManager");
 void *AGlowManager_Construct(void *) __asm__("__12AGlowManager");
@@ -110,34 +110,34 @@ AEffectManagers::AEffectManagers()
 AEffectManagers::~AEffectManagers()
 {
     delete g_pIceCubeManager;
-    delete lbl_7F1FBFBC;
-    delete lbl_80195D60;
+    delete g_pCrystalPool;
+    delete g_pWaterSplashManager;
     delete g_pFollowerEffectManager;
-    delete lbl_80195D48;
-    delete lbl_80195D40;
-    delete lbl_7F1F9CB0;
-    delete lbl_80195DA8;
-    delete lbl_80195DB8;
-    delete lbl_80195DC0;
+    delete g_pGlowManager;
+    delete g_pShadowManager;
+    delete g_pPowerupEffectManager;
+    delete g_pSpawnRingManager;
+    delete g_pExplosionManager;
+    delete g_pWeatherManager;
     AEffectManagers::ms_pSingleton = TNULL;
 }
 
 void AEffectManagers::UpdateManagers(TFLOAT a_fDeltaTime)
 {
-    Update(lbl_80195D40);
-    UpdateGlows(lbl_80195D48, a_fDeltaTime);
-    AWaterSplashManager_Update(lbl_80195D60, a_fDeltaTime);
-    UpdateCrystals(lbl_7F1FBFBC, a_fDeltaTime);
+    Update(g_pShadowManager);
+    UpdateGlows(g_pGlowManager, a_fDeltaTime);
+    AWaterSplashManager_Update(g_pWaterSplashManager, a_fDeltaTime);
+    UpdateCrystals(g_pCrystalPool, a_fDeltaTime);
     AIceCubeManager_Update(g_pIceCubeManager, a_fDeltaTime);
-    Update(lbl_7F1F9CB0, a_fDeltaTime);
-    UpdateRats(lbl_80195DA8, a_fDeltaTime);
-    UpdateExplosions(lbl_80195DB8, a_fDeltaTime);
-    UpdateWeather(lbl_80195DC0, a_fDeltaTime);
+    Update(g_pPowerupEffectManager, a_fDeltaTime);
+    UpdateRats(g_pSpawnRingManager, a_fDeltaTime);
+    UpdateExplosions(g_pExplosionManager, a_fDeltaTime);
+    UpdateWeather(g_pWeatherManager, a_fDeltaTime);
 }
 
 void AEffectManagers::UpdateManagerBillboards()
 {
     UpdateFollowers(g_pFollowerEffectManager);
-    UpdateGlowBillboards(lbl_80195D48);
-    UpdateExplosionBillboards(lbl_80195DB8);
+    UpdateGlowBillboards(g_pGlowManager);
+    UpdateExplosionBillboards(g_pExplosionManager);
 }

@@ -53,7 +53,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fUpgradeMeter += 2.0f * a_fDeltaTime;
         TMath_NormaliseAngle(&m_fUpgradeMeter);
 
-        TFLOAT fValue = (Unk7F312390(m_fUpgradeMeter) + 1.0f) * 0.5f;
+        TFLOAT fValue = (cosf(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
         fValue = TMath::Max(fFloor, fValue);
         m_pBackground->m_iColour = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
@@ -331,7 +331,7 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
     this->m_pMaterial = pEntry->m_pMaterial;
     *a_pfValue = 0.0f;
     // A grey from the helper (alpha 1.0f): its 1.0f is pooled before 255.0f.
-    TFLOAT fShade = Unk7F312390(0.0f);
+    TFLOAT fShade = cosf(0.0f);
     this->m_iColour = Unk7F211480Colour(fShade, fShade, fShade, 1.0f);
 
     TFLOAT fX = fWidth * 0.5f;

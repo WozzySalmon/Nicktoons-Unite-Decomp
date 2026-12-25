@@ -25,7 +25,7 @@ extern AParticleEmitter *g_pEntityShadowEmitter __asm__("g_pEntityShadowEmitter"
 extern TPString8 g_strPooledShadow __asm__("g_strPooledShadow");
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
+TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
@@ -118,9 +118,9 @@ void AEntityShadow::Update()
                             m_pParticle->SetPositionRef(vGround);
                             ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                             TVector4 vNormal = GetHitNormal(pHitData);
-                            TFLOAT fAngleX = Unk7F311380(-vNormal.z);
+                            TFLOAT fAngleX = asinf(-vNormal.z);
                             TMath::Clip(fAngleX, -s_fMaxTilt, s_fMaxTilt);
-                            TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
+                            TFLOAT fAngleZ = asinf(-vNormal.x);
                             TMath::Clip(fAngleZ, -s_fMaxTilt, s_fMaxTilt);
                             m_pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
                             m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));

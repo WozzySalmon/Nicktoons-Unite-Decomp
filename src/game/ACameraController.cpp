@@ -27,16 +27,16 @@
 #include "game/ACollisionManager2.h"
 #include "toshi/TGUIScreen.h"
 
-extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
+extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
-// The GUI system (AGUISystem, the object in lbl_801956D8); its 0x4 is the screen.
+// The GUI system (AGUISystem, the object in g_pGUISystem); its 0x4 is the screen.
 class AGUISystemScreenView {
 public:
     TUINT8 m_aUnk00[4];
     TGUIScreen *m_pScreen; // 0x4
 };
 
-extern AGUISystemScreenView *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
+extern AGUISystemScreenView *g_pGUISystem __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 
 void TeleportAIPlayers(APlayerManager *a_pPlayers) __asm__("TeleportAIPlayers__14APlayerManager");
 
@@ -73,7 +73,7 @@ public:
 
 extern const TFLOAT g_fMaxFloat;
 
-extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 
 // AVibrationManager::PlayByStrength, which returns the rumble handle.
 TINT AVibrationManager_PlayByStrength(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("PlayByStrength__17AVibrationManageriiiii");
@@ -440,14 +440,14 @@ void ACameraController::SetMode(TINT a_iMode)
     switch (a_iMode) {
     case 0:
     case 5:
-        lbl_801956D8->m_pScreen->SetPointerVisible(0);
+        g_pGUISystem->m_pScreen->SetPointerVisible(0);
         break;
     case 2:
         m_iTeleported = 1;
-        lbl_801956D8->m_pScreen->SetPointerVisible(1);
+        g_pGUISystem->m_pScreen->SetPointerVisible(1);
         break;
     default:
-        lbl_801956D8->m_pScreen->SetPointerVisible(1);
+        g_pGUISystem->m_pScreen->SetPointerVisible(1);
         break;
     }
     if (m_iMode != 4)
@@ -712,11 +712,11 @@ void ACameraController::ApplyShakes()
             vDelta.z = vDelta.z - vCamera.z;
             TFLOAT fMagnitudeSq = vDelta.MagnitudeSq();
             if (fMagnitudeSq < pShake->m_fDurationSq) {
-                TFLOAT fDistance = fn_7F312088(fMagnitudeSq);
+                TFLOAT fDistance = __ieee754_sqrtf(fMagnitudeSq);
                 if (fDistance < pShake->m_fNearDistance)
                     fTotal += pShake->m_fValue;
                 else
-                    fTotal += pShake->m_fValue * fn_7F312088(1.0f - (fDistance - pShake->m_fNearDistance) / (pShake->m_fFarDistance - pShake->m_fNearDistance));
+                    fTotal += pShake->m_fValue * __ieee754_sqrtf(1.0f - (fDistance - pShake->m_fNearDistance) / (pShake->m_fFarDistance - pShake->m_fNearDistance));
             }
         }
         TRandom &rRandom = TSingleton<ARandom>::ms_pSingleton->m_oRandom;
@@ -835,7 +835,7 @@ TFLOAT ACameraController::GetViewRadius()
 {
     TFLOAT fAngle = ((ACamera *)m_pCamera)->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fDistance = TVector4::Distance(m_vEye, m_vLookAt);
-    return fn_7F3125F4(fAngle) * fDistance * lbl_80195988;
+    return tanf(fAngle) * fDistance * lbl_80195988;
 }
 
 const TVector4 *ACameraController::GetLookAt() { return &m_vLookAt; }
@@ -921,14 +921,14 @@ TFLOAT ACameraController::GetFarViewRadius()
 {
     TFLOAT fAngle = ((ACamera *)m_pCamera)->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fDistance = TVector4::Distance(m_vEye, m_vLookAt);
-    return fn_7F3125F4(fAngle) * fDistance * lbl_80195990;
+    return tanf(fAngle) * fDistance * lbl_80195990;
 }
 
 TFLOAT ACameraController::GetExactViewRadius()
 {
     TFLOAT fAngle = ((ACamera *)m_pCamera)->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fDistance = TVector4::Distance(m_vEye, m_vLookAt);
-    return fn_7F3125F4(fAngle) * fDistance;
+    return tanf(fAngle) * fDistance;
 }
 
 // The original has two unread words here, 0x20000000 and 0x40000000, the

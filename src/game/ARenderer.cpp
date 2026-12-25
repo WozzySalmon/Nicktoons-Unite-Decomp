@@ -30,7 +30,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/TUnk7F311134.h"
+#include "game/ArcCosine.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -115,8 +115,6 @@ void Update(AModelManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__13A
 void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Render__21AMultiViewportManager");
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
-
-extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 
 void DestroyMaterials() __asm__("DestroyMaterials__13AModelManager");
 
@@ -657,7 +655,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
         TVector4 vSide;
         vSide.CrossProduct(vFlat, vForward);
         TFLOAT fSide = vSide.DotProduct3(vDown);
-        TFLOAT fAngle = Unk7F311134(fCos) * TMath::Sign(fSide);
+        TFLOAT fAngle = acosf(fCos) * TMath::Sign(fSide);
         if (fAngle >= -fMaxLeft && fAngle <= fMaxRight) {
             bInX = TTRUE;
             a_pScreen->x = (fWidth * fAngle / fHalfFOV + fWidth) * 0.5f;
@@ -672,7 +670,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
 
         TFLOAT fCosY = TVector4::DotProduct3(vFlat, vDelta);
         TMath::Clip(fCosY, -1.0f, 1.0f);
-        TFLOAT fAngleY = Unk7F311134(fCosY) * TMath::Sign(-fUp);
+        TFLOAT fAngleY = acosf(fCosY) * TMath::Sign(-fUp);
         if (fAngleY >= -fMaxTop && fAngleY <= fMaxBottom) {
             bInY = TTRUE;
             a_pScreen->y = (fHeight * fAngleY / fHalfFOVY + fHeight) * 0.5f;

@@ -151,8 +151,6 @@ public:
 
 extern void *lbl_80195E70 __asm__("lbl_80195E70");
 
-extern const TFLOAT lbl_800A54E8 __asm__("lbl_800A54E8");
-
 extern TINT lbl_80195DF4 __asm__("lbl_80195DF4");
 
 extern TFLOAT lbl_80195DF8 __asm__("lbl_80195DF8");

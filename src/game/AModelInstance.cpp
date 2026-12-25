@@ -30,7 +30,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/TUnk7F311134.h"
+#include "game/ArcCosine.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -78,10 +78,6 @@ static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_r
 {
     return a_rPlane.x * a_rPoint.x + a_rPlane.y * a_rPoint.y + a_rPlane.z * a_rPoint.z - a_rPlane.w;
 }
-
-TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
-
-TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 

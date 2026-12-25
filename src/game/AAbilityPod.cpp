@@ -37,7 +37,7 @@
 extern T2GlobalAllocator g_oGlobalAllocator;
 extern TINT GetWeaponByName(const char *a_szName) __asm__("GetWeaponByName__FPCc");
 extern void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
-extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
+extern TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 extern TPString8 s_strWidth __asm__("g_strAbilityPodChargeDp");
 extern TPString8 s_strAbilityPodChargeDP __asm__("g_strAbilityPodChargeJn");

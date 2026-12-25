@@ -6,7 +6,7 @@
 #include "toshi/TSingleton.h"
 
 // A 0x5F8-byte manager of ten small actors, a TSingleton (pointer at
-// lbl_80195DA8): the data ends at 0x5F4, where GCC puts the vtable pointer
+// g_pSpawnRingManager): the data ends at 0x5F4, where GCC puts the vtable pointer
 // for the virtual destructor.
 class ASpawnRingManager : public TSingleton<ASpawnRingManager> {
 public:

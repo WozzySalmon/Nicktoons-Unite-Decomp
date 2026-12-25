@@ -6,8 +6,8 @@
 #include "toshi/TMath.h"
 
 
-extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
+extern "C" TFLOAT cosf(TFLOAT a_fValue);
 
 
 // Makes the three arrays hold pages for m_uiCount particles; the count is cut
@@ -48,8 +48,8 @@ TBOOL APagedParticles::Update(TFLOAT a_fDeltaTime)
         m_oPositions[i] = m_vEmitPosition;
         TFLOAT fIndex = i;
         m_oPositions[i].y -= fIndex;
-        m_oPositions[i].x += fn_7F312518(fIndex);
-        m_oPositions[i].z += fn_7F312390(fIndex);
+        m_oPositions[i].x += sinf(fIndex);
+        m_oPositions[i].z += cosf(fIndex);
         m_oAges[i] = 0.8f;
         m_oColours[i] = Unk7F211480Colour(0.5f, 0.5f, 0.9f, 0.5f);
     }

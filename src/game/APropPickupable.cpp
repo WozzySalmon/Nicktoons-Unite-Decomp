@@ -35,7 +35,7 @@ TDEFINE_CLASS(APropPickupable, AWorldPropAnimated, 0x10000, 16);
 
 extern TQuaternion g_oIdentityQuat;
 
-extern TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+extern TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
 // The static initialiser builds this search volume from (4, -8, 4, 1).
@@ -303,7 +303,7 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
                 TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) < 0.25f)
                 bFound = TTRUE;
             if (bFound) {
-                TFLOAT fTime = Unk7F312088(2.0f * TMath::Abs(GetTranslation().y - pEntity->GetTranslation().y) / m_fObjectWeight);
+                TFLOAT fTime = sqrtf(2.0f * TMath::Abs(GetTranslation().y - pEntity->GetTranslation().y) / m_fObjectWeight);
                 m_vPropVelocity = pEntity->m_vTranslation - m_vTranslation;
                 m_vPropVelocity.y = 0.0f;
                 m_vPropVelocity.Divide(fTime);

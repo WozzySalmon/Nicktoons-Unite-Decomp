@@ -27,7 +27,7 @@ extern TPString8 g_strPooferStarExplosion __asm__("g_strPooferStarExplosion");
 extern TPString8 g_strStarsShield __asm__("g_strStarsShield");
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 
@@ -96,7 +96,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
     m_fAnimationTime += a_fDeltaTime;
     if (m_pGlowModel) {
         TFLOAT fAngle = g_fTwoPi * 0.5f;
-        TFLOAT fValue = (Unk7F312518(m_fAnimationTime * fAngle) + 1.0f) * 0.5f;
+        TFLOAT fValue = (sinf(m_fAnimationTime * fAngle) + 1.0f) * 0.5f;
         m_pGlowModel->SetOpacity(LERP(0.8f, 1.0f, 1.0f - fValue));
         TFLOAT fScale = LERP(1.0f, 1.2f, fValue);
         m_pGlowModel->m_vScale.Set(fScale, fScale, fScale, 1.0f);

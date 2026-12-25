@@ -12,7 +12,7 @@ class TCameraObject;
 class TRenderInterface;
 
 // tanf, in the C library at the end of vmtext.bin.
-extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
+extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 // The renderer's state for one view (0x3D0 bytes), as in OpenBarnyard's
 // TRenderContext without the light IDs and the lighting bounds. The code is
@@ -63,7 +63,7 @@ public:
         void SetFromFOV(TFLOAT a_fViewportWidth, TFLOAT a_fViewportHeight, TFLOAT a_fFOV, TFLOAT a_fNearPlane,
                         TFLOAT a_fFarPlane)
         {
-            TFLOAT fTan = fn_7F3125F4(a_fFOV * 0.5f);
+            TFLOAT fTan = tanf(a_fFOV * 0.5f);
             TFLOAT fHalfWidth = a_fViewportWidth * 0.5f;
             TFLOAT fHalfHeight = a_fViewportHeight * 0.5f;
             TFLOAT fProj = fHalfHeight / fTan;

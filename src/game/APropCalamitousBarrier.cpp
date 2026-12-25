@@ -16,7 +16,7 @@
 #include "game/APropCalamitousBarrier.h"
 #include "game/ACameraCollisionEdge.h"
 
-extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
+extern TFLOAT sinf(TFLOAT a_fUnk) __asm__("sinf");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
@@ -137,7 +137,7 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
 
     if (m_ucEntityBits & 0x10) {
         m_fCycleTime += a_fDeltaTime;
-        TFLOAT fAlpha = Unk7F312518(m_fCycleTime * g_fTwoPi * m_fFadeCycleTime) + 1.0f;
+        TFLOAT fAlpha = sinf(m_fCycleTime * g_fTwoPi * m_fFadeCycleTime) + 1.0f;
         fAlpha *= 0.5f;
         fAlpha = fAlpha * (m_fAlphaRangeMax - m_fAlphaRangeMin) + m_fAlphaRangeMin;
         if (fAlpha > fMaxAlpha)

@@ -237,7 +237,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
             static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->GetCurrentSpeed();
             pProjectile->Start(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
         }
-        static TFLOAT s_fUnk = Unk7F312390(
+        static TFLOAT s_fUnk = cosf(
             AGameplayData::ms_pSingleton->m_pAiming->m_fAirBlasterAngle * 0.017453294f);
         TINT iMode = 1;
         if (m_iState == 2)

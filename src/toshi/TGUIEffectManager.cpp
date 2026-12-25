@@ -10,8 +10,8 @@
 
 // The math functions of the C runtime, as in src/toshi/TGUITextureAnimation.cpp
 // and src/toshi/TVector4.cpp: sinf and fmodf.
-TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
-TFLOAT fmodf(TFLOAT a_fA, TFLOAT a_fB) __asm__("fn_7F3117CC");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
+TFLOAT fmodf(TFLOAT a_fA, TFLOAT a_fB) __asm__("__ieee754_fmodf");
 extern const TFLOAT g_fPi; // pi (0x40490FDB), as in src/toshi/TVector4.cpp
 
 // The three functions have the same layout and the same Deserialise and

@@ -147,9 +147,9 @@ void AWeaponFoamGloves::SetGloveScale(TFLOAT a_fScale)
 
 void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
-    // The aim limit: fn_7F312390 of the tuning angle (degrees to radians), worked out once.
+    // The aim limit: cosf of the tuning angle (degrees to radians), worked out once.
     if (s_iFoamGlovesAimInitialised == 0) {
-        s_fFoamGlovesAimCache = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGlovesAngle * 0.017453294f);
+        s_fFoamGlovesAimCache = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fGlovesAngle * 0.017453294f);
         s_iFoamGlovesAimInitialised = 1;
     }
     TINT iEquipped = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(7), 7);

@@ -11,7 +11,7 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern AModelLighting *lbl_80195844 __asm__("_t10TSingleton1Z14AModelLighting.ms_pSingleton");
+extern AModelLighting *g_pModelLighting __asm__("_t10TSingleton1Z14AModelLighting.ms_pSingleton");
 
 typedef AModelManager::ModelMap ModelMap;
 
@@ -25,8 +25,8 @@ AModelManager::AModelManager()
 AModelManager::~AModelManager()
 {
     delete AStaticMeshManager::ms_pSingleton;
-    if (lbl_80195844)
-        lbl_80195844->Destruct(3);
+    if (g_pModelLighting)
+        g_pModelLighting->Destruct(3);
     UnloadAll();
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
     pRender->FlushDyingResources();
@@ -230,7 +230,7 @@ void AModelManager::Update(TFLOAT a_fUnk)
             it->m_Second->UpdateInstances(a_fUnk);
         ++it;
     }
-    lbl_80195844->UpdateModels();
+    g_pModelLighting->UpdateModels();
 }
 
 void AModelManager::Render()

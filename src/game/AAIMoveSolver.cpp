@@ -13,8 +13,8 @@
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 // sinf and cosf of the game's maths library.
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // The weight range of each constraint type: { weight 0, weight 1 }.
 static const TFLOAT s_aContraintTypeWeights[3][2] = {
@@ -180,13 +180,13 @@ TINT AAIMoveSolver::DirectionToYaw(const TVector4 &a_rcDirection)
 TVector4 AAIMoveSolver::YawToDirection(TINT a_iYaw)
 {
     TFLOAT fAngle = TFLOAT(a_iYaw) * 0.017453294f;
-    return TVector4(Unk7F312518(fAngle), 0.0f, Unk7F312390(fAngle), 1.0f);
+    return TVector4(sinf(fAngle), 0.0f, cosf(fAngle), 1.0f);
 }
 
 TVector4 AAIMoveSolver::YawToDirection(TFLOAT a_fYaw)
 {
     TFLOAT fAngle = a_fYaw * 0.017453294f;
-    return TVector4(Unk7F312518(fAngle), 0.0f, Unk7F312390(fAngle), 1.0f);
+    return TVector4(sinf(fAngle), 0.0f, cosf(fAngle), 1.0f);
 }
 
 TFLOAT AAIMoveSolver::YawDelta(TFLOAT a_fYaw1, TFLOAT a_fYaw2)

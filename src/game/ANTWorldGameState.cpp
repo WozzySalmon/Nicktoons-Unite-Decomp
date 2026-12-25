@@ -10,7 +10,7 @@
 // The 1/60f multiplier in the preceding unit's .rodata.
 extern const TFLOAT lbl_800529CC[];
 
-extern ASoundManagerView *lbl_80195730 __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
+extern ASoundManagerView *g_pSoundManager __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 
 TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
@@ -29,7 +29,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
                 ShowHUD();
                 goto end;
             }
-            lbl_80195730->PlayCue(1);
+            g_pSoundManager->PlayCue(1);
         }
     }
 

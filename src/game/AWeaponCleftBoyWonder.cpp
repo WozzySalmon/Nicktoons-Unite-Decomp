@@ -30,7 +30,7 @@ static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 extern const TFLOAT g_fPi;
 
 // Pooled names (AApplication's table in game/APooledStrings.cpp).
@@ -110,20 +110,20 @@ void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TFLOAT fDot;
     if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strSlamFireO.m_oString) == 1) {
         iMode = 0x15;
-        static TFLOAT s_fSlamDot = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftSlamAngle * 0.017453294f);
+        static TFLOAT s_fSlamDot = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftSlamAngle * 0.017453294f);
         fDot = s_fSlamDot;
         fDist = AGameplayData::ms_pSingleton->m_pAiming->m_fCleftSlamReach;
     } else if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo1.m_oString) == 1 ||
                static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo1O.m_oString) == 1) {
         iMode = 0x12;
-        static TFLOAT s_fCombo1Dot = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftAngle1 * 0.017453294f);
+        static TFLOAT s_fCombo1Dot = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftAngle1 * 0.017453294f);
         fDot = s_fCombo1Dot;
         fDist = AGameplayData::ms_pSingleton->m_pAiming->m_fCleftReach1;
         ShowTrail(0);
     } else if (static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo2.m_oString) == 1 ||
                static_cast<AAnimatableObject *>(GetWeaponModel())->IsPlayingAnimation(s_strCombo2O.m_oString) == 1) {
         iMode = 0x13;
-        static TFLOAT s_fCombo2Dot = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftAngle2 * 0.017453294f);
+        static TFLOAT s_fCombo2Dot = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fCleftAngle2 * 0.017453294f);
         fDot = s_fCombo2Dot;
         fDist = AGameplayData::ms_pSingleton->m_pAiming->m_fCleftReach2;
         ShowTrail(1);

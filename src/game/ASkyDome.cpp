@@ -31,7 +31,7 @@
 #include "game/AParticleQuadBatch.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/TUnk7F311134.h"
+#include "game/ArcCosine.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -67,9 +67,9 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf");
 
-TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fAngle) __asm__("sinf");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
@@ -170,11 +170,11 @@ void ASkyDome::Init(const TCHAR *a_szPath)
         TFLOAT fHeight = fRow * m_fHeight;
         if (iRow == 0)
             fHeight = -35.0f;
-        TFLOAT fRadius = Unk7F312390(fRow * g_fHalfPi) * m_fRadius;
+        TFLOAT fRadius = cosf(fRow * g_fHalfPi) * m_fRadius;
         TFLOAT fAngle = 0.0f;
         for (TINT iColumn = 0; iColumn < m_iColumns; iColumn++) {
-            m_pVertices[i].x = Unk7F312518(fAngle) * fRadius;
-            m_pVertices[i].y = Unk7F312390(fAngle) * fRadius;
+            m_pVertices[i].x = sinf(fAngle) * fRadius;
+            m_pVertices[i].y = cosf(fAngle) * fRadius;
             m_pVertices[i].z = fHeight;
             fAngle += fStep;
             i++;

@@ -48,11 +48,7 @@ extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 
 extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
-
 void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
-
-extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
 
 // Mixes two packed colours' channel (shifted right by a_iShift) 255/256 of
 // the way from a_uiFrom to a_uiTo.

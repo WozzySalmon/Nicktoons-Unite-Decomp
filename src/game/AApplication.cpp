@@ -123,7 +123,7 @@ public:
     TGenericEmitter m_oUnk04; // 0x4
     TScheduler *m_pUnk10;
 };
-extern TKernelInterfaceView *lbl_8019606C __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
+extern TKernelInterfaceView *g_pKernelInterface __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
 #define UNK_SINGLETON_STATICS(NAME, LABEL)                                \
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
@@ -454,9 +454,9 @@ void AApplication::InitApp()
     if (bGui == TTRUE && bMusic == TTRUE)
         ASoundManagerView::GetSingleton()->UpdateSampleFrequencies(pGui);
 
-    lbl_8019606C->m_pUnk10->Unk7F295DE0();
+    g_pKernelInterface->m_pUnk10->Unk7F295DE0();
     new AMusicManager;
-    m_unkD4.Connect(&lbl_8019606C->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
+    m_unkD4.Connect(&g_pKernelInterface->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_iInitialised = 1;
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
@@ -507,7 +507,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         a_fDeltaTime = m_fMaxFrameTime;
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
-    m_fTotalTime = lbl_8019606C->m_pUnk10->m_TotalTime;
+    m_fTotalTime = g_pKernelInterface->m_pUnk10->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (!m_iFirstUpdateDone) {
@@ -669,7 +669,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pMoviePlayer;
             m_pMoviePlayer = TNULL;
         }
-        lbl_8019606C->m_pUnk10->DestroyAllTasks();
+        g_pKernelInterface->m_pUnk10->DestroyAllTasks();
         fn_7F2BA7F0();
         DestroyTGUIManager();
         if (m_pRenderer) {

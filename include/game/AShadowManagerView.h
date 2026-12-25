@@ -6,7 +6,7 @@
 
 class ANTCharEntity;
 
-// Placeholder for the object whose pointer is at lbl_80195D40. Only the
+// Placeholder for the object whose pointer is at g_pShadowManager. Only the
 // function APickupSolid's constructor calls on it is known; its own unit is
 // still the original's code. The name is the singleton's address.
 class AShadowManagerView {

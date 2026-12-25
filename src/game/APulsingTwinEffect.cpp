@@ -40,8 +40,6 @@ extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
 
 extern AGameplayData *g_pGameplayData __asm__("g_pGameplayData");
 
-extern const TFLOAT lbl_8009AC5C;
-
 extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
 
 extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
@@ -61,8 +59,6 @@ void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AMo
 extern const TFLOAT g_fTwoPi;
 
 extern const TFLOAT g_fPi;
-
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 
 extern const TFLOAT g_fHalfPi;
 

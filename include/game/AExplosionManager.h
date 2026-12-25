@@ -9,7 +9,7 @@
 
 class TPString8;
 
-// A TSingleton (pointer at lbl_80195DB8) with eight rats. Its unit is still the
+// A TSingleton (pointer at g_pExplosionManager) with eight rats. Its unit is still the
 // original's code, so its effect-creating function keeps its address's name.
 // Both APropCrockerValve and AProjectilePopperMine call it.
 class AExplosionManager : public TSingleton<AExplosionManager> {

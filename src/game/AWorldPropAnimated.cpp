@@ -21,7 +21,7 @@
 
 extern const TFLOAT g_fTwoPi; // 2 pi
 
-TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
+TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf"); // cos
 
 TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -207,12 +207,12 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
         }
         if (bNear == TTRUE) {
             m_fGlowTime += a_fDeltaTime;
-            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * g_fTwoPi)) * 0.5f;
+            TFLOAT fGlow = (1.0f - cosf(m_fGlowTime * g_fTwoPi)) * 0.5f;
             TVector4 vColour = lbl_8012A6E0 * fGlow;
             m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
         } else if (m_fGlowTime != 0.0f) {
             m_fGlowTime += a_fDeltaTime;
-            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * g_fTwoPi)) * 0.5f;
+            TFLOAT fGlow = (1.0f - cosf(m_fGlowTime * g_fTwoPi)) * 0.5f;
             if (fGlow <= 0.1f) {
                 m_fGlowTime = 0.0f;
                 return;

@@ -38,11 +38,7 @@
 #define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
-extern const TFLOAT lbl_80050090[];
 extern const TFLOAT g_fEpsilon;
-extern const TFLOAT lbl_80050088[];
-extern const TFLOAT lbl_8005008C[];
-extern const TFLOAT lbl_80050420[];
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iUnk)

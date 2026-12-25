@@ -29,7 +29,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/TUnk7F311134.h"
+#include "game/ArcCosine.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"

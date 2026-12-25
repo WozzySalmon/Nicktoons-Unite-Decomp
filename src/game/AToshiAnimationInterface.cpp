@@ -18,7 +18,7 @@
 #include "game/ANamedAnimation.h"
 #include "game/ANamedAnimationSet.h"
 
-extern "C" TFLOAT fn_7F3117CC(TFLOAT a_fX, TFLOAT a_fY);
+extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
 
 // A shared 0.0f in .sdata2.
 extern const TFLOAT g_fEpsilon;
@@ -344,7 +344,7 @@ TBOOL AToshiAnimationInterface::IsAnimLoopEnding(AToshiAnimationRef *a_pRef, TFL
 {
     TFLOAT fDuration = GetAnimDuration(a_pRef);
     TFLOAT fTime = GetRefTime(a_pRef);
-    return fn_7F3117CC(fTime / fDuration, 1.0f) * fDuration + a_fDeltaTime >= fDuration;
+    return __ieee754_fmodf(fTime / fDuration, 1.0f) * fDuration + a_fDeltaTime >= fDuration;
 }
 
 TAnimation *AToshiAnimationInterface::PlayAnimImpl(ANamedAnimation *a_pAnimation, TFLOAT a_fWeight, AToshiAnimationRef *a_pRef)

@@ -5,7 +5,7 @@
 #include "toshi/TVector2.h"
 
 // sqrtf and TMath::SinCos (not identified yet).
-extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 const TVector2 TVector2::VEC_ZERO(0, 0);
@@ -16,7 +16,7 @@ const TVector2 TVector2::VEC_NEGY(0, -1);
 
 TFLOAT TVector2::Magnitude() const
 {
-    return fn_7F312088(x * x + y * y);
+    return __ieee754_sqrtf(x * x + y * y);
 }
 
 void TVector2::Divide(TFLOAT a_fScalar)
@@ -29,7 +29,7 @@ void TVector2::Divide(TFLOAT a_fScalar)
 void TVector2::Normalize()
 {
     if (MagnitudeSq() != 0.0f) {
-        TFLOAT fMagnitude = 1.0f / fn_7F312088(MagnitudeSq());
+        TFLOAT fMagnitude = 1.0f / __ieee754_sqrtf(MagnitudeSq());
         Set(x * fMagnitude, y * fMagnitude);
     } else {
         Set(1.0f, 0.0f);
@@ -43,7 +43,7 @@ TFLOAT TVector2::NormalizeMag()
         Set(1.0f, 0.0f);
         return 0.0f;
     }
-    TFLOAT fOneOverMag = 1.0f / fn_7F312088(fMagSq);
+    TFLOAT fOneOverMag = 1.0f / __ieee754_sqrtf(fMagSq);
     Set(x * fOneOverMag, y * fOneOverMag);
     return 1.0f / fOneOverMag;
 }
@@ -78,7 +78,7 @@ void TVector2::ClampMagnitude(TFLOAT a_fMaxMagnitude)
     TFLOAT fMagSq = x * x + y * y;
     if (fMagSq <= a_fMaxMagnitude * a_fMaxMagnitude)
         return;
-    TFLOAT fScale = a_fMaxMagnitude / fn_7F312088(fMagSq);
+    TFLOAT fScale = a_fMaxMagnitude / __ieee754_sqrtf(fMagSq);
     x *= fScale;
     y *= fScale;
 }

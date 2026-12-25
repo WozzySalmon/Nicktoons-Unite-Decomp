@@ -35,31 +35,17 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
-extern TINT lbl_80197304 __asm__("lbl_80197304");
-
-extern TINT lbl_80197308 __asm__("lbl_80197308");
-
 extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
-extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
-
-extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
-
-extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
-
 extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
 static const AAmbientColour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
-
 void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
-
-extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
 
 AMultiViewportManager::AMultiViewportManager()
     : m_iNumViewports(0), m_iCurrentViewport(0)

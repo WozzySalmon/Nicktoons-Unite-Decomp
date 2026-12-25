@@ -12,8 +12,8 @@
 // functions only give those constants, in the original's order.
 
 // acosf, sinf and TMath::SinCos (not identified yet).
-extern "C" TFLOAT fn_7F311134(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
 void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // Three globals built in the file's static initialiser. The first is
@@ -151,10 +151,10 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
     TFLOAT fScale0;
     TFLOAT fScale1;
     if (1.0f - fDot > 0.001f) {
-        TFLOAT fOmega = fn_7F311134(fDot);
-        TFLOAT fOneOverSin = 1.0f / fn_7F312518(fOmega);
-        fScale0 = fn_7F312518((1.0f - a_fProgress) * fOmega) * fOneOverSin;
-        fScale1 = fn_7F312518(a_fProgress * fOmega) * fOneOverSin;
+        TFLOAT fOmega = __ieee754_acosf(fDot);
+        TFLOAT fOneOverSin = 1.0f / sinf(fOmega);
+        fScale0 = sinf((1.0f - a_fProgress) * fOmega) * fOneOverSin;
+        fScale1 = sinf(a_fProgress * fOmega) * fOneOverSin;
     } else {
         fScale0 = 1.0f - a_fProgress;
         fScale1 = a_fProgress;

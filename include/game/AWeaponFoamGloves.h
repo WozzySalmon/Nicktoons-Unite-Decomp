@@ -16,10 +16,10 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-// The one-argument declaration of fn_7F312390 from AWeaponGhostFist.h;
+// The one-argument declaration of cosf from AWeaponGhostFist.h;
 // the callee only reads f1. Including that header here would emit its
 // ribbon strings twice in this unit's .rodata.
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // Jimmy's foam gloves (0x74 bytes). No Toshi decomp has this class, so its
 // own functions keep their addresses' names. It keeps two glove models and

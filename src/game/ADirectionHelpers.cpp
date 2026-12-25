@@ -7,8 +7,8 @@
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TFLOAT GetAngleDegrees(TVector4 &a_rvDirection);
 TVector4 &GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fAngle);
@@ -28,8 +28,8 @@ TFLOAT GetAngleDegrees(TVector4 &a_rvDirection)
 TVector4 &GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fAngle)
 {
     TFLOAT fRadians = a_fAngle * 0.017453294f;
-    TFLOAT fSin = Unk7F312518(fRadians);
-    TFLOAT fCos = Unk7F312390(fRadians);
+    TFLOAT fSin = sinf(fRadians);
+    TFLOAT fCos = cosf(fRadians);
     a_rvOut.Set(fSin, 0.0f, fCos, 1.0f);
     return a_rvOut;
 }

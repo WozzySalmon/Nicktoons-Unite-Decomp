@@ -10,11 +10,11 @@
 #include "toshi/TVector4.h"
 
 // sqrtf, fmodf, sinf, cosf and atan2f (not identified yet).
-extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F3117CC(TFLOAT a_fX, TFLOAT a_fY);
-extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F3115AC(TFLOAT a_fY, TFLOAT a_fX);
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
+extern "C" TFLOAT cosf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_atan2f(TFLOAT a_fY, TFLOAT a_fX);
 
 static TSTRIPPED void TMath_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
 static TSTRIPPED void TMath_Stripped02(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
@@ -44,7 +44,7 @@ TINT TMath::RayVsCircle3D(const TVector3 &a_rcRayOrigin, const TVector3 &a_rcRay
     if (fDisc < 0.0f)
         return 0;
 
-    TFLOAT fRoot = fn_7F312088(fDisc);
+    TFLOAT fRoot = __ieee754_sqrtf(fDisc);
     a_rfNear = (-fB - fRoot) * 0.5f;
     a_rfFar = (-fB + fRoot) * 0.5f;
     return 2;
@@ -144,9 +144,9 @@ static TSTRIPPED void TMath_Stripped18(TFLOAT *a_pOut) { a_pOut[0] = 3.1415927f;
 void TMath::NormaliseAngle(TFLOAT &a_rfValue)
 {
     if (a_rfValue > PI)
-        a_rfValue = fn_7F3117CC(a_rfValue + PI, PI * 2) - PI;
+        a_rfValue = __ieee754_fmodf(a_rfValue + PI, PI * 2) - PI;
     else if (a_rfValue < -PI)
-        a_rfValue = fn_7F3117CC(a_rfValue - PI, PI * 2) + PI;
+        a_rfValue = __ieee754_fmodf(a_rfValue - PI, PI * 2) + PI;
 }
 
 void TMath::Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax)
@@ -223,15 +223,15 @@ TINT TMath::CeilToInt(TFLOAT a_fVal)
 
 void TMath::SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos)
 {
-    a_rfSin = fn_7F312518(a_fAngle);
-    a_rfCos = fn_7F312390(a_fAngle);
+    a_rfSin = sinf(a_fAngle);
+    a_rfCos = cosf(a_fAngle);
 }
 
 TFLOAT TMath::AngleBetweenXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
 {
     TFLOAT fDot = a_rcA.x * a_rcB.x + a_rcA.z * a_rcB.z;
     TFLOAT fCross = a_rcA.x * a_rcB.z - a_rcA.z * a_rcB.x;
-    return -fn_7F3115AC(fCross, fDot);
+    return -__ieee754_atan2f(fCross, fDot);
 }
 
 static TSTRIPPED void TMath_Stripped23(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
@@ -500,7 +500,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         const TVector3 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
 
         // Never read.
-        static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F312088(8.0f);
+        static TFLOAT s_fOneOverSqrt8 = 1.0f / __ieee754_sqrtf(8.0f);
 
         TVector4 vecMid;
         TVector4 vecStart;
@@ -826,9 +826,9 @@ TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TV
         if (a_pNumHits)
             *a_pNumHits = 2;
         if (a_pNearIntersection)
-            *a_pNearIntersection = (fn_7F312088(fDiscriminant) - fB) / (fA * 2.0f);
+            *a_pNearIntersection = (__ieee754_sqrtf(fDiscriminant) - fB) / (fA * 2.0f);
         if (a_pFarIntersection)
-            *a_pFarIntersection = (-fB - fn_7F312088(fDiscriminant)) / (fA * 2.0f);
+            *a_pFarIntersection = (-fB - __ieee754_sqrtf(fDiscriminant)) / (fA * 2.0f);
     }
 
     return TTRUE;
@@ -971,7 +971,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
             continue;
 
         // The circle where the sphere cuts that plane.
-        TFLOAT fCircleRadius = fn_7F312088(a_fRadius * a_fRadius - fEdgeDist * fEdgeDist);
+        TFLOAT fCircleRadius = __ieee754_sqrtf(a_fRadius * a_fRadius - fEdgeDist * fEdgeDist);
         TVector4 vecCircleCenter;
         vecCircleCenter.Set(a_rcCenter.AsVector3() - oEdgePlane.m_Normal * oEdgePlane.GetDistance(a_rcCenter));
         TVector4 vecClosest;

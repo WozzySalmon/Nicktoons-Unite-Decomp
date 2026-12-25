@@ -46,7 +46,7 @@ inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGU
     a_pContext->Imp_DrawFilledRectangle(a_roRect.m_iX, a_roRect.m_iY, a_roRect.GetRight(), a_roRect.GetBottom(), a_roColour);
 }
 
-// The object at lbl_801956D8+4: the screen dimensions at 0x6C/0x6E
+// The object at g_pGUISystem+4: the screen dimensions at 0x6C/0x6E
 // and the letterbox event emitter at 0xC0.
 class AGUIScreenView {
 public:
@@ -60,7 +60,7 @@ public:
     TGenericEmitter m_oDrawEmitter; // 0xC0
 };
 
-// The object in lbl_801956D8: the GUI manager (as in AGameState.cpp).
+// The object in g_pGUISystem: the GUI manager (as in AGameState.cpp).
 // AGUISystemView.h declares the same object with TUINT32 m_uiVisibilityMask when it is
 // included first; only one definition is active in a translation unit.
 #ifndef GAME_AGUISYSTEMVIEW_H

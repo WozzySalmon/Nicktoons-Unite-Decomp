@@ -11,30 +11,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 
-// The collision query object the game keeps in g_pCollisionQuery (0x24c bytes).
-// Its members are classes of the collision library that are still the
-// original's code, so they are raw storage here and their constructors and
-// destructors are called by address.
-void Unk7F2545B0(void *a_pThis) __asm__("fn_7F2545B0");
-
-void Unk7F2465C0(void *a_pThis) __asm__("fn_7F2465C0");
-
-void Unk7F2465FC(void *a_pThis, TINT a_iFlags) __asm__("fn_7F2465FC");
-
-void Unk7F25A8CC(void *a_pThis) __asm__("fn_7F25A8CC");
-
-void Unk7F25A924(void *a_pThis, TINT a_iFlags) __asm__("fn_7F25A924");
-
-void Unk7F246828(void *a_pThis) __asm__("fn_7F246828");
-
-void Unk7F246870(void *a_pThis, TINT a_iFlags) __asm__("fn_7F246870");
-
-void Unk7F24F460(void *a_pThis) __asm__("fn_7F24F460");
-
-void Unk7F24F49C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F24F49C");
-
-void Unk7F254618(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
-
 struct OpcodePoint {
     OpcodePoint() {}
     OpcodePoint(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) : m_fX(a_fX), m_fY(a_fY), m_fZ(a_fZ) {}
@@ -140,10 +116,6 @@ struct OpcodeMeshInterface {
     TINT m_iUnk8;
     TINT m_iUnkC;
 };
-
-void Unk7F251F1C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
-
-void Unk7F251DB0(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
 
 // The settings object the collision library's build takes (0x1C bytes).
 struct OpcodeCreate {
@@ -322,8 +294,6 @@ struct ACollisionQueryData {
 
 void ACollisionModelInstance_GetTransformForBone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
 
-void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
-
 // A triangle of a collision mesh as the ray test sees it: three vertices
 // at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
 struct ACollisionTriangle {
@@ -371,8 +341,6 @@ struct OpcodeBox {
     TFLOAT m_aCentre[3];
     TFLOAT m_aExtents[3];
 };
-
-void Unk7F2468BC(void *a_pBox, void *a_pUnk, OpcodeBox *a_pData, OpcodeModel *a_pMesh) __asm__("fn_7F2468BC");
 
 void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 

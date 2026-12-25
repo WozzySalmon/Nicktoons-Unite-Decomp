@@ -19,7 +19,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TStringManager.h"
 
-TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TBOOL ModelEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("ModelEventCallback__22ANTWorldEntityAnimatedPvN21");
 TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);

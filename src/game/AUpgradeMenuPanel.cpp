@@ -45,18 +45,18 @@ extern TCHAR g_apszFrameStyle[];
 extern TFLOAT g_fUnk80197494 __asm__("lbl_80197494");
 
 // The sine (main.dol's maths library).
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 // The element's size while it opens or closes: grows with the sine of the
 // angle at 0xE4.
 
 static inline void AUpgradeMenuPanel_Resize(AUpgradeMenuPanel *a_pThis)
 {
-    TFLOAT fGrowX = (Unk7F312518(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fTitleWidth * 0.9f;
-    TFLOAT fGrowY = (Unk7F312518(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fTitleHeight * 0.9f;
+    TFLOAT fGrowX = (sinf(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fTitleWidth * 0.9f;
+    TFLOAT fGrowY = (sinf(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fTitleHeight * 0.9f;
     a_pThis->m_pTitleBox->SetDimensions(a_pThis->m_fTitleWidth + fGrowX, a_pThis->m_fTitleHeight + fGrowY);
-    fGrowX = (Unk7F312518(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fFrameWidth * 0.9f;
-    fGrowY = (Unk7F312518(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fFrameHeight * 0.9f;
+    fGrowX = (sinf(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fFrameWidth * 0.9f;
+    fGrowY = (sinf(a_pThis->m_fGrowAngle) - 0.9f) * a_pThis->m_fFrameHeight * 0.9f;
     a_pThis->m_pFrame->SetDimensions(a_pThis->m_fFrameWidth + fGrowX, a_pThis->m_fFrameHeight + fGrowY);
 }
 

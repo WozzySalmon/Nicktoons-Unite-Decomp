@@ -758,7 +758,7 @@ void AAINetwork::DeleteAllLinks()
 // ends, DeleteIsolatedNodes) are in game/AConsoleVars.cpp.
 
 // sqrtf.
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 // a_rOut = a_rcVector rotated by a_rcMatrix, without the translation. The
 // code reads only these three arguments (TMatrix44.h declares it with the
@@ -1051,7 +1051,7 @@ void AAINetwork::PlaceNodeOnTriangle(TVector3 **a_ppVertices, const TMatrix44 &a
     TFLOAT fB = TVector3::Distance(*a_ppVertices[1], *a_ppVertices[2]);
     TFLOAT fC = TVector3::Distance(*a_ppVertices[2], *a_ppVertices[0]);
     TFLOAT fS = (fA + fB + fC) * 0.5f;
-    TFLOAT fArea = Unk7F312088(fS * (fS - fA) * (fS - fB) * (fS - fC));
+    TFLOAT fArea = sqrtf(fS * (fS - fA) * (fS - fB) * (fS - fC));
 
     const TFLOAT fThird = 1.0f / 3.0f;
     if (fArea > s_fMaxArea) {

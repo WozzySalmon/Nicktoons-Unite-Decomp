@@ -14,8 +14,6 @@
 // Other units' objects and functions, with only what this unit uses.
 
 
-extern ALoadingIcon *lbl_80195FFC;
-
 void SetTransform(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("SetTransform__12T2GUIElementfff");
 void FormatTags(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
 void FormatTagsValue(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");

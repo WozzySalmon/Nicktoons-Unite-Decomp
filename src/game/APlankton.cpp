@@ -73,7 +73,7 @@ TPString8Static s_strL8CS2 = "L8_CS2";
 
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
-extern AGameStateController *lbl_80195650 __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
+extern AGameStateController *g_pGameStateController __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
 extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
@@ -800,7 +800,7 @@ void APlankton::UpdateMinionSpawning(TFLOAT a_fDeltaTime)
 // them.
 static TSTRIPPED TFLOAT APlankton_StrippedConstants()
 {
-    return Unk7F312390(DegreesToRadians(50.0f)) * 3.2f;
+    return cosf(DegreesToRadians(50.0f)) * 3.2f;
 }
 
 // Animation events: "summon" turns the alarm light back off; a flinch
@@ -826,7 +826,7 @@ void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
 void APlankton::FireBeam()
 {
     if (lbl_801973F0 == 0) {
-        lbl_801973EC = Unk7F312390(DegreesToRadians(50.0f));
+        lbl_801973EC = cosf(DegreesToRadians(50.0f));
         lbl_801973F0 = 1;
     }
     TVector4 vSide;

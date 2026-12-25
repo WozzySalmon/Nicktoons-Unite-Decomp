@@ -58,7 +58,7 @@ extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi"); // 2 pi
 
 extern const TVector4 g_vPropPulseColour __asm__("g_vPropPulseColour"); // the glow colour
 
-TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
+TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf"); // cos
 
 extern TPString8 g_strAnimShake __asm__("g_strAnimShake");
 
@@ -95,7 +95,7 @@ TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi"); // an attack's damage
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088"); // sqrt
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf"); // sqrt
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 
@@ -527,11 +527,11 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         }
         if (bNear == TTRUE) {
             m_fGhostAlphaTime += a_fDeltaTime;
-            TVector4 vColour = g_vPropPulseColour * ((1.0f - Unk7F312390(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f);
+            TVector4 vColour = g_vPropPulseColour * ((1.0f - cosf(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f);
             m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
         } else if (m_fGhostAlphaTime != 0.0f) {
             m_fGhostAlphaTime += a_fDeltaTime;
-            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f;
+            TFLOAT fGlow = (1.0f - cosf(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f;
             if (fGlow <= 0.1f) {
                 m_fGhostAlphaTime = 0.0f;
             } else {
@@ -813,7 +813,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 TVector4::DistanceXZ(pTarget->GetTranslation(), GetTranslation()) < 0.25f)
                 bReach = TTRUE;
             if (bReach) {
-                TFLOAT fTime = Unk7F312088(TMath::Abs(GetTranslation().y - pTarget->GetTranslation().y) * 2.0f * (1.0f / 18.0f));
+                TFLOAT fTime = sqrtf(TMath::Abs(GetTranslation().y - pTarget->GetTranslation().y) * 2.0f * (1.0f / 18.0f));
                 m_vPropVelocity = pTarget->GetTranslation() - GetTranslation();
                 m_vPropVelocity.y = 0.0f;
                 m_vPropVelocity.Divide(fTime);

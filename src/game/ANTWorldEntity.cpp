@@ -30,7 +30,7 @@ extern const TVector4 g_vQuatForward __asm__("g_vQuatForward");
 extern const TFLOAT g_fPi __asm__("g_fPi");
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // The square root (in the maths code at the end of .vmtext).
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 // The base's constructor and destructor: inline here, as the original's (the
 // destructor's out-of-line copy is in game/ASSeqController.cpp).
@@ -494,7 +494,7 @@ void ANTWorldEntity::UpdateAttachmentsCallback(void *a_pArg) { static_cast<ANTWo
 void ANTWorldEntity::NormaliseRotation()
 {
     TQuaternion &rRotation = m_qRotation;
-    rRotation /= Unk7F312088(rRotation.x * rRotation.x + rRotation.y * rRotation.y + rRotation.z * rRotation.z +
+    rRotation /= sqrtf(rRotation.x * rRotation.x + rRotation.y * rRotation.y + rRotation.z * rRotation.z +
                              rRotation.w * rRotation.w);
 }
 

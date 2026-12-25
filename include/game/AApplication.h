@@ -126,7 +126,7 @@ class AAnimatableObjectType;
 // The 0x10-byte model entries in the "Main" TRB symbol.
 class TFile;
 
-// A TSingleton (pointer at lbl_80195678).
+// A TSingleton (pointer at g_pAnimatableObjectManager).
 class AAnimatableObjectManager : public TSingleton<AAnimatableObjectManager> { // 0x20 bytes, at AApplication+0x50
 public:
     struct Entry {

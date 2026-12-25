@@ -24,7 +24,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMath.h"
 
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS_NORUNTIME(AInGameMainMenuState, ANTGameState, 0x10000, 1);
 
@@ -168,7 +168,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_pPulse) {
         m_fPulseAngle += a_fDeltaTime + a_fDeltaTime;
         TMath::NormaliseAngle(m_fPulseAngle);
-        TFLOAT fAlpha = (Unk7F312390(m_fPulseAngle) + 1.0f) * 0.5f;
+        TFLOAT fAlpha = (cosf(m_fPulseAngle) + 1.0f) * 0.5f;
         fAlpha = TMath::Max(0.2f, fAlpha);
         TINT iAlpha = (TINT)(fAlpha * 255.0f);
         m_pPulse->m_iColour = MakeColour(iAlpha, 0xFF, iAlpha, 0xFF);

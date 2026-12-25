@@ -82,7 +82,7 @@ TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 extern const TFLOAT g_fProbeSkin __asm__("g_fProbeSkin");
 
 TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))
 
@@ -735,7 +735,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             if (pChar->m_iPossessed != 0)
                 iBone = 0x31;
             MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fUnk4,
-                        Unk7F312390(AGhostData::ms_pSingleton->m_pAttack->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
+                        cosf(AGhostData::ms_pSingleton->m_pAttack->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
         } else {
             MeleeSwing();
         }
@@ -749,7 +749,7 @@ void AGhost::MeleeSwing()
     if (pChar->m_iPossessed != 0)
         iBone = 0x32;
 
-    MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fUnkC, Unk7F312390(AGhostData::ms_pSingleton->m_pAttack->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
+    MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fUnkC, cosf(AGhostData::ms_pSingleton->m_pAttack->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
 
     if (pChar->m_iPossessed == 0) {
         TFLOAT fDistance = 1.5f;

@@ -1,4 +1,4 @@
-// Unit 0x7F1D9754-0x7F1D9EBC: AGlowManager, the glow and ring manager (lbl_80195D48) (include/game/AShadowManager.h).
+// Unit 0x7F1D9754-0x7F1D9EBC: AGlowManager, the glow and ring manager (g_pGlowManager) (include/game/AShadowManager.h).
 // Split from the old game/AShadowManager.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -42,7 +42,6 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT g_fTwoPi;
 extern const TFLOAT g_fPi;
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 extern const TFLOAT g_fHalfPi;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)

@@ -455,7 +455,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
                 TINT iBone = 0x46;
                 if (pEntity->m_iPossessed != 0)
                     iBone = 0x34;
-                MeleeAttack(pEntity->GetFacing(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
+                MeleeAttack(pEntity->GetFacing(), 1.7f, cosf(DegreesToRadians(140.0f)), iBone, 1,
                             TVector4::VEC_ZERO);
             }
             break;

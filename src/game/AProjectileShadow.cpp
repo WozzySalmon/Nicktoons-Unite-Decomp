@@ -18,7 +18,7 @@
 
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
+TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 // The pooled name of the shadows' particle system and emitter
 // (game/APooledStrings.cpp).
@@ -119,9 +119,9 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
                 m_pParticle->SetPositionRef(vGround);
                 ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                 TVector4 vNormal = GetHitNormal(pHitData);
-                TFLOAT fAngleX = Unk7F311380(-vNormal.z);
+                TFLOAT fAngleX = asinf(-vNormal.z);
                 TMath::Clip(fAngleX, -s_fShadowMaxTilt, s_fShadowMaxTilt);
-                TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
+                TFLOAT fAngleZ = asinf(-vNormal.x);
                 TMath::Clip(fAngleZ, -s_fShadowMaxTilt, s_fShadowMaxTilt);
                 m_pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
                 m_pParticle->m_fSize = fHeight;

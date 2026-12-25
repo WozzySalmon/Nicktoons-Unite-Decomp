@@ -17,7 +17,7 @@ class AAnimationBreakpoint;
 class AAnimationBreakpointSound;
 
 // AApplication's animation-breakpoint database, whose singleton pointer is
-// lbl_80195678. The four methods below are the string-table calls made by
+// g_pAnimatableObjectManager. The four methods below are the string-table calls made by
 // the powerup helpers.
 typedef AAnimatableObjectManager AAnimatableObjectManagerView;
 

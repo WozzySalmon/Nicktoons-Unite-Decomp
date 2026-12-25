@@ -119,13 +119,13 @@ void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__13A
 
 void *CreateInstance(void *a_pUnk, const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
 
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
+TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
-TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fUnk) __asm__("__ieee754_sqrtf");
 
 ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk) __asm__("FindPlayerEntity__15AEnemyBehaviouri"); // AEnemyBehaviour::FindPlayerEntity
 
@@ -410,7 +410,7 @@ void ADoomsdayTrooper::AttackFrontOrBack(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TINT iBone = pChar->m_iPossessed != 0 ? 0x2F : 0x3E;
     if (lbl_801973B8 == 0) {
-        lbl_801973B4 = Unk7F312390(DegreesToRadians(90.0f));
+        lbl_801973B4 = cosf(DegreesToRadians(90.0f));
         lbl_801973B8 = 1;
     }
     TVector4 vDir = (a_iUnk == 1) ? pChar->GetFacing() : pChar->GetFacing() * -1.0f;
@@ -420,7 +420,7 @@ void ADoomsdayTrooper::AttackFrontOrBack(TINT a_iUnk)
 void ADoomsdayTrooper::AttackFront()
 {
     if (lbl_801973C0 == 0) {
-        lbl_801973BC = Unk7F312390(DegreesToRadians(45.0f));
+        lbl_801973BC = cosf(DegreesToRadians(45.0f));
         lbl_801973C0 = 1;
     }
     // Near miss: the original loads the first float argument before r7.
@@ -445,10 +445,10 @@ void ADoomsdayTrooper::FireMissile()
     const TVector4 &rcTarget = pTarget->m_vTranslation;
     TFLOAT fX = rcTarget.x - rcPos.x;
     TFLOAT fZ = rcTarget.z - rcPos.z;
-    TFLOAT fCos = 0.59f / Unk7F312088(fX * fX + fZ * fZ);
+    TFLOAT fCos = 0.59f / sqrtf(fX * fX + fZ * fZ);
     if (fCos < -1.0f || fCos > 1.0f)
         return;
-    TFLOAT fAngle = Unk7F311380(fCos);
+    TFLOAT fAngle = asinf(fCos);
     TVector4 vDir = rcTarget - rcPos;
     vDir.RotateY(-fAngle);
     vDir.y = 0.0f;

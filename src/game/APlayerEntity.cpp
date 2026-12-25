@@ -230,7 +230,7 @@ extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
 
 TINT ToggleInfiniteEnergy();
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
@@ -2138,7 +2138,7 @@ inline TBOOL AEnemyInRangeCallback::Accept(ANTWorldEntity *a_pEntity)
 {
     TFLOAT fZ = m_pPlayer->m_vTranslation.z - a_pEntity->m_vTranslation.z;
     TFLOAT fX = m_pPlayer->m_vTranslation.x - a_pEntity->m_vTranslation.x;
-    TFLOAT fDistance = Unk7F312088(fX * fX + fZ * fZ) - a_pEntity->m_fEntityRadius;
+    TFLOAT fDistance = sqrtf(fX * fX + fZ * fZ) - a_pEntity->m_fEntityRadius;
     if (AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkRange < fDistance || m_pPlayer == a_pEntity) {
         return 0;
     }

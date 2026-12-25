@@ -54,7 +54,7 @@
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;
 
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
                            ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
@@ -1293,9 +1293,9 @@ void AHoverOffset::Update(TFLOAT a_fDeltaTime)
 
 void AHoverOffset::GetOffset(TVector4 &a_rOut)
 {
-    Unk7F312518(m_fAngle1);
+    sinf(m_fAngle1);
     a_rOut.x = 0.0f;
-    a_rOut.y = Unk7F312518(m_fAngle2) * m_fStrength * 0.4f;
+    a_rOut.y = sinf(m_fAngle2) * m_fStrength * 0.4f;
     a_rOut.z = 0.0f;
     a_rOut.w = 1.0f;
 }

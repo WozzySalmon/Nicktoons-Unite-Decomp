@@ -17,7 +17,7 @@
 class ANTWorldEntity;
 class TString8;
 
-// One 0x30-byte element of the list the singleton at lbl_80195D40 keeps. Its
+// One 0x30-byte element of the list the singleton at g_pShadowManager keeps. Its
 // constructor is fn_7F1D8D04 (unit game/AEffectManagers.cpp, still original code),
 // which links the list head to itself and loads the shared model.
 class AEntityShadow {
@@ -38,7 +38,7 @@ public:
     TVector4 m_vLastPosition __attribute__((aligned(16))); // 0x20
 };
 
-// The object lbl_80195D40 points to (constructor fn_7F1D9410). It keeps a list
+// The object g_pShadowManager points to (constructor fn_7F1D9410). It keeps a list
 // of AEntityShadow at 0x4 and has a virtual destructor.
 class AShadowManager : public TSingleton<AShadowManager> {
 public:
@@ -98,7 +98,7 @@ public:
     TFLOAT m_fStartScale;        // 0xA4: the scale Start is given
 };
 
-// The object lbl_80195D48 points to (constructor fn_7F1D9754): six glows, then
+// The object g_pGlowManager points to (constructor fn_7F1D9754): six glows, then
 // four rows of four rings, and the pointers to the emitters in use.
 class AGlowManager : public TSingleton<AGlowManager> {
 public:

@@ -555,7 +555,7 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
     m_pData->m_vMeanPosition.Divide(TFLOAT(m_pData->m_iNumUpdated));
 }
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 void SplitAngle(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
 void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
 
@@ -593,7 +593,7 @@ void AParticleEmitter::Render()
         if (fMaxDistSq == 0.0f) {
             m_pData->m_iInView = 0;
         } else {
-            fRadius = Unk7F312088(fMaxDistSq);
+            fRadius = sqrtf(fMaxDistSq);
             if (m_pData->m_pType->m_uiFlags & 0x10) {
                 TVector4 vOrigin = m_pData->m_pSystem->m_vPosition;
                 m_pData->m_vMeanPosition.Add(vOrigin);

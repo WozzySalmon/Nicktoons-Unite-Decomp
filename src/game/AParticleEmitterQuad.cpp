@@ -18,9 +18,9 @@
 // The maths functions and constants of the C runtime/Toshi maths unit, which
 // is still the original's code. The names come from their addresses.
 namespace TMath {
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
-TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
+TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 }
 extern const TFLOAT g_fMinFloat __asm__("g_fMinFloat");
 extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
@@ -48,18 +48,18 @@ static inline void GetEulerXYZ(const TMatrix44 &a_rMatrix, TVector3 &a_rOutVec)
     if (fVal1 > 1.0f)
         fVal1 = 1.0f;
 
-    TFLOAT fVal2 = TMath::Unk7F312088(1.0f - fVal1 * fVal1);
+    TFLOAT fVal2 = TMath::sqrtf(1.0f - fVal1 * fVal1);
     if (a_rMatrix.m_f11 < 0.0f && a_rMatrix.m_f33 < 0.0f)
         fVal2 = -fVal2;
 
     if (fVal2 > 0.001f || fVal2 < -0.001f) {
         TFLOAT fVal3 = 1.0f / fVal2;
-        a_rOutVec.x = TMath::Unk7F3115AC(a_rMatrix.m_f32 * fVal3, a_rMatrix.m_f33 * fVal3);
-        a_rOutVec.y = TMath::Unk7F3115AC(fVal1, fVal2);
-        a_rOutVec.z = TMath::Unk7F3115AC(a_rMatrix.m_f21 * fVal3, a_rMatrix.m_f11 * fVal3);
+        a_rOutVec.x = TMath::atan2f(a_rMatrix.m_f32 * fVal3, a_rMatrix.m_f33 * fVal3);
+        a_rOutVec.y = TMath::atan2f(fVal1, fVal2);
+        a_rOutVec.z = TMath::atan2f(a_rMatrix.m_f21 * fVal3, a_rMatrix.m_f11 * fVal3);
     } else {
-        a_rOutVec.x = TMath::Unk7F3115AC(-a_rMatrix.m_f32, a_rMatrix.m_f22);
-        a_rOutVec.y = -TMath::Unk7F311380(fVal1);
+        a_rOutVec.x = TMath::atan2f(-a_rMatrix.m_f32, a_rMatrix.m_f22);
+        a_rOutVec.y = -TMath::asinf(fVal1);
         a_rOutVec.z = 0.0f;
     }
 }

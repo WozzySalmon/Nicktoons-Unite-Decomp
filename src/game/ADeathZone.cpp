@@ -283,7 +283,7 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
 void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
 {
     a_pEntry->m_fSinkTime += a_fDeltaTime + a_fDeltaTime;
-    TFLOAT fScale = -Unk7F312390(a_pEntry->m_fSinkTime * g_fTwoPi);
+    TFLOAT fScale = -cosf(a_pEntry->m_fSinkTime * g_fTwoPi);
     TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
     a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = oVector;
     if (a_pEntry->m_fSinkTime >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {

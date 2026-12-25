@@ -68,12 +68,12 @@ void ACamera::RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit)
     TFLOAT fDot = TVector4::DotProduct3(vDir, s_oCameraDirection);
     TFLOAT fLimit = 1.0f - a_fLimit;
     if (fDot > fLimit) {
-        oQuat.SetRotation(vAxis.AsVector3(), -Unk7F311134(fLimit));
+        oQuat.SetRotation(vAxis.AsVector3(), -acosf(fLimit));
         TQuaternion::RotateVector(vDir, oQuat, s_oCameraDirection);
     } else if (fDot < a_fLimit + -1.0f) {
         TVector4 vDown = s_oCameraDirection;
         vDown.Negate3(vDown);
-        oQuat.SetRotation(vAxis.AsVector3(), Unk7F311134(fLimit));
+        oQuat.SetRotation(vAxis.AsVector3(), acosf(fLimit));
         TQuaternion::RotateVector(vDir, oQuat, vDown);
     }
     LookAtDirection(vDir);

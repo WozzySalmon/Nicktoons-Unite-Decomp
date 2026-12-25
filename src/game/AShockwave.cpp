@@ -26,7 +26,7 @@
 
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;
-TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
+TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
@@ -79,9 +79,9 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
         if (oCur != oEnd) {
             ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             vNormal = GetHitNormal(pHitData);
-            TFLOAT fAngleX = Unk7F311380(-vNormal.z);
+            TFLOAT fAngleX = asinf(-vNormal.z);
             TMath::Clip(fAngleX, -s_fShotMaxTilt, s_fShotMaxTilt);
-            TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
+            TFLOAT fAngleZ = asinf(-vNormal.x);
             TMath::Clip(fAngleZ, -s_fShotMaxTilt, s_fShotMaxTilt);
             m_pParticle->SetAngles(-fAngleX - g_fHalfPi, 0.0f, -fAngleZ - g_fPi);
         }

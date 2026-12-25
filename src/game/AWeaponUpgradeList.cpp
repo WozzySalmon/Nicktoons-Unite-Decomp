@@ -17,7 +17,7 @@
 extern TCHAR g_apszFrameStyle[];
 
 // The easing function the lists slide with (the cosine?).
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 // A colour from its channels, as 0xRRGGBBAA.
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
@@ -358,7 +358,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
             m_fAlpha = fZero;
             m_pHolder->SetDimensions(m_fWidth, m_fHeight);
         } else {
-            TFLOAT fOffset = (Unk7F312518(m_fFadeTime) - fPulseBase) * m_fWidth * 0.75f;
+            TFLOAT fOffset = (sinf(m_fFadeTime) - fPulseBase) * m_fWidth * 0.75f;
             m_pHolder->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
@@ -392,7 +392,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
             m_fAlpha = GetWantedAlpha();
         }
         {
-            TFLOAT fOffset = (Unk7F312518(m_fFadeTime) - fPulseBase) * m_fWidth * 0.75f;
+            TFLOAT fOffset = (sinf(m_fFadeTime) - fPulseBase) * m_fWidth * 0.75f;
             m_pHolder->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;

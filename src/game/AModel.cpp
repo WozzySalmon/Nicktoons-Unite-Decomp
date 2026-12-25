@@ -31,7 +31,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/TUnk7F311134.h"
+#include "game/ArcCosine.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -72,10 +72,6 @@ extern TINT g_iNextModelNumber __asm__("g_iNextModelNumber");
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
 extern TINT lbl_8019587C __asm__("lbl_8019587C");
-
-extern const TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
-
-extern const TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
 
 TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 // The name is passed as a TString8 (the original keeps the temporary's

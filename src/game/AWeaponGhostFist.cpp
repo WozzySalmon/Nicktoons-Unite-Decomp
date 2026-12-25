@@ -84,22 +84,22 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     TFLOAT fVec;
 
     if (iUnk58 == 0) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle2 * 0.01745329424738884f);
+        static TFLOAT s_fAngle = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle2 * 0.01745329424738884f);
         fAngle = s_fAngle;
         fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach2;
     }
     else if (iUnk58 == 1) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle1 * 0.01745329424738884f);
+        static TFLOAT s_fAngle = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle1 * 0.01745329424738884f);
         fAngle = s_fAngle;
         fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach1;
     }
     else if (iUnk58 == 2) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle3 * 0.01745329424738884f);
+        static TFLOAT s_fAngle = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle3 * 0.01745329424738884f);
         fAngle = s_fAngle;
         fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach3;
     }
     else if (iUnk58 == 3) {
-        static TFLOAT s_fAngle = Unk7F312390(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle4 * 0.01745329424738884f);
+        static TFLOAT s_fAngle = cosf(AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistAngle4 * 0.01745329424738884f);
         fAngle = s_fAngle;
         fVec = AGameplayData::ms_pSingleton->m_pAiming->m_fGhostFistReach4;
     }

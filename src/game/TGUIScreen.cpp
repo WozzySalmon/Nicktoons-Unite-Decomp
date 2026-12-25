@@ -14,8 +14,6 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TMath.h"
 
-extern TPString8 lbl_80197534 __asm__("lbl_80197534");
-
 // Provided by other units; their owners aren't visible in this one.
 extern void TGUIWidget_RemoveAllWidgets(TGUIWidget *a_pWidget) __asm__("RemoveAllWidgets__10TGUIWidget");
 

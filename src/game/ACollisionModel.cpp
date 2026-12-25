@@ -30,14 +30,9 @@ TPString8Static s_strCollisionNoocclude("collision_noocclude");
 // Its members are classes of the collision library that are still the
 // original's code, so they are raw storage here and their constructors and
 // destructors are called by address.
-void Unk7F2545B0(void *a_pThis) __asm__("fn_7F2545B0");
-void Unk7F2465C0(void *a_pThis) __asm__("fn_7F2465C0");
 void Unk7F2465FC(void *a_pThis, TINT a_iFlags) __asm__("fn_7F2465FC");
-void Unk7F25A8CC(void *a_pThis) __asm__("fn_7F25A8CC");
 void Unk7F25A924(void *a_pThis, TINT a_iFlags) __asm__("fn_7F25A924");
-void Unk7F246828(void *a_pThis) __asm__("fn_7F246828");
 void Unk7F246870(void *a_pThis, TINT a_iFlags) __asm__("fn_7F246870");
-void Unk7F24F460(void *a_pThis) __asm__("fn_7F24F460");
 void Unk7F24F49C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F24F49C");
 void Unk7F254618(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
 

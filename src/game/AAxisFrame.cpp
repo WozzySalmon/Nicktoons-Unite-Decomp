@@ -6,7 +6,7 @@
 extern const TFLOAT g_fPi; // PI
 extern const TFLOAT g_fTwoPi; // 2 PI
 
-TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
+TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
 
 // The frames round x (pitch) and y (yaw).
 static AAxisFrame s_aFrames[2] = {
@@ -100,7 +100,7 @@ AAxisFrame::AAxisFrame(const TVector4 &a_rAxis)
 TFLOAT AAxisFrame::GetAngle(const TVector4 &a_rVec) const
 {
     TFLOAT fX = m_vSide.DotProduct3(a_rVec);
-    return Unk7F3115AC(m_vUp.DotProduct3(a_rVec), fX);
+    return atan2f(m_vUp.DotProduct3(a_rVec), fX);
 }
 
 void AAxisFrame::Rotate(TFLOAT a_fAngle, TVector4 &a_rVec) const

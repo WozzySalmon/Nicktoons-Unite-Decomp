@@ -29,13 +29,13 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TINT lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
+extern TINT g_pExplosionManager __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 
 extern TPString8 g_strPhaseSoldierExplodeDark __asm__("g_strPhaseSoldierExplodeDark");
 
 extern TPString8 g_strPhaseSoldierExplodeLight __asm__("g_strPhaseSoldierExplodeLight");
 
-TFLOAT Unk7F311134(TFLOAT a_fAngle) __asm__("fn_7F311134");
+TFLOAT acosf(TFLOAT a_fAngle) __asm__("__ieee754_acosf");
 
 static TPString8Static s_strPhaseSoldier = "phasesoldier";
 
@@ -158,7 +158,7 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
     if (pEnemy->GetState() == 0x41) {
-        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pAttack->m_fMeleeRange, Unk7F311134(g_pPhaseSoldierData->m_pAttack->m_fMeleeAngle), 0x4C, 1, TVector4::VEC_ZERO);
+        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pAttack->m_fMeleeRange, acosf(g_pPhaseSoldierData->m_pAttack->m_fMeleeAngle), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iPhase != 0;

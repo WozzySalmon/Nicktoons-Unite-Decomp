@@ -30,7 +30,7 @@
 #include "toshi/TUtil.h"
 
 // Free function in AWeaponGhostFist's unit (game/AWeaponGhostFist.h).
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
@@ -227,12 +227,12 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
         }
         if (bNear == TTRUE) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
+            TFLOAT fScale = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             TVector4 vScale = g_vPropPulseColour * fScale;
             m_pAnimD0->GetModelRef()->SetUnk50(vScale);
         } else if (m_fChargeAngle != 0.0f) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fScale = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
+            TFLOAT fScale = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             if (fScale <= 0.1f) {
                 m_fChargeAngle = 0.0f;
             } else {

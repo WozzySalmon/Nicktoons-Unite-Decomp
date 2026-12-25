@@ -23,7 +23,7 @@ extern const TFLOAT g_fTwoPi;
 extern TVector4 g_vPropPulseColour;
 
 // Free functions in units that are still the original's code.
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS(APropCrockerValve, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -83,14 +83,14 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
 
         if (bNear == TTRUE) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
+            TFLOAT fValue = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             TVector4 v = g_vPropPulseColour * fValue;
             m_pAnimD0->GetModelRef()->m_vHitColour = v;
             return;
         }
         if (m_fChargeAngle != 0.0f) {
             m_fChargeAngle += a_fDeltaTime;
-            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * g_fTwoPi)) * 0.5f;
+            TFLOAT fValue = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             if (fValue <= 0.1f) {
                 m_fChargeAngle = 0.0f;
                 return;

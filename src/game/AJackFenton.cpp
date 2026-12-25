@@ -50,8 +50,6 @@ extern TFLOAT lbl_801973D8 __asm__("lbl_801973D8");
 
 extern TINT lbl_801973DC __asm__("lbl_801973DC");
 
-extern void *lbl_800A06E0 __asm__("_vt.13AAnimatedPair");
-
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
@@ -233,7 +231,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
         vUp.Multiply(3.0f);
         m_oComponents.m_pMotor->Push(vUp, 0.15f, -15.0f);
         if (lbl_801973DC == 0) {
-            lbl_801973D8 = Unk7F312390(DegreesToRadians(35.0f));
+            lbl_801973D8 = cosf(DegreesToRadians(35.0f));
             lbl_801973DC = 1;
         }
         MeleeAttack(GetFacing(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);

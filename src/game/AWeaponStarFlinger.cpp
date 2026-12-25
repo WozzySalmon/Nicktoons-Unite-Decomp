@@ -127,7 +127,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     }
 
     // The guard and the value are the unit's two words at 0x80197458.
-    static TFLOAT s_fSin = Unk7F312390(
+    static TFLOAT s_fSin = cosf(
         AGameplayData::ms_pSingleton->m_pAiming->m_fStarAngle * 0.017453294f);
 
     TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);

@@ -24,7 +24,7 @@
 
 // Free helpers in units that are still the original's code.
 TBOOL IsPickupMessage(TINT a_iType) __asm__("IsPickupMessage__Fi");
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
 extern TFLOAT lbl_80195C4C;
@@ -84,7 +84,7 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 void AGorilla::SmashGround()
 {
     // The value and its guard are the unit's two words at 0x80197460.
-    static TFLOAT s_fSin = Unk7F312390(DegreesToRadians(45.0f));
+    static TFLOAT s_fSin = cosf(DegreesToRadians(45.0f));
     HitCharactersInFront(GetFacing(), 3.5f, s_fSin, 0x36);
 }
 

@@ -39,7 +39,7 @@ static TPString8Static s_strStunnedLp = "stunned_lp";
 static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 
 
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
@@ -189,7 +189,7 @@ void AGhostPirate::MeleeSwing()
     m_iTargetIsShield = 0;
 
     TBOOL bHit = MeleeAttack(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
-                             AGhostPirateData::ms_pSingleton->m_fMeleeRange, Unk7F312390(DegreesToRadians(180.0f)),
+                             AGhostPirateData::ms_pSingleton->m_fMeleeRange, cosf(DegreesToRadians(180.0f)),
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
         if (m_iTargetIsShield != 0)

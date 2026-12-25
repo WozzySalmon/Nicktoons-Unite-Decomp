@@ -34,7 +34,7 @@ extern TPString8 g_strFlare;
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fTwoPi;
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 // AModelInstance's GetModelPosition with its output: the translation of the
 // model's world transform (AModelInstance.h declares it with no argument for
 // AProjectileAirBlastVortex, and both can't share the label in the class).
@@ -120,7 +120,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             m_pTrail->m_vPosition = oStar.GetTranslation();
         if (m_pGlow) {
             m_pGlow->m_vPosition = oStar.GetTranslation();
-            m_pGlow->m_fSize = Unk7F312390(m_fTime * g_fTwoPi * 5.0f) * 0.15f + 0.85f;
+            m_pGlow->m_fSize = cosf(m_fTime * g_fTwoPi * 5.0f) * 0.15f + 0.85f;
         }
 
         TVector4 oPrevious(m_vPosition);

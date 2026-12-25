@@ -167,12 +167,6 @@ public:
 };
 
 extern void *lbl_801956C4;
-extern void *lbl_80046700[];
-extern void *lbl_80046810[];
-extern void *lbl_80046928[];
-extern void *lbl_800469E8[];
-extern void *lbl_80046AD8[];
-extern void *lbl_80046C20[];
 
 typedef TINT TUnk48Offset;
 

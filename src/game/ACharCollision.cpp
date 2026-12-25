@@ -53,11 +53,6 @@
 
 void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale);
 
-// The shared 0.0f in .sdata2, reached through r13.
-extern const TFLOAT lbl_80197CDC;
-
-extern const TINT lbl_80197CF8;
-
 extern const TFLOAT g_fMaxFloat;
 
 extern const TFLOAT g_fPi;
@@ -95,12 +90,6 @@ extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
 extern TPString8 g_strKnockDown __asm__("g_strKnockDown");
 
 extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC");
-
-extern TFLOAT lbl_801959C0 __asm__("lbl_801959C0");
-
-extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
-
-extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
 
 extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
 

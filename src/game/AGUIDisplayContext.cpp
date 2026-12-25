@@ -77,32 +77,32 @@ static inline void GetPieTriangle(TINT a_iSide, TFLOAT a_fFrom, TFLOAT a_fTo, TF
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
             a_rX1 = 1.0f;
-            a_rY1 = fn_7F3125F4(a_fTo);
+            a_rY1 = tanf(a_fTo);
             a_rX2 = 1.0f;
-            a_rY2 = fn_7F3125F4(a_fFrom);
+            a_rY2 = tanf(a_fFrom);
             break;
         case 1:
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
-            a_rX1 = -fn_7F3125F4(a_fTo - g_fPi * 0.5f);
+            a_rX1 = -tanf(a_fTo - g_fPi * 0.5f);
             a_rY1 = 1.0f;
-            a_rX2 = -fn_7F3125F4(a_fFrom - g_fPi * 0.5f);
+            a_rX2 = -tanf(a_fFrom - g_fPi * 0.5f);
             a_rY2 = 1.0f;
             break;
         case 2:
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
             a_rX1 = -1.0f;
-            a_rY1 = -fn_7F3125F4(a_fTo - g_fPi);
+            a_rY1 = -tanf(a_fTo - g_fPi);
             a_rX2 = -1.0f;
-            a_rY2 = -fn_7F3125F4(a_fFrom - g_fPi);
+            a_rY2 = -tanf(a_fFrom - g_fPi);
             break;
         default:
             a_rX0 = 0.0f;
             a_rY0 = 0.0f;
-            a_rX1 = fn_7F3125F4(a_fTo - g_fPi * 1.5f);
+            a_rX1 = tanf(a_fTo - g_fPi * 1.5f);
             a_rY1 = -1.0f;
-            a_rX2 = fn_7F3125F4(a_fFrom - g_fPi * 1.5f);
+            a_rX2 = tanf(a_fFrom - g_fPi * 1.5f);
             a_rY2 = -1.0f;
             break;
     }

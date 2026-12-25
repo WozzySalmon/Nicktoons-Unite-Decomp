@@ -30,25 +30,15 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 extern const TFLOAT g_fEpsilon __asm__("g_fEpsilon");
 
-extern TINT lbl_80197304 __asm__("lbl_80197304");
-
-extern TINT lbl_80197308 __asm__("lbl_80197308");
-
 extern ALightingData *g_pLightingData __asm__("g_pLightingData");
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 
-extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
-
-extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
-
-extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
-
 extern TMaterial *g_pSkinMaterial __asm__("g_pSkinMaterial");
 
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 
@@ -152,7 +142,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
 
     if (iAmbient >= 0) {
         TUINT8 uiRed, uiGreen, uiBlue;
-        m_pLights[iAmbient].GetColourAt(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
+        m_pLights[iAmbient].GetColourAt(vPos, sqrtf(fBestAmbient), uiRed, uiGreen, uiBlue);
         a_pObject->SetAmbientColour(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
     } else {
         a_pObject->m_vAmbientColour = TVector4::VEC_ZERO;
@@ -160,7 +150,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
     if (iSun >= 0) {
         TVector4 vDir;
         TUINT8 uiRed, uiGreen, uiBlue;
-        m_pLights[iSun].BlendWithGlobal(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
+        m_pLights[iSun].BlendWithGlobal(vPos, sqrtf(fBestSun), uiRed, uiGreen, uiBlue, vDir);
         TVector4 vColour(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
         a_pObject->SetUnk70(vDir);
         a_pObject->SetUnk80(vColour);

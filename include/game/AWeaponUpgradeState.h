@@ -125,7 +125,7 @@ public:
 // Free helpers in other units, named after their addresses.
 void RemoveSelf() __asm__("RemoveSelf__10AGameState");
 void TMath_NormaliseAngle(TFLOAT *a_pfValue) __asm__("NormaliseAngle__5TMathRf");
-TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // The weapon-upgrade menu state (0x78 bytes), a Goddard game state. Its
 // virtual functions are the overrides in slots 7, 15-17, 20-21 and 24;

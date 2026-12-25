@@ -16,7 +16,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TPlane.h"
 #include "toshi/TMath.h"
-#include "game/TUnk7F311134.h"
+#include "game/ArcCosine.h"
 #include "game/TUnk7F2AF1E8.h"
 #include "game/TUnk7F20A7EC.h"
 #include "game/TUnk7F2AE9EC.h"
