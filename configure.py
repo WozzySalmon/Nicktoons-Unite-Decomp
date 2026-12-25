@@ -444,7 +444,7 @@ config.libs = [
             Object(Matching, "game/AMilkParticles.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/AParticleSystemBase.cpp"),
             Object(Matching, "game/APagedParticles.cpp", cflags=cflags_game_norepo),
-            Object(NonMatching, "game/ASmokeParticles.cpp", cflags=cflags_game_norepo),
+            Object(Matching, "game/ASmokeParticles.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/ASplashParticles.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/ABoneRibbonParticles.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/AInterpRibbonParticles.cpp", cflags=cflags_game_norepo),

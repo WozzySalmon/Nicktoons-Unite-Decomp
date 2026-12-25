@@ -270,7 +270,8 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   something besides the match shows the original had it (sibling code with the
   same line, constants only it needs), with a `// DEADCODE:` comment giving
   that evidence. When several different lines match equally well, don't pick
-  one. Anything else that matches only with a dummy (a dead read, a pointer to
+  one (one exception, the owner's decision of 2026-12-25: `ASmokeParticles::Render`,
+  tools/ps2/README.md). Anything else that matches only with a dummy (a dead read, a pointer to
   a local, `x++; x--;`, an empty loop) is not written: `// DUMMYLOCAL:` at the
   spot, saying what matched.
 - **Stored values nothing reads only as marked `DEADSTORE`s:** a variable's

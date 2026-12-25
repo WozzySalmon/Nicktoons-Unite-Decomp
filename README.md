@@ -20,11 +20,11 @@ No game files are included. You need your own copy of the game.
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
 - At the last count (the end of a `ninja` build), the Toshi engine
   (`src/toshi/`) had 100% of its code matching and all of its 109 files linked
-  from source; the game code (`src/game/`) had 99.85%, with 796 of 798 files
-  linked. In all, 15,644 of 17,953 functions match (79.0% of all code, 79.1%
-  fuzzy; 905 of 1,078 files linked). Most of the rest is middleware that stays
-  the original's bytes. 2 functions of the game still differ
-  (`RenderWithSkin` and `ASmokeParticles::Render`).
+  from source; the game code (`src/game/`) had 99.90%, with 797 of 798 files
+  linked. In all, 15,645 of 17,953 functions match (79.0% of all code, 79.1%
+  fuzzy; 906 of 1,078 files linked). Most of the rest is middleware that stays
+  the original's bytes. One function of the game still differs
+  (`RenderWithSkin`, by 2 of 608 instructions).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is still linked from the original bytes. Functions
   count as matching only in objdiff's strict mode (every call and data target
@@ -35,7 +35,7 @@ No game files are included. You need your own copy of the game.
   `config/GNOE78/class_stubs.txt`).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
-- The disc has no symbol map. 15,411 of the 15,646 game and engine functions
+- The disc has no symbol map. 15,420 of the 15,646 game and engine functions
   have a name by now. Names shared with other Toshi decompilations are the
   engine's own; the others describe what the code does, in our words.
 - Scope: the game and its Toshi engine. Nintendo's SDK and the middleware

@@ -61,6 +61,8 @@ struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {
     TVector2 &GetUV(TINT a_iVertex) { return m_pUVs[a_iVertex]; }
     // How many vertices a_iQuads quads take (the name is a guess).
     static TUINT16 GetQuadVertices(TINT a_iQuads) { return a_iQuads * 4; }
+    // How many vertices still fit in the mesh (the name is a guess).
+    TUINT GetFreeVertices() const { return m_pMesh->m_uiMaxVertices - m_uiNumVertices; }
     // TTRUE while a mesh is locked.
     TBOOL HasMesh() const { return m_pMesh != TNULL; }
     // The mesh index of vertex a_uiVertex of this batch.

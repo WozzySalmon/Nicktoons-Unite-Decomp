@@ -54,57 +54,66 @@ void ASmokeParticles::Render()
 {
     if (m_uiUnk2 == 0)
         return;
-    TUINT uiBytesLeft = (m_uiUnk2 & 0x3FFF) << 2;
+    TINT iSize;
+    TINT iVertex;
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiUnk2);
     TINT iDone = 0;
     TUINT i = 0;
+    TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
     do {
-        TINT iSize = GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
+        TINT iMin = GetDataSize(1);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
         }
-        iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
+        TUINT16 uiVertices = pBatch->GetFreeVertices();
+        iSize = uiVertices / 4;
         if (iSize == 0)
             return;
         if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
             iSize = m_uiUnk2 - i;
             iDone = 1;
         }
-        TINT iBytes = iSize * 4;
-        uiBytesLeft = (TUINT16)(uiBytesLeft - (TUINT16)iBytes);
-        if (iSize > 0) {
-            TINT iVertex = 0;
-            TINT iRemaining = iSize;
-            do {
-                TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
-                TINT iVertex1 = iVertex + 1;
-                TINT iVertex2 = iVertex + 2;
-                TINT iVertex3 = iVertex + 3;
-                GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], 0, 0);
-                TVector2 vFirst = pBatch->m_pUVs[iVertex];
-                pBatch->m_pUVs[iVertex].Lerp(pBatch->m_pUVs[iVertex1], m_oFrameTimes[i]);
-                pBatch->m_pUVs[iVertex1].Lerp(pBatch->m_pUVs[iVertex3], m_oFrameTimes[i]);
-                pBatch->m_pUVs[iVertex3].Lerp(pBatch->m_pUVs[iVertex2], m_oFrameTimes[i]);
-                pBatch->m_pUVs[iVertex2].Lerp(vFirst, m_oFrameTimes[i]);
-                pBatch->m_pColours[iVertex] = m_oColours[i];
-                pBatch->m_pColours[iVertex1] = m_oColours[i];
-                pBatch->m_pColours[iVertex2] = m_oColours[i];
-                pBatch->m_pColours[iVertex3] = m_oColours[i];
-                TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-                vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
-                vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
-                vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
-                vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
-                pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), m_oPositions[i].AsVector3());
-                pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), m_oPositions[i].AsVector3());
-                pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), m_oPositions[i].AsVector3());
-                pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), m_oPositions[i].AsVector3());
-                i++;
-                iVertex += 4;
-            } while (--iRemaining != 0);
+        uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
+        for (TINT j = 0; j < iSize; j++) {
+            iVertex = j * 4;
+            TINT iVertex1 = iVertex + 1;
+            TINT iVertex2 = iVertex + 2;
+            TINT iVertex3 = iVertex + 3;
+            // DEADCODE: a guess, written in by the owner's decision (2026-12-25): the original worked
+            // something out here that nothing uses. Shown by the GameCube and PS2 versions: the age is read
+            // before the frame, the frame is compared with 1. That it is a turn by quarters, the
+            // names and the factors are guesses; many other formulas match as well (tools/ps2/README.md).
+            TFLOAT fPhase = m_oAges[i] * 4.0f + i;
+            TUINT uiFrame = m_oFrames[i];
+            if (uiFrame == 1)
+                fPhase = (uiFrame - fPhase) * 0.25f;
+            else
+                fPhase = (uiFrame + fPhase) * 0.25f;
+            GetFrameUVs(&pBatch->GetUV(iVertex1), &pBatch->GetUV(iVertex3), &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex2), 0, 0);
+            TVector2 vFirst = pBatch->GetUV(iVertex);
+            pBatch->GetUV(iVertex).Lerp(pBatch->GetUV(iVertex1), m_oFrameTimes[i]);
+            pBatch->GetUV(iVertex1).Lerp(pBatch->GetUV(iVertex3), m_oFrameTimes[i]);
+            pBatch->GetUV(iVertex3).Lerp(pBatch->GetUV(iVertex2), m_oFrameTimes[i]);
+            pBatch->GetUV(iVertex2).Lerp(vFirst, m_oFrameTimes[i]);
+            pBatch->SetColour(iVertex, m_oColours[i]);
+            pBatch->SetColour(iVertex1, m_oColours[i]);
+            pBatch->SetColour(iVertex2, m_oColours[i]);
+            pBatch->SetColour(iVertex3, m_oColours[i]);
+            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
+            vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
+            vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
+            vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
+            vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
+            pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), m_oPositions[i].AsVector3());
+            pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), m_oPositions[i].AsVector3());
+            pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), m_oPositions[i].AsVector3());
+            pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), m_oPositions[i].AsVector3());
+            i++;
         }
-        pBatch->Advance(iBytes & 0xFFFC, pBatch->WriteQuadIndices(iSize));
+        uiVertices = AParticleQuadBatch::GetQuadVertices(iSize);
+        pBatch->Advance(uiVertices, pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }
 

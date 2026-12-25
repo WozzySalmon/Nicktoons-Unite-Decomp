@@ -16,3 +16,4 @@ One line per entry: `- YYYY-MM-DD: text`.
 - 2026-12-24: Nearly every function has a name: 15,405 of the game's and engine's 15,646 (9,486 before).
 - 2026-12-24: Two thirds of the class variables have a name: 6,238 of 9,377, plus 520 classes and 200 source files. The game's tuning tables each have their own class, and 608 globals (470 shared strings) have names.
 - 2026-12-24: The engine is done: all 109 Toshi files link from source. Eight functions open since the first weeks match (tools/manyvar.py tries thousands of versions in seconds); 2 functions of the game are left.
+- 2026-12-25: The PS2 version of the game becomes a second witness (tools/ps2). ASmokeParticles links with a marked guess for code nothing uses; one function is left, RenderWithSkin.
