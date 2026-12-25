@@ -18,25 +18,11 @@
 #include "toshi/TGUITextComponent.h"
 #include "game/AApplication.h"
 #include "game/ALocaleManager.h"
+#include "game/TGUIVerticalTripletComponent.h"
+#include "game/TGUIHorizontalTripletComponent.h"
+#include "toshi/TGUIStretch1x5Component.h"
+#include "toshi/TGUIStretch5x1Component.h"
 
-// The GUI classes whose definition files create objects by name; only their
-// TClass objects are used here.
-class TGUIVerticalTripletComponent {
-public:
-    static TClass ms_oClass;
-};
-class TGUIHorizontalTripletComponent {
-public:
-    static TClass ms_oClass;
-};
-class TGUIStretch1x5Component {
-public:
-    static TClass ms_oClass;
-};
-class TGUIStretch5x1Component {
-public:
-    static TClass ms_oClass;
-};
 class TGUISineFunction {
 public:
     static TClass ms_oClass;

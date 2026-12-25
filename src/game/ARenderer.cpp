@@ -64,6 +64,8 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
+#include "toshi/TGCBuffer.h"
+#include "game/ALoadingScreenViewport.h"
 
 TBOOL CreateRenderer(ARenderer *) __asm__("CreateRenderer__14ARendererSetup");
 
@@ -98,11 +100,6 @@ public:
     virtual void Unk05(TFLOAT a_fDeltaTime) = 0;
     virtual void Unk06() = 0;
     virtual void Unk07() = 0;
-};
-
-class TGCBuffer {
-public:
-    static void Unk7F2B3964() __asm__("Unk7F2B3964__9TGCBuffer");
 };
 
 void TViewport_AllowDepthClear(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
@@ -165,14 +162,6 @@ extern void *g_pEffectManagers __asm__("g_pEffectManagers");
 extern void *g_pParticleManager __asm__("g_pParticleManager");
 
 extern TINT g_iSceneInitialised __asm__("g_iSceneInitialised");
-
-// The second viewport (the GUI's): the 0x540-byte object made by
-// ALoadingScreenViewport::ALoadingScreenViewport.
-class ALoadingScreenViewport : public TViewport {
-public:
-    ALoadingScreenViewport() __asm__("__22ALoadingScreenViewport");
-    TUINT8 m_aUnk440[0x100];
-};
 
 extern const TFLOAT g_fMainViewportMaxZ __asm__("g_fMainViewportMaxZ");
 

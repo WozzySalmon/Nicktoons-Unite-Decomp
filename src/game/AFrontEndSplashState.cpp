@@ -11,17 +11,13 @@
 #include "game/AFrontEndSplashState.h"
 #include "toshi/T2Locale.h"
 #include "game/AMenuFont.h"
+#include "game/AGUISpinEntry.h"
+#include "game/AMoviePlayer.h"
+#include "game/ASoundManager.h"
+#include "game/AApplication.h"
+#include "game/AFrontEndMainMenuState.h"
 
 // The classes AFrontEndSplashState uses, with only what it uses.
-
-// A text box (0xEC bytes, in game/AGUIFramedText.cpp).
-class AGUIFramedText : public AGUIMenuEntry {
-public:
-    AGUIFramedText() __asm__("__14AGUIFramedText");
-    void SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("SetText__14AGUIFramedTextP9AMenuFontfPCUsfff");
-
-    TUINT8 m_aUnk58[0xEC - 0x58];
-};
 
 // The GUI system (as in AGameState.cpp).
 class AGUISystemView {
@@ -32,60 +28,12 @@ public:
     static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
 
-// The movie player (see src/game/AFrontEndMovieState.cpp).
-class AMoviePlayer {
-public:
-    TUINT8 m_aUnk00[0x20];
-
-    virtual ~AMoviePlayer();
-    virtual TBOOL PlayMovie(const TCHAR *a_szName, TUINT32 a_eFlags, TFLOAT a_fVolume) = 0;
-    virtual void StopMovie() = 0;
-    virtual void PauseMovie(TBOOL a_bPause) = 0;
-    virtual void Mute(TBOOL a_bMute);
-    virtual TBOOL IsMoviePlaying() = 0;
-
-    static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
-};
-
-// The sound manager (game/AGUIAnimatedPicture.cpp).
-class ASoundManager {
-public:
-    // Plays sound a_iSound?
-    void PlayCue(TINT a_iSound) __asm__("PlayCue__13ASoundManageri");
-    // Looks a_rName up in a tree and returns a float of that entry (the
-    // volume of a group of sounds?).
-    TFLOAT GetCategoryVolume(const TPString8 &a_rName) __asm__("GetCategoryVolume__13ASoundManagerRC9TPString8");
-
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
-};
-
 // The input map manager (AApplication.cpp's AInputMapManagerView).
 class AInputMapManagerView {
 public:
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
 
     static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-};
-
-// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
-// AGameStateController).
-class AGameStateController {
-public:
-    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
-    // Removes the states (AApplication.h's Shutdown).
-    void Shutdown() __asm__("Shutdown__20AGameStateController");
-
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-};
-
-// The main menu (game/ATRBLoad.cpp, 0x78 bytes).
-class AFrontEndMainMenuState : public AFrontEndState {
-public:
-    AFrontEndMainMenuState(TBOOL a_bUnk) __asm__("__22AFrontEndMainMenuStatei");
-    virtual ~AFrontEndMainMenuState();
-
-    TUINT8 m_aUnk58[0x78 - 0x58];
 };
 
 TDEFINE_CLASS(AFrontEndSplashState, AFrontEndState, 0x10000, 4);

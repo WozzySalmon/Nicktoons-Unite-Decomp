@@ -6,6 +6,8 @@
 // "bad_alloc": TRenderName.h's "" and "[ERROR] ..." and TTextureFactory.h's
 // two TTexture...HAL names.
 #include "toshi/TRenderName.h"
+#include "game/ACheatManager.h"
+#include "toshi/TScheduler.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DataVector.h"
@@ -105,16 +107,6 @@ public:
 // game/T2GUIElement.h: a second definition here made ProDG write an empty
 // object.
 
-// Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
-// The scheduler (include/toshi/TScheduler.h), declared here with only what
-// AApplication uses: the real header brings TTask and TNodeTree.
-class TScheduler {
-public:
-    void Unk7F295DE0();
-    void DestroyAllTasks();
-    TINT m_unk00[7];
-    TFLOAT m_TotalTime; // 0x1C
-};
 // The kernel (TKernelInterface, include/toshi/TKernelInterface.h), with
 // only what AApplication uses.
 class TKernelInterfaceView {
@@ -151,13 +143,6 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     UNK_SINGLETON_STATICS(AMusicManager, "_13AMusicManager.ms_pSingleton");
     TINT m_unk00[0x48 / 4];
-};
-class ACheatManager {
-public:
-    ACheatManager(); // 0x38 bytes
-    ~ACheatManager();
-    UNK_SINGLETON_STATICS(ACheatManager, "_13ACheatManager.ms_pSingleton");
-    TINT m_unk00[0x38 / 4];
 };
 class ALivesManager { // vtable at 0x8
 public:

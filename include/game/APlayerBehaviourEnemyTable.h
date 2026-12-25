@@ -3,6 +3,7 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TUtil.h"
+#include "game/AAbilityPod.h"
 
 // The classes whose TClass objects this unit references and
 // for the strings its stripped inline members leave in .rodata. No header
@@ -12,11 +13,6 @@
 struct TAPlayerBehaviourEnemyTable {
     TClass *m_aClasses[3]; // 0x0
     const TFLOAT *m_pValues; // 0xC
-};
-
-class AAbilityPod {
-public:
-    static TClass ms_oClass;
 };
 
 #endif

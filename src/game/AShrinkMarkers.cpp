@@ -19,19 +19,12 @@ const char *AShrinkMarkers_Stripped() { return ""; }
 #include "game/APlayerManager.h"
 #include "game/AGameplayData.h"
 #include "toshi/TMemory.h"
+#include "game/AShrinkMarker.h"
 
 // ADanny::ms_oClass. Not through game/ADanny.h: its headers leave the
 // ARibbonParticlesView effect names in this unit's .rodata, which the original's
 // doesn't have.
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
-
-// The 0x50-byte object slot 4 allocates (constructor AShrinkMarker::AShrinkMarker, in the
-// next unit).
-class AShrinkMarker {
-public:
-    AShrinkMarker() __asm__("__13AShrinkMarker");
-    TUINT8 m_aUnk00[0x50];
-};
 
 AShrinkMarkers::AShrinkMarkers(ANTWorldEntity *a_pOwner)
     : ATargetMarkers(a_pOwner)

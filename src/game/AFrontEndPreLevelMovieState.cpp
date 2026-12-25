@@ -15,42 +15,13 @@
 #include "game/T2GUIElement.h"
 #include "game/TLevelEntry.h"
 #include "game/AQuestionDialogState.h"
+#include "game/APlasmaBackground.h"
+#include "game/AMoviePlayer.h"
+#include "game/ASoundManager.h"
+#include "game/AGameStateController.h"
+#include "game/AFrontEndMainMenuState.h"
 
 // The classes AFrontEndPreLevelMovieState uses, with only what it uses.
-
-// The plasma background (0x64 bytes, game/APlasmaBackground.cpp): a material
-// library and three of its materials.
-class APlasmaBackground : public T2GUIElement {
-public:
-    APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
-
-    TUINT8 m_aUnk4C[0x18];
-};
-
-// The movie player (see src/game/AFrontEndMovieState.cpp).
-class AMoviePlayer {
-public:
-    TUINT8 m_aUnk00[0x20];
-
-    virtual ~AMoviePlayer();
-    virtual TBOOL PlayMovie(const TCHAR *a_szName, TUINT32 a_eFlags, TFLOAT a_fVolume) = 0;
-    virtual void StopMovie() = 0;
-    virtual void PauseMovie(TBOOL a_bPause) = 0;
-    virtual void Mute(TBOOL a_bMute);
-    virtual TBOOL IsMoviePlaying() = 0;
-
-    static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
-};
-
-// The sound manager (game/AGUIAnimatedPicture.cpp).
-class ASoundManager {
-public:
-    // Looks a_rName up in a tree and returns a float of that entry (the
-    // volume of a group of sounds?).
-    TFLOAT GetCategoryVolume(const TPString8 &a_rName) __asm__("GetCategoryVolume__13ASoundManagerRC9TPString8");
-
-    static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
-};
 
 // The render manager (AApplication.h's ARenderer).
 class ARenderer {
@@ -69,17 +40,6 @@ public:
     static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
-// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
-// AGameStateController).
-class AGameStateController {
-public:
-    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
-    // Removes the states (AApplication.h's Shutdown).
-    void Shutdown() __asm__("Shutdown__20AGameStateController");
-
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-};
-
 // g_oTheApp (AApplication, include/game/AApplication.h), with only its
 // state controller: one call here goes through it instead of the
 // controller's instance pointer.
@@ -89,15 +49,6 @@ public:
     AGameStateController *m_pStateController; // 0x58
 };
 extern AApplicationView g_oTheApp;
-
-// The main menu (game/ATRBLoad.cpp, 0x78 bytes).
-class AFrontEndMainMenuState : public AFrontEndState {
-public:
-    AFrontEndMainMenuState(TBOOL a_bUnk) __asm__("__22AFrontEndMainMenuStatei");
-    virtual ~AFrontEndMainMenuState();
-
-    TUINT8 m_aUnk58[0x78 - 0x58];
-};
 
 // The save state (game/ASlotSave.cpp, 0x6C bytes).
 class AGoddardSaveState : public ANTGameState {

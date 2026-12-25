@@ -11,35 +11,11 @@
 #include "game/AFrontEndMovieState.h"
 #include "game/AFrontEndSplashState.h"
 #include "game/T2GUIElement.h"
+#include "game/AMoviePlayer.h"
+#include "game/ASoundManager.h"
+#include "game/AGameStateController.h"
 
 // The classes AFrontEndMovieState uses, with only what it uses.
-
-// The movie player (game/ABINKMoviePlayer.cpp, which has "Data/Movies/%s.bik"):
-// its slots are OpenBarnyard's AMoviePlayer's, but it isn't a TTask. Its
-// vtable pointer comes after its first 0x20 bytes (a TGenericEmitter at 0x4).
-class AMoviePlayer {
-public:
-    TUINT8 m_aUnk00[0x20];
-
-    virtual ~AMoviePlayer();
-    virtual TBOOL PlayMovie(const TCHAR *a_szName, TUINT32 a_eFlags, TFLOAT a_fVolume) = 0;
-    virtual void StopMovie() = 0;
-    virtual void PauseMovie(TBOOL a_bPause) = 0;
-    virtual void Mute(TBOOL a_bMute);
-    virtual TBOOL IsMoviePlaying() = 0;
-
-    static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
-};
-
-// The sound manager (game/AGUIAnimatedPicture.cpp).
-class ASoundManager {
-public:
-    // Looks a_rName up in a tree and returns a float of that entry (the
-    // volume of a group of sounds?).
-    TFLOAT GetCategoryVolume(const TPString8 &a_rName) __asm__("GetCategoryVolume__13ASoundManagerRC9TPString8");
-
-    static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
-};
 
 // The render manager (AApplication.h's ARenderer).
 class ARenderer {
@@ -56,18 +32,6 @@ public:
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
 
     static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-};
-
-// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
-// AGameStateController).
-class AGameStateController {
-public:
-    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
-    // AApplication calls it on shutdown (AApplication.h's Shutdown); here it
-    // removes the states before the splash state is pushed.
-    void Shutdown() __asm__("Shutdown__20AGameStateController");
-
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 // The pictures and movies, in the order they are shown. One array: six

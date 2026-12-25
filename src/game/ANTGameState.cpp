@@ -7,16 +7,10 @@
 #include "game/AInputDeviceManager.h"
 
 #include "game/AJoinManager.h"
+#include "game/AApplication.h"
 
 // The first function of game/AInputHelpers.cpp: a command 7 for any event.
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent) __asm__("MakeNoDeviceCommand__FPv");
-
-// The game state controller (as in src/game/AGameState.cpp).
-class AGameStateController {
-public:
-    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-};
 
 TDEFINE_CLASS(ANTGameState, AGameState, 0x10000, 4);
 

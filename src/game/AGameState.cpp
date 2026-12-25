@@ -16,6 +16,7 @@
 #include "game/AGUIPicture.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMessageBoxHudElement.h"
+#include "game/AGameStateController.h"
 
 // The classes AGameState uses, with only what it uses.
 
@@ -25,15 +26,6 @@ public:
     void PushInputMap(void *a_pInputMap) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
     void PopInputMap() __asm__("PopInputMap__16AInputMapManager");
     static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-};
-
-// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
-// AGameStateController).
-class AGameStateController {
-public:
-    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
-    void PopCurrentState() __asm__("PopCurrentState__20AGameStateController");
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 TDEFINE_CLASS(AGameState, TObject, 0x10000, 4);
