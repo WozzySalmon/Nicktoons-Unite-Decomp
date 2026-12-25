@@ -13,7 +13,7 @@
 #include "game/AModelInstance.h"
 #include "game/AWeaponGhostFist.h"
 
-extern TPString8 g_strIdle __asm__("g_strAnimLoop");
+extern TPString8 g_strAnimLoop;
 
 TDEFINE_CLASS_NORUNTIME(APickupMega, APickupSphere, 0x10000, 1);
 
@@ -66,7 +66,7 @@ void APickupMega::OnVisibilityChanged(TBOOL a_bOn)
     if (IsVisible()) {
         APickupSphere::OnVisibilityChanged(a_bOn);
         if (a_bOn)
-            m_pAnimatable->PlayAnimation(g_strIdle);
+            m_pAnimatable->PlayAnimation(g_strAnimLoop);
         else
             m_pAnimatable->KillAllAnimations();
     }
@@ -89,7 +89,7 @@ void APickupMega::CreateAnimations()
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation->Create(&g_strIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }
 
@@ -109,7 +109,7 @@ void APickupMega::OnCollected()
 void APickupMega::Activate()
 {
     APickupSphere::Activate();
-    m_pAnimatable->PlayAnimation(g_strIdle);
+    m_pAnimatable->PlayAnimation(g_strAnimLoop);
     m_pAnimatable->SetVisible(1);
     for (TINT i = 0; i < 7; i++)
         m_aGlows[i].SetVisible(1);
@@ -155,7 +155,7 @@ void APickupMega::SetPickupFrozen(TINT a_iUnk)
             m_aGlows[i].SetVisible(iFlag);
         m_pAnimatable->KillAllAnimations();
         if (a_iUnk == 0)
-            m_pAnimatable->PlayAnimation(g_strIdle);
+            m_pAnimatable->PlayAnimation(g_strAnimLoop);
     }
 }
 

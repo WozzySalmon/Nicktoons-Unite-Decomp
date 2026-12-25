@@ -4,6 +4,7 @@
 // initialiser object (.bss 0x8012EA28).
 
 #include "toshi/TPString8.h"
+#include "toshi/TGUIStyle.h"
 
 // The pooled strings, in .sbss. Declared, not defined: this unit's
 // .sbss isn't split (no .dtors here, so they have no destructor where they are
@@ -15,7 +16,6 @@ extern TPString8 g_strNext;
 extern TPString8 g_strNorth;
 extern TPString8 g_strPrevious;
 extern TPString8 g_strSouth;
-extern TPString8 g_strStyleParams __asm__("_22TGUIStyleParameterInfo.ms_oStyleParams");
 extern TPString8 g_strWest;
 extern TPString8 g_strGUIAlpha;
 extern TPString8 g_strAnimSync;
@@ -40,7 +40,7 @@ static TPString8Initialiser::StringMap s_aStrings[] = {
     { &g_strNorth, "North" },
     { &g_strPrevious, "Previous" },
     { &g_strSouth, "South" },
-    { &g_strStyleParams, "Style Params" },
+    { &TGUIStyleParameterInfo::ms_oStyleParams, "Style Params" },
     { &g_strWest, "West" },
     { &g_strGUIAlpha, "alpha" },
     { &g_strAnimSync, "animsync" },

@@ -12,12 +12,11 @@
 // its stripped inline members would add their strings to this unit's .rodata,
 // which the original's doesn't have.
 class ANTEntityManager;
-extern ANTEntityManager *g_pEntityManager __asm__("_t10TSingleton1Z16ANTEntityManager.ms_pSingleton");
 
 AIceCubeManager::AIceCubeManager()
 {
     for (TINT i = 0; i < 4; i++) {
-        m_apCubes[i] = (AIceCube *)g_pEntityManager->CreateEntity(&AIceCube::ms_oClass);
+        m_apCubes[i] = (AIceCube *)ANTEntityManager::ms_pSingleton->CreateEntity(&AIceCube::ms_oClass);
         m_apCubes[i]->SetInHash(TFALSE);
     }
 }

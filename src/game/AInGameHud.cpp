@@ -58,6 +58,7 @@
 #include "game/A2GUIRenderer.h"
 #include "game/AGameStateController.h"
 #include "game/ACharacterHudElement.h"
+#include "game/AFlyThroughState.h"
 
 // ---- AGUIFader: the base of the animated front-end elements ----
 
@@ -70,7 +71,6 @@ extern const TFLOAT g_fMaxFloat;
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
 // AFlyThroughState's class (its header defines classes this unit has too).
-extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
 
 // ---- AInGameHud: the in-game HUD's manager ----
 
@@ -403,9 +403,9 @@ TBOOL AInGameHud::IsFlyThroughPlaying()
 {
     AGameStateController *pStates = AGameStateController::ms_pSingleton;
     if (pStates->m_pPushedState) {
-        if (pStates->m_pPushedState->IsA(&g_oFlyThroughStateClass) == TTRUE)
+        if (pStates->m_pPushedState->IsA(&AFlyThroughState::ms_oClass) == TTRUE)
             return TTRUE;
-    } else if (pStates->GetCurrentState()->IsA(&g_oFlyThroughStateClass) == TTRUE) {
+    } else if (pStates->GetCurrentState()->IsA(&AFlyThroughState::ms_oClass) == TTRUE) {
         return TTRUE;
     }
     return TFALSE;

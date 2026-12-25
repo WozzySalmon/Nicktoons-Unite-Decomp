@@ -58,7 +58,6 @@
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;
 
-
 TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
                            ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
                            ACrocker::DeinitialiseClass, 0x10000, sizeof(ACrocker), 16);
@@ -130,7 +129,6 @@ static AStrafeLine s_aStrafeLines[3] = {
     { 5, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
 };
 
-
 // The two turn speeds of AHoverOffset (radians per second), set by the
 // static initialiser. As const, Update reads them in the original's
 // order.
@@ -139,7 +137,6 @@ const TFLOAT g_fHoverSpeed1 = g_fPi * 0.9f;
 
 extern const TFLOAT g_fHoverSpeed2;
 const TFLOAT g_fHoverSpeed2 = g_fPi * 0.5f;
-
 
 extern TPString8 g_strCrockerstarseekerFiringglow;
 
@@ -177,9 +174,6 @@ extern TPString8 g_strCrockerspawnFiringglow;
 
 extern TPString8 g_strCrockerfootFire;
 
-extern ACameraController *g_pCameraController __asm__("_17ACameraController.ms_pSingleton");
-
-
 void InitPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName);
 void SetPickerTest(AWaypointSearch *a_pRecord, AWaypointTest *a_pValue);
 TBOOL PickRandomPoint(AWaypointSearch *a_pRecord, TVector4 &a_rOut);
@@ -207,7 +201,6 @@ static void StartNextStage(ACrocker *a_pBoss);
 TBOOL IsPlayerAttack(TINT a_iUnk);
 
 TINT GetAttackDamage(TINT a_iUnk);
-
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 
@@ -1457,7 +1450,7 @@ static void StartNextStage(ACrocker *a_pBoss)
     AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
     AEnemyManager::ms_pSingleton->RemoveAllOfType(2);
     AEnemyManager::ms_pSingleton->RemoveAllOfType(1);
-    g_pCameraController->m_iTeleported = 1;
+    ACameraController::ms_pSingleton->m_iTeleported = 1;
     switch (a_pBoss->m_iStage) {
     case 0:
     case 1: {

@@ -81,7 +81,7 @@ public:
     // The two callbacks TModel installs (OpenToshi's names): plain function
     // pointers (g_pfnMaterialCallback, g_pfnTextureCallback), so they are static members.
     static void AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser);
-    static TBOOL AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel);
+    static TBOOL AModelLoaderLoadTRBCallback(TTRB *a_pTRB, TModel *a_pModel);
     TBOOL LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser);
     static void Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo, void *a_pUser);
     static void CreateMaterials();

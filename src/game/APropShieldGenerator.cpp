@@ -20,6 +20,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMathFunctions.h"
 
+extern const TFLOAT g_fTwoPi;
+
 
 TBOOL ModelEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
 TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);
@@ -241,10 +243,10 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
     m_fShieldTime += a_fDeltaTime;
     switch (m_iShieldState) {
         case 0: {
-            TFLOAT fPulse = sinf(m_fShieldTime * ms_fTwoPi);
+            TFLOAT fPulse = sinf(m_fShieldTime * g_fTwoPi);
             if (m_pGlowModel)
                 m_pGlowModel->SetOpacity(fPulse * 0.125f + 0.875f);
-            TFLOAT fGlow = sinf(m_fShieldTime * 1.5f * ms_fTwoPi) * 0.10000000149011612f + 1.100000023841858f;
+            TFLOAT fGlow = sinf(m_fShieldTime * 1.5f * g_fTwoPi) * 0.10000000149011612f + 1.100000023841858f;
             if (m_pPulseModel)
                 SetModelUnk20(m_pPulseModel, fGlow);
             for (TINT i = 0; i < 2; i++) {

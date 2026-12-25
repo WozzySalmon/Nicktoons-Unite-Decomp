@@ -13,9 +13,9 @@
 #include "game/ASSeqController.h"
 #include "toshi/TPString8.h"
 #include "game/AGameStateController.h"
+#include "game/ADefaultCollisionFlags.h"
 
 extern TINT g_iDeathZonesOff;
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 // Loaded into f30/f31 in AHardDeathZone::RespawnPlayers.
 static const TFLOAT s_fZero = 0.0f;
@@ -102,7 +102,7 @@ void AHardDeathZone::RespawnPlayers()
         return;
 
     m_pEntity1D4->m_uiFlags528 = 0;
-    m_pEntity1D4->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
+    m_pEntity1D4->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
     TVector4 vPos = GetClosestRespawnPoint();
     APlayerManager::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
     APlayerManager::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));

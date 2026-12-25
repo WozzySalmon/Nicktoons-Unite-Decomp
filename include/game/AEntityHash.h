@@ -46,13 +46,12 @@ inline AEntityHashResult &AEntityHashResultAt(AEntityHashResult *a_pResults, TUI
     return *(AEntityHashResult *)(a_uiIndex * sizeof(AEntityHashResult) + (TUINT)a_pResults);
 }
 
-extern AEntityHash *s_pAEntityHashSingleton __asm__("_11AEntityHash.ms_pSingleton");
 
 template <class T>
 class AEntityHashSingleton {
 protected:
-    AEntityHashSingleton() { s_pAEntityHashSingleton = static_cast<T *>(this); }
-    ~AEntityHashSingleton() { s_pAEntityHashSingleton = TNULL; }
+    AEntityHashSingleton() { AEntityHash::ms_pSingleton = static_cast<T *>(this); }
+    ~AEntityHashSingleton() { AEntityHash::ms_pSingleton = TNULL; }
 };
 
 class AEntityHash : public TObject, public AEntityHashSingleton<AEntityHash> {

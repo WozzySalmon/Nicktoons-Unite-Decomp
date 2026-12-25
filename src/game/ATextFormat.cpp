@@ -15,7 +15,6 @@
 #include "game/AInputMapManager.h"
 
 // TSingleton<AInputMapManager>::ms_pSingleton (defined in game/AInputMapManager.cpp).
-extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 // newlib's ctype table (_ctype_ + 1); 4 marks the digits.
 extern const TCHAR g_acCharTypes[];
@@ -96,9 +95,9 @@ void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszStri
                 // %{command:NAME}
                 TBOOL bFound;
                 TPString8Pool *pPool = TStringPools::GetTPString8Pool();
-                TINT iCommand = g_pInputMapManager->GetCommandCode(TPString8::Create(pPool, astrTokens8[1], &bFound));
+                TINT iCommand = AInputMapManager::ms_pSingleton->GetCommandCode(TPString8::Create(pPool, astrTokens8[1], &bFound));
                 const TWCHAR *wszName;
-                TBOOL bHasName = g_pInputMapManager->GetCommandLocalisedName(iCommand, wszName);
+                TBOOL bHasName = AInputMapManager::ms_pSingleton->GetCommandLocalisedName(iCommand, wszName);
                 bFound = (bFound != 0) & (bHasName != 0);
                 if (bFound == TTRUE)
                     strResult.Concat(wszName, -1);

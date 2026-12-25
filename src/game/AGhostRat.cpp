@@ -22,6 +22,7 @@
 #include "game/ASoundManager.h"
 #include "game/AGhostRatData.h"
 #include "game/AShadowManager.h"
+#include "game/ADefaultCollisionFlags.h"
 
 // The pooled strings are this unit's TPString8Statics at 0x801292A8,
 // 0x801292B4, 0x801292C0, 0x801292CC, 0x801292D8, 0x801292E4 and
@@ -51,7 +52,6 @@ TBOOL IsPlayerAttack(TINT a_iUnk);
 TBOOL IsPropAttack(TINT a_iUnk);
 
 // Collision group masks (the world state holds the other one).
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 AGhostRat::AGhostRat()
     : AEnemy(s_strAGhostRatName.m_oString), m_pChased(TNULL)
@@ -187,7 +187,7 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
         ASoundManager::ms_pSingleton->PlayCue3D(0x3B, m_vTranslation.AsVector3(), -1.0f);
 
     pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
-    pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
+    pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
 }
 
 void AGhostRat::PlayStateAnimation(TINT a_iUnk)

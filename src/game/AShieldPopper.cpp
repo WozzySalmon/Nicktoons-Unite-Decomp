@@ -6,13 +6,13 @@
 #include "game/AEnemy.h"
 #include "toshi/TString8.h"
 #include "toshi/TRef.h"
+#include "game/APropShieldGenerator.h"
 
 TDEFINE_CLASS_NORUNTIME(AShieldPopper, AShield, 0x10000, 1);
 
 // The pooled name of all the popper shields (an sdata TPString8) and the
 // sdata2 constants the original loads by address.
 extern TPString8 g_strFxVladshield;
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 extern const TFLOAT g_fShieldRaisedOpacity;
 
 AShieldPopper::AShieldPopper(void *a_pOwner)
@@ -74,7 +74,7 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     AShieldEffect *pEffect = FindFreeEffect();
     if (pEffect) {
         TVector4 oVec = m_vTranslation;
-        oVec.y += g_fShieldHeight * 1.4f;
+        oVec.y += APropShieldGenerator::ms_fShieldHeight * 1.4f;
         pEffect->Start(oVec, a_pOut, a_pUnk);
     }
 }

@@ -12,7 +12,7 @@
 #include "game/AParticleEmitterType.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strC0 __asm__("g_strColour");
+extern TPString8 g_strColour;
 
 TDEFINE_CLASS(AParticleColour, AParticleAffector, 0x10000, 4);
 
@@ -20,7 +20,7 @@ void AParticleColour::Create(const PProperties *a_pProperties, AParticleEmitterT
 {
     AParticleAffector::Create(a_pProperties, a_pEmitterType);
 
-    PPropertyValueArray *pColour = a_pProperties->GetOptionalProperty(g_strC0, PPropertyValue::TYPE_ARRAY)->GetArray();
+    PPropertyValueArray *pColour = a_pProperties->GetOptionalProperty(g_strColour, PPropertyValue::TYPE_ARRAY)->GetArray();
 
     m_iRed = pColour->GetValue(0)->GetInteger();
     m_iGreen = pColour->GetValue(1)->GetInteger();

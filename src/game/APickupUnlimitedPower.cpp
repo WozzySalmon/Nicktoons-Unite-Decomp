@@ -18,9 +18,9 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-extern TPString8 g_str801971D0 __asm__("g_strPowerupunlimitedorbits");
-extern TPString8 g_str8019716C __asm__("g_strPickupUnlimitedPower");
-extern TPString8 g_str80197170 __asm__("g_strPickupUnlimitedPowerDown");
+extern TPString8 g_strPowerupunlimitedorbits;
+extern TPString8 g_strPickupUnlimitedPower;
+extern TPString8 g_strPickupUnlimitedPowerDown;
 extern const TFLOAT g_fTwoPi;
 
 
@@ -100,7 +100,7 @@ TDEFINE_CLASS(APickupUnlimitedPower, APickupMega, 0x10000, 16);
 
 APickupUnlimitedPower::APickupUnlimitedPower()
     : APickupMega(0x7F, TString8("powerupmega"), TString8("powerupmegaglow"),
-                  TVector4(0.965f, 0.369f, 1.0f, 1.0f), &g_str801971D0,
+                  TVector4(0.965f, 0.369f, 1.0f, 1.0f), &g_strPowerupunlimitedorbits,
                   TString8("powerupmegarays"), 1.5f, 0.2f, 0.01f)
 {
     m_apEffects[0] = TNULL;
@@ -167,7 +167,7 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
         APickupMega::OnVisibilityChanged(a_bOn);
         if (a_bOn) {
             for (TINT i = 0; i < 2; i++) {
-                TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
+                TPString8 aNames[2] = { g_strPickupUnlimitedPower, g_strPickupUnlimitedPowerDown };
                 m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
             }
@@ -203,7 +203,7 @@ void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
         } else if (m_ucEntityBits & 0x10) {
             for (TINT i = 0; i < 2; i++) {
                 if (m_apEffects[i] == TNULL) {
-                    TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
+                    TPString8 aNames[2] = { g_strPickupUnlimitedPower, g_strPickupUnlimitedPowerDown };
                     m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                         aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
                 }
@@ -219,7 +219,7 @@ void APickupUnlimitedPower::Activate()
         m_aHelpers[i].SetVisible(1);
     if (m_ucEntityBits & 0x10) {
         for (TINT i = 0; i < 2; i++) {
-            TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
+            TPString8 aNames[2] = { g_strPickupUnlimitedPower, g_strPickupUnlimitedPowerDown };
             m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                 aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
         }

@@ -13,11 +13,11 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
+#include "game/APropShieldGenerator.h"
 
 // The effect base's vtable also doubles as its empty model name.
 extern TPString8 g_strFxJnshield;
 extern TPString8 g_strShieldBreakJimmy;
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 
 TDEFINE_CLASS_NORUNTIME(AShieldJimmy, AShield, 0x10000, 1);
@@ -49,7 +49,7 @@ void AShieldJimmy::Raise()
 {
     AShield::Raise();
     TVector4 v = m_vTranslation;
-    v.y += g_fShieldHeight;
+    v.y += APropShieldGenerator::ms_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aTurningEffects[i].Start(v);
 }
@@ -76,7 +76,7 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
 {
     AShield::SetPosition(a_rcPosition);
     TVector4 v = a_rcPosition;
-    v.y += g_fShieldHeight;
+    v.y += APropShieldGenerator::ms_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aTurningEffects[i].SetPosition(v);
 }

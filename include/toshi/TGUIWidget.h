@@ -61,8 +61,8 @@ struct TGUIWidgetPaintEvent {
 // the static initialiser of the widget creates.
 class TGUIWidgetAction : public TDList<TGUIWidgetAction>::TNode {
 public:
-    // The list is g_oPooledStringList in the game (AApplication grows it).
-    TDECLARE_FREELIST_ALLOCATOR(TGUIWidgetAction) __asm__("g_oPooledStringList");
+    // AApplication grows the free list.
+    TDECLARE_FREELIST_ALLOCATOR(TGUIWidgetAction);
 
     TGUIWidgetAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand, TBOOL a_bEnabled)
         : m_oEmitter(this), m_iDoodad(a_iDoodad), m_pLabel(a_wszLabel), m_iCommand(a_iCommand), m_bEnabled(a_bEnabled)

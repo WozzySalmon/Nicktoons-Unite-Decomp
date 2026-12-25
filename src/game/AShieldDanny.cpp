@@ -10,8 +10,8 @@
 // The original unit has the two inline TRenderName strings from this header.
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMatrix44.h"
+#include "game/APropShieldGenerator.h"
 
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 extern const TFLOAT g_fPi;
 // The shield's pooled name, passed to AShield's constructor.
 extern TPString8 g_strFxDpshield;
@@ -62,7 +62,7 @@ void AShieldDanny::Raise()
 {
     AShield::Raise();
     TVector4 oVec = m_vTranslation;
-    oVec.y += g_fShieldHeight;
+    oVec.y += APropShieldGenerator::ms_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aGhost[i].Start(oVec);
 }
@@ -89,7 +89,7 @@ void AShieldDanny::SetPosition(const TVector4 &a_rcPosition)
 {
     AShield::SetPosition(a_rcPosition);
     TVector4 oVec = a_rcPosition;
-    oVec.y += g_fShieldHeight;
+    oVec.y += APropShieldGenerator::ms_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aGhost[i].SetPosition(oVec);
 }

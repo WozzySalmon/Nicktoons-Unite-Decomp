@@ -24,7 +24,6 @@
 
 // TSingleton<AInputMapManager>::ms_pSingleton, which the other units read
 // (game/AInputMapManager.cpp).
-extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): its set-up and the unmount of a
@@ -82,16 +81,16 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
         pScreen->InsertChildBefore(m_pBackground, pRoot);
     }
 
-    AInputMapManager *pInputMapManager = g_pInputMapManager;
+    AInputMapManager *pInputMapManager = AInputMapManager::ms_pSingleton;
     AInputMap *pMap = pInputMapManager->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "MemoryCardInputMap"));
     m_pInputMap = pMap;
-    g_pInputMapManager->PushInputMap(pMap);
+    AInputMapManager::ms_pSingleton->PushInputMap(pMap);
     m_pButtonHint = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
     m_pButtonHint->m_iPivot = m_pButtonHint->m_iAnchor = 7;
     m_pButtonHint->UpdateIcon();
     m_pButtonHint->m_uiFlags &= ~1;
     AGUISystem::GetSingleton()->m_pRootElement->AddChildTail(m_pButtonHint);
-    g_pInputMapManager->PopInputMap();
+    AInputMapManager::ms_pSingleton->PopInputMap();
 }
 
 void SaveLoadSKU::LoadFile(const TCHAR *a_szFileName, void **a_ppData, TUINT *a_puiSize)

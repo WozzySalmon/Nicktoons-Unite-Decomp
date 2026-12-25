@@ -44,7 +44,7 @@ void TScheduler::Update()
     if (!g_bWasEverUpdated)
         g_bWasEverUpdated = TTRUE;
 
-    TFLOAT fDeltaTime = g_pKernel->GetSystemTimer()->GetDelta();
+    TFLOAT fDeltaTime = TKernelInterface::ms_pSingleton->GetSystemTimer()->GetDelta();
     m_TotalTime += fDeltaTime;
     m_uiNumFrames += 1;
     m_DeltaTime = fDeltaTime;

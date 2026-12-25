@@ -59,7 +59,6 @@ public:
     static TPString8 ms_strGenPlankton1;
     static TPString8 ms_strGenPlankton2;
     static const TFLOAT ms_fShieldHeight;
-    static const TFLOAT ms_fTwoPi __asm__("g_fTwoPi");
 };
 
 #endif

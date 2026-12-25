@@ -28,7 +28,7 @@ extern const TFLOAT g_fSqrt2;
 // The collision cache the walk tests fill (ACollisionHitPool, made by
 // InitialiseClass).
 // Not static: AGameLoader calls it too.
-ACollisionHitPool *g_pCollisionCache __asm__("g_pCollisionCache") = TNULL;
+ACollisionHitPool *g_pCollisionCache = TNULL;
 // How far below the start the walk test looks for the ground.
 static TFLOAT s_fGroundProbe = 0.2f;
 // TTRUE: a clear walk's goal is lowered by the box's half height.

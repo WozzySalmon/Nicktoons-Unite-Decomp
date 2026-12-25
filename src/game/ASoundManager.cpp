@@ -237,7 +237,7 @@ TBOOL ASoundManager::OnCreate()
         for (TINT iSound = 0x293; iSound < iEnd; iSound++)
             m_oFreeSounds.Push(iSound);
     }
-    m_oListener.Connect(&g_pKernel->m_oEmitter, this, OnSystemPause, 0);
+    m_oListener.Connect(&TKernelInterface::ms_pSingleton->m_oEmitter, this, OnSystemPause, 0);
     return TTRUE;
 }
 

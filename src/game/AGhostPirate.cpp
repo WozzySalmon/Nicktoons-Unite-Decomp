@@ -5,6 +5,7 @@
 #include <new>
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMathFunctions.h"
+#include "game/ADefaultCollisionFlags.h"
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
 // The original's .rodata has TTextureFactory.h's strings after "bad_alloc".
@@ -40,11 +41,8 @@ static TPString8Static s_strStunnedFlinch = "stunned_flinch";
 static TPString8Static s_strStunnedLp = "stunned_lp";
 static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 
-
-
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 extern const TFLOAT g_fMaxFloat;
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);
 
@@ -293,7 +291,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
 
     pChar->m_iMoveProbeFlags = 1;
     pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
-    pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
+    pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
 }
 
 void AGhostPirate::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

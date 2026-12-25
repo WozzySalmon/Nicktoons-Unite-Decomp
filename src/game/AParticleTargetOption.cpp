@@ -5,7 +5,7 @@
 #include "game/AParticleManager.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strSyncToEmitterPos __asm__("g_strTarget");
+extern TPString8 g_strTarget;
 extern TPString8 g_strThis;
 
 AParticleTargetOption::AParticleTargetOption()
@@ -17,7 +17,7 @@ TBOOL AParticleTargetOption::Create(const PProperties *a_pProperties)
 {
     m_pUnk00 = TNULL;
     TPString8 strValue;
-    if (a_pProperties->GetOptionalPropertyValue(strValue, g_strSyncToEmitterPos) && strValue == g_strThis)
+    if (a_pProperties->GetOptionalPropertyValue(strValue, g_strTarget) && strValue == g_strThis)
         m_pUnk00 = TNULL;
     return TTRUE;
 }

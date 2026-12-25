@@ -6,6 +6,7 @@
 #include "game/AGameStateController.h"
 #include "toshi/TMath.h"
 #include "toshi/TApplication.h"
+#include "game/AInputMapManager.h"
 
 // The out-of-line instance lives in src/toshi/TGlobalEmitter.cpp.
 extern template void TGlobalEmitter<TGenericGlobalEvent>::Throw(const TGenericGlobalEvent &);
@@ -15,7 +16,6 @@ template <> AGameStateController *TSingleton<AGameStateController>::ms_pSingleto
 extern TApplication g_oTheApp;
 
 // TSingleton<AInputMapManager>::ms_pSingleton (defined in game/AInputMapManager.cpp).
-extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 // Sends EVENT to the listeners of the controller's events: the loop of
 // TGlobalEmitter<T>::Throw, written out where an event is thrown (as an
@@ -181,17 +181,17 @@ TBOOL AGameStateController::ProcessInput(const TInputInterface::InputEvent *a_pE
     AGameState *pState = GetCurrentState();
     pState->OnInputEvent(a_pEvent);
 
-    g_pInputMapManager->PushInputMap(pState->m_pInputMap);
-    g_pInputMapManager->GetEventCommands(a_pEvent, m_oCommands);
+    AInputMapManager::ms_pSingleton->PushInputMap(pState->m_pInputMap);
+    AInputMapManager::ms_pSingleton->GetEventCommands(a_pEvent, m_oCommands);
 
     for (TINT i = 0; i < m_oCommands.m_oCommands.Size(); i++) {
         if (pState->ProcessCommand(m_oCommands.m_oCommands.At(i), a_pEvent) == TTRUE) {
-            g_pInputMapManager->PopInputMap();
+            AInputMapManager::ms_pSingleton->PopInputMap();
             return TTRUE;
         }
     }
 
-    g_pInputMapManager->PopInputMap();
+    AInputMapManager::ms_pSingleton->PopInputMap();
     return pState->ProcessInput(a_pEvent) == TTRUE;
 }
 

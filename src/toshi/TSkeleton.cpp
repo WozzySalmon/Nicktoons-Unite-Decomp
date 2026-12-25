@@ -478,10 +478,10 @@ void TSkeletonInstance::UpdateTime(TFLOAT a_fDeltaTime)
     TBOOL bBaseEmpty = m_BaseAnimations.IsEmpty();
     if (bBaseEmpty == TTRUE && m_OverlayAnimations.IsEmpty())
         return;
-    if (m_iLastUpdateTimeFrame == g_pKernel->m_uiNumFrames)
+    if (m_iLastUpdateTimeFrame == TKernelInterface::ms_pSingleton->m_uiNumFrames)
         return;
 
-    m_iLastUpdateTimeFrame = g_pKernel->m_uiNumFrames;
+    m_iLastUpdateTimeFrame = TKernelInterface::ms_pSingleton->m_uiNumFrames;
 
     TAnimation *pAnimation;
     {
@@ -522,10 +522,10 @@ void TSkeletonInstance::UpdateState()
 {
     if (m_BaseAnimations.IsEmpty() && m_OverlayAnimations.IsEmpty())
         return;
-    if (m_iLastUpdateStateFrame == g_pKernel->m_uiNumFrames)
+    if (m_iLastUpdateStateFrame == TKernelInterface::ms_pSingleton->m_uiNumFrames)
         return;
 
-    m_iLastUpdateStateFrame = g_pKernel->m_uiNumFrames;
+    m_iLastUpdateStateFrame = TKernelInterface::ms_pSingleton->m_uiNumFrames;
 
     TQuaternion rotation;
     TVector4 position;

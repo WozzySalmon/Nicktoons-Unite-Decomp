@@ -15,9 +15,9 @@
 #include "game/ANTEntityManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
+#include "game/ADefaultCollisionFlags.h"
 
 extern TPString8 g_strHarvesterCraterBubbles;
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(APropWaterCrater, AWorldPropStatic, 0x10000, 16);
 
@@ -109,7 +109,7 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     } else {
         m_pCollision->m_vHalfSize = a_rColour;
     }
-    m_pCollision->m_iFlags = g_uiCharacterCollisionFlags;
+    m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
 
     m_iNozzleBone = m_oStaticMesh.m_pModelInstance->GetBone(TString8("ch_nozzle"));
 }

@@ -13,7 +13,6 @@
 #include "game/TResetMonitor.h"
 #include "toshi/T2Locale.h"
 
-extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 TDEFINE_CLASS(GCSaveLoadState, ANTGameState, 0x10000, 4);
 
@@ -67,7 +66,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     T2GUIFont *pAnswerFont = g_pMediumFont;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand1, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice1Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Choice1Callback,
@@ -75,7 +74,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     }
     if (a_iLabel2 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand2, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand2, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice2Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Choice2Callback,
@@ -121,7 +120,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     T2GUIFont *pAnswerFont = g_pMediumFont;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand1, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice1Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Choice1Callback,
@@ -129,7 +128,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     }
     if (a_iLabel2 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand2, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand2, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice2Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Choice2Callback,
@@ -137,7 +136,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     }
     if (a_iLabel3 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand3, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand3, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice3Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel3), (void (*)(void *))Choice3Callback,
@@ -187,7 +186,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     T2GUIFont *pAnswerFont = g_pMediumFont;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand1, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice1Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Choice1Callback,
@@ -195,7 +194,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     }
     if (a_iLabel2 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand2, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand2, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice2Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Choice2Callback,
@@ -203,7 +202,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     }
     if (a_iLabel3 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand3, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand3, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice3Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel3), (void (*)(void *))Choice3Callback,
@@ -211,7 +210,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     }
     if (a_iLabel4 == -1) {
         const TWCHAR *wszName = TNULL;
-        g_pInputMapManager->GetCommandLocalisedName(m_iCommand4, wszName);
+        AInputMapManager::ms_pSingleton->GetCommandLocalisedName(m_iCommand4, wszName);
         m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice4Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel4), (void (*)(void *))Choice4Callback,

@@ -24,6 +24,7 @@
 #include "game/TMathAABBVsAABB.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TMath.h"
+#include "game/ADefaultCollisionFlags.h"
 
 TDEFINE_CLASS(ADeathZone, ANTWorldEntity, 0x10000, 16);
 
@@ -33,7 +34,6 @@ TDeathZoneList s_aADeathZoneFreeList80197404;
 
 extern TINT g_iDeathZonesOff;
 
-extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 ADeathZone::ADeathZone()
     : m_iState1C8(3)
@@ -257,13 +257,13 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
                 if (pEntry->m_pVictim->IsA(&APlayerEntity::ms_oClass)) {
                     pEntry->m_pVictim->ReturnToSafePosition();
                     static_cast<APlayerEntity *>(pEntry->m_pVictim)->m_uiFlags528 = 0;
-                    pEntry->m_pVictim->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
+                    pEntry->m_pVictim->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
                 } else {
                     pEntry->m_pVictim->ReturnToSafePosition();
                     if (pEntry->m_pVictim->IsA(&AEnemy::ms_oClass))
-                        pEntry->m_pVictim->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xA;
+                        pEntry->m_pVictim->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
                     else
-                        pEntry->m_pVictim->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
+                        pEntry->m_pVictim->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
                 }
                 if (pEntry->m_pVictim->IsPlayerControlled()) {
                     APlayerInputComponent *pInput = pEntry->m_pVictim->FindComponent<APlayerInputComponent>();

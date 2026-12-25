@@ -298,7 +298,7 @@ void ANickToonsWorldState::UpdateCamera(TFLOAT a_fDeltaTime)
 
 TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
 {
-    TFLOAT fTime = g_pKernel->m_pScheduler->m_DeltaTime;
+    TFLOAT fTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
     switch (a_iCommand) {
     case 0x14:
         m_pCameraController->MoveForward(fTime);

@@ -13,7 +13,7 @@
 TDEFINE_CLASS(APropSprinkler, AWorldPropAnimated, 0x10000, 16);
 
 APropSprinkler::APropSprinkler()
-    : AWorldPropAnimated(g_strSplashShieldImpact)
+    : AWorldPropAnimated(g_strSprinkler)
 {
     ACollisionModelSet *pSet;
     ACollisionModelInstance *pList;

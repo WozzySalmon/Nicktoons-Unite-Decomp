@@ -11,9 +11,9 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
+#include "game/ADefaultCollisionFlags.h"
 
 extern TPString8 g_strBubbleBomb;
-extern TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
 
@@ -48,7 +48,7 @@ void APropBall::Tick(TFLOAT a_fDeltaTime)
 void APropBall::CreateCollision()
 {
     if (!m_pCollision) {
-        m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, g_uiCharacterCollisionFlags);
+        m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, ADefaultCollisionFlags::ms_iFlags);
         TUINT32 iSet = (TUINT32)m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();

@@ -124,7 +124,7 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vDir(fX, fY, fZ, 1.0f);
                 vDir.Normalise();
                 TVector4 vPos = GetTranslation();
-                vPos.y += g_fShieldHeight;
+                vPos.y += APropShieldGenerator::ms_fShieldHeight;
                 pParticle->SetPosition(vPos + vDir * g_fShieldForwardOffset);
             }
         }

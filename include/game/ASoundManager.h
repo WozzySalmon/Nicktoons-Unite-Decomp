@@ -552,7 +552,7 @@ public:
     static const TFLOAT ms_fVolume3;
     static TINT ms_iPauseCount;
     // The "local" file system (OpenBarnyard's ms_pFileSystem).
-    static class TFileSystem *ms_pFileSystem __asm__("g_pSoundFileSystem");
+    static class TFileSystem *ms_pFileSystem;
 
     // Load and free the TRB file whose "Main" symbol is
     // AVoiceData::ms_pSingleton.

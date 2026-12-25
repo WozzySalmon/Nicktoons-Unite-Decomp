@@ -7,7 +7,7 @@
 #include "toshi/TEvent.h"
 #include "game/AToshiAnimationInterface.h"
 
-extern TPString8 g_strSplashShieldImpact __asm__("g_strSprinkler");
+extern TPString8 g_strSprinkler;
 extern TPString8 g_strAnimMove;
 extern TPString8 g_strStartFiring;
 extern TPString8 g_strStopFiring;

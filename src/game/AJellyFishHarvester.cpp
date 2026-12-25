@@ -38,6 +38,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AGameplayData.h"
 #include "game/AShield.h"
+#include "game/ADefaultCollisionFlags.h"
 
 
 extern TPString8 g_strJellyfishharvester;
@@ -65,7 +66,6 @@ extern TPString8 g_strDdtrooperExplodeLight;
 
 extern const TFLOAT g_fTwoPi;
 
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
@@ -679,8 +679,8 @@ void AJellyFishHarvester::ReleaseLast()
         pEntity->SetFacingDirection(vDir);
         TVector4 vPos = m_vTranslation;
         pEntity->SetVisible(1);
-        pEntity->m_pCollision->m_iFlags = g_uiCharacterCollisionFlags;
-        pEntity->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
+        pEntity->m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
+        pEntity->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
         pEntity->m_oComponents.m_pMotor->SetEnabled(1);
         if (pEntity->IsPlayerControlled()) {
             if (pEntity->IsHostile() && pEntity->m_iPossessed) {

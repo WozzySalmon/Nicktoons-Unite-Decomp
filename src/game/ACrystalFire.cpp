@@ -12,7 +12,7 @@
 
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
-extern const TFLOAT g_fUnk0 __asm__("g_fCrystalMinScale");
+extern const TFLOAT g_fCrystalMinScale;
 
 TDEFINE_CLASS(ACrystalFire, ACrystal, 0x10000, 16);
 
@@ -88,8 +88,8 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             AKeyframedValue *pUnk100 = &m_oGrowScale;
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fColour = pUnk100->m_fValue * m_fScaleFactor;
-            if (g_fUnk0 > fColour)
-                fColour = g_fUnk0;
+            if (g_fCrystalMinScale > fColour)
+                fColour = g_fCrystalMinScale;
             m_oStaticMesh.m_vScale.Set(fColour, fColour, fColour, 1.0f);
             m_pParticle->m_fSize = fColour;
         }

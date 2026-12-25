@@ -30,6 +30,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
+#include "game/ADefaultCollisionFlags.h"
 
 static TPString8Static s_strIdleZombie = "idle_zombie";
 static TPString8Static s_strWalkZombie = "walk_zombie";
@@ -51,7 +52,6 @@ extern const TCHAR *g_szZombieDataFile;
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 TClass *AZombieBase::GetClass() const { return &ms_oClass; }
 TObject *AZombieBase::CreateTObject() { return new AZombieBase(); }
@@ -73,7 +73,7 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     m_fSpeed = AZombieData::ms_pSingleton->m_fSpeed;
     m_fMoveSpeed = AZombieData::ms_pSingleton->m_fPossessedSpeed;
     m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
-    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xC1;
+    m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xC1;
     {
         TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->BlendToState(0, 0.0f);

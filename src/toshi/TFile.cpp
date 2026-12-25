@@ -203,12 +203,12 @@ TBOOL TFileSystem::RemoveFile(const TString8 &a_rcFileName)
     return TTRUE;
 }
 
-TBOOL TFileSystem::GetFirstFile(const TString8 &a_rcPath, TString8 &a_rOutFileName, TUINT8 a_ui8Flags)
+TBOOL TFileSystem::GetFirstFile(const TString8 &a_rcPath, TString8 &a_rOutFileName, TUINT32 a_uiFlags)
 {
     return TFALSE;
 }
 
-TBOOL TFileSystem::GetNextFile(TString8 &a_rOutFileName, TUINT8 a_ui8Flags)
+TBOOL TFileSystem::GetNextFile(TString8 &a_rOutFileName, TUINT32 a_uiFlags)
 {
     return TFALSE;
 }

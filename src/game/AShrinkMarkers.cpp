@@ -3,6 +3,7 @@
 
 #include <new>
 #include "toshi/Defines.h"
+#include "game/ADanny.h"
 
 // The original's .rodata has an empty string between "bad_alloc" and the
 // "[ERROR]..." text: a function the linker removed.
@@ -24,7 +25,6 @@ const char *AShrinkMarkers_Stripped() { return ""; }
 // ADanny::ms_oClass. Not through game/ADanny.h: its headers leave the
 // ARibbonParticlesView effect names in this unit's .rodata, which the original's
 // doesn't have.
-extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 AShrinkMarkers::AShrinkMarkers(ANTWorldEntity *a_pOwner)
     : ATargetMarkers(a_pOwner)
@@ -64,7 +64,7 @@ TINT AShrinkMarkers::GetMode()
 
 TINT AShrinkMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
-    if (a_rTarget.IsA(&g_oDannyClass))
+    if (a_rTarget.IsA(&ADanny::ms_oClass))
         return 0;
     if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
         AEnemy &rEnemy = (AEnemy &)a_rTarget;

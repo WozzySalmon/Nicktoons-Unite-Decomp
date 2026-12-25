@@ -10,11 +10,11 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACrockerShieldEffect.h"
 #include "game/AShieldEffect.h"
+#include "game/APropShieldGenerator.h"
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousPlankton, AShield, 0x10000, 1);
 
 extern TPString8 g_strFxPlanktonshield;
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk)
     : AShield(g_strFxPlanktonshield, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
@@ -75,7 +75,7 @@ void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector
     if (!p)
         return;
     TVector4 v = m_vTranslation;
-    v.y = m_fSize * g_fShieldHeight + v.y;
+    v.y = m_fSize * APropShieldGenerator::ms_fShieldHeight + v.y;
     p->Start(v, a_pOut, a_pUnk);
 }
 

@@ -20,23 +20,23 @@
 
 // The pooled strings of the property names, in .sbss. They are registered in
 // the unit at 0x7F2847A4 (game/Unk7F2847A4.cpp) and have no names yet.
-extern TPString8 s_strEast __asm__("g_strEast");
-extern TPString8 s_strNext __asm__("g_strNext");
-extern TPString8 s_strNorth __asm__("g_strNorth");
-extern TPString8 s_strPrevious __asm__("g_strPrevious");
-extern TPString8 s_strSouth __asm__("g_strSouth");
-extern TPString8 s_strWest __asm__("g_strWest");
-extern TPString8 s_strAlpha __asm__("g_strGUIAlpha");
-extern TPString8 s_strAnimSync __asm__("g_strAnimSync");
-extern TPString8 s_strHeight __asm__("g_strGUIHeight");
-extern TPString8 s_strLayout __asm__("g_strLayout");
-extern TPString8 s_strName __asm__("g_strGUIName");
-extern TPString8 s_strStyle __asm__("g_strStyle");
-extern TPString8 s_strType __asm__("g_strGUIType");
-extern TPString8 s_strWidget __asm__("g_strWidget");
-extern TPString8 s_strWidth __asm__("g_strGUIWidth");
-extern TPString8 s_strXPos __asm__("g_strXPos");
-extern TPString8 s_strYPos __asm__("g_strYPos");
+extern TPString8 g_strEast;
+extern TPString8 g_strNext;
+extern TPString8 g_strNorth;
+extern TPString8 g_strPrevious;
+extern TPString8 g_strSouth;
+extern TPString8 g_strWest;
+extern TPString8 g_strGUIAlpha;
+extern TPString8 g_strAnimSync;
+extern TPString8 g_strGUIHeight;
+extern TPString8 g_strLayout;
+extern TPString8 g_strGUIName;
+extern TPString8 g_strStyle;
+extern TPString8 g_strGUIType;
+extern TPString8 g_strWidget;
+extern TPString8 g_strGUIWidth;
+extern TPString8 g_strXPos;
+extern TPString8 g_strYPos;
 
 TClass *TGUIWidget::GetClass() const { return &ms_oClass; }
 TObject *TGUIWidget::CreateTObject() { return TNULL; }
@@ -155,12 +155,12 @@ static TCountedStack<TGUIWidget *, 32> s_oAncestors2;
 // unit (game/Unk7F2847A4.cpp has no destructors), reached through inline
 // accessors. The table of their addresses is therefore filled at start-up
 // by the static initialiser and kept in .bss, as in the original.
-static inline TPString8 &GetStrNorth() { return s_strNorth; }
-static inline TPString8 &GetStrEast() { return s_strEast; }
-static inline TPString8 &GetStrSouth() { return s_strSouth; }
-static inline TPString8 &GetStrWest() { return s_strWest; }
-static inline TPString8 &GetStrPrevious() { return s_strPrevious; }
-static inline TPString8 &GetStrNext() { return s_strNext; }
+static inline TPString8 &GetStrNorth() { return g_strNorth; }
+static inline TPString8 &GetStrEast() { return g_strEast; }
+static inline TPString8 &GetStrSouth() { return g_strSouth; }
+static inline TPString8 &GetStrWest() { return g_strWest; }
+static inline TPString8 &GetStrPrevious() { return g_strPrevious; }
+static inline TPString8 &GetStrNext() { return g_strNext; }
 
 TPString8 *TGUIWidget::ms_apDirectionNames[NeighbourDirection_NUMOF] = {
     &GetStrNorth(), &GetStrEast(), &GetStrSouth(), &GetStrWest(), &GetStrPrevious(), &GetStrNext(),
@@ -472,31 +472,31 @@ TBOOL TGUIWidget::Deserialise(const PProperties *a_pProperties)
     TGUIManager *pManager = TGUIManager::GetSingleton();
     TPString8 strName;
 
-    const PPropertyValue *pValue = GetOptionalProperty(a_pProperties, s_strWidth, PPropertyValue::TYPE_INT);
+    const PPropertyValue *pValue = GetOptionalProperty(a_pProperties, g_strGUIWidth, PPropertyValue::TYPE_INT);
     if (pValue)
         m_iWidth = pValue->GetInteger();
 
-    pValue = GetOptionalProperty(a_pProperties, s_strHeight, PPropertyValue::TYPE_INT);
+    pValue = GetOptionalProperty(a_pProperties, g_strGUIHeight, PPropertyValue::TYPE_INT);
     if (pValue)
         m_iHeight = pValue->GetInteger();
 
-    pValue = GetOptionalProperty(a_pProperties, s_strXPos, PPropertyValue::TYPE_INT);
+    pValue = GetOptionalProperty(a_pProperties, g_strXPos, PPropertyValue::TYPE_INT);
     if (pValue)
         m_iXPos = pValue->GetInteger();
 
-    pValue = GetOptionalProperty(a_pProperties, s_strYPos, PPropertyValue::TYPE_INT);
+    pValue = GetOptionalProperty(a_pProperties, g_strYPos, PPropertyValue::TYPE_INT);
     if (pValue)
         m_iYPos = pValue->GetInteger();
 
-    pValue = GetOptionalProperty(a_pProperties, s_strAnimSync, PPropertyValue::TYPE_FLOAT);
+    pValue = GetOptionalProperty(a_pProperties, g_strAnimSync, PPropertyValue::TYPE_FLOAT);
     if (pValue)
         m_fAnimSync = pValue->GetFloat();
 
-    pValue = GetOptionalProperty(a_pProperties, s_strAlpha, PPropertyValue::TYPE_FLOAT);
+    pValue = GetOptionalProperty(a_pProperties, g_strGUIAlpha, PPropertyValue::TYPE_FLOAT);
     if (pValue)
         m_fAlpha = pValue->GetFloat();
 
-    pValue = a_pProperties->GetProperty(s_strStyle);
+    pValue = a_pProperties->GetProperty(g_strStyle);
     if (pValue) {
         if (!pValue->IsType(PPropertyValue::TYPE_TPSTRING8)) {
             TGUIManager::Error(TString8("TGUIWidget: Incorrect type of 'style' property"));
@@ -506,7 +506,7 @@ TBOOL TGUIWidget::Deserialise(const PProperties *a_pProperties)
         pStyle = pManager->FindStyleInstance(pValue->GetTPString8());
     }
 
-    pValue = a_pProperties->GetProperty(s_strName);
+    pValue = a_pProperties->GetProperty(g_strGUIName);
     if (pValue) {
         if (!pValue->IsType(PPropertyValue::TYPE_TPSTRING8)) {
             TGUIManager::Error(TString8("TGUIWidget: Incorrect type of 'name' property"));
@@ -528,7 +528,7 @@ TBOOL TGUIWidget::Deserialise(const PProperties *a_pProperties)
     if (!DeserialiseChildren(a_pProperties))
         return TFALSE;
 
-    pValue = a_pProperties->GetProperty(s_strLayout);
+    pValue = a_pProperties->GetProperty(g_strLayout);
     if (pValue) {
         if (!pValue->IsType(PPropertyValue::TYPE_PROPS)) {
             TGUIManager::Error(TString8("TGUIWidget: Incorrect type of 'layout' property"));
@@ -627,7 +627,7 @@ TBOOL TGUIWidget::DeserialiseChildren(const PProperties *a_pProperties)
     TGUIManager *pManager = TGUIManager::GetSingleton();
     TQList<PProperty>::Iterator it = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
 
-    while (const PProperty *pProperty = a_pProperties->FindProperty(s_strWidget, it)) {
+    while (const PProperty *pProperty = a_pProperties->FindProperty(g_strWidget, it)) {
         const PPropertyValue *pValue = &pProperty->m_oValue;
         if (!pValue->IsType(PPropertyValue::TYPE_PROPS)) {
             TString8 strError;
@@ -637,7 +637,7 @@ TBOOL TGUIWidget::DeserialiseChildren(const PProperties *a_pProperties)
 
         PProperties *pChildProperties = pValue->GetProperties();
 
-        pValue = pChildProperties->GetProperty(s_strStyle);
+        pValue = pChildProperties->GetProperty(g_strStyle);
         if (pValue) {
             TGUIStyle *pStyle = pManager->FindStyleInstance(pValue->GetTPString8());
 
@@ -648,7 +648,7 @@ TBOOL TGUIWidget::DeserialiseChildren(const PProperties *a_pProperties)
                 return TFALSE;
             }
 
-            const_cast<PPropertyValue *>(pChildProperties->GetProperty(s_strType))
+            const_cast<PPropertyValue *>(pChildProperties->GetProperty(g_strGUIType))
                 ->SetTPString8(pStyle->m_pWidgetInfo->m_strWidgetName);
         }
 
@@ -667,31 +667,31 @@ TBOOL TGUIWidget::Serialise(PProperties *a_pProperties)
 {
     TGUIDeserialisable::Serialise(a_pProperties);
 
-    a_pProperties->AddProperty(s_strName, PPropertyValue(m_strName));
+    a_pProperties->AddProperty(g_strGUIName, PPropertyValue(m_strName));
 
     if (m_eSizeModeHoriz == SizeMode_Fixed)
-        a_pProperties->AddProperty(s_strWidth, PPropertyValue((TINT)m_iWidth));
+        a_pProperties->AddProperty(g_strGUIWidth, PPropertyValue((TINT)m_iWidth));
 
     if (m_eSizeModeVert == SizeMode_Fixed)
-        a_pProperties->AddProperty(s_strHeight, PPropertyValue((TINT)m_iHeight));
+        a_pProperties->AddProperty(g_strGUIHeight, PPropertyValue((TINT)m_iHeight));
 
     if (m_ePlaceMode == PlaceMode_Fixed || !m_pParent || !m_pParent->m_pLayoutManager) {
-        a_pProperties->AddProperty(s_strXPos, PPropertyValue((TINT)m_iXPos));
-        a_pProperties->AddProperty(s_strYPos, PPropertyValue((TINT)m_iYPos));
+        a_pProperties->AddProperty(g_strXPos, PPropertyValue((TINT)m_iXPos));
+        a_pProperties->AddProperty(g_strYPos, PPropertyValue((TINT)m_iYPos));
     }
 
     if (m_fAnimSync != 0.0f)
-        a_pProperties->AddProperty(s_strAnimSync, PPropertyValue(m_fAnimSync));
+        a_pProperties->AddProperty(g_strAnimSync, PPropertyValue(m_fAnimSync));
 
     if (m_fAlpha != 1.0f)
-        a_pProperties->AddProperty(s_strAlpha, PPropertyValue(m_fAlpha));
+        a_pProperties->AddProperty(g_strGUIAlpha, PPropertyValue(m_fAlpha));
 
     if (m_pStyle)
-        a_pProperties->AddProperty(s_strStyle, PPropertyValue(m_pStyle->m_strName));
+        a_pProperties->AddProperty(g_strStyle, PPropertyValue(m_pStyle->m_strName));
 
     if (m_pLayoutManager) {
         PProperties *pLayoutProperties = new PProperties();
-        a_pProperties->AddProperty(s_strLayout, PPropertyValue(pLayoutProperties));
+        a_pProperties->AddProperty(g_strLayout, PPropertyValue(pLayoutProperties));
         m_pLayoutManager->Serialise(pLayoutProperties);
     }
 
@@ -736,7 +736,7 @@ TBOOL TGUIWidget::SerialiseChildren(PProperties *a_pProperties)
     for (; it != itEnd; it++) {
         TGUIWidget *pChild = it;
         PProperties *pChildProperties = new PProperties();
-        a_pProperties->AddProperty(s_strWidget, PPropertyValue(pChildProperties));
+        a_pProperties->AddProperty(g_strWidget, PPropertyValue(pChildProperties));
         pChild->Serialise(pChildProperties);
     }
 

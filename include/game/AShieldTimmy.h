@@ -3,7 +3,7 @@
 
 #include "game/AParticle.h"
 #include "game/AShield.h"
-#include "game/AShieldDoomsday.h" // main declares g_fShieldHeight
+#include "game/AShieldDoomsday.h" // main declares APropShieldGenerator::ms_fShieldHeight
 #include "game/ABobShieldImpact.h"     // main declares g_fShieldForwardOffset (a float: lfs)
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ATimmyShieldGlow.h"

@@ -82,7 +82,7 @@ void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2
     if (!pEffect)
         return;
     TVector4 vec = m_vTranslation;
-    vec.y += g_fShieldHeight * 1.25f;
+    vec.y += APropShieldGenerator::ms_fShieldHeight * 1.25f;
     pEffect->Start(vec, a_pUnk2, a_pUnk);
 }
 

@@ -45,8 +45,8 @@ public:
     virtual void DestroyFile(TFile *a_pFile) = 0;
     virtual TBOOL RemoveFile(const TString8 &a_rcFileName);
     virtual TString8 MakeInternalPath(const TString8 &a_rcPath) = 0;
-    virtual TBOOL GetFirstFile(const TString8 &a_rcPath, TString8 &a_rOutFileName, TUINT8 a_ui8Flags);
-    virtual TBOOL GetNextFile(TString8 &a_rOutFileName, TUINT8 a_ui8Flags);
+    virtual TBOOL GetFirstFile(const TString8 &a_rcPath, TString8 &a_rOutFileName, TUINT32 a_uiFlags);
+    virtual TBOOL GetNextFile(TString8 &a_rOutFileName, TUINT32 a_uiFlags);
     virtual void SetPrefix(const TString8 &a_rcPrefix);
     virtual TBOOL ToNative(const TString8 &a_rcPath, TNativeFileInfo &a_rOutInfo);
 

@@ -29,6 +29,7 @@
 #include "toshi/T2SList.h"
 #include "game/AVoiceData.h"
 #include "game/AConsoleVar.h"
+#include "game/ADefaultCollisionFlags.h"
 
 extern TBOOL IsMoveState(TINT);
 
@@ -50,7 +51,6 @@ extern TFLOAT g_fPossessRadius;
 extern TFLOAT g_fPossessFlySpeed;
 extern const TFLOAT g_fSpecialReadyTime;
 extern const TUINT32 g_uiSolidCollisionFlags;
-extern const TUINT32 g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 extern const TFLOAT g_fMaxFloat;
 // A .bss object whose first float OnActionButton reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
@@ -979,7 +979,7 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
             return;
         ShowPhased(0);
         m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
-        m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
+        m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
         SetPhasedOut(0);
         m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
         FindComponent<APlayerInputComponent>()->SetEnabled(1);
@@ -1158,7 +1158,7 @@ TBOOL ADanny::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 {
     if (a_iStart != 0 && m_pPossessedCharacter != TNULL) {
         // Let go of the possessed entity: put Danny back beside it.
-        m_pCollision->m_iFlags = g_uiCharacterCollisionFlags;
+        m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
         {
             ANTCharEntity *pPossessed = m_pPossessedCharacter;
             const TVector4 &rPosition = pPossessed->m_vTranslation;

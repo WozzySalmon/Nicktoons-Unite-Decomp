@@ -8,6 +8,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TFile.h"
 #include "toshi/TThread.h"
+#include "game/ASoundManager.h"
 
 // FMOD, which this unit calls (their names are unknown).
 extern "C" {
@@ -38,24 +39,6 @@ struct ASoundFileInfo : public TNativeFileInfo {
     }
 };
 
-// The file system's virtual functions, as this unit calls them: the flags
-// are a whole word (TFileSystem's declaration has a byte). The vtable
-// pointer is at 0x20, as in TFileSystem.
-class ASoundFileSystem {
-public:
-    TUINT8 m_aUnk0[0x20];
-    virtual void Unk0() = 0;
-    virtual void Unk1() = 0;
-    virtual void Unk2() = 0;
-    virtual void Unk3() = 0;
-    virtual TString8 MakeInternalPath(const TString8 &a_rcPath) = 0;
-    virtual TBOOL GetFirstFile(const TString8 &a_rcPath, TString8 &a_rOutFileName, TUINT32 a_uiFlags) = 0;
-    virtual TBOOL GetNextFile(TString8 &a_rOutFileName, TUINT32 a_uiFlags) = 0;
-    virtual void Unk7() = 0;
-    virtual TBOOL ToNative(const TString8 &a_rcPath, TNativeFileInfo &a_rOutInfo) = 0;
-};
-
-extern ASoundFileSystem *g_pSoundFileSystem;
 extern TINT g_iNoSample;
 
 // Gives the other threads and the loading screen their turn while FMOD works.
@@ -227,7 +210,7 @@ TINT ASoundBankSamples::LoadSounds()
     else
         strExtension = *(const TString8 *)m_strExtension;
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
-    ASoundFileSystem *pFileSystem = g_pSoundFileSystem;
+    TFileSystem *pFileSystem = ASoundManager::ms_pFileSystem;
     TString8 strDirectory(*(const TString8 *)m_strPath, TNULL);
     {
         TString8 strInternal = pFileSystem->MakeInternalPath(strDirectory);
@@ -342,7 +325,7 @@ TINT ASoundBankDir::LoadSounds()
     else
         strExtension = *(const TString8 *)m_strExtension;
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
-    ASoundFileSystem *pFileSystem = g_pSoundFileSystem;
+    TFileSystem *pFileSystem = ASoundManager::ms_pFileSystem;
     TString8 strDirectory(*(const TString8 *)m_strPath, TNULL);
     TINT iCount = 0;
     {

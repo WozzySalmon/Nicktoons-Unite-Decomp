@@ -20,7 +20,7 @@
 // The pooled property names, filled in by TPString8Initialiser tables.
 extern TPString8 g_strInclude;
 extern TPString8 g_strName;
-extern TPString8 g_strNamedAnimation __asm__("g_strModel");
+extern TPString8 g_strModel;
 extern TPString8 g_strNamedAnimationSet;
 extern TPString8 g_strAnimatableObjectType;
 
@@ -59,7 +59,7 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
         pType->GetRequiredPropertyValue(strName, g_strName);
         {
             TPString8 strModel = strName;
-            pType->GetOptionalPropertyValue(strModel, g_strNamedAnimation);
+            pType->GetOptionalPropertyValue(strModel, g_strModel);
             TString8 strPath;
             strPath.Format("%s", strModel.GetString8().m_pBuffer);
             TPString8 strPooled;

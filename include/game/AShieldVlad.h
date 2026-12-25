@@ -3,6 +3,7 @@
 
 #include "game/AShield.h"
 #include "game/AShieldGhostEffect.h"
+#include "game/APropShieldGenerator.h"
 
 // AShieldVlad (0x1A0 bytes), the parent of AShieldCalamitousVlad. Its unit is
 // game/ABobShieldImpact.cpp and its main vtable is _vt.11AShieldVlad; the declarations
@@ -34,7 +35,6 @@ public:
 
 // The shield's pooled name and the height offset used by its slots.
 extern TPString8 g_strFxVladshield;
-extern const TFLOAT g_fShieldHeight __asm__("_20APropShieldGenerator.ms_fShieldHeight");
 
 inline const TCHAR *AShieldVlad::UnkStripped() { return ""; }
 

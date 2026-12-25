@@ -31,8 +31,7 @@
 // The used entries of the TRB material table (the second word is unused here).
 extern TINT g_aiNumUsedMaterials[];
 extern TMutex *g_pModelLoaderMutex;
-extern void (*g_pfnMaterialCallback)(void *, void *, void *) __asm__("g_pfnMaterialCallback");
-extern TBOOL (*g_pfnTextureCallback)(void *, void *) __asm__("_6TModel.ms_cbModelLoaderTRB");
+extern void (*g_pfnMaterialCallback)(void *, void *, void *);
 
 // This unit's statics.
 
@@ -40,7 +39,7 @@ TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader
                                AModelLoader::CreateTObjectInPlace, AModelLoader::InitialiseClass,
                                AModelLoader::DeinitialiseClass, 0x10000, sizeof(AModelLoader), 4);
 // The TRB material table of 100 entries and the 512 material records.
-AMaterialTableEntry s_aMaterialEntries[100] __asm__("g_aMaterialTable");
+AMaterialTableEntry g_aMaterialTable[100];
 TUnk7F05EDC4 g_iModelMatricesReady;
 AModelLoader::AMaterialNode s_aNodes[0x200];
 // The 0x20-byte .bss object that follows the material node array (its end).
@@ -83,15 +82,15 @@ void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, v
     AModelLoader::ms_pSingleton->LoadFromFile((TFile *)a_pFile, (TModel *)a_pModel, a_pUser);
 }
 
-TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel)
+TBOOL AModelLoader::AModelLoaderLoadTRBCallback(TTRB *a_pTRB, TModel *a_pModel)
 {
-    return AModelLoader::ms_pSingleton->LoadFromTRB((TTRB *)a_pTRB, (TModel *)a_pModel);
+    return AModelLoader::ms_pSingleton->LoadFromTRB(a_pTRB, a_pModel);
 }
 
 AModelLoader::AModelLoader()
 {
     g_pfnMaterialCallback = AModelLoader::AModelLoaderLoadTRBCallback2;
-    g_pfnTextureCallback = AModelLoader::AModelLoaderLoadTRBCallback;
+    TModel::ms_cbModelLoaderTRB = AModelLoader::AModelLoaderLoadTRBCallback;
 
     for (TINT i = 0; i <= 0x1FF; i++)
         s_oFreeMaterials.PushBack(&s_aNodes[i]);
@@ -197,7 +196,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
         // A new material from the table's record.
         AMaterialTableEntry *pEntry = TNULL;
         for (TINT i = 0; i < g_aiNumUsedMaterials[0]; i++) {
-            AMaterialTableEntry *pTest = &s_aMaterialEntries[i];
+            AMaterialTableEntry *pTest = &g_aMaterialTable[i];
             if (TStringManager::String8Compare(pTest->m_szName, a_szName, -1) == 0) {
                 pEntry = pTest;
                 break;

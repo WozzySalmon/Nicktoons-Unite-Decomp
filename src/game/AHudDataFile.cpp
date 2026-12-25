@@ -6,9 +6,10 @@
 #include <new>
 #include "toshi/TTRB.h"
 #include "toshi/TMemory.h"
+#include "game/AHudData.h"
 
 TTRB *g_pHudDataTRB = TNULL;
-void *g_pHudDataView __asm__("_8AHudData.ms_pSingleton") = TNULL;
+AHudData *AHudData::ms_pSingleton = TNULL;
 
 extern "C" void LoadHudData()
 {
@@ -18,7 +19,7 @@ extern "C" void LoadHudData()
             delete g_pHudDataTRB;
         g_pHudDataTRB = TNULL;
     } else {
-        g_pHudDataView = g_pHudDataTRB->GetSymbolAddress("Main");
+        AHudData::ms_pSingleton = (AHudData *)g_pHudDataTRB->GetSymbolAddress("Main");
     }
 }
 
@@ -27,5 +28,5 @@ extern "C" void FreeHudData()
     if (g_pHudDataTRB)
         delete g_pHudDataTRB;
     g_pHudDataTRB = TNULL;
-    g_pHudDataView = TNULL;
+    AHudData::ms_pSingleton = TNULL;
 }

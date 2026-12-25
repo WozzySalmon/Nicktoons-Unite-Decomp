@@ -7,10 +7,10 @@
 #include "toshi/TTextureFactory.h"
 
 extern TPString8 g_strMode;
-extern TPString8 g_strSprite __asm__("g_strStart");
-extern TPString8 g_strStatic __asm__("g_strStop");
-extern TPString8 g_strBone __asm__("g_strBoneName");
-extern TPString8 g_strDoubleSided __asm__("g_strEffect");
+extern TPString8 g_strStart;
+extern TPString8 g_strStop;
+extern TPString8 g_strBoneName;
+extern TPString8 g_strEffect;
 
 TDEFINE_CLASS(AAnimationBreakpointParticles, AAnimationBreakpoint, 0x10000, 4);
 
@@ -27,15 +27,15 @@ TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
 
     TPString8 strMode;
     a_pProperties->GetRequiredPropertyValue(strMode, g_strMode);
-    if (strMode == g_strSprite) {
+    if (strMode == g_strStart) {
         m_pEffect = TNULL;
         m_iMode = 0;
-    } else if (strMode == g_strStatic) {
+    } else if (strMode == g_strStop) {
         m_iMode = 1;
     }
 
-    a_pProperties->GetRequiredPropertyValue(m_strBone, g_strBone);
-    a_pProperties->GetRequiredPropertyValue(m_strDoubleSided, g_strDoubleSided);
+    a_pProperties->GetRequiredPropertyValue(m_strBone, g_strBoneName);
+    a_pProperties->GetRequiredPropertyValue(m_strDoubleSided, g_strEffect);
     return bResult;
 }
 

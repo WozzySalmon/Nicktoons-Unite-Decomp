@@ -297,7 +297,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
 {
     if (m_bFreeCamera)
         return AGameState::ProcessCommand(a_iCommand, a_pInputEvent);
-    TFLOAT fDeltaTime = g_pKernel->m_pScheduler->m_DeltaTime;
+    TFLOAT fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
     switch (a_iCommand) {
     case 0x1A:
         m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_NEGY * fDeltaTime * s_fCameraSpeed);

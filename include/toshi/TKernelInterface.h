@@ -63,6 +63,5 @@ public:
 
 // The singleton's pointer, by another name (toshi/TScheduler.cpp).
 // toshi/TApplication.cpp declares the kernel itself (see there).
-extern TKernelInterface *g_pKernel __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
 #endif

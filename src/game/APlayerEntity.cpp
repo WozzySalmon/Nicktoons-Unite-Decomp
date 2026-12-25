@@ -99,6 +99,7 @@
 #include "game/ACollisionModel.h"
 #include "game/AActorComponent.h"
 #include "toshi/TMathFunctions.h"
+#include "game/ADanny.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -177,9 +178,6 @@ TBOOL IsMoveState(TINT a_iState);
 
 TBOOL IsJumpState(TINT a_iState);
 
-
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
-
 extern const TFLOAT g_fTwoPi;
 
 // The pooled animation names "run", "walk" and "idle" (game/APooledStrings.cpp's
@@ -233,8 +231,6 @@ extern TFLOAT *g_pfPowerupData;
 
 TINT ToggleInfiniteEnergy();
 
-
-
 // The entity-state tests (the original's small functions in ANTCharEntity's
 // unit).
 TBOOL IsEnemyAttackEvent(TINT a_iEvent) __asm__("IsEnemyAttack__Fi");
@@ -251,8 +247,6 @@ static inline APropSeesaw *SeesawOf(TObject *a_pObject)
 
 // ADanny's TClass (ADanny.h's includes would put the "[ERROR]" header string
 // before the unit's "" in .rodata).
-extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
-
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
 extern TQuaternion g_oIdentityQuat;
@@ -1577,7 +1571,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
         m_pHeldProp->SetVisible(1);
         SetWeaponVisible(0);
     }
-    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
+    m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
     m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
     ResetPlayerState();
     m_iCharging = 0;
@@ -1616,7 +1610,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             m_pCollision->m_iFlags = 0x10;
             m_iCollisionFlags = 0xD0;
         } else {
-            m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x188;
+            m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x188;
         }
         if (m_pLocationIcon != TNULL) {
             m_pLocationIcon->SetFrameColour(APlayerManager::ms_pSingleton->GetColour(m_iCharacterId));
@@ -1628,12 +1622,12 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
         if (ANickToonsWorldState::IsSingletonCreated() == TTRUE && m_pHudElement != TNULL) {
             m_pHudElement->ShowCharacterPicture();
         }
-        m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x88;
+        m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x88;
         if (GetPhasedOut() == 1) {
             m_pCollision->m_iFlags = 0x10;
             m_iCollisionFlags = 0x1D0;
         } else {
-            m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x180;
+            m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x180;
         }
         if (m_iCharging != 0) {
             StopAttack();
@@ -3454,13 +3448,13 @@ void APlayerEntity::EndPossession()
         return;
     }
     m_pCollision->m_iFlags = (g_uiSolidCollisionFlags & ~0x10) | 0x100;
-    m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
+    m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
     TVector4 vPosition = m_pPossessedCharacter->m_vTranslation;
     TVector4 *pExtent = m_pPossessedCharacter->GetHalfSize();
     vPosition.y -= pExtent->y + pExtent->y - g_cvCollisionVerticalPushback.m_fValue;
     SetPosition(vPosition);
     m_pPossessedCharacter->HandleMessage(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
-    m_pPossessedCharacter->m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xA;
+    m_pPossessedCharacter->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
     FindComponent<APlayerInputComponent>()->m_pMotor = m_oComponents.m_pMotor;
     m_oComponents.m_pMotor->SetEnabled(1);
     m_oComponents.m_pMotor->SetMovementLocked(0);
@@ -3584,7 +3578,7 @@ void APlayerEntity::UpdatePossession(TFLOAT a_fDeltaTime)
         }
     }
     if (m_pPossessedCharacter->IsDead() != 0 ||
-        (IsA(&g_oDannyClass) && GetEnergy() <= GetPossessionCost() && m_iPossessionLocked == 0)) {
+        (IsA(&ADanny::ms_oClass) && GetEnergy() <= GetPossessionCost() && m_iPossessionLocked == 0)) {
         EndPossession();
         return;
     }

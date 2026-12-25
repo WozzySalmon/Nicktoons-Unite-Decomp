@@ -8,13 +8,13 @@
 #include "toshi/TVector4.h"
 #include "toshi/TPString8.h"
 
-extern TPString8 g_str8019708C __asm__("g_strHealthmegaorbits");
+extern TPString8 g_strHealthmegaorbits;
 
 TDEFINE_CLASS(APickupMegaHealth, APickupMega, 0x10000, 16);
 
 APickupMegaHealth::APickupMegaHealth()
     : APickupMega(0x77, TString8("healthmega"), TString8("healthmegaglow"),
-                  TVector4(0.84f, 1.0f, 0.0f, 0.0f), &g_str8019708C,
+                  TVector4(0.84f, 1.0f, 0.0f, 0.0f), &g_strHealthmegaorbits,
                   TString8("healthmegarays"), 1.5f, 0.15f, 0.02f)
 {
     m_uiCue = 4;

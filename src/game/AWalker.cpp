@@ -35,6 +35,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 #include "game/AActorComponent.h"
+#include "game/ADefaultCollisionFlags.h"
 
 extern TPString8 g_strWalker;
 extern TPString8 g_strWalkerDustTrail;
@@ -58,7 +59,6 @@ extern TPString8 g_strSlam;
 extern TPString8 g_strSummon;
 extern TPString8 g_strGhostBlastFlash;
 extern TQuaternion g_oIdentityQuat;
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 extern const TINT g_uiSolidCollisionFlags;
 
 static void Unk7F5A44(void *a_pArg);
@@ -136,7 +136,7 @@ AWalker::AWalker()
         oModel->SetCallback(Unk7F5A44, this);
     }
     pChar->m_pCollision->m_iFlags = 3;
-    pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
+    pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 2;
     SetHudElement((AHarvesterWalkBar *)new AWalkerBossBar(pChar));
 }
 
@@ -280,7 +280,7 @@ void AWalker::SetPhase(TINT a_iState)
         ShowPhased(0);
         pChar->m_iMoveProbeFlags = a_iState;
         pChar->m_pCollision->m_iFlags = 3;
-        pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
+        pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 2;
         PickFarthestPoint();
         TVector4 vDirection = m_apWalkPoints[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
@@ -452,7 +452,7 @@ void AWalker::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pE
     const void *iId = a_pEvent->m_strName.GetPtr();
     if (iId == g_strWalkerDash.GetPtr()) {
         pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
-        pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
+        pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 2;
         m_aiPointsVisited[m_iCurrentPoint] = 1;
         PickFarthestPoint();
     } else if (iId == g_strWalkerJumpslam.GetPtr()) {

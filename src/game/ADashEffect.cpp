@@ -21,7 +21,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 }
 
 // The scale of the two effects (in .sdata2).
-extern const TFLOAT s_afScale[2] __asm__("s_afScale");
+extern const TFLOAT s_afScale[2];
 const TFLOAT s_afScale[2] = { 2.5f, 0.9375f };
 
 const TUINT32 g_uiDashClearColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);

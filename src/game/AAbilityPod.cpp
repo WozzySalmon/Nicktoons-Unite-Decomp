@@ -39,18 +39,18 @@
 
 extern TINT GetWeaponByName(const char *a_szName);
 
-extern TPString8 s_strWidth __asm__("g_strAbilityPodChargeDp");
-extern TPString8 s_strAbilityPodChargeDP __asm__("g_strAbilityPodChargeJn");
-extern TPString8 s_strAbilityPodChargeJN __asm__("g_strAbilityPodChargeSb");
-extern TPString8 s_strAbilityPodChargeSB __asm__("g_strAbilityPodChargeTt");
-extern TPString8 s_strAbilityPodChargeTT __asm__("g_strAbilityPodGasCloseDp");
-extern TPString8 s_strAbilityPodGasCloseDP __asm__("g_strAbilityPodGasCloseJn");
-extern TPString8 s_strAbilityPodGasCloseJN __asm__("g_strAbilityPodGasCloseSb");
-extern TPString8 s_strAbilityPodGasCloseSB __asm__("g_strAbilityPodGasCloseTt");
-extern TPString8 s_strAbilityPodGasCloseTT __asm__("g_strAbilityPodGasCloudDp");
-extern TPString8 s_strAbilityPodGasCloudDP __asm__("g_strAbilityPodGasCloudJn");
-extern TPString8 s_strAbilityPodGasCloudJN __asm__("g_strAbilityPodGasCloudSb");
-extern TPString8 s_strAbilityPodGasCloudSB __asm__("g_strAbilityPodGasCloudTt");
+extern TPString8 g_strAbilityPodChargeDp;
+extern TPString8 g_strAbilityPodChargeJn;
+extern TPString8 g_strAbilityPodChargeSb;
+extern TPString8 g_strAbilityPodChargeTt;
+extern TPString8 g_strAbilityPodGasCloseDp;
+extern TPString8 g_strAbilityPodGasCloseJn;
+extern TPString8 g_strAbilityPodGasCloseSb;
+extern TPString8 g_strAbilityPodGasCloseTt;
+extern TPString8 g_strAbilityPodGasCloudDp;
+extern TPString8 g_strAbilityPodGasCloudJn;
+extern TPString8 g_strAbilityPodGasCloudSb;
+extern TPString8 g_strAbilityPodGasCloudTt;
 
 TDEFINE_CLASS(AAbilityPod, AWorldPropAnimated, 0x10000, 16);
 
@@ -86,7 +86,7 @@ TVector4 s_avAbilityPodColours[4] __attribute__((aligned(16)));
 
 AAbilityPod::AAbilityPod()
     : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fPodTime(0.0f), m_fBobTime(0.0f), m_iOldStateHidden(0), m_iNewStateShown(1),
-      m_iHintID(0), m_oGasBurst(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oGlowScroll(0.1f, 0.0f), m_oScroll(0.1f, 0.0f)
+      m_iHintID(0), m_oGasBurst(g_strAbilityPodGasCloudJn, 0x20, 0.0f), m_oGlowScroll(0.1f, 0.0f), m_oScroll(0.1f, 0.0f)
 {
     AddHint(9, 0x83);
     AddHint(10, 0x84);
@@ -140,9 +140,9 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTube.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLight.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRing.m_oString);
-        m_oGasBurst.m_strEffect = s_strAbilityPodChargeTT;
-        m_pStr260 = s_strAbilityPodGasCloseTT;
-        m_pStr264 = s_strWidth;
+        m_oGasBurst.m_strEffect = g_strAbilityPodGasCloseDp;
+        m_pStr260 = g_strAbilityPodGasCloudDp;
+        m_pStr264 = g_strAbilityPodChargeDp;
         break;
     case 2:
         SetAnimatable(CreateAnimatedModel(&s_strPickupSB.m_oString));
@@ -150,9 +150,9 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeSB.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightSB.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingSB.m_oString);
-        m_oGasBurst.m_strEffect = s_strAbilityPodGasCloseJN;
-        m_pStr260 = s_strAbilityPodGasCloudJN;
-        m_pStr264 = s_strAbilityPodChargeJN;
+        m_oGasBurst.m_strEffect = g_strAbilityPodGasCloseSb;
+        m_pStr260 = g_strAbilityPodGasCloudSb;
+        m_pStr264 = g_strAbilityPodChargeSb;
         break;
     case 0:
         SetAnimatable(CreateAnimatedModel(&s_strPickupJN.m_oString));
@@ -160,9 +160,9 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeJN.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightJN.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingJN.m_oString);
-        m_oGasBurst.m_strEffect = s_strAbilityPodGasCloseDP;
-        m_pStr260 = s_strAbilityPodGasCloudDP;
-        m_pStr264 = s_strAbilityPodChargeDP;
+        m_oGasBurst.m_strEffect = g_strAbilityPodGasCloseJn;
+        m_pStr260 = g_strAbilityPodGasCloudJn;
+        m_pStr264 = g_strAbilityPodChargeJn;
         break;
     case 1:
         SetAnimatable(CreateAnimatedModel(&s_strPickupTT.m_oString));
@@ -170,9 +170,9 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeTT.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightTT.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingTT.m_oString);
-        m_oGasBurst.m_strEffect = s_strAbilityPodGasCloseSB;
-        m_pStr260 = s_strAbilityPodGasCloudSB;
-        m_pStr264 = s_strAbilityPodChargeSB;
+        m_oGasBurst.m_strEffect = g_strAbilityPodGasCloseTt;
+        m_pStr260 = g_strAbilityPodGasCloudTt;
+        m_pStr264 = g_strAbilityPodChargeTt;
         break;
     }
     AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);

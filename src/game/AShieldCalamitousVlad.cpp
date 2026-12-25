@@ -60,7 +60,7 @@ void AShieldCalamitousVlad::SetPosition(const TVector4 &a_rcVec)
     TVector4 v = a_rcVec;
     v.Add(m_vecOffset);
     AShield::SetPosition(v);
-    v.y += m_fSize * g_fShieldHeight;
+    v.y += m_fSize * APropShieldGenerator::ms_fShieldHeight;
     for (TINT i = 0; i < 3; i++)
         m_aGhostEffects[i].SetPosition(v);
 }

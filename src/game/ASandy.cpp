@@ -42,8 +42,8 @@ template <>
 TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const;
 
 
-extern TPString8 g_strAnimFollow __asm__("g_strDeathIdle");
-extern TPString8 g_strAnimFollowCheck __asm__("g_strDeathStart");
+extern TPString8 g_strDeathIdle;
+extern TPString8 g_strDeathStart;
 
 TClass *ASandy::GetClass() const { return &ms_oClass; }
 
@@ -201,8 +201,8 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
 void ASandy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
     TPString8 *pAnim = &a_pEvent->m_strName;
-    if (pAnim->GetPtr() == g_strAnimFollowCheck.GetPtr()) {
-        m_pAnimatable->PlayAnimation(g_strAnimFollow);
+    if (pAnim->GetPtr() == g_strDeathStart.GetPtr()) {
+        m_pAnimatable->PlayAnimation(g_strDeathIdle);
         return;
     }
     if (pAnim->GetPtr() == s_strFollowMe.m_oString.GetPtr()) {
@@ -216,8 +216,8 @@ void ASandy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEv
 void ASandy::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     ANTCharEntity::SetState(a_iState, a_fTime);
-    if (a_iState == 0x83 && m_pAnimatable->IsPlayingAnimation(g_strAnimFollowCheck) == 0)
-        m_pAnimatable->PlayAnimation(g_strAnimFollowCheck);
+    if (a_iState == 0x83 && m_pAnimatable->IsPlayingAnimation(g_strDeathStart) == 0)
+        m_pAnimatable->PlayAnimation(g_strDeathStart);
 }
 
 void ASandy::PlayStateAnimation(TINT a_iUnk)

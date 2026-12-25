@@ -21,7 +21,7 @@
 // The wobble the hint is drawn with: every frame it moves the two offsets
 // (g_fShakeAngle and g_fShakeOffset).
 AWanderingValue g_oUpgradeTextWander(8.0f, 2.0f, 2.0f, 30.0f);
-TFLOAT g_fShakeAngle __asm__("g_fShakeAngle") = 0.0f;
+TFLOAT g_fShakeAngle = 0.0f;
 TFLOAT g_fShakeOffset = 0.0f;
 
 // Two random offsets in [-1, 1) for the drawing of the text. Inline: only

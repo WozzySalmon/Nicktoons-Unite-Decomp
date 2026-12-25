@@ -38,6 +38,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "toshi/TMathFunctions.h"
+#include "game/ADefaultCollisionFlags.h"
 
 // The three ribbon effect names follow the HAL names in the original's
 // .rodata: strings of inline functions the linker removed (as in AGhost.cpp).
@@ -115,16 +116,11 @@ static TPString8Static s_strStunnedFlinch __asm__("s_strStunnedFlinch_ADoomsdayT
 
 static TPString8Static s_strIdle __asm__("s_strIdle_ADoomsdayTrooper") = "idle_lp";
 
-
 void *CreateInstance(void *a_pUnk, const TString8 &a_rName);
-
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
-
-
 ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk); // AEnemyBehaviour::FindPlayerEntity
-
 
 extern TPString8 g_strDdtrooperExplodeDark;
 
@@ -132,12 +128,9 @@ extern TPString8 g_strDdtrooperExplodeLight;
 
 extern TPString8 g_strDdtrooperFiringglow;
 
-
 extern const TFLOAT g_fTwoPi;
 
 extern const TINT g_uiSolidCollisionFlags;
-
-extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
 extern TFLOAT g_fTrooperAttackCos;
 
@@ -670,7 +663,7 @@ void ADoomsdayTrooper::SetDashing(TINT a_iUnk)
         pChar->m_iMoveProbeFlags = 1;
         pChar->m_oEntityFlags.Set(0, TTRUE);
         pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
-        pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 8;
+        pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
         m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fMoveSpeed + pChar->m_fMoveSpeed * pChar->m_fSpeedBoost);
         m_fRecoil2 = 0.0f;
         m_iDashStep = -1;

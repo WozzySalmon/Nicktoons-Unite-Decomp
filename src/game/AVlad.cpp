@@ -30,12 +30,28 @@
 #include "game/AAIBehaviour.h"
 #include "toshi/TMemory.h"
 #include "game/AKeyframedPair.h"
-#include "game/AVladStrings.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/AProjectileVlad.h"
 #include "game/AVladWalkBar.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AActorComponent.h"
+
+// Pooled strings (game/APooledStrings.cpp).
+extern TPString8 g_strVlad; // "vlad"
+extern TPString8 g_strVladFistFire; // "vlad_fist_fire"
+extern TPString8 g_strVladFistChargeup; // "vlad_fist_chargeup"
+extern TPString8 g_strVladCluster; // "vlad_cluster"
+extern TPString8 g_strPooledSummon; // "summon"
+extern TPString8 g_strVladMissile; // "vlad_missile"
+extern TPString8 g_strVladShield; // "vlad_shield"
+extern TPString8 g_strStunnedFlinch; // "stunned_flinch"
+extern TPString8 g_strRecoil; // "recoil"
+extern TPString8 g_strPhasein; // "phasein"
+extern TPString8 g_strPhaseout; // "phaseout"
+extern TPString8 g_strStunnedLp; // "stunned_lp"
+extern TPString8 g_strBreakpoint; // "Breakpoint"
+extern TPString8 g_strMode; // "Mode"
+extern TPString8 g_strShoot; // "shoot"
 
 extern TQuaternion g_oIdentityQuat;
 
@@ -65,7 +81,7 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 }
 
 AVlad::AVlad()
-    : AEnemyBoss(AVladStrings::ms_strVlad)
+    : AEnemyBoss(g_strVlad)
     , m_iPhaseActive(0)
     , m_iHasFired(0)
     , m_iUnk41C(-1)
@@ -78,7 +94,7 @@ AVlad::AVlad()
     , m_fStunRecovery(-1.0f)
     , m_fInvisibleTime(0.0f)
     , m_oVec480(&g_oGlobalAllocator, 4, 4)
-    , m_oFistEffect(&AVladStrings::ms_strVladFistFire, &AVladStrings::ms_strVladFistChargeup)
+    , m_oFistEffect(&g_strVladFistFire, &g_strVladFistChargeup)
     , m_oFistAttack(static_cast<ANTCharEntity *>(this))
 {
     // The first steps go through a pointer to the ANTCharEntity base; the
@@ -451,7 +467,7 @@ ANTCharEntity *AVlad::GetCurrentTarget()
 
 void AVlad::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    if (a_pEvent->m_strName == AVladStrings::ms_strVladCluster) {
+    if (a_pEvent->m_strName == g_strVladCluster) {
         m_iPhaseActive = 1;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
@@ -470,7 +486,7 @@ void AVlad::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakp
     if (pFrame->GetClass() != pClass)
         return;
 
-    if (pFrame->m_strName == AVladStrings::ms_strBreakpoint) {
+    if (pFrame->m_strName == g_strBreakpoint) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         if (GetState() == 0x52) {
             m_iPhaseActive = 0;
@@ -502,7 +518,7 @@ void AVlad::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakp
             else
                 SetPhase(3);
         }
-    } else if (pFrame->m_strName == AVladStrings::ms_strMode) {
+    } else if (pFrame->m_strName == g_strMode) {
         if (GetState() == 0x52) {
             SetVisible(1);
             ShowPhased(1);
@@ -510,7 +526,7 @@ void AVlad::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakp
             SetVisible(0);
             ShowPhased(0);
         }
-    } else if (pFrame->m_strName == AVladStrings::ms_strShoot) {
+    } else if (pFrame->m_strName == g_strShoot) {
         FireAtTarget();
     } else if (pFrame->m_strName == s_strVladFastMissileFire.m_oString) {
         m_oFistAttack.Start();
@@ -526,16 +542,16 @@ void AVlad::PlayStateAnimation(TINT a_iState)
 
     switch (a_iState) {
     case 0x53:
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strVladShield) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strVladShield);
+        if (m_pAnimatable->IsPlayingAnimation(g_strVladShield) == 0)
+            m_pAnimatable->PlayAnimation(g_strVladShield);
         break;
     case 0x4E:
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strSummon) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strSummon);
+        if (m_pAnimatable->IsPlayingAnimation(g_strPooledSummon) == 0)
+            m_pAnimatable->PlayAnimation(g_strPooledSummon);
         break;
     case 0x4F: {
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strVladMissile) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strVladMissile);
+        if (m_pAnimatable->IsPlayingAnimation(g_strVladMissile) == 0)
+            m_pAnimatable->PlayAnimation(g_strVladMissile);
         TMatrix44 oHand;
         TVector4 vHand;
         {
@@ -547,21 +563,21 @@ void AVlad::PlayStateAnimation(TINT a_iState)
         break;
     }
     case 0x50: {
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strVladCluster) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strVladCluster);
+        if (m_pAnimatable->IsPlayingAnimation(g_strVladCluster) == 0)
+            m_pAnimatable->PlayAnimation(g_strVladCluster);
         m_iHasFired = 0;
         AAnimatableObject *pAnim = m_pAnimatable;
-        pAnim->SetAnimationSpeed(AVladStrings::ms_strVladCluster, GetAttackDelay());
+        pAnim->SetAnimationSpeed(g_strVladCluster, GetAttackDelay());
         break;
     }
     case 0x52:
         ChoosePosition();
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strPhaseIn) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strPhaseIn);
+        if (m_pAnimatable->IsPlayingAnimation(g_strPhasein) == 0)
+            m_pAnimatable->PlayAnimation(g_strPhasein);
         break;
     case 0x51: {
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strPhaseOut) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strPhaseOut);
+        if (m_pAnimatable->IsPlayingAnimation(g_strPhaseout) == 0)
+            m_pAnimatable->PlayAnimation(g_strPhaseout);
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
         pChar->m_pCollision->m_iFlags = 0x10;
@@ -574,15 +590,15 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     case 0x81:
         if (IsKnockedDown()) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            if (pChar->m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strStunnedFlinch) == 0) {
-                pChar->m_pAnimatable->PlayAnimation(AVladStrings::ms_strStunnedFlinch);
-                SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(AVladStrings::ms_strStunnedFlinch));
+            if (pChar->m_pAnimatable->IsPlayingAnimation(g_strStunnedFlinch) == 0) {
+                pChar->m_pAnimatable->PlayAnimation(g_strStunnedFlinch);
+                SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strStunnedFlinch));
             }
         } else {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            if (pChar->m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strRecoil) == 0) {
-                pChar->m_pAnimatable->PlayAnimation(AVladStrings::ms_strRecoil);
-                SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(AVladStrings::ms_strRecoil));
+            if (pChar->m_pAnimatable->IsPlayingAnimation(g_strRecoil) == 0) {
+                pChar->m_pAnimatable->PlayAnimation(g_strRecoil);
+                SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strRecoil));
             }
         }
         break;
@@ -600,8 +616,8 @@ void AVlad::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (m_pAnimatable->IsPlayingAnimation(s_strVladCapeLp.m_oString) == 0)
         m_pAnimatable->PlayAnimation(s_strVladCapeLp.m_oString);
     if (m_iAttackState == 8 && GetState() != 3) {
-        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strStunnedLp) == 0)
-            m_pAnimatable->PlayAnimation(AVladStrings::ms_strStunnedLp);
+        if (m_pAnimatable->IsPlayingAnimation(g_strStunnedLp) == 0)
+            m_pAnimatable->PlayAnimation(g_strStunnedLp);
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }

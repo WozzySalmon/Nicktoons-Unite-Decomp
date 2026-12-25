@@ -129,7 +129,6 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
-extern TFreeList g_oPooledStringList;
 void CreateHitBlocks();
 
 AApplication g_oTheApp;
@@ -336,9 +335,9 @@ void AApplication::InitApp()
     if (bGui == TTRUE && bMusic == TTRUE)
         ASoundManager::GetSingleton()->UpdateSampleFrequencies(pGui);
 
-    g_pKernel->m_pScheduler->Unk7F295DE0();
+    TKernelInterface::ms_pSingleton->m_pScheduler->Unk7F295DE0();
     new AMusicManager;
-    m_oKernelListener.Connect(&g_pKernel->m_oEmitter, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
+    m_oKernelListener.Connect(&TKernelInterface::ms_pSingleton->m_oEmitter, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_iInitialised = 1;
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
@@ -386,7 +385,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         a_fDeltaTime = m_fMaxFrameTime;
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
-    m_fTotalTime = g_pKernel->m_pScheduler->m_TotalTime;
+    m_fTotalTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (!m_iFirstUpdateDone) {
@@ -547,7 +546,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pMoviePlayer;
             m_pMoviePlayer = TNULL;
         }
-        g_pKernel->m_pScheduler->DestroyAllTasks();
+        TKernelInterface::ms_pSingleton->m_pScheduler->DestroyAllTasks();
         fn_7F2BA7F0();
         DestroyTGUIManager();
         if (m_pRenderer) {
@@ -614,7 +613,7 @@ TBOOL AApplication::CreateUnk59C4()
 
 TBOOL AApplication::CreateUnk5A60()
 {
-    g_oPooledStringList.SetCapacity(0x40);
+    TGUIWidgetAction::ms_oFreeList.SetCapacity(0x40);
     TPooledString16::ms_oFreeList.SetCapacity(0x40);
     TPooledString8::ms_oFreeList.SetCapacity(0x40);
     CreateHitBlocks();

@@ -9,7 +9,7 @@
 #include "game/ATimmyWeapon.h"
 
 TTRB *s_pTRB = TNULL;
-void *s_pPowerupData __asm__("g_pfPowerupData") = TNULL;
+TFLOAT *g_pfPowerupData = TNULL;
 
 void LoadPowerupData(const TCHAR *a_szFile)
 {
@@ -19,7 +19,7 @@ void LoadPowerupData(const TCHAR *a_szFile)
             delete s_pTRB;
         s_pTRB = TNULL;
     } else {
-        s_pPowerupData = s_pTRB->GetSymbolAddress("PowerupData");
+        g_pfPowerupData = (TFLOAT *)s_pTRB->GetSymbolAddress("PowerupData");
     }
 }
 
@@ -28,5 +28,5 @@ void UnloadPowerupData()
     if (s_pTRB)
         delete s_pTRB;
     s_pTRB = TNULL;
-    s_pPowerupData = TNULL;
+    g_pfPowerupData = TNULL;
 }
