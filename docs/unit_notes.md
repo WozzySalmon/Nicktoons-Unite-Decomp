@@ -3,8 +3,7 @@
 Active `NonMatching` unit notes are split into one small file per unit under
 [`docs/units/`](units/README.md), mirroring `src/`:
 
-- `src/game/AModelInstance.cpp` → `docs/units/game/AModelInstance.md`
-- `src/toshi/TMatrix44.cpp` → `docs/units/toshi/TMatrix44.md`
+- `src/game/ASkinRender.cpp` → `docs/units/game/ASkinRender.md` (the only one left)
 
 Run `python3 tools/unit_dossier.py <UNIT>` to view a unit's metadata and notes
 in one shot.

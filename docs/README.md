@@ -18,4 +18,5 @@
 
 Cross-game compiler, engine, C library, and GameCube notes are also mirrored in
 the shared git-backed Obsidian vault at `/root/projects/decomp-vault`
-(start from `_Index.md` or search with `rg`).
+(start from `_Index.md` or search with `rg`). The story of this project, what
+worked and what didn't, is in its folder `Games/Nicktoons-Unite/`.

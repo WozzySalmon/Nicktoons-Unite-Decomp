@@ -132,7 +132,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `fn_7F1DBA54` and ABeamEffect `Update` (`vHit` after the hits
   buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
   the next local). The wrapper form itself changes those functions'
-  register allocation (152 differ), so their real source is still open.
+  register allocation (152 differ), so that is not their source: both match
+  with other code (`config/GNOE78/attempts.tsv`).
 - **Locating a FRAMEGAP's busy slot: `tools/condtemp.py SRC "DEF(" NAME`.**
   It adds such an unwritten temporary to each `if` condition of the
   function in turn (busy until that `if` statement ends) and sweeps them.
@@ -399,7 +400,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L2574-L2575 -->
 - **Two identical "else" paths keep the condition's compare:** see
-  AEnemyBehaviour's slot 42 in unit_notes (not solved).
+  AEnemyBehaviour's slot 42 (matches by now).
 
 <!-- archive: L2576-L2580 -->
 - **Temporaries versus address-taken locals in the frame:** a local whose
@@ -494,10 +495,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   and hoists it there ("PRE/HOIST: end of bb 0" in the `-dG` dump). The
   copy it inserts has no `REG_EQUAL` note, so local-alloc's set-once,
   used-once rule (`REG_EQUIV`, then the use takes `r31+N` again) never
-  applies and global alloc keeps it in a register. Not solved yet: the
+  applies and global alloc keeps it in a register. The
   original hoists some of these addresses but not others in the same
-  function (AWeaponFoamGloves `MirrorMatrix`, `UpdateGloves`; see
-  `docs/units/game/AWeaponFoamGloves.md`).
+  function when they go through an inline: AWeaponFoamGloves
+  `MirrorMatrix` binds the position row as `const TVector4 &`, `UpdateGloves`
+  moves the matrix through an inline `Translate(x, y, z)`.
 - **Two saved registers of GCSE-hoisted addresses swapped (same code
   otherwise): the same bucket order decides it.** Equal-priority pseudos
   are allocated in pseudo order, so the PRE order also decides registers,

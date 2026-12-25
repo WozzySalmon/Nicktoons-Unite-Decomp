@@ -1,6 +1,6 @@
 # Nicktoons Unite! (GameCube) decompilation
 
-A work-in-progress matching decompilation of *Nicktoons Unite!* for the Nintendo
+A matching decompilation of *Nicktoons Unite!* for the Nintendo
 GameCube (USA, `GNOE78`). The goal is source code that compiles, with the game's
 original compiler, to files byte-identical to the ones on the disc.
 
@@ -24,15 +24,12 @@ No game files are included. You need your own copy of the game.
   linked. In all, 15,645 of 17,953 functions match (79.0% of all code, 79.1%
   fuzzy; 906 of 1,078 files linked). Most of the rest is middleware that stays
   the original's bytes. One function of the game still differs
-  (`RenderWithSkin`, by 2 of 608 instructions).
+  (`RenderWithSkin`, by 2 of 608 instructions; its file is linked from the
+  original bytes).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is still linked from the original bytes. Functions
   count as matching only in objdiff's strict mode (every call and data target
   checked).
-- 496 units register a Toshi class. Each one initially got a generated stub
-  source with only that registration (`tools/gen_class_stubs.py`); all 496
-  stubs have since been replaced with real source (0 left in
-  `config/GNOE78/class_stubs.txt`).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
 - The disc has no symbol map. 15,491 of the 15,646 game and engine functions
@@ -128,7 +125,8 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
 
 ### Choosing the next function
 
-After `ninja`, group near misses by likely compiler issue and inspect the
+Only `RenderWithSkin` is left here; this is how the work was picked, and how
+it works for another ProDG game. After `ninja`, group near misses by likely compiler issue and inspect the
 latest attempts before starting a search.
 
 ```sh

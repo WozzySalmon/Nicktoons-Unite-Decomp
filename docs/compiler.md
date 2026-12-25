@@ -80,8 +80,9 @@ All five produce the same prologue/epilogue shape as the game
 The first matches (`InitVM` from `initvm.c`, 30 functions of `AApplication`, up
 to 636 instructions long, and 38 of `TString8`) matched with all five versions.
 Since then, the per-unit notes in `unit_notes.md` that tried every version on a
-function that still differs found the same difference in all five, so the
-version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+function that still differed found the same difference in all five. That
+looked as if the version didn't matter, but 3.9.3 wasn't really tested then
+(see above). Run new matches with `tools/fncmp.py ... -v all`.
 A sweep of all 258 functions the objdiff report still lists as unmatched
 (fncmp `-v` with each version) gave exactly 3.7's result with 3.5, 3.5b140
 and 3.8.1 for every one of them; 3.9.3 compiled about half (its assembler

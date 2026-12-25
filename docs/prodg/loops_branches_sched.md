@@ -281,7 +281,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   inline function don't count in the lifetime. So when the original keeps
   byte offsets for `a[i + 1]`, `a[i + 2]` in their own registers or stack
   slots and yours shifts the index at each use, the original's products
-  lived longer (or its loop was smaller) (AMilkParticles::Unk14, still open).
+  lived longer (or its loop was smaller) (AMilkParticles::Render).
 - **Two strength-reduced pointers into a member array set up in the other
   order** (`mr r31,r27` before `mr r29,r27` in the original): reading the
   array through an inline accessor (`T2Array<T, N>::operator[]`) instead of
@@ -1303,7 +1303,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   CSE's trivially-dead pass and the jump pass after CSE would remove the
   compare too). Two identical arms with a call are not it here:
   `if (c) f(0); else f(0);` kept both calls (identical after reload, but
-  not cross-jumped) (Unk7F2247B0 slot 15, still open).
+  not cross-jumped) (seen in unit 0x7F2247B0, slot 15).
 - **A chain of name tests whose bodies the original shares (`beq` from
   several tests into one body) and whose loop keeps every `lis` inside:**
   two separate causes, both in Unk7F064A8C `fn_7F064D8C` (66% -> 100%).
