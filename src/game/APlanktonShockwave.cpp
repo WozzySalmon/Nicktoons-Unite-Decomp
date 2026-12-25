@@ -35,7 +35,7 @@ APlanktonShockwave::~APlanktonShockwave()
     Release();
 }
 
-void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
+void APlanktonShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, ANTCharEntity *a_pEntity)
 {
     m_vOrigin = a_rPosition;
     m_pOwner = a_pEntity;
@@ -65,7 +65,7 @@ void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANT
         TVector4 vNormal;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vFrom(a_rPosition + TVector4::VEC_NEGY);
-        if (pCollision->CollideRayUp(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
+        if (pCollision->CollideRayUp(fDistance, a_pIgnored, &vFrom, &vHit, &vNormal) == 1) {
             if (__builtin_fabsf(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 mtx(TMatrix44::IDENTITY);
                 mtx.LookAtDirection(vNormal, TVector4::VEC_POSZ);

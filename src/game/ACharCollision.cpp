@@ -91,7 +91,7 @@ public:
             m_pHits->AddHit(a_pHit, TVector4::VEC_ZERO, TPString8());
         return TFALSE;
     }
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal)
     {
         return -a_rcNormal.y < g_fProbeGroundCos;
     }
@@ -212,7 +212,7 @@ inline void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, T
 class ASlideFunctor : public ACollisionFunctor {
 public:
     virtual ~ASlideFunctor() {}
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal)
     {
         if (m_oNormals.GetCount() < m_oNormals.GetCapacity())
             m_oNormals.Add(a_rcNormal);

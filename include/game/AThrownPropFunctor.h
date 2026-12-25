@@ -30,7 +30,7 @@ public:
 
     // Inline (the stack copies end with only the vtable store).
     virtual ~AThrownPropFunctor() ATHROWNPROPFUNCTOR_COPY;
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
 
     ACarryableProp *m_pOwner; // 0x4: the prop (APropInteractable or APropPickupable)

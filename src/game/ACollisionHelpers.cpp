@@ -8,10 +8,6 @@
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 
-// The mesh a_i of the list's set, with the offset first in the address
-// as the original has it.
-#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
-
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -24,8 +20,8 @@ TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rCenter, const TVec
         TVector4 vHalf = m_vHalfSize;
         bResult = SweptSphereVsBox(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vCentre, vHalf);
     } else
-        bResult = m_pList->CollideSweptSphere((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
-                                       (TINT)a_pOut, a_fUnk2, a_iUnk5, a_iUnk7, a_iUnk6);
+        bResult = m_pList->CollideSweptSphere((TVector4 *)&a_rCenter, a_fUnk1, (TVector4 *)&a_rHalf, a_pDistance, a_pOut, a_fUnk2,
+                                              (TFLOAT *)a_iUnk5, a_iUnk7, (ACollisionFunctor *)a_iUnk6);
     return bResult;
 }
 
@@ -68,7 +64,7 @@ TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT
     if (m_pList == TNULL)
         bResult = SphereIntersectsAABB(a_rSphere, m_vCentre, m_vHalfSize);
     else
-        bResult = m_pList->CollideSphere((TINT)&a_rSphere, a_i2, a_i3, a_i4, a_i5);
+        bResult = m_pList->CollideSphere((TVector4 *)&a_rSphere, (TFLOAT *)a_i2, (TVector4 *)a_i3, a_i4, (ACollisionFunctor *)a_i5);
     return bResult;
 }
 
@@ -83,7 +79,7 @@ ABoxHitRecord *NewBlock(void *a_pHits, TINT a_iUnk) __asm__("NewBlock__23ACollis
 void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
 {
     if (m_pList != TNULL) {
-        m_pList->CollideBox((TINT)&a_rCenter, (TINT)&a_rHalf, (TINT)a_pHits, a_iUnk);
+        m_pList->CollideBox((TVector4 *)&a_rCenter, (TVector4 *)&a_rHalf, a_pHits, a_iUnk);
         return;
     }
     if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vCentre, m_vHalfSize, TNULL)) {

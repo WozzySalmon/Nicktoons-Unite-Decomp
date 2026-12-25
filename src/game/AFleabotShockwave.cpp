@@ -34,7 +34,7 @@ AFleabotShockwave::~AFleabotShockwave()
     DestroyModels();
 }
 
-void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
+void AFleabotShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, TINT a_iMode, void *a_pOwner)
 {
     m_iKind = a_iMode;
     m_vPosition = a_rPosition;
@@ -98,7 +98,7 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT
         TFLOAT fDistance = 5.0f;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
-        if (pCollision->CollideRayUp(fDistance, a_pFilter, &vStart, &vHit, &vNormal) == 1) {
+        if (pCollision->CollideRayUp(fDistance, a_pIgnored, &vStart, &vHit, &vNormal) == 1) {
             if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);

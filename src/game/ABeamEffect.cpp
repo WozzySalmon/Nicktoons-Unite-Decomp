@@ -130,13 +130,13 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         return;
     vDirection.Multiply(1.0f / fLength);
 
-    void *pFilter = TNULL;
+    ACollisionObject *pIgnored = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = m_pOwner->m_pCollision;
+        pIgnored = m_pOwner->m_pCollision;
     TVector4 vHitPosition;
     ACollisionHitList oHits;
     ACollisionHitView *pHit = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-        a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
+        a_rStart, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pObject - 0x18);

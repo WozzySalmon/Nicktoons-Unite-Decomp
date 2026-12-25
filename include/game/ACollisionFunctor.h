@@ -12,9 +12,9 @@ class TPString8;
 // own vtable isn't in the game.
 class ACollisionFunctor {
 public:
-    // Slot 1 filters a polygon by its normal and corners (OpenToshi's
+    // Slot 1 filters a polygon by its normal (OpenToshi's
     // ACollisionFunctor::PreFilterSweptAABBPoly; the base returns 0).
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("PreFilterSweptAABBPoly__12ATeamFunctorRC8TVector4PC8TVector4");
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterSweptAABBPoly__12ATeamFunctorRC8TVector4");
     // Slots 2 and 3 filter a polygon by its normal too (OpenToshi's
     // PreFilterSweptSpherePoly and PreFilterSpherePoly): AGndMotorComponent's
     // ground filter reads the normal's y in both.
@@ -30,7 +30,7 @@ public:
     // Slot 6 is told the collision group hit (OpenToshi's HitGroup; the
     // base does nothing, AAIMoveProbe's step filters keep the name).
     virtual void HitGroup(const TPString8 &a_rName) __asm__("HitGroup__12ATeamFunctorRC9TPString8");
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity) __asm__("HitIgnorableObject__24AGroundSearchFunctorBaseP14ANTWorldEntity");
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject) __asm__("HitIgnorableObject__24AGroundSearchFunctorBaseP16ACollisionObject");
 };
 
 // A ground search callback (vtable _vt.24AGroundSearchFunctorBase, also in
@@ -42,7 +42,7 @@ class AGroundSearchFunctor : public ACollisionFunctor {
 public:
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__24AGroundSearchFunctorBaseP16ACollisionObject");
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity) __asm__("HitIgnorableObject__24AGroundSearchFunctorBaseP14ANTWorldEntity");
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject) __asm__("HitIgnorableObject__24AGroundSearchFunctorBaseP16ACollisionObject");
 };
 
 #endif

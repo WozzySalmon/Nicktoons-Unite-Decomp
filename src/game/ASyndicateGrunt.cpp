@@ -200,7 +200,7 @@ void ASyndicateGrunt::CheckShockContact()
     TVector4 vNormal;
     TINT iOut;
     TFLOAT fDelta = 0.05f;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pCollision, TNULL, 0,
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iOwnerKind - 1) > 1)

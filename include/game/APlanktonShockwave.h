@@ -7,6 +7,7 @@
 #include "game/ALinearPair.h"
 #include "game/AModelInstance.h"
 
+class ACollisionObject;
 class ANTCharEntity;
 
 // The plankton boss's shockwave (0x50 bytes; APlankton keeps two): two
@@ -19,8 +20,8 @@ public:
     ~APlanktonShockwave();
 
     // Starts the wave at a position, finding the floor under it.
-    // a_pFilter is the ray-cast filter (APlankton passes its collision object).
-    void Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity);
+    // a_pIgnored is the ray-cast filter (APlankton passes its collision object).
+    void Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, ANTCharEntity *a_pEntity);
     // Grows the ring, fades it and hurts the players it passes over.
     void Update(TFLOAT a_fDeltaTime);
     // Gives both models back to the model manager.

@@ -103,16 +103,16 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     TFLOAT fLength = vDirection.Magnitude() + 0.075f;
     vDirection.Normalise();
 
-    void *pFilter = TNULL;
+    ACollisionObject *pIgnored = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = m_pOwner->m_pCollision;
+        pIgnored = m_pOwner->m_pCollision;
     // DEADLOCAL: 16 bytes of the original's frame that no instruction touches;
     // the function matches only with an unused local here. The type and name
     // are guesses, from ABeamEffect::Update, which declares and
     // uses this vector in the same place.
     TVector4 vHitPosition;
     ACollisionHitList oHits;
-    if (ACollisionManager2::ms_pSingleton->CollideRay(a_rStart, vDirection, fLength, &oHits, pFilter,
+    if (ACollisionManager2::ms_pSingleton->CollideRay(a_rStart, vDirection, fLength, &oHits, pIgnored,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
         m_vEnd = a_rStart + vDirection * fLength;
     }
@@ -220,18 +220,18 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
     vSide.RotateY(g_fPi);
     vRight += vSide;
 
-    void *pFilter = TNULL;
+    ACollisionObject *pIgnored = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = m_pOwner->m_pCollision;
+        pIgnored = m_pOwner->m_pCollision;
     ACollisionHitList oHits;
     ACollisionHitView *pHitA = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-        a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
+        a_vTarget, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
     ACollisionHitView *pHitB = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-        vLeft, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
+        vLeft, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
     ACollisionHitView *pHitC = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-        vRight, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
+        vRight, vDirection, fLength, &oHits, pIgnored, TNULL, 0, -0x93, 0x27);
 
     if (pHitA != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;

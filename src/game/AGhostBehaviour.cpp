@@ -368,7 +368,7 @@ TINT AGhostBehaviour::FindPossessTarget()
     TVector4 vOrigin = vPosition;
     TFLOAT fBest = -1.0f;
     vOrigin.y -= ((ANTWorldEntity *)m_pOwner)->GetHalfSize()->y;
-    void *pFilter = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
+    ACollisionObject *pIgnored = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (CanPossess(pResults[i].m_pEntity) == TTRUE) {
             TFLOAT fDistSq = TVector4::DistanceSq(vPosition, pResults[i].m_pEntity->m_vTranslation);
@@ -378,7 +378,7 @@ TINT AGhostBehaviour::FindPossessTarget()
             TFLOAT fLength = vDir.Magnitude();
             vDir.Divide(fLength);
             ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-            if (pCollision->CollideRaySolidFast(vOrigin, vDir, fLength, pFilter, GetLOSCollisionFunctor(), 0, -0xB1, 0x27) ==
+            if (pCollision->CollideRaySolidFast(vOrigin, vDir, fLength, pIgnored, GetLOSCollisionFunctor(), 0, -0xB1, 0x27) ==
                 TNULL) {
                 if (fDistSq <= fBest || fBest == -1.0f) {
                     fBest = fDistSq;

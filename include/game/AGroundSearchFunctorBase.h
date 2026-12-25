@@ -15,13 +15,13 @@
 class AGroundSearchFunctorBase : public ACollisionFunctor {
 public:
     virtual TBOOL HitNonSolidObject(ACollisionObject *);
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *);
     virtual ~AGroundSearchFunctorBase();
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
 };
 
 inline TBOOL AGroundSearchFunctorBase::HitNonSolidObject(ACollisionObject *) { return TFALSE; }
-inline TBOOL AGroundSearchFunctorBase::HitIgnorableObject(ANTWorldEntity *) { return TFALSE; }
+inline TBOOL AGroundSearchFunctorBase::HitIgnorableObject(ACollisionObject *) { return TFALSE; }
 inline AGroundSearchFunctorBase::~AGroundSearchFunctorBase() {}
 inline TBOOL AGroundSearchFunctorBase::PreFilterAABBPoly(const TVector4 &a_rcNormal)
 {

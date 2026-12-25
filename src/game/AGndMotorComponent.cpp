@@ -62,7 +62,7 @@ extern TFLOAT g_fMotorGroundCos;
 // whose slot 54 returns 0.
 class AGndMotorEntityFilter : public ACollisionFunctor {
 public:
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 };
 
 // Slot 14's collision callback (vtable _vt.21AGndMotorGroundFilter): its four polygon
@@ -71,7 +71,7 @@ public:
 class AGndMotorGroundFilter : public ACollisionFunctor {
 public:
     AGndMotorGroundFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
@@ -175,7 +175,7 @@ void AGndMotorComponent::PushOutOfEntity()
             const TVector4 *pBox = GetOwner()->GetHalfSize();
             TVector4 vAt = vPos;
             vAt.y += pBox->y;
-            if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, (void *)pBox, GetOwner()->m_pCollision, TNULL, 0,
+            if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, pBox, GetOwner()->m_pCollision, TNULL, 0,
                                                           GetOwner()->m_iCollisionFlags, 0x27) == TNULL) {
                 GetOwner()->SetPosition(vAt);
                 m_iPushTries = -1;
@@ -223,7 +223,7 @@ void AGndMotorComponent::TrySpotAround(TINT &a_riTry)
     vPos = vTest;
     vPos.y += pBox->y;
     ANTCharEntity *pOwner = GetOwner();
-    if (ACollisionManager2::ms_pSingleton->CollideAABB(vTest, (void *)pBox, pOwner->m_pCollision, TNULL, 0, pOwner->m_iCollisionFlags, 0x27) == TNULL) {
+    if (ACollisionManager2::ms_pSingleton->CollideAABB(vTest, pBox, pOwner->m_pCollision, TNULL, 0, pOwner->m_iCollisionFlags, 0x27) == TNULL) {
         GetOwner()->SetPosition(vPos);
         a_riTry = -1;
     }
@@ -386,15 +386,15 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = -1.0f;
     static AGndMotorEntityFilter s_oFilter;
     ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideAABB(
-        GetOwner()->GetCentre(), (void *)GetOwner()->GetHalfSize(), GetOwner()->m_pCollision, &s_oFilter, 2, -0xB1, 0x27);
+        GetOwner()->GetCentre(), GetOwner()->GetHalfSize(), GetOwner()->m_pCollision, &s_oFilter, 2, -0xB1, 0x27);
     if (pHit == TNULL && vMove.MagnitudeSqXZ() > 0.0f) {
         TVector4 vDirection = vMove;
         TVector4 vNormal;
         fDistance = (vDirection.NormaliseMag() + g_fSlideTestMargin) * a_fDeltaTime;
         TINT iUnk;
-        pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+        pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
             GetOwner()->GetCentre(), *GetOwner()->GetHalfSize(), vDirection, &fDistance, &vNormal, 0.0f, &iUnk,
-            GetOwner()->m_pCollision, pHit, 2, -0xB1, 0x27);
+            GetOwner()->m_pCollision, (ACollisionFunctor *)pHit, 2, -0xB1, 0x27);
     }
     if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1 && pHit->m_pOwner != (TObject *)m_pGroundEntity) {
         TVector4 vAway = GetOwner()->GetCentre() - pHit->m_vCentre;
@@ -795,7 +795,7 @@ TINT AGndMotorComponent::JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
     m_oJump.GetPosition(vPos, a_fDeltaTime);
     m_iGroundState = 0;
     vPos.y -= GetOwner()->GetHalfSize()->y;
-    if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, (void *)GetOwner()->GetHalfSize(), GetOwner()->m_pCollision,
+    if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, GetOwner()->GetHalfSize(), GetOwner()->m_pCollision,
                                                   TNULL, 2, GetOwner()->m_iCollisionFlags, 0x27) != TNULL) {
         m_oJump.Cancel();
         if (m_oJump.GetTime() <= m_oJump.GetTotalTime() * g_fJumpLandShare)
@@ -934,7 +934,7 @@ TINT AGndMotorComponent::FindGroundContact(TFLOAT a_fDistance, void *a_pResult)
     TINT iUnk;
     ANTCharEntity *pOwner = GetOwner();
     ACollisionObject *pUnk20 = pOwner->m_pCollision;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         vStart, vBox, TVector4::VEC_POSY, &fDistance, &vNormal, 0.0f, &iUnk, pUnk20, &oFilter, 0,
         pOwner->GetCollisionFlags(), 0x27);
     if (pHit != TNULL) {
@@ -989,18 +989,17 @@ void AGndMotorComponent::Unk7F0BAA7C()
 {
 }
 
-inline TBOOL AGndMotorEntityFilter::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+inline TBOOL AGndMotorEntityFilter::HitIgnorableObject(ACollisionObject *a_pObject)
 {
-    ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     TBOOL bIgnore = TFALSE;
-    if ((TUINT)(pHit->m_iOwnerKind - 1) > 1 || !GetHitEntity(pHit)->PushesCharacters())
+    if ((TUINT)(a_pObject->m_iOwnerKind - 1) > 1 || !GetHitEntity(a_pObject)->PushesCharacters())
         bIgnore = TTRUE;
     return bIgnore;
 }
 
 inline ACharCollisionHits::~ACharCollisionHits() {}
 
-inline TBOOL AGndMotorGroundFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AGndMotorGroundFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal)
 {
     return -a_rcNormal.y < g_fMotorGroundCos;
 }

@@ -4,6 +4,8 @@
 #include "toshi/Defines.h"
 #include "game/ACollisionManager2.h"
 
+struct AEntityHashCallback;
+
 // The parts of the OPCODE collision library and of the collision queries that
 // ACollisionManager2.cpp and ACollisionModel.cpp both use. The library itself
 // stays the original's code (CLAUDE.md, Scope).
@@ -114,19 +116,6 @@ struct ACollisionHitEnd {
     ACollisionHitEnd(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
     ACollisionHitArray *m_pUnk4;
-};
-
-// The object that tells a collision query which collision objects to skip
-// (slot 7 returning 1) and which to accept without the flag test (slot 5).
-class ACollisionFunctorView {
-public:
-    virtual ~ACollisionFunctorView();
-    virtual void PreFilterSweptSpherePoly();
-    virtual void PreFilterSpherePoly();
-    virtual TBOOL PreFilterAABBPoly(void *a_pUnk);
-    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
-    virtual void HitGroup();
-    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 };
 
 // The record ACollisionManager2::CollectInBox reads: a box (centre at 0x10, extents at 0x20), the

@@ -75,7 +75,7 @@ inline TFLOAT AAIBehaviour::GetCombatFollowDistance() { return 2.5f; }
 
 inline TFLOAT AAIBehaviour::GetFollowDistance() { return 1.3f; }
 
-inline void *AAIBehaviour::GetLOSCollisionFunctor() { return TNULL; }
+inline ACollisionFunctor *AAIBehaviour::GetLOSCollisionFunctor() { return TNULL; }
 
 inline void AAIBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pSelectedEnemy = a_pTarget; }
 

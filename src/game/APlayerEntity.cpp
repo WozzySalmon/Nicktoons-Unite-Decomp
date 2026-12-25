@@ -254,7 +254,7 @@ extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
-                  void *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceiiii");
+                  void *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceP8TVector4T1iPv");
 
 extern TQuaternion g_oIdentityQuat;
 

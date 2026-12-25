@@ -28,9 +28,9 @@ public:
 
     // ADripEmitter passes 0, the particle, its gravity, friction and type
     // (the type is evaluated first, so it is the last argument).
-    void SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+    void SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
-    TINT m_iIgnoredObject;         // 0x40
+    ACollisionObject *m_pIgnoredObject;        // 0x40
     AParticle *m_pParticle;   // 0x44
     TFLOAT m_fGravity;       // 0x48
     TFLOAT m_fDrag;       // 0x4C

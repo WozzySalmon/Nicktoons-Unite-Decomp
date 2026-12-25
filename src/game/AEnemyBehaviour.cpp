@@ -463,7 +463,7 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TI
         ACollisionObject *pHit;
         TINT iHit;
         if (a_bUnk3)
-            pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
+            pHit = ACollisionManager2::ms_pSingleton->CollideSweptAABB(
                 vPoint, vUnk, TVector4::VEC_NEGY, &fRayDist, &vHit, 0.0f, &iHit, GetOwner()->m_pCollision, TNULL, 0,
                 -0x93, 0x27);
         else
@@ -506,9 +506,9 @@ TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoi
     TVector4 vDir = vTo - vFrom;
     TFLOAT fLength = vDir.Magnitude();
     vDir.Normalise();
-    void *pFilter = GetOwner()->m_pCollision;
+    ACollisionObject *pIgnored = GetOwner()->m_pCollision;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    return pWorld->CollideRaySolidFast(vFrom, vDir, fLength, pFilter, GetLOSCollisionFunctor(), 0, -0xB1, 0x27) == TNULL;
+    return pWorld->CollideRaySolidFast(vFrom, vDir, fLength, pIgnored, GetLOSCollisionFunctor(), 0, -0xB1, 0x27) == TNULL;
 }
 
 TBOOL AEnemyBehaviour::IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_pfOut, TFLOAT a_fUnk)
@@ -607,7 +607,7 @@ inline void AEnemyBehaviour::ResetReselectTime() { m_fReselectTime = 12.0f; }
 inline TBOOL AEnemyBehaviour::TurnsToAttacker() { return TTRUE; }
 inline TINT AEnemyBehaviour::GetNumPointsAroundTarget() { return 6; }
 inline TFLOAT AEnemyBehaviour::GetPersonalSpaceFactor() { return 1.75f; }
-inline void *AEnemyBehaviour::GetLOSCollisionFunctor() { return ms_pLOSCallback; }
+inline ACollisionFunctor *AEnemyBehaviour::GetLOSCollisionFunctor() { return ms_pLOSCallback; }
 inline TINT AEnemyBehaviour::Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline TINT AEnemyBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline void AEnemyBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pSelectedEnemy = a_pTarget; }

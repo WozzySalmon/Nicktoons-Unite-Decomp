@@ -14,17 +14,16 @@ class AEnemy;
 // entities that aren't characters unless their flags have 0x10.
 class AEnemyLOSCollisionFunctor : public ACollisionFunctor {
 public:
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
     virtual ~AEnemyLOSCollisionFunctor() {}
 };
 
-inline TBOOL AEnemyLOSCollisionFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+inline TBOOL AEnemyLOSCollisionFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
-    ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
-    if (pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass)) {
-        if (pHit->m_pOwner->IsA(&ANTCharEntity::ms_oClass))
+    if (a_pObject->m_pOwner->IsA(&ANTWorldEntity::ms_oClass)) {
+        if (a_pObject->m_pOwner->IsA(&ANTCharEntity::ms_oClass))
             return TTRUE;
-        if (!(pHit->m_iFlags & 0x10))
+        if (!(a_pObject->m_iFlags & 0x10))
             return TTRUE;
     }
     return TFALSE;
@@ -82,7 +81,7 @@ public:
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
     virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
-    virtual void *GetLOSCollisionFunctor(); // slot 46: the collision callback
+    virtual ACollisionFunctor *GetLOSCollisionFunctor(); // slot 46: the collision callback
     virtual void ResetTaskHistory(); // slot 47
     // Slot 48 counts the history entries of task a_iId (newest first) up to
     // one in state 1, and writes -1 through a_piOut when there is none.

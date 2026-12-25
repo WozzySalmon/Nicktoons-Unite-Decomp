@@ -82,7 +82,7 @@ typedef TStack<ACollisionHitBlockOwner *, 5> AAIProbeEntries;
 class AAIStepFilter : public ACollisionFunctor {
 public:
     AAIStepFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal);
     virtual void HitGroup(const TPString8 &a_rName);
 
     TPString8 *m_pGroup; // 0x4
@@ -92,7 +92,7 @@ public:
 class AAIJumpFilter : public ACollisionFunctor {
 public:
     AAIJumpFilter(TPString8 *a_pGroup) : m_pGroup(a_pGroup) {}
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal);
     virtual void HitGroup(const TPString8 &a_rName);
 
     TPString8 *m_pGroup; // 0x4
@@ -101,11 +101,11 @@ public:
 // ProbeGround's sweep: only ground polygons.
 class AAIGroundProbeFilter : public ACollisionFunctor {
 public:
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal);
 };
 
 // Their inline functions, in the order the original emits them.
-inline TBOOL AAIStepFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AAIStepFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal)
 {
     return -a_rcNormal.y > g_fProbeGroundCos;
 }
@@ -115,7 +115,7 @@ inline void AAIStepFilter::HitGroup(const TPString8 &a_rName)
     *m_pGroup = a_rName;
 }
 
-inline TBOOL AAIJumpFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AAIJumpFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal)
 {
     return -a_rcNormal.y > 0.2f;
 }
@@ -125,7 +125,7 @@ inline void AAIJumpFilter::HitGroup(const TPString8 &a_rName)
     *m_pGroup = a_rName;
 }
 
-inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal)
 {
     return a_rcNormal.y > -g_fProbeGroundCos;
 }
@@ -133,7 +133,7 @@ inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNo
 // The ray against the polygons of one cache entry: the nearest hit
 // distance is stored (game/ACollisionManager2.cpp).
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP21ACollisionFunctorView");
+                  AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP17ACollisionFunctor");
 
 // The three axes (x, y and z) of the box tests, read as TVector4s (the
 // original's TVector4 is 16-aligned).
@@ -647,7 +647,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
 
         vStep.Divide(fLength);
         TINT iOut;
-        ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(vPosition, *pBBox, vStep, &fDistance, &vNormal, 0.0f, &iOut,
+        ACollisionObject *pHit = pWorld->CollideSweptAABB(vPosition, *pBBox, vStep, &fDistance, &vNormal, 0.0f, &iOut,
                                                   pIgnored, TNULL, iFlags, iMask, 1);
         if (pHit != TNULL) {
             if (IsEntityObject(pHit)) {
@@ -688,7 +688,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TVector4 vNormal;
     TINT iOut;
-    ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
+    ACollisionObject *pHit = pWorld->CollideSweptAABB(
         static_cast<ANTWorldEntity *>(m_pOwner)->GetCentre(), *static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize(),
         vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pOwner)->GetCollision(), TNULL, iFlags,
         static_cast<ANTWorldEntity *>(m_pOwner)->GetCollisionFlags(), 1);

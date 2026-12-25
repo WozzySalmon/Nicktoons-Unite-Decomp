@@ -34,10 +34,6 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 
-// The mesh a_i of the list's set, with the offset first in the address
-// as the original has it.
-#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
-
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -76,8 +72,8 @@ TINT ACollisionObject::CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk, con
         iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vCentre, m_vHalfSize,
                                          *(TFLOAT *)a_pDistance, 0.0f, (TVector4 *)&a_rVelocity);
     } else {
-        iResult = m_pList->CollideSweptBox((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
-                                       (TINT)&a_rVelocity, a_fUnk, (TINT)a_piOut, a_iUnk, a_iStack);
+        iResult = m_pList->CollideSweptBox((TVector4 *)&a_rEnd, (TVector4 *)a_pUnk, (TVector4 *)&a_rDirection, (TFLOAT *)a_pDistance,
+                                           (TVector4 *)&a_rVelocity, a_fUnk, (TFLOAT *)a_piOut, a_iUnk, (ACollisionFunctor *)a_iStack);
     }
     return iResult;
 }
@@ -88,7 +84,7 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
     if (m_pList == TNULL)
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vCentre, m_vHalfSize, a_rDistance);
     else
-        bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, a_iUnk);
+        bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, a_iUnk);
     return bResult;
 }
 
@@ -98,7 +94,7 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
 {
     TBOOL bResult;
     if (m_pList != TNULL) {
-        bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
+        bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, (ACollisionHitList *)a_pHits, a_iUnk);
         if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
             ((ACollisionHitList *)a_pHits)->Back()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
     } else {

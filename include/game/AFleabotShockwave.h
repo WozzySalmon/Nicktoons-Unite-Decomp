@@ -7,6 +7,8 @@
 #include "game/AModelInstance.h"
 #include "game/ALinearPair.h"
 
+class ACollisionObject;
+
 // One of the fleabot boss's two shockwave rings (0x60 bytes): four models (the
 // "fx_flearobotshockwave", "fx_fleabossvolumelight", "fx_fleabossshockwave" and
 // "fx_fleabossshockwaveadd" effects), a timer, a growth rate and a radius, and
@@ -18,7 +20,7 @@ public:
     ~AFleabotShockwave();
     // Makes the four models on first use, hides them when the ground below
     // the position can't take the ring, and starts the ring there.
-    void Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner);
+    void Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, TINT a_iMode, void *a_pOwner);
     void Update(TFLOAT a_fDeltaTime);
     // Gives the four models back.
     void DestroyModels();

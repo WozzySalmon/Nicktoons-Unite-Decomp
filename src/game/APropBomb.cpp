@@ -272,9 +272,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         TVector4 vPos;
         TVector4 vNormal;
         TFLOAT fDistance = 3.0f;
-        void *pFilter = m_pCollision;
+        ACollisionObject *pIgnored = m_pCollision;
         TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
-        if (ACollisionManager2::ms_pSingleton->CollideRayUp(fDistance, pFilter, &vStart, &vPos, &vNormal) == 1) {
+        if (ACollisionManager2::ms_pSingleton->CollideRayUp(fDistance, pIgnored, &vStart, &vPos, &vNormal) == 1) {
             if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 vNormal.Negate3(vNormal);
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;

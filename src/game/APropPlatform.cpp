@@ -234,7 +234,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     TVector4 vHit;
     TINT iHitCount;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
+    ACollisionObject *pHit = pWorld->CollideSweptAABB(
         GetCentre(), *GetHalfSize(), vDirection, &fDistance, &vHit, 0.0f, &iHitCount,
         m_pCollision, TNULL, 2, -1, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1) {

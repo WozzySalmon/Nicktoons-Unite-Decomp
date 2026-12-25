@@ -553,10 +553,10 @@ void AMiniFleabot::StartShockwave()
         TVector4 vHit;
         TVector4 vNormal;
         TFLOAT fDistance = 5.0f;
-        void *pFilter = m_pCollision;
+        ACollisionObject *pIgnored = m_pCollision;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vStart = GetTranslation() + TVector4::VEC_NEGY;
-        if (pCollision->CollideRayUp(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
+        if (pCollision->CollideRayUp(fDistance, pIgnored, &vStart, &vHit, &vNormal) == TTRUE) {
             if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);

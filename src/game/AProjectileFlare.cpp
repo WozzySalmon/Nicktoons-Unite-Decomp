@@ -136,7 +136,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         oCallback.m_pOwner = this;
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(
-                vStart, vDirection, fDistance, &oHits, (void *)m_pShooter->m_pCollision,
+                vStart, vDirection, fDistance, &oHits, m_pShooter->m_pCollision,
                 &oCallback, 0x20, 0xC1, g_uiProjectileHitMask) != 0) {
             SpawnFallingFlares();
         }

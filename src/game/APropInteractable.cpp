@@ -691,7 +691,7 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
         oCallback.m_pThrower = m_pPropThrower;
     TINT iOut;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
+    ACollisionObject *pHit = pWorld->CollideSweptAABB(
         GetCentre(), *GetHalfSize(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pCollision, &oCallback, 0,
         m_iCollisionFlags, 0x27);
     if (m_oFlags1D0.IsBitSet(27) == TTRUE && oCallback.m_iHitThrower == 0)
@@ -1604,10 +1604,9 @@ TFLOAT APropInteractable::GetMarkerHeight()
 }
 
 // The collision callback's slot 7: a_pEntity is the collision object hit.
-inline TBOOL AThrownPropFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+inline TBOOL AThrownPropFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
-    ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
-    if (pHit->m_pOwner == m_pThrower) {
+    if (a_pObject->m_pOwner == m_pThrower) {
         m_iHitThrower = 1;
         return TTRUE;
     }

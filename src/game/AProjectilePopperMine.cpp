@@ -123,7 +123,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         TVector4 vNormal;
         TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
         TINT iOut;
-        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSweptAABB(
             vStart, vBox, vDirection, &fDistance, &vNormal, 0.0f, &iOut,
             m_pMineOwner->m_pCollision, TNULL, 0, iMask, 0x27);
         if (pHit) {

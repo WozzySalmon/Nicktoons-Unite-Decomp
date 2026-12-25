@@ -13,13 +13,13 @@
 class ATeamFunctor : public ACollisionFunctor {
 public:
     ATeamFunctor();
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
     virtual void HitGroup(const TPString8 &a_rName);
-    virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
+    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
     virtual ~ATeamFunctor();
 
     // Stand-ins for inline members the original linker removed: an empty
@@ -32,7 +32,7 @@ public:
     void *m_pTeam; // 0x4
 };
 
-inline TBOOL ATeamFunctor::PreFilterSweptAABBPoly(const TVector4 &, const TVector4 *) { return TFALSE; }
+inline TBOOL ATeamFunctor::PreFilterSweptAABBPoly(const TVector4 &) { return TFALSE; }
 inline TBOOL ATeamFunctor::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
 inline TBOOL ATeamFunctor::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
 inline TBOOL ATeamFunctor::PreFilterAABBPoly(const TVector4 &) { return TFALSE; }
@@ -51,11 +51,9 @@ static inline void *GetCharTeam(TObject &a_rObject)
     return rChar.GetPhasedOut();
 }
 
-// Takes the collision object (ACollisionObject) where the base's declaration has
-// the entity: it reads the owner at 0x34.
-TBOOL ATeamFunctor::HitIgnorableObject(ANTWorldEntity *a_pEntity)
+TBOOL ATeamFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
-    TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pOwner;
+    TObject &rObject = *a_pObject->m_pOwner;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (!rEntity.IsVisible() || rObject.IsA(&APropPlatform::ms_oClass))

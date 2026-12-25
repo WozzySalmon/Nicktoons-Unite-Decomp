@@ -17,7 +17,7 @@ TDEFINE_CLASS(AProjectileDrip, AProjectile, 0x10000, 16);
 AProjectileDrip::AProjectileDrip()
     : AProjectile(3)
 {
-    m_iIgnoredObject = 0;
+    m_pIgnoredObject = TNULL;
     m_pParticle = TNULL;
 }
 
@@ -46,7 +46,7 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
 
     ACollisionHitList oHits;
 
-    if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iIgnoredObject, TNULL, 0, -0xB1, 0x27)) {
+    if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, m_pIgnoredObject, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->PlayCue3D(100, m_vPosition.AsVector3(), -1.0f);
 
         ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
@@ -75,9 +75,9 @@ void AProjectileDrip::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     ResetLifeTime();
 }
 
-void AProjectileDrip::SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+void AProjectileDrip::SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
-    m_iIgnoredObject = a_iUnk;
+    m_pIgnoredObject = a_pIgnoredObject;
     m_fGravity = a_fUnk1;
     m_fDrag = a_fUnk2;
     m_iSplashType = a_iUnk2;
@@ -93,7 +93,7 @@ void AProjectileDrip::Finish()
     if (m_pParticle) {
         m_pParticle->Reset();
         m_pParticle = TNULL;
-        m_iIgnoredObject = 0;
+        m_pIgnoredObject = TNULL;
     }
     AProjectile::Finish();
 }

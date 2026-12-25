@@ -9,6 +9,8 @@
 #include "toshi/TVector4.h"
 #include "toshi/TBitField.h"
 
+class ACollisionFunctor;
+
 class ANTWorldEntity;
 class ANTCharEntity;
 class APlayerEntity;
@@ -138,7 +140,7 @@ public:
     virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT GetCombatFollowDistance(); // slot 44
     virtual TFLOAT GetFollowDistance(); // slot 45
-    virtual void *GetLOSCollisionFunctor(); // slot 46: returns 0
+    virtual ACollisionFunctor *GetLOSCollisionFunctor(); // slot 46: returns 0
 
     // Tests bit a_iBit of m_oFlags1C the way TBitField<32>::IsSet does: the
     // enemy behaviours read the word through an index register (lwzx with a

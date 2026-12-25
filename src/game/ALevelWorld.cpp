@@ -57,10 +57,6 @@
 #include "toshi/TStringManager.h"
 #include "game/ACharacterHudElement.h"
 
-// The mesh a_i of the list's set, with the offset first in the address
-// as the original has it.
-#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
-
 
 extern const TFLOAT g_fEpsilon;
 

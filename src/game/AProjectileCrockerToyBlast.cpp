@@ -109,7 +109,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         // sequence, so the ray ignores nothing; the constructor doesn't set it).
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iSeqAction, TNULL, 0,
+            m_vPosition, oDirection, fDistance, &oHits, (ACollisionObject *)m_pShooter->m_iSeqAction, TNULL, 0,
             -0x93, g_uiProjectileHitMask);
         if (m_oJump.IsFinished() || pRayHit != TNULL) {
             m_pFlightModel1->SetVisible(0);
@@ -119,8 +119,8 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             // back shortened to the hit).
             TFLOAT fGroundDistance = 3.0f;
             ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
-                m_vPosition, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
-                (void *)m_pShooter->m_iSeqAction, TNULL, 1, -0xB1, 0x27);
+                m_vPosition, TVector4::VEC_POSY, fGroundDistance, &oHits,
+                (ACollisionObject *)m_pShooter->m_iSeqAction, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (pGroundHit != TNULL)
                 oPosition = m_vPosition + TVector4::VEC_POSY * fGroundDistance;

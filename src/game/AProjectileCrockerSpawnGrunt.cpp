@@ -83,7 +83,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, vDirection, fDistance, &oHits, m_pShooter->m_pUnk30, TNULL, 0, -0x93, g_uiProjectileHitMask);
+            m_vPosition, vDirection, fDistance, &oHits, (ACollisionObject *)m_pShooter->m_pUnk30, TNULL, 0, -0x93, g_uiProjectileHitMask);
         if (pHit) {
             TINT iType = GetGruntType(m_pShooter);
             if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))

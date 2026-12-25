@@ -47,7 +47,7 @@ void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
     TVector4 oOut18;
     TINT iOut4C;
     TFLOAT fDistance = fDelta;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         m_pCollision->m_vCentre, m_pCollision->m_vHalfSize, TVector4::VEC_NEGY,
         &fDistance, &oOut18, 0.0f, &iOut4C, m_pCollision, 0, 0, -0xB1, 0x27);
 

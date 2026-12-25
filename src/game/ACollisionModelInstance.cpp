@@ -8,10 +8,11 @@
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TModelSceneObject.h"
+#include "game/ACollisionFunctor.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
-#define MESH(a_i) (*(ACollisionModelView **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
+#define MESH(a_i) (*(ACollisionModel **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
 // OpenBarnyard's one-argument TMatrix44::Multiply: a_rMatrix = a_rMatrix *
@@ -77,54 +78,59 @@ void ACollisionModelInstance::Create(ACollisionModelSet *a_pSet, TModelSceneObje
 
 TModelCollisionData *ACollisionModelInstance::GetCollisionData(TINT a_iIndex)
 {
-    ACollisionModelView *pMesh = *(ACollisionModelView **)(a_iIndex * 4 + (TUINT)m_pSet->GetMeshes());
-    return pMesh->GetCollisionData();
+    return MESH(a_iIndex)->GetCollisionData();
 }
 
-TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionModelInstance::CollideRay(TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance, ACollisionHitList *a_pHits, TINT a_iMask)
 {
     TINT iFirst = m_pSet->m_iFirstMesh;
     TBOOL bResult = TFALSE;
     TINT iEnd = m_pSet->Size();
     for (TINT i = iFirst; i < iEnd; i++)
-        bResult = (bResult != 0) | (MESH(i)->CollideRay(this, a_i1, a_i2, a_i3, a_i4, a_i5) != 0);
+        bResult = (bResult != 0) | (MESH(i)->CollideRay(this, a_pStart, a_pDirection, a_pfDistance, a_pHits, a_iMask) != 0);
     return bResult;
 }
 
-TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL ACollisionModelInstance::CollideRay(TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance, TINT a_iMask)
 {
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++) {
-        if (MESH(i)->CollideRay(this, a_i1, a_i2, a_i3, a_i4))
+        if (MESH(i)->CollideRay(this, a_pStart, a_pDirection, a_pfDistance, a_iMask))
             return TTRUE;
     }
     return TFALSE;
 }
 
-TBOOL ACollisionModelInstance::CollideSphere(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionModelInstance::CollideSphere(TVector4 *a_pSphere, TFLOAT *a_pfDepth, TVector4 *a_pNormal, TINT a_iMask, ACollisionFunctor *a_pFilter)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->CollideSphere(this, a_i1, a_i2, a_i3, a_i4, a_i5) != 0);
+        bResult = (bResult != 0) | (MESH(i)->CollideSphere(this, a_pSphere, a_pfDepth, a_pNormal, a_iMask, a_pFilter) != 0);
     return bResult;
 }
 
-TBOOL ACollisionModelInstance::CollideSweptBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8)
+TBOOL ACollisionModelInstance::CollideSweptBox(TVector4 *a_pCentre, TVector4 *a_pExtents, TVector4 *a_pDirection, TFLOAT *a_pfTime,
+                                               TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask,
+                                               ACollisionFunctor *a_pFilter)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->CollideSweptBox(this, a_i1, a_i2, a_i3, a_i4, a_i5, a_f1, a_i6, a_i7, a_i8) != 0);
+        bResult = (bResult != 0) | (MESH(i)->CollideSweptBox(this, a_pCentre, a_pExtents, a_pDirection, a_pfTime, a_pNormal, a_fMaxStep,
+                                                           a_pfStep, a_iMask, a_pFilter) != 0);
     return bResult;
 }
 
-TBOOL ACollisionModelInstance::CollideSweptSphere(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
+TBOOL ACollisionModelInstance::CollideSweptSphere(TVector4 *a_pStart, TFLOAT a_fRadius, TVector4 *a_pDirection, TFLOAT *a_pfTime,
+                                                  TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask,
+                                                  ACollisionFunctor *a_pFilter)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++) {
-        bResult = (bResult != 0) | (MESH(i)->CollideSweptSphere(this, a_i1, a_f1, a_i2, a_i3, a_i4, a_f2, a_i5, a_i6, a_i7) != 0);
+        bResult = (bResult != 0) | (MESH(i)->CollideSweptSphere(this, a_pStart, a_fRadius, a_pDirection, a_pfTime, a_pNormal, a_fMaxStep,
+                                                              a_pfStep, a_iMask, a_pFilter) != 0);
         if (bResult)
             break;
     }
@@ -143,18 +149,18 @@ void ACollisionModelInstance::GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOu
     Multiply(*a_pOut, oBone);
 }
 
-TBOOL ACollisionModelInstance::TestBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL ACollisionModelInstance::TestBox(TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask, void *a_pFilter)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        bResult = (bResult != 0) | (MESH(i)->TestBox(this, a_i1, a_i2, a_i3, a_i4) != 0);
+        bResult = (bResult != 0) | (MESH(i)->TestBox(this, a_pCentre, a_pExtents, a_iMask, a_pFilter) != 0);
     return bResult;
 }
 
-void ACollisionModelInstance::CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+void ACollisionModelInstance::CollideBox(TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pHits, TINT a_iMask)
 {
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
-        MESH(i)->CollideBox(this, a_i1, a_i2, a_i3, a_i4);
+        MESH(i)->CollideBox(this, a_pCentre, a_pExtents, a_pHits, a_iMask);
 }

@@ -782,7 +782,7 @@ void ABob::DripWater()
         return;
     AParticle *pParticle = m_pDripEmitter->EmitOne();
     if (pParticle != TNULL)
-        ((AProjectileDrip *)pProjectile)->SetUp((TINT)m_pCollision, pParticle, 9.8f, 1.0f, 0);
+        ((AProjectileDrip *)pProjectile)->SetUp(m_pCollision, pParticle, 9.8f, 1.0f, 0);
     else
         AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
 }
