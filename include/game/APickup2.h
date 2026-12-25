@@ -34,7 +34,7 @@ public:
 
     virtual void OnCollected(); // slot 72
     virtual TINT GetAmount() = 0; // slot 73: pure; APickupHealth returns 10
-        virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
+        virtual void Throw(class ANTWorldEntity *a_pThrower, const TVector4 &a_rOffset); // slot 74: reads r4/r5
     virtual void EndTrail(); // slot 75
     virtual void SetRespawn(TFLOAT a_fValue); // slot 76: writes f1
     virtual void Activate(); // slot 77
@@ -56,7 +56,7 @@ public:
     class APlayerEntity *m_pCollector;  // 0x164
     TFLOAT m_fSpeed;                // 0x168
     TINT m_iCharacter;                  // 0x16C
-    class ACollisionManager2 *m_pCollisionManager;   // 0x170
+    class ANTWorldEntity *m_pThrower;   // 0x170
     TUINT8 m_aUnk174[0x180 - 0x174]; // 0x174..0x17F
 
     // An unused member function the original linker removed; its -1.0f is

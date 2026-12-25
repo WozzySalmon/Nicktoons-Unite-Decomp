@@ -53,9 +53,9 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionManager2 *pManager = ACollisionManager2::GetSingleton();
-    TObject *pIgnore = TNULL;
+    ACollisionObject *pIgnore = TNULL;
     if (m_pSource != TNULL)
-        pIgnore = m_pSource->m_pUnk20;
+        pIgnore = m_pSource->m_pCollision;
 
     ACollisionObject *pResult = pManager->CollideRay(
         vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, lbl_80198068);
@@ -122,7 +122,7 @@ void AProjectileWaterSpray::OnLifeTimeEnd()
 void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
                                        TINT a_iType, TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44)
 {
-    m_pSource = (TUnk7F063540Source *)a_pEntity;
+    m_pSource = (ANTWorldEntity *)a_pEntity;
     m_fUnk44 = a_fUnk44;
     m_pParticle = a_pParticle;
     m_vOwnerVelocity = a_rVec;

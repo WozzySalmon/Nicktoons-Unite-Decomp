@@ -6,7 +6,6 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F16D5C4.h"
 #include "game/ABossData.h"
 
 class AProjectileCrockerSeekerMissile;

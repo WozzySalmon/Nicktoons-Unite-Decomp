@@ -61,12 +61,6 @@ struct ASSeqActorSlot {
     TUINT8 m_aUnk58[0x8];
 };
 
-struct TUnk7F23B5A0 {
-    TUINT8 m_aUnk00[0xC];
-    TINT m_aiUnk0C[2];
-    TINT m_iUnk14;
-};
-
 // The scripted-sequence controller (0x6A0 bytes). The class and the names
 // other units use are OpenBarnyard's / main's; the layout is this game's.
 class ASSeqController : public TObject, public TSingleton<ASSeqController> {

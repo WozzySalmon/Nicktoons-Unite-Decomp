@@ -25,7 +25,6 @@
 #include "game/AShakableSpawn.h"
 #include "game/AEnemyManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80196F54.h"
 #include "game/APlayerEntity.h"
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
@@ -184,7 +183,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pSpawned) {
                 pSpawned->SetPosition(m_vTranslation);
                 pSpawned->SetMatrix(GetTransform());
-                pSpawned->Throw((ACollisionManager2 *)this, vecTo);
+                pSpawned->Throw(this, vecTo);
             }
         }
         m_iShaking = 1;

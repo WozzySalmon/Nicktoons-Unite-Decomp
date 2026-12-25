@@ -12,7 +12,7 @@
 #include "game/ASkinMeshHAL.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TRenderContext.h"
-#include "game/TUnk7F049C5C.h"
+#include "game/ASkinMeshData.h"
 #include "game/AGUITextureFactory.h"
 #include "toshi/TSkeleton.h"
 
@@ -361,14 +361,14 @@ void ASkinMaterialHAL::PostRender()
     Unk8003E024(1);
 }
 
-void TUnk7F049A14Entry::LoadMatrices()
+void ASkinSubMesh::Render()
 {
-    for (TINT i = 0; i <= 9 && m_aUnk0C[i] != 0xFF; i++) {
-        TUINT8 idx = m_aUnk0C[i];
+    for (TINT i = 0; i <= 9 && m_auiBones[i] != 0xFF; i++) {
+        TUINT8 idx = m_auiBones[i];
         Unk8003E4B8(&s_aSkinMatrices[idx], i * 3);
         Unk8003E508(&s_aSkinEndMatrices[idx], i * 3);
     }
-    Unk8003E2D0((TINT)(TUINT)m_pData, (TINT)m_uiSize);
+    Unk8003E2D0((TINT)(TUINT)m_pDisplayList, (TINT)m_uiDisplayListSize);
 }
 
 ASkinMeshHAL::ASkinMeshHAL()
@@ -518,8 +518,8 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 
     Unk80015744(s_aSkinMatrices, iNum * 0x30);
     Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
-    for (TINT i = 0; i < pData->m_iNumMatrices; i++)
-        pData->m_pMatrices[i].LoadMatrices();
+    for (TINT i = 0; i < pData->m_iNumSubMeshes; i++)
+        pData->m_pSubMeshes[i].Render();
 }
 
 TBOOL ASkinMeshHAL::Create(ASkinMeshData *a_pData)
@@ -529,9 +529,9 @@ TBOOL ASkinMeshHAL::Create(ASkinMeshData *a_pData)
 
     // The original re-reads m_pUnk20 (not the argument) on every
     // iteration: the loop's base and count come from the member.
-    for (TINT i = 0; i < m_pMeshData->m_iNumMatrices; i++) {
-        TUnk7F049A14Entry *pEntry = &m_pMeshData->m_pMatrices[i];
-        Unk80015714(pEntry->m_pData, pEntry->m_uiSize);
+    for (TINT i = 0; i < m_pMeshData->m_iNumSubMeshes; i++) {
+        ASkinSubMesh *pEntry = &m_pMeshData->m_pSubMeshes[i];
+        Unk80015714(pEntry->m_pDisplayList, pEntry->m_uiDisplayListSize);
     }
     return TMesh::Create();
 }

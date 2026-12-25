@@ -42,7 +42,7 @@ def main():
             pairs[m[2]], owner[m[2]] = m[3], m[1]
     if not pairs:
         sys.exit(__doc__)
-    files = subprocess.run(["git", "ls-files", "src", "include", "docs", "CLAUDE.md"], cwd=ROOT,
+    files = subprocess.run(["git", "ls-files", "src", "include", "docs", ":!docs/archive", "CLAUDE.md"], cwd=ROOT,
                            capture_output=True, text=True, check=True).stdout.split() + MANGLED
     texts = {f: (ROOT / f).read_text(errors="surrogateescape") for f in files}
     code = "\n".join(t for f, t in texts.items() if f.endswith((".h", ".cpp")))

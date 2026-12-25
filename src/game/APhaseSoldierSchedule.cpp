@@ -9,7 +9,6 @@
 #include "game/APhaseSoldier.h"
 #include "game/AAINavigator.h"
 #include "game/AAIScheduleManager.h"
-#include "game/TUnk7F0EDF34.h"
 #include "game/APhaseSoldierBehaviour.h"
 #include "game/APhaseSoldierData.h"
 #include "toshi/TVector4.h"

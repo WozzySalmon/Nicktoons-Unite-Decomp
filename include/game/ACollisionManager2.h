@@ -6,13 +6,6 @@
 #include "toshi/T2DList.h"
 #include "game/ACollisionObject.h"
 
-// The object the flare keeps at +0x40: the collision query reads its 0x20.
-class TUnk7F0649ListData {
-public:
-    TUINT8 m_aUnk[0x20];
-    TINT m_iUnk20;
-};
-
 // The record the world's box query (ACollisionManager2::CollectInBox) reads: the box, the query
 // flags and mask and the collision object to ignore (AAIMoveProbe and
 // APropStamper fill it in the same order after the constructor).
@@ -163,15 +156,6 @@ struct ACollisionHitArray {
     ACollisionHitRecord m_oHit;
 };
 
-struct ACollisionHitIteratorView {
-    TINT m_iUnk0;
-    ACollisionHitArray *m_pUnk4;
-};
-
-struct TUnk7F0649List {
-    ACollisionHitArray *m_pUnk0;
-};
-
 // The count followed by 0x100 records passed to fn_7F063540 by the crocker
 // projectiles, the flare and the water cannon (constructed on the stack: the
 // records' constructor loop is inlined).
@@ -227,17 +211,8 @@ inline ACollisionHitRecord *ACollisionHitListIterator::operator->() const
     return &m_pHits->m_aHits[m_iIndex];
 }
 
-void Unk7F0649E0(ACollisionHitIteratorView *a_pOut, void *a_pList) __asm__("__18ACollisionHitBeginP18ACollisionHitArray");
-void Unk7F0649F4(ACollisionHitIteratorView *a_pOut, void *a_pList) __asm__("__16ACollisionHitEndP18ACollisionHitArray");
 // fn_7F18A578 passes the search's list here, AProjectileDrip passes a hit.
 TVector4 GetHitNormal(void *a_pUnk);
-
-// The object whose +0x20 is the entity a projectile tells the search to
-// ignore (read at 0x7F18A76C).
-struct TUnk7F063540Source {
-    TUINT8 m_aUnk00[0x20];
-    TObject *m_pUnk20;
-};
 
 // Turns a collision result into the world entity it hit (GetHitEntity).
 class ANTWorldEntity;

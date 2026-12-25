@@ -3,7 +3,7 @@
 
 Usage: tools/rename_class.py OLD=NEW [OLD=NEW ...] [--apply]
 
-For each class: the word in src/, include/, docs/, CLAUDE.md and README.md; the
+For each class: the word in src/, include/, docs/ (not docs/archive), CLAUDE.md and README.md; the
 macros made from its name (GAME_OLD_H, OLD_DEFINE_INLINES); the files
 include/*/OLD.h and src/*/OLD.cpp, with every #include and the unit's lines in
 configure.py and the configuration; and its length-prefixed form in the
@@ -34,7 +34,7 @@ def main():
     pairs = dict(a.split("=") for a in args if "=" in a)
     if not pairs:
         sys.exit(__doc__)
-    files = subprocess.run(["git", "ls-files", "src", "include", "docs", "CLAUDE.md", "README.md"], cwd=ROOT,
+    files = subprocess.run(["git", "ls-files", "src", "include", "docs", ":!docs/archive", "CLAUDE.md", "README.md"], cwd=ROOT,
                            capture_output=True, text=True, check=True).stdout.split()
     texts = {f: (ROOT / f).read_text(errors="surrogateescape") for f in files}
     code = "\n".join(re.sub(r"//[^\n]*", "", t) for f, t in texts.items() if f.endswith((".h", ".cpp")))

@@ -16,7 +16,6 @@
 #include "game/AGhostGuard.h"
 #include "game/AGhostPirateSchedule.h"
 #include "game/APossessionTargetView.h"
-#include "game/TUnk7F0EDF34.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AModelInstance.h"

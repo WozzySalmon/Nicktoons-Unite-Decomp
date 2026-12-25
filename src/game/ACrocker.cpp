@@ -26,7 +26,6 @@
 #include "game/APlayerManager.h"
 #include "game/ACameraController.h"
 #include "game/ACrockerStages.h"
-#include "game/TUnk7F16D5C4.h"
 #include "game/AHoverOffset.h"
 #include "game/ACrockerWaypoints.h"
 #include "game/AApplication.h"

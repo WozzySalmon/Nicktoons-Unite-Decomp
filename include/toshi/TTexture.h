@@ -3,17 +3,17 @@
 
 #include "toshi/Defines.h"
 
-// The 0x18-byte texture-list entry read by ASkinMaterialHAL's helpers.
-class TUnk7F049A14Entry {
+// A part of a skinned mesh that uses at most ten bones (0x18 bytes): a
+// display list and the matrices it needs.
+class ASkinSubMesh {
 public:
-    // Loads the matrix pair of each bone index in m_aUnk0C (up to ten,
-    // 0xFF ends the list), then hands m_pData/m_uiSize to fn_8003E2D0.
-    // Not a constructor: it does not return this.
-    void LoadMatrices();
-    void *m_pData;             // 0x0: data passed to fn_80015714
-    TUINT m_uiSize;            // 0x4: its size
+    // Loads the position and normal matrix of each bone in m_auiBones, then
+    // draws the display list.
+    void Render();
+    void *m_pDisplayList;       // 0x0
+    TUINT m_uiDisplayListSize;  // 0x4
     TUINT8 m_aUnk08[0x4];       // 0x8..0xB
-    TUINT8 m_aUnk0C[0xA];       // 0xC..0x15
+    TUINT8 m_auiBones[0xA];     // 0xC..0x15: 0xFF ends the list
 };
 
 // Placeholder for the texture TMaterial points to. The sys material's
@@ -33,7 +33,7 @@ public:
     TINT GetGXTlutFormat() const { return m_iPaletteFormat; }
 
     TUINT8 m_aUnk00[0xC];        // 0x0..0xB
-    TUnk7F049A14Entry *m_pUnk0C;      // 0xC
+    ASkinSubMesh *m_pUnk0C;      // 0xC
     TINT m_iUnk10;               // 0x10
     TUINT8 m_aUnk14[0x5C];       // 0x14..0x6F
     TINT m_iFormat;         // 0x70: the GX texture format

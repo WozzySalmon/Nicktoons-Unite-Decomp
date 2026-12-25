@@ -8,10 +8,6 @@
 #include "game/AGUISpinEntry.h"
 
 class AInGameMessageScreen;
-struct TUnk7F1CEA3CEntry {
-    AInGameMessageScreen *m_pScreen;
-};
-
 // The base of the in-game menu's start-up screens (vtable lbl_800995A8;
 // named after its constructor): a full-screen backdrop and a text overlay.
 class AInGameMessageScreen : public AInGameMenuScreen {

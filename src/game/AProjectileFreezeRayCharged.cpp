@@ -80,9 +80,9 @@ void AProjectileFreezeRayCharged::FireFrom(const TVector4 &a_rUnk10, const TVect
     ResetLifeTime();
 }
 
-void AProjectileFreezeRayCharged::StartCharging(TUnk7F183518 *a_pUnk)
+void AProjectileFreezeRayCharged::StartCharging(ANTWorldEntity *a_pCharger)
 {
-    m_pCharger = a_pUnk;
+    m_pCharger = a_pCharger;
     m_iChargeState = 1;
 }
 
@@ -165,7 +165,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vStart, vDirection, fDistance, &oHits, m_pCharger->m_pUnk20, TNULL, 0x28, 0xC1, lbl_80198068);
+        vStart, vDirection, fDistance, &oHits, m_pCharger->m_pCollision, TNULL, 0x28, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {
@@ -216,7 +216,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     vAxis *= AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedSpeed;
                     AProjectileShotView *pShard = AProjectileManager::ms_pSingleton->Fire(0x10, vShard, vAxis);
                     if (pShard)
-                        ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pCharger, 1);
+                        ((AProjectileFreezeRay *)pShard)->SetUp(m_pCharger, 1);
                 }
 
                 TVector4 vUp(TVector4::VEC_NEGY);

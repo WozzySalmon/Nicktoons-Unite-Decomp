@@ -39,17 +39,6 @@ public:
     TFLOAT m_fDistanceSq;     // 0x14
 };
 
-// The object the behaviour keeps at 0xC4: fn_7F1B9338 reads its entity at
-// +0x8; AJackFentonBehaviour reads a float there.
-class TUnk7F1B9338 {
-public:
-    TUINT8 m_aUnk00[0x8];     // 0x0
-    ANTWorldEntity *m_pTarget; // 0x8: the entity this target link points to
-    TFLOAT m_fUnk8;           // 0xC: read by the other behaviour units' sources
-    TUINT8 m_aUnk10[0xC8];    // 0x10..0xD7
-    TUnk7F1B9338 *m_pUnkD8;   // 0xD8
-};
-
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
 // game/Unk7F1B73E4.cpp, is not decompiled yet; its constructor is
 // fn_7F1B7454. Its vtable is lbl_800977B0: the first slots below are the

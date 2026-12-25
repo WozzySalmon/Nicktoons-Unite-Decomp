@@ -5,7 +5,6 @@
 #include "game/AProjectileAirBlastVortex.h"
 #include "game/AModelInstance.h"
 #include "game/AParticleBurst.h"
-#include "game/TUnk7F16D5C4.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TRef.h"
 

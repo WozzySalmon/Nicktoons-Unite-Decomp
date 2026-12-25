@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F049C5C_H
-#define GAME_TUNK7F049C5C_H
+#ifndef GAME_ASKINMESHDATA_H
+#define GAME_ASKINMESHDATA_H
 
 #include "toshi/TMatrix44.h"
 #include "toshi/TTexture.h"
@@ -27,8 +27,8 @@ public:
     const void *m_iPositions;  // 0x0: stream 0
     const void *m_iNormals;  // 0x4: stream 1
     const void *m_iUVs;  // 0x8: stream 2
-    TUnk7F049A14Entry *m_pMatrices; // 0xC
-    TINT m_iNumMatrices;         // 0x10
+    ASkinSubMesh *m_pSubMeshes; // 0xC
+    TINT m_iNumSubMeshes;         // 0x10
     TUINT8 m_aUnk14[0x4];  // 0x14..0x17
     ABoneWeightTable *m_pTable; // 0x18
     TUINT8 m_bPositionFraction;       // 0x1C

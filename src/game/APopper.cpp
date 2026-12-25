@@ -15,7 +15,6 @@
 #include "game/APopperData.h"
 #include "game/AExplosionManager.h"
 #include "game/ADizzyStars.h"
-#include "game/TUnk7F0A0CE8.h"
 #include "game/AMotorComponentView.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AToshiAnimationRef.h"

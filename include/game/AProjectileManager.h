@@ -7,7 +7,6 @@
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F16D5C4.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TSingleton.h"

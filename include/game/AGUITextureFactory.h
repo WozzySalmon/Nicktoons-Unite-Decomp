@@ -22,26 +22,6 @@ public:
     void Delete() __asm__("Release__14AT2TextureNode");
 };
 
-// The renderer's material library manager (fn_7F036BD4+0x60). Its slot 6
-// (+0x28) gives the sprite material that owns the texture resource.
-class AMaterialLibraryManagerView {
-public:
-    virtual void Unk00(); // slot 1
-    virtual void Unk01(); // slot 2
-    virtual void Unk02(); // slot 3
-    virtual void Unk03(); // slot 4
-    virtual void Unk04(); // slot 5
-    virtual ASpriteMaterial *Unk05(); // slot 6
-
-    virtual void Unk06(); // slot 7
-    virtual void Unk07(); // slot 8
-    virtual void Unk08(TINT); // slot 9
-    virtual void Unk09(); // slot 10
-    virtual void Unk10(); // slot 11
-    virtual void Unk11(); // slot 12
-    virtual void Unk12(TINT); // slot 13
-};
-
 class TTextureFactoryHALView {
 public:
     TUINT8 m_aUnk00[8]; // 0x0

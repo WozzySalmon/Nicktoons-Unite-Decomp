@@ -5,7 +5,6 @@
 #include "game/ACrystalCentre.h"
 #include "game/AModelInstance.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F183518.h"
 #include "game/AOscillatingValue.h"
 #include "game/AParticleBurst.h"
 #include "toshi/TRef.h"
@@ -31,14 +30,14 @@ public:
     virtual void OnLifeTimeEnd();
 
     // Sets the entity the charge belongs to and starts charging (fn_7F183518).
-    void StartCharging(TUnk7F183518 *a_pUnk);
+    void StartCharging(ANTWorldEntity *a_pCharger);
     void UpdateCrystal(TFLOAT a_fDeltaTime);
     void UpdateFlight(TFLOAT a_fDeltaTime);
 
     // 0x40: the two "fx_snowflake" models (an array: the constructor builds
     // and sets them up in loops).
     TRef<AModelInstance> m_aSnowflakes[2];
-    TUnk7F183518 *m_pCharger;           // 0x48: the owner of the charge
+    ANTWorldEntity *m_pCharger;           // 0x48: the owner of the charge
     AOscillatingValue m_oPulse;            // 0x4C: the two models' charge controller
     ACrystalCentre *m_pCrystals;         // 0x64
     TINT m_iChargeState;                    // 0x68: 0 idle, 1 charging, 2 finished

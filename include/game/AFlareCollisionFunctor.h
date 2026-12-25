@@ -5,7 +5,7 @@
 #include "toshi/TObject.h"
 #include "game/APropTrigger.h"
 #include "game/ACollisionFunctor.h"
-#include "game/TUnk7F180558.h"
+#include "game/ANTWorldEntity.h"
 
 class AProjectileFlare;
 

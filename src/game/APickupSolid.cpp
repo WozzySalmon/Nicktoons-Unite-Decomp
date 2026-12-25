@@ -75,9 +75,9 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
     UpdateTrail();
 }
 
-void APickupSolid::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
+void APickupSolid::Throw(ANTWorldEntity *a_pThrower, const TVector4 &a_rOffset)
 {
-    APickup2::Throw(a_pUnk, a_rOffset);
+    APickup2::Throw(a_pThrower, a_rOffset);
     CreateTrail();
 }
 

@@ -46,7 +46,7 @@ void AProjectilePocketPoofer::FireFrom(const TVector4 &a_rUnk10, const TVector4 
     m_fProgress = 0.0f;
 }
 
-void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
+void AProjectilePocketPoofer::SetUp(ANTWorldEntity *a_pOwner, TINT a_iType)
 {
     m_pShooter = a_pOwner;
     m_iKind = a_iType;
@@ -134,7 +134,7 @@ void AProjectilePocketPoofer::Update(TFLOAT a_fDeltaTime)
     TVector4 vHit;
     void *pUnk;
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideSweptSphere(
-        vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pShooter->m_pUnk20,
+        vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pShooter->m_pCollision,
         bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
     if (pResult) {
         if ((TUINT32)(pResult->m_iOwnerKind - 1) <= 1U) {

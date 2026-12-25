@@ -144,7 +144,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
         if (pProjectile) {
             // Type 0x11 is the charged freeze-ray projectile.
-            ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<TUnk7F183518 *>(m_pEntity));
+            ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<ANTWorldEntity *>(m_pEntity));
             Rumble(1, 2, 4);
         }
     }
@@ -154,7 +154,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)
             // Type 0x10 is the freeze-ray projectile.
-            ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<TUnk7F1820F8Obj *>(m_pEntity), 0);
+            ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), 0);
     }
     GetShotCost(a_bUnk, 1);
 }

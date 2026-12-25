@@ -23,7 +23,7 @@ public:
     void SetUp(AParticle *a_pParticle, void *a_pEntity, TINT a_iType,
                      TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44);
 
-    TUnk7F063540Source *m_pSource; // 0x40: the ignored entity is at +0x20
+    ANTWorldEntity *m_pSource; // 0x40: the ignored entity is at +0x20
     TFLOAT m_fUnk44;       // 0x44
     TUINT8 m_aUnk48[8];    // 0x48..0x4F
     TVector4 m_vOwnerVelocity;     // 0x50

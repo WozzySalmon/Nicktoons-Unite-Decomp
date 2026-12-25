@@ -116,9 +116,9 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_iNextMatrix = 0;
 }
 
-void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
+void AProjectileFreezeRay::SetUp(ANTWorldEntity *a_pShooter, TBOOL a_bUnk474)
 {
-    m_pShooter = a_pUnk40;
+    m_pShooter = a_pShooter;
     m_iHit = a_bUnk474;
     if (a_bUnk474) {
         m_fTraceTime = AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTraceTime;

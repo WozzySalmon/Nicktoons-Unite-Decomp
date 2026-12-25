@@ -2714,7 +2714,7 @@ void APlayerEntity::DropTokens(ANTWorldEntity *a_pSender)
         pToken->SetMatrix(GetTransform());
         pToken->SetPosition(GetTranslation() + TVector4::VEC_NEGY);
         vOffset = GetRandomThrowVelocity(2, 7.0f, 7.0f, 4);
-        static_cast<APickupSolid *>(pToken)->Throw((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
+        static_cast<APickupSolid *>(pToken)->Throw(static_cast<ANTWorldEntity *>(this), vOffset);
         static_cast<APickupSolid *>(pToken)->StartBlink();
     }
 }

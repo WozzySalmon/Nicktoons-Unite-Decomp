@@ -1016,7 +1016,7 @@ void APropInteractable::ThrowPickups(TINT a_iUnk)
                     }
                     pPickup->SetPosition(m_vTranslation);
                     pPickup->SetMatrix(GetTransform());
-                    pPickup->Throw((ACollisionManager2 *)this, vTo);
+                    pPickup->Throw(this, vTo);
                 }
             }
         }

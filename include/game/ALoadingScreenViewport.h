@@ -3,11 +3,6 @@
 
 #include "toshi/TViewport.h"
 
-// A GameCube texture cache region (0x10 bytes, Nintendo's GXTexRegion).
-struct TUnk7F0613D4Region {
-    TUINT8 m_aUnk00[0x10];
-};
-
 // The copy-out viewport of the loading screen: a TViewport whose vtable is
 // lbl_8004F8D8. Its five pieces of the screen (x, width, y, height, 5 each)
 // and the 0x20-byte GX texture objects they are drawn with come after the

@@ -14,8 +14,6 @@
 #include "toshi/TMaterial.h"
 #include "game/ADisplayListNode.h"
 #include "game/AFXMeshData.h"
-#include "game/TUnk7F0508F4.h"
-#include "game/TUnk7F050A70.h"
 #include "toshi/TTexture.h"
 #include "game/AFXMaterial.h"
 #include "game/AFXMesh.h"

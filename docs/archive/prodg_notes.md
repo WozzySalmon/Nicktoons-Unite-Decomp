@@ -21,7 +21,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - [Findings from the walk-bar and TGUIElement units](#findings-from-the-walk-bar-and-tguielement-units)
 - [Out-of-line inline members and vtables of a unit's classes (Unk7F1D3A94)](#out-of-line-inline-members-and-vtables-of-a-units-classes-unk7f1d3a94)
 - [Source files merged in one unit, and which headers a file includes](#source-files-merged-in-one-unit-and-which-headers-a-file-includes)
-- [Findings from the camera controller unit (Init)](#findings-from-the-camera-controller-unit-unk7f06fac0)
+- [Findings from the camera controller unit (Unk7F06FAC0)](#findings-from-the-camera-controller-unit-unk7f06fac0)
 - [Idioms found in the Unk7F21863C pieces](#idioms-found-in-the-unk7f21863c-pieces)
 - [Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)](#switch-on-an-unsigned-value-struct-copy-forms-and-statement-order-hill-climbs-particle-units)
 - [Findings from the named animation unit (Unk7F022DFC / ANamedAnimation)](#findings-from-the-named-animation-unit-unk7f022dfc-anamedanimation)
@@ -42,7 +42,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - [Findings from the bomb projectile units](#findings-from-the-bomb-projectile-units)
 - [Findings from the projectile, pickup and weapon units (second round)](#findings-from-the-projectile-pickup-and-weapon-units-second-round)
 - [Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)](#findings-from-the-hidden-file-splits-afriendentity-aanimationbreakpoint-afadetransitionstate)
-- [Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)](#findings-from-the-near-miss-pass-tviewport-unk7f067cf8-sound-banks)
+- [Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)](#findings-from-the-near-miss-pass-tviewport-unk7f067cf8-sound-banks)
 - [Findings from AAISteer::AttemptSteer (stack slots of vector temporaries)](#findings-from-aaisteerattemptsteer-stack-slots-of-vector-temporaries)
 - [Findings from the platform units (APropPlatform)](#findings-from-the-platform-units-apropplatform)
 - [A small struct with a destructor gets 8-byte stack slots](#a-small-struct-with-a-destructor-gets-8-byte-stack-slots)
@@ -110,19 +110,19 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   destructors before the base's `ms_pSingleton = TNULL`: list members that
   clear themselves (`T2SList`, `~T2SList() { Clear(); }`), not `Clear()`
   calls written in the body (those leave `li r0,0` next to the store).
-  (game/Unk7F055728.cpp `_._18AStaticMeshManager`, game/Unk7F037D6C.cpp.)
+  (game/Unk7F055728.cpp `_._12TUnk80195870`, game/Unk7F037D6C.cpp.)
 - **Constructors return `this`:** `m_p = new T; if (!m_p->Init()) return;`
   reuses `r3`. So an out-of-line function that fills an object but ends with
   `r3` clobbered by a call (no `mr r3, rThis` before `blr`), or that assigns a
   member with `operator=` instead of constructing it, is a method, not a
   constructor (AWeaponPhaseShift's `fn_7F1948BC`, once misnamed
-  `__11AWeaponSlotiPCciii`).
+  `__12TUnk7F1948BCiPCciii`).
 - **One destruction loop per member array:** a class with `T m_a[4]; T m_b[4];`
   destroys them with two loops, each guarded by an `addic.` null test of the
   array's address; `T m_a[4][4]` gives one flat loop over all sixteen. Four
   loops of four in the original (and four construction loops counting down
   from 3) mean four separate array members (AWeaponPhaseShift's
-  `AWeaponSet`).
+  `TUnk7F194918`).
 - **Member initialisation order:** Members are initialised in declaration order;
   write them in the initialiser list (one member per word, not as an array loop).
 - **Stores through `this+N` mean a sub-object with its own constructor:** when a
@@ -138,7 +138,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   destructor: it stores the *base's* vtables and calls the grandparent's
   destructor. A function in class D's vtable that writes another class's
   vtables is this case: give D a data-less base with an inline destructor
-  (APropPickupable and APropInteractable share `ACarryableProp`).
+  (APropPickupable and APropInteractable share `TUnk7F168064`).
 - **Member arrays of a class with a destructor:** the outer loop that builds a
   2-D member array ends with `cmpwi rN, -1; bne` when the element class has a
   destructor as well as a constructor (with only a constructor it ends
@@ -165,7 +165,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   join: after `m_p->RemoveFromParent(); delete m_p;` the 0 stored by the next
   `RemoveFromParent` is reused from a saved register, while the `if (m_p)`
   form loads it again with `li r0,0` (one extra instruction).
-  `AGUIMenu`'s destructor needs the plain form for its last two members
+  `TUnk7F20EFA4`'s destructor needs the plain form for its last two members
   and the `if` form for the members before them.
 - **Member object vs base class (destructor and constructor shape):** a class
   whose destructor calls another class's destructor with the constant `2`, then
@@ -179,9 +179,9 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   destructor still stores the base's).
 - **Implicit destructor of a member's class is called, not inlined:** a member
   whose class derives from a template with an inline destructor
-  (`class TResourceTree : public TNodeTree<TResource> {}`) gets an implicit
-  destructor that GCC writes out of line (`_._13TResourceTree`) and calls from
-  the owner's destructor. Writing `~TResourceTree() {}` inlines the whole
+  (`class TUnk7F046A64 : public TNodeTree<TResource> {}`) gets an implicit
+  destructor that GCC writes out of line (`_._12TUnk7F046A64`) and calls from
+  the owner's destructor. Writing `~TUnk7F046A64() {}` inlines the whole
   `DeleteAll` loop into the owner's destructor, as the original does
   (`TRenderInterface::~TRenderInterface`).
 - **Copy constructors with default arguments:** `T(const T &, T2Allocator * = TNULL)`
@@ -213,7 +213,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   using it, give the element type (and the holder) a constructor instead of
   writing the loop. Units that only matched with a pointer alias to the local
   (`T *p = &oLocal;`) often match without it once the constructor is real
-  (ACollisionHitRecord / ACollisionHitList in 34 game units).
+  (TUnk7F0649Hit / TUnk7F063540Hits in 34 game units).
 - **`delete[]` in an inline function:** A `delete[]` of a class array inside an
   inline member function in a header makes ProDG emit an out-of-line
   `operator delete[]` (`__builtin_vec_delete`, 0x20 bytes) in every unit that
@@ -244,7 +244,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
     first) comes from a `const TFLOAT` local declared earlier: its
     initialisation pools the constant at the declaration, the uses are
     folded to the same slot, and the code doesn't change. Declare the
-    local where the original's slot order puts it (`AWeaponUpgradeList::Tick`:
+    local where the original's slot order puts it (`TUnk7F1D08E0::Tick`:
     `fPulseBase = 0.9f` at the top, `fZero = 0.0f` before the selection
     test; `ProcessCommand`: `fDelay = 0.5f` at the top of its case). A
     non-`const` local changes the code; try a few positions with
@@ -297,7 +297,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   the smaller tables it points to, even though they are declared above it.
   Literals are shared within a unit: a string already written is not written
   again. Internal-linkage objects of 8 bytes or less go to `.sdata2`
-  (`game/ALevelTable.cpp`, the level table).
+  (`game/Unk7F06D3C0.cpp`, the level table).
 - **`stdarg.h`:** `include/stdarg.h` implements `va_start` as a struct copy,
   which ProDG inlines; GCC's bundled header uses `__builtin_memcpy`, which
   ProDG turns into a `memcpy` call.
@@ -347,13 +347,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   template, give the symbols the template names (so `prodg_cc.py` emits
   them), and define the members after their callers in the `.cpp` if the
   original calls them rather than inlining them (APlayerSchedule's
-  `ASeeSawPartnerList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
+  `TUnk7F0B475CList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
 - **A unit calling its own unnamed copy of a template function means another
   template argument.** Under `-frepo` there is one copy per instance, so when a
   unit calls a local `fn_` that is byte-identical to an already-named
   `T2DynamicVector<A *>::Begin` elsewhere, its container holds some other type
   (often a base class of `A` at offset 0). ASSeqController's actor vector is
-  `T2DynamicVector<ASSeqActor *>`, not `<ANTWorldEntity *>`.
+  `T2DynamicVector<TUnk7F23A0D8 *>`, not `<ANTWorldEntity *>`.
 - **A second copy of a template vtable, with the destructor elsewhere:** a
   0x18-byte `{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` in a unit's
   `.rodata` whose destructor is another unit's global is the same vtable the
@@ -363,9 +363,9 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   copy in link order, as in the original) and `tools/prodg_cc.py` emits it.
   Its destructor stays an external reference only with
   `-fno-implicit-inline-templates` (in `cflags_game`). 24 such copies exist
-  (game/AElectricBeam.cpp, game/APropTrigger.cpp were the first linked).
+  (game/Unk7F14152C.cpp, game/APropTrigger.cpp were the first linked).
 - **Mangling adds `_` after a class name that ends in a digit** when another
-  name follows it directly: `Erase__t15T2DynamicVector1ZP10ASSeqActorGQ2t15T2DynamicVector1ZP10ASSeqActor8Iterator`.
+  name follows it directly: `Erase__t15T2DynamicVector1ZP12TUnk7F23A0D8GQ2t15T2DynamicVector1ZP12TUnk7F23A0D8_8Iterator`.
   Check the object's symbol table (`powerpc-eabi-nm`) before renaming.
 - Define template member functions *outside* the class body in `include/toshi/`
   (if defined inside, they emit after the static initialiser). A tiny getter
@@ -376,7 +376,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 - **`const` on an extern float moves its load:** the scheduler places a load
   of an `extern const TFLOAT` differently from the same load of a non-const
-  `extern TFLOAT`. In AShieldVlad::Raise the non-const declaration
+  `extern TFLOAT`. In AShieldVlad::Unk7F1ECAC4 the non-const declaration
   hoisted the `lfs` above an unrelated store; `const` put it after the store,
   as in the original. When an sdata2 float load is one slot off, try the
   other qualifier.
@@ -386,7 +386,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   first. Indexing a pointer variable (`TINT *aItems = p->m_aItems;
   aItems[i]`) lists the scaled index first. Declare the pointer where it is
   used (inside the loop or branch) so it doesn't take a register for the
-  whole function (ASoundManager `UpdateStreamCue`).
+  whole function (ASoundManager `Unk7F03EB58`).
 - **`p[n + 1]` directly vs through an inline accessor:** `p->m_pValues[n +
   1]` written out is distributed by the front end (`p + n*8 + 8`), so the
   loop keeps one `n*8` induction register and reaches the second element
@@ -425,20 +425,20 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   original shares one `lwz` for the stores, write `T *p = m_pText; p->a = x;
   p->b = y;`. A later group after a call uses a *new* local (`pText2`): reusing
   the first one changes the register numbers, because the original reloads
-  after the call. Menu code: `AGUIMenu::SetHint`.
+  after the call. Menu code: `TUnk7F20EFA4::Unk7F2102EC`.
 - **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
   one `TINT i` shared by all loops, gives the original's register numbers for
   the index and the byte-offset induction variable (`r28`/`r29`).
 - **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;
   b` is a `switch` (also when the cases leave a variable unassigned); `if`
-  chains lay the blocks out differently (`AGUIMenuSlider::Step`).
+  chains lay the blocks out differently (`TUnk7F213EE8::Unk7F214DA4`).
 - **Inline base-class constructor for member init order:** a non-polymorphic
   base with an inline constructor that has an init list makes its field stores
   come before the `TString16` members' constructors (`TUnk7F210220`).
 - **Brute-force store order:** when a block of 4 to 6 independent stores differs
   only in order, try every permutation with `tools/fncmp.py -q` (24 to 720
-  compiles). The match is often the natural order (`AGUIMenu::SetSubtitle`
-  and `AGUIFader::SetPulseScale`: matrix stores in index order).
+  compiles). The match is often the natural order (`TUnk7F20EFA4::Unk7F210674`
+  and `TUnk7F20DA24::Unk7F20E14C`: matrix stores in index order).
 - **Cross-jumping (tail merging):** Identical exits are merged *after*
   scheduling, which schedules differently from a single shared exit. If the
   original jumps into the middle of a `delete p; return 0;` tail with odd
@@ -451,7 +451,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   case that jumps into the middle of that block, write labels (`goto check;`
   / `goto change;`). Three copies of the same `if (f()) g(a, 0); return;` tail
   are not cross-jumped into one (85 instructions against 69); the labels
-  match exactly (AWalkerSchedule `UpdateTask`).
+  match exactly (AWalkerSchedule `Unk7F1C0358`).
 - **Booleans and bit tests:** `cmpwi; li rX, 1; bne; li rX, 0` comes from
   `!= 0` (for both `bool` and `TBOOL`). `clrlwi rX, rX, 31` keeps bit 0
   (`& 1`, e.g. `bool b = true; b &= f(); b &= g();`).
@@ -491,7 +491,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   whose branch lands in the default's code anyway (`cmpwi r29, -0x7d0;
   b .L_default`), those cases had their own body, identical to the
   default's; cross-jumping merges the two bodies afterwards, but the compares
-  stay (the message box's `SetText` in game/AMessageBoxHudElement.cpp).
+  stay (the message box's `SetText` in game/TUnk7F215A70.cpp).
 - **A member reloaded in a long `if` chain:** CSE follows a limited number of
   branches, so a chain of `if (m_pType == X) return ...;` tests reloads
   `m_pType` partway down. Writing a group as separate `if`s with the same
@@ -552,8 +552,8 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   test (`cmplwi 1; bgt`) and `case 0: case 1:` a two-sided one (`cmpwi 1;
   bgt; cmpwi 0; blt`). The original's `cmpwi 0; beq A; cmpwi 1; bne end`
   with one body came from two cases each with its own copy of the body:
-  cross-jumping merges them (`AQuestionDialogState::OnUpdate`, as in
-  `AMainMenuDialogState::OnUpdate`).
+  cross-jumping merges them (`TUnk7F0147DC::OnUpdate`, as in
+  `TUnk7F00BD3C::OnUpdate`).
 - **Saved condition register (`mfcr` / `mtcrf 128`):** A pointer compared with
   0 once and tested again in a loop (`TThread *p = ...; while (...) { if (p ==
   TNULL) ... }`) keeps the comparison in a saved CR; a `TBOOL` local becomes
@@ -561,7 +561,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **One local for two results:** When the original keeps two calls' results in
   the same saved register, declare one local at the top and assign it in both
   blocks (`TNativeFile::ReadFile`).
-- **`add rD, rOffset, rBase`:** In `TOrderTable::TakePacketMemory`, `&p[i]`,
+- **`add rD, rOffset, rBase`:** In `TOrderTable::Unk7F2B30A4`, `&p[i]`,
   `p + i`, `i + p`, `(TUINT8 *)p + i * size` and `(TUINT)p + i * size` all
   gave `add rD, rBase, rOffset`. Only `(void *)(i * sizeof(T) + (TUINT)p)`
   (integers, offset written first) gave the original's offset-first `add`.
@@ -579,7 +579,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   too). The original's `lis r0, 0xe533; ori r0, r0, 0x3300; ...; or r9, r9, r0`
   (constant loaded early, register `or`) comes from an inline
   `MakeColour(r, g, b, a) { return (r << 24) | (g << 16) | (b << 8) | a; }`
-  called with constants and a variable alpha (`game/AWeaponUpgradeList.cpp`). The
+  called with constants and a variable alpha (`game/Unk7F1D08E0.cpp`). The
   same inline makes a file-scope colour (`TUINT32 g = MakeColour(...)`) a
   dynamic initialiser (`__static_initialization_and_destruction_0`, verified)
   and a function-local `static TUINT32 s = MakeColour(...)` a guarded
@@ -597,10 +597,10 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   (`cmpw; ble; mr rA, rB`), read with `lbz 3(rA)` for the `(TUINT8)` use.
 - **`switch` shape follows the case set and the source order:** the compare
   tree is balanced over the case values, so a trailing `case 4:` that only
-  falls into `default` changes the tree (`GetCharacterTitle`: values 0..3 plus 4
+  falls into `default` changes the tree (`Unk7F1D2688`: values 0..3 plus 4
   compile to `cmpwi 2; beq; bgt; cmpwi 0; cmpwi 1`, not a tree rooted at 1).
   The case bodies are emitted in source order, so reorder them to match the
-  original's address order (`AWeaponUpgradeList::Tick`: 0, 2, 5, 3, 1, then `case 4:
+  original's address order (`TUnk7F1D08E0::Tick`: 0, 2, 5, 3, 1, then `case 4:
   break;`).
 - **Range tests that keep their constants are a `switch`.** A switch over
   case ranges emits `cmpwi hi; bgt default; cmpwi lo; blt default` and
@@ -608,7 +608,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   folds into `addi; cmplwi`, and `a < lo` becomes `cmpwi lo-1; bgt`. When
   one case body sits right after its own range test, with more of the
   compare tree after it, that case is the first in the source
-  (APropBreakable `HandleMessage`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
+  (APropBreakable `Unk7F084650`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
 - **`return x > 2` through `cr7`:** `cmpwi cr7, r0, 2; mfcr r3; extrwi r3, r3,
   1, 29` is a plain `x > 2` (bit 29 is cr7's GT); `x == 2` is `xori; subfic;
   adde`.
@@ -618,7 +618,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Same `__asm__` label, two prototypes:** declaring two overloads of one
   member with the same `__asm__` name in one class is rejected ("has already
   been declared"). Declare the second overload in a derived class
-  (`AGUIFrame_NoScale::Create` omits the float argument).
+  (`TUnk7F21A4EC_NoScale::Create` omits the float argument).
 - **Short wide strings:** `static const TWCHAR a[] = { '-', 0 }` (4 bytes) goes
   to small data and is reached with `li rX, sym@sda21`; a `TS16_LITERAL("\000-\000")`
   lands in `.rodata` (`lis`/`addi`), which is what the original has.
@@ -636,7 +636,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `li`/`stwu` in the static initialiser), set the elements in the constructor
   of a small file-scope object.
 
-- **Struct returned by value:** `GetHitNormal` (a `TVector4` result) matches only
+- **Struct returned by value:** `Unk7F067D3C` (a `TVector4` result) matches only
   as `TVector4 f(void *)`: the result is built in the hidden r3 slot. Returning
   it through a pointer argument (`TVector4 *f(TVector4 *out, ...)`) reads it back
   through a register that the original doesn't have. A call `vNormal = f(x)` into
@@ -646,7 +646,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   r = 0 else r = 1`), not from `return x == y;` (that gives `xor; subfic; adde`).
 - **Parameter order with floats:** ProDG copies each incoming register to its saved
   register in parameter order, so where a `TFLOAT` sits among the integer
-  parameters changes the order of the `mr`/`fmr` copies (`CollideSweptBox`, `CollideSweptSphere`).
+  parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `Unk7F068144`).
 
 - **Zero index in a register (`li rN,0; lwzx; ori|rlwinm; stwx`):** a word
   chosen by `a_iBit / 32` in an inline function keeps the index in a register
@@ -698,7 +698,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   inside an inline getter that returns `TFLOAT` (`TFLOAT GetWidth() const
   { return m_iX2 - m_iX1; }`, OpenBarnyard's `T2GUITextureSection`). Writing
   the subtraction or the `short` read at the use site creates the registers
-  in another order. Three message box functions in game/AMessageBoxHudElement.cpp
+  in another order. Three message box functions in game/TUnk7F215A70.cpp
   matched this way.
 
 - **`v *= f()` and `v.Multiply(f())` differ:** the inline `operator*=` evaluates the scalar first and forms `&v` at the call; an explicit `Multiply(expr)` forms `&v` first and keeps it in a saved register across the calls inside `expr` (AProjectileFreezeRay `Unk03`).
@@ -706,7 +706,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 - **A float constant passed to an inline function takes a pool slot even when it folds away.** Integration copies the constant argument into a register (forcing it into `.rodata`), then folds the uses: `GetFloatRange(0.0f, 1.0f)` (`(1.0 - 0.0) * x`) compiles like `GetFloat()` but puts a `0.0f` into the pool at that point (AProjectileFreezeRayCharged).
 - **A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.** `5.0f * k` written out is folded to one constant; `DegToRad(5.0f)` with `static inline TFLOAT DegToRad(TFLOAT d) { return d * k; }` keeps both constants and the `fmuls`, once per call (AProjectilePopperMine `Unk05`).
-- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.DotProduct3(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
+- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
 - **An in-class inline calls a later in-class inline out of line.** `operator+=` written above `Add` in TVector4 compiled to `bl Add`; define the wrapper after the function it calls.
 
 - **A class destructor written after the unit's template instances:** when
@@ -716,7 +716,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   GCC then defers it with the other inline functions and writes it last,
   with the class's vtable as a local copy. An explicit specialisation that
   must sit between two functions can be declared at the top and defined
-  later (game/AShadowManager.cpp).
+  later (game/Unk7F1D9410.cpp).
 
 - **Pool order shows a float colour helper:** an RGBA colour packed from a
   float shade puts its constants in the pool as the arguments come, so
@@ -803,7 +803,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   else wrong:** a test of a parameter written through an inline function
   (`static inline TBOOL IsSecondIndex(TINT i) { return i == 1; }`, used in
   both `if`s) gives the inline's argument its own pseudo-register, which
-  changes the allocation priorities: AHudIcon::SetFraction went from 9
+  changes the allocation priorities: TUnk7F203F38::Unk7F204564 went from 9
   differing instructions (three swapped `addi rN,r1,X` registers) to a
   match. A local copy (`TINT iMode = a_iUnk;`) or a `TBOOL` local does not
   do it. The permuter found this one (`inline_fn`).
@@ -813,7 +813,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `fAngle`). Flow removes the store after the first jump pass, and the
   later jump pass drops the now-empty branch but leaves the compare. An
   empty `if`, `x = x;` or a store that is read later all give different code
-  (AWalker::UpdateStateAnimation, 61 to 3 instructions off).
+  (AWalker::Unk7F07C86C, 61 to 3 instructions off).
 - **A loop on a member keeps an invariant inside it (`load_mems`):** when the
   original copies a value into a fresh register before a loop (`fmr f13,f0`),
   stores it back after the loop, and recomputes an expression of other
@@ -830,7 +830,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
 - **`new (&member) T` always tests for null** (the `<new>` placement operator is `throw()`), and an explicit `p->~T()` passes flag 2, as a member's destructor does. To get a plain constructor call at an offset, make the sub-object a real member (the GUI element's transform and child list).
 - **`!(a <= b)` and `!(a >= b)` give `cror un,eq,lt` / `cror un,eq,gt` and `bso`**; `a > b` and `a < b` give a plain `ble`/`bge`. A min/max loop whose results are unused still compiles in the original.
-- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`T2GUITextBox::RenderWithCallback`).
+- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`TUnk7F2AE940::Unk7F2AEAB8`).
 - **Inline helpers with reference parameters change the scheduling:** the same arithmetic written inline (`vec.x *= -0.5f`) loads the source vector after the stores to the local one; through `static inline void F(TVector2 &dst, const TVector2 &src)` the compiler can't tell the two apart, and the loads stay before the stores (the picture's `Render`).
 - **Stores come out in the reverse of the source order** for two stores of constants or of the same value (a font's `m_pFontDef = 0; m_pMaterial = 0;` gives the material first), and a null result of a call that is tested and then stored again is reused as the 0 (declare the variable once and assign it in the branch to stop that).
 - **A function with several `return 0` paths:** `if (!a) return 0; if (b() == OK) {...; return 1;} return 0;` leaves the early `li r3,0` before each branch; `if (!a) return 0; if (b()) return 0;` merges the zeros into one tail.
@@ -849,12 +849,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus.exe`) the same
   mistake can instead make `cc1plus` segfault: the build stops with
   `ProDG 3.7 failed:` and no message (seen with two headers both defining
-  `AParticleSystemBase`).
+  `TUnk7F221854`).
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
-  `include/game/AParticleSystemTypes.h` crashed `AParticleSystemTypes.cpp` by including
-  `game/AParticleSystemBase.h` next to `game/ASplashParticles.h`, which declares the
+  `include/game/TUnk7F21C30C.h` crashed `Unk7F21C30C.cpp` by including
+  `game/TUnk7F221854.h` next to `game/TUnk7F226548.h`, which declares the
   same class.
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
   symbol to `0` or exit with code `99` and no error message after reading all
@@ -885,7 +885,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   units that use it with `fncmp` (a function compiled as 0 instructions is the
   sign).
   Defining a class under a name an included header already defines does the
-  same (a local `ACollisionModelSet` next to `ACameraCollisionEdge.h` in
+  same (a local `TUnk7F067434` next to `ACameraCollisionEdge.h` in
   `game/Unk7F055728.cpp`); rename the local class.
 
 ## Naming discipline and C library (`newlib`)
@@ -921,7 +921,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   every unit including the header sets up the static. When the original
   units each set up only the statics they use, the classes with those inline
   members were templates too (Nicktoons Unite, the particle page arrays in
-  `include/game/ASplashParticles.h`: three classes became `TPagedArray<T, Size>`).
+  `include/game/TUnk7F226548.h`: three classes became `TUnkPages<T, Size>`).
 - **A helper that must not be emitted:** a private inline member of a class whose
   vtable is in the unit is emitted out of line (`-fno-weak`) even when every call
   is inlined; declare it `TSTRIPPED` in the class and define it `inline` before
@@ -947,16 +947,16 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Store order of a constructor follows the members' offsets:** the original
   source assigns members in declaration order (offset order). Writing the
   stores in any other order makes GCC's scheduler emit a different, hard to
-  predict order (`AGUIFader`'s 26 stores, `SetPulseLimits`'s three: only the
+  predict order (`TUnk7F20DA24`'s 26 stores, `Unk7F20E1F0`'s three: only the
   offset order matched; try it first before permuting). It is not a rule:
   `ASpriteShader`'s constructor only matched with OpenToshi-like grouping
   (counts, materials, limits, flags, render state...), found with a
   statement-order hill climb (move one line at a time, keep the best).
 - **A member object of a class with a renamed destructor:** `fn_7F2AE610` is
-  the destructor of the picture `T2GUIRectangle`. Calling it by hand in a derived
+  the destructor of the picture `TUnk7F2AE5C0`. Calling it by hand in a derived
   class's destructor adds a second call for the member; renaming the symbol
-  to `_._14T2GUIRectangle` and declaring `virtual ~T2GUIRectangle();` makes the
-  compiler emit the one call (`bl _._14T2GUIRectangle` with r4 = 2).
+  to `_._12TUnk7F2AE5C0` and declaring `virtual ~TUnk7F2AE5C0();` makes the
+  compiler emit the one call (`bl _._12TUnk7F2AE5C0` with r4 = 2).
 - **Drafts show the automatic destructor calls; don't write them:** an m2c
   draft of a destructor ends with the member destructors (flag 2), the
   `TSingleton` clear and the base destructor call. Writing any of them in the
@@ -986,18 +986,18 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   tails as `m_a = 0; m_b = 0;` (APlayerEntity slot 11's lever reset).
 - **Iterators passed by value:** the original's `T2DynamicVector<T>` `Erase`/`Insert` take the iterator by value (the caller passes a stack copy). Write `Iterator itCopy(it); vec.Erase(itCopy);`. A discarded `Erase` result shares the stack temporary with the loop condition's `End()`.
 - **Iterator passed by reference:** a call that passes a named iterator's own stack address (no copy first) means a reference parameter. `T2DList<T>::InsertBefore` takes `const Iterator &` (mangled `RC`): the sound manager's sorted insert passes its loop iterator directly. Temporaries look the same either way.
-- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::MatToQuat(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
+- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::Unk7F293890(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
 - **Temporaries of nested vector operators:** `vPos = a + b * f;` (one expression, `operator+` and `operator*` inline) gives a return-slot temporary for the assignment (lowest address), one for the `operator*` result, and the inlined bodies' own locals above them, each copied once. A named `TVector4 vDelta = b * f;` followed by `vPos = a + vDelta;` adds a copy.
-- **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`ATargetMarker::m_vPos`); a padding member would move the vtable.
+- **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`TUnk7F0882E4::m_vPos`); a padding member would move the vtable.
 - **`""` and the error string in `.rodata`:** `TRenderName.h` alone gives `"bad_alloc"`, `""`, `"[ERROR]..."`; `TSkeleton.h` alone gives `"bad_alloc"`, `"[ERROR]..."`; `TSkeleton.h` then `TRenderName.h` gives `"bad_alloc"`, `"[ERROR]..."`, `""`. Match the order of the original's `.rodata`.
-- **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`ACleftMarkers.cpp`, `AParticleMarker.cpp`).
+- **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`Unk7F087F70.cpp`, `Unk7F08ADB0.cpp`).
 - **A float constant with no code:** a 0.0f (or `""`) before the first function's constants, with no instruction reading it, is a function the linker removed: add a `TSTRIPPED` function that returns it (`Unk7F0873E0Stripped`, `Unk7F08AB2CStripped`).
 - **A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct frame loads and stores, no register for its address) than by this compiler (loads through a register or the last store through a register).** Not solved: named locals, `Set`, one shared local and per-block locals were tried (`Unk7F089CDC::Unk8`, `Unk7F087768`).
 - **The same for a local `TRenderContext::PROJECTIONPARAMS` filled field by field (`ABINKMoviePlayer::BeginRender`):** this compiler keeps `addi r27, r1, 0x8` from the start and passes `mr r4, r27`; the original passes `addi r4, r1, 0x8` at the call. The register comes from the inline `TVector2()` constructor's `this`: with `TVector2`'s constructors removed (a test only), the function matches. So the original's `TVector2` (or its use here) had no constructor call; not solved without changing the shared header.
 
 - **`!(x > 0.0f)` is the skip form that compiles to a lone `bgt`** (the state machines in `fn_7F1DBDFC`, `fn_7F1DD090`): writing `x <= 0.0f` adds the `cror un,eq,lt`. Use it where the original has `fcmpu; bgt`.
 - **A `TClass *pClass = &T::ms_oClass;` local before `obj->GetClass()->IsA(pClass)`** makes ProDG load the class address (`lis/addi` into a callee-saved register) before the virtual call, as in the original. Passing `&T::ms_oClass` directly loads it after the call.
-- **A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop** (`for (i = 0; i <= 4; i++) ... table[i]`): GCC replaces the counter with the pointer and keeps the signed compare, while a loop written over the pointer compares with `cmplw` (Nicktoons Unite! `GetCollisionMask`, the collision group names).
+- **A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop** (`for (i = 0; i <= 4; i++) ... table[i]`): GCC replaces the counter with the pointer and keeps the signed compare, while a loop written over the pointer compares with `cmplw` (Nicktoons Unite! `Unk7F0626F4`, the collision group names).
 - **`(n - 1) * 2` inside a larger expression is folded** (to `n * 2 - 2`, or the multiply is reassociated with its neighbour). When the original computes `subi rX,n,1; add rX,rX,rX`, the product is a local of its own (`TINT iPerRow = (n - 1) * 2;`) used in the expression.
 - **A fixed-count loop over a member array: down-counter or end pointer.** `for (i = 0; i < 3; i++) if (pObj->m_ap[i]) ...` with the element read into a local through the object pointer gives the original's down-counter (`li r30,3 ... subic. r30,r30,1; bne`); taking the array into a local first (`T **pp = pObj->m_ap;` then `pp[i]`) gives an end-pointer compare (`cmpw r31,r29; ble`) instead (game/Unk7F055728.cpp's FX material loops).
 - **Indexed loops over two parallel arrays** (`for (i = 0; i < 2; i++) a[i]...b[i]`) come out as two pointer inductions with a signed `cmpw`; if the original has `li rN, lbl_...@sda21` pairs and `cmpw ptr, end; ble`, write the plain counted loop over a `static const TFLOAT s_af[2]`.
@@ -1007,21 +1007,21 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Block-local slots are reused:** a vector declared inside a `{ }` block (an `if` body) frees its 16-byte slot when the block ends, and the next vector declared afterwards (even at function level) takes the freed slot. So one slot in the asm that holds several unrelated vectors (AGndMotorComponent fn_7F0B7290's 0x38: a platform move, a facing vector, a brake direction, then the hit position) is several block-local variables, not one reused `vTemp`. Inline temporaries (`v * f`) also take freed slots, and a named variable declared later can land in a slot that a temporary used earlier.
 - **The object of a call is loaded after its by-value arguments:** for `GetOwner()->F(v * dt, ...)` where `F` takes a `TVector4` by value, ProDG builds the argument copy first and loads `this->m_pOwner` last. When the original loads the owner before the multiply (`lwz r30,0xc(r28)` before `bl Multiply`), read it into a local first: `ANTCharEntity *pOwner = GetOwner(); pOwner->F(...)`. A by-value vector argument shows as the product being built in one slot and copied word by word into another just before the call.
 - **Indexing a vector's components:** `v.AsArray()[i]` (an inline member returning `(TFLOAT *)this`, as in OpenToshi) makes ProDG keep `&v` in a saved register across the loop (`addi r28,r1,0x38` once, then `lfsx f0,r28,rI`); a cast `((const TFLOAT *)&v)[i]` folds the frame offset into each access and leaves no such register (AGndMotorComponent fn_7F0B6918).
-- **`memset` then field stores is a brace initialiser:** `T o = { a, b, c };` for an aggregate with fewer initialisers than bytes (padding, missing members) makes GCC clear the whole object with a `memset` library call (`crclr cr1eq; bl memset`) and then store the members; a member with a constructor (a `TPString8` copy) is built after the clear, so it sees zeroes. `T o; memset(&o, 0, sizeof o);` runs the member constructors before the `memset` instead. An aggregate may have members with constructors in C++98 (no user-declared constructors, bases or virtuals needed). (ANTCharEntity `ACharCollisionHits::AddHit`.)
+- **`memset` then field stores is a brace initialiser:** `T o = { a, b, c };` for an aggregate with fewer initialisers than bytes (padding, missing members) makes GCC clear the whole object with a `memset` library call (`crclr cr1eq; bl memset`) and then store the members; a member with a constructor (a `TPString8` copy) is built after the clear, so it sees zeroes. `T o; memset(&o, 0, sizeof o);` runs the member constructors before the `memset` instead. An aggregate may have members with constructors in C++98 (no user-declared constructors, bases or virtuals needed). (ANTCharEntity `TUnkRecordArray::Unk7F077F10`.)
 - **Padding that the copies skip is alignment:** if the original's compiler-generated `operator=` copies only some words of a struct (gaps at 0x4-0xF before a vector), the gap is alignment, not a padding member (a `TUINT8 m_aUnk[0xC]` member is copied too). `TVector4 m_v __attribute__((aligned(16)));` reproduces it; ProDG doesn't align stack locals past 8, so frames don't change.
 - **`T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`:** when the arguments contain calls (`*Owner()->Box()`), an inline `GetSingleton()` call in the object expression is precomputed with them, left to right, so the singleton is loaded first into a saved register (`lwz r30,lbl_801958E8` before the argument's virtual call); a plain `ms_pSingleton->` is loaded last, straight into r3 (ANTCharEntity fn_7F0777E4, AGndMotorComponent fn_7F0B7290).
 - **An array base kept in a register:** `T &operator[](int i) { T *p = m_aItems; return p[i]; }` makes ProDG keep `&array.m_aItems[0]` (from the constructor loop) in a saved register and index it with `mulli; lwzx base,off`; `return m_aItems[i];` folds the member offset into the index instead (`addi off,off,0x10; lwzx this,off`).
 - **A negated vector with `w` copied through** (`lfs f11,0xc(r9) ... stfs f11,0xc(r9)`) is `v.Set(-v.x, -v.y, -v.z, v.w)`; `Negate3()` leaves `w` alone and gives different code.
 - **Float static initialisers that must stay run-time:** `static TFLOAT s = 50.0f * 0.0174532942f;` is folded. `static inline TFLOAT DegreesToRadians(TFLOAT d) { return d * 0.0174532942f; }` and `static TFLOAT s = DegreesToRadians(50.0f);` gives the original's `lfs; lfs; fmuls; stfs` in the `__static_initialization_and_destruction_0`.
-- **A member destructor inlined into another** (`~APulsingTwinEffect` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
+- **A member destructor inlined into another** (`~TUnk7F1DB0E0` into `~TUnk7F1DB3D8`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
 
 ## A float constant used several times in a constructor
 
-When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`AHudIcon`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.
+When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`TUnk7F203F38`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.
 
 - **Where that local is declared decides where the load goes.** When the
   original loads a constant into a saved FPR between two calls, before any
-  use there (`AGUIMenuSlider::Init`: `lfs f29` right after one call, used
+  use there (`TUnk7F213EE8::Init`: `lfs f29` right after one call, used
   only after two more), declare the local in that stretch:
   `TFLOAT fKnobStart = 0.0f;` just after the first call. As a literal at
   its first use, the load sat after the later calls (20 instructions off);
@@ -1031,19 +1031,19 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **`if (f(x) == -2) { while (f(x) == -2) ... }`:** the original's shape for a wait loop that starts with a test and then `b .L_test` into the loop; a plain `while` has no first test.
 - **An inline constructor keeps `&local` in a register:** a `TNativeFileInfo` (TString8 and two ints) with an inline constructor that zeroes the two ints (`ASoundFileInfo`) makes ProDG keep its address in a saved register for the constructor, the call and the destructor; the plain struct is addressed from `r1` each time. The constructor can be empty and belong to a member: a local `TRenderContext::PROJECTIONPARAMS` whose centre and scale were `TVector2`s (empty `TVector2() {}`) kept `addi r29, r1, 8` from its declaration to the call; with plain float pairs it is `addi r4, r1, 8` at the call (AGUIDisplayContext::BeginScene, ABINKMoviePlayer::BeginRender).
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
-- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::PostCreate).
-- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.DotProduct3(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::UpdatePhysics, 16 off until both dot products used `DotProduct3`).
-- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and AModelLight::BlendWithGlobal outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
+- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::Unk7F084654).
+- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.Unk7F299154(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
+- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::Unk7F054054 outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `Unk7F299154(v)` directly, try the operator or `DotProduct3` form.
 - **An explicit empty virtual destructor stores the vtable:** a derived class without a written destructor gets an implicit one that doesn't set the vtable pointer before calling the base destructor; `virtual ~X() {}` does (the original's `fn_7F0446C4` and its siblings).
 - **`#include <new>` in a unit that only has data:** without it the object has no "bad_alloc" at the start of `.rodata`, and the linked rodata is 8 bytes short (the unit's `.rodata` range starts at the string).
 - **Several "bad_alloc" strings in one unit's `.rodata` mean several source files; none before the first function means the first file has no `<new>`.** A unit whose floats come before "bad_alloc" (0x7F1E37D8's first five functions) is a file without `<new>` followed by one with it: split `splits.txt` at the first function of the second file and move `.ctors`/`.dtors` with it.
-- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (APlacedParticle's stop, AEntityFollowParticle's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
+- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (TUnk7F1E1E94's stop, TUnk7F1F8380's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
 - **A class with an explicit `__asm__` label on its destructor breaks array destruction:** `AFleabotBoss`'s `m_aLegs[2]` failed with "no matching function for call to `__dt (int)`". Declare the destructor plainly and rename the symbol afterwards.
 
-- **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`AShrinkRayBeam::m_oBeam`) passes 2, as the original does.
+- **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`TUnk7F1E30B4::m_oBeam`) passes 2, as the original does.
 - **`!(a < b)` in an early return gives the `blt`-to-the-next-test form** (`if (!(-lim < pos)) return GetFloat();`), which `a >= b` does not: the second form branches the other way with a `cror`. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` is the `fadds f0,f0,f0` doubling plus a -1.0f loaded in each branch; `GetFloat() + fMinusOne` hoists the constant into a register.
 - **A pointer variable per lookup stops GCC from folding the field offset into the base** (`pTo = &m_aoBeams[pBeam->m_iUnkA0]; pTo->m_pUnkA4` gives `add; lwz 0xA4(rX)`, where `m_aoBeams[idx].m_pUnkA4` gives `addi base,0xA4; lwzx`). Two induction pointers in a loop (`pFollower` returned, `pCheck` tested) come from keeping both variables in the source.
-- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`AShrinkRayEffect::SpreadBeams`).
+- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::Unk7F1E2B98`).
 ## Findings from the walk-bar and TGUIElement units
 
 - A `switch` over an enum with a case that does nothing keeps its compare tree: `case ElementType_Undefined: break;` in `TGUIElement::Assign` is what makes the original's `beq`, `ble`, `cmpwi 2` (without the case GCC tests `1` and `2` directly).
@@ -1052,15 +1052,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0x10)` doesn't. The original's virtual calls on an `AEnemy` held as an `ANTCharEntity *` have no test.
 - The list scheduler emits equally ready stores in a rotated order: the last two stores of a constructor come first, so write them earlier in the source. A float store whose value comes later in the chain (an `fsubs`) and one from an earlier load swap when written in the other order.
 - A member struct with a user-declared `operator=` copies field by field; a plain structure is copied as one block (`lwz` of words 0, 3, 1, 2). `m_oRect = other` for a 16-byte plain struct gives the original's order.
-- A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `SetString(table[i])` (`TPString8StaticArray<N>`).
+- A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `Unk7F29F33C(table[i])` (`TPString8StaticArray<N>`).
 
 ## Out-of-line inline members and vtables of a unit's classes (Unk7F1D3A94)
 - The in-class (inline) virtual functions of several classes, and their implicit destructors, are emitted after all the out-of-line functions, class by class in the order the classes are defined; the vtables come out in the reverse order. A string returned by an in-class function is written to `.rodata` when the class is parsed (before the strings of the out-of-line functions), even though the code comes last.
-- A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of a neighbour and `"bad_alloc"` of the next unit, so the unit's real range starts at its `"bad_alloc"` and not at the first string. The string is 8-aligned only when the unit has 8-aligned data (doubles, vtables); a unit with only 4-aligned data starts at a 4-aligned `"bad_alloc"` (game/AMemoryPools.cpp at 0x80042F34). Check `0x6261645F` words before trusting a range start; a start with the wrong alignment shifts every 8-aligned vtable.
+- A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of a neighbour and `"bad_alloc"` of the next unit, so the unit's real range starts at its `"bad_alloc"` and not at the first string. The string is 8-aligned only when the unit has 8-aligned data (doubles, vtables); a unit with only 4-aligned data starts at a 4-aligned `"bad_alloc"` (game/Unk7F00668C.cpp at 0x80042F34). Check `0x6261645F` words before trusting a range start; a start with the wrong alignment shifts every 8-aligned vtable.
 - A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores the singleton before it writes the vtable pointer (so a plain `ms_pSingleton = this` in the body is the wrong shape).
-- `TVector4::Negate3()` for a flipped direction and `T2GUIElement::SetFlag(flag, bool)` (the shared store with `cmpwi 1`) are what the original code used; a test written as a value first (`TBOOL b = TTRUE; if (x == 1) b = TFALSE; if (b) ...`) makes ProDG keep the pointer induction and drop the counter.
-- **A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).** That is the order the effect slot `APowerupEffect`'s constructor has; hand-written `m_pNext(this), ...` initialisers come out in declaration order instead.
-- **A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree** (`cmpwi 5; beq; bgt ...`). An empty `case 0: break;` is a node: the 12-case start function of `APowerupEffect` needs it to get the original's tree, and `case 0: break; case 1 ... 3: ...; case 4 ... 11: ...` gives `cmpwi 3; bgt; cmpwi 1; bge A; b end; cmpwi 11; bgt end; b B`.
+- `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared store with `cmpwi 1`) are what the original code used; a test written as a value first (`TBOOL b = TTRUE; if (x == 1) b = TFALSE; if (b) ...`) makes ProDG keep the pointer induction and drop the counter.
+- **A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).** That is the order the effect slot `TUnk7F1F8870`'s constructor has; hand-written `m_pNext(this), ...` initialisers come out in declaration order instead.
+- **A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree** (`cmpwi 5; beq; bgt ...`). An empty `case 0: break;` is a node: the 12-case start function of `TUnk7F1F8870` needs it to get the original's tree, and `case 0: break; case 1 ... 3: ...; case 4 ... 11: ...` gives `cmpwi 3; bgt; cmpwi 1; bge A; b end; cmpwi 11; bgt end; b B`.
 - **A static `const float` array walked by a loop is one `.sdata2` object** (`li r5, sym@sda21` then `addi r5,r5,4` and a compare with `sym+4`): a loop that reads two constants through a pointer means an array, not two literals. Give it a global name with `__asm__("lbl_...")` and make its symbol the full array size.
 - **A loop that tests `x != 0` on an invariant (`a_rModel.Length() != 0`) is unswitched** into two loops; the null assignment of a `TRef` in the else loop then reuses the saved condition register (`mfcr`/`mtcrf`) for its increment test. The same function with the test as the loop's first statement is not unswitched.
 - **Named locals and operator temporaries share stack slots in a fixed order:** `TVector4 vA = X * a;` allocates `vA` first and the call's return temporary second, and a later `TVector4 vB = Y * b;` takes the first temporary's freed slot for `vB`. A local assigned later (`vSum = vA + vB;` declared before) is allocated at its declaration, which is how the original has `vPosition` at 0x8 and `vAround` at 0x18 below the temporaries.
@@ -1069,17 +1069,17 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - A unit whose `.rodata` has several `"bad_alloc"` strings is several source files; the code boundaries are found from what the rodata between two `"bad_alloc"`s holds: the float constants are in function order, the vtables come after them (a vtable for a class with all-inline virtuals comes before the constants of its inline members), and a file's own static-initialiser strings come last. A file with only a `"bad_alloc"` has code that needs no data.
 - **Every included header can add to `.rodata`**: the `[ERROR] %s is to long...` text and the `TTextureFactoryHAL`/`TTextureResourceHAL` strings come from the stripped inline members of headers (`TSkeleton.h`, `TRenderName.h`, `ANTEntityManager.h`, `TTexture*`...). A linked unit has to include exactly the headers the original file did; check with `build/binutils/powerpc-eabi-objdump -s -j .rodata` on a manual `ngccc` compile before linking. The `[ERROR]` text starts 8-aligned after an empty `""` (one byte at +0xC after `"bad_alloc"`) and 4-aligned (+0xC) otherwise.
-- **A second base's vtable**: ProDG reuses the base's own vtable when the derived class overrides nothing from it, and a fresh copy has the subobject offset (e.g. `-0x18`) in slot 0. A local vtable with the base's exact slots and a 0 in slot 0 is an intermediate class; give it one `inline virtual` slot redeclared with the base function's `__asm__` name and no body (game/AAIMoveProbe.cpp, `AMoveProbeFunctor`). Local vtables of classes with only inline virtuals come out in the reverse order of the class declarations.
-- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `AFreezeRayFunctor`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `AFlareCollisionFunctor`).
+- **A second base's vtable**: ProDG reuses the base's own vtable when the derived class overrides nothing from it, and a fresh copy has the subobject offset (e.g. `-0x18`) in slot 0. A local vtable with the base's exact slots and a 0 in slot 0 is an intermediate class; give it one `inline virtual` slot redeclared with the base function's `__asm__` name and no body (game/AAIMoveProbe.cpp, `TUnk80097BC0`). Local vtables of classes with only inline virtuals come out in the reverse order of the class declarations.
+- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `TUnk7F182EBC`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
 - **A class with only inline virtual functions** (`#pragma interface` header + `#pragma implementation "NAME.h"` in one unit): the unit emits the vtable, then the inline members in declaration order. Definitions with `__asm__` labels have to be `inline` outside the class body.
 - **A base class that must not emit its own vtable**: don't define its virtuals as `Base::Fn` (that makes the base's vtable appear in `.rodata`). Declare the slots in the derived class (same asm labels) and define them `inline` after it: they are emitted with the derived vtable, in declaration order.
-- **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`ACollisionManager2Singleton`).
+- **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`TUnk801958E8Singleton`).
 - **Min of three floats through pointer variables** (`pfY = &v.y; pfZ = &v.z; pfMax = pfY; if (!(*pfY >= *pfZ)) pfMax = pfZ; pfR = &v.x; if (!(*pfR >= *pfMax)) pfR = pfMax;`) gives the original's loads-then-addresses order; the `&v.y`-then-`v.y >= v.z` form makes an `lfsu`.
 
-## Findings from the camera controller unit (Init)
+## Findings from the camera controller unit (Unk7F06FAC0)
 
 - A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code. Why: GCC 2.95 splits a switch's cases by count (the middle case becomes the pivot) unless every case value is printable ASCII (-1..127 with no control character), in which case it weighs them with a character cost table. Small state numbers such as 2, 3, 6, 7 are control characters, so the count rule applies and one extra case moves the pivot (Nicktoons Unite `AGoddardSaveState::OnUpdate`: an empty `case 1:` turns pivot 3 into the original's pivot 2).
-- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::ChooseAttack` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
+- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::Unk7F0D20E8` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
 - A local that must live on the stack (floats the original stores and reloads around calls) is best declared as a `TVector3` and assigned member by member; plain `TFLOAT` locals stay in callee-saved registers. Stack slot order follows declaration order, so declare scratch vectors (`vDelta`) before the ones copied from the camera.
 - A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory temporary with `lwz`/`stw` (integer registers), as the original does for such temporaries; a plain `1.0f` is kept in a float register. Don't fake that with a meaningless call such as `TMath::Max(1.0f, 1.0f)` (tried in fn_7F072400 and removed: not natural code).
 - Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied).
@@ -1092,14 +1092,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly greater); `a > b` gives a plain `ble`.
 - A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (`lwz r9,0x100(r3)`); the original's `addi r3,r3,0xB8; lwz r9,0x48(r3)` needs a named local pointer first.
 - Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of an 8-byte class becomes two `lwz`/`stw`.
-- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (AParticleManager's `TakeEffect` and `StartEffect`).
+- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `Unk7F21D3C0` and `Unk7F21D4E8`).
 - `TString8 oName;` calls the one-argument constructor with a null allocator (`__8TString8P11T2Allocator`); `TString8 oName(TNULL)` picks the `(TINT, T2Allocator *)` one.
 ## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
 
 - `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; blt; cmpwi 2; beq ...`; a `TINT` selector gives `cmpwi 1; beq; bgt; ...`. When the original has `cmplwi rN, 1; blt`, the selector is unsigned.
 - A local `TVector2 v = *p;` (the user-declared copy constructor, float loads and stores through the stack slot) keeps the local's address out of a register; `TVector2 v; v = *p;` (implicit `operator=`, word copies) makes GCC hoist `&v` into a register used by every later call. Which one the original used shows in whether the second store goes to `4(rN)` or to `0x14(r1)`. Even with identical copies, the choice moves the floating-point registers of the arithmetic that follows (`TMath::LineVsLine2D`: `TVector2 vLine1 = a_rcEnd1; vLine1 -= a_rcStart1;` matches, declare-then-assign is 14 instructions off in register numbers only).
-- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TBlockPointerArray`).
-- A run of independent member stores in a reset function (28 default values in `ASplashParticles::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
+- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TUnkBlockArray`).
+- A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
 - A block of independent local computations (positions from a rectangle and margins) has one source order whose register allocation matches: the scheduler hides the order, but the register numbers follow it (which value gets the volatile `r12` and which a saved register). Write every permutation as a whole file and run `tools/fncmp.py SRC SYM SYM --sweep FILES...` (720 orders of 6 statements compile in about 5 s; split more than ~2000 files into chunks, or the argument list is too long). Five GUI `Paint` functions went from about 40 to 2 differing instructions this way.
 - A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`lwz r0, 0x8(r30)`, `this` of the accessor); the plain field read (`oOffset.m_iWidth`) addresses the stack directly (`lwz r0, 0x10(r1)`).
 
@@ -1113,7 +1113,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ## The game's operator delete and include order
 
 - `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whose destructors free the object (`andi. r0, flag, 1; bl TFree`) must include it: without it the call goes to `__builtin_delete`, which nothing defines (ngcld resolves it to 0; `tools/check_link.py` reports it).
-- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/ALocaleEnumMap.cpp, the locale name table).
+- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/Unk7F245558.cpp, the locale name table).
 
 ## Addends written into data words
 
@@ -1130,7 +1130,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 ## Findings from ATimmy
 
-- **A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)** comes from passing the global by reference to an inline function that uses it twice or passes it on. Written directly at both calls, GCC shares only the `lis` and repeats the `addi` at each use. ATimmy slot 141: `static inline AToshiAnimationRef *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)`.
+- **A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)** comes from passing the global by reference to an inline function that uses it twice or passes it on. Written directly at both calls, GCC shares only the `lis` and repeats the `addi` at each use. ATimmy slot 141: `static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)`.
 - **Global first in `==` gives `cmpw r0, r11`:** `g_strX.m_oString == pFrame->m_strName` loads the global into r0 and compares it first; the other order gives `cmpw r11, r0`.
 - **A known zero reused for a store:** after `cmpwi r28, 0; bne` the compiler stores `r28` for a later `= 0` on that path (`stw r28, 0x524(r31)`); the source has a plain `= 0`.
 - **`new T` with the wrong `li r3, N`** means the class's declared size is wrong: pad the header class to the original's size.
@@ -1139,9 +1139,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **The order of a virtual function's float and integer parameters shows in the caller's scheduling.** Floats go to f1/f2 and integers to r4/r5/... whatever their order, so a wrong order still links, but the caller's argument set-up is scheduled in parameter order: `lfs f1` before `mr r7` means the float parameter comes before the pointer one. AEnemy's slot 173 matched in all four callers only with `(const TVector4 &, TFLOAT, TFLOAT, TINT, TINT, TVector4)`; trying the orders of the later parameters found it.
 - **A by-value `TVector4` parameter:** the caller copies the vector (`TVector4::VEC_ZERO`'s four words) to its stack and passes the copy's address. A named `TVector4 vZero = VEC_ZERO;` passed by const reference gives the same copy but keeps its stack slot for the rest of the function.
-- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->CollideRaySolidFast(GHOST_CHAR->GetCentre(), ...); if (pHit == TNULL)` (AGhost `MeleeSwing`, AGhostPirate `MeleeSwing`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
+- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `TUnk7F068444 *pHit = pCollision->Unk7F063D0C(GHOST_CHAR->Unk7F0847A8(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
 - **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetUnk430() == 5 || GetUnk430() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
-- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Init, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `OnPlayerAttack` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
+- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `Unk7F0D71A4` and AGhostPirate `Unk7F0DD3C4` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 - **`!(a >= b) ? a : b` in a `TFLOAT` local** gives `fmr f13, f0; fcmpu; cror un, eq, gt; bso; fmr f13, f31` (the default value first). `TMath::Min` (by reference) forces both values to memory.
 - **An override that ignores its arguments still declares them** when a caller passes them: AGhost slot 179 passes its three arguments to AGhostBehaviour's slot 67, which only calls another member.
 
@@ -1234,8 +1234,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   files. If the original copies a float before an int, the float was
   declared first. The registers stay the same, so callers keep working;
   only the mangled name and the source order of arguments change.
-  (APopperVacuum `Update(TFLOAT, TVector4 *, TVector4 *, const
-  TVector4 &)`; AWeapon `HitEntitiesInFront(const TVector4 &, TFLOAT, TINT,
+  (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
+  TVector4 &)`; AWeapon `Unk7F18B644(const TVector4 &, TFLOAT, TINT,
   TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 - **Indexed-access operand order:** `p[i]` through a pointer local gives
   `lwzx rD,rIdx,rBase`; a member array indexed directly, an inline
@@ -1265,12 +1265,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `cmpwi 0x15; bgt` (the value is propagated at RTL level, after folding).
   When the original's `bge`/`blt` constant is not the one a literal would
   give and no inline is in sight, try a local declared at the top of the
-  function (ANTCharEntity `fn_7F079990`, ACalamitous `PlayStateAnimation`; the
+  function (ANTCharEntity `fn_7F079990`, ACalamitous `Unk7F07C2F0`; the
   permuter found both as a dummy temporary).
 - **`T2Array::operator[]`** (a member array behind an inline accessor)
   computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
   and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A
-  plain member array gives `slwi; add; lwz off(r)`. `APlayerManager`'s player
+  plain member array gives `slwi; add; lwz off(r)`. `TUnk80195D14`'s player
   array is one (`GetPlayer`'s base/index register order).
 - **A member array of `TString8` (or any class with a destructor) in a
   `T2Array<T, N>`:** the owner's destructor runs the array's element
@@ -1306,7 +1306,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Return order:** `if (p == NULL) return -1; return F(p);` lays out the
   `F` path first; write the test the other way round for the other order.
 - **A singleton held in a local** before a call whose result indexes it
-  (`APlayerManager *p = ms_pSingleton; p->GetPlayer(F(x))`) is loaded before
+  (`TUnk80195D14 *p = ms_pSingleton; p->GetPlayer(F(x))`) is loaded before
   the call into a saved register; written inline, it is loaded after.
 - **A flag computed in an inline helper** (`return a || helper();` where the
   helper has its own `TBOOL` local) gets a different register from the same
@@ -1326,8 +1326,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   to the else block; `f < c` gives `bge` instead. A `TBOOL` local declared
   (and set to 0) first in the function is set with `li` before the first
   call, into a saved register.
-- **A class passed by value mangles with `G`:** `f(ADeviceCommand)` is
-  `f__...G14ADeviceCommand`, not `...14ADeviceCommand`. The caller copies the
+- **A class passed by value mangles with `G`:** `f(TUnkCommand)` is
+  `f__...G11TUnkCommand`, not `...11TUnkCommand`. The caller copies the
   object to a stack temporary and passes its address (a returned temporary
   is passed without the copy).
 - **`if (p) return p->F(); return 0;`** puts the null case first
@@ -1361,10 +1361,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Bit-field setters on a `u16`:** `x = (TUINT16)((x & ~(3 << 2)) | (0 << 2))`
   (the GameCube SDK's `CARDSetIconSpeed` macro shape) keeps the 32-bit mask
   `rlwinm rN,rN,0,30,27`; the same update without the cast (`x &= ~0xC`,
-  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/GCSaveFileState.cpp).
+  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/Unk7F243BF8.cpp).
 - **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
   compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
-  `case 0: break;` puts 0 inside the tree instead (GCDeleteFileState::Unk27).
+  `case 0: break;` puts 0 inside the tree instead (TUnk7F24272C::Unk27).
 - **Storing one of two constants through a pointer:** `if (c) p->m = -2;
   else p->m = -3;` gives `cmpwi; li r0,-3; bne; li r0,-2; stw r0`. The `?:`
   form loads the first constant into another register before the compare.
@@ -1372,13 +1372,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   identical, GCC keeps the last one in source order and turns the earlier
   copies into jumps to it. So when a switch's early cases jump forward into
   another case's block, write every case in full, in the order of the blocks
-  that survive (`GCCheckCardState::Unk27`: four nested switches, each `case 0`,
+  that survive (`TUnk7F24187C::Unk27`: four nested switches, each `case 0`,
   `case -13: case -6`, `case -5`, `case -2`, `default`). A copy that differs
   only in the register holding a pointer stays, and jumps into the later block
   after its first differing store.
 - **Switch case order sets the block layout:** the order the cases are
-  written in is the order of their blocks (UpdateTurretFire: 0, 2, 1, 3;
-  SetState: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
+  written in is the order of their blocks (Unk7F11688C: 0, 2, 1, 3;
+  Unk7F084810: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
 - **`TObject::IsA` inline vs `GetClass()->IsA(...)`:** the inline loads the
   class address before the virtual `GetClass` call; the explicit form after.
 - **`0.010000001f` in `.rodata`** is `0.1f * 0.1f` folded.
@@ -1419,8 +1419,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **A reference to a member vector** (`const TVector4 &rcPosition =
   m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
-  stores to stack locals (APlankton Unk180, MoveToDestination, ACrocker
-  Tick). It also fixed APropSwitchSlamRepeating's distance test.
+  stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
+  Unk7F082B5C). It also fixed APropSwitchSlamRepeating's distance test.
 - **Assignment vs initialisation:** `TVector4 v; v = c ? A : B;` goes
   through an address register; `TVector4 v = ...` does not.
 - **An if/else with two `operator-` expansions** (cross-jumped) matches where
@@ -1443,7 +1443,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   With several rows set one after another, the accessor also derives one
   row's address from another (`addi r9,r11,32`); `((TVector4 *)&m)[r].Set(...)`
   gives every row its own `addi rN,r30,off` and folds element 0 into
-  `stfs f0,off(r30)` (ASkyDome's constructor).
+  `stfs f0,off(r30)` (TUnk7F057970's constructor).
 - **Calling a method and then storing a field on one array element in a
   loop:** `a[i].F(); a[i].m_p = x;` makes two induction pointers (a `stwx`);
   an inline setter (`a[i].SetOwner(x)`) shares one pointer and keeps the
@@ -1454,7 +1454,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **TRef copy vs TRef from a pointer:** the copy constructor stores the
   null *before* it reads the source pointer; `TRef(T *)` reads the pointer
   first (an inline's argument is evaluated before its body). The order in
-  the original told that `AToshiAnimationInterface::m_pNamedAnimationSet` is a
+  the original told that `TUnk7F0247A4::m_pNamedAnimationSet` is a
   `TRef<ANamedAnimationSet>` member (its destructor's release is then the
   member's own: after jump threading it has the shape of `Release()`).
 - **A TRef returned by value and used as a call temporary**
@@ -1482,7 +1482,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Every unit's `.rodata` starts with `"bad_alloc"`.** A `"bad_alloc"` in a
   gap between two units' `.rodata` marks a unit of its own. ATimmyWeapon's
   first two functions (the "PowerupData" loader) were such a unit
-  (game/APowerupDataFile.cpp), and a second `"bad_alloc"` right after it is a
+  (game/Unk7F18ADD0.cpp), and a second `"bad_alloc"` right after it is a
   unit with no code at all (game/Unk8008C860.cpp, which also owns 8 zero
   bytes of `.sdata`).
 - **`.sdata` holds objects of up to 8 bytes.** A 12-byte object goes to
@@ -1493,9 +1493,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `<new>`; through `toshi/TSkeleton.h` first it is only 4-aligned.
 - **Inline members defined in a header leak their strings into every unit
   that includes it.** Define a stripped inline whose strings belong to one
-  unit in that unit's `.cpp` (ARibbonParticlesView's two ribbon strings live in
+  unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
   APickupSolid.cpp).
-  This includes a constructor's member initialisers: `ASSeqActor()
+  This includes a constructor's member initialisers: `TUnk7F23A0D8()
   : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
   `.rodata` of every includer and shifted four linked units by 8 bytes.
   Declare such a constructor in the class and define it `inline` in the one
@@ -1513,11 +1513,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   there too, as `__<len><Name>`. GCC 2.95 also doesn't inline a member into
   an inline function defined before it in the class: put `operator=` before
   a copy constructor written as `{ *this = o; }` to inline both (the message
-  box's pieces and background in game/AMessageBoxHudElement.cpp).
+  box's pieces and background in game/TUnk7F215A70.cpp).
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect
-  AInvulnerabilityImpact is game/AInvulnerabilityImpact.cpp. Like the other effect units
+  TUnk7F1F2734 is game/Unk7F1F2734.cpp. Like the other effect units
   (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
   own string, after the `"bad_alloc"` and padding.
 - **An unowned `"bad_alloc"` + `"[ERROR]"` + TTexture block right before a
@@ -1580,7 +1580,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **A struct copied from a by-value parameter uses direct stack loads.**
   Copying a call's or an inline operator's returned `TVector4` straight into
-  a reference or member (`a_rOut = GetCentre();`,
+  a reference or member (`a_rOut = Unk7F0847A8();`,
   `p->m_vUnk10 = a + b;`) reads the temporary through a base register
   (`addi r9,r1,8; lwz r8,8(r1); lwz r0,12(r9)...`), so GCC tail-merges the
   copy with a matching one or reloads the words. When the original reads all
@@ -1610,7 +1610,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A unit's zero-initialised pointer that sits among the template statics
   at the end of `.sbss`** (with `_t14TGlobalEmitter...` and `__sn_` guards,
   not in the unit's own `.sbss` range) is a common symbol: a static class
-  member defined without an initialiser (`AEnemyLOSCollisionFunctor
+  member defined without an initialiser (`TUnk8005D1E8
   *AEnemyBehaviour::ms_pLOSCallback;`, `nm` shows `C`). A file-scope
   `static` goes into the unit's `.sbss`, and a plain global without
   `static` is `B` (C++ has no tentative definitions), so both move the
@@ -1671,7 +1671,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Inline members of a class with a vtable are emitted in that class's
   unit** even when only another unit calls them (`FollowBone` in the
   FleabotBomb header grew its unit by 0x10). A plain struct without a
-  vtable (`ACollisionHitListIterator`) does not emit its inline operators.
+  vtable (`TUnk7F063540HitsIterator`) does not emit its inline operators.
   Their float constants follow the vtable in `.rodata`, even when the
   function is `TSTRIPPED`. So an inline helper the original has no copy of
   belongs to a class whose vtable is in another unit: the TGUI components'
@@ -1697,10 +1697,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `const TFLOAT lbl_X = 2.0f;` at the end of the file gives the original's
   `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
   that `.sdata2` word in `splits.txt`. The same holds for an integer
-  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/GCFindFileState.cpp).
+  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/Unk7F24214C.cpp).
   A small `const char` array goes to `.sdata2` with a brace initialiser
   (`{ '7', '8' }`) but to `.rodata` with a string initialiser (`"78"`)
-  (game/GCLoadFileState.cpp).
+  (game/Unk7F243160.cpp).
 - **Float tests and their branches:** for a jump past an `if` body,
   `x > c` gives `ble`, while `!(x <= c)` gives `cror un,eq,lt; bso`
   (likewise `x < c` gives `bge`, `!(x >= c)` gives `cror un,eq,gt; bso`).
@@ -1741,7 +1741,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   a[] = {"x", "y"};` goes to `.rodata` (after the strings), `const TCHAR
   *a[]` (pointers not const) to `.data`. If the original has the table in
   `.data` and its `.rodata` has only the strings, drop the second `const`
-  (TGUIElement's `ms_csa...NameStr`, game/TGUIElement.cpp).
+  (TGUIElement's `ms_csa...NameStr`, game/Unk7F27ADA4.cpp).
 - **Where a constant array lands in `.rodata`:** a file `static const TFLOAT a[3]` is
   written at the end of the unit's `.rodata` (after the vtables and the
   static initialiser's constants); a class static member
@@ -1751,17 +1751,17 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   A function-local `static const TFLOAT a[4]` is also written in place,
   among the constants of the function that declares it; an array the
   original has between two functions' constants is usually one
-  (AGiantClam `GetTurnSettings`, `s_afUnk800667A8`).
+  (AGiantClam `Unk7F07BE88`, `s_afUnk800667A8`).
   A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
   still writes an unused copy of its initialiser into `.rodata` among the
   function's constants. If the original reads the table through `r13` and
-  has no such copy, it was a file-level `static const` (game/AShrinkAimEffect.cpp).
+  has no such copy, it was a file-level `static const` (game/Unk7F1DDAA8.cpp).
 - **Inline virtuals and template destructors:** inline virtual members
   defined before the constructor are emitted before the template
   destructors it pulls in (a `T2DynamicVector<T>` member's virtual
   destructor); defined after the class's out-of-line functions, they come
   after them. Move the definitions to match the original's order
-  (AGiantClam `Unk145`, `CanBeFrozen`).
+  (AGiantClam `Unk145`, `Unk7F08470C`).
 - `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
   a class file is `GetClass__C<class>`; rename the pair after a split.
   An initialised global variable counts too: defined above `GetClass` it
@@ -1788,7 +1788,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   AProjectileFreezeRay trail matrices) is not reproduced by references,
   casts, accessors or `+ i` forms; only an explicit integer sum gives it.
 
-## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
 
 - **A constant read through a named array (`extern const TFLOAT lbl[]`,
   `lbl[0]`) schedules differently from a literal:** TViewport's constructor
@@ -1798,7 +1798,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   = *this; Multiply(temp, rhs);`) copies through the `this` pseudo: the
   64-byte copy loop uses `r9` for the source and `r11` for the destination,
   and the call recomputes `addi r4,r1,temp`. A plain `TMatrix44 tmp = *p;
-  p->Multiply(tmp, x)` swaps the two registers. GetHitVertices has it as a
+  p->Multiply(tmp, x)` swaps the two registers. Unk7F067CF8 has it as a
   file-local static inline helper.
 - **Adding an inline function to a widely included header renumbers
   function-local statics** (`s_aColours.837` became `.840` in AGhostPirate):
@@ -1821,40 +1821,40 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `blt` at the bottom; `while (!(a >= b))` gives `cror eq,gt` + `bso` at the
   top and `cror` + `bns` at the bottom. The rotated `while` lets the body
   reuse the test's load of `b` (one register across the back edge); a
-  `do { } while` after an `if` reloads it. Update has `cror` at the top,
+  `do { } while` after an `if` reloads it. Unk7F1E2370 has `cror` at the top,
   `blt` at the bottom and the reuse, which none of these forms gives.
 - **A member array destroyed in a singleton destructor:** the original has
   two shapes. ACrystal (static `ms_pSingleton`) computes the array start in
-  `r0` and copies it (`addic. r0,this,off` ... `mr r29,r0`); AShockwaveManager and
-  AWaterSplashManager (`TSingleton<T>`) use `addic. r30,r29,off` directly. ProDG
+  `r0` and copies it (`addic. r0,this,off` ... `mr r29,r0`); TUnk80195D50 and
+  TUnk80195D60 (`TSingleton<T>`) use `addic. r30,r29,off` directly. ProDG
   3.5-3.8.1 give only the first shape for both.
 
-- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/AParticleQuadBatch.cpp).
-- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/AParticleQuadBatch.cpp, `SetIndex(i++, v++)`).
-- **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/AGameStateController.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
-- **A base class's vtable and destructor too late at the end of a unit:** when a base class has only inline virtuals and its derived classes' constructors are inlined into out-of-line functions, the inlined constructors only store the derived vtable, so nothing out of line uses the base vtable. GCC then writes the base vtable after the inline functions' constants and its destructor after every other inline function. The original usually has the base vtable with the others and its destructor first: an out-of-line function (removed by the linker) used it. A `TSTRIPPED` stand-in that calls the destructor directly, `p->TBase::~TBase();`, gives both (game/AMusicManager.cpp, game/AAssetStreaming.cpp). Declaring the destructor in the class and defining it in the .cpp gets the order right, but the derived destructors then call it instead of inlining it.
-- **`__asm__` labels on class template members are ignored:** the instance gets the template-mangled name (`Pop__t14T2DynamicStack1Z...`) and the call goes unresolved. Put the functions that have fixed names (a non-template class's constructor, `Push`, `Pop`) in a non-template base class and derive the template from it (ALevelArea.h).
-- **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/ATextureLibraryManager.cpp has both.
-- **An inline virtual used by another unit's vtable means `#pragma interface`:** if a derived class's vtable in unit B points at a base class's inline function (or compiler-written destructor) whose global copy is in unit A, the base class's header had `#pragma interface` and unit A `#pragma implementation`. Without it, A's copies are local and B can't link to them (game/AUpgradePanel.cpp).
+- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/Unk7F21BEE4.cpp).
+- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/Unk7F21BEE4.cpp, `SetIndex(i++, v++)`).
+- **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/Unk7F0115C4.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
+- **A base class's vtable and destructor too late at the end of a unit:** when a base class has only inline virtuals and its derived classes' constructors are inlined into out-of-line functions, the inlined constructors only store the derived vtable, so nothing out of line uses the base vtable. GCC then writes the base vtable after the inline functions' constants and its destructor after every other inline function. The original usually has the base vtable with the others and its destructor first: an out-of-line function (removed by the linker) used it. A `TSTRIPPED` stand-in that calls the destructor directly, `p->TBase::~TBase();`, gives both (game/TUnk80195710.cpp, game/TUnk80195F10.cpp). Declaring the destructor in the class and defining it in the .cpp gets the order right, but the derived destructors then call it instead of inlining it.
+- **`__asm__` labels on class template members are ignored:** the instance gets the template-mangled name (`Pop__t17TUnk7F299EC0Stack1Z...`) and the call goes unresolved. Put the functions that have fixed names (a non-template class's constructor, `Push`, `Pop`) in a non-template base class and derive the template from it (TUnk7F1ACA78.h).
+- **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/TUnk7F05A498.cpp has both.
+- **An inline virtual used by another unit's vtable means `#pragma interface`:** if a derived class's vtable in unit B points at a base class's inline function (or compiler-written destructor) whose global copy is in unit A, the base class's header had `#pragma interface` and unit A `#pragma implementation`. Without it, A's copies are local and B can't link to them (game/TUnk7F1CEFE4.cpp).
 - **Template functions another unit calls, in a `-fno-repo` unit:** with `-fno-weak` and no repository, an implicit template instance is a local symbol, so the link fails (`ngcld` exits 99 silently; GNU `powerpc-eabi-ld -T build/GNOE78/main_vm.elf.ld` names the undefined reference). An explicit instantiation of just those members (`template void T2DynamicVector<TINT>::Clear();`) makes them global and leaves the others in place.
-- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/AGameStateController.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range.
+- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/Unk7F0115C4.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range.
 - **Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it:** the string is 8-aligned, so when the unit before ends on a 4-byte boundary there are 4 bytes of padding first. A range that includes them still links byte for byte (the linker aligns the object to 8), but dtk's split of the original then starts 4 bytes earlier than the compiled `.rodata`, and objdiff's strict report pairs every constant 4 bytes off (`toshi/TScheduler.cpp`: the constructor and `Update` at 98-99% until the range moved from 0x800AE264 to 0x800AE268; split the label that crosses the new start with `link_unit.py`'s `split_labels`).
 - **Subtracting the translation through `GetTranslation()`:** `a - GetTranslation()` (the inline accessor returning `const TVector4 &`) loads the entity's y and z before the other operand and keeps `this + 0x60` in its own register; `a - m_vTranslation` interleaves the loads. ANTCharEntity's fn_7F07B1D0 and fn_7F07DBD4 only match with the accessor, on both sides when both are entities.
 - **How many times a vector result is copied tells the form:** `(a - b).MagnitudeSq()` and `TVector4 v = a - b;` copy the operator's result once (into the temporary or the variable); `TVector4 v; v = a - b;` copies it twice (result, return temporary, then `operator=`), as in ANTCharEntity's trail sampler fn_7F07EC88.
 - **`if (a != 0) x = a; else x = m;` vs `if (a == 0) a = m;`:** the if/else into a new local gives the original's `mr r0,rA; cmpwi rA,0; bne; lwz r0,...` (the switch value in r0, the argument kept in its saved register); assigning to the parameter, `?:`, or a copied local all reuse the argument's register (fn_7F07F1A4).
 - **A vector built from another's x, y and z then negated:** `v.Set(o.AsVector3()); v.Negate3(); v.w = 1.0f;` gives `stfs x; fneg; stfs y; fneg; ...` with the w store last; without the `w` assignment after `Negate3()` (Set's own `w = 1.0f`) the w store is scheduled first.
 - **`&member_struct` in a saved register before a loop:** when the original computes `addi rN,this,off` (a member object's address) just before a loop and uses it only after, the source reads the member's pointer through an inline getter of the member object (`m_oComponents.GetNavigator()`): the getter's `this` is the address, and the loop pass hoists it. Reading the pointer member directly folds the offset into the load (ANTCharEntity slots 6 and 11).
-- **A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline member function of that object's class:** the inline's `this` keeps `this + off` in its own register the same way. `m_oX.Update(); f(m_oX.GetY());` matched in APickupSphere and APickupInvulnerability (`AOscillatingValue::GetValue`, `AKeyframedSpeed::IsFinished`/`GetValue`, `AGroundParticle::HasParticle`). A new inline in a class whose vtable a Matching unit emits must be `TSTRIPPED` and defined after the class, or that unit gains an out-of-line copy.
-- **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(ACollisionObject *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
+- **A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline member function of that object's class:** the inline's `this` keeps `this + off` in its own register the same way. `m_oX.Update(); f(m_oX.GetY());` matched in APickupSphere and APickupInvulnerability (`TUnk7F1E6C70::GetValue`, `TUnk7F1E50DC::IsFinished`/`GetValue`, `TUnk7F1E8F14::HasParticle`). A new inline in a class whose vtable a Matching unit emits must be `TSTRIPPED` and defined after the class, or that unit gains an out-of-line copy.
+- **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(TUnk7F068444 *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
 - **A pointer argument to a temporary, `f(g(), &(a - b))`:** GCC 2.95 accepts the address of a temporary, and the call then evaluates in argument order: the virtual function's vtable entry, `g()`, and only then the vector (built in one slot and copied into another). A named local, `TVector4 v = a - b; f(g(), &v);`, builds the vector before the vtable load and the `g()` call. (ANTCharEntity slot 33 `fn_7F07B414`, AEnemy `fn_7F0BDD88`.)
 - **An unchecked downcast that is then tested:** `subic. rN,rP,0x18; beq` tests the result of `p - 0x18`, which a `static_cast` to the derived class never gives (it tests `p` first). The source did the pointer arithmetic itself (a small inline helper returning `(Derived *)((TUINT8 *)p - 0x18)`) and compared that with `TNULL`. (ANTCharEntity slot 33.)
-- **An empty case can leave no compare and still shape the tree:** `case 5: break;` at the top of a switch whose cases are 0-5 gets its `cmpwi 5; beq end` removed by jump optimisation (the branch goes where the fall-through goes), but it is still a node when the tree is built. With it, the upper half [3, 4, 5] splits at 4 (`cmpwi 4; beq case4; blt case3`); without it, [3, 4] gives `cmpwi 3; beq; cmpwi 4; beq` (`AUpgradeMenuPanel::Tick`). When the original uses a `blt`/`bgt` straight to a case, look for such a missing empty case.
+- **An empty case can leave no compare and still shape the tree:** `case 5: break;` at the top of a switch whose cases are 0-5 gets its `cmpwi 5; beq end` removed by jump optimisation (the branch goes where the fall-through goes), but it is still a node when the tree is built. With it, the upper half [3, 4, 5] splits at 4 (`cmpwi 4; beq case4; blt case3`); without it, [3, 4] gives `cmpwi 3; beq; cmpwi 4; beq` (`TUnk7F1CF054::Tick`). When the original uses a `blt`/`bgt` straight to a case, look for such a missing empty case.
 - **A case with its own copy of another case's body is its own tree node:** `case 1: case 2: case 3: X; break;` is one range node (1-3), but `case 1: X; break;` written apart from `case 2: case 3: X; break;` is two nodes, though cross-jumping later leaves one copy of `X`. The node count moves the root of the balanced compare tree, so a root or a `cmpwi 1; beq` the original has and the build lacks can mean a split case (ANTCharEntity slot 25, `fn_7F07AF30`).
 - **A reference-returning helper passed straight as an argument** (`p->F(name, TMath::Max(a, b))`) loads `p` before the compare; a float local (`TFLOAT f = TMath::Max(a, b); p->F(name, f);`) loads it after the compare and dereferences the chosen pointer at the call (ANTCharEntity `fn_7F07C86C`).
 - **A frame smaller than the build's, with two objects at one offset:** the original ended the first object's scope with `{ }` before the second was declared, so ProDG gave both the same slot (ANTCharEntity `fn_7F07BFF8`: the vectors, then the `TRef`).
-- **A base class's inline virtual called by name** (`ANTWorldEntity::SetState(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
-- **Small structs passed by value:** a plain 8-byte struct passed by value is loaded into registers at the callee's entry (`lwz rA,0(r5); lwz rB,4(r5)`). The original keeps the pointer and copies the struct word by word into a new stack copy when passing it on, which needs a user copy constructor that copies the whole object (`T(const T &o) { *this = o; }`); a member-by-member float copy gives `lfs`/`stfs` (game/ACamera.cpp `AHudPair`).
-- **Int and float parameter order:** ints and floats take registers from separate sequences, so `(TINT, TINT, TFLOAT, TFLOAT)` and `(TINT, TFLOAT, TINT, TFLOAT)` use the same registers. The order still shows in a caller: the argument moves before a call are scheduled in parameter order, so try the interleavings when only those moves differ. The callee's prologue shows it too: it copies the incoming registers to saved ones in parameter order (`mr r28,r4; fmr f28,f1; fmr f29,f2; mr r27,r5` is `(TINT, TFLOAT, TFLOAT, TINT)`, GetRandomThrowVelocity). A scan of every near-miss diff for a float/int move swapped just before a `bl` found six callees declared in the wrong order (AProjectileVlad, AModelInstance, ANTCharEntity, Unk7F1DB3D8, AGUIDisplayContext); the parameter names were ours, so rename the symbol with the new mangling. When every later position matches (AGUIDisplayContext::DrawTexturedQuad), say so in a comment.
+- **A base class's inline virtual called by name** (`ANTWorldEntity::Unk7F084810(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
+- **Small structs passed by value:** a plain 8-byte struct passed by value is loaded into registers at the callee's entry (`lwz rA,0(r5); lwz rB,4(r5)`). The original keeps the pointer and copies the struct word by word into a new stack copy when passing it on, which needs a user copy constructor that copies the whole object (`T(const T &o) { *this = o; }`); a member-by-member float copy gives `lfs`/`stfs` (game/ACamera.cpp `TUnkHudPair`).
+- **Int and float parameter order:** ints and floats take registers from separate sequences, so `(TINT, TINT, TFLOAT, TFLOAT)` and `(TINT, TFLOAT, TINT, TFLOAT)` use the same registers. The order still shows in a caller: the argument moves before a call are scheduled in parameter order, so try the interleavings when only those moves differ. The callee's prologue shows it too: it copies the incoming registers to saved ones in parameter order (`mr r28,r4; fmr f28,f1; fmr f29,f2; mr r27,r5` is `(TINT, TFLOAT, TFLOAT, TINT)`, Unk7F1AAA8C). A scan of every near-miss diff for a float/int move swapped just before a `bl` found six callees declared in the wrong order (AProjectileVlad, AModelInstance, ANTCharEntity, Unk7F1DB3D8, AGUIDisplayContext); the parameter names were ours, so rename the symbol with the new mangling. When every later position matches (AGUIDisplayContext::Unk7F032190), say so in a comment.
 - **A float `while` loop whose first test is the exact reverse of its last** (`cror eq,gt` + `bso` at the top, `blt` at the bottom) only comes from a file built with `-ffast-math`: see docs/compiler.md, "`-ffast-math` in some files".
 - **Loop bound in a local (`blt N` vs `ble N-1`):** combine rewrites
   `i < 691` into `i <= 690` (`cmpwi 690; ble`). When the original ends a
@@ -1880,7 +1880,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `if (...) break;` and everything before it ends up in TEST. A block such
   as `{ i = -1; break; }` is not a conditional jump to the end, so the
   rotation runs on to a later `break` and the layout changes. The voice
-  search `GetFreeCue` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
+  search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
   break;` with the found case as `goto found;` past the `i = -1`.
 - **An inline helper that returns a value costs a register copy:** a
   helper such as `p = Find(name); if (!p) p = Play(name); return p;` called
@@ -1892,14 +1892,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   that each `case` jumps to after loading its own name. A float parameter
   of such a helper is also loaded at the inline's entry and kept in an
   `f` register across the calls, instead of right before its use. (AJimmy's
-  move helpers `PlayBlasterAnimation` and `PlayFlareGunAnimation`.)
+  move helpers `Unk7F098020` and `Unk7F0983E8`.)
 - **A reference local in a loop keeps a separate pointer induction
   variable:** in `for (i = 0; i < 4; i++) { Entry &rEntry = m_aEntries[i];
   if (rEntry.f <= 0) { ...; return i; } }` GCC's loop pass keeps the entry
   pointer and `i * sizeof(Entry)` as two registers, each stepped by `addi`.
   Writing `pEntry = &m_aEntries[i];` (or using `m_aEntries[i]` directly)
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
-  (`AAttackSlots::TakeSlot` in game/AJimmy.cpp.)
+  (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
 - **A zeroing loop before a constructor's body can be the array's element
   constructor:** a loop over a member array that runs before the body
   (interleaved with the vtable store) comes from the element type's own
@@ -1921,7 +1921,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   ... calls ...`) lives across calls in the second loop, so the first loop
   also keeps it in a callee-saved register (`mr r30, r3` at the loop top,
   where `r3` held the comparison's load). A separate block-local pointer in
-  the first loop uses a scratch register and no copy (AProjectileManager's
+  the first loop uses a scratch register and no copy (TUnk80195C20's
   destructor).
 - **A temporary made in an `if` condition keeps its stack slot through the
   body's first statement:** `if (!p || !(Dot(Get(), v) >= k)) { v = F();
@@ -2003,7 +2003,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   copy constructor (non-POD) goes through an invisible reference and its
   calls have no `crclr`. A function that writes an 8-byte iterator through
   r3 and returns r3, called without `crclr`, returns a non-POD by value
-  (game/AFollowPositions's `fn_7F0A8644`).
+  (game/Unk7F0A8010's `fn_7F0A8644`).
 - **The order of the saved argument copies gives the order of mixed
   parameters:** the prologue copies parameters to saved registers in
   declaration order across both register files, so `fmr f31,f1` before
@@ -2038,7 +2038,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - `L""` and `""` are separate `.rodata` constants (narrow strings are merged,
   the 4-byte wide one is not): a zero word between two strings, after an
   earlier `""`, is usually an `L""` from a header parsed between them
-  (`Unk7F00F128`: `TRenderName.h`, `AGUIMenu.h`, `TTextureFactory.h`).
+  (`Unk7F00F128`: `TRenderName.h`, `TUnk7F20EFA4.h`, `TTextureFactory.h`).
 - Vtable `$$` on a constructor can mean wrongly named functions in
   `symbols.txt`, not wrong code: `tools/vtcheck.py` now compares tables that
   still have `lbl_` names in the original. A derived class with nothing to
@@ -2066,7 +2066,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   against a temporary Iterator (with a constructor and destructor) recomputes
   `addi r0, rThis, 8` on every pass; `it != list.End()` against the raw node
   pointer lets loop optimisation hoist it into a saved register
-  (ANTEntityManager `Update`).
+  (ANTEntityManager `Unk7F0809E4`).
 
 ## Findings from the platform units (APropPlatform)
 - **Constructor member order:** when the original sets every scalar member in declaration order, then calls the constructor of a later member (here a dynamic vector at 0x230) and only then sets the members after it, the scalars are member initialisers. Body assignments put the member constructor's call first.
@@ -2074,7 +2074,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Read before the increment:** with the list pointer read through such an inline, `list[++i]` reads the list pointer before storing `i` (as the original does); `i++; list[i]` reads it after the store (the compiler can't move a load through a register past the store).
 - **Float tests in an `||` of `&&`s:** each half shows its own form: `!(a <= b)` (`cror un,eq,lt`), `a >= b` jumping to the body (`cror un,eq,gt; bso`), `!(a >= b)` and `!(a > b)` (plain `bgt` past the body). Write each comparison in the form its branch shows; `a > b` gives `ble` and `a <= b` gives `cror ...; bns`.
 - **Two-level clamp written per component:** `if (!(x <= -e) && x < 0) x = -e; else if (!(x >= e) && !(x <= 0)) x = e;` shares one `stfs` for both stores. A shared `static inline` helper taking `TFLOAT &` gives the same first component but addresses the others through a pointer (`lfsu`).
-- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`SetVisible(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
+- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`Unk7F08461C(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
 - **A local holding a call result whose argument is a temporary:** `p = Find(TPString8::Create(...)); m_a[i] = p;` stores after the temporary's destructor; `m_a[i] = Find(TPString8::Create(...));` stores before it.
 - **Early `return false` for a failed test:** `if (!f()) return false; ... return expr;` gives `beq` to a shared `li r3,0` at the end. `if (f()) { ... return expr; } return false;` loads `li r3,0` before the `beq` instead.
 - **Inline `TObject::IsA(pClass)`:** the original loading `&X::ms_oClass` into a saved register before the `GetClass()` call is the inline `obj.IsA(&X::ms_oClass)`; `obj.GetClass()->IsA(&X::ms_oClass)` loads the class address after the call.
@@ -2096,7 +2096,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `It oRef; oRef.m_pNode = x; return oRef;` then builds a local and copies
   it (7 instructions instead of 4). Construct it in the return statement
   instead (`return It(x);` with an `It(Entry *)` constructor).
-- Nicktoons Unite `ADeathZone::RemovePlayers` (the death-zone list iterator).
+- Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
 
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
@@ -2112,7 +2112,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   do f -= 1.0f; while (f > 1.0f); m = f; }` gives `stfs; fcmpu; cror; bso`
   over a register loop and one store after it. A `while` on the member stores
   every pass.
-- **Reading a singleton per branch:** a `APlayerData *p =
+- **Reading a singleton per branch:** a `TUnk8019599CInner *p =
   Singleton->m_pUnk34;` hoisted above an `if`/`switch` loads it before the
   test; the original reads `ms_pSingleton->m_pUnk34->m_f...` inside each branch.
 - **A constant set inside an inline method is loaded late.** `p->m_iCount++;
@@ -2150,14 +2150,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   same way, is `for (...) if (found) { p = A(); Tail(p); return x; } p =
   B(); Tail(p); return x;`. With `p` one variable for both paths
   (`mr r8,r10` on the found path), GCC merges the tails; two variables
-  leave two copies (particle manager's `GetBatch`).
+  leave two copies (particle manager's `Unk7F21E884`).
 - **A search loop with an early exit: inline with `return`, not `break`.**
   `for (TUINT8 i = 0; i <= 3; i++) if (a[i] == x) { a[i] = y; break; }`
   written in the function makes GCC peel the first test (`lbz off(rThis)`
   before the loop, indexed loads after). The same loop in an inline member
   that `return`s instead of `break`ing compiles as one plain loop
   (`lbzx` from index 0), as the original has (Nicktoons Unite!
-  `APlayerManager::ReplaceUnk2DC`).
+  `TUnk80195D14::ReplaceUnk2DC`).
 - **A counted fill loop written forwards comes out backwards.**
   `for (TINT i = 0; i < 4; i++) a[i] = 4;` on a member array compiles to a
   `bdnz` loop that starts at the last element and steps down
@@ -2216,7 +2216,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `fctiwz`... sequence), assign the whole expression to one local in each arm
   (`if (c) uiColour = PACK(a); else uiColour = PACK(b); f(uiColour);`).
   Picking the inputs first gives one sequence after the join; calling `f` in
-  both arms isn't merged (`AInGameMessageScreen::ShowMessage`).
+  both arms isn't merged (`TUnk7F1CEA3C::Unk7F1CEDF4`).
 
 ## Default stores a struct's constructor leaves behind
 
@@ -2227,7 +2227,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - With plain `TUINT32` fields in the mem-initialiser list, the same stores
   go through a base register (`addi r9, r1, 8; stw rX, 0xc(r9)`), so they
   are not seen as dead. The constants stay live and are hoisted into saved
-  registers, which grows the frame (`AGUIMenuSlider::Init`: 608 vs 600
+  registers, which grows the frame (`TUnk7F213EE8::Init`: 608 vs 600
   instructions, frame 224 vs 200).
 - A struct used both ways may be two types in the original: the slider's
   local text record has `TColor` fields, while the text entry's own copy of
@@ -2243,7 +2243,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   then reuses it, computed once before the branch. The original computes
   the address in each arm: write the assignments in the function itself
   (`TFLOAT fR = ...;`). Nicktoons Unite!'s front-end colour step
-  (BlendColour: one instruction more, 161 off, until the helper went).
+  (Unk7F20A09C: one instruction more, 161 off, until the helper went).
 
 ## A float constant kept in a saved register from the top of a function
 
@@ -2276,7 +2276,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   scheduling pass, so each array's stores stay in order (count, grow size,
   allocated count, then data) and two arrays are not interleaved. Without
   the constructor the branch folds early and the scheduler mixes the two
-  arrays' stores. Nicktoons Unite!'s HUD manager (AInGameHud: its
+  arrays' stores. Nicktoons Unite!'s HUD manager (TUnk80195DE0: its
   destructor matched once the icon items had both).
 
 ## Struct copies into locals, and loop counters
@@ -2285,7 +2285,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor copies scalar members one at a time (load, store, load,
   store) but a plain struct member as a block (all its loads, then all its
   stores). Three loads in a row before their stores mean those fields are
-  one struct member (game/AShadowManager.cpp's `AEntityShadow::m_oLink`).
+  one struct member (game/Unk7F1D9410.cpp's `TUnk7F1D8D04::m_oLink`).
 - **Copy-initialising a local struct from a reference stores through the
   local's address.** `TVector3 v = m.AsBasisVector4(i).AsVector3();` (the
   implicit copy constructor, so `&v` is taken) copies the first word to
@@ -2301,7 +2301,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   forms `r1+off` (an inline member's `this`) and the code after the join
   needs the same address, GCSE (`-fgcse`, on at `-O2`) copies it into one
   saved register in each branch. That only says the slot is the same, not
-  the variable: in AVladFistAttack's `fn_7F1E9F34` the original declares a
+  the variable: in TUnk7F1E939C's `fn_7F1E9F34` the original declares a
   separate `TVector4 vOffset` in each branch (one in an inner `{ }` block)
   and the camera point and the velocity after it are new locals
   (`TVector4 vCamera = ...;`, `TVector4 vVelocity = VEC_POSY * f;`) that
@@ -2327,7 +2327,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (`addi r29,r1,8` once, then `mr r3,r29` at each call). With a declared
   destructor (even empty `~T() {}`) the object is an ordinary stack slot and
   every call forms `addi r3,r1,8` again (Nicktoons Unite!'s
-  ARenderer::RenderGUIObject and its 8-byte GUI walker).
+  TUnk7F055728::Unk7F0566D0 and its 8-byte GUI walker).
 - **A local saved and restored around a call: plain assignments keep its
   address in a saved register.** `vOld = p->m_v; ... p->m_v = vOld;` with
   struct assignments (block moves) puts `r1+off` in a pseudo at the save,
@@ -2405,7 +2405,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   assignment.** `a16 = 0; b32 = 0; c16 = 0;` loads 0 into one register for
   the halfword stores and another for the word store; `b32 = 0; a16 = c16
   = 0;` (or any chain mixing them) stores all three from one `li r0,0`
-  (Nicktoons Unite!'s AMilkParticles::Unk11; three different chain orders
+  (Nicktoons Unite!'s TUnk7F2204E4::Unk11; three different chain orders
   give the same code).
 - **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
   when a loop calls a method on the same object at its top, the original's
@@ -2471,7 +2471,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ## Findings from AGhostSchedule and AGhostRatSchedule
 
 - **A getter called at every use:** when the original calls a small getter
-  (`GetGhost()`, 2-3 instructions) before each use instead of once, write the
+  (`Unk7F0DAF60()`, 2-3 instructions) before each use instead of once, write the
   call at each use. When both the object and an argument come from the getter,
   the object (and its vtable entry) is read first, then the getter is called
   again for the argument.
@@ -2491,7 +2491,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   gives `fcmpu; bgt else`, with z's subtraction before x's square.
 - **Returning a vector by value:** a member function whose own code takes r4 as
   `this` and writes through r3 returns a struct by value
-  (`TVector4 FindDashPosition()`); the mangled name has no parameter for it.
+  (`TVector4 Unk7F0DA3AC()`); the mangled name has no parameter for it.
 
 
 ### Findings from the behaviour units (AGiantClam, AFleabotBoss, AWalker, ACrocker, AZombie)
@@ -2526,7 +2526,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   implicit one emitted at the end of the unit; when the original has the
   destructor right after the constructor, declare and define it. Member
   functions defined `inline` in the .cpp are emitted after the static
-  initialiser (as `GetSightRange` is in several behaviour units).
+  initialiser (as `Unk7F1B9C14` is in several behaviour units).
 - **Stand-in constants:** an out-of-line stand-in puts its constant before
   the vtable; an inline one (defined in the header) puts it after the class
   name.
@@ -2534,7 +2534,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ### Findings from AEnemySchedule (schedule slots 16 and 17)
 
 - **Where a shared tail lands:** when several `case`s end with the same call
-  (`UpdateMoveTask(dt)`), ProDG cross-jumps them into one copy placed at the last
+  (`Unk7F1C1A70(dt)`), ProDG cross-jumps them into one copy placed at the last
   occurrence in source order. A statement after the `switch` puts the copy at
   the end of the function instead. If the original's copy sits inside a case
   (here right after case 0x1D's own call), write `f(dt); return;` in each case
@@ -2588,7 +2588,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `0x60(r8)` and `y`/`z` through a hoisted `addi r10,r8,0x60`. The same
   reference declared before the loop reuses the register from an earlier
   test with no copy. Try both when the original has a lone `mr` before a
-  loop (APlayerBehaviour `CheckOffScreen`).
+  loop (APlayerBehaviour `Unk7F0AFDF0`).
 - **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
   `TVector4`.** With only the implicit one, `TMatrix44 m2 = m;` is a block
   copy whose loop takes the source address into the first register
@@ -2602,7 +2602,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   register holding 0, `i < n` compares that register with `n` (`cmpw
   rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
   (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
-  `ARewardPickups::TakePickup`).
+  `TUnk7F14A874::Unk7F14AA28`).
 - **Base-pointer local read early, virtual calls on `this`:** in a class
   whose base sits at `this + 0x10`, the original sometimes computes
   `addi rB,this,16` in the first block, then calls virtuals by loading the
@@ -2637,7 +2637,7 @@ const` array is likewise written among that function's constants, while a
 file-level one is written at the end. This holds for a `static inline`
 helper in the `.cpp` that nothing calls: its strings still land where it
 is defined (an unused `GetCalamitousBoss()` put `"CalamitousBoss"` ahead
-of `RemoveUnusedActors`'s other strings in ASSeqController).
+of `Unk7F23B5A0`'s other strings in ASSeqController).
 
 ## Fixing `.rodata` when a fully matched unit won't link
 
@@ -2662,7 +2662,7 @@ look at what is missing, extra, or in another order:
   also fixes the alignment: a unit whose 8-aligned vtable sits 4 bytes
   after the start begins 4 bytes before its first referenced constant.
 - **A second `"bad_alloc"` inside one unit's range** means two source
-  files: AShieldBob's impact effect (`game/ABobShieldImpact.cpp`) ends with
+  files: AShieldBob's impact effect (`game/TUnk7F1F1AF4.cpp`) ends with
   its vtable before AShieldVlad's own `"bad_alloc"`.
 - **An out-of-line copy the original lacks**, such as an inline `const`
   member used only by other units, is declared `TSTRIPPED` and defined
@@ -2671,12 +2671,12 @@ look at what is missing, extra, or in another order:
   float constants land at the end of `.rodata`, after the vtables. When the
   original has nothing there, the helper was not a member: a file-local
   `static inline` function taking the object gives the same inlined code and
-  no copy (game/AUpgradeMenuPanel.cpp's resize helper).
+  no copy (game/TUnk7F1CF054.cpp's resize helper).
 - **A header's strings sit where it is included.** When a header's `L""` or
   `[ERROR]` text is in the original's `.rodata` after some functions'
   constants, include that header just before the first function that needs
   it (forward-declare its classes in the other headers if they only hold
-  pointers) (game/AUpgradeMenuPanel.cpp and `game/AGUIMenu.h`).
+  pointers) (game/TUnk7F1CF054.cpp and `game/TUnk7F20EFA4.h`).
 - **An inline destructor in the `.cpp`** is emitted at the end of the
   file; the original's place right after the constructor needs it out of
   line (AFxGlow).
@@ -2686,13 +2686,13 @@ look at what is missing, extra, or in another order:
   expanded, before `1.0f * 255.0f` folds to a constant; a later use of the
   same value reuses that early entry. Opaque white with a computed alpha
   (`(TINT)(a * 255.0f) | 0xFFFFFF00`) is `Unk7F211480Colour(1.0f, 1.0f,
-  1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, AScreenRingEffect,
+  1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, TUnk7F1F6434,
   whose register choice changed too).
 - **A GUI translation changed in place** (`t.m_aVectors[2].y += d`) is
   `t.SetTranslation(t.m_aVectors[2].x, t.m_aVectors[2].y + d)`: the store of
   the unchanged x is dropped, and the register choice and store order of a
   preceding `SetIdentity` follow the original (GCSaveLoadState,
-  AInGameQuitScreen, AInGamePlayerScreen).
+  TUnk7F1C976C, TUnk7F1CD46C).
 - **dtk can miss a relocation**: a `lis` whose paired `lfs` sits after a
   branch is left without one, and fncmp shows `~~` on an identical
   instruction. Add it under `add_relocations` in `config.yml` (APropPortal).
@@ -2764,7 +2764,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   after register allocation shares the `ori`/`stw` tail, so both arms use
   `r0`. A colour picked into a local first (`c = b ? 0xFF0000 : 0x7F0000;
   p->m = c | 0xFF;`) is merged before allocation: the `lis` is scheduled
-  above the compare and gets another register (AGUIFramedText fn_7F215554).
+  above the compare and gets another register (TUnk7F214FF0 fn_7F215554).
 - **A constant's place in the pool follows where its value is first
   named, not where it is used:** fncmp can say VERIFIED while the pool
   order is wrong. ASkinShaderHAL::StartFlush passes 1.0 to a call after

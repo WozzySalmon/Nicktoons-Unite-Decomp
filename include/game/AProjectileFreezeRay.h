@@ -10,18 +10,11 @@
 #include "game/AGameplayData.h"
 #include "game/AIceCubeManager.h"
 #include "game/ACrystalPool.h"
-#include "game/TUnk7F180558.h"
 #include "game/ACollisionFunctor.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRandom.h"
 
-// The object at AProjectileFreezeRay+0x40. Only the collision mask at +0x20
-// is read by this unit; its own unit is still the original's code.
-class TUnk7F1820F8Obj {
-public:
-    TUINT8 m_aUnk00[0x20]; // 0x0..0x1F
-    void *m_pCollision;        // 0x20: the collision filter
-};
+class ANTWorldEntity;
 
 class APropTrigger;
 class AProjectileFreezeRay;
@@ -45,10 +38,10 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474);
+    void SetUp(ANTWorldEntity *a_pShooter, TBOOL a_bUnk474);
     TBOOL FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
 
-    TUnk7F1820F8Obj *m_pShooter;     // 0x40
+    ANTWorldEntity *m_pShooter;     // 0x40
     TUINT8 m_aUnk44[0xC];          // 0x44..0x4F
     TVector4 m_vSide;             // 0x50
     TFLOAT m_fTraceTime;               // 0x60: time to the first trace

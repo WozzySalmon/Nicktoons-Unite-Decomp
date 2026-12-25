@@ -34,7 +34,7 @@ public:
     void SpawnExplosion();
     void IgniteNearby(TFLOAT a_fUnk);
 
-    TUnk7F0649ListData *m_pShooter;    // 0x40
+    ANTWorldEntity *m_pShooter;    // 0x40
     AParticle *m_pFlame;             // 0x44: the flame's particle
     AParticleSystemGeneric *m_pFlameEffect;          // 0x48: the flame effect
     AParticleSystemGeneric *m_pEffect1;        // 0x4C: a flame particle

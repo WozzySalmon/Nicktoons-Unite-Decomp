@@ -36,7 +36,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_iCharacter = 4;
     m_iFrozen = 0;
     m_pCollector = TNULL;
-    m_pCollisionManager = TNULL;
+    m_pThrower = TNULL;
     m_iMessage = a_iUnk160;
 
     APickupTuning *pInner = AGameplayData::ms_pSingleton->m_pPickups;
@@ -71,7 +71,7 @@ void APickup2::Activate()
     m_fRespawnTime = 0.0f;
     m_iFrozen = 0;
     m_pCollector = TNULL;
-    m_pCollisionManager = TNULL;
+    m_pThrower = TNULL;
     m_fSpeed = 0.0f;
 }
 
@@ -204,9 +204,9 @@ void APickup2::OnCollected()
     }
 }
 
-void APickup2::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
+void APickup2::Throw(ANTWorldEntity *a_pThrower, const TVector4 &a_rOffset)
 {
-    m_pCollisionManager = a_pUnk;
+    m_pThrower = a_pThrower;
     m_iPickupState = 2;
     TVector4 *pVelocity = &m_vVelocity;
     m_vVelocity.x += a_rOffset.x;
@@ -227,7 +227,7 @@ void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
 
     void *pHit = pWorld->CollideSweptAABB(
             GetCentre() + TVector4(0.0f, m_fHeightOffset, 0.0f), *GetHalfSize(), vScaled, &fMag, &vResult, 0.0f, &iOut,
-            reinterpret_cast<TUnk7F063540Source *>(m_pCollisionManager)->m_pUnk20,
+            m_pThrower->m_pCollision,
             TNULL, 8, -0xB1, 0x27);
     if (pHit != TNULL) {
         if (m_vVelocity.Magnitude() <= 1.5f) {

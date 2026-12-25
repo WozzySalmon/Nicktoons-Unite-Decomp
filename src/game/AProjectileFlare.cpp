@@ -13,7 +13,7 @@
 #include "game/AEntityHash.h"
 #include "game/APropIgnitableBreakable.h"
 #include "game/APropInteractable.h"
-#include "game/TUnk7F180558.h"
+#include "game/ANTWorldEntity.h"
 #include "game/AEnemy.h"
 #include "game/AProjectileManager.h"
 #include "game/AProjectileFlare.h"
@@ -137,7 +137,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         oCallback.m_pOwner = this;
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(
-                vStart, vDirection, fDistance, &oHits, (void *)m_pShooter->m_iUnk20,
+                vStart, vDirection, fDistance, &oHits, (void *)m_pShooter->m_pCollision,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
             SpawnFallingFlares();
         }

@@ -23,7 +23,6 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 #include "toshi/T2GlobalAllocator.h"
-#include "game/TUnk7F16D5C4.h"
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern const TFLOAT g_fPi __asm__("g_fPi");

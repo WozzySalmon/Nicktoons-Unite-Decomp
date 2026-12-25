@@ -959,11 +959,11 @@ StartFlush__14ASkinShaderHAL	game/ASkinShaderHAL	7F048E08	muse-ember-1.1-free	20
 SetBlendMode__16ASkinMaterialHALi	game/ASkinShaderHAL	7F049120	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
 Create__16ASkinMaterialHALP8TTexture	game/ASkinShaderHAL	7F04A264	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
 __static_initialization_and_destruction_0	game/ASkinShaderHAL	7F04A320	muse-ember-1.1-free	2026-12-10	rejected	job:game_ASkinShaderHAL superseded by game_ASkinShaderHAL_ds
-__17TUnk7F049A14Entry	game/ASkinShaderHAL	7F049A14	muse-ember-1.1-free	2026-12-10	nochange	job:game_ASkinShaderHAL
+__12ASkinSubMesh	game/ASkinShaderHAL	7F049A14	muse-ember-1.1-free	2026-12-10	nochange	job:game_ASkinShaderHAL
 Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F049AF4	muse-ember-1.1-free	2026-12-10	nochange	job:game_ASkinShaderHAL
 StartFlush__14ASkinShaderHAL	game/ASkinShaderHAL	7F048E08	deepseek-v4.1-flash	2026-12-10	matched	job:game_ASkinShaderHAL_ds landed cc52080cc
 SetBlendMode__16ASkinMaterialHALi	game/ASkinShaderHAL	7F049120	deepseek-v4.1-flash	2026-12-10	matched	job:game_ASkinShaderHAL_ds landed cc52080cc
-__17TUnk7F049A14Entry	game/ASkinShaderHAL	7F049A14	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
+__12ASkinSubMesh	game/ASkinShaderHAL	7F049A14	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
 Create__16ASkinMaterialHALP8TTexture	game/ASkinShaderHAL	7F04A264	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
 Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F049AF4	deepseek-v4.1-flash	2026-12-10	nochange	job:game_ASkinShaderHAL_ds
 RenderOutlineRectangle__13ASpriteShaderRC8TVector2T1f	game/ASpriteShader	7F04B6F8	muse-ember-1.1-free	2026-12-10	matched	job:game_ASpriteShader landed c049c789f
@@ -2081,7 +2081,7 @@ _GLOBAL_.I.GetClass__C29AAnimationBreakpointParticles	game/AAnimationBreakpointP
 DeleteNodes__t14T2RedBlackTree2Zt6T2Pair3ZiZ9TPString8Z26AInputMapManagerComparatorZt6T2Pair3ZiZ9TPString8Z26AInputMapManagerComparatorPQ2t14T2RedBlackTree2Zt6T2Pair3ZiZ9TPString8Z26AInputMapManagerComparatorZt6T2Pair3ZiZ9TPString8Z26AInputMapManagerComparator8IteratorT1	game/AInputMapManager	7F02D77C	claude	2026-12-12	parked	interblock scheduling only (matches with -fno-sched-interblock): the loop region is too small; see docs/prodg/loops_branches_sched.md 'Interblock scheduling depends on the loop's size'
 DeleteNodes__t14T2RedBlackTree2Zt6T2Pair3ZiZQ216AInputMapManager7CommandZ26AInputMapManagerComparatorZt6T2Pair3ZiZQ216AInputMapManager7CommandZ26AInputMapManagerComparatorPQ2t14T2RedBlackTree2Zt6T2Pair3ZiZQ216AInputMapManager7CommandZ26AInputMapManagerComparatorZt6T2Pair3ZiZQ216AInputMapManager7CommandZ26AInputMapManagerComparator8IteratorT1	game/AInputMapManager	7F02DA18	claude	2026-12-12	parked	interblock scheduling only (matches with -fno-sched-interblock): the loop region is too small; see docs/prodg/loops_branches_sched.md 'Interblock scheduling depends on the loop's size'
 DeleteNodes__t14T2RedBlackTree2Zt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorZt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorPQ2t14T2RedBlackTree2Zt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorZt6T2Pair3Z9TPString8ZiZQ29TPString810Comparator8IteratorT1	game/ASoundManager	7F0413E0	claude	2026-12-12	parked	interblock scheduling only (matches with -fno-sched-interblock): the loop region is too small; see docs/prodg/loops_branches_sched.md 'Interblock scheduling depends on the loop's size'
-LoadMatrices__17TUnk7F049A14Entry	game/ASkinShaderHAL	7F049A14	claude	2026-12-12	matched	not a constructor (no return this): void member; loop over the bone indices with i*3 as the matrix slot
+LoadMatrices__12ASkinSubMesh	game/ASkinShaderHAL	7F049A14	claude	2026-12-12	matched	not a constructor (no return this): void member; loop over the bone indices with i*3 as the matrix slot
 fn_7F2A6FB0	toshi/TTextureFactory	7F2A6FB0	claude	2026-12-12	parked	interblock only (VERIFIED with -fno-sched-interblock): loop region ~75 insns+notes, original's was >100; OpenBarnyard's getter/it-> forms change the code
 Create__13ASpriteShader	game/ASpriteShader	7F04A8E0	claude	2026-12-12	matched	mesh Create takes (flags, max vertices, max indices) as in OpenToshi's ASpriteMesh
 FindMapping__C13TGUIActionMapi	game/TGUIActionMap	7F25F878	claude	2026-12-12	nochange	frame 8 bytes bigger (extra iterator temp) and index-first lwzx in the original; index-first access and Index()==-1 forms: no gain

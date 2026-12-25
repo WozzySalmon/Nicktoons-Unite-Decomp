@@ -9,7 +9,7 @@ class TMatrix44;
 
 // The 0x10-byte record at AStaticMesh+0x8. Its four words are copied into
 // the stack vector in ANTWorldEntityStaticMesh's slot 20.
-class TUnk7F086FF4 {
+class ATranslationRecord {
 public:
     TVector4 m_vUnk00; // 0x00
 };
@@ -40,7 +40,7 @@ public:
 
     void *m_pUnk0;         // 0x00: the object itself (set by fn_7F059C10)
     void *m_pRotation;         // 0x04: the entity's rotation
-    TUnk7F086FF4 *m_pTranslation; // 0x08: the entity's translation as a vector record
+    ATranslationRecord *m_pTranslation; // 0x08: the entity's translation as a vector record
     TUINT8 m_aUnk0C[0x4];  // 0x0C
     TVector4 m_vScale; // 0x10 (0xE0 in the entity): the scale
     TINT m_iVisible;         // 0x20 (0xF0 in the entity)

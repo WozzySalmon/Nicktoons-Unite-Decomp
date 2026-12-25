@@ -84,14 +84,6 @@ public:
     ~AWeaponSlotMap();
 };
 
-// The 0x18-byte tree node: the generic node plus a name and an index.
-class AWeaponNameNode {
-public:
-    T2GenericRedBlackTreeNode m_oBase; // 0x0
-    const TCHAR *m_pzName; // 0x10
-    void *m_pUnk14;        // 0x14
-};
-
 // A tiny value object used by fn_7F196C18.
 class AWeaponNameKey {
 public:

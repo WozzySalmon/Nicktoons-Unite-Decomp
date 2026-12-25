@@ -5,7 +5,6 @@
 #include "game/AProjectile.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F16D5C4.h"
 
 // A 0x60-byte, 16-aligned projectile named by the unit's
 // "AProjectilePocketPoofer" string: an AProjectile with a countdown at 0x40
@@ -24,13 +23,13 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType);
+    void SetUp(ANTWorldEntity *a_pOwner, TINT a_iType);
     // The -1.0f after Update's constants in .rodata: a function the original
     // linker removed (other projectiles have the same one).
     TSTRIPPED TFLOAT StrippedNegOne();
 
     TFLOAT m_fProgress;             // 0x40: counts up to 1 in Update
-    TUnk7F16D5C4 *m_pShooter;      // 0x44: the owner passed to SetUp
+    ANTWorldEntity *m_pShooter;      // 0x44: the owner passed to SetUp
     AParticleSystemGeneric *m_pEffect2;      // 0x48: the second effect
     AParticleSystemGeneric *m_pEffect1;   // 0x4C: the first effect
     AParticle *m_pParticle;         // 0x50: the particle the second effect emits

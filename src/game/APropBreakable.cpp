@@ -196,7 +196,7 @@ void APropBreakable::DropPickup()
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
         pAnimated->SetMatrix(GetTransform());
         pAnimated->SetPosition(m_vTranslation);
-        pAnimated->Throw((ACollisionManager2 *)this, vUnk);
+        pAnimated->Throw(this, vUnk);
     }
 }
 

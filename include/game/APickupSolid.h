@@ -31,7 +31,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnCollected(); // slot 72
-    virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74
+    virtual void Throw(class ANTWorldEntity *a_pThrower, const TVector4 &a_rOffset); // slot 74
     virtual void EndTrail(); // slot 75
     virtual void Activate(); // slot 77
 
