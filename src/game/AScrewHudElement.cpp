@@ -19,13 +19,13 @@ AScrewHudElement::AScrewHudElement()
         m_apElements[i]->m_uiFlags &= ~1;
     }
     m_pElement = new AGUIMaterialPicture("WireBit");
-    m_apElements[0]->m_oTransform.SetTranslation(pUnk->m_fUnk1E0, pUnk->m_fUnk1E4);
-    m_apElements[1]->m_oTransform.SetTranslation(pUnk->m_fUnk1E8, pUnk->m_fUnk1EC);
-    m_apElements[2]->m_oTransform.SetTranslation(pUnk->m_fUnk1F0, pUnk->m_fUnk1F4);
-    m_apElements[3]->m_oTransform.SetTranslation(pUnk->m_fUnk1F8, pUnk->m_fUnk1FC);
-    m_apElements[4]->m_oTransform.SetTranslation(pUnk->m_fUnk200, pUnk->m_fUnk204);
-    m_apElements[5]->m_oTransform.SetTranslation(pUnk->m_fUnk208, pUnk->m_fUnk20C);
-    m_pElement->m_oTransform.SetTranslation(pUnk->m_fUnk210, pUnk->m_fUnk214);
+    m_apElements[0]->m_oTransform.SetTranslation(pUnk->m_fScrew0X, pUnk->m_fScrew0Y);
+    m_apElements[1]->m_oTransform.SetTranslation(pUnk->m_fScrew1X, pUnk->m_fScrew1Y);
+    m_apElements[2]->m_oTransform.SetTranslation(pUnk->m_fScrew2X, pUnk->m_fScrew2Y);
+    m_apElements[3]->m_oTransform.SetTranslation(pUnk->m_fScrew3X, pUnk->m_fScrew3Y);
+    m_apElements[4]->m_oTransform.SetTranslation(pUnk->m_fScrew4X, pUnk->m_fScrew4Y);
+    m_apElements[5]->m_oTransform.SetTranslation(pUnk->m_fScrew5X, pUnk->m_fScrew5Y);
+    m_pElement->m_oTransform.SetTranslation(pUnk->m_fScrewElementX, pUnk->m_fScrewElementY);
     AttachElements();
     AttachText();
 }
@@ -129,20 +129,20 @@ void AScrewHudElement::SetFadeSpeeds(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            m_apElements[i]->m_fMaxAlpha = a_fUnk;
+            m_apElements[i]->m_fTargetAlpha = a_fUnk;
     }
     if (m_pElement != TNULL)
-        m_pElement->m_fMaxAlpha = a_fUnk;
+        m_pElement->m_fTargetAlpha = a_fUnk;
 }
 
 void AScrewHudElement::Unk7F01D1C4(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            m_apElements[i]->m_fUnk80 = a_fUnk;
+            m_apElements[i]->m_fAlphaSpeed = a_fUnk;
     }
     if (m_pElement != TNULL)
-        m_pElement->m_fUnk80 = a_fUnk;
+        m_pElement->m_fAlphaSpeed = a_fUnk;
 }
 
 void AScrewHudElement::Unk7F01D1FC(TFLOAT a_fUnk)

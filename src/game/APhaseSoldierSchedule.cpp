@@ -130,7 +130,7 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x68: {
         APhaseSoldierBehaviour *pUnk = GetSoldierBehaviour();
-        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iAttackCount <= g_pPhaseSoldierData->m_pBehaviour->m_iUnk0) {
+        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iAttackCount <= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks) {
             OnTaskFailed(0x68);
             return;
         }

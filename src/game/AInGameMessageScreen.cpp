@@ -100,11 +100,11 @@ void AInGameMessageScreen::ShowMessage(const TWCHAR *a_wszText)
         TUnk8019565C30 *pColours = AHudData::ms_pSingleton->m_pMessageBox;
         TUINT32 uiColour;
         if (m_iUnk120 == 0)
-            uiColour = (TINT)(pColours->m_fUnk48 * 255.0f) << 24 | (TINT)(pColours->m_fUnk4C * 255.0f) << 16 |
-                       (TINT)(pColours->m_fUnk50 * 255.0f) << 8 | 0xFF;
+            uiColour = (TINT)(pColours->m_fBackRed3 * 255.0f) << 24 | (TINT)(pColours->m_fBackGreen3 * 255.0f) << 16 |
+                       (TINT)(pColours->m_fBackBlue3 * 255.0f) << 8 | 0xFF;
         else
-            uiColour = (TINT)(pColours->m_fUnk3C * 255.0f) << 24 | (TINT)(pColours->m_fUnk40 * 255.0f) << 16 |
-                       (TINT)(pColours->m_fUnk44 * 255.0f) << 8 | 0xFF;
+            uiColour = (TINT)(pColours->m_fBackRed2 * 255.0f) << 24 | (TINT)(pColours->m_fBackGreen2 * 255.0f) << 16 |
+                       (TINT)(pColours->m_fBackBlue2 * 255.0f) << 8 | 0xFF;
         m_pPrompt->SetColourB(uiColour);
     }
     AInputMapManager::ms_pSingleton->PopInputMap();

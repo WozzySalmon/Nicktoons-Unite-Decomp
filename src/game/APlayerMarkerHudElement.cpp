@@ -299,10 +299,10 @@ void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)
 {
     switch (m_iBobDirection) {
     case 0:
-        m_iBobOffset -= (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
+        m_iBobOffset -= (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pMarker->m_iMarkerBobSpeed * a_fUnk);
         break;
     case 1:
-        m_iBobOffset += (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
+        m_iBobOffset += (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pMarker->m_iMarkerBobSpeed * a_fUnk);
         break;
     }
     a_rValue += m_iBobOffset;

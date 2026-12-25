@@ -14,12 +14,12 @@ public:
     };
     TFLOAT m_fUnk4;       // 0x4
     TFLOAT m_fUnk8;       // 0x8
-    TFLOAT m_fUnkC;       // 0xC: projectile speeds
-    TFLOAT m_fUnk10;      // 0x10: the mine's search radius
-    TFLOAT m_fUnk14;      // 0x14
+    TFLOAT m_fDroppedMineRange;       // 0xC: projectile speeds
+    TFLOAT m_fMineRadius;      // 0x10: the mine's search radius
+    TFLOAT m_fMineThrowSpeed;      // 0x14
     TFLOAT m_fUnk18;      // 0x18
     TFLOAT m_fUnk1C;      // 0x1C
-    TFLOAT m_fUnk20;      // 0x20: the mine's roll speed
+    TFLOAT m_fMineGravity;      // 0x20: the mine's roll speed
     TFLOAT m_fUnk24;      // 0x24
 };
 

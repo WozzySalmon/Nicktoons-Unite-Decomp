@@ -69,7 +69,7 @@ AGUIFader::AGUIFader()
     m_fColourDelay = 0.0f;
     m_iColourAnimating = 0;
     m_iFadesAlpha = 0;
-    m_fMaxAlpha = 0.0f;
+    m_fTargetAlpha = 0.0f;
     m_iAlphaRunning = 0;
     m_fAlphaDelayTime = 0.0f;
     m_fAlphaSpeed = 1.0f;
@@ -205,14 +205,14 @@ void AGUIFader::UpdateAlphaAnimation(TFLOAT a_fDeltaTime)
         fAlpha = a_fDeltaTime * m_fAlphaSpeed + GetAnimatedAlpha();
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (m_iFadesDown == 1) {
-        if (fAlpha >= m_fMaxAlpha) {
+        if (fAlpha >= m_fTargetAlpha) {
             SetAnimatedAlpha(fAlpha);
-            if (fAlpha >= m_fMaxAlpha && fAlpha != 0.0f)
+            if (fAlpha >= m_fTargetAlpha && fAlpha != 0.0f)
                 iRunning = 1;
         }
-    } else if (fAlpha <= m_fMaxAlpha) {
+    } else if (fAlpha <= m_fTargetAlpha) {
         SetAnimatedAlpha(fAlpha);
-        if (fAlpha <= m_fMaxAlpha && fAlpha != 1.0f)
+        if (fAlpha <= m_fTargetAlpha && fAlpha != 1.0f)
             iRunning = 1;
     }
     m_iAlphaRunning = iRunning;

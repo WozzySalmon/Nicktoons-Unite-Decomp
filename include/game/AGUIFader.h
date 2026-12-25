@@ -54,7 +54,7 @@ public:
     TFLOAT m_fColourDelay;           // 0x68
     TINT m_iColourAnimating;             // 0x6C
     TINT m_iFadesAlpha;             // 0x70: 1 when the alpha is faded as well
-    TFLOAT m_fMaxAlpha;           // 0x74
+    TFLOAT m_fTargetAlpha;           // 0x74
     TINT m_iAlphaRunning;             // 0x78: the alpha animation is running
     TFLOAT m_fAlphaDelayTime;           // 0x7C
     TFLOAT m_fAlphaSpeed;           // 0x80: its speed

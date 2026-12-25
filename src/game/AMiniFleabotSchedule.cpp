@@ -69,20 +69,20 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
     case 4:
     case 0x86: {
         ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
-        TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fUnk10;
-        TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fUnkC;
+        TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fMinWait;
+        TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fMaxWait;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         TINT iCount = m_iNumWaits;
         m_fWaitTime = fValue;
-        m_fWaitTime = fValue + g_pMiniFleabotData->m_pTuning->m_fUnk14 * (TFLOAT)iCount;
+        m_fWaitTime = fValue + g_pMiniFleabotData->m_pTuning->m_fExtraWait * (TFLOAT)iCount;
         m_iNumWaits = iCount + 1;
         return TTRUE;
     }
     case 0x87: {
         m_iNumWaits = 0;
         ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
-        TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fUnk1C;
-        TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fUnk18;
+        TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fMinWait2;
+        TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fMaxWait2;
         m_fWaitTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
@@ -104,7 +104,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
-        if (m_pManager->m_fTaskTime > g_pMiniFleabotData->m_pTuning->m_fUnk20)
+        if (m_pManager->m_fTaskTime > g_pMiniFleabotData->m_pTuning->m_fMissileTime)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:

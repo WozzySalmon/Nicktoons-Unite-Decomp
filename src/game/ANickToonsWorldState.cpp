@@ -453,9 +453,9 @@ void ANickToonsWorldState::FadeOutHUD()
     if (m_pLetterBox != TNULL)
         ((TUnk7F01D5E0 *)m_pLetterBox)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fShadowFadeSpeed);
     if (m_pScrew != TNULL) {
-        ((AScrewHudElement *)m_pScrew)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fUnk1D4);
-        ((AScrewHudElement *)m_pScrew)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pBars->m_fUnk1D8);
-        ((AScrewHudElement *)m_pScrew)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pBars->m_fUnk1DC);
+        ((AScrewHudElement *)m_pScrew)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fScrewAlpha);
+        ((AScrewHudElement *)m_pScrew)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeSpeed);
+        ((AScrewHudElement *)m_pScrew)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeDelay);
     }
 }
 
@@ -498,8 +498,8 @@ TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
 void ANickToonsWorldState::CreateTokenHUD()
 {
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
-    TVector2 vPosition(pUnk->m_fUnk180, pUnk->m_fUnk184);
-    m_pLetterBox = new TUnk7F01D5E0(vPosition, pUnk->m_fUnk178, pUnk->m_fUnk17C);
+    TVector2 vPosition(pUnk->m_fTokenHudX, pUnk->m_fTokenHudY);
+    m_pLetterBox = new TUnk7F01D5E0(vPosition, pUnk->m_fTokenHudWidth, pUnk->m_fTokenHudHeight);
     AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pLetterBox);
 }
 

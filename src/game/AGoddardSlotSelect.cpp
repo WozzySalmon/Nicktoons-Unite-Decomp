@@ -148,9 +148,9 @@ void AGoddardSlotSelect::OnInsertion()
     AGUISaveSlotRecord oRecord;
 
     // The same code as the main menu's save-slot screens' (ASaveSlotScreen::Open).
-    TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
-                        (TINT)(pColours->m_fUnk38 * 255.0f) << 16 |
-                        (TINT)(pColours->m_fUnk3C * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour0 = (TINT)(pColours->m_fSelectedTextRed * 255.0f) << 24 |
+                        (TINT)(pColours->m_fSelectedTextGreen * 255.0f) << 16 |
+                        (TINT)(pColours->m_fSelectedTextBlue * 255.0f) << 8 | 0xFF;
     TUINT32 uiColour1 = (TINT)(pColours->m_fUnk10 * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk14 * 255.0f) << 16 |
                         (TINT)(pColours->m_fUnk18 * 255.0f) << 8 | 0xFF;
@@ -206,14 +206,14 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_wsz40 = m_oProp2D0.m_wszText;
         oRecord.m_wsz44 = T2Locale::ms_pSingleton->GetString(0x11B);
 
-        oRecord.m_f48 = pColours->m_fUnk40;
+        oRecord.m_f48 = pColours->m_fSlotWidth;
         oRecord.m_f4C = pColours->m_fUnk4C;
         oRecord.m_f50 = pColours->m_fUnk50;
-        oRecord.m_f54 = pColours->m_fUnk54;
-        oRecord.m_f58 = pColours->m_fUnk58;
-        oRecord.m_f5C = pColours->m_fUnk44;
-        oRecord.m_f60 = pColours->m_fUnk48;
-        oRecord.m_f64 = pColours->m_fUnk80;
+        oRecord.m_f54 = pColours->m_fNameScale;
+        oRecord.m_f58 = pColours->m_fAlpha;
+        oRecord.m_f5C = pColours->m_fTextScale;
+        oRecord.m_f60 = pColours->m_fSelectedTextScale;
+        oRecord.m_f64 = pColours->m_fExtraHeight;
         AddSaveSlotEntry(m_pMenu148, &oRecord, &SlotChosenCallback, &m_aCallback[i]);
     }
 
@@ -271,7 +271,7 @@ void AGoddardSlotSelect::UpdateEmptySlots()
             ((AGUISaveSlot *)m_pMenu148->GetEntry(i))->SetUsed(0);
         }
     }
-    m_pMenu148->LayOut(0, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu148->LayOut(0, AHudData::ms_pSingleton->m_pSaveSlots->m_fMenuMargin, 0.0f, -1.0f, 50.0f);
 }
 
 void SlotChosenCallback(TUnk7F1D8838Data *a_pData)

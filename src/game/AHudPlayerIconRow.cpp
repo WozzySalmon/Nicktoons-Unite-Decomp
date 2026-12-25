@@ -29,13 +29,13 @@ AHudPlayerIconRow::AHudPlayerIconRow(TFLOAT a_fSpacing)
 {
     TUnk8019565C38 *pScales = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_aEntries[0].m_iPlayer = 3;
-    m_aEntries[0].m_fScale = pScales->m_fUnk10;
+    m_aEntries[0].m_fScale = pScales->m_fIconScale0;
     m_aEntries[1].m_iPlayer = 1;
-    m_aEntries[1].m_fScale = pScales->m_fUnk0C;
+    m_aEntries[1].m_fScale = pScales->m_fIconScale1;
     m_aEntries[2].m_iPlayer = 0;
-    m_aEntries[2].m_fScale = pScales->m_fUnk08;
+    m_aEntries[2].m_fScale = pScales->m_fIconScale2;
     m_aEntries[3].m_iPlayer = 2;
-    m_aEntries[3].m_fScale = pScales->m_fUnk14;
+    m_aEntries[3].m_fScale = pScales->m_fIconScale3;
     Init();
 }
 

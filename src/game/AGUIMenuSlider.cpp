@@ -168,7 +168,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_fKnobMin = fKnobStart;
     m_fKnobMax = fWidth;
 
-    TFLOAT fLabelWidth = a_pRecord->m_fBarWidth * AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
+    TFLOAT fLabelWidth = a_pRecord->m_fBarWidth * AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
     m_pLabelHolder = new T2GUIRectangle();
     m_pLabelHolder->Create(fLabelWidth, fHeight);
     m_pLabelHolder->m_iColour = 0;
@@ -195,7 +195,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pLabelHolder->AddChildTail(m_pLabel);
 
     m_pValueHolder = new T2GUIRectangle();
-    m_pValueHolder->Create(a_pRecord->m_fBarWidth * (1.0f - AHudData::ms_pSingleton->m_pMenu->m_fUnk08), fHeight);
+    m_pValueHolder->Create(a_pRecord->m_fBarWidth * (1.0f - AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth), fHeight);
     m_pValueHolder->m_iColour = 0;
     m_pValueHolder->SetAttachment(5, 5);
     m_pValueHolder->m_uiFlags |= 1;

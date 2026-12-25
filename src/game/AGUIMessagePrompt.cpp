@@ -34,7 +34,7 @@ AGUIMessagePrompt::AGUIMessagePrompt()
     m_pFont = AMenuFont::ms_pSingleton;
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fUnk28;
+    TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
     m_pTextBox = new AGUIText();
     m_pTextBox->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
     m_pTextBox->SetEnabled(1);

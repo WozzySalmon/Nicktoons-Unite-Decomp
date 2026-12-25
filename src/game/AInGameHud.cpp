@@ -96,13 +96,13 @@ AInGameHud::AInGameHud()
     pRoot->GetDimensions(fWidth, fHeight);
 
     m_pRoot = new T2GUIElement();
-    m_pRoot->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk13C, AHudData::ms_pSingleton->m_pBars->m_fUnk140);
+    m_pRoot->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fRootWidth, AHudData::ms_pSingleton->m_pBars->m_fRootHeight);
     m_pRoot->SetAttachment(6, 6);
     m_pRoot->m_uiVisibilityMask = 1;
     pRoot->AddChildTail(m_pRoot);
 
     m_pHudLayer = new T2GUIElement();
-    m_pHudLayer->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk21C, AHudData::ms_pSingleton->m_pBars->m_fUnk220);
+    m_pHudLayer->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fHudLayerWidth, AHudData::ms_pSingleton->m_pBars->m_fHudLayerHeight);
     m_pHudLayer->SetAttachment(2, 2);
     m_pHudLayer->m_uiVisibilityMask = 1;
     pRoot->AddChildTail(m_pHudLayer);
@@ -110,7 +110,7 @@ AInGameHud::AInGameHud()
     InitWeaponIcons();
     InitCharacterIcons();
     ScaleRoot(AHudData::ms_pSingleton->m_pBars->m_fHudScale);
-    MoveRoot(AHudData::ms_pSingleton->m_pBars->m_fUnk144, AHudData::ms_pSingleton->m_pBars->m_fUnk148);
+    MoveRoot(AHudData::ms_pSingleton->m_pBars->m_fRootX, AHudData::ms_pSingleton->m_pBars->m_fRootY);
 }
 
 AInGameHud::~AInGameHud()

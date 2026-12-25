@@ -82,18 +82,18 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumber->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszNumber, 1.0f));
     m_pNumber->SetAttachment(4, 4);
     m_pNumber->SetFlag(1, TTRUE);
-    m_pNumber->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
-    m_pNumber->m_fAlphaDelay = pBlock->m_fUnk174;
-    m_pNumber->m_fAlphaSpeed = pBlock->m_fUnk16C;
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1A4, pBlock->m_fUnk1A8, pBlock->m_fUnk1AC, 1.0f);
+    m_pNumber->m_oTransform.Scale(pBlock->m_fLivesScale, pBlock->m_fLivesScale);
+    m_pNumber->m_fAlphaDelay = pBlock->m_fLivesFadeDelay;
+    m_pNumber->m_fAlphaSpeed = pBlock->m_fLivesFadeSpeed;
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fLivesFlashRed, pBlock->m_fLivesFlashGreen, pBlock->m_fLivesFlashBlue, 1.0f);
     m_pNumber->m_uiBaseColour = uiColour;
     m_pNumber->m_uiColourNow = uiColour;
-    m_pNumber->m_fColourSpeed = pBlock->m_fUnk1B0;
+    m_pNumber->m_fColourSpeed = pBlock->m_fLivesFlashSpeed;
     TFLOAT fUnusedW, fUnusedH;
     m_pNumber->GetDimensions(fUnusedW, fUnusedH);
-    m_pNumber->SetPulseLimits(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
-    m_pNumber->m_fPulseSpeed = pBlock->m_fUnk1B4;
-    m_pNumber->m_fRestScale = pBlock->m_fUnk18C;
+    m_pNumber->SetPulseLimits(pBlock->m_fLivesPulseStop, pBlock->m_fLivesPulseMin, pBlock->m_fLivesPulseMax);
+    m_pNumber->m_fPulseSpeed = pBlock->m_fLivesPulseSpeed;
+    m_pNumber->m_fRestScale = pBlock->m_fLivesScale;
     m_pNumber->m_iPulseStops = 1;
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
@@ -102,14 +102,14 @@ AHudLivesCounter::AHudLivesCounter()
     m_pPicture->SetAttachment(4, 4);
     m_pPicture->SetPicture(pEntry);
     m_pPicture->SetFlag(1, TTRUE);
-    m_pPicture->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fUnk174;
-    m_pPicture->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnk16C;
+    m_pPicture->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fLivesFadeDelay;
+    m_pPicture->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fLivesFadeSpeed;
     TFLOAT fW, fH;
     m_pPicture->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
 
     m_pNumberHolder = new T2GUIRectangle();
-    m_pNumberHolder->Create(fW * pBlock->m_fUnk194, fH);
+    m_pNumberHolder->Create(fW * pBlock->m_fLivesHolderWidth, fH);
     m_pNumberHolder->SetAttachment(3, 3);
     m_pNumberHolder->m_iColour = 0;
     m_pNumberHolder->SetFlag(1, TTRUE);
@@ -173,8 +173,8 @@ void AHudLivesCounter::StartFades()
 
 void AHudLivesCounter::SetFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pPicture->m_fMaxAlpha = a_fUnk;
-    m_pNumber->m_fMaxAlpha = a_fUnk;
+    m_pPicture->m_fTargetAlpha = a_fUnk;
+    m_pNumber->m_fTargetAlpha = a_fUnk;
 }
 
 void AHudLivesCounter::SetTextColour(TUINT32 a_uiColour)

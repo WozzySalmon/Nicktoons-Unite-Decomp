@@ -30,21 +30,21 @@ ACrockerBossBar::ACrockerBossBar(ANTWorldEntity *a_pOwner)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pCrocker;
-    oRecord.m_p1C = pUnk->m_pUnk20;
-    oRecord.m_p20 = pUnk->m_pUnk24;
-    oRecord.m_p0C = pUnk->m_pUnk08;
-    oRecord.m_p10 = pUnk->m_pUnk0C;
-    oRecord.m_p14 = pUnk->m_pUnk10;
-    oRecord.m_p18 = pUnk->m_pUnk14;
+    oRecord.m_p1C = pUnk->m_pPictureX;
+    oRecord.m_p20 = pUnk->m_pPictureY;
+    oRecord.m_p0C = pUnk->m_pTextX;
+    oRecord.m_p10 = pUnk->m_pTextY;
+    oRecord.m_p14 = pUnk->m_pShadowX;
+    oRecord.m_p18 = pUnk->m_pShadowY;
     oRecord.m_p08 = ATitleFont::ms_pValue;
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xED);
     oRecord.m_p04 = "Crocker";
     ::SetRecord(this, oRecord);
     ABossBarRect oRect(0, 0, 0, 0);
-    oRect.m_iX = (TINT)pUnk->m_pUnk00;
-    oRect.m_iY = (TINT)pUnk->m_pUnk04;
-    oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
-    oRect.m_iHeight = (TINT)pUnk->m_pUnk14;
+    oRect.m_iX = (TINT)pUnk->m_pBarX;
+    oRect.m_iY = (TINT)pUnk->m_pBarY;
+    oRect.m_iWidth = (TINT)pUnk->m_pBarWidth;
+    oRect.m_iHeight = (TINT)pUnk->m_pShadowY;
     SetRect(this, oRect);
 }
 

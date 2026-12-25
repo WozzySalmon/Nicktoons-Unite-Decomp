@@ -13,12 +13,12 @@ struct TUnk80195B58Data {
     };
     TFLOAT m_fUnk4; // 0x04: minimum target distance for its slot 14
     TFLOAT m_fUnk8; // 0x08: maximum target distance for its slot 14
-    TFLOAT m_fUnkC;      // 0x0C
-    TFLOAT m_fUnk10;     // 0x10
-    TFLOAT m_fUnk14;     // 0x14
-    TFLOAT m_fUnk18;     // 0x18
-    TFLOAT m_fUnk1C;     // 0x1C
-    TFLOAT m_fUnk20;     // 0x20
+    TFLOAT m_fMaxWait;      // 0x0C
+    TFLOAT m_fMinWait;     // 0x10
+    TFLOAT m_fExtraWait;     // 0x14
+    TFLOAT m_fMaxWait2;     // 0x18
+    TFLOAT m_fMinWait2;     // 0x1C
+    TFLOAT m_fMissileTime;     // 0x20
 };
 
 struct AMiniFleabotData {

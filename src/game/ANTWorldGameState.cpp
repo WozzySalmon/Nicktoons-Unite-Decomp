@@ -59,12 +59,12 @@ TBOOL ANickToonsWorldState::HandleCameraSticks(const TInputInterface::InputEvent
     TUnk7F06F36C oAxes = GetStickAxes(this, a_pEvent, 0x1001A);
     TFLOAT fScale = lbl_800529CC[0];
 
-    m_pViewport->TurnCamera(oAxes.m_fUnk0 * fScale);
-    m_pViewport->TiltCamera(-(oAxes.m_fUnk4 * fScale));
+    m_pViewport->TurnCamera(oAxes.m_fX * fScale);
+    m_pViewport->TiltCamera(-(oAxes.m_fY * fScale));
 
     oAxes = GetStickAxes(this, a_pEvent, 0x10019);
-    m_pViewport->MoveForward(oAxes.m_fUnk4 * fScale);
-    m_pViewport->MoveRight(oAxes.m_fUnk0 * fScale);
+    m_pViewport->MoveForward(oAxes.m_fY * fScale);
+    m_pViewport->MoveRight(oAxes.m_fX * fScale);
 
     return TFALSE;
 }
@@ -74,8 +74,8 @@ TUnk7F06F36C ANickToonsWorldState::GetStickAxes(ANTWorldGameState *a_pState,
                                                     TINT a_iDoodad)
 {
     TUnk7F06F36C oAxes;
-    oAxes.m_fUnk0 = a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 0);
-    oAxes.m_fUnk4 = -a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 1);
+    oAxes.m_fX = a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 0);
+    oAxes.m_fY = -a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 1);
     return oAxes;
 }
 

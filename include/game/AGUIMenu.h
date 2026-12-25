@@ -29,14 +29,14 @@ class TUnk8019565C3C {
 public:
     TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
     TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
-    TFLOAT m_fUnk20, m_fUnk24, m_fUnk28, m_fUnk2C;
-    TFLOAT m_fUnk30, m_fUnk34, m_fUnk38, m_fUnk3C;
-    TFLOAT m_fUnk40, m_fUnk44, m_fUnk48, m_fUnk4C;
-    TFLOAT m_fUnk50, m_fUnk54, m_fUnk58, m_fUnk5C, m_fUnk60;
-    TFLOAT m_fUnk64, m_fUnk68, m_fUnk6C, m_fUnk70, m_fUnk74, m_fUnk78;
+    TFLOAT m_fUnk20, m_fUnk24, m_fTextRed, m_fTextGreen;
+    TFLOAT m_fTextBlue, m_fSelectedTextRed, m_fSelectedTextGreen, m_fSelectedTextBlue;
+    TFLOAT m_fSlotWidth, m_fTextScale, m_fSelectedTextScale, m_fUnk4C;
+    TFLOAT m_fUnk50, m_fNameScale, m_fAlpha, m_fSecondTextScale, m_fMenuMargin;
+    TFLOAT m_fNameOffsetX, m_fLeftPart, m_fPulseSpeed, m_fPulseMin, m_fPulseMax, m_fPulseStop;
     TFLOAT m_fSaveSlotSpin; // 0x7C: the save slot entry's picture's turning speed
-    TFLOAT m_fUnk80;
-    TFLOAT m_fUnk84;             // 0x84: the save slot entry's frame's 0xA8
+    TFLOAT m_fExtraHeight;
+    TFLOAT m_fBorderScale;             // 0x84: the save slot entry's frame's 0xA8
     TFLOAT m_afSaveSlotGlow[3];         // 0x88: its glow colour (red, green, blue, 0 to 1)
 };
 

@@ -57,7 +57,7 @@ void AWalkerBehaviour::SelectSchedule()
     UpdateEnvironment();
     SetSelectedEnemy(ChooseEnemy());
 
-    switch (((TUnk7F0F5E48 *)m_pOwner)->m_iUnkAB8) {
+    switch (((TUnk7F0F5E48 *)m_pOwner)->m_iPhase) {
     case 1:
         if (m_oFlags20.IsSet(0) && GetSelectedEnemy() != TNULL) {
             TVector4 oTarget;
@@ -74,7 +74,7 @@ void AWalkerBehaviour::SelectSchedule()
                     iTask = 0x56;
                 } else {
                     iTask = 0x58;
-                    if (((TUnk7F0F5E48 *)m_pOwner)->m_iUnkA5C >= g_pBossData->m_pTuning->m_iUnk00)
+                    if (((TUnk7F0F5E48 *)m_pOwner)->m_iHitCount >= g_pBossData->m_pTuning->m_iUnk00)
                         iTask = 0x56;
                 }
             }

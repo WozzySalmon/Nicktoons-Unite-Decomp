@@ -63,7 +63,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
     TINT iRootW = (TINT)fRootW;
-    TWalkerLayout *pLayout = (TWalkerLayout *)AHudData::ms_pSingleton->m_pUnk04;
+    TWalkerLayout *pLayout = (TWalkerLayout *)AHudData::ms_pSingleton->m_pWalker;
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
     m_pBackgroundTop = new AGUIPicture();

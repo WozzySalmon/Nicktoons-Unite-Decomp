@@ -18,9 +18,9 @@ struct TUnk80195B4C00 {
 };
 
 struct TUnk80195B4C {
-    TUnk80195B4C00 *m_pUnk0;   // 0x00
-    AGoddardISDData *m_pUnk4;   // 0x04
-    AGoddardISDData *m_pUnk8;   // 0x08
+    TUnk80195B4C00 *m_pTuning;   // 0x00
+    AGoddardISDData *m_pWaitTimes;   // 0x04
+    AGoddardISDData *m_pRanges;   // 0x08
 };
 
 extern TUnk80195B4C *g_pGoddardISDData __asm__("g_pGoddardISDData");

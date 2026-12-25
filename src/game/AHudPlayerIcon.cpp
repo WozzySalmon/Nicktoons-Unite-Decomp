@@ -85,7 +85,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pPortrait->SetAttachment(4, 7);
     m_pPortrait->SetPicture(pEntry);
     m_pPortrait->m_uiFlags |= 1;
-    m_pPortrait->SetTransform(pBlock->m_fUnk48, pBlock->m_fUnk44, 0.0f);
+    m_pPortrait->SetTransform(pBlock->m_fPortraitX, pBlock->m_fPortraitY, 0.0f);
     m_pPortrait->m_oTransform.Scale(a_fScale, a_fScale);
 
     m_pPortrait2 = new AGUIFadingPicture();
@@ -93,7 +93,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pPortrait2->SetAttachment(4, 7);
     m_pPortrait2->SetPicture(pEntry);
     m_pPortrait2->m_uiFlags |= 1;
-    m_pPortrait2->SetTransform(pBlock->m_fUnk48 - pBlock->m_fUnk50, pBlock->m_fUnk44 + pBlock->m_fUnk54, 0.0f);
+    m_pPortrait2->SetTransform(pBlock->m_fPortraitX - pBlock->m_fPortraitShadowX, pBlock->m_fPortraitY + pBlock->m_fPortraitShadowY, 0.0f);
     m_pPortrait2->m_oTransform.Scale(a_fScale, a_fScale);
     m_pPortrait2->m_oPicture.m_iColour = 0xFF;
 

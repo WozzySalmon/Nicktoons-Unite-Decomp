@@ -66,22 +66,22 @@ void AInGamePlayerScreen::Open()
     if (m_iMode == 0) {
         RebuildMenu(4);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15D), TNULL, &m_pSelf, pFont, 5.0f,
-                             pColours->m_fUnkB4);
+                             pColours->m_fPlayerMenuWidth1);
         m_pMenu->SetEntryColour(0, uiColour, 1);
-        m_pMenu->AddTextEntry(m_wszPlayerName, TNULL, &m_pSelf, pFont, pColours->m_fPlayerNameScale, pColours->m_fUnkB4);
+        m_pMenu->AddTextEntry(m_wszPlayerName, TNULL, &m_pSelf, pFont, pColours->m_fPlayerNameScale, pColours->m_fPlayerMenuWidth1);
         m_pMenu->SetEntryColour(1, uiColour, 1);
         if (iSound != -1)
             AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     } else if (m_iMode == 2) {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
-                             pColours->m_fUnkB8);
+                             pColours->m_fPlayerMenuWidth2);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         AMusicManager::ms_pSingleton->Play(0x25, 1.0f, -1.0f);
     } else {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
-                             pColours->m_fUnkBC);
+                             pColours->m_fPlayerMenuWidth3);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         if (iSound != -1)
             AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
@@ -93,11 +93,11 @@ void AInGamePlayerScreen::Open()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))OnEntry0, &m_pSelf,
                          AMenuFont::ms_pUnk801956C4, -1.0f, -1.0f);
     if (m_iMode == 0)
-        m_pMenu->LayOut(2, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB4, 50.0f);
+        m_pMenu->LayOut(2, pColours->m_fPlayerMenuMargin, 0.0f, pColours->m_fPlayerMenuWidth1, 50.0f);
     else if (m_iMode == 2)
-        m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB8, 50.0f);
+        m_pMenu->LayOut(1, pColours->m_fPlayerMenuMargin, 0.0f, pColours->m_fPlayerMenuWidth2, 50.0f);
     else
-        m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkBC, 50.0f);
+        m_pMenu->LayOut(1, pColours->m_fPlayerMenuMargin, 0.0f, pColours->m_fPlayerMenuWidth3, 50.0f);
     m_pMenu->Show(0);
     {
         T2GUITransform &rTransform = m_pMenu->m_pHighlightBar->m_oTransform;
@@ -111,9 +111,9 @@ void AInGamePlayerScreen::Open()
     m_pMessage = new AGUIFadingText();
     m_pMessage->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
     m_pMessage->SetBaseColour(Unk7F211480Colour(pColours->m_afPauseMessageColour[0], pColours->m_afPauseMessageColour[1], pColours->m_afPauseMessageColour[2], 1.0f));
-    m_pMessage->m_fAlphaSpeed = pColours->m_fUnkAC;
-    m_pMessage->m_fAlphaDelay = pColours->m_fUnkB0;
-    m_pMessage->m_fMaxAlpha = 1.0f;
+    m_pMessage->m_fAlphaSpeed = pColours->m_fPlayerMessageFadeSpeed;
+    m_pMessage->m_fAlphaDelay = pColours->m_fPlayerMessageFadeDelay;
+    m_pMessage->m_fTargetAlpha = 1.0f;
     m_pMessage->m_iPulseStops = 1;
     m_pMessage->m_uiFlags &= ~1;
     {

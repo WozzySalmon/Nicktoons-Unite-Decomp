@@ -376,7 +376,7 @@ void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 0x65:
         if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 1) {
             AAnimatableObject *pAnim = m_pAnimD0;
-            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pMiniFleabotData->m_pTuning->m_fUnk20);
+            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pMiniFleabotData->m_pTuning->m_fMissileTime);
         }
         break;
     }

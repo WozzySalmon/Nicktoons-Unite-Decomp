@@ -85,9 +85,9 @@ void AInGameQuitScreen::Open()
     m_pPictures->AddChildTail(m_pControllerPicture);
 
     TFLOAT fMin = 0.0f;
-    TFLOAT fY = fRowH + AHudData::ms_pSingleton->m_pMenu->m_fUnkE0 - fEntryH + fPicH;
+    TFLOAT fY = fRowH + AHudData::ms_pSingleton->m_pMenu->m_fQuitMenuExtraHeight - fEntryH + fPicH;
     fY = TMath::Max(fMin, fY);
-    m_pMenu->LayOut(0, fMin, fY, AHudData::ms_pSingleton->m_pMenu->m_fUnkE4, pColours->m_fUnk164);
+    m_pMenu->LayOut(0, fMin, fY, AHudData::ms_pSingleton->m_pMenu->m_fQuitMenuWidth, pColours->m_fQuitTitleWidth);
     TFLOAT fMenuW, fMenuH;
     m_pMenu->m_pHighlightBar->GetDimensions(fMenuW, fMenuH);
     m_pBar->SetDimensions(fMenuW * pColours->m_fBarWidthScale, fEntryH);
@@ -100,7 +100,7 @@ void AInGameQuitScreen::Open()
     m_iHintText = 3;
     T2GUITransform &rMenu = m_pMenu->m_pHighlightBar->m_oTransform;
     rMenu.SetTranslation(rMenu.m_aVectors[2].x, rMenu.m_aVectors[2].y + pColours->m_fMenuOffsetY);
-    m_pMenu->MoveHint(-pColours->m_fUnk15C);
+    m_pMenu->MoveHint(-pColours->m_fQuitHintOffset);
     TUINT32 uiTitle = (TINT)(pColours->m_afQuitSubtitleColour[0] * 255.0f) << 24 | (TINT)(pColours->m_afQuitSubtitleColour[1] * 255.0f) << 16 |
                       (TINT)(pColours->m_afQuitSubtitleColour[2] * 255.0f) << 8 | 0xFF;
     m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fSubtitleScale);

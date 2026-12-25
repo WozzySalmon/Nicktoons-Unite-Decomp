@@ -465,7 +465,7 @@ void AGUIMenu::MoveHint(TFLOAT a_fUnk)
 
 void AGUIMenu::SetScrollText(const AButtonHintTexts *a_pData)
 {
-    AButtonHintRow *pText = new AButtonHintRow(*a_pData, AHudData::ms_pSingleton->m_pMenu->m_fUnk1C);
+    AButtonHintRow *pText = new AButtonHintRow(*a_pData, AHudData::ms_pSingleton->m_pMenu->m_fHintScale);
     m_pHintRow = pText;
     pText->SetAttachment(4, 1);
     m_pHighlightBar->AddChildTail(m_pHintRow);
@@ -473,7 +473,7 @@ void AGUIMenu::SetScrollText(const AButtonHintTexts *a_pData)
     m_pHighlightBar->GetDimensions(fWidth, fHeight);
     TFLOAT fX, fY;
     m_pHighlightBar->m_oTransform.GetTranslation(fX, fY);
-    m_pHintRow->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + AHudData::ms_pSingleton->m_pMenu->m_fUnk14 +
+    m_pHintRow->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + AHudData::ms_pSingleton->m_pMenu->m_fHintY +
                                                   AHudData::ms_pSingleton->m_pMenu->m_fUnk18);
 }
 
@@ -492,7 +492,7 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     m_pTitleBox->m_iColour = a_uiColour;
     TFLOAT fWidth, fHeight;
     m_pTitleBox->GetDimensions(fWidth, fHeight);
-    m_pTitleBar->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fUnk44);
+    m_pTitleBar->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fTitleBarHeight);
     m_pTitleBar->AddChildTail(m_pTitleBox);
     m_pTitleBar->m_iColour = 0;
     T2GUIRectangle *pPicture = m_pTitleBar;

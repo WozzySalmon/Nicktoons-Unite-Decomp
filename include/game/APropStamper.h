@@ -12,12 +12,12 @@ class APropStamper : public AWorldPropAnimated {
 
 public:
     struct TUnk1B8 {
-        TBOOL operator==(const TUnk1B8 &a_rOther) const { return m_pUnk0 == a_rOther.m_pUnk0; }
+        TBOOL operator==(const TUnk1B8 &a_rOther) const { return m_pEntity == a_rOther.m_pEntity; }
 
-        ANTWorldEntity *m_pUnk0; // 0x0
+        ANTWorldEntity *m_pEntity; // 0x0
         TUINT8 m_aUnk4[0xC];     // 0x4
-        TVector4 m_vUnk10;       // 0x10
-        TFLOAT m_fUnk20;         // 0x20
+        TVector4 m_vTargetPosition;       // 0x10
+        TFLOAT m_fDelay;         // 0x20
         TUINT8 m_aUnk24[0xC];    // 0x24
     };
 

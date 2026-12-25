@@ -95,7 +95,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         break;
     case 1: {
         if (m_iDropped == 1)
-            m_vVelocity.y += a_fDeltaTime * APopperData::ms_pSingleton->m_pTuning->m_fUnk20;
+            m_vVelocity.y += a_fDeltaTime * APopperData::ms_pSingleton->m_pTuning->m_fMineGravity;
         else
             m_vVelocity.y += a_fDeltaTime * 17.0f;
 
@@ -305,7 +305,7 @@ void AProjectilePopperMine::Finish()
 void AProjectilePopperMine::CheckTargetsNear()
 {
     TFLOAT fRange = m_iDropped == 0 ? APopperData::ms_pSingleton->m_pTuning->m_fUnk8
-                                  : APopperData::ms_pSingleton->m_pTuning->m_fUnkC;
+                                  : APopperData::ms_pSingleton->m_pTuning->m_fDroppedMineRange;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, fRange, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -347,7 +347,7 @@ void AProjectilePopperMine::HitCharactersNearby()
     TINT iType = static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed ? 0x33 : 0x4F;
     TVector4 v(m_vPosition);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, APopperData::ms_pSingleton->m_pTuning->m_fUnk10,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, APopperData::ms_pSingleton->m_pTuning->m_fMineRadius,
             &uiCount, 0, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {

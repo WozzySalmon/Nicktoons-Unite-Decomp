@@ -8,19 +8,19 @@
 // int and two floats, the third two floats at 0 and 0x10 and two ints at
 // 0x8 and 0xC.
 struct TUnk80195B64A {
-    TINT m_iUnk0;    // 0x0
+    TINT m_iMaxAttacks;    // 0x0
     TFLOAT m_fUnk4;  // 0x4
-    TFLOAT m_fUnk8;  // 0x8
+    TFLOAT m_fCloseDistance;  // 0x8
     TFLOAT m_fUnkC;  // 0xC: APhaseSoldier
-    TFLOAT m_fUnk10; // 0x10: APhaseSoldier's slot 121 stores it
+    TFLOAT m_fHitCooldown; // 0x10: APhaseSoldier's slot 121 stores it
 };
 
 struct TUnk80195B64B {
-    TFLOAT m_fUnk0;  // 0x0: APhaseSoldier's slot 11 passes it to AEnemy's slot 173
-    TFLOAT m_fUnk4;  // 0x4: an angle (APhaseSoldier's slot 11)
+    TFLOAT m_fMeleeRange;  // 0x0: APhaseSoldier's slot 11 passes it to AEnemy's slot 173
+    TFLOAT m_fMeleeAngle;  // 0x4: an angle (APhaseSoldier's slot 11)
     TINT m_iUnk8;    // 0x8
     TINT m_iUnkC;    // 0xC
-    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fPreferredRange; // 0x10
 };
 
 struct APhaseSoldierData {

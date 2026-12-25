@@ -77,14 +77,14 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pPicture1->SetAttachment(0, 0);
     m_pPicture1->SetPicture(pEntry);
     m_pPicture1->Show();
-    m_pPicture1->m_fAlphaDelay = pBlock->m_fUnkB0;
-    m_pPicture1->m_fAlphaSpeed = pBlock->m_fUnkB4;
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
+    m_pPicture1->m_fAlphaDelay = pBlock->m_fBarFadeDelay;
+    m_pPicture1->m_fAlphaSpeed = pBlock->m_fBarFadeSpeed;
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fBarFlashRed, pBlock->m_fBarFlashGreen, pBlock->m_fBarFlashBlue, 1.0f);
     m_pPicture1->m_uiBaseColour = uiColour;
     m_pPicture1->m_uiColourNow = uiColour;
     m_pPicture1->m_uiTargetColour = 0xFF;
-    m_pPicture1->m_fColourSpeed = pBlock->m_fUnkD0;
-    m_pPicture1->m_fColourDelay = pBlock->m_fUnkCC;
+    m_pPicture1->m_fColourSpeed = pBlock->m_fBarFlashSpeed;
+    m_pPicture1->m_fColourDelay = pBlock->m_fBarFlashDelay;
     m_pPicture1->m_pOwner = this;
 
     m_pPicture2 = new AGUIFadingPicture();
@@ -92,13 +92,13 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pPicture2->SetAttachment(0, 0);
     m_pPicture2->SetPicture(pEntry);
     m_pPicture2->Show();
-    m_pPicture2->m_fAlphaDelay = pBlock->m_fUnkB0;
-    m_pPicture2->m_fAlphaSpeed = pBlock->m_fUnkB4;
-    uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
+    m_pPicture2->m_fAlphaDelay = pBlock->m_fBarFadeDelay;
+    m_pPicture2->m_fAlphaSpeed = pBlock->m_fBarFadeSpeed;
+    uiColour = Unk7F211480Colour(pBlock->m_fBarFlashRed, pBlock->m_fBarFlashGreen, pBlock->m_fBarFlashBlue, 1.0f);
     m_pPicture2->m_uiBaseColour = uiColour;
     m_pPicture2->m_uiColourNow = uiColour;
-    m_pPicture2->m_fColourSpeed = pBlock->m_fUnkD0;
-    m_pPicture2->m_fColourDelay = pBlock->m_fUnkCC;
+    m_pPicture2->m_fColourSpeed = pBlock->m_fBarFlashSpeed;
+    m_pPicture2->m_fColourDelay = pBlock->m_fBarFlashDelay;
 
     m_pHolder2 = new T2GUIRectangle();
     m_pHolder2->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
@@ -117,7 +117,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pHolder1->AddChildTail(m_pPicture1);
     AddChildTail(m_pHolder1);
     m_pHolder1->GetDimensions(fW, fH);
-    Unk7F2AC9D8(fW * pBlock->m_fUnk74, fH);
+    Unk7F2AC9D8(fW * pBlock->m_fBarHolderWidth, fH);
     Show();
 }
 
@@ -237,13 +237,13 @@ void AHudIcon::SetIconFadesRunning(TINT a_iRunning)
 void AHudIcon::SetFrontFadeSpeed(TFLOAT a_fUnk)
 {
     if (m_pPicture1)
-        m_pPicture1->m_fMaxAlpha = a_fUnk;
+        m_pPicture1->m_fTargetAlpha = a_fUnk;
 }
 
 void AHudIcon::SetBackFadeSpeed(TFLOAT a_fUnk)
 {
     if (m_pPicture2)
-        m_pPicture2->m_fMaxAlpha = a_fUnk;
+        m_pPicture2->m_fTargetAlpha = a_fUnk;
 }
 
 void AHudIcon::StartIconFades()

@@ -99,7 +99,7 @@ APhaseSoldier::APhaseSoldier()
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
-    pChar->m_fSpeed = g_pPhaseSoldierData->m_pTuning->m_fUnk8;
+    pChar->m_fSpeed = g_pPhaseSoldierData->m_pTuning->m_fCloseDistance;
     pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pTuning->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
@@ -109,7 +109,7 @@ APhaseSoldier::APhaseSoldier()
     m_oEnemyFlags.Set(1, TFALSE);
     m_oEnemyFlags.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
-    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pTuning->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pTuning->m_iMaxAttacks;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
 }
@@ -158,7 +158,7 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
     if (pEnemy->GetState() == 0x41) {
-        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pAttack->m_fUnk0, Unk7F311134(g_pPhaseSoldierData->m_pAttack->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
+        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pAttack->m_fMeleeRange, Unk7F311134(g_pPhaseSoldierData->m_pAttack->m_fMeleeAngle), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iPhase != 0;
@@ -413,7 +413,7 @@ inline TBOOL APhaseSoldier::CanBeLaunched() { return TTRUE; }
 
 inline void APhaseSoldier::StartHitCooldown()
 {
-    m_fHitCooldown = g_pPhaseSoldierData->m_pTuning->m_fUnk10;
+    m_fHitCooldown = g_pPhaseSoldierData->m_pTuning->m_fHitCooldown;
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

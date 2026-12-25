@@ -84,10 +84,10 @@ AInGameOptionsScreen::~AInGameOptionsScreen()
 void AInGameOptionsScreen::Open()
 {
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
-    TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
-    TUINT32 uiColour0C = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
-    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
-    TUINT32 uiColour24 = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
+    TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afChosenColour[0], pLook->m_afChosenColour[1], pLook->m_afChosenColour[2], 1.0f);
+    TUINT32 uiColour0C = Unk7F211480Colour(pLook->m_afSelectedColour[0], pLook->m_afSelectedColour[1], pLook->m_afSelectedColour[2], 1.0f);
+    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afEnabledColour[0], pLook->m_afEnabledColour[1], pLook->m_afEnabledColour[2], 1.0f);
+    TUINT32 uiColour24 = Unk7F211480Colour(pLook->m_afDisabledColour[0], pLook->m_afDisabledColour[1], pLook->m_afDisabledColour[2], 1.0f);
     TUINT32 uiColour = Unk7F211480Colour(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
 
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x163));
@@ -100,11 +100,11 @@ void AInGameOptionsScreen::Open()
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
         oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x170);
-        oEntry.m_fPictureWidth = pLook->m_fUnk3C;
-        oEntry.m_fWidth = pLook->m_fUnk50;
-        oEntry.m_fMargin = pLook->m_fUnk4C;
-        oEntry.m_fTextScale = pLook->m_fUnk44;
-        oEntry.m_fHeightScale = pLook->m_fUnk48;
+        oEntry.m_fPictureWidth = pLook->m_fPictureWidth;
+        oEntry.m_fWidth = pLook->m_fVibrationEntryWidth;
+        oEntry.m_fMargin = pLook->m_fMargin;
+        oEntry.m_fTextScale = pLook->m_fTextScale;
+        oEntry.m_fHeightScale = pLook->m_fHeightScale;
         m_pVibrationToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
     }
 
@@ -116,11 +116,11 @@ void AInGameOptionsScreen::Open()
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
         oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x16D);
-        oEntry.m_fPictureWidth = pLook->m_fUnk3C;
-        oEntry.m_fWidth = pLook->m_fUnk40;
-        oEntry.m_fMargin = pLook->m_fUnk4C;
-        oEntry.m_fTextScale = pLook->m_fUnk44;
-        oEntry.m_fHeightScale = pLook->m_fUnk48;
+        oEntry.m_fPictureWidth = pLook->m_fPictureWidth;
+        oEntry.m_fWidth = pLook->m_fEntryWidth;
+        oEntry.m_fMargin = pLook->m_fMargin;
+        oEntry.m_fTextScale = pLook->m_fTextScale;
+        oEntry.m_fHeightScale = pLook->m_fHeightScale;
         m_pSpeakerToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
 
         AGUIMenuSliderRecord oRecord;
@@ -129,20 +129,20 @@ void AInGameOptionsScreen::Open()
         oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
         oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
         oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
-        oRecord.m_fMargin = pLook->m_fUnk4C;
+        oRecord.m_fMargin = pLook->m_fMargin;
         oRecord.m_uiUnk18 = uiColour0C;
         oRecord.m_uiKnobColour = uiColour18;
         oRecord.m_uiUnk20 = uiColour24;
         oRecord.m_uiKnobSelectedColour = uiColour30;
         oRecord.m_uiBarColour = uiColour;
-        oRecord.m_fTrackLength = AHudData::ms_pSingleton->m_pMenu->m_fUnk00;
-        oRecord.m_fBarWidth = AHudData::ms_pSingleton->m_pMenu->m_fUnk0C;
-        oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fUnk10;
-        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
+        oRecord.m_fTrackLength = AHudData::ms_pSingleton->m_pMenu->m_fTrackLength1;
+        oRecord.m_fBarWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderBarWidth;
+        oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
+        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
         oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
-        oRecord.m_fTextScale = pLook->m_fUnk44;
-        oRecord.m_fScale = pLook->m_fUnk48;
+        oRecord.m_fTextScale = pLook->m_fTextScale;
+        oRecord.m_fScale = pLook->m_fHeightScale;
         m_pSoundVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
@@ -153,20 +153,20 @@ void AInGameOptionsScreen::Open()
         oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
         oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
         oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
-        oRecord.m_fMargin = pLook->m_fUnk4C;
+        oRecord.m_fMargin = pLook->m_fMargin;
         oRecord.m_uiUnk18 = uiColour0C;
         oRecord.m_uiKnobColour = uiColour18;
         oRecord.m_uiUnk20 = uiColour24;
         oRecord.m_uiKnobSelectedColour = uiColour30;
         oRecord.m_uiBarColour = uiColour;
-        oRecord.m_fTrackLength = AHudData::ms_pSingleton->m_pMenu->m_fUnk04;
-        oRecord.m_fBarWidth = AHudData::ms_pSingleton->m_pMenu->m_fUnk0C;
-        oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fUnk10;
-        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
+        oRecord.m_fTrackLength = AHudData::ms_pSingleton->m_pMenu->m_fTrackLength2;
+        oRecord.m_fBarWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderBarWidth;
+        oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
+        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
         oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
-        oRecord.m_fTextScale = pLook->m_fUnk44;
-        oRecord.m_fScale = pLook->m_fUnk48;
+        oRecord.m_fTextScale = pLook->m_fTextScale;
+        oRecord.m_fScale = pLook->m_fHeightScale;
         m_pMusicVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 

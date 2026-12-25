@@ -112,7 +112,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 0x45:
         if ((TINT)a_pUnk == 1) {
             m_iAttackCount++;
-            if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iUnk0)
+            if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
                 m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
         } else {
             m_iAttackCount = 0;
@@ -122,7 +122,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 0x46:
         if ((TINT)a_pUnk == 0) {
             m_iAttackCount++;
-            if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iUnk0)
+            if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
                 m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
         }
         break;
@@ -191,13 +191,13 @@ TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TF
     TUnk80195B64B *pData = g_pPhaseSoldierData->m_pAttack;
     switch (a_iUnk) {
     case 0x13:
-        *a_pf1 = pData->m_fUnk10;
-        *a_pf2 = pData->m_fUnk10;
+        *a_pf1 = pData->m_fPreferredRange;
+        *a_pf2 = pData->m_fPreferredRange;
         *a_pf3 = 0.5f;
         return 1;
     case 0x11:
         *a_pf1 = 0.1f;
-        *a_pf2 = pData->m_fUnk0;
+        *a_pf2 = pData->m_fMeleeRange;
         *a_pf3 = 0.5f;
         return 1;
     default:
@@ -241,7 +241,7 @@ TBOOL APhaseSoldierBehaviour::IsEnemyClose()
 {
     AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
     if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
-        TFLOAT f = g_pPhaseSoldierData->m_pBehaviour->m_fUnk8;
+        TFLOAT f = g_pPhaseSoldierData->m_pBehaviour->m_fCloseDistance;
         APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;
         APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
     }

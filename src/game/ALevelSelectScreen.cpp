@@ -167,9 +167,9 @@ void ALevelSelectScreen::BuildPage()
     }
 
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
-    m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
-    m_pMenu->m_pHighlightBar->SetGlowAlpha(AHudData::ms_pSingleton->m_pMenu->m_fUnk74);
-    m_pMenu->m_pHighlightBar->SetTextAlpha(AHudData::ms_pSingleton->m_pMenu->m_fUnk74);
+    m_pMenu->LayOut(m_iSelected, pColours->m_fLevelSelectMargin, pColours->m_fLevelSelectExtraHeight, pColours->m_fLevelSelectWidth, 50.0f);
+    m_pMenu->m_pHighlightBar->SetGlowAlpha(AHudData::ms_pSingleton->m_pMenu->m_fLevelSelectAlpha);
+    m_pMenu->m_pHighlightBar->SetTextAlpha(AHudData::ms_pSingleton->m_pMenu->m_fLevelSelectAlpha);
     m_pMenu->m_pHighlightBar->m_iKeepsWidth = 1;
     CreateArrows();
     AMainMenuScreen::Open();

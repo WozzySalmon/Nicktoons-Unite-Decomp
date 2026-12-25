@@ -64,10 +64,10 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     oPicture.m_uiColour = a_rEntry.m_uiColour;
     CreatePicture(&oPicture);
 
-    TUINT32 uiColour20 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
-    TUINT32 uiColour14 = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
-    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
-    TUINT32 uiColour1C = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
+    TUINT32 uiColour20 = Unk7F211480Colour(pLook->m_afChosenColour[0], pLook->m_afChosenColour[1], pLook->m_afChosenColour[2], 1.0f);
+    TUINT32 uiColour14 = Unk7F211480Colour(pLook->m_afSelectedColour[0], pLook->m_afSelectedColour[1], pLook->m_afSelectedColour[2], 1.0f);
+    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afEnabledColour[0], pLook->m_afEnabledColour[1], pLook->m_afEnabledColour[2], 1.0f);
+    TUINT32 uiColour1C = Unk7F211480Colour(pLook->m_afDisabledColour[0], pLook->m_afDisabledColour[1], pLook->m_afDisabledColour[2], 1.0f);
     m_fEntryMargin = a_rEntry.m_fMargin;
 
     m_pValue0 = new AGUIMenuButton();

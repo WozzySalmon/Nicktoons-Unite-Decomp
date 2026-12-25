@@ -165,7 +165,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_fUnk90 = a_pRecord->m_f50;
 
     m_pLeftHalf = new T2GUIRectangle();
-    m_pLeftHalf->Create(fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk68, fHeight);
+    m_pLeftHalf->Create(fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fLeftPart, fHeight);
     m_pLeftHalf->SetAttachment(3, 3);
     m_pLeftHalf->m_iColour = 0;
     m_pLeftHalf->m_uiFlags |= 1;
@@ -196,7 +196,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pLeftHalf->AddChildTail(m_pName);
     m_pLeftHalf->AddChildTail(m_pIcon);
 
-    TFLOAT fRight = fWidth * (1.0f - AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk68);
+    TFLOAT fRight = fWidth * (1.0f - AHudData::ms_pSingleton->m_pSaveSlots->m_fLeftPart);
     m_pRightHalf = new T2GUIRectangle();
     m_pRightHalf->Create(fRight, fHeight);
     m_pRightHalf->SetAttachment(5, 5);
@@ -267,7 +267,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pRightHalf->AddChildTail(m_pRightBottom);
     m_pRightHalf->AddChildTail(m_pRightTop);
     T2GUITransform *pTransform = &m_pRightHalf->m_oTransform;
-    pTransform->SetTranslation(pTransform->m_aVectors[2].x + AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk64, pTransform->m_aVectors[2].y);
+    pTransform->SetTranslation(pTransform->m_aVectors[2].x + AHudData::ms_pSingleton->m_pSaveSlots->m_fNameOffsetX, pTransform->m_aVectors[2].y);
 
     m_pLeftFrame = new T2GUIRectangle();
     m_pLeftFrame->Create(fWidth, fHeight);
@@ -281,7 +281,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk9C->m_uiFlags |= 1;
 
     m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)g_apszFrameStyle);
-    m_pFrame->m_fBorderScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk84;
+    m_pFrame->m_fBorderScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fBorderScale;
     TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_pFrame->SetColourB(Unk7F211480Colour(pColours->m_afSaveSlotGlow[0], pColours->m_afSaveSlotGlow[1], pColours->m_afSaveSlotGlow[2], 1.0f));
     m_pUnk9C->AddChildTail(m_pFrame);
@@ -292,7 +292,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     SetEnabled(TTRUE);
     m_uiFlags |= 1;
 
-    TFLOAT fScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
+    TFLOAT fScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale;
     m_oTransform.Scale(fScale, fScale);
     TFLOAT fFrameWidth, fFrameHeight;
     m_pUnk9C->GetDimensions(fFrameWidth, fFrameHeight);
@@ -359,8 +359,8 @@ void AGUISaveSlot::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     TFLOAT fWidth, fHeight;
     m_pUnk9C->GetDimensions(fWidth, fHeight);
-    a_rfWidth = fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
-    a_rfHeight = fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
+    a_rfWidth = fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale;
+    a_rfHeight = fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale;
 }
 
 void AGUISaveSlot::UpdateEntry(TFLOAT a_fDeltaTime)
@@ -380,8 +380,8 @@ void AGUISaveSlot::SetSecondText(const TWCHAR *a_wszText)
     TFLOAT fWidth, fHeight;
     m_pTitle->GetDimensions(fWidth, fHeight);
     m_pTitle->SetDimensions(m_pTitle->m_oStyle.m_pFont->GetWidth(a_wszText, 1.0f) *
-                                AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C,
-                            fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C);
+                                AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale,
+                            fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale);
 }
 
 void AGUISaveSlot::SetUsed(TINT a_iUnk)
@@ -396,17 +396,17 @@ void AGUISaveSlot::SetUsed(TINT a_iUnk)
 
 void AGUISaveSlot::UpdatePulse(TFLOAT a_fDeltaTime)
 {
-    if (m_iShouldPulse == 1 && m_iGrowing == 0 && m_fScale < AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk78)
+    if (m_iShouldPulse == 1 && m_iGrowing == 0 && m_fScale < AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseStop)
         return;
     if (m_iGrowing == 1)
-        m_fScale += a_fDeltaTime * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk6C;
+        m_fScale += a_fDeltaTime * AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseSpeed;
     else
-        m_fScale -= a_fDeltaTime * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk6C;
-    if (m_fScale > AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk74)
+        m_fScale -= a_fDeltaTime * AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseSpeed;
+    if (m_fScale > AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseMax)
         m_iGrowing = 0;
-    if (m_fScale < AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk70)
+    if (m_fScale < AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseMin)
         m_iGrowing = 1;
-    TMath::Clip(m_fScale, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk70, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk74);
+    TMath::Clip(m_fScale, AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseMin, AHudData::ms_pSingleton->m_pSaveSlots->m_fPulseMax);
     SetEntryScale(m_fScale);
 }
 
@@ -414,7 +414,7 @@ void AGUISaveSlot::StopPulse()
 {
     m_iPulsing = 0;
     m_iGrowing = 1;
-    m_fScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
+    m_fScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale;
     SetEntryScale(m_fScale);
 }
 
@@ -483,8 +483,8 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
     m_wszText2 = TStringManager::String16Duplicate(a_pRecord->m_wszText2, -1);
     TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_fMargin = a_pRecord->m_fMargin;
-    TUINT32 uiSelected = Unk7F211480Colour(pColours->m_fUnk34, pColours->m_fUnk38, pColours->m_fUnk3C, 1.0f);
-    m_uiColour = Unk7F211480Colour(pColours->m_fUnk28, pColours->m_fUnk2C, pColours->m_fUnk30, 1.0f);
+    TUINT32 uiSelected = Unk7F211480Colour(pColours->m_fSelectedTextRed, pColours->m_fSelectedTextGreen, pColours->m_fSelectedTextBlue, 1.0f);
+    m_uiColour = Unk7F211480Colour(pColours->m_fTextRed, pColours->m_fTextGreen, pColours->m_fTextBlue, 1.0f);
     m_fAlpha = a_pRecord->m_fAlpha;
     TFLOAT fWidth = a_pRecord->m_fWidth;
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight();

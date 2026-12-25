@@ -62,11 +62,11 @@ public:
         : m_uiUnk0(a_rOther.m_uiUnk0), m_uiUnk4(a_rOther.m_uiUnk4) {}
 
     union {
-        TFLOAT m_fUnk0;  // 0x0
+        TFLOAT m_fX;  // 0x0
         TUINT32 m_uiUnk0;
     };
     union {
-        TFLOAT m_fUnk4;  // 0x4
+        TFLOAT m_fY;  // 0x4
         TUINT32 m_uiUnk4;
     };
 };

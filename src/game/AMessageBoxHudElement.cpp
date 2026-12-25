@@ -72,7 +72,7 @@ AMessageBoxHudElement::AMessageBoxHudElement()
     m_pText = TNULL;
     m_pFont2C4 = AMenuFont::ms_pSingleton;
     m_pFont2C8 = AMenuFont::ms_pUnk801956C4;
-    m_fWidth = AGUISystemView::ms_pSingleton->m_pUnk4->GetWidth() * AHudData::ms_pSingleton->m_pMessageBox->m_fUnk28;
+    m_fWidth = AGUISystemView::ms_pSingleton->m_pUnk4->GetWidth() * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
 }
 
 AMessageBoxHudElement::~AMessageBoxHudElement()
@@ -97,7 +97,7 @@ void AMessageBoxHudElement::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wsz
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_fWidth = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fUnk28;
+    m_fWidth = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
 
     m_pTitle = new AGUIText();
     m_pTitle->SetUpText(m_pFont2C4, a_wszTitle, m_fWidth);
@@ -242,14 +242,14 @@ void AMessageBoxHudElement::LayOutFrame()
     m_pTitle->GetText()->GetDimensions(fWidth, fHeight);
 
     AHudData *pData = AHudData::ms_pSingleton;
-    vTopLeft = vPos - TVector2(fWidth * 0.5f + pData->m_pMessageBox->m_fUnk20,
+    vTopLeft = vPos - TVector2(fWidth * 0.5f + pData->m_pMessageBox->m_fPaddingLeft,
                                pData->m_pMessageBox->m_fUnk18);
-    vTopRight = vPos + TVector2(fWidth * 0.5f + pData->m_pMessageBox->m_fUnk24,
+    vTopRight = vPos + TVector2(fWidth * 0.5f + pData->m_pMessageBox->m_fPaddingRight,
                                 -pData->m_pMessageBox->m_fUnk18);
-    vBottomLeft = vPos + TVector2((-fWidth * 0.5f - pData->m_pMessageBox->m_fUnk20) *
+    vBottomLeft = vPos + TVector2((-fWidth * 0.5f - pData->m_pMessageBox->m_fPaddingLeft) *
                                       pData->m_pMessageBox->m_fUnk2C,
                                   fHeight + pData->m_pMessageBox->m_fTop);
-    vBottomRight = vPos + TVector2((fWidth * 0.5f + pData->m_pMessageBox->m_fUnk24) *
+    vBottomRight = vPos + TVector2((fWidth * 0.5f + pData->m_pMessageBox->m_fPaddingRight) *
                                        pData->m_pMessageBox->m_fUnk2C,
                                    fHeight + pData->m_pMessageBox->m_fTop);
 
@@ -257,14 +257,14 @@ void AMessageBoxHudElement::LayOutFrame()
     m_oFrame.m_oBack.m_vPosition.y = 0.0f;
 
     TVector2 *pPositions = (TVector2 *)m_oFrame.m_oBack.m_pElement->m_pFloats54;
-    TVector2 v0 = vTopLeft + TVector2(-pData->m_pMessageBox->m_fUnk08,
-                                      -pData->m_pMessageBox->m_fUnk0C);
-    TVector2 v1 = vTopRight + TVector2(pData->m_pMessageBox->m_fUnk08,
-                                       -pData->m_pMessageBox->m_fUnk0C);
-    TVector2 v2 = vBottomLeft + TVector2(-pData->m_pMessageBox->m_fUnk10,
-                                         pData->m_pMessageBox->m_fUnk14);
-    TVector2 v3 = vBottomRight + TVector2(pData->m_pMessageBox->m_fUnk10,
-                                          pData->m_pMessageBox->m_fUnk14);
+    TVector2 v0 = vTopLeft + TVector2(-pData->m_pMessageBox->m_fTopOverhangX,
+                                      -pData->m_pMessageBox->m_fTopOverhangY);
+    TVector2 v1 = vTopRight + TVector2(pData->m_pMessageBox->m_fTopOverhangX,
+                                       -pData->m_pMessageBox->m_fTopOverhangY);
+    TVector2 v2 = vBottomLeft + TVector2(-pData->m_pMessageBox->m_fBottomOverhangX,
+                                         pData->m_pMessageBox->m_fBottomOverhangY);
+    TVector2 v3 = vBottomRight + TVector2(pData->m_pMessageBox->m_fBottomOverhangX,
+                                          pData->m_pMessageBox->m_fBottomOverhangY);
     pPositions[0] = v0;
     pPositions[1] = v1;
     pPositions[2] = v2;
@@ -292,10 +292,10 @@ void AMessageBoxHudElement::LayOutFrame()
     m_oFrame.m_oCorner3.m_fAngle = g_fHalfPi;
 
     // The left bar.
-    v0 = vBottomLeft + TVector2(-pData->m_pMessageBox->m_fUnk00,
-                                -pData->m_pMessageBox->m_fUnk04);
-    v2 = vTopLeft + TVector2(-pData->m_pMessageBox->m_fUnk00,
-                             pData->m_pMessageBox->m_fUnk04);
+    v0 = vBottomLeft + TVector2(-pData->m_pMessageBox->m_fSideOverhangX,
+                                -pData->m_pMessageBox->m_fSideOverhangY);
+    v2 = vTopLeft + TVector2(-pData->m_pMessageBox->m_fSideOverhangX,
+                             pData->m_pMessageBox->m_fSideOverhangY);
     m_oFrame.m_oBar1.m_vOffset = (v0 + v2) * 0.5f;
     TVector2 vLeft = v2 - v0;
     m_oFrame.m_oBar1.m_fAngle = vLeft.GetVector3XY().GetAngleBetweenVector(TVector3::VEC_NEGX);
@@ -303,20 +303,20 @@ void AMessageBoxHudElement::LayOutFrame()
     ScalePiece(&m_oFrame.m_oBar1, fBar1Scale);
 
     // The top bar.
-    v2 = vTopLeft + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fUnk00,
-                             -AHudData::ms_pSingleton->m_pMessageBox->m_fUnk04);
-    v3 = vTopRight + TVector2(-AHudData::ms_pSingleton->m_pMessageBox->m_fUnk00,
-                              -AHudData::ms_pSingleton->m_pMessageBox->m_fUnk04);
+    v2 = vTopLeft + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangX,
+                             -AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangY);
+    v3 = vTopRight + TVector2(-AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangX,
+                              -AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangY);
     m_oFrame.m_oBar0.m_vOffset = (v2 + v3) * 0.5f;
     m_oFrame.m_oBar0.m_fAngle = 0.0f;
     TFLOAT fBar0Scale = TMath::Abs((v3 - v2).Magnitude()) / m_oFrame.m_oBar0.m_fSectionWidth;
     ScalePiece(&m_oFrame.m_oBar0, fBar0Scale);
 
     // The right bar.
-    v3 = vTopRight + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fUnk00,
-                              AHudData::ms_pSingleton->m_pMessageBox->m_fUnk04);
-    v1 = vBottomRight + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fUnk00,
-                                 -AHudData::ms_pSingleton->m_pMessageBox->m_fUnk04);
+    v3 = vTopRight + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangX,
+                              AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangY);
+    v1 = vBottomRight + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangX,
+                                 -AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangY);
     m_oFrame.m_oBar3.m_vOffset = (v3 + v1) * 0.5f;
     TVector2 vRight = v3 - v1;
     m_oFrame.m_oBar3.m_fAngle = vRight.GetVector3XY().GetAngleBetweenVector(TVector3::VEC_NEGX);
@@ -324,10 +324,10 @@ void AMessageBoxHudElement::LayOutFrame()
     ScalePiece(&m_oFrame.m_oBar3, fBar3Scale);
 
     // The bottom bar.
-    v0 = vBottomLeft + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fUnk00,
-                                AHudData::ms_pSingleton->m_pMessageBox->m_fUnk04);
-    v1 = vBottomRight + TVector2(-AHudData::ms_pSingleton->m_pMessageBox->m_fUnk00,
-                                 AHudData::ms_pSingleton->m_pMessageBox->m_fUnk04);
+    v0 = vBottomLeft + TVector2(AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangX,
+                                AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangY);
+    v1 = vBottomRight + TVector2(-AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangX,
+                                 AHudData::ms_pSingleton->m_pMessageBox->m_fSideOverhangY);
     m_oFrame.m_oBar2.m_vOffset = (v0 + v1) * 0.5f;
     m_oFrame.m_oBar2.m_fAngle = 0.0f;
     TFLOAT fBar2Scale = TMath::Abs((v0 - v1).Magnitude()) / m_oFrame.m_oBar2.m_fSectionWidth;
@@ -399,12 +399,12 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
 
     switch (a_iPriority) {
         case 0:
-            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fUnk30 * 255.0f) << 24) | ((TINT)(pHud->m_fUnk34 * 255.0f) << 16) |
-                                         ((TINT)(pHud->m_fUnk38 * 255.0f) << 8) | 0xFF;
+            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fBackRed1 * 255.0f) << 24) | ((TINT)(pHud->m_fBackGreen1 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fBackBlue1 * 255.0f) << 8) | 0xFF;
             break;
         case 1: {
-            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fUnk48 * 255.0f) << 24) | ((TINT)(pHud->m_fUnk4C * 255.0f) << 16) |
-                                         ((TINT)(pHud->m_fUnk50 * 255.0f) << 8) | 0xFF;
+            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fBackRed3 * 255.0f) << 24) | ((TINT)(pHud->m_fBackGreen3 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fBackBlue3 * 255.0f) << 8) | 0xFF;
             TFLOAT fWidth, fHeight;
             m_pTitle->GetDimensions(fWidth, fHeight);
             m_fTextY = fScreenHeight * 0.5f - fHeight * 0.5f - AHudData::ms_pSingleton->m_pMessageBox->m_fTop;
@@ -415,12 +415,12 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
         case 2:
         case 400:
         case 500:
-            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fUnk3C * 255.0f) << 24) | ((TINT)(pHud->m_fUnk40 * 255.0f) << 16) |
-                                         ((TINT)(pHud->m_fUnk44 * 255.0f) << 8) | 0xFF;
+            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fBackRed2 * 255.0f) << 24) | ((TINT)(pHud->m_fBackGreen2 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fBackBlue2 * 255.0f) << 8) | 0xFF;
             break;
         default:
-            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fUnk3C * 255.0f) << 24) | ((TINT)(pHud->m_fUnk40 * 255.0f) << 16) |
-                                         ((TINT)(pHud->m_fUnk44 * 255.0f) << 8) | 0xFF;
+            m_oFrame.m_oBack.m_uiColour = ((TINT)(pHud->m_fBackRed2 * 255.0f) << 24) | ((TINT)(pHud->m_fBackGreen2 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fBackBlue2 * 255.0f) << 8) | 0xFF;
             break;
     }
 

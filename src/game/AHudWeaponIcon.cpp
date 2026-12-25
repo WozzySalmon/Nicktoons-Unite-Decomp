@@ -87,14 +87,14 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pPicture1->SetAttachment(4, 4);
     m_pPicture1->SetPicture(pEntry);
     m_pPicture1->Show();
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1C4, pBlock->m_fUnk1C8, pBlock->m_fUnk1CC, 1.0f);
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fWeaponFlashRed, pBlock->m_fWeaponFlashGreen, pBlock->m_fWeaponFlashBlue, 1.0f);
     m_uiUnkD0 = uiColour;
     m_pPicture1->m_uiBaseColour = uiColour;
     m_pPicture1->m_uiColourNow = m_uiUnkD0;
-    m_pPicture1->m_fColourSpeed = pBlock->m_fUnkF8;
-    m_pPicture1->m_fColourDelay = pBlock->m_fUnk1D0;
-    m_pPicture1->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnkD8;
-    m_pPicture1->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fUnkD4;
+    m_pPicture1->m_fColourSpeed = pBlock->m_fWeaponColourSpeed;
+    m_pPicture1->m_fColourDelay = pBlock->m_fWeaponFlashDelay;
+    m_pPicture1->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fIconFadeSpeed;
+    m_pPicture1->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fIconFadeDelay;
 
     m_pPicture2 = new AGUIFadingPicture();
     TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iWeapon);
@@ -103,8 +103,8 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pPicture2->SetAttachment(4, 4);
     m_pPicture2->SetPicture(pKeyEntry);
     m_pPicture2->m_uiFlags &= ~1;
-    m_pPicture2->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnkD8;
-    m_pPicture2->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fUnkD4;
+    m_pPicture2->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fIconFadeSpeed;
+    m_pPicture2->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fIconFadeDelay;
     AddChildTail(m_pPicture1);
     AddChildTail(m_pPicture2);
     m_uiFlags |= 1;
@@ -152,8 +152,8 @@ void AHudWeaponIcon::SetWarningColour(TINT a_iMode)
 {
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     if (a_iMode == 1)
-        m_pPicture1->m_oPicture.m_iColour = (TINT)(pBlock->m_fUnkFC * 255.0f) << 24 | (TINT)(pBlock->m_fUnk100 * 255.0f) << 16 |
-                                        (TINT)(pBlock->m_fUnk104 * 255.0f) << 8 | (TINT)(m_pPicture2->GetAnimatedAlpha() * 255.0f);
+        m_pPicture1->m_oPicture.m_iColour = (TINT)(pBlock->m_fWeaponWarningRed * 255.0f) << 24 | (TINT)(pBlock->m_fWeaponWarningGreen * 255.0f) << 16 |
+                                        (TINT)(pBlock->m_fWeaponWarningBlue * 255.0f) << 8 | (TINT)(m_pPicture2->GetAnimatedAlpha() * 255.0f);
     else {
         TINT iWhite = 0xFF;
         m_pPicture1->m_oPicture.m_iColour = iWhite << 24 | iWhite << 16 | iWhite << 8 | (TINT)(m_pPicture1->GetAnimatedAlpha() * 255.0f);
@@ -162,7 +162,7 @@ void AHudWeaponIcon::SetWarningColour(TINT a_iMode)
 
 void AHudWeaponIcon::CheckWeaponTimeOut()
 {
-    if (m_fShownTime >= AHudData::ms_pSingleton->m_pBars->m_fUnkAC) {
+    if (m_fShownTime >= AHudData::ms_pSingleton->m_pBars->m_fWeaponShowTime) {
         ShowCharacterPicture(1);
         ShowWeaponPicture(0);
     }
@@ -265,8 +265,8 @@ void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)
 
 void AHudWeaponIcon::SetFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pPicture1->m_fMaxAlpha = a_fUnk;
-    m_pPicture2->m_fMaxAlpha = a_fUnk;
+    m_pPicture1->m_fTargetAlpha = a_fUnk;
+    m_pPicture2->m_fTargetAlpha = a_fUnk;
 }
 
 void AHudWeaponIcon::OnColourAnimationEnd()

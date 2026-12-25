@@ -46,7 +46,7 @@ void AConceptArtScreen::Update(TFLOAT a_fDeltaTime)
 void AConceptArtScreen::CreateCaption(AButtonHintTexts a_oText)
 {
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
-    AButtonHintRow *pCaption = new AButtonHintRow(a_oText, AHudData::ms_pSingleton->m_pMenu->m_fUnk1C);
+    AButtonHintRow *pCaption = new AButtonHintRow(a_oText, AHudData::ms_pSingleton->m_pMenu->m_fHintScale);
     m_pCaption = pCaption;
     pCaption->m_iAnchor = 7;
     pCaption->m_iPivot = 7;

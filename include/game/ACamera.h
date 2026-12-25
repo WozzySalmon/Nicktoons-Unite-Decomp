@@ -301,14 +301,14 @@ public:
 // (ints at 0x8..0x14; PlaceArrow passes their widths and heights).
 class TUnk7F01DBCCRect {
 public:
-    TFLOAT GetWidth() const { return m_iUnk10 - m_iUnk08; }
-    TFLOAT GetHeight() const { return m_iUnk14 - m_iUnk0C; }
+    TFLOAT GetWidth() const { return m_iRight - m_iLeft; }
+    TFLOAT GetHeight() const { return m_iBottom - m_iTop; }
 
     TUINT8 m_aUnk00[8]; // 0x0
-    TINT m_iUnk08;      // 0x8
-    TINT m_iUnk0C;      // 0xC
-    TINT m_iUnk10;      // 0x10
-    TINT m_iUnk14;      // 0x14
+    TINT m_iLeft;      // 0x8
+    TINT m_iTop;      // 0xC
+    TINT m_iRight;      // 0x10
+    TINT m_iBottom;      // 0x14
 };
 
 // The overlay-shadow HUD element built by fn_7F01DBCC.

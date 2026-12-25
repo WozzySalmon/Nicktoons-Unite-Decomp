@@ -100,13 +100,13 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
 
     m_pHealthIcon = new AHudHealthIcon(a_pOwner, szBar, a_iIndex);
     m_pHealthIcon->SetAttachment(3, 3);
-    m_pHealthIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk40, pBlock->m_fUnk44, pBlock->m_fUnk48, 1.0f));
-    m_pHealthIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
+    m_pHealthIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fHealthRed, pBlock->m_fHealthGreen, pBlock->m_fHealthBlue, 1.0f));
+    m_pHealthIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fBarBackRed, pBlock->m_fBarBackGreen, pBlock->m_fBarBackBlue, 1.0f));
 
     m_pEnergyIcon = new AHudEnergyIcon(a_pOwner, szBar, a_iIndex);
     m_pEnergyIcon->SetAttachment(5, 5);
-    m_pEnergyIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk4C, pBlock->m_fUnk50, pBlock->m_fUnk54, 1.0f));
-    m_pEnergyIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
+    m_pEnergyIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fEnergyRed, pBlock->m_fEnergyGreen, pBlock->m_fEnergyBlue, 1.0f));
+    m_pEnergyIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fBarBackRed, pBlock->m_fBarBackGreen, pBlock->m_fBarBackBlue, 1.0f));
     m_pBarHolder->AddChildTail(m_pHealthIcon);
     m_pBarHolder->AddChildTail(m_pEnergyIcon);
 
@@ -132,8 +132,8 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pName->SetUpText((TINT)m_pFont, wszName, m_pFont->GetWidth(wszName, 1.0f));
     m_pName->SetAttachment(a_iNameAnchor, a_iNamePivot);
     m_pName->Show();
-    m_pName->m_fAlphaDelay = pBlock->m_fUnk228;
-    m_pName->m_fAlphaSpeed = pBlock->m_fUnk22C;
+    m_pName->m_fAlphaDelay = pBlock->m_fNameFadeDelay;
+    m_pName->m_fAlphaSpeed = pBlock->m_fNameFadeSpeed;
     TBOOL bCreated = APlayerManager::IsSingletonCreated();
     if (bCreated == TTRUE && iPlayer != 4)
         m_pName->SetBaseColour(APlayerManager::ms_pSingleton->GetColour(iPlayer));
@@ -141,7 +141,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     T2GUITransform &rTrans = m_pName->m_oTransform;
     rTrans.SetTranslation(rTrans.m_aVectors[2].x + a_vNameOffset.x, rTrans.m_aVectors[2].y + a_vNameOffset.y);
     m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
-    m_pWeaponIcon->ScaleWeaponPicture(pBlock->m_fUnkF4);
+    m_pWeaponIcon->ScaleWeaponPicture(pBlock->m_fWeaponPictureScale);
     Show();
 }
 
@@ -241,14 +241,14 @@ void ACharacterHud::SetFadesRunning(TINT a_iRunning)
 void ACharacterHud::SetFadeSpeeds(TFLOAT a_fUnk)
 {
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    m_pCharacterIcon->SetFaceFadeSpeed(pBlock->m_fUnk118);
-    m_pCharacterIcon->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk11C);
-    m_pCharacterIcon->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk120);
-    m_pCharacterIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk168);
-    m_pHealthIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
-    m_pHealthIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
-    m_pEnergyIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
-    m_pEnergyIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
+    m_pCharacterIcon->SetFaceFadeSpeed(pBlock->m_fFaceAlpha);
+    m_pCharacterIcon->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fTokenAlpha);
+    m_pCharacterIcon->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fCountAlpha);
+    m_pCharacterIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fCircleAlpha);
+    m_pHealthIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
+    m_pHealthIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
+    m_pEnergyIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
+    m_pEnergyIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
     m_pWeaponIcon->SetFadeSpeed(a_fUnk);
 }
 

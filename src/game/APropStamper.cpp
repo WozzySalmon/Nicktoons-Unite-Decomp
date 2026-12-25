@@ -93,17 +93,17 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
     }
 
     for (TINT i = 0; i < m_oRespawning.Size(); i++) {
-        if (m_oRespawning.At(i).m_fUnk20 > 0.0f) {
-            m_oRespawning.At(i).m_fUnk20 -= a_fDeltaTime;
+        if (m_oRespawning.At(i).m_fDelay > 0.0f) {
+            m_oRespawning.At(i).m_fDelay -= a_fDeltaTime;
         }
-        else if (APropTransporter::MoveEntityTo(m_oRespawning.At(i).m_pUnk0, &m_oRespawning.At(i).m_vUnk10) == 1) {
-            if (m_oRespawning.At(i).m_pUnk0->IsA(&APlayerEntity::ms_oClass)) {
-                static_cast<APlayerEntity *>(m_oRespawning.At(i).m_pUnk0)->SetAIControlled(0);
+        else if (APropTransporter::MoveEntityTo(m_oRespawning.At(i).m_pEntity, &m_oRespawning.At(i).m_vTargetPosition) == 1) {
+            if (m_oRespawning.At(i).m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
+                static_cast<APlayerEntity *>(m_oRespawning.At(i).m_pEntity)->SetAIControlled(0);
             }
             m_oRespawning.Erase(m_oRespawning.Find(m_oRespawning[i]));
         }
         else {
-            m_oRespawning.At(i).m_fUnk20 = 0.5f;
+            m_oRespawning.At(i).m_fDelay = 0.5f;
         }
     }
 }

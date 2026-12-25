@@ -34,10 +34,10 @@ void AOptionsScreen::Open()
     oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x156);
     oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x157);
     oEntry.m_fPictureWidth = 450.0f;
-    oEntry.m_fWidth = pLook->m_fUnk40;
-    oEntry.m_fMargin = pLook->m_fUnk4C;
-    oEntry.m_fTextScale = pLook->m_fUnk44;
-    oEntry.m_fHeightScale = pLook->m_fUnk48;
+    oEntry.m_fWidth = pLook->m_fEntryWidth;
+    oEntry.m_fMargin = pLook->m_fMargin;
+    oEntry.m_fTextScale = pLook->m_fTextScale;
+    oEntry.m_fHeightScale = pLook->m_fHeightScale;
 
     TINT aiTexts[4] = { 0x109, 0x10A, 0x10C, 0x10D };
     for (TINT i = 0; i <= 3; i++) {

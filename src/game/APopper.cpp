@@ -327,9 +327,9 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             vVelocity.NormaliseXZ();
             m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
             if (pFrame->m_strName.GetPtr() == g_strShootRight)
-                vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fUnk14;
+                vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fMineThrowSpeed;
             else if (pFrame->m_strName.GetPtr() == g_strShootLeft)
-                vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fUnk14 + APopperData::ms_pSingleton->m_pTuning->m_fUnk14;
+                vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fMineThrowSpeed + APopperData::ms_pSingleton->m_pTuning->m_fMineThrowSpeed;
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
