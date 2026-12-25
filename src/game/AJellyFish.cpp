@@ -73,7 +73,7 @@ void AJellyFish::ProcessParams(AEntityParams *a_pProperties)
 {
     APropPlatform::ProcessParams(a_pProperties);
     m_iMoveMode = 0;
-    m_iUnk170 = 1;
+    m_iTriggered = 1;
 }
 
 void AJellyFish::SelectSchedule()
@@ -249,7 +249,7 @@ void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
     TFLOAT fOut = 0.5f;
     this->TurnToDirection(vDir, a_fDeltaTime, fOut, 0.05f, g_fPi, 0.1f, 1.0f, 18.0f);
 
-    m_pAnimD0->GetModelRef()->SetPositionAndDirection(m_vTranslation, GetFacing());
+    m_pAnimatable->GetModelRef()->SetPositionAndDirection(m_vTranslation, GetFacing());
 }
 
 void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut)
@@ -280,14 +280,14 @@ void AJellyFish::PlayStateAnimation(TINT a_iUnk)
     case 0x2E: PlayLoopingAnimation(s_strAJellyFishStunned.m_oString); break;
     case 0x2D: PlayLoopingAnimation(s_strAJellyFishZap.m_oString); break;
     case 0x31: PlayLoopingAnimation(s_strAJellyFishWalk.m_oString); break;
-    case 0x30: m_pAnimD0->PlayAnimation(s_strAJellyFishBounce.m_oString); break;
+    case 0x30: m_pAnimatable->PlayAnimation(s_strAJellyFishBounce.m_oString); break;
     }
 }
 
 TBOOL AJellyFish::PlayLoopingAnimation(const TPString8 &a_rName)
 {
-    if (m_pAnimD0->IsPlayingAnimation(a_rName) == 0) {
-        m_pAnimD0->PlayAnimation(a_rName);
+    if (m_pAnimatable->IsPlayingAnimation(a_rName) == 0) {
+        m_pAnimatable->PlayAnimation(a_rName);
         return TFALSE;
     }
     return TTRUE;
@@ -319,9 +319,9 @@ TINT AJellyFish::ChooseDestination()
 
     if (m_oEntries.Size() > 1) {
         if (m_iEntry + 1 >= m_oEntries.Size())
-            m_vMoveTo = m_oEntries.Data()[0].m_oUnk10.m_oPos;
+            m_vMoveTo = m_oEntries.Data()[0].m_oPosition.m_oPos;
         else
-            m_vMoveTo = m_oEntries.Data()[m_iEntry + 1].m_oUnk10.m_oPos;
+            m_vMoveTo = m_oEntries.Data()[m_iEntry + 1].m_oPosition.m_oPos;
         m_iWaypoint = 1;
         return 1;
     }

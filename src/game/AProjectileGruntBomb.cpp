@@ -160,7 +160,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
             m_fPhase = 1.0f;
 
         TMatrix44 oMatrix;
-        m_pShooter->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
+        m_pShooter->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
         m_vPosition = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_apParticles[i]) {

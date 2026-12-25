@@ -30,10 +30,10 @@ APropSwitchSlamRepeating::APropSwitchSlamRepeating()
 
 APropSwitchSlamRepeating::~APropSwitchSlamRepeating()
 {
-    if (m_pAnimD0 && m_pSlamAnimation) {
+    if (m_pAnimatable && m_pSlamAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pSlamAnimation);
         }
         if (m_pSlamAnimation)
@@ -51,8 +51,8 @@ void APropSwitchSlamRepeating::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4
     case 0x2A:
     case 0x2B:
         if (m_pSlamAnimation) {
-            m_pAnimD0->KillAllAnimations();
-            m_pAnimD0->PlayAnimation(g_strHit);
+            m_pAnimatable->KillAllAnimations();
+            m_pAnimatable->PlayAnimation(g_strHit);
         }
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iSwitched = 1;
@@ -67,12 +67,12 @@ void APropSwitchSlamRepeating::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4
 
 void APropSwitchSlamRepeating::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pSlamAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pSlamAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pSlamAnimation->Create(&g_strHit, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pSlamAnimation);
     } else {
         if (m_pSlamAnimation)
@@ -85,8 +85,8 @@ void APropSwitchSlamRepeating::PostCreate()
 void APropSwitchSlamRepeating::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iRepeatState == 1 && !IsPlayerInRange()) {
-        m_pAnimD0->PlayAnimation(g_strHit);
-        m_pAnimD0->SetAnimationSpeed(g_strHit, 0.0f);
+        m_pAnimatable->PlayAnimation(g_strHit);
+        m_pAnimatable->SetAnimationSpeed(g_strHit, 0.0f);
         m_iRepeatState = 0;
     }
 }

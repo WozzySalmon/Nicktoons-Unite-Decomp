@@ -72,7 +72,7 @@ TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()
-    : m_pUnk60(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fPlayTime(0.0f), m_fUnk70(0.0f), m_iQuitLevel(0),
+    : m_pCounterHud(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fPlayTime(0.0f), m_fUnk70(0.0f), m_iQuitLevel(0),
       m_fFade(0.0f), m_iFadeMode(0), m_fUnk84(5.0f), m_iLevelCompleted(0), m_iRestartLevel(0), m_iShowWeaponUpgrades(1), m_iUnk94(0),
       m_iUnk98(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLivesHud(TNULL), m_pScrew(TNULL)
 {
@@ -164,9 +164,9 @@ void ANickToonsWorldState::OnInsertion()
     CreateLivesHUD();
     CreateScrewHUD();
     TMalloc(0xF4, TNULL, TNULL, -1);
-    m_pUnk60 = (AHudElement *)ACounterHudElement_Construct();
-    AHudElementManager::ms_pSingleton->AddMessageBox(m_pUnk60);
-    m_pUnk60->Hide();
+    m_pCounterHud = (AHudElement *)ACounterHudElement_Construct();
+    AHudElementManager::ms_pSingleton->AddMessageBox(m_pCounterHud);
+    m_pCounterHud->Hide();
     FadeOutHUD();
     ((AWorldStateView *)this)->ShowHUD();
     AGameState::OnInsertion();
@@ -191,9 +191,9 @@ void ANickToonsWorldState::OnRemoval()
     AJoinManager::ms_pSingleton->m_iJoinMode = 2;
     g_iWorldStateActive = 0;
     g_oTheApp.SetUnk74(0);
-    AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk60);
-    delete m_pUnk60;
-    m_pUnk60 = TNULL;
+    AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pCounterHud);
+    delete m_pCounterHud;
+    m_pCounterHud = TNULL;
     delete m_pViewport;
     m_pViewport = TNULL;
     if (m_pLivesHud != TNULL) {
@@ -229,7 +229,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fEndDelay > 0.0f) {
         m_fEndDelay -= a_fDeltaTime;
         if (m_fEndDelay <= 0.0f) {
-            if (m_pLevelWorld->m_uiUnk08 == 0xC) {
+            if (m_pLevelWorld->m_uiLevel == 0xC) {
                 g_oTheApp.SetUnk74(0);
                 AGameLoader::EndLevel(0x12, 1);
                 return TTRUE;
@@ -247,7 +247,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iScoresShown = 1;
             return TTRUE;
         }
-        TINT iCmd = GetLevelOrder(m_pLevelWorld->m_uiUnk08);
+        TINT iCmd = GetLevelOrder(m_pLevelWorld->m_uiLevel);
         if (m_iUpgradesShown == 0) {
             g_oTheApp.m_pProgress->ReachLevel(iCmd);
             if (m_iShowWeaponUpgrades != 0)
@@ -261,7 +261,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (m_iRestartLevel != 0) {
-        TINT iLevel = m_pLevelWorld->m_uiUnk08;
+        TINT iLevel = m_pLevelWorld->m_uiLevel;
         g_oTheApp.SetUnk74(0);
         AGameLoader::EndLevel(iLevel, 0);
         m_iUpgradesShown = 0;
@@ -353,7 +353,7 @@ TBOOL AWorldStateView::OpenPauseMenu(TInputDevice *a_pDevice)
 
 TBOOL ANickToonsWorldState::OnAllPlayersDead(TInputDevice *a_pDevice)
 {
-    if (m_bUnk50 & 1) {
+    if (m_bStateFlags & 1) {
         TINT bUnk = 1;
         if (APlayerManager::ms_pSingleton == TNULL)
             bUnk = 0;
@@ -369,7 +369,7 @@ TBOOL ANickToonsWorldState::OnAllPlayersDead(TInputDevice *a_pDevice)
 
 TBOOL ANickToonsWorldState::OnEscortFailed(TInputDevice *a_pDevice)
 {
-    if (m_bUnk50 & 1) {
+    if (m_bStateFlags & 1) {
         TINT bUnk = 1;
         if (APlayerManager::ms_pSingleton == TNULL)
             bUnk = 0;
@@ -385,7 +385,7 @@ TBOOL ANickToonsWorldState::OnEscortFailed(TInputDevice *a_pDevice)
 
 TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
 {
-    if (m_bUnk50 & 1) {
+    if (m_bStateFlags & 1) {
         TINT bUnk = 1;
         if (APlayerManager::ms_pSingleton == TNULL)
             bUnk = 0;
@@ -515,7 +515,7 @@ void ANickToonsWorldState::StartOpeningSequence()
     if (g_oTheApp.m_iScripted != 0)
         return;
     ASSeqState *pState = TNULL;
-    switch ((TINT)m_pLevelWorld->m_uiUnk08) {
+    switch ((TINT)m_pLevelWorld->m_uiLevel) {
     case 0: pState = new ASSeqState(TString8("L1_CS1"), 0); break;
     case 1: pState = new ASSeqState(TString8("L2_CS1"), 0); break;
     case 2: {

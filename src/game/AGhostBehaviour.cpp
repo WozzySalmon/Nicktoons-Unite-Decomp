@@ -79,7 +79,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
                 ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
         }
         {
-            TRef<AModelInstance> oModel = GetGhostEnemy()->m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = GetGhostEnemy()->m_pAnimatable->GetModelRef();
             oModel->SetOpacity(1.0f);
         }
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);

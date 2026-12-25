@@ -33,12 +33,12 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
 {
     m_strActorName = "dutchman_ship";
 
-    m_iShipBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_ship"));
-    m_iAnchorBone = m_pAnimD0->GetModelRef()->GetBone(TString8("locator_anchor"));
-    m_iLocator1 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator01"));
-    m_iLocator2 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator02"));
-    m_iLocator3 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator03"));
-    m_iLocator4 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator04"));
+    m_iShipBone = m_pAnimatable->GetModelRef()->GetBone(TString8("ch_ship"));
+    m_iAnchorBone = m_pAnimatable->GetModelRef()->GetBone(TString8("locator_anchor"));
+    m_iLocator1 = m_pAnimatable->GetModelRef()->GetBone(TString8("locator01"));
+    m_iLocator2 = m_pAnimatable->GetModelRef()->GetBone(TString8("locator02"));
+    m_iLocator3 = m_pAnimatable->GetModelRef()->GetBone(TString8("locator03"));
+    m_iLocator4 = m_pAnimatable->GetModelRef()->GetBone(TString8("locator04"));
 
     AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&s_strDMAnchor.m_oString);
@@ -63,7 +63,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     m_pAnchor->SetVisible(0);
     m_pSails->SetVisible(0);
 
-    m_pAnimD0->GetModelRef()->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimatable->GetModelRef()->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, this);
 
     m_pDutchman = ANTWorldEntity::FindEntity(s_strFDutchman.m_oString);
     m_pShip = ANTWorldEntity::FindEntity(s_strDutchmansShip.m_oString);
@@ -96,7 +96,7 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
     TMatrix44 mTransform;
 
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iShipBone, mTransform);
     }
     mTransform.RotateY2(g_fPi);
@@ -108,7 +108,7 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
     }
 
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iLocator1, mTransform);
     }
     mTransform.RotateX2(-g_fHalfPi);
@@ -116,7 +116,7 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
     m_pDutchman->SetMatrix(mTransform);
 
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iAnchorBone, mTransform);
     }
     mTransform.RotateX2(-g_fHalfPi);
@@ -134,7 +134,7 @@ void AActorFlyingDutchmanShip::Tick(TFLOAT a_fDeltaTime)
     m_pAnchor->Update(a_fDeltaTime);
     m_pSails->Update(a_fDeltaTime);
 
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
     oModel->GetSkeletonInstance()->UpdateState();
 }
 

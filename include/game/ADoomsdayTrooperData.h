@@ -6,7 +6,7 @@
 // Placeholder for the object whose pointer is at g_pDoomsdayTrooperData. Only the
 // members the Doomsday trooper's code reads are described here.
 struct ADoomsdayTrooperRangesView {
-    TFLOAT m_afUnk0[4]; // 0x00..0x0F: three axis values read by slot 19
+    TFLOAT m_afAttackWaits[4]; // 0x00..0x0F: three axis values read by slot 19
 };
 
 struct ADoomsdayTrooperRanges {
@@ -25,10 +25,10 @@ struct ADoomsdayTrooperRanges {
 };
 
 struct ADoomsdayTrooperData {
-    TINT *m_pUnk0; // 0x00
+    TINT *m_pStartHealth; // 0x00
     TINT m_iUnk4;               // 0x04
-    ADoomsdayTrooperRangesView *m_pUnk8; // 0x08
-    ADoomsdayTrooperRanges *m_pUnkC; // 0x0C
+    ADoomsdayTrooperRangesView *m_pWaitTimes; // 0x08
+    ADoomsdayTrooperRanges *m_pRanges; // 0x0C
 };
 
 extern ADoomsdayTrooperData *g_pDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");

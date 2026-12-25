@@ -40,10 +40,10 @@ TViewport *AGUIRenderObject::SetViewport(TViewport *a_pUnk34)
 {
     m_pViewport = a_pUnk34;
     if (a_pUnk34 != TNULL && m_pScreen != TNULL) {
-        TGUIDisplayContextView *pUnkCC = m_pScreen->m_pUnkCC;
-        TFLOAT fValue = m_pViewport->GetWidth() / (TFLOAT)m_pScreen->m_iUnk6C;
-        pUnkCC->m_fUnk21C = fValue;
-        pUnkCC->m_fUnk220 = m_pViewport->GetHeight() / (TFLOAT)m_pScreen->m_iUnk6E;
+        TGUIDisplayContextView *pUnkCC = m_pScreen->m_pDisplayContext;
+        TFLOAT fValue = m_pViewport->GetWidth() / (TFLOAT)m_pScreen->m_iWidth;
+        pUnkCC->m_fScaleX = fValue;
+        pUnkCC->m_fScaleY = m_pViewport->GetHeight() / (TFLOAT)m_pScreen->m_iHeight;
     }
     return m_pViewport;
 }
@@ -53,10 +53,10 @@ TGUIScreenView *AGUIRenderObject::SetGUISystem(TGUIScreenView *a_pUnk38)
     TGUIScreenView *pOld = m_pScreen;
     m_pScreen = a_pUnk38;
     if (m_pViewport != TNULL && a_pUnk38 != TNULL) {
-        TGUIDisplayContextView *pUnkCC = m_pScreen->m_pUnkCC;
-        TFLOAT fValue = m_pViewport->GetWidth() / (TFLOAT)m_pScreen->m_iUnk6C;
-        pUnkCC->m_fUnk21C = fValue;
-        pUnkCC->m_fUnk220 = m_pViewport->GetHeight() / (TFLOAT)m_pScreen->m_iUnk6E;
+        TGUIDisplayContextView *pUnkCC = m_pScreen->m_pDisplayContext;
+        TFLOAT fValue = m_pViewport->GetWidth() / (TFLOAT)m_pScreen->m_iWidth;
+        pUnkCC->m_fScaleX = fValue;
+        pUnkCC->m_fScaleY = m_pViewport->GetHeight() / (TFLOAT)m_pScreen->m_iHeight;
     }
     return pOld;
 }
@@ -80,7 +80,7 @@ TINT AGUIRenderHandler::BeginGUI()
 {
     TGUIScreenView *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
-        pUnk38->m_pUnkCC->Unk13();
+        pUnk38->m_pDisplayContext->Unk13();
     return 1;
 }
 
@@ -91,8 +91,8 @@ TINT AGUIRenderHandler::PaintGUI()
     if (pUnk38 != TNULL) {
         if (pUnk4->m_uiIndex == 0)
             pUnk38->Paint(TNULL);
-        else if (pUnk38->m_pUnk144 != TNULL)
-            pUnk38->Paint(pUnk38->m_pUnk144);
+        else if (pUnk38->m_pPaintContinuation != TNULL)
+            pUnk38->Paint(pUnk38->m_pPaintContinuation);
     }
     return 1;
 }
@@ -101,6 +101,6 @@ TINT AGUIRenderHandler::EndGUI()
 {
     TGUIScreenView *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
-        pUnk38->m_pUnkCC->Unk14();
+        pUnk38->m_pDisplayContext->Unk14();
     return 1;
 }

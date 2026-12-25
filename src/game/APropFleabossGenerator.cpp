@@ -18,9 +18,9 @@ TDEFINE_CLASS(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
 APropFleabossGenerator::APropFleabossGenerator()
     : AWorldPropStatic(TPString8::Create(TStringPools::GetTPString8Pool(), "jw_fleabossgenerator"))
     , m_iCentreBone(-1)
-    , m_oUnk13C(-0.5f, 0.0f)
-    , m_oUnk150(-1.0f, 0.0f)
-    , m_oUnk164(0.0f, 1.5f)
+    , m_oChargeScroll1(-0.5f, 0.0f)
+    , m_oChargeScroll2(-1.0f, 0.0f)
+    , m_oGlowScroll(0.0f, 1.5f)
     , m_fFlickerTime(0.0f)
 {
     TString8 strName;
@@ -48,24 +48,24 @@ APropFleabossGenerator::~APropFleabossGenerator()
         }
     }
 
-    if (m_oUnk110) {
-        AModelInstance *pModel = m_oUnk110.Get();
-        m_oUnk110 = TNULL;
+    if (m_oChargeModel1) {
+        AModelInstance *pModel = m_oChargeModel1.Get();
+        m_oChargeModel1 = TNULL;
         g_pModelManager->DestroyInstance(pModel);
     }
-    if (m_oUnk114) {
-        AModelInstance *pModel = m_oUnk114.Get();
-        m_oUnk114 = TNULL;
+    if (m_oChargeModel2) {
+        AModelInstance *pModel = m_oChargeModel2.Get();
+        m_oChargeModel2 = TNULL;
         g_pModelManager->DestroyInstance(pModel);
     }
-    if (m_oUnk124) {
-        AModelInstance *pModel = m_oUnk124.Get();
-        m_oUnk124 = TNULL;
+    if (m_oGlowModel1) {
+        AModelInstance *pModel = m_oGlowModel1.Get();
+        m_oGlowModel1 = TNULL;
         g_pModelManager->DestroyInstance(pModel);
     }
-    if (m_oUnk128) {
-        AModelInstance *pModel = m_oUnk128.Get();
-        m_oUnk128 = TNULL;
+    if (m_oGlowModel2) {
+        AModelInstance *pModel = m_oGlowModel2.Get();
+        m_oGlowModel2 = TNULL;
         g_pModelManager->DestroyInstance(pModel);
     }
 }
@@ -86,34 +86,34 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
     if (m_apModels[0])
         m_iCentreBone = m_apModels[0]->GetBone(TString8("dummy05"));
 
-    if (!m_oUnk110) {
-        m_oUnk110 = g_pModelManager->CreateInstance(TString8("fx_fleabossgencharge"));
-        m_oUnk110->SetVisible(1);
-        m_oUnk110->SetMatrix(TMatrix44::IDENTITY);
-        m_oUnk110->SetBlendModeAlpha();
-        m_oUnk110->SetUVWrap(0, 0);
-        m_oUnk110->SetFXMaterialFlag(0);
+    if (!m_oChargeModel1) {
+        m_oChargeModel1 = g_pModelManager->CreateInstance(TString8("fx_fleabossgencharge"));
+        m_oChargeModel1->SetVisible(1);
+        m_oChargeModel1->SetMatrix(TMatrix44::IDENTITY);
+        m_oChargeModel1->SetBlendModeAlpha();
+        m_oChargeModel1->SetUVWrap(0, 0);
+        m_oChargeModel1->SetFXMaterialFlag(0);
     }
-    if (!m_oUnk114) {
-        m_oUnk114 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenchargeadd"));
-        m_oUnk114->SetVisible(1);
-        m_oUnk114->SetMatrix(TMatrix44::IDENTITY);
-        m_oUnk114->SetBlendModeAlpha();
-        m_oUnk114->SetUVWrap(0, 0);
-        m_oUnk114->SetFXMaterialFlag(0);
+    if (!m_oChargeModel2) {
+        m_oChargeModel2 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenchargeadd"));
+        m_oChargeModel2->SetVisible(1);
+        m_oChargeModel2->SetMatrix(TMatrix44::IDENTITY);
+        m_oChargeModel2->SetBlendModeAlpha();
+        m_oChargeModel2->SetUVWrap(0, 0);
+        m_oChargeModel2->SetFXMaterialFlag(0);
     }
-    if (!m_oUnk124) {
-        m_oUnk124 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenglow"));
-        m_oUnk124->SetVisible(1);
-        m_oUnk124->SetBlendModeAlpha();
-        m_oUnk124->SetMatrix(TMatrix44::IDENTITY);
-        m_oUnk124->m_iFlags |= 0x10;
+    if (!m_oGlowModel1) {
+        m_oGlowModel1 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenglow"));
+        m_oGlowModel1->SetVisible(1);
+        m_oGlowModel1->SetBlendModeAlpha();
+        m_oGlowModel1->SetMatrix(TMatrix44::IDENTITY);
+        m_oGlowModel1->m_iFlags |= 0x10;
     }
-    if (!m_oUnk128) {
-        m_oUnk128 = g_pModelManager->CreateInstance(TString8("fx_fleabossgensphere"));
-        m_oUnk128->SetVisible(1);
-        m_oUnk128->SetBlendModeAlpha();
-        m_oUnk128->SetMatrix(TMatrix44::IDENTITY);
+    if (!m_oGlowModel2) {
+        m_oGlowModel2 = g_pModelManager->CreateInstance(TString8("fx_fleabossgensphere"));
+        m_oGlowModel2->SetVisible(1);
+        m_oGlowModel2->SetBlendModeAlpha();
+        m_oGlowModel2->SetMatrix(TMatrix44::IDENTITY);
     }
 
     SetHalfSize(TVector4(1.7f, 2.8f, 1.7f));
@@ -141,15 +141,15 @@ void APropFleabossGenerator::PostCreate()
     oMatrix.Identity();
     pD0->m_pModelInstance->GetBoneMatrix(m_aiDummyBones[0], oMatrix);
 
-    if (m_oUnk110)
-        m_oUnk110->SetMatrix(GetTransform());
-    if (m_oUnk114)
-        m_oUnk114->SetMatrix(GetTransform());
-    if (m_oUnk124)
-        m_oUnk124->SetPosition(oMatrix.GetTranslation());
-    if (m_oUnk128) {
-        m_oUnk128->SetMatrix(GetTransform());
-        m_oUnk128->SetPosition(oMatrix.GetTranslation());
+    if (m_oChargeModel1)
+        m_oChargeModel1->SetMatrix(GetTransform());
+    if (m_oChargeModel2)
+        m_oChargeModel2->SetMatrix(GetTransform());
+    if (m_oGlowModel1)
+        m_oGlowModel1->SetPosition(oMatrix.GetTranslation());
+    if (m_oGlowModel2) {
+        m_oGlowModel2->SetMatrix(GetTransform());
+        m_oGlowModel2->SetPosition(oMatrix.GetTranslation());
     }
 }
 
@@ -169,22 +169,22 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
         m_fFlickerTime = 0.0f;
     }
 
-    if (m_oUnk110) {
-        ALinearPair *pUnk = &m_oUnk13C;
+    if (m_oChargeModel1) {
+        ALinearPair *pUnk = &m_oChargeScroll1;
         pUnk->ALinearPair::Update(a_fDeltaTime);
-        AModelInstance *pModel = m_oUnk110;
+        AModelInstance *pModel = m_oChargeModel1;
         pModel->SetFXMeshValues(pUnk->m_fValue1, 0, pUnk->m_fValue2, 0);
     }
-    if (m_oUnk114) {
-        ALinearPair *pUnk = &m_oUnk150;
+    if (m_oChargeModel2) {
+        ALinearPair *pUnk = &m_oChargeScroll2;
         pUnk->ALinearPair::Update(a_fDeltaTime);
-        AModelInstance *pModel = m_oUnk114;
+        AModelInstance *pModel = m_oChargeModel2;
         pModel->SetFXMeshValues(pUnk->m_fValue1, 0, pUnk->m_fValue2, 0);
     }
-    if (m_oUnk128) {
-        ALinearPair *pUnk = &m_oUnk164;
+    if (m_oGlowModel2) {
+        ALinearPair *pUnk = &m_oGlowScroll;
         pUnk->ALinearPair::Update(a_fDeltaTime);
-        AModelInstance *pModel = m_oUnk128;
+        AModelInstance *pModel = m_oGlowModel2;
         pModel->SetFXMeshValues(pUnk->m_fValue1, 0, pUnk->m_fValue2, 0);
     }
 }
@@ -192,8 +192,8 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
 void APropFleabossGenerator::PreRenderUpdate()
 {
     AWorldPropStatic::PreRenderUpdate();
-    if (m_oUnk124)
-        m_oUnk124->UpdateBillboard();
+    if (m_oGlowModel1)
+        m_oGlowModel1->UpdateBillboard();
 }
 
 void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)

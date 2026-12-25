@@ -101,7 +101,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xBB:
         if (!IsTaskTimeUp())
             return;
-        if (((ANTCharEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
+        if (((ANTCharEntity *)m_pOwner)->m_pAnimatable->IsPlayingAnimation(s_strStunned.m_oString))
             return;
         OnTaskFinished(a_iUnk, 0);
         break;
@@ -111,7 +111,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         APlankton &rBoss = static_cast<APlankton &>(rOwner);
         if (fLimit <= rBoss.GetMinionTime())
             return;
-        if (((ANTCharEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
+        if (((ANTCharEntity *)m_pOwner)->m_pAnimatable->IsPlayingAnimation(s_strStunned.m_oString))
             return;
         OnTaskFinished(0x26, 0);
         break;

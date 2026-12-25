@@ -175,19 +175,19 @@ void AAbilityPod::CreateModels()
         m_pStr264 = s_strAbilityPodChargeSB;
         break;
     }
-    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
-    AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
-    AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimD0, 0);
+    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);
+    AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimatable, 0);
+    AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimatable, 0);
     m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
-    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+    ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     }
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
+        m_oEventListener.Connect(&oModel->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }
     m_pModel1C8->SetVisible(1);
     m_pModel1C8->SetMatrix(TMatrix44::IDENTITY);
@@ -248,7 +248,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
         switch (a_iState) {
         case 1:
             if (iOld == 0) {
-                m_pAnimD0->PlayAnimation(s_strAnimOpen.m_oString);
+                m_pAnimatable->PlayAnimation(s_strAnimOpen.m_oString);
                 m_oGlow.Start();
                 m_pModel1C8->SetVisible(0);
                 m_iOldStateHidden = iOld;
@@ -273,7 +273,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
             }
             break;
         case 0:
-            m_pAnimD0->PlayAnimation(s_strAnimClose.m_oString);
+            m_pAnimatable->PlayAnimation(s_strAnimClose.m_oString);
             m_iNewStateShown = a_iState;
             break;
         }
@@ -313,7 +313,7 @@ void AAbilityPod::ShowPodMessage()
     pState->SetMenuInputEvent(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_iPlayerIndex]);
     AGameStateController::ms_pSingleton->PushState(pState);
 
-    AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
+    AInGameMessageScreenView *pUnk5C = pState->m_pMessageScreen;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iHintID);
 
     AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iAbility);
@@ -347,16 +347,16 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 void AAbilityPod::PostCreate()
 {
     TVector4 v;
-    m_pAnimD0->GetModelRef()->GetModelPosition(v);
+    m_pAnimatable->GetModelRef()->GetModelPosition(v);
     m_vUsePosition = v;
     v.y -= 0.006f;
     m_oGlow.SetPosition(v);
     v.y -= 0.13f;
     m_pAnim1BC->GetModelRef()->SetPosition(v);
     m_pModel1C0->SetPosition(v);
-    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
+    TINT iBone = m_pAnimatable->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
     TMatrix44 m;
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, m);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(iBone, m);
     m.RotateX(-g_fHalfPi);
     m_pModel1C4->SetMatrix(m);
     m_pModel1C8->SetMatrix(m);
@@ -382,9 +382,9 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
         m_fPodTime += a_fDeltaTime;
         m_fBobTime += a_fDeltaTime;
 
-        TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
+        TINT iBone = m_pAnimatable->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
         TMatrix44 mBone;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(iBone, mBone);
         mBone.RotateX(-g_fHalfPi);
         m_pModel1C4->SetMatrix(mBone);
 
@@ -475,7 +475,7 @@ TBOOL AAbilityPod::CanInteract()
 {
     TBOOL bResult = 0;
     if (m_iPickupState == 0)
-        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0);
+        bResult = (m_pAnimatable->IsPlayingAnimation(s_strAnimClose.m_oString) == 0);
     return bResult;
 }
 
@@ -483,7 +483,7 @@ TBOOL AAbilityPod::IsOpen()
 {
     TBOOL bResult = 0;
     if (m_iPickupState == 1)
-        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimOpen.m_oString) == 0);
+        bResult = (m_pAnimatable->IsPlayingAnimation(s_strAnimOpen.m_oString) == 0);
     return bResult;
 }
 
@@ -491,7 +491,7 @@ TBOOL AAbilityPod::IsLoopDone()
 {
     TBOOL bResult = 0;
     if (m_iPickupState == 1)
-        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimLoop.m_oString) == 0);
+        bResult = (m_pAnimatable->IsPlayingAnimation(s_strAnimLoop.m_oString) == 0);
     return bResult;
 }
 
@@ -507,7 +507,7 @@ TBOOL AAbilityPod::IsPlayerNear()
 
 TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if ((m_iPickupState == 0 && m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
+    if ((m_iPickupState == 0 && m_pAnimatable->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
         (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     if (a_rcVec.y > 0.95f) {

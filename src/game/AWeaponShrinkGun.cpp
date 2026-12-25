@@ -28,7 +28,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
     m_pWeaponModel->Unk7F05D0AC();
     m_iNozzleBone = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     for (TINT k = 0; k < 5; k++)
-        m_aUnk2E8[k] = TNULL;
+        m_aTargets[k] = TNULL;
 }
 
 AWeaponShrinkGun::~AWeaponShrinkGun()
@@ -47,7 +47,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
     m_aRays[0].Update(oPos, a_fDeltaTime);
 
     // Beam i + 1 runs from target i to target i + 1 once there is one.
-    ANTWorldEntity **ppTargets = m_aUnk2E8;
+    ANTWorldEntity **ppTargets = m_aTargets;
     AShrinkAimEffect *pEffect = &m_aRays[1];
     ANTWorldEntity **ppTarget = &ppTargets[1];
     for (TINT i = 0; i < 4; i++) {
@@ -125,7 +125,7 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
             TVector4 *pPos = &oPos;
             pEffect->Fire(*pPos, pTarget);
             m_iCurrentTarget = iActive;
-            m_aUnk2E8[0] = pTarget;
+            m_aTargets[0] = pTarget;
             pTarget->HandleMessage(pEntity ? &rObject : TNULL, 5, pPos);
             GetShotCost(a_bUnk, TTRUE);
         }

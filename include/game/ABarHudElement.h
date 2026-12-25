@@ -57,8 +57,8 @@ public:
     TINT m_iFlashing;               // 0x20
     TGenericListener m_oListener; // 0x24
     TUINT8 m_aUnk38[4];          // 0x38
-    TGUIRectangle m_oRect3C;     // 0x3C
-    TGUIRectangle m_oRect4C;     // 0x4C
+    TGUIRectangle m_oFrameRect;     // 0x3C
+    TGUIRectangle m_oFillRect;     // 0x4C
     TINT m_iFrameBaseHeight;               // 0x5C
     TINT m_iBarBaseHeight;               // 0x60
     TINT m_iFrameBaseWidth;               // 0x64
@@ -71,10 +71,10 @@ public:
     TFLOAT m_fBarWidthScale;             // 0x80
     TFLOAT m_fFrameHeightScale;             // 0x84
     TFLOAT m_fBarHeightScale;             // 0x88
-    TGUIColour m_oColour8C;      // 0x8C
-    TGUIColour m_oColour90;      // 0x90
-    TGUIColour m_oColour94;      // 0x94
-    TGUIColour m_oColour98;      // 0x98
+    TGUIColour m_oFrameColour;      // 0x8C
+    TGUIColour m_oFillColour;      // 0x90
+    TGUIColour m_oFrameStartColour;      // 0x94
+    TGUIColour m_oFillStartColour;      // 0x98
     TINT m_iFadingOut;               // 0x9C
     TFLOAT m_fFadeDelay;             // 0xA0
     TFLOAT m_fShownTime;             // 0xA4

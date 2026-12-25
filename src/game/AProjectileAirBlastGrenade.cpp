@@ -49,27 +49,27 @@ AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     m_pEffect = TNULL;
     m_fBlastRadius = g_pGameplayData->m_pEffects->m_fGrenadeBlastRadius;
 
-    m_oRef40 = g_pModelManager->CreateInstance(TString8("jimmy_wpnsphere", 0));
-    m_oRef40->SetVisible(0);
-    m_oRef40->SetMatrix(TMatrix44::IDENTITY);
-    m_oRef40->SetBlendModeAlpha();
+    m_refSphere = g_pModelManager->CreateInstance(TString8("jimmy_wpnsphere", 0));
+    m_refSphere->SetVisible(0);
+    m_refSphere->SetMatrix(TMatrix44::IDENTITY);
+    m_refSphere->SetBlendModeAlpha();
 
-    m_oRef44 = g_pModelManager->CreateInstance(TString8("jimmy_weaponglow", 0));
-    m_oRef44->SetVisible(0);
-    m_oRef44->SetBlendModeAlpha();
-    m_oRef44->m_iFlags |= 0x10;
+    m_refGlow = g_pModelManager->CreateInstance(TString8("jimmy_weaponglow", 0));
+    m_refGlow->SetVisible(0);
+    m_refGlow->SetBlendModeAlpha();
+    m_refGlow->m_iFlags |= 0x10;
 }
 
 AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
 {
-    AModelInstance *pGlow = m_oRef44.Get();
+    AModelInstance *pGlow = m_refGlow.Get();
     if (pGlow) {
-        m_oRef44 = TNULL;
+        m_refGlow = TNULL;
         g_pModelManager->DestroyInstance(pGlow);
     }
-    AModelInstance *pSphere = m_oRef40.Get();
+    AModelInstance *pSphere = m_refSphere.Get();
     if (pSphere) {
-        m_oRef40 = TNULL;
+        m_refSphere = TNULL;
         g_pModelManager->DestroyInstance(pSphere);
     }
 }
@@ -91,14 +91,14 @@ void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, 
     m_iStage = 1;
     m_iAttackType = a_iUnkC8;
     m_pThrower = a_pUnk48;
-    m_oRef40->SetOpacity(1.0f);
-    m_oRef44->SetOpacity(1.0f);
-    TVector4 &vSphere = m_oRef40->m_vScale;
+    m_refSphere->SetOpacity(1.0f);
+    m_refGlow->SetOpacity(1.0f);
+    TVector4 &vSphere = m_refSphere->m_vScale;
     vSphere.x = 1.0f;
     vSphere.y = 1.0f;
     vSphere.z = 1.0f;
     vSphere.w = 1.0f;
-    TVector4 &vGlow = m_oRef44->m_vScale;
+    TVector4 &vGlow = m_refGlow->m_vScale;
     vGlow.x = 1.0f;
     vGlow.y = 1.0f;
     vGlow.z = 1.0f;
@@ -120,8 +120,8 @@ void AProjectileAirBlastGrenade::Update(TFLOAT a_fDeltaTime)
 void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 {
     if (g_fDebrisLifeTime == m_fLifeTime) {
-        m_oRef40->SetVisible(1);
-        m_oRef44->SetVisible(1);
+        m_refSphere->SetVisible(1);
+        m_refGlow->SetVisible(1);
     }
     m_vVelocity.y += g_pGameplayData->m_pEffects->m_fGrenadeAcceleration * a_fDeltaTime;
     TVector4 vPrev(m_vPosition);
@@ -139,17 +139,17 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     if (g_fTwoPi <= m_fModelScale)
         m_fModelScale -= g_fTwoPi;
     oDirection.RotateZ2(m_fModelScale);
-    m_oRef40->SetMatrix(oDirection);
-    m_oRef44->SetPosition(m_vPosition);
+    m_refSphere->SetMatrix(oDirection);
+    m_refGlow->SetPosition(m_vPosition);
 
     if (m_pEffect)
         ((AParticleSystemGeneric *)m_pEffect)->m_vPosition = m_vPosition;
 
-    TFLOAT fScale = m_oRef40->GetOpacity();
+    TFLOAT fScale = m_refSphere->GetOpacity();
     if (fScale > 0.0f) {
         fScale -= a_fDeltaTime * (1.0f / g_pGameplayData->m_pEffects->m_fGrenadeScaleTime);
-        m_oRef40->SetOpacity(fScale);
-        m_oRef44->SetOpacity(fScale);
+        m_refSphere->SetOpacity(fScale);
+        m_refGlow->SetOpacity(fScale);
     }
 
     TINT iFlags = m_iAttackType == 100 ? 0x42 : 0xC1;
@@ -181,8 +181,8 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 oDirection.LookAtDirection(vNormal, TVector4::VEC_POSX);
                 oDirection.RotateZ2(m_fModelScale);
                 oDirection.SetTranslation(vHit);
-                m_oRef40->SetMatrix(oDirection);
-                m_oRef44->SetPosition(vHit);
+                m_refSphere->SetMatrix(oDirection);
+                m_refGlow->SetPosition(vHit);
                 m_iStage = 2;
                 m_fCountdown = g_pGameplayData->m_pEffects->m_fGrenadeHitTime;
                 TVector4 vBurst(vHit);
@@ -214,27 +214,27 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fScale = m_oRef40->GetOpacity();
+    TFLOAT fScale = m_refSphere->GetOpacity();
     if (fScale > 0.0f) {
         fScale -= a_fDeltaTime * (1.0f / g_pGameplayData->m_pEffects->m_fGrenadeScaleTime);
-        m_oRef40->SetOpacity(fScale);
-        m_oRef44->SetOpacity(fScale);
+        m_refSphere->SetOpacity(fScale);
+        m_refGlow->SetOpacity(fScale);
     }
 
     TFLOAT fSize = m_fCountdown / g_pGameplayData->m_pEffects->m_fGrenadeHitTime;
     fSize = (m_fBlastRadius - 1.0f) * (1.0f - fSize) + 1.0f;
-    m_oRef40->m_vScale.Set(fSize, fSize, fSize, 1.0f);
-    m_oRef44->m_vScale.Set(fSize, fSize, fSize, 1.0f);
+    m_refSphere->m_vScale.Set(fSize, fSize, fSize, 1.0f);
+    m_refGlow->m_vScale.Set(fSize, fSize, fSize, 1.0f);
     TMatrix44 oMatrix;
-    m_oRef40->GetMatrix(oMatrix);
+    m_refSphere->GetMatrix(oMatrix);
     oMatrix.RotateZ2(-g_pGameplayData->m_pEffects->m_fAirBlastSpin * a_fDeltaTime);
     if (m_pVortex) {
         TVector4 vPosition;
         GetVortexPosition(m_pVortex, vPosition);
         oMatrix.SetTranslation(vPosition);
-        m_oRef44->SetPosition(vPosition);
+        m_refGlow->SetPosition(vPosition);
     }
-    m_oRef40->SetMatrix(oMatrix);
+    m_refSphere->SetMatrix(oMatrix);
     m_oEffect.Update(a_fDeltaTime);
 
     TUINT32 uiCount;
@@ -265,8 +265,8 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
 void AProjectileAirBlastGrenade::Finish()
 {
     AProjectile::Finish();
-    m_oRef40->SetVisible(0);
-    m_oRef44->SetVisible(0);
+    m_refSphere->SetVisible(0);
+    m_refGlow->SetVisible(0);
     m_pThrower = TNULL;
     m_fCountdown = -1.0f;
     m_iStage = 0;
@@ -285,8 +285,8 @@ void AProjectileAirBlastGrenade::OnLifeTimeEnd()
 
 void AProjectileAirBlastGrenade::UpdateBillboards()
 {
-    if (m_oRef44->m_iFlags & 1)
-        m_oRef44->UpdateBillboard();
+    if (m_refGlow->m_iFlags & 1)
+        m_refGlow->UpdateBillboard();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

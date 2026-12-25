@@ -39,8 +39,8 @@ AWalkBarHudElement::AWalkBarHudElement(void *a_pUnk)
     m_pTrackedCharacter = (ANTCharEntity *)a_pUnk;
     m_iUnk7C = 0;
     m_fUnk80 = 0.0f;
-    m_p8C = TNULL;
-    m_p90 = TNULL;
+    m_pBarX = TNULL;
+    m_pBarY = TNULL;
     m_pRightBar = TNULL;
     m_pLeftBar = TNULL;
     m_vBarUVSize = TVector2::VEC_ZERO;
@@ -71,7 +71,7 @@ TBOOL AWalkBarHudElement::OnAttach()
                       (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackgroundTop->SetSection(pSection);
     TINT iColour = s_oColour80196B60.m_uiValue;
-    m_pBackgroundTop->m_iUnk94 = iColour;
+    m_pBackgroundTop->m_iColourIndex = iColour;
     m_pBackgroundTop->SetEnabled(TTRUE);
     m_pBackgroundTop->m_uiVisibilityMask = 1;
     m_pBackgroundTop->m_uiFlags &= ~1;
@@ -80,7 +80,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pBackgroundBottom->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
                       (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackgroundBottom->SetSection(pSection);
-    m_pBackgroundBottom->m_iUnk94 = iColour;
+    m_pBackgroundBottom->m_iColourIndex = iColour;
     m_pBackgroundBottom->SetEnabled(TTRUE);
     m_pBackgroundBottom->m_uiVisibilityMask = 1;
     m_pBackgroundBottom->m_uiFlags &= ~1;
@@ -90,7 +90,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pLeftBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
                       (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pLeftBar->SetSection(pBarSection);
-    m_pLeftBar->m_iUnk94 = s_oColour80196B58.m_uiValue;
+    m_pLeftBar->m_iColourIndex = s_oColour80196B58.m_uiValue;
     m_pLeftBar->SetEnabled(TTRUE);
     m_pLeftBar->m_uiVisibilityMask = 1;
     m_pLeftBar->m_uiFlags &= ~1;
@@ -100,7 +100,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pRightBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
                       (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pRightBar->SetSection(pBarSection);
-    m_pRightBar->m_iUnk94 = s_oColour80196B5C.m_uiValue;
+    m_pRightBar->m_iColourIndex = s_oColour80196B5C.m_uiValue;
     m_pRightBar->m_uiVisibilityMask = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pRightBar->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
@@ -112,7 +112,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pBackgroundTop->RemoveFromParent();
     m_pBackgroundTop->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pBackgroundTop);
-    iRootW -= (TINT)m_p8C;
+    iRootW -= (TINT)m_pBarX;
     TINT iTop = pLayout->m_iTop;
     TFLOAT fLeft = (TFLOAT)iRootW;
     m_pBackgroundTop->SetTransform(fLeft, (TFLOAT)iTop, 0.0f);

@@ -159,7 +159,7 @@ inline const TCHAR *ADoomsdayTrooper::UnkStrippedEmpty() { return ""; }
 
 ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     : AEnemy((a_iUnk == 0 ? s_strDoomsdayName : s_strDoomsdayUWName).m_oString),
-      m_iUnk418(0), m_iImpacting(0), m_iUnk420(0), m_pMissileEffect(TNULL), m_fGlowTurnTime(0.0f),
+      m_iDashing(0), m_iImpacting(0), m_iUnk420(0), m_pMissileEffect(TNULL), m_fGlowTurnTime(0.0f),
       m_fUnk448(0.0f), m_fRecoil2(0.0f), m_iDashStep(-1),
       m_oShield(static_cast<ANTCharEntity *>(this))
 {
@@ -179,15 +179,15 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iWeaponTipBone = oModel->GetBone(TString8("ch_weapon_tip_locator"));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iWeaponButtBone = oModel->GetBone(TString8("ch_weapon_butt_locator"));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iForearmBone = oModel->GetBone(TString8("c_r_forearm"));
     }
     m_oEntityFlags.Set(2, TFALSE);
@@ -235,7 +235,7 @@ void ADoomsdayTrooper::Reset(TINT a_iUnk)
     m_iFrozenInIce = 0;
     m_fShieldUpDelay = 0.0f;
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iSpineBone = oModel->GetBone(TString8("c_spine"));
     }
     AEnemy::Reset(a_iUnk);
@@ -279,15 +279,15 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
         m_fShieldUpDelay -= a_fDeltaTime;
         if (m_fShieldUpDelay < 0.0f) {
             SetShieldUp(1);
-            if (m_pAnimD0->IsPlayingAnimation(s_strBlockStart.m_oString) != 0
-                || m_pAnimD0->IsPlayingAnimation(s_strBlockLoop.m_oString) != 0)
+            if (m_pAnimatable->IsPlayingAnimation(s_strBlockStart.m_oString) != 0
+                || m_pAnimatable->IsPlayingAnimation(s_strBlockLoop.m_oString) != 0)
                 PlayLoopingAnimation(s_strBlockEnd.m_oString);
         }
     }
 
     TMatrix44 mBone;
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iWeaponTipBone, mBone);
     }
     m_oDashEffect.Update(&mBone.GetTranslation(), a_fDeltaTime);
@@ -527,7 +527,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             // Fires the missile (projectile type 4) from the weapon tip
             // along the facing at speed 10; on the ground it also aims at
             // the target's height.
-            m_pAnimD0->PlayAnimation(s_strMissileFire.m_oString);
+            m_pAnimatable->PlayAnimation(s_strMissileFire.m_oString);
             TVector4 vStart;
             TVector4 vVelocity;
             TMatrix44 mBone;
@@ -634,7 +634,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetPossessed() == 1) {
         ANTWorldEntityAnimated *pAnimated = this;
-        if (pAnimated->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
+        if (pAnimated->m_pAnimatable->m_oAnimations.GetMainAnimation() == 0)
             SetState(0x28, -1.0f);
         else
             m_oDashEffect.Stop();
@@ -663,7 +663,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
 
 void ADoomsdayTrooper::SetDashing(TINT a_iUnk)
 {
-    m_iUnk418 = a_iUnk;
+    m_iDashing = a_iUnk;
     m_fRecoil = 0.0f;
     if (a_iUnk != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
@@ -688,7 +688,7 @@ void ADoomsdayTrooper::SetDashing(TINT a_iUnk)
 void ADoomsdayTrooper::UpdateGetUp()
 {
     if (GetState() == 0x80
-        && static_cast<ANTCharEntity *>(this)->m_pAnimD0->IsPlayingAnimation(s_strKnockStand.m_oString) == 0)
+        && static_cast<ANTCharEntity *>(this)->m_pAnimatable->IsPlayingAnimation(s_strKnockStand.m_oString) == 0)
         this->SetState(2, -1.0f);
 }
 
@@ -742,7 +742,7 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
     TVector4 vTip;
     TMatrix44 mBone;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iWeaponTipBone, mBone);
     }
     vTip = mBone.GetTranslation();
@@ -845,7 +845,7 @@ void ADoomsdayTrooper::GetShieldOffset(TVector4 &a_rOut)
     TVector4 vUnused;
     TMatrix44 mBone;
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iSpineBone, mBone);
     }
     a_rOut = mBone.GetTranslation();
@@ -876,10 +876,10 @@ TINT ADoomsdayTrooper::GetStartHealth()
 {
     TINT iState = GetEnemyType();
     switch (iState) {
-    case 6: return g_pDoomsdayTrooperData->m_pUnk0[0];
-    case 7: return g_pDoomsdayTrooperData->m_pUnk0[2];
-    case 8: return g_pDoomsdayTrooperData->m_pUnk0[1];
-    case 9: return g_pDoomsdayTrooperData->m_pUnk0[3];
+    case 6: return g_pDoomsdayTrooperData->m_pStartHealth[0];
+    case 7: return g_pDoomsdayTrooperData->m_pStartHealth[2];
+    case 8: return g_pDoomsdayTrooperData->m_pStartHealth[1];
+    case 9: return g_pDoomsdayTrooperData->m_pStartHealth[3];
     default: return 0xA;
     }
 }

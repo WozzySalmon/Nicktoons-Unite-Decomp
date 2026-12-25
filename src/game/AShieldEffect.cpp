@@ -22,17 +22,17 @@ AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
     m_refModel0->SetVisible(0);
     m_refModel0->SetBlendModeAlpha();
     m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
-    m_refModel10 = g_pModelManager->CreateInstance(TString8("fx_shieldflash", 0));
-    m_refModel10->SetMatrix(TMatrix44::IDENTITY);
-    m_refModel10->SetVisible(0);
-    m_refModel10->SetBlendModeAlpha();
+    m_refModel = g_pModelManager->CreateInstance(TString8("fx_shieldflash", 0));
+    m_refModel->SetMatrix(TMatrix44::IDENTITY);
+    m_refModel->SetVisible(0);
+    m_refModel->SetBlendModeAlpha();
 }
 
 AShieldEffect::~AShieldEffect()
 {
-    AModelInstance *pModel10 = m_refModel10.Get();
+    AModelInstance *pModel10 = m_refModel.Get();
     if (pModel10) {
-        m_refModel10 = TNULL;
+        m_refModel = TNULL;
         g_pModelManager->DestroyInstance(pModel10);
     }
     AModelInstance *pModel0 = m_refModel0.Get();
@@ -45,7 +45,7 @@ AShieldEffect::~AShieldEffect()
 void AShieldEffect::SetPosition(const TVector4 &a_rcPosition)
 {
     m_refModel0->SetPosition(a_rcPosition);
-    m_refModel10->SetPosition(a_rcPosition + m_vec20);
+    m_refModel->SetPosition(a_rcPosition + m_vOffset);
 }
 
 void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
@@ -63,11 +63,11 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
     m_refModel0->SetMatrix(mTransform);
     m_refModel0->SetVisible(1);
     m_refModel0->SetOpacity(0.0f);
-    m_vec20 = (vDir * m_fRadius) * 0.775f;
-    mTransform.SetTranslation(a_rcPosition + m_vec20);
-    m_refModel10->SetMatrix(mTransform);
-    m_refModel10->SetVisible(1);
-    m_refModel10->SetOpacity(0.0f);
+    m_vOffset = (vDir * m_fRadius) * 0.775f;
+    mTransform.SetTranslation(a_rcPosition + m_vOffset);
+    m_refModel->SetMatrix(mTransform);
+    m_refModel->SetVisible(1);
+    m_refModel->SetOpacity(0.0f);
     m_iRunning = 1;
     m_iAttacker = (TINT)a_pUnk2;
     m_fEffectTime = 0.75f;
@@ -80,7 +80,7 @@ void AShieldEffect::Stop()
     m_iRunning = 0;
     m_iAttacker = 0;
     m_refModel0->SetVisible(0);
-    m_refModel10->SetVisible(0);
+    m_refModel->SetVisible(0);
     m_fEffectTime = 0.0f;
 }
 
@@ -100,19 +100,19 @@ void AShieldEffect::Update(TFLOAT a_fDeltaTime)
         else
             fAlpha = m_fEffectTime * 1.9900497f;
         m_refModel0->SetOpacity(fAlpha);
-        m_refModel10->SetOpacity(fAlpha);
+        m_refModel->SetOpacity(fAlpha);
         TFLOAT fScale;
         if (m_fEffectTime >= 0.5025f)
             fScale = (1.0f - (m_fEffectTime - 0.5025f) * 4.040404f) * 1.5f + 1.0f;
         else
             fScale = m_fEffectTime * 1.7910447f + 1.6f;
         fScale *= m_fRadius;
-        m_refModel10->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
+        m_refModel->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
         TMatrix44 mTransform;
-        m_refModel10->GetMatrix(mTransform);
+        m_refModel->GetMatrix(mTransform);
         TFLOAT fTurn = a_fDeltaTime * 0.25f;
         mTransform.RotateZ2(g_fPi * fTurn);
-        m_refModel10->SetMatrix(mTransform);
+        m_refModel->SetMatrix(mTransform);
     }
 }
 

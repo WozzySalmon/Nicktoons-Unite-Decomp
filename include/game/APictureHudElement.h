@@ -40,16 +40,16 @@ public:
 
     TINT m_iUnk18;                    // 0x18
     ANTCharEntity *m_pCharacter;          // 0x1C
-    AGUIFadingPicture *m_pShown;           // 0x20: the picture shown (m_oVector24[m_iPicture])
-    TArray<AGUIFadingPicture *> m_oVector24; // 0x24: the pictures (AddPicture), grows by 10
+    AGUIFadingPicture *m_pShown;           // 0x20: the picture shown (m_oPictures[m_iPicture])
+    TArray<AGUIFadingPicture *> m_oPictures; // 0x24: the pictures (AddPicture), grows by 10
     // A text and its shadow (AddText), both hidden until shown.
     struct TextPair {
         AGUIText *m_pText;   // 0x0
         AGUIText *m_pShadow; // 0x4: colour 0xFF, offset by the record's m_iUnk14/m_iUnk18
     };
 
-    TextPair *m_pPair34;              // 0x34: the text shown (&m_oVector38[m_iText])
-    TArray<TextPair> m_oVector38;     // 0x38: the texts (AddText), grows by 10
+    TextPair *m_pShownText;              // 0x34: the text shown (&m_oTexts[m_iText])
+    TArray<TextPair> m_oTexts;     // 0x38: the texts (AddText), grows by 10
     TINT m_iUnk48;                    // 0x48
     // 0x4C: what SetHudRecord copies in (a AHudRecord record).
     struct Record {
@@ -63,7 +63,7 @@ public:
         TINT m_iPictureX;         // 0x1C (0x68)
         TINT m_iPictureY;         // 0x20 (0x6C)
     } m_oRecord;
-    TINT m_iUnk70;                    // 0x70
+    TINT m_iNormalColour;                    // 0x70
     TINT m_iPicture;                    // 0x74: the picture's index (-1: none)
     TINT m_iText;                    // 0x78: the text pair's index (-1: none)
 };

@@ -36,8 +36,8 @@ void AFriendEntity::CreateHelper()
 
 TBOOL AFriendEntity::PlayIfNotPlaying(const TPString8 &a_rName)
 {
-    if (m_pAnimD0->IsPlayingAnimation(a_rName) == TFALSE) {
-        m_pAnimD0->PlayAnimation(a_rName);
+    if (m_pAnimatable->IsPlayingAnimation(a_rName) == TFALSE) {
+        m_pAnimatable->PlayAnimation(a_rName);
         return TFALSE;
     }
     return TTRUE;

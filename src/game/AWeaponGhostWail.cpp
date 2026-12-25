@@ -93,7 +93,7 @@ void AWeaponGhostWail::CancelWail()
 
 void AWeaponGhostWail::SetOwner(void *a_pEntity)
 {
-    m_iHeadBone = ((APlayerEntity *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", TNULL));
+    m_iHeadBone = ((APlayerEntity *)a_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("c_head", TNULL));
     m_pEntity = a_pEntity;
 }
 
@@ -108,7 +108,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
 
                 TMatrix44 oMatrix;
                 {
-                    TRef<AModelInstance> ref = ((APlayerEntity *)m_pEntity)->m_pAnimD0->GetModelRef();
+                    TRef<AModelInstance> ref = ((APlayerEntity *)m_pEntity)->m_pAnimatable->GetModelRef();
                     ref->GetBoneMatrix(m_iHeadBone, oMatrix);
                 }
                 oMatrix.RotateX2(-g_fHalfPi);

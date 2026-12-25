@@ -44,7 +44,7 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_iActivated, "Activated");
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_pAnimD0->GetModelRef()->SetUVMode1();
+    m_pAnimatable->GetModelRef()->SetUVMode1();
 }
 
 TBOOL APropSwitch::CanInteract()
@@ -83,12 +83,12 @@ void APropSwitch::UpdateGlow(TFLOAT a_fDeltaTime)
         return;
 
     if (m_iSwitched == 1) {
-        m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
+        m_pAnimatable->GetModelRef()->BlendToState(0, 0.0f);
     } else if ((m_fBlinkTime += a_fDeltaTime) > 1.2f) {
         if (m_iBlinkOn)
-            m_pAnimD0->GetModelRef()->BlendToState(0, 0.7f);
+            m_pAnimatable->GetModelRef()->BlendToState(0, 0.7f);
         else
-            m_pAnimD0->GetModelRef()->BlendToState(1, 0.7f);
+            m_pAnimatable->GetModelRef()->BlendToState(1, 0.7f);
         m_iBlinkOn ^= 1;
         m_fBlinkTime = 0.0f;
     }

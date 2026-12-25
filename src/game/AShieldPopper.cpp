@@ -42,7 +42,7 @@ void AShieldPopper::Raise()
     m_pCollision->m_iFlags = 0x80;
 
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         oRef->SetOpacity(g_fShieldRaisedOpacity);
     }
 

@@ -209,9 +209,9 @@ TINT APhaseSoldierBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0x13:
-        return g_pPhaseSoldierData->m_pAttack->m_iUnk8;
+        return g_pPhaseSoldierData->m_pAttack->m_iNumPointsAroundTarget1;
     case 0x11:
-        return g_pPhaseSoldierData->m_pAttack->m_iUnkC;
+        return g_pPhaseSoldierData->m_pAttack->m_iNumPointsAroundTarget2;
     default:
         return 6;
     }

@@ -27,7 +27,7 @@ public:
 
         PPropertyName m_oName0; // 0x0
         TUINT8 m_aUnk8[2];      // 0x8
-        TINT16 m_iUnkA;         // 0xA
+        TINT16 m_iSoundID;         // 0xA
     }; // 0xC
 
     // Ordered by name (TSortedArray negates it).

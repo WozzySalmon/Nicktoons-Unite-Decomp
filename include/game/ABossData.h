@@ -74,25 +74,25 @@ public:
 // it with a pointer, so that word is an integer here. The rest of the fields
 // are the ones the other units read through this pointer, at their offsets.
 struct ABossTuning {
-    TINT m_iUnk00;        // 0x00
-    TINT m_iUnk04;        // 0x04: read with lwz by AWalker
+    TINT m_iWalkerMaxHits;        // 0x00
+    TINT m_iWalkerPhaseDamageLeft;        // 0x04: read with lwz by AWalker
     TFLOAT m_fWalkerMinDelay;       // 0x08
     TFLOAT m_fWalkerMaxDelay;       // 0x0C
     TFLOAT m_fState3TimeLow;      // 0x10: AWalker's state 3 time range (low)
     TFLOAT m_fState3TimeHigh;      // 0x14: (high)
-    TFLOAT m_fUnk18;      // 0x18
-    TFLOAT m_fUnk1C;      // 0x1C
+    TFLOAT m_fWalkerTaskTime1;      // 0x18
+    TFLOAT m_fWalkerTaskTime2;      // 0x1C
     TFLOAT m_fWaterCannonLimits;      // 0x20: AJellyFishHarvester's water-cannon limits
-    TFLOAT m_fUnk24;
+    TFLOAT m_fHarvesterBubblePeriod;
     TFLOAT m_fBubblePopTime;
     TFLOAT m_fHarvesterShotSpeed;
     TFLOAT m_fWaterCannonRadius;      // 0x30: AProjectileWaterCannon's search radius
     TFLOAT m_fSuckAcceleration;      // 0x34: AJellyFishHarvester's suck acceleration
-    TFLOAT m_fUnk38;      // 0x38
+    TFLOAT m_fHarvesterCannonDelay;      // 0x38
     TFLOAT m_fGrabLimit;      // 0x3C: AJellyFishHarvester's grab limit
     TFLOAT m_fHarvesterRechargeTime;      // 0x40
-    TFLOAT m_fUnk44;      // 0x44
-    TFLOAT m_fUnk48;      // 0x48
+    TFLOAT m_fHarvesterRechargeWait;      // 0x44
+    TFLOAT m_fHarvesterRiseTime;      // 0x48
     TFLOAT m_fHarvesterSpeed;      // 0x4C
     TFLOAT m_fFleabotJumpTime;      // 0x50
     TFLOAT m_fFleabotParticleColour;      // 0x54: the fleabot boss's particle colour
@@ -136,8 +136,8 @@ struct ABossTuning {
     TFLOAT m_fPossessionTime;      // 0xE0: how long Danny can possess a character (APlayerEntity)
     TFLOAT m_fSeekerMissileTime;      // 0xE4
     TFLOAT m_fPlanktonWaitTime;       // 0xE8
-    TFLOAT m_fUnkEC;       // 0xEC
-    TFLOAT m_fUnkF0;       // 0xF0
+    TFLOAT m_fPlanktonChargeTime1;       // 0xEC
+    TFLOAT m_fPlanktonChargeTime2;       // 0xF0
     TFLOAT m_fPlanktonGrenadeSpeed;       // 0xF4
     TFLOAT m_fPlanktonTaskTime;      // 0xF8
     TFLOAT m_fPlanktonMinionTime;       // 0xFC: read by APlankton::GetMinionTime

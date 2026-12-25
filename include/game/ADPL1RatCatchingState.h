@@ -20,8 +20,8 @@ public:
     virtual void OnInsertion();
     virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime);
 
-    TINT m_iState5C;          // 0x5C: 0, 1
-    TFLOAT m_fTimer60;        // 0x60
+    TINT m_iState;          // 0x5C: 0, 1
+    TFLOAT m_fTimer;        // 0x60
     ANTWorldEntity *m_pRatRoomDoor; // 0x64: "RatRoomDoor"
     ANTWorldEntity *m_pBoxDoor; // 0x68: "OvershadowBoxDoor"
     AActorBoxGhost *m_pBoxGhost; // 0x6C: "BoxGhost"

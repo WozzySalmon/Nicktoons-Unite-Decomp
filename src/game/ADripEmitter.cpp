@@ -117,7 +117,7 @@ void ADripEmitter::EmitDrip()
         TFLOAT fMinSize = m_fMinSize;
         TFLOAT fMaxSize = m_fMaxSize;
         fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
-        pObject->m_fUnk5C = fMinSize + (fMaxSize - fMinSize) * fRandom;
+        pObject->m_fDripScale = fMinSize + (fMaxSize - fMinSize) * fRandom;
         ((AProjectileDrip *)pProjectile)->SetUp(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
     } else {
         AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);

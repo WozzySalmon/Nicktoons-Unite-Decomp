@@ -60,16 +60,16 @@ void ASaveSlotScreen::Open()
     TUINT32 uiColour0 = (TINT)(pColours->m_fSelectedTextRed * 255.0f) << 24 |
                         (TINT)(pColours->m_fSelectedTextGreen * 255.0f) << 16 |
                         (TINT)(pColours->m_fSelectedTextBlue * 255.0f) << 8 | 0xFF;
-    TUINT32 uiColour1 = (TINT)(pColours->m_fUnk10 * 255.0f) << 24 |
-                        (TINT)(pColours->m_fUnk14 * 255.0f) << 16 |
-                        (TINT)(pColours->m_fUnk18 * 255.0f) << 8 | 0xFF;
-    TUINT32 uiColour2 = (TINT)(pColours->m_fUnk1C * 255.0f) << 24 |
-                        (TINT)(pColours->m_fUnk20 * 255.0f) << 16 |
-                        (TINT)(pColours->m_fUnk24 * 255.0f) << 8 | 0xFF;
-    TINT iR = (TINT)(pColours->m_fUnk00 * 255.0f);
-    TINT iG = (TINT)(pColours->m_fUnk04 * 255.0f);
-    TINT iB = (TINT)(pColours->m_fUnk08 * 255.0f);
-    TINT iA = (TINT)(pColours->m_fUnk0C * 255.0f);
+    TUINT32 uiColour1 = (TINT)(pColours->m_fChosenTextRed * 255.0f) << 24 |
+                        (TINT)(pColours->m_fChosenTextGreen * 255.0f) << 16 |
+                        (TINT)(pColours->m_fChosenTextBlue * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour2 = (TINT)(pColours->m_fIdleTextRed * 255.0f) << 24 |
+                        (TINT)(pColours->m_fIdleTextGreen * 255.0f) << 16 |
+                        (TINT)(pColours->m_fIdleTextBlue * 255.0f) << 8 | 0xFF;
+    TINT iR = (TINT)(pColours->m_fBarRed * 255.0f);
+    TINT iG = (TINT)(pColours->m_fBarGreen * 255.0f);
+    TINT iB = (TINT)(pColours->m_fBarBlue * 255.0f);
+    TINT iA = (TINT)(pColours->m_fBarAlpha * 255.0f);
     TUINT32 uiColour3 = iR << 24 | iG << 16 | iB << 8 | iA;
 
     for (TINT i = 0; i <= 2; i++) {
@@ -82,46 +82,46 @@ void ASaveSlotScreen::Open()
             iLevel = 12;
 
         oRecord = AGUISaveSlotRecord();
-        oRecord.m_p00 = AMenuFont::ms_pLargeFont;
-        oRecord.m_p04 = AMenuFont::ms_pMediumFont;
-        oRecord.m_p08 = AMenuFont::ms_pMediumFont;
-        oRecord.m_p0C = AMenuFont::ms_pSingleton;
-        oRecord.m_p10 = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
-        oRecord.m_p14 = T2GUITextureSectionManager_GetTextureSection(GetLevelIcon(iLevel));
-        oRecord.m_p18 = T2GUITextureSectionManager_GetTextureSection("LivesBg");
-        oRecord.m_ui1C = uiColour2;
-        oRecord.m_ui20 = uiColour1;
-        oRecord.m_ui24 = uiColour0;
-        oRecord.m_ui28 = uiColour1;
-        oRecord.m_ui2C = uiColour3;
+        oRecord.m_pLargeFont = AMenuFont::ms_pLargeFont;
+        oRecord.m_pTitleFont = AMenuFont::ms_pMediumFont;
+        oRecord.m_pNameFont = AMenuFont::ms_pMediumFont;
+        oRecord.m_pSmallFont = AMenuFont::ms_pSingleton;
+        oRecord.m_pBarPicture = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+        oRecord.m_pLevelIcon = T2GUITextureSectionManager_GetTextureSection(GetLevelIcon(iLevel));
+        oRecord.m_pLivesPicture = T2GUITextureSectionManager_GetTextureSection("LivesBg");
+        oRecord.m_uiTextColour = uiColour2;
+        oRecord.m_uiSelectedColour = uiColour1;
+        oRecord.m_uiLivesSelectedColour = uiColour0;
+        oRecord.m_uiChosenColour = uiColour1;
+        oRecord.m_uiBarColour = uiColour3;
 
         FormatTagsValue(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
-        oRecord.m_wsz30 = m_aTexts[0].m_wszText;
+        oRecord.m_wszName = m_aTexts[0].m_wszText;
         FormatTags(m_aTexts[1].m_wszText, 0x40, GetLevelText(iLevel));
-        oRecord.m_wsz34 = m_aTexts[1].m_wszText;
-        FormatTagsValue(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
-        oRecord.m_wsz38 = m_aTexts[2].m_wszText;
-        oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
+        oRecord.m_wszLevelName = m_aTexts[1].m_wszText;
+        FormatTagsValue(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
+        oRecord.m_wszLives = m_aTexts[2].m_wszText;
+        oRecord.m_wszLivesMark = TS16_LITERAL("\000X\000");
 
         TINT iTotal = GetNumLevels();
         TINT iDone = CountLevelsBefore(iLevel);
         TFLOAT fTotal = (TFLOAT)iTotal;
         TFLOAT fPercent = (TFLOAT)iDone / fTotal * 100.0f;
         TINT iPercent = (TINT)fPercent;
-        if (oSlot.m_aUnk00[3] & 1)
+        if (oSlot.m_aProgress[3] & 1)
             iPercent = 100;
         FormatTagsValue(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
-        oRecord.m_wsz40 = m_aTexts[3].m_wszText;
-        oRecord.m_wsz44 = T2Locale::ms_pSingleton->GetString(0x11B);
+        oRecord.m_wszPercent = m_aTexts[3].m_wszText;
+        oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(0x11B);
 
-        oRecord.m_f48 = pColours->m_fSlotWidth;
-        oRecord.m_f4C = pColours->m_fUnk4C;
-        oRecord.m_f50 = pColours->m_fUnk50;
-        oRecord.m_f54 = pColours->m_fNameScale;
-        oRecord.m_f58 = pColours->m_fAlpha;
-        oRecord.m_f5C = pColours->m_fTextScale;
-        oRecord.m_f60 = pColours->m_fSelectedTextScale;
-        oRecord.m_f64 = pColours->m_fExtraHeight;
+        oRecord.m_fWidth = pColours->m_fSlotWidth;
+        oRecord.m_fMarginTop = pColours->m_fMarginTop;
+        oRecord.m_fMarginBottom = pColours->m_fMarginBottom;
+        oRecord.m_fNameScale = pColours->m_fNameScale;
+        oRecord.m_fAlpha = pColours->m_fAlpha;
+        oRecord.m_fTextScale = pColours->m_fTextScale;
+        oRecord.m_fSelectedTextScale = pColours->m_fSelectedTextScale;
+        oRecord.m_fExtraHeight = pColours->m_fExtraHeight;
         m_pMenu->AddSaveSlotEntry(&oRecord, SaveSlotChosenCallback, &m_aEntries[i]);
     }
 

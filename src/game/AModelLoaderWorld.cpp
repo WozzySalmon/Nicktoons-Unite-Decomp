@@ -55,7 +55,7 @@ void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
             pMaterial = pShader->CreateMaterial(0);
             static_cast<AWorldMaterial *>(pMaterial)->Create(0);
             pMaterial->SetFlags(1, 0);
-            pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+            pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iDefaultTexture);
             pMaterial->m_iNumTex = 1;
         }
         pMesh->m_pMaterial = pMaterial;

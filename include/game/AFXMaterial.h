@@ -25,7 +25,7 @@ public:
     virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     BLENDMODE m_eBlendMode; // 0x48
-    TINT m_iUnk4C;          // 0x4C
+    TINT m_iFXFlag;          // 0x4C
     TINT m_iUnk50;          // 0x50
 };
 

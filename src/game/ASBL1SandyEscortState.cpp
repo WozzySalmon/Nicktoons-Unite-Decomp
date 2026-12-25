@@ -20,7 +20,7 @@ static TPString8Static s_strSandy __asm__("s_strSandy") = "sandy";
 ASBL1SandyEscortState::ASBL1SandyEscortState()
     : m_pSandy(TNULL)
 {
-    m_iState60 = 3;
+    m_iState = 3;
     m_fFade = 0.0f;
     m_fElapsedTime = 0.0f;
     m_vCameraPosition = TVector4::VEC_ZERO;
@@ -28,7 +28,7 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
 
     m_pSandy = ANTWorldEntity::FindEntity(s_strSandy.m_oString);
     if (m_pSandy)
-        m_iState60 = 0;
+        m_iState = 0;
 }
 
 ASBL1SandyEscortState::~ASBL1SandyEscortState() {}
@@ -45,10 +45,10 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 {
     ACameraController *pController = ACameraController::ms_pSingleton;
 
-    switch (m_iState60) {
+    switch (m_iState) {
     case 0: {
         if (m_pSandy->IsDead() != 0) {
-            m_iState60 = 1;
+            m_iState = 1;
             pController->SetMode(5);
             SetColourIndex(1);
             m_fFade = 0.0f;
@@ -76,7 +76,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
         if (m_fFade < 1.0f)
             return TTRUE;
 
-        m_iState60 = 2;
+        m_iState = 2;
         m_vCameraPosition = m_pSandy->m_vTranslation;
 
         m_vCameraPosition.Add(TVector4::VEC_NEGY * 2.0f);

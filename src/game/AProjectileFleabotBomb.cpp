@@ -26,7 +26,7 @@ TDEFINE_CLASS(AProjectileFleabotBomb, AProjectile, 0x10000, 16);
 
 AProjectileFleabotBomb::AProjectileFleabotBomb()
     : AProjectile(0x18),
-      m_pOwner40(TNULL),
+      m_pShooter(TNULL),
       m_pEffect(TNULL),
       m_iHeld(0),
       m_iBone(-1),
@@ -129,7 +129,7 @@ void AProjectileFleabotBomb::Finish()
     }
     AProjectile::Finish();
     m_iBone = -1;
-    m_pOwner40 = TNULL;
+    m_pShooter = TNULL;
     m_iHeld = 0;
 }
 
@@ -155,7 +155,7 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
             m_fSize = 1.0f;
 
         TMatrix44 oMatrix;
-        m_pOwner40->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
+        m_pShooter->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
         m_vPosition = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_apParticles[i]) {
@@ -185,7 +185,7 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-            vStart, vDirection, fDistance, &oHits, m_pOwner40->m_pCollision, TNULL, 0, iMask, g_uiProjectileHitMask);
+            vStart, vDirection, fDistance, &oHits, m_pShooter->m_pCollision, TNULL, 0, iMask, g_uiProjectileHitMask);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
@@ -194,11 +194,11 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
                 TObject &rObject = *pResult->m_pObject;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
-                    rEntity.HandleMessage(m_pOwner40 ? static_cast<TObject *>(m_pOwner40) : TNULL, 0x54, &vSound);
+                    rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x54, &vSound);
             } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
                 TObject &rObject = *pResult->m_pObject;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-                rEntity.HandleMessage(m_pOwner40 ? static_cast<TObject *>(m_pOwner40) : TNULL, 0x54, &vSound);
+                rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x54, &vSound);
             }
 
             TVector4 vBack = vDirection;
@@ -211,7 +211,7 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
-                    AShockwaveManager::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pOwner40), 0x54, &vSound, 2,
+                    AShockwaveManager::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pShooter), 0x54, &vSound, 2,
                                                              1.0f, 16.0f, -90.0f, 0.35f);
                     break;
                 }

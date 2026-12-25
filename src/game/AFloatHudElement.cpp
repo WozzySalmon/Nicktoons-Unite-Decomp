@@ -155,7 +155,7 @@ void AFloatHudElement::UpdateItems()
     TVector2 vUnused;
     TUnk7F01BE10 oUnused;
     TFLOAT fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
-    if (g_oTheApp.m_unk78 == 1)
+    if (g_oTheApp.m_iPaused == 1)
         fDeltaTime = 0.0f;
 
     ARenderer *pViewport = ARenderer::ms_pSingleton;

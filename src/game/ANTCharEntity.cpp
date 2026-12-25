@@ -196,7 +196,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_iPendingLife(0)
     , m_fInvulnerableDuration(10.0f)
     , m_fInvulnerableTime(0.0f)
-    , m_iUnk2B0(0)
+    , m_iJumpCut(0)
     , m_iPossessed(0)
     , m_pPossessor(TNULL)
     , m_iUnk2BC(0)
@@ -210,13 +210,13 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
 
     TINT iSet;
     {
-        TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel1(m_pAnimatable->GetModelRef());
         iSet = (TINT)oModel1->m_pModel->m_pCollision;
     }
     if (iSet != 0) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
-            TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
             pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)oModel2->m_pSceneObject);
         }
         m_pCollision->m_pList = pList;
@@ -227,18 +227,18 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     m_oEntityFlags.Set(1, TTRUE);
     m_oEntityFlags.Set(2, TTRUE);
     m_oEntityFlags.Set(4, TTRUE);
-    m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
+    m_oListener210.Connect(&m_pAnimatable->m_oEventEmitter, this, AnimationEventCallback, 0);
     ANTCharEntity::PlayStateAnimation(m_iEntityState);
     m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
     TBOOL bTuning = APowerupData::ms_pSingleton != TNULL;
     if (bTuning == 1)
         m_fInvulnerableDuration = APowerupData::ms_pSingleton->GetValue(6);
     {
-        TRef<AModelInstance> oModel3(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel3(m_pAnimatable->GetModelRef());
         m_iTargetBone = oModel3->FindBone(TString8("c_spine"));
     }
     {
-        TRef<AModelInstance> oModel4(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel4(m_pAnimatable->GetModelRef());
         oModel4->Unk7F05D0AC();
     }
 }
@@ -382,7 +382,7 @@ void ANTCharEntity::CheckLanding()
         m_oComponents.m_pMotor->GetVelocity(oVelocity);
         if (m_oComponents.m_pMotor->FindGroundContact(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->IsOnGround() != 0) {
             if (oVelocity.y >= 0.0f) {
-                m_pAnimD0->KillAllAnimations();
+                m_pAnimatable->KillAllAnimations();
                 SetState(0x17, -1.0f);
             }
         }
@@ -400,13 +400,13 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
         m_fHitFlashTime -= a_fDeltaTime;
         if (m_fHitFlashTime <= 0.0f) {
             {
-                TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
                 oModel->m_vHitColour = TVector4::VEC_ZERO;
             }
             m_fHitFlashTime = 0.0f;
         }
     } else if (m_iDeathZoneTint == 0) {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->m_vHitColour = TVector4::VEC_ZERO;
     }
     if (GetState() == 4) {
@@ -512,7 +512,7 @@ void ANTCharEntity::UpdateScale(TFLOAT a_fDeltaTime)
             }
             UpdateRadius();
         }
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
     }
     if (IsResized() != 0) {
@@ -577,7 +577,7 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
             pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
             break;
         case 0x14:
-            m_iUnk2B0 = 0;
+            m_iJumpCut = 0;
             break;
         // Two cases with the same body: jump2 merges them with case 1's,
         // but before that the extra copy's reads of this keep it ahead of
@@ -684,7 +684,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
     switch (a_iId) {
     case 0x8B:
         if (CanBeControlled()) {
-            m_pAnimD0->KillAllAnimations();
+            m_pAnimatable->KillAllAnimations();
             m_oComponents.GetMotor()->SetMovementLocked(0);
             SetControlled(1, reinterpret_cast<TObject *>(SenderEntity(a_pUnk)));
             SetState(2, -1.0f);
@@ -767,14 +767,14 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             const TPString8 &rName = static_cast<ABreakpointEventView *>(a_pEntry)->m_strName;
             if (rName == g_strJumpEndSTATIC || rName == g_strJumpEndKarateSTATIC) {
                 ReturnToIdle(1);
-                AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
+                AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
                 if (pAnim != TNULL) {
                     pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
                 }
             } else if (rName == g_strJumpEnd) {
                 SetState(1, -1.0f);
-                AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
+                AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
                 if (pAnim != TNULL) {
                     pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
@@ -848,7 +848,7 @@ void ANTCharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
         if (TurnToDirection(vDirection, a_fDeltaTime, m_fTurnElapsed, GetTurnTolerance(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
             m_fTurnElapsed = 0.0f;
     }
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
     oModel->SetPositionAndDirection(m_vTranslation, GetFacing());
 }
 
@@ -883,22 +883,22 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
     case 20:
-        if (!m_pAnimD0->IsPlayingAnimation(GetJumpAnimation(20)))
-            m_pAnimD0->PlayAnimation(GetJumpAnimation(a_iState));
+        if (!m_pAnimatable->IsPlayingAnimation(GetJumpAnimation(20)))
+            m_pAnimatable->PlayAnimation(GetJumpAnimation(a_iState));
         break;
     case 22:
-        if (!m_pAnimD0->IsPlayingAnimation(GetJumpAnimation(22))) {
-            m_pAnimD0->PlayAnimation(GetJumpAnimation(a_iState));
-            AAnimatableObject *pAnim = m_pAnimD0;
+        if (!m_pAnimatable->IsPlayingAnimation(GetJumpAnimation(22))) {
+            m_pAnimatable->PlayAnimation(GetJumpAnimation(a_iState));
+            AAnimatableObject *pAnim = m_pAnimatable;
             AToshiAnimationRef *pRef = pAnim->m_oAnimations.FindAnimationRef(GetJumpAnimation(a_iState));
             if (pRef)
                 pRef->SetSpeed(1.3f);
         }
         break;
     case 23:
-        if (!m_pAnimD0->IsPlayingAnimation(GetJumpAnimation(23))) {
-            m_pAnimD0->PlayAnimation(GetJumpAnimation(a_iState));
-            AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.GetMainAnimation();
+        if (!m_pAnimatable->IsPlayingAnimation(GetJumpAnimation(23))) {
+            m_pAnimatable->PlayAnimation(GetJumpAnimation(a_iState));
+            AToshiAnimationRef *pRef = m_pAnimatable->m_oAnimations.GetMainAnimation();
             if (pRef) {
                 pRef->SetWeight(1.0f);
                 pRef->m_pSkeleton->UpdateState();
@@ -906,52 +906,52 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
         }
         break;
     case 3:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strRecoil)) {
-            m_pAnimD0->PlayAnimation(g_strRecoil);
-            SetStateTimeOut(m_pAnimD0->GetAnimationDuration(g_strRecoil));
+        if (!m_pAnimatable->IsPlayingAnimation(g_strRecoil)) {
+            m_pAnimatable->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(m_pAnimatable->GetAnimationDuration(g_strRecoil));
         }
         break;
     case 1:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strRunLp))
-            m_pAnimD0->PlayAnimation(g_strRunLp);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strRunLp))
+            m_pAnimatable->PlayAnimation(g_strRunLp);
         break;
     case 14:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strFleeLp))
-            m_pAnimD0->PlayAnimation(g_strFleeLp);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strFleeLp))
+            m_pAnimatable->PlayAnimation(g_strFleeLp);
         break;
     case 0:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strWalkLp))
-            m_pAnimD0->PlayAnimation(g_strWalkLp);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strWalkLp))
+            m_pAnimatable->PlayAnimation(g_strWalkLp);
         break;
     case 11:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strANTCharEntityKnockDown.m_oString) && m_pAnimD0->HasAnimation(s_strANTCharEntityKnockDown.m_oString) == TTRUE)
-            m_pAnimD0->PlayAnimation(s_strANTCharEntityKnockDown.m_oString);
+        if (!m_pAnimatable->IsPlayingAnimation(s_strANTCharEntityKnockDown.m_oString) && m_pAnimatable->HasAnimation(s_strANTCharEntityKnockDown.m_oString) == TTRUE)
+            m_pAnimatable->PlayAnimation(s_strANTCharEntityKnockDown.m_oString);
         break;
     case 12:
     case 0x81:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strPooledKnockBack))
-            m_pAnimD0->PlayAnimation(g_strPooledKnockBack);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strPooledKnockBack))
+            m_pAnimatable->PlayAnimation(g_strPooledKnockBack);
         break;
     case 13:
         switch (m_iKnockbackKind) {
         case 5:
         case 6:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strPooledKnockBack))
-                m_pAnimD0->PlayAnimation(g_strPooledKnockBack);
+            if (!m_pAnimatable->IsPlayingAnimation(g_strPooledKnockBack))
+                m_pAnimatable->PlayAnimation(g_strPooledKnockBack);
             break;
         case 8:
         case 9:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strKnockDown))
-                m_pAnimD0->PlayAnimation(g_strKnockDown);
+            if (!m_pAnimatable->IsPlayingAnimation(g_strKnockDown))
+                m_pAnimatable->PlayAnimation(g_strKnockDown);
             break;
         }
         break;
     case 2:
     case 5:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strIdleLp)) {
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
-            m_pAnimD0->StopAnimation(g_strWalkLp);
-            m_pAnimD0->StopAnimation(g_strRunLp);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strIdleLp)) {
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
+            m_pAnimatable->StopAnimation(g_strWalkLp);
+            m_pAnimatable->StopAnimation(g_strRunLp);
         }
         break;
     }
@@ -974,28 +974,28 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
             strAnim = g_strRunLp;
         else
             strAnim = g_strFleeLp;
-        if (m_pAnimD0->IsPlayingAnimation(strAnim) != 0) {
+        if (m_pAnimatable->IsPlayingAnimation(strAnim) != 0) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
             TFLOAT fSpeed = TMath::Max(fRatio, g_fMinRunAnimSpeed);
-            m_pAnimD0->SetAnimationSpeed(strAnim, fSpeed);
+            m_pAnimatable->SetAnimationSpeed(strAnim, fSpeed);
         } else {
-            m_pAnimD0->PlayAnimation(strAnim);
+            m_pAnimatable->PlayAnimation(strAnim);
         }
         return;
     }
     case 0:
-        if (m_pAnimD0->IsPlayingAnimation(g_strWalkLp) != 0) {
+        if (m_pAnimatable->IsPlayingAnimation(g_strWalkLp) != 0) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
             TFLOAT fSpeed = TMath::Max(fRatio, g_fMinWalkAnimSpeed);
-            m_pAnimD0->SetAnimationSpeed(g_strWalkLp, fSpeed);
+            m_pAnimatable->SetAnimationSpeed(g_strWalkLp, fSpeed);
             return;
         }
-        m_pAnimD0->PlayAnimation(g_strWalkLp);
+        m_pAnimatable->PlayAnimation(g_strWalkLp);
         return;
     case 2:
-        TBOOL bPlaying = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
+        TBOOL bPlaying = m_pAnimatable->m_oAnimations.GetMainAnimation() != TNULL;
         if (bPlaying == 0)
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         break;
     }
 }
@@ -1130,10 +1130,10 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
             oModel->SetPositionAndDirection(m_vTranslation, GetFacing());
         }
-        m_pAnimD0->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         SetState(2, -1.0f);
         FindComponent<AActorComponent>()->SetEnabled(0);
         m_oComponents.GetNavigator()->Stop(1);
@@ -1571,13 +1571,13 @@ void ANTCharEntity::SetPhasedOut(TINT a_iUnk)
 void ANTCharEntity::ConnectAnimationEvents()
 {
     m_oListener210.Disconnect();
-    m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
+    m_oListener210.Connect(&m_pAnimatable->m_oEventEmitter, this, AnimationEventCallback, 0);
 }
 
 void ANTCharEntity::ShowPhased(TINT a_iUnk)
 {
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         AModelInstance *pModel = oModel;
         if (a_iUnk != 0)
             pModel->m_iFlags |= 8;
@@ -1597,7 +1597,7 @@ void ANTCharEntity::OnVisibilityChanged(TBOOL a_bOn)
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
     TBOOL bFlag;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         if (!(oModel->m_iFlags & 8))
             bFlag = 0;
         else
@@ -1628,7 +1628,7 @@ void ANTCharEntity::GetTargetBonePosition(TVector4 &a_rOut)
         return;
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iTargetBone, oMatrix);
     }
     a_rOut = oMatrix.GetTranslation();
@@ -1651,7 +1651,7 @@ TBOOL ANTCharEntity::IsNearPathEnd()
 void ANTCharEntity::StartHitFlash()
 {
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         SetModelScale(oModel, GetHitFlashColour());
     }
     m_fHitFlashTime = 0.2f;

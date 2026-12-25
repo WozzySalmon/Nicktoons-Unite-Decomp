@@ -53,7 +53,7 @@ public:
     // class name at 0, a matrix at 0xC and a vector at 0x10.
     const char *m_szClassName; // 0x0
     TINT m_iCount;              // 0x4
-    void *m_pUnk8;             // 0x8
+    void *m_pEntries;             // 0x8
     TMatrix44 *m_pMatrix;      // 0xC
     TVector4 *m_pVector;       // 0x10
 };

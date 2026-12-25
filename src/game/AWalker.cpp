@@ -79,7 +79,7 @@ static inline TINT GetBoneIndex(AModelInstance *a_pModel, const TCHAR *a_szName)
 // Adds the reference while the model is used, as TRef does.
 static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 {
-    return a_pChar->m_pAnimD0->GetModelRef();
+    return a_pChar->m_pAnimatable->GetModelRef();
 }
 
 AWalker::AWalker()
@@ -107,34 +107,34 @@ AWalker::AWalker()
     ANTCharEntity *pChar = this;
     m_oEntityFlags.Set(2, TFALSE);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA58 = oModel->GetBone(TString8("c_r_foot", TNULL));
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
+        m_iRightFootBone = oModel->GetBone(TString8("c_r_foot", TNULL));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA5C = oModel->GetBone(TString8("c_l_finger0", TNULL));
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
+        m_iLeftFingerBone = oModel->GetBone(TString8("c_l_finger0", TNULL));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA60 = oModel->GetBone(TString8("c_r_finger0", TNULL));
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
+        m_iRightFingerBone = oModel->GetBone(TString8("c_r_finger0", TNULL));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA64 = oModel->GetBone(TString8("c_l_hand", TNULL));
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
+        m_iLeftHandBone = oModel->GetBone(TString8("c_l_hand", TNULL));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA68 = oModel->GetBone(TString8("c_head", TNULL));
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
+        m_iHeadBone = oModel->GetBone(TString8("c_head", TNULL));
     }
     FindPoints();
-    m_iStateAC8 = 0;
+    m_iPhase = 0;
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 1.5f);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->SetPhase1();
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->SetCallback(Unk7F5A44, this);
     }
     pChar->m_pCollision->m_iFlags = 3;
@@ -166,11 +166,11 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         TMatrix44 mSecond;
         {
             TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-            oModel->GetBoneMatrix(m_iBoneA5C, mFirst);
+            oModel->GetBoneMatrix(m_iLeftFingerBone, mFirst);
         }
         {
             TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-            oModel->GetBoneMatrix(m_iBoneA60, mSecond);
+            oModel->GetBoneMatrix(m_iRightFingerBone, mSecond);
         }
         mFirst.GetTranslation(vFirst);
         mSecond.GetTranslation(vSecond);
@@ -190,10 +190,10 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     if (GetState() == 0x56) {
         GrabPlayerInHand();
     } else if (GetState() == 0x54) {
-        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_apWalkPoints[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
-    } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
+    } else if (m_iPhase == 3 || m_iPhase == 6) {
         TurnTowardsSelectedEnemy();
     }
 
@@ -224,9 +224,9 @@ void AWalker::UpdatePhase(TFLOAT a_fDeltaTime)
     if (m_fPhaseTime >= 0.0f)
         m_fPhaseTime -= a_fDeltaTime;
 
-    switch (m_iStateAC8) {
+    switch (m_iPhase) {
     case 1:
-        if (m_fPhaseTime >= 0.0f && m_iDamageLeft <= g_pBossData->m_pTuning->m_iUnk04)
+        if (m_fPhaseTime >= 0.0f && m_iDamageLeft <= g_pBossData->m_pTuning->m_iWalkerPhaseDamageLeft)
             break;
         SetPhase(2);
         break;
@@ -245,7 +245,7 @@ void AWalker::UpdatePhase(TFLOAT a_fDeltaTime)
 
 void AWalker::SetPhase(TINT a_iState)
 {
-    m_iStateAC8 = a_iState;
+    m_iPhase = a_iState;
     switch (a_iState) {
     case 1:
     {
@@ -255,7 +255,7 @@ void AWalker::SetPhase(TINT a_iState)
         m_fPhaseTime = fTime;
     }
         for (TINT i = 3; i >= 0; i--)
-            m_aFlagsAB8[i] = 0;
+            m_aiPointsVisited[i] = 0;
         TurnTowardsSelectedEnemy();
         break;
     case 3: {
@@ -284,7 +284,7 @@ void AWalker::SetPhase(TINT a_iState)
         pChar->m_pCollision->m_iFlags = 3;
         pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
         PickFarthestPoint();
-        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_apWalkPoints[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
@@ -304,7 +304,7 @@ void AWalker::GrabPlayerInHand()
     TVector4 vTo;
     TVector4 vFace;
     TMatrix44 mHand;
-    GetModel(this)->GetBoneMatrix(m_iBoneA60, mHand);
+    GetModel(this)->GetBoneMatrix(m_iRightFingerBone, mHand);
     AExcludeEntityCallback oCallback(this);
     TUINT32 uiCount;
     AEntityHashResult *pResults;
@@ -362,13 +362,13 @@ void AWalker::CreateSchedule()
 
 void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    switch (m_iStateAC8) {
+    switch (m_iPhase) {
     case 2:
     case 4:
     case 5:
         return;
     case 1:
-        if (m_iAttacking == 1 || m_iHitCount >= g_pBossData->m_pTuning->m_iUnk00)
+        if (m_iAttacking == 1 || m_iHitCount >= g_pBossData->m_pTuning->m_iWalkerMaxHits)
             return;
     default:
         if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
@@ -412,8 +412,8 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         TVector4 vUnused;
         TMatrix44 mFirst;
         TMatrix44 mSecond;
-        GetModel(this)->GetBoneMatrix(m_iBoneA5C, mFirst);
-        GetModel(this)->GetBoneMatrix(m_iBoneA60, mSecond);
+        GetModel(this)->GetBoneMatrix(m_iLeftFingerBone, mFirst);
+        GetModel(this)->GetBoneMatrix(m_iRightFingerBone, mSecond);
         mFirst.GetTranslation(vFirst);
         mSecond.GetTranslation(vSecond);
         vFirst.y += 0.5f;
@@ -423,7 +423,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         // A shockwave from the foot, in the first free one.
         TVector4 vFoot;
         TMatrix44 mFoot;
-        GetModel(this)->GetBoneMatrix(m_iBoneA58, mFoot);
+        GetModel(this)->GetBoneMatrix(m_iRightFootBone, mFoot);
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
             if (IsFree(m_aShockwaves[i])) {
@@ -456,15 +456,15 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     if (iId == g_strWalkerDash.GetPtr()) {
         pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
-        m_aFlagsAB8[m_iCurrentPoint] = 1;
+        m_aiPointsVisited[m_iCurrentPoint] = 1;
         PickFarthestPoint();
     } else if (iId == g_strWalkerJumpslam.GetPtr()) {
         m_iAttacking = 0;
     } else if (iId == g_strWalkerSlam.GetPtr()) {
         m_iHitCount = 0;
         m_iAttacking = 0;
-        if (m_iStateAC8 == 5 && m_aFlagsAB8[0] != 0 && m_aFlagsAB8[1] != 0 &&
-            m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
+        if (m_iPhase == 5 && m_aiPointsVisited[0] != 0 && m_aiPointsVisited[1] != 0 &&
+            m_aiPointsVisited[2] != 0 && m_aiPointsVisited[3] != 0)
             SetPhase(6);
     } else if (iId == g_strPhaseout.GetPtr()) {
         pChar->m_pCollision->m_iFlags = 0;
@@ -483,45 +483,45 @@ void AWalker::PlayStateAnimation(TINT a_iState)
 
     switch (a_iState) {
     case 0x4E:
-        if (m_pAnimD0->IsPlayingAnimation(g_strPooledSummon) == 0)
-            m_pAnimD0->PlayAnimation(g_strPooledSummon);
+        if (m_pAnimatable->IsPlayingAnimation(g_strPooledSummon) == 0)
+            m_pAnimatable->PlayAnimation(g_strPooledSummon);
         break;
     case 0x59:
-        if (m_pAnimD0->IsPlayingAnimation(g_strPhasein) == 0)
-            m_pAnimD0->PlayAnimation(g_strPhasein);
+        if (m_pAnimatable->IsPlayingAnimation(g_strPhasein) == 0)
+            m_pAnimatable->PlayAnimation(g_strPhasein);
         SetVisible(1);
-        if (m_iStateAC8 == 2) {
-            SetPosition(m_pTargetA94->m_vTranslation);
+        if (m_iPhase == 2) {
+            SetPosition(m_pRoofPoint->m_vTranslation);
             SetPhase(3);
-        } else if (m_iStateAC8 == 4) {
+        } else if (m_iPhase == 4) {
             TINT i = ARandom::GetSingleton()->m_oRandom.GetInt(1) + 1;
-            m_aFlagsAB8[i] = 1;
-            SetPosition(m_aPointsAA8[i]->m_vTranslation);
+            m_aiPointsVisited[i] = 1;
+            SetPosition(m_apWalkPoints[i]->m_vTranslation);
             SetPhase(5);
         }
         break;
     case 0x5A:
-        if (m_pAnimD0->IsPlayingAnimation(g_strPhaseout) == 0)
-            m_pAnimD0->PlayAnimation(g_strPhaseout);
+        if (m_pAnimatable->IsPlayingAnimation(g_strPhaseout) == 0)
+            m_pAnimatable->PlayAnimation(g_strPhaseout);
         break;
     case 0x57: {
-        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerDashcharge) == 0)
-            m_pAnimD0->PlayAnimation(g_strWalkerDashcharge);
-        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
+        if (m_pAnimatable->IsPlayingAnimation(g_strWalkerDashcharge) == 0)
+            m_pAnimatable->PlayAnimation(g_strWalkerDashcharge);
+        TVector4 vDirection = m_apWalkPoints[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
     }
     case 0x56: {
         // The jump to the current point.
-        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerDash) == 0)
-            m_pAnimD0->PlayAnimation(g_strWalkerDash);
-        TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
+        if (m_pAnimatable->IsPlayingAnimation(g_strWalkerDash) == 0)
+            m_pAnimatable->PlayAnimation(g_strWalkerDash);
+        TVector4 vDirection = m_apWalkPoints[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         m_vStepDirection = vDirection;
         m_vStepDirection.NormaliseXZ();
         SetFacingDirection(m_vStepDirection);
         m_fPhaseTime = 1.0f;
-        TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_aPointsAA8[m_iCurrentPoint]->m_vTranslation);
+        TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_apWalkPoints[m_iCurrentPoint]->m_vTranslation);
         vDirection = m_vStepDirection * 1.965f * fDistance;
         m_oComponents.m_pMotor->Push(vDirection, 0.5f, -15.0f);
         ANTCharEntity *pChar = this;
@@ -531,32 +531,32 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         break;
     }
     case 0x55:
-        if (m_iHitCount < g_pBossData->m_pTuning->m_iUnk00) {
-            if (m_pAnimD0->IsPlayingAnimation(g_strWalkerJumpslam) == 0)
-                m_pAnimD0->PlayAnimation(g_strWalkerJumpslam);
+        if (m_iHitCount < g_pBossData->m_pTuning->m_iWalkerMaxHits) {
+            if (m_pAnimatable->IsPlayingAnimation(g_strWalkerJumpslam) == 0)
+                m_pAnimatable->PlayAnimation(g_strWalkerJumpslam);
         } else {
-            if (m_pAnimD0->IsPlayingAnimation(g_strWalkerSlam) == 0)
-                m_pAnimD0->PlayAnimation(g_strWalkerSlam);
+            if (m_pAnimatable->IsPlayingAnimation(g_strWalkerSlam) == 0)
+                m_pAnimatable->PlayAnimation(g_strWalkerSlam);
             m_iAttacking = 1;
         }
         TurnTowardsSelectedEnemy();
         break;
     case 0x54:
-        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerSlam) == 0)
-            m_pAnimD0->PlayAnimation(g_strWalkerSlam);
+        if (m_pAnimatable->IsPlayingAnimation(g_strWalkerSlam) == 0)
+            m_pAnimatable->PlayAnimation(g_strWalkerSlam);
         break;
     case 0x58:
-        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerGhostblast) == 0)
-            m_pAnimD0->PlayAnimation(g_strWalkerGhostblast);
+        if (m_pAnimatable->IsPlayingAnimation(g_strWalkerGhostblast) == 0)
+            m_pAnimatable->PlayAnimation(g_strWalkerGhostblast);
         m_pAttackTarget = static_cast<ANTWorldEntity *>(m_oComponents.m_pBehaviour->GetSelectedEnemy());
         break;
     case 0x81:
     case 3:
     case 0xB: {
         ANTCharEntity *pChar = this;
-        if (pChar->m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0) {
-            pChar->m_pAnimD0->PlayAnimation(g_strRecoil);
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
+        if (pChar->m_pAnimatable->IsPlayingAnimation(g_strRecoil) == 0) {
+            pChar->m_pAnimatable->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strRecoil));
         }
         break;
     }
@@ -572,8 +572,8 @@ void AWalker::PickFarthestPoint()
     TFLOAT fBest = 0.0f;
     m_iCurrentPoint = 0;
     for (TINT i = 0; i < 4; i++) {
-        if (m_aFlagsAB8[i] == 0) {
-            TFLOAT fDist = TVector4::DistanceSq(m_aPointsAA8[i]->m_vTranslation, m_vTranslation);
+        if (m_aiPointsVisited[i] == 0) {
+            TFLOAT fDist = TVector4::DistanceSq(m_apWalkPoints[i]->m_vTranslation, m_vTranslation);
             if (fDist > fBest) {
                 m_iCurrentPoint = i;
                 fBest = fDist;
@@ -588,19 +588,19 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
 
-    if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 0)
-        m_pAnimD0->PlayAnimation(g_strFacing);
+    if (m_pAnimatable->IsPlayingAnimation(g_strFacing) == 0)
+        m_pAnimatable->PlayAnimation(g_strFacing);
     if (GetState() == 2) {
-        if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
+        if (m_iPhase == 3 || m_iPhase == 6) {
             if (m_fUnkA7C < 0.0f) {
-                if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0)
-                    m_pAnimD0->PlayAnimation(g_strIdle1);
+                if (m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0)
+                    m_pAnimatable->PlayAnimation(g_strIdle1);
                 m_fUnkA7C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.5f, 4.0f);
-            } else if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
-                m_pAnimD0->PlayAnimation(g_strIdleLp);
+            } else if (m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0) {
+                m_pAnimatable->PlayAnimation(g_strIdleLp);
             }
-        } else if (m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+        } else if (m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0) {
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         }
     }
 
@@ -642,13 +642,13 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     } else {
         fSpeed = 1.0f;
     }
-    AAnimatableObject *pAnim = m_pAnimD0;
+    AAnimatableObject *pAnim = m_pAnimatable;
     AToshiAnimationRef *pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, g_strFacing);
     if (pRef == TNULL)
         pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, g_strFacing);
     pRef->SetWeight(fSpeed);
-    if (GetState() == 0x57 && m_pAnimD0->IsPlayingAnimation(g_strWalkerDashcharge) != 0)
-        m_pAnimD0->SetAnimationSpeed(g_strWalkerDashcharge, 2.0f);
+    if (GetState() == 0x57 && m_pAnimatable->IsPlayingAnimation(g_strWalkerDashcharge) != 0)
+        m_pAnimatable->SetAnimationSpeed(g_strWalkerDashcharge, 2.0f);
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
@@ -676,13 +676,13 @@ void AWalker::SummonMinions()
     for (TINT i = ((AWalkerBehaviour *)m_oComponents.m_pBehaviour)->CountGhostGuards(); i < 4; i++) {
         TFLOAT fBest = 0.0f;
         for (TINT j = 0; j < 4; j++) {
-            TFLOAT fScore = GetNearestCharacterDistanceSq(TVector4(m_aTargetsA98[j]->m_vTranslation), 5.0f);
+            TFLOAT fScore = GetNearestCharacterDistanceSq(TVector4(m_apGhostPoints[j]->m_vTranslation), 5.0f);
             if (fScore > fBest) {
                 fBest = fScore;
                 iBest = j;
             }
         }
-        vTarget = m_aTargetsA98[iBest]->m_vTranslation;
+        vTarget = m_apGhostPoints[iBest]->m_vTranslation;
         ANTWorldEntity *pGhost;
         if (iBest == 0)
             pGhost = ANTWorldEntity::FindEntity(
@@ -711,15 +711,15 @@ void AWalker::FindPoints()
     for (TINT i = 0; i < 4; i++) {
         sName.Format("Summon_0%d", i + 1);
         ANTWorldEntity *pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
-        m_aTargetsA98[i] = pTarget;
+        m_apGhostPoints[i] = pTarget;
     }
     for (TINT i = 0; i < 4; i++) {
         sName.Format("Bossnewpoint_s0%d", i + 1);
         ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
-        m_aPointsAA8[i] = pPoint;
-        m_aFlagsAB8[i] = 0;
+        m_apWalkPoints[i] = pPoint;
+        m_aiPointsVisited[i] = 0;
     }
-    m_pTargetA94 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL));
+    m_pRoofPoint = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL));
 }
 
 void AWalker::UpdateVisibility(void *a_pUnk, TINT a_iCount)
@@ -742,7 +742,7 @@ void AWalker::UpdateAttachments()
         return;
 
     TMatrix44 mTransform;
-    GetModel(static_cast<ANTCharEntity *>(this))->GetBoneMatrix(m_iBoneA64, mTransform);
+    GetModel(static_cast<ANTCharEntity *>(this))->GetBoneMatrix(m_iLeftHandBone, mTransform);
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TVector4 vOffset = pChar->GetFacing() * 0.4f;
     vOffset.y -= 0.5f;
@@ -765,8 +765,8 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
     const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pUnk;
     TBOOL bDone = TFALSE;
     TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
-    if (m_pAnimD0->IsPlayingAnimation(strName)) {
-        AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(strName);
+    if (m_pAnimatable->IsPlayingAnimation(strName)) {
+        AToshiAnimationRef *pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
         if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iSequenceLoops > 0) {
@@ -776,7 +776,7 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
                     bDone = TTRUE;
             } else {
                 if (m_iSequenceEndless == 0)
-                    m_pAnimD0->StopAnimation(pRef->m_pNamedAnimation->m_oName);
+                    m_pAnimatable->StopAnimation(pRef->m_pNamedAnimation->m_oName);
                 bDone = TTRUE;
             }
         }

@@ -330,7 +330,7 @@ TBOOL AWorldMeshHAL::Render()
     TINT iClip = 0x3F;
     TRenderContext *pContext = pRenderer->GetCurrentContext();
     TBOOL bUnk = TTRUE;
-    if ((m_bUnk18 & 1) == 0)
+    if ((m_bNoCulling & 1) == 0)
         bUnk = TFALSE;
     TMatrix44 *pMatrix = &pContext->m_oModelViewMatrix;
 
@@ -418,7 +418,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
 
 TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pUnk)
 {
-    m_bUnk18 = 0;
+    m_bNoCulling = 0;
     Validate();
     m_pMeshData = a_pUnk;
     Unk80015714(a_pUnk->m_pCacheStart, a_pUnk->m_uiCacheSize);

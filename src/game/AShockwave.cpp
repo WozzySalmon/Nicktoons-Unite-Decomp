@@ -33,7 +33,7 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
 AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
-    : m_pParticle(TNULL), m_fTimeLeft(0.0f), m_iPhase(0), m_iMask1C(a_iMask),
+    : m_pParticle(TNULL), m_fTimeLeft(0.0f), m_iPhase(0), m_iMask(a_iMask),
       m_oDustRing(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
                AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {

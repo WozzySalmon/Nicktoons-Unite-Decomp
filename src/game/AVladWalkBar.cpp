@@ -16,17 +16,17 @@ AVladWalkBar::AVladWalkBar(void *a_pUnk)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pVlad;
-    oRecord.m_p1C = pUnk->m_pPictureX;
-    oRecord.m_p20 = pUnk->m_pPictureY;
-    oRecord.m_p0C = pUnk->m_pTextX;
-    oRecord.m_p10 = pUnk->m_pTextY;
-    oRecord.m_p14 = pUnk->m_pShadowX;
-    oRecord.m_p18 = pUnk->m_pShadowY;
-    oRecord.m_p08 = ATitleFont::ms_pValue;
-    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEA);
-    oRecord.m_p04 = "Vlad";
-    m_p8C = pUnk->m_pBarX;
-    m_p90 = pUnk->m_pBarY;
+    oRecord.m_pPictureX = pUnk->m_pPictureX;
+    oRecord.m_pPictureY = pUnk->m_pPictureY;
+    oRecord.m_pTextX = pUnk->m_pTextX;
+    oRecord.m_pTextY = pUnk->m_pTextY;
+    oRecord.m_pShadowX = pUnk->m_pShadowX;
+    oRecord.m_pShadowY = pUnk->m_pShadowY;
+    oRecord.m_pFont = ATitleFont::ms_pValue;
+    oRecord.m_pName = T2Locale::ms_pSingleton->GetString(0xEA);
+    oRecord.m_szPicture = "Vlad";
+    m_pBarX = pUnk->m_pBarX;
+    m_pBarY = pUnk->m_pBarY;
     SetHudRecord(oRecord);
 }
 

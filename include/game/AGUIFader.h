@@ -86,7 +86,7 @@ struct AHudRollingCounter {
     TWCHAR m_awszText[0x20];  // 0x8
     class T2GUIFont *m_pFont; // 0x48
     TINT m_iSound;            // 0x4C: the sound's handle, -1 when none
-    TINT m_iUnk50;            // 0x50
+    TINT m_iRunning;            // 0x50
 };
 
 // A player's row in the end-of-level column (0x130 bytes, vtable

@@ -39,7 +39,7 @@ public:
     TFLOAT m_fSize;         // 0x10
     TFLOAT m_fGrowth;         // 0x14
     TINT m_iPhase;           // 0x18
-    TINT m_iMask1C;          // 0x1C: the collision mask
+    TINT m_iMask;          // 0x1C: the collision mask
     AParticleBurst m_oDustRing;   // 0x20..0x73
     TUINT8 m_aUnk74[0xC];    // 0x74..0x7F
     TINT m_iStartColour;           // 0x80

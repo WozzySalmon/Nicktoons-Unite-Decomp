@@ -143,10 +143,10 @@ AJellyFishHarvester::AJellyFishHarvester()
     m_pModel550 = AModelManager::ms_pSingleton->CreateInstance(TString8("jfishharv2cannon_base", TNULL));
     m_pModel554 = AModelManager::ms_pSingleton->CreateInstance(TString8("jfishharv2cannon_barrel", TNULL));
     m_pModel558 = AModelManager::ms_pSingleton->CreateInstance(TString8("sbw_bigbubble", TNULL));
-    m_iGunBone = pChar->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_gunlocator", TNULL));
+    m_iGunBone = pChar->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_gunlocator", TNULL));
     m_iGunBaseBone = m_pModel550->GetBone(TString8("ch_gunbaselocator", TNULL));
     m_iBarrelBone = m_pModel554->GetBone(TString8("ch_gunbarrellocator", TNULL));
-    m_iNozzleBone = pChar->m_pAnimD0->GetModelRef()->GetBone(TString8("dummy01", TNULL));
+    m_iNozzleBone = pChar->m_pAnimatable->GetModelRef()->GetBone(TString8("dummy01", TNULL));
     m_iCannonNozzleBone = m_pModel554->GetBone(TString8("ch_nozzle", TNULL));
     TMatrix44 oMatrix;
     m_pModel554->GetMatrix(oMatrix);
@@ -163,7 +163,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     m_pBottom->SetVisible(1);
     m_pModel550->SetVisible(1);
     m_pModel554->SetVisible(1);
-    pChar->m_pAnimD0->GetModelRef()->SetCallback(AimCannonCallback, this);
+    pChar->m_pAnimatable->GetModelRef()->SetCallback(AimCannonCallback, this);
     SetHudElement(new AHarvesterWalkBar(pChar));
 }
 
@@ -219,21 +219,21 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iHarvesterState == 1) {
         m_fHealthFraction = 0.0f;
-        if (m_fRechargeTime < ABossData::ms_pSingleton->m_pTuning->m_fUnk48) {
-            TFLOAT fScale = (ABossData::ms_pSingleton->m_pTuning->m_fUnk48 - m_fRechargeTime) /
-                            ABossData::ms_pSingleton->m_pTuning->m_fUnk48;
+        if (m_fRechargeTime < ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime) {
+            TFLOAT fScale = (ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime - m_fRechargeTime) /
+                            ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime;
             TVector4 vPos = m_vTranslation;
-            m_pBottom->m_pAnimD0->GetModelRef()->m_vScale.Set(fScale, fScale, fScale, 1.0f);
-            vPos.y += a_fDeltaTime / ABossData::ms_pSingleton->m_pTuning->m_fUnk48 * 1.3f;
+            m_pBottom->m_pAnimatable->GetModelRef()->m_vScale.Set(fScale, fScale, fScale, 1.0f);
+            vPos.y += a_fDeltaTime / ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime * 1.3f;
             SetPosition(vPos);
         } else {
             SetHarvesterState(2);
         }
     } else if (m_iHarvesterState == 3) {
-        if (m_fRechargeTime < ABossData::ms_pSingleton->m_pTuning->m_fUnk48) {
-            TFLOAT fScale = m_fRechargeTime / ABossData::ms_pSingleton->m_pTuning->m_fUnk48;
+        if (m_fRechargeTime < ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime) {
+            TFLOAT fScale = m_fRechargeTime / ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime;
             TVector4 vPos = m_vTranslation;
-            m_pBottom->m_pAnimD0->GetModelRef()->m_vScale.Set(fScale, fScale, fScale, 1.0f);
+            m_pBottom->m_pAnimatable->GetModelRef()->m_vScale.Set(fScale, fScale, fScale, 1.0f);
             if (!IsDead()) {
                 vPos.y -= a_fDeltaTime * 1.3f;
                 SetPosition(vPos);
@@ -241,7 +241,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
             if (m_fRechargeTime > ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeTime) {
                 TVector4 vDir = m_vec470;
                 fScale = (m_fRechargeTime - ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeTime) /
-                         (ABossData::ms_pSingleton->m_pTuning->m_fUnk48 -
+                         (ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRiseTime -
                           ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeTime);
                 vDir.RotateY(fScale * g_fTwoPi);
                 SetFacingDirection(vDir);
@@ -250,12 +250,12 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
                 m_fHealthFraction = m_fRechargeTime / ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeTime;
             }
         } else {
-            m_pBottom->m_pAnimD0->GetModelRef()->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
+            m_pBottom->m_pAnimatable->GetModelRef()->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
             if (!IsDead())
                 SetHarvesterState(0);
         }
     } else if (m_iHarvesterState == 2) {
-        if (m_fRechargeTime > ABossData::ms_pSingleton->m_pTuning->m_fUnk44) {
+        if (m_fRechargeTime > ABossData::ms_pSingleton->m_pTuning->m_fHarvesterRechargeWait) {
             SetHarvesterState(3);
             SetSuckEffect(1);
             m_vec470 = GetFacing();
@@ -307,7 +307,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
         }
         if (pEntity->IsPlayerControlled()) {
             if (pEntity->IsHostile() && pEntity->m_iPossessed) {
-                reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+                reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
             } else if (pEntity->IsPlayer()) {
                 pEntity->FindComponent<APlayerInputComponent>()->SetUnk64(1);
             }
@@ -346,7 +346,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
             }
         }
     } else if (GetState() == 0x48) {
-        if (m_fCannonTime > ABossData::ms_pSingleton->m_pTuning->m_fUnk38) {
+        if (m_fCannonTime > ABossData::ms_pSingleton->m_pTuning->m_fHarvesterCannonDelay) {
             ReleaseLast();
             m_fCannonTime = m_fBubbleTime = 0.0f;
         } else {
@@ -373,7 +373,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
 
 void AJellyFishHarvester::UpdateBubble(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fPeriod = IsKnockedDown() != 0 ? ABossData::ms_pSingleton->m_pTuning->m_fUnk24
+    TFLOAT fPeriod = IsKnockedDown() != 0 ? ABossData::ms_pSingleton->m_pTuning->m_fHarvesterBubblePeriod
                                         : ABossData::ms_pSingleton->m_pTuning->m_fWaterCannonLimits;
     m_pModel558->SetVisible(1);
     if (m_oComponents.m_pBehaviour->GetSelectedEnemy() != 0 && m_fBubbleTime >= 0.0f) {
@@ -438,9 +438,9 @@ void AJellyFishHarvester::AimCannon()
         vDelta.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
         vCross.CrossProduct(vDelta, vFacing);
-        if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 0)
-            m_pAnimD0->PlayAnimation(g_strFacing);
-        AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFacing) == 0)
+            m_pAnimatable->PlayAnimation(g_strFacing);
+        AToshiAnimationRef *pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFacing);
         TFLOAT fBlend;
         if (vCross.y <= 0.0f) {
             if (fAngle < g_fHalfPi)
@@ -455,8 +455,8 @@ void AJellyFishHarvester::AimCannon()
         }
         pRef->SetWeight(fBlend);
     } else {
-        if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 1)
-            m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing)->SetWeight(0.5f);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFacing) == 1)
+            m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFacing)->SetWeight(0.5f);
         vTarget = TVector4::VEC_POSX;
         vDelta = TVector4::VEC_POSX;
     }
@@ -491,7 +491,7 @@ void AJellyFishHarvester::AimCannon()
         if (m_iHarvesterState == 3) {
             ABossTuning *pSettings = ABossData::ms_pSingleton->m_pTuning;
             if (m_fRechargeTime > pSettings->m_fHarvesterRechargeTime)
-                vFacing.RotateY((m_fRechargeTime - pSettings->m_fHarvesterRechargeTime) / (pSettings->m_fUnk48 - pSettings->m_fHarvesterRechargeTime) *
+                vFacing.RotateY((m_fRechargeTime - pSettings->m_fHarvesterRechargeTime) / (pSettings->m_fHarvesterRiseTime - pSettings->m_fHarvesterRechargeTime) *
                                 g_fTwoPi);
         }
         vDelta = (vTarget + pTarget->GetEyePosition()) * 0.5f - vPos;
@@ -617,11 +617,11 @@ void AJellyFishHarvester::HoldCharacter(ANTCharEntity *a_pEntity)
     if (a_pEntity->IsPlayerControlled()) {
         if (a_pEntity->IsHostile() && a_pEntity->m_iPossessed) {
             pController = reinterpret_cast<ANTWorldEntity *>(a_pEntity->m_pPossessor);
-            pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+            pController->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
         } else if (a_pEntity->IsPlayer()) {
             pController = a_pEntity;
             static_cast<APlayerEntity *>(a_pEntity)->StopAttack();
-            a_pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+            a_pEntity->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
         }
     } else {
         pController = a_pEntity;
@@ -689,10 +689,10 @@ void AJellyFishHarvester::ReleaseLast()
         if (pEntity->IsPlayerControlled()) {
             if (pEntity->IsHostile() && pEntity->m_iPossessed) {
                 pController = reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor);
-                pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+                pController->FindComponent<APlayerInputComponent>()->m_iGrabbed = 0;
             } else if (pEntity->IsPlayer()) {
                 pController = pEntity;
-                pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+                pController->FindComponent<APlayerInputComponent>()->m_iGrabbed = 0;
             }
         } else {
             pController = pEntity;
@@ -780,32 +780,32 @@ void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
         v.NormaliseXZ();
         vSide.CrossProduct(v, vFacing);
         if (vSide.y >= 0.0f) {
-            if (m_pAnimD0->IsPlayingAnimation(g_strTurnRight) == 0)
-                m_pAnimD0->PlayAnimation(g_strTurnRight);
-            if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strTurnRight) == 0)
-                m_pBottom->m_pAnimD0->PlayAnimation(g_strTurnRight);
+            if (m_pAnimatable->IsPlayingAnimation(g_strTurnRight) == 0)
+                m_pAnimatable->PlayAnimation(g_strTurnRight);
+            if (m_pBottom->m_pAnimatable->IsPlayingAnimation(g_strTurnRight) == 0)
+                m_pBottom->m_pAnimatable->PlayAnimation(g_strTurnRight);
         } else {
-            if (m_pAnimD0->IsPlayingAnimation(g_strTurnLeft) == 0)
-                m_pAnimD0->PlayAnimation(g_strTurnLeft);
-            if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strTurnLeft) == 0)
-                m_pBottom->m_pAnimD0->PlayAnimation(g_strTurnLeft);
+            if (m_pAnimatable->IsPlayingAnimation(g_strTurnLeft) == 0)
+                m_pAnimatable->PlayAnimation(g_strTurnLeft);
+            if (m_pBottom->m_pAnimatable->IsPlayingAnimation(g_strTurnLeft) == 0)
+                m_pBottom->m_pAnimatable->PlayAnimation(g_strTurnLeft);
         }
         m_oComponents.m_pMotor->SetFacing(v);
         return;
     }
     case 0x48:
-        if (m_pAnimD0->IsPlayingAnimation(g_strJfharvestAttack) == 0)
-            m_pAnimD0->PlayAnimation(g_strJfharvestAttack);
+        if (m_pAnimatable->IsPlayingAnimation(g_strJfharvestAttack) == 0)
+            m_pAnimatable->PlayAnimation(g_strJfharvestAttack);
         m_oComponents.m_pNavigator->Stop(1);
         m_oVacuum.Shrink();
         return;
     case 0x81:
     case 0x3:
     case 0xB:
-        if (m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0) {
-            m_pAnimD0->PlayAnimation(g_strRecoil);
+        if (m_pAnimatable->IsPlayingAnimation(g_strRecoil) == 0) {
+            m_pAnimatable->PlayAnimation(g_strRecoil);
             ANTCharEntity *pChar = this;
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
+            SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strRecoil));
         }
         return;
     default:
@@ -817,18 +817,18 @@ void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
 void AJellyFishHarvester::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x46) {
-        if (m_pAnimD0->IsPlayingAnimation(g_strJfharvestChase) == 0)
-            m_pAnimD0->PlayAnimation(g_strJfharvestChase);
-        if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strWalkLp) == 0)
-            m_pBottom->m_pAnimD0->PlayAnimation(g_strWalkLp);
+        if (m_pAnimatable->IsPlayingAnimation(g_strJfharvestChase) == 0)
+            m_pAnimatable->PlayAnimation(g_strJfharvestChase);
+        if (m_pBottom->m_pAnimatable->IsPlayingAnimation(g_strWalkLp) == 0)
+            m_pBottom->m_pAnimatable->PlayAnimation(g_strWalkLp);
         SetSuckEffect(1);
         AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour();
         if (TVector4::DistanceXZ(m_vTranslation, pBehaviour->GetGoal()) > 1.5f) {
             TFLOAT fStep = 1.3f;
             m_oComponents.GetNavigator()->BuildPath(m_vTranslation + GetFacing() * fStep, 0, 0.01f, 0);
         }
-    } else if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
-        m_pBottom->m_pAnimD0->PlayAnimation(g_strIdleLp);
+    } else if (m_pBottom->m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0) {
+        m_pBottom->m_pAnimatable->PlayAnimation(g_strIdleLp);
     }
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
@@ -842,7 +842,7 @@ void AJellyFishHarvester::OnDeath()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_pCollision->m_iFlags = 0;
     pChar->m_iCollisionFlags = 0;
-    m_pBottom->m_pAnimD0->GetModelRef()->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pBottom->m_pAnimatable->GetModelRef()->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
     SetVisible(0);
     m_pModel554->SetVisible(0);
     m_pModel550->SetVisible(0);
@@ -872,7 +872,7 @@ void AJellyFishHarvester::Reset(TINT a_iUnk)
     // (the original keeps a second copy of this + 0x10 for the first one).
     if (a_iUnk == 1) {
         SetSuckSound(1);
-        SetModelUnk20(m_pBottom->m_pAnimD0->GetModelRef(), 1.0f);
+        SetModelUnk20(m_pBottom->m_pAnimatable->GetModelRef(), 1.0f);
         ANTCharEntity *pChar = this;
         m_pCollision->m_iFlags = 5;
         pChar->m_iCollisionFlags = 0x40;

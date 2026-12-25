@@ -88,7 +88,7 @@ void AWalkerSchedule::OnTaskFailed(TINT a_iUnk)
 void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     AWalkerSchedule *pThis = this;
-    pThis->m_fUnk58 = -1.0f;
+    pThis->m_fWalkerTaskTime = -1.0f;
     switch (a_iUnk) {
     case 0x10: {
         // The owner is the enemy's entity part, 0x10 into AEnemy. The
@@ -101,11 +101,11 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         return;
     }
     case 0x7E:
-        pThis->m_fUnk58 = g_pBossData->m_pTuning->m_fUnk18;
+        pThis->m_fWalkerTaskTime = g_pBossData->m_pTuning->m_fWalkerTaskTime1;
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     case 0x82:
-        pThis->m_fUnk58 = g_pBossData->m_pTuning->m_fUnk1C;
+        pThis->m_fWalkerTaskTime = g_pBossData->m_pTuning->m_fWalkerTaskTime2;
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     }
@@ -184,7 +184,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(9, 0);
         goto check;
     case 0xF: {
-        TFLOAT fTime = m_fUnk58;
+        TFLOAT fTime = m_fWalkerTaskTime;
         if (fTime > 0.0f && m_pManager->m_fTaskTime > fTime)
             goto change;
         if (fTime >= 0.0f)

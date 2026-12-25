@@ -23,14 +23,14 @@ extern TPString8 g_strRadius __asm__("g_strRadius");
 class AEmitterHolderView {
 public:
     TUINT8 m_aUnk00[0x20];
-    TVector4 m_vUnk20;
+    TVector4 m_vPosition;
 };
 
 class AAttractorEmitterView {
 public:
     AEmitterHolderView *m_pHolder; // 0x0
     TUINT8 m_aUnk04[0x8C];
-    TVector4 m_vUnk90; // 0x90
+    TVector4 m_vDirection; // 0x90
 };
 
 class AParticleEmitterRefView {
@@ -66,20 +66,20 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (m_pTest && m_pTest->Test(a_pParticle) != TTRUE)
         return;
 
-    const TVector4 &rVelocity = GetEmitter(a_pParticle)->m_vUnk90;
+    const TVector4 &rVelocity = GetEmitter(a_pParticle)->m_vDirection;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     if (TMath::Abs(TVector4::DotProduct3(rVelocity, TVector4::VEC_NEGY)) > 0.9f)
         oMatrix.LookAtDirection(rVelocity, TVector4::VEC_POSZ);
     else
         oMatrix.LookAtDirection(rVelocity, TVector4::VEC_NEGY);
-    oMatrix.GetTranslation() = GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
+    oMatrix.GetTranslation() = GetEmitter(a_pParticle)->m_pHolder->m_vPosition;
 
     TVector4 vTarget = m_vPosition;
     oMatrix.TransformVector(vTarget);
 
     TVector4 vPosition = a_pParticle->m_vPosition;
     if (m_pEmitterType->m_uiFlags & 0x10)
-        vPosition += GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
+        vPosition += GetEmitter(a_pParticle)->m_pHolder->m_vPosition;
 
     TVector4 vDelta = vTarget - vPosition;
     TFLOAT fDistance = vDelta.Magnitude();
@@ -106,7 +106,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (vStep.MagnitudeSq() >= fDistance * fDistance) {
         a_pParticle->SetVelocity(TVector4::VEC_ZERO);
         if (m_pEmitterType->m_uiFlags & 0x10)
-            a_pParticle->SetPosition(vTarget - GetEmitter(a_pParticle)->m_pHolder->m_vUnk20);
+            a_pParticle->SetPosition(vTarget - GetEmitter(a_pParticle)->m_pHolder->m_vPosition);
         else
             a_pParticle->SetPositionRef(vTarget);
     } else {

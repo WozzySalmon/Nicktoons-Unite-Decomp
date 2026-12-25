@@ -12,8 +12,8 @@ public:
     virtual ~ATwoBufferHolder();
 
     TUINT8 m_aUnk00[0x18];
-    void *m_pUnk18; // 0x18
-    void *m_pUnk1C; // 0x1C
+    void *m_pBuffer1; // 0x18
+    void *m_pBuffer2; // 0x1C
 };
 
 #endif

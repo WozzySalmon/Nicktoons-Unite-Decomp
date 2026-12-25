@@ -30,9 +30,9 @@ APropTrampPlatform::~APropTrampPlatform()
 {
     if (m_pTramp != TNULL)
         delete m_pTramp;
-    if (m_pAnimD0 != TNULL) {
+    if (m_pAnimatable != TNULL) {
         TRef<ANamedAnimationSet> oSet;
-        oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+        oSet = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
         oSet->RemoveAnimation(m_pTrampAnimation);
     }
     if (m_pTrampAnimation != TNULL)
@@ -61,8 +61,8 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 
 void APropTrampPlatform::Bounce()
 {
-    m_pAnimD0->PlayAnimation(g_strAnimBounce);
-    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
+    m_pAnimatable->PlayAnimation(g_strAnimBounce);
+    AToshiAnimationRef *pAnimation = m_pAnimatable->m_oAnimations.GetMainAnimation();
     if (pAnimation != TNULL)
         pAnimation->SetSpeed(m_fBounceSpeed);
 }
@@ -72,7 +72,7 @@ void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
     APropLift::ProcessParams(a_pProperties);
 
     m_pTramp = new APropTramp(
-        TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
+        TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimatable->GetModelRef()->GetModelName(), TNULL), this);
 
     CreateAnimations();
 
@@ -90,7 +90,7 @@ void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             iCompare = pOur->CompareNoCase(oOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {
-            m_iUnk170 = 0;
+            m_iTriggered = 0;
             m_iMoveMode = 1;
             return;
         }
@@ -114,11 +114,11 @@ void APropTrampPlatform::SetPosition(const TVector4 &a_rcPosition)
 
 void APropTrampPlatform::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pTrampAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pTrampAnimation->Create(&g_strAnimBounce, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pTrampAnimation->Create(&g_strAnimBounce, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pTrampAnimation);
 }

@@ -107,11 +107,11 @@ AFleabotBoss::AFleabotBoss()
     ANTCharEntity *pChar = this;
     m_oEntityFlags.Set(2, TFALSE);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iRightFootBone = oModel->GetBone(TString8("c_r_foot", TNULL));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iMainBone = oModel->GetBone(TString8("ch_main_locator", TNULL));
     }
     m_oGroundParticle.Init(g_pBossData->m_pTuning->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
@@ -127,7 +127,7 @@ AFleabotBoss::AFleabotBoss()
     m_oChargeUpEffect->SetUVWrap(0, 0);
     m_iChargeUpBone = m_oChargeUpEffect->GetBone(TString8("dummy01", TNULL));
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iOriginBone = oModel->GetBone(TString8("ch_origin", TNULL));
     }
     m_pImpactModel = g_pModelManager->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
@@ -653,16 +653,16 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         TFLOAT fAngle = vForward.GetAngleBetweenVector(vToTarget);
         vToTarget.NormaliseXZ();
         vCross.CrossProduct(vToTarget, vForward);
-        if (vCross.y >= 0.0f && !m_pAnimD0->IsPlayingAnimation(g_strTurnRight))
-            m_pAnimD0->PlayAnimation(g_strTurnRight);
-        else if (vCross.y < 0.0f && !m_pAnimD0->IsPlayingAnimation(g_strTurnLeft))
-            m_pAnimD0->PlayAnimation(g_strTurnLeft);
+        if (vCross.y >= 0.0f && !m_pAnimatable->IsPlayingAnimation(g_strTurnRight))
+            m_pAnimatable->PlayAnimation(g_strTurnRight);
+        else if (vCross.y < 0.0f && !m_pAnimatable->IsPlayingAnimation(g_strTurnLeft))
+            m_pAnimatable->PlayAnimation(g_strTurnLeft);
         break;
     }
     case 0x65: {
         // Throw a bomb from the gun bone at the behaviour's target.
-        if (!m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile))
-            m_pAnimD0->PlayAnimation(g_strFleabotMissile);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strFleabotMissile))
+            m_pAnimatable->PlayAnimation(g_strFleabotMissile);
         TVector4 vGun;
         TVector4 vVelocity;
         TMatrix44 oMatrix;
@@ -685,13 +685,13 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         break;
     }
     case 0x60:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpStart))
-            m_pAnimD0->PlayAnimation(g_strJumpStart);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strJumpStart))
+            m_pAnimatable->PlayAnimation(g_strJumpStart);
         m_iStateAnimationPlaying = 1;
         break;
     case 0x61: {
-        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpUp))
-            m_pAnimD0->PlayAnimation(g_strJumpUp);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strJumpUp))
+            m_pAnimatable->PlayAnimation(g_strJumpUp);
         if (m_iPhase != 5)
             AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpup, m_vTranslation, TVector4::VEC_NEGY, 1);
         TVector4 vVelocity = TVector4::VEC_ZERO;
@@ -722,13 +722,13 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         SetPosition(vPosition);
         rComponents.GetMotor()->Push(vVelocity, 0.0f, vVelocity.y);
         rComponents.GetMotor()->SetFacing(GetWantedFacing());
-        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpDown))
-            m_pAnimD0->PlayAnimation(g_strJumpDown);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strJumpDown))
+            m_pAnimatable->PlayAnimation(g_strJumpDown);
         break;
     }
     case 0x63: {
-        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpEnd))
-            m_pAnimD0->PlayAnimation(g_strJumpEnd);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strJumpEnd))
+            m_pAnimatable->PlayAnimation(g_strJumpEnd);
         ANTCharEntity *pChar = this;
         m_oComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         m_iLastAttack = -1;
@@ -736,20 +736,20 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         break;
     }
     case 0x66:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strFleabotbossRecharge))
-            m_pAnimD0->PlayAnimation(g_strFleabotbossRecharge);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strFleabotbossRecharge))
+            m_pAnimatable->PlayAnimation(g_strFleabotbossRecharge);
         break;
     case 0x4E:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strPooledSummon))
-            m_pAnimD0->PlayAnimation(g_strPooledSummon);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strPooledSummon))
+            m_pAnimatable->PlayAnimation(g_strPooledSummon);
         break;
     case 0x81:
     case 0x03:
     case 0x0B: {
         ANTCharEntity *pChar = this;
-        if (!pChar->m_pAnimD0->IsPlayingAnimation(g_strRecoil)) {
-            pChar->m_pAnimD0->PlayAnimation(g_strRecoil);
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
+        if (!pChar->m_pAnimatable->IsPlayingAnimation(g_strRecoil)) {
+            pChar->m_pAnimatable->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strRecoil));
         }
         break;
     }
@@ -762,11 +762,11 @@ void AFleabotBoss::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 2) {
         m_fIdleDelay -= a_fDeltaTime;
-        if (m_fIdleDelay <= 0.0f && m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0) {
-            m_pAnimD0->PlayAnimation(g_strIdle1);
+        if (m_fIdleDelay <= 0.0f && m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0) {
+            m_pAnimatable->PlayAnimation(g_strIdle1);
             m_fIdleDelay = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.0f, 6.0f);
-        } else if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+        } else if (m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0) {
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         }
     }
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);

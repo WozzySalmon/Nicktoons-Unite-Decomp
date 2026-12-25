@@ -38,7 +38,7 @@ ADebrisModelNames g_aDebrisModelNames[2] = {
 };
 
 AExplosionEffect::AExplosionEffect()
-    : m_vec00(TVector4::VEC_ZERO)
+    : m_vPosition(TVector4::VEC_ZERO)
 {
     m_fTime = 0.0f;
     m_fShadowSpeed = 10.0f;
@@ -62,8 +62,8 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
                                 const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
                                 const TVector4 &a_rColour, TFLOAT a_fUnk)
 {
-    m_pName1C = &a_rName1;
-    m_pName20 = &a_rName2;
+    m_pEffectName1 = &a_rName1;
+    m_pEffectName2 = &a_rName2;
     m_iDebrisType = a_iUnk;
 
     if (!m_aModels[0] && a_rModel1.Length()) {
@@ -117,7 +117,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
     }
     m_oShadow.Init(25.0f, 0.0f, a_rColour);
     m_fScale = a_fUnk;
-    m_vec00 = a_rPosition;
+    m_vPosition = a_rPosition;
     m_fTime = 0.0f;
     m_fShadowSpeed = a_fUnk * 10.0f;
     m_oShadow.SetAlpha(1.0f);
@@ -131,28 +131,28 @@ void AExplosionEffect::Update(TFLOAT a_fDeltaTime)
         return;
 
     if (m_pFollowed) {
-        m_vec00 = m_pFollowed->GetCentre();
+        m_vPosition = m_pFollowed->GetCentre();
         if (m_aModels[0])
-            m_aModels[0]->SetPosition(m_vec00);
+            m_aModels[0]->SetPosition(m_vPosition);
         if (m_aModels[1])
-            m_aModels[1]->SetPosition(m_vec00);
+            m_aModels[1]->SetPosition(m_vPosition);
         if (m_aModels[2])
-            m_aModels[2]->SetPosition(m_vec00);
+            m_aModels[2]->SetPosition(m_vPosition);
     }
 
     // The two effects start when the time passes 0.165 and 0.66 seconds.
     m_fTime += a_fDeltaTime;
-    if (m_fTime - a_fDeltaTime < 0.165f && m_fTime >= 0.165f && m_pName1C)
-        AParticleManager::ms_pSingleton->StartEffect(*m_pName1C, m_vec00, TVector4::VEC_NEGY, TTRUE);
-    if (m_fTime - a_fDeltaTime < 0.66f && m_fTime >= 0.66f && m_pName20)
-        AParticleManager::ms_pSingleton->StartEffect(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
+    if (m_fTime - a_fDeltaTime < 0.165f && m_fTime >= 0.165f && m_pEffectName1)
+        AParticleManager::ms_pSingleton->StartEffect(*m_pEffectName1, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    if (m_fTime - a_fDeltaTime < 0.66f && m_fTime >= 0.66f && m_pEffectName2)
+        AParticleManager::ms_pSingleton->StartEffect(*m_pEffectName2, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     AGroundParticle *pShadow = &m_oShadow;
     TBOOL bActive = TTRUE;
     if (pShadow->m_pParticle == TNULL)
         bActive = TFALSE;
     if (bActive)
-        pShadow->UpdateAt(m_vec00, a_fDeltaTime);
+        pShadow->UpdateAt(m_vPosition, a_fDeltaTime);
 
     if (m_aModels[0])
         UpdateFlash();
@@ -336,7 +336,7 @@ void AExplosionEffect::ThrowDebris()
 {
     TINT iType = m_iDebrisType;
     if (iType != -1) {
-        TVector4 vPosition = m_vec00;
+        TVector4 vPosition = m_vPosition;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         TVector4 vScale(1.5f, 1.5f, 1.5f, 1.0f);
         const TCHAR **ppNames = g_aDebrisModelNames[iType].m_apNames;

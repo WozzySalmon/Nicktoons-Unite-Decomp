@@ -167,7 +167,7 @@ inline TINT APropInteractable::GetSplashDamage() { return m_iSplashDamage; }
 inline TINT APropInteractable::IsVisible()
 {
     TINT iResult = 0;
-    if (m_pAnimD0->GetModelInstance()->m_iFlags & 1) {
+    if (m_pAnimatable->GetModelInstance()->m_iFlags & 1) {
         iResult = 1;
     } else {
         TBOOL bModel = m_pFilter1F4 != TNULL;
@@ -280,10 +280,10 @@ APropInteractable::~APropInteractable()
     if (m_pFilter1F8->m_pList)
         m_pFilter1F8->m_pList->Destruct(3);
     delete m_pFilter1F8;
-    if (m_pAnimD0) {
+    if (m_pAnimatable) {
         for (TINT i = 0; i < m_iNumRandomAnimations; i++) {
             if (m_apAnimations2F0[i]) {
-                m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_apAnimations2F0[i]);
+                m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_apAnimations2F0[i]);
                 delete m_apAnimations2F0[i];
             }
         }
@@ -453,7 +453,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
         m_pFilter1F4->SetVisible(0);
         ACollisionModelSet *pSet = m_pFilter1F4->m_pModel->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pFilter1F8->m_pList = pList;
         TFLOAT fScale;
         if (a_pProperties->GetFloat(fScale, "ShrinkScale") == TTRUE && fScale > 0.0f) {
@@ -528,7 +528,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         if (bNear == TTRUE) {
             m_fGhostAlphaTime += a_fDeltaTime;
             TVector4 vColour = g_vPropPulseColour * ((1.0f - cosf(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f);
-            m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
+            m_pAnimatable->GetModelRef()->m_vHitColour = vColour;
         } else if (m_fGhostAlphaTime != 0.0f) {
             m_fGhostAlphaTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - cosf(m_fGhostAlphaTime * g_fTwoPi)) * 0.5f;
@@ -536,13 +536,13 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                 m_fGhostAlphaTime = 0.0f;
             } else {
                 TVector4 vColour = g_vPropPulseColour * fGlow;
-                m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
+                m_pAnimatable->GetModelRef()->m_vHitColour = vColour;
             }
         } else {
-            m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+            m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         }
     } else if (IsPhaseable() == 0) {
-        m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+        m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         m_fGhostAlphaTime = 0.0f;
     }
 
@@ -550,9 +550,9 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
     switch (m_iPropState) {
     case 10:
         if (m_pAnimation33C == TNULL)
-            m_pAnimD0->KillAllAnimations();
-        else if (!m_pAnimD0->IsPlayingAnimation(m_strAnimationOnFrozen))
-            m_pAnimD0->PlayAnimation(m_strAnimationOnFrozen);
+            m_pAnimatable->KillAllAnimations();
+        else if (!m_pAnimatable->IsPlayingAnimation(m_strAnimationOnFrozen))
+            m_pAnimatable->PlayAnimation(m_strAnimationOnFrozen);
         break;
     case 1:
         m_fRespawnTime -= a_fDeltaTime;
@@ -588,8 +588,8 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fProgress = m_fScaleProgress;
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
             TVector4 vScale = s_vFullScale - (s_vFullScale - m_vShrunkenScale) * fT;
-            m_pAnimD0->GetModelRef()->m_vScale = vScale;
-            if (*m_pAnimD0->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
+            m_pAnimatable->GetModelRef()->m_vScale = vScale;
+            if (*m_pAnimatable->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
                 if (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else if (TPString8(m_strEntityName) == s_strEntityInstance111.m_oString)
@@ -602,7 +602,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_iShrinkState = 3;
             m_pFilter1F4->SetVisible(1);
-            m_pAnimD0->GetModelRef()->SetVisible(0);
+            m_pAnimatable->GetModelRef()->SetVisible(0);
             m_fScaleProgress = 0.0f;
         }
         break;
@@ -612,7 +612,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fProgress = m_fScaleProgress + m_fScaleProgress;
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
             TVector4 vScale = m_vShrunkenScale + (s_vFullScale - m_vShrunkenScale) * fT;
-            m_pAnimD0->GetModelRef()->m_vScale = vScale;
+            m_pAnimatable->GetModelRef()->m_vScale = vScale;
         } else {
             m_iShrinkState = 0;
         }
@@ -628,7 +628,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                     m_pCollision = m_pFullSizeCollision;
                     m_iShrinkState = iStateGrowBack;
                     m_pFilter1F4->SetVisible(0);
-                    m_pAnimD0->GetModelRef()->SetVisible(1);
+                    m_pAnimatable->GetModelRef()->SetVisible(1);
                     ANTWorldEntity::SetHalfSize(m_vShrinkScale);
                     ASoundManager::ms_pSingleton->PlayCue3D(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
@@ -764,21 +764,21 @@ void APropInteractable::UpdateRandomAnimation(TFLOAT a_fDeltaTime)
         return;
     if (m_strRandomAnimation.Length() == 0) {
         TINT iIndex = GetRandomInt(0, m_iNumRandomAnimations);
-        if (m_pAnimD0->HasAnimation(
+        if (m_pAnimatable->HasAnimation(
                 TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
-            if (m_pAnimD0->PlayAnimation(
+            if (m_pAnimatable->PlayAnimation(
                     TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex])))
                 m_strRandomAnimation = *(const TString8 *)m_aAnimations2DC[iIndex];
         }
     } else {
-        if (!m_pAnimD0->IsAnimationDone(TPString8::Create(TStringPools::GetTPString8Pool(), m_strRandomAnimation)))
+        if (!m_pAnimatable->IsAnimationDone(TPString8::Create(TStringPools::GetTPString8Pool(), m_strRandomAnimation)))
             return;
         m_strRandomAnimation = "";
         TFLOAT fDelay = m_fMinRandomAnimTime;
         ARandom::GetSingleton()->m_oRandom.RandRaw();
         m_fRandomAnimationDelay = fDelay;
-        if (m_pAnimD0->HasAnimation(m_strDefaultAnimation))
-            m_pAnimD0->PlayAnimation(m_strDefaultAnimation);
+        if (m_pAnimatable->HasAnimation(m_strDefaultAnimation))
+            m_pAnimatable->PlayAnimation(m_strDefaultAnimation);
     }
 }
 
@@ -917,8 +917,8 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 m_oFlags1D0.Set(12, TTRUE);
             }
         } else if (!(m_oFlags1D0.IsBitSet(10) && m_oFlags1D0.IsBitSet(14))) {
-            if (m_pAnimation304 && !m_pAnimD0->IsPlayingAnimation(g_strAnimShake))
-                m_pAnimD0->PlayAnimation(g_strAnimShake);
+            if (m_pAnimation304 && !m_pAnimatable->IsPlayingAnimation(g_strAnimShake))
+                m_pAnimatable->PlayAnimation(g_strAnimShake);
             m_oFlags1D0.Set(10, TTRUE);
         }
         if (m_oFlags1D0.IsBitSet(20) &&
@@ -1026,7 +1026,7 @@ void APropInteractable::ThrowPickups(TINT a_iUnk)
 void APropInteractable::PlayStateNamedAnimation(TPString8 a_strName)
 {
     if (a_strName.GetString8().Length() > 0) {
-        m_pAnimD0->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         m_fDestructionTime = PlayNamedAnimation(a_strName, 1.0f, TFALSE);
         if (m_iPropState == 0)
             m_iPropState = 8;
@@ -1086,14 +1086,14 @@ void APropInteractable::SetHeldLook(TINT a_iUnk)
     if (iShow != 0) {
         TBOOL bPlain;
         {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
             bPlain = oModel->HasSkinMaterial() ^ 1;
         }
         if (bPlain)
             iShow = 0;
     }
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         AModelInstance *pModel = oModel;
         if (iShow)
             pModel->m_iFlags |= 8;
@@ -1116,7 +1116,7 @@ void APropInteractable::PostCreate()
     TString8 strName;
     for (TINT i = 0; i < 4; i++) {
         strName.Format("explosion0%d", i + 1);
-        m_aiBones34C[i] = m_pAnimD0->GetModelRef()->FindBone(strName);
+        m_aiBones34C[i] = m_pAnimatable->GetModelRef()->FindBone(strName);
         if (m_aiBones34C[i] != -1)
             m_iNumExplosions++;
     }
@@ -1128,19 +1128,19 @@ void APropInteractable::PostCreate()
         m_oFlags1D0.Set(0, TFALSE);
     if (m_oFlags1D0.IsBitSet(1)) {
         if (m_iType1D4 == 0)
-            m_pAnimD0->GetModelRef()->HasSkinMaterial();
+            m_pAnimatable->GetModelRef()->HasSkinMaterial();
         if (m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(0))
             m_pFilter1F4->HasSkinMaterial();
     }
-    m_pAnimD0->GetModelRef()->SetPhase1();
-    m_pAnimD0->GetModelRef()->m_iFlags &= ~8;
+    m_pAnimatable->GetModelRef()->SetPhase1();
+    m_pAnimatable->GetModelRef()->m_iFlags &= ~8;
     m_vRespawnPosition = m_vTranslation;
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     for (TINT i = 0; i < m_iNumRandomAnimations; i++) {
         m_apAnimations2F0[i] = new ANamedAnimation(&g_oGlobalAllocator);
         ANamedAnimationSettings oVec;
         TBOOL bResult = m_apAnimations2F0[i]->Create(&m_aAnimations2DC[i],
-                                                         m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+                                                         m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
             pSet->AddAnimation(m_apAnimations2F0[i]);
         } else {
@@ -1151,7 +1151,7 @@ void APropInteractable::PostCreate()
     m_pAnimation304 = CreateNamedAnimation(g_strAnimShake, 1.0f, 0);
     if (m_strAnimationOnFrozen.GetString8().Length() > 0)
         m_pAnimation33C = CreateNamedAnimation(m_strAnimationOnFrozen, 1.0f, 0);
-    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);
     m_qStartRotation.MatToQuat(GetTransform());
     m_qTargetRotation.MatToQuat(GetTransform());
 }
@@ -1303,7 +1303,7 @@ void APropInteractable::FinishBreaking()
     ThrowDebris();
     if (m_fSplashDamageRadius > 0.0f)
         ApplySplashDamage();
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
     SetVisible(0);
     if (m_pFilter1F4)
         m_pFilter1F4->SetVisible(0);
@@ -1340,7 +1340,7 @@ void APropInteractable::StartBreakEffects()
     TMatrix44 oBone;
     for (TINT i = 0; i < m_iNumExplosions; i++) {
         if (m_aiBones34C[i] != -1) {
-            m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
+            m_pAnimatable->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
             avPositions[i] = oBone.GetTranslation();
         } else {
             avPositions[i] = m_vTranslation;
@@ -1396,7 +1396,7 @@ void APropInteractable::ThrowDebris()
     TINT iPositions = m_iNumExplosions;
     for (TINT i = 0; i < m_iNumExplosions; i++) {
         if (m_aiBones34C[i] != -1) {
-            m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
+            m_pAnimatable->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
             avPositions[i] = oBone.GetTranslation();
         } else {
             avPositions[i] = m_vTranslation;

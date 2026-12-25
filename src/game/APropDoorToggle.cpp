@@ -17,7 +17,7 @@ APropDoorToggle::~APropDoorToggle() {}
 void APropDoorToggle::Tick(TFLOAT a_fDeltaTime)
 {
     APropDoor::Tick(a_fDeltaTime);
-    TBOOL bValid = m_pAnimD0->m_oAnimations.GetMainAnimation() ? TTRUE : TFALSE;
+    TBOOL bValid = m_pAnimatable->m_oAnimations.GetMainAnimation() ? TTRUE : TFALSE;
     if (!bValid) {
         if (m_iDoorState == 0)
             m_iDoorState = 1;

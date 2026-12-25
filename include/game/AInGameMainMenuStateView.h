@@ -15,7 +15,7 @@ public:
     static AInGameMainMenuStateView *Create(void *a_pMem, TINT a_iType) __asm__("__20AInGameMainMenuStatei");
     void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
     TUINT8 m_aUnk00[0x5C];
-    AInGameMessageScreenView *m_pUnk5C; // 0x5C
+    AInGameMessageScreenView *m_pMessageScreen; // 0x5C
     TUINT8 m_aUnk60[0xA4 - 0x60]; // the rest of the 0xA4-byte state
 };
 

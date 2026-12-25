@@ -12,7 +12,7 @@ public:
     TFLOAT m_fMeleeRange;      // 0x8: AGhostPirate passes it to AEnemy's slot 173
     TFLOAT m_fStunnedAttackTime;      // 0x0C
     TFLOAT m_fAttackWaitTime;      // 0x10
-    TFLOAT m_fUnk14;      // 0x14
+    TFLOAT m_fRageSpeed;      // 0x14
     TFLOAT m_fPushScale;      // 0x18: AGhostPirate scales its push-back by it
     TFLOAT m_fAroundTargetDistance;      // 0x1C
     TFLOAT m_fRangeTolerance;       // 0x20

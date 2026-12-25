@@ -102,14 +102,14 @@ public:
     // Which kind of effect a type name is (0 to 4, 1 when unknown).
     TINT GetEffectKind(const TPString8 &a_rName);
 
-    TNodeList<AParticleMeshNode> m_oListA4;      // 0x04
-    TNodeList<AParticleMeshNode> m_oListA14;     // 0x14
-    TNodeList<AParticleLibraryNode> m_oListB24;     // 0x24
-    TNodeList<AParticleDefinitionNode> m_oListC34;     // 0x34
-    TNodeList<AParticleDefinitionNode> m_oListC44;     // 0x44
+    TNodeList<AParticleMeshNode> m_oUsedMeshes;      // 0x04
+    TNodeList<AParticleMeshNode> m_oFreeMeshes;     // 0x14
+    TNodeList<AParticleLibraryNode> m_oLibraries;     // 0x24
+    TNodeList<AParticleDefinitionNode> m_oUpdatedSystems;     // 0x34
+    TNodeList<AParticleDefinitionNode> m_oOtherSystems;     // 0x44
     AZeroInt m_oParticlePool;                   // 0x54
     TNodeList<AParticle> m_oFreeParticles; // 0x58
-    TNodeList<AParticleMaterialNode> m_oListD68;     // 0x68
+    TNodeList<AParticleMaterialNode> m_oMaterials;     // 0x68
     AZeroInt m_oDefinitionNodes;                   // 0x78
     TUINT8 m_aUnk7C[4];
     // 0x80: the six axis directions, then each frame the view's planes
@@ -164,7 +164,7 @@ public:
     virtual TBOOL Create(const PProperties *a_pProperties);
     virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
-    AParticleTargetOption m_oUnk08;             // 0x8
+    AParticleTargetOption m_oTargetOption;             // 0x8
     TINT m_iMode;                      // 0x10
     TPString8 m_strBone;              // 0x14
     TPString8 m_strDoubleSided;              // 0x18

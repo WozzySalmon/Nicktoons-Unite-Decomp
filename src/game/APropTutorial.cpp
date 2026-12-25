@@ -39,7 +39,7 @@ APropTutorial::APropTutorial()
     m_pMarkedEntity = 0;
     m_pFollowParticle = 0;
 
-    m_pAnimD0->GetModelRef()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
+    m_pAnimatable->GetModelRef()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
 
     SetVisible(1);
 
@@ -156,11 +156,11 @@ void APropTutorial::UpdateGlow()
         TFLOAT fGlow = 1.0f - fMinDistSq * 0.04f;
         if (m_pFollowParticle)
             m_pFollowParticle->SetAlpha(fGlow * 0.15f);
-        m_pAnimD0->GetModelRef()->SetOpacity(fGlow * 0.8f + 0.2f);
+        m_pAnimatable->GetModelRef()->SetOpacity(fGlow * 0.8f + 0.2f);
     } else {
         if (m_pFollowParticle)
             m_pFollowParticle->SetAlpha(0.0f);
-        m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
+        m_pAnimatable->GetModelRef()->SetOpacity(0.2f);
     }
 }
 
@@ -207,7 +207,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
 
     m_pCollision->m_iFlags = 0;
 
-    m_pAnimD0->GetModelRef()->SetBlendModeByClass();
+    m_pAnimatable->GetModelRef()->SetBlendModeByClass();
 }
 
 inline TBOOL APropTutorial::CanInteract()

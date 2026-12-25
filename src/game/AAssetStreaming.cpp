@@ -87,31 +87,31 @@ void AKeyframeLibStreamJob::Process()
 // fn_7F23F250
 void AStreamTexturesJob::Process()
 {
-    m_oStep54.m_pJob = this;
-    m_unk50 = 0;
+    m_oLoadStep.m_pJob = this;
+    m_pTextures = 0;
     TTRBStreamJob::Process();
-    AAssetStreaming::ms_pSingleton->AddActiveJob(&m_oStep54);
+    AAssetStreaming::ms_pSingleton->AddActiveJob(&m_oLoadStep);
 }
 
 // fn_7F23F294
 void AStreamTexturesStep::Process()
 {
-    m_pJob->m_unk50 = AMaterialLibraryManagerList::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
+    m_pJob->m_pTextures = AMaterialLibraryManagerList::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
 }
 
 // fn_7F23F2D8
 void AStreamModelJob::Process()
 {
-    m_pModel50 = TRenderInterface::ms_pSingleton->CreateModel(m_szFileName, 0);
-    m_oStep54.m_pJob = this;
+    m_pModel = TRenderInterface::ms_pSingleton->CreateModel(m_szFileName, 0);
+    m_oLoadStep.m_pJob = this;
     TTRBStreamJob::Process();
-    AAssetStreaming::ms_pSingleton->AddActiveJob(&m_oStep54);
+    AAssetStreaming::ms_pSingleton->AddActiveJob(&m_oLoadStep);
 }
 
 // fn_7F23F340
 void AStreamModelStep::Process()
 {
-    m_pJob->m_pModel50->LoadTRB(m_pJob->m_pTRB);
+    m_pJob->m_pModel->LoadTRB(m_pJob->m_pTRB);
 }
 
 // fn_7F23F36C
@@ -119,7 +119,7 @@ void AStreamManagedModelJob::Process()
 {
     AStreamModelJob::Process();
     AAssetStreaming *pQueue = AAssetStreaming::ms_pSingleton;
-    pQueue->AddActiveJob(&m_oStep6C);
+    pQueue->AddActiveJob(&m_oAssignStep);
     if (m_pNextStep != TNULL)
         pQueue->AddActiveJob(m_pNextStep);
 }
@@ -127,7 +127,7 @@ void AStreamManagedModelJob::Process()
 // fn_7F23F3BC
 void AStreamManagedModelStep::Process()
 {
-    m_pJob->m_pModelRef68->SetModel(m_pJob->m_pModel50);
+    m_pJob->m_pModelRef->SetModel(m_pJob->m_pModel);
     m_pJob->m_bIsProcessed = TTRUE;
 }
 

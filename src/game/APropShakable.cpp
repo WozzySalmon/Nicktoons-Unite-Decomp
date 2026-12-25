@@ -43,7 +43,7 @@ class AShakableEnemy : public AEnemy {
 public:
     AShakableEnemy(const TPString8 &a_rName);
 
-    APropShakable *m_pUnk400; // 0x400
+    APropShakable *m_pProp; // 0x400
 };
 
 // Data in other units: the animation name, the identity quaternion used for
@@ -85,8 +85,8 @@ APropShakable::APropShakable()
 
 APropShakable::~APropShakable()
 {
-    if (m_pAnimD0 && m_pShakeAnimation) {
-        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pShakeAnimation);
+    if (m_pAnimatable && m_pShakeAnimation) {
+        m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pShakeAnimation);
         delete m_pShakeAnimation;
     }
     m_oVector.Clear();
@@ -167,7 +167,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iTriggerOnce != 0 && !(m_iTriggerOnce == 1 && m_iWasShaken == 0))
         return;
     if (m_pShakeAnimation)
-        m_pAnimD0->PlayAnimation(g_strAnimShake);
+        m_pAnimatable->PlayAnimation(g_strAnimShake);
     if (m_iShaking == 0 && IsPlayerAttack(a_iUnk)) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
@@ -205,7 +205,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             pRecord->m_iEnemyType, pRecord->m_vPosition, pRecord->m_qRotation, (TINT8)pRecord->m_ucMinPickups,
             (TINT8)pRecord->m_ucMaxPickups, TNULL, (TINT8)pRecord->m_ucPickupType, pRecord->m_pTarget, 0));
         if (m_apSpawnedEnemies[m_iNumSpawned]) {
-            m_apSpawnedEnemies[m_iNumSpawned]->m_pUnk400 = this;
+            m_apSpawnedEnemies[m_iNumSpawned]->m_pProp = this;
             m_apSpawnedEnemies[m_iNumSpawned]->AddTarget(GetFirstTarget());
             m_apSpawnedEnemies[m_iNumSpawned]->m_oEnemyFlags2.Set(7, TFALSE);
             m_apSpawnedEnemies[m_iNumSpawned]->ClearEntityBit6();
@@ -228,12 +228,12 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropShakable::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pShakeAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pShakeAnimation->Create(&g_strAnimShake, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pShakeAnimation->Create(&g_strAnimShake, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pShakeAnimation);
     } else {
         delete m_pShakeAnimation;

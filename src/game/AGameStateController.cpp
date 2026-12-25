@@ -85,15 +85,15 @@ void AGameStateController::DestroyCurrentState()
     AGameState *pState = m_oStates.Back();
     m_oStates.PopBack();
 
-    if (pState->m_bUnk50 & 1) {
+    if (pState->m_bStateFlags & 1) {
         pState->OnDeactivate();
-        pState->m_bUnk50 &= ~1;
+        pState->m_bStateFlags &= ~1;
         THROW_EVENT(AGameStateControllerEvent(pState, AGameStateControllerEvent::TYPE_DEACTIVATED));
     }
 
-    if (pState->m_bUnk50 & 2) {
+    if (pState->m_bStateFlags & 2) {
         pState->OnRemoval();
-        pState->m_bUnk50 &= ~2;
+        pState->m_bStateFlags &= ~2;
     }
 
     delete pState;
@@ -104,13 +104,13 @@ void AGameStateController::PushState(AGameState *a_pState)
     m_pPushedState = a_pState;
 
     if (!m_oStates.IsEmpty()) {
-        if (!(m_oStates.Back()->m_bUnk50 & 4)) {
+        if (!(m_oStates.Back()->m_bStateFlags & 4)) {
             m_oStates.Back()->OnSuspend();
-            m_oStates.Back()->m_bUnk50 |= 4;
+            m_oStates.Back()->m_bStateFlags |= 4;
         }
-        if (m_oStates.Back()->m_bUnk50 & 1) {
+        if (m_oStates.Back()->m_bStateFlags & 1) {
             m_oStates.Back()->OnDeactivate();
-            m_oStates.Back()->m_bUnk50 &= ~1;
+            m_oStates.Back()->m_bStateFlags &= ~1;
             THROW_EVENT(AGameStateControllerEvent(m_oStates.Back(), AGameStateControllerEvent::TYPE_DEACTIVATED));
         }
     }
@@ -118,14 +118,14 @@ void AGameStateController::PushState(AGameState *a_pState)
     m_oStates.PushBack(a_pState);
     m_pPushedState = TNULL;
 
-    if (!(a_pState->m_bUnk50 & 2)) {
+    if (!(a_pState->m_bStateFlags & 2)) {
         a_pState->OnInsertion();
-        a_pState->m_bUnk50 |= 2;
+        a_pState->m_bStateFlags |= 2;
     }
 
-    if ((a_pState->m_bUnk50 & 1) == 0) {
+    if ((a_pState->m_bStateFlags & 1) == 0) {
         a_pState->OnActivate();
-        a_pState->m_bUnk50 |= 1;
+        a_pState->m_bStateFlags |= 1;
         THROW_EVENT(AGameStateControllerEvent(a_pState, AGameStateControllerEvent::TYPE_ACTIVATED));
     }
 }
@@ -142,28 +142,28 @@ void AGameStateController::PopState(AGameState *a_pState)
     AGameState *pState = m_oStates.Back();
     m_oStates.PopBack();
 
-    if (pState->m_bUnk50 & 1) {
+    if (pState->m_bStateFlags & 1) {
         pState->OnDeactivate();
-        pState->m_bUnk50 &= ~1;
+        pState->m_bStateFlags &= ~1;
         THROW_EVENT(AGameStateControllerEvent(pState, AGameStateControllerEvent::TYPE_DEACTIVATED));
     }
 
-    if (pState->m_bUnk50 & 2) {
+    if (pState->m_bStateFlags & 2) {
         pState->OnRemoval();
-        pState->m_bUnk50 &= ~2;
+        pState->m_bStateFlags &= ~2;
     }
 
     if (m_oStates.Size() == 1) {
         g_oTheApp.Destroy();
     } else {
-        if (m_oStates.Back()->m_bUnk50 & 4) {
+        if (m_oStates.Back()->m_bStateFlags & 4) {
             m_oStates.Back()->OnResume(pState);
-            m_oStates.Back()->m_bUnk50 &= ~4;
+            m_oStates.Back()->m_bStateFlags &= ~4;
         }
-        if ((m_oStates.Back()->m_bUnk50 & 1) == 0) {
+        if ((m_oStates.Back()->m_bStateFlags & 1) == 0) {
             TINT eType = AGameStateControllerEvent::TYPE_ACTIVATED;
             m_oStates.Back()->OnActivate();
-            m_oStates.Back()->m_bUnk50 |= 1;
+            m_oStates.Back()->m_bStateFlags |= 1;
             THROW_EVENT(AGameStateControllerEvent(m_oStates.Back(), eType));
         }
     }
@@ -210,16 +210,16 @@ void AGameStateController::Shutdown()
 
         if (bCurrent) {
             bCurrent = TFALSE;
-            if (pState->m_bUnk50 & 1) {
+            if (pState->m_bStateFlags & 1) {
                 pState->OnDeactivate();
-                pState->m_bUnk50 &= ~1;
+                pState->m_bStateFlags &= ~1;
                 THROW_EVENT(AGameStateControllerEvent(pState, AGameStateControllerEvent::TYPE_DEACTIVATED));
             }
         }
 
-        if (pState->m_bUnk50 & 2) {
+        if (pState->m_bStateFlags & 2) {
             pState->OnRemoval();
-            pState->m_bUnk50 &= ~2;
+            pState->m_bStateFlags &= ~2;
         }
 
         delete pState;

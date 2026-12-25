@@ -29,7 +29,7 @@ ACalamitousTurret::ACalamitousTurret(const TPString8 &a_rName)
     m_iDestroyed = 0;
     m_fHitTime = 0.0f;
     CreateAnimations();
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
     oModel->Unk7F05D0AC();
 }
 
@@ -53,8 +53,8 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
 void ACalamitousTurret::PlayHitAnimation()
 {
     if (m_iDestroyed == 0) {
-        m_pAnimD0->PlayAnimation(g_strFlinch);
-        CopyVector(m_pAnimD0->GetModelRef()->m_vHitColour, TVector4(1.0f, -1.0f, -1.0f, 1.0f));
+        m_pAnimatable->PlayAnimation(g_strFlinch);
+        CopyVector(m_pAnimatable->GetModelRef()->m_vHitColour, TVector4(1.0f, -1.0f, -1.0f, 1.0f));
         m_fHitTime = 0.2f;
     }
 }
@@ -62,25 +62,25 @@ void ACalamitousTurret::PlayHitAnimation()
 void ACalamitousTurret::PlayDestroyedAnimation()
 {
     if (m_iDestroyed == 0) {
-        m_pAnimD0->PlayAnimation(g_strSpin);
+        m_pAnimatable->PlayAnimation(g_strSpin);
         m_iDestroyed = 1;
     }
 }
 
 void ACalamitousTurret::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pFlinchAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
-    m_pFlinchAnimation->Create(&g_strFlinch, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pFlinchAnimation->Create(&g_strFlinch, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pFlinchAnimation);
 
     ANamedAnimation *pSecond = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_iUnk10 = 1;
     m_pDestroyedAnimation = pSecond;
-    pSecond->Create(&g_strSpin, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    pSecond->Create(&g_strSpin, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pDestroyedAnimation);
 }
 
@@ -90,7 +90,7 @@ void ACalamitousTurret::Tick(TFLOAT a_fDeltaTime)
         m_fHitTime -= a_fDeltaTime;
         if (m_fHitTime < 0.0f) {
             m_fHitTime = 0.0f;
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
             oModel->m_vHitColour = TVector4::VEC_ZERO;
         }
     }

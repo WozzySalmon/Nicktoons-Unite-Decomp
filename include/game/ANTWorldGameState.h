@@ -12,7 +12,7 @@ public:
     virtual void Unk3(TFLOAT a_fValue) = 0;
 
     TUINT8 m_aUnk00[0x8];
-    TUINT32 m_uiUnk08; // 0x8
+    TUINT32 m_uiLevel; // 0x8
     TUINT8 m_aUnk0C[0x560 - 0xC];
 };
 

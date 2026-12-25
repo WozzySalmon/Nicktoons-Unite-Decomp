@@ -123,7 +123,7 @@ void AEnemy::ProcessParams(AEntityParams *a_pProperties)
 void AEnemy::Reset(TINT a_iUnk)
 {
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetBlendModeOpaque();
     }
     m_fSleepDelay = 0.0f;
@@ -154,7 +154,7 @@ void AEnemy::Reset(TINT a_iUnk)
         FindComponent<AAISchedule>()->StartSchedule(0x13);
         return;
     }
-    TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> ref(pChar->m_pAnimatable->GetModelRef());
     ref->m_vHitColour = TVector4::VEC_ZERO;
 }
 
@@ -184,7 +184,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
         if (m_fDamageFlashTime <= 0.0f) {
             ANTCharEntity *pChar = this;
             {
-                TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> ref(pChar->m_pAnimatable->GetModelRef());
                 ref->m_vHitColour = TVector4::VEC_ZERO;
             }
             m_fDamageFlashTime = 0.0f;
@@ -344,7 +344,7 @@ void AEnemy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (TakesDamageFrom(a_iUnk)) {
         {
             ANTCharEntity *pChar = this;
-            TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> ref(pChar->m_pAnimatable->GetModelRef());
             ref->SetUnk50(GetHitFlashColour());
         }
         m_fDamageFlashTime = 0.2f;
@@ -459,7 +459,7 @@ void AEnemy::SetStunEffect(TINT a_iUnk)
 void AEnemy::OnDeath()
 {
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetBlendModeAlpha();
     }
     SetStunEffect(0);
@@ -651,7 +651,7 @@ void AEnemy::KnockDown()
     TVector4 vForward;
     TMatrix44 mTransform;
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->GetMatrix(mTransform);
     }
     vForward = mTransform.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -823,8 +823,8 @@ void AEnemy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 
 TBOOL AEnemy::PlayLoopingAnimation(const TPString8 &a_rName)
 {
-    if (!m_pAnimD0->IsPlayingAnimation(a_rName)) {
-        m_pAnimD0->PlayAnimation(a_rName);
+    if (!m_pAnimatable->IsPlayingAnimation(a_rName)) {
+        m_pAnimatable->PlayAnimation(a_rName);
         return TFALSE;
     }
     return TTRUE;
@@ -1048,7 +1048,7 @@ inline void AEnemy::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
 inline void *AEnemy::GetLifeStep() { return *(void **)&AGameplayData::ms_pSingleton->m_pHud->m_fEnemyLifeStep; }
 inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
 {
-    TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
     ref->SetOpacity(a_fUnk);
 }
 

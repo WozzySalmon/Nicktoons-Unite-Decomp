@@ -59,11 +59,11 @@ AGorilla::AGorilla()
     m_fMoveSpeed = 4.5f;
     m_oEntityFlags.Set(2, TFALSE);
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         m_iLeftHandBone = oModel->GetBone(TString8("c_l_hand"));
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         m_iRightHandBone = oModel->GetBone(TString8("c_r_hand"));
     }
     AShadowManagerView::ms_pSingleton->AddShadow(this, 1.0f);
@@ -115,21 +115,21 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     switch (GetState()) {
     case 0x6F:
-        if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaSmash.m_oString) == TFALSE)
-            m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
+        if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaSmash.m_oString) == TFALSE)
+            m_pAnimatable->PlayAnimation(s_strAGorillaSmash.m_oString);
         m_oComponents.m_pMotor->SetMovementLocked(1);
         break;
     case 0x70:
-        if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaSmash.m_oString) == TFALSE)
-            m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
+        if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaSmash.m_oString) == TFALSE)
+            m_pAnimatable->PlayAnimation(s_strAGorillaSmash.m_oString);
         m_oComponents.m_pMotor->SetMovementLocked(1);
         break;
     case 3:
-        if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaRecoil.m_oString) == TFALSE) {
-            m_pAnimD0->PlayAnimation(s_strAGorillaRecoil.m_oString);
-            SetStateTimeOut(m_pAnimD0->GetAnimationDuration(s_strAGorillaRecoil.m_oString));
-        } else if (!(m_pAnimD0->GetAnimationTime(s_strAGorillaRecoil.m_oString) + a_fDeltaTime <
-                     m_pAnimD0->GetAnimationDuration(s_strAGorillaRecoil.m_oString))) {
+        if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaRecoil.m_oString) == TFALSE) {
+            m_pAnimatable->PlayAnimation(s_strAGorillaRecoil.m_oString);
+            SetStateTimeOut(m_pAnimatable->GetAnimationDuration(s_strAGorillaRecoil.m_oString));
+        } else if (!(m_pAnimatable->GetAnimationTime(s_strAGorillaRecoil.m_oString) + a_fDeltaTime <
+                     m_pAnimatable->GetAnimationDuration(s_strAGorillaRecoil.m_oString))) {
             SetState(2, -1.0f);
         }
         break;
@@ -138,20 +138,20 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         if (m_fCountdown <= 0.0f) {
             switch (ARandom::GetSingleton()->m_oRandom.GetInt(4)) {
             case 0:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
-                    m_pAnimD0->PlayAnimation(s_strAGorillaFidget1.m_oString);
+                if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimatable->m_oAnimations.HasMainAnim())
+                    m_pAnimatable->PlayAnimation(s_strAGorillaFidget1.m_oString);
                 break;
             case 1:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
-                    m_pAnimD0->PlayAnimation(s_strAGorillaFidget2.m_oString);
+                if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimatable->m_oAnimations.HasMainAnim())
+                    m_pAnimatable->PlayAnimation(s_strAGorillaFidget2.m_oString);
                 break;
             case 2:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
-                    m_pAnimD0->PlayAnimation(s_strAGorillaFidget3.m_oString);
+                if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimatable->m_oAnimations.HasMainAnim())
+                    m_pAnimatable->PlayAnimation(s_strAGorillaFidget3.m_oString);
                 break;
             case 3:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
-                    m_pAnimD0->PlayAnimation(s_strAGorillaFidget4.m_oString);
+                if (m_pAnimatable->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimatable->m_oAnimations.HasMainAnim())
+                    m_pAnimatable->PlayAnimation(s_strAGorillaFidget4.m_oString);
                 break;
             }
             m_fCountdown = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(3.0f, 5.0f);
@@ -218,11 +218,11 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oLeft;
             TMatrix44 oRight;
             {
-                TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
                 oModel->GetBoneMatrix(m_iLeftHandBone, oLeft);
             }
             {
-                TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
                 oModel->GetBoneMatrix(m_iRightHandBone, oRight);
             }
             TVector4 avHands[2];

@@ -71,7 +71,7 @@ public:
     AInGameMenuScreen *m_pMenu;        // 0x5C: the screen showing
     TINT m_iUnk60;                // 0x60
     TINT m_iCloseRequested;                // 0x64
-    TINT m_iUnk68;                // 0x68
+    TINT m_iReturnToGame;                // 0x68
     TINT m_iQuitRequested;                // 0x6C
     TInputDevice *m_pDevice;      // 0x70: the device that opened the menu
     TINT m_iKind;                 // 0x74

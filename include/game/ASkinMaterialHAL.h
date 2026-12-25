@@ -25,7 +25,7 @@ public:
 
     TOrderTable *m_pOrderTable; // 0x58
     TINT m_iUnk5C;              // 0x5C, not set by the constructor
-    TINT m_iUnk60;              // 0x60
+    TINT m_iMultiTexture;              // 0x60
 };
 
 #endif

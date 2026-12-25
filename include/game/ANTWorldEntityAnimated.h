@@ -93,8 +93,8 @@ public:
 
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
-    AAnimatableObject *m_pAnimD0;   // 0xD0
-    TGenericListener m_oListenerD4; // 0xD4..0xE7: the model's animation events
+    AAnimatableObject *m_pAnimatable;   // 0xD0
+    TGenericListener m_oEventListener; // 0xD4..0xE7: the model's animation events
     ANamedAnimation *m_pDefaultAnimation;         // 0xE8: the animation "Animation" names (AWorldPropAnimated plays it)
     TPString8 m_strDefaultAnimation;           // 0xEC: "Animation"; APropGeneratorMain passes it to PlayAnimation
     TINT m_iSequenceEndless;                  // 0xF0: the sequence animation plays until stopped
@@ -108,10 +108,10 @@ public:
 
 // Inline: the original emits them after the static initialiser, with the
 // 1.0f last in the unit's .rodata.
-inline void ANTWorldEntityAnimated::SetAnimatable(AAnimatableObject *a_pAnim) { m_pAnimD0 = a_pAnim; }
+inline void ANTWorldEntityAnimated::SetAnimatable(AAnimatableObject *a_pAnim) { m_pAnimatable = a_pAnim; }
 
 inline void ANTWorldEntityAnimated::GetShieldOffset(TVector4 &a_rOut) { a_rOut.Set(0.0f, 0.0f, 0.0f, 1.0f); }
 
-inline AAnimatableObject *ANTWorldEntityAnimated::GetAnimatable() const { return m_pAnimD0; }
+inline AAnimatableObject *ANTWorldEntityAnimated::GetAnimatable() const { return m_pAnimatable; }
 
 #endif

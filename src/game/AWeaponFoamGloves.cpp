@@ -97,15 +97,15 @@ void AWeaponFoamGloves::SetOwner(void *a_pEntity)
 {
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(a_pEntity);
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(pEntity->m_pAnimatable->GetModelRef());
         m_iRightHandBone = oRef.Get()->GetBone(TString8("c_r_hand", 0));
     }
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(pEntity->m_pAnimatable->GetModelRef());
         m_iLeftHandBone = oRef.Get()->GetBone(TString8("ch_l_locator", 0));
     }
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(pEntity->m_pAnimatable->GetModelRef());
         m_iMainLocatorBone = oRef.Get()->GetBone(TString8("ch_main_locator", 0));
     }
     m_iRightGloveBone = m_pRightGlove->GetBone(TString8("karateglove_r_locator", 0));
@@ -224,7 +224,7 @@ void AWeaponFoamGloves::UpdateGloves()
     TMatrix44 oBone, oLocal, oOut;
     TMatrix44 oBase = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
         oRef.Get()->GetBoneLocalMatrix(m_iRightHandBone, oBone);
     }
     {
@@ -232,17 +232,17 @@ void AWeaponFoamGloves::UpdateGloves()
     }
     oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
     {
-        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
         oRef.Get()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone * oBase;
     m_pRightGlove->SetMatrix(oOut);
     {
-        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
         oRef.Get()->GetBoneLocalMatrix(m_iLeftHandBone, oBone);
     }
     {
-        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
         oRef.Get()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone;
@@ -274,7 +274,7 @@ void AWeaponFoamGloves::UpdateInflateEffects(TFLOAT a_fDeltaTime)
     ANTWorldEntityAnimated *pEntity = (ANTWorldEntityAnimated *)m_pEntity;
     TMatrix44 oBone;
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(pEntity->m_pAnimatable->GetModelRef());
         oRef.Get()->GetBoneMatrix(m_iMainLocatorBone, oBone);
     }
     for (TINT i = 0; i <= 1; i++) {

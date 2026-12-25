@@ -194,7 +194,7 @@ void ADoodleLure::UpdateModel()
 TVector4 ADoodleLure::GetDoodlePosition() const
 {
     if (m_pOwner != TNULL)
-        return m_oMatrix20.GetTranslation();
+        return m_oMatrix.GetTranslation();
     const TVector4 &vZero = TVector4::VEC_ZERO;
     return vZero;
 }
@@ -209,7 +209,7 @@ void ADoodleLure::SetDoodlePosition(const TVector4 &a_rVec)
         }
         {
             TRef<AModelInstance> oRef = m_pModel->GetModelRef();
-            oRef.Get()->GetMatrix(m_oMatrix20);
+            oRef.Get()->GetMatrix(m_oMatrix);
         }
     }
 }

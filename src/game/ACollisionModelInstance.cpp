@@ -83,7 +83,7 @@ TModelCollisionData *ACollisionModelInstance::GetCollisionData(TINT a_iIndex)
 
 TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
-    TINT iFirst = m_pSet->m_iFirstMesh8C;
+    TINT iFirst = m_pSet->m_iFirstMesh;
     TBOOL bResult = TFALSE;
     TINT iEnd = m_pSet->Size();
     for (TINT i = iFirst; i < iEnd; i++)
@@ -93,7 +93,7 @@ TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT 
 
 TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
-    TINT iCount = m_pSet->m_iNumMeshes88;
+    TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++) {
         if (MESH(i)->CollideRay(this, a_i1, a_i2, a_i3, a_i4))
             return TTRUE;
@@ -104,7 +104,7 @@ TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT 
 TBOOL ACollisionModelInstance::CollideSphere(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
     TBOOL bResult = TFALSE;
-    TINT iCount = m_pSet->m_iNumMeshes88;
+    TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
         bResult = (bResult != 0) | (MESH(i)->CollideSphere(this, a_i1, a_i2, a_i3, a_i4, a_i5) != 0);
     return bResult;
@@ -113,7 +113,7 @@ TBOOL ACollisionModelInstance::CollideSphere(TINT a_i1, TINT a_i2, TINT a_i3, TI
 TBOOL ACollisionModelInstance::CollideSweptBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8)
 {
     TBOOL bResult = TFALSE;
-    TINT iCount = m_pSet->m_iNumMeshes88;
+    TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
         bResult = (bResult != 0) | (MESH(i)->CollideSweptBox(this, a_i1, a_i2, a_i3, a_i4, a_i5, a_f1, a_i6, a_i7, a_i8) != 0);
     return bResult;
@@ -122,7 +122,7 @@ TBOOL ACollisionModelInstance::CollideSweptBox(TINT a_i1, TINT a_i2, TINT a_i3, 
 TBOOL ACollisionModelInstance::CollideSweptSphere(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
 {
     TBOOL bResult = TFALSE;
-    TINT iCount = m_pSet->m_iNumMeshes88;
+    TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++) {
         bResult = (bResult != 0) | (MESH(i)->CollideSweptSphere(this, a_i1, a_f1, a_i2, a_i3, a_i4, a_f2, a_i5, a_i6, a_i7) != 0);
         if (bResult)
@@ -146,7 +146,7 @@ void ACollisionModelInstance::GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOu
 TBOOL ACollisionModelInstance::TestBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
     TBOOL bResult = TFALSE;
-    TINT iCount = m_pSet->m_iNumMeshes88;
+    TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
         bResult = (bResult != 0) | (MESH(i)->TestBox(this, a_i1, a_i2, a_i3, a_i4) != 0);
     return bResult;
@@ -154,7 +154,7 @@ TBOOL ACollisionModelInstance::TestBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i
 
 void ACollisionModelInstance::CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
-    TINT iCount = m_pSet->m_iNumMeshes88;
+    TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)
         MESH(i)->CollideBox(this, a_i1, a_i2, a_i3, a_i4);
 }

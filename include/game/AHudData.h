@@ -155,7 +155,7 @@ public:
     TFLOAT m_fScoreTokenGap;    // 0x114: their gap before the token picture
     TFLOAT m_fScoreTokenScale;    // 0x118: the token picture's scale
     TFLOAT m_fScoreStarScale;    // 0x11C: the star picture's scale
-    TFLOAT m_fUnk120;    // 0x120: the quit screen's controller-picture spacing
+    TFLOAT m_fQuitPictureSpacing;    // 0x120: the quit screen's controller-picture spacing
     TINT m_iCountSpeed;      // 0x124: how fast the front-end counter counts
     // 0x128-0x148 and 0x150-0x164: the in-game quit screen (game/AInGameQuitScreen.cpp).
     TFLOAT m_afCountColour[3]; // 0x128: its entry's colour (0 to 1)
@@ -368,7 +368,7 @@ public:
     // 0x20..0x28: the save-slot title colour; 0x28 is also the message
     // box's width as a share of the screen's.
     TFLOAT m_fPaddingLeft, m_fPaddingRight, m_fWidthScale;
-    TFLOAT m_fUnk2C; // 0x2C: the message box's bottom corners' width scale
+    TFLOAT m_fBottomCornerScale; // 0x2C: the message box's bottom corners' width scale
     // The message box's background colours (red, green, blue), picked by
     // the message's priority: 0x30 for 0, 0x48 for 1, 0x3C for the others.
     TFLOAT m_fBackRed1, m_fBackGreen1, m_fBackBlue1;

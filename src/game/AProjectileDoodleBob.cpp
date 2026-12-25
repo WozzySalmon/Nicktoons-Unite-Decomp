@@ -47,25 +47,25 @@ AProjectileDoodleBob::AProjectileDoodleBob()
       m_fTurnAngle(0.0f), m_iUnk84(0), m_pLure(TNULL), m_vLandPosition(TVector4::VEC_ZERO),
       m_vSwitchPosition(TVector4::VEC_ZERO), m_fTrailTime(0.0f)
 {
-    m_oFlagsB4.Clear();
+    m_oFlightFlags.Clear();
 
     AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pTable->FindType(&g_strBobPaperplane);
     if (!pFound) {
-        m_pAnim40 = (AAnimatableObject *)pTable->CreateObjectFromModel(g_strBobPaperplane.GetString(), 0, 0);
+        m_pPlane = (AAnimatableObject *)pTable->CreateObjectFromModel(g_strBobPaperplane.GetString(), 0, 0);
     } else {
-        m_pAnim40 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, 0, 0);
+        m_pPlane = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, 0, 0);
     }
-    m_pAnim40->SetVisible(0);
+    m_pPlane->SetVisible(0);
     CreateAnimations();
-    m_pAnim40->PlayAnimation(g_strPooledIdle);
+    m_pPlane->PlayAnimation(g_strPooledIdle);
 }
 
 AProjectileDoodleBob::~AProjectileDoodleBob()
 {
-    if (m_pAnim40) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnim40);
-        m_pAnim40 = TNULL;
+    if (m_pPlane) {
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pPlane);
+        m_pPlane = TNULL;
     }
     if (m_pLure) {
         ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pLure);
@@ -77,25 +77,25 @@ void AProjectileDoodleBob::CreateAnimations()
 {
     ANamedAnimationSet *pSet;
     {
-        TRef<ANamedAnimationSet> oSet = m_pAnim40->m_oAnimations.GetNamedAnimationSet();
+        TRef<ANamedAnimationSet> oSet = m_pPlane->m_oAnimations.GetNamedAnimationSet();
         pSet = oSet.Get();
     }
-    m_pAnim44 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pIdleAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnim44->Create(&g_strPooledIdle, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pAnim44);
+    m_pIdleAnimation->Create(&g_strPooledIdle, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pIdleAnimation);
 
-    m_pAnim48 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pLoopAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_iUnk10 = 0;
-    m_pAnim48->Create(&g_strLoop, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pAnim48);
+    m_pLoopAnimation->Create(&g_strLoop, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pLoopAnimation);
 
-    m_pAnim4C = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pOpenAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     oVec.m_oVec.y = 0.13f;
     oVec.m_iUnk10 = 0;
-    m_pAnim4C->Create(&g_strOpen, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pAnim4C);
+    m_pOpenAnimation->Create(&g_strOpen, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pOpenAnimation);
 }
 
 void AProjectileDoodleBob::OnLifeTimeEnd()
@@ -109,25 +109,25 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
         return;
 
     AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
-    if (m_oFlagsB4.IsSet(0) == TTRUE) {
+    if (m_oFlightFlags.IsSet(0) == TTRUE) {
         ResetLifeTime();
         if (m_pLure == TNULL) {
             m_fBounceTime -= a_fDeltaTime;
             if (m_fBounceTime <= 0.0f) {
-                if (!m_oFlagsB4.IsSet(2)) {
+                if (!m_oFlightFlags.IsSet(2)) {
                     SpawnDoodle();
-                    m_oFlagsB4.Set(2, TTRUE);
+                    m_oFlightFlags.Set(2, TTRUE);
                 }
             }
         }
-        if (m_pAnim40->IsPlayingAnimation(g_strOpen) == 0 &&
-            m_pAnim40->IsAnimationDone(g_strOpen) == 1) {
+        if (m_pPlane->IsPlayingAnimation(g_strOpen) == 0 &&
+            m_pPlane->IsAnimationDone(g_strOpen) == 1) {
             HideModel();
         }
         if (m_pLure) {
-            if (m_oFlagsB4.IsSet(4) == TTRUE) {
+            if (m_oFlightFlags.IsSet(4) == TTRUE) {
                 m_pLure->m_iFadePhase = 1;
-                m_oFlagsB4.Set(4, TFALSE);
+                m_oFlightFlags.Set(4, TFALSE);
             }
             if (m_pLure->m_iPreviousFadePhase == 1) {
                 Finish();
@@ -137,7 +137,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
             m_pLure->Update(a_fDeltaTime);
         }
     } else {
-        if (m_oFlagsB4.IsSet(6) == TTRUE) {
+        if (m_oFlightFlags.IsSet(6) == TTRUE) {
             ApplyGravity(a_fDeltaTime);
         } else {
             AddGravity(m_vVelocity, pInner->m_fDoodleGravity, a_fDeltaTime);
@@ -149,11 +149,11 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
             if (m_fTrailTime > 0.2f) {
                 m_fTrailTime = 0.0f;
                 if (FindSwitchBelow(m_vSwitchPosition, pInner->m_fDoodleSwitchRadius))
-                    m_oFlagsB4.Set(3, TTRUE);
+                    m_oFlightFlags.Set(3, TTRUE);
                 else
-                    m_oFlagsB4.Set(3, TFALSE);
+                    m_oFlightFlags.Set(3, TFALSE);
             }
-            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vVelocity.y > -AGameplayData::ms_pSingleton->m_pGeneral->m_fDoodleSwitchFall)
+            if (m_oFlightFlags.IsSet(3) == TTRUE && m_vVelocity.y > -AGameplayData::ms_pSingleton->m_pGeneral->m_fDoodleSwitchFall)
                 AimVelocityAt(m_vVelocity, m_vSwitchPosition);
         }
 
@@ -164,7 +164,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
 
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+            TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
             oModel->GetMatrix(oMatrix);
         }
         oMatrix.SetTranslation(m_vPosition);
@@ -176,7 +176,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
             oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
         }
         {
-            TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+            TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
             oModel->SetMatrix(oMatrix);
         }
 
@@ -188,8 +188,8 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
         if (pHit) {
             m_vLandPosition = vPrev + vDirection * fDistance;
             if (pHit->m_iOwnerKind == 0 || pHit->m_pOwner->IsA(&APropSwitchPressure::ms_oClass)) {
-                if (m_oFlagsB4.IsSet(6) == TTRUE) {
-                    m_oFlagsB4.Set(6, TFALSE);
+                if (m_oFlightFlags.IsSet(6) == TTRUE) {
+                    m_oFlightFlags.Set(6, TFALSE);
                     StartUnfold();
                 }
                 m_vVelocity.Negate3();
@@ -202,7 +202,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 m_vVelocity.x = 0.0f;
                 m_vVelocity.z = 0.0f;
                 AddForwardVelocity(m_vVelocity, vRotated, pInner->m_fDoodleBounceImpulse, a_fDeltaTime);
-                m_oFlagsB4.Set(6, TTRUE);
+                m_oFlightFlags.Set(6, TTRUE);
                 return;
             }
             if (!pHit->m_pOwner->IsA(&ANTCharEntity::ms_oClass))
@@ -213,7 +213,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileDoodleBob::HideModel()
 {
-    TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+    TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
     oModel->SetVisible(0);
 }
 
@@ -221,29 +221,29 @@ void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 {
     m_vStartPosition = a_rUnk10;
     m_vDirection = a_rUnk20;
-    m_oFlagsB4.Set(1, TFALSE);
+    m_oFlightFlags.Set(1, TFALSE);
     {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
         oModel->SetVisible(1);
     }
-    m_pAnim40->PlayAnimation(g_strPooledIdle);
+    m_pPlane->PlayAnimation(g_strPooledIdle);
     m_iUnk84 = 1;
     m_vPosition = a_rUnk10;
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
     ResetLifeTime();
-    m_oFlagsB4.Set(3, FindSwitchBelow(m_vSwitchPosition, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius));
-    m_oFlagsB4.Set(4, TFALSE);
-    m_oFlagsB4.Set(5, TFALSE);
-    m_oFlagsB4.Set(6, TFALSE);
+    m_oFlightFlags.Set(3, FindSwitchBelow(m_vSwitchPosition, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius));
+    m_oFlightFlags.Set(4, TFALSE);
+    m_oFlightFlags.Set(5, TFALSE);
+    m_oFlightFlags.Set(6, TFALSE);
 }
 
 void AProjectileDoodleBob::Finish()
 {
-    m_oFlagsB4.Set(0, TFALSE);
-    m_oFlagsB4.Set(2, TFALSE);
+    m_oFlightFlags.Set(0, TFALSE);
+    m_oFlightFlags.Set(2, TFALSE);
     {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
         oModel->SetVisible(0);
     }
     if (m_pLure)
@@ -283,7 +283,7 @@ void AProjectileDoodleBob::SpawnDoodle()
     m_pLure->m_pOwner = this;
     m_pLure->SetDoodlePosition(m_vLandPosition);
     m_pLure->Start();
-    m_pLure->SetBig(m_oFlagsB4.IsSet(5));
+    m_pLure->SetBig(m_oFlightFlags.IsSet(5));
 }
 
 void AProjectileDoodleBob::AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
@@ -364,14 +364,14 @@ ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEnt
 
 void AProjectileDoodleBob::StartUnfold()
 {
-    m_oFlagsB4.Set(0, TTRUE);
+    m_oFlightFlags.Set(0, TTRUE);
     AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     m_fBounceTime = pInner->m_fDoodleBounceTime;
-    m_pAnim40->PlayAnimation(g_strOpen);
+    m_pPlane->PlayAnimation(g_strOpen);
 
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
         oModel->GetMatrix(oMatrix);
     }
     oMatrix.Identity();
@@ -384,7 +384,7 @@ void AProjectileDoodleBob::StartUnfold()
     vDirection.RotateY(g_fHalfPi);
     oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        TRef<AModelInstance> oModel(m_pPlane->GetModelRef());
         oModel->SetMatrix(oMatrix);
     }
     m_vVelocity = TVector4::VEC_ZERO;
@@ -393,7 +393,7 @@ void AProjectileDoodleBob::StartUnfold()
 
 void AProjectileDoodleBob::RequestEnd()
 {
-    m_oFlagsB4.Set(4, TTRUE);
+    m_oFlightFlags.Set(4, TTRUE);
 }
 
 void AProjectileDoodleBob::ApplyGravity(TFLOAT a_fDeltaTime)

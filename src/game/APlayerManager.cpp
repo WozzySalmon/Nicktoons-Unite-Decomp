@@ -54,7 +54,7 @@ APlayerManager::APlayerManager()
     TUtil::MemSet(&m_aiUnk44[0], 0, sizeof(m_aiUnk44));
     TUtil::MemSet(&m_aiColourSlots[0], 0, sizeof(m_aiColourSlots));
     for (TINT i = 0; i < 4; i++)
-        m_aUnk2DC[i] = 4;
+        m_aJoinOrder[i] = 4;
     for (TINT i = 0; i < 4; i++)
         m_aiColourSlots[i] = 0;
 }
@@ -124,7 +124,7 @@ void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_
     m_apPlayers[a_iPlayer]->SetHumanControlled(1);
     m_aDevices[a_iPlayer].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
     m_aDevices[a_iPlayer].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
-    m_aUnk2DC[a_iUnk18] = a_iPlayer;
+    m_aJoinOrder[a_iUnk18] = a_iPlayer;
     m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
     m_oColourMarkers.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
 }
@@ -144,7 +144,7 @@ void APlayerManager::OnDeviceRemoved(TInputDeviceController *a_pController)
 void APlayerManager::ReleasePlayer(TINT a_iIndex)
 {
     TINT iCharacter = m_apPlayers[a_iIndex]->m_iCharacterId;
-    m_apPlayers[a_iIndex]->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+    m_apPlayers[a_iIndex]->FindComponent<APlayerInputComponent>()->m_iGrabbed = 0;
     m_apPlayers[a_iIndex]->SetHumanControlled(0);
     if (iCharacter != 4)
         ATokenManager::ms_pSingleton->ShareTokens(iCharacter);

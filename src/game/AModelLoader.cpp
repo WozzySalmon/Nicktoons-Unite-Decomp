@@ -110,7 +110,7 @@ AModelLoader::AModelLoader()
         ASkinMaterial *pMaterial = ASkinShader::ms_pSingleton->CreateMaterial(0);
         pMaterial->Create(9);
         pMaterial->SetFlags(1, 0);
-        pMaterial->m_pTextures[0] = (TTexture *)(TUINT)TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
+        pMaterial->m_pTextures[0] = (TTexture *)(TUINT)TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
         pMaterial->m_iNumTex = 1;
         s_pDefaultMaterial = pMaterial;
     }
@@ -234,7 +234,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 pTex3 = pRef3->m_pTexture;
             }
             if (pTex == TNULL)
-                pTex = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
+                pTex = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
 
             TBOOL bAlpha = TFALSE;
             if (pTex->GetGXFormat() == 5 || pTex->GetGXFormat() == 6 ||
@@ -273,7 +273,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 pSkin->SetTexture(1, (TTexture *)pTex3);
                 pSkin->SetTexture(2, (TTexture *)pTex2);
                 if (iNumTextures > 1)
-                    pSkin->m_iUnk60 = 1;
+                    pSkin->m_iMultiTexture = 1;
                 pResult = pSkin;
             } else if (a_pShader->IsA(&AStaticInstanceShader::ms_oClass)) {
                 AStaticInstanceMaterial *pInst = static_cast<AStaticInstanceShader *>(a_pShader)->CreateMaterial(TNULL);

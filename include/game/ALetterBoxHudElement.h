@@ -122,8 +122,8 @@ public:
     TFLOAT m_fUnk80;              // 0x80
     TINT m_iUnk84;                // 0x84: not set here
     ANTCharEntity *m_pTrackedCharacter;      // 0x88
-    void *m_p8C;                  // 0x8C
-    void *m_p90;                  // 0x90
+    void *m_pBarX;                  // 0x8C
+    void *m_pBarY;                  // 0x90
     AGUIPicture *m_pBackgroundTop;       // 0x94
     AGUIPicture *m_pBackgroundBottom;       // 0x98
     TINT m_iUnk9C;                // 0x9C: not set here

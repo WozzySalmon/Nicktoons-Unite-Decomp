@@ -63,7 +63,7 @@ void AModelLoader::LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, T
             pMaterial = pShader->CreateMaterial(0);
             static_cast<ASkinMaterial *>(pMaterial)->Create(0);
             pMaterial->SetFlags(1, 0);
-            pMaterial->SetTexture(0, reinterpret_cast<TTexture *>(pDefault->m_iUnk8));
+            pMaterial->SetTexture(0, reinterpret_cast<TTexture *>(pDefault->m_iDefaultTexture));
             pMaterial->SetTextureNum(1);
         }
         pMesh->m_pMaterial = pMaterial;

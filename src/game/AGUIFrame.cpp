@@ -32,7 +32,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
     m_pBackground->m_iColour = -0x81;
     T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("GreenGlow");
     m_pBackground->m_pMaterial = pEntry->m_pMaterial;
-    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pBackground->m_pFloats58);
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pBackground->m_pUVs);
     pUV[0].Set(0.0f, 0.0f);
     pUV[1].Set(1.0f, 0.0f);
     pUV[2].Set(0.0f, 1.0f);
@@ -112,14 +112,14 @@ void AGUIFrame::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC,
         fY1 -= GetStyle()->m_fInsetY;
         fY0 -= GetStyle()->m_fInsetY;
     }
-    TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
+    TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pVertices);
     TFLOAT fLeft = fWidthB - fPos;
     TFLOAT fRight = fPos - fWidthC;
     pXY[0].Set(fLeft, fY1);
     pXY[1].Set(fRight, fY1);
     pXY[2].Set(fLeft, fY0);
     pXY[3].Set(fRight, fY0);
-    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats58);
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pUVs);
     pUV[0].Set(m_apEntry[a_iIcon]->m_fU0, m_apEntry[a_iIcon]->m_fV0);
     pUV[1].Set(m_apEntry[a_iIcon]->m_fU1, m_apEntry[a_iIcon]->m_fV1);
     pUV[2].Set(m_apEntry[a_iIcon]->m_fU3, m_apEntry[a_iIcon]->m_fV3);
@@ -157,14 +157,14 @@ void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, T
     } else {
         fShift = 0.0f;
     }
-    TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
+    TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pVertices);
     TFLOAT fBottom = fHeightB - fPos;
     TFLOAT fTop = fPos - fHeightC;
     pXY[0].Set(fX1, fBottom);
     pXY[1].Set(fX0, fBottom);
     pXY[2].Set(fX1 + fShift, fTop);
     pXY[3].Set(fX0 + fShift, fTop);
-    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats58);
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pUVs);
     pUV[0].Set(m_apEntry[a_iIcon]->m_fU3, m_apEntry[a_iIcon]->m_fV3);
     pUV[1].Set(m_apEntry[a_iIcon]->m_fU0, m_apEntry[a_iIcon]->m_fV0);
     pUV[2].Set(m_apEntry[a_iIcon]->m_fU2, m_apEntry[a_iIcon]->m_fV2);
@@ -191,8 +191,8 @@ void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_i
         fY0 = -fHeight;
     if (m_iShown == 1)
         m_apIcon[a_iIcon]->m_uiFlags |= 1;
-    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
-    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
+    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pVertices;
+    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pUVs;
     TFLOAT fShift;
     if (a_iShift != 0) {
         fShift = m_fBorderScale * 10.0f;
@@ -271,7 +271,7 @@ void AGUIFrame::Render()
     TFLOAT fHalfW = fIconW * 0.5f;
     // One pointer for both corner arrays (the glow's, then the inner
     // frame's): the original reuses the variable.
-    TFLOAT *pFloats = m_pGlow->m_pFloats54;
+    TFLOAT *pFloats = m_pGlow->m_pVertices;
     pFloats[0] = fBorder + fHalfW;
     pFloats[1] = fBorder;
     pFloats[2] = fBorder + fInnerW - fHalfW;
@@ -290,7 +290,7 @@ void AGUIFrame::Render()
     pFloats[15] = fInnerH + fBorder;
     if (fRatio < 0.5f && m_iKeepsWidth == 0)
         m_pBackground->m_uiFlags &= ~1u;
-    pFloats = m_pBackground->m_pFloats54;
+    pFloats = m_pBackground->m_pVertices;
     pFloats[0] = fBorder;
     pFloats[1] = fBorder + fIconH;
     pFloats[2] = fBorder + fInnerW;

@@ -30,8 +30,8 @@ public:
     void UpdateFlight(TFLOAT a_fDeltaTime);
     void UpdateExplosion(TFLOAT a_fDeltaTime);
 
-    TRef<AModelInstance> m_oRef40;    // 0x40: "jimmy_wpnsphere"
-    TRef<AModelInstance> m_oRef44;    // 0x44: "jimmy_weaponglow"
+    TRef<AModelInstance> m_refSphere;    // 0x40: "jimmy_wpnsphere"
+    TRef<AModelInstance> m_refGlow;    // 0x44: "jimmy_weaponglow"
     ANTWorldEntity *m_pThrower;         // 0x48: the entity that threw it (its TObject, collision object and height are read)
     TFLOAT m_fCountdown;                  // 0x4C: countdown
     TFLOAT m_fModelScale;                  // 0x50: model scale

@@ -18,8 +18,8 @@ struct APhaseSoldierTuning {
 struct APhaseSoldierAttackTuning {
     TFLOAT m_fMeleeRange;  // 0x0: APhaseSoldier's slot 11 passes it to AEnemy's slot 173
     TFLOAT m_fMeleeAngle;  // 0x4: an angle (APhaseSoldier's slot 11)
-    TINT m_iUnk8;    // 0x8
-    TINT m_iUnkC;    // 0xC
+    TINT m_iNumPointsAroundTarget1;    // 0x8
+    TINT m_iNumPointsAroundTarget2;    // 0xC
     TFLOAT m_fPreferredRange; // 0x10
 };
 

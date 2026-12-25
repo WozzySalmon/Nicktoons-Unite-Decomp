@@ -114,7 +114,7 @@ void AControllerRemovedState::OnInsertion()
     pRoot->AddChildTail((T2GUIElement *)m_pBackground);
     pRoot->AddChildTail(m_pPrompt);
     AGameState::OnInsertion();
-    m_iWasInGame = g_oTheApp.m_unk74;
+    m_iWasInGame = g_oTheApp.m_iInGame;
     g_oTheApp.SetUnk74(0);
     m_iSoundWasPaused = ASoundManager::ms_pSingleton->IsPaused();
     ASoundManager::ms_pSingleton->PauseAllCues(1);

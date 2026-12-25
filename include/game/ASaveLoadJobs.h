@@ -68,8 +68,8 @@ class AStreamTexturesJob : public TTRBStreamJob {
 public:
     virtual void Process();
 
-    void *m_unk50;              // 0x50
-    AStreamTexturesStep m_oStep54;     // 0x54
+    void *m_pTextures;              // 0x50
+    AStreamTexturesStep m_oLoadStep;     // 0x54
 };
 
 // Loads the job's model from its TRB (fn_7F23F340).
@@ -85,8 +85,8 @@ class AStreamModelJob : public TTRBStreamJob {
 public:
     virtual void Process();
 
-    TModel *m_pModel50;         // 0x50: made by CreateModel from the file name
-    AStreamModelStep m_oStep54;     // 0x54
+    TModel *m_pModel;         // 0x50: made by CreateModel from the file name
+    AStreamModelStep m_oLoadStep;     // 0x54
 };
 
 // Gives the loaded model to the job's managed model and marks the job done
@@ -103,8 +103,8 @@ class AStreamManagedModelJob : public AStreamModelJob {
 public:
     virtual void Process();
 
-    TManagedModel *m_pModelRef68;  // 0x68
-    AStreamManagedModelStep m_oStep6C;        // 0x6C
+    TManagedModel *m_pModelRef;  // 0x68
+    AStreamManagedModelStep m_oAssignStep;        // 0x6C
     T2GenericDList::Node *m_pNextStep; // 0x80: another step to queue, if any
 };
 

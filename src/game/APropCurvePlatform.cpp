@@ -16,7 +16,7 @@ TDEFINE_CLASS(APropCurvePlatform, APropPlatform, 0x10000, 16);
 APropCurvePlatform::APropCurvePlatform()
 {
     m_vCurvePoint = TVector4::VEC_ZERO;
-    m_iUnk270 = 0;
+    m_iReachedCurve = 0;
     m_iLoop = 0;
     m_iSnap = 1;
     m_fSpeed = 1.0f;
@@ -34,7 +34,7 @@ void APropCurvePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 
 void APropCurvePlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk170 == 1 && m_oEntries.Size() > 1 && m_iEntry < m_oEntries.Size()) {
+    if (m_iTriggered == 1 && m_oEntries.Size() > 1 && m_iEntry < m_oEntries.Size()) {
         if (m_iMoving == 0) {
             if (m_iLoop == 1 && m_iEntry >= m_oEntries.Size() - 1) {
                 SetPosition(m_vFirstPoint);
@@ -42,12 +42,12 @@ void APropCurvePlatform::Tick(TFLOAT a_fDeltaTime)
             }
 
             if (m_iEntry < m_oEntries.Size() - 2 && m_oEntries.Size() > 2) {
-                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
-                m_vCurvePoint = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
-                m_vMoveTo = m_oEntries.Data()[m_iEntry + 1].m_oUnk10.m_oPos;
+                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oPosition.m_oPos;
+                m_vCurvePoint = m_oEntries.Data()[++m_iEntry].m_oPosition.m_oPos;
+                m_vMoveTo = m_oEntries.Data()[m_iEntry + 1].m_oPosition.m_oPos;
             } else if (m_iEntry < m_oEntries.Size() - 1) {
-                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
-                m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
+                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oPosition.m_oPos;
+                m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oPosition.m_oPos;
                 m_vCurvePoint = TVector4::VEC_ZERO;
             }
         }
@@ -67,7 +67,7 @@ void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVec
     else
         vClosest = a_vPos1;
 
-    if (m_iUnk270 == 0) {
+    if (m_iReachedCurve == 0) {
         TBOOL bHasCurve = !(m_vCurvePoint == TVector4::VEC_ZERO);
         if (bHasCurve) {
             GetStep(vClosest, m_vCurvePoint, &m_vStep, m_fSpeed);
@@ -80,7 +80,7 @@ void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVec
             SetPosition(vPos);
             if (bDone) {
                 m_iUnk1F0 = 0;
-                m_iUnk270 = 1;
+                m_iReachedCurve = 1;
             }
         } else {
             GetStep(vClosest, m_vMoveTo, &m_vStep, m_fSpeed);
@@ -121,7 +121,7 @@ void APropCurvePlatform::MoveAlongCurve(TVector4 a_vPos1, TVector4 a_vPos2, TVec
         SetPosition(vPos);
         if (bDone) {
             m_iMoving = 0;
-            m_iUnk270 = 0;
+            m_iReachedCurve = 0;
             g_iCurvePlatformCount = 1;
         }
     }
@@ -140,44 +140,44 @@ TBOOL APropCurvePlatform::GetCurvePosition(TVector4 a_vPos0, TVector4 a_vPos1, T
     if (a_vPos2.x > a_vPos0.x) {
         if (a_rOut.x >= a_vPos2.x) {
             a_rOut.x = a_vPos2.x;
-            m_iUnk1D4 = 1;
+            m_oArrived.m_iX = 1;
         }
     } else if (a_vPos2.x < a_vPos0.x) {
         if (a_rOut.x <= a_vPos2.x) {
             a_rOut.x = a_vPos2.x;
-            m_iUnk1D4 = 1;
+            m_oArrived.m_iX = 1;
         }
     } else {
-        m_iUnk1D4 = 1;
+        m_oArrived.m_iX = 1;
     }
     if (a_vPos2.y > a_vPos0.y) {
         if (a_rOut.y >= a_vPos2.y) {
             a_rOut.y = a_vPos2.y;
-            m_iUnk1D8 = 1;
+            m_oArrived.m_iY = 1;
         }
     } else if (a_vPos2.y < a_vPos0.y) {
         if (a_rOut.y <= a_vPos2.y) {
             a_rOut.y = a_vPos2.y;
-            m_iUnk1D8 = 1;
+            m_oArrived.m_iY = 1;
         }
     } else {
-        m_iUnk1D8 = 1;
+        m_oArrived.m_iY = 1;
     }
     if (a_vPos2.z > a_vPos0.z) {
         if (a_rOut.z >= a_vPos2.z) {
             a_rOut.z = a_vPos2.z;
-            m_iUnk1DC = 1;
+            m_oArrived.m_iZ = 1;
         }
     } else if (a_vPos2.z < a_vPos0.z) {
         if (a_rOut.z <= a_vPos2.z) {
             a_rOut.z = a_vPos2.z;
-            m_iUnk1DC = 1;
+            m_oArrived.m_iZ = 1;
         }
     } else {
-        m_iUnk1DC = 1;
+        m_oArrived.m_iZ = 1;
     }
 
-    if (m_iUnk1D4 == 1 && m_iUnk1D8 == 1 && m_iUnk1DC == 1) {
+    if (m_oArrived.m_iX == 1 && m_oArrived.m_iY == 1 && m_oArrived.m_iZ == 1) {
         ResetArrival();
         m_iUnk1F0 = 0;
         return 1;

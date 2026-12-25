@@ -63,7 +63,7 @@ AWeaponUpgradeList::AWeaponUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk
     : m_ppItems(TNULL), m_iCount(0), m_iColourA(a_iUnk5C), m_iColourB(a_iUnk60), m_fWidth(a_fWidth),
       m_fHeight(a_fHeight), m_iAnchor(a_iUnk6C), m_iPivot(a_iUnk70), m_pFrame(TNULL), m_pHolder(TNULL),
       m_pHeader(TNULL), m_pItemHolder(TNULL), m_pCharacterPicture(TNULL), m_pTitleText(TNULL), m_pHintText(TNULL),
-      m_pCursorText(TNULL), m_iHasPlayer(0), m_pTokensText(TNULL), m_iController(0), m_iUnkB4(0), m_iFadeState(0),
+      m_pCursorText(TNULL), m_iHasPlayer(0), m_pTokensText(TNULL), m_iController(0), m_iActive(0), m_iFadeState(0),
       m_fFadeTime(0.0f), m_fAlpha(0.0f), m_iSelected(0)
 {
     for (TINT i = 1; i >= 0; i--)
@@ -140,7 +140,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
         APlayerManager *pManager = APlayerManager::ms_pSingleton;
         m_iController = pManager->m_aiControllers[GetPlayerIndex()];
         iColourB = APlayerManager::ms_pSingleton->GetColour(iCharacter);
-        m_iUnkB4 = 1;
+        m_iActive = 1;
         m_iHasPlayer = 1;
     }
 
@@ -601,7 +601,7 @@ void AWeaponUpgradeList::ClearPlayer()
     m_pFrame->SetColourB(g_uiPanelIdleBackColour);
     m_ppItems[m_iSelected]->SetSelected(TFALSE, 0);
     m_iController = 0;
-    m_iUnkB4 = 0;
+    m_iActive = 0;
     m_iHasPlayer = 2;
     for (TINT i = 0; i < m_iCount; i++) {
         m_ppItems[i]->m_iDisabled = 1;
@@ -613,7 +613,7 @@ void AWeaponUpgradeList::SetPlayer(TINT a_iController)
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     m_iController = a_iController;
-    m_iUnkB4 = 1;
+    m_iActive = 1;
     m_iHasPlayer = 1;
     TINT iCharacter = pPlayers->GetCharacterOfController(a_iController);
     m_pFrame->SetColourA(m_iColourA);

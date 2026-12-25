@@ -50,7 +50,7 @@ AGameState::AGameState()
     m_pInputMap = TNULL;
     m_pOwnerState = TNULL;
     m_iMessagePriority = -2000;
-    m_bUnk50 = TFALSE;
+    m_bStateFlags = TFALSE;
     m_pRectangle = TNULL;
 }
 

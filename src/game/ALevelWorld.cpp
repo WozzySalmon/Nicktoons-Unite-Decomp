@@ -107,10 +107,7 @@ static TPString8Static s_strMulticam("multicam");
 
 // The save-load unit's file reader (game/SaveLoad.cpp; its name lists four
 // arguments, the code reads five).
-void OpenPack(ALevelPackLoader *a_pLoader, const TCHAR *a_szFileName, ALevelPackLists *a_pLists, TBOOL a_bUnk,
-                 TBOOL a_bUnk2) __asm__("OpenPack__FPviii");
 
-TBOOL UpdatePack(void *a_pLoader);
 
 // Loads the global TRB and its symbol (LoadTRB, game/ATRBLoad.cpp).
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
@@ -317,9 +314,9 @@ void ALevelWorld::RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVec
     }
     TRenderInterface::GetSingleton()->FlushDyingResources();
     AModelNameList oNames;
-    oNames.m_apszNames00 = (const TCHAR **)a_pParams->m_iTerrainNames;
-    oNames.m_iNumNames04 = a_pParams->m_iNumTerrainNames;
-    oNames.m_pNameVector08 = a_pNames;
+    oNames.m_apszNames = (const TCHAR **)a_pParams->m_iTerrainNames;
+    oNames.m_iNumNames = a_pParams->m_iNumTerrainNames;
+    oNames.m_pNameVector = a_pNames;
     TResource &rResource = *TRenderInterface::GetSingleton()->CreateResource(&ATerrainInterface::ms_oClass, TNULL, TNULL);
     m_pTerrain = &static_cast<ATerrainInterface &>(rResource);
     m_pTerrain->LoadSections(&oNames);
@@ -651,19 +648,19 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         m_pLoader = new ALevelPackLoader();
         TBOOL bNoDirectory = m_oParams.m_szDirectory == TNULL;
         if (g_iUseCutsceneModels == 0)
-            OpenPack(m_pLoader, m_oParams.m_apszPacks[0], &m_oLists, bNoDirectory, TFALSE);
+            m_pLoader->Open(m_oParams.m_apszPacks[0], &m_oLists, bNoDirectory, TFALSE);
         else
-            OpenPack(m_pLoader, m_oParams.m_apszPacks[1], &m_oLists, bNoDirectory, TFALSE);
+            m_pLoader->Open(m_oParams.m_apszPacks[1], &m_oLists, bNoDirectory, TFALSE);
     }
         break;
     case LOADINGSTATE_NTARead2: {
         ALevelPackLoader oLoader;
-        OpenPack(&oLoader, m_oParams.m_apszPacks[2], &m_oLists, m_oParams.m_szDirectory == TNULL, TTRUE);
+        oLoader.Open(m_oParams.m_apszPacks[2], &m_oLists, m_oParams.m_szDirectory == TNULL, TTRUE);
         break;
     }
     case LOADINGSTATE_NTARead3a:
         m_pLoader = new ALevelPackLoader();
-        OpenPack(m_pLoader, m_oParams.m_apszPacks[3], &m_oLists, m_oParams.m_szDirectory == TNULL, TFALSE);
+        m_pLoader->Open(m_oParams.m_apszPacks[3], &m_oLists, m_oParams.m_szDirectory == TNULL, TFALSE);
         break;
     case LOADINGSTATE_NTARead1b:
     case LOADINGSTATE_NTARead1c:
@@ -679,11 +676,11 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
     case LOADINGSTATE_NTARead3f:
     case LOADINGSTATE_NTARead3g:
     case LOADINGSTATE_NTARead3h:
-        UpdatePack(m_pLoader);
+        m_pLoader->Update();
         break;
     case LOADINGSTATE_NTARead1i:
     case LOADINGSTATE_NTARead3i:
-        UpdatePack(m_pLoader);
+        m_pLoader->Update();
         delete m_pLoader;
         m_pLoader = TNULL;
         break;
@@ -825,15 +822,15 @@ void ALevelWorld::PrintLoadingTimes()
 void ALevelWorld::CreatePhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aPhases[i].m_pTexture08 = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szSkin);
-        m_aPhases[i].m_pTexture0C = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szTable);
-        m_aPhases[i].m_pTexture10 = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szMask);
-        ASpriteTexture *pSkinTexture = m_aPhases[i].m_pTexture08->m_pTexture;
-        ASpriteTexture *pTableTexture = m_aPhases[i].m_pTexture0C->m_pTexture;
-        ASpriteTexture *pMaskTexture = m_aPhases[i].m_pTexture10->m_pTexture;
-        m_aPhases[i].m_pTexture08->m_iUseCount++;
-        m_aPhases[i].m_pTexture0C->m_iUseCount++;
-        m_aPhases[i].m_pTexture10->m_iUseCount++;
+        m_aPhases[i].m_pSkin = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szSkin);
+        m_aPhases[i].m_pTable = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szTable);
+        m_aPhases[i].m_pMask = ATextureLibraryManager::ms_pSingleton->FindTexture(g_aPhaseTextureNames[i].m_szMask);
+        ASpriteTexture *pSkinTexture = m_aPhases[i].m_pSkin->m_pTexture;
+        ASpriteTexture *pTableTexture = m_aPhases[i].m_pTable->m_pTexture;
+        ASpriteTexture *pMaskTexture = m_aPhases[i].m_pMask->m_pTexture;
+        m_aPhases[i].m_pSkin->m_iUseCount++;
+        m_aPhases[i].m_pTable->m_iUseCount++;
+        m_aPhases[i].m_pMask->m_iUseCount++;
         ASkinShader *pShader = ASkinShader::GetSingleton();
         m_aPhases[i].m_pMaterialA = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
         m_aPhases[i].m_pMaterialA->Create(7);
@@ -842,7 +839,7 @@ void ALevelWorld::CreatePhaseMaterials()
         m_aPhases[i].m_pMaterialA->SetTexture(1, TNULL);
         m_aPhases[i].m_pMaterialA->SetTexture(2, (TTexture *)pTableTexture);
         m_aPhases[i].m_pMaterialA->SetFlags(8, 1);
-        m_aPhases[i].m_pMaterialA->m_iUnk60 = 1;
+        m_aPhases[i].m_pMaterialA->m_iMultiTexture = 1;
         m_aPhases[i].m_pMaterialB = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
         m_aPhases[i].m_pMaterialB->Create(8);
         m_aPhases[i].m_pMaterialB->SetTextureNum(1);
@@ -865,18 +862,18 @@ void ALevelWorld::DestroyPhaseMaterials()
             delete pMaterialB;
             m_aPhases[i].m_pMaterialB = TNULL;
         }
-        ATextureLibrary *pTexture08 = m_aPhases[i].m_pTexture08;
+        ATextureLibrary *pTexture08 = m_aPhases[i].m_pSkin;
         if (pTexture08 != TNULL)
             pTexture08->m_iUseCount--;
-        ATextureLibrary *pTexture0C = m_aPhases[i].m_pTexture0C;
+        ATextureLibrary *pTexture0C = m_aPhases[i].m_pTable;
         if (pTexture0C != TNULL)
             pTexture0C->m_iUseCount--;
-        ATextureLibrary *pTexture10 = m_aPhases[i].m_pTexture10;
+        ATextureLibrary *pTexture10 = m_aPhases[i].m_pMask;
         if (pTexture10 != TNULL)
             pTexture10->m_iUseCount--;
-        m_aPhases[i].m_pTexture08 = TNULL;
-        m_aPhases[i].m_pTexture0C = TNULL;
-        m_aPhases[i].m_pTexture10 = TNULL;
+        m_aPhases[i].m_pSkin = TNULL;
+        m_aPhases[i].m_pTable = TNULL;
+        m_aPhases[i].m_pMask = TNULL;
     }
 }
 

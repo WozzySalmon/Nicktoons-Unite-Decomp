@@ -34,10 +34,10 @@ public:
     void UpdateShadow(TFLOAT a_fDeltaTime);
     void ThrowDebris();
 
-    TVector4 m_vec00;                  // 0x0
+    TVector4 m_vPosition;                  // 0x0
     TRef<AModelInstance> m_aModels[3]; // 0x10..0x1B: the destructor releases them
-    const TPString8 *m_pName1C;        // 0x1C
-    const TPString8 *m_pName20;        // 0x20
+    const TPString8 *m_pEffectName1;        // 0x1C
+    const TPString8 *m_pEffectName2;        // 0x20
     TINT m_iDebrisType;                     // 0x24
     TUINT8 m_aUnk28[0x8];              // 0x28..0x2F
     AGroundParticle m_oShadow;            // 0x30..0x9F

@@ -66,7 +66,7 @@ void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMo
             pMaterial = pShader->CreateMaterial(0);
             static_cast<AFXMaterial *>(pMaterial)->Create(0);
             pMaterial->SetFlags(1, 0);
-            pMaterial->SetTexture(0, reinterpret_cast<TTexture *>(pDefault->m_iUnk8));
+            pMaterial->SetTexture(0, reinterpret_cast<TTexture *>(pDefault->m_iDefaultTexture));
             pMaterial->SetTextureNum(1);
         }
         pMesh->m_pMaterial = pMaterial;

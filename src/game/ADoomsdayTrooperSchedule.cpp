@@ -125,7 +125,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
     switch (a_iUnk) {
     case 0x2C: {
         ADoomsdayTrooperView *pEntity = static_cast<ADoomsdayTrooperView *>(m_pOwner);
-        switch (pEntity->m_iUnk440) {
+        switch (pEntity->m_iStunCount) {
         case -1: {
             AEnemySchedule *pBase = this;
             pBase->OnTaskFailed(0x2C);
@@ -154,7 +154,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
             return;
         }
         if (!((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() >
-              g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance))
+              g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance))
             (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
         if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetStateUnk18() - 1) <= 1U)
             UpdateMoveTask(a_fUnk);
@@ -191,7 +191,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
         return;
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() <=
-                g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance ||
+                g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance ||
             IsTaskTimeUp() != 0)
             OnTaskFinished(0x1D, 0);
         return;
@@ -242,11 +242,11 @@ TFLOAT ADoomsdayTrooperSchedule::GetAttackWaitTime()
     ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
     switch (pEnemy->m_iWeapon) {
     case 9:
-        return g_pDoomsdayTrooperData->m_pUnk8->m_afUnk0[0];
+        return g_pDoomsdayTrooperData->m_pWaitTimes->m_afAttackWaits[0];
     case 8:
-        return g_pDoomsdayTrooperData->m_pUnk8->m_afUnk0[2];
+        return g_pDoomsdayTrooperData->m_pWaitTimes->m_afAttackWaits[2];
     case 10:
-        return g_pDoomsdayTrooperData->m_pUnk8->m_afUnk0[1];
+        return g_pDoomsdayTrooperData->m_pWaitTimes->m_afAttackWaits[1];
     default:
         return 0.5f;
     }

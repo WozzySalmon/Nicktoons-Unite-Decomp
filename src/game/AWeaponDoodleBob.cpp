@@ -48,7 +48,7 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
 void AWeaponDoodleBob::SetOwner(void *a_pEntity)
 {
     m_pEntity = a_pEntity;
-    m_iHandBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));
+    m_iHandBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));
 }
 
 void AWeaponDoodleBob::Update(TFLOAT a_fDeltaTime)
@@ -65,7 +65,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     if (m_pEntity) {
         TMatrix44 vPosition;
-        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iHandBone, vPosition);
+        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iHandBone, vPosition);
         TVector4 vStart = vPosition.GetTranslation();
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.Set(a_rDirection.AsVector3());
@@ -80,7 +80,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         m_pPlane = (AProjectileDoodleBob *)AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity);
         if (m_pPlane) {
             if (a_bUnk == 1)
-                m_pPlane->m_oFlagsB4.Set(5, TTRUE);
+                m_pPlane->m_oFlightFlags.Set(5, TTRUE);
             m_pPlane->SetThrower(m_pEntity);
         }
         GetShotCost(a_bUnk, 1);

@@ -78,7 +78,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
         return;
     }
     TVector4 vCentre;
-    vCentre = m_oStaticMesh.m_pTranslation->m_vUnk00;
+    vCentre = m_oStaticMesh.m_pTranslation->m_vPosition;
     TVector4 &rCentre = vCentre;
     TBOOL bVisible = TTRUE;
     // The model's bounding sphere, turned from the file's z-up axes.

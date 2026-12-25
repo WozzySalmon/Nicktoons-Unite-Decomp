@@ -52,10 +52,10 @@ APropStamper::APropStamper()
 
 APropStamper::~APropStamper()
 {
-    if (m_pAnimD0) {
+    if (m_pAnimatable) {
         if (m_pStampAnimation1) {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pStampAnimation1);
         }
         if (m_pStampAnimation1) {
@@ -63,7 +63,7 @@ APropStamper::~APropStamper()
         }
         if (m_pStampAnimation2) {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pStampAnimation2);
         }
         if (m_pStampAnimation2) {
@@ -79,7 +79,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
+    m_pAnimatable->GetModelRef()->SetMatrix(GetTransform());
 
     if (m_iStamperType == 0) {
         UpdateCycle(a_fDeltaTime);
@@ -131,7 +131,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(vAABB);
 
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         m_iStamperBone = oRef->GetBone(TString8("stamper_bone", TNULL));
     }
 
@@ -142,19 +142,19 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
 void APropStamper::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pStampAnimation1 = new ANamedAnimation(&g_oGlobalAllocator);
     m_pStampAnimation2 = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oUnk;
 
-    TBOOL bUnk = m_pStampAnimation1->Create(&g_strAnimIdle, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
+    TBOOL bUnk = m_pStampAnimation1->Create(&g_strAnimIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk == 1) {
         pSet->AddAnimation(m_pStampAnimation1);
     }
 
-    TBOOL bUnk2 = m_pStampAnimation2->Create(&g_strAnimStamp, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
+    TBOOL bUnk2 = m_pStampAnimation2->Create(&g_strAnimStamp, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk2 == 1) {
         pSet->AddAnimation(m_pStampAnimation2);
     }
@@ -182,7 +182,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     TFLOAT fTime = m_fSkippedTime + a_fDeltaTime;
     m_fSkippedTime = 0.0f;
 
-    ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimD0->m_oAnimations.GetMainAnimation();
+    ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimatable->m_oAnimations.GetMainAnimation();
     TFLOAT fVar;
     if (pAnim != TNULL) {
         fVar = pAnim->GetDuration() - pAnim->GetTime();
@@ -199,8 +199,8 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_pAnimD0->PlayAnimation(g_strAnimStamp);
-    ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimD0->m_oAnimations.GetMainAnimation();
+    m_pAnimatable->PlayAnimation(g_strAnimStamp);
+    ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimatable->m_oAnimations.GetMainAnimation();
     if (pAnim2 != TNULL) {
         pAnim2->SetSpeed(m_fStampAnimSpeed);
     }
@@ -231,8 +231,8 @@ void APropStamper::UpdateStampBox()
     TMatrix44 oLocal;
     TMatrix44 oWorld;
     TVector4 vPosition;
-    m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iStamperBone, oBone);
-    m_pAnimD0->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(oLocal);
+    m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iStamperBone, oBone);
+    m_pAnimatable->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     oWorld = oLocal * oBone;
     // The getter and the setter: the copy into vPosition stores through r1
     // and the setter's copy reuses its four words (a plain assignment goes

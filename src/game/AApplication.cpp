@@ -61,7 +61,7 @@ extern TBOOL (*g_pfnIsVisible)(ADebugDisplay *) __asm__("_12T2GUIElement.ms_pfnI
 class AAnimatableObjectManagerView {
 public:
     TINT m_unk00[5];
-    TINT m_unk14;
+    TINT m_iPaused;
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static AAnimatableObjectManagerView *ms_pSingleton __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 };
@@ -120,8 +120,8 @@ public:
 class TKernelInterfaceView {
 public:
     TINT m_unk00;
-    TGenericEmitter m_oUnk04; // 0x4
-    TScheduler *m_pUnk10;
+    TGenericEmitter m_oEmitter; // 0x4
+    TScheduler *m_pScheduler;
 };
 extern TKernelInterfaceView *g_pKernelInterface __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
@@ -252,9 +252,9 @@ AApplication g_oTheApp;
 
 AApplication::AApplication()
     : m_iFirstUpdateDone(0), m_pLoadingIcon(0), m_pRenderer(0), m_pVibrators(0), m_pVibration(0), m_pParticles(0), m_pCameras(0),
-      m_pRandom(0), m_pUnk3C(0), m_pModels(0), m_pEntityHash(0), m_pSoundManager(0), m_pUnk4C(0), m_pAnimatables(0),
+      m_pRandom(0), m_pInputMaps(0), m_pModels(0), m_pEntityHash(0), m_pSoundManager(0), m_pSoundBankLoader(0), m_pAnimatables(0),
       m_pHudElements(0), m_pGameStates(0), m_pGUISystem(0), m_pInputDevices(0), m_pMoviePlayer(0), m_pSaveFile(0), m_pProgress(0),
-      m_iSaveSlot(-1), m_unk74(0), m_unk78(0), m_iInitialised(0), m_fMaxFrameTime(0.25f),
+      m_iSaveSlot(-1), m_iInGame(0), m_iPaused(0), m_iInitialised(0), m_fMaxFrameTime(0.25f),
       m_unk88(0), m_iWidth(-1), m_iHeight(-1), m_iFullscreen(0), m_iView(0), m_iScripted(0), m_iScript(0),
       m_strScriptPath(), m_strScriptName(), m_iPR(0), m_iStartLevel(-1), m_pDebugDisplay(0)
 {
@@ -333,7 +333,7 @@ void AApplication::InitApp()
     ASoundManagerView::GetSingleton()->Load("Data/Sound/Sound.trb");
     PrintMemInfo("sound_post_load", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    m_pUnk4C = new ASoundBankLoaderView;
+    m_pSoundBankLoader = new ASoundBankLoaderView;
     PrintMemInfo("sound_block", g_apPoolBlocks[1]);
     LoadEntityData();
     m_pProgress = new AGameProgress;
@@ -398,7 +398,7 @@ void AApplication::InitApp()
     ((T2GUIRootView *)g_pT2GUI->m_pRootElement)->AddChildTail(m_pDebugDisplay);
     m_pDebugDisplay->SetAttachment(8, 8);
     m_pDebugDisplay->m_uiFlags &= ~1;
-    m_pUnk3C = new AInputMapManagerStartView;
+    m_pInputMaps = new AInputMapManagerStartView;
     m_pHudElements = new AHudElementManager;
     if (!m_pHudElements->Init())
         return;
@@ -454,9 +454,9 @@ void AApplication::InitApp()
     if (bGui == TTRUE && bMusic == TTRUE)
         ASoundManagerView::GetSingleton()->UpdateSampleFrequencies(pGui);
 
-    g_pKernelInterface->m_pUnk10->Unk7F295DE0();
+    g_pKernelInterface->m_pScheduler->Unk7F295DE0();
     new AMusicManager;
-    m_unkD4.Connect(&g_pKernelInterface->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
+    m_oKernelListener.Connect(&g_pKernelInterface->m_oEmitter, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_iInitialised = 1;
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
@@ -507,7 +507,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         a_fDeltaTime = m_fMaxFrameTime;
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
-    m_fTotalTime = g_pKernelInterface->m_pUnk10->m_TotalTime;
+    m_fTotalTime = g_pKernelInterface->m_pScheduler->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (!m_iFirstUpdateDone) {
@@ -531,7 +531,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             if (AJoinManager::IsSingletonCreated())
                 AJoinManager::GetSingleton()->Update(a_fDeltaTime);
 
-            if (!m_unk78 && m_iInitialised) {
+            if (!m_iPaused && m_iInitialised) {
                 if (m_pGameStates)
                     m_pGameStates->Update(a_fDeltaTime);
                 if (m_pHudElements)
@@ -582,7 +582,7 @@ TBOOL AApplication::OnDestroy()
             m_strScriptPath.Remove(0, m_strScriptPath.Length());
             m_strScriptName.Remove(0, m_strScriptName.Length());
         }
-        m_unkD4.Disconnect();
+        m_oKernelListener.Disconnect();
         delete AMusicManager::ms_pSingleton;
         if (AModelManagerView::ms_pSingleton)
             AModelManagerView::ms_pSingleton->UnloadAll();
@@ -616,9 +616,9 @@ TBOOL AApplication::OnDestroy()
             delete m_pSoundManager;
             m_pSoundManager = TNULL;
         }
-        if (m_pUnk4C) {
-            delete m_pUnk4C;
-            m_pUnk4C = TNULL;
+        if (m_pSoundBankLoader) {
+            delete m_pSoundBankLoader;
+            m_pSoundBankLoader = TNULL;
         }
         if (m_pAnimatables) {
             m_pAnimatables->Shutdown();
@@ -634,8 +634,8 @@ TBOOL AApplication::OnDestroy()
         m_pEntityHash = TNULL;
         delete m_pModels;
         m_pModels = TNULL;
-        delete m_pUnk3C;
-        m_pUnk3C = TNULL;
+        delete m_pInputMaps;
+        m_pInputMaps = TNULL;
         delete m_pRandom;
         m_pRandom = TNULL;
         if (m_pParticles) {
@@ -669,7 +669,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pMoviePlayer;
             m_pMoviePlayer = TNULL;
         }
-        g_pKernelInterface->m_pUnk10->DestroyAllTasks();
+        g_pKernelInterface->m_pScheduler->DestroyAllTasks();
         fn_7F2BA7F0();
         DestroyTGUIManager();
         if (m_pRenderer) {
@@ -715,15 +715,15 @@ void AApplication::SetUnk74(TINT a_iUnk)
         fn_8003A67C();
         fn_80041F0C();
     }
-    m_unk74 = a_iUnk;
+    m_iInGame = a_iUnk;
 }
 
 // fn_7F00599C
 void AApplication::SetUnk78(TINT a_iUnk)
 {
-    m_unk78 = a_iUnk;
+    m_iPaused = a_iUnk;
     if (AAnimatableObjectManagerView::IsSingletonCreated())
-        AAnimatableObjectManagerView::ms_pSingleton->m_unk14 = a_iUnk;
+        AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = a_iUnk;
 }
 
 // fn_7F0059C4: loads data\strpool.dat

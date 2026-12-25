@@ -23,10 +23,10 @@ public:
     void BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0, TUINT8 &a_ruc1,
                      TUINT8 &a_ruc2, TVector4 &a_rOut);
 
-    TVector4 m_vec00;   // 0x0
-    TFLOAT m_fUnk10;    // 0x10
+    TVector4 m_vPosition;   // 0x0
+    TFLOAT m_fRange;    // 0x10
     TUINT8 m_aUnk14[4]; // 0x14
-    TINT m_iUnk18;      // 0x18
+    TINT m_iKind;      // 0x18
     TUINT8 m_aUnk1C[4]; // 0x1C
 };
 
@@ -45,7 +45,7 @@ public:
     void LightInstance(class AModelInstance *a_pObject);
     static void LightModelCallback(AModel *a_pModel);
 
-    TINT m_iUnk04;      // 0x4
+    TINT m_iMaxColours;      // 0x4
     TINT m_iMaxLights;      // 0x8
     TINT m_iUnk0C;      // 0xC
     TVector4 *m_pLightColours; // 0x10

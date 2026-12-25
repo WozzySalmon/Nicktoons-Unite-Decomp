@@ -105,15 +105,15 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         pFound = pTable->FindType(&oTerminal);
     }
     if (pFound == TNULL) {
-        m_pAnimD0 = pTable->CreateObjectFromModel(strTerminal.m_pBuffer, (TINT)this, 0);
-        if (m_pAnimD0) {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
+        m_pAnimatable = pTable->CreateObjectFromModel(strTerminal.m_pBuffer, (TINT)this, 0);
+        if (m_pAnimatable) {
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
+            m_oEventListener.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
-        m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
+        m_pAnimatable = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
+        m_oEventListener.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
 
     SetVisible(1);
@@ -156,8 +156,8 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     }
 
     TMatrix44 mBone = TMatrix44::IDENTITY;
-    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("dummy02"));
-    m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(iBone, mBone);
+    TINT iBone = m_pAnimatable->GetModelRef()->GetBone(TString8("dummy02"));
+    m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(iBone, mBone);
 
     TVector4 vShieldPosition = mBone.GetTranslation();
     TFLOAT fY = vShieldPosition.y;
@@ -207,7 +207,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     UpdateRadius();
     m_pCollision->SetHalfSize(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
 
-    m_pAnimD0->GetModelRef()->Unk7F05D0AC();
+    m_pAnimatable->GetModelRef()->Unk7F05D0AC();
 }
 
 void APropShieldGenerator::SetPosition(const TVector4 &a_rcPosition)
@@ -306,7 +306,7 @@ void APropShieldGenerator::OnVisibilityChanged(TBOOL a_bOn)
 void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iShieldState == 0) {
-        m_pAnimD0->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         StopGeneratorEffects();
         SwitchOff();
         m_iShieldState = 2;

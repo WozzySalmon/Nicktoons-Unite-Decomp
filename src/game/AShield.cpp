@@ -39,13 +39,13 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
     ACollisionModelSet *pSet;
     {
-        TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel1(m_pAnimatable->GetModelRef());
         pSet = oModel1->m_pModel->m_pCollision;
     }
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
-            TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
             pList->Create(pSet, (AModelInstanceView *)oModel2->m_pSceneObject);
         }
         m_pCollision->m_pList = pList;
@@ -53,10 +53,10 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
     SetHalfSize(TVector4(g_fShieldForwardOffset, g_fShieldForwardOffset, g_fShieldForwardOffset, 1.0f));
     ANTWorldEntityAnimated::SetVisible(0);
-    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
-    m_pAnimD0->GetModelRef()->SetFXMaterialFlag(1);
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimatable->GetModelRef()->SetFXMaterialFlag(1);
     TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
-    m_pAnimD0->GetModelRef()->SetScale(vUnk);
+    m_pAnimatable->GetModelRef()->SetScale(vUnk);
 
     CreateAnimations();
 
@@ -79,7 +79,7 @@ AShield::~AShield()
         AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pModel);
     }
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimatable->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pAnimation);
     }
     if (m_pAnimation)
@@ -91,11 +91,11 @@ AShield::~AShield()
 
 void AShield::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet().Get();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet().Get();
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }
 
@@ -107,12 +107,12 @@ void AShield::SetHalfSize(const TVector4 &a_rcColour)
 
 void AShield::Raise()
 {
-    m_pAnimD0->PlayAnimation(g_strAnimLoop);
+    m_pAnimatable->PlayAnimation(g_strAnimLoop);
     m_iShieldUp = 1;
     SetVisible(1);
     m_pCollision->m_iFlags = 0x20;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetOpacity(g_fShieldRaisedOpacity);
     }
     FollowOwner();
@@ -134,7 +134,7 @@ void AShield::Lower()
     do {
         (*pp++)->Stop();
     } while (--i);
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
 }
 
 void AShield::SetHumSound(TBOOL a_bSet)
@@ -205,7 +205,7 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
             fLargest = f;
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetOpacity(fLargest);
     }
     for (TINT i = 0; i < 3; i++)

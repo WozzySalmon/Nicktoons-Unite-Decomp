@@ -173,14 +173,14 @@ void AMainMenuDialogState::OnResume(AGameState *a_pPreviousState)
 
 TBOOL AMainMenuDialogState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
 {
-    if ((m_bUnk50 & 1) == 0 || m_pMenu == TNULL)
+    if ((m_bStateFlags & 1) == 0 || m_pMenu == TNULL)
         return TFALSE;
     return m_pMenu->ProcessCommand(a_iCommand, a_pInputEvent);
 }
 
 TBOOL AMainMenuDialogState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    if ((m_bUnk50 & 1) == 0 || m_pMenu == TNULL)
+    if ((m_bStateFlags & 1) == 0 || m_pMenu == TNULL)
         return TFALSE;
     return m_pMenu->ProcessInput(a_pInputEvent);
 }

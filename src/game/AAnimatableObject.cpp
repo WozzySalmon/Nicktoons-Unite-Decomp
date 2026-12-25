@@ -19,7 +19,7 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 TDEFINE_CLASS_NORUNTIME(AAnimatableObject, TObject, 0x10000, 1);
 
 AAnimatableObject::AAnimatableObject()
-    : m_iUnk10(0), m_pType(TNULL), m_bCreated(TFALSE), m_oEmitter44(this)
+    : m_iUnk10(0), m_pType(TNULL), m_bCreated(TFALSE), m_oEventEmitter(this)
 {
 }
 
@@ -69,7 +69,7 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
                 if (pEvent[i].m_iKind == 2)
                     ((AAnimationBreakpoint *)pEvent[i].m_iBreakpoint)->Execute(this, pEvent[i].m_fTime);
             }
-            m_oEmitter44.Throw(pEvents);
+            m_oEventEmitter.Throw(pEvents);
         }
     }
     return TTRUE;
@@ -87,8 +87,8 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
         TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
-        pTransform->m_uiFlags70 |= 4;
-        pTransform->m_fUnk88 = 1.0f;
+        pTransform->m_uiFlags |= 4;
+        pTransform->m_fOpacity = 1.0f;
         m_bCreated = TTRUE;
         m_oAnimations.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
         m_refAnimationSet = new ANamedAnimationSet(&g_oGlobalAllocator);
@@ -106,8 +106,8 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
     m_refModelInstance = g_pModelManager->CreateInstanceOf((AModel *)a_pType->m_pModel);
     if (m_refModelInstance) {
         TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
-        pTransform->m_uiFlags70 |= 4;
-        pTransform->m_fUnk88 = 1.0f;
+        pTransform->m_uiFlags |= 4;
+        pTransform->m_fOpacity = 1.0f;
         m_bCreated = TTRUE;
         m_oAnimations.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
         m_oAnimations.m_pNamedAnimationSet = a_pType->GetFirstSet();
@@ -192,7 +192,7 @@ void AAnimatableObject::KillAllAnimations()
             if (pEvent[i].m_iKind == 2)
                 ((AAnimationBreakpoint *)pEvent[i].m_iBreakpoint)->Execute(this, pEvent[i].m_fTime);
         }
-        m_oEmitter44.Throw(pEvents);
+        m_oEventEmitter.Throw(pEvents);
     }
 }
 

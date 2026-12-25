@@ -40,10 +40,10 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
 {
     m_ucEntityBits |= 0x80;
     m_pCollision = new ACollisionObject(this, -1);
-    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+    ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     }
     SetVisible(1);
@@ -53,9 +53,9 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
 
 APropTramp::~APropTramp()
 {
-    if (m_pAnimD0 != TNULL && m_pBounceAnimation != TNULL) {
+    if (m_pAnimatable != TNULL && m_pBounceAnimation != TNULL) {
         TRef<ANamedAnimationSet> oSet;
-        oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+        oSet = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
         oSet->RemoveAnimation(m_pBounceAnimation);
     }
     if (m_pBounceAnimation != TNULL)
@@ -80,7 +80,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
+    m_pAnimatable->GetModelRef()->SetMatrix(GetTransform());
 
     // Bounces every character that landed on the trampoline this frame.
     for (TINT i = 0; i < m_aCharacters.Size(); i++) {
@@ -123,7 +123,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         m_aCharacters.At(i)->SetState(0x14, -1.0f);
     }
     m_aCharacters.Clear();
-    if (m_pAnimD0->IsAnimationDone(g_strAnimBounce) != TFALSE && m_iBouncing != 0)
+    if (m_pAnimatable->IsAnimationDone(g_strAnimBounce) != TFALSE && m_iBouncing != 0)
         m_iBouncing = 0;
 }
 
@@ -153,8 +153,8 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
             ASoundManager::ms_pSingleton->PlayCue3D(m_iBounceSound, rPosition.AsVector3(), -1.0f);
         }
         if (m_pBounceAnimation != TNULL) {
-            m_pAnimD0->PlayAnimation(g_strAnimBounce);
-            AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
+            m_pAnimatable->PlayAnimation(g_strAnimBounce);
+            AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL)
                 pAnim->SetSpeed(m_fBounceSpeed);
         }
@@ -193,11 +193,11 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
 
 void APropTramp::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pBounceAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings vec;
-    if (m_pBounceAnimation->Create(&g_strAnimBounce, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
+    if (m_pBounceAnimation->Create(&g_strAnimBounce, m_pAnimatable->GetModelRef()->GetSkeleton(), vec) == 1) {
         pSet->AddAnimation(m_pBounceAnimation);
     } else {
         delete m_pBounceAnimation;

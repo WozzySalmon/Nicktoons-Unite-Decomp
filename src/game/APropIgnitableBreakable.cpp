@@ -141,7 +141,7 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(m_strAnimationOnIgnite, "AnimationOnIgnite");
     a_pProperties->GetString(m_strAnimationOnPutOut, "AnimationOnPutOut");
 
-    TRef<AModelInstance> oRef(((AAnimatableObjectView *)m_pAnimD0)->m_oRef3C);
+    TRef<AModelInstance> oRef(((AAnimatableObjectView *)m_pAnimatable)->m_refModel);
     m_iFlameBone = oRef->FindBone(TString8("flame", 0));
 }
 
@@ -258,7 +258,7 @@ void APropIgnitableBreakable::StartFire()
     if (m_iFlameBone != -1) {
         m = TMatrix44::IDENTITY;
         {
-            TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
             oRef->GetBoneMatrix(m_iFlameBone, m);
         }
         m.GetTranslation(vPos);
@@ -281,7 +281,7 @@ void APropIgnitableBreakable::UpdateFirePosition()
     TMatrix44 m;
     m = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         oRef->GetBoneMatrix(m_iFlameBone, m);
     }
     m.GetTranslation(vPos);
@@ -311,14 +311,14 @@ void APropIgnitableBreakable::StartFlameEffect(TBOOL a_bUnk)
     TVector4 vPos;
     TINT iBone;
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         iBone = oRef->FindBone(TString8("flame", 0));
     }
     if (iBone != -1) {
         TMatrix44 m;
         m = TMatrix44::IDENTITY;
         {
-            TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
             oRef->GetBoneMatrix(iBone, m);
         }
         m.GetTranslation(vPos);
@@ -349,7 +349,7 @@ void APropIgnitableBreakable::PlayStateAnimationNamed(TPString8 *a_pName)
     const TString8 *pName = &a_pName->GetString8();
     if (pName->m_iStrLen > 0) {
         m_bAnimationPlayed = 1;
-        ((AAnimatableObject *)m_pAnimD0)->KillAllAnimations();
+        ((AAnimatableObject *)m_pAnimatable)->KillAllAnimations();
         PlayNamedAnimation(*a_pName, 1.0f, 0);
     }
 }

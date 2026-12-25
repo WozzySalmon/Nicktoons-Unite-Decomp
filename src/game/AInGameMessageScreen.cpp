@@ -54,7 +54,7 @@ void AInGameMessageScreen::OnActivate()
         ShowBox(1);
         m_pBackdrop->m_uiFlags |= 1;
     }
-    if (g_oTheApp.m_unk78 == 0)
+    if (g_oTheApp.m_iPaused == 0)
         g_oTheApp.SetUnk78(1);
 }
 

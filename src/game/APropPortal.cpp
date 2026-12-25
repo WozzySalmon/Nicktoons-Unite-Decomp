@@ -62,7 +62,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetFloat(fScale, "Scale");
     if (fScale != 1.0f) {
         {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
             ref->m_vScale.Set(fScale, fScale, fScale, 1.0f);
         }
         if (m_pPortalModel.Get())
@@ -74,7 +74,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
         if (TStringManager::String8CompareNoCase("ghost", *(const TString8 *)strType) == 0) {
             m_iGhostPortal = 1;
             {
-                TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
                 ref->BlendToState(1, 0.0f);
             }
             if (m_pPortalModel.Get())
@@ -92,22 +92,22 @@ void APropPortal::PostCreate()
     ANTWorldEntityAnimated::PostCreate();
 
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetMatrix(GetTransform());
     }
     if (m_iGhostPortal == 1) {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetUVWrap(0, 1);
     } else {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetUVWrap(0, 0);
     }
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetBlendModeAlpha();
     }
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetFXMaterialFlag(1);
     }
     if (m_pPortalModel.Get())
@@ -123,10 +123,10 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
     if (m_ucEntityBits & 0x10) {
         m_oScroll.Update(a_fDeltaTime);
         if (m_iGhostPortal == 1) {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
             ref->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 1);
         } else {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
             ref->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
         }
         if (m_pPortalModel.Get()) {
@@ -186,7 +186,7 @@ void APropPortal::SetVisible(TINT a_iUnk)
 void APropPortal::SetPortalScale(TFLOAT a_fScale)
 {
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         SetModelUnk20(ref.Get(), a_fScale);
     }
     if (m_pPortalModel.Get())
@@ -197,11 +197,11 @@ TBOOL APropPortal::StartInstruction(TINT a_iUnk, void *a_pUnk)
 {
     APortalCommand *pMessage = (APortalCommand *)a_pUnk;
     if (a_iUnk == 10) {
-        if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "open") == 0) {
+        if (TStringManager::String8CompareNoCase(pMessage->m_pCommand, "open") == 0) {
             Open();
             return TTRUE;
         }
-        if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "close") == 0) {
+        if (TStringManager::String8CompareNoCase(pMessage->m_pCommand, "close") == 0) {
             Close();
             return TTRUE;
         }

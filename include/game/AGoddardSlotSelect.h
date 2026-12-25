@@ -52,9 +52,9 @@ public:
     void UpdateEmptySlots();
 
     TINT m_iAnswer;                    // 0x58
-    TINT m_iAnswer5C;                 // 0x5C
+    TINT m_iQuestionAnswer;                 // 0x5C
     ASaveFile *m_pSaveFile;           // 0x60
-    TINT m_iSlot64;                   // 0x64
+    TINT m_iSlot;                   // 0x64
     TUINT8 m_aUnk68[0xC0];            // 0x68
     AGoddardSlotCallback m_aCallback[3];      // 0x128
     AGoddardSaveState *m_pState140;   // 0x140

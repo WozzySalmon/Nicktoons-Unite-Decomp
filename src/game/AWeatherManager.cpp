@@ -35,18 +35,18 @@ AWeatherManager::AWeatherManager()
     m_fSpawnTime = 0.0f;
     m_fFrameTime = 0.0f;
     for (TINT i = 0; i < 15; i++) {
-        m_aPair0C[i].m_pTarget = TNULL;
-        m_aPair0C[i].m_fTimer = 0.0f;
+        m_aTargets[i].m_pTarget = TNULL;
+        m_aTargets[i].m_fTimer = 0.0f;
     }
 }
 
 AWeatherManager::~AWeatherManager()
 {
     for (TINT i = 0; i < 15; i++) {
-        if (m_aPair0C[i].m_pTarget != TNULL) {
-            m_aPair0C[i].m_pTarget->m_pData->m_iKilled = 1;
-            m_aPair0C[i].m_pTarget = TNULL;
-            m_aPair0C[i].m_fTimer = 0.0f;
+        if (m_aTargets[i].m_pTarget != TNULL) {
+            m_aTargets[i].m_pTarget->m_pData->m_iKilled = 1;
+            m_aTargets[i].m_pTarget = TNULL;
+            m_aTargets[i].m_fTimer = 0.0f;
         }
     }
 }
@@ -69,17 +69,17 @@ void AWeatherManager::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iActive) {
         for (TINT i = 0; i < 15; i++) {
-            AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
+            AParticleEmitter *pEmitter = m_aTargets[i].m_pTarget;
             if (pEmitter) {
                 if (pEmitter->m_pData->m_iStopEmitting == 1) {
-                    m_aPair0C[i].m_fTimer -= a_fDeltaTime;
-                    if (m_aPair0C[i].m_fTimer <= 0.0f) {
-                        m_aPair0C[i].m_pTarget->m_pData->m_iStopEmitting = 0;
-                        m_aPair0C[i].m_fTimer = 0.0f;
+                    m_aTargets[i].m_fTimer -= a_fDeltaTime;
+                    if (m_aTargets[i].m_fTimer <= 0.0f) {
+                        m_aTargets[i].m_pTarget->m_pData->m_iStopEmitting = 0;
+                        m_aTargets[i].m_fTimer = 0.0f;
                     }
                 } else if (!pEmitter->GetNumParticles()) {
-                    m_aPair0C[i].m_pTarget->m_pData->m_iKilled = 1;
-                    m_aPair0C[i].m_pTarget = TNULL;
+                    m_aTargets[i].m_pTarget->m_pData->m_iKilled = 1;
+                    m_aTargets[i].m_pTarget = TNULL;
                 }
             }
         }
@@ -99,7 +99,7 @@ void AWeatherManager::Update(TFLOAT a_fDeltaTime)
 void AWeatherManager::UpdateFrames()
 {
     for (TINT i = 0; i < 15; i++) {
-        AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
+        AParticleEmitter *pEmitter = m_aTargets[i].m_pTarget;
         if (pEmitter) {
             TNodeList<AParticle> *pList = &pEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it = TNULL;
@@ -170,8 +170,8 @@ void AWeatherManager::SpawnAt(const TVector4 &a_rPosition)
 {
     AWeatherEmitterTimer *pPair = TNULL;
     for (TINT i = 0; i < 15; i++) {
-        if (m_aPair0C[i].m_pTarget == TNULL) {
-            pPair = &m_aPair0C[i];
+        if (m_aTargets[i].m_pTarget == TNULL) {
+            pPair = &m_aTargets[i];
             break;
         }
     }

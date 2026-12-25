@@ -31,7 +31,7 @@ public:
     void StartFlyThrough();
     void TriggerEndTarget();
 
-    AFlyThroughStart m_oUnk100;              // 0x100
+    AFlyThroughStart m_oStart;              // 0x100
     TPString8 m_strCameraAnim;      // 0x108: property "CameraAnim"
     TPString8 m_strOnEndTarget;     // 0x10C: property "OnEndTarget"
 };

@@ -21,8 +21,8 @@ public:
 
     void *m_pMaterial;      // 0x4C: the picture's material
     TINT m_iMaxPoints;       // 0x50: how many points the arrays hold
-    TFLOAT *m_pFloats54; // 0x54: positions (two floats each)
-    TFLOAT *m_pFloats58; // 0x58: texture coordinates (two floats each)
+    TFLOAT *m_pVertices; // 0x54: positions (two floats each)
+    TFLOAT *m_pUVs; // 0x58: texture coordinates (two floats each)
     TINT m_iSizeValid;       // 0x5C: 1 once the size has been worked out
 };
 

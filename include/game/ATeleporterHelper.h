@@ -9,7 +9,7 @@ class AEntityParams;
 // The second argument the helper passes to slot 43 of the target entity in
 // fn_7F1AB474: a word 2, then the destination entity.
 struct ATeleportMessage {
-    TINT m_iUnk0;
+    TINT m_iCommand;
     void *m_pDestination;
 };
 

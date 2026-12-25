@@ -137,14 +137,14 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
 
 void AActorTokenMiniGame::PlayTalkAnimation()
 {
-    m_pAnimD0->PlayAnimation(s_strTalkActorToken.m_oString);
+    m_pAnimatable->PlayAnimation(s_strTalkActorToken.m_oString);
 }
 
 TBOOL AActorTokenMiniGame::HasTalkFinished(TFLOAT a_fUnk)
 {
-    if (m_pAnimD0->IsPlayingAnimation(s_strTalkActorToken.m_oString)) {
-        TFLOAT fDuration = m_pAnimD0->GetAnimationTime(s_strTalkActorToken.m_oString);
-        TFLOAT fCurrent = m_pAnimD0->GetAnimationDuration(s_strTalkActorToken.m_oString);
+    if (m_pAnimatable->IsPlayingAnimation(s_strTalkActorToken.m_oString)) {
+        TFLOAT fDuration = m_pAnimatable->GetAnimationTime(s_strTalkActorToken.m_oString);
+        TFLOAT fCurrent = m_pAnimatable->GetAnimationDuration(s_strTalkActorToken.m_oString);
         return fDuration + a_fUnk >= fCurrent;
     }
     return 1;
@@ -152,8 +152,8 @@ TBOOL AActorTokenMiniGame::HasTalkFinished(TFLOAT a_fUnk)
 
 void AActorTokenMiniGame::PlayIdleAnimation()
 {
-    if (!m_pAnimD0->IsPlayingAnimation(s_strIdleActorToken.m_oString))
-        m_pAnimD0->PlayAnimation(s_strIdleActorToken.m_oString);
+    if (!m_pAnimatable->IsPlayingAnimation(s_strIdleActorToken.m_oString))
+        m_pAnimatable->PlayAnimation(s_strIdleActorToken.m_oString);
 }
 
 void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -216,8 +216,8 @@ void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (a_pUnk2) {
         ATokenGameMessage *pArg = static_cast<ATokenGameMessage *>(a_pUnk2);
-        if (pArg->m_iUnk0 == 2) {
-            SetPosition(pArg->m_pUnk4->m_vTranslation);
+        if (pArg->m_iCommand == 2) {
+            SetPosition(pArg->m_pTarget->m_vTranslation);
             ResetComponents();
         }
     } else if (m_iTalkState == 0) {
@@ -269,7 +269,7 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
     m_iDialogActive = 0;
     AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(8);
     AGameStateController::ms_pSingleton->PushState(pState);
-    AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
+    AInGameMessageScreenView *pUnk5C = pState->m_pMessageScreen;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? GetPortrait() : 0;
     pUnk5C->ShowCharacterMessage(pText, iUnk);

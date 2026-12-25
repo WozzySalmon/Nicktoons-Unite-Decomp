@@ -23,9 +23,9 @@ public:
 // T2DynamicVector<TString8> of names.
 class AModelNameList {
 public:
-    const TCHAR **m_apszNames00;                // 0x0
-    TINT m_iNumNames04;                         // 0x4
-    T2DynamicVector<TString8> *m_pNameVector08; // 0x8
+    const TCHAR **m_apszNames;                // 0x0
+    TINT m_iNumNames;                         // 0x4
+    T2DynamicVector<TString8> *m_pNameVector; // 0x8
 };
 
 // The section's collision list. Its destructor releases the list with mode 2.
@@ -84,13 +84,13 @@ public:
     void UpdateSections();
 
     TBOOL m_bUnk30;                // 0x30
-    AMemoryPoolAllocator m_oAllocator34;   // 0x34: vtable at 0x34, memory block at 0x38
-    T2SList<ATerrainSection> m_llSections3C; // 0x3C
+    AMemoryPoolAllocator m_oAllocator;   // 0x34: vtable at 0x34, memory block at 0x38
+    T2SList<ATerrainSection> m_llSections; // 0x3C
     TINT m_iUnk40;                 // 0x40
     TINT m_iUnk44;                 // 0x44
     TFLOAT m_fUnk48;               // 0x48
     TFLOAT m_fUnk4C;               // 0x4C
-    T2SList<ATerrainModelNode> m_llModels50; // 0x50
+    T2SList<ATerrainModelNode> m_llModels; // 0x50
     TINT m_iUnk54;                 // 0x54
     TBOOL m_bSectionsChanged;                // 0x58
 

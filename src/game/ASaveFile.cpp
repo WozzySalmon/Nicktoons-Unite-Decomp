@@ -173,5 +173,5 @@ void AGameProgress::ReachLevel(TINT a_iValue)
         a_iValue = GetLevelOrder(a_iValue);
     }
     TINT16 iValue = a_iValue;
-    m_aUnk00[2] = iValue < (TINT16)m_aUnk00[2] ? m_aUnk00[2] : iValue;
+    m_aProgress[2] = iValue < (TINT16)m_aProgress[2] ? m_aProgress[2] : iValue;
 }

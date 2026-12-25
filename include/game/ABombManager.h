@@ -59,7 +59,7 @@ public:
 
     TUINT8 m_aUnk00[8];        // 0x00..0x07
     ABombArray m_oArray8;  // 0x08
-    ABombArray m_oArray18; // 0x18
+    ABombArray m_oBombs; // 0x18
 };
 
 // The 0x2C-byte manager the bubble wand allocates (fn_7F18CF74 calls

@@ -68,15 +68,15 @@ TDEFINE_CLASS(APopper, AEnemy, 0x10000, 16);
 // expands with its own copy of the base pointer).
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 // Starts an animation unless it is already playing (called with the entity
 // pointer, so the original reads m_pAnimD0 through this + 0x10).
 static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TPString8 &a_rName)
 {
-    if (a_pEntity->m_pAnimD0->IsPlayingAnimation(a_rName) == 0)
-        a_pEntity->m_pAnimD0->PlayAnimation(a_rName);
+    if (a_pEntity->m_pAnimatable->IsPlayingAnimation(a_rName) == 0)
+        a_pEntity->m_pAnimatable->PlayAnimation(a_rName);
 }
 
 // The name is a guess. The constructor calls it before its first ANTCharEntity
@@ -171,7 +171,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
             TMatrix44 mGun;
             {
                 ANTWorldEntityAnimated *pAnimated = this;
-                TRef<AModelInstance> oModel(pAnimated->m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> oModel(pAnimated->m_pAnimatable->GetModelRef());
                 oModel->GetBoneMatrix(m_iCentreGunBone, mGun);
             }
             TVector4 vPos = mGun.GetTranslation();
@@ -209,9 +209,9 @@ void APopper::UpdateTurnAnimation()
     vFacing.NormaliseXZ();
     m_fFacingAngle = vFacing.GetAngleBetweenVector(vDelta);
     vCross.CrossProduct(vDelta, vFacing);
-    if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 0)
-        m_pAnimD0->PlayAnimation(g_strFacing);
-    AAnimatableObject *pAnim = m_pAnimD0;
+    if (m_pAnimatable->IsPlayingAnimation(g_strFacing) == 0)
+        m_pAnimatable->PlayAnimation(g_strFacing);
+    AAnimatableObject *pAnim = m_pAnimatable;
     AToshiAnimationRef *pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, g_strFacing);
     if (pNode == TNULL)
         pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, g_strFacing);
@@ -305,8 +305,8 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             }
         }
         vVelocity.Normalise();
-        vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fUnk1C;
-        vVelocity.y -= APopperData::ms_pSingleton->m_pTuning->m_fUnk18 * fDistance;
+        vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fMineSpeedScale;
+        vVelocity.y -= APopperData::ms_pSingleton->m_pTuning->m_fMineDropScale * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
             (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
@@ -388,21 +388,21 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
             vFacing.GetAngleBetweenVector(vDelta);
             vDelta.NormaliseXZ();
             vCross.CrossProduct(vDelta, vFacing);
-            if (vCross.y >= 0.0f && m_pAnimD0->IsPlayingAnimation(g_strTurnRight) == 0)
-                m_pAnimD0->PlayAnimation(g_strTurnRight);
-            else if (m_pAnimD0->IsPlayingAnimation(g_strTurnLeft) == 0)
-                m_pAnimD0->PlayAnimation(g_strTurnLeft);
+            if (vCross.y >= 0.0f && m_pAnimatable->IsPlayingAnimation(g_strTurnRight) == 0)
+                m_pAnimatable->PlayAnimation(g_strTurnRight);
+            else if (m_pAnimatable->IsPlayingAnimation(g_strTurnLeft) == 0)
+                m_pAnimatable->PlayAnimation(g_strTurnLeft);
             TurnTowardsSelectedEnemy();
         }
         break;
     }
     case 0x67:
-        if (m_pAnimD0->IsPlayingAnimation(g_strFastMissile) == 0)
-            m_pAnimD0->PlayAnimation(g_strFastMissile);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFastMissile) == 0)
+            m_pAnimatable->PlayAnimation(g_strFastMissile);
         break;
     case 0x68:
-        if (m_pAnimD0->IsPlayingAnimation(g_strSlowMissile) == 0)
-            m_pAnimD0->PlayAnimation(g_strSlowMissile);
+        if (m_pAnimatable->IsPlayingAnimation(g_strSlowMissile) == 0)
+            m_pAnimatable->PlayAnimation(g_strSlowMissile);
         break;
     case 0:
     case 1:
@@ -427,20 +427,20 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
     case 0xB:
     case 0xC:
     case 0xD:
-        if (m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0)
-            m_pAnimD0->PlayAnimation(g_strRecoil);
+        if (m_pAnimatable->IsPlayingAnimation(g_strRecoil) == 0)
+            m_pAnimatable->PlayAnimation(g_strRecoil);
         break;
     case 0x83:
-        if (m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0)
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+        if (m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0)
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         break;
     default:
         AEnemy::PlayStateAnimation(a_iUnk);
         break;
     }
     // The gun animation stops in state 0x68 and runs otherwise.
-    if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 1) {
-        AToshiAnimationRef *pNode = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing);
+    if (m_pAnimatable->IsPlayingAnimation(g_strFacing) == 1) {
+        AToshiAnimationRef *pNode = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFacing);
         if (a_iUnk == 0x68) {
             if (pNode != TNULL)
                 pNode->SetWeight(0.0f);

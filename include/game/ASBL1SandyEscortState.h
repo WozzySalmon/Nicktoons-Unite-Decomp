@@ -55,7 +55,7 @@ public:
     static void UnkPrint(const TCHAR *a_szName) TSTRIPPED;
 
     ANTWorldEntity *m_pSandy; // 0x5C
-    TINT m_iState60;        // 0x60: 3, 0, 1, 2
+    TINT m_iState;        // 0x60: 3, 0, 1, 2
     TFLOAT m_fFade;        // 0x64: 0.5..10
     TFLOAT m_fElapsedTime;        // 0x68: elapsed time
     TUINT8 m_aUnk6C[4];     // 0x6C: keeps the vectors 16-byte aligned

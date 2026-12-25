@@ -30,9 +30,9 @@ static const TFLOAT s_f_800466DC = 1.0f;
 
 APictureHudElement::APictureHudElement(TUINT32 a_uiUnk)
     : AHudElement(2), m_iUnk18(0), m_pCharacter((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
-      m_oVector24(10, 0), m_pPair34(TNULL), m_oVector38(10, 0), m_iUnk48(0)
+      m_oPictures(10, 0), m_pShownText(TNULL), m_oTexts(10, 0), m_iUnk48(0)
 {
-    m_iUnk70 = 0xFF;
+    m_iNormalColour = 0xFF;
     m_iPicture = -1;
     m_iText = -1;
 }
@@ -53,28 +53,28 @@ TBOOL APictureHudElement::OnAttach()
         AddText(m_oRecord.m_wszText, m_oRecord.m_pFont, m_oRecord.m_iTextX - iWidth,
                     m_oRecord.m_iTextY, m_oRecord.m_iShadowX, m_oRecord.m_iShadowY);
         m_iText = 0;
-        m_pPair34 = &m_oVector38[0];
+        m_pShownText = &m_oTexts[0];
     }
     if (m_oRecord.m_szPicture) {
         AddPicture(m_oRecord.m_szPicture, m_oRecord.m_iPictureX, m_oRecord.m_iPictureY);
-        m_pShown = m_oVector24[0];
+        m_pShown = m_oPictures[0];
         m_iPicture = 0;
     }
     if (m_pShown)
-        m_iUnk70 = m_pShown->m_oPicture.m_iColour;
+        m_iNormalColour = m_pShown->m_oPicture.m_iColour;
     return TTRUE;
 }
 
 void APictureHudElement::OnDetach()
 {
-    for (TArray<AGUIFadingPicture *>::Iterator it = m_oVector24.Begin(); it != m_oVector24.End(); ++it) {
+    for (TArray<AGUIFadingPicture *>::Iterator it = m_oPictures.Begin(); it != m_oPictures.End(); ++it) {
         (*it)->RemoveFromParent();
         delete *it;
     }
-    m_oVector24.FreeData();
+    m_oPictures.FreeData();
     m_pShown = TNULL;
 
-    for (TArray<TextPair>::Iterator it = m_oVector38.Begin(); it != m_oVector38.End(); ++it) {
+    for (TArray<TextPair>::Iterator it = m_oTexts.Begin(); it != m_oTexts.End(); ++it) {
         if (it->m_pText) {
             it->m_pText->RemoveFromParent();
             delete it->m_pText;
@@ -86,8 +86,8 @@ void APictureHudElement::OnDetach()
             it->m_pShadow = TNULL;
         }
     }
-    m_oVector38.FreeData();
-    m_pPair34 = TNULL;
+    m_oTexts.FreeData();
+    m_pShownText = TNULL;
 }
 
 TBOOL APictureHudElement::Show()
@@ -119,22 +119,22 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
     if (a_iUnk == 1) {
         if (m_pShown && m_pShown->IsVisible() == TFALSE)
             m_pShown->Show();
-        if (m_pPair34) {
-            if (m_pPair34->m_pText->IsVisible() == TFALSE)
-                m_pPair34->m_pText->Show();
-            if (m_pPair34->m_pShadow->IsVisible() == TFALSE)
-                m_pPair34->m_pShadow->Show();
+        if (m_pShownText) {
+            if (m_pShownText->m_pText->IsVisible() == TFALSE)
+                m_pShownText->m_pText->Show();
+            if (m_pShownText->m_pShadow->IsVisible() == TFALSE)
+                m_pShownText->m_pShadow->Show();
         }
         if (AHudShownState::IsSingletonCreated() == TTRUE)
             AHudShownState::ms_pSingleton->m_iPictureShown = TTRUE;
     } else {
         if (m_pShown && m_pShown->IsVisible() == TTRUE)
             m_pShown->SetFlag(1, TFALSE);
-        if (m_pPair34) {
-            if (m_pPair34->m_pText->IsVisible() == TTRUE)
-                m_pPair34->m_pText->SetFlag(1, TFALSE);
-            if (m_pPair34->m_pShadow->IsVisible() == TTRUE)
-                m_pPair34->m_pShadow->SetFlag(1, TFALSE);
+        if (m_pShownText) {
+            if (m_pShownText->m_pText->IsVisible() == TTRUE)
+                m_pShownText->m_pText->SetFlag(1, TFALSE);
+            if (m_pShownText->m_pShadow->IsVisible() == TTRUE)
+                m_pShownText->m_pShadow->SetFlag(1, TFALSE);
         }
         if (AHudShownState::IsSingletonCreated() == TTRUE)
             AHudShownState::ms_pSingleton->m_iPictureShown = TFALSE;
@@ -161,7 +161,7 @@ void APictureHudElement::AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
     pPicture->SetTransform((TFLOAT)((TINT)fRootW - a_iX), (TFLOAT)a_iY, 0.0f);
-    m_oVector24.Push(pPicture);
+    m_oPictures.Push(pPicture);
 }
 
 void APictureHudElement::SetPicture(TINT a_iIndex)
@@ -174,7 +174,7 @@ void APictureHudElement::SetPicture(TINT a_iIndex)
     if (a_iIndex == -1)
         m_pShown = TNULL;
     else
-        m_pShown = m_oVector24[a_iIndex];
+        m_pShown = m_oPictures[a_iIndex];
     if (m_iUnk18 && m_pShown)
         m_pShown->Show();
 }
@@ -212,29 +212,29 @@ void APictureHudElement::AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TI
     TINT iX = (TINT)fRootW - a_iX;
     oPair.m_pText->SetTransform((TFLOAT)iX - fWidth, (TFLOAT)a_iY, fZ);
     oPair.m_pShadow->SetTransform((TFLOAT)(iX + a_iShadowX) - fWidth, (TFLOAT)(a_iY + a_iShadowY), fZ);
-    m_oVector38.Push(oPair);
+    m_oTexts.Push(oPair);
 }
 
 void APictureHudElement::SetText(TINT a_iIndex)
 {
     if (a_iIndex == m_iText)
         return;
-    if (m_pPair34) {
-        if (m_pPair34->m_pShadow->IsVisible() == TTRUE)
-            m_pPair34->m_pShadow->SetFlag(1, TFALSE);
-        if (m_pPair34->m_pText->IsVisible() == TTRUE)
-            m_pPair34->m_pText->SetFlag(1, TFALSE);
+    if (m_pShownText) {
+        if (m_pShownText->m_pShadow->IsVisible() == TTRUE)
+            m_pShownText->m_pShadow->SetFlag(1, TFALSE);
+        if (m_pShownText->m_pText->IsVisible() == TTRUE)
+            m_pShownText->m_pText->SetFlag(1, TFALSE);
     }
     m_iText = a_iIndex;
     if (a_iIndex == -1)
-        m_pPair34 = TNULL;
+        m_pShownText = TNULL;
     else
-        m_pPair34 = &m_oVector38[a_iIndex];
-    if (m_iUnk18 && m_pPair34) {
-        if (m_pPair34->m_pShadow->IsVisible() == TFALSE)
-            m_pPair34->m_pShadow->Show();
-        if (m_pPair34->m_pText->IsVisible() == TFALSE)
-            m_pPair34->m_pText->Show();
+        m_pShownText = &m_oTexts[a_iIndex];
+    if (m_iUnk18 && m_pShownText) {
+        if (m_pShownText->m_pShadow->IsVisible() == TFALSE)
+            m_pShownText->m_pShadow->Show();
+        if (m_pShownText->m_pText->IsVisible() == TFALSE)
+            m_pShownText->m_pText->Show();
     }
 }
 

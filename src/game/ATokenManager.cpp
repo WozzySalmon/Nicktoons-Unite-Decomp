@@ -87,10 +87,10 @@ void ATokenManager::StoreToSave()
         TUINT16 uiValue = GetOld(i);
         iTotal += uiValue;
     }
-    pData->m_aUnk00[0] = iTotal;
+    pData->m_aProgress[0] = iTotal;
 }
 
 void ATokenManager::LoadFromSave()
 {
-    m_aiOld[0] = g_oTheApp.m_pProgress->m_aUnk00[0];
+    m_aiOld[0] = g_oTheApp.m_pProgress->m_aProgress[0];
 }

@@ -68,7 +68,7 @@ void AInGameQuitScreen::Open()
     m_pBar->m_iPivot = m_pBar->m_iAnchor = 4;
     m_pBar->m_iColour = uiBar;
 
-    m_pPictures = new AEndLevelScores(AHudData::ms_pSingleton->m_pMenu->m_fUnk120);
+    m_pPictures = new AEndLevelScores(AHudData::ms_pSingleton->m_pMenu->m_fQuitPictureSpacing);
     m_pPictures->m_iPivot = m_pPictures->m_iAnchor = 1;
     TFLOAT fRowW, fRowH;
     m_pPictures->GetDimensions(fRowW, fRowH);

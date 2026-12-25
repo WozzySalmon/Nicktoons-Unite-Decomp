@@ -125,7 +125,7 @@ void AProjectilePlanktonPulseGrenade::Finish()
     m_oShadow.Stop();
     if (m_pPulse) {
         {
-            TRef<ANamedAnimationSet> oSet(m_pPulse->m_oRef28);
+            TRef<ANamedAnimationSet> oSet(m_pPulse->m_refNamedAnimations);
             oSet->RemoveAnimation(m_pPulseAnimation);
         }
         if (m_pPulseAnimation)
@@ -266,7 +266,7 @@ void AProjectilePlanktonPulseGrenade::SetUp(TINT a_iUnk1, TINT a_iUnk2)
     m_iTracksTarget = 1;
     m_pFollowedAnimatable = (AAnimatableObject *)a_iUnk2;
     if (a_iUnk2 == 0)
-        m_pFollowedAnimatable = (AAnimatableObject *)m_pShooter->m_iUnkD0;
+        m_pFollowedAnimatable = (AAnimatableObject *)m_pShooter->m_iAnimatable;
 }
 
 TFLOAT AProjectilePlanktonPulseGrenade::StrippedNegOne() { return -1.0f; }

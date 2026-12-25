@@ -29,7 +29,7 @@ public:
     // string; the function itself was removed by the original's linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TFLOAT m_fUnk58; // 0x58
+    TFLOAT m_fWalkerTaskTime; // 0x58
 };
 
 // The schedule's own definition table.

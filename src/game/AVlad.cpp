@@ -61,7 +61,7 @@ TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
 // Adds the reference while the model is used, as TRef does.
 static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 {
-    return a_pChar->m_pAnimD0->GetModelRef();
+    return a_pChar->m_pAnimatable->GetModelRef();
 }
 
 AVlad::AVlad()
@@ -312,7 +312,7 @@ void AVlad::UpdateHandEffect(TFLOAT a_fDeltaTime)
         TMatrix44 oHand;
         TVector4 vHand;
         {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_iRightHandBone, oHand);
         }
         oHand.GetTranslation(vHand);
@@ -332,7 +332,7 @@ void AVlad::FireAtTarget()
     TVector4 vTarget;
     TMatrix44 oHand;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iRightHandBone, oHand);
+    pChar->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iRightHandBone, oHand);
     vHand = oHand.GetTranslation();
     if (m_iVolleyShot > 5)
         m_iVolleyShot = 1;
@@ -527,20 +527,20 @@ void AVlad::PlayStateAnimation(TINT a_iState)
 
     switch (a_iState) {
     case 0x53:
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strVladShield) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strVladShield);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strVladShield) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strVladShield);
         break;
     case 0x4E:
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strSummon) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strSummon);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strSummon) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strSummon);
         break;
     case 0x4F: {
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strVladMissile) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strVladMissile);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strVladMissile) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strVladMissile);
         TMatrix44 oHand;
         TVector4 vHand;
         {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_iRightHandBone, oHand);
         }
         oHand.GetTranslation(vHand);
@@ -548,21 +548,21 @@ void AVlad::PlayStateAnimation(TINT a_iState)
         break;
     }
     case 0x50: {
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strVladCluster) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strVladCluster);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strVladCluster) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strVladCluster);
         m_iHasFired = 0;
-        AAnimatableObject *pAnim = m_pAnimD0;
+        AAnimatableObject *pAnim = m_pAnimatable;
         pAnim->SetAnimationSpeed(AVladStrings::ms_strVladCluster, GetAttackDelay());
         break;
     }
     case 0x52:
         ChoosePosition();
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strPhaseIn) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strPhaseIn);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strPhaseIn) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strPhaseIn);
         break;
     case 0x51: {
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strPhaseOut) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strPhaseOut);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strPhaseOut) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strPhaseOut);
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
         pChar->m_pCollision->m_iFlags = 0x10;
@@ -575,15 +575,15 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     case 0x81:
         if (IsKnockedDown()) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            if (pChar->m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strStunnedFlinch) == 0) {
-                pChar->m_pAnimD0->PlayAnimation(AVladStrings::ms_strStunnedFlinch);
-                SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(AVladStrings::ms_strStunnedFlinch));
+            if (pChar->m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strStunnedFlinch) == 0) {
+                pChar->m_pAnimatable->PlayAnimation(AVladStrings::ms_strStunnedFlinch);
+                SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(AVladStrings::ms_strStunnedFlinch));
             }
         } else {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            if (pChar->m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strRecoil) == 0) {
-                pChar->m_pAnimD0->PlayAnimation(AVladStrings::ms_strRecoil);
-                SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(AVladStrings::ms_strRecoil));
+            if (pChar->m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strRecoil) == 0) {
+                pChar->m_pAnimatable->PlayAnimation(AVladStrings::ms_strRecoil);
+                SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(AVladStrings::ms_strRecoil));
             }
         }
         break;
@@ -598,11 +598,11 @@ void AVlad::PlayStateAnimation(TINT a_iState)
 
 void AVlad::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    if (m_pAnimD0->IsPlayingAnimation(s_strVladCapeLp.m_oString) == 0)
-        m_pAnimD0->PlayAnimation(s_strVladCapeLp.m_oString);
+    if (m_pAnimatable->IsPlayingAnimation(s_strVladCapeLp.m_oString) == 0)
+        m_pAnimatable->PlayAnimation(s_strVladCapeLp.m_oString);
     if (m_iAttackState == 8 && GetState() != 3) {
-        if (m_pAnimD0->IsPlayingAnimation(AVladStrings::ms_strStunnedLp) == 0)
-            m_pAnimD0->PlayAnimation(AVladStrings::ms_strStunnedLp);
+        if (m_pAnimatable->IsPlayingAnimation(AVladStrings::ms_strStunnedLp) == 0)
+            m_pAnimatable->PlayAnimation(AVladStrings::ms_strStunnedLp);
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }

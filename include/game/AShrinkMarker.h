@@ -30,7 +30,7 @@ public:
     TFLOAT m_fOpacity2;          // 0x40
     TFLOAT m_fOpacity3;          // 0x44
     TFLOAT m_fTime;          // 0x48
-    TINT m_iUnk4C;            // 0x4C
+    TINT m_iShowModels;            // 0x4C
 };
 
 #endif

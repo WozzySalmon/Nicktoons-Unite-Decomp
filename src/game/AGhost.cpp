@@ -129,7 +129,7 @@ void AGhost::ResetGhost()
     GHOST_CHAR->m_iHealth = iUnk;
     m_vPushDirection = TVector4::VEC_ZERO;
     {
-        TRef<AModelInstance> oModel(pOwner->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pOwner->m_pAnimatable->GetModelRef());
         oModel->SetPhase1();
     }
     GHOST_CHAR->ShowPhased(1);
@@ -314,7 +314,7 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
     if (GetGhostState() == 5 || GetGhostState() == 6) {
         {
             ANTCharEntity *pChar = GHOST_CHAR;
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->SetOpacity(1.0f);
         }
         ANTCharEntity *pChar = GHOST_CHAR;
@@ -516,7 +516,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
     case 6: {
         {
             ANTCharEntity *pChar = GHOST_CHAR;
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->SetOpacity(1.0f);
         }
         ANTCharEntity *pChar = GHOST_CHAR;
@@ -525,7 +525,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         SetPhased(1);
         pChar->m_iMoveProbeFlags = 0xF;
         static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetEnabled(0);
-        pChar->m_pAnimD0->KillAllAnimations();
+        pChar->m_pAnimatable->KillAllAnimations();
         GHOST_CHAR->SetVisible(0);
         if (m_pWeapon != TNULL)
             m_pWeapon->SetVisible(0);
@@ -666,7 +666,7 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetPossessed() == 1) {
         GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(1);
         ANTCharEntity *pChar = GHOST_CHAR;
-        if (pChar->m_pAnimD0->m_oAnimations.GetMainAnimation() == TNULL) {
+        if (pChar->m_pAnimatable->m_oAnimations.GetMainAnimation() == TNULL) {
             m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fUnk14;
             GHOST_CHAR->SetState(2, -1.0f);
         }

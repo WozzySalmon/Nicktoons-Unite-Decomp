@@ -76,7 +76,7 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
     m_iCollisionFlags = g_uiCharacterCollisionFlags | 0xC1;
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->BlendToState(0, 0.0f);
     }
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
@@ -198,16 +198,16 @@ void AZombieBase::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (IsPossessed() || GetState() != 2)
         return;
     m_fFidgetTime -= a_fDeltaTime;
-    if (m_fFidgetTime <= 0.0f && !m_pAnimD0->IsPlayingAnimation(s_strFidget1.m_oString) &&
-        !m_pAnimD0->IsPlayingAnimation(s_strFidget2.m_oString)) {
+    if (m_fFidgetTime <= 0.0f && !m_pAnimatable->IsPlayingAnimation(s_strFidget1.m_oString) &&
+        !m_pAnimatable->IsPlayingAnimation(s_strFidget2.m_oString)) {
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 5)
-            m_pAnimD0->PlayAnimation(s_strFidget1.m_oString);
+            m_pAnimatable->PlayAnimation(s_strFidget1.m_oString);
         else
-            m_pAnimD0->PlayAnimation(s_strFidget2.m_oString);
+            m_pAnimatable->PlayAnimation(s_strFidget2.m_oString);
         m_fFidgetTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(4.0f, 7.0f);
         return;
     }
-    if (!m_pAnimD0->IsPlayingAnimation(s_strFidget1.m_oString) && !m_pAnimD0->IsPlayingAnimation(s_strFidget2.m_oString))
+    if (!m_pAnimatable->IsPlayingAnimation(s_strFidget1.m_oString) && !m_pAnimatable->IsPlayingAnimation(s_strFidget2.m_oString))
         PlayZombieAnimation(s_strZombieIdleLp.m_oString, TFALSE);
 }
 
@@ -258,9 +258,9 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
     m_pGhost = a_pGhost;
     if (a_pGhost != TNULL) {
         m_fMoveSpeed = AZombieData::ms_pSingleton->m_fPossessedSpeed;
-        m_pAnimD0->StopAnimation(s_strWalkLp.m_oString);
+        m_pAnimatable->StopAnimation(s_strWalkLp.m_oString);
         {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
             ref->BlendToState(0, 0.0f);
         }
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
@@ -269,7 +269,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
     }
     m_fMoveSpeed = AZombieData::ms_pSingleton->m_fMoveSpeed;
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->BlendToState(1, 0.0f);
     }
     AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
@@ -474,8 +474,8 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
             PlayZombieAnimation(s_strCower.m_oString, TFALSE);
             break;
         case 2:
-            m_pAnimD0->StopAnimation(s_strRunLp.m_oString);
-            m_pAnimD0->StopAnimation(s_strWalkLp.m_oString);
+            m_pAnimatable->StopAnimation(s_strRunLp.m_oString);
+            m_pAnimatable->StopAnimation(s_strWalkLp.m_oString);
             PlayZombieAnimation(s_strZombieIdleLp.m_oString, TFALSE);
             break;
         default:
@@ -496,15 +496,15 @@ void AZombieBase::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
 
 TBOOL AZombieBase::PlayZombieAnimation(const TPString8 &a_rName, TBOOL a_bRestart)
 {
-    if (m_pAnimD0->IsPlayingAnimation(a_rName)) {
+    if (m_pAnimatable->IsPlayingAnimation(a_rName)) {
         if (a_bRestart == TTRUE) {
-            m_pAnimD0->KillAllAnimations();
-            m_pAnimD0->PlayAnimation(a_rName);
+            m_pAnimatable->KillAllAnimations();
+            m_pAnimatable->PlayAnimation(a_rName);
             return TFALSE;
         }
         return TTRUE;
     }
-    m_pAnimD0->PlayAnimation(a_rName);
+    m_pAnimatable->PlayAnimation(a_rName);
     return TFALSE;
 }
 

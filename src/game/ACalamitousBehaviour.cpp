@@ -35,7 +35,7 @@ void ACalamitousBehaviour::SelectSchedule()
 {
     ((ANTWorldEntity *)m_pOwner)->SetState(0xAA, -1.0f);
     ACalamitousView *pEntity = (ACalamitousView *)((TUINT8 *)m_pOwner - 0x10);
-    if (pEntity->m_fUnk858 == 0.0f) {
+    if (pEntity->m_fBarrierTime == 0.0f) {
         TINT iMask = 1 << pEntity->m_iCharacter;
         TBOOL bUsed = TTRUE;
         if (!(m_oUsedAttacks.m_Values[0] & iMask))

@@ -84,7 +84,7 @@ public:
     void SetShieldUp(TINT a_iUnk);
 
     ADashEffect m_oDashEffect;     // 0x400..0x417: the dash effect
-    TINT m_iUnk418;             // 0x418
+    TINT m_iDashing;             // 0x418
     TINT m_iImpacting;             // 0x41C: 1 between ImpactStart and ImpactEnd
     TINT m_iUnk420;             // 0x420
     void *m_pMissileEffect;            // 0x424: the missile effect (AParticleSystemGeneric)

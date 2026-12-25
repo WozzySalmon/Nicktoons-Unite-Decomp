@@ -42,7 +42,7 @@ public:
     TINT m_iKind;                // 0x4C: the flag selecting the speed and effect name
     TFLOAT m_fSpeedScale;              // 0x50
     TUINT8 m_aUnk54[0xC];         // 0x54
-    TMatrix44 m_mtx60;            // 0x60
+    TMatrix44 m_oMatrix;            // 0x60
     TFLOAT m_fSpiralAngle;              // 0xA0
     TUINT8 m_aUnkA4[0xC];         // 0xA4
     TVector4 m_vSpiralOffset;            // 0xB0

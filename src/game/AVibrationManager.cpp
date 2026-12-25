@@ -100,12 +100,12 @@ AVibrationManager::AVibrationManager()
 {
     AVibrationEffect *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
-        p->m_i00 = 5;
-        p->m_f04 = -1.0f;
-        p->m_f08 = 0.0f;
-        p->m_i0C = TNULL;
-        p->m_i10 = 0;
-        p->m_i14 = -1;
+        p->m_iPlayer = 5;
+        p->m_fTimeLeft = -1.0f;
+        p->m_fDuration = 0.0f;
+        p->m_iPriority = TNULL;
+        p->m_iRepeats = 0;
+        p->m_iEffect = -1;
         p->m_pSounds = TNULL;
         p->m_iNumSounds = 0;
         p++;
@@ -129,25 +129,25 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
     AVibrationEffect *pEntries = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         AVibrationEffect *p = &pEntries[i];
-        if (p->m_f04 < 0.0f) {
-            if (p->m_i10 == 1)
-                p->m_f04 = p->m_f08;
+        if (p->m_fTimeLeft < 0.0f) {
+            if (p->m_iRepeats == 1)
+                p->m_fTimeLeft = p->m_fDuration;
             else {
-                p->m_i00 = 5;
-                p->m_f04 = -1.0f;
-                p->m_f08 = 0.0f;
-                p->m_i0C = TNULL;
-                p->m_i10 = 0;
-                p->m_i14 = -1;
+                p->m_iPlayer = 5;
+                p->m_fTimeLeft = -1.0f;
+                p->m_fDuration = 0.0f;
+                p->m_iPriority = TNULL;
+                p->m_iRepeats = 0;
+                p->m_iEffect = -1;
                 p->m_pSounds = TNULL;
                 p->m_iNumSounds = 0;
             }
         }
-        if (p->m_f04 == p->m_f08 && p->m_i00 != 5) {
-            TINT iIndex = p->m_i00;
-            if (CheckHigherPriority(ai18[iIndex], p->m_i0C) == TTRUE) {
+        if (p->m_fTimeLeft == p->m_fDuration && p->m_iPlayer != 5) {
+            TINT iIndex = p->m_iPlayer;
+            if (CheckHigherPriority(ai18[iIndex], p->m_iPriority) == TTRUE) {
                 ai00[iIndex] = i;
-                ai18[iIndex] = p->m_i0C;
+                ai18[iIndex] = p->m_iPriority;
             }
         }
     }
@@ -172,8 +172,8 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
     }
     for (TINT i = 0; i < 32; i++) {
         AVibrationEffect *p = &pEntries[i];
-        if (p->m_i14 != -1 && p->m_f04 >= 0.0f)
-            p->m_f04 -= a_fDeltaTime;
+        if (p->m_iEffect != -1 && p->m_fTimeLeft >= 0.0f)
+            p->m_fTimeLeft -= a_fDeltaTime;
     }
 }
 
@@ -181,12 +181,12 @@ void AVibrationManager::Reset()
 {
     AVibrationEffect *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
-        p->m_i00 = 5;
-        p->m_f04 = -1.0f;
-        p->m_f08 = 0.0f;
-        p->m_i0C = TNULL;
-        p->m_i10 = 0;
-        p->m_i14 = -1;
+        p->m_iPlayer = 5;
+        p->m_fTimeLeft = -1.0f;
+        p->m_fDuration = 0.0f;
+        p->m_iPriority = TNULL;
+        p->m_iRepeats = 0;
+        p->m_iEffect = -1;
         p->m_pSounds = TNULL;
         p->m_iNumSounds = 0;
         p++;
@@ -209,14 +209,14 @@ TINT AVibrationManager::Play(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
 {
     AVibrationEffect entry;
     entry.Reset();
-    entry.m_i00 = a_i0;
-    entry.m_i0C = a_i2;
-    entry.m_i14 = a_iSound;
+    entry.m_iPlayer = a_i0;
+    entry.m_iPriority = a_i2;
+    entry.m_iEffect = a_iSound;
     GetEffect(a_iSound, &entry.m_pSounds, &entry.m_iNumSounds);
-    TFLOAT f = GetEffectLength(entry.m_i14);
-    entry.m_i10 = a_i3;
-    entry.m_f04 = f;
-    entry.m_f08 = f;
+    TFLOAT f = GetEffectLength(entry.m_iEffect);
+    entry.m_iRepeats = a_i3;
+    entry.m_fTimeLeft = f;
+    entry.m_fDuration = f;
     return AddRequest(entry);
 }
 
@@ -248,7 +248,7 @@ TINT AVibrationManager::FindFreeRequest()
             break;
         }
         AVibrationEffect *pEntry = &m_aEntries[i];
-        if (pEntry->m_f04 < 0.0f)
+        if (pEntry->m_fTimeLeft < 0.0f)
             break;
         i++;
     } while (TTRUE);

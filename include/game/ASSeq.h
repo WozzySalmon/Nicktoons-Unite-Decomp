@@ -43,7 +43,7 @@ public:
     struct Instruction {
         TINT m_iType;      // 0x0
         TUINT32 m_uiFlags; // 0x4: bits 1 and 2 raise the flag
-        TINT m_aUnk08;     // 0x8
+        TINT m_iFlagIndex;     // 0x8
         TINT m_iFlag;      // 0xC: a flag, or the command/name argument
     };
     struct WaitInstruction : Instruction {
@@ -127,7 +127,7 @@ public:
         TFLOAT m_fTime;     // 0x10
         TINT m_iUnk14;      // 0x14
         TINT m_aCharacters[6];   // 0x18..0x2F
-        void *m_apUnk30[6]; // 0x30..0x47
+        void *m_apCharacterArgs[6]; // 0x30..0x47
         TINT m_iTimedBySound;      // 0x48
         TINT m_iVoice;      // 0x4C
     };

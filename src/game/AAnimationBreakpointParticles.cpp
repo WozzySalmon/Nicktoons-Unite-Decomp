@@ -22,7 +22,7 @@ AAnimationBreakpointParticles::AAnimationBreakpointParticles()
 TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
 {
     TBOOL bResult = AAnimationBreakpoint::Create(a_pProperties);
-    TBOOL bResult2 = m_oUnk08.Create(a_pProperties);
+    TBOOL bResult2 = m_oTargetOption.Create(a_pProperties);
     bResult = (bResult != TFALSE) & (bResult2 != TFALSE);
 
     TPString8 strMode;
@@ -42,7 +42,7 @@ TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
 void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime)
 {
     if (m_iMode == 0) {
-        AAnimatableObject *pTarget = m_oUnk08.GetTarget(a_pObject);
+        AAnimatableObject *pTarget = m_oTargetOption.GetTarget(a_pObject);
         if (pTarget) {
             TINT iBone = pTarget->GetModelRef()->FindBone(TString8(m_strBone.GetString8().m_pBuffer));
             if (iBone != -1) {

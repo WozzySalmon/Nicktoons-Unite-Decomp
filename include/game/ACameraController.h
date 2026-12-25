@@ -54,7 +54,7 @@ public:
 class ARendererFogView {
 public:
     TUINT8 m_aUnk00[0x14];
-    TFLOAT m_fUnk14; // 0x14
+    TFLOAT m_fFogEnd; // 0x14
 };
 
 // The camera controller whose pointer is at g_pCameraController (ASBL1SandyEscortState
@@ -97,7 +97,7 @@ class ACameraArea {
 public:
     TBOOL ContainsPoint(const TVector4 *a_pPosition) __asm__("ContainsPoint__C13ACameraRegionRC8TVector4");
 
-    TINT m_iUnk00; // 0x00: matched against the nodes' 0x28
+    TINT m_iArea; // 0x00: matched against the nodes' 0x28
     TINT m_iId; // 0x04
     ACameraAreaNeighbours<(0x160 - 0x0C) / 4> m_oNeighbours; // 0x08
 };
@@ -105,7 +105,7 @@ public:
 class ACameraLink {
 public:
     TUINT8 m_aUnk00[0x30];
-    TINT m_iUnk30; // 0x30
+    TINT m_iLinked; // 0x30
     TUINT8 m_aUnk34[0x40 - 0x34];
 };
 
@@ -203,7 +203,7 @@ public:
     TINT m_iMode; // 0x160: the mode (0 to 4)
     ACameraView *m_pCamera; // 0x164: the camera (ACamera)
     ACameraWorldView *m_pWorld; // 0x168: the constructor's argument
-    TINT m_iUnk16C; // 0x16C
+    TINT m_iFreeMode; // 0x16C
     TINT m_iUnk170; // 0x170
     TINT m_iSequenceBone; // 0x174: the bone "ss_cam" of the model at 0xD0
     TINT m_iTeleported; // 0x178: APropPlayerTeleport sets this when it teleports
@@ -214,15 +214,15 @@ public:
     TVector4 m_vEye; // 0x190
     TVector4 m_vLookAt; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
     TVector2 m_vPan; // 0x1B0
-    TINT m_iUnk1B8; // 0x1B8
+    TINT m_iCarriesEntity; // 0x1B8
     ANTWorldEntity *m_pCarriedEntity; // 0x1BC
     TGenericListener m_oListener1C0; // 0x1C0: the animation events (AnimationEventCallback)
     TUINT8 m_aUnk1D4[0x1E0 - 0x1D4];
     ACameraShake m_aShakes[10]; // 0x1E0: shakes
     TINT m_iNumShakes; // 0x3C0: how many of m_aShakes are in use
-    T2DList<ACameraTargetNode> m_oUnk3C4; // 0x3C4
-    T2DList<ACameraTargetNode> m_oUnk3CC; // 0x3CC
-    T2DList<ACameraTargetNode> m_oUnk3D4; // 0x3D4
+    T2DList<ACameraTargetNode> m_oFadingOut; // 0x3C4
+    T2DList<ACameraTargetNode> m_oSeeThrough; // 0x3CC
+    T2DList<ACameraTargetNode> m_oFadingIn; // 0x3D4
     T2DList<ACameraTargetNode> m_oFreeNodes; // 0x3DC: the free nodes
     TUINT8 m_aUnk3E4[0x3F0 - 0x3E4];
     TVector4 m_aPushDirections[8]; // 0x3F0

@@ -57,7 +57,7 @@ AAINetwork::AAINetwork()
 
     m_pLinks = new T2SList<AAILink>;
     m_pNodes = new T2SList<AAINode>;
-    m_iUnk0C = 0;
+    m_iNodesShared = 0;
 }
 
 AAINetwork::~AAINetwork()
@@ -69,7 +69,7 @@ AAINetwork::~AAINetwork()
     if (m_pNodeHash)
         delete m_pNodeHash;
 
-    if (m_iUnk0C == 0) {
+    if (m_iNodesShared == 0) {
         if (m_pLinks)
             delete m_pLinks;
         if (m_pNodes)
@@ -79,7 +79,7 @@ AAINetwork::~AAINetwork()
 
 void AAINetwork::Clear()
 {
-    if (m_iUnk0C == 0) {
+    if (m_iNodesShared == 0) {
         while (!m_pLinks->IsEmpty()) {
             TLoadingCallback::ms_pInstance->RunCallback();
             TResetMonitor::ms_pSingleton->CheckReset(1);
@@ -1111,8 +1111,8 @@ void AAINetwork::AutoPlaceNodes()
     // Not used.
     static TVector4 s_vDown(0.0f, -1.0f, 0.0f, 1.0f);
 
-    T2SList<ATerrainSection>::Iterator itSection = ATerrainInterface::GetSingleton()->m_llSections3C.Begin();
-    T2SList<ATerrainSection>::Iterator itEnd = ATerrainInterface::GetSingleton()->m_llSections3C.End();
+    T2SList<ATerrainSection>::Iterator itSection = ATerrainInterface::GetSingleton()->m_llSections.Begin();
+    T2SList<ATerrainSection>::Iterator itEnd = ATerrainInterface::GetSingleton()->m_llSections.End();
     TINT iSection = 0;
     for (; itSection != itEnd; itSection++, iSection++) {
         if (g_cvNetworkBuildSegment.m_iValue != -1 && iSection != g_cvNetworkBuildSegment.m_iValue)
@@ -1122,7 +1122,7 @@ void AAINetwork::AutoPlaceNodes()
         if (pList->m_pSet == TNULL)
             continue;
 
-        TINT iNumMeshes = pList->m_pSet->m_iNumMeshes88;
+        TINT iNumMeshes = pList->m_pSet->m_iNumMeshes;
         TVector3 *apVertices[3];
         // DEADLOCAL: nothing touches 0x24-0x4F and 0x80-0x8F of the original's
         // frame, before and after avUnused; these types and names are guesses.

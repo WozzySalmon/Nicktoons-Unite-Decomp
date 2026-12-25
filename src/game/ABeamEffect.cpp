@@ -55,8 +55,8 @@ ABeamEffect::ABeamEffect()
 {
     m_fPhaseTime = -1.0f;
     m_iPhase = 0;
-    m_pSystem74 = TNULL;
-    m_pSystem78 = TNULL;
+    m_pSystem1 = TNULL;
+    m_pSystem2 = TNULL;
     m_iUnkB0 = 1;
 }
 
@@ -108,7 +108,7 @@ void ABeamEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
     m_vEnd = a_rEnd;
     m_iPhase = 1;
     m_fPhaseTime = m_fGrowDuration;
-    m_vUnk90 = a_rStart;
+    m_vStart = a_rStart;
     TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
     m_iCount = TMath::FloorToInt(fLength * 0.33333334f);
@@ -149,7 +149,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
     ACollisionHitView *pHit = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
-    if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
+    if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pObject - 0x18);
         pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
@@ -164,11 +164,11 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_oEffect.Init(m_vEnd, TVector4::VEC_NEGY, 1);
             TVector4 vPosition = m_vEnd;
             vPosition.y += -0.02f;
-            m_pSystem74 = AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonLaserGround, vPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pSystem1 = AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonLaserGround, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_iUnkB0 == 1)
-                m_pSystem78 = AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonLaserBubbles, vPosition, TVector4::VEC_NEGY, TTRUE);
+                m_pSystem2 = AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonLaserBubbles, vPosition, TVector4::VEC_NEGY, TTRUE);
             else
-                m_pSystem78 = TNULL;
+                m_pSystem2 = TNULL;
         }
         break;
     case 2:
@@ -266,13 +266,13 @@ void ABeamEffect::UpdateBillboards()
 void ABeamEffect::StopHitEffects()
 {
     m_oEffect.Stop();
-    if (m_pSystem74 != TNULL) {
-        m_pSystem74->StopEmitting(0, 1);
-        m_pSystem74 = TNULL;
+    if (m_pSystem1 != TNULL) {
+        m_pSystem1->StopEmitting(0, 1);
+        m_pSystem1 = TNULL;
     }
-    if (m_pSystem78 != TNULL) {
-        m_pSystem78->StopEmitting(0, 1);
-        m_pSystem78 = TNULL;
+    if (m_pSystem2 != TNULL) {
+        m_pSystem2->StopEmitting(0, 1);
+        m_pSystem2 = TNULL;
     }
 }
 
@@ -280,12 +280,12 @@ void ABeamEffect::MoveHitEffects()
 {
     m_oEffect.SetPosition(m_vEnd);
     TVector4 vPosition = m_vEnd;
-    AParticleSystemGeneric *pSystem74 = m_pSystem74;
+    AParticleSystemGeneric *pSystem74 = m_pSystem1;
     vPosition.y += -0.02f;
     if (pSystem74 != TNULL)
         pSystem74->m_vPosition = vPosition;
-    if (m_pSystem78 != TNULL)
-        m_pSystem78->m_vPosition = vPosition;
+    if (m_pSystem2 != TNULL)
+        m_pSystem2->m_vPosition = vPosition;
 }
 
 void ABeamEffect::Stop()

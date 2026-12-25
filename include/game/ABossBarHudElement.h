@@ -73,7 +73,7 @@ public:
     TFLOAT m_fBarX;             // 0x9C
     TFLOAT m_fBarY;             // 0xA0
     TINT m_iUnkA4;               // 0xA4: not used here
-    ABossBarRect m_oRectA8;     // 0xA8
+    ABossBarRect m_oMargins;     // 0xA8
 };
 
 inline void ABossBarHudElement::Unk7F017438(TINT a_iUnk) { ShowElement(a_iUnk); }
@@ -88,7 +88,7 @@ inline void SetRecord(ABossBarHudElement *a_pBar, AHudRecord a_oRecord)
 
 inline void SetRect(ABossBarHudElement *a_pBar, ABossBarRect a_oRect)
 {
-    a_pBar->m_oRectA8 = a_oRect;
+    a_pBar->m_oMargins = a_oRect;
 }
 
 #endif

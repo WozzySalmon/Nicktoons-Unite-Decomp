@@ -203,7 +203,7 @@ void ADeathZone::RemovePlayers()
         if (pEntry->m_pVictim && pEntry->m_pVictim->IsA(&APlayerEntity::ms_oClass)) {
             ANTCharEntity *pChar = pEntry->m_pVictim;
             pChar->ReturnToSafePosition();
-            pChar->m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+            pChar->m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         }
     }
     while (!m_oList.IsEmpty()) {
@@ -285,9 +285,9 @@ void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
     a_pEntry->m_fSinkTime += a_fDeltaTime + a_fDeltaTime;
     TFLOAT fScale = -cosf(a_pEntry->m_fSinkTime * g_fTwoPi);
     TVector4 oVector = s_vShrinkRate * fScale;
-    a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = oVector;
+    a_pEntry->m_pVictim->m_pAnimatable->GetModelRef()->m_vHitColour = oVector;
     if (a_pEntry->m_fSinkTime >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {
-        a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+        a_pEntry->m_pVictim->m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         a_pEntry->m_pVictim->m_iInDeathZone = 0;
         a_pEntry->m_pVictim->m_iDeathZoneTint = 0;
         a_pEntry->Remove();

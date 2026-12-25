@@ -53,7 +53,7 @@ public:
     TINT m_iUnk14;        // 0x14: 128 at first
     TFLOAT m_fUnk18;      // 0x18: 1 at first
     TINT m_iUnk1C;        // 0x1C: 0 at first
-    TVector4 m_vUnk20;    // 0x20: (1, 1, 1, 1) at first
+    TVector4 m_vSkinColour;    // 0x20: (1, 1, 1, 1) at first
 };
 
 inline void ASkinShader::EnableRenderEnvMap(TBOOL a_bEnable) {}

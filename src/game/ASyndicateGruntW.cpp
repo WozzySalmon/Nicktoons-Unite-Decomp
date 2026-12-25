@@ -27,7 +27,7 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
     m_pModel430->SetVisible(0);
     m_pModel430->SetBlendModeAlpha();
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         m_iBone434 = oModel->GetBone(TString8("c_spine1", TNULL));
     }
 }
@@ -46,7 +46,7 @@ void ASyndicateGruntW::Tick(TFLOAT a_fDeltaTime)
     ASyndicateGrunt::Tick(a_fDeltaTime);
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->GetBoneMatrix(m_iBone434, oMatrix);
     }
     m_pModel430->SetMatrix(oMatrix);
@@ -57,7 +57,7 @@ void ASyndicateGruntW::PreRenderUpdate()
     ANTCharEntity::PreRenderUpdate();
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->GetBoneMatrix(m_iBone434, oMatrix);
     }
     m_pModel430->SetMatrix(oMatrix);
@@ -72,7 +72,7 @@ void ASyndicateGruntW::SetVisible(TINT a_iUnk)
 void ASyndicateGruntW::SetEnemyOpacity(TFLOAT a_fUnk)
 {
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->SetOpacity(a_fUnk);
     }
     m_pModel430->SetOpacity(a_fUnk);

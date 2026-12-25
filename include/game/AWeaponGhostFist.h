@@ -65,10 +65,10 @@ public:
     TFLOAT m_fChargeTime; // -1.0f
     TINT m_iStrike;
     TUINT8 m_aUnk38[8];
-    TVector4 m_vec40;
+    TVector4 m_vFistPosition;
     TINT m_iCollisionMask; // 0xC1, or 0x10
     AProjectileGhostFist *m_pHit; // 0x54, from AProjectileManager::Fire
-    TINT m_iUnk58;
+    TINT m_iStrikeKind;
     TUINT8 m_aUnk5C[4];
 };
 

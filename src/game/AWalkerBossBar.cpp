@@ -16,15 +16,15 @@ AWalkerBossBar::AWalkerBossBar(void *a_pUnk)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pWalker;
-    oRecord.m_p1C = pUnk->m_pWalkerPictureX;
-    oRecord.m_p20 = pUnk->m_pWalkerPictureY;
-    oRecord.m_p0C = pUnk->m_pTextX;
-    oRecord.m_p10 = pUnk->m_pTextY;
-    oRecord.m_p14 = pUnk->m_pShadowX;
-    oRecord.m_p18 = pUnk->m_pShadowY;
-    oRecord.m_p08 = ATitleFont::ms_pValue;
-    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE9);
-    oRecord.m_p04 = "Walker";
+    oRecord.m_pPictureX = pUnk->m_pWalkerPictureX;
+    oRecord.m_pPictureY = pUnk->m_pWalkerPictureY;
+    oRecord.m_pTextX = pUnk->m_pTextX;
+    oRecord.m_pTextY = pUnk->m_pTextY;
+    oRecord.m_pShadowX = pUnk->m_pShadowX;
+    oRecord.m_pShadowY = pUnk->m_pShadowY;
+    oRecord.m_pFont = ATitleFont::ms_pValue;
+    oRecord.m_pName = T2Locale::ms_pSingleton->GetString(0xE9);
+    oRecord.m_szPicture = "Walker";
     ::SetRecord(this, oRecord);
     ABossBarRect oRect(0, 0, 0, 0);
     oRect.m_iX = (TINT)pUnk->m_pBarX;

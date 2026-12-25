@@ -57,7 +57,7 @@ public:
     TVector4 m_vSunColour;     // 0x80
     TVector4 *m_pvScale;    // 0x90: set to 0x20 (the transform object's hook)
     AModelInstance *m_pUnk94; // 0x94
-    TINT m_aiUnk98[6];     // 0x98..0xAF
+    TINT m_aiStages[6];     // 0x98..0xAF
     TFLOAT m_fLightBlend;       // 0xB0
     TFLOAT m_fLightBlendSpeed;       // 0xB4
     // 0xB8: the vtable pointer

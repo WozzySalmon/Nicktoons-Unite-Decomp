@@ -55,7 +55,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
 
 TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    static_cast<ADoomsdayTrooperView *>(m_pOwner)->m_oUnk42C.Restart();
+    static_cast<ADoomsdayTrooperView *>(m_pOwner)->m_oStunTimer.Restart();
     GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
@@ -181,7 +181,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     TINT iFlag = pEnemy->TakeKnockbackFlag();
-    ADoomsdayTrooperRanges *pTuning = g_pDoomsdayTrooperData->m_pUnkC;
+    ADoomsdayTrooperRanges *pTuning = g_pDoomsdayTrooperData->m_pRanges;
     TFLOAT fSmall = pTuning->m_fNearDistance;
     TFLOAT fLarge = pTuning->m_fChargeMaxDistance + 5.0f;
     TINT iResult = iRoll;
@@ -215,19 +215,19 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
         iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
     case 10:
-        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMin2;
-        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMax2;
-        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredTolerance2;
+        *a_pf1 = g_pDoomsdayTrooperData->m_pRanges->m_fPreferredMin2;
+        *a_pf2 = g_pDoomsdayTrooperData->m_pRanges->m_fPreferredMax2;
+        *a_pf3 = g_pDoomsdayTrooperData->m_pRanges->m_fPreferredTolerance2;
         return TTRUE;
     case 8:
-        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMin3;
-        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMax3;
-        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredTolerance3;
+        *a_pf1 = g_pDoomsdayTrooperData->m_pRanges->m_fPreferredMin3;
+        *a_pf2 = g_pDoomsdayTrooperData->m_pRanges->m_fPreferredMax3;
+        *a_pf3 = g_pDoomsdayTrooperData->m_pRanges->m_fPreferredTolerance3;
         return TTRUE;
     case 9:
-        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_afPreferredRange1[0];
-        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_afPreferredRange1[1];
-        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_afPreferredRange1[2];
+        *a_pf1 = g_pDoomsdayTrooperData->m_pRanges->m_afPreferredRange1[0];
+        *a_pf2 = g_pDoomsdayTrooperData->m_pRanges->m_afPreferredRange1[1];
+        *a_pf3 = g_pDoomsdayTrooperData->m_pRanges->m_afPreferredRange1[2];
         return TTRUE;
     default:
         return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);

@@ -194,8 +194,8 @@ public:
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
-        m_iUnk10 = a_iUnk10;
-        m_iUnk1C = a_iUnk1C;
+        m_iArg3 = a_iUnk10;
+        m_iArg2 = a_iUnk1C;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
     }
@@ -205,7 +205,7 @@ public:
     virtual void Start()
     {
         m_pManager->StopTrack();
-        m_pManager->PlayStreamed(m_iTrack, m_iUnk1C, m_iUnk10);
+        m_pManager->PlayStreamed(m_iTrack, m_iArg2, m_iArg3);
         if (m_fDuration <= 0.0f) {
             m_pManager->SetTrackVolume(1.0f);
             return;
@@ -230,10 +230,10 @@ public:
     }
 
     TINT m_iTrack;      // 0xC
-    TINT m_iUnk10;      // 0x10
+    TINT m_iArg3;      // 0x10
     TFLOAT m_fElapsed;  // 0x14
     TFLOAT m_fDuration; // 0x18
-    TINT m_iUnk1C;      // 0x1C
+    TINT m_iArg2;      // 0x1C
 };
 
 AMusicManager::AMusicManager()

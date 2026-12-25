@@ -30,10 +30,10 @@ APropSwitchQuarterBackSmash::APropSwitchQuarterBackSmash()
 
 APropSwitchQuarterBackSmash::~APropSwitchQuarterBackSmash()
 {
-    if (m_pAnimD0 && m_pSmashAnimation) {
+    if (m_pAnimatable && m_pSmashAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pSmashAnimation);
         }
         if (m_pSmashAnimation)
@@ -49,19 +49,19 @@ void APropSwitchQuarterBackSmash::OnTouched(TObject &a_rObject, TVector4 *a_pUnk
     if (bSkip == 0 && (IsEnemyLaunched(a_rObject) == 1 || IsJimmySmashing(a_rObject) == 1) && m_iFired == 0) {
         m_iFired = 1;
         if (m_pSmashAnimation)
-            m_pAnimD0->PlayAnimation(g_strHit);
+            m_pAnimatable->PlayAnimation(g_strHit);
         APropSwitch::HandleMessage(&a_rObject, 0x71, TNULL);
     }
 }
 
 void APropSwitchQuarterBackSmash::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pSmashAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pSmashAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pSmashAnimation->Create(&g_strHit, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pSmashAnimation);
     } else {
         if (m_pSmashAnimation)

@@ -157,11 +157,11 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 // The entity's animated object, through the base pointer.
-static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimD0; }
+static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimatable; }
 
 // Sets or clears bit 3 of the entity's flag byte at 0xB8.
 static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
@@ -559,7 +559,7 @@ void ACrocker::UpdateFacing(TFLOAT a_fDeltaTime)
 void ACrocker::UpdateAttachments()
 {
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftWandBone, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iLeftWandBone, oMatrix);
     oMatrix.RotateX2(DegreesToRadians(180.0f));
     m_oWand55C->SetMatrix(oMatrix);
     GetModelRef(this)->GetBoneMatrix(m_iRightWandBone, oMatrix);
@@ -712,7 +712,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
                 AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
                     ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
-                    pShot->m_pUnk40 = this;
+                    pShot->m_pShooter = this;
                     StartWandEffect(3);
                     SayMaybe(0x25D, AVoiceData::ms_pSingleton->m_pCrocker->m_iSayChance2);
                 }
@@ -730,7 +730,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             if (pShot) {
                 ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
                     APlayerManager::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
-                pShot->m_pUnk44 = this;
+                pShot->m_pBoss = this;
                 StartWandEffect(2);
             }
         }
@@ -1238,7 +1238,7 @@ void ACrocker::FireMissile(TINT a_iHand)
         vVelocity.Normalise();
         vVelocity.Multiply(3.0f);
         vVelocity.Add(m_vStrafeDirection * 13.0f * 0.3f);
-        pShot->m_pUnk44 = (ANTWorldEntity *)this;
+        pShot->m_pBoss = (ANTWorldEntity *)this;
         SetVelocity(pShot, vVelocity);
     }
 }
@@ -1397,7 +1397,7 @@ void ACrocker::UpdateShieldEffects()
     if (m_pShieldEffectA) {
         TVector4 vDown;
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iRightFootBone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iRightFootBone, oMatrix);
         m_pShieldEffectA->m_vPosition = oMatrix.GetTranslation();
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
@@ -1407,7 +1407,7 @@ void ACrocker::UpdateShieldEffects()
     if (m_pShieldEffectB) {
         TVector4 vDown;
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftFootBone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iLeftFootBone, oMatrix);
         m_pShieldEffectB->m_vPosition = oMatrix.GetTranslation();
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();

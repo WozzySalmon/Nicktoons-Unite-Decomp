@@ -9,7 +9,7 @@
 class ADoomsdayTrooperView : public ANTWorldEntity {
 public:
     // A timer and how many times it was restarted (ADoomsdayTrooper's
-    // m_fUnk43C/m_iUnk440, seen from 0x10 into the trooper).
+    // m_fUnk43C/m_iStunCount, seen from 0x10 into the trooper).
     struct ADoomsdayStunTimerView {
         TFLOAT m_fTime; // 0x0
         TINT m_iCount;  // 0x4
@@ -34,16 +34,16 @@ public:
         m_iUnk3AC = -1;
         m_iUnk280 = 0;
     }
-    void ClearUnk42C() { m_oUnk42C.Clear(); }
+    void ClearUnk42C() { m_oStunTimer.Clear(); }
 
     TUINT8 m_aUnkD0[0x280 - 0xD0]; // 0xD0..0x27F
     TINT m_iUnk280;                // 0x280
     TUINT8 m_aUnk284[0x3AC - 0x284]; // 0x284..0x3AB
     TINT m_iUnk3AC;                // 0x3AC
     TUINT8 m_aUnk3B0[0x42C - 0x3B0]; // 0x3B0..0x42B
-    ADoomsdayStunTimerView m_oUnk42C;             // 0x42C
+    ADoomsdayStunTimerView m_oStunTimer;             // 0x42C
     TUINT8 m_aUnk434[0x440 - 0x434]; // 0x434..0x43F
-    TINT m_iUnk440;                // 0x440
+    TINT m_iStunCount;                // 0x440
 };
 
 // The Doomsday trooper's enemy schedule (0x58 bytes, no data of its own).

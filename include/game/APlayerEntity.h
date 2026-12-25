@@ -224,7 +224,7 @@ public:
 
     TINT m_iMaxEnergy;                // 0x2E0: starts at 100
     TINT m_iEnergy;               // 0x2E4: AWeaponQuarterBackGear's state test
-    TINT m_iUnk2E8;                // 0x2E8
+    TINT m_iFreeEnergy;                // 0x2E8
     TFLOAT m_fRechargeTimer;              // 0x2EC
     TFLOAT m_fPendingEnergyTimer;              // 0x2F0
     TINT m_iPendingEnergy;               // 0x2F4: AWeaponQuarterBackGear's state test

@@ -50,7 +50,7 @@ void PreRenderCallback(TModelInstance *a_pInstance)
     TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
     TModelLOD *pLOD = &pModel->m_LODs[a_pInstance->m_iCurrentLOD];
     static TVector4 s_oDefaultSkinColour(1.0f, 1.0f, 1.0f, 1.0f);
-    ASkinShader::GetSingleton()->m_vUnk20 = s_oDefaultSkinColour;
+    ASkinShader::GetSingleton()->m_vSkinColour = s_oDefaultSkinColour;
     for (TINT i = 0; i < pLOD->iNumMeshes; i++)
         pLOD->GetMeshResource(i)->DestroyResource();
 }
@@ -77,13 +77,13 @@ ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
 {
     ATerrainModelNode *pNode = (ATerrainModelNode *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
     pNode->m_pNext = pNode;
-    pNode->InsertAfter(&m_llModels50.m_oRoot);
+    pNode->InsertAfter(&m_llModels.m_oRoot);
     AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
     {
         TString8 sName(a_szName, 0);
         pNode->m_pModel = pManager->CreateInstance(sName);
     }
-    pNode->m_pModel->m_uiFlags14 |= 4;
+    pNode->m_pModel->m_uiFlags |= 4;
     AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
     TModelInstanceView *pB = pEntity->m_pModelInstance;
     if (pB->m_pModel->m_iNumLODs > 0 && pB->m_pModel->m_iNumMeshes > 0) {
@@ -102,13 +102,13 @@ ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
 
 void ATerrainInterface::RemoveSection(T2GenericSList::Node *a_pNode)
 {
-    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
-    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
+    T2SList<ATerrainSection>::Iterator it(m_llSections.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections.End());
     while (it != end) {
         T2GenericSList::Node *pNode = it;
         if (pNode == a_pNode) {
             ATerrainSection *pFound = it;
-            m_llSections3C.Erase(it);
+            m_llSections.Erase(it);
             if (pFound != TNULL)
                 delete pFound;
             return;
@@ -127,26 +127,26 @@ void ATerrainInterface::LoadSections(AModelNameList *a_pArg)
     TString8 sName;
     TINT iCount;
     TBOOL bFromArray = TFALSE;
-    if (a_pArg->m_pNameVector08 != TNULL && a_pArg->m_pNameVector08->Size() > 0) {
-        iCount = a_pArg->m_pNameVector08->Size();
+    if (a_pArg->m_pNameVector != TNULL && a_pArg->m_pNameVector->Size() > 0) {
+        iCount = a_pArg->m_pNameVector->Size();
     } else {
-        iCount = a_pArg->m_iNumNames04;
+        iCount = a_pArg->m_iNumNames;
         bFromArray = TTRUE;
     }
     for (TLoopIndex it(0); it.Index() < iCount; it++) {
         const TCHAR *szName;
         if (bFromArray)
-            szName = a_pArg->m_apszNames00[it.Index()];
+            szName = a_pArg->m_apszNames[it.Index()];
         else
-            szName = a_pArg->m_pNameVector08->At(it.Index()).m_pBuffer;
+            szName = a_pArg->m_pNameVector->At(it.Index()).m_pBuffer;
         sName.Format("Terrain_%d", it.Index());
         ATerrainModelNode *pNode = (ATerrainModelNode *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
         pNode->m_pNext = pNode;
-        pNode->InsertAfter(&m_llModels50.m_oRoot);
+        pNode->InsertAfter(&m_llModels.m_oRoot);
         {
             TString8 sModelName(szName, 0);
             pNode->m_pModel = AModelManagerView::ms_pSingleton->CreateInstance(TString8(sModelName.m_pBuffer, 0));
-            pNode->m_pModel->m_uiFlags14 |= 4;
+            pNode->m_pModel->m_uiFlags |= 4;
         }
         AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
         TModelInstanceView *pSkeleton = pEntity->m_pModelInstance;
@@ -186,10 +186,10 @@ void ATerrainInterface::DestroyResource()
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     if (pRenderer->BeginScene() == 1)
         pRenderer->EndScene();
-    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
-    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
-    while (!m_llSections3C.IsEmpty()) {
-        ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections3C.PopFront());
+    T2SList<ATerrainSection>::Iterator it(m_llSections.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections.End());
+    while (!m_llSections.IsEmpty()) {
+        ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections.PopFront());
         ACollisionObject *pFilter = &pSection->m_oFilter2900;
         if (pFilter->m_oNode.IsLinked()) {
             pFilter->m_pList = TNULL;
@@ -199,8 +199,8 @@ void ATerrainInterface::DestroyResource()
         pSection->m_pCollisionSet28E0 = TNULL;
         delete pSection;
     }
-    while (!m_llModels50.IsEmpty()) {
-        ATerrainModelNode *pNode = static_cast<ATerrainModelNode *>(m_llModels50.PopFront());
+    while (!m_llModels.IsEmpty()) {
+        ATerrainModelNode *pNode = static_cast<ATerrainModelNode *>(m_llModels.PopFront());
         AModelManagerView::ms_pSingleton->DestroyInstance(pNode->m_pModel);
         TFree(pNode);
     }
@@ -210,13 +210,13 @@ void ATerrainInterface::DestroyResource()
 
 void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
 {
-    T2SList<ATerrainModelNode>::Iterator it(m_llModels50.Begin());
-    T2SList<ATerrainModelNode>::Iterator end(m_llModels50.End());
+    T2SList<ATerrainModelNode>::Iterator it(m_llModels.Begin());
+    T2SList<ATerrainModelNode>::Iterator end(m_llModels.End());
     while (it != end) {
         T2GenericSList::Node *pNode = it;
         if (pNode == a_pNode) {
             ATerrainModelNode *pFound = it;
-            m_llModels50.Erase(it);
+            m_llModels.Erase(it);
             AModelManagerView::ms_pSingleton->DestroyInstance(pFound->m_pModel);
             TFree(pFound);
             return;
@@ -235,7 +235,7 @@ ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity,
     TModelInstanceView *pSkeleton = a_pEntity->m_pModelInstance;
     if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_iNumMeshes > 0) {
         a_pEntity->GetFadeDistances().y = 1.0f;
-        a_pEntity->m_iFlags70 |= 5;
+        a_pEntity->m_iFlags |= 5;
         pSkeleton->m_fnPreRenderCb = PreRenderCallback;
     } else {
         TModelInstanceView *pSkeleton2 = a_pEntity->m_pModelInstance;
@@ -247,7 +247,7 @@ ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity,
     ATerrainInterface::GetSingleton()->m_bSectionsChanged = 1;
     if (a_szName2 != TNULL)
         TStringManager::String8Copy(pSection->m_sName28D0, a_szName2, 14);
-    m_llSections3C.PushBack(pSection);
+    m_llSections.PushBack(pSection);
     return pSection;
 }
 
@@ -256,8 +256,8 @@ void ATerrainInterface::UpdateSections()
     TRenderInterface::GetSingleton()->GetCurrentContext();
     if (m_bSectionsChanged == 1)
         m_bSectionsChanged = 0;
-    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
-    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
+    T2SList<ATerrainSection>::Iterator it(m_llSections.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections.End());
     while (it != end) {
         it->DisableFade();
         it++;

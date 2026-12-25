@@ -231,7 +231,7 @@ void AFrontEndMainMenuState::OnResume(AGameState *a_pPreviousState) {}
 
 TBOOL AFrontEndMainMenuState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
 {
-    if ((m_bUnk50 & 1) == 0)
+    if ((m_bStateFlags & 1) == 0)
         return TFALSE;
     m_fIdleTime = 0.0f;
     return m_pScreen == TNULL ? TFALSE : m_pScreen->ProcessCommand(a_iCommand, a_pInputEvent);
@@ -239,7 +239,7 @@ TBOOL AFrontEndMainMenuState::ProcessCommand(TINT a_iCommand, const TInputInterf
 
 TBOOL AFrontEndMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    if ((m_bUnk50 & 1) == 0)
+    if ((m_bStateFlags & 1) == 0)
         return TFALSE;
     return m_pScreen == TNULL ? TFALSE : m_pScreen->ProcessInput(a_pInputEvent);
 }

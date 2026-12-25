@@ -31,10 +31,10 @@ APropLever::APropLever()
 
 APropLever::~APropLever()
 {
-    if (m_pAnimD0 && m_pLeverAnimation) {
+    if (m_pAnimatable && m_pLeverAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pLeverAnimation);
         }
         if (m_pLeverAnimation)
@@ -51,7 +51,7 @@ void APropLever::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
     if (a_iKey == 0x71) {
         if (m_pLeverAnimation) {
-            m_pAnimD0->PlayAnimation(s_strPulled.m_oString);
+            m_pAnimatable->PlayAnimation(s_strPulled.m_oString);
             m_fUseDelay = 1.0f;
         }
         if (!m_iSwitched || !m_iTriggerOnce) {
@@ -65,7 +65,7 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
 {
     APropSwitch::ProcessParams(a_pProperties);
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         oRef->SetUVMode0();
     }
     CreateAnimations();
@@ -73,12 +73,12 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
 
 void APropLever::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pLeverAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pLeverAnimation->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pLeverAnimation->Create(&s_strPulled.m_oString, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pLeverAnimation);
     } else {
         if (m_pLeverAnimation)

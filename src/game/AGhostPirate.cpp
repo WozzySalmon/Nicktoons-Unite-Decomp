@@ -54,7 +54,7 @@ AGhostPirate::AGhostPirate()
     CreateComponents();
     ResetGhost();
 
-    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pWeapon = new AWeaponGhostCutlass();
@@ -78,7 +78,7 @@ AGhostPirate::AGhostPirate()
     pChar->m_iHealth = iTuning;
     m_iMaxHealth = iTuning;
 
-    pChar->m_pAnimD0->GetModelRef()->SetCallback(&AGhostPirate::UpdateAttachmentsCallback, this);
+    pChar->m_pAnimatable->GetModelRef()->SetCallback(&AGhostPirate::UpdateAttachmentsCallback, this);
 
     m_oComponents.m_pMotor->SetMaxSpeed(GetMotorSpeed());
 }
@@ -255,8 +255,8 @@ void AGhostPirate::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(mLocal);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 

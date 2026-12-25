@@ -165,7 +165,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
             m_fSize = fMax;
 
         TMatrix44 oMatrix;
-        m_pHolder->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
+        m_pHolder->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
         m_vPosition = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_apParticles[i]) {

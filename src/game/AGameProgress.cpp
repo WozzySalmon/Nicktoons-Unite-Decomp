@@ -17,10 +17,10 @@ void TUnk7F2402A8::Unk00()
 
 void AGameProgress::Init()
 {
-    m_aUnk00[0] = 0;
-    m_aUnk00[3] = 0;
-    m_aUnk00[1] = (TUINT16)AGameplayData::ms_pSingleton->m_pGeneral->m_iLives;
-    m_aUnk00[2] = 0;
+    m_aProgress[0] = 0;
+    m_aProgress[3] = 0;
+    m_aProgress[1] = (TUINT16)AGameplayData::ms_pSingleton->m_pGeneral->m_iLives;
+    m_aProgress[2] = 0;
     for (TINT i = 0; i < 16; i++) {
         m_auiWeapons[i] = 3;
         m_auiWeaponTimers[i] = 0;

@@ -85,7 +85,7 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
             m_fChargeAngle += a_fDeltaTime;
             TFLOAT fValue = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             TVector4 v = g_vPropPulseColour * fValue;
-            m_pAnimD0->GetModelRef()->m_vHitColour = v;
+            m_pAnimatable->GetModelRef()->m_vHitColour = v;
             return;
         }
         if (m_fChargeAngle != 0.0f) {
@@ -96,11 +96,11 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
                 return;
             }
             TVector4 v = g_vPropPulseColour * fValue;
-            m_pAnimD0->GetModelRef()->m_vHitColour = v;
+            m_pAnimatable->GetModelRef()->m_vHitColour = v;
             return;
         }
     }
-    m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+    m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
 }
 
 void APropCrockerValve::PreRenderUpdate()
@@ -151,7 +151,7 @@ void APropCrockerValve::OnIceCubeBroken()
 
     m_fUnk174 = 0.0f;
     m_iOpened = 1;
-    m_pAnimD0->SetVisible(0);
+    m_pAnimatable->SetVisible(0);
     m_iCanFreeze = 0;
     SetInHash(0);
 }

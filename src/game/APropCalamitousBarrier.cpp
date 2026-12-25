@@ -46,11 +46,11 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
-    m_pAnimD0->GetModelRef()->SetVisible(1);
-    m_pAnimD0->GetModelRef()->SetFXMaterialFlag(1);
-    if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1)
-        m_pAnimD0->GetModelRef()->SetUVWrap(0, 0);
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimatable->GetModelRef()->SetVisible(1);
+    m_pAnimatable->GetModelRef()->SetFXMaterialFlag(1);
+    if (m_pAnimatable->GetModelRef()->HasFXMaterial() == 1)
+        m_pAnimatable->GetModelRef()->SetUVWrap(0, 0);
 
     m_fFadeCycleTime = 1.0f;
     a_pProperties->GetFloat(m_fFadeCycleTime, "FadeCycleTime");
@@ -93,7 +93,7 @@ void APropCalamitousBarrier::PostCreate()
 {
     ANTWorldEntityAnimated::PostCreate();
 
-    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
+    m_pAnimatable->GetModelRef()->SetMatrix(GetTransform());
     for (TINT i = 0; i < 3; i++) {
         if (m_aModels19C[i])
             m_aModels19C[i]->SetMatrix(GetTransform());
@@ -143,11 +143,11 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
         if (fAlpha > fMaxAlpha)
             fAlpha = fMaxAlpha;
 
-        m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
-        m_pAnimD0->GetModelRef()->SetOpacity(fAlpha);
-        if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1) {
+        m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
+        m_pAnimatable->GetModelRef()->SetOpacity(fAlpha);
+        if (m_pAnimatable->GetModelRef()->HasFXMaterial() == 1) {
             m_oScroll.Update(a_fDeltaTime);
-            m_pAnimD0->GetModelRef()->SetFXMeshValues(m_oScroll.m_fValue1, 0, m_oScroll.GetValue2(), 0);
+            m_pAnimatable->GetModelRef()->SetFXMeshValues(m_oScroll.m_fValue1, 0, m_oScroll.GetValue2(), 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {

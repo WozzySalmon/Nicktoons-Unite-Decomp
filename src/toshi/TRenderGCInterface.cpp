@@ -59,8 +59,8 @@ TUnk7F2B0E04 *TRenderGCInterface::CreateUnknown(const TCHAR *a_szName, TINT a_iU
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oMode6A0.m_ui04 = g_oVideoMode.m_uUnk1C;
-    m_oMode6A0.m_ui00 = g_oVideoMode.m_uUnk18;
+    m_oMode6A0.m_uiHeight = g_oVideoMode.m_uFrameBufferHeight;
+    m_oMode6A0.m_uiWidth = g_oVideoMode.m_uFrameBufferWidth;
     m_bDisplayCreated = TTRUE;
     return 1;
 }

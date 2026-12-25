@@ -39,11 +39,11 @@ APropBubblePlatform::APropBubblePlatform()
     m_pTramp = TNULL;
     m_iLoop = 0;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetFXMaterialFlag(1);
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->Unk7F05D0AC();
     }
 }
@@ -58,7 +58,7 @@ void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
     if (g_strMat != *pName)
         return;
-    if (m_iUnk170 != 1)
+    if (m_iTriggered != 1)
         return;
     m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
     Bounce();
@@ -66,9 +66,9 @@ void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
 
 void APropBubblePlatform::Bounce()
 {
-    if (m_pAnimD0->IsPlayingAnimation(g_strAnimIdle) || m_pAnimD0->IsAnimationDone(g_strAnimMove)) {
-        m_pAnimD0->KillAllAnimations();
-        m_pAnimD0->PlayAnimation(g_strAnimBounce);
+    if (m_pAnimatable->IsPlayingAnimation(g_strAnimIdle) || m_pAnimatable->IsAnimationDone(g_strAnimMove)) {
+        m_pAnimatable->KillAllAnimations();
+        m_pAnimatable->PlayAnimation(g_strAnimBounce);
     }
 }
 
@@ -76,7 +76,7 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     APropPlatform::ProcessParams(a_pProperties);
 
-    m_pTramp = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
+    m_pTramp = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimatable->GetModelRef()->GetModelName(), TNULL), this);
     m_pTramp->m_fBounceSpeed = 1.0f;
     m_pTramp->SetVisible(0);
     SetHalfSize(s_vAPropBubblePlatformUnk);
@@ -84,9 +84,9 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 
 void APropBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk170 == 0) {
-        m_iUnk170 = 1;
-        m_pAnimD0->PlayAnimation(g_strAnimMove);
+    if (m_iTriggered == 0) {
+        m_iTriggered = 1;
+        m_pAnimatable->PlayAnimation(g_strAnimMove);
     }
 }
 
@@ -94,10 +94,10 @@ void APropBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Tick(a_fDeltaTime);
     m_pTramp->Tick(a_fDeltaTime);
-    TBOOL bPlaying = (m_pAnimD0->m_oAnimations.GetMainAnimation() != 0);
+    TBOOL bPlaying = (m_pAnimatable->m_oAnimations.GetMainAnimation() != 0);
     if (bPlaying == 0) {
-        m_pAnimD0->KillAllAnimations();
-        m_pAnimD0->PlayAnimation(g_strAnimIdle);
+        m_pAnimatable->KillAllAnimations();
+        m_pAnimatable->PlayAnimation(g_strAnimIdle);
     }
 }
 

@@ -30,12 +30,12 @@ public:
     void SetAnswer(TINT a_iUnk);
     void OpenSaveState();
 
-    TINT m_iUnk50;           // 0x50: 13
+    TINT m_iPanelAnswer;           // 0x50: 13
     TINT m_iUnk54;           // 0x54
     AGameProgress m_oUnk58;   // 0x58..0x8F
     TINT m_iSaveSlot;           // 0x90: g_oTheApp's word at 0x70
     TINT m_iUnk94;           // 0x94
-    TINT m_iUnk98;           // 0x98: the constructor's second argument
+    TINT m_iSucceeded;           // 0x98: the constructor's second argument
     AGoddardSaveState *m_pSaveState; // 0x9C
     TINT m_iAnswer;           // 0xA0: 1 or 2, set by SetAnswer
     TINT m_iUnkA4;           // 0xA4: unknown (AWeaponUpgradeState allocates 0xA8)

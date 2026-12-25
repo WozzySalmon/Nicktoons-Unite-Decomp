@@ -7,14 +7,13 @@
 #include "game/APlatformPosition.h"
 #include "game/APlatformStopData.h"
 
-// The 0xC-byte scalar group at APropPlatform's 0x1D4. Its out-of-line
-// constructor (it returns this) clears the three words in the order 8, 0, 4.
-struct TUnk7F15039CGroup {
-    TINT m_iUnk1D4; // 0x0
-    TINT m_iUnk1D8; // 0x4
-    TINT m_iUnk1DC; // 0x8
+// On which axes a platform's step has reached its goal (StepTowards).
+struct AAxisArrival {
+    TINT m_iX; // 0x0
+    TINT m_iY; // 0x4
+    TINT m_iZ; // 0x8
 
-    TUnk7F15039CGroup();
+    AAxisArrival();
 };
 
 // A moving platform (0x260 bytes). The field layout is main's: every word
@@ -69,7 +68,7 @@ public:
     // the link.
     TVector4 GetMoveTarget() const TSTRIPPED;
 
-    TINT m_iUnk170;           // 0x170
+    TINT m_iTriggered;           // 0x170
     TINT m_iLoop;           // 0x174
     TINT m_iSnap;           // 0x178
     TUINT8 m_aUnk17C[4];      // 0x17C
@@ -82,7 +81,7 @@ public:
     TVector4 m_vMoveFrom;       // 0x1B0
     TVector4 m_vMoveTo;       // 0x1C0
     TINT m_iMoveMode;           // 0x1D0
-    TUnk7F15039CGroup m_oUnk1D4; // 0x1D4
+    AAxisArrival m_oArrived; // 0x1D4
     TVector4 m_vStep;       // 0x1E0
     TINT m_iUnk1F0;           // 0x1F0
     TINT m_iNumSteps;           // 0x1F4
@@ -114,11 +113,5 @@ inline TVector4 APropPlatform::GetMoveTarget() const
 {
     return m_vMoveTo;
 }
-
-// Compatibility: keep direct member names for code that accesses the 0x1D4
-// group as flat APropPlatform members.
-#define m_iUnk1D4 m_oUnk1D4.m_iUnk1D4
-#define m_iUnk1D8 m_oUnk1D4.m_iUnk1D8
-#define m_iUnk1DC m_oUnk1D4.m_iUnk1DC
 
 #endif

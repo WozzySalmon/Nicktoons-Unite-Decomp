@@ -67,7 +67,7 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
-    if (g_oTheApp.m_unk78 == 0)
+    if (g_oTheApp.m_iPaused == 0)
         pSkeleton->UpdateState();
     a_pData->m_pModel->RunCallback();
     TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
@@ -79,7 +79,7 @@ void RenderSkinInTwoPasses(TModelInstance *a_pInstance, ASkinRenderData *a_pData
     TMesh *pMesh;
     TMaterial *apMaterials[8];
     TMaterial *pFirstMaterial = g_pSkinMaterial;
-    TMaterial *pSecondMaterial = (TMaterial *)a_pData->m_pModel->m_aiUnk98[0];
+    TMaterial *pSecondMaterial = (TMaterial *)a_pData->m_pModel->m_aiStages[0];
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         pMesh = rLOD.ppMeshes[i];
         apMaterials[i] = pMesh->m_pMaterial;
@@ -142,7 +142,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
-    if (g_oTheApp.m_unk78 == 0)
+    if (g_oTheApp.m_iPaused == 0)
         pSkeleton->UpdateState();
     a_pData->m_pModel->RunCallback();
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
@@ -237,14 +237,14 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
     if (rLOD.iNumMeshes != 0)
         bWorld = rLOD.ppMeshes[0]->IsExactly(&AWorldMeshHAL::ms_oClass);
     if (bWorld) {
-        ((AWorldMeshHAL *)rLOD.ppMeshes[0])->m_bUnk18 |= 1;
+        ((AWorldMeshHAL *)rLOD.ppMeshes[0])->m_bNoCulling |= 1;
     } else if (rLOD.ppMeshes[0]->IsExactly(&ASkinMeshHAL::ms_oClass)) {
         bSkin = TTRUE;
     } else if (rLOD.ppMeshes[0]->IsExactly(&AFXMeshHAL::ms_oClass)) {
         bEffects = TTRUE;
     }
 
-    TINT iMaterial = a_pData->m_pModel->m_aiUnk98[4];
+    TINT iMaterial = a_pData->m_pModel->m_aiStages[4];
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         if (bSkin) {
             ASkinMeshHAL *pMesh = (ASkinMeshHAL *)rLOD.ppMeshes[i];
@@ -255,11 +255,11 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
             AModelInstance *pInstance = a_pData->m_pModel;
             AFXMeshHAL *pMesh = (AFXMeshHAL *)rLOD.ppMeshes[i];
             TBOOL bBlend = TTRUE;
-            if (pInstance->m_aiUnk98[4] == pInstance->m_aiUnk98[5])
+            if (pInstance->m_aiStages[4] == pInstance->m_aiStages[5])
                 bBlend = TFALSE;
             if (bBlend) {
                 AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)GetMeshMaterial(pMesh, iMaterial);
-                TMaterial *pNext = GetMeshMaterial(pMesh, pInstance->m_aiUnk98[5]);
+                TMaterial *pNext = GetMeshMaterial(pMesh, pInstance->m_aiStages[5]);
                 if (pMaterial && pNext) {
                     pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
                     pInstance = a_pData->m_pModel;

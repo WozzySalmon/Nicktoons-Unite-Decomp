@@ -19,11 +19,11 @@ extern TPString8 g_strVladFastMissileTrail;
 TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
-    : AProjectile(0x14), m_iHasHit(0), m_iUnk44(0), m_pParticle(TNULL), m_pEffect(TNULL),
+    : AProjectile(0x14), m_iHasHit(0), m_iShotKind(0), m_pParticle(TNULL), m_pEffect(TNULL),
       m_oShadow(this, 0xFFD3FCFF, 5.0f),
       m_oPulse(g_pBossData->m_pEffects->m_fFistMissilePulse, g_pBossData->m_pEffects->m_fFistMissilePulsePull, 30.0f),
       m_pTrail(TNULL),
-      m_oHelper80(0, 0x51, &g_strShockwaveVlad, &g_strDustRingVlad, -0x93,
+      m_oShockwave(0, 0x51, &g_strShockwaveVlad, &g_strDustRingVlad, -0x93,
                   g_pBossData->m_pEffects->m_fUnk50),
       m_iHitSound(-1)
 {
@@ -73,8 +73,8 @@ void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
         Finish();
         return;
     }
-    m_iUnk44 = a_iUnk44;
-    m_oHelper80.SetEffectOwner(a_iUnk44);
+    m_iShotKind = a_iUnk44;
+    m_oShockwave.SetEffectOwner(a_iUnk44);
 }
 
 void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)
@@ -89,7 +89,7 @@ void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileVladFastAttackMissile::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
-    AMissileEffect *pHelper80 = &m_oHelper80;
+    AMissileEffect *pHelper80 = &m_oShockwave;
     pHelper80->Update(a_fDeltaTime);
 
     TINT iFlag = 1;
@@ -116,7 +116,7 @@ void AProjectileVladFastAttackMissile::StopEffects()
         m_pTrail->StopEmitting(0, 1);
         m_pTrail = TNULL;
     }
-    m_iUnk44 = 0;
+    m_iShotKind = 0;
 }
 
 void AProjectileVladFastAttackMissile::OnLifeTimeEnd()
@@ -148,7 +148,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
         TVector4 vHit = vOld + vDelta * fLength;
         AParticleManager::ms_pSingleton->StartEffect(g_strExplosionVlad, vHit, TVector4::VEC_NEGY, TTRUE);
-        m_oHelper80.StartShot(vHit, 0, 1.0f);
+        m_oShockwave.StartShot(vHit, 0, 1.0f);
         if (m_iHitSound != -1)
             ASoundManager::ms_pSingleton->PlayCue3D(m_iHitSound, vHit.AsVector3(), -1.0f);
         m_iHasHit = 1;

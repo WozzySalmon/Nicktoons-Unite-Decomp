@@ -189,7 +189,7 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
 void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     StopBeam(0);
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
     m_iState1E0 = 0;
     TriggerGeneratorTargets();
     SetVisible(0);
@@ -229,7 +229,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
             m_fChargeAngle += a_fDeltaTime;
             TFLOAT fScale = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             TVector4 vScale = g_vPropPulseColour * fScale;
-            m_pAnimD0->GetModelRef()->SetUnk50(vScale);
+            m_pAnimatable->GetModelRef()->SetUnk50(vScale);
         } else if (m_fChargeAngle != 0.0f) {
             m_fChargeAngle += a_fDeltaTime;
             TFLOAT fScale = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
@@ -237,13 +237,13 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
                 m_fChargeAngle = 0.0f;
             } else {
                 TVector4 vScale = g_vPropPulseColour * fScale;
-                m_pAnimD0->GetModelRef()->SetUnk50(vScale);
+                m_pAnimatable->GetModelRef()->SetUnk50(vScale);
             }
         } else {
-            m_pAnimD0->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
+            m_pAnimatable->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
         }
     } else {
-        m_pAnimD0->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
+        m_pAnimatable->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
         m_fChargeAngle = 0.0f;
     }
     if (m_iState1E0 == 0)
@@ -297,7 +297,7 @@ void APropGeneratorMain::OnFrozen(TINT a_iUnk)
     if (a_iUnk == 1) {
         m_iState1E0 = 3;
         StopBeam(0);
-        m_pAnimD0->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         m_apTargets170[m_iIndex1F8]->SetHurtsOnTouch(TUnk7F16810C_0);
         SetTargetsShielded(0);
         if (m_apBarriers190[m_iIndex1F8])
@@ -306,7 +306,7 @@ void APropGeneratorMain::OnFrozen(TINT a_iUnk)
         SetTargetsShielded(1);
         if (m_iState1E0 != 0) {
             m_iState1E0 = 2;
-            m_pAnimD0->PlayAnimation(m_strDefaultAnimation);
+            m_pAnimatable->PlayAnimation(m_strDefaultAnimation);
             SetFastCycle(1);
         }
     }
@@ -581,9 +581,9 @@ void APropGeneratorMain::AimBeam()
         m_pModel1B4->SetVisible(1);
     }
 
-    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("locator_02"));
+    TINT iBone = m_pAnimatable->GetModelRef()->GetBone(TString8("locator_02"));
     TMatrix44 mBone = TMatrix44::IDENTITY;
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(iBone, mBone);
     mFrame.GetTranslation() = mBone.GetTranslation();
     if (m_pModel1B8) {
         m_pModel1B8->SetPosition(mFrame.GetTranslation());
@@ -613,8 +613,8 @@ void APropGeneratorMain::AimBeam()
         m_pModel1C0->SetMatrix(mFrame);
         m_pModel1C0->SetVisible(1);
     }
-    iBone = pTarget->m_pAnimD0->GetModelRef()->GetBone(TString8("locator_01"));
-    pTarget->m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
+    iBone = pTarget->m_pAnimatable->GetModelRef()->GetBone(TString8("locator_01"));
+    pTarget->m_pAnimatable->GetModelRef()->GetBoneMatrix(iBone, mBone);
     mFrame.GetTranslation() = mBone.GetTranslation();
     if (m_pModel1C8) {
         m_pModel1C8->SetMatrix(mFrame);

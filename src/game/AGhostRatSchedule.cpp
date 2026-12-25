@@ -83,7 +83,7 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
                     ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0);
     }
     case 0x0F: {
-        m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fMinHiddenTime, g_pGhostRatData->m_fMaxHiddenTime);
+        m_fHiddenTimeLeft = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fMinHiddenTime, g_pGhostRatData->m_fMaxHiddenTime);
         ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->SetPhasedOut(0);
         break;
     }
@@ -115,8 +115,8 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x0F:
         if (m_pManager->GetTaskTimeLimit() == 0.0f) {
-            m_fUnk58 -= a_fDeltaTime;
-            if (m_fUnk58 > 0.0f)
+            m_fHiddenTimeLeft -= a_fDeltaTime;
+            if (m_fHiddenTimeLeft > 0.0f)
                 return;
             OnTaskFinished(a_iUnk, TFALSE);
             return;

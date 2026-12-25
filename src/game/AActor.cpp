@@ -45,21 +45,21 @@ TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
     void *pFound = pManager->FindType(&strName);
 
     if (pFound == TNULL) {
-        m_pAnimD0 = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rString.m_pBuffer, (TINT)this, 0);
-        if (m_pAnimD0 == TNULL)
+        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rString.m_pBuffer, (TINT)this, 0);
+        if (m_pAnimatable == TNULL)
             return TFALSE;
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
+        m_oEventListener.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     } else {
-        m_pAnimD0 = pManager->CreateObjectFromType(pFound, (TINT)this, 0);
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
+        m_pAnimatable = pManager->CreateObjectFromType(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
+        m_oEventListener.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }
 
     m_iEntityId = a_iId;
     SetVisible(0);
-    m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
-    m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
+    m_pAnimatable->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_oListener.Connect(&m_pAnimatable->m_oEventEmitter, this, AnimationEventCallback, 0);
     return TTRUE;
 }
 
@@ -92,8 +92,8 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
         a_pBreakpoint->m_strName.GetPtr() != g_strShoot.GetPtr())
         return;
 
-    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_hand"));
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, oMatrix);
+    TINT iBone = m_pAnimatable->GetModelRef()->GetBone(TString8("c_r_hand"));
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(iBone, oMatrix);
 
     vPosition = oMatrix.GetTranslation();
     vDirection.Set(oMatrix.AsBasisVector3(BASISVECTOR_UP));

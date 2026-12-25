@@ -104,7 +104,7 @@ void AStaticMesh::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
     ((TModelSceneObject *)m_pModelInstance->m_pSceneObject)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vScale);
     a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pRotation);
-    a_rOut.GetTranslation() = m_pTranslation->m_vUnk00;
+    a_rOut.GetTranslation() = m_pTranslation->m_vPosition;
     a_rOut.Multiply(mBone);
 }
 
@@ -186,7 +186,7 @@ void AStaticMeshManager::UpdateMeshes()
             if (pMesh->m_iVisible != 0 && pMesh->m_iVisibility != 0) {
                 TMatrix44 mTransform;
                 mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pRotation);
-                mTransform.GetTranslation() = pMesh->m_pTranslation->m_vUnk00;
+                mTransform.GetTranslation() = pMesh->m_pTranslation->m_vPosition;
                 pMesh->m_pModelInstance->SetMatrix(mTransform);
                 pMesh->m_pModelInstance->SetVisible(1);
                 pMesh->m_pModelInstance->SetScale(pMesh->m_vScale);

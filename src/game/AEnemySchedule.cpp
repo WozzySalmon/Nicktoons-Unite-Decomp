@@ -344,7 +344,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(0x23, 0);
             return;
         }
-        GetEnemy()->m_pAnimD0->KillAllAnimations();
+        GetEnemy()->m_pAnimatable->KillAllAnimations();
         return;
     case 0x26:
         if ((GetEnemy()->m_fStunTimeLeft > 0.0f || GetEnemy()->IsHitAnimationDone()) && !GetEnemy()->IsDead())

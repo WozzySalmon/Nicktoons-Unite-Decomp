@@ -204,7 +204,7 @@ void AProjectileFlare::SpawnExplosion()
         AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(
             0xC, m_vPosition, TVector4::VEC_ZERO);
         if (pProjectile)
-            pProjectile->m_pUnk40 = m_pShooter;
+            pProjectile->m_pShooter = m_pShooter;
     }
 }
 

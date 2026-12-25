@@ -24,7 +24,7 @@ TPString8Static g_oAWeaponFreezeRayName = "timmyfreeze";
 extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
 
 AWeaponFreezeRay::AWeaponFreezeRay()
-    : m_pEffect20(TNULL), m_iVisible(0)
+    : m_pEffect(TNULL), m_iVisible(0)
 {
     m_pAnimatable = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
     m_pAnimatable->GetModelRef()->Unk7F05D0AC();
@@ -82,11 +82,11 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
     if (a_bUnk) {
         TMatrix44 oMatrix;
         m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
-        m_pEffect20 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+        m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             g_strGloveSnowflake, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
-    } else if (m_pEffect20) {
-        m_pEffect20->StopEmitting(0, 1);
-        m_pEffect20 = TNULL;
+    } else if (m_pEffect) {
+        m_pEffect->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
 }
 
@@ -95,8 +95,8 @@ void AWeaponFreezeRay::UpdateAttachments()
     TMatrix44 oMatrix;
     m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
-    if (m_pEffect20)
-        m_pEffect20->SetPosition(vPosition);
+    if (m_pEffect)
+        m_pEffect->SetPosition(vPosition);
     m_pGlowModel->SetPosition(vPosition);
     m_pGlowModel->UpdateBillboard();
     TMatrix44 oModelMatrix;

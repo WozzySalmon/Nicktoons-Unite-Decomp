@@ -16,7 +16,7 @@ public:
 
     ANTCharEntity *m_pOwner; // 0xCC
     TINT m_iIndex;           // 0xD0
-    TINT m_iUnkD4;           // 0xD4
+    TINT m_iWarnWhenLow;           // 0xD4
 };
 
 #endif

@@ -71,7 +71,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(1);
         (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_iCanRage = 1;
-        (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_fMoveSpeed = AGhostPirateData::ms_pSingleton->m_fUnk14;
+        (static_cast<AGhostPirateOwnerView *>(m_pOwner))->m_fMoveSpeed = AGhostPirateData::ms_pSingleton->m_fRageSpeed;
         TVector4 vPoint;
         if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0) {
             m_fAttackTimeLeft = GetRepathTime();

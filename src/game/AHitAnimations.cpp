@@ -77,7 +77,7 @@ void AHitAnimations::Update(TFLOAT a_fDeltaTime)
         rChar.m_iKnockbackKind = 0;
         return;
     }
-    if (m_pOwner->m_pAnimD0 == TNULL)
+    if (m_pOwner->m_pAnimatable == TNULL)
         return;
     if (GetEnded() != 1)
         return;
@@ -114,7 +114,7 @@ TBOOL AHitAnimations::Select(TINT a_iKind, TINT a_iSide)
     if (m_apAnims[a_iSide][a_iKind] != TNULL)
         return TTRUE;
     m_apAnims[a_iSide][a_iKind] = &g_oNoHitAnimations;
-    AAnimatableObject *pAnim = m_pOwner->m_pAnimD0;
+    AAnimatableObject *pAnim = m_pOwner->m_pAnimatable;
     if (pAnim != TNULL) {
         AHitAnimationSet *pSet = g_apHitAnimationSets[a_iSide][a_iKind];
         TINT iFound = -1;
@@ -143,7 +143,7 @@ void AHitAnimations::Play()
 {
     AHitAnimationNames *pAnims = m_apAnims[m_iSide][m_iKind];
     if (pAnims->m_iCount > m_iPart) {
-        m_pOwner->m_pAnimD0->PlayAnimation(pAnims->m_ppNames[m_iPart]->m_oString);
+        m_pOwner->m_pAnimatable->PlayAnimation(pAnims->m_ppNames[m_iPart]->m_oString);
         m_iPartEnded = 0;
     }
 }

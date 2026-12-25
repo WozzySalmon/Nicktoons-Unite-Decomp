@@ -101,8 +101,8 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
         else if (fAngle < -0.05f)
             PlayLoopingAnimation(s_strAGhostRatTurnLeft.m_oString);
         else {
-            pChar->m_pAnimD0->StopAnimation(s_strAGhostRatTurnRight.m_oString);
-            pChar->m_pAnimD0->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
+            pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnRight.m_oString);
+            pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
         }
     }
 
@@ -198,8 +198,8 @@ void AGhostRat::PlayStateAnimation(TINT a_iUnk)
     case 2:
     case 0x83: {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        pChar->m_pAnimD0->StopAnimation(s_strAGhostRatTurnRight.m_oString);
-        pChar->m_pAnimD0->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
+        pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnRight.m_oString);
+        pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
         AEnemy::PlayStateAnimation(a_iUnk);
         break;
     }

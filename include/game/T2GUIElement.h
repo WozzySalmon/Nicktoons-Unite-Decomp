@@ -185,7 +185,7 @@ public:
     TFLOAT m_fAlphaSpeed;       // 0x80: walk-bar scale
     TFLOAT m_fAlphaDelay;       // 0x84: walk-bar scale
     TUINT8 m_aUnk88[0xC]; // 0x88..0x93
-    TINT m_iUnk94;        // 0x94: colour index
+    TINT m_iColourIndex;        // 0x94: colour index
 };
 
 // A GUI element with 9 more slots (0x58 bytes, in game/Unk7F037D6C.cpp:

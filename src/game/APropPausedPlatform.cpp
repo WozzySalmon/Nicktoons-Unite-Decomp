@@ -19,14 +19,14 @@ APropPausedPlatform::~APropPausedPlatform()
 
 void APropPausedPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    m_iUnk170 = 1;
+    m_iTriggered = 1;
 }
 
 void APropPausedPlatform::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (m_iUnk170 != 1)
+    if (m_iTriggered != 1)
         return;
 
     if (m_iMoving == 0) {
@@ -40,17 +40,17 @@ void APropPausedPlatform::Tick(TFLOAT a_fDeltaTime)
 
         if (m_iLiftState == 0) {
             if (m_iEntry < m_oEntries.Size() - 1) {
-                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
-                m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
+                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oPosition.m_oPos;
+                m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oPosition.m_oPos;
                 GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
-                            m_oEntries.Data()[m_iEntry - 1].m_af20[0]);
+                            m_oEntries.Data()[m_iEntry - 1].m_afValues[0]);
             }
         } else if (m_iLiftState == 1) {
             if (m_iEntry > 0) {
-                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
-                m_vMoveTo = m_oEntries.Data()[--m_iEntry].m_oUnk10.m_oPos;
+                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oPosition.m_oPos;
+                m_vMoveTo = m_oEntries.Data()[--m_iEntry].m_oPosition.m_oPos;
                 GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
-                            m_oEntries.Data()[m_iEntry + 1].m_af20[0]);
+                            m_oEntries.Data()[m_iEntry + 1].m_afValues[0]);
             }
         }
     }
@@ -62,6 +62,6 @@ void APropPausedPlatform::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iMoving == 0 && ATriggerUtil::GetFirstTarget() != TNULL) {
         ATriggerUtil::GetFirstTarget()->OnTriggered(this, TNULL);
-        m_iUnk170 = 0;
+        m_iTriggered = 0;
     }
 }

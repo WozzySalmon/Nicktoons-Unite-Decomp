@@ -350,15 +350,15 @@ public:
     TFLOAT m_fFadeOutDelay;              // 0x1C
     TFLOAT m_fHeightScale;              // 0x20
     TINT m_iCharacter;                // 0x24
-    AGUIFadingText *m_pElement28;   // 0x28
+    AGUIFadingText *m_pText;   // 0x28
     TINT m_iMarkerShown;                // 0x2C
     TINT m_iTextShown;                // 0x30
     TINT m_iArrowShown;                // 0x34
     TINT m_iUnk38;                // 0x38
     AMarkerBounds *m_pArrowRect;   // 0x3C: set by the owner
     AMarkerBounds *m_pSecondArrowRect;   // 0x40
-    AGUIPicture *m_pElement44;  // 0x44
-    AGUIPicture *m_pElement48;  // 0x48
+    AGUIPicture *m_pPicture1;  // 0x44
+    AGUIPicture *m_pPicture2;  // 0x48
     const TINT *m_piArrowLayout;        // 0x4C: [0] an offset, [2] the scroll limit
     TINT m_iBobDirection;                // 0x50
     TINT m_iBobOffset;                // 0x54

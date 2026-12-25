@@ -56,8 +56,8 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
 {
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
-    m_iSpineBone = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine1", 0));
-    m_iHeadBone = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", 0));
+    m_iSpineBone = pEntity->m_pAnimatable->GetModelRef()->GetBone(TString8("c_spine1", 0));
+    m_iHeadBone = pEntity->m_pAnimatable->GetModelRef()->GetBone(TString8("c_head", 0));
     m_fSavedSpeed = pEntity->m_fMoveSpeed;
     m_pEntity = a_pEntity;
 }
@@ -243,7 +243,7 @@ void AWeaponQuarterBackGear::SetEquipped(TINT a_iUnk)
 
 void AWeaponQuarterBackGear::PlayWearAnimation(TINT a_iUnk)
 {
-    AAnimatableObject *pAnim = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0;
+    AAnimatableObject *pAnim = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable;
     if (a_iUnk == 1) {
         pAnim->PlayAnimation(g_strQBackHair);
         return;
@@ -257,22 +257,22 @@ void AWeaponQuarterBackGear::UpdateHelmet()
     TMatrix44 mBone, mLocal, mOut;
 
     {
-        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef();
         ref->GetBoneLocalMatrix(m_iHeadBone, mBone);
     }
     {
-        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef();
         ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
     m_pHelmet->SetMatrix(mOut);
 
     {
-        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef();
         ref->GetBoneLocalMatrix(m_iSpineBone, mBone);
     }
     {
-        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef();
         ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
@@ -295,7 +295,7 @@ TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
     if (m_pEntity != TNULL && ((APlayerEntity *)m_pEntity)->m_iWeapon == 2) {
         TBOOL bUnk = TFALSE;
         if (((APlayerEntity *)m_pEntity)->m_iInfiniteEnergy != 0 ||
-            ((APlayerEntity *)m_pEntity)->m_iUnk2E8 != 0 || g_iInfinitePower != 0)
+            ((APlayerEntity *)m_pEntity)->m_iFreeEnergy != 0 || g_iInfinitePower != 0)
             bUnk = TTRUE;
         if (bUnk == TFALSE) {
             TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iEnergy + ((APlayerEntity *)m_pEntity)->m_iPendingEnergy <= 0;

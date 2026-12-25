@@ -134,11 +134,11 @@ public:
     void RemoveAllTypes();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
-    T2DList<AAnimatableObject> m_oList04; // 0x4: the object's node is at +4
-    T2DList<AAnimatableObjectType> m_oList0C;      // 0xC
+    T2DList<AAnimatableObject> m_oObjects; // 0x4: the object's node is at +4
+    T2DList<AAnimatableObjectType> m_oTypes;      // 0xC
     TINT m_iPaused;            // 0x14, set from AApplication::SetUnk78
-    TTRB *m_pTrb18;           // 0x18
-    Data *m_pMain1C; // 0x1C, the TRB symbol "Main"
+    TTRB *m_pDataTRB;           // 0x18
+    Data *m_pData; // 0x1C, the TRB symbol "Main"
 };
 class AMoviePlayerView { // base of ABINKMoviePlayerView (constructor fn_7F051598); vtable at 0x20
 public:
@@ -189,14 +189,14 @@ public:
     // is set.
     TINT16 GetLevel()
     {
-        TINT iLevel = m_aUnk00[2];
+        TINT iLevel = m_aProgress[2];
         if (iLevel & 0x8000)
             iLevel = 0;
-        m_aUnk00[2] = iLevel;
+        m_aProgress[2] = iLevel;
         return iLevel;
     }
 
-    TUINT16 m_aUnk00[4];
+    TUINT16 m_aProgress[4];
     TUINT8 m_auiWeapons[0x10];    // 0x08..0x17: weapon state bytes
     TUINT16 m_auiWeaponTimers[0x10]; // 0x18..0x37: weapon timers
 };
@@ -371,11 +371,11 @@ public:
     AParticleManager *m_pParticles;
     ACameraManager *m_pCameras;
     ARandom *m_pRandom;
-    AInputMapManagerStartView *m_pUnk3C;
+    AInputMapManagerStartView *m_pInputMaps;
     AModelManager *m_pModels;
     AEntityHash *m_pEntityHash;
     ASoundManagerStartView *m_pSoundManager;
-    ASoundBankLoaderView *m_pUnk4C;
+    ASoundBankLoaderView *m_pSoundBankLoader;
     AAnimatableObjectManager *m_pAnimatables;
     AHudElementManager *m_pHudElements;
     AGameStateController *m_pGameStates;
@@ -385,7 +385,7 @@ public:
     ASaveFile *m_pSaveFile;
     AGameProgress *m_pProgress;
     TINT m_iSaveSlot;
-    TINT m_unk74, m_unk78, m_iInitialised;
+    TINT m_iInGame, m_iPaused, m_iInitialised;
     TFLOAT m_fMaxFrameTime;  // the longest frame time OnUpdate passes on
     TFLOAT m_fTotalTime; // not set by the constructor
     TINT m_unk88, m_iWidth, m_iHeight, m_iFullscreen, m_iView, m_iScripted, m_iScript;
@@ -393,7 +393,7 @@ public:
     TString8 m_strScriptName; // set by -script: the script's file name without folder and extension
     TINT m_iPR, m_iStartLevel, m_iFontLibrary, m_iDialogLibrary, m_iHudLibrary;
     ADebugDisplay *m_pDebugDisplay;
-    TGenericListener m_unkD4;
+    TGenericListener m_oKernelListener;
 };
 
 extern AApplication g_oTheApp;

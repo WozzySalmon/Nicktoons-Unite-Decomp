@@ -31,7 +31,7 @@ public:
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    ANTWorldEntityAnimated *m_pOwner40; // 0x40
+    ANTWorldEntityAnimated *m_pShooter; // 0x40
     AParticleSystemGeneric *m_pEffect;             // 0x44: the particle effect
     AParticle *m_apParticles[2];            // 0x48, 0x4C: the particles it emits
     TINT m_iHeld;                      // 0x50: 1 while it follows the owner's bone

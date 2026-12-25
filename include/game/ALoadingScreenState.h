@@ -33,7 +33,7 @@ struct ALoadingScreenParams {
 class ANextWorldStateView : public TObject {
 public:
     TUINT8 m_aUnk04[0x54];
-    ALevelWorld *m_pUnk58; // 0x58
+    ALevelWorld *m_pOldWorld; // 0x58
 };
 
 // The GUI system is ALetterBoxHudElement.h's AGUISystemView.
@@ -143,23 +143,23 @@ public:
     ALevelWorld *m_pLevelWorld;         // 0x58
     ALoadingScreenParams m_oLoadParams;           // 0x5C
     TINT m_iCreatesPlayers;                      // 0xAC
-    TClass *m_pClassB0;                 // 0xB0
-    AGUIBackdrop *m_pPictureB4;         // 0xB4
-    T2GUIRectangle *m_pIconB8;         // 0xB8
+    TClass *m_pNextClass;                 // 0xB0
+    AGUIBackdrop *m_pBackdrop;         // 0xB4
+    T2GUIRectangle *m_pIcon1;         // 0xB8
     T2GUIRectangle *m_pIconBC;         // 0xBC
-    T2GUIRectangle *m_pIconC0;         // 0xC0
+    T2GUIRectangle *m_pIcon2;         // 0xC0
     TINT m_iTextureLibrary;                      // 0xC4
-    T2GUITextureSection *m_pEntryC8;   // 0xC8
+    T2GUITextureSection *m_pIconSection;   // 0xC8
     T2GUITextureSection *m_pEntryCC;   // 0xCC: the first icon's texture section
-    T2GUITextBox *m_pTextD0;         // 0xD0
-    T2GUITextBox *m_pTextD4;         // 0xD4
-    TINT m_iSavedFlagD0;                      // 0xD8
+    T2GUITextBox *m_pNameText;         // 0xD0
+    T2GUITextBox *m_pHintText;         // 0xD4
+    TINT m_iSavedFlag;                      // 0xD8
     TINT m_iSavedJoinMode;                      // 0xDC
 };
 
 inline ALoadingScreenState::ALoadingScreenState()
 {
-    m_pClassB0 = TNULL;
+    m_pNextClass = TNULL;
 }
 
 #endif

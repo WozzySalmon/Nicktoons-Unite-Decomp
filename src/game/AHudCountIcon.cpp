@@ -71,7 +71,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pPictureHolder = TNULL;
     m_oCounter.SetTarget(a_iUnk);
     m_oCounter.m_iSound = -1;
-    m_oCounter.m_iUnk50 = 1;
+    m_oCounter.m_iRunning = 1;
     m_oCounter.m_fShown = 0.0f;
     m_oCounter.m_pFont = TNULL;
     AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pMenu;
@@ -196,9 +196,9 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         }
     } else {
         SetCountSound(0);
-        if (m_oCounter.m_iUnk50 == 1) {
+        if (m_oCounter.m_iRunning == 1) {
             ASoundManager::ms_pSingleton->PlayCue(3);
-            m_oCounter.m_iUnk50 = 0;
+            m_oCounter.m_iRunning = 0;
         }
     }
     AGUIFader::Tick(a_fDeltaTime);

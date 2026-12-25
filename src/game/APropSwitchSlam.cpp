@@ -27,10 +27,10 @@ APropSwitchSlam::APropSwitchSlam()
 
 APropSwitchSlam::~APropSwitchSlam()
 {
-    if (m_pAnimD0 && m_pSlamAnimation) {
+    if (m_pAnimatable && m_pSlamAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pSlamAnimation);
         }
         if (m_pSlamAnimation)
@@ -48,7 +48,7 @@ void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
     case 0x2A:
     case 0x2B:
         if (m_pSlamAnimation)
-            m_pAnimD0->PlayAnimation(g_strHit);
+            m_pAnimatable->PlayAnimation(g_strHit);
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iSwitched = 1;
         break;
@@ -57,12 +57,12 @@ void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 
 void APropSwitchSlam::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pSlamAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pSlamAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pSlamAnimation->Create(&g_strHit, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pSlamAnimation);
     } else {
         if (m_pSlamAnimation)

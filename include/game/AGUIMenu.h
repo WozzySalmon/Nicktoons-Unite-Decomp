@@ -27,12 +27,12 @@ class T2GUITextureSection;
 // The huddata colour block at AHudData+0x3C.
 class AHudSaveSlotData {
 public:
-    TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
-    TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
-    TFLOAT m_fUnk20, m_fUnk24, m_fTextRed, m_fTextGreen;
+    TFLOAT m_fBarRed, m_fBarGreen, m_fBarBlue, m_fBarAlpha;
+    TFLOAT m_fChosenTextRed, m_fChosenTextGreen, m_fChosenTextBlue, m_fIdleTextRed;
+    TFLOAT m_fIdleTextGreen, m_fIdleTextBlue, m_fTextRed, m_fTextGreen;
     TFLOAT m_fTextBlue, m_fSelectedTextRed, m_fSelectedTextGreen, m_fSelectedTextBlue;
-    TFLOAT m_fSlotWidth, m_fTextScale, m_fSelectedTextScale, m_fUnk4C;
-    TFLOAT m_fUnk50, m_fNameScale, m_fAlpha, m_fSecondTextScale, m_fMenuMargin;
+    TFLOAT m_fSlotWidth, m_fTextScale, m_fSelectedTextScale, m_fMarginTop;
+    TFLOAT m_fMarginBottom, m_fNameScale, m_fAlpha, m_fSecondTextScale, m_fMenuMargin;
     TFLOAT m_fNameOffsetX, m_fLeftPart, m_fPulseSpeed, m_fPulseMin, m_fPulseMax, m_fPulseStop;
     TFLOAT m_fSaveSlotSpin; // 0x7C: the save slot entry's picture's turning speed
     TFLOAT m_fExtraHeight;
@@ -126,42 +126,42 @@ class AGUIMenuSlider;
 struct AGUIMenuSliderRecord {
     AGUIMenuSliderRecord()
     {
-        m_pSection00 = TNULL;
-        m_pSection04 = TNULL;
-        m_pSection08 = TNULL;
-        m_pSection0C = TNULL;
-        m_pSection10 = TNULL;
+        m_pBarPicture = TNULL;
+        m_pKnobPicture = TNULL;
+        m_pTrackPicture = TNULL;
+        m_pLeftEndPicture = TNULL;
+        m_pRightEndPicture = TNULL;
         m_fMargin = 0.0f;
-        m_uiUnk18 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        m_uiSelectedColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
         m_uiKnobColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
-        m_uiUnk20 = Unk7F211480Colour(0.0f, 1.0f, 1.0f, 1.0f);
+        m_uiDisabledColour = Unk7F211480Colour(0.0f, 1.0f, 1.0f, 1.0f);
         m_uiKnobSelectedColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
         m_uiBarColour = Unk7F211480Colour(0.0f, 0.5f, 0.0f, 1.0f);
         m_fTrackLength = 0.0f;
         m_fBarWidth = 0.0f;
         m_fTextWidth = 0.0f;
-        m_fUnk38 = 0.0f;
+        m_fLabelWidth = 0.0f;
         m_wszLabel = (const TWCHAR *)L"";
         m_pFont = AMenuFont::ms_pMediumFont;
         m_fTextScale = 1.0f;
         m_fScale = 1.2f;
     }
 
-    T2GUITextureSection *m_pSection00; // 0x00: the bar
-    T2GUITextureSection *m_pSection04; // 0x04
-    T2GUITextureSection *m_pSection08; // 0x08: the track's pictures
-    T2GUITextureSection *m_pSection0C; // 0x0C
-    T2GUITextureSection *m_pSection10; // 0x10
+    T2GUITextureSection *m_pBarPicture; // 0x00: the bar
+    T2GUITextureSection *m_pKnobPicture; // 0x04
+    T2GUITextureSection *m_pTrackPicture; // 0x08: the track's pictures
+    T2GUITextureSection *m_pLeftEndPicture; // 0x0C
+    T2GUITextureSection *m_pRightEndPicture; // 0x10
     TFLOAT m_fMargin;            // 0x14: the slider's 0x8C
-    TUINT32 m_uiUnk18;          // 0x18
+    TUINT32 m_uiSelectedColour;          // 0x18
     TUINT32 m_uiKnobColour;          // 0x1C: the knob's when not selected
-    TUINT32 m_uiUnk20;          // 0x20
+    TUINT32 m_uiDisabledColour;          // 0x20
     TUINT32 m_uiKnobSelectedColour;          // 0x24: the knob's when selected
     TUINT32 m_uiBarColour;          // 0x28: the bar's
     TFLOAT m_fTrackLength;            // 0x2C
     TFLOAT m_fBarWidth;            // 0x30
     TFLOAT m_fTextWidth;            // 0x34
-    TFLOAT m_fUnk38;            // 0x38
+    TFLOAT m_fLabelWidth;            // 0x38
     const TWCHAR *m_wszLabel;   // 0x3C
     AMenuFont *m_pFont;      // 0x40
     TFLOAT m_fTextScale;            // 0x44
@@ -249,38 +249,38 @@ struct AGUISaveSlotRecord {
         TUINT32 uiRed = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
         TUINT32 uiWhite = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
         TUINT32 uiGreen = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_p00 = AMenuFont::ms_pMediumFont;
-        m_p04 = AMenuFont::ms_pMediumFont;
-        m_p08 = AMenuFont::ms_pMediumFont;
-        m_p0C = AMenuFont::ms_pSingleton;
-        m_p10 = TNULL;
-        m_p14 = TNULL;
-        m_p18 = TNULL;
-        m_ui1C = uiRed;
-        m_ui20 = uiWhite;
-        m_ui24 = uiWhite;
-        m_ui28 = uiGreen;
-        m_ui2C = uiGreen;
-        m_wsz30 = (const TWCHAR *)L"";
-        m_wsz34 = (const TWCHAR *)L"";
-        m_wsz38 = (const TWCHAR *)L"";
-        m_wsz3C = (const TWCHAR *)L"";
-        m_wsz40 = (const TWCHAR *)L"";
-        m_wsz44 = (const TWCHAR *)L"";
-        m_f48 = 0.0f;
-        m_f4C = 0.0f;
-        m_f50 = 0.0f;
-        m_f58 = 0.5f;
-        m_f5C = 0.9f;
-        m_f60 = 1.0f;
-        m_f64 = 0.0f;
+        m_pLargeFont = AMenuFont::ms_pMediumFont;
+        m_pTitleFont = AMenuFont::ms_pMediumFont;
+        m_pNameFont = AMenuFont::ms_pMediumFont;
+        m_pSmallFont = AMenuFont::ms_pSingleton;
+        m_pBarPicture = TNULL;
+        m_pLevelIcon = TNULL;
+        m_pLivesPicture = TNULL;
+        m_uiTextColour = uiRed;
+        m_uiSelectedColour = uiWhite;
+        m_uiLivesSelectedColour = uiWhite;
+        m_uiChosenColour = uiGreen;
+        m_uiBarColour = uiGreen;
+        m_wszName = (const TWCHAR *)L"";
+        m_wszLevelName = (const TWCHAR *)L"";
+        m_wszLives = (const TWCHAR *)L"";
+        m_wszLivesMark = (const TWCHAR *)L"";
+        m_wszPercent = (const TWCHAR *)L"";
+        m_wszPercentMark = (const TWCHAR *)L"";
+        m_fWidth = 0.0f;
+        m_fMarginTop = 0.0f;
+        m_fMarginBottom = 0.0f;
+        m_fAlpha = 0.5f;
+        m_fTextScale = 0.9f;
+        m_fSelectedTextScale = 1.0f;
+        m_fExtraHeight = 0.0f;
     }
 
-    AMenuFont *m_p00, *m_p04, *m_p08, *m_p0C; // fonts
-    T2GUITextureSection *m_p10, *m_p14, *m_p18;         // materials
-    TUINT32 m_ui1C, m_ui20, m_ui24, m_ui28, m_ui2C;
-    const TWCHAR *m_wsz30, *m_wsz34, *m_wsz38, *m_wsz3C, *m_wsz40, *m_wsz44;
-    TFLOAT m_f48, m_f4C, m_f50, m_f54, m_f58, m_f5C, m_f60, m_f64;
+    AMenuFont *m_pLargeFont, *m_pTitleFont, *m_pNameFont, *m_pSmallFont; // fonts
+    T2GUITextureSection *m_pBarPicture, *m_pLevelIcon, *m_pLivesPicture;         // materials
+    TUINT32 m_uiTextColour, m_uiSelectedColour, m_uiLivesSelectedColour, m_uiChosenColour, m_uiBarColour;
+    const TWCHAR *m_wszName, *m_wszLevelName, *m_wszLives, *m_wszLivesMark, *m_wszPercent, *m_wszPercentMark;
+    TFLOAT m_fWidth, m_fMarginTop, m_fMarginBottom, m_fNameScale, m_fAlpha, m_fTextScale, m_fSelectedTextScale, m_fExtraHeight;
 };
 
 // Writes text a_iText into a_wszOut (a_iSize characters), formatted with a_rValue.

@@ -51,7 +51,7 @@ void ALivesManager::RemoveLives(TINT a_iValue)
 
 void ALivesManager::LoadFromSave()
 {
-    m_iLives = g_oTheApp.m_pProgress->m_aUnk00[1];
+    m_iLives = g_oTheApp.m_pProgress->m_aProgress[1];
 }
 
 void ALivesManager::Reset()
@@ -78,5 +78,5 @@ void ALivesManager::SetInfiniteLives(TBOOL a_bValue)
 void ALivesManager::StoreToSave()
 {
     AGameProgress *pData = g_oTheApp.m_pProgress;
-    pData->m_aUnk00[1] = TArray<TINT>::TArrayMax(0, m_iLives);
+    pData->m_aProgress[1] = TArray<TINT>::TArrayMax(0, m_iLives);
 }

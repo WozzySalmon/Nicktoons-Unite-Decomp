@@ -14,15 +14,15 @@ TFLOAT AGUIQuestionBox::UnkStripped(TFLOAT a_fValue, TFLOAT a_fOther)
 
 AGUIQuestionBox::~AGUIQuestionBox()
 {
-    if (m_pUnk60) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
-        m_pUnk60 = TNULL;
+    if (m_pElement2) {
+        m_pElement2->RemoveFromParent();
+        delete m_pElement2;
+        m_pElement2 = TNULL;
     }
-    if (m_pUnk5C) {
-        m_pUnk5C->RemoveFromParent();
-        delete m_pUnk5C;
-        m_pUnk5C = TNULL;
+    if (m_pElement1) {
+        m_pElement1->RemoveFromParent();
+        delete m_pElement1;
+        m_pElement1 = TNULL;
     }
     m_pText->RemoveFromParent();
     delete m_pText;

@@ -165,7 +165,7 @@ void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
     if (m_pModel4F0 != TNULL) {
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_iBone414, oMatrix);
         }
         m_pModel4F0->SetPosition(oMatrix.GetTranslation());
@@ -318,7 +318,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     TVector4 vDirection;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(a_iUnk == 0 ? m_iBone40C : m_iBone410, oMatrix);
     }
     vDirection = oMatrix.AsBasisVector4(BASISVECTOR_UP);
@@ -328,7 +328,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     vDirection.w = 1.0f;
     AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
-        pShot->m_pUnkA4 = this;
+        pShot->m_pSummoner = this;
 }
 
 void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
@@ -413,8 +413,8 @@ void AGoddardISD::PossessedChargeAttack(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_pAnimD0->m_oAnimations.FindRef(pEntity->m_pAnimD0->m_oAnimations.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
-            pEntity->m_pAnimD0->KillAllAnimations();
+        if (pEntity->m_pAnimatable->m_oAnimations.FindRef(pEntity->m_pAnimatable->m_oAnimations.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
+            pEntity->m_pAnimatable->KillAllAnimations();
     } else {
         SetState(0x49, -1.0f);
     }
@@ -481,13 +481,13 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
 void AGoddardISD::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_pAnimD0->IsPlayingAnimation(s_strGoddardBeam.m_oString) != 0) {
+    if (pEntity->m_pAnimatable->IsPlayingAnimation(s_strGoddardBeam.m_oString) != 0) {
         if (m_iBeamState == 1)
-            pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.05f / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[3]);
+            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.05f / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[3]);
         else if (m_iBeamState == 2)
-            pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.3f / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[4]);
+            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.3f / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[4]);
         else
-            pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 1.0f);
+            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 1.0f);
     }
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
@@ -502,7 +502,7 @@ void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         m_iClawActive = 0;
     } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
+        if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimatable->m_oAnimations.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);

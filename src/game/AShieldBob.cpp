@@ -72,7 +72,7 @@ void AShieldBob::Raise()
     m_fGlowPhase = 0.0f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fParticleTime = pRandom->GetFloatMinMax(0.45f, 0.65f);
-    m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
+    m_pAnimatable->GetModelRef()->SetOpacity(0.2f);
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strBubblesShield, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
         m_pParticleEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strBubblesShield);
@@ -110,7 +110,7 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
     if (g_fShieldRaisedOpacity == fMax)
         fMax = GetGlowOpacity();
     {
-        TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> refModel = m_pAnimatable->GetModelRef();
         refModel->SetOpacity(fMax);
     }
     for (TINT i = 0; i < 3; i++)

@@ -30,10 +30,10 @@ APropSwitchTarget::APropSwitchTarget()
 
 APropSwitchTarget::~APropSwitchTarget()
 {
-    if (m_pAnimD0 && m_pTargetAnimation) {
+    if (m_pAnimatable && m_pTargetAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pTargetAnimation);
         }
         if (m_pTargetAnimation)
@@ -51,7 +51,7 @@ void APropSwitchTarget::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOu
 {
     if ((a_iKey == 0xE || a_iKey == 0xF) && (m_iTriggerOnce == 0 || m_iSwitched == 0)) {
         if (m_pTargetAnimation)
-            m_pAnimD0->PlayAnimation(g_strHit);
+            m_pAnimatable->PlayAnimation(g_strHit);
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iSwitched = 1;
     }
@@ -59,12 +59,12 @@ void APropSwitchTarget::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOu
 
 void APropSwitchTarget::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pTargetAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pTargetAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pTargetAnimation->Create(&g_strHit, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pTargetAnimation);
     } else {
         if (m_pTargetAnimation)

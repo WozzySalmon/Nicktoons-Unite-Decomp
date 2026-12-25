@@ -26,7 +26,7 @@ AFXShader::~AFXShader()
 }
 
 AFXMaterial::AFXMaterial()
-    : m_eBlendMode(BLENDMODE_DEFAULT), m_iUnk4C(0), m_iUnk50(0)
+    : m_eBlendMode(BLENDMODE_DEFAULT), m_iFXFlag(0), m_iUnk50(0)
 {
 }
 

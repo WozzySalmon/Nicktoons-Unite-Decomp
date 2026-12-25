@@ -110,7 +110,7 @@ public:
     T2GUITextBox *m_pTokensText;        // 0xA0
     TString16 m_strTokensString;          // 0xA4
     TINT m_iController;                 // 0xB0
-    TINT m_iUnkB4;                 // 0xB4
+    TINT m_iActive;                 // 0xB4
     TINT m_iFadeState;                 // 0xB8
     TFLOAT m_fFadeTime;               // 0xBC
     TFLOAT m_fAlpha;               // 0xC0

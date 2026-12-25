@@ -100,7 +100,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_iKnobSelectedColour = a_pRecord->m_uiKnobSelectedColour;
     m_iKnobColour = a_pRecord->m_uiKnobColour;
     AGUIPictureEntryRecord oBar;
-    oBar.m_pMaterial = a_pRecord->m_pSection00;
+    oBar.m_pMaterial = a_pRecord->m_pBarPicture;
     oBar.m_uiColour = a_pRecord->m_uiBarColour;
     oBar.m_fWidth = a_pRecord->m_fBarWidth;
     oBar.m_fHeight = fHeight;
@@ -109,20 +109,20 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_fEntryMargin = a_pRecord->m_fMargin;
 
     m_pTrack = new AGUIPicture();
-    m_pTrack->SetSize(a_pRecord->m_pSection08->GetWidth(), a_pRecord->m_pSection08->GetHeight());
-    m_pTrack->SetSection(a_pRecord->m_pSection08);
+    m_pTrack->SetSize(a_pRecord->m_pTrackPicture->GetWidth(), a_pRecord->m_pTrackPicture->GetHeight());
+    m_pTrack->SetSection(a_pRecord->m_pTrackPicture);
     m_pTrack->SetEnabled(TTRUE);
     m_pTrack->RemoveFromParent();
     m_pTrack->SetAttachment(4, 4);
 
-    if (a_pRecord->m_pSection0C && a_pRecord->m_pSection10) {
+    if (a_pRecord->m_pLeftEndPicture && a_pRecord->m_pRightEndPicture) {
         m_pTrackEnds = new AGUIPicture();
-        m_pTrackEnds->SetSize(a_pRecord->m_pSection0C->GetWidth(), a_pRecord->m_pSection0C->GetHeight());
-        m_pTrackEnds->SetSection(a_pRecord->m_pSection0C);
+        m_pTrackEnds->SetSize(a_pRecord->m_pLeftEndPicture->GetWidth(), a_pRecord->m_pLeftEndPicture->GetHeight());
+        m_pTrackEnds->SetSection(a_pRecord->m_pLeftEndPicture);
         m_pTrackEnds->SetEnabled(TTRUE);
         m_pTrackRightEnd = new AGUIPicture();
-        m_pTrackRightEnd->SetSize(a_pRecord->m_pSection10->GetWidth(), a_pRecord->m_pSection10->GetHeight());
-        m_pTrackRightEnd->SetSection(a_pRecord->m_pSection10);
+        m_pTrackRightEnd->SetSize(a_pRecord->m_pRightEndPicture->GetWidth(), a_pRecord->m_pRightEndPicture->GetHeight());
+        m_pTrackRightEnd->SetSection(a_pRecord->m_pRightEndPicture);
         m_pTrackRightEnd->SetEnabled(TTRUE);
         m_pTrackEnds->RemoveFromParent();
         m_pTrackEnds->SetAttachment(3, 5);
@@ -133,8 +133,8 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     }
 
     m_pKnob = new AGUIPicture();
-    m_pKnob->SetSize(a_pRecord->m_pSection04->GetWidth(), a_pRecord->m_pSection04->GetHeight());
-    m_pKnob->SetSection(a_pRecord->m_pSection04);
+    m_pKnob->SetSize(a_pRecord->m_pKnobPicture->GetWidth(), a_pRecord->m_pKnobPicture->GetHeight());
+    m_pKnob->SetSection(a_pRecord->m_pKnobPicture);
     m_pKnob->SetEnabled(TTRUE);
     m_pKnob->RemoveFromParent();
     m_pKnob->SetAttachment(3, 4);
@@ -182,9 +182,9 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         oText.m_wszText = m_wszLabel;
         oText.m_fWidth = a_pRecord->m_pFont->GetWidth(m_wszLabel, 1.0f);
         oText.m_uiChosenColour = a_pRecord->m_uiKnobSelectedColour;
-        oText.m_uiSelectedColour = a_pRecord->m_uiUnk18;
+        oText.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
         oText.m_uiColour = a_pRecord->m_uiKnobColour;
-        oText.m_uiDisabledColour = a_pRecord->m_uiUnk20;
+        oText.m_uiDisabledColour = a_pRecord->m_uiDisabledColour;
         oText.m_fScale = a_pRecord->m_fTextScale;
         oText.m_fSelectedScale = a_pRecord->m_fScale;
         m_pLabel->Create(&oText);
@@ -208,9 +208,9 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         oText.m_wszText = m_wszValue;
         oText.m_fWidth = a_pRecord->m_fTextWidth;
         oText.m_uiChosenColour = a_pRecord->m_uiKnobSelectedColour;
-        oText.m_uiSelectedColour = a_pRecord->m_uiUnk18;
+        oText.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
         oText.m_uiColour = a_pRecord->m_uiKnobColour;
-        oText.m_uiDisabledColour = a_pRecord->m_uiUnk20;
+        oText.m_uiDisabledColour = a_pRecord->m_uiDisabledColour;
         oText.m_fScale = a_pRecord->m_fTextScale;
         oText.m_fSelectedScale = a_pRecord->m_fScale;
         m_pValueText->Create(&oText);

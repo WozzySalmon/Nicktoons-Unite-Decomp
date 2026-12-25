@@ -100,13 +100,13 @@ public:
     // index test is in AFlyThroughState::OnInsertion).
     TSTRIPPED APlayerEntity *GetPlayer(TINT a_iIndex) const;
 
-    // The index of the m_aUnk2DC entry holding a_iPlayer, or 4 (inline: the
+    // The index of the m_aJoinOrder entry holding a_iPlayer, or 4 (inline: the
     // destructor truncates the result once, after the loop).
-    // Stores a_uiPlayer in the first free (4) m_aUnk2DC entry and returns
+    // Stores a_uiPlayer in the first free (4) m_aJoinOrder entry and returns
     // its index, or 4 when there is none.
     TSTRIPPED TUINT8 ClaimUnk2DC(TUINT8 a_uiPlayer);
 
-    // Puts a_uiNew in the m_aUnk2DC entry holding a_iPlayer (inline: a
+    // Puts a_uiNew in the m_aJoinOrder entry holding a_iPlayer (inline: a
     // `break` in ReleasePlayer itself makes GCC peel the loop's first test).
     TSTRIPPED void ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew);
 
@@ -126,7 +126,7 @@ public:
     T2Array<AAttackSlots, 4> m_aAttackSlots;
     T2Array<TINT, 4> m_aiColourSlots;   // 0x2A0: which of the four slots TakeColourSlot has given out
     AColourMarkers m_oColourMarkers;        // 0x2B0
-    T2Array<TUINT8, 4> m_aUnk2DC;  // 0x2DC: JoinPlayer stores the player index here
+    T2Array<TUINT8, 4> m_aJoinOrder;  // 0x2DC: JoinPlayer stores the player index here
     TINT m_iMarkedPlayer;                // 0x2E0: the player whose nearby AI nodes Update marks next
     TFLOAT m_fMarkTime;              // 0x2E4: time left before the next marking
     TUINT8 m_aUnk2E8[0x2F0 - 0x2E8];
@@ -148,8 +148,8 @@ inline APlayerEntity *APlayerManager::GetPlayer(TINT a_iIndex) const
 inline TUINT8 APlayerManager::ClaimUnk2DC(TUINT8 a_uiPlayer)
 {
     for (TUINT8 i = 0; i <= 3; i++) {
-        if (m_aUnk2DC[i] == 4) {
-            m_aUnk2DC[i] = a_uiPlayer;
+        if (m_aJoinOrder[i] == 4) {
+            m_aJoinOrder[i] = a_uiPlayer;
             return i;
         }
     }
@@ -159,8 +159,8 @@ inline TUINT8 APlayerManager::ClaimUnk2DC(TUINT8 a_uiPlayer)
 inline void APlayerManager::ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
 {
     for (TUINT8 i = 0; i <= 3; i++) {
-        if (m_aUnk2DC[i] == a_iPlayer) {
-            m_aUnk2DC[i] = a_uiNew;
+        if (m_aJoinOrder[i] == a_iPlayer) {
+            m_aJoinOrder[i] = a_uiNew;
             return;
         }
     }
@@ -169,7 +169,7 @@ inline void APlayerManager::ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
 inline TUINT8 APlayerManager::FindUnk2DC(TINT a_iPlayer) const
 {
     for (TUINT8 i = 0; i <= 3; i++) {
-        if (m_aUnk2DC[i] == a_iPlayer)
+        if (m_aJoinOrder[i] == a_iPlayer)
             return i;
     }
     return 4;

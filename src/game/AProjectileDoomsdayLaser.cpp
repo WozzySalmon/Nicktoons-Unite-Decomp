@@ -40,9 +40,9 @@ AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4,
       m_pShooter(TNULL),
       m_iShotState(0),
       m_fTime(0.0f),
-      m_iUnkC0(0),
-      m_iUnkC4(a_iUnkC4),
-      m_iUnkC8(a_iUnkC8),
+      m_iPhased(0),
+      m_iNormalFilter(a_iUnkC4),
+      m_iPhasedFilter(a_iUnkC8),
       m_oShadow(this, 0x561588FF, 3.0f)
 {
 }
@@ -134,11 +134,11 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
     TINT iType;
 
     if (m_pShooter->m_iPossessed != 0) {
-        iUnk = m_iUnkC8;
+        iUnk = m_iPhasedFilter;
         iType = 0xC1;
     }
     else {
-        iUnk = m_iUnkC4;
+        iUnk = m_iNormalFilter;
         iType = -0x93;
     }
 
@@ -204,7 +204,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             }
 
             ACollisionObject *pHit;
-            if (m_iUnkC0 == 0) {
+            if (m_iPhased == 0) {
                 pHit = CheckHit(iType);
             }
             else {
@@ -332,12 +332,12 @@ void AProjectileDoomsdayLaser::OnLifeTimeEnd()
 
 inline TINT AProjectileDoomsdayLaser::IsPhased()
 {
-    return m_iUnkC0;
+    return m_iPhased;
 }
 
 inline void AProjectileDoomsdayLaser::SetPhased(TINT a_iUnk)
 {
-    m_iUnkC0 = a_iUnk;
+    m_iPhased = a_iUnk;
 }
 
 // An unread -1.0f at the end of the original constants.

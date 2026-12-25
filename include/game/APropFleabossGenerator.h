@@ -27,16 +27,16 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);          // slot 34 and ATriggerUtil slot 2
     virtual void PostCreate();                                     // slot 35
 
-    TRef<AModelInstance> m_oUnk110;      // 0x110
-    TRef<AModelInstance> m_oUnk114;      // 0x114
+    TRef<AModelInstance> m_oChargeModel1;      // 0x110
+    TRef<AModelInstance> m_oChargeModel2;      // 0x114
     TRef<AModelInstance> m_apModels[3];   // 0x118
-    TRef<AModelInstance> m_oUnk124;      // 0x124
-    TRef<AModelInstance> m_oUnk128;      // 0x128
+    TRef<AModelInstance> m_oGlowModel1;      // 0x124
+    TRef<AModelInstance> m_oGlowModel2;      // 0x128
     AParticleSystemGeneric *m_apEffects[3];      // 0x12C
     TINT m_iCentreBone;                   // 0x138: the "dummy05" bone
-    ALinearPair m_oUnk13C;           // 0x13C
-    ALinearPair m_oUnk150;           // 0x150
-    ALinearPair m_oUnk164;           // 0x164
+    ALinearPair m_oChargeScroll1;           // 0x13C
+    ALinearPair m_oChargeScroll2;           // 0x150
+    ALinearPair m_oGlowScroll;           // 0x164
     TINT m_aiDummyBones[4];               // 0x178..0x184: "dummy0%d" bones
     TFLOAT m_fFlickerTime;                 // 0x188
     TUINT8 m_aUnk18C[4];              // 0x18C..0x18F

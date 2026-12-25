@@ -31,7 +31,7 @@ AShrinkMarker::AShrinkMarker()
     m_fOpacity2 = 0.0f;
     m_fOpacity3 = 0.0f;
     m_fTime = 0.0f;
-    m_iUnk4C = 0;
+    m_iShowModels = 0;
     CreateModels();
 }
 
@@ -64,7 +64,7 @@ void AShrinkMarker::CreateModels()
 void AShrinkMarker::Reset()
 {
     SetUnk18(0);
-    m_iUnk4C = 0;
+    m_iShowModels = 0;
     ATargetMarker::Reset();
 }
 
@@ -116,11 +116,11 @@ void AShrinkMarker::UpdateModel()
     TVector2 vScreen;
     TVector4 vPos;
 
-    if (m_iUnk4C == 1) {
+    if (m_iShowModels == 1) {
         m_pModel1->SetVisible(1);
         m_pModel2->SetVisible(1);
         m_pModel3->SetVisible(1);
-        m_iUnk4C = 0;
+        m_iShowModels = 0;
     }
 
     TINT iResult = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&m_vPos, (TVector4 *)&vScreen, 40.0f, 40.0f, 40.0f, 40.0f);
@@ -150,13 +150,13 @@ void AShrinkMarker::UpdateModel()
             vPos = vRayStart + vRayDirection * fHit;
             vPos.w = 1.0f;
         } else {
-            m_iUnk4C = 1;
+            m_iShowModels = 1;
         }
     } else {
-        m_iUnk4C = 1;
+        m_iShowModels = 1;
     }
 
-    if (m_iUnk4C == 1) {
+    if (m_iShowModels == 1) {
         m_pModel1->SetVisible(0);
         m_pModel2->SetVisible(0);
         m_pModel3->SetVisible(0);

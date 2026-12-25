@@ -36,13 +36,13 @@ APropAnemone::APropAnemone()
 
 APropAnemone::~APropAnemone()
 {
-    if (m_pAnimD0) {
+    if (m_pAnimatable) {
         if (m_pAnimation1) {
-            m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation1);
+            m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation1);
             delete m_pAnimation1;
         }
         if (m_pAnimation2) {
-            m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation2);
+            m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation2);
             delete m_pAnimation2;
         }
     }
@@ -54,15 +54,15 @@ void APropAnemone::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iAlive != 1)
         return;
-    if (!m_pAnimD0->IsAnimationDone(g_strAwaken))
+    if (!m_pAnimatable->IsAnimationDone(g_strAwaken))
         return;
-    if (!m_pAnimD0->IsAnimationDone(g_strAnimBounce))
+    if (!m_pAnimatable->IsAnimationDone(g_strAnimBounce))
         return;
     if (m_iBouncing != 0)
         return;
-    if (!m_pAnimD0->HasAnimation(g_strPooledIdle))
+    if (!m_pAnimatable->HasAnimation(g_strPooledIdle))
         return;
-    m_pAnimD0->PlayAnimation(g_strPooledIdle);
+    m_pAnimatable->PlayAnimation(g_strPooledIdle);
 }
 
 void APropAnemone::RemoveNetworkNodes()
@@ -95,12 +95,12 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetLinksOpen(1);
             m_iAlive = 1;
 
-            AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(g_strAwaken);
+            AToshiAnimationRef *pAnimation = m_pAnimatable->PlayAnimation(g_strAwaken);
             if (pAnimation)
                 pAnimation->SetSpeed(0.5f);
 
-            TFLOAT fLength = m_pAnimD0->GetAnimationDuration(g_strAwaken);
-            m_pAnimD0->GetModelRef()->BlendToState(0, fLength);
+            TFLOAT fLength = m_pAnimatable->GetAnimationDuration(g_strAwaken);
+            m_pAnimatable->GetModelRef()->BlendToState(0, fLength);
         }
     }
 }
@@ -112,10 +112,10 @@ void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
     APropAnemone::Unk03();
 
     if (m_iAlive != 0)
-        m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
+        m_pAnimatable->GetModelRef()->BlendToState(0, 0.0f);
     else
-        m_pAnimD0->GetModelRef()->BlendToState(1, 0.0f);
-    m_pAnimD0->GetModelRef()->SetUVMode1();
+        m_pAnimatable->GetModelRef()->BlendToState(1, 0.0f);
+    m_pAnimatable->GetModelRef()->SetUVMode1();
 }
 
 void APropAnemone::Unk03()
@@ -158,19 +158,19 @@ void APropAnemone::CreateAnimations()
 {
     APropTramp::CreateAnimations();
 
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pAnimation1 = new ANamedAnimation(&g_oGlobalAllocator);
     m_pAnimation2 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
 
-    if (m_pAnimation1->Create(&g_strAwaken, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
+    if (m_pAnimation1->Create(&g_strAwaken, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation1);
     } else {
         delete m_pAnimation1;
         m_pAnimation1 = TNULL;
     }
 
-    if (m_pAnimation2->Create(&g_strPooledIdle, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
+    if (m_pAnimation2->Create(&g_strPooledIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation2);
     } else {
         delete m_pAnimation2;
@@ -178,11 +178,11 @@ void APropAnemone::CreateAnimations()
     }
 
     if (m_iAlive == 0) {
-        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(g_strAwaken);
+        AToshiAnimationRef *pAnimation = m_pAnimatable->PlayAnimation(g_strAwaken);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
     } else {
-        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(g_strAnimBounce);
+        AToshiAnimationRef *pAnimation = m_pAnimatable->PlayAnimation(g_strAnimBounce);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
     }

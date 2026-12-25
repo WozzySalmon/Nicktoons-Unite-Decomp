@@ -47,7 +47,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pPlayer = a_pPlayer;
     m_oCounter.SetTarget(a_iCount);
     m_oCounter.m_iSound = -1;
-    m_oCounter.m_iUnk50 = 1;
+    m_oCounter.m_iRunning = 1;
     m_oCounter.m_fShown = 0.0f;
     m_oCounter.m_pFont = TNULL;
 
@@ -229,9 +229,9 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
         }
     } else {
         SetSound(0);
-        if (m_oCounter.m_iUnk50 == 1) {
+        if (m_oCounter.m_iRunning == 1) {
             ASoundManager::ms_pSingleton->PlayCue(3);
-            m_oCounter.m_iUnk50 = 0;
+            m_oCounter.m_iRunning = 0;
         }
     }
     AGUIFader::Tick(a_fDeltaTime);

@@ -29,8 +29,8 @@ public:
     TINT m_iChoice;             // 0x50: the choice
     AGUIFrame *m_pFrame;    // 0x54: the frame
     T2GUITextBox *m_pText;    // 0x58: the text
-    T2GUIElement *m_pUnk5C;  // 0x5C
-    T2GUIElement *m_pUnk60;  // 0x60
+    T2GUIElement *m_pElement1;  // 0x5C
+    T2GUIElement *m_pElement2;  // 0x60
     TINT m_iKeyForChoice2;             // 0x64: the key for choice 2
     TINT m_iKeyForChoice1;             // 0x68: the key for choice 1
 };

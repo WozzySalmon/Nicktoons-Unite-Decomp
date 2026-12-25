@@ -42,7 +42,7 @@ void AShieldDoomsday::Raise()
     m_pCollision->m_iFlags = 0;
 
     {
-        TRef<AModelInstance> refModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> refModel(m_pAnimatable->GetModelRef());
         refModel->SetOpacity(g_fShieldRaisedOpacity);
     }
 

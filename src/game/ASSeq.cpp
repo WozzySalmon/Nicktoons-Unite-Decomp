@@ -98,13 +98,13 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
         m_fSoundTime -= a_fDeltaTime;
         for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++) {
             Instruction *pInst = m_ppTracks[i];
-            if ((pInst->m_uiFlags & 2) && !m_oFlags.IsSet(pInst->m_aUnk08))
-                m_oFlags.Set(pInst->m_aUnk08);
+            if ((pInst->m_uiFlags & 2) && !m_oFlags.IsSet(pInst->m_iFlagIndex))
+                m_oFlags.Set(pInst->m_iFlagIndex);
             TBOOL bFinished = (this->*ms_apfnUpdate[pInst->m_iType])(i, a_fDeltaTime);
             m_pTrackTimes[i] += a_fDeltaTime;
             if (bFinished) {
-                if ((pInst->m_uiFlags & 4) && !m_oFlags.IsSet(pInst->m_aUnk08))
-                    m_oFlags.Set(pInst->m_aUnk08);
+                if ((pInst->m_uiFlags & 4) && !m_oFlags.IsSet(pInst->m_iFlagIndex))
+                    m_oFlags.Set(pInst->m_iFlagIndex);
                 m_ppTracks[i] = (Instruction *)((TUINT)m_ppTracks[i] + ms_aInstructionSizes[pInst->m_iType]);
                 m_pTrackTimes[i] = 0.0f;
                 (this->*ms_apfnStart[m_ppTracks[i]->m_iType])(i);
@@ -427,7 +427,7 @@ void ASSeq::ShowSubtitle(TINT a_iTrack)
     ASSeqState *pSeqState = (ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState();
     for (TINT i = 0; i < 4; i++) {
         if (pSub->m_aCharacters[i] != 0)
-            pSeqState->AddCharacter(pSub->m_aCharacters[i], (TINT)pSub->m_apUnk30[i]);
+            pSeqState->AddCharacter(pSub->m_aCharacters[i], (TINT)pSub->m_apCharacterArgs[i]);
     }
 }
 
@@ -503,7 +503,7 @@ TBOOL ASSeq::UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime)
 
 TBOOL ASSeq::SetFlag(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
-    m_oFlags.Set(m_ppTracks[a_iTrack]->m_aUnk08);
+    m_oFlags.Set(m_ppTracks[a_iTrack]->m_iFlagIndex);
     return TTRUE;
 }
 

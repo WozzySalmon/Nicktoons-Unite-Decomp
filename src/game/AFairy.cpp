@@ -43,7 +43,7 @@ AFairy::AFairy()
 AFairy::~AFairy()
 {
     if (m_pAnim174) {
-        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnim174);
+        m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnim174);
         if (m_pAnim174)
             delete m_pAnim174;
     }
@@ -64,7 +64,7 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_iSpineBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine"));
+    m_iSpineBone = m_pAnimatable->GetModelRef()->GetBone(TString8("c_spine"));
 
     if (!m_pGlowModel) {
         m_pGlowModel = g_pModelManager->CreateInstance(TString8("fx_fairyglow"));
@@ -103,7 +103,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
     }
 
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
 
     if (m_iCanInteract == 0 && HasArrived(a_fDeltaTime)) {
         if (m_pGlowModel)
@@ -146,7 +146,7 @@ void AFairy::PreRenderUpdate()
 
     if (m_pGlowModel) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
         m_pGlowModel->SetPosition(oMatrix.GetTranslation());
         m_pGlowModel->SetVisible(1);
         m_pGlowModel->UpdateBillboard();
@@ -157,8 +157,8 @@ void AFairy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iCanInteract == 1 && a_iUnk == 0x8E) {
         m_iCanInteract = 0;
-        m_pAnimD0->KillAllAnimations();
-        m_pAnimD0->PlayAnimation(s_strAnimDestAFairy.m_oString);
+        m_pAnimatable->KillAllAnimations();
+        m_pAnimatable->PlayAnimation(s_strAnimDestAFairy.m_oString);
     }
 }
 
@@ -189,9 +189,9 @@ TBOOL AFairy::CanInteract()
 
 TBOOL AFairy::HasArrived(TFLOAT a_fDeltaTime)
 {
-    if (m_pAnimD0->IsPlayingAnimation(s_strAnimDestAFairy.m_oString)) {
-        TFLOAT fStart = m_pAnimD0->GetAnimationTime(s_strAnimDestAFairy.m_oString);
-        TFLOAT fEnd = m_pAnimD0->GetAnimationDuration(s_strAnimDestAFairy.m_oString);
+    if (m_pAnimatable->IsPlayingAnimation(s_strAnimDestAFairy.m_oString)) {
+        TFLOAT fStart = m_pAnimatable->GetAnimationTime(s_strAnimDestAFairy.m_oString);
+        TFLOAT fEnd = m_pAnimatable->GetAnimationDuration(s_strAnimDestAFairy.m_oString);
         return (fStart + a_fDeltaTime) >= fEnd;
     }
     return TFALSE;

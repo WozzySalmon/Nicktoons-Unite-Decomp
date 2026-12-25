@@ -53,10 +53,10 @@ AProjectileVlad::AProjectileVlad()
     , m_oShadow(this, 0xFFD3FCFF, 3.0f)
 {
     m_fChargeTime = 0.0f;
-    m_aModel50[0] = TNULL;
-    m_aModel50[1] = TNULL;
-    m_aModel5C[0] = TNULL;
-    m_aModel5C[1] = TNULL;
+    m_apModels1[0] = TNULL;
+    m_apModels1[1] = TNULL;
+    m_apModels2[0] = TNULL;
+    m_apModels2[1] = TNULL;
 }
 
 AProjectileVlad::~AProjectileVlad()
@@ -102,17 +102,17 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         TFLOAT fSin, fCos;
         TMath::SinCos(m_fChargeTime * fTwoPi * 0.333f, fSin, fCos);
         TFLOAT fSpread = m_fChargeTime * 0.2f * fTwoPi;
-        if (m_aModel50[0]) {
-            m_aModel50[0]->SetPosition(m_vPosition);
-            m_aModel50[0]->SetOpacity(fSin * 0.5f + 0.5f);
-            m_aModel50[0]->m_fTurn = fSpread;
-            SetModelUnk20(m_aModel50[0], fScale);
+        if (m_apModels1[0]) {
+            m_apModels1[0]->SetPosition(m_vPosition);
+            m_apModels1[0]->SetOpacity(fSin * 0.5f + 0.5f);
+            m_apModels1[0]->m_fTurn = fSpread;
+            SetModelUnk20(m_apModels1[0], fScale);
         }
-        if (m_aModel50[1]) {
-            m_aModel50[1]->SetPosition(m_vPosition);
-            m_aModel50[1]->SetOpacity(fCos * 0.5f + 0.5f);
-            m_aModel50[1]->m_fTurn = -fSpread;
-            SetModelUnk20(m_aModel50[1], fScale);
+        if (m_apModels1[1]) {
+            m_apModels1[1]->SetPosition(m_vPosition);
+            m_apModels1[1]->SetOpacity(fCos * 0.5f + 0.5f);
+            m_apModels1[1]->m_fTurn = -fSpread;
+            SetModelUnk20(m_apModels1[1], fScale);
         }
         if (m_pSpawnEffect) {
             m_pSpawnEffect->SetPosition(vStart);
@@ -173,17 +173,17 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
     AParticleManager::ms_pSingleton->StartEffect(g_strVladMissileImpact, vPosition, TVector4::VEC_NEGY, TTRUE);
 
     vPosition += TVector4::VEC_NEGY * 0.02f;
-    m_aModel5C[0]->SetPosition(vPosition);
-    m_aModel5C[1]->SetPosition(vPosition);
-    m_aModel5C[0]->SetVisible(1);
-    m_aModel5C[1]->SetVisible(1);
+    m_apModels2[0]->SetPosition(vPosition);
+    m_apModels2[1]->SetPosition(vPosition);
+    m_apModels2[0]->SetVisible(1);
+    m_apModels2[1]->SetVisible(1);
     m_fChargeTime = 0.0f;
     if (m_pChargeAnimatable)
         m_pChargeAnimatable->SetVisible(0);
 
     for (TINT i = 0; i < 2; ++i) {
-        if (m_aModel50[i])
-            m_aModel50[i]->SetVisible(0);
+        if (m_apModels1[i])
+            m_apModels1[i]->SetVisible(0);
     }
 
     if (m_pSpawnEffect) {
@@ -214,7 +214,7 @@ void AProjectileVlad::UpdateBillboards()
         oModel->UpdateBillboard();
     }
     for (TINT i = 0; i < 2; ++i) {
-        AModelInstance *pModel = m_aModel50[i];
+        AModelInstance *pModel = m_apModels1[i];
         if (pModel)
             pModel->UpdateBillboard();
     }
@@ -234,16 +234,16 @@ void AProjectileVlad::Finish()
         m_pChargeAnimatable = TNULL;
     }
     for (TINT i = 0; i < 2; ++i) {
-        if (m_aModel50[i]) {
-            AModelInstance *pModel = m_aModel50[i].Get();
-            m_aModel50[i] = TNULL;
+        if (m_apModels1[i]) {
+            AModelInstance *pModel = m_apModels1[i].Get();
+            m_apModels1[i] = TNULL;
             g_pModelManager->DestroyInstance(pModel);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
-        if (m_aModel5C[i]) {
-            AModelInstance *pModel = m_aModel5C[i].Get();
-            m_aModel5C[i] = TNULL;
+        if (m_apModels2[i]) {
+            AModelInstance *pModel = m_apModels2[i].Get();
+            m_apModels2[i] = TNULL;
             g_pModelManager->DestroyInstance(pModel);
         }
     }
@@ -309,22 +309,22 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     }
 
     for (TINT i = 0; i < 2; ++i) {
-        if (!m_aModel50[i]) {
-            m_aModel50[i] = g_pModelManager->CreateInstance(TString8("fx_vladchargemissileadd"));
-            m_aModel50[i]->SetBlendModeByClass();
-            m_aModel50[i]->m_iFlags |= 0x10;
-            m_aModel50[i]->SetVisible(1);
-            m_aModel50[i]->SetPosition(a_rUnk10);
-            m_aModel50[i]->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);
+        if (!m_apModels1[i]) {
+            m_apModels1[i] = g_pModelManager->CreateInstance(TString8("fx_vladchargemissileadd"));
+            m_apModels1[i]->SetBlendModeByClass();
+            m_apModels1[i]->m_iFlags |= 0x10;
+            m_apModels1[i]->SetVisible(1);
+            m_apModels1[i]->SetPosition(a_rUnk10);
+            m_apModels1[i]->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
-        if (!m_aModel5C[i]) {
-            m_aModel5C[i] = g_pModelManager->CreateInstance(TString8("fx_spawnring"));
-            m_aModel5C[i]->SetVisible(0);
-            m_aModel5C[i]->SetBlendModeAlpha();
-            m_aModel5C[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_aModel5C[i]->SetOpacity(0.0f);
+        if (!m_apModels2[i]) {
+            m_apModels2[i] = g_pModelManager->CreateInstance(TString8("fx_spawnring"));
+            m_apModels2[i]->SetVisible(0);
+            m_apModels2[i]->SetBlendModeAlpha();
+            m_apModels2[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_apModels2[i]->SetOpacity(0.0f);
             m_afSpreadTimes[i] = 1.5f;
             m_afRingScales[i] = 0.0f;
         }
@@ -338,15 +338,15 @@ void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afRingScales[a_iIndex] = a_fDeltaTime * 1.5f + m_afRingScales[a_iIndex];
     TFLOAT fValue = m_afRingScales[a_iIndex];
-    SetModelUnk20(m_aModel5C[a_iIndex], fValue);
+    SetModelUnk20(m_apModels2[a_iIndex], fValue);
     m_afSpreadTimes[a_iIndex] -= a_fDeltaTime;
     if (m_afSpreadTimes[a_iIndex] < 0.0f)
         m_afSpreadTimes[a_iIndex] = 0.0f;
     TFLOAT fScaled = m_afSpreadTimes[a_iIndex] * 0.6666667f;
     if (fScaled > 0.66f)
-        m_aModel5C[a_iIndex]->SetOpacity(1.0f);
+        m_apModels2[a_iIndex]->SetOpacity(1.0f);
     else
-        m_aModel5C[a_iIndex]->SetOpacity(fScaled * 1.5151515f);
+        m_apModels2[a_iIndex]->SetOpacity(fScaled * 1.5151515f);
 }
 
 void AProjectileVlad::CreateAnimations()

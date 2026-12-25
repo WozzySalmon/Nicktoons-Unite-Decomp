@@ -33,7 +33,7 @@ TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
 
 ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
 {
-    m_iState5C = 0;
+    m_iState = 0;
     m_pRatRoomDoor = TNULL;
     m_pBoxDoor = TNULL;
     m_pBoxGhost = TNULL;
@@ -60,7 +60,7 @@ void ADPL1RatCatchingState::OnInsertion()
 
 TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
 {
-    switch (m_iState5C) {
+    switch (m_iState) {
     case 0:
         AWorldStateView::ms_pSingleton->m_pCounter->UpdateCounter();
         if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
@@ -70,15 +70,15 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
                 FormatTagsValue(pVec, 0x80, 0xAF, &value);
             }
             ShowMessage((const TWCHAR *)&m_wszMessage, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
-            m_iState5C = 1;
-            m_fTimer60 = 4.0f;
+            m_iState = 1;
+            m_fTimer = 4.0f;
             if (m_pBoxDoor != TNULL)
                 m_pBoxDoor->OnTriggered(TNULL, TNULL);
         }
         return TTRUE;
     case 1:
-        m_fTimer60 -= a_fDeltaTime;
-        if (m_fTimer60 <= 0.0f) {
+        m_fTimer -= a_fDeltaTime;
+        if (m_fTimer <= 0.0f) {
             if (m_pBoxGhost != TNULL)
                 m_pBoxGhost->OnGameWon();
             AWorldStateView::ms_pSingleton->m_pCounter->ShowCounter(0);

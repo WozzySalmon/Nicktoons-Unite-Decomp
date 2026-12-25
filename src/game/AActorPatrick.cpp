@@ -27,16 +27,16 @@ AActorPatrick::AActorPatrick()
 
 void AActorPatrick::PlayIdleAnimation()
 {
-    if (!m_pAnimD0->IsPlayingAnimation(s_strFollow.m_oString) &&
+    if (!m_pAnimatable->IsPlayingAnimation(s_strFollow.m_oString) &&
         ARandom::GetSingleton()->m_oRandom.GetInt(2) == 1 &&
         m_fIdleTime < 0.0f)
     {
-        m_pAnimD0->PlayAnimation(s_strFollow.m_oString);
+        m_pAnimatable->PlayAnimation(s_strFollow.m_oString);
     }
-    else if (!m_pAnimD0->IsPlayingAnimation(s_strIdle.m_oString) &&
-             !m_pAnimD0->IsPlayingAnimation(s_strFollow.m_oString))
+    else if (!m_pAnimatable->IsPlayingAnimation(s_strIdle.m_oString) &&
+             !m_pAnimatable->IsPlayingAnimation(s_strFollow.m_oString))
     {
-        m_pAnimD0->PlayAnimation(s_strIdle.m_oString);
+        m_pAnimatable->PlayAnimation(s_strIdle.m_oString);
         TFLOAT fMin = 0.5f;
         TFLOAT fMax = 2.0f;
         m_fIdleTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();

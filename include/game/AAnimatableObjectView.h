@@ -11,12 +11,12 @@
 // private.)
 class AAnimatableObjectView {
 public:
-    TRef<ANamedAnimationSet> GetNamedRef() const { return m_oRef28; }
+    TRef<ANamedAnimationSet> GetNamedRef() const { return m_refNamedAnimations; }
 
     TUINT8 m_aUnk00[0x28]; // 0x0..0x27
-    TRef<ANamedAnimationSet> m_oRef28; // 0x28: the named animations
+    TRef<ANamedAnimationSet> m_refNamedAnimations; // 0x28: the named animations
     TUINT8 m_aUnk2C[0x10]; // 0x2C..0x3B
-    TRef<AModelInstance> m_oRef3C;
+    TRef<AModelInstance> m_refModel;
 };
 
 #endif

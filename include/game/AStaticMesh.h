@@ -11,7 +11,7 @@ class TMatrix44;
 // the stack vector in ANTWorldEntityStaticMesh's slot 20.
 class ATranslationRecord {
 public:
-    TVector4 m_vUnk00; // 0x00
+    TVector4 m_vPosition; // 0x00
 };
 
 // The 0x30-byte object at ANTWorldEntityStaticMesh's 0xD0. Its constructor

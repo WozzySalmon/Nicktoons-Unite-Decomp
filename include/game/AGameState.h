@@ -101,7 +101,7 @@ public:
     void *m_pInputMap;                    // 0x44
     AGameState *m_pOwnerState;            // 0x48
     TINT m_iMessagePriority;              // 0x4C: -2000 when none
-    TUINT8 m_bUnk50;                      // 0x50
+    TUINT8 m_bStateFlags;                      // 0x50
     AGUIPicture *m_pRectangle;           // 0x54
 };
 

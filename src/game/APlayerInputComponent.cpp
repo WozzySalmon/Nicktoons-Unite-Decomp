@@ -47,7 +47,7 @@ APlayerInputComponent::APlayerInputComponent()
     m_iAttackReleased = 0;
     m_iActionPressed = 0;
     m_iActionReleased = 0;
-    m_iUnk64 = 0;
+    m_iGrabbed = 0;
     m_iUseCamera = 1;
     m_fNextWeaponTime = 0.0f;
     m_fPreviousWeaponTime = 0.0f;
@@ -99,7 +99,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         }
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
-            (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(g_strJumpEnd) == 0)) {
+            (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimatable->IsPlayingAnimation(g_strJumpEnd) == 0)) {
             TFLOAT fLimit = (pPlayer->m_fSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fSpeed) /
                             (pPlayer->m_fMoveSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fMoveSpeed);
             if (((AMotorComponent *)m_pMotor)->IsMovementLocked() == 0) {
@@ -202,9 +202,9 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     if (m_iEnabled == 0 || m_fMovementTime > 0.0f)
         return 0;
 
-    if (m_iUnk64 != 0 && (TUINT)(a_iDoodad - 0x28) > 1U && a_iDoodad != 0x39) {
+    if (m_iGrabbed != 0 && (TUINT)(a_iDoodad - 0x28) > 1U && a_iDoodad != 0x39) {
         if (a_iDoodad == 0x3A)
-            m_iUnk64 = 0;
+            m_iGrabbed = 0;
         return 0;
     }
 

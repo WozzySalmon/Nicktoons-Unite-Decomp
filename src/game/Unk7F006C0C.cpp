@@ -6,6 +6,6 @@
 
 ATwoBufferHolder::~ATwoBufferHolder()
 {
-    TFree(m_pUnk18);
-    TFree(m_pUnk1C);
+    TFree(m_pBuffer1);
+    TFree(m_pBuffer2);
 }

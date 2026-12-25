@@ -14,24 +14,24 @@ T2GUIPolygon::T2GUIPolygon()
 {
     m_pMaterial = TNULL;
     m_iMaxPoints = 0;
-    m_pFloats54 = TNULL;
-    m_pFloats58 = TNULL;
+    m_pVertices = TNULL;
+    m_pUVs = TNULL;
     m_iSizeValid = 0;
 }
 
 T2GUIPolygon::~T2GUIPolygon()
 {
-    if (m_pFloats58)
-        delete[] m_pFloats58;
-    if (m_pFloats54)
-        delete[] m_pFloats54;
+    if (m_pUVs)
+        delete[] m_pUVs;
+    if (m_pVertices)
+        delete[] m_pVertices;
 }
 
 void T2GUIPolygon::CreateBuffers(TINT a_iCount)
 {
     m_iMaxPoints = a_iCount;
-    m_pFloats54 = (TFLOAT *)new TVector2[a_iCount];
-    m_pFloats58 = (TFLOAT *)new TVector2[a_iCount];
+    m_pVertices = (TFLOAT *)new TVector2[a_iCount];
+    m_pUVs = (TFLOAT *)new TVector2[a_iCount];
 }
 
 TBOOL T2GUIPolygon::IsPointInside(const TFLOAT *a_pfPoint)
@@ -46,7 +46,7 @@ void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
         TFLOAT fMaxX = g_fMinFloat;
         TFLOAT fMinY = g_fMaxFloat;
         TFLOAT fMaxY = g_fMinFloat;
-        TFLOAT *pf = m_pFloats54;
+        TFLOAT *pf = m_pVertices;
         for (TINT i = 0; i < m_iMaxPoints; i++) {
             if (fMinX > pf[0])
                 fMinX = pf[0];
@@ -73,6 +73,6 @@ void T2GUIPolygon::Render()
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetUnk00();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_iColour);
-    pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iMaxPoints);
+    pRenderer->RenderTriStrip((TVector2 *)m_pVertices, (TVector2 *)m_pUVs, m_iMaxPoints);
     T2GUIElement::Render();
 }

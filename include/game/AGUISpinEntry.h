@@ -58,11 +58,11 @@ public:
     AGUISpinEntry *m_pRightEntry;    // 0x80
     AGUIMenuButton *m_pName;    // 0x84
     AGUIMenuButton *m_pTitle;    // 0x88
-    TFLOAT m_fUnk8C;           // 0x8C
-    TFLOAT m_fUnk90;           // 0x90
+    TFLOAT m_fMarginTop;           // 0x8C
+    TFLOAT m_fMarginBottom;           // 0x90
     TINT m_iSelected;             // 0x94: selected
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
-    T2GUIRectangle *m_pUnk9C;    // 0x9C
+    T2GUIRectangle *m_pBackPicture;    // 0x9C
     AGUIFrame *m_pFrame;    // 0xA0: the frame
     TWCHAR *m_wszNameText;        // 0xA4: text copies
     TWCHAR *m_wszTitleText;        // 0xA8

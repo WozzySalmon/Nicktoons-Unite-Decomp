@@ -72,7 +72,7 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     ShowModels(0);
 
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
-        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(a_pOwner)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(a_pOwner)->m_pAnimatable->GetModelRef());
         m_iRightHand = oModel->GetBone(TString8("c_r_hand", TNULL));
         m_iLeftHand = oModel->GetBone(TString8("c_l_hand", TNULL));
     }
@@ -109,7 +109,7 @@ void AVladFistAttack::Start()
     TVector4 vPosition;
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         TMatrix44 oHand;
-        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iRightHand, oHand);
         vPosition = oHand.GetTranslation();
         oModel->GetBoneMatrix(m_iLeftHand, oHand);

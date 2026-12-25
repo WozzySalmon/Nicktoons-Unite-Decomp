@@ -102,9 +102,9 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
         if (IsTouching(m_oEntries.At(i).m_pEntity) == 0) {
             if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(m_oEntries.At(i).m_afUnk20[3]);
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fMoveSpeed = m_oEntries.At(i).m_afUnk20[3];
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fSpeed = m_oEntries.At(i).m_afUnk20[5];
+                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(m_oEntries.At(i).m_afOldSpeeds[3]);
+                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fMoveSpeed = m_oEntries.At(i).m_afOldSpeeds[3];
+                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fSpeed = m_oEntries.At(i).m_afOldSpeeds[5];
             }
             m_oEntries.Erase(m_oEntries.Find(m_oEntries[i]));
         }
@@ -114,7 +114,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
     T2DynamicVector<ATravelatorEntry>::Iterator oEnd = m_oEntries.End();
     while (it != oEnd) {
         it.Value().m_fTime += a_fDeltaTime;
-        it.Value().m_vecUnk10 = m_vVelocity * it.Value().m_fTime;
+        it.Value().m_vMoved = m_vVelocity * it.Value().m_fTime;
         ++it;
     }
     switch (m_iCanTrigger) {
@@ -148,18 +148,18 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
 
     // The constructor already clears these two; the original sets them again.
     ATravelatorEntry oEntry(static_cast<ANTWorldEntity *>(&a_rObject));
-    oEntry.m_vecUnk10 = TVector4::VEC_ZERO;
-    oEntry.m_afUnk20[0] = 0.0f;
+    oEntry.m_vMoved = TVector4::VEC_ZERO;
+    oEntry.m_afOldSpeeds[0] = 0.0f;
     if (oEntry.m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-        oEntry.m_afUnk20[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->GetMaxSpeed();
-        oEntry.m_afUnk20[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fMoveSpeed;
-        oEntry.m_afUnk20[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fSpeed;
+        oEntry.m_afOldSpeeds[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->GetMaxSpeed();
+        oEntry.m_afOldSpeeds[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fMoveSpeed;
+        oEntry.m_afOldSpeeds[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fSpeed;
         // The largest of the three: each arm compares its own value with
         // [5] (the original picks [3] when [1] and [3] are equal).
-        const TFLOAT &rMax = (oEntry.m_afUnk20[1] > oEntry.m_afUnk20[3])
-                                 ? TMath::Max(oEntry.m_afUnk20[1], oEntry.m_afUnk20[5])
-                                 : TMath::Max(oEntry.m_afUnk20[3], oEntry.m_afUnk20[5]);
-        oEntry.m_afUnk20[2] = rMax + m_fSpeed;
+        const TFLOAT &rMax = (oEntry.m_afOldSpeeds[1] > oEntry.m_afOldSpeeds[3])
+                                 ? TMath::Max(oEntry.m_afOldSpeeds[1], oEntry.m_afOldSpeeds[5])
+                                 : TMath::Max(oEntry.m_afOldSpeeds[3], oEntry.m_afOldSpeeds[5]);
+        oEntry.m_afOldSpeeds[2] = rMax + m_fSpeed;
     }
     m_oEntries.PushBack(oEntry);
 }
@@ -179,25 +179,25 @@ void APropTravelator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
-        TVector4 oPosition = m_oEntries.At(i).m_pEntity->m_vTranslation + m_oEntries.At(i).m_vecUnk10;
+        TVector4 oPosition = m_oEntries.At(i).m_pEntity->m_vTranslation + m_oEntries.At(i).m_vMoved;
 
         if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             AMotorComponentView *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
-            TVector4 oDirection = m_oEntries.At(i).m_vecUnk10 / m_oEntries.At(i).m_fTime;
-            pMotor->Push(m_oEntries[i].m_vecUnk10, m_oEntries[i].m_fTime, -15.0f);
-            if (m_oEntries.At(i).m_afUnk20[0] > 0.0f) {
-                m_oEntries.At(i).m_afUnk20[0] -= a_fDeltaTime;
+            TVector4 oDirection = m_oEntries.At(i).m_vMoved / m_oEntries.At(i).m_fTime;
+            pMotor->Push(m_oEntries[i].m_vMoved, m_oEntries[i].m_fTime, -15.0f);
+            if (m_oEntries.At(i).m_afOldSpeeds[0] > 0.0f) {
+                m_oEntries.At(i).m_afOldSpeeds[0] -= a_fDeltaTime;
             } else {
-                m_oEntries.At(i).m_afUnk20[0] = m_oEntries.At(i).m_fTime;
+                m_oEntries.At(i).m_afOldSpeeds[0] = m_oEntries.At(i).m_fTime;
                 TVector4 oVelocity;
                 pMotor->GetVelocity(oVelocity);
                 TVector4 oSum = oVelocity + m_vVelocity;
-                if (oSum.Magnitude() > m_oEntries.At(i).m_afUnk20[2]) {
+                if (oSum.Magnitude() > m_oEntries.At(i).m_afOldSpeeds[2]) {
                     oSum.Normalise();
-                    oSum.Multiply(m_oEntries.At(i).m_afUnk20[2]);
+                    oSum.Multiply(m_oEntries.At(i).m_afOldSpeeds[2]);
                 }
                 TFLOAT fSpeed = TMath::Abs(oSum.Magnitude());
-                TMath::Clip(fSpeed, 0.0f, m_oEntries.At(i).m_afUnk20[2]);
+                TMath::Clip(fSpeed, 0.0f, m_oEntries.At(i).m_afOldSpeeds[2]);
                 pMotor->SetMaxSpeed(fSpeed);
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fMoveSpeed = fSpeed;
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fSpeed = fSpeed * 0.66f;

@@ -32,7 +32,7 @@ public:
 
     TINT m_iShieldState;                  // 0x150
     ANamedAnimation *m_pAnimation154;   // 0x154
-    TFLOAT m_fUnk158;                // 0x158
+    TFLOAT m_fScaleDuration;                // 0x158
     TRef<AModelInstance> m_oModel15C; // 0x15C
     ALinearPair m_oValue160;        // 0x160
     TFLOAT m_fScaleTime;                // 0x174

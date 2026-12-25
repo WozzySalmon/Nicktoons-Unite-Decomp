@@ -50,9 +50,9 @@ public:
     TINT m_iShotState;                 // 0xA8
     TFLOAT m_fTime;               // 0xAC
     TVector4 m_vLastPosition;             // 0xB0
-    TINT m_iUnkC0;                 // 0xC0
-    TINT m_iUnkC4;                 // 0xC4
-    TINT m_iUnkC8;                 // 0xC8
+    TINT m_iPhased;                 // 0xC0
+    TINT m_iNormalFilter;                 // 0xC4
+    TINT m_iPhasedFilter;                 // 0xC8
     AProjectileShadow m_oShadow;         // 0xCC
     TUINT8 m_aUnkDC[4];            // 0xDC
 };

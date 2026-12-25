@@ -21,7 +21,7 @@ ABoxGhost::ABoxGhost()
 {
     m_iHasFollowerEffect = 0;
 
-    m_iSpineBone = m_pAnimD0->GetModelRef()->FindBone(TString8("c__spine"));
+    m_iSpineBone = m_pAnimatable->GetModelRef()->FindBone(TString8("c__spine"));
 }
 
 void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
@@ -53,7 +53,7 @@ void ABoxGhost::GetTargetPosition(TVector4 &a_rOut)
         CopyVector(a_rOut, GetCentre());
     } else {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
         a_rOut = oMatrix.GetTranslation();
     }
 }

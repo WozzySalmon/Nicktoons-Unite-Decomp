@@ -18,7 +18,7 @@ TDEFINE_CLASS_NORUNTIME(ASkinMesh, TMesh, 0x10000, 1);
 
 // OpenBarnyard's.
 ASkinShader::ASkinShader()
-    : m_iSomeColour(0), m_iUnk14(128), m_fUnk18(1.0f), m_iUnk1C(0), m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f)
+    : m_iSomeColour(0), m_iUnk14(128), m_fUnk18(1.0f), m_iUnk1C(0), m_vSkinColour(1.0f, 1.0f, 1.0f, 1.0f)
 {
 }
 

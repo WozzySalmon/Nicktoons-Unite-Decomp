@@ -374,14 +374,14 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
     if (iFlag != 0) {
         TBOOL bPlain;
         {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
             bPlain = oModel->HasSkinMaterial() ^ 1;
         }
         if (bPlain)
             iFlag = 0;
     }
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         AModelInstance *pModel = oModel;
         if (iFlag)
             pModel->m_iFlags |= 8;
@@ -400,15 +400,15 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
 void APropPickupable::PostCreate()
 {
     if (CanBePickedUpBy(TNULL)) {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->HasSkinMaterial();
     }
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->SetPhase1();
     }
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->m_iFlags &= ~8;
     }
     m_oMat1B0 = GetTransform();

@@ -31,7 +31,7 @@ public:
     // 0x0: the empty TSingleton base still takes 4 bytes
     TFLOAT m_fSpawnTime;      // 0x4
     TFLOAT m_fFrameTime;      // 0x8
-    AWeatherEmitterTimer m_aPair0C[15]; // 0xC..0x83
+    AWeatherEmitterTimer m_aTargets[15]; // 0xC..0x83
     TINT m_iActive;        // 0x84: active
     TINT m_iCurrentType;        // 0x88: current type
     TUINT8 m_aUnk8C[0x4]; // 0x8C..0x8F

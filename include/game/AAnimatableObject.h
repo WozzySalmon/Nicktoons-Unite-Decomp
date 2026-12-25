@@ -86,7 +86,7 @@ private:
 
 public:
     TBOOL m_bCreated;                          // 0x40
-    TGenericEmitter m_oEmitter44;              // 0x44..0x4F: AActor listens to this
+    TGenericEmitter m_oEventEmitter;              // 0x44..0x4F: AActor listens to this
     TRef<ANamedAnimationSet> m_refAnimationSet; // 0x50: the set CreateFromModel makes
 };
 

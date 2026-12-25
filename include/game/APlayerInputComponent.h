@@ -45,7 +45,7 @@ public:
     TINT m_iAttackReleased;                   // 0x58
     TINT m_iActionPressed;                   // 0x5C
     TINT m_iActionReleased;                   // 0x60
-    TINT m_iUnk64;                   // 0x64
+    TINT m_iGrabbed;                   // 0x64
     TINT m_iUseCamera;                   // 0x68: use the camera's stick directions
     TUINT8 m_aUnk6C[4];              // 0x6C
     TVector3 m_vCameraForward;               // 0x70: camera's forward direction
@@ -63,7 +63,7 @@ public:
 
 inline void APlayerInputComponent::SetUnk64(TINT a_iValue)
 {
-    m_iUnk64 = a_iValue;
+    m_iGrabbed = a_iValue;
 }
 
 // A free function in this unit (it has no `this` argument).

@@ -16,9 +16,9 @@
 // The two 16-bit video mode values the renderer reads at fn_7F2BA0A8.
 struct AVideoModeView {
     TUINT8 m_aUnk00[0x18];
-    TUINT16 m_uUnk18;
+    TUINT16 m_uFrameBufferWidth;
     TUINT8 m_aUnk1A[2];
-    TUINT16 m_uUnk1C;
+    TUINT16 m_uFrameBufferHeight;
 };
 extern AVideoModeView g_oVideoMode __asm__("g_oVideoMode");
 
@@ -32,7 +32,7 @@ public:
 
     TUINT8 *m_pUnk00; // 0x0
     class TTextureResourceHAL *m_pUnk04; // 0x4
-    class TTextureResourceHAL *m_pUnk08; // 0x8
+    class TTextureResourceHAL *m_pDefaultTexture; // 0x8
 };
 
 class TRenderCaptureGC {
@@ -71,13 +71,13 @@ public:
 // The 0x20 bytes at the end of the renderer: five words, then a pointer and
 // the intrusive list of things released by fn_7F2BA554.
 struct TRenderGCMode {
-    TRenderGCMode() : m_ui00(0x280), m_ui04(0x1E0), m_ui08(0x20), m_ui0C(0), m_ui10(1) {}
+    TRenderGCMode() : m_uiWidth(0x280), m_uiHeight(0x1E0), m_uiColourDepth(0x20), m_uiDepthFormat(0), m_bWindowed(1) {}
 
-    TUINT32 m_ui00; // 0x280 by default
-    TUINT32 m_ui04; // 0x1E0 by default
-    TUINT32 m_ui08; // 0x20 by default
-    TUINT32 m_ui0C; // 0 by default
-    TUINT32 m_ui10; // 1 by default
+    TUINT32 m_uiWidth; // 0x280 by default
+    TUINT32 m_uiHeight; // 0x1E0 by default
+    TUINT32 m_uiColourDepth; // 0x20 by default
+    TUINT32 m_uiDepthFormat; // 0 by default
+    TUINT32 m_bWindowed; // 1 by default
 };
 
 class TRenderGCInterface : public TRenderInterface {

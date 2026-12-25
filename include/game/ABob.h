@@ -97,7 +97,7 @@ public:
     AAnimatableObject *m_pSoakedModel; // 0x560: the soaked model
     TINT m_iFloatingUp;    // 0x564
     TINT m_iFloatingDown;    // 0x568
-    TINT m_iUnk56C;    // 0x56C
+    TINT m_iThrowingWaterbomb;    // 0x56C
     TINT m_aiDripBones[8]; // 0x570..0x58F: drip joint names
     TFLOAT m_fSoakTimer;  // 0x590: the soak timer
     AParticleEmitter *m_pDripEmitter; // 0x594: the drip emitter (DripWater takes a particle from it)

@@ -81,8 +81,8 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
         m_vSpiralOffset.y = m_vPosition.y + 0.1f - m_vVictimPosition.y;
         oDir.Negate3();
 
-        m_mtx60 = TMatrix44::IDENTITY;
-        m_mtx60.LookAtDirection(oDir, TVector4::VEC_POSY);
+        m_oMatrix = TMatrix44::IDENTITY;
+        m_oMatrix.LookAtDirection(oDir, TVector4::VEC_POSY);
 
         m_fSpiralAngle = m_fSpiralStart = g_fPi * 0.25f;
         m_fSpiralEnd = g_fPi * 1.75f;
@@ -150,7 +150,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             TVector4 vUnused1;
             TQuaternion oQuat;
             TVector4 vUnused2;
-            m_mtx60.GetBasisVector4(BASISVECTOR_UP, vAxis);
+            m_oMatrix.GetBasisVector4(BASISVECTOR_UP, vAxis);
             oQuat = g_oIdentityQuat;
             TFLOAT fAngle = m_fSpiralAngle;
             if (m_iSpiralBackwards == 1)
@@ -158,7 +158,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             else
                 oQuat.RotateAroundAxis(vAxis, fAngle);
 
-            m_mtx60.GetBasisVector4(BASISVECTOR_FORWARD, oRot);
+            m_oMatrix.GetBasisVector4(BASISVECTOR_FORWARD, oRot);
             oQuat.RotateVector(oRot);
             oRot *= fScale;
             TVector4 oOut = oRot;
@@ -207,14 +207,14 @@ void AProjectileGhostFist::SetHand(TINT a_iUnk)
 
 void AProjectileGhostFist::RollMatrix(TFLOAT a_fValue)
 {
-    m_mtx60.RotateZ2(a_fValue);
+    m_oMatrix.RotateZ2(a_fValue);
 }
 
 void AProjectileGhostFist::SetOffset(const TVector4 &a_rVec)
 {
     m_vSpiralOffset = a_rVec;
     m_vSpiralOffset.z = -m_vSpiralOffset.z;
-    TMatrix44::TransformVector(m_vSpiralOffset, m_mtx60, m_vSpiralOffset);
+    TMatrix44::TransformVector(m_vSpiralOffset, m_oMatrix, m_vSpiralOffset);
 }
 
 void AProjectileGhostFist::SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2)

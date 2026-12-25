@@ -46,7 +46,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_pFrame->m_pMaterial = pEntry->m_pMaterial;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
-    TVector2 *pUV = (TVector2 *)m_pFrame->m_pFloats58;
+    TVector2 *pUV = (TVector2 *)m_pFrame->m_pUVs;
     pUV[0].Set(pEntry->m_fU0, pEntry->m_fV0);
     pUV[1].Set(pEntry->m_fU1, pEntry->m_fV1);
     pUV[2].Set(pEntry->m_fU3, pEntry->m_fV3);
@@ -81,7 +81,7 @@ ALocationIcon::~ALocationIcon()
 
 void ALocationIcon::SetArrowAngle(TFLOAT a_fAngle)
 {
-    TVector2 *pCorners = (TVector2 *)m_pFrame->m_pFloats54;
+    TVector2 *pCorners = (TVector2 *)m_pFrame->m_pVertices;
     pCorners[0].Set(m_fIconScale * -7.5f, m_fIconScale * 10.0f);
     pCorners[1].Set(m_fIconScale * 7.5f, m_fIconScale * 10.0f);
     pCorners[2].Set(m_fIconScale * -7.5f, m_fIconScale * 15.0f + m_fIconScale * 10.0f);

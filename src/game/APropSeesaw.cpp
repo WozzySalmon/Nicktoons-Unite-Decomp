@@ -80,8 +80,8 @@ APropSeesaw::~APropSeesaw()
     while (!rList1A0.IsEmpty())
         TFree(rList1A0.PopFront());
     RemoveNetworkNodes();
-    if (m_pAnimD0) {
-        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pSeesawAnimation);
+    if (m_pAnimatable) {
+        m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pSeesawAnimation);
         delete m_pSeesawAnimation;
     }
     m_oList1A0.List()->Clear();
@@ -123,20 +123,20 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->SetMatrix(GetTransform());
     }
 
     if (m_iNodeABone >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeABone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNodeABone, oMatrix);
         m_pNodeA->m_vPosition = oMatrix.GetTranslation();
     } else {
         m_pNodeA->m_vPosition = m_vTranslation;
     }
     if (m_iNodeBBone >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeBBone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNodeBBone, oMatrix);
         m_pNodeB->m_vPosition = oMatrix.GetTranslation();
     } else {
         m_pNodeB->m_vPosition = m_vTranslation;
@@ -196,7 +196,7 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         m_oList19C.List()->PushBack(pNode);
     }
 
-    AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
+    AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
     if (pAnim)
         pAnim->SetTime(m_fSeesawPosition * m_fAnimationDuration);
 }
@@ -265,7 +265,7 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     CreateAnimations();
 
-    AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(g_strAnimMove);
+    AToshiAnimationRef *pAnim = m_pAnimatable->PlayAnimation(g_strAnimMove);
     m_fAnimationDuration = pAnim->GetDuration();
     pAnim->SetSpeed(0.0f);
     pAnim->SetTime(0.0f);
@@ -288,19 +288,19 @@ void APropSeesaw::PostCreate()
     m_pNodeB->m_uiFlags |= 4;
 
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         m_iNodeABone = oModel->FindBone(TString8("nodea", TNULL));
     }
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         m_iNodeBBone = oModel->FindBone(TString8("nodeb", TNULL));
     }
 
     if (m_iNodeABone >= 0 && m_iNodeBBone >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeABone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNodeABone, oMatrix);
         m_pNodeA->m_vPosition = oMatrix.GetTranslation();
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeBBone, oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNodeBBone, oMatrix);
         m_pNodeB->m_vPosition = oMatrix.GetTranslation();
         AAINodeHash::GetSingleton()->Hash(m_pNodeA);
         AAINodeHash::GetSingleton()->Hash(m_pNodeB);
@@ -332,11 +332,11 @@ void APropSeesaw::PostCreate()
 
 void APropSeesaw::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pSeesawAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oParams;
 
-    if (m_pSeesawAnimation->Create(&g_strAnimMove, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
+    if (m_pSeesawAnimation->Create(&g_strAnimMove, m_pAnimatable->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
         pSet->AddAnimation(m_pSeesawAnimation);
 }
 

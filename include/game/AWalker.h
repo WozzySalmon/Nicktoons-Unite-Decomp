@@ -59,11 +59,11 @@ public:
     AWalkerShield m_oShield890;              // 0x890
     TINT m_iPlayerCaught;                          // 0xA50
     TINT m_iAttacking;                          // 0xA54
-    TINT m_iBoneA58;                         // 0xA58: "c_r_foot"
-    TINT m_iBoneA5C;                         // 0xA5C: "c_l_finger0"
-    TINT m_iBoneA60;                         // 0xA60: "c_r_finger0"
-    TINT m_iBoneA64;                         // 0xA64: "c_l_hand"
-    TINT m_iBoneA68;                         // 0xA68: "c_head"
+    TINT m_iRightFootBone;                         // 0xA58: "c_r_foot"
+    TINT m_iLeftFingerBone;                         // 0xA5C: "c_l_finger0"
+    TINT m_iRightFingerBone;                         // 0xA60: "c_r_finger0"
+    TINT m_iLeftHandBone;                         // 0xA64: "c_l_hand"
+    TINT m_iHeadBone;                         // 0xA68: "c_head"
     TINT m_iHitCount;                          // 0xA6C
     TINT m_iDamageLeft;                          // 0xA70
     TINT m_iCurrentPoint;                          // 0xA74: the current point index
@@ -71,11 +71,11 @@ public:
     TFLOAT m_fUnkA7C;                        // 0xA7C
     TVector4 m_vStepDirection;                      // 0xA80
     TINT m_iCaughtPlayer;                          // 0xA90
-    ANTWorldEntity *m_pTargetA94;            // 0xA94
-    ANTWorldEntity *m_aTargetsA98[4];        // 0xA98: the ghost-point names
-    ANTWorldEntity *m_aPointsAA8[4];         // 0xAA8: the four points
-    TINT m_aFlagsAB8[4];                     // 0xAB8: one flag per point
-    TINT m_iStateAC8;                        // 0xAC8
+    ANTWorldEntity *m_pRoofPoint;            // 0xA94
+    ANTWorldEntity *m_apGhostPoints[4];        // 0xA98: the ghost-point names
+    ANTWorldEntity *m_apWalkPoints[4];         // 0xAA8: the four points
+    TINT m_aiPointsVisited[4];                     // 0xAB8: one flag per point
+    TINT m_iPhase;                        // 0xAC8
     TUINT8 m_aUnkACC[0x4];                   // 0xACC..0xACF
     AParticleTrail m_oTrail;                  // 0xAD0..0xB13: the effect block
     TUINT8 m_aUnkB14[0xC];                   // 0xB14..0xB1F

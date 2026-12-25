@@ -7,7 +7,7 @@
 class APortalCommand {
 public:
     TUINT8 m_aUnk00[0xC]; // 0x0..0xB
-    const TCHAR *m_pUnk0C; // 0xC
+    const TCHAR *m_pCommand; // 0xC
 };
 
 #endif

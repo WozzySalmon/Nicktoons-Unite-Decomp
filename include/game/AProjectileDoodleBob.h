@@ -39,10 +39,10 @@ public:
     void RequestEnd();
     void ApplyGravity(TFLOAT a_fDeltaTime);
 
-    AAnimatableObject *m_pAnim40; // 0x40
-    ANamedAnimation *m_pAnim44; // 0x44
-    ANamedAnimation *m_pAnim48; // 0x48
-    ANamedAnimation *m_pAnim4C; // 0x4C
+    AAnimatableObject *m_pPlane; // 0x40
+    ANamedAnimation *m_pIdleAnimation; // 0x44
+    ANamedAnimation *m_pLoopAnimation; // 0x48
+    ANamedAnimation *m_pOpenAnimation; // 0x4C
     void *m_pThrower;          // 0x50: the entity that threw it (SetThrower)
     TFLOAT m_fBounceTime;         // 0x54
     TUINT8 m_aUnk58[8];      // 0x58
@@ -55,7 +55,7 @@ public:
     TVector4 m_vLandPosition;       // 0x90
     TVector4 m_vSwitchPosition;       // 0xA0
     TFLOAT m_fTrailTime;         // 0xB0
-    TBitField<32> m_oFlagsB4; // 0xB4: bit 0 active, 1, 2, 3, 4, 5, 6
+    TBitField<32> m_oFlightFlags; // 0xB4: bit 0 active, 1, 2, 3, 4, 5, 6
     TINT m_iUnkB8;           // 0xB8
     TUINT8 m_aUnkBC[4];      // 0xBC
 };

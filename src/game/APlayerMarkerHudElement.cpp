@@ -24,7 +24,7 @@ APlayerMarkerHudElement::APlayerMarkerHudElement(TINT a_iUnk)
     m_iFadingOut = 0;
     m_fFadeOutDelay = 0.0f;
     m_iCharacter = a_iUnk;
-    m_pElement28 = TNULL;
+    m_pText = TNULL;
     m_iMarkerShown = 0;
     m_iTextShown = 0;
     m_iArrowShown = 0;
@@ -32,9 +32,9 @@ APlayerMarkerHudElement::APlayerMarkerHudElement(TINT a_iUnk)
     m_iBobOffset = 0;
     m_pArrowRect = TNULL;
     m_pSecondArrowRect = TNULL;
-    m_pElement44 = TNULL;
+    m_pPicture1 = TNULL;
     m_iBobDirection = 1;
-    m_pElement48 = TNULL;
+    m_pPicture2 = TNULL;
 }
 
 APlayerMarkerHudElement::~APlayerMarkerHudElement()
@@ -44,46 +44,46 @@ APlayerMarkerHudElement::~APlayerMarkerHudElement()
 TBOOL APlayerMarkerHudElement::OnAttach()
 {
     m_pFont = ALargeFont::ms_pSingleton;
-    m_pElement28 = new AGUIFadingText();
-    m_pElement28->SetUpText((TINT)m_pFont, (const TWCHAR *)L"", 0.0f);
-    m_pElement28->SetAttachment(0, 4);
-    m_pElement28->m_uiVisibilityMask = 1;
-    m_pElement28->SetFlag(1, TFALSE);
-    m_pElement28->m_oText.m_uiColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
+    m_pText = new AGUIFadingText();
+    m_pText->SetUpText((TINT)m_pFont, (const TWCHAR *)L"", 0.0f);
+    m_pText->SetAttachment(0, 4);
+    m_pText->m_uiVisibilityMask = 1;
+    m_pText->SetFlag(1, TFALSE);
+    m_pText->m_oText.m_uiColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
                                                          AGameplayData::ms_pSingleton->GetHud()->m_fMarkerGreen,
                                                          AGameplayData::ms_pSingleton->GetHud()->m_fMarkerBlue, 1.0f);
     SetMarkerText((const TWCHAR *)L"");
-    m_pElement44 = new AGUIPicture();
-    m_pElement48 = new AGUIPicture();
-    m_pElement44->SetEnabled(TTRUE);
-    m_pElement48->SetEnabled(TTRUE);
+    m_pPicture1 = new AGUIPicture();
+    m_pPicture2 = new AGUIPicture();
+    m_pPicture1->SetEnabled(TTRUE);
+    m_pPicture2->SetEnabled(TTRUE);
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
-    m_pElement44->RemoveFromParent();
-    m_pElement44->SetAttachment(0, 0);
-    m_pElement48->RemoveFromParent();
-    m_pElement48->SetAttachment(0, 0);
-    pRoot->AddChildTail(m_pElement48);
-    pRoot->AddChildTail(m_pElement44);
-    pRoot->AddChildTail(m_pElement28);
+    m_pPicture1->RemoveFromParent();
+    m_pPicture1->SetAttachment(0, 0);
+    m_pPicture2->RemoveFromParent();
+    m_pPicture2->SetAttachment(0, 0);
+    pRoot->AddChildTail(m_pPicture2);
+    pRoot->AddChildTail(m_pPicture1);
+    pRoot->AddChildTail(m_pText);
     return TTRUE;
 }
 
 void APlayerMarkerHudElement::OnDetach()
 {
-    if (m_pElement28 != TNULL) {
-        m_pElement28->RemoveFromParent();
-        delete m_pElement28;
-        m_pElement28 = TNULL;
+    if (m_pText != TNULL) {
+        m_pText->RemoveFromParent();
+        delete m_pText;
+        m_pText = TNULL;
     }
-    if (m_pElement44 != TNULL) {
-        m_pElement44->RemoveFromParent();
-        delete m_pElement44;
-        m_pElement44 = TNULL;
+    if (m_pPicture1 != TNULL) {
+        m_pPicture1->RemoveFromParent();
+        delete m_pPicture1;
+        m_pPicture1 = TNULL;
     }
-    if (m_pElement48 != TNULL) {
-        m_pElement48->RemoveFromParent();
-        delete m_pElement48;
-        m_pElement48 = TNULL;
+    if (m_pPicture2 != TNULL) {
+        m_pPicture2->RemoveFromParent();
+        delete m_pPicture2;
+        m_pPicture2 = TNULL;
     }
 }
 
@@ -117,15 +117,15 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
     if (m_iTextShown == 1)
-        fValue = T2GUIElement_GetAlpha(&m_pElement28->m_oText);
+        fValue = T2GUIElement_GetAlpha(&m_pText->m_oText);
     else if (m_iArrowShown == 1)
-        fValue = (TINT)(TUINT8)m_pElement44->m_iUnk94;
+        fValue = (TINT)(TUINT8)m_pPicture1->m_iColourIndex;
     else
         return;
     fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetHud()->m_fMarkerFadeSpeed;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (m_iTextShown == 1)
-        T2GUIElement_SetAlpha(&m_pElement28->m_oText, fValue);
+        T2GUIElement_SetAlpha(&m_pText->m_oText, fValue);
     if (m_iArrowShown == 1)
         SetArrowOpacity(fValue);
     if (fValue <= 0.0f) {
@@ -138,18 +138,18 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 void APlayerMarkerHudElement::SetTextX(TINT a_iUnk)
 {
     TFLOAT fX, fY;
-    m_pElement28->GetDimensions(fX, fY);
+    m_pText->GetDimensions(fX, fY);
     ClampToScreenX(&a_iUnk, (TINT)fX);
-    T2GUITransform &rTransform = m_pElement28->GetTransform();
+    T2GUITransform &rTransform = m_pText->GetTransform();
     rTransform.SetTranslation((TFLOAT)a_iUnk, rTransform.m_aVectors[2].y);
 }
 
 void APlayerMarkerHudElement::SetTextY(TINT a_iUnk)
 {
     TFLOAT fX, fY;
-    m_pElement28->GetDimensions(fX, fY);
+    m_pText->GetDimensions(fX, fY);
     ClampToScreenY(&a_iUnk, (TINT)fY);
-    T2GUITransform &rTransform = m_pElement28->GetTransform();
+    T2GUITransform &rTransform = m_pText->GetTransform();
     rTransform.SetTranslation(rTransform.m_aVectors[2].x, (TFLOAT)a_iUnk);
 }
 
@@ -160,11 +160,11 @@ TINT APlayerMarkerHudElement::IsMarkerShown()
 
 void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
 {
-    if (m_pElement28 != TNULL) {
-        T2GUITextBoxView *pText = &m_pElement28->m_oText;
+    if (m_pText != TNULL) {
+        T2GUITextBoxView *pText = &m_pText->m_oText;
         pText->m_wszText = a_wszText;
         pText->m_iUnk5C = 1;
-        T2GUITextBox_SetFixedSize(&m_pElement28->m_oText, 1, T2GUIFont_GetTextWidth(m_pFont, a_wszText, 1.0f), T2GUIFont_GetLineHeight(m_pFont));
+        T2GUITextBox_SetFixedSize(&m_pText->m_oText, 1, T2GUIFont_GetTextWidth(m_pFont, a_wszText, 1.0f), T2GUIFont_GetLineHeight(m_pFont));
     }
 }
 
@@ -220,7 +220,7 @@ AHudPair APlayerMarkerHudElement::GetHeadScreenPosition()
 void APlayerMarkerHudElement::FlashText()
 {
     ShowText(1);
-    T2GUIElement_SetAlpha(&m_pElement28->m_oText, 1.0f);
+    T2GUIElement_SetAlpha(&m_pText->m_oText, 1.0f);
     StartFadeOut(1, AGameplayData::ms_pSingleton->m_pHud->m_fMarkerFadeTime);
 }
 
@@ -236,32 +236,32 @@ void APlayerMarkerHudElement::ShowText(TINT a_iUnk)
     m_iTextShown = a_iUnk;
     if (a_iUnk == 1) {
         ShowArrow(0);
-        m_pElement28->m_uiFlags |= 1;
+        m_pText->m_uiFlags |= 1;
     } else {
-        m_pElement28->m_uiFlags &= ~1;
+        m_pText->m_uiFlags &= ~1;
     }
 }
 
 void APlayerMarkerHudElement::ShowArrow(TINT a_iUnk)
 {
     m_iArrowShown = a_iUnk;
-    if (m_pElement44 != TNULL) {
+    if (m_pPicture1 != TNULL) {
         if (a_iUnk == 1)
-            m_pElement44->m_uiFlags |= 1;
+            m_pPicture1->m_uiFlags |= 1;
         else
-            m_pElement44->m_uiFlags &= ~1;
+            m_pPicture1->m_uiFlags &= ~1;
         if (a_iUnk == 1) {
             ShowText(0);
-            m_pElement44->m_iUnk94 = -1;
+            m_pPicture1->m_iColourIndex = -1;
         }
     }
-    if (m_pElement48 != TNULL) {
+    if (m_pPicture2 != TNULL) {
         if (a_iUnk == 1)
-            m_pElement48->m_uiFlags |= 1;
+            m_pPicture2->m_uiFlags |= 1;
         else
-            m_pElement48->m_uiFlags &= ~1;
+            m_pPicture2->m_uiFlags &= ~1;
         if (a_iUnk == 1)
-            m_pElement48->m_iUnk94 = -1;
+            m_pPicture2->m_iColourIndex = -1;
     }
 }
 
@@ -269,30 +269,30 @@ void APlayerMarkerHudElement::PlaceArrow(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDel
 {
     TINT iX = (TINT)a_fX;
     TINT iY = (TINT)a_fY;
-    if (m_pElement44 != TNULL && m_pArrowRect != TNULL) {
+    if (m_pPicture1 != TNULL && m_pArrowRect != TNULL) {
         iY -= m_piArrowLayout[0];
         if (ClampToScreenX(&iX, m_pArrowRect->GetWidth()) == TTRUE)
-            m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pPicture1->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
         if (ClampToScreenY(&iY, m_pArrowRect->GetHeight()) == TTRUE)
-            m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pPicture1->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
-    if (m_pElement48 != TNULL && m_pSecondArrowRect != TNULL) {
+    if (m_pPicture2 != TNULL && m_pSecondArrowRect != TNULL) {
         iX = (TINT)a_fX;
         if (ClampToScreenX(&iX, m_pSecondArrowRect->GetWidth()) == TTRUE)
-            m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pPicture2->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
         iY += m_piArrowLayout[1];
         UpdateBob(iY, a_fDeltaTime);
         if (ClampToScreenY(&iY, m_pSecondArrowRect->GetHeight()) == TTRUE)
-            m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pPicture2->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
 }
 
 void APlayerMarkerHudElement::SetArrowOpacity(TFLOAT a_fUnk)
 {
-    if (m_pElement44 != TNULL)
-        m_pElement44->m_iUnk94 = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
-    if (m_pElement48 != TNULL)
-        m_pElement48->m_iUnk94 = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
+    if (m_pPicture1 != TNULL)
+        m_pPicture1->m_iColourIndex = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
+    if (m_pPicture2 != TNULL)
+        m_pPicture2->m_iColourIndex = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
 }
 
 void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)

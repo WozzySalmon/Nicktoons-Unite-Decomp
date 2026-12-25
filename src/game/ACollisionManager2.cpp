@@ -954,7 +954,7 @@ ACollisionHitBegin::ACollisionHitBegin(ACollisionHitArray *a_pList)
 }
 
 ACollisionHitEnd::ACollisionHitEnd(ACollisionHitArray *a_pList)
-    : m_iUnk0(a_pList->m_iUnk0), m_pUnk4(a_pList)
+    : m_iUnk0(a_pList->m_iCount), m_pUnk4(a_pList)
 {
 }
 

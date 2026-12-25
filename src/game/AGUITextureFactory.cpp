@@ -276,7 +276,7 @@ TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth,
             delete[] pData;
         return result;
     }
-    return TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
+    return TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
 }
 
 const TCHAR *ReadNumber(const TCHAR *a_szString, TINT *a_pOut)

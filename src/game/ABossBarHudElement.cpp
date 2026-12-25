@@ -26,7 +26,7 @@ ABossBarHudElement::ABossBarHudElement(void *a_pUnk)
     m_fBarWidth = 0.0f;
     m_fBarX = 0.0f;
     m_fBarY = 0.0f;
-    m_oRectA8.Set(0, 0, 0, 0);
+    m_oMargins.Set(0, 0, 0, 0);
     m_pBackground = TNULL;
 }
 
@@ -37,13 +37,13 @@ ABossBarHudElement::~ABossBarHudElement()
 void ABossBarHudElement::SetBarColour(TINT a_iColour)
 {
     if (m_pBar != TNULL)
-        m_pBar->m_iUnk94 = a_iColour;
+        m_pBar->m_iColourIndex = a_iColour;
 }
 
 void ABossBarHudElement::SetBackgroundColour(TINT a_iColour)
 {
     if (m_pBackground != TNULL)
-        m_pBackground->m_iUnk94 = a_iColour;
+        m_pBackground->m_iColourIndex = a_iColour;
 }
 
 TBOOL ABossBarHudElement::OnAttach()
@@ -58,7 +58,7 @@ TBOOL ABossBarHudElement::OnAttach()
     m_pBackground->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
                       (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackground->SetSection(pSection);
-    m_pBackground->m_iUnk94 = m_iBackgroundColour;
+    m_pBackground->m_iColourIndex = m_iBackgroundColour;
     m_pBackground->SetEnabled(TTRUE);
     m_pBackground->m_uiVisibilityMask = 1;
     m_pBackground->m_uiFlags &= ~1;
@@ -68,7 +68,7 @@ TBOOL ABossBarHudElement::OnAttach()
     m_pBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
                       (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pBar->SetSection(pBarSection);
-    m_pBar->m_iUnk94 = m_uiBarColour;
+    m_pBar->m_iColourIndex = m_uiBarColour;
     m_pBar->m_uiVisibilityMask = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pBar->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
@@ -81,8 +81,8 @@ TBOOL ABossBarHudElement::OnAttach()
     m_pBackground->RemoveFromParent();
     m_pBackground->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pBackground);
-    TINT iX = m_oRectA8.m_iX;
-    TINT iY = m_oRectA8.m_iY;
+    TINT iX = m_oMargins.m_iX;
+    TINT iY = m_oMargins.m_iY;
     iRootW -= iX;
     m_pBackground->SetTransform((TFLOAT)iRootW, (TFLOAT)iY, 0.0f);
     TFLOAT fW, fH;
@@ -91,8 +91,8 @@ TBOOL ABossBarHudElement::OnAttach()
     m_pBar->RemoveFromParent();
     m_pBar->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pBar);
-    iRootW += m_oRectA8.m_iWidth;
-    iY += m_oRectA8.m_iHeight;
+    iRootW += m_oMargins.m_iWidth;
+    iY += m_oMargins.m_iHeight;
     m_fBarX = (TFLOAT)iRootW;
     m_fBarY = (TFLOAT)iY;
     m_pBar->SetTransform(m_fBarX, m_fBarY, 0.0f);
@@ -177,5 +177,5 @@ void ABossBarHudElement::SetRecord(AHudRecord a_oRecord)
 
 void ABossBarHudElement::SetBarRect(const ABossBarRect &a_rRect)
 {
-    m_oRectA8 = a_rRect;
+    m_oMargins = a_rRect;
 }

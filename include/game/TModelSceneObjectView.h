@@ -26,10 +26,10 @@ public:
 class TModelSceneObjectView : public TModelSceneObjectViewBase, public TTransformObject {
 public:
     // fn_7F053CF8 sets this on each model's transform object.
-    TUINT32 m_uiFlags70;   // 0x70: AAnimatableObject sets bit 4
+    TUINT32 m_uiFlags;   // 0x70: AAnimatableObject sets bit 4
     TUINT8 m_aUnk74[0x14]; // 0x74..0x87
-    TFLOAT m_fUnk88;       // 0x88: AAnimatableObject sets 1.0
-    TFLOAT m_fUnk8C;       // 0x8C
+    TFLOAT m_fOpacity;       // 0x88: AAnimatableObject sets 1.0
+    TFLOAT m_fShadeCoeff;       // 0x8C
 };
 
 #endif

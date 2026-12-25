@@ -26,7 +26,7 @@ public:
     void SetUp(TFLOAT a_fUnk44, void *a_pUnk40);
 
     ANTWorldEntity *m_pShooter;          // 0x40
-    TFLOAT m_fUnk44;                   // 0x44
+    TFLOAT m_fTimeLeft;                   // 0x44
     TFLOAT m_fTrailTime;                   // 0x48
     TUINT8 m_aUnk4C[4];                // 0x4C
     TVector4 m_vLastFireCrack;                 // 0x50

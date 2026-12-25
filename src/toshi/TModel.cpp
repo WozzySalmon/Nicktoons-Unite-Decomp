@@ -15,7 +15,7 @@
 // What the model's TRB file has (the names are OpenBarnyard's).
 struct TTMDSkeletonHeader {
     TCHAR m_szTKLName[0x14]; // 0x0
-    TINT m_iUnk14;           // 0x14: what TSkeleton::Relocate gets
+    TINT m_iRelocateBase;           // 0x14: what TSkeleton::Relocate gets
     TINT m_iTKeyCount;       // 0x18
     TINT m_iQKeyCount;       // 0x1C
     TINT m_iSKeyCount;       // 0x20
@@ -167,7 +167,7 @@ TBOOL TModel::LoadTRB()
     TTMDSkeletonHeader *pSkeletonHeader = (TTMDSkeletonHeader *)m_pTRB->GetSymbolAddress("SkeletonHeader");
     if (pSkeletonHeader) {
         m_pSkeleton = (TSkeleton *)m_pTRB->GetSymbolAddress("Skeleton");
-        m_pSkeleton->Relocate((void *)pSkeletonHeader->m_iUnk14);
+        m_pSkeleton->Relocate((void *)pSkeletonHeader->m_iRelocateBase);
         TKeyframeLibrary *pLibrary = GetKeyframeLibraryManager().GetLibrary(pSkeletonHeader->m_szTKLName);
         m_pSkeleton->m_KeyLibraryInstance.CreateEx(pLibrary, pSkeletonHeader->m_iTKeyCount,
                                                    pSkeletonHeader->m_iQKeyCount, pSkeletonHeader->m_iSKeyCount,

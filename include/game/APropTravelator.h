@@ -15,27 +15,27 @@ public:
     // Six separate clears, not a loop: the original stores each in turn.
     ATravelatorEntry(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity)
     {
-        m_afUnk20[0] = 0.0f;
-        m_vecUnk10 = TVector4::VEC_ZERO;
-        m_afUnk20[1] = 0.0f;
-        m_afUnk20[2] = 0.0f;
-        m_afUnk20[3] = 0.0f;
-        m_afUnk20[4] = 0.0f;
-        m_afUnk20[5] = 0.0f;
-        m_afUnk20[6] = 0.0f;
+        m_afOldSpeeds[0] = 0.0f;
+        m_vMoved = TVector4::VEC_ZERO;
+        m_afOldSpeeds[1] = 0.0f;
+        m_afOldSpeeds[2] = 0.0f;
+        m_afOldSpeeds[3] = 0.0f;
+        m_afOldSpeeds[4] = 0.0f;
+        m_afOldSpeeds[5] = 0.0f;
+        m_afOldSpeeds[6] = 0.0f;
         m_fTime = 0.0f;
     }
     // The vector's PushBack copies these fields only.
     ATravelatorEntry(const ATravelatorEntry &a_rOther)
-        : m_pEntity(a_rOther.m_pEntity), m_fTime(a_rOther.m_fTime), m_vecUnk10(a_rOther.m_vecUnk10)
+        : m_pEntity(a_rOther.m_pEntity), m_fTime(a_rOther.m_fTime), m_vMoved(a_rOther.m_vMoved)
     {
-        m_afUnk20[0] = a_rOther.m_afUnk20[0];
-        m_afUnk20[1] = a_rOther.m_afUnk20[1];
-        m_afUnk20[2] = a_rOther.m_afUnk20[2];
-        m_afUnk20[3] = a_rOther.m_afUnk20[3];
-        m_afUnk20[4] = a_rOther.m_afUnk20[4];
-        m_afUnk20[5] = a_rOther.m_afUnk20[5];
-        m_afUnk20[6] = a_rOther.m_afUnk20[6];
+        m_afOldSpeeds[0] = a_rOther.m_afOldSpeeds[0];
+        m_afOldSpeeds[1] = a_rOther.m_afOldSpeeds[1];
+        m_afOldSpeeds[2] = a_rOther.m_afOldSpeeds[2];
+        m_afOldSpeeds[3] = a_rOther.m_afOldSpeeds[3];
+        m_afOldSpeeds[4] = a_rOther.m_afOldSpeeds[4];
+        m_afOldSpeeds[5] = a_rOther.m_afOldSpeeds[5];
+        m_afOldSpeeds[6] = a_rOther.m_afOldSpeeds[6];
     }
     TBOOL operator==(const ATravelatorEntry &a_rOther) const
     {
@@ -45,8 +45,8 @@ public:
     ANTWorldEntity *m_pEntity; // 0x00
     TFLOAT m_fTime;           // 0x04: time spent on the travelator
     TUINT8 m_aUnk08[8];        // 0x08..0x0F
-    TVector4 m_vecUnk10;       // 0x10
-    TFLOAT m_afUnk20[7];       // 0x20..0x38
+    TVector4 m_vMoved;       // 0x10
+    TFLOAT m_afOldSpeeds[7];       // 0x20..0x38
     TUINT8 m_aUnk3C[4];        // 0x3C..0x3F
 };
 

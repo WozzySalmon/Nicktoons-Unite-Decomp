@@ -21,7 +21,7 @@ TDEFINE_CLASS(AActorBoxGhost, AWorldPropAnimated, 0x10000, 16);
 static inline void StopAnimation(AActorBoxGhost *a_pThis)
 {
     TRef<ANamedAnimationSet> oSet;
-    oSet = a_pThis->m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+    oSet = a_pThis->m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
     oSet->RemoveAnimation(a_pThis->m_pTalkAnimation);
 }
 
@@ -48,7 +48,7 @@ AActorBoxGhost::AActorBoxGhost()
 
 AActorBoxGhost::~AActorBoxGhost()
 {
-    if (m_pAnimD0 && m_pTalkAnimation) {
+    if (m_pAnimatable && m_pTalkAnimation) {
         StopAnimation(this);
 
         delete m_pTalkAnimation;
@@ -67,7 +67,7 @@ void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
         }
     } else {
-        m_pAnimD0->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
+        m_pAnimatable->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
         AWorldStateView::ms_pSingleton->ShowMessage(
             T2Locale::ms_pSingleton->GetString(0xB0),
             AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
@@ -78,9 +78,9 @@ void AActorBoxGhost::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (m_pAnimD0->IsAnimationDone(s_strTalkBL6BoxGhost.m_oString) &&
-        !m_pAnimD0->IsPlayingAnimation(s_strIdleBoxGhost.m_oString))
-        m_pAnimD0->PlayAnimation(s_strIdleBoxGhost.m_oString);
+    if (m_pAnimatable->IsAnimationDone(s_strTalkBL6BoxGhost.m_oString) &&
+        !m_pAnimatable->IsPlayingAnimation(s_strIdleBoxGhost.m_oString))
+        m_pAnimatable->PlayAnimation(s_strIdleBoxGhost.m_oString);
 }
 
 void AActorBoxGhost::OnGameWon()

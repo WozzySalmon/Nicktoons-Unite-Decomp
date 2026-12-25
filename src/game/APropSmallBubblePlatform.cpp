@@ -22,16 +22,16 @@ APropSmallBubblePlatform::APropSmallBubblePlatform()
     : APropPlatform(g_strBubble, 0), m_fScale(0.67f)
 {
     SetVisible(1);
-    m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fScale, m_fScale, m_fScale, 1.0f));
+    m_pAnimatable->GetModelRef()->SetScale(TVector4(m_fScale, m_fScale, m_fScale, 1.0f));
 }
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}
 
 void APropSmallBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (m_iUnk170 == 1) {
-        if (m_pAnimD0->IsPlayingAnimation(g_strAnimIdle))
-            m_pAnimD0->StopAnimation(g_strAnimIdle);
+    if (m_iTriggered == 1) {
+        if (m_pAnimatable->IsPlayingAnimation(g_strAnimIdle))
+            m_pAnimatable->StopAnimation(g_strAnimIdle);
         APropPlatform::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
     }
 }
@@ -47,18 +47,18 @@ void APropSmallBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 
 void APropSmallBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk170 == 0) {
-        m_iUnk170 = 1;
-        m_pAnimD0->PlayAnimation(g_strAnimMove);
+    if (m_iTriggered == 0) {
+        m_iTriggered = 1;
+        m_pAnimatable->PlayAnimation(g_strAnimMove);
     }
 }
 
 void APropSmallBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Tick(a_fDeltaTime);
-    if (m_pAnimD0->m_oAnimations.GetMainAnimation() == 0) {
-        m_pAnimD0->KillAllAnimations();
-        m_pAnimD0->PlayAnimation(g_strAnimIdle);
+    if (m_pAnimatable->m_oAnimations.GetMainAnimation() == 0) {
+        m_pAnimatable->KillAllAnimations();
+        m_pAnimatable->PlayAnimation(g_strAnimIdle);
     }
 }
 

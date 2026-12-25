@@ -9,12 +9,12 @@ struct AVibrationEffect {
     // Member by member (the floats are copied as floats).
     AVibrationEffect &operator=(const AVibrationEffect &a_rOther)
     {
-        m_i00 = a_rOther.m_i00;
-        m_f04 = a_rOther.m_f04;
-        m_f08 = a_rOther.m_f08;
-        m_i0C = a_rOther.m_i0C;
-        m_i10 = a_rOther.m_i10;
-        m_i14 = a_rOther.m_i14;
+        m_iPlayer = a_rOther.m_iPlayer;
+        m_fTimeLeft = a_rOther.m_fTimeLeft;
+        m_fDuration = a_rOther.m_fDuration;
+        m_iPriority = a_rOther.m_iPriority;
+        m_iRepeats = a_rOther.m_iRepeats;
+        m_iEffect = a_rOther.m_iEffect;
         m_pSounds = a_rOther.m_pSounds;
         m_iNumSounds = a_rOther.m_iNumSounds;
         return *this;
@@ -22,21 +22,21 @@ struct AVibrationEffect {
 
     void Reset()
     {
-        m_i00 = 5;
-        m_f04 = -1.0f;
-        m_f08 = 0.0f;
-        m_i0C = 0;
-        m_i10 = 0;
-        m_i14 = -1;
+        m_iPlayer = 5;
+        m_fTimeLeft = -1.0f;
+        m_fDuration = 0.0f;
+        m_iPriority = 0;
+        m_iRepeats = 0;
+        m_iEffect = -1;
         m_pSounds = TNULL;
         m_iNumSounds = 0;
     }
-    TINT m_i00;
-    TFLOAT m_f04;
-    TFLOAT m_f08;
-    TINT m_i0C;
-    TINT m_i10;
-    TINT m_i14;
+    TINT m_iPlayer;
+    TFLOAT m_fTimeLeft;
+    TFLOAT m_fDuration;
+    TINT m_iPriority;
+    TINT m_iRepeats;
+    TINT m_iEffect;
     // Filled in by AVibrationManager::GetEffect (the records the motor
     // commands are read from, and their number).
     const AVibrationStep *m_pSounds; // 0x18

@@ -9,7 +9,7 @@
 class AMarkerViewBase {
 public:
     TUINT8 m_aUnk00[0x20]; // 0x00..0x1F
-    TINT m_iUnk20;         // 0x20
+    TINT m_iKind;         // 0x20
 };
 
 class AMarkerView : public AMarkerViewBase {

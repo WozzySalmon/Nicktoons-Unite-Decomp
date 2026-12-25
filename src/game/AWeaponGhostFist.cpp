@@ -63,7 +63,7 @@ void AWeaponGhostFist::MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a
 
 void AWeaponGhostFist::MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2)
 {
-    m_vec40 = a_rVec;
+    m_vFistPosition = a_rVec;
     m_oLeftFistEffect.SetPosition(a_rVec1);
     if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) == 2)
         m_oRightFistEffect.SetPosition(a_rVec2);
@@ -79,7 +79,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
 
     AMotorSpeedView *pMotor = *(AMotorSpeedView **)((char *)m_pEntity + 0x9C);
     TFLOAT fSpeed = pMotor->GetCurrentSpeed();
-    TINT iUnk58 = m_iUnk58;
+    TINT iUnk58 = m_iStrikeKind;
     TFLOAT fAngle;
     TFLOAT fVec;
 
@@ -118,7 +118,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     HitEntitiesInFront(a_rVec, fVec, iAnim, fAngle);
 
     m_pHit = (AProjectileGhostFist *)AProjectileManager::ms_pSingleton->Fire(
-        0xD, m_vec40, a_rVec * (fSpeed + AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistShotSpeed));
+        0xD, m_vFistPosition, a_rVec * (fSpeed + AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistShotSpeed));
     if (m_pHit != 0) {
         m_pHit->SetUp(m_pEntity, m_iCollisionMask, m_iStrike);
         if (m_iStrike == 1)
@@ -126,7 +126,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     }
 
     TVector4 oColour;
-    switch (m_iUnk58) {
+    switch (m_iStrikeKind) {
     case 0: {
         oColour.Set(0.0f, 0.75f, 0.5f, 1.0f);
         m_pHit->SetHand(0);
@@ -170,7 +170,7 @@ void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)
 
 void AWeaponGhostFist::SetStrike(TINT a_iUnk)
 {
-    m_iUnk58 = a_iUnk;
+    m_iStrikeKind = a_iUnk;
 }
 
 inline TINT AWeaponGhostFist::GetWeaponType()

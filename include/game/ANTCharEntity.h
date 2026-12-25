@@ -248,7 +248,7 @@ public:
     T2Array<T2SList<AWeaponTrail> *, 2> m_apTrailPoints; // 0x2A0
     TFLOAT m_fInvulnerableDuration;        // 0x2A8
     TFLOAT m_fInvulnerableTime;        // 0x2AC
-    TINT m_iUnk2B0;          // 0x2B0
+    TINT m_iJumpCut;          // 0x2B0
     TINT m_iPossessed;          // 0x2B4: blocks AGhostRat's interrupt
     // The entity whose component list AGiantClam walks (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.

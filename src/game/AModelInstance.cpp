@@ -162,12 +162,12 @@ AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTrans
       m_vHitColour(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
       m_vSunDirection(0.0f, 0.0f, 0.0f, 1.0f), m_vSunColour(0.0f, 0.0f, 0.0f, 1.0f)
 {
-    m_aiUnk98[0] = 0;
-    m_aiUnk98[1] = 0;
-    m_aiUnk98[2] = 0;
-    m_aiUnk98[3] = 0;
-    m_aiUnk98[4] = 0;
-    m_aiUnk98[5] = 0;
+    m_aiStages[0] = 0;
+    m_aiStages[1] = 0;
+    m_aiStages[2] = 0;
+    m_aiStages[3] = 0;
+    m_aiStages[4] = 0;
+    m_aiStages[5] = 0;
     m_fLightBlend = 1.0f;
     m_iFlags |= 1;
     m_fLightBlendSpeed = 0.0f;
@@ -527,7 +527,7 @@ void AModelInstance::SetFXMaterialFlag(TINT a_iUnk)
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
             if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
-                ((AFXMaterial *)pMaterial)->m_iUnk4C = a_iUnk;
+                ((AFXMaterial *)pMaterial)->m_iFXFlag = a_iUnk;
             } else if (!pMaterial->IsA(&ASkinMaterial::ms_oClass)) {
                 if (!pMaterial->IsA(&AWorldMaterial::ms_oClass))
                     pMaterial->IsA(&ANTWorldMaterial::ms_oClass);
@@ -580,7 +580,7 @@ void AModelInstance::Unk7F05D0AC()
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
             if (pMaterial->IsA(&ASkinMaterialHAL::ms_oClass))
-                ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 0;
+                ((ASkinMaterialHAL *)pMaterial)->m_iMultiTexture = 0;
         }
     }
 }
@@ -594,7 +594,7 @@ void AModelInstance::Unk7F05D180()
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
             if (pMaterial->IsA(&ASkinMaterialHAL::ms_oClass))
-                ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 1;
+                ((ASkinMaterialHAL *)pMaterial)->m_iMultiTexture = 1;
         }
     }
 }
@@ -742,15 +742,15 @@ void AModelInstance::FaceCamera()
 void AModelInstance::SetPhase0()
 {
     TINT *pEntry = ALevelWorldView::ms_pSingleton->GetPhase(0);
-    m_aiUnk98[0] = pEntry[0];
-    m_aiUnk98[1] = pEntry[1];
+    m_aiStages[0] = pEntry[0];
+    m_aiStages[1] = pEntry[1];
 }
 
 void AModelInstance::SetPhase1()
 {
     TINT *pEntry = ALevelWorldView::ms_pSingleton->GetPhase(1);
-    m_aiUnk98[0] = pEntry[0];
-    m_aiUnk98[1] = pEntry[1];
+    m_aiStages[0] = pEntry[0];
+    m_aiStages[1] = pEntry[1];
 }
 
 // Turns the model to face the camera.
@@ -765,13 +765,13 @@ void AModelInstance::UpdateBillboard()
 // Moves the blend of the state at 0xA8 towards the one at 0xAC.
 void AModelInstance::UpdateStateBlend(TFLOAT a_fDeltaTime)
 {
-    TINT iTarget = m_aiUnk98[5];
-    if (m_aiUnk98[4] != iTarget) {
+    TINT iTarget = m_aiStages[5];
+    if (m_aiStages[4] != iTarget) {
         TFLOAT fBlend = m_fLightBlendSpeed * a_fDeltaTime + m_fLightBlend;
         m_fLightBlend = fBlend;
         if (fBlend >= 1.0f) {
             m_fLightBlend = 1.0f;
-            m_aiUnk98[4] = iTarget;
+            m_aiStages[4] = iTarget;
             m_fLightBlendSpeed = 0.0f;
         }
     }
@@ -782,28 +782,28 @@ void AModelInstance::SetCallback(void (*a_pCallback)(void *), void *a_pArg)
 {
     if (a_pCallback != TNULL)
         MarkModelUsed();
-    m_aiUnk98[2] = (TINT)a_pCallback;
-    m_aiUnk98[3] = (TINT)a_pArg;
+    m_aiStages[2] = (TINT)a_pCallback;
+    m_aiStages[3] = (TINT)a_pArg;
 }
 
 void AModelInstance::RunCallback()
 {
-    void (*pCallback)(void *) = (void (*)(void *))m_aiUnk98[2];
+    void (*pCallback)(void *) = (void (*)(void *))m_aiStages[2];
     if (pCallback != TNULL)
-        pCallback((void *)m_aiUnk98[3]);
+        pCallback((void *)m_aiStages[3]);
 }
 
 // Starts a blend to a state over a time (m_aiUnk98[4] is the current state).
 void AModelInstance::BlendToState(TINT a_iState, TFLOAT a_fTime)
 {
-    if (a_fTime > 0.0f && a_iState != m_aiUnk98[4]) {
+    if (a_fTime > 0.0f && a_iState != m_aiStages[4]) {
         m_fLightBlend = 0.0f;
-        m_aiUnk98[5] = a_iState;
+        m_aiStages[5] = a_iState;
         m_fLightBlendSpeed = 1.0f / a_fTime;
         return;
     }
-    m_aiUnk98[4] = a_iState;
-    m_aiUnk98[5] = a_iState;
+    m_aiStages[4] = a_iState;
+    m_aiStages[5] = a_iState;
     m_fLightBlend = 1.0f;
     m_fLightBlendSpeed = 0.0f;
 }

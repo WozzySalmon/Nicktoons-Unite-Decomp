@@ -93,8 +93,8 @@ public:
     TFLOAT m_fAngle;        // 0x10
     TFLOAT m_fTimer;        // 0x14
     TFLOAT m_fScale;        // 0x18
-    AKeyframedValue m_oUnk1C;  // 0x1C
-    AKeyframedValue m_oUnk60;  // 0x60
+    AKeyframedValue m_oCurve1;  // 0x1C
+    AKeyframedValue m_oCurve2;  // 0x60
     TFLOAT m_fStartScale;        // 0xA4: the scale Start is given
 };
 
@@ -190,13 +190,13 @@ public:
     TINT m_iCount;                       // 0x68: the rows in use
     TINT m_iPhase;                       // 0x6C
     TFLOAT m_fPhaseTime;                     // 0x70
-    AParticleSystemGeneric *m_pSystem74; // 0x74
-    AParticleSystemGeneric *m_pSystem78; // 0x78
+    AParticleSystemGeneric *m_pSystem1; // 0x74
+    AParticleSystemGeneric *m_pSystem2; // 0x78
     TFLOAT m_fGrowDuration;                     // 0x7C
     TFLOAT m_fHoldDuration;                     // 0x80
     TFLOAT m_fFadeDuration;                     // 0x84
     TUINT8 m_aUnk88[8];                  // 0x88..0x8F
-    TVector4 m_vUnk90;                   // 0x90
+    TVector4 m_vStart;                   // 0x90
     TVector4 m_vEnd;                   // 0xA0
     TINT m_iUnkB0;                       // 0xB0
     TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF

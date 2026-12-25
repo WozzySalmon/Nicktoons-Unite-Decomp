@@ -15,8 +15,8 @@ class AEntityParams;
 // original reads both directly from the pointer it receives.
 class ATokenGameMessage {
 public:
-    TINT m_iUnk0;
-    ANTWorldEntity *m_pUnk4;
+    TINT m_iCommand;
+    ANTWorldEntity *m_pTarget;
 };
 
 // One of the actors of the mini-games (0x4C0 bytes, 16-aligned). Its code is in

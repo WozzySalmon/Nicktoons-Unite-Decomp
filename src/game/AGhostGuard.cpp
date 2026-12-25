@@ -23,7 +23,7 @@ AGhostGuard::AGhostGuard()
     CreateComponents();
     ResetGhost();
 
-    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pWeapon = new AWeaponGhostBaton();
@@ -43,7 +43,7 @@ AGhostGuard::AGhostGuard()
     m_iCanPossess = 0;
     m_iUnk410 = 0;
 
-    pChar->m_pAnimD0->GetModelRef()->SetCallback(&AGhostGuard::UpdateAttachmentsCallback, this);
+    pChar->m_pAnimatable->GetModelRef()->SetCallback(&AGhostGuard::UpdateAttachmentsCallback, this);
 }
 
 AGhostGuard::~AGhostGuard()
@@ -64,8 +64,8 @@ void AGhostGuard::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(mLocal);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 

@@ -25,7 +25,7 @@ public:
 
     static TSTRIPPED TFLOAT StrippedConstant();
 
-    TFLOAT m_fUnk58; // 0x58
+    TFLOAT m_fHiddenTimeLeft; // 0x58
     TFLOAT m_fWanderRepathTime; // 0x5C
 };
 

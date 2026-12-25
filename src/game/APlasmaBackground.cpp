@@ -140,12 +140,12 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
     GetDimensions(fWidth, fHeight);
     switch (a_iIndex) {
     case 0: {
-        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
+        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pVertices);
         pPos[0].Set(0.0f, 0.0f);
         pPos[1].Set(fWidth, 0.0f);
         pPos[2].Set(0.0f, fHeight);
         pPos[3].Set(fWidth, fHeight);
-        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
+        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pUVs);
         pUV[0].Set(0.0f, 0.0f);
         pUV[1].Set(1.0f, 0.0f);
         pUV[2].Set(0.0f, 1.0f);
@@ -158,12 +158,12 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         TVector2 vOffset;
         vOffset.Set(0.0f, 1.0f);
         vOffset.Rotate(m_fCloudAngle);
-        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
+        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pVertices);
         pPos[0].Set(0.0f, 0.0f);
         pPos[1].Set(fWidth, 0.0f);
         pPos[2].Set(0.0f, fHeight);
         pPos[3].Set(fWidth, fHeight);
-        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
+        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pUVs);
         pUV[0].Set(vOffset.x, vOffset.y);
         pUV[1].Set(vOffset.x + 2.0f, vOffset.y);
         pUV[2].Set(vOffset.x, vOffset.y + 2.0f);
@@ -175,12 +175,12 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         m_fCloudOffset = fScroll;
         if (fScroll >= 1.0f)
             m_fCloudOffset = 0.0f;
-        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
+        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pVertices);
         pPos[0].Set(0.0f, 0.0f);
         pPos[1].Set(fWidth, 0.0f);
         pPos[2].Set(0.0f, fHeight);
         pPos[3].Set(fWidth, fHeight);
-        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
+        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pUVs);
         pUV[0].Set(0.0f, m_fCloudOffset);
         pUV[1].Set(1.0f, m_fCloudOffset);
         pUV[2].Set(0.0f, m_fCloudOffset + 1.0f);

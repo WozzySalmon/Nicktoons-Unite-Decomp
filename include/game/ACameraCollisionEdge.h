@@ -28,14 +28,14 @@ public:
     TUINT8 m_aUnk00[0x4];
     AModelInstanceView *m_pEntity; // 0x4
     TUINT8 m_aUnk08[0xC];    // 0x8..0x13
-    TUINT8 m_uiFlags14;      // 0x14
+    TUINT8 m_uiFlags;      // 0x14
 };
 
 // The entity behind the "camera_collision" lookup; its transform is at +0x10.
 class AModelInstanceView {
 public:
-    void EnableSkeletonUpdate() { m_iFlags70 |= 1; }
-    void EnableOpacity() { m_iFlags70 |= 4; }
+    void EnableSkeletonUpdate() { m_iFlags |= 1; }
+    void EnableOpacity() { m_iFlags |= 4; }
     TVector2 &GetFadeDistances() { return m_vFadeDistances; }
     TVector2 &GetFadeParams() { return m_vFadeParams; }
 
@@ -44,7 +44,7 @@ public:
     TINT m_iMeshIndex14;              // 0x8
     TResource **m_apMeshes18;         // 0xC
     TTransformObject m_oTransform;    // 0x10
-    TINT m_iFlags70;                  // 0x70
+    TINT m_iFlags;                  // 0x70
     TUINT8 m_aUnk74[0x8];             // 0x74
     TVector2 m_vFadeParams;    // 0x7C
     TVector2 m_vFadeDistances; // 0x84
@@ -86,11 +86,11 @@ public:
     virtual ~ACollisionModelSet(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
-    ACollisionModelView **GetMeshes() { return m_apMeshes04; }
+    ACollisionModelView **GetMeshes() { return m_apMeshes; }
     TINT m_iCount;                     // 0x0: ACollisionModelSet::Size returns it
-    ACollisionModelView *m_apMeshes04[0x21]; // 0x4
-    TINT m_iNumMeshes88;               // 0x88
-    TINT m_iFirstMesh8C;               // 0x8C
+    ACollisionModelView *m_apMeshes[0x21]; // 0x4
+    TINT m_iNumMeshes;               // 0x88
+    TINT m_iFirstMesh;               // 0x8C
 };
 
 // The 0x10-byte list built by fn_7F067DE0. Its set's meshes are searched by

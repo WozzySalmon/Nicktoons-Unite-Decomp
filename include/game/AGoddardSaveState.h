@@ -47,7 +47,7 @@ public:
     virtual void OnRemoval();
 
     TINT *m_pAnswerAC;        // 0xAC
-    ASaveFile *m_pMemoryB0;// 0xB0
+    ASaveFile *m_pSaveFile;// 0xB0
 };
 
 class ASaveLoadScreen;

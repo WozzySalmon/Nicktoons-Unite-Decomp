@@ -68,16 +68,16 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
 
 ARingEffect::ARingEffect()
     : m_fTimer(0.0f)
-    , m_oUnk1C(0.0f)
-    , m_oUnk60(0.0f)
+    , m_oCurve1(0.0f)
+    , m_oCurve2(0.0f)
 {
     for (TINT i = 2; i >= 0; i--)
         m_apParticles[i] = TNULL;
     m_fAngle = 0.0f;
-    m_oUnk1C.AddKey(8.0f, 1.0f);
-    m_oUnk1C.AddKey(-40.0f, 0.0f);
-    m_oUnk60.AddKey(10.0f, 1.0f);
-    m_oUnk60.AddKey(-20.0f, 0.0f);
+    m_oCurve1.AddKey(8.0f, 1.0f);
+    m_oCurve1.AddKey(-40.0f, 0.0f);
+    m_oCurve2.AddKey(10.0f, 1.0f);
+    m_oCurve2.AddKey(-20.0f, 0.0f);
 }
 
 void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
@@ -99,16 +99,16 @@ void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, APa
         m_apParticles[i]->m_vPosition = vColour;
         m_apParticles[i]->m_uiColour = s_uiColour;
     }
-    m_oUnk1C.Reset();
-    m_oUnk60.Reset();
+    m_oCurve1.Reset();
+    m_oCurve2.Reset();
 }
 
 void ARingEffect::Restart()
 {
     m_fTimer = 0.175f;
     m_fScale = 2.3f;
-    m_oUnk1C.Reset();
-    m_oUnk60.Reset();
+    m_oCurve1.Reset();
+    m_oCurve2.Reset();
 }
 
 TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
@@ -125,8 +125,8 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
     }
     m_fScale = a_fDeltaTime * -4.2f + m_fScale;
     m_apParticles[0]->m_fSize = m_fScale * m_fStartScale;
-    AKeyframedValue *pFirst = &m_oUnk1C;
-    AKeyframedValue *pSecond = &m_oUnk60;
+    AKeyframedValue *pFirst = &m_oCurve1;
+    AKeyframedValue *pSecond = &m_oCurve2;
     m_apParticles[1]->m_fSize = m_fScale * m_fStartScale;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fValue = pFirst->m_fValue;

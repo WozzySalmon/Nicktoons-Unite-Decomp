@@ -20,19 +20,19 @@ APropSprinkler::APropSprinkler()
     m_iSpraying = 1;
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
-    pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+    pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
     pList = TNULL;
     if (pSet) {
         pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     }
 
     SetVisible(1);
     ResetComponents();
-    m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
+    m_oListener.Connect(&m_pAnimatable->m_oEventEmitter, this, AnimationEventCallback, 0);
     m_pWeapon = new AWeaponWaterSpray();
-    m_pWeapon->SetModel(m_pAnimD0->GetModelRef(), -1);
+    m_pWeapon->SetModel(m_pAnimatable->GetModelRef(), -1);
 }
 
 APropSprinkler::~APropSprinkler()
@@ -158,11 +158,11 @@ void APropSprinkler::OnVisibilityChanged(TBOOL a_bOn)
 
 void APropSprinkler::Start()
 {
-    m_pAnimD0->PlayAnimation(g_strAnimMove);
+    m_pAnimatable->PlayAnimation(g_strAnimMove);
 }
 
 void APropSprinkler::Stop()
 {
     m_pWeapon->StopFiring();
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
 }

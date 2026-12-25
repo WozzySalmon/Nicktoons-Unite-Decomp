@@ -59,12 +59,12 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
     TUINT32 uiFlags = a_ui4;
     m_iPaletteFormat = a_ui1;
     m_pData = TNULL;
-    m_uiUnk60 = 0;
+    m_uiTlutName = 0;
     m_pPalette = TNULL;
     m_pPalette2 = TNULL;
     m_uiNumPaletteEntries = 0;
     m_iTexelFormat = a_ui0;
-    m_uiUnk80 = 0;
+    m_uiMaxAnisotropy = 0;
     m_uiWrapS = 1;
     m_uiWrapT = 1;
     if ((TUINT)(a_ui0 - 8) <= 2U)
@@ -132,12 +132,12 @@ void TTextureResourceHAL::UpdateTexObj()
         Unk8003C440(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0, 1);
     } else {
         Unk8003C440(m_aObj00, m_pData, m_auiSize98[0], m_auiSize98[1], m_iTexelFormat, m_uiWrapS, m_uiWrapT,
-                    (uiFlags >> 28) & 1, m_uiUnk60);
+                    (uiFlags >> 28) & 1, m_uiTlutName);
         Unk8003C7DC(m_aObj48, m_pPalette, m_iPaletteFormat, m_uiNumPaletteEntries);
     }
     TUINT32 uiFlags2 = m_uiFlags;
     Unk8003C488(this, m_uiMinFilter, m_uiMagFilter, m_fMinLOD, m_fMaxLOD, m_fLODBias, uiFlags2 & 1, (uiFlags2 >> 1) & 1,
-                m_uiUnk80);
+                m_uiMaxAnisotropy);
 }
 
 TUINT TTextureResourceHAL::GetBitsPerTexel(TINT a_uiFormat) const
@@ -178,10 +178,10 @@ void TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
     TUINT32 uiFlags = m_uiFlags;
     if (uiFlags & 0x20000000) {
         if (uiFlags & 0x10) {
-            Unk8003C814(m_aObj48, m_uiUnk60);
+            Unk8003C814(m_aObj48, m_uiTlutName);
             Unk8003C814(m_aObj54, 1);
         } else {
-            Unk8003C814(m_aObj48, m_uiUnk60);
+            Unk8003C814(m_aObj48, m_uiTlutName);
         }
     }
     if (m_uiFlags & 0x10) {
@@ -477,9 +477,9 @@ TTextureFactoryHAL::TTextureFactoryHAL()
 {
     g_pTextureFactory = this;
     m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    m_pUnk08 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pDefaultTexture = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pUnk04->LockData();
-    TUINT16 *p1 = (TUINT16 *)m_pUnk08->LockData();
+    TUINT16 *p1 = (TUINT16 *)m_pDefaultTexture->LockData();
     TUINT16 uiColor0 = 0xFFFF;
     TUINT16 uiColor1 = 0xF81F;
     TUINT16 uiColor2 = 0x4008;
@@ -495,8 +495,8 @@ TTextureFactoryHAL::TTextureFactoryHAL()
         }
     }
     m_pUnk04->Unlock();
-    m_pUnk08->Unlock();
-    m_pUnk08->SetFilter(0, 0);
+    m_pDefaultTexture->Unlock();
+    m_pDefaultTexture->SetFilter(0, 0);
     m_pUnk04->SetFilter(0, 0);
 }
 

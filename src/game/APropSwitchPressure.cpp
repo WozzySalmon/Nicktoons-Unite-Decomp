@@ -31,11 +31,11 @@ APropSwitchPressure::APropSwitchPressure()
 
 APropSwitchPressure::~APropSwitchPressure()
 {
-    if (m_pAnimD0) {
+    if (m_pAnimatable) {
         if (m_pPressAnimation1) {
             {
                 TRef<ANamedAnimationSet> oRef;
-                oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+                oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
                 oRef->RemoveAnimation(m_pPressAnimation1);
             }
             if (m_pPressAnimation1)
@@ -44,7 +44,7 @@ APropSwitchPressure::~APropSwitchPressure()
         if (m_pPressAnimation2) {
             {
                 TRef<ANamedAnimationSet> oRef;
-                oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+                oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
                 oRef->RemoveAnimation(m_pPressAnimation2);
             }
             if (m_pPressAnimation2)
@@ -63,7 +63,7 @@ void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     m_fPressTime = 0.2f;
     switch (m_iPressState) {
     case 3:
-        m_pAnimD0->PlayAnimation(g_strAnimOn);
+        m_pAnimatable->PlayAnimation(g_strAnimOn);
         m_iPressState = 1;
         break;
     case 2:
@@ -88,40 +88,40 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
             PlayAnimationFromSamePoint(g_strAnimOff);
             m_iPressState = 2;
         } else if (m_iPressState == 0) {
-            m_pAnimD0->PlayAnimation(g_strAnimOff);
+            m_pAnimatable->PlayAnimation(g_strAnimOff);
             m_iPressState = 2;
         }
     }
-    if (m_iPressState == 1 && m_pAnimD0->IsAnimationDone(g_strAnimOn) == 1) {
+    if (m_iPressState == 1 && m_pAnimatable->IsAnimationDone(g_strAnimOn) == 1) {
         APropSwitch::HandleMessage((TObject *)this, 0x71, TNULL);
         m_iSwitched = 1;
         m_iPressState = 0;
     }
-    if (m_iPressState == 2 && m_pAnimD0->IsAnimationDone(g_strAnimOff) == 1)
+    if (m_iPressState == 2 && m_pAnimatable->IsAnimationDone(g_strAnimOff) == 1)
         m_iPressState = 3;
 }
 
 void APropSwitchPressure::PlayAnimationFromSamePoint(const TPString8 &a_rName)
 {
-    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimatable->m_oAnimations.GetMainAnimation();
     if (pAnimation) {
         TFLOAT fTime = pAnimation->GetDuration() - pAnimation->GetTime();
-        m_pAnimD0->PlayAnimation(a_rName);
+        m_pAnimatable->PlayAnimation(a_rName);
         pAnimation->SetTime(fTime);
     }
 }
 
 void APropSwitchPressure::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pPressAnimation1 = new ANamedAnimation(&g_oGlobalAllocator);
     m_pPressAnimation2 = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pPressAnimation1->Create(&g_strAnimOn, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pPressAnimation1->Create(&g_strAnimOn, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pPressAnimation1);
-    if (m_pPressAnimation2->Create(&g_strAnimOff, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pPressAnimation2->Create(&g_strAnimOff, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pPressAnimation2);
 
     ANTWorldEntityAnimated::PostCreate();

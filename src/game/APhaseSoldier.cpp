@@ -80,7 +80,7 @@ const TINT g_aiPhaseSoldierTargets[4] = {0, 2, 1, 3};
 // units share; it takes the entity as ANTWorldEntityAnimated).
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 APhaseSoldier::APhaseSoldier()
@@ -102,7 +102,7 @@ APhaseSoldier::APhaseSoldier()
     pChar->m_fSpeed = g_pPhaseSoldierData->m_pTuning->m_fCloseDistance;
     pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pTuning->m_fUnkC;
 
-    TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
+    TRef<AModelInstance> oModelRef = pChar->m_pAnimatable->GetModelRef();
     m_iLeftHandBone = oModelRef->GetBone(TString8("ch_l_locator"));
     m_iRightHandBone = oModelRef->GetBone(TString8("ch_r_locator"));
     oModelRef->SetPhase1();
@@ -293,14 +293,14 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             oDir.Multiply(-5.0f);
             AProjectileShotView *pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
-                pProjectile->m_pUnkA4 = pChar;
-            pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftHandBone, oMatrix);
+                pProjectile->m_pSummoner = pChar;
+            pChar->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
             pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
-                pProjectile->m_pUnkA4 = pChar;
+                pProjectile->m_pSummoner = pChar;
         }
         if (pFrame->m_strName == s_strImpactStartPS.m_oString) {
             m_iAttackHit = 1;
@@ -317,15 +317,15 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
 void APhaseSoldier::SetIdleMode(TINT a_iState)
 {
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         oRef->SetOpacity(1.0f);
     }
     m_iIdleMode = a_iState;
     switch (a_iState) {
     case 1:
-        if (m_pAnimD0->IsPlayingAnimation(s_strIdle1.m_oString) == 0 && m_pAnimD0->IsPlayingAnimation(s_strIdleLP.m_oString) == 1) {
+        if (m_pAnimatable->IsPlayingAnimation(s_strIdle1.m_oString) == 0 && m_pAnimatable->IsPlayingAnimation(s_strIdleLP.m_oString) == 1) {
             if (ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 10.0f) < 3.0f)
-                m_pAnimD0->PlayAnimation(s_strIdle1.m_oString);
+                m_pAnimatable->PlayAnimation(s_strIdle1.m_oString);
         }
         // fallthrough
     case 0: {
@@ -382,7 +382,7 @@ void APhaseSoldier::UpdateAttachments()
         if (m_oSummon.IsSummoning()) {
             ANTCharEntity *pChar = this;
             if (GetState() == 0x44) {
-                TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
+                TRef<AModelInstance> oRef = pChar->m_pAnimatable->GetModelRef();
                 TVector4 vPos = TVector4::VEC_ZERO;
                 TMatrix44 oMatrix;
                 oRef->GetBoneMatrix(m_iLeftHandBone, oMatrix);

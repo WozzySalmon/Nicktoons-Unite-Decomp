@@ -49,12 +49,12 @@ TFLOAT g_fShadeCoefficient = 1.0f;
 AModelLighting::AModelLighting(TINT a_iUnk04, TINT a_iUnk08)
 {
     m_iMaxLights = a_iUnk08;
-    m_iUnk04 = a_iUnk04;
+    m_iMaxColours = a_iUnk04;
     m_iUnk0C = 0;
     m_iNumLights = 0;
     m_fUnk18 = 1.0f;
-    m_pLightColours = new TVector4[m_iUnk04];
-    m_pUnk14 = (TUnk7F054460 *)TMalloc(m_iUnk04 * 4);
+    m_pLightColours = new TVector4[m_iMaxColours];
+    m_pUnk14 = (TUnk7F054460 *)TMalloc(m_iMaxColours * 4);
     m_pLights = new AModelLight[m_iMaxLights];
 }
 
@@ -118,10 +118,10 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
     TFLOAT fBestAmbient = fBestSun;
 
     for (; i < m_iNumLights; i++) {
-        switch (m_pLights[i].m_iUnk18) {
+        switch (m_pLights[i].m_iKind) {
         case 0: {
-            TFLOAT fDistSq = TVector4::DistanceSq(m_pLights[i].m_vec00, vPos);
-            TFLOAT fRange = m_pLights[i].m_fUnk10;
+            TFLOAT fDistSq = TVector4::DistanceSq(m_pLights[i].m_vPosition, vPos);
+            TFLOAT fRange = m_pLights[i].m_fRange;
             if (fDistSq <= fRange * fRange && fDistSq < fBestAmbient) {
                 fBestAmbient = fDistSq;
                 iAmbient = i;
@@ -129,8 +129,8 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
             break;
         }
         case 1: {
-            TFLOAT fDistSq = TVector4::DistanceSq(m_pLights[i].m_vec00, vPos);
-            TFLOAT fRange = m_pLights[i].m_fUnk10;
+            TFLOAT fDistSq = TVector4::DistanceSq(m_pLights[i].m_vPosition, vPos);
+            TFLOAT fRange = m_pLights[i].m_fRange;
             if (fDistSq <= fRange * fRange && fDistSq < fBestSun) {
                 fBestSun = fDistSq;
                 iSun = i;
@@ -173,7 +173,7 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
     for (AModel::RefVector::Iterator it = a_pModel->m_oRefs.Begin(); it != itEnd; ++it) {
         AModelInstance *pInstance = it.Value();
         if (pInstance->m_iFlags & 1) {
-            pInstance->m_pSceneObject->m_fUnk8C = g_fShadeCoefficient;
+            pInstance->m_pSceneObject->m_fShadeCoeff = g_fShadeCoefficient;
             TBOOL bFlag = TTRUE;
             if (!(pInstance->m_iFlags & 0x40))
                 bFlag = TFALSE;
@@ -192,22 +192,22 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
 void AModelLight::SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
                                 TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16)
 {
-    m_vec00 = a_rVec;
-    m_fUnk10 = a_fUnk10;
+    m_vPosition = a_rVec;
+    m_fRange = a_fUnk10;
     m_aUnk14[0] = a_ucUnk14;
     m_aUnk14[1] = a_ucUnk15;
     m_aUnk14[2] = a_ucUnk16;
-    m_iUnk18 = a_iUnk18;
+    m_iKind = a_iUnk18;
 }
 
 void AModelLight::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
                                TUINT8 &a_ruBlue)
 {
-    TFLOAT fNear = m_fUnk10 * 0.5f;
+    TFLOAT fNear = m_fRange * 0.5f;
     TFLOAT fBlend = 1.0f;
     if (a_fDistance > fNear) {
-        TFLOAT fRange = m_fUnk10 - fNear;
-        fBlend = (m_fUnk10 - a_fDistance) / fRange;
+        TFLOAT fRange = m_fRange - fNear;
+        fBlend = (m_fRange - a_fDistance) / fRange;
     }
     TFLOAT fInvBlend = 1.0f - fBlend;
     a_ruRed = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucSource0[0]);
@@ -218,14 +218,14 @@ void AModelLight::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8
 void AModelLight::BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
                                 TUINT8 &a_ruc1, TUINT8 &a_ruc2, TVector4 &a_rOut)
 {
-    TFLOAT fBlend = 1.0f - (a_fUnk / m_fUnk10 - 0.5f) * 2.0f;
+    TFLOAT fBlend = 1.0f - (a_fUnk / m_fRange - 0.5f) * 2.0f;
     TMath::Clip(fBlend, 0.0f, 1.0f);
     TFLOAT fInvBlend = 1.0f - fBlend;
     a_ruc0 = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucDest0[0]);
     a_ruc1 = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucDest0[1]);
     a_ruc2 = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * g_pLightingData->m_aucDest0[2]);
 
-    TVector4 vDir = m_vec00 - a_rVec;
+    TVector4 vDir = m_vPosition - a_rVec;
     vDir /= a_fUnk;
     TVector4 vSun = g_pLightingData->m_vNormal;
     vSun.Normalise();

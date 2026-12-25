@@ -273,7 +273,7 @@ void AFXMaterialHAL::PreRender()
         Unk80039F9C(0, 1, 4, 0x1E, 0, 0x7D);
     }
 
-    if (m_iUnk4C != 0)
+    if (m_iFXFlag != 0)
         Unk8003AD0C(1);
     else
         Unk8003AD0C(0);

@@ -204,7 +204,7 @@ void ASandy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TPString8 *pAnim = &pFrame->m_strName;
     if (pAnim->GetPtr() == g_strAnimFollowCheck.GetPtr()) {
-        m_pAnimD0->PlayAnimation(g_strAnimFollow);
+        m_pAnimatable->PlayAnimation(g_strAnimFollow);
         return;
     }
     if (pAnim->GetPtr() == s_strFollowMe.m_oString.GetPtr()) {
@@ -218,8 +218,8 @@ void ASandy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 void ASandy::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     ANTCharEntity::SetState(a_iState, a_fTime);
-    if (a_iState == 0x83 && m_pAnimD0->IsPlayingAnimation(g_strAnimFollowCheck) == 0)
-        m_pAnimD0->PlayAnimation(g_strAnimFollowCheck);
+    if (a_iState == 0x83 && m_pAnimatable->IsPlayingAnimation(g_strAnimFollowCheck) == 0)
+        m_pAnimatable->PlayAnimation(g_strAnimFollowCheck);
 }
 
 void ASandy::PlayStateAnimation(TINT a_iUnk)
@@ -238,16 +238,16 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         if (m_fIdleDelay < 0.0f && IsPathOffNetwork() != 0 &&
             static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->GetEscortFlag() == 0 &&
             m_iInSequence == 0) {
-            if (m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
-                m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
+            if (m_pAnimatable->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
+                m_pAnimatable->PlayAnimation(s_strFollowMe.m_oString);
                 TVector4 vDiff = APlayerManager::ms_pSingleton->GetCentre() - GetTranslation();
                 vDiff.NormaliseXZ();
                 m_oComponents.m_pMotor->SetFacing(vDiff);
                 SayFollowMe();
             }
-        } else if (m_pAnimD0->IsPlayingAnimation(s_strEscortIdleLp.m_oString) == 0 &&
-                   m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
-            m_pAnimD0->PlayAnimation(s_strEscortIdleLp.m_oString);
+        } else if (m_pAnimatable->IsPlayingAnimation(s_strEscortIdleLp.m_oString) == 0 &&
+                   m_pAnimatable->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
+            m_pAnimatable->PlayAnimation(s_strEscortIdleLp.m_oString);
         }
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
@@ -287,7 +287,7 @@ void ASandy::OnDeath()
 
 TBOOL ASandy::IsPlayingFollowMe()
 {
-    return m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString);
+    return m_pAnimatable->IsPlayingAnimation(s_strFollowMe.m_oString);
 }
 
 void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)

@@ -153,15 +153,15 @@ AJimmy::AJimmy()
     m_pFlareGun->SetOwner(this);
     m_pQuarterBackGear = new AWeaponQuarterBackGear;
     m_pQuarterBackGear->SetOwner(this);
-    m_iHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
-    m_iHeadBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
+    m_iHandBone = m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iHeadBone = m_pAnimatable->GetModelRef()->GetBone(TString8("c_head"));
     m_pRibbonEffect = new AMissileEffect(this, 0x28, &g_strJumpSlam, &g_strDustRing, -0xB1, 1.0f);
     m_pPlayerDizzyStars = new ADizzyStars(this, -0.6f);
     m_pShield = new AShieldJimmy(this, 1.0f);
     AJimmy::SetWeapon(0);
     AWeaponManager::ms_pSingleton->SelectFirst(0);
     AJimmy::SetVisible(1);
-    m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimatable->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strActorName = "jimmy";
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_iIdleCue = -1;
@@ -215,14 +215,14 @@ void AJimmy::CheckLanding()
         m_oComponents.m_pMotor->GetVelocity(vVelocity);
         if (m_oComponents.m_pMotor->FindGroundContact(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->IsOnGround() != 0) {
             if (vVelocity.y >= 0.0f) {
-                m_pAnimD0->StopAnimation(g_strJumpStart);
-                m_pAnimD0->StopAnimation(g_strJumpUp);
-                m_pAnimD0->StopAnimation(g_strJumpDown);
-                m_pAnimD0->StopAnimation(g_strJumpEnd);
-                m_pAnimD0->StopAnimation(g_strJumpStartSTATIC);
-                m_pAnimD0->StopAnimation(g_strJumpUpSTATIC);
-                m_pAnimD0->StopAnimation(g_strJumpDownSTATIC);
-                m_pAnimD0->StopAnimation(g_strJumpEndSTATIC);
+                m_pAnimatable->StopAnimation(g_strJumpStart);
+                m_pAnimatable->StopAnimation(g_strJumpUp);
+                m_pAnimatable->StopAnimation(g_strJumpDown);
+                m_pAnimatable->StopAnimation(g_strJumpEnd);
+                m_pAnimatable->StopAnimation(g_strJumpStartSTATIC);
+                m_pAnimatable->StopAnimation(g_strJumpUpSTATIC);
+                m_pAnimatable->StopAnimation(g_strJumpDownSTATIC);
+                m_pAnimatable->StopAnimation(g_strJumpEndSTATIC);
                 SetState(0x17, -1.0f);
             }
         }
@@ -281,11 +281,11 @@ void AJimmy::UpdateWeaponAttachments()
     TMatrix44 oLocal;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneLocalMatrix(m_iHandBone, oHand);
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->m_pSceneObject->GetLocalMatrixImp(oLocal);
     }
     oMatrix = Multiply(oLocal, oHand);
@@ -294,7 +294,7 @@ void AJimmy::UpdateWeaponAttachments()
         AModelInstance *pGoggles = m_pFlareGun->m_pGoggles;
         TMatrix44 oHead;
         {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
             oModel->GetBoneLocalMatrix(m_iHeadBone, oHead);
         }
         oMatrix = Multiply(oLocal, oHead);
@@ -330,8 +330,8 @@ TBOOL AJimmy::SetWeapon(TINT a_iState)
     }
     if (m_iWeapon != a_iState) {
         StopWeaponAnimations();
-        if (m_iWeapon == 1 && m_pAnimD0->IsPlayingAnimation(g_strShrinkerCharged.m_oString)) {
-            m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
+        if (m_iWeapon == 1 && m_pAnimatable->IsPlayingAnimation(g_strShrinkerCharged.m_oString)) {
+            m_pAnimatable->StopAnimation(g_strShrinkerCharged.m_oString);
             m_fOverchargeTime = 0.0f;
         }
     }
@@ -385,7 +385,7 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
                 TMatrix44 oMatrix;
                 TVector4 vPos;
                 {
-                    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+                    TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
                     oModel->GetBoneMatrix(m_iHandBone, oMatrix);
                 }
                 oMatrix.GetTranslation(vPos);
@@ -432,7 +432,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (GetState() == 0x17) {
         if (pFrame->m_strName == g_strJumpEndSTATIC) {
             ReturnToIdle(1);
-            AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
+            AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL) {
                 pAnim->SetWeight(1.0f);
                 PlayWeaponAnimation(2, 1.0f);
@@ -440,7 +440,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             }
         } else if (pFrame->m_strName == g_strJumpEnd) {
             SetState(1, -1.0f);
-            AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
+            AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL) {
                 pAnim->SetWeight(1.0f);
                 PlayWeaponAnimation(1, 1.0f);
@@ -454,7 +454,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (pFrame->m_strName == g_strAirBlastCharging.m_oString) {
         if (m_iCharging == 0) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strAirBlastFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strAirBlastFire.m_oString);
         } else {
             OnWeaponCharged();
         }
@@ -472,7 +472,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == g_strQBackFire01.m_oString || pFrame->m_strName == g_strQBackFire02.m_oString) {
         if (m_pQuarterBackGear->m_bRunning == TTRUE) {
             bHandled = TTRUE;
-            m_pAnimD0->PlayAnimation(g_strQBackFire02.m_oString);
+            m_pAnimatable->PlayAnimation(g_strQBackFire02.m_oString);
         } else {
             EndGearCharge(0);
             bHandled = TTRUE;
@@ -482,7 +482,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             if (m_iUnk560 == 0) {
                 m_iAttackState = 1;
                 m_pQuarterBackGear->StopCharge();
-                m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
+                m_pAnimatable->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
                 m_oComponents.m_pMotor->SetFaceVelocity(0);
                 m_pAttackTarget = FindTarget(1, 0);
@@ -505,7 +505,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pAttackTarget = TNULL;
         }
         bHandled = TTRUE;
-        m_pAnimD0->PlayAnimation(g_strShrinkerFireLp.m_oString);
+        m_pAnimatable->PlayAnimation(g_strShrinkerFireLp.m_oString);
     } else if (pFrame->m_strName == g_strShrinkerFireLp.m_oString) {
         m_iAttackState = 0;
         bHandled = TTRUE;
@@ -523,7 +523,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == g_strShrinkerCharging.m_oString) {
         if (m_iCharging == 0 && m_pAttackTarget != TNULL) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strShrinkerFire.m_oString);
             m_iFiringShrinker = 1;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
@@ -536,7 +536,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == g_strShrinkerCharged.m_oString) {
         if (!((AAnimatableObject *)a_pBreakpoint)->IsPlayingAnimation(g_strShrinkerOverload.m_oString) && m_pAttackTarget != TNULL) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strShrinkerFire.m_oString);
             m_iFiringShrinker = 1;
             m_fOverchargeTime = 0.0f;
             SetState(0x84, -1.0f);
@@ -548,18 +548,18 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == g_strAirBlastCharged.m_oString) {
         if (m_iAttackState == 2) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strAirBlastFireCharged.m_oString);
+            m_pAnimatable->PlayAnimation(g_strAirBlastFireCharged.m_oString);
         }
     } else if (g_strFlareGunCharged.m_oString == pFrame->m_strName) {
         if (m_iAttackState == 2) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strFlareGunFire.m_oString);
         }
         bHandled = TTRUE;
     } else if (g_strFlareGunCharging.m_oString == pFrame->m_strName) {
         if (m_iCharging == 0) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strFlareGunFire.m_oString);
         } else {
             OnWeaponCharged();
         }
@@ -588,28 +588,28 @@ void AJimmy::OnWeaponCharged()
 {
     switch (m_iWeapon) {
     case 0: {
-        AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(g_strAirBlastCharged.m_oString);
+        AToshiAnimationRef *pAnim = m_pAnimatable->PlayAnimation(g_strAirBlastCharged.m_oString);
         if (pAnim != TNULL)
             pAnim->SetWeight(1.0f);
         break;
     }
     case 3:
-        m_pAnimD0->PlayAnimation(g_strFlareGunCharged.m_oString);
+        m_pAnimatable->PlayAnimation(g_strFlareGunCharged.m_oString);
         m_pFlareGun->m_iCharged = 1;
         break;
     case 1:
         m_fOverchargeTime = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkGunCharge;
-        m_pAnimD0->PlayAnimation(g_strShrinkerCharged.m_oString);
+        m_pAnimatable->PlayAnimation(g_strShrinkerCharged.m_oString);
         if (m_iNextWeapon == 2)
             StartGear();
         break;
     case 2:
         m_oComponents.m_pMotor->SetSkiddingDisabled(1);
         m_pQuarterBackGear->StartRun();
-        m_pAnimD0->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         StartGear();
         m_pQuarterBackGear->LockMotor();
-        m_pAnimD0->PlayAnimation(g_strQBackFire02.m_oString);
+        m_pAnimatable->PlayAnimation(g_strQBackFire02.m_oString);
         break;
     }
     SetState(2, -1.0f);
@@ -631,8 +631,8 @@ void AJimmy::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
             EndGearCharge(0);
         m_fChargeTime = 0.0f;
         m_iAttackState = 0;
-        m_pAnimD0->StopAnimation(g_strAirBlastCharged.m_oString);
-        m_pAnimD0->StopAnimation(g_strAirBlastCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strAirBlastCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strAirBlastCharging.m_oString);
         APlayerEntity::StopActions(a_iUnk1, a_iUnk2, a_iUnk3);
     }
 }
@@ -659,11 +659,11 @@ void AJimmy::PlayStateAnimation(TINT a_iUnk)
     if (m_iWeapon == 2 || (m_iWeapon == 1 && m_iNextWeapon == 2))
         bGear = TTRUE;
     if (a_iUnk == 7) {
-        m_pAnimD0->StopAnimation(g_strShrinkerCharging.m_oString);
-        m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strShrinkerCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strShrinkerCharged.m_oString);
         if (bGear == TTRUE)
             StartGear();
-        m_pAnimD0->PlayAnimation(g_strShrinkerOverload.m_oString);
+        m_pAnimatable->PlayAnimation(g_strShrinkerOverload.m_oString);
         return;
     }
     StopWeaponAnimations();
@@ -676,51 +676,51 @@ void AJimmy::PlayStateAnimation(TINT a_iUnk)
 // charges); a_fTime > 0 sets the move's time.
 void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
 {
-    if (m_pAnimD0->IsPlayingAnimation(g_strAirBlastCharged.m_oString) ||
-        m_pAnimD0->IsPlayingAnimation(g_strAirBlastCharging.m_oString) ||
-        m_pAnimD0->IsPlayingAnimation(g_strAirBlastFire.m_oString) ||
-        m_pAnimD0->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
+    if (m_pAnimatable->IsPlayingAnimation(g_strAirBlastCharged.m_oString) ||
+        m_pAnimatable->IsPlayingAnimation(g_strAirBlastCharging.m_oString) ||
+        m_pAnimatable->IsPlayingAnimation(g_strAirBlastFire.m_oString) ||
+        m_pAnimatable->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
         return;
     AToshiAnimationRef *pRef = TNULL;
     TFLOAT fSpeed = m_oComponents.m_pMotor->GetCurrentSpeed();
     switch (a_iState) {
     case 1:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterRun.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterRun.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strBlasterRun.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strBlasterRun.m_oString);
         break;
     case 0:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterWalk.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterWalk.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strBlasterWalk.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strBlasterWalk.m_oString);
         break;
     case 2:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterIdle.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterIdle.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strBlasterIdle.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strBlasterIdle.m_oString);
         break;
     case 0x14:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterStatJumpUp.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterStatJumpUp.m_oString);
         if (fSpeed >= 0.1f || pRef) {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterRunJumpUp.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterRunJumpUp.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpUp.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strBlasterRunJumpUp.m_oString);
         } else {
-            pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpUp.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strBlasterStatJumpUp.m_oString);
         }
         break;
     case 0x16:
         if (fSpeed < 0.1f) {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterStatJumpDown.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterStatJumpDown.m_oString);
             if (!pRef) {
-                pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpDown.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strBlasterStatJumpDown.m_oString);
                 if (pRef)
                     pRef->SetSpeed(1.3f);
             }
         } else {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterRunJumpDown.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterRunJumpDown.m_oString);
             if (!pRef) {
-                pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpDown.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strBlasterRunJumpDown.m_oString);
                 if (pRef)
                     pRef->SetSpeed(1.3f);
             }
@@ -728,24 +728,24 @@ void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x17:
         if (fSpeed < 0.1f) {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterStatJumpLand.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterStatJumpLand.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpLand.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strBlasterStatJumpLand.m_oString);
         } else {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterRunJumpLand.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterRunJumpLand.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpLand.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strBlasterRunJumpLand.m_oString);
         }
         break;
     case 0xF:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterSkid.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterSkid.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strBlasterSkid.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strBlasterSkid.m_oString);
         break;
     case 0x10:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strBlasterSkidTurn.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strBlasterSkidTurn.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strBlasterSkidTurn.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strBlasterSkidTurn.m_oString);
         break;
     }
     if (a_fTime > 0.0f && pRef)
@@ -754,67 +754,67 @@ void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
 
 void AJimmy::StopBlasterAnimations()
 {
-    m_pAnimD0->StopAnimation(g_strBlasterRun.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterWalk.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterIdle.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterSkid.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterSkidTurn.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterRunJumpDown.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterRunJumpLand.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterStatJumpUp.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterStatJumpDown.m_oString);
-    m_pAnimD0->StopAnimation(g_strBlasterStatJumpLand.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterRun.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterWalk.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterIdle.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterSkid.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterSkidTurn.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterRunJumpDown.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterRunJumpLand.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterStatJumpUp.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterStatJumpDown.m_oString);
+    m_pAnimatable->StopAnimation(g_strBlasterStatJumpLand.m_oString);
 }
 
 // The flare gun's move for the state a_iState (unless it fires or charges);
 // a_fTime > 0 sets the move's time.
 void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
 {
-    if (m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharged.m_oString) ||
-        m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharging.m_oString) ||
-        m_pAnimD0->IsPlayingAnimation(g_strFlareGunFire.m_oString))
+    if (m_pAnimatable->IsPlayingAnimation(g_strFlareGunCharged.m_oString) ||
+        m_pAnimatable->IsPlayingAnimation(g_strFlareGunCharging.m_oString) ||
+        m_pAnimatable->IsPlayingAnimation(g_strFlareGunFire.m_oString))
         return;
     AToshiAnimationRef *pRef = TNULL;
     TFLOAT fSpeed = m_oComponents.m_pMotor->GetCurrentSpeed();
     switch (a_iState) {
     case 1:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunRun.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunRun.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRun.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strFlareGunRun.m_oString);
         break;
     case 0:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunWalk.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunWalk.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunWalk.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strFlareGunWalk.m_oString);
         break;
     case 2:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunIdle.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunIdle.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunIdle.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strFlareGunIdle.m_oString);
         break;
     case 0x14:
         if (fSpeed < 0.1f) {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunStatJumpUp.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunStatJumpUp.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpUp.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strFlareGunStatJumpUp.m_oString);
         } else {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunRunJumpUp.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunRunJumpUp.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpUp.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strFlareGunRunJumpUp.m_oString);
         }
         break;
     case 0x16:
         if (fSpeed < 0.1f) {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunStatJumpDown.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunStatJumpDown.m_oString);
             if (!pRef) {
-                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpDown.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strFlareGunStatJumpDown.m_oString);
                 if (pRef)
                     pRef->SetSpeed(1.3f);
             }
         } else {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunRunJumpDown.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunRunJumpDown.m_oString);
             if (!pRef) {
-                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpDown.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strFlareGunRunJumpDown.m_oString);
                 if (pRef)
                     pRef->SetSpeed(1.3f);
             }
@@ -822,24 +822,24 @@ void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x17:
         if (fSpeed < 0.1f) {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunStatJumpLand.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunStatJumpLand.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpLand.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strFlareGunStatJumpLand.m_oString);
         } else {
-            pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunRunJumpLand.m_oString);
+            pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunRunJumpLand.m_oString);
             if (!pRef)
-                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpLand.m_oString);
+                pRef = m_pAnimatable->PlayAnimation(g_strFlareGunRunJumpLand.m_oString);
         }
         break;
     case 0xF:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunSkid.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunSkid.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunSkid.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strFlareGunSkid.m_oString);
         break;
     case 0x10:
-        pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFlareGunSkidTurn.m_oString);
+        pRef = m_pAnimatable->m_oAnimations.FindAnimationRef(g_strFlareGunSkidTurn.m_oString);
         if (!pRef)
-            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunSkidTurn.m_oString);
+            pRef = m_pAnimatable->PlayAnimation(g_strFlareGunSkidTurn.m_oString);
         break;
     }
     if (a_fTime > 0.0f && pRef)
@@ -848,17 +848,17 @@ void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
 
 void AJimmy::StopFlareGunAnimations()
 {
-    m_pAnimD0->StopAnimation(g_strFlareGunRun.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunWalk.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunIdle.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunSkid.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunSkidTurn.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunRunJumpUp.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunRunJumpDown.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunRunJumpLand.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunStatJumpUp.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunStatJumpDown.m_oString);
-    m_pAnimD0->StopAnimation(g_strFlareGunStatJumpLand.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunRun.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunWalk.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunIdle.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunSkid.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunSkidTurn.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunRunJumpUp.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunRunJumpDown.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunRunJumpLand.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunStatJumpUp.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunStatJumpDown.m_oString);
+    m_pAnimatable->StopAnimation(g_strFlareGunStatJumpLand.m_oString);
 }
 
 void AJimmy::StartGear()
@@ -914,20 +914,20 @@ void AJimmy::Attack(TINT a_iUnk)
 {
     switch (m_iWeapon) {
     case 0:
-        m_pAnimD0->StopAnimation(g_strAirBlastCharging.m_oString);
-        m_pAnimD0->StopAnimation(g_strAirBlastCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strAirBlastCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strAirBlastCharged.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
             m_iAttackState = 1;
             StopBlasterAnimations();
-            m_pAnimD0->PlayAnimation(g_strAirBlastFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strAirBlastFire.m_oString);
         }
         break;
     case 1:
-        m_pAnimD0->StopAnimation(g_strShrinkerCharging.m_oString);
-        m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strShrinkerCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strShrinkerCharged.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
             m_iAttackState = 1;
-            m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strShrinkerFire.m_oString);
             m_iFiringShrinker = 1;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
@@ -936,22 +936,22 @@ void AJimmy::Attack(TINT a_iUnk)
         }
         break;
     case 3:
-        m_pAnimD0->StopAnimation(g_strFlareGunCharging.m_oString);
-        m_pAnimD0->StopAnimation(g_strFlareGunCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strFlareGunCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strFlareGunCharged.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
             m_iAttackState = 1;
             StopFlareGunAnimations();
-            m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
+            m_pAnimatable->PlayAnimation(g_strFlareGunFire.m_oString);
         }
         break;
     case 2:
         if (IsEmpty() == TTRUE)
             break;
-        m_pAnimD0->StopAnimation(g_strQBackCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strQBackCharging.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
             m_iAttackState = 1;
             m_pQuarterBackGear->StopCharge();
-            m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
+            m_pAnimatable->PlayAnimation(g_strQBackFire01.m_oString);
             SetState(0x87, -1.0f);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
             m_pAttackTarget = FindTarget(1, 0);
@@ -984,19 +984,19 @@ void AJimmy::PlayChargeAnimation()
     case 0:
         m_pAirBlaster->StartCharge();
         StopBlasterAnimations();
-        m_pAnimD0->PlayAnimation(g_strAirBlastCharging.m_oString);
+        m_pAnimatable->PlayAnimation(g_strAirBlastCharging.m_oString);
         return;
     case 3:
         StopFlareGunAnimations();
-        m_pAnimD0->PlayAnimation(g_strFlareGunCharging.m_oString);
+        m_pAnimatable->PlayAnimation(g_strFlareGunCharging.m_oString);
         return;
     case 1:
-        m_pAnimD0->PlayAnimation(g_strShrinkerCharging.m_oString);
+        m_pAnimatable->PlayAnimation(g_strShrinkerCharging.m_oString);
         return;
     case 2:
         SetState(0x89, -1.0f);
         m_pQuarterBackGear->LockMotor();
-        m_pAnimD0->PlayAnimation(g_strQBackCharging.m_oString);
+        m_pAnimatable->PlayAnimation(g_strQBackCharging.m_oString);
         return;
     }
 }
@@ -1040,34 +1040,34 @@ void AJimmy::UpdateAttackState()
     if (m_iAttackState == 2) {
         switch (m_iWeapon) {
         case 0:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strAirBlastCharged.m_oString) &&
-                !m_pAnimD0->IsPlayingAnimation(g_strAirBlastCharging.m_oString))
+            if (!m_pAnimatable->IsPlayingAnimation(g_strAirBlastCharged.m_oString) &&
+                !m_pAnimatable->IsPlayingAnimation(g_strAirBlastCharging.m_oString))
                 m_iAttackState = 0;
             break;
         case 3:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharged.m_oString) &&
-                !m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharging.m_oString))
+            if (!m_pAnimatable->IsPlayingAnimation(g_strFlareGunCharged.m_oString) &&
+                !m_pAnimatable->IsPlayingAnimation(g_strFlareGunCharging.m_oString))
                 m_iAttackState = 0;
             break;
         case 2:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strQBackCharging.m_oString))
+            if (!m_pAnimatable->IsPlayingAnimation(g_strQBackCharging.m_oString))
                 m_iAttackState = 0;
             break;
         }
     } else if (m_iAttackState == 1) {
         switch (m_iWeapon) {
         case 0:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strAirBlastFire.m_oString) &&
-                !m_pAnimD0->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
+            if (!m_pAnimatable->IsPlayingAnimation(g_strAirBlastFire.m_oString) &&
+                !m_pAnimatable->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
                 m_iAttackState = 0;
             break;
         case 3:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strFlareGunFire.m_oString))
+            if (!m_pAnimatable->IsPlayingAnimation(g_strFlareGunFire.m_oString))
                 m_iAttackState = 0;
             break;
         case 2:
-            if (!m_pAnimD0->IsPlayingAnimation(g_strQBackFire01.m_oString) &&
-                !m_pAnimD0->IsPlayingAnimation(g_strQBackFire02.m_oString))
+            if (!m_pAnimatable->IsPlayingAnimation(g_strQBackFire01.m_oString) &&
+                !m_pAnimatable->IsPlayingAnimation(g_strQBackFire02.m_oString))
                 m_iAttackState = 0;
             break;
         }
@@ -1076,7 +1076,7 @@ void AJimmy::UpdateAttackState()
 
 void AJimmy::OnDeath()
 {
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
     PlayWeaponAnimation(GetState(), -1.0f);
     m_iAttackState = 0;
     m_iCharging = 0;
@@ -1102,24 +1102,24 @@ void AJimmy::StopAttack()
 {
     switch (m_iWeapon) {
     case 0:
-        m_pAnimD0->StopAnimation(g_strAirBlastCharged.m_oString);
-        m_pAnimD0->StopAnimation(g_strAirBlastCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strAirBlastCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strAirBlastCharging.m_oString);
         m_pAirBlaster->StopCharge();
         break;
     case 3:
-        m_pAnimD0->StopAnimation(g_strFlareGunCharging.m_oString);
-        m_pAnimD0->StopAnimation(g_strFlareGunCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strFlareGunCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strFlareGunCharged.m_oString);
         m_pFlareGun->StopCharge();
         break;
     case 1:
-        m_pAnimD0->StopAnimation(g_strShrinkerCharging.m_oString);
-        m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
+        m_pAnimatable->StopAnimation(g_strShrinkerCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strShrinkerCharged.m_oString);
         m_pShrinkGun->StopCharge();
         SetWeapon(m_iNextWeapon);
         m_fOverchargeTime = 0.0f;
         break;
     case 2:
-        m_pAnimD0->StopAnimation(g_strQBackCharging.m_oString);
+        m_pAnimatable->StopAnimation(g_strQBackCharging.m_oString);
         m_pQuarterBackGear->StopCharge();
         break;
     }
@@ -1130,7 +1130,7 @@ void AJimmy::SetWeaponVisible(TINT a_iUnk)
 {
     if (m_pWeaponInUse != TNULL) {
         if (m_iWeapon == 2)
-            m_pWeaponInUse->SetVisible(m_pAnimD0->GetModelInstance()->m_iFlags & 1);
+            m_pWeaponInUse->SetVisible(m_pAnimatable->GetModelInstance()->m_iFlags & 1);
         else
             m_pWeaponInUse->SetVisible(a_iUnk);
     }
@@ -1138,7 +1138,7 @@ void AJimmy::SetWeaponVisible(TINT a_iUnk)
 
 void AJimmy::EndShrinkGun()
 {
-    m_pAnimD0->StopAnimation(g_strShrinkerFireLp.m_oString);
+    m_pAnimatable->StopAnimation(g_strShrinkerFireLp.m_oString);
     m_oComponents.m_pMotor->SetSteeringEnabled(1);
     m_oComponents.m_pMotor->SetFaceVelocity(1);
     SetWeapon(m_iNextWeapon);
@@ -1164,12 +1164,12 @@ void AJimmy::UpdateAttackButton(TINT a_iUnk)
                 EndGearCharge(1);
             if (GetState() == 0x89) {
                 m_iAttackOnRelease = 0;
-                m_pAnimD0->StopAnimation(g_strQBackCharging.m_oString);
+                m_pAnimatable->StopAnimation(g_strQBackCharging.m_oString);
                 m_iCharging = 0;
                 m_fChargeTime = 0.0f;
                 m_iAttackState = a_iUnk;
                 m_pQuarterBackGear->StopCharge();
-                m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
+                m_pAnimatable->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
                 m_oComponents.m_pMotor->SetFaceVelocity(0);
                 m_pAttackTarget = FindTarget(1, 0);
@@ -1290,8 +1290,8 @@ TBOOL AJimmy::CanSwitchWeapon()
 void AJimmy::EndGearCharge(TINT a_iUnk)
 {
     m_iAttackState = 0;
-    m_pAnimD0->StopAnimation(g_strQBackFire01.m_oString);
-    m_pAnimD0->StopAnimation(g_strQBackFire02.m_oString);
+    m_pAnimatable->StopAnimation(g_strQBackFire01.m_oString);
+    m_pAnimatable->StopAnimation(g_strQBackFire02.m_oString);
     m_oComponents.m_pMotor->SetFaceVelocity(1);
     TVector4 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
     m_oComponents.m_pMotor->SetFacing(vForward);
@@ -1398,14 +1398,14 @@ TINT AJimmy::PlayIdleAnimation(TINT a_iUnk)
     switch (m_iWeapon) {
     case 0:
         if (a_iUnk == 0) {
-            m_pAnimD0->PlayAnimation(g_strAmusingAb01.m_oString);
+            m_pAnimatable->PlayAnimation(g_strAmusingAb01.m_oString);
             StopBlasterAnimations();
             return 1;
         }
         break;
     case 3:
         if (a_iUnk == 0) {
-            m_pAnimD0->PlayAnimation(g_strAmusingFg01.m_oString);
+            m_pAnimatable->PlayAnimation(g_strAmusingFg01.m_oString);
             StopFlareGunAnimations();
             return 1;
         }

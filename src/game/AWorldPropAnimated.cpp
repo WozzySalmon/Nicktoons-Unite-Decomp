@@ -65,10 +65,10 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
 
     if (m_pCollision == TNULL) {
         m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
-        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+        ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = oVec;
@@ -99,15 +99,15 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
     AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&strName);
     if (pFound == TNULL) {
-        m_pAnimD0 = pTable->CreateObjectFromModel(a_szName, (TINT)this, 0);
-        if (m_pAnimD0) {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
+        m_pAnimatable = pTable->CreateObjectFromModel(a_szName, (TINT)this, 0);
+        if (m_pAnimatable) {
+            TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
+            m_oEventListener.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
-        m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
+        m_pAnimatable = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
+        m_oEventListener.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
     SetVisible(1);
     SetHalfSize(*a_pAABB);
@@ -115,10 +115,10 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
 
     if (m_pCollision == TNULL) {
         m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
-        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+        ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = *a_pAABB;
@@ -148,7 +148,7 @@ void AWorldPropAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
     ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
     if (m_pCollision)
         m_pCollision->SetCentre(GetCentre());
-    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
+    m_pAnimatable->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
@@ -158,25 +158,25 @@ void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     if (m_pCollision)
         m_pCollision->SetCentre(GetCentre());
-    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
+    m_pAnimatable->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
 TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop)
 {
     if (((const TString8 *)a_rName)->Length() != 0) {
-        ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+        ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oVec;
         ANamedAnimation *pAnimation = m_pDefaultAnimation;
         oVec.m_iUnk10 = a_bLoop;
         oVec.m_oVec.w = a_fSpeed;
-        TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+        TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
             pSet->AddAnimation(m_pDefaultAnimation);
-            AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
-            m_pAnimD0->KillAllAnimations();
-            AToshiAnimationRef *pRef = m_pAnimD0->PlayAnimation(a_rName);
+            AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);
+            m_pAnimatable->KillAllAnimations();
+            AToshiAnimationRef *pRef = m_pAnimatable->PlayAnimation(a_rName);
             if (pRef)
                 return pRef->GetDuration();
         }
@@ -209,7 +209,7 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
             m_fGlowTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - cosf(m_fGlowTime * g_fTwoPi)) * 0.5f;
             TVector4 vColour = g_vGlowColour * fGlow;
-            m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
+            m_pAnimatable->GetModelRef()->m_vHitColour = vColour;
         } else if (m_fGlowTime != 0.0f) {
             m_fGlowTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - cosf(m_fGlowTime * g_fTwoPi)) * 0.5f;
@@ -218,12 +218,12 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
                 return;
             }
             TVector4 vColour = g_vGlowColour * fGlow;
-            m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
+            m_pAnimatable->GetModelRef()->m_vHitColour = vColour;
         } else {
-            m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+            m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         }
     } else if (CanBeFrozen() == 0) {
-        m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+        m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         m_fGlowTime = 0.0f;
     }
 }
@@ -235,15 +235,15 @@ TINT AWorldPropAnimated::IsPhaseable()
 
 ANamedAnimation *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     ANamedAnimation *pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = a_fSpeed;
     oVec.m_iUnk10 = a_bLoop;
-    TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     if (bResult == 1) {
         pSet->AddAnimation(pAnimation);
-        AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+        AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);
     } else {
         delete pAnimation;
         pAnimation = TNULL;
@@ -253,8 +253,8 @@ ANamedAnimation *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, T
 
 TBOOL AWorldPropAnimated::DeleteNamedAnimation(ANamedAnimation *a_pAnimation)
 {
-    if (m_pAnimD0 && a_pAnimation) {
-        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);
+    if (m_pAnimatable && a_pAnimation) {
+        m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);
         delete a_pAnimation;
         return TTRUE;
     }

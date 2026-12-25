@@ -72,7 +72,7 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
         void *pEffect = (void *)AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
         pProjectile->SetUp(m_pEntity, m_iCharged, pEffect);
         if (a_pOffset) {
-            pProjectile->m_vUnkC0 = *a_pOffset;
+            pProjectile->m_vOffset = *a_pOffset;
             pProjectile->m_bUnkB4 = TTRUE;
         }
     }

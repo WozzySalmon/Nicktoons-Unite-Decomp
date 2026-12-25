@@ -122,7 +122,7 @@ void Update(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("Update__16AShrinkRayE
 // expands with its own copy of the base pointer).
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 // The boss's behaviour, through the entity (an inline the original expands
@@ -138,7 +138,7 @@ inline ACalamitousSchedule *ACalamitous::GetSchedule()
 }
 
 // The entity's animated object, through the base pointer.
-static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimD0; }
+static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimatable; }
 
 // Sets or clears bit 3 of the entity's flag byte at 0xB8.
 static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
@@ -430,7 +430,7 @@ void ACalamitous::MoveToCurrentCharacter()
 {
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiTurretBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(m_vecCharacterPosition);
@@ -443,7 +443,7 @@ void ACalamitous::UpdateAttachments()
     for (TINT i = 0; i < 4; i++) {
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_aiTurretBones[i], oMatrix);
         }
         RotateY2(oMatrix, g_fPi);
@@ -515,16 +515,16 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
             }
             switch (m_iCharacter) {
             case 0:
-                m_pAnimD0->PlayAnimation(s_strACalamitousVladIn.m_oString);
+                m_pAnimatable->PlayAnimation(s_strACalamitousVladIn.m_oString);
                 break;
             case 2:
-                m_pAnimD0->PlayAnimation(s_strACalamitousCrockerIn.m_oString);
+                m_pAnimatable->PlayAnimation(s_strACalamitousCrockerIn.m_oString);
                 break;
             case 1:
-                m_pAnimD0->PlayAnimation(s_strACalamitousPlanktonIn.m_oString);
+                m_pAnimatable->PlayAnimation(s_strACalamitousPlanktonIn.m_oString);
                 break;
             case 3:
-                m_pAnimD0->PlayAnimation(s_strACalamitousCalamitousIn.m_oString);
+                m_pAnimatable->PlayAnimation(s_strACalamitousCalamitousIn.m_oString);
                 break;
             }
             m_iOutAnimationDone = 1;
@@ -660,16 +660,16 @@ void ACalamitous::PlayStateAnimation(TINT a_iUnk)
             if (a_iUnk >= iFirst) {
                 switch (m_iCharacter) {
                 case 0:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousVladOut.m_oString);
+                    m_pAnimatable->PlayAnimation(s_strACalamitousVladOut.m_oString);
                     break;
                 case 2:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousCrockerOut.m_oString);
+                    m_pAnimatable->PlayAnimation(s_strACalamitousCrockerOut.m_oString);
                     break;
                 case 1:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousPlanktonOut.m_oString);
+                    m_pAnimatable->PlayAnimation(s_strACalamitousPlanktonOut.m_oString);
                     break;
                 case 3:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousCalamitousOut.m_oString);
+                    m_pAnimatable->PlayAnimation(s_strACalamitousCalamitousOut.m_oString);
                     break;
                 }
             }
@@ -716,7 +716,7 @@ APlayerEntity *ACalamitous::FindClosestFreePlayer()
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -755,7 +755,7 @@ void ACalamitous::FireTurretShot()
     TVector4 vDirection;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -898,7 +898,7 @@ void ACalamitous::FireArcShot()
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -916,7 +916,7 @@ void ACalamitous::FireArcShot()
     vVelocity.y = m_fTargetDistance * -0.3f;
     AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
-        pShot->m_pUnk44 = static_cast<ANTCharEntity *>(this);
+        pShot->m_pBoss = static_cast<ANTCharEntity *>(this);
         SetVelocity(pShot, vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9E, vPosition.AsVector3(), -1.0f);
     }
@@ -933,7 +933,7 @@ APlayerEntity *ACalamitous::PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange
         const TVector4 &rTarget = APlayerManager::ms_pSingleton->GetPlayer(i)->m_vTranslation;
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
         }
         TVector4 vToTarget;
@@ -960,7 +960,7 @@ APlayerEntity *ACalamitous::PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange
         const TVector4 &rTarget = APlayerManager::ms_pSingleton->GetPlayer(i)->m_vTranslation;
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
         }
         TVector4 vToTarget;
@@ -989,7 +989,7 @@ void ACalamitous::FireStraightShot()
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -1012,7 +1012,7 @@ void ACalamitous::StartTurretLaser(TFLOAT a_fDeltaTime)
     TVector4 vUnused;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -1026,7 +1026,7 @@ void ACalamitous::LobAirBlastGrenade()
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -1062,7 +1062,7 @@ void ACalamitous::FireTurretAtPlayer()
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -1088,7 +1088,7 @@ void ACalamitous::LobPulseGrenade()
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -1111,7 +1111,7 @@ void ACalamitous::LobPulseGrenade()
         (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(0x1F, vPosition, vVelocity);
     if (pGrenade) {
         pGrenade->m_pShooter = (APulseGrenadeTargetView *)static_cast<ANTCharEntity *>(this);
-        pGrenade->SetUp(m_aiMuzzleBones[m_iCharacter], (TINT)m_apTurret[m_iCharacter]->m_pAnimD0);
+        pGrenade->SetUp(m_aiMuzzleBones[m_iCharacter], (TINT)m_apTurret[m_iCharacter]->m_pAnimatable);
         pGrenade->Launch(vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9F, vPosition.AsVector3(), -1.0f);
     }
@@ -1126,7 +1126,7 @@ TMatrix44 ACalamitous::GetGunMatrix()
 {
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     return oMatrix;
@@ -1367,7 +1367,7 @@ void ACalamitous::SetPosition(const TVector4 &a_rPosition)
 {
     ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::SetPosition(a_rPosition);
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
     oModel->SetPosition(m_vBasePosition);
 }
 
@@ -1387,7 +1387,7 @@ void ACalamitous::AimAtPlayer(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
     TVector4 vPosition;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_apTurret[m_iCharacter]->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
@@ -1469,7 +1469,7 @@ void ACalamitous::MoveShrinkRay(TVector4 &a_rPosition)
     TVector4 vOffset;
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_aiTurretBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vOffset);
@@ -1549,10 +1549,10 @@ void ACalamitous::SetMarkersFlag(TINT a_iUnk)
 {
     // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
     AMarkerView *pNode = (AMarkerView *)m_pMarker;
-    if (pNode && pNode->m_iUnk20 == 5)
+    if (pNode && pNode->m_iKind == 5)
         pNode->Unk9(a_iUnk);
     pNode = (AMarkerView *)m_pMarker2;
-    if (pNode && pNode->m_iUnk20 == 5)
+    if (pNode && pNode->m_iKind == 5)
         pNode->Unk9(a_iUnk);
 }
 

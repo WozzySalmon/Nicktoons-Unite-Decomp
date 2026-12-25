@@ -304,12 +304,12 @@ void T2GUIPolygon::CreateMetalBackground()
     this->CreateBuffers(4);
     this->m_pMaterial = pEntry->m_pMaterial;
     this->m_iColour = -1;
-    TVector2 *pPositions = (TVector2 *)this->m_pFloats54;
+    TVector2 *pPositions = (TVector2 *)this->m_pVertices;
     pPositions[0].Set(0.0f, 0.0f);
     pPositions[1].Set(fWidth, 0.0f);
     pPositions[2].Set(0.0f, fHeight);
     pPositions[3].Set(fWidth, fHeight);
-    TVector2 *pUVs = (TVector2 *)this->m_pFloats58;
+    TVector2 *pUVs = (TVector2 *)this->m_pUVs;
     pUVs[0].Set(0.0f, 0.0f);
     pUVs[1].Set(4.0f, 0.0f);
     pUVs[2].Set(0.0f, 4.0f);
@@ -336,12 +336,12 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
 
     TFLOAT fX = fWidth * 0.5f;
     TFLOAT fY = fHeight * 0.5f;
-    TVector2 *pPositions = (TVector2 *)this->m_pFloats54;
+    TVector2 *pPositions = (TVector2 *)this->m_pVertices;
     pPositions[0].Set(-fX, -fY);
     pPositions[1].Set(fX, -fY);
     pPositions[2].Set(-fX, fY);
     pPositions[3].Set(fX, fY);
-    TVector2 *pUVs = (TVector2 *)this->m_pFloats58;
+    TVector2 *pUVs = (TVector2 *)this->m_pUVs;
     pUVs[0].Set(0.0f, 0.0f);
     pUVs[1].Set(1.0f, 0.0f);
     pUVs[2].Set(0.0f, 1.0f);

@@ -228,7 +228,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         m_iDialogAnswered = 0;
         return;
     }
-    TINT iUnk74 = g_oTheApp.m_unk74;
+    TINT iUnk74 = g_oTheApp.m_iInGame;
     TRenderInterfaceSlots *pRenderer = (TRenderInterfaceSlots *)TRenderInterface::ms_pSingleton;
     TBOOL bPlayer = TTRUE;
     AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
@@ -253,7 +253,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
         if (AMultiViewportManager::ms_pSingleton == TNULL)
             bMulti = TFALSE;
         if (bMulti && AMultiViewportManager::ms_pSingleton->GetCurrentViewport() != 0) {
-            if (g_oTheApp.m_unk78 == 0) {
+            if (g_oTheApp.m_iPaused == 0) {
                 TINT iData;
                 m_oEmitter.Throw(&iData);
                 ::Update(g_pModelManager, a_fDeltaTime);
@@ -396,7 +396,7 @@ static TSTRIPPED TFLOAT ARenderer_StrippedStep2(TBOOL a_bOn)
 void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
 {
     TViewport_AllowDepthClear(m_pViewport, 1);
-    if (g_oTheApp.m_unk78 == 0) {
+    if (g_oTheApp.m_iPaused == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
         ::Update(g_pModelManager, a_fDeltaTime);
@@ -414,7 +414,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     pStack->Push(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
     TCameraObject *pOldCamera = pViewport->m_pRenderCtx->m_pCamera;
     pViewport->m_pRenderCtx->m_pCamera = pCamera;
-    TINT iUnk74 = g_oTheApp.m_unk74;
+    TINT iUnk74 = g_oTheApp.m_iInGame;
     TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     TPlane aPlanes[6];

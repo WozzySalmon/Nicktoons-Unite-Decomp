@@ -95,10 +95,10 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
         m_pVictim->m_oComponents.m_pMotor->SetMovementLocked(1);
         if (m_pVictim->IsPlayerControlled()) {
             if (m_pVictim->IsHostile() && m_pVictim->m_iPossessed) {
-                reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+                reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
             } else if (m_pVictim->IsPlayer()) {
                 static_cast<APlayerEntity *>(m_pVictim)->UpdateAttackButton(1);
-                m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+                m_pVictim->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
             }
         } else {
             m_pVictim->FindComponent<AAISchedule>()->SetEnabled(0);
@@ -217,7 +217,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
         m_pVictim->m_oComponents.m_pMotor->SetMovementLocked(1);
         if (m_pVictim->IsPlayerControlled()) {
             if (m_pVictim->IsHostile() && m_pVictim->m_iPossessed) {
-                reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+                reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
             } else if (m_pVictim->IsPlayer()) {
                 APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pVictim);
                 pPlayer->StopAttack();
@@ -228,7 +228,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                     if (pBomb->IsA(&APropBomb::ms_oClass))
                         pBomb->StartExplosion();
                 }
-                m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+                m_pVictim->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
             }
             APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(m_pVictim, 0);
         } else {
@@ -257,9 +257,9 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
         m_pVictim->m_oComponents.m_pMotor->SetMovementLocked(0);
         if (m_pVictim->IsPlayerControlled()) {
             if (m_pVictim->IsHostile() && m_pVictim->m_iPossessed)
-                reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+                reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iGrabbed = 0;
             else if (m_pVictim->IsPlayer())
-                m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+                m_pVictim->FindComponent<APlayerInputComponent>()->m_iGrabbed = 0;
             APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(m_pVictim, 1);
         } else {
             m_pVictim->FindComponent<AAISchedule>()->SetEnabled(1);
@@ -280,16 +280,16 @@ void AGiantClam::PlayStateAnimation(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x3D:
         TurnTowardsSelectedEnemy();
-        if (m_pAnimD0->IsPlayingAnimation(g_strGiantclamSnap) == 0)
-            m_pAnimD0->PlayAnimation(g_strGiantclamSnap);
+        if (m_pAnimatable->IsPlayingAnimation(g_strGiantclamSnap) == 0)
+            m_pAnimatable->PlayAnimation(g_strGiantclamSnap);
         break;
     case 0x3E:
-        if (m_pAnimD0->IsPlayingAnimation(g_strGiantclamSpit) == 0)
-            m_pAnimD0->PlayAnimation(g_strGiantclamSpit);
+        if (m_pAnimatable->IsPlayingAnimation(g_strGiantclamSpit) == 0)
+            m_pAnimatable->PlayAnimation(g_strGiantclamSpit);
         break;
     case 0x3F:
-        if (m_pAnimD0->IsPlayingAnimation(g_strAnimBounce) == 0)
-            m_pAnimD0->PlayAnimation(g_strAnimBounce);
+        if (m_pAnimatable->IsPlayingAnimation(g_strAnimBounce) == 0)
+            m_pAnimatable->PlayAnimation(g_strAnimBounce);
         break;
     default:
         ANTCharEntity::PlayStateAnimation(a_iUnk);
@@ -301,8 +301,8 @@ void AGiantClam::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x3C) {
         TurnTowardsSelectedEnemy();
-        if (m_pAnimD0->IsPlayingAnimation(g_strGiantclamRumble) == 0)
-            m_pAnimD0->PlayAnimation(g_strGiantclamRumble);
+        if (m_pAnimatable->IsPlayingAnimation(g_strGiantclamRumble) == 0)
+            m_pAnimatable->PlayAnimation(g_strGiantclamRumble);
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }

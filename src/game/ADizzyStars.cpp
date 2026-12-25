@@ -77,13 +77,13 @@ ADizzyStars::ADizzyStars(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
     m_afSwingDir[1] = 1.0f;
 
     {
-        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimatable->GetModelRef());
         AModelInstance *pModel = oModel.Get();
         TString8 strName("ch_main_locator", TNULL);
         m_iLocatorBone = pModel->FindBone(strName);
     }
     if (m_iLocatorBone == -1) {
-        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimatable->GetModelRef());
         AModelInstance *pModel = oModel.Get();
         TString8 strName("c_head", TNULL);
         m_iHeadBone = pModel->GetBone(strName);
@@ -175,12 +175,12 @@ void ADizzyStars::Update(TFLOAT a_fDeltaTime)
     TMatrix44 oHead;
     if (m_iLocatorBone == -1) {
         {
-            TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_iHeadBone, oHead);
         }
         oHead.RotateZ2(g_fHalfPi);
     } else {
-        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimatable->GetModelRef());
         oModel->GetBoneMatrix(m_iLocatorBone, oHead);
     }
 

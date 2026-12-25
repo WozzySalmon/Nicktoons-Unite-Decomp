@@ -20,12 +20,12 @@ public:
 
     TUINT8 m_aUnk00[4];          // 0x0
     TUINT8 m_aUnk04[0x68];       // 0x4
-    TINT16 m_iUnk6C;             // 0x6c
-    TINT16 m_iUnk6E;             // 0x6e
+    TINT16 m_iWidth;             // 0x6c
+    TINT16 m_iHeight;             // 0x6e
     TUINT8 m_aUnk70[0x5C];       // 0x70
-    TGUIDisplayContextView *m_pUnkCC;    // 0xcc
+    TGUIDisplayContextView *m_pDisplayContext;    // 0xcc
     TUINT8 m_aUnkD0[0x74];       // 0xd0
-    TGUIWidget *m_pUnk144;      // 0x144
+    TGUIWidget *m_pPaintContinuation;      // 0x144
 };
 
 // The object at that resource's 0xcc: the two floats at 0x21c/0x220 are
@@ -52,8 +52,8 @@ public:
 class TGUIDisplayContextView : public TGUIDisplayContextViewBase {
 public:
     TUINT8 m_aUnk04[0x218];       // 0x4
-    TFLOAT m_fUnk21C;             // 0x21c
-    TFLOAT m_fUnk220;             // 0x220
+    TFLOAT m_fScaleX;             // 0x21c
+    TFLOAT m_fScaleY;             // 0x220
 };
 
 class AGUIRenderObject;

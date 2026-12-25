@@ -34,10 +34,10 @@ APropValve::APropValve()
 
 APropValve::~APropValve()
 {
-    if (m_pAnimD0 && m_pValveAnimation) {
+    if (m_pAnimatable && m_pValveAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pValveAnimation);
         }
         if (m_pValveAnimation)
@@ -58,7 +58,7 @@ void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
         if (rObject.GetClass()->IsA(pTimmyClass)
             && static_cast<APlayerEntity &>(rObject).m_iWeapon == 2) {
             if (m_pValveAnimation) {
-                m_pAnimD0->PlayAnimation(s_strAPropValveValveOpen.m_oString);
+                m_pAnimatable->PlayAnimation(s_strAPropValveValveOpen.m_oString);
                 m_fUseDelay = 1.0f;
             }
             APropSwitch::HandleMessage(a_pUnk, a_iKey, a_pOut);
@@ -75,12 +75,12 @@ void APropValve::ProcessParams(AEntityParams *a_pProperties)
 
 void APropValve::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pValveAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    if (m_pValveAnimation->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pValveAnimation->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pValveAnimation);
     } else {
         if (m_pValveAnimation)

@@ -19,13 +19,13 @@ struct AEntityParamEntry {
         const TCHAR *m_szValue;
         const TVector4 *m_pVector;
         AEntityParamList *m_pList;
-        TUINT8 m_ucValue13[4]; // the byte at 0x13 is the last
+        TUINT8 m_aucValue[4]; // the byte at 0x13 is the last
     };
 };
 
 // Entry a_i of the list, with the offset first in the address as the
 // original has it.
-#define ENTRY(a_i) (*(AEntityParamEntry *)((a_i) * sizeof(AEntityParamEntry) + (TUINT)m_pUnk8))
+#define ENTRY(a_i) (*(AEntityParamEntry *)((a_i) * sizeof(AEntityParamEntry) + (TUINT)m_pEntries))
 
 // Each reader below searches the list for the property with the name (the
 // same length and the same letters, ignoring the case) and reads its value.
@@ -38,7 +38,7 @@ AEntityParam *AEntityParams::FindParam(const char *a_pName) const
     TINT iLength = TStringManager::String8Length(a_pName);
     for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i))
-            return (AEntityParam *)&((AEntityParamEntry *)m_pUnk8)[i];
+            return (AEntityParam *)&((AEntityParamEntry *)m_pEntries)[i];
     }
     return TNULL;
 }
@@ -71,7 +71,7 @@ TBOOL AEntityParams::GetBool(TBOOL &a_rValue, const char *a_pName) const
     TINT iLength = TStringManager::String8Length(a_pName);
     for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
-            *(TUINT8 *)&a_rValue = ENTRY(i).m_ucValue13[3];
+            *(TUINT8 *)&a_rValue = ENTRY(i).m_aucValue[3];
             return TTRUE;
         }
     }

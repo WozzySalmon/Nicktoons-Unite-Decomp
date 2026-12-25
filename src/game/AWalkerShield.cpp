@@ -26,9 +26,9 @@ AWalkerShield::AWalkerShield()
     : ANTWorldEntityAnimated(g_strFxWalkershield), m_iShieldState(0), m_oModel15C(TNULL),
       m_oValue160(0.33f, 0.0f), m_oModel178(TNULL), m_iSound1B0(-1)
 {
-    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
     BuildAnimation();
-    m_pAnimD0->PlayAnimation(g_strAnimLoop)->SetSpeed(2.0f);
+    m_pAnimatable->PlayAnimation(g_strAnimLoop)->SetSpeed(2.0f);
 
     m_oModel15C = g_pModelManager->CreateInstance(TString8("fx_walkershieldadd", TNULL));
     m_oModel15C->SetBlendModeByClass();
@@ -40,7 +40,7 @@ AWalkerShield::AWalkerShield()
     for (TINT i = 0; i < 3; i++) {
         TString8 oName;
         oName.Format("dummy0%d", i + 1);
-        m_aiIndices1A0[i] = m_pAnimD0->GetModelRef()->GetBone(oName.m_pBuffer);
+        m_aiIndices1A0[i] = m_pAnimatable->GetModelRef()->GetBone(oName.m_pBuffer);
         m_aObjects17C[i].Set(i, g_fWalkerRipplePeriod * (TFLOAT)i * (1.0f / 3.0f));
     }
     SetVisible(0);
@@ -59,7 +59,7 @@ AWalkerShield::~AWalkerShield()
         g_pModelManager->DestroyInstance(pModel);
     }
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimatable->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pAnimation154);
     }
     if (m_pAnimation154)
@@ -68,11 +68,11 @@ AWalkerShield::~AWalkerShield()
 
 void AWalkerShield::BuildAnimation()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pAnimation154 = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation154->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation154->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation154);
 }
 
@@ -92,7 +92,7 @@ void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)
     m_oModel178->SetMatrix(a_rcTransform);
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
         m_aObjects17C[i].SetMatrix(oMatrix);
     }
 }
@@ -104,7 +104,7 @@ void AWalkerShield::SetPosition(const TVector4 &a_rcPosition)
     m_oModel178->SetPosition(a_rcPosition);
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
+        m_pAnimatable->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
         m_aObjects17C[i].SetPosition(oMatrix.GetTranslation());
     }
 }
@@ -113,7 +113,7 @@ void AWalkerShield::RaiseShield()
 {
     if (m_iShieldState == 0) {
         m_iShieldState = 1;
-        m_fUnk158 = 1.0f;
+        m_fScaleDuration = 1.0f;
         m_fScaleTime = 0.0f;
         m_fRippleTime = 0.0f;
         m_oValue160.Reset();
@@ -129,10 +129,10 @@ void AWalkerShield::LowerShield()
     }
     if (m_iShieldState == 2) {
         m_iShieldState = 3;
-        m_fUnk158 = 0.33f;
+        m_fScaleDuration = 0.33f;
     } else if (m_iShieldState == 1) {
         m_iShieldState = 3;
-        m_fUnk158 = (1.0f - m_fUnk158) * 0.33f;
+        m_fScaleDuration = (1.0f - m_fScaleDuration) * 0.33f;
     }
 }
 
@@ -144,18 +144,18 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
     ANTWorldEntityAnimated::Tick(a_fDelta);
     TFLOAT fStrength = 1.0f;
     if (m_iShieldState == 1) {
-        if (m_fUnk158 == 1.0f)
+        if (m_fScaleDuration == 1.0f)
             SetVisible(1);
-        TFLOAT fTime = m_fUnk158 - a_fDelta;
-        m_fUnk158 = fTime;
+        TFLOAT fTime = m_fScaleDuration - a_fDelta;
+        m_fScaleDuration = fTime;
         if (fTime <= 0.0f) {
             m_iShieldState = 2;
         } else {
             fStrength = 1.0f - fTime;
         }
     } else if (m_iShieldState == 3) {
-        TFLOAT fTime = m_fUnk158 - a_fDelta;
-        m_fUnk158 = fTime;
+        TFLOAT fTime = m_fScaleDuration - a_fDelta;
+        m_fScaleDuration = fTime;
         if (fTime <= 0.0f) {
             m_iShieldState = 0;
             SetVisible(0);
@@ -164,7 +164,7 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
         fStrength = fTime * 3.030303f;
     }
 
-    m_pAnimD0->GetModelRef()->SetOpacity(fStrength);
+    m_pAnimatable->GetModelRef()->SetOpacity(fStrength);
     m_oModel178->SetOpacity(fStrength);
 
     m_fRippleTime += a_fDelta;

@@ -13,7 +13,7 @@
 #include "game/TStaticSingleton.h"
 
 class ATerrainInterface;
-struct ALevelPackLoader;
+class ALevelPackLoader;
 class ATextureLibrary;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
@@ -148,9 +148,9 @@ enum {
 struct APhaseMaterialSlot {
     ASkinMaterialHAL *m_pMaterialA; // 0x00
     ASkinMaterialHAL *m_pMaterialB; // 0x04
-    ATextureLibrary *m_pTexture08;     // 0x08
-    ATextureLibrary *m_pTexture0C;     // 0x0C
-    ATextureLibrary *m_pTexture10;     // 0x10
+    ATextureLibrary *m_pSkin;     // 0x08
+    ATextureLibrary *m_pTable;     // 0x0C
+    ATextureLibrary *m_pMask;     // 0x10
 };
 
 // The time a loading step took and the memory it used.

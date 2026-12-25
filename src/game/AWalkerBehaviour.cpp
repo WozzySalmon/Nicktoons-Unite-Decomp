@@ -74,7 +74,7 @@ void AWalkerBehaviour::SelectSchedule()
                     iTask = 0x56;
                 } else {
                     iTask = 0x58;
-                    if (((AWalkerView *)m_pOwner)->m_iHitCount >= g_pBossData->m_pTuning->m_iUnk00)
+                    if (((AWalkerView *)m_pOwner)->m_iHitCount >= g_pBossData->m_pTuning->m_iWalkerMaxHits)
                         iTask = 0x56;
                 }
             }
@@ -83,11 +83,11 @@ void AWalkerBehaviour::SelectSchedule()
         }
         break;
     case 3:
-        if (CountGhostGuards() <= 2 && m_iUnk128 == 0) {
+        if (CountGhostGuards() <= 2 && m_iLastRoll == 0) {
             TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(2);
             if (iRoll == 1) {
                 iTask = 0x55;
-                m_iUnk128 = iRoll;
+                m_iLastRoll = iRoll;
                 break;
             }
         }
@@ -95,11 +95,11 @@ void AWalkerBehaviour::SelectSchedule()
         break;
     case 2:
         iTask = 0x59;
-        m_iUnk128 = 0;
+        m_iLastRoll = 0;
         break;
     case 4:
         iTask = 0x59;
-        m_iUnk128 = 0;
+        m_iLastRoll = 0;
         break;
     case 5:
         iTask = 0x57;

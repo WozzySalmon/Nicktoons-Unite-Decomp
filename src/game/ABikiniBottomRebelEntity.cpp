@@ -199,16 +199,16 @@ void ABikiniBottomRebelEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         // idle3 plays once. When it ends (or the timer passes -7), idle_lp
         // starts again with the timer at 7.
         m_fAnimationTime -= a_fDeltaTime;
-        if (m_fAnimationTime <= 0.0f && m_pAnimD0->IsPlayingAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
+        if (m_fAnimationTime <= 0.0f && m_pAnimatable->IsPlayingAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
             TINT iTime = ARandom::ms_pSingleton->m_oRandom.GetInt(5) + 7;
-            m_pAnimD0->StopAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
-            m_pAnimD0->PlayAnimation(iTime <= 9 ? s_strABikiniBottomRebelEntityIdle2.m_oString
+            m_pAnimatable->StopAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+            m_pAnimatable->PlayAnimation(iTime <= 9 ? s_strABikiniBottomRebelEntityIdle2.m_oString
                                                 : s_strABikiniBottomRebelEntityIdle3.m_oString);
             m_fAnimationTime = iTime;
             return;
         }
 
-        if (m_pAnimD0->IsPlayingAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString))
+        if (m_pAnimatable->IsPlayingAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString))
             return;
 
         TBOOL bDone = TFALSE;
@@ -220,9 +220,9 @@ void ABikiniBottomRebelEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             bDone = IsAnimationEnding(s_strABikiniBottomRebelEntityIdle2.m_oString, a_fDeltaTime) ||
                     IsAnimationEnding(s_strABikiniBottomRebelEntityIdle3.m_oString, a_fDeltaTime);
         if (bDone) {
-            m_pAnimD0->StopAnimation(s_strABikiniBottomRebelEntityIdle2.m_oString);
-            m_pAnimD0->StopAnimation(s_strABikiniBottomRebelEntityIdle3.m_oString);
-            m_pAnimD0->PlayAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+            m_pAnimatable->StopAnimation(s_strABikiniBottomRebelEntityIdle2.m_oString);
+            m_pAnimatable->StopAnimation(s_strABikiniBottomRebelEntityIdle3.m_oString);
+            m_pAnimatable->PlayAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
         }
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
@@ -232,17 +232,17 @@ void ABikiniBottomRebelEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 // fn_7F122164
 bool ABikiniBottomRebelEntity::IsAnimationEnding(const TPString8 &a_rName, TFLOAT a_fDeltaTime)
 {
-    if (!m_pAnimD0->IsPlayingAnimation(a_rName))
+    if (!m_pAnimatable->IsPlayingAnimation(a_rName))
         return false;
-    TFLOAT fTime = m_pAnimD0->GetAnimationTime(a_rName);
-    return fTime + a_fDeltaTime >= m_pAnimD0->GetAnimationDuration(a_rName);
+    TFLOAT fTime = m_pAnimatable->GetAnimationTime(a_rName);
+    return fTime + a_fDeltaTime >= m_pAnimatable->GetAnimationDuration(a_rName);
 }
 
 // fn_7F1221EC
 TBOOL ABikiniBottomRebelEntity::PlayIfNotPlaying(const TPString8 &a_rName)
 {
-    if (m_pAnimD0->IsPlayingAnimation(a_rName) == TFALSE) {
-        m_pAnimD0->PlayAnimation(a_rName);
+    if (m_pAnimatable->IsPlayingAnimation(a_rName) == TFALSE) {
+        m_pAnimatable->PlayAnimation(a_rName);
         return TFALSE;
     }
     return TTRUE;

@@ -94,7 +94,7 @@ AJackFenton::AJackFenton()
     m_aGloves[0]->SetFXMaterialFlag(1);
     m_afGloveTimes[0] = 0.0f;
     {
-        TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> ref = pChar->m_pAnimatable->GetModelRef();
         m_iLeftGloveBone = ref->GetBone(TString8("c_l_hand", TNULL));
     }
     m_aGloves[1] = g_pModelManager->CreateInstance(TString8("fx_jackfentongloveright", TNULL));
@@ -105,7 +105,7 @@ AJackFenton::AJackFenton()
     m_aGloves[1]->SetFXMaterialFlag(1);
     m_afGloveTimes[1] = 0.0f;
     {
-        TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> ref = pChar->m_pAnimatable->GetModelRef();
         m_iRightGloveBone = ref->GetBone(TString8("c_r_hand", TNULL));
     }
     SetVisible(1);
@@ -208,9 +208,9 @@ void AJackFenton::PreRenderUpdate()
     ANTCharEntity::PreRenderUpdate();
     TMatrix44 m;
     ANTCharEntity *pChar = this;
-    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftGloveBone, m);
+    pChar->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iLeftGloveBone, m);
     m_aGloves[0]->SetMatrix(m);
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iRightGloveBone, m);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iRightGloveBone, m);
     m_aGloves[1]->SetMatrix(m);
 }
 
@@ -272,27 +272,27 @@ void AJackFenton::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x5B:
-        if (m_pAnimD0->IsPlayingAnimation(g_strFentonpunch1) == 0)
-            m_pAnimD0->PlayAnimation(g_strFentonpunch1);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFentonpunch1) == 0)
+            m_pAnimatable->PlayAnimation(g_strFentonpunch1);
         m_iGloveState = 0;
         break;
     case 0x5C:
-        if (m_pAnimD0->IsPlayingAnimation(g_strFentonpunch2) == 0)
-            m_pAnimD0->PlayAnimation(g_strFentonpunch2);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFentonpunch2) == 0)
+            m_pAnimatable->PlayAnimation(g_strFentonpunch2);
         m_iGloveState = 0;
         break;
     case 0x5D:
-        if (m_pAnimD0->IsPlayingAnimation(g_strFentonpunch3) == 0)
-            m_pAnimD0->PlayAnimation(g_strFentonpunch3);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFentonpunch3) == 0)
+            m_pAnimatable->PlayAnimation(g_strFentonpunch3);
         m_iGloveState = 0;
         break;
     case 3:
     case 0xB:
     case 0x81: {
         ANTCharEntity *pChar = this;
-        if (pChar->m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0) {
-            pChar->m_pAnimD0->PlayAnimation(g_strRecoil);
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
+        if (pChar->m_pAnimatable->IsPlayingAnimation(g_strRecoil) == 0) {
+            pChar->m_pAnimatable->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strRecoil));
         }
         break;
     }
@@ -309,11 +309,11 @@ void AJackFenton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     AEnemy *pEnemy = this;
     if (pChar->GetPossessed() == 0) {
         if (pEnemy->GetState() == 1) {
-            if (pEnemy->m_pAnimD0->IsPlayingAnimation(g_strStunnedWalk) == 0)
-                pEnemy->m_pAnimD0->PlayAnimation(g_strStunnedWalk);
+            if (pEnemy->m_pAnimatable->IsPlayingAnimation(g_strStunnedWalk) == 0)
+                pEnemy->m_pAnimatable->PlayAnimation(g_strStunnedWalk);
         } else if (pEnemy->GetState() == 2) {
-            if (pEnemy->m_pAnimD0->IsPlayingAnimation(g_strStunnedLp) == 0)
-                pEnemy->m_pAnimD0->PlayAnimation(g_strStunnedLp);
+            if (pEnemy->m_pAnimatable->IsPlayingAnimation(g_strStunnedLp) == 0)
+                pEnemy->m_pAnimatable->PlayAnimation(g_strStunnedLp);
         }
     } else {
         AEnemy::UpdateStateAnimation(a_fDeltaTime);

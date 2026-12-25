@@ -90,9 +90,9 @@ APropBomb::APropBomb()
 
 APropBomb::~APropBomb()
 {
-    if (m_pAnimD0) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimD0);
-        m_pAnimD0 = TNULL;
+    if (m_pAnimatable) {
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        m_pAnimatable = TNULL;
     }
     if (m_oRef260) {
         AModelInstance *pModel = m_oRef260.Get();
@@ -178,8 +178,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             if (m_fBombScale > 0.0f) {
                 SetVisible(1);
                 m_oRef260->SetVisible(1);
-                m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
-                m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
+                m_pAnimatable->GetModelRef()->SetScale(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
+                m_pAnimatable->GetModelRef()->SetOpacity(fAnim);
                 m_oRef260->m_vScale = TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f);
                 SetHalfSize(m_vBombHalfSize * m_fBombScale);
                 m_pCollision->m_vHalfSize = m_vBombHalfSize * m_fBombScale;
@@ -188,8 +188,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             }
         } else {
             SetVisible(1);
-            m_pAnimD0->GetModelRef()->SetScale(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
-            m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
+            m_pAnimatable->GetModelRef()->SetScale(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+            m_pAnimatable->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vScale = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
             m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags;
             m_iBombState = 4;
@@ -211,8 +211,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             if (m_fBombScale > 0.0f) {
                 SetVisible(1);
                 m_oRef260->SetVisible(1);
-                m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
-                m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
+                m_pAnimatable->GetModelRef()->SetScale(TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f));
+                m_pAnimatable->GetModelRef()->SetOpacity(fAnim);
                 m_oRef260->m_vScale = TVector4(m_fBombScale, m_fBombScale, m_fBombScale, 1.0f);
                 SetHalfSize(m_vBombHalfSize * m_fBombScale);
                 m_pCollision->m_vHalfSize = m_vBombHalfSize * m_fBombScale;
@@ -221,8 +221,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             }
         } else {
             SetVisible(1);
-            m_pAnimD0->GetModelRef()->SetScale(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
-            m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
+            m_pAnimatable->GetModelRef()->SetScale(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
+            m_pAnimatable->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vScale = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
             SetHalfSize(m_vBombHalfSize * 1.8f);
             m_pCollision->m_vHalfSize = m_vBombHalfSize * 1.8f;
@@ -395,10 +395,10 @@ void APropBomb::CreateCollision()
 {
     if (!m_pCollision) {
         m_pCollision = new ACollisionObject(static_cast<TObject *>(this), ADefaultCollisionFlags::ms_iFlags);
-        TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+        TUINT32 iSet = (TUINT32)m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = *GetHalfSize();
@@ -412,11 +412,11 @@ void APropBomb::CreateModel(TPString8 &a_rName)
     AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
-        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
+        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
     else
-        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk25C, 0);
-    SetAnimatable(m_pAnimD0);
-    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
+        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk25C, 0);
+    SetAnimatable(m_pAnimatable);
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
 }
 
 void APropBomb::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -434,8 +434,8 @@ void APropBomb::SetPosition(const TVector4 &a_rcPosition)
 void APropBomb::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    if (m_pAnimD0)
-        m_pAnimD0->SetVisible(a_iUnk);
+    if (m_pAnimatable)
+        m_pAnimatable->SetVisible(a_iUnk);
 }
 
 void APropBomb::PreRenderUpdate()

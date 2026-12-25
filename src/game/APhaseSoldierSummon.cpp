@@ -35,7 +35,7 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
       m_pEffect1(TNULL), m_pEffect2(TNULL), m_pEffect3(TNULL)
 {
     SetMatrix(TMatrix44::IDENTITY);
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+    TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
     oModel->SetBlendModeByClass();
     oModel->SetFXMaterialFlag(1);
     CreateAnimations();
@@ -56,7 +56,7 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
         AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimatable->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pSummonAnimation);
     }
     if (m_pSummonAnimation)
@@ -65,17 +65,17 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
 
 void APhaseSoldierSummon::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pSummonAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pSummonAnimation->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pSummonAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pSummonAnimation);
 }
 
 void APhaseSoldierSummon::StartSummon()
 {
-    m_pAnimD0->PlayAnimation(g_strAnimLoop);
+    m_pAnimatable->PlayAnimation(g_strAnimLoop);
     if (m_iPhase == 0) {
         m_iPhase = 1;
         m_fTime = AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseStartTime;
@@ -112,7 +112,7 @@ void APhaseSoldierSummon::Stop()
 {
     m_iPhase = 0;
     SetVisible(0);
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
     m_oGroundParticle.ReleaseParticle();
     if (m_pEffect1) {
         ((AParticleSystemGeneric *)m_pEffect1)->Kill();
@@ -179,7 +179,7 @@ void APhaseSoldierSummon::SetVisible(TINT a_iUnk)
 void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fUnk)
 {
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         oModel->SetOpacity(a_fUnk);
     }
     m_pModel->SetOpacity(a_fUnk);

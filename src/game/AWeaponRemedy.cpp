@@ -140,7 +140,7 @@ void AWeaponRemedy::CancelRemedy()
 
 void AWeaponRemedy::SetOwner(void *a_pEntity)
 {
-    m_iLocatorBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iLocatorBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
     m_pEntity = a_pEntity;
 }
 
@@ -151,7 +151,7 @@ void AWeaponRemedy::SetLocatorBone(TINT a_iUnk)
 
 void AWeaponRemedy::ResetLocatorBone()
 {
-    m_iLocatorBone = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iLocatorBone = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
 }
 
 void AWeaponRemedy::UpdateGlowBillboard()
@@ -164,7 +164,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
     if (m_iActive != 0) {
         TMatrix44 oMat;
         {
-            TRef<AModelInstance> oModel(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
             oModel->GetBoneMatrix(m_iLocatorBone, oMat);
         }
 

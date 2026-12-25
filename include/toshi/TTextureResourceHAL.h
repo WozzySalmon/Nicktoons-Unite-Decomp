@@ -39,7 +39,7 @@ public:
     TUINT32 m_uiFlags;     // 0x44
     GXTexObj m_aObj48[3];  // 0x48
     GXTexObj m_aObj54[3];  // 0x54
-    TUINT32 m_uiUnk60;     // 0x60
+    TUINT32 m_uiTlutName;     // 0x60
     void *m_pPalette;        // 0x64
     void *m_pPalette2;        // 0x68
     TUINT16 m_uiNumPaletteEntries;     // 0x6C
@@ -47,7 +47,7 @@ public:
     TUINT32 m_iPaletteFormat;      // 0x74
     TUINT32 m_uiWrapS;     // 0x78
     TUINT32 m_uiWrapT;     // 0x7C
-    TUINT32 m_uiUnk80;     // 0x80
+    TUINT32 m_uiMaxAnisotropy;     // 0x80
     TUINT32 m_uiMagFilter;     // 0x84
     TUINT32 m_uiMinFilter;     // 0x88
     TFLOAT m_fMinLOD;       // 0x8C

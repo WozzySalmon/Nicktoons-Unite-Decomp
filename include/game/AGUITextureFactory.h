@@ -25,7 +25,7 @@ public:
 class TTextureFactoryHALView {
 public:
     TUINT8 m_aUnk00[8]; // 0x0
-    TINT m_iUnk8; // 0x8: default texture
+    TINT m_iDefaultTexture; // 0x8: default texture
 
     static TTextureFactoryHALView *ms_pSingleton __asm__("g_pTextureFactory");
 };

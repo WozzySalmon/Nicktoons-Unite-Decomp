@@ -311,7 +311,7 @@ void AIceCube::SpawnShards()
             TVector4 oZero = TVector4::VEC_ZERO;
             // fn_7F16D5C4 made an AProjectileDebris (type 7).
             ((AProjectileDebris *)pProjectile)->SetModel(TString8("fx_iceshred"), oProjectileScale, oZero);
-            pProjectile->m_pUnk40 = this;
+            pProjectile->m_pShooter = this;
         }
         oScale = oBaseScale;
     }

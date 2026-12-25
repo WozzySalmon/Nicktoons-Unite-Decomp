@@ -60,14 +60,14 @@ extern TPString8 g_strTime __asm__("g_strTime");
 AAnimatableObjectManager::AAnimatableObjectManager()
 {
     m_iPaused = 0;
-    m_pTrb18 = TNULL;
-    m_pMain1C = TNULL;
+    m_pDataTRB = TNULL;
+    m_pData = TNULL;
 }
 
 AAnimatableObjectManager::~AAnimatableObjectManager()
 {
-    m_oList04.DeleteAll();
-    m_oList0C.DeleteAll();
+    m_oObjects.DeleteAll();
+    m_oTypes.DeleteAll();
 }
 
 // The model types folder (nothing left in the code reads it).
@@ -76,9 +76,9 @@ const TCHAR *g_szModelTypesFolder __asm__("g_szModelTypesFolder") = "data\\model
 TBOOL AAnimatableObjectManager::Init(const TCHAR *a_szFile)
 {
     if (a_szFile) {
-        m_pTrb18 = new TTRB;
-        if (m_pTrb18->Load(a_szFile, 0) == TTRB::ERROR_OK)
-            m_pMain1C = (AAnimatableObjectManager::Data *)m_pTrb18->GetSymbolAddress("Main");
+        m_pDataTRB = new TTRB;
+        if (m_pDataTRB->Load(a_szFile, 0) == TTRB::ERROR_OK)
+            m_pData = (AAnimatableObjectManager::Data *)m_pDataTRB->GetSymbolAddress("Main");
     }
     return TTRUE;
 }
@@ -98,22 +98,22 @@ static TSTRIPPED const TCHAR *AAnimatableObjectManager_StrippedDumpString(TINT a
 
 void AAnimatableObjectManager::Shutdown()
 {
-    if (m_pTrb18) {
-        delete m_pTrb18;
-        m_pTrb18 = TNULL;
-        m_pMain1C = TNULL;
+    if (m_pDataTRB) {
+        delete m_pDataTRB;
+        m_pDataTRB = TNULL;
+        m_pData = TNULL;
     }
 }
 
 void AAnimatableObjectManager::DeleteTypes()
 {
-    m_oList0C.DeleteAll();
+    m_oTypes.DeleteAll();
 }
 
 AAnimatableObject *AAnimatableObjectManager::CreateObjectFromType(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2)
 {
     AAnimatableObject *pObject = new AAnimatableObject;
-    m_oList04.PushBack(pObject);
+    m_oObjects.PushBack(pObject);
     if (pObject->CreateFromType((AAnimatableObjectType *)a_pFound, a_iUnk1, a_iUnk2))
         AddBreakpoints(pObject);
     return pObject;
@@ -122,7 +122,7 @@ AAnimatableObject *AAnimatableObjectManager::CreateObjectFromType(void *a_pFound
 AAnimatableObject *AAnimatableObjectManager::CreateObjectFromModel(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2)
 {
     AAnimatableObject *pObject = new AAnimatableObject;
-    m_oList04.PushBack(pObject);
+    m_oObjects.PushBack(pObject);
     if (pObject->CreateFromModel(a_szName, a_iUnk1, a_iUnk2))
         AddBreakpoints(pObject);
     return pObject;
@@ -130,28 +130,28 @@ AAnimatableObject *AAnimatableObjectManager::CreateObjectFromModel(const TCHAR *
 
 void AAnimatableObjectManager::AddBreakpoints(AAnimatableObject *a_pObject)
 {
-    if (m_pMain1C == TNULL)
+    if (m_pData == TNULL)
         return;
     TString8 *pName = a_pObject->GetModelRef()->GetModelName();
-    for (TINT i = 0; i < m_pMain1C->m_iCount; i++) {
-        if (pName->CompareNoCase(m_pMain1C->m_pEntries[i].m_szModel, -1) != 0)
+    for (TINT i = 0; i < m_pData->m_iCount; i++) {
+        if (pName->CompareNoCase(m_pData->m_pEntries[i].m_szModel, -1) != 0)
             continue;
-        ANamedAnimation *pAnimation = a_pObject->m_oAnimations.GetNamedAnimationSet()->FindByExportedName(m_pMain1C->m_pEntries[i].m_szAnimation);
+        ANamedAnimation *pAnimation = a_pObject->m_oAnimations.GetNamedAnimationSet()->FindByExportedName(m_pData->m_pEntries[i].m_szAnimation);
         if (pAnimation == TNULL)
             continue;
         TBOOL bFound = TFALSE;
         for (TINT j = 0; j < pAnimation->m_oBreakpoints.Size(); j++) {
             AAnimationBreakpointSound *pBreakpoint = (AAnimationBreakpointSound *)pAnimation->m_oBreakpoints.At(j);
             if (pBreakpoint->GetClass() == &AAnimationBreakpointSound::ms_oClass &&
-                pBreakpoint->m_iSoundId == m_pMain1C->m_pEntries[i].m_iSound &&
-                pBreakpoint->m_fTime == m_pMain1C->m_pEntries[i].m_fTime) {
+                pBreakpoint->m_iSoundId == m_pData->m_pEntries[i].m_iSound &&
+                pBreakpoint->m_fTime == m_pData->m_pEntries[i].m_fTime) {
                 bFound = TTRUE;
                 break;
             }
         }
         if (bFound == TFALSE) {
             AAnimationBreakpoint *pBreakpoint = AAnimationBreakpoint::CreateBreakpoint(g_strSound, TTRUE);
-            static_cast<AAnimationBreakpointSound *>(pBreakpoint)->SetSound(m_pMain1C->m_pEntries[i].m_iSound, m_pMain1C->m_pEntries[i].m_fTime);
+            static_cast<AAnimationBreakpointSound *>(pBreakpoint)->SetSound(m_pData->m_pEntries[i].m_iSound, m_pData->m_pEntries[i].m_fTime);
             pAnimation->AddBreakpoint(pBreakpoint, a_pObject->GetModelRef()->GetSkeleton());
         }
     }
@@ -167,7 +167,7 @@ void AAnimatableObjectManager::DestroyObject(void *a_pObject)
 
 void *AAnimatableObjectManager::FindType(const TPString8 *a_pName)
 {
-    T2DList<AAnimatableObjectType>::Iterator it = m_oList0C.Begin(), end = m_oList0C.End();
+    T2DList<AAnimatableObjectType>::Iterator it = m_oTypes.Begin(), end = m_oTypes.End();
     while (it != end) {
         AAnimatableObjectType *pEntry = it;
         if (pEntry->m_strName == *a_pName)
@@ -180,14 +180,14 @@ void *AAnimatableObjectManager::FindType(const TPString8 *a_pName)
 void AAnimatableObjectManager::AddType(TFile *a_pFile, const TCHAR *a_szName)
 {
     AAnimatableObjectType *pEntry = new AAnimatableObjectType;
-    m_oList0C.PushBack(pEntry);
+    m_oTypes.PushBack(pEntry);
     pEntry->Load(a_pFile, a_szName);
 }
 
 void AAnimatableObjectManager::RemoveAllTypes()
 {
-    while (!m_oList0C.IsEmpty()) {
-        AAnimatableObjectType *pEntry = m_oList0C.PopBack();
+    while (!m_oTypes.IsEmpty()) {
+        AAnimatableObjectType *pEntry = m_oTypes.PopBack();
         if (pEntry)
             delete pEntry;
     }
@@ -197,7 +197,7 @@ void AAnimatableObjectManager::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iPaused != 0)
         return;
-    T2DList<AAnimatableObject>::Iterator it = m_oList04.Begin(), end = m_oList04.End();
+    T2DList<AAnimatableObject>::Iterator it = m_oObjects.Begin(), end = m_oObjects.End();
     while (it != end) {
         AAnimatableObject *pObject = it;
         pObject->Update(a_fDeltaTime);

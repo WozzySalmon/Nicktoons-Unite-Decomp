@@ -13,7 +13,7 @@
 // --- AUpgradeSavePanel ---
 
 AUpgradeSavePanel::AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk)
-    : AUpgradePanel(a_pState), m_iUnk50(13), m_iSaveSlot(g_oTheApp.m_iSaveSlot), m_iUnk94(0), m_iUnk98(a_iUnk),
+    : AUpgradePanel(a_pState), m_iPanelAnswer(13), m_iSaveSlot(g_oTheApp.m_iSaveSlot), m_iUnk94(0), m_iSucceeded(a_iUnk),
       m_pSaveState(TNULL), m_iAnswer(0)
 {
     OpenSaveState();
@@ -37,7 +37,7 @@ void AUpgradeSavePanel::Tick(TFLOAT a_fDeltaTime)
         if (m_iAnswer == 1) {
             m_pState->OnAnswer(7);
         } else {
-            m_pState->OnAnswer(m_iUnk98 != 0 ? 6 : 7);
+            m_pState->OnAnswer(m_iSucceeded != 0 ? 6 : 7);
         }
     }
 }
@@ -57,5 +57,5 @@ TBOOL AUpgradeSavePanel::ProcessCommand(TINT a_iCommand, const TInputInterface::
 
 TINT AUpgradeSavePanel::GetAnswer()
 {
-    return m_iUnk50;
+    return m_iPanelAnswer;
 }

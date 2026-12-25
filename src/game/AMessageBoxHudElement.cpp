@@ -247,16 +247,16 @@ void AMessageBoxHudElement::LayOutFrame()
     vTopRight = vPos + TVector2(fWidth * 0.5f + pData->m_pMessageBox->m_fPaddingRight,
                                 -pData->m_pMessageBox->m_fUnk18);
     vBottomLeft = vPos + TVector2((-fWidth * 0.5f - pData->m_pMessageBox->m_fPaddingLeft) *
-                                      pData->m_pMessageBox->m_fUnk2C,
+                                      pData->m_pMessageBox->m_fBottomCornerScale,
                                   fHeight + pData->m_pMessageBox->m_fTop);
     vBottomRight = vPos + TVector2((fWidth * 0.5f + pData->m_pMessageBox->m_fPaddingRight) *
-                                       pData->m_pMessageBox->m_fUnk2C,
+                                       pData->m_pMessageBox->m_fBottomCornerScale,
                                    fHeight + pData->m_pMessageBox->m_fTop);
 
     m_oFrame.m_oBack.m_vPosition.x = 0.0f;
     m_oFrame.m_oBack.m_vPosition.y = 0.0f;
 
-    TVector2 *pPositions = (TVector2 *)m_oFrame.m_oBack.m_pElement->m_pFloats54;
+    TVector2 *pPositions = (TVector2 *)m_oFrame.m_oBack.m_pElement->m_pVertices;
     TVector2 v0 = vTopLeft + TVector2(-pData->m_pMessageBox->m_fTopOverhangX,
                                       -pData->m_pMessageBox->m_fTopOverhangY);
     TVector2 v1 = vTopRight + TVector2(pData->m_pMessageBox->m_fTopOverhangX,
@@ -271,7 +271,7 @@ void AMessageBoxHudElement::LayOutFrame()
     pPositions[3] = v3;
 
     T2GUITextureSection *pSection = m_oFrame.m_oBack.m_pSection;
-    TFLOAT *pUVs = m_oFrame.m_oBack.m_pElement->m_pFloats58;
+    TFLOAT *pUVs = m_oFrame.m_oBack.m_pElement->m_pUVs;
     pUVs[0] = pSection->m_fU0;
     pUVs[1] = pSection->m_fV0;
     pUVs[2] = pSection->m_fU1;

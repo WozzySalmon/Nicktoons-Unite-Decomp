@@ -17,10 +17,10 @@ public:
     TFLOAT m_fDroppedMineRange;       // 0xC: projectile speeds
     TFLOAT m_fMineRadius;      // 0x10: the mine's search radius
     TFLOAT m_fMineThrowSpeed;      // 0x14
-    TFLOAT m_fUnk18;      // 0x18
-    TFLOAT m_fUnk1C;      // 0x1C
+    TFLOAT m_fMineDropScale;      // 0x18
+    TFLOAT m_fMineSpeedScale;      // 0x1C
     TFLOAT m_fMineGravity;      // 0x20: the mine's roll speed
-    TFLOAT m_fUnk24;      // 0x24
+    TFLOAT m_fAttackCountdown;      // 0x24
 };
 
 class APopperData {

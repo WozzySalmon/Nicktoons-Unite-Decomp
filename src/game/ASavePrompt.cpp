@@ -8,7 +8,7 @@ ASavePrompt::ASavePrompt(TINT *a_pAnswer, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pAnswerAC = a_pAnswer;
-    m_pMemoryB0 = a_pMemory;
+    m_pSaveFile = a_pMemory;
 }
 
 void ASavePrompt::OnRemoval()

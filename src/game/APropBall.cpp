@@ -31,10 +31,10 @@ APropBall::APropBall()
 
 APropBall::~APropBall()
 {
-    AAnimatableObjectView *pD0 = (AAnimatableObjectView *)m_pAnimD0;
+    AAnimatableObjectView *pD0 = (AAnimatableObjectView *)m_pAnimatable;
     if (pD0) {
         g_pAnimatableObjectManager->DestroyObject(pD0);
-        m_pAnimD0 = TNULL;
+        m_pAnimatable = TNULL;
     }
     if (m_oRef258) {
         AModelInstance *pModel = m_oRef258.Get();
@@ -52,10 +52,10 @@ void APropBall::CreateCollision()
 {
     if (!m_pCollision) {
         m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, g_uiCharacterCollisionFlags);
-        TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
+        TUINT32 iSet = (TUINT32)m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = *GetHalfSize();
@@ -68,18 +68,18 @@ void APropBall::CreateModel(TPString8 &a_rName)
     AAnimatableObjectManagerView *pTable = g_pAnimatableObjectManager;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
-        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
+        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
     else
-        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk254, 0);
-    SetAnimatable(m_pAnimD0);
-    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
+        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk254, 0);
+    SetAnimatable(m_pAnimatable);
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
 }
 
 void APropBall::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    if (m_pAnimD0)
-        m_pAnimD0->SetVisible(a_iUnk);
+    if (m_pAnimatable)
+        m_pAnimatable->SetVisible(a_iUnk);
 }
 
 void APropBall::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

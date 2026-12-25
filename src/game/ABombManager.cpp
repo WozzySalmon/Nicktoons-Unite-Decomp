@@ -19,7 +19,7 @@
 ABombManager::ABombManager()
 {
     m_oArray8.m_iCount = 0;
-    m_oArray18.m_iCount = 0;
+    m_oBombs.m_iCount = 0;
     CreateBombs();
 }
 
@@ -41,7 +41,7 @@ void ABombManager::CreateBombs()
 void ABombManager::ClearBombs()
 {
     ClearEntities(&m_oArray8);
-    ClearEntities(&m_oArray18);
+    ClearEntities(&m_oBombs);
 }
 
 APropBomb *ABombManager::TakeBomb()
@@ -51,7 +51,7 @@ APropBomb *ABombManager::TakeBomb()
 
     APropBomb *pBomb = (APropBomb *)*GetLastEntity(&m_oArray8);
     PopEntity(&m_oArray8);
-    PushEntity(&m_oArray18, &pBomb);
+    PushEntity(&m_oBombs, &pBomb);
     return pBomb;
 }
 
@@ -59,11 +59,11 @@ void ABombManager::ReturnBomb(APropBomb *a_pBomb)
 {
     a_pBomb->Deactivate();
 
-    ABombArray::Iterator it = m_oArray18.Begin();
-    ABombArray::Iterator itEnd = m_oArray18.End();
+    ABombArray::Iterator it = m_oBombs.Begin();
+    ABombArray::Iterator itEnd = m_oBombs.End();
     for (; it != itEnd; ++it) {
         if ((*it)->m_iBombIndex == a_pBomb->m_iBombIndex) {
-            m_oArray18.Remove(it);
+            m_oBombs.Remove(it);
             break;
         }
     }

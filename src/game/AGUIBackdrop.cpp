@@ -64,7 +64,7 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
             pMaterial->SetBlendMode(6);
             m_apPictures[iTile]->m_pMaterial = pMaterial;
             TFLOAT fV = 1.0f;
-            TVector2 *pUVs = (TVector2 *)m_apPictures[iTile]->m_pFloats58;
+            TVector2 *pUVs = (TVector2 *)m_apPictures[iTile]->m_pUVs;
             if (iRow > 0)
                 fV = 0.75f;
             pUVs[0].Set(0.0f, 0.0f);
@@ -77,7 +77,7 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
             TFLOAT fRight = iRight;
             TINT iBottom = iY + iHeight;
             TFLOAT fBottom = iBottom;
-            TVector2 *pPositions = (TVector2 *)m_apPictures[iTile]->m_pFloats54;
+            TVector2 *pPositions = (TVector2 *)m_apPictures[iTile]->m_pVertices;
             pPositions[0].Set(fLeft, fTop);
             pPositions[1].Set(fRight, fTop);
             pPositions[2].Set(fLeft, fBottom);

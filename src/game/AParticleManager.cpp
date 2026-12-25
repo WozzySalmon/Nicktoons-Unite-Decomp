@@ -303,7 +303,7 @@ AParticleSettingsNode *AParticleLibraryNode::FindE(const TCHAR *a_szName)
 
 AParticleMaterialView *AParticleManager::GetDefinitionAt(TINT a_iIndex)
 {
-    TNodeList<AParticleMaterialNode>::Iterator it = m_oListD68.Begin();
+    TNodeList<AParticleMaterialNode>::Iterator it = m_oMaterials.Begin();
     for (TINT i = 0; i < a_iIndex; i++)
         it++;
     return it->m_pObj;
@@ -312,7 +312,7 @@ AParticleMaterialView *AParticleManager::GetDefinitionAt(TINT a_iIndex)
 AParticleLibraryNode *AParticleManager::FindLibraryEntry(const TCHAR *a_szName)
 {
     TNodeList<AParticleLibraryNode>::Iterator it;
-    for (it = m_oListB24.Begin(); it != m_oListB24.End(); it++) {
+    for (it = m_oLibraries.Begin(); it != m_oLibraries.End(); it++) {
         if (it->m_strName.CompareNoCase(a_szName, -1) == 0)
             return it;
     }
@@ -321,7 +321,7 @@ AParticleLibraryNode *AParticleManager::FindLibraryEntry(const TCHAR *a_szName)
 
 AParticleLibraryNode *AParticleManager::GetLibraryEntryAt(TINT a_iIndex)
 {
-    TNodeList<AParticleLibraryNode>::Iterator it = m_oListB24.Begin();
+    TNodeList<AParticleLibraryNode>::Iterator it = m_oLibraries.Begin();
     for (TINT i = 0; i < a_iIndex; i++)
         it++;
     return it;
@@ -330,7 +330,7 @@ AParticleLibraryNode *AParticleManager::GetLibraryEntryAt(TINT a_iIndex)
 TINT AParticleManager::FindDefinition(const TCHAR *a_szName)
 {
     TNodeList<AParticleMaterialNode>::Iterator it;
-    for (it = m_oListD68.Begin(); it != m_oListD68.End(); it++) {
+    for (it = m_oMaterials.Begin(); it != m_oMaterials.End(); it++) {
         if (it->m_strName.CompareNoCase(a_szName, -1) == 0)
             return (TINT)it->m_pObj;
     }
@@ -346,7 +346,7 @@ ATextureLibrary *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMate
     ATextureLibrary *pTexture = ATextureLibraryManager::ms_pSingleton->FindTexture((const TCHAR *)oName);
     TINT iTexture = (TINT)pTexture->m_pTexture;
     if (iTexture == 0)
-        iTexture = TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
+        iTexture = TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
     (*a_ppMaterial)->m_iNumTex = 1;
     (*a_ppMaterial)->m_pTextures[0] = (TTexture *)iTexture;
     if (pTexture)
@@ -367,7 +367,7 @@ AParticleSystemView *AParticleManager::TakeEffect(const TCHAR *a_szName, const T
             if (pE)
                 pC->m_pObj->V19(pE);
         }
-        m_oListC34.InsertTail(pC);
+        m_oUpdatedSystems.InsertTail(pC);
         return pC->m_pObj;
     }
     return TNULL;
@@ -421,9 +421,9 @@ void AParticleManager::CreateMeshes()
 {
     TINT i;
     ASysShader *pShader = ASysShader::ms_pSingleton;
-    if (m_oListA14.Count() > g_iMaxFreeParticleMeshes) {
-        while (m_oListA14.Count() > g_iMaxFreeParticleMeshes) {
-            AParticleMeshNode *pNode = m_oListA14.RemoveHead();
+    if (m_oFreeMeshes.Count() > g_iMaxFreeParticleMeshes) {
+        while (m_oFreeMeshes.Count() > g_iMaxFreeParticleMeshes) {
+            AParticleMeshNode *pNode = m_oFreeMeshes.RemoveHead();
             if (pNode)
                 delete pNode;
         }
@@ -433,16 +433,16 @@ void AParticleManager::CreateMeshes()
         // Island's (TParticleSystem::CreateMeshes).
         TINT iMaxVerts = 64;
         TINT iMaxIndices = 96;
-        for (i = m_oListA14.Count(); i < g_iMaxFreeParticleMeshes; i++) {
+        for (i = m_oFreeMeshes.Count(); i < g_iMaxFreeParticleMeshes; i++) {
             AParticleMeshNode *pNode = new AParticleMeshNode;
             pNode->m_pMesh = pShader->CreateMesh(TNULL);
             if (pNode->m_pMesh) {
                 if (pNode->m_pMesh->CreatePools((ASysMesh::FLAGS)0x64, MeshSize(iMaxVerts), MeshSize(iMaxIndices)) == TTRUE) {
-                    if (i >= m_oListD68.Count())
+                    if (i >= m_oMaterials.Count())
                         pNode->m_pMesh->m_pMaterial = (TMaterial *)GetDefinitionAt(0);
                     else
                         pNode->m_pMesh->m_pMaterial = (TMaterial *)GetDefinitionAt(i);
-                    m_oListA14.InsertHead(pNode);
+                    m_oFreeMeshes.InsertHead(pNode);
                     continue;
                 }
                 ASysMesh *pMesh = pNode->m_pMesh;
@@ -460,10 +460,10 @@ void AParticleManager::CreateMeshes()
     if (m_oDefinitionNodes.m_pValue == TNULL) {
         TINT iTotal = 0;
         TINT iNode = 0;
-        for (i = 0; i < m_oListB24.Count(); i++)
+        for (i = 0; i < m_oLibraries.Count(); i++)
             iTotal += GetLibraryEntryAt(i)->m_iObjects;
         m_oDefinitionNodes.m_pValue = new AParticleDefinitionNode[iTotal];
-        for (i = 0; i < m_oListB24.Count(); i++) {
+        for (i = 0; i < m_oLibraries.Count(); i++) {
             AParticleLibraryNode *pEntry = GetLibraryEntryAt(i);
             if (pEntry->m_iObjects != 0) {
                 for (TINT j = 0; j < pEntry->m_iObjects; j++) {
@@ -484,28 +484,28 @@ void AParticleManager::ClearLibrary()
 {
     TNodeList<AParticleDefinitionNode>::Iterator it;
     TNodeList<AParticleDefinitionNode>::Iterator next;
-    for (it = m_oListC34.Begin(); it != m_oListC34.End(); it = next) {
+    for (it = m_oUpdatedSystems.Begin(); it != m_oUpdatedSystems.End(); it = next) {
         next = it;
         next++;
         AParticleDefinitionNode *pNode = it;
-        m_oListC34.Remove(pNode);
+        m_oUpdatedSystems.Remove(pNode);
         ReturnEffect(pNode);
     }
-    for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
+    for (it = m_oOtherSystems.Begin(); it != m_oOtherSystems.End(); it = next) {
         next = it;
         next++;
         AParticleDefinitionNode *pNode = it;
-        m_oListC44.Remove(pNode);
+        m_oOtherSystems.Remove(pNode);
         ReturnEffect(pNode);
     }
     if (m_oDefinitionNodes.m_pValue) {
-        for (TINT i = 0; i < m_oListB24.Count(); i++)
+        for (TINT i = 0; i < m_oLibraries.Count(); i++)
             GetLibraryEntryAt(i)->m_oListC.RemoveAll();
         if (m_oDefinitionNodes.m_pValue)
             delete[] (AParticleDefinitionNode *)m_oDefinitionNodes.m_pValue;
         m_oDefinitionNodes.m_pValue = TNULL;
     }
-    m_oListA14.DeleteAll();
+    m_oFreeMeshes.DeleteAll();
 }
 
 // Loads an effect file: its "Main" symbol is the table of properties.
@@ -563,7 +563,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
         pNode->m_pObj = (AParticleMaterialView *)pMaterial;
         pNode->m_strName.Copy(*(const TString8 *)strName);
         pNode->m_pRef = (AParticleTextureRefView *)pTexture;
-        m_oListD68.InsertHead(pNode);
+        m_oMaterials.InsertHead(pNode);
     }
 
     AParticleSystemTypes oTypes;
@@ -581,7 +581,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
             pEntry->m_ppObjects = new AParticleSystemView *[pEntry->m_iObjects];
             for (TINT i = 0; i < pEntry->m_iObjects; i++)
                 pEntry->m_ppObjects[i] = (AParticleSystemView *)pType->Create();
-            m_oListB24.InsertTail(pEntry);
+            m_oLibraries.InsertTail(pEntry);
         }
         AParticleSettingsNode *pSettings = (AParticleSettingsNode *)pType->CreateSettings();
         if (pSettings) {
@@ -601,9 +601,9 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
 // Deletes the list of effects, the library and the list of definitions.
 void AParticleManager::Clear()
 {
-    m_oListD68.DeleteAll();
+    m_oMaterials.DeleteAll();
     ClearLibrary();
-    m_oListB24.DeleteAll();
+    m_oLibraries.DeleteAll();
 }
 
 // The batch of the effect drawn with a_pMaterial, with room for
@@ -618,19 +618,19 @@ AParticleQuadBatch *AParticleManager::GetBatch(TUINT a_uiMinVertices, TUINT a_ui
             return pBatch;
         pBatch->End();
     }
-    if (!pBatch->HasMesh() && m_oListA14.Count() > 0) {
+    if (!pBatch->HasMesh() && m_oFreeMeshes.Count() > 0) {
         AParticleMeshNode *pNode;
-        TNodeList<AParticleMeshNode>::Iterator it = m_oListA14.Begin();
-        for (; it != m_oListA14.End(); it++) {
+        TNodeList<AParticleMeshNode>::Iterator it = m_oFreeMeshes.Begin();
+        for (; it != m_oFreeMeshes.End(); it++) {
             if (it->m_pMesh->m_uiMaxVertices >= a_uiMinVertices) {
-                pNode = m_oListA14.Remove(it);
-                m_oListA4.InsertTail(pNode);
+                pNode = m_oFreeMeshes.Remove(it);
+                m_oUsedMeshes.InsertTail(pNode);
                 pBatch->Begin(pNode->m_pMesh, (TMaterial *)a_pMaterial);
                 return pBatch;
             }
         }
-        pNode = m_oListA14.RemoveTail();
-        m_oListA4.InsertTail(pNode);
+        pNode = m_oFreeMeshes.RemoveTail();
+        m_oUsedMeshes.InsertTail(pNode);
         pBatch->Begin(pNode->m_pMesh, (TMaterial *)a_pMaterial);
         return pBatch;
     }
@@ -640,7 +640,7 @@ AParticleQuadBatch *AParticleManager::GetBatch(TUINT a_uiMinVertices, TUINT a_ui
 AParticleMaterialNode *AParticleManager::FindDefinitionNode(AParticleMaterialView *a_pObj)
 {
     TNodeList<AParticleMaterialNode>::Iterator it;
-    for (it = m_oListD68.Begin(); it != m_oListD68.End(); it++) {
+    for (it = m_oMaterials.Begin(); it != m_oMaterials.End(); it++) {
         if (it->m_pObj == a_pObj)
             return it;
     }
@@ -739,27 +739,27 @@ TINT AParticleManager::UpdateEffects()
 {
     if (m_fPendingTime == 0.0f)
         return 1;
-    if (m_oListC34.Count() <= 0) {
+    if (m_oUpdatedSystems.Count() <= 0) {
         m_fPendingTime = 0.0f;
         return 1;
     }
-    TNodeList<AParticleDefinitionNode>::Iterator it = m_oListC34.Begin();
+    TNodeList<AParticleDefinitionNode>::Iterator it = m_oUpdatedSystems.Begin();
     TNodeList<AParticleDefinitionNode>::Iterator next;
-    for (; it != m_oListC34.End(); it = next) {
+    for (; it != m_oUpdatedSystems.End(); it = next) {
         next = it;
         next++;
         if (!it->m_pObj->V13(m_fPendingTime)) {
             AParticleDefinitionNode *pNode = it;
-            m_oListC34.Remove(pNode);
+            m_oUpdatedSystems.Remove(pNode);
             ReturnEffect(pNode);
         }
     }
-    for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
+    for (it = m_oOtherSystems.Begin(); it != m_oOtherSystems.End(); it = next) {
         next = it;
         next++;
         if (!it->m_pObj->V13(m_fPendingTime)) {
             AParticleDefinitionNode *pNode = it;
-            m_oListC44.Remove(pNode);
+            m_oOtherSystems.Remove(pNode);
             ReturnEffect(pNode);
         }
     }
@@ -773,7 +773,7 @@ void AParticleManager::SetLimits(TINT a_iUnk)
     // Summed up from 0 (a plain assignment gives the count another register;
     // the step from 0 leaves no instruction).
     g_iMaxFreeParticleMeshes = 0;
-    g_iMaxFreeParticleMeshes += m_oListD68.Count();
+    g_iMaxFreeParticleMeshes += m_oMaterials.Count();
     g_fFullDetailShare = 0.7f;
     g_iMaxParticlesPerEmitter = 2000;
 }
@@ -799,7 +799,7 @@ void AParticleManager::Update()
     TFLOAT fFull = g_fFullDetailShare;
     TFLOAT fScale = 1.0f / fFull;
     TNodeList<AParticleDefinitionNode>::Iterator it;
-    for (it = m_oListC34.Begin(); it != m_oListC34.End(); it++) {
+    for (it = m_oUpdatedSystems.Begin(); it != m_oUpdatedSystems.End(); it++) {
         AParticleSystemView *pObj = it->m_pObj;
         if (!pObj->V8()) {
             pObj->V4(0);
@@ -825,24 +825,24 @@ void AParticleManager::Update()
     }
     TNodeList<AParticleMaterialNode>::Iterator itD;
     TNodeList<AParticleDefinitionNode>::Iterator itC;
-    for (itD = m_oListD68.Begin(); itD != m_oListD68.End(); itD++) {
-        for (itC = m_oListC34.Begin(); itC != m_oListC34.End(); itC++) {
+    for (itD = m_oMaterials.Begin(); itD != m_oMaterials.End(); itD++) {
+        for (itC = m_oUpdatedSystems.Begin(); itC != m_oUpdatedSystems.End(); itC++) {
             if (itD->m_pObj == itC->m_pObj->m_pOwner)
                 itC->m_pObj->V14();
         }
         if (itD->m_oBatch.HasMesh() == TTRUE)
             itD->m_oBatch.End();
     }
-    m_oListA14.InsertListTail(m_oListA4);
+    m_oFreeMeshes.InsertListTail(m_oUsedMeshes);
 }
 
 // Takes every running effect back into its home list.
 void AParticleManager::StopAllEffects()
 {
-    while (!m_oListC44.IsEmpty())
-        ReturnEffect(m_oListC44.RemoveHead());
-    while (!m_oListC34.IsEmpty())
-        ReturnEffect(m_oListC34.RemoveHead());
+    while (!m_oOtherSystems.IsEmpty())
+        ReturnEffect(m_oOtherSystems.RemoveHead());
+    while (!m_oUpdatedSystems.IsEmpty())
+        ReturnEffect(m_oUpdatedSystems.RemoveHead());
 }
 
 AParticle *AParticleManager::TakeParticle()

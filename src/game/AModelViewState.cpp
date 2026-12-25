@@ -89,7 +89,7 @@ void AModelViewState::OnInsertion()
         T2DynamicVector<TString8> oNames(&g_oGlobalAllocator, 2, 2);
         AModelNameList oTerrain;
         oNames.Append(TString8("worldmodel"));
-        oTerrain.m_pNameVector08 = &oNames;
+        oTerrain.m_pNameVector = &oNames;
         ATerrainInterface::GetSingleton()->LoadSections(&oTerrain);
         TFile::Destroy(pFile);
     }

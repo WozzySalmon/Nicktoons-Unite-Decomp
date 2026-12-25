@@ -117,11 +117,11 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iBone404 = oModel->GetBone(TString8("ch_r_locator", TNULL));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->BlendToState(m_iGruntType, 0.0f);
     }
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
@@ -139,7 +139,7 @@ ASyndicateGrunt::~ASyndicateGrunt()
 // units share; it takes the entity as ANTWorldEntityAnimated).
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 void *ASyndicateGrunt::CreateBehaviour()
@@ -272,22 +272,22 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
     case 0x21:
-        if (m_pAnimD0->IsPlayingAnimation(s_strShockSG.m_oString) == 0) {
+        if (m_pAnimatable->IsPlayingAnimation(s_strShockSG.m_oString) == 0) {
             if (GetPossessed() == 1) {
                 m_oComponents.m_pMotor->StopImmediate();
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
-            m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
-            SetStateTimeOut(m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fDuration);
+            m_pAnimatable->PlayAnimation(s_strShockSG.m_oString);
+            SetStateTimeOut(m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fDuration);
         }
         break;
     case 0x22:
-        if (m_pAnimD0->IsPlayingAnimation(s_strSparkSG.m_oString) == 0) {
+        if (m_pAnimatable->IsPlayingAnimation(s_strSparkSG.m_oString) == 0) {
             if (m_iPossessed == 1) {
                 m_oComponents.m_pMotor->StopImmediate();
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
-            m_pAnimD0->PlayAnimation(s_strSparkSG.m_oString);
+            m_pAnimatable->PlayAnimation(s_strSparkSG.m_oString);
         }
         break;
     case 0x83:
@@ -315,12 +315,12 @@ void ASyndicateGrunt::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 2) {
         m_fIdleDelay -= a_fDeltaTime;
-        if (m_fIdleDelay <= 0.0f && m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0) {
-            m_pAnimD0->PlayAnimation(s_strIdle2SG.m_oString);
+        if (m_fIdleDelay <= 0.0f && m_pAnimatable->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0) {
+            m_pAnimatable->PlayAnimation(s_strIdle2SG.m_oString);
             m_fIdleDelay = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(3.0f, 7.0f);
-        } else if (m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0 &&
-                   m_pAnimD0->IsPlayingAnimation(s_strIdleLpSG.m_oString) == 0) {
-            m_pAnimD0->PlayAnimation(s_strIdleLpSG.m_oString);
+        } else if (m_pAnimatable->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0 &&
+                   m_pAnimatable->IsPlayingAnimation(s_strIdleLpSG.m_oString) == 0) {
+            m_pAnimatable->PlayAnimation(s_strIdleLpSG.m_oString);
         }
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
@@ -352,7 +352,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         m_pBomb = AProjectileManager::ms_pSingleton->Fire(0, vStart, vVelocity);
         if (m_pBomb != TNULL) {
             m_fBombHoldTime = 0.0f;
-            m_pBomb->m_pUnk40 = pChar;
+            m_pBomb->m_pShooter = pChar;
             m_pBomb->SetBone(m_iBone404);
         }
     } else if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
@@ -388,7 +388,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
     } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         ANTWorldEntityAnimated *pAnimated = this;
-        if (pAnimated->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
+        if (pAnimated->m_pAnimatable->m_oAnimations.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);

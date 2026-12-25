@@ -19,7 +19,7 @@ public:
     TUINT8 m_aUnk420[0x850 - 0x420]; // 0x420..0x84F
     void *m_pUnk850;                 // 0x850
     TUINT8 m_aUnk854[0x4];           // 0x854..0x857
-    TFLOAT m_fUnk858;                // 0x858: 0 while the barrier is inactive
+    TFLOAT m_fBarrierTime;                // 0x858: 0 while the barrier is inactive
 };
 
 #endif

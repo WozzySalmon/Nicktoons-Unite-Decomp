@@ -56,8 +56,8 @@ APropBreakable::APropBreakable()
 APropBreakable::~APropBreakable()
 {
     m_oVec270.Clear();
-    if (m_pAnimD0 != TNULL && m_pBreakAnimation != 0) {
-        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pBreakAnimation);
+    if (m_pAnimatable != TNULL && m_pBreakAnimation != 0) {
+        m_pAnimatable->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pBreakAnimation);
         delete m_pBreakAnimation;
     }
 }
@@ -215,10 +215,10 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
     if (iState == 1) {
         if (m_pBreakAnimation != 0) {
             if (m_iPreviousBreakRequested == 0) {
-                m_pAnimD0->PlayAnimation(g_strAnimShake);
+                m_pAnimatable->PlayAnimation(g_strAnimShake);
                 m_iPreviousBreakRequested = iState;
             }
-            TBOOL bReady = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
+            TBOOL bReady = m_pAnimatable->m_oAnimations.GetMainAnimation() != TNULL;
             if (!bReady) {
                 Break();
                 DropPickup();
@@ -248,10 +248,10 @@ void APropBreakable::ResetPickupState()
 
 void APropBreakable::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pBreakAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
-    if (m_pBreakAnimation->Create(&g_strAnimShake, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pBreakAnimation->Create(&g_strAnimShake, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pBreakAnimation);
     } else {
         delete m_pBreakAnimation;

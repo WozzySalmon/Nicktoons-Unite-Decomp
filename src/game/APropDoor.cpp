@@ -41,17 +41,17 @@ APropDoor::APropDoor()
 
 APropDoor::~APropDoor()
 {
-    if (m_pAnimD0) {
+    if (m_pAnimatable) {
         if (m_pOpenAnimation) {
             TRef<ANamedAnimationSet> oSet;
-            oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oSet = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pOpenAnimation);
         }
         if (m_pOpenAnimation)
             delete m_pOpenAnimation;
         if (m_pCloseAnimation) {
             TRef<ANamedAnimationSet> oSet;
-            oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oSet = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pCloseAnimation);
         }
         if (m_pCloseAnimation)
@@ -82,17 +82,17 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         oRef->SetMatrix(GetTransform());
     }
 
     if (m_iDoorState == 0) {
-        if (m_pAnimD0->IsAnimationDone(g_strAnimOpen) == 1) {
+        if (m_pAnimatable->IsAnimationDone(g_strAnimOpen) == 1) {
             m_iDoorState = 1;
             m_pPlaying = TNULL;
         }
     }
-    if (m_iDoorState == 2 && m_pAnimD0->IsAnimationDone(g_strAnimClose) == 1) {
+    if (m_iDoorState == 2 && m_pAnimatable->IsAnimationDone(g_strAnimClose) == 1) {
         m_iDoorState = 3;
         m_pPlaying = TNULL;
     }
@@ -114,7 +114,7 @@ void APropDoor::Open()
     if (m_bStayOpen == 0) {
         if (m_iDoorState == 1) {
             m_iDoorState = 2;
-            m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(g_strAnimClose);
+            m_pPlaying = (AToshiAnimationRef *)m_pAnimatable->PlayAnimation(g_strAnimClose);
         } else if (m_iDoorState == 0) {
             m_iDoorState = 2;
             PlayDoorAnimation(g_strAnimClose);
@@ -126,7 +126,7 @@ void APropDoor::Close()
 {
     if (m_iDoorState == 3) {
         m_iDoorState = 0;
-        m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(g_strAnimOpen);
+        m_pPlaying = (AToshiAnimationRef *)m_pAnimatable->PlayAnimation(g_strAnimOpen);
     } else if (m_iDoorState == 2) {
         m_iDoorState = 0;
         PlayDoorAnimation(g_strAnimOpen);
@@ -141,7 +141,7 @@ void APropDoor::CloseAtOnce()
 
 void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
 {
-    AAnimatableObject *pObject = m_pAnimD0;
+    AAnimatableObject *pObject = m_pAnimatable;
     AToshiAnimationRef *pAnimation = pObject->m_oAnimations.GetMainAnimation();
     TFLOAT fSpeed;
     if (pAnimation == TNULL) {
@@ -156,14 +156,14 @@ void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
     }
 
     pObject->KillAllAnimations();
-    m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(a_rName);
+    m_pPlaying = (AToshiAnimationRef *)m_pAnimatable->PlayAnimation(a_rName);
     m_pPlaying->SetTime(fSpeed);
     m_pPlaying->SetWeight(1.0f);
 }
 
 void APropDoor::FinishDoorAnimation()
 {
-    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimatable->m_oAnimations.GetMainAnimation();
     TFLOAT fTime;
     if (pAnimation == TNULL)
         fTime = 0.0f;
@@ -189,7 +189,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     TVector4 oDimensions;
     {
         TRef<AModelInstance> oRef;
-        oRef = m_pAnimD0->GetModelInstance();
+        oRef = m_pAnimatable->GetModelInstance();
         iGarageDoor = TStringManager::String8CompareNoCase(*oRef->GetModelName(), "dp_l2_garagedoor");
     }
 
@@ -204,7 +204,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
 
     TModel *pModel;
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimatable->GetModelRef());
         pModel = oRef->m_pSceneObject->m_pModelInstance->m_pModel;
     }
     // Doubles the radius the model is culled with.
@@ -218,15 +218,15 @@ TSTRIPPED TFLOAT APropDoor::UnkStripped2() { return -1.0f; }
 
 void APropDoor::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pOpenAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     m_pCloseAnimation = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
 
-    if (m_pOpenAnimation->Create(&g_strAnimOpen, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pOpenAnimation->Create(&g_strAnimOpen, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pOpenAnimation);
-    if (m_pCloseAnimation->Create(&g_strAnimClose, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pCloseAnimation->Create(&g_strAnimClose, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pCloseAnimation);
 }

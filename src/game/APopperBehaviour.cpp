@@ -62,7 +62,7 @@ void APopperBehaviour::SelectSchedule()
             APopperData *pTable = APopperData::ms_pSingleton;
             if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pRanges->m_fUnk8 * pTable->m_pRanges->m_fUnk8) {
                 iSchedule = 0x6E;
-                m_fCountdown = pTable->m_pTuning->m_fUnk24;
+                m_fCountdown = pTable->m_pTuning->m_fAttackCountdown;
             } else if (fDistSq >= pTable->m_pRanges->m_fUnk4 * pTable->m_pRanges->m_fUnk4) {
                 iSchedule = 0xD;
             } else if (fDistSq < pTable->m_pRanges->m_fUnk8 * pTable->m_pRanges->m_fUnk8) {

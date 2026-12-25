@@ -16,7 +16,7 @@ void APropFlyThroughTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
     a_pProperties->GetString(m_strCameraAnim, "CameraAnim");
-    a_pProperties->GetFloat(m_oUnk100.m_fDuration, "Duration");
+    a_pProperties->GetFloat(m_oStart.m_fDuration, "Duration");
     a_pProperties->GetString(m_strOnEndTarget, "OnEndTarget");
 }
 
@@ -37,7 +37,7 @@ void APropFlyThroughTrigger::StartFlyThrough()
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
     if (!bEmpty) {
         AGameStateController *pManager = AGameStateController::ms_pSingleton;
-        AFlyThroughState *pState = new AFlyThroughState(this, m_strCameraAnim, m_oUnk100.m_fDuration);
+        AFlyThroughState *pState = new AFlyThroughState(this, m_strCameraAnim, m_oStart.m_fDuration);
         pManager->PushState(pState);
     }
 }

@@ -126,7 +126,7 @@ void ASkinShaderHAL::EndFlush()
 }
 
 ASkinMaterialHAL::ASkinMaterialHAL()
-    : m_pOrderTable(TNULL), m_iUnk60(0)
+    : m_pOrderTable(TNULL), m_iMultiTexture(0)
 {
 }
 
@@ -203,7 +203,7 @@ void ASkinMaterialHAL::PreRender()
     TTexture *pLight0 = ppTextures[1];
     TTexture *pLight1 = ppTextures[2];
 
-    if (m_iUnk60 != 0) {
+    if (m_iMultiTexture != 0) {
         if (pLight0 != TNULL) {
             pLight0->SetWrap(0, 0);
             bLight0 = TTRUE;
@@ -246,7 +246,7 @@ void ASkinMaterialHAL::PreRender()
         }
     }
     else {
-        pTexture = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iUnk8;
+        pTexture = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
     }
 
     if (bLit) {
@@ -410,7 +410,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pPacket->m_pMaterial);
     ASkinMeshHAL *pMesh = static_cast<ASkinMeshHAL *>(pPacket->m_pMesh);
 
-    if (pMaterial->m_iUnk60 == 0) {
+    if (pMaterial->m_iMultiTexture == 0) {
         TBOOL bAlpha = TTRUE;
         if (!(pMaterial->m_Flags & 8))
             bAlpha = TFALSE;
@@ -442,7 +442,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         vDir.y = -(vDir.y * s_fLightDistance);
         vDir.z = -(vDir.z * s_fLightDistance);
 
-        if (pMaterial->m_iUnk60 != 0) {
+        if (pMaterial->m_iMultiTexture != 0) {
             Unk8003BC28(&oLight0, s_oLight0Colour);
             Unk8003BC28(&oLight1, s_oLight1Colour);
             Unk8003BC18(&oLight1, vDir.x, vDir.y, vDir.z);

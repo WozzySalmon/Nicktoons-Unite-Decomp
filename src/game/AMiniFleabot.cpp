@@ -93,11 +93,11 @@ AMiniFleabot::AMiniFleabot()
     FindComponent<AMotorComponent>()->SetMaxSpeed(6.0f);
     m_oEntityFlags.Set(2, TFALSE);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iGunBone = oModel->GetBone(TString8("ch_locator_gun"));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iFootBone = oModel->GetBone(TString8("c_r_foot"));
     }
     m_oEnemyFlags.Set(1, TFALSE);
@@ -114,7 +114,7 @@ AMiniFleabot::~AMiniFleabot()
 // expands with its own copy of the base pointer).
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 // Makes the bomb follow one of its owner's bones. Not an inline member of
@@ -301,8 +301,8 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
 
     switch (a_iUnk) {
     case 0x65: {
-        if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 0)
-            m_pAnimD0->PlayAnimation(g_strFleabotMissile);
+        if (m_pAnimatable->IsPlayingAnimation(g_strFleabotMissile) == 0)
+            m_pAnimatable->PlayAnimation(g_strFleabotMissile);
         TVector4 vGun;
         TVector4 vDirection;
         TMatrix44 oMatrix;
@@ -316,14 +316,14 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         m_pBomb = (AProjectileFleabotBomb *)AProjectileManager::ms_pSingleton->Fire(0x18, vGun, vDirection);
         if (m_pBomb != TNULL) {
             m_fAttackTime = 0.0f;
-            m_pBomb->m_pOwner40 = pChar;
+            m_pBomb->m_pShooter = pChar;
             FollowBone(m_pBomb, m_iGunBone);
         }
         return;
     }
     case 0x60:
-        if (m_pAnimD0->IsPlayingAnimation(g_strJumpUp) == 0)
-            m_pAnimD0->PlayAnimation(g_strJumpUp);
+        if (m_pAnimatable->IsPlayingAnimation(g_strJumpUp) == 0)
+            m_pAnimatable->PlayAnimation(g_strJumpUp);
         AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vJumpStart = m_vTranslation;
         m_iJumpsBack = 0;
@@ -331,12 +331,12 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         m_iJumping = 1;
         return;
     case 0x62:
-        if (m_pAnimD0->IsPlayingAnimation(g_strJumpDown) == 0)
-            m_pAnimD0->PlayAnimation(g_strJumpDown);
+        if (m_pAnimatable->IsPlayingAnimation(g_strJumpDown) == 0)
+            m_pAnimatable->PlayAnimation(g_strJumpDown);
         return;
     case 0x63: {
-        if (m_pAnimD0->IsPlayingAnimation(g_strJumpEnd) == 0)
-            m_pAnimD0->PlayAnimation(g_strJumpEnd);
+        if (m_pAnimatable->IsPlayingAnimation(g_strJumpEnd) == 0)
+            m_pAnimatable->PlayAnimation(g_strJumpEnd);
         m_iJumping = 0;
         TVector4 vFoot;
         TMatrix44 oMatrix;
@@ -362,19 +362,19 @@ void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 2:
         m_fAttackRunning -= a_fDeltaTime;
         if (m_fAttackRunning <= 0.0f) {
-            if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0) {
-                m_pAnimD0->PlayAnimation(g_strIdle1);
+            if (m_pAnimatable->IsPlayingAnimation(g_strIdle1) == 0) {
+                m_pAnimatable->PlayAnimation(g_strIdle1);
                 TFLOAT fMin = 2.0f;
                 TFLOAT fMax = 6.0f;
                 m_fAttackRunning = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
             }
-        } else if (m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+        } else if (m_pAnimatable->IsPlayingAnimation(g_strIdleLp) == 0) {
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         }
         return;
     case 0x65:
-        if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 1) {
-            AAnimatableObject *pAnim = m_pAnimD0;
+        if (m_pAnimatable->IsPlayingAnimation(g_strFleabotMissile) == 1) {
+            AAnimatableObject *pAnim = m_pAnimatable;
             pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pMiniFleabotData->m_pTuning->m_fMissileTime);
         }
         break;

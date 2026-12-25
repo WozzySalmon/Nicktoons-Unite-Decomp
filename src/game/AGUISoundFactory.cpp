@@ -31,7 +31,7 @@ TINT16 AGUISoundFactory::GetSoundID(const PPropertyName &a_rcName)
 {
     SoundArray::Iterator it = FindSound(m_oSounds, a_rcName);
     if (!(it == m_oSounds.End()))
-        return it->m_iUnkA;
+        return it->m_iSoundID;
     return -1;
 }
 
@@ -39,7 +39,7 @@ TINT16 AGUISoundFactory::Unknown_0x18(const PPropertyName &a_rcName)
 {
     SoundArray::Iterator it = FindSound(m_oSounds, a_rcName);
     if (!(it == m_oSounds.End()))
-        return it->m_iUnkA;
+        return it->m_iSoundID;
     return -1;
 }
 

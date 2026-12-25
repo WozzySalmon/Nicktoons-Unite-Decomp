@@ -9,7 +9,7 @@
 // passes its TObject at +0x18 as the owner of the hit notification.
 class APulseGrenadeTargetView : public ANTWorldEntity {
 public:
-    TINT m_iUnkD0; // 0xD0
+    TINT m_iAnimatable; // 0xD0
 };
 
 #endif

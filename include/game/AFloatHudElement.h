@@ -29,7 +29,7 @@ class AFloatingScore {
 public:
     TFLOAT m_fUnk00;          // 0x0
     TFLOAT m_fUnk04;          // 0x4
-    TUINT32 m_uiColour08;     // 0x8: alpha, red, green, blue
+    TUINT32 m_uiColour;     // 0x8: alpha, red, green, blue
     const TWCHAR *m_pwzUnk0C; // 0xC
     struct Screen {
         TINT16 m_iScreenX; // 0x0

@@ -43,7 +43,7 @@ APropGoddard::APropGoddard()
 
 APropGoddard::~APropGoddard()
 {
-    AAnimatableObject *pAnimD0 = m_pAnimD0;
+    AAnimatableObject *pAnimD0 = m_pAnimatable;
     for (TINT i = 0; i < 6; i++) {
         if (pAnimD0 && m_apAnimation170[i]) {
             pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_apAnimation170[i]);
@@ -115,24 +115,24 @@ void APropGoddard::SetGoddardState(TINT a_iState)
 {
     switch (a_iState) {
     case 0:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);
+        m_pAnimatable->PlayAnimation(m_apAnimation170[0]->m_oName);
         m_fTimer18C = 0.2f;
         break;
     case 1:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[1]->m_oName);
+        m_pAnimatable->PlayAnimation(m_apAnimation170[1]->m_oName);
         m_fTimer18C = m_apAnimation170[1]->m_fDuration;
         break;
     case 2:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[2]->m_oName);
+        m_pAnimatable->PlayAnimation(m_apAnimation170[2]->m_oName);
         m_fTimer18C = 0.2f;
         break;
     case 3:
         AWorldStateView::ms_pSingleton->m_iActiveGoddards++;
-        m_pAnimD0->PlayAnimation(m_apAnimation170[3]->m_oName);
+        m_pAnimatable->PlayAnimation(m_apAnimation170[3]->m_oName);
         m_fTimer18C = m_apAnimation170[3]->m_fDuration;
         break;
     case 5:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[4]->m_oName);
+        m_pAnimatable->PlayAnimation(m_apAnimation170[4]->m_oName);
         m_fTimer18C = m_apAnimation170[4]->m_fDuration;
         break;
     case 4:
@@ -140,7 +140,7 @@ void APropGoddard::SetGoddardState(TINT a_iState)
         AGameStateController::ms_pSingleton->PushState(new AWeaponUpgradeState());
         break;
     case 6:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[5]->m_oName);
+        m_pAnimatable->PlayAnimation(m_apAnimation170[5]->m_oName);
         m_fTimer18C = m_apAnimation170[5]->m_fDuration;
         break;
     }
@@ -156,7 +156,7 @@ void APropGoddard::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropGoddard::PostCreate()
 {
-    AAnimatableObject *pAnimD0 = m_pAnimD0;
+    AAnimatableObject *pAnimD0 = m_pAnimatable;
     ANamedAnimationSettings oVec;
 
     for (TINT i = 0; i < 6; i++) {

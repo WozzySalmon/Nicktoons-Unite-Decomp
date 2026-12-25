@@ -48,7 +48,7 @@ void ABarHudElement::SetFrameScaleY(TFLOAT a_fValue) { m_fBarHeightScale = a_fVa
 
 void ABarHudElement::SetFrameColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
-    TGUIColour *pColour = &m_oColour8C;
+    TGUIColour *pColour = &m_oFrameColour;
     pColour->m_uiRed = (TUINT8)(a_f1 * 255.0f);
     pColour->m_uiGreen = (TUINT8)(a_f2 * 255.0f);
     pColour->m_uiBlue = (TUINT8)(a_f3 * 255.0f);
@@ -57,7 +57,7 @@ void ABarHudElement::SetFrameColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOA
 
 void ABarHudElement::SetBarColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
-    TGUIColour *pColour = &m_oColour90;
+    TGUIColour *pColour = &m_oFillColour;
     pColour->m_uiRed = (TUINT8)(a_f1 * 255.0f);
     pColour->m_uiGreen = (TUINT8)(a_f2 * 255.0f);
     pColour->m_uiBlue = (TUINT8)(a_f3 * 255.0f);
@@ -66,8 +66,8 @@ void ABarHudElement::SetBarColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT 
 
 void ABarHudElement::ResetFrameColour()
 {
-    TGUIColour *pDst = &m_oColour8C;
-    TGUIColour *pSrc = &m_oColour94;
+    TGUIColour *pDst = &m_oFrameColour;
+    TGUIColour *pSrc = &m_oFrameStartColour;
     pDst->m_uiRed = pSrc->m_uiRed;
     pDst->m_uiGreen = pSrc->m_uiGreen;
     pDst->m_uiBlue = pSrc->m_uiBlue;
@@ -76,8 +76,8 @@ void ABarHudElement::ResetFrameColour()
 
 void ABarHudElement::ResetBarColour()
 {
-    TGUIColour *pDst = &m_oColour90;
-    TGUIColour *pSrc = &m_oColour98;
+    TGUIColour *pDst = &m_oFillColour;
+    TGUIColour *pSrc = &m_oFillStartColour;
     pDst->m_uiRed = pSrc->m_uiRed;
     pDst->m_uiGreen = pSrc->m_uiGreen;
     pDst->m_uiBlue = pSrc->m_uiBlue;
@@ -95,21 +95,21 @@ void ABarHudElement::SetFlashing(TINT a_iValue)
     m_iFlashing = a_iValue;
     if (a_iValue == 0) {
         ResetBarColour();
-        m_oColour90.m_uiAlpha = (TUINT8)a_iValue;
+        m_oFillColour.m_uiAlpha = (TUINT8)a_iValue;
     }
 }
 
 void ABarHudElement::UpdateFlash()
 {
-    TFLOAT f = (TFLOAT)m_oColour90.GetAlpha() * 0.00392156886f;
-    TFLOAT f1 = (TFLOAT)m_oColour90.GetRed() * 0.00392156886f;
-    TFLOAT f2 = (TFLOAT)m_oColour90.GetGreen() * 0.00392156886f;
-    TFLOAT f3 = (TFLOAT)m_oColour90.GetBlue() * 0.00392156886f;
+    TFLOAT f = (TFLOAT)m_oFillColour.GetAlpha() * 0.00392156886f;
+    TFLOAT f1 = (TFLOAT)m_oFillColour.GetRed() * 0.00392156886f;
+    TFLOAT f2 = (TFLOAT)m_oFillColour.GetGreen() * 0.00392156886f;
+    TFLOAT f3 = (TFLOAT)m_oFillColour.GetBlue() * 0.00392156886f;
     if (f <= 0.0f) {
         f = 0.0f;
         ABarHudOrder::ms_iValue = 1;
     }
-    TFLOAT fLow = m_oColour8C.GetAlpha() * 0.00392156886f;
+    TFLOAT fLow = m_oFrameColour.GetAlpha() * 0.00392156886f;
     if (f >= fLow) {
         f = fLow;
         ABarHudOrder::ms_iValue = 0;
@@ -128,9 +128,9 @@ static TSTRIPPED TFLOAT ABarHudElement_StrippedConstant15() { return 1.5f; }
 void ABarHudElement::UpdateFadeOut()
 {
     TFLOAT f, f1, f2, f3;
-    m_oColour90.Get(f, f1, f2, f3);
+    m_oFillColour.Get(f, f1, f2, f3);
     TFLOAT fLow, fLow1, fLow2, fLow3;
-    m_oColour8C.Get(fLow, fLow1, fLow2, fLow3);
+    m_oFrameColour.Get(fLow, fLow1, fLow2, fLow3);
     if (m_fShownTime > m_fFadeDelay) {
         f = f - 0.02f;
         fLow = fLow - 0.02f;
@@ -150,7 +150,7 @@ void ABarHudElement::SetShown(TINT a_iValue)
     if (a_iValue == 1) {
         ResetColours();
     } else {
-        m_oColour8C.m_uiAlpha = m_oColour90.m_uiAlpha = 0;
+        m_oFrameColour.m_uiAlpha = m_oFillColour.m_uiAlpha = 0;
         m_iFlashing = m_iFadingOut = 0;
     }
     m_iShown = a_iValue;
@@ -192,10 +192,10 @@ TBOOL ABarHudElement::Draw(void *a_pOwner, TINT *a_pData)
     m_iFrameHeight = (TINT)((TFLOAT)m_iFrameBaseHeight * m_fFrameHeightScale);
     m_iBarWidth = (TINT)((TFLOAT)m_iBarBaseWidth * m_fBarWidthScale);
     m_iBarHeight = (TINT)((TFLOAT)m_iBarBaseHeight * m_fBarHeightScale);
-    m_oRect3C.Set((TINT)m_fX, (TINT)m_fY, m_iFrameWidth, m_iFrameHeight);
-    m_oRect4C.Set((TINT)m_fX, (TINT)m_fY, m_iBarWidth, m_iBarHeight);
-    pContext->DrawFilledRectangle(m_oRect3C, m_oColour8C);
-    pContext->DrawFilledRectangle(m_oRect4C, m_oColour90);
+    m_oFrameRect.Set((TINT)m_fX, (TINT)m_fY, m_iFrameWidth, m_iFrameHeight);
+    m_oFillRect.Set((TINT)m_fX, (TINT)m_fY, m_iBarWidth, m_iBarHeight);
+    pContext->DrawFilledRectangle(m_oFrameRect, m_oFrameColour);
+    pContext->DrawFilledRectangle(m_oFillRect, m_oFillColour);
     return TTRUE;
 }
 

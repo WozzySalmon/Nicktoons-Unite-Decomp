@@ -101,7 +101,7 @@ void ASplashParticles::Reset()
     m_fSpeed = 11.43f;
     m_fSpawnRadius = 0.38f;
     m_fGravityScale = 1.88f;
-    m_fUnk110 = 7.0f;
+    m_fVisibleRadius = 7.0f;
 }
 
 void ASplashParticles::SetColourStart(const TVector4 &a_rColour) { m_vColourStart = a_rColour; }

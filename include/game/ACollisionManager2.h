@@ -152,7 +152,7 @@ struct ACollisionHitRecord {
 };
 
 struct ACollisionHitArray {
-    TINT m_iUnk0;
+    TINT m_iCount;
     ACollisionHitRecord m_oHit;
 };
 

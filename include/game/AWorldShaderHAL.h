@@ -74,7 +74,7 @@ public:
     TBOOL Create(AWorldMeshData *a_pUnk);
 
     AWorldMeshData *m_pMeshData; // 0x14
-    TUINT8 m_bUnk18; // 0x18
+    TUINT8 m_bNoCulling; // 0x18
 };
 
 #endif

@@ -85,7 +85,7 @@ extern void *g_pPlanktonDebug __asm__("g_pPlanktonDebug");
 
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
-    return a_pEntity->m_pAnimD0->GetModelRef();
+    return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
@@ -328,8 +328,8 @@ TFLOAT APlankton::GetChargeTime()
     TFLOAT fA = (TFLOAT)m_iHealth;
     TFLOAT fB = (TFLOAT)m_iMaxHealth * 0.5f;
     if (fA >= fB)
-        return ABossData::ms_pSingleton->m_pTuning->m_fUnkEC;
-    return ABossData::ms_pSingleton->m_pTuning->m_fUnkF0;
+        return ABossData::ms_pSingleton->m_pTuning->m_fPlanktonChargeTime1;
+    return ABossData::ms_pSingleton->m_pTuning->m_fPlanktonChargeTime2;
 }
 
 TFLOAT APlankton::GetMinionTime() const
@@ -613,7 +613,7 @@ void APlankton::OnDeath()
 {
     TVector4 vForward;
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->GetMatrix(oMatrix);
+    m_pAnimatable->GetModelRef()->GetMatrix(oMatrix);
     vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.Multiply(-1.0f);
     m_vKnockDirection = vForward;
@@ -681,7 +681,7 @@ void APlankton::StartEyeBeams()
     TINT i = 0;
     ANTCharEntity *pChar = this;
     for (; i < 2 && !m_aBeams[i].IsRunning(); i++) {
-        pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(aiEyes[i], aMatrices[i]);
+        pChar->m_pAnimatable->GetModelRef()->GetBoneMatrix(aiEyes[i], aMatrices[i]);
         TVector4 vStart = aMatrices[i].GetTranslation();
         m_vBeamDirection = m_oComponents.m_pMotor->GetFacing();
         m_vBeamDirection.Normalise();

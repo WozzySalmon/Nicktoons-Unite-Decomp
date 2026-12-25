@@ -40,8 +40,8 @@ extern const TFLOAT g_fCleftGroundCos;
 
 void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 {
-    m_fUnk44 -= a_fDeltaTime;
-    if (m_fUnk44 <= 0.0f) {
+    m_fTimeLeft -= a_fDeltaTime;
+    if (m_fTimeLeft <= 0.0f) {
         Finish();
         return;
     }
@@ -152,7 +152,7 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
 void AProjectileCleft::SetUp(TFLOAT a_fUnk44, void *a_pUnk40)
 {
     m_pShooter = (ANTWorldEntity *)a_pUnk40;
-    m_fUnk44 = a_fUnk44;
+    m_fTimeLeft = a_fUnk44;
 }
 
 void AProjectileCleft::Finish()

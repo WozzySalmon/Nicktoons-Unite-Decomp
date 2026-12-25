@@ -155,7 +155,7 @@ public:
                                         TINT a_iDoodad);
 
     // 0x5C: the empty TSingleton base still takes 4 bytes
-    AHudElement *m_pUnk60;  // 0x60
+    AHudElement *m_pCounterHud;  // 0x60
     ACameraControllerView *m_pViewport; // 0x64
     TINT m_iUnk68;          // 0x68
     TFLOAT m_fPlayTime;        // 0x6C

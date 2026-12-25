@@ -33,7 +33,7 @@ AWalkerShockwave::AWalkerShockwave()
     : ANTWorldEntityAnimated(g_strFxWalkershockwave), m_fTime(-1.0f)
 {
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->SetBlendModeByClass();
     }
 
@@ -55,7 +55,7 @@ AWalkerShockwave::~AWalkerShockwave()
     }
 
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimatable->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pAnim);
     }
 
@@ -64,7 +64,7 @@ AWalkerShockwave::~AWalkerShockwave()
 
 void AWalkerShockwave::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pAnim = new ANamedAnimation(&g_oGlobalAllocator);
 
@@ -72,7 +72,7 @@ void AWalkerShockwave::CreateAnimations()
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 
-    m_pAnim->Create(&g_strAnimMain, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnim->Create(&g_strAnimMain, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim);
 }
 
@@ -84,19 +84,19 @@ void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVe
     SetPosition(a_rVec);
 
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->SetScale(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 
     {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
         oModel->SetOpacity(1.0f);
     }
 
     m_pModel->SetOpacity(0.0f);
 
     SetVisible(1);
-    m_pAnimD0->PlayAnimation(g_strAnimMain)->SetSpeed(1.5f);
+    m_pAnimatable->PlayAnimation(g_strAnimMain)->SetSpeed(1.5f);
 }
 
 void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
@@ -113,13 +113,13 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
     if (fTime >= 2.0f) {
         m_fTime = -1.0f;
         SetVisible(0);
-        m_pAnimD0->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         return;
     }
 
     if (fTime >= 1.3300000429153442f) {
         {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
             oModel->SetOpacity(0.0f);
         }
     } else {
@@ -129,7 +129,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
             fScale = (fTime - 1.0f) * 3.0303025245666504f * 2.0f + 12.0f;
 
         {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
             oModel->SetScale(TVector4(fScale, fScale, 1.0f, 1.0f));
         }
 
@@ -140,7 +140,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
             fAlpha = 1.0f - (m_fTime - 0.5f) * 1.2048192024230957f;
 
         {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
             oModel->SetOpacity(fAlpha);
         }
     }

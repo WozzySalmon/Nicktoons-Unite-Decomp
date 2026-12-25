@@ -197,7 +197,7 @@ extern TPString8 g_strDustSkid __asm__("g_strDustSkid");
 // The player's animation a_rcName if it is playing, else TNULL.
 static inline AToshiAnimationRef *FindPlayingAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName)
 {
-    return a_pPlayer->m_pAnimD0->m_oAnimations.FindRef(a_pPlayer->m_pAnimD0->m_oAnimations.m_llAnimRefs, a_rcName);
+    return a_pPlayer->m_pAnimatable->m_oAnimations.FindRef(a_pPlayer->m_pAnimatable->m_oAnimations.m_llAnimRefs, a_rcName);
 }
 
 // The animation's ref in either of the player's animation lists.
@@ -214,10 +214,10 @@ static inline AToshiAnimationRef *FindAnimation(AAnimatableObject *a_pAnim, cons
 // the result of the finder. m_fUnk0 is the best facing (the motor's facing
 // dotted with the direction to it), m_fRadius the best distance.
 struct ATargetQuery {
-    TFLOAT m_fUnk0;
+    TFLOAT m_fBestDot;
     TFLOAT m_fRadius;
     ANTWorldEntity *m_pBest;
-    TINT m_iUnkC;
+    TINT m_iBestIgnored;
 };
 
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
@@ -400,7 +400,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     : ANTCharEntity(a_rName)
     , m_iMaxEnergy(100)
     , m_iEnergy(100)
-    , m_iUnk2E8(0)
+    , m_iFreeEnergy(0)
     , m_fRechargeTimer(0.0f)
     , m_fPendingEnergyTimer(0.01f)
     , m_iPendingEnergy(0)
@@ -1079,7 +1079,7 @@ void APlayerEntity::ConsiderTarget(ANTWorldEntity *a_pEntity, ATargetQuery *a_pQ
         !a_pEntity->CanBePickedUpBy(this)) {
         bIgnored = TTRUE;
     }
-    if (!bIgnored && a_pQuery->m_iUnkC != 0 && a_iMode == 0)
+    if (!bIgnored && a_pQuery->m_iBestIgnored != 0 && a_iMode == 0)
         return;
     if (a_iFlag == 1) {
         TVector4 vPosition = GetEyePosition();
@@ -1100,21 +1100,21 @@ void APlayerEntity::ConsiderTarget(ANTWorldEntity *a_pEntity, ATargetQuery *a_pQ
             return;
     } else if (fDistance < m_fEntityRadius + a_pEntity->m_fEntityRadius && fDistance < a_pQuery->m_fRadius) {
         // Touching and in range: taken whatever the facing.
-        a_pQuery->m_fUnk0 = fDot;
+        a_pQuery->m_fBestDot = fDot;
         a_pQuery->m_fRadius = fDistance;
         a_pQuery->m_pBest = a_pEntity;
-        a_pQuery->m_iUnkC = bIgnored;
+        a_pQuery->m_iBestIgnored = bIgnored;
         return;
     } else {
-        if (!bAnyFacing && fDot <= a_pQuery->m_fUnk0)
+        if (!bAnyFacing && fDot <= a_pQuery->m_fBestDot)
             return;
         if (fDistance >= a_pQuery->m_fRadius)
             return;
     }
-    a_pQuery->m_fUnk0 = fDot;
+    a_pQuery->m_fBestDot = fDot;
     a_pQuery->m_fRadius = fDistance;
     a_pQuery->m_pBest = a_pEntity;
-    a_pQuery->m_iUnkC = bIgnored;
+    a_pQuery->m_iBestIgnored = bIgnored;
 }
 
 // Slot 169: TTRUE if the player ignores a_pEntity (its behaviour says so,
@@ -1319,20 +1319,20 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         TVector4 vForward = GetFacing();
         TFLOAT fSide = vForward.x * vRight.x + vForward.z * vRight.z;
         if (fSide < -0.01f) {
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendRight.m_oString);
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLp.m_oString);
-            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendLeft.m_oString))
-                m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLeft.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityDefendLp.m_oString);
+            if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityDefendLeft.m_oString))
+                m_pAnimatable->PlayAnimation(s_strAPlayerEntityDefendLeft.m_oString);
         } else if (fSide > 0.01f) {
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLeft.m_oString);
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLp.m_oString);
-            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendRight.m_oString))
-                m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityDefendLeft.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityDefendLp.m_oString);
+            if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityDefendRight.m_oString))
+                m_pAnimatable->PlayAnimation(s_strAPlayerEntityDefendRight.m_oString);
         } else {
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendRight.m_oString);
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLeft.m_oString);
-            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendLp.m_oString))
-                m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityDefendLeft.m_oString);
+            if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityDefendLp.m_oString))
+                m_pAnimatable->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
         }
     }
 
@@ -1455,9 +1455,9 @@ void APlayerEntity::SetChargeRumble(TINT a_iOn)
 // higher than the player's own position.
 void APlayerEntity::MoveCarriedBomb()
 {
-    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    TINT iBone = m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
     TMatrix44 oHand;
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, oHand);
+    m_pAnimatable->GetModelRef()->GetBoneMatrix(iBone, oHand);
     TMatrix44 oMatrix = GetTransform();
     TVector3 vHand = oHand.GetTranslation3();
     oMatrix.GetTranslation3() = vHand;
@@ -1474,7 +1474,7 @@ void APlayerEntity::UpdateCarryBox(TINT a_iUnk)
     TVector4 vBase = GetTranslation() - TVector4(0.0f, m_vHeldOffset.y, 0.0f, 1.0f);
     TVector4 vOffset = m_pHeldProp->GetCentre();
     TVector4 vBox = *m_pHeldProp->GetHalfSize();
-    if (m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupEnd.m_oString)) {
+    if (m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupEnd.m_oString)) {
         vBox.Add(TVector4(0.1f, 0.1f, 0.1f, 1.0f));
         vOffset = TVector4(0.0f, 0.0f, 0.35f, 1.0f);
         vOffset.z += vBox.z;
@@ -1575,7 +1575,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             }
         } else if (m_pHeldProp != TNULL) {
             m_pHeldProp = TNULL;
-            m_pAnimD0->KillAllAnimations();
+            m_pAnimatable->KillAllAnimations();
         }
     } else if (m_pHeldProp != TNULL) {
         m_iHoldingProp = 1;
@@ -1584,7 +1584,7 @@ TBOOL APlayerEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         SetWeaponVisible(0);
     }
     m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x108;
-    m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+    m_pAnimatable->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
     ResetPlayerState();
     m_iCharging = 0;
     if (m_pPlayerMarker != TNULL) {
@@ -1645,8 +1645,8 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             StopAttack();
         }
         if (GetState() == 0x85) {
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
             m_oComponents.m_pMotor->SetGravityScale(1.0f);
         }
         if (m_iPlayerIndex == 3 && m_iPossessionLocked == 0) {
@@ -1698,7 +1698,7 @@ void APlayerEntity::CreateHUD(AHudPair a_oPos, AHudPair a_oSize, TFLOAT a_f0, TF
 void APlayerEntity::AddEnergy(TINT a_iUnk)
 {
     TINT bBusy = 0;
-    if (m_iInfiniteEnergy != 0 || m_iUnk2E8 != 0 || g_iInfinitePower != 0) {
+    if (m_iInfiniteEnergy != 0 || m_iFreeEnergy != 0 || g_iInfinitePower != 0) {
         bBusy = 1;
     }
     if (bBusy != 1 || a_iUnk >= 0) {
@@ -1712,7 +1712,7 @@ void APlayerEntity::AddEnergy(TINT a_iUnk)
 void APlayerEntity::UpdatePendingEnergy(TFLOAT a_fDeltaTime)
 {
     TINT bBusy = 0;
-    if (m_iInfiniteEnergy != 0 || m_iUnk2E8 != 0 || g_iInfinitePower != 0) {
+    if (m_iInfiniteEnergy != 0 || m_iFreeEnergy != 0 || g_iInfinitePower != 0) {
         bBusy = 1;
     }
     if (bBusy == 1 && m_iPendingEnergy < 0) {
@@ -1781,21 +1781,21 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
     if (m_iHoldingProp == 1) {
         switch (a_iUnk) {
         case 2:
-            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString))
-                m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
+            if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString))
+                m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
             break;
         case 0:
         case 1:
-            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupRun.m_oString))
-                m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
+            if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupRun.m_oString))
+                m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
             break;
         case 9:
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityPickupRun.m_oString);
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupEnd.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityPickupRun.m_oString);
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupEnd.m_oString);
             break;
         case 10:
-            m_pAnimD0->StopAnimation(s_strAPlayerEntityPickupRun.m_oString);
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupThrow.m_oString);
+            m_pAnimatable->StopAnimation(s_strAPlayerEntityPickupRun.m_oString);
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupThrow.m_oString);
             break;
         default:
             ANTCharEntity::PlayStateAnimation(a_iUnk);
@@ -1805,60 +1805,60 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
     }
     switch (a_iUnk) {
     case 0x84:
-        m_pAnimD0->StopAnimation(g_strWalkLp);
-        m_pAnimD0->StopAnimation(g_strRunLp);
+        m_pAnimatable->StopAnimation(g_strWalkLp);
+        m_pAnimatable->StopAnimation(g_strRunLp);
         break;
     case 0x83:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDeathIdle.m_oString) &&
-            !m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDeathStart.m_oString))
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityDeathStart.m_oString);
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityDeathIdle.m_oString) &&
+            !m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityDeathStart.m_oString))
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityDeathStart.m_oString);
         break;
     case 8:
-        m_pAnimD0->StopAnimation(g_strWalkLp);
-        m_pAnimD0->StopAnimation(g_strRunLp);
-        m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupStart.m_oString);
+        m_pAnimatable->StopAnimation(g_strWalkLp);
+        m_pAnimatable->StopAnimation(g_strRunLp);
+        m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupStart.m_oString);
         break;
     case 0x92:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendLp.m_oString))
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityDefendLp.m_oString))
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
         break;
     case 0x85:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString))
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString))
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
         break;
     case 0x86:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString)) {
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
-            FindAnimation(m_pAnimD0, s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString)) {
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+            FindAnimation(m_pAnimatable, s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
         }
         break;
     case 0xF:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntitySkid.m_oString)) {
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkid.m_oString);
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntitySkid.m_oString)) {
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntitySkid.m_oString);
             AParticleManager::ms_pSingleton->StartEffect(g_strDustSkid, m_vTranslation, GetFacing(), TTRUE);
         }
         break;
     case 0x10:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntitySkidTurn.m_oString)) {
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntitySkidTurn.m_oString)) {
             m_oComponents.m_pMotor->SetFaceVelocity(0);
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkidTurn.m_oString);
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntitySkidTurn.m_oString);
             AParticleManager::ms_pSingleton->StartEffect(g_strDustSkid, m_vTranslation, GetFacing(), TTRUE);
         }
         break;
     case 6:
-        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString)) {
+        if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString)) {
             SetWeaponVisible(0);
-            m_pAnimD0->PlayAnimation(s_strAPlayerEntityLeverPull.m_oString);
-            SetStateTimeOut(m_pAnimD0->GetAnimationDuration(s_strAPlayerEntityLeverPull.m_oString));
+            m_pAnimatable->PlayAnimation(s_strAPlayerEntityLeverPull.m_oString);
+            SetStateTimeOut(m_pAnimatable->GetAnimationDuration(s_strAPlayerEntityLeverPull.m_oString));
         }
         break;
     case 0x11:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strChainedStruggle))
-            m_pAnimD0->PlayAnimation(g_strChainedStruggle);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strChainedStruggle))
+            m_pAnimatable->PlayAnimation(g_strChainedStruggle);
         break;
     case 0x12:
-        if (!m_pAnimD0->IsPlayingAnimation(g_strIdleLp))
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+        if (!m_pAnimatable->IsPlayingAnimation(g_strIdleLp))
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         break;
     default:
         ANTCharEntity::PlayStateAnimation(a_iUnk);
@@ -1940,7 +1940,7 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 TBOOL APlayerEntity::HasEnergy(TINT a_iCost)
 {
     TBOOL bResult = 0;
-    if (m_iUnk2E8 != 0 || m_iInfiniteEnergy != 0 || g_iInfinitePower != 0 || m_iEnergy >= a_iCost) {
+    if (m_iFreeEnergy != 0 || m_iInfiniteEnergy != 0 || g_iInfinitePower != 0 || m_iEnergy >= a_iCost) {
         bResult = 1;
     }
     return bResult;
@@ -2464,7 +2464,7 @@ void APlayerEntity::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             }
         } else if (pFrame->m_strName == s_strAPlayerEntityReleaseObject.m_oString) {
             if (m_iHoldingProp == 1)
-                ReleaseBomb(m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupThrow.m_oString));
+                ReleaseBomb(m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupThrow.m_oString));
         } else if (pFrame->m_strName == s_strAPlayerEntityAllowRotation.m_oString) {
             m_oComponents.m_pMotor->SetFaceVelocity(1);
         } else if (pFrame->m_strName == s_strAPlayerEntityEndJumpAttack.m_oString) {
@@ -2491,15 +2491,15 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         if (m_pChains != TNULL) {
             pAnim = FindPlayingAnimation(this, g_strChained);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(g_strChained);
+                pAnim = m_pAnimatable->PlayAnimation(g_strChained);
         } else if (m_iHoldingProp == 1) {
             pAnim = FindPlayingAnimation(this, s_strAPlayerEntityPickupRun.m_oString);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
+                pAnim = m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
         } else {
             pAnim = FindPlayingAnimation(this, g_strRunLp);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(g_strRunLp);
+                pAnim = m_pAnimatable->PlayAnimation(g_strRunLp);
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
@@ -2512,15 +2512,15 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         if (m_pChains != TNULL) {
             pAnim = FindPlayingAnimation(this, g_strChained);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(g_strChained);
+                pAnim = m_pAnimatable->PlayAnimation(g_strChained);
         } else if (m_iHoldingProp == 1) {
             pAnim = FindPlayingAnimation(this, s_strAPlayerEntityPickupRun.m_oString);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
+                pAnim = m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
         } else {
             pAnim = FindPlayingAnimation(this, g_strWalkLp);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(g_strWalkLp);
+                pAnim = m_pAnimatable->PlayAnimation(g_strWalkLp);
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
@@ -2530,15 +2530,15 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
     case 2:
         if (m_pChains != TNULL) {
-            if (!m_pAnimD0->IsPlayingAnimation(g_strChained)) {
-                m_pAnimD0->PlayAnimation(g_strChained);
+            if (!m_pAnimatable->IsPlayingAnimation(g_strChained)) {
+                m_pAnimatable->PlayAnimation(g_strChained);
             }
         } else if (m_iHoldingProp == 1) {
-            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString)) {
-                m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
+            if (!m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString)) {
+                m_pAnimatable->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
             }
-        } else if (m_pAnimD0->m_oAnimations.GetMainAnimation() == TNULL) {
-            m_pAnimD0->PlayAnimation(g_strIdleLp);
+        } else if (m_pAnimatable->m_oAnimations.GetMainAnimation() == TNULL) {
+            m_pAnimatable->PlayAnimation(g_strIdleLp);
         }
         break;
     }
@@ -2637,7 +2637,7 @@ void APlayerEntity::StopActions(TINT, TINT, TINT)
     m_oComponents.m_pMotor->SetSlidingDisabled(0);
     StopAttack();
     if (m_pHeldProp != TNULL && m_iHoldingProp == 0) {
-        TBOOL bPickup = m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupStart.m_oString);
+        TBOOL bPickup = m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityPickupStart.m_oString);
         if (!bPickup) {
             m_pHeldProp->OnReleased();
             m_pHeldProp->SetHeldLook(0);
@@ -2654,8 +2654,8 @@ void APlayerEntity::SetChains(AWalkerChains *a_pChains)
     StopAttack();
     m_pChains = a_pChains;
     if (a_pChains == TNULL) {
-        m_pAnimD0->StopAnimation(g_strChained);
-        m_pAnimD0->StopAnimation(g_strChainedStruggle);
+        m_pAnimatable->StopAnimation(g_strChained);
+        m_pAnimatable->StopAnimation(g_strChainedStruggle);
         m_oComponents.GetMotor()->SetMovementLocked(0);
     }
 }
@@ -2670,7 +2670,7 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
     AddLife(iHealth - (m_iHealth + m_iPendingLife));
     AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
     AWorldStateView::ms_pSingleton->ShowHUD();
-    m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
+    m_pAnimatable->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     AExplosionEffect *pEffect;
     {
         AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
@@ -2932,7 +2932,7 @@ void APlayerEntity::SetAIControlled(TINT a_iOn)
         if (m_pPlayerDizzyStars->m_iShown == 1) {
             m_pPlayerDizzyStars->Stop();
         }
-        m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
+        m_pAnimatable->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     }
 }
 
@@ -2978,7 +2978,7 @@ TFLOAT APlayerEntity::Unk7F0804EC()
 TBOOL APlayerEntity::CanSwitchWeapon()
 {
     TBOOL bAttacking = TFALSE;
-    TBOOL bPulling = m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString);
+    TBOOL bPulling = m_pAnimatable->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString);
     if (m_iAttackState == 1 || m_iAttackState == 2 || GetState() == 0x84)
         bAttacking = TTRUE;
     TBOOL bUnk44C = TFALSE;
@@ -3008,15 +3008,15 @@ void APlayerEntity::OnJumpPressed()
 void APlayerEntity::OnJumpButton(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
-        if (m_iUnk2B0 == 0 && g_iCutJumpOnRelease == 1) {
+        if (m_iJumpCut == 0 && g_iCutJumpOnRelease == 1) {
             TFLOAT fSpeed = 0.25f;
             TVector4 vVelocity;
             m_oComponents.m_pMotor->GetVelocity(vVelocity);
             if (vVelocity.y < -fSpeed && m_iJumped == 1)
-                m_iUnk2B0 = 1;
+                m_iJumpCut = 1;
         }
     } else {
-        m_iUnk2B0 = 0;
+        m_iJumpCut = 0;
     }
 }
 
@@ -3432,7 +3432,7 @@ TINT APlayerEntity::StartPossession(ANTCharEntity *a_pTarget)
     FindComponent<APlayerInputComponent>()->m_pMotor = m_pPossessedCharacter->m_oComponents.m_pMotor;
     m_pPossessedCharacter->m_oComponents.m_pMotor->ResetComponent();
     m_oComponents.GetBehaviour()->SetEnabled(0);
-    m_pAnimD0->KillAllAnimations();
+    m_pAnimatable->KillAllAnimations();
     SetVisible(0);
     m_pPossessedCharacter->m_pCollision->m_iFlags = (g_uiSolidCollisionFlags | 0x100) & ~0x10;
     m_pPossessedCharacter->OnPossessed();
