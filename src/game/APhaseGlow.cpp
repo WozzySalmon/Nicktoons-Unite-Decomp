@@ -28,7 +28,6 @@
 #include "game/ACollisionHitView.h"
 
 extern AModelManager *g_pModelManager;
-void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -59,7 +58,7 @@ APhaseGlow::APhaseGlow()
         m_apModels[i]->SetBlendModeAlpha();
         m_apModels[i]->SetFXMaterialFlag(1);
         m_apModels[i]->SetVisible(0);
-        SetMaterialFlag8(m_apModels[i]);
+        m_apModels[i]->SetMaterialFlag8();
     }
     m_oKeys1.AddKey(30.3f, 2.5f);
     m_oKeys1.AddKey(-7.58f, 0.5f);

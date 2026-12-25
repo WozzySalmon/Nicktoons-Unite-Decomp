@@ -6,14 +6,9 @@
 #include "game/T2GUIRenderer.h"
 #include "toshi/TVector2.h"
 #include "toshi/T2GUITransform.h"
+#include "game/T2GUIFont.h"
 
-// The font code (in game/T2GUIFont.cpp): the height of the text in the
-// width, and the drawing of it.
-TFLOAT T2GUIFont_GetTextHeightWrapped(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
-void T2GUIFont_DrawTextWrapped(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
-                 TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("DrawTextWrapped__9T2GUIFontPCUsffffifiPFiPfPf_v");
-
-T2GUITextBox::T2GUITextBox() : m_wszText(TNULL), m_iFont(0), m_fTextScale(1.0f), m_iAlignment(1), m_iFixedSize(0)
+T2GUITextBox::T2GUITextBox() : m_wszText(TNULL), m_pFont(TNULL), m_fTextScale(1.0f), m_iAlignment(1), m_iFixedSize(0)
 {
 }
 
@@ -21,9 +16,9 @@ T2GUITextBox::~T2GUITextBox()
 {
 }
 
-void T2GUITextBox::SetFont(void *a_pFont, TFLOAT a_fWidth)
+void T2GUITextBox::SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth)
 {
-    m_iFont = (TINT)a_pFont;
+    m_pFont = a_pFont;
     m_fWidth = a_fWidth;
     m_iHeightDirty = 1;
     m_iFixedSize = 0;
@@ -45,8 +40,8 @@ void T2GUITextBox::SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight
 void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (m_iFixedSize == 0 && m_iHeightDirty) {
-        if (m_wszText && m_iFont) {
-            m_fHeight = T2GUIFont_GetTextHeightWrapped((void *)m_iFont, m_wszText, m_fWidth, m_fTextScale);
+        if (m_wszText && m_pFont) {
+            m_fHeight = m_pFont->GetTextHeightWrapped(m_wszText, m_fWidth, m_fTextScale);
         } else {
             m_fWidth = 0.0f;
             m_fHeight = 0.0f;
@@ -57,9 +52,9 @@ void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = m_fHeight;
 }
 
-void T2GUITextBox::RenderWithCallback(void *a_pUnk)
+void T2GUITextBox::RenderWithCallback(T2GUIFont::CharCallback a_fnCallback)
 {
-    if (m_iFont && m_wszText) {
+    if (m_pFont && m_wszText) {
         TVector2 vecPos;
         m_oTransform.GetTranslation(vecPos);
         TFLOAT fWidth;
@@ -67,7 +62,7 @@ void T2GUITextBox::RenderWithCallback(void *a_pUnk)
         GetDimensions(fWidth, fHeight);
         vecPos.x -= fWidth * 0.5f;
         vecPos.y -= fHeight * 0.5f;
-        T2GUIFont_DrawTextWrapped((void *)m_iFont, m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iColour, m_fTextScale, m_iAlignment, a_pUnk);
+        m_pFont->DrawTextWrapped(m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iColour, m_fTextScale, m_iAlignment, a_fnCallback);
     }
 }
 

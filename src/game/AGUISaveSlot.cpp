@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -174,7 +174,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     AGUIMenuButtonRecord oText;
     oText.m_pFont = a_pRecord->m_pNameFont;
     oText.m_wszText = m_wszNameText;
-    oText.m_fWidth = a_pRecord->m_pNameFont->GetWidth(a_pRecord->m_wszName, 1.0f);
+    oText.m_fWidth = a_pRecord->m_pNameFont->GetTextWidth(a_pRecord->m_wszName, 1.0f);
     TFLOAT fHalf = fHeight * 0.5f;
     oText.m_uiChosenColour = a_pRecord->m_uiChosenColour;
     oText.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
@@ -217,7 +217,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     AGUIMenuButtonRecord oText2;
     oText2.m_pFont = a_pRecord->m_pTitleFont;
     oText2.m_wszText = m_wszTitleText;
-    oText2.m_fWidth = a_pRecord->m_pTitleFont->GetWidth(a_pRecord->m_wszLevelName, 1.0f);
+    oText2.m_fWidth = a_pRecord->m_pTitleFont->GetTextWidth(a_pRecord->m_wszLevelName, 1.0f);
     oText2.m_uiChosenColour = a_pRecord->m_uiChosenColour;
     oText2.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
     oText2.m_uiColour = a_pRecord->m_uiTextColour;
@@ -379,7 +379,7 @@ void AGUISaveSlot::SetSecondText(const TWCHAR *a_wszText)
     m_pTitle->SetText(a_wszText);
     TFLOAT fWidth, fHeight;
     m_pTitle->GetDimensions(fWidth, fHeight);
-    m_pTitle->SetDimensions(m_pTitle->m_oStyle.m_pFont->GetWidth(a_wszText, 1.0f) *
+    m_pTitle->SetDimensions(m_pTitle->m_oStyle.m_pFont->GetTextWidth(a_wszText, 1.0f) *
                                 AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale,
                             fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale);
 }
@@ -493,7 +493,7 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
     AGUIMenuButtonRecord oText;
     oText.m_pFont = a_pRecord->m_pFont;
     oText.m_wszText = m_wszText;
-    oText.m_fWidth = a_pRecord->m_pFont->GetWidth(a_pRecord->m_wszText, 1.0f);
+    oText.m_fWidth = a_pRecord->m_pFont->GetTextWidth(a_pRecord->m_wszText, 1.0f);
     oText.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
     oText.m_uiColour = a_pRecord->m_uiColour;
     oText.m_uiDisabledColour = m_uiColour;
@@ -510,7 +510,7 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
     AGUIMenuButtonRecord oText2;
     oText2.m_pFont = a_pRecord->m_pFont2;
     oText2.m_wszText = m_wszText2;
-    oText2.m_fWidth = a_pRecord->m_pFont2->GetWidth(a_pRecord->m_wszText2, 1.0f);
+    oText2.m_fWidth = a_pRecord->m_pFont2->GetTextWidth(a_pRecord->m_wszText2, 1.0f);
     oText2.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
     oText2.m_uiColour = a_pRecord->m_uiColour;
     oText2.m_uiDisabledColour = m_uiColour;

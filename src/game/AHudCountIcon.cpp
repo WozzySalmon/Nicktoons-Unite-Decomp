@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -77,10 +77,10 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pMenu;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fCountRed, pBlock->m_fCountGreen, pBlock->m_fCountBlue, 1.0f);
 
-    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
+    T2GUIFont *pFont = g_pElektronFont;
     m_pText1 = new AGUIFadingText();
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x161);
-    m_pText1->SetUpText((TINT)pFont, wszTitle, pBlock->m_fCountTextWidth);
+    m_pText1->SetUpText(pFont, wszTitle, pBlock->m_fCountTextWidth);
     m_pText1->SetAttachment(3, 3);
     m_pText1->m_oText.SetAttachment(3, 3);
     m_pText1->m_oText.m_iColour = uiColour;
@@ -90,15 +90,15 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText1->GetDimensions(fW1, fH1);
 
     m_pText1Holder = new T2GUIRectangle();
-    m_pText1Holder->Create(pBlock->m_fCountTextWidth, T2GUIFont_GetLineHeight(pFont));
+    m_pText1Holder->Create(pBlock->m_fCountTextWidth, pFont->GetLineHeight());
     m_pText1Holder->SetAttachment(3, 3);
     m_pText1Holder->SetFlag(1, TTRUE);
     m_pText1Holder->m_iColour = 0;
 
     FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
-    m_oCounter.m_pFont = (T2GUIFont *)AMenuFont::ms_pMediumFont;
+    m_oCounter.m_pFont = g_pMediumFont;
     m_pText2 = new AGUIFadingText();
-    m_pText2->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+    m_pText2->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, ((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f));
     m_pText2->SetAttachment(5, 5);
     m_pText2->SetFlag(1, TTRUE);
     m_pText2->m_oText.m_iColour = uiColour;
@@ -112,7 +112,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText2Holder->SetFlag(1, TTRUE);
     m_pText2Holder->m_iColour = 0;
 
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("LivesBg");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection("LivesBg");
     m_pPicture = new AGUIFadingPicture();
     m_pPicture->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture->SetAttachment(4, 4);
@@ -191,8 +191,8 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;
             m_pText2->GetText()->GetDimensions(fWidth, fHeight);
-            m_pText2->SetDimensions(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f), fHeight);
-            m_pText2->GetText()->SetLayoutWidth(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+            m_pText2->SetDimensions(((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
+            m_pText2->GetText()->SetLayoutWidth(((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f));
         }
     } else {
         SetCountSound(0);

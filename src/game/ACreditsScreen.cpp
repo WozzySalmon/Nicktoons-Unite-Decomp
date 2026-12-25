@@ -4,7 +4,7 @@
 #include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/ACreditsLine.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AGUISystem.h"
 #include "game/AMusicManager.h"
 #include "toshi/T2Locale.h"
@@ -52,11 +52,11 @@ ACreditsScreen::ACreditsScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirs
     for (TINT i = 19; i >= 0; i--)
         m_apLines[i] = TNULL;
 
-    m_aStyles[0].m_pFont = AMenuFont::ms_pLargeFont;
+    m_aStyles[0].m_pFont = g_pLargeFont;
     m_aStyles[0].m_fSpacing = 30.0f;
-    m_aStyles[1].m_pFont = AMenuFont::ms_pMediumFont;
+    m_aStyles[1].m_pFont = g_pMediumFont;
     m_aStyles[1].m_fSpacing = 15.0f;
-    m_aStyles[2].m_pFont = AMenuFont::ms_pSingleton;
+    m_aStyles[2].m_pFont = g_pMenuFont;
     m_aStyles[2].m_fSpacing = 0.0f;
 }
 

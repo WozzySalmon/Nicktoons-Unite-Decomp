@@ -31,8 +31,8 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     AddChildTail(m_pFrame);
 
     m_pText = new T2GUITextBox();
-    AMenuFont *pFont = AMenuFont::ms_pSingleton;
-    m_pText->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
+    T2GUIFont *pFont = g_pMenuFont;
+    m_pText->SetFont(pFont, pFont->GetTextWidth(a_wszText, 1.0f));
     m_pText->SetText(a_wszText);
     m_pFrame->m_pContent->AddChildTail(m_pText);
     AInputMapManager::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);

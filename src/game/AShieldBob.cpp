@@ -17,7 +17,6 @@
 #include "game/AParticle.h"
 #include "game/AShieldDoomsday.h"
 
-extern TFLOAT GetOpacity(AShieldEffect *a_pUnk) __asm__("GetOpacity__13AShieldEffect");
 extern TPString8 g_strBubblesShield;
 extern TPString8 g_strShieldBreakBob;
 extern TPString8 g_strFxSbshield;
@@ -98,9 +97,9 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
     m_fGlowPhase += a_fDeltaTime;
     if (m_fGlowPhase >= 6.0f)
         m_fGlowPhase -= 6.0f;
-    TFLOAT fMax = GetOpacity(m_apEffects[0]);
+    TFLOAT fMax = m_apEffects[0]->GetOpacity();
     for (TINT i = 1; i < 3; i++) {
-        TFLOAT f = GetOpacity(m_apEffects[i]);
+        TFLOAT f = m_apEffects[i]->GetOpacity();
         if (fMax < f)
             fMax = f;
     }

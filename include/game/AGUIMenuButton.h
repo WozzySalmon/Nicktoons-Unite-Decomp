@@ -5,7 +5,7 @@
 #include "game/T2GUITextBox.h"
 #include "toshi/TColor.h"
 
-class AMenuFont;
+class T2GUIFont;
 
 // What AGUIMenuButton::Create sets a text entry up from (0x28 bytes).
 struct AGUIMenuButtonRecord {
@@ -23,7 +23,7 @@ struct AGUIMenuButtonRecord {
         m_fWidth = 0.0f;
     }
 
-    AMenuFont *m_pFont; // 0x00
+    T2GUIFont *m_pFont; // 0x00
     const TWCHAR *m_wszText; // 0x04
     TFLOAT m_fMargin;      // 0x08
     TFLOAT m_fScale;      // 0x0C: the text's scale
@@ -49,7 +49,7 @@ struct AGUIMenuButtonStyle {
     // game/AGUIMenuButton.cpp, inline there).
     inline AGUIMenuButtonStyle operator=(const AGUIMenuButtonRecord &a_rRecord);
 
-    AMenuFont *m_pFont; // 0x00
+    T2GUIFont *m_pFont; // 0x00
     TWCHAR *m_wszText;    // 0x04: a copy
     TFLOAT m_fMargin;      // 0x08
     TFLOAT m_fScale;      // 0x0C: the text's scale

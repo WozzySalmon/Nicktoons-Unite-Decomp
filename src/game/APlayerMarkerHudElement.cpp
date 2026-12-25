@@ -15,6 +15,8 @@
 #include "game/AGUIFadingText.h"
 #include "game/AGUIPicture.h"
 #include "game/AInGameHud.h"
+#include "game/T2GUIFont.h"
+#include "game/AFonts.h"
 
 // A colour from its channels, as 0xRRGGBBAA (see game/AWeaponUpgradeList.cpp).
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
@@ -47,9 +49,9 @@ APlayerMarkerHudElement::~APlayerMarkerHudElement()
 
 TBOOL APlayerMarkerHudElement::OnAttach()
 {
-    m_pFont = ALargeFont::ms_pSingleton;
+    m_pFont = g_pLargeFont;
     m_pText = new AGUIFadingText();
-    m_pText->SetUpText((TINT)m_pFont, (const TWCHAR *)L"", 0.0f);
+    m_pText->SetUpText(m_pFont, (const TWCHAR *)L"", 0.0f);
     m_pText->SetAttachment(0, 4);
     m_pText->m_uiVisibilityMask = 1;
     m_pText->SetFlag(1, TFALSE);
@@ -121,7 +123,7 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
     if (m_iTextShown == 1)
-        fValue = T2GUIElement_GetAlpha(&m_pText->m_oText);
+        fValue = m_pText->m_oText.GetAlpha();
     else if (m_iArrowShown == 1)
         fValue = (TINT)(TUINT8)m_pPicture1->m_oPicture.m_iColour;
     else
@@ -129,7 +131,7 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetHud()->m_fMarkerFadeSpeed;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (m_iTextShown == 1)
-        T2GUIElement_SetAlpha(&m_pText->m_oText, fValue);
+        m_pText->m_oText.SetAlpha(fValue);
     if (m_iArrowShown == 1)
         SetArrowOpacity(fValue);
     if (fValue <= 0.0f) {
@@ -166,7 +168,7 @@ void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
 {
     if (m_pText != TNULL) {
         m_pText->m_oText.SetText(a_wszText);
-        T2GUITextBox_SetFixedSize(&m_pText->m_oText, 1, T2GUIFont_GetTextWidth(m_pFont, a_wszText, 1.0f), T2GUIFont_GetLineHeight(m_pFont));
+        m_pText->m_oText.SetFixedSize(1, m_pFont->GetTextWidth(a_wszText, 1.0f), m_pFont->GetLineHeight());
     }
 }
 
@@ -222,7 +224,7 @@ TVector2 APlayerMarkerHudElement::GetHeadScreenPosition()
 void APlayerMarkerHudElement::FlashText()
 {
     ShowText(1);
-    T2GUIElement_SetAlpha(&m_pText->m_oText, 1.0f);
+    m_pText->m_oText.SetAlpha(1.0f);
     StartFadeOut(1, AGameplayData::ms_pSingleton->m_pHud->m_fMarkerFadeTime);
 }
 

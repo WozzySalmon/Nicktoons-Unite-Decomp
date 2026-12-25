@@ -10,7 +10,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndSplashState.h"
 #include "toshi/T2Locale.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AGUISpinEntry.h"
 #include "game/AMoviePlayer.h"
 #include "game/ASoundManager.h"
@@ -64,11 +64,11 @@ void AFrontEndSplashState::OnInsertion()
 {
     AFrontEndState::OnInsertion();
 
-    AMenuFont *pFont = AMenuFont::ms_pSingleton;
+    T2GUIFont *pFont = g_pMenuFont;
     T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
 
     m_pText = new AGUIFramedText();
-    m_pText->SetText(pFont, pFont->GetWidth(m_wszText, 1.0f), m_wszText, 0.0f, 1.0f, 1.25f);
+    m_pText->SetText(pFont, pFont->GetTextWidth(m_wszText, 1.0f), m_wszText, 0.0f, 1.0f, 1.25f);
     m_pText->SetEnabled(TTRUE);
     m_pText->Highlight();
     m_pText->m_uiFlags &= ~1;

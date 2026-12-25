@@ -12,6 +12,7 @@
 #include "game/AGameLoader.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "toshi/TTextureFactory.h"
+#include "game/T2GUITextureSectionManager.h"
 
 TDEFINE_CLASS(AWeaponUpgradeState, ANTGameState, 0, 4);
 
@@ -299,7 +300,7 @@ void T2GUIPolygon::CreateMetalBackground()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("MetalChunk");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection("MetalChunk");
     pEntry->m_pMaterial->Unk7(6);
     this->CreateBuffers(4);
     this->m_pMaterial = pEntry->m_pMaterial;
@@ -326,7 +327,7 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    pEntry = T2GUITextureSectionManager_GetTextureSection("MetalOverlay");
+    pEntry = T2GUITextureSectionManager::GetTextureSection("MetalOverlay");
     this->CreateBuffers(4);
     this->m_pMaterial = pEntry->m_pMaterial;
     *a_pfValue = 0.0f;

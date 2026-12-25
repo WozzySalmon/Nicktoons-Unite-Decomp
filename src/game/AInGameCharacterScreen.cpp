@@ -31,7 +31,7 @@
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
 #include "game/T2GUITextureSection.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"

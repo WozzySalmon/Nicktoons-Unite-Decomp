@@ -41,8 +41,8 @@ AWalkBarHudElement::AWalkBarHudElement(void *a_pUnk)
     m_pTrackedCharacter = (ANTCharEntity *)a_pUnk;
     m_iUnk7C = 0;
     m_fUnk80 = 0.0f;
-    m_pBarX = TNULL;
-    m_pBarY = TNULL;
+    m_iBarX = 0;
+    m_iBarY = 0;
     m_pRightBar = TNULL;
     m_pLeftBar = TNULL;
     m_vBarUVSize = TVector2::VEC_ZERO;
@@ -114,7 +114,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     m_pBackgroundTop->RemoveFromParent();
     m_pBackgroundTop->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pBackgroundTop);
-    iRootW -= (TINT)m_pBarX;
+    iRootW -= m_iBarX;
     TINT iTop = pLayout->m_iTop;
     TFLOAT fLeft = (TFLOAT)iRootW;
     m_pBackgroundTop->SetTransform(fLeft, (TFLOAT)iTop, 0.0f);
@@ -218,7 +218,7 @@ void AWalkBarHudElement::ShowElement(TINT a_iUnk)
 
 void AWalkBarHudElement::Update(TFLOAT a_fDeltaTime)
 {
-    if (IsElementShown() == (void *)1 && m_pTrackedCharacter != TNULL && m_pLeftBar != TNULL && m_pRightBar != TNULL) {
+    if (IsElementShown() == 1 && m_pTrackedCharacter != TNULL && m_pLeftBar != TNULL && m_pRightBar != TNULL) {
         SetBackgroundFraction((TFLOAT)m_pTrackedCharacter->m_iHealth / (TFLOAT)m_pTrackedCharacter->m_iMaxHealth);
         AEnemyBoss *pBoss = (AEnemyBoss *)((TUINT8 *)m_pTrackedCharacter - 0x10);
         SetBarFraction(pBoss->GetBossHealthFraction());

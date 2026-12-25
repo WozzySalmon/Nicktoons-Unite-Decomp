@@ -18,6 +18,8 @@ class ALevelWorld;
 #include "toshi/TFileStream.h"
 #include "game/TLevelEntry.h"
 
+class T2GUIFont;
+
 // The objects the loading screen uses, with only what it uses.
 
 // The 0x568-byte world (ALevelWorld) is in game/ALevelWorld.h.
@@ -46,15 +48,6 @@ public:
     T2DList<AT2TextureNode> m_oActive;  // 0x4: the texture records in use
     T2DList<AT2TextureNode> m_oFree;    // 0xC: unused records (0x400 are made by Init)
     T2DList<TTextureLibrary> m_oLibraries; // 0x14: the loaded texture libraries
-};
-
-// The font used for the loading messages.
-class ALargeFont {
-public:
-    TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
-    void SetUpText(const void *a_pUnk, TFLOAT a_fUnk);
-
-    static ALargeFont *ms_pSingleton __asm__("g_pLargeFont");
 };
 
 // The text table is T2Locale.h's T2Locale.
@@ -100,11 +93,11 @@ void TMath_Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__
 void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
 void SetMaterial(void *a_pElement, void *a_pEntry) __asm__("SetMaterial__14T2GUIRectanglePC19T2GUITextureSection");
 void SetUV(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3);
-void T2GUITextBox_SetFont(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
-TFLOAT T2GUIFont_GetTextWidth(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
+void T2GUITextBox_SetFont(void *a_pElement, T2GUIFont *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
+TFLOAT T2GUIFont_GetTextWidth(T2GUIFont *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
 T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 void T2GUITextureSectionManager_UpdateMaterials() __asm__("UpdateMaterials__26T2GUITextureSectionManager");
-TFLOAT T2GUIFont_GetLineHeight(void *a_pFont) __asm__("GetLineHeight__9T2GUIFont");
+TFLOAT T2GUIFont_GetLineHeight(T2GUIFont *a_pFont) __asm__("GetLineHeight__9T2GUIFont");
 
 // The loading screen (0xE0 bytes). The overrides take their names from
 // AGameState. The code is in src/game/ALoadingScreenState.cpp.

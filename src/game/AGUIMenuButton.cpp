@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -56,8 +56,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 
-void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
-TFLOAT T2GUIFont_GetLinesMargin(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
+void ShakeCallback(TINT a_iCharIndex, TFLOAT *a_pfX, TFLOAT *a_pfY);
 
 AGUIMenuButton::AGUIMenuButton()
     : m_iHighlighted(0), m_iChosen(0), m_iNoFrame(0)
@@ -102,7 +101,7 @@ void AGUIMenuButton::SetText(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = &m_oText;
     pText->m_iHeightDirty = 1;
-    pText->m_wszText = (void *)a_wszText;
+    pText->m_wszText = a_wszText;
     TFree(m_oStyle.m_wszText);
     m_oStyle.m_wszText = TStringManager::String16Duplicate(a_wszText, -1);
 }
@@ -152,7 +151,7 @@ void AGUIMenuButton::Render()
 {
     T2GUIElement::Render();
     if (m_iHighlighted != 0 && m_iNoFrame == 0) {
-        m_oText.RenderWithCallback((void *)ShakeCallback);
+        m_oText.RenderWithCallback(ShakeCallback);
         return;
     }
     m_oText.RenderWithCallback(TNULL);
@@ -160,12 +159,12 @@ void AGUIMenuButton::Render()
 
 TFLOAT AGUIMenuButton::GetMarginTop()
 {
-    return T2GUIFont_GetLinesMargin(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
+    return m_oStyle.m_pFont->GetLinesMargin() + m_oStyle.m_fMargin;
 }
 
 TFLOAT AGUIMenuButton::GetMarginBottom()
 {
-    return T2GUIFont_GetLinesMargin(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
+    return m_oStyle.m_pFont->GetLinesMargin() + m_oStyle.m_fMargin;
 }
 
 void AGUIMenuButton::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
@@ -187,7 +186,7 @@ void AGUIMenuButton::UpdateEntry(TFLOAT a_fUnk)
 
 // The selected text's shake: a random offset from -1 to 1 on each axis (the
 // text's per-character callback).
-void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+void ShakeCallback(TINT a_iCharIndex, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);

@@ -28,6 +28,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
+#include "game/T2GUITextureSectionManager.h"
 
 TDEFINE_CLASS_NORUNTIME(ASSeqState, ANTGameState, 0x10000, 1);
 
@@ -65,7 +66,7 @@ ASSeqState::~ASSeqState()
         }
     }
     if (bChanged)
-        T2GUITextureSectionManager_UpdateMaterials();
+        T2GUITextureSectionManager::UpdateMaterials();
 }
 
 TBOOL ASSeqState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
@@ -92,7 +93,7 @@ void ASSeqState::ClearTextSlots()
         }
         m_oCrossHair.SetFlag(1, TFALSE);
         m_oCrossHair.m_oTransform.SetIdentity();
-        T2GUITextureSectionManager_UpdateMaterials();
+        T2GUITextureSectionManager::UpdateMaterials();
     }
 }
 
@@ -324,7 +325,7 @@ void ASSeqState::HideMessage()
             }
             m_oCrossHair.SetFlag(1, TFALSE);
             m_oCrossHair.m_oTransform.SetIdentity();
-            T2GUITextureSectionManager_UpdateMaterials();
+            T2GUITextureSectionManager::UpdateMaterials();
         } else if (m_pPrompt->IsVisible()) {
             m_iTextShown = 1;
             m_pPrompt->SetPromptEnabled(1);
@@ -360,7 +361,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     }
     if (GetPortraitFile(a_iCharacter)) {
         m_aiTextureLibraries[iSlot] = ATextureLibraryManager::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
-        T2GUITextureSectionManager_UpdateMaterials();
+        T2GUITextureSectionManager::UpdateMaterials();
     }
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
     pIcon->Create((TFLOAT)(TINT)(pEntry->m_iRight - pEntry->m_iLeft),
@@ -409,7 +410,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     }
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
-        pEntry = T2GUITextureSectionManager_GetTextureSection("JimmyHair");
+        pEntry = T2GUITextureSectionManager::GetTextureSection("JimmyHair");
         m_oCrossHair.Create((TFLOAT)(TINT)(pEntry->m_iRight - pEntry->m_iLeft),
                     (TFLOAT)(TINT)(pEntry->m_iBottom - pEntry->m_iTop));
         if (a_iUnk == 0) {
@@ -442,38 +443,38 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
 T2GUITextureSection *ASSeqState::GetPortrait(TINT a_iCharacter)
 {
     switch (a_iCharacter) {
-    case 1: return T2GUITextureSectionManager_GetTextureSection("BobHappy");
-    case 2: return T2GUITextureSectionManager_GetTextureSection("BobSad");
-    case 3: return T2GUITextureSectionManager_GetTextureSection("BobAngry");
-    case 4: return T2GUITextureSectionManager_GetTextureSection("BobNormal");
-    case 5: return T2GUITextureSectionManager_GetTextureSection("JimmyHappy");
-    case 6: return T2GUITextureSectionManager_GetTextureSection("JimmySad");
-    case 7: return T2GUITextureSectionManager_GetTextureSection("JimmyAngry");
-    case 8: return T2GUITextureSectionManager_GetTextureSection("JimmyNormal");
-    case 9: return T2GUITextureSectionManager_GetTextureSection("TimmyHappy");
-    case 10: return T2GUITextureSectionManager_GetTextureSection("TimmySad");
-    case 11: return T2GUITextureSectionManager_GetTextureSection("TimmyAngry");
-    case 12: return T2GUITextureSectionManager_GetTextureSection("TimmyNormal");
-    case 13: return T2GUITextureSectionManager_GetTextureSection("DannyHappy");
-    case 14: return T2GUITextureSectionManager_GetTextureSection("DannySad");
-    case 15: return T2GUITextureSectionManager_GetTextureSection("DannyAngry");
-    case 16: return T2GUITextureSectionManager_GetTextureSection("DannyNormal");
-    case 17: return T2GUITextureSectionManager_GetTextureSection("CosmoSS");
-    case 18: return T2GUITextureSectionManager_GetTextureSection("WandaSS");
-    case 19: return T2GUITextureSectionManager_GetTextureSection("CalamitousSS");
-    case 20: return T2GUITextureSectionManager_GetTextureSection("VladSS");
-    case 21: return T2GUITextureSectionManager_GetTextureSection("PlanktonSS");
-    case 22: return T2GUITextureSectionManager_GetTextureSection("CrockerSS");
-    case 23: return T2GUITextureSectionManager_GetTextureSection("SandySS");
-    case 25: return T2GUITextureSectionManager_GetTextureSection("KrabsSS");
-    case 26: return T2GUITextureSectionManager_GetTextureSection("JorgenSS");
-    case 28: return T2GUITextureSectionManager_GetTextureSection("SamSS");
-    case 29: return T2GUITextureSectionManager_GetTextureSection("TuckerSS");
-    case 30: return T2GUITextureSectionManager_GetTextureSection("BoxGhostSS");
-    case 31: return T2GUITextureSectionManager_GetTextureSection("WalkerSS");
-    case 32: return T2GUITextureSectionManager_GetTextureSection("DutchmanSS");
-    case 33: return T2GUITextureSectionManager_GetTextureSection("PatrickSS");
-    case 34: return T2GUITextureSectionManager_GetTextureSection("GoddardSS");
+    case 1: return T2GUITextureSectionManager::GetTextureSection("BobHappy");
+    case 2: return T2GUITextureSectionManager::GetTextureSection("BobSad");
+    case 3: return T2GUITextureSectionManager::GetTextureSection("BobAngry");
+    case 4: return T2GUITextureSectionManager::GetTextureSection("BobNormal");
+    case 5: return T2GUITextureSectionManager::GetTextureSection("JimmyHappy");
+    case 6: return T2GUITextureSectionManager::GetTextureSection("JimmySad");
+    case 7: return T2GUITextureSectionManager::GetTextureSection("JimmyAngry");
+    case 8: return T2GUITextureSectionManager::GetTextureSection("JimmyNormal");
+    case 9: return T2GUITextureSectionManager::GetTextureSection("TimmyHappy");
+    case 10: return T2GUITextureSectionManager::GetTextureSection("TimmySad");
+    case 11: return T2GUITextureSectionManager::GetTextureSection("TimmyAngry");
+    case 12: return T2GUITextureSectionManager::GetTextureSection("TimmyNormal");
+    case 13: return T2GUITextureSectionManager::GetTextureSection("DannyHappy");
+    case 14: return T2GUITextureSectionManager::GetTextureSection("DannySad");
+    case 15: return T2GUITextureSectionManager::GetTextureSection("DannyAngry");
+    case 16: return T2GUITextureSectionManager::GetTextureSection("DannyNormal");
+    case 17: return T2GUITextureSectionManager::GetTextureSection("CosmoSS");
+    case 18: return T2GUITextureSectionManager::GetTextureSection("WandaSS");
+    case 19: return T2GUITextureSectionManager::GetTextureSection("CalamitousSS");
+    case 20: return T2GUITextureSectionManager::GetTextureSection("VladSS");
+    case 21: return T2GUITextureSectionManager::GetTextureSection("PlanktonSS");
+    case 22: return T2GUITextureSectionManager::GetTextureSection("CrockerSS");
+    case 23: return T2GUITextureSectionManager::GetTextureSection("SandySS");
+    case 25: return T2GUITextureSectionManager::GetTextureSection("KrabsSS");
+    case 26: return T2GUITextureSectionManager::GetTextureSection("JorgenSS");
+    case 28: return T2GUITextureSectionManager::GetTextureSection("SamSS");
+    case 29: return T2GUITextureSectionManager::GetTextureSection("TuckerSS");
+    case 30: return T2GUITextureSectionManager::GetTextureSection("BoxGhostSS");
+    case 31: return T2GUITextureSectionManager::GetTextureSection("WalkerSS");
+    case 32: return T2GUITextureSectionManager::GetTextureSection("DutchmanSS");
+    case 33: return T2GUITextureSectionManager::GetTextureSection("PatrickSS");
+    case 34: return T2GUITextureSectionManager::GetTextureSection("GoddardSS");
     default: return TNULL;
     }
 }

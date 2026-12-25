@@ -17,7 +17,6 @@
 // Provided by other units; their owners aren't visible in this one.
 extern void TGUIWidget_RemoveAllWidgets(TGUIWidget *a_pWidget) __asm__("RemoveAllWidgets__10TGUIWidget");
 
-extern TBOOL CanFocus__7TGUIWidget(TGUIWidget *a_pWidget) __asm__("CanFocus__10TGUIWidget");
 
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
@@ -34,7 +33,6 @@ void PointerExitCallback(TGUIWidget *a_pWidget);
 
 void PointerEnterCallback(TGUIWidget *a_pWidget);
 
-extern void TGUIWidget_SetState(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("SetState__10TGUIWidgetUiUi");
 
 extern void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
@@ -79,8 +77,8 @@ TGUIScreen::TGUIScreen()
     m_aFocusGrabs.Push(TNULL);
     *(TGUIInputManager **)TStack_Top(&m_iInputManagerTop) = this;
 
-    TGUIWidget_SetState(this, TGUIWidget::State_Enabled, TGUIWidget::State_Enabled);
-    TGUIWidget_SetState(this, TGUIWidget::State_Visible, TGUIWidget::State_Visible);
+    SetState(TGUIWidget::State_Enabled, TGUIWidget::State_Enabled);
+    SetState(TGUIWidget::State_Visible, TGUIWidget::State_Visible);
 
     TGUIManager *pManager = TGUIManager::GetSingleton();
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
@@ -227,7 +225,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     if (m_pFocusedWidget) {
         pCommonAncestor = FindCommonAncestor(m_pFocusedWidget, pWidget);
         for (pLoop = m_pFocusedWidget; pLoop != pCommonAncestor; pLoop = pLoop->m_pParent) {
-            TGUIWidget_SetState(pLoop, TGUIWidget::State_Focused, 0);
+            pLoop->SetState(TGUIWidget::State_Focused, 0);
             pLoop->NotifyFocusLost(pWidget, pOldFocus);
         }
     }
@@ -245,7 +243,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     }
     while (!s_oFocusPath.IsEmpty()) {
         pLoop = s_oFocusPath.Pop();
-        TGUIWidget_SetState(pLoop, TGUIWidget::State_Focused, TGUIWidget::State_Focused);
+        pLoop->SetState(TGUIWidget::State_Focused, TGUIWidget::State_Focused);
         pLoop->NotifyFocusGained(pWidget, pOldFocus);
     }
     if (m_pInputContext)
@@ -507,7 +505,7 @@ void TGUIScreen::NotifyFocusGained() {}
 void TGUIScreen::NotifyDescendantAddition(TGUIWidget *a_pWidget)
 {
     if (!m_pPointerGrabWidget)
-        CanFocus__7TGUIWidget(a_pWidget);
+        a_pWidget->CanFocus();
     a_pWidget->Unknown_0x40();
     TGUIWidget::NotifyDescendantAddition(a_pWidget);
 }

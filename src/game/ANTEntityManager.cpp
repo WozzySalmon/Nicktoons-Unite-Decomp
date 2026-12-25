@@ -28,7 +28,6 @@
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *);
 extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *);
 extern void *AStaticMeshItem_Construct(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
-extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("ScaleBoundingRadius__14AModelInstancef");
 extern void GetEnemyClass(TINT a_iKey);
 
 extern AModelManager *g_pModelManager;
@@ -232,7 +231,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     for (TINT i = 0; i < s_iNumModels; i++) {
         if (pModels->HasModel(TString8(s_aszModels[i]))) {
             AModelInstance *pInstance = g_pModelManager->CreateInstance(TString8(s_aszModels[i]));
-            ScaleBoundingRadius(pInstance, g_afBoundingRadiusScales[i]);
+            pInstance->ScaleBoundingRadius(g_afBoundingRadiusScales[i]);
             g_pModelManager->DestroyInstance(pInstance);
         }
     }

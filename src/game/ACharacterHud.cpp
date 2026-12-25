@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -127,9 +127,9 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
 
     TINT iPlayer = a_pOwner->m_iCharacterId;
     const TWCHAR *wszName = GetCharacterName(iPlayer);
-    m_pFont = AMenuFont::ms_pSingleton;
+    m_pFont = g_pMenuFont;
     m_pName = new AGUIFadingText();
-    m_pName->SetUpText((TINT)m_pFont, wszName, m_pFont->GetWidth(wszName, 1.0f));
+    m_pName->SetUpText(m_pFont, wszName, m_pFont->GetTextWidth(wszName, 1.0f));
     m_pName->SetAttachment(a_iNameAnchor, a_iNamePivot);
     m_pName->Show();
     m_pName->m_fAlphaDelay = pBlock->m_fNameFadeDelay;
@@ -270,7 +270,7 @@ void ACharacterHud::UpdateName()
             TINT iPlayer = m_pOwner->m_iCharacterId;
             const TWCHAR *wszName = GetCharacterName(iPlayer);
             m_pName->GetText()->SetText(wszName);
-            m_pName->GetText()->SetLayoutWidth(m_pFont->GetWidth(wszName, 1.0f));
+            m_pName->GetText()->SetLayoutWidth(m_pFont->GetTextWidth(wszName, 1.0f));
             if (iPlayer != 4)
                 m_pName->GetText()->m_iColour = APlayerManager::ms_pSingleton->GetColour(iPlayer);
             m_pName->GetText()->SetAlpha(1.0f);

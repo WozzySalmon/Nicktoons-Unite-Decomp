@@ -11,7 +11,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
-#include "game/AElektronFont.h"
+#include "game/AFonts.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGUISystem.h"
 #include "game/ALevelPieceManager.h"
@@ -133,7 +133,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new ADebugButton(&g_oDebugButtonStyle, ADebugFont::ms_pSingleton);
+        m_apButtons[i] = new ADebugButton(&g_oDebugButtonStyle, g_pDebugFont);
         m_apButtons[i]->SetVisible(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((ADebugButton::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);

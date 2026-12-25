@@ -45,7 +45,7 @@ ACounterHudElement::~ACounterHudElement()
 
 TBOOL ACounterHudElement::OnAttach()
 {
-    m_oStyle.m_pFont = (T2GUIFont *)ATitleFont::ms_pValue;
+    m_oStyle.m_pFont = g_pMediumFont;
 
     m_pCount = new T2GUITextBox();
     m_pCount->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));

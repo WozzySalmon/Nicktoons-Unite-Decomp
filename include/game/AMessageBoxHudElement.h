@@ -10,7 +10,7 @@
 #include "toshi/TVector2.h"
 
 class T2GUITextureSection;
-class AMenuFont;
+class T2GUIFont;
 
 // One of the eight metal pieces of the message box's frame (0x48 bytes):
 // a picture made from a texture section, its offset in the box, and the
@@ -183,8 +183,8 @@ public:
     TGenericListener m_oListener;   // 0x18
     TINT m_iShown;                  // 0x2C: what SetVisible was last given
     AMessageBoxFrame m_oFrame;     // 0x30
-    AMenuFont *m_pFont2C4;       // 0x2C4: the title's font
-    AMenuFont *m_pFont2C8;       // 0x2C8: the text's font
+    T2GUIFont *m_pFont2C4;       // 0x2C4: the title's font
+    T2GUIFont *m_pFont2C8;       // 0x2C8: the text's font
     TINT m_iUnk2CC;                 // 0x2CC
     AGUIText *m_pTitle;         // 0x2D0
     AGUIText *m_pText;          // 0x2D4

@@ -14,6 +14,7 @@
 #include "game/ASoundManager.h"
 #include "toshi/TMath.h"
 #include "game/AGameStateController.h"
+#include "game/T2GUITextureSectionManager.h"
 
 extern TCHAR g_apszFrameStyle[];
 
@@ -153,10 +154,10 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pFrame = new AGUIFrame(iColourA, iColourB, 0, 1, (const TCHAR **)g_apszFrameStyle);
     m_pHolder->AddChildTail(m_pFrame);
 
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(GetPictureName());
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection(GetPictureName());
     m_pCharacterPicture = new T2GUIRectangle();
     m_pCharacterPicture->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
-    SetMaterial(m_pCharacterPicture, pEntry);
+    m_pCharacterPicture->SetMaterial(pEntry);
     m_pCharacterPicture->m_iPivot = m_pCharacterPicture->m_iAnchor = 0;
     m_pCharacterPicture->SetTransform(0.0f, -(TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.25f, 0.0f);
     m_pHolder->AddChildTail(m_pCharacterPicture);
@@ -180,7 +181,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(0x65);
 
     m_pTitleText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pTitleText, AMenuFont::ms_pElektronFont, 10.0f);
+    m_pTitleText->SetFont(g_pElektronFont, 10.0f);
     m_pTitleText->SetScale(0.6f);
     m_pTitleText->m_iPivot = m_pTitleText->m_iAnchor = 0;
     m_pTitleText->SetTransform(0.0f, fOffset, 0.0f);
@@ -190,7 +191,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(0x174);
 
     m_pHintText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pHintText, AMenuFont::ms_pElektronFont, 10.0f);
+    m_pHintText->SetFont(g_pElektronFont, 10.0f);
     m_pHintText->SetScale(0.6f);
     m_pHintText->m_iPivot = m_pHintText->m_iAnchor = 6;
     m_pHintText->SetTransform(0.0f, -10.0f, 0.0f);
@@ -203,7 +204,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_strTokensString.Format(TS16_LITERAL("\000%\000d\000"), 200);
 
     m_pTokensText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pTokensText, AMenuFont::ms_pElektronFont, 10.0f);
+    m_pTokensText->SetFont(g_pElektronFont, 10.0f);
     m_pTokensText->SetScale(0.6f);
     m_pTokensText->m_iPivot = m_pTokensText->m_iAnchor = 8;
     m_pTokensText->SetTransform(0.0f, -10.0f, 0.0f);
@@ -219,12 +220,12 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
         iAnchorA = 5;
         iAnchorB = 3;
     }
-    T2GUITextureSection *pIcon = T2GUITextureSectionManager_GetTextureSection("LocationIcon");
+    T2GUITextureSection *pIcon = T2GUITextureSectionManager::GetTextureSection("LocationIcon");
     TVector2 vUV0, vUV1, vUV2, vUV3;
 
     m_apArrows[0] = new T2GUIRectangle();
     m_apArrows[0]->Create((TFLOAT)(pIcon->m_iRight - pIcon->m_iLeft), (TFLOAT)(pIcon->m_iBottom - pIcon->m_iTop));
-    SetMaterial(m_apArrows[0], pIcon);
+    m_apArrows[0]->SetMaterial(pIcon);
     m_apArrows[0]->SetAttachment(iAnchorA, iAnchorB);
     m_pHolder->AddChildTail(m_apArrows[0]);
     m_oStack.Push((T2GUIElement *const *)&m_apArrows[0]);
@@ -233,14 +234,14 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
 
     m_apArrows[1] = new T2GUIRectangle();
     m_apArrows[1]->Create((TFLOAT)(pIcon->m_iRight - pIcon->m_iLeft), (TFLOAT)(pIcon->m_iBottom - pIcon->m_iTop));
-    SetMaterial(m_apArrows[1], pIcon);
+    m_apArrows[1]->SetMaterial(pIcon);
     m_apArrows[1]->SetAttachment(iAnchorA, iAnchorB);
     m_pHolder->AddChildTail(m_apArrows[1]);
     m_oStack.Push((T2GUIElement *const *)&m_apArrows[1]);
 
     m_pCursorText = new T2GUITextBox();
-    AMenuFont *pFont = AMenuFont::ms_pMediumFont;
-    T2GUITextBox_SetFont(m_pCursorText, pFont, pFont->GetWidth(g_wszEmptyCursorText, 1.0f));
+    T2GUIFont *pFont = g_pMediumFont;
+    m_pCursorText->SetFont(pFont, pFont->GetTextWidth(g_wszEmptyCursorText, 1.0f));
     m_pCursorText->SetText(g_wszEmptyCursorText);
     m_pCursorText->SetAttachment(iAnchorA, iAnchorB);
     m_pHolder->AddChildTail(m_pCursorText);
@@ -257,9 +258,8 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
 void AWeaponUpgradeList::SetTitle(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pTitleText;
-    pText->m_wszText = (void *)a_wszText;
-    pText->m_iHeightDirty = 1;
-    TFLOAT fWidth = AMenuFont::ms_pElektronFont->GetWidth(a_wszText, 0.6f);
+    pText->SetText(a_wszText);
+    TFLOAT fWidth = g_pElektronFont->GetTextWidth(a_wszText, 0.6f);
     T2GUITextBox *pText2 = m_pTitleText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
@@ -268,9 +268,8 @@ void AWeaponUpgradeList::SetTitle(const TWCHAR *a_wszText)
 void AWeaponUpgradeList::SetHint(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pHintText;
-    pText->m_wszText = (void *)a_wszText;
-    pText->m_iHeightDirty = 1;
-    TFLOAT fWidth = AMenuFont::ms_pElektronFont->GetWidth(a_wszText, 0.6f);
+    pText->SetText(a_wszText);
+    TFLOAT fWidth = g_pElektronFont->GetTextWidth(a_wszText, 0.6f);
     T2GUITextBox *pText2 = m_pHintText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
@@ -279,9 +278,8 @@ void AWeaponUpgradeList::SetHint(const TWCHAR *a_wszText)
 void AWeaponUpgradeList::SetCaption(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pTokensText;
-    pText->m_wszText = (void *)a_wszText;
-    pText->m_iHeightDirty = 1;
-    TFLOAT fWidth = AMenuFont::ms_pElektronFont->GetWidth(a_wszText, 0.6f);
+    pText->SetText(a_wszText);
+    TFLOAT fWidth = g_pElektronFont->GetTextWidth(a_wszText, 0.6f);
     T2GUITextBox *pText2 = m_pTokensText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
@@ -737,9 +735,8 @@ static inline void UpdateLevelText(AWeaponUpgradeItem *a_pThis)
 {
     const TWCHAR *pText = a_pThis->m_strLevelString.GetString(0);
     T2GUITextBox *pLabel = a_pThis->m_pLevel;
-    pLabel->m_wszText = (void *)pText;
-    pLabel->m_iHeightDirty = 1;
-    TFLOAT fWidth = AMenuFont::ms_pElektronFont->GetWidth(a_pThis->m_strLevelString.GetString(0), 0.75f);
+    pLabel->SetText(pText);
+    TFLOAT fWidth = g_pElektronFont->GetTextWidth(a_pThis->m_strLevelString.GetString(0), 0.75f);
     pLabel = a_pThis->m_pLevel;
     pLabel->m_fWidth = fWidth;
     pLabel->m_iHeightDirty = 1;
@@ -750,17 +747,17 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     m_iDisabled = a_iUnkA0;
     m_iWeapon = a_iUnk9C;
     m_strPictureName = a_szName;
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(a_szName);
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection(a_szName);
 
     m_pPicture = new T2GUIRectangle();
     m_pPicture->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture->m_iPivot = m_pPicture->m_iAnchor = 3;
-    SetMaterial(m_pPicture, pEntry);
+    m_pPicture->SetMaterial(pEntry);
     AddChildTail(m_pPicture);
 
     const TWCHAR *wszName = T2Locale::ms_pSingleton->GetString(a_iText);
     m_pName = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pName, AMenuFont::ms_pSingleton, 10.0f);
+    m_pName->SetFont(g_pMenuFont, 10.0f);
     m_pName->SetScale(0.75f);
     m_pName->SetAttachment(3, 6);
     m_pName->SetTransform((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) * 0.5f, 0.0f, 0.0f);
@@ -770,11 +767,11 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     else
         m_pName->SetText(g_pwszUnknownWeapon);
     m_pName->m_iAlignment = 0;
-    TFLOAT fWidth = AMenuFont::ms_pSingleton->GetWidth(wszName, 0.75f);
-    m_pName->SetLayoutWidth(TMath::Min(fWidth, AMenuFont::ms_pSingleton->GetWidth(g_pwszMaximumWeaponName, 0.75f)));
+    TFLOAT fWidth = g_pMenuFont->GetTextWidth(wszName, 0.75f);
+    m_pName->SetLayoutWidth(TMath::Min(fWidth, g_pMenuFont->GetTextWidth(g_pwszMaximumWeaponName, 0.75f)));
     AddChildTail(m_pName);
 
-    T2GUITextureSection *pBar = T2GUITextureSectionManager_GetTextureSection("WeaponProgressBar");
+    T2GUITextureSection *pBar = T2GUITextureSectionManager::GetTextureSection("WeaponProgressBar");
     TFLOAT fY = 8.0f;
     TFLOAT fX = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) + fY;
     for (TINT i = 0; i < 3; i++) {
@@ -784,7 +781,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
         const TFLOAT fBarHeight = 12.0f;
         m_apProgressBars[i] = new T2GUIRectangle();
         m_apProgressBars[i]->Create(fBarWidth, fBarHeight);
-        SetMaterial(m_apProgressBars[i], pBar);
+        m_apProgressBars[i]->SetMaterial(pBar);
         m_apProgressBars[i]->m_iPivot = m_apProgressBars[i]->m_iAnchor = 3;
         m_apProgressBars[i]->SetTransform(fX + 2.0f, fY, 0.0f);
         m_apProgressBars[i]->SetColour(g_uiBarFullColour);
@@ -792,7 +789,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
 
         m_apBarFrames[i] = new T2GUIRectangle();
         m_apBarFrames[i]->Create(fFrameWidth, fFrameHeight);
-        SetMaterial(m_apBarFrames[i], pBar);
+        m_apBarFrames[i]->SetMaterial(pBar);
         m_apBarFrames[i]->m_iPivot = m_apBarFrames[i]->m_iAnchor = 3;
         m_apBarFrames[i]->SetTransform(fX, fY, 0.0f);
         m_apBarFrames[i]->SetColour(g_uiBarFrameColour);
@@ -803,7 +800,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     m_strLevelString.Format(TS16_LITERAL("\000-\000"));
 
     m_pLevel = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pLevel, AMenuFont::ms_pElektronFont, 10.0f);
+    m_pLevel->SetFont(g_pElektronFont, 10.0f);
     m_pLevel->SetScale(0.75f);
     m_pLevel->SetAttachment(5, 5);
     m_pLevel->m_iColour = -1;
@@ -816,10 +813,10 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
     m_iLevel = m_iStartLevel = pManager->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) + 1;
     UpdateUpgradeBars();
 
-    T2GUITextureSection *pHighlight = T2GUITextureSectionManager_GetTextureSection("HighlightBar");
+    T2GUITextureSection *pHighlight = T2GUITextureSectionManager::GetTextureSection("HighlightBar");
     m_pHighlightBar = new T2GUIRectangle();
     m_pHighlightBar->Create((TFLOAT)(pHighlight->m_iRight - pHighlight->m_iLeft), (TFLOAT)(pHighlight->m_iBottom - pHighlight->m_iTop));
-    SetMaterial(m_pHighlightBar, pHighlight);
+    m_pHighlightBar->SetMaterial(pHighlight);
     m_pHighlightBar->m_iPivot = m_pHighlightBar->m_iAnchor = 4;
     m_pHighlightBar->SetFlag(1, m_iDisabled == 0);
     AddChildHead(m_pHighlightBar);

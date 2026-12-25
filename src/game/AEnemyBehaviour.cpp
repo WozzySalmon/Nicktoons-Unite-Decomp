@@ -25,10 +25,6 @@
 // the entity's slot 98 takes (GetAttackKnockback).
 TINT GetAttackPlayer(TINT a_iId);
 TINT GetAttackKnockback(TINT a_iId);
-// Functions of the players object (APlayerManager::ms_pSingleton) not in APlayerManager.h.
-TBOOL IsAnyInChains(APlayerManager *a_pPlayers) __asm__("IsAnyInChains__14APlayerManager");
-TBOOL AreAllControlledDead(APlayerManager *a_pPlayers) __asm__("AreAllControlledDead__14APlayerManager");
-TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPossessing__14APlayerManager");
 
 extern TINT g_iFriendlyFireOff;
 extern TFLOAT g_fRecentAttackTime;
@@ -67,7 +63,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
     if (a_pEntity->IsA(&AEnemy::ms_oClass))
         return !*(bool *)&static_cast<AEnemy *>(a_pEntity)->m_iPossessed;
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
-        if (IsAnyInChains(APlayerManager::ms_pSingleton)) {
+        if (APlayerManager::ms_pSingleton->IsAnyInChains()) {
             bool bUnk = static_cast<APlayerEntity *>(a_pEntity)->m_pChains;
             return !bUnk;
         }
@@ -88,8 +84,8 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
             }
         players:
             TBOOL bResult = TFALSE;
-            if (!AreAllControlledDead(APlayerManager::ms_pSingleton))
-                bResult = IsOnlyDannyPossessing(APlayerManager::ms_pSingleton) == 0;
+            if (!APlayerManager::ms_pSingleton->AreAllControlledDead())
+                bResult = APlayerManager::ms_pSingleton->IsOnlyDannyPossessing() == 0;
             return bResult;
         }
         if (a_pEntity->IsDead() == 0)

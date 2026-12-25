@@ -17,12 +17,8 @@
 #include "toshi/TGUITextureSection.h"
 #include "toshi/TGUITextureSectionBlock.h"
 #include "game/T2GUIFontManager.h"
+#include "toshi/TGUIElement.h"
 
-// Two empty functions of another unit, called first by InitialiseClass and
-// last by DeinitialiseClass (OpenBarnyard initialises TGUIFunction's classes
-// there).
-void TGUIElement_InitialiseStatic() __asm__("InitialiseStatic__11TGUIElement");
-void TGUIElement_DeinitialiseStatic() __asm__("DeinitialiseStatic__11TGUIElement");
 
 TClass *TGUIManager::GetClass() const { return &ms_oClass; }
 TObject *TGUIManager::CreateTObject() { return new TGUIManager(); }
@@ -132,7 +128,7 @@ void TGUIManager::InitialiseClass()
     if (s_bStaticsInitialised == TTRUE)
         return;
 
-    TGUIElement_InitialiseStatic();
+    TGUIElement::InitialiseStatic();
     const_cast<TClass *>(TClass::Find("TGUIDeserialisable", TNULL))
         ->RecurseTree(TNULL, TNULL, InitialiseGUIClassCallback, TNULL);
     const_cast<TClass *>(TClass::Find("TGUIComponent", TNULL))
@@ -157,7 +153,7 @@ void TGUIManager::DeinitialiseClass()
         ->RecurseTree(TNULL, TNULL, DeinitialiseGUIClassCallback, TNULL);
     const_cast<TClass *>(TClass::Find("TGUIDeserialisable", TNULL))
         ->RecurseTree(TNULL, TNULL, DeinitialiseGUIClassCallback, TNULL);
-    TGUIElement_DeinitialiseStatic();
+    TGUIElement::DeinitialiseStatic();
     s_bStaticsInitialised = TFALSE;
 }
 

@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -67,7 +67,6 @@ public:
 
 // ---- AHudWeaponIcon: the constructor ----
 
-void T2GUITransform_Rotate(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
 
 AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
 {
@@ -111,7 +110,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     TFLOAT fW, fH;
     m_pPicture2->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
-    T2GUITransform_Rotate(&m_oTransform, a_fUnk);
+    m_oTransform.Rotate(a_fUnk);
     m_pPicture1->m_pOwner = this;
 }
 

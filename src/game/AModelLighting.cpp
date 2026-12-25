@@ -36,7 +36,6 @@ extern AModelManager *g_pModelManager;
 
 TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
-void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 
 template <> AModelLighting *TSingleton<AModelLighting>::ms_pSingleton = TNULL;
 TFLOAT g_fShadeCoefficient = 1.0f;
@@ -85,7 +84,7 @@ void AModelLighting::ClearLights()
 
 void AModelLighting::UpdateModels()
 {
-    ForEachModel(g_pModelManager, LightModelCallback);
+    g_pModelManager->ForEachModel(LightModelCallback);
 }
 
 // Stand-ins for the constants of two functions stripped from the retail build.

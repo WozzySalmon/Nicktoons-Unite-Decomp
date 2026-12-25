@@ -35,7 +35,6 @@ extern const TINT g_iMaxInt;
 
 TBOOL IsAttack(TINT a_iId);
 
-APlayerEntity *GetLeastFollowedPlayer(APlayerManager *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("GetLeastFollowedPlayer__14APlayerManageriPii");
 
 TINT GetClosestSlot(APlayerManager *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("GetClosestSlot__14APlayerManageriRC8TVector4");
 
@@ -180,14 +179,14 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
             iCandidate = 0;
     }
     TINT iFound = 0;
-    APlayerEntity *pPlayer = GetLeastFollowedPlayer(pPlayers, 1, &iFound, iCandidate);
+    APlayerEntity *pPlayer = pPlayers->GetLeastFollowedPlayer(1, &iFound, iCandidate);
     if (pPlayer == TNULL) {
         TINT iLast = m_iFollowSlot;
         if (iLast <= 3)
             pPlayer = pPlayers->m_apPlayers[iLast];
         iFound = iLast;
         if (!((ANTCharEntity *)pPlayer)->IsPlayerControlled())
-            pPlayer = GetLeastFollowedPlayer(pPlayers, 1, &iFound, g_iMaxInt);
+            pPlayer = pPlayers->GetLeastFollowedPlayer(1, &iFound, g_iMaxInt);
     }
     if (m_iFollowSlot != -1)
         pPlayers->m_aAttackSlots[m_iFollowSlot].ReleaseOwner(m_pOwner);

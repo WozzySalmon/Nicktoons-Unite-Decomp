@@ -7,7 +7,7 @@
 #include "game/AGUIFadingText.h"
 
 class APlayerEntity;
-class AMenuFont;
+class T2GUIFont;
 
 // The HUD of a character (constructor ACharacterHud::ACharacterHud, code in
 // game/ACharacterHud.cpp; vtable _vt.13ACharacterHud): the icons of AHudCharacterIcon,
@@ -45,7 +45,7 @@ public:
     AHudWeaponIcon *m_pWeaponIcon;    // 0x64
     T2GUIRectangle *m_pWeaponHolder;    // 0x68: the holder of AHudWeaponIcon
     AGUIFadingText *m_pName;     // 0x6C: the player's name
-    AMenuFont *m_pFont;     // 0x70
+    T2GUIFont *m_pFont;     // 0x70
     TFLOAT m_fUnk74;           // 0x74
     TINT m_iUnk78;             // 0x78
     TFLOAT m_fUnk7C;           // 0x7C

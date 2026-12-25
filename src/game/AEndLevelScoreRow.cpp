@@ -23,7 +23,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -36,10 +36,6 @@
 const TWCHAR *GetPlayerName(TINT a_iPlayer);
 
 // Two of the game's fonts.
-extern T2GUIFont *g_pMediumFont;
-
-extern T2GUIFont *g_pElektronFont;
-
 AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount)
     : m_pName(TNULL), m_pFrame(TNULL), m_pCharacter(TNULL), m_pFrameAfterCharacter(TNULL), m_pFrameAfterCounter(TNULL), m_pCounter(TNULL),
       m_pToken(TNULL), m_pStar(TNULL), m_pFrameAfterStar(TNULL)
@@ -59,7 +55,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     // The name.
     m_pName = new AGUIFadingText();
     const TWCHAR *wszName = GetPlayerName(a_pPlayer->m_iCharacterId);
-    m_pName->SetUpText((TINT)pFont, wszName, pData->m_fScoreNameScale);
+    m_pName->SetUpText(pFont, wszName, pData->m_fScoreNameScale);
     m_pName->SetAttachment(3, 3);
     m_pName->m_oText.SetAttachment(3, 3);
     m_pName->m_oText.m_iColour = uiColour;
@@ -97,7 +93,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_oCounter.m_pFont = g_pMediumFont;
     TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afScoreCountColour[0], pData->m_afScoreCountColour[1], pData->m_afScoreCountColour[2], 1.0f);
     m_pCounter = new AGUIFadingText();
-    m_pCounter->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
+    m_pCounter->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
     m_pCounter->SetAttachment(3, 5);
     m_pCounter->Show();
     m_pCounter->m_oText.m_iColour = uiCounterColour;
@@ -216,8 +212,7 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
-        pText->m_wszText = m_oCounter.m_awszText;
-        pText->m_iHeightDirty = 1;
+        pText->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {
             TFLOAT fUnused, fHeight;
             T2GUITextBox *pBoxText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);

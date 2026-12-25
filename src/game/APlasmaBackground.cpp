@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -66,7 +66,7 @@ APlasmaBackground::APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szG
 {
     m_fCloudOffset = m_fCloudAngle = 0.0f;
     m_iLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary(a_szMatLib);
-    T2GUITextureSectionManager_UpdateMaterials();
+    T2GUITextureSectionManager::UpdateMaterials();
     TUtil::MemClear(m_apPicture, 0xC);
     Init(a_szGradient, a_szCloud, a_szCloudAdditive);
 }
@@ -75,7 +75,7 @@ APlasmaBackground::~APlasmaBackground()
 {
     Clear();
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLibrary);
-    T2GUITextureSectionManager_UpdateMaterials();
+    T2GUITextureSectionManager::UpdateMaterials();
 }
 
 void APlasmaBackground::Tick(TFLOAT a_fDeltaTime)
@@ -94,7 +94,7 @@ void APlasmaBackground::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, 
     m_apPicture[iPicture]->CreateBuffers(4);
     m_apPicture[iPicture]->m_iPivot = m_apPicture[iPicture]->m_iAnchor = 0;
     m_apPicture[iPicture]->m_iColour = 0x911CBCFF;
-    T2GUIMaterial *pGradient = T2GUITextureSectionManager_GetTextureSection(a_szGradient)->GetMaterial();
+    T2GUIMaterial *pGradient = T2GUITextureSectionManager::GetTextureSection(a_szGradient)->GetMaterial();
     pGradient->Unk7(0);
     m_apPicture[iPicture]->m_pMaterial = pGradient;
     AddChildTail(m_apPicture[iPicture]);
@@ -103,7 +103,7 @@ void APlasmaBackground::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, 
     m_apPicture[iPicture] = new T2GUIPolygon();
     m_apPicture[iPicture]->CreateBuffers(4);
     m_apPicture[iPicture]->m_iPivot = m_apPicture[iPicture]->m_iAnchor = 0;
-    T2GUIMaterial *pCloud = T2GUITextureSectionManager_GetTextureSection(a_szCloud)->GetMaterial();
+    T2GUIMaterial *pCloud = T2GUITextureSectionManager::GetTextureSection(a_szCloud)->GetMaterial();
     pCloud->Unk7(0);
     m_apPicture[iPicture]->m_pMaterial = pCloud;
     m_apPicture[iPicture]->m_iColour = 0x911CBCFF;
@@ -113,7 +113,7 @@ void APlasmaBackground::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, 
     m_apPicture[iPicture] = new T2GUIPolygon();
     m_apPicture[iPicture]->CreateBuffers(4);
     m_apPicture[iPicture]->m_iPivot = m_apPicture[iPicture]->m_iAnchor = 0;
-    T2GUIMaterial *pCloudAdditive = T2GUITextureSectionManager_GetTextureSection(a_szCloudAdditive)->GetMaterial();
+    T2GUIMaterial *pCloudAdditive = T2GUITextureSectionManager::GetTextureSection(a_szCloudAdditive)->GetMaterial();
     pCloudAdditive->Unk7(3);
     m_apPicture[iPicture]->m_pMaterial = pCloudAdditive;
     m_apPicture[iPicture]->m_iColour = 0x911CBCFF;

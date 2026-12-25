@@ -51,6 +51,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "toshi/TMath.h"
 #include "game/AGameStateController.h"
+#include "game/AProjectileCrockerPowerDrain.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;
@@ -206,8 +207,6 @@ TBOOL IsPlayerAttack(TINT a_iUnk);
 
 TINT GetAttackDamage(TINT a_iUnk);
 
-// AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
-void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 
@@ -1230,7 +1229,7 @@ void ACrocker::FireMissile(TINT a_iHand)
         vVelocity.Multiply(3.0f);
         vVelocity.Add(m_vStrafeDirection * 13.0f * 0.3f);
         pShot->m_pBoss = (ANTWorldEntity *)this;
-        SetVelocity(pShot, vVelocity);
+        ((AProjectileCrockerPowerDrain *)pShot)->SetVelocity(vVelocity);
     }
 }
 

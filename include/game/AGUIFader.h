@@ -3,6 +3,8 @@
 
 #include "game/T2GUIElement.h"
 
+class T2GUIFont;
+
 class APlayerEntity;
 class AGUIFadingText;
 class AGUIFadingPicture;

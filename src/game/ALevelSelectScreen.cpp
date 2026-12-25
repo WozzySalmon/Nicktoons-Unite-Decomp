@@ -15,6 +15,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TColor.h"
 #include "game/AGameStateController.h"
+#include "game/T2GUITextureSectionManager.h"
 
 ALevelSelectScreen::ALevelSelectScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : AMainMenuScreen(a_pState, 4)
@@ -157,7 +158,7 @@ void ALevelSelectScreen::BuildPage()
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
         AGUIMenuEntry *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
-                                                   LevelChosenCallback, pEntry, AMenuFont::ms_pMediumFont,
+                                                   LevelChosenCallback, pEntry, g_pMediumFont,
                                                    AHudData::ms_pSingleton->m_pMenu->m_fLevelTextScale, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
             pItem->SetEnabled(TTRUE);
@@ -248,7 +249,7 @@ void ALevelSelectScreen::CreateArrows()
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afArrowColour[0], pColours->m_afArrowColour[1], pColours->m_afArrowColour[2], 1.0f);
 
-    T2GUITextureSection *pMaterial = T2GUITextureSectionManager_GetTextureSection("LocationIcon");
+    T2GUITextureSection *pMaterial = T2GUITextureSectionManager::GetTextureSection("LocationIcon");
 
     // The up arrow: the picture upside down.
     m_apArrows[0] = new AGUIFadingPicture();

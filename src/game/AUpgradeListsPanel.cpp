@@ -11,7 +11,7 @@
 #include "game/AWanderingValue.h"
 #include "game/T2GUITextBox.h"
 #include "game/ARandom.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AGUISystem.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/T2Locale.h"
@@ -27,7 +27,7 @@ TFLOAT g_fShakeOffset = 0.0f;
 // Two random offsets in [-1, 1) for the drawing of the text. Inline: only
 // the drawing callback's address is taken, so GCC writes it out at the end
 // of the unit, after the vtable (its constants follow the vtable too).
-inline void ShakeUpgradeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+inline void ShakeUpgradeTextCallback(TINT a_iCharIndex, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
@@ -36,7 +36,7 @@ inline void ShakeUpgradeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 class AShakingTextBox : public T2GUITextBox {
 public:
     AShakingTextBox() {}
-    virtual void Render() { RenderWithCallback((void *)ShakeUpgradeTextCallback); }
+    virtual void Render() { RenderWithCallback(ShakeUpgradeTextCallback); }
     virtual void Tick(TFLOAT a_fDeltaTime)
     {
         g_oUpgradeTextWander.Update(a_fDeltaTime);
@@ -150,7 +150,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pPromptRow->GetDimensions(fWidth, fHeight);
 
     m_pHint = new AShakingTextBox();
-    T2GUITextBox_SetFont(m_pHint, AMenuFont::ms_pSingleton, fWidth);
+    m_pHint->SetFont(g_pMenuFont, fWidth);
     m_pHint->SetAttachment(3, 0);
     m_pHint->SetText(T2Locale::ms_pSingleton->GetString(0x407));
     m_pHint->SetScale(fScale);

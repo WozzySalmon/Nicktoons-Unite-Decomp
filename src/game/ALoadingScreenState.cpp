@@ -7,9 +7,11 @@
 #include "game/ALoadingScreenState.h"
 #include "game/AGUISystem.h"
 #include "game/ALevelWorld.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AGameStateController.h"
 #include "game/ANTWorldGameState.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/T2GUIFont.h"
 
 TDEFINE_CLASS(ALoadingScreenState, ANTGameState, 0x10000, 4);
 
@@ -121,29 +123,29 @@ void ALoadingScreenState::OnInsertion()
     pRoot->GetDimensions(fWidth, fHeight);
     m_pBackdrop->SetDimensions(fWidth, fHeight);
     m_iTextureLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary(pGroup[3]);
-    T2GUITextureSectionManager_UpdateMaterials();
+    T2GUITextureSectionManager::UpdateMaterials();
 
     // The icons and texts go under the GUI system's root element.
     T2GUIElement *pParent = AGUISystem::ms_pSingleton->m_pRootElement;
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(pGroup[0]);
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection(pGroup[0]);
     m_pEntryCC = pEntry;
     const TFLOAT fOne = 1.0f;
     m_pIcon1 = new T2GUIRectangle();
     m_pIcon1->Create(pEntry->GetWidth(), pEntry->GetHeight());
-    SetMaterial(m_pIcon1, pEntry);
+    m_pIcon1->SetMaterial(pEntry);
     m_pIcon1->m_iPivot = m_pIcon1->m_iAnchor = (iSeven = 7);
 
-    pEntry = T2GUITextureSectionManager_GetTextureSection(pGroup[1]);
+    pEntry = T2GUITextureSectionManager::GetTextureSection(pGroup[1]);
     m_pIconSection = pEntry;
     m_pIconBC = new T2GUIRectangle();
     m_pIconBC->Create(pEntry->GetWidth(), pEntry->GetHeight());
-    SetMaterial(m_pIconBC, pEntry);
+    m_pIconBC->SetMaterial(pEntry);
     m_pIconBC->m_iPivot = m_pIconBC->m_iAnchor = iSeven;
 
-    pEntry = T2GUITextureSectionManager_GetTextureSection(pGroup[2]);
+    pEntry = T2GUITextureSectionManager::GetTextureSection(pGroup[2]);
     m_pIcon2 = new T2GUIRectangle();
     m_pIcon2->Create(pEntry->GetWidth(), pEntry->GetHeight());
-    SetMaterial(m_pIcon2, pEntry);
+    m_pIcon2->SetMaterial(pEntry);
     m_pIcon2->m_iPivot = m_pIcon2->m_iAnchor = iSeven;
 
     pParent->AddChildTail(m_pIconBC);
@@ -151,22 +153,22 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pIcon1);
 
     void *pName = GetLevelName(m_oLoadParams.m_iLevel);
-    ALargeFont *pFontCC = ALargeFont::ms_pSingleton;
+    T2GUIFont *pFontCC = g_pLargeFont;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pNameText = pText;
-    T2GUITextBox_SetFont(pText, pFontCC, T2GUIFont_GetTextWidth(pFontCC, pName, fOne));
+    pText->SetFont(pFontCC, T2GUIFont_GetTextWidth(pFontCC, pName, fOne));
     m_pNameText->SetText((const TWCHAR *)pName);
     m_pNameText->SetUnk58(1);
     pParent->AddChildTail(m_pNameText);
     m_pNameText->GetDimensions(fWidth, fHeight);
     m_pNameText->m_iColour = iColour;
 
-    TFLOAT fScale = T2GUIFont_GetLineHeight(pFontCC);
+    TFLOAT fScale = pFontCC->GetLineHeight();
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
     T2GUITextBox *pText2 = new T2GUITextBox();
-    AMenuFont *pFontC0 = AMenuFont::ms_pSingleton;
+    T2GUIFont *pFontC0 = g_pMenuFont;
     m_pSecondText = pText2;
-    T2GUITextBox_SetFont(pText2, pFontC0, T2GUIFont_GetTextWidth(pFontC0, pString, fOne));
+    pText2->SetFont(pFontC0, T2GUIFont_GetTextWidth(pFontC0, pString, fOne));
     m_pSecondText->SetText((const TWCHAR *)pString);
     m_pSecondText->SetTransform(0.0f, fScale * 0.75f, 0.0f);
     m_pSecondText->SetUnk58(1);
@@ -215,7 +217,7 @@ void ALoadingScreenState::OnRemoval()
 
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iTextureLibrary);
     m_iTextureLibrary = 0;
-    T2GUITextureSectionManager_UpdateMaterials();
+    T2GUITextureSectionManager::UpdateMaterials();
     AJoinManager::ms_pSingleton->m_iJoinMode = m_iSavedJoinMode;
 }
 
@@ -257,7 +259,7 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
     SetProgress(fScale);
 
     if (m_pLevelWorld->UpdateLoading(a_fDeltaTime)) {
-        PrintLoadingTimes(m_pLevelWorld);
+        m_pLevelWorld->PrintLoadingTimes();
         ANTWorldGameState *pNew = (ANTWorldGameState *)m_pNextClass->CreateObject();
         pNew->m_pLevelWorld = m_pLevelWorld;
         m_pLevelWorld = TNULL;

@@ -7,7 +7,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/AApplication.h"
 #include "game/AGUISystem.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AJoinManager.h"
 #include "game/AMusicManager.h"
@@ -37,9 +37,9 @@ void AControllerMessageScreen::Open()
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScreenWidth, fScreenHeight;
     g_pT2GUI->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
-    AMenuFont *pFont = AMenuFont::ms_pSingleton;
+    T2GUIFont *pFont = g_pMenuFont;
     m_pText = new AGUIText();
-    m_pText->SetUpText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f));
+    m_pText->SetUpText(pFont, m_wszText, pFont->GetTextWidth(m_wszText, 1.0f));
     m_pText->GetText()->SetLayoutWidth(fWidth * 0.7f);
     m_pText->m_iPivot = m_pText->m_iAnchor = 4;
     m_pText->GetText()->m_iColour = -1;

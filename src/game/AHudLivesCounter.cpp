@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -64,7 +64,7 @@
 AHudLivesCounter::AHudLivesCounter()
 {
     m_iShownLives = -1;
-    m_iFont = 0;
+    m_pFont = TNULL;
     m_pNumber = TNULL;
     m_pPicture = TNULL;
     m_pNumberHolder = TNULL;
@@ -77,9 +77,9 @@ AHudLivesCounter::AHudLivesCounter()
     FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
 
     m_pNumber = new AGUIFadingText();
-    AMenuFont *pFont = AMenuFont::ms_pMediumFont;
-    m_iFont = (TINT)pFont;
-    m_pNumber->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszNumber, 1.0f));
+    T2GUIFont *pFont = g_pMediumFont;
+    m_pFont = pFont;
+    m_pNumber->SetUpText(pFont, TS16_LITERAL("\000\000\000"), pFont->GetTextWidth(m_awszNumber, 1.0f));
     m_pNumber->SetAttachment(4, 4);
     m_pNumber->SetFlag(1, TTRUE);
     m_pNumber->m_oTransform.Scale(pBlock->m_fLivesScale, pBlock->m_fLivesScale);
@@ -96,7 +96,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumber->m_fRestScale = pBlock->m_fLivesScale;
     m_pNumber->m_iPulseStops = 1;
 
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("LivesBit");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection("LivesBit");
     m_pPicture = new AGUIFadingPicture();
     m_pPicture->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture->SetAttachment(4, 4);
@@ -198,7 +198,7 @@ void AHudLivesCounter::UpdateLives()
         m_iShownLives = 0;
     FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
     m_pNumber->GetText()->SetText(m_awszNumber);
-    m_pNumber->GetText()->SetLayoutWidth(((AMenuFont *)m_iFont)->GetWidth(m_awszNumber, 1.0f));
+    m_pNumber->GetText()->SetLayoutWidth(m_pFont->GetTextWidth(m_awszNumber, 1.0f));
 }
 
 void AHudLivesCounter::Render()

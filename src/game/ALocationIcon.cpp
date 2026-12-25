@@ -15,7 +15,7 @@
 #include "game/AGUIFader.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -23,6 +23,7 @@
 #include "game/AHudTimer.h"
 #include "game/ACollisionManager2.h"
 #include "game/AFreeCamera.h"
+#include "game/T2GUITextureSectionManager.h"
 
 
 // ---- ALocationIcon: the location icon ----
@@ -38,7 +39,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
 
     m_pFrame = new T2GUIPolygon();
     m_pFrame->CreateBuffers(4);
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("LocationIcon");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection("LocationIcon");
     m_pFrame->m_pMaterial = pEntry->m_pMaterial;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
@@ -48,12 +49,12 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     pUV[2].Set(pEntry->m_fU3, pEntry->m_fV3);
     pUV[3].Set(pEntry->m_fU2, pEntry->m_fV2);
 
-    pEntry = T2GUITextureSectionManager_GetTextureSection(a_szName);
+    pEntry = T2GUITextureSectionManager::GetTextureSection(a_szName);
     m_fIconWidth = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) * 0.6f;
     m_fIconHeight = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.6f;
     m_pIcon = new T2GUIRectangle();
     m_pIcon->Create(m_fIconWidth, m_fIconHeight);
-    SetMaterial(m_pIcon, pEntry);
+    m_pIcon->SetMaterial(pEntry);
     AddChildTail(m_pIcon);
 
     TVector2 vSize(30.0f, 50.0f);

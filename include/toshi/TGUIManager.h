@@ -13,6 +13,8 @@
 #include "toshi/TString16.h"
 #include "toshi/TSumOfMinterms.h"
 
+class T2GUIFont;
+
 class PPropertyBlock;
 class PPropertyReader;
 class PPropertyReaderParseError;

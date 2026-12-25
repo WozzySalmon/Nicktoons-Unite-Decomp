@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AInGameMessageScreen.h"
 #include "game/T2GUIRectangle.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 
 extern TCHAR g_apszFrameStyle[];
 
@@ -46,8 +46,8 @@ AInGameHintScreen::~AInGameHintScreen()
 void AInGameHintScreen::ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
 {
     if (m_pHintText && m_pFrame && m_pHolder && a_wszHint) {
-        AMenuFont *pFont = AMenuFont::ms_pLargeFont;
-        m_pHintText->SetText(pFont, pFont->GetWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
+        T2GUIFont *pFont = g_pLargeFont;
+        m_pHintText->SetText(pFont, pFont->GetTextWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
         TFLOAT fWidth, fHeight;
         m_pHintText->GetDimensions(fWidth, fHeight);
         m_pHintText->AddChildTail(m_pFrame);

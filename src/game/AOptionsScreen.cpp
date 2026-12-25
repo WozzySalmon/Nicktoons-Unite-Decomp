@@ -5,11 +5,12 @@
 #include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AHudData.h"
 #include "game/AWeaponManager.h"
 #include "game/ALivesManager.h"
 #include "toshi/T2Locale.h"
+#include "game/T2GUITextureSectionManager.h"
 
 // The fourth option.
 extern TINT g_iRibbonShotCheat;
@@ -26,8 +27,8 @@ void AOptionsScreen::Open()
 {
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIMenuToggleRecord oEntry;
-    oEntry.m_pFont = AMenuFont::ms_pMediumFont;
-    oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+    oEntry.m_pFont = g_pMediumFont;
+    oEntry.m_pMaterial = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
                         (TINT)(pLook->m_afColour[2] * 255.0f) << 8 | 0xFF;

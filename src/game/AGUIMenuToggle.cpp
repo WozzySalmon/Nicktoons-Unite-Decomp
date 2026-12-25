@@ -75,7 +75,7 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOn;
-        oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fWidth = oText.m_pFont->GetTextWidth(oText.m_wszText, 1.0f);
         oText.m_fScale = a_rEntry.m_fTextScale;
         oText.m_fSelectedScale = a_rEntry.m_fHeightScale;
         oText.m_uiChosenColour = uiColour20;
@@ -91,7 +91,7 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOff;
-        oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fWidth = oText.m_pFont->GetTextWidth(oText.m_wszText, 1.0f);
         oText.m_fScale = a_rEntry.m_fTextScale;
         oText.m_fSelectedScale = a_rEntry.m_fHeightScale;
         oText.m_uiChosenColour = uiColour20;
@@ -114,7 +114,7 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszTitle;
-        oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fWidth = oText.m_pFont->GetTextWidth(oText.m_wszText, 1.0f);
         oText.m_uiChosenColour = uiColour20;
         oText.m_uiSelectedColour = uiColour14;
         oText.m_uiColour = uiColour18;

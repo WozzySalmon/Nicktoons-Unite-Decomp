@@ -178,7 +178,6 @@ void APlayerManager::ClearController(TINT a_iValue)
     }
 }
 
-void Respawn(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("Respawn__13APlayerEntityP14ANTWorldEntity");
 
 // The largest float (FLT_MAX), shared by many units.
 extern const TFLOAT g_fMaxFloat;
@@ -544,7 +543,7 @@ TBOOL APlayerManager::RespawnDead()
     TBOOL bAny = TFALSE;
     for (TINT i = 0; i < 4; i++) {
         if (m_apPlayers[i]->IsDead()) {
-            Respawn(m_apPlayers[i], 0);
+            m_apPlayers[i]->Respawn(0);
             bAny = TTRUE;
         }
     }

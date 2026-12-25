@@ -180,7 +180,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_wszLabel;
-        oText.m_fWidth = a_pRecord->m_pFont->GetWidth(m_wszLabel, 1.0f);
+        oText.m_fWidth = a_pRecord->m_pFont->GetTextWidth(m_wszLabel, 1.0f);
         oText.m_uiChosenColour = a_pRecord->m_uiKnobSelectedColour;
         oText.m_uiSelectedColour = a_pRecord->m_uiSelectedColour;
         oText.m_uiColour = a_pRecord->m_uiKnobColour;
@@ -338,6 +338,6 @@ void AGUIMenuSlider::UpdateValueText()
 {
     FormatTagsValue(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
     m_pValueText->SetText(m_wszValue);
-    TFLOAT fWidth = m_pFont->GetWidth(m_wszValue, 1.0f);
-    m_pValueText->SetDimensions(fWidth, T2GUIFont_GetLineHeight(m_pFont));
+    TFLOAT fWidth = m_pFont->GetTextWidth(m_wszValue, 1.0f);
+    m_pValueText->SetDimensions(fWidth, m_pFont->GetLineHeight());
 }

@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -75,8 +75,8 @@ AMessageBoxHudElement::AMessageBoxHudElement()
     FindSections();
     m_pTitle = TNULL;
     m_pText = TNULL;
-    m_pFont2C4 = AMenuFont::ms_pSingleton;
-    m_pFont2C8 = AMenuFont::ms_pMediumFont;
+    m_pFont2C4 = g_pMenuFont;
+    m_pFont2C8 = g_pMediumFont;
     m_fWidth = AGUISystem::ms_pSingleton->m_pScreen->GetWidth() * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
 }
 
@@ -385,7 +385,7 @@ void AMessageBoxHudElement::SetBoxText(const TWCHAR *a_wszText)
     if (m_pText && m_pFont2C8) {
         m_pText->GetText()->SetText(a_wszText);
         m_pText->GetText()->SetColour(m_uiTextColour);
-        m_pText->GetText()->SetFixedSize(0, m_pFont2C8->GetWidth(a_wszText, 1.0f), 0.0f);
+        m_pText->GetText()->SetFixedSize(0, m_pFont2C8->GetTextWidth(a_wszText, 1.0f), 0.0f);
     }
 }
 

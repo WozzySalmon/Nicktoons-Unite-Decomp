@@ -9,6 +9,7 @@
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/AWeaponManager.h"
+#include "game/T2GUITextureSectionManager.h"
 
 TDEFINE_CLASS(AWeaponUpgradeInfoState, ANTGameState, 0x0, 4);
 
@@ -68,7 +69,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
 
     m_pText = new T2GUITextBox();
     TINT iIndex = m_iUpgrade;
-    AMenuFont *pFont = AMenuFont::ms_pSingleton;
+    T2GUIFont *pFont = g_pMenuFont;
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     TINT iId, iName;
     if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iIndex), iIndex) == 1) {
@@ -83,7 +84,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     const TWCHAR *pText2 = pLocale->GetString(iName);
     TStringManager::String16Format(m_wszText, 0x12C, ms_wszFormat, pText1, pText2);
 
-    T2GUITextBox_SetFont(m_pText, pFont, fWidth * 0.7f);
+    m_pText->SetFont(pFont, fWidth * 0.7f);
     m_pText->SetText(m_wszText);
     m_pText->SetAttachment(4, 4);
     m_pText->SetTransform(0.0f, 15.0f, 0.0f);
@@ -91,17 +92,17 @@ void AWeaponUpgradeInfoState::OnInsertion()
     TFLOAT fWidth2, fHeight2;
     m_pText->GetDimensions(fWidth2, fHeight2);
     m_pTextHolder = new T2GUIRectangle();
-    Create(m_pTextHolder, fWidth * 0.85f, fHeight2 + 116.0f);
+    m_pTextHolder->Create(fWidth * 0.85f, fHeight2 + 116.0f);
     m_pTextHolder->SetAttachment(4, 4);
     m_pTextHolder->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
     m_pTextHolder->m_uiFlags |= 1;
 
     m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)g_apszFrameStyle);
-    T2GUITextureSection *pSection = T2GUITextureSectionManager_GetTextureSection(m_strPictureName.m_pBuffer);
+    T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(m_strPictureName.m_pBuffer);
     m_pPicture = new T2GUIRectangle();
-    Create(m_pPicture, 48.0f, 48.0f);
+    m_pPicture->Create(48.0f, 48.0f);
     m_pPicture->SetAttachment(1, 1);
-    SetMaterial(m_pPicture, pSection);
+    m_pPicture->SetMaterial(pSection);
     m_pPicture->SetTransform(0.0f, 15.0f, 0.0f);
 
     m_pTextHolder->AddChildTail(m_pFrame);

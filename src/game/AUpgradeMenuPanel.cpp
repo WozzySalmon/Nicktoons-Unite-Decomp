@@ -31,7 +31,7 @@
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
 #include "game/T2GUITextureSection.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
@@ -195,10 +195,10 @@ void AUpgradeMenuPanel::CreateNameBar()
 
     TFLOAT fMaxWidth = 0.0f;
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x14B);
-    TFLOAT fWidth = AMenuFont::ms_pLargeFont->GetWidth(wszText, 1.3f);
+    TFLOAT fWidth = g_pLargeFont->GetTextWidth(wszText, 1.3f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pTitleText1 = new T2GUITextBox();
-    m_pTitleText1->SetFont(AMenuFont::ms_pLargeFont, fWidth);
+    m_pTitleText1->SetFont(g_pLargeFont, fWidth);
     m_pTitleText1->SetText(wszText);
     m_pTitleText1->SetScale(1.3f);
     TFLOAT fTextWidth, fTextHeight;
@@ -206,21 +206,21 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pTitleText1->SetColour(0x0BD87BFF);
     m_pTitleText1->m_iPivot = m_pTitleText1->m_iAnchor = 1;
     m_pTitleBox->m_pContent->AddChildTail(m_pTitleText1);
-    TFLOAT fHeight = AMenuFont::ms_pLargeFont->GetLineHeight() * 1.3f;
+    TFLOAT fHeight = g_pLargeFont->GetLineHeight() * 1.3f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText1);
 
     wszText = T2Locale::ms_pSingleton->GetString(0x14C);
-    fWidth = AMenuFont::ms_pMediumFont->GetWidth(wszText, 0.75f);
+    fWidth = g_pMediumFont->GetTextWidth(wszText, 0.75f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pTitleText2 = new T2GUITextBox();
-    m_pTitleText2->SetFont(AMenuFont::ms_pMediumFont, fWidth);
+    m_pTitleText2->SetFont(g_pMediumFont, fWidth);
     m_pTitleText2->SetText(wszText);
     m_pTitleText2->SetScale(0.75f);
     m_pTitleText2->GetDimensions(fTextWidth, fTextHeight);
     m_pTitleText2->SetColour(0x0BD87BFF);
     m_pTitleText2->m_iPivot = m_pTitleText2->m_iAnchor = 7;
     m_pTitleBox->m_pContent->AddChildTail(m_pTitleText2);
-    fHeight += AMenuFont::ms_pMediumFont->GetLineHeight() * 0.75f;
+    fHeight += g_pMediumFont->GetLineHeight() * 0.75f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText2);
 
     m_pTitleBox->SetDimensions(fMaxWidth * 1.25f, fHeight * 2.3f);
@@ -315,7 +315,7 @@ void AUpgradeMainPanel::Layout()
     m_iNumEntries = 4;
     m_ppEntryTexts = new T2GUITextBox *[4];
     m_ppEntries = new T2GUIElement *[4];
-    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
+    T2GUIFont *pFont = g_pElektronFont;
     TFLOAT fWidth = 0.0f;
     const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;
@@ -323,7 +323,7 @@ void AUpgradeMainPanel::Layout()
     TFLOAT fStep = 44.0f;
     for (TINT i = 0; i < m_iNumEntries; i++) {
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
-        fWidth = pFont->GetWidth(wszText, 0.7f);
+        fWidth = pFont->GetTextWidth(wszText, 0.7f);
         m_ppEntries[i] = new T2GUIElement();
         m_ppEntries[i]->SetAttachment(1, 1);
         m_ppEntries[i]->SetTransform(0.0f, fY, 0.0f);
@@ -371,7 +371,7 @@ void AUpgradeSavingPanel::Layout()
     m_iNumEntries = 4;
     m_ppEntryTexts = new T2GUITextBox *[4];
     m_ppEntries = new T2GUIElement *[4];
-    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
+    T2GUIFont *pFont = g_pElektronFont;
     TFLOAT fWidth = 0.0f;
     const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;
@@ -379,7 +379,7 @@ void AUpgradeSavingPanel::Layout()
     TFLOAT fStep = 44.0f;
     for (TINT i = 0; i < m_iNumEntries; i++) {
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
-        fWidth = pFont->GetWidth(wszText, 0.7f);
+        fWidth = pFont->GetTextWidth(wszText, 0.7f);
         m_ppEntries[i] = new T2GUIElement();
         m_ppEntries[i]->SetAttachment(1, 1);
         m_ppEntries[i]->SetTransform(0.0f, fY, 0.0f);

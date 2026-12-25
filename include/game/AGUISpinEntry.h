@@ -4,11 +4,13 @@
 #include "game/AGUIPictureEntry.h"
 #include "game/AGUIPicture.h"
 #include "game/T2GUITextBox.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AGUIMenuButton.h"
 #include "game/AGUIAnimatedPicture.h"
 
 #include "game/T2GUIRectangle.h"
+
+class T2GUIFont;
 
 class T2GUITextureSection;
 
@@ -87,8 +89,8 @@ struct AGUISpinEntryRecord {
     }
 
     const T2GUITextureSection *m_pSection; // 0x00: a picture beside the texts (or none)
-    AMenuFont *m_pFont;          // 0x04: the first text's font
-    AMenuFont *m_pFont2;         // 0x08: the second text's
+    T2GUIFont *m_pFont;          // 0x04: the first text's font
+    T2GUIFont *m_pFont2;         // 0x08: the second text's
     TUINT32 m_uiColour;              // 0x0C: the texts' colours
     TUINT32 m_uiSelectedColour;              // 0x10
     const TWCHAR *m_wszText;        // 0x14
@@ -182,7 +184,7 @@ public:
     TFLOAT m_fKnobMin;           // 0x9C: the knob's left end
     TFLOAT m_fKnobMax;           // 0xA0: its right end
     TFLOAT m_fValue;           // 0xA4
-    AMenuFont *m_pFont;     // 0xA8
+    T2GUIFont *m_pFont;     // 0xA8
     TINT m_iKnobSelectedColour;             // 0xAC: the knob's colour when selected
     TINT m_iKnobColour;             // 0xB0: and when not
     TWCHAR *m_wszLabel;          // 0xB4: the label (a copy)
@@ -208,12 +210,12 @@ public:
     virtual void SetEntryWidth(TFLOAT a_fWidth);
 
     // Sets the font and the text, and builds the frame and knobs.
-    void SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
+    void SetText(T2GUIFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                  TFLOAT a_fScale, TFLOAT a_fScaleSelected);
     // Sets the colour and whether it is fixed (then it is not dimmed).
     void SetTextColour(TUINT32 a_uiColour, TINT a_iFixed);
 
-    AMenuFont *m_pFont;            // 0x58
+    T2GUIFont *m_pFont;            // 0x58
     T2GUIRectangle *m_apKnob[2];        // 0x5C
     T2GUITextBox m_oText;             // 0x64
     AGUIAnimatedPicture *m_pFrame;           // 0xC8

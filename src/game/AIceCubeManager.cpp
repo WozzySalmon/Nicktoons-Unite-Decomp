@@ -6,18 +6,18 @@
 #include "toshi/TMemory.h"
 #include "game/AIceCubeManager.h"
 #include "game/AIceCube.h"
+#include "game/ANTEntityManager.h"
 
 // ANTEntityManager's creation function. ANTEntityManager.h is not included:
 // its stripped inline members would add their strings to this unit's .rodata,
 // which the original's doesn't have.
 class ANTEntityManager;
 extern ANTEntityManager *g_pEntityManager __asm__("_t10TSingleton1Z16ANTEntityManager.ms_pSingleton");
-ANTWorldEntity *CreateEntity(ANTEntityManager *a_pManager, TClass *a_pClass) __asm__("CreateEntity__16ANTEntityManagerP6TClass");
 
 AIceCubeManager::AIceCubeManager()
 {
     for (TINT i = 0; i < 4; i++) {
-        m_apCubes[i] = (AIceCube *)CreateEntity(g_pEntityManager, &AIceCube::ms_oClass);
+        m_apCubes[i] = (AIceCube *)g_pEntityManager->CreateEntity(&AIceCube::ms_oClass);
         m_apCubes[i]->SetInHash(TFALSE);
     }
 }

@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -70,7 +70,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pHolder2 = TNULL;
     m_pHolder1 = TNULL;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(a_szName);
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection(a_szName);
 
     m_pPicture1 = new AGUIFadingPicture();
     m_pPicture1->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));

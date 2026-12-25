@@ -65,11 +65,11 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
+#include "toshi/TRenderGCInterface.h"
 
 // The game's running number for these models.
 extern TINT g_iNextModelNumber;
 
-void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
 extern TINT g_iNextInstanceNumber;
 
@@ -126,7 +126,7 @@ AModel::~AModel()
     if (m_pCollision != TNULL)
         delete m_pCollision;
     TRenderInterface::ms_pSingleton->FlushDyingResources();
-    Unk7F2BA138(TRenderInterface::ms_pSingleton);
+    ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->Unk7F2BA138();
     if (m_pModel)
         delete m_pModel;
 }

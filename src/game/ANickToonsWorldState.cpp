@@ -48,6 +48,7 @@
 #include "game/ACharacterHudElement.h"
 #include "game/ALivesHudElement.h"
 #include "game/APlayerMarkerHudElement.h"
+#include "game/AMessageBoxHudElement.h"
 
 
 // Other units' data and functions.
@@ -56,11 +57,6 @@ extern TINT g_iWorldStateActive;
 extern TINT g_pMenuInputDevice;
 
 void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk);
-// The message box's AttachToCorner (game/AMessageBoxHudElement.cpp). Its header can't be
-// included here: game/ACamera.h still has a stand-in of AGUIPicture.
-void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)
-    __asm__("AttachToCorner__21AMessageBoxHudElementP12T2GUIElement");
-void T2GUITransform_Rotate(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 
@@ -172,8 +168,8 @@ void ANickToonsWorldState::OnInsertion()
     AJoinManager::ms_pSingleton->m_iJoinMode = 0;
     TriggerRoomEntities();
     m_oUnkB4.SetAttachment(3, 6);
-    T2GUITransform_Rotate((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
-    AttachToCorner(m_pMessageBox, &m_oUnkB4);
+    ((T2GUITransform *)(const TFLOAT *)&m_oUnkB4.GetTransform())->Rotate(DegreesToRadians(90.0f));
+    m_pMessageBox->AttachToCorner(&m_oUnkB4);
     m_oUnkB4.SetFlag(1, TFALSE);
     if (AWeaponManager::ms_pSingleton->m_iUnlockAllCheat == 1)
         AWeaponManager::ms_pSingleton->UnlockAll();

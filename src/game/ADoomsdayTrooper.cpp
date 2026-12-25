@@ -114,8 +114,6 @@ static TPString8Static s_strStunnedFlinch __asm__("s_strStunnedFlinch_ADoomsdayT
 
 static TPString8Static s_strIdle __asm__("s_strIdle_ADoomsdayTrooper") = "idle_lp";
 
-// Entry points in other units.
-void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
 void *CreateInstance(void *a_pUnk, const TString8 &a_rName);
 
@@ -784,7 +782,7 @@ void ADoomsdayTrooper::StopMissileEffect()
     if (m_pModel428 != TNULL) {
         AModelInstance *pOld = m_pModel428;
         m_pModel428 = TNULL;
-        DestroyInstance(g_pModelManager, pOld);
+        ((AModelManager *)g_pModelManager)->DestroyInstance(pOld);
     }
 }
 

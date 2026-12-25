@@ -36,23 +36,23 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
     // nothing: the loops below make the four pictures and texts.
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pCalamitous;
     AHudRecord oRecord;
-    oRecord.m_pPictureX = TNULL;
-    oRecord.m_pPictureY = TNULL;
+    oRecord.m_iPictureX = 0;
+    oRecord.m_iPictureY = 0;
     oRecord.m_szPicture = TNULL;
-    oRecord.m_pTextX = TNULL;
-    oRecord.m_pTextY = TNULL;
-    oRecord.m_pShadowX = TNULL;
-    oRecord.m_pShadowY = TNULL;
+    oRecord.m_iTextX = 0;
+    oRecord.m_iTextY = 0;
+    oRecord.m_iShadowX = 0;
+    oRecord.m_iShadowY = 0;
     oRecord.m_pFont = TNULL;
-    oRecord.m_pName = TNULL;
-    m_pBarX = pBlock->m_pBarX;
-    m_pBarY = pBlock->m_pBarY;
+    oRecord.m_wszText = TNULL;
+    m_iBarX = pBlock->m_iBarX;
+    m_iBarY = pBlock->m_iBarY;
     SetHudRecord(oRecord);
-    oRecord.m_pTextX = pBlock->m_pTextX;
-    oRecord.m_pTextY = pBlock->m_pTextY;
-    oRecord.m_pShadowX = oRecord.m_pShadowY = pBlock->m_pShadowY;
-    oRecord.m_pFont = ATitleFont::ms_pValue;
-    oRecord.m_pName = T2Locale::ms_pSingleton->GetString(0xEF);
+    oRecord.m_iTextX = pBlock->m_iTextX;
+    oRecord.m_iTextY = pBlock->m_iTextY;
+    oRecord.m_iShadowX = oRecord.m_iShadowY = pBlock->m_iShadowY;
+    oRecord.m_pFont = g_pMediumFont;
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEF);
 
     AHudBarData *pCrocker = AHudData::ms_pSingleton->m_pCrocker;
     AHudBarData *pVlad = AHudData::ms_pSingleton->m_pVlad;
@@ -64,31 +64,31 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
         switch (i) {
         case 0:
             szName = "Vlad";
-            iX = (TINT)pBlock->m_pPictureX;
-            iY = (TINT)pVlad->m_pPictureY;
+            iX = pBlock->m_iPictureX;
+            iY = pVlad->m_iPictureY;
             break;
         case 1:
             szName = "Calamidus";
-            iX = (TINT)pBlock->m_pPictureX;
-            iY = (TINT)pBlock->m_pPictureY;
+            iX = pBlock->m_iPictureX;
+            iY = pBlock->m_iPictureY;
             break;
         case 2:
             szName = "Crocker";
-            iX = (TINT)pBlock->m_pPictureX;
-            iY = (TINT)pCrocker->m_pPictureY;
+            iX = pBlock->m_iPictureX;
+            iY = pCrocker->m_iPictureY;
             break;
         case 3:
             szName = "Plankton";
-            iX = (TINT)pBlock->m_pPictureX;
-            iY = (TINT)pPlankton->m_pPictureY;
+            iX = pBlock->m_iPictureX;
+            iY = pPlankton->m_iPictureY;
             break;
         }
         if (szName)
             AddPicture(szName, iX, iY);
     }
 
-    T2GUIFont *pFont = (T2GUIFont *)ATitleFont::ms_pValue;
-    TINT iTextX = (TINT)pBlock->m_pTextX - (TINT)pFont->GetTextWidth(T2Locale::ms_pSingleton->GetString(0xEF), 1.0f);
+    T2GUIFont *pFont = g_pMediumFont;
+    TINT iTextX = pBlock->m_iTextX - (TINT)pFont->GetTextWidth(T2Locale::ms_pSingleton->GetString(0xEF), 1.0f);
     for (TINT j = 0; j <= 3; j++) {
         const TWCHAR *wszText = TNULL;
         T2GUIFont *pTextFont = TNULL;
@@ -99,35 +99,35 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
         switch (j) {
         case 0:
             wszText = T2Locale::ms_pSingleton->GetString(0xEA);
-            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            pTextFont = g_pMediumFont;
             iX = iTextX;
-            iY = (TINT)pBlock->m_pTextY;
-            iShadowX = (TINT)pBlock->m_pShadowX;
-            iShadowY = (TINT)pBlock->m_pShadowY;
+            iY = pBlock->m_iTextY;
+            iShadowX = pBlock->m_iShadowX;
+            iShadowY = pBlock->m_iShadowY;
             break;
         case 1:
             wszText = T2Locale::ms_pSingleton->GetString(0xEF);
-            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            pTextFont = g_pMediumFont;
             iX = iTextX;
-            iY = (TINT)pBlock->m_pTextY;
-            iShadowX = (TINT)pBlock->m_pShadowX;
-            iShadowY = (TINT)pBlock->m_pShadowY;
+            iY = pBlock->m_iTextY;
+            iShadowX = pBlock->m_iShadowX;
+            iShadowY = pBlock->m_iShadowY;
             break;
         case 2:
             wszText = T2Locale::ms_pSingleton->GetString(0xED);
-            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            pTextFont = g_pMediumFont;
             iX = iTextX;
-            iY = (TINT)pBlock->m_pTextY;
-            iShadowX = (TINT)pBlock->m_pShadowX;
-            iShadowY = (TINT)pBlock->m_pShadowY;
+            iY = pBlock->m_iTextY;
+            iShadowX = pBlock->m_iShadowX;
+            iShadowY = pBlock->m_iShadowY;
             break;
         case 3:
             wszText = T2Locale::ms_pSingleton->GetString(0xEC);
-            pTextFont = (T2GUIFont *)ATitleFont::ms_pValue;
+            pTextFont = g_pMediumFont;
             iX = iTextX;
-            iY = (TINT)pBlock->m_pTextY;
-            iShadowX = (TINT)pBlock->m_pShadowX;
-            iShadowY = (TINT)pBlock->m_pShadowY;
+            iY = pBlock->m_iTextY;
+            iShadowX = pBlock->m_iShadowX;
+            iShadowY = pBlock->m_iShadowY;
             break;
         }
         if (wszText)

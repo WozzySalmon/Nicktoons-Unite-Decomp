@@ -2,6 +2,7 @@
 #define GAME_T2GUITEXTBOX_H
 
 #include "game/T2GUIElement.h"
+#include "game/T2GUIFont.h"
 
 // A text element made by the GUI functions (0x64 bytes, code in
 // game/T2GUITextBox.cpp). The width at 0x34 is the width the text is laid out
@@ -16,12 +17,12 @@ public:
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
 
     // Sets the font and the layout width, and has the height worked out again.
-    void SetFont(void *a_pFont, TFLOAT a_fWidth);
+    void SetFont(T2GUIFont *a_pFont, TFLOAT a_fWidth);
     // With a_iFixed set the width and height are the ones given; else only the
     // width is, and the height is worked out again.
     void SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight);
-    // Draws the text (a_pUnk is passed on to the font code).
-    void RenderWithCallback(void *a_pUnk);
+    // Draws the text (the font code calls a_fnCallback for each character).
+    void RenderWithCallback(T2GUIFont::CharCallback a_fnCallback);
     // Inline setters (OpenBarnyard's AGUI2TextBox SetTextNoResize and the
     // like): each marks the height to be worked out again.
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;
@@ -29,8 +30,8 @@ public:
     void SetLayoutWidth(TFLOAT a_fWidth) TSTRIPPED;
     void SetUnk58(TINT a_iUnk) TSTRIPPED;
 
-    void *m_wszText;  // 0x4C: the text (wide characters; the vtable pointer is at 0x48)
-    TINT m_iFont;   // 0x50: the font
+    const TWCHAR *m_wszText; // 0x4C: the text (the vtable pointer is at 0x48)
+    T2GUIFont *m_pFont;   // 0x50: the font
     TFLOAT m_fTextScale; // 0x54: the scale
     TINT m_iAlignment;   // 0x58
     TINT m_iHeightDirty;   // 0x5C: 1 if the height has to be worked out again
@@ -44,7 +45,7 @@ inline void T2GUITextBox::SetUnk58(TINT a_iUnk)
 
 inline void T2GUITextBox::SetText(const TWCHAR *a_wszText)
 {
-    m_wszText = (void *)a_wszText;
+    m_wszText = a_wszText;
     m_iHeightDirty = 1;
 }
 

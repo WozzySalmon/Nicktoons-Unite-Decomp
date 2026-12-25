@@ -32,7 +32,7 @@
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
 #include "game/T2GUITextureSection.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
@@ -65,8 +65,8 @@ void AInGamePauseScreen::Open()
                          -1.0f, -1.0f);
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))OnEntry2, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(m_wszName, TNULL, &m_pSelf, AMenuFont::ms_pSingleton, 0.0f, -1.0f);
-    m_pMenu->AddTextEntry(m_wszTitleText, TNULL, &m_pSelf, AMenuFont::ms_pSingleton, 0.0f, -1.0f);
+    m_pMenu->AddTextEntry(m_wszName, TNULL, &m_pSelf, g_pMenuFont, 0.0f, -1.0f);
+    m_pMenu->AddTextEntry(m_wszTitleText, TNULL, &m_pSelf, g_pMenuFont, 0.0f, -1.0f);
     m_pMenu->SetEntryColour(3, -1, 1);
     m_pMenu->SetEntryColour(4, -1, 1);
     AHudPlayerIconData *pLayout = AHudData::ms_pSingleton->m_pPlayerIcons;

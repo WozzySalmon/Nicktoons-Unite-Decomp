@@ -30,7 +30,7 @@
 static const TFLOAT s_f_800466DC = 1.0f;
 
 APictureHudElement::APictureHudElement(TUINT32 a_uiUnk)
-    : AHudElement(2), m_iUnk18(0), m_pCharacter((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
+    : AHudElement(2), m_iShown(0), m_pCharacter((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
       m_oPictures(10, 0), m_pShownText(TNULL), m_oTexts(10, 0), m_iUnk48(0)
 {
     m_iNormalColour = 0xFF;
@@ -44,7 +44,7 @@ APictureHudElement::~APictureHudElement()
 
 void APictureHudElement::SetHudRecord(AHudRecord a_oRecord)
 {
-    *(AHudRecord *)&m_oRecord = a_oRecord;
+    m_oRecord = a_oRecord;
 }
 
 TBOOL APictureHudElement::OnAttach()
@@ -116,7 +116,7 @@ void APictureHudElement::Hide()
 
 void APictureHudElement::ShowElement(TINT a_iUnk)
 {
-    m_iUnk18 = a_iUnk;
+    m_iShown = a_iUnk;
     if (a_iUnk == 1) {
         if (m_pShown && m_pShown->IsVisible() == TFALSE)
             m_pShown->Show();
@@ -176,7 +176,7 @@ void APictureHudElement::SetPicture(TINT a_iIndex)
         m_pShown = TNULL;
     else
         m_pShown = m_oPictures[a_iIndex];
-    if (m_iUnk18 && m_pShown)
+    if (m_iShown && m_pShown)
         m_pShown->Show();
 }
 
@@ -231,7 +231,7 @@ void APictureHudElement::SetText(TINT a_iIndex)
         m_pShownText = TNULL;
     else
         m_pShownText = &m_oTexts[a_iIndex];
-    if (m_iUnk18 && m_pShownText) {
+    if (m_iShown && m_pShownText) {
         if (m_pShownText->m_pShadow->IsVisible() == TFALSE)
             m_pShownText->m_pShadow->Show();
         if (m_pShownText->m_pText->IsVisible() == TFALSE)
@@ -246,7 +246,7 @@ TBOOL AHarvesterWalkBar::IsNotInSequence()
     return AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass) == TFALSE;
 }
 
-void *APictureHudElement::IsElementShown()
+TBOOL APictureHudElement::IsElementShown()
 {
-    return (void *)(TUINT)m_iUnk18;
+    return m_iShown;
 }

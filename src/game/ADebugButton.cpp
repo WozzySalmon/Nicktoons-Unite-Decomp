@@ -6,6 +6,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TGUIScreen.h"
 #include "game/A2GUIRenderer.h"
+#include "game/T2GUIFont.h"
 
 // ---- ADebugButton: the AI network editor's debug button ----
 
@@ -16,14 +17,14 @@ const AGUIFrameStyle g_oDebugButtonStyle = {
     0, 0.0f, 0
 };
 
-ADebugButton::ADebugButton(const void *a_pStyle, void *a_pFont)
+ADebugButton::ADebugButton(const void *a_pStyle, T2GUIFont *a_pFont)
     : AGUIFrame(-1, 0x77000000, 0, 0, (const TCHAR **)a_pStyle), m_pText(TNULL), m_pfnCallback(TNULL), m_pUserData(TNULL), m_pFont(a_pFont)
 {
     m_bClicked = 0;
     m_bPressed = 0;
     m_bVisible = 1;
     m_pText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pText, m_pFont, 0.0f);
+    m_pText->SetFont(m_pFont, 0.0f);
     m_pText->m_iPivot = m_pText->m_iAnchor = 1;
     AddChildTail(m_pText);
 }
@@ -39,7 +40,7 @@ void ADebugButton::SetText(const TWCHAR *a_wszText)
 {
     m_strText = a_wszText;
     m_pText->SetText((const TWCHAR *)m_strText.GetString(0));
-    TFLOAT fScale = T2GUIFont_GetTextWidth(m_pFont, m_strText.GetString(0), 1.0f);
+    TFLOAT fScale = m_pFont->GetTextWidth(m_strText.GetString(0), 1.0f);
     m_pText->SetLayoutWidth(fScale);
     TFLOAT fWidth, fHeight;
     GetMinimumSize(fWidth, fHeight);

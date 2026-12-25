@@ -8,15 +8,15 @@
 #include "game/AVibratorManager.h"
 #include "game/AGUIAudioContext.h"
 #include "game/APlayerManager.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
-#include "game/AElektronFont.h"
 #include "game/APlayerEntity.h"
 #include "game/AApplication.h"
 #include "game/AVibrationPattern.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/TInputDeviceController.h"
+#include "game/T2GUIFontManager.h"
 
 // Other units' functions and objects.
 AVibratorManager *AVibratorManager::ms_pSingleton = TNULL;
@@ -93,9 +93,7 @@ void RunScript(TINT a_i0, TINT a_i1);
 
 TBOOL Create(TVibrator *a_pEntry) __asm__("Create__9TVibratorP24TInputGCDeviceController");
 
-void *T2GUIFontManager_FindFont(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
 
-void T2GUIFontManager_ReleaseFont(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
 
 AVibrationManager::AVibrationManager()
 {

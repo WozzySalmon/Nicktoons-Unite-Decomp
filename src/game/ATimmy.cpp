@@ -42,8 +42,6 @@ extern TPString8 g_strRunLp;
 void APlayerEntity_SetVisible() __asm__("SetVisible__13APlayerEntityi");
 TBOOL IsJumpState(TINT a_iIndex);
 TBOOL IsMoveState(TINT a_iIndex);
-/* fn_7F024B3C is AToshiAnimationInterface::FindRef, declared in AToshiAnimationInterface.h. */
-void AAnimatableObject_KillAllAnimations(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
 
 // Pooled animation names, defined at the end of this file in the order of
 // the original static initialiser.
@@ -751,7 +749,7 @@ void ATimmy::SetVisible(TINT a_iUnk)
 
 void ATimmy::OnDeath()
 {
-    AAnimatableObject_KillAllAnimations(m_pAnimatable);
+    m_pAnimatable->KillAllAnimations();
     m_fChargeTime = 0.0f;
     m_iAttackState = 0;
     m_iComboStep = 0;

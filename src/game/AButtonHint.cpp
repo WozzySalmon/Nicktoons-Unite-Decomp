@@ -2,7 +2,7 @@
 #include <new>
 #include "game/ALoadingScreenState.h"
 #include "game/AButtonHint.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/T2GUITextBox.h"
 #include "toshi/TString16.h"
 #include "game/AInputMapManager.h"
@@ -66,9 +66,9 @@ void AButtonHint::UpdateIcon()
         m_strLabel += TS16_LITERAL("\000 \000");
         m_strLabel += m_strText;
     }
-    TFLOAT fWidth = AMenuFont::ms_pMediumFont->GetWidth(m_strLabel.GetString(0), m_fScale);
+    TFLOAT fWidth = g_pMediumFont->GetTextWidth(m_strLabel.GetString(0), m_fScale);
     m_pText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pMediumFont, fWidth);
+    m_pText->SetFont(g_pMediumFont, fWidth);
     T2GUITextBox *pText = m_pText;
     pText->m_iPivot = pText->m_iAnchor = 0;
     m_pText->SetText(m_strLabel.GetString(0));

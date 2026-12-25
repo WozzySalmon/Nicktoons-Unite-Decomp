@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -57,9 +57,8 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 
-TFLOAT T2GUIFont_GetLinesMargin(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
-void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
+void ShakeTextCallback(TINT a_iCharIndex, TFLOAT *a_pfX, TFLOAT *a_pfY);
 
 // ---- AGUIFramedText: the menu's text box ----
 
@@ -88,7 +87,7 @@ AGUIFramedText::~AGUIFramedText()
     TFree(m_pwszCopy);
 }
 
-void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
+void AGUIFramedText::SetText(T2GUIFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                            TFLOAT a_fScale, TFLOAT a_fScaleSelected)
 {
     m_fTextScale = a_fScale;
@@ -97,24 +96,24 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
     m_fTextWidth = a_fWidth;
     m_pFont = a_pFont;
     T2GUITextBox *pText = &m_oText;
-    T2GUITextBox_SetFont(pText, a_pFont, a_fWidth);
+    pText->SetFont(a_pFont, a_fWidth);
     pText->SetColour(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f));
     pText->SetText(a_wszText);
     pText->SetScale(m_fTextScale);
     m_pFrame = new AGUIAnimatedPicture(3, 0.05f);
-    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("zap1");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager::GetTextureSection("zap1");
     m_pFrame->SetPictureSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pFrame->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pMenu->m_fTextFrameScale);
     m_pFrame->SetFramePicture(0, pEntry);
-    T2GUITextureSection *pZap2 = T2GUITextureSectionManager_GetTextureSection("zap2");
+    T2GUITextureSection *pZap2 = T2GUITextureSectionManager::GetTextureSection("zap2");
     m_pFrame->SetFramePicture(1, pZap2);
-    T2GUITextureSection *pZap3 = T2GUITextureSectionManager_GetTextureSection("zap3");
+    T2GUITextureSection *pZap3 = T2GUITextureSectionManager::GetTextureSection("zap3");
     m_pFrame->SetFramePicture(2, pZap3);
     for (TINT i = 0; i < 2; i++) {
-        pEntry = T2GUITextureSectionManager_GetTextureSection("MenuKnob");
+        pEntry = T2GUITextureSectionManager::GetTextureSection("MenuKnob");
         m_apKnob[i] = new T2GUIRectangle();
         m_apKnob[i]->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
-        SetMaterial(m_apKnob[i], pEntry);
+        m_apKnob[i]->SetMaterial(pEntry);
     }
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_apKnob[1]->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
@@ -188,12 +187,12 @@ void AGUIFramedText::Render()
 {
     T2GUIElement::Render();
     if (m_iSelected != 0)
-        m_oText.RenderWithCallback((void *)ShakeTextCallback);
+        m_oText.RenderWithCallback(ShakeTextCallback);
     else
         m_oText.RenderWithCallback(TNULL);
 }
 
-void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+void ShakeTextCallback(TINT a_iCharIndex, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
@@ -201,12 +200,12 @@ void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 
 TFLOAT AGUIFramedText::GetMarginTop()
 {
-    return m_iFixedHeight != 0 ? m_fMargin : T2GUIFont_GetLinesMargin(m_pFont) + m_fMargin;
+    return m_iFixedHeight != 0 ? m_fMargin : m_pFont->GetLinesMargin() + m_fMargin;
 }
 
 TFLOAT AGUIFramedText::GetMarginBottom()
 {
-    return m_iFixedHeight != 0 ? m_fMargin : T2GUIFont_GetLinesMargin(m_pFont) + m_fMargin;
+    return m_iFixedHeight != 0 ? m_fMargin : m_pFont->GetLinesMargin() + m_fMargin;
 }
 
 void AGUIFramedText::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

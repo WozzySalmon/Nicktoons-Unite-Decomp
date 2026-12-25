@@ -3,6 +3,8 @@
 
 #include "game/T2GUIElement.h"
 
+class T2GUIFont;
+
 // The 0x68-byte object embedded in ASSeqState at 0xD0: a GUI element that owns
 // the chapter title (AHudTimer::CreateText) and a fading overlay.
 class T2GUITextBox;
@@ -23,7 +25,7 @@ public:
 
     TFLOAT m_fShownTime;      // 0x4C: time shown
     TFLOAT m_fDuration;      // 0x50: time to show (0: not showing)
-    void *m_pFont;        // 0x54
+    T2GUIFont *m_pFont;        // 0x54
     T2GUITextBox *m_pText; // 0x58
     // 0x5C bytes: its own functions never touch anything past m_pText (the
     // three words after it in ASSeqState belong to ASSeqState).

@@ -25,6 +25,7 @@
 #include "toshi/TUtil.h"
 #include "game/AInputDeviceManager.h"
 #include "toshi/TMath.h"
+#include "game/T2GUITextureSectionManager.h"
 
 // The entry at a_rIterator (null for the end).
 static inline ASubquestItem *Get(const ASubquestItemManager::Iterator &a_rIterator)
@@ -105,7 +106,7 @@ T2GUITextureSection *ASubquestItemManager::GetIcon()
 {
     if (m_iCurrentItem != 11) {
         Iterator it = m_oItems.Find(ASubquestItem(m_iCurrentItem));
-        return T2GUITextureSectionManager_GetTextureSection(Get(it)->m_oInfo.m_szName);
+        return T2GUITextureSectionManager::GetTextureSection(Get(it)->m_oInfo.m_szName);
     }
     return TNULL;
 }

@@ -4,6 +4,8 @@
 #include "game/AHudElement.h"
 #include "toshi/TVector2.h"
 
+class T2GUIFont;
+
 class AGUIFadingText;
 class AGUIPicture;
 
@@ -72,7 +74,7 @@ public:
     const TINT *m_piArrowLayout;        // 0x4C: [0] an offset, [2] the scroll limit
     TINT m_iBobDirection;                // 0x50
     TINT m_iBobOffset;                // 0x54
-    class ALargeFont *m_pFont; // 0x58
+    class T2GUIFont *m_pFont; // 0x58
 };
 
 #endif

@@ -8,6 +8,8 @@
 #include "toshi/TString16.h"
 #include "toshi/TVector4.h"
 
+class T2GUIFont;
+
 class T2GUITextBox;
 class AFreeCamera;
 class AAINode;
@@ -26,7 +28,7 @@ public:
     typedef void (*t_Callback)(ADebugButton *a_pButton, void *a_pUserData);
 
     // a_pStyle is g_oDebugButtonStyle, a_pFont the debug font.
-    ADebugButton(const void *a_pStyle, void *a_pFont);
+    ADebugButton(const void *a_pStyle, T2GUIFont *a_pFont);
     virtual ~ADebugButton();
     // Slot 1: follows the mouse and calls the callback.
     virtual void Tick(TFLOAT a_fDeltaTime);
@@ -38,7 +40,7 @@ public:
     T2GUITextBox *m_pText;      // 0xB4
     t_Callback m_pfnCallback;   // 0xB8
     void *m_pUserData;          // 0xBC
-    void *m_pFont;              // 0xC0
+    T2GUIFont *m_pFont;              // 0xC0
     TString16 m_strText;        // 0xC4
     TBOOL m_bClicked;             // 0xD0: set when the callback is called
     TBOOL m_bVisible;             // 0xD4

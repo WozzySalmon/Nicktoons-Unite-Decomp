@@ -66,8 +66,8 @@
 #include "game/ALevelArea.h"
 #include "toshi/TGCBuffer.h"
 #include "game/ALoadingScreenViewport.h"
+#include "game/AEffectManagers.h"
 
-TBOOL CreateRenderer(ARenderer *) __asm__("CreateRenderer__14ARendererSetup");
 
 // The movie player's slots up to the one this unit calls.
 class AMoviePlayerSlots {
@@ -102,7 +102,6 @@ public:
     virtual void Unk07() = 0;
 };
 
-void TViewport_AllowDepthClear(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
 
 void Unk7F2BA864(T2GUI *a_pGUI) __asm__("fn_7F2BA864");
 
@@ -113,7 +112,6 @@ void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Ren
 
 extern AModelManager *g_pModelManager;
 
-void DestroyMaterials() __asm__("DestroyMaterials__13AModelManager");
 
 template <class T>
 static inline void DestroyShader(T *a_pShader)
@@ -147,13 +145,11 @@ void PaintGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("Paint
 
 void EndGUI(AGUIRenderHandler *a_pThis, TViewport *a_pViewport) __asm__("EndGUI__17AGUIRenderHandler");
 
-void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__15AEffectManagers");
 
 void Render(AModelManager *a_pThis) __asm__("Render__13AModelManager");
 
 void Update(void *a_pThis) __asm__("Update__16AParticleManager");
 
-void UpdateMeshes(AStaticMeshManager *a_pThis) __asm__("UpdateMeshes__18AStaticMeshManager");
 
 void Render(ASkyDome *a_pThis) __asm__("Render__8ASkyDome");
 
@@ -254,7 +250,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
             mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             SetCameraObject(&mView, (ACamera *)pCamera);
-            TViewport_AllowDepthClear(m_pViewport, 0);
+            m_pViewport->AllowDepthClear(0);
             RenderMainScene(a_fDeltaTime);
         }
     }
@@ -280,7 +276,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
 TBOOL ARenderer::Init()
 {
     TOrderTable::CreateStaticData(0x244, 0x7D0);
-    return CreateRenderer(this) == 1;
+    return ((ARendererSetup *)this)->CreateRenderer() == 1;
 }
 
 // The fog colour from 0 to 255. The name is made up.
@@ -347,7 +343,7 @@ void ARenderer::Shutdown()
         delete m_pCameraObject;
     if (m_pViewport2)
         delete m_pViewport2;
-    DestroyMaterials();
+    AModelManager::DestroyMaterials();
     if (AModelLoader::ms_pSingleton)
         delete AModelLoader::ms_pSingleton;
     if (AKeyFrameLibraryManager::ms_pSingleton)
@@ -385,7 +381,7 @@ static TSTRIPPED TFLOAT ARenderer_StrippedStep2(TBOOL a_bOn)
 // sets the camera and the fog up, then lets the managers draw.
 void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
 {
-    TViewport_AllowDepthClear(m_pViewport, 1);
+    m_pViewport->AllowDepthClear(1);
     if (g_oTheApp.m_iPaused == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
@@ -445,13 +441,13 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (g_pEffectManagers == TNULL)
             bUnk2 = TFALSE;
         if (bUnk2)
-            UpdateManagerBillboards(g_pEffectManagers);
+            ((AEffectManagers *)g_pEffectManagers)->UpdateManagerBillboards();
         Render(g_pModelManager);
         TBOOL bModels = TTRUE;
         if (AStaticMeshManager::ms_pSingleton == TNULL)
             bModels = TFALSE;
         if (bModels)
-            UpdateMeshes(AStaticMeshManager::ms_pSingleton);
+            AStaticMeshManager::ms_pSingleton->UpdateMeshes();
         ATerrainInterface::ms_pSingleton->UpdateSections();
         if (m_pSky != TNULL && g_pLightingData->m_ucShowsSky != 0) {
             m_pSky->Update(a_fDeltaTime);

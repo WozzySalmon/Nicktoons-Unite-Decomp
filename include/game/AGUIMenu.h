@@ -6,7 +6,7 @@
 #include "game/T2GUIElement.h"
 #include "game/AGUIPictureEntry.h"
 #include "game/AGUIMenuButton.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/TLevelEntry.h"
 #include "game/T2GUITextBox.h"
 #include "game/AGUIFrame.h"
@@ -14,6 +14,8 @@
 #include "toshi/T2Vector.h"
 #include "game/AButtonHintTexts.h"
 #include "game/AGUIHighlightBar.h"
+
+class T2GUIFont;
 
 // The front end's menu (AGUIMenu), its entries and the records they are
 // built from, with the functions that fill them. Split from
@@ -73,7 +75,7 @@ struct AGUIMenuToggleRecord {
         m_iValue = 0;
     }
 
-    AMenuFont *m_pFont;     // 0x0
+    T2GUIFont *m_pFont;     // 0x0
     T2GUITextureSection *m_pMaterial; // 0x4
     TUINT32 m_uiColour;        // 0x8
     const TWCHAR *m_wszTitle;  // 0xC
@@ -142,7 +144,7 @@ struct AGUIMenuSliderRecord {
         m_fTextWidth = 0.0f;
         m_fLabelWidth = 0.0f;
         m_wszLabel = (const TWCHAR *)L"";
-        m_pFont = AMenuFont::ms_pMediumFont;
+        m_pFont = g_pMediumFont;
         m_fTextScale = 1.0f;
         m_fScale = 1.2f;
     }
@@ -163,7 +165,7 @@ struct AGUIMenuSliderRecord {
     TFLOAT m_fTextWidth;            // 0x34
     TFLOAT m_fLabelWidth;            // 0x38
     const TWCHAR *m_wszLabel;   // 0x3C
-    AMenuFont *m_pFont;      // 0x40
+    T2GUIFont *m_pFont;      // 0x40
     TFLOAT m_fTextScale;            // 0x44
     TFLOAT m_fScale;            // 0x48: of the font's line height
 };
@@ -203,7 +205,7 @@ public:
     // Adds an entry (a text box, AGUIFramedText) showing a_wszText; choosing
     // it calls a_pCallback(a_pData). a_pFont TNULL: the menu's own.
     AGUIMenuEntry *AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
-                              AMenuFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+                              T2GUIFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     // The question dialog calls it (0, -1, 1) after adding its text.
     void SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
     TINT Update(TFLOAT a_fDeltaTime);
@@ -222,7 +224,7 @@ public:
     TINT m_iCount;              // 0x4: the entries added
     TINT m_iCapacity;           // 0x8
     AGUIHighlightBar *m_pHighlightBar;      // 0xC: the highlight bar
-    AMenuFont *m_pFont;      // 0x10
+    T2GUIFont *m_pFont;      // 0x10
     TINT m_iInputFlags;              // 0x14
     TUnk7F20EFA4Unk18 m_oUnk18; // 0x18
     TFLOAT m_fUnk20;            // 0x20
@@ -249,10 +251,10 @@ struct AGUISaveSlotRecord {
         TUINT32 uiRed = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
         TUINT32 uiWhite = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
         TUINT32 uiGreen = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_pLargeFont = AMenuFont::ms_pMediumFont;
-        m_pTitleFont = AMenuFont::ms_pMediumFont;
-        m_pNameFont = AMenuFont::ms_pMediumFont;
-        m_pSmallFont = AMenuFont::ms_pSingleton;
+        m_pLargeFont = g_pMediumFont;
+        m_pTitleFont = g_pMediumFont;
+        m_pNameFont = g_pMediumFont;
+        m_pSmallFont = g_pMenuFont;
         m_pBarPicture = TNULL;
         m_pLevelIcon = TNULL;
         m_pLivesPicture = TNULL;
@@ -276,7 +278,7 @@ struct AGUISaveSlotRecord {
         m_fExtraHeight = 0.0f;
     }
 
-    AMenuFont *m_pLargeFont, *m_pTitleFont, *m_pNameFont, *m_pSmallFont; // fonts
+    T2GUIFont *m_pLargeFont, *m_pTitleFont, *m_pNameFont, *m_pSmallFont; // fonts
     T2GUITextureSection *m_pBarPicture, *m_pLevelIcon, *m_pLivesPicture;         // materials
     TUINT32 m_uiTextColour, m_uiSelectedColour, m_uiLivesSelectedColour, m_uiChosenColour, m_uiBarColour;
     const TWCHAR *m_wszName, *m_wszLevelName, *m_wszLives, *m_wszLivesMark, *m_wszPercent, *m_wszPercentMark;

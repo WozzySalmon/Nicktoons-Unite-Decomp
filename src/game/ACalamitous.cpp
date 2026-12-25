@@ -54,6 +54,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AModelMarker.h"
 #include "game/AVoiceData.h"
+#include "game/AProjectileCrockerPowerDrain.h"
 
 TClass ACalamitous::ms_oClass("ACalamitous", &AEnemyBoss::ms_oClass, ACalamitous::CreateTObject, ACalamitous::CreateTObjectInPlace,
                               ACalamitous::InitialiseClass, ACalamitous::DeinitialiseClass, 0x10000, sizeof(ACalamitous), 16);
@@ -101,8 +102,6 @@ TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
 
-// AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
-void SetVelocity(AProjectileShotView *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
 void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
@@ -112,10 +111,7 @@ TINT GetAttackDamage(TINT a_iUnk);
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
-// AShrinkRayEffect::Start on the helper at 0x560 (it starts the shrink ray).
-void Start(void *a_pHelper, const TVector4 &a_rTarget) __asm__("Start__16AShrinkRayEffectRC8TVector4");
 
-void Update(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("Update__16AShrinkRayEffectf");
 
 // The entity's model, through its animated object (an inline the original
 // expands with its own copy of the base pointer).
@@ -173,7 +169,6 @@ static const TINT s_aiCalamitousSpawns[3][8] = {
     { 0x17, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-void UpdateBillboards(void *a_pOut) __asm__("UpdateBillboards__15AVladFistAttack");
 
 // The sign of a_fValue (-1, 0 or 1).
 TFLOAT TMath_Sign(TFLOAT a_fValue) __asm__("Sign__5TMathf");
@@ -413,7 +408,7 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
     UpdateShields(a_fDeltaTime);
     UpdateTurretFire(a_fDeltaTime);
     m_oFistAttack.Update(a_fDeltaTime);
-    Update(&m_oShrinkRay, a_fDeltaTime);
+    m_oShrinkRay.Update(a_fDeltaTime);
     UpdateAimBlend(a_fDeltaTime);
     UpdateShrinkRayGrenades(a_fDeltaTime);
     if (GetState() != 0xA1 && pChar->m_iPendingLife != m_aiCharacterHealth[m_iCharacter] - m_iHealth) {
@@ -913,7 +908,7 @@ void ACalamitous::FireArcShot()
     AProjectileShotView *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
         pShot->m_pBoss = static_cast<ANTCharEntity *>(this);
-        SetVelocity(pShot, vVelocity);
+        ((AProjectileCrockerPowerDrain *)pShot)->SetVelocity(vVelocity);
         ASoundManager::ms_pSingleton->PlayCue3D(0x9E, vPosition.AsVector3(), -1.0f);
     }
 }
@@ -1012,7 +1007,7 @@ void ACalamitous::StartTurretLaser(TFLOAT a_fDeltaTime)
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
-    Start(&m_oShrinkRay, vPosition);
+    m_oShrinkRay.Start(vPosition);
     ASoundManager::ms_pSingleton->PlayCue3D(0x48, vPosition.AsVector3(), -1.0f);
 }
 
@@ -1135,7 +1130,7 @@ void ACalamitous::UpdateVisibility(void *a_pUnk, TINT a_iUnk)
         if (m_apShield[i] && m_apShield[i]->IsUp())
             m_apShield[i]->PreRenderUpdate();
     }
-    UpdateBillboards(&m_oFistAttack);
+    m_oFistAttack.UpdateBillboards();
 }
 
 // A generator was destroyed: the boss switches to the character whose

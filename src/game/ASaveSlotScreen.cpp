@@ -8,10 +8,11 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/AApplication.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUISpinEntry.h"
+#include "game/T2GUITextureSectionManager.h"
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
@@ -82,13 +83,13 @@ void ASaveSlotScreen::Open()
             iLevel = 12;
 
         oRecord = AGUISaveSlotRecord();
-        oRecord.m_pLargeFont = AMenuFont::ms_pLargeFont;
-        oRecord.m_pTitleFont = AMenuFont::ms_pMediumFont;
-        oRecord.m_pNameFont = AMenuFont::ms_pMediumFont;
-        oRecord.m_pSmallFont = AMenuFont::ms_pSingleton;
-        oRecord.m_pBarPicture = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
-        oRecord.m_pLevelIcon = T2GUITextureSectionManager_GetTextureSection(GetLevelIcon(iLevel));
-        oRecord.m_pLivesPicture = T2GUITextureSectionManager_GetTextureSection("LivesBg");
+        oRecord.m_pLargeFont = g_pLargeFont;
+        oRecord.m_pTitleFont = g_pMediumFont;
+        oRecord.m_pNameFont = g_pMediumFont;
+        oRecord.m_pSmallFont = g_pMenuFont;
+        oRecord.m_pBarPicture = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
+        oRecord.m_pLevelIcon = T2GUITextureSectionManager::GetTextureSection(GetLevelIcon(iLevel));
+        oRecord.m_pLivesPicture = T2GUITextureSectionManager::GetTextureSection("LivesBg");
         oRecord.m_uiTextColour = uiColour2;
         oRecord.m_uiSelectedColour = uiColour1;
         oRecord.m_uiLivesSelectedColour = uiColour0;

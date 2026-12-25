@@ -4,7 +4,7 @@
 #include "game/ANTGameState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/T2GUIElement.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/ALetterBoxHudElement.h"
 #include "toshi/T2Locale.h"
 #include "game/ALoadingScreenState.h"

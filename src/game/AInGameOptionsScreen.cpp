@@ -32,7 +32,7 @@
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
 #include "game/T2GUITextureSection.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
@@ -93,8 +93,8 @@ void AInGameOptionsScreen::Open()
 
     if (m_iOpenedFromPause == 1) {
         AGUIMenuToggleRecord oEntry;
-        oEntry.m_pFont = AMenuFont::ms_pMediumFont;
-        oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+        oEntry.m_pFont = g_pMediumFont;
+        oEntry.m_pMaterial = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
@@ -109,8 +109,8 @@ void AInGameOptionsScreen::Open()
 
     {
         AGUIMenuToggleRecord oEntry;
-        oEntry.m_pFont = AMenuFont::ms_pMediumFont;
-        oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+        oEntry.m_pFont = g_pMediumFont;
+        oEntry.m_pMaterial = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
@@ -123,11 +123,11 @@ void AInGameOptionsScreen::Open()
         m_pSpeakerToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
 
         AGUIMenuSliderRecord oRecord;
-        oRecord.m_pBarPicture = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
-        oRecord.m_pKnobPicture = T2GUITextureSectionManager_GetTextureSection("scroll3");
-        oRecord.m_pTrackPicture = T2GUITextureSectionManager_GetTextureSection("scroll1");
-        oRecord.m_pLeftEndPicture = T2GUITextureSectionManager_GetTextureSection("scroll0");
-        oRecord.m_pRightEndPicture = T2GUITextureSectionManager_GetTextureSection("scroll2");
+        oRecord.m_pBarPicture = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
+        oRecord.m_pKnobPicture = T2GUITextureSectionManager::GetTextureSection("scroll3");
+        oRecord.m_pTrackPicture = T2GUITextureSectionManager::GetTextureSection("scroll1");
+        oRecord.m_pLeftEndPicture = T2GUITextureSectionManager::GetTextureSection("scroll0");
+        oRecord.m_pRightEndPicture = T2GUITextureSectionManager::GetTextureSection("scroll2");
         oRecord.m_fMargin = pLook->m_fMargin;
         oRecord.m_uiSelectedColour = uiColour0C;
         oRecord.m_uiKnobColour = uiColour18;
@@ -139,7 +139,7 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
         oRecord.m_fLabelWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
-        oRecord.m_pFont = AMenuFont::ms_pMediumFont;
+        oRecord.m_pFont = g_pMediumFont;
         oRecord.m_fTextScale = pLook->m_fTextScale;
         oRecord.m_fScale = pLook->m_fHeightScale;
         m_pSoundVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
@@ -147,11 +147,11 @@ void AInGameOptionsScreen::Open()
 
     {
         AGUIMenuSliderRecord oRecord;
-        oRecord.m_pBarPicture = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
-        oRecord.m_pKnobPicture = T2GUITextureSectionManager_GetTextureSection("scroll3");
-        oRecord.m_pTrackPicture = T2GUITextureSectionManager_GetTextureSection("scroll1");
-        oRecord.m_pLeftEndPicture = T2GUITextureSectionManager_GetTextureSection("scroll0");
-        oRecord.m_pRightEndPicture = T2GUITextureSectionManager_GetTextureSection("scroll2");
+        oRecord.m_pBarPicture = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
+        oRecord.m_pKnobPicture = T2GUITextureSectionManager::GetTextureSection("scroll3");
+        oRecord.m_pTrackPicture = T2GUITextureSectionManager::GetTextureSection("scroll1");
+        oRecord.m_pLeftEndPicture = T2GUITextureSectionManager::GetTextureSection("scroll0");
+        oRecord.m_pRightEndPicture = T2GUITextureSectionManager::GetTextureSection("scroll2");
         oRecord.m_fMargin = pLook->m_fMargin;
         oRecord.m_uiSelectedColour = uiColour0C;
         oRecord.m_uiKnobColour = uiColour18;
@@ -163,7 +163,7 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
         oRecord.m_fLabelWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
-        oRecord.m_pFont = AMenuFont::ms_pMediumFont;
+        oRecord.m_pFont = g_pMediumFont;
         oRecord.m_fTextScale = pLook->m_fTextScale;
         oRecord.m_fScale = pLook->m_fHeightScale;
         m_pMusicVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);

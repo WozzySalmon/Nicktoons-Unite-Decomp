@@ -5,6 +5,8 @@
 #include "toshi/TPString8.h"
 #include "toshi/TGUIAlignment.h"
 
+class T2GUIFont;
+
 class TString16;
 class TGUIFormattedText;
 class TGUIColour;

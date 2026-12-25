@@ -15,7 +15,7 @@
 #include "game/AGUIMessagePrompt.h"
 #include "game/AGUIFader.h"
 #include "game/AInputMapManager.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"

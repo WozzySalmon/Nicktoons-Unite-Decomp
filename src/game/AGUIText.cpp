@@ -13,7 +13,7 @@ AGUIText::~AGUIText()
 {
 }
 
-void AGUIText::SetUpText(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth)
+void AGUIText::SetUpText(T2GUIFont *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth)
 {
     m_pFont = a_pFont;
     T2GUITextBox *pText = &m_oText;
@@ -43,12 +43,12 @@ void AGUIText::Render()
 
 TFLOAT AGUIText::GetMarginTop()
 {
-    return ((T2GUIFont *)m_pFont)->GetLinesMargin();
+    return m_pFont->GetLinesMargin();
 }
 
 TFLOAT AGUIText::GetMarginBottom()
 {
-    return ((T2GUIFont *)m_pFont)->GetLinesMargin();
+    return m_pFont->GetLinesMargin();
 }
 
 void AGUIText::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

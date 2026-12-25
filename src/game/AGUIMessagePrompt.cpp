@@ -15,7 +15,7 @@
 #include "game/AGUIFader.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
@@ -30,7 +30,7 @@ AGUIMessagePrompt::AGUIMessagePrompt()
     : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, g_apszFrameStyle),
       m_iBlinks(0), m_iEnabled(0), m_fTime(0.0f), m_iBlinkOn(0)
 {
-    m_pFont = AMenuFont::ms_pSingleton;
+    m_pFont = g_pMenuFont;
     TFLOAT fWidth, fHeight;
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
@@ -60,8 +60,7 @@ AGUIMessagePrompt::~AGUIMessagePrompt()
 void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
 {
     T2GUITextBox *pBoxText = &m_pTextBox->m_oText;
-    pBoxText->m_wszText = (void *)a_wszText;
-    pBoxText->m_iHeightDirty = 1;
+    pBoxText->SetText(a_wszText);
     TFLOAT fBoxWidth, fBoxHeight;
     m_pTextBox->GetDimensions(fBoxWidth, fBoxHeight);
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
@@ -101,8 +100,8 @@ void AGUIMessagePrompt::UpdatePrompt()
         m_strPrompt = TS16_LITERAL("\000 \000");
         m_strPrompt += (const TWCHAR *)iAction;
     }
-    TFLOAT fWidth = AMenuFont::ms_pMediumFont->GetWidth(m_strPrompt.GetString(0), 1.0f);
-    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pMediumFont, fWidth);
+    TFLOAT fWidth = g_pMediumFont->GetTextWidth(m_strPrompt.GetString(0), 1.0f);
+    m_pText->SetFont(g_pMediumFont, fWidth);
     m_pText->SetText(m_strPrompt.GetString(0));
 }
 

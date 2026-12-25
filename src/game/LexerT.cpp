@@ -184,7 +184,6 @@ TFileLexerUTF8::Token TFileLexerUTF8::GetNextToken()
 static TCHAR s_acTFileLexerUTF8WordBuffer[0x804];
 
 extern TINT Unk800080D0(const TCHAR *, const TCHAR *, ...) __asm__("fn_800080D0");
-extern TCHAR CharToLower(TINT) __asm__("CharToLower__14TStringManageri");
 
 TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 {
@@ -254,12 +253,12 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         TBOOL bLowerCase = m_oFlags.IsSet(FLAG_LOWERCASE);
         TINT iLength = 0;
 
-        s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? CharToLower((TCHAR)iChar) : TCHAR(iChar);
+        s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? TStringManager::CharToLower((TCHAR)iChar) : TCHAR(iChar);
         advance();
 
         while (LEXER_ISALPHA(iChar = peek()) || LEXER_ISDIGIT(iChar = peek()) || iChar == '_' ||
                (iChar == '\\' && m_iStringMode == 1)) {
-            s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? CharToLower((TCHAR)iChar) : TCHAR(iChar);
+            s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? TStringManager::CharToLower((TCHAR)iChar) : TCHAR(iChar);
             advance();
         }
 

@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -81,7 +81,7 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     : m_iCount(0), m_iCapacity(a_iCapacity), m_iInputFlags(0), m_fUnk20(a_fUnk6), m_fUnselectedScale(0.9f), m_fSelectedScale(1.0f),
       m_pSubtitleText(TNULL), m_pTitle(TNULL), m_pHintRow(TNULL), m_iPlaysSound(1)
 {
-    m_pFont = AMenuFont::ms_pMediumFont;
+    m_pFont = g_pMediumFont;
     TINT iR, iG, iB, iA;
     GetComponents(a_uiColour, iR, iG, iB, iA);
     iA = iA * 0.75f;
@@ -96,13 +96,13 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     m_pTitle->HideText();
     m_pTitle->m_fBorderScale = 0.2f;
     m_pTitleText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pTitleText, AMenuFont::ms_pLargeFont, 0.0f);
+    m_pTitleText->SetFont(g_pLargeFont, 0.0f);
     m_pSubtitleText = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pSubtitleText, AMenuFont::ms_pSingleton, 0.0f);
+    m_pSubtitleText->SetFont(g_pMenuFont, 0.0f);
     m_pSubtitleHolder = new T2GUIRectangle();
     m_pTitleBar = new T2GUIRectangle();
     m_pTitleBox = new T2GUITextBox();
-    T2GUITextBox_SetFont(m_pTitleBox, AMenuFont::ms_pSingleton, 0.0f);
+    m_pTitleBox->SetFont(g_pMenuFont, 0.0f);
     a_pParent->AddChildTail(m_pHighlightBar);
     a_pParent->AddChildTail(m_pTitle);
 }
@@ -165,10 +165,10 @@ void AGUIMenu::SetMargins(TFLOAT a_f0, TFLOAT a_f1)
 }
 
 AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
-                                        AMenuFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+                                        T2GUIFont *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     AGUIFramedText *pEntry = new AGUIFramedText();
-    AMenuFont *pFont;
+    T2GUIFont *pFont;
     if (!a_pFont)
         pFont = m_pFont;
     else
@@ -180,7 +180,7 @@ AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallbac
         fUnk1 = a_fUnk1;
     TFLOAT fUnk2;
     if (a_fUnk2 == -1.0f) {
-        TFLOAT fTextWidth = m_pFont->GetWidth(a_wszText, 1.0f);
+        TFLOAT fTextWidth = m_pFont->GetTextWidth(a_wszText, 1.0f);
         fUnk2 = TMath::Min(fTextWidth, fWidth);
     } else {
         fUnk2 = a_fUnk2;
@@ -266,14 +266,14 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
     fTotal += fBarHeight + a_f1;
     TFLOAT fTitleWidth = 0.0f;
     if (m_oSubtitle.Length()) {
-        fTitleWidth = AMenuFont::ms_pLargeFont->GetWidth(m_oSubtitle.GetString(0), 1.0f) + a_f4;
+        fTitleWidth = g_pLargeFont->GetTextWidth(m_oSubtitle.GetString(0), 1.0f) + a_f4;
         if (fTitleWidth > fWidthA)
             fWidthA = fTitleWidth + a_f4;
     }
     if (a_f3 != -1.0f)
         fWidthA = a_f3;
     m_pHighlightBar->SetDimensions(fWidthA, fTotal);
-    TFLOAT fTitleHeight = T2GUIFont_GetLineHeight(AMenuFont::ms_pLargeFont) * 1.25f + g_fMenuTitleGap;
+    TFLOAT fTitleHeight = g_pLargeFont->GetLineHeight() * 1.25f + g_fMenuTitleGap;
     TFLOAT fTitleW, fTitleH;
     m_pTitle->GetMinimumSize(fTitleW, fTitleH);
     fTitleHeight += fTitleH + fTitleH;
@@ -447,9 +447,8 @@ void AGUIMenu::SetHint(const TWCHAR *a_wszText)
     m_oSubtitle = a_wszText;
     const TWCHAR *wszString = m_oSubtitle.GetString(0);
     T2GUITextBox *pText = m_pTitleText;
-    pText->m_wszText = (void *)wszString;
-    pText->m_iHeightDirty = 1;
-    TFLOAT fWidth = AMenuFont::ms_pLargeFont->GetWidth(m_oSubtitle.GetString(0), 1.0f);
+    pText->SetText(wszString);
+    TFLOAT fWidth = g_pLargeFont->GetTextWidth(m_oSubtitle.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pTitleText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
@@ -482,9 +481,8 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     m_oTitleString = a_wszText;
     const TWCHAR *wszString = m_oTitleString.GetString(0);
     T2GUITextBox *pText = m_pTitleBox;
-    pText->m_wszText = (void *)wszString;
-    pText->m_iHeightDirty = 1;
-    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oTitleString.GetString(0), 1.0f);
+    pText->SetText(wszString);
+    TFLOAT fTextWidth = g_pMenuFont->GetTextWidth(m_oTitleString.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pTitleBox;
     pText2->m_fWidth = fTextWidth;
     pText2->m_iHeightDirty = 1;
@@ -516,9 +514,8 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     m_oSubtitleString = a_wszText;
     const TWCHAR *wszString = m_oSubtitleString.GetString(0);
     T2GUITextBox *pText = m_pSubtitleText;
-    pText->m_wszText = (void *)wszString;
-    pText->m_iHeightDirty = 1;
-    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oSubtitleString.GetString(0), 1.0f);
+    pText->SetText(wszString);
+    TFLOAT fTextWidth = g_pMenuFont->GetTextWidth(m_oSubtitleString.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pSubtitleText;
     pText2->m_fWidth = fTextWidth;
     pText2->m_iHeightDirty = 1;

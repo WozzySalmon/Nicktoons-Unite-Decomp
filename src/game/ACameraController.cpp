@@ -33,7 +33,6 @@
 
 extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
-void TeleportAIPlayers(APlayerManager *a_pPlayers) __asm__("TeleportAIPlayers__14APlayerManager");
 
 extern ARendererFogView *g_pRenderer;
 
@@ -58,8 +57,6 @@ extern const TFLOAT g_fMaxFloat;
 
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 
-// AVibrationManager::PlayByStrength, which returns the rumble handle.
-TINT AVibrationManager_PlayByStrength(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("PlayByStrength__17AVibrationManageriiiii");
 
 // Float globals of other units.
 extern TFLOAT g_fViewRadiusScale;
@@ -416,7 +413,7 @@ void ACameraController::SetMode(TINT a_iMode)
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         m_iCarriesEntity = m_iMode;
         m_pCarriedEntity = (ANTWorldEntity *)m_iMode;
-        TeleportAIPlayers(pPlayers);
+        pPlayers->TeleportAIPlayers();
     }
     m_iMode = a_iMode;
     switch (a_iMode) {
@@ -712,7 +709,7 @@ void ACameraController::ApplyShakes()
         m_pCamera->SetShakeMatrix(oMatrix);
         for (TINT j = 0; j <= 3; j++) {
             if (m_aiVibrations[j] == -1)
-                m_aiVibrations[j] = AVibrationManager_PlayByStrength(AVibrationManager::ms_pSingleton, j, 2, 2, 1, 1);
+                m_aiVibrations[j] = AVibrationManager::ms_pSingleton->PlayByStrength(j, 2, 2, 1, 1);
         }
         return;
     }

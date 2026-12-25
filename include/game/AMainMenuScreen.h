@@ -75,7 +75,7 @@ public:
 };
 
 class ACreditsLine;
-class AMenuFont;
+class T2GUIFont;
 
 // Steps through the credits' line styles (game/ACreditsScreen.cpp's table).
 class ACreditsStyles {
@@ -98,7 +98,7 @@ public:
 class ACreditsScreen : public AMainMenuScreen {
 public:
     struct Style {
-        AMenuFont *m_pFont;
+        T2GUIFont *m_pFont;
         TFLOAT m_fSpacing;
     };
 

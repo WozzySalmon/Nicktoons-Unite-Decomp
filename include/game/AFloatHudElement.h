@@ -22,6 +22,7 @@
 #include "toshi/TGUIRectangle.h"
 #include "toshi/TNodeList.h"
 #include "toshi/TSortedArray.h"
+#include "game/AFonts.h"
 
 // A floating score record (0x38 bytes). The first 0x18 bytes are screen-space
 // data, then an intrusive list node and the world position.
@@ -166,7 +167,6 @@ public:
     TGenericListener m_oListener;           // 0x664
 };
 
-extern void *g_pMediumFont;
 
 typedef TINT TUnk48Offset;
 

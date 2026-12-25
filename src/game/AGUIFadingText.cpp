@@ -40,7 +40,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -66,13 +66,12 @@ AGUIFadingText::~AGUIFadingText()
 {
 }
 
-void AGUIFadingText::SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
+void AGUIFadingText::SetUpText(T2GUIFont *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
 {
-    m_iFont = a_iFont;
+    m_pFont = a_pFont;
     T2GUITextBox *pText = &m_oText;
-    T2GUITextBox_SetFont(pText, (void *)m_iFont, a_fScale);
-    pText->m_wszText = (void *)a_wszText;
-    pText->m_iHeightDirty = 1;
+    pText->SetFont(m_pFont, a_fScale);
+    pText->SetText(a_wszText);
 }
 
 void AGUIFadingText::Render()

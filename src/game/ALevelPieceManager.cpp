@@ -14,6 +14,7 @@
 #include "game/AModelManager.h"
 #include "game/ALevelWorld.h"
 #include "game/ALevelPieceManager.h"
+#include "toshi/TRenderGCInterface.h"
 
 // The memory functions the terrain's files are loaded with.
 void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
@@ -21,8 +22,6 @@ void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignme
 void FreeDefault(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                  void *a_pUserData);
 
-// The renderer's function (TRenderGCInterface's) that the singleton is used with.
-void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
 extern ALevelWorld *g_pLevelWorld;
 
@@ -178,7 +177,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
             }
             if (!bFound) {
                 ALoadedPiece *pLoaded = oCur;
-                Unk7F2BA138(TRenderInterface::ms_pSingleton);
+                ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->Unk7F2BA138();
                 ATerrainInterface::ms_pSingleton->RemoveSection(pLoaded->m_pSection);
                 AModelManager::ms_pSingleton->UnloadModel(pLoaded->m_oName);
                 ATextureLibraryManager::ms_pSingleton->UnloadLibrary(pLoaded->m_iMatLib);

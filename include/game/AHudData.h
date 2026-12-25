@@ -190,18 +190,18 @@ public:
     // HUD positions: x, y and a third value for Jimmy, Timmy, Danny and
     // SpongeBob, read by the level loading world's CreatePlayers) and a
     // pointer in the other blocks.
-    union { void *m_pBarX; TFLOAT m_fJimmyX; }; // 0x0
-    union { void *m_pBarY; TFLOAT m_fJimmyY; }; // 0x4
-    union { void *m_pTextX; TFLOAT m_fJimmyAngle; }; // 0x8
-    union { void *m_pTextY; TFLOAT m_fTimmyX; TINT m_iMarkerBobSpeed; }; // 0xC: an int in m_pUnk28 (the shadow scroll speed)
-    union { void *m_pShadowX; TFLOAT m_fTimmyY; }; // 0x10
-    union { void *m_pShadowY; TFLOAT m_fTimmyAngle; }; // 0x14
-    union { void *m_pBarWidth; TFLOAT m_fDannyX; }; // 0x18
+    union { TINT m_iBarX; TFLOAT m_fJimmyX; }; // 0x0
+    union { TINT m_iBarY; TFLOAT m_fJimmyY; }; // 0x4
+    union { TINT m_iTextX; TFLOAT m_fJimmyAngle; }; // 0x8
+    union { TINT m_iTextY; TFLOAT m_fTimmyX; TINT m_iMarkerBobSpeed; }; // 0xC: an int in m_pUnk28 (the shadow scroll speed)
+    union { TINT m_iShadowX; TFLOAT m_fTimmyY; }; // 0x10
+    union { TINT m_iShadowY; TFLOAT m_fTimmyAngle; }; // 0x14
+    union { TINT m_iBarWidth; TFLOAT m_fDannyX; }; // 0x18
     union { void *m_pUnk1C; TFLOAT m_fDannyY; }; // 0x1C
-    union { void *m_pPictureX; TFLOAT m_fDannyAngle; }; // 0x20
-    union { void *m_pPictureY; TFLOAT m_fBobX; }; // 0x24
-    union { void *m_pWalkerPictureX; TFLOAT m_fBobY; }; // 0x28
-    union { void *m_pWalkerPictureY; TFLOAT m_fBobAngle; }; // 0x2C
+    union { TINT m_iPictureX; TFLOAT m_fDannyAngle; }; // 0x20
+    union { TINT m_iPictureY; TFLOAT m_fBobX; }; // 0x24
+    union { TINT m_iWalkerPictureX; TFLOAT m_fBobY; }; // 0x28
+    union { TINT m_iWalkerPictureY; TFLOAT m_fBobAngle; }; // 0x2C
     TUINT8 m_aUnk30[4];  // 0x30
     TFLOAT m_fHudWidth;     // 0x34
     TFLOAT m_fHudHeight;     // 0x38
@@ -337,16 +337,16 @@ public:
 // constructor reads.
 class AHudPlayerData {
 public:
-    void *m_pBarX;        // 0x00
-    void *m_pBarY;        // 0x04
-    void *m_pTextX;        // 0x08
-    void *m_pTextY;        // 0x0C
-    void *m_pShadowX;        // 0x10
-    void *m_pShadowY;        // 0x14
-    void *m_pBarWidth;        // 0x18
+    TINT m_iBarX;        // 0x00
+    TINT m_iBarY;        // 0x04
+    TINT m_iTextX;        // 0x08
+    TINT m_iTextY;        // 0x0C
+    TINT m_iShadowX;        // 0x10
+    TINT m_iShadowY;        // 0x14
+    TINT m_iBarWidth;        // 0x18
     void *m_pUnk1C;        // 0x1C
-    void *m_pPictureX;        // 0x20
-    void *m_pPictureY;        // 0x24
+    TINT m_iPictureX;        // 0x20
+    TINT m_iPictureY;        // 0x24
     TFLOAT m_fIconOffsetY;       // 0x28: the icon's y offset
     TFLOAT m_fIconRed;       // 0x2C: the icon's red component
     TFLOAT m_fIconGreen;       // 0x30: green

@@ -5,7 +5,7 @@
 #include "game/AGUIFadingText.h"
 
 class APlayerEntity;
-class AMenuFont;
+class T2GUIFont;
 
 // A player's HUD icon (0x118 bytes, vtable _vt.14AHudPlayerIcon, code in
 // game/AHudPlayerIcon.cpp): the player's character portrait twice, a
@@ -23,7 +23,7 @@ public:
     void UpdateCount(APlayerEntity *a_pPlayer);
     void SetPictureColour(TUINT32 a_uiColour);
 
-    AMenuFont *m_pFont;       // 0xB4
+    T2GUIFont *m_pFont;       // 0xB4
     AGUIFadingText *m_pNumber;      // 0xB8: the number
     AGUIFadingPicture *m_pPortrait;      // 0xBC: the portrait
     AGUIFadingPicture *m_pPortrait2;      // 0xC0: the portrait again, offset

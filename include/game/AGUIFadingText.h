@@ -4,6 +4,8 @@
 #include "game/AGUIFader.h"
 #include "game/T2GUITextBox.h"
 
+class T2GUIFont;
+
 // A text element (0x11C bytes, constructor AGUIFadingText::AGUIFadingText, code in
 // game/AGUIFadingText.cpp): a colour and alpha animation (AGUIFader) that
 // passes everything to its text, a T2GUITextBox at 0xB8.
@@ -19,11 +21,11 @@ public:
     virtual TFLOAT GetAnimatedAlpha();
 
     // Sets the font, the text and the scale.
-    void SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
+    void SetUpText(T2GUIFont *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
     T2GUITextBox *GetText() TSTRIPPED;
 
-    TINT m_iFont;          // 0xB4
+    T2GUIFont *m_pFont;          // 0xB4
     T2GUITextBox m_oText;  // 0xB8
 };
 

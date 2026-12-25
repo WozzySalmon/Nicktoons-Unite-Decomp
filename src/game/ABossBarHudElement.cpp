@@ -148,7 +148,7 @@ void ABossBarHudElement::ShowElement(TINT a_iUnk)
 
 void ABossBarHudElement::Update(TFLOAT a_fDeltaTime)
 {
-    if (IsElementShown() == (void *)1 && m_pTrackedCharacter != TNULL && m_pBar != TNULL)
+    if (IsElementShown() == 1 && m_pTrackedCharacter != TNULL && m_pBar != TNULL)
         SetBarFraction((TFLOAT)m_pTrackedCharacter->m_iHealth / (TFLOAT)m_pTrackedCharacter->m_iMaxHealth);
     APictureHudElement::Update(a_fDeltaTime);
 }

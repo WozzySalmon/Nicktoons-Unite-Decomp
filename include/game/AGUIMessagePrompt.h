@@ -5,6 +5,8 @@
 #include "toshi/TString16.h"
 #include "game/AGUIFrame.h"
 
+class T2GUIFont;
+
 // The 0xDC-byte prompt of the front end and ASSeqState (vtable _vt.17AGUIMessagePrompt,
 // code in game/AGUIMessagePrompt.cpp): the glowing picture of AGUIFrame with a
 // text next to it. The text is the first key the front-end input map has
@@ -24,7 +26,7 @@ public:
     void SetPromptEnabled(TINT a_iEnabled);
     void UpdatePrompt();
 
-    void *m_pFont;               // 0xB4
+    T2GUIFont *m_pFont;               // 0xB4
     AGUIText *m_pTextBox;      // 0xB8: the text box
     TINT m_iBlinks;               // 0xBC
     TINT m_iEnabled;             // 0xC0

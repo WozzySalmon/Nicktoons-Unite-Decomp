@@ -48,11 +48,6 @@ inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGU
     a_pContext->Imp_DrawFilledRectangle(a_roRect.m_iX, a_roRect.m_iY, a_roRect.GetRight(), a_roRect.GetBottom(), a_roColour);
 }
 
-class ATitleFont {
-public:
-    static void *ms_pValue __asm__("g_pMediumFont");
-};
-
 // The walk-bar's parent (game/AWalkBarHudElement.cpp): a APictureHudElement-derived
 // class (0xC4 bytes) whose constructor is AWalkBarHudElement::AWalkBarHudElement and whose
 // destructor is AWalkBarHudElement::~AWalkBarHudElement. Its vtable (lbl_80046618) overrides slots
@@ -79,8 +74,8 @@ public:
     TFLOAT m_fUnk80;              // 0x80
     TINT m_iUnk84;                // 0x84: not set here
     ANTCharEntity *m_pTrackedCharacter;      // 0x88
-    void *m_pBarX;                  // 0x8C
-    void *m_pBarY;                  // 0x90
+    TINT m_iBarX;                  // 0x8C
+    TINT m_iBarY;                  // 0x90
     AGUIPicture *m_pBackgroundTop;       // 0x94
     AGUIPicture *m_pBackgroundBottom;       // 0x98
     TINT m_iUnk9C;                // 0x9C: not set here

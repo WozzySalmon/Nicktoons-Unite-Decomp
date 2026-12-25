@@ -41,7 +41,7 @@
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
-#include "game/AMenuFont.h"
+#include "game/AFonts.h"
 #include "toshi/T2Locale.h"
 #include "game/AInGameHud.h"
 #include "game/APlayerEntity.h"
@@ -64,13 +64,13 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
       m_iNumber(0), m_pPlayer(a_pPlayer), m_iLastController(4)
 {
     AHudPlayerIconData *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
-    m_pFont = AMenuFont::ms_pMediumFont;
+    m_pFont = g_pMediumFont;
     UpdateCount(a_pPlayer);
     FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
 
     m_pNumber = new AGUIFadingText();
-    m_pNumber->SetUpText((TINT)m_pFont, m_awszNumber, m_pFont->GetWidth(m_awszNumber, 1.0f));
+    m_pNumber->SetUpText(m_pFont, m_awszNumber, m_pFont->GetTextWidth(m_awszNumber, 1.0f));
     m_pNumber->m_iPivot = m_pNumber->m_iAnchor = 8;
     m_pNumber->m_uiFlags |= 1;
     m_pNumber->m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
@@ -97,7 +97,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pPortrait2->m_oTransform.Scale(a_fScale, a_fScale);
     m_pPortrait2->m_oPicture.m_iColour = 0xFF;
 
-    T2GUITextureSection *pArrow = T2GUITextureSectionManager_GetTextureSection("SelectArrow");
+    T2GUITextureSection *pArrow = T2GUITextureSectionManager::GetTextureSection("SelectArrow");
     m_pArrow = new AGUIFadingPicture();
     m_pArrow->SetSize((TFLOAT)(pArrow->m_iRight - pArrow->m_iLeft), (TFLOAT)(pArrow->m_iBottom - pArrow->m_iTop));
     m_pArrow->m_iPivot = m_pArrow->m_iAnchor = 7;

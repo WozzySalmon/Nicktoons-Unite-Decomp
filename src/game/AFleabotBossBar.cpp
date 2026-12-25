@@ -30,21 +30,21 @@ AFleabotBossBar::AFleabotBossBar(ANTWorldEntity *a_pOwner)
 {
     AHudRecord oRecord;
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pFleabot;
-    oRecord.m_pPictureX = pUnk->m_pPictureX;
-    oRecord.m_pPictureY = pUnk->m_pPictureY;
-    oRecord.m_pTextX = pUnk->m_pTextX;
-    oRecord.m_pTextY = pUnk->m_pTextY;
-    oRecord.m_pShadowX = pUnk->m_pShadowX;
-    oRecord.m_pShadowY = pUnk->m_pShadowY;
-    oRecord.m_pFont = ATitleFont::ms_pValue;
-    oRecord.m_pName = T2Locale::ms_pSingleton->GetString(0xEE);
+    oRecord.m_iPictureX = pUnk->m_iPictureX;
+    oRecord.m_iPictureY = pUnk->m_iPictureY;
+    oRecord.m_iTextX = pUnk->m_iTextX;
+    oRecord.m_iTextY = pUnk->m_iTextY;
+    oRecord.m_iShadowX = pUnk->m_iShadowX;
+    oRecord.m_iShadowY = pUnk->m_iShadowY;
+    oRecord.m_pFont = g_pMediumFont;
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEE);
     oRecord.m_szPicture = "FleeBot";
     ::SetRecord(this, oRecord);
     ABossBarRect oRect(0, 0, 0, 0);
-    oRect.m_iX = (TINT)pUnk->m_pBarX;
-    oRect.m_iY = (TINT)pUnk->m_pBarY;
-    oRect.m_iWidth = (TINT)pUnk->m_pBarWidth;
-    oRect.m_iHeight = (TINT)pUnk->m_pShadowY;
+    oRect.m_iX = pUnk->m_iBarX;
+    oRect.m_iY = pUnk->m_iBarY;
+    oRect.m_iWidth = pUnk->m_iBarWidth;
+    oRect.m_iHeight = pUnk->m_iShadowY;
     SetRect(this, oRect);
 }
 
