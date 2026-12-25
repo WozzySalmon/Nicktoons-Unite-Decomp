@@ -10,14 +10,14 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
-| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 372 | 23.8 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
-| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.5 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.2 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
-| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.3 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1620 | 101.2 KB | Loops, branches, switches, and instruction scheduling |
-| [`floats_math.md`](floats_math.md) | 50 | 430 | 27.3 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1436 | 91.3 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 372 | 23.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.6 KB | Constructors, destructors, and by-value ABI |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1631 | 102.2 KB | Loops, branches, switches, and instruction scheduling |
+| [`floats_math.md`](floats_math.md) | 50 | 430 | 27.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1436 | 91.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -497,8 +497,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1538` — an empty `do {} while (0)` or a dead test (`if (!s.IsEmpty()) {}`) ends CSE's path and matches some near misses, but this build's release TASSERT is compiled out completely (calls too): a hint about the pass, not source
 - `loops_branches_sched.md:1600` — `break` near the start of a loop turns the loop round; a `do`/`while` or one more inline keeps the test at the bottom
 - `loops_branches_sched.md:1605` — a first test outside the loop, then a loop with its own `next` pointer: load in r0 at the entry, straight into r9 in the loop
-- `loops_branches_sched.md:1610` — which constants leave a loop: `threshold * savings * lifetime >= insns`, 3 less for each one moved
-- `loops_branches_sched.md:1617` — a stepped pointer or an index: benefit times threshold against the loop's size
+- `loops_branches_sched.md:1611` — which constants leave a loop: `threshold * savings * lifetime >= insns`, 3 less for each one moved
+- `loops_branches_sched.md:1618` — a stepped pointer or an index: benefit times threshold against the loop's size
+- `loops_branches_sched.md:1621` — `lwz r0; cmpw r0; mr r9,r0; beq`: the field is read again in the next block, hidden from the first CSE pass by a by-value argument's copy (global CSE adds the `mr`)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

@@ -1605,8 +1605,9 @@ match in about 250,000 such spellings. What found it (2026-12-23):
 - **A pointer loaded into r0 and copied at a loop's entry, but loaded straight
   into its register inside:** the first test is a separate `if` on the member,
   the loop has its own variable: `if (p->m_pLeft != nil) { q = p->m_pLeft; while
-  (q != nil && Same(q)) { p = q; q = p->m_pLeft; } }` (AInputMap's `FindLast`,
-  13 differing to 2).
+  (q != nil && Same(q)) { p = q; q = p->m_pLeft; } }` (this got AInputMap's
+  `FindLast` from 13 differing to 2; the real source was the plain `while` with
+  a by-value key, see the last item of this list).
 - **Which constants the loop pass moves out** follows `threshold * savings *
   lifetime >= instructions in the loop`; the threshold starts near 73 in a loop
   with calls and drops by 3 for each value moved. Inner loops go first, then the
@@ -1618,3 +1619,13 @@ match in about 250,000 such spellings. What found it (2026-12-23):
   (benefit * lifetime * threshold against the loop's instructions): a small
   loop gets the pointer, a bigger one keeps the index. AGUIDisplayContext's
   DrawLabel keeps it at 146 against 145.
+- **`mr` of a freshly loaded pointer just before a branch** (`lwz r0,4(p);
+  cmpw r0,nil; mr r9,r0; beq`): global CSE put that copy at the block's end. It
+  does so when the next block reads the same field again and the first CSE pass
+  couldn't reuse the first read. In AInputMap's `FindLast` a key passed by value
+  and then by reference was stored to its temporary between the two reads
+  (`while (p->m_pLeft != nil && CompareToKey(key, Left(p)->m_iKey) == 0)`): the
+  store hides the field from the first pass, and the temporary is gone before
+  the global one. Which value is copied first matters (key first: match; node
+  first: 13 off). More than 20 instructions in the loop's test and it isn't
+  copied to the loop's entry any more (166 instructions instead of 171).

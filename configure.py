@@ -1106,7 +1106,7 @@ config.libs = [
             Object(Matching, "game/AAttackSlots.cpp"),
             Object(Matching, "game/AJimmy.cpp"),
             Object(Matching, "game/AVlad.cpp"),
-            Object(NonMatching, "game/AInputMapManager.cpp"),
+            Object(Matching, "game/AInputMapManager.cpp"),
             Object(Matching, "game/AAINode.cpp"),
             Object(Matching, "game/AAINodeHash.cpp"),
             Object(Matching, "game/ANetworkEditState.cpp"),

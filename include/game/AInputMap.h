@@ -57,6 +57,9 @@ public:
         Iterator Insert(const TINT &a_rDoodad, const TINT &a_rCommand);
 
         static TINT CompareDoodads(const Doodad &a_riFirst, const Doodad &a_riSecond) { return a_riFirst - a_riSecond; }
+        // By value and with the key first: the key's copy is what makes the walk
+        // below read the left child again (AInputMapManager::GetEventCommands).
+        static TINT CompareToKey(Doodad a_iKey, Doodad a_iDoodad) { return CompareDoodads(a_iDoodad, a_iKey); }
 
         // The last binding of a doodad, and the next binding of the same
         // doodad after a_pNode (OpenBarnyard's T2Map::FindLast/FindNext;
@@ -69,13 +72,9 @@ public:
                 TINT iCmp = CompareDoodads(pNode->m_Value.m_iDoodad, rDoodad);
                 if (iCmp == 0) {
                     // On to the leftmost node with the same doodad
-                    if (pNode->m_pLeft != &ms_oNil) {
-                        Node *pNext = static_cast<Node *>(pNode->m_pLeft);
-                        while (pNext != &ms_oNil && CompareDoodads(pNext->m_Value.m_iDoodad, rDoodad) == 0) {
-                            pNode = pNext;
-                            pNext = static_cast<Node *>(pNode->m_pLeft);
-                        }
-                    }
+                    while (pNode->m_pLeft != &ms_oNil &&
+                           CompareToKey(rDoodad, static_cast<Node *>(pNode->m_pLeft)->m_Value.m_iDoodad) == 0)
+                        pNode = static_cast<Node *>(pNode->m_pLeft);
                     Iterator it(pNode);
                     return it;
                 }

@@ -3881,3 +3881,4 @@ Update__15ASmokeParticlesf	game/ASmokeParticles	7F225DB4	claude	2026-12-24	match
 MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-24	matched	DEADSTORE (owner's yes): GetWritableBuffer writes the pointer back; unit linked
 MakeLower__8TString8	toshi/TString	7F2A0BF4	claude	2026-12-24	matched	DEADSTORE (owner's yes): GetWritableBuffer writes the pointer back; unit linked
 __vc__8TString8i	toshi/TString	7F2A0CFC	claude	2026-12-24	matched	DEADSTORE (owner's yes): GetWritableBuffer writes the pointer back; unit linked
+GetEventCommands__16AInputMapManagerPCQ215TInputInterface10InputEventR18AInputCommandArray	game/AInputMapManager	7F02D1B8	claude	2026-12-24	matched	FindLast's walk is the plain while (left != nil && compare(left) == 0) pNode = left; the comparison takes its two values by copy, key first (the copy's store makes cse1 read m_pLeft again, gcse then puts one copy at the end of the block, before the branch). Unit linked
