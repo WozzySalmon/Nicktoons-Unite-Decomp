@@ -134,7 +134,7 @@ void AWeaponRemedy::CancelRemedy()
     }
 }
 
-void AWeaponRemedy::SetOwner(void *a_pEntity)
+void AWeaponRemedy::SetOwner(ANTWorldEntity *a_pEntity)
 {
     m_iLocatorBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
     m_pEntity = a_pEntity;
@@ -207,7 +207,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             if (m_fHealTime >= 0.5f) {
                 TUINT32 uCount;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(
-                    &((ANTWorldEntity *)m_pEntity)->m_vTranslation, 2.0f, &uCount, TNULL, 0, 500, 0);
+                    &m_pEntity->m_vTranslation, 2.0f, &uCount, TNULL, 0, 500, 0);
                 TINT iLevel = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(13), 13);
                 for (TUINT32 i = 0; i < uCount; i++) {
                     if (pResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {

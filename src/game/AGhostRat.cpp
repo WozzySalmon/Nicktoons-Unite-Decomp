@@ -105,7 +105,7 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
     AEnemy::Tick(a_fDeltaTime);
 }
 
-AGhostRatBehaviour *AGhostRat::CreateBehaviour()
+AAIBehaviour *AGhostRat::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AGhostRatBehaviour *pBehaviour = (AGhostRatBehaviour *)AGhostRatBehaviour::ms_oClass.CreateObject();

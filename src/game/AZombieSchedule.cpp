@@ -89,9 +89,9 @@ TBOOL AZombieSchedule::StartTask(TINT a_iTask)
     case 0x21: {
         if (GetBehaviour()->GetSelectedEnemy() != TNULL) {
             ANTWorldEntity *pTarget = (ANTWorldEntity *)GetBehaviour()->GetSelectedEnemy();
-            TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+            TVector4 v = pTarget->m_vTranslation - m_pOwner->m_vTranslation;
             v.NormaliseXZ();
-            ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->SetFacing(v);
+            m_pOwner->m_oComponents.m_pMotor->SetFacing(v);
         }
         return TTRUE;
     }
@@ -115,7 +115,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iTask)
     }
     case 4: {
         if (m_pManager->GetSchedule() == 0x80) {
-            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+            m_pOwner->SetState(1, -1.0f);
             return TTRUE;
         }
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 4);
@@ -151,7 +151,7 @@ void AZombieSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         return;
     case 0x26:
         if (((AZombieBase *)GetZombie())->m_iStunned == 0
-            && ((ANTWorldEntity *)m_pOwner)->GetState() != 3)
+            && m_pOwner->GetState() != 3)
             FinishTask(0x26);
         return;
     default:

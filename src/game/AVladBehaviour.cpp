@@ -28,17 +28,17 @@ AVladBehaviour::~AVladBehaviour() {}
 void AVladBehaviour::SelectSchedule()
 {
     if (((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iAttackState == 8) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(1);
+        m_pOwner->FindComponent<AVladSchedule>()->StartSchedule(1);
         return;
     }
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == 0
         && ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iAttackState != 6) {
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x83) {
+    if (m_pOwner->GetState() != 0x83) {
         UpdateEnvironment();
         TINT iSchedule;
         // The original materialises this bit as 0/1 before testing it.
@@ -60,13 +60,13 @@ void AVladBehaviour::SelectSchedule()
         } else {
             iSchedule = 1;
         }
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(iSchedule);
+        m_pOwner->FindComponent<AVladSchedule>()->StartSchedule(iSchedule);
     }
 }
 
 TINT AVladBehaviour::CountEnemiesNear()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
+    ANTWorldEntity *pOwner = m_pOwner;
     AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
@@ -85,12 +85,12 @@ void AVladBehaviour::HandleMessage(TObject *, TINT, const TVector4 &)
 {
     AVlad *pVlad = (AVlad *)((TUINT8 *)m_pOwner - 0x10);
     if (pVlad->m_iHealth <= 0) {
-        if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x83) {
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(7);
-            ((ANTWorldEntity *)m_pOwner)->OnDeath();
+        if (m_pOwner->GetState() != 0x83) {
+            m_pOwner->FindComponent<AVladSchedule>()->StartSchedule(7);
+            m_pOwner->OnDeath();
         }
-    } else if (((ANTWorldEntity *)m_pOwner)->GetState() != 3) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(4);
+    } else if (m_pOwner->GetState() != 3) {
+        m_pOwner->FindComponent<AVladSchedule>()->StartSchedule(4);
         AGlowManager::ms_pSingleton->StartStunRing((ANTCharEntity *)m_pOwner);
     }
 }

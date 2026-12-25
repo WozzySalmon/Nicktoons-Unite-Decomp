@@ -51,12 +51,12 @@ void ASyndicateGruntBehaviour::SelectSchedule()
 {
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
         GetUnstuck();
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
     if (static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat == 1) {
         ChooseRetreat();
@@ -89,13 +89,13 @@ void ASyndicateGruntBehaviour::SelectSchedule()
             iSchedule = 1;
     }
 
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(iSchedule);
 }
 
 void ASyndicateGruntBehaviour::ChooseRetreat()
 {
     static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat = 0;
-    if (((ANTWorldEntity *)m_pOwner)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x23) == 0) {
+    if (m_pOwner->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x23) == 0) {
         TINT iResult = GetRangeZone(GetSelectedEnemyDistanceSq());
         TINT iSchedule;
         switch (iResult) {
@@ -108,7 +108,7 @@ void ASyndicateGruntBehaviour::ChooseRetreat()
         default:
             iSchedule = 1;
         }
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(iSchedule);
+        m_pOwner->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(iSchedule);
     }
 }
 
@@ -127,29 +127,29 @@ TBOOL ASyndicateGruntBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x26:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x1F, -1.0f);
+        m_pOwner->SetState(0x1F, -1.0f);
         break;
     case 0x28:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f);
+        m_pOwner->SetState(0x1E, -1.0f);
         break;
     case 0x29:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f);
+        m_pOwner->SetState(0x20, -1.0f);
         break;
     case 0x1A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         break;
     case 0x38:
     case 0x39:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xE, -1.0f);
+        m_pOwner->SetState(0xE, -1.0f);
         break;
     case 0x3B:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x21, -1.0f);
+        m_pOwner->SetState(0x21, -1.0f);
         break;
     case 0x3C:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x22, -1.0f);
+        m_pOwner->SetState(0x22, -1.0f);
         break;
     case 0x3A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
@@ -180,11 +180,11 @@ TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk
     ANTWorldEntity *pTarget = (ANTCharEntity *)GetSelectedEnemy();
     if (pTarget == TNULL)
         return 0;
-    *a_pOut = ((ANTWorldEntity *)m_pOwner)->m_vTranslation - pTarget->m_vTranslation;
+    *a_pOut = m_pOwner->m_vTranslation - pTarget->m_vTranslation;
     a_pOut->y = 0.0f;
     a_pOut->NormaliseXZ();
     a_pOut->Multiply(g_pGruntData->m_pAttack->m_fUnk8);
-    a_pOut->Add(((ANTWorldEntity *)m_pOwner)->m_vTranslation);
+    a_pOut->Add(m_pOwner->m_vTranslation);
     return 1;
 }
 
@@ -205,7 +205,7 @@ AAIEnemyNode *ASyndicateGruntBehaviour::ChooseEnemy()
 {
     for (T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
         if (g_oSyndicateGruntTargets.IsTaken(it->m_pEnemy) == 1) {
-            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
+            TFLOAT fDistance = TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                                     it->m_pEnemy->m_vTranslation);
             if (g_oSyndicateGruntTargets.GetCount(it->m_pEnemy) <= 3) {
                 TFLOAT fRadius = g_pGruntData->m_pMemory->m_fUnk0;
@@ -304,7 +304,7 @@ extern const TFLOAT g_fTwoPi;
 
 void ASyndicateGruntBehaviour::GetUnstuck()
 {
-    AMotorComponent *pMotor = ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = m_pOwner->m_oComponents.m_pMotor;
     if (pMotor->IsOnGround())
         return;
 
@@ -313,14 +313,14 @@ void ASyndicateGruntBehaviour::GetUnstuck()
     if (pMotor->GetPushTime() > 0.0f || oVelocity.y >= 0.0f || oVelocity.x != 0.0f || oVelocity.z != 0.0f)
         return;
 
-    TVector4 oDir = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+    TVector4 oDir = m_pOwner->GetFacing();
     TINT iNumTries = 4;
     TFLOAT fTime = 0.5f;
     TFLOAT fRange = 1.0f;
     for (TINT i = 0; i < iNumTries; i++) {
         oDir.NormaliseXZ();
         TFLOAT fDistance = fRange;
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
+        ANTWorldEntity *pEntity = m_pOwner;
         if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(pEntity->m_vTranslation, oDir, fDistance,
                                                      pEntity->m_pCollision, TNULL, 0, -0xB1, 0x27) == 0) {
             pMotor->SetFacing(oDir);

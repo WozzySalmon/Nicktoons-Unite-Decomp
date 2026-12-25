@@ -24,11 +24,11 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
 {
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == TFALSE) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == TFALSE) {
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
     UpdateEnvironment();
     TINT iSchedule;
@@ -50,7 +50,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
 }
 
 TINT ADoomsdayTrooperBehaviour::OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
@@ -90,7 +90,7 @@ AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
     TFLOAT fBest = g_fMaxFloat;
     AAIEnemyNode *pBest = TNULL;
     for (AAIEnemyList::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
-        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pEnemy->m_vTranslation);
+        TFLOAT fDist = TVector4::DistanceSq(m_pOwner->m_vTranslation, it->m_pEnemy->m_vTranslation);
         if (fDist < fBest && !g_oDoomsdayTrooperTargets.IsTaken(it->m_pEnemy)) {
             pBest = it;
             fBest = fDist;
@@ -122,50 +122,50 @@ TBOOL ADoomsdayTrooperBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x2D:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x23, -1.0f);
+        m_pOwner->SetState(0x23, -1.0f);
         break;
     case 0x34:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x24, -1.0f);
+        m_pOwner->SetState(0x24, -1.0f);
         break;
     case 0x35:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x25, -1.0f);
+        m_pOwner->SetState(0x25, -1.0f);
         break;
     case 0x36:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x26, -1.0f);
+        m_pOwner->SetState(0x26, -1.0f);
         break;
     case 0x2E:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x27, -1.0f);
+        m_pOwner->SetState(0x27, -1.0f);
         break;
     case 0x2F:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x28, -1.0f);
+        m_pOwner->SetState(0x28, -1.0f);
         break;
     case 0x30:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x29, -1.0f);
+        m_pOwner->SetState(0x29, -1.0f);
         break;
     case 0x31:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x2A, -1.0f);
+        m_pOwner->SetState(0x2A, -1.0f);
         break;
     case 0x2C:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x2C, -1.0f);
+        m_pOwner->SetState(0x2C, -1.0f);
         break;
     case 0x32:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x7C, -1.0f);
+        m_pOwner->SetState(0x7C, -1.0f);
         break;
     case 0x26:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x1F, -1.0f);
+        m_pOwner->SetState(0x1F, -1.0f);
         break;
     case 0x28:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f);
+        m_pOwner->SetState(0x1E, -1.0f);
         break;
     case 0x29:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f);
+        m_pOwner->SetState(0x20, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
+        m_pOwner->SetState(0x83, -1.0f);
         break;
     case 0x22:
     case 0x33:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x7A, -1.0f);
+        m_pOwner->SetState(0x7A, -1.0f);
         break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);

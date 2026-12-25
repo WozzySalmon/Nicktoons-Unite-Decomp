@@ -58,13 +58,13 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
 {
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->IsDead() != 0)
+    if (m_pOwner->IsDead() != 0)
         return;
 
     UpdateEnvironment();
@@ -73,11 +73,11 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
     }
 
     TINT iStateId;
-    if (((ANTWorldEntity *)m_pOwner)->IsResizing() != 0) {
+    if (m_pOwner->IsResizing() != 0) {
         iStateId = 1;
         SetHarvestState(1);
     } else {
-        const TVector4 &vPos = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        const TVector4 &vPos = m_pOwner->m_vTranslation;
         TVector4 v = vPos - GetPathNodePosition();
         v.y = 0.0f;
         TFLOAT fMagnitude = v.Magnitude();
@@ -123,13 +123,13 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
         }
     }
 
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(iStateId);
+    m_pOwner->FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(iStateId);
 }
 
 TVector4 AJellyFishHarvesterBehaviour::GetGoal()
 {
     TVector4 v = m_vec130;
-    v.y = ((ANTWorldEntity *)m_pOwner)->m_vTranslation.y;
+    v.y = m_pOwner->m_vTranslation.y;
     return v;
 }
 
@@ -137,9 +137,9 @@ TBOOL AJellyFishHarvesterBehaviour::NeedsToTurn()
 {
     TVector4 vFacing;
     TVector4 vDirection;
-    vDirection = m_vec130 - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+    vDirection = m_vec130 - m_pOwner->m_vTranslation;
     vDirection.NormaliseXZ();
-    vFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+    vFacing = m_pOwner->GetFacing();
     vFacing.NormaliseXZ();
     return vFacing.GetAngleBetweenVector(vDirection) >= 0.3f;
 }

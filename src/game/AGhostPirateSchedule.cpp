@@ -59,8 +59,8 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iTask)
     case 0x5A:
         return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iTask);
     case 0x58: {
-        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
-        AGndMotorComponent *pMotor = static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor));
+        m_pOwner->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
+        AGndMotorComponent *pMotor = static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(m_pOwner->m_oComponents.m_pMotor));
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
         return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x58);
     }

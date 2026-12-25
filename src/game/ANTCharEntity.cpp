@@ -295,7 +295,7 @@ void ANTCharEntity::CreateAIComponents()
     CreateSchedule();
 }
 
-void *ANTCharEntity::CreateBehaviour()
+AAIBehaviour *ANTCharEntity::CreateBehaviour()
 {
     AAIBehaviour *pBehaviour = (AAIBehaviour *)AAIBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);

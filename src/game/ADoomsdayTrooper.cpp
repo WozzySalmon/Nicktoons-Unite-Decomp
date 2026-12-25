@@ -193,7 +193,7 @@ ADoomsdayTrooper::~ADoomsdayTrooper()
         delete m_pDizzyStars;
 }
 
-void *ADoomsdayTrooper::CreateBehaviour()
+AAIBehaviour *ADoomsdayTrooper::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     ADoomsdayTrooperBehaviour *pBehaviour =
@@ -710,7 +710,7 @@ void ADoomsdayTrooper::StartMissileEffect()
         UpdateMissileEffect(0.0f);
     }
     if (m_pMissileEffect != 0)
-        static_cast<AParticleSystemGeneric *>(m_pMissileEffect)->GetEmitter(g_strDdtrooperFiringglow)->EmitOne();
+        m_pMissileEffect->GetEmitter(g_strDdtrooperFiringglow)->EmitOne();
     if (m_pModel428 == TNULL) {
         m_pModel428 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->SetVisible(1);
@@ -743,7 +743,7 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
         m_pModel428->SetPosition(vTip);
     }
     if (m_pMissileEffect != 0)
-        static_cast<AParticleSystemGeneric *>(m_pMissileEffect)->m_vPosition = vTip;
+        m_pMissileEffect->m_vPosition = vTip;
 }
 
 // The original has six constants here that no code reads (7, 6, 5, 4, 13.5
@@ -764,7 +764,7 @@ static TSTRIPPED TFLOAT ADoomsdayTrooper_StrippedConstants(TINT a_iIndex)
 void ADoomsdayTrooper::StopMissileEffect()
 {
     if (m_pMissileEffect != 0) {
-        static_cast<AParticleSystemGeneric *>(m_pMissileEffect)->StopEmitting(0, 1);
+        m_pMissileEffect->StopEmitting(0, 1);
         m_pMissileEffect = 0;
     }
     if (m_pModel428 != TNULL) {

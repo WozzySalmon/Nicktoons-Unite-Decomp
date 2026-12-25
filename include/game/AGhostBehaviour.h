@@ -5,6 +5,7 @@
 #include "game/AGhostData.h"
 #include "game/AZombieBase.h"
 
+class ANTWorldEntity;
 class AEnemy;
 class AGhostSchedule;
 class TVector4;
@@ -52,7 +53,7 @@ public:
     TINT FindPossessTarget();
     void ReleaseTarget();
     void CancelPossession();
-    TBOOL SetPossessTarget(void *a_pEntity);
+    TBOOL SetPossessTarget(ANTWorldEntity *a_pEntity);
     TBOOL CanPossess(void *a_pEntity);
     // Functions the original linker removed: their constants stay in
     // .rodata (0.0f and 3.5f before CanPossess's 0.0f, -1.0f after it,
@@ -62,7 +63,7 @@ public:
     static TSTRIPPED TFLOAT StrippedNegOne();
 
     TINT m_iPursuitState;       // 0x120: pursuit state (0, 1 or 2)
-    void *m_pPossessTarget;      // 0x124: the target entity
+    ANTWorldEntity *m_pPossessTarget;      // 0x124: the target entity
     TUINT8 m_aUnk128[0x8]; // 0x128..0x12F
 };
 

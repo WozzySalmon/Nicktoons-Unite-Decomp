@@ -103,17 +103,17 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
 void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
 {
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_pCollision->m_iFlags = 0x10;
-        ((ANTWorldEntity *)m_pEntity)->m_iCollisionFlags = 0x50;
+        m_pEntity->m_pCollision->m_iFlags = 0x10;
+        m_pEntity->m_iCollisionFlags = 0x50;
         return;
     }
-    ((ANTWorldEntity *)m_pEntity)->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
-    ((ANTWorldEntity *)m_pEntity)->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x188;
+    m_pEntity->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
+    m_pEntity->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x188;
 }
 
 void AWeaponPhaseShift::SetPhasedFist(TINT a_iMode)
 {
-    if (((ANTWorldEntity *)m_pEntity)->IsA(&ADanny::ms_oClass) == 1)
+    if (m_pEntity->IsA(&ADanny::ms_oClass) == 1)
         ((ADanny *)m_pEntity)->m_pGhostFist->SetCollisionMask(a_iMode);
 }
 
@@ -121,9 +121,9 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
     m_iSecondMode = a_iMode;
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseGravityScale);
+        m_pEntity->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseGravityScale);
     } else {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(1.0f);
+        m_pEntity->m_oComponents.m_pMotor->SetGravityScale(1.0f);
         m_fSecondDrainTime = 0.0f;
     }
 }

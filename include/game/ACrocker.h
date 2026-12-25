@@ -9,6 +9,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
+class AAIBehaviour;
 class AAnimatableObject;
 class AAnimationEvent;
 class AAnimationBreakpoint;
@@ -44,7 +45,7 @@ public:
     virtual void PostCreate(); // slot 35
     virtual void UpdateAttachments(); // slot 55
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140

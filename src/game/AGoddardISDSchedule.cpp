@@ -89,7 +89,7 @@ void AGoddardISDSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 void AGoddardISDSchedule::OnTaskFailed(TINT a_iTask)
 {
     if (a_iTask == 0x72) {
-        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
+        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(m_pOwner);
         static_cast<AGoddardISD &>(oEntity).StopBeam();
     }
     AEnemySchedule::OnTaskFailed(a_iTask);
@@ -99,13 +99,13 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
     switch (a_iTask) {
     case 0x73: {
-        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
+        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(m_pOwner);
         static_cast<AGoddardISD &>(oEntity).m_iClawActive = 0;
         break;
     }
     case 0x10: {
         AGoddardISD *pEnemy = m_pOwner
-            ? static_cast<AGoddardISD *>(static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner)))
+            ? static_cast<AGoddardISD *>(static_cast<ANTCharEntity *>(m_pOwner))
             : TNULL;
         pEnemy->NotifyRemoved();
         break;

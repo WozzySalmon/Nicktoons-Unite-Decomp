@@ -7,6 +7,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
+class AParticleSystemGeneric;
 // The summon helper owned by APhaseSoldier at +0x410. Its unit
 // is game/APhaseSoldierSummon.cpp; its constructor is APhaseSoldierSummon::APhaseSoldierSummon and
 // its destructor APhaseSoldierSummon::~APhaseSoldierSummon. The state word at 0x150 drives the
@@ -46,9 +47,9 @@ public:
     ANamedAnimation *m_pSummonAnimation;          // 0x160
     TUINT8 m_aUnk164[0xC];            // 0x164..0x16F
     AGroundParticle m_oGroundParticle;           // 0x170
-    void *m_pEffect1;                  // 0x1E0
-    void *m_pEffect2;                  // 0x1E4
-    void *m_pEffect3;                  // 0x1E8
+    AParticleSystemGeneric *m_pEffect1;                  // 0x1E0
+    AParticleSystemGeneric *m_pEffect2;                  // 0x1E4
+    AParticleSystemGeneric *m_pEffect3;                  // 0x1E8
     TUINT8 m_aUnk1EC[4];              // 0x1EC..0x1EF
 };
 

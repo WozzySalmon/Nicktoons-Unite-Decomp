@@ -29,7 +29,7 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    void SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iKind);
+    void SetUp(ANTWorldEntity *a_pEntity, TINT a_iUnk1, TINT a_iKind);
     void SetHand(TINT a_iSpiralBackwards);
     void RollMatrix(TFLOAT a_fValue);
     void SetOffset(const TVector4 &a_rVec);
@@ -37,7 +37,7 @@ public:
     void SetSpiralSpeed(TFLOAT a_fValue);
 
     TFLOAT m_fTime;              // 0x40: -1.0 at construction, 1.0 at SetUp
-    void *m_pVictim;               // 0x44: the entity being hit
+    ANTWorldEntity *m_pVictim;               // 0x44: the entity being hit
     TINT m_iUnk48;                // 0x48
     TINT m_iKind;                // 0x4C: the flag selecting the speed and effect name
     TFLOAT m_fSpeedScale;              // 0x50

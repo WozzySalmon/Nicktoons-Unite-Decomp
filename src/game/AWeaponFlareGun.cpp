@@ -72,7 +72,7 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     AProjectileFlare *pProjectile = (AProjectileFlare *)AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
         TINT iLevel = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
-        pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), m_iCharged, iLevel);
+        pProjectile->SetUp(m_pEntity, m_iCharged, iLevel);
         if (a_pOffset) {
             pProjectile->m_vTargetPosition = *a_pOffset;
             pProjectile->m_iHasTarget = TTRUE;

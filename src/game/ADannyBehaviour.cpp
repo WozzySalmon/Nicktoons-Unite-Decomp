@@ -63,7 +63,7 @@ TBOOL ADannyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 
 T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
 {
-    T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)((TUINT8 *)this + 0x24);
+    AAIEnemyList *pList = &m_oEnemies;
     AAIEnemyNode *pBest = TNULL;
     TFLOAT fMin = g_fMaxFloat;
 

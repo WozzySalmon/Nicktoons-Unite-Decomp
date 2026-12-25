@@ -5,6 +5,7 @@
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
 
+class ANTWorldEntity;
 class TVector4;
 
 // Base class of the weapons (0x10 bytes), in game/AWeapon.cpp. Neither Toshi
@@ -21,7 +22,7 @@ public:
     // Does nothing; the overrides add the time step to a timer.
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged); // does nothing
-    virtual void SetOwner(void *a_pEntity); // sets m_pEntity
+    virtual void SetOwner(ANTWorldEntity *a_pEntity); // sets m_pEntity
     virtual TBOOL IsVisible();
     virtual TBOOL IsUnlocked();
     virtual void StopCharge(); // does nothing
@@ -33,7 +34,7 @@ public:
     void Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3);
 
     TRef<AModelInstance> m_pWeaponModel; // 0x4: a counted model
-    void *m_pEntity; // 0x8: the entity holding the weapon (AWeapon::GetShotCost checks for an APlayerEntity)
+    ANTWorldEntity *m_pEntity; // 0x8: the entity holding the weapon (AWeapon::GetShotCost checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };
 
@@ -42,7 +43,7 @@ public:
 inline TINT AWeapon::GetWeaponType() { return 0x11; }
 inline void AWeapon::Update(TFLOAT a_fDeltaTime) {}
 inline void AWeapon::Fire(const TVector4 &a_rVec, TBOOL a_bCharged) {}
-inline void AWeapon::SetOwner(void *a_pEntity) { m_pEntity = a_pEntity; }
+inline void AWeapon::SetOwner(ANTWorldEntity *a_pEntity) { m_pEntity = a_pEntity; }
 inline void AWeapon::StopCharge() {}
 
 #endif

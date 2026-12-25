@@ -233,7 +233,7 @@ void APopper::UpdateTurnAnimation()
     }
 }
 
-void *APopper::CreateBehaviour()
+AAIBehaviour *APopper::CreateBehaviour()
 {
     ANTWorldEntity *pOwner = this;
     APopperBehaviour *pBehaviour = (APopperBehaviour *)APopperBehaviour::ms_oClass.CreateObject();

@@ -69,7 +69,7 @@ AAIWaypoint *AAIPath::ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget
 TBOOL AAIPath::LookAheadOptimise(const OptimiseParams &a_rcParams, AAIWaypoint *a_pWaypoint, AAIWaypoint *&a_pNewWaypoint)
 {
     TINT iSteps = 0;
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
+    ANTWorldEntity *pEntity = m_pOwner;
     TFLOAT fDistanceLeft = a_rcParams.m_fLookAheadDistance - DistanceTo(pEntity->m_vTranslation, a_pWaypoint);
     if (fDistanceLeft < 0.1f)
         return TFALSE;
@@ -121,7 +121,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
         }
 
         if (LookAheadOptimiseRecursive(pWaypoint, vPosition, a_rcParams,
-                                       TVector4::Distance(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation,
+                                       TVector4::Distance(m_pOwner->m_vTranslation,
                                                           vPosition) <= a_rcParams.m_fShortcutDistance,
                                        a_rfDistanceLeft, a_riSteps, a_pStartWaypoint, a_pNewWaypoint))
             return TTRUE;
@@ -136,7 +136,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
 
 TBOOL AAIPath::CanShortcut(const TVector4 &a_rvPosition) const
 {
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
+    ANTWorldEntity *pEntity = m_pOwner;
     AAIMoveProbe *pProbe = pEntity->m_oComponents.m_pMoveProbe;
     TVector4 vGoal = a_rvPosition;
     return pProbe->CheckGroundMove(pEntity->m_vTranslation, vGoal, 2) == 5;

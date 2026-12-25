@@ -2,6 +2,7 @@
 #define GAME_ASANDY_H
 
 #include "game/AFriendEntity.h"
+class AAIBehaviour;
 class AAnimatableObject;
 class AAnimationEvent;
 class ASSeq;
@@ -24,7 +25,7 @@ public:
     virtual void SetState(TINT a_iState, TFLOAT a_fTime = -1.0f); // slot 25
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
-    void *CreateBehaviour();
+    AAIBehaviour *CreateBehaviour();
     virtual void CreateSchedule(); // slot 136: adds the escort schedule
     virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
     virtual void OnDeath(); // slot 46

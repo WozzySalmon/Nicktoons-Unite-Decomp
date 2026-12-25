@@ -55,9 +55,9 @@ void AJellyFishBehaviour::SelectSchedule()
         return;
 
     if (((AJellyFish *)m_pOwner)->ChooseDestination() == 1)
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2d);
+        m_pOwner->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2d);
     else
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(1);
+        m_pOwner->FindComponent<AJellyFishSchedule>()->StartSchedule(1);
 }
 
 void AJellyFishBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
@@ -87,10 +87,10 @@ void AJellyFishBehaviour::HandleMessage(TObject *, TINT a_iId, const TVector4 &)
 {
     if (a_iId == 0x22) {
         if (((AJellyFish *)m_pOwner)->m_iFishState != 2)
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2b);
+            m_pOwner->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2b);
     } else if (IsPlayerAttack(a_iId) != 0) {
-        if (((ANTWorldEntity *)m_pOwner)->GetState() != 3)
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(4);
+        if (m_pOwner->GetState() != 3)
+            m_pOwner->FindComponent<AJellyFishSchedule>()->StartSchedule(4);
     }
 }
 

@@ -21,7 +21,7 @@ public:
 
     TINT GetWeaponType() { return 0xB; }
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void SetOwner(void *a_pEntity);
+    virtual void SetOwner(ANTWorldEntity *a_pEntity);
     virtual void StopCharge();
     virtual void SetVisible(TBOOL a_bVisible);
 

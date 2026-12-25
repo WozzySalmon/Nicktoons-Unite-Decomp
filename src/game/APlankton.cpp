@@ -848,7 +848,7 @@ TFLOAT APlankton::GetBossHealthFraction()
     return m_fBeamCharge;
 }
 
-void *APlankton::CreateBehaviour()
+AAIBehaviour *APlankton::CreateBehaviour()
 {
     APlanktonBehaviour *pBehaviour = (APlanktonBehaviour *)APlanktonBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));

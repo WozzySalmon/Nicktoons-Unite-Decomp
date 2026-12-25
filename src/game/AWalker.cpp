@@ -334,7 +334,7 @@ void AWalker::GrabPlayerInHand()
     }
 }
 
-AWalkerBehaviour *AWalker::CreateBehaviour()
+AAIBehaviour *AWalker::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AWalkerBehaviour *pBehaviour = (AWalkerBehaviour *)AWalkerBehaviour::ms_oClass.CreateObject();

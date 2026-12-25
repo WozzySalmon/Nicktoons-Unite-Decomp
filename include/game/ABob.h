@@ -3,6 +3,11 @@
 
 #include "game/APlayerEntity.h"
 
+class AAIBehaviour;
+class AWeaponDoodleBob;
+class AWeaponFoamGloves;
+class AWeaponWaterSpray;
+class AWeaponBubbleWand;
 class AAnimatableObject;
 class AAnimationBreakpoint;
 class AAnimationEvent;
@@ -45,7 +50,7 @@ public:
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
@@ -91,10 +96,10 @@ public:
     // ANTCharEntity.h and APlayerEntity.h.
     TINT m_iHandBone; // 0x540: the right hand ("ch_r_locator")
     TINT m_iEmitterBone;    // 0x544: the emitter joint
-    void *m_pBubbleWand;   // 0x548: the wand
-    void *m_pWaterSpray;   // 0x54C: the water spray
-    void *m_pFoamGloves;   // 0x550: the foam gloves
-    void *m_pDoodleBob; // 0x554: the Doodlebob
+    AWeaponBubbleWand *m_pBubbleWand;   // 0x548: the wand
+    AWeaponWaterSpray *m_pWaterSpray;   // 0x54C: the water spray
+    AWeaponFoamGloves *m_pFoamGloves;   // 0x550: the foam gloves
+    AWeaponDoodleBob *m_pDoodleBob; // 0x554: the Doodlebob
     class ASoakSlamShockwave *m_pSlamShockwave; // 0x558: the soak-slam shockwave (its bomb hit)
     TINT m_iSoaked;    // 0x55C: 0 or 1 (soaked)
     AAnimatableObject *m_pSoakedModel; // 0x560: the soaked model

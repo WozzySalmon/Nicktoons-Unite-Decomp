@@ -6,6 +6,7 @@
 #include "toshi/T2DList.h"
 #include "game/AAINetwork.h"
 
+class ANTCharEntity;
 class ANTWorldEntity;
 class ACameraManager;
 class AAINode;
@@ -20,15 +21,15 @@ public:
 
     // Starts a search: the network nodes near a_pPosition (at most
     // a_iMaxNodes within a_fRange) are the candidates.
-    void StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour);
+    void StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, ANTWorldEntity *a_pBehaviour);
     void EndSearch();
     TBOOL UpdateSearch();
 
     AAINetwork::ClosestNodes m_oNodes; // 0x0: the candidates
     AAINetwork::ClosestNodes::Iterator m_itCandidate; // 0xFA4: the next candidate
     AAINode *m_pClosestNode;     // 0xFAC: the owner's closest node
-    void *m_pFollower;        // 0xFB0
-    void *m_pPlayer;        // 0xFB4
+    ANTWorldEntity *m_pFollower;        // 0xFB0
+    ANTWorldEntity *m_pPlayer;        // 0xFB4
     TBOOL m_bSearching;        // 0xFB8: a search is active
     TBOOL m_bFound;        // 0xFBC
     TVector4 m_vPosition;     // 0xFC0

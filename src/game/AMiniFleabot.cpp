@@ -209,7 +209,7 @@ void AMiniFleabot::StopJumpEffect()
     }
 }
 
-AMiniFleabotBehaviour *AMiniFleabot::CreateBehaviour()
+AAIBehaviour *AMiniFleabot::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     AMiniFleabotBehaviour *pBehaviour =

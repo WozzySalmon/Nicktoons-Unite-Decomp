@@ -93,7 +93,7 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         }
     }
 }
-void AWeaponFoamGloves::SetOwner(void *a_pEntity)
+void AWeaponFoamGloves::SetOwner(ANTWorldEntity *a_pEntity)
 {
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(a_pEntity);
     {
@@ -334,7 +334,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     TMatrix44 oMatrix;
     m_pRightGlove->GetBoneMatrix(m_iRightBone, oMatrix);
     oMatrix.GetTranslation(vLeft);
-    vLeft.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
+    vLeft.y = (m_pEntity)->m_vTranslation.y;
     m_pLeftRibbon->StartRibbon(vLeft, fSpeed, iType, 0);
     if (m_pEmitter) {
         m_pEmitter->m_pData->m_pSystem->m_vPosition = vLeft;
@@ -342,7 +342,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     }
     m_pLeftGlove->GetBoneMatrix(m_iLeftBone, oMatrix);
     oMatrix.GetTranslation(vRight);
-    vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
+    vRight.y = (m_pEntity)->m_vTranslation.y;
     m_pRightRibbon->StartRibbon(vRight, fSpeed, iType, 0);
     if (m_pEmitter) {
         m_pEmitter->m_pData->m_pSystem->SetPosition(vRight);
@@ -364,7 +364,7 @@ void AWeaponFoamGloves::MirrorMatrix(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatr
 {
     a_rMatrix.Identity();
     TVector4 vScaled;
-    TMatrix44 oEntity = static_cast<ANTWorldEntity *>(m_pEntity)->GetTransform();
+    TMatrix44 oEntity = m_pEntity->GetTransform();
     // Reflects each row (and then the position, relative to the holder)
     // across the plane through the holder with the holder's right vector as
     // its normal: v - 2 * (v . n) * n.

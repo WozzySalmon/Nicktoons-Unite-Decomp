@@ -91,8 +91,8 @@ void AGiantClamBehaviour::SelectSchedule()
         TVector4 sDelta;
         TVector4 sFacing;
         GetEnemyPosition(&sPos);
-        TFLOAT fDistance = TVector4::DistanceXZ(sPos, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
-        TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.y;
+        TFLOAT fDistance = TVector4::DistanceXZ(sPos, m_pOwner->m_vTranslation);
+        TFLOAT fHeight = sPos.y - m_pOwner->m_vTranslation.y;
 
         if (((ANTCharEntity *)GetSelectedEnemy())->IsA(&ANTCharEntity::ms_oClass)) {
             if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0
@@ -109,9 +109,9 @@ void AGiantClamBehaviour::SelectSchedule()
                    && fDistance <= AGameplayData::ms_pSingleton->m_pAttackRanges->m_fGiantClam) {
             iSchedule = 0x3C;
             GetEnemyPosition(&sDelta);
-            sDelta -= ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+            sDelta -= m_pOwner->m_vTranslation;
             sDelta.NormaliseXZ();
-            sFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+            sFacing = m_pOwner->GetFacing();
             sFacing.NormaliseXZ();
             TFLOAT fAngle = sFacing.GetAngleBetweenVector(sDelta);
             TFLOAT fFov = AGameplayData::ms_pSingleton->m_pGeneral->m_fClamView * 0.5f;
@@ -122,7 +122,7 @@ void AGiantClamBehaviour::SelectSchedule()
         }
     }
 
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AGiantClamSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<AGiantClamSchedule>()->StartSchedule(iSchedule);
 }
 
 AAIEnemyNode *AGiantClamBehaviour::ChooseEnemy()
@@ -142,11 +142,11 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
     T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
     T2DList<AAIEnemyNode>::Iterator end = m_oEnemies.End();
     while (it != end) {
-        TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
+        TFLOAT fDistance = TVector4::DistanceXZ(m_pOwner->m_vTranslation,
                                                 it->m_pEnemy->m_vTranslation);
-        vDirection = it->m_pEnemy->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        vDirection = it->m_pEnemy->m_vTranslation - m_pOwner->m_vTranslation;
         vDirection.NormaliseXZ();
-        vFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+        vFacing = m_pOwner->GetFacing();
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if (fDistance < fBest &&

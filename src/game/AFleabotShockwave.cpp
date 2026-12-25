@@ -33,7 +33,7 @@ AFleabotShockwave::~AFleabotShockwave()
     DestroyModels();
 }
 
-void AFleabotShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, TINT a_iMode, void *a_pOwner)
+void AFleabotShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, TINT a_iMode, ANTWorldEntity *a_pOwner)
 {
     m_iKind = a_iMode;
     m_vPosition = a_rPosition;
@@ -226,10 +226,10 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
                 TVector4 vTarget = vShield + vDirection * g_fShieldForwardOffset;
-                pShield->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pOwner)), 0x57, &vTarget);
+                pShield->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &vTarget);
             }
         } else if (!pPlayer->GetPhasedOut()) {
-            pPlayer->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pOwner)), 0x57, &m_vPosition);
+            pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &m_vPosition);
         }
     }
 }

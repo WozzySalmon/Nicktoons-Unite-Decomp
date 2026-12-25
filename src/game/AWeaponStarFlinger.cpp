@@ -44,7 +44,7 @@ AWeaponStarFlinger::~AWeaponStarFlinger()
     DestroyModels();
 }
 
-void AWeaponStarFlinger::AttachTo(void *a_pEntity)
+void AWeaponStarFlinger::AttachTo(ANTWorldEntity *a_pEntity)
 {
     m_pHolder = static_cast<ANTWorldEntityAnimated *>(a_pEntity)->m_pAnimatable;
     CreateModels();
@@ -120,7 +120,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 
     AProjectilePocketPoofer *pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
     if (pProjectile != TNULL) {
-        pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bCharged);
+        pProjectile->SetUp(m_pEntity, a_bCharged);
         if (a_bCharged == 1)
             Rumble(1, 2, 4);
     }
@@ -148,7 +148,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
     if ((a_bCharged != 0 && iType == 1) || (iType == 2 && a_bCharged == 0)) {
         TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pEffects->m_fStarAngle;
         fAngle *= 0.017453294f;
-        TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->GetTransform();
+        TMatrix44 oMatrix2 = m_pEntity->GetTransform();
         oMatrix2.LookAtDirection(a_rVec, TVector4::VEC_NEGY);
         TQuaternion oQuat;
         TMatrix44::MatToQuat(oQuat, oMatrix2);
@@ -158,14 +158,14 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
 
         pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pProjectile != TNULL)
-            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bCharged);
+            pProjectile->SetUp(m_pEntity, a_bCharged);
 
         oQuat.RotateAroundAxis(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
         pProjectile = (AProjectilePocketPoofer *)AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pProjectile != TNULL)
-            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), a_bCharged);
+            pProjectile->SetUp(m_pEntity, a_bCharged);
     }
     GetShotCost(a_bCharged, 1);
     SetFlingerState(2);

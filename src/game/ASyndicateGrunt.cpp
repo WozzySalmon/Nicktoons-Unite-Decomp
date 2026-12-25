@@ -142,7 +142,7 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
     return a_pEntity->m_pAnimatable->GetModelRef();
 }
 
-void *ASyndicateGrunt::CreateBehaviour()
+AAIBehaviour *ASyndicateGrunt::CreateBehaviour()
 {
     ASyndicateGruntBehaviour *pBehaviour = (ASyndicateGruntBehaviour *)
         ASyndicateGruntBehaviour::ms_oClass.CreateObject();

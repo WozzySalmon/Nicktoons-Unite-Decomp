@@ -45,18 +45,18 @@ TBOOL AGiantClamSchedule::StartTask(TINT a_iTask)
 {
     switch (a_iTask) {
     case 0x5E:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x3F, -1.0f);
+        m_pOwner->SetState(0x3F, -1.0f);
         return TTRUE;
     case 0x5B:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x3C, -1.0f);
+        m_pOwner->SetState(0x3C, -1.0f);
         return TTRUE;
     case 0x5C:
-        ((ANTWorldEntity *)m_pOwner)->m_ucEntityBits |= 0x40;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x3D, -1.0f);
+        m_pOwner->m_ucEntityBits |= 0x40;
+        m_pOwner->SetState(0x3D, -1.0f);
         return TTRUE;
     case 0x5D:
-        ((ANTWorldEntity *)m_pOwner)->m_ucEntityBits &= ~0x40;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x3E, -1.0f);
+        m_pOwner->m_ucEntityBits &= ~0x40;
+        m_pOwner->SetState(0x3E, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iTask);

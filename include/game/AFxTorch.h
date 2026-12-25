@@ -7,6 +7,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
+class AParticleSystemGeneric;
 class AEntityParams;
 
 // A world entity (0xF0 bytes, alignment 16) that makes a flame and a smoke
@@ -35,8 +36,8 @@ public:
     void SetFireSound(TINT a_iOn);
 
     TRef<AModelInstance> m_pModel;  // 0xD0, "GlowModel", counted pointer
-    void *m_pFireEffect;            // 0xD4, "FireType"
-    void *m_pSmokeEffect;           // 0xD8, "SmokeType"
+    AParticleSystemGeneric *m_pFireEffect;            // 0xD4, "FireType"
+    AParticleSystemGeneric *m_pSmokeEffect;           // 0xD8, "SmokeType"
     TPString8 m_strFireType;        // 0xDC, "FireType"
     TPString8 m_strSmokeType;       // 0xE0, "SmokeType"
     TINT m_iStartOn;                // 0xE4, "StartOn"

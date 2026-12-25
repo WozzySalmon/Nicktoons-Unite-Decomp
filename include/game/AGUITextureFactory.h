@@ -56,7 +56,7 @@ public:
     virtual TBOOL IsTextureIDValid(TINT16 a_iID) const;                      // slot 14
     virtual TINT LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth, TINT &a_rHeight); // slot 15
 
-    void Create(void *a_pDisplayContext);
+    void Create(AGUIDisplayContext *a_pDisplayContext);
     void InvalidateAll();
     void ValidateAll();
     Texture *GetTexture(TINT16 a_iID) const;
@@ -68,7 +68,7 @@ public:
 
     TArray<Texture *> m_oTextures; // 0x4
     TString8 m_oBasePath;             // 0x14
-    void *m_pDisplayContext;       // 0x20
+    AGUIDisplayContext *m_pDisplayContext;       // 0x20
 };
 
 #endif

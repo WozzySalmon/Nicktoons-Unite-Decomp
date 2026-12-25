@@ -103,7 +103,7 @@ void APhaseSoldierBehaviour::SelectSchedule()
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 6)
             iMode = 1;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
+    m_pOwner->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
 }
 
 void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
@@ -154,29 +154,29 @@ TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
         // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
         AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (static_cast<APhaseSoldier *>(pOwner)->m_iIdleMode == 3) {
-            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+            m_pOwner->SetState(1, -1.0f);
             break;
         }
-        ((ANTWorldEntity *)m_pOwner)->SetState(0, -1.0f);
+        m_pOwner->SetState(0, -1.0f);
         break;
     }
     case 0x66:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x41, -1.0f);
+        m_pOwner->SetState(0x41, -1.0f);
         break;
     case 0x67:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x42, -1.0f);
+        m_pOwner->SetState(0x42, -1.0f);
         break;
     case 0x69:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x43, -1.0f);
+        m_pOwner->SetState(0x43, -1.0f);
         break;
     case 0x6A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x44, -1.0f);
+        m_pOwner->SetState(0x44, -1.0f);
         break;
     case 0x6B:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x45, -1.0f);
+        m_pOwner->SetState(0x45, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
+        m_pOwner->SetState(0x83, -1.0f);
         break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);

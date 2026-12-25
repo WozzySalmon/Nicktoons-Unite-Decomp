@@ -351,7 +351,7 @@ void ACalamitous::PostCreate()
     AEnemyManager::ms_pSingleton->CreateEnemies(0x17, GetSpawnLimit(0x17));
 }
 
-void *ACalamitous::CreateBehaviour()
+AAIBehaviour *ACalamitous::CreateBehaviour()
 {
     ACalamitousBehaviour *pBehaviour = (ACalamitousBehaviour *)ACalamitousBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));

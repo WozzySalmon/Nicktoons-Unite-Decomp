@@ -68,7 +68,7 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iTask)
     switch (a_iTask) {
     case 4:
     case 0x86: {
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
+        m_pOwner->SetState(0x60, -1.0f);
         TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fMinWait;
         TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fMaxWait;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
@@ -80,14 +80,14 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iTask)
     }
     case 0x87: {
         m_iNumWaits = 0;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
+        m_pOwner->SetState(0x65, -1.0f);
         TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fMinWait2;
         TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fMaxWait2;
         m_fWaitTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
     case 0xF:
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iTask);
@@ -100,7 +100,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     case 4:
     case 0x86:
         if (((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iJumping == 0
-            && ((ANTWorldEntity *)m_pOwner)->GetState() == 0x63)
+            && m_pOwner->GetState() == 0x63)
             OnTaskFinished(a_iTask, 0);
         // fall through
     case 0x87:
@@ -120,7 +120,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         return;
     }
     case 0x1E:
-        if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x1B)
+        if (m_pOwner->GetState() != 0x1B)
             OnTaskFinished(a_iTask, 0);
         return;
     default:

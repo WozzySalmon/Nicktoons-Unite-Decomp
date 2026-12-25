@@ -49,17 +49,17 @@ TBOOL APopperSchedule::StartTask(TINT a_iTask)
     case 0x8e:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8e) == 0)
-            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x67, -1.0f);
+            m_pOwner->SetState(0x67, -1.0f);
         return TTRUE;
     case 0x8f:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8f) == 0)
-            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x68, -1.0f);
+            m_pOwner->SetState(0x68, -1.0f);
         return TTRUE;
     case 0x8d:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8d) == 0)
-            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x69, -1.0f);
+            m_pOwner->SetState(0x69, -1.0f);
         return TTRUE;
     case 9:
     case 0xA:
@@ -71,7 +71,7 @@ TBOOL APopperSchedule::StartTask(TINT a_iTask)
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (pEnemy->IsKnockedDown() != 0) {
-            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x1e, -1.0f);
+            m_pOwner->SetState(0x1e, -1.0f);
             return TTRUE;
         }
         return AEnemySchedule::StartTask(a_iTask);

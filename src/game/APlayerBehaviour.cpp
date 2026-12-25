@@ -48,6 +48,7 @@
 #include "toshi/TMath.h"
 #include <string.h>
 #include "game/AAttackTables.h"
+#include "game/ANTWorldEntity.h"
 
 
 // FLT_MAX, in .sdata2 (another unit's constant).
@@ -164,18 +165,18 @@ TINT APlayerBehaviour::CheckOffScreen()
     oFilter.m_bBlocked = TFALSE;
     oFilter.m_iAllowsIntoArea = 1;
     oFilter.m_iAllowsOutOfArea = 0;
-    ACollisionManager2::ms_pSingleton->CollideAABB(((ANTWorldEntity *)m_pOwner)->GetCentre(),
-                                             ((ANTWorldEntity *)m_pOwner)->GetHalfSize(),
-                                             ((ANTWorldEntity *)m_pOwner)->m_pCollision, &oFilter, 2, -0xB1, 0x27);
+    ACollisionManager2::ms_pSingleton->CollideAABB(m_pOwner->GetCentre(),
+                                             m_pOwner->GetHalfSize(),
+                                             m_pOwner->m_pCollision, &oFilter, 2, -0xB1, 0x27);
     if (oFilter.m_bBlocked)
         return 0;
-    if (((ANTWorldEntity *)m_pOwner)->TestEntityBits(0x10) || m_fReturnDelay > 0.0f)
+    if (m_pOwner->TestEntityBits(0x10) || m_fReturnDelay > 0.0f)
         return 0;
     const TPlane *pPlanes = ACameraController::ms_pSingleton->m_pCamera->m_aViewPlanes;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < 4; i++) {
         const TPlane &rPlane = pPlanes[i];
-        const TVector4 &rPos = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        const TVector4 &rPos = m_pOwner->m_vTranslation;
         TFLOAT fDist = rPlane.GetDistance(rPos);
         fBest = TMath::Max(fDist, fBest);
     }
@@ -202,7 +203,7 @@ void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
     AAIBehaviour::Tick(a_fDeltaTime);
     for (TINT i = 0; i < 4; i++)
         m_afHelpCallTime[i] -= a_fDeltaTime;
-    if (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 0x10)
+    if (m_pOwner->m_ucEntityBits & 0x10)
         m_fReturnDelay = s_fAPlayerBehaviourSpeed;
     else
         m_fReturnDelay -= a_fDeltaTime;
@@ -227,7 +228,7 @@ void APlayerBehaviour::UpdateEnvironment()
     AAIBehaviour::UpdateEnvironment();
     m_fNearDistance = (m_oFlags1C.IsSet(4) == TTRUE) ? GetSightRange() : 2.0f;
     m_fFarDistance = GetSightRange() + 2.0f;
-    if (m_pCommandedTarget != TNULL && ((ANTWorldEntity *)m_pCommandedTarget)->IsDead())
+    if (m_pCommandedTarget != TNULL && m_pCommandedTarget->IsDead())
         m_pCommandedTarget = TNULL;
 }
 
@@ -271,7 +272,7 @@ TINT APlayerBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 TBOOL APlayerBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     if (a_iArg1 == 0x70 && a_iArg2 == 4) {
-        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         return TTRUE;
     }
     return TFALSE;
@@ -313,18 +314,18 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const 
         return;
     if (IsEnemyAttack(a_iMessage) == 0)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->IsDead())
+    if (m_pOwner->IsDead())
         return;
     if (IsEnemyAttack(a_iMessage) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
         MarkAttacked(5.0f);
     TBOOL bAvoid = ShouldSeekHealth();
     if (a_iMessage == 0x4A || a_iMessage == 0x42 || a_iMessage == 0x52)
         bAvoid = TFALSE;
-    if (bAvoid && ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->CanScheduleInterrupt(0x73)) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x73);
+    if (bAvoid && m_pOwner->FindComponent<AAISchedule>()->CanScheduleInterrupt(0x73)) {
+        m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0x73);
         return;
     }
-    if (!((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
+    if (!m_pOwner->FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
         return;
     ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
     // The class test below goes through this reference: the original makes
@@ -404,7 +405,7 @@ TBOOL APlayerBehaviour::OnFollowCommand(ANTWorldEntity *a_pCaller)
 {
     if (m_iUnkF0 != 0)
         return TFALSE;
-    AAISchedule *pSchedule = ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>();
+    AAISchedule *pSchedule = m_pOwner->FindComponent<AAISchedule>();
     if (pSchedule->CanScheduleInterrupt(2))
         return pSchedule->StartSchedule(2);
     return TFALSE;
@@ -435,10 +436,10 @@ TBOOL APlayerBehaviour::OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *
         pNode = pA;
     else
         pNode = pB;
-    return ((ANTWorldEntity *)m_pOwner)->FindComponent<APlayerSchedule>()->StartMoveToNode(pNode);
+    return m_pOwner->FindComponent<APlayerSchedule>()->StartMoveToNode(pNode);
 }
 
-TBOOL APlayerBehaviour::OnAttackCommand(TINT a_iUnk, void *a_pEntity)
+TBOOL APlayerBehaviour::OnAttackCommand(TINT a_iUnk, ANTWorldEntity *a_pEntity)
 {
     m_pCommandedTarget = a_pEntity;
     return TTRUE;
@@ -455,7 +456,7 @@ TINT APlayerBehaviour::ShouldFollow(TBOOL a_bUnk)
         bFree = TTRUE;
     TBOOL bResult = TFALSE;
     if (bFree || m_oFlags1C.IsSet(1) || IsFarFromPlayers() == 0) {
-        if (APlayerManager::ms_pSingleton->GetClosestPlayer(((ANTWorldEntity *)m_pOwner)->m_vTranslation, 1) != 0)
+        if (APlayerManager::ms_pSingleton->GetClosestPlayer(m_pOwner->m_vTranslation, 1) != 0)
             bResult = TTRUE;
     }
     return bResult;
@@ -463,7 +464,7 @@ TINT APlayerBehaviour::ShouldFollow(TBOOL a_bUnk)
 
 TBOOL APlayerBehaviour::IsStandingOnProp()
 {
-    AGndMotorComponent *pMotor = (AGndMotorComponent *)((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor;
+    AGndMotorComponent *pMotor = (AGndMotorComponent *)m_pOwner->m_oComponents.m_pMotor;
     if (pMotor != TNULL && pMotor->IsExactly(&AGndMotorComponent::ms_oClass) && pMotor->m_pGroundEntity != TNULL &&
         (pMotor->m_pGroundEntity->IsA(&APropSeesaw::ms_oClass) || pMotor->m_pGroundEntity->IsA(&APropTramp::ms_oClass) ||
          pMotor->m_pGroundEntity->IsA(&AAbilityPod::ms_oClass)))
@@ -475,19 +476,19 @@ void APlayerBehaviour::ChooseSchedule()
 {
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
     if (((APlayerEntity *)m_pOwner)->HasChains()) {
-        if (((ANTWorldEntity *)m_pOwner)->GetState() == 2)
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x74);
+        if (m_pOwner->GetState() == 2)
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0x74);
         else
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(1);
         return;
     }
     ATeleportSearch *pSearch = &m_oTeleportSearch;
     if (pSearch->m_bSearching) {
         if (pSearch->UpdateSearch()) {
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
         }
         if (!pSearch->m_bFound) {
@@ -501,8 +502,8 @@ void APlayerBehaviour::ChooseSchedule()
     UpdateEnvironment();
     if (CheckOffScreen() == 1)
         return;
-    if (!(((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 0x10)) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(2);
+    if (!(m_pOwner->m_ucEntityBits & 0x10)) {
+        m_pOwner->FindComponent<AAISchedule>()->StartSchedule(2);
         return;
     }
     TBOOL bReady = TFALSE;
@@ -522,7 +523,7 @@ void APlayerBehaviour::ChooseSchedule()
     } else {
         iSchedule = 0;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<AAISchedule>()->StartSchedule(iSchedule);
 }
 
 TBOOL APlayerBehaviour::IsFarFromPlayers()
@@ -531,7 +532,7 @@ TBOOL APlayerBehaviour::IsFarFromPlayers()
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
         if (pPlayer != TNULL && (APlayerEntity *)m_pOwner != pPlayer &&
-            TVector4::Distance(pPlayer->m_vTranslation, ((ANTWorldEntity *)m_pOwner)->m_vTranslation) < s_fAPlayerBehaviourCloseRange)
+            TVector4::Distance(pPlayer->m_vTranslation, m_pOwner->m_vTranslation) < s_fAPlayerBehaviourCloseRange)
             return TFALSE;
     }
     return TTRUE;
@@ -565,7 +566,7 @@ void APlayerBehaviour::AskToFollow() { m_iFollowRequested = 1; }
 
 void APlayerBehaviour::StartUsePodSchedule()
 {
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x72);
+    m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0x72);
 }
 
 void APlayerBehaviour::StartScriptedMove(const TVector4 &a_rStart, const TVector4 &a_rTarget)
@@ -617,16 +618,16 @@ TVector4 APlayerBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT 
             pBest = pPlayer;
         }
     }
-    if (pBest != (APlayerEntity *)m_pFollowedPlayer) {
+    if (pBest != m_pFollowedPlayer) {
         if (m_pFollowedPlayer != TNULL)
-            ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
+            m_pFollowedPlayer->RemoveFollower(m_pOwner);
         m_pFollowedPlayer = pBest;
         if (m_pFollowedPlayer != TNULL)
-            ((APlayerEntity *)m_pFollowedPlayer)->AddFollower((ANTCharEntity *)m_pOwner);
+            m_pFollowedPlayer->AddFollower((ANTCharEntity *)m_pOwner);
     }
     if (m_pFollowedPlayer != TNULL)
-        return *(TVector4 *)((APlayerEntity *)m_pFollowedPlayer)->GetFollowerPosition((ANTCharEntity *)m_pOwner);
-    return ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        return *(TVector4 *)m_pFollowedPlayer->GetFollowerPosition((ANTCharEntity *)m_pOwner);
+    return m_pOwner->m_vTranslation;
 }
 
 TFLOAT APlayerBehaviour::GetFollowDistance()
@@ -643,7 +644,7 @@ TFLOAT APlayerBehaviour::GetFollowDistance()
 void APlayerBehaviour::ResetComponent()
 {
     if (m_pFollowedPlayer != TNULL) {
-        ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
+        m_pFollowedPlayer->RemoveFollower(m_pOwner);
         m_pFollowedPlayer = TNULL;
     }
     ATeleportSearch *pUnk = &m_oTeleportSearch;
@@ -656,8 +657,8 @@ void APlayerBehaviour::SetEnabled(TINT a_iEnabled)
 {
     m_iEnabled = a_iEnabled;
     if (a_iEnabled == 0 && m_pFollowedPlayer != TNULL) {
-        ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
-        m_pFollowedPlayer = (void *)a_iEnabled;
+        m_pFollowedPlayer->RemoveFollower(m_pOwner);
+        m_pFollowedPlayer = (APlayerEntity *)a_iEnabled;
     }
 }
 
@@ -673,7 +674,7 @@ ATeleportSearch::~ATeleportSearch()
         g_pTeleportSearch = TNULL;
 }
 
-void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
+void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, ANTWorldEntity *a_pBehaviour)
 {
     m_oNodes.Clear();
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
@@ -715,8 +716,8 @@ TBOOL ATeleportSearch::UpdateSearch()
     TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     T2DynamicVector<AAINode *> oPath(&g_oGlobalAllocator, 0x20, 0x20);
-    TINT iStaleFlags = ((ANTWorldEntity *)m_pPlayer)->FindComponent<AAIPathFinder>()->m_iMoveMask;
-    TVector4 vDir = ((ANTCharEntity *)m_pFollower)->m_apTrails[0]->m_vLastStep;
+    TINT iStaleFlags = m_pPlayer->FindComponent<AAIPathFinder>()->m_iMoveMask;
+    TVector4 vDir = static_cast<ANTCharEntity *>(m_pFollower)->m_apTrails[0]->m_vLastStep;
     vDir.NormaliseXZ();
     TINT iCount = 0;
     TVector4 vDelta;
@@ -735,7 +736,7 @@ TBOOL ATeleportSearch::UpdateSearch()
         if (pCamera->IsPointInsideFrustum(pCandidate->m_vPosition))
             continue;
         TFLOAT fCost;
-        if (!AAINetwork::GetSingleton()->FindPath(pCandidate, m_pClosestNode, &oPath, (ANTWorldEntity *)m_pPlayer, iStaleFlags, 0, &fCost))
+        if (!AAINetwork::GetSingleton()->FindPath(pCandidate, m_pClosestNode, &oPath, m_pPlayer, iStaleFlags, 0, &fCost))
             continue;
         if (fCost >= m_fBestCost)
             continue;
@@ -743,8 +744,8 @@ TBOOL ATeleportSearch::UpdateSearch()
         oFilter.m_iAllowsIntoArea = 0;
         oFilter.m_iAllowsOutOfArea = 1;
         ACollisionObject *pHit = pCollision->CollideAABB(pCandidate->m_vPosition,
-                                                ((ANTWorldEntity *)m_pPlayer)->GetHalfSize(),
-                                                ((ANTWorldEntity *)m_pPlayer)->m_pCollision, &oFilter, 2, -0xB1, 0x27);
+                                                m_pPlayer->GetHalfSize(),
+                                                m_pPlayer->m_pCollision, &oFilter, 2, -0xB1, 0x27);
         if (!oFilter.m_bBlocked && pHit == TNULL) {
             m_pBestNode = pCandidate;
             m_fBestCost = fCost;

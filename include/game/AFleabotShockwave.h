@@ -7,6 +7,7 @@
 #include "game/AModelInstance.h"
 #include "game/ALinearPair.h"
 
+class ANTWorldEntity;
 class ACollisionObject;
 
 // One of the fleabot boss's two shockwave rings (0x60 bytes): four models (the
@@ -20,7 +21,7 @@ public:
     ~AFleabotShockwave();
     // Makes the four models on first use, hides them when the ground below
     // the position can't take the ring, and starts the ring there.
-    void Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, TINT a_iMode, void *a_pOwner);
+    void Start(const TVector4 &a_rPosition, ACollisionObject *a_pIgnored, TINT a_iMode, ANTWorldEntity *a_pOwner);
     void Update(TFLOAT a_fDeltaTime);
     // Gives the four models back.
     void DestroyModels();
@@ -36,7 +37,7 @@ public:
     TINT m_iKind;                     // 0x30: 0 or 1, the ring's kind
     TUINT8 m_aUnk34[0xC];              // 0x34..0x3F
     TVector4 m_vPosition;                 // 0x40: where the ring is
-    void *m_pOwner;                    // 0x50: the entity that made it
+    ANTWorldEntity *m_pOwner;                    // 0x50: the entity that made it
     TUINT8 m_aUnk54[0xC];              // 0x54..0x5F
 };
 

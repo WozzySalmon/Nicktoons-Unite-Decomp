@@ -116,25 +116,25 @@ TBOOL AVladSchedule::StartTask(TINT a_iTask)
 {
     switch (a_iTask) {
     case 0x77:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
+        m_pOwner->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x78:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x53, -1.0f);
+        m_pOwner->SetState(0x53, -1.0f);
         return TTRUE;
     case 0x79:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x4F, -1.0f);
+        m_pOwner->SetState(0x4F, -1.0f);
         return TTRUE;
     case 0x7A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x50, -1.0f);
+        m_pOwner->SetState(0x50, -1.0f);
         return TTRUE;
     case 0x7B:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x51, -1.0f);
+        m_pOwner->SetState(0x51, -1.0f);
         return TTRUE;
     case 0x7C:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x52, -1.0f);
+        m_pOwner->SetState(0x52, -1.0f);
         return TTRUE;
     case 0x10:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
+        m_pOwner->SetState(0x83, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iTask);
@@ -163,7 +163,7 @@ void AVladSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iTask, 0);
         break;
     case 9:
-        if ((((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1) || IsTaskTimeUp() != 0)
+        if ((m_pOwner->m_ucEntityBits & 1) || IsTaskTimeUp() != 0)
             OnTaskFinished(9, 0);
         // fall through
     default:

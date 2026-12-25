@@ -11,7 +11,7 @@ class ANTWorldEntity;
 class ACharacterSearchCallback : public AEntityHashCallback {
 public:
     virtual TBOOL Accept(ANTWorldEntity *a_pEntity);
-    void *m_pOwner; // 0x4: the owner
+    ANTWorldEntity *m_pOwner; // 0x4: the owner
 };
 
 #endif

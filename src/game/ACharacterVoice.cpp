@@ -12,6 +12,7 @@
 #include "game/AVoiceData.h"
 #include "toshi/TMemory.h"
 #include "game/AGameStateController.h"
+#include "game/ANTCharEntity.h"
 
 // The original's .rodata has a 0.0f before the constants of the constructor
 // and no code that reads it: a function the linker removed.
@@ -54,7 +55,7 @@ void ACharacterVoice::Say(TINT a_iUnk)
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
     if (pSound->IsCueActive(m_iPlayingCue) == 0) {
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass)) {
-            m_iPlayingCue = pSound->PlayCue3D(a_iUnk, ((ANTWorldEntity *)m_pOwner)->m_vTranslation.AsVector3(), -1.0f);
+            m_iPlayingCue = pSound->PlayCue3D(a_iUnk, m_pOwner->m_vTranslation.AsVector3(), -1.0f);
             pSound->SetCueCallback(m_iPlayingCue, 1, SoundEndedCallback, this);
         }
     }

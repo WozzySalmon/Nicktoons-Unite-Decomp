@@ -4,6 +4,8 @@
 #include "game/ANTCharEntity.h"
 #include "toshi/T2DynamicVector.h"
 
+class ANTWorldEntity;
+class AWalkerChains;
 class AAnimatableObject;
 class AAnimationEvent;
 class TVector2;
@@ -186,7 +188,7 @@ public:
     virtual void DropBomb(); // slot 161
     virtual void Attack(TINT); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
-    virtual TINT UseTarget(void *a_pTarget); // slot 164: the player tries to use a_pTarget (1 when it did)
+    virtual TINT UseTarget(ANTWorldEntity *a_pTarget); // slot 164: the player tries to use a_pTarget (1 when it did)
     virtual void PickTarget(TINT a_iCharged); // slot 165: picks the target
     virtual void CommandTeam(); // slot 166
     virtual void PlayChargeAnimation(); // slot 167
@@ -299,7 +301,7 @@ public:
     APlayerMarkerHudElement *m_pPlayerMarker;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
     ATaggedText m_oMessage;          // 0x45C..0x4DB: the HUD message's property block
     TINT m_iTokens;                // 0x4DC: ATriggerCounter's slot 43
-    void *m_pChains;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
+    AWalkerChains *m_pChains;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
     TINT m_iJumped;                  // 0x4E4
     TUINT8 m_aUnk4E8[0x4EC - 0x4E8]; // 0x4E8..0x4EB
     TINT m_iTeamRespawning;                  // 0x4EC

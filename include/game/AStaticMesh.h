@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
+class TQuaternion;
 class AModelInstance;
 class TMatrix44;
 
@@ -20,7 +21,7 @@ public:
 // their offsets; the code is in src/game/AStaticMesh.cpp.
 class AStaticMesh {
 public:
-    AStaticMesh(void *a_pRotation, void *a_pTranslation);
+    AStaticMesh(TQuaternion *a_pRotation, void *a_pTranslation);
     // The two setters APropGlowStatic calls on the object at 0xD0.
     void SetUpMeshOpacity(TFLOAT a_fValue);
     void SetMeshOpacity(TFLOAT a_fValue);
@@ -39,7 +40,7 @@ public:
     AModelInstance *GetModel() const { return m_pModelInstance; }
 
     void *m_pUnk0;         // 0x00: the object itself (set by AStaticMesh::AStaticMesh)
-    void *m_pRotation;         // 0x04: the entity's rotation
+    TQuaternion *m_pRotation;         // 0x04: the entity's rotation
     ATranslationRecord *m_pTranslation; // 0x08: the entity's translation as a vector record
     TUINT8 m_aUnk0C[0x4];  // 0x0C
     TVector4 m_vScale; // 0x10 (0xE0 in the entity): the scale

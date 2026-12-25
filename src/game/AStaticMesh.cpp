@@ -81,7 +81,7 @@ static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_r
 // A stripped function's 0.0 comes before the constructor's 1.0.
 static TSTRIPPED TFLOAT AStaticMesh_StrippedZero() { return 0.0f; }
 
-AStaticMesh::AStaticMesh(void *a_pRotation, void *a_pTranslation)
+AStaticMesh::AStaticMesh(TQuaternion *a_pRotation, void *a_pTranslation)
     : m_pRotation(a_pRotation), m_pTranslation((ATranslationRecord *)a_pTranslation)
 {
     m_pUnk0 = this;
@@ -182,7 +182,7 @@ void AStaticMeshManager::UpdateMeshes()
             AStaticMesh *pMesh = (AStaticMesh *)it.m_pNode;
             if (pMesh->m_iVisible != 0 && pMesh->m_iVisibility != 0) {
                 TMatrix44 mTransform;
-                mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pRotation);
+                mTransform.SetFromQuaternion(*pMesh->m_pRotation);
                 mTransform.GetTranslation() = pMesh->m_pTranslation->m_vPosition;
                 pMesh->m_pModelInstance->SetMatrix(mTransform);
                 pMesh->m_pModelInstance->SetVisible(1);

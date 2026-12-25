@@ -207,13 +207,13 @@ ADanny::~ADanny()
         delete m_pGhostWail;
 }
 
-void *ADanny::CreateBehaviour()
+AAIBehaviour *ADanny::CreateBehaviour()
 {
     ADannyBehaviour *pBehaviour = (ADannyBehaviour *)ADannyBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
     pBehaviour->m_pOwner = this;
-    pBehaviour->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
-    ((AEntityComponentList *)((TUINT8 *)this + 0x9C))->AddComponent(pBehaviour);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -222,8 +222,8 @@ void ADanny::CreateSchedule()
     APlayerSchedule *pSchedule = (APlayerSchedule *)APlayerSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
     pSchedule->m_pOwner = this;
-    pSchedule->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
-    ((AEntityComponentList *)((TUINT8 *)this + 0x9C))->AddComponent(pSchedule);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void ADanny::Tick(TFLOAT a_fDeltaTime)

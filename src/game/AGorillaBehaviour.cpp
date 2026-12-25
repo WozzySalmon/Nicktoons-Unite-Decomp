@@ -17,14 +17,14 @@ void AGorillaBehaviour::SelectSchedule()
 {
     if (m_fThinkDelay <= 0.0f) {
         UpdateEnvironment();
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0);
+        m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0);
     }
 }
 
 void AGorillaBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
     if (IsEnemyAttack(a_iMessage) && a_iMessage != 0x37 && a_iMessage != 0x36) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGorillaSchedule>()->StartSchedule(0x88);
+        m_pOwner->FindComponent<AGorillaSchedule>()->StartSchedule(0x88);
         AGlowManager::ms_pSingleton->StartStunRing((ANTCharEntity *)m_pOwner);
     }
 }
@@ -35,19 +35,19 @@ TBOOL AGorillaBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     // last one its own copy of the call and merges the other four.
     switch (a_iArg2) {
     case 0xf:
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         break;
     case 5:
-        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         break;
     case 4:
-        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         break;
     case 9:
-        ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
+        m_pOwner->SetState(3, -1.0f);
         break;
     case 0x99:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x70, -1.0f);
+        m_pOwner->SetState(0x70, -1.0f);
         break;
     }
     return TTRUE;

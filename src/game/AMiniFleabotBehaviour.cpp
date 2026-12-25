@@ -45,11 +45,11 @@ void AMiniFleabotBehaviour::SelectSchedule()
     if (m_fThinkDelay > 0.0f)
         return;
 
-    if (!((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround()) {
+    if (!m_pOwner->m_oComponents.m_pMotor->IsOnGround()) {
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
 
     UpdateEnvironment();
@@ -61,12 +61,12 @@ void AMiniFleabotBehaviour::SelectSchedule()
         } else {
             TVector4 oPos;
             GetEnemyPosition(&oPos);
-            TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pOwner)->m_vTranslation, oPos);
+            TFLOAT fDistance = TVector4::DistanceXZ(m_pOwner->m_vTranslation, oPos);
             TVector4 vDir;
             TVector4 vForward;
-            vDir = oPos - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+            vDir = oPos - m_pOwner->m_vTranslation;
             vDir.NormaliseXZ();
-            vForward = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+            vForward = m_pOwner->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
             AMiniFleabotTuning *pData = g_pMiniFleabotData->m_pRanges;
@@ -78,7 +78,7 @@ void AMiniFleabotBehaviour::SelectSchedule()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<AMiniFleabotSchedule>()->StartSchedule(iSchedule);
 }
 
 void AMiniFleabotBehaviour::OnLureStarted()

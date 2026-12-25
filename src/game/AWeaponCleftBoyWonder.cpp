@@ -72,7 +72,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     }
 }
 
-void AWeaponCleftBoyWonder::AttachTo(void *a_pEntity)
+void AWeaponCleftBoyWonder::AttachTo(ANTWorldEntity *a_pEntity)
 {
     m_pShot->SetEffectOwner((TINT)a_pEntity);
     m_pChin->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, a_pEntity);
@@ -255,7 +255,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     oChin->GetBoneMatrix(m_iFingerBone, oBone);
     TVector4 vStart = oBone.GetTranslation();
-    TVector4 vDirection = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
+    TVector4 vDirection = m_pEntity->GetFacing();
     ANTWorldEntity *pTarget = static_cast<ANTCharEntity *>(m_pEntity)->m_pAttackTarget;
     if (pTarget) {
         TVector4 vToTarget = pTarget->GetCentre() - vStart;

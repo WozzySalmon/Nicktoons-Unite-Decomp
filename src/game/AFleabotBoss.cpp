@@ -482,7 +482,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
         m_iShakeStep = 0;
     }
 }
-void *AFleabotBoss::CreateBehaviour()
+AAIBehaviour *AFleabotBoss::CreateBehaviour()
 {
     ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
     AFleabotBossBehaviour *pBehaviour =

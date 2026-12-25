@@ -4,6 +4,7 @@
 #include "game/AEnemy.h"
 #include "game/APhaseSoldierSummon.h"
 
+class AAIBehaviour;
 class AAnimatableObject;
 class AAnimationBreakpoint;
 class AAnimationBreakpointFrame;
@@ -28,7 +29,7 @@ public:
     virtual TINT GetEnemyType(); // slot 145
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
-    virtual APhaseSoldierBehaviour *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void Reset(TINT a_iOpaque); // slot 147

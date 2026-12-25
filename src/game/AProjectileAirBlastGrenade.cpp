@@ -140,7 +140,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     m_refGlow->SetPosition(m_vPosition);
 
     if (m_pEffect)
-        ((AParticleSystemGeneric *)m_pEffect)->m_vPosition = m_vPosition;
+        m_pEffect->m_vPosition = m_vPosition;
 
     TFLOAT fScale = m_refSphere->GetOpacity();
     if (fScale > 0.0f) {
@@ -193,7 +193,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                     m_pVortex->StartAt(oDirection);
                 }
                 if (m_pEffect) {
-                    ((AParticleSystemGeneric *)m_pEffect)->StopEmitting(0, 1);
+                    m_pEffect->StopEmitting(0, 1);
                     m_pEffect = TNULL;
                 }
             } else {
@@ -269,7 +269,7 @@ void AProjectileAirBlastGrenade::Finish()
     m_iStage = 0;
     m_pVortex = TNULL;
     if (m_pEffect) {
-        ((AParticleSystemGeneric *)m_pEffect)->StopEmitting(0, 1);
+        m_pEffect->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }

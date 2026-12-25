@@ -53,7 +53,7 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
     AModelManager::ms_pSingleton->DestroyInstance(pModel);
 }
 
-void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
+void AWeaponQuarterBackGear::SetOwner(ANTWorldEntity *a_pEntity)
 {
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
     m_iSpineBone = pEntity->m_pAnimatable->GetModelRef()->GetBone(TString8("c_spine1", 0));
@@ -76,14 +76,14 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
         if (m_bRunning == 1) {
             if (m_fRunTime > 0.0f) {
                 m_fRunTime -= a_fDeltaTime;
-                AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
+                AGndMotorComponent *pMotor = m_pEntity->FindComponent<AGndMotorComponent>();
                 if (pMotor->m_iHitWall != 0) {
                     ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.5f);
                     m_bRunning = TFALSE;
                     ((AJimmy *)m_pEntity)->EndGearCharge(1);
 
                     TVector4 vDirection = ((AJimmy *)m_pEntity)->GetFacing();
-                    TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vWallNormal;
+                    TVector4 vNormal = m_pEntity->FindComponent<AGndMotorComponent>()->m_vWallNormal;
                     TFLOAT fDot = TVector4::DotProduct3(vDirection, vNormal);
                     TVector4 vReflected = vNormal;
                     vReflected *= fDot + fDot;
@@ -95,8 +95,8 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                     Rumble(1, 2, 2);
                 }
                 else if (m_fRunTime <= 0.0f) {
-                    ((ANTWorldEntity *)m_pEntity)->SetState(0x88, -1.0f);
-                    TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->GetFacing();
+                    m_pEntity->SetState(0x88, -1.0f);
+                    TVector4 vDirection = m_pEntity->GetFacing();
                     StartDash(vDirection, TTRUE);
                     m_fRunTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
                 }
@@ -106,7 +106,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
         if (m_bDashing == 1) {
             if (m_fDashTime > 0.0f) {
                 m_fDashTime -= a_fDeltaTime;
-                AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
+                AGndMotorComponent *pMotor = m_pEntity->FindComponent<AGndMotorComponent>();
                 if (pMotor->m_iHitWall != 0) {
                     ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.5f);
                     m_bDashing = TFALSE;
@@ -285,7 +285,7 @@ void AWeaponQuarterBackGear::UpdateDashDust(TFLOAT a_fDeltaTime)
         m_fDustTime -= a_fDeltaTime;
     } else {
         AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff,
-            ((ANTWorldEntity *)m_pEntity)->m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            m_pEntity->m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_fDustTime = 0.1f;
     }
 }

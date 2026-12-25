@@ -522,10 +522,10 @@ void AJellyFishHarvester::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
     a_rOut = *(const TVector4 *)s_afTurnSettings;
 }
 
-void *AJellyFishHarvester::CreateBehaviour()
+AAIBehaviour *AJellyFishHarvester::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    ANTEntityComponent *pBehaviour = (ANTEntityComponent *)AJellyFishHarvesterBehaviour::ms_oClass.CreateObject();
+    AAIBehaviour *pBehaviour = (AAIBehaviour *)AJellyFishHarvesterBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pChar);
     pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);

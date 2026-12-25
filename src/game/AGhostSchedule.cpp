@@ -134,14 +134,14 @@ TBOOL AGhostSchedule::StartTask(TINT a_iTask)
     switch (a_iTask) {
     case 0x4C:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, TNULL)) {
-            static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->StopImmediate();
+            m_pOwner->m_oComponents.m_pMotor->StopImmediate();
             return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
         }
         return TFALSE;
     case 0x4D: {
         m_vEnemyPosition = TVector4::VEC_ZERO;
         m_pBehaviour->GetEnemyPosition(&m_vEnemyPosition);
-        TVector4 vDirection = m_vEnemyPosition - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
+        TVector4 vDirection = m_vEnemyPosition - m_pOwner->m_vTranslation;
         vDirection.NormaliseXZ();
         return !m_pNavigator->FaceDirection(vDirection);
     }
@@ -173,8 +173,8 @@ TBOOL AGhostSchedule::StartTask(TINT a_iTask)
                 static_cast<AMotorComponent *>(pTarget->m_oComponents.m_pMotor)->SetMovementLocked(1);
             }
             TFLOAT fDistance =
-                TVector4::Distance(pTarget->m_vTranslation, static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation);
-            static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetMaxSpeed(fDistance / 1.2f);
+                TVector4::Distance(pTarget->m_vTranslation, m_pOwner->m_vTranslation);
+            m_pOwner->m_oComponents.m_pMotor->SetMaxSpeed(fDistance / 1.2f);
             GetGhost()->SetGhostState(2);
             if (!m_pNavigator->BuildPath(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
                 GetBehaviour()->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
@@ -196,7 +196,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iTask)
             ((APropInteractable *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->SetGhost(GetGhost());
         return TTRUE;
     case 0x53:
-        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->Push(GetGhost()->m_vPushDirection, 0.5f, -15.0f);
+        m_pOwner->m_oComponents.m_pMotor->Push(GetGhost()->m_vPushDirection, 0.5f, -15.0f);
         GetGhost()->Unk7F0D9464(0);
         GetGhost()->SetGhostState(0);
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
@@ -288,7 +288,7 @@ void AGhostSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         return;
     case 0x47: {
         TVector4 vTarget = ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->m_vTranslation;
-        if (TVector4::DistanceSqXZ(vTarget, static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation) <= m_fArriveDistanceSq)
+        if (TVector4::DistanceSqXZ(vTarget, m_pOwner->m_vTranslation) <= m_fArriveDistanceSq)
             OnTaskFinished(0x47, TFALSE);
         else
             AEnemySchedule::UpdateTask(4, a_fDeltaTime);

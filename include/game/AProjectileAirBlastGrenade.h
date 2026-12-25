@@ -8,6 +8,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TRef.h"
 
+class AParticleSystemGeneric;
 // A 0xD0-byte projectile named by the unit's "AProjectileAirBlastGrenade"
 // string: a Jimmy air-blast grenade with a sphere and a glow model, an air
 // blast effect, and two update stages (flying and falling). The code is in
@@ -41,7 +42,7 @@ public:
     AParticleBurst m_oEffect;           // 0x60
     TUINT8 m_aUnkB4[0xC];             // 0xB4..0xBF
     AProjectileAirBlastVortex *m_pVortex; // 0xC0: a vortex from the manager
-    void *m_pEffect;                   // 0xC4: the particle effect
+    AParticleSystemGeneric *m_pEffect;                   // 0xC4: the particle effect
     TINT m_iAttackType;                    // 0xC8: 0x64 for Jimmy's type
     TFLOAT m_fBlastRadius;                  // 0xCC
 };

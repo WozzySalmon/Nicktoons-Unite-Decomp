@@ -46,12 +46,12 @@ void AWalkerBehaviour::SelectSchedule()
     if (m_fThinkDelay > 0.0f)
         return;
 
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83 ||
-        ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pActorComponent->m_iEnabled == 1)
+    if (m_pOwner->GetState() == 0x83 ||
+        m_pOwner->m_oComponents.m_pActorComponent->m_iEnabled == 1)
         return;
 
     TINT iTask = 1;
@@ -63,8 +63,8 @@ void AWalkerBehaviour::SelectSchedule()
         if (m_oFlags20.IsSet(0) && GetSelectedEnemy() != TNULL) {
             TVector4 oTarget;
             GetEnemyPosition(&oTarget);
-            TFLOAT fDX = oTarget.x - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.x;
-            TFLOAT fDZ = oTarget.z - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.z;
+            TFLOAT fDX = oTarget.x - m_pOwner->m_vTranslation.x;
+            TFLOAT fDZ = oTarget.z - m_pOwner->m_vTranslation.z;
             TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
             TFLOAT fRadius = ABossData::ms_pSingleton->m_pAttackRanges->m_fWalkerGrabRange;
             if (fDistSq > fRadius * fRadius) {
@@ -111,7 +111,7 @@ void AWalkerBehaviour::SelectSchedule()
         iTask = 1;
         break;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AWalkerSchedule>()->StartSchedule(iTask);
+    m_pOwner->FindComponent<AWalkerSchedule>()->StartSchedule(iTask);
 }
 
 void AWalkerBehaviour::Tick(TFLOAT a_fDeltaTime)
@@ -152,12 +152,12 @@ TBOOL AWalkerBehaviour::IsFacingEnemy()
 TVector4 AWalkerBehaviour::GetWanderPosition(TFLOAT a_fDeltaTime)
 {
     TVector4 oStep;
-    oStep = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+    oStep = m_pOwner->GetFacing();
     oStep.NormaliseXZ();
     oStep.Multiply(a_fDeltaTime * ARandom::GetSingleton()->m_oRandom.GetFloat());
     oStep.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-g_fHalfPi * 0.5f,
                                                                     g_fHalfPi * 0.5f));
-    return ((ANTWorldEntity *)m_pOwner)->m_vTranslation + oStep;
+    return m_pOwner->m_vTranslation + oStep;
 }
 
 void AWalkerBehaviour::MoveAwayFromEnemy(TFLOAT a_fMin, TFLOAT a_fMax)
@@ -167,21 +167,21 @@ void AWalkerBehaviour::MoveAwayFromEnemy(TFLOAT a_fMin, TFLOAT a_fMax)
         return;
 
     TVector4 oDirection;
-    oDirection = oTarget - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+    oDirection = oTarget - m_pOwner->m_vTranslation;
     oDirection.NormaliseXZ();
     oDirection.y = 0.0f;
     oDirection.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(a_fMin, a_fMax));
     oDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-g_fHalfPi * 0.5f,
                                                                          g_fHalfPi * 0.5f));
     // Walk to a point away from the target.
-    ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pNavigator->BuildPath(
-        ((ANTWorldEntity *)m_pOwner)->m_vTranslation - oDirection, 0, 0.01f, 0);
+    m_pOwner->m_oComponents.m_pNavigator->BuildPath(
+        m_pOwner->m_vTranslation - oDirection, 0, 0.01f, 0);
 }
 
 TINT AWalkerBehaviour::CountGhostGuards()
 {
     TINT iCount = 0;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
+    ANTWorldEntity *pOwner = m_pOwner;
     AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;

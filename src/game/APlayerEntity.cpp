@@ -646,9 +646,8 @@ void APlayerEntity::SetVisible(TINT a_iVisible)
 }
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
-TINT APlayerEntity::UseTarget(void *a_pTargetVoid)
+TINT APlayerEntity::UseTarget(ANTWorldEntity *a_pTarget)
 {
-    ANTWorldEntity *a_pTarget = static_cast<ANTWorldEntity *>(a_pTargetVoid);
     TClass *pSwitch = &APropSwitch::ms_oClass;
     TClass *pLever;
     if (a_pTarget->GetClass()->IsA(pSwitch) || (pLever = &APropLever::ms_oClass, a_pTarget->GetClass()->IsA(pLever))) {
@@ -808,7 +807,7 @@ TBOOL APlayerEntity::CanCharge()
 
 void APlayerEntity::StruggleAgainstChains()
 {
-    static_cast<AWalkerChains *>(m_pChains)->Struggle();
+    m_pChains->Struggle();
     if (m_pChains != TNULL) {
         if (GetState() != 0x11) {
             if (GetState() != 3) {
@@ -1050,7 +1049,7 @@ void APlayerEntity::ConsiderTarget(ANTWorldEntity *a_pEntity, ATargetQuery *a_pQ
     if (IsIgnored(a_pEntity) == TFALSE && a_iMode != 1)
         return;
     TBOOL bIgnored = TFALSE;
-    if ((((AAIBehaviour *)m_pEnemyBehaviour)->IsTargetValid((ANTCharEntity *)a_pEntity) != 0 || a_pEntity->IsAttackableProp() ||
+    if ((m_pEnemyBehaviour->IsTargetValid((ANTCharEntity *)a_pEntity) != 0 || a_pEntity->IsAttackableProp() ||
          IgnoresTarget(a_pEntity) != 0) &&
         !a_pEntity->CanBePickedUpBy(this)) {
         bIgnored = TTRUE;
@@ -1102,7 +1101,7 @@ TBOOL APlayerEntity::IsIgnored(ANTWorldEntity *a_pEntity)
     TClass *pWater;
     TClass *pSnapTo;
     TClass *pZombie;
-    if (static_cast<AAIBehaviour *>(m_pEnemyBehaviour)->IsTargetValid(static_cast<ANTCharEntity *>(a_pEntity)) != 0 ||
+    if (m_pEnemyBehaviour->IsTargetValid(static_cast<ANTCharEntity *>(a_pEntity)) != 0 ||
         a_pEntity->IsAttackableProp() || a_pEntity->CanInteract() || a_pEntity->CanBePickedUpBy(this) ||
         IgnoresTarget(a_pEntity) != 0 || a_pEntity->CanBeShrunk() != 0 ||
         (pWater = &APropWater::ms_oClass, a_pEntity->GetClass()->IsA(pWater)) ||
@@ -2409,7 +2408,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
     }
     if (IsEnemyAttack(a_iMessage) != 0) {
         if (m_pChains != TNULL) {
-            AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pChains);
+            AWalkerChains *pWalker = m_pChains;
             TBOOL bActive = pWalker->m_iChainState != 0;
             if (bActive) {
                 pWalker->Break();
@@ -2711,7 +2710,7 @@ void APlayerEntity::OnDeath()
     if (m_pPlayerDizzyStars->m_iShown == 0)
         m_pPlayerDizzyStars->Start();
     if (m_pChains != TNULL) {
-        static_cast<AWalkerChains *>(m_pChains)->Break();
+        m_pChains->Break();
         m_pChains = TNULL;
     }
     if (m_iHoldingProp == 1) {

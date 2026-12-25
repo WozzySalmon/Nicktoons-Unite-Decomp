@@ -4,6 +4,7 @@
 #include "game/AFriendEntity.h"
 #include "game/AAnimationBreakpointFrame.h"
 
+class AAIBehaviour;
 class AAnimatableObject;
 class AAnimationBreakpoint;
 class AAnimationEvent;
@@ -26,7 +27,7 @@ public:
     virtual void PossessedAttack(); // slot 113
     virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140

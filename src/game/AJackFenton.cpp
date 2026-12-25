@@ -123,7 +123,7 @@ AJackFenton::~AJackFenton()
         delete m_pDizzyStars;
 }
 
-void *AJackFenton::CreateBehaviour()
+AAIBehaviour *AJackFenton::CreateBehaviour()
 {
     ANTWorldEntity *pEntity = this;
     AJackFentonBehaviour *pBehaviour = static_cast<AJackFentonBehaviour *>(AJackFentonBehaviour::ms_oClass.CreateObject());

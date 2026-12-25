@@ -41,7 +41,7 @@ void AZombieBehaviour::SelectSchedule()
         else
             iUnk = ChooseFreeSchedule();
 
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(iUnk);
+        m_pOwner->FindComponent<AAISchedule>()->StartSchedule(iUnk);
     }
 }
 
@@ -82,23 +82,23 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     switch (a_iArg2) {
     case 0x26:
     case 0xF:
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         break;
     case 0x6:
     case 0x9:
-        ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
+        m_pOwner->SetState(3, -1.0f);
         break;
     case 0x95:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x72, -1.0f);
+        m_pOwner->SetState(0x72, -1.0f);
         break;
     case 0x96:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x71, -1.0f);
+        m_pOwner->SetState(0x71, -1.0f);
         break;
     case 0x98:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
+        m_pOwner->SetState(0x4E, -1.0f);
         break;
     case 0x97:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x73, -1.0f);
+        m_pOwner->SetState(0x73, -1.0f);
         break;
     case 0x4: {
         AZombieBase *pZombie = GetZombie();
@@ -114,7 +114,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
                 iState = fDistance <= fRange * fRange;
             }
         }
-        ((ANTWorldEntity *)m_pOwner)->SetState(iState, -1.0f);
+        m_pOwner->SetState(iState, -1.0f);
         break;
     }
     }
@@ -124,7 +124,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 TFLOAT AZombieBehaviour::GetSelectedEnemyDistanceSq()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL)
-        return TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
+        return TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                     ((ANTWorldEntity *)GetSelectedEnemy())->m_vTranslation);
     return -1.0f;
 }

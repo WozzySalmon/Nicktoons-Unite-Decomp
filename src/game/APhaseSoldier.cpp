@@ -118,7 +118,7 @@ APhaseSoldier::~APhaseSoldier()
 {
 }
 
-APhaseSoldierBehaviour *APhaseSoldier::CreateBehaviour()
+AAIBehaviour *APhaseSoldier::CreateBehaviour()
 {
     APhaseSoldierBehaviour *pBehaviour = (APhaseSoldierBehaviour *)APhaseSoldierBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));

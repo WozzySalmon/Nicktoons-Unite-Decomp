@@ -23,7 +23,7 @@ extern TPString8 g_strRadius;
 // The emitter the particle came from.
 static inline AParticleEmitterData *GetEmitter(AParticle *a_pParticle)
 {
-    return ((AParticleEmitter *)a_pParticle->m_pEmitter)->m_pData;
+    return a_pParticle->m_pEmitter->m_pData;
 }
 
 TDEFINE_CLASS(AParticleAttractor, AParticleAffector, 0x10000, 16);

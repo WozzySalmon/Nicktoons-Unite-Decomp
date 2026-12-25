@@ -51,7 +51,7 @@ void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
     // close below it.
     TMatrix44 oMatrix;
     m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
-    TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
+    TVector4 vForward = m_pEntity->GetFacing();
     vForward.Normalise();
     vForward.w = 1.0f;
     vForward.Multiply(AGameplayData::ms_pSingleton->m_pWeapons->m_fBubbleSpeed);
@@ -90,7 +90,7 @@ void AWeaponBubbleWand::Update(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     m_pWeaponModel->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vTranslation = oMatrix.GetTranslation();
-    oMatrix = static_cast<ANTWorldEntity *>(m_pEntity)->GetTransform();
+    oMatrix = m_pEntity->GetTransform();
     oMatrix.SetTranslation(vTranslation);
     TVector4 vOffset = *m_pBomb->GetHalfSize();
     vOffset.x = 0.0f;
@@ -143,6 +143,6 @@ TBOOL AWeaponBubbleWand::IsBlocked(TVector4 &a_rOut)
         &a_rOut,
         &AGameplayData::ms_pSingleton->m_pWeapons->m_fBubbleCheckDistance,
         &oNegY,
-        static_cast<ANTWorldEntity *>(m_pEntity)->m_pCollision,
+        m_pEntity->m_pCollision,
         TNULL, 0, 0xC1, 0x27) != TNULL;
 }

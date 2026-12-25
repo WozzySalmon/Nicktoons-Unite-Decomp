@@ -185,7 +185,7 @@ AJimmy::~AJimmy()
         delete m_pQuarterBackGear;
 }
 
-void *AJimmy::CreateBehaviour()
+AAIBehaviour *AJimmy::CreateBehaviour()
 {
     AJimmyBehaviour *pBehaviour = (AJimmyBehaviour *)AJimmyBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);

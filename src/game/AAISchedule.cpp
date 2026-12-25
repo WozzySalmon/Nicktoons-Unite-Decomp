@@ -95,15 +95,15 @@ void AAISchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 9:
-        if ((((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1) || ((ANTWorldEntity *)m_pOwner)->GetState() != 3)
+        if ((m_pOwner->m_ucEntityBits & 1) || m_pOwner->GetState() != 3)
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 10:
-        if ((((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1) || ((ANTWorldEntity *)m_pOwner)->GetState() != 0x81)
+        if ((m_pOwner->m_ucEntityBits & 1) || m_pOwner->GetState() != 0x81)
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 11:
-        if ((((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1) || ((ANTWorldEntity *)m_pOwner)->GetState() != 0xB)
+        if ((m_pOwner->m_ucEntityBits & 1) || m_pOwner->GetState() != 0xB)
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
         break;
     case 12:
@@ -112,21 +112,21 @@ void AAISchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         TBOOL bDone = TTRUE;
         if (m_pManager->GetTaskTimeLimit() == 0.0f || m_pManager->GetTaskTime() <= m_pManager->GetTaskTimeLimit())
             bDone = TFALSE;
-        ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
+        ANTWorldEntity *pOwner = m_pOwner;
         if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->IsOnGround())
             bDone = TFALSE;
-        if (((ANTWorldEntity *)m_pOwner)->IsA(&AEnemy::ms_oClass)) {
-            ANTWorldEntity &rOwner = *(ANTWorldEntity *)m_pOwner;
+        if (m_pOwner->IsA(&AEnemy::ms_oClass)) {
+            ANTWorldEntity &rOwner = *m_pOwner;
             if (static_cast<AEnemy &>(rOwner).IsHitAnimationDone())
                 bDone = TFALSE;
         }
-        if (((ANTWorldEntity *)m_pOwner)->GetState() == 0xC)
+        if (m_pOwner->GetState() == 0xC)
             bDone = TFALSE;
         if (m_pManager->m_fTaskTime > 5.0f)
             bDone = TTRUE;
         if (bDone) {
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
-            ((AMotorComponent *)((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor)->SetSteeringEnabled(1);
+            ((AMotorComponent *)m_pOwner->m_oComponents.m_pMotor)->SetSteeringEnabled(1);
         }
         break;
     }
@@ -147,14 +147,14 @@ void AAISchedule::Tick(TFLOAT a_fDeltaTime)
             UpdateTask(m_pManager->GetCurrentTask(), a_fDeltaTime);
         }
     } else if (!m_pBehaviour->CheckLure()) {
-        if (((ANTWorldEntity *)m_pOwner)->IsA(&AEnemy::ms_oClass) &&
-            !((ANTWorldEntity *)m_pOwner)->IsA(&AJellyFishHarvester::ms_oClass) &&
-            ((ANTWorldEntity *)m_pOwner)->IsResized()) {
+        if (m_pOwner->IsA(&AEnemy::ms_oClass) &&
+            !m_pOwner->IsA(&AJellyFishHarvester::ms_oClass) &&
+            m_pOwner->IsResized()) {
             StartSchedule(0);
             return;
         }
-        if (((ANTWorldEntity *)m_pOwner)->IsA(&APlayerEntity::ms_oClass) &&
-            ((ANTWorldEntity *)m_pOwner)->IsResized()) {
+        if (m_pOwner->IsA(&APlayerEntity::ms_oClass) &&
+            m_pOwner->IsResized()) {
             StartSchedule(2);
             return;
         }
@@ -167,14 +167,14 @@ void AAISchedule::OnTaskFailed(TINT a_iTask)
     m_iRunning = TFALSE;
     m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
     if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TTRUE))
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
 }
 
 void AAISchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 {
     if (m_pManager->IsLastTask() || a_bStartNext == TTRUE) {
         if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TFALSE))
-            ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+            m_pOwner->SetState(2, -1.0f);
         m_iRunning = TFALSE;
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TNULL);
         return;
@@ -184,7 +184,7 @@ void AAISchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         OnTaskFailed(m_pManager->GetCurrentTask());
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
         if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TTRUE))
-            ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+            m_pOwner->SetState(2, -1.0f);
     }
 }
 
@@ -207,7 +207,7 @@ TBOOL AAISchedule::StartTask(TINT a_iTask)
         const TFLOAT fMinDistance = 1.0f;
         TVector4 vGoal = m_pBehaviour->GetFollowPosition(TNULL, TNULL);
         TVector4 &rGoal = vGoal;
-        const TVector4 &rOwner = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        const TVector4 &rOwner = m_pOwner->m_vTranslation;
         TFLOAT fX = vGoal.x - rOwner.x;
         TFLOAT fZ = rGoal.z - rOwner.z;
         if (fX * fX + fZ * fZ <= fMinDistance) {
@@ -224,7 +224,7 @@ TBOOL AAISchedule::StartTask(TINT a_iTask)
         }
         if (bMoving) {
             if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
-                ((ANTWorldEntity *)m_pOwner)->SetState(GetMoveState(), -1.0f);
+                m_pOwner->SetState(GetMoveState(), -1.0f);
         }
         return bMoving;
     }
@@ -235,37 +235,37 @@ TBOOL AAISchedule::StartTask(TINT a_iTask)
             return TTRUE;
         }
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
-            ((ANTWorldEntity *)m_pOwner)->SetState(GetMoveState(), -1.0f);
+            m_pOwner->SetState(GetMoveState(), -1.0f);
         return TTRUE;
     case 15:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xF))
-            ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+            m_pOwner->SetState(2, -1.0f);
     case 7:
         m_pNavigator->Stop(TTRUE);
         return TTRUE;
     case 9:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 9))
-            ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
+            m_pOwner->SetState(3, -1.0f);
         return TTRUE;
     case 10:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA))
-            ((ANTWorldEntity *)m_pOwner)->SetState(0x81, -1.0f);
+            m_pOwner->SetState(0x81, -1.0f);
         return TTRUE;
     case 11:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
-            ((ANTWorldEntity *)m_pOwner)->SetState(0xB, -1.0f);
+            m_pOwner->SetState(0xB, -1.0f);
         return TTRUE;
     case 12:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xC))
-            ((ANTWorldEntity *)m_pOwner)->SetState(0xC, -1.0f);
+            m_pOwner->SetState(0xC, -1.0f);
         return TTRUE;
     case 13:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
-            ((ANTWorldEntity *)m_pOwner)->SetState(0xD, -1.0f);
+            m_pOwner->SetState(0xD, -1.0f);
         return TTRUE;
     case 14:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xE))
-            ((ANTWorldEntity *)m_pOwner)->SetState(0xD, -1.0f);
+            m_pOwner->SetState(0xD, -1.0f);
         return TTRUE;
     }
     return TFALSE;
@@ -328,8 +328,8 @@ void AAISchedule::AppendCustomInterruptToSchedule(TINT a_eSchedule, const TINT *
 
 void AAISchedule::ResetComponent()
 {
-    m_pBehaviour = ((ANTWorldEntity *)m_pOwner)->FindComponent<AAIBehaviour>();
-    m_pNavigator = ((ANTWorldEntity *)m_pOwner)->FindComponent<AAINavigator>();
+    m_pBehaviour = m_pOwner->FindComponent<AAIBehaviour>();
+    m_pNavigator = m_pOwner->FindComponent<AAINavigator>();
     m_iRunning = TFALSE;
     m_pManager->Reset();
 }
@@ -360,13 +360,13 @@ void AAISchedule::UpdateMoveTask(TFLOAT a_fDeltaTime)
     TBOOL bWasMoving = IsJumpState(iMoveState);
     TBOOL bStarted = TFALSE;
     if (bWasMoving)
-        bStarted = IsJumpState(((ANTWorldEntity *)m_pOwner)->GetState()) == TFALSE;
+        bStarted = IsJumpState(m_pOwner->GetState()) == TFALSE;
     TBOOL bStopped = TFALSE;
     if (!bWasMoving)
-        bStopped = IsJumpState(((ANTWorldEntity *)m_pOwner)->GetState()) == TTRUE;
+        bStopped = IsJumpState(m_pOwner->GetState()) == TTRUE;
     if (bStarted || bStopped) {
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), m_pManager->GetCurrentTask()))
-            ((ANTWorldEntity *)m_pOwner)->SetState(iMoveState, -1.0f);
+            m_pOwner->SetState(iMoveState, -1.0f);
     }
 }
 
@@ -376,7 +376,7 @@ TINT AAISchedule::GetMoveState()
     case 0:
         break;
     case 1:
-        if (((ANTWorldEntity *)m_pOwner)->m_oEntityFlags.IsSet(2) == TTRUE)
+        if (m_pOwner->m_oEntityFlags.IsSet(2) == TTRUE)
             return 0x14;
         return 1;
     }

@@ -4,6 +4,7 @@
 #include "game/ANTWorldEntity.h"
 #include "toshi/TPString8.h"
 
+class AParticleEmitter;
 // A world entity (0x100 bytes, alignment 16) that drops a particle system at
 // its position from time to time. It reads "InitSpeed", "Gravity",
 // "Friction", "MinDripTime", "MaxDripTime", "MinSize", "MaxSize", "StartOn"
@@ -25,7 +26,7 @@ public:
 
     void EmitDrip();
 
-    void *m_pEffect;          // 0xD0
+    AParticleEmitter *m_pEffect;          // 0xD0
     TFLOAT m_fNextDripTime;          // 0xD4
     TFLOAT m_fInitSpeed;      // 0xD8, "InitSpeed"
     TFLOAT m_fGravity;        // 0xDC, "Gravity"

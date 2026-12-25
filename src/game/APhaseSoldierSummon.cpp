@@ -83,7 +83,7 @@ void APhaseSoldierSummon::StartSummon()
         m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(g_strPhaseSoldierSummon, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pEffect1) {
-            AParticle *pParticle = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(g_strDropglowMegahealth)->EmitOne();
+            AParticle *pParticle = m_pEffect1->GetEmitter(g_strDropglowMegahealth)->EmitOne();
             m_oGroundParticle.SetParticle(pParticle);
         }
         SetPosition(m_pSoldier->m_vTranslation);
@@ -101,7 +101,7 @@ void APhaseSoldierSummon::StopSummon()
         m_fTime = pInner->m_fPhaseEndTime * (1.0f - m_fTime / pInner->m_fPhaseStartTime);
     }
     if (m_iPhase != 3 && m_pEffect3) {
-        ((AParticleSystemGeneric *)m_pEffect3)->StopEmitting(0, 1);
+        m_pEffect3->StopEmitting(0, 1);
         m_pEffect3 = TNULL;
     }
     m_iPhase = 3;
@@ -114,11 +114,11 @@ void APhaseSoldierSummon::Stop()
     m_pAnimatable->KillAllAnimations();
     m_oGroundParticle.ReleaseParticle();
     if (m_pEffect1) {
-        ((AParticleSystemGeneric *)m_pEffect1)->Kill();
+        m_pEffect1->Kill();
         m_pEffect1 = TNULL;
     }
     if (m_pEffect2) {
-        ((AParticleSystemGeneric *)m_pEffect2)->StopEmitting(0, 1);
+        m_pEffect2->StopEmitting(0, 1);
         m_pEffect2 = TNULL;
     }
 }

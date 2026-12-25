@@ -45,7 +45,7 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
         delete ADoodleBobPool::ms_pSingleton;
 }
 
-void AWeaponDoodleBob::SetOwner(void *a_pEntity)
+void AWeaponDoodleBob::SetOwner(ANTWorldEntity *a_pEntity)
 {
     m_pEntity = a_pEntity;
     m_iHandBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));

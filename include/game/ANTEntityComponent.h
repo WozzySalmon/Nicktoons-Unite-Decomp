@@ -4,6 +4,8 @@
 #include "toshi/TObject.h"
 #include "toshi/T2SList.h"
 
+class ANTWorldEntity;
+
 // Base class of the entity components (AMotorComponent, ANavigatingComponent,
 // AGndMotorComponent...). 0x18 bytes. It is also a node of a singly linked
 // list at 0x4 (its constructor sets the node's pointer to the node before
@@ -25,17 +27,14 @@ public:
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     // AGhostRat::CreateBehaviour passes the owner as r4 to this slot.
-    virtual void SetOwner(void *a_pOwner); // slot 10
+    virtual void SetOwner(ANTWorldEntity *a_pOwner); // slot 10
 
 
     T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4
 
     // Set by the constructor.
     TFLOAT m_fTickInterval; // 0x08: 1/60
-    // 0x0C: TNULL at first. An object whose vtable pointer is at 0x14
-    // (AGndMotorComponent calls its virtual functions), perhaps the entity
-    // that owns the component.
-    void *m_pOwner;
+    ANTWorldEntity *m_pOwner; // 0x0C: the entity it belongs to, TNULL at first
     TINT m_iEnabled;   // 0x10: 1, set by SetEnabled
     TFLOAT m_fTimeSinceTick; // 0x14: 0
 };
@@ -49,7 +48,7 @@ inline void ANTEntityComponent::Unk6() {}
 inline void ANTEntityComponent::OnVisibilityChanged(TBOOL a_bVisible) {}
 inline void ANTEntityComponent::ResetComponent() {}
 inline void ANTEntityComponent::Tick(TFLOAT a_fDeltaTime) {}
-inline void ANTEntityComponent::SetOwner(void *a_pOwner) {}
+inline void ANTEntityComponent::SetOwner(ANTWorldEntity *a_pOwner) {}
 inline T2GenericSList::Node *ANTEntityComponent::GetListNode() { return this; }
 
 #endif

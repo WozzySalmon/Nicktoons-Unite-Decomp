@@ -3,13 +3,14 @@
 
 #include "game/AGUIFadingPicture.h"
 
+class APlayerEntity;
 // A HUD icon of two animated pictures that shows what its owner (0xBC)
 // picked (0x... bytes, constructor AHudWeaponIcon::AHudWeaponIcon, code in game/AHudWeaponIcon.cpp;
 // vtable _vt.14AHudWeaponIcon).
 class AHudWeaponIcon : public AGUIFader {
 public:
     // a_pOwner has the weapon at 0x174 and the character at 0x318.
-    AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle);
+    AHudWeaponIcon(APlayerEntity *a_pOwner, TFLOAT a_fAngle);
     virtual ~AHudWeaponIcon();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnColourAnimationEnd();
@@ -37,7 +38,7 @@ public:
 
     AGUIFadingPicture *m_pPicture1; // 0xB4
     AGUIFadingPicture *m_pPicture2; // 0xB8
-    void *m_pIconOwner;         // 0xBC: the owner
+    APlayerEntity *m_pIconOwner;         // 0xBC: the owner
     TINT m_iSlot;          // 0xC0
     TFLOAT m_fShownTime;        // 0xC4
     TINT m_iWeaponHeld;          // 0xC8

@@ -126,7 +126,7 @@ AGUITextureFactory::~AGUITextureFactory()
     m_oTextures.FreeData();
 }
 
-void AGUITextureFactory::Create(void *a_pDisplayContext)
+void AGUITextureFactory::Create(AGUIDisplayContext *a_pDisplayContext)
 {
     m_pDisplayContext = a_pDisplayContext;
     m_oTextures.SetNumElements(200);

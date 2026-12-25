@@ -113,29 +113,29 @@ TBOOL AFleabotBossSchedule::StartTask(TINT a_iTask)
 {
     switch (a_iTask) {
     case 0x88:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x64, -1.0f);
+        m_pOwner->SetState(0x64, -1.0f);
         return TTRUE;
     case 0x89:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
+        m_pOwner->SetState(0x65, -1.0f);
         return TTRUE;
     case 0x8C:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
+        m_pOwner->SetState(0x60, -1.0f);
         return TTRUE;
     case 0x8A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x66, -1.0f);
+        m_pOwner->SetState(0x66, -1.0f);
         return TTRUE;
     case 0x8B:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
+        m_pOwner->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x9:
     case 0xA:
     case 0xB:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iTask))
-            ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
+            m_pOwner->SetState(3, -1.0f);
         return TTRUE;
     case 0x10:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x10))
-            ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
+            m_pOwner->SetState(0x83, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iTask);

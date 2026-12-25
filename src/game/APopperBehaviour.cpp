@@ -33,11 +33,11 @@ void APopperBehaviour::SelectSchedule()
 {
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fThinkDelay = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
     AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     if (pEnemy->IsKnockedDown() == 1)
@@ -50,11 +50,11 @@ void APopperBehaviour::SelectSchedule()
         GetEnemyPosition(&vTarget);
         TVector4 vDir;
         TVector4 vForward;
-        const TVector4 &rcPos = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        const TVector4 &rcPos = m_pOwner->m_vTranslation;
         TFLOAT fDistSq = TVector4::DistanceSqXZ(vTarget, rcPos);
         vDir = vTarget - rcPos;
         vDir.NormaliseXZ();
-        vForward = ((ANTWorldEntity *)m_pOwner)->GetFacing();
+        vForward = m_pOwner->GetFacing();
         vForward.NormaliseXZ();
         if (vForward.GetAngleBetweenVector(vDir) > 0.785f) {
             iSchedule = 0x6C;
@@ -81,7 +81,7 @@ void APopperBehaviour::SelectSchedule()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<APopperSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<APopperSchedule>()->StartSchedule(iSchedule);
 }
 
 void APopperBehaviour::Tick(TFLOAT a_fDeltaTime)

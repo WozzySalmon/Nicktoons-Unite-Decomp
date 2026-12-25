@@ -116,8 +116,8 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             ((AEnemyBehaviour *)m_pBehaviour)->FaceSelectedEnemy(0);
         break;
     case 0x3B: {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
-        if (pEntity->GetState() != 0x21 || (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1))
+        ANTWorldEntity *pEntity = m_pOwner;
+        if (pEntity->GetState() != 0x21 || (m_pOwner->m_ucEntityBits & 1))
             OnTaskFinished(0x3B, TFALSE);
         break;
     }
@@ -147,7 +147,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iTask)
 {
     if (a_iTask == 0x38)
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
@@ -157,7 +157,7 @@ TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
     TFLOAT fRadius = pData->m_pAttack->m_fUnk8;
     TVector4 oPoint;
     if (((AAIBehaviour *)m_pBehaviour)->GetEnemyPosition(&oPoint)) {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
+        ANTWorldEntity *pEntity = m_pOwner;
         TFLOAT fDx = oPoint.x - pEntity->m_vTranslation.x;
         TFLOAT fDz = oPoint.z - pEntity->m_vTranslation.z;
         return (fDx * fDx + fDz * fDz) >= fRadius * fRadius;

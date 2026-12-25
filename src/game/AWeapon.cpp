@@ -62,7 +62,7 @@ TBOOL AWeapon::IsUnlocked()
 TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
-    if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
+    if (m_pEntity->GetClass()->IsA(pClass)) {
         TBOOL bUnk = TFALSE;
         APlayerEntity *pEntity = (APlayerEntity *)m_pEntity;
         if (pEntity->m_iInfiniteEnergy != 0 || pEntity->m_iFreeEnergy != 0 || g_iInfinitePower != 0)
@@ -92,10 +92,10 @@ TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
 
 TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit)
 {
-    AWeaponHitCallback oSearch((ANTWorldEntity *)m_pEntity);
+    AWeaponHitCallback oSearch(m_pEntity);
 
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius((TUINT8 *)m_pEntity + 0x60, a_fMaxDist,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_pEntity->m_vTranslation, a_fMaxDist,
                                                                           &uiCount, &oSearch, 0, 0x1F4, 0);
     TINT iHandled = 0;
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -109,19 +109,19 @@ TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT
                 iMask = 0x10;
             TBOOL bUsable = (pCollision->m_iFlags & iMask) != 0;
             if (bUsable) {
-                TFLOAT fDist = TVector4::Distance(((ANTWorldEntity *)m_pEntity)->m_vTranslation,
+                TFLOAT fDist = TVector4::Distance(m_pEntity->m_vTranslation,
                                                   pTarget->m_vTranslation);
                 if (fDist - pTarget->m_fEntityRadius >= a_fMaxDist)
                     continue;
                 TVector4 oDir = pTarget->m_vTranslation -
-                                ((ANTWorldEntity *)m_pEntity)->m_vTranslation;
+                                m_pEntity->m_vTranslation;
                 oDir.Normalise();
                 TFLOAT fDot = a_rVec.DotProduct3(oDir);
                 if (fDot <= a_fDotLimit)
                     continue;
                 TVector4 oDelta = pTarget->GetCentre() - oDir * pTarget->m_fEntityRadius;
                 pTarget->HandleMessage(
-                    m_pEntity ? (void *)((TUINT8 *)m_pEntity + 0x18) : TNULL, a_iUnk, &oDelta);
+                    static_cast<TObject *>(m_pEntity), a_iUnk, &oDelta);
                 ++iHandled;
             }
         }
@@ -132,7 +132,7 @@ TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT
 void AWeapon::Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
-    if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
+    if (m_pEntity->GetClass()->IsA(pClass)) {
         AVibrationManager::ms_pSingleton->PlayByStrength(((APlayerEntity *)m_pEntity)->m_iPlayerIndex,
                                                   a_ia_i1, a_ia_i2, a_ia_i3, 0);
     }

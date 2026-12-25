@@ -91,7 +91,7 @@ void AWeaponGhostWail::CancelWail()
     }
 }
 
-void AWeaponGhostWail::SetOwner(void *a_pEntity)
+void AWeaponGhostWail::SetOwner(ANTWorldEntity *a_pEntity)
 {
     m_iHeadBone = ((APlayerEntity *)a_pEntity)->m_pAnimatable->GetModelRef()->GetBone(TString8("c_head", TNULL));
     m_pEntity = a_pEntity;
@@ -119,7 +119,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                     0xE, rPosition,
                     oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (IsFirstLevel(iLevel) ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
                 if (pWail) {
-                    pWail->SetUp(s_afUnk168[i], (ANTWorldEntity *)m_pEntity, s_afUnk170[i], oMatrix,
+                    pWail->SetUp(s_afUnk168[i], m_pEntity, s_afUnk170[i], oMatrix,
                                        s_afUnk178[i], s_aAWeaponGhostWailKeys[i].fUnk1, s_aAWeaponGhostWailKeys[i].fTime1,
                                        s_aAWeaponGhostWailKeys[i].fUnk2, s_aAWeaponGhostWailKeys[i].fTime2,
                                        s_afUnk180[i], iLevel);

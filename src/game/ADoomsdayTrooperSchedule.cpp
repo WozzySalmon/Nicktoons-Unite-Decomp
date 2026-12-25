@@ -101,7 +101,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iTask)
         }
         void *pTarget = (static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemy();
         if (pTarget != TNULL) {
-            TFLOAT fTime = (static_cast<ANTWorldEntity *>(m_pOwner))->m_fEntityRadius + (static_cast<ANTWorldEntity *>(pTarget))->m_fEntityRadius;
+            TFLOAT fTime = (m_pOwner)->m_fEntityRadius + (static_cast<ANTWorldEntity *>(pTarget))->m_fEntityRadius;
             TVector4 vPoint;
             AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(GetEnemyBehaviour());
             if (pBehaviour->FindPointAroundTarget(&vPoint, fTime, -1, 0, 1, 1, 1))
@@ -144,7 +144,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         }
     }
     case 0x2D:
-        if (IsTaskTimeUp() != 0 || (static_cast<ANTWorldEntity *>(m_pOwner))->GetState() == 2)
+        if (IsTaskTimeUp() != 0 || (m_pOwner)->GetState() == 2)
             OnTaskFinished(0x2D, 0);
         return;
     case 0x34:

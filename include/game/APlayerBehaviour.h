@@ -2,6 +2,8 @@
 #define GAME_APLAYERBEHAVIOUR_H
 
 #include "game/AAIBehaviour.h"
+class ANTWorldEntity;
+class APlayerEntity;
 class ANTCharEntity;
 #include "game/AAIEnemyNode.h"
 #include "game/ATeleportSearch.h"
@@ -44,7 +46,7 @@ public:
     // Slot 48: offers a_pSeesaw to the behaviour (APlayerBehaviour::OnSeesawCommand reads both; the
     // player's APlayerEntity::CommandUseSeesaw stops at the first that returns TTRUE).
     virtual TBOOL OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw); // slot 48
-    virtual TBOOL OnAttackCommand(TINT a_iUnk, void *a_pEntity); // slot 49
+    virtual TBOOL OnAttackCommand(TINT a_iUnk, ANTWorldEntity *a_pEntity); // slot 49
 
     // Non-virtual functions, in the order of the original unit.
     TINT GetHealChance();
@@ -69,8 +71,8 @@ public:
     TVector4 m_vScriptedTarget; // 0x110
     TFLOAT m_fReturnDelay; // 0x120
     TINT m_iFollowRequested; // 0x124
-    void *m_pFollowedPlayer; // 0x128
-    void *m_pCommandedTarget; // 0x12C
+    APlayerEntity *m_pFollowedPlayer; // 0x128
+    ANTWorldEntity *m_pCommandedTarget; // 0x12C
     ATeleportSearch m_oTeleportSearch; // 0x130
 };
 

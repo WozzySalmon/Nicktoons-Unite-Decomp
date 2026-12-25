@@ -99,7 +99,7 @@ void AZombieBase::DeinitialiseClass()
     UnloadTRB(&g_pZombieDataTRB, (void **)&AZombieData::ms_pSingleton);
 }
 
-void *AZombieBase::CreateBehaviour()
+AAIBehaviour *AZombieBase::CreateBehaviour()
 {
     AZombieBehaviour *pBehaviour = (AZombieBehaviour *)AZombieBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);

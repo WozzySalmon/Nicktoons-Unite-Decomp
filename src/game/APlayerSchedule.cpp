@@ -135,7 +135,7 @@ void APlayerSchedule::OnTaskFailed(TINT a_iTask)
     TINT iFirst = 0x11;
     if (a_iTask <= 0x15) {
         if (a_iTask >= iFirst)
-            (static_cast<ANTWorldEntity *>(m_pOwner))->SetState(2, -1.0f);
+            (m_pOwner)->SetState(2, -1.0f);
     }
     AAISchedule::OnTaskFailed(a_iTask);
 }
@@ -148,7 +148,7 @@ void APlayerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         break;
     case 0x14:
     case 0x15:
-        (static_cast<ANTWorldEntity *>(m_pOwner))->SetState(2, -1.0f);
+        (m_pOwner)->SetState(2, -1.0f);
         break;
     case 6:
         (static_cast<ANTCharEntity *>(m_pOwner))->m_fSpeedBoost = 0.0f;
@@ -166,7 +166,7 @@ TBOOL APlayerSchedule::IsEnemyInRange()
         return 0;
     TVector4 vec;
     (static_cast<AAIBehaviour *>(m_pBehaviour))->GetEnemyPosition(&vec);
-    TFLOAT fDist = TVector4::Distance((static_cast<ANTWorldEntity *>(m_pOwner))->m_vTranslation, vec);
+    TFLOAT fDist = TVector4::Distance((m_pOwner)->m_vTranslation, vec);
     TFLOAT f1, f2;
     (static_cast<AAIBehaviour *>(m_pBehaviour))->GetAttackRange(&f1, &f2);
     TBOOL bResult = 0;
@@ -186,13 +186,13 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
             bResult = TFALSE;
         if (bResult) {
             TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pBehaviour->GetSelectedEnemy())->m_vTranslation -
-                               static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
+                               m_pOwner->m_vTranslation;
             vFacing.NormaliseXZ();
-            if (TVector4::DistanceSqXZ(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation, vTarget) < 0.05f) {
-                static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetFacing(vFacing);
+            if (TVector4::DistanceSqXZ(m_pOwner->m_vTranslation, vTarget) < 0.05f) {
+                m_pOwner->m_oComponents.m_pMotor->SetFacing(vFacing);
                 OnTaskFinished(0x11, 0);
             } else if (!m_pNavigator->BuildPath(vTarget, TNULL, 0.1f, TNULL)) {
-                static_cast<ANTWorldEntity *>(m_pOwner)->SetState(1, -1.0f);
+                m_pOwner->SetState(1, -1.0f);
             } else {
                 bResult = TFALSE;
             }
@@ -205,17 +205,17 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
         TVector4 vTarget;
         if (!m_pBehaviour->GetEnemyPosition(&vTarget))
             break;
-        vFacing = vTarget - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
+        vFacing = vTarget - m_pOwner->m_vTranslation;
         vFacing.NormaliseXZ();
         m_pNavigator->FaceDirection(vFacing);
-        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetFacing(vFacing);
+        m_pOwner->m_oComponents.m_pMotor->SetFacing(vFacing);
         return TTRUE;
     }
     case 0x14:
         pBehaviour->SetSelectedEnemy(TNULL);
         return TTRUE;
     case 0x13: {
-        static_cast<ANTWorldEntity *>(m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         if (!IsEnemyInRange())
             break;
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pOwner);
@@ -227,17 +227,17 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
         return TTRUE;
     }
     case 0x15:
-        static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x11, -1.0f);
+        m_pOwner->SetState(0x11, -1.0f);
         return TTRUE;
     case 0x10:
-        static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x83, -1.0f);
+        m_pOwner->SetState(0x83, -1.0f);
         return TTRUE;
     case 6: {
         static_cast<ANTCharEntity *>(m_pOwner)->m_fSpeedBoost = g_cvAIFollowspeedBoost.m_fValue;
         if (pBehaviour->CheckOffScreen() == 2)
             break;
         TVector4 vGoal = m_pBehaviour->GetFollowPosition(TNULL, TNULL);
-        if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation, vGoal) <= 0.0225f) {
+        if (TVector4::DistanceSq(m_pOwner->m_vTranslation, vGoal) <= 0.0225f) {
             OnTaskFinished(6, 1);
             return TTRUE;
         }
@@ -253,12 +253,12 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
             TVector4 vEnd;
             if (!m_pNavigator->GetEndGoal(vEnd))
                 return TFALSE;
-            if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation, vEnd) <= 0.0225f) {
+            if (TVector4::DistanceSq(m_pOwner->m_vTranslation, vEnd) <= 0.0225f) {
                 OnTaskFinished(a_iTask, 1);
                 return TTRUE;
             }
             if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask))
-                static_cast<ANTWorldEntity *>(m_pOwner)->SetState(GetMoveState(), -1.0f);
+                m_pOwner->SetState(GetMoveState(), -1.0f);
         }
         return bFound;
     }
@@ -271,16 +271,16 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
         else
             pWanted = pLink->m_pNodeA;
         if (!m_pNavigator->BuildPathNetwork(m_pSteerNode, pWanted, TNULL, 0.01f, TNULL)) {
-            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(1, -1.0f);
+            m_pOwner->SetState(1, -1.0f);
             return TTRUE;
         }
         m_pSteerNode = TNULL;
         break;
     }
     case 0xBD:
-        static_cast<ANTWorldEntity *>(m_pOwner)->SetState(2, -1.0f);
-        m_fStartX = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation.x;
-        m_fStartZ = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation.z;
+        m_pOwner->SetState(2, -1.0f);
+        m_fStartX = m_pOwner->m_vTranslation.x;
+        m_fStartZ = m_pOwner->m_vTranslation.z;
         return TTRUE;
     case 0x16:
         if (m_pNavigator->BuildPath(pBehaviour->m_vScriptedTarget, TNULL, 0.5f, TNULL))
@@ -297,7 +297,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
             TFLOAT fRadius = fStartRadius;
             if (FindFreeDistance(vDirection, &fRadius, 0.5f)) {
                 AAINavigator *pNav = m_pNavigator;
-                ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pOwner);
+                ANTWorldEntity *pOwner = m_pOwner;
                 return !pNav->BuildPath(pOwner->GetTranslation() + vDirection * fRadius, TNULL, 0.01f, TNULL);
             }
         }
@@ -371,7 +371,7 @@ void APlayerSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             OnTaskFinished(m_pManager->GetCurrentTask(), 0);
             return;
         }
-        ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pOwner);
+        ANTWorldEntity *pOwner = m_pOwner;
         TVector4 vPosition = pOwner->m_vTranslation;
         vPosition.x = m_fStartX;
         vPosition.z = m_fStartZ;
@@ -393,7 +393,7 @@ void APlayerSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
                     return;
                 TVector4 vFacing = pTarget->m_vTranslation - vGoal;
                 vFacing.NormaliseXZ();
-                if (!static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pNavigator->BuildPath(vGoal, TNULL, 0.01f, &vFacing))
+                if (!m_pOwner->m_oComponents.m_pNavigator->BuildPath(vGoal, TNULL, 0.01f, &vFacing))
                     StartSchedule(3);
                 return;
             }
@@ -415,7 +415,7 @@ void APlayerSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 TBOOL APlayerSchedule::FindFreeDistance(const TVector4 &a_rDirection, TFLOAT *a_pfRadius,
                                    TFLOAT a_fLimit)
 {
-    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pOwner);
+    ANTWorldEntity *pOwner = m_pOwner;
     AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
     const TVector4 &rPosition = pOwner->m_vTranslation;
     TVector4 vGoal = rPosition + a_rDirection * *a_pfRadius;
@@ -445,11 +445,11 @@ TBOOL APlayerSchedule::GetSideStep(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
     TVector4 vToOwner;
     // NonMatching: the original loads the target's y and z before the first
     // store of this subtraction (19 instructions scheduled differently).
-    vToOwner = static_cast<ANTWorldEntity *>(m_pOwner)->GetTranslation() - a_pTarget->GetTranslation();
+    vToOwner = m_pOwner->GetTranslation() - a_pTarget->GetTranslation();
     vCross.CrossProduct(vToOwner, a_rFrom);
     if (vCross.y < 0.0f)
         vSide.Negate3();
-    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pOwner);
+    ANTWorldEntity *pOwner = m_pOwner;
     const TVector4 &rPosition = pOwner->m_vTranslation;
     AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
     TVector4 vGoal = rPosition + vSide;
@@ -468,7 +468,7 @@ TBOOL APlayerSchedule::GetSideStep(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
         return TTRUE;
     }
     vGoal = rPosition - vSide;
-    switch (pProbe->CheckGroundMove(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation, vGoal, 1)) {
+    switch (pProbe->CheckGroundMove(m_pOwner->m_vTranslation, vGoal, 1)) {
     case 3:
     case 4:
         break;
@@ -514,9 +514,9 @@ TBOOL APlayerSchedule::FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_p
         do {
             fDistance += fStep;
             vTest = vPosition + vForward * fDistance;
-            ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pOwner);
+            ANTWorldEntity *pOwner = m_pOwner;
             bFound = TMath::AABBVsAABB(vTest, vExtents, pOwner->GetCentre(),
-                                       *static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize(), TNULL);
+                                       *m_pOwner->GetHalfSize(), TNULL);
             if (bFound) {
                 *a_pOut = vForward;
                 a_pOut->Normalise();

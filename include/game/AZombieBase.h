@@ -1,5 +1,6 @@
 #ifndef GAME_AZOMBIEBASE_H
 #define GAME_AZOMBIEBASE_H
+class AAIBehaviour;
 class AAnimatableObject;
 class AAnimationBreakpoint;
 
@@ -54,7 +55,7 @@ public:
     virtual TFLOAT GetFollowerSize();                                                 // slot 110
     virtual TINT CanBeControlled();                                                   // slot 111
     virtual void PlayStateAnimation(TINT a_iState);                                        // slot 133
-    virtual void *CreateBehaviour();                                                  // slot 134
+    virtual AAIBehaviour *CreateBehaviour();                                                  // slot 134
     virtual void CreateSchedule();                                                   // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime);                                // slot 141

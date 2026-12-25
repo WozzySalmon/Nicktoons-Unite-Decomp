@@ -172,7 +172,7 @@ static inline AToshiAnimationRef *FindOverlayAnim(AAnimatableObject *a_pAnim, co
     return a_pAnim->m_oAnimations.FindRef(a_pAnim->m_oAnimations.m_llOverlayAnimRefs, a_rName);
 }
 
-void *ATimmy::CreateBehaviour()
+AAIBehaviour *ATimmy::CreateBehaviour()
 {
     ATimmyBehaviour *pBehaviour = (ATimmyBehaviour *)ATimmyBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
@@ -302,7 +302,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreak
             bHandled = TTRUE;
         } else if (g_strTouchValve.m_oString == pFrame->m_strName) {
             bHandled = TTRUE;
-            ((ANTWorldEntity *)m_pValve)->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
+            m_pValve->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
             m_pValve = TNULL;
         } else if (g_strShowProp.m_oString == pFrame->m_strName) {
             m_aModel598[m_iShownModel]->SetVisible(1);
@@ -1031,9 +1031,9 @@ TBOOL ATimmy::CanUseRemedy()
     return TFALSE;
 }
 
-TINT ATimmy::UseTarget(void *a_pValve)
+TINT ATimmy::UseTarget(ANTWorldEntity *a_pValve)
 {
-    ANTWorldEntity *pValve = (ANTWorldEntity *)a_pValve;
+    ANTWorldEntity *pValve = a_pValve;
     if (pValve != TNULL && pValve->IsA(&APropValve::ms_oClass) && m_iWeapon == 2) {
         TVector4 vDir = pValve->GetFacing();
         vDir.Normalise();

@@ -63,7 +63,7 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
     m_pAnimatable = TNULL;
 }
 
-void AWeaponFreezeRay::AttachTo(void *a_pEntity)
+void AWeaponFreezeRay::AttachTo(ANTWorldEntity *a_pEntity)
 {
     {
         TRef<AModelInstance> oRef = m_pAnimatable->GetModelRef();
@@ -143,7 +143,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
         vFireDirection.w = 1.0f;
         AProjectileFreezeRayCharged *pProjectile = (AProjectileFreezeRayCharged *)AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
         if (pProjectile) {
-            pProjectile->StartCharging(static_cast<ANTWorldEntity *>(m_pEntity));
+            pProjectile->StartCharging(m_pEntity);
             Rumble(1, 2, 4);
         }
     }
@@ -152,7 +152,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bCharged)
         vDirection.w = 1.0f;
         AProjectileFreezeRay *pProjectile = (AProjectileFreezeRay *)AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)
-            pProjectile->SetUp(static_cast<ANTWorldEntity *>(m_pEntity), 0);
+            pProjectile->SetUp(m_pEntity, 0);
     }
     GetShotCost(a_bCharged, 1);
 }

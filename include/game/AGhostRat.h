@@ -4,6 +4,7 @@
 #include "game/AEnemy.h"
 #include "toshi/TVector3.h"
 
+class AAIBehaviour;
 class AGhostRatBehaviour;
 class ANTCharEntity;
 
@@ -26,7 +27,7 @@ public:
     virtual void HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition); // slot 33
     virtual void OnDeath(); // slot 46
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
-    virtual AGhostRatBehaviour *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void SetPhasedOut(TINT a_iPhasedOut); // slot 142
     virtual TINT GetEnemyType(); // slot 145

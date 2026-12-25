@@ -1,5 +1,7 @@
 #ifndef GAME_AGHOST_H
 #define GAME_AGHOST_H
+class AAIBehaviour;
+class ANTWorldEntity;
 class AAnimatableObject;
 class AAnimationEvent;
 class AAnimationBreakpoint;
@@ -43,7 +45,7 @@ public:
     virtual void StartHitCooldown(); // slot 121
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
@@ -70,7 +72,7 @@ public:
     void SetPhased(TINT a_iPhased);
     void SetGhostState(TINT a_iGhostState);
     TBOOL MatchTargetPhase();
-    TBOOL AcceptsTarget(void *a_pEntity);
+    TBOOL AcceptsTarget(ANTWorldEntity *a_pEntity);
     void MeleeSwing();
     void StartRibbon();
     void StopRibbon();
@@ -95,7 +97,7 @@ public:
     TUINT m_uiRibbonColour;          // 0x420
     TFLOAT m_fRibbonScale;          // 0x424
     TINT m_iFloatStep;            // 0x428
-    void *m_pPossessed;           // 0x42C: the possessed target
+    ANTWorldEntity *m_pPossessed;           // 0x42C: the possessed target
     TINT m_iGhostState;            // 0x430
     TINT m_iUnk434;            // 0x434: slot 107's result
     TFLOAT m_fUnk438;          // 0x438

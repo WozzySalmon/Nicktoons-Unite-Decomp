@@ -17,6 +17,7 @@
 #include "toshi/TRef.h"
 
 
+class AAIBehaviour;
 // The objects the gun aims at are ANTWorldEntity's: its first vptr is at
 // +0x14 (slot 28 gives the aiming radius, slot 33 the target notification,
 // slot 41 the boolean test) and TObject's vptr is at +0x18 for GetClass.
@@ -55,7 +56,7 @@ public:
     virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140

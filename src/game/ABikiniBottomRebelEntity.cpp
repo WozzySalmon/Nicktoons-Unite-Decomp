@@ -66,7 +66,7 @@ ABikiniBottomRebelEntity::~ABikiniBottomRebelEntity()
 {
 }
 
-void *ABikiniBottomRebelEntity::CreateBehaviour()
+AAIBehaviour *ABikiniBottomRebelEntity::CreateBehaviour()
 {
     ABikiniBottomRebelBehaviour *pBehaviour =
         (ABikiniBottomRebelBehaviour *)ABikiniBottomRebelBehaviour::ms_oClass.CreateObject();

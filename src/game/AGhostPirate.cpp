@@ -96,7 +96,7 @@ void AGhostPirate::CreateComponents()
     pChar->ResetComponents();
 }
 
-AGhostPirateBehaviour *AGhostPirate::CreateBehaviour()
+AAIBehaviour *AGhostPirate::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     AGhostPirateBehaviour *pBehaviour =

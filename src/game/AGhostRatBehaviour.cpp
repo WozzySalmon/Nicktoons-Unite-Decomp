@@ -33,22 +33,22 @@ void AGhostRatBehaviour::SelectSchedule()
     if (m_fThinkDelay > 0.0f)
         return;
 
-    AMotorComponent *pMotor = ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor;
+    AMotorComponent *pMotor = m_pOwner->m_oComponents.m_pMotor;
     if (pMotor->IsOnGround() == 0) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5D);
+        m_pOwner->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5D);
         return;
     }
 
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
 
     AGhostRat *pRat = (AGhostRat *)((TUINT8 *)m_pOwner - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
     if (pRat->CanSteal()) {
         pChar->m_iMoveProbeFlags = pRat->GetMoveProbeFlags() | 4;
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5F);
+        m_pOwner->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5F);
     } else {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
+        m_pOwner->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
     }
 }
 

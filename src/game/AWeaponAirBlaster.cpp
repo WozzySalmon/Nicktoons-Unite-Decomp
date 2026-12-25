@@ -214,7 +214,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         oDirection.RotateX2(AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadePitch * 0.017453294f);
         oDirection.GetBasisVector4(BASISVECTOR_FORWARD, vDir);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.
-        ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pEntity);
+        ANTWorldEntity *pEntity = m_pEntity;
         TFLOAT fDamage = pEntity->m_oComponents.m_pMotor->GetCurrentSpeed();
         TVector4 vVelocity = vDir * (fDamage * 0.5f);
         vVelocity += vDir * AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeSpeed;
@@ -232,8 +232,8 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         AProjectileAirBlast *pProjectile = (AProjectileAirBlast *)
             AProjectileManager::ms_pSingleton->Fire(8, vPosition, TVector4::VEC_ZERO);
         if (pProjectile) {
-            static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->GetCurrentSpeed();
-            pProjectile->Start(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
+            m_pEntity->m_oComponents.m_pMotor->GetCurrentSpeed();
+            pProjectile->Start(m_pEntity, bUnk, oMatrix);
         }
         static TFLOAT s_fUnk = cosf(
             AGameplayData::ms_pSingleton->m_pAiming->m_fAirBlasterAngle * 0.017453294f);

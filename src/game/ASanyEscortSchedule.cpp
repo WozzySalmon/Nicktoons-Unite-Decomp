@@ -80,11 +80,11 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iTask)
         ((ASandyBehaviourEscort *)pUnk20)->ResetPathProgress();
         return TTRUE;
     case 0x0F:
-        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         ((AAINavigator *)m_pNavigator)->Stop(1);
         return TTRUE;
     case 0x10:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
+        m_pOwner->SetState(0x83, -1.0f);
         return TTRUE;
     default:
         return AAISchedule::StartTask(a_iTask);
@@ -96,7 +96,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     AAIBehaviour *pUnk20 = m_pBehaviour;
     AFriendEntity *pFriend = 0;
 
-    if (((TObject *)((TUINT8 *)m_pOwner + 0x18))->IsA(&AFriendEntity::ms_oClass) == TTRUE)
+    if (m_pOwner->IsA(&AFriendEntity::ms_oClass) == TTRUE)
         pFriend = (AFriendEntity *)m_pOwner;
 
     switch (a_iTask) {

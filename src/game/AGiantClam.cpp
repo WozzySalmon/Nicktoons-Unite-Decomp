@@ -73,7 +73,7 @@ AGiantClam::~AGiantClam()
 void *AGiantClam::CreateMotor()
 {
     AGiantClam *pThis = this;
-    void *pOwner = &static_cast<ANTCharEntity &>(*this);
+    ANTWorldEntity *pOwner = &static_cast<ANTCharEntity &>(*this);
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
     pMotor->SetOwner(pOwner);
     pMotor->m_pOwner = pOwner;
@@ -139,11 +139,11 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
     AEnemy::Tick(a_fDeltaTime);
 }
 
-void *AGiantClam::CreateBehaviour()
+AAIBehaviour *AGiantClam::CreateBehaviour()
 {
     AGiantClam *pThis = this;
-    void *pOwner = &static_cast<ANTCharEntity &>(*this);
-    ANTEntityComponent *p = (ANTEntityComponent *)AGiantClamBehaviour::ms_oClass.CreateObject();
+    ANTWorldEntity *pOwner = &static_cast<ANTCharEntity &>(*this);
+    AAIBehaviour *p = (AAIBehaviour *)AGiantClamBehaviour::ms_oClass.CreateObject();
     p->SetOwner(pOwner);
     p->m_pOwner = pOwner;
     p->InsertAfter(&pThis->m_oComponentList.m_oRoot);
@@ -154,7 +154,7 @@ void *AGiantClam::CreateBehaviour()
 void AGiantClam::CreateSchedule()
 {
     AGiantClam *pThis = this;
-    void *pOwner = &static_cast<ANTCharEntity &>(*this);
+    ANTWorldEntity *pOwner = &static_cast<ANTCharEntity &>(*this);
     ANTEntityComponent *p = (ANTEntityComponent *)AGiantClamSchedule::ms_oClass.CreateObject();
     p->SetOwner(pOwner);
     p->m_pOwner = pOwner;

@@ -33,7 +33,7 @@ ACalamitousBehaviour::~ACalamitousBehaviour() {}
 
 void ACalamitousBehaviour::SelectSchedule()
 {
-    ((ANTWorldEntity *)m_pOwner)->SetState(0xAA, -1.0f);
+    m_pOwner->SetState(0xAA, -1.0f);
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pOwner - 0x10);
     if (pEntity->m_fHealthFraction == 0.0f) {
         TINT iMask = 1 << pEntity->m_iCharacter;
@@ -41,7 +41,7 @@ void ACalamitousBehaviour::SelectSchedule()
         if (!(m_oUsedAttacks.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE) {
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA5);
+            m_pOwner->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA5);
             return;
         }
     }
@@ -75,7 +75,7 @@ void ACalamitousBehaviour::SelectSchedule()
         iSchedule = 0xA6;
         m_iAttacksTried = 0;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<ACalamitousSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<ACalamitousSchedule>()->StartSchedule(iSchedule);
 }
 
 // NonMatching (1 instruction): the original reads and writes the used-attack
@@ -111,7 +111,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, co
         ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
             TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         if (pBarrier != TNULL)
-            pBarrier->OnTriggered((ANTWorldEntity *)m_pOwner, TNULL);
+            pBarrier->OnTriggered(m_pOwner, TNULL);
     }
 
     iIndex = -1;

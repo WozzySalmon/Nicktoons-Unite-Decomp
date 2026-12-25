@@ -141,13 +141,13 @@ TBOOL AAIBehaviour::CheckLure() { return TFALSE; }
 void AAIBehaviour::SelectSchedule()
 {
     if (m_fThinkDelay <= 0.0f)
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0);
+        m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0);
 }
 
 TVector4 AAIBehaviour::GetWanderPosition(TFLOAT a_fDeltaTime)
 {
     TVector4 vOut;
-    ((ANTWorldEntity *)m_pOwner)->GetPosition(vOut);
+    m_pOwner->GetPosition(vOut);
     vOut.x += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-a_fDeltaTime, a_fDeltaTime);
     vOut.z += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-a_fDeltaTime, a_fDeltaTime);
     return vOut;
@@ -186,7 +186,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
         pPlayers->m_aAttackSlots[m_iFollowSlot].ReleaseOwner(m_pOwner);
 
     if (pPlayer != TNULL) {
-        TINT iRange = pPlayers->GetClosestSlot(iFound, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
+        TINT iRange = pPlayers->GetClosestSlot(iFound, m_pOwner->m_vTranslation);
         TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_fFollowRadiusMin, g_fFollowRadiusMax);
         TVector4 vDir;
         if (ClaimSlot(pPlayers, iFound, vDir, iRange, m_pOwner, fRadius) != -1) {
@@ -208,7 +208,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
     if (a_ppPlayer != TNULL)
         *a_ppPlayer = TNULL;
     m_iFollowSlot = -1;
-    return ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+    return m_pOwner->m_vTranslation;
 }
 
 TBOOL AAIBehaviour::GetPositionBesideEnemy(TVector4 *a_pOut)
@@ -256,16 +256,16 @@ inline TBOOL ACharacterSearchCallback::Accept(ANTWorldEntity *a_pEntity)
     return TTRUE;
 }
 
-static inline void SetOwner(ACharacterSearchCallback &a_rCallback, void *a_pOwner)
+static inline void SetOwner(ACharacterSearchCallback &a_rCallback, ANTWorldEntity *a_pOwner)
 {
     a_rCallback.m_pOwner = a_pOwner;
 }
 
 void AAIBehaviour::UpdateEnvironment()
 {
-    ANTWorldEntity *pNear = APlayerManager::ms_pSingleton->GetClosestPlayer(((ANTWorldEntity *)m_pOwner)->m_vTranslation, 1);
+    ANTWorldEntity *pNear = APlayerManager::ms_pSingleton->GetClosestPlayer(m_pOwner->m_vTranslation, 1);
     if (pNear != TNULL) {
-        TFLOAT fDistSq = TVector4::DistanceSq(pNear->m_vTranslation, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
+        TFLOAT fDistSq = TVector4::DistanceSq(pNear->m_vTranslation, m_pOwner->m_vTranslation);
         m_oFlags1C.SetBit(0, fDistSq <= m_fNearDistance * m_fNearDistance);
         m_oFlags1C.SetBit(1, fDistSq > m_fFarDistance * m_fFarDistance);
     } else {
@@ -275,14 +275,14 @@ void AAIBehaviour::UpdateEnvironment()
     ACharacterSearchCallback oCallback;
     ::SetOwner(oCallback, m_pOwner);
     TUINT32 uiCount;
-    const TVector4 &rPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+    const TVector4 &rPosition = m_pOwner->m_vTranslation;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     TFLOAT fRange = GetSightRange();
     AEntityHashResult *pResults = pHash->FindInRadius(&rPosition, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
     TFLOAT fRangeSq = GetSightRange();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        const TVector4 &rOwnPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+        const TVector4 &rOwnPosition = m_pOwner->m_vTranslation;
         if (TVector4::DistanceSqXZ(pResults[i].m_pEntity->m_vTranslation, rOwnPosition) > fRangeSq)
             continue;
         if (pResults[i].m_pEntity->IsA(&AEnemyBoss::ms_oClass) &&
@@ -333,7 +333,7 @@ void AAIBehaviour::AddEnemy(ANTWorldEntity *a_pEntity)
     }
     pEnemy->m_pEnemy = a_pEntity;
     pEnemy->m_fLostTime = 0.0f;
-    pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, a_pEntity->m_vTranslation);
+    pEnemy->m_fDistanceSq = TVector4::DistanceSq(m_pOwner->m_vTranslation, a_pEntity->m_vTranslation);
     pEnemy->m_fThreatRating = 0.0f;
 
     ((AAIBehaviourEnemyList &)m_oEnemies).Push((AAIEnemyNode *)pEnemy);
@@ -343,12 +343,12 @@ TBOOL AAIBehaviour::StepAside(const TVector4 &a_rDirection, TFLOAT a_fRadius)
 {
     if (m_iEnabled == 0 || m_oFlags20.IsSet(1))
         return TFALSE;
-    AAISchedule *pSchedule = ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>();
+    AAISchedule *pSchedule = m_pOwner->FindComponent<AAISchedule>();
     if (pSchedule->m_iRunning != 0 && !pSchedule->CanScheduleInterrupt(3))
         return TFALSE;
     m_oFlags20.Set(1, TTRUE);
-    AAINavigator *pNavigator = ((ANTWorldEntity *)m_pOwner)->FindComponent<AAINavigator>();
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
+    AAINavigator *pNavigator = m_pOwner->FindComponent<AAINavigator>();
+    ANTWorldEntity *pOwner = m_pOwner;
     AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
     TVector4 vTarget;
     TVector4 vGoal = pOwner->m_vTranslation + a_rDirection;
@@ -383,8 +383,8 @@ TBOOL AAIBehaviour::OnMoveBlocked(TINT a_iMoveResult) { return TFALSE; }
 void AAIBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
     if (IsAttack(a_iMessage) && a_iMessage != 4 && a_iMessage != 5) {
-        if (((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
-            ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(4);
+        if (m_pOwner->FindComponent<AAISchedule>()->CanScheduleInterrupt(4))
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(4);
     }
 }
 
@@ -392,9 +392,9 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
 {
     T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    TVector4 vEye = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
-    vEye.y -= ((ANTWorldEntity *)m_pOwner)->GetHalfSize()->y;
-    ACollisionObject *pIgnore = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
+    TVector4 vEye = m_pOwner->m_vTranslation;
+    vEye.y -= m_pOwner->GetHalfSize()->y;
+    ACollisionObject *pIgnore = m_pOwner->m_pCollision;
     TVector4 vDir;
     TVector4 vTarget;
     AAIEnemyList oSorted;
@@ -437,7 +437,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
     TFLOAT fMax = 0.0f;
     for (; itEnemy != itEnd; ++itEnemy) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)(AAIEnemyNode *)itEnemy;
-        pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
+        pEnemy->m_fDistanceSq = TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                                      pEnemy->m_pEnemy->m_vTranslation);
         if (((AAIBehaviourEnemy *)(AAIEnemyNode *)itEnemy)->m_fDistanceSq > fMax)
             fMax = ((AAIBehaviourEnemy *)(AAIEnemyNode *)itEnemy)->m_fDistanceSq;
@@ -482,7 +482,7 @@ T2GenericDList::Node *AAIBehaviour::FindBestEnemy()
     T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
     T2DList<AAIEnemyNode>::Iterator itEnd = m_oEnemies.End();
     for (; it != itEnd; ++it) {
-        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
+        TFLOAT fDist = TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                             ((AAIBehaviourEnemy *)(AAIEnemyNode *)it)->m_pEnemy->m_vTranslation);
         if (fDist < fMin) {
             pBest = it;
@@ -550,7 +550,7 @@ void AAIBehaviour::GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_r
         vStart = a_rvTarget + vDir * fMin;
     else
         vStart = a_rvTarget;
-    TFLOAT fAlong = TMath::DistanceAlongSegment(((ANTWorldEntity *)m_pOwner)->m_vTranslation, vStart,
+    TFLOAT fAlong = TMath::DistanceAlongSegment(m_pOwner->m_vTranslation, vStart,
                                                 a_rvTarget + vDir * fMax);
     a_rOut = vStart + vDir * fAlong;
 }
@@ -562,11 +562,11 @@ TBOOL AAIBehaviour::GetPositionNearEnemy(TVector4 *a_pOut)
         if (pTarget != TNULL) {
             TVector4 *pSize = pTarget->GetHalfSize();
             TFLOAT fDistance = TMath::Max(pSize->x, pSize->z) * 1.05f;
-            TVector4 vDir = ((ANTWorldEntity *)m_pOwner)->m_vTranslation - pTarget->m_vTranslation;
+            TVector4 vDir = m_pOwner->m_vTranslation - pTarget->m_vTranslation;
             vDir.NormaliseXZ();
             GetApproachPosition(pTarget->m_vTranslation, *a_pOut, GetAngleDegrees(vDir), fDistance);
-            a_pOut->y -= ((ANTWorldEntity *)m_pOwner)->GetEyeHeight();
-            if (HasLineOfSight((ANTWorldEntity *)m_pOwner, *a_pOut, pTarget, 0.1f))
+            a_pOut->y -= m_pOwner->GetEyeHeight();
+            if (HasLineOfSight(m_pOwner, *a_pOut, pTarget, 0.1f))
                 return TTRUE;
 
             vDir.NormaliseXZ();
@@ -577,8 +577,8 @@ TBOOL AAIBehaviour::GetPositionNearEnemy(TVector4 *a_pOut)
             if (fAngle > 360.0f)
                 fAngle -= 360.0f;
             GetApproachPosition(pTarget->m_vTranslation, *a_pOut, fAngle, fDistance);
-            a_pOut->y -= ((ANTWorldEntity *)m_pOwner)->GetEyeHeight();
-            if (HasLineOfSight((ANTWorldEntity *)m_pOwner, *a_pOut, pTarget, 0.1f))
+            a_pOut->y -= m_pOwner->GetEyeHeight();
+            if (HasLineOfSight(m_pOwner, *a_pOut, pTarget, 0.1f))
                 return TTRUE;
         }
     }

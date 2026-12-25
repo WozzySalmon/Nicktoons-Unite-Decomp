@@ -56,19 +56,10 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 
-// The weapon icon's owner: its weapon at 0x174 and its character at 0x318.
-class AHudWeaponIconOwner {
-public:
-    TUINT8 m_aUnk00[0x174];
-    TINT m_iWeapon;
-    TUINT8 m_aUnk178[0x318 - 0x178];
-    TINT m_iPlayerIndex;
-};
-
 // ---- AHudWeaponIcon: the constructor ----
 
 
-AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
+AHudWeaponIcon::AHudWeaponIcon(APlayerEntity *a_pOwner, TFLOAT a_fAngle)
 {
     m_fShownTime = 0.0f;
     m_iSlot = -1;
@@ -81,7 +72,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
 
     m_pPicture1 = new AGUIFadingPicture();
-    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
+    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(m_pIconOwner->m_iPlayerIndex);
     m_pPicture1->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture1->SetAttachment(4, 4);
     m_pPicture1->SetPicture(pEntry);
@@ -96,7 +87,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
     m_pPicture1->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fIconFadeDelay;
 
     m_pPicture2 = new AGUIFadingPicture();
-    TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iWeapon);
+    TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(m_pIconOwner->m_iWeapon);
     T2GUITextureSection *pKeyEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(iKey);
     m_pPicture2->SetSize((TFLOAT)(pKeyEntry->m_iRight - pKeyEntry->m_iLeft), (TFLOAT)(pKeyEntry->m_iBottom - pKeyEntry->m_iTop));
     m_pPicture2->SetAttachment(4, 4);
@@ -136,7 +127,7 @@ void AHudWeaponIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_pIconOwner)
         AGUIFader::Tick(a_fDeltaTime);
-    if (m_iSlot == ((AHudWeaponIconOwner *)m_pIconOwner)->m_iWeapon) {
+    if (m_iSlot == m_pIconOwner->m_iWeapon) {
         if (m_iWeaponHeld == 0)
             m_fShownTime += a_fDeltaTime;
     } else {
@@ -176,9 +167,9 @@ void AHudWeaponIcon::ShowCharacter()
 
 void AHudWeaponIcon::ShowWeapon()
 {
-    m_iSlot = AWeaponManager::ms_pSingleton->GetCurrentSlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
+    m_iSlot = AWeaponManager::ms_pSingleton->GetCurrentSlot(m_pIconOwner->m_iPlayerIndex);
     T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(
-        AWeaponManager::ms_pSingleton->GetWeaponInSlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex, m_iSlot));
+        AWeaponManager::ms_pSingleton->GetWeaponInSlot(m_pIconOwner->m_iPlayerIndex, m_iSlot));
     m_pPicture2->SetPicture(pEntry);
     ShowCharacterPicture(0);
     ShowWeaponPicture(1);
@@ -252,9 +243,9 @@ void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)
     if (m_iCharacterMode != a_iMode) {
         T2GUITextureSection *pEntry;
         if (a_iMode == 0)
-            pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
+            pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(m_pIconOwner->m_iPlayerIndex);
         else
-            pEntry = AInGameHud::ms_pSingleton->GetCharacterBadIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
+            pEntry = AInGameHud::ms_pSingleton->GetCharacterBadIcon(m_pIconOwner->m_iPlayerIndex);
         if (pEntry) {
             m_pPicture1->SetPicture(pEntry);
             m_iCharacterMode = a_iMode;

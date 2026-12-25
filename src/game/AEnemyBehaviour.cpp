@@ -237,7 +237,7 @@ void AEnemyBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 
 void AEnemyBehaviour::ResetTaskHistory()
 {
-    if (((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->m_iRunning == 0) {
+    if (m_pOwner->FindComponent<AEnemySchedule>()->m_iRunning == 0) {
         for (TINT i = 0; i < 4; i++)
             m_aTasks[i].Reset();
         m_iNumTasks = 0;
@@ -349,7 +349,7 @@ TBOOL AEnemyBehaviour::OnHitFromPosition(void *a_pSender, TINT a_iAttack, const 
     vDir.Multiply(AGameplayData::ms_pSingleton->m_pKnockbackDistances->m_fKind1 / AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1);
     GetOwner()->m_oComponents.m_pMotor->Push(vDir, AGameplayData::ms_pSingleton->m_pKnockbackTimes->m_fKind1, -15.0f);
     GetOwner()->m_oComponents.m_pMotor->SetSteeringEnabled(0);
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
+    m_pOwner->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
     return TTRUE;
 }
 
@@ -568,14 +568,14 @@ void AEnemyBehaviour::OnLureStarted()
     ANTCharEntity *pOwner = GetOwner();
     GetEnemy()->SetLureStarted(TFALSE);
     if (pOwner->FindComponent<AEnemySchedule>()->StartSchedule(0x14) == 0)
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(1);
+        m_pOwner->FindComponent<AEnemySchedule>()->StartSchedule(1);
 }
 
 void AEnemyBehaviour::OnLureEnded()
 {
     GetEnemy()->SetLureEnded(TFALSE);
-    if (((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(0x15) == 0)
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(1);
+    if (m_pOwner->FindComponent<AEnemySchedule>()->StartSchedule(0x15) == 0)
+        m_pOwner->FindComponent<AEnemySchedule>()->StartSchedule(1);
 }
 
 TBOOL AEnemyBehaviour::CheckLure()

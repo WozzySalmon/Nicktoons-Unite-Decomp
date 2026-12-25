@@ -4,6 +4,7 @@
 #include "game/AEnemySchedule.h"
 #include "game/AGhostRat.h"
 
+class AGhostRat;
 // A ghost rat's enemy schedule (0x60 bytes). InitialiseClass registers the
 // five schedules "GhostRatSchedule_Idle", "_Wander", "_WanderBack", "_Hide"
 // and "_Death" in the table at 0x80129390; the overrides handle the schedule
@@ -21,7 +22,7 @@ public:
 
     // Non-virtual helper: the component's owner pointer at 0x0C points at
     // AGhostRat+0x10, so subtract 0x10 to get the rat.
-    void *GetRat();
+    AGhostRat *GetRat();
 
     static TSTRIPPED TFLOAT StrippedConstant();
 

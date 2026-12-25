@@ -25,7 +25,7 @@ public:
 
     virtual TINT GetWeaponType() { return 0xD; }
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void SetOwner(void *a_pEntity);
+    virtual void SetOwner(ANTWorldEntity *a_pEntity);
     virtual TBOOL IsUnlocked() { return TFALSE; }
 
     void OnOpened();

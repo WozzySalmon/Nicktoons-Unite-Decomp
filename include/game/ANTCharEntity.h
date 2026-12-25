@@ -1,5 +1,6 @@
 #ifndef GAME_ANTCHARENTITY_H
 #define GAME_ANTCHARENTITY_H
+class AAIBehaviour;
 class AAnimatableObject;
 class AAnimationEvent;
 class AAnimationBreakpoint;
@@ -129,7 +130,7 @@ public:
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133 (ANTCharEntity::PlayStateAnimation reads r4)
-    virtual void *CreateBehaviour(); // slot 134: AGhostRat::CreateBehaviour returns the new behaviour
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134: AGhostRat::CreateBehaviour returns the new behaviour
     virtual void *CreateMotor(); // slot 135
     virtual void CreateSchedule(); // slot 136
     virtual void *CreateActorComponent(); // slot 137
@@ -209,7 +210,7 @@ public:
     TINT m_iMoveProbeFlags;                // 0x164
     TFLOAT m_fTimeSinceAttack;              // 0x168
     ANTWorldEntity *m_pAttackTarget;     // 0x16C
-    void *m_pEnemyBehaviour;               // 0x170: the Doomsday trooper's behaviour
+    AAIBehaviour *m_pEnemyBehaviour;               // 0x170: the Doomsday trooper's behaviour
     TINT m_iWeapon;          // 0x174: a state ATimmyBehaviour switches on
     TFLOAT m_fHitCooldown;        // 0x178: the escort's event cooldown
     TINT m_iMaxHealth;          // 0x17C (AEnemy's 0x18C)

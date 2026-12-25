@@ -1,5 +1,7 @@
 #ifndef GAME_ADOOMSDAYTROOPER_H
 #define GAME_ADOOMSDAYTROOPER_H
+class AAIBehaviour;
+class AParticleSystemGeneric;
 class AAnimatableObject;
 class AAnimationEvent;
 class AAnimationBreakpoint;
@@ -46,7 +48,7 @@ public:
     virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
@@ -89,7 +91,7 @@ public:
     TINT m_iDashing;             // 0x418
     TINT m_iImpacting;             // 0x41C: 1 between ImpactStart and ImpactEnd
     TINT m_iUnk420;             // 0x420
-    void *m_pMissileEffect;            // 0x424: the missile effect (AParticleSystemGeneric)
+    AParticleSystemGeneric *m_pMissileEffect;            // 0x424: the missile effect (AParticleSystemGeneric)
     TRef<AModelInstance> m_pModel428; // 0x428
     TFLOAT m_fGlowTurnTime;           // 0x42C
     TINT m_iWeaponTipBone;             // 0x430: "ch_weapon_tip_locator" bone

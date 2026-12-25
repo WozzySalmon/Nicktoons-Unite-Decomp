@@ -404,7 +404,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT APlayerInputComponent_StrippedNegOne() { return -1.0f; }
 
-void APlayerInputComponent::SetOwner(void *a_pOwner)
+void APlayerInputComponent::SetOwner(ANTWorldEntity *a_pOwner)
 {
 }
 

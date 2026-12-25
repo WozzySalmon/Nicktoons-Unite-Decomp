@@ -27,9 +27,9 @@ AGhostRatSchedule::AGhostRatSchedule()
     AppendCustomInterruptToSchedule(0, &g_iGhostRatInterrupt, 1);
 }
 
-void *AGhostRatSchedule::GetRat()
+AGhostRat *AGhostRatSchedule::GetRat()
 {
-    return (void *)((TUINT8 *)m_pOwner - 0x10);
+    return (AGhostRat *)((TUINT8 *)m_pOwner - 0x10);
 }
 
 void AGhostRatSchedule::InitialiseClass()
@@ -66,25 +66,25 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iTask)
         TVector4 oDir = ((ANTCharEntity *)m_pOwner)->GetFacing();
         oDir.Multiply(-3.0f);
         oDir.y = fZero;
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
+        ANTWorldEntity *pEntity = m_pOwner;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
         return !((AAINavigator *)m_pNavigator)->BuildPath(oTarget, 0, 0.01f, 0);
     }
     case 0x6D:
-        return !((AAINavigator *)m_pNavigator)->BuildPath(((AGhostRat *)GetRat())->m_pChased->m_vTranslation, 0,
-                                                        ((AGhostRat *)GetRat())->m_pChased->m_fEntityRadius, 0);
+        return !((AAINavigator *)m_pNavigator)->BuildPath(GetRat()->m_pChased->m_vTranslation, 0,
+                                                        GetRat()->m_pChased->m_fEntityRadius, 0);
     case 0x6E:
-        ((AGhostRat *)GetRat())->Disappear();
+        GetRat()->Disappear();
         return TTRUE;
     case 0x6F: {
         m_fWanderRepathTime = g_pGhostRatData->m_fWanderRepathTime;
-        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         return !((AAINavigator *)m_pNavigator)
                     ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0);
     }
     case 0x0F: {
         m_fHiddenTimeLeft = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fMinHiddenTime, g_pGhostRatData->m_fMaxHiddenTime);
-        ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->SetPhasedOut(0);
+        GetRat()->SetPhasedOut(0);
         break;
     }
     default:

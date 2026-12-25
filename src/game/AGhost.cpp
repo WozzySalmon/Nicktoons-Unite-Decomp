@@ -135,7 +135,7 @@ void AGhost::ResetGhost()
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
 }
 
-void *AGhost::CreateBehaviour()
+AAIBehaviour *AGhost::CreateBehaviour()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
     AGhostBehaviour *pBehaviour =
@@ -335,7 +335,7 @@ void AGhost::OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a
             m_vPushDirection.NormaliseXZ();
         }
 
-        TVector4 vSize = *((ANTWorldEntity *)pBehaviour->m_pPossessTarget)->GetHalfSize();
+        TVector4 vSize = *pBehaviour->m_pPossessTarget->GetHalfSize();
         TFLOAT fScale = vSize.z;
         if (fScale < vSize.x)
             fScale = vSize.x;
@@ -572,7 +572,7 @@ void AGhost::ReleaseFromPoofer()
 
 // The caller (Unk7F1A43FC.cpp) passes an entity in r4, which goes straight
 // on to the behaviour.
-TBOOL AGhost::AcceptsTarget(void *a_pEntity)
+TBOOL AGhost::AcceptsTarget(ANTWorldEntity *a_pEntity)
 {
     return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->SetPossessTarget(a_pEntity);
 }

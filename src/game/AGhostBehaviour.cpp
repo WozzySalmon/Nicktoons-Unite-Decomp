@@ -75,7 +75,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
     if (a_iSchedule == 0x33 && a_pFailed != TNULL) {
         if (m_pPossessTarget != TNULL) {
-            if (static_cast<TObject *>((ANTWorldEntity *)m_pPossessTarget)->IsA(&AZombieBase::ms_oClass))
+            if (static_cast<TObject *>(m_pPossessTarget)->IsA(&AZombieBase::ms_oClass))
                 ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
         }
         {
@@ -186,15 +186,15 @@ void AGhostBehaviour::SelectPossessSchedule()
 TBOOL AGhostBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
-    case 0x26: ((ANTWorldEntity *)m_pOwner)->SetState(0x1F, -1.0f); break;
-    case 0x28: ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f); break;
-    case 0x29: ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f); break;
-    case 0x4C: ((ANTWorldEntity *)m_pOwner)->SetState(0x32, -1.0f); break;
-    case 0x4F: ((ANTWorldEntity *)m_pOwner)->SetState(0x33, -1.0f); break;
-    case 0x48: ((ANTWorldEntity *)m_pOwner)->SetState(0x34, -1.0f); break;
-    case 0x53: ((ANTWorldEntity *)m_pOwner)->SetState(0x35, -1.0f); break;
-    case 0x46: ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f); break;
-    case 0x55: ((ANTWorldEntity *)m_pOwner)->SetState(0x37, -1.0f); break;
+    case 0x26: m_pOwner->SetState(0x1F, -1.0f); break;
+    case 0x28: m_pOwner->SetState(0x1E, -1.0f); break;
+    case 0x29: m_pOwner->SetState(0x20, -1.0f); break;
+    case 0x4C: m_pOwner->SetState(0x32, -1.0f); break;
+    case 0x4F: m_pOwner->SetState(0x33, -1.0f); break;
+    case 0x48: m_pOwner->SetState(0x34, -1.0f); break;
+    case 0x53: m_pOwner->SetState(0x35, -1.0f); break;
+    case 0x46: m_pOwner->SetState(1, -1.0f); break;
+    case 0x55: m_pOwner->SetState(0x37, -1.0f); break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
@@ -269,7 +269,7 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
         // The target's larger x or z extent (slot 28's vector) is added.
         TFLOAT fOffset = 0.0f;
         if (m_pPossessTarget != TNULL) {
-            TVector4 v = *((ANTWorldEntity *)m_pPossessTarget)->GetHalfSize();
+            TVector4 v = *m_pPossessTarget->GetHalfSize();
             fOffset = v.z;
             if (v.z < v.x)
                 fOffset = v.x;
@@ -315,7 +315,7 @@ TVector4 AGhostBehaviour::FindDashPosition()
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         void *pHit = pCollision->CollideSweptAABB(GetGhostEnemy()->m_vTranslation + vStep, *GetGhostEnemy()->GetHalfSize(),
                                              vDirection, &fDistance, &vHit, 0.0f, &iOut,
-                                             ((ANTWorldEntity *)m_pOwner)->m_pCollision, TNULL, 0, -0x93, 0x27);
+                                             m_pOwner->m_pCollision, TNULL, 0, -0x93, 0x27);
         if (pHit == TNULL)
             return GetGhostEnemy()->m_vTranslation + vStep;
         vStep.Multiply(-1.0f);
@@ -356,19 +356,19 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
 
 TINT AGhostBehaviour::FindPossessTarget()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
+    ANTWorldEntity *pOwner = m_pOwner;
     AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&pOwner->m_vTranslation, 5.0f, &uiCount,
                                                                           &oCallback, 0, 0x1F4, 0);
     TINT iBest = -1;
-    TVector4 vPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+    TVector4 vPosition = m_pOwner->m_vTranslation;
     TVector4 vDir;
     TVector4 vTarget;
     TVector4 vOrigin = vPosition;
     TFLOAT fBest = -1.0f;
-    vOrigin.y -= ((ANTWorldEntity *)m_pOwner)->GetHalfSize()->y;
-    ACollisionObject *pIgnored = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
+    vOrigin.y -= m_pOwner->GetHalfSize()->y;
+    ACollisionObject *pIgnored = m_pOwner->m_pCollision;
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (CanPossess(pResults[i].m_pEntity) == TTRUE) {
             TFLOAT fDistSq = TVector4::DistanceSq(vPosition, pResults[i].m_pEntity->m_vTranslation);
@@ -404,19 +404,18 @@ void AGhostBehaviour::CancelPossession()
     if (m_iPursuitState == 0) {
         ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
         static_cast<AGhost *>(GetGhostEnemy())->m_pPossessed = m_pPossessTarget;
-        ((ANTWorldEntity *)m_pPossessTarget)->m_oComponents.m_pMotor->SetMovementLocked(0);
+        m_pPossessTarget->m_oComponents.m_pMotor->SetMovementLocked(0);
     }
     m_pPossessTarget = TNULL;
     m_iPursuitState = 2;
 }
 
-TBOOL AGhostBehaviour::SetPossessTarget(void *a_pEntity)
+TBOOL AGhostBehaviour::SetPossessTarget(ANTWorldEntity *a_pEntity)
 {
     m_pPossessTarget = a_pEntity;
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pEntity;
-    if (pEntity->IsA(&AZombieBase::ms_oClass)) {
+    if (a_pEntity->IsA(&AZombieBase::ms_oClass)) {
         m_iPursuitState = 0;
-        ((AZombieBase *)pEntity)->SetGhost((ANTCharEntity *)m_pOwner);
+        ((AZombieBase *)a_pEntity)->SetGhost((ANTCharEntity *)m_pOwner);
         return TTRUE;
     }
     return TFALSE;

@@ -146,16 +146,16 @@ void AFXMaterialHAL::OnDestroy()
     TMaterial::OnDestroy();
 }
 
-void AFXMaterialHAL::SetOrderTable(void *a_pUnk, TINT /*a_iUnk*/)
+void AFXMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT /*a_iUnk*/)
 {
-    if (a_pUnk != m_pOrderTable) {
+    if (a_pOrderTable != m_pOrderTable) {
         if (m_pOrderTable != TNULL) {
-            ((TOrderTable *)m_pOrderTable)->DeregisterMaterial(m_pRegMaterial);
+            m_pOrderTable->DeregisterMaterial(m_pRegMaterial);
         }
-        if (a_pUnk != TNULL) {
-            ((TOrderTable *)a_pUnk)->RegisterMaterial(this);
+        if (a_pOrderTable != TNULL) {
+            a_pOrderTable->RegisterMaterial(this);
         }
-        m_pOrderTable = a_pUnk;
+        m_pOrderTable = a_pOrderTable;
     }
 }
 
@@ -416,7 +416,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     GXSetChanAmbColor(2, oWhite);
     GXSetChanMatColor(4, oWhite);
 
-    AFXMeshData *pData = (AFXMeshData *)pMesh->m_pMeshData;
+    AFXMeshData *pData = pMesh->m_pMeshData;
     GXClearVtxDesc();
     GXSetVtxDesc(0, 1);
     GXSetVtxDesc(9, pData->m_iPositionStride);
@@ -451,19 +451,19 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
         LoadMatrices(&pData->m_pNodes[i]);
 }
 
-TBOOL AFXMeshHAL::Create(void *a_pMeshData)
+TBOOL AFXMeshHAL::Create(AFXMeshData *a_pMeshData)
 {
     Validate();
     m_pMeshData = a_pMeshData;
     TINT i = 0;
-    TINT count = ((AFXMeshData *)m_pMeshData)->m_iCount;
+    TINT count = m_pMeshData->m_iCount;
     if (i < count) {
         do {
-            AFXMeshData *pData = (AFXMeshData *)m_pMeshData;
+            AFXMeshData *pData = m_pMeshData;
             ADisplayListNode *pNode = &pData->m_pNodes[i];
             DCFlushRange(pNode->m_pDisplayList, pNode->m_uiDisplayListSize);
             i++;
-        } while (i < ((AFXMeshData *)m_pMeshData)->m_iCount);
+        } while (i < m_pMeshData->m_iCount);
     }
     m_State |= 1;
     return TTRUE;

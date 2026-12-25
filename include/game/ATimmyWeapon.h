@@ -37,7 +37,7 @@ public:
     virtual void SetVisible(TBOOL a_bVisible);
 
     virtual void *GetEntity();
-    virtual void AttachTo(void *a_pEntity);
+    virtual void AttachTo(ANTWorldEntity *a_pEntity);
     virtual void SetFiring(TINT a_iFiring);
     virtual void *GetWeaponModel();
     virtual void UpdateAttachments();

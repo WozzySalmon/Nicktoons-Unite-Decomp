@@ -7,6 +7,7 @@
 #include "game/AFXMesh.h"
 #include "toshi/TOrderTable.h"
 
+class AFXMeshData;
 // The GameCube HAL effects shader, its material and its mesh. The names of
 // the overrides come from the base AFXShader/TShader. The code is in
 // src/game/AFXShaderHAL.cpp.
@@ -68,12 +69,12 @@ public:
     virtual TBOOL Create(BLENDMODE a_eBlendMode);
     virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
-    void SetOrderTable(void *a_pUnk, TINT a_iUnk);
+    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
     void SetUVMode(TINT a_iUVMode);
     void SetUVOffset(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1);
     void SetUVWrap(TINT a_iIndex, TINT a_iUVWrap);
 
-    void *m_pOrderTable;             // 0x54
+    TOrderTable *m_pOrderTable;             // 0x54
     TVector2 m_aUVOffsets[5];       // 0x58
     TINT m_aUVWrap[5];           // 0x80
     TINT m_iUVMode;              // 0x94
@@ -89,9 +90,9 @@ public:
     virtual TBOOL Render();
     virtual void OnDestroy();
 
-    TBOOL Create(void *a_pMeshData);
+    TBOOL Create(AFXMeshData *a_pMeshData);
 
-    void *m_pMeshData;             // 0x20
+    AFXMeshData *m_pMeshData;             // 0x20
     TUINT8 m_aUnk24[0x4];       // 0x24
 };
 

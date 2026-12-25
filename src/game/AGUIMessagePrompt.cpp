@@ -72,7 +72,7 @@ void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
         UpdatePrompt();
         m_pText->GetDimensions(fTextWidth, fTextHeight);
         fTextHeight += 20.0f;
-        TFLOAT *pPos = (TFLOAT *)((TUINT8 *)m_pText + 0xC);
+        TFLOAT *pPos = (TFLOAT *)&m_pText->m_oTransform;
         pPos[4] += -10.0f;
         pPos[5] += 3.0f;
     }
@@ -121,7 +121,7 @@ void AGUIMessagePrompt::Tick(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime;
     if (m_fTime > 0.25f) {
         m_fTime = 0.0f;
-        TFLOAT *pPos = (TFLOAT *)((TUINT8 *)m_pText + 0xC);
+        TFLOAT *pPos = (TFLOAT *)&m_pText->m_oTransform;
         TFLOAT fX = pPos[4];
         TFLOAT fY = pPos[5];
         if (m_iBlinkOn == 0) {

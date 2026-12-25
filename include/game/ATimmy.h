@@ -14,6 +14,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
+class AAIBehaviour;
+class ANTWorldEntity;
 class AAnimatableObject;
 class AAnimationEvent;
 class AModelInstance;
@@ -45,7 +47,7 @@ public:
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
-    virtual void *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
@@ -58,7 +60,7 @@ public:
     virtual TBOOL CanSwapPlayer(); // slot 160
     virtual void Attack(TINT a_iCharged); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
-    virtual TINT UseTarget(void *a_pValve); // slot 164
+    virtual TINT UseTarget(ANTWorldEntity *a_pValve); // slot 164
     virtual void PlayChargeAnimation(); // slot 167
     virtual void SetWeaponVisible(TINT); // slot 168
     virtual void UpdateAttackState(); // slot 171
@@ -93,7 +95,7 @@ public:
     TFLOAT m_fComboTime;               // 0x570
     TFLOAT m_fRemedyTime;               // 0x574
     TINT m_iTurningValve;                 // 0x578
-    void *m_pValve;                // 0x57C: the valve being used
+    ANTWorldEntity *m_pValve;                // 0x57C: the valve being used
     TVector4 m_vValveTarget;             // 0x580..0x58F
     TINT m_iBone590;                // 0x590: bone "ch_r_locator"
     TINT m_iShownModel;                 // 0x594: index into m_apModel598

@@ -34,7 +34,7 @@ AJellyFishSchedule::AJellyFishSchedule()
 
 void AJellyFishSchedule::ResetComponent()
 {
-    m_pBehaviour = ((ANTWorldEntity *)m_pOwner)->FindComponent<AAIBehaviour>();
+    m_pBehaviour = m_pOwner->FindComponent<AAIBehaviour>();
     m_iRunning = 0;
 }
 

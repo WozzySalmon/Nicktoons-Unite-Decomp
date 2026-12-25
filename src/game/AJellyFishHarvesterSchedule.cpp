@@ -53,13 +53,13 @@ TBOOL AJellyFishHarvesterSchedule::StartTask(TINT a_iTask)
 {
     switch (a_iTask) {
     case 0x61:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x46, -1.0f);
+        m_pOwner->SetState(0x46, -1.0f);
         return TTRUE;
     case 0x62:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x47, -1.0f);
+        m_pOwner->SetState(0x47, -1.0f);
         return TTRUE;
     case 0x63:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x48, -1.0f);
+        m_pOwner->SetState(0x48, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iTask);

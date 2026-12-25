@@ -5,6 +5,7 @@
 #include "toshi/TNodeList.h"
 #include "toshi/TVector4.h"
 
+class AParticleEmitter;
 class TMatrix44;
 
 // A particle (0x80 bytes), also a node of a TNodeList. No Toshi decomp has this
@@ -63,7 +64,7 @@ public:
     TVector4 m_vVelocity;    // 0x20
     TVector4 m_vAngularSpeed;    // 0x30
     TVector4 m_vAngles;    // 0x40
-    void *m_pEmitter;       // 0x50
+    AParticleEmitter *m_pEmitter;       // 0x50
     TFLOAT m_fAge;        // 0x54
     TFLOAT m_fLifeTime;   // 0x58
     TFLOAT m_fSize;      // 0x5C: 2 at first

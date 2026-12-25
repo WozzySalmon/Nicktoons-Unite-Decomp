@@ -29,7 +29,7 @@ public:
     virtual TINT GetWeaponType();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged);
-    virtual void SetOwner(void *a_pEntity);
+    virtual void SetOwner(ANTWorldEntity *a_pEntity);
     virtual void SetVisible(TBOOL a_bVisible);
 
     void SetGloveScale(TFLOAT a_fScale);

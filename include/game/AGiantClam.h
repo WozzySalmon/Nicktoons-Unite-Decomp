@@ -6,6 +6,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 
+class AAIBehaviour;
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 class AAnimatableObject;
@@ -34,7 +35,7 @@ public:
     virtual void OnLODChanging(TINT a_iOldLOD, TINT a_iNewLOD); // slot 65
     virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
-    virtual void *CreateBehaviour(); // slot 134: returns the new behaviour
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134: returns the new behaviour
     virtual void *CreateMotor(); // slot 135: makes the AStaticMotor
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138

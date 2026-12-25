@@ -27,7 +27,7 @@ public:
     virtual void Fire(const TVector4 &a_rVec, TBOOL a_bCharged);
     virtual TBOOL IsVisible(); // inline: the flag at 0x18
     virtual void SetVisible(TBOOL a_bVisible);
-    virtual void AttachTo(void *a_pEntity);
+    virtual void AttachTo(ANTWorldEntity *a_pEntity);
     virtual void *GetWeaponModel(); // inline: the word at 0x18
     virtual void UpdateAttachments();
     virtual TVector4 GetMuzzlePosition();

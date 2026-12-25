@@ -7,6 +7,7 @@
 #include "game/AWeaponGhostCutlass.h"
 #include "game/AEntityComponentList.h"
 
+class AAIBehaviour;
 class AProjectile;
 class AGhostPirateBehaviour;
 class AGhostPirateTargetView;
@@ -34,7 +35,7 @@ public:
     virtual void StartHitCooldown(); // slot 121
     virtual void GetTurnSettings(TINT a_iState, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
-    virtual AGhostPirateBehaviour *CreateBehaviour(); // slot 134
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145

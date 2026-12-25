@@ -80,37 +80,37 @@ TBOOL ACalamitousSchedule::StartTask(TINT a_iTask)
     case 0xae:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xae))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa2, -1.0f);
+        m_pOwner->SetState(0xa2, -1.0f);
         break;
     case 0xad:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iTask))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa1, -1.0f);
+        m_pOwner->SetState(0xa1, -1.0f);
         break;
     case 0xab:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xab))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa3, -1.0f);
+        m_pOwner->SetState(0xa3, -1.0f);
         break;
     case 0xac:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xac))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa4, -1.0f);
+        m_pOwner->SetState(0xa4, -1.0f);
         break;
     case 0xaf:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iTask))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa5, -1.0f);
+        m_pOwner->SetState(0xa5, -1.0f);
         break;
     case 0xb0:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xb0))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa6, -1.0f);
+        m_pOwner->SetState(0xa6, -1.0f);
         break;
     case 0xb1:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xb1))
             break;
-        ((ANTWorldEntity *)m_pOwner)->SetState(0xa9, -1.0f);
+        m_pOwner->SetState(0xa9, -1.0f);
         break;
     default:
 

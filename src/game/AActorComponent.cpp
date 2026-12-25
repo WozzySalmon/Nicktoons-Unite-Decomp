@@ -24,31 +24,31 @@ void AActorComponent::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iTurning) {
         m_fTurnTime += a_fDeltaTime;
-        TMatrix44 oTransform = ((ANTWorldEntity *)m_pOwner)->GetTransform();
+        TMatrix44 oTransform = m_pOwner->GetTransform();
         oTransform.RotateY2((m_fTurnAngle * 0.017453294f / m_fTurnDuration) * a_fDeltaTime);
-        ((ANTWorldEntity *)m_pOwner)->SetMatrix(oTransform);
-        ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->SetFacing(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
+        m_pOwner->SetMatrix(oTransform);
+        m_pOwner->m_oComponents.m_pMotor->SetFacing(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
         if (m_fTurnTime >= m_fTurnDuration)
             m_iTurning = 0;
     }
     if (m_iMoving) {
         if (m_iWalk)
-            ((ANTWorldEntity *)m_pOwner)->SetState(0, -1.0f);
+            m_pOwner->SetState(0, -1.0f);
         else
-            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+            m_pOwner->SetState(1, -1.0f);
 
-        ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
+        ANTWorldEntity *pOwner = m_pOwner;
         TVector2 oDelta = TVector2(m_vMoveTarget.x, m_vMoveTarget.z) -
                           TVector2(pOwner->m_vTranslation.x, pOwner->m_vTranslation.z);
         if (oDelta.MagnitudeSq() < 0.040000003f) {
             pOwner->SetState(2, -1.0f);
-            ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->StopImmediate();
+            m_pOwner->m_oComponents.m_pMotor->StopImmediate();
             m_iMoving = 0;
             return;
         }
         oDelta.Normalize();
         oDelta.Multiply(1000000000.0f);
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGndMotorComponent>()->SetStick(oDelta, a_fDeltaTime);
+        m_pOwner->FindComponent<AGndMotorComponent>()->SetStick(oDelta, a_fDeltaTime);
     }
 }
 

@@ -41,15 +41,15 @@ void AGhostPirateBehaviour::SelectSchedule()
 
     if (m_fThinkDelay > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_pOwner->GetState() == 0x83)
         return;
-    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (m_pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fThinkDelay = 0.2f;
         return;
     }
 
     if (((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->m_iGhostState == 1) {
-        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
+        m_pOwner->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
         return;
     }
 
@@ -59,32 +59,32 @@ void AGhostPirateBehaviour::SelectSchedule()
         ((ANTCharEntity *)m_pOwner)->SetWeapon(0xF);
         iSchedule = 0x3A;
     }
-    ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
+    m_pOwner->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
 }
 
 TBOOL AGhostPirateBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x56:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x38, -1.0f);
+        m_pOwner->SetState(0x38, -1.0f);
         break;
     case 0x57:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x39, -1.0f);
+        m_pOwner->SetState(0x39, -1.0f);
         break;
     case 0x58:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x3A, -1.0f);
+        m_pOwner->SetState(0x3A, -1.0f);
         break;
     case 0x59:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x3B, -1.0f);
+        m_pOwner->SetState(0x3B, -1.0f);
         break;
     case 0x5A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f);
+        m_pOwner->SetState(0x20, -1.0f);
         break;
     case 0x2A:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x1, -1.0f);
+        m_pOwner->SetState(0x1, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f);
+        m_pOwner->SetState(0x1E, -1.0f);
         break;
     default:
         return AGhostBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
@@ -119,7 +119,7 @@ void AGhostPirateBehaviour::SwitchEnemy()
     T2DList<AAIEnemyNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
         if ((void *)it->m_pEnemy != GetSelectedEnemy()) {
-            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pEnemy->m_vTranslation);
+            TFLOAT fDistance = TVector4::DistanceSq(m_pOwner->m_vTranslation, it->m_pEnemy->m_vTranslation);
             if (fDistance < fBest) {
                 pBest = it;
                 fBest = fDistance;

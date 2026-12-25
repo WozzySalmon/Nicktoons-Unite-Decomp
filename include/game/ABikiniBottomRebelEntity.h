@@ -6,6 +6,7 @@
 #include "toshi/T2Array.h"
 #include "toshi/TPString8.h"
 
+class AAIBehaviour;
 class APlayerEntity;
 class TPString8;
 class TVector4;
@@ -27,7 +28,7 @@ public:
     virtual TBOOL CanInteract() { return 1; } // slot 48
 
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
-    virtual void *CreateBehaviour(); // slot 134: adds a behaviour
+    virtual AAIBehaviour *CreateBehaviour(); // slot 134: adds a behaviour
     virtual void CreateSchedule(); // slot 136: adds a schedule
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
 

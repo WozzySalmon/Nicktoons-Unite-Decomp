@@ -352,11 +352,11 @@ void AVlad::FireAtTarget()
 
     if (m_iVolleyShot == 1) {
         // The first shot picks the point the volley aims at.
-        if (static_cast<AAIBehaviour *>(m_pEnemyBehaviour)->GetSelectedEnemy() &&
-            static_cast<ANTWorldEntity *>(static_cast<AAIBehaviour *>(m_pEnemyBehaviour)->GetSelectedEnemy())
+        if (m_pEnemyBehaviour->GetSelectedEnemy() &&
+            static_cast<ANTWorldEntity *>(m_pEnemyBehaviour->GetSelectedEnemy())
                 ->IsA(&ANTCharEntity::ms_oClass)) {
             ANTWorldEntity *pTarget =
-                static_cast<ANTWorldEntity *>(static_cast<AAIBehaviour *>(m_pEnemyBehaviour)->GetSelectedEnemy());
+                static_cast<ANTWorldEntity *>(m_pEnemyBehaviour->GetSelectedEnemy());
             pTarget->GetPosition(vTarget);
             vTarget.y -= pTarget->GetHalfSize()->y;
             m_vVolleyTarget = vTarget;
@@ -390,7 +390,7 @@ void AVlad::FireAtTarget()
     m_iVolleyShot++;
 }
 
-AVladBehaviour *AVlad::CreateBehaviour()
+AAIBehaviour *AVlad::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
@@ -455,7 +455,7 @@ ANTCharEntity *AVlad::GetCurrentTarget()
         m_iNextTarget = 0;
     ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(m_oVec480.At(m_iNextTarget));
     if (pTarget == TNULL)
-        pTarget = static_cast<ANTCharEntity *>(static_cast<AAIBehaviour *>(m_pEnemyBehaviour)->GetSelectedEnemy());
+        pTarget = static_cast<ANTCharEntity *>(m_pEnemyBehaviour->GetSelectedEnemy());
     return pTarget;
 }
 

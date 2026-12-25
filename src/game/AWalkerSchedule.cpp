@@ -117,37 +117,37 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iTask)
 {
     switch (a_iTask) {
     case 0x7D:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
+        m_pOwner->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x7E:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x55, -1.0f);
+        m_pOwner->SetState(0x55, -1.0f);
         return TTRUE;
     case 0x7F:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x54, -1.0f);
+        m_pOwner->SetState(0x54, -1.0f);
         return TTRUE;
     case 0x81:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x56, -1.0f);
+        m_pOwner->SetState(0x56, -1.0f);
         return TTRUE;
     case 0x80:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x57, -1.0f);
+        m_pOwner->SetState(0x57, -1.0f);
         return TTRUE;
     case 0x82: {
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x58, -1.0f);
+        m_pOwner->SetState(0x58, -1.0f);
         ((AWalkerBehaviour *)m_pBehaviour)->m_fCountdown = 4.0f;
         return TTRUE;
     }
     case 0x83:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x59, -1.0f);
+        m_pOwner->SetState(0x59, -1.0f);
         return TTRUE;
     case 0x84:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x5A, -1.0f);
+        m_pOwner->SetState(0x5A, -1.0f);
         return TTRUE;
     case 0x1B: {
         if (m_pBehaviour->GetSelectedEnemy()) {
             TVector4 oTarget;
             TVector4 oPos;
             ((AAIBehaviour *)GetEnemyBehaviour())->GetEnemyPosition(&oTarget);
-            ((ANTWorldEntity *)m_pOwner)->GetPosition(oPos);
+            m_pOwner->GetPosition(oPos);
             oTarget -= oPos;
             // The distance becomes the step length: 3 beyond 4.5, 2 beyond
             // 3.5, 1 beyond 2.5, else no step.
@@ -162,14 +162,14 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iTask)
             else
                 fForce = 0.0f;
             if (fForce > 0.0f) {
-                AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pNavigator;
+                AAINavigator *pNavigator = (AAINavigator *)m_pOwner->m_oComponents.m_pNavigator;
                 return !pNavigator->BuildPath(oPos + oTarget * fForce, 0, 0.5f, 0);
             }
         }
         return TTRUE;
     }
     case 0x10:
-        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
+        m_pOwner->SetState(0x83, -1.0f);
         return TTRUE;
     }
     return AEnemySchedule::StartTask(a_iTask);
@@ -181,7 +181,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 {
     switch (a_iTask) {
     case 9:
-        if (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1)
+        if (m_pOwner->m_ucEntityBits & 1)
             OnTaskFinished(9, 0);
         goto check;
     case 0xF: {

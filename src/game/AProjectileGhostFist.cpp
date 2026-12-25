@@ -46,7 +46,7 @@ static inline void SetDuration(AInterpRibbonParticles *a_pEffect, TFLOAT a_fDura
     a_pEffect->m_fAgeRate = 1.0f / a_fDuration;
 }
 
-void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iKind)
+void AProjectileGhostFist::SetUp(ANTWorldEntity *a_pEntity, TINT a_iUnk1, TINT a_iKind)
 {
     m_pVictim = a_pEntity;
     m_iUnk48 = a_iUnk1;
@@ -55,7 +55,7 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iKind)
     m_iKind = a_iKind;
     m_fSpeedScale = a_iKind ? AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistSpeed : 1.0f;
     m_vVelocity.Multiply(m_fSpeedScale * 0.2f);
-    ((ANTWorldEntity *)m_pVictim)->GetPosition(m_vVictimPosition);
+    m_pVictim->GetPosition(m_vVictimPosition);
 
     m_pRibbonEffect = CreateEffect("ribbon_particles");
     if (m_pRibbonEffect) {
@@ -112,7 +112,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
     AProjectile::Update(a_fDeltaTime);
 
     TVector4 oPos;
-    ((ANTWorldEntity *)m_pVictim)->GetPosition(oPos);
+    m_pVictim->GetPosition(oPos);
     m_vPosition.Add(oPos - m_vVictimPosition);
     m_vVictimPosition = oPos;
     m_fTime += a_fDeltaTime;

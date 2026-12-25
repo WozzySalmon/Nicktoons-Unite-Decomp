@@ -245,7 +245,7 @@ TFLOAT AGorilla::GetGroundCheckRadius()
     return g_fGorillaGroundRadius;
 }
 
-void *AGorilla::CreateBehaviour()
+AAIBehaviour *AGorilla::CreateBehaviour()
 {
     AGorillaBehaviour *pBehaviour = (AGorillaBehaviour *)AGorillaBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);

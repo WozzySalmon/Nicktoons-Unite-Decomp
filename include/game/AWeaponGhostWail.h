@@ -18,7 +18,7 @@ public:
 
     virtual TINT GetWeaponType() { return 3; }
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void SetOwner(void *a_pEntity);
+    virtual void SetOwner(ANTWorldEntity *a_pEntity);
     virtual TBOOL IsUnlocked() { return TFALSE; }
 
     // Starts the wail (if it isn't active): the timers start at minus the

@@ -121,7 +121,7 @@ ASandy::~ASandy()
         delete m_pLocationIcon;
 }
 
-void *ASandy::CreateBehaviour()
+AAIBehaviour *ASandy::CreateBehaviour()
 {
     ASandyBehaviourEscort *pBehaviour =
         static_cast<ASandyBehaviourEscort *>(ASandyBehaviourEscort::ms_oClass.CreateObject());

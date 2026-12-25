@@ -109,7 +109,7 @@ AGoddardISD::~AGoddardISD()
         delete m_pModel4F0;
 }
 
-void *AGoddardISD::CreateBehaviour()
+AAIBehaviour *AGoddardISD::CreateBehaviour()
 {
     ANTCharEntity *pOwner = this;
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)AGoddardISDBehaviour::ms_oClass.CreateObject();

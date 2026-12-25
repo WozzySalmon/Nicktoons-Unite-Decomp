@@ -77,7 +77,7 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
         if (fRemaining <= 0.0f)
             EmitDrip();
     } else if (m_pEffect) {
-        ((AParticleEmitter *)m_pEffect)->m_pData->m_pSystem->StopEmitting(0, 1);
+        m_pEffect->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }
@@ -104,15 +104,15 @@ void ADripEmitter::EmitDrip()
         return;
 
     if (!m_pEffect) {
-        void *pEffect = AParticleManager::ms_pSingleton->StartEffect(m_strType,
+        AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(m_strType,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (pEffect)
-            m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(m_strType);
+            m_pEffect = pEffect->GetEmitter(m_strType);
         if (!m_pEffect)
             return;
     }
 
-    pParticle = ((AParticleEmitter *)m_pEffect)->EmitOne();
+    pParticle = m_pEffect->EmitOne();
     if (pParticle) {
         TFLOAT fMinSize = m_fMinSize;
         TFLOAT fMaxSize = m_fMaxSize;

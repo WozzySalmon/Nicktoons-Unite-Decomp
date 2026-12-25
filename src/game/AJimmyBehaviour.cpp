@@ -35,7 +35,7 @@ void AJimmyBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 TBOOL AJimmyBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     if (a_iArg2 == 6) {
-        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         return TTRUE;
     }
     return APlayerBehaviour::HandleTaskStart(a_iArg1, a_iArg2);

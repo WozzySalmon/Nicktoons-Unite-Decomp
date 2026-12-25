@@ -587,7 +587,7 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void *ACrocker::CreateBehaviour()
+AAIBehaviour *ACrocker::CreateBehaviour()
 {
     ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)ACrockerBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));

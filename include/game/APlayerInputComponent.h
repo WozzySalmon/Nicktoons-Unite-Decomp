@@ -6,6 +6,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 
+class ANTWorldEntity;
 // An entity component that turns the player's controller events into movement
 // of its entity (0xA0 bytes). Its unit registers the class in game/
 // Unk7F0BB4EC.cpp. The virtual functions keep the names of the slots they
@@ -20,7 +21,7 @@ public:
     virtual void Unk6();
     virtual void OnVisibilityChanged(TBOOL a_bVisible);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void SetOwner(void *a_pOwner);
+    virtual void SetOwner(ANTWorldEntity *a_pOwner);
 
     void ResetAxes();
     void ClearShoulderHeld();
